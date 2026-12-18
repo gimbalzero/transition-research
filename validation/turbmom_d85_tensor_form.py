@@ -55,7 +55,11 @@ rr = sp.sqrt(y**2 + z**2)
 e2 = strain2((Uf(rr), 0, 0), X)
 res = sp.simplify(e2 - sp.diff(Uf(r), r).subs(r, rr) ** 2)
 emit(f"A1  axial U(r), r = sqrt(y^2+z^2): 2 S:S - U'(r)^2 = {res}")
-emit(f"A1  shear component 2 S_xy of U(y): {sp.simplify(sp.diff(Uf(y), y) - 2 * (sp.diff(Uf(y), y) / 2)) == 0}")
+Ag = sp.Matrix([[0, sp.Symbol("G", positive=True), 0], [0, 0, 0], [0, 0, 0]])   # grad U of U(y) e_x, A_ij = dU_i/dx_j
+ev = (Ag.T * Ag).eigenvects()
+vmax = [v for val, mult, vs in ev if val != 0 for v in vs][0]
+emit(f"A1c cross-layer direction (rev 1): right singular vector of grad U for U(y) e_x is e_y: "
+     f"{sp.simplify(vmax.normalized() - sp.Matrix([0, 1, 0])) == sp.zeros(3, 1) or sp.simplify(vmax.normalized() + sp.Matrix([0, 1, 0])) == sp.zeros(3, 1)}")
 
 # A2: damping argument
 dplus = d * sp.sqrt(tw) / nu
@@ -178,8 +182,9 @@ emit(f"A7  d/deta [ln(1-eta/2) - p ln(1-eta)] = {num}")
 emit(f"A7  numerator check: numer - ((2p-1) + eta(1-p)) = {sp.expand(sp.numer(sp.together(gp)) - ((2*p - 1) + eta*(1 - p)))}")
 pP, qP = SG.CONST["p"], SG.CONST["q"]
 ok = True; worst = 0.0
-for Re in (182.0, 550.0, 1000.0, 2000.0, 5200.0, 11700.0):
-    yp = np.concatenate([np.geomspace(0.05, Re, 4000)])
+from turbmom import rans1d  # noqa: E402  (grid function only)
+for Re in (496.0, 1132.0, 1972.0, 3027.0, 6008.0, 12055.0):                    # the six pipe rows, drivers' grid
+    yp = rans1d.grid(Re)[1:]
     et = np.minimum(yp / Re, 1.0)
     th = 1.0 - et; rw = np.maximum(1.0 - et, 0.0)
     dwp = yp
@@ -189,7 +194,7 @@ for Re in (182.0, 550.0, 1000.0, 2000.0, 5200.0, 11700.0):
     first = yp * th ** pP; second = yp * (1 - et / 2)
     m = et > 0
     worst = max(worst, float(np.max((first / second)[m & (et < 1)])))
-emit(f"A7  pipe, p = {pP}: sigma.length with chord to the far side of the owning wall bit-identical to the code: {ok}")
+emit(f"A7  pipe rows (rans1d.grid, Re_tau 496-12055), p = {pP}: sigma.length with chord to the far side of the owning wall bit-identical to the code: {ok}")
 emit(f"A7  pipe, max of first/second branch over the grids (must be < 1): {worst:.12f}")
 
 # A8: edge anchor
@@ -199,6 +204,99 @@ emit(f"A8  edge with anchor a: dY/da = {sp.diff(Ye(a_), a_)} ; Y(a1) - Y(a2) = {
 emit(f"A8  residual dY/da - (1 - c) = {sp.simplify(sp.diff(Ye(a_), a_) - (1 - c_))}")
 emit(f"A8  wall jet: anchor at the velocity maximum y_m instead of the wall: Y - Y_code = "
      f"{sp.factor(Ye(sp.Symbol('y_m')) - Ye(0))}; with c = {SG.CONST['c']}: {1 - SG.CONST['c']:.3f} y_m")
+
+# ------------------------------------------------------------------------------------------------ Part A, revision 1
+emit()
+emit("PART A, revision 1 (judge report D85_derivation.md, findings 1 and 7): computed checks")
+# J_b of a round-jet edge cylinder of radius Y, at distance d = Y - r inside it
+Yp_ = sp.Symbol("Y_p", positive=True)
+Jb = sp.exp(sp.integrate(-1 / (Yp_ - s), (s, 0, dd)))
+emit(f"A3d round-jet edge cylinder: J_b(d) - (Y - d)/Y = {sp.simplify(Jb - (Yp_ - dd) / Yp_)}   (= r/Y, the code's rb)")
+# A4 marched: field tau_F (trapezoid of f from the wall) against sigma.balance_stress on a synthetic marched state
+yv = np.linspace(0.0, 3.0, 301)
+u1 = np.tanh(2.0 * yv); u0 = np.tanh(1.9 * yv); vv_ = 0.01 * yv**2; dx_ = 0.05; Ue_, dUe = 1.0, -0.02
+f_field = u1 * (u1 - u0) / dx_ + vv_ * np.gradient(u1, yv) + (-Ue_ * dUe)       # p_x = -U_e dU_e/dx (thin layer)
+tw_ = 2.0
+tauF_field = tw_ + np.concatenate([[0.0], np.cumsum(0.5 * (f_field[1:] + f_field[:-1]) * np.diff(yv))])
+tau_code = SG.balance_stress(yv, u1, u0, vv_, dx_, "wall", tw=tw_, dpdx=Ue_ * dUe)
+emit(f"A4m marched layer: max |tau_F(field) - sigma.balance_stress| = {float(np.max(np.abs(tauF_field - tau_code))):.3e}")
+# A5 marched: one wall, stress changing sign (wall jet): field owner of every node
+tauwj = 1.0 - 3.0 * yv + 0.5 * yv**2                       # changes sign inside the layer
+valid = np.cumprod(np.sign(tauwj) == np.sign(tauwj[0])).astype(bool)
+owner = np.where(valid, 0, np.where(abs(tauwj[0]) > 0, 0, -1))          # fallback: the only wall with nonzero stress
+emit(f"A5m one wall, stress with a sign change: valid nodes {int(valid.sum())} of {len(yv)}; nodes owned by the wall "
+     f"{int((owner == 0).sum())} of {len(yv)} (sigma.march: all)")
+
+
+# item 9 and item 7a, transcribed from the derivation text, against sigma.edges and march.geometry's arrays
+def pt_one_percent(yc, uc, Us, outward_up):
+    dd_ = np.abs(uc - Us); im = int(np.argmax(dd_)); dm = dd_[im]
+    idx = range(im, len(yc)) if outward_up else range(im, -1, -1)
+    prev = im
+    for j in idx:
+        if dd_[j] < 0.01 * dm:
+            return float(yc[prev] + (0.01 * dm - dd_[prev]) * (yc[j] - yc[prev]) / (dd_[j] - dd_[prev]))
+        prev = j
+    return float(yc[-1] if outward_up else yc[0])
+
+
+def pt_layer(yc, uc, kind, Ulo, Uhi, th):
+    cc = SG.CONST["c"]
+    y1hi = pt_one_percent(yc, uc, Uhi, True)
+    if kind == "wall":
+        a = yc[0]; Yhi = a + cc * (y1hi - a); Ylo = None
+        bm = yc - yc[0]; dw = yc - yc[0]
+    elif kind == "symmetry":                 # mirrored chord: the axis is the interior extremum of U
+        a = yc[0]; Yhi = a + cc * (y1hi - a); Ylo = None
+        bm = np.maximum(Yhi + yc, 0.0); dw = np.full(len(yc), np.inf)
+    else:                                    # two streams: anchor where U is halfway between the stream values
+        gq = (uc - Ulo) / (Uhi - Ulo); a = float(np.interp(0.5, gq, yc))
+        y1lo = pt_one_percent(yc, uc, Ulo, False)
+        Yhi = a + cc * (y1hi - a); Ylo = a + cc * (y1lo - a)
+        bm = np.maximum(yc - Ylo, 0.0); dw = np.full(len(yc), np.inf)
+    bp = np.maximum(Yhi - yc, 0.0)                                       # item 7a: signed distance, clipped at 0
+    l_pt = SG.length(dw, th, dw * 30.0 if kind == "wall" else dw, bm, bp, 1.0, 1.0)
+    return (Ylo, Yhi), l_pt
+
+
+def code_layer(yc, uc, kind, Ulo, Uhi, th):
+    Ylo, Yhi = SG.edges(yc, uc, kind, Ulo, Uhi, SG.CONST["c"])
+    n = len(yc)
+    if kind == "wall":
+        dw = yc - yc[0]; dwp = dw * 30.0; bm = dw
+        bp = np.where(yc < Yhi, Yhi - yc, 0.0)
+    else:
+        dw = np.full(n, np.inf); dwp = dw
+        bm = (Yhi + yc) if kind == "symmetry" else np.where(yc > Ylo, yc - Ylo, 0.0)
+        bp = np.where(yc < Yhi, Yhi - yc, 0.0)
+    return (Ylo, Yhi), SG.length(dw, th, dwp, bm, bp, 1.0, 1.0)
+
+
+ywj = np.concatenate([[0.0], np.geomspace(0.2, 4e4, 399)])
+xwj = (ywj - 800.0) / (5e3 - 800.0)
+uwj = np.where(ywj < 800.0, (ywj / 800.0) ** (1 / 7), np.clip(1 - (np.maximum(xwj, 0) / 2.27) ** 1.5, 0, None) ** 2)
+ysym = np.linspace(0.0, 6.0, 601); ymix = np.linspace(-0.6, 0.6, 601)
+cases = [("boundary layer", "wall", np.linspace(0, 3, 601), lambda q: np.tanh(3.0 * q), 0.0, 1.0),
+         ("wall jet", "wall", ywj, lambda q: uwj, 0.0, 0.0),
+         ("wake", "symmetry", ysym, lambda q: 1 - 0.1 * np.clip(1 - (q / 2.27) ** 1.5, 0, None) ** 2, 0.0, 1.0),
+         ("jet", "symmetry", ysym, lambda q: 0.2 + np.exp(-np.log(2) * q**2), 0.0, 0.2),
+         ("mixing layer r 0.6", "stream", ymix, lambda q: 0.6 + 0.4 * 0.5 * (1 + np.tanh(q / 0.05)), 0.6, 1.0)]
+for name, kind, yc, uf, Ulo, Uhi in cases:
+    uc = uf(yc); th = np.clip(1.0 - yc / max(yc.max(), 1e-9), 0.0, None) if kind == "wall" else np.ones(len(yc))
+    (a1_, b1_), lc = code_layer(yc, uc, kind, Ulo, Uhi, th)
+    (a2_, b2_), lp = pt_layer(yc, uc, kind, Ulo, Uhi, th)
+    de = max(abs(b1_ - b2_), 0.0 if a1_ is None else abs(a1_ - a2_))
+    out_hi = yc >= b1_
+    emit(f"A9  {name:18s}: edges |PT - sigma.edges| = {de:.3e}; max |l_PT - l_code| = {float(np.max(np.abs(lp - lc))):.3e};"
+         f" l beyond the upper edge: max {float(np.max(lp[out_hi])) if out_hi.any() else 0.0:.1e} ({int(out_hi.sum())} nodes)")
+# similarity rows: x_e = c x01, chord through the axis, item 7a
+xi_ = np.linspace(0, 5, 1001); fG = np.exp(-np.log(2) * xi_**2) * (xi_ < 2.6)
+jj = int(np.argmax(fG < 0.01)); x01 = float(np.interp(0.01, [fG[jj], fG[jj - 1]], [xi_[jj], xi_[jj - 1]]))
+xe = SG.CONST["c"] * x01
+lc = SG.length(np.full(1001, np.inf), np.ones(1001), np.full(1001, np.inf), xe + xi_, np.maximum(xe - xi_, 0.0), 1.0, 1.0)
+lpt = SG.CONST["kappa"] * np.where(xi_ < xe, (xe + xi_) * (xe - xi_) / (2 * xe), 0.0)
+emit(f"A9  similarity (plane)  : max |l_PT - l_code| = {float(np.max(np.abs(lpt - lc))):.3e}; l beyond x_e: "
+     f"max {float(np.max(lc[xi_ >= xe])):.1e}")
 
 # ------------------------------------------------------------------------------------------------ Part B
 emit()
@@ -395,5 +493,62 @@ for cm, lab in ((cmax_a80, "A80"), (cmax_b5, "B5")):
         vals.append((cm * Wb, float(np.interp(cm * Wb, et, tau))))
     emit(f"B6  ZPG DNS, c = {cm:.3f} ({lab}): edge Y/delta_99 {min(v[0] for v in vals):.3f}-{max(v[0] for v in vals):.3f};"
          f" measured tau/tau_w at that edge {min(v[1] for v in vals):.3f}-{max(v[1] for v in vals):.3f} (today's edge 1.118)")
+
+# ---------------------------------------------------------------- Part B, revision 1 (judge findings 8, 9)
+emit()
+emit("PART B, revision 1: B6 over the whole B5 range, further conventions (judge findings 8, 9)")
+Yall = [ypoint(xx, np.sqrt(abs(np.interp(xx, uvp[:, 1], uvp[:, 2]))) / abs(np.polyval(np.polyder(cpl), xx)), False)
+        for xx in np.linspace(0.3, 1.3, 6)]
+cmax_all = max(Yall) / min(WID["plane_jet"]["W"], WID["gauss_plane"]["W"])
+vals = []
+for pth in sorted((DATA / "bl_dns").glob("vel_*_dns.prof")):
+    A = np.array([[float(v) for v in ln.split()] for ln in open(pth) if ln.strip() and not ln.startswith("%")])
+    et, uv_, dU = A[:, 0], A[:, 6], A[:, 12]
+    tau = dU - uv_; m = et <= 1.0
+    Wb = float(np.trapezoid(tau[m], et[m]) / tau[m].max())
+    vals.append((cmax_all * Wb, float(np.interp(cmax_all * Wb, et, tau))))
+emit(f"B6r largest c the plane jet admits over B5's whole range (xi 0.3-1.3): {cmax_all:.3f}; ZPG edge Y/delta_99 "
+     f"{min(v[0] for v in vals):.3f}-{max(v[0] for v in vals):.3f}; DNS tau/tau_w there {min(v[1] for v in vals):.3f}-"
+     f"{max(v[1] for v in vals):.3f}; ratio to the boundary layer's lower c bound (A85.B3) "
+     f"{0.9 * cP / max(q[1] for q in WBL) / cmax_all:.3f}")
+# B7 conventions
+WBLr = []
+for pth in sorted((DATA / "bl_dns").glob("vel_*_dns.prof")):
+    A = np.array([[float(v) for v in ln.split()] for ln in open(pth) if ln.strip() and not ln.startswith("%")])
+    et, uv_ = A[:, 0], -A[:, 6]; m = et <= 1.0
+    WBLr.append(float(np.trapezoid(uv_[m], et[m]) / uv_[m].max()))
+emit(f"B7  BL Reynolds-stress-only width: {min(WBLr):.3f}-{max(WBLr):.3f} delta_99 -> c {0.9 * cP / max(WBLr):.3f}-"
+     f"{1.1 * cP / min(WBLr):.3f} (plane jet {NEED['plane_jet'][0] / max(WID['plane_jet']['W'], WID['gauss_plane']['W']):.3f}-"
+     f"{NEED['plane_jet'][1] / min(WID['plane_jet']['W'], WID['gauss_plane']['W']):.3f})")
+trj = sim_stress("round_jet", f_rj); Wrp = float(np.trapezoid(trj, xg) / trj.max())
+emit(f"B7  round jet, planar (not r-weighted) stress width {Wrp:.3f}: c {NEED['round_jet'][0] / Wrp:.3f}-{NEED['round_jet'][1] / Wrp:.3f}")
+Wh = [0.5 * WML["W"], 0.5 * WML_meas]
+emit(f"B7  mixing layer, one-sided lobe (half the layer) width {min(Wh):.3f}-{max(Wh):.3f} delta_om: c "
+     f"{NEED['mixing'][0] / max(Wh):.3f}-{NEED['mixing'][1] / min(Wh):.3f}")
+tpj = sim_stress("plane_jet", f_pj); xm = float(xg[np.argmax(tpj)])
+emit(f"B7  anchor at the lobe's stress maximum: plane jet (max at xi {xm:.3f}) c "
+     f"{(NEED['plane_jet'][0] - xm) / WID['plane_jet']['W']:.3f}-{(NEED['plane_jet'][1] - xm) / WID['plane_jet']['W']:.3f};"
+     f" mixing layer (max at the centre) c {NEED['mixing'][0] / max(WML['W'], WML_meas):.3f}-{NEED['mixing'][1] / min(WML['W'], WML_meas):.3f};"
+     f" ZPG (max at the wall) c {0.9 * cP / max(q[1] for q in WBL):.3f}-{1.1 * cP / min(q[1] for q in WBL):.3f}")
+
+# T85.2 (rev 1): backward-facing step, measured length at the stress peak against PT's two readings (data only)
+emit()
+emit("T85.2 backward-facing step (Driver & Seegmiller 1985, alpha 0): measured l = sqrt(-uv)/|dU/dy| at the -uv peak,"
+     " against kappa d (reading B) and kappa H(d, Y - d) with Y = c x the 1% point above the peak (reading A)")
+rowsb = [r for r in csv.DictReader(ln for ln in open(DATA / "backstep_driver1985_profiles" / "profiles_alpha0.csv")
+                                   if not ln.startswith("#"))]
+for stn in sorted(set(int(r["station"]) for r in rowsb)):
+    rr_ = [r for r in rowsb if int(r["station"]) == stn]
+    xH = float(rr_[0]["x_H"]); Ue = float(rr_[0]["Ue_Uref"])
+    if xH < 0.5 or xH > 12:
+        continue
+    yb = np.array([float(r["y_H"]) for r in rr_]); Ub = np.array([float(r["U"]) for r in rr_])
+    uvb = np.array([float(r["uv"]) for r in rr_]); o = np.argsort(yb); yb, Ub, uvb = yb[o], Ub[o], uvb[o]
+    dUb = np.gradient(Ub, yb); i = int(np.argmax(-uvb))
+    lm = float(np.sqrt(max(-uvb[i], 0.0)) / abs(dUb[i]))
+    j = i + int(np.argmax(Ub[i:] >= 0.99 * Ue)) if (Ub[i:] >= 0.99 * Ue).any() else len(yb) - 1
+    Yb = cP * yb[j]; db = yb[i]; Hb = db * (Yb - db) / Yb if Yb > db else 0.0
+    emit(f"T85.2 x/H {xH:4.1f}: peak y/H {db:.2f}; l/H measured {lm:.3f}; reading B kappa d {kap * db:.3f} "
+         f"(ratio {lm / (kap * db):.2f}); reading A kappa H {kap * Hb:.3f} (ratio {lm / (kap * Hb):.2f})")
 
 (Path(__file__).with_suffix(".log")).write_text("\n".join(out) + "\n")

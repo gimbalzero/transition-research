@@ -14707,7 +14707,7 @@ report: the first-stored `D84_derivation_rev3.md` held rev2's text plus git outp
 quoting rev2); it was re-stored from the rev3 hand-back on 2026-12-18. D84 is not cited as an impossibility result.
 
 
-## D85 (2026-12-18). The Principle as one field object in 1-D, 2-D and 3-D, and a free-shear width reference with one constant. Paper first, helper session `claude/d85-principle-tensor-form` (coordinator's task; owner aim of 2026-12-18: a verified, machine-checked rule that can be adopted). Status: READY FOR THE JUDGE (DERIVATION). §0 frozen at 601e703 before any derivation text. Part A: the field form PT reduces exactly to today's Principle on every parallel and marched row (sympy and identity checks), except that today's edge needs a three-way anchor split (finding A-1); in a separated region PT hands the shear layer to the wall (L8). Part B: PAPER NEGATIVE (scoped to stress width, momentum width, vorticity thickness, half-width): no width constant serves free shear and the boundary layer together; the boundary layer rules it out closure-free (B6). No constant fitted; no solver run.
+## D85 (2026-12-18). The Principle as one field object in 1-D, 2-D and 3-D, and a free-shear width reference with one constant. Paper first, helper session `claude/d85-principle-tensor-form` (coordinator's task; owner aim of 2026-12-18: a verified, machine-checked rule that can be adopted). Status: REVISION 1 (§11), back to the judge. First DERIVATION report (`judge/D85_derivation.md`): Part A NOT UPHELD, Part B UPHELD WITH LIMITS. §0 frozen at 601e703 before any derivation text. Part A, as revised: PT, with item 7a (l = 0 beyond an edge), reproduces today's inputs on the parallel rows, and on one profile of each marched and similarity layer type (A9, zero difference). Today's edge needs a three-way anchor split (A-1, #119): R10/R11 not met. The separated-row reading is a fork; T85.2 (data) gives the same sign under both readings, and P3r (step x_r < 6.0) is conditional on A85.8. Part B: negative under A80, A85.B1 and A85.B3 only; not decided under A85.B2's whole range. No constant fitted; no solver run.
 
 ### 0. Freeze: question, success and failure (committed before the derivation; later sections change it only by a marked, dated amendment)
 
@@ -15034,3 +15034,119 @@ vorticity widths (the B1 Gaussian rows). No separated-row result for the Princip
 
 Not yet run. If (2) fails, name which of A85.2, A85.3, A85.6 breaks (a 2-D run with the exact 1-D τ̂ substituted
 separates A85.2 from the geometric ones). If (3) contradicts the sign, the §4 reading (A85.4, A85.5) is what broke.
+
+### 11. Revision 1 (2026-12-18), after judge report `judge/D85_derivation.md` (Part A NOT UPHELD, Part B UPHELD WITH LIMITS)
+
+§0 is unchanged. Items 1-9 of §4 stand except where amended here; where §4-§7 and this section disagree, this section
+holds. The check script gained the computed checks below (log lines A1c, A3d, A4m, A5m, A9, B6r, B7, T85.2); the
+tautological third A1 line was removed, and A7 now runs on the drivers' grids (`rans1d.grid`, the six pipe rows
+Re_τ 496-12055, still bit-identical, largest branch ratio 0.99999942).
+
+**11.1 Finding 1: l = 0 beyond each edge (new item 7a).** *Item 7a.* b− and b+ are signed distances along the chord
+to the bound on each side, negative when that bound lies between x and the chord's end, and each is clipped at zero
+before H is taken. So l = 0 at every point beyond an edge, as in the code (`np.where(y < Yhi, Yhi − y, 0.0)` in
+`march.geometry`, `max(x_e − ξ, 0)` in `similarity`; registry `principle.json`, "l = 0 beyond a turbulent edge",
+chosen). *Check A9.* Items 7a and 9 were transcribed from the text into the script and run on one profile of each
+layer type: a boundary layer, the scorecard's wall-jet start profile, a wake, a jet with co-flow, and a mixing layer
+at r 0.6, plus the plane similarity form. Against `sigma.edges` and `march.geometry`'s arrays fed to `sigma.length`,
+the edges and the length arrays agree with zero difference, and l = 0 at every node beyond the upper edge. This is a
+witness on one profile per type, not a proof for every state the drivers visit. *Claim A85-R, restated.* With item 7a,
+PT's items reproduce the code's inputs on the parallel rows (E85.1-E85.7, A5, A7) and, on the profiles of A9, on the
+marched and similarity layer types. Bit-identity of the drivers' outputs remains an implementation duty, as in §4.
+
+**11.2 Finding 7: the remaining checks are now computed.**
+- A4m: the field τ_F (trapezoid of f from τ_w) against `sigma.balance_stress` on a synthetic marched state: zero
+  difference.
+- A5m: one wall and a stress that changes sign. 36 of 301 nodes are valid, and the fallback gives the wall all 301
+  (`sigma.march`: all).
+- A1c: the right singular vector of ∇U for U(y)e_x is e_y (symbolic).
+- A3d: the area Jacobian of a round-jet edge cylinder is (Y − d)/Y = r/Y, the code's rb (symbolic).
+- The code's rb = 1 on planar marched layers is exact only when the edge is flat. That holds in the thin-layer limit,
+  but not on a curved edge in a 2-D field. This is new assumption **A85.7** (#118).
+- PT now has a draft registry, `constants/drafts/d85_principle_pt.json`, with the §6 items, item 7a and the numerical
+  tie rules.
+
+**11.3 Finding 6: A-1 is a ledger row (#119), and no R10 or R11 claim is made.** The three-way anchor split of item 9
+is the kind of per-geometry choice that R10 and R11 exclude. PT as frozen therefore does not satisfy R10 or R11, and
+D85 may not be cited as R11 compliance. What D85 shows is narrower: the field definitions reproduce today's inputs,
+and today's edge is the one input whose reproduction needs a split.
+
+**11.4 Findings 2, 3 and 5: the separated rows.**
+- *The fork is declared.* Item 9 builds an edge only where a chord end "faces a stream". In the step, the hill and
+  the hump the flow is internal (top wall). Above the shear layer the chord can be read in two ways:
+  - **Reading A**: it leaves the turbulent region into the irrotational core, which counts as the stream, so an edge
+    exists and l ≈ κ H(d, Y − d).
+  - **Reading B**: it ends on a non-owning wall or a slip surface, so b+ = ∞, H = d, and in the shear layer, where
+    τ̂ ≫ 1, l ≈ κ D d, a plain wall-distance length.
+
+  Item 9's words do not decide between them, so this is a fork, not a derivation.
+- *Finding 3 is accepted.*
+  - Under reading A, wall ownership in the shear layer is nominal (the edge sets the length), and the claimed
+    inheritance of L8 is withdrawn.
+  - Under reading B, the length is a wall-distance form in the separated shear layer, and L8 applies directly.
+- *Named assumption test T85.2* (data only, Driver & Seegmiller 1985, α = 0, LDV profiles). At the −uv peak of each
+  station from x/H 1 to 12, the measured l = √(−uv)/|dU/dy| was compared with both readings evaluated on the measured
+  profile (D ≈ 1 there). Over x/H 1-4, the first two thirds of the bubble, the measured length is 0.11-0.60 of
+  reading B's κd and 0.16-0.71 of reading A's κH. Over x/H 5-12 it is 0.70-1.23 of κd and 0.82-1.37 of κH. Both
+  readings therefore over-state the shear-layer length early in the bubble, by up to a factor 9 (B) or 6 (A), and the
+  sign of the error is the same under both.
+- *Assumption A85.8 (#120).* A closure whose mixing length in the separated shear layer exceeds the measured one over
+  the first two thirds of the bubble, and is near it afterwards, spreads the layer too fast and reattaches early. It
+  is a monotone-response assumption, not derived here.
+- *The old P3-P6 are withdrawn.* P3-P5 predicted bubbles that were too long, P6 an early separation of the NACA 4412.
+  None was ever evaluated. The P3 sign is reversed below, after reading T85.2's data and before any solver run (SEEN,
+  §11.7). P6 rested on the attached-layer groups G1/G2, not on §4, as the judge found. No sign is now claimed for the
+  hill, the hump, the NACA 4412 or the cylinder: no data test of the separated-layer length was run for them.
+- **P3r (frozen).** For the backward-facing step under either reading, PT gives x_r below its band (x_r < 6.0 step
+  heights), conditional on T85.2 and A85.8.
+  - It tests the law. If PT run on two grids gives x_r ≥ 6.0, then either PT's separated-layer behaviour or A85.8 is
+    wrong for PT, and D85's reading of what PT computes there is refuted. If x_r < 6.0, PT fails the row in the
+    predicted direction, which counts against the law on that row.
+  - Uncertainties: prediction, sign only, no magnitude; numerical, the two-grid check; measurement, ±0.10 H in the
+    band.
+  - Whether the reference models fall below 6.0 on this case is not committed here (not checked), so P3r is not
+    claimed to separate PT from them.
+
+**11.5 Finding 4: one band for P2, with its budget.** **P2r (frozen; replaces P2 and the 0.5% sentence of §7).**
+- *Statement:* every parallel row run in 2-D and 3-D periodic boxes has |C_f(2-D or 3-D) − C_f(1-D)|/C_f(1-D) ≤ 2.5%.
+- *Budget:* 2% is the project's two-grid convergence criterion, applied to the multi-D value, and 0.5% is the
+  solver-to-solver term (SU2 against the in-house solvers, solver audit).
+- *What it tests:* the implementation and R11's dimension check. A85.2, A85.3 and A85.6 are exact for parallel flow,
+  so a failure names the discretisation or the implementation, not the law. The §7 attribution to those assumptions
+  is withdrawn.
+- *Removed:* the §7 rows for 2-D elliptic boundary layers (1%) and 2-D free shear (2%). They are expectations with no
+  falsifier and are no longer predictions.
+
+**11.6 Findings 8 and 9: Part B rescoped.**
+- *B6r.* Over A85.B2's whole range (ξ 0.3-1.3) the plane jet admits c up to 1.605. The boundary-layer edge then lies
+  at 0.92-0.98 δ₉₉, where the DNS stress is 0.08-0.10 τ_w, and the gap to the lower end of A85.B3's boundary-layer
+  interval is only 2.5%.
+- *What survives and what is withdrawn.* Under A85.B2 the negative is not decisive: 2.5% is inside A85.B3's own
+  arbitrary ±10%. It holds under A80 together with A85.B1 and A85.B3. "Closure-free" and "no mapping assumption
+  beyond A85.B1" are withdrawn: B6 needs A80 or B5's core choice, plus A85.B1 for the boundary-layer stress shape.
+  It also shows a mismatch in the stress profile, not a computed change of row mark.
+- *B7, further conventions, all under A80:*
+
+| Convention | Needed c |
+|---|---|
+| Boundary layer, Reynolds-stress-only width | 1.62-2.17 (the same picture as the total stress) |
+| Round jet, planar instead of r-weighted width | 1.54-1.67 (further from the plane jet's 1.08-1.15) |
+| Mixing layer, one-sided lobe | 2.12-3.42 (moves towards the boundary layer, away from the jets) |
+| Anchor at the lobe's stress maximum | plane jet 0.50-0.55, mixing layer 1.06-1.71, boundary layer 1.64-2.14 (worse) |
+
+  Nonlinear width-to-edge maps: on a self-similar layer the width is the only length, so R3 (no hidden scale) forces
+  Y ∝ width. A nonlinear map needs a second length, which a one-constant form does not have. The wall jet, named in
+  §0's criterion, was not computed. It stays open.
+- *Claim B, restated.* Under A80, A85.B1 and A85.B3, none of the examined widths (stress, momentum, vorticity,
+  half-width), in any of the examined conventions (item-9 anchors, lobe-maximum anchor, one- or two-sided lobes, planar
+  or r-weighted, total or Reynolds stress), gives one c across the four free-shear types and the ZPG boundary layer.
+  Under A85.B2's whole range the decision rests on A85.B3's tolerance and is not made. B remains stopped: no constant
+  is fitted.
+
+**11.7 SEEN (additions).** Before §11.4: the judge report, the Driver & Seegmiller LDV profiles and T85.2's numbers
+(computed in this revision), and `data/backstep_driver1985/README.md`. No Principle or PT run on any separated row
+exists.
+
+**11.8 Ledger.** #118 A85.7 (planar edges flat: J_b = 1 on marched layers, thin-layer limit), #119 A-1 (today's edge
+needs a three-way anchor split; R10/R11 not met), #120 A85.8 (monotone response of reattachment to the separated
+shear layer's length).

@@ -1,7 +1,7 @@
 PART A: exact reductions of the field form
 A1  parallel planar U(y): 2 S:S - U'^2 = 0
 A1  axial U(r), r = sqrt(y^2+z^2): 2 S:S - U'(r)^2 = 0
-A1  shear component 2 S_xy of U(y): True
+A1c cross-layer direction (rev 1): right singular vector of grad U for U(y) e_x is e_y: True
 A2  d+ sqrt(tau_F/tau_w) - d sqrt(tau_F)/nu = 0
 A3  pipe: lap(R - r) + 1/r = 0
 A3  pipe: J(d) - (R - d)/R = 0
@@ -25,11 +25,22 @@ A6  no edge (chord ends at a non-owning wall or a free-slip surface): lim H(d, b
 A6  plane Couette if the far wall were a bound: H(d, 2h-d)/d - (1 - d/(2h)) = 0   (< 1: it would change Couette, so a non-owning wall is not a bound)
 A7  d/deta [ln(1-eta/2) - p ln(1-eta)] = -(eta*p - eta - 2*p + 1)/((eta - 2)*(eta - 1))
 A7  numerator check: numer - ((2p-1) + eta(1-p)) = 0
-A7  pipe, p = 0.639: sigma.length with chord to the far side of the owning wall bit-identical to the code: True
-A7  pipe, max of first/second branch over the grids (must be < 1): 0.999999405980
+A7  pipe rows (rans1d.grid, Re_tau 496-12055), p = 0.639: sigma.length with chord to the far side of the owning wall bit-identical to the code: True
+A7  pipe, max of first/second branch over the grids (must be < 1): 0.999999423473
 A8  edge with anchor a: dY/da = 1 - c ; Y(a1) - Y(a2) = -(a1 - a2)*(c - 1)
 A8  residual dY/da - (1 - c) = 0
 A8  wall jet: anchor at the velocity maximum y_m instead of the wall: Y - Y_code = -y_m*(c - 1); with c = 1.118: -0.118 y_m
+
+PART A, revision 1 (judge report D85_derivation.md, findings 1 and 7): computed checks
+A3d round-jet edge cylinder: J_b(d) - (Y - d)/Y = 0   (= r/Y, the code's rb)
+A4m marched layer: max |tau_F(field) - sigma.balance_stress| = 0.000e+00
+A5m one wall, stress with a sign change: valid nodes 36 of 301; nodes owned by the wall 301 of 301 (sigma.march: all)
+A9  boundary layer    : edges |PT - sigma.edges| = 0.000e+00; max |l_PT - l_code| = 0.000e+00; l beyond the upper edge: max 0.0e+00 (403 nodes)
+A9  wall jet          : edges |PT - sigma.edges| = 0.000e+00; max |l_PT - l_code| = 0.000e+00; l beyond the upper edge: max 0.0e+00 (43 nodes)
+A9  wake              : edges |PT - sigma.edges| = 0.000e+00; max |l_PT - l_code| = 0.000e+00; l beyond the upper edge: max 0.0e+00 (364 nodes)
+A9  jet               : edges |PT - sigma.edges| = 0.000e+00; max |l_PT - l_code| = 0.000e+00; l beyond the upper edge: max 0.0e+00 (312 nodes)
+A9  mixing layer r 0.6: edges |PT - sigma.edges| = 0.000e+00; max |l_PT - l_code| = 0.000e+00; l beyond the upper edge: max 0.0e+00 (236 nodes)
+A9  similarity (plane)  : max |l_PT - l_code| = 0.000e+00; l beyond x_e: max 0.0e+00
 
 PART B: T85.1, width functionals on measured states (data only, no solver)
 B1  widths of one side, units y_1/2 (W: stress width int|tau|/max|tau|, r-weighted equivalent radius for the round jet; theta: int g(1-g), g the normalised velocity; d_om: Delta U / max|dU/dn|)
@@ -74,3 +85,26 @@ B5  xi 1.3: plane Y 1.916; round Y 2.241 (with (r/Y)^q), 2.051 (without); ratio 
 B6  largest c the plane jet admits (stress width): 1.149 (A80 mapping), 1.227 (B5, core xi 0.5-0.9)
 B6  ZPG DNS, c = 1.149 (A80): edge Y/delta_99 0.660-0.703; measured tau/tau_w at that edge 0.402-0.413 (today's edge 1.118)
 B6  ZPG DNS, c = 1.227 (B5): edge Y/delta_99 0.704-0.751; measured tau/tau_w at that edge 0.342-0.349 (today's edge 1.118)
+
+PART B, revision 1: B6 over the whole B5 range, further conventions (judge findings 8, 9)
+B6r largest c the plane jet admits over B5's whole range (xi 0.3-1.3): 1.605; ZPG edge Y/delta_99 0.921-0.982; DNS tau/tau_w there 0.079-0.103; ratio to the boundary layer's lower c bound (A85.B3) 1.025
+B7  BL Reynolds-stress-only width: 0.568-0.621 delta_99 -> c 1.621-2.165 (plane jet 1.081-1.149)
+B7  round jet, planar (not r-weighted) stress width 1.329: c 1.535-1.670
+B7  mixing layer, one-sided lobe (half the layer) width 0.418-0.500 delta_om: c 2.120-3.418
+B7  anchor at the lobe's stress maximum: plane jet (max at xi 0.743) c 0.499-0.554; mixing layer (max at the centre) c 1.060-1.709; ZPG (max at the wall) c 1.644-2.142
+
+T85.2 backward-facing step (Driver & Seegmiller 1985, alpha 0): measured l = sqrt(-uv)/|dU/dy| at the -uv peak, against kappa d (reading B) and kappa H(d, Y - d) with Y = c x the 1% point above the peak (reading A)
+T85.2 x/H  1.0: peak y/H 0.90; l/H measured 0.038; reading B kappa d 0.361 (ratio 0.11); reading A kappa H 0.240 (ratio 0.16)
+T85.2 x/H  1.5: peak y/H 0.90; l/H measured 0.048; reading B kappa d 0.361 (ratio 0.13); reading A kappa H 0.240 (ratio 0.20)
+T85.2 x/H  2.0: peak y/H 0.90; l/H measured 0.058; reading B kappa d 0.361 (ratio 0.16); reading A kappa H 0.240 (ratio 0.24)
+T85.2 x/H  2.5: peak y/H 0.60; l/H measured 0.072; reading B kappa d 0.241 (ratio 0.30); reading A kappa H 0.187 (ratio 0.39)
+T85.2 x/H  3.0: peak y/H 0.50; l/H measured 0.088; reading B kappa d 0.201 (ratio 0.44); reading A kappa H 0.163 (ratio 0.54)
+T85.2 x/H  4.0: peak y/H 0.40; l/H measured 0.097; reading B kappa d 0.160 (ratio 0.60); reading A kappa H 0.136 (ratio 0.71)
+T85.2 x/H  5.0: peak y/H 0.30; l/H measured 0.120; reading B kappa d 0.120 (ratio 1.00); reading A kappa H 0.109 (ratio 1.11)
+T85.2 x/H  5.5: peak y/H 0.30; l/H measured 0.130; reading B kappa d 0.120 (ratio 1.08); reading A kappa H 0.109 (ratio 1.19)
+T85.2 x/H  6.0: peak y/H 0.50; l/H measured 0.141; reading B kappa d 0.201 (ratio 0.70); reading A kappa H 0.172 (ratio 0.82)
+T85.2 x/H  6.5: peak y/H 0.50; l/H measured 0.154; reading B kappa d 0.201 (ratio 0.77); reading A kappa H 0.176 (ratio 0.87)
+T85.2 x/H  7.0: peak y/H 0.40; l/H measured 0.167; reading B kappa d 0.160 (ratio 1.04); reading A kappa H 0.144 (ratio 1.16)
+T85.2 x/H  8.0: peak y/H 0.40; l/H measured 0.198; reading B kappa d 0.160 (ratio 1.23); reading A kappa H 0.144 (ratio 1.37)
+T85.2 x/H 10.0: peak y/H 0.60; l/H measured 0.194; reading B kappa d 0.241 (ratio 0.81); reading A kappa H 0.205 (ratio 0.95)
+T85.2 x/H 12.0: peak y/H 0.70; l/H measured 0.205; reading B kappa d 0.281 (ratio 0.73); reading A kappa H 0.226 (ratio 0.91)
