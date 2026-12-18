@@ -23,6 +23,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D82](D82.json) | partial: missing CLOSED (section 12): coefficients fitted by owner ruling; P82 and P82r withdrawn, never evaluated; only E82.1-5 and S1 stand; route statements are paper claims | 0 | 7 | 0 | 0 | 9 | 2 | 0 / 0 / 2 |
 | [D83](D83.json) | partial: missing E83.3, E83.4, E83.6 and E83.8 are paper arguments; E83.5 is symbolic in the poloidal-toroidal basis, its reduction of the certificate to 'Lam maps V into V' (the (u, q) parametrisation and the boundary term) is paper; the true robust threshold of the feedback class (below the certificate) is not claimed. Judge DERIVATION: SOUND WITH LIMITS (judge/D83_derivation_rev1.md); fixes 1-4 applied. Derivative-weighted lossless forms (helicity) not examined; E83.2 is sufficiency only. P83 pass is bookkeeping, not an experimental test. | 0 | 3 | 1 | 1 | 4 | 0 | 2 / 0 / 0 |
 | [D84](D84.json) | partial: missing Judge DERIVATION rev1 SOUND WITH LIMITS (judge/D84_derivation_rev1.md); fixes 1-7 applied in D84 §12. The theorem (D84.T), the near-wall orders (E84.4b), the structural absence of diffusion coefficients from homogeneous states and the RDT-blocking reason are paper arguments; A84.1 is checked on two witnesses only; F4 is restricted to Rotta + IP members and checked algebraically, not solved at a wall; F3a has no solved standard member; Hunt-Graham blocking, inhomogeneous-shear RDT and flux realizability are not covered; the RNG constants are recalled, not read. Judge rev2 SOUND WITH LIMITS (judge/D84_derivation_rev2.md), fixes 1-6 in D84 §13 (F4 at paper level; wall-reflection members not covered; SSG and TCL undecided; joint sigma*=sigma family on one grid only). Second-opinion judge pending. | 0 | 8 | 3 | 3 | 1 | 0 | 0 / 0 / 0 |
+| [D85](D85.json) | partial: missing paper rows (fork of section 11.4, finding A-1, Part B mechanism and the R3 argument on nonlinear maps) are checked only by the judge; A9 is a witness on one profile per layer type, not the drivers' states; bit-identity of driver outputs is an implementation duty; the wall jet in Part B is not computed; P2-P6 withdrawn in revision 1; item 7a off the chord is OPEN (section 12.3); A9 shows edges and b+- agree, not an independent evaluation of the length formula; A5m withdrawn (cannot fail); P3rA withdrawn to OPEN; reading B's 2-D forks are pinned at GATE (section 12.9 item 5) | 0 | 18 | 14 | 0 | 14 | 2 | 0 / 0 / 9 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -317,6 +318,68 @@ lemmas. Read the `paper` column and the coverage column first.
 | D84.DL | exact | symbolic | yes | Dilation lemma, symbolic part: in 1-D, with no mean shear, no wall, nu negligible, the frame moving with the uniform mean velocity and no cross-diffusion term, the k-eps and k-omega residuals and the Daly-Harlow epsilon-diffusion term are invariant under x -> sqrt(lambda) x with every diffusion coefficient scaled by lambda. |
 | D84.DLc | exact | paper | no | Dilation lemma, consequences (paper): conditions on shear-free, wall-free flows (front existence and exponents, patch decay exponents and integral invariants, conservation of divergence-form transport) see only ratios of diffusion coefficients, never their common level. |
 | D84.RNG | conditional | numeric | no | E84.1 evaluated at the RNG 1986 constants as recalled (not read from the paper) gives kappa = 0.371, consistent with the quoted 0.372 and the judge's 0.370; the recalled constants are unverified. |
+
+## D85
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D85.E1a | exact | symbolic | yes | E85.1: 2S:S = U'(y)^2 for a parallel planar flow. |
+| D85.E1b | exact | symbolic | yes | E85.1: 2S:S = U'(r)^2 for an axial flow U(r). |
+| D85.E2 | exact | symbolic | yes | E85.2: d+ sqrt(tau_hat) = d sqrt/tau_F//nu (the wall stress cancels). |
+| D85.E3a | exact | symbolic | yes | E85.3: pipe area Jacobian J = (R - d)/R = r/R. |
+| D85.E3b | exact | symbolic | yes | E85.3: convex cylinder J = (a + d)/a = r/a. |
+| D85.E3c | exact | symbolic | yes | E85.3: lap(R - r) = -1/r (distance field of a pipe). |
+| D85.E4a | exact | symbolic | yes | E85.4: channel/open channel tau_F = tau_w (1 - d/h). |
+| D85.E4b | exact | symbolic | yes | E85.4: plane Couette tau_F = tau_w. |
+| D85.E4c | exact | symbolic | yes | E85.4: Couette-Poiseuille tau_F = t0 + g d. |
+| D85.E4d | exact | symbolic | yes | E85.4: pipe flux form J tau_F = tau_w + int J f ds gives tau_w r/R. |
+| D85.E4e | exact | symbolic | yes | E85.4: tau_w r/R satisfies the pipe's exact balance. |
+| D85.E5 | exact | numeric | no | E85.5: the field ownership rule (with the driver's numerical tie rules) gives the same owner index as sigma.parallel on 404 stress profiles (a witness, not a proof for all grids). |
+| D85.E6a | exact | symbolic | yes | E85.6: symmetric chord H(Y+xi, Y-xi) = (Y^2 - xi^2)/(2Y). |
+| D85.E6b | exact | symbolic | yes | E85.6: wall-layer chord H(d, Y - d) = d (Y - d)/Y. |
+| D85.E6c | exact | symbolic | yes | E85.6: H(d, b) tends to d as b tends to infinity (no edge). |
+| D85.E7a | exact | symbolic | yes | E85.7: the derivative numerator of ln(1-eta/2) - p ln(1-eta) is (2p-1) + eta(1-p), positive for 1/2 < p < 1. |
+| D85.E7b | exact | numeric | no | E85.7: with p = 0.639, sigma.length with the pipe chord to the far side of the owning wall is bit-identical to the code on the six pipe rows' grids (rans1d.grid). |
+| D85.E8 | exact | symbolic | yes | E85.8: the edge Y = a + c (y1 - a) depends on its anchor a unless c = 1 (dY/da = 1 - c). |
+| D85.A85.1 | assumption |  | no | A85.1: deviatoric Reynolds stress 2 nu_t S, /S/ = sqrt(2 S:S) (Boussinesq; strain rather than vorticity is a chosen structure). |
+| D85.A85.2 | assumption |  | no | A85.2: forcing-set traction = ray integral of the closure-free f with tangential stress derivatives dropped. |
+| D85.A85.3 | assumption |  | no | A85.3: the straight wall-normal ray is the path along which a wall's stress is carried. |
+| D85.A85.4 | assumption |  | no | A85.4: ownership by the sign of the carried traction, nearest valid wall, else the nearest wall with nonzero stress. |
+| D85.A85.5 | assumption |  | no | A85.5: chord bounds are the edges and the owning wall only; a non-owning wall ends the chord at infinity. |
+| D85.A85.6 | assumption |  | no | A85.6: the cross-layer direction is the right singular vector of grad U. |
+| D85.A85.B1 | assumption |  | no | A85.B1: a passing rule's mean shape lies in the measured shape spread, so widths may be read on measured shapes. |
+| D85.A85.B2 | assumption |  | no | A85.B2: the needed edge may be read pointwise from the measured mixing length against the Principle's length shape. |
+| D85.A85.B3 | assumption |  | no | A85.B3: a boundary-layer edge within +-10% of 1.118 delta_99 keeps the boundary-layer marks. |
+| D85.A80 | assumption |  | no | A80: first-order mapping: needed edge = needed length factor x the Principle's own edge (inherited from D64). |
+| D85.principle-c1 | assumption |  | no | principle-c1: kappa 0.401, A 25.2, p 0.639, q 0.352, c 1.118 and the damping exponent 1/2 are fitted constants (unchanged). |
+| D85.O1 | observation |  | yes | ZPG DNS (Schlatter & Orlu), Re_theta 670-4060: the total-stress width W = int tau / max tau from the wall to delta_99 is 0.574-0.612 delta_99 (stations 670 and 4060 shown). |
+| D85.B6a | conditional | numeric | no | B6: the largest stress-width constant the plane jet admits is 1.149 under A80. |
+| D85.B6b | conditional | numeric | no | B6 (rev 1 wording): with c = 1.227, the largest stress-width constant the plane jet admits in B5's core (xi 0.5-0.9), the ZPG edge would lie at 0.704-0.751 delta_99, where the DNS total stress is at least 0.342 tau_w. Conditional on A85.B2's core choice and A85.B1; not closure-free; over B5's whole range see B6r. |
+| D85.B4 | conditional | numeric | no | B4: with the stress width, the common interval of c over plane jet, round jet, wake, mixing layer and the ZPG boundary layer is empty (gap ratio 1.431). |
+| D85.P2 | prediction | withdrawn | no | Parallel rows in 2-D and 3-D: C_f within 2% of the 1-D value after the two-grid check (pass band: largest relative difference in percent, max 2). |
+| D85.P3 | prediction | withdrawn | no | Backward-facing step: x_r above its band (> 6.6 step heights). |
+| D85.P4 | prediction | withdrawn | no | Periodic hill: x_reat above its band (> 4.8). |
+| D85.P5 | prediction | withdrawn | no | NASA hump: bubble longer than its band (> 0.49). |
+| D85.P6 | prediction | withdrawn | no | NACA 4412: separation upstream of its band (x_sep < 0.78). |
+| D85.A1c | exact | symbolic | yes | Rev 1: the right singular vector of grad U for U(y) e_x is e_y. |
+| D85.A3d | exact | symbolic | yes | Rev 1: the area Jacobian of a round-jet edge cylinder is (Y - d)/Y = r/Y. |
+| D85.A4m | exact | numeric | no | Rev 1: the field tau_F equals sigma.balance_stress on a synthetic marched state (a witness). |
+| D85.A9bl | exact | numeric | no | Rev 1: items 7a and 9 reproduce sigma.edges and the marched length on a boundary-layer profile (a witness). |
+| D85.A9wj | exact | numeric | no | Rev 1: the same on the wall-jet start profile. |
+| D85.A9wk | exact | numeric | no | Rev 1: the same on a wake profile. |
+| D85.A9jt | exact | numeric | no | Rev 1: the same on a jet profile with co-flow. |
+| D85.A9ml | exact | numeric | no | Rev 1: the same on a two-stream mixing-layer profile (r 0.6). |
+| D85.A9sim | exact | numeric | no | Rev 1: the same on the plane similarity form, with l = 0 beyond x_e. |
+| D85.B6r | conditional | numeric | no | B6r (rev 1): over B5's whole range the plane jet admits c up to 1.605; the ZPG edge then lies at 0.92-0.98 delta_99 and the gap to A85.B3's boundary-layer interval is only 2.5%: not decisive under A85.B2. |
+| D85.O2 | observation |  | yes | T85.2: at x/H 1.0 on the Driver & Seegmiller step (alpha 0), the measured mixing length at the -uv peak is 0.11 of kappa d (reading B). |
+| D85.A85.7 | assumption |  | no | A85.7: planar edges are flat: J_b = 1 on planar marched layers (thin-layer limit). |
+| D85.A-1 | assumption |  | no | A-1: today's edge needs a three-way anchor split; R10/R11 not met by PT. |
+| D85.A85.8 | assumption |  | no | A85.8: monotone response: excess separated-shear-layer length early in the bubble gives early reattachment. |
+| D85.P2r | prediction | untested | no | Rev 1: every parallel row in 2-D and 3-D periodic boxes has /C_f(multi-D) - C_f(1-D)//C_f(1-D) <= 2.5% (budget 2% two-grid plus 0.5% solver); tests the implementation and R11's dimension check, not the law. |
+| D85.P3r | prediction | withdrawn | no | Rev 1: backward-facing step, PT under either reading gives x_r below its band (< 6.0 step heights), conditional on T85.2 and A85.8. Superseded by P3rB and P3rA (revision 2, section 12.4): relabelled an assumption test of A85.8. |
+| D85.A5g | exact | numeric | no | Rev 2: the general field-owner function (continuum rule, tie nodes excluded) matches sigma.parallel on 60 two-wall linear stress profiles (a witness). |
+| D85.P3rB | prediction | untested | no | Rev 2, assumption test of A85.8 (with T85.2), not a law test: under reading B, PT's backward-facing-step x_r/H < 6 on two grids agreeing within 2% (a third grid if they disagree or straddle 6; otherwise NO VERDICT). Blind to PT's output only. Booking (section 12.9): a hold = PT fails the step row in the predicted direction under reading B, consistent with but not confirming A85.8; GATE pins the forks of 12.9 item 5. |
+| D85.P3rA | prediction | withdrawn | no | Rev 2: the same under reading A; frozen but not runnable until the off-chord definition of item 7a (section 12.3) is committed. Withdrawn in section 12.9: moved to OPEN until item 7a off the chord is committed. |
 
 ## wake_proof
 

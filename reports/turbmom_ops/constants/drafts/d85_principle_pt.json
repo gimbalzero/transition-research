@@ -1,0 +1,114 @@
+{
+ "label": "D85 Principle tensor form PT (DRAFT, paper only, revision 1)",
+ "note": "Draft registry for D85's field form PT (items 1-9 and 7a of reports/turbmom_derivations.md D85 §4 and §11). In constants/drafts/ because PT has no code path yet. Counts: fitted 6 (principle-c1, unchanged); exact 1 (geometric Jacobian); numerical 2 (tie rules and the 1e-9 threshold, copied from sigma.parallel); chosen 9. Part B fitted nothing (stopped).",
+ "entries": [
+  {
+   "name": "kappa",
+   "value": 0.401,
+   "class": "fitted",
+   "source": "principle-c1, unchanged (constants/principle.json); D85 adds no fitted number"
+  },
+  {
+   "name": "A",
+   "value": 25.2,
+   "class": "fitted",
+   "source": "principle-c1, unchanged (constants/principle.json); D85 adds no fitted number"
+  },
+  {
+   "name": "p",
+   "value": 0.639,
+   "class": "fitted",
+   "source": "principle-c1, unchanged (constants/principle.json); D85 adds no fitted number"
+  },
+  {
+   "name": "q",
+   "value": 0.352,
+   "class": "fitted",
+   "source": "principle-c1, unchanged (constants/principle.json); D85 adds no fitted number"
+  },
+  {
+   "name": "c",
+   "value": 1.118,
+   "class": "fitted",
+   "source": "principle-c1, unchanged (constants/principle.json); D85 adds no fitted number"
+  },
+  {
+   "name": "damping exponent on tau_hat",
+   "value": 0.5,
+   "class": "fitted",
+   "source": "principle-c1, unchanged (constants/principle.json); D85 adds no fitted number"
+  },
+  {
+   "name": "strain invariant |S| = sqrt(2 S:S) (rather than |omega|)",
+   "value": null,
+   "class": "chosen",
+   "source": "D85 A85.1; equals |dU/dy| on every 1-D row (E85.1)"
+  },
+  {
+   "name": "area Jacobian J = exp(int lap(d) ds) for r/r_w and r/r_b",
+   "value": null,
+   "class": "exact",
+   "source": "geometry; D85 E85.3, A3d"
+  },
+  {
+   "name": "tau_F flux form along the wall normal",
+   "value": null,
+   "class": "chosen",
+   "source": "exact for parallel flow (E85.4, A4m); thin-layer assumption A85.2 elsewhere"
+  },
+  {
+   "name": "ownership by the sign of the carried traction, nearest valid wall, fallback nearest wall with nonzero stress",
+   "value": null,
+   "class": "chosen",
+   "source": "D85 A85.4; reproduces sigma.parallel and sigma.march (E85.5, A5, A5m)"
+  },
+  {
+   "name": "zero wall stress threshold",
+   "value": 1e-09,
+   "class": "numerical",
+   "source": "copied from sigma.parallel (tw_hi <= 1e-9 tw_lo); D85 A5"
+  },
+  {
+   "name": "crossing-node rule and equidistant-node rule",
+   "value": null,
+   "class": "numerical",
+   "source": "copied from sigma.parallel; D85 A5 (0 mismatches on 404 profiles)"
+  },
+  {
+   "name": "non-owning wall or free-slip surface ends a chord at infinity",
+   "value": null,
+   "class": "chosen",
+   "source": "D85 A85.5, E85.6 (needed for plane Couette)"
+  },
+  {
+   "name": "cross-layer direction: right singular vector of grad U",
+   "value": null,
+   "class": "chosen",
+   "source": "D85 A85.6, A1c"
+  },
+  {
+   "name": "l = 0 beyond a turbulent edge (signed chord distances clipped at 0, item 7a)",
+   "value": null,
+   "class": "chosen",
+   "source": "D85 rev 1 §11.1; as in constants/principle.json; A9"
+  },
+  {
+   "name": "edge: 1% of the maximum |U - U_s| along the chord",
+   "value": 0.01,
+   "class": "chosen",
+   "source": "today's edge (sigma.edges); D85 item 9"
+  },
+  {
+   "name": "edge anchor three-way split (owning wall / interior extremum / halfway point)",
+   "value": null,
+   "class": "chosen",
+   "source": "D85 finding A-1, ledger #119; R10/R11 not met"
+  },
+  {
+   "name": "J_b of the nearest bound; planar edges flat (J_b = 1 on marched planar layers)",
+   "value": null,
+   "class": "chosen",
+   "source": "D85 item 6; A85.7 (#118)"
+  }
+ ]
+}
