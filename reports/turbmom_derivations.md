@@ -13551,3 +13551,12 @@ not change any outcome: the channel row was already NO VERDICT by rule 1, since 
 (R2_a, 32586) and Jb (R2_b, 32069) are all bad (positivity clip of k inside W). Its result file records the stop as
 its `bad` reason, so the frozen decision script reads the row exactly as it would have (rule 1); the checkpoint is
 kept, so the job can be finished later from t 182. Nothing else changed.
+
+**D81 §10.4 run note 3 (2026-12-18 00:35 UTC; disclosed deviation, owner decision).** From this time the remaining
+K2c jobs (the Couette row and its controls) run on the optional C++ backend of `flow3d_rans` (merged at ecdcb38 from
+claude/flow3d-cpp; `TURBMOM_FLOW3D_BACKEND=cpp`, one thread per job), resuming from their Python-path checkpoints.
+The backend changes no equation, number or option; its committed check
+(`validation/turbmom_flow3d_rans_fast_check.py`) shows it agrees with the Python path to within twice the Python
+path's own round-off floor over 200 steps (channel R1 6.6e-10 against a floor of 8.1e-10; Couette R1 1.7e-12 against
+7.2e-12), with bit-identical resume. Results are therefore not bit-identical to an all-Python run; differences of that
+size are far below every K2c tolerance (SE bounds 0.3 and 0.1 point; band margins). Jobs already finished are unchanged.
