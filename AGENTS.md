@@ -87,6 +87,16 @@ these agents and the judge, each in its own isolated context; the earlier rule r
 different model family was removed by the owner on 2026-12-18 ([second_opinion.md](reports/turbmom_ops/second_opinion.md)
 keeps the record of past second opinions).
 
+## Referee and inventor (owner decision, 2026-12-18)
+
+`.claude/agents/turbmom-referee.md` checks the judge on big calls only: a verdict that moves the README bar, passes a
+derivation whose prediction will be frozen, records a result as PASS, or kills or benches a line. It writes its own
+reading before it reads the judge's report, then rules CONCUR, CONCUR WITH ADDITIONS or DISSENT; a dissent sends the
+item back to the judge and is reported to the owner. Reports are stored verbatim in `reports/turbmom_ops/referee/`.
+`.claude/agents/turbmom-inventor.md` attacks one named blocker inside the current work: three to five candidate
+mechanisms, each with its constraints and the cheapest kill screen written before it is run (screen-grade only).
+Reports go in `reports/turbmom_ops/ideas/inventor/`. A candidate reaches a result only through the claim lane.
+
 ## Hard rules
 - Paper first, in the claim lane. No solver is run on a law proposed as a result until its derivation entry separates
   the exact consequences, the closure assumptions and the calibrated constants, ends in a blind falsifiable
@@ -147,7 +157,9 @@ keeps the record of past second opinions).
 - Every reported number needs a convergence check (two resolutions that agree within 2%). Every validation script
   has a committed `.log` that `tools/verify_logs.py` reproduces.
 - Install pinned packages from `requirements-turbmom.txt`. Results merged to main stay PROVISIONAL until
-  `reports/turbmom_ops/verification.md` records PASS. Caches never feed published numbers.
+  `reports/turbmom_ops/verification.md` records PASS. PASS needs the judge's AUDIT upheld, the short scripts
+  replayed, and for a result that moves the bar a 10% seeded sample of its long jobs re-run (owner decision
+  2026-12-18: no full replays). Caches never feed published numbers.
 - `data/sources/` is gitignored: copyrighted PDFs are never committed. Committed data directories carry the citation
   and the conversions.
 - Every paper, thesis, book or dataset we use is cited where it is used (data README, result, derivation) and listed

@@ -41,7 +41,7 @@ To cite this work, use [CITATION.cff](CITATION.cff) (the "Cite this repository" 
   Standard model, fitted: Spalart–Allmaras     ██████░░░░░░░░░░░░░░  30%
 ```
 
-**How the number is made.** Each flow family counts equally. A family's score is the share of its benchmark rows that one frozen rule gets inside the measured range, with every value numerically converged (a value that is not counts as failed). The same rule and constants are used for every family. Since 2026-12-18 a rule may use a small set of constants fitted once and frozen ([goal.md](reports/turbmom_ops/goal.md)); the standard models are the references. Rows no solver can run yet (separated flows) count as failed. The two standard models are scored by the same code and the same rules. Reading of Result 116: every value within 2% of a band edge was re-solved on three grids and decided by its discretisation uncertainty; the cells still undecided count as failed in the headline and as passed in the upper end. The pressure-gradient rows use the corrected inflow of Result 115 for the Principle, Result 61 and the two standard models (the K columns keep the Result 113 reading). Shown before its replay is complete, by the owner's decision of 2026-12-18: 541 of 542 replay jobs are identical to the committed ones; the last job feeds only three Spalart–Allmaras cells, decided inside their band but 0.7-1.5% from its edge (if all three flipped, S-A would read about 2 points lower; the headline would not change). Definition: [progress_benchmark.json](reports/turbmom_ops/progress_benchmark.json); history: [progress_history.md](reports/turbmom_ops/progress_history.md).
+**How the number is made.** Each flow family counts equally. A family's score is the share of its benchmark rows that one frozen rule gets inside the measured range, with every value numerically converged (a value that is not counts as failed). The same rule and constants are used for every family. Since 2026-12-18 a rule may use a small set of constants fitted once and frozen ([goal.md](reports/turbmom_ops/goal.md)); the standard models are the references. Rows no solver can run yet (separated flows) count as failed. The two standard models are scored by the same code and the same rules. Reading of Result 116: every value within 2% of a band edge was re-solved on three grids and decided by its discretisation uncertainty; the cells still undecided count as failed in the headline and as passed in the upper end. The pressure-gradient rows use the corrected inflow of Result 115 for the Principle, Result 61 and the two standard models (the K columns keep the Result 113 reading). Definition: [progress_benchmark.json](reports/turbmom_ops/progress_benchmark.json); history: [progress_history.md](reports/turbmom_ops/progress_history.md).
 <!-- progress:end -->
 
 ### The measuring stick: the two standard models
@@ -210,7 +210,8 @@ No line has moved the bar upward since the lines were opened. On 2026-12-13 the 
 
 **Paper first, in the claim lane.** Every law proposed as a result starts as a pen-and-paper derivation from the governing equations, which separates what follows exactly, what is assumed (and why), and what is calibrated. It ends in one frozen prediction for a case that could prove it wrong. Then the test is designed by a *discriminator*,
 checked by a *judge* before anyone runs it, run by an isolated worker, and audited by the judge again afterwards.
-Nothing counts as established until an independent replay in a fresh checkout reproduces every log.
+Nothing counts as established until the judge's audit is upheld and a fresh checkout reproduces its logs (every short
+script, and a random 10% of the long runs of any result that moves the bar).
 
 ![The research loop: paper first, design the test that could break it, then run, attack and replay](reports/figures/diagrams/research_loop.png)
 
@@ -240,7 +241,7 @@ I work with Claude. One Claude session acts as the coordinator: it owns the main
 sealed sets, merges results, and proposes no physics. Each research line has its own permanent lead session.
 Specialised agents with their own isolated context check the work and feed it new ideas.
 
-![The research team: me, the coordinator, the line leads, the scout and prior-art checker, the judge, discriminator and verifier, a second-opinion judge and an outside researcher](reports/figures/diagrams/team.png)
+![The research team: me, the coordinator, the line leads, the scout and prior-art checker, the inventor, the judge, its referee, the discriminator and verifier, and an outside researcher](reports/figures/diagrams/team.png)
 
 <sub>Diagram source: [team.mmd](reports/figures/diagrams/team.mmd)</sub>
 
@@ -252,6 +253,8 @@ Specialised agents with their own isolated context check the work and feed it ne
 | `turbmom-screener` | read-only check of a rule against existing evidence | spend compute on a full run |
 | `turbmom-verifier` | independent replay of logs and tests at a pinned commit | edit results |
 | `turbmom-scout` | proposes new foundations as one-page charters for the backlog | run a line; judge |
+| `turbmom-inventor` | attacks one named blocker in the current work: candidate mechanisms, each with its cheapest kill screen | run a solver on a proposal; judge |
+| `turbmom-referee` | checks the judge on big calls (bar moves, derivation passes, PASS rows, a line killed): own reading first, then concur or dissent | propose physics; overrule the judge |
 | `turbmom-prior-art` | reports what the literature already says about an idea or a failure, and rates its novelty N0–N4 | propose physics; judge correctness |
 
 All of these checks are made by agents of one model family, each in its own isolated context, and they can share blind

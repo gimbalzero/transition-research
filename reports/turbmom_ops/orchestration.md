@@ -149,6 +149,9 @@ about 15 minutes therefore checkpoints and resumes, and this holds for frozen ru
    scripts and `python -m pytest -q`, using the pinned environment and the
    parallelism guidance in `turbmom-run-result`. Record the exact verified SHA,
    PASS/DIFF/FAIL and the verifier’s ENV line in [verification.md](verification.md).
+   Scope (owner decision 2026-12-18, no full replays): replay every script of about ten minutes or less; re-run
+   long jobs only for a result that moves the bar, as a seeded random sample of at least 10% (at least one job),
+   recording the seed and the jobs drawn. The rule in full is at the top of [verification.md](verification.md).
    Fix or revert a failed verification before using the result as evidence.
    Upload to Drive every new paper the merged work used (register PDF column `?` or an open URL; see
    `turbmom-get-papers`), and mark it `Drive` in [papers.md](papers.md).
@@ -250,6 +253,12 @@ charter, no proposals.
   intended, or what you hope it finds.
 - **Other runtimes.** A Codex parent runs the same charter as a separate fresh agent with the body of the agent file
   as its instructions, and stores the report in the same place.
+- **Referee on big calls** (owner decision 2026-12-18). After a judge verdict that moves the README bar, passes a
+  derivation whose prediction will be frozen, records a result as PASS, or kills or benches a line, call
+  `turbmom-referee` with the item, the commit and the stored judge report's path, and nothing else. Store its report
+  verbatim as `reports/turbmom_ops/referee/<item>.md`. Act on the judge's verdict only after `CONCUR` or `CONCUR WITH
+  ADDITIONS` (copy the additions into the limits). On `DISSENT`, send the item and both reports back to the judge,
+  and tell the owner in one message.
 
 ## Lines, scout and strategy review (adopted 2026-12-11)
 
@@ -275,7 +284,12 @@ here. In practice (the line-lead steps apply only if a standing line is re-opene
   `novelty.json`.
 - **When a new foundation is wanted**, run `turbmom-scout`, add its charters to the
   [backlog](ideas/backlog.md), audition the best in the sketch lane, and admit the survivor.
-- **Second opinion**: removed by the owner on 2026-12-18 (record of past ones: [second_opinion.md](second_opinion.md)).
+- **Second opinion**: removed by the owner on 2026-12-18 (record of past ones: [second_opinion.md](second_opinion.md));
+  replaced by the referee on big calls (see [Judge](#judge)).
+- **When a named blocker stops the current work** (a judged derivation fails on one ingredient, a requirement no
+  candidate meets), run `turbmom-inventor` with the blocker in one sentence, the entries and judge reports it
+  concerns, and the commit. Store its report verbatim in `ideas/inventor/<date>_<blocker>.md`; the best candidate
+  goes to prior art, then to a derivation helper. Screen-grade numbers stay screen-grade.
 - **Strategy review** at every second heartbeat: [strategy_review.md](strategy_review.md), five questions, one
   recommendation, and a message to the owner under the conditions in lines.md.
 

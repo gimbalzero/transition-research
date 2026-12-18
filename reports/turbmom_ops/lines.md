@@ -18,11 +18,13 @@ generated scoreboard: [scoreboard.md](scoreboard.md).
 | **Judge, discriminator, verifier** (isolated contexts) | rule on every derivation, reservation and result ([orchestration.md](orchestration.md)) | propose physics or fixes |
 | **Prior-art checker** (`turbmom-prior-art`) | reports what the literature already says and rates novelty N0-N4 for the [novelty register](novelty.md) | judge correctness |
 | **Scout** (`turbmom-scout`, isolated context) | proposes new foundations as one-page charters for the backlog | run a line; judge |
+| **Inventor** (`turbmom-inventor`, isolated context) | attacks one named blocker in the current work: candidate mechanisms, each with its kill screen | run a solver on a proposal; freeze; judge |
+| **Referee** (`turbmom-referee`, isolated context) | checks the judge on big calls (bar moves, derivation passes before a freeze, PASS rows, a line killed); own reading first, then CONCUR / ADDITIONS / DISSENT | propose physics; overrule the judge |
 
 **No one marks their own work.** This is the one separation that the old structure got right and that stays: whoever
 proposes a rule never rules on it. Everything that reaches the scoreboard passes the judge in an isolated context and an
 independent replay. (The earlier second-opinion judge from a different model family was removed by the owner on
-2026-12-18.)
+2026-12-18; from the same day the referee checks the judge on big calls.)
 
 **Foundations ("lines").** A foundation is a kind of rule (algebraic length, marginal stability, non-local stress,
 statistical closure). `lines.json` records each one's attempts and judged negatives so that nothing learned is lost.
