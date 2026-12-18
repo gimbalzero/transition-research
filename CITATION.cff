@@ -10,7 +10,7 @@ date-released: 2026-12-11
 abstract: >-
   A search for one rule, with one small set of constants fitted once and then frozen, for how turbulence carries mean momentum in wall flows, free
   shear flows and separated flows, run as a series of frozen, audited tests. No such rule has been found: the best
-  single rule, which still uses six fitted constants, passes 39% (up to 42%) of the project's benchmark and standard models pass 30-38% under the same scoring (Result 116); its lead over k-ω is about two cells and not decisive. The repository holds the
+  single rule, which still uses six fitted constants, passes 39% (up to 42%) of the project's benchmark and standard models pass 30-38% under the same scoring (Result 116); its lead over k-ω is about two cells and not decisive. These scores come from the project's own solvers; SU2 is now the solver of record, and every row is to be re-scored on it in 1-D, 2-D and 3-D. The repository holds the
   benchmark, the scoring tools, every result and derivation with its frozen prediction, and the judged negatives.
   The work was carried out with AI research agents under the author's direction.
 keywords:

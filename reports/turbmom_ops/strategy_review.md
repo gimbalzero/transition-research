@@ -3,6 +3,41 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-18, about 22:30 UTC (fifteenth entry; covers 2026-12-16 08:50 to now)
+
+1. **Movement.** The bar moved from 32.6% to 39.2% (up to 42.2%) for the Principle, but **not by any new rule**: the
+   same frozen Principle was re-read under benchmark v6 (Result 116's band-edge re-solve on three grids, plus the F8
+   inflow-clip convention), shown by the owner's decision before the replay PASS. The judge audited both changes
+   today (UPHELD WITH LIMITS): F8 was chosen after its effect on every column was known, and the rise cannot be
+   attributed to removing a defect; the lead over k-ω (37.6%) is about two boundary-layer cells and not robust;
+   S-A's 30.5% is set partly by convergence labels. Held-out score unchanged (Result 61's 1 of 8; the sealed set of
+   nine unrevealed). No constant-free rule was found before the goal changed; under the new goal (one frozen constant
+   set) the Principle is the only candidate and its calibration rows are not yet declared.
+2. **Negatives in a row.** Since the last review, every closure was negative or void, none moved the bar: two sketches
+   (the Principle with its fitted numbers removed, 5 of 26 wall rows; Baumert's π-only closure, 2 of 26, κ right, B
+   wrong); D81 parked screen-grade for good (K2d no verdict; every host number on the k-ω host is chosen); D82 closed
+   (setting a coefficient to match a DNS statistic is fitting, by ruling); D83 closed (componentwise multipliers
+   collapse to the energy form); D84 judged SOUND WITH LIMITS (κ impossibility within its class). Counted on the
+   constant-free search: six in a row. Result 114 (separated yardstick: nobody passes a separated row) verified PASS.
+3. **Due for change.** The constant-free search is closed by the owner's change of goal (2026-12-18). The open work is
+   the Principle as a frozen-set candidate, and its 2-D/3-D tensor form, which SU2 as solver of record and the
+   1-D/2-D/3-D rule (R11) now make the critical path: without it the Principle cannot run a separated row (0 of 5)
+   or be re-scored on SU2 at all. The free-shear edge reference (jets spread 21-65% too fast) is the second gap.
+4. **The frame.** Three changes today reset the frame: one frozen constant set instead of zero; SU2 for every row;
+   every rule in 1-D, 2-D and 3-D. The bar is still the in-house v6 reading and is labelled so. Two risks: (a) the
+   bar has moved twice in a week by re-reading the yardstick, not by physics, so a reader can mistake scoring work
+   for progress; (b) the field-quantity generalisation of an algebraic closure is published (Baldwin–Lomax 1978,
+   rated N0 inside D85's prior art, N2 overall), with known failures in separation and after reattachment, so D85
+   must say which part is ours and beat that published form. Novelty register: 78 items (N0 3, N1 24, N2 51); none
+   at N3 or above.
+5. **Recommendation.** Make D85 (the Principle as one tensor closure, judged on paper first) the single critical
+   path, with Baldwin–Lomax (with the Visbal–Knight fixes) implemented in SU2 as its published baseline on the same
+   rows. Before the first SU2 re-score: declare the calibration rows of `principle-c1` and report them apart; give the
+   owner_switch display an end condition if the R116 replay fails, and fix the five failing progress tests and the
+   planner's v6 label (judge findings); then re-score every row on SU2 as one versioned event with the
+   dimension-consistency check. **Owner notice:** no new rule has moved the bar or the held-out score for two
+   reviews; the movement since the last review is a re-reading of the yardstick.
+
 ## 2026-12-16, about 08:50 UTC (fourteenth entry; the stop rule of goal.md applies)
 
 **Owner reply, 2026-12-16 about 13:00 UTC (supersedes the recommendation below):** measured wall inputs are not accepted. Every number is derived or set by the flow. The search continues on that strict reading (see RESTART.md, 13:30 UTC note).

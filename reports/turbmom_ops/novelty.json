@@ -1231,6 +1231,22 @@
    "difference": "an integral- or stress-defined reference inside the Principle's harmonic-edge length, one constant across both jets, the wake and the mixing layer, parallel wall rows bit-identical; nearest work not excluded",
    "report": "reports/turbmom_ops/prior_art_reports/principle_edge_reference_before.md",
    "second_check": null
+  },
+  {
+   "item": "d85-2d-form",
+   "kind": "idea",
+   "title": "The stress-length Principle as a general 2-D/3-D tensor closure: profile inputs (wall distance, stress-based length, edge reference, r/R, harmonic edge length) replaced by pointwise or declared non-local field quantities (D85 part A)",
+   "stage": "before",
+   "date": "2026-12-18",
+   "commit": "8f10d9e",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "standard",
+   "read_in_full": 3,
+   "nearest": "Baldwin & Lomax 1978 with Visbal & Knight 1984 fixes (field-quantity algebraic closure for 2-D/3-D separated flow), plus the harmonic multi-wall distance of Launder, Reece & Rodi 1975 / Tucker et al. 2004",
+   "difference": "the Principle's stress-ratio power, turbulent edges as harmonic surfaces with the wall kappa, (r/R)^q, and one frozen constant set across walls, free shear and separation, all in pointwise form; not found published",
+   "report": "reports/turbmom_ops/prior_art_reports/principle_2d_tensor_form_before.md",
+   "second_check": null
   }
  ],
  "owed": [

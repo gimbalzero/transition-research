@@ -159,7 +159,9 @@ def bracket(spec, vtext):
     The lower end (UNDECIDED and NOT TESTED cells counted as failed) is the headline; the upper end is printed beside
     it. Returned in the current-reading shape with the upper end added."""
     b = spec.get("bracket_reading")
-    if not b or not (verified(Path(b["file"]).stem, vtext) or b.get("owner_switch")):
+    stem = Path(b["file"]).stem if b else None
+    failed = b and any(stem in ln and "| FAIL |" in ln for ln in vtext.splitlines())
+    if not b or failed or not (verified(stem, vtext) or b.get("owner_switch")):   # a failed replay ends the switch
         return None
     r = json.loads((ROOT / "validation" / b["file"]).read_text())
     scores = {k: {"new": v["lo"], "new_total": v["P_lo"], "hi": v["hi"], "hi_total": v["P_hi"]}
@@ -226,8 +228,8 @@ def render_current(spec, c):
              "same code and the same rules. "
              + ("Reading of Result 116: every value within 2% of a band edge was re-solved on three grids and "
                 "decided by its discretisation uncertainty; the cells still undecided count as failed in the headline "
-                "and as passed in the upper end. The boundary-layer rows use the corrected inflow of Result 115 for "
-                "every model. " if br else "")
+                "and as passed in the upper end. The pressure-gradient rows use the corrected inflow of Result 115 for "
+                "the Principle, Result 61 and the two standard models (the K columns keep the Result 113 reading). " if br else "")
              + (f"{c['pending']} " if c.get("pending") else "")
              + "Definition: "
              "[progress_benchmark.json](reports/turbmom_ops/progress_benchmark.json); "

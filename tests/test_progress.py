@@ -52,11 +52,12 @@ def _vtext_without_r109():
                      if "turbmom_r109_rescore" not in ln and "turbmom_r113_rescore" not in ln) + "\n"
 
 
-def test_audited_reading_off_without_pass_row():
+def test_audited_reading_off_without_pass_row(monkeypatch):
     """R109 switch off (no PASS row): the v3 reading is printed, byte for byte the same as with no switch at all."""
     sys.path.insert(0, str(ROOT / "tools"))
     import json
     import progress as P
+    monkeypatch.setattr(P, "bracket", lambda spec, vtext: None)   # the v6 reading is tested on its own below
     vt = _vtext_without_r109()
     spec = json.loads(P.SPEC.read_text())
     assert spec["version_audited_reading"] == 4 and spec["audited_reading"] == "turbmom_r109_rescore.json"
@@ -68,12 +69,13 @@ def test_audited_reading_off_without_pass_row():
     assert best["total"] == max(r["total"] for r in res if not r["rule"].get("reference"))
 
 
-def test_audited_reading_on_with_pass_row():
+def test_audited_reading_on_with_pass_row(monkeypatch):
     """R109 switch on (PASS row present): reading S is the bar, only audited columns are eligible, both readings and
     the not-audited held-out line are printed."""
     sys.path.insert(0, str(ROOT / "tools"))
     import json
     import progress as P
+    monkeypatch.setattr(P, "bracket", lambda spec, vtext: None)
     vt = _vtext_without_r109() + "| 109 | turbmom_r109_rescore | PASS | test | test | |\n"
     spec = json.loads(P.SPEC.read_text())
     a = P.audited(spec, vt)
@@ -118,6 +120,7 @@ def test_audited_reading_column_added_later_shows_not_audited(monkeypatch):
     spec = json.loads(P.SPEC.read_text())
     a = json.loads((ROOT / "validation" / spec["audited_reading"]).read_text())
     del a["columns"]["K1"]                                   # pretend K1 was added after R109
+    monkeypatch.setattr(P, "bracket", lambda spec, vtext: None)
     monkeypatch.setattr(P, "audited", lambda spec, vtext: a)
     block, best = P.render(_vtext_without_r109())
     assert "Not audited: K1" in block and "Not audited: Result 52" in block
@@ -131,6 +134,7 @@ def test_planner_follows_audited_reading(tmp_path, monkeypatch):
     v = tmp_path / "verification.md"
     v.write_text(_vtext_without_r109())
     monkeypatch.setattr(P, "VERIFY", v)
+    monkeypatch.setattr(P, "bracket", lambda spec, vtext: None)
     off = planner.render()                                   # switch off: the pre-audit reading
     assert "Bar now: **45.2%** (benchmark v3, best single rule: Result 61)" in off
     v.write_text(_vtext_without_r109() + "| 109 | turbmom_r109_rescore | PASS | test | test | |\n")
@@ -144,6 +148,7 @@ def test_current_reading_r113(tmp_path, monkeypatch):
     sys.path.insert(0, str(ROOT / "tools"))
     import progress as P
     import planner
+    monkeypatch.setattr(P, "bracket", lambda spec, vtext: None)
     block, best = P.render()
     assert round(100 * best["total"], 1) == 32.6
     assert "reading of [Result 113]" in block and "Ours, fitted: Principle" in block
@@ -152,3 +157,24 @@ def test_current_reading_r113(tmp_path, monkeypatch):
     block2, _ = P.render(_vtext_without_r109() + "| 109 | turbmom_r109_rescore | PASS | test | test | |\n")
     assert "audited reading of Result 109" in block2 and "(benchmark v4," in block2
     assert "Bar now: **32.6%** (benchmark v5, reading of Result 113, best single rule: Principle)" in planner.render()
+
+
+
+def test_bracket_reading_r116(monkeypatch):
+    """v6 (Result 116): the lower end is the headline and the upper end is printed beside it; shown before the PASS
+    row only by the owner_switch sentence, which drops once the row is PASS, and never when the row says FAIL."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import json
+    import progress as P
+    vt = P.VERIFY.read_text()
+    block, best = P.render(vt)
+    assert round(100 * best["total"], 1) == 39.2
+    assert "up to 42% if every undecided cell passes; benchmark v6, reading of [Result 116]" in block
+    assert "21/34 rows (up to 25)" in block
+    spec = json.loads(P.SPEC.read_text())
+    passed = vt + "\n| R116 | turbmom_r116_rescore | PASS | test | test | |\n"
+    assert P.bracket(spec, passed)["pending"] is None
+    assert "Shown before its replay is complete" not in P.render(passed)[0]
+    failed = vt + "\n| R116 | turbmom_r116_rescore | FAIL | test | test | |\n"
+    assert P.bracket(spec, failed) is None
+

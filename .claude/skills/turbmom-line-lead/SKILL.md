@@ -24,7 +24,7 @@ sealed held-out sets, the judge and the scoreboard. Read `reports/turbmom_ops/li
 - Every number is **screen-grade**. It is never quoted as a result, never put in the README, the scoreboard, a
   result file or a derivation, and never used as evidence for a law.
 - Never touch held-out data or a vault file in the sketch lane.
-- Check the idea against R1-R10 of `requirements.md` on paper first; ask the coordinator for a prior-art check
+- Check the idea against the requirements (R1 onward) of `requirements.md` on paper first; ask the coordinator for a prior-art check
   (agent `turbmom-prior-art`) before spending more than one sketch on it.
 - Record the outcome in `STATE.md`: idea, test, what happened, keep or drop. A dropped idea whose reason is of
   general use is reported to the coordinator the same day, for the ledger.
@@ -46,6 +46,11 @@ steps, closure assumptions and calibrated constants and ends in a blind falsifia
 discriminator DESIGN; a frozen reservation; judge GATE; the run (skill `turbmom-run-result`); judge AUDIT; replay.
 You may call the judge and discriminator agents yourself to prepare; the verdict that counts is the one the
 coordinator obtains and stores. Derivation and result numbers are reserved through the coordinator.
+
+Solver and dimensions (owner, 2026-12-18): sketches and screens may use the in-house solvers; a claim is run in
+SU2 (the solver of record) in 1-D, 2-D and 3-D, with the rule written once as a tensor closure and a multi-D run of a
+flow that is 1-D on average reproducing the 1-D answer (requirement R11). Constants: one small set, fitted once on
+calibration flows declared before the fit, then frozen (`reports/turbmom_ops/goal.md`).
 
 ## What you may and may not change
 

@@ -6,14 +6,15 @@ flowchart LR
     classDef out fill:#F5F3FF,stroke:#7C3AED,color:#2E1065,stroke-width:1.5px
 
     ME(["🧑‍🔬 Me<br/>direction & decisions"]):::me
-    CO["🤖 Coordinator<br/>main · scoreboard · sealed sets<br/>proposes no physics"]:::me
+    CO["🤖 Coordinator<br/>main · scoreboard · sealed sets<br/>may propose physics · never judges it"]:::me
 
-    subgraph LINES["Research lines · one foundation each"]
-        L1["🧪 Line lead · stability"]:::work
-        L2["🧪 Line lead · nonlocal"]:::work
-        L3["🧪 Line lead · wildcard"]:::work
-        L4["➕ free slot"]:::work
+    subgraph HELPERS["Helper sessions · one job each"]
+        H1["📝 Derivation"]:::work
+        H2["🔬 Run or tool"]:::work
+        H3["📚 Literature check"]:::work
     end
+
+    SU2[("⚙️ SU2 · solver of record<br/>every rule and row in 1-D · 2-D · 3-D<br/>in-house solvers: screens and cross-checks")]:::work
 
     SCOUT["🔭 Scout<br/>new foundations for the backlog"]:::agent
     PA["📚 Prior-art checker<br/>what is already known"]:::agent
@@ -23,7 +24,8 @@ flowchart LR
     EX(["👩‍🏫 Outside researcher"]):::out
 
     ME <--> CO
-    CO <--> LINES
+    CO <--> HELPERS
+    HELPERS --> SU2
     SCOUT --> CO
     CO --> PA
     CO --> DI

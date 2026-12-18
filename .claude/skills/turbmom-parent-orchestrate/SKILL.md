@@ -22,6 +22,12 @@ run `turbmom-prior-art` before a derivation or audition and `turbmom-scout` when
 write the strategy review at every second heartbeat and tell the owner when nothing has moved for two reviews. The
 steps are in `reports/turbmom_ops/orchestration.md` under "Lines, scout and strategy review".
 
+Owner decisions of 2026-12-18: the goal is one small set of constants fitted once on declared calibration flows,
+then frozen and checked continuously (`reports/turbmom_ops/goal.md`); SU2 is the solver of record for every row and
+the in-house solvers are screens and cross-checks; every rule and row runs in 1-D, 2-D and 3-D with the
+dimension-consistency check (requirement R11; orchestration.md, "Solver of record and dimensions"); the
+different-model-family second opinion is removed (an N3/N4 novelty item needs a second, independent prior-art run).
+
 When the architecture changes (a rule, lane, role, exam, scoring convention, a line's status, the bar), update every
 document that describes it in the same change: the checklist is in
 `reports/turbmom_ops/orchestration.md` under "When the architecture changes" (owner setting, 2026-12-13).

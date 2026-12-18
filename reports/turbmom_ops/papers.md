@@ -1074,4 +1074,20 @@ Labarre2025, Sun2023, PomeauLeBerre2021a/b, MellorYamada1982, Bougeault1989, Ceb
 | Zhou2010PhysRep | Zhou, Y. (2010). Renormalization group theory for fluid and plasma turbulence. Phys. Rep. 488, 1-49 | https://www.osti.gov/servlets/purl/1213657 | prior_art (F-a): contents read | open |
 | SpalartAllmaras1992 | Spalart, P. R. & Allmaras, S. R. (1992). A one-equation turbulence model for aerodynamic flows. AIAA 92-0439 | doi? | prior_art (F-a): c_w1 relation via arXiv 2310.09368 | wanted |
 | Spalart2015PAS | Spalart, P. R. (2015). Philosophies and fallacies in turbulence modeling. Prog. Aerosp. Sci. 74, 1-15 (pages unverified) | doi? | prior_art (F-a): abstract only | wanted |
-| BaldwinLomax1978 | Baldwin, B. S. & Lomax, H. (1978). Thin layer approximation and algebraic model for separated turbulent flows. AIAA paper 78-257 | doi:10.2514/6.1978-257 | D85 §1 (normal-line search replacing the edge velocity; record only, not read) | wanted |
+
+## Principle 2-D/3-D tensor form, prior art BEFORE (added 2026-12-18)
+
+Launder, Reece & Rodi (1975) is already registered as `Launder1975`; Johnson & King (1985) as `Johnson1985`; Labarre et al. (2025) as `Labarre2025`.
+
+| Key | Full citation | DOI or URL | Used for | PDF |
+|---|---|---|---|---|
+| BaldwinLomax1978 | Baldwin, B. S. & Lomax, H. (1978). Thin layer approximation and algebraic model for separated turbulent flows. AIAA Paper 78-257 | none found | prior_art (Principle 2-D/3-D BEFORE): constants via CFD-Online, not read | wanted |
+| VisbalKnight1984 | Visbal, M. & Knight, D. (1984). The Baldwin-Lomax turbulence model for two-dimensional shock-wave/boundary-layer interactions. AIAA J. 22(7), 921-928 | doi? | prior_art (Principle 2-D/3-D BEFORE): via Sakowski1992 | wanted |
+| Sakowski1992 | Sakowski, B., Darling, D., Roach, R. L. & van de Wall, A. (1992). Evaluation and application of the Baldwin-Lomax turbulence model in two-dimensional, unsteady, compressible boundary layers with and without separation in engine inlets. NASA (NTRS 19930000899) | https://ntrs.nasa.gov/citations/19930000899 | prior_art (Principle 2-D/3-D BEFORE): read in full | open NTRS (upload) |
+| Hung1986TM | Hung, C.-M. (1986). Computation of separation ahead of blunt fin in supersonic turbulent flow. NASA TM-89416 | https://ntrs.nasa.gov/citations/19870007358 | prior_art (Principle 2-D/3-D BEFORE): read; "modified distance" named | open NTRS (upload) |
+| HungBuning1985 | Hung, C.-M. & Buning, P. G. (1985). Simulation of blunt-fin-induced shock wave and turbulent boundary-layer interaction. J. Fluid Mech. 154, 163-185 | doi? | prior_art (Principle 2-D/3-D BEFORE): corner modified distance, not read | wanted |
+| Tucker2004 | Tucker, P. G., Rumsey, C. L., Spalart, P. R., Bartels, R. E. & Biedron, R. T. (2004). Computations of wall distances based on differential equations. AIAA Paper 2004-2232 | https://ntrs.nasa.gov/citations/20040082254 | prior_art (Principle 2-D/3-D BEFORE): read in full; harmonic multi-wall distance, solid-angle distance | open NTRS (upload) |
+| Granville1987 | Granville, P. S. (1987). Baldwin-Lomax factors for turbulent boundary layers in pressure gradients. AIAA J. 25(12), 1624-1627 | doi? | prior_art (Principle 2-D/3-D BEFORE): via Sakowski1992 | wanted |
+| Rahman2015 | Rahman, M. M., Agarwal, R. K., Lampinen, M. J. & Siikonen, T. (2015). Wall-distance-free version of Spalart-Allmaras turbulence model. AIAA J. | 10.2514/1.J053865 | prior_art (Principle 2-D/3-D BEFORE): abstract only | wanted |
+| GessnerEmery1981 | Gessner, F. B. & Emery, A. F. (1981). The numerical prediction of developing turbulent flow in rectangular ducts. J. Fluids Eng. 103, 445-453 | doi? | prior_art (Principle 2-D/3-D BEFORE): 3-D duct length-scale model, abstract only | wanted |
+| Goldberg1986 | Goldberg, U. C. (1986). Separated flow treatment with a new turbulence model. AIAA J. 24(10), 1711-1713 | doi? | prior_art (Principle 2-D/3-D BEFORE): backflow model, record only | wanted |
