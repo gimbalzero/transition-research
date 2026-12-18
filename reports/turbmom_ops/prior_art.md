@@ -667,3 +667,12 @@ Full report: `prior_art_reports/principle_2d_tensor_form_before.md`.
 - **Untried, as far as found (shallow search):** the lobe end as the anchor of a c-stretched 1%-velocity edge with one c across wall layers, jets, wakes and mixing layers; the stress-gradient term as a stream/axis discriminator; either applied to a step under a top wall.
 - **Ratings:** lobe-end anchor N1 (medium confidence; cite Morel, Torda & Bradshaw 1973 as its source); quiescence detector N2 (low confidence).
 Full report: `prior_art_reports/edge_lobe_anchor_before.md`.
+
+## Separated shear layer: detachment-origin growth bound (BEFORE, 2026-12-18; inventor report ideas/inventor/2026-12-18_separated_shear_layer.md, candidate C2)
+
+- **Published:** the separated layer as a mixing layer starting at the separation point is the Chapman-Korst base-flow model (1958); linear growth with an offset from the incoming layer is Stella, Mazellier & Kourta (2018, eq. 4.3); an algebraic length set by the step geometry is Kwon (1983, abstract only); freezing the outer length through separation is Visbal & Knight (1984); the step's layer resembles a plane mixing layer over the first half of the bubble (Simpson 1996).
+- **Known failures:** zero wall shear is too narrow a separation criterion in 3-D (open separation; Simpson 1996); the smooth-wall separation point is unsteady over twice the mean extent (Simmons et al. 2024); algebraic models fail on separating flow without lag (Simpson 1996); published fixes raise the eddy viscosity in the bubble, C2 only lowers it.
+- **Untried, as far as found (shallow search):** the cap at the closure's own derived mixing-layer slope with the temporal-to-spatial ΔU/U_c mapping; gating by wall-shear topology inside an algebraic closure; a quantitative sharp-versus-smooth growth ratio (possible conflict with Simmons et al. 2024, not checked).
+- **Ratings:** C2 N2 (medium confidence); its parts (mixing layer from the separation point, linear growth with offset, step l/δ_h at the plane value) N1.
+Full report: `prior_art_reports/detachment_origin_bound_before.md`.
+

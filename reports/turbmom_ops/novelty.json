@@ -1279,6 +1279,22 @@
    "read_in_full": 2,
    "report": "reports/turbmom_ops/prior_art_reports/edge_lobe_anchor_before.md",
    "second_check": null
+  },
+  {
+   "item": "detachment-origin-bound",
+   "title": "Detachment-origin growth bound: the Principle's length in a newly separated shear layer capped by the closure's own similarity mixing-layer length at distance xi from the detachment point, gated by wall-shear topology (inventor C2)",
+   "rating": "N2",
+   "confidence": "medium",
+   "nearest": "Chapman-Korst separated layer as a mixing layer from the separation point (1958); Stella, Mazellier & Kourta 2018 linear growth plus incoming-layer offset; Kwon 1983 step-geometry algebraic length",
+   "difference": "cap at the closure's own derived mixing-layer slope, gated by wall-shear topology with a dividing-streamline support; sharp/smooth growth ratio not found; nearest work not excluded",
+   "kind": "idea",
+   "stage": "before",
+   "date": "2026-12-18",
+   "commit": "924cb68",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "report": "reports/turbmom_ops/prior_art_reports/detachment_origin_bound_before.md",
+   "second_check": null
   }
  ],
  "owed": [
