@@ -1,5 +1,12 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+**2026-12-18 07:00 UTC: state.** K2d done: NO VERDICT (D81 §10.7; both seeds change m peak; x oscillates with dt,
+run-to-run scatter 0.33 dominates; all six D81 values inside ±3 % uncertified). D81 parked (screen-grade for good).
+claude/hz-fix merged (feb981f; `hz_row` option, its checks (2)(3) FAIL as frozen). D82 closed (fitted by ruling).
+D83 closed (paper negative: componentwise multipliers collapse to energy κ_E). D84 (κ impossibility within L84):
+first judge SOUND WITH LIMITS rev1-rev3, merged; second opinion (Codex) posted to Slack 06:35, pending. No run in
+flight. Scout 2026-12-18 charters on main (ideas/scout_2026-12-18.md).
+
 **2026-12-18 05:20 UTC: change of direction (owner ruling, goal.md).** D82 (host constants, merged 05e2cd9) closed:
 setting a model coefficient so the model reproduces a DNS statistic of a reference flow is fitting, whether the DNS is
 published or our own (two rulings, 2026-12-18). D82's exact result S1: a stationary-shear state forces β = αβ*, so the
