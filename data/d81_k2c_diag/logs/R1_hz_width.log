@@ -1,0 +1,6 @@
+channel_D81_R1_a: dt 0.005, nzp 144, dz 2.1817e-02, kz_max^2 2.074e+04, Gamma_max 1.2350e-01 at |y| 0.122; global a = dt Gamma_max = 6.175e-04, sqrt(a) = 2.485e-02 = 1.14 dz, a kz_max^2 = 12.8
+  row j=1 d=3.012e-04 (d+ 0.60): max_z Gamma 5.000e-04 (= 4.05e-03 Gamma_max), row a kz_max^2 0.052, k mean 9.856e-04 min 3.755e-04
+  row j=2 d=1.205e-03 (d+ 2.41): max_z Gamma 5.196e-04 (= 4.21e-03 Gamma_max), row a kz_max^2 0.054, k mean 1.233e-01 min 2.741e-02
+  row j=3 d=2.710e-03 (d+ 5.42): max_z Gamma 9.017e-04 (= 7.30e-03 Gamma_max), row a kz_max^2 0.093, k mean 8.773e-01 min 2.750e-01
+  row j=4 d=4.815e-03 (d+ 9.63): max_z Gamma 1.718e-03 (= 1.39e-02 Gamma_max), row a kz_max^2 0.178, k mean 1.678e+00 min 7.345e-01
+  row j=5 d=7.520e-03 (d+ 15.04): max_z Gamma 2.837e-03 (= 2.30e-02 Gamma_max), row a kz_max^2 0.294, k mean 2.073e+00 min 1.128e+00

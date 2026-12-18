@@ -1,0 +1,45 @@
+loaded channel_D81_R2_a t 300.000 N 192 nzp 216 dt 0.005 nu_imp 0.18178 variant hzrow
+  step 0: k clips so far 0, max k 3.288e+00
+  step 10: k clips so far 0, max k 3.340e+00
+  step 20: k clips so far 0, max k 3.379e+00
+  step 30: k clips so far 0, max k 3.314e+00
+  step 40: k clips so far 0, max k 3.347e+00
+  step 50: k clips so far 0, max k 3.257e+00
+  step 60: k clips so far 0, max k 3.436e+00
+  step 70: k clips so far 0, max k 3.425e+00
+  step 80: k clips so far 0, max k 3.230e+00
+  step 90: k clips so far 0, max k 3.205e+00
+  step 100: k clips so far 0, max k 3.309e+00
+  step 110: k clips so far 0, max k 3.394e+00
+  step 120: k clips so far 0, max k 3.298e+00
+  step 130: k clips so far 0, max k 3.312e+00
+  step 140: k clips so far 0, max k 3.443e+00
+  step 150: k clips so far 0, max k 3.470e+00
+  step 160: k clips so far 0, max k 3.339e+00
+  step 170: k clips so far 0, max k 3.527e+00
+  step 180: k clips so far 0, max k 3.443e+00
+  step 190: k clips so far 0, max k 3.297e+00
+  step 200: k clips so far 0, max k 3.501e+00
+  step 210: k clips so far 0, max k 3.750e+00
+  step 220: k clips so far 0, max k 3.767e+00
+  step 230: k clips so far 0, max k 3.530e+00
+  step 240: k clips so far 0, max k 3.415e+00
+  step 250: k clips so far 0, max k 3.438e+00
+  step 260: k clips so far 0, max k 3.531e+00
+  step 270: k clips so far 0, max k 3.541e+00
+  step 280: k clips so far 0, max k 3.656e+00
+  step 290: k clips so far 0, max k 3.674e+00
+  step 300: k clips so far 0, max k 3.475e+00
+  step 310: k clips so far 0, max k 3.496e+00
+  step 320: k clips so far 0, max k 3.481e+00
+  step 330: k clips so far 0, max k 3.271e+00
+  step 340: k clips so far 0, max k 3.283e+00
+  step 350: k clips so far 0, max k 3.347e+00
+  step 360: k clips so far 0, max k 3.333e+00
+  step 370: k clips so far 0, max k 3.452e+00
+  step 380: k clips so far 0, max k 3.429e+00
+  step 390: k clips so far 0, max k 3.523e+00
+400 steps in 175s: k clips 0 (k_col < 0 before hz: 0), om clips 0
+lam_min(R/2k) over the interior, all steps: 6.242e-02 at (step, y, z index, k) (0, -0.9951847266721969, 91, 2.7542168678972048); node-steps with lam_min < 0: 0
+k range interior at end: min 2.116e-05 max 3.530e+00; nodes with k = 0: 0
+RESULT {"name": "channel_D81_R2_a", "variant": "hzrow", "nsteps": 400, "blew_up_at": null, "clips": 0, "kcol_neg": 0, "om_clips": 0, "lam_min_all": 0.062419091260871445, "lam_min_at": [0, -0.9951847266721969, 91, 2.7542168678972048], "n_lam_neg": 0}
