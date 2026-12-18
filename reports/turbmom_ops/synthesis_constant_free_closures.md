@@ -1,7 +1,7 @@
 # Constant-free one-point closures: an index of this week's judged claims (2026-12-18)
 
-Status: an index of judged entries, revision 1 after an AUDIT that found the first version NOT UPHELD
-(`judge/synthesis_constant_free_audit_rev1.md`; all nine fixes applied here). Nothing here is new evidence. It
+Status: an index of judged entries, revision 2. AUDIT: first version NOT UPHELD (`judge/synthesis_constant_free_audit_rev1.md`); revision 1
+UPHELD WITH LIMITS (`judge/synthesis_constant_free_audit_rev2.md`); its two text fixes applied here. Nothing here is new evidence. It
 collects, for each entry, the claim its standing judge reading allows. It makes **no general statement about
 one-point closures**. Written at the owner's request after the 2026-12-18 change of direction (goal.md).
 
@@ -24,7 +24,7 @@ D81 (screen-grade only; host constants chosen, fact 64; `judge/D81_derivation_re
 rapid-distortion stress series on the π-only k-ω host:
 - Couette: K2c and K2d both gave NO VERDICT. All six time-accurate 2D-3C D81 jobs read drag errors inside ±3%
   (−1.80 to −2.66), but none is certified inside by more than U.
-- Channel: K2c gave NO VERDICT, because of a numerical clip defect (since fixed as an option).
+- Channel: K2c gave NO VERDICT, because of a numerical clip defect. The `hz_row` option (dae7c85) removes the clips (its check 1 PASS) but fails its realizability and 1% time-accuracy checks (2 and 3); it is unjudged, and the channel has not been rerun.
 - No claim about the law, stability, uniqueness or 3D.
 
 ## Reading (hedged; not a theorem, and not part of any judged claim)
@@ -45,9 +45,10 @@ rapid-distortion stress series on the π-only k-ω host:
 
 ## What remains open (not ruled out by any judged claim above)
 
-- Whether the limits listed in L84 fix κ in a family that can carry them jointly (D84, second opinion). This
-  includes wall blocking, rapid distortion of inhomogeneous shear and flux realizability, which D84 lists as not
-  covered.
+- Whether L84's own limits, satisfied jointly by a member of a family, fix κ (D84, second opinion: joint
+  satisfaction was not shown).
+- Whether the limits D84 lists as not covered (wall blocking, rapid distortion of inhomogeneous shear, flux
+  realizability) fix κ.
 - Derivative-weighted (helicity) structured stability criteria (D83 did not examine them).
 - Closures with state-dependent coefficients.
 - Resolved or symmetry-reduced simulation routes (scout 2026-12-18, charters 1 and 2). These are not one-point
