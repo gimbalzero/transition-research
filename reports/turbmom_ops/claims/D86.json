@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D86",
  "coverage": {
   "status": "partial",
-  "missing": "paper rows (E86.2 sign arguments, E86.4, E86.5 zero-number argument, the answer to section 0 (i), the wall-jet section 8) are checked only by the judge; E86.6 is a witness on given profiles, not the drivers' states; P86a (bit identity) is an implementation test with no band; the round jet has no non-held-out measured profile"
+  "missing": "paper rows (E86.2 sign arguments, E86.4, E86.5 zero-number argument, the answer to section 0 (i), the wall-jet section 8) are checked only by the judge; E86.6 is a witness on given profiles, not the drivers' states; P86a (bit identity) is an implementation test with no band; the round jet has no non-held-out measured profile; amendment 1: the A67 transfer (A86.2') and the rival table's U column (Gaussian proxy shape) are checked only by the judge; P86d's other rows (round jet, wake, boundary layers) are stated in the entry, one row is in this file"
  },
  "claims": [
   {
@@ -152,7 +152,7 @@
   {
    "id": "D86.A2",
    "kind": "assumption",
-   "statement": "A86.2 (#122): the spreading-rate change is f times its frozen-shape first-order estimate, f in [0.5, 2]."
+   "statement": "A86.2 (#122, withdrawn in amendment 1): f in [0.5, 2] times the frozen-shape estimate."
   },
   {
    "id": "D86.A3",
@@ -258,7 +258,7 @@
    "kind": "conditional",
    "proof": "numeric",
    "under": [
-    "D86.A2"
+    "D86.A2b"
    ],
    "statement": "Frozen-shape factor S_LEA/S_today for the erf mixing layer r 0.6 over the 10-90% points: 1.2626.",
    "evidence": [
@@ -282,7 +282,7 @@
     "min": 1.09,
     "max": 1.56
    },
-   "outcome": "untested"
+   "outcome": "withdrawn"
   },
   {
    "id": "D86.P86c",
@@ -294,6 +294,94 @@
    "pass": {
     "min": 0.968,
     "max": 1.019
+   },
+   "outcome": "withdrawn"
+  },
+  {
+   "id": "D86.A2b",
+   "kind": "assumption",
+   "statement": "A86.2' (#122): the marched mixing-layer response is S_today R_fs^p with A67's p in [1.88, 3.09]."
+  },
+  {
+   "id": "D86.E7",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Amended item 9' anchor: a shift of the chord origin moves the wall-jet edge by the same amount (three shifts).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E7  origin shift .*\\|error\\|/edge (?P<v>{NUM})",
+     "count": 3,
+     "max": 1e-12
+    }
+   ]
+  },
+  {
+   "id": "D86.E4b",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Amended item 9' equals sigma.edges bit for bit on the five monotone witnesses.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E4' .*  bit-equal (?P<v>\\S+)",
+     "count": 5,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D86.O6b",
+   "kind": "observation",
+   "data": [
+    "data/mixing_layer_mehta1991"
+   ],
+   "statement": "With the 1% dip tolerance the upper lobe of Mehta's measured r 0.6 profiles still ends inside the layer at 4 of 8 stations.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "D6' Mehta r 0.6: stations whose upper lobe ends inside the layer: strict rule \\d+/8, 1% dip tolerance (?P<v>{NUM})/8",
+     "count": 1,
+     "equals": 4,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D86.P86b2",
+   "kind": "prediction",
+   "statement": "P86b': S_LEA/S_today in [1.547, 2.070] on S:mix0.6 and S:mix0.9; falsified outside 1.485-2.152 at the worst admissible ratio error; mark not predicted.",
+   "frozen_at": "51adb0fea2888f59603c70a24f99600aaa338676",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "1.485-2.152. A result in range",
+   "pass": {
+    "min": 1.485,
+    "max": 2.152
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D86.P86c2",
+   "kind": "prediction",
+   "statement": "P86c': wall jet, same grid, S_LEA/S_today < 1 on each grid of the pair (falsified if >= 1 on both).",
+   "frozen_at": "51adb0fea2888f59603c70a24f99600aaa338676",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "S_LEA/S_today < 1, where both runs use",
+   "pass": {
+    "max": 1
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D86.P86d",
+   "kind": "prediction",
+   "statement": "P86d (rival L): S:plane_jet with item 9' equals today's 0.18137 bit for bit (rival U predicts 0.274-0.357).",
+   "frozen_at": "51adb0fea2888f59603c70a24f99600aaa338676",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "| S:plane_jet (0.18137) | bit-identical",
+   "pass": {
+    "min": 0.18137,
+    "max": 0.18137
    },
    "outcome": "untested"
   }
