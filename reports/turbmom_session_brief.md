@@ -4,7 +4,7 @@ Every session that works on the turbulent-momentum project follows this brief, i
 
 ## Goal (the owner's conviction, which governs the work)
 
-One fundamental principle predicts momentum transport in wall flows, jets and wakes: one law, no fitted constants, one code path applied identically to every flow (owner decision 2026-12-16: every coefficient is derived from the governing equations or computed from the flow's own state; nothing is set by matching data, see [goal.md](turbmom_ops/goal.md)). No flow-class switches, no per-class options, no validity windows. We are looking for a principle, not another turbulence model: keep every rule as short as possible. A failing row is evidence about missing physics, not a boundary to draw.
+One fundamental principle predicts momentum transport in wall flows, jets and wakes: one law with one small set of constants, fitted once on calibration flows declared before the fit and then frozen, one code path applied identically to every flow (owner decision 2026-12-18, replacing the zero-constant goal of 2026-12-16; see [goal.md](turbmom_ops/goal.md)). A derived number is still preferred to a fitted one. No flow-class switches, no per-class options, no validity windows. We are looking for a principle, not another turbulence model: keep every rule as short as possible. A failing row is evidence about missing physics, not a boundary to draw.
 
 ## Lines (adopted 2026-12-11)
 
@@ -24,6 +24,7 @@ unchanged; what counts as done and as impossible is in `reports/turbmom_ops/goal
 
 - Write the rule, its constants, its designated calibration case and the pass criteria into your result file, and commit it, BEFORE solving any held-out case. Later changes are disclosed amendments.
 - At most the new constants your task allows, each fixed on one designated case declared in advance.
+- Solver of record and dimensions (owner, 2026-12-18): SU2 scores every row; the in-house solvers and the shared scorecard below are screens and cross-checks. A claimed rule is written once as a tensor closure and run in 1-D, 2-D and 3-D; a multi-D run of a flow that is 1-D on average must reproduce the 1-D answer (requirement R11). Until the rows are re-set in SU2, the bar is the in-house reading and is labelled so.
 - New ingredients go behind options; defaults stay unchanged. Reuse the shared solvers and their numerical fixes (Results 50, 52, 53: `src/turbmom/sigma.py`, `unify.py`, the shelf-free wall-jet march).
 - Check grid and step convergence of every number you report, including numbers taken from the shared scorecard: its `full` settings are not a convergence guarantee (the adverse-gradient march needs dx 0.0025, the mixing layers n 2401/4801).
 - Score every unification rule with the shared harness `src/turbmom/scorecard.py` (74 rows; `score(model, mode)`; a model is a name or a dict of `sigma.py` options). Use `mode="fast"` for screening ideas in minutes and `mode="full"` for the published table. Usage and the current table: `reports/turbmom_results/scorecard.md`.

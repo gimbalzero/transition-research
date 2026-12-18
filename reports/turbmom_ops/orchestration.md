@@ -98,6 +98,18 @@ If a child shares the parent’s machine and cannot push, the parent can publish
 the child’s local branch. A task in a separate checkout or machine must push
 the branch or hand back its changes through that runtime’s normal review flow.
 
+## Solver of record and dimensions (owner decisions 2026-12-18)
+
+- **SU2 is the solver of record for every row**, built from source with our closures compiled into it. The in-house
+  solvers are screening tools and cross-checks; a number from them may screen an idea but does not score a row once
+  that row is set up in SU2. The scoreboard's references become SU2's own S-A and SST.
+- **Every rule and every row runs in 1-D, 2-D and 3-D** (requirement R11), plus whatever a row needs. A reservation
+  names the dimensions it runs and includes the dimension-consistency check: a 2-D or 3-D run of a flow that is 1-D
+  on average reproduces the 1-D answer within the two-grid tolerance.
+- **Moving the bar to SU2** is a new benchmark version: every row re-set as an SU2 case and re-scored, through the
+  claim lane and the judge. Until then the README bar keeps the in-house v6 reading and says so.
+- The rules for long runs, logs and replays below apply to SU2 runs unchanged.
+
 ## Long runs resume from their own checkpoint (owner decision 2026-12-15)
 
 Containers restart about hourly and idle sessions lose their processes; files on disk survive. Every run longer than
@@ -276,6 +288,7 @@ In the same change, the coordinator walks this list and updates each file that m
 | A line opened, benched, restarted or re-chartered | `lines.json`, then `python tools/lines.py --write`; the README lines table; `RESTART.md`; `ideas/backlog.md` status |
 | The bar, the scoring convention or the benchmark | `verification.md`, `progress_benchmark.json`, then `python tools/progress.py --write` and `python tools/planner.py --write`; `progress_history.md`; README status section; `goal.md`; `CITATION.cff`; the scoreboard |
 | A requirement or the standing screen | `requirements.md`, `entry_exam.md`, `lines.md`, the line-lead skill |
+| The solver of record or the dimensions every rule runs in | `AGENTS.md`, `requirements.md` (R11), `lines.md`, this file, `entry_exam.md`, both role skills, the README status and diagrams, `RESTART.md`, `goal.md` where the bar is described |
 | Novelty ratings | `novelty.json`, then `python tools/novelty.py --write`; the counts quoted in the README |
 
 After the edits: `python tools/check_repo.py`, and search the repository for the old wording or the old number.

@@ -1,6 +1,6 @@
 # How the work is organised
 
-Current setup, by owner decisions of 2026-12-15 and 2026-12-16. It replaces the four-slot competition adopted on
+Current setup, by owner decisions of 2026-12-15, 2026-12-16 and 2026-12-18. It replaces the four-slot competition adopted on
 2026-12-11 (one lead session per line, a coordinator barred from proposing physics, a frozen trial period), which the
 owner ended: it stalled on shared usage limits and produced no rule. What is kept from it is named below.
 
@@ -20,8 +20,9 @@ generated scoreboard: [scoreboard.md](scoreboard.md).
 | **Scout** (`turbmom-scout`, isolated context) | proposes new foundations as one-page charters for the backlog | run a line; judge |
 
 **No one marks their own work.** This is the one separation that the old structure got right and that stays: whoever
-proposes a rule never rules on it. Everything that reaches the scoreboard passes the judge in an isolated context, and
-a result that would move the bar also passes the second-opinion judge.
+proposes a rule never rules on it. Everything that reaches the scoreboard passes the judge in an isolated context and an
+independent replay. (The earlier second-opinion judge from a different model family was removed by the owner on
+2026-12-18.)
 
 **Foundations ("lines").** A foundation is a kind of rule (algebraic length, marginal stability, non-local stress,
 statistical closure). `lines.json` records each one's attempts and judged negatives so that nothing learned is lost.
@@ -58,6 +59,17 @@ A freeze the coordinator has verified on the remote may be run without a second 
 - **Not shared until judged:** a line's working ideas. Lines do not read each other's `STATE.md` drafts for ideas to
   copy; they read `main`.
 - The scout is the only role that reads everything.
+
+## Solver of record and dimensions (owner, 2026-12-18)
+
+- **SU2 is the solver of record for every row.** Our closures are compiled into SU2 built from source; the in-house
+  solvers (1-D parallel, marching, similarity, `rans2d`, `flow3d`) are screening tools and cross-checks, and must
+  reproduce SU2 on shared cases. The references on the scoreboard become SU2's own S-A and SST.
+- **Every rule and every row runs in 1-D, 2-D and 3-D**, plus whatever a row needs. A rule is written once as a
+  tensor closure (R11). A 2-D or 3-D run of a flow that is 1-D on average must reproduce the 1-D answer: this
+  dimension-consistency check is part of every claim.
+- **Until the rows are re-set in SU2** and re-scored as a new benchmark version, the bar keeps the in-house v6 reading
+  and says that it is in-house.
 
 ## Two lanes inside each line
 
@@ -127,6 +139,9 @@ neither takes part in the verdict. A candidate that does not beat the baseline h
 4. Boundary layers (the bar's 34 rows): minutes. A second inflow station is run as a reading only.
 5. The 2-D separated flows (requirement R11): only for a rule that survives steps 2-4.
 
+The ladder is a screen on the in-house solvers. A rule that climbs it is then set up in SU2 and run in 1-D, 2-D and
+3-D with the dimension-consistency check before any claim (see "Solver of record and dimensions").
+
 What a step shows and does not: "beats the textbook baseline on step N" means more rows passed than that baseline on
 the bar's rows at the ladder's grids. It is not a bar pass and not a win over S-A or k-ω; it does not show that the
 rule produces the log law or that its answer is independent of the inflow (both are readings only). Counts are tied to
@@ -142,8 +157,8 @@ claim lane's reservation, gate, audit and replay are done; only then does a numb
 
 ## When a rule pulls ahead
 
-A rule that leads on the public rows is frozen, revealed against the sealed held-out set, sent to the second-opinion
-judge and an outside reader, and attacked: an independent re-implementation, rows outside its coverage, and the scout
+A rule that leads on the public rows is frozen, revealed against the sealed held-out set, sent to an outside reader, and
+attacked: an independent re-implementation, rows outside its coverage, and the scout
 hunting for the flow on which it should fail. Until it survives that, work on at least one other foundation
 continues.
 

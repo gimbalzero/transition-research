@@ -113,7 +113,9 @@ def render(spec=None, results=None):
     text = [
         "# Scoreboard of the research lines", "", HEAD, "",
         f"Rules: [lines.md](lines.md). A score appears only for a rule whose log is recorded "
-        "as PASS in [verification.md](verification.md); sketch-lane numbers never appear here.", "",
+        "as PASS in [verification.md](verification.md); sketch-lane numbers never appear here. "
+        "Scores are the in-house reading: SU2 is the solver of record from 2026-12-18 and every row is to be "
+        "re-scored on it, in 1-D, 2-D and 3-D, as a new benchmark version.", "",
         f"| Line | Foundation | Status | Benchmark | Rows passed ({fam}) | Held-out | Constants | Entry exam | "
         "Attempts | Negatives in a row |",
         "|---|---|---|---|---|---|---|---|---|---|", *rows, "",

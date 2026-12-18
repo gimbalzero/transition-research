@@ -6,7 +6,7 @@ I am working on these research projects with Claude. Each project is run as a se
 experiments under one set of written rules.
 
 **If you are reading this from outside the project:** this is unfinished research, published as it is. The
-turbulence project has **not** found the rule it is looking for. Since 2026-12-18 the goal is **one small set of constants, fitted once on declared flows and then frozen** for every flow, and checked continuously on flows they never saw (an earlier zero-constant goal found no workable rule). What it has is a benchmark, a scoreboard on which
+turbulence project has **not** found the rule it is looking for. Since 2026-12-18 the goal is **one small set of constants, fitted once on declared flows and then frozen** for every flow, and checked continuously on flows they never saw (an earlier zero-constant goal found no workable rule). Since the same day every row is to be solved with SU2, a community-verified solver, in 1-D, 2-D and 3-D; the scores below still come from our own in-house solvers and will be re-scored when the rows are set up in SU2. What it has is a benchmark, a scoreboard on which
 the best single rule (which still uses six fitted constants) passes 39% (up to 42% once its undecided cells are settled) when every value must be numerically converged, against 38% (k-ω) and 30% (Spalart-Allmaras) for the standard models scored the same way (Result 116). Its lead over k-ω is about two boundary-layer cells, so it is not a clear win, and a ledger of tested ideas that failed, each with
 the check that failed it. Nothing here has been reviewed by an outside expert yet
 ([brief for an outside reader](reports/turbmom_ops/external_review_brief.md)). Code is under the
@@ -156,7 +156,10 @@ sessions** for single jobs (a derivation, a test, a literature check) and an ind
 proposes physics. No one marks their own work. The goal is one rule with **one small set of constants fitted once and then frozen**: every number in a
 rule is listed in a machine-checked register ([constants.md](reports/turbmom_ops/constants.md)) as exact, derived,
 measured, fitted, chosen or numerical, and a derived number needs its condition committed before its value is known.
-A candidate climbs a **test ladder**, cheapest step first (paper and judge; wall flows; jets and wakes; boundary
+Since 2026-12-18 **SU2 is the solver of record** for every row (our own solvers are screens and cross-checks), and
+**every rule and every row is run in 1-D, 2-D and 3-D**: the rule is written once as a tensor closure, and a 2-D or
+3-D run of a flow that is 1-D on average must reproduce the 1-D answer
+([requirements R11](reports/turbmom_ops/requirements.md)). A candidate climbs a **test ladder**, cheapest step first (paper and judge; wall flows; jets and wakes; boundary
 layers; separated flows only for survivors), beside a textbook mixing-length baseline it must beat. The earlier research lines
 below are benched; their foundations stay available. Rules: [lines.md](reports/turbmom_ops/lines.md). Standing:
 [scoreboard.md](reports/turbmom_ops/scoreboard.md).
@@ -175,7 +178,7 @@ Three working rules from 2026-12-13 still hold:
 
 <sub>Diagram source: [lines.mmd](reports/figures/diagrams/lines.mmd)</sub>
 
-<sub>The diagrams still show the line leads of the earlier setup; since 2026-12-16 their place is taken by helper sessions under the coordinator, and the claim lane starts with the test ladder.</sub>
+<sub>This diagram still shows the line leads of the earlier setup; since 2026-12-16 their place is taken by helper sessions under the coordinator, and the claim lane starts with the test ladder.</sub>
 
 | Line | Foundation | Status |
 |---|---|---|
@@ -237,10 +240,11 @@ never count as evidence for a law.
 ## The research team
 
 I work with Claude. One Claude session acts as the coordinator: it owns the main branch, the scoreboard and the
-sealed sets, merges results, and proposes no physics. Each research line has its own permanent lead session.
-Specialised agents with their own isolated context check the work and feed it new ideas.
+sealed sets, merges results, and may propose physics, which short-lived helper sessions derive, run or check, one job
+each. It never judges its own work: specialised agents with their own isolated context check the work and feed it
+new ideas. SU2 is the solver of record.
 
-![The research team: me, the coordinator, the line leads, the scout and prior-art checker, the judge, discriminator and verifier, a second-opinion judge and an outside researcher](reports/figures/diagrams/team.png)
+![The research team: me, the coordinator, helper sessions, SU2 as the solver of record, the scout and prior-art checker, the judge, discriminator and verifier, and an outside researcher](reports/figures/diagrams/team.png)
 
 <sub>Diagram source: [team.mmd](reports/figures/diagrams/team.mmd)</sub>
 
@@ -268,7 +272,7 @@ To start: read [AGENTS.md](AGENTS.md), then [RESTART.md](reports/turbmom_ops/RES
 | `src/turbmom/` | solvers: the stress-length principle, k–L/k-ω/SA closures, parallel flows (`cpflow.py`), marched boundary layers, similarity free shear, the scorecard |
 | `validation/` | one script per result or derivation, each with a committed `.log` that `tools/verify_logs.py` replays |
 | `reports/turbmom_results/RNN.md` | each result: reservation frozen first, results appended below it |
-| `reports/turbmom_derivations.md` | derivation log (D1–D43) |
+| `reports/turbmom_derivations.md` | derivation log (D1–D84) |
 | `reports/turbmom_ops/lines/` | one directory per research line: charter, state, sketches |
 | `reports/turbmom_ops/` | restart notes, runbook, verification ledger, judge and discriminator reports |
 | `data/` | cited DNS and experimental datasets (CSV + README + generator) |
