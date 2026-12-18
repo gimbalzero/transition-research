@@ -1,0 +1,60 @@
+== ML mixing length (F1)
+ML near-wall: leading power of -uv+ in y+ = 3
+ML near-wall exponent 3 holds for every kappa (residual): 0
+ML log-layer slope residual y*S/u - 1/kappa: 0
+== SA Spalart-Allmaras (F2)
+SA log layer r - 1: 0
+SA identity c_w1 - (c_b1/kappa^2 + (1+c_b2)/sigma): 0
+SA near-wall: f_v1 exponent 2: leading power of nu_t in y+ = 3
+SA near-wall: f_v1 exponent 3: leading power of nu_t in y+ = 4
+SA near-wall (exponent 2): lim r as y+ -> 0, minus 1: 0
+== KE k-epsilon (F3a)
+KE nu_t - kappa u y: 0
+KE k equation residual: 0
+KE kappa^2 - sigma_e (Ce2-Ce1) sqrt(Cmu): 0
+KE scaling lemma kappa^2(lambda sigma_e) - lambda kappa^2(sigma_e): 0
+KE d kappa^2 / d sigma_e - (Ce2-Ce1) sqrt(Cmu): 0
+KE decay exponent n = 1/(C_e2*f2_0 - 1)
+KE final period (n = 5/2): C_e2 f_2(0) - 7/5: 0
+KE near-wall: lowest power of y in the sigma_k turbulent-diffusion term = 3
+KE near-wall: lowest power of y in the sigma_e turbulent-diffusion term = 2
+KE wall identity from the y^0 k balance: e0 - 2 nu a2 (solve): 0
+KE y^0 k balance: d/d sigma_k: 0
+== KW k-omega (F3b)
+KW nu_t - kappa u y: 0
+KW k residual: 0
+KW kappa^2 - (beta/beta* - alpha) sqrt(beta*)/sigma: 0
+KW scaling lemma kappa^2(lambda sigma) - kappa^2(sigma)/lambda: 0
+KW omega wall balance  w'' - beta_w w^2: 0
+KW near-wall k exponent p = [1/2 - sqrt(24*beta_s + beta_w)/(2*sqrt(beta_w)), 1/2 + sqrt(24*beta_s + beta_w)/(2*sqrt(beta_w))]
+KW p = 2 requires beta_w/beta* = 3: balance at p=2, beta_w=3 beta*: 0
+KW wall identity eps_w = beta* k omega -> 2 a when beta_w = 3 beta*: 0
+KW near wall: sigma term / viscous term = -c4*sigma*y**4/3
+KW near wall: lim (sigma term / viscous term) / y^3 as y -> 0: 0
+KW decay exponent n = beta_s/beta_fp
+KW final period n = 5/2 -> beta_fp/beta* - 2/5: 0
+== RS Reynolds-stress model, Rotta + IP, Daly-Harlow epsilon diffusion (F4)
+RS log-layer v2/k = 2*G/(3*(D + G))
+RS log-layer uv/k = sqrt(6)*sqrt(D)*sqrt(G)*(-D - G)/(3*(D**2 + 2*D*G + G**2))
+RS kappa^2 - (Ce2-Ce1)/(c_e k+^2 v2+): 0
+RS scaling lemma kappa^2(lambda c_e) - kappa^2(c_e)/lambda: 0
+RS homogeneous log-layer state: d(v2/k)/d c_e + d(uv/k)/d c_e: 0
+RS Crow limit fixes C2 - 3/5: 0
+RS RDT initial slope d(uv)/dt / (k S) + 4/15: 0
+RS at C1 = 9/5, C2 = 3/5: v2/k = 14/27 = 0.518519, uv/k = -0.339450, uu/k = 0.962963, ww/k = 0.518519
+RS realizability at C1 = 9/5, C2 = 3/5: uv^2 <= uu vv: True
+== S1 stationary homogeneous shear (D82 S1, restated)
+S1 k-eps: stationarity (P = eps and Ce1 P = Ce2 eps) forces Ce1 = Ce2, then kappa^2: 0
+S1 k-omega: stationarity gives beta - alpha beta*: 0
+S1 k-omega: then kappa^2: 0
+== DL dilation lemma: shear-free, wall-free, nu negligible, frame moving with the uniform mean velocity
+DL k-eps k residual of the dilated field minus the original residual at x/sqrt(lam): 0
+DL k-eps eps residual of the dilated field minus the original residual at x/sqrt(lam): 0
+DL k-omega k residual of the dilated field minus the original residual at x/sqrt(lam): 0
+DL k-omega omega residual of the dilated field minus the original residual at x/sqrt(lam): 0
+DL Daly-Harlow term: dilated with c_e*lam minus original at x/sqrt(lam): 0
+DL uniform advection term after dilation minus before (nonzero: needs the co-moving frame): True
+DL production C_mu k^2/e S^2 is unchanged by the dilation only if S = 0 (S does not rescale): premise stated
+== RNG k-eps (Yakhot & Orszag 1986), constants as recalled, not read from the paper
+RNG kappa from E84.1 at C_mu 0.0845, C_e1 1.063, C_e2 1.7215, sigma_e 0.7179: 0.3707
+D84 exact: all parts printed
