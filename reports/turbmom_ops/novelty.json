@@ -1247,6 +1247,38 @@
    "difference": "the Principle's stress-ratio power, turbulent edges as harmonic surfaces with the wall kappa, (r/R)^q, and one frozen constant set across walls, free shear and separation, all in pointwise form; not found published",
    "report": "reports/turbmom_ops/prior_art_reports/principle_2d_tensor_form_before.md",
    "second_check": null
+  },
+  {
+   "item": "edge-lobe-anchor",
+   "title": "Lobe-end anchor: the Principle's turbulent-edge anchor taken as the far end of the one-signed shear-stress lobe that reaches the stream (wall, axis, or the other side of a mixing layer), one c for every flow (inventor C1)",
+   "rating": "N1",
+   "confidence": "medium",
+   "nearest": "Morel, Torda & Bradshaw 1973 (Bradshaw interaction hypothesis: boundary layer and mixing layer as the simple one-signed layers, jets/wakes split at the extremum, one L/delta = 0.09)",
+   "difference": "lobe end used as the anchor of a c-stretched 1%-velocity edge in an algebraic length, split at the stress zero without overlap; not found published",
+   "kind": "idea",
+   "stage": "before",
+   "date": "2026-12-18",
+   "commit": "69819ab",
+   "depth": "shallow",
+   "read_in_full": 2,
+   "report": "reports/turbmom_ops/prior_art_reports/edge_lobe_anchor_before.md",
+   "second_check": null
+  },
+  {
+   "item": "edge-quiescence-stream",
+   "title": "Momentum-quiescence stream detector: the normalised stress plus its normalised normal gradient below 1% marks a free stream, telling it from a symmetry line or channel centre without a label (inventor C3)",
+   "rating": "N2",
+   "confidence": "low",
+   "nearest": "Griffin, Fu & Moin 2021 (parameter-free inviscid-region edge, internal and external flows); Wei & Knopp 2023 (1%-of-max stress edge)",
+   "difference": "sum of normalised stress and stress gradient separating symmetry lines and channel centres from free streams; not found published",
+   "kind": "idea",
+   "stage": "before",
+   "date": "2026-12-18",
+   "commit": "69819ab",
+   "depth": "shallow",
+   "read_in_full": 2,
+   "report": "reports/turbmom_ops/prior_art_reports/edge_lobe_anchor_before.md",
+   "second_check": null
   }
  ],
  "owed": [

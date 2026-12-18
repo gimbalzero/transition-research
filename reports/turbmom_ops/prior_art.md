@@ -659,3 +659,11 @@ Full report: `prior_art_reports/principle_edge_reference_before.md`.
 - **Untried, as far as found:** the Principle's own factors (stress-ratio power, turbulent edges as harmonic surfaces with the wall κ, (r/R)^q) written pointwise; a threshold-free local edge criterion (D39's open premise); one frozen constant set across walls, free shear and separated rows. The edge reference is the hardest open part.
 - **What the rating means:** the field-quantity generalisation itself is N0 (Baldwin–Lomax) and must be cited as such; only the Principle-specific factors and the single frozen set are ours.
 Full report: `prior_art_reports/principle_2d_tensor_form_before.md`.
+
+## Label-free edge: lobe-end anchor and quiescence stream detector (BEFORE, 2026-12-18; inventor report ideas/inventor/2026-12-18_label_free_edge.md)
+
+- **Published:** the organising idea of the lobe-end anchor is Bradshaw's interaction hypothesis (Morel, Torda & Bradshaw 1973; Bradshaw, Dean & McEligot 1973): the boundary layer and the mixing layer are the simple one-signed layers, jets, wakes and wall jets are two simple layers joined at the velocity extremum, with one L/delta = 0.09 across mixing layers and jets/wakes. A 1%-of-max stress edge is Wei & Knopp (2023); a parameter-free inviscid-region detector for internal and external flows is Griffin, Fu & Moin (2021).
+- **Known failures:** the interaction is stronger in free flows than in ducts; Baldwin-Lomax F_max has multiple peaks and is ambiguous in and after separation (Sakowski et al. 1992); every threshold edge is arbitrary and sensitive to free-stream turbulence and noisy tails (Griffin 2021; Lozier et al. 2025); vorticity-integral edges fail in channels and pipes.
+- **Untried, as far as found (shallow search):** the lobe end as the anchor of a c-stretched 1%-velocity edge with one c across wall layers, jets, wakes and mixing layers; the stress-gradient term as a stream/axis discriminator; either applied to a step under a top wall.
+- **Ratings:** lobe-end anchor N1 (medium confidence; cite Morel, Torda & Bradshaw 1973 as its source); quiescence detector N2 (low confidence).
+Full report: `prior_art_reports/edge_lobe_anchor_before.md`.
