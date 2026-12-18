@@ -258,7 +258,7 @@
    "kind": "conditional",
    "proof": "numeric",
    "under": [
-    "D86.A2b"
+    "D86.A2c"
    ],
    "statement": "Frozen-shape factor S_LEA/S_today for the erf mixing layer r 0.6 over the 10-90% points: 1.2626.",
    "evidence": [
@@ -300,7 +300,7 @@
   {
    "id": "D86.A2b",
    "kind": "assumption",
-   "statement": "A86.2' (#122): the marched mixing-layer response is S_today R_fs^p with A67's p in [1.88, 3.09]."
+   "statement": "A86.2' (#122, withdrawn in amendment 2): response S_today R_fs^p with A67's p."
   },
   {
    "id": "D86.E7",
@@ -358,7 +358,7 @@
     "min": 1.485,
     "max": 2.152
    },
-   "outcome": "untested"
+   "outcome": "withdrawn"
   },
   {
    "id": "D86.P86c2",
@@ -382,6 +382,60 @@
    "pass": {
     "min": 0.18137,
     "max": 0.18137
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D86.A2c",
+   "kind": "assumption",
+   "statement": "A86.2'' (#122): the marched scored mixing layer's R equals the closure's similarity R within the marched-to-similarity distance of today's S (0.59% at r 0.6, 0.15% at r 0.9)."
+  },
+  {
+   "id": "D86.T1",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D86.A1"
+   ],
+   "statement": "Closure's temporal similarity solution: R = S(c' = 2c - 1)/S(c) = 1.6255 (n 1e5 and 4e5).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "T1  temporal, n \\d+: .*  R (?P<v>{NUM})",
+     "count": 2,
+     "min": 1.62,
+     "max": 1.63
+    }
+   ]
+  },
+  {
+   "id": "D86.T2",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D86.A1"
+   ],
+   "statement": "Closure's spatial similarity solution at r 0.6 and 0.9, two tolerances: R 1.6246-1.6254.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "T2  spatial r 0.\\d, rtol .*  R (?P<v>{NUM})  \\(edge",
+     "count": 4,
+     "min": 1.62,
+     "max": 1.63
+    }
+   ]
+  },
+  {
+   "id": "D86.P86b3",
+   "kind": "prediction",
+   "statement": "P86b'': S_LEA/S_today in [1.614, 1.635] on S:mix0.6 and S:mix0.9 (the entry widens this by the measured ratio error e_R, worst 1.549-1.700, before calling a failure).",
+   "frozen_at": "749d2b553bd3c585360b4b170678cca719ebd184",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "R = S_LEA/S_today is in [1.614, 1.635]",
+   "pass": {
+    "min": 1.614,
+    "max": 1.635
    },
    "outcome": "untested"
   }
