@@ -22,6 +22,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D79](D79.json) | partial: missing CLOSED, K2 VOID (section 14): P79a-c never tested; only the exact algebra E1-E7, P7 stands; E7 is a paper proof; judge reports SOUND WITH LIMITS on 80a177e and 6f60925 | 0 | 17 | 5 | 1 | 7 | 0 | 0 / 0 / 3 |
 | [D82](D82.json) | partial: missing CLOSED (section 12): coefficients fitted by owner ruling; P82 and P82r withdrawn, never evaluated; only E82.1-5 and S1 stand; route statements are paper claims | 0 | 7 | 0 | 0 | 9 | 2 | 0 / 0 / 2 |
 | [D83](D83.json) | partial: missing E83.3, E83.4, E83.6 and E83.8 are paper arguments; E83.5 is symbolic in the poloidal-toroidal basis, its reduction of the certificate to 'Lam maps V into V' (the (u, q) parametrisation and the boundary term) is paper; the true robust threshold of the feedback class (below the certificate) is not claimed. Judge DERIVATION: SOUND WITH LIMITS (judge/D83_derivation_rev1.md); fixes 1-4 applied. Derivative-weighted lossless forms (helicity) not examined; E83.2 is sufficiency only. P83 pass is bookkeeping, not an experimental test. | 0 | 3 | 1 | 1 | 4 | 0 | 2 / 0 / 0 |
+| [D84](D84.json) | partial: missing The theorem (D84.T) and the near-wall order statement (E84.4b) are paper arguments; A84.1 (regular near-wall expansion) is checked on two witnesses only; the TCL pressure-strain member of F4 is cited from memory, not built; F4 is checked algebraically in the log layer, not solved at a wall. Judge DERIVATION not yet run; second-opinion judge required (impossibility result). | 0 | 7 | 2 | 2 | 1 | 0 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -296,6 +297,23 @@ lemmas. Read the `paper` column and the coverage column first.
 | D83.A2 | assumption |  | no | A83.2: certificate class: S-procedure with static, real, constant multipliers. |
 | D83.P83a | prediction | pass | yes | P83 (L_ev0): kappa_S on K1 equals kappa_E, in [0.6238, 0.6248]; verdict KILL. |
 | D83.P83b | prediction | pass | yes | P83 (L_ev1): kappa_S on K1 equals kappa_E, in [0.5638, 0.5648]; verdict KILL. |
+
+## D84
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D84.E1a | exact | symbolic | yes | E84.1 F1/F2: mixing-length log slope is 1/kappa; S-A log layer has r = 1 and is solved iff c_w1 = c_b1/kappa^2 + (1+c_b2)/sigma. |
+| D84.E1b | exact | symbolic | yes | E84.1 F3a/F3b: model log layer gives kappa^2 = sigma_e (Ce2-Ce1) sqrt(Cmu) (k-eps) and kappa^2 = (beta/beta* - alpha) sqrt(beta*)/sigma (k-omega). |
+| D84.E1c | exact | symbolic | yes | E84.1 F4: with Rotta + IP pressure-strain and Daly-Harlow epsilon diffusion, kappa^2 = (Ce2-Ce1)/(c_e k+^2 v2+), and the log-layer stress state does not depend on c_e. |
+| D84.E2 | exact | symbolic | yes | E84.2 scaling lemma: scaling the length-scale diffusion coefficient by lambda scales kappa^2 by lambda (k-eps) or 1/lambda (k-omega, RSM). |
+| D84.E3 | exact | symbolic | yes | E84.3: homogeneous limits contain no diffusion coefficient; final period n = 5/2 fixes C_e2 f_2(0) = 7/5 (k-eps) or beta_fp/beta* = 2/5 (k-omega); Crow's limit fixes IP C2 = 3/5 and the RDT initial slope -4/15. |
+| D84.E4 | exact | symbolic | yes | E84.4 near wall: the wall identity comes from the sigma-free y^0 k balance; k-omega k ~ y^2 iff beta_w/beta* = 3, then eps_w = 2a; the k-omega sigma term is o(y^3) relative to viscous; mixing length -uv ~ y^3 for every kappa; S-A with f_v1 exponent 2 has r -> 1 at the wall. |
+| D84.E4b | exact | paper | no | E84.4 orders: with nu_t ~ y^3 the sigma_e turbulent-diffusion term first appears at order y^2 of the epsilon balance and the sigma_k term at order y^3 of the k balance (printed as lowest powers in the exact log); the RSM Daly-Harlow coefficient is O(y^6). |
+| D84.E5 | exact | symbolic | yes | E84.5 (D82 S1 restated): stationary homogeneous shear forces Ce1 = Ce2 (k-eps) or beta = alpha beta* (k-omega), and then the log-layer kappa^2 = 0. |
+| D84.A1 | assumption |  | no | A84.1: for every coefficient set of the family the solution has a regular near-wall power expansion whose leading terms are set by the lowest-order balances (checked on witnesses W2, W3 only). |
+| D84.T | conditional | paper | no | Theorem C84 (scoped to L84): in F2, F3a, F3b and F4 the coefficient sets satisfying every carried limit of L84 contain a one-parameter family (length-scale diffusion coefficient scaled by lambda, or kappa itself in F1/F2) along which the log-layer kappa covers (0, infinity); no limit of L84 fixes kappa. |
+| D84.W3 | conditional | numeric | no | Witness W3 (damped k-omega, Couette Re_tau 1e6): fitted log-layer kappa within 0.6% of the formula for sigma 0.35-1.0 (kappa 0.288-0.485), grids agree to 2e-4, near-wall exponents 2 and 3 unchanged by sigma, final-period decay exponent 2.5. |
+| D84.W2 | conditional | numeric | no | Witness W2 (S-A, f_v1 exponent 2): fitted log-layer kappa equals the coefficient kappa within 0.1% for kappa 0.30-0.50. |
 
 ## wake_proof
 
