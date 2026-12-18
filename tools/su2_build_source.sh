@@ -2,7 +2,7 @@
 # Build SU2 8.5.0 from its official source (owner decision 2026-12-18: SU2 is the default solver for 2D and
 # separated rows; we need a build we can patch).
 #
-#   tools/su2_build_source.sh DIR [vanilla|patched]
+#   tools/su2_build_source.sh DIR [vanilla|patched|conda-replica]
 #
 # Idempotent. Clones tag v8.5.0 of https://github.com/su2code/SU2 (shallow; the commit SHA is checked: the tag is
 # pinned) to DIR/src-<variant>, applies (variant "patched", the default) every tools/su2_patches/*.patch in name
@@ -17,30 +17,44 @@
 #   --buildtype=release (SU2 default, -O3), -Dcpu-arch=native (SU2 default; conda-forge's build uses the same),
 #   -Dwith-mpi=disabled (serial), -Denable-tecio=false -Denable-cgns=false (not needed; faster), everything else
 #   SU2's defaults (no AD, no OpenMP, no pywrapper).
+# CPU_ARCH=<gcc -march value> replaces -Dcpu-arch=native (diagnostic; installs to DIR/<variant>-<arch>).
 # Compiler: the system g++ unless CXX/CC are set (e.g. CC=gcc-14 CXX=g++-14). Threads for ninja: NJOBS (default nproc).
+# Variant "conda-replica" (diagnostic): no patch, the conda-forge recipe's options (-Dcpu-arch=native
+#   -Denable-openblas=true, MPI and TecIO/CGNS at SU2's defaults; AD and pywrapper builds left out, they do not
+#   touch SU2_CFD). Run it inside an environment with conda-forge's compiler, so CC/CXX/CXXFLAGS/LDFLAGS are the
+#   recipe's: MAMBA_ROOT_PREFIX=D/root D/bin/micromamba create -p D/env_gcc14 -c conda-forge gxx_linux-64=14.3.0
+#   gcc_linux-64=14.3.0 openmpi=5.0.11 openblas=0.3 lapack "blas-devel=*=*openblas" pkg-config python=3.11 zlib, then
+#   D/bin/micromamba run -p D/env_gcc14 tools/su2_build_source.sh DIR conda-replica
 # Timing on the 4-core helper container (2026-12-18): see reports/turbmom_ops/su2_source_build.md.
 set -euo pipefail
 [ "$#" -ge 1 ] || { echo "usage: $0 DIR [vanilla|patched]" >&2; exit 2; }
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 DIR=$(mkdir -p "$1" && cd "$1" && pwd)
 VARIANT=${2:-patched}
-case "$VARIANT" in vanilla|patched) ;; *) echo "variant must be vanilla or patched" >&2; exit 2;; esac
+case "$VARIANT" in vanilla|patched|conda-replica) ;; *) echo "variant must be vanilla, patched or conda-replica" >&2; exit 2;; esac
 TAG=v8.5.0
 GITURL=https://github.com/su2code/SU2.git
 COMMIT=12eb826f049ef7f67df974dfcb44cf36ee07c0f8   # tag v8.5.0 "Harrier"
 OPTS="--buildtype=release -Dcpu-arch=native -Dwith-mpi=disabled -Denable-tecio=false -Denable-cgns=false"
+if [ "$VARIANT" = conda-replica ]; then
+  OPTS="--buildtype=release -Dcpu-arch=native -Denable-openblas=true"
+  [ -n "${CONDA_PREFIX:-}" ] && export PKG_CONFIG_PATH="$CONDA_PREFIX/lib/pkgconfig"
+fi
+if [ -n "${CPU_ARCH:-}" ]; then           # override -march (diagnostic); installs to DIR/<variant>-<arch>
+  OPTS=${OPTS/-Dcpu-arch=native/-Dcpu-arch=$CPU_ARCH}
+fi
 export CC=${CC:-gcc} CXX=${CXX:-g++}
 PATCHES=()
 if [ "$VARIANT" = patched ]; then
   for p in "$REPO"/tools/su2_patches/*.patch; do [ -e "$p" ] && PATCHES+=("$p"); done
 fi
 PHASH=$( { for p in "${PATCHES[@]+"${PATCHES[@]}"}"; do sha256sum "$p" | cut -c1-64; done; } | tr '\n' ' ')
-KEY="commit $COMMIT; patches [$PHASH]; options $OPTS; CXX $($CXX --version | head -1)"
-PREFIX="$DIR/$VARIANT"
+KEY="commit $COMMIT; patches [$PHASH]; options $OPTS; CXX $($CXX --version | head -1); CXXFLAGS ${CXXFLAGS:-}"
+PREFIX="$DIR/$VARIANT${CPU_ARCH:+-$CPU_ARCH}"
 if [ -x "$PREFIX/bin/SU2_CFD" ] && [ -f "$PREFIX/build_info.txt" ] && grep -qxF "key: $KEY" "$PREFIX/build_info.txt"; then
   echo "su2_build_source: $PREFIX/bin/SU2_CFD is up to date ($VARIANT)"; exit 0
 fi
-SRC="$DIR/src-$VARIANT"
+SRC="$DIR/src-$VARIANT${CPU_ARCH:+-$CPU_ARCH}"
 rm -rf "$SRC" "$PREFIX"
 git -c advice.detachedHead=false clone -q --depth 1 --branch "$TAG" "$GITURL" "$SRC"
 GOT=$(git -C "$SRC" rev-parse HEAD)
@@ -51,10 +65,10 @@ for p in "${PATCHES[@]+"${PATCHES[@]}"}"; do
 done
 T0=$(date +%s)
 cd "$SRC"
-python3 ./meson.py setup build --prefix="$PREFIX" $OPTS > "$DIR/configure-$VARIANT.log" 2>&1 \
-  || { tail -40 "$DIR/configure-$VARIANT.log"; exit 1; }
+python3 ./meson.py setup build --prefix="$PREFIX" $OPTS > "$DIR/configure-$VARIANT${CPU_ARCH:+-$CPU_ARCH}.log" 2>&1 \
+  || { tail -40 "$DIR/configure-$VARIANT${CPU_ARCH:+-$CPU_ARCH}.log"; exit 1; }
 T1=$(date +%s)
-./ninja -C build -j "${NJOBS:-$(nproc)}" install > "$DIR/build-$VARIANT.log" 2>&1 || { tail -60 "$DIR/build-$VARIANT.log"; exit 1; }
+./ninja -C build -j "${NJOBS:-$(nproc)}" install > "$DIR/build-$VARIANT${CPU_ARCH:+-$CPU_ARCH}.log" 2>&1 || { tail -60 "$DIR/build-$VARIANT${CPU_ARCH:+-$CPU_ARCH}.log"; exit 1; }
 T2=$(date +%s)
 FLAGS=$(python3 - "$SRC/build/compile_commands.json" <<'EOF'
 import json, sys, shlex
@@ -72,6 +86,7 @@ EOF
   echo "meson options: $OPTS"
   echo "CC: $($CC --version | head -1)"
   echo "CXX: $($CXX --version | head -1)"
+  echo "CXXFLAGS (environment): ${CXXFLAGS:-}"
   echo "compile flags (CEulerSolver.cpp): $FLAGS"
   echo "host: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2- | sed 's/^ //'); $(nproc) cores"
   echo "configure_s: $((T1 - T0)); build_s: $((T2 - T1)); ninja jobs: ${NJOBS:-$(nproc)}"

@@ -1,0 +1,136 @@
+diff --git a/Common/include/option_structure.hpp b/Common/include/option_structure.hpp
+index 73266c7..dd7769e 100644
+--- a/Common/include/option_structure.hpp
++++ b/Common/include/option_structure.hpp
+@@ -955,11 +955,13 @@ enum class TURB_MODEL {
+   NONE,      /*!< \brief No turbulence model. */
+   SA,        /*!< \brief Kind of Turbulent model (Spalart-Allmaras). */
+   SST,       /*!< \brief Kind of Turbulence model (Menter SST). */
++  USER_ALGEBRAIC, /*!< \brief User algebraic eddy viscosity (turbmom hook; SA-family plumbing, transport frozen). */
+ };
+ static const MapType<std::string, TURB_MODEL> Turb_Model_Map = {
+   MakePair("NONE", TURB_MODEL::NONE)
+   MakePair("SA", TURB_MODEL::SA)
+   MakePair("SST", TURB_MODEL::SST)
++  MakePair("USER_ALGEBRAIC", TURB_MODEL::USER_ALGEBRAIC)
+ };
+ 
+ /*!
+@@ -981,6 +983,8 @@ inline TURB_FAMILY TurbModelFamily(TURB_MODEL model) {
+       return TURB_FAMILY::SA;
+     case TURB_MODEL::SST:
+       return TURB_FAMILY::KW;
++    case TURB_MODEL::USER_ALGEBRAIC:
++      return TURB_FAMILY::SA;  /* one solver variable (frozen, user scalar), SA restart/output layout */
+   }
+   return TURB_FAMILY::NONE;
+ }
+diff --git a/Common/src/CConfig.cpp b/Common/src/CConfig.cpp
+index 0f7a5c6..d92c977 100644
+--- a/Common/src/CConfig.cpp
++++ b/Common/src/CConfig.cpp
+@@ -6420,6 +6420,9 @@ void CConfig::SetOutput(SU2_COMPONENT val_software, unsigned short val_izone) {
+             if (saParsedOptions.bc) cout << "-BCM";
+             cout << endl;
+             break;
++          case TURB_MODEL::USER_ALGEBRAIC:
++            cout << "User algebraic eddy viscosity (turbmom hook; transport of the solver variable frozen)" << endl;
++            break;
+           case TURB_MODEL::SST:
+             cout << "Menter's k-omega SST";
+             if (sstParsedOptions.version == SST_OPTIONS::V1994) cout << "-1994";
+@@ -6485,6 +6488,7 @@ void CConfig::SetOutput(SU2_COMPONENT val_software, unsigned short val_izone) {
+               switch (Kind_Turb_Model) {
+                 case TURB_MODEL::SA: cout << "Malan et al. (2009)" << endl;  break;
+                 case TURB_MODEL::SST: cout << "Menter and Langtry (2009)" << endl;  break;
++                case TURB_MODEL::USER_ALGEBRAIC: SU2_MPI::Error("LM transition is not available with USER_ALGEBRAIC.", CURRENT_FUNCTION); break;
+                 case TURB_MODEL::NONE: SU2_MPI::Error("No turbulence model has been selected but LM transition model is active.", CURRENT_FUNCTION); break;
+               }
+               break;
+diff --git a/SU2_CFD/include/solvers/CTurbSASolver.hpp b/SU2_CFD/include/solvers/CTurbSASolver.hpp
+index fa2cc65..c3a66c7 100644
+--- a/SU2_CFD/include/solvers/CTurbSASolver.hpp
++++ b/SU2_CFD/include/solvers/CTurbSASolver.hpp
+@@ -134,6 +134,12 @@ public:
+    * \param[in] solver_container - Container vector with all the solutions.
+    * \param[in] config - Definition of the particular problem.
+    */
++  /*!
++   * \brief turbmom hook (TURB_MODEL= USER_ALGEBRAIC): set mu_t pointwise from fields SU2 already holds.
++   *        Stub: mu_t = 0 (laminar). See the comment in the definition for the fields available.
++   */
++  void UserAlgebraic_EddyViscosity(CGeometry *geometry, CSolver **solver_container, const CConfig *config);
++
+   void Postprocessing(CGeometry *geometry,
+                       CSolver **solver_container,
+                       CConfig *config,
+diff --git a/SU2_CFD/src/iteration/CFluidIteration.cpp b/SU2_CFD/src/iteration/CFluidIteration.cpp
+index 35e2905..001da4b 100644
+--- a/SU2_CFD/src/iteration/CFluidIteration.cpp
++++ b/SU2_CFD/src/iteration/CFluidIteration.cpp
+@@ -97,8 +97,15 @@ void CFluidIteration::Iterate(COutput* output, CIntegration**** integration, CGe
+     /*--- Solve the turbulence model ---*/
+ 
+     config[val_iZone]->SetGlobalParam(main_solver, RUNTIME_TURB_SYS);
++    if (config[val_iZone]->GetKind_Turb_Model() == TURB_MODEL::USER_ALGEBRAIC) {
++      /*--- turbmom hook: no transport equation is solved; only the algebraic eddy viscosity is evaluated. ---*/
++      solver[val_iZone][val_iInst][MESH_0][TURB_SOL]->Postprocessing(geometry[val_iZone][val_iInst][MESH_0],
++                                                                    solver[val_iZone][val_iInst][MESH_0],
++                                                                    config[val_iZone], MESH_0);
++    } else {
+     integration[val_iZone][val_iInst][TURB_SOL]->SingleGrid_Iteration(geometry, solver, numerics, config,
+                                                                       RUNTIME_TURB_SYS, val_iZone, val_iInst);
++    }
+   }
+ 
+   if (config[val_iZone]->GetKind_Species_Model() != SPECIES_MODEL::NONE) {
+diff --git a/SU2_CFD/src/solvers/CTurbSASolver.cpp b/SU2_CFD/src/solvers/CTurbSASolver.cpp
+index fb8d2bf..f2814f8 100644
+--- a/SU2_CFD/src/solvers/CTurbSASolver.cpp
++++ b/SU2_CFD/src/solvers/CTurbSASolver.cpp
+@@ -254,6 +254,11 @@ void CTurbSASolver::Postprocessing(CGeometry *geometry, CSolver **solver_contain
+ 
+   const bool neg_spalart_allmaras = config->GetSAParsedOptions().version == SA_OPTIONS::NEG;
+ 
++  if (config->GetKind_Turb_Model() == TURB_MODEL::USER_ALGEBRAIC) {
++    UserAlgebraic_EddyViscosity(geometry, solver_container, config);
++    return;
++  }
++
+   /*--- Compute eddy viscosity ---*/
+ 
+   AD::StartNoSharedReading();
+@@ -334,6 +339,33 @@ void CTurbSASolver::Postprocessing(CGeometry *geometry, CSolver **solver_contain
+   AD::EndNoSharedReading();
+ }
+ 
++void CTurbSASolver::UserAlgebraic_EddyViscosity(CGeometry *geometry, CSolver **solver_container,
++                                                const CConfig *config) {
++  /*--- turbmom hook. Pointwise inputs available at every point (MESH_0):
++   *    rho, mu               : flow nodes GetDensity / GetLaminarViscosity
++   *    wall distance d       : geometry->nodes->GetWall_Distance
++   *    velocity gradient     : flow nodes GetGradient_Primitive(iPoint)[1+iDim][jDim] (du_i/dx_j), also
++   *                            GetVorticity / GetStrainMag
++   *    user scalar s         : nodes->GetSolution(iPoint,0); the SA-family variable, frozen (never transported),
++   *                            so it holds the value read from the restart file (field "Nu_Tilde") or the
++   *                            free-stream value; a per-node non-local quantity can be supplied this way.
++   *    Stub: mu_t = 0 (laminar). ---*/
++  const auto* flowNodes = solver_container[FLOW_SOL]->GetNodes();
++
++  SU2_OMP_FOR_STAT(omp_chunk_size)
++  for (unsigned long iPoint = 0; iPoint < nPoint; iPoint++) {
++    const su2double rho = flowNodes->GetDensity(iPoint);
++    const su2double mu = flowNodes->GetLaminarViscosity(iPoint);
++    const su2double dist = geometry->nodes->GetWall_Distance(iPoint);
++    const su2double user_scalar = nodes->GetSolution(iPoint, 0);
++    (void)rho; (void)mu; (void)dist; (void)user_scalar;
++
++    const su2double muT = 0.0;
++    nodes->SetmuT(iPoint, muT);
++  }
++  END_SU2_OMP_FOR
++}
++
+ void CTurbSASolver::Viscous_Residual(const unsigned long iEdge, const CGeometry* geometry, CSolver** solver_container,
+                                      CNumerics* numerics, const CConfig* config) {
+   SU2_ZONE_SCOPED
