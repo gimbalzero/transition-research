@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D85",
  "coverage": {
   "status": "partial",
-  "missing": "paper rows (fork of section 11.4, finding A-1, Part B mechanism and the R3 argument on nonlinear maps) are checked only by the judge; A9 is a witness on one profile per layer type, not the drivers' states; bit-identity of driver outputs is an implementation duty; the wall jet in Part B is not computed; P2-P6 withdrawn in revision 1"
+  "missing": "paper rows (fork of section 11.4, finding A-1, Part B mechanism and the R3 argument on nonlinear maps) are checked only by the judge; A9 is a witness on one profile per layer type, not the drivers' states; bit-identity of driver outputs is an implementation duty; the wall jet in Part B is not computed; P2-P6 withdrawn in revision 1; item 7a off the chord is OPEN (section 12.3); A9 shows edges and b+- agree, not an independent evaluation of the length formula"
  },
  "claims": [
   {
@@ -646,12 +646,66 @@
   {
    "id": "D85.P3r",
    "kind": "prediction",
-   "statement": "Rev 1: backward-facing step, PT under either reading gives x_r below its band (< 6.0 step heights), conditional on T85.2 and A85.8.",
+   "statement": "Rev 1: backward-facing step, PT under either reading gives x_r below its band (< 6.0 step heights), conditional on T85.2 and A85.8. Superseded by P3rB and P3rA (revision 2, section 12.4): relabelled an assumption test of A85.8.",
    "frozen_at": "ce512ae51770c49a9e4410769f86ffa3f0322cf8",
    "frozen_file": "reports/turbmom_derivations.md",
    "frozen_contains": "P3r holds if PT's two-grid x_r/H < 6 (the band's",
    "pass": {
     "max": 6.0
+   },
+   "outcome": "withdrawn"
+  },
+  {
+   "id": "D85.A5m",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Rev 2: the general field-owner function equals march.geometry's owner (dw = y - y[0]) at every node of a one-wall stress profile that changes sign (a witness).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A5m one wall, stress with a sign change: valid nodes 36 of 301; field owner == march owner at (?P<v>{NUM}) of 301 nodes",
+     "count": 1,
+     "equals": 301,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D85.A5g",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Rev 2: the general field-owner function (continuum rule, tie nodes excluded) matches sigma.parallel on 60 two-wall linear stress profiles (a witness).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A5g general field owner \\(continuum rule, ties excluded\\) vs sigma.parallel, two walls: 60 profiles, mismatches = (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D85.P3rB",
+   "kind": "prediction",
+   "statement": "Rev 2, assumption test of A85.8 (with T85.2), not a law test: under reading B, PT's backward-facing-step x_r/H < 6 on two grids agreeing within 2% (a third grid if they disagree or straddle 6; otherwise NO VERDICT). Blind to PT's output only.",
+   "frozen_at": "80b2fdc8fe1350d6f5de3e9f3590b6dab9cb9eec",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "Both x_r/H < 6 and agree within 2%",
+   "pass": {
+    "max": 6
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D85.P3rA",
+   "kind": "prediction",
+   "statement": "Rev 2: the same under reading A; frozen but not runnable until the off-chord definition of item 7a (section 12.3) is committed.",
+   "frozen_at": "80b2fdc8fe1350d6f5de3e9f3590b6dab9cb9eec",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "Both x_r/H < 6 and agree within 2%",
+   "pass": {
+    "max": 6
    },
    "outcome": "untested"
   }
