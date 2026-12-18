@@ -14707,7 +14707,7 @@ report: the first-stored `D84_derivation_rev3.md` held rev2's text plus git outp
 quoting rev2); it was re-stored from the rev3 hand-back on 2026-12-18. D84 is not cited as an impossibility result.
 
 
-## D85 (2026-12-18). The Principle as one field object in 1-D, 2-D and 3-D, and a free-shear width reference with one constant. Paper first, helper session `claude/d85-principle-tensor-form` (coordinator's task; owner aim of 2026-12-18: a verified, machine-checked rule that can be adopted). Status: REVISION 1 (§11), back to the judge. First DERIVATION report (`judge/D85_derivation.md`): Part A NOT UPHELD, Part B UPHELD WITH LIMITS. §0 frozen at 601e703 before any derivation text. Part A, as revised: PT, with item 7a (l = 0 beyond an edge), reproduces today's inputs on the parallel rows, and on one profile of each marched and similarity layer type (A9, zero difference). Today's edge needs a three-way anchor split (A-1, #119): R10/R11 not met. The separated-row reading is a fork; T85.2 (data) gives the same sign under both readings, and P3r (step x_r < 6.0) is conditional on A85.8. Part B: negative under A80, A85.B1 and A85.B3 only; not decided under A85.B2's whole range. No constant fitted; no solver run.
+## D85 (2026-12-18). The Principle as one field object in 1-D, 2-D and 3-D, and a free-shear width reference with one constant. Paper first, helper session `claude/d85-principle-tensor-form` (coordinator's task; owner aim of 2026-12-18: a verified, machine-checked rule that can be adopted). Status: REVISION 2 (§12). Judge: rev 0 Part A NOT UPHELD and Part B UPHELD WITH LIMITS (`judge/D85_derivation.md`); rev 1 both SOUND WITH LIMITS (`judge/D85_derivation_rev1.md`); §12 applies its amendments. §0 frozen at 601e703. Part A: PT, with item 7a, reproduces today's inputs on the parallel rows and, as a witness, on one profile per marched and similarity type. Today's edge needs a three-way anchor split (#119): R10/R11 not met. Item 7a has no 2-D definition yet (§12.3, OPEN). P3r (step x_r < 6.0, per reading, with a complete two-grid falsifier) is an assumption test of A85.8, blind to PT's output only. Part B: negative under A80, A85.B1 and A85.B3; undecided under A85.B2's whole range; wall jet open. No constant fitted; no solver run.
 
 ### 0. Freeze: question, success and failure (committed before the derivation; later sections change it only by a marked, dated amendment)
 
@@ -15152,3 +15152,84 @@ exists.
 **11.8 Ledger.** #118 A85.7 (planar edges flat: J_b = 1 on marched layers, thin-layer limit), #119 A-1 (today's edge
 needs a three-way anchor split; R10/R11 not met), #120 A85.8 (monotone response of reattachment to the separated
 shear layer's length).
+
+### 12. Revision 2 (2026-12-18), after the re-review `judge/D85_derivation_rev1.md` (Part A and Part B SOUND WITH LIMITS)
+
+§0 is unchanged. Where §4-§11 and this section disagree, this section holds.
+
+**12.1 A5m is now a real comparison (previous finding 7).** Item 4 is implemented for any number of walls
+(`field_owner_nodes`: validity by the sign of the carried stress, nearest valid wall, fallback nearest wall with
+|τ_w| > 0).
+- One wall, with a stress that changes sign: the field owner equals the owner taken from `march.geometry`'s
+  `dw = y − y[0]` at 301 of 301 nodes. Only 36 nodes are valid; the fallback owns the rest.
+- Two walls: on 60 linear stress profiles the same function matches `sigma.parallel` with 0 mismatches. The two tie
+  nodes, governed by the numerical rules, are excluded (log A5m, A5g).
+
+**12.2 N6 (what A9 shows).** A9 evaluates both sides with the same `sigma.length`, and its code side is a
+transcription of `march.geometry` (judge-checked against sigma.py:748-770), not a call to it. A9 therefore shows
+that the edges and the chord distances b± agree. It does not show the length formula equal by an independent
+evaluation.
+
+**12.3 N3: l = 0 beyond an edge has no field definition off the chord. Declared OPEN.** Item 7a is defined along the
+chord. In a 2-D field beyond the layer, n_x is set by the free-stream strain, or is undefined where ∇U ≈ 0, so the
+chord need not cross Γ_e.
+- Candidate, not adopted: l = 0 on every connected component of (domain minus Γ_e) that contains no owning wall and
+  no point of the layer, that is, on the free-stream side of the edge surface.
+- It is not frozen, and it has not been checked against a 2-D field. Reading A of §11.4 cannot be run until a
+  definition is committed. Reading B has no edges, so item 7a is empty there and nothing is missing.
+
+**12.4 N2 and N4: P3r completed and relabelled.**
+- **Relabel (previous finding 5).** P3r is an assumption test of A85.8, together with T85.2. It is not a law test:
+  if it fails, A85.8 or T85.2's reading is refuted, and PT may even pass the band. The sentence "It tests the law"
+  in §11.4 is withdrawn.
+- **Blindness (N1, recorded).** P3r is blind to PT's output only. No PT, Principle or textbook run exists on any
+  separated row. It is not blind to the step: x_r = 6.26 ± 0.10 (band 6.0-6.6) was committed before D85, the sign
+  was set after T85.2 read the step's own LDV profiles, and the "first two thirds of the bubble" split uses the
+  measured x_r.
+- **Wall partition (N2c).** One wall per connected no-slip component: the lower wall (upstream wall, step face and
+  floor together) and the top wall. d to the lower wall is the distance to its nearest point, so near the lip it is
+  the distance to the corner. T85.2 is now evaluated with this distance. At every −uv peak the floor is the nearest
+  part, so every ratio is unchanged (log T85.2, rev 2). T85.2's reading A now uses item 9's edge (1% of max|U − U_s|
+  outward from its maximum) instead of U ≥ 0.99 U_e. Ratios move by at most 0.02 (x/H 5 and 6) to 0.05 (x/H 12) and
+  keep their side of 1.
+- **Which reading is run (N2b).** Reading B is run; it is fully defined now. Reading A is run only after §12.3's
+  definition is committed, before its run. P3r is stated per reading:
+  - **P3r-B**: under reading B, x_r < 6.0.
+  - **P3r-A**: the same under reading A, frozen now but not runnable until §12.3 is closed.
+
+  If the two readings fall on different sides of 6.0, each sub-prediction is scored on its own, and the
+  disagreement is reported as evidence that the fork changes the row.
+- **Grids (N2a).** Two grids, refined by 2 in each direction.
+
+  | Two-grid outcome | Verdict |
+  |---|---|
+  | Both x_r/H < 6 and agree within 2% | holds |
+  | Both ≥ 6 and agree within 2% | fails |
+  | Disagree by more than 2%, or straddle 6 | one more grid, refined by 2 again; the verdict then uses the two finest |
+  | The two finest still disagree by more than 2% or straddle 6 | NO VERDICT, reported as such; it never counts as a hold |
+
+  On this row the committed references move 1.34% (S-A) and 6.58% (k-ω) between grids
+  (`turbmom_scorecard_sep.log`), so a third grid is likely.
+- **References (N4; corrects §11.4).** Committed values: S-A 6.110/6.193 (in band) and k-ω 6.698/6.284, both
+  ≥ 6.0. If P3r holds, PT therefore lands where neither reference does. Under reading B, PT's shear-layer length is
+  κd, the textbook mixing length's, so P3r-B cannot separate PT from a textbook mixing-length baseline. No such
+  baseline run is committed.
+
+**12.5 N5 and N7: ledger.**
+- **#120 (A85.8)** now says what T85.2 does not cover. T85.2 samples only the −uv peak, so "same sign under both
+  readings" holds only there. Near the floor after reattachment the measured length is 2-4 κy
+  (`turbmom_d42_step_ownership.log`), while PT's reversed-flow length goes to 0 at the stress crossing. A85.8 assumes
+  that the shear-layer excess dominates these opposing effects.
+- **#117 (A85.B3)** no longer says that B6 does not use it. Since §11.6, Part B rests on A85.B3 (B6r ratio 1.025).
+
+**12.6 N8 (Part B scope).** The R3 argument of §11.6 excludes only maps from width to Y. It does not exclude a c that
+depends on a dimensionless state of the layer, such as the velocity ratio or the presence of a wall. Claim B is
+scoped to the conventions examined.
+
+**12.7 What D85 may claim, as revised.**
+- **Part A.** PT, with item 7a, reproduces today's inputs on the parallel rows and, as a witness, on one profile per
+  marched and similarity type. Today's edge needs a split that rules out R10/R11. Item 7a has no 2-D definition yet
+  (§12.3, open).
+- **Step data.** On the step's measured profiles, both readings over-state the peak shear-layer length over x/H 1-4.
+- **P3r.** A conditional sign prediction that tests A85.8.
+- **Part B.** Negative under A80, A85.B1 and A85.B3; undecided under A85.B2's whole range; wall jet open.

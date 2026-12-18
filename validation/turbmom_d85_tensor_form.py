@@ -222,10 +222,53 @@ tau_code = SG.balance_stress(yv, u1, u0, vv_, dx_, "wall", tw=tw_, dpdx=Ue_ * dU
 emit(f"A4m marched layer: max |tau_F(field) - sigma.balance_stress| = {float(np.max(np.abs(tauF_field - tau_code))):.3e}")
 # A5 marched: one wall, stress changing sign (wall jet): field owner of every node
 tauwj = 1.0 - 3.0 * yv + 0.5 * yv**2                       # changes sign inside the layer
-valid = np.cumprod(np.sign(tauwj) == np.sign(tauwj[0])).astype(bool)
-owner = np.where(valid, 0, np.where(abs(tauwj[0]) > 0, 0, -1))          # fallback: the only wall with nonzero stress
-emit(f"A5m one wall, stress with a sign change: valid nodes {int(valid.sum())} of {len(yv)}; nodes owned by the wall "
-     f"{int((owner == 0).sum())} of {len(yv)} (sigma.march: all)")
+
+
+def field_owner_nodes(yy, tau_by_wall, wall_pos, tw):
+    """D85 item 4 on nodes, any number of walls: wall k is valid at node i if |tw_k| > 0 and the stress carried from
+    wall k keeps the sign it has at wall k on every node from the wall to i; owner = nearest valid wall, else the
+    nearest wall with |tw| > 0, else -1. tau_by_wall[k] is the stress as carried from wall k (nodes in y order)."""
+    n = len(yy); own = np.full(n, -1)
+    for i in range(n):
+        dist = [abs(yy[i] - wp) for wp in wall_pos]
+        valid = []
+        for k, wp in enumerate(wall_pos):
+            if abs(tw[k]) <= 0:
+                continue
+            j0 = int(np.argmin(np.abs(yy - wp)))
+            seg = tau_by_wall[k][min(i, j0):max(i, j0) + 1]
+            if np.all(np.sign(seg) == np.sign(tw[k])):
+                valid.append(k)
+        if valid:
+            own[i] = min(valid, key=lambda k: dist[k])
+        else:
+            nz = [k for k in range(len(wall_pos)) if abs(tw[k]) > 0]
+            own[i] = min(nz, key=lambda k: dist[k]) if nz else -1
+    return own
+
+
+own_field = field_owner_nodes(yv, [tauwj], [yv[0]], [tauwj[0]])
+nvalid = int(np.cumprod(np.sign(tauwj) == np.sign(tauwj[0])).sum())
+dw_code = yv - yv[0]                                     # sigma.march.geometry, lower='wall': dw = y - y[0] at every node
+own_code = np.where(np.isfinite(dw_code), 0, -1)
+emit(f"A5m one wall, stress with a sign change: valid nodes {nvalid} of {len(yv)}; field owner == march owner at "
+     f"{int((own_field == own_code).sum())} of {len(yv)} nodes")
+# two walls through the same general function, against the parallel driver (sample of the A5 profiles)
+rng2 = np.random.default_rng(851); nb2 = 0
+for _ in range(60):
+    n = int(rng2.integers(20, 80)); y2 = np.linspace(0.0, float(rng2.uniform(0.5, 3.0)), n)
+    tau2 = float(rng2.uniform(0.001, 0.05)) + float(rng2.uniform(-0.1, 0.1)) * y2
+    of = field_owner_nodes(y2, [tau2, tau2], [y2[0], y2[-1]], [tau2[0], tau2[-1]])
+    j0 = code_owner(y2, tau2)
+    own_c = np.where(np.arange(n) <= j0, 0, 1)
+    sc = np.where(np.sign(tau2[:-1]) * np.sign(tau2[1:]) < 0)[0]
+    mask = np.ones(n, bool)
+    if len(sc):
+        mask[sc[0]:sc[0] + 2] = False                 # the two nodes at a crossing follow the numerical tie rule
+    else:
+        mask[np.argsort(np.abs(y2 - 0.5 * y2[-1]))[:2]] = False   # equidistant tie
+    nb2 += int(np.any(of[mask] != own_c[mask]))
+emit(f"A5g general field owner (continuum rule, ties excluded) vs sigma.parallel, two walls: 60 profiles, mismatches = {nb2}")
 
 
 # item 9 and item 7a, transcribed from the derivation text, against sigma.edges and march.geometry's arrays
@@ -534,7 +577,8 @@ emit(f"B7  anchor at the lobe's stress maximum: plane jet (max at xi {xm:.3f}) c
 # T85.2 (rev 1): backward-facing step, measured length at the stress peak against PT's two readings (data only)
 emit()
 emit("T85.2 backward-facing step (Driver & Seegmiller 1985, alpha 0): measured l = sqrt(-uv)/|dU/dy| at the -uv peak,"
-     " against kappa d (reading B) and kappa H(d, Y - d) with Y = c x the 1% point above the peak (reading A)")
+     " against kappa d (reading B) and kappa H(d, Y - d) (reading A), Y = c x item 9's 1% point of max|U - U_e|;"
+     " rev 2: d = distance to the connected lower wall (floor, step face, upstream wall)")
 rowsb = [r for r in csv.DictReader(ln for ln in open(DATA / "backstep_driver1985_profiles" / "profiles_alpha0.csv")
                                    if not ln.startswith("#"))]
 for stn in sorted(set(int(r["station"]) for r in rowsb)):
@@ -546,8 +590,13 @@ for stn in sorted(set(int(r["station"]) for r in rowsb)):
     uvb = np.array([float(r["uv"]) for r in rr_]); o = np.argsort(yb); yb, Ub, uvb = yb[o], Ub[o], uvb[o]
     dUb = np.gradient(Ub, yb); i = int(np.argmax(-uvb))
     lm = float(np.sqrt(max(-uvb[i], 0.0)) / abs(dUb[i]))
-    j = i + int(np.argmax(Ub[i:] >= 0.99 * Ue)) if (Ub[i:] >= 0.99 * Ue).any() else len(yb) - 1
-    Yb = cP * yb[j]; db = yb[i]; Hb = db * (Yb - db) / Yb if Yb > db else 0.0
+    dfc = np.abs(Ub - Ue); im = int(np.argmax(dfc))            # item 9: 1% of max |U - U_s| outward from its maximum
+    js = [k for k in range(im, len(yb)) if dfc[k] < 0.01 * dfc[im]]
+    j = js[0] if js else len(yb) - 1
+    db = yb[i]
+    if xH > 0:                                                 # rev 2: distance to the connected lower wall
+        db = min(yb[i], xH if yb[i] <= 1.0 else float(np.hypot(xH, yb[i] - 1.0)))
+    Yb = cP * yb[j]; Hb = db * (Yb - db) / Yb if Yb > db else 0.0
     emit(f"T85.2 x/H {xH:4.1f}: peak y/H {db:.2f}; l/H measured {lm:.3f}; reading B kappa d {kap * db:.3f} "
          f"(ratio {lm / (kap * db):.2f}); reading A kappa H {kap * Hb:.3f} (ratio {lm / (kap * Hb):.2f})")
 

@@ -34,7 +34,8 @@ A8  wall jet: anchor at the velocity maximum y_m instead of the wall: Y - Y_code
 PART A, revision 1 (judge report D85_derivation.md, findings 1 and 7): computed checks
 A3d round-jet edge cylinder: J_b(d) - (Y - d)/Y = 0   (= r/Y, the code's rb)
 A4m marched layer: max |tau_F(field) - sigma.balance_stress| = 0.000e+00
-A5m one wall, stress with a sign change: valid nodes 36 of 301; nodes owned by the wall 301 of 301 (sigma.march: all)
+A5m one wall, stress with a sign change: valid nodes 36 of 301; field owner == march owner at 301 of 301 nodes
+A5g general field owner (continuum rule, ties excluded) vs sigma.parallel, two walls: 60 profiles, mismatches = 0
 A9  boundary layer    : edges |PT - sigma.edges| = 0.000e+00; max |l_PT - l_code| = 0.000e+00; l beyond the upper edge: max 0.0e+00 (403 nodes)
 A9  wall jet          : edges |PT - sigma.edges| = 0.000e+00; max |l_PT - l_code| = 0.000e+00; l beyond the upper edge: max 0.0e+00 (43 nodes)
 A9  wake              : edges |PT - sigma.edges| = 0.000e+00; max |l_PT - l_code| = 0.000e+00; l beyond the upper edge: max 0.0e+00 (364 nodes)
@@ -93,18 +94,18 @@ B7  round jet, planar (not r-weighted) stress width 1.329: c 1.535-1.670
 B7  mixing layer, one-sided lobe (half the layer) width 0.418-0.500 delta_om: c 2.120-3.418
 B7  anchor at the lobe's stress maximum: plane jet (max at xi 0.743) c 0.499-0.554; mixing layer (max at the centre) c 1.060-1.709; ZPG (max at the wall) c 1.644-2.142
 
-T85.2 backward-facing step (Driver & Seegmiller 1985, alpha 0): measured l = sqrt(-uv)/|dU/dy| at the -uv peak, against kappa d (reading B) and kappa H(d, Y - d) with Y = c x the 1% point above the peak (reading A)
+T85.2 backward-facing step (Driver & Seegmiller 1985, alpha 0): measured l = sqrt(-uv)/|dU/dy| at the -uv peak, against kappa d (reading B) and kappa H(d, Y - d) (reading A), Y = c x item 9's 1% point of max|U - U_e|; rev 2: d = distance to the connected lower wall (floor, step face, upstream wall)
 T85.2 x/H  1.0: peak y/H 0.90; l/H measured 0.038; reading B kappa d 0.361 (ratio 0.11); reading A kappa H 0.240 (ratio 0.16)
 T85.2 x/H  1.5: peak y/H 0.90; l/H measured 0.048; reading B kappa d 0.361 (ratio 0.13); reading A kappa H 0.240 (ratio 0.20)
 T85.2 x/H  2.0: peak y/H 0.90; l/H measured 0.058; reading B kappa d 0.361 (ratio 0.16); reading A kappa H 0.240 (ratio 0.24)
 T85.2 x/H  2.5: peak y/H 0.60; l/H measured 0.072; reading B kappa d 0.241 (ratio 0.30); reading A kappa H 0.187 (ratio 0.39)
 T85.2 x/H  3.0: peak y/H 0.50; l/H measured 0.088; reading B kappa d 0.201 (ratio 0.44); reading A kappa H 0.163 (ratio 0.54)
 T85.2 x/H  4.0: peak y/H 0.40; l/H measured 0.097; reading B kappa d 0.160 (ratio 0.60); reading A kappa H 0.136 (ratio 0.71)
-T85.2 x/H  5.0: peak y/H 0.30; l/H measured 0.120; reading B kappa d 0.120 (ratio 1.00); reading A kappa H 0.109 (ratio 1.11)
+T85.2 x/H  5.0: peak y/H 0.30; l/H measured 0.120; reading B kappa d 0.120 (ratio 1.00); reading A kappa H 0.107 (ratio 1.13)
 T85.2 x/H  5.5: peak y/H 0.30; l/H measured 0.130; reading B kappa d 0.120 (ratio 1.08); reading A kappa H 0.109 (ratio 1.19)
-T85.2 x/H  6.0: peak y/H 0.50; l/H measured 0.141; reading B kappa d 0.201 (ratio 0.70); reading A kappa H 0.172 (ratio 0.82)
-T85.2 x/H  6.5: peak y/H 0.50; l/H measured 0.154; reading B kappa d 0.201 (ratio 0.77); reading A kappa H 0.176 (ratio 0.87)
-T85.2 x/H  7.0: peak y/H 0.40; l/H measured 0.167; reading B kappa d 0.160 (ratio 1.04); reading A kappa H 0.144 (ratio 1.16)
-T85.2 x/H  8.0: peak y/H 0.40; l/H measured 0.198; reading B kappa d 0.160 (ratio 1.23); reading A kappa H 0.144 (ratio 1.37)
-T85.2 x/H 10.0: peak y/H 0.60; l/H measured 0.194; reading B kappa d 0.241 (ratio 0.81); reading A kappa H 0.205 (ratio 0.95)
-T85.2 x/H 12.0: peak y/H 0.70; l/H measured 0.205; reading B kappa d 0.281 (ratio 0.73); reading A kappa H 0.226 (ratio 0.91)
+T85.2 x/H  6.0: peak y/H 0.50; l/H measured 0.141; reading B kappa d 0.201 (ratio 0.70); reading A kappa H 0.176 (ratio 0.80)
+T85.2 x/H  6.5: peak y/H 0.50; l/H measured 0.154; reading B kappa d 0.201 (ratio 0.77); reading A kappa H 0.178 (ratio 0.86)
+T85.2 x/H  7.0: peak y/H 0.40; l/H measured 0.167; reading B kappa d 0.160 (ratio 1.04); reading A kappa H 0.146 (ratio 1.15)
+T85.2 x/H  8.0: peak y/H 0.40; l/H measured 0.198; reading B kappa d 0.160 (ratio 1.23); reading A kappa H 0.149 (ratio 1.33)
+T85.2 x/H 10.0: peak y/H 0.60; l/H measured 0.194; reading B kappa d 0.241 (ratio 0.81); reading A kappa H 0.215 (ratio 0.90)
+T85.2 x/H 12.0: peak y/H 0.70; l/H measured 0.205; reading B kappa d 0.281 (ratio 0.73); reading A kappa H 0.246 (ratio 0.84)
