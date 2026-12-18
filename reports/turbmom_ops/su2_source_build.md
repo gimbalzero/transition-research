@@ -138,6 +138,88 @@ adds one point loop, which costs O(nPoint), small next to the flow residual.
 5. Implicit coupling: mu_t is lagged by one iteration, exactly as SU2 lags S-A's mu_t. If a stiff rule stalls,
    under-relaxing mu_t in the point loop is the first remedy.
 
+## 5. Porting the benchmark (plan only; no runs beyond the flat plate)
+Scope (coordinator, owner decisions 2026-12-18 22:00 and 22:15 UTC): SU2 becomes the solver of record for every
+benchmark row, and every row must run in 1D, 2D and 3D.
+
+### Turbulence models SU2 8.5.0 ships (read from `Common/include/option_structure.hpp` at v8.5.0)
+- `KIND_TURB_MODEL`: `NONE`, `SA`, `SST`. Nothing else.
+- `SA_OPTIONS`: `NONE` (= SA-noft2), `WITHFT2`, `NEGATIVE`, `EDWARDS`, `QCR2000`, `COMPRESSIBILITY`, `ROTATION`,
+  `BCM` (Bas-Cakmakcioglu transition), and `EXPERIMENTAL` (allows non-TMR combinations).
+- `SST_OPTIONS`: `V1994m`, `V2003m`, with the modifiers `SUSTAINING`, `VORTICITY`, `KATO-LAUNDER`, `UQ`,
+  `COMPRESSIBILITY-WILCOX`, `COMPRESSIBILITY-SARKAR` and `DIMENSIONLESS_LIMIT`. Plain `V1994` and `V2003` are
+  commented out of the option map.
+- Transition: `KIND_TRANS_MODEL= LM` (Langtry-Menter, with SA or SST).
+- Hybrid RANS/LES: `SA_DES`, `SA_DDES`, `SA_ZDES`, `SA_EDDES`.
+- LES sub-grid models (`IMPLICIT_LES`, `SMAGORINSKY`, `WALE`, `VREMAN`): FEM-DG solver only.
+- **Wilcox k-ω 2006 is NOT among them.** There is also no k-ε and no algebraic model. SST-V1994m is Menter's model,
+  not Wilcox's. The k-ω (2006) reference column therefore needs a port. It would be a new `TURB_MODEL` in the KW family
+  that reuses `CTurbSSTSolver`'s two-equation plumbing with Wilcox's constants, stress limiter and cross-diffusion: a
+  patch of a few hundred lines, judged against our 1D k-ω 2006 cells at the 0.5% referee level. Until it is ported,
+  that column stays on the in-house solvers.
+
+### General choices
+- **Solver:** incompressible `INC_RANS` for every benchmark row. The rows are incompressible, and SU2's
+  streamwise-periodic driving (`KIND_STREAMWISE_PERIODIC= PRESSURE_DROP | MASSFLOW`) exists only in the incompressible
+  solver, which then also needs `INC_NONDIM= DIMENSIONAL`. Compressible `RANS` is kept only for the supersonic
+  held-out checks and for the TMR cases, which are specified compressible.
+- **Hook:** the USER_ALGEBRAIC patch runs through `CFluidIteration`, which the incompressible path shares. It still has
+  to be shown on `INC_RANS` (one flat-plate run) before any rule uses it.
+- **Restrictions:** streamwise periodicity is refused with `AXISYMMETRIC= YES` ("no axisymmetric corrections"). A
+  periodic pipe is therefore 3D, or axisymmetric with inflow and outflow.
+- **"1D" in SU2:** a 1D-on-average flow runs as a thin 2D slab, streamwise periodic with 4 cells in x. Its "2D" is the
+  same slab; its "3D" adds spanwise periodicity, an extrusion with 4 cells in z. The in-house 1D solvers remain the
+  reference for these rows.
+- **Run-time model:** measured here (TMR flat plate, S-A, 13,056 quads, serial): about 7.7 µs per cell per iteration
+  in 2D. The estimates below assume about 12 µs per cell per iteration for 3D hexahedra (more faces per cell), 1000 to
+  3000 iterations to converge 2D/3D steady RANS, and a speed-up of about 3.5 on 4 MPI ranks. They are estimates, not
+  measurements; each family's first port records the real number.
+
+### Families
+Columns: SU2 case type and boundary conditions; 2D mesh / run time; 3D case / mesh / run time.
+
+| family (rows) | 2D case and boundary conditions | 2D mesh, run time | 3D case, mesh, run time |
+|---|---|---|---|
+| channel (5: Re_τ 186-4179) | INC_RANS slab, `MARKER_PERIODIC` translation in x, `KIND_STREAMWISE_PERIODIC= MASSFLOW` (or PRESSURE_DROP), no-slip walls top and bottom, y+ < 1 with geometric stretching | 4 × 120-250 cells: about 1k cells; seconds to 1 min (periodic slabs can need 5000+ iterations) | spanwise-periodic extrusion, 4 × 250 × 4 = 4k cells; under 2 min serial |
+| open channel (6: Re_τ 181-6010) | as the channel, with `MARKER_SYM` on top | about 1k cells; about 1 min | extrusion, 4k cells; under 2 min |
+| plane Couette (6: Re_τ 170-1975) | slab, top wall moving (`SURFACE_MOVEMENT= MOVING_WALL`, `MARKER_MOVING`, translation rate), no pressure gradient | about 1k cells; about 1 min | extrusion; under 2 min |
+| Couette-Poiseuille, fixed wall (3) | moving wall plus `PRESSURE_DROP` | about 1k cells; about 1 min | extrusion; under 2 min |
+| pipe (6: Re_τ 496-12055) | `AXISYMMETRIC= YES` with inflow/outflow (no periodicity possible), development length 150-200 D, fully developed state read at the end; Re_τ 12055 needs about 300 radial cells | 2000 × 300 ≈ 0.6M cells: about 1.5-4 h serial, 0.5-1 h on 4 cores. Cheaper alternative: 3D periodic (next column) | true 3D, streamwise periodic (`MASSFLOW`), O-grid cross-section (about 30 × 30 core block plus 4 × 30 × 150-300 wall blocks ≈ 20-37k cells) × 4 in x ≈ 0.1-0.15M cells; 30-60 min serial, 10-20 min on 4 cores |
+| ZPG boundary layer (9) | 2D flat plate as TMR: inlet (velocity profile or uniform with a leading edge), outlet pressure, symmetry upstream, top far field or symmetry; rows read at stations matching Re_θ | about 270 × 190 ≈ 50k cells; about 10-20 min serial, 3-6 min on 4 cores | spanwise extrusion (4 cells, periodic) ≈ 0.2M; 1-2 h serial, 20-35 min on 4 cores |
+| APG boundary layers (25: b1n, b2n, m13n at x = 600 and 1500-2300) | 2D from x = 347: inlet profile from the LES (`SPECIFIED_INLET_PROFILE= YES`, `INLET_FILENAME`); outlet pressure; **edge velocity U_e(x) imposed through the top boundary**, which is an INC velocity inlet with a per-vertex profile (u, v) = (U_e(x), V_top(x)). V_top starts from inviscid continuity (V_top ≈ -h dU_e/dx), and an outer driver loop corrects it until the computed edge velocity matches the target within 0.1% (the suction/blowing top boundary the LES itself used). Each driver pass is one SU2 chunk, as `tools/su2_tmr_run.py` already chunks | about 500 × 200 = 0.1M cells per case, × 3 driver passes; about 40 min serial per pass, 12 min on 4 cores | extrusion × 4 ≈ 0.4M; about 4 h serial per pass, about 1.2 h on 4 cores |
+| plane jet, plane wake (marched and self-similar), mixing layers r = 0, 0.6, 0.9 | 2D inflow/outflow: inlet profile from the row's start (top-hat jet with co-flow floor; wake deficit; two-stream profile, optionally with a splitter plate); lateral boundaries are far field or entraining pressure boundaries, x/h about 100-200; spreading rates read from the self-similar region | 0.1-0.2M cells (stretched laterally); 30-60 min serial, 10-20 min on 4 cores. Free-stream turbulence floors (ν̃_∞, k_∞) must be set and recorded: they move spreading rates | extrusion × 4 (0.4-0.8M); 2.5-5 h serial, about 1-1.5 h on 4 cores |
+| round jet | `AXISYMMETRIC= YES`, inflow/outflow, x/D about 100 | about 0.1M; about 30 min serial | **true 3D** round jet (owner): an O-type mesh of the jet column, about 64 azimuthal × 200 radial × 400 axial ≈ 5M cells (or 1/4 sector with symmetry planes ≈ 1.3M); 20-50 h serial, 6-15 h on 4 cores. This is the most expensive row; the sector variant is recommended |
+| wall jet (S, y_m/y_1/2) | 2D: slot inlet on a no-slip wall, outlet pressure, top entrainment boundary | about 0.15M; about 45 min serial | extrusion × 4; about 3 h serial, about 1 h on 4 cores |
+| backward-facing step | TMR 2DBFS (Driver-Seegmiller) grid and boundary conditions; compressible as TMR specifies, or INC | about 0.1-0.2M; 0.5-1.5 h serial | extrusion × 4 (RANS check of the 2D answer); about 4-6 h serial |
+| periodic hill (Re 10595) | 2D streamwise periodic, INC `MASSFLOW`, no-slip hill walls | 0.05-0.1M; 20-40 min serial | extrusion × 4 for the RANS check (0.2-0.4M, 2-3 h serial). Spanwise 3D structure needs DDES, a different model class, not planned |
+| NASA wall hump | TMR 2DWMH grid, suction/blowing off (baseline case) | about 0.2M; about 1.5 h serial | extrusion × 4; about 6-8 h serial, about 2 h on 4 cores |
+| NACA 4412 near stall | TMR 2DN44 C-grid, compressible (M = 0.09), as TMR specifies | 0.1-0.4M; 1-3 h serial | extrusion × 4; 6-12 h serial, about 2-3 h on 4 cores |
+| cylinder Re_D 3900, L_r | unsteady: 2D URANS, dual time (`TIME_MARCHING= DUAL_TIME_STEPPING-2ND_ORDER`), O-grid, about 100 shedding periods | about 0.1M × about 20k physical steps × 20 inner iterations: days serial. 2D URANS is known to miss L_r badly | spanwise πD extrusion with SA-DDES (about 2-3M cells); weeks on 4 cores. Not feasible in this container; it needs a cluster or stays unrun, as it is now |
+
+### How a 3D run of a 1D-on-average flow is checked against the 1D answer
+1. **Symmetry check:** with spanwise-periodic boundaries and a spanwise-uniform start, the steady RANS solution must stay
+   spanwise uniform. Report max over z of |u(x,y,z) - u_z-avg(x,y)| / u_τ; it must be at roundoff (below 1e-8). Anything
+   larger is a boundary-condition, mesh or solver error, never physics.
+2. **2D = 3D:** the z-averaged 3D solution must equal the 2D slab result to 1e-6 relative in C_f and U_b. This is the
+   same discretisation in the 2D planes, so only roundoff and convergence differ.
+3. **SU2 = 1D in-house:** C_f (or U_b/u_τ) of the 2D/3D slab must agree with the in-house 1D solver within 0.5% (the
+   referee level already used for SU2, `solver_audit/su2_tmr_flatplate.md`). Velocity profiles must agree at matched y+
+   within 1% of U_b, with each solver's two-resolution convergence (2%) shown first.
+4. **Pipe:** the 3D O-grid is not axisymmetric cell by cell. The azimuthal variation of τ_w must be below 0.1%
+   (O-grid quality), then the pipe passes check 3 against the 1D radial solver. The axisymmetric inflow/outflow variant
+   is checked at the outlet the same way, with the development length shown long enough (C_f changes by less than 0.1%
+   over the last 20 D).
+5. **Boundary layers and free shear:** the 3D extrusion is checked by 1 and 2 against the 2D SU2 run. The 2D run is
+   checked against the in-house marchers at the scored stations; the marchers are parabolic and SU2 is elliptic, so the
+   two can differ by the upstream influence near the inlet. That difference is reported, not tuned away.
+6. **Order:** a new row is ported 2D first, then 3D; a failure in check 1 or 2 stops the 3D port. The scoreboard keeps
+   the in-house 1D numbers until a family's SU2 port passes checks 1-3 on every row; the switch is then a versioned event
+   that re-scores the family.
+
+Total cost if every row ran in 2D and 3D on 4 cores, without the round-jet full 3D and the cylinder: about 1-2 days
+of CPU for the 2D/3D steady ports, dominated by the APG driver passes and the separated 3D extrusions. The round jet in
+full 3D adds about 0.5 day as a sector or 1-2 days as a full circle.
+
 ## Limits
 - Serial builds only for `vanilla` and `patched`. MPI works in the `conda-replica` variant (openmpi from conda). The
   hook's point loop runs on each rank's partition with halos, but it has not been run in parallel.
