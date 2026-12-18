@@ -600,4 +600,36 @@ for stn in sorted(set(int(r["station"]) for r in rowsb)):
     emit(f"T85.2 x/H {xH:4.1f}: peak y/H {db:.2f}; l/H measured {lm:.3f}; reading B kappa d {kap * db:.3f} "
          f"(ratio {lm / (kap * db):.2f}); reading A kappa H {kap * Hb:.3f} (ratio {lm / (kap * Hb):.2f})")
 
+# T85.3 (rev 2 amendment, referee addition): tau_hat = |tau_F|/|tau_w| at the step's -uv peak, tau_F the A85.2 ray traction
+emit()
+emit("T85.3 step: A85.2 traction tau_F = tau_w + int (U U_x + V U_y + p_x) dy from the floor (U_x: central differences"
+     " between LDV stations; p_x from the step-side wall C_p; tau_w = C_f/2; units U_ref^2), at the -uv peak")
+rdb = lambda f: [r for r in csv.DictReader(ln for ln in open(DATA / "backstep_driver1985_profiles" / f) if not ln.startswith("#"))]
+cfr = [r for r in rdb("cf_table3.csv") if r["roof_angle_deg"] == "0"]
+cpr = [r for r in rdb("cp_table2.csv") if r["roof_angle_deg"] == "0" and r["wall"] == "step_side"]
+xcf = np.array([float(r["x_H"]) for r in cfr]); vcf = np.array([float(r["Cf"]) for r in cfr]); o = np.argsort(xcf)
+xcf, vcf = xcf[o], vcf[o]
+xcp = np.array([float(r["x_H"]) for r in cpr]); vcp = np.array([float(r["Cp"]) for r in cpr]); o = np.argsort(xcp)
+xcp, vcp = xcp[o], vcp[o]
+stb = {}
+for r in rowsb:
+    stb.setdefault(float(r["x_H"]), []).append(r)
+xsb = sorted(stb); yg = np.linspace(0.02, 3.0, 300); PB = {}
+for xq in xsb:
+    rr_ = stb[xq]; yy_ = np.array([float(r["y_H"]) for r in rr_]); o = np.argsort(yy_)
+    PB[xq] = {k: np.interp(yg, yy_[o], np.array([float(r[k]) for r in rr_])[o]) for k in ("U", "V", "uv")}
+for k, xq in enumerate(xsb):
+    if xq < 1 or xq > 4.5:
+        continue
+    xm_, xp_ = xsb[k - 1], xsb[k + 1]
+    Uq, Vq = PB[xq]["U"], PB[xq]["V"]
+    Ux = (PB[xp_]["U"] - PB[xm_]["U"]) / (xp_ - xm_); Uy = np.gradient(Uq, yg)
+    px = 0.5 * float(np.interp(xq, xcp, np.gradient(vcp, xcp)))
+    fq = Uq * Ux + Vq * Uy + px
+    twq = 0.5 * float(np.interp(xq, xcf, vcf))
+    tF = twq + fq[0] * yg[0] + np.concatenate([[0.0], np.cumsum(0.5 * (fq[1:] + fq[:-1]) * np.diff(yg))])
+    i = int(np.argmax(-PB[xq]["uv"]))
+    emit(f"T85.3 x/H {xq:3.1f}: tau_w {twq:+.5f}; peak y/H {yg[i]:.2f}; tau_F {tF[i]:+.5f}; measured -uv {-PB[xq]['uv'][i]:.5f};"
+         f" tau_hat {abs(tF[i]) / max(abs(twq), 1e-12):.1f}")
+
 (Path(__file__).with_suffix(".log")).write_text("\n".join(out) + "\n")

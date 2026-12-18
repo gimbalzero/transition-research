@@ -109,3 +109,11 @@ T85.2 x/H  7.0: peak y/H 0.40; l/H measured 0.167; reading B kappa d 0.160 (rati
 T85.2 x/H  8.0: peak y/H 0.40; l/H measured 0.198; reading B kappa d 0.160 (ratio 1.23); reading A kappa H 0.149 (ratio 1.33)
 T85.2 x/H 10.0: peak y/H 0.60; l/H measured 0.194; reading B kappa d 0.241 (ratio 0.81); reading A kappa H 0.215 (ratio 0.90)
 T85.2 x/H 12.0: peak y/H 0.70; l/H measured 0.205; reading B kappa d 0.281 (ratio 0.73); reading A kappa H 0.246 (ratio 0.84)
+
+T85.3 step: A85.2 traction tau_F = tau_w + int (U U_x + V U_y + p_x) dy from the floor (U_x: central differences between LDV stations; p_x from the step-side wall C_p; tau_w = C_f/2; units U_ref^2), at the -uv peak
+T85.3 x/H 1.0: tau_w +0.00001; peak y/H 0.91; tau_F -0.00126; measured -uv 0.00697; tau_hat 213.7
+T85.3 x/H 1.5: tau_w -0.00003; peak y/H 0.90; tau_F +0.00067; measured -uv 0.00693; tau_hat 20.9
+T85.3 x/H 2.0: tau_w -0.00010; peak y/H 0.90; tau_F +0.00267; measured -uv 0.00689; tau_hat 28.0
+T85.3 x/H 2.5: tau_w -0.00020; peak y/H 0.60; tau_F +0.00549; measured -uv 0.00739; tau_hat 27.7
+T85.3 x/H 3.0: tau_w -0.00031; peak y/H 0.50; tau_F -0.00209; measured -uv 0.01013; tau_hat 6.8
+T85.3 x/H 4.0: tau_w -0.00049; peak y/H 0.40; tau_F +0.00060; measured -uv 0.01199; tau_hat 1.2

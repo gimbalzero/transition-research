@@ -15233,3 +15233,17 @@ scoped to the conventions examined.
 - **Step data.** On the step's measured profiles, both readings over-state the peak shear-layer length over x/H 1-4.
 - **P3r.** A conditional sign prediction that tests A85.8.
 - **Part B.** Negative under A80, A85.B1 and A85.B3; undecided under A85.B2's whole range; wall jet open.
+
+**12.8 Amendment to revision 2 (referee addition, `referee/D85_rev1.md`): τ̂ > 1 in the step's shear layer (T85.3).**
+P3r's sign also needs PT's first argument to drop out in the shear layer, that is τ̂_o = |τ_F|/|τ_w| ≥ 1 at the −uv
+peak (then l = κ D min(d τ̂^p, ·) is set by the second argument).
+- *Data computation (T85.3).* τ_F was computed from the step's committed data by A85.2's ray integral: U_x from
+  central differences between LDV stations, p_x from the step-side wall C_p, τ_w = C_f/2. At x/H 1, 1.5, 2, 2.5, 3
+  and 4, τ̂ = 214, 21, 28, 28, 6.8 and 1.2.
+- *Reading.* τ̂ ≥ 1 holds at every station, but only marginally at x/H 4.
+- *Caveats.* The traction is crude: at x/H 1 and 3 its sign is opposite to the measured −uv, and its size is
+  0.05-0.8 of −uv. The station spacing (0.5-1 H) does not resolve U_x, and A85.2 is strained in the bubble. T85.3
+  therefore does not settle the condition.
+- *P3rB's condition is now T85.2, A85.8 and τ̂ ≥ 1 at the shear-layer peak over x/H 1-4 (with A85.2).* Where
+  τ̂ < 1, the first argument d τ̂^p is the shorter one, so PT's length is smaller than κd and closer to the measured
+  one. That would weaken, not reverse, the sign argument. The frozen pass band of P3rB is unchanged.
