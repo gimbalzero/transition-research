@@ -21,6 +21,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D78](D78.json) | partial: missing E-a, E-c, E-e and E-g are paper arguments; the jet and wake extension of E-h is a numerical witness with a paper scaling; M5 on M1-M4 not evaluated. Not claimed: that marginal stability cannot set kappa or B; Malkus's 1956 construction; Sen & Veeravalli's anisotropic operator; the round jet, pipe, Couette flow, boundary layer; novelty over Reynolds & Tiederman, Lessen or classical energy theory. Judge DERIVATION: SOUND WITH LIMITS (judge/D78_derivation.md); revision 1 applies its fixes | 0 | 7 | 5 | 0 | 5 | 1 | 0 / 0 / 0 |
 | [D79](D79.json) | partial: missing CLOSED, K2 VOID (section 14): P79a-c never tested; only the exact algebra E1-E7, P7 stands; E7 is a paper proof; judge reports SOUND WITH LIMITS on 80a177e and 6f60925 | 0 | 17 | 5 | 1 | 7 | 0 | 0 / 0 / 3 |
 | [D82](D82.json) | partial: missing CLOSED (section 12): coefficients fitted by owner ruling; P82 and P82r withdrawn, never evaluated; only E82.1-5 and S1 stand; route statements are paper claims | 0 | 7 | 0 | 0 | 9 | 2 | 0 / 0 / 2 |
+| [D83](D83.json) | partial: missing E83.3, E83.4, E83.6 and E83.8 are paper arguments; E83.5 is symbolic in the poloidal-toroidal basis, its reduction of the certificate to 'Lam maps V into V' (the (u, q) parametrisation and the boundary term) is paper; the true robust threshold of the feedback class (below the certificate) is not claimed. Judge DERIVATION pending. | 0 | 3 | 1 | 1 | 4 | 0 | 0 / 0 / 2 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -279,6 +280,22 @@ lemmas. Read the `paper` column and the coverage column first.
 | D82.A8 | assumption |  | no | A82.8: self-similar decay with eps ~ u^3/L. |
 | D82.A9 | assumption |  | no | A82.9: the skeleton's free-decay exponent equals the real decay exponent of the chosen class. |
 | D82.S1 | exact | symbolic | yes | Section 12: a stationary homogeneous shear state of the skeleton requires beta = alpha beta*, which makes the log-layer kappa^2 zero. |
+
+## D83
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D83.E1 | exact | symbolic | yes | E83.1: u_i (u.grad) u_i = div(u u_i^2/2) - (u_i^2/2) div u for each component i separately, so each componentwise advective energy integral vanishes for divergence-free fields with the stated boundary conditions. |
+| D83.E2 | exact | symbolic | yes | E83.2: for any constant symmetric S, u^T S (u.grad)u = div(u q_S) - q_S div u (six lossless constraints); a y-dependent weight leaves the non-lossless remainder -lam'(y) v u_i^2/2. |
+| D83.E5 | exact | paper | no | E83.5: with the pressure projection exact, a static multiplier certificate requires Lam to map divergence-free fields into divergence-free fields; a diagonal Lam then must be scalar at any oblique wavevector (lam2 = lam3 at kx = 0, lam1 = lam2 at kz = 0), and a symmetric S must be scalar once two horizontal directions are present (algebra in validation/turbmom_d83_exact.log), so kappa_S = kappa_E. |
+| D83.E7 | exact | symbolic | yes | E83.7: at kx = 0 the weighted ratio with Lam = (lam1, 1, 1) equals lam1^(1/2) times the energy ratio (decoupled u amplitude), so the streamwise-constant class alone has no positive threshold. |
+| D83.V | exact | numeric | no | Validation V: the componentwise forms with lam = (1, 1, 1) reproduce D78's log-layer energy Phi (kappa_E 0.6243 L_ev0, 0.5643 L_ev1) within a relative 1e-8 on three grids. |
+| D83.A781 | assumption |  | no | A78.1: the disturbance feels the mean flow's eddy viscosity (L_ev0) or its l^2/S/ linearisation (L_ev1). |
+| D83.A783p | assumption |  | no | A78.3': robust marginality: the realised nu_t is the least for which the mean is certified robustly stable against every feedback obeying the componentwise-lossless constraints. |
+| D83.A1 | assumption |  | no | A83.1: the nonlinearity is represented only by an unknown feedback obeying the lossless constraints; the eddy-viscosity model's own nonlinearity is dropped. |
+| D83.A2 | assumption |  | no | A83.2: certificate class: S-procedure with static, real, constant multipliers. |
+| D83.P83a | prediction | untested | no | P83 (L_ev0): kappa_S on K1 equals kappa_E, in [0.6238, 0.6248]; verdict KILL. |
+| D83.P83b | prediction | untested | no | P83 (L_ev1): kappa_S on K1 equals kappa_E, in [0.5638, 0.5648]; verdict KILL. |
 
 ## wake_proof
 
