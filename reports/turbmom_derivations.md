@@ -14707,7 +14707,7 @@ report: the first-stored `D84_derivation_rev3.md` held rev2's text plus git outp
 quoting rev2); it was re-stored from the rev3 hand-back on 2026-12-18. D84 is not cited as an impossibility result.
 
 
-## D85 (2026-12-18). The Principle as one field object in 1-D, 2-D and 3-D, and a free-shear width reference with one constant. Paper first, helper session `claude/d85-principle-tensor-form` (coordinator's task; owner aim of 2026-12-18: a verified, machine-checked rule that can be adopted). Status: OPEN (§0 frozen before any derivation text).
+## D85 (2026-12-18). The Principle as one field object in 1-D, 2-D and 3-D, and a free-shear width reference with one constant. Paper first, helper session `claude/d85-principle-tensor-form` (coordinator's task; owner aim of 2026-12-18: a verified, machine-checked rule that can be adopted). Status: READY FOR THE JUDGE (DERIVATION). §0 frozen at 601e703 before any derivation text. Part A: the field form PT reduces exactly to today's Principle on every parallel and marched row (sympy and identity checks), except that today's edge needs a three-way anchor split (finding A-1); in a separated region PT hands the shear layer to the wall (L8). Part B: PAPER NEGATIVE (scoped to stress width, momentum width, vorticity thickness, half-width): no width constant serves free shear and the boundary layer together; the boundary layer rules it out closure-free (B6). No constant fitted; no solver run.
 
 ### 0. Freeze: question, success and failure (committed before the derivation; later sections change it only by a marked, dated amendment)
 
@@ -14750,3 +14750,287 @@ survive on paper and stop.
 
 **Not done in D85.** No solver is run on the general form or on a new reference. Data-only a-priori checks are run
 only as named assumption tests. No benchmark, scorer or default is changed.
+
+### 1. Question and literature
+
+The question is §0's. What the literature and the log already say:
+- **Field definitions of profile inputs are standard practice for algebraic models in 2-D codes.** Baldwin & Lomax
+  (1978, AIAA paper 78-257; record only, not read here) replaced the boundary-layer thickness of the Cebeci–Smith model
+  by a search along wall-normal lines for the maximum of y|ω|(1 − e^(−y⁺/A)), exactly because an edge velocity is
+  ill-defined in separated flow. Their construction is a normal-line (ray) search, the same kind of declared non-local
+  quantity used below. Wall distance as a field is the eikonal distance, or a PDE approximation of it (Tucker 2003;
+  Fares & Schröder 2002; both registered).
+- **Edge reference.** The prior-art report (`prior_art_reports/principle_edge_reference_before.md`, N2): a
+  velocity-level width needs one constant for planar and one for axisymmetric flows (Rudy & Bushnell 1973: l/δ 0.07
+  and 0.05); one c × half-width needs disjoint c for the two jets; integral or stress-profile widths with one constant
+  across jets, wake and mixing layer are untried. D64: the interface edge (γ = 0.5) with one c fails (mixing layer).
+  D59: the stress-weighted width as the length itself (K2B, l = λW) passes the jets and fails the wake.
+- **What the log rules out** (requirements.md, ledger): wall ownership of the separated shear layer (D39, D42, D43;
+  L8); one free-shear constant for Result 61's front (D44); local algebraic shape laws (D45, D48, D51).
+
+### 2. Governing equations and the object being rewritten
+
+Mean momentum, incompressible: ∂_j(U_iU_j) = −∂_iP/ρ + ∂_jT_ij, T = 2νS + R, S = sym ∇U, with R the Reynolds
+stress. Write f = (U·∇)U + ∇P/ρ for the closure-free part (it needs only the mean velocity and pressure), so that
+∇·T = f exactly.
+
+Today's Principle, as the code computes it on the scored rows (path `sigma`, closure `principle`; options off):
+
+    ν_t = l²|S|,   l = D κ min( d_w τ̂^p (r/r_w)^q ,  H(b−, b+) (r/r_b)^q ),   D = 1 − exp(−d_w⁺ √τ̂ / A),
+    H(a, b) = ab/(a + b),  H(a, ∞) = a,
+
+with κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118 (frozen set `principle-c1`). Where no wall owns a point, the first
+argument is absent and D = 1. Its inputs, and where each driver takes them from:
+
+| Input | `parallel` (wall rows) | `march` (BL, wall jet, wake, mixing layer) | `similarity` (jets, wake) |
+|---|---|---|---|
+| d_w, owner | y from the wall; two walls split at the zero of τ, at the node nearest mid-gap if τ keeps its sign; a wall with \|τ_w\| ≤ 10⁻⁹ × the other owns nothing | the wall owns every node (`lower='wall'`), none otherwise | none |
+| τ̂ | \|τ\|/τ_w, τ the exact balance (1 − η, 1, tf − a y) | \|τ_b\|/τ_w, τ_b the thin-layer balance integrated from the wall, lagged one station | 1 (unused) |
+| d_w⁺ | d_w √τ_w/ν | same | — |
+| r/r_w | (R − y)/R in the pipe, else 1 | 1 | — |
+| b−, b+ | d_w, ∞ (no edge) | wall layer: d_w, Y − y; symmetric: Y + y, Y − y; two streams: y − Y_lo, Y_hi − y | x_e + ξ, x_e − ξ |
+| Y (edge) | none | y_r + c(y_1% − y_r), y_r = wall, axis or 50% point by `lower` | c × the 1% point (axis reference) |
+| r/r_b | = r/r_w | 1 (planar marched rows) | ξ/x_e in the round jet |
+
+### 3. Exact consequences (each checked in `validation/turbmom_d85_tensor_form.py`, `.log`)
+
+- **E85.1 (strain invariant).** For U = U(y)e_x and for an axial U(r)e_x, 2S:S = (dU/dn)². So |S| := √(2S:S) is the
+  code's |dU/dy| on every parallel row, and on the marched and similarity rows, whose thin-layer equations carry only
+  ∂u/∂y (A1, symbolic).
+- **E85.2 (damping argument).** d_w⁺ √τ̂ = d_w √|τ_F| / ν identically: the wall stress cancels (A2, symbolic). The
+  damping needs only the local stress, so it is defined where τ_w → 0.
+- **E85.3 (area Jacobian).** For a wall Γ_i and the straight normal map from it, J(x) = Π_k(1 − d κ_k) =
+  exp(∫₀^d ∇²d ds), the ratio of the area of the distance level surface through x to the wall area it comes from
+  (κ_k the principal curvatures at the foot point, positive when the wall is concave towards the fluid). Pipe:
+  J = (R − d)/R = r/R; outside a convex cylinder of radius a: J = (a + d)/a = r/a; plane: J = 1 (A3, symbolic). So
+  r/r_w = J_w exactly on the pipe and the annulus, and r/r_b = J_b on the round jet with the edge cylinder as Γ (ξ/x_e).
+  A sphere gives J = ((R − d)/R)², a value the 1-D Principle never had to choose (no row).
+- **E85.4 (forcing-set traction).** Integrating ∇·T = f across the level surfaces of d, with the tangential
+  derivatives of T dropped (exact when the flow is parallel), gives the flux form
+  J τ_F(s) = τ_w + ∫₀^s J f_∥ ds′, τ_F = T·n the traction on the level surface. It reproduces the code's τ on every
+  parallel row: channel and open channel τ_w(1 − d/h), Couette τ_w, Couette–Poiseuille t0 + g d, pipe τ_w r/R, and
+  the pipe's exact balance (1/r)d(rτ)/dr = dp/dx (A4, symbolic). The plain ray integral without J gives
+  τ_w(1 − 2d/R) in the pipe, which is wrong: the area factor is needed. On a marched layer dτ_F/dy = u u_x + v u_y +
+  p_x is the thin-layer x-momentum, which `sigma.march` integrates from the wall (`tb`): an identity of expressions.
+- **E85.5 (ownership).** The field rule of §4 (A85.4) assigns the same owner as `sigma.parallel` on 404 linear
+  stress profiles (random grids, Couette, a frictionless upper wall): 0 index mismatches (A5, integer equality),
+  with two discrete tie rules copied from the driver and labelled numerical. On a marched wall layer the rule gives
+  the wall every node (the wall jet's outer layer, past the sign change of τ, falls to the fallback clause).
+- **E85.6 (chords).** H(Y + ξ, Y − ξ) = (Y² − ξ²)/(2Y) (symmetric layer, chord through the axis);
+  H(y − Y_lo, Y_hi − y) (two streams); H(d, Y − d) = d(Y − d)/Y (wall layer); H(d, ∞) = d (no edge) (A6, symbolic).
+  If the far wall of plane Couette flow were a bound, H(d, 2h − d)/d = 1 − d/(2h) < 1 with τ̂ = 1, which would
+  change Couette: a wall that does not own the point cannot be a bound.
+- **E85.7 (pipe chord lemma).** In a pipe the chord from x leaves through the axis and meets the same (owning) wall
+  at 2R − d, so the field form's second argument is H(d, 2R − d)J^q, where the code has d J^q. With τ̂ = 1 − η:
+  d/dη[ln(1 − η/2) − p ln(1 − η)] = ((2p − 1) + η(1 − p))/((2 − η)(1 − η)) > 0 for ½ < p < 1, so
+  (1 − η)^p < 1 − η/2 on (0, 1]: the first argument is the smaller in both forms and the minimum returns it unchanged.
+  `sigma.length` with the chord to the far side gives arrays bit-identical to the code at Re_τ 182-11700; the largest
+  first/second ratio on those grids is 0.99999941 (A7). The lemma needs p > ½: the fitted p = 0.639 carries it
+  (a refit to p ≤ ½ would change the pipe).
+- **E85.8 (edge anchor).** Y = a + c(y_1% − a) has dY/da = 1 − c: with c ≠ 1 the edge depends on the anchor point a.
+  Anchoring the wall jet at its velocity maximum instead of the wall moves the edge by −0.118 y_m (A8, symbolic). The
+  anchor is therefore load-bearing in today's edge only because c = 1.118 ≠ 1.
+
+### 4. The field form (Part A) and its closure assumptions
+
+**Object PT (Principle, tensor form).** At every point x of a 2-D or 3-D domain with mean fields U, P:
+
+1. A = ∇U, S = sym A, |S| = √(2S:S); ν_t = l²|S|; R = 2ν_t S − (⅔)k𝐈 with the isotropic part absorbed in the pressure
+   (the Principle carries no k).
+2. Walls Γ_i (no-slip surfaces); d_i the eikonal distance to Γ_i; foot point x_i*; τ_w,i = ν ∂U_∥/∂n at x_i* (vector);
+   J_i = exp(∫₀^{d_i} ∇²d_i ds) along the normal from x_i*.
+3. τ_F,i(x) from J_i τ_F,i = τ_w,i + ∫₀^{d_i} J_i f_∥ ds (vector in the tangent plane at x_i*); τ̂_i = |τ_F,i|/|τ_w,i|.
+4. Owner (A85.4): wall i is *valid* at x if |τ_w,i| > 0 and τ_F,i·τ_w,i > 0 on the whole normal segment from x_i* to x;
+   the owner is the nearest valid wall; if none is valid, the nearest wall with |τ_w| > 0; if none, no owner.
+   Numerical rules (registry `numerical`, copied from `sigma.parallel`): a wall whose |τ_w| is ≤ 10⁻⁹ × the
+   other's counts as zero; at a sign change the node past the crossing joins the lower wall if its |τ| is the
+   smaller; where two walls are valid, the node nearest the equidistant surface joins the lower wall.
+5. Edges Γ_e (Part B decides their definition; today's is item 9). Bounds of x: Γ_e and the owner's wall. The
+   chord through x runs along the cross-layer direction n_x (the right singular vector of A for its largest singular
+   value; e_y in any parallel shear flow; continued straight through points where A = 0, such as a jet axis) in both
+   senses until it meets a bound; b−, b+ are the two lengths; a chord that meets a non-owning wall, a free-slip
+   surface or leaves the domain first has length ∞ on that side.
+6. J_b: the area Jacobian of the nearest bound at x (item 2 with that bound as the surface).
+7. l = κ D min( d_o J_o^q τ̂_o^p , H(b−, b+) J_b^q ), D = 1 − exp(−d_o √|τ_F,o| /(νA)), o = owner; with no owner
+   the first argument is ∞ and D = 1.
+8. Constants: those of `principle-c1`, unchanged.
+9. Today's edge, written on the chord: on each side whose chord end faces a stream, y_1% is the first point, going
+   outward from the maximum of |U − U_s| along the chord, where it has fallen to 1% of that maximum (U_s the velocity
+   at the chord's free-stream end); Y = a + c(y_1% − a) with the anchor a = the owner's wall if the chord starts on
+   it, else the interior extremum of U on the chord if there is one, else the point where U is halfway between the
+   two stream values.
+
+**Reduction (claim A85-R).** On every parallel row (channel, pipe, open channel, plane Couette, Couette–Poiseuille)
+and on every marched layer type (boundary layer, wall jet, symmetric jet and wake, two-stream mixing layer) and the
+similarity rows, items 1-9 reduce to the expressions the code evaluates: E85.1-E85.8. Bit-identity of the closure
+function is shown where the expressions are the same operations on the same numbers (A5: integer equality of owners;
+A7: `np.array_equal` for the pipe chord). For the other inputs bit-identity is a duty of the implementation: the 1-D
+and marched drivers must evaluate items 2-3 with their own discrete operators (`d = y − y_w`, the trapezoid balance
+`tb`), which is what they do today; an implementation that solves an eikonal or integrates along rays on a 1-D mesh
+in another order will agree to rounding, not bit for bit, and that is a disclosed deviation, not a pass.
+
+**What is not reduced label-free (finding A-1).** Item 9 is exact, but its anchor is a three-way case split on the
+profile's topology (owning wall / interior extremum / two streams). E85.8 shows the split is load-bearing because
+c ≠ 1: anchoring the wall jet at its maximum moves its edge by −0.118 y_m, and a two-stream layer has no interior
+extremum and no wall. The split uses flow quantities, not a flow name, so it is not barred by R4's letter; it is the
+kind of per-geometry choice R10 and R11 exist to remove, and it has no meaning inside a separated region (below). It
+is the one input of today's Principle that has no single field definition. With c = 1 the anchor would drop out.
+
+**Closure assumptions (ledger #109-#114; the Part B test assumptions A85.B1-B3 are #115-#117).**
+
+| # | Assumption | Physics | Where it should fail |
+|---|---|---|---|
+| A85.1 | The deviatoric Reynolds stress is 2ν_t S with the scalar ν_t of item 7 (Boussinesq), \|S\| = √(2S:S) | the 1-D Principle's shear relation, written frame-indifferently | normal-stress anisotropy (Couette rolls, D81; secondary flow in ducts), rotation and curvature (the vorticity invariant would differ from \|S\| there: a structural choice, registry `chosen`) |
+| A85.2 | The forcing-set traction τ_F is the ray integral of f with tangential stress derivatives dropped (thin-layer reading of ∇·T = f) | exact for parallel flows; the marchers already assume it | separated and reattaching flow, corners, strong curvature: ∂T_xx/∂x and ∂T_xy/∂x are not small there |
+| A85.3 | The wall-normal straight ray stands for the path along which the wall's stress is carried | exact in parallel and thin layers | concave corners and step faces, where the eikonal gradient jumps (cut locus) |
+| A85.4 | Ownership by sign of the carried traction, with the nearest-wall fallback | reproduces both drivers' rules (E85.5) | separated layers: the fallback hands the separated shear layer to the wall (below), which D39/D42/D43 (L8) judged wrong |
+| A85.5 | Bounds are the edges and the owning wall only; a non-owning wall ends the chord at ∞ | needed for Couette (E85.6) | flows where a non-owning wall is close to a non-owned turbulent region (a bubble's shear layer above the wall: below) |
+| A85.6 | The cross-layer direction n_x is the right singular vector of ∇U | e_y in parallel shear | a stagnation region, a vortex core, or where two singular values are close (no preferred cross-layer direction) |
+
+**What PT computes in a separated region** (paper reading of items 1-9; no solver).
+- Under a separation bubble τ_w < 0. The carried traction starts negative, crosses zero inside the reversed-flow
+  layer and is positive in the shear layer above. The wall is valid up to the crossing; above it no wall is valid,
+  so the fallback (A85.4) makes the wall the owner of the separated shear layer: the same rule that gives the wall
+  jet's outer layer to its wall today. That is wall ownership of the separated shear layer, which L8 (D39, D42, D43)
+  rules out. Today's Principle, extended exactly, therefore inherits a judged negative there.
+- In the shear layer, |τ_F| ≫ |τ_w|, so τ̂^p is large and the first argument drops out; D ≈ 1 (E85.2: the damping
+  sees the local stress, not τ_w). The length is l ≈ κ H(d, b+)J_b^q with b+ the distance to the upper edge: near the
+  shear layer's centre H ≈ b+ when b+ ≪ d, so the edge bound, not the wall, sets the length there, and the wall
+  distance takes over only where the layer has grown to the height of the bubble (late in the bubble and through
+  reattachment). Below the crossing, l = κ D d τ̂^p with τ̂ → 0 at the crossing: weak mixing in the reversed flow.
+- At a separation or reattachment point τ_w = 0 exactly: the wall owns nothing there, and l jumps from
+  κ D H(d, b+) (owned, the limit τ_w → 0 is continuous because τ̂^p → ∞ only removes the first argument) to κ b+ (not
+  owned, the chord's lower end meets a non-owning wall). The jump is on a line of measure zero; a discrete solver
+  meets it only at a node where τ_w is exactly zero.
+- Today's edge (item 9) needs U_s at the chord's free-stream end. A chord that never leaves the turbulent region (a
+  closed recirculation, a cavity) has no edge, b+ = ∞, and l = κ D d τ̂^p capped only by the owner's d.
+
+### 5. Part B: the free-shear width reference
+
+**Exact consequences used.** For a self-similar thin layer the shear stress follows from the mean profile alone:
+τ/U_s² = S w(ξ) with w = ½ f ∫₀^ξ f (plane jet), f ∫₀^ξ f ξ′dξ′/ξ (round jet), ξ f (wake, small deficit), and, for
+the temporal mixing layer, τ ∝ ∂U/∂y (erf profile). These are closure-free (the code's `_shoot_f` uses the same
+relations). For the boundary layer the total stress is read directly from the DNS.
+
+**Candidate functionals**, all defined on any chord of a 2-D or 3-D field (so they fit item 5 with no label):
+stress width W = ∫|τ_F| dn / max|τ_F| over one sign-lobe of the stress (one side of a jet or wake; the whole mixing
+layer; wall to edge in a wall layer), r-weighted as an equivalent radius where J_b varies (round jet); momentum width
+θ = ∫ g(1 − g) dn, g the velocity normalised between its chord extremes; vorticity thickness ΔU/max|∂U/∂n|; and, for
+reference, the half-width (prior art). The edge is Y = a + c·width with today's anchors (item 9).
+
+**Named assumption tests (T85.1, data only, no solver).**
+- A80 (ledger #80, inherited from D64): the needed edge of each row is (needed length factor) × (the Principle's own
+  edge), at fixed shape. Values (D64): plane jet 1.38-1.45, round jet 2.04-2.22, wake 1.56-2.75 (y_½), mixing layer
+  r 0.6 1.06-1.43 δ_ω from the centre.
+- A85.B1 (new): a rule that passes a row has, at its solution, a mean shape inside the measured shape spread, so the
+  width may be read on the measured shape. Every interval below is taken over the measured shapes and their
+  Gaussian or erf forms, whichever is most permissive.
+- A85.B2 (new, the alternative mapping): the needed edge read pointwise from the measured mixing length
+  l = √(−uv)/|dU/dy| against κH(Y + ξ, Y − ξ)(ξ/Y)^q. It spreads ±20% along ξ because the Principle's length shape
+  does not match the measured one; its core (ξ 0.5-0.9) is used as a second reading.
+- A85.B3 (new): the boundary layer, which must use the same edge (no switch), keeps its row marks only if its edge
+  stays within ±10% of today's 1.118 δ₉₉ (c was calibrated there; a generous tolerance).
+
+**Results (`.log`, B1-B6).**
+- Widths (one side, y_½ units): stress width plane jet 1.262-1.277, round jet 1.459-1.609, wake 1.274-1.400; mixing
+  layer 0.837 (Mehta, measured u′v′) to 1.000 (erf) δ_ω; ZPG boundary layer 0.574-0.612 δ₉₉ (Re_θ 670-4060).
+- Needed constant c, most permissive intervals:
+
+| Functional | plane jet | round jet | wake | mixing layer | ZPG BL | free shear common | with BL |
+|---|---|---|---|---|---|---|---|
+| stress width W | 1.081-1.149 | 1.268-1.522 | 1.114-2.159 | 1.060-1.709 | 1.644-2.142 | EMPTY (gap 10%) | EMPTY (gap 43%) |
+| momentum width θ | 4.43-4.66 | 2.20-2.61 | 5.00-9.83 | 4.71-6.35 | 8.67-11.06 | EMPTY (gap ×1.9) | EMPTY |
+| vorticity thickness | 0.99-1.07 | 1.34-1.59 | 1.11-1.98 | 1.06-1.43 | none (viscous) | EMPTY (gap 26%) | EMPTY |
+| half-width | 1.38-1.45 | 2.04-2.22 | — | — | — | EMPTY (prior art) | — |
+
+- **The free-shear verdict is mapping-dependent.** Under A80 the stress width misses the jet pair by 10%. Under
+  A85.B2 the round-to-plane needed-edge ratio is 1.17-1.41 along ξ (1.24-1.35 in the core), and the stress-width
+  ratio is 1.26, inside it. A first-order test cannot decide the stress width on free shear alone: the slack of the
+  mapping (±10-20%) is as large as the gap.
+- **The boundary layer decides it, closure-free (B6).** The largest c the plane jet admits with the stress width is
+  1.149 (A80) or 1.227 (A85.B2 core). With it, the same rule puts the boundary-layer edge at 0.66-0.75 δ₉₉, where
+  the DNS total stress is still 0.34-0.41 τ_w at every Re_θ from 670 to 4060. At the edge l = 0, so the rule's
+  Reynolds stress is zero at a point where the measured one is a third of the wall stress. This needs no solver and
+  no mapping assumption beyond A85.B1 for the plane jet. Momentum width and vorticity thickness fail by larger
+  factors (and the vorticity thickness of a wall layer is viscous).
+
+**Why one constant does not survive (the mechanism).** Every integral width measures where the stress or the
+velocity variation is concentrated. A wall layer's stress is concentrated at the wall (its lobe's maximum is at the
+chord's end), while a free layer's lobe peaks inside the chord. The edge sits about 1.83-1.95 stress widths from the
+wall in the boundary layer, and about 1.1-1.2 stress widths from the axis in the plane jet. That factor of about 1.6
+is the two-constant split of Rudy & Bushnell in another form: they needed two constants between planar and
+axisymmetric free layers; with a stress width, the split moves to wall-anchored against free-anchored lobes. A rule
+that reads the edge from an integral width needs either a second constant or a switch keyed to whether the lobe ends
+on a wall, which §0 excludes.
+
+**B stops here (as §0 requires).** No width constant is fitted; no free-shear prediction is frozen for B. What would
+reopen it: an edge rule in which the wall-anchored and free lobes are related by an exact statement (for example, a
+boundary-layer outer region that is shown to behave as one half of a free layer), committed before any value of c.
+
+### 6. Constants and structural choices (registry labels)
+
+| Item | Value | Label | Source |
+|---|---|---|---|
+| κ, A, p, q, c | 0.401, 25.2, 0.639, 0.352, 1.118 | fitted (`principle-c1`) | unchanged; registry `constants/principle.json` |
+| damping exponent ½ on τ̂ | ½ | fitted (`principle-c1`) | unchanged |
+| \|S\| = √(2S:S) rather than the vorticity magnitude | — | chosen | A85.1; both equal \|dU/dy\| on every 1-D row |
+| J = exp(∫∇²d ds) for r/r_w, r/r_b | — | exact (geometry) | E85.3 |
+| τ_F flux form along the normal | — | exact for parallel flows; A85.2 elsewhere | E85.4 |
+| ownership rule and fallback | — | chosen (reproduces the drivers) | A85.4, E85.5 |
+| zero-stress threshold 10⁻⁹, crossing-node rule, equidistant-node rule | 10⁻⁹ | numerical | copied from `sigma.parallel` |
+| non-owning wall ends a chord at ∞ | — | chosen | A85.5, E85.6 |
+| cross-layer direction n_x | — | chosen | A85.6 |
+| edge anchor three-way split (item 9) | — | chosen; flagged (finding A-1) | E85.8 |
+| Part B width constant | none | — | B stopped |
+
+PT adds no fitted number. Its only number-dependent step is E85.7, which needs the fitted p > ½.
+
+### 7. Prediction (frozen, blind; no solver is run here)
+
+The object frozen is PT (items 1-9, today's edge, `principle-c1`). B adds nothing.
+
+| Family | Rows | Prediction | Uncertainties |
+|---|---|---|---|
+| wall, 1-D | 26 | no row changes mark; every C_f identical bit for bit to the committed logs, once the drivers call PT with their own operators | none (identity); any bit difference is an implementation fault |
+| wall, 2-D and 3-D (periodic boxes, SU2 and `rans2d`) | 26 | no mark changes; C_f within 0.5% of the 1-D value (R11 dimension check). Knife-edge rows, which may flip by numerical error alone and are not counted against PT: Couette 170 (−3.50), open channel 181 (+3.50), Couette 258 (−3.90) | prediction 0; numerical 0.5% (SU2 against in-house, solver audit); no measurement spread involved |
+| boundary layers, marched | 34 | unchanged (identity) | none |
+| boundary layers, 2-D elliptic | 34 | C_f within 1% of the marched value (the dropped thin-layer terms are O(δ/x)); marks change only on rows within 1 point of a band edge: zpg:2001 (−3.36) and the four UNDECIDED APG rows | numerical 1%; measurement spread is the band |
+| free shear | 11 | unchanged in the similarity and marched solvers (identity); a 2-D spatial run of the jets and wake gives S within 2% of the similarity value | numerical 2% |
+| separated (new; today none is scored) | 5 | the shear layer is wall-owned (A85.4), the reversed-flow layer is weakly mixed (τ̂ → 0 at the crossing), and through reattachment l ≤ κ H(d, b+) < κ d where the measured length is above κy (L7, D42-D43), so mixing over and behind the bubble is too weak: backward-facing step x_r above its band (> 6.6), periodic hill x_reat above its band (> 4.8), NASA hump bubble longer than its band (> 0.49); NACA 4412: separation upstream of its band (x_sep < 0.78), because the Principle already under-predicts C_f in adverse pressure gradient (G1, G2). Cylinder: no prediction (unsteady; a steady run may not exist) | prediction uncertainty large: the sign rests on the paper reading of §4, not on a computed number; numerical: the two-grid check; measurement spread: the bands |
+
+**Falsifying outcomes.** (i) A 1-D row that is not bit-identical: the implementation is wrong (not the law).
+(ii) A parallel row whose 2-D or 3-D C_f differs from its 1-D value by more than 2% after the two-grid check: A85.2,
+A85.3 or A85.6 fails at grid level, and R11's dimension check fails for PT. (iii) A separated row inside or on the
+other side of its band: the §4 reading of what PT computes there is wrong (a reading of the rule, not a pass for it,
+since L8 stands independently).
+
+**Decisive test (not run).** Implement PT as one closure object (items 1-9) callable from the 1-D drivers and from
+SU2's USER_ALGEBRAIC hook; (1) replay every 1-D and marched row and compare bits with the committed logs; (2) run the
+26 parallel rows in 2-D and 3-D periodic boxes on two grids; (3) run the five separated rows on two grids. Steps (1)
+and (2) test the reduction; (3) tests the separated-region reading.
+
+### 8. SEEN
+
+Before §4-§7: the code (`principle.py`, `sigma.py` length, edges, parallel, march, similarity; `scorecard._job`);
+`principle_failure_map.md` (row values and groups); the prior-art report; D55, D59 (`turbmom_d59_compare.log`: K2B
+and Principle l_eff, W), D63, D64 (needed edges, interface data); `turbmom_jet_profiles.log` (measured and predicted
+jet profiles, measured l); the data files read by the check script (SHL31, SHL30, Moser et al. fig 4, Mehta SHL02 C02,
+`data/bl_dns`). Exploratory numbers seen before §0 was committed: a Gaussian computation of the stress, momentum and
+vorticity widths (the B1 Gaussian rows). No separated-row result for the Principle exists (none was seen).
+
+### 9. Unresolved
+
+- Whether the separated-region reading is right in sign: only the decisive test (3) decides it.
+- A85.2 in recirculation: the thin-layer traction may differ from the actual stress by order one; the rule is then
+  defined but its τ̂ is not the stress it was fitted to represent.
+- A label-free edge: B shows that integral widths need a second constant or a switch keyed to wall anchoring. With
+  c = 1 the anchor drops out of today's edge (E85.8), but c = 1 changes the boundary-layer rows (c was fitted there)
+  and the jets (which need a shorter edge, not a longer one). Not pursued here.
+- The cut locus of the distance field (a jet axis, the bisector of a corner): items 2-5 are defined there by the
+  continuation rule, but corner flows were never scored, so nothing tests it.
+- The sphere's J = ((R − d)/R)² and the corner rule are new consequences without a row.
+
+### 10. After the test
+
+Not yet run. If (2) fails, name which of A85.2, A85.3, A85.6 breaks (a 2-D run with the exact 1-D τ̂ substituted
+separates A85.2 from the geometric ones). If (3) contradicts the sign, the §4 reading (A85.4, A85.5) is what broke.

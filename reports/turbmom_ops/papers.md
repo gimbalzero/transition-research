@@ -1074,3 +1074,4 @@ Labarre2025, Sun2023, PomeauLeBerre2021a/b, MellorYamada1982, Bougeault1989, Ceb
 | Zhou2010PhysRep | Zhou, Y. (2010). Renormalization group theory for fluid and plasma turbulence. Phys. Rep. 488, 1-49 | https://www.osti.gov/servlets/purl/1213657 | prior_art (F-a): contents read | open |
 | SpalartAllmaras1992 | Spalart, P. R. & Allmaras, S. R. (1992). A one-equation turbulence model for aerodynamic flows. AIAA 92-0439 | doi? | prior_art (F-a): c_w1 relation via arXiv 2310.09368 | wanted |
 | Spalart2015PAS | Spalart, P. R. (2015). Philosophies and fallacies in turbulence modeling. Prog. Aerosp. Sci. 74, 1-15 (pages unverified) | doi? | prior_art (F-a): abstract only | wanted |
+| BaldwinLomax1978 | Baldwin, B. S. & Lomax, H. (1978). Thin layer approximation and algebraic model for separated turbulent flows. AIAA paper 78-257 | doi:10.2514/6.1978-257 | D85 §1 (normal-line search replacing the edge velocity; record only, not read) | wanted |
