@@ -1,0 +1,42 @@
+D82 host constants from canonical states: exact inverse map and the homogeneous-shear DNS readings
+frozen at a2962358 (section 0); window 8 <= St <= 12; kappa 0.384; no solver; P82 target not opened
+
+M1  residual a1 - sqrt(beta/alpha) = 0
+M1  residual Sk/eps - sqrt(beta/alpha)/beta* = 0
+M1  residual n - beta*/beta = 0
+M1  residual kappa^2 - (beta/beta* - alpha) sqrt(beta*)/sigma = 0
+M1  residual alpha - 1/(n P/eps) with P/eps = a1 Sk/eps = 0
+M1  residual log-layer a1 - sqrt(beta*) (D79 E5: a1_log = sqrt(beta*)) = 0
+M2  Baumert implied canonical numbers: P/eps = 2 , n = 1 , a1 = sqrt(2)/pi , Sk/eps = sqrt(2)*pi = 4.44288
+M2  map returns: beta* - 1/pi^2 = 0 ; beta - 1/pi^2 = 0 ; alpha - 1/2 = 0 ; sigma - 1 = 0
+M3  residual (beta/beta* - alpha) - (1/n)(1 - 1/(a1 Sk/eps)) = 0
+
+H   run              rows  a1(win)   Sk/eps(win)  P/eps(win)  | late window St_max/2..St_max: a1, Sk/eps (reading)
+H   RM C128U           3  0.3293    5.0045       1.6482      | St 8-16: 0.3262, 5.2983
+H   RM C128W           3  0.3020    4.7420       1.4319      | St 14-28: 0.3033, 6.4066
+H   RM C128X           3  0.3218    5.2864       1.7013      | St 8-14: 0.3209, 5.3663
+H   Sarkar HOM24       5  0.3310    5.5506       1.8370      | St 6-12: 0.3308, 5.3423
+H   primary (mean of 4 run means): a1 = 0.3210, Sk/eps = 5.1459, P/eps (a1*Sk/eps) = 1.6519
+H   P/eps > 1 in every run (log-layer admissible, M3): True
+
+C   set                     n       beta*     beta      alpha     sigma(k .384)  sigma(k .41, reading)
+C   Saff primary            1.2000  0.06238  0.05199  0.5045    0.5571         0.4887
+C   Saff RM C128U           1.2000  0.06581  0.05484  0.5056    0.5702         0.5001
+C   Saff RM C128W           1.2000  0.06368  0.05307  0.5820    0.4301         0.3773
+C   Saff RM C128X           1.2000  0.06088  0.05073  0.4898    0.5748         0.5042
+C   Saff Sarkar HOM24       1.2000  0.05963  0.04969  0.4536    0.6288         0.5516
+C   Saffman: primary beta* 0.06238 +- 0.00343; beta 0.05199 +- 0.00285; alpha 0.5045 +- 0.0775; sigma 0.5571 +- 0.1269  (band = largest run departure)
+C   Loit primary            1.4286  0.06238  0.04367  0.4237    0.4679         0.4105
+C   Loit RM C128U           1.4286  0.06581  0.04607  0.4247    0.4789         0.4201
+C   Loit RM C128W           1.4286  0.06368  0.04457  0.4889    0.3613         0.3169
+C   Loit RM C128X           1.4286  0.06088  0.04261  0.4115    0.4828         0.4235
+C   Loit Sarkar HOM24       1.4286  0.05963  0.04174  0.3811    0.5282         0.4633
+C   Loitsyansky: primary beta* 0.06238 +- 0.00343; beta 0.04367 +- 0.00240; alpha 0.4237 +- 0.0651; sigma 0.4679 +- 0.1066  (band = largest run departure)
+
+P82 sqrt(beta*) from RM C128U        = 0.2565
+P82 sqrt(beta*) from RM C128W        = 0.2523
+P82 sqrt(beta*) from RM C128X        = 0.2467
+P82 sqrt(beta*) from Sarkar HOM24    = 0.2442
+P82 predicted log-layer a1 = sqrt(beta*) = 0.2498, band +- 0.0068: [0.2430, 0.2565]
+P82 implied log-layer k+ = 1/sqrt(beta*) = 4.004 (reading)
+P82 target (channel DNS, y+ 100 to 0.2 Re_tau) NOT read by this script

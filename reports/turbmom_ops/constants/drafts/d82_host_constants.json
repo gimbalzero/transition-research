@@ -1,0 +1,90 @@
+{
+ "label": "D82 host constants for the D81 k-omega skeleton from canonical states (DRAFT, paper only)",
+ "note": "Draft registry for D82 (reports/turbmom_derivations.md D82). In constants/drafts/ because no code path uses these numbers yet. Counts: fitted 0; measured 3 inputs (a1, Sk/eps, kappa) with beta*, alpha, sigma as exact maps of them (registered measured); chosen: the decay invariant (and so beta), sigma* (= sigma), sigma_d = 0, the window and run set, the identification A82.2, the skeleton; exact: the wall coefficient. Nothing is derived. Replaces, for a future freeze only, the Baumert numbers registered chosen in d81_rdt_rolls.json; D81's own numbers stay screen-grade.",
+ "entries": [
+  {
+   "name": "a1 = -uv/k of uniform shear (input)",
+   "value": 0.321,
+   "class": "measured",
+   "source": "mean of the four run means over 8<=St<=12: Rogers & Moin 1987 C128U/W/X (data/homogeneous_shear_rogers_moin1987), Sarkar 1995 HOM24 (data/agard_ar345_homogeneous); D82 sec. 0, log part H; spread 0.302-0.331"
+  },
+  {
+   "name": "Sk/eps of uniform shear (input)",
+   "value": 5.146,
+   "class": "measured",
+   "source": "same tables, window and averaging; spread 4.74-5.55"
+  },
+  {
+   "name": "kappa",
+   "value": 0.384,
+   "class": "measured",
+   "source": "Lee & Moser 2015 (JFM 774, 395; arXiv:1410.7809), as frozen in D79 sec. 0; reading 0.41"
+  },
+  {
+   "name": "beta*",
+   "value": 0.06238,
+   "class": "measured",
+   "source": "exact map beta* = a1/(Sk/eps) of the measured inputs (D82 E82.1); band +-0.0034 (largest run departure)"
+  },
+  {
+   "name": "alpha (Saffman)",
+   "value": 0.5045,
+   "class": "measured",
+   "source": "exact map alpha = 1/(n P/eps), P/eps = a1 Sk/eps = 1.652, n = 6/5 from the chosen invariant; band +-0.078; Loitsyansky alternative 0.424"
+  },
+  {
+   "name": "beta (Saffman)",
+   "value": 0.05199,
+   "class": "chosen",
+   "source": "beta*/n with n = 6/5: exact given the Saffman invariant (Saffman 1967; D79 E4), but the invariant is a structural choice (D82 A82.4); Loitsyansky alternative 0.0437. Becomes 'derived' only through recipe R2 (D82 sec. 5)"
+  },
+  {
+   "name": "decay invariant (Saffman primary, Loitsyansky alternative)",
+   "value": null,
+   "class": "chosen",
+   "source": "D82 A82.4; route (c) recipe R2 written, not run"
+  },
+  {
+   "name": "sigma (Saffman, kappa 0.384)",
+   "value": 0.5571,
+   "class": "measured",
+   "source": "exact log-layer map sigma = (1/n)(1 - eps/P) sqrt(beta*)/kappa^2 of measured inputs (D79 E5, D82 E82.1); band +-0.127; 0.489 at kappa 0.41 (reading). Inherits the invariant choice through n"
+  },
+  {
+   "name": "sigma* = sigma",
+   "value": 0.5571,
+   "class": "chosen",
+   "source": "D82 A82.7 (Baumert's equal-diffusivity premise, kept open to question); no route: invisible to the canonical states (E82.4), front problem ill-posed for the skeleton (D82 sec. 5)"
+  },
+  {
+   "name": "sigma_d",
+   "value": 0.0,
+   "class": "chosen",
+   "source": "no cross-diffusion; structural, unchanged from the D81 host"
+  },
+  {
+   "name": "wall coefficient 6 in omega = 6 nu/(beta y^2)",
+   "value": 6.0,
+   "class": "exact",
+   "source": "exact solution of nu omega'' = beta omega^2 (D79 E6, D82 E82.5)"
+  },
+  {
+   "name": "window 8 <= St <= 12 and the four-run set; mean of run means",
+   "value": null,
+   "class": "chosen",
+   "source": "D82 sec. 0, frozen at a2962358 before any value was computed"
+  },
+  {
+   "name": "identification of the model's uniform-shear fixed point with the DNS window mean (A82.2)",
+   "value": null,
+   "class": "chosen",
+   "source": "D82 sec. 4; uniform shear is not stationary"
+  },
+  {
+   "name": "k-omega skeleton (Boussinesq, nu_t = k/omega, no limiter)",
+   "value": null,
+   "class": "chosen",
+   "source": "D82 A82.1, the D81 host's structure"
+  }
+ ]
+}

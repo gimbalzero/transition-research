@@ -13652,7 +13652,7 @@ fire on sampling noise, so the chance of NO VERDICT is above the 55-60 % quoted.
 seed b's dt₀ job (resumed at t 265, extended to 500, mostly C++). The backend recorded per K2d job is that of the
 process that finished it. §10.6's "both roll states" and "tested before commit" are superseded by §10.6.1.
 
-## D82 (2026-12-18). Can each number of the D81 host (α = ½, β = β* = 1/π², σ = σ* = 1, κ = 1/√(2π)) be derived, measured on a parameter-free canonical flow, or computed by our own code, instead of chosen? Paper only, helper session `claude/host-constants`. Status: §0 FROZEN (no value computed yet).
+## D82 (2026-12-18). Can each number of the D81 host (α = ½, β = β* = 1/π², σ = σ* = 1, κ = 1/√(2π)) be derived, measured on a parameter-free canonical flow, or computed by our own code, instead of chosen? Paper only, helper session `claude/host-constants`. Status: READY FOR JUDGE (DERIVATION). §0 frozen at a2962358 before any value was computed; §§1-10 and the K1 log `validation/turbmom_d82_host_constants.log` follow it. Outcome on paper: α, β* and σ can be **measured** (homogeneous-shear DNS tables and κ, through an exact map); β is measured × an exact exponent given a **chosen** decay invariant; σ* **cannot** be set by any route available and stays chosen; κ stays **measured**; nothing is derived. P82 (log-layer −uv/k = √β* = 0.250 ± 0.007) frozen, untested.
 
 ### 0. Freeze (committed before any constant of this entry is computed; later sections may not change it except by a marked, dated amendment)
 
@@ -13693,3 +13693,195 @@ within 11% of Rogers & Moin; D7's "DNS log-layer −uv/k ≈ 0.24, k⁺ 4.17" as
 prior-art report; the first nine data rows of `hom23uU.dat` (St 0-12) and of HOM24 (St 0-10), opened to read the
 column layout. From memory: Wilcox's β* = 0.09 gives a₁,log 0.30; homogeneous-shear DNS a₁ is about 0.3 and Sk/ε
 about 5-6, which would put √β* near 0.23-0.24. P82 is therefore **semi-blind**: the author expects it to pass.
+
+### 1. Question and literature
+
+D81 runs on Baumert's π-only k-ω closure. Its numbers (α = ½, β = β* = 1/π², σ = σ* = 1, κ = 1/√(2π) as a
+consequence) are labelled chosen: the published-theory ruling's conditions 2 and 3 are not met
+(`prior_art_reports/baumert_premises_before.md`, fact 64), so every D81 number is screen-grade. The question is, for
+each number in turn, which of four routes is open: (a) derivation from the governing equations; (b) a published DNS
+table of a parameter-free canonical flow (counts as measured); (c) a computation by our own code on a parameter-free
+canonical problem (counts as derived under the ruling of 2026-12-16 22:35); (d) none, with the reason.
+
+Literature. Fixing k-ε/k-ω constants by decay, homogeneous shear and the log law is textbook (Launder & Spalding 1974;
+Wilcox 2006 §4.3), always with experimental inputs; D79 did the same with an EDQNM state and ended VOID at K2 (no
+inner-layer solution converged), with σ* fitted. The prior-art report lists the alternatives to Baumert: RNG
+(β* 0.0845 from a renormalisation, its β set by κ), Saffman decay (β/β* = 5/6, Wilcox's value), TSDIA (C_μ from the
+Kolmogorov constant), and names the DNS route for β*, α and β/β* as "available in principle". This entry takes that
+route with the DNS tables already committed. What is new here is only the bookkeeping: the same exact map as D79, fed
+by DNS instead of EDQNM, under the 2026-12-16 ruling that makes a DNS table "measured" rather than "fitting on a
+reference flow" (D79 §0 predates that ruling and called it forbidden; the ruling supersedes that sentence).
+
+### 2. Governing equations and the model
+
+The skeleton of §0 (chosen structure, as in D81's host). Three idealised states of the model (D79 §2): uniform shear
+(H), isotropic decay (D), constant-stress log layer (L), and the smooth wall (W). The DNS side: incompressible
+Navier-Stokes in a uniformly sheared periodic box from an isotropic start (Rogers & Moin 1987 C128U, W, X; Sarkar
+1995, whose AGARD case HOM24 is a shear DNS from isotropic turbulence; whether its Mach number is negligible is not
+checked here, see §8).
+
+### 3. Exact consequences (checked symbolically, log parts M1-M3; the forward algebra is D79 E1-E6, P7)
+
+- **E82.1 (inverse map, M1).** Given the skeleton, the three states fix four numbers: β* = a₁/(Sk/ε),
+  β = β*/n, α = 1/(n·P/ε) with P/ε = a₁·Sk/ε, σ = (1/n)(1 − ε/P)√β*/κ². All six forward residuals are 0.
+- **E82.2 (Baumert's implied canonical state, M2).** The Baumert set is the image of P/ε = 2, n = 1, a₁ = √2/π = 0.450,
+  Sk/ε = π√2 = 4.44, κ = 1/√(2π); the map returns α − ½, β − 1/π², β* − 1/π², σ − 1 all exactly 0. So the Baumert host
+  is equivalent to the claims "uniform shear has P/ε = 2 and −uv/k = 0.45" and "isotropic turbulence decays as t⁻¹".
+- **E82.3 (admissibility, M3).** β/β* − α = (1/n)(1 − ε/P): σ > 0 iff P/ε > 1 in uniform shear (D79 P7).
+- **E82.4 (σ* is invisible to H, D and L).** H and D have no gradients; in L, k is uniform so the k-diffusion term is
+  zero for every σ* (D79 E5). No canonical state of the three can fix σ*.
+- **E82.5 (wall coefficient).** ω = 6ν/(βy²) solves νω'' = βω² exactly (D79 E6): the 6 is exact given the skeleton,
+  and moves with β.
+
+### 4. Closure assumptions and chosen structure
+
+| # | Statement | Why it might hold | Where it should fail |
+|---|---|---|---|
+| A82.1 | The k-ω skeleton of §0 (Boussinesq, ν_t = k/ω, σ_d = 0, no limiter) | the D81 host's structure, unchanged | as D79 A79.1; E7 below |
+| A82.2 | The model's uniform-shear fixed point stands for the DNS mean over 8 ≤ St ≤ 12 | the model relaxes in about 3 St; the four runs' a₁ lie within 6% of their mean | uniform shear is not stationary: Sk/ε in C128W drifts from 4.74 (window) to 6.41 (St 14-28, log H); the window is chosen |
+| A82.3 | DNS at moderate Re_λ give the high-Re values | the a₁ of the four runs, at different S and ν, lie within 6% of their mean | Sk/ε and P/ε vary with Re and box (Isaza & Collins 2009, from memory, not read); C128W gives P/ε 1.43 against 1.65-1.84 |
+| A82.4 | Self-similar decay with a conserved large-scale integral; Saffman primary | Saffman's integral is an exact invariant of the Navier-Stokes equations when E ∝ k² at small k | which class a flow belongs to depends on how its turbulence was made; the class is chosen |
+| A82.5 | One constant set holds in uniform shear, decay, the log layer and at the wall | the premise of every two-equation model | D79 E7: the skeleton's a₁ is √(β/α) = 0.321 in uniform shear and √β* = 0.250 in the log layer; P82 tests the second |
+| A82.6 | κ = 0.384 is universal | Lee & Moser 2015 channel | measured κ spreads about 0.38-0.41 between flows and fits (memory); σ moves with 1/κ² |
+| A82.7 | σ* = σ (equal diffusivities of k and ω) | Baumert's premise: both carried by the same eddies (prior-art report §1) | no derivation; Wilcox's fitted sets have σ* ≠ σ; free-stream sensitivity (R9) depends on σ/σ* |
+
+The coordinator adds A82.1-A82.7 to `discriminator/assumptions.md` at merge (a helper does not edit the ledger).
+
+### 5. Number by number (log `validation/turbmom_d82_host_constants.log`, parts H, C, P82)
+
+Primary = mean of the four run means at 8 ≤ St ≤ 12: **a₁ = 0.3210, Sk/ε = 5.146, P/ε = 1.652**; every run has P/ε > 1,
+so the set is admissible (E82.3). Band = largest departure of a single run from the primary.
+
+| number | D81 host (chosen) | new value, Saffman n = 6/5 | Loitsyansky n = 10/7 | route | label |
+|---|---|---|---|---|---|
+| β* | 1/π² = 0.1013 | **0.0624 ± 0.0034** | same | (b) homogeneous-shear DNS tables, exact map E82.1 | **measured** (window chosen, A82.2) |
+| α | ½ | **0.505 ± 0.078** | 0.424 ± 0.065 | (b) × exact map, given n | **measured** given the chosen invariant |
+| β | 1/π² = 0.1013 | **0.0520 ± 0.0029** | 0.0437 ± 0.0024 | β*/n; n exact given the invariant (a), invariant chosen | **chosen** (structural: the invariant); value measured × exact |
+| σ | 1 | **0.557 ± 0.127** (κ 0.384); 0.489 at κ 0.41 (reading) | 0.468 ± 0.107 | (b) × exact log-layer map | **measured** (κ and the shear tables) |
+| σ* | 1 | σ* = σ (A82.7) | same | (d) | **chosen** |
+| κ | 1/√(2π) = 0.399 (consequence) | 0.384 (input) | same | (b) Lee & Moser 2015 | **measured** |
+| σ_d | 0 | 0 | same | (d): structural; no canonical state above fixes it | **chosen** |
+| wall 6 | 6 | 6 | same | (a) E82.5 | **exact** |
+
+Number by number, with the routes not taken:
+
+- **β\*.** (a) No: β* is a closure coefficient of a modelled dissipation; no exact limit fixes it. (b) Yes, above:
+  β* = a₁/(Sk/ε) from the committed tables. The four runs give 0.0596-0.0658. (c) Possible, recipe R1 below. Baumert's
+  1/π² would need Sk/ε = 3.17 at a₁ 0.321 (or a₁ = 0.52 at Sk/ε 5.15), outside every run.
+- **α.** (a) Tennekes' hypothesis gives ½ (prior-art report); it is a physical premise, not an exact consequence. (b) Yes:
+  α = 1/(n·P/ε). The spread (±15%) comes almost entirely from C128W's low P/ε (1.43); without it the three other
+  runs give 0.454-0.506 at Saffman. Note: the primary lands on ½ within 1% by coincidence of two independent inputs
+  (n = 6/5 and P/ε = 1.65), not because Tennekes' premise holds: the same tables give a₁ = 0.321, not Baumert's 0.450.
+  (c) Recipe R1 (P/ε) and R2 (n).
+- **β (equivalently n = β*/β).** (a) Partly: Saffman's integral is exactly invariant under the Navier-Stokes
+  equations when E(k) ∝ k² at small k (Saffman 1967), and with self-similar decay and ε ∝ u³/L that gives n = 6/5
+  exactly (D79 E4); for E ∝ k⁴ Loitsyansky's integral is only approximately conserved and 10/7 is an estimate. What
+  the equations do not settle is which class the benchmark's turbulence is in, and whether the skeleton's free-decay
+  exponent should equal a shear flow's at all. Baumert's n = 1 matches neither class; measured exponents exceed 1
+  (the prior-art report quotes Baumert's own admission). (b) Published DNS of isotropic decay give the exponent for
+  each class (papers listed in §8, not in the repository); they confirm a class's exponent, they do not select the
+  class. (c) Recipe R2 selects the class by computing it. Until R2 runs, the invariant is a structural choice:
+  **chosen**, and both values are carried.
+- **σ.** (a) No. (b) Yes, through the exact log-layer relation with κ measured: σ = 0.557 ± 0.127 (Saffman, κ 0.384).
+  It inherits the run spread (±23%) and κ's spread (κ 0.41 gives 0.489). Not set by channel or Couette drag: κ is the
+  log-law slope, a universal measured input in goal.md's own example, and no drag enters. (c) No parameter-free
+  problem: κ is the Re → ∞ asymptote of wall-bounded flow (facts 60-61: no closed form; a resolved computation needs
+  a high-Re channel, a flow with a parameter).
+- **σ\*.** (d) **Cannot be done with the routes available.** By E82.4 it is invisible to all three canonical states.
+  Homogeneous flows have no transport. The only parameter-free inhomogeneous candidate, a turbulent front advancing
+  into quiescent fluid, is ill-posed for this skeleton: with k → 0 outside, the ambient ω is a free value and the
+  front depends on it (Menter 1992; Cazalbou, Spalart & Bradshaw 1994; Kok 2000; from memory, not read; those analyses
+  give inequalities on σ, σ* and β/β*, not values). The shear-free mixing layer has a parameter (the energy ratio), so a
+  DNS reading of σ* there (the ratio of the k flux to −ν_t∂k/∂y) would be "measured at a chosen ratio", and gradient
+  diffusion of k is not an exact consequence of the equations, so the reading varies across the layer and needs a
+  chosen station. σ* stays **chosen**; the least-arbitrary choice is σ* = σ (A82.7, Baumert's equal-diffusivity
+  premise, kept open to question). Wilcox's 0.5 or 0.6 is fitted and is not used.
+- **κ.** (a) No (facts 60-61). (b) Yes: 0.384, measured. (c) No, as under σ. In the D81 host κ was an output of the
+  other numbers; here it is an input and σ the output. The alternative (σ = σ* = 1 chosen, κ predicted) gives a κ far
+  from measured values (κ² = (1/n)(1 − ε/P)√β*, κ ≈ 0.29 at the primary; arithmetic from the table, reading only), so
+  that option is not offered.
+- **σ_d = 0, the skeleton itself.** Structural, chosen; outside the task's list but recorded so the count is complete.
+
+**Counts for the new host (registry draft `reports/turbmom_ops/constants/drafts/d82_host_constants.json`).** Fitted 0.
+Measured 3 inputs (a₁ and Sk/ε from the homogeneous-shear tables; κ), from which β*, α and σ follow exactly. Chosen:
+the decay invariant (sets β), σ* (= σ), σ_d = 0, the window 8 ≤ St ≤ 12 and the run set, the identification A82.2,
+the skeleton. Exact: the inverse map and the wall coefficient. Derived: none (goal.md (b) and (c) are not met by a
+measured input; a measured input needs neither). Against the D81 host (five chosen numbers plus κ as their
+consequence), three chosen numbers become measured, one stays chosen with a better-founded value (β, with n from an
+exact invariant instead of t⁻¹), and σ* stays chosen. This host does not reach "zero measured".
+
+**Recipes under the computing ruling (route c; written, not run; each needs its own frozen derivation and judge pass).**
+- **R1, uniform shear by our own code (β\*, α).** Needs a new solver: triply periodic Fourier in the sheared (Rogallo)
+  frame, with 2/3 de-aliasing and periodic remeshing. Validation before any reading: (i) the short-time limit against
+  exact linear RDT (D81's committed coefficient c₀ = −4/15 gives a₁ = (4/15)St at leading order;
+  `validation/turbmom_d81_rdt_tensor.log`); (ii) energy budget closure dk/dt = P − ε to 10⁻³. Reading: a₁ and Sk/ε
+  averaged over the window of A82.2, frozen before the run. Pass criterion (the number exists): window means agree
+  within 2% across two resolutions (k_max η ≥ 1.5 and 2.5), two box sizes (integral scale ≤ 1/8 and ≤ 1/16 of the
+  box at the window's end), two initial spectra (E ∝ k² and k⁴) and two Reynolds numbers (window Re_λ ≥ 100 and
+  ≥ 150). If any pair differs by more than 2%, the number is **VOID** as a property of the canonical problem (that is
+  itself the finding that uniform shear has no parameter-free asymptote at reachable Re). Cost: well beyond this
+  container; not to be started while the coordinator's CPU is saturated.
+- **R2, the decay class by our own code (β/β\*).** Take the R1 state at the end of its window and switch the shear off.
+  Read the large-scale spectral exponent of E(k) for kL < 0.3 and the decay exponent of k over the self-similar
+  stretch. Pass criterion: the spectral exponent within ±0.3 of 2 or of 4 on two box sizes, and the decay exponent
+  within 2% across two resolutions and two box sizes; the invariant is then the one the shear made, not chosen.
+  Otherwise **VOID**. This needs boxes much larger than L (Saffman and Batchelor differ only at kL ≪ 1), so it is the
+  most expensive item here.
+- **σ\*.** No recipe on a parameter-free problem (above).
+
+### 6. Prediction P82 (form frozen in §0; numbers from the log, homogeneous-shear tables only)
+
+**Predicted log-layer −⟨uv⟩/k = √β* = 0.2498, band ± 0.0068, i.e. [0.2430, 0.2565]** (implied k⁺ = 1/√β* = 4.00,
+reading). It does not depend on n, κ, σ or σ*. It tests A82.5 at the one place where the skeleton forces a shear-flow
+number to be carried to a wall flow it was not conditioned on (goal.md condition (c)).
+- Prediction uncertainty: ± 0.0068, the largest single-run departure (runs give 0.2442-0.2565).
+- Measurement spread: |target(Hoyas & Jiménez Re_τ 2000) − target(Lozano-Durán & Jiménez Re_τ 4200)|, same rule.
+- Numerical error: none (data readings); the DNS sampling error is a named missing term.
+- **Fails** if |target − 0.2498| > 0.0068 + m, target and m read by the rule of §0 after the judge's ruling.
+What a pass would show: β* from uniform shear carries to the log-layer stress ratio within the run spread. It would
+not show the skeleton gets B, drag or the outer layer right (facts 58, 59, 62, 63 stand for the Baumert set; nothing
+here changes their mechanism). What a fail would show: one β* cannot serve both states (A82.5 broken at its first
+test), so the measured route for β* is not available for this skeleton without a choice of which state to honour.
+
+### 7. SEEN
+
+As listed in §0. After §0: the log of this entry (homogeneous-shear tables only). The channel files of P82 were not
+opened. The D81 K2 logs were not opened for this entry.
+
+### 8. Unresolved, requirements, risks, papers
+
+- **Sarkar 1995 (HOM24).** The paper is a study of compressibility effects; the AGARD sheet does not state, in the
+  rows read, the Mach number of this case. If it is not near-incompressible, it should leave the run set (without it,
+  primary a₁ 0.318, √β* 0.252: arithmetic from the H rows, reading only; the band is not re-frozen). Paper needed to
+  settle it (below).
+- **Uniform shear has no proven parameter-free asymptote** (A82.2, A82.3). C128W's late window moves Sk/ε by +35%. R1
+  is the only way to settle whether β* and α are properties of the canonical problem.
+- **Requirements on paper.** R3: free-stream ω (risk R9) is untouched and depends on σ/σ*; with σ* = σ the front
+  behaviour is not analysed here. R6: no limiter, as in the host. R7: near-wall −uv ∝ y^(m+2) with m(m − 1) = 6n,
+  5.23 (Saffman), as D79 E6. Others as D79 §8.
+- **What this does to D81.** Nothing already run: D81's numbers stay screen-grade on the Baumert host. Moving D81 to
+  this host is a new freeze (its RDT link t = 15/(4ω) and its thresholds stay chosen whatever the host).
+- **Papers needed (lawful sources only):**
+  1. Sarkar, S. (1995). The stabilizing effect of compressibility in turbulent shear flow. J. Fluid Mech. 282, 163-186
+     (DOI not verified; listed in `papers.md` as "wanted"): the Mach number and Re_λ of the AGARD HOM24 case.
+  2. Isaza, J. C. & Collins, L. R. (2009). On the asymptotic similarity of homogeneous turbulent shear flow. J. Fluid
+     Mech. 637, 213-239 (DOI not verified): Re dependence of a₁ and Sk/ε (A82.3).
+  3. Ishida, T., Davidson, P. A. & Kaneda, Y. (2006). On the decay of isotropic turbulence. J. Fluid Mech. 564,
+     455-475 (DOI not verified): decay exponent of E ∝ k⁴ turbulence (route b for n).
+  4. Davidson, P. A., Okamoto, N. & Kaneda, Y. (2012). On freely decaying, anisotropic, axisymmetric Saffman
+     turbulence. J. Fluid Mech. 706, 150-172 (DOI not verified): the Saffman exponent in DNS.
+  5. Menter 1992 (NASA TM 103975, NTRS, open), Cazalbou, Spalart & Bradshaw 1994 (Phys. Fluids 6, 1797), Kok 2000
+     (AIAA J. 38, 1292): front and free-stream analyses (σ*, §5).
+  None is needed for the values in §5 (those come from committed tables); 1-2 bound A82.2-A82.3, 3-4 bear on n, 5 on
+  σ*. The bibliographic details are from memory and must be checked when registered.
+
+### 9. Check script
+
+`validation/turbmom_d82_host_constants.py`, log `.log` (reproduced: `tools/verify_logs.py` OK). M1-M3 symbolic
+residuals all 0; H, C and P82 read the committed homogeneous-shear tables by the §0 rule. It runs no solver and does
+not read the P82 target.
+
+### 10. After the test
+
+Not tested. P82's evaluation script is written and run only after the judge's DERIVATION ruling, by the rule of §0.
+Claims file: `reports/turbmom_ops/claims/D82.json`.
