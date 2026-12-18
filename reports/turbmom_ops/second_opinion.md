@@ -47,6 +47,11 @@ reports on branch `codex/second-opinion-2026-12-11`) was posted in `#transition-
 Its queue after that: D45 when it exists, and any result that would move the bar or pass a held-out check. It acts
 when the owner runs it; until its report exists an item is "judged, second opinion pending".
 
+## Owner waivers
+
+- **2026-12-18 (owner):** no second opinion for R115/R116. When the R116 replay passes, the bar switch goes ahead on
+  the first judge's audits alone; the scoreboard and README mark it "second opinion waived by the owner".
+
 ## Record
 
 | Item | First judge | Second opinion | Standing reading |
