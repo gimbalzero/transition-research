@@ -1183,6 +1183,22 @@
    "difference": "no time-accurate RANS of Couette/channel rolls with an RDT-derived nonlinear stress, nor a smooth-channel roll test, was found; fixed-stress drive is a reparametrisation (N1)",
    "report": "reports/turbmom_ops/prior_art_reports/d81_urans_before.md",
    "second_check": null
+  },
+  {
+   "item": "D83",
+   "kind": "idea",
+   "title": "Componentwise-lossless robust marginality of the eddy-viscosity log-layer operator sets kappa (scout 2026-12-18 charter 3)",
+   "stage": "before",
+   "date": "2026-12-18",
+   "commit": "c519564",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 2,
+   "nearest": "Kalur, Seiler & Hemati 2021 (total lossless QC, laminar base) with Falsaperla, Giacobbe & Mulone 2019 (component-weighted energy)",
+   "difference": "applies a componentwise multiplier condition to an eddy-viscosity operator as a marginality rule for kappa or spreading rate; nearest work not excluded",
+   "report": "reports/turbmom_ops/prior_art_reports/charter3_robust_marginality_before.md",
+   "second_check": null
   }
  ],
  "owed": [
