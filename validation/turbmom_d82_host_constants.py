@@ -130,3 +130,48 @@ for r, s in sq.items():
 print(f"P82 predicted log-layer a1 = sqrt(beta*) = {pp:.4f}, band +- {u:.4f}: [{pp-u:.4f}, {pp+u:.4f}]")
 print(f"P82 implied log-layer k+ = 1/sqrt(beta*) = {1/pp:.3f} (reading)")
 print("P82 target (channel DNS, y+ 100 to 0.2 Re_tau) NOT read by this script")
+print()
+
+# ---------------------------------------------------------------- R1 revision 1 (section 11, frozen at 7718854): window band
+print("R1  revision 1 (section 11, fix 2): band u = max of run spread, window starts St_a in {4,6,10,12} to 12, late windows")
+
+
+def window_means(lo, hi):
+    out = {}
+    for name, (St, A1, SKE) in runs.items():
+        m = (St >= lo - 1e-9) & (St <= hi + 1e-9)
+        out[name] = (A1[m].mean(), SKE[m].mean())
+    return out
+
+
+def numbers(A1, SKE, nn=sp.Rational(6, 5)):
+    c = consts(A1, SKE, nn, KAPPA)
+    return {"sqrt(beta*)": np.sqrt(c[0]), "beta*": c[0], "alpha": c[2], "sigma": c[3]}
+
+
+prim = numbers(a1p, skp)
+cands = {X: [] for X in prim}
+for name, (A1, SKE) in mean.items():                       # (i) run spread in the primary window
+    for X, v in numbers(A1, SKE).items():
+        cands[X].append((abs(v - prim[X]), f"run {name}"))
+for sa in (4.0, 6.0, 10.0, 12.0):                           # (ii) other window starts
+    wm = window_means(sa, ST_HI)
+    A1w = np.mean([v[0] for v in wm.values()]); SKw = np.mean([v[1] for v in wm.values()])
+    nw = numbers(A1w, SKw)
+    print(f"R1  window St {sa:.0f}-12: a1 {A1w:.4f}, Sk/eps {SKw:.4f}, sqrt(beta*) {nw['sqrt(beta*)']:.4f}, "
+          f"beta* {nw['beta*']:.5f}, alpha {nw['alpha']:.4f}, sigma {nw['sigma']:.4f}")
+    for X, v in nw.items():
+        cands[X].append((abs(v - prim[X]), f"window St {sa:.0f}-12"))
+for name, (St, A1, SKE) in runs.items():                    # (iii) late windows
+    late = St >= St.max() / 2 - 1e-9
+    nl = numbers(A1[late].mean(), SKE[late].mean())
+    print(f"R1  late {name:15s} St {St[late].min():.0f}-{St.max():.0f}: sqrt(beta*) {nl['sqrt(beta*)']:.4f}, "
+          f"beta* {nl['beta*']:.5f}, alpha {nl['alpha']:.4f}, sigma {nl['sigma']:.4f}")
+    for X, v in nl.items():
+        cands[X].append((abs(v - prim[X]), f"late {name}"))
+for X, p in prim.items():
+    u, src = max(cands[X])
+    print(f"R1  {X:12s} primary {p:.5f}  u {u:.5f}  [{p-u:.5f}, {p+u:.5f}]  (largest from {src}; Saffman n for alpha, sigma)")
+u = max(cands["sqrt(beta*)"])[0]
+print(f"P82r predicted log-layer a1 = sqrt(beta*) = {prim['sqrt(beta*)']:.4f}, band +- {u:.4f}: "
+      f"[{prim['sqrt(beta*)']-u:.4f}, {prim['sqrt(beta*)']+u:.4f}]; m = 0 (named missing); targets not read")

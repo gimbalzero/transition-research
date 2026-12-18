@@ -1,18 +1,18 @@
 {
  "label": "D82 host constants for the D81 k-omega skeleton from canonical states (DRAFT, paper only)",
- "note": "Draft registry for D82 (reports/turbmom_derivations.md D82). In constants/drafts/ because no code path uses these numbers yet. Counts: fitted 0; measured 3 inputs (a1, Sk/eps, kappa) with beta*, alpha, sigma as exact maps of them (registered measured); chosen: the decay invariant (and so beta), sigma* (= sigma), sigma_d = 0, the window and run set, the identification A82.2, the skeleton; exact: the wall coefficient. Nothing is derived. Replaces, for a future freeze only, the Baumert numbers registered chosen in d81_rdt_rolls.json; D81's own numbers stay screen-grade.",
+ "note": "Draft registry for D82 (reports/turbmom_derivations.md D82). In constants/drafts/ because no code path uses these numbers yet. Counts: fitted 0; measured 3 inputs (a1, Sk/eps, kappa) with beta*, alpha, sigma as exact maps of them (registered measured); chosen: the decay invariant (and so beta), sigma* (= sigma), sigma_d = 0, the window and run set, the identification A82.2, the skeleton; exact: the wall coefficient. Nothing is derived. Replaces, for a future freeze only, the Baumert numbers registered chosen in d81_rdt_rolls.json; D81's own numbers stay screen-grade. Revision 1 (D82 sec. 11): alpha and sigma relabelled chosen (inherit n); the measured labels of a1, Sk/eps and beta* are contested pending the owner's ruling; bands include the window drift.",
  "entries": [
   {
    "name": "a1 = -uv/k of uniform shear (input)",
    "value": 0.321,
    "class": "measured",
-   "source": "mean of the four run means over 8<=St<=12: Rogers & Moin 1987 C128U/W/X (data/homogeneous_shear_rogers_moin1987), Sarkar 1995 HOM24 (data/agard_ar345_homogeneous); D82 sec. 0, log part H; spread 0.302-0.331"
+   "source": "mean of the four run means over 8<=St<=12: Rogers & Moin 1987 C128U/W/X (data/homogeneous_shear_rogers_moin1987), Sarkar 1995 HOM24 (data/agard_ar345_homogeneous); D82 sec. 0, log part H; spread 0.302-0.331 LABEL CONTESTED (judge/D82_derivation_rev1.md fix 1, held for the owner's ruling): may not be called measured, non-fitted or derived until the owner rules; judge's precedent reading is reference-flow/chosen or fitted."
   },
   {
    "name": "Sk/eps of uniform shear (input)",
    "value": 5.146,
    "class": "measured",
-   "source": "same tables, window and averaging; spread 4.74-5.55"
+   "source": "same tables, window and averaging; spread 4.74-5.55 LABEL CONTESTED (judge/D82_derivation_rev1.md fix 1, held for the owner's ruling): may not be called measured, non-fitted or derived until the owner rules; judge's precedent reading is reference-flow/chosen or fitted."
   },
   {
    "name": "kappa",
@@ -24,13 +24,13 @@
    "name": "beta*",
    "value": 0.06238,
    "class": "measured",
-   "source": "exact map beta* = a1/(Sk/eps) of the measured inputs (D82 E82.1); band +-0.0034 (largest run departure)"
+   "source": "exact map beta* = a1/(Sk/eps) of the measured inputs (D82 E82.1); band +-0.0034 (largest run departure) LABEL CONTESTED (judge/D82_derivation_rev1.md fix 1, held for the owner's ruling): may not be called measured, non-fitted or derived until the owner rules; judge's precedent reading is reference-flow/chosen or fitted. Revision 1 band (window drift included): +-0.0151."
   },
   {
    "name": "alpha (Saffman)",
    "value": 0.5045,
-   "class": "measured",
-   "source": "exact map alpha = 1/(n P/eps), P/eps = a1 Sk/eps = 1.652, n = 6/5 from the chosen invariant; band +-0.078; Loitsyansky alternative 0.424"
+   "class": "chosen",
+   "source": "exact map alpha = 1/(n P/eps), P/eps = a1 Sk/eps = 1.652, n = 6/5 from the chosen invariant; band +-0.078; Loitsyansky alternative 0.424 Revision 1 (fix 5): labelled chosen because it inherits the chosen invariant n, as beta does; the shear inputs are also contested (fix 1)."
   },
   {
    "name": "beta (Saffman)",
@@ -47,8 +47,8 @@
   {
    "name": "sigma (Saffman, kappa 0.384)",
    "value": 0.5571,
-   "class": "measured",
-   "source": "exact log-layer map sigma = (1/n)(1 - eps/P) sqrt(beta*)/kappa^2 of measured inputs (D79 E5, D82 E82.1); band +-0.127; 0.489 at kappa 0.41 (reading). Inherits the invariant choice through n"
+   "class": "chosen",
+   "source": "exact log-layer map sigma = (1/n)(1 - eps/P) sqrt(beta*)/kappa^2 of measured inputs (D79 E5, D82 E82.1); band +-0.127; 0.489 at kappa 0.41 (reading). Inherits the invariant choice through n Revision 1 (fix 5): labelled chosen because it inherits the chosen invariant n, as beta does; the shear inputs are also contested (fix 1)."
   },
   {
    "name": "sigma* = sigma",

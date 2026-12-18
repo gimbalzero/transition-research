@@ -13938,3 +13938,18 @@ own. **P82r fails if either reading lies outside [p − u, p + u].** r is report
 **Fix 7 (finding 7, not required).** The HOM24 Mach number, its ε definition and its low Re_λ (about 20-50 per its
 file) stay unsettled (§8, paper 1); HOM24 stays in the run set as frozen, and the window band of fix 2 covers its
 effect on the primary (0.002).
+
+**Values under revision 1 (log part R1; rule frozen at 7718854).** Saffman n for α and σ.
+| number | primary (St 8-12) | u (fix 2) | band | largest term |
+|---|---|---|---|---|
+| √β* | 0.2498 | 0.0322 | [0.2176, 0.2820] | C128W late window (St 14-28) |
+| β* | 0.0624 | 0.0151 | [0.0473, 0.0774] | C128W late window |
+| α | 0.504 | 0.078 | [0.427, 0.582] | C128W run spread |
+| σ (κ 0.384) | 0.557 | 0.127 | [0.430, 0.684] | C128W run spread |
+β* is now known only to ±24%: the window choice, not the run set, dominates. That is itself the finding that uniform
+shear, as these DNS sample it, does not pin β* tightly.
+
+**P82r: predicted log-layer −⟨uv⟩/k = 0.2498, band ± 0.0322, i.e. [0.2176, 0.2820]; fails if the Re_τ 2000 or the
+Re_τ 4200 reading lies outside it.** Not blind: committed values (fix 3) put both readings near 0.22-0.24, inside the
+band, so a pass is expected and carries no evidence for A82.5. The band is wide enough that this test has little power;
+stated, not hidden.

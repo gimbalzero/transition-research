@@ -40,3 +40,18 @@ P82 sqrt(beta*) from Sarkar HOM24    = 0.2442
 P82 predicted log-layer a1 = sqrt(beta*) = 0.2498, band +- 0.0068: [0.2430, 0.2565]
 P82 implied log-layer k+ = 1/sqrt(beta*) = 4.004 (reading)
 P82 target (channel DNS, y+ 100 to 0.2 Re_tau) NOT read by this script
+
+R1  revision 1 (section 11, fix 2): band u = max of run spread, window starts St_a in {4,6,10,12} to 12, late windows
+R1  window St 4-12: a1 0.3300, Sk/eps 4.4614, sqrt(beta*) 0.2720, beta* 0.07396, alpha 0.5661, sigma 0.4929
+R1  window St 6-12: a1 0.3243, Sk/eps 4.8402, sqrt(beta*) 0.2589, beta* 0.06701, alpha 0.5308, sigma 0.5310
+R1  window St 10-12: a1 0.3200, Sk/eps 5.3935, sqrt(beta*) 0.2436, beta* 0.05933, alpha 0.4828, sigma 0.5790
+R1  window St 12-12: a1 0.3160, Sk/eps 5.5977, sqrt(beta*) 0.2376, beta* 0.05645, alpha 0.4711, sigma 0.5837
+R1  late RM C128U        St 8-16: sqrt(beta*) 0.2481, beta* 0.06157, alpha 0.4821, sigma 0.5910
+R1  late RM C128W        St 14-28: sqrt(beta*) 0.2176, beta* 0.04733, alpha 0.4289, sigma 0.5967
+R1  late RM C128X        St 8-14: sqrt(beta*) 0.2445, beta* 0.05980, alpha 0.4839, sigma 0.5795
+R1  late Sarkar HOM24    St 6-12: sqrt(beta*) 0.2488, beta* 0.06192, alpha 0.4716, sigma 0.6104
+R1  sqrt(beta*)  primary 0.24977  u 0.03220  [0.21756, 0.28197]  (largest from late RM C128W; Saffman n for alpha, sigma)
+R1  beta*        primary 0.06238  u 0.01505  [0.04733, 0.07744]  (largest from late RM C128W; Saffman n for alpha, sigma)
+R1  alpha        primary 0.50446  u 0.07753  [0.42693, 0.58198]  (largest from run RM C128W; Saffman n for alpha, sigma)
+R1  sigma        primary 0.55707  u 0.12693  [0.43014, 0.68399]  (largest from run RM C128W; Saffman n for alpha, sigma)
+P82r predicted log-layer a1 = sqrt(beta*) = 0.2498, band +- 0.0322: [0.2176, 0.2820]; m = 0 (named missing); targets not read
