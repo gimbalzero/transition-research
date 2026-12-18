@@ -14706,3 +14706,47 @@ not proved), an open interval of wall solutions, or a class-wide impossibility. 
 report: the first-stored `D84_derivation_rev3.md` held rev2's text plus git output (extraction picked a tool result
 quoting rev2); it was re-stored from the rev3 hand-back on 2026-12-18. D84 is not cited as an impossibility result.
 
+
+## D85 (2026-12-18). The Principle as one field object in 1-D, 2-D and 3-D, and a free-shear width reference with one constant. Paper first, helper session `claude/d85-principle-tensor-form` (coordinator's task; owner aim of 2026-12-18: a verified, machine-checked rule that can be adopted). Status: OPEN (§0 frozen before any derivation text).
+
+### 0. Freeze: question, success and failure (committed before the derivation; later sections change it only by a marked, dated amendment)
+
+**Question A (general form).** Today's Principle (`principle.py`, `sigma.length`, drivers `sigma.parallel`,
+`sigma.march`, `sigma.similarity`) reads its inputs from a 1-D profile: the wall distance d_w and its owning wall,
+the stress factor τ̂ = |τ|/τ_w with τ the forcing-set (momentum-balance) stress, d_w⁺ = d_w u_τ/ν, the transverse
+curvature ratios r/r_w and r/r_b, the turbulent edges Y (c × the 1% point about a reference point) and the harmonic
+bound length H(b−, b+). Can each be written as a pointwise or declared non-local quantity of a 2-D or 3-D field,
+defined with recirculation and several walls, with no flow label (R4, R11), such that on every parallel wall row and
+every marched layer it reduces exactly to what the code computes today? What does the general form compute in a
+separated region?
+
+**Question B (free-shear width reference).** Can the 1%-velocity edge be replaced by an integral width (momentum or
+vorticity thickness) or a stress-profile width, written in the same field form, with ONE constant across the plane
+jet, round jet, plane wake and mixing layers, and no per-flow switch? The prior-art report
+(`prior_art_reports/principle_edge_reference_before.md`, N2) records that velocity-level and half-width references
+need two constants (Rudy & Bushnell 1973). B must either derive why its reference would not, or say that it does not
+survive on paper and stop.
+
+**What counts as success.**
+- A: every input has a written field definition; a committed sympy script (`validation/turbmom_d85_tensor_form.py`
+  with `.log`) shows the symbolic reduction to today's expression on each parallel row (channel, pipe, open channel,
+  plane Couette, Couette–Poiseuille) and on each marched layer type (boundary layer, wall jet, symmetric jet or wake,
+  mixing layer); every place where the reduction is not exact, or exact only with a construction that is itself a
+  case split, is named. "Bit-identical" is claimed only where the reduction is an identity of the expressions the code
+  evaluates; everything else is stated as a duty of the implementation or as a deviation.
+- B: one width functional, defined on any chord of a 2-D or 3-D field, for which the constant needed by each of the
+  four free-shear row types (and, because no switch is allowed, by the boundary layer and wall jet that share the
+  edge) lies in one common interval, shown a priori (data only, named assumption tests) before any solver is run.
+- The entry ends with registry labels for every constant, a blind prediction per row family (which rows change mark
+  and in which direction) and the decisive test, without running it.
+
+**What counts as failure (each is a valid outcome and is reported as such).**
+- A: an input that has no field definition reducing exactly to today's code without a flow or boundary-type label;
+  that input is then named, and the general form is stated with the change it requires.
+- B: for every width functional examined, the common interval of the needed constant is empty (a paper negative,
+  scoped to the functionals and the conventions examined), or non-empty only for the free-shear rows while the
+  no-switch rule forces the same edge onto the boundary layer, where it fails. Then B stops: no constant is fitted
+  and no free-shear prediction is frozen for it.
+
+**Not done in D85.** No solver is run on the general form or on a new reference. Data-only a-priori checks are run
+only as named assumption tests. No benchmark, scorer or default is changed.
