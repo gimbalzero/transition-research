@@ -9,9 +9,16 @@ are independent, so its results do not depend on the number of OpenMP threads.
 
 Part A, agreement over 200 steps (channel_D81_R1_a and couette_D81_R1_a of tools/d81_k2c_run.py: D81 'rdt2', 2D-3C,
 hz_imp on, nu_imp 1.5 max nu_t of the base, seed a; the driver's Job.build and Job.fresh): per field (v, phi, eta,
-U, W, k, om) max |cpp - python| / max |python| after 200 steps. Assigned criterion: <= 1e-10. Reading beside it,
-the round-off floor of the case: the same quantity for the Python path started from k moved by one ulp (no code
-change at all). Also: the 1-thread and 4-thread fast paths are equal bit for bit after 200 steps.
+U, W, k, om) max |cpp - python| / max |python| after 200 steps, and the round-off floor of the case: the same
+quantity for the Python path against itself started from k moved by one ulp (no code change at all). Criterion: the
+largest cpp-python difference is at most 2 x the largest floor value of the same case. Also: the 1-thread and
+4-thread fast paths are equal bit for bit after 200 steps.
+Amendment (disclosed, coordinator decision 2026-12-18): the first criterion was max |cpp - python| / max |python|
+<= 1e-10. It passed on Couette R1 (1.7e-12) and failed on channel R1 at 6.6e-10, in phi and eta only (U, k, om agree
+to ~1e-12). The Python path against itself with k moved by one ulp differs by 8.1e-10 on that case, so 1e-10 lies
+below the case's own round-off floor (the small perturbation fields phi, eta are normalised by their own maximum,
+2-3 orders below the mean-flow scale, and inherit the round-off of the mean fields). No implementation that is not
+bit-identical could meet it, so it was replaced by the relative criterion above; the 1e-10 reading is still printed.
 Part B, resume through the driver's own checkpoint (tools/d81_k2c_run.py Job.run, backend chosen by the environment
 variables TURBMOM_FLOW3D_BACKEND=cpp, TURBMOM_FLOW3D_THREADS, as a production run would): a short job uninterrupted
 (4 threads) against the same job interrupted at a checkpoint and resumed by a fresh Job (1 thread); controller
@@ -132,7 +139,7 @@ def part_c_r2():
 def main():
     np.seterr(over="ignore", invalid="ignore")
     print("Check of the C++ backend of flow3d_rans (backend='cpp') against the Python path")
-    print(f"Part A: agreement after {NSTEP} steps, max |cpp - python| / max |python| per field (assigned bound {TOL:.0e});")
+    print(f"Part A: agreement after {NSTEP} steps, max |cpp - python| / max |python| per field (criterion: <= 2 x ulp ctrl);")
     print("        'ulp ctrl': the same for the Python path from k moved by one ulp (the round-off floor of the case)")
     ok_a, ok_t, speed = {}, {}, []
     for spec in CASES:
@@ -143,9 +150,9 @@ def main():
         for f in FIELDS:
             print(f"    {f:<8s} {r['d'][f]:12.2e} {r['u'][f]:12.2e}")
         mx = max(r["d"].values()); mu = max(r["u"].values())
-        ok_a[name] = mx <= TOL
-        print(f"    max      {mx:12.2e} {mu:12.2e}   bound 1e-10: {'PASS' if ok_a[name] else 'FAIL'}; "
-              f"cpp-python / ulp ctrl {mx / mu:.2f}")
+        ok_a[name] = mx <= 2.0 * mu
+        print(f"    max      {mx:12.2e} {mu:12.2e}   cpp-python / ulp ctrl {mx / mu:.2f} (criterion <= 2): "
+              f"{'PASS' if ok_a[name] else 'FAIL'}; first bound 1e-10 (replaced): {'met' if mx <= TOL else 'not met'}")
         ok_t[name] = r["same14"]
         print(f"    fast path 1 thread and {NTH} threads equal bit for bit after {NSTEP} steps: {r['same14']}")
         speed.append((name, r["t"]))
@@ -170,9 +177,9 @@ def main():
     print("Verdicts")
     for spec in CASES:
         n = spec[0]
-        print(f"  {n}: agreement bound 1e-10 {'PASS' if ok_a[n] else 'FAIL'}; thread count independent "
+        print(f"  {n}: agreement within 2 x round-off floor {'PASS' if ok_a[n] else 'FAIL'}; thread count independent "
               f"{'PASS' if ok_t[n] else 'FAIL'}; resume bit-identical {'PASS' if ok_b[n] else 'FAIL'}")
-    return 0 if all(ok_t.values()) and all(ok_b.values()) else 1
+    return 0 if all(ok_a.values()) and all(ok_t.values()) and all(ok_b.values()) else 1
 
 
 if __name__ == "__main__":
