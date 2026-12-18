@@ -88,7 +88,7 @@ def feasibility_matrix(S):
 
 def null_multipliers(T, rtol=1e-8):
     """Singular values of T (normalised by the largest) and the null vectors (rows) below rtol."""
-    _, sv, Vt = np.linalg.svd(T, full_matrices=True)
+    _, sv, Vt = np.linalg.svd(T, full_matrices=False)
     sv = np.concatenate([sv, np.zeros(3 - len(sv))])
     svn = sv / sv.max()
     return svn, Vt[svn < rtol]

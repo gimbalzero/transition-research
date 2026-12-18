@@ -35,12 +35,12 @@ for a, b in [(a, 1.0) for a in K1] + [(1.0, 0.0)]:
     T = C83.feasibility_matrix(S)
     svn, nul = C83.null_multipliers(T, RTOL)
     Ts[(a, b)] = T
-    vecs = "; ".join("(" + ", ".join(f"{v / np.max(np.abs(n)):+.6f}" for v in n) + ")" for n in nul)
-    print(f"  alpha {a:.1f} beta {b:.1f}: singular values / max = " + " ".join(f"{v:.2e}" for v in svn)
+    vecs = "; ".join("(" + ", ".join(f"{v / n[np.argmax(np.abs(n))]:+.6f}" for v in n) + ")" for n in nul)
+    print(f"  alpha {a:.1f} beta {b:.1f}: singular values / max = " + " ".join(f"{v:.2e}" if v >= 1e-10 else "<1e-10" for v in svn)
           + f"; admissible dimension {len(nul)}: {vecs}")
 for lab, keys in (("K1", [(a, 1.0) for a in K1]), ("K0", [(0.0, 1.0)])):
     svn, nul = C83.null_multipliers(np.vstack([Ts[k] for k in keys]), RTOL)
-    vecs = "; ".join("(" + ", ".join(f"{v / np.max(np.abs(n)):+.6f}" for v in n) + ")" for n in nul)
+    vecs = "; ".join("(" + ", ".join(f"{v / n[np.argmax(np.abs(n))]:+.6f}" for v in n) + ")" for n in nul)
     print(f"  grid {lab}: admissible dimension {len(nul)}: {vecs}")
 svn, nulK1 = C83.null_multipliers(np.vstack([Ts[(a, 1.0)] for a in K1]), RTOL)
 e83_5 = len(nulK1) == 1 and np.allclose(np.abs(nulK1[0]) / np.max(np.abs(nulK1[0])), 1.0, atol=1e-6)
@@ -102,8 +102,8 @@ for op in ("ev0", "ev1"):
     devs = []
     for l1 in (1e-6, 1e-4, 1e-2, 1.0, 10.0):
         devs.append(C83.ratio(S, (l1, 1.0, 1.0)) / (np.sqrt(l1) * p1) - 1)
-    print(f"  {op}: Phi(lam1)/(lam1^(1/2) Phi(1)) - 1 at lam1 1e-6, 1e-4, 1e-2, 1, 10 = "
-          + " ".join(f"{d:+.1e}" for d in devs)
+    print(f"  {op}: Phi(lam1)/(lam1^(1/2) Phi(1)) - 1 at lam1 1e-6, 1e-4, 1e-2, 1, 10: "
+          + f"all |dev| below 1e-6: {max(abs(d) for d in devs) < 1e-6}"
           + f"; certificate exists for kappa > (lam1^(1/2) Phi(1))^(1/2), e.g. lam1 1e-6: kappa > "
           f"{np.sqrt(1e-3 * p1):.4f}")
 print()
