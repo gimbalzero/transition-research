@@ -157,6 +157,19 @@ benchmark row, and every row must run in 1D, 2D and 3D.
   that reuses `CTurbSSTSolver`'s two-equation plumbing with Wilcox's constants, stress limiter and cross-diffusion: a
   patch of a few hundred lines, judged against our 1D k-ω 2006 cells at the 0.5% referee level. Until it is ported,
   that column stays on the in-house solvers.
+- **Not reachable through SST options.** SST-V1994m/V2003m blend Wilcox's 1988 inner k-ω (β1 = 0.075, σ_k1 = 0.85,
+  σ_ω1 = 0.5) with k-ε outside through F1. No option forces F1 = 1. Even with F1 = 1 the result is not k-ω 2006:
+  - k-ω 2006 has β0 = 0.0708, σ = 0.5, σ* = 0.6, σ_d = 1/8;
+  - its cross-diffusion is switched on only where ∇k·∇ω > 0;
+  - its stress limiter C_lim = 7/8 acts on ω in ν_t, not Bradshaw's a1 limiter;
+  - its round-jet correction f_β is absent from SST.
+  As a USER patch, k-ω 2006 is a new `TURB_MODEL::KW2006` in `TURB_FAMILY::KW`. It reuses `CTurbSSTSolver`
+  (variables, boundary conditions, restart, output) with:
+  - a new source numerics class (production, β f_β ω², cross-diffusion with the σ_d switch);
+  - the limiter in the solver's mu_t postprocessing;
+  - its own constants and wall ω boundary condition.
+  It also needs the freestream/inlet values made consistent with our 1D k-ω cells. Size: about 300-500 lines, plus the
+  check against the 1D k-ω 2006 cells at the 0.5% referee level.
 
 ### General choices
 - **Solver:** incompressible `INC_RANS` for every benchmark row. The rows are incompressible, and SU2's
@@ -190,11 +203,20 @@ Columns: SU2 case type and boundary conditions; 2D mesh / run time; 3D case / me
 | plane jet, plane wake (marched and self-similar), mixing layers r = 0, 0.6, 0.9 | 2D inflow/outflow: inlet profile from the row's start (top-hat jet with co-flow floor; wake deficit; two-stream profile, optionally with a splitter plate); lateral boundaries are far field or entraining pressure boundaries, x/h about 100-200; spreading rates read from the self-similar region | 0.1-0.2M cells (stretched laterally); 30-60 min serial, 10-20 min on 4 cores. Free-stream turbulence floors (ν̃_∞, k_∞) must be set and recorded: they move spreading rates | extrusion × 4 (0.4-0.8M); 2.5-5 h serial, about 1-1.5 h on 4 cores |
 | round jet | `AXISYMMETRIC= YES`, inflow/outflow, x/D about 100 | about 0.1M; about 30 min serial | **true 3D** round jet (owner): an O-type mesh of the jet column, about 64 azimuthal × 200 radial × 400 axial ≈ 5M cells (or 1/4 sector with symmetry planes ≈ 1.3M); 20-50 h serial, 6-15 h on 4 cores. This is the most expensive row; the sector variant is recommended |
 | wall jet (S, y_m/y_1/2) | 2D: slot inlet on a no-slip wall, outlet pressure, top entrainment boundary | about 0.15M; about 45 min serial | extrusion × 4; about 3 h serial, about 1 h on 4 cores |
+| square duct (held-out) | no 2D form: the mean flow is 3D (secondary flow) | n/a | true 3D, streamwise periodic (`MASSFLOW`), 4 × 100 × 100 cross-section with wall clustering on all four walls ≈ 40k cells; 15-30 min serial. Linear eddy-viscosity models (S-A, SST, k-ω, any algebraic rule) give no secondary flow; SA-QCR2000 does. 1D-equivalence check: none; it is a 3D check against DNS (Pinelli et al.) friction and the secondary-flow magnitude |
 | backward-facing step | TMR 2DBFS (Driver-Seegmiller) grid and boundary conditions; compressible as TMR specifies, or INC | about 0.1-0.2M; 0.5-1.5 h serial | extrusion × 4 (RANS check of the 2D answer); about 4-6 h serial |
 | periodic hill (Re 10595) | 2D streamwise periodic, INC `MASSFLOW`, no-slip hill walls | 0.05-0.1M; 20-40 min serial | extrusion × 4 for the RANS check (0.2-0.4M, 2-3 h serial). Spanwise 3D structure needs DDES, a different model class, not planned |
 | NASA wall hump | TMR 2DWMH grid, suction/blowing off (baseline case) | about 0.2M; about 1.5 h serial | extrusion × 4; about 6-8 h serial, about 2 h on 4 cores |
 | NACA 4412 near stall | TMR 2DN44 C-grid, compressible (M = 0.09), as TMR specifies | 0.1-0.4M; 1-3 h serial | extrusion × 4; 6-12 h serial, about 2-3 h on 4 cores |
 | cylinder Re_D 3900, L_r | unsteady: 2D URANS, dual time (`TIME_MARCHING= DUAL_TIME_STEPPING-2ND_ORDER`), O-grid, about 100 shedding periods | about 0.1M × about 20k physical steps × 20 inner iterations: days serial. 2D URANS is known to miss L_r badly | spanwise πD extrusion with SA-DDES (about 2-3M cells); weeks on 4 cores. Not feasible in this container; it needs a cluster or stays unrun, as it is now |
+
+Mesh sources:
+- wall flows, ZPG and APG boundary layers, jets, wakes, mixing layers, wall jet, square duct and pipe O-grid: generated
+  by our own script (a new `tools/su2_mesh_*.py`, numpy only, like `tools/su2_plot3d_mesh.py`), with the wall spacing
+  taken from the in-house solver's grid so that y+ matches;
+- BFS, hump and NACA 4412: the TMR PLOT3D grids (download to `data/sources/`, convert with `-I`);
+- periodic hill: the ERCOFTAC/Breuer et al. geometry, our own structured grid;
+- cylinder: our own O-grid.
 
 ### How a 3D run of a 1D-on-average flow is checked against the 1D answer
 1. **Symmetry check:** with spanwise-periodic boundaries and a spanwise-uniform start, the steady RANS solution must stay
