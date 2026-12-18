@@ -24,6 +24,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D83](D83.json) | partial: missing E83.3, E83.4, E83.6 and E83.8 are paper arguments; E83.5 is symbolic in the poloidal-toroidal basis, its reduction of the certificate to 'Lam maps V into V' (the (u, q) parametrisation and the boundary term) is paper; the true robust threshold of the feedback class (below the certificate) is not claimed. Judge DERIVATION: SOUND WITH LIMITS (judge/D83_derivation_rev1.md); fixes 1-4 applied. Derivative-weighted lossless forms (helicity) not examined; E83.2 is sufficiency only. P83 pass is bookkeeping, not an experimental test. | 0 | 3 | 1 | 1 | 4 | 0 | 2 / 0 / 0 |
 | [D84](D84.json) | partial: missing Judge DERIVATION rev1 SOUND WITH LIMITS (judge/D84_derivation_rev1.md); fixes 1-7 applied in D84 §12. The theorem (D84.T), the near-wall orders (E84.4b), the structural absence of diffusion coefficients from homogeneous states and the RDT-blocking reason are paper arguments; A84.1 is checked on two witnesses only; F4 is restricted to Rotta + IP members and checked algebraically, not solved at a wall; F3a has no solved standard member; Hunt-Graham blocking, inhomogeneous-shear RDT and flux realizability are not covered; the RNG constants are recalled, not read. Judge rev2 SOUND WITH LIMITS (judge/D84_derivation_rev2.md), fixes 1-6 in D84 §13 (F4 at paper level; wall-reflection members not covered; SSG and TCL undecided; joint sigma*=sigma family on one grid only). Second-opinion judge pending. | 0 | 8 | 3 | 3 | 1 | 0 | 0 / 0 / 0 |
 | [D85](D85.json) | partial: missing paper rows (fork of section 11.4, finding A-1, Part B mechanism and the R3 argument on nonlinear maps) are checked only by the judge; A9 is a witness on one profile per layer type, not the drivers' states; bit-identity of driver outputs is an implementation duty; the wall jet in Part B is not computed; P2-P6 withdrawn in revision 1; item 7a off the chord is OPEN (section 12.3); A9 shows edges and b+- agree, not an independent evaluation of the length formula; A5m withdrawn (cannot fail); P3rA withdrawn to OPEN; reading B's 2-D forks are pinned at GATE (section 12.9 item 5) | 0 | 18 | 14 | 0 | 14 | 2 | 0 / 0 / 9 |
+| [D86](D86.json) | partial: missing paper rows (E86.2 sign arguments, E86.4, E86.5 zero-number argument, the answer to section 0 (i), the wall-jet section 8) are checked only by the judge; E86.6 is a witness on given profiles, not the drivers' states; P86a (bit identity) is an implementation test with no band; the round jet has no non-held-out measured profile | 0 | 8 | 2 | 3 | 3 | 5 | 0 / 0 / 2 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -380,6 +381,34 @@ lemmas. Read the `paper` column and the coverage column first.
 | D85.A5g | exact | numeric | no | Rev 2: the general field-owner function (continuum rule, tie nodes excluded) matches sigma.parallel on 60 two-wall linear stress profiles (a witness). |
 | D85.P3rB | prediction | untested | no | Rev 2, assumption test of A85.8 (with T85.2), not a law test: under reading B, PT's backward-facing-step x_r/H < 6 on two grids agreeing within 2% (a third grid if they disagree or straddle 6; otherwise NO VERDICT). Blind to PT's output only. Booking (section 12.9): a hold = PT fails the step row in the predicted direction under reading B, consistent with but not confirming A85.8; GATE pins the forks of 12.9 item 5. |
 | D85.P3rA | prediction | withdrawn | no | Rev 2: the same under reading A; frozen but not runnable until the off-chord definition of item 7a (section 12.3) is committed. Withdrawn in section 12.9: moved to OPEN until item 7a off the chord is committed. |
+
+## D86
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D86.E1 | exact | symbolic | yes | E86.1: tau/U' = nu + l^2/U'/ > 0, so the model's stress has the sign of dU/dy. |
+| D86.E2a | exact | symbolic | yes | E86.2: temporal erf mixing layer, closure-free stress G = exp(-zeta^2)/(2 sqrt pi). |
+| D86.E2b | exact | symbolic | yes | E86.2: spatial self-similar layer U = Phi'(y/x): u u_x + v u_y = -Phi Phi''/x. |
+| D86.E2c | exact | symbolic | yes | E86.2: plane jet psi = x^(1/2) Phi(y/x): tau x = -(1/2) Phi Phi'. |
+| D86.E2d | exact | symbolic | yes | E86.2: small-deficit wake: tau x = (U_inf/2) eta f. |
+| D86.E3a | exact | symbolic | yes | E86.3: two streams, Y_hi(LEA) - Y_hi(today) = (c-1)(y_c - y1lo). |
+| D86.E3b | exact | symbolic | yes | E86.3: a symmetric layer under LEA is today's rule with c' = 2c - 1. |
+| D86.E3c | exact | symbolic | yes | E86.3: wall jet, Y(LEA) - Y(today) = -(c-1) y_m. |
+| D86.E2pos | exact | paper | no | E86.2: for monotone F with r >= 0 the closure-free stress of the temporal and spatial mixing layer is one-signed across the whole layer; jets and wakes are one-signed on each side with a zero on the axis. |
+| D86.E4 | exact | paper | no | E86.4: on the similarity rows the LEA anchor is the axis (closure-free, for f > 0 inside the 1% point), the number the code uses. |
+| D86.E6 | exact | numeric | no | E86.6: the discrete anchor equals sigma.edges bit for bit on monotone boundary-layer, wake and jet profiles (five witnesses). |
+| D86.A1 | assumption |  | no | A86.1 (#121): the edge is stretched about the far end of the one-signed stress lobe that reaches the stream, one c for every lobe (chosen; interaction hypothesis). |
+| D86.A2 | assumption |  | no | A86.2 (#122): the spreading-rate change is f times its frozen-shape first-order estimate, f in [0.5, 2]. |
+| D86.A3 | assumption |  | no | A86.3 (#123): the discrete march keeps the sign structure of du/dy given by the zero-number property of the continuous equations. |
+| D86.E5 | conditional | paper | no | E86.5: on marched rows with monotone start profiles the LEA anchor equals today's (wall, axis) at every station; the mixing layer keeps a = the other 1% point; the wall jet keeps a = y_m. |
+| D86.O1 | observation |  | yes | ZPG DNS, 10 profiles: no sign change of dU/dy on [0, y1%]; min tau/tau_w there 0.0606. |
+| D86.O2 | observation |  | yes | APG LES, 785 profiles of 5 cases: no face with dU < 0 on [0, y1%]. |
+| D86.O3 | observation |  | yes | Plane jet SHL31: U monotone over the table (faces with dU > 0: 0). |
+| D86.O6 | observation |  | yes | Mehta r 0.9: the measured profile is not monotone between the 1% points (largest drop 0.227 of U1-U2; splitter-plate wake). |
+| D86.O7 | observation |  | yes | Wall jet x/b 100: y_0/y_m 0.493 (measured stress zero below the velocity maximum). |
+| D86.P1in | conditional | numeric | no | Frozen-shape factor S_LEA/S_today for the erf mixing layer r 0.6 over the 10-90% points: 1.2626. |
+| D86.P86b | prediction | untested | no | Mixing layers r 0.6 and 0.9 with item 9': R = S_LEA/S_today in [1.111, 1.531] (falsified outside 1.09-1.56 after the two-grid check); both rows inside 0.06-0.11. |
+| D86.P86c | prediction | untested | no | Wall jet with item 9': S_LEA/S_today in [0.988, 0.9992] (falsified outside 0.968-1.019 after the two-grid check); S stays under its band. |
 
 ## wake_proof
 
