@@ -14696,3 +14696,13 @@ statement needs longer averaging (an SE built from run-to-run scatter, several i
 fourth dt level. Under the 2026-12-18 direction change (goal.md) D81 stays screen-grade in any case, so no further D81
 runs are planned unless the owner asks; the mechanism reading (rolls bring Couette drag inside ±3 % on every job, QCR
 does not) stands as a screen observation only.
+
+**D84 status after the second opinion (2026-12-18 07:20 UTC).** Codex (different model family) at 2ad9b01: UNSOUND
+(`judge/D84_second_opinion.md`). The stricter reading stands: D84 may claim only the formal overlap scaling (κ²
+proportional to the length-scale diffusion coefficient in F3 and F4; κ a free coefficient in F1 and F2) and discrete
+numerical non-uniqueness on the solved grids. It may not claim joint satisfaction of L84 (the eddy-viscosity witness
+W3 gives v² ~ y², against the exact y⁴; its final-period exponent is 5/2, not the listed 3/2; 2-D frame indifference is
+not proved), an open interval of wall solutions, or a class-wide impossibility. A record defect was found by the same
+report: the first-stored `D84_derivation_rev3.md` held rev2's text plus git output (extraction picked a tool result
+quoting rev2); it was re-stored from the rev3 hand-back on 2026-12-18. D84 is not cited as an impossibility result.
+

@@ -190,3 +190,9 @@ already seen, a band that could not be derived, or a dataset whose documentation
 consecutive designs for a diagnostic fail on design grounds, close the question as not testable with the data in hand,
 and return to the claim lane with a rule whose test is the bar's own quantities on held-out cases. Run the prior-art
 check before the first design, not after the third: Bi 2026 already tabulated the outer length against β.
+
+**Store judge reports by their own header (2026-12-18).** A walker that kept the longest string starting "JUDGE
+REPORT" and containing the commit picked a tool result in which the judge had quoted its previous report; rev3 of D84
+was stored as rev2's text. Match the report's own header line (item and revision) and check the first line after
+writing. A second-opinion judge caught it.
+
