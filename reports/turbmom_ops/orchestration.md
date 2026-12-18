@@ -149,6 +149,9 @@ about 15 minutes therefore checkpoints and resumes, and this holds for frozen ru
    scripts and `python -m pytest -q`, using the pinned environment and the
    parallelism guidance in `turbmom-run-result`. Record the exact verified SHA,
    PASS/DIFF/FAIL and the verifier’s ENV line in [verification.md](verification.md).
+   Scope (owner decision 2026-12-18, no full replays): replay every script of about ten minutes or less; re-run
+   long jobs only for a result that moves the bar, as a seeded random sample of at least 10% (at least one job),
+   recording the seed and the jobs drawn. The rule in full is at the top of [verification.md](verification.md).
    Fix or revert a failed verification before using the result as evidence.
    Upload to Drive every new paper the merged work used (register PDF column `?` or an open URL; see
    `turbmom-get-papers`), and mark it `Drive` in [papers.md](papers.md).

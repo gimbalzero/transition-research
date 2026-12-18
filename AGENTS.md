@@ -157,7 +157,9 @@ Reports go in `reports/turbmom_ops/ideas/inventor/`. A candidate reaches a resul
 - Every reported number needs a convergence check (two resolutions that agree within 2%). Every validation script
   has a committed `.log` that `tools/verify_logs.py` reproduces.
 - Install pinned packages from `requirements-turbmom.txt`. Results merged to main stay PROVISIONAL until
-  `reports/turbmom_ops/verification.md` records PASS. Caches never feed published numbers.
+  `reports/turbmom_ops/verification.md` records PASS. PASS needs the judge's AUDIT upheld, the short scripts
+  replayed, and for a result that moves the bar a 10% seeded sample of its long jobs re-run (owner decision
+  2026-12-18: no full replays). Caches never feed published numbers.
 - `data/sources/` is gitignored: copyrighted PDFs are never committed. Committed data directories carry the citation
   and the conversions.
 - Every paper, thesis, book or dataset we use is cited where it is used (data README, result, derivation) and listed
