@@ -70,3 +70,35 @@ P2  x/b 100: a = y_m (strain sign): edge -0.0098, S ratio 0.9942 (edge bound alo
 P2  x/b 150: a = y_m (strain sign): edge -0.0048, S ratio 0.9984 (edge bound alone 0.9984); a = y_0 (stress sign): edge -0.0032, S ratio 0.9989 (edge bound alone 0.9989)
 P2  x/b 200: a = y_m (strain sign): edge -0.0062, S ratio 0.9969 (edge bound alone 0.9969); a = y_0 (stress sign): edge -0.0041, S ratio 0.9980 (edge bound alone 0.9980)
 P2  model y_m/y_1/2 0.117 with measured y1%/y_1/2 2.363-3.397: edge shift -0.0036 to -0.0052
+
+AMENDMENT 1 (D86 §12): dip tolerance 1% (chosen), origin-independent vertex, P86b' from A67, rivals
+E4' boundary layer (tanh)             : sigma.edges Y_hi 0.98633963148128101  item 9' Y_hi 0.98633963148128101  bit-equal True
+E4' boundary layer (1/7, flat beyond) : sigma.edges Y_hi 1.0420521742028761  item 9' Y_hi 1.0420521742028761  bit-equal True
+E4' wake                              : sigma.edges Y_hi 2.3657980177426663  item 9' Y_hi 2.3657980177426663  bit-equal True
+E4' jet with co-flow                  : sigma.edges Y_hi 2.8817535493438413  item 9' Y_hi 2.8817535493438413  bit-equal True
+E4' jet, no co-flow                   : sigma.edges Y_hi 2.8817535493438413  item 9' Y_hi 2.8817535493438413  bit-equal True
+E4' mixing layer r 0.6: item 9' as amended equals the strict rule: True; LEA - today upper 1.355686e-02
+E4' mixing layer r 0.9: item 9' as amended equals the strict rule: True; LEA - today upper 1.355686e-02
+E4' wall jet: LEA - today -96.6661  -(c-1) y_vertex -96.6661  relative -0.00891  (ln-y vertex 818.952, y vertex 819.205)
+E7  origin shift     +0.0: wall-jet edge moves by +0.000000 (expected +0.000000); |error|/edge 0.0e+00
+E7  origin shift     +7.3: wall-jet edge moves by +7.300000 (expected +7.300000); |error|/edge 6.8e-17
+E7  origin shift  -1234.5: wall-jet edge moves by -1234.500000 (expected -1234.500000); |error|/edge 0.0e+00
+E7  full-domain jet with co-flow, origin +0.0: item 9' edges (-2.881754, 2.881754) about the axis; half-domain sigma.edges 2.881754
+E7  full-domain jet with co-flow, origin +3.1: item 9' edges (-2.881754, 2.881754) about the axis; half-domain sigma.edges 2.881754
+D6' Mehta r 0.5: stations whose upper lobe ends inside the layer: strict rule 6/8, 1% dip tolerance 3/8
+D6' Mehta r 0.6: stations whose upper lobe ends inside the layer: strict rule 5/8, 1% dip tolerance 4/8
+D6' Mehta r 0.7: stations whose upper lobe ends inside the layer: strict rule 3/8, 1% dip tolerance 1/8
+D6' Mehta r 0.8: stations whose upper lobe ends inside the layer: strict rule 3/8, 1% dip tolerance 2/8
+D6' Mehta r 0.9: stations whose upper lobe ends inside the layer: strict rule 5/8, 1% dip tolerance 5/8
+P1' A67 map: R = R_fs^p, R_fs 1.2613-1.2654 (P1 lines), p 1.88-3.09: R 1.5472-2.0696
+P1' r 0.6: S_today 0.05803 (turbmom_r113_rescore.json, Principle|mix|0.6|{}) -> S 0.0898-0.1201; R at the band's upper edge 0.11: 1.8955
+P1' r 0.9: S_today 0.05800 (turbmom_r113_rescore.json, Principle|mix|0.9|{}) -> S 0.0897-0.1200; R at the band's upper edge 0.11: 1.8965
+R1  rival U (c' = 2c - 1 = 1.236 on every row, today's anchors); rival M (c' on two-stream layers only); L = item 9'
+R1  plane_jet : frozen-shape factor (Gaussian proxy) 1.2454; A67 R 1.5106-1.9700; rival U S 0.2740-0.3573 (today 0.18137); L and M: today's value, bit for bit
+R1  round_jet : frozen-shape factor (Gaussian proxy) 1.1566; A67 R 1.3146-1.5677; rival U S 0.1629-0.1942 (today 0.1239); L and M: today's value, bit for bit
+R1  plane_wake: frozen-shape factor (Gaussian proxy) 1.2459; A67 R 1.5119-1.9727; rival U S 0.1050-0.1370 (today 0.06946); L and M: today's value, bit for bit
+R1  rival U ratios: wake/plane jet 0.3833-0.3835 (same p in both)
+R2  wall jet x/b 70: frozen-shape S factor: rival U 1.0421 (A67 1.0806-1.1359); L 0.9977 (A67 0.9930-0.9957); M 1 (bit-identical)
+R2  wall jet x/b 100: frozen-shape S factor: rival U 1.0565 (A67 1.1088-1.1850); L 0.9942 (A67 0.9822-0.9891); M 1 (bit-identical)
+R2  wall jet x/b 150: frozen-shape S factor: rival U 1.0315 (A67 1.0601-1.1006); L 0.9984 (A67 0.9951-0.9970); M 1 (bit-identical)
+R2  wall jet x/b 200: frozen-shape S factor: rival U 1.0467 (A67 1.0897-1.1516); L 0.9969 (A67 0.9906-0.9942); M 1 (bit-identical)

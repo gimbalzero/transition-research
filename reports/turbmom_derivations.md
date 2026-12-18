@@ -15274,7 +15274,7 @@ peak (then l = κ D min(d τ̂^p, ·) is set by the second argument).
    - (d) the solver, base grid, inflow, convergence test, and which negative-to-positive C_f crossing is x_r (a
      corner vortex can add crossings; k-ω shows three).
 
-## D86 (2026-12-18). Can the Principle's three-way edge anchor (D85 finding A-1, ledger #119) be replaced by one definition, the far end of the one-signed shear-stress lobe that reaches the stream, with c = 1.118 and the 1% level unchanged? Paper first, helper session `claude/d86-lobe-end-anchor`; candidate C1 of `ideas/inventor/2026-12-18_label_free_edge.md`; prior art N1 (`prior_art_reports/edge_lobe_anchor_before.md`; the idea is Morel, Torda & Bradshaw 1973's). Status: READY FOR THE JUDGE (DERIVATION mode). §0 frozen at 507d165. Item 9′ (§4) replaces the three-way anchor by one definition (A-1 removed on the chord; the stretch about the lobe end is chosen, A86.1). Identical by construction: parallel rows, marched boundary layers (ZPG, APG) and wake on monotone states, similarity jets and wake (closure-free). Moves: mixing layers r 0.6, 0.9 (P86b: S × 1.11-1.53, both into the band) and the wall jet (P86c: edge −0.3% to −1.0%, S × 0.988-0.999, still under). No solver run, nothing fitted, no held-out data read.
+## D86 (2026-12-18). Can the Principle's three-way edge anchor (D85 finding A-1, ledger #119) be replaced by one definition, the far end of the one-signed shear-stress lobe that reaches the stream, with c = 1.118 and the 1% level unchanged? Paper first, helper session `claude/d86-lobe-end-anchor`; candidate C1 of `ideas/inventor/2026-12-18_label_free_edge.md`; prior art N1 (`prior_art_reports/edge_lobe_anchor_before.md`; the idea is Morel, Torda & Bradshaw 1973's). Status: JUDGED SOUND WITH LIMITS (`judge/D86_derivation.md`); amendment 1 (§12, owner decision) re-frozen, READY FOR THE JUDGE on §12. §12 replaces P86b by P86b′ (A67 response, R 1.547-2.070, mark not predicted) and P86c by P86c′ (same-grid sign), adds the rival test P86d and the 1% dip tolerance. §0 frozen at 507d165. Item 9′ (§4) replaces the three-way anchor by one definition (A-1 removed on the chord; the stretch about the lobe end is chosen, A86.1). Identical by construction: parallel rows, marched boundary layers (ZPG, APG) and wake on monotone states, similarity jets and wake (closure-free). Moves: mixing layers r 0.6, 0.9 (P86b: S × 1.11-1.53, both into the band) and the wall jet (P86c: edge −0.3% to −1.0%, S × 0.988-0.999, still under). No solver run, nothing fitted, no held-out data read.
 
 ### 0. Freeze: question, success and failure (committed before the derivation; later sections change it only by a marked, dated amendment)
 
@@ -15552,3 +15552,112 @@ Not yet run. If P86a fails on a row, name the station where the lobe structure c
 fault. If P86b fails low (R < 1.09), A86.2 broke: the shape absorbs the edge change; if it fails high, the same
 assumption broke the other way. If P86c fails, A86.2 does not hold for the wall jet's two-lobe structure (A86.1
 strained).
+
+### 12. Amendment 1 (2026-12-18), after `judge/D86_derivation.md` (SOUND WITH LIMITS) and the owner's decision relayed by the coordinator: re-freeze
+
+§0 is unchanged. Where §4-§11 and this section disagree, this section holds. The check script gained the lines marked
+AMENDMENT 1 (E4′, E7, D6′, P1′, R1, R2); every earlier log line is unchanged except that the script now also defines the
+amended rule. P86b and P86c are withdrawn (never evaluated) and replaced below.
+
+**12.1 Item 9′ as amended (findings 4 and 5).**
+- *Lobe end, with a dip tolerance (chosen).* Walking inward from y_1%, follow the running extremum of U in the
+  direction U moves away from the stream. The lobe ends at that running extremum as soon as U has come back from it
+  by more than 1% of max|U − U_s| of that side (the edge's own level, so no new number), else at the chord's end (a
+  wall, or a symmetry plane, where the mirrored chord changes sign: the text of §4 said "at a wall"; the code and the
+  1-D drivers also end at a symmetry plane), else at the other side's 1% point. A tolerance of 0 is §4's strict rule.
+  On every monotone profile of the scored types the two rules are the same (log E4′: bit-equal with `sigma.edges` on
+  the five monotone witnesses; equal to the strict rule on both mixing-layer start profiles).
+- *Extremum location (numerical).* The vertex of the parabola in the chord coordinate y through the extremum node and
+  its two neighbours, not in ln y. It is unchanged by a shift of the origin: log E7 moves the wall-jet chord by +7.3
+  and −1234.5 and the edge moves by the same amount (relative error ≤ 7·10⁻¹⁷); a full-domain jet with co-flow,
+  centred at 0 or at 3.1, gives edges ±2.881754 about its axis, the half-domain `sigma.edges` value. On the wall-jet
+  start profile the vertex moves from 818.95 (ln y) to 819.21 (y), and the edge change is −0.891% (E4′).
+- *Limit, stated (finding 5).* The anchor still jumps: once a dip grows past 1%, the anchor moves from the far side to
+  the dip, a change of order the half-width. The tolerance moves the jump from an infinitesimal dip to a 1% dip; it
+  does not remove it. On Mehta's measured profiles (D6′) the upper lobe still ends inside the layer at 3/8, 4/8, 1/8,
+  2/8 and 5/8 stations (r 0.5-0.9) with the tolerance, against 6/8, 5/8, 3/8, 3/8 and 5/8 without it. §5's
+  description of r 0.6 as "monotone (noise level)" is withdrawn: under item 9′ those measured profiles do not give the
+  far-side anchor. Item 9′ is stable only on states whose reversals stay below 1%. The scored rows start smooth
+  (tanh) and E86.5 keeps them monotone; measured profiles are not a state the rule is run on. The tolerance is not
+  tuned to the data: 2% would still leave stations with an interior anchor, and no value was chosen to pass them.
+
+**12.2 S_today and the ratio's error (finding 8).**
+- S_today is the value of the committed base configuration: 0.05803 (r 0.6) and 0.05800 (r 0.9)
+  (`turbmom_r113_rescore.json`, jobs `Principle|mix|r|{}`; the bar's 0.0580). The failure map's 0.0582 is R106's
+  refined level Vf (0.05821, +0.31%). R is formed between runs with the same configuration.
+- Numerical error of R: e_R = |e_LEA| + |e_today|, each the relative change of that run between the two grids of the
+  committed R106 procedure. Each must be ≤ 2%, or the row is NO VERDICT. The worst admissible e_R is 4%.
+
+**12.3 P86b′ (frozen; replaces P86b). The size of the response is taken from D55 A67, not chosen.**
+- A67 (ledger #67) is the only measured link in the log between a frozen-shape ratio and the solved response:
+  S = S_P R_fs^p with p in [1.88, 3.09] (measured in D55 F1 on three normal-stress sources in the jets). It is used
+  here on a different change (an edge, in the mixing layer). That transfer is the assumption A86.2′ below, and it
+  replaces A86.2.
+- Inputs: R_fs = 1.2613-1.2654 (log P1: erf shape, temporal and spatial stress; Mehta's measured stress at r 0.6-0.9).
+  Then R = R_fs^p = 1.547-2.070 (log P1′).
+- **P86b′:** S_LEA/S_today in [1.547, 2.070] on each of S:mix0.6 and S:mix0.9, so S(r 0.6) 0.0898-0.1201 and
+  S(r 0.9) 0.0897-0.1200.
+- **Mark: not predicted.** The band's upper edge 0.11 is reached at R = 1.896 (r 0.6) and 1.897 (r 0.9), inside the
+  interval. So the rows may pass or overshoot. A pass is not claimed and, when it happens, is not evidence for A86.1
+  (finding 2).
+- Uncertainties, kept apart:
+  - prediction: p 1.88-3.09 and R_fs 1.2613-1.2654;
+  - measurement spread: the band 0.06-0.11, which bears on the mark only;
+  - numerical: e_R (§12.2).
+- **Falsified if** R < 1.547(1 − e_R) or R > 2.070(1 + e_R) on either row; at the worst admissible e_R, outside
+  1.485-2.152. A result in range tests A86.2′ (the response map), not A86.1.
+- **A86.2′ (#122, restated).** The response of the Principle's marched mixing layer to the edge change is S_today
+  R_fs^p with A67's p. *Where it should fail:* A67 was measured on jet sources, which act inside the layer; an edge
+  change acts at the layer's rim, where the 1% point it sets is itself moved by the solution. Old A86.2 (f in
+  [0.5, 2]) is withdrawn.
+
+**12.4 P86d (new, frozen): which rival does the data choose? (finding 2).** Item 9′ makes the same mixing-layer
+prediction as two rivals. By E86.3, on a symmetric layer it is today's rule with c′ = 2c − 1 = 1.236. The rivals:
+- **L**: item 9′;
+- **U**: c′ = 1.236 on every row, with today's anchors;
+- **M**: c′ = 1.236 on two-stream layers only, with today's anchors.
+
+On S:mix0.6 and S:mix0.9 all three give P86b′ (L = M on the symmetric start profile, exactly; U = M there). They
+differ on these non-held-out rows. U is computed as a frozen-shape factor on a Gaussian proxy shape, then A67
+(log R1, R2):
+
+| Row (today) | L | M | U |
+|---|---|---|---|
+| S:plane_jet (0.18137) | bit-identical | bit-identical | × 1.511-1.970 → 0.274-0.357 |
+| S:round_jet (0.12390) | bit-identical | bit-identical | × 1.315-1.568 → 0.163-0.194 |
+| S:plane_wake (0.06946) | bit-identical | bit-identical | × 1.512-1.973 → 0.105-0.137 |
+| ZPG and APG boundary layers (C_f) | bit-identical (P86a) | bit-identical | not bit-identical; magnitude not predicted (edge +10.6%, at A85.B3's ±10% tolerance) |
+| S:wall_jet (0.0694), same grid | ratio < 1: × 0.982-0.996 | exactly 1 (bit-identical) | ratio > 1: × 1.060-1.185 |
+
+- **P86d (frozen):** L's column. Jets, wake and boundary layers are bit-identical to the committed values. The
+  wall jet's S ratio is below 1 (P86c′).
+- **Separations.** The jets and the wake separate U from {L, M} by factors far above every error. L and M are
+  separated only by the wall jet: M leaves it bit-identical; L lowers S. No scored, non-held-out row separates them
+  by more than the numerical error. That is a finding: on today's rows item 9′ cannot be told from "c′ = 1.236 on
+  mixing layers" except by the sign of a sub-1% change in the wall jet. A86.1 is what distinguishes them, and A86.1
+  is chosen.
+- **Blindness.** The jet and wake rows' values and bands were known. No run of any rival exists.
+
+**12.5 P86c′ (frozen; replaces P86c).**
+- *Sign test, same grid.* On each grid of the wall jet's grid pair, S_LEA/S_today < 1, where both runs use the same
+  grid and settings. Rival M predicts exactly 1 and U predicts > 1.
+- *Falsified if* the ratio is ≥ 1 on both grids. A ratio ≥ 1 on one grid only is NO VERDICT.
+- *Magnitude: a bound, not a test.* × 0.982-0.996 (A67 on the frozen-shape factors 0.9942-0.9984 at x/b 70-200, log
+  R2). This is below the 2% numerical error of an absolute value, so it is not claimed as a measurement.
+- ym:wall_jet: no prediction (not grid-converged, †).
+
+**12.6 What D86 may claim, as revised (judge's list adopted).**
+- One anchor definition replaces the #119 split on 1-D chords, with no new fitted constant.
+- It is identical to today's anchor on the parallel and similarity rows (closure-free), and on marched monotone states
+  under A86.3.
+- P86b′ tests A86.2′ (the response size). An in-band mark is neither blind nor discriminating evidence for A86.1.
+- P86d separates item 9′ from "c′ everywhere". It separates item 9′ from "c′ on mixing layers only" only through the
+  sign of the wall jet's change (P86c′).
+
+Not claimed: that the anchor works off the chord or in SU2 (item 7a is OPEN); stability under reversals above 1%;
+that "faces a stream" is label-free. It is read from the boundary type, so §0(i)'s "no flow label" is met only in
+part.
+
+**12.7 SEEN (additions).** The judge report; `turbmom_r106_verdict.log` and `turbmom_r113_rescore.json` (the
+Principle's, S-A's, K1's and K2's mixing-layer values; the Principle's jet, wake and ZPG values); D55 A67 and its
+prediction section. No run of item 9′ or of any rival was made.

@@ -112,6 +112,73 @@ def lea_edges(y, u, lower, U_lo, U_hi, c=C):
     return a_lo + c * (y1lo - a_lo), Yhi
 
 
+# ------------------------------------------------------------------------------- amendment 1 (D86 §12, 2026-12-18)
+DIP = 0.01          # chosen: a reversal of U smaller than 1% of max|U - U_s| does not end a lobe (the edge's own level)
+
+
+def vertex_y(y, u, i):
+    """Extremum location: vertex of the parabola in y (not ln y) through nodes i-1, i, i+1. A parabola in the
+    chord coordinate is unchanged by a shift of the origin (judge finding 4); node value at a chord end or where
+    the three nodes are collinear."""
+    if i < 1 or i + 1 >= len(y):
+        return float(y[i])
+    t = y[i - 1:i + 2]; f = u[i - 1:i + 2]
+    A = np.vstack([t**2, t, np.ones(3)]).T
+    a2, a1, _ = np.linalg.solve(A, f)
+    if a2 == 0.0:
+        return float(y[i])
+    v = -a1 / (2.0 * a2)
+    return float(min(max(v, t[0]), t[2]))
+
+
+def lobe_end2(y, u, y1, inward_down, stop, dmax, dip=DIP):
+    """Item 9' as amended: walking inward from y1, track the running extremum of U in the lobe's direction (the
+    value U moves away from the stream). The lobe ends at that running extremum as soon as U has come back from it
+    by more than dip * dmax (dmax = max|U - U_s| of the side), else at the chord end (wall or symmetry plane) or at
+    the stop point (the other side's 1% point). dip = 0 is the strict sign-change rule."""
+    n = len(y)
+    if inward_down:
+        idx = range(int(np.searchsorted(y, y1)), -1, -1)
+    else:
+        idx = range(int(np.searchsorted(y, y1)) - 1, n)
+    idx = [k for k in idx if 0 <= k < n]
+    if inward_down:
+        idx = [k for k in idx if y[k] <= y1]
+    else:
+        idx = [k for k in idx if y[k] >= y1]
+    if not idx:
+        return float(y[0] if inward_down else y[-1])
+    # direction: U moves away from U at y1 going inward; its sign is fixed by the first clear increment
+    sgn = 0; ext_k = idx[0]
+    for k in idx:
+        if stop is not None and ((inward_down and y[k] <= stop) or (not inward_down and y[k] >= stop)):
+            return float(stop)
+        if sgn == 0:
+            dlt = u[k] - u[idx[0]]
+            if abs(dlt) > EPS * dmax:
+                sgn = 1 if dlt > 0 else -1
+                ext_k = k
+            continue
+        if sgn * (u[k] - u[ext_k]) > 0:
+            ext_k = k
+        elif sgn * (u[ext_k] - u[k]) > dip * dmax:
+            return vertex_y(y, sgn * u, ext_k)
+    return float(y[idx[-1]]) if stop is None else (max if inward_down else min)(float(y[idx[-1]]), float(stop))
+
+
+def lea_edges2(y, u, lower, U_lo, U_hi, c=C, dip=DIP):
+    y1hi = one_percent(y, u, U_hi, True)
+    y1lo = one_percent(y, u, U_lo, False) if lower == "stream" else None
+    if y1hi is None:
+        return None, None
+    a_hi = lobe_end2(y, u, y1hi, True, y1lo, float(np.max(np.abs(u - U_hi))), dip)
+    Yhi = a_hi + c * (y1hi - a_hi)
+    if lower != "stream":
+        return None, Yhi
+    a_lo = lobe_end2(y, u, y1lo, False, y1hi, float(np.max(np.abs(u - U_lo))), dip)
+    return a_lo + c * (y1lo - a_lo), Yhi
+
+
 # ================================================================================================ Part E
 emit("PART E: exact consequences")
 yv, nu, lv, Up = sp.symbols("y nu l Uprime", real=True)
@@ -417,5 +484,96 @@ ym_model = 0.117      # the Principle's own y_m/y_1/2 (principle_failure_map.md,
 r1 = [w["y1"] for w in WJS if w["xb"] >= 70]
 emit(f"P2  model y_m/y_1/2 {ym_model} with measured y1%/y_1/2 {min(r1):.3f}-{max(r1):.3f}: edge shift "
      f"{-(C - 1) * ym_model / (C * max(r1)):+.4f} to {-(C - 1) * ym_model / (C * min(r1)):+.4f}")
+
+# ================================================================================================ amendment 1 checks
+emit()
+emit("AMENDMENT 1 (D86 §12): dip tolerance 1% (chosen), origin-independent vertex, P86b' from A67, rivals")
+for name, kind, yy, uu, Ulo, Uhi in cases:
+    a1, b1 = SG.edges(yy, uu, kind, Ulo, Uhi, C)
+    a2, b2 = lea_edges2(yy, uu, kind, Ulo, Uhi, C)
+    emit(f"E4' {name:34s}: sigma.edges Y_hi {float(b1):.17g}  item 9' Y_hi {float(b2):.17g}  bit-equal {b1 == b2 and a1 == a2}")
+for r in (0.6, 0.9):
+    uu = r + (1 - r) * 0.5 * (1 + np.tanh(ymix / 0.05))
+    a1, b1 = SG.edges(ymix, uu, "stream", r, 1.0, C); a2, b2 = lea_edges2(ymix, uu, "stream", r, 1.0, C)
+    a3, b3 = lea_edges(ymix, uu, "stream", r, 1.0, C)
+    emit(f"E4' mixing layer r {r}: item 9' as amended equals the strict rule: {a2 == a3 and b2 == b3}; LEA - today upper {b2 - b1:.6e}")
+b1 = SG.edges(ywj, uwj, "wall", 0.0, 0.0, C)[1]; b2 = lea_edges2(ywj, uwj, "wall", 0.0, 0.0, C)[1]
+iv = int(np.argmax(uwj)); yv = vertex_y(ywj, uwj, iv)
+emit(f"E4' wall jet: LEA - today {b2 - b1:.4f}  -(c-1) y_vertex {-(C - 1) * yv:.4f}  relative {(b2 - b1) / b1:+.5f}"
+     f"  (ln-y vertex {WJ.ym_interp(ywj, uwj):.3f}, y vertex {yv:.3f})")
+# origin independence: the whole chord shifted by d0 moves the anchor by d0 exactly (wall jet; full-domain jet)
+for d0 in (0.0, 7.3, -1234.5):
+    e0 = lea_edges2(ywj, uwj, "wall", 0.0, 0.0, C)[1]; e1 = lea_edges2(ywj + d0, uwj, "wall", 0.0, 0.0, C)[1]
+    emit(f"E7  origin shift {d0:+8.1f}: wall-jet edge moves by {e1 - e0:+.6f} (expected {d0:+.6f}); |error|/edge "
+         f"{abs(e1 - e0 - d0) / e0:.1e}")
+yfull = np.linspace(-6.0, 6.0, 1201); ufull = 0.2 + np.exp(-np.log(2) * yfull**2)
+half = SG.edges(ysym, 0.2 + np.exp(-np.log(2) * ysym**2), "symmetry", 0.0, 0.2, C)[1]
+for d0 in (0.0, 3.1):
+    lo_, hi_ = lea_edges2(yfull + d0, ufull, "stream", 0.2, 0.2, C)
+    emit(f"E7  full-domain jet with co-flow, origin {d0:+.1f}: item 9' edges ({lo_ - d0:.6f}, {hi_ - d0:.6f}) about the axis;"
+         f" half-domain sigma.edges {half:.6f}")
+# dip tolerance on Mehta's measured profiles: where does the lobe end?
+for ci, r in zip(("C01", "C02", "C03", "C04", "C05"), (0.5, 0.6, 0.7, 0.8, 0.9)):
+    n0 = n1 = ns = 0
+    for lab, A in mehta(DATA / "mixing_layer_mehta1991" / f"SHL02_{ci}.dat"):
+        o = np.argsort(A[:, 0]); zq, Us = A[o, 0], A[o, 1]
+        y1h_ = one_percent(zq, Us, 1.0, True); y1l_ = one_percent(zq, Us, 0.0, False)
+        ahs = lobe_end2(zq, Us, y1h_, True, y1l_, float(np.max(np.abs(Us - 1.0))), 0.0)
+        ahd = lobe_end2(zq, Us, y1h_, True, y1l_, float(np.max(np.abs(Us - 1.0))), DIP)
+        n0 += int(ahs != y1l_); n1 += int(ahd != y1l_); ns += 1
+    emit(f"D6' Mehta r {r}: stations whose upper lobe ends inside the layer: strict rule {n0}/{ns}, 1% dip tolerance {n1}/{ns}")
+
+# P86b': response from D55 A67, S = S_today R_fs^p, p in [1.88, 3.09]
+PLO, PHI = 1.88, 3.09
+RFS = (1.2613, 1.2654)
+emit(f"P1' A67 map: R = R_fs^p, R_fs {RFS[0]}-{RFS[1]} (P1 lines), p {PLO}-{PHI}: R {RFS[0] ** PLO:.4f}-{RFS[1] ** PHI:.4f}")
+for r, s0 in ((0.6, 0.05803137143825671), (0.9, 0.0580013623819043)):
+    emit(f"P1' r {r}: S_today {s0:.5f} (turbmom_r113_rescore.json, Principle|mix|{r}|{{}}) -> S {s0 * RFS[0] ** PLO:.4f}-"
+         f"{s0 * RFS[1] ** PHI:.4f}; R at the band's upper edge 0.11: {0.11 / s0:.4f}")
+
+
+# rivals on rows where they differ: similarity jets and wake (Gaussian proxy shape), frozen-shape factor for c -> c'
+def sim_factor(kind, c_old, c_new):
+    xi = np.linspace(0.0, 6.0, 60001); f = np.exp(-np.log(2) * xi**2)
+    I = np.concatenate([[0.0], np.cumsum(0.5 * (f[1:] + f[:-1]) * np.diff(xi))])
+    Ir = np.concatenate([[0.0], np.cumsum(0.5 * ((f * xi)[1:] + (f * xi)[:-1]) * np.diff(xi))])
+    w = {"plane_jet": 0.5 * f * I, "round_jet": f * np.where(xi > 0, Ir / np.maximum(xi, 1e-300), 0.0),
+         "plane_wake": xi * f}[kind]
+    x01 = float(np.sqrt(np.log(100.0) / np.log(2.0)))
+    res = []
+    for cc_ in (c_old, c_new):
+        xe = cc_ * x01
+        rb = np.clip(xi / xe, 0, 1) if kind == "round_jet" else 1.0
+        n = len(xi)
+        lam = SG.length(np.full(n, np.inf), np.ones(n), np.full(n, np.inf), xe + xi, np.maximum(xe - xi, 0.0), 1.0, rb)
+        m = (xi > 0) & (xi <= 1.0)
+        res.append(np.trapezoid(np.sqrt(w[m]) / lam[m], xi[m]))
+    return float((res[0] / res[1]) ** 2)
+
+
+CP = 2 * C - 1
+emit(f"R1  rival U (c' = 2c - 1 = {CP:.3f} on every row, today's anchors); rival M (c' on two-stream layers only); L = item 9'")
+SNOW = dict(plane_jet=0.18137, round_jet=0.12390, plane_wake=0.06946)
+for kind in ("plane_jet", "round_jet", "plane_wake"):
+    fs = sim_factor(kind, C, CP)
+    emit(f"R1  {kind:10s}: frozen-shape factor (Gaussian proxy) {fs:.4f}; A67 R {fs ** PLO:.4f}-{fs ** PHI:.4f}; rival U S "
+         f"{SNOW[kind] * fs ** PLO:.4f}-{SNOW[kind] * fs ** PHI:.4f} (today {SNOW[kind]}); L and M: today's value, bit for bit")
+fj = {k: sim_factor(k, C, CP) for k in SNOW}
+emit(f"R1  rival U ratios: wake/plane jet {SNOW['plane_wake'] / SNOW['plane_jet'] * min(fj['plane_wake'] ** PLO / fj['plane_jet'] ** PLO, fj['plane_wake'] ** PHI / fj['plane_jet'] ** PHI):.4f}-"
+     f"{SNOW['plane_wake'] / SNOW['plane_jet'] * max(fj['plane_wake'] ** PLO / fj['plane_jet'] ** PLO, fj['plane_wake'] ** PHI / fj['plane_jet'] ** PHI):.4f} (same p in both)")
+# wall jet under rival U: edge x c'/c about the wall
+for w in WJS:
+    if w["xb"] < 70:
+        continue
+    yy = np.linspace(w["ymabs"], w["yh"], 4001)
+    tau = np.interp(yy, w["yy"], w["nu"] * np.gradient(w["U"], w["yy"]) - w["uv"])
+    th = np.abs(tau) / w["utau"] ** 2; dwp = yy * w["utau"] / w["nu"]
+    Y0 = C * w["y1abs"]; Y1 = CP * w["y1abs"]; YL = w["ymabs"] + C * (w["y1abs"] - w["ymabs"])
+    L0 = SG.length(yy, th, dwp, yy, np.maximum(Y0 - yy, 0), 1.0, 1.0)
+    L1 = SG.length(yy, th, dwp, yy, np.maximum(Y1 - yy, 0), 1.0, 1.0)
+    LL = SG.length(yy, th, dwp, yy, np.maximum(YL - yy, 0), 1.0, 1.0)
+    fU = resp(yy, np.abs(tau), L0, L1, yy[0], yy[-1]); fL = resp(yy, np.abs(tau), L0, LL, yy[0], yy[-1])
+    emit(f"R2  wall jet x/b {w['xb']:.0f}: frozen-shape S factor: rival U {fU:.4f} (A67 {fU ** PLO:.4f}-{fU ** PHI:.4f});"
+         f" L {fL:.4f} (A67 {fL ** PHI:.4f}-{fL ** PLO:.4f}); M 1 (bit-identical)")
 
 (ROOT / "validation" / "turbmom_d86_lobe_anchor.log").write_text("\n".join(out) + "\n")
