@@ -15274,7 +15274,7 @@ peak (then l = κ D min(d τ̂^p, ·) is set by the second argument).
    - (d) the solver, base grid, inflow, convergence test, and which negative-to-positive C_f crossing is x_r (a
      corner vortex can add crossings; k-ω shows three).
 
-## D86 (2026-12-18). Can the Principle's three-way edge anchor (D85 finding A-1, ledger #119) be replaced by one definition, the far end of the one-signed shear-stress lobe that reaches the stream, with c = 1.118 and the 1% level unchanged? Paper first, helper session `claude/d86-lobe-end-anchor`; candidate C1 of `ideas/inventor/2026-12-18_label_free_edge.md`; prior art N1 (`prior_art_reports/edge_lobe_anchor_before.md`; the idea is Morel, Torda & Bradshaw 1973's). Status: JUDGED SOUND WITH LIMITS (`judge/D86_derivation.md`); referee DISSENT on P86b (`referee/D86.md`); amendment 1 (§12, owner decision) and amendment 2 (§13, after the referee) re-frozen, READY FOR THE JUDGE on §12-§13. §13 replaces P86b by P86b″, derived from the closure's own similarity solution (R 1.614-1.635, both rows in band; the referee's value SEEN); §12 replaces P86c by P86c′ (same-grid sign), adds the rival test P86d and the 1% dip tolerance. §0 frozen at 507d165. Item 9′ (§4) replaces the three-way anchor by one definition (A-1 removed on the chord; the stretch about the lobe end is chosen, A86.1). Identical by construction: parallel rows, marched boundary layers (ZPG, APG) and wake on monotone states, similarity jets and wake (closure-free). Moves: mixing layers r 0.6, 0.9 (P86b″: S × 1.614-1.635, both into the band, not discriminating) and the wall jet (edge −0.3% to −1.0%; P86c′: S ratio below 1 on the same grid, still under). No solver run, nothing fitted, no held-out data read.
+## D86 (2026-12-18). Can the Principle's three-way edge anchor (D85 finding A-1, ledger #119) be replaced by one definition, the far end of the one-signed shear-stress lobe that reaches the stream, with c = 1.118 and the 1% level unchanged? Paper first, helper session `claude/d86-lobe-end-anchor`; candidate C1 of `ideas/inventor/2026-12-18_label_free_edge.md`; prior art N1 (`prior_art_reports/edge_lobe_anchor_before.md`; the idea is Morel, Torda & Bradshaw 1973's). Status: CLOSED 2026-12-18, SOUND WITH LIMITS (`judge/D86_derivation.md`, `judge/D86_derivation_rev1.md`; referee `referee/D86.md` DISSENT on P86b, answered by §13; `referee/D86_rev1.md` CONCUR WITH ADDITIONS, applied in §14). What it may and may not claim is §14 item 6. Item 9′ replaces the #119 split on 1-D chords with no new fitted number; P86b″ (R 1.614-1.635, from the closure's own similarity solution, conditional on A86.2″, a middle zone is NO VERDICT), P86c′ (wall-jet same-grid sign) and P86d (rival rules on code outputs) are frozen and may run after GATE. §0 frozen at 507d165. Item 9′ (§4) replaces the three-way anchor by one definition (A-1 removed on the chord; the stretch about the lobe end is chosen, A86.1). Identical by construction: parallel rows, marched boundary layers (ZPG, APG) and wake on monotone states, similarity jets and wake (closure-free). Moves: mixing layers r 0.6, 0.9 (P86b″: S × 1.614-1.635, both into the band, not discriminating) and the wall jet (edge −0.3% to −1.0%; P86c′: S ratio below 1 on the same grid, still under). No solver run, nothing fitted, no held-out data read.
 
 ### 0. Freeze: question, success and failure (committed before the derivation; later sections change it only by a marked, dated amendment)
 
@@ -15611,7 +15611,7 @@ amended rule. P86b and P86c are withdrawn (never evaluated) and replaced below.
   change acts at the layer's rim, where the 1% point it sets is itself moved by the solution. Old A86.2 (f in
   [0.5, 2]) is withdrawn.
 
-**12.4 P86d (new, frozen): which rival does the data choose? (finding 2).** Item 9′ makes the same mixing-layer
+**12.4 P86d (new, frozen): rival rules compared on code outputs (finding 2; heading changed by §14 item 4, which says no data row chooses between L and M).** Item 9′ makes the same mixing-layer
 prediction as two rivals. By E86.3, on a symmetric layer it is today's rule with c′ = 2c − 1 = 1.236. The rivals:
 - **L**: item 9′;
 - **U**: c′ = 1.236 on every row, with today's anchors;
@@ -15723,3 +15723,42 @@ edge rules.
 
 **13.4 Ledger and status.** #122 is restated as A86.2″. Its earlier forms are withdrawn: A86.2 (f in [0.5, 2]) and
 A86.2′ (A67's p). A67 stays as the cross-check of §13.2.
+
+### 14. Amendment 3 (2026-12-18), pre-GATE fixes after `judge/D86_derivation_rev1.md` (SOUND WITH LIMITS) and `referee/D86_rev1.md` (CONCUR WITH ADDITIONS); no physics change
+
+§0 is unchanged, and so are item 9′, the predictions and their numbers.
+1. **Registry** (`constants/drafts/d86_lobe_anchor.json`, judge finding 1).
+   - The extremum locator is now the vertex of the parabola in the chord coordinate y (§12.1, log E7), not ln y.
+   - The lobe end is the 1% dip tolerance, labelled chosen (it reuses the edge's 1% level). It replaces the strict
+     10⁻⁹ sign-change rule, which is kept only as the threshold that fixes the walk's direction.
+   - f (A86.2) is removed. A86.2 and A86.2′ are withdrawn, and A86.2″ is a prediction assumption, not a rule constant.
+   - §6's row for f is withdrawn with them.
+2. **The grid R is read on** (judge finding 8). Both runs use the committed base configuration of the scorer, FULL
+   (`scorecard.py`: mix_n 801, mix_dx 0.01, remesh on, umin_rel 1e-2, stop at y09 − y01 > 40 × 0.0659), the
+   configuration of S_today = 0.05803 and 0.05800. R is formed on that configuration. e_R comes from each run's own
+   R106 refinement levels (§12.2). The same rule holds for P86c′: the scorer's wall-jet configuration (`wj_dx`,
+   `wj_x`, the march's default remesh off) is used for both runs, then the refined grid.
+3. **Middle zone** (referee addition). For P86b″:
+   - R inside [1.614, 1.635] is PASS;
+   - R outside [1.614(1 − e_R), 1.635(1 + e_R)] is FAIL;
+   - R between the two intervals is NO VERDICT, recorded as such and never as a pass.
+4. **§12.4 retitled** (referee addition): "P86d (frozen): rival rules compared on code outputs". No measured row
+   chooses between L and M. P86c′ and P86d compare two rules' outputs and the sign of a sub-2% change, so a pass may
+   not be described as data preferring item 9′ over M. The judge's run gives R_M/R_L = 1.00055 (r 0.6) and 1.00002
+   (r 0.9) on the spatial similarity state, below every error. That run is not in this repository's logs.
+5. **Claims** (judge finding 9). The frozen-shape claim D86.P1in no longer lists A86.2″ under it. It is an exact
+   numeric reading at fixed shape, conditional on nothing but the shape.
+6. **What D86 closes with** (the judge's lists of `judge/D86_derivation_rev1.md`).
+   - *May claim:*
+     - one anchor definition replaces the #119 split on 1-D chords, with no new fitted number;
+     - it is identical to today's anchor on the parallel and similarity rows, and on marched monotone states under
+       A86.3;
+     - P86b″ is derived from the closure's own similarity solution, conditional on A86.2″;
+     - P86c′ and P86d are frozen before any solve.
+   - *May not claim:*
+     - that an in-band P86b″ supports A86.1, or separates it from c′ = 1.236 on mixing layers;
+     - that the ±0.59% width is derived (it is chosen, through A86.2″);
+     - that a P86c′ pass is more than a sign;
+     - that P86d's jet and wake rows are blind;
+     - that the anchor is stable above 1% reversals, label-free ("faces a stream" is a boundary-type reading), or
+       valid off the chord or in SU2 (item 7a is OPEN).

@@ -255,12 +255,9 @@
   },
   {
    "id": "D86.P1in",
-   "kind": "conditional",
+   "kind": "exact",
    "proof": "numeric",
-   "under": [
-    "D86.A2c"
-   ],
-   "statement": "Frozen-shape factor S_LEA/S_today for the erf mixing layer r 0.6 over the 10-90% points: 1.2626.",
+   "statement": "Frozen-shape reading (fixed erf shape, no response assumed): S_LEA/S_today over the 10-90% points 1.2626 for r 0.6.",
    "evidence": [
     {
      "log": "validation/turbmom_d86_lobe_anchor.log",

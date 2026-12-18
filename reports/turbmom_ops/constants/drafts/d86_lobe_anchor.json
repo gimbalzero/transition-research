@@ -1,6 +1,6 @@
 {
  "label": "D86 Principle tensor form PT with the lobe-end edge anchor (DRAFT, paper only)",
- "note": "Draft registry for D86: D85's PT (constants/drafts/d85_principle_pt.json) with item 9's three-way anchor split replaced by item 9' (lobe-end anchor). In constants/drafts/ because item 9' has no code path yet. Counts: fitted 6 (principle-c1, unchanged); exact 1; numerical 4 (D85's two plus the zero-increment threshold and the extremum operator); chosen 11 (D85's 9 minus the three-way split, plus the anchor, the sign object and the truncation). D86 adds no fitted number. The frozen-shape fraction f of A86.2 is a prediction input, not a rule constant, and is not listed.",
+ "note": "Draft registry for D86: D85's PT (constants/drafts/d85_principle_pt.json) with item 9's three-way anchor split replaced by item 9' (lobe-end anchor), as amended in D86 §12 and §14. In constants/drafts/ because item 9' has no code path yet. Counts: fitted 6 (principle-c1, unchanged); exact 1; numerical 4 (D85's two, the direction threshold of the lobe walk, the y-vertex extremum locator); chosen 12 (D85's 9 minus the three-way split, plus the anchor, the sign object, the truncation at the other 1% point and the 1% dip tolerance). D86 adds no fitted number. Prediction assumptions (A86.2'') are not rule constants and are not listed.",
  "entries": [
   {
    "name": "kappa",
@@ -123,16 +123,22 @@
    "source": "D86 item 9'; the same 1% level as the edge"
   },
   {
-   "name": "zero-increment threshold of the lobe walk",
+   "name": "direction threshold of the lobe walk (an increment above 1e-9 max|U - U_s| sets the walk's direction)",
    "value": 1e-09,
    "class": "numerical",
-   "source": "D86 item 9' (|du| <= 1e-9 max|du| does not end a lobe); as the 1e-9 threshold of sigma.parallel; validation/turbmom_d86_lobe_anchor.py lea_edges"
+   "source": "D86 §12.1, lobe_end2; as the 1e-9 threshold of sigma.parallel"
   },
   {
-   "name": "extremum location at a lobe end: parabola in ln y (walljet.ym_interp)",
+   "name": "extremum location at a lobe end: vertex of the parabola in the chord coordinate y",
    "value": null,
    "class": "numerical",
-   "source": "D86 item 9'; the scorer's own y_m operator; node value where y <= 0 or the parabola is not concave"
+   "source": "D86 §12.1; origin-independent (log E7); node value at a chord end; replaces the ln-y operator walljet.ym_interp"
+  },
+  {
+   "name": "lobe-end dip tolerance: a reversal of U larger than 1% of max|U - U_s| ends the lobe",
+   "value": 0.01,
+   "class": "chosen",
+   "source": "D86 §12.1 (the edge's own 1% level, no new number; not tuned to data: D6'); replaces the strict sign-change end of §4"
   }
  ]
 }

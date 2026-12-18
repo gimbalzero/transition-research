@@ -406,7 +406,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | D86.O3 | observation |  | yes | Plane jet SHL31: U monotone over the table (faces with dU > 0: 0). |
 | D86.O6 | observation |  | yes | Mehta r 0.9: the measured profile is not monotone between the 1% points (largest drop 0.227 of U1-U2; splitter-plate wake). |
 | D86.O7 | observation |  | yes | Wall jet x/b 100: y_0/y_m 0.493 (measured stress zero below the velocity maximum). |
-| D86.P1in | conditional | numeric | no | Frozen-shape factor S_LEA/S_today for the erf mixing layer r 0.6 over the 10-90% points: 1.2626. |
+| D86.P1in | exact | numeric | no | Frozen-shape reading (fixed erf shape, no response assumed): S_LEA/S_today over the 10-90% points 1.2626 for r 0.6. |
 | D86.P86b | prediction | withdrawn | no | Mixing layers r 0.6 and 0.9 with item 9': R = S_LEA/S_today in [1.111, 1.531] (falsified outside 1.09-1.56 after the two-grid check); both rows inside 0.06-0.11. |
 | D86.P86c | prediction | withdrawn | no | Wall jet with item 9': S_LEA/S_today in [0.988, 0.9992] (falsified outside 0.968-1.019 after the two-grid check); S stays under its band. |
 | D86.A2b | assumption |  | no | A86.2' (#122, withdrawn in amendment 2): response S_today R_fs^p with A67's p. |
