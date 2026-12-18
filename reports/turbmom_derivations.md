@@ -13644,3 +13644,10 @@ Advice adopted: the synthetic decision cases are committed (`tests/test_d81_k2d_
 NO VERDICT from noise in r alone even if the error is exactly first order; 2 SE from 4 batches covers about 86 %, not
 95 %; batch 1 of K2c's a_h suggests a transient may remain at T0 = 100 (window unchanged). What K2d may and may not
 claim is as in the report's last two paragraphs, adopted verbatim in scope.
+
+**Judge rev13 (6524e64): SOUND with limits, no required fixes** (`judge/D81_derivation_rev13.md`). Limits adopted:
+the m peak is the argmax of a broad time-averaged spectrum (second mode 0.62-0.99 of the peak in the D81 jobs), so
+S1a and the PASS sentence are statements about spectral peaks only, never "roll states" as a physical fact; S1a can
+fire on sampling noise, so the chance of NO VERDICT is above the 55-60 % quoted. Backend history also mixed for K2c
+seed b's dt₀ job (resumed at t 265, extended to 500, mostly C++). The backend recorded per K2d job is that of the
+process that finished it. §10.6's "both roll states" and "tested before commit" are superseded by §10.6.1.
