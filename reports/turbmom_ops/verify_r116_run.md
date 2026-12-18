@@ -13,3 +13,4 @@ started with `tools/run_resumable.sh` (fresh). Total jobs: 542.
 | 13:18 | 1/0 | 461 | running, 0 errors so far |
 | 13:47 | 1/0 | 490 | STOPPED on the owner's instruction (relayed by the coordinator); process killed, checkpoint (490 job files) kept in the local worktree of e8dcf3a, not committed. Resume only when told, with tools/run_resumable.sh (mode resume). The checkpoint is lost if this container is reclaimed. |
 | 12-18 14:40 | 1/1 | 490 | resumed from own checkpoint on the owner's approval in this session; the container had restarted, but the checkpoint was intact |
+| 12-18 15:41 | 1/1 | 509 | running, 0 errors |
