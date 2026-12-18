@@ -652,3 +652,10 @@ Full report: `prior_art_reports/d84_kappa_impossibility_before.md`.
 - **Committed arithmetic:** needed edges in half-widths: plane jet 1.38-1.45, round jet 2.04-2.22, wake 1.56-2.75, so one c × y½ needs disjoint c for the two jets.
 - **Untried:** an integral (momentum or vorticity thickness) or stress-profile width as the reference, scored on both jets, wake and mixing layer with one constant.
 Full report: `prior_art_reports/principle_edge_reference_before.md`.
+
+### Principle as a 2-D/3-D tensor closure, D85 part A (BEFORE, 2026-12-18, N2)
+- **Published:** replacing an algebraic closure's profile inputs (δ, δ*, U_e) by field quantities for 2-D/3-D separated flow is Baldwin & Lomax (1978); local total stress in the van Driest damping is Visbal & Knight (1984); a harmonic multi-wall distance is Launder, Reece & Rodi (1975) and Tucker et al. (2004), who also give wall distance from PDEs; separated-flow lag is Johnson & King (1985).
+- **Known failures:** the F_max search becomes ambiguous in separation; recovery after reattachment fails; constants are refitted per flow class (Sakowski et al. 1992).
+- **Untried, as far as found:** the Principle's own factors (stress-ratio power, turbulent edges as harmonic surfaces with the wall κ, (r/R)^q) written pointwise; a threshold-free local edge criterion (D39's open premise); one frozen constant set across walls, free shear and separated rows. The edge reference is the hardest open part.
+- **What the rating means:** the field-quantity generalisation itself is N0 (Baldwin–Lomax) and must be cited as such; only the Principle-specific factors and the single frozen set are ours.
+Full report: `prior_art_reports/principle_2d_tensor_form_before.md`.

@@ -156,6 +156,8 @@ about 15 minutes therefore checkpoints and resumes, and this holds for frozen ru
    changed, add a row to [progress_history.md](progress_history.md) in the same commit. A new scorecard log
    (a new unified rule, or a new flow family) enters the bar only by adding it to
    [progress_benchmark.json](progress_benchmark.json); a new family or changed row set is a new benchmark version.
+   The v6 convention: the APG inflow clip (`apg_clip`, Result 115) is on for every column that has an APG solver; it
+   is off by default, so a scored log for the bar must name it (judge/f8_convention_audit.md, finding 6).
    `tests/test_progress.py` fails if the README block is stale.
 3. **Update the plan.** After each merge, update [planner_items.json](planner_items.json): set the merged item's
    status, add its evidence, revise p_success and cost_hours where the result taught something, and add the new items
