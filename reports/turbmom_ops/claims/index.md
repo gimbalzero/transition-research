@@ -23,7 +23,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D82](D82.json) | partial: missing CLOSED (section 12): coefficients fitted by owner ruling; P82 and P82r withdrawn, never evaluated; only E82.1-5 and S1 stand; route statements are paper claims | 0 | 7 | 0 | 0 | 9 | 2 | 0 / 0 / 2 |
 | [D83](D83.json) | partial: missing E83.3, E83.4, E83.6 and E83.8 are paper arguments; E83.5 is symbolic in the poloidal-toroidal basis, its reduction of the certificate to 'Lam maps V into V' (the (u, q) parametrisation and the boundary term) is paper; the true robust threshold of the feedback class (below the certificate) is not claimed. Judge DERIVATION: SOUND WITH LIMITS (judge/D83_derivation_rev1.md); fixes 1-4 applied. Derivative-weighted lossless forms (helicity) not examined; E83.2 is sufficiency only. P83 pass is bookkeeping, not an experimental test. | 0 | 3 | 1 | 1 | 4 | 0 | 2 / 0 / 0 |
 | [D84](D84.json) | partial: missing Judge DERIVATION rev1 SOUND WITH LIMITS (judge/D84_derivation_rev1.md); fixes 1-7 applied in D84 §12. The theorem (D84.T), the near-wall orders (E84.4b), the structural absence of diffusion coefficients from homogeneous states and the RDT-blocking reason are paper arguments; A84.1 is checked on two witnesses only; F4 is restricted to Rotta + IP members and checked algebraically, not solved at a wall; F3a has no solved standard member; Hunt-Graham blocking, inhomogeneous-shear RDT and flux realizability are not covered; the RNG constants are recalled, not read. Judge rev2 SOUND WITH LIMITS (judge/D84_derivation_rev2.md), fixes 1-6 in D84 §13 (F4 at paper level; wall-reflection members not covered; SSG and TCL undecided; joint sigma*=sigma family on one grid only). Second-opinion judge pending. | 0 | 8 | 3 | 3 | 1 | 0 | 0 / 0 / 0 |
-| [D85](D85.json) | partial: missing paper statements of section 4 (the separated-region reading, finding A-1) and the Part B mechanism are paper rows checked only by the judge; bit-identity is shown for owners (A5) and the pipe chord (A7) only; no judge report yet; the 1-D bit-identity outcome (section 7, falsifier i) is an implementation identity and is not listed as a prediction | 0 | 16 | 5 | 0 | 11 | 1 | 0 / 0 / 5 |
+| [D85](D85.json) | partial: missing paper rows (fork of section 11.4, finding A-1, Part B mechanism and the R3 argument on nonlinear maps) are checked only by the judge; A9 is a witness on one profile per layer type, not the drivers' states; bit-identity of driver outputs is an implementation duty; the wall jet in Part B is not computed; P2-P6 withdrawn in revision 1 | 0 | 18 | 13 | 0 | 14 | 2 | 0 / 0 / 7 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -339,7 +339,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | D85.E6b | exact | symbolic | yes | E85.6: wall-layer chord H(d, Y - d) = d (Y - d)/Y. |
 | D85.E6c | exact | symbolic | yes | E85.6: H(d, b) tends to d as b tends to infinity (no edge). |
 | D85.E7a | exact | symbolic | yes | E85.7: the derivative numerator of ln(1-eta/2) - p ln(1-eta) is (2p-1) + eta(1-p), positive for 1/2 < p < 1. |
-| D85.E7b | exact | numeric | no | E85.7: with p = 0.639, sigma.length with the pipe chord to the far side of the owning wall is bit-identical to the code on the tested grids. |
+| D85.E7b | exact | numeric | no | E85.7: with p = 0.639, sigma.length with the pipe chord to the far side of the owning wall is bit-identical to the code on the six pipe rows' grids (rans1d.grid). |
 | D85.E8 | exact | symbolic | yes | E85.8: the edge Y = a + c (y1 - a) depends on its anchor a unless c = 1 (dY/da = 1 - c). |
 | D85.A85.1 | assumption |  | no | A85.1: deviatoric Reynolds stress 2 nu_t S, /S/ = sqrt(2 S:S) (Boussinesq; strain rather than vorticity is a chosen structure). |
 | D85.A85.2 | assumption |  | no | A85.2: forcing-set traction = ray integral of the closure-free f with tangential stress derivatives dropped. |
@@ -354,13 +354,29 @@ lemmas. Read the `paper` column and the coverage column first.
 | D85.principle-c1 | assumption |  | no | principle-c1: kappa 0.401, A 25.2, p 0.639, q 0.352, c 1.118 and the damping exponent 1/2 are fitted constants (unchanged). |
 | D85.O1 | observation |  | yes | ZPG DNS (Schlatter & Orlu), Re_theta 670-4060: the total-stress width W = int tau / max tau from the wall to delta_99 is 0.574-0.612 delta_99 (stations 670 and 4060 shown). |
 | D85.B6a | conditional | numeric | no | B6: the largest stress-width constant the plane jet admits is 1.149 under A80. |
-| D85.B6b | conditional | numeric | no | B6: with c = 1.227 (the largest the plane jet admits under A85.B2), the ZPG edge would lie at 0.704-0.751 delta_99 where the DNS total stress is still at least 0.342 tau_w; the rule's Reynolds stress there is zero. |
+| D85.B6b | conditional | numeric | no | B6 (rev 1 wording): with c = 1.227, the largest stress-width constant the plane jet admits in B5's core (xi 0.5-0.9), the ZPG edge would lie at 0.704-0.751 delta_99, where the DNS total stress is at least 0.342 tau_w. Conditional on A85.B2's core choice and A85.B1; not closure-free; over B5's whole range see B6r. |
 | D85.B4 | conditional | numeric | no | B4: with the stress width, the common interval of c over plane jet, round jet, wake, mixing layer and the ZPG boundary layer is empty (gap ratio 1.431). |
-| D85.P2 | prediction | untested | no | Parallel rows in 2-D and 3-D: C_f within 2% of the 1-D value after the two-grid check (pass band: largest relative difference in percent, max 2). |
-| D85.P3 | prediction | untested | no | Backward-facing step: x_r above its band (> 6.6 step heights). |
-| D85.P4 | prediction | untested | no | Periodic hill: x_reat above its band (> 4.8). |
-| D85.P5 | prediction | untested | no | NASA hump: bubble longer than its band (> 0.49). |
-| D85.P6 | prediction | untested | no | NACA 4412: separation upstream of its band (x_sep < 0.78). |
+| D85.P2 | prediction | withdrawn | no | Parallel rows in 2-D and 3-D: C_f within 2% of the 1-D value after the two-grid check (pass band: largest relative difference in percent, max 2). |
+| D85.P3 | prediction | withdrawn | no | Backward-facing step: x_r above its band (> 6.6 step heights). |
+| D85.P4 | prediction | withdrawn | no | Periodic hill: x_reat above its band (> 4.8). |
+| D85.P5 | prediction | withdrawn | no | NASA hump: bubble longer than its band (> 0.49). |
+| D85.P6 | prediction | withdrawn | no | NACA 4412: separation upstream of its band (x_sep < 0.78). |
+| D85.A1c | exact | symbolic | yes | Rev 1: the right singular vector of grad U for U(y) e_x is e_y. |
+| D85.A3d | exact | symbolic | yes | Rev 1: the area Jacobian of a round-jet edge cylinder is (Y - d)/Y = r/Y. |
+| D85.A4m | exact | numeric | no | Rev 1: the field tau_F equals sigma.balance_stress on a synthetic marched state (a witness). |
+| D85.A9bl | exact | numeric | no | Rev 1: items 7a and 9 reproduce sigma.edges and the marched length on a boundary-layer profile (a witness). |
+| D85.A9wj | exact | numeric | no | Rev 1: the same on the wall-jet start profile. |
+| D85.A9wk | exact | numeric | no | Rev 1: the same on a wake profile. |
+| D85.A9jt | exact | numeric | no | Rev 1: the same on a jet profile with co-flow. |
+| D85.A9ml | exact | numeric | no | Rev 1: the same on a two-stream mixing-layer profile (r 0.6). |
+| D85.A9sim | exact | numeric | no | Rev 1: the same on the plane similarity form, with l = 0 beyond x_e. |
+| D85.B6r | conditional | numeric | no | B6r (rev 1): over B5's whole range the plane jet admits c up to 1.605; the ZPG edge then lies at 0.92-0.98 delta_99 and the gap to A85.B3's boundary-layer interval is only 2.5%: not decisive under A85.B2. |
+| D85.O2 | observation |  | yes | T85.2: at x/H 1.0 on the Driver & Seegmiller step (alpha 0), the measured mixing length at the -uv peak is 0.11 of kappa d (reading B). |
+| D85.A85.7 | assumption |  | no | A85.7: planar edges are flat: J_b = 1 on planar marched layers (thin-layer limit). |
+| D85.A-1 | assumption |  | no | A-1: today's edge needs a three-way anchor split; R10/R11 not met by PT. |
+| D85.A85.8 | assumption |  | no | A85.8: monotone response: excess separated-shear-layer length early in the bubble gives early reattachment. |
+| D85.P2r | prediction | untested | no | Rev 1: every parallel row in 2-D and 3-D periodic boxes has /C_f(multi-D) - C_f(1-D)//C_f(1-D) <= 2.5% (budget 2% two-grid plus 0.5% solver); tests the implementation and R11's dimension check, not the law. |
+| D85.P3r | prediction | untested | no | Rev 1: backward-facing step, PT under either reading gives x_r below its band (< 6.0 step heights), conditional on T85.2 and A85.8. |
 
 ## wake_proof
 

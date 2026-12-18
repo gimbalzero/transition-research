@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D85",
  "coverage": {
   "status": "partial",
-  "missing": "paper statements of section 4 (the separated-region reading, finding A-1) and the Part B mechanism are paper rows checked only by the judge; bit-identity is shown for owners (A5) and the pipe chord (A7) only; no judge report yet; the 1-D bit-identity outcome (section 7, falsifier i) is an implementation identity and is not listed as a prediction"
+  "missing": "paper rows (fork of section 11.4, finding A-1, Part B mechanism and the R3 argument on nonlinear maps) are checked only by the judge; A9 is a witness on one profile per layer type, not the drivers' states; bit-identity of driver outputs is an implementation duty; the wall jet in Part B is not computed; P2-P6 withdrawn in revision 1"
  },
  "claims": [
   {
@@ -235,11 +235,11 @@
    "id": "D85.E7b",
    "kind": "exact",
    "proof": "numeric",
-   "statement": "E85.7: with p = 0.639, sigma.length with the pipe chord to the far side of the owning wall is bit-identical to the code on the tested grids.",
+   "statement": "E85.7: with p = 0.639, sigma.length with the pipe chord to the far side of the owning wall is bit-identical to the code on the six pipe rows' grids (rans1d.grid).",
    "evidence": [
     {
      "log": "validation/turbmom_d85_tensor_form.log",
-     "match": "A7  pipe, p = 0.639: sigma.length with chord to the far side of the owning wall bit-identical to the code: (?P<v>\\S+)",
+     "match": "A7  pipe rows \\(rans1d.grid, Re_tau 496-12055\\), p = 0.639: sigma.length with chord to the far side of the owning wall bit-identical to the code: (?P<v>\\S+)",
      "count": 1,
      "text": "True"
     }
@@ -361,7 +361,7 @@
    "id": "D85.B6b",
    "kind": "conditional",
    "proof": "numeric",
-   "statement": "B6: with c = 1.227 (the largest the plane jet admits under A85.B2), the ZPG edge would lie at 0.704-0.751 delta_99 where the DNS total stress is still at least 0.342 tau_w; the rule's Reynolds stress there is zero.",
+   "statement": "B6 (rev 1 wording): with c = 1.227, the largest stress-width constant the plane jet admits in B5's core (xi 0.5-0.9), the ZPG edge would lie at 0.704-0.751 delta_99, where the DNS total stress is at least 0.342 tau_w. Conditional on A85.B2's core choice and A85.B1; not closure-free; over B5's whole range see B6r.",
    "under": [
     "D85.A85.B2",
     "D85.A85.B1"
@@ -404,7 +404,7 @@
    "pass": {
     "max": 2
    },
-   "outcome": "untested"
+   "outcome": "withdrawn"
   },
   {
    "id": "D85.P3",
@@ -416,7 +416,7 @@
    "pass": {
     "min": 6.6
    },
-   "outcome": "untested"
+   "outcome": "withdrawn"
   },
   {
    "id": "D85.P4",
@@ -428,7 +428,7 @@
    "pass": {
     "min": 4.8
    },
-   "outcome": "untested"
+   "outcome": "withdrawn"
   },
   {
    "id": "D85.P5",
@@ -440,7 +440,7 @@
    "pass": {
     "min": 0.49
    },
-   "outcome": "untested"
+   "outcome": "withdrawn"
   },
   {
    "id": "D85.P6",
@@ -451,6 +451,207 @@
    "frozen_contains": "separation upstream of its band (x_sep < 0.78)",
    "pass": {
     "max": 0.78
+   },
+   "outcome": "withdrawn"
+  },
+  {
+   "id": "D85.A1c",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "Rev 1: the right singular vector of grad U for U(y) e_x is e_y.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A1c cross-layer direction \\(rev 1\\): right singular vector of grad U for U\\(y\\) e_x is e_y: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D85.A3d",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "Rev 1: the area Jacobian of a round-jet edge cylinder is (Y - d)/Y = r/Y.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A3d round-jet edge cylinder: J_b\\(d\\) - \\(Y - d\\)/Y = (?P<v>\\S+)   \\(",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.A4m",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Rev 1: the field tau_F equals sigma.balance_stress on a synthetic marched state (a witness).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A4m marched layer: max \\|tau_F\\(field\\) - sigma.balance_stress\\| = (?P<v>{NUM})",
+     "count": 1,
+     "max": 1e-12
+    }
+   ]
+  },
+  {
+   "id": "D85.A9bl",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Rev 1: items 7a and 9 reproduce sigma.edges and the marched length on a boundary-layer profile (a witness).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A9  boundary layer    : edges \\|PT - sigma.edges\\| = \\S+; max \\|l_PT - l_code\\| = (?P<v>{NUM})",
+     "count": 1,
+     "max": 1e-12
+    }
+   ]
+  },
+  {
+   "id": "D85.A9wj",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Rev 1: the same on the wall-jet start profile.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A9  wall jet          : edges \\|PT - sigma.edges\\| = \\S+; max \\|l_PT - l_code\\| = (?P<v>{NUM})",
+     "count": 1,
+     "max": 1e-12
+    }
+   ]
+  },
+  {
+   "id": "D85.A9wk",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Rev 1: the same on a wake profile.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A9  wake              : edges \\|PT - sigma.edges\\| = \\S+; max \\|l_PT - l_code\\| = (?P<v>{NUM})",
+     "count": 1,
+     "max": 1e-12
+    }
+   ]
+  },
+  {
+   "id": "D85.A9jt",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Rev 1: the same on a jet profile with co-flow.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A9  jet               : edges \\|PT - sigma.edges\\| = \\S+; max \\|l_PT - l_code\\| = (?P<v>{NUM})",
+     "count": 1,
+     "max": 1e-12
+    }
+   ]
+  },
+  {
+   "id": "D85.A9ml",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Rev 1: the same on a two-stream mixing-layer profile (r 0.6).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A9  mixing layer r 0.6: edges \\|PT - sigma.edges\\| = \\S+; max \\|l_PT - l_code\\| = (?P<v>{NUM})",
+     "count": 1,
+     "max": 1e-12
+    }
+   ]
+  },
+  {
+   "id": "D85.A9sim",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Rev 1: the same on the plane similarity form, with l = 0 beyond x_e.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A9  similarity \\(plane\\)  : max \\|l_PT - l_code\\| = (?P<v>{NUM})",
+     "count": 1,
+     "max": 1e-12
+    }
+   ]
+  },
+  {
+   "id": "D85.B6r",
+   "kind": "conditional",
+   "proof": "numeric",
+   "statement": "B6r (rev 1): over B5's whole range the plane jet admits c up to 1.605; the ZPG edge then lies at 0.92-0.98 delta_99 and the gap to A85.B3's boundary-layer interval is only 2.5%: not decisive under A85.B2.",
+   "under": [
+    "D85.A85.B2",
+    "D85.A85.B1",
+    "D85.A85.B3"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "B6r largest c the plane jet admits over B5's whole range \\(xi 0.3-1.3\\): (?P<v>{NUM});",
+     "count": 1,
+     "equals": 1.605,
+     "tol": 0.0005
+    }
+   ]
+  },
+  {
+   "id": "D85.O2",
+   "kind": "observation",
+   "data": [
+    "data/backstep_driver1985_profiles"
+   ],
+   "statement": "T85.2: at x/H 1.0 on the Driver & Seegmiller step (alpha 0), the measured mixing length at the -uv peak is 0.11 of kappa d (reading B).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "T85.2 x/H  1.0: peak y/H 0.90; l/H measured 0.038; reading B kappa d 0.361 \\(ratio (?P<v>{NUM})\\)",
+     "count": 1,
+     "max": 0.2
+    }
+   ]
+  },
+  {
+   "id": "D85.A85.7",
+   "kind": "assumption",
+   "statement": "A85.7: planar edges are flat: J_b = 1 on planar marched layers (thin-layer limit)."
+  },
+  {
+   "id": "D85.A-1",
+   "kind": "assumption",
+   "statement": "A-1: today's edge needs a three-way anchor split; R10/R11 not met by PT."
+  },
+  {
+   "id": "D85.A85.8",
+   "kind": "assumption",
+   "statement": "A85.8: monotone response: excess separated-shear-layer length early in the bubble gives early reattachment."
+  },
+  {
+   "id": "D85.P2r",
+   "kind": "prediction",
+   "statement": "Rev 1: every parallel row in 2-D and 3-D periodic boxes has |C_f(multi-D) - C_f(1-D)|/C_f(1-D) <= 2.5% (budget 2% two-grid plus 0.5% solver); tests the implementation and R11's dimension check, not the law.",
+   "frozen_at": "210bbb80ddc6e431ce96d54608a2d55d989d6139",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "C_f(1-D)|/C_f(1-D) ≤ 2.5%",
+   "pass": {
+    "max": 2.5
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D85.P3r",
+   "kind": "prediction",
+   "statement": "Rev 1: backward-facing step, PT under either reading gives x_r below its band (< 6.0 step heights), conditional on T85.2 and A85.8.",
+   "frozen_at": "210bbb80ddc6e431ce96d54608a2d55d989d6139",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "PT gives x_r below its band (x_r < 6.0 step",
+   "pass": {
+    "max": 6.0
    },
    "outcome": "untested"
   }
