@@ -14426,7 +14426,7 @@ Along it κ² is proportional to λ (F3a) or to 1/λ (F3b, F4), so κ covers (0,
 | 1 near wall | yes (D) | yes (m = 2) | yes, with damping (W3) | by order argument only (E84.4); no solved wall member *[superseded by §12/§13]* |
 | 2 RDT | not carried | not carried | **not carried**: −uv responds instantly to S, for every coefficient | yes: C2 = 3/5 for IP |
 | 3 final period | not carried | not carried | yes: C_ε2 f_2(0) = 7/5, or β_fp/β* = 2/5 | yes, as F3a |
-| 4 realizability | trivially | trivially | yes in the solved shear states (W3); general strain needs a limiter on C_μ, which is a local algebraic condition | local algebraic |
+| 4 realizability | trivially | trivially | yes in the solved shear states (W3); general strain needs a limiter on C_μ, which is a local algebraic condition | local algebraic [superseded by §13.3: log-layer state only] |
 | 5 two-component | not carried | not carried | **not carried** (isotropic normal stresses) | not by IP; yes by TCL forms (Craft & Launder 1996, from memory) |
 | 6 invariance | yes | yes | yes | yes |
 | 7 own identities | yes | yes | yes | yes |

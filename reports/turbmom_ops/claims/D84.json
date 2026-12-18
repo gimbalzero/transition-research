@@ -233,7 +233,7 @@
    "under": [
     "D84.A1"
    ],
-   "statement": "Witness W3 (damped k-omega, Couette Re_tau 1e6): fitted log-layer kappa within 0.6% of the formula for sigma 0.35-1.0 (kappa 0.288-0.485), also with sigma* scaled jointly; grids agree to 2e-4; near-wall exponents 2 and 3 unchanged by sigma (the omega wall value is imposed at node 1, the model's standard condition); final-period decay exponent 2.5. Realizability is shown in shear states only (no general-strain limiter).",
+   "statement": "Witness W3 (damped k-omega, Couette Re_tau 1e6): fitted log-layer kappa within 0.6% of the formula for sigma 0.35-1.0 (kappa 0.288-0.485), grids agree to 2e-4 (sigma*-fixed family only); the joint sigma*=sigma family was solved on one grid only (n 1000), without near-wall diagnostics; near-wall exponents 2 and 3 unchanged by sigma (the omega wall value is imposed at node 1, the model's standard condition); final-period decay exponent 2.5. Realizability is shown in shear states only (no general-strain limiter).",
    "evidence": [
     {
      "log": "validation/turbmom_d84_kappa_numeric.log",
