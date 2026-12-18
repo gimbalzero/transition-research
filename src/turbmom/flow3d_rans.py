@@ -75,6 +75,12 @@ Discretisation and time stepping (design)
   (Solver.nclip_k, Solver.nclip_om).
 * Checkpoint: save/load write v, phi, eta, U, W, k, om, t, step and the parameters (atomic replace); a resumed run is
   bit-identical (R5 of the check).
+* Backend (Solver(p, backend=..., threads=...), or the environment variables TURBMOM_FLOW3D_BACKEND and
+  TURBMOM_FLOW3D_THREADS; default "python", the reference path above, unchanged). "cpp" (flow3d_fast, C++ with OpenMP
+  threads) does the column solves of the k-om step (the same system; fixed rows eliminated exactly, LU with partial
+  pivoting per column), the stress model (rolls.b_model with R, b:A, P, pc in one pass) and, for nx = 1, skips the
+  length-1 x transform (bit-identical). It agrees with "python" to round-off, its results do not depend on the number
+  of threads, and resume from a checkpoint stays bit-identical (validation/turbmom_flow3d_rans_fast_check.py).
 * Time step: with nu_imp >= max nu_t / 1.2 the 1D march is stable at dt = 0.05 (h/u_tau) at Re_tau 2000; in 3D the
   advective CFL of flow3d applies. Growth rates carry the first-order splitting error (R4: -0.23% at dt = 0.005).
 """
@@ -88,7 +94,7 @@ import numpy as np
 
 from . import flow3d as F
 from .flow3d import _apply
-from .rolls import b_model
+from .rolls import QCR_FLOOR, b_model
 
 PI = np.pi
 MODELS = ("laminar", "boussinesq", "qcr", "rdt2")
@@ -155,9 +161,23 @@ class Solver(F.Solver):
 
     COL_CHUNK = 256                  # columns per batched dense solve (memory only; results independent of it)
 
-    def __init__(self, p: RansParams, body_force=None):
+    def __init__(self, p: RansParams, body_force=None, backend=None, threads=None):
         if p.model not in MODELS:
             raise ValueError(f"model must be one of {MODELS}")
+        # backend (not a RansParams field, so states and checkpoints carry the same meta on either backend):
+        # "python" (default, the reference path) or "cpp" (flow3d_fast: the column solves and the stress model in C++
+        # with OpenMP threads; agrees with "python" to round-off, validation/turbmom_flow3d_rans_fast_check.py).
+        # Also set by the environment (TURBMOM_FLOW3D_BACKEND, TURBMOM_FLOW3D_THREADS) for drivers that build the
+        # solver themselves. Results do not depend on the number of threads.
+        backend = backend or os.environ.get("TURBMOM_FLOW3D_BACKEND", "python")
+        if backend not in ("python", "cpp"):
+            raise ValueError("backend must be 'python' or 'cpp'")
+        self.backend = backend
+        self.threads = int(threads or os.environ.get("TURBMOM_FLOW3D_THREADS", "1"))
+        if backend == "cpp":
+            from . import flow3d_fast
+            self._ff = flow3d_fast
+            self._ff.lib()
         super().__init__(p, body_force)
         self.nu_mol = 1.0 / p.Re
         self.turb = p.model != "laminar"
@@ -248,6 +268,22 @@ class Solver(F.Solver):
         self.Ubc = (self.p.Uw, -self.p.Uw)
         s.U[0], s.U[-1] = self.Ubc
 
+    def to_physical(self, Xh):
+        """As flow3d.Solver.to_physical; backend "cpp" with nx = 1 skips the length-1 x transform (irfft of one mode
+        with norm="forward" is its real part: bit-identical, and it cost more than the z transform)."""
+        if self.backend != "cpp" or self.nxp != 1:
+            return F.Solver.to_physical(self, Xh)
+        P = np.zeros((Xh.shape[0], self.nzp, 1), complex)
+        P[:, self.zidx, :] = Xh
+        return np.fft.ifft(P, axis=1, norm="forward").real.copy()
+
+    def to_spectral(self, X):
+        """As flow3d.Solver.to_spectral; backend "cpp" with nx = 1 skips the length-1 x transform (bit-identical)."""
+        if self.backend != "cpp" or self.nxp != 1:
+            return F.Solver.to_spectral(self, X)
+        R = np.fft.fft(X.astype(complex), axis=1, norm="forward")[:, self.zidx, :]
+        return self._hermitian(R)
+
     def ddx(self, f):
         if self.nxp == 1:
             return np.zeros_like(f)
@@ -310,6 +346,9 @@ class Solver(F.Solver):
 
     # ------------------------------------------------------------------------------------------------- model
     def _stress(self, A, k, om):
+        if self.backend == "cpp" and self.p.model in self._ff.MODEL_ID:
+            o = self._ff.stress(self.p.model, A, om, k, self.p.c_qcr, QCR_FLOOR, ("R", "b"), self.threads)
+            return o["R"], o["b"]
         b = b_model(self.p.model, A, om, self.p.c_qcr)
         return 2.0 * k[..., None, None] * (b + I3 / 3), b
 
@@ -386,10 +425,14 @@ class Solver(F.Solver):
         d^2)), or a number, or None (m om, for a smooth manufactured om that is finite at the walls)."""
         p = self.p
         k, om = s.k, s.om
-        R, b = self._stress(A, k, om)
-        bA = np.einsum("...ij,...ij->...", b, A)
-        P = -np.einsum("...ij,...ij->...", R, A)
-        pc = -2.0 * np.einsum("...ij,...ij->...", b + I3 / 3, A)        # P = pc k (R is linear in k)
+        if self.backend == "cpp" and p.model in self._ff.MODEL_ID:
+            o = self._ff.stress(p.model, A, om, k, p.c_qcr, QCR_FLOOR, ("R", "bA", "pc", "P"), self.threads)
+            R, bA, P, pc = o["R"], o["bA"], o["P"], o["pc"]
+        else:
+            R, b = self._stress(A, k, om)
+            bA = np.einsum("...ij,...ij->...", b, A)
+            P = -np.einsum("...ij,...ij->...", R, A)
+            pc = -2.0 * np.einsum("...ij,...ij->...", b + I3 / 3, A)    # P = pc k (R is linear in k)
         nut = k / om
         u, v, w = vel
         T = dict(R=R, P=P, pc=pc, Pw=-2.0 * p.alpha * om * bA, k_dest=-p.beta_s * k * om, om_dest=-p.beta * om**2,
@@ -432,7 +475,10 @@ class Solver(F.Solver):
     # ------------------------------------------------------------------------------------------------- k-om step
     def _columns(self, diag, G, c1, c0, rhs, rows, vals):
         """Solve (diag - G D2 - c1 D - c0) f = rhs per (x, z) column (G, c1, c0, diag pointwise); rows `rows`
-        replaced by f = vals. Batched dense LU (LAPACK gesv), COL_CHUNK columns at a time."""
+        replaced by f = vals. Batched dense LU (LAPACK gesv), COL_CHUNK columns at a time. Backend "cpp": the same
+        system, the fixed rows eliminated exactly, LU with partial pivoting per column in C++ (OpenMP threads)."""
+        if self.backend == "cpp":
+            return self._ff.columns(self.D1, self.D2, diag - c0, G, c1, rhs, rows, vals, self.threads)
         ny = self.p.ny
         C = self.nzp * self.nxp
         T = lambda a: np.ascontiguousarray(a.reshape(ny, C).T)        # noqa: E731
