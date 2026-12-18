@@ -3,8 +3,20 @@ D81 K2d decision (validation/turbmom_d81_k2d.py; frozen in D81 §10.6)
 |---|---|---|---|---|---|---|---|---|
 | a | dt0 | couette_D81_R2_a | -2.6580 | 0.1311 | 0.3582 | 300 | 6 |  |
 | a | dt0/2 | couette_D81_R2_a_h | -1.7957 | 0.2362 | 0.3650 | 300 | 6 |  |
-| a | dt0/4 | couette_D81_R2_a_q | PENDING |||||| 
+| a | dt0/4 | couette_D81_R2_a_q | -2.5507 | 0.1081 | 0.3595 | 300 | 8 |  |
 | b | dt0 | couette_D81_R2_b | -2.1087 | 0.2027 | 0.3620 | 500 | 7 |  |
-| b | dt0/2 | couette_D81_R2_b_h | PENDING |||||| 
-| b | dt0/4 | couette_D81_R2_b_q | PENDING |||||| 
-PENDING: 3 job(s) missing: couette_D81_R2_a_q, couette_D81_R2_b_h, couette_D81_R2_b_q
+| b | dt0/2 | couette_D81_R2_b_h | -2.5321 | 0.1114 | 0.3604 | 300 | 6 |  |
+| b | dt0/4 | couette_D81_R2_b_q | -2.1743 | 0.1018 | 0.3600 | 300 | 7 |  |
+Seed a: NO VERDICT: STATE CHANGE: m peak [6, 6, 8] differs among the seed's time steps
+   reading: d1/d2 -1.142 (2 for a first-order error); m peak [6, 6, 8]; a_v [0.3582, 0.365, 0.3595]
+Seed b: NO VERDICT: STATE CHANGE: m peak [7, 6, 7] differs among the seed's time steps
+   reading: d1/d2 -1.183 (2 for a first-order error); m peak [7, 6, 7]; a_v [0.362, 0.3604, 0.36]
+   reading: seed spread at dt0: +0.5493
+   reading: seed spread at dt0/2: -0.7364
+   reading: seed spread at dt0/4: +0.3764
+   reading: backend per job ['unrecorded', 'unrecorded', 'cpp, threads 1']
+   reading: backend per job ['unrecorded', 'cpp, threads 1', 'cpp, threads 1']
+   reading C1 (QCR, fitted reference, R1): x at dt0, dt0/4: [-3.7706021725619543, -3.7701548396838813]
+Row couette: NO VERDICT
+VERDICT: NO VERDICT
+Claims limited as in D81 §10.1-§10.6: 2D-3C only; Couette only; grid from K2c at dt0; host constants chosen (fact 64); no stability, uniqueness, 3D or law claim.

@@ -14665,3 +14665,34 @@ homogeneous expression is gone.
    that such a member carries reaches c_e is not examined beyond the general lemma DL and the homogeneous argument.
 
 Fix 7 (second-opinion judge) is the coordinator's.
+
+#### 10.7 K2d outcome (2026-12-18 06:50 UTC): NO VERDICT
+
+Decision script `validation/turbmom_d81_k2d.py` (frozen §10.6-§10.6.1, judged rev13), log committed and reproduced by
+`tools/verify_logs.py`. All jobs ran to t 300 with no bad flag; the dt₀/4 and the seed-b dt₀/2 jobs ran on the C++
+backend, one thread.
+
+| seed | x(dt₀) | x(dt₀/2) | x(dt₀/4) | SE at dt₀/4 | m peaks |
+|---|---|---|---|---|---|
+| a | −2.658 | −1.796 | −2.551 | 0.108 | 6, 6, 8 |
+| b | −2.109 | −2.532 | −2.174 | 0.102 | 7, 6, 7 |
+
+Both seeds: NO VERDICT under S1a (STATE CHANGE, the m peak differs among a seed's time steps). Row: NO VERDICT.
+
+Readings, not verdicts (screen-grade; fact 64; spectral-peak wording per rev13):
+- d1/d2 is −1.14 (seed a) and −1.18 (seed b), against 2 for a first-order time error. The x values do not converge
+  with dt; they move back and forth by 0.4-0.9, several times the batch SE (0.10-0.24). The dt dependence is not
+  resolvable at this averaging length: run-to-run scatter, not time-step error, dominates.
+- The six D81 values have mean −2.30 and standard deviation 0.33 (range −2.66 to −1.80). That scatter is two to three
+  times the batch SEs, so the batch SE from 4 batches understates the uncertainty of a run's mean, as rev12/rev13
+  warned (about 86 % coverage at best, plus correlation between batches).
+- Every one of the six values lies inside the ±3 % band, as in K2c, but no value is certified inside by more than U.
+- a_v is 0.359-0.365 in every job; the m peak moves between 6, 7 and 8 (the rev13 limit: argmax of a broad spectrum).
+- QCR (C1, R1, reading only): −3.7706 at dt₀ and −3.7702 at dt₀/4; its roll state is steady to 1e-4, unlike D81's.
+
+What this means: the D81 Couette rolls on this host are an unsteady state whose time-averaged drag error scatters by
+about ±0.33 points between runs, and K2d cannot separate the time-step error from that scatter. A certifiable
+statement needs longer averaging (an SE built from run-to-run scatter, several independent runs per dt) rather than a
+fourth dt level. Under the 2026-12-18 direction change (goal.md) D81 stays screen-grade in any case, so no further D81
+runs are planned unless the owner asks; the mechanism reading (rolls bring Couette drag inside ±3 % on every job, QCR
+does not) stands as a screen observation only.
