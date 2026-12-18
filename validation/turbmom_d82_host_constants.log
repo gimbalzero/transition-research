@@ -55,3 +55,7 @@ R1  beta*        primary 0.06238  u 0.01505  [0.04733, 0.07744]  (largest from l
 R1  alpha        primary 0.50446  u 0.07753  [0.42693, 0.58198]  (largest from run RM C128W; Saffman n for alpha, sigma)
 R1  sigma        primary 0.55707  u 0.12693  [0.43014, 0.68399]  (largest from run RM C128W; Saffman n for alpha, sigma)
 P82r predicted log-layer a1 = sqrt(beta*) = 0.2498, band +- 0.0322: [0.2176, 0.2820]; m = 0 (named missing); targets not read
+
+S1  stationary k gives a1 = Sh/W = sqrt(beta*): residual 0
+S1  stationary omega then requires alpha - beta/beta* = 0: residual 0
+S1  with beta = alpha beta*, log-layer kappa^2 = (beta/beta* - alpha) sqrt(beta*)/sigma = 0

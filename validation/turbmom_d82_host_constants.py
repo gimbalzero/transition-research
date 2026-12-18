@@ -175,3 +175,15 @@ for X, p in prim.items():
 u = max(cands["sqrt(beta*)"])[0]
 print(f"P82r predicted log-layer a1 = sqrt(beta*) = {prim['sqrt(beta*)']:.4f}, band +- {u:.4f}: "
       f"[{prim['sqrt(beta*)']-u:.4f}, {prim['sqrt(beta*)']+u:.4f}]; m = 0 (named missing); targets not read")
+print()
+
+# ---------------------------------------------------------------- S1 section 12: a stationary homogeneous shear state of the skeleton
+W, Sh = sp.symbols("W Sh", positive=True)
+al_, b_, bs_, sg_ = sp.symbols("alpha beta beta_s sigma", positive=True)
+# stationary k: Sh^2/W - bs W = 0 ; stationary omega: al Sh^2 - b W^2 = 0
+Wk = sp.solve(sp.Eq(Sh**2 / W, bs_ * W), W)[0]
+print("S1  stationary k gives a1 = Sh/W = sqrt(beta*): residual", sp.simplify(Sh / Wk - sp.sqrt(bs_)))
+cond = sp.simplify((al_ * Sh**2 - b_ * Wk**2) / Sh**2)
+print("S1  stationary omega then requires alpha - beta/beta* = 0: residual", sp.simplify(cond - (al_ - b_ / bs_)))
+print("S1  with beta = alpha beta*, log-layer kappa^2 = (beta/beta* - alpha) sqrt(beta*)/sigma =",
+      sp.simplify(((al_ * bs_) / bs_ - al_) * sp.sqrt(bs_) / sg_))

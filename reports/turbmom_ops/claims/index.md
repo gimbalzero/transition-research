@@ -20,7 +20,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D77](D77.json) | partial: missing rev 1: E5c, E9, Rp, Rq, Rc, R1e, R1f are paper proofs; P7, K2, A3 not attempted; s, the 0.5 centre level and min() not examined; judge report 1 SOUND WITH LIMITS on the original | 0 | 11 | 7 | 7 | 5 | 5 | 0 / 0 / 0 |
 | [D78](D78.json) | partial: missing E-a, E-c, E-e and E-g are paper arguments; the jet and wake extension of E-h is a numerical witness with a paper scaling; M5 on M1-M4 not evaluated. Not claimed: that marginal stability cannot set kappa or B; Malkus's 1956 construction; Sen & Veeravalli's anisotropic operator; the round jet, pipe, Couette flow, boundary layer; novelty over Reynolds & Tiederman, Lessen or classical energy theory. Judge DERIVATION: SOUND WITH LIMITS (judge/D78_derivation.md); revision 1 applies its fixes | 0 | 7 | 5 | 0 | 5 | 1 | 0 / 0 / 0 |
 | [D79](D79.json) | partial: missing CLOSED, K2 VOID (section 14): P79a-c never tested; only the exact algebra E1-E7, P7 stands; E7 is a paper proof; judge reports SOUND WITH LIMITS on 80a177e and 6f60925 | 0 | 17 | 5 | 1 | 7 | 0 | 0 / 0 / 3 |
-| [D82](D82.json) | partial: missing judge rev1 UNSOUND; revision 1 applies fixes 2-6, fix 1 (labels) held for the owner; route statements of section 5 are paper claims, not listed; P82 withdrawn, P82r untested | 0 | 6 | 0 | 0 | 9 | 2 | 0 / 0 / 2 |
+| [D82](D82.json) | partial: missing CLOSED (section 12): coefficients fitted by owner ruling; P82 and P82r withdrawn, never evaluated; only E82.1-5 and S1 stand; route statements are paper claims | 0 | 7 | 0 | 0 | 9 | 2 | 0 / 0 / 2 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -275,9 +275,10 @@ lemmas. Read the `paper` column and the coverage column first.
 | D82.O1 | observation |  | yes | Primary uniform-shear a1 (mean of four run means, 8 <= St <= 12) from the Rogers & Moin and Sarkar DNS tables. |
 | D82.O2 | observation |  | yes | Primary uniform-shear Sk/eps from the same tables and window. |
 | D82.P82 | prediction | withdrawn | no | P82: the skeleton's log-layer -uv/k equals sqrt(beta*) with beta* from uniform-shear DNS: 0.2498 +- 0.0068 against the channel DNS reading of section 0. WITHDRAWN in revision 1 (section 11): band omitted the window drift; replaced by D82.P82r. |
-| D82.P82r | prediction | untested | no | P82r: log-layer -uv/k = sqrt(beta*) = 0.2498 +- 0.0322 (window drift included); fails if the channel reading at Re_tau 2000 or at 4200 lies outside. Not blind; a pass is not evidence for A82.5. |
+| D82.P82r | prediction | withdrawn | no | P82r: log-layer -uv/k = sqrt(beta*) = 0.2498 +- 0.0322 (window drift included); fails if the channel reading at Re_tau 2000 or at 4200 lies outside. Not blind; a pass is not evidence for A82.5. WITHDRAWN at close-out (section 12): lower edge set by a value-informed term (judge rev2 fix 2); Re trend a constant cannot follow (fix 3). |
 | D82.A8 | assumption |  | no | A82.8: self-similar decay with eps ~ u^3/L. |
 | D82.A9 | assumption |  | no | A82.9: the skeleton's free-decay exponent equals the real decay exponent of the chosen class. |
+| D82.S1 | exact | symbolic | yes | Section 12: a stationary homogeneous shear state of the skeleton requires beta = alpha beta*, which makes the log-layer kappa^2 zero. |
 
 ## wake_proof
 

@@ -13652,7 +13652,7 @@ fire on sampling noise, so the chance of NO VERDICT is above the 55-60 % quoted.
 seed b's dt₀ job (resumed at t 265, extended to 500, mostly C++). The backend recorded per K2d job is that of the
 process that finished it. §10.6's "both roll states" and "tested before commit" are superseded by §10.6.1.
 
-## D82 (2026-12-18). Can each number of the D81 host (α = ½, β = β* = 1/π², σ = σ* = 1, κ = 1/√(2π)) be derived, measured on a parameter-free canonical flow, or computed by our own code, instead of chosen? Paper only, helper session `claude/host-constants`. Status: JUDGED UNSOUND (`judge/D82_derivation_rev1.md`); revision 1 (§11) applies fixes 2-6, fix 1 (the measured labels of β*, α, σ) held for the owner; P82 withdrawn, replaced by P82r (§11). Earlier: READY FOR JUDGE (DERIVATION). §0 frozen at a2962358 before any value was computed; §§1-10 and the K1 log `validation/turbmom_d82_host_constants.log` follow it. Outcome on paper: α, β* and σ can be **measured** (homogeneous-shear DNS tables and κ, through an exact map); β is measured × an exact exponent given a **chosen** decay invariant; σ* **cannot** be set by any route available and stays chosen; κ stays **measured**; nothing is derived. P82 (log-layer −uv/k = √β* = 0.250 ± 0.007) frozen, untested.
+## D82 (2026-12-18). Can each number of the D81 host (α = ½, β = β* = 1/π², σ = σ* = 1, κ = 1/√(2π)) be derived, measured on a parameter-free canonical flow, or computed by our own code, instead of chosen? Paper only, helper session `claude/host-constants`. Status: CLOSED (§12). Judged UNSOUND (`judge/D82_derivation_rev1.md`), then SOUND WITH LIMITS after revision 1 (`judge/D82_derivation_rev2.md`); the owner ruled on 2026-12-18 (goal.md) that a coefficient set to reproduce a reference-flow DNS statistic is fitted, so β*, α, β and σ set here are **fitted (reference flow)**, not measured; route (b) is closed by ruling. P82 and P82r withdrawn, never evaluated. Only claim: the exact algebra E82.1-E82.5 and the reading that Baumert's set is equivalent to P/ε = 2, a₁ = 0.45, n = 1, which committed uniform-shear DNS contradict. §12 answers, number by number, whether a steady canonical problem could fix each number (route c): none fixes any of the five on its own.
 
 ### 0. Freeze (committed before any constant of this entry is computed; later sections may not change it except by a marked, dated amendment)
 
@@ -13754,10 +13754,10 @@ so the set is admissible (E82.3). Band = largest departure of a single run from 
 
 | number | D81 host (chosen) | new value, Saffman n = 6/5 | Loitsyansky n = 10/7 | route | label |
 |---|---|---|---|---|---|
-| β* | 1/π² = 0.1013 | **0.0624 ± 0.0034** | same | (b) homogeneous-shear DNS tables, exact map E82.1 | **measured** (window chosen, A82.2) |
-| α | ½ | **0.505 ± 0.078** | 0.424 ± 0.065 | (b) × exact map, given n | **measured** given the chosen invariant |
-| β | 1/π² = 0.1013 | **0.0520 ± 0.0029** | 0.0437 ± 0.0024 | β*/n; n exact given the invariant (a), invariant chosen | **chosen** (structural: the invariant); value measured × exact |
-| σ | 1 | **0.557 ± 0.127** (κ 0.384); 0.489 at κ 0.41 (reading) | 0.468 ± 0.107 | (b) × exact log-layer map | **measured** (κ and the shear tables) |
+| β* | 1/π² = 0.1013 | **0.0624 ± 0.0034** | same | (b) homogeneous-shear DNS tables, exact map E82.1 | **fitted (reference flow)** (owner ruling 2026-12-18, §12; was "measured") |
+| α | ½ | **0.505 ± 0.078** | 0.424 ± 0.065 | (b) × exact map, given n | **fitted (reference flow)** and inherits the chosen invariant (§12; was "measured") |
+| β | 1/π² = 0.1013 | **0.0520 ± 0.0029** | 0.0437 ± 0.0024 | β*/n; n exact given the invariant (a), invariant chosen | **fitted (reference flow, through β\*)** and chosen invariant (§12) |
+| σ | 1 | **0.557 ± 0.127** (κ 0.384); 0.489 at κ 0.41 (reading) | 0.468 ± 0.107 | (b) × exact log-layer map | **fitted (reference flow)**: set so the model reproduces κ and the shear statistics (§12; was "measured") |
 | σ* | 1 | σ* = σ (A82.7) | same | (d) | **chosen** |
 | κ | 1/√(2π) = 0.399 (consequence) | 0.384 (input) | same | (b) Lee & Moser 2015 | **measured** |
 | σ_d | 0 | 0 | same | (d): structural; no canonical state above fixes it | **chosen** |
@@ -13802,7 +13802,7 @@ Number by number, with the routes not taken:
   that option is not offered.
 - **σ_d = 0, the skeleton itself.** Structural, chosen; outside the task's list but recorded so the count is complete.
 
-**Counts for the new host (registry draft `reports/turbmom_ops/constants/drafts/d82_host_constants.json`).** Fitted 0.
+**Counts for the new host (registry draft `reports/turbmom_ops/constants/drafts/d82_host_constants.json`).** [Superseded by §12: fitted 4 (β*, α, β, σ, reference flow), measured 1 (κ, an input read, not matched), chosen as below.] Original text: Fitted 0.
 Measured 3 inputs (a₁ and Sk/ε from the homogeneous-shear tables; κ), from which β*, α and σ follow exactly. Chosen:
 the decay invariant (sets β), σ* (= σ), σ_d = 0, the window 8 ≤ St ≤ 12 and the run set, the identification A82.2,
 the skeleton. Exact: the inverse map and the wall coefficient. Derived: none (goal.md (b) and (c) are not met by a
@@ -13953,3 +13953,58 @@ shear, as these DNS sample it, does not pin β* tightly.
 Re_τ 4200 reading lies outside it.** Not blind: committed values (fix 3) put both readings near 0.22-0.24, inside the
 band, so a pass is expected and carries no evidence for A82.5. The band is wide enough that this test has little power;
 stated, not hidden.
+
+### 12. Close-out (dated amendment, 2026-12-18, after judge `judge/D82_derivation_rev2.md`, SOUND WITH LIMITS, and the owner's ruling on fix 1, goal.md at c390469)
+
+**Labels (owner ruling).** A coefficient set so that the model reproduces a statistic of one reference flow is
+**fitted (reference flow)**, even when the flow is canonical and parameter-free. So β* (from a₁ and Sk/ε), α (the
+same inputs with n), β (β*/n) and σ (the same inputs with κ through the log layer) are **fitted**. Every "measured"
+label on them in §§0-11 and in the registry draft is superseded, and the §5 table now says so. κ itself stays
+**measured**: it is read, not matched. Route (b) is closed by ruling for every coefficient of this skeleton.
+
+**P82 and P82r withdrawn, never evaluated.** The reasons, from judge rev2:
+- Fix 2. The lower edge of P82r (0.2176) is set by term (iii), the C128W late window. That value was known at the
+  freeze. Without term (iii), u = 0.0222 and the lower edge is 0.2276, so the committed Re_τ 4179 reading (0.223 at
+  y/h 0.1, `validation/turbmom_d5_width_length.log`) would fall outside the band. The value-informed term decided the
+  outcome.
+- Fix 3. The high-Re limit. The committed log-layer −uv/k falls monotonically with Re: channel 0.256, 0.239 and
+  0.223 at Re_τ 934, 2004 and 4179, and pipe 0.216 at Re_τ 12031 (same log, line 8). A constant √β* cannot follow this
+  trend, so a pass at Re_τ 2000-4200 would say nothing about higher Re.
+- And the prediction is no longer needed: it was meant to support a measured β*, which the ruling has removed.
+
+**Conclusion.**
+1. **Exact (stands):** E82.1-E82.5.
+   - The inverse map from canonical states to (β*, β, α, σ).
+   - The Baumert set is exactly the image of P/ε = 2, a₁ = √2/π = 0.45, n = 1 and κ = 1/√(2π).
+   - σ > 0 if and only if P/ε > 1.
+   - σ* is invisible to uniform shear, decay and the log layer.
+   - The wall coefficient 6 is exact given the skeleton.
+2. **Baumert's set is contradicted** by the committed uniform-shear DNS. In every run and every window read:
+   - a₁ is 0.30-0.33, not 0.45;
+   - P/ε is 1.43-1.84, not 2;
+   - measured decay exponents exceed 1.
+
+   The D81 host's numbers therefore stay chosen and contradicted, and D81 stays screen-grade.
+3. **Route (b) is closed by ruling.** It produced fitted numbers, and the window drift alone limits β* to about ±24%.
+4. **What remains is route (c): our own code on a canonical problem.** Below, for each number, is whether a steady
+   canonical problem exists that fixes it.
+
+| number | is there a steady canonical problem that fixes it? |
+|---|---|
+| β* | **Not on its own terms.** In any statistically stationary shear state the skeleton gives a₁ = √β* exactly (log part S1, and the log layer, D79 E5). So a steady state would fix β* if its −uv/k were a property of a parameter-free problem. The candidates fail. The log layer is parameter-free only as Re → ∞, and the committed values still drift with Re at 12 000 (above). Statistically stationary homogeneous shear exists only because the box confines it (box aspect ratio is a parameter). Exact coherent states are steady solutions of the equations, but the branch must be chosen (fact 60). |
+| α and β separately | **No.** A steady homogeneous state gives only the ratio β/α = β* (S1). Combined with the log layer, that ratio forces κ = 0 (S1, the exact form of D79 E7). So no steady shear state is compatible with the skeleton's own log layer, and splitting α from β needs an unsteady state (growth or decay). |
+| β/β* (n) | **No.** n is a free-decay exponent and is unsteady by definition. A steady forced state would need a forcing term the skeleton does not have. Recipe R2 (§5) remains the only route, and it is unsteady. |
+| σ | **Only through κ.** σ follows from κ via the steady log layer. κ is the Re → ∞ slope of wall turbulence. A computation by our own code would need the inner-layer problem of fact 61, charter 1, at a Re high enough that the slope has settled (not shown possible). |
+| σ* | **No.** It is absent from every homogeneous state and from the log layer (E82.4). The front into quiescent fluid is ill-posed for this skeleton. |
+| wall 6 | Exact; needs nothing. |
+
+**One question for the owner, which route (c) depends on.** The ruling of 2026-12-16 22:35 counts a number our own code
+computes on a parameter-free problem as derived. The ruling of 2026-12-18 counts a coefficient set so that the model
+reproduces a reference-flow statistic as fitted. Recipes R1 and R2 do both at once: our own code computes a statistic,
+then the coefficient is set to reproduce it. As written, the two rulings do not say which one governs. If the
+2026-12-18 ruling governs, route (c) is also closed for every coefficient of this skeleton. A constant-free host would
+then need coefficients that are not set by matching any state, for example ones computed dynamically from the flow's
+own state while it is solved (goal.md).
+
+**Not claimed.** That any coefficient of this skeleton is measured, derived or non-fitted. That R1 or R2 would succeed.
+Anything about drag, B or the outer layer.

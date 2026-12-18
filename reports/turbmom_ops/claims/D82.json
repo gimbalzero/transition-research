@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D82",
  "coverage": {
   "status": "partial",
-  "missing": "judge rev1 UNSOUND; revision 1 applies fixes 2-6, fix 1 (labels) held for the owner; route statements of section 5 are paper claims, not listed; P82 withdrawn, P82r untested"
+  "missing": "CLOSED (section 12): coefficients fitted by owner ruling; P82 and P82r withdrawn, never evaluated; only E82.1-5 and S1 stand; route statements are paper claims"
  },
  "claims": [
   {
@@ -185,7 +185,7 @@
   {
    "id": "D82.P82r",
    "kind": "prediction",
-   "statement": "P82r: log-layer -uv/k = sqrt(beta*) = 0.2498 +- 0.0322 (window drift included); fails if the channel reading at Re_tau 2000 or at 4200 lies outside. Not blind; a pass is not evidence for A82.5.",
+   "statement": "P82r: log-layer -uv/k = sqrt(beta*) = 0.2498 +- 0.0322 (window drift included); fails if the channel reading at Re_tau 2000 or at 4200 lies outside. Not blind; a pass is not evidence for A82.5. WITHDRAWN at close-out (section 12): lower edge set by a value-informed term (judge rev2 fix 2); Re trend a constant cannot follow (fix 3).",
    "frozen_at": "66cf57d290b275c228982a5651e9d7b350d06f92",
    "frozen_file": "reports/turbmom_derivations.md",
    "frozen_contains": "predicted log-layer −⟨uv⟩/k = 0.2498, band ± 0.0322, i.e. [0.2176, 0.2820]",
@@ -193,7 +193,7 @@
     "min": 0.2176,
     "max": 0.282
    },
-   "outcome": "untested"
+   "outcome": "withdrawn"
   },
   {
    "id": "D82.A8",
@@ -204,6 +204,20 @@
    "id": "D82.A9",
    "kind": "assumption",
    "statement": "A82.9: the skeleton's free-decay exponent equals the real decay exponent of the chosen class."
+  },
+  {
+   "id": "D82.S1",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "Section 12: a stationary homogeneous shear state of the skeleton requires beta = alpha beta*, which makes the log-layer kappa^2 zero.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d82_host_constants.log",
+     "match": "S1  with beta = alpha beta\\*, log-layer kappa\\^2 = \\(beta/beta\\* - alpha\\) sqrt\\(beta\\*\\)/sigma = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
   }
  ]
 }
