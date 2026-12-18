@@ -1,0 +1,66 @@
+loaded channel_D81_R2_a t 300.000 N 192 nzp 216 dt 0.005 nu_imp 0.18178 variant noadv
+  step 0: k clips so far 2, max k 3.286e+00
+  step 10: k clips so far 41, max k 3.304e+00
+  step 20: k clips so far 50, max k 3.318e+00
+  step 30: k clips so far 50, max k 3.320e+00
+  step 40: k clips so far 50, max k 3.279e+00
+  step 50: k clips so far 50, max k 3.228e+00
+  step 60: k clips so far 50, max k 3.231e+00
+  step 70: k clips so far 50, max k 3.250e+00
+  step 80: k clips so far 50, max k 3.249e+00
+  step 90: k clips so far 50, max k 3.230e+00
+  step 100: k clips so far 50, max k 3.201e+00
+  step 110: k clips so far 50, max k 3.209e+00
+  step 120: k clips so far 50, max k 3.214e+00
+  step 130: k clips so far 50, max k 3.218e+00
+  step 140: k clips so far 50, max k 3.224e+00
+  step 150: k clips so far 50, max k 3.233e+00
+  step 160: k clips so far 50, max k 3.222e+00
+  step 170: k clips so far 50, max k 3.228e+00
+  step 180: k clips so far 50, max k 3.244e+00
+  step 190: k clips so far 50, max k 3.239e+00
+  step 200: k clips so far 50, max k 3.219e+00
+  step 210: k clips so far 50, max k 3.239e+00
+  step 220: k clips so far 50, max k 3.229e+00
+  step 230: k clips so far 50, max k 3.232e+00
+  step 240: k clips so far 50, max k 3.237e+00
+  step 250: k clips so far 50, max k 3.298e+00
+  step 260: k clips so far 50, max k 3.334e+00
+  step 270: k clips so far 50, max k 3.273e+00
+  step 280: k clips so far 50, max k 3.265e+00
+  step 290: k clips so far 50, max k 3.309e+00
+  step 300: k clips so far 50, max k 3.294e+00
+  step 310: k clips so far 50, max k 3.233e+00
+  step 320: k clips so far 50, max k 3.259e+00
+  step 330: k clips so far 50, max k 3.285e+00
+  step 340: k clips so far 50, max k 3.231e+00
+  step 350: k clips so far 50, max k 3.241e+00
+  step 360: k clips so far 50, max k 3.274e+00
+  step 370: k clips so far 50, max k 3.300e+00
+  step 380: k clips so far 50, max k 3.320e+00
+  step 390: k clips so far 50, max k 3.330e+00
+400 steps in 177s: k clips 50 (k_col < 0 before hz: 0), om clips 0
+distance to wall d: min 1.339e-04 median 1.339e-04 max 1.339e-04  (d+ = d Re_tau: median 0.3)
+node index from wall: counts for j = 1..6: [50, 0, 0, 0, 0, 0]  j > 6: 0
+hist of d over [0,.001,.01,.1,.5,.9,1]: [50, 0, 0, 0, 0, 0]
+distinct z indices 5 of 216; distinct (j,z) nodes 5
+  k_old          median +0.000e+00  min +0.000e+00  max +7.693e-06
+  k_adv          median +1.398e-03  min +7.819e-04  max +1.966e-03
+  k_dxz          median +1.046e-03  min +6.729e-04  max +1.848e-03
+  k_dyy(expl)    median -2.058e+00  min -3.667e+00  max +1.286e+00
+  P=pc k         median +0.000e+00  min +0.000e+00  max +9.384e-06
+  dest           median +0.000e+00  min -1.288e+00  max -0.000e+00
+  rhs*dt         median +5.430e-06  min +3.364e-06  max +1.274e-05
+  k_col          median +2.349e-05  min +1.994e-05  max +4.774e-05
+  kn             median -1.449e-06  min -8.438e-06  max -6.053e-10
+  lam_min(R/2k)  median +3.329e-01  min +3.328e-01  max +3.330e-01
+  om             median +1.652e+06  min +1.652e+06  max +1.652e+06
+  v              median -3.654e-04  min -4.105e-04  max +3.451e-04
+fraction with k_col < 0 (column solve itself negative): 0.000
+fraction with rhs < 0 (explicit k/dt + P+ + E negative): 0.000
+fraction with (adv+dxz)*dt < -k_old: 0.000
+|adv| > |dxz| in 0.880 of clips
+lam_min(R/2k) at clipped nodes: min 3.328e-01, fraction < 0: 0.000
+lam_min(R/2k) over the interior, all steps: -3.245e-01 at (step, y, z index, k) (380, -0.5824776968678022, 169, 2.1270309499657327); node-steps with lam_min < 0: 134
+k range interior at end: min 1.929e-05 max 3.329e+00; nodes with k = 0: 0
+RESULT {"name": "channel_D81_R2_a", "variant": "noadv", "nsteps": 400, "blew_up_at": null, "clips": 50, "kcol_neg": 0, "om_clips": 0, "lam_min_all": -0.32451300190532917, "d_median": 0.00013386209043819708, "j_counts": [50, 0, 0, 0, 0, 0], "frac_kcol_neg": 0.0, "frac_rhs_neg": 0.0, "lam_min_clip": 0.3328240869739952, "lam_min_at": [380, -0.5824776968678022, 169, 2.1270309499657327], "n_lam_neg": 134}

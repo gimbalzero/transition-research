@@ -1,0 +1,28 @@
+loaded channel_D81_R2_a t 300.000 N 192 nzp 216 dt 0.005 nu_imp 0.18178 variant nohz
+  step 0: k clips so far 0, max k 3.294e+00
+step 7: k not finite or > 1e3 (blow-up); stopping
+400 steps in 4s: k clips 7999 (k_col < 0 before hz: 782), om clips 0
+distance to wall d: min 1.339e-04 median 4.444e-01 max 1.000e+00  (d+ = d Re_tau: median 888.9)
+node index from wall: counts for j = 1..6: [12, 6, 0, 0, 0, 0]  j > 6: 7981
+hist of d over [0,.001,.01,.1,.5,.9,1]: [18, 0, 600, 3607, 2895, 879]
+distinct z indices 202 of 216; distinct (j,z) nodes 7975
+  k_old          median +1.980e+00  min +0.000e+00  max +2.926e+01
+  k_adv          median -9.426e-02  min -1.364e+03  max +1.122e+03
+  k_dxz          median -8.486e+02  min -6.656e+05  max +1.762e+05
+  k_dyy(expl)    median +3.604e-01  min -5.906e+04  max +3.697e+04
+  P=pc k         median +3.975e+00  min -5.870e+04  max +7.236e+04
+  dest           median -4.189e+00  min -7.471e+01  max -0.000e+00
+  rhs*dt         median -2.282e+00  min -3.218e+03  max +8.878e+02
+  k_col          median -2.320e+00  min -4.513e+03  max -5.878e-06
+  kn             median -2.320e+00  min -4.513e+03  max -5.878e-06
+  lam_min(R/2k)  median +1.606e-01  min -1.247e+02  max +3.329e-01
+  om             median +1.784e+01  min +7.572e+00  max +1.652e+06
+  v              median -2.685e-02  min -1.325e+00  max +8.099e-01
+fraction with k_col < 0 (column solve itself negative): 1.000
+fraction with rhs < 0 (explicit k/dt + P+ + E negative): 0.950
+fraction with (adv+dxz)*dt < -k_old: 0.954
+|adv| > |dxz| in 0.002 of clips
+lam_min(R/2k) at clipped nodes: min -1.247e+02, fraction < 0: 0.026
+lam_min(R/2k) over the interior, all steps: 6.242e-02 at (step, y, z index, k) (0, -0.9951847266721969, 91, 2.7708472981891688); node-steps with lam_min < 0: 0
+k range interior at end: min 0.000e+00 max 3.360e+03; nodes with k = 0: 7217
+RESULT {"name": "channel_D81_R2_a", "variant": "nohz", "nsteps": 400, "blew_up_at": 7, "clips": 7999, "kcol_neg": 782, "om_clips": 0, "lam_min_all": 0.062419091260871445, "d_median": 0.4444297669803978, "j_counts": [12, 6, 0, 0, 0, 0], "frac_kcol_neg": 1.0, "frac_rhs_neg": 0.9502437804725591, "lam_min_clip": -124.65748063910183, "lam_min_at": [0, -0.9951847266721969, 91, 2.7708472981891688], "n_lam_neg": 0}

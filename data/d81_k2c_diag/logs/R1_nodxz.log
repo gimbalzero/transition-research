@@ -1,0 +1,226 @@
+loaded channel_D81_R1_a t 300.000 N 128 nzp 144 dt 0.005 nu_imp 0.18178 variant nodxz
+  step 0: k clips so far 0, max k 3.307e+00
+  step 10: k clips so far 0, max k 3.522e+00
+  step 20: k clips so far 0, max k 3.422e+00
+  step 30: k clips so far 0, max k 3.478e+00
+  step 40: k clips so far 0, max k 3.584e+00
+  step 50: k clips so far 0, max k 3.700e+00
+  step 60: k clips so far 0, max k 3.773e+00
+  step 70: k clips so far 0, max k 3.834e+00
+  step 80: k clips so far 0, max k 3.799e+00
+  step 90: k clips so far 0, max k 3.860e+00
+  step 100: k clips so far 16, max k 3.831e+00
+  step 110: k clips so far 46, max k 3.717e+00
+  step 120: k clips so far 76, max k 3.714e+00
+  step 130: k clips so far 98, max k 3.688e+00
+  step 140: k clips so far 104, max k 3.695e+00
+  step 150: k clips so far 105, max k 3.724e+00
+  step 160: k clips so far 134, max k 3.661e+00
+  step 170: k clips so far 163, max k 3.758e+00
+  step 180: k clips so far 168, max k 3.813e+00
+  step 190: k clips so far 168, max k 3.822e+00
+  step 200: k clips so far 168, max k 3.788e+00
+  step 210: k clips so far 168, max k 3.801e+00
+  step 220: k clips so far 168, max k 3.919e+00
+  step 230: k clips so far 177, max k 4.193e+00
+  step 240: k clips so far 214, max k 3.930e+00
+  step 250: k clips so far 265, max k 3.605e+00
+  step 260: k clips so far 305, max k 3.556e+00
+  step 270: k clips so far 364, max k 3.498e+00
+  step 280: k clips so far 418, max k 3.644e+00
+  step 290: k clips so far 431, max k 3.804e+00
+  step 300: k clips so far 438, max k 3.947e+00
+  step 310: k clips so far 444, max k 4.232e+00
+  step 320: k clips so far 444, max k 3.915e+00
+  step 330: k clips so far 444, max k 3.814e+00
+  step 340: k clips so far 449, max k 3.787e+00
+  step 350: k clips so far 454, max k 3.737e+00
+  step 360: k clips so far 459, max k 3.677e+00
+  step 370: k clips so far 463, max k 3.717e+00
+  step 380: k clips so far 463, max k 3.671e+00
+  step 390: k clips so far 476, max k 3.829e+00
+  step 400: k clips so far 496, max k 3.954e+00
+  step 410: k clips so far 517, max k 3.941e+00
+  step 420: k clips so far 555, max k 3.938e+00
+  step 430: k clips so far 583, max k 3.969e+00
+  step 440: k clips so far 589, max k 3.707e+00
+  step 450: k clips so far 589, max k 3.890e+00
+  step 460: k clips so far 596, max k 4.180e+00
+  step 470: k clips so far 624, max k 4.449e+00
+  step 480: k clips so far 663, max k 4.465e+00
+  step 490: k clips so far 701, max k 4.183e+00
+  step 500: k clips so far 710, max k 3.855e+00
+  step 510: k clips so far 719, max k 3.859e+00
+  step 520: k clips so far 722, max k 3.921e+00
+  step 530: k clips so far 732, max k 4.027e+00
+  step 540: k clips so far 736, max k 4.076e+00
+  step 550: k clips so far 736, max k 4.078e+00
+  step 560: k clips so far 736, max k 4.018e+00
+  step 570: k clips so far 736, max k 3.922e+00
+  step 580: k clips so far 736, max k 3.858e+00
+  step 590: k clips so far 745, max k 3.815e+00
+  step 600: k clips so far 760, max k 3.810e+00
+  step 610: k clips so far 771, max k 3.858e+00
+  step 620: k clips so far 781, max k 3.997e+00
+  step 630: k clips so far 787, max k 4.096e+00
+  step 640: k clips so far 787, max k 4.148e+00
+  step 650: k clips so far 790, max k 4.154e+00
+  step 660: k clips so far 795, max k 4.133e+00
+  step 670: k clips so far 799, max k 4.109e+00
+  step 680: k clips so far 799, max k 4.088e+00
+  step 690: k clips so far 805, max k 4.063e+00
+  step 700: k clips so far 833, max k 4.038e+00
+  step 710: k clips so far 864, max k 4.005e+00
+  step 720: k clips so far 876, max k 3.966e+00
+  step 730: k clips so far 876, max k 3.937e+00
+  step 740: k clips so far 876, max k 3.924e+00
+  step 750: k clips so far 884, max k 3.983e+00
+  step 760: k clips so far 891, max k 3.911e+00
+  step 770: k clips so far 906, max k 3.891e+00
+  step 780: k clips so far 921, max k 3.858e+00
+  step 790: k clips so far 929, max k 3.818e+00
+  step 800: k clips so far 929, max k 3.825e+00
+  step 810: k clips so far 929, max k 3.893e+00
+  step 820: k clips so far 929, max k 3.980e+00
+  step 830: k clips so far 929, max k 3.976e+00
+  step 840: k clips so far 929, max k 3.889e+00
+  step 850: k clips so far 929, max k 3.850e+00
+  step 860: k clips so far 929, max k 3.803e+00
+  step 870: k clips so far 929, max k 3.893e+00
+  step 880: k clips so far 957, max k 3.878e+00
+  step 890: k clips so far 1031, max k 3.896e+00
+  step 900: k clips so far 1095, max k 3.933e+00
+  step 910: k clips so far 1128, max k 4.096e+00
+  step 920: k clips so far 1148, max k 4.087e+00
+  step 930: k clips so far 1158, max k 4.003e+00
+  step 940: k clips so far 1164, max k 3.809e+00
+  step 950: k clips so far 1164, max k 3.715e+00
+  step 960: k clips so far 1167, max k 3.703e+00
+  step 970: k clips so far 1175, max k 3.776e+00
+  step 980: k clips so far 1181, max k 3.785e+00
+  step 990: k clips so far 1217, max k 3.754e+00
+  step 1000: k clips so far 1257, max k 3.801e+00
+  step 1010: k clips so far 1277, max k 3.915e+00
+  step 1020: k clips so far 1280, max k 3.936e+00
+  step 1030: k clips so far 1290, max k 3.758e+00
+  step 1040: k clips so far 1298, max k 3.912e+00
+  step 1050: k clips so far 1298, max k 4.150e+00
+  step 1060: k clips so far 1301, max k 4.415e+00
+  step 1070: k clips so far 1308, max k 4.280e+00
+  step 1080: k clips so far 1319, max k 3.958e+00
+  step 1090: k clips so far 1349, max k 3.840e+00
+  step 1100: k clips so far 1364, max k 3.878e+00
+  step 1110: k clips so far 1364, max k 3.985e+00
+  step 1120: k clips so far 1390, max k 4.007e+00
+  step 1130: k clips so far 1427, max k 3.880e+00
+  step 1140: k clips so far 1466, max k 3.643e+00
+  step 1150: k clips so far 1507, max k 3.632e+00
+  step 1160: k clips so far 1544, max k 3.635e+00
+  step 1170: k clips so far 1573, max k 3.682e+00
+  step 1180: k clips so far 1587, max k 3.913e+00
+  step 1190: k clips so far 1588, max k 4.173e+00
+  step 1200: k clips so far 1594, max k 4.386e+00
+  step 1210: k clips so far 1595, max k 4.441e+00
+  step 1220: k clips so far 1595, max k 4.325e+00
+  step 1230: k clips so far 1595, max k 4.169e+00
+  step 1240: k clips so far 1608, max k 4.050e+00
+  step 1250: k clips so far 1645, max k 4.049e+00
+  step 1260: k clips so far 1661, max k 4.140e+00
+  step 1270: k clips so far 1671, max k 4.231e+00
+  step 1280: k clips so far 1672, max k 4.176e+00
+  step 1290: k clips so far 1674, max k 3.941e+00
+  step 1300: k clips so far 1682, max k 3.922e+00
+  step 1310: k clips so far 1682, max k 4.043e+00
+  step 1320: k clips so far 1682, max k 4.150e+00
+  step 1330: k clips so far 1682, max k 4.254e+00
+  step 1340: k clips so far 1693, max k 4.281e+00
+  step 1350: k clips so far 1714, max k 4.141e+00
+  step 1360: k clips so far 1795, max k 3.892e+00
+  step 1370: k clips so far 1917, max k 3.926e+00
+  step 1380: k clips so far 1986, max k 3.933e+00
+  step 1390: k clips so far 2037, max k 3.938e+00
+  step 1400: k clips so far 2069, max k 3.939e+00
+  step 1410: k clips so far 2072, max k 3.950e+00
+  step 1420: k clips so far 2072, max k 3.945e+00
+  step 1430: k clips so far 2072, max k 3.892e+00
+  step 1440: k clips so far 2072, max k 3.881e+00
+  step 1450: k clips so far 2075, max k 3.980e+00
+  step 1460: k clips so far 2085, max k 3.672e+00
+  step 1470: k clips so far 2089, max k 3.694e+00
+  step 1480: k clips so far 2093, max k 3.789e+00
+  step 1490: k clips so far 2093, max k 3.840e+00
+  step 1500: k clips so far 2107, max k 3.828e+00
+  step 1510: k clips so far 2136, max k 3.767e+00
+  step 1520: k clips so far 2151, max k 3.767e+00
+  step 1530: k clips so far 2157, max k 3.849e+00
+  step 1540: k clips so far 2162, max k 3.870e+00
+  step 1550: k clips so far 2162, max k 3.809e+00
+  step 1560: k clips so far 2165, max k 3.779e+00
+  step 1570: k clips so far 2182, max k 3.744e+00
+  step 1580: k clips so far 2192, max k 3.868e+00
+  step 1590: k clips so far 2197, max k 3.996e+00
+  step 1600: k clips so far 2201, max k 4.017e+00
+  step 1610: k clips so far 2208, max k 3.933e+00
+  step 1620: k clips so far 2227, max k 3.933e+00
+  step 1630: k clips so far 2283, max k 3.899e+00
+  step 1640: k clips so far 2357, max k 3.831e+00
+  step 1650: k clips so far 2417, max k 3.750e+00
+  step 1660: k clips so far 2448, max k 3.688e+00
+  step 1670: k clips so far 2473, max k 3.662e+00
+  step 1680: k clips so far 2496, max k 3.785e+00
+  step 1690: k clips so far 2498, max k 3.864e+00
+  step 1700: k clips so far 2498, max k 3.869e+00
+  step 1710: k clips so far 2510, max k 3.819e+00
+  step 1720: k clips so far 2527, max k 3.708e+00
+  step 1730: k clips so far 2533, max k 3.847e+00
+  step 1740: k clips so far 2533, max k 4.370e+00
+  step 1750: k clips so far 2533, max k 4.577e+00
+  step 1760: k clips so far 2533, max k 3.979e+00
+  step 1770: k clips so far 2538, max k 3.747e+00
+  step 1780: k clips so far 2573, max k 3.832e+00
+  step 1790: k clips so far 2595, max k 4.051e+00
+  step 1800: k clips so far 2608, max k 4.029e+00
+  step 1810: k clips so far 2634, max k 3.712e+00
+  step 1820: k clips so far 2684, max k 3.905e+00
+  step 1830: k clips so far 2730, max k 4.010e+00
+  step 1840: k clips so far 2746, max k 4.020e+00
+  step 1850: k clips so far 2774, max k 3.955e+00
+  step 1860: k clips so far 2807, max k 3.876e+00
+  step 1870: k clips so far 2814, max k 3.837e+00
+  step 1880: k clips so far 2814, max k 3.859e+00
+  step 1890: k clips so far 2825, max k 3.872e+00
+  step 1900: k clips so far 2850, max k 3.817e+00
+  step 1910: k clips so far 2873, max k 3.738e+00
+  step 1920: k clips so far 2874, max k 3.776e+00
+  step 1930: k clips so far 2874, max k 3.811e+00
+  step 1940: k clips so far 2874, max k 3.878e+00
+  step 1950: k clips so far 2874, max k 3.982e+00
+  step 1960: k clips so far 2874, max k 4.073e+00
+  step 1970: k clips so far 2874, max k 4.062e+00
+  step 1980: k clips so far 2874, max k 3.969e+00
+  step 1990: k clips so far 2874, max k 3.792e+00
+2000 steps in 288s: k clips 2874 (k_col < 0 before hz: 149), om clips 0
+distance to wall d: min 3.012e-04 median 1.205e-03 max 1.082e-02  (d+ = d Re_tau: median 2.4)
+node index from wall: counts for j = 1..6: [597, 1682, 503, 44, 24, 24]  j > 6: 0
+hist of d over [0,.001,.01,.1,.5,.9,1]: [597, 2253, 24, 0, 0, 0]
+distinct z indices 72 of 144; distinct (j,z) nodes 142
+  k_old          median +0.000e+00  min +0.000e+00  max +2.842e-02
+  k_adv          median +2.841e-01  min -3.027e+01  max +6.821e+01
+  k_dxz          median +3.448e-01  min -5.499e-02  max +5.832e+00
+  k_dyy(expl)    median +2.404e+00  min -3.207e+01  max +8.866e+01
+  P=pc k         median +0.000e+00  min +0.000e+00  max +5.389e+00
+  dest           median +0.000e+00  min -1.408e+01  max -0.000e+00
+  rhs*dt         median +1.514e-03  min -1.514e-01  max +3.495e-01
+  k_col          median +5.181e-03  min -5.463e-02  max +1.202e-01
+  kn             median -1.480e-03  min -4.724e-02  max -6.148e-08
+  lam_min(R/2k)  median +2.958e-01  min +5.457e-02  max +3.317e-01
+  om             median +2.082e+04  min +8.655e+02  max +3.264e+05
+  v              median +1.411e-03  min -1.178e-01  max +2.842e-01
+fraction with k_col < 0 (column solve itself negative): 0.049
+fraction with rhs < 0 (explicit k/dt + P+ + E negative): 0.263
+fraction with (adv+dxz)*dt < -k_old: 0.156
+|adv| > |dxz| in 0.678 of clips
+lam_min(R/2k) at clipped nodes: min 5.457e-02, fraction < 0: 0.000
+lam_min(R/2k) over the interior, all steps: -9.373e-02 at (step, y, z index, k) (1058, -0.9637760657954398, 129, 0.9208011904522823); node-steps with lam_min < 0: 1119
+k range interior at end: min 3.205e-04 max 3.827e+00; nodes with k = 0: 0
+RESULT {"name": "channel_D81_R1_a", "variant": "nodxz", "nsteps": 2000, "blew_up_at": null, "clips": 2874, "kcol_neg": 149, "om_clips": 0, "lam_min_all": -0.09372963328739362, "d_median": 0.001204543794827595, "j_counts": [597, 1682, 503, 44, 24, 24], "frac_kcol_neg": 0.04871259568545581, "frac_rhs_neg": 0.2627000695894224, "lam_min_clip": 0.05456652898140046, "lam_min_at": [1058, -0.9637760657954398, 129, 0.9208011904522823], "n_lam_neg": 1119}

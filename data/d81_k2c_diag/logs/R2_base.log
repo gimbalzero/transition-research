@@ -1,0 +1,66 @@
+loaded channel_D81_R2_a t 300.000 N 192 nzp 216 dt 0.005 nu_imp 0.18178 variant base
+  step 0: k clips so far 1, max k 3.285e+00
+  step 10: k clips so far 16, max k 3.284e+00
+  step 20: k clips so far 45, max k 3.282e+00
+  step 30: k clips so far 53, max k 3.290e+00
+  step 40: k clips so far 63, max k 3.255e+00
+  step 50: k clips so far 88, max k 3.241e+00
+  step 60: k clips so far 100, max k 3.207e+00
+  step 70: k clips so far 110, max k 3.165e+00
+  step 80: k clips so far 128, max k 3.179e+00
+  step 90: k clips so far 134, max k 3.223e+00
+  step 100: k clips so far 134, max k 3.223e+00
+  step 110: k clips so far 148, max k 3.144e+00
+  step 120: k clips so far 183, max k 3.196e+00
+  step 130: k clips so far 204, max k 3.209e+00
+  step 140: k clips so far 209, max k 3.189e+00
+  step 150: k clips so far 219, max k 3.215e+00
+  step 160: k clips so far 221, max k 3.191e+00
+  step 170: k clips so far 221, max k 3.176e+00
+  step 180: k clips so far 230, max k 3.207e+00
+  step 190: k clips so far 251, max k 3.296e+00
+  step 200: k clips so far 271, max k 3.265e+00
+  step 210: k clips so far 274, max k 3.270e+00
+  step 220: k clips so far 274, max k 3.323e+00
+  step 230: k clips so far 274, max k 3.391e+00
+  step 240: k clips so far 277, max k 3.427e+00
+  step 250: k clips so far 286, max k 3.261e+00
+  step 260: k clips so far 286, max k 3.285e+00
+  step 270: k clips so far 297, max k 3.304e+00
+  step 280: k clips so far 299, max k 3.318e+00
+  step 290: k clips so far 304, max k 3.320e+00
+  step 300: k clips so far 314, max k 3.287e+00
+  step 310: k clips so far 326, max k 3.211e+00
+  step 320: k clips so far 336, max k 3.196e+00
+  step 330: k clips so far 341, max k 3.168e+00
+  step 340: k clips so far 369, max k 3.071e+00
+  step 350: k clips so far 400, max k 3.084e+00
+  step 360: k clips so far 421, max k 3.109e+00
+  step 370: k clips so far 422, max k 3.180e+00
+  step 380: k clips so far 422, max k 3.236e+00
+  step 390: k clips so far 428, max k 3.222e+00
+400 steps in 175s: k clips 432 (k_col < 0 before hz: 0), om clips 0
+distance to wall d: min 1.339e-04 median 1.339e-04 max 1.339e-04  (d+ = d Re_tau: median 0.3)
+node index from wall: counts for j = 1..6: [432, 0, 0, 0, 0, 0]  j > 6: 0
+hist of d over [0,.001,.01,.1,.5,.9,1]: [432, 0, 0, 0, 0, 0]
+distinct z indices 26 of 216; distinct (j,z) nodes 28
+  k_old          median +0.000e+00  min +0.000e+00  max +5.273e-06
+  k_adv          median +1.151e-03  min +2.654e-04  max +2.122e-03
+  k_dxz          median +1.175e-03  min +3.687e-04  max +2.351e-03
+  k_dyy(expl)    median -1.301e+00  min -7.866e+00  max +8.841e-01
+  P=pc k         median +0.000e+00  min +0.000e+00  max +1.031e-05
+  dest           median +0.000e+00  min -8.827e-01  max -0.000e+00
+  rhs*dt         median +1.158e-05  min +3.170e-06  max +2.415e-05
+  k_col          median +2.552e-05  min +1.514e-05  max +4.230e-05
+  kn             median -1.231e-06  min -7.399e-06  max -2.375e-09
+  lam_min(R/2k)  median +3.329e-01  min +3.327e-01  max +3.330e-01
+  om             median +1.652e+06  min +1.652e+06  max +1.652e+06
+  v              median -1.697e-04  min -4.683e-04  max +4.188e-04
+fraction with k_col < 0 (column solve itself negative): 0.000
+fraction with rhs < 0 (explicit k/dt + P+ + E negative): 0.000
+fraction with (adv+dxz)*dt < -k_old: 0.000
+|adv| > |dxz| in 0.470 of clips
+lam_min(R/2k) at clipped nodes: min 3.327e-01, fraction < 0: 0.000
+lam_min(R/2k) over the interior, all steps: 8.744e-03 at (step, y, z index, k) (396, -0.5691001458788982, 165, 2.171289903400288); node-steps with lam_min < 0: 0
+k range interior at end: min 0.000e+00 max 3.206e+00; nodes with k = 0: 1
+RESULT {"name": "channel_D81_R2_a", "variant": "base", "nsteps": 400, "blew_up_at": null, "clips": 432, "kcol_neg": 0, "om_clips": 0, "lam_min_all": 0.008744177455833986, "d_median": 0.00013386209043819708, "j_counts": [432, 0, 0, 0, 0, 0], "frac_kcol_neg": 0.0, "frac_rhs_neg": 0.0, "lam_min_clip": 0.3327436836129208, "lam_min_at": [396, -0.5691001458788982, 165, 2.171289903400288], "n_lam_neg": 0}
