@@ -1,5 +1,15 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+**2026-12-18 05:20 UTC: change of direction (owner ruling, goal.md).** D82 (host constants, merged 05e2cd9) closed:
+setting a model coefficient so the model reproduces a DNS statistic of a reference flow is fitting, whether the DNS is
+published or our own (two rulings, 2026-12-18). D82's exact result S1: a stationary-shear state forces β = αβ*, so the
+log-layer κ is 0; no steady canonical problem fixes any host number. Hence no k-ω-type host can be constant-free; D81
+stays screen-grade for good. New work targets models in which those coefficients do not exist. In flight: K2d (D81
+§10.6, Couette time-step refinement, judged rev13 SOUND with limits) running with run_resumable on the C++ backend;
+when its 3 decisive jobs are in data/d81_k2d/, run validation/turbmom_d81_k2d.py, commit the log, write §10.7. After
+K2d: merge claude/hz-fix da39ae9 (hz_row option; its checks (2) and (3) FAIL as frozen, recorded in
+data/d81_k2c_diag/REPORT.md), defaults unchanged.
+
 **2026-12-17 14:25 UTC: state for the resume (coordinator).** Since the 22:35 note, on the D81 line (second-order rapid-distortion stress series on the π-only k-ω host; every number on that host is chosen, so all D81 numbers are screen-grade, fact 64):
 - 3D solver `flow3d` (KMM velocity-vorticity, Fourier x Chebyshev, RK3/CN) built and checked: stage 1 (415b556, C1-C7) and stage 2, the k-ω host and stress models (e1da4a0, R1-R5). Options added, defaults bit-identical: shear-driven Couette (`drive="shear"`, bb7acf2, check S1-S3) and implicit x-z diffusion of k and ω (`hz_imp`, a4ac357; without it the channel blows up).
 - K2c frozen in D81 §10 to §10.4: time-accurate 2D-3C rolls in multi-period boxes, Couette and channel, four jobs per row (grid, time step, seed). Judge: UNSOUND narrowly three times (rev8-rev10), then SOUND WITH LIMITS (rev11); limits adopted as reporting duties (§10.4). The owner chose the last judge pass.
