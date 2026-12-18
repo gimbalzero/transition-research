@@ -1,0 +1,440 @@
+{
+ "id": "D86",
+ "source": "reports/turbmom_derivations.md#D86",
+ "coverage": {
+  "status": "partial",
+  "missing": "paper rows (E86.2 sign arguments, E86.4, E86.5 zero-number argument, the answer to section 0 (i), the wall-jet section 8) are checked only by the judge; E86.6 is a witness on given profiles, not the drivers' states; P86a (bit identity) is an implementation test with no band; the round jet has no non-held-out measured profile; amendment 1: the A67 transfer (A86.2') and the rival table's U column (Gaussian proxy shape) are checked only by the judge; P86d's other rows (round jet, wake, boundary layers) are stated in the entry, one row is in this file"
+ },
+ "claims": [
+  {
+   "id": "D86.E1",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E86.1: tau/U' = nu + l^2|U'| > 0, so the model's stress has the sign of dU/dy.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E1  T/U' - \\(nu \\+ l\\^2\\|U'\\|\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D86.E2a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E86.2: temporal erf mixing layer, closure-free stress G = exp(-zeta^2)/(2 sqrt pi).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E2a temporal erf layer: G\\(zeta\\) - exp\\(-zeta\\^2\\)/\\(2 sqrt\\(pi\\)\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D86.E2b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E86.2: spatial self-similar layer U = Phi'(y/x): u u_x + v u_y = -Phi Phi''/x.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E2b spatial layer U = Phi'\\(y/x\\): \\(u u_x \\+ v u_y\\) \\+ Phi Phi''/x = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D86.E2c",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E86.2: plane jet psi = x^(1/2) Phi(y/x): tau x = -(1/2) Phi Phi'.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E2c plane jet psi = x\\^\\(1/2\\) Phi\\(y/x\\): \\(u u_x \\+ v u_y\\) \\+ \\(1/2\\)\\(Phi Phi'\\)'/x\\^2 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D86.E2d",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E86.2: small-deficit wake: tau x = (U_inf/2) eta f.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E2c small-deficit wake u = U_inf - f\\(y/x\\^\\(1/2\\)\\)/x\\^\\(1/2\\): U_inf u_x - \\(U_inf/2\\)\\(eta f\\)'/x\\^\\(3/2\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D86.E3a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E86.3: two streams, Y_hi(LEA) - Y_hi(today) = (c-1)(y_c - y1lo).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E3a upper edge LEA - today - \\(c-1\\)\\(y_c - y1lo\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D86.E3b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E86.3: a symmetric layer under LEA is today's rule with c' = 2c - 1.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E3b symmetric layer: LEA edge - today's edge with c' = 2c - 1 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D86.E3c",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E86.3: wall jet, Y(LEA) - Y(today) = -(c-1) y_m.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E3c wall jet: LEA - today - \\(-\\(c-1\\) y_m\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D86.E2pos",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E86.2: for monotone F with r >= 0 the closure-free stress of the temporal and spatial mixing layer is one-signed across the whole layer; jets and wakes are one-signed on each side with a zero on the axis."
+  },
+  {
+   "id": "D86.E4",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E86.4: on the similarity rows the LEA anchor is the axis (closure-free, for f > 0 inside the 1% point), the number the code uses."
+  },
+  {
+   "id": "D86.E6",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E86.6: the discrete anchor equals sigma.edges bit for bit on monotone boundary-layer, wake and jet profiles (five witnesses).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E4  .*: sigma.edges Y_hi \\S+  LEA Y_hi \\S+  bit-equal (?P<v>\\S+)",
+     "count": 5,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D86.A1",
+   "kind": "assumption",
+   "statement": "A86.1 (#121): the edge is stretched about the far end of the one-signed stress lobe that reaches the stream, one c for every lobe (chosen; interaction hypothesis)."
+  },
+  {
+   "id": "D86.A2",
+   "kind": "assumption",
+   "statement": "A86.2 (#122, withdrawn in amendment 1): f in [0.5, 2] times the frozen-shape estimate."
+  },
+  {
+   "id": "D86.A3",
+   "kind": "assumption",
+   "statement": "A86.3 (#123): the discrete march keeps the sign structure of du/dy given by the zero-number property of the continuous equations."
+  },
+  {
+   "id": "D86.E5",
+   "kind": "conditional",
+   "proof": "paper",
+   "under": [
+    "D86.A3"
+   ],
+   "statement": "E86.5: on marched rows with monotone start profiles the LEA anchor equals today's (wall, axis) at every station; the mixing layer keeps a = the other 1% point; the wall jet keeps a = y_m."
+  },
+  {
+   "id": "D86.O1",
+   "kind": "observation",
+   "data": [
+    "data/bl_dns"
+   ],
+   "statement": "ZPG DNS, 10 profiles: no sign change of dU/dy on [0, y1%]; min tau/tau_w there 0.0606.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "D1  ZPG summary: 10 profiles, sign changes of dU/dy on \\[0, y1%\\]: (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D86.O2",
+   "kind": "observation",
+   "data": [
+    "data/apg_bl_dns"
+   ],
+   "statement": "APG LES, 785 profiles of 5 cases: no face with dU < 0 on [0, y1%].",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "D2  APG summary: 785 stations, faces with dU < 0 on \\[0, y1%\\]: (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D86.O3",
+   "kind": "observation",
+   "data": [
+    "data/free_shear_agard"
+   ],
+   "statement": "Plane jet SHL31: U monotone over the table (faces with dU > 0: 0).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "D3  plane jet SHL31: .*faces with dU > 0: (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D86.O6",
+   "kind": "observation",
+   "data": [
+    "data/mixing_layer_mehta1991"
+   ],
+   "statement": "Mehta r 0.9: the measured profile is not monotone between the 1% points (largest drop 0.227 of U1-U2; splitter-plate wake).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "D6  Mehta r 0.9: 8 stations; faces with dU\\* < 0 between the 1% points: \\d+, largest drop (?P<v>{NUM})",
+     "count": 1,
+     "min": 0.2,
+     "max": 0.25
+    }
+   ]
+  },
+  {
+   "id": "D86.O7",
+   "kind": "observation",
+   "data": [
+    "data/wall_jet_ercoftac"
+   ],
+   "statement": "Wall jet x/b 100: y_0/y_m 0.493 (measured stress zero below the velocity maximum).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "D7  x/b  100: y_m/y_1/2 \\S+  y_0/y_m (?P<v>{NUM})",
+     "count": 1,
+     "min": 0.45,
+     "max": 0.55
+    }
+   ]
+  },
+  {
+   "id": "D86.P1in",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Frozen-shape reading (fixed erf shape, no response assumed): S_LEA/S_today over the 10-90% points 1.2626 for r 0.6.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "P1  erf layer r 0.6: frozen-shape S_LEA/S_today, 10-90% points: temporal G (?P<v>{NUM})",
+     "count": 1,
+     "min": 1.25,
+     "max": 1.28
+    }
+   ]
+  },
+  {
+   "id": "D86.P86b",
+   "kind": "prediction",
+   "statement": "Mixing layers r 0.6 and 0.9 with item 9': R = S_LEA/S_today in [1.111, 1.531] (falsified outside 1.09-1.56 after the two-grid check); both rows inside 0.06-0.11.",
+   "frozen_at": "18c2261ce5950f5c5adc35b58ad17c2b8b192fd9",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "R < 1.09 or R > 1.56 on either row",
+   "pass": {
+    "min": 1.09,
+    "max": 1.56
+   },
+   "outcome": "withdrawn"
+  },
+  {
+   "id": "D86.P86c",
+   "kind": "prediction",
+   "statement": "Wall jet with item 9': S_LEA/S_today in [0.988, 0.9992] (falsified outside 0.968-1.019 after the two-grid check); S stays under its band.",
+   "frozen_at": "18c2261ce5950f5c5adc35b58ad17c2b8b192fd9",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "S_LEA/S_today < 0.968 or > 1.019",
+   "pass": {
+    "min": 0.968,
+    "max": 1.019
+   },
+   "outcome": "withdrawn"
+  },
+  {
+   "id": "D86.A2b",
+   "kind": "assumption",
+   "statement": "A86.2' (#122, withdrawn in amendment 2): response S_today R_fs^p with A67's p."
+  },
+  {
+   "id": "D86.E7",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Amended item 9' anchor: a shift of the chord origin moves the wall-jet edge by the same amount (three shifts).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E7  origin shift .*\\|error\\|/edge (?P<v>{NUM})",
+     "count": 3,
+     "max": 1e-12
+    }
+   ]
+  },
+  {
+   "id": "D86.E4b",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Amended item 9' equals sigma.edges bit for bit on the five monotone witnesses.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "E4' .*  bit-equal (?P<v>\\S+)",
+     "count": 5,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D86.O6b",
+   "kind": "observation",
+   "data": [
+    "data/mixing_layer_mehta1991"
+   ],
+   "statement": "With the 1% dip tolerance the upper lobe of Mehta's measured r 0.6 profiles still ends inside the layer at 4 of 8 stations.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "D6' Mehta r 0.6: stations whose upper lobe ends inside the layer: strict rule \\d+/8, 1% dip tolerance (?P<v>{NUM})/8",
+     "count": 1,
+     "equals": 4,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D86.P86b2",
+   "kind": "prediction",
+   "statement": "P86b': S_LEA/S_today in [1.547, 2.070] on S:mix0.6 and S:mix0.9; falsified outside 1.485-2.152 at the worst admissible ratio error; mark not predicted.",
+   "frozen_at": "51adb0fea2888f59603c70a24f99600aaa338676",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "1.485-2.152. A result in range",
+   "pass": {
+    "min": 1.485,
+    "max": 2.152
+   },
+   "outcome": "withdrawn"
+  },
+  {
+   "id": "D86.P86c2",
+   "kind": "prediction",
+   "statement": "P86c': wall jet, same grid, S_LEA/S_today < 1 on each grid of the pair (falsified if >= 1 on both).",
+   "frozen_at": "51adb0fea2888f59603c70a24f99600aaa338676",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "S_LEA/S_today < 1, where both runs use",
+   "pass": {
+    "max": 1
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D86.P86d",
+   "kind": "prediction",
+   "statement": "P86d (rival L): S:plane_jet with item 9' equals today's 0.18137 bit for bit (rival U predicts 0.274-0.357).",
+   "frozen_at": "51adb0fea2888f59603c70a24f99600aaa338676",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "| S:plane_jet (0.18137) | bit-identical",
+   "pass": {
+    "min": 0.18137,
+    "max": 0.18137
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D86.A2c",
+   "kind": "assumption",
+   "statement": "A86.2'' (#122): the marched scored mixing layer's R equals the closure's similarity R within the marched-to-similarity distance of today's S (0.59% at r 0.6, 0.15% at r 0.9)."
+  },
+  {
+   "id": "D86.T1",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D86.A1"
+   ],
+   "statement": "Closure's temporal similarity solution: R = S(c' = 2c - 1)/S(c) = 1.6255 (n 1e5 and 4e5).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "T1  temporal, n \\d+: .*  R (?P<v>{NUM})",
+     "count": 2,
+     "min": 1.62,
+     "max": 1.63
+    }
+   ]
+  },
+  {
+   "id": "D86.T2",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D86.A1"
+   ],
+   "statement": "Closure's spatial similarity solution at r 0.6 and 0.9, two tolerances: R 1.6246-1.6254.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d86_lobe_anchor.log",
+     "match": "T2  spatial r 0.\\d, rtol .*  R (?P<v>{NUM})  \\(edge",
+     "count": 4,
+     "min": 1.62,
+     "max": 1.63
+    }
+   ]
+  },
+  {
+   "id": "D86.P86b3",
+   "kind": "prediction",
+   "statement": "P86b'': S_LEA/S_today in [1.614, 1.635] on S:mix0.6 and S:mix0.9 (the entry widens this by the measured ratio error e_R, worst 1.549-1.700, before calling a failure).",
+   "frozen_at": "749d2b553bd3c585360b4b170678cca719ebd184",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "R = S_LEA/S_today is in [1.614, 1.635]",
+   "pass": {
+    "min": 1.614,
+    "max": 1.635
+   },
+   "outcome": "untested"
+  }
+ ]
+}
