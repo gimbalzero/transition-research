@@ -1,0 +1,28 @@
+# Judge report: principle-c1 calibration
+
+JUDGE REPORT  mode=AUDIT (declaration)  item=principle-c1 calibration rows  commit=72354284747e55efb893ee864673475b4ff4ef72
+VERDICT: UPHELD WITH LIMITS
+Reason: the fitting data of every constant is identified correctly, the split reproduces and I found no refit after R16. But calling the free-shear rows "not ambiguous" breaks the declaration's own standard (it already rules a row calibration when that row was printed beside a choice), and the two never-seen free-shear passes rest on such a choice.
+
+FINDINGS (most serious first)
+1. **The free-shear rows (A5) are wrongly called "not ambiguous".** The values of c and q were set before any free-shear data existed. That much is true: the edge cap was fitted at cfd6dbe (05:23), q at 2a1edec (04:23) and the free-shear data arrived at 3fa184f (07:06). But two later choices about how the set acts on free shear were made with the scored bands printed beside them:
+   (a) In R18 (ee9d060, `validation/turbmom_free_shear.log`), the "edge-to-edge" reading was adopted after the log printed the alternative reading failing by 63-85%. The same log printed the round jet with and without the pipe's q factor, against the Hussein, Capp & George band 0.086-0.102. That band and the round-jet data set (`data/round_jet_hcg1994`) are the ones the benchmark uses. The plane-jet, mixing-layer and wall-jet bands in that log are the benchmark's bands too.
+   (b) R50.md:42 lists several self-similar solutions: wake 0.069 or 0.049, plane jet 0.181 or 0.111, round jet 0.124, 0.105 or 0.072. The upper branch was chosen through the starting edge xe0 = 3.0, which `principle.json` registers as "chosen" with no committed check. The wake band is 0.060-0.105, so this choice decides the only two never-seen free-shear passes (S:plane_wake, S:wake_march).
+   The declaration's A1 and A3 rulings count exactly this kind of exposure. Applied the same way, never-seen falls from 5/5 of 19 to 3/3 of 8: the three KKH rows pass and the five separated rows fail. I recomputed this myself.
+2. **Calling s "fitted, then rounded" is the author's account.** The record shows something narrower. The frozen κ 0.401, A 25.2 and p 0.639 are the s = 0.5 line of a three-value scan (s = 0, ½, 1). Each line printed the open-channel, Couette, ZPG and APG errors (`turbmom_local_damping.log`, lines 4-6). The κ, A and p from the five-channel fit (0.408, 26.4, 0.634, with s 0.420) were not adopted. In practice s was picked from a printed grid.
+3. **Ruling on A2: calibration.** Under goal.md, a row counts as never-seen only if "the constant never saw" it. Open channel and Couette were printed for every candidate s, and the adopted set is one of those printed lines. They were in view earlier as well: the R04 log of 2a1edec prints them, commit 46e2d60 is titled "fitted on channel transfers to Couette", and de00c89 adds Couette 2000. The "without A2" line must not be used as a headline.
+   - **A1: calibration.** R16.md "Why" says the damping form was introduced because of the APG mixing length, and the APG rows were printed in the scan.
+   - **A3: calibration.** In cfd6dbe the APG errors were printed with and without the cap. This adds nothing beyond A1.
+   - **A4 stands, and goes further than stated.** goal.md condition 2 (calibration flows, script and objective committed before the fit; the fit run once) is not met by construction. The scripts were committed with or after their runs. The R16 log (733a9e1) was committed 21 s after its script, is labelled "partial while running", and is complete. κ, A and p were fitted at least three times (46e2d60, 2a1edec, 8ba34779). How many runs took place cannot be established.
+4. **The split reproduces.** I rebuilt it independently (/tmp/claude-0/s/755704392552/scratchpad/judge_calib/rebuild.py): scorecard_k.log marks first, then R115 r115_pass, then R116 lo/hi. Every one of the 76 rows matches the declared pass marks. Totals: declared 38/42 of 57 vs 5/5 of 19; without A2 32/36 of 45 vs 11/11 of 31; fit objectives only 17/17 of 20 vs 26/30 of 56. The family totals (wall 20, bl 21/25, free 2) match R116. The R109 changed cells are all overridden later in the chain. ZPG 2001 is at −3.357% against a band of ±3: it fails.
+5. **No hidden refit.** `principle.CONST` has been unchanged since a0da5ba and `sigma.CONST` (q 0.352) since 6d42496 (git log -S/-G). The scorecard's principle model passes no constants. The three fitting scripts reproduce their logs: verify_logs, --jobs 2, all OK.
+6. **Constants identified correctly.** κ, A and p were fitted on channel 550-4179 with s = ½. q was fitted on pipe 1132 with the R04 fitted set. c was fitted on ZPG Re_θ 2001 with the R04 rounded set, s = 0 and the regularised m = 1.000. All of this is confirmed in the scripts. The KKH data (633fdde, 17:02 8 Dec) postdates every fit and is from a different data set (Kuroda, Kasagi & Hirata, not Pirozzoli/Hoyas).
+
+WHAT THE RESULT MAY CLAIM: the rows each constant was fitted on, and their data sets. The declared 57/19 split, which is reproducible, with A1, A2 and A3 as calibration. That the frozen numbers have not changed since R16.
+
+WHAT IT MAY NOT CLAIM:
+- Free-shear passes as clean never-seen evidence. The never-seen passes that no choice saw are the three KKH fixed-wall rows only.
+- That principle-c1 was "fitted once" in goal.md's sense.
+- The "without A2" or "fit objectives only" split as the headline.
+
+NOT CHECKED: whether every scored path (r52-style bl.march, whose defaults hold the R04 set) reads `principle.CONST`. Whether any structural choice affecting KKH was made after its data arrived. I only verified that the split rule predates it (R32).
