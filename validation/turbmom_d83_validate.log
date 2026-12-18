@@ -1,0 +1,21 @@
+D83 validation: lam = (1, 1, 1) against D78's energy operator (kappa = 1, beta = 1)
+
+operator ev0
+  N  80 H   200: Phi(lam=1) at alpha/beta 0, 0.1, 0.3, 1.0 = 0.389767 0.388009 0.374858 0.288020   max |Phi/Phi_D78 - 1| < 1e-9
+  N 120 H   400: Phi(lam=1) at alpha/beta 0, 0.1, 0.3, 1.0 = 0.389767 0.388010 0.374858 0.288020   max |Phi/Phi_D78 - 1| < 1e-9
+  N 160 H   800: Phi(lam=1) at alpha/beta 0, 0.1, 0.3, 1.0 = 0.389767 0.388010 0.374858 0.288020   max |Phi/Phi_D78 - 1| < 1e-9
+  kappa_E from componentwise forms = sqrt(Phi(alpha 0)) = 0.6243
+  scaling: kappa 0.3: kappa^2 * max P/D = 0.389767
+  scaling: kappa 0.6: kappa^2 * max P/D = 0.389767
+  reduced sum_i Diss_i Hermitian: True
+
+operator ev1
+  N  80 H   200: Phi(lam=1) at alpha/beta 0, 0.1, 0.3, 1.0 = 0.318411 0.317037 0.306657 0.234628   max |Phi/Phi_D78 - 1| < 1e-9
+  N 120 H   400: Phi(lam=1) at alpha/beta 0, 0.1, 0.3, 1.0 = 0.318411 0.317037 0.306657 0.234628   max |Phi/Phi_D78 - 1| < 1e-9
+  N 160 H   800: Phi(lam=1) at alpha/beta 0, 0.1, 0.3, 1.0 = 0.318411 0.317037 0.306657 0.234628   max |Phi/Phi_D78 - 1| < 1e-9
+  kappa_E from componentwise forms = sqrt(Phi(alpha 0)) = 0.5643
+  scaling: kappa 0.3: kappa^2 * max P/D = 0.318411
+  scaling: kappa 0.6: kappa^2 * max P/D = 0.318411
+  reduced sum_i Diss_i Hermitian: True
+
+validation: max relative difference from D78 over all grids and alpha < 1e-9 (PASS at 1e-8)

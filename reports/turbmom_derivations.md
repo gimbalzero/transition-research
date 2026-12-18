@@ -14145,6 +14145,8 @@ The three uncertainties, kept separate:
 - **Measurement spread:** measured κ 0.37-0.42 (D78 §6). It is not used: the kill band is the charter's 0.30-0.50.
 - **Numerical error:** D78's Φ agrees to 6 digits across the three grids (`turbmom_d78_loglayer.log`), which corresponds to ±0.0005 in κ.
 
+**Pass bands written out (dated amendment 2026-12-18, notation only, made before any κ_S is computed, for the claims file): κ_S(L_ev0) in [0.6238, 0.6248]; κ_S(L_ev1) in [0.5638, 0.5648].**
+
 **Falsifying outcome:** an admissible set of dimension > 1 on K1, or κ_S outside 0.6243 ± 0.0005 or 0.5643 ± 0.0005. Either means E83.5 or the bookkeeping is wrong, and the fallback (M) then sets κ_S.
 
 ### 7. SEEN
