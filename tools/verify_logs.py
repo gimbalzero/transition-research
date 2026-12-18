@@ -209,6 +209,14 @@ def run_parallel(scripts, timeout, jobs):
     return ok
 
 
+def long_jobs():
+    """Scripts listed in validation/long_jobs.txt: not replayed in full unless named (owner decision 2026-12-18)."""
+    f = ROOT / "validation" / "long_jobs.txt"
+    if not f.exists():
+        return set()
+    return {l.split("#")[0].strip() for l in f.read_text().splitlines() if l.split("#")[0].strip()}
+
+
 def all_scripts():
     """Every validation/turbmom_*.py that has a committed .log, sorted (helper modules have none)."""
     return sorted(str(p.relative_to(ROOT)) for p in (ROOT / "validation").glob("turbmom*.py")
@@ -254,8 +262,11 @@ def main():
                     help="run this many scripts at once, each in its own temporary git worktree (default 1). "
                          "Use 3 on a 4-CPU container; keep 1 for scripts that already use every CPU (scorecards).")
     a = ap.parse_args()
-    scripts = list(a.scripts) + (changed_scripts(a.changed) if a.changed else []) + (all_scripts() if a.all else [])
-    scripts = sorted(set(scripts))
+    selected = (changed_scripts(a.changed) if a.changed else []) + (all_scripts() if a.all else [])
+    long = long_jobs()
+    for s in sorted(set(selected) & long - set(a.scripts)):
+        print(f"LONG {s}: not replayed in full here; sampled replay recorded in verification.md (validation/long_jobs.txt)")
+    scripts = sorted(set(a.scripts) | (set(selected) - long))
     if a.shard:
         scripts = shard(scripts, a.shard)
         print(f"shard {a.shard}: {len(scripts)} scripts")

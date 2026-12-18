@@ -241,3 +241,11 @@ def test_coverage(tmp_path):
 
 def test_committed_claims_pass():
     assert cc.main([]) == 0
+
+
+def test_bound_trailing_zeros():
+    import re
+    pat = lambda x: re.compile(rf"(?<![\d.]){cc.bound_re(x)}(?![\d]|\.\d)")
+    assert pat(0.243).search("[0.2430, 0.2565]") and pat(0.282).search("[0.2176, 0.2820]")
+    assert not pat(0.243).search("0.2431") and not pat(1.2).search("1.25") and not pat(0.2).search("1.2")
+    assert pat(2).search("band 2 to 3") and not pat(2).search("20")

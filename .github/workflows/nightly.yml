@@ -33,6 +33,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # check_claims dates each freeze commit against the history
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON }}
@@ -82,7 +84,7 @@ jobs:
       - name: Summary
         if: always()
         run: |
-          { echo '```'; grep -E "^(OK|DIFF|FAIL|SKIP|TIMEOUT|ENV|shard)" replay.txt | head -200; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
+          { echo '```'; grep -E "^(OK|DIFF|FAIL|SKIP|TIMEOUT|LONG|ENV|shard)" replay.txt | head -200; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
 
   canary:
     runs-on: ubuntu-latest
@@ -90,6 +92,8 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # check_claims dates each freeze commit against the history
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON }}

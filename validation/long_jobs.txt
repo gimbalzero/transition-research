@@ -1,0 +1,8 @@
+# Validation scripts too long to replay in full in CI (hours of solver jobs, run with tools/run_resumable.sh).
+# Owner decision 2026-12-18 (reports/turbmom_ops/verification.md, top): long jobs are not replayed in full; a
+# bar-moving result gets a seeded random sample of at least 10% of its jobs re-run from scratch, recorded in its
+# verification row. tools/verify_logs.py leaves these out of --changed, --all and --shard and prints LONG for each;
+# naming one explicitly still replays it in full. Add a script here only with its replay record in verification.md.
+validation/turbmom_r113_rescore.py   # 159 jobs; R113 row
+validation/turbmom_r115_rescore.py   # 270 jobs; R115 row (full replay byte-identical, 2026-12-16)
+validation/turbmom_r116_rescore.py   # 542 jobs; R116 row (541/542 re-run identical, 2026-12-18)

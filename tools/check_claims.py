@@ -227,6 +227,12 @@ def check_lean_compiled(specs, root, exe):
     return errs
 
 
+def bound_re(x):
+    """A pass-band bound as written: its shortest form, with trailing zeros allowed after a decimal point (0.2430 is 0.243)."""
+    g = f"{x:g}"
+    return re.escape(g) + ("0*" if "." in g and "e" not in g else "")
+
+
 def check_freeze(c, root):
     errs = []
     sha = c.get("frozen_at", "")
@@ -241,7 +247,7 @@ def check_freeze(c, root):
         return ["prediction needs `frozen_file` and `frozen_contains`"]
     band = c.get("pass", {}) if isinstance(c.get("pass"), dict) else {}
     if len(text) < 20 or not all(
-            re.search(rf"(?<![\d.]){re.escape(f'{band[k]:g}')}(?![\d]|\.\d)", text) for k in ("min", "max") if finite(band.get(k))):
+            re.search(rf"(?<![\d.]){bound_re(band[k])}(?![\d]|\.\d)", text) for k in ("min", "max") if finite(band.get(k))):
         errs.append("`frozen_contains` must be at least 20 characters and include each bound of the pass band as written there")
     out = git("show", f"{sha}:{ff}", root=root)
     if out.returncode != 0:
