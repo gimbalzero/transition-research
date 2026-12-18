@@ -647,9 +647,9 @@
    "id": "D85.P3r",
    "kind": "prediction",
    "statement": "Rev 1: backward-facing step, PT under either reading gives x_r below its band (< 6.0 step heights), conditional on T85.2 and A85.8.",
-   "frozen_at": "210bbb80ddc6e431ce96d54608a2d55d989d6139",
+   "frozen_at": "ce512ae51770c49a9e4410769f86ffa3f0322cf8",
    "frozen_file": "reports/turbmom_derivations.md",
-   "frozen_contains": "PT gives x_r below its band (x_r < 6.0 step",
+   "frozen_contains": "P3r holds if PT's two-grid x_r/H < 6 (the band's",
    "pass": {
     "max": 6.0
    },
