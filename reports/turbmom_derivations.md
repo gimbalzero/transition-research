@@ -14008,3 +14008,220 @@ own state while it is solved (goal.md).
 
 **Not claimed.** That any coefficient of this skeleton is measured, derived or non-fitted. That R1 or R2 would succeed.
 Anything about drag, B or the outer layer.
+
+## D83 (2026-12-18). Can the exact componentwise structure of the nonlinear term (robust marginality under componentwise-lossless constraints) fix the log-layer κ with nothing matched to data? Paper first, helper session `claude/d83-robust-marginality`; Charter 3 of `ideas/scout_2026-12-18.md`, chosen by the owner. Status: CLOSED, PAPER NEGATIVE (scoped). Judged SOUND WITH LIMITS (`judge/D83_derivation_rev1.md`); fixes 1-4 applied (2ecb1050). Within A78.1, A83.1, A83.2 and the natural wall condition, κ_S = κ_E (0.6243 L_ev0, 0.5643 L_ev1), by E83.5 on paper. The bookkeeping run (§11) matches P83, and it is not an experimental kill. §0 was frozen at a1de1f3 before any κ_S was computed.
+
+### 0. Freeze
+
+These items are frozen here, and later sections may change them only by a marked, dated amendment:
+- the formulation (§5);
+- the admissible-multiplier computation, the k-grid, the κ bisection and the fallback search (§5 F, S, M);
+- the built-in validation (§5 V);
+- the kill rule (§5 K);
+- the prediction P83 (§6).
+
+The decisive script, `validation/turbmom_d83_robust.py`, is committed here unrun. No κ_S value has been computed by any code.
+
+**Disclosure: what the author knew before writing §5-§6.**
+- D78's numbers: κ_E 0.6243 (L_ev0) and 0.5643 (L_ev1); Φ at α/β 0, 0.1, 0.3 and 1.0; α = 0 is the energy optimum.
+- The scout's bracket: 0.012-0.62.
+- The output of `validation/turbmom_d83_exact.py` (algebra only, §3). That output decides P83 on paper.
+
+**Plain statement** (wording revised per judge fix 1, `judge/D83_derivation_rev1.md`). §3 E83.5 shows that, under A83.1 (the gradient part of f left free) and A83.2, any multiplier that is not scalar fails at every oblique wavenumber. So the chartered criterion gives κ_S = κ_E exactly, and the kill rule is expected to fire. The decisive run is therefore **a check of E83.5 and of the bookkeeping, not a discriminating test of physics** (lessons.md, R103). The finding of this entry is the paper result. The run only confirms it, or exposes an error in it.
+
+### 1. Question and literature
+
+**Question.** D78 showed that energy neutrality of the log layer, with the mean flow's own eddy viscosity in the disturbance operator, fixes κ_E = 0.624 (L_ev0) or 0.564 (L_ev1), against a measured κ of about 0.38-0.41.
+- Energy theory uses only the summed statement that the nonlinear term is energy-neutral.
+- The nonlinear term is also neutral component by component (E83.1).
+
+Charter 3 asks whether certifying stability against every feedback that obeys the three componentwise constraints (robust marginality) gives a threshold κ_S. The bracket is κ_m ≤ κ_S ≤ κ_E. The question is whether κ_S lands near 0.4.
+
+**Literature.** None of these sources was read in full in this session. They come from the scout report or from memory, and the prior-art agent should check them.
+- **Kalur, Seiler & Hemati 2021**, PRF 6, 044401 (arXiv:2004.05440): with the single lossless constraint, the quadratic-constraint certificate recovers the energy-stability threshold.
+- **Liu & Gayme 2021**, JFM (arXiv:2104.00062): structured input–output analysis. It uses the componentwise structure of the nonlinearity as a structured gain, about a laminar base flow. That is a gain analysis, not a lossless certificate.
+- **Mushtaq, Bhattacharjee, Seiler & Hemati 2023** (arXiv:2303.10498): local (region-of-attraction) analysis with lossless constraints.
+- **Joseph 1976** (Stability of Fluid Motions) and **Falsaperla, Giacobbe & Mulone 2019** (PRE 100, 013113; arXiv:1807.07441; coordinator's prior-art note: x-independent perturbations are stable at every Re under a component-weighted energy, and tilted modes have the bound Re_Orr/sin φ). Weighted energies with unequal weights on the velocity components improve on the energy threshold only for restricted classes: streamwise-independent disturbances, or 2-D disturbances in a tilted frame. E83.5 below states why, in the present setting.
+
+### 2. Governing equations
+
+Take the fluctuation about the log-layer mean U(y) with U′ = u_τ/(κy). The disturbance stress is that of D78's L_ev0 or L_ev1, with ν_T = κu_τy (D78 E-d; ν → 0). Then
+
+  ∂_t u + U∂_x u + U′v e_x = −∇p + ∇·τ(u) + f,  ∇·u = 0,  f = −(u·∇)u.
+
+The domain is periodic in x and z, with y ∈ [0, H]. The wall condition is D78's natural one: v = 0 at y = 0, and u = 0 at y = H (D78 E-j).
+- **Feedback view.** Write the system as u = H f. Here H(ω, k) is the resolvent of the linear operator, and it includes the pressure (Leray) projection. The unprojected f is treated as an unknown input.
+- **Constraints.** f obeys the global constraints c_i(u, f) = Σ_k Re⟨u_i, f_i⟩ = 0, for i = x, y, z (E83.1).
+- **Certificate.** By the S-procedure with real multipliers λ_i, F_λ(u, f) ≡ Σ_i λ_i Re⟨u_i, f_i⟩ > 0 for every f with u = Hf ≠ 0, at every (ω, k). With λ = (1, 1, 1) this is energy stability (E83.3).
+- **Definition of κ_S.** κ_S is the least κ for which such a λ exists, common to every wavenumber of the grid.
+
+### 3. Exact consequences (`validation/turbmom_d83_exact.py`, `.log`; sympy; no operator evaluated)
+
+- **E83.1 (componentwise neutrality).** u_i(u·∇)u_i = ∇·(u u_i²/2) − (u_i²/2)∇·u for each i separately (residual 0). With ∇·u = 0, periodic x and z, v = 0 at y = 0 and u = 0 at y = H, the flux terms vanish. So ∫u_i(u·∇)u_i dV = 0 for each i.
+- **E83.2 (the constant-matrix family; only global constant multipliers among pointwise algebraic weights; judge fix 3).** For any constant symmetric 3×3 matrix S, u^T S (u·∇)u = ∇·(u q_S) − q_S ∇·u, with q_S = u^T S u/2 (residual 0). The constant-matrix lossless family therefore has six numbers, not three: the charter's diagonal λ ∈ ℝ³ is a subset. This shows that the family is sufficient, not that it is complete. **Derivative-weighted forms, such as helicity ⟨curl u, f⟩, are not examined.**
+  - A weight that depends on y leaves the term −λ′(y) v u_i²/2 (residual 0). That term is cubic, not lossless.
+  - Per-wavenumber constraints are not lossless either: triads move energy between wavenumbers.
+  - So **the multipliers must be constant in y and common to all wavenumbers**. This is forced, not chosen.
+- **E83.3 (the certificate in velocity–pressure form; λ = (1, 1, 1) is energy theory).** Every input f corresponds to a unique pair (u ∈ V, q), and every such pair occurs, through f = (iω − A)u + ∇q. Here A is the unprojected linear operator (advection, U′v e_x and the stress divergence) and V is the space of divergence-free fields with the boundary conditions. Then
+
+    F_λ = Σ_i λ_i [Diss_i(u) − Prod_i(u)] + Σ_i λ_i Re⟨∂_i q, u_i⟩,
+
+  with these definitions:
+  - Diss_i = Re Σ_j⟨∂_j u_i, τ_ij⟩;
+  - Prod_x = −Re⟨u, U′v⟩, and Prod_y = Prod_z = 0;
+  - Re⟨iωu_i, u_i⟩ = 0.
+
+  With λ = (1, 1, 1), the q term is −Re⟨q, ∇·u⟩ = 0 (the boundary term [q v] vanishes), and F > 0 on V is energy stability with the operator's own dissipation (D78 M4/M8).
+- **E83.4 (frequency drops out).** By E83.3, F_λ does not contain ω. Static multipliers give a weighted-energy condition, and no frequency search is needed: the charter's "worst (k_z, ω)" reduces to the worst k.
+- **E83.5 (pressure: only a scalar multiplier is admissible once two horizontal directions are present).**
+  1. **The condition.** In E83.3 the q term is linear in q, and F has no q-q part. F_λ can therefore be positive for all (u, q) only if Σ_i λ_i Re⟨∂_i q, u_i⟩ = 0 for every q and every u ∈ V. Integrating by parts, the boundary term is λ₂ v q, which is 0 at y = 0 and at y = H. So the condition is: **Λu must be divergence-free for every divergence-free u**.
+  2. **The basis.** At a wavevector (k_x, k_z) ≠ 0, the divergence-free modes are spanned by the toroidal fields A(φ) = (k_zφ, 0, −k_xφ) and the poloidal fields B(ψ) = (ik_xψ′, k_h²ψ, ik_zψ′).
+  3. **Diagonal Λ (sympy).**
+     - oblique k (k_x k_z ≠ 0): λ₁ = λ₂ = λ₃;
+     - k_x = 0: λ₂ = λ₃, with λ₁ free;
+     - k_z = 0: λ₁ = λ₂, with λ₃ free.
+  4. **Symmetric S (sympy).** One oblique direction gives S = sI + t n nᵀ, with n = (k_z, 0, −k_x) the horizontal normal to k. Two generic directions give S = sI.
+  5. **Consequence.** The nonlinear term generates every horizontal direction through triads, so a grid with two directions, or one oblique direction for diagonal λ, admits only λ ∝ (1, 1, 1). Hence **κ_S = κ_E exactly, for L_ev0 and L_ev1**. The componentwise constraints act only inside invariant classes with a single horizontal direction, such as streamwise-constant or tilted 2-D fields. This is consistent with the weighted-energy literature in §1.
+  6. **What fails.** Imposing the componentwise constraints on the projected forcing Pf instead is false: ⟨u_i, (∇p_NL)_i⟩ is a pressure–strain term, non-zero component by component.
+- **E83.6 (scaling; κ bisection).** For each component, Prod_i ∝ U′ ∝ 1/κ and Diss_i ∝ ν_T ∝ κ. So κ²·(Σλ_i Prod_i / Σλ_i Diss_i) = Φ_λ(α/β) is independent of κ, and β only sets the scale (D78 E-d). Hence κ_S² = min over admissible λ of max over k of Φ_λ(k). A bisection on κ, with operators rebuilt at each κ, is frozen as a cross-check (§5 S).
+- **E83.7 (the streamwise-constant class alone has no threshold).** At k_x = 0, under both L_ev0 and L_ev1:
+  - u is decoupled from (v, w) in the dissipation, and appears in production only through U′v;
+  - the admissible multipliers are (λ₁, 1, 1);
+  - optimising the u amplitude gives exactly Φ_(λ₁,1,1) = λ₁^½ Φ_(1,1,1) (sympy, on the reduced two-number form).
+
+  A certificate therefore exists for every κ > 0 (take λ₁ < κ⁴/Φ²). So κ_S(k_x = 0 only) = 0, which is the known global stability of streamwise-constant disturbances under a weighted energy. It is not the criterion, because oblique modes are generated by the nonlinearity.
+- **E83.8 (bracket and free layers).**
+  - **κ_S ≤ κ_E**, because λ = (1, 1, 1) is always admissible.
+  - **κ_m ≤ κ_S wherever κ_m is defined.** A growing normal mode with f = 0 obeys every constraint, so it contradicts any certificate. In the pure log layer the modal problem has no wall condition (D78 §5), so the lower end is not numeric there.
+  - **Free layers.** Oblique modes are present there too, so by E83.5 the structured criterion equals the energy criterion. D78 E-h (exact: no energy-neutral planar mixing layer) and D78's jet and wake witness carry over unchanged.
+
+### 4. Closure assumptions and chosen structure
+
+| # | Statement | Status | Where it should fail | Ledger |
+|---|---|---|---|---|
+| A78.1 | The disturbance feels the mean flow's eddy viscosity, frozen (L_ev0) or l²\|S\|-linearised (L_ev1) | inherited | no scale separation in a log layer | #103 |
+| A78.3′ | Robust marginality: the realised ν_t is the least for which the mean is certified robustly stable against every feedback obeying the componentwise-lossless constraints | inherited from A78.3, modified | wherever the measured flow is not marginal in this sense | new #106 |
+| A83.1 | The disturbance nonlinearity is represented only by an unknown feedback f obeying the lossless constraints (E83.1, E83.2). The non-linear part of the eddy-viscosity model (L_ev1 beyond linear order) is dropped. | closure | f has more structure (it is quadratic in u, with a bounded gain at a given amplitude); ignoring that can only make the certificate harder to get | new #107 |
+| A83.2 | Certificate class: S-procedure with static, real, constant multipliers. The S-procedure with several constraints is only sufficient. | chosen | a dynamic or amplitude-dependent multiplier could certify more; that is a different criterion | new #108 |
+| — | Multipliers common to all wavenumbers and constant in y | forced by E83.2 among pointwise algebraic weights (derivative-weighted forms not examined) | — | — |
+| — | Pressure projection: the constraints act on the unprojected f; H contains the projection; the certificate must hold for every f, hence every (u, q) (E83.3, E83.5) | exact given A83.1 (free gradient part of f; judge fix 1). The real f = −(u·∇)u has a gradient part fixed by u. | where the gradient part of the real nonlinearity matters | #107 |
+| — | Log layer: U′ = 1/(κy), ν_T = κy, ν → 0, natural wall condition (D78 E-d, E-j); operator L_ev0 or L_ev1 | chosen (D78) | the buffer layer; the wall condition is D78's choice | — |
+
+### 5. Frozen formulation (`validation/turbmom_d83_common.py`, `turbmom_d83_robust.py`)
+
+- **Block structure.**
+  - Grid, operators and boundary conditions are D78's: `half_line(N, H, yi = 2)`, with divergence imposed at every node.
+  - Pinned values: all components at y = H, and v at y = 0.
+  - The state is q = (u, v, w) at the nodes. The admissible fields are the null space Z of [divergence; pins].
+  - Componentwise forms are Diss_i = Σ_j G_ijᴴ W τ_ij, with G_ij q = ∂_j u_i (∂_x → iα, ∂_y → D, ∂_z → iβ) and τ_ij = ν_T(G_ij + G_ji). L_ev1 adds ν_T(G_xy + G_yx) to τ_xy and τ_yx.
+  - Production sits in the x block only (D78's P matrix). Each form is reduced to Zᴴ(·)Z and made Hermitian.
+  - The weighted ratio is the largest eigenvalue of (λ₁P, Σλ_i Diss_i).
+- **F. Admissible multipliers (multiplier search, step 1).**
+  - At each k: T(k) has three columns, the real and imaginary parts of div(E_i Z) at every node. The admissible diagonal λ form the null space of T, taken from the SVD with singular values below 10⁻⁸ of the largest.
+  - On a grid: the null space of the stacked T. Reported at α/β ∈ {0, 0.1, 0.3, 1} (β = 1), at (α, β) = (1, 0), and on K1 and K0.
+  - E83.5 is declared numerically **HOLDS** if the K1 admissible set has dimension 1, with entries equal to within 10⁻⁶ after normalisation. Otherwise it is **FALSIFIED**.
+- **S. κ_S (the frozen criterion).**
+  - K1 = {α/β = 0, 0.1, 0.3, 1.0}, with β = 1. This is D78's grid; D78's bounded search found α = 0 optimal for λ = (1, 1, 1).
+  - κ_S = √(max_k Φ_λ(k)) over the admissible λ. When the admissible set is the ray (1, 1, 1), this is λ = (1, 1, 1).
+  - Grids (N, H): (80, 200), (120, 400) and (160, 800). The reported value is at (120, 400), and the three must agree within 2%.
+  - **κ bisection:** on [0.1, 1.5] to a width of 10⁻⁵. At each κ the operators are rebuilt with U′ = 1/(κy) and ν_T = κy, and the certificate test is max over K1 of the weighted P/D < 1. It must agree with √(max Φ) within 10⁻⁴.
+- **Stop rule (judge fix 4, second option; supersedes M).** If Part F reports FALSIFIED, the run stops and the entry returns to the judge. The fallback M below, and its existence clause, are not used without a new judge pass: the fallback does not implement the existence clause, and it does not check that the weighted dissipation is positive definite.
+- **M. Fallback (used only if F reports FALSIFIED).** Search the admissible subspace with λ_i > 0: Nelder–Mead from the projection of (1, 1, 1) plus 8 log-normal restarts (seed 0, σ 0.5), xatol 10⁻⁵, fatol 10⁻⁷, maxiter 400. Report κ_S = √(min max_k Φ_λ) and the λ found.
+- **K0 diagnostic (not the criterion).** At α = 0, compute Φ_(λ₁,1,1)/(λ₁^½ Φ_(1,1,1)) − 1 for λ₁ ∈ {10⁻⁶, 10⁻⁴, 10⁻², 1, 10}. This is a check of E83.7.
+- **V. Built-in validation (`validation/turbmom_d83_validate.py`, allowed before the judge).** With λ = (1, 1, 1), the componentwise forms must reproduce D78's `loglayer_energy` at every α/β ∈ {0, 0.1, 0.3, 1} on all three grids, within a relative 10⁻⁸. They must also give κ_E = 0.6243 (L_ev0) and 0.5643 (L_ev1), and κ²·P/D must be independent of κ (κ 0.3 and 0.6). If V fails, nothing else runs.
+- **Existence (dated amendment 2026-12-18, before any κ_S is computed, after the coordinator's prior-art note on Falsaperla, Giacobbe & Mulone 2019, arXiv:1807.07441).**
+  - On K1, λ = (1, 1, 1) is always admissible, so κ_S always exists and is at most κ_E.
+  - If the fallback (M) runs and max_k Φ_λ falls toward 0 at the edge of the positive cone, the outcome is "no positive threshold", recorded as κ_S = 0. That is an outcome, not an error, and it lies outside the kill band.
+  - On K0 alone this is the expected result (E83.7). This matches FGM 2019: unequal component weights work for x-independent perturbations only because ∂p/∂x = 0 there.
+  - How pressure enters with unequal λ is stated in E83.5 (the q cross-term).
+- **K. Kill rule (from the charter).** **Kill if κ_S (K1, N 120, H 400) lies outside [0.30, 0.50] for both operators.** A κ_S inside the band for either operator is reported as "survives the screen", which is a screen only: the wall rows need ±2%.
+- **Resources.** One core, OMP_NUM_THREADS = 1, scipy only (no cvxpy).
+
+### 6. Prediction P83 (blind with respect to any κ_S computation; decided by E83.5 on paper)
+
+**Predicted: the admissible set on K1 is the ray λ₁ = λ₂ = λ₃; κ_S = 0.6243 ± 0.0005 (L_ev0) and 0.5643 ± 0.0005 (L_ev1), equal to κ_E; verdict KILL.**
+
+Also predicted:
+- at α = 0 the admissible dimension is 2 (λ₂ = λ₃); at (α, β) = (1, 0) it is 2 (λ₁ = λ₂); at every oblique k it is 1;
+- the bisection agrees within 10⁻⁴;
+- the K0 deviations are below 10⁻⁶ in magnitude.
+
+The three uncertainties, kept separate:
+- **Prediction uncertainty:** none within the formulation. κ_S = κ_E follows exactly from E83.5 and E83.6. The prediction can fail only through an error in E83.5 or in its discrete counterpart (admissible dimension > 1 on K1), and §5 F detects that.
+- **Measurement spread:** measured κ 0.37-0.42 (D78 §6). It is not used: the kill band is the charter's 0.30-0.50.
+- **Numerical error:** D78's Φ agrees to 6 digits across the three grids (`turbmom_d78_loglayer.log`), which corresponds to ±0.0005 in κ.
+
+**Pass bands written out (dated amendment 2026-12-18, notation only, made before any κ_S is computed, for the claims file): κ_S(L_ev0) in [0.6238, 0.6248]; κ_S(L_ev1) in [0.5638, 0.5648].**
+
+**Falsifying outcome:** an admissible set of dimension > 1 on K1, or κ_S outside 0.6243 ± 0.0005 or 0.5643 ± 0.0005. Either means E83.5 or the bookkeeping is wrong, and the fallback (M) then sets κ_S.
+
+### 7. SEEN
+
+- D78 §0-§11 and its logs: `turbmom_d78_loglayer.log`, `turbmom_d78_exact.log`, `turbmom_d78_channel.log`.
+- The scout charter, `ideas/scout_2026-12-18.md`, Charter 3.
+- `turbmom_d83_exact.log` (this entry's algebra), run before §5-§6 were written.
+
+No κ_S has been computed, and no non-scalar multiplier has been evaluated on an operator.
+
+### 8. Unresolved, requirements, risks
+
+- **What κ_S = κ_E does and does not say.** Corrected per judge fix 2. Under A83.1 the information is lost in the feedback class itself, not only in the S-procedure. At an oblique k, any (u, f) that obeys only the summed constraint can be moved into the componentwise class by f → f + ∇q: that is two linear conditions on q, with u unchanged (judge finding 1). So at every oblique k the componentwise class equals the single-constraint class. Over a continuum of k, the true robust threshold of the class therefore also tends to κ_E as α → 0⁺ (D78: Φ 0.388010 at α/β 0.1 against 0.389767 at 0). A gap below κ_E could come only from structure that A83.1 discards: the gradient part of f, which is fixed by u, or f being quadratic in u. It could not come from S-procedure lossiness.
+- **What could escape E83.5.**
+  - multipliers that are operators rather than numbers, such as dynamic or frequency-dependent IQC multipliers. A83.2 excludes them, and they are a different criterion that would need its own lossless structure;
+  - amplitude-dependent (local) certificates, as in Mushtaq et al. These need an amplitude scale, which the log layer does not supply;
+  - restriction to an invariant single-direction class. That is not the turbulent problem.
+
+  None is proposed here.
+- **Requirements.**
+  - R4: fitted 0, measured 0.
+  - R5: the laminar limit is inherited from D78's energy result.
+  - R7: B is invisible (D78 E-d).
+  - R10: free layers equal energy theory (E83.8), so planar free layers have no neutral state.
+  - R11: not attempted.
+- **Risk.** The prediction rests on E83.5. If the judge finds the (u, q) parametrisation or the boundary term wrong, P83 falls and the fallback sets κ_S.
+
+### 9. Check scripts
+
+- `validation/turbmom_d83_exact.py` (`.log` committed): E83.1, E83.2, E83.5 and E83.7, symbolic.
+- `validation/turbmom_d83_validate.py`: §5 V. Its log is committed after this freeze commit.
+- `validation/turbmom_d83_robust.py`: §5 F, S, K0 and K. It is not run until the judge's DERIVATION pass, relayed by the coordinator.
+
+### 10. Constants registry (draft)
+
+The draft is `reports/turbmom_ops/constants/drafts/d83_robust_marginality.json`. It counts:
+- **fitted 0** and **measured 0**;
+- **chosen:**
+  - the operator, L_ev0 or L_ev1;
+  - the certificate class, A83.2;
+  - the natural wall condition;
+  - the pure log layer with ν → 0;
+  - the kill band 0.30-0.50, a screen band and not a constant of the rule;
+- **exact:** the admissible multipliers (E83.5) and the scaling (E83.6);
+- **numerical:** the grids (N, H, yi), the K1 grid, the SVD and bisection tolerances.
+
+κ_S itself would be **derived** only under goal.md conditions (a)-(c). As predicted, it adds nothing beyond D78's κ_E.
+
+### 11. After the test (dated amendment 2026-12-18, after the judge's DERIVATION pass, SOUND WITH LIMITS, and the coordinator's go)
+
+**The run.** `validation/turbmom_d83_robust.py` was run as bookkeeping only, on one core. The log is `.log`, which verify_logs replays OK.
+- Two implementation fixes were made before the run, and neither changes the formulation:
+  - the SVD now uses `full_matrices=False`, because the first attempt crashed allocating a 57596² matrix before computing anything;
+  - the log prints quantities at rounding level as bounds, and gives null vectors a fixed sign, so that it replays across machines.
+- **Part F: HOLDS.** The admissible dimension is 1, with λ ∝ (1, 1, 1), at every oblique k and on K1. It is 2 at α = 0 (λ₂ = λ₃) and 2 at β = 0 (λ₁ = λ₂). The stop rule was not triggered.
+- **Part S.** κ_S = 0.6243 (L_ev0) and 0.5643 (L_ev1) on all three grids, and the bisection agrees.
+- **Part K0.** Φ(λ₁)/(λ₁^½ Φ(1)) − 1 is below 10⁻⁶ in magnitude for both operators, so there is no positive threshold in that class. The value at λ₁ = 10⁻⁶ under L_ev0 was within a factor of about 1.5 of the bound.
+- **P83 (both bands): PASS. Kill rule: fires.**
+
+**Outcome: a paper negative, not an experimental kill** (judge, finding 6: P83 is D78's committed κ_E, and the kill follows from E83.5 before any run).
+
+**What D83 may claim** (judge's wording): within A78.1, A83.1 and A83.2 and the natural wall condition, a static constant-multiplier componentwise certificate gives κ_S = κ_E (0.6243 / 0.5643). Componentwise weights help only within single-direction invariant classes.
+
+**What it may not claim:**
+- that the componentwise structure of the Navier–Stokes nonlinearity cannot fix κ;
+- that E83.2 is the complete lossless family;
+- a blind or experimental kill;
+- that the true robust threshold lies below κ_E.
+
+**Not examined:** derivative-weighted lossless forms, such as helicity ⟨curl u, f⟩. Under D78's natural wall condition the helicity form appears to fail through the y = 0 term. That is the judge's reasoning on paper, not shown here.
+
+**Assumption that broke** (template item 10): A78.3′ with A83.1. With the gradient part of f left free, the componentwise class equals the summed-constraint class at every oblique k (judge finding 1), so the criterion reduces to energy theory, which D78 already judged. Any further attempt along this route must keep structure that A83.1 discards: the gradient part of f, which is fixed by u, or f being quadratic in u. Ledger #106 and #107 are updated.

@@ -1,0 +1,26 @@
+D83 exact consequences (symbolic)
+
+E83.1 componentwise neutrality of the advective term
+  component x: u_i (u.grad)u_i - [div(u u_i^2/2) - (u_i^2/2) div u] = 0
+  component y: u_i (u.grad)u_i - [div(u u_i^2/2) - (u_i^2/2) div u] = 0
+  component z: u_i (u.grad)u_i - [div(u u_i^2/2) - (u_i^2/2) div u] = 0
+
+E83.2 the lossless family is every constant symmetric matrix S (six numbers, not three)
+  u^T S (u.grad)u - [div(u q_S) - q_S div u] = 0
+  y-dependent weight lam(y), component x: remainder = -u(x, y, z)**2*v(x, y, z)*Derivative(lam(y), y)/2
+  remainder + lam'(y) v u^2/2 = 0  (not lossless unless lam' = 0)
+
+E83.5 pressure: which multipliers map divergence-free fields into divergence-free fields
+  check: div A = 0, div B = 0
+  diagonal Lam, oblique kx kz != 0: conditions [I*k_x*k_z*(lambda1 - lambda3), -k_x**2*lambda1 + k_x**2*lambda2 + k_z**2*lambda2 - k_z**2*lambda3] -> [{lambda1: lambda3, lambda2: lambda3}]
+  diagonal Lam, kx = 0: conditions [k_z**2*(lambda2 - lambda3)] -> [{lambda2: lambda3}]
+  diagonal Lam, kz = 0: conditions [k_x**2*(-lambda1 + lambda2)] -> [{lambda1: lambda2}]
+  Lam = I (energy), oblique: conditions left = 0
+  symmetric S, one oblique direction (kx, kz): solution [{s11: k_z**2*s33/k_x**2 + s22*(k_x**2 - k_z**2)/k_x**2, s12: 0, s13: k_z*s22/k_x - k_z*s33/k_x, s23: 0}]
+  S - s I - t n n^T (n = (kz, 0, -kx), t = (S11 - s)/kz^2) = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  symmetric S, two directions (kx, kz) and (qx, qz): solution [{s11: s33, s12: 0, s13: 0, s22: s33, s23: 0}]
+  remainder S - s I, generic directions (kx qz != kz qx): [0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+E83.7 kx = 0: decoupled scale optimisation of the u amplitude
+  argmax s = [sqrt(D_vw)/sqrt(lambda1)], max ratio = sqrt(lambda1)*p/(2*sqrt(D_vw))
+  max ratio / [lam1^(1/2) * (ratio at lam1 = 1)] - 1 = 0

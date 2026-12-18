@@ -1,0 +1,31 @@
+D83: robust (componentwise-lossless) marginality of the log layer
+
+Part F: admissible diagonal multipliers (pressure, E83.5); N 120 H 400
+  alpha 0.0 beta 1.0: singular values / max = 1.00e+00 <1e-10 <1e-10; admissible dimension 2: (+0.000000, +1.000000, +1.000000); (+1.000000, +0.000000, +0.000000)
+  alpha 0.1 beta 1.0: singular values / max = 1.00e+00 9.91e-02 <1e-10; admissible dimension 1: (+1.000000, +1.000000, +1.000000)
+  alpha 0.3 beta 1.0: singular values / max = 1.00e+00 2.90e-01 <1e-10; admissible dimension 1: (+1.000000, +1.000000, +1.000000)
+  alpha 1.0 beta 1.0: singular values / max = 1.00e+00 6.76e-01 <1e-10; admissible dimension 1: (+1.000000, +1.000000, +1.000000)
+  alpha 1.0 beta 0.0: singular values / max = 1.00e+00 <1e-10 <1e-10; admissible dimension 2: (+1.000000, +1.000000, +0.000000); (+0.000000, +0.000000, +1.000000)
+  grid K1: admissible dimension 1: (+1.000000, +1.000000, +1.000000)
+  grid K0: admissible dimension 2: (+0.000000, +1.000000, +1.000000); (+1.000000, +0.000000, +0.000000)
+  E83.5 (admissible set on K1 is the ray lam1 = lam2 = lam3): HOLDS
+
+Part S: kappa_S on K1 (frozen criterion)
+operator ev0
+  N  80 H   200: Phi_lam at alpha/beta 0, 0.1, 0.3, 1.0 = 0.389767 0.388009 0.374858 0.288020; kappa_S = 0.6243 (admissible set = (1, 1, 1))
+  N 120 H   400: Phi_lam at alpha/beta 0, 0.1, 0.3, 1.0 = 0.389767 0.388010 0.374858 0.288020; kappa_S = 0.6243 (admissible set = (1, 1, 1))
+  N 160 H   800: Phi_lam at alpha/beta 0, 0.1, 0.3, 1.0 = 0.389767 0.388010 0.374858 0.288020; kappa_S = 0.6243 (admissible set = (1, 1, 1))
+  bisection on kappa (certificate: weighted P/D < 1 at every k of K1), N 120 H 400: kappa_S = 0.6243
+
+operator ev1
+  N  80 H   200: Phi_lam at alpha/beta 0, 0.1, 0.3, 1.0 = 0.318411 0.317037 0.306657 0.234628; kappa_S = 0.5643 (admissible set = (1, 1, 1))
+  N 120 H   400: Phi_lam at alpha/beta 0, 0.1, 0.3, 1.0 = 0.318411 0.317037 0.306657 0.234628; kappa_S = 0.5643 (admissible set = (1, 1, 1))
+  N 160 H   800: Phi_lam at alpha/beta 0, 0.1, 0.3, 1.0 = 0.318411 0.317037 0.306657 0.234628; kappa_S = 0.5643 (admissible set = (1, 1, 1))
+  bisection on kappa (certificate: weighted P/D < 1 at every k of K1), N 120 H 400: kappa_S = 0.5643
+
+Part K0 (diagnostic, not the criterion): streamwise-constant class alone, lam = (lam1, 1, 1), N 120 H 400
+  ev0: Phi(lam1)/(lam1^(1/2) Phi(1)) - 1 at lam1 1e-6, 1e-4, 1e-2, 1, 10: all |dev| below 1e-6: True; certificate exists for kappa > (lam1^(1/2) Phi(1))^(1/2), e.g. lam1 1e-6: kappa > 0.0197
+  ev1: Phi(lam1)/(lam1^(1/2) Phi(1)) - 1 at lam1 1e-6, 1e-4, 1e-2, 1, 10: all |dev| below 1e-6: True; certificate exists for kappa > (lam1^(1/2) Phi(1))^(1/2), e.g. lam1 1e-6: kappa > 0.0178
+
+kappa_S (K1, N 120 H 400): L_ev0 0.6243, L_ev1 0.5643
+verdict: KILL (kappa_S outside [0.30, 0.50] for both operators)

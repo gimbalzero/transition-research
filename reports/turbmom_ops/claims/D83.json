@@ -1,0 +1,143 @@
+{
+ "id": "D83",
+ "source": "reports/turbmom_derivations.md#D83",
+ "coverage": {
+  "status": "partial",
+  "missing": "E83.3, E83.4, E83.6 and E83.8 are paper arguments; E83.5 is symbolic in the poloidal-toroidal basis, its reduction of the certificate to 'Lam maps V into V' (the (u, q) parametrisation and the boundary term) is paper; the true robust threshold of the feedback class (below the certificate) is not claimed. Judge DERIVATION: SOUND WITH LIMITS (judge/D83_derivation_rev1.md); fixes 1-4 applied. Derivative-weighted lossless forms (helicity) not examined; E83.2 is sufficiency only. P83 pass is bookkeeping, not an experimental test."
+ },
+ "claims": [
+  {
+   "id": "D83.E1",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E83.1: u_i (u.grad) u_i = div(u u_i^2/2) - (u_i^2/2) div u for each component i separately, so each componentwise advective energy integral vanishes for divergence-free fields with the stated boundary conditions.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d83_exact.log",
+     "match": "div\\(u u_i\\^2/2\\) - \\(u_i\\^2/2\\) div u\\] = (?P<v>\\S+)",
+     "text": "0",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "D83.E2",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E83.2: for any constant symmetric S, u^T S (u.grad)u = div(u q_S) - q_S div u (six lossless constraints); a y-dependent weight leaves the non-lossless remainder -lam'(y) v u_i^2/2.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d83_exact.log",
+     "match": "u\\^T S \\(u.grad\\)u - \\[div\\(u q_S\\) - q_S div u\\] = (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d83_exact.log",
+     "match": "remainder \\+ lam'\\(y\\) v u\\^2/2 = (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D83.E5",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E83.5 (exact given A83.1, the gradient part of f left free; judge fix 1): a static multiplier certificate requires Lam to map divergence-free fields into divergence-free fields; a diagonal Lam then must be scalar at any oblique wavevector (lam2 = lam3 at kx = 0, lam1 = lam2 at kz = 0), and a symmetric S must be scalar once two horizontal directions are present (algebra in validation/turbmom_d83_exact.log), so kappa_S = kappa_E."
+  },
+  {
+   "id": "D83.E7",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E83.7: at kx = 0 the weighted ratio with Lam = (lam1, 1, 1) equals lam1^(1/2) times the energy ratio (decoupled u amplitude), so the streamwise-constant class alone has no positive threshold.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d83_exact.log",
+     "match": "\\(ratio at lam1 = 1\\)\\] - 1 = (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D83.V",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "Validation V: the componentwise forms with lam = (1, 1, 1) reproduce D78's log-layer energy Phi (kappa_E 0.6243 L_ev0, 0.5643 L_ev1) within a relative 1e-8 on three grids.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d83_validate.log",
+     "match": "kappa_E from componentwise forms = sqrt\\(Phi\\(alpha 0\\)\\) = (?P<v>{NUM})",
+     "min": 0.564,
+     "max": 0.6245,
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "D83.A781",
+   "kind": "assumption",
+   "statement": "A78.1: the disturbance feels the mean flow's eddy viscosity (L_ev0) or its l^2|S| linearisation (L_ev1)."
+  },
+  {
+   "id": "D83.A783p",
+   "kind": "assumption",
+   "statement": "A78.3': robust marginality: the realised nu_t is the least for which the mean is certified robustly stable against every feedback obeying the componentwise-lossless constraints."
+  },
+  {
+   "id": "D83.A1",
+   "kind": "assumption",
+   "statement": "A83.1: the nonlinearity is represented only by an unknown feedback obeying the lossless constraints; the eddy-viscosity model's own nonlinearity is dropped."
+  },
+  {
+   "id": "D83.A2",
+   "kind": "assumption",
+   "statement": "A83.2: certificate class: S-procedure with static, real, constant multipliers."
+  },
+  {
+   "id": "D83.P83a",
+   "kind": "prediction",
+   "statement": "P83 (L_ev0): kappa_S on K1 equals kappa_E, in [0.6238, 0.6248]; verdict KILL.",
+   "frozen_at": "283c48f8df87f4747e20f479cfee390d11550835",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "κ_S(L_ev0) in [0.6238, 0.6248]",
+   "pass": {
+    "min": 0.6238,
+    "max": 0.6248
+   },
+   "outcome": "pass",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d83_robust.log",
+     "match": "kappa_S \\(K1, N 120 H 400\\): L_ev0 (?P<v>{NUM})",
+     "min": 0.6238,
+     "max": 0.6248,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D83.P83b",
+   "kind": "prediction",
+   "statement": "P83 (L_ev1): kappa_S on K1 equals kappa_E, in [0.5638, 0.5648]; verdict KILL.",
+   "frozen_at": "283c48f8df87f4747e20f479cfee390d11550835",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "κ_S(L_ev1) in [0.5638, 0.5648]",
+   "pass": {
+    "min": 0.5638,
+    "max": 0.5648
+   },
+   "outcome": "pass",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d83_robust.log",
+     "match": "N 120 H 400\\): L_ev0 \\S+, L_ev1 (?P<v>{NUM})",
+     "min": 0.5638,
+     "max": 0.5648,
+     "count": 1
+    }
+   ]
+  }
+ ]
+}
