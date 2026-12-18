@@ -134,7 +134,41 @@ def env_line():
         except ImportError:
             v.append(f"{m} missing")
     c = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    return ", ".join(v) + f", commit {c}"
+    return ", ".join(v + machine()) + f", commit {c}"
+
+
+def machine():
+    """The rounding path: CPU model, numpy's SIMD dispatch targets and the OpenBLAS kernel. Logs of ill-conditioned or
+    cap-limited solves differ between an AVX-512 and an AVX2 machine (reports/turbmom_ops/nightly_drift.md); GitHub
+    runners vary night to night, so every replay record names the one it ran on."""
+    out = []
+    try:
+        with open("/proc/cpuinfo") as f:
+            name = next((l.split(":", 1)[1].strip() for l in f if l.startswith("model name")), "")
+        if name:
+            out.append(f"cpu {' '.join(name.split())}")
+    except OSError:
+        pass
+    try:
+        from numpy._core._multiarray_umath import __cpu_dispatch__, __cpu_features__
+        out.append("numpy simd " + ("/".join(t for t in __cpu_dispatch__ if __cpu_features__.get(t)) or "baseline"))
+    except Exception:
+        pass
+    try:
+        import ctypes
+        import glob
+        import numpy
+        for lib in glob.glob(os.path.join(os.path.dirname(numpy.__file__), os.pardir, "numpy.libs", "*openblas*")):
+            for sym in ("scipy_openblas_get_corename64_", "scipy_openblas_get_corename", "openblas_get_corename64_",
+                        "openblas_get_corename"):
+                fn = getattr(ctypes.CDLL(lib), sym, None)
+                if fn is not None:
+                    fn.restype = ctypes.c_char_p
+                    out.append(f"openblas {fn().decode()}")
+                    return out
+    except Exception:
+        pass
+    return out
 
 
 def pin_mismatches():

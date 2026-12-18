@@ -81,3 +81,14 @@ def test_ci_lanes_cover_selected_logs_once():
         source = (V.ROOT / ".github/workflows" / f"{workflow}.yml").read_text()
         assert "lane: [" + ", ".join(V.LANES) + "]" in source
         assert '--lane "${{ matrix.lane }}"' in source
+
+
+def test_env_line_names_the_rounding_path():
+    """The replay record names the CPU, numpy's SIMD dispatch and the OpenBLAS kernel: logs of ill-conditioned or
+    cap-limited solves depend on them (reports/turbmom_ops/nightly_drift.md)."""
+    line = V.env_line()
+    assert line.startswith("python ") and ", commit " in line
+    m = V.machine()
+    assert any(x.startswith("numpy simd ") for x in m)
+    if Path("/proc/cpuinfo").exists():
+        assert any(x.startswith("cpu ") for x in m)
