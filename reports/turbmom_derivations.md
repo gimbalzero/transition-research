@@ -14009,7 +14009,7 @@ own state while it is solved (goal.md).
 **Not claimed.** That any coefficient of this skeleton is measured, derived or non-fitted. That R1 or R2 would succeed.
 Anything about drag, B or the outer layer.
 
-## D83 (2026-12-18). Can the exact componentwise structure of the nonlinear term (robust marginality under componentwise-lossless constraints) fix the log-layer κ with nothing matched to data? Paper first, helper session `claude/d83-robust-marginality`; Charter 3 of `ideas/scout_2026-12-18.md`, chosen by the owner. Status: READY FOR JUDGE (DERIVATION). Frozen in this commit before any κ_S value is computed. Only the λ = (1, 1, 1) validation may run before the judge's pass.
+## D83 (2026-12-18). Can the exact componentwise structure of the nonlinear term (robust marginality under componentwise-lossless constraints) fix the log-layer κ with nothing matched to data? Paper first, helper session `claude/d83-robust-marginality`; Charter 3 of `ideas/scout_2026-12-18.md`, chosen by the owner. Status: CLOSED, PAPER NEGATIVE (scoped). Judged SOUND WITH LIMITS (`judge/D83_derivation_rev1.md`); fixes 1-4 applied (2ecb1050). Within A78.1, A83.1, A83.2 and the natural wall condition, κ_S = κ_E (0.6243 L_ev0, 0.5643 L_ev1), by E83.5 on paper. The bookkeeping run (§11) matches P83, and it is not an experimental kill. §0 was frozen at a1de1f3 before any κ_S was computed.
 
 ### 0. Freeze
 
@@ -14201,6 +14201,27 @@ The draft is `reports/turbmom_ops/constants/drafts/d83_robust_marginality.json`.
 
 κ_S itself would be **derived** only under goal.md conditions (a)-(c). As predicted, it adds nothing beyond D78's κ_E.
 
-### 11. After the test
+### 11. After the test (dated amendment 2026-12-18, after the judge's DERIVATION pass, SOUND WITH LIMITS, and the coordinator's go)
 
-(empty until the run)
+**The run.** `validation/turbmom_d83_robust.py` was run as bookkeeping only, on one core. The log is `.log`, which verify_logs replays OK.
+- Two implementation fixes were made before the run, and neither changes the formulation:
+  - the SVD now uses `full_matrices=False`, because the first attempt crashed allocating a 57596² matrix before computing anything;
+  - the log prints quantities at rounding level as bounds, and gives null vectors a fixed sign, so that it replays across machines.
+- **Part F: HOLDS.** The admissible dimension is 1, with λ ∝ (1, 1, 1), at every oblique k and on K1. It is 2 at α = 0 (λ₂ = λ₃) and 2 at β = 0 (λ₁ = λ₂). The stop rule was not triggered.
+- **Part S.** κ_S = 0.6243 (L_ev0) and 0.5643 (L_ev1) on all three grids, and the bisection agrees.
+- **Part K0.** Φ(λ₁)/(λ₁^½ Φ(1)) − 1 is below 10⁻⁶ in magnitude for both operators, so there is no positive threshold in that class. The value at λ₁ = 10⁻⁶ under L_ev0 was within a factor of about 1.5 of the bound.
+- **P83 (both bands): PASS. Kill rule: fires.**
+
+**Outcome: a paper negative, not an experimental kill** (judge, finding 6: P83 is D78's committed κ_E, and the kill follows from E83.5 before any run).
+
+**What D83 may claim** (judge's wording): within A78.1, A83.1 and A83.2 and the natural wall condition, a static constant-multiplier componentwise certificate gives κ_S = κ_E (0.6243 / 0.5643). Componentwise weights help only within single-direction invariant classes.
+
+**What it may not claim:**
+- that the componentwise structure of the Navier–Stokes nonlinearity cannot fix κ;
+- that E83.2 is the complete lossless family;
+- a blind or experimental kill;
+- that the true robust threshold lies below κ_E.
+
+**Not examined:** derivative-weighted lossless forms, such as helicity ⟨curl u, f⟩. Under D78's natural wall condition the helicity form appears to fail through the y = 0 term. That is the judge's reasoning on paper, not shown here.
+
+**Assumption that broke** (template item 10): A78.3′ with A83.1. With the gradient part of f left free, the componentwise class equals the summed-constraint class at every oblique k (judge finding 1), so the criterion reduces to energy theory, which D78 already judged. Any further attempt along this route must keep structure that A83.1 discards: the gradient part of f, which is fixed by u, or f being quadratic in u. Ledger #106 and #107 are updated.
