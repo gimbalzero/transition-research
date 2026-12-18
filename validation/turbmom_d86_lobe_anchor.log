@@ -1,0 +1,72 @@
+PART E: exact consequences
+E1  T/U' - (nu + l^2|U'|) = 0  (nu > 0, l real: sign T = sign U')
+E2a temporal erf layer: G(zeta) - exp(-zeta^2)/(2 sqrt(pi)) = 0
+E2a temporal erf layer: G(+oo) = 0, G(-oo) = 0
+E2b spatial layer U = Phi'(y/x): (u u_x + v u_y) + Phi Phi''/x = 0
+E2c plane jet psi = x^(1/2) Phi(y/x): (u u_x + v u_y) + (1/2)(Phi Phi')'/x^2 = 0  (so tau x = -(1/2) Phi Phi': sign of dU/dy on y > 0, zero on the axis)
+E2c small-deficit wake u = U_inf - f(y/x^(1/2))/x^(1/2): U_inf u_x - (U_inf/2)(eta f)'/x^(3/2) = 0  (so tau x = (U_inf/2) eta f > 0 on y > 0, zero on the axis)
+E3a upper edge LEA - today - (c-1)(y_c - y1lo) = 0
+E3b symmetric layer: LEA edge - today's edge with c' = 2c - 1 = 0
+E3b symmetric layer: LEA/today edge from the centre at c = 1.118: 1.105546
+E3c wall jet: LEA - today - (-(c-1) y_m) = 0
+
+E4  boundary layer (tanh)             : sigma.edges Y_hi 0.98633963148128101  LEA Y_hi 0.98633963148128101  bit-equal True
+E4  boundary layer (1/7, flat beyond) : sigma.edges Y_hi 1.0420521742028761  LEA Y_hi 1.0420521742028761  bit-equal True
+E4  wake                              : sigma.edges Y_hi 2.3657980177426663  LEA Y_hi 2.3657980177426663  bit-equal True
+E4  jet with co-flow                  : sigma.edges Y_hi 2.8817535493438413  LEA Y_hi 2.8817535493438413  bit-equal True
+E4  jet, no co-flow                   : sigma.edges Y_hi 2.8817535493438413  LEA Y_hi 2.8817535493438413  bit-equal True
+E4  mixing layer r 0.6 (scorecard start profile): today (-0.128446, 0.128446)  LEA (-0.142002, 0.142002); LEA - today upper 1.355686e-02, (c-1)(y_c - y1lo) 1.355686e-02; lower -1.355686e-02, -(c-1)(y1hi - y_c) -1.355686e-02
+E4  mixing layer r 0.9 (scorecard start profile): today (-0.128446, 0.128446)  LEA (-0.142002, 0.142002); LEA - today upper 1.355686e-02, (c-1)(y_c - y1lo) 1.355686e-02; lower -1.355686e-02, -(c-1)(y1hi - y_c) -1.355686e-02
+E4  wall jet (scorecard start profile): today Y 10851.047  LEA Y 10754.410  LEA - today -96.6363  -(c-1) y_m(interp) -96.6363  relative -0.00891
+
+PART D: sign of dU/dy and of the stress between today's anchor and the 1% point (committed data)
+D1  ZPG Re_theta 0670: y1%/delta99 1.000; dU>0 faces violated 0; min dU+/dy+ on [0, y1%] 7.38e-03; min tau/tau_w on [0, y1%] 0.0637
+D1  ZPG Re_theta 1000: y1%/delta99 1.000; dU>0 faces violated 0; min dU+/dy+ on [0, y1%] 5.42e-03; min tau/tau_w on [0, y1%] 0.0606
+D1  ZPG Re_theta 1410: y1%/delta99 1.000; dU>0 faces violated 0; min dU+/dy+ on [0, y1%] 4.29e-03; min tau/tau_w on [0, y1%] 0.0625
+D1  ZPG Re_theta 2000: y1%/delta99 1.000; dU>0 faces violated 0; min dU+/dy+ on [0, y1%] 3.48e-03; min tau/tau_w on [0, y1%] 0.0670
+D1  ZPG Re_theta 2540: y1%/delta99 1.000; dU>0 faces violated 0; min dU+/dy+ on [0, y1%] 2.88e-03; min tau/tau_w on [0, y1%] 0.0658
+D1  ZPG Re_theta 3030: y1%/delta99 1.000; dU>0 faces violated 0; min dU+/dy+ on [0, y1%] 2.55e-03; min tau/tau_w on [0, y1%] 0.0670
+D1  ZPG Re_theta 3270: y1%/delta99 1.000; dU>0 faces violated 0; min dU+/dy+ on [0, y1%] 2.46e-03; min tau/tau_w on [0, y1%] 0.0681
+D1  ZPG Re_theta 3630: y1%/delta99 1.000; dU>0 faces violated 0; min dU+/dy+ on [0, y1%] 2.33e-03; min tau/tau_w on [0, y1%] 0.0718
+D1  ZPG Re_theta 3970: y1%/delta99 1.000; dU>0 faces violated 0; min dU+/dy+ on [0, y1%] 2.09e-03; min tau/tau_w on [0, y1%] 0.0711
+D1  ZPG Re_theta 4060: y1%/delta99 1.000; dU>0 faces violated 0; min dU+/dy+ on [0, y1%] 2.15e-03; min tau/tau_w on [0, y1%] 0.0771
+D1  ZPG summary: 10 profiles, sign changes of dU/dy on [0, y1%]: 0; min tau/tau_w 0.0606
+D2  APG b1n: 157 profile stations; faces with dU < 0 on [0, y1%]: 0
+D2  APG b2n: 157 profile stations; faces with dU < 0 on [0, y1%]: 0
+D2  APG m13n: 157 profile stations; faces with dU < 0 on [0, y1%]: 0
+D2  APG m16n: 157 profile stations; faces with dU < 0 on [0, y1%]: 0
+D2  APG m18n: 157 profile stations; faces with dU < 0 on [0, y1%]: 0
+D2  APG summary: 785 stations, faces with dU < 0 on [0, y1%]: 0; min tau/tau_w on [0, y1%] 4.99e-05 (nodes with tau < 0: 0); profile top / y1% min 1.017
+D3  plane jet SHL31: U/U_c tabulated to y/y_1/2 2.30 (U/U_c 0.059; the 1% point is beyond the table); faces with dU > 0: 0; u'v' on (0, 1.80]: min 0.00555, sign changes 0
+D4  plane wake WCM86 eq 4.1: f' < 0 on (0, x1%] at all 2239 faces: True; x1%/L0 2.240; closure-free stress xi f > 0 there: True
+D5  round jet: no non-held-out measured profile is committed (HCG 1994 is held out and was not read); the closure-free stress f int_0^xi f xi' dxi' / xi > 0 for any f > 0 (E2c, paper)
+D6  Mehta r 0.5: 8 stations; faces with dU* < 0 between the 1% points: 14, largest drop 0.0257 (units of U1 - U2), stations with a drop > 0.02: 1; min stress/max between them +0.007
+D6  Mehta r 0.6: 8 stations; faces with dU* < 0 between the 1% points: 6, largest drop 0.0113 (units of U1 - U2), stations with a drop > 0.02: 0; min stress/max between them +0.006
+D6  Mehta r 0.7: 8 stations; faces with dU* < 0 between the 1% points: 9, largest drop 0.0592 (units of U1 - U2), stations with a drop > 0.02: 1; min stress/max between them -0.191
+D6  Mehta r 0.8: 8 stations; faces with dU* < 0 between the 1% points: 20, largest drop 0.0977 (units of U1 - U2), stations with a drop > 0.02: 2; min stress/max between them -0.323
+D6  Mehta r 0.9: 8 stations; faces with dU* < 0 between the 1% points: 29, largest drop 0.2271 (units of U1 - U2), stations with a drop > 0.02: 5; min stress/max between them -0.568
+D7  wall jet (ERCOFTAC C055): x/b, y_m/y_1/2, y_0/y_m (total-stress zero), y1%/y_1/2, y_m/y1%, y_0/y1%
+D7  x/b   40: y_m/y_1/2 0.159  y_0/y_m 0.802  y1%/y_1/2 2.056  y_m/y1% 0.0776  y_0/y1% 0.0622
+D7  x/b   70: y_m/y_1/2 0.123  y_0/y_m 0.985  y1%/y_1/2 2.536  y_m/y1% 0.0486  y_0/y1% 0.0479
+D7  x/b  100: y_m/y_1/2 0.220  y_0/y_m 0.493  y1%/y_1/2 2.363  y_m/y1% 0.0929  y_0/y1% 0.0458
+D7  x/b  150: y_m/y_1/2 0.155  y_0/y_m 0.669  y1%/y_1/2 3.397  y_m/y1% 0.0457  y_0/y1% 0.0306
+D7  x/b  200: y_m/y_1/2 0.148  y_0/y_m 0.655  y1%/y_1/2 2.504  y_m/y1% 0.0592  y_0/y1% 0.0388
+
+PART P: prediction inputs (frozen-shape first-order response, assumption A86.2; no solver)
+P1  erf layer r 0.6: edges today (-1.8391, 1.8391)  LEA (-2.0332, 2.0332)  [units zeta = sqrt(pi) delta_omega^-1]; centre length LEA/today 1.1055
+P1  erf layer r 0.6: spatial closure-free stress min/max between the 1% points +0.0571
+P1  erf layer r 0.6: frozen-shape S_LEA/S_today, 10-90% points: temporal G 1.2626  spatial G 1.2626; uniform reading (centre ratio)^2 1.2222
+P1  erf layer r 0.9: edges today (-1.8391, 1.8391)  LEA (-2.0332, 2.0332)  [units zeta = sqrt(pi) delta_omega^-1]; centre length LEA/today 1.1055
+P1  erf layer r 0.9: spatial closure-free stress min/max between the 1% points +0.0649
+P1  erf layer r 0.9: frozen-shape S_LEA/S_today, 10-90% points: temporal G 1.2626  spatial G 1.2626; uniform reading (centre ratio)^2 1.2222
+P1  Mehta r 0.5: measured -u'v' (x >= 73 cm, 6 stations): frozen-shape S_LEA/S_today 1.2619-1.3402
+P1  Mehta r 0.6: measured -u'v' (x >= 73 cm, 6 stations): frozen-shape S_LEA/S_today 1.2617-1.2621
+P1  Mehta r 0.7: measured -u'v' (x >= 73 cm, 6 stations): frozen-shape S_LEA/S_today 1.2618-1.2627
+P1  Mehta r 0.8: measured -u'v' (x >= 73 cm, 6 stations): frozen-shape S_LEA/S_today 1.2613-1.2642
+P1  Mehta r 0.9: measured -u'v' (x >= 73 cm, 6 stations): frozen-shape S_LEA/S_today 1.2625-1.2654
+P2  wall jet, frozen-shape S_LEA/S_today over the outer lobe y_m..y_1/2 (measured total stress, x/b 70-200):
+P2  x/b 70: a = y_m (strain sign): edge -0.0051, S ratio 0.9977 (edge bound alone 0.9975); a = y_0 (stress sign): edge -0.0051, S ratio 0.9978 (edge bound alone 0.9975)
+P2  x/b 100: a = y_m (strain sign): edge -0.0098, S ratio 0.9942 (edge bound alone 0.9942); a = y_0 (stress sign): edge -0.0048, S ratio 0.9972 (edge bound alone 0.9972)
+P2  x/b 150: a = y_m (strain sign): edge -0.0048, S ratio 0.9984 (edge bound alone 0.9984); a = y_0 (stress sign): edge -0.0032, S ratio 0.9989 (edge bound alone 0.9989)
+P2  x/b 200: a = y_m (strain sign): edge -0.0062, S ratio 0.9969 (edge bound alone 0.9969); a = y_0 (stress sign): edge -0.0041, S ratio 0.9980 (edge bound alone 0.9980)
+P2  model y_m/y_1/2 0.117 with measured y1%/y_1/2 2.363-3.397: edge shift -0.0036 to -0.0052

@@ -20,6 +20,7 @@ Columns:
 - **PDF**: whether the PDF is in the Drive folder. Left as `?` for the parent to fill in.
 
 | Abid1991 | Abid, R., Speziale, C. G. & Thangam, S. (1991). Application of a new k-τ model to near wall turbulent flows. AIAA Paper 91-0614 | doi? | prior_art (I16), via Menter ref. 27; not read | wanted |
+| Angenent1988 | Angenent, S. (1988). The zero set of a solution of a parabolic equation. J. reine angew. Math. 390, 79–96 | 10.1515/crll.1988.390.79 | D86 E86.5 (zero-number property, paper argument); record only, not read | wanted |
 | Beneddine2016 | Beneddine, S., Sipp, D., Arnault, A., Dandois, J. & Lesshafft, L. (2016). Conditions for validity of mean flow stability analysis. J. Fluid Mech. 798, 485–504 (abstract only) | 10.1017/jfm.2016.331; HAL hal-01445633 | prior_art (stability attempt 2, KH width) | ? |
 | Bernal1981 | Bernal, L. P. (1981). The coherent structure of turbulent mixing layers. PhD thesis, Caltech (snippet only) | https://thesis.library.caltech.edu/3228/ | prior_art (stability attempt 2, KH width) | ? |
 | BernardHandler1990 | Bernard, P. S. & Handler, R. A. (1990). Reynolds stress and the physics of turbulent momentum transport. J. Fluid Mech. 220, 99–124 | 10.1017/S0022112090003202; https://terpconnect.umd.edu/~bernard/research/bernardhandler.pdf | prior_art (I13) | in Drive (2026-12-12) |

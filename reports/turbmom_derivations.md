@@ -15274,7 +15274,7 @@ peak (then l = κ D min(d τ̂^p, ·) is set by the second argument).
    - (d) the solver, base grid, inflow, convergence test, and which negative-to-positive C_f crossing is x_r (a
      corner vortex can add crossings; k-ω shows three).
 
-## D86 (2026-12-18). Can the Principle's three-way edge anchor (D85 finding A-1, ledger #119) be replaced by one definition, the far end of the one-signed shear-stress lobe that reaches the stream, with c = 1.118 and the 1% level unchanged? Paper first, helper session `claude/d86-lobe-end-anchor`; candidate C1 of `ideas/inventor/2026-12-18_label_free_edge.md`; prior art N1 (`prior_art_reports/edge_lobe_anchor_before.md`; the idea is Morel, Torda & Bradshaw 1973's). Status: OPEN (§0 frozen).
+## D86 (2026-12-18). Can the Principle's three-way edge anchor (D85 finding A-1, ledger #119) be replaced by one definition, the far end of the one-signed shear-stress lobe that reaches the stream, with c = 1.118 and the 1% level unchanged? Paper first, helper session `claude/d86-lobe-end-anchor`; candidate C1 of `ideas/inventor/2026-12-18_label_free_edge.md`; prior art N1 (`prior_art_reports/edge_lobe_anchor_before.md`; the idea is Morel, Torda & Bradshaw 1973's). Status: READY FOR THE JUDGE (DERIVATION mode). §0 frozen at 507d165. Item 9′ (§4) replaces the three-way anchor by one definition (A-1 removed on the chord; the stretch about the lobe end is chosen, A86.1). Identical by construction: parallel rows, marched boundary layers (ZPG, APG) and wake on monotone states, similarity jets and wake (closure-free). Moves: mixing layers r 0.6, 0.9 (P86b: S × 1.11-1.53, both into the band) and the wall jet (P86c: edge −0.3% to −1.0%, S × 0.988-0.999, still under). No solver run, nothing fitted, no held-out data read.
 
 ### 0. Freeze: question, success and failure (committed before the derivation; later sections change it only by a marked, dated amendment)
 
@@ -15313,3 +15313,242 @@ construction, and on which does it move the edge? (iii) What does it predict, bl
 vault, the HCG round jet, the Moser-Rogers-Ewing wake, the Rogers-Moser mixing layer, the Johansson wake, the duct and
 the annulus. The inventor's screen numbers are screen-grade and are not cited as evidence; every number used here is
 recomputed by the check script. No benchmark, scorer or default is changed.
+
+### 1. Question and literature
+
+The question is §0's. What is already known:
+- **The idea is published (N1).** Morel, Torda & Bradshaw (1973, NASA SP-321, pp. 549-559; read by the prior-art
+  check, `prior_art_reports/edge_lobe_anchor_before.md`) state Bradshaw's interaction hypothesis: there are two
+  "simple" layers, the boundary layer and the mixing layer; a jet, a wake or a wall jet is two simple layers that meet
+  at the velocity extremum. The mixing layer's thickness spans its whole width (between the points where τ = 0.05 τ_m)
+  and one length constant serves the mixing layer and the jets and wakes. The anchor of D86 is that classification
+  used as the stretch point of the Principle's 1%-velocity edge. Rudy & Bushnell (1973) measured two-dimensional
+  shear layers across their whole width and jets and wakes from the axis, as a per-class choice. Not found in the
+  literature: the lobe end as the anchor of a c-stretched 1% edge with one c for wall, jet, wake and mixing layer.
+- **The candidate.** Inventor report `ideas/inventor/2026-12-18_label_free_edge.md`, candidate C1 (screen-grade; its
+  numbers are not used here, every number below is recomputed by `validation/turbmom_d86_lobe_anchor.py`).
+- **What the log says.** D85 E85.8: the anchor matters only because c ≠ 1. D85 Part B: no integral width gives one c
+  for wall and free layers. D55 E1: in every self-similar row, l → a l gives S → a² S. G6 of
+  `principle_failure_map.md`: the mixing layers r 0.6 and 0.9 sit 3% under their band, with D55's needed factor
+  1.017-1.377. D64: the interface edge with one c fails the mixing layer.
+- **Zero number.** For a linear, uniformly parabolic equation in one space variable, the number of sign changes of the
+  solution does not increase in time (Angenent 1988, J. reine angew. Math. 390, 79-96; record only, not read here;
+  registered as wanted). Used in E86.5 as a paper argument only.
+
+### 2. Governing equations and the object being changed
+
+Thin-layer mean momentum along the chord (D85 A85.2; exact on every 1-D row the drivers solve):
+u ∂u/∂x + v ∂u/∂y = −dp/dx/ρ + ∂τ/∂y, ∂u/∂x + ∂v/∂y = 0, with the model's total stress τ = (ν + ν_t) ∂u/∂y,
+ν_t = l²|∂u/∂y| ≥ 0 (D85 item 1). The object changed is D85 item 9 (today's edge, `sigma.edges`):
+Y = a + c(y_1% − a) on each chord side that faces a stream, with y_1% the 1% point of max|U − U_s| and the anchor a a
+three-way split: the owning wall, else the interior extremum of U, else the halfway point between the stream values
+(#119). Everything else in PT (items 1-8, 7a) and the frozen set `principle-c1` (κ 0.401, A 25.2, p 0.639, q 0.352,
+c 1.118) stays as it is.
+
+### 3. Exact consequences (checked in `validation/turbmom_d86_lobe_anchor.py`, `.log`)
+
+- **E86.1 (the model's stress lobes are strain lobes).** With ν > 0 and l real, τ/(∂u/∂y) = ν + l²|∂u/∂y| > 0, so the
+  sign of the model's stress is the sign of ∂u/∂y at every point (log E1, symbolic). A lobe of the model's stress is
+  therefore a lobe of the strain, and it is fixed by the mean velocity alone. In particular, at a converged state the
+  model's stress vanishes exactly where ∂u/∂y does (the wall jet's velocity maximum), whatever the measured stress does.
+- **E86.2 (closure-free stress of the self-similar scored types; the lobe ends follow from the balance).** Integrating
+  the thin-layer balance with the similarity form gives the stress from the mean profile alone:
+  - temporal mixing layer, F = (U − U_lo)/ΔU of ζ: τ ∝ G(ζ) = −∫_{−∞}^ζ ζ′F′dζ′, with G(±∞) = 0 (momentum) and
+    G′ = −ζF′. For monotone F, G rises for ζ < 0 and falls for ζ > 0, so G > 0 across the whole layer. For the erf
+    profile G = e^{−ζ²}/(2√π) (log E2a, symbolic);
+  - spatial mixing layer, U = Φ′(η), η = y/x: u u_x + v u_y = −ΦΦ″/x (log E2b, symbolic), so dτ/dη = −ΦΦ″. For
+    Φ″ = F′ > 0 and Φ′ = U > 0 (velocity ratio r ≥ 0), Φ has one zero (the dividing streamline), τ rises below it
+    and falls above it, and τ(±∞) = 0, so τ > 0 across the whole layer. Witness on the erf shape at r 0.6 and 0.9:
+    min/max of τ between the 1% points +0.057 and +0.065 (log P1);
+  - plane jet, ψ = x^{1/2}Φ(y/x): τx = −½ΦΦ′ (log E2c, symbolic), zero on the axis and of the sign of ∂u/∂y on each
+    side; small-deficit wake: τx = ½U_∞ηf (log E2c), zero on the axis, one sign on each side; round jet: the relation
+    of `sigma._shoot_f` (D85 §5), zero on the axis, one sign on each side for f > 0;
+  - wall layer: τ(0) = τ_w, the chord's end.
+
+  So in every scored self-similar type the connected one-signed stress region that reaches a stream is fixed by the
+  mean momentum balance alone: wall to edge (wall layer), axis to edge (jet, wake), and the whole layer from one stream
+  to the other (mixing layer). Today's three anchors are three readings of that one object, except the mixing layer's
+  halfway point, which is not a lobe end: there the stretch acts on half the lobe.
+- **E86.3 (edge algebra; log E3, symbolic).**
+  - Two streams: Y_hi(LEA) − Y_hi(today) = (c − 1)(y_c − y_1%,lo) > 0 and, by the mirror statement,
+    Y_lo(LEA) − Y_lo(today) = −(c − 1)(y_1%,hi − y_c) < 0: each edge moves outward by (c − 1) times the opposite
+    half-width.
+  - A layer symmetric about its halfway point (half-width h between y_c and each 1% point): Y − y_c = (2c − 1)h, which
+    is today's rule with c replaced by c′ = 2c − 1 = 1.236. The edge distance from the centre grows by
+    (2c − 1)/c = 1.1055.
+  - Wall jet: Y(LEA) − Y(today) = −(c − 1)y_m (E85.8 with a = y_m).
+- **E86.4 (closure-free identity of the similarity rows).** In `sigma.similarity` the edge is c × the 1% point about the
+  axis. For f > 0 on (0, x_1%], E86.2 gives a stress of one sign there, and by E86.1 ∂f/∂ξ has that sign, so the lobe
+  that reaches x_1% ends at the axis: the LEA anchor is the axis, the same number the code uses. This holds for any
+  state the similarity solver visits with f > 0 inside its 1% point, which is true by the definition of that point
+  for a profile with its maximum on the axis.
+- **E86.5 (marched rows: the lobe count does not grow; paper argument, not machine-checked).** With w = ∂u/∂y and
+  continuity, the thin-layer equation gives u ∂w/∂x + v ∂w/∂y = ∂²(D w)/∂y² with D = ν + ν_t ≥ ν > 0. Where u > 0
+  this is uniformly parabolic in w with the coefficients of the solution, so by the zero-number property (Angenent
+  1988) the number of sign changes of w along the chord does not increase with x. Consequences for the scored
+  marched rows, whose start profiles are monotone (mixing layer: tanh; boundary layers: DNS or LES profiles, D1, D2) or
+  have one interior maximum (wall jet, `scorecard._job`): the mixing layer stays one lobe, so a = the other side's 1%
+  point at every station; an attached boundary layer stays one lobe, so a = the wall; the wall jet keeps its one zero
+  at y_m. This argument covers the continuous equations only. Whether the discrete march keeps the sign structure at
+  every station is what the decisive replay checks (§7, step 1).
+- **E86.6 (the discrete rule reproduces today's anchor where it should; log E4).** The discrete anchor (`lea_edges`,
+  written from §4) against `sigma.edges`: bit-equal on monotone boundary-layer profiles (two shapes), the wake, and the
+  jet with and without co-flow. On the scorecard's mixing-layer start profile at r 0.6 and 0.9 it differs exactly by
+  E86.3 (±1.355686·10⁻²). On the scorecard's wall-jet start profile it differs by exactly −(c − 1)y_m, with y_m the
+  interpolated maximum (−0.89% of the edge).
+
+### 4. The rule (item 9′) and its closure assumptions
+
+**Item 9′ (replaces item 9's anchor; the 1% point, c and "faces a stream" are unchanged).** On each chord side that
+faces a stream, y_1% is item 9's 1% point. The active segment of the chord is the part between the two 1% points when
+both sides face a stream, else between the chord's end (a wall or the far end through an axis) and y_1%. The lobe of
+that side is the connected part of the active segment, containing y_1%, on which s = t·A·n (D85 A85.6: t, n the
+singular vectors at the chord's origin, held fixed along it; s = ∂U/∂y on every 1-D row) does not take the opposite
+sign. Its far end a is the first of: a sign change of s (located at the extremum of U, interpolated as below), the
+chord's end at a wall, or the other side's 1% point. Then Y = a + c(y_1% − a).
+
+Discrete rule (registry `numerical`): a face increment with |Δu| ≤ 10⁻⁹ max|Δu| counts as zero and does not end a
+lobe; at a sign change, a is the vertex of the parabola in ln y through the extremum node and its two neighbours
+(`walljet.ym_interp`, the scorer's own operator), or the node itself where y ≤ 0 or the parabola is not concave.
+
+What item 9′ removes: the case split. The wall, the axis and the mixing layer's far side are no longer named; they
+appear only as where a lobe ends (a chord end, a sign change, the active segment's end). In a field the axis is not
+special: the chord continues through it and s changes sign there. What it keeps: "faces a stream" is read from the
+chord end's boundary type (wall, symmetry, free stream), as in item 9. In internal flows that reading is D85's fork
+(§11.4, readings A and B), and item 7a off the chord stays OPEN (D85 §12.3). The quiescence detector C3 of the inventor
+report would decide "faces a stream" label-free; it is not adopted here, because no scored row needs it (every scored
+external row has a free-stream boundary) and it would bring in the ray traction of A85.2.
+
+**Answer to §0 (i).** Partly. The object, the one-signed stress lobe and its ends, follows from the thin-layer
+momentum balance with no closure (E86.1, E86.2). The use of its far end as the stretch point is a choice (A86.1), the
+interaction hypothesis of Morel, Torda & Bradshaw. Per §0's third failure clause the anchor is labelled chosen.
+
+**Closure assumptions (ledger #121-#123).**
+
+| # | Assumption | Physics | Where it should fail |
+|---|---|---|---|
+| A86.1 | The edge is stretched about the far end of the lobe that reaches the stream: Y − a = c × the lobe's velocity-level length, one c for every lobe | Bradshaw's interaction hypothesis: each one-signed stress lobe is one momentum-exchange layer; c measures how far its eddies reach beyond its 1% point | lobes that interact across their common end (the wall jet's inner and outer layers, whose measured stress zero lies below y_m; a near-field mixing layer that still carries the splitter-plate wake, D6); separated flow, where the lobe reaching the core ends near the reversed-flow velocity minimum |
+| A86.2 | The change of the spreading rate S of a row that moves is f times its frozen-shape first-order estimate, f in [0.5, 2] | first-order response at fixed shape (D55 A63 form: S = [∫√G/Λ]⁻² over the 10-90% points, G the stress shape); the shape's own response is not computed | when the profile's 1% point moves with the edge (the edge is a level-set functional of the shape it sets: inventor note, not derived here); #70: frozen-shape estimates are not bounds |
+| A86.3 | The discrete march keeps the sign structure of ∂u/∂y that E86.5 gives the continuous equations | zero-number property; implicit monotone discretisation | a non-monotone discrete scheme; separation (τ_w < 0) or a counter-gradient start profile |
+
+### 5. Which rows are identical and which move
+
+| Rows | Today's anchor | LEA anchor | Status | Basis |
+|---|---|---|---|---|
+| parallel wall rows (26) | none (no stream) | none | identical by construction | item 9′ acts only on stream-facing sides |
+| ZPG boundary layers, marched | wall | wall | identical on every state with ∂u/∂y > 0 from the wall to y_1% | E86.5, A86.3; data: 10 DNS profiles, 0 sign changes, min τ/τ_w 0.061 on [0, y_1%] (D1) |
+| APG boundary layers, marched | wall | wall | the same | data: 785 LES profiles (5 cases), 0 faces with Δu < 0, 0 nodes with τ < 0 on [0, y_1%] (D2) |
+| plane jet, round jet, plane wake (similarity) | axis | axis | identical, closure-free | E86.4; data: SHL31 monotone and u′v′ one-signed over its table (D3); WCM86 eq. 4.1 wake shape monotone, stress ξf > 0 (D4); round jet: no non-held-out profile, E86.2 only (D5) |
+| marched wake (`wake_march`) | axis | axis | identical on every state monotone on (0, y_1%] | E86.5, A86.3 |
+| mixing layers r 0.6, 0.9 (and r 0, not converged) | halfway point | the other side's 1% point | **move**: each edge moves outward by (c − 1) × the opposite half-width; ×1.1055 from the centre on a symmetric layer | E86.3, E86.6 |
+| wall jet, S and y_m/y_½ | wall | velocity maximum y_m | **move**: edge −(c − 1)y_m | E86.3, E86.6 |
+| separated rows (no Principle solver) | reading B: no edge; reading A: OPEN | reading B: no edge | P3rB unchanged; P3rA stays OPEN | D85 §12.9 |
+
+The k-ω and S-A columns are untouched. The co-flow mixing-layer r_m rows (opt-in, Rogers-Moser target, held out) also
+move; no prediction is made for them and their data were not read.
+
+Mehta's measured profiles (D6) are monotone between the 1% points at r 0.6 (largest drop 0.011 ΔU, noise level),
+but not at r 0.7-0.9: drops up to 0.06, 0.10 and 0.23 ΔU and a stress of the opposite sign (to −0.57 of its maximum),
+the splitter-plate wake the paper reports. On such a profile item 9′ anchors each edge at the wake's velocity minimum,
+not at the other stream's 1% point. The scored rows start from a monotone tanh profile and do not carry that wake.
+
+### 6. Constants (draft registry `constants/drafts/d86_lobe_anchor.json`)
+
+| Item | Value | Label | Source |
+|---|---|---|---|
+| κ, A, p, q, c, damping exponent | 0.401, 25.2, 0.639, 0.352, 1.118, ½ | fitted (`principle-c1`), unchanged | constants/principle.json |
+| edge level: 1% of max\|U − U_s\| | 0.01 | chosen, unchanged | item 9 |
+| anchor: far end of the lobe that reaches the stream (item 9′) | — | chosen (A86.1) | replaces the three-way split (#119) |
+| sign object: s = t·A·n (strain), not the ray traction τ_F | — | chosen; equal to the model's stress sign (E86.1) | the τ_F variant needs A85.2 and gives the same anchor on a converged model state |
+| lobe truncated at the other side's 1% point | — | chosen | the active segment of item 9′ |
+| zero-increment threshold | 10⁻⁹ | numerical | as the 10⁻⁹ threshold of `sigma.parallel` |
+| extremum location: parabola in ln y (`walljet.ym_interp`) | — | numerical | the scorer's own operator for y_m |
+| frozen-shape realized fraction f (prediction only) | 0.5-2 | chosen (A86.2) | not a rule constant |
+
+No fitted number is added. D86 changes no constant.
+
+### 7. Prediction (frozen, blind; no solver is run on item 9′)
+
+Object frozen: PT with item 9′ in place of item 9's anchor, `principle-c1` unchanged, run through today's drivers and
+today's scorer pipeline (the same grids, steps and extrapolation as the committed values).
+
+**P86a (identity).** Every row marked identical in §5 gives the committed value bit for bit. A bit difference on such a
+row is an implementation fault or a failure of A86.3 on that row (then the station where the sign structure breaks
+is reported), not a test of the law.
+
+**P86b (mixing layers r 0.6 and 0.9).** Inputs (log P1): frozen-shape factor S_LEA/S_today over the 10-90% points
+1.2626 (erf shape, temporal and spatial closure-free stress) and 1.2613-1.2654 (Mehta's measured stress shapes at
+x ≥ 73 cm, r 0.6-0.9; r 0.5 up to 1.340 at one station); uniform reading (centre length ratio)² 1.2222. The
+first-order change is therefore Δ = 0.222-0.265.
+- Prediction (A86.2, f in [0.5, 2]): R = S_LEA/S_today in [1.111, 1.531] on each row, so S(r 0.6) in 0.0647-0.0891
+  and S(r 0.9) in 0.0644-0.0888 (today 0.0582 and 0.0580).
+- Mark: both rows move inside their band 0.06-0.11 (today both just under).
+- Uncertainties, kept apart: prediction, the f range of A86.2 (the interval above) and the spread of the frozen-shape
+  readings (0.222-0.265); measurement spread, the band 0.06-0.11 itself (inter-experiment spread of the measured
+  spreading rate, as committed for the rows); numerical, 2% (the project's two-grid criterion on each run; the
+  committed values are CONVERGED under R106/R113).
+- **Falsified if**, after the two-grid check, R < 1.09 or R > 1.56 on either row (the interval widened by the 2%
+  numerical error); and the mark prediction fails if either row lands outside 0.06-0.11 by more than 2%. A run giving
+  R ≤ 1 refutes the sign as well.
+- Blindness: no run of item 9′ exists. Mehta's data were read by the inventor's screen and here (SEEN, §9); the
+  mixing-layer rows' own target band and today's values were known. The Rogers-Moser mixing layer (held out) was not
+  read.
+- S:mix0 (r 0): no prediction (not converged, FLOOR and GRID items of R113 F7).
+
+**P86c (wall jet).** Inputs (logs E4, D7, P2): edge change −(c − 1)y_m/(c·y_1%): −0.36% to −0.52% with the model's own
+y_m/y_½ = 0.117 and measured y_1%/y_½ 2.36-3.40; −0.89% on the scorecard's start profile; −0.48% to −0.98% on the
+measured stations x/b 70-200. Frozen-shape S factor over the outer lobe y_m-y_½ (measured total stress): 0.9942-0.9984.
+- Prediction: edge −0.3% to −1.0%; S_LEA/S_today in [0.988, 0.9992] (A86.2 on Δ = −0.0058 to −0.0016); S:wall_jet
+  stays under its band 0.073-0.081; ym:wall_jet: no mark change, no magnitude (its value is not grid-converged).
+- Uncertainties: prediction as stated; measurement spread, the bands; numerical, 2% (not audited under R106).
+- Falsified if, after the two-grid check, S_LEA/S_today < 0.968 or > 1.019, or S:wall_jet enters its band. The change
+  is smaller than the numerical error, so P86c is a bound, not a measurement of the effect.
+
+**Decisive test (not run).** (1) Implement item 9′ in `sigma.edges` behind an option (default unchanged), replay
+every row of §5 marked identical and compare bits with the committed logs; log the anchor at every station of every
+marched row (A86.3). (2) Run S:mix0.6 and S:mix0.9 with the option on, through the committed scorer pipeline on its
+two grids, and S:wall_jet and ym:wall_jet on two grids. (3) Score P86a-P86c. SU2 (R11) needs the field form of item 9′
+on chords, which inherits D85's OPEN item 7a.
+
+### 8. What the wall jet loses
+
+- Identity: the wall jet is the one wall-bounded row that moves. Its edge is no longer stretched from the wall but
+  from its velocity maximum, so it shortens by (c − 1)y_m, −0.3% to −1.0%.
+- Score: first-order, S falls by 0.2-0.6% (P2), further under its band (today −4.9%); the frozen-shape bound says the
+  row cannot be helped by this anchor.
+- Physics it cannot see: the measured outer stress lobe begins at the stress zero y_0, below y_m (y_0/y_m 0.49-0.80
+  at x/b 40, 100-200, about 0.99 at x/b 70; noisy LDV gradients, D7). By E86.1 the model's own stress vanishes at y_m,
+  so the stress-sign variant of the anchor (τ_F) would also give y_m on a converged model state and gives the wall jet
+  nothing back. A86.1 is strained here: the inner and outer lobes of a wall jet interact across their common end
+  (Morel, Torda & Bradshaw's overlap), which a single stretch per lobe ignores.
+- What it gains: one rule. Today's wall jet shares the wall anchor with the boundary layer; under item 9′ its outer
+  layer is anchored like a jet's half, which is the interaction picture.
+
+### 9. SEEN
+
+Before §3-§8: D85 (text, judge and referee reports by title), the inventor report (including its screen numbers,
+which were not used), the prior-art report, `principle_failure_map.md` (the row values and bands), D55 E1, the code
+(`sigma.edges`, `sigma.march.geometry`, `sigma.similarity`'s edge, `scorecard._job` for the mixing layer and the wall
+jet, `walljet.ym_interp`), and the data read by the check script: `data/bl_dns`, `data/apg_bl_dns`,
+`data/free_shear_agard/SHL31_planejet.dat`, `data/plane_wake_wygnanski1986` (README, eq. 4.1),
+`data/mixing_layer_mehta1991` (C01-C05), `data/wall_jet_ercoftac` (tables 5-9). Not read: the vault, HCG (SHL30), the
+Moser-Rogers-Ewing wake, the Rogers-Moser mixing layer, the Johansson wake, the duct, the annulus. No run of item 9′,
+and no run of any solver, was made in D86.
+
+### 10. Unresolved
+
+- Whether the realized mixing-layer response lies in A86.2's range: only the decisive run decides it. The frozen-shape
+  estimate ignores that the 1% point is itself a functional of the shape the edge sets.
+- Whether the discrete march keeps the sign structure at every station (A86.3): the replay of §7 step 1 checks it.
+- Item 9′ off the chord (2-D, 3-D, SU2) inherits D85's OPEN item 7a and the internal-flow fork; the quiescence
+  detector C3 is a candidate for the latter, not adopted.
+- What item 9′ does on the near-field mixing layer with a splitter-plate wake (D6): it anchors at the wake minimum; no
+  scored row tests it.
+- The jets' excess (G5) is untouched: their anchor does not move.
+
+### 11. After the test
+
+Not yet run. If P86a fails on a row, name the station where the lobe structure changes (A86.3) or the implementation
+fault. If P86b fails low (R < 1.09), A86.2 broke: the shape absorbs the edge change; if it fails high, the same
+assumption broke the other way. If P86c fails, A86.2 does not hold for the wall jet's two-lobe structure (A86.1
+strained).
