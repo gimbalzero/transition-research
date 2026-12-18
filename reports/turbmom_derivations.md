@@ -15274,7 +15274,7 @@ peak (then l = κ D min(d τ̂^p, ·) is set by the second argument).
    - (d) the solver, base grid, inflow, convergence test, and which negative-to-positive C_f crossing is x_r (a
      corner vortex can add crossings; k-ω shows three).
 
-## D86 (2026-12-18). Can the Principle's three-way edge anchor (D85 finding A-1, ledger #119) be replaced by one definition, the far end of the one-signed shear-stress lobe that reaches the stream, with c = 1.118 and the 1% level unchanged? Paper first, helper session `claude/d86-lobe-end-anchor`; candidate C1 of `ideas/inventor/2026-12-18_label_free_edge.md`; prior art N1 (`prior_art_reports/edge_lobe_anchor_before.md`; the idea is Morel, Torda & Bradshaw 1973's). Status: JUDGED SOUND WITH LIMITS (`judge/D86_derivation.md`); amendment 1 (§12, owner decision) re-frozen, READY FOR THE JUDGE on §12. §12 replaces P86b by P86b′ (A67 response, R 1.547-2.070, mark not predicted) and P86c by P86c′ (same-grid sign), adds the rival test P86d and the 1% dip tolerance. §0 frozen at 507d165. Item 9′ (§4) replaces the three-way anchor by one definition (A-1 removed on the chord; the stretch about the lobe end is chosen, A86.1). Identical by construction: parallel rows, marched boundary layers (ZPG, APG) and wake on monotone states, similarity jets and wake (closure-free). Moves: mixing layers r 0.6, 0.9 (P86b: S × 1.11-1.53, both into the band) and the wall jet (P86c: edge −0.3% to −1.0%, S × 0.988-0.999, still under). No solver run, nothing fitted, no held-out data read.
+## D86 (2026-12-18). Can the Principle's three-way edge anchor (D85 finding A-1, ledger #119) be replaced by one definition, the far end of the one-signed shear-stress lobe that reaches the stream, with c = 1.118 and the 1% level unchanged? Paper first, helper session `claude/d86-lobe-end-anchor`; candidate C1 of `ideas/inventor/2026-12-18_label_free_edge.md`; prior art N1 (`prior_art_reports/edge_lobe_anchor_before.md`; the idea is Morel, Torda & Bradshaw 1973's). Status: JUDGED SOUND WITH LIMITS (`judge/D86_derivation.md`); referee DISSENT on P86b (`referee/D86.md`); amendment 1 (§12, owner decision) and amendment 2 (§13, after the referee) re-frozen, READY FOR THE JUDGE on §12-§13. §13 replaces P86b by P86b″, derived from the closure's own similarity solution (R 1.614-1.635, both rows in band; the referee's value SEEN); §12 replaces P86c by P86c′ (same-grid sign), adds the rival test P86d and the 1% dip tolerance. §0 frozen at 507d165. Item 9′ (§4) replaces the three-way anchor by one definition (A-1 removed on the chord; the stretch about the lobe end is chosen, A86.1). Identical by construction: parallel rows, marched boundary layers (ZPG, APG) and wake on monotone states, similarity jets and wake (closure-free). Moves: mixing layers r 0.6, 0.9 (P86b″: S × 1.614-1.635, both into the band, not discriminating) and the wall jet (edge −0.3% to −1.0%; P86c′: S ratio below 1 on the same grid, still under). No solver run, nothing fitted, no held-out data read.
 
 ### 0. Freeze: question, success and failure (committed before the derivation; later sections change it only by a marked, dated amendment)
 
@@ -15661,3 +15661,65 @@ part.
 **12.7 SEEN (additions).** The judge report; `turbmom_r106_verdict.log` and `turbmom_r113_rescore.json` (the
 Principle's, S-A's, K1's and K2's mixing-layer values; the Principle's jet, wake and ZPG values); D55 A67 and its
 prediction section. No run of item 9′ or of any rival was made.
+
+### 13. Amendment 2 (2026-12-18), after `referee/D86.md` (DISSENT on P86b): P86b is derived, not mapped
+
+§0 is unchanged. This section replaces §12.3. P86b′ (frozen at 51adb0f, never evaluated) is withdrawn, and so is
+A86.2′. §12.1, §12.2 and §12.4-§12.7 stand. The check script gained the lines T1 and T2. Earlier log lines are
+unchanged.
+
+**13.1 The closure's own similarity problem (no data, no fit; `sigma.march` is not run).** The scored rows are
+marched spatial layers of l = κH(y − Y_lo, Y_hi − y), ν_t = l²|∂u/∂y| (the 'stream' branch of `march.geometry`). In
+their self-similar state this is a closed ordinary differential problem, and the check script solves it for both
+edge rules.
+- *Temporal, symmetric (T1).* In units of the 1% half-width h, edges at ±c′: −h′ζF′ = (Λ²F′²)′, so
+  (√g)′ = −h′ζ/(2Λ). The front ζ_f < c′ is set by F(1) = 0.99. Today's rule (c′ = c): S = 0.05807. Item 9′
+  (c′ = 2c − 1, E86.3): S = 0.09440, so R = 1.6255. The values are the same on 10⁵ and 4·10⁵ points. This reproduces
+  the referee's idealised value (R 1.6255, S 0.05807 and 0.0944, `referee/D86_check/`) with independent code.
+- *Spatial, velocity ratio r (T2).* U = Φ′(η), η = y/x. The system is Φ′ = U, U′ = s/Λ, s′ = −Φ/(2Λ), with
+  s = √τ (E86.2's dτ/dη = −ΦΦ″). It is integrated from the lower front (U = r, s = 0). Φ(0) is fixed by U = 1
+  where s returns to 0. The edges come from the solution's own 1% and 50% points by each rule, iterated to
+  consistency (residual ≤ 2·10⁻¹⁶). S = ½(1 + r)/(1 − r)(η₉₀ − η₁₀), the scorer's definition.
+
+| r | S_today (similarity) | scored S_today | similarity/scored | S_LEA | R | two tolerances |
+|---|---|---|---|---|---|---|
+| 0.6 | 0.05838 | 0.05803 | 1.0059 | 0.09484 | 1.6246 | rtol 10⁻⁹/500 steps and 10⁻¹¹/2000 steps agree to 4 digits |
+| 0.9 | 0.05809 | 0.05800 | 1.0015 | 0.09442 | 1.6254 | the same |
+
+**13.2 How far the corrections move R (the referee's list).**
+- *Spatial form and asymmetry at r 0.6 and 0.9:* R 1.6255 (temporal) → 1.6246 and 1.6254: −0.06% and −0.00%.
+- *u-floor:* exactly inactive. The march floors u at umin_rel × max(U_e, max|u − U_e|) = 0.01 in the convective
+  coefficient, and u ≥ r ≥ 0.6 on these rows.
+- *Lagged edges.* The march takes the edges from the previous station, a contraction by dx/x = mix_dx·W/x (W the
+  march's own step width). That is 0.00187 (today) and 0.00299 (item 9′) at r 0.6, and 0.00039 and 0.00063 at r 0.9.
+  Modelled as a contraction of the edges about their midpoint, it moves R to 1.6233 and 1.6251: −0.08% and −0.02%.
+  The part of the lag that depends on the layer's absolute position in η is not computed.
+- *Molecular viscosity* (ν = 10⁻⁷) is neglected.
+- *Cross-check with D55 A67.* The implied exponent ln R/ln 1.2626 is 2.081 (r 0.6) and 2.083 (r 0.9), inside A67's
+  measured 1.88-3.09. The frozen-shape estimate of §7 (R ≈ 1.26) under-states the response by that power. P86b's
+  interval [1.111, 1.531] would have failed for a reason unrelated to A86.1, as the referee found.
+
+**13.3 P86b″ (frozen; replaces P86b and P86b′).**
+- **A86.2″ (#122, restated):** the marched scored row's R equals the similarity R within the distance between the
+  marched and the similarity S of today's rule. That distance is 0.59% at r 0.6 and 0.15% at r 0.9, and the larger
+  is used for both rows. *Where it should fail:* if the marched layer is not yet self-similar over the fitted range,
+  or if the edge change alters the approach to similarity (the item-9′ layer is wider, so it reaches the stop
+  criterion at a different x).
+- **Prediction.** On each of S:mix0.6 and S:mix0.9, R = S_LEA/S_today is in [1.614, 1.635]. That is the corrected
+  similarity range 1.6233-1.6255, widened by ±0.59%. So S(r 0.6) is 0.0937-0.0949 and S(r 0.9) is 0.0936-0.0948.
+- **Mark (predicted):** both rows inside 0.06-0.11. This is not discriminating (S-A, K1 and K2 pass both rows,
+  finding 2), and it is no evidence for A86.1.
+- **Uncertainties, kept apart.**
+  - prediction: the correction spread and A86.2″ (above);
+  - measurement spread: the band 0.06-0.11, which bears on the mark only;
+  - numerical: e_R = |e_LEA| + |e_today| (§12.2), each ≤ 2%.
+- **Falsified if** R < 1.614(1 − e_R) or R > 1.635(1 + e_R) on either row; at the worst admissible e_R (4%), outside
+  1.549-1.700. A failure refutes A86.2″, so the marched row is not the similarity solution's response; it does not
+  refute A86.1. P86b″ tests the response of the closure, not the anchor's physics. The anchor's physics is tested only
+  by P86c′ and P86d (§12.4, §12.5).
+- **Blindness.** The referee's idealised value (R 1.6255, S 0.0944) was SEEN before this section was written. It is
+  reproduced here (T1), not a measurement of the rows. No `sigma.march` run with item 9′ exists, and the scored rows
+  have not been run under it.
+
+**13.4 Ledger and status.** #122 is restated as A86.2″. Its earlier forms are withdrawn: A86.2 (f in [0.5, 2]) and
+A86.2′ (A67's p). A67 stays as the cross-check of §13.2.

@@ -102,3 +102,15 @@ R2  wall jet x/b 70: frozen-shape S factor: rival U 1.0421 (A67 1.0806-1.1359); 
 R2  wall jet x/b 100: frozen-shape S factor: rival U 1.0565 (A67 1.1088-1.1850); L 0.9942 (A67 0.9822-0.9891); M 1 (bit-identical)
 R2  wall jet x/b 150: frozen-shape S factor: rival U 1.0315 (A67 1.0601-1.1006); L 0.9984 (A67 0.9951-0.9970); M 1 (bit-identical)
 R2  wall jet x/b 200: frozen-shape S factor: rival U 1.0467 (A67 1.0897-1.1516); L 0.9969 (A67 0.9906-0.9942); M 1 (bit-identical)
+
+AMENDMENT 2 (D86 §13): the closure's own mixing-layer similarity solution (no data, no fit, no sigma.march run)
+T1  temporal, n 100001: S_today 0.05807 (front 1.0394 h)  S_LEA (c' = 2c - 1) 0.09440 (front 1.0604 h)  R 1.6255
+T1  temporal, n 400001: S_today 0.05807 (front 1.0394 h)  S_LEA (c' = 2c - 1) 0.09440 (front 1.0604 h)  R 1.6255
+T2  spatial r 0.6, rtol 1e-09, steps 500: S_today 0.05838  S_LEA 0.09484  R 1.6246  (edge residual 6.9e-17)
+T2  spatial r 0.6, rtol 1e-11, steps 2000: S_today 0.05838  S_LEA 0.09484  R 1.6246  (edge residual 1.9e-16)
+T2  spatial r 0.6: scored S_today 0.05803, similarity/scored 1.0059; u-floor umin_rel 1e-2 x 1 < r: inactive; lagged edges (dx/x 0.00187 today, 0.00299 LEA): S_today 0.05772 S_LEA 0.09369 R 1.6233
+T2  spatial r 0.6: implied A67 exponent ln R/ln 1.2626 = 2.081 (A67 range 1.88-3.09); S_LEA predicted from the scored value 0.0943
+T2  spatial r 0.9, rtol 1e-09, steps 500: S_today 0.05809  S_LEA 0.09442  R 1.6254  (edge residual 1.9e-16)
+T2  spatial r 0.9, rtol 1e-11, steps 2000: S_today 0.05809  S_LEA 0.09442  R 1.6254  (edge residual 1.0e-17)
+T2  spatial r 0.9: scored S_today 0.05800, similarity/scored 1.0015; u-floor umin_rel 1e-2 x 1 < r: inactive; lagged edges (dx/x 0.00039 today, 0.00063 LEA): S_today 0.05795 S_LEA 0.09418 R 1.6251
+T2  spatial r 0.9: implied A67 exponent ln R/ln 1.2626 = 2.083 (A67 range 1.88-3.09); S_LEA predicted from the scored value 0.0943

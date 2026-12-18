@@ -576,4 +576,100 @@ for w in WJS:
     emit(f"R2  wall jet x/b {w['xb']:.0f}: frozen-shape S factor: rival U {fU:.4f} (A67 {fU ** PLO:.4f}-{fU ** PHI:.4f});"
          f" L {fL:.4f} (A67 {fL ** PHI:.4f}-{fL ** PLO:.4f}); M 1 (bit-identical)")
 
+# ================================================================================================ amendment 2 checks
+# The closure's own similarity problem for the mixing layer (referee/D86.md, DISSENT on P86b), solved here
+# independently: l = kappa H(y - Y_lo, Y_hi - y), nu_t = l^2 |u'| (sigma.march 'stream' branch); molecular nu neglected.
+from scipy.integrate import solve_ivp, cumulative_trapezoid  # noqa: E402
+from scipy.optimize import brentq, fsolve  # noqa: E402
+
+emit()
+emit("AMENDMENT 2 (D86 §13): the closure's own mixing-layer similarity solution (no data, no fit, no sigma.march run)")
+KAP = SG.CONST["kappa"]
+
+
+def temporal_S(cp, n):
+    """Symmetric temporal layer in units of the 1% half-width h: edges at +-cp; -h' z F' = (Lam^2 F'^2)', so
+    sqrt(g)' = -h' z/(2 Lam) with g = Lam^2 F'^2 / h'; front zf < cp fixed by F(1) = 0.99. Returns the 10-90%
+    growth rate h' (z90 - z10), the scored S in the temporal limit (S = 1/2 (1+r)/(1-r) d(y09 - y01)/dx)."""
+    def prof(zf):
+        z = np.linspace(0.0, zf, n)
+        lam = KAP * (cp + z) * (cp - z) / (2 * cp)
+        J = cumulative_trapezoid(z / lam, z, initial=0.0); J = J[-1] - J      # int_z^zf z'/Lam
+        phi = 0.5 * J / lam                                                   # F'/h'
+        hp = 1.0 / (2.0 * np.trapezoid(phi, z))
+        F = 0.5 + cumulative_trapezoid(hp * phi, z, initial=0.0)
+        return z, F, hp
+    zf = brentq(lambda q: float(np.interp(1.0, *prof(q)[:2])) - 0.99, 1.0 + 1e-9, cp - 1e-9, xtol=1e-13)
+    z, F, hp = prof(zf)
+    return float(hp * 2.0 * np.interp(0.9, F, z)), zf
+
+
+for n in (100001, 400001):
+    a_ = temporal_S(C, n); b_ = temporal_S(2 * C - 1, n)
+    emit(f"T1  temporal, n {n}: S_today {a_[0]:.5f} (front {a_[1]:.4f} h)  S_LEA (c' = 2c - 1) {b_[0]:.5f} (front "
+         f"{b_[1]:.4f} h)  R {b_[0] / a_[0]:.4f}")
+
+
+def spatial(r, mode, lag=0.0, rtol=1e-11, ms=2000, guess=None):
+    """Spatial layer U = Phi'(eta), eta = y/x: Phi' = U, U' = s/Lam, s' = -Phi/(2 Lam) (s = sqrt(tau), E2b), from the
+    lower front (eta = 0, U = r, s = 0); Phi(0) set by U = 1 where s returns to 0; edges by today's rule or item 9'
+    on the solution's own 1% and 50% points, iterated to consistency. lag: edges contracted about their midpoint by
+    (1 - lag), the march's one-station edge lag dx/x = mix_dx W/x."""
+    def run(Ylo, Yhi, P0, dense=False):
+        def lam(e):
+            return max(KAP * max(e - Ylo, 0.0) * max(Yhi - e, 0.0) / (Yhi - Ylo), 1e-14)
+
+        def f(e, q):
+            L_ = lam(e)
+            return [q[1], q[2] / L_, -q[0] / (2 * L_)]
+        ev = lambda e, q: q[2]  # noqa: E731
+        ev.terminal = True; ev.direction = -1
+        return solve_ivp(f, (0.0, Yhi - 1e-12), [P0, r, 0.0], events=ev, rtol=rtol, atol=1e-13, dense_output=dense,
+                         max_step=Yhi / ms)
+
+    def inner(Ylo, Yhi):
+        g = lambda P0: run(Ylo, Yhi, P0).y[1][-1] - 1.0  # noqa: E731
+        a0, b0 = -1e-6, -1.0
+        while g(a0) * g(b0) > 0:
+            b0 *= 2.0
+        return run(Ylo, Yhi, brentq(g, b0, a0, xtol=1e-14), True)
+
+    def pts(sol):
+        e = np.linspace(0.0, sol.t[-1], 200001); U = np.minimum(sol.sol(e)[1], 1.0); F_ = (U - r) / (1 - r)
+        q = lambda v: float(np.interp(v, F_, e))  # noqa: E731
+        return dict(lo=q(0.01), hi=q(0.99), c5=q(0.5), p1=q(0.1), p9=q(0.9), e=e, U=U)
+
+    def rule(p_):
+        if mode == "today":
+            Yh = p_["c5"] + C * (p_["hi"] - p_["c5"]); Yl = p_["c5"] + C * (p_["lo"] - p_["c5"])
+        else:
+            Yh = p_["lo"] + C * (p_["hi"] - p_["lo"]); Yl = p_["hi"] - C * (p_["hi"] - p_["lo"])
+        m_ = 0.5 * (Yh + Yl)
+        return m_ + (Yl - m_) * (1 - lag), m_ + (Yh - m_) * (1 - lag)
+
+    def G(Y):
+        Yl, Yh = rule(pts(inner(*Y)))
+        return [Yl - Y[0], Yh - Y[1]]
+    Y = fsolve(G, guess if guess is not None else [-0.03, 0.25], xtol=1e-12)
+    p_ = pts(inner(*Y))
+    dd = np.minimum(np.abs(p_["U"] - 1), np.abs(p_["U"] - r)); W = 10 * np.trapezoid(dd, p_["e"]) / dd.max()
+    return 0.5 * (1 + r) / (1 - r) * (p_["p9"] - p_["p1"]), Y, 0.01 * W, float(np.max(np.abs(G(Y))))
+
+
+S_SC = {0.6: 0.05803137143825671, 0.9: 0.0580013623819043}
+for r in (0.6, 0.9):
+    res = {}
+    for tol, ms in ((1e-9, 500), (1e-11, 2000)):
+        a_ = spatial(r, "today", rtol=tol, ms=ms); b_ = spatial(r, "lea", rtol=tol, ms=ms, guess=a_[1])
+        res[tol] = (a_, b_)
+        emit(f"T2  spatial r {r}, rtol {tol:.0e}, steps {ms}: S_today {a_[0]:.5f}  S_LEA {b_[0]:.5f}  R {b_[0] / a_[0]:.4f}"
+             f"  (edge residual {max(a_[3], b_[3]):.1e})")
+    a_, b_ = res[1e-11]
+    al = spatial(r, "today", lag=a_[2], guess=a_[1]); bl = spatial(r, "lea", lag=b_[2], guess=b_[1])
+    emit(f"T2  spatial r {r}: scored S_today {S_SC[r]:.5f}, similarity/scored {a_[0] / S_SC[r]:.4f}; u-floor "
+         f"umin_rel 1e-2 x 1 < r: inactive; lagged edges (dx/x {a_[2]:.5f} today, {b_[2]:.5f} LEA): S_today {al[0]:.5f} "
+         f"S_LEA {bl[0]:.5f} R {bl[0] / al[0]:.4f}")
+    emit(f"T2  spatial r {r}: implied A67 exponent ln R/ln 1.2626 = {np.log(b_[0] / a_[0]) / np.log(1.2626):.3f}"
+         f" (A67 range 1.88-3.09); S_LEA predicted from the scored value {S_SC[r] * b_[0] / a_[0]:.4f}")
+
 (ROOT / "validation" / "turbmom_d86_lobe_anchor.log").write_text("\n".join(out) + "\n")
