@@ -1,17 +1,26 @@
 D81 K2c decision (validation/turbmom_d81_k2c.py; frozen in D81 §10.2-§10.4)
 | job | x | SE | a_v | STEADY | t end | resets | max nu_t/nu_imp | clips | bad | m peak | min eig R/2k | e_1D |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| couette_D81_R2_a | PENDING |||||||||||| 
-| couette_D81_R2_a_h | PENDING |||||||||||| 
-| couette_D81_R2_b | PENDING |||||||||||| 
-| couette_D81_R1_a | PENDING |||||||||||| 
-| couette_C1_R1_a | PENDING |||||||||||| 
-| couette_C0_R2_a | PENDING |||||||||||| 
-| channel_D81_R2_a | PENDING |||||||||||| 
-| channel_D81_R2_a_h | PENDING |||||||||||| 
-| channel_D81_R2_b | PENDING |||||||||||| 
-| channel_D81_R1_a | PENDING |||||||||||| 
-| channel_C1_R1_a | PENDING |||||||||||| 
-| channel_C0_R2_a | PENDING |||||||||||| 
-PENDING: 12 job(s) missing: couette_D81_R2_a, couette_D81_R2_a_h, couette_D81_R2_b, couette_D81_R1_a, couette_C1_R1_a, couette_C0_R2_a, channel_D81_R2_a, channel_D81_R2_a_h, channel_D81_R2_b, channel_D81_R1_a, channel_C1_R1_a, channel_C0_R2_a
-No verdict is drawn until every job is present.
+| couette_D81_R2_a | -2.6580 | 0.1311 | 0.3582 | False | 300.0 | 0 | 0.723 | [0, 0] |  | 6 | +0.078 | -11.5189 |
+| couette_D81_R2_a_h | -1.7957 | 0.2362 | 0.3650 | False | 300.0 | 0 | 0.716 | [0, 0] |  | 6 | +0.077 | -11.5189 |
+| couette_D81_R2_b | -2.1087 | 0.2027 | 0.3620 | False | 500.0 | 0 | 0.726 | [0, 0] |  | 7 | +0.079 | -11.5189 |
+| couette_D81_R1_a | -2.6278 | 0.1603 | 0.3571 | False | 300.0 | 0 | 0.717 | [0, 0] |  | 7 | +0.087 | -11.5085 |
+| couette_C1_R1_a | -3.7706 | 0.0036 | 0.2419 | False | 300.0 | 0 | 0.668 | [0, 0] |  | 5 | +0.132 | -11.5085 |
+| couette_C0_R2_a | -11.5189 | 0.0000 | 0.0000 | True | 81.0 | 0 | 0.668 | [0, 0] |  | 0 | +0.165 | -11.5189 |
+| channel_D81_R2_a |  |  |  | False | 300.0 | 0 | 0.727 | [48746, 0] | positivity clip inside W (k 32586, om 0) | 3 | +0.061 | +3.4786 |
+| channel_D81_R2_a_h |  |  |  |  | 182.0 |  |  |  | not run to the end: stopped at t 182 on the owner's decision 2026-12-17 23:50 UTC (the channel row was already NO VERDICT by rule 1: jobs R1_a, R2_a, R2_b bad); checkpoint kept |  |  |  |
+| channel_D81_R2_b |  |  |  | False | 300.0 | 0 | 0.739 | [49010, 0] | positivity clip inside W (k 32069, om 0) | 3 | +0.058 | +3.4786 |
+| channel_D81_R1_a |  |  |  | False | 300.0 | 0 | 0.723 | [1629, 0] | positivity clip inside W (k 1170, om 0) | 2 | +0.065 | +3.4944 |
+| channel_C1_R1_a | +0.0000 | 0.0000 | 0.0000 | False | 300.0 | 0 | 0.667 | [0, 0] |  | 1 | +0.136 | +3.4944 |
+| channel_C0_R2_a | +0.0000 | 0.0000 | 0.0000 | True | 29.0 | 0 | 0.667 | [0, 0] |  | 0 | +0.164 | +3.4786 |
+Control C0 couette: x -11.5189 vs -11.5189 (|diff| 0.0000 <= 0.02: True); e_1D -11.5189 vs fact 62 -11.52 (within 0.5: True)
+Control C0 channel: x +0.0000 vs +0.0000 (|diff| 0.0000 <= 0.02: True); e_1D +3.4786 vs fact 62 +3.49 (within 0.5: True)
+Row couette: NO VERDICT: rule 3: agreement failed and not all four outside on one side
+   x* -1.7957, E_t 0.8623, U 1.3346; seed test +0.5493 vs tol 0.5360 (False); grid test (R1 - R2) +0.0302 vs tol 0.4672 (True)
+   reading a_v (ROLL if >= 0.01): J0 0.3582, Jh 0.3650, Jb 0.3620, Jg 0.3571
+   reading C1 (QCR, fitted reference, R1): x -3.7706, a_v 0.24186056751259857, bad ''
+Row channel: NO VERDICT: bad job(s): {'J0': 'positivity clip inside W (k 32586, om 0)', 'Jh': "not run to the end: stopped at t 182 on the owner's decision 2026-12-17 23:50 UTC (the channel row was already NO VERDICT by rule 1: jobs R1_a, R2_a, R2_b bad); checkpoint kept", 'Jb': 'positivity clip inside W (k 32069, om 0)', 'Jg': 'positivity clip inside W (k 1170, om 0)'}
+   reading a_v (ROLL if >= 0.01): J0 None, Jh None, Jb None, Jg None
+   reading C1 (QCR, fitted reference, R1): x +0.0000, a_v 4.900426210325676e-15, bad ''
+VERDICT: NO VERDICT
+Claims limited as in D81 §10.1-§10.4: 2D-3C only; agreement within 2% + 2 SE; time error estimated, not bounded; grid error not in U; no stability, uniqueness, 3D or law claim.

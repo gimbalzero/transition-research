@@ -13570,3 +13570,26 @@ width gives zero clips on R1 and R2, but 66 unrealizable outer-layer node-steps 
 is not adopted. The D81 stress stays realizable in the solver's own step (min eigenvalue of R/2k 0.053 on R1, 0.0087 on
 R2). Reading: the channel row's bad jobs are a defect of the coordinator's numerics option, not of the D81 stress. A
 fix is being verified on `claude/hz-fix`; any channel re-run is a new freeze and goes to the judge first.
+
+### 10.5 K2c outcome (2026-12-18 01:35 UTC): NO VERDICT (screen-grade)
+
+All 12 jobs present; decision by the frozen script (`validation/turbmom_d81_k2c.py` + `.log`). Controls C0 pass on both
+geometries (|x − x_1D| 0.0000; e_1D within 0.5 point of fact 62). Disclosed deviations: run notes 1-3 (wall-clock
+checkpoints; channel Jh stopped at t 182 on the owner's decision; remaining jobs on the C++ backend from 00:35 UTC).
+
+- **Couette row: NO VERDICT (rule 3).** x(J0) −2.658, x*(Jh) −1.796, x(Jb) −2.109 (extended to 500), x(Jg) −2.628;
+  E_t 0.862, U 1.335. Grid test passes (0.030 against tol 0.467); the seed test fails narrowly (0.549 against tol
+  0.536), so rule 2 does not apply, and rule 3 gives no FAIL since all four lie inside the band [−3, +3]. Reading
+  (duty §10.4): a_v 0.358 / 0.365 / 0.362 / 0.357 on J0 / Jh / Jb / Jg, so rolls are present in every job (ROLL ≥ 0.01);
+  realizable throughout (min eig R/2k ≥ +0.077). C1 reading (QCR, fitted reference): x −3.77, a_v 0.24. The 1D base
+  error is −11.52.
+- **Channel row: NO VERDICT (rule 1).** J0, Jb, Jg bad by k clips inside W; Jh stopped (run note 2). The clips are a
+  numerical defect of the `hz_imp` option (diagnosis note above), not of the D81 stress.
+- **Verdict: NO VERDICT.** D81 is neither killed nor survives K2c.
+
+What this says and does not say (screen-grade; 2D-3C only; host constants chosen, fact 64). Every Couette D81 job,
+on two grids, two time steps and two seeds, sits inside the ±3% band, against −11.5% for the 1D base and −3.8% for
+the fitted QCR reference. The procedure could not certify a PASS because the time-step error is large (0.86 point
+between dt₀ and dt₀/2) and the seed spread (0.55) just exceeds its tolerance. The next tests, each a new freeze for
+the judge: (i) Couette at dt₀/4 (C++ backend) to bound the time error; (ii) the channel row with a verified
+positivity-safe x-z step (`claude/hz-fix`).
