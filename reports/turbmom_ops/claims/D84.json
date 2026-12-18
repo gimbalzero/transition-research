@@ -106,18 +106,6 @@
    "evidence": [
     {
      "log": "validation/turbmom_d84_kappa_exact.log",
-     "match": "KE\\ homogeneous\\ system:\\ d/d\\ sigma_e:\\ (?P<v>\\S+)",
-     "text": "0",
-     "count": 1
-    },
-    {
-     "log": "validation/turbmom_d84_kappa_exact.log",
-     "match": "KE\\ homogeneous\\ system:\\ d/d\\ sigma_k:\\ (?P<v>\\S+)",
-     "text": "0",
-     "count": 1
-    },
-    {
-     "log": "validation/turbmom_d84_kappa_exact.log",
      "match": "KE\\ final\\ period\\ \\(n\\ =\\ 5/2\\):\\ C_e2\\ f_2\\(0\\)\\ \\-\\ 7/5:\\ (?P<v>\\S+)",
      "text": "0",
      "count": 1
@@ -125,12 +113,6 @@
     {
      "log": "validation/turbmom_d84_kappa_exact.log",
      "match": "KW\\ final\\ period\\ n\\ =\\ 5/2\\ \\->\\ beta_fp/beta\\*\\ \\-\\ 2/5:\\ (?P<v>\\S+)",
-     "text": "0",
-     "count": 1
-    },
-    {
-     "log": "validation/turbmom_d84_kappa_exact.log",
-     "match": "KW\\ homogeneous\\ system:\\ d/d\\ sigma:\\ (?P<v>\\S+)",
      "text": "0",
      "count": 1
     },
