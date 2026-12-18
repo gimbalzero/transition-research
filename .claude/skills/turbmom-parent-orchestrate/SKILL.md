@@ -19,6 +19,8 @@ never as your own judge: every derivation, gate and audit goes to `turbmom-judge
 judged attempt in `reports/turbmom_ops/lines.json` and regenerate the scoreboard (`python tools/lines.py --write`); run the novelty loop (a `turbmom-prior-art` rating before an idea is worked on and after a
 conclusion; `reports/turbmom_ops/novelty.json`, then `python tools/novelty.py --write`);
 run `turbmom-prior-art` before a derivation or audition and `turbmom-scout` when a new foundation is wanted;
+run `turbmom-inventor` on a named blocker, and `turbmom-referee` after every big judge call (bar move, derivation pass
+before a freeze, PASS row, a line killed) before acting on it;
 write the strategy review at every second heartbeat and tell the owner when nothing has moved for two reviews. The
 steps are in `reports/turbmom_ops/orchestration.md` under "Lines, scout and strategy review".
 

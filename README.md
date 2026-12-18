@@ -240,7 +240,7 @@ I work with Claude. One Claude session acts as the coordinator: it owns the main
 sealed sets, merges results, and proposes no physics. Each research line has its own permanent lead session.
 Specialised agents with their own isolated context check the work and feed it new ideas.
 
-![The research team: me, the coordinator, the line leads, the scout and prior-art checker, the judge, discriminator and verifier, a second-opinion judge and an outside researcher](reports/figures/diagrams/team.png)
+![The research team: me, the coordinator, the line leads, the scout and prior-art checker, the inventor, the judge, its referee, the discriminator and verifier, and an outside researcher](reports/figures/diagrams/team.png)
 
 <sub>Diagram source: [team.mmd](reports/figures/diagrams/team.mmd)</sub>
 
@@ -252,6 +252,8 @@ Specialised agents with their own isolated context check the work and feed it ne
 | `turbmom-screener` | read-only check of a rule against existing evidence | spend compute on a full run |
 | `turbmom-verifier` | independent replay of logs and tests at a pinned commit | edit results |
 | `turbmom-scout` | proposes new foundations as one-page charters for the backlog | run a line; judge |
+| `turbmom-inventor` | attacks one named blocker in the current work: candidate mechanisms, each with its cheapest kill screen | run a solver on a proposal; judge |
+| `turbmom-referee` | checks the judge on big calls (bar moves, derivation passes, PASS rows, a line killed): own reading first, then concur or dissent | propose physics; overrule the judge |
 | `turbmom-prior-art` | reports what the literature already says about an idea or a failure, and rates its novelty N0–N4 | propose physics; judge correctness |
 
 All of these checks are made by agents of one model family, each in its own isolated context, and they can share blind

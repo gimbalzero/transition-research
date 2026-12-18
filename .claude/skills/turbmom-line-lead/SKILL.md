@@ -26,6 +26,9 @@ sealed held-out sets, the judge and the scoreboard. Read `reports/turbmom_ops/li
 - Never touch held-out data or a vault file in the sketch lane.
 - Check the idea against the requirements (R1 onward) of `requirements.md` on paper first; ask the coordinator for a prior-art check
   (agent `turbmom-prior-art`) before spending more than one sketch on it.
+- Stuck on one named problem? Ask the coordinator for an inventor run (agent `turbmom-inventor`): candidate
+  mechanisms with kill screens. Its ideas are candidates, never evidence. Big judge calls on your line are
+  checked by the referee (`turbmom-referee`) before the coordinator acts on them.
 - Record the outcome in `STATE.md`: idea, test, what happened, keep or drop. A dropped idea whose reason is of
   general use is reported to the coordinator the same day, for the ledger.
 
