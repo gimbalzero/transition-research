@@ -6,8 +6,8 @@ this file. Skills and agents are byte-identical across the two runtimes (see Run
 This repository holds two research projects. Work on the one your task names.
 
 1. **turbmom (active): one physical principle for turbulent momentum transport.** Predict how eddies carry momentum
-   from geometry, fluid properties and driving forces alone. The aim is one law, no fitted constants (owner decision 2026-12-16: every coefficient is derived or set dynamically
-   by the flow; see `goal.md`) and one code path
+   from geometry, fluid properties and driving forces alone. The aim is one law with one small set of universal constants, fitted once on declared calibration flows and
+   then frozen (owner decision 2026-12-18, replacing the zero-constant goal of 2026-12-16; see `goal.md`) and one code path
    for wall flows, jets, wakes and mixing layers, with no per-flow switches and no validity windows; a failing row is
    evidence of missing physics. Code: `src/turbmom/`. Results: `reports/turbmom_results/RNN.md`. The work is
    organised as several **research lines**, each on a different foundation, competing on one scoreboard and sharing
@@ -123,12 +123,14 @@ keeps the record of past second opinions).
 - Long runs resume from their own checkpoint (owner decision 2026-12-15): start and restart them with
   `tools/run_resumable.sh`, and only with a solver whose resume is shown bit-identical in a committed check
   ([orchestration.md](reports/turbmom_ops/orchestration.md#long-runs-resume-from-their-own-checkpoint-owner-decision-2026-12-15)).
-- No fitted constants (owner decision, 2026-12-16; full text in `reports/turbmom_ops/goal.md`). No number in a
-  candidate rule is set by matching data, even once on one reference flow: each is derived or computed from the flow's
-  own state; a number our own code computes by solving the governing equations on a parameter-free canonical problem,
-  converged and untuned, counts as derived, and a published DNS table counts as measured (owner ruling, 2026-12-16). A number a published theory derives from its own premises may be used, labelled chosen, once its derivation is checked and no other way is available; the theory stays open to question unless extremely fundamental (owner ruling, 2026-12-16). Rules
-  that use fitted constants (the Principle, S-A, k-ω) are references on the scoreboard, labelled with
-  their count, and cannot reach tier 1. Every rule carries a constants registry
+- Fitted once, then frozen (owner decision, 2026-12-18; full text in `reports/turbmom_ops/goal.md`). A rule may carry
+  a small set of fitted constants: the calibration flows, fitting script and objective are committed before the fit;
+  the fit runs once; the same frozen set (with a version name) is used on every row; calibration rows are reported
+  apart from rows the constants never saw. Every frozen set is checked continuously (every new flow scored blind
+  first, implied-constant drift, sensitivity) and refitted only as a versioned event that re-scores every row. A
+  derived number is still preferred to a fitted one: a number our own code computes by solving the governing equations on a parameter-free canonical problem,
+  converged and untuned, counts as derived, and a published DNS table counts as measured (owner ruling, 2026-12-16). A number a published theory derives from its own premises may be used, labelled chosen, once its derivation is checked and no other way is available; the theory stays open to question unless extremely fundamental (owner ruling, 2026-12-16). S-A
+  and k-ω are references on the scoreboard; our rules compete with their fitted count shown. Every rule carries a constants registry
   (`reports/turbmom_ops/constants/<rule>.json`, checked by `tools/constants.py`): each number and structural choice is
   labelled exact, derived, measured, fitted, chosen or numerical, and a derived one needs its condition committed
   before its value. A candidate climbs the test ladder in `lines.md` and must beat its textbook mixing-length baseline.

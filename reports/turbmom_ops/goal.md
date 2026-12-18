@@ -6,15 +6,47 @@ owner's agreement and a dated note here.
 
 ## The claim being pursued
 
-One statement of how turbulent eddies carry mean momentum, with **no fitted constants and one code path**, that
-predicts the benchmark quantities of every flow family in [coverage.md](coverage.md) from geometry, fluid properties
-and the driving force, with no per-flow switch and no validity window.
+One statement of how turbulent eddies carry mean momentum, with **one small set of universal constants, fitted once and
+then frozen, and one code path**, that predicts the benchmark quantities of every flow family in
+[coverage.md](coverage.md) from geometry, fluid properties and the driving force, with no per-flow switch and no
+validity window.
 
-**No fitted constants (owner decision, 2026-12-16).** No number in the rule may be set by matching data, even once and
-on one reference flow. Every coefficient must be derived (from the governing equations, an exact limit, an integral
-constraint or a stated consistency condition) or computed dynamically from the flow's own state while it is solved.
-Pure numbers that a derivation produces (π, 1/2, 3/4) are allowed; so is a derived number whose derivation passes the
-judge.
+**Fitted once, then frozen (owner decision, 2026-12-18 about 21:40 UTC; replaces the zero-fitted-constants goal of
+2026-12-16).** What makes a law universal is not that it has no numbers but that the same few numbers, set once,
+keep predicting flows they were never tuned on (κ in the log law, G in gravity). So a rule may carry fitted constants,
+under these conditions:
+
+1. **Few, and counted.** Every number stays in the rule's registry with its label (exact, derived, measured, fitted,
+   chosen, numerical). Fewer fitted constants is better and is shown beside every score; a derived number is still
+   preferred to a fitted one wherever a derivation exists.
+2. **Fitted once, on declared calibration flows.** Before a constant is fitted, the calibration flows, the fitting
+   script and its objective are committed. The fit runs once. The calibration rows are marked on the scoreboard, and
+   a pass on a calibration row is reported separately from a pass on a row the constant never saw.
+3. **One frozen set for every flow.** The same values on every row; no per-flow retuning, no switch, no window. Each
+   frozen set has a version name (for example `principle-c1`), and every score names the set it used.
+4. **Checked continuously, corrected rarely** (see "Keeping the constants honest" below).
+
+The standard models (S-A, k-ω) stay as references: their constants were set by their authors, not by this project's
+calibration rule. Our rules compete on the bar with their fitted constants counted.
+
+**Keeping the constants honest (owner question, 2026-12-18).** Frozen does not mean unchecked. Four checks run on every
+frozen set:
+
+- **Every new flow is a blind test first.** A row added to the benchmark, or a held-out check, is scored with the
+  frozen set and the outcome is committed before anyone may use that flow for any fitting.
+- **Implied-constant drift.** For each frozen constant and each row, the value that alone would put the row at the
+  centre of its band is computed and logged (the "implied" value). If the implied values of one constant scatter
+  widely, or trend with a flow parameter (pressure gradient, Reynolds number, distance from a wall), that constant is
+  hiding missing physics. This is a signal to derive the missing term, not a licence to refit.
+- **Sensitivity.** Each score is reported with how many rows change mark under a ±5% change of each constant, so it is
+  known which numbers carry the result and which rows hang on a knife-edge.
+- **Refit as a versioned event, not a habit.** A new set is fitted only when the drift check names a cause, through a
+  new committed calibration declaration. Every row is then re-scored, the sealed held-out set is read once for the new
+  version, and the history of versions stays in the registry. A refit that gains calibration rows but loses held-out
+  rows is rejected.
+
+**The earlier zero-constant rulings (kept for derived numbers).** The paragraphs below were written for the
+zero-fitted-constants goal of 2026-12-16. They still decide when a number may be called derived rather than fitted.
 
 **What counts as derived (2026-12-16).** A number, a threshold level or a structural choice counts as derived only
 when (a) the condition that fixes it was committed before its value was known (the registry records both commits and
@@ -41,10 +73,11 @@ zero. A rule with zero fitted and one measured input is a real step and is shown
 
 Only extremely fundamental results (for example exact symmetry, dimensional analysis, exact limits of the equations) are exempt from condition 3. Such a number is labelled chosen in the registry, with the source theory and the check named, until the registry tool has its own class for it. It never counts as derived.
 
-A rule that uses fitted constants (the Principle: κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118 and the damping exponent
-1/2, each fitted once on a reference flow) and the standard models (S-A, k-ω) are **references**: they are scored and shown, labelled with
-their number of fitted constants, but cannot reach tier 1 or above. A constant-free rule that scores below a fitted one
-still counts as progress.
+The Principle (κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118 and the damping exponent 1/2, each fitted once on a
+reference flow before it was frozen) is a candidate under the 2026-12-18 goal, as frozen set `principle-c1`; its
+calibration rows are to be declared from the records of Results 52-61 before its next scored claim. The standard
+models (S-A, k-ω) are references. (Under the 2026-12-16 goal fitted rules could not reach tier 1; that limit is
+withdrawn.)
 
 "Simple" is measured, not felt: the registry counts (fitted, measured, chosen), the number of closure assumptions,
 the number of transported fields, and whether each term follows from the governing equations or is a closure
@@ -59,11 +92,11 @@ only; this rule is applied in the claim lane, at the audit of a result.)
 
 | Tier | Condition | What may be said |
 |---|---|---|
-| 0, where we are | no constant-free rule scored yet; best rule with fitted constants 39.2% (up to 42.2%; the Principle, 6 fitted) on benchmark v6 (reading of Result 116, shown by owner decision 2026-12-18 with 541 of 542 replay jobs identical), against the standard models k-ω 37.6% and S-A 30.5% (both with fitted constants) scored by the same code and rules; held-out 1/8 on Result 61's own eight held-out checks (not re-read); the sealed set of nine has not been revealed | "a benchmark and a ledger of judged negatives; no unifying rule yet" |
-| 0a, a constant-free rule exists | a rule with zero fitted constants passes the judge (DERIVATION), runs the wall step of the test ladder ([lines.md](lines.md)) with every value converged, and beats the textbook baseline there by the ladder's frozen rule | "a rule with no fitted constants for pipes and channels", with its measured and chosen counts and its error size |
-| 0b, constant-free across families | the same rule beats the textbook baseline on the wall, free-shear and boundary-layer steps of the ladder, verified in the claim lane | "a rule with no fitted constants across wall, free-shear and boundary-layer flows", with its error size beside the fitted references |
-| 1, better than the standard models everywhere | one rule **with zero fitted constants** ahead of both reference models in **every** family, and on the sealed held-out set | "one rule that beats the standard one- and two-equation models across the tested families" |
-| 2, a working unification | at least 80% of rows in every family, at least 6 of 9 on the sealed held-out set (`heldout1`, nine targets), zero fitted constants, no per-flow switch, second-opinion judge agrees | "one rule for the tested families", with the families named |
+| 0, where we are | best rule 39.2% (up to 42.2%; the Principle, frozen set `principle-c1`, 6 fitted) on benchmark v6 (reading of Result 116, shown by owner decision 2026-12-18 with 541 of 542 replay jobs identical), against the reference models k-ω 37.6% and S-A 30.5% scored by the same code and rules; ahead of k-ω by about two cells only; held-out 1/8 on Result 61's own eight held-out checks (not re-read); the sealed set of nine has not been revealed; calibration rows of `principle-c1` not yet declared | "a benchmark, a ledger of judged negatives, and a frozen-constant rule level with the standard models" |
+| 0a, a frozen set beats the baseline | a rule with one frozen constant set (calibration flows declared) passes the judge (DERIVATION), runs the wall step of the test ladder ([lines.md](lines.md)) with every value converged, and beats the textbook baseline there by the ladder's frozen rule on rows outside its calibration set | "a rule with N frozen constants for pipes and channels", with its registry counts and its error size |
+| 0b, across families | the same frozen set beats the textbook baseline on the wall, free-shear and boundary-layer steps of the ladder, verified in the claim lane | "a rule with N frozen constants across wall, free-shear and boundary-layer flows", with its error size beside the references |
+| 1, better than the standard models everywhere | one rule **with one frozen constant set** ahead of both reference models in **every** family, counting only rows outside its calibration set, and on the sealed held-out set | "one rule that beats the standard one- and two-equation models across the tested families" |
+| 2, a working unification | at least 80% of rows in every family, at least 6 of 9 on the sealed held-out set (`heldout1`, nine targets), one frozen constant set with its drift check clean (no constant whose implied values trend with a flow parameter), no per-flow switch | "one rule for the tested families", with the families named |
 | 3, the stated goal | tier 2 at 95%, held on a second sealed set drawn from flow classes added after the rule was frozen, and checked by an outside researcher | "one rule for every flow tested", with the coverage table attached |
 
 No tier permits the words "all flows" or "turbulence is solved". The coverage table says which classes are tested.
@@ -104,7 +137,7 @@ first candidates.
 - A **class of rule**: when an impossibility result for it passes the judge, no line may start on that class again
   without new data that breaks a premise of the result.
 - The **goal as worded**: at a strategy review, if three foundations in a row have been benched with no rule reaching tier 0a,
-  or an impossibility result for constant-free rules of a stated class passes the judge, the coordinator recommends to the owner a narrower goal (named families) or
+  or an impossibility result for rules of a stated class passes the judge, the coordinator recommends to the owner a narrower goal (named families) or
   a different kind of object (for example a rule with one transported field). The owner decides.
 
 ## What is publishable now (independent of finding the rule)
@@ -114,10 +147,9 @@ first candidates.
 2. **The ledger of judged negatives.** Which assumptions break where, each with its data-only test and judge report.
 3. **The Principle as a fitted reference**, with its component-by-component novelty audit
    ([report](prior_art_reports/novelty_audit_principle.md)): most parts are published; the free-shear extension and
-   the single constant set are not found elsewhere (unconfirmed until a second model family checks).
+   the single constant set are not found elsewhere (unconfirmed until a second, independent prior-art run checks).
 
-Before any of it is submitted: the prior-art pass over the negatives ([prior_art.md](prior_art.md)), the second
-opinion ([second_opinion.md](second_opinion.md)), and one outside reader ([external_review_brief.md](external_review_brief.md)).
+Before any of it is submitted: the prior-art pass over the negatives ([prior_art.md](prior_art.md)), and one outside reader ([external_review_brief.md](external_review_brief.md)).
 
 ## Dated changes
 
@@ -136,3 +168,4 @@ opinion ([second_opinion.md](second_opinion.md)), and one outside reader ([exter
 - **2026-12-18, about 04:40 UTC (owner ruling).** Asked on D82 (host constants from homogeneous-shear DNS): a model coefficient set so that the model reproduces a published DNS statistic of one canonical flow is fitting on a reference flow, not measured (paragraph "Computed from the governing equations").
 - **2026-12-18, about 05:20 UTC (owner ruling and change of direction).** Route (c) of D82 (our own code computes a canonical statistic and a coefficient is set to match it) is fitting too. Consequence accepted: no k-ω-type host can be constant-free (D80; D82 S1: a stationary-shear state forces β = αβ*, log-layer κ = 0), so D81 on its host stays screen-grade, and new work targets models in which those coefficients do not exist, the flow computing what they stood for.
 - **2026-12-18, about 21:30 UTC (owner decisions).** The "where we are" row moves to the Result 116 reading, shown before the last of its 542 replay jobs finished (the other 541 identical). The requirement of a second judge from a different model family is removed: the judge, discriminator, prior-art and verifier agents are the review (second_opinion.md keeps the record of past second opinions).
+- **2026-12-18, about 21:40 UTC (owner decision, change of goal).** The zero-fitted-constants goal of 2026-12-16 is replaced: a rule may carry a small set of constants fitted once on declared calibration flows and then frozen, the same for every flow ("The claim being pursued"), with the four checks of "Keeping the constants honest" (blind test first, implied-constant drift, sensitivity, refit only as a versioned event). Tiers 0a-2 are restated on that basis; fitted rules are no longer barred from tier 1; the standard models stay references. The rulings on what counts as derived are kept.
