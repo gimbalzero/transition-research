@@ -1,0 +1,91 @@
+SU2 source-build check: TMR flat plate 137x97, serial, 1000 iterations, CFL 2000
+  build conda: conda-forge su2 8.5.0 py311h97eaa5e_0
+  build vanilla: key: commit 12eb826f049ef7f67df974dfcb44cf36ee07c0f8; patches []; options --buildtype=release -Dcpu-arch=native -Dwith-mpi=disabled -Denable-tecio=fal
+  build patched: key: commit 12eb826f049ef7f67df974dfcb44cf36ee07c0f8; patches [7b8c6e518ce0a720b46129f675b0155493250d6acefc37212707ead4231666ce ]; options --buildtype
+  build replica: key: commit 12eb826f049ef7f67df974dfcb44cf36ee07c0f8; patches []; options --buildtype=release -Dcpu-arch=native -Denable-openblas=true; CXX x86_64-con
+  build replica-hsw: key: commit 12eb826f049ef7f67df974dfcb44cf36ee07c0f8; patches []; options --buildtype=release -Dcpu-arch=haswell -Denable-openblas=true; CXX x86_64-co
+  build vanilla-hsw: key: commit 12eb826f049ef7f67df974dfcb44cf36ee07c0f8; patches []; options --buildtype=release -Dcpu-arch=haswell -Dwith-mpi=disabled -Denable-tecio=fa
+
+runs (final iteration):
+  run build    model            iters   rms[Rho]  orders           Cf(0.970084)                     CD
+  A   conda    sa                1000   -13.4383  10.883  2.710155663142995e-03  2.841371095233460e-03
+  B   vanilla  sa                1000   -13.4382  10.883  2.710155663143003e-03  2.841371095233470e-03
+  C   patched  sa                1000   -13.4382  10.883  2.710155663143003e-03  2.841371095233470e-03
+  D   vanilla  laminar           1000    -8.5938   6.038  3.002779053661593e-04  3.951785049852800e-04
+  E   patched  user_algebraic    1000    -8.5938   6.038  3.002779053661580e-04  3.951785049852800e-04
+  F   replica  sa                1000   -13.4382  10.883  2.710155663142986e-03  2.841371095233460e-03
+  G   replica-hsw sa                1000   -13.4383  10.883  2.710155663142995e-03  2.841371095233460e-03
+  H   vanilla-hsw sa                1000   -13.4385  10.884  2.710155663142994e-03  2.841371095233470e-03
+
+C_f at stations (nearest wall node):
+  x = 0.247226: A 3.307101012612383e-03  B 3.307101012612375e-03  C 3.307101012612375e-03  D 5.899733367136686e-04  E 5.899733367136698e-04  F 3.307101012612373e-03  G 3.307101012612383e-03  H 3.307101012612371e-03
+  x = 0.497621: A 2.982328490021222e-03  B 2.982328490021218e-03  C 2.982328490021218e-03  D 4.179781286814295e-04  E 4.179781286814321e-04  F 2.982328490021212e-03  G 2.982328490021222e-03  H 2.982328490021218e-03
+  x = 0.970084: A 2.710155663142995e-03  B 2.710155663143003e-03  C 2.710155663143003e-03  D 3.002779053661593e-04  E 3.002779053661580e-04  F 2.710155663142986e-03  G 2.710155663142995e-03  H 2.710155663142994e-03
+  x = 1.484498: A 2.552691277276540e-03  B 2.552691277276550e-03  C 2.552691277276550e-03  D 2.431277101573248e-04  E 2.431277101573236e-04  F 2.552691277276536e-03  G 2.552691277276540e-03  H 2.552691277276547e-03
+  x = 1.914083: A 2.465132347953965e-03  B 2.465132347953975e-03  C 2.465132347953975e-03  D 2.143720352680647e-04  E 2.143720352680635e-04  F 2.465132347953958e-03  G 2.465132347953965e-03  H 2.465132347953967e-03
+
+1 bit-match, conda (A) vs source vanilla (B), S-A:
+  restart fields compared 19: bit-identical 3, differing 16 (Density, Momentum_x, Momentum_y, Energy, Nu_Tilde, Pressure ...)
+  max pointwise relative difference over all restart fields and nodes: 1.240e-04
+  max difference scaled by the field's largest magnitude: 1.532e-08 (Skin_Friction_Coefficient_y); solution variables 7.794e-13 (Momentum_y)
+  history rows (columns rms[Rho], rms[RhoU], rms[RhoV], rms[RhoE]) equal as written: 0 of 1000; max |d log10 rms|: 1.037e-02
+  C_f at 113 wall nodes: all equal no; max relative difference 8.630e-15
+  VERDICT 1: NOT bit-identical; largest difference 7.8e-13 of the field scale in the solution variables (Momentum_y), C_f 8.6e-15 relative
+
+1b cause: conda recipe rebuilt here with conda-forge gcc 14.3 (F) vs conda package (A), S-A:
+  restart fields compared 19: bit-identical 3, differing 16 (Density, Momentum_x, Momentum_y, Energy, Nu_Tilde, Pressure ...)
+  max pointwise relative difference over all restart fields and nodes: 8.221e-05
+  max difference scaled by the field's largest magnitude: 3.083e-08 (Skin_Friction_Coefficient_y); solution variables 5.729e-13 (Momentum_y)
+  history rows (columns rms[Rho], rms[RhoU], rms[RhoV], rms[RhoE]) equal as written: 2 of 1000; max |d log10 rms|: 1.129e-02
+  C_f at 113 wall nodes: all equal no; max relative difference 5.905e-15
+  F vs source vanilla with system gcc 13.3 (B):
+  restart fields compared 19: bit-identical 3, differing 16 (Density, Momentum_x, Momentum_y, Energy, Nu_Tilde, Pressure ...)
+  max pointwise relative difference over all restart fields and nodes: 8.750e-05
+  max difference scaled by the field's largest magnitude: 1.870e-08 (Skin_Friction_Coefficient_y); solution variables 6.229e-13 (Momentum_y)
+  history rows (columns rms[Rho], rms[RhoU], rms[RhoV], rms[RhoE]) equal as written: 0 of 1000; max |d log10 rms|: 1.421e-02
+  C_f at 113 wall nodes: all equal no; max relative difference 9.925e-15
+  VERDICT 1b: F = A NOT bit-identical (5.7e-13); F = B NOT bit-identical (6.2e-13)
+
+1c target instruction set: recipe build with -march=haswell (G) vs conda package (A), S-A:
+  restart fields compared 19: bit-identical 19, differing 0
+  max pointwise relative difference over all restart fields and nodes: 0.000e+00
+  max difference scaled by the field's largest magnitude: 0.000e+00 (x); solution variables 0.000e+00 (Density)
+  history rows (columns rms[Rho], rms[RhoU], rms[RhoV], rms[RhoE]) equal as written: 1000 of 1000; max |d log10 rms|: 0.000e+00
+  C_f at 113 wall nodes: all equal yes; max relative difference 0.000e+00
+  system gcc 13.3 serial build with -march=haswell (H) vs conda package (A):
+  restart fields compared 19: bit-identical 3, differing 16 (Density, Momentum_x, Momentum_y, Energy, Nu_Tilde, Pressure ...)
+  max pointwise relative difference over all restart fields and nodes: 7.708e-05
+  max difference scaled by the field's largest magnitude: 1.681e-08 (Skin_Friction_Coefficient_y); solution variables 6.115e-13 (Momentum_y)
+  history rows (columns rms[Rho], rms[RhoU], rms[RhoV], rms[RhoE]) equal as written: 0 of 1000; max |d log10 rms|: 1.379e-02
+  C_f at 113 wall nodes: all equal no; max relative difference 5.818e-15
+  VERDICT 1c: G = A BIT-IDENTICAL; H = A NOT bit-identical (6.1e-13)
+
+2 defaults untouched, source vanilla (B) vs source patched (C), S-A:
+  restart fields compared 19: bit-identical 19, differing 0
+  max pointwise relative difference over all restart fields and nodes: 0.000e+00
+  max difference scaled by the field's largest magnitude: 0.000e+00 (x); solution variables 0.000e+00 (Density)
+  history rows (columns rms[Rho], rms[RhoU], rms[RhoV], rms[RhoE]) equal as written: 1000 of 1000; max |d log10 rms|: 0.000e+00
+  C_f at 113 wall nodes: all equal yes; max relative difference 0.000e+00
+  VERDICT 2: PASS (bit-identical)
+
+3 stub, SU2 laminar (D) vs USER_ALGEBRAIC mu_t = 0 (E):
+  restart fields compared 11: bit-identical 1, differing 10 (Density, Momentum_x, Momentum_y, Energy, Pressure, Temperature ...)
+  max pointwise relative difference over all restart fields and nodes: 9.460e-05
+  max difference scaled by the field's largest magnitude: 2.100e-08 (Skin_Friction_Coefficient_y); solution variables 6.279e-13 (Momentum_y)
+  history rows (columns rms[Rho], rms[RhoU], rms[RhoV], rms[RhoE]) equal as written: 2 of 1000; max |d log10 rms|: 2.570e-06
+  C_f at 113 wall nodes: all equal no; max relative difference 1.965e-14
+  E: max |mu_t| over the nodes: 0.000e+00
+  D: Cf sqrt(Re_x) at x = 0.970084: 0.6613 (Blasius 0.664; sanity only)
+  VERDICT 3: PASS
+
+cost (wall time per iteration, serial, runs sharing 4 cores):
+  A conda sa: wall time 132.6 ms per iteration
+  B vanilla sa: wall time 121.5 ms per iteration
+  C patched sa: wall time 106.7 ms per iteration
+  D vanilla laminar: wall time 91.9 ms per iteration
+  E patched user_algebraic: wall time 90.5 ms per iteration
+  F replica sa: wall time 127.7 ms per iteration
+  G replica-hsw sa: wall time 125.2 ms per iteration
+  H vanilla-hsw sa: wall time 114.9 ms per iteration
+
+DONE
