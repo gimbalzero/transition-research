@@ -14521,3 +14521,33 @@ Neither runs a solver on a benchmark row. Claims file: `reports/turbmom_ops/clai
 
 Not applicable (no prediction). The next step is the judge (DERIVATION mode) on §0–§9, with the second-opinion
 requirement of CLAUDE.md for impossibility results, and the prior-art check (AFTER).
+
+### 11. Scope amendment (dated 2026-12-18, after the prior-art note from the coordinator; §0 unchanged, as it was frozen before this note arrived)
+
+The coordinator's prior-art note (full report to come at `prior_art_reports/d84_kappa_impossibility_before.md`)
+adds three facts. They narrow the scope of §8 and change no step of the proof.
+1. **Approximate theories that do produce κ are outside L84 by construction.**
+   - **RNG k-ε** (Yakhot & Orszag 1986) gives κ ≈ 0.372 with no number fitted. Its premises are approximate, not
+     exact:
+     - a Gaussian random force with y = d;
+     - an ε-expansion extrapolated to ε = 4;
+     - the correspondence principle.
+
+     Yakhot et al. 1992 then calibrate β to κ = 0.4.
+   - **Baumert's** κ = 1/√(2π) rests on the chosen ζ = 1 (D82).
+
+   Neither is an exact limit. Both are excluded from L84 and from the statement of C84. An RNG k-ε model is a member
+   of F3a. Its coefficients come from that theory, not from L84, and E84.1 still applies to it: its κ follows from its
+   σ_ε, C_ε1, C_ε2 and C_μ.
+2. **Invariance (L84.6).** Under Lie-group (symmetry) invariance of the mean-flow and moment equations, the log-law
+   slope is a free group parameter (Oberlack 1996, 2001). This is the symmetry-method form of E84's limit 6 result:
+   invariance fixes the logarithmic form and leaves κ free. It is cited as independent support for limit 6, from the
+   prior-art report and not read here.
+3. **Novelty.** The κ–coefficient identities of E84.1 (k-ε, k-ω, S-A) are textbook (N0) and are not claimed as new.
+   What D84 adds is:
+   - the class-wide statement: every limit of L84 has been checked against the coefficient that carries κ, and none
+     reaches it;
+   - the scaling family that proves it;
+   - the witnesses.
+
+   The novelty rating is the prior-art agent's.
