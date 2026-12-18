@@ -14041,7 +14041,7 @@ Charter 3 asks whether certifying stability against every feedback that obeys th
 - **Kalur, Seiler & Hemati 2021**, PRF 6, 044401 (arXiv:2004.05440): with the single lossless constraint, the quadratic-constraint certificate recovers the energy-stability threshold.
 - **Liu & Gayme 2021**, JFM (arXiv:2104.00062): structured input–output analysis. It uses the componentwise structure of the nonlinearity as a structured gain, about a laminar base flow. That is a gain analysis, not a lossless certificate.
 - **Mushtaq, Bhattacharjee, Seiler & Hemati 2023** (arXiv:2303.10498): local (region-of-attraction) analysis with lossless constraints.
-- **Joseph 1976** (Stability of Fluid Motions) and **Falsaperla, Giacobbe & Mulone 2019** (PRE 100, 013113): from memory, unverified. Weighted energies with unequal weights on the velocity components improve on the energy threshold only for restricted classes: streamwise-independent disturbances, or 2-D disturbances in a tilted frame. E83.5 below states why, in the present setting.
+- **Joseph 1976** (Stability of Fluid Motions) and **Falsaperla, Giacobbe & Mulone 2019** (PRE 100, 013113; arXiv:1807.07441; coordinator's prior-art note: x-independent perturbations are stable at every Re under a component-weighted energy, and tilted modes have the bound Re_Orr/sin φ). Weighted energies with unequal weights on the velocity components improve on the energy threshold only for restricted classes: streamwise-independent disturbances, or 2-D disturbances in a tilted frame. E83.5 below states why, in the present setting.
 
 ### 2. Governing equations
 
@@ -14128,6 +14128,11 @@ The domain is periodic in x and z, with y ∈ [0, H]. The wall condition is D78'
 - **M. Fallback (used only if F reports FALSIFIED).** Search the admissible subspace with λ_i > 0: Nelder–Mead from the projection of (1, 1, 1) plus 8 log-normal restarts (seed 0, σ 0.5), xatol 10⁻⁵, fatol 10⁻⁷, maxiter 400. Report κ_S = √(min max_k Φ_λ) and the λ found.
 - **K0 diagnostic (not the criterion).** At α = 0, compute Φ_(λ₁,1,1)/(λ₁^½ Φ_(1,1,1)) − 1 for λ₁ ∈ {10⁻⁶, 10⁻⁴, 10⁻², 1, 10}. This is a check of E83.7.
 - **V. Built-in validation (`validation/turbmom_d83_validate.py`, allowed before the judge).** With λ = (1, 1, 1), the componentwise forms must reproduce D78's `loglayer_energy` at every α/β ∈ {0, 0.1, 0.3, 1} on all three grids, within a relative 10⁻⁸. They must also give κ_E = 0.6243 (L_ev0) and 0.5643 (L_ev1), and κ²·P/D must be independent of κ (κ 0.3 and 0.6). If V fails, nothing else runs.
+- **Existence (dated amendment 2026-12-18, before any κ_S is computed, after the coordinator's prior-art note on Falsaperla, Giacobbe & Mulone 2019, arXiv:1807.07441).**
+  - On K1, λ = (1, 1, 1) is always admissible, so κ_S always exists and is at most κ_E.
+  - If the fallback (M) runs and max_k Φ_λ falls toward 0 at the edge of the positive cone, the outcome is "no positive threshold", recorded as κ_S = 0. That is an outcome, not an error, and it lies outside the kill band.
+  - On K0 alone this is the expected result (E83.7). This matches FGM 2019: unequal component weights work for x-independent perturbations only because ∂p/∂x = 0 there.
+  - How pressure enters with unequal λ is stated in E83.5 (the q cross-term).
 - **K. Kill rule (from the charter).** **Kill if κ_S (K1, N 120, H 400) lies outside [0.30, 0.50] for both operators.** A κ_S inside the band for either operator is reported as "survives the screen", which is a screen only: the wall rows need ±2%.
 - **Resources.** One core, OMP_NUM_THREADS = 1, scipy only (no cvxpy).
 
