@@ -28,6 +28,7 @@ A7  numerator check: numer - ((2p-1) + eta(1-p)) = 0
 A7  pipe, p = 0.639: sigma.length with chord to the far side of the owning wall bit-identical to the code: True
 A7  pipe, max of first/second branch over the grids (must be < 1): 0.999999405980
 A8  edge with anchor a: dY/da = 1 - c ; Y(a1) - Y(a2) = -(a1 - a2)*(c - 1)
+A8  residual dY/da - (1 - c) = 0
 A8  wall jet: anchor at the velocity maximum y_m instead of the wall: Y - Y_code = -y_m*(c - 1); with c = 1.118: -0.118 y_m
 
 PART B: T85.1, width functionals on measured states (data only, no solver)

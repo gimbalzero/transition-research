@@ -1,0 +1,458 @@
+{
+ "id": "D85",
+ "source": "reports/turbmom_derivations.md#D85",
+ "coverage": {
+  "status": "partial",
+  "missing": "paper statements of section 4 (the separated-region reading, finding A-1) and the Part B mechanism are paper rows checked only by the judge; bit-identity is shown for owners (A5) and the pipe chord (A7) only; no judge report yet; the 1-D bit-identity outcome (section 7, falsifier i) is an implementation identity and is not listed as a prediction"
+ },
+ "claims": [
+  {
+   "id": "D85.E1a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.1: 2S:S = U'(y)^2 for a parallel planar flow.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A1  parallel planar U\\(y\\): 2 S:S - U'\\^2 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E1b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.1: 2S:S = U'(r)^2 for an axial flow U(r).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A1  axial U\\(r\\), r = sqrt\\(y\\^2\\+z\\^2\\): 2 S:S - U'\\(r\\)\\^2 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E2",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.2: d+ sqrt(tau_hat) = d sqrt|tau_F|/nu (the wall stress cancels).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A2  d\\+ sqrt\\(tau_F/tau_w\\) - d sqrt\\(tau_F\\)/nu = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E3a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.3: pipe area Jacobian J = (R - d)/R = r/R.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A3  pipe: J\\(d\\) - \\(R - d\\)/R = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E3b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.3: convex cylinder J = (a + d)/a = r/a.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A3  convex cylinder: J\\(d\\) - \\(a \\+ d\\)/a = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E3c",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.3: lap(R - r) = -1/r (distance field of a pipe).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A3  pipe: lap\\(R - r\\) \\+ 1/r = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E4a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.4: channel/open channel tau_F = tau_w (1 - d/h).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A4  channel/open channel: tau_F - tau_w \\(1 - d/h\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E4b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.4: plane Couette tau_F = tau_w.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A4  plane Couette: tau_F - tau_w = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E4c",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.4: Couette-Poiseuille tau_F = t0 + g d.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A4  Couette-Poiseuille: tau_F - \\(t0 \\+ g d\\) = (?P<v>\\S+)   \\(code",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E4d",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.4: pipe flux form J tau_F = tau_w + int J f ds gives tau_w r/R.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A4  pipe \\(flux form\\): tau_F - tau_w \\(R - d\\)/R = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E4e",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.4: tau_w r/R satisfies the pipe's exact balance.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A4  pipe exact balance \\(1/r\\) d\\(r tau\\)/dr - dp/dx = (?P<v>\\S+)   \\(stress",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E5",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E85.5: the field ownership rule (with the driver's numerical tie rules) gives the same owner index as sigma.parallel on 404 stress profiles (a witness, not a proof for all grids).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A5  ownership, field rule vs parallel driver: 404 stress profiles, index mismatches = (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D85.E6a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.6: symmetric chord H(Y+xi, Y-xi) = (Y^2 - xi^2)/(2Y).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A6  symmetric layer, chord through the axis: H\\(Y\\+xi, Y-xi\\) - \\(Y\\^2-xi\\^2\\)/\\(2Y\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E6b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.6: wall-layer chord H(d, Y - d) = d (Y - d)/Y.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A6  wall layer: chord \\(wall, edge\\): H\\(d, Y-d\\) - d \\(Y-d\\)/Y = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E6c",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.6: H(d, b) tends to d as b tends to infinity (no edge).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A6  no edge \\(chord ends at a non-owning wall or a free-slip surface\\): lim H\\(d, b\\) as b->oo minus d = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E7a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.7: the derivative numerator of ln(1-eta/2) - p ln(1-eta) is (2p-1) + eta(1-p), positive for 1/2 < p < 1.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A7  numerator check: numer - \\(\\(2p-1\\) \\+ eta\\(1-p\\)\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.E7b",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E85.7: with p = 0.639, sigma.length with the pipe chord to the far side of the owning wall is bit-identical to the code on the tested grids.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A7  pipe, p = 0.639: sigma.length with chord to the far side of the owning wall bit-identical to the code: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D85.E8",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E85.8: the edge Y = a + c (y1 - a) depends on its anchor a unless c = 1 (dY/da = 1 - c).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "A8  residual dY/da - \\(1 - c\\) = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D85.A85.1",
+   "kind": "assumption",
+   "statement": "A85.1: deviatoric Reynolds stress 2 nu_t S, |S| = sqrt(2 S:S) (Boussinesq; strain rather than vorticity is a chosen structure)."
+  },
+  {
+   "id": "D85.A85.2",
+   "kind": "assumption",
+   "statement": "A85.2: forcing-set traction = ray integral of the closure-free f with tangential stress derivatives dropped."
+  },
+  {
+   "id": "D85.A85.3",
+   "kind": "assumption",
+   "statement": "A85.3: the straight wall-normal ray is the path along which a wall's stress is carried."
+  },
+  {
+   "id": "D85.A85.4",
+   "kind": "assumption",
+   "statement": "A85.4: ownership by the sign of the carried traction, nearest valid wall, else the nearest wall with nonzero stress."
+  },
+  {
+   "id": "D85.A85.5",
+   "kind": "assumption",
+   "statement": "A85.5: chord bounds are the edges and the owning wall only; a non-owning wall ends the chord at infinity."
+  },
+  {
+   "id": "D85.A85.6",
+   "kind": "assumption",
+   "statement": "A85.6: the cross-layer direction is the right singular vector of grad U."
+  },
+  {
+   "id": "D85.A85.B1",
+   "kind": "assumption",
+   "statement": "A85.B1: a passing rule's mean shape lies in the measured shape spread, so widths may be read on measured shapes."
+  },
+  {
+   "id": "D85.A85.B2",
+   "kind": "assumption",
+   "statement": "A85.B2: the needed edge may be read pointwise from the measured mixing length against the Principle's length shape."
+  },
+  {
+   "id": "D85.A85.B3",
+   "kind": "assumption",
+   "statement": "A85.B3: a boundary-layer edge within +-10% of 1.118 delta_99 keeps the boundary-layer marks."
+  },
+  {
+   "id": "D85.A80",
+   "kind": "assumption",
+   "statement": "A80: first-order mapping: needed edge = needed length factor x the Principle's own edge (inherited from D64)."
+  },
+  {
+   "id": "D85.principle-c1",
+   "kind": "assumption",
+   "statement": "principle-c1: kappa 0.401, A 25.2, p 0.639, q 0.352, c 1.118 and the damping exponent 1/2 are fitted constants (unchanged)."
+  },
+  {
+   "id": "D85.O1",
+   "kind": "observation",
+   "data": [
+    "data/bl_dns"
+   ],
+   "statement": "ZPG DNS (Schlatter & Orlu), Re_theta 670-4060: the total-stress width W = int tau / max tau from the wall to delta_99 is 0.574-0.612 delta_99 (stations 670 and 4060 shown).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "B2  Re_theta 0670: W (?P<v>{NUM})",
+     "count": 1,
+     "min": 0.55,
+     "max": 0.62
+    },
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "B2  Re_theta 4060: W (?P<v>{NUM})",
+     "count": 1,
+     "min": 0.55,
+     "max": 0.62
+    }
+   ]
+  },
+  {
+   "id": "D85.B6a",
+   "kind": "conditional",
+   "proof": "numeric",
+   "statement": "B6: the largest stress-width constant the plane jet admits is 1.149 under A80.",
+   "under": [
+    "D85.A80",
+    "D85.A85.B1"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "B6  largest c the plane jet admits \\(stress width\\): (?P<v>{NUM}) \\(A80",
+     "count": 1,
+     "equals": 1.149,
+     "tol": 0.0005
+    }
+   ]
+  },
+  {
+   "id": "D85.B6b",
+   "kind": "conditional",
+   "proof": "numeric",
+   "statement": "B6: with c = 1.227 (the largest the plane jet admits under A85.B2), the ZPG edge would lie at 0.704-0.751 delta_99 where the DNS total stress is still at least 0.342 tau_w; the rule's Reynolds stress there is zero.",
+   "under": [
+    "D85.A85.B2",
+    "D85.A85.B1"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "B6  ZPG DNS, c = 1.227 \\(B5\\): edge Y/delta_99 \\S+; measured tau/tau_w at that edge (?P<v>{NUM})-",
+     "count": 1,
+     "min": 0.3
+    }
+   ]
+  },
+  {
+   "id": "D85.B4",
+   "kind": "conditional",
+   "proof": "numeric",
+   "statement": "B4: with the stress width, the common interval of c over plane jet, round jet, wake, mixing layer and the ZPG boundary layer is empty (gap ratio 1.431).",
+   "under": [
+    "D85.A80",
+    "D85.A85.B1",
+    "D85.A85.B3"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d85_tensor_form.log",
+     "match": "B4  stress width W: with the boundary layer, common interval EMPTY \\(gap ratio (?P<v>{NUM})\\)",
+     "count": 1,
+     "min": 1.0
+    }
+   ]
+  },
+  {
+   "id": "D85.P2",
+   "kind": "prediction",
+   "statement": "Parallel rows in 2-D and 3-D: C_f within 2% of the 1-D value after the two-grid check (pass band: largest relative difference in percent, max 2).",
+   "frozen_at": "0cc5b9cef6e094012ee2a52daf6f3c2dc52dd298",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "differs from its 1-D value by more than 2% after the two-grid check",
+   "pass": {
+    "max": 2
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D85.P3",
+   "kind": "prediction",
+   "statement": "Backward-facing step: x_r above its band (> 6.6 step heights).",
+   "frozen_at": "0cc5b9cef6e094012ee2a52daf6f3c2dc52dd298",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "backward-facing step x_r above its band (> 6.6)",
+   "pass": {
+    "min": 6.6
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D85.P4",
+   "kind": "prediction",
+   "statement": "Periodic hill: x_reat above its band (> 4.8).",
+   "frozen_at": "0cc5b9cef6e094012ee2a52daf6f3c2dc52dd298",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "periodic hill x_reat above its band (> 4.8)",
+   "pass": {
+    "min": 4.8
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D85.P5",
+   "kind": "prediction",
+   "statement": "NASA hump: bubble longer than its band (> 0.49).",
+   "frozen_at": "0cc5b9cef6e094012ee2a52daf6f3c2dc52dd298",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "NASA hump bubble longer than its band (> 0.49)",
+   "pass": {
+    "min": 0.49
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D85.P6",
+   "kind": "prediction",
+   "statement": "NACA 4412: separation upstream of its band (x_sep < 0.78).",
+   "frozen_at": "0cc5b9cef6e094012ee2a52daf6f3c2dc52dd298",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "separation upstream of its band (x_sep < 0.78)",
+   "pass": {
+    "max": 0.78
+   },
+   "outcome": "untested"
+  }
+ ]
+}

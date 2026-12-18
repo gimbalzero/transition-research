@@ -196,6 +196,7 @@ emit(f"A7  pipe, max of first/second branch over the grids (must be < 1): {worst
 c_, a1, a2, y1 = sp.symbols("c a1 a2 y1", real=True)
 Ye = lambda a: a + c_ * (y1 - a)
 emit(f"A8  edge with anchor a: dY/da = {sp.diff(Ye(a_), a_)} ; Y(a1) - Y(a2) = {sp.factor(Ye(a1) - Ye(a2))}")
+emit(f"A8  residual dY/da - (1 - c) = {sp.simplify(sp.diff(Ye(a_), a_) - (1 - c_))}")
 emit(f"A8  wall jet: anchor at the velocity maximum y_m instead of the wall: Y - Y_code = "
      f"{sp.factor(Ye(sp.Symbol('y_m')) - Ye(0))}; with c = {SG.CONST['c']}: {1 - SG.CONST['c']:.3f} y_m")
 
