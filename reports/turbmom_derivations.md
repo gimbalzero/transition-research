@@ -13593,3 +13593,34 @@ the fitted QCR reference. The procedure could not certify a PASS because the tim
 between dt₀ and dt₀/2) and the seed spread (0.55) just exceeds its tolerance. The next tests, each a new freeze for
 the judge: (i) Couette at dt₀/4 (C++ backend) to bound the time error; (ii) the channel row with a verified
 positivity-safe x-z step (`claude/hz-fix`).
+
+### 10.6 K2d frozen: Couette time-step refinement, per seed (2026-12-18 01:55 UTC; judge owed before any run)
+
+**Why.** K2c (§10.5) ended NO VERDICT on Couette for two reasons only: the time-step error was large (0.86 point between
+dt₀ and dt₀/2; Lie splitting, first order) and the seeds differed by 0.55 against a tolerance of 0.54. The seeds settled
+into different roll states (z-spectrum peak m 6 for seed a, 7 for seed b), so the seed spread is not noise alone: a
+2D-3C Couette box can hold more than one roll state. K2d therefore judges each seed's state on its own, after the time
+error is measured, and asks for both to be inside the band. Written after K2c's numbers were seen (disclosed); the
+rule below uses no K2d number.
+
+**Jobs** (`tools/d81_k2d_run.py`, the K2c job code unchanged: grids, seeds, window, extension, ν_imp controller,
+bad-job tests, checkpoints; C++ backend, one thread per job, as K2c run note 3): couette_D81_R2_a_q (seed a, dt₀/4),
+couette_D81_R2_b_h (seed b, dt₀/2), couette_D81_R2_b_q (seed b, dt₀/4). With the K2c jobs (a: dt₀, dt₀/2; b: dt₀) each
+seed has three time steps. Cost about 5 to 8 h for the dt₀/4 jobs.
+
+**Decision** (`validation/turbmom_d81_k2d.py`, committed with this section, log PENDING). Per seed: x1, x2, x4 at dt₀,
+dt₀/2, dt₀/4; d1 = x1 − x2, d2 = x2 − x4, r = d1/d2; x* = x4; E = |d2| max(1, 1/(r − 1)) (Richardson estimate of
+the dt₀/4 error with the observed ratio, never below |d2|); U = 2 SE(x4) + E.
+S1 any of the seed's jobs bad → seed NO VERDICT; S1b d2 = 0 or r ≤ 1.2 → seed NO VERDICT (time convergence not shown);
+S2 x* inside [−3, +3] by more than U → seed PASS, outside by more than U → seed FAIL, else NO VERDICT.
+Row: both PASS → **PASS** (D81 holds Couette within ±3 % in 2D-3C for both roll states; screen-grade); both FAIL on the
+same side → **FAIL, D81 KILLED**; one PASS one FAIL → NO VERDICT (SPLIT: depends on the roll state); else NO VERDICT.
+Readings only: m peak, a_v, r, the seed spread at each dt. Tested on synthetic cases before commit (pass, slow
+convergence, non-convergence, fail, bad job, split).
+
+**Limits.** Grid convergence is carried from K2c at dt₀ (grid test 0.030 against tol 0.467) and not repeated at dt₀/4;
+Couette only (the channel waits for a verified x-z step, `claude/hz-fix`); 2D-3C; host constants chosen (fact 64); E is
+an estimate from three points, not a bound; the K2c jobs ran mostly on the Python path, the new ones on C++ (agreement
+within twice the round-off floor, run note 3).
+
+**Expectation, not a criterion** (first-order trend of K2c): x* about −1.0 to −1.8 % for seed a; seed b similar.

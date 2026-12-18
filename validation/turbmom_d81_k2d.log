@@ -1,0 +1,10 @@
+D81 K2d decision (validation/turbmom_d81_k2d.py; frozen in D81 §10.6)
+| seed | dt | job | x | SE | a_v | t end | m peak | bad |
+|---|---|---|---|---|---|---|---|---|
+| a | dt0 | couette_D81_R2_a | -2.6580 | 0.1311 | 0.3582 | 300 | 6 |  |
+| a | dt0/2 | couette_D81_R2_a_h | -1.7957 | 0.2362 | 0.3650 | 300 | 6 |  |
+| a | dt0/4 | couette_D81_R2_a_q | PENDING |||||| 
+| b | dt0 | couette_D81_R2_b | -2.1087 | 0.2027 | 0.3620 | 500 | 7 |  |
+| b | dt0/2 | couette_D81_R2_b_h | PENDING |||||| 
+| b | dt0/4 | couette_D81_R2_b_q | PENDING |||||| 
+PENDING: 3 job(s) missing: couette_D81_R2_a_q, couette_D81_R2_b_h, couette_D81_R2_b_q
