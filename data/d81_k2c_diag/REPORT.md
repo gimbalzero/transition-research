@@ -72,3 +72,21 @@ optional dt factor) and `hz_width.py` (filter width against Γ per row). The log
 `OMP_NUM_THREADS=1 python3 data/d81_k2c_diag/clip_diag.py channel_D81_R2_a base 400` (the extra arguments for each
 run are in the table above). The advimp variants are in the script but were not run, because advection is positive at
 every clipped node. `src/`, `tools/` and the frozen K2c files were not changed.
+
+## Follow-up: the hz_row option (2026-12-18, screen-grade numerics)
+
+`RansParams.hz_row` (new, default off; hz_imp unchanged) uses the row-wise width a(y) = dt max_{x,z} Γ(y) for k and
+Lam. Check: `validation/turbmom_flow3d_hz_fix_check.py` (+ `.log`; criteria frozen in its docstring before the run).
+From the t = 300 checkpoints, dt 0.005, nu_imp fixed:
+
+- k clips over 10 units: R1 0, R2 0 (hz_imp: 72, 1406). Stable on R2 at dt 0.005. 1D C0 base identical bit for bit;
+  resume bit-identical; C++ backend agrees to round-off (the option is in the shared Python komega_step).
+- Realizability: the time-accurate reference (hz off, dt/20) is itself unrealizable on R2 in the same outer band
+  (51 node-steps from t+3.7 at y ≈ −0.71). hz_row has 10× its node-time over 4 units (0.125 against 0.013; criterion
+  FAIL), but less than hz_imp over 10 units (1.04 against 1.69); hz_imp and hz_row at dt/4 are unrealizable there
+  too. On R1 there are none in any run. The outer-layer unrealizability of the earlier hzrow run is therefore a property of
+  the rdt2 trajectory near its realizability boundary, which the time step and the smoothing make more or less frequent. It
+  is not caused by the row-wise width.
+- Time accuracy over 1 unit on R1 (against hz off at dt/20): hz_row 0.5% U, 3.2% k, 10.2% v_rms; hz_imp 0.5%, 3.4%,
+  12.5% (criterion 1%: FAIL for both). The error falls about linearly with dt and is mostly not from hz: at dt/10 the
+  hz part (difference from hz off at the same dt) is 0.05% in v_rms for hz_row and 0.67% for hz_imp.

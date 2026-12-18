@@ -113,6 +113,7 @@ class RansParams(F.Params):
     sigma_s: float = 1.0
     om_floor: float = 1e-10          # positivity floor for om (numerical; every use is counted)
     hz_imp: bool = False             # Douglas-Dupont in x-z for k and om (see komega_step); default off
+    hz_row: bool = False             # the same with a row-wise width a(y) = dt max_{x,z} Gamma(y) (see _hz); default off
 
 
 @dataclass
@@ -164,6 +165,8 @@ class Solver(F.Solver):
     def __init__(self, p: RansParams, body_force=None, backend=None, threads=None):
         if p.model not in MODELS:
             raise ValueError(f"model must be one of {MODELS}")
+        if p.hz_imp and p.hz_row:
+            raise ValueError("hz_imp and hz_row are alternatives; set at most one")
         # backend (not a RansParams field, so states and checkpoints carry the same meta on either backend):
         # "python" (default, the reference path) or "cpp" (flow3d_fast: the column solves and the stress model in C++
         # with OpenMP threads; agrees with "python" to round-off, validation/turbmom_flow3d_rans_fast_check.py).
@@ -516,10 +519,19 @@ class Solver(F.Solver):
         dt (amplification (1 + a' k^2 (Gamma_max - Gamma))/(1 + a' k^2 Gamma_max) in (-1, 1]). Without it the
         explicit x-z diffusion needs dt Gamma k_max^2 <~ 2 (tried, validation/turbmom_d81_k2c_pre.py history: the
         channel at Re_tau 2000, beta h 20, ended in LinAlgError at dt 0.01 and gave growth rates 12-14, against
-        1.25, at dt 0.005)."""
+        1.25, at dt 0.005).
+        Option hz_row (alternative to hz_imp): a is an array over y, a(y) = dt max_{x,z} Gamma(y), applied row by row.
+        The stability argument is the same row by row (Gamma <= a/dt on every row, so the frozen-coefficient
+        amplification stays in [0, 1], without sign oscillation), and steady states are unchanged. Reason: with the
+        global a the near-wall rows (Gamma ~ nu, about 0.4% of Gamma_max) are smoothed over one to two z cells,
+        which moves the negative increments of neighbouring nodes onto nodes with almost no k and clips k there
+        (data/d81_k2c_diag/REPORT.md); with a(y) each row is smoothed only as much as its own x-z diffusion needs.
+        Check: validation/turbmom_flow3d_hz_fix_check.py."""
         if self.nxp == 1 and self.nzp == 1:
             return D
         H = np.fft.rfftn(D, axes=(1, 2))
+        if np.ndim(a):
+            a = np.asarray(a, float).reshape(-1, 1, 1)
         H /= 1.0 + a * (self.kzp2[:, None] + self.kxp2[None, :])
         return np.fft.irfftn(H, s=(self.nzp, self.nxp), axes=(1, 2))
 
@@ -547,6 +559,9 @@ class Solver(F.Solver):
         if p.hz_imp:
             kn = k + self._hz(kn - k, dt * float(np.max(T["k_G"])))
             Ln = L + self._hz(Ln - L, dt * float(np.max(G)))
+        elif p.hz_row:
+            kn = k + self._hz(kn - k, dt * np.max(T["k_G"], axis=(1, 2)))
+            Ln = L + self._hz(Ln - L, dt * np.max(G, axis=(1, 2)))
         on = Ln * im
         on[[0, self.N]] = self.om_wall
         on[self.om_rows] = self.om_wall

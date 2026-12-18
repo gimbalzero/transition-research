@@ -1,0 +1,41 @@
+D81 K2c channel: hz_row (row-wise Douglas-Dupont x-z width) against hz_imp; checkpoints t = 300, dt 0.005
+
+Runs (node-time = unrealizable node-steps x dt; lam_min = smallest eigenvalue of R/2k, interior)
+grid var      T       dt  k clips om clips  unreal node-time first t    lam_min    at y   max k  end
+R2   off    4.0  0.00025        0        0      51    0.0128   3.735 -1.618e-02  -0.707   3.317  ok
+R1   off   10.0  0.00050        0        0       0    0.0000       -  6.219e-02  -0.981   3.277  ok
+R2   row    4.0  0.00125        0        0     191    0.2388   0.281 -1.016e-01  -0.596   3.370  ok
+R2   old    4.0  0.00125        0        0    1187    1.4838   1.811 -2.593e-01  -0.569   3.313  ok
+R2   row   10.0  0.00500        0        0     207    1.0350   3.080 -2.876e-01  -0.647   3.524  ok
+R2   old   10.0  0.00500     1406        0     338    1.6900   2.880 -3.742e-01  -0.609   3.194  ok
+R1   off    1.0  0.00025        0        0       0    0.0000       -  6.076e-02  +0.976   3.345  ok
+R1   row   10.0  0.00500        0        0       0    0.0000       -  5.083e-02  -0.653   3.644  ok
+R1   old   10.0  0.00500       72        0       0    0.0000       -  5.565e-02  +0.995   3.325  ok
+R1   row    1.0  0.00050        0        0       0    0.0000       -  6.409e-02  +0.976   3.389  ok
+R1   old    1.0  0.00050        0        0       0    0.0000       -  6.279e-02  +0.981   3.411  ok
+
+(1) k clips with hz_row over 10 units: R1 0, R2 0 (hz_imp: R1 72, R2 1406): PASS
+(2) realizability over the reference window (node-time; criterion hz_row <= reference):
+    R1: window 10 units, reference hz off dt 0.00050: 0.0000 (lam_min 6.219e-02); hz_row dt 0.005: 0.0000: PASS
+    R2: window 4 units, reference hz off dt 0.00025: 0.0128 (lam_min -1.618e-02); hz_row dt 0.005: 0.1250: FAIL
+    (2) FAIL
+(3) time accuracy, R1, z-mean profiles against hz off at dt/20: max_y |q - q_ref| / max_y |q_ref| (U, k, v_rms)
+    run                    t+0.25 U      k      v_rms   t+0.50 U      k      v_rms   t+1.00 U      k      v_rms 
+    hz_row dt                    0.0019 0.0202 0.0647        0.0016 0.0255 0.0846        0.0051 0.0322 0.1023
+    hz_imp dt                    0.0022 0.0224 0.0665        0.0020 0.0274 0.0867        0.0049 0.0340 0.1247
+    hz_row dt/10                 0.0002 0.0017 0.0126        0.0002 0.0020 0.0117        0.0004 0.0032 0.0174
+    hz_imp dt/10                 0.0003 0.0018 0.0139        0.0004 0.0021 0.0147        0.0006 0.0029 0.0182
+    hz off dt/10                 0.0002 0.0016 0.0126        0.0002 0.0020 0.0117        0.0005 0.0032 0.0177
+    change of the reference over the unit: 0.0049 0.0274 0.2137
+    hz part at dt/10 (hz_row - hz off, both dt/10, t+1): 0.0000 0.0002 0.0005
+    hz part at dt/10 (hz_imp - hz off, both dt/10, t+1): 0.0004 0.0022 0.0067
+    (3) hz_row at dt, t+1: max 0.1023 (hz_imp 0.1247): FAIL
+(4) 1D C0 base (nz 1, nx 1), 50 steps, identical to default: hz_imp True, hz_row True: PASS
+(5) R2 hz_row dt 0.005, 2000 of 2000 steps, max k 3.524: PASS
+(6) resume R1 hz_row 20 + save/load + 20 against 40: arrays equal True, t 300.200 300.200, clips ((0, 0), (0, 0)): PASS
+(7) cpp against python, R1 hz_row, 200 steps, per field max|d|/max|python|:
+    cpp-python v 8.2e-13 phi 1.9e-12 eta 1.9e-12 U 3.1e-14 W 1.1e-12 k 3.2e-12 om 1.9e-12
+    ulp floor  v 7.7e-13 phi 1.6e-12 eta 1.7e-12 U 5.0e-14 W 1.1e-12 k 5.3e-12 om 3.3e-12
+    largest 3.25e-12 against 2 x floor 1.07e-11; 1 vs 4 threads equal True; clips ((0, 0), (0, 0)): PASS
+
+Summary: (1) PASS, (2) FAIL, (3) FAIL, (4) PASS, (5) PASS, (6) PASS, (7) PASS
