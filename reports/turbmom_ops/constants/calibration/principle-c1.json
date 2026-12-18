@@ -1,6 +1,5 @@
 {
  "frozen_set": "principle-c1",
- "status": "Declaration, written 2026-12-18 by a helper session from the committed record only (no solver run, no refit, no held-out data). For the coordinator and the judge to review; not yet adopted by tools/progress.py.",
  "values": {
   "kappa": 0.401,
   "A": 25.2,
@@ -9,7 +8,6 @@
   "c": 1.118,
   "s": 0.5
  },
- "rule_of_assignment": "A benchmark v6 row is calibration if any constant of the set saw its data, or the data of a flow from the same data set, when the constant was fitted or chosen. An ambiguous case is ruled calibration (owner rule, goal.md 2026-12-18; coordinator task).",
  "sources_read": [
   "reports/turbmom_ops/constants/principle.json",
   "reports/turbmom_results/R04.md, R15.md, R16.md, R52-R61.md, R77.md",
@@ -270,7 +268,7 @@
     "zpg:4061"
    ],
    "constant": "s",
-   "note": "Ambiguous. R16 adopted s = 1/2 by rounding a channel-only fit (0.42), but the same script (8ba34779) first scanned s = 0, 1/2, 1 and printed ZPG and APG a-priori errors for each, and R16 says the local damping was introduced because of the APG near-wall data (Bobke 2017). The APG data therefore shaped the structure and was in view when the value was chosen. Against: s = 1 scored better on APG (mean -3.0% against -5.3%) and was not taken, which suggests the choice was not tuned to APG. Ruled calibration (conservative)."
+   "note": "Ambiguous. R16 adopted s = 1/2 by rounding a channel-only fit (0.42), but the same script (8ba34779) first scanned s = 0, 1/2, 1 and printed ZPG and APG a-priori errors for each, and R16 says the local damping was introduced because of the APG near-wall data (Bobke 2017). The APG data therefore shaped the structure and was in view when the value was chosen. Against: s = 1 scored better on APG (mean -3.0% against -5.3%) and was not taken, which suggests the choice was not tuned to APG. Ruled calibration (conservative). Judge finding 2: the frozen kappa, A, p are the s = 0.5 line of the printed scan; s was in practice picked from a printed grid."
   },
   {
    "id": "A2",
@@ -289,7 +287,7 @@
     "par:couette989"
    ],
    "constant": "s",
-   "note": "Ambiguous. The same s scan printed open-channel and plane-Couette errors at s = 0, 1/2, 1 (open channel 181: +6.6%, +3.7%, -0.1%) before 1/2 was adopted. Nothing in the record says these were used, and the stated reason is the rounding of 0.42; but they were in view. Ruled calibration (conservative). If the coordinator or judge rules that a printed scan is not \"seeing\" for a rounding, these 12 rows move to never-seen."
+   "note": "Ambiguous. The same s scan printed open-channel and plane-Couette errors at s = 0, 1/2, 1 (open channel 181: +6.6%, +3.7%, -0.1%) before 1/2 was adopted. Nothing in the record says these were used, and the stated reason is the rounding of 0.42; but they were in view. Ruled calibration (conservative). Upheld as calibration by the judge (finding 3) and the referee; the \"without A2\" split is not to be used."
   },
   {
    "id": "A3",
@@ -331,12 +329,47 @@
   },
   {
    "id": "A5",
-   "rows": [],
-   "constant": "c, q in free shear",
-   "note": "Not ruled ambiguous: c (edge reference Y = c x the 1% point) and q (round jet through rb) act on free-shear rows, but no free-shear data existed in the repository when they were fixed (8 Dec, before R18). The free-shear, KKH and separated rows are never-seen."
+   "rows": [
+    "S:plane_jet",
+    "S:round_jet",
+    "S:plane_wake",
+    "S:wake_march",
+    "S:mix0",
+    "S:mix0.6",
+    "S:mix0.9",
+    "walljet:S",
+    "walljet:ym_yh",
+    "ratio:wake_jet",
+    "ratio:round_plane"
+   ],
+   "constant": "c, q (how the set acts on free shear)",
+   "note": "Calibration (revised; was 'not ambiguous'). The values of c and q predate the free-shear data (3fa184f, 8 Dec 07:06), but two choices of how the set acts on free shear were first fixed with those rows' outcomes in view: (a) R18 (ee9d060, validation/turbmom_free_shear.log) committed the edge-to-edge reading together with the rejected alternative (-63 to -85%) and the round jet with and without q against the benchmark's bands, in one commit, so 'fixed before solving' cannot be shown; (b) R50.md:42 lists several self-similar branches and picks the upper one through xe0 = 3.0 (registered 'chosen', no committed check), which decides S:plane_wake (lower branch 0.049 would fail 0.060-0.105); S:wake_march is marched and does not read xe0, but R50 used the march to pick the branch. Judge finding 1, referee item 1."
+  },
+  {
+   "id": "A6",
+   "rows": [
+    "kkh:CP1:fixed",
+    "kkh:CP2:fixed",
+    "kkh:CP3:fixed"
+   ],
+   "constant": "all",
+   "note": "KKH fixed-wall rows: never-seen. Their data arrived at 633fdde (8 Dec 17:02), after every fit; the wall-split rule that governs them is older (0bca321, R32 87fd8e2); the R16 scan does not print them; R40 tried an imported-stress alternative on KKH and rejected it without changing the principle path. Under the referee's wording of the rule no KKH row is calibration. KKH means the three Couette-Poiseuille fixed-wall rows (Kuroda, Kasagi & Hirata, data/couette_poiseuille_kkh) only. The three moving-wall rows were dropped from the count at benchmark v3 (2026-12-11), after the Principle's misses there (+11%, +55%) were known; the committed reason is conditioning (validation/turbmom_kkh_conditioning.log: the moving-wall Re_tau is computed from the fixed-wall one and amplifies its error 3.5x, 9.6x and 76x)."
   }
  ],
+ "column": "Principle",
+ "status": "Declaration, revised 2026-12-18 after the judge AUDIT (judge/principle-c1_calibration_audit.md, upheld with limits) and the referee (referee/principle-c1_calibration.md, concur with additions), and the owner decisions relayed by the coordinator: free shear is calibration (A5), KKH fixed-wall rows only, scope stated. Read by tools/progress.py from benchmark v7.",
+ "rule_of_assignment": "A benchmark v6 row is a calibration row of a column if (a) any constant of the column's frozen set was fitted on its data or on a flow of the same data set, or (b) the choice that governs the row (a constant's value, or a structural choice of how the set acts on that flow) was first fixed in a commit, or for a published model in a publication, that showed that row's outcome, its data set's outcome or, for a published model, the outcome of its flow class. A case that is ambiguous counts as calibration. (Standard as worded by the referee, referee/principle-c1_calibration.md, 2026-12-18; class level added for published models, whose authors did not use this benchmark's data sets.)",
+ "kkh": "KKH means the three Couette-Poiseuille fixed-wall rows (Kuroda, Kasagi & Hirata, data/couette_poiseuille_kkh) only. The three moving-wall rows were dropped from the count at benchmark v3 (2026-12-11), after the Principle's misses there (+11%, +55%) were known; the committed reason is conditioning (validation/turbmom_kkh_conditioning.log: the moving-wall Re_tau is computed from the fixed-wall one and amplifies its error 3.5x, 9.6x and 76x).",
+ "scope": "The never-seen evidence of principle-c1 is the three KKH fixed-wall rows: one data set, one family (wall), at Re_tau about 150. There is no never-seen evidence for boundary layers, free shear or separated flows (the five separated rows are never-seen but have no Principle solver and count as failed).",
+ "fitted_once": "Not met by construction (judge finding 3, referee item 3; owner decision 2026-12-18): the scripts were committed with or after their runs, kappa, A, p were fitted three times (46e2d60, 2a1edec, 8ba34779), q and c under earlier companions and never refitted, s picked from a printed grid (s = 0, 1/2, 1). principle-c1 is kept and disclosed as predating the fitted-once rule, and is tested forward from 2026-12-18 with no refit.",
  "calibration_row_ids": [
+  "S:mix0",
+  "S:mix0.6",
+  "S:mix0.9",
+  "S:plane_jet",
+  "S:plane_wake",
+  "S:round_jet",
+  "S:wake_march",
   "apg:b1n:1500",
   "apg:b1n:1800",
   "apg:b1n:2100",
@@ -385,28 +418,10 @@
   "par:pipe3027",
   "par:pipe496",
   "par:pipe6008",
-  "zpg:1007",
-  "zpg:1421",
-  "zpg:2001",
-  "zpg:2537",
-  "zpg:3032",
-  "zpg:3274",
-  "zpg:3626",
-  "zpg:3969",
-  "zpg:4061"
- ],
- "calibration_row_ids_strict": [
-  "par:channel186",
-  "par:channel2000",
-  "par:channel4179",
-  "par:channel550",
-  "par:channel934",
-  "par:pipe1132",
-  "par:pipe12055",
-  "par:pipe1972",
-  "par:pipe3027",
-  "par:pipe496",
-  "par:pipe6008",
+  "ratio:round_plane",
+  "ratio:wake_jet",
+  "walljet:S",
+  "walljet:ym_yh",
   "zpg:1007",
   "zpg:1421",
   "zpg:2001",
@@ -418,33 +433,22 @@
   "zpg:4061"
  ],
  "never_seen_row_ids": [
-  "S:mix0",
-  "S:mix0.6",
-  "S:mix0.9",
-  "S:plane_jet",
-  "S:plane_wake",
-  "S:round_jet",
-  "S:wake_march",
   "kkh:CP1:fixed",
   "kkh:CP2:fixed",
   "kkh:CP3:fixed",
-  "ratio:round_plane",
-  "ratio:wake_jet",
   "sep:NACA 4412 x_sep",
   "sep:NASA hump bubble length",
   "sep:backward-facing step x_r",
   "sep:cylinder Re_D 3900 L_r",
-  "sep:periodic hill x_reat",
-  "walljet:S (no scorer id; row text)",
-  "walljet:ym_yh (no scorer id; row text)"
+  "sep:periodic hill x_reat"
  ],
  "split_R116": {
-  "reading": "validation/turbmom_r116_rescore.json (benchmark v6, bracket reading of Result 116) with each non-candidate cell from its last committed reading: scorecard_k.log marks, R109 S, R115 r115_pass, R116 lo/hi. Reconstruction checked: it reproduces R116 columns.Principle lo (wall 20, bl 21, free 2) and hi (wall 20, bl 25, free 2). Separated rows count as failed. No re-run.",
+  "reading": "Benchmark v6 bracket reading (validation/turbmom_r116_rescore.json); each row's mark is the last one set along the committed chain: scorecard_k.log marks, R109 changed_cells S, R113 moved new_pass, R115 r115_pass, R116 lo/hi. The chain reproduces R116's per-family lo and hi for this column; tools/progress.py (v7) recomputes it and refuses to print the split if it does not. Separated rows count as failed. No re-run. The marks in 'rows' are informational.",
   "declared": {
    "calibration": {
-    "rows": 57,
-    "pass_lo": 38,
-    "pass_hi": 42,
+    "rows": 68,
+    "pass_lo": 40,
+    "pass_hi": 44,
     "by_family": {
      "wall": {
       "pass_lo": 17,
@@ -455,110 +459,23 @@
       "pass_lo": 21,
       "pass_hi": 25,
       "rows": 34
+     },
+     "free": {
+      "pass_lo": 2,
+      "pass_hi": 2,
+      "rows": 11
      }
     }
    },
    "never_seen": {
-    "rows": 19,
-    "pass_lo": 5,
-    "pass_hi": 5,
+    "rows": 8,
+    "pass_lo": 3,
+    "pass_hi": 3,
     "by_family": {
      "wall": {
       "pass_lo": 3,
       "pass_hi": 3,
       "rows": 3
-     },
-     "free": {
-      "pass_lo": 2,
-      "pass_hi": 2,
-      "rows": 11
-     },
-     "sep": {
-      "pass_lo": 0,
-      "pass_hi": 0,
-      "rows": 5
-     }
-    }
-   }
-  },
-  "strict_fit_objective_only": {
-   "calibration": {
-    "rows": 20,
-    "pass_lo": 17,
-    "pass_hi": 17,
-    "by_family": {
-     "wall": {
-      "pass_lo": 11,
-      "pass_hi": 11,
-      "rows": 11
-     },
-     "bl": {
-      "pass_lo": 6,
-      "pass_hi": 6,
-      "rows": 9
-     }
-    }
-   },
-   "never_seen": {
-    "rows": 56,
-    "pass_lo": 26,
-    "pass_hi": 30,
-    "by_family": {
-     "wall": {
-      "pass_lo": 9,
-      "pass_hi": 9,
-      "rows": 15
-     },
-     "bl": {
-      "pass_lo": 15,
-      "pass_hi": 19,
-      "rows": 25
-     },
-     "free": {
-      "pass_lo": 2,
-      "pass_hi": 2,
-      "rows": 11
-     },
-     "sep": {
-      "pass_lo": 0,
-      "pass_hi": 0,
-      "rows": 5
-     }
-    }
-   }
-  },
-  "without_A2": {
-   "calibration": {
-    "rows": 45,
-    "pass_lo": 32,
-    "pass_hi": 36,
-    "by_family": {
-     "wall": {
-      "pass_lo": 11,
-      "pass_hi": 11,
-      "rows": 11
-     },
-     "bl": {
-      "pass_lo": 21,
-      "pass_hi": 25,
-      "rows": 34
-     }
-    }
-   },
-   "never_seen": {
-    "rows": 31,
-    "pass_lo": 11,
-    "pass_hi": 11,
-    "by_family": {
-     "wall": {
-      "pass_lo": 9,
-      "pass_hi": 9,
-      "rows": 15
-     },
-     "free": {
-      "pass_lo": 2,
-      "pass_hi": 2,
-      "rows": 11
      },
      "sep": {
       "pass_lo": 0,
@@ -576,7 +493,7 @@
    "quantity": "drag error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:channel550": {
    "family": "wall",
@@ -584,7 +501,7 @@
    "quantity": "drag error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:channel934": {
    "family": "wall",
@@ -624,7 +541,7 @@
    "quantity": "drag error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:pipe1972": {
    "family": "wall",
@@ -632,7 +549,7 @@
    "quantity": "drag error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:pipe3027": {
    "family": "wall",
@@ -640,7 +557,7 @@
    "quantity": "drag error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:pipe6008": {
    "family": "wall",
@@ -648,7 +565,7 @@
    "quantity": "drag error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:pipe12055": {
    "family": "wall",
@@ -664,7 +581,7 @@
    "quantity": "drag error %",
    "pass_lo": false,
    "pass_hi": false,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:open_channel541": {
    "family": "wall",
@@ -672,7 +589,7 @@
    "quantity": "drag error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:open_channel994": {
    "family": "wall",
@@ -680,7 +597,7 @@
    "quantity": "drag error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:open_channel1996": {
    "family": "wall",
@@ -688,7 +605,7 @@
    "quantity": "drag error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:open_channel3009": {
    "family": "wall",
@@ -704,7 +621,7 @@
    "quantity": "drag error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:couette170": {
    "family": "wall",
@@ -712,7 +629,7 @@
    "quantity": "drag error %",
    "pass_lo": false,
    "pass_hi": false,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:couette258": {
    "family": "wall",
@@ -720,7 +637,7 @@
    "quantity": "drag error %",
    "pass_lo": false,
    "pass_hi": false,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "par:couette509": {
    "family": "wall",
@@ -752,7 +669,7 @@
    "quantity": "drag error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "kkh:CP1:fixed": {
    "family": "wall",
@@ -776,7 +693,7 @@
    "quantity": "Re_tau error % (fixed wall)",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "zpg:1007": {
    "family": "bl",
@@ -800,7 +717,7 @@
    "quantity": "C_f error %",
    "pass_lo": false,
    "pass_hi": false,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "zpg:2537": {
    "family": "bl",
@@ -808,7 +725,7 @@
    "quantity": "C_f error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "zpg:3032": {
    "family": "bl",
@@ -816,7 +733,7 @@
    "quantity": "C_f error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "zpg:3274": {
    "family": "bl",
@@ -864,7 +781,7 @@
    "quantity": "C_f error %",
    "pass_lo": false,
    "pass_hi": false,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "apg:b1n:1800": {
    "family": "bl",
@@ -872,7 +789,7 @@
    "quantity": "C_f error %",
    "pass_lo": false,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "apg:b1n:2100": {
    "family": "bl",
@@ -880,7 +797,7 @@
    "quantity": "C_f error %",
    "pass_lo": false,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "apg:b1n:2300": {
    "family": "bl",
@@ -888,7 +805,7 @@
    "quantity": "C_f error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "apg:b2n:600": {
    "family": "bl",
@@ -904,7 +821,7 @@
    "quantity": "C_f error %",
    "pass_lo": false,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "apg:b2n:1800": {
    "family": "bl",
@@ -944,7 +861,7 @@
    "quantity": "C_f error %",
    "pass_lo": false,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "apg:m13n:1800": {
    "family": "bl",
@@ -952,7 +869,7 @@
    "quantity": "C_f error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "apg:m13n:2100": {
    "family": "bl",
@@ -960,7 +877,7 @@
    "quantity": "C_f error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "apg:m13n:2300": {
    "family": "bl",
@@ -968,7 +885,7 @@
    "quantity": "C_f error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "apg:m16n:600": {
    "family": "bl",
@@ -1008,7 +925,7 @@
    "quantity": "C_f error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "apg:m18n:600": {
    "family": "bl",
@@ -1032,7 +949,7 @@
    "quantity": "C_f error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "apg:m18n:2100": {
    "family": "bl",
@@ -1040,7 +957,7 @@
    "quantity": "C_f error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "apg:m18n:2300": {
    "family": "bl",
@@ -1048,7 +965,7 @@
    "quantity": "C_f error %",
    "pass_lo": true,
    "pass_hi": true,
-   "last_set_by": "R116 lo"
+   "last_set_by": "R116 lo/hi"
   },
   "S:plane_jet": {
    "family": "free",
@@ -1088,7 +1005,7 @@
    "quantity": "spreading rate S",
    "pass_lo": false,
    "pass_hi": false,
-   "last_set_by": "committed (scorecard_k.log)"
+   "last_set_by": "R113 moved"
   },
   "S:mix0.6": {
    "family": "free",
@@ -1106,7 +1023,7 @@
    "pass_hi": false,
    "last_set_by": "committed (scorecard_k.log)"
   },
-  "walljet:S (no scorer id; row text)": {
+  "walljet:S": {
    "family": "free",
    "row": "wall jet, marched",
    "quantity": "spreading rate S",
@@ -1114,7 +1031,7 @@
    "pass_hi": false,
    "last_set_by": "committed (scorecard_k.log)"
   },
-  "walljet:ym_yh (no scorer id; row text)": {
+  "walljet:ym_yh": {
    "family": "free",
    "row": "wall jet, marched",
    "quantity": "y_m/y_1/2",
@@ -1141,7 +1058,7 @@
   "sep:backward-facing step x_r": {
    "family": "sep",
    "row": "backward-facing step x_r",
-   "quantity": "(no Principle solver)",
+   "quantity": "(no solver for this row)",
    "pass_lo": false,
    "pass_hi": false,
    "last_set_by": "counts as failed (no solver)"
@@ -1149,7 +1066,7 @@
   "sep:periodic hill x_reat": {
    "family": "sep",
    "row": "periodic hill x_reat",
-   "quantity": "(no Principle solver)",
+   "quantity": "(no solver for this row)",
    "pass_lo": false,
    "pass_hi": false,
    "last_set_by": "counts as failed (no solver)"
@@ -1157,7 +1074,7 @@
   "sep:NASA hump bubble length": {
    "family": "sep",
    "row": "NASA hump bubble length",
-   "quantity": "(no Principle solver)",
+   "quantity": "(no solver for this row)",
    "pass_lo": false,
    "pass_hi": false,
    "last_set_by": "counts as failed (no solver)"
@@ -1165,7 +1082,7 @@
   "sep:NACA 4412 x_sep": {
    "family": "sep",
    "row": "NACA 4412 x_sep",
-   "quantity": "(no Principle solver)",
+   "quantity": "(no solver for this row)",
    "pass_lo": false,
    "pass_hi": false,
    "last_set_by": "counts as failed (no solver)"
@@ -1173,7 +1090,7 @@
   "sep:cylinder Re_D 3900 L_r": {
    "family": "sep",
    "row": "cylinder Re_D 3900 L_r",
-   "quantity": "(no Principle solver)",
+   "quantity": "(no solver for this row)",
    "pass_lo": false,
    "pass_hi": false,
    "last_set_by": "counts as failed (no solver)"

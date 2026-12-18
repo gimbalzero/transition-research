@@ -1,63 +1,114 @@
-# Calibration rows of frozen set `principle-c1` (declaration, 2026-12-18)
+# Calibration rows: principle-c1 and the two reference models (benchmark v7, 2026-12-18)
 
-Written by a helper session from the committed record only: no solver run, no refit, no held-out data read. The
-machine-readable declaration is [`principle-c1.json`](principle-c1.json). It is for the
-coordinator and the judge to review. **Disclosed deviation:** the task named
-`constants/principle-c1_calibration.json`, but `tools/constants.py` loads every `*.json` in `constants/` as a rule
-registry (the check failed with `KeyError: 'entries'`), so the files sit in `constants/calibration/`. `tools/progress.py` and the scoreboard are unchanged.
+**Machine-readable declarations.** [`principle-c1.json`](principle-c1.json), [`komega2006.json`](komega2006.json) and
+[`sa.json`](sa.json). `tools/progress.py` reads them through `progress_benchmark.json` (v7, key `calibration`).
 
-**Rule of assignment.** A benchmark v6 row counts as calibration if any constant of the set saw its data, or the data
-of a flow from the same data set, when that constant was fitted or chosen. An ambiguous case counts as calibration.
+**History.** The first version (72354284) was audited by the judge
+([report](../../judge/principle-c1_calibration_audit.md), upheld with limits) and by the referee
+([report](../../referee/principle-c1_calibration.md), concur with additions). This revision applies the owner decisions
+relayed by the coordinator.
 
-## Where each constant was set
+**Location.** The files are in `constants/calibration/` because `tools/constants.py` reads every `constants/*.json`
+as a rule registry.
 
-| Constant | Value | Result | Fitted on (data set) | Script, objective | Fit commit |
-|---|---|---|---|---|---|
-| κ, A, p | 0.401, 25.2, 0.639 | R16 | channel Re_τ 550, 934, 2000, 4179 (Hoyas & Jiménez; Lozano-Durán & Jiménez) | `validation/turbmom_local_damping.py`: joint Nelder-Mead fit on the mean U_rms² of the solved profiles, with s = ½ | `8ba34779` |
-| s | ½ | R16 | all five channels, Re_τ 186-4179. The fit gave 0.420, which was rounded to ½ | same script | `8ba34779` |
-| q | 0.352 | R04 | one pipe, Re_τ 1132 (Pirozzoli 2024) | `validation/turbmom_stress_length.py`: minimise U_rms on pipe1132, with the R04 κ, A, p and s = 0 held | `2a1edece` |
-| c | 1.118 | R15 | one ZPG station, Re_θ 2001, a-priori (Schlatter & Örlü 2010) | `validation/turbmom_edge_cap_apriori.py`: (C_f error)² + 10⁻⁴(m−1)², with the R04 rounded set and s = 0 held | `cfd6dbea` |
+## The rule (referee's wording)
 
-The values entered the code at `a0da5baa` (`principle.CONST`). q entered at `6d424961` (`sigma.CONST`). Results
-52-61 change none of these numbers. Their own new constants (β, α, Λ, C_e) are not in `principle-c1`. Their records
-confirm the fitting stations listed above.
+A row is a calibration row of a column if either of these holds:
+- a constant of the column was fitted on that row's data, or on a flow of the same data set;
+- the choice that governs the row was first fixed in a commit (or, for a published model, a publication) that showed
+  the outcome of that row, of its data set or, for a published model, of its flow class.
 
-## Ambiguous cases (each ruled calibration)
+An ambiguous case counts as calibration.
 
-- **A1, the APG rows (25), constant s.** s = ½ is the rounding of a channel-only fit. However, the same script first
-  scanned s = 0, ½ and 1 and printed the ZPG and APG errors for each value. R16 also introduced local damping
-  because of the APG near-wall data. Against counting them: s = 1 was better on APG and was not taken.
-- **A2, the open-channel (6) and plane-Couette (6) rows, constant s.** The same scan
-  printed their errors before ½ was adopted. Nothing in the record says those errors were used, but they were in
-  view.
-- **A3, the APG rows, constant c.** c was fitted on ZPG only. The cap and its min() form, however, were added
-  because of the Bobke APG a-priori data, and the fitting script printed the APG errors. These rows are already
-  calibration through A1.
-- **A4 (recorded, no rows).** The set mixes fitting companions. q and c were fitted under s = 0 and the R04 κ, A, p,
-  and were never refitted after R16. "Fitted once" here means three fits at three commits. The drift check should
-  start from this.
-- **Not ambiguous.** The free-shear, KKH and separated rows are never-seen. When c and q were fixed (8 Dec), no
-  free-shear data existed in the repository.
+The class level for published models is an addition: their authors did not use this benchmark's data sets.
 
-## The split (R116 reading, v6, no re-run)
+## principle-c1: 68 calibration rows, 8 never-seen
 
-Per-row marks were rebuilt from the committed chain: the scorecard_k.log marks, then R109 S, then R115, then the
-R116 lower and upper ends. The rebuild reproduces R116's Principle counts exactly (lower end: wall 20, bl 21,
-free 2; upper end: bl 25). Separated rows count as failed.
+**Where each constant was set.**
 
-| Reading | Calibration rows: passed (lower / upper) / rows | Never-seen rows: passed (lower / upper) / rows |
+| Constant | Result | Fitted on | Commit |
+|---|---|---|---|
+| κ, A, p | R16 | channel Re_τ 550-4179 | `8ba34779` |
+| s = ½ | R16 | picked from a printed grid of s = 0, ½, 1 | `8ba34779` |
+| q | R04 | pipe Re_τ 1132 | `2a1edece` |
+| c | R15 | ZPG Re_θ 2001 | `cfd6dbea` |
+
+**Ambiguous cases, all counted as calibration.**
+- **A1:** the APG rows, through s.
+- **A2:** open channel and Couette, through the s scan. The judge and the referee upheld this; the "without A2" split
+  is not to be used.
+- **A3:** the APG rows again, through the origin of the cap.
+- **A5, revised:** all 11 free-shear rows. The edge-to-edge reading of R18 was committed with the free-shear outcomes
+  in view. R50 chose the upper self-similar branch through xe0 = 3.0, and that choice decides `S:plane_wake`.
+- **A4, "fitted once":** not met by construction. κ, A and p were fitted three times. The scripts were committed with
+  or after their runs.
+
+**KKH (A6).** The three fixed-wall rows only. The KKH data arrived after every fit, and the wall-split rule that governs
+them is older. Under the referee's wording no KKH row is calibration. The three moving-wall rows were dropped at v3
+(2026-12-11), after the Principle's misses there (+11%, +55%) were known. The committed reason was conditioning
+(`validation/turbmom_kkh_conditioning.log`).
+
+**Scope.** All the never-seen evidence is the three KKH fixed-wall rows. They come from one data set, one family
+(wall), at Re_τ about 150. There is no never-seen evidence for boundary layers, free shear or separated flows.
+
+## k-ω 2006: 70 calibration rows, 6 never-seen
+
+Source: Wilcox (2008), AIAA J. 46, 2823 (owner's copy, read for this declaration).
+
+**Calibration rows.**
+- **Free shear:** σ* = 3/5 and σ_do = 1/8 were chosen from the spreading rates of the far wake, the mixing layer and
+  the plane jet (Figs 1-2, Table 1). f_β was set for the round jet.
+- **Backward-facing step:** C_lim = 7/8 was selected with the Driver-Seegmiller reattachment length printed (6.33H at
+  C_lim = 1, 7.07H at 7/8). That is the data set of our row. It is the only data-set-level match.
+- **Wall and boundary layers (ambiguous, counted):** these are counted at class level. The log and defect-layer
+  coefficients come from the book, which was not read. The paper shows ZPG layers (Klebanoff and others) and APG
+  layers (Samuel-Joubert, Stratford).
+
+**Never-seen rows.** The two wall-jet rows and four separated rows.
+
+## S-A: 69 calibration rows, 7 never-seen
+
+Sources: Bin et al. (2023), arXiv:2310.09368, section II, a secondary summary. The primary papers (1992, 1994) were
+not read; they are on the wanted list.
+
+**Calibration rows.**
+- **Free shear:** c_b1, c_b2 and σ were set on plane wakes and mixing layers. The jets are counted because the 1992
+  paper reports them (a secondary report only).
+- **Wall and boundary layers (ambiguous, counted):** these are counted at class level: the log layer, the sublayer,
+  and f_w on the flat plate (from memory).
+
+**Never-seen rows.** The two wall-jet rows and the five separated rows. This is provisional: re-check it once the
+primary paper is read.
+
+## The split (R116 reading, no re-run)
+
+Passed / rows. Where an upper end differs, it is given after the comma.
+
+| Column | Calibration rows | Never-seen rows |
 |---|---|---|
-| **Declared (A1-A3 as calibration)** | **38 / 42 of 57** | **5 / 5 of 19** (KKH 3/3, free 2/11, sep 0/5) |
-| Without A2 | 32 / 36 of 45 | 11 / 11 of 31 (+ open channel 5/6, Couette 1/6) |
-| Fit objectives only | 17 / 17 of 20 (channel 5/5, pipe 6/6, ZPG 6/9) | 26 / 30 of 56 |
+| Principle | 40 / 68, up to 44 | **3 / 8** (KKH 3/3, separated 0/5) |
+| k-ω 2006 | 31 / 70 | **0 / 6** (wall jet 0/2, separated 0/4) |
+| S-A | 30 / 69 | **0 / 7** (wall jet 0/2, separated 0/5) |
 
-The calibration station itself, ZPG Re_θ 2001, fails (−3.36%, decided out in R116).
+**How the per-row marks are built.** `tools/progress.py` (`chain_marks`) rebuilds them from the committed chain:
+- the scorecard_k.log marks;
+- R109 `changed_cells`;
+- R113 `moved`;
+- R115 `cells`;
+- R116 `cells` (lower and upper ends).
 
-## Proposed change (not made)
+The rebuild refuses to run unless it reproduces R116's per-family lower and upper ends for each column. The
+references' never-seen rows are rows that no column passes. So on never-seen rows only the Principle has passes, and
+those come from one data set.
 
-`progress_benchmark.json` would gain `"calibration": {"Principle": "reports/turbmom_ops/constants/calibration/principle-c1.json"}`.
-`tools/progress.py` would then print, for each fitted column, the pass count and the family-weighted score on the
-never-seen rows beside the headline, and would mark calibration rows on the scoreboard. Two points need a ruling
-first:
-1. Whether A2 stands. It moves 12 rows.
-2. Whether this addition is a v7 of the benchmark. The file's note says that any change to it starts a new version.
+## Owed by the coordinator (drafts, not applied here)
+
+**`progress_history.md` row.** That file says the parent adds its rows:
+
+> | 2026-12-18 | v7 | 39% | Principle | 39% (up to 42%) | not re-read | Calibration rows declared per column (constants/calibration/; judge AUDIT upheld with limits, referee concur with additions). Headline and rows unchanged; never-seen rows printed beside it: Principle 3/8 (KKH fixed-wall only; free shear is calibration), k-ω 0/6, S-A 0/7; calibration rows 40/68 (up to 44), 31/70, 30/69 |
+
+**`goal.md` note.** It is drafted in [goal_note_draft.md](goal_note_draft.md).
+
+**Other documents that quote the bar.** Per the architecture-change checklist, `RESTART.md`, `lines.json` and
+`scoreboard.md`, and the README status text outside the generated block, should name v7 and the never-seen line. The
+generated block and `planner.md` were regenerated in this commit.
