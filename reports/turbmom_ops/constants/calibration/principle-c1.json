@@ -1,0 +1,1182 @@
+{
+ "frozen_set": "principle-c1",
+ "status": "Declaration, written 2026-12-18 by a helper session from the committed record only (no solver run, no refit, no held-out data). For the coordinator and the judge to review; not yet adopted by tools/progress.py.",
+ "values": {
+  "kappa": 0.401,
+  "A": 25.2,
+  "p": 0.639,
+  "q": 0.352,
+  "c": 1.118,
+  "s": 0.5
+ },
+ "rule_of_assignment": "A benchmark v6 row is calibration if any constant of the set saw its data, or the data of a flow from the same data set, when the constant was fitted or chosen. An ambiguous case is ruled calibration (owner rule, goal.md 2026-12-18; coordinator task).",
+ "sources_read": [
+  "reports/turbmom_ops/constants/principle.json",
+  "reports/turbmom_results/R04.md, R15.md, R16.md, R52-R61.md, R77.md",
+  "reports/turbmom_derivations.md D77 (\"How the numbers were set\")",
+  "the three fitting scripts and logs below, and git history (full clone)"
+ ],
+ "results_52_61": "Results 52-61 do not change any number of principle-c1. They each add a new constant of their own rule (R52/R60/R61 beta on ZPG Re_theta 1800-2200; R53/R54 alpha, R56/R59 Lambda on ZPG Re_theta 2001; R57 C_e on channel Re_tau 2000); those constants are not in principle-c1 and the Principle column (scorecard model principle = sigma closure principle) does not read them. Their records confirm the fitting stations of c (ZPG Re_theta 2001) and of kappa, A, p (channel) and q (pipe).",
+ "constants": [
+  {
+   "name": "kappa",
+   "value": 0.401,
+   "source_result": "R16",
+   "fitted_on": "channel Re_tau 550, 934, 2000, 4179 (load_all: geometry channel, Re_tau > 500)",
+   "data_set": "channel DNS: Hoyas & Jimenez (2006, 2008) Re_tau 180, 550, 950, 2000; Lozano-Duran & Jimenez (2014) Re_tau 4200",
+   "data_dir": "data/channel_dns",
+   "script": "validation/turbmom_local_damping.py",
+   "log": "validation/turbmom_local_damping.log",
+   "objective": "Nelder-Mead on mean over the four channels of U_rms^2 (rans1d.compare, a solved 1-D profile), kappa, A, p together, with s fixed at 0.5",
+   "fit_commit": "8ba34779760f1636d036a2d0fe50b264809b6966",
+   "fit_output": "s=0.5: kappa 0.401 A 25.2 p 0.639",
+   "entered_code": "a0da5baa25e7b86599998dc6b7744e8a048f81a1 (src/turbmom/principle.py CONST)",
+   "history": "first fitted at s = 0 in R04 (validation/turbmom_stress_length.py, 46e2d60d / 2a1edece: kappa 0.4058, A 25.95, p 0.6597, same channels); refitted with s = 1/2 in R16",
+   "calibration_row_ids": [
+    "par:channel186",
+    "par:channel2000",
+    "par:channel4179",
+    "par:channel550",
+    "par:channel934"
+   ],
+   "basis": "fitted on channel 550, 934, 2000, 4179; channel 186 is the same data set (Hoyas & Jimenez)"
+  },
+  {
+   "name": "A",
+   "value": 25.2,
+   "source_result": "R16",
+   "fitted_on": "as kappa",
+   "data_set": "channel DNS: Hoyas & Jimenez (2006, 2008) Re_tau 180, 550, 950, 2000; Lozano-Duran & Jimenez (2014) Re_tau 4200",
+   "data_dir": "data/channel_dns",
+   "script": "validation/turbmom_local_damping.py",
+   "log": "validation/turbmom_local_damping.log",
+   "objective": "as kappa (joint fit)",
+   "fit_commit": "8ba34779760f1636d036a2d0fe50b264809b6966",
+   "fit_output": "A 25.2",
+   "entered_code": "a0da5baa25e7b86599998dc6b7744e8a048f81a1",
+   "calibration_row_ids": [
+    "par:channel186",
+    "par:channel2000",
+    "par:channel4179",
+    "par:channel550",
+    "par:channel934"
+   ],
+   "basis": "as kappa"
+  },
+  {
+   "name": "p",
+   "value": 0.639,
+   "source_result": "R16",
+   "fitted_on": "as kappa",
+   "data_set": "channel DNS: Hoyas & Jimenez (2006, 2008) Re_tau 180, 550, 950, 2000; Lozano-Duran & Jimenez (2014) Re_tau 4200",
+   "data_dir": "data/channel_dns",
+   "script": "validation/turbmom_local_damping.py",
+   "log": "validation/turbmom_local_damping.log",
+   "objective": "as kappa (joint fit)",
+   "fit_commit": "8ba34779760f1636d036a2d0fe50b264809b6966",
+   "fit_output": "p 0.639",
+   "entered_code": "a0da5baa25e7b86599998dc6b7744e8a048f81a1",
+   "calibration_row_ids": [
+    "par:channel186",
+    "par:channel2000",
+    "par:channel4179",
+    "par:channel550",
+    "par:channel934"
+   ],
+   "basis": "as kappa"
+  },
+  {
+   "name": "s (damping exponent on tau_hat)",
+   "value": 0.5,
+   "source_result": "R16",
+   "fitted_on": "all channel cases, Re_tau 186-4179 (fit gave 0.420), then rounded to 1/2",
+   "data_set": "channel DNS: Hoyas & Jimenez (2006, 2008) Re_tau 180, 550, 950, 2000; Lozano-Duran & Jimenez (2014) Re_tau 4200",
+   "data_dir": "data/channel_dns",
+   "script": "validation/turbmom_local_damping.py",
+   "log": "validation/turbmom_local_damping.log",
+   "objective": "Nelder-Mead on mean U_rms^2 over all five channels, kappa, A, p, s together (gave kappa 0.408, A 26.4, p 0.634, s 0.420); the frozen value 1/2 is a rounding, \"the physically natural value\" (R16.md)",
+   "fit_commit": "8ba34779760f1636d036a2d0fe50b264809b6966",
+   "fit_output": "kappa 0.408 A 26.4 p 0.634 s 0.420; adopted s = 0.5",
+   "entered_code": "a0da5baa25e7b86599998dc6b7744e8a048f81a1 (sqrt(tau_hat) in the damping; no literal)",
+   "calibration_row_ids": [
+    "par:channel186",
+    "par:channel2000",
+    "par:channel4179",
+    "par:channel550",
+    "par:channel934",
+    "par:open_channel181",
+    "par:open_channel1996",
+    "par:open_channel3009",
+    "par:open_channel541",
+    "par:open_channel6010",
+    "par:open_channel994",
+    "par:couette1033",
+    "par:couette170",
+    "par:couette1975",
+    "par:couette258",
+    "par:couette509",
+    "par:couette989",
+    "zpg:1007",
+    "zpg:1421",
+    "zpg:2001",
+    "zpg:2537",
+    "zpg:3032",
+    "zpg:3274",
+    "zpg:3626",
+    "zpg:3969",
+    "zpg:4061",
+    "apg:b1n:1500",
+    "apg:b1n:1800",
+    "apg:b1n:2100",
+    "apg:b1n:2300",
+    "apg:b1n:600",
+    "apg:b2n:1500",
+    "apg:b2n:1800",
+    "apg:b2n:2100",
+    "apg:b2n:2300",
+    "apg:b2n:600",
+    "apg:m13n:1500",
+    "apg:m13n:1800",
+    "apg:m13n:2100",
+    "apg:m13n:2300",
+    "apg:m13n:600",
+    "apg:m16n:1500",
+    "apg:m16n:1800",
+    "apg:m16n:2100",
+    "apg:m16n:2300",
+    "apg:m16n:600",
+    "apg:m18n:1500",
+    "apg:m18n:1800",
+    "apg:m18n:2100",
+    "apg:m18n:2300",
+    "apg:m18n:600"
+   ],
+   "basis": "fitted on channel incl. Re_tau 186. AMBIGUOUS (A1, A2): the same script first scanned s = 0, 1/2, 1 and printed the open-channel, Couette, ZPG and APG errors for each before 1/2 was adopted, and R16 introduced local damping because of the APG near-wall data; ruled calibration conservatively"
+  },
+  {
+   "name": "q",
+   "value": 0.352,
+   "source_result": "R04",
+   "fitted_on": "one pipe case, Re_tau 1132 (file Pipe_profiles_Retau1140.dat)",
+   "data_set": "pipe DNS: Pirozzoli (2024) JFM 989 A5 / Pirozzoli & Wei (2025), Re_tau 500-12000",
+   "data_dir": "data/pipe_dns",
+   "script": "validation/turbmom_stress_length.py",
+   "log": "validation/turbmom_stress_length.log",
+   "objective": "minimize_scalar of U_rms on pipe1132 alone, with kappa 0.4058, A 25.95, p 0.6597, s = 0 (the R04 set) held",
+   "fit_commit": "2a1edece8ecdb6a812e4d18fcd88acfb600cc522",
+   "fit_output": "q=0.3524 (pipe1132)",
+   "entered_code": "6d4249615dc7e1829f1c6e58cad1a3ae4820744b (src/turbmom/sigma.py CONST, 0.352)",
+   "not_refitted": "q was fitted under s = 0 and the R04 kappa, A, p; R16 records \"c and q have not been refitted under the new damping\". The frozen set combines it with the R16 kappa, A, p, s.",
+   "calibration_row_ids": [
+    "par:pipe1132",
+    "par:pipe12055",
+    "par:pipe1972",
+    "par:pipe3027",
+    "par:pipe496",
+    "par:pipe6008"
+   ],
+   "basis": "fitted on pipe 1132; the five other pipe rows are the same data set (Pirozzoli). q also acts on the round jet through rb = y/Y (structural carry, registry entry \"rb = y/Y\"); no round-jet data was used, so the round-jet rows are not calibration"
+  },
+  {
+   "name": "c",
+   "value": 1.118,
+   "source_result": "R15",
+   "fitted_on": "one ZPG station, Re_theta 2001, a-priori (DNS tau and profile, no march)",
+   "data_set": "ZPG boundary layer DNS: Schlatter & Orlu (2010) JFM 659, Re_theta 670-4060",
+   "data_dir": "data (turbmom.data._bl, load_all(include_bl=True))",
+   "script": "validation/turbmom_edge_cap_apriori.py",
+   "log": "validation/turbmom_edge_cap_apriori.log",
+   "objective": "Nelder-Mead on (C_f error at Re_theta 2001)^2 + 1e-4 (m - 1)^2 over (c, m), m a shape exponent on the cap regularised to 1 (result m = 1.000, not kept); kappa 0.4066, A 26.03, p 2/3, s = 0 held (the R04 rounded set)",
+   "fit_commit": "cfd6dbea6289559512c0438d89c4b5b59b9eb33d",
+   "fit_output": "edge cap fitted on ZPG Re_theta 2001: c=1.118 (edge at c*delta99), m=1.000",
+   "entered_code": "a0da5baa25e7b86599998dc6b7744e8a048f81a1 (src/turbmom/principle.py CONST)",
+   "not_refitted": "fitted under the R04 rounded set and s = 0; R16: \"edge cap c = 1.118 not refitted\". Results 52-61 call ZPG Re_theta 2001 \"the station that fixed c\" and reuse it as the designated case of their own new constants (beta, alpha, Lambda); none of them changes c.",
+   "calibration_row_ids": [
+    "zpg:1007",
+    "zpg:1421",
+    "zpg:2001",
+    "zpg:2537",
+    "zpg:3032",
+    "zpg:3274",
+    "zpg:3626",
+    "zpg:3969",
+    "zpg:4061",
+    "apg:b1n:1500",
+    "apg:b1n:1800",
+    "apg:b1n:2100",
+    "apg:b1n:2300",
+    "apg:b1n:600",
+    "apg:b2n:1500",
+    "apg:b2n:1800",
+    "apg:b2n:2100",
+    "apg:b2n:2300",
+    "apg:b2n:600",
+    "apg:m13n:1500",
+    "apg:m13n:1800",
+    "apg:m13n:2100",
+    "apg:m13n:2300",
+    "apg:m13n:600",
+    "apg:m16n:1500",
+    "apg:m16n:1800",
+    "apg:m16n:2100",
+    "apg:m16n:2300",
+    "apg:m16n:600",
+    "apg:m18n:1500",
+    "apg:m18n:1800",
+    "apg:m18n:2100",
+    "apg:m18n:2300",
+    "apg:m18n:600"
+   ],
+   "basis": "fitted on ZPG 2001; the eight other ZPG rows are the same data set (the marched rows start from its Re_theta 677 profile). AMBIGUOUS (A3): the cap and its min() form were introduced from the Bobke APG a-priori data in R15 and the fitting script printed APG errors with c; ruled calibration conservatively"
+  }
+ ],
+ "ambiguous": [
+  {
+   "id": "A1",
+   "rows": [
+    "apg:b1n:1500",
+    "apg:b1n:1800",
+    "apg:b1n:2100",
+    "apg:b1n:2300",
+    "apg:b1n:600",
+    "apg:b2n:1500",
+    "apg:b2n:1800",
+    "apg:b2n:2100",
+    "apg:b2n:2300",
+    "apg:b2n:600",
+    "apg:m13n:1500",
+    "apg:m13n:1800",
+    "apg:m13n:2100",
+    "apg:m13n:2300",
+    "apg:m13n:600",
+    "apg:m16n:1500",
+    "apg:m16n:1800",
+    "apg:m16n:2100",
+    "apg:m16n:2300",
+    "apg:m16n:600",
+    "apg:m18n:1500",
+    "apg:m18n:1800",
+    "apg:m18n:2100",
+    "apg:m18n:2300",
+    "apg:m18n:600",
+    "zpg:1007",
+    "zpg:1421",
+    "zpg:2001",
+    "zpg:2537",
+    "zpg:3032",
+    "zpg:3274",
+    "zpg:3626",
+    "zpg:3969",
+    "zpg:4061"
+   ],
+   "constant": "s",
+   "note": "Ambiguous. R16 adopted s = 1/2 by rounding a channel-only fit (0.42), but the same script (8ba34779) first scanned s = 0, 1/2, 1 and printed ZPG and APG a-priori errors for each, and R16 says the local damping was introduced because of the APG near-wall data (Bobke 2017). The APG data therefore shaped the structure and was in view when the value was chosen. Against: s = 1 scored better on APG (mean -3.0% against -5.3%) and was not taken, which suggests the choice was not tuned to APG. Ruled calibration (conservative)."
+  },
+  {
+   "id": "A2",
+   "rows": [
+    "par:open_channel181",
+    "par:open_channel1996",
+    "par:open_channel3009",
+    "par:open_channel541",
+    "par:open_channel6010",
+    "par:open_channel994",
+    "par:couette1033",
+    "par:couette170",
+    "par:couette1975",
+    "par:couette258",
+    "par:couette509",
+    "par:couette989"
+   ],
+   "constant": "s",
+   "note": "Ambiguous. The same s scan printed open-channel and plane-Couette errors at s = 0, 1/2, 1 (open channel 181: +6.6%, +3.7%, -0.1%) before 1/2 was adopted. Nothing in the record says these were used, and the stated reason is the rounding of 0.42; but they were in view. Ruled calibration (conservative). If the coordinator or judge rules that a printed scan is not \"seeing\" for a rounding, these 12 rows move to never-seen."
+  },
+  {
+   "id": "A3",
+   "rows": [
+    "apg:b1n:1500",
+    "apg:b1n:1800",
+    "apg:b1n:2100",
+    "apg:b1n:2300",
+    "apg:b1n:600",
+    "apg:b2n:1500",
+    "apg:b2n:1800",
+    "apg:b2n:2100",
+    "apg:b2n:2300",
+    "apg:b2n:600",
+    "apg:m13n:1500",
+    "apg:m13n:1800",
+    "apg:m13n:2100",
+    "apg:m13n:2300",
+    "apg:m13n:600",
+    "apg:m16n:1500",
+    "apg:m16n:1800",
+    "apg:m16n:2100",
+    "apg:m16n:2300",
+    "apg:m16n:600",
+    "apg:m18n:1500",
+    "apg:m18n:1800",
+    "apg:m18n:2100",
+    "apg:m18n:2300",
+    "apg:m18n:600"
+   ],
+   "constant": "c",
+   "note": "Ambiguous. c itself was fitted on ZPG Re_theta 2001 only, but the cap (min with 1 - y/(c delta99)) was added because of the Bobke APG a-priori observation (R15 \"What the data showed\"), and the fitting script loaded the APG stations and printed their errors with the fitted c. Ruled calibration (conservative). Already calibration through A1."
+  },
+  {
+   "id": "A4",
+   "rows": [],
+   "constant": "q, c, kappa, A, p",
+   "note": "Not a row question, recorded: the frozen set mixes fitting companions. q was fitted with kappa 0.4058, A 25.95, p 0.6597, s 0; c with kappa 0.4066, A 26.03, p 2/3, s 0 (a-priori, DNS tau); kappa, A, p with s 1/2. Neither q nor c was refitted after R16. The \"fitted once\" record is therefore three fits at three commits, not one; the implied-constant drift check should start from this."
+  },
+  {
+   "id": "A5",
+   "rows": [],
+   "constant": "c, q in free shear",
+   "note": "Not ruled ambiguous: c (edge reference Y = c x the 1% point) and q (round jet through rb) act on free-shear rows, but no free-shear data existed in the repository when they were fixed (8 Dec, before R18). The free-shear, KKH and separated rows are never-seen."
+  }
+ ],
+ "calibration_row_ids": [
+  "apg:b1n:1500",
+  "apg:b1n:1800",
+  "apg:b1n:2100",
+  "apg:b1n:2300",
+  "apg:b1n:600",
+  "apg:b2n:1500",
+  "apg:b2n:1800",
+  "apg:b2n:2100",
+  "apg:b2n:2300",
+  "apg:b2n:600",
+  "apg:m13n:1500",
+  "apg:m13n:1800",
+  "apg:m13n:2100",
+  "apg:m13n:2300",
+  "apg:m13n:600",
+  "apg:m16n:1500",
+  "apg:m16n:1800",
+  "apg:m16n:2100",
+  "apg:m16n:2300",
+  "apg:m16n:600",
+  "apg:m18n:1500",
+  "apg:m18n:1800",
+  "apg:m18n:2100",
+  "apg:m18n:2300",
+  "apg:m18n:600",
+  "par:channel186",
+  "par:channel2000",
+  "par:channel4179",
+  "par:channel550",
+  "par:channel934",
+  "par:couette1033",
+  "par:couette170",
+  "par:couette1975",
+  "par:couette258",
+  "par:couette509",
+  "par:couette989",
+  "par:open_channel181",
+  "par:open_channel1996",
+  "par:open_channel3009",
+  "par:open_channel541",
+  "par:open_channel6010",
+  "par:open_channel994",
+  "par:pipe1132",
+  "par:pipe12055",
+  "par:pipe1972",
+  "par:pipe3027",
+  "par:pipe496",
+  "par:pipe6008",
+  "zpg:1007",
+  "zpg:1421",
+  "zpg:2001",
+  "zpg:2537",
+  "zpg:3032",
+  "zpg:3274",
+  "zpg:3626",
+  "zpg:3969",
+  "zpg:4061"
+ ],
+ "calibration_row_ids_strict": [
+  "par:channel186",
+  "par:channel2000",
+  "par:channel4179",
+  "par:channel550",
+  "par:channel934",
+  "par:pipe1132",
+  "par:pipe12055",
+  "par:pipe1972",
+  "par:pipe3027",
+  "par:pipe496",
+  "par:pipe6008",
+  "zpg:1007",
+  "zpg:1421",
+  "zpg:2001",
+  "zpg:2537",
+  "zpg:3032",
+  "zpg:3274",
+  "zpg:3626",
+  "zpg:3969",
+  "zpg:4061"
+ ],
+ "never_seen_row_ids": [
+  "S:mix0",
+  "S:mix0.6",
+  "S:mix0.9",
+  "S:plane_jet",
+  "S:plane_wake",
+  "S:round_jet",
+  "S:wake_march",
+  "kkh:CP1:fixed",
+  "kkh:CP2:fixed",
+  "kkh:CP3:fixed",
+  "ratio:round_plane",
+  "ratio:wake_jet",
+  "sep:NACA 4412 x_sep",
+  "sep:NASA hump bubble length",
+  "sep:backward-facing step x_r",
+  "sep:cylinder Re_D 3900 L_r",
+  "sep:periodic hill x_reat",
+  "walljet:S (no scorer id; row text)",
+  "walljet:ym_yh (no scorer id; row text)"
+ ],
+ "split_R116": {
+  "reading": "validation/turbmom_r116_rescore.json (benchmark v6, bracket reading of Result 116) with each non-candidate cell from its last committed reading: scorecard_k.log marks, R109 S, R115 r115_pass, R116 lo/hi. Reconstruction checked: it reproduces R116 columns.Principle lo (wall 20, bl 21, free 2) and hi (wall 20, bl 25, free 2). Separated rows count as failed. No re-run.",
+  "declared": {
+   "calibration": {
+    "rows": 57,
+    "pass_lo": 38,
+    "pass_hi": 42,
+    "by_family": {
+     "wall": {
+      "pass_lo": 17,
+      "pass_hi": 17,
+      "rows": 23
+     },
+     "bl": {
+      "pass_lo": 21,
+      "pass_hi": 25,
+      "rows": 34
+     }
+    }
+   },
+   "never_seen": {
+    "rows": 19,
+    "pass_lo": 5,
+    "pass_hi": 5,
+    "by_family": {
+     "wall": {
+      "pass_lo": 3,
+      "pass_hi": 3,
+      "rows": 3
+     },
+     "free": {
+      "pass_lo": 2,
+      "pass_hi": 2,
+      "rows": 11
+     },
+     "sep": {
+      "pass_lo": 0,
+      "pass_hi": 0,
+      "rows": 5
+     }
+    }
+   }
+  },
+  "strict_fit_objective_only": {
+   "calibration": {
+    "rows": 20,
+    "pass_lo": 17,
+    "pass_hi": 17,
+    "by_family": {
+     "wall": {
+      "pass_lo": 11,
+      "pass_hi": 11,
+      "rows": 11
+     },
+     "bl": {
+      "pass_lo": 6,
+      "pass_hi": 6,
+      "rows": 9
+     }
+    }
+   },
+   "never_seen": {
+    "rows": 56,
+    "pass_lo": 26,
+    "pass_hi": 30,
+    "by_family": {
+     "wall": {
+      "pass_lo": 9,
+      "pass_hi": 9,
+      "rows": 15
+     },
+     "bl": {
+      "pass_lo": 15,
+      "pass_hi": 19,
+      "rows": 25
+     },
+     "free": {
+      "pass_lo": 2,
+      "pass_hi": 2,
+      "rows": 11
+     },
+     "sep": {
+      "pass_lo": 0,
+      "pass_hi": 0,
+      "rows": 5
+     }
+    }
+   }
+  },
+  "without_A2": {
+   "calibration": {
+    "rows": 45,
+    "pass_lo": 32,
+    "pass_hi": 36,
+    "by_family": {
+     "wall": {
+      "pass_lo": 11,
+      "pass_hi": 11,
+      "rows": 11
+     },
+     "bl": {
+      "pass_lo": 21,
+      "pass_hi": 25,
+      "rows": 34
+     }
+    }
+   },
+   "never_seen": {
+    "rows": 31,
+    "pass_lo": 11,
+    "pass_hi": 11,
+    "by_family": {
+     "wall": {
+      "pass_lo": 9,
+      "pass_hi": 9,
+      "rows": 15
+     },
+     "free": {
+      "pass_lo": 2,
+      "pass_hi": 2,
+      "rows": 11
+     },
+     "sep": {
+      "pass_lo": 0,
+      "pass_hi": 0,
+      "rows": 5
+     }
+    }
+   }
+  }
+ },
+ "rows": {
+  "par:channel186": {
+   "family": "wall",
+   "row": "channel, Re_tau 186",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "par:channel550": {
+   "family": "wall",
+   "row": "channel, Re_tau 550",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "par:channel934": {
+   "family": "wall",
+   "row": "channel, Re_tau 934",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:channel2000": {
+   "family": "wall",
+   "row": "channel, Re_tau 2000",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:channel4179": {
+   "family": "wall",
+   "row": "channel, Re_tau 4179",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:pipe496": {
+   "family": "wall",
+   "row": "pipe, Re_tau 496",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:pipe1132": {
+   "family": "wall",
+   "row": "pipe, Re_tau 1132",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "par:pipe1972": {
+   "family": "wall",
+   "row": "pipe, Re_tau 1972",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "par:pipe3027": {
+   "family": "wall",
+   "row": "pipe, Re_tau 3027",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "par:pipe6008": {
+   "family": "wall",
+   "row": "pipe, Re_tau 6008",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "par:pipe12055": {
+   "family": "wall",
+   "row": "pipe, Re_tau 12055",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:open_channel181": {
+   "family": "wall",
+   "row": "open channel, Re_tau 181",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R116 lo"
+  },
+  "par:open_channel541": {
+   "family": "wall",
+   "row": "open channel, Re_tau 541",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "par:open_channel994": {
+   "family": "wall",
+   "row": "open channel, Re_tau 994",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "par:open_channel1996": {
+   "family": "wall",
+   "row": "open channel, Re_tau 1996",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "par:open_channel3009": {
+   "family": "wall",
+   "row": "open channel, Re_tau 3009",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:open_channel6010": {
+   "family": "wall",
+   "row": "open channel, Re_tau 6010",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "par:couette170": {
+   "family": "wall",
+   "row": "plane Couette, Re_tau 170",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R116 lo"
+  },
+  "par:couette258": {
+   "family": "wall",
+   "row": "plane Couette, Re_tau 258",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R116 lo"
+  },
+  "par:couette509": {
+   "family": "wall",
+   "row": "plane Couette, Re_tau 509",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:couette989": {
+   "family": "wall",
+   "row": "plane Couette, Re_tau 989",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:couette1033": {
+   "family": "wall",
+   "row": "plane Couette, Re_tau 1033",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:couette1975": {
+   "family": "wall",
+   "row": "plane Couette, Re_tau 1975",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "kkh:CP1:fixed": {
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP1",
+   "quantity": "Re_tau error % (fixed wall)",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "kkh:CP2:fixed": {
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP2",
+   "quantity": "Re_tau error % (fixed wall)",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "kkh:CP3:fixed": {
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP3",
+   "quantity": "Re_tau error % (fixed wall)",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "zpg:1007": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 1007",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "zpg:1421": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 1421",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "zpg:2001": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 2001",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R116 lo"
+  },
+  "zpg:2537": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 2537",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "zpg:3032": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 3032",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "zpg:3274": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 3274",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "zpg:3626": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 3626",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "zpg:3969": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 3969",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "zpg:4061": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 4061",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "apg:b1n:600": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 600",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:b1n:1500": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1500",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R116 lo"
+  },
+  "apg:b1n:1800": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1800",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "apg:b1n:2100": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2100",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "apg:b1n:2300": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2300",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "apg:b2n:600": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 600",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:b2n:1500": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1500",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "apg:b2n:1800": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1800",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R115"
+  },
+  "apg:b2n:2100": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2100",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R115"
+  },
+  "apg:b2n:2300": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2300",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R115"
+  },
+  "apg:m13n:600": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 600",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m13n:1500": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1500",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "apg:m13n:1800": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1800",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "apg:m13n:2100": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2100",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "apg:m13n:2300": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2300",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "apg:m16n:600": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 600",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m16n:1500": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1500",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R115"
+  },
+  "apg:m16n:1800": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1800",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R115"
+  },
+  "apg:m16n:2100": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2100",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R115"
+  },
+  "apg:m16n:2300": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2300",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "apg:m18n:600": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 600",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m18n:1500": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1500",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R115"
+  },
+  "apg:m18n:1800": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1800",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "apg:m18n:2100": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2100",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "apg:m18n:2300": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2300",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo"
+  },
+  "S:plane_jet": {
+   "family": "free",
+   "row": "plane jet, self-similar",
+   "quantity": "spreading rate S",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "S:round_jet": {
+   "family": "free",
+   "row": "round jet, self-similar",
+   "quantity": "spreading rate S",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "S:plane_wake": {
+   "family": "free",
+   "row": "plane wake, self-similar",
+   "quantity": "spreading rate S",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "S:wake_march": {
+   "family": "free",
+   "row": "plane wake, marched in physical coordinates, y_1/2 15-30",
+   "quantity": "spreading rate S",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "S:mix0": {
+   "family": "free",
+   "row": "mixing layer, r = 0 (marched)",
+   "quantity": "spreading rate S",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "S:mix0.6": {
+   "family": "free",
+   "row": "mixing layer, r = 0.6 (marched)",
+   "quantity": "spreading rate S",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "S:mix0.9": {
+   "family": "free",
+   "row": "mixing layer, r = 0.9 (marched)",
+   "quantity": "spreading rate S",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "walljet:S (no scorer id; row text)": {
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "spreading rate S",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "walljet:ym_yh (no scorer id; row text)": {
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "y_m/y_1/2",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "ratio:wake_jet": {
+   "family": "free",
+   "row": "ratio, self-similar",
+   "quantity": "S_wake / S_plane jet",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "ratio:round_plane": {
+   "family": "free",
+   "row": "ratio, self-similar",
+   "quantity": "S_round / S_plane",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "sep:backward-facing step x_r": {
+   "family": "sep",
+   "row": "backward-facing step x_r",
+   "quantity": "(no Principle solver)",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "counts as failed (no solver)"
+  },
+  "sep:periodic hill x_reat": {
+   "family": "sep",
+   "row": "periodic hill x_reat",
+   "quantity": "(no Principle solver)",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "counts as failed (no solver)"
+  },
+  "sep:NASA hump bubble length": {
+   "family": "sep",
+   "row": "NASA hump bubble length",
+   "quantity": "(no Principle solver)",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "counts as failed (no solver)"
+  },
+  "sep:NACA 4412 x_sep": {
+   "family": "sep",
+   "row": "NACA 4412 x_sep",
+   "quantity": "(no Principle solver)",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "counts as failed (no solver)"
+  },
+  "sep:cylinder Re_D 3900 L_r": {
+   "family": "sep",
+   "row": "cylinder Re_D 3900 L_r",
+   "quantity": "(no Principle solver)",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "counts as failed (no solver)"
+  }
+ }
+}
