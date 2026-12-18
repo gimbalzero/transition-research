@@ -646,3 +646,9 @@ By the scout's frozen rule (error above 1.5% kills it for the bar) charter 3 is 
 - **Scope:** the claim holds only if "exact limits" excludes approximate spectral theories and chosen premises (RNG, Baumert).
 - **Not found:** a class proof against the listed limits.
 Full report: `prior_art_reports/d84_kappa_impossibility_before.md`.
+
+### Principle free-shear edge reference (BEFORE, 2026-12-18, N2)
+- **Published:** a width tied to an inner velocity level instead of the edge (Rudy & Bushnell 1973), which still needs one constant per class (0.07 planar, 0.05 axisymmetric); one half-width constant fails (Harsha, second-hand); length/width is not universal (Cafiero et al. 2018); edge free-stream sensitivity is the k-ω lever (Menter 1992, Kok 2000, Wilcox 2008).
+- **Committed arithmetic:** needed edges in half-widths: plane jet 1.38-1.45, round jet 2.04-2.22, wake 1.56-2.75, so one c × y½ needs disjoint c for the two jets.
+- **Untried:** an integral (momentum or vorticity thickness) or stress-profile width as the reference, scored on both jets, wake and mixing layer with one constant.
+Full report: `prior_art_reports/principle_edge_reference_before.md`.

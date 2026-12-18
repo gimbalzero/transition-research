@@ -1215,6 +1215,22 @@
    "difference": "a class-wide proof that the listed exact limits leave the κ combination undetermined; nearest work not excluded",
    "report": "reports/turbmom_ops/prior_art_reports/d84_kappa_impossibility_before.md",
    "second_check": null
+  },
+  {
+   "item": "edge-ref",
+   "kind": "idea",
+   "title": "Principle free-shear edge reference: an integral or stress-defined width in place of the 1%-velocity edge, one constant across jets, wake and mixing layer",
+   "stage": "before",
+   "date": "2026-12-18",
+   "commit": "8d5b534",
+   "rating": "N2",
+   "confidence": "medium",
+   "depth": "shallow",
+   "read_in_full": 1,
+   "nearest": "Rudy & Bushnell 1973 (NASA SP-321): mixing length tied to an inner velocity-level width (y.95, x1.2) instead of the edge, one l/delta per class (0.07 planar, 0.05 axisymmetric)",
+   "difference": "an integral- or stress-defined reference inside the Principle's harmonic-edge length, one constant across both jets, the wake and the mixing layer, parallel wall rows bit-identical; nearest work not excluded",
+   "report": "reports/turbmom_ops/prior_art_reports/principle_edge_reference_before.md",
+   "second_check": null
   }
  ],
  "owed": [
