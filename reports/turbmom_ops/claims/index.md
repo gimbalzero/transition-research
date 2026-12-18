@@ -20,6 +20,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D77](D77.json) | partial: missing rev 1: E5c, E9, Rp, Rq, Rc, R1e, R1f are paper proofs; P7, K2, A3 not attempted; s, the 0.5 centre level and min() not examined; judge report 1 SOUND WITH LIMITS on the original | 0 | 11 | 7 | 7 | 5 | 5 | 0 / 0 / 0 |
 | [D78](D78.json) | partial: missing E-a, E-c, E-e and E-g are paper arguments; the jet and wake extension of E-h is a numerical witness with a paper scaling; M5 on M1-M4 not evaluated. Not claimed: that marginal stability cannot set kappa or B; Malkus's 1956 construction; Sen & Veeravalli's anisotropic operator; the round jet, pipe, Couette flow, boundary layer; novelty over Reynolds & Tiederman, Lessen or classical energy theory. Judge DERIVATION: SOUND WITH LIMITS (judge/D78_derivation.md); revision 1 applies its fixes | 0 | 7 | 5 | 0 | 5 | 1 | 0 / 0 / 0 |
 | [D79](D79.json) | partial: missing CLOSED, K2 VOID (section 14): P79a-c never tested; only the exact algebra E1-E7, P7 stands; E7 is a paper proof; judge reports SOUND WITH LIMITS on 80a177e and 6f60925 | 0 | 17 | 5 | 1 | 7 | 0 | 0 / 0 / 3 |
+| [D82](D82.json) | partial: missing no judge report yet; the forward algebra is D79's (D79.json); route statements of section 5 (what cannot be done) are paper claims, not listed; P82 untested | 0 | 6 | 0 | 0 | 7 | 2 | 0 / 0 / 1 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -253,6 +254,27 @@ lemmas. Read the `paper` column and the coverage column first.
 | D79.P79b | prediction | untested | no | P79b (K2): range (max - min) of B over the four windows at Saffman <= 0.3. K2 run at 6066ce6 was VOID (section 14: no run converged; no B); outcome stays untested. |
 | D79.P79c | prediction | untested | no | P79c (K2): range of B over the two invariants at W_mean <= 0.3. K2 run at 6066ce6 was VOID (section 14: no run converged; no B); outcome stays untested. |
 | D79.P7 | exact | symbolic | yes | P7 (revision 1): beta/beta* - alpha = (1/n)(1 - eps/P) for the constants fixed by C-H and C-D, so log-layer admissibility is P/eps > 1. |
+
+## D82
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D82.E1a | exact | symbolic | yes | E82.1: with beta* = a1/(Sk/eps), beta = beta*/n, alpha = 1/(n a1 Sk/eps), the skeleton's uniform-shear a1 = sqrt(beta/alpha) holds identically. |
+| D82.E1b | exact | symbolic | yes | E82.1: the inverse map reproduces Sk/eps = sqrt(beta/alpha)/beta*. |
+| D82.E1c | exact | symbolic | yes | E82.1: the inverse map reproduces the decay exponent n = beta*/beta. |
+| D82.E1d | exact | symbolic | yes | E82.1: sigma = (beta/beta* - alpha) sqrt(beta*)/kappa^2 satisfies the log-layer relation. |
+| D82.E3 | exact | symbolic | yes | E82.3: beta/beta* - alpha = (1/n)(1 - 1/(P/eps)), so sigma > 0 iff P/eps > 1. |
+| D82.E2 | exact | symbolic | yes | E82.2: the map sends P/eps = 2, n = 1, a1 = sqrt(2)/pi, kappa = 1/sqrt(2 pi) to the Baumert set (beta* = beta = 1/pi^2, alpha = 1/2, sigma = 1). |
+| D82.A1 | assumption |  | no | A82.1: the k-omega skeleton of the D81 host (Boussinesq, nu_t = k/omega, sigma_d = 0, no limiter). |
+| D82.A2 | assumption |  | no | A82.2: the model's uniform-shear fixed point stands for the DNS mean over 8 <= St <= 12. |
+| D82.A3 | assumption |  | no | A82.3: moderate-Re_lambda DNS give the high-Re values of a1 and Sk/eps. |
+| D82.A4 | assumption |  | no | A82.4: self-similar decay with a conserved large-scale integral, Saffman primary (n = 6/5). |
+| D82.A5 | assumption |  | no | A82.5: one constant set holds in uniform shear, decay, the log layer and at the wall. |
+| D82.A6 | assumption |  | no | A82.6: kappa = 0.384 is universal. |
+| D82.A7 | assumption |  | no | A82.7: sigma* = sigma (equal diffusivities of k and omega). |
+| D82.O1 | observation |  | yes | Primary uniform-shear a1 (mean of four run means, 8 <= St <= 12) from the Rogers & Moin and Sarkar DNS tables. |
+| D82.O2 | observation |  | yes | Primary uniform-shear Sk/eps from the same tables and window. |
+| D82.P82 | prediction | untested | no | P82: the skeleton's log-layer -uv/k equals sqrt(beta*) with beta* from uniform-shear DNS: 0.2498 +- 0.0068 against the channel DNS reading of section 0. |
 
 ## wake_proof
 
