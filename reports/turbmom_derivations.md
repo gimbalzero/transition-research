@@ -14027,7 +14027,7 @@ The decisive script, `validation/turbmom_d83_robust.py`, is committed here unrun
 - The scout's bracket: 0.012-0.62.
 - The output of `validation/turbmom_d83_exact.py` (algebra only, §3). That output decides P83 on paper.
 
-**Plain statement.** §3 E83.5 shows that, once the pressure projection is handled exactly, any multiplier that is not scalar fails at every oblique wavenumber. So the chartered criterion gives κ_S = κ_E exactly, and the kill rule is expected to fire. The decisive run is therefore **a check of E83.5 and of the bookkeeping, not a discriminating test of physics** (lessons.md, R103). The finding of this entry is the paper result. The run only confirms it, or exposes an error in it.
+**Plain statement** (wording revised per judge fix 1, `judge/D83_derivation_rev1.md`). §3 E83.5 shows that, under A83.1 (the gradient part of f left free) and A83.2, any multiplier that is not scalar fails at every oblique wavenumber. So the chartered criterion gives κ_S = κ_E exactly, and the kill rule is expected to fire. The decisive run is therefore **a check of E83.5 and of the bookkeeping, not a discriminating test of physics** (lessons.md, R103). The finding of this entry is the paper result. The run only confirms it, or exposes an error in it.
 
 ### 1. Question and literature
 
@@ -14058,7 +14058,7 @@ The domain is periodic in x and z, with y ∈ [0, H]. The wall condition is D78'
 ### 3. Exact consequences (`validation/turbmom_d83_exact.py`, `.log`; sympy; no operator evaluated)
 
 - **E83.1 (componentwise neutrality).** u_i(u·∇)u_i = ∇·(u u_i²/2) − (u_i²/2)∇·u for each i separately (residual 0). With ∇·u = 0, periodic x and z, v = 0 at y = 0 and u = 0 at y = H, the flux terms vanish. So ∫u_i(u·∇)u_i dV = 0 for each i.
-- **E83.2 (the full lossless family; only global constant multipliers).** For any constant symmetric 3×3 matrix S, u^T S (u·∇)u = ∇·(u q_S) − q_S ∇·u, with q_S = u^T S u/2 (residual 0). The lossless family therefore has six numbers, not three: the charter's diagonal λ ∈ ℝ³ is a subset.
+- **E83.2 (the constant-matrix family; only global constant multipliers among pointwise algebraic weights; judge fix 3).** For any constant symmetric 3×3 matrix S, u^T S (u·∇)u = ∇·(u q_S) − q_S ∇·u, with q_S = u^T S u/2 (residual 0). The constant-matrix lossless family therefore has six numbers, not three: the charter's diagonal λ ∈ ℝ³ is a subset. This shows that the family is sufficient, not that it is complete. **Derivative-weighted forms, such as helicity ⟨curl u, f⟩, are not examined.**
   - A weight that depends on y leaves the term −λ′(y) v u_i²/2 (residual 0). That term is cubic, not lossless.
   - Per-wavenumber constraints are not lossless either: triads move energy between wavenumbers.
   - So **the multipliers must be constant in y and common to all wavenumbers**. This is forced, not chosen.
@@ -14103,8 +14103,8 @@ The domain is periodic in x and z, with y ∈ [0, H]. The wall condition is D78'
 | A78.3′ | Robust marginality: the realised ν_t is the least for which the mean is certified robustly stable against every feedback obeying the componentwise-lossless constraints | inherited from A78.3, modified | wherever the measured flow is not marginal in this sense | new #106 |
 | A83.1 | The disturbance nonlinearity is represented only by an unknown feedback f obeying the lossless constraints (E83.1, E83.2). The non-linear part of the eddy-viscosity model (L_ev1 beyond linear order) is dropped. | closure | f has more structure (it is quadratic in u, with a bounded gain at a given amplitude); ignoring that can only make the certificate harder to get | new #107 |
 | A83.2 | Certificate class: S-procedure with static, real, constant multipliers. The S-procedure with several constraints is only sufficient. | chosen | a dynamic or amplitude-dependent multiplier could certify more; that is a different criterion | new #108 |
-| — | Multipliers common to all wavenumbers and constant in y | forced by E83.2, not chosen | — | — |
-| — | Pressure projection: the constraints act on the unprojected f; H contains the projection; the certificate must hold for every f, hence every (u, q) (E83.3, E83.5) | exact, no assumption | — | — |
+| — | Multipliers common to all wavenumbers and constant in y | forced by E83.2 among pointwise algebraic weights (derivative-weighted forms not examined) | — | — |
+| — | Pressure projection: the constraints act on the unprojected f; H contains the projection; the certificate must hold for every f, hence every (u, q) (E83.3, E83.5) | exact given A83.1 (free gradient part of f; judge fix 1). The real f = −(u·∇)u has a gradient part fixed by u. | where the gradient part of the real nonlinearity matters | #107 |
 | — | Log layer: U′ = 1/(κy), ν_T = κy, ν → 0, natural wall condition (D78 E-d, E-j); operator L_ev0 or L_ev1 | chosen (D78) | the buffer layer; the wall condition is D78's choice | — |
 
 ### 5. Frozen formulation (`validation/turbmom_d83_common.py`, `turbmom_d83_robust.py`)
@@ -14125,6 +14125,7 @@ The domain is periodic in x and z, with y ∈ [0, H]. The wall condition is D78'
   - κ_S = √(max_k Φ_λ(k)) over the admissible λ. When the admissible set is the ray (1, 1, 1), this is λ = (1, 1, 1).
   - Grids (N, H): (80, 200), (120, 400) and (160, 800). The reported value is at (120, 400), and the three must agree within 2%.
   - **κ bisection:** on [0.1, 1.5] to a width of 10⁻⁵. At each κ the operators are rebuilt with U′ = 1/(κy) and ν_T = κy, and the certificate test is max over K1 of the weighted P/D < 1. It must agree with √(max Φ) within 10⁻⁴.
+- **Stop rule (judge fix 4, second option; supersedes M).** If Part F reports FALSIFIED, the run stops and the entry returns to the judge. The fallback M below, and its existence clause, are not used without a new judge pass: the fallback does not implement the existence clause, and it does not check that the weighted dissipation is positive definite.
 - **M. Fallback (used only if F reports FALSIFIED).** Search the admissible subspace with λ_i > 0: Nelder–Mead from the projection of (1, 1, 1) plus 8 log-normal restarts (seed 0, σ 0.5), xatol 10⁻⁵, fatol 10⁻⁷, maxiter 400. Report κ_S = √(min max_k Φ_λ) and the λ found.
 - **K0 diagnostic (not the criterion).** At α = 0, compute Φ_(λ₁,1,1)/(λ₁^½ Φ_(1,1,1)) − 1 for λ₁ ∈ {10⁻⁶, 10⁻⁴, 10⁻², 1, 10}. This is a check of E83.7.
 - **V. Built-in validation (`validation/turbmom_d83_validate.py`, allowed before the judge).** With λ = (1, 1, 1), the componentwise forms must reproduce D78's `loglayer_energy` at every α/β ∈ {0, 0.1, 0.3, 1} on all three grids, within a relative 10⁻⁸. They must also give κ_E = 0.6243 (L_ev0) and 0.5643 (L_ev1), and κ²·P/D must be independent of κ (κ 0.3 and 0.6). If V fails, nothing else runs.
@@ -14164,7 +14165,7 @@ No κ_S has been computed, and no non-scalar multiplier has been evaluated on an
 
 ### 8. Unresolved, requirements, risks
 
-- **What κ_S = κ_E does and does not say.** It is a statement about the certificate (A83.2), which is the chartered definition. The true robust threshold of the feedback class (every f obeying the three constraints) lies in [κ_m, κ_E]. It could lie below κ_E, because the S-procedure with several constraints is lossy. Settling it would need a destabilising feedback in the class at κ < κ_E. The class contains, for example, every frozen componentwise advection f_i = −(c·∇)u_i with ∇·c = 0. Not attempted here.
+- **What κ_S = κ_E does and does not say.** Corrected per judge fix 2. Under A83.1 the information is lost in the feedback class itself, not only in the S-procedure. At an oblique k, any (u, f) that obeys only the summed constraint can be moved into the componentwise class by f → f + ∇q: that is two linear conditions on q, with u unchanged (judge finding 1). So at every oblique k the componentwise class equals the single-constraint class. Over a continuum of k, the true robust threshold of the class therefore also tends to κ_E as α → 0⁺ (D78: Φ 0.388010 at α/β 0.1 against 0.389767 at 0). A gap below κ_E could come only from structure that A83.1 discards: the gradient part of f, which is fixed by u, or f being quadratic in u. It could not come from S-procedure lossiness.
 - **What could escape E83.5.**
   - multipliers that are operators rather than numbers, such as dynamic or frequency-dependent IQC multipliers. A83.2 excludes them, and they are a different criterion that would need its own lossless structure;
   - amplitude-dependent (local) certificates, as in Mushtaq et al. These need an amplitude scale, which the log layer does not supply;

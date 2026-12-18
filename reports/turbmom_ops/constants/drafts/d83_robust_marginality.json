@@ -7,7 +7,7 @@
   {"name": "feedback represented only by the lossless constraints; eddy-viscosity nonlinearity dropped", "value": null, "class": "chosen", "source": "D83 A83.1"},
   {"name": "natural wall condition (v = 0 at y = 0 only)", "value": null, "class": "chosen", "source": "D78 E-j"},
   {"name": "pure log layer, nu -> 0", "value": null, "class": "chosen", "source": "D78 E-d"},
-  {"name": "admissible multipliers lam1 = lam2 = lam3 (two or more horizontal directions)", "value": null, "class": "exact", "source": "D83 E83.5, validation/turbmom_d83_exact.log"},
+  {"name": "admissible multipliers lam1 = lam2 = lam3 (two or more horizontal directions)", "value": null, "class": "chosen", "source": "D83 E83.5, validation/turbmom_d83_exact.log: exact given A83.1 (free gradient part of f; judge fix 1); registered chosen because A83.1 is chosen"},
   {"name": "scaling kappa^2 * weighted P/D independent of kappa", "value": null, "class": "exact", "source": "D83 E83.6"},
   {"name": "k-grid K1 alpha/beta in {0, 0.1, 0.3, 1}, beta = 1", "value": null, "class": "numerical", "source": "D83 section 5 S (D78 grid)"},
   {"name": "grids (N, H) = (80, 200), (120, 400), (160, 800), yi = 2", "value": null, "class": "numerical", "source": "D83 section 5"},

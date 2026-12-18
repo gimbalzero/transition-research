@@ -45,6 +45,9 @@ for lab, keys in (("K1", [(a, 1.0) for a in K1]), ("K0", [(0.0, 1.0)])):
 svn, nulK1 = C83.null_multipliers(np.vstack([Ts[(a, 1.0)] for a in K1]), RTOL)
 e83_5 = len(nulK1) == 1 and np.allclose(np.abs(nulK1[0]) / np.max(np.abs(nulK1[0])), 1.0, atol=1e-6)
 print(f"  E83.5 (admissible set on K1 is the ray lam1 = lam2 = lam3): {'HOLDS' if e83_5 else 'FALSIFIED'}\n")
+if not e83_5:   # stop rule (D83 section 5, judge fix 4): the fallback is not used without a new judge pass
+    print("STOP: Part F FALSIFIED; the run stops and D83 returns to the judge")
+    sys.exit(0)
 
 # ---------------------------------------------------------------------------------------------------------------
 print("Part S: kappa_S on K1 (frozen criterion)")
