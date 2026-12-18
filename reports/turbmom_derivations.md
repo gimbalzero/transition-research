@@ -15106,6 +15106,8 @@ and today's edge is the one input whose reproduction needs a split.
     band.
   - Whether the reference models fall below 6.0 on this case is not committed here (not checked), so P3r is not
     claimed to separate PT from them.
+  - Claims-file band of P3r (stated for the checker, same content): P3r holds if PT's two-grid x_r/H < 6 (the band's
+    lower edge).
 
 **11.5 Finding 4: one band for P2, with its budget.** **P2r (frozen; replaces P2 and the 0.5% sentence of §7).**
 - *Statement:* every parallel row run in 2-D and 3-D periodic boxes has |C_f(2-D or 3-D) − C_f(1-D)|/C_f(1-D) ≤ 2.5%.
