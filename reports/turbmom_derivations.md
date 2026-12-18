@@ -14225,3 +14225,77 @@ The draft is `reports/turbmom_ops/constants/drafts/d83_robust_marginality.json`.
 **Not examined:** derivative-weighted lossless forms, such as helicity ⟨curl u, f⟩. Under D78's natural wall condition the helicity form appears to fail through the y = 0 term. That is the judge's reasoning on paper, not shown here.
 
 **Assumption that broke** (template item 10): A78.3′ with A83.1. With the gradient part of f left free, the componentwise class equals the summed-constraint class at every oblique k (judge finding 1), so the criterion reduces to energy theory, which D78 already judged. Any further attempt along this route must keep structure that A83.1 discards: the gradient part of f, which is fixed by u, or f being quadratic in u. Ledger #106 and #107 are updated.
+
+## D84 (2026-12-18). In a closed one-point moment model with constant coefficients, is the log-layer κ fixed by the exact limits such a model can carry? Paper only, helper session `claude/d84-kappa-impossibility`; owner request, seed F-a of `ideas/scout_2026-12-18.md`. Status: OPEN (§0 frozen before any proof or check was written).
+
+### 0. Freeze: statement, class, limits, scope (committed before the proof; later sections may change it only by a marked, dated amendment)
+
+**Claim to prove or refute (C84).** For each family F below, the set of coefficient values of F that satisfy every
+exact limit of list L84 that some member of F can satisfy contains a continuous one-parameter family along which the
+log-layer κ of the model covers an open interval. Equivalently: no limit of L84, alone or together with the others,
+fixes κ in F. If for some family a limit of L84 (or the set of them) does fix κ, the claim is **false for that family**
+and D84 says so plainly; that outcome is also a result.
+
+**Class M84 (closed one-point moment models with constant coefficients).** A model of M84:
+- transports a finite set of one-point moments of the velocity field (none, ν̃, (k, ε), (k, ω), or (u_iu_j, ε));
+- closes every unknown term by a local function of those moments, their first and second gradients, the mean
+  velocity gradient, the molecular viscosity ν and, optionally, the wall distance y;
+- uses coefficients that are constants, or fixed functions of local dimensionless groups (R_t = k²/(νε) or k/(νω),
+  R_y = y√k/ν, y⁺, χ = ν̃/ν) that tend to constants when R_t → ∞ away from walls (the usual low-Re damping
+  functions); "constant coefficients" means these constants and the damping functions are fixed once for all flows.
+- The log-layer κ of a model is the slope 1/κ = dU⁺/d ln y⁺ of its own solution in a constant-stress layer
+  (τ = u_τ², y⁺ → ∞, y/δ → 0), where every damping function has reached its high-Re value.
+
+Families examined (each with its usual gradient-diffusion transport):
+- **F1 algebraic / mixing length**: ν_t = ℓ²|dU/dy|, ℓ = κ y D(y⁺) (Prandtl; van Driest-type D).
+- **F2 Spalart–Allmaras** (1992/1994 form; f_v1 exponent left as a structural choice).
+- **F3a k-ε** (Jones & Launder 1972 form, low-Re variants such as Chien 1982) and **F3b k-ω** (Wilcox 1988/2006,
+  with or without cross-diffusion and low-Re damping).
+- **F4 Reynolds-stress models** with an ε equation (LRR/IP, SSG, Craft–Launder TCL forms; Daly–Harlow or isotropic
+  gradient diffusion).
+
+**List L84 of exact limits used** (each is applied only where the family can represent it; sources to be cited in §2):
+1. Near-wall Taylor expansion (no slip, continuity): u ~ y, v ~ y², w ~ y; hence k ~ y², −uv ~ y³, ν_t ~ y³,
+   v² ~ y⁴, and the wall identity ε_w = 2ν lim k/y².
+2. Rapid distortion of initially isotropic turbulence (Crow 1968): rapid pressure–strain = (4/5) k S_ij at isotropy;
+   the initial response −uv = (4/15) k S t.
+3. Final-period decay (Batchelor & Townsend 1948): k ∝ t^(−5/2) for E ~ κ⁴ at large scales (t^(−3/2) for E ~ κ²).
+4. Realizability (Schumann 1977; Lumley 1978): u_α² ≥ 0, Schwarz inequalities, and the derived bounds such as
+   −uv ≤ √(u²v²).
+5. The two-component limit (Lumley 1978; Craft & Launder 1996): v² → 0 at a wall, and the pressure–strain
+   constraints that follow.
+6. Galilean invariance and tensorial (coordinate rotation and reflection) covariance; material frame indifference in
+   the two-dimensional limit (Speziale 1981, 1989).
+7. The exact identities of the model itself (its own energy identity, its own log-layer relation), which hold for
+   every value of its coefficients.
+
+**Not used, and why.** The value of κ itself, the additive constant B, and any statistic of a stationary or
+decaying flow at finite Re (homogeneous-shear −uv/k, high-Re decay exponents): these are measured, not exact (goal.md
+2026-12-18 rulings). The log form of the overlap law (Millikan) is exact in form; it fixes the form and leaves κ free
+by construction, and it is not counted as fixing κ.
+
+**Method (fixed here).** For each family:
+- (a) derive κ as a function of the coefficients from the model's own log-layer solution (sympy);
+- (b) for each limit of L84, state whether the family can carry it at all; where it can, write the condition it
+  imposes on the coefficients;
+- (c) exhibit an explicit continuous family of coefficient sets meeting all the carried conditions, along which κ
+  covers an open interval; check it symbolically, and numerically on one solved witness with two grids;
+- (d) if no such family exists, report which limit fixes κ and its value.
+
+**Outcome rule.** C84 holds for F if (c) succeeds; it is false for F if (d) applies. A limit that no member of F can
+carry (it excludes every coefficient set alike) is reported as not carried; it cannot fix κ, and this is stated, not
+counted as support.
+
+**Scope, stated now.** The result, if it holds, says only: "the exact limits listed in L84 do not fix κ in M84". It does
+not say that no physics fixes κ, nor that a model in M84 cannot reproduce a measured κ (it can, by choosing a
+coefficient: that is a fit). §8 will name the extra exact input that would close the gap, if one can be named, and the
+classes that escape: resolved computations (DNS, LES), nonlocal closures, and stability or marginality criteria
+(D78, D83).
+
+**Builds on.** D80 (class-wide two-equation drag negative), D82 S1 (stationary homogeneous shear forces β = αβ*, so
+the k-ω log-layer κ = 0), D83 (robust marginality gives κ_S = κ_E, a criterion that does fix κ, outside M84).
+
+**Disclosure: what the author knew before writing this freeze.** The standard log-layer relations
+κ² = (C_ε2 − C_ε1)σ_ε√C_μ (k-ε) and κ² = (β/β* − α)√β*/σ (k-ω, D79/D80), the S-A identity
+c_w1 = c_b1/κ² + (1 + c_b2)/σ, and the expectation, from the seed, that the length-scale diffusion coefficient is the
+coefficient no limit touches. No script has been written.
