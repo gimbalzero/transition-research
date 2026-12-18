@@ -18,6 +18,11 @@ sigma 1.00: kappa formula 0.2887 | fit n500 0.2883 n1000 0.2883 (fit/formula - 1
    local kappa at y+ 1e2, 1e3, 1e4 (n1000): 0.2729, 0.2870, 0.2885
    near wall (n1000): k exponent 2.0003, -uv exponent 2.9990, beta* k w / (2 k / y^2) at y+ 0.2 1.00278
    realizability max(-uv / (2k/3)) 0.4667; min k > 0: True; converged both grids: True
+W3 joint scaling sigma* = sigma (diffusion ratio fixed): fitted kappa on n1000
+   sigma = sigma* = 0.35: kappa 0.4854 (formula 0.4880); converged True
+   sigma = sigma* = 0.50: kappa 0.4067 (formula 0.4082); converged True
+   sigma = sigma* = 0.70: kappa 0.3441 (formula 0.3450); converged True
+   sigma = sigma* = 1.00: kappa 0.2882 (formula 0.2887); converged True
 W3 kappa range over the family (n1000 fit): 0.2883 to 0.4853
 W3 max |fit/formula - 1| (n1000): 0.0054
 W3 max grid difference of fitted kappa: 0.00015

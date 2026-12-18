@@ -16,8 +16,6 @@ KE scaling lemma kappa^2(lambda sigma_e) - lambda kappa^2(sigma_e): 0
 KE d kappa^2 / d sigma_e - (Ce2-Ce1) sqrt(Cmu): 0
 KE decay exponent n = 1/(C_e2*f2_0 - 1)
 KE final period (n = 5/2): C_e2 f_2(0) - 7/5: 0
-KE homogeneous system: d/d sigma_e: 0
-KE homogeneous system: d/d sigma_k: 0
 KE near-wall: lowest power of y in the sigma_k turbulent-diffusion term = 3
 KE near-wall: lowest power of y in the sigma_e turbulent-diffusion term = 2
 KE wall identity from the y^0 k balance: e0 - 2 nu a2 (solve): 0
@@ -35,7 +33,6 @@ KW near wall: sigma term / viscous term = -c4*sigma*y**4/3
 KW near wall: lim (sigma term / viscous term) / y^3 as y -> 0: 0
 KW decay exponent n = beta_s/beta_fp
 KW final period n = 5/2 -> beta_fp/beta* - 2/5: 0
-KW homogeneous system: d/d sigma: 0
 == RS Reynolds-stress model, Rotta + IP, Daly-Harlow epsilon diffusion (F4)
 RS log-layer v2/k = 2*G/(3*(D + G))
 RS log-layer uv/k = sqrt(6)*sqrt(D)*sqrt(G)*(-D - G)/(3*(D**2 + 2*D*G + G**2))
@@ -46,9 +43,18 @@ RS Crow limit fixes C2 - 3/5: 0
 RS RDT initial slope d(uv)/dt / (k S) + 4/15: 0
 RS at C1 = 9/5, C2 = 3/5: v2/k = 14/27 = 0.518519, uv/k = -0.339450, uu/k = 0.962963, ww/k = 0.518519
 RS realizability at C1 = 9/5, C2 = 3/5: uv^2 <= uu vv: True
-RS near-wall order of Daly-Harlow coefficient k/eps v2 (k~y^2, eps~const, v2~y^4): power: 0
 == S1 stationary homogeneous shear (D82 S1, restated)
 S1 k-eps: stationarity (P = eps and Ce1 P = Ce2 eps) forces Ce1 = Ce2, then kappa^2: 0
 S1 k-omega: stationarity gives beta - alpha beta*: 0
 S1 k-omega: then kappa^2: 0
+== DL dilation lemma: shear-free, wall-free, nu negligible, frame moving with the uniform mean velocity
+DL k-eps k residual of the dilated field minus the original residual at x/sqrt(lam): 0
+DL k-eps eps residual of the dilated field minus the original residual at x/sqrt(lam): 0
+DL k-omega k residual of the dilated field minus the original residual at x/sqrt(lam): 0
+DL k-omega omega residual of the dilated field minus the original residual at x/sqrt(lam): 0
+DL Daly-Harlow term: dilated with c_e*lam minus original at x/sqrt(lam): 0
+DL uniform advection term after dilation minus before (nonzero: needs the co-moving frame): True
+DL production C_mu k^2/e S^2 is unchanged by the dilation only if S = 0 (S does not rescale): premise stated
+== RNG k-eps (Yakhot & Orszag 1986), constants as recalled, not read from the paper
+RNG kappa from E84.1 at C_mu 0.0845, C_e1 1.063, C_e2 1.7215, sigma_e 0.7179: 0.3707
 D84 exact: all parts printed

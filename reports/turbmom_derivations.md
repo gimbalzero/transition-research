@@ -14226,7 +14226,7 @@ The draft is `reports/turbmom_ops/constants/drafts/d83_robust_marginality.json`.
 
 **Assumption that broke** (template item 10): A78.3′ with A83.1. With the gradient part of f left free, the componentwise class equals the summed-constraint class at every oblique k (judge finding 1), so the criterion reduces to energy theory, which D78 already judged. Any further attempt along this route must keep structure that A83.1 discards: the gradient part of f, which is fixed by u, or f being quadratic in u. Ledger #106 and #107 are updated.
 
-## D84 (2026-12-18). In a closed one-point moment model with constant coefficients, is the log-layer κ fixed by the exact limits such a model can carry? Paper only, helper session `claude/d84-kappa-impossibility`; owner request, seed F-a of `ideas/scout_2026-12-18.md`. Status: READY FOR JUDGE. Claim C84 HOLDS for F1-F4 (scoped to the limits L84, under A84.1): the length-scale diffusion coefficient carries κ and no limit of L84 reaches it. §0 frozen at 7111cd4 before any proof or check was written.
+## D84 (2026-12-18). In a closed one-point moment model with constant coefficients, is the log-layer κ fixed by the exact limits listed in L84? (Retitled per judge fix 1; the original title read "the exact limits such a model can carry".) Paper only, helper session `claude/d84-kappa-impossibility`; owner request, seed F-a of `ideas/scout_2026-12-18.md`. Status: JUDGED SOUND WITH LIMITS (`judge/D84_derivation_rev1.md`); fixes 1-7 applied in §12; second-opinion judge (fix 8) pending. Claim (scoped, §12): the limits of L84 do not fix κ in F1, F2, F3b and Rotta + IP members of F4, under A84.1 (F3a at paper level only); along the scaled family κ varies over an open interval, solved and grid-converged for 0.29-0.49 (k-ω) and 0.30-0.50 (S-A). §0 frozen at 7111cd4 before any proof or check was written.
 
 ### 0. Freeze: statement, class, limits, scope (committed before the proof; later sections may change it only by a marked, dated amendment)
 
@@ -14300,8 +14300,9 @@ the k-ω log-layer κ = 0), D83 (robust marginality gives κ_S = κ_E, a criteri
 c_w1 = c_b1/κ² + (1 + c_b2)/σ, and the expectation, from the seed, that the length-scale diffusion coefficient is the
 coefficient no limit touches. No script has been written.
 
-**Outcome (added with the proof, 2026-12-18; §0 unchanged).** C84 **holds for all four families**: no limit of L84
-fixes κ in F1, F2, F3a, F3b or F4. The coefficient that carries κ in every family with a length-scale equation is that
+**Outcome (added with the proof, 2026-12-18; §0 unchanged; reworded per judge fix 1, see §12).** C84 holds for the
+limits of L84, in F1, F2, F3b and the Rotta + IP members of F4, under A84.1, with F3a at paper level only: no limit
+of L84 fixes κ there. The coefficient that carries κ in every family with a length-scale equation is that
 equation's gradient-diffusion coefficient (σ_ε, σ, c_ε), and it is invisible to every limit of L84: the homogeneous
 limits contain no gradient term, and at the wall it first enters at relative order y² or higher. In F1 and F2, κ is
 itself a coefficient that no limit of L84 touches. Witnesses: §5 and the two logs.
@@ -14551,3 +14552,90 @@ adds three facts. They narrow the scope of §8 and change no step of the proof.
    - the witnesses.
 
    The novelty rating is the prior-art agent's.
+
+### 12. Revision 1 (dated amendment 2026-12-18, 06:29 UTC, after judge DERIVATION report `judge/D84_derivation_rev1.md`, SOUND WITH LIMITS; §0 unchanged)
+
+**Fix 1 (title and scope).** The entry is retitled to ask about "the exact limits listed in L84", and the outcome line
+is reworded to match. D84 does **not** claim that the exact limits a one-point model can carry leave κ free. Its
+content lies in the choice of L84, which holds only homogeneous and wall-viscous statements. The theorem follows from
+E84.2, which is textbook (N0). What the entry adds is the class-wide check of each limit, the scaling family and the
+witnesses.
+
+**Fix 2 (interval).** "κ covers (0, ∞)" is withdrawn as a claim about solved flows. Two statements replace it:
+- The model's own log-layer solution (E84.1) exists for every λ > 0, so at the level of the log layer κ² ∝ λ^(±1)
+  takes every positive value.
+- Wall-bounded solutions are shown, solved and grid-converged, for κ = 0.29–0.49 (W3) and 0.30–0.50 (W2). The claim
+  is that κ varies over an open interval containing these. Existence of a wall-bounded solution for every λ is not
+  proved.
+
+**Fix 3 (F4, and joint carrying).**
+- **F4 is restricted to Rotta + IP members.** These carry:
+  - limit 2 (C2 = 3/5);
+  - limit 3 (through f_2, as F3a);
+  - limit 4 (local, in the log-layer state, uv² < uu·vv);
+  - limits 6 and 7;
+  - limit 1 by the order argument E84.4 only (no solved wall member; v² ~ y⁴ would need a wall treatment of Φ, not
+    built).
+
+  They do **not** carry limit 5. No member that carries limit 5 (TCL forms) has been read or built, so no claim is
+  made for such members.
+- **Amendment to the outcome rule (§0).** A set of limits that are each carried by some member of F but cannot hold
+  together in any member is treated like a limit that is not carried. It excludes every coefficient set alike, it is
+  reported as "not jointly carried", and it is not counted as support. The theorem then concerns the jointly carried
+  subset stated for each family in the §5 table, as amended here.
+
+**Fix 4 (dilation lemma and the remaining inhomogeneous limits).**
+- **Lemma DL** (symbolic, part DL of the exact log). Premises: no mean shear, no wall, ν negligible, and the frame
+  moving with the uniform mean velocity. Under them, if (k, ε) or (k, ω) solves the model with diffusion coefficients
+  (σ_k, σ_ε) or (σ*, σ), then the field at x/√λ solves it with every diffusion coefficient scaled by λ (in the k-ω
+  convention σν_t). The same holds for the Daly–Harlow form c_e(k/ε)v².
+- Uniform advection breaks the dilation unless it is removed by Galilean change of frame (printed). Mean shear breaks
+  it, because S does not rescale (premise).
+- **Consequence.** Any condition stated on such flows sees only ratios of diffusion coefficients, never their common
+  level. Such conditions include:
+  - existence of a turbulent front, its exponents and whether it propagates (Cazalbou, Spalart & Bradshaw 1994;
+    Kok 2000; Paullay et al.; none read here);
+  - decay exponents of a turbulent patch and the conservation of its integral invariants (each invariant is
+    multiplied by a power of λ, and its conservation is unchanged);
+  - conservation properties of divergence-form diffusion.
+- **The family is amended accordingly.** All diffusion coefficients are scaled together: σ_k with σ_ε (F3a), σ* with
+  σ (F3b), and the stress-diffusion coefficient with c_e (F4). κ is unchanged by the k-equation coefficient, whose
+  term vanishes in the log layer (parts KE and KW).
+- The numeric log adds W3 with σ* = σ: κ = 0.4854, 0.4067, 0.3441 and 0.2882, the same as with σ* fixed to within
+  1e-4.
+- **Inhomogeneous limits outside DL:**
+  - **RDT blocking at a suddenly inserted wall (Hunt & Graham 1978): not covered.** The result is instantaneous and
+    kinematic (t = 0⁺, over a distance of order the integral scale). In a one-point model, the diffusion term changes
+    the state only at O(t ν_t/L²) during the rapid phase, so a condition from this limit would fall on the
+    wall-proximity terms, not on the diffusion level. That is a reason, not a check. No member carrying the limit has
+    been built, and most members of M84 do not carry it.
+  - **RDT of inhomogeneous mean shear: not covered.** No closed one-point exact result is known to the author.
+  - **Realizability of triple-correlation fluxes: not covered.** The Schwarz-type bounds on u_iu_ju_k need fourth
+    moments, which these models do not carry. Any surrogate would be an inequality, which can cut the interval of
+    fix 2 but cannot fix a point.
+
+**Fix 5 (W3 and F3a).**
+- **Limit 4 for F3 is shear-only.** W3 satisfies |uv| ≤ 2k/3 in its solved shear states. It has no general-strain
+  limiter. Such a limiter (a bound on the time scale or on C_μ in strong strain) is local, algebraic and contains no
+  diffusion coefficient, but it is not built here.
+- **Wall coefficients.** The wall coefficients a₂ and ε_w do change with σ. Limit 1 constrains only exponents and
+  identities, so this is harmless. The k exponent follows from the ω wall value 6/(β_w y²), imposed at node 1 as the
+  model's standard wall condition.
+- **Corrected sentence.** Mapping W3 by ε = β*kω gives a (k, ε) model with cross-diffusion terms that carry σ and
+  σ*. It is a member of M84, but **not a standard F3a (Jones–Launder or Chien) member**. F3a therefore has **no solved
+  witness**. Its claim is at paper level (E84.1–E84.4, DL), conditional on a member that carries limits 1 and 3 together
+  (Chien 1982 is cited from memory, not read).
+
+**Fix 6 (tautological checks).** The printed lines "KE/KW homogeneous system d/dσ" and "RS near-wall order …" are
+removed from the script. That homogeneous states contain no diffusion coefficient is now stated as structural
+(paper), as is the O(y⁶) order of the Daly–Harlow coefficient. The claims file is updated to match. The malformed KW
+homogeneous expression is gone.
+
+**Fix 7 (RNG and Baumert).**
+- **RNG.** E84.1 at the RNG constants as recalled (C_μ 0.0845, C_ε1 1.063, C_ε2 1.7215, σ_ε 0.7179; **not read from
+  the paper**) gives κ = 0.3707 (exact log). This is consistent with the quoted 0.372 and the judge's 0.370. The
+  sentence in §11 is to be read as "κ ≈ 0.37, as quoted, unverified against the source".
+- **Baumert.** Baumert's closure as used in D79–D82 is a k-ω skeleton with chosen constants, so it is a member of
+  F3b. Its κ = 1/√(2π) is E84.1 at those constants. Its premise ζ = 1 is chosen, not a limit of L84.
+
+**Fix 8** (second-opinion judge) is the coordinator's.

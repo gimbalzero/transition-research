@@ -143,6 +143,11 @@ for sig in SIGS:
           f"beta* k w / (2 k / y^2) at y+ 0.2 {b['ew']:.5f}")
     print(f"   realizability max(-uv / (2k/3)) {b['real']:.4f}; min k > 0: {b['kmin'] > 0}; "
           f"converged both grids: {a['conv'] and b['conv']}")
+# joint scaling (judge D84 rev1 fix 4): scale sigma* with sigma (ratio fixed at 1), so the dilation lemma applies
+print("W3 joint scaling sigma* = sigma (diffusion ratio fixed): fitted kappa on n1000")
+for sig in SIGS:
+    s = solve_kw(sig, *GRIDS[1], c=dict(KW, ss=sig))
+    print(f"   sigma = sigma* = {sig:.2f}: kappa {kappa_fit(s):.4f} (formula {kw_formula(sig):.4f}); converged {s['conv']}")
 kaps = [r[3]["kap"] for r in rows]
 print(f"W3 kappa range over the family (n1000 fit): {min(kaps):.4f} to {max(kaps):.4f}")
 print(f"W3 max |fit/formula - 1| (n1000): {max(abs(r[3]['kap'] / r[1] - 1) for r in rows):.4f}")

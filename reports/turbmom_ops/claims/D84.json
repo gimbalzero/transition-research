@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D84",
  "coverage": {
   "status": "partial",
-  "missing": "The theorem (D84.T) and the near-wall order statement (E84.4b) are paper arguments; A84.1 (regular near-wall expansion) is checked on two witnesses only; the TCL pressure-strain member of F4 is cited from memory, not built; F4 is checked algebraically in the log layer, not solved at a wall. Judge DERIVATION not yet run; second-opinion judge required (impossibility result)."
+  "missing": "Judge DERIVATION rev1 SOUND WITH LIMITS (judge/D84_derivation_rev1.md); fixes 1-7 applied in D84 §12. The theorem (D84.T), the near-wall orders (E84.4b), the structural absence of diffusion coefficients from homogeneous states and the RDT-blocking reason are paper arguments; A84.1 is checked on two witnesses only; F4 is restricted to Rotta + IP members and checked algebraically, not solved at a wall; F3a has no solved standard member; Hunt-Graham blocking, inhomogeneous-shear RDT and flux realizability are not covered; the RNG constants are recalled, not read. Second-opinion judge (fix 8) pending."
  },
  "claims": [
   {
@@ -56,7 +56,7 @@
    "id": "D84.E1c",
    "kind": "exact",
    "proof": "symbolic",
-   "statement": "E84.1 F4: with Rotta + IP pressure-strain and Daly-Harlow epsilon diffusion, kappa^2 = (Ce2-Ce1)/(c_e k+^2 v2+), and the log-layer stress state does not depend on c_e.",
+   "statement": "E84.1 F4, Rotta + IP members only (judge D84 rev1 fix 3): with Daly-Harlow epsilon diffusion, kappa^2 = (Ce2-Ce1)/(c_e k+^2 v2+), and the log-layer stress state does not depend on c_e.",
    "evidence": [
     {
      "log": "validation/turbmom_d84_kappa_exact.log",
@@ -102,7 +102,7 @@
    "id": "D84.E3",
    "kind": "exact",
    "proof": "symbolic",
-   "statement": "E84.3: homogeneous limits contain no diffusion coefficient; final period n = 5/2 fixes C_e2 f_2(0) = 7/5 (k-eps) or beta_fp/beta* = 2/5 (k-omega); Crow's limit fixes IP C2 = 3/5 and the RDT initial slope -4/15.",
+   "statement": "E84.3: final period n = 5/2 fixes C_e2 f_2(0) = 7/5 (k-eps) or beta_fp/beta* = 2/5 (k-omega); Crow's limit fixes IP C2 = 3/5 and the RDT initial slope -4/15. That homogeneous states contain no diffusion coefficient is structural (paper), not a printed check.",
    "evidence": [
     {
      "log": "validation/turbmom_d84_kappa_exact.log",
@@ -242,7 +242,7 @@
    "under": [
     "D84.A1"
    ],
-   "statement": "Theorem C84 (scoped to L84): in F2, F3a, F3b and F4 the coefficient sets satisfying every carried limit of L84 contain a one-parameter family (length-scale diffusion coefficient scaled by lambda, or kappa itself in F1/F2) along which the log-layer kappa covers (0, infinity); no limit of L84 fixes kappa."
+   "statement": "Theorem C84 (scoped to L84, retitled per judge D84 rev1 fix 1): in F1, F2, F3b and Rotta + IP members of F4 (F3a at paper level only, no solved standard member), the coefficient sets satisfying the jointly carried limits of L84 contain a one-parameter family along which the log-layer kappa varies over an open interval; the model's log-layer solution exists for every lambda > 0, and wall-bounded solutions are shown solved and grid-converged for kappa 0.29-0.49 (k-omega) and 0.30-0.50 (S-A). No limit of L84 fixes kappa in these members."
   },
   {
    "id": "D84.W3",
@@ -251,7 +251,7 @@
    "under": [
     "D84.A1"
    ],
-   "statement": "Witness W3 (damped k-omega, Couette Re_tau 1e6): fitted log-layer kappa within 0.6% of the formula for sigma 0.35-1.0 (kappa 0.288-0.485), grids agree to 2e-4, near-wall exponents 2 and 3 unchanged by sigma, final-period decay exponent 2.5.",
+   "statement": "Witness W3 (damped k-omega, Couette Re_tau 1e6): fitted log-layer kappa within 0.6% of the formula for sigma 0.35-1.0 (kappa 0.288-0.485), also with sigma* scaled jointly; grids agree to 2e-4; near-wall exponents 2 and 3 unchanged by sigma (the omega wall value is imposed at node 1, the model's standard condition); final-period decay exponent 2.5. Realizability is shown in shear states only (no general-strain limiter).",
    "evidence": [
     {
      "log": "validation/turbmom_d84_kappa_numeric.log",
@@ -303,6 +303,62 @@
      "match": "W2\\ max\\ \\|fit/kappa\\ \\-\\ 1\\|\\ \\(n1000\\):\\ (?P<v>{NUM})",
      "min": 0.0,
      "max": 0.001,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D84.DL",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "Dilation lemma: with no mean shear, no wall, nu negligible and the frame moving with the uniform mean velocity, scaling every diffusion coefficient of the k-eps, k-omega or Daly-Harlow transport by lambda maps solutions to solutions under x -> sqrt(lambda) x; any condition on such flows (front existence and exponents, patch decay exponents, conservation of divergence-form transport) therefore sees only ratios of diffusion coefficients.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d84_kappa_exact.log",
+     "match": "DL\\ k\\-eps\\ k\\ residual\\ of\\ the\\ dilated\\ field\\ minus\\ the\\ original\\ residual\\ at\\ x/sqrt\\(lam\\):\\ (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d84_kappa_exact.log",
+     "match": "DL\\ k\\-eps\\ eps\\ residual\\ of\\ the\\ dilated\\ field\\ minus\\ the\\ original\\ residual\\ at\\ x/sqrt\\(lam\\):\\ (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d84_kappa_exact.log",
+     "match": "DL\\ k\\-omega\\ k\\ residual\\ of\\ the\\ dilated\\ field\\ minus\\ the\\ original\\ residual\\ at\\ x/sqrt\\(lam\\):\\ (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d84_kappa_exact.log",
+     "match": "DL\\ k\\-omega\\ omega\\ residual\\ of\\ the\\ dilated\\ field\\ minus\\ the\\ original\\ residual\\ at\\ x/sqrt\\(lam\\):\\ (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    },
+    {
+     "log": "validation/turbmom_d84_kappa_exact.log",
+     "match": "DL\\ Daly\\-Harlow\\ term:\\ dilated\\ with\\ c_e\\*lam\\ minus\\ original\\ at\\ x/sqrt\\(lam\\):\\ (?P<v>\\S+)",
+     "text": "0",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D84.RNG",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D84.A1"
+   ],
+   "statement": "E84.1 evaluated at the RNG 1986 constants as recalled (not read from the paper) gives kappa = 0.371, consistent with the quoted 0.372 and the judge's 0.370; the recalled constants are unverified.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d84_kappa_exact.log",
+     "match": "RNG\\ kappa\\ from\\ E84\\.1\\ at\\ C_mu\\ 0\\.0845,\\ C_e1\\ 1\\.063,\\ C_e2\\ 1\\.7215,\\ sigma_e\\ 0\\.7179:\\ (?P<v>{NUM})",
+     "min": 0.365,
+     "max": 0.375,
      "count": 1
     }
    ]
