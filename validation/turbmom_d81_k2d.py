@@ -11,13 +11,18 @@ Band [-3, +3] %. For each seed s in {a, b} (they may settle in different roll st
     E_s = |d2| max(1, 1 / (r - 1)) (Richardson estimate of the dt0/4 error with the observed ratio, never below |d2|);
     U_s = 2 SE(x4) + E_s
   S1. any of the seed's three jobs bad (K2c bad-job tests, §10.3) -> the seed is NO VERDICT;
+  S1a. the z-spectrum peak m differs among the seed's three jobs (the roll state changed with dt, so d1 and d2 would
+       mix a state difference with the time error) -> the seed is NO VERDICT (STATE CHANGE);
   S1b. d2 = 0 or r <= 1.2 (time convergence not shown) -> the seed is NO VERDICT;
   S2. x*_s inside the band by more than U_s -> seed PASS; outside by more than U_s -> seed FAIL (with its side);
       otherwise -> seed NO VERDICT (band edge).
-Row (Couette): both seeds PASS -> PASS; both FAIL on the same side -> FAIL (D81 KILLED); one PASS and one FAIL ->
+Row (Couette): both seeds PASS -> PASS (worded "two roll states" only if the seeds' m peaks differ, else "one roll
+state reached from two seeds"); both FAIL on the same side -> FAIL (D81 KILLED); one PASS and one FAIL ->
 NO VERDICT, reported as SPLIT (the outcome depends on the roll state); otherwise NO VERDICT.
 Readings, no criterion: m peak, a_v, the ratio d1/d2 (2 for a first-order error), the seed spread at each dt.
 Grid: carried from K2c at dt0 (grid test +0.030 against tol 0.467), not repeated (stated limit).
+Reading job (no criterion): couette_C1_R1_a_q, QCR at R1, dt0/4, beside K2c's couette_C1_R1_a (dt0).
+Amended 2026-12-18 after judge report rev12 (UNSOUND narrowly): S1a and the PASS wording added; backend recorded.
 """
 import json
 import sys
@@ -61,6 +66,9 @@ def seed_outcome(J):
     bad = [j.get("bad") for j in J if j.get("bad")]
     if bad:
         return "NO VERDICT", None, f"bad job(s): {bad}"
+    ms = [j.get("m_peak") for j in J]
+    if len(set(ms)) > 1:
+        return "NO VERDICT", None, f"STATE CHANGE: m peak {ms} differs among the seed's time steps"
     x1, x2, x4 = (j["x"] for j in J)
     d1, d2 = x1 - x2, x2 - x4
     if d2 == 0 or d1 / d2 <= 1.2:
@@ -87,6 +95,12 @@ def row_outcome(S):
     if {oa[0], ob[0]} == {"PASS", "FAIL"}:
         return "NO VERDICT (SPLIT: the outcome depends on the roll state)"
     return "NO VERDICT"
+
+
+def pass_text(J):
+    ma, mb = J["a"][2].get("m_peak"), J["b"][2].get("m_peak")
+    states = f"two roll states (m {ma} and {mb})" if ma != mb else f"one roll state (m {ma}) reached from two seeds"
+    return f"K2d Couette PASS: D81 within +-3 % in 2D-3C for {states}; screen-grade"
 
 
 def main():
@@ -118,10 +132,14 @@ def main():
               f"m peak {[j.get('m_peak') for j in J[s]]}; a_v {[round(j['av'], 4) for j in J[s]]}")
     for i, dt in enumerate(("dt0", "dt0/2", "dt0/4")):
         print(f"   reading: seed spread at {dt}: {J['b'][i]['x'] - J['a'][i]['x']:+.4f}")
+    for s in SEEDS:
+        print(f"   reading: backend per job {[j.get('backend', 'unrecorded') for j in J[s]]}")
+    c1 = [load("k2c", "couette_C1_R1_a"), load("k2d", "couette_C1_R1_a_q")]
+    print("   reading C1 (QCR, fitted reference, R1): x at dt0, dt0/4: "
+          f"{[None if c is None else c.get('x') for c in c1]}")
     v = row_outcome(S)
     print(f"Row couette: {v}")
-    print("VERDICT: " + {"PASS": "K2d Couette PASS (D81 within +-3 % in 2D-3C for both seeds; screen-grade)",
-                         "FAIL": "KILL (D81 outside the Couette band for both seeds)"}.get(v, v))
+    print("VERDICT: " + {"PASS": pass_text(J), "FAIL": "KILL (D81 outside the Couette band for both seeds)"}.get(v, v))
     print("Claims limited as in D81 §10.1-§10.6: 2D-3C only; Couette only; grid from K2c at dt0; host constants chosen "
           "(fact 64); no stability, uniqueness, 3D or law claim.")
     return 0

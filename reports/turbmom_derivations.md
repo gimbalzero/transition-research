@@ -13624,3 +13624,23 @@ an estimate from three points, not a bound; the K2c jobs ran mostly on the Pytho
 within twice the round-off floor, run note 3).
 
 **Expectation, not a criterion** (first-order trend of K2c): x* about −1.0 to −1.8 % for seed a; seed b similar.
+
+#### 10.6.1 K2d amended after judge report rev12 (UNSOUND narrowly; `judge/D81_derivation_rev12.md`)
+
+Required fixes, applied in `validation/turbmom_d81_k2d.py` and `tools/d81_k2d_run.py`:
+1. **Roll state per seed is now tested, not assumed.** New step S1a: if the z-spectrum peak m differs among a seed's
+   three jobs, the roll state changed with dt and d1, d2 would mix a state difference with the time error, so the seed
+   is NO VERDICT (STATE CHANGE). (K2c: seed a m 6 at dt₀ and dt₀/2; seed b m 7 at dt₀.)
+2. **PASS wording follows the observed states**: "two roll states (m p and q)" only if the seeds' m peaks at dt₀/4
+   differ; otherwise "one roll state (m p) reached from two seeds".
+3. **Backend.** Each new job's result records its backend and thread count. Corrected limit: the K2c result files
+   do not record the backend; seed a's dt₀ and dt₀/2 jobs ran on the Python path until 00:35 UTC and on C++ after
+   (run note 3). In an unsteady roll flow a round-off-size difference grows into a different realisation, so the
+   backend's effect on x is of the size of SE, not of the 6.6e-10 check; it is covered only by the SE terms in U.
+
+Advice adopted: the synthetic decision cases are committed (`tests/test_d81_k2d_decision.py`, 8 pass); a reading job
+`couette_C1_R1_a_q` (QCR at R1, dt₀/4) is added, so that the QCR contrast is read at the same refined time step
+(reading only; no claim that D81 beats QCR). Stated: from the committed SEs the judge estimates a 55-60 % chance of
+NO VERDICT from noise in r alone even if the error is exactly first order; 2 SE from 4 batches covers about 86 %, not
+95 %; batch 1 of K2c's a_h suggests a transient may remain at T0 = 100 (window unchanged). What K2d may and may not
+claim is as in the report's last two paragraphs, adopted verbatim in scope.
