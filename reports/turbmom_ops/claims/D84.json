@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D84",
  "coverage": {
   "status": "partial",
-  "missing": "Judge DERIVATION rev1 SOUND WITH LIMITS (judge/D84_derivation_rev1.md); fixes 1-7 applied in D84 §12. The theorem (D84.T), the near-wall orders (E84.4b), the structural absence of diffusion coefficients from homogeneous states and the RDT-blocking reason are paper arguments; A84.1 is checked on two witnesses only; F4 is restricted to Rotta + IP members and checked algebraically, not solved at a wall; F3a has no solved standard member; Hunt-Graham blocking, inhomogeneous-shear RDT and flux realizability are not covered; the RNG constants are recalled, not read. Second-opinion judge (fix 8) pending."
+  "missing": "Judge DERIVATION rev1 SOUND WITH LIMITS (judge/D84_derivation_rev1.md); fixes 1-7 applied in D84 §12. The theorem (D84.T), the near-wall orders (E84.4b), the structural absence of diffusion coefficients from homogeneous states and the RDT-blocking reason are paper arguments; A84.1 is checked on two witnesses only; F4 is restricted to Rotta + IP members and checked algebraically, not solved at a wall; F3a has no solved standard member; Hunt-Graham blocking, inhomogeneous-shear RDT and flux realizability are not covered; the RNG constants are recalled, not read. Judge rev2 SOUND WITH LIMITS (judge/D84_derivation_rev2.md), fixes 1-6 in D84 §13 (F4 at paper level; wall-reflection members not covered; SSG and TCL undecided; joint sigma*=sigma family on one grid only). Second-opinion judge pending."
  },
  "claims": [
   {
@@ -56,7 +56,7 @@
    "id": "D84.E1c",
    "kind": "exact",
    "proof": "symbolic",
-   "statement": "E84.1 F4, Rotta + IP members only (judge D84 rev1 fix 3): with Daly-Harlow epsilon diffusion, kappa^2 = (Ce2-Ce1)/(c_e k+^2 v2+), and the log-layer stress state does not depend on c_e.",
+   "statement": "E84.1 F4, Rotta + IP members only (judge D84 rev1 fix 3): with Daly-Harlow epsilon diffusion, kappa^2 = (Ce2-Ce1)/(c_e k+^2 v2+), and the log-layer stress state does not depend on c_e. Paper level for F4; wall-reflection members not covered; log-layer realizability only.",
    "evidence": [
     {
      "log": "validation/turbmom_d84_kappa_exact.log",
@@ -224,7 +224,7 @@
    "under": [
     "D84.A1"
    ],
-   "statement": "Theorem C84 (scoped to L84, retitled per judge D84 rev1 fix 1): in F1, F2, F3b and Rotta + IP members of F4 (F3a at paper level only, no solved standard member), the coefficient sets satisfying the jointly carried limits of L84 contain a one-parameter family along which the log-layer kappa varies over an open interval; the model's log-layer solution exists for every lambda > 0, and wall-bounded solutions are shown solved and grid-converged for kappa 0.29-0.49 (k-omega) and 0.30-0.50 (S-A). No limit of L84 fixes kappa in these members."
+   "statement": "Theorem C84 (scoped to L84; judge D84 rev1-rev2): the limits of L84 do not fix kappa in F1, F2 and F3b (solved witnesses), and at paper level only in F3a and Rotta + IP members of F4 without wall-reflection terms; undecided for SSG and TCL members. Along the scaled family kappa varies over an open interval; grid-converged for kappa 0.29-0.49 (k-omega, sigma* fixed) and 0.30-0.50 (S-A); the model's log-layer solution exists for every lambda > 0."
   },
   {
    "id": "D84.W3",
@@ -293,7 +293,7 @@
    "id": "D84.DL",
    "kind": "exact",
    "proof": "symbolic",
-   "statement": "Dilation lemma: with no mean shear, no wall, nu negligible and the frame moving with the uniform mean velocity, scaling every diffusion coefficient of the k-eps, k-omega or Daly-Harlow transport by lambda maps solutions to solutions under x -> sqrt(lambda) x; any condition on such flows (front existence and exponents, patch decay exponents, conservation of divergence-form transport) therefore sees only ratios of diffusion coefficients.",
+   "statement": "Dilation lemma, symbolic part: in 1-D, with no mean shear, no wall, nu negligible, the frame moving with the uniform mean velocity and no cross-diffusion term, the k-eps and k-omega residuals and the Daly-Harlow epsilon-diffusion term are invariant under x -> sqrt(lambda) x with every diffusion coefficient scaled by lambda.",
    "evidence": [
     {
      "log": "validation/turbmom_d84_kappa_exact.log",
@@ -326,6 +326,12 @@
      "count": 1
     }
    ]
+  },
+  {
+   "id": "D84.DLc",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "Dilation lemma, consequences (paper): conditions on shear-free, wall-free flows (front existence and exponents, patch decay exponents and integral invariants, conservation of divergence-form transport) see only ratios of diffusion coefficients, never their common level."
   },
   {
    "id": "D84.RNG",

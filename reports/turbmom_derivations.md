@@ -14226,7 +14226,7 @@ The draft is `reports/turbmom_ops/constants/drafts/d83_robust_marginality.json`.
 
 **Assumption that broke** (template item 10): A78.3′ with A83.1. With the gradient part of f left free, the componentwise class equals the summed-constraint class at every oblique k (judge finding 1), so the criterion reduces to energy theory, which D78 already judged. Any further attempt along this route must keep structure that A83.1 discards: the gradient part of f, which is fixed by u, or f being quadratic in u. Ledger #106 and #107 are updated.
 
-## D84 (2026-12-18). In a closed one-point moment model with constant coefficients, is the log-layer κ fixed by the exact limits listed in L84? (Retitled per judge fix 1; the original title read "the exact limits such a model can carry".) Paper only, helper session `claude/d84-kappa-impossibility`; owner request, seed F-a of `ideas/scout_2026-12-18.md`. Status: JUDGED SOUND WITH LIMITS (`judge/D84_derivation_rev1.md`); fixes 1-7 applied in §12; second-opinion judge (fix 8) pending. Claim (scoped, §12): the limits of L84 do not fix κ in F1, F2, F3b and Rotta + IP members of F4, under A84.1 (F3a at paper level only); along the scaled family κ varies over an open interval, solved and grid-converged for 0.29-0.49 (k-ω) and 0.30-0.50 (S-A). §0 frozen at 7111cd4 before any proof or check was written.
+## D84 (2026-12-18). In a closed one-point moment model with constant coefficients, is the log-layer κ fixed by the exact limits listed in L84? (Retitled per judge fix 1; the original title read "the exact limits such a model can carry".) Paper only, helper session `claude/d84-kappa-impossibility`; owner request, seed F-a of `ideas/scout_2026-12-18.md`. Status: JUDGED SOUND WITH LIMITS twice (`judge/D84_derivation_rev1.md`, `judge/D84_derivation_rev2.md`); fixes applied in §12 and §13; second-opinion judge (fix 8) pending. Claim (scoped, §12-§13): the limits of L84 do not fix κ in F1, F2 and F3b (solved witnesses), and, at paper level only, in F3a and Rotta + IP members of F4 without wall-reflection terms, under A84.1; undecided for SSG and TCL members of F4; along the scaled family κ varies over an open interval, solved and grid-converged for 0.29-0.49 (k-ω) and 0.30-0.50 (S-A). §0 frozen at 7111cd4 before any proof or check was written.
 
 ### 0. Freeze: statement, class, limits, scope (committed before the proof; later sections may change it only by a marked, dated amendment)
 
@@ -14301,8 +14301,8 @@ c_w1 = c_b1/κ² + (1 + c_b2)/σ, and the expectation, from the seed, that the l
 coefficient no limit touches. No script has been written.
 
 **Outcome (added with the proof, 2026-12-18; §0 unchanged; reworded per judge fix 1, see §12).** C84 holds for the
-limits of L84, in F1, F2, F3b and the Rotta + IP members of F4, under A84.1, with F3a at paper level only: no limit
-of L84 fixes κ there. The coefficient that carries κ in every family with a length-scale equation is that
+limits of L84, in F1, F2 and F3b, under A84.1, with F3a and the Rotta + IP members of F4 (no wall-reflection terms) at
+paper level only: no limit of L84 fixes κ there. Undecided for SSG and TCL members of F4 (§13). The coefficient that carries κ in every family with a length-scale equation is that
 equation's gradient-diffusion coefficient (σ_ε, σ, c_ε), and it is invisible to every limit of L84: the homogeneous
 limits contain no gradient term, and at the wall it first enters at relative order y² or higher. In F1 and F2, κ is
 itself a coefficient that no limit of L84 touches. Witnesses: §5 and the two logs.
@@ -14366,7 +14366,7 @@ Exact limits, as conditions on a model (sources as in §0 list L84 and §1):
 - **E84.3 (homogeneous limits are free of the length-scale diffusion coefficient).** Every homogeneous state
   (decay, homogeneous shear, rapid distortion, the algebraic realizability and 2C conditions) has no gradient term, so
   σ_ε, σ_k, σ, σ*, c_e do not appear in the conditions limits 2-5 impose (parts KE, KW, RS; structural, shown by
-  differentiation). In particular:
+  differentiation *[superseded by §12/§13]*: this is structural, a paper statement, not a printed check). In particular:
   - final period: k-ε gives n = 1/(C_ε2 f_2(0) − 1), so n = 5/2 iff C_ε2 f_2(0) = 7/5;
   - k-ω gives n = β*/β_fp, so n = 5/2 iff β_fp/β* = 2/5;
   - Crow's limit fixes the IP coefficient C2 = 3/5, and the initial RDT slope d(uv)/dt = −(4/15)kS follows (part RS).
@@ -14398,7 +14398,7 @@ proof, not a modelling assumption of a rule.
 
 ### 5. Derived result (the proof)
 
-**Theorem (C84, scoped to L84).** Take any family F ∈ {F2, F3a, F3b, F4} with a length-scale diffusion coefficient s
+**Theorem (C84, scoped to L84).** *[superseded by §12/§13]* (families, interval and F4 scope as amended in §12 fix 2-3 and §13) Take any family F ∈ {F2, F3a, F3b, F4} with a length-scale diffusion coefficient s
 (σ_ε, σ, c_e; for F2 the role is played by κ itself, see F2 below). Take any coefficient set c* of F that satisfies
 the limits of L84 that F can carry and has a positive source imbalance (C_ε2 > C_ε1, β/β* > α, or the F4 analogue).
 Then the one-parameter family c*(λ), equal to c* except s → λs, λ ∈ (0, ∞), satisfies the same limits, under A84.1.
@@ -14423,7 +14423,7 @@ Along it κ² is proportional to λ (F3a) or to 1/λ (F3b, F4), so κ covers (0,
 
 | limit | F1 | F2 | F3a / F3b (linear eddy viscosity) | F4 (RSM) |
 |---|---|---|---|---|
-| 1 near wall | yes (D) | yes (m = 2) | yes, with damping (W3) | yes (exponents; v² ~ y⁴ needs the pressure–strain wall treatment) |
+| 1 near wall | yes (D) | yes (m = 2) | yes, with damping (W3) | by order argument only (E84.4); no solved wall member *[superseded by §12/§13]* |
 | 2 RDT | not carried | not carried | **not carried**: −uv responds instantly to S, for every coefficient | yes: C2 = 3/5 for IP |
 | 3 final period | not carried | not carried | yes: C_ε2 f_2(0) = 7/5, or β_fp/β* = 2/5 | yes, as F3a |
 | 4 realizability | trivially | trivially | yes in the solved shear states (W3); general strain needs a limiter on C_μ, which is a local algebraic condition | local algebraic |
@@ -14443,7 +14443,7 @@ Along it κ² is proportional to λ (F3a) or to 1/λ (F3b, F4), so κ covers (0,
   - Realizability: max(−uv)/(2k/3) is 0.467, and k > 0 everywhere.
   - The homogeneous decay exponent goes from 1.2000 at high R_t to 2.5000 in the final period, with no σ in the system.
   - By ε = β*kω the same witness is a member of F3a with a cross-diffusion term; σ becomes its ε-diffusion
-    coefficient.
+    coefficient. *[superseded by §12/§13]* (the mapped model has cross-diffusion terms carrying σ and σ*; it is not a standard F3a member; §12 fix 5)
 - **W2, S-A with f_v1 exponent 2 (F2).** κ takes the values 0.30, 0.41 and 0.50, with c_w1 set by the identity. The
   fitted κ is 0.3002, 0.4101 and 0.5000, and the near-wall −uv exponent is 3.0000.
 - **F4 (algebraic).** Rotta C1 = 9/5 and IP C2 = 3/5 (Crow) give the log-layer state k⁺ = 2.9459, v²⁺ = 1.5275
@@ -14469,7 +14469,7 @@ published exact result of that kind would refute the scope statement of §8.
 
 ### 8. Scope, what would close the gap, and who escapes
 
-**What is proved.** The exact limits listed in L84 do not fix κ in M84, under A84.1. This is not a claim about all
+**What is proved.** *[superseded by §12/§13]* The exact limits listed in L84 do not fix κ in M84, under A84.1 (now: the families and status of §13). This is not a claim about all
 physics. It says that the information L84 contains is homogeneous or wall-viscous, and that the κ combination needs
 a coefficient that neither kind of information reaches.
 
@@ -14639,3 +14639,29 @@ homogeneous expression is gone.
   F3b. Its κ = 1/√(2π) is E84.1 at those constants. Its premise ζ = 1 is chosen, not a limit of L84.
 
 **Fix 8** (second-opinion judge) is the coordinator's.
+
+### 13. Revision 2 (dated amendment 2026-12-18, 06:33 UTC, after judge DERIVATION report `judge/D84_derivation_rev2.md`, SOUND WITH LIMITS; wording and labels only, no new physics; §0 unchanged)
+
+1. **F4 is at paper level.** The Rotta + IP members of F4 have the same status as F3a. They are covered at paper
+   level only, by an algebraic log-layer state and the order argument, with no solved wall member. The headline, the
+   outcome line and D84.T now say so.
+   - Members with wall-reflection terms (Gibson–Launder type, whose pressure–strain depends on k^(3/2)/(εy)) change the
+     log-layer stress state that E84.1c uses. E84.1c is not derived for them, and they are **not covered**.
+2. **Superseded statements are marked inline** "superseded by §12/§13" at:
+   - E84.3, "shown by differentiation";
+   - the §5 Theorem;
+   - the §5 W3 sentence on F3a;
+   - the §5 table, F4 limit-1 cell;
+   - §8, "What is proved".
+3. **F4 limit 4 is log-layer only.** Realizability of the Rotta + IP members is shown only in the log-layer stress
+   state (uv² < uu·vv at C1 = 9/5, C2 = 3/5). It is not shown for other states.
+4. **The grid-converged interval** (κ 0.288–0.485, two grids agreeing to 2e-4) **belongs to the family with σ* fixed
+   at 0.5.** The joint family (σ* = σ) was solved on the n 1000 grid only. Its κ agrees with the σ*-fixed values to
+   1e-4, but it carries no grid check and no near-wall diagnostics.
+5. **D84.DL is split in the claims file.** The symbolic row covers the 1-D dilation check for k-ε, k-ω and the
+   Daly–Harlow term, without cross-diffusion. The paper row covers the consequences: front conditions, patch
+   invariants and conservation.
+6. **C84 is undecided for the SSG and TCL members of F4.** No such member was read or built. Whether some exact limit
+   that such a member carries reaches c_e is not examined beyond the general lemma DL and the homogeneous argument.
+
+Fix 7 (second-opinion judge) is the coordinator's.
