@@ -1,0 +1,838 @@
+{
+ "column": "k-w 2006",
+ "label": "Wilcox k-omega (2006), reference model, as published (closure coefficients 13/25, 9/100, 1/2, 3/5, sigma_do 1/8, beta_o 0.0708, f_beta, C_lim 7/8)",
+ "status": "Declaration, revised 2026-12-19 after judge/benchmark_v7_audit.md (not upheld): data-set level, as for the Principle; the class-level clause is dropped. Read by tools/progress.py from benchmark v7.",
+ "rule_of_assignment": "One standard for every column, at data-set level. A benchmark v6 row is a calibration row of a column if (a) a constant of the column was fitted on that row's data set; or (b) the choice that governs the row was first fixed in a commit that showed that row's outcome [referee, verbatim: \"the choice that governs the row was first fixed in a commit that showed that row's outcome\", referee/principle-c1_calibration.md:22], or its data set's outcome [our extension], or in a model's defining publication that showed either [our extension]; or (c) it cannot be excluded: the calibration's data are not known from a source read, and the row's data set was published before that source [our clause]. Same-year or mixed-date rule [our clause; UNJUDGED]: when a row's data set was published in the same year as the calibration source, or its band rests on several data sets of which at least one predates the source, the row is ambiguous and counts as calibration. Every row counted under (c) or the same-year/mixed-date rule is labelled unverified. A row is never-seen only when the record read excludes it, or when every data set behind it was published in a later year than the column's calibration source. Flow class alone never makes a row calibration (judge/benchmark_v7_audit.md finding 1). Under this rule the references' never-seen counts are lower bounds: unverified rows may move to never-seen once the unread sources are read. 'Lower bounds' covers the columns' constants and the unread sources only, not benchmark conventions: the F8 convention (Result 116) was chosen with every column's APG outcomes known (progress_benchmark.json note); under a reading that counts it, the references' APG rows would not be never-seen. The Principle's 3/8 is not affected (no APG row is never-seen for it). The same-year/mixed-date clause is UNJUDGED: it was written after the judge's re-audit (judge/benchmark_v7_audit_rev1.md) had seen the counts, and no judge has read it (referee/benchmark_v7.md). It only lowers the references' never-seen counts. Rows decided by it alone: k-ω channel 550, 934, 2000 and the NASA hump (without it, up to 21/59); S-A plane wake, wake march, ratio wake/jet, round jet, ratio round/plane and the two wall-jet rows (without it, 27/63 if only the wake rows move, 27/65 with the round-jet rows, up to 27/67 with the wall jet).",
+ "sources": [
+  "Wilcox, D. C. (2008), Formulation of the k-omega turbulence model revisited, AIAA J. 46(11), 2823-2838, doi:10.2514/1.36541 (papers.md Wilcox2008; owner's Drive copy, read 2026-12-18/19 for this declaration: sections I-III, Table 1, Figs 1-2, 6, 8, 11, reference list)",
+  "Wilcox, D. C. (2006), Turbulence Modeling for CFD, 3rd ed., DCW Industries (papers.md WilcoxTMCFD): the source of alpha, beta*, beta_o and the log/defect-layer analysis that the 2008 paper cites as its ref. 14. NOT read: every row it could have seen is case (c), unverified."
+ ],
+ "constants": [
+  {
+   "name": "sigma* = 3/5, sigma_do = 1/8",
+   "verified": true,
+   "source": "Wilcox 2008 Figs 1-2, section III.A: chosen against the measured spreading-rate ranges of the far wake, mixing layer and plane jet (Table 1). Far-wake data named: Fage & Falkner 1932; Weygandt & Mehta 1995 (our wake band includes Weygandt & Mehta, Result 55). Mixing-layer and plane-jet data not named (from the book).",
+   "calibration_row_ids": [
+    "S:plane_wake",
+    "S:wake_march",
+    "ratio:wake_jet",
+    "S:mix0",
+    "S:mix0.6",
+    "S:mix0.9",
+    "S:plane_jet"
+   ],
+   "clause": "(b) for the wake (data set named); (c) for the mixing layer and plane jet (data not named; Table 1 plane-jet range 0.100-0.110 is identical to our band)"
+  },
+  {
+   "name": "f_beta (round-jet function)",
+   "verified": true,
+   "source": "Wilcox 2008 section III.B: set against the round-jet range 0.086-0.096 (Table 1); data not named.",
+   "calibration_row_ids": [
+    "S:round_jet",
+    "ratio:round_plane"
+   ],
+   "clause": "(c), unverified data set"
+  },
+  {
+   "name": "C_lim = 7/8",
+   "verified": true,
+   "source": "Wilcox 2008 eq. 7 and section on backward-facing steps: selected with the Driver & Seegmiller reattachment printed (C_lim = 1: 6.33H; 7/8: 7.07H).",
+   "calibration_row_ids": [
+    "sep:backward-facing step x_r"
+   ],
+   "clause": "(b), data set named (data/backstep_driver1985)"
+  },
+  {
+   "name": "alpha = 13/25, beta* = 9/100, beta_o = 0.0708 (book)",
+   "verified": false,
+   "source": "Set in the book (not read). Rows whose data sets predate 2006 (clause c) or are of its year (same-year clause, unjudged) cannot be excluded: channel 180/550/950/2000, KKH, the free-shear compilations, the wall jet, the NACA 4412, the NASA hump (CFDVAL2004 data, 2004). Unverified.",
+   "calibration_row_ids": [
+    "kkh:CP1:fixed",
+    "kkh:CP2:fixed",
+    "kkh:CP3:fixed",
+    "par:channel186",
+    "par:channel2000",
+    "par:channel550",
+    "par:channel934",
+    "sep:NACA 4412 x_sep",
+    "sep:NASA hump bubble length",
+    "walljet:S",
+    "walljet:ym_yh"
+   ],
+   "clause": "(c), unverified"
+  }
+ ],
+ "ambiguous": [
+  {
+   "id": "W1",
+   "rows": [
+    "kkh:CP1:fixed",
+    "kkh:CP2:fixed",
+    "kkh:CP3:fixed",
+    "par:channel186",
+    "par:channel2000",
+    "par:channel550",
+    "par:channel934"
+   ],
+   "note": "Channel 180 (data 2003 per its file header, with Hoyas & Jimenez 2006/2008) and KKH (1990/1993): clause (c). Channel 550, 934 and 2000 (Hoyas & Jimenez 2006 data, 2008 statistics; data/channel_dns/README.md) are the book's year: same-year rule (UNJUDGED), ambiguous, counted. k-ω passes all three, so without that clause the count would be up to 21/59. Unverified."
+  },
+  {
+   "id": "W2",
+   "rows": [
+    "walljet:S",
+    "walljet:ym_yh"
+   ],
+   "note": "Wall jet: the 2008 paper shows a radial jet, not a wall jet; the book may treat wall jets; unverified, counted."
+  },
+  {
+   "id": "W3",
+   "rows": [
+    "sep:NACA 4412 x_sep",
+    "sep:NASA hump bubble length"
+   ],
+   "note": "NACA 4412 (1979) predates the book: clause (c). NASA hump (CFDVAL2004 data 2004, Greenblatt et al. 2006): mixed-date and same-year, ambiguous, counted under the UNJUDGED clause (k-ω fails it; no count changes). Neither is in the 2008 paper. Unverified."
+  }
+ ],
+ "scope": "Never-seen rows of this column: 55 (see never_seen_row_ids). They are a different set from the Principle's 8; each count describes one column's own record and is not a ranking.",
+ "calibration_row_ids": [
+  "S:mix0",
+  "S:mix0.6",
+  "S:mix0.9",
+  "S:plane_jet",
+  "S:plane_wake",
+  "S:round_jet",
+  "S:wake_march",
+  "kkh:CP1:fixed",
+  "kkh:CP2:fixed",
+  "kkh:CP3:fixed",
+  "par:channel186",
+  "par:channel2000",
+  "par:channel550",
+  "par:channel934",
+  "ratio:round_plane",
+  "ratio:wake_jet",
+  "sep:NACA 4412 x_sep",
+  "sep:NASA hump bubble length",
+  "sep:backward-facing step x_r",
+  "walljet:S",
+  "walljet:ym_yh"
+ ],
+ "never_seen_row_ids": [
+  "apg:b1n:1500",
+  "apg:b1n:1800",
+  "apg:b1n:2100",
+  "apg:b1n:2300",
+  "apg:b1n:600",
+  "apg:b2n:1500",
+  "apg:b2n:1800",
+  "apg:b2n:2100",
+  "apg:b2n:2300",
+  "apg:b2n:600",
+  "apg:m13n:1500",
+  "apg:m13n:1800",
+  "apg:m13n:2100",
+  "apg:m13n:2300",
+  "apg:m13n:600",
+  "apg:m16n:1500",
+  "apg:m16n:1800",
+  "apg:m16n:2100",
+  "apg:m16n:2300",
+  "apg:m16n:600",
+  "apg:m18n:1500",
+  "apg:m18n:1800",
+  "apg:m18n:2100",
+  "apg:m18n:2300",
+  "apg:m18n:600",
+  "par:channel4179",
+  "par:couette1033",
+  "par:couette170",
+  "par:couette1975",
+  "par:couette258",
+  "par:couette509",
+  "par:couette989",
+  "par:open_channel181",
+  "par:open_channel1996",
+  "par:open_channel3009",
+  "par:open_channel541",
+  "par:open_channel6010",
+  "par:open_channel994",
+  "par:pipe1132",
+  "par:pipe12055",
+  "par:pipe1972",
+  "par:pipe3027",
+  "par:pipe496",
+  "par:pipe6008",
+  "sep:cylinder Re_D 3900 L_r",
+  "sep:periodic hill x_reat",
+  "zpg:1007",
+  "zpg:1421",
+  "zpg:2001",
+  "zpg:2537",
+  "zpg:3032",
+  "zpg:3274",
+  "zpg:3626",
+  "zpg:3969",
+  "zpg:4061"
+ ],
+ "split_R116": {
+  "reading": "Benchmark v6 bracket reading (validation/turbmom_r116_rescore.json); each row's mark is the last one set along the committed chain: scorecard_k.log marks, R109 changed_cells S, R113 moved new_pass, R115 r115_pass, R116 lo/hi. The chain reproduces R116's per-family lo and hi for this column; tools/progress.py (v7) recomputes it and refuses to print the split if it does not. Separated rows count as failed. No re-run. The marks in 'rows' are informational.",
+  "declared": {
+   "calibration": {
+    "rows": 21,
+    "pass_lo": 13,
+    "pass_hi": 13,
+    "by_family": {
+     "wall": {
+      "pass_lo": 6,
+      "pass_hi": 6,
+      "rows": 7
+     },
+     "free": {
+      "pass_lo": 7,
+      "pass_hi": 7,
+      "rows": 11
+     },
+     "sep": {
+      "pass_lo": 0,
+      "pass_hi": 0,
+      "rows": 3
+     }
+    }
+   },
+   "never_seen": {
+    "rows": 55,
+    "pass_lo": 18,
+    "pass_hi": 18,
+    "by_family": {
+     "wall": {
+      "pass_lo": 12,
+      "pass_hi": 12,
+      "rows": 19
+     },
+     "bl": {
+      "pass_lo": 6,
+      "pass_hi": 6,
+      "rows": 34
+     },
+     "sep": {
+      "pass_lo": 0,
+      "pass_hi": 0,
+      "rows": 2
+     }
+    }
+   }
+  }
+ },
+ "rows": {
+  "par:channel186": {
+   "family": "wall",
+   "row": "channel, Re_tau 186",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:channel550": {
+   "family": "wall",
+   "row": "channel, Re_tau 550",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:channel934": {
+   "family": "wall",
+   "row": "channel, Re_tau 934",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:channel2000": {
+   "family": "wall",
+   "row": "channel, Re_tau 2000",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:channel4179": {
+   "family": "wall",
+   "row": "channel, Re_tau 4179",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "par:pipe496": {
+   "family": "wall",
+   "row": "pipe, Re_tau 496",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "par:pipe1132": {
+   "family": "wall",
+   "row": "pipe, Re_tau 1132",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "par:pipe1972": {
+   "family": "wall",
+   "row": "pipe, Re_tau 1972",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "par:pipe3027": {
+   "family": "wall",
+   "row": "pipe, Re_tau 3027",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "par:pipe6008": {
+   "family": "wall",
+   "row": "pipe, Re_tau 6008",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "par:pipe12055": {
+   "family": "wall",
+   "row": "pipe, Re_tau 12055",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:open_channel181": {
+   "family": "wall",
+   "row": "open channel, Re_tau 181",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:open_channel541": {
+   "family": "wall",
+   "row": "open channel, Re_tau 541",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "par:open_channel994": {
+   "family": "wall",
+   "row": "open channel, Re_tau 994",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "par:open_channel1996": {
+   "family": "wall",
+   "row": "open channel, Re_tau 1996",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "par:open_channel3009": {
+   "family": "wall",
+   "row": "open channel, Re_tau 3009",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:open_channel6010": {
+   "family": "wall",
+   "row": "open channel, Re_tau 6010",
+   "quantity": "drag error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:couette170": {
+   "family": "wall",
+   "row": "plane Couette, Re_tau 170",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:couette258": {
+   "family": "wall",
+   "row": "plane Couette, Re_tau 258",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:couette509": {
+   "family": "wall",
+   "row": "plane Couette, Re_tau 509",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:couette989": {
+   "family": "wall",
+   "row": "plane Couette, Re_tau 989",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:couette1033": {
+   "family": "wall",
+   "row": "plane Couette, Re_tau 1033",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "par:couette1975": {
+   "family": "wall",
+   "row": "plane Couette, Re_tau 1975",
+   "quantity": "drag error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "kkh:CP1:fixed": {
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP1",
+   "quantity": "Re_tau error % (fixed wall)",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "kkh:CP2:fixed": {
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP2",
+   "quantity": "Re_tau error % (fixed wall)",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "kkh:CP3:fixed": {
+   "family": "wall",
+   "row": "Couette-Poiseuille (KKH), CP3",
+   "quantity": "Re_tau error % (fixed wall)",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "zpg:1007": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 1007",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "zpg:1421": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 1421",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "zpg:2001": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 2001",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "zpg:2537": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 2537",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "zpg:3032": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 3032",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R116 lo/hi"
+  },
+  "zpg:3274": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 3274",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R116 lo/hi"
+  },
+  "zpg:3626": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 3626",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R116 lo/hi"
+  },
+  "zpg:3969": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 3969",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R116 lo/hi"
+  },
+  "zpg:4061": {
+   "family": "bl",
+   "row": "ZPG boundary layer (marched from Re_theta 677), Re_theta 4061",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R116 lo/hi"
+  },
+  "apg:b1n:600": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 600",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:b1n:1500": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1500",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R115"
+  },
+  "apg:b1n:1800": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 1800",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R116 lo/hi"
+  },
+  "apg:b1n:2100": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2100",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:b1n:2300": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b1n x = 2300",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:b2n:600": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 600",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:b2n:1500": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1500",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:b2n:1800": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 1800",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:b2n:2100": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2100",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:b2n:2300": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), b2n x = 2300",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m13n:600": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 600",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m13n:1500": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1500",
+   "quantity": "C_f error %",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "apg:m13n:1800": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 1800",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R116 lo/hi"
+  },
+  "apg:m13n:2100": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2100",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m13n:2300": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m13n x = 2300",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m16n:600": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 600",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m16n:1500": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1500",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m16n:1800": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 1800",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m16n:2100": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2100",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m16n:2300": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m16n x = 2300",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m18n:600": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 600",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m18n:1500": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1500",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m18n:1800": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 1800",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m18n:2100": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2100",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "apg:m18n:2300": {
+   "family": "bl",
+   "row": "APG boundary layer (marched from x = 347), m18n x = 2300",
+   "quantity": "C_f error %",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R115"
+  },
+  "S:plane_jet": {
+   "family": "free",
+   "row": "plane jet, self-similar",
+   "quantity": "spreading rate S",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R113 moved"
+  },
+  "S:round_jet": {
+   "family": "free",
+   "row": "round jet, self-similar",
+   "quantity": "spreading rate S",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R113 moved"
+  },
+  "S:plane_wake": {
+   "family": "free",
+   "row": "plane wake, self-similar",
+   "quantity": "spreading rate S",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "R113 moved"
+  },
+  "S:wake_march": {
+   "family": "free",
+   "row": "plane wake, marched in physical coordinates, y_1/2 15-30",
+   "quantity": "spreading rate S",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "S:mix0": {
+   "family": "free",
+   "row": "mixing layer, r = 0 (marched)",
+   "quantity": "spreading rate S",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R113 moved"
+  },
+  "S:mix0.6": {
+   "family": "free",
+   "row": "mixing layer, r = 0.6 (marched)",
+   "quantity": "spreading rate S",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R113 moved"
+  },
+  "S:mix0.9": {
+   "family": "free",
+   "row": "mixing layer, r = 0.9 (marched)",
+   "quantity": "spreading rate S",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R113 moved"
+  },
+  "walljet:S": {
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "spreading rate S",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "walljet:ym_yh": {
+   "family": "free",
+   "row": "wall jet, marched",
+   "quantity": "y_m/y_1/2",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "committed (scorecard_k.log)"
+  },
+  "ratio:wake_jet": {
+   "family": "free",
+   "row": "ratio, self-similar",
+   "quantity": "S_wake / S_plane jet",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R116 lo/hi"
+  },
+  "ratio:round_plane": {
+   "family": "free",
+   "row": "ratio, self-similar",
+   "quantity": "S_round / S_plane",
+   "pass_lo": true,
+   "pass_hi": true,
+   "last_set_by": "R113 moved"
+  },
+  "sep:backward-facing step x_r": {
+   "family": "sep",
+   "row": "backward-facing step x_r",
+   "quantity": "(no solver for this row)",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "counts as failed (no solver)"
+  },
+  "sep:periodic hill x_reat": {
+   "family": "sep",
+   "row": "periodic hill x_reat",
+   "quantity": "(no solver for this row)",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "counts as failed (no solver)"
+  },
+  "sep:NASA hump bubble length": {
+   "family": "sep",
+   "row": "NASA hump bubble length",
+   "quantity": "(no solver for this row)",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "counts as failed (no solver)"
+  },
+  "sep:NACA 4412 x_sep": {
+   "family": "sep",
+   "row": "NACA 4412 x_sep",
+   "quantity": "(no solver for this row)",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "counts as failed (no solver)"
+  },
+  "sep:cylinder Re_D 3900 L_r": {
+   "family": "sep",
+   "row": "cylinder Re_D 3900 L_r",
+   "quantity": "(no solver for this row)",
+   "pass_lo": false,
+   "pass_hi": false,
+   "last_set_by": "counts as failed (no solver)"
+  }
+ },
+ "dates": "Data-set publication (from the data READMEs and scorecard sources): channel 180 Hoyas & Jimenez 2006 (data) and 2008 (statistics), whose file header also cites del Alamo & Jimenez 2003 for its data; channel 550/950/2000 Hoyas & Jimenez 2006 (data) and 2008 (statistics); channel 4179 Lozano-Duran & Jimenez 2014 (data/channel_dns/README.md); pipe Pirozzoli 2024; open channel Pirozzoli 2023; plane Couette Pirozzoli, Bernardini & Orlandi 2014 and Hoyas & Oberlack 2024; KKH Kuroda 1990 thesis, Kuroda, Kasagi & Hirata 1993; ZPG Schlatter & Orlu 2010; APG Bobke et al. 2017. Free-shear bands, each resting on several data sets: plane jet 0.100-0.110 (Pope 2000 ch. 5 compilation of experiments before 1980); round jet 0.086-0.102 (Pope compilation, from Wygnanski & Fiedler 1969 to Hussein, Capp & George 1994); plane wake 0.060-0.105 (Moser, Rogers & Ewing 1996/1998 DNS at both ends; experiments Wygnanski et al. 1986, Weygandt & Mehta 1989/1993 inside; Result 55); mixing layer 0.06-0.11 (Pope compilation; Bell & Mehta 1990); wall jet (Launder & Rodi 1983 review; Eriksson et al. 1998). Separated: backward-facing step Driver & Seegmiller 1985; periodic hill Breuer et al. 2009; NASA hump CFDVAL2004 data 2004, Greenblatt et al. 2006; NACA 4412 Coles & Wadcock 1979; cylinder Parnaudeau et al. 2008.",
+ "never_seen_basis": "Data sets published after the 2006 book and not shown in the 2008 paper: channel 4179 (2014), pipe (2024), open channel (2023), plane Couette (2014, 2024), ZPG (2010), APG (2017), periodic hill (2009), cylinder (2008; the 2008 paper lists its cases and this is not one)."
+}

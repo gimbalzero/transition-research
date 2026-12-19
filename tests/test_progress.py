@@ -169,8 +169,12 @@ def test_bracket_reading_r116(monkeypatch):
     vt = P.VERIFY.read_text()
     block, best = P.render(vt)
     assert round(100 * best["total"], 1) == 39.2
-    assert "up to 42% if every undecided cell passes; benchmark v6, reading of [Result 116]" in block
+    assert "up to 42% if every undecided cell passes; benchmark v7, reading of [Result 116]" in block
     assert "21/34 rows (up to 25)" in block
+    assert "every flow family; never-seen rows 3/8" in block                       # v7: beside the headline
+    assert "lower bounds, partly unverified" in block                            # rev1 finding 4
+    assert "one data set, the KKH Couette-Poiseuille fixed-wall rows" in block   # referee v7 item 2
+    assert "not benchmark conventions" in block
     spec = json.loads(P.SPEC.read_text())
     passed = vt + "\n| R116 | turbmom_r116_rescore | PASS | test | test | |\n"
     assert P.bracket(spec, passed)["pending"] is None
@@ -178,3 +182,125 @@ def test_bracket_reading_r116(monkeypatch):
     failed = vt + "\n| R116 | turbmom_r116_rescore | FAIL | test | test | |\n"
     assert P.bracket(spec, failed) is None
 
+
+
+# ------------------------------------------------------------------------------------------------ v7 calibration rows
+def _spec():
+    import json
+    return json.loads((ROOT / "reports/turbmom_ops/progress_benchmark.json").read_text())
+
+
+def test_every_benchmark_row_has_one_id():
+    """Each counted row of the per-row log maps to exactly one scorer id; with the separated rows, 76 ids."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import progress as P
+    spec = _spec()
+    for col in spec["calibration"]["columns"]:
+        marks = P.chain_marks(spec, col)
+        assert len(marks) == sum(sum(f["rows"].values()) for f in spec["families"]) == 76
+
+
+def test_chain_reproduces_bracket_reading():
+    """chain_marks raises if its per-family lo/hi differ from R116; check the sums directly as well."""
+    import json
+    import progress as P
+    spec = _spec()
+    ref = json.loads((ROOT / "validation" / spec["calibration"]["chain"][-1]).read_text())["columns"]
+    for col in spec["calibration"]["columns"]:
+        marks = P.chain_marks(spec, col)
+        for f in spec["families"]:
+            k = f["key"]
+            assert sum(v[1] for v in marks.values() if v[0] == k) == ref[col]["lo"][k]
+            assert sum(v[2] for v in marks.values() if v[0] == k) == ref[col]["hi"][k]
+
+
+def test_declarations_name_only_benchmark_rows():
+    import json
+    import progress as P
+    spec = _spec()
+    for col, path in spec["calibration"]["columns"].items():
+        d = json.loads((ROOT / path).read_text())
+        ids, ns = set(d["calibration_row_ids"]), set(d["never_seen_row_ids"])
+        marks = set(P.chain_marks(spec, col))
+        assert ids <= marks and ns <= marks and not ids & ns and ids | ns == marks, col
+        assert d["column"] == col
+
+
+def test_never_seen_split_v7():
+    """The declared split on the R116 reading, one data-set-level standard (judge/benchmark_v7_audit.md finding 1)."""
+    import progress as P
+    s = P.calibration_split(_spec())
+    p = s["Principle"]
+    assert (p["cal_lo"], p["cal_hi"], p["cal_n"]) == (40, 44, 68)
+    assert (p["ns_lo"], p["ns_hi"], p["ns_n"]) == (3, 3, 8)
+    assert (s["k-w 2006"]["ns_lo"], s["k-w 2006"]["ns_n"]) == (18, 55)    # data-set level for every column
+    assert (s["S-A"]["ns_lo"], s["S-A"]["ns_n"]) == (26, 60)
+
+
+def test_chain_disagreement_raises(monkeypatch):
+    """A chain that does not reproduce the bracket reading must not print a split."""
+    import copy
+    import progress as P
+    spec = copy.deepcopy(_spec())
+    spec["calibration"]["chain"] = spec["calibration"]["chain"][-1:]     # drop R109/R113/R115: sums no longer match
+    import pytest
+    with pytest.raises(SystemExit):
+        P.chain_marks(spec, "Principle")
+
+
+def test_no_split_without_calibration_block():
+    import copy
+    import progress as P
+    spec = copy.deepcopy(_spec())
+    spec.pop("calibration")
+    assert P.calibration_split(spec) is None
+
+
+def test_swapped_rows_refused(monkeypatch):
+    """judge/benchmark_v7_audit.md finding 4: swapping the base marks of two untouched rows of one family (kkh:CP1 and
+    couette509) keeps every family total; the row check against Result 106's committed marks must refuse."""
+    import progress as P
+    spec, real = _spec(), P.row_marks
+
+    def swapped(log, column, families):
+        m = real(log, column, families)
+        a = next(k for k in m if k[1].endswith("CP1"))
+        b = next(k for k in m if k[1] == "plane Couette, Re_tau 509")
+        if column == "Principle":
+            m[a], m[b] = m[b], m[a]
+        return m
+    monkeypatch.setattr(P, "row_marks", swapped)
+    import pytest
+    with pytest.raises(SystemExit, match="differ from turbmom_r106_verdict"):
+        P.chain_marks(spec, "Principle")
+    P.chain_marks(spec, "k-w 2006")                      # other columns untouched: no refusal
+
+
+def test_counts_list_mismatch_refused(monkeypatch, tmp_path):
+    """A per-row mark that disagrees with the bracket reading's counts lists is refused even if totals agree."""
+    import json
+    import shutil
+    import progress as P
+    spec = _spec()
+    (tmp_path / "validation").mkdir()
+    for name in spec["calibration"]["chain"] + [spec["calibration"]["row_check"]]:
+        shutil.copy(ROOT / "validation" / name, tmp_path / "validation" / name)
+    shutil.copy(ROOT / spec["calibration"]["base_log"], tmp_path / spec["calibration"]["base_log"])
+    f = tmp_path / "validation" / spec["calibration"]["chain"][-1]
+    d = json.loads(f.read_text())
+    c = d["columns"]["Principle"]["counts"]
+    a, b = c["DECIDED IN"][0], c["DECIDED OUT"][0]       # swap statuses; same family (bl), totals unchanged
+    assert d["cells"]["Principle|" + a]["family"] == d["cells"]["Principle|" + b]["family"]
+    c["DECIDED IN"][0], c["DECIDED OUT"][0] = b, a
+    f.write_text(json.dumps(d))
+    monkeypatch.setattr(P, "ROOT", tmp_path)
+    import pytest
+    with pytest.raises(SystemExit, match="counts on rows"):
+        P.chain_marks(spec, "Principle")
+
+
+def test_no_fitted_once_claim_in_block():
+    """judge/benchmark_v7_audit.md finding 5: the block must not say the constants were each fitted once."""
+    import progress as P
+    block, _ = P.render(P.VERIFY.read_text())
+    assert "fitted once" not in block
