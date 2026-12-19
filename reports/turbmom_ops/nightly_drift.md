@@ -193,10 +193,11 @@ tolerance, with the same script run under the AVX2 emulation.
 
 ### After this round
 
-On the AVX2 runner class, 13 of the 14 replayed DIFF scripts should now pass: the four fixed here, the three with
-a class reference, d83, r105 f and g0, r61 dx and dy, and `unify_length` (fixed on 12-12). Not covered by any
-emulated run: `sep_hill_kw_192` (P9, held). Still expected to DIFF on AVX2: `unify_engulf` and
-`scorecard_unified`, only in cells already marked as at the iteration cap or unconverged (above). Their fix is the
-owner's P5 decision or an approved class reference. FAILs: `r113_f3_dev` still FAILs (P1, held); `annulus_neighbour`
-and `r97_mixing` are fixed. Other runner classes (an Intel runner without AVX-512, an AVX-512 AMD) were not emulated;
+On the AVX2 runner class, 11 of the 14 DIFF scripts are expected to pass, each checked here under the emulation:
+`curvature_law`, `curved_r1_marginal` (P3, P4), `d83_robust` (P2), `r105_s2_f`, `r105_s2_g0` (P6),
+`r61_gridcheck_wj_dx`, `wj_dy` (P7), `apg_damping_r73`, `apg_outer_r84`, `outer_screen_r84` (P0) and
+`unify_length` (fixed on 12-12). Two still DIFF, only in cells already marked as at the iteration cap or not
+converged: `unify_engulf` and `scorecard_unified` (P5, held, or an approved class reference). One is not known:
+`sep_hill_kw_192` (P9, held; not emulated to the end). Of the three FAILs, `annulus_neighbour` and `r97_mixing`
+are fixed and `r113_f3_dev` still fails (P1, held). Other runner classes (an Intel runner without AVX-512, an AVX-512 AMD) were not emulated;
 the `ENV` line will name them.
