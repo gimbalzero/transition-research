@@ -51,5 +51,9 @@ Reading wall time: 35: 6 s on 1 rank(s), 69: 27 s on 1 rank(s), 137: 254 s on 1 
 kw06: 3-D 2000 iterations, rms[Rho] down 10.937 orders; Cf(0.97) per z plane vs 2-D: -2.03e-08 %, -2.02e-08 %, -2.03e-08 %; CD vs 2-D: -4.32e-08 %
 sst: 3-D 2000 iterations, rms[Rho] down 10.937 orders; Cf(0.97) per z plane vs 2-D: -1.11e-08 %, -1.11e-08 %, -1.11e-08 %; CD vs 2-D: -4.09e-08 %
 
+=== Reading INC: INC_RANS (constant rho, mu) against compressible M 0.2, 69x49
+kw06: INC 1290 iterations, rms[P] down 9.432 orders; Cf(0.97) 2.715883e-03 (+1.023 % vs compressible), CD 2.865243e-03 (+1.139 %)
+sst: INC 2557 iterations, rms[P] down 9.222 orders; Cf(0.97) 2.687251e-03 (+1.136 % vs compressible), CD 2.818605e-03 (+1.184 %)
+
 SUMMARY
 K1 bit-identity PASS; K2 convergence PASS; K3 TMR FAIL; K4 in-house FAIL

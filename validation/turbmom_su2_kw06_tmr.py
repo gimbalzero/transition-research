@@ -28,6 +28,8 @@ C_f(0.97) 2.699e-3, 2.688e-3, 2.7015e-3):
   C_f(Re_theta) against TMR's CFL3D validation curve; mu_t/mu max and u+ at y+ 30, 100, 1000 at x = 0.97 against TMR.
   Reading R11 (added after the 3-D runs, no criterion was frozen for it): the 69x49 plate extruded to 3-D
   (tools/su2_tmr_3d.py, 3 z planes, symmetry sides; su2_kw06/<model>_69_3d.csv) against the 2-D run, KW2006 and SST.
+  Reading INC (added after the runs, smoke check): INC_RANS on the 69x49 plate (tools/su2_tmr_inc.py, constant rho and
+  mu of the M 0.2 free stream; su2_kw06/<model>_69_inc.csv) against the compressible run, KW2006 and SST.
 
     python validation/turbmom_su2_kw06_tmr.py > validation/turbmom_su2_kw06_tmr.log
 """
@@ -256,6 +258,17 @@ def main():
         print(f"{m}: 3-D {r3['iterations']} iterations, rms[Rho] down {r3['orders_dropped']} orders; "
               f"Cf(0.97) per z plane vs 2-D: " + ", ".join(f"{pct(c, cf2):+.2e} %" for c in cfs)
               + f"; CD vs 2-D: {pct(float(r3['cd']), float(r2['cd'])):+.2e} %")
+    print()
+    print("=== Reading INC: INC_RANS (constant rho, mu) against compressible M 0.2, 69x49")
+    for m in ("kw06", "sst"):
+        fi, f2 = AUD / f"{m}_69_inc.csv", RUNS / f"{m}_69.csv"
+        if not (fi.exists() and f2.exists()):
+            print(f"{m}: missing")
+            continue
+        ri, r2 = rows(fi)[0], rows(f2)[0]
+        print(f"{m}: INC {ri['iterations']} iterations, rms[P] down {ri['orders_dropped']} orders; Cf(0.97) {float(ri['cf_097']):.6e} "
+              f"({pct(float(ri['cf_097']), float(r2['cf_097'])):+.3f} % vs compressible), CD {float(ri['cd']):.6e} "
+              f"({pct(float(ri['cd']), float(r2['cd'])):+.3f} %)")
     print()
     print("SUMMARY")
     print(f"K1 bit-identity {ok(k1_ok)}; K2 convergence {ok(k2_ok)}; K3 TMR {ok(k3_ok)}; K4 in-house {ok(k4_ok)}")
