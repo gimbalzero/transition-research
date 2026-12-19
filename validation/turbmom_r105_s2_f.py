@@ -15,6 +15,6 @@ if __name__ == "__main__":
     print(f"reference scheme (stage 1): {ref}")
     out = C.pool([dict(N=None, dx=0.005, scheme=ref, seed=s, label=f"F reference {ref}, seed {s}") for s in (1, 2)])
     for a, _ in out:
-        for line in C.report(a):
+        for line in C.report(a, records=False):
             print(line)
     C.save_json(C.ROOT / "validation" / "turbmom_r105_s2_f.json", dict(reference=ref, F1=out[0][0], F2=out[1][0]))

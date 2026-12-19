@@ -29,7 +29,7 @@ if __name__ == "__main__":
     out = C.pool(specs)
     (b1, _), (b2, _), (c40, ec40), (cref, ecref) = out
     for a in (a40, aref, b1, b2):
-        for line in C.report(a):
+        for line in C.report(a, records=False):
             print(line)
     n40 = len(e40["state"]["hist"]); nref = len(eref["state"]["hist"])
     bi40 = C.same_bits(e40, ec40, post_only_from=n40)

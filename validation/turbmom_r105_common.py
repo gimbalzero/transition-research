@@ -118,8 +118,10 @@ def fmt(v, f="{:.5f}"):
     return "n/a" if v is None or (isinstance(v, float) and not np.isfinite(v)) else f.format(v)
 
 
-def report(a, cap=None):
-    """Log lines for one run (physical numbers compared; solver-path numbers after `iters` / `dvel`)."""
+def report(a, cap=None, records=True):
+    """Log lines for one run (physical numbers compared; solver-path numbers after `iters` / `dvel`).
+    records=False leaves out the per-record de/y_1/2 lines (kept in the run's json): the edge trajectory is chaotic at
+    rounding level (run F), so those lines differ between AVX-512 and AVX2 machines (nightly_drift.md, P6)."""
     L = [f"run {a['label']}"]
     L.append(f"  steps in population iters {a['n_steps']}; fraction with r < 1e-8 {a['frac']:.4f}; max r dvel {a['maxr']:.2e}; "
              f"steps at the cap iters {a['cap_hits']} (largest count iters {a['it_max']})")
@@ -130,7 +132,9 @@ def report(a, cap=None):
              + ", ".join(f"[{lo/1e5:g},{hi/1e5:g}]e5 {fmt(s)}" for (lo, hi), s in zip(WINDOWS, a["S_loc"])))
     L.append(f"  y_m/y_1/2 node {a['ym_node']:.5f}, interpolated {a['ym_interp']:.5f}; scorer node value {fmt(a['ym_scorer'])}")
     L.append(f"  state of the run (records x >= 0.75 x_end): {a['state']}; final de/y_1/2 {a['deh'][-1]:.4f}")
-    d = a["deh"]
+    d = a["deh"] if records else []
+    if not records:
+        L.append(f"  de/y_1/2 per record: {len(a['deh'])} records in the json (not printed: rounding-sensitive trajectory)")
     for i in range(0, len(d), 10):
         L.append(f"  de/y_1/2 records {i + 1}-{min(i + 10, len(d))}: " + " ".join(f"{v:.3f}" for v in d[i:i + 10]))
     return L
