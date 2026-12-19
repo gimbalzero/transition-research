@@ -22,15 +22,27 @@ A row is a calibration row of a column in any of these cases:
   and so does a model's defining publication in place of a commit.
 - **(c)** *Our clause.* The row cannot be excluded: the calibration's data are not known from any source read, and the
   row's data set was published before that source.
-- **Same-year or mixed-date** (*our clause*). If a row's data set dates from the calibration source's year, or its band
+- **Same-year or mixed-date** (*our clause, UNJUDGED*). If a row's data set dates from the calibration source's year, or its band
   rests on several data sets of which at least one predates the source, the row is ambiguous and counts as calibration.
 
 Every row counted under (c) or the same-year/mixed-date clause is labelled **unverified**. A row is never-seen only
 when the record read excludes it, or when every data set behind it is from a later year than the column's
 calibration source. Flow class alone never makes a row calibration.
 
-**Lower bounds.** The references' never-seen counts are lower bounds under this rule. Unverified rows may move to
-never-seen once the unread sources are read. Publication dates are listed in each reference's JSON (`dates`).
+**The same-year/mixed-date clause is unjudged.** It was written after the judge's re-audit had seen the counts, and
+no judge has read it (referee/benchmark_v7.md). It only lowers the references' never-seen counts. Without it:
+- k-ω would read up to 21/59 (channel 550, 934 and 2000 and the NASA hump);
+- S-A would read 27/63 (wake rows only), 27/65 (with the round-jet rows) or up to 27/67 (with the wall jet).
+
+**Lower bounds, narrowly.** The references' never-seen counts are lower bounds only with respect to their constants
+and the unread sources: unverified rows may move to never-seen once those sources are read. The bound does not cover
+benchmark conventions. Result 116's F8 convention was chosen with every column's APG outcomes known (see the
+`progress_benchmark.json` note). Under a reading that counts it, the references' APG rows would not be never-seen.
+The Principle's 3/8 is unaffected.
+
+Publication dates are listed in each reference's JSON (`dates`). The channel dates follow
+`data/channel_dns/README.md`: Hoyas & Jiménez 2006 data and 2008 statistics; the Re 180 header also cites del Álamo &
+Jiménez 2003; Lozano-Durán & Jiménez 2014 for Re 4179.
 
 ## principle-c1: 68 calibration rows, 8 never-seen (commit record complete; clauses a and b)
 
@@ -74,9 +86,9 @@ Sources: Wilcox (2008), read. The 2006 book was not read.
 - **Clause (c), unverified:**
   - mixing layer, plane jet and round jet: data not named; Wilcox's plane-jet range is identical to our band;
   - wall jet;
-  - channel 180/550/950 and KKH: data that predate the 2006 book;
-  - channel 2000 (Hoyas & Jiménez 2006, statistics 2008): same year as the book. Under the other reading k-ω would be
-    19/56, since it passes this row;
+  - channel 180 (data from 2003, per its header) and KKH: data that predate the 2006 book;
+  - channel 550, 934 and 2000 (Hoyas & Jiménez 2006 data): the book's year, so counted under the unjudged clause.
+    k-ω passes all three;
   - NACA 4412 (1979), and the NASA hump (2004 data, 2006 paper: mixed-date).
 
 **Never-seen rows.** Channel 4179 (2014), pipe, open channel, plane Couette, ZPG, APG, periodic hill and cylinder.
@@ -112,6 +124,10 @@ Passed / rows. The upper end, where it differs, comes after the comma.
 | Principle | 40 / 68, up to 44 | **3 / 8** (wall 3/3, separated 0/5) |
 | k-ω 2006 | 13 / 21 | **≥ 18 / 55** (wall 12/19, BL 6/34, separated 0/2; lower bound, partly unverified) |
 | S-A | 4 / 16 | **≥ 26 / 60** (wall 10/23, BL 16/34, separated 0/3; lower bound, partly unverified) |
+
+**Scope of the Principle's 3/8.** All three passes are one data set (KKH fixed-wall), in the wall family, at Re_τ
+about 150. The other 5 of the 8 rows are separated flows with no Principle solver. The README states this next to the
+number.
 
 **Each column's never-seen rows are a different set.** The counts describe each column's own record. They are not a
 ranking, and the README says so.

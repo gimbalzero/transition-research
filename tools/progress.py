@@ -291,7 +291,8 @@ def calibration_split(spec):
         ns = [v for k, v in marks.items() if k not in ids]
         out[column] = dict(ns_lo=sum(v[1] for v in ns), ns_hi=sum(v[2] for v in ns), ns_n=len(ns),
                            cal_lo=sum(v[1] for v in cal_rows), cal_hi=sum(v[2] for v in cal_rows),
-                           cal_n=len(cal_rows), link=path)
+                           cal_n=len(cal_rows), link=path, scope=decl.get("readme_scope", ""),
+                           scope_short=decl.get("readme_scope_short", ""))
     return out
 
 
@@ -321,12 +322,15 @@ def render_current(spec, c):
          f"passes {100 * best[2]:.0f}%"
          + f" (" + (f"up to {100 * c['scores'][best[0]]['hi_total']:.0f}% if every undecided cell passes; " if br else "")
          + f"benchmark v{c['version']}, reading of [{c['label']}]({c['link']}))."
-         + (f" On the rows its constants never saw it passes {ns(best[0])}; on its calibration rows, {cs(best[0])}."
+         + (f" On the rows its constants never saw it passes {ns(best[0])}"
+            + (f" ({split[best[0]]['scope']})" if split.get(best[0], {}).get("scope") else "")
+            + f"; on its calibration rows, {cs(best[0])}."
             if split else ""),
          "",
          "```text",
          f"{bar(best[2])}  {pct(best[2])}  {best[0]} ({nfit} frozen constants), every flow family"
-         + (f"; never-seen rows {ns(best[0])}" if split else ""),
+         + (f"; never-seen rows {ns(best[0])}" + (f" ({split[best[0]]['scope_short']})"
+            if split.get(best[0], {}).get("scope_short") else "") if split else ""),
          ""]
     for f in fams:
         n = sum(f["rows"].values()); p = best[1][f["key"]]; x = p / n if n else 0.0
@@ -341,7 +345,8 @@ def render_current(spec, c):
         L.append("")
         L.append("  Rows outside each column's calibration rows (never seen by its constants), passed / rows.")
         L.append("  Each column's never-seen rows are a different set: read each line alone, not as a ranking.")
-        L.append("  The standard models' never-seen counts are lower bounds, partly unverified (sources not read).")
+        L.append("  The standard models' never-seen counts are lower bounds, partly unverified (sources not read);")
+        L.append("  the bound covers constants and unread sources, not benchmark conventions (see the declarations).")
         for name in [best[0]] + sorted((x[0] for x in cols if x[0] in refs), key=lambda n: -c["scores"][n]["new_total"]):
             label = spec["current_references"].get(name, name)
             L.append(f"  {label:<44} never-seen {ns(name):<12} calibration {cs(name)}")
@@ -363,7 +368,10 @@ def render_current(spec, c):
                 "chosen with in view; a row that cannot be excluded, or whose data are of the source's year or of "
                 "mixed dates, counts as calibration. One data-set-level standard for every column. For the two "
                 "standard models this rests partly on sources not read, so their never-seen counts are lower bounds, "
-                "partly unverified. Never-seen rows are the rest, counted as rows, not weighted by family; they are a "
+                "partly unverified; the bound covers their constants and the unread sources only, not benchmark "
+                "conventions (the Result 116 F8 convention was chosen with every column's APG outcomes known). The "
+                "same-year/mixed-date clause has not been judged; without it the standard models' counts would be "
+                "higher. Never-seen rows are the rest, counted as rows, not weighted by family; they are a "
                 "different set for each column, so the lines are not a ranking. Declarations: "
                 + ", ".join(f"[{spec['current_references'].get(k, k)}]({v['link']})" for k, v in split.items())
                 + ". " if split else "")

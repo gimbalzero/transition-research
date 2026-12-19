@@ -7,8 +7,10 @@
   1/2, fitted on channel, pipe and boundary-layer data before the fitted-once rule existed) is a candidate under the
   2026-12-18 goal, as frozen set `principle-c1`, kept and disclosed as predating the rule; its calibration rows are
   declared in `constants/calibration/principle-c1.json`."
-- **goal.md:95 (tier-0 row).** Replace "calibration rows of `principle-c1` not yet declared" with "on the rows its
-  constants never saw, 3 of 8 (the three KKH fixed-wall rows)".
+- **goal.md:95 (tier-0 row).** Make two changes:
+  - replace "on benchmark v6 (reading of Result 116" with "on benchmark v7 (reading of Result 116";
+  - replace "calibration rows of `principle-c1` not yet declared" with "on the rows its constants never saw, 3 of 8:
+    one KKH data set, wall family, Re_τ about 150; the other 5 are separated rows with no solver".
 - **Lines 9 and 171** state the goal ("fitted once" as the rule), not a claim about `principle-c1`. They need no change.
   The same goes for README.md:9 and README.md:161, which are outside the generated block.
 
@@ -25,7 +27,7 @@
     - the row cannot be excluded: the calibration data are unknown and the data set is older than the source (our
       clause);
     - the data set is from the same year as the source, or the band mixes dates (our clause; ambiguous means
-      calibration).
+      calibration). **This clause has not been judged.** Without it, k-ω would read up to 21/59 and S-A up to 27/67.
 
     Rows counted under the last two cases are labelled unverified. Flow class alone never makes a row calibration.
   - **Benchmark v7 prints each column's never-seen rows beside the headline.** These are different sets of rows, not a
@@ -34,7 +36,9 @@
     - k-ω 2006: at least 18 of 55.
     - S-A: at least 26 of 60.
 
-    The references' counts are lower bounds and partly unverified.
+    The references' counts are lower bounds and partly unverified, with respect to their constants and unread
+    sources only, not to benchmark conventions. Result 116's F8 convention was chosen with every column's APG outcomes
+    known.
 
     The headline, rows, bands and weights are unchanged.
   - **The Principle's never-seen passes are the three KKH fixed-wall rows only.** They come from one data set, one

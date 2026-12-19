@@ -173,6 +173,8 @@ def test_bracket_reading_r116(monkeypatch):
     assert "21/34 rows (up to 25)" in block
     assert "every flow family; never-seen rows 3/8" in block                       # v7: beside the headline
     assert "lower bounds, partly unverified" in block                            # rev1 finding 4
+    assert "one data set, the KKH Couette-Poiseuille fixed-wall rows" in block   # referee v7 item 2
+    assert "not benchmark conventions" in block
     spec = json.loads(P.SPEC.read_text())
     passed = vt + "\n| R116 | turbmom_r116_rescore | PASS | test | test | |\n"
     assert P.bracket(spec, passed)["pending"] is None
