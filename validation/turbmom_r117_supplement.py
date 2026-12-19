@@ -1,5 +1,6 @@
 """Result 117, audit correction 1 (judge/R117_audit.md): the frozen run items not run before.
-  A. Boundary layers at R2y (bl_n 639, Result 106 caps): ZPG and the five APG cases, T against L (P86a).
+  A. Boundary layers at R2y (bl_n 639, Result 106 caps): ZPG and the five APG cases, T against L (P86a); and the
+     three KKH Couette-Poiseuille cases at R2y (kkh_n 2401), the frozen level they were missing (referee/R117.md).
   B. The bar's APG levels (Result 115 F8 inflow clip on; Result 116 step sequence apg_dx 0.005 / 0.0025 / 0.00125
      and bl_n 639 at 0.005): every APG case, T against L, scored C_f errors and anchor departures.
   C. The full scorecard, fresh: score('principle_lea', 'full') against score('principle', 'full'), cell by cell, and
@@ -37,7 +38,7 @@ def same(t, l):
 
 
 def main():
-    A = [("zpg", None, "R2y")] + [("apg", c, "R2y") for c in SC.APG]
+    A = [("zpg", None, "R2y")] + [("apg", c, "R2y") for c in SC.APG] + [("kkh", c, "R2y") for c in SC.KKH]   # KKH: referee R117
     B = [("apg", c, lev) for c in SC.APG for lev in ("F8x1", "F8x2", "F8x3", "F8y")]
     jobs = [(mk, k, c, lev) for (k, c, lev) in A + B for mk in ("T", "L")]
     R = K.run_all(jobs)
@@ -45,7 +46,7 @@ def main():
     P("Result 117 supplement (audit correction 1): T = principle, L = principle_lea")
     P(f"source hash {K.src_hash()}")
     P()
-    P("A. boundary layers at R2y (bl_n 639, Result 106 cap multipliers): L against a fresh T run, bit for bit")
+    P("A. boundary layers at R2y (bl_n 639) and KKH at R2y (kkh_n 2401), Result 106 cap multipliers: L against a fresh T run, bit for bit")
     nA = 0
     for (k, c, lev) in A:
         t, l = g("T", k, c, lev), g("L", k, c, lev)
