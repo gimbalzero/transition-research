@@ -668,6 +668,14 @@ Full report: `prior_art_reports/principle_2d_tensor_form_before.md`.
 - **Ratings:** lobe-end anchor N1 (medium confidence; cite Morel, Torda & Bradshaw 1973 as its source); quiescence detector N2 (low confidence).
 Full report: `prior_art_reports/edge_lobe_anchor_before.md`.
 
+## Separated-layer growth set by young-layer turbulence (AFTER, 2026-12-19; inventor reports ideas/inventor/2026-12-19_separated_growth_rate*.md)
+
+- **Published:** algebraic mean-flow models fail in separated flow and the stress must be carried (Bradshaw, Ferriss & Atwell 1967; Johnson & King 1985; Simpson 1996); RANS under-predicts the separated-layer stress on smooth bodies so bubbles run long (Rumsey 2009; Simmons 2024 citing Rumsey); in flat-plate TSBs the models are over-viscous (Coleman, Rumsey & Spalart 2018: bubbles ~3Y vs 1.85Y DNS; frozen DNS stresses fix C_f, a frozen scalar ν_t does not).
+- **Possible conflicts (different measures, unresolved):** Wu, Meneveau & Mittal 2020 find TSB δ_ω growth equal to plane layers (C_δω 0.16); Simmons 2024 find smooth-ramp growth comparable to canonical free shear layers.
+- **Untried, as far as found (shallow):** one growth statistic across sharp, smooth-deep and thin-TSB separations; ten mean-flow forms falsified against it; young-layer −uv/ΔU² ordering growth and shown not inherited.
+- **Ratings:** whole item N2 (medium confidence); the implication "a turbulence quantity must be carried" N1 (Johnson & King; Simpson), not ours; the three-tier direction N1 in its parts.
+Full report: `prior_art_reports/separated_growth_young_layer_after.md`.
+
 ## Separated shear layer: detachment-origin growth bound (BEFORE, 2026-12-18; inventor report ideas/inventor/2026-12-18_separated_shear_layer.md, candidate C2)
 
 - **Published:** the separated layer as a mixing layer starting at the separation point is the Chapman-Korst base-flow model (1958); linear growth with an offset from the incoming layer is Stella, Mazellier & Kourta (2018, eq. 4.3); an algebraic length set by the step geometry is Kwon (1983, abstract only); freezing the outer length through separation is Visbal & Knight (1984); the step's layer resembles a plane mixing layer over the first half of the bubble (Simpson 1996).

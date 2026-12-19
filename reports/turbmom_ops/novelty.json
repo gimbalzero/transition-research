@@ -1295,6 +1295,22 @@
    "read_in_full": 1,
    "report": "reports/turbmom_ops/prior_art_reports/detachment_origin_bound_before.md",
    "second_check": null
+  },
+  {
+   "item": "separated-growth-young-layer",
+   "title": "Separated shear-layer growth set by the young layer's turbulence (three tiers: thin bubbles slower, sharp lips at the closure's rate, deep smooth bubbles 1.5-3.3x faster), not by any local mean-flow, geometric or upstream quantity (ten forms); the young layer's -uv/dU^2 orders growth and is not inherited (inventor screens, screen-grade)",
+   "rating": "N2",
+   "confidence": "medium",
+   "nearest": "Coleman, Rumsey & Spalart 2018 (TSB models over-viscous) with Rumsey 2009 (smooth-separation shear stress under-predicted) and Johnson & King 1985 (stress must be carried, algebraic fails)",
+   "difference": "one cross-flow growth statistic with three tiers, ten mean-flow forms falsified, young-layer -uv/dU^2 ordering growth and shown not inherited; nearest work not excluded. The implication (algebraic mean-flow length cannot close separated layers; a turbulence quantity must be carried) is N1 and not ours",
+   "kind": "negative",
+   "stage": "after",
+   "date": "2026-12-19",
+   "commit": "03f1ab3",
+   "depth": "shallow",
+   "read_in_full": 0,
+   "report": "reports/turbmom_ops/prior_art_reports/separated_growth_young_layer_after.md",
+   "second_check": null
   }
  ],
  "owed": [
