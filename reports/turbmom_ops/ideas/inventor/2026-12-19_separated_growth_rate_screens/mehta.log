@@ -1,0 +1,9 @@
+X = 12 cm: l_pk/delta 0.1923  dl/dx per dU/Uc 0.00918  ratio to own G 0.007767: 1.18  R_uv at peak 0.50
+X = 32 cm: l_pk/delta 0.1928  dl/dx per dU/Uc 0.00920  ratio to own G 0.007767: 1.19  R_uv at peak 0.52
+X = 73 cm: l_pk/delta 0.1946  dl/dx per dU/Uc 0.00929  ratio to own G 0.007767: 1.20  R_uv at peak 0.50
+X = 111 cm: l_pk/delta 0.2102  dl/dx per dU/Uc 0.01004  ratio to own G 0.007767: 1.29  R_uv at peak 0.51
+X = 144 cm: l_pk/delta 0.2092  dl/dx per dU/Uc 0.00999  ratio to own G 0.007767: 1.29  R_uv at peak 0.44
+X = 205 cm: l_pk/delta 0.2032  dl/dx per dU/Uc 0.00970  ratio to own G 0.007767: 1.25  R_uv at peak 0.47
+X = 236 cm: l_pk/delta 0.2394  dl/dx per dU/Uc 0.01143  ratio to own G 0.007767: 1.47  R_uv at peak 0.48
+X = 267 cm: l_pk/delta 0.2289  dl/dx per dU/Uc 0.01093  ratio to own G 0.007767: 1.41  R_uv at peak 0.47
+delta_om growth per dU/Uc (erf, sqrt(pi)*0.0955/2): 0.0846 own 0.0593 -> 1.43

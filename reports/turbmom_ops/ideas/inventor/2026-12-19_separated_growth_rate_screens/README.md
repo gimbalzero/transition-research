@@ -1,0 +1,1 @@
+Screens of the inventor report 2026-12-19_separated_growth_rate.md, copied verbatim from the inventor scratch directory by the coordinator (the inventor cannot write into the repository). SCREEN-GRADE. Run each as: OMP_NUM_THREADS=1 .venv/bin/python -I <script> <repo root>. PREDICTIONS.txt holds the frozen predictions and addenda 1-6, each written before the next script.
