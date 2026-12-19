@@ -1,0 +1,49 @@
+Result 117 supplement (audit correction 1): T = principle, L = principle_lea
+source hash 95271291b412f9e6
+
+A. boundary layers at R2y (bl_n 639, Result 106 cap multipliers): L against a fresh T run, bit for bit
+A zpg  None  R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 64554, differing 0
+A apg  b1n   R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 3769, differing 0
+A apg  b2n   R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 2540, differing 0
+A apg  m13n  R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 2810, differing 0
+A apg  m16n  R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 1930, differing 0
+A apg  m18n  R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 1881, differing 0
+A: 6 of 6 bit-identical
+
+B. the bar's APG levels (F8 apg_clip on): apg_dx 0.005 (x1), 0.0025 (x2), 0.00125 (x3); bl_n 639 at 0.005 (y)
+B b1n   F8x1: values IDENTICAL; final profile IDENTICAL; L anchor calls 62695, differing 0; err T [np.float64(-15.1121), np.float64(-6.4923), np.float64(-5.0576), np.float64(-4.5249), np.float64(-3.9648)]%; max |L - T| 0.00e+00 points
+B b1n   F8x2: values IDENTICAL; final profile IDENTICAL; L anchor calls 85309, differing 0; err T [np.float64(-15.1157), np.float64(-6.4998), np.float64(-5.0634), np.float64(-4.537), np.float64(-3.9655)]%; max |L - T| 0.00e+00 points
+B b1n   F8x3: values IDENTICAL; final profile IDENTICAL; L anchor calls 103520, differing 0; err T [np.float64(-15.1244), np.float64(-6.4953), np.float64(-5.0626), np.float64(-4.541), np.float64(-3.9629)]%; max |L - T| 0.00e+00 points
+B b1n   F8y : values IDENTICAL; final profile IDENTICAL; L anchor calls 65281, differing 0; err T [np.float64(-15.0794), np.float64(-6.1153), np.float64(-4.5702), np.float64(-3.9535), np.float64(-3.3531)]%; max |L - T| 0.00e+00 points
+B b2n   F8x1: values IDENTICAL; final profile IDENTICAL; L anchor calls 100298, differing 0; err T [np.float64(-17.6071), np.float64(-4.7556), np.float64(-3.9257), np.float64(-4.0766), np.float64(-3.1904)]%; max |L - T| 0.00e+00 points
+B b2n   F8x2: values IDENTICAL; final profile IDENTICAL; L anchor calls 177964, differing 0; err T [np.float64(-17.6069), np.float64(-4.7569), np.float64(-3.9201), np.float64(-4.0796), np.float64(-3.1803)]%; max |L - T| 0.00e+00 points
+B b2n   F8x3: values IDENTICAL; final profile IDENTICAL; L anchor calls 304377, differing 0; err T [np.float64(-17.6054), np.float64(-4.7566), np.float64(-3.9168), np.float64(-4.072), np.float64(-3.1601)]%; max |L - T| 0.00e+00 points
+B b2n   F8y : values IDENTICAL; final profile IDENTICAL; L anchor calls 61171, differing 0; err T [np.float64(-17.6027), np.float64(-4.1447), np.float64(-3.0821), np.float64(-3.0838), np.float64(-2.1856)]%; max |L - T| 0.00e+00 points
+B m13n  F8x1: values IDENTICAL; final profile IDENTICAL; L anchor calls 57467, differing 0; err T [np.float64(-16.8528), np.float64(-5.7081), np.float64(-5.5714), np.float64(-5.0111), np.float64(-5.7821)]%; max |L - T| 0.00e+00 points
+B m13n  F8x2: values IDENTICAL; final profile IDENTICAL; L anchor calls 79642, differing 0; err T [np.float64(-16.8475), np.float64(-5.7093), np.float64(-5.5709), np.float64(-5.0201), np.float64(-5.7765)]%; max |L - T| 0.00e+00 points
+B m13n  F8x3: values IDENTICAL; final profile IDENTICAL; L anchor calls 98796, differing 0; err T [np.float64(-16.8347), np.float64(-5.7085), np.float64(-5.5681), np.float64(-5.0265), np.float64(-5.7716)]%; max |L - T| 0.00e+00 points
+B m13n  F8y : values IDENTICAL; final profile IDENTICAL; L anchor calls 60200, differing 0; err T [np.float64(-16.8966), np.float64(-5.223), np.float64(-4.9616), np.float64(-4.3116), np.float64(-5.0588)]%; max |L - T| 0.00e+00 points
+B m16n  F8x1: values IDENTICAL; final profile IDENTICAL; L anchor calls 102285, differing 0; err T [np.float64(-18.9778), np.float64(-2.7825), np.float64(-2.9863), np.float64(-3.377), np.float64(-4.541)]%; max |L - T| 0.00e+00 points
+B m16n  F8x2: values IDENTICAL; final profile IDENTICAL; L anchor calls 183067, differing 0; err T [np.float64(-18.954), np.float64(-2.7378), np.float64(-2.9013), np.float64(-3.242), np.float64(-4.4195)]%; max |L - T| 0.00e+00 points
+B m16n  F8x3: values IDENTICAL; final profile IDENTICAL; L anchor calls 323543, differing 0; err T [np.float64(-18.9481), np.float64(-2.7365), np.float64(-2.9015), np.float64(-3.2036), np.float64(-4.3808)]%; max |L - T| 0.00e+00 points
+B m16n  F8y : values IDENTICAL; final profile IDENTICAL; L anchor calls 57880, differing 0; err T [np.float64(-19.0563), np.float64(-2.1053), np.float64(-2.1292), np.float64(-2.4721), np.float64(-3.6345)]%; max |L - T| 0.00e+00 points
+B m18n  F8x1: values IDENTICAL; final profile IDENTICAL; L anchor calls 80576, differing 0; err T [np.float64(-18.7401), np.float64(2.7329), np.float64(3.5919), np.float64(3.6478), np.float64(-3.3182)]%; max |L - T| 0.00e+00 points
+B m18n  F8x2: values IDENTICAL; final profile IDENTICAL; L anchor calls 139558, differing 0; err T [np.float64(-18.765), np.float64(2.8316), np.float64(3.6806), np.float64(3.7019), np.float64(-3.2326)]%; max |L - T| 0.00e+00 points
+B m18n  F8x3: values IDENTICAL; final profile IDENTICAL; L anchor calls 231445, differing 0; err T [np.float64(-18.7798), np.float64(2.9079), np.float64(3.7439), np.float64(3.7476), np.float64(-3.183)]%; max |L - T| 0.00e+00 points
+B m18n  F8y : values IDENTICAL; final profile IDENTICAL; L anchor calls 84053, differing 0; err T [np.float64(-18.7609), np.float64(2.2591), np.float64(3.2755), np.float64(3.5159), np.float64(-3.3196)]%; max |L - T| 0.00e+00 points
+B: 20 of 20 bit-identical
+
+C. full scorecard, fresh (mode full), principle_lea against principle, cell by cell
+C differs: S:mix0                 T 0.07689456860157323  L 0.39266185067272785
+C differs: S:mix0.6               T 0.05803137143825671  L 0.09426427526264258
+C differs: S:mix0.9               T 0.0580013623819043  L 0.0942795219157201
+C differs: S:wall_jet             T 0.06944558716316587  L 0.06905485063310902
+C differs: ym:wall_jet            T 0.11744310260790722  L 0.1181131784353981
+C: 74 cells; 69 identical, 5 differ; passed T 32/74, L 33/74
+
+C2. mode full_mlconv (mixing layers n 2401 / 4801, Richardson order 1), with SC.unconverged
+C2 S:mix0: T (0.06806011678180203, '')  L (0.37515470701070586, '')
+C2 S:mix0.6: T (0.05799492385354699, '')  L (0.09419203837685644, '')
+C2 S:mix0.9: T (0.0580090805945692, '')  L (0.09428148111658721, '')
+C2 passed T 32/74, L 33/74
+C2 SC.unconverged: 0 line(s)

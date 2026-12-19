@@ -925,19 +925,55 @@
    "reason": "a guard, not physics: it only decides which way U moves away from the stream; any value far below the 1% dip gives the same anchor on smooth states; bit identity with today's anchor on monotone profiles is tested (tests/test_d86_lobe_anchor.py)"
   },
   {
-   "name": "three-node parabola vertex (indices, powers and the vertex formula -a1/(2 a2))",
+   "name": "three-node stencil of the extremum locator (nodes i-1, i, i+1; quadratic basis)",
    "value": null,
-   "class": "exact",
-   "source": "D86 §12.1 (origin-independent extremum location, log E7): node offsets i-1..i+2, the quadratic basis t**2, three nodes, and the vertex of a parabola; arithmetic of the construction, no modelling",
+   "class": "numerical",
+   "source": "sigma._vertex_y (D86 §12.1)",
+   "reason": "discretisation of the extremum location: a three-point quadratic fit about the extremum node; its effect on the anchor vanishes with grid refinement (the anchor moves by a fraction of one cell); origin-independent (D86 E7)",
    "sites": [
     "src/turbmom/sigma.py:_vertex_y | t = np.asarray(y[i - 1:i + 2], float); f = np.asarray(u[i - 1:i + 2], float) | 2",
     "src/turbmom/sigma.py:_vertex_y | t = np.asarray(y[i - 1:i + 2], float); f = np.asarray(u[i - 1:i + 2], float) | 2 #1",
     "src/turbmom/sigma.py:_vertex_y | a2, a1, _ = np.linalg.solve(np.vstack([t**2, t, np.ones(3)]).T, f) | 2",
-    "src/turbmom/sigma.py:_vertex_y | a2, a1, _ = np.linalg.solve(np.vstack([t**2, t, np.ones(3)]).T, f) | 3",
-    "src/turbmom/sigma.py:_vertex_y | return float(min(max(-a1 / (2.0 * a2), t[0]), t[2])) | 2.0",
+    "src/turbmom/sigma.py:_vertex_y | a2, a1, _ = np.linalg.solve(np.vstack([t**2, t, np.ones(3)]).T, f) | 3"
+   ]
+  },
+  {
+   "name": "vertex formula -a1/(2 a2) of the fitted parabola",
+   "value": null,
+   "class": "exact",
+   "source": "sigma._vertex_y",
+   "reason": "arithmetic: the stationary point of a1 t + a2 t^2 + a0",
+   "sites": [
+    "src/turbmom/sigma.py:_vertex_y | return float(min(max(-a1 / (2.0 * a2), t[0]), t[2])) | 2.0"
+   ]
+  },
+  {
+   "name": "clip of the vertex to the three-node interval [t0, t2]",
+   "value": null,
+   "class": "chosen",
+   "source": "sigma._vertex_y",
+   "reason": "a guard choice (judge R117 audit finding 6): keeps the anchor inside the stencil when the parabola is nearly flat; not arithmetic",
+   "sites": [
     "src/turbmom/sigma.py:_vertex_y | return float(min(max(-a1 / (2.0 * a2), t[0]), t[2])) | 2"
-   ],
-   "reason": "exact arithmetic of a three-point quadratic fit and its vertex; translation-invariant in y (D86 E7)"
+   ]
+  },
+  {
+   "name": "edge anchor: far end of the one-signed strain lobe that reaches the stream (item 9')",
+   "class": "chosen",
+   "source": "sigma.edges (anchor='lobe'), sigma.lobe_anchor, sigma.similarity (option branch)",
+   "reason": "structural (D86 A86.1, #121; Morel, Torda & Bradshaw 1973's interaction hypothesis): replaces today's three-way anchor (wall / axis / halfway point); the lobe and its ends follow from the thin-layer balance (D86 E86.1, E86.2), the stretch about its far end is chosen"
+  },
+  {
+   "name": "lobe sign object: the strain (u increments along the chord), not the ray traction tau_F",
+   "class": "chosen",
+   "source": "sigma.lobe_anchor",
+   "reason": "structural (D86 §6, E86.1): equal to the sign of the model's own stress; the tau_F variant needs the ray integral A85.2 and gives the same anchor on a converged model state"
+  },
+  {
+   "name": "lobe truncated at the other side's 1% point",
+   "class": "chosen",
+   "source": "sigma.edges (anchor='lobe', lower='stream': stop = the other side's 1% point)",
+   "reason": "structural (D86 item 9'): the active segment of the chord ends at the 1% points, the edge's own level"
   }
  ],
  "dynamic_calls": [

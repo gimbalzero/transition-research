@@ -1,21 +1,21 @@
 Result 117, P86a / P86c' / P86d: T = principle, L = principle_lea, U = rival U (c' 1.236, today's anchor)
-source hash cd856b47736703b2; levels B = FULL; R2y / R2x = Result 106 refined grids with its cap multipliers
+source hash b45c986f12bbf6fd; levels B = FULL; R2y / R2x = Result 106 refined grids with its cap multipliers
 
 P86a: identity rows, L against a fresh T run of the same job (bit for bit)
-P86a sim       plane_jet        B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.181397, conv 1, _sec 2.7
-P86a sim       plane_jet        R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.181374, conv 1, _sec 5.5
+P86a sim       plane_jet        B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.181397, conv 1, _sec 2.6
+P86a sim       plane_jet        R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.181374, conv 1, _sec 5.4
 P86a sim       round_jet        B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.123906, conv 1, _sec 3.3
-P86a sim       round_jet        R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.123902, conv 1, _sec 6.8
-P86a sim       plane_wake       B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.0694629, conv 1, _sec 2.3
-P86a sim       plane_wake       R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.0694589, conv 1, _sec 4.6
-P86a wakemarch None             B  : values IDENTICAL; final profile IDENTICAL; anchor calls 101858, differing 0; at-cap T 0 L 0 | S 0.0683983, _sec 20.6
-P86a wakemarch None             R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 189694, differing 0; at-cap T 0 L 0 | S 0.0684068, _sec 39.5
-P86a wakemarch None             R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 98819, differing 0; at-cap T 0 L 0 | S 0.0691642, _sec 23.4
-P86a zpg       None             B  : values IDENTICAL; final profile IDENTICAL; anchor calls 48995, differing 0; at-cap T 76 L 76 | _sec 10
-P86a zpg       None             R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 87753, differing 0; at-cap T 11 L 11 | _sec 17.9
+P86a sim       round_jet        R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.123902, conv 1, _sec 6.7
+P86a sim       plane_wake       B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.0694629, conv 1, _sec 2.2
+P86a sim       plane_wake       R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.0694589, conv 1, _sec 4.7
+P86a wakemarch None             B  : values IDENTICAL; final profile IDENTICAL; anchor calls 101858, differing 0; at-cap T 0 L 0 | S 0.0683983, _sec 21.6
+P86a wakemarch None             R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 189694, differing 0; at-cap T 0 L 0 | S 0.0684068, _sec 39.2
+P86a wakemarch None             R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 98819, differing 0; at-cap T 0 L 0 | S 0.0691642, _sec 24.3
+P86a zpg       None             B  : values IDENTICAL; final profile IDENTICAL; anchor calls 48995, differing 0; at-cap T 76 L 76 | _sec 10.2
+P86a zpg       None             R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 87753, differing 0; at-cap T 11 L 11 | _sec 17.8
 P86a apg       b1n              B  : values IDENTICAL; final profile IDENTICAL; anchor calls 3387, differing 0; at-cap T 1 L 1 | _sec 0.7
-P86a apg       b1n              R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 6786, differing 0; at-cap T 0 L 0 | _sec 1.4
-P86a apg       b2n              B  : values IDENTICAL; final profile IDENTICAL; anchor calls 2578, differing 0; at-cap T 0 L 0 | _sec 0.5
+P86a apg       b1n              R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 6786, differing 0; at-cap T 0 L 0 | _sec 1.5
+P86a apg       b2n              B  : values IDENTICAL; final profile IDENTICAL; anchor calls 2578, differing 0; at-cap T 0 L 0 | _sec 0.6
 P86a apg       b2n              R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 7364, differing 0; at-cap T 2 L 2 | _sec 1.6
 P86a apg       m13n             B  : values IDENTICAL; final profile IDENTICAL; anchor calls 2915, differing 0; at-cap T 2 L 2 | _sec 0.6
 P86a apg       m13n             R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 5738, differing 0; at-cap T 0 L 0 | _sec 1.2

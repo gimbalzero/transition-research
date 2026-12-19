@@ -125,7 +125,8 @@ def main():
         Rc = conv["L"] / conv["T"]
         cw = "within" if LO * (1 - eR) <= Rc <= HI * (1 + eR) else "OUTSIDE"
         P(f"r {r}: R_conv {Rc:.5f}: {cw} [{LO * (1 - eR):.4f}, {HI * (1 + eR):.4f}] (check only; the decision is on B)")
-        rb_words = "rival B (numerics) named" if verdict.startswith("NO VERDICT") and 1.6226 <= Rext <= 1.6274 else "-"
+        win = {0.6: (1.6226, 1.6266), 0.9: (1.6244, 1.6264)}[r]          # rival A's frozen R_ext (R117 §4b)
+        rb_words = "rival B (numerics) named" if verdict.startswith("NO VERDICT") and win[0] <= Rext <= win[1] else "-"
         P(f"r {r}: write-up rule (R117 §4b): {rb_words}")
         summary[r] = dict(S=S, eX=eX, eR=eR, R_B=Rb, R_R2x=R2x, R_R2y=R2y, R_ext=Rext, verdict=verdict, R_LM=RM,
                           ndip=nd, drift=dr, conv=conv, R_conv=Rc, Vf_L=vf)
