@@ -3,6 +3,31 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-19, about 00:50 UTC (sixteenth entry; covers 2026-12-18 22:30 to now)
+
+1. **Movement.** None from physics. The headline is unchanged (Principle 39.2%, up to 42.2%; k-ω 37.6%; S-A 30.5%).
+   Benchmark v7 (owner decision) now prints each column's never-seen rows beside it, under one data-set-level standard
+   (judge NOT UPHELD, then UPHELD WITH LIMITS; referee CONCUR WITH ADDITIONS twice): Principle 3/8 (one KKH data set,
+   wall, Re_τ ~150; the other 5 are separated rows with no solver), k-ω ≥18/55, S-A ≥26/60, not a ranking. The
+   Principle's lead comes from rows its constants were fitted on or chosen with in view (40/68); free shear is
+   calibration (R18 reading, R50 branch). `principle-c1` predates the fitted-once rule (scripts committed with or after
+   their runs) and is kept and tested forward (goal.md, 2026-12-19). Held-out unchanged.
+2. **Negatives in a row.** D85 closed sound with limits (no width constant fits free shear and the boundary layer
+   under its assumptions); D86 closed sound with limits after a referee dissent forced its mixing-layer prediction to
+   be derived from the closure's own similarity solution (R 1.614-1.635). Inventor (separated layer): four of five
+   candidates killed; C2, a detachment-origin growth bound, survives marginally (N2). Not counted as negatives yet.
+3. **Due for change.** Nothing benched. The one test in flight, R117 (D86 run), can at best confirm the closure's
+   own arithmetic on calibration rows; it cannot separate the new anchor from a raised constant (0.06%) and loses the
+   textbook ladder step 4 (13 vs 22). The decisive gaps are where the never-seen count is zero: separated flows (no
+   solver) and anything outside one KKH data set.
+4. **The frame.** v7 makes visible what the headline hid: on rows nobody tuned for, the references pass about a third
+   and the Principle has three passes on one data set. Risk: further work on free shear improves calibration rows
+   only. Novelty register: 80 items; none at N3 or above.
+5. **Recommendation.** After R117 lands, put the next session on rows that can count as never-seen: the separated
+   family (C2's origin offset and smooth-separation excess, then a derivation, with SU2 2-D as the solver of record)
+   and blind scoring of new flows with the frozen set. In parallel, the SU2 k-ω patch, so the references move into SU2
+   with v8. **Owner notice:** no new rule has moved the bar or the held-out score for three reviews.
+
 ## 2026-12-18, about 22:30 UTC (fifteenth entry; covers 2026-12-16 08:50 to now)
 
 1. **Movement.** The bar moved from 32.6% to 39.2% (up to 42.2%) for the Principle, but **not by any new rule**: the
