@@ -1,0 +1,41 @@
+# python reports/turbmom_ops/nightly_drift/final_ier.py <script>, run in a scratch worktree of e88b3c8, native (AVX-512,
+# OpenBLAS SkylakeX), OMP/OPENBLAS threads 1. One line per solve whose final inner fsolve failed (ier != 1 or
+# |residual| > 1e-6). residual = max(|U(outer wall)|, |bulk - 1|).
+turbmom_curved_r1_marginal.py: 18 solves; final inner fsolve failed (ier!=1 or |residual|>1e-6) in 14
+   r_c 1 Re_b 3000 beta 2.299 marginal True: ier 5 |residual| 1.4e-01
+   r_c 1 Re_b 4000 beta 2.299 marginal True: ier 5 |residual| 1.7e-01
+   r_c 1 Re_b 4000 beta 0 marginal True: ier 5 |residual| 1.5e-03
+   r_c 1 Re_b 5000 beta 2.299 marginal True: ier 5 |residual| 1.6e-01
+   r_c 1 Re_b 5000 beta 0 marginal True: ier 5 |residual| 2.4e-03
+   r_c 1 Re_b 7500 beta 2.299 marginal True: ier 5 |residual| 5.5e-03
+   r_c 1 Re_b 7500 beta 0 marginal True: ier 5 |residual| 8.9e-04
+   r_c 1 Re_b 10000 beta 2.299 marginal True: ier 5 |residual| 4.0e-02
+   r_c 1 Re_b 10000 beta 0 marginal True: ier 5 |residual| 8.3e-04
+   r_c 1 Re_b 20000 beta 2.299 marginal True: ier 5 |residual| 3.4e-03
+   r_c 1 Re_b 30000 beta 2.299 marginal True: ier 5 |residual| 7.2e-03
+   r_c 1 Re_b 30000 beta 0 marginal True: ier 5 |residual| 2.7e-04
+   r_c 1 Re_b 40000 beta 0 marginal True: ier 5 |residual| 2.3e-03
+   r_c 1 Re_b 87000 beta 0 marginal True: ier 5 |residual| 1.7e-03
+turbmom_marginal_curvature.py: 152 solves; final inner fsolve failed (ier!=1 or |residual|>1e-6) in 22
+   r_c 40.5 Re_b 87000 beta 0 marginal False: ier 5 |residual| 8.8e-16
+   r_c 3 Re_b 10000 beta 2.299 marginal True: ier 5 |residual| 1.3e-01
+   r_c 3 Re_b 40000 beta 0 marginal True: ier 5 |residual| 2.4e-04
+   r_c 3 Re_b 40000 beta 2.299 marginal True: ier 5 |residual| 7.0e-04
+   r_c 3 Re_b 87000 beta 0 marginal True: ier 5 |residual| 2.1e-05
+   r_c 3 Re_b 87000 beta 2.299 marginal True: ier 5 |residual| 3.6e-03
+   r_c 0.525 Re_b 7430 beta 0 marginal True: ier 5 |residual| 2.3e-01
+   r_c 0.525 Re_b 7430 beta 2.299 marginal True: ier 5 |residual| 8.7e-03
+   r_c 0.55 Re_b 7090 beta 0 marginal True: ier 5 |residual| 4.3e-03
+   r_c 0.55 Re_b 7090 beta 2.299 marginal True: ier 5 |residual| 1.5e-03
+   r_c 0.575 Re_b 6780 beta 0 marginal True: ier 5 |residual| 5.3e-03
+   r_c 0.575 Re_b 6780 beta 2.299 marginal True: ier 5 |residual| 8.2e-03
+   r_c 0.625 Re_b 5690 beta 0 marginal True: ier 5 |residual| 5.6e-03
+   r_c 0.625 Re_b 5690 beta 2.299 marginal True: ier 5 |residual| 6.1e-03
+   r_c 0.75 Re_b 5500 beta 0 marginal True: ier 5 |residual| 3.6e-03
+   r_c 0.75 Re_b 5500 beta 2.299 marginal True: ier 5 |residual| 1.4e-03
+   r_c 1 Re_b 5160 beta 0 marginal True: ier 5 |residual| 2.2e-16
+   r_c 1.25 Re_b 5070 beta 2.299 marginal True: ier 5 |residual| 1.2e-03
+   r_c 1.5 Re_b 5020 beta 0 marginal True: ier 5 |residual| 1.2e-03
+   r_c 1.5 Re_b 5020 beta 2.299 marginal True: ier 5 |residual| 5.1e-04
+   r_c 2 Re_b 4970 beta 2.299 marginal True: ier 5 |residual| 1.3e-02
+   r_c 3 Re_b 4980 beta 2.299 marginal True: ier 5 |residual| 5.9e-02
