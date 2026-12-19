@@ -151,3 +151,52 @@ among them, but I did not trace the bar's inputs line by line.
   AVX2 runner vs AVX-512 container (numpy SIMD, OpenBLAS kernel) on an ill-conditioned, cap-limited or threshold
   output | reproduce with `NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR" OPENBLAS_CORETYPE=Haswell`;
   find the cause (reports/turbmom_ops/nightly_drift.md); never loosen the tolerance".
+
+## Applied on 2026-12-19 (coordinator: P0, P2, P3, P4, P6, P7, P8, P10; P1, P5, P9 held for the owner)
+
+Every regenerated log below was replayed with `verify_logs` here and compared, line by line under verify_logs'
+tolerance, with the same script run under the AVX2 emulation.
+
+| Item | Commit | Change | Native vs AVX2 after |
+|---|---|---|---|
+| P2 `d83_robust` | 06a708f | Part K0 prints the largest \|dev\| and its ratio to the rounding bound eps cond(D_lam) (0.009 / 0.005), and tests ratio <= 1 instead of \|dev\| < 1e-6. D83's Part K0 sentence amended in `turbmom_derivations.md`. Only the two K0 lines change. | agree |
+| P3 `marginal_curvature`, `curved_r1_marginal` | c4d619d | Inner solve checked. Where fsolve stalls, a least-squares solve in scaled variables is tried and kept only if it meets 1e-8, so every row fsolve solved is bit-identical. A cell that still fails prints "not converged" (no numbers, no residual: both are machine-dependent). Diagnosis: with the concave-side cap taken from the previous iterate, the two equations can have no root; a scan over both wall stresses finds none at r_c 1, Re_b 20000 and 40000. Making them solvable is a reformulation of the constraint, i.e. research. | agree |
+| P4 `curvature_law` | 5b1b197 | `pipe().ub()`: 40 sweeps with the 1e-6 test (was 6, unchecked); the final rans1d residual is checked against 1e-8; a failing line prints "not converged". Diagnosis: with the swirl factor `rans1d.solve` itself does not converge at N 0.25-1 (it cycles; one more iteration moves U_b by up to 5% even after 20000 iterations), so more sweeps cannot help. Converged lines and the calibration are bit-identical. | agree |
+| P6 `r105_s2_f`, `r105_s2_g0` | 86bd085 | `report(records=False)`: the per-record de/y_1/2 lines are left in the json (`records=True`, the default, keeps the other R105 scripts unchanged). Json bit-identical. | agree |
+| P7 `r61_gridcheck_wj_dx`, `wj_dy` | a3a51ac | No observed order or Richardson value from a difference below 0.5% of the value; the split-grid change printed as a difference in S. `r61_gridcheck.md` line 44 amended. | agree |
+| P8 | 78185fe, bf8c962, 4ad4943 | `tools/check_repo.py` check `inputs` (tests in `tests/test_check_repo_inputs.py`). An input is a whitespace-free string literal in the script's code (bf8c962: a printed source note in `r99_couette_decomposition` had been taken for a read); 85 pairs today, none stale; `scorecard_unified` regenerated together with the `unify_engulf` log it reads (the new check refused the one without the other). | still differs on AVX2 in cells that are not converged on any machine: Result 54's starred free-shear cells (at the iteration cap) with the ratios built on them, and the agreement lines for two wall-jet values of the unconverged march (Principle y_m/y_1/2 0.117 / 0.121; Result 54 S 0.1275 / 0.1294). Removing that needs P5 (held) or an approved class reference. |
+| P10 + P6 `unify_engulf` | 4ad4943, d520bcb | The rows use R54's frozen alpha 0.286551 (`ALPHA_R54`); the calibration still runs and prints its result as a check (alpha 0.2866 here, 0.2860 on AVX2, within tolerance) without its iterations; the alpha 0.01/0.03 scan values and the Picard-cap count are not printed. Every row is bit-identical (json unchanged except run times, so the committed json is kept). d520bcb: the dx 0.02 ZPG march at the frozen alpha is computed when the calibration did not reach that exact alpha (on AVX2 the first version stopped with a KeyError; found by the emulated run). | agree everywhere except Result 54's starred similarity cells (plane jet, round jet, plane wake at n 1001-3001, at the iteration cap on both machines) and the ratio line built on them: P5 or a class reference, as for the scorecard |
+| P0 | 6fd2e6f | `tools/class_reference.py` (78185fe). Of the six scripts listed, three no longer need a reference after P6 and P7 (`r105_s2_f`, `r105_s2_g0`, `r61_gridcheck_wj_dy` agree on both classes). References committed for `apg_damping_r73`, `apg_outer_r84` and `outer_screen_r84`: each differs from its `.log` only in the runner's cells (the runner's lines byte for byte). | `verify_logs` under the emulation: `OK validation/turbmom_apg_outer_r84.py [reference turbmom_apg_outer_r84.x86v3-haswell.log]` |
+
+### Reported numbers that move (for the judge and the result owners; the result files are not edited here)
+
+- **R30** (`curved_r1_marginal`), R1 table, column "Ri factor + marginal stability": the rows Re_b 3000 (−9% / −18%),
+  10000 (−3% / −9%) and 20000 (+2% / −3.5%) are not converged solutions; 40000 (+6% / −0.6%) and 87000 (+6% / 0.0%)
+  are converged and unchanged. The log's 4000, 5000, 7500 and 30000 rows with beta 2.30 are not converged either,
+  and the "marginal only" variant is converged only at 3000 and 20000. The reading "predicts both walls within +6%
+  at Re_b >= 20000" now rests on Re_b 40000 and 87000 alone.
+- **R29** (`marginal_curvature`): (A) curved channels, r_c 3, Ri + marginal: Re_b 10000 +49.4 / +2.0 -> +41.2 / +9.0
+  (now converged; before, the inner solve had failed), 40000 +16.4 / +9.3 -> +16.4 / +9.4, 87000 +13.2 / +6.0 ->
+  +13.4 / +6.5; the "marginal" variant at r_c 3, Re_b 40000 and 87000 is not converged. (B) annuli: "marginal" and
+  "Ri + marginal" are not converged at r_c 0.525-0.75 (all five), "Ri + marginal" also at r_c 1.25, 1.5, 2 and 3,
+  "marginal" at 1.5. R29's statement "It improves only the extreme cases, r_c < gap: errors of +100% to +270%
+  become −25% to −44%" rests entirely on cells that are not converged; "At r_c/H = 3, and in the azimuthal annuli,
+  it lowers concave friction by 10% to 40% too much" still holds on the converged cells (−9% to −36%).
+- **R21** (`curvature_law`), rotating pipe: 14 of 29 lines are not converged: every N = 0.25 and N = 0.5 line, and
+  N = 1 at Re_tau 495-3020. "Drag reduction is over-predicted already at N = 0.25 (18–24% against 6–13%)" rests
+  entirely on unconverged lines. "86–97% at N = 4 against 42–69%" is unchanged (N = 2 and 4 converge). The fit
+  (beta 0.55, m 5.7) and the curved-channel rows are unchanged. R21 stays a negative result.
+- **R54**: none. The rows keep alpha 0.286551; R54's text may add that the fourth digit of its calibrated alpha is
+  machine-dependent.
+- **D83**: no number; the Part K0 sentence is reworded (the identity is exact).
+- **R73, R84**: none (P5 held): their machine dependence is recorded by the class references.
+
+### After this round
+
+On the AVX2 runner class, 13 of the 14 replayed DIFF scripts should now pass: the four fixed here, the three with
+a class reference, d83, r105 f and g0, r61 dx and dy, and `unify_length` (fixed on 12-12). Not covered by any
+emulated run: `sep_hill_kw_192` (P9, held). Still expected to DIFF on AVX2: `unify_engulf` and
+`scorecard_unified`, only in cells already marked as at the iteration cap or unconverged (above). Their fix is the
+owner's P5 decision or an approved class reference. FAILs: `r113_f3_dev` still FAILs (P1, held); `annulus_neighbour`
+and `r97_mixing` are fixed. Other runner classes (an Intel runner without AVX-512, an AVX-512 AMD) were not emulated;
+the `ENV` line will name them.
