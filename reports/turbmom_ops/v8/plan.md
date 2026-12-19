@@ -114,4 +114,23 @@ per model, its 3-D G1 about 1.5 h per model. If the budget runs out, the 3-D col
 model first, and the cut is stated.
 
 ## Deviations
-(none yet)
+Found in smoke runs on channel Re_τ 550 (G1, in the scratch directory, before the batch; none of these numbers is
+used), and fixed before the batch was launched:
+1. **Slab length L = 1 (not 0.1h), width W = 1 in 3-D.** With L = 0.1 the 4 streamwise cells cap the local time
+   step and the bulk-velocity mode converged at about 0.08 decades per 1000 iterations; with L = 1 it is about 0.5.
+   A 1-D-on-average flow does not depend on L.
+2. **CFL 1000** (fixed), chosen from 50/200/1000/10000 trials on that smoke case by convergence rate only.
+3. **3-D spanwise sides are symmetry planes**, the fallback declared in section 3: SU2 8.5.0 diverges at its first
+   iteration with a second periodic pair (z) next to the streamwise-periodic pair (x).
+4. **Pipe wedge angle 1° (not 5°).** The wedge's wall is a flat chord; at 5° the area/perimeter ratio is off by
+   cos(2.5°) - 1 = -0.1 %, at 1° by -4e-5, which is below every level used here. Δp = 2L is kept.
+5. **Wall shear read-out.** SU2's surface `Skin_Friction_Coefficient_x` is τ_w/(½ρU_init²) (the initial velocity is
+   its reference even with `INC_NONDIM= DIMENSIONAL`); the driver multiplies back. On the channel the surface value
+   converges to 0.99955 (G1) where the momentum balance fixes the integrated shear at exactly 1: the surface value is
+   a wall-gradient estimate with a 0.05 % bias on G1. U_b rows are unaffected; Couette and KKH read τ_w this way, so
+   their G1/G2 pair shows this bias shrinking.
+6. **3-D runs cost about 15 times a 2-D run** (50 s against 3-4 s per 1000 iterations on G1). On this 1-core
+   container the 3-D column is cut, as section 7 allows, to one row per family per model (channel 550, open
+   channel 541, Couette 509, KKH CP1; the pipe is 3-D in every row), decided before any 3-D result was seen.
+7. **Stop test S2** reads U_b (channel, open channel, pipe) or the lower-wall τ_w (Couette, KKH); the iteration cap is
+   60000.
