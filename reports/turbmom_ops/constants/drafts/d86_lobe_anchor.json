@@ -1,6 +1,6 @@
 {
  "label": "D86 Principle tensor form PT with the lobe-end edge anchor (DRAFT, paper only)",
- "note": "Draft registry for D86: D85's PT (constants/drafts/d85_principle_pt.json) with item 9's three-way anchor split replaced by item 9' (lobe-end anchor), as amended in D86 §12 and §14. In constants/drafts/ because item 9' has no code path yet. Counts: fitted 6 (principle-c1, unchanged); exact 1; numerical 4 (D85's two, the direction threshold of the lobe walk, the y-vertex extremum locator); chosen 12 (D85's 9 minus the three-way split, plus the anchor, the sign object, the truncation at the other 1% point and the 1% dip tolerance). D86 adds no fitted number. Prediction assumptions (A86.2'') are not rule constants and are not listed.",
+ "note": "Draft registry for D86: D85's PT (constants/drafts/d85_principle_pt.json) with item 9's three-way anchor split replaced by item 9' (lobe-end anchor), as amended in D86 §12 and §14. Paper registry; the code path (option edge_anchor='lobe', model principle_lea) is registered and machine-checked in constants/principle_lea.json (Result 117). Counts: fitted 6 (principle-c1, unchanged); exact 1; numerical 4 (D85's two, the direction threshold of the lobe walk, the y-vertex extremum locator); chosen 12 (D85's 9 minus the three-way split, plus the anchor, the sign object, the truncation at the other 1% point and the 1% dip tolerance). D86 adds no fitted number. Prediction assumptions (A86.2'') are not rule constants and are not listed.",
  "entries": [
   {
    "name": "kappa",
