@@ -1,14 +1,17 @@
 Result 117 supplement (audit correction 1): T = principle, L = principle_lea
-source hash 95271291b412f9e6
+source hash e4f430c09e588e26
 
-A. boundary layers at R2y (bl_n 639, Result 106 cap multipliers): L against a fresh T run, bit for bit
+A. boundary layers at R2y (bl_n 639) and KKH at R2y (kkh_n 2401), Result 106 cap multipliers: L against a fresh T run, bit for bit
 A zpg  None  R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 64554, differing 0
 A apg  b1n   R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 3769, differing 0
 A apg  b2n   R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 2540, differing 0
 A apg  m13n  R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 2810, differing 0
 A apg  m16n  R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 1930, differing 0
 A apg  m18n  R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 1881, differing 0
-A: 6 of 6 bit-identical
+A kkh  CP1   R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 0, differing 0
+A kkh  CP2   R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 0, differing 0
+A kkh  CP3   R2y: values IDENTICAL; final profile IDENTICAL; L anchor calls 0, differing 0
+A: 9 of 9 bit-identical
 
 B. the bar's APG levels (F8 apg_clip on): apg_dx 0.005 (x1), 0.0025 (x2), 0.00125 (x3); bl_n 639 at 0.005 (y)
 B b1n   F8x1: values IDENTICAL; final profile IDENTICAL; L anchor calls 62695, differing 0; err T [np.float64(-15.1121), np.float64(-6.4923), np.float64(-5.0576), np.float64(-4.5249), np.float64(-3.9648)]%; max |L - T| 0.00e+00 points
