@@ -285,6 +285,9 @@ def calibrate(cache, P):
     P(f"   calibration on this machine: alpha = {alpha:.4f}  (|C_f error| at Re_theta 2001 = {100 * abs(v):.2f}%)")
     P(f"   frozen alpha (Result 54) = {ALPHA_R54:.6f}, used for every row below (its fourth digit is machine-dependent:"
       f" the same calibration gives 0.2860 on an AVX2 machine)")
+    key = f"zpg_{ALPHA_R54}_0.02"       # the rows read this march; the calibration computes it only on some machines
+    if key not in cache:
+        cache[key] = _call(job_zpg, (ALPHA_R54, 0.02)); CACHE.write_text(json.dumps(cache))
     return ALPHA_R54
 
 
