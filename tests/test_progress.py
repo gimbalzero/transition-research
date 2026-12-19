@@ -224,14 +224,14 @@ def test_declarations_name_only_benchmark_rows():
 
 
 def test_never_seen_split_v7():
-    """The declared split on the R116 reading (judge/referee: Principle 40-44 of 68 against 3/3 of 8)."""
+    """The declared split on the R116 reading, one data-set-level standard (judge/benchmark_v7_audit.md finding 1)."""
     import progress as P
     s = P.calibration_split(_spec())
     p = s["Principle"]
     assert (p["cal_lo"], p["cal_hi"], p["cal_n"]) == (40, 44, 68)
     assert (p["ns_lo"], p["ns_hi"], p["ns_n"]) == (3, 3, 8)
-    assert (s["k-w 2006"]["ns_lo"], s["k-w 2006"]["ns_n"]) == (0, 6)
-    assert (s["S-A"]["ns_lo"], s["S-A"]["ns_n"]) == (0, 7)
+    assert (s["k-w 2006"]["ns_lo"], s["k-w 2006"]["ns_n"]) == (18, 55)    # data-set level for every column
+    assert (s["S-A"]["ns_lo"], s["S-A"]["ns_n"]) == (26, 60)
 
 
 def test_chain_disagreement_raises(monkeypatch):
@@ -251,3 +251,53 @@ def test_no_split_without_calibration_block():
     spec = copy.deepcopy(_spec())
     spec.pop("calibration")
     assert P.calibration_split(spec) is None
+
+
+def test_swapped_rows_refused(monkeypatch):
+    """judge/benchmark_v7_audit.md finding 4: swapping the base marks of two untouched rows of one family (kkh:CP1 and
+    couette509) keeps every family total; the row check against Result 106's committed marks must refuse."""
+    import progress as P
+    spec, real = _spec(), P.row_marks
+
+    def swapped(log, column, families):
+        m = real(log, column, families)
+        a = next(k for k in m if k[1].endswith("CP1"))
+        b = next(k for k in m if k[1] == "plane Couette, Re_tau 509")
+        if column == "Principle":
+            m[a], m[b] = m[b], m[a]
+        return m
+    monkeypatch.setattr(P, "row_marks", swapped)
+    import pytest
+    with pytest.raises(SystemExit, match="differ from turbmom_r106_verdict"):
+        P.chain_marks(spec, "Principle")
+    P.chain_marks(spec, "k-w 2006")                      # other columns untouched: no refusal
+
+
+def test_counts_list_mismatch_refused(monkeypatch, tmp_path):
+    """A per-row mark that disagrees with the bracket reading's counts lists is refused even if totals agree."""
+    import json
+    import shutil
+    import progress as P
+    spec = _spec()
+    (tmp_path / "validation").mkdir()
+    for name in spec["calibration"]["chain"] + [spec["calibration"]["row_check"]]:
+        shutil.copy(ROOT / "validation" / name, tmp_path / "validation" / name)
+    shutil.copy(ROOT / spec["calibration"]["base_log"], tmp_path / spec["calibration"]["base_log"])
+    f = tmp_path / "validation" / spec["calibration"]["chain"][-1]
+    d = json.loads(f.read_text())
+    c = d["columns"]["Principle"]["counts"]
+    a, b = c["DECIDED IN"][0], c["DECIDED OUT"][0]       # swap statuses; same family (bl), totals unchanged
+    assert d["cells"]["Principle|" + a]["family"] == d["cells"]["Principle|" + b]["family"]
+    c["DECIDED IN"][0], c["DECIDED OUT"][0] = b, a
+    f.write_text(json.dumps(d))
+    monkeypatch.setattr(P, "ROOT", tmp_path)
+    import pytest
+    with pytest.raises(SystemExit, match="counts on rows"):
+        P.chain_marks(spec, "Principle")
+
+
+def test_no_fitted_once_claim_in_block():
+    """judge/benchmark_v7_audit.md finding 5: the block must not say the constants were each fitted once."""
+    import progress as P
+    block, _ = P.render(P.VERIFY.read_text())
+    assert "fitted once" not in block

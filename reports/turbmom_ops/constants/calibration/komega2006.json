@@ -1,215 +1,80 @@
 {
  "column": "k-w 2006",
  "label": "Wilcox k-omega (2006), reference model, as published (closure coefficients 13/25, 9/100, 1/2, 3/5, sigma_do 1/8, beta_o 0.0708, f_beta, C_lim 7/8)",
- "status": "Declaration, 2026-12-18 (owner decision relayed by the coordinator): calibration rows of the reference model from its published calibration. Read by tools/progress.py from benchmark v7.",
- "rule_of_assignment": "A benchmark v6 row is a calibration row of a column if (a) any constant of the column's frozen set was fitted on its data or on a flow of the same data set, or (b) the choice that governs the row (a constant's value, or a structural choice of how the set acts on that flow) was first fixed in a commit, or for a published model in a publication, that showed that row's outcome, its data set's outcome or, for a published model, the outcome of its flow class. A case that is ambiguous counts as calibration. (Standard as worded by the referee, referee/principle-c1_calibration.md, 2026-12-18; class level added for published models, whose authors did not use this benchmark's data sets.)",
+ "status": "Declaration, revised 2026-12-19 after judge/benchmark_v7_audit.md (not upheld): data-set level, as for the Principle; the class-level clause is dropped. Read by tools/progress.py from benchmark v7.",
+ "rule_of_assignment": "One standard for every column, at data-set level. A benchmark v6 row is a calibration row of a column if (a) a constant of the column was fitted on that row's data set; or (b) the choice that governs the row was first fixed in a commit or, for a published model, in its defining publication, that showed the row's outcome or its data set's (the referee's standard, 'the governing choice first fixed in a commit showing the row's outcome', referee/principle-c1_calibration.md, extended here to publications); or (c) it cannot be excluded: the calibration's data are not known from a source read, and the row's data set was published before that source. Case (c) is ambiguous and counts as calibration, labelled unverified. A row is never-seen only when the record read excludes it, or its data set was published after the column's calibration source. Flow class alone never makes a row calibration (judge/benchmark_v7_audit.md finding 1). This wording is the declaration's own, written for the coordinator's task; only clause (b) is the referee's.",
  "sources": [
-  "Wilcox, D. C. (2008), Formulation of the k-omega turbulence model revisited, AIAA J. 46(11), 2823-2838, doi:10.2514/1.36541 (papers.md Wilcox2008; owner's Drive copy, read 2026-12-18 for this declaration)",
-  "Wilcox, D. C., Turbulence Modeling for CFD (DCW Industries; papers.md WilcoxTMCFD): the methodology the 2008 paper cites for the log-layer and defect-layer analysis, NOT read"
+  "Wilcox, D. C. (2008), Formulation of the k-omega turbulence model revisited, AIAA J. 46(11), 2823-2838, doi:10.2514/1.36541 (papers.md Wilcox2008; owner's Drive copy, read 2026-12-18/19 for this declaration: sections I-III, Table 1, Figs 1-2, 6, 8, 11, reference list)",
+  "Wilcox, D. C. (2006), Turbulence Modeling for CFD, 3rd ed., DCW Industries (papers.md WilcoxTMCFD): the source of alpha, beta*, beta_o and the log/defect-layer analysis that the 2008 paper cites as its ref. 14. NOT read: every row it could have seen is case (c), unverified."
  ],
- "data_level": "No coefficient was fitted on this benchmark's data sets, except that C_lim = 7/8 was selected with the Driver & Seegmiller (1985) backward-facing-step reattachment printed (Clim = 1: x_r 6.33H; 7/8: 7.07H, Wilcox 2008 section on the backward-facing step), which is the data set of our separated row 'backward-facing step x_r' (data/backstep_driver1985). Every other assignment below is at flow-class level and ambiguous, so it counts as calibration.",
  "constants": [
   {
-   "name": "sigma* = 3/5, sigma_do = 1/8 (cross diffusion)",
-   "source": "Wilcox 2008 Figs 1-2 and section III.A: chosen from the far-wake, mixing-layer and plane-jet spreading rates against their measured ranges (Table 1)",
+   "name": "sigma* = 3/5, sigma_do = 1/8",
+   "verified": true,
+   "source": "Wilcox 2008 Figs 1-2, section III.A: chosen against the measured spreading-rate ranges of the far wake, mixing layer and plane jet (Table 1). Far-wake data named: Fage & Falkner 1932; Weygandt & Mehta 1995 (our wake band includes Weygandt & Mehta, Result 55). Mixing-layer and plane-jet data not named (from the book).",
    "calibration_row_ids": [
     "S:plane_wake",
     "S:wake_march",
+    "ratio:wake_jet",
     "S:mix0",
     "S:mix0.6",
     "S:mix0.9",
-    "S:plane_jet",
-    "ratio:wake_jet"
-   ]
+    "S:plane_jet"
+   ],
+   "clause": "(b) for the wake (data set named); (c) for the mixing layer and plane jet (data not named; Table 1 plane-jet range 0.100-0.110 is identical to our band)"
   },
   {
-   "name": "f_beta (round-jet function, Pope vortex-stretching parameter)",
-   "source": "Wilcox 2008 section III.B: introduced to resolve the round-jet/plane-jet anomaly; round jet 0.094 against 0.086-0.096 (Table 1)",
+   "name": "f_beta (round-jet function)",
+   "verified": true,
+   "source": "Wilcox 2008 section III.B: set against the round-jet range 0.086-0.096 (Table 1); data not named.",
    "calibration_row_ids": [
     "S:round_jet",
     "ratio:round_plane"
-   ]
+   ],
+   "clause": "(c), unverified data set"
   },
   {
-   "name": "C_lim = 7/8 (stress limiter)",
-   "source": "Wilcox 2008 eq. 7 and the backward-facing-step and shock-separated sections: selected with the Driver-Seegmiller reattachment length and compression-corner results printed",
+   "name": "C_lim = 7/8",
+   "verified": true,
+   "source": "Wilcox 2008 eq. 7 and section on backward-facing steps: selected with the Driver & Seegmiller reattachment printed (C_lim = 1: 6.33H; 7/8: 7.07H).",
    "calibration_row_ids": [
     "sep:backward-facing step x_r"
-   ]
+   ],
+   "clause": "(b), data set named (data/backstep_driver1985)"
   },
   {
-   "name": "alpha = 13/25, beta* = 9/100, beta_o = 0.0708, kappa (log layer)",
-   "source": "Wilcox 2008 section I: set by the perturbation analysis of boundary layers (log and defect layers) and free shear flows of the book; the book was not read. Class level: every wall-bounded row is governed by the log-layer calibration. Ambiguous, counted.",
+   "name": "alpha = 13/25, beta* = 9/100, beta_o = 0.0708 (book)",
+   "verified": false,
+   "source": "Set in the book (not read). Rows whose data sets predate 2006 cannot be excluded: channel 180/550/950/2000, KKH, the free-shear compilations, the wall jet, the NACA 4412, the NASA hump (CFDVAL2004 data, 2004). Unverified.",
    "calibration_row_ids": [
-    "par:channel186",
-    "par:channel550",
-    "par:channel934",
-    "par:channel2000",
-    "par:channel4179",
-    "par:pipe496",
-    "par:pipe1132",
-    "par:pipe1972",
-    "par:pipe3027",
-    "par:pipe6008",
-    "par:pipe12055",
-    "par:open_channel181",
-    "par:open_channel541",
-    "par:open_channel994",
-    "par:open_channel1996",
-    "par:open_channel3009",
-    "par:open_channel6010",
-    "par:couette170",
-    "par:couette258",
-    "par:couette509",
-    "par:couette989",
-    "par:couette1033",
-    "par:couette1975",
     "kkh:CP1:fixed",
     "kkh:CP2:fixed",
     "kkh:CP3:fixed",
-    "zpg:1007",
-    "zpg:1421",
-    "zpg:2001",
-    "zpg:2537",
-    "zpg:3032",
-    "zpg:3274",
-    "zpg:3626",
-    "zpg:3969",
-    "zpg:4061",
-    "apg:b1n:600",
-    "apg:b1n:1500",
-    "apg:b1n:1800",
-    "apg:b1n:2100",
-    "apg:b1n:2300",
-    "apg:b2n:600",
-    "apg:b2n:1500",
-    "apg:b2n:1800",
-    "apg:b2n:2100",
-    "apg:b2n:2300",
-    "apg:m13n:600",
-    "apg:m13n:1500",
-    "apg:m13n:1800",
-    "apg:m13n:2100",
-    "apg:m13n:2300",
-    "apg:m16n:600",
-    "apg:m16n:1500",
-    "apg:m16n:1800",
-    "apg:m16n:2100",
-    "apg:m16n:2300",
-    "apg:m18n:600",
-    "apg:m18n:1500",
-    "apg:m18n:1800",
-    "apg:m18n:2100",
-    "apg:m18n:2300"
-   ]
-  },
-  {
-   "name": "boundary layers in view",
-   "source": "Wilcox 2008 Figs 6 and 8: flat-plate defect near the edge against Klebanoff, Wieghardt & Tillman and Winter & Gaudet; Samuel-Joubert and Stratford adverse-gradient layers, shown with the final coefficients. Class level, ambiguous, counted.",
-   "calibration_row_ids": [
-    "zpg:1007",
-    "zpg:1421",
-    "zpg:2001",
-    "zpg:2537",
-    "zpg:3032",
-    "zpg:3274",
-    "zpg:3626",
-    "zpg:3969",
-    "zpg:4061",
-    "apg:b1n:600",
-    "apg:b1n:1500",
-    "apg:b1n:1800",
-    "apg:b1n:2100",
-    "apg:b1n:2300",
-    "apg:b2n:600",
-    "apg:b2n:1500",
-    "apg:b2n:1800",
-    "apg:b2n:2100",
-    "apg:b2n:2300",
-    "apg:m13n:600",
-    "apg:m13n:1500",
-    "apg:m13n:1800",
-    "apg:m13n:2100",
-    "apg:m13n:2300",
-    "apg:m16n:600",
-    "apg:m16n:1500",
-    "apg:m16n:1800",
-    "apg:m16n:2100",
-    "apg:m16n:2300",
-    "apg:m18n:600",
-    "apg:m18n:1500",
-    "apg:m18n:1800",
-    "apg:m18n:2100",
-    "apg:m18n:2300"
-   ]
+    "par:channel186",
+    "par:channel2000",
+    "par:channel550",
+    "par:channel934",
+    "sep:NACA 4412 x_sep",
+    "sep:NASA hump bubble length",
+    "walljet:S",
+    "walljet:ym_yh"
+   ],
+   "clause": "(c), unverified"
   }
  ],
  "ambiguous": [
   {
    "id": "W1",
    "rows": [
-    "par:channel186",
-    "par:channel550",
-    "par:channel934",
-    "par:channel2000",
-    "par:channel4179",
-    "par:pipe496",
-    "par:pipe1132",
-    "par:pipe1972",
-    "par:pipe3027",
-    "par:pipe6008",
-    "par:pipe12055",
-    "par:open_channel181",
-    "par:open_channel541",
-    "par:open_channel994",
-    "par:open_channel1996",
-    "par:open_channel3009",
-    "par:open_channel6010",
-    "par:couette170",
-    "par:couette258",
-    "par:couette509",
-    "par:couette989",
-    "par:couette1033",
-    "par:couette1975",
     "kkh:CP1:fixed",
     "kkh:CP2:fixed",
     "kkh:CP3:fixed",
-    "zpg:1007",
-    "zpg:1421",
-    "zpg:2001",
-    "zpg:2537",
-    "zpg:3032",
-    "zpg:3274",
-    "zpg:3626",
-    "zpg:3969",
-    "zpg:4061",
-    "apg:b1n:600",
-    "apg:b1n:1500",
-    "apg:b1n:1800",
-    "apg:b1n:2100",
-    "apg:b1n:2300",
-    "apg:b2n:600",
-    "apg:b2n:1500",
-    "apg:b2n:1800",
-    "apg:b2n:2100",
-    "apg:b2n:2300",
-    "apg:m13n:600",
-    "apg:m13n:1500",
-    "apg:m13n:1800",
-    "apg:m13n:2100",
-    "apg:m13n:2300",
-    "apg:m16n:600",
-    "apg:m16n:1500",
-    "apg:m16n:1800",
-    "apg:m16n:2100",
-    "apg:m16n:2300",
-    "apg:m18n:600",
-    "apg:m18n:1500",
-    "apg:m18n:1800",
-    "apg:m18n:2100",
-    "apg:m18n:2300"
+    "par:channel186",
+    "par:channel2000",
+    "par:channel550",
+    "par:channel934"
    ],
-   "note": "Wall and boundary-layer rows at class level: the coefficients come from the log/defect-layer analysis and the paper shows ZPG and APG layers; none of our data sets is named. Counted as calibration."
+   "note": "Channel (2003-2006 data) and KKH (1990/1993) predate the book; unverified, counted."
   },
   {
    "id": "W2",
@@ -217,21 +82,18 @@
     "walljet:S",
     "walljet:ym_yh"
    ],
-   "note": "Wall jet: no source read shows a wall jet in the calibration (the paper's radial jet is a different flow). Never-seen, provisionally: the book was not read."
+   "note": "Wall jet: the 2008 paper shows a radial jet, not a wall jet; the book may treat wall jets; unverified, counted."
   },
   {
    "id": "W3",
    "rows": [
-    "sep:periodic hill x_reat",
-    "sep:NASA hump bubble length",
     "sep:NACA 4412 x_sep",
-    "sep:cylinder Re_D 3900 L_r"
+    "sep:NASA hump bubble length"
    ],
-   "note": "Periodic hill, NASA hump, NACA 4412, cylinder: not in the paper (its separated cases are the backward-facing steps, a transonic axisymmetric bump, compression corners and a hypersonic interaction). Never-seen."
+   "note": "NACA 4412 (1979) and NASA hump (2004 data): not in the 2008 paper; predate the book; unverified, counted."
   }
  ],
- "kkh": "KKH means the three Couette-Poiseuille fixed-wall rows (Kuroda, Kasagi & Hirata, data/couette_poiseuille_kkh) only. The three moving-wall rows were dropped from the count at benchmark v3 (2026-12-11), after the Principle's misses there (+11%, +55%) were known; the committed reason is conditioning (validation/turbmom_kkh_conditioning.log: the moving-wall Re_tau is computed from the fixed-wall one and amplifies its error 3.5x, 9.6x and 76x).",
- "scope": "The never-seen rows of this column are the wall jet (2) and four separated rows (no solver: failed).",
+ "scope": "Never-seen rows of this column: 55 (see never_seen_row_ids). They are a different set from the Principle's 8; each count describes one column's own record and is not a ranking.",
  "calibration_row_ids": [
   "S:mix0",
   "S:mix0.6",
@@ -240,6 +102,22 @@
   "S:plane_wake",
   "S:round_jet",
   "S:wake_march",
+  "kkh:CP1:fixed",
+  "kkh:CP2:fixed",
+  "kkh:CP3:fixed",
+  "par:channel186",
+  "par:channel2000",
+  "par:channel550",
+  "par:channel934",
+  "ratio:round_plane",
+  "ratio:wake_jet",
+  "sep:NACA 4412 x_sep",
+  "sep:NASA hump bubble length",
+  "sep:backward-facing step x_r",
+  "walljet:S",
+  "walljet:ym_yh"
+ ],
+ "never_seen_row_ids": [
   "apg:b1n:1500",
   "apg:b1n:1800",
   "apg:b1n:2100",
@@ -265,14 +143,7 @@
   "apg:m18n:2100",
   "apg:m18n:2300",
   "apg:m18n:600",
-  "kkh:CP1:fixed",
-  "kkh:CP2:fixed",
-  "kkh:CP3:fixed",
-  "par:channel186",
-  "par:channel2000",
   "par:channel4179",
-  "par:channel550",
-  "par:channel934",
   "par:couette1033",
   "par:couette170",
   "par:couette1975",
@@ -291,9 +162,8 @@
   "par:pipe3027",
   "par:pipe496",
   "par:pipe6008",
-  "ratio:round_plane",
-  "ratio:wake_jet",
-  "sep:backward-facing step x_r",
+  "sep:cylinder Re_D 3900 L_r",
+  "sep:periodic hill x_reat",
   "zpg:1007",
   "zpg:1421",
   "zpg:2001",
@@ -304,58 +174,50 @@
   "zpg:3969",
   "zpg:4061"
  ],
- "never_seen_row_ids": [
-  "sep:NACA 4412 x_sep",
-  "sep:NASA hump bubble length",
-  "sep:cylinder Re_D 3900 L_r",
-  "sep:periodic hill x_reat",
-  "walljet:S",
-  "walljet:ym_yh"
- ],
  "split_R116": {
   "reading": "Benchmark v6 bracket reading (validation/turbmom_r116_rescore.json); each row's mark is the last one set along the committed chain: scorecard_k.log marks, R109 changed_cells S, R113 moved new_pass, R115 r115_pass, R116 lo/hi. The chain reproduces R116's per-family lo and hi for this column; tools/progress.py (v7) recomputes it and refuses to print the split if it does not. Separated rows count as failed. No re-run. The marks in 'rows' are informational.",
   "declared": {
    "calibration": {
-    "rows": 70,
-    "pass_lo": 31,
-    "pass_hi": 31,
+    "rows": 21,
+    "pass_lo": 13,
+    "pass_hi": 13,
     "by_family": {
      "wall": {
-      "pass_lo": 18,
-      "pass_hi": 18,
-      "rows": 26
+      "pass_lo": 6,
+      "pass_hi": 6,
+      "rows": 7
+     },
+     "free": {
+      "pass_lo": 7,
+      "pass_hi": 7,
+      "rows": 11
+     },
+     "sep": {
+      "pass_lo": 0,
+      "pass_hi": 0,
+      "rows": 3
+     }
+    }
+   },
+   "never_seen": {
+    "rows": 55,
+    "pass_lo": 18,
+    "pass_hi": 18,
+    "by_family": {
+     "wall": {
+      "pass_lo": 12,
+      "pass_hi": 12,
+      "rows": 19
      },
      "bl": {
       "pass_lo": 6,
       "pass_hi": 6,
       "rows": 34
      },
-     "free": {
-      "pass_lo": 7,
-      "pass_hi": 7,
-      "rows": 9
-     },
      "sep": {
-      "pass_lo": 0,
-      "pass_hi": 0,
-      "rows": 1
-     }
-    }
-   },
-   "never_seen": {
-    "rows": 6,
-    "pass_lo": 0,
-    "pass_hi": 0,
-    "by_family": {
-     "free": {
       "pass_lo": 0,
       "pass_hi": 0,
       "rows": 2
-     },
-     "sep": {
-      "pass_lo": 0,
-      "pass_hi": 0,
-      "rows": 4
      }
     }
    }
@@ -970,5 +832,7 @@
    "pass_hi": false,
    "last_set_by": "counts as failed (no solver)"
   }
- }
+ },
+ "dates": "Data-set publication (from the data READMEs): channel 180/550/950 del Alamo & Jimenez 2003-2004 and Hoyas & Jimenez 2006/2008, channel 4179 Lozano-Duran & Jimenez 2014; pipe Pirozzoli 2024; open channel Pirozzoli 2023; plane Couette Pirozzoli, Bernardini & Orlandi 2014 and Hoyas & Oberlack 2024; KKH Kuroda 1990 thesis, Kuroda, Kasagi & Hirata 1993; ZPG Schlatter & Orlu 2010; APG Bobke et al. 2017; free-shear bands compiled from classic experiments and DNS (Pope 2000 ch. 5; Hussein, Capp & George 1994; Bell & Mehta 1990; Weygandt & Mehta; Wygnanski et al. 1986; Moser, Rogers & Ewing 1998; Launder & Rodi; Eriksson et al. 1998); backward-facing step Driver & Seegmiller 1985; periodic hill Breuer et al. 2009; NASA hump Greenblatt et al. 2006 (CFDVAL2004); NACA 4412 Coles & Wadcock 1979; cylinder Parnaudeau et al. 2008.",
+ "never_seen_basis": "Data sets published after the 2006 book and not shown in the 2008 paper: channel 4179 (2014), pipe (2024), open channel (2023), plane Couette (2014, 2024), ZPG (2010), APG (2017), periodic hill (2009), cylinder (2008; the 2008 paper lists its cases and this is not one)."
 }
