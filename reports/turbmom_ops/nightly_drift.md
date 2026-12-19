@@ -225,3 +225,15 @@ verdict is unchanged (1 not bit-identical; 1b F != A, F != B; 1c G = A bit-ident
 G and H are bit-identical to the first run; B-E (`-march=native` builds) differ in the last digits on this host,
 which is what checks 1b and 1c are about. The regenerated log agrees with the old one within verify_logs' tolerance;
 wall times are labelled and not compared.
+
+## Class references for `unify_engulf` and `scorecard_unified` (coordinator, 2026-12-19: "if they meet P0")
+
+Both meet P0: every line that differs on the AVX2 class is a value already labelled in the log as not converged (`*`,
+at the iteration cap: Result 54's free-shear similarity cells and the ratios built on them) or from the wall-jet march
+that Result 105 found not converged (Principle y_m/y_1/2 0.117 / 0.121, Result 54 wall-jet S 0.1275 / 0.1294), plus the
+agreement lines that report them. No pass/fail mark changes in any scorecard row. Each reference
+(`validation/<stem>.x86v3-haswell.log`, written by `tools/class_reference.py`) is byte-identical to an independent
+emulated run made earlier in this session. `unify_engulf`: 8 of 117 lines differ; `scorecard_unified`: 16 lines
+differ and the agreement block is 6 lines longer (114 vs 120). With these, every script of the 14 DIFFs that was
+replayed under the emulation has an AVX2 reference or agrees across the two classes; `sep_hill_kw_192` is a listed
+long job (P9).
