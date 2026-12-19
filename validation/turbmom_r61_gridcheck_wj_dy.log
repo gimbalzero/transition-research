@@ -9,7 +9,7 @@ bands: S 0.073-0.081, y_m/y_1/2 0.13-0.17
    differences -0.00245, -0.00217; observed order 0.18, Richardson S 0.04592
 
 (b) split at y = 2000, dx_frac 0.005, x_end 6e5
-   points below / above 2000   S        y_m/y_1/2  de/y_1/2  change in S vs scorecard spacing
-    274 / 226                 0.06713  0.1356     1.841     +0.0%
-    547 / 226                 0.06709  0.1357     1.851     -0.1%
-    274 / 451                 0.06521  0.1365     1.774     -2.9%
+   points below / above 2000   S        y_m/y_1/2  de/y_1/2  change in S vs scorecard spacing (difference in S)
+    274 / 226                 0.06713  0.1356     1.841     +0.00000
+    547 / 226                 0.06709  0.1357     1.851     -0.00004
+    274 / 451                 0.06521  0.1365     1.774     -0.00192

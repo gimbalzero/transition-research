@@ -17,6 +17,17 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turbmom_r61_gridcheck_common as C  # noqa: E402
 
+
+# Rounding floor for an observed order (nightly_drift.md, P7): this march's values move by up to about 1e-4 in S
+# between AVX-512 and AVX2 machines, so an order computed from differences that small flips sign. Below 0.5% of the
+# value a difference is reported but no order or Richardson value is derived from it.
+def richardson_or_floor(vals, fmt):
+    d1, d2 = vals[1] - vals[0], vals[2] - vals[1]
+    if min(abs(d1), abs(d2)) < 0.005 * abs(vals[2]):
+        return "; a difference is below the rounding floor (0.5% of the value): no observed order"
+    rr = C.richardson(*vals)
+    return f"; observed order {rr['p']:.2f}, Richardson {fmt.format(rr['f_inf'])}" if rr else "; not monotone"
+
 DXS = (0.01, 0.0085, 0.0075, 0.005, 0.0025, 0.00125)
 LONG = (0.005, 0.0025)
 WINDOWS = ((1.5e5, 3e5), (3e5, 6e5), (6e5, 1.2e6), (1.2e6, 2.4e6))
@@ -35,13 +46,10 @@ if __name__ == "__main__":
         r = R[(d, 6e5)]
         print(f"   {d:<8g}  {r['S']:.5f}  {r['ym']:.4f}     {r['de']:.3f}     {r['tail']:.4f}              {r['lamW']:.3f}    {r['ok']}")
     s = [R[(d, 6e5)]["S"] for d in (0.005, 0.0025, 0.00125)]
-    rr = C.richardson(*s)
     print(f"   finest three (0.005, 0.0025, 0.00125): differences {s[1] - s[0]:+.5f}, {s[2] - s[1]:+.5f}"
-          + (f"; observed order {rr['p']:.2f}, Richardson S {rr['f_inf']:.5f}" if rr else "; not monotone"))
+          + richardson_or_floor(s, "S {:.5f}"))
     ym = [R[(d, 6e5)]["ym"] for d in (0.005, 0.0025, 0.00125)]
-    ry = C.richardson(*ym)
-    print(f"   y_m/y_1/2 finest three: {ym[0]:.4f} {ym[1]:.4f} {ym[2]:.4f}"
-          + (f"; observed order {ry['p']:.2f}, Richardson {ry['f_inf']:.4f}" if ry else "; not monotone"))
+    print(f"   y_m/y_1/2 finest three: {ym[0]:.4f} {ym[1]:.4f} {ym[2]:.4f}" + richardson_or_floor(ym, "{:.4f}"))
     print()
     print("2. Downstream fitting window (records of the x_end 2.4e6 marches; the scorecard window is (3e5, 6e5])")
     print("   window x          " + "   ".join(f"dx {d:<6g}" for d in LONG) + "   Re_m at window ends")
