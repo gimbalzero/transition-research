@@ -1,0 +1,53 @@
+Result 117, P86b'' (decisive): marched mixing layers, T = principle, L = principle_lea (item 9'), M = rival M
+source hash c7dcb07c60988bb7; levels B = FULL (mix_n 801, mix_dx 0.01), R2y mix_n 1601, R2x mix_dx 0.005
+
+control r 0.6: fresh S_today 0.0580313714, committed 0.0580313714, |rel| 0.0e+00: S_TODAY MATCH
+control r 0.9: fresh S_today 0.0580013624, committed 0.0580013624, |rel| 0.0e+00: S_TODAY MATCH
+
+r 0.6: S_T  B 0.058031  R2y 0.058019  R2x 0.058225   e_T 0.334%
+r 0.6: S_L  B 0.094264  R2y 0.094231  R2x 0.094588   e_L 0.344%
+r 0.6: R_B 1.62437  R_R2y 1.62416  R_R2x 1.62452  R_ext = 2 R_R2x - R_B 1.62468  e_R 0.678%
+r 0.6: P86b'' PASS  (PASS band 1.614-1.635; FAIL outside 1.6031-1.6461)
+r 0.6: mark: S_L at B 0.0943 (inside 0.06-0.11); Result 106 form Vf = R2y + R2x - B 0.0946
+r 0.6: D2 rival M: S_M B 0.094328  R2x 0.094650;  R_L/R_M B 0.99933  R2x 0.99935
+r 0.6: D3 n_dip 0 of 42711 edge calls (B, R2y, R2x)
+r 0.6: D4 T: S on dd/dd_end [0.5, 0.75] 0.058032, [0.75, 1] 0.058027; drift d_T -0.010%; full window 0.058031
+r 0.6: D4 L: S on dd/dd_end [0.5, 0.75] 0.094267, [0.75, 1] 0.094261; drift d_L -0.005%; full window 0.094264
+r 0.6: D4 d_L - d_T +0.004 points
+r 0.6: control T B: Picard at-cap 0; min(u) - umin +0.5900
+r 0.6: control T R2y: Picard at-cap 0; min(u) - umin +0.5900
+r 0.6: control T R2x: Picard at-cap 0; min(u) - umin +0.5900
+r 0.6: control L B: Picard at-cap 0; min(u) - umin +0.5900; remesh events in the fit window 2
+r 0.6: control L R2y: Picard at-cap 0; min(u) - umin +0.5900; remesh events in the fit window 2
+r 0.6: control L R2x: Picard at-cap 0; min(u) - umin +0.5900; remesh events in the fit window 2
+r 0.6: control M B: Picard at-cap 0; min(u) - umin +0.5900
+r 0.6: control M R2x: Picard at-cap 0; min(u) - umin +0.5900
+r 0.6: MIX_CONV T: n 2401 0.058012, n 4801 0.058003, Richardson (order 1) 0.057995
+r 0.6: MIX_CONV L: n 2401 0.094219, n 4801 0.094205, Richardson (order 1) 0.094192
+r 0.6: R_conv 1.62414: within [1.6031, 1.6461] (check only; the decision is on B)
+r 0.6: write-up rule (R117 §4b): -
+
+r 0.9: S_T  B 0.058001  R2y 0.058013  R2x 0.058036   e_T 0.059%
+r 0.9: S_L  B 0.094280  R2y 0.094286  R2x 0.094336   e_L 0.060%
+r 0.9: R_B 1.62547  R_R2y 1.62527  R_R2x 1.62549  R_ext = 2 R_R2x - R_B 1.62550  e_R 0.120%
+r 0.9: P86b'' PASS  (PASS band 1.614-1.635; FAIL outside 1.6121-1.6370)
+r 0.9: mark: S_L at B 0.0943 (inside 0.06-0.11); Result 106 form Vf = R2y + R2x - B 0.0943
+r 0.9: D2 rival M: S_M B 0.094282  R2x 0.094339;  R_L/R_M B 0.99997  R2x 0.99997
+r 0.9: D3 n_dip 0 of 89497 edge calls (B, R2y, R2x)
+r 0.9: D4 T: S on dd/dd_end [0.5, 0.75] 0.058002, [0.75, 1] 0.058002; drift d_T -0.001%; full window 0.058001
+r 0.9: D4 L: S on dd/dd_end [0.5, 0.75] 0.094279, [0.75, 1] 0.094275; drift d_L -0.005%; full window 0.094280
+r 0.9: D4 d_L - d_T -0.003 points
+r 0.9: control T B: Picard at-cap 0; min(u) - umin +0.8900
+r 0.9: control T R2y: Picard at-cap 0; min(u) - umin +0.8900
+r 0.9: control T R2x: Picard at-cap 0; min(u) - umin +0.8900
+r 0.9: control L B: Picard at-cap 0; min(u) - umin +0.8900; remesh events in the fit window 1
+r 0.9: control L R2y: Picard at-cap 0; min(u) - umin +0.8900; remesh events in the fit window 1
+r 0.9: control L R2x: Picard at-cap 0; min(u) - umin +0.8900; remesh events in the fit window 1
+r 0.9: control M B: Picard at-cap 0; min(u) - umin +0.8900
+r 0.9: control M R2x: Picard at-cap 0; min(u) - umin +0.8900
+r 0.9: MIX_CONV T: n 2401 0.058015, n 4801 0.058012, Richardson (order 1) 0.058009
+r 0.9: MIX_CONV L: n 2401 0.094285, n 4801 0.094283, Richardson (order 1) 0.094281
+r 0.9: R_conv 1.62529: within [1.6121, 1.6370] (check only; the decision is on B)
+r 0.9: write-up rule (R117 §4b): -
+
+VERDICT P86b'': PASS (r 0.6 PASS; r 0.9 PASS)
