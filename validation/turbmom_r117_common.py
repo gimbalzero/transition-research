@@ -98,6 +98,12 @@ def run_job(job):
                 y1 = y[0] + (today[1] - y[0]) / c
                 a = (out[1] - c * y1) / (1 - c)
                 anchors["interior"] += int(a > y[0] + 1e-12 * max(abs(y1), 1e-300))
+                if today != out and len(anchors.setdefault("detail", [])) < 40:
+                    ia = int(np.searchsorted(y, a))
+                    anchors["detail"].append(dict(lower=lower, a_over_y1=float((a - y[0]) / (y1 - y[0])),
+                                                  edge_change=float(out[1] / today[1] - 1),
+                                                  u_at_a=float(np.interp(a, y, u)), U_s=float(U_hi),
+                                                  dip=float(np.max(u[ia:]) - np.min(u[ia:])) if lower == "x" else None))
         return out
 
     def march_rec(*a, **k):

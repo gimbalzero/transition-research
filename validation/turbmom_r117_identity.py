@@ -47,17 +47,29 @@ def main():
     nbad = 0; summ = {}
     for (k, c, lev) in IDENT:
         t, l = g("T", k, c, lev), g("L", k, c, lev)
-        same_vals = json.dumps(t["raw"], sort_keys=True) == json.dumps(l["raw"], sort_keys=True)
+        strip = lambda d: {kk: vv for kk, vv in d.items() if not str(kk).startswith("_")} if isinstance(d, dict) else d  # noqa: E731
+        same_vals = json.dumps(strip(t["raw"]), sort_keys=True) == json.dumps(strip(l["raw"]), sort_keys=True)
         same_prof = ("final_u" not in t) or (t["final_u"] == l["final_u"])
         diff = l["anchors"]["differ"]; calls = l["anchors"]["calls"]
         ok = same_vals and same_prof and diff == 0
         nbad += int(not ok)
+        # the scorer's "_sec" field is a wall-clock time, not a scored value: it is left out of the comparison
         vals = t["raw"] if isinstance(t["raw"], dict) else {}
         show = ", ".join(f"{kk} {vv:.6g}" for kk, vv in list(vals.items())[:3] if isinstance(vv, (int, float)))
         P(f"P86a {k:9s} {str(c):16s} {lev:3s}: values {'IDENTICAL' if same_vals else 'DIFFERENT'}; final profile "
           f"{'IDENTICAL' if same_prof else 'DIFFERENT'}; anchor calls {calls}, differing {diff}; at-cap T {t['atcap']} "
           f"L {l['atcap']} | {show}")
         summ[f"{k}|{c}|{lev}"] = dict(ok=ok, calls=calls, differ=diff)
+        if not ok:
+            rel = []
+            for kk, vv in strip(t["raw"]).items():
+                a_, b_ = np.ravel(np.asarray(vv, float)), np.ravel(np.asarray(strip(l["raw"])[kk], float))
+                if a_.size and a_.size == b_.size:
+                    rel.append((kk, float(np.max(np.abs(b_ - a_)))))
+            P(f"     differences (max |L - T| per scored field): {rel}")
+            for d_ in l["anchors"].get("detail", [])[:6]:
+                P(f"     anchor departs: a/y1% {d_['a_over_y1']:.4f}, edge change {d_['edge_change'] * 100:+.3f}%,"
+                  f" u at a {d_['u_at_a']:.5f} vs U_e {d_['U_s']:.5f}")
     P(f"P86a: {len(IDENT) - nbad} of {len(IDENT)} identity jobs bit-identical: {'PASS' if nbad == 0 else 'FAIL'}")
     P()
     P("P86c': wall jet, same grid and settings for T and L")
