@@ -120,3 +120,30 @@ ADDENDUM 8 (results of the follow-up, appended after screen8.py and screen9.py r
     state is set early, not that it is inherited from upstream of detachment. Not single-valued: conv-div rho 0.89 at
     ratio 0.95; bump tau* 0.0076 at 0.79 vs D&S 0.0066 at 1.02.
     The discriminating next screen (not run): the same two quantities on the last station UPSTREAM of x_s.
+
+ADDENDUM 9 (coordinator request; frozen BEFORE screen10.py is written, 2026-12-19):
+Deciding screen: rho_uv and tau* at the LAST station strictly upstream of x_s (x < x_s), same 33 flows.
+Rules frozen now:
+- A flow with no committed station at x < x_s is DROPPED from the count (no substitute station). Expected drop: all
+  21 Xiao cases (derived columns start at k = 0, x = x_sep exactly), leaving n about 12. The n used is reported.
+- Station: profile from the wall to the U maximum (D&S: y_H >= 1 on the upstream wall, y below the U maximum; hill
+  stations y < 2). Peak = argmax(-uv) in that range. rho_uv = -uv/sqrt(uu vv) there.
+  tau* = -uv_pk / U_e^2 with U_e = max U in the range (attached layer: the low-speed side is the wall, U = 0 exactly;
+  this replaces the in-layer dU, which is undefined upstream). D&S has no wall point in its table; U_lo = 0 is used.
+- Verdict (bar already written): INHERITED if Spearman(ratio_l, rho_up) >= +0.5 OR Spearman(ratio_l, tau*_up) >= +0.5
+  over the n used; otherwise SET EARLY IN THE LAYER.
+- Prediction (as written in the follow-up report): rho_uv upstream still separates the groups (smooth APG layers
+  > ~0.5, sharp-lip ZPG ~0.45, thin-bubble cases low) -> INHERITED. P(INHERITED) 0.5. With n ~12 the p-value is
+  weak either way; this is disclosed, not a reason to change the bar.
+
+ADDENDUM 10 (result of the deciding screen, appended after screen10.py ran; SG):
+Verdict by the frozen bar: SET EARLY IN THE LAYER (not inherited). n used 12 (21 Xiao cases dropped: their first
+derived column is the grid column nearest x_sep, offset -0.0054..+0.0057 H, within half the 0.011 H wall-line spacing,
+i.e. the separation column, not an upstream station; screen10.py flagged 14 of them as numerically below x_sep and
+they were kept dropped per this addendum's own rule). Spearman(ratio_l, rho_up) +0.33 (p 0.30); (ratio_l, tau*_up)
++0.34 (p 0.29). My prediction (INHERITED, P 0.5) failed.
+Limits: n 12 gives little power; D&S upstream profile (x/H -1) has no point below y_H 1.1, so its peak is an outer
+value; the resolved LES/DNS peaks upstream can be near-wall peaks, so rho_up mixes inner and outer peaks.
+Robust part (independent of the statistic): the Krank hill crest layers (rho_up 0.25 / 0.41, accelerated, thin) feed
+the fastest-growing layers (2.2 / 2.1), while the D&S ZPG layer (0.34-0.36) feeds 1.0 and the hump/curved-step APG
+layers (0.86-0.88) feed 1.5-2.3: no monotone upstream state.

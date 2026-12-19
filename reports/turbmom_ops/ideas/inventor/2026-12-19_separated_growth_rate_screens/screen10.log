@@ -1,0 +1,30 @@
+UNEXPECTED upstream column in alph05-10071-2024
+UNEXPECTED upstream column in alph075-80355-3036
+UNEXPECTED upstream column in alph10-12-3036
+UNEXPECTED upstream column in alph10-12-4048
+UNEXPECTED upstream column in alph10-6-2024
+UNEXPECTED upstream column in alph10-6-4048
+UNEXPECTED upstream column in alph10-9-3036
+UNEXPECTED upstream column in alph10-9-4048
+UNEXPECTED upstream column in alph15-10929-2024
+UNEXPECTED upstream column in alph15-10929-4048
+UNEXPECTED upstream column in alph15-13929-2024
+UNEXPECTED upstream column in alph15-7929-2024
+UNEXPECTED upstream column in alph15-7929-3036
+UNEXPECTED upstream column in alph15-7929-4048
+flow | ratio_l | x of station | rho_uv up | tau* up
+  D&S a0             1.02 -1.0000 0.357 0.00112
+  D&S a6             1.06 -1.0000 0.344 0.00112
+  hump PIV           1.72 +0.6599 0.858 0.00408
+  curved step        2.29 +0.7946 0.876 0.00381
+  Krank hill 10595   2.21 +0.0500 0.245 0.00500
+  Krank hill 5600    2.07 +0.0500 0.414 0.01135
+  hump Uzun          1.51 +0.6501 0.875 0.00562
+  Coleman A          0.56 -0.8495 0.246 0.00356
+  Coleman B          0.52 -1.1984 0.333 0.00392
+  Coleman C          0.29 -1.4495 0.299 0.00337
+  Gaussian bump      0.79 +0.1015 0.563 0.00604
+  conv-div           0.95 +5.7597 0.878 0.00190
+dropped (no station strictly upstream of x_s): 21: X alph05-10071-2024, X alph075-80355-3036, X alph10-12-2024, X alph10-12-3036, X alph10-12-4048, X alph10-6-2024, X alph10-6-3036, X alph10-6-4048, X alph10-9-2024, X alph10-9-3036, X alph10-9-4048, X alph125-99645-3036, X alph15-10929-2024, X alph15-10929-3036, X alph15-10929-4048, X alph15-13929-2024, X alph15-13929-3036, X alph15-13929-4048, X alph15-7929-2024, X alph15-7929-3036, X alph15-7929-4048
+n used 12: Spearman(ratio_l, rho_up) +0.33 (p 0.297); Spearman(ratio_l, tau*_up) +0.34 (p 0.286)
+Frozen verdict: SET EARLY IN THE LAYER
