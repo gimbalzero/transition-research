@@ -1,0 +1,432 @@
+turbmom patch 0002 for SU2 v8.5.0 (applied after 0001): Wilcox (2006) k-omega, KIND_TURB_MODEL= KW2006.
+
+Model (Wilcox, Turbulence Modeling for CFD, 3rd ed., DCW Industries 2006; Wilcox, AIAA J. 46(11) 2008;
+NASA TMR https://tmbwg.github.io/turbmodels/wilcox.html, "Wilcox2006"):
+  mu_t = rho k / omega_hat, omega_hat = max(omega, C_lim sqrt(2 Sbar:Sbar / beta*)), C_lim = 7/8, Sbar deviatoric strain
+  k:     P - beta* rho omega k + div[(mu + sigma* rho k/omega) grad k]
+  omega: gamma (omega/k) P - beta rho omega^2 + div[(mu + sigma rho k/omega) grad omega]
+         + sigma_d rho/omega grad k . grad omega, sigma_d = 1/8 if grad k . grad omega > 0 else 0
+  gamma 13/25, beta = 0.0708 f_beta (Pope f_beta; = 1 in 2-D), beta* 0.09, sigma 1/2, sigma* 3/5.
+  "m" form (TMR): P = mu_t S^2 with S = sqrt(2 S:S), and the 2/3 rho k terms are not in the stress or energy.
+  KW2006_KLIM= YES (default NO): k production min(P, 20 beta* rho omega k) = TMR "Wilcox2006-klim(-m)".
+  Smooth wall: k = 0, omega = 60 nu / (beta_0 d1^2) (SU2's Menter wall value, with beta_0 in place of SST's beta_1).
+Implementation: reuses the SST solver, variable and numerics classes behind a flag (F1 = 1, F2 = 0; one constant set);
+the cross diffusion is a point source term. Not available with transition models or AXISYMMETRIC (config error).
+S-A and SST code paths are unchanged (bit-identity check: tools/su2_patch_identity.py).
+
+diff --git a/Common/include/CConfig.hpp b/Common/include/CConfig.hpp
+index 71f780b..38d3b77 100644
+--- a/Common/include/CConfig.hpp
++++ b/Common/include/CConfig.hpp
+@@ -764,6 +764,7 @@ private:
+   LM_OPTIONS *LM_Options;             /*!< \brief List of modifications/corrections/versions of SA turbulence model.*/
+   ROUGHSST_MODEL Kind_RoughSST_Model;         /*!< \brief List of modifications/corrections/versions of rough-wall boundary conditions for SST turbulence model.*/
+   unsigned short nSST_Options;        /*!< \brief Number of SST options specified. */
++  bool KW2006_Klim = false;           /*!< \brief KW2006: limit k production to 20 beta* rho omega k (TMR "klim"). */
+   unsigned short nSA_Options;         /*!< \brief Number of SA options specified. */
+   unsigned short nLM_Options;         /*!< \brief Number of SA options specified. */
+   WALL_FUNCTIONS  *Kind_WallFunctions;        /*!< \brief The kind of wall function to use for the corresponding markers. */
+@@ -4616,6 +4617,11 @@ public:
+    */
+   TURB_MODEL GetKind_Turb_Model(void) const { return Kind_Turb_Model; }
+ 
++  /*!
++   * \brief KW2006 option: k-production limiter min(P, 20 beta* rho omega k) (TMR Wilcox2006-klim).
++   */
++  bool GetKW2006_Klim(void) const { return KW2006_Klim; }
++
+   /*!
+    * \brief Get the kind of the transition model.
+    * \return Kind of the transion model.
+diff --git a/Common/include/option_structure.hpp b/Common/include/option_structure.hpp
+index dd7769e..efe5aae 100644
+--- a/Common/include/option_structure.hpp
++++ b/Common/include/option_structure.hpp
+@@ -956,12 +956,14 @@ enum class TURB_MODEL {
+   SA,        /*!< \brief Kind of Turbulent model (Spalart-Allmaras). */
+   SST,       /*!< \brief Kind of Turbulence model (Menter SST). */
+   USER_ALGEBRAIC, /*!< \brief User algebraic eddy viscosity (turbmom hook; SA-family plumbing, transport frozen). */
++  KW2006,    /*!< \brief Wilcox (2006) k-omega with stress limiter and cross diffusion (turbmom patch 0002; "m" form). */
+ };
+ static const MapType<std::string, TURB_MODEL> Turb_Model_Map = {
+   MakePair("NONE", TURB_MODEL::NONE)
+   MakePair("SA", TURB_MODEL::SA)
+   MakePair("SST", TURB_MODEL::SST)
+   MakePair("USER_ALGEBRAIC", TURB_MODEL::USER_ALGEBRAIC)
++  MakePair("KW2006", TURB_MODEL::KW2006)
+ };
+ 
+ /*!
+@@ -983,6 +985,8 @@ inline TURB_FAMILY TurbModelFamily(TURB_MODEL model) {
+       return TURB_FAMILY::SA;
+     case TURB_MODEL::SST:
+       return TURB_FAMILY::KW;
++    case TURB_MODEL::KW2006:
++      return TURB_FAMILY::KW;  /* reuses the SST solver, variable and numerics classes behind a flag */
+     case TURB_MODEL::USER_ALGEBRAIC:
+       return TURB_FAMILY::SA;  /* one solver variable (frozen, user scalar), SA restart/output layout */
+   }
+diff --git a/Common/src/CConfig.cpp b/Common/src/CConfig.cpp
+index d92c977..26be1da 100644
+--- a/Common/src/CConfig.cpp
++++ b/Common/src/CConfig.cpp
+@@ -1136,6 +1136,9 @@ void CConfig::SetConfig_Options() {
+   addEnumListOption("SST_OPTIONS", nSST_Options, SST_Options, SST_Options_Map);
+   /*!\brief SST_OPTIONS \n DESCRIPTION: Specify SA turbulence model options/corrections. \n Options: see \link SA_Options_Map \endlink \n DEFAULT: NONE \ingroup Config*/
+   addEnumListOption("SA_OPTIONS", nSA_Options, SA_Options, SA_Options_Map);
++  /*!\brief KW2006_KLIM \n DESCRIPTION: KIND_TURB_MODEL= KW2006 only: limit the k production to 20 beta* rho omega k
++   *  (NASA TMR "Wilcox2006-klim"; not part of the official model). \n DEFAULT: NO \ingroup Config*/
++  addBoolOption("KW2006_KLIM", KW2006_Klim, NO);
+ 
+   /*!\brief ROUGHSST_OPTIONS \n DESCRIPTION: Specify type of boundary condition for rough walls for SST turbulence model. \n Options: see \link ROUGHSST_Options_Map \endlink \n DEFAULT: wilcox1998 \ingroup Config*/
+   addEnumOption("KIND_ROUGHSST_MODEL", Kind_RoughSST_Model, RoughSST_Model_Map, ROUGHSST_MODEL::WILCOX1998);
+@@ -3665,6 +3668,14 @@ void CConfig::SetPostprocessing(SU2_COMPONENT val_software, unsigned short val_i
+   /*--- Postprocess SST_OPTIONS into structure. ---*/
+   if (Kind_Turb_Model == TURB_MODEL::SST) {
+     sstParsedOptions = ParseSSTOptions(SST_Options, nSST_Options, rank);
++  } else if (Kind_Turb_Model == TURB_MODEL::KW2006) {
++    /*--- turbmom patch 0002: KW2006 reuses the SST classes; SST_OPTIONS do not apply to it. ---*/
++    if (nSST_Options > 0)
++      SU2_MPI::Error("SST_OPTIONS cannot be used with KIND_TURB_MODEL= KW2006.", CURRENT_FUNCTION);
++    if (Kind_Trans_Model != TURB_TRANS_MODEL::NONE)
++      SU2_MPI::Error("Transition models are not available with KIND_TURB_MODEL= KW2006.", CURRENT_FUNCTION);
++    if (Axisymmetric)
++      SU2_MPI::Error("AXISYMMETRIC is not available with KIND_TURB_MODEL= KW2006.", CURRENT_FUNCTION);
+   } else if (Kind_Turb_Model == TURB_MODEL::SA) {
+     saParsedOptions = ParseSAOptions(SA_Options, nSA_Options, rank);
+   }
+@@ -5638,7 +5649,7 @@ void CConfig::SetPostprocessing(SU2_COMPONENT val_software, unsigned short val_i
+   /*--- Check whether the number of entries of the MARKER_INLET_TURBULENT equals the number of turbulent properties
+        used for the respective turbulent model. nTurb_Properties must be equal to 1 or 2 depending on whether SA or
+        SST model are used.--- */
+-  if (Marker_Inlet_Turb != nullptr && Kind_Turb_Model == TURB_MODEL::SST && nTurb_Properties != 2)
++  if (Marker_Inlet_Turb != nullptr && TurbModelFamily(Kind_Turb_Model) == TURB_FAMILY::KW && nTurb_Properties != 2)
+     SU2_MPI::Error(
+         "The use of MARKER_INLET_TURBULENT requires the number of entries when SST Model is used \n"
+         "to be equal to 2 : Turbulent intensity and ratio turbulent to laminar viscosity",
+@@ -6423,6 +6434,11 @@ void CConfig::SetOutput(SU2_COMPONENT val_software, unsigned short val_izone) {
+           case TURB_MODEL::USER_ALGEBRAIC:
+             cout << "User algebraic eddy viscosity (turbmom hook; transport of the solver variable frozen)" << endl;
+             break;
++          case TURB_MODEL::KW2006:
++            cout << "Wilcox (2006) k-omega, m form (turbmom patch 0002)";
++            if (KW2006_Klim) cout << "-klim";
++            cout << endl;
++            break;
+           case TURB_MODEL::SST:
+             cout << "Menter's k-omega SST";
+             if (sstParsedOptions.version == SST_OPTIONS::V1994) cout << "-1994";
+@@ -6489,6 +6505,7 @@ void CConfig::SetOutput(SU2_COMPONENT val_software, unsigned short val_izone) {
+                 case TURB_MODEL::SA: cout << "Malan et al. (2009)" << endl;  break;
+                 case TURB_MODEL::SST: cout << "Menter and Langtry (2009)" << endl;  break;
+                 case TURB_MODEL::USER_ALGEBRAIC: SU2_MPI::Error("LM transition is not available with USER_ALGEBRAIC.", CURRENT_FUNCTION); break;
++                case TURB_MODEL::KW2006: SU2_MPI::Error("LM transition is not available with KW2006.", CURRENT_FUNCTION); break;
+                 case TURB_MODEL::NONE: SU2_MPI::Error("No turbulence model has been selected but LM transition model is active.", CURRENT_FUNCTION); break;
+               }
+               break;
+@@ -9377,7 +9394,7 @@ const su2double* CConfig::GetInlet_TurbVal(const string& val_marker) const {
+   for (auto iMarker = 0u; iMarker < nMarker_Inlet_Turb; iMarker++) {
+     if (Marker_Inlet_Turb[iMarker] == val_marker) return Inlet_TurbVal[iMarker];
+   }
+-  if (Kind_Turb_Model == TURB_MODEL::SST) {
++  if (TurbModelFamily(Kind_Turb_Model) == TURB_FAMILY::KW) {
+     return TurbIntensityAndViscRatioFreeStream;
+   }
+   return &NuFactor_FreeStream;
+diff --git a/SU2_CFD/include/numerics/turbulent/turb_diffusion.hpp b/SU2_CFD/include/numerics/turbulent/turb_diffusion.hpp
+index a4b2bbe..0e2695a 100644
+--- a/SU2_CFD/include/numerics/turbulent/turb_diffusion.hpp
++++ b/SU2_CFD/include/numerics/turbulent/turb_diffusion.hpp
+@@ -241,9 +241,34 @@ private:
+   const su2double sigma_om1;
+   const su2double sigma_om2;
+   const bool use_accurate_jacobians;
++  const bool kw06; /*!< \brief turbmom patch 0002: KIND_TURB_MODEL= KW2006. */
+ 
+   su2double F1_i, F1_j; /*!< \brief Menter's first blending function */
+ 
++  /*!
++   * \brief turbmom patch 0002, Wilcox (2006): diffusivities mu + sigma rho k / omega (unlimited omega, not mu_t),
++   *        no cross-diffusion here (it is a source term with the sigma_d switch, see turb_sources.hpp).
++   */
++  void FinishResidualCalcKW2006(const CConfig* config) {
++    const bool implicit = config->GetKind_TimeIntScheme() == EULER_IMPLICIT;
++    const su2double nut_i = Density_i * ScalarVar_i[0] / ScalarVar_i[1];
++    const su2double nut_j = Density_j * ScalarVar_j[0] / ScalarVar_j[1];
++    const su2double diff_kine = 0.5 * (Laminar_Viscosity_i + sigma_k1 * nut_i + Laminar_Viscosity_j + sigma_k1 * nut_j);
++    const su2double diff_omega = 0.5 * (Laminar_Viscosity_i + sigma_om1 * nut_i + Laminar_Viscosity_j + sigma_om1 * nut_j);
++
++    Flux[0] = diff_kine * Proj_Mean_GradScalarVar[0];
++    Flux[1] = diff_omega * Proj_Mean_GradScalarVar[1];
++
++    if (implicit) {
++      const su2double proj_on_rho_i = proj_vector_ij / Density_i;
++      const su2double proj_on_rho_j = proj_vector_ij / Density_j;
++      Jacobian_i[0][0] = -diff_kine * proj_on_rho_i;  Jacobian_i[0][1] = 0.0;
++      Jacobian_i[1][0] = 0.0;                         Jacobian_i[1][1] = -diff_omega * proj_on_rho_i;
++      Jacobian_j[0][0] = diff_kine * proj_on_rho_j;   Jacobian_j[0][1] = 0.0;
++      Jacobian_j[1][0] = 0.0;                         Jacobian_j[1][1] = diff_omega * proj_on_rho_j;
++    }
++  }
++
+   /*!
+    * \brief Adds any extra variables to AD
+    */
+@@ -256,6 +281,7 @@ private:
+    * \param[in] config - Definition of the particular problem.
+    */
+   void FinishResidualCalc(const CConfig* config) override {
++    if (kw06) { FinishResidualCalcKW2006(config); return; }
+     const bool implicit = config->GetKind_TimeIntScheme() == EULER_IMPLICIT;
+ 
+     /*--- Compute the blended constant for the viscous terms ---*/
+@@ -334,7 +360,8 @@ public:
+       sigma_k2(constants[1]),
+       sigma_om1(constants[2]),
+       sigma_om2(constants[3]),
+-      use_accurate_jacobians(config->GetUse_Accurate_Turb_Jacobians()) {
++      use_accurate_jacobians(config->GetUse_Accurate_Turb_Jacobians()),
++      kw06(config->GetKind_Turb_Model() == TURB_MODEL::KW2006) {
+   }
+ 
+   /*!
+diff --git a/SU2_CFD/include/numerics/turbulent/turb_sources.hpp b/SU2_CFD/include/numerics/turbulent/turb_sources.hpp
+index 2c0cb51..b8ded4e 100644
+--- a/SU2_CFD/include/numerics/turbulent/turb_sources.hpp
++++ b/SU2_CFD/include/numerics/turbulent/turb_sources.hpp
+@@ -750,6 +750,10 @@ class CSourcePieceWise_TurbSST final : public CNumerics {
+   /*--- Ambient values for SST-SUST. ---*/
+   const su2double kAmb, omegaAmb;
+ 
++  /*--- turbmom patch 0002: Wilcox (2006) k-omega (KIND_TURB_MODEL= KW2006). ---*/
++  const bool kw06 = false;
++  const bool kw06_klim = false;
++
+   su2double F1_i, F2_i, CDkw_i;
+   su2double Residual[2];
+   su2double* Jacobian_i[2];
+@@ -805,6 +809,73 @@ class CSourcePieceWise_TurbSST final : public CNumerics {
+ 
+   }
+ 
++  /*!
++   * \brief turbmom patch 0002: source terms of Wilcox (2006) k-omega, "m" form (NASA TMR wilcox.html):
++   *   P = mu_t S^2 (S = StrainMag = sqrt(2 S:S)), mu_t = rho k / omega_hat, omega_hat = max(omega, C_lim sqrt(2 Sbar:Sbar/beta*)),
++   *   k:     + min(P, 20 beta* rho omega k) with KW2006_KLIM= YES, else + P;   - beta* rho omega k
++   *   omega: + gamma (omega/k) P = gamma rho S^2 omega/omega_hat;   - beta rho omega^2;
++   *          + sigma_d rho/omega grad(k).grad(omega), sigma_d = 1/8 if grad(k).grad(omega) > 0, else 0
++   *   beta = beta_0 f_beta, f_beta = (1 + 85 chi)/(1 + 100 chi), chi = |Omega_ij Omega_jk Shat_ki| / (beta* omega)^3,
++   *   Shat = S - (1/2) div(u) I (chi = 0 in 2-D). The 2/3 rho k terms are not in SU2's stress for this model ("m").
++   *   Constants: sigma_k_1 (0.6), sigma_w_1 (0.5), beta_1 (beta_0 0.0708), beta_star (0.09), a1 (C_lim 7/8),
++   *   alfa_1 (gamma 13/25), prod_lim_const (20).
++   */
++  void ResidualKW2006() {
++    const su2double rho = Density_i;
++    const su2double k = ScalarVar_i[0];
++    const su2double w = ScalarVar_i[1];
++    const su2double sigma_do = 0.125;
++
++    /*--- Velocity gradient, divergence, strain and rotation. ---*/
++    su2double gradU[3][3] = {{0.0}};
++    for (unsigned short iDim = 0; iDim < nDim; iDim++)
++      for (unsigned short jDim = 0; jDim < nDim; jDim++)
++        gradU[iDim][jDim] = PrimVar_Grad_i[idx.Velocity() + iDim][jDim];
++    su2double diverg = 0.0;
++    for (unsigned short iDim = 0; iDim < nDim; iDim++) diverg += gradU[iDim][iDim];
++
++    const su2double S2 = StrainMag_i * StrainMag_i;
++    const su2double Sbar2 = max(0.0, S2 - 2.0 / 3.0 * diverg * diverg);
++    const su2double w_hat = max(w, a1 * sqrt(Sbar2 / beta_star));
++
++    /*--- Pope vortex-stretching function (zero in 2-D). ---*/
++    su2double f_beta = 1.0;
++    if (nDim == 3) {
++      su2double Om[3][3], Sh[3][3];
++      for (unsigned short i = 0; i < 3; i++)
++        for (unsigned short j = 0; j < 3; j++) {
++          Om[i][j] = 0.5 * (gradU[i][j] - gradU[j][i]);
++          Sh[i][j] = 0.5 * (gradU[i][j] + gradU[j][i]) - (i == j ? 0.5 * diverg : 0.0);
++        }
++      su2double triple = 0.0;
++      for (unsigned short i = 0; i < 3; i++)
++        for (unsigned short j = 0; j < 3; j++)
++          for (unsigned short m = 0; m < 3; m++) triple += Om[i][j] * Om[j][m] * Sh[m][i];
++      const su2double chi = fabs(triple) / pow(beta_star * w, 3);
++      f_beta = (1.0 + 85.0 * chi) / (1.0 + 100.0 * chi);
++    }
++    const su2double beta = beta_1 * f_beta;
++
++    /*--- Production. ---*/
++    const su2double P = rho * k / w_hat * S2;
++    su2double pk = max(0.0, P);
++    if (kw06_klim) pk = min(pk, prod_lim_const * beta_star * rho * w * k);
++    const su2double pw = alfa_1 * rho * S2 * w / w_hat;
++
++    /*--- Cross diffusion with the sigma_d switch. ---*/
++    su2double gkgw = 0.0;
++    for (unsigned short iDim = 0; iDim < nDim; iDim++) gkgw += ScalarVar_Grad_i[0][iDim] * ScalarVar_Grad_i[1][iDim];
++    const su2double cd = (gkgw > 0.0) ? sigma_do * rho / w * gkgw : 0.0;
++
++    Residual[0] = (pk - beta_star * rho * w * k) * Volume;
++    Residual[1] = (pw - beta * rho * w * w + cd) * Volume;
++
++    Jacobian_i[0][0] = -beta_star * w * Volume;
++    Jacobian_i[0][1] = -beta_star * k * Volume;
++    Jacobian_i[1][0] = 0.0;
++    Jacobian_i[1][1] = -2.0 * beta * w * Volume;
++  }
++
+  public:
+   /*!
+    * \brief Constructor of the class.
+@@ -831,7 +902,9 @@ class CSourcePieceWise_TurbSST final : public CNumerics {
+         alfa_2(constants[9]),
+         prod_lim_const(constants[10]),
+         kAmb(val_kine_Inf),
+-        omegaAmb(val_omega_Inf) {
++        omegaAmb(val_omega_Inf),
++        kw06(config->GetKind_Turb_Model() == TURB_MODEL::KW2006),
++        kw06_klim(config->GetKW2006_Klim()) {
+     /*--- "Allocate" the Jacobian using the static buffer. ---*/
+     Jacobian_i[0] = Jacobian_Buffer;
+     Jacobian_i[1] = Jacobian_Buffer + 2;
+@@ -893,6 +966,13 @@ class CSourcePieceWise_TurbSST final : public CNumerics {
+     Jacobian_i[1][0] = 0.0;
+     Jacobian_i[1][1] = 0.0;
+ 
++    if (kw06) {
++      if (dist_i > 1e-10) ResidualKW2006();
++      AD::SetPreaccOut(Residual, nVar);
++      AD::EndPreacc();
++      return ResidualType<>(Residual, Jacobian_i, nullptr);
++    }
++
+     /*--- Computation of blended constants for the source terms ---*/
+ 
+     const su2double alfa_blended = F1_i * alfa_1 + (1.0 - F1_i) * alfa_2;
+diff --git a/SU2_CFD/include/variables/CTurbSSTVariable.hpp b/SU2_CFD/include/variables/CTurbSSTVariable.hpp
+index 1fc1dbe..5f42494 100644
+--- a/SU2_CFD/include/variables/CTurbSSTVariable.hpp
++++ b/SU2_CFD/include/variables/CTurbSSTVariable.hpp
+@@ -45,6 +45,7 @@ protected:
+   VectorType F2;    /*!< \brief Menter blending function for blending of k-w and k-eps. */
+   VectorType CDkw;  /*!< \brief Cross-diffusion. */
+   SST_ParsedOptions sstParsedOptions;
++  bool kw06 = false;  /*!< \brief turbmom patch 0002: KIND_TURB_MODEL= KW2006 (no blending, F1 = 1, F2 = 0). */
+ public:
+   /*!
+    * \brief Constructor of the class.
+diff --git a/SU2_CFD/src/drivers/CDriver.cpp b/SU2_CFD/src/drivers/CDriver.cpp
+index 5bdeb9c..08d9638 100644
+--- a/SU2_CFD/src/drivers/CDriver.cpp
++++ b/SU2_CFD/src/drivers/CDriver.cpp
+@@ -1213,6 +1213,7 @@ void CDriver::InstantiateTurbulentNumerics(unsigned short nVar_Turb, int offset,
+       spalart_allmaras = true;
+       break;
+     case TURB_MODEL::SST:
++    case TURB_MODEL::KW2006:  /* turbmom patch 0002: same classes, Wilcox 2006 branch selected inside them */
+       menter_sst = true;
+       break;
+   }
+diff --git a/SU2_CFD/src/output/CFlowOutput.cpp b/SU2_CFD/src/output/CFlowOutput.cpp
+index b0e16fe..c4f8ee6 100644
+--- a/SU2_CFD/src/output/CFlowOutput.cpp
++++ b/SU2_CFD/src/output/CFlowOutput.cpp
+@@ -2819,6 +2819,9 @@ void CFlowOutput::WriteForcesBreakdown(const CConfig* config, const CSolver* flo
+           else
+             file << "Menter's SST\n";
+          break;
++        case TURB_MODEL::KW2006:
++          file << "Wilcox (2006) k-omega\n";
++          break;
+       }
+       if (transition) {
+         file << "Transition model: ";
+diff --git a/SU2_CFD/src/solvers/CBaselineSolver.cpp b/SU2_CFD/src/solvers/CBaselineSolver.cpp
+index 09828bf..ed39f07 100644
+--- a/SU2_CFD/src/solvers/CBaselineSolver.cpp
++++ b/SU2_CFD/src/solvers/CBaselineSolver.cpp
+@@ -429,7 +429,7 @@ void CBaselineSolver::LoadRestart(CGeometry **geometry, CSolver ***solver, CConf
+ 
+         if (turb_model == TURB_MODEL::SA) {
+           index++;
+-        } else if (turb_model == TURB_MODEL::SST) {
++        } else if (TurbModelFamily(turb_model) == TURB_FAMILY::KW) {
+           index+=2;
+         }
+ 
+diff --git a/SU2_CFD/src/solvers/CTurbSSTSolver.cpp b/SU2_CFD/src/solvers/CTurbSSTSolver.cpp
+index 86f8bc0..e7d7e3f 100644
+--- a/SU2_CFD/src/solvers/CTurbSSTSolver.cpp
++++ b/SU2_CFD/src/solvers/CTurbSSTSolver.cpp
+@@ -111,6 +111,18 @@ CTurbSSTSolver::CTurbSSTSolver(CGeometry *geometry, CConfig *config, unsigned sh
+     constants[10] = 10.0; // production limiter constant
+   }
+ 
++  if (config->GetKind_Turb_Model() == TURB_MODEL::KW2006) {
++    /*--- turbmom patch 0002: Wilcox (2006) k-omega constants (Wilcox, Turbulence Modeling for CFD, 3rd ed., 2006;
++     *    NASA TMR wilcox.html "Wilcox2006"). Set 1 and set 2 are equal, so any F1 gives the same values. ---*/
++    constants[0] = constants[1] = 0.6;          // sigma_k (sigma*)
++    constants[2] = constants[3] = 0.5;          // sigma_omega (sigma)
++    constants[4] = constants[5] = 0.0708;       // beta_0 (also used in the smooth-wall omega BC)
++    constants[6] = 0.09;                        // beta*
++    constants[7] = 7.0 / 8.0;                   // C_lim (stress limiter); slot of SST's a1
++    constants[8] = constants[9] = 13.0 / 25.0;  // gamma (Wilcox's alpha)
++    constants[10] = 20.0;                       // k-production limiter, used only with KW2006_KLIM= YES
++  }
++
+   /*--- Far-field flow state quantities and initialization. ---*/
+   su2double rhoInf, *VelInf, muLamInf, Intensity, viscRatio, muT_Inf;
+ 
+@@ -245,6 +257,18 @@ void CTurbSSTSolver::Postprocessing(CGeometry *geometry, CSolver **solver_contai
+     const su2double kine = nodes->GetSolution(iPoint,0);
+     const su2double omega = nodes->GetSolution(iPoint,1);
+ 
++    if (config->GetKind_Turb_Model() == TURB_MODEL::KW2006) {
++      /*--- turbmom patch 0002, Wilcox (2006) stress limiter: mu_t = rho k / max(omega, C_lim sqrt(2 Sbar:Sbar / beta*)),
++       *    Sbar = S - (1/3) div(u) I, so 2 Sbar:Sbar = StrainMag^2 - (2/3) div(u)^2 (StrainMag = sqrt(2 S:S)). ---*/
++      const auto& gradV = flowNodes->GetGradient_Primitive(iPoint);
++      su2double diverg = 0.0;
++      for (unsigned short iDim = 0; iDim < nDim; iDim++) diverg += gradV[1 + iDim][iDim];
++      const su2double Sbar2 = max(0.0, pow(flowNodes->GetStrainMag(iPoint), 2) - 2.0 / 3.0 * diverg * diverg);
++      const su2double omega_hat = max(omega, a1 * sqrt(Sbar2 / constants[6]));
++      nodes->SetmuT(iPoint, max(0.0, rho * kine / omega_hat));
++      continue;
++    }
++
+     const auto& eddy_visc_var = sstParsedOptions.version == SST_OPTIONS::V1994 ? VorticityMag : StrainMag;
+     const su2double muT = max(0.0, rho * a1 * kine / max(a1 * omega, eddy_visc_var * F2));
+ 
+diff --git a/SU2_CFD/src/variables/CTurbSSTVariable.cpp b/SU2_CFD/src/variables/CTurbSSTVariable.cpp
+index a0a0866..5346633 100644
+--- a/SU2_CFD/src/variables/CTurbSSTVariable.cpp
++++ b/SU2_CFD/src/variables/CTurbSSTVariable.cpp
+@@ -33,6 +33,7 @@ CTurbSSTVariable::CTurbSSTVariable(su2double kine, su2double omega, su2double mu
+   : CTurbVariable(npoint, ndim, nvar, config) {
+ 
+   sstParsedOptions = config->GetSSTParsedOptions();
++  kw06 = (config->GetKind_Turb_Model() == TURB_MODEL::KW2006);
+ 
+   for(unsigned long iPoint=0; iPoint<nPoint; ++iPoint)
+   {
+@@ -63,6 +64,20 @@ void CTurbSSTVariable::SetBlendingFunc(unsigned long iPoint, su2double val_visco
+   AD::SetPreaccIn(Solution[iPoint], nVar);
+   AD::SetPreaccIn(Gradient[iPoint], nVar, nDim);
+ 
++  if (kw06) {
++    /*--- turbmom patch 0002, Wilcox (2006): one constant set everywhere (F1 = 1, F2 = 0). CDkw holds
++     *    rho/omega grad(k).grad(omega) for output only; the model's cross diffusion is in the source term. ---*/
++    CDkw(iPoint) = 0.0;
++    for (unsigned long iDim = 0; iDim < nDim; iDim++)
++      CDkw(iPoint) += Gradient(iPoint,0,iDim)*Gradient(iPoint,1,iDim);
++    CDkw(iPoint) *= val_density/Solution(iPoint,1);
++    F1(iPoint) = 1.0;
++    F2(iPoint) = 0.0;
++    AD::SetPreaccOut(F1(iPoint)); AD::SetPreaccOut(F2(iPoint)); AD::SetPreaccOut(CDkw(iPoint));
++    AD::EndPreacc();
++    return;
++  }
++
+   /*--- Cross diffusion ---*/
+ 
+   CDkw(iPoint) = 0.0;

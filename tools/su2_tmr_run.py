@@ -1,6 +1,6 @@
 """Run SU2 on the NASA TMR 2-D zero-pressure-gradient flat plate (VERIF/2DZP) and write a committed summary.
 
-    python tools/su2_tmr_run.py --model sa|sa-noft2|sst --grid 35|69|137|273|545 [--np 4] [--chunk 1000]
+    python tools/su2_tmr_run.py --model sa|sa-noft2|sst|kw06 --grid 35|69|137|273|545 [--np 4] [--chunk 1000]
                                 [--maxiter 60000] [--cfl 400] [--su2 DIR] [--rundir DIR] [--out DIR]
 
 Case (TMR flatplate.html, BC sketch and SA/SST pages): M = 0.2, Re = 5e6 per unit length, T = 540 R = 300 K,
@@ -18,6 +18,9 @@ Models:
             production P = mu_t Omega^2 and the 2/3 rho k term dropped = TMR SST-Vm (flatplate_sst.html).
             Freestream: k = 9e-9 a^2 and omega = 1e-6 rho a^2 / mu (TMR), i.e. Tu = sqrt(k/1.5)/U = 0.0387298 %
             and mu_t/mu = 0.009.
+  kw06      KIND_TURB_MODEL= KW2006, KW2006_KLIM= YES: Wilcox (2006) k-omega with stress limiter and cross diffusion,
+            in the m form (P = mu_t S^2, 2/3 rho k dropped) with the k-production limiter = TMR Wilcox2006-klim-m
+            (flatplate_w06.html). Needs a build with tools/su2_patches/0002-wilcox2006-komega.patch. Freestream as sst.
 Numerics (as TMR's codes where SU2 has the option): Roe, MUSCL (2nd order) for the mean flow without limiter, first
 order upwind for the turbulence model, implicit Euler, weighted least-squares gradients.
 
@@ -72,6 +75,9 @@ def config(model, mesh, chunk, cfl, restart_in):
         "sst": ("KIND_TURB_MODEL= SST\nSST_OPTIONS= V1994m, VORTICITY\n"
                 f"FREESTREAM_TURBULENCEINTENSITY= {math.sqrt(9e-9 / 1.5) / MACH:.10g}\n"
                 "FREESTREAM_TURB2LAMVISCRATIO= 0.009"),
+        "kw06": ("KIND_TURB_MODEL= KW2006\nKW2006_KLIM= YES\n"
+                 f"FREESTREAM_TURBULENCEINTENSITY= {math.sqrt(9e-9 / 1.5) / MACH:.10g}\n"
+                 "FREESTREAM_TURB2LAMVISCRATIO= 0.009"),
     }[model]
     return f"""% written by tools/su2_tmr_run.py: TMR VERIF/2DZP, model {model}
 SOLVER= RANS
@@ -161,14 +167,14 @@ def write_init_from_coarse(coarse_restart, fine_mesh_grid, model, out):
     Writes a compact SU2 binary restart (coordinates + solution fields only)."""
     import numpy as np
     hdr, names, d = read_restart(coarse_restart)
-    nsol = {"sa": 5, "sa-noft2": 5, "sst": 6}[model]          # rho, rhou, rhov, rhoE + nu~ | k, omega
+    nsol = {"sa": 5, "sa-noft2": 5, "sst": 6, "kw06": 6}[model]          # rho, rhou, rhov, rhoE + nu~ | k, omega
     keep = names[:2 + nsol]
     ni_f, nj_f = fine_mesh_grid
     ni_c, nj_c = (ni_f + 1) // 2, (nj_f + 1) // 2
     if d.shape[0] != ni_c * nj_c:
         raise ValueError("coarse restart is not the nested coarse grid")
     c = d[:, :2 + nsol].reshape(nj_c, ni_c, 2 + nsol).copy()
-    if model == "sst":
+    if model in ("sst", "kw06"):
         c[..., -1] = np.log(c[..., -1])
     xc, yc = c[0, :, 0], c[:, 0, 1]
     xf = np.loadtxt(os.path.join(os.path.dirname(__file__), "..", "data/tmr_flatplate/grid_545x385_x.txt"))
@@ -185,7 +191,7 @@ def write_init_from_coarse(coarse_restart, fine_mesh_grid, model, out):
         + c[kj + 1][:, ki] * wj[:, None, None] * (1 - wi)[None, :, None] \
         + c[kj + 1][:, ki + 1] * wj[:, None, None] * wi[None, :, None]
     a[..., 0], a[..., 1] = xf[None, :], yf[:, None]
-    if model == "sst":
+    if model in ("sst", "kw06"):
         a[..., -1] = np.exp(a[..., -1])
     a = a.reshape(ni_f * nj_f, 2 + nsol)
     h = hdr.copy()
@@ -212,7 +218,7 @@ def wall_cf(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", required=True, choices=["sa", "sa-noft2", "sst"])
+    ap.add_argument("--model", required=True, choices=["sa", "sa-noft2", "sst", "kw06"])
     ap.add_argument("--grid", required=True, type=int, choices=sorted(GRIDS))
     ap.add_argument("--np", type=int, default=4)
     ap.add_argument("--chunk", type=int, default=1000)
