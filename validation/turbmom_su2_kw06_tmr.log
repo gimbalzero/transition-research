@@ -21,33 +21,51 @@ K1 -> PASS
     69   1000  11.26 2.68837325e-03    +1.3969    +0.7025 2.83296928e-03    +0.1484    +1.7561
    137   2000  11.09 2.70146790e-03    +0.3709    +0.2748 2.86013202e-03    -0.4516    +0.5832
    273   3000   9.74 2.71149004e-03    +0.1461    +0.0292 2.87899550e-03    -0.5871    -0.0463
+   545   3000   9.75 2.71701534e-03    +0.0704    -0.0252 2.88991972e-03    -0.4510    -0.1985
 K2 grid 35: V2a: rms[Rho] down 10 orders
 K2 grid 69: V2a: rms[Rho] down 10 orders
 K2 grid 137: V2a: rms[Rho] down 10 orders
 K2 grid 273: V2b: Cf(0.97) relative change < 1e-7 over the last 1000 iterations
+K2 grid 545: V2b: Cf(0.97) relative change < 1e-7 over the last 1000 iterations
 K2 -> PASS
-K3 needs grids (545, 273): have [35, 69, 137, 273]
-K3 -> FAIL
+K3 Cf(0.97) grid 545 vs CFL3D: +0.0704 % (limit 2.0) -> PASS
+K3 Cf(0.97) grid 545 vs FUN3D: -0.0252 % (limit 2.0) -> PASS
+K3 Cf(0.97) grid 273 vs CFL3D: +0.1461 % (limit 2.0) -> PASS
+K3 Cf(0.97) grid 273 vs FUN3D: +0.0292 % (limit 2.0) -> PASS
+K3 Cf(0.97) SU2 273 vs 545: -0.2034 % (limit 2.0) -> PASS
+K3 CD grid 545 vs CFL3D: -0.4510 % (limit 2.0) -> PASS
+K3 CD grid 545 vs FUN3D: -0.1985 % (limit 2.0) -> PASS
+K3 CD grid 273 vs CFL3D: -0.5871 % (limit 2.0) -> PASS
+K3 CD grid 273 vs FUN3D: -0.0463 % (limit 2.0) -> PASS
+K3 CD SU2 273 vs 545: -0.3780 % (limit 2.0) -> PASS
+K3 -> PASS
+Reading Cf(0.97) Richardson (545, 273, 137): SU2 p = 0.859, f_ext = 2.72380432e-03; CFL3D p = 1.084, f_ext = 2.72185936e-03; FUN3D p = 1.248, f_ext = 2.72279394e-03
+Reading CD Richardson (545, 273, 137): SU2 p = 0.788, f_ext = 2.90495121e-03; CFL3D p = 1.707, f_ext = 2.90610658e-03; FUN3D p = 1.262, f_ext = 2.90664648e-03
 
 === K4 C_f(Re_theta) against the in-house k-omega 2006 march (V10, step R4)
- Re_theta  in-house R4      SU2 273 vs in-house %   TMR CFL3D SU2 fine vs TMR %
-     3969 3.122843e-03 3.091505e-03       -1.0035 3.10134e-03              +nan
-     4061 3.108264e-03 3.077608e-03       -0.9863 3.08732e-03              +nan
-     6000 2.874562e-03 2.854305e-03       -0.7047 2.86181e-03              +nan
-    10000 2.609712e-03 2.598167e-03       -0.4424 2.60333e-03              +nan
-    14000 2.457385e-03 2.449306e-03       -0.3288 2.45576e-03              +nan
-K4 -> FAIL
+ Re_theta  in-house R4      SU2 545 vs in-house %      SU2 273 vs in-house %   TMR CFL3D SU2 fine vs TMR %
+     3969 3.122843e-03 3.100455e-03       -0.7169 3.091505e-03       -1.0035 3.10134e-03           -0.0284
+          SU2 273 vs 545: -0.2887 % (limit 2.0) -> PASS
+     4061 3.108264e-03 3.086472e-03       -0.7011 3.077608e-03       -0.9863 3.08732e-03           -0.0275
+          SU2 273 vs 545: -0.2872 % (limit 2.0) -> PASS
+     6000 2.874562e-03 2.861599e-03       -0.4510 2.854305e-03       -0.7047 2.86181e-03           -0.0074
+          SU2 273 vs 545: -0.2549 % (limit 2.0) -> PASS
+    10000 2.609712e-03 2.603551e-03       -0.2361 2.598167e-03       -0.4424 2.60333e-03           +0.0085
+          SU2 273 vs 545: -0.2068 % (limit 2.0) -> PASS
+    14000 2.457385e-03 2.454251e-03       -0.1275 2.449306e-03       -0.3288 2.45576e-03           -0.0615
+          SU2 273 vs 545: -0.2015 % (limit 2.0) -> PASS
+K4 -> PASS
 
-Reading Cf(x) grid 273 vs CFL3D, 0.01 <= x <= 1.95: 217 nodes, mean -0.423 %, max |diff| 6.612 % at x = 0.0101
-Reading Cf(x) grid 273 vs CFL3D, 0.1 <= x <= 1.9: 175 nodes, mean -0.075 %, max |diff| 0.218 % at x = 1.8926
-Reading Cf(x) grid 273 vs FUN3D, 0.01 <= x <= 1.95: 217 nodes, mean -0.542 %, max |diff| 2.398 % at x = 0.0162
-Reading Cf(x) grid 273 vs FUN3D, 0.1 <= x <= 1.9: 175 nodes, mean -0.353 %, max |diff| 0.729 % at x = 0.1006
-Reading max mu_t/mu_inf at x = 0.97, grid 273: SU2 268.7692, TMR CFL3D 267.3558 (+0.529 %)
-Reading max mu_t/mu_inf at x = 0.97, grid 273: SU2 268.7692, TMR FUN3D 267.7982 (+0.363 %)
-Reading u+ at y+ = 30, x = 0.97, grid 273: SU2 12.8385, TMR CFL3D 12.8023 (+0.283 %)
-Reading u+ at y+ = 100, x = 0.97, grid 273: SU2 16.5289, TMR CFL3D 16.4914 (+0.228 %)
-Reading u+ at y+ = 1000, x = 0.97, grid 273: SU2 23.0797, TMR CFL3D 23.0427 (+0.161 %)
-Reading wall time: 35: 6 s on 1 rank(s), 69: 27 s on 1 rank(s), 137: 254 s on 1 rank(s), 273: 2485 s on 1 rank(s) (wall time)
+Reading Cf(x) grid 545 vs CFL3D, 0.01 <= x <= 1.95: 434 nodes, mean -0.034 %, max |diff| 5.680 % at x = 0.0101
+Reading Cf(x) grid 545 vs CFL3D, 0.1 <= x <= 1.9: 349 nodes, mean +0.217 %, max |diff| 0.520 % at x = 0.1438
+Reading Cf(x) grid 545 vs FUN3D, 0.01 <= x <= 1.95: 434 nodes, mean -0.157 %, max |diff| 1.291 % at x = 0.0152
+Reading Cf(x) grid 545 vs FUN3D, 0.1 <= x <= 1.9: 349 nodes, mean -0.062 %, max |diff| 0.212 % at x = 0.1006
+Reading max mu_t/mu_inf at x = 0.97, grid 545: SU2 268.0880, TMR CFL3D 267.3558 (+0.274 %)
+Reading max mu_t/mu_inf at x = 0.97, grid 545: SU2 268.0880, TMR FUN3D 267.7982 (+0.108 %)
+Reading u+ at y+ = 30, x = 0.97, grid 545: SU2 12.7962, TMR CFL3D 12.8023 (-0.047 %)
+Reading u+ at y+ = 100, x = 0.97, grid 545: SU2 16.4828, TMR CFL3D 16.4914 (-0.052 %)
+Reading u+ at y+ = 1000, x = 0.97, grid 545: SU2 23.0335, TMR CFL3D 23.0427 (-0.040 %)
+Reading wall time: 35: 6 s on 1 rank(s), 69: 27 s on 1 rank(s), 137: 254 s on 1 rank(s), 273: 2485 s on 1 rank(s), 545: 11712 s on 1 rank(s) (wall time)
 
 === Reading R11: 3-D extruded plate (69x49 x 3 planes, patched build) against 2-D (KW2006: same build; SST: the committed 4-rank conda-forge run of the SA/SST audit)
 kw06: 3-D 2000 iterations, rms[Rho] down 10.937 orders; Cf(0.97) per z plane vs 2-D: -2.03e-08 %, -2.02e-08 %, -2.03e-08 %; CD vs 2-D: -4.32e-08 %
@@ -58,4 +76,4 @@ kw06: INC 1290 iterations, rms[P] down 9.432 orders; Cf(0.97) 2.715883e-03 (+1.0
 sst: INC 2557 iterations, rms[P] down 9.222 orders; Cf(0.97) 2.687251e-03 (+1.136 % vs compressible), CD 2.818605e-03 (+1.184 %)
 
 SUMMARY
-K1 bit-identity PASS; K2 convergence PASS; K3 TMR FAIL; K4 in-house FAIL
+K1 bit-identity PASS; K2 convergence PASS; K3 TMR PASS; K4 in-house PASS
