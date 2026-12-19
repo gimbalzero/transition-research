@@ -3,6 +3,25 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-19, about 08:50 UTC (eighteenth entry; covers 04:50 to now)
+
+1. **Movement.** None. Headline, never-seen counts and held-out score unchanged. Infrastructure moved: Wilcox k-ω 2006
+   runs in SU2 (patch 0002; S-A and SST byte-identical; TMR plate C_f(0.97) +0.07% vs CFL3D on the 545 grid; in-house
+   k-ω within 0.72%), so both reference columns can be scored in SU2. The nightly runner drift is closed: 5 defects
+   fixed, 12 machine-class drifts handled by class references, a new check_repo rule for stale logs.
+2. **Negatives in a row.** No new physics tested this period. Errata on three old results: R21's N = 0.25 claim and
+   R29's r_c < gap claim withdrawn, R30's "+6% at Re ≥ 20000" narrowed to the 40000/87000 rows (all rested on
+   unconverged inner solves). None was on the bar.
+3. **Due for change.** The separated family is blocked on the owner's call (entry 17): prior art and Xiao
+   re-extraction before a foundation decision. Nothing benched.
+4. **The frame.** With k-ω 2006 and S-A both in SU2, the v8 port (every row re-set in SU2, in 1-D, 2-D and 3-D, for
+   all columns) is unblocked for the references. The Principle's own SU2 path exists only through the USER hook stub;
+   porting it is the larger piece.
+5. **Recommendation.** (a) The entry-17 recommendation stands (prior art plus Xiao re-extraction, then the foundation
+   question). (b) Start the v8 SU2 port with the reference columns on the wall rows, where both are now verified,
+   while the Principle's SU2 port is planned on paper. **Owner notice:** no new rule has moved the bar or the
+   held-out score for five reviews.
+
 ## 2026-12-19, about 04:50 UTC (seventeenth entry; covers 00:50 to now)
 
 1. **Movement.** None. R117 (D86 lobe-end anchor) is verified PASS as a record (two judge audits upheld with limits,
