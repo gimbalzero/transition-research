@@ -152,7 +152,9 @@ benchmark row, and every row must run in 1D, 2D and 3D.
 - Transition: `KIND_TRANS_MODEL= LM` (Langtry-Menter, with SA or SST).
 - Hybrid RANS/LES: `SA_DES`, `SA_DDES`, `SA_ZDES`, `SA_EDDES`.
 - LES sub-grid models (`IMPLICIT_LES`, `SMAGORINSKY`, `WALE`, `VREMAN`): FEM-DG solver only.
-- **Wilcox k-ω 2006 is NOT among them.** There is also no k-ε and no algebraic model. SST-V1994m is Menter's model,
+- **Wilcox k-ω 2006 is NOT among them** in SU2 8.5.0 itself. Update 2026-12-19: patch 0002 adds it as
+  `KIND_TURB_MODEL= KW2006` (with `KW2006_KLIM`); verified against TMR and our in-house march, S-A and SST byte-identical
+  ([solver_audit/su2_kw06.md](solver_audit/su2_kw06.md)). The original plan follows. There is also no k-ε and no algebraic model. SST-V1994m is Menter's model,
   not Wilcox's. The k-ω (2006) reference column therefore needs a port. It would be a new `TURB_MODEL` in the KW family
   that reuses `CTurbSSTSolver`'s two-equation plumbing with Wilcox's constants, stress limiter and cross-diffusion: a
   patch of a few hundred lines, judged against our 1D k-ω 2006 cells at the 0.5% referee level. Until it is ported,
