@@ -1,0 +1,63 @@
+ML own [today c=1.118, n 200001]: h' 0.034651; l_c/theta 0.63461; delta_om/theta 4.84371; G=dl_c/dt/dU 0.007767; d delta_om/dt/dU 0.059284; F(zf) 1.000000
+ML own [today c=1.118, n 400001]: h' 0.034651; l_c/theta 0.63461; delta_om/theta 4.84371; G=dl_c/dt/dU 0.007767; d delta_om/dt/dU 0.059284; F(zf) 1.000000
+ML own [D86 c'=1.236, n 200001]: h' 0.059436; l_c/theta 0.74260; delta_om/theta 5.81667; G=dl_c/dt/dU 0.014729; d delta_om/dt/dU 0.115372; F(zf) 1.000000
+ML own [D86 c'=1.236, n 400001]: h' 0.059436; l_c/theta 0.74260; delta_om/theta 5.81667; G=dl_c/dt/dU 0.014729; d delta_om/dt/dU 0.115372; F(zf) 1.000000
+
+Per-flow fits over 0.1 <= xi/L_b <= 0.75 (lengths over H, or c for the hump)
+  D&S alpha 0 xi 1.000: l_pk 0.0383 delta_om 0.4767 dU/Uc 2.144
+  D&S alpha 0 xi 1.500: l_pk 0.0482 delta_om 0.6358 dU/Uc 2.381
+  D&S alpha 0 xi 2.000: l_pk 0.0585 delta_om 0.7708 dU/Uc 2.605
+  D&S alpha 0 xi 2.500: l_pk 0.0724 delta_om 0.9194 dU/Uc 2.872
+  D&S alpha 0 xi 3.000: l_pk 0.0884 delta_om 0.9803 dU/Uc 2.990
+  D&S alpha 0 xi 4.000: l_pk 0.0970 delta_om 1.0194 dU/Uc 2.839
+D&S alpha 0 [sharp, 6 stations, <dU/Uc> 2.638]: l: a 0.0184 b 0.0209 (se 0.0019) beta_l 0.0079; om: a 0.3671 b 0.1857 (se 0.0334) beta_om 0.0704
+    reported only: beta/own today: l 1.02, om 1.19; beta/own D86: l 0.54, om 0.61
+  D&S alpha 6 xi 1.000: l_pk 0.0396 delta_om 0.4830 dU/Uc 1.783
+  D&S alpha 6 xi 1.500: l_pk 0.0534 delta_om 0.6579 dU/Uc 2.090
+  D&S alpha 6 xi 2.000: l_pk 0.0581 delta_om 0.8022 dU/Uc 2.390
+  D&S alpha 6 xi 3.000: l_pk 0.0817 delta_om 1.1531 dU/Uc 2.723
+  D&S alpha 6 xi 4.000: l_pk 0.1017 delta_om 1.1606 dU/Uc 2.745
+  D&S alpha 6 xi 5.000: l_pk 0.1194 delta_om 1.2561 dU/Uc 2.576
+  D&S alpha 6 xi 6.000: l_pk 0.1366 delta_om 1.4380 dU/Uc 2.211
+D&S alpha 6 [sharp, 7 stations, <dU/Uc> 2.360]: l: a 0.0220 b 0.0194 (se 0.0005) beta_l 0.0082; om: a 0.4182 b 0.1788 (se 0.0241) beta_om 0.0758
+    reported only: beta/own today: l 1.06, om 1.28; beta/own D86: l 0.56, om 0.66
+  hump xi 0.136: l_pk 0.0046 delta_om 0.0401 dU/Uc 2.521
+  hump xi 0.234: l_pk 0.0084 delta_om 0.0655 dU/Uc 3.196
+hump [smooth, 2 stations, <dU/Uc> 2.859]: l: a -0.0006 b 0.0383 (se nan) beta_l 0.0134; om: a 0.0053 b 0.2569 (se nan) beta_om 0.0899
+    reported only: beta/own today: l 1.72, om 1.52; beta/own D86: l 0.91, om 0.78
+  curved step xi 0.393: l_pk 0.0119 delta_om 0.1195 dU/Uc 2.150
+  curved step xi 0.483: l_pk 0.0152 delta_om 0.1430 dU/Uc 2.189
+  curved step xi 0.590: l_pk 0.0200 delta_om 0.1757 dU/Uc 2.212
+  curved step xi 0.679: l_pk 0.0242 delta_om 0.2058 dU/Uc 2.219
+  curved step xi 0.786: l_pk 0.0294 delta_om 0.2459 dU/Uc 2.224
+  curved step xi 0.893: l_pk 0.0351 delta_om 0.2875 dU/Uc 2.228
+  curved step xi 0.983: l_pk 0.0396 delta_om 0.3227 dU/Uc 2.235
+  curved step xi 1.090: l_pk 0.0449 delta_om 0.3675 dU/Uc 2.246
+  curved step xi 1.179: l_pk 0.0491 delta_om 0.4037 dU/Uc 2.261
+  curved step xi 1.286: l_pk 0.0546 delta_om 0.4471 dU/Uc 2.286
+  curved step xi 1.393: l_pk 0.0591 delta_om 0.4922 dU/Uc 2.320
+  curved step xi 1.483: l_pk 0.0635 delta_om 0.5314 dU/Uc 2.350
+  curved step xi 1.590: l_pk 0.0686 delta_om 0.5814 dU/Uc 2.398
+  curved step xi 1.679: l_pk 0.0728 delta_om 0.6256 dU/Uc 2.451
+  curved step xi 1.786: l_pk 0.0772 delta_om 0.6792 dU/Uc 2.517
+  curved step xi 1.893: l_pk 0.0819 delta_om 0.7288 dU/Uc 2.563
+  curved step xi 1.983: l_pk 0.0849 delta_om 0.7618 dU/Uc 2.577
+  curved step xi 2.090: l_pk 0.0875 delta_om 0.7965 dU/Uc 2.591
+  curved step xi 2.197: l_pk 0.0911 delta_om 0.8321 dU/Uc 2.619
+  curved step xi 2.286: l_pk 0.0927 delta_om 0.8534 dU/Uc 2.614
+  curved step xi 2.393: l_pk 0.0956 delta_om 0.8775 dU/Uc 2.582
+  curved step xi 2.483: l_pk 0.0985 delta_om 0.8864 dU/Uc 2.534
+  curved step xi 2.590: l_pk 0.1021 delta_om 0.8950 dU/Uc 2.467
+curved step [smooth, 23 stations, <dU/Uc> 2.384]: l: a -0.0023 b 0.0425 (se 0.0009) beta_l 0.0178; om: a -0.0473 b 0.3902 (se 0.0076) beta_om 0.1637
+    reported only: beta/own today: l 2.29, om 2.76; beta/own D86: l 1.21, om 1.42
+  Krank hill xi 0.805: l_pk 0.0691 delta_om 0.4071 dU/Uc 2.574
+  Krank hill xi 1.805: l_pk 0.1305 delta_om 0.8657 dU/Uc 3.231
+  Krank hill xi 2.805: l_pk 0.1681 delta_om 1.0899 dU/Uc 2.853
+Krank hill [smooth, 3 stations, <dU/Uc> 2.886]: l: a 0.0332 b 0.0495 (se 0.0069) beta_l 0.0171; om: a 0.1713 b 0.3414 (se 0.0677) beta_om 0.1183
+    reported only: beta/own today: l 2.21, om 2.00; beta/own D86: l 1.16, om 1.03
+
+Q1: R_l 2.12, R_om 1.62 -> RATE
+Q2 D&S alpha 0: theta0/H 0.1496; a_l pred 0.0949 fit 0.0184 ratio 5.17; a_om pred 0.7246 fit 0.3671 ratio 1.97
+Q2 D&S alpha 6: theta0/H 0.1520; a_l pred 0.0964 fit 0.0220 ratio 4.39; a_om pred 0.7361 fit 0.4182 ratio 1.76
+Q2: O1 FAIL
+C2 verdict (screen-grade): KILLED (single closure slope cannot serve sharp and smooth separations; a type split is an R4 switch)

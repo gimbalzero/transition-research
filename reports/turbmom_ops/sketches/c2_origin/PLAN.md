@@ -81,3 +81,52 @@ Also logged, reported only (not part of the verdict): the slope ratios against t
 `c2_origin_screen.py` and its `.log` in this directory, run as
 `OMP_NUM_THREADS=1 .venv/bin/python -I reports/turbmom_ops/sketches/c2_origin/c2_origin_screen.py` from the
 repository root. The outcome is appended to this file as `## Outcome` after the run, unedited above this line.
+
+## Outcome (appended after the run, 2026-12-19; screen-grade)
+
+**Verdict: C2 KILLED (screen-grade). No derivation entry is written.** Log: `c2_origin_screen.log` (reproduced by
+`tools/verify_logs.py`; numpy 2.5.5 installed against 2.5.3 pinned, data-only screen).
+
+**Closure's own mixing layer** (today's c = 1.118; quadrature at n 200001 and 400001 agrees to every printed digit):
+l_c/θ = 0.635, δ_ω/θ = 4.84, G = 0.00777, dδ_ω/dt per ΔU = 0.0593. Under D86's c′: 0.743, 5.82, 0.01473, 0.1154.
+
+**Q1: RATE, not an origin shift.** R_l = 2.12, R_ω = 1.62 (thresholds: shift ≤ 1.3, rate ≥ 1.6).
+
+| Flow | type | stations | β_l / own (today) | β_ω / own (today) | fitted a_l |
+|---|---|---|---|---|---|
+| D&S α 0 | sharp | 6 | 1.02 | 1.19 | 0.018 H |
+| D&S α 6 | sharp | 7 | 1.06 | 1.28 | 0.022 H |
+| hump | smooth | 2 | 1.72 | 1.52 | ≈ 0 |
+| curved step | smooth | 23 | 2.29 | 2.76 | ≈ 0 |
+| Krank hill | smooth | 3 | 2.21 | 2.00 | 0.033 H |
+
+The smooth layers grow faster in slope, with intercepts at or near zero; no shift of the origin can produce that.
+The prediction (RATE, R_l 2.0-2.5) held; R_ω landed at the low end of the predicted 1.5-2.5.
+
+**Q2: O1 FAILS.** The momentum-thickness virtual origin over-predicts both intercepts: a_l 5.2× (α 0) and 4.4× (α 6),
+a_ω 2.0× and 1.8×. Predicted "fails high, ratio about 3"; it failed high, by more on l and less on δ_ω.
+
+**Disclosed limits.**
+- R_ω = 1.62 is 0.02 above the RATE line. A post hoc window sensitivity (`c2_origin_sensitivity.py` / `.log`,
+  reported only, written after the verdict) gives R_l 1.76-2.18 and R_ω 1.57-1.76 over five windows; one window
+  ([0.1, 0.6]) reads MIXED (R_ω 1.57). In **no** window is either ratio near the shift threshold of 1.3, and O1 fails
+  in every case, so the conclusion "no derivation" does not depend on the window: under MIXED the frozen outcome is
+  PARKED, which also writes no derivation.
+- The frozen window left the hump with two stations (x/c 1.0 sits at ξ/L_b 0.753), so its slope has no standard error.
+- δ_ω on the sharp step flattens from x/H ≈ 3 (bubble confinement), which lowers the sharp β_ω in the wider windows.
+- ξ is measured along x on the curved walls of the hill and curved step.
+- Every flow was already SEEN by the inventor; this is a sketch-lane screen, never evidence.
+
+**What this kills, worded "of the forms examined".** A separated-layer length bound whose slope is one closure's own
+mixing-layer growth rate per ΔU/U_c, with a virtual origin from the incoming momentum thickness, cannot serve sharp-lip
+and smooth (pressure-induced) separations together: their normalised growth rates differ by a factor of about 1.6-2.2
+on both l_pk and δ_ω, and the difference is a rate, not an origin offset. Matching both needs either a growth rate that
+depends on a declared flow quantity which separates the two families (not identified here), or a separation-type split,
+which R4 forbids. The momentum-thickness virtual origin is also not the sharp-lip offset (2-5× too large).
+
+**What survives as fact (screen-grade).** Sharp-lip layers grow l_pk at the closure's own mixing-layer slope within
+2-6% (today's c); smooth separations at 1.7-2.3× that slope. Under D86's c′ the smooth flows sit at 0.9-1.2× and the
+sharp ones at 0.54-0.56×, so neither closure serves both. The open question for the coordinator: what declared flow
+quantity sets the separated layer's growth rate (candidates seen in the prior art: δ_e/h of the incoming layer, the
+pressure gradient at and after detachment, flapping or unsteady detachment on smooth walls; Simpson 1996, Stella et
+al. 2018, Simmons et al. 2024).
