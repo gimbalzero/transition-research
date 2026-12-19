@@ -20,3 +20,16 @@ def case(name):
     if "columns" in r:
         c = r.pop("columns"); r["columns"] = [dict(zip(("x", "y", "U", "V", "uu", "vv", "ww", "uv", "diss"), c[c[:, 0] == q][:, 1:].T)) for q in range(21)]
     return r
+_N = None
+def case_near(name):
+    """Columns near detachment (derived_near.npz, make_derived.py --near): Lx, p_near (wall line at y_wall + 0.02 H),
+    up (5 dicts, k = 1..5 at x_sep - k L/20) and near (dense list, every grid column with -dx <= xi <= 0.1 L + dx);
+    each column dict: k or j, xi (= x - x_sep, periodic), x, y, U, V, uu, vv, ww, uv, diss, p."""
+    global _N
+    if _N is None: _N = np.load(HERE / "derived_near.npz")
+    r = {k.split("__")[1]: _N[k] for k in _N.files if k.startswith(name + "__")}
+    if not r: return None
+    r["Lx"] = float(r["Lx"]); keys = ("tag", "xi", "x", "y", "U", "V", "uu", "vv", "ww", "uv", "diss", "p")
+    for src, dst in (("up_columns", "up"), ("near_columns", "near")):
+        c = r.pop(src); r[dst] = [dict(zip(keys, c[c[:, 0] == q].T)) for q in np.unique(c[:, 0])]
+    return r

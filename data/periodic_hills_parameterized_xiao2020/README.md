@@ -32,7 +32,15 @@ For each case:
 - x_prev_reat: the end of the last negative region before separation, going backward around the period.
 - 21 columns at x_sep + k·L/20 (k = 0…20), each with y, U, V, uu, vv, ww, uv and dissipation (fluid points only).
 
-Readers: `read_phx.py` (`cases()`, `case(name)`). Checks: `check_phx.py` / `.log`.
+**Near-detachment columns (added 2026-12-19, `derived_near.npz`).** `python -I make_derived.py --near` (log
+`make_derived_near.log`) recomputes every array of `derived.npz`, checks them identical to the committed file (they
+are: 319 arrays) and does not rewrite it; it writes `derived_near.npz` with, per case with a bubble: the period `Lx`;
+`p_near`, p_mean at y_wall + 0.02 H along the wall line; five upstream columns at x_sep - k·L/20 (k = 1…5, nearest grid
+column, periodic wrap); and every grid column with -dx ≤ x - x_sep ≤ 0.1 L + dx (7-41 per case). Each column carries
+y, U, V, uu, vv, ww, uv, dissipation and p (fluid points only) and its signed distance xi = x - x_sep. The zip was
+re-downloaded on 2026-12-19 from the same URL; sha256 matched the value above. Reader: `read_phx.case_near(name)`.
+
+Readers: `read_phx.py` (`cases()`, `case(name)`, `case_near(name)`). Checks: `check_phx.py` / `.log`.
 
 **Checks** (`check_phx.log`):
 - ∫U dy is constant over every case's 21 columns.

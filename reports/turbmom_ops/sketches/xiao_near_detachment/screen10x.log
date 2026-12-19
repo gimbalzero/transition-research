@@ -1,0 +1,32 @@
+screen10.py rerun unchanged; output identical to committed screen10.log: True
+Xiao main bubbles at k = 1 (xi/L_b = -0.05): flow | ratio_l | rho_uv up | tau* up
+  X alph05-10071-2024    1.39 0.504 0.02964   (xi/L_b -0.050)
+  X alph075-80355-3036   1.67 0.429 0.01293   (xi/L_b -0.050)
+  X alph10-12-2024       1.78 0.375 0.00801   (xi/L_b -0.050)
+  X alph10-12-3036       2.20 0.167 0.00340   (xi/L_b -0.051)
+  X alph10-12-4048       2.15 0.448 0.00880   (xi/L_b -0.049)
+  X alph10-6-2024        2.03 0.312 0.01023   (xi/L_b -0.049)
+  X alph10-6-3036        2.07 0.384 0.01178   (xi/L_b -0.049)
+  X alph10-6-4048        2.12 0.397 0.00985   (xi/L_b -0.049)
+  X alph10-9-2024        2.10 0.380 0.00893   (xi/L_b -0.051)
+  X alph10-9-3036        2.33 0.407 0.01005   (xi/L_b -0.050)
+  X alph10-9-4048        2.26 0.417 0.00972   (xi/L_b -0.051)
+  X alph125-99645-3036   2.55 0.434 0.00847   (xi/L_b -0.050)
+  X alph15-10929-2024    3.02 0.600 0.00753   (xi/L_b -0.051)
+  X alph15-10929-3036    3.04 0.530 0.00778   (xi/L_b -0.049)
+  X alph15-10929-4048    3.27 0.488 0.00708   (xi/L_b -0.050)
+  X alph15-13929-2024    2.78 0.571 0.00560   (xi/L_b -0.050)
+  X alph15-13929-3036    2.73 0.485 0.00642   (xi/L_b -0.049)
+  X alph15-13929-4048    2.66 0.424 0.00535   (xi/L_b -0.050)
+  X alph15-7929-2024     3.10 0.621 0.00981   (xi/L_b -0.050)
+  X alph15-7929-3036     3.24 0.572 0.00862   (xi/L_b -0.051)
+  X alph15-7929-4048     3.07 0.374 0.00721   (xi/L_b -0.051)
+Xiao dropped: 0 []
+Frozen bar of addendum 9 (unchanged), primary station k = 1:
+  WITH Xiao (decision, addendum 13)  n 33: Spearman(ratio_l, rho_up) +0.32 (p 0.073); (ratio_l, tau*_up) +0.29 (p 0.1) -> SET EARLY IN THE LAYER
+  WITHOUT Xiao (= screen10.log)      n 12: Spearman(ratio_l, rho_up) +0.33 (p 0.3); (ratio_l, tau*_up) +0.34 (p 0.29) -> SET EARLY IN THE LAYER
+  Xiao alone (reported only)         n 21: Spearman(ratio_l, rho_up) +0.54 (p 0.012); (ratio_l, tau*_up) -0.59 (p 0.0053) -> INHERITED
+Supplementary, k = 2 (xi/L_b = -0.10), no verdict:
+  WITH Xiao, k = 2                   n 33: Spearman(ratio_l, rho_up) +0.03 (p 0.89); (ratio_l, tau*_up) +0.16 (p 0.39) -> SET EARLY IN THE LAYER
+  Xiao alone, k = 2                  n 21: Spearman(ratio_l, rho_up) -0.10 (p 0.67); (ratio_l, tau*_up) -0.23 (p 0.32) -> SET EARLY IN THE LAYER
+Verdict (addendum 13, with Xiao): SET EARLY IN THE LAYER

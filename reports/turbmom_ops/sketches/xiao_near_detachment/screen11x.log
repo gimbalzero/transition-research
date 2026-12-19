@@ -1,0 +1,43 @@
+screen11.py rerun unchanged; output identical to committed screen11.log: True
+Xiao: flow | ratio_l | stations in [0,0.1] | Q1 | Q2 | Q4 | Q5
+  X alph05-10071-2024    1.39 | 39 | -0.111 | +2.79 | +0.006 | -1.46
+  X alph075-80355-3036   1.67 | 42 | +1.072 | +4.25 | +0.230 | +11.47
+  X alph10-12-2024       1.78 | 37 | +0.701 | +3.03 | +0.417 | +7.45
+  X alph10-12-3036       2.20 | 36 | +0.686 | +3.22 | +0.425 | +8.38
+  X alph10-12-4048       2.15 | 37 | +0.727 | +3.57 | +0.312 | +8.44
+  X alph10-6-2024        2.03 | 37 | +0.723 | +3.26 | +0.286 | +6.37
+  X alph10-6-3036        2.07 | 39 | +0.775 | +4.01 | +0.135 | +6.94
+  X alph10-6-4048        2.12 | 38 | +0.829 | +4.72 | +0.073 | +7.17
+  X alph10-9-2024        2.10 | 34 | +0.695 | +3.17 | +0.353 | +6.74
+  X alph10-9-3036        2.33 | 34 | +0.725 | +3.65 | +0.288 | +7.40
+  X alph10-9-4048        2.26 | 36 | +0.770 | +4.11 | +0.186 | +7.48
+  X alph125-99645-3036   2.55 | 32 | +0.537 | +3.02 | +0.225 | +4.49
+  X alph15-10929-2024    3.02 | 30 | +0.404 | +2.37 | +0.209 | +2.32
+  X alph15-10929-3036    3.04 | 30 | +0.411 | +2.47 | +0.160 | +2.99
+  X alph15-10929-4048    3.27 | 30 | +0.435 | +2.88 | +0.113 | +2.74
+  X alph15-13929-2024    2.78 | 32 | +0.417 | +2.11 | +0.142 | +3.35
+  X alph15-13929-3036    2.73 | 32 | +0.413 | +2.22 | +0.145 | +3.18
+  X alph15-13929-4048    2.66 | 34 | +0.431 | +2.57 | +0.131 | +3.78
+  X alph15-7929-2024     3.10 | 29 | +0.398 | +2.57 | +0.275 | +2.47
+  X alph15-7929-3036     3.24 | 30 | +0.428 | +2.88 | +0.159 | +2.53
+  X alph15-7929-4048     3.07 | 32 | +0.462 | +3.38 | +0.100 | +2.74
+
+Frozen bar of addendum 11 (unchanged): predicted sign and |rho_s| >= 0.7, n >= 5
+Q1 WITH Xiao (decision, addendum 13)    n 25 Spearman -0.17 (p 0.41) KILLED
+Q1 WITHOUT Xiao (= screen11.log)        n  4 Spearman +0.00 (p 1) UNDECIDABLE (n<5)
+Q1 Xiao alone (reported only)           n 21 Spearman -0.55 (p 0.0097) (KILLED, not a verdict)
+Q1 WITH Xiao + Coleman (reported only)  n 28 Spearman +0.14 (p 0.46) (KILLED, not a verdict)
+Q2 WITH Xiao (decision, addendum 13)    n 25 Spearman -0.15 (p 0.48) KILLED
+Q2 WITHOUT Xiao (= screen11.log)        n  4 Spearman +0.60 (p 0.4) UNDECIDABLE (n<5)
+Q2 Xiao alone (reported only)           n 21 Spearman -0.52 (p 0.016) (KILLED, not a verdict)
+Q2 WITH Xiao + Coleman (reported only)  n 28 Spearman -0.37 (p 0.055) (KILLED, not a verdict)
+Q4 WITH Xiao (decision, addendum 13)    n 29 Spearman +0.09 (p 0.65) KILLED
+Q4 WITHOUT Xiao (= screen11.log)        n  8 Spearman +0.62 (p 0.1) KILLED
+Q4 Xiao alone (reported only)           n 21 Spearman -0.26 (p 0.26) (KILLED, not a verdict)
+Q4 WITH Xiao + Coleman (reported only)  n 32 Spearman +0.30 (p 0.096) (KILLED, not a verdict)
+Q5 WITH Xiao (decision, addendum 13)    n 29 Spearman -0.31 (p 0.097) KILLED
+Q5 WITHOUT Xiao (= screen11.log)        n  8 Spearman +0.23 (p 0.59) KILLED
+Q5 Xiao alone (reported only)           n 21 Spearman -0.58 (p 0.0059) (KILLED, not a verdict)
+Q5 WITH Xiao + Coleman (reported only)  n 29 Spearman -0.31 (p 0.097) (KILLED, not a verdict)
+
+Verdicts (addendum 13, with Xiao): {'Q1': (25, -0.17, 'KILLED'), 'Q2': (25, -0.15, 'KILLED'), 'Q4': (29, 0.09, 'KILLED'), 'Q5': (29, -0.31, 'KILLED')}
