@@ -70,8 +70,9 @@ A freeze the coordinator has verified on the remote may be run without a second 
 - **Every rule and every row runs in 1-D, 2-D and 3-D**, plus whatever a row needs. A rule is written once as a
   tensor closure (R11). A 2-D or 3-D run of a flow that is 1-D on average must reproduce the 1-D answer: this
   dimension-consistency check is part of every claim.
-- **Until the rows are re-set in SU2** and re-scored as a new benchmark version, the bar keeps the in-house v6 reading
-  and says that it is in-house.
+- **Until the rows are re-set in SU2** and re-scored as a new benchmark version, the bar keeps the in-house v7 reading
+  (v6's rows and bands, with each column's calibration and never-seen rows shown, owner decision 2026-12-19) and says
+  that it is in-house.
 
 ## Two lanes inside each line
 

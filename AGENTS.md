@@ -152,8 +152,8 @@ Reports go in `reports/turbmom_ops/ideas/inventor/`. A candidate reaches a resul
   in `reports/turbmom_ops/requirements.md`). Every row is scored with SU2 (built from source, our closures compiled
   into it); the in-house solvers are screening tools and cross-checks. Every rule and every row is run in 1-D, 2-D and
   3-D (plus whatever a row needs), and a 2-D or 3-D run of a flow that is 1-D on average must reproduce the 1-D answer.
-  Until the rows are re-set in SU2 and re-scored as a new benchmark version, the bar is the in-house v6 reading and
-  says so.
+  Until the rows are re-set in SU2 and re-scored as a new benchmark version, the bar is the in-house v7 reading (v6's rows and
+  bands, with each column's calibration and never-seen rows shown; owner decision 2026-12-19) and says so.
 - Every reported number needs a convergence check (two resolutions that agree within 2%). Every validation script
   has a committed `.log` that `tools/verify_logs.py` reproduces.
 - Install pinned packages from `requirements-turbmom.txt`. Results merged to main stay PROVISIONAL until
