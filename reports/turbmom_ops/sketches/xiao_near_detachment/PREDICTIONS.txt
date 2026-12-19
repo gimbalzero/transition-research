@@ -216,3 +216,23 @@ Expectation (this session, stated before running): addendum 8 found Xiao-alone S
 in-layer station; the upstream station is attached flow at the same Re, so I expect weak Xiao-alone upstream
 correlations (|rho| < 0.4) and the with-Xiao verdict SET EARLY (P 0.6). Near window: Q2 is near-tautological and may
 pass with Xiao (P 0.5); Q1, Q4, Q5 killed (P 0.65 each).
+
+ADDENDUM 14 (results of addendum 13, appended after screen10x.py and screen11x.py ran; SG):
+Both original scripts reran unchanged and reproduced screen10.log and screen11.log byte for byte. One fix made
+before any number was read: screens.py keeps the Xiao ratio_l in its list X, not in res; screen10x reads it from X.
+(1) Upstream state (addendum 9 bar), k = 1 station (xi/L_b = -0.05), 21 Xiao kept, 0 dropped:
+    WITH Xiao n 33: Spearman(ratio_l, rho_up) +0.32 (p 0.07), (ratio_l, tau*_up) +0.29 (p 0.10) -> SET EARLY IN THE
+    LAYER (verdict). WITHOUT Xiao n 12: +0.33 / +0.34 -> SET EARLY (= addendum 10). Xiao alone n 21: +0.54 / -0.59.
+    The Xiao-alone rho_up +0.54 is not robust: at k = 2 (xi/L_b = -0.10, supplementary) it is -0.10 (tau* -0.23),
+    and pooled n 33 at k = 2 gives +0.03 / +0.16. My expectation (Xiao-alone |rho| < 0.4) failed at k = 1 and held
+    at k = 2; the verdict expectation (SET EARLY, P 0.6) held.
+(2) Near detachment (addendum 11 bar), Xiao 29-42 stations in [0, 0.1] L_b per case:
+    Q1 opening angle  WITH Xiao n 25 -0.17 KILLED  (without n 4 UNDECIDABLE; Xiao alone -0.55, wrong sign)
+    Q2 early growth   WITH Xiao n 25 -0.15 KILLED  (without n 4 UNDECIDABLE; Xiao alone -0.52, wrong sign)
+    Q4 early dP/dx    WITH Xiao n 29 +0.09 KILLED  (without n 8 KILLED +0.62; Xiao alone -0.26)
+    Q5 wall curvature WITH Xiao n 29 -0.31 KILLED  (without n 8 KILLED +0.23; Xiao alone -0.58, predicted sign,
+                      below 0.7)
+    The two quantities that were undecidable for lack of stations are now decided: killed. Expectations: Q1, Q4,
+    Q5 killed held; Q2 (P 0.5 pass) failed, and Q2 ran against its predicted sign inside the Xiao family.
+Limits: one family at one Re dominates n; the Xiao p_near slope may omit a mean driving gradient (not corrected);
+Q5 from a stair-stepped immersed-boundary wall line.
