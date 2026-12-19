@@ -3,6 +3,34 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-19, about 04:50 UTC (seventeenth entry; covers 00:50 to now)
+
+1. **Movement.** None. R117 (D86 lobe-end anchor) is verified PASS as a record (two judge audits upheld with limits,
+   referee CONCUR WITH ADDITIONS, two independent replays): P86b″ PASS on calibration rows, P86c′ PASS, P86a FAIL 78/79
+   (APG m18n R2x, the R115 F8 overshoot), P86d FAIL as written, ladder step 3 not beaten. The bar and the held-out
+   score are unchanged; `principle-c1` stays the default.
+2. **Negatives in a row.** The separated family, opened on the never-seen rows (owner approved 03:20): C2 killed in the
+   sketch lane (the smooth-separation excess is a growth rate, not an origin shift); the inventor then screened ten
+   further forms against predictions frozen before each script (all screen-grade): no local mean-flow, pressure,
+   curvature, deceleration, wall-descent, incoming-θ or near-detachment geometric quantity sets the growth rate. What
+   predicts it is the young layer's stress per ΔU² at 0.1-0.3 L_b (Spearman +0.72, n 33); that level is not inherited
+   from the arriving boundary layer (+0.34, n 12, below the frozen +0.5 bar). Sharp lips grow at the closure's own
+   rate; thin bubbles slower; deep smooth bubbles 1.5-3.3× faster, monotone in hill width in Xiao's family.
+3. **Due for change.** The evidence argues against closing separated layers with an algebraic length from the local
+   mean flow, which is the Principle's foundation. It is not yet strong enough for a foundation decision: only 4 flows
+   have two stations inside 0.1 L_b, the Xiao family needs re-extraction, and no prior-art check has been run on the
+   conclusion.
+4. **The frame.** The never-seen count (3/8) can rise only through rows outside one KKH data set; the separated rows
+   are now the hardest part of the benchmark for this foundation, not the cheapest. The SU2 k-ω 2006 patch is on
+   track (TMR plate C_f(0.97) +0.15% vs CFL3D on the 273 grid; finer grid running). CI: main runs keep cancelling each
+   other under frequent pushes; pool0 has two known faults (SU2 check needs committed outputs; R114 hill cell, owner
+   approved for the long-jobs list), both with the nightly-drift session.
+5. **Recommendation.** Before any change of foundation: a prior-art check (AFTER) on the conclusion "separated-layer
+   growth is set by the young layer's stress level, not by the local mean flow" (and on how transported models fare on
+   our separated rows), and re-extraction of Xiao's columns near detachment so the open screens reach n ≥ 10. Then
+   put the foundation question to the owner with that evidence. **Owner notice:** no new rule has moved the bar or
+   the held-out score for four reviews.
+
 ## 2026-12-19, about 00:50 UTC (sixteenth entry; covers 2026-12-18 22:30 to now)
 
 1. **Movement.** None from physics. The headline is unchanged (Principle 39.2%, up to 42.2%; k-ω 37.6%; S-A 30.5%).

@@ -146,9 +146,55 @@ def length(dw, tauhat, dwplus, bm, bp, rw=1.0, rb=1.0, const=None, pplus=None, o
     return D * k["kappa"] * np.minimum(first, second)
 
 
-def edges(y, u, lower, U_lo, U_hi, c=CONST["c"]):
+def _vertex_y(y, u, i):
+    """D86 item 9' (amendment 1): vertex of the parabola in y through nodes i-1, i, i+1 (origin-independent);
+    the node itself at a chord end or where the parabola degenerates."""
+    if i < 1 or i + 1 >= len(y):
+        return float(y[i])
+    t = np.asarray(y[i - 1:i + 2], float); f = np.asarray(u[i - 1:i + 2], float)
+    a2, a1, _ = np.linalg.solve(np.vstack([t**2, t, np.ones(3)]).T, f)
+    if a2 == 0.0:
+        return float(y[i])
+    return float(min(max(-a1 / (2.0 * a2), t[0]), t[2]))
+
+
+def lobe_anchor(y, u, y1, inward_down, stop, dmax, dip=0.01, eps=1e-9):
+    """D86 item 9' (option edge_anchor='lobe', off by default): far end of the one-signed strain lobe that reaches
+    the 1% point y1. Walking inward from y1, follow the running extremum of u in the direction u moves away from
+    the stream; the lobe ends there once u has come back from it by more than dip * dmax (dmax = max|u - U_s| of
+    that side), else at the chord end (wall or symmetry plane, y[0] / y[-1]) or at stop (the other side's 1% point).
+    eps * dmax: the first increment that fixes the walk's direction."""
+    n = len(y)
+    if inward_down:
+        idx = [k for k in range(min(int(np.searchsorted(y, y1)), n - 1), -1, -1) if y[k] <= y1]
+    else:
+        idx = [k for k in range(max(int(np.searchsorted(y, y1)) - 1, 0), n) if y[k] >= y1]
+    if not idx:
+        return float(y[0] if inward_down else y[-1])
+    sgn = 0; ext = idx[0]
+    for k in idx:
+        if stop is not None and ((inward_down and y[k] <= stop) or (not inward_down and y[k] >= stop)):
+            return float(stop)
+        if sgn == 0:
+            dl = u[k] - u[idx[0]]
+            if abs(dl) > eps * dmax:
+                sgn = 1 if dl > 0 else -1; ext = k
+            continue
+        if sgn * (u[k] - u[ext]) > 0:
+            ext = k
+        elif sgn * (u[ext] - u[k]) > dip * dmax:
+            return _vertex_y(y, sgn * np.asarray(u, float), ext)
+    end = float(y[idx[-1]])
+    if stop is None:
+        return end
+    return max(end, float(stop)) if inward_down else min(end, float(stop))
+
+
+def edges(y, u, lower, U_lo, U_hi, c=CONST["c"], anchor=None):
     """Turbulent edges (Y_lo, Y_hi), None where the side faces no free stream.
-    lower: 'wall' | 'symmetry' | 'stream'.  The upper side always faces a stream (U_hi)."""
+    lower: 'wall' | 'symmetry' | 'stream'.  The upper side always faces a stream (U_hi).
+    anchor (D86 item 9', option; None = unchanged): 'lobe' stretches each edge about the far end of the one-signed
+    strain lobe that reaches it (lobe_anchor) instead of the wall / axis / halfway point."""
     def one_side(Us, from_top):
         """First point, going outward from the maximum of |u - U_stream|, where it has fallen to 1% of
         that maximum (the convention of bl.delta99 and walljet.edge)."""
@@ -166,6 +212,18 @@ def edges(y, u, lower, U_lo, U_hi, c=CONST["c"]):
             return y[0]
         return float(np.interp(0.01 * dmax, [d[j], d[j + 1]], [y[j], y[j + 1]]))
     y1hi = one_side(U_hi, True)
+    if anchor == "lobe":
+        if y1hi is None:
+            return None, None
+        y1lo = one_side(U_lo, False) if lower == "stream" else None
+        ah = lobe_anchor(y, u, y1hi, True, y1lo, float(np.max(np.abs(u - U_hi))))
+        Yhi = ah + c * (y1hi - ah)
+        if lower != "stream":
+            return None, Yhi
+        al = lobe_anchor(y, u, y1lo, False, y1hi, float(np.max(np.abs(u - U_lo))))
+        return al + c * (y1lo - al), Yhi
+    if anchor is not None:
+        raise ValueError(f"edge_anchor {anchor!r}")
     if lower in ("wall", "symmetry"):
         yr = y[0]
         return None, (None if y1hi is None else yr + c * (y1hi - yr))
@@ -748,7 +806,7 @@ def march(y, u0, x_end, lower, U_hi, U_lo=0.0, nu=1.0, closure="sigma", C=0.0, a
     def geometry(u, uo, vv, dx, x_):
         """Length l on the current state.  The edges are taken from the previous station (uo) when it
         is given: within a step the edge-length-spreading feedback is otherwise a positive loop."""
-        Ylo, Yhi = edges(y, u if uo is None else uo, lower, U_lo, Ue(x_), k_["c"])
+        Ylo, Yhi = edges(y, u if uo is None else uo, lower, U_lo, Ue(x_), k_["c"], anchor=k_.get("edge_anchor"))
         if lower == "wall":
             tw = max(nu * (u[1] - u[0]) / (y[1] - y[0]), 1e-300)
             if uo is None:
@@ -1246,7 +1304,12 @@ def similarity(kind, closure="sigma", C=0.0, advect=True, L=5.0, n=1001, iters=3
         # edge: c x the 1% point (reference: the axis)
         jj = int(np.argmax(f < 0.01))
         x01 = float(np.interp(0.01, [f[jj], f[jj - 1]], [xi[jj], xi[jj - 1]])) if jj > 0 else L
-        xe_new = k_["c"] * x01
+        if k_.get("edge_anchor") == "lobe":
+            # D86 item 9' (option): the lobe that reaches x01 ends at the axis unless f reverses by more than 1%
+            ax = lobe_anchor(xi, f, x01, True, None, float(np.max(np.abs(f))))
+            xe_new = ax + k_["c"] * (x01 - ax)
+        else:
+            xe_new = k_["c"] * x01
         rb = np.clip(xi / xe, 0, 1) if j else 1.0
         Lam = length(np.full(n, INF), np.ones(n), np.full(n, INF), xe + xi, np.maximum(xe - xi, 0.0), 1.0, rb, const)
         if ladder is not None:

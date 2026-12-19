@@ -1,0 +1,3 @@
+Gaussian bump DNS      Lb 0.321 n 41 w +0.236 ratio_l 0.79 ratio_om 0.85 | F pred 1.84 pred/meas 2.32 | U_lo/dU -0.112 dU/Uc 2.59 | delta_om/Lb 0.079
+conv-div channel       Lb 0.837 n 29 w +0.200 ratio_l 0.95 ratio_om 0.54 | F pred 1.71 pred/meas 1.81 | U_lo/dU -0.024 dU/Uc 2.10 | delta_om/Lb 0.063
+Balakumar hill 2800    Lb 5.267 n 31 w +0.191 ratio_l 1.78 ratio_om 1.63 | F pred 1.68 pred/meas 0.95 | U_lo/dU -0.142 dU/Uc 2.83 | delta_om/Lb 0.172

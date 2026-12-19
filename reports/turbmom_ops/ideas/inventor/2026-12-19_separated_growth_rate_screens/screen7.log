@@ -1,0 +1,17 @@
+curved step: column p vs wall C_p slope 0.500 (0.5 means p = C_p/2)
+flow | ratio_l | sigma_p = h dP/dx / dU^2 | Pi = h dP/dx / (-uv_pk)
+  D&S a0                 1.02 -0.0004 -0.08
+  D&S a6                 1.06 +0.0016 +0.32
+  curved step            2.29 +0.0089 +0.70
+  Krank hill 10595       2.21 +0.0153 +0.72
+  Krank hill 5600        2.07 +0.0057 +0.30
+  hump Uzun              1.51 -0.0004 -0.03
+  hump PIV               1.72 +0.0116 +0.98
+  Coleman A              0.56 +0.0092 +2.37
+  Coleman B              0.52 +0.0069 +1.68
+  Coleman C              0.29 +0.0063 +1.78
+  Gaussian bump          0.79 +0.0026 +0.25
+  Balakumar hill 2800    1.78 +0.0300 +1.89
+Spearman(ratio_l, sigma_p) n 12: +0.34 p 0.2861
+Spearman(ratio_l, Pi) n 12: -0.21 p 0.5128
+closure's own ML peak stress/dU^2 = 0.131^2 = 0.0172

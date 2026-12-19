@@ -281,6 +281,16 @@
    "if": "ladder is not None",
    "in": "src/turbmom/sigma.py:similarity",
    "reason": "option off on the scored path: test-ladder baseline (sigma option ladder=dict(rule=...), src/turbmom/baselines.py, validation/turbmom_ladder.py); the Principle model passes no ladder option and the scorecard sets none for it"
+  },
+  {
+   "if": "anchor == 'lobe'",
+   "in": "src/turbmom/sigma.py:edges",
+   "reason": "option off on the scored path: D86 item 9' (edge_anchor='lobe', Result 117 reservation); the Principle model passes no const, and the option's constants are registered in constants/drafts/d86_lobe_anchor.json"
+  },
+  {
+   "if": "k_.get('edge_anchor') == 'lobe'",
+   "in": "src/turbmom/sigma.py:similarity",
+   "reason": "option off on the scored path: D86 item 9' (edge_anchor='lobe', Result 117 reservation); the Principle model passes no const, and the option's constants are registered in constants/drafts/d86_lobe_anchor.json"
   }
  ],
  "not_scanned": [

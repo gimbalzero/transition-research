@@ -367,12 +367,20 @@
    "pass": {
     "max": 1
    },
-   "outcome": "untested"
+   "outcome": "pass",
+   "evidence": [
+    {
+     "log": "validation/turbmom_r117_identity.log",
+     "match": "P86c' wj\\w: S_T \\S+  S_L \\S+  ratio (?P<v>{NUM})",
+     "count": 2,
+     "max": 1
+    }
+   ]
   },
   {
    "id": "D86.P86d",
    "kind": "prediction",
-   "statement": "P86d (rival L): S:plane_jet with item 9' equals today's 0.18137 bit for bit (rival U predicts 0.274-0.357).",
+   "statement": "P86d (rival L): S:plane_jet with item 9', printed to five decimal places in the R117 log, equals today's 0.18137 (rival U predicts 0.274-0.357). Bit identity is checked separately against a fresh same-machine principle run (R117 §10 item 1). Outcome (R117 §11.6): fails as written, 0.18140 at level B; the frozen 0.18137 is the refined-level value (R2y 0.181374); L is bit-identical to T at every level.",
    "frozen_at": "51adb0fea2888f59603c70a24f99600aaa338676",
    "frozen_file": "reports/turbmom_derivations.md",
    "frozen_contains": "| S:plane_jet (0.18137) | bit-identical",
@@ -380,7 +388,16 @@
     "min": 0.18137,
     "max": 0.18137
    },
-   "outcome": "untested"
+   "outcome": "fail",
+   "evidence": [
+    {
+     "log": "validation/turbmom_r117_identity.log",
+     "match": "P86d S:plane_jet: L (?P<v>{NUM})",
+     "count": 1,
+     "min": 0.18138,
+     "max": 0.18142
+    }
+   ]
   },
   {
    "id": "D86.A2c",
@@ -434,7 +451,16 @@
     "min": 1.614,
     "max": 1.635
    },
-   "outcome": "untested"
+   "outcome": "pass",
+   "evidence": [
+    {
+     "log": "validation/turbmom_r117_mix.log",
+     "match": "r 0.\\d: R_B (?P<v>{NUM})",
+     "count": 2,
+     "min": 1.614,
+     "max": 1.635
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,95 @@
+Result 117, P86a / P86c' / P86d: T = principle, L = principle_lea, U = rival U (c' 1.236, today's anchor)
+source hash b45c986f12bbf6fd; levels B = FULL; R2y / R2x = Result 106 refined grids with its cap multipliers
+
+P86a: identity rows, L against a fresh T run of the same job (bit for bit)
+P86a sim       plane_jet        B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.181397, conv 1, _sec 2.6
+P86a sim       plane_jet        R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.181374, conv 1, _sec 5.4
+P86a sim       round_jet        B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.123906, conv 1, _sec 3.3
+P86a sim       round_jet        R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.123902, conv 1, _sec 6.7
+P86a sim       plane_wake       B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.0694629, conv 1, _sec 2.2
+P86a sim       plane_wake       R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | S 0.0694589, conv 1, _sec 4.7
+P86a wakemarch None             B  : values IDENTICAL; final profile IDENTICAL; anchor calls 101858, differing 0; at-cap T 0 L 0 | S 0.0683983, _sec 21.6
+P86a wakemarch None             R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 189694, differing 0; at-cap T 0 L 0 | S 0.0684068, _sec 39.2
+P86a wakemarch None             R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 98819, differing 0; at-cap T 0 L 0 | S 0.0691642, _sec 24.3
+P86a zpg       None             B  : values IDENTICAL; final profile IDENTICAL; anchor calls 48995, differing 0; at-cap T 76 L 76 | _sec 10.2
+P86a zpg       None             R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 87753, differing 0; at-cap T 11 L 11 | _sec 17.8
+P86a apg       b1n              B  : values IDENTICAL; final profile IDENTICAL; anchor calls 3387, differing 0; at-cap T 1 L 1 | _sec 0.7
+P86a apg       b1n              R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 6786, differing 0; at-cap T 0 L 0 | _sec 1.5
+P86a apg       b2n              B  : values IDENTICAL; final profile IDENTICAL; anchor calls 2578, differing 0; at-cap T 0 L 0 | _sec 0.6
+P86a apg       b2n              R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 7364, differing 0; at-cap T 2 L 2 | _sec 1.6
+P86a apg       m13n             B  : values IDENTICAL; final profile IDENTICAL; anchor calls 2915, differing 0; at-cap T 2 L 2 | _sec 0.6
+P86a apg       m13n             R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 5738, differing 0; at-cap T 0 L 0 | _sec 1.2
+P86a apg       m16n             B  : values IDENTICAL; final profile IDENTICAL; anchor calls 1954, differing 0; at-cap T 0 L 0 | _sec 0.4
+P86a apg       m16n             R2x: values IDENTICAL; final profile IDENTICAL; anchor calls 5086, differing 0; at-cap T 0 L 0 | _sec 1
+P86a apg       m18n             B  : values IDENTICAL; final profile IDENTICAL; anchor calls 1926, differing 0; at-cap T 0 L 0 | _sec 0.4
+P86a apg       m18n             R2x: values DIFFERENT; final profile DIFFERENT; anchor calls 8903, differing 28; at-cap T 10 L 10 | _sec 1.9
+     differences (max |L - T| per scored field): [('x', 0.0), ('err', 0.00010850847993482127)]
+     anchor departs: a/y1% 0.8982, edge change -9.480%, u at a 0.68007 vs U_e 0.55151
+     anchor departs: a/y1% 0.8982, edge change -9.480%, u at a 0.68007 vs U_e 0.55151
+     anchor departs: a/y1% 0.8982, edge change -9.480%, u at a 0.68007 vs U_e 0.55151
+     anchor departs: a/y1% 0.8982, edge change -9.480%, u at a 0.68007 vs U_e 0.55151
+     anchor departs: a/y1% 0.8982, edge change -9.480%, u at a 0.68007 vs U_e 0.55151
+     anchor departs: a/y1% 0.8982, edge change -9.480%, u at a 0.68007 vs U_e 0.55151
+P86a parallel  channel186       B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0166017, _sec 0
+P86a parallel  channel186       R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0166199, _sec 0
+P86a parallel  channel550       B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0167064, _sec 0
+P86a parallel  channel550       R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0166779, _sec 0
+P86a parallel  channel934       B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.00243659, _sec 0
+P86a parallel  channel934       R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.00246953, _sec 0
+P86a parallel  channel2000      B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.00611671, _sec 0
+P86a parallel  channel2000      R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.00615683, _sec 0
+P86a parallel  channel4179      B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.00479364, _sec 0
+P86a parallel  channel4179      R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.00474592, _sec 0
+P86a parallel  pipe496          B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.00145885, _sec 0
+P86a parallel  pipe496          R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.00148171, _sec 0
+P86a parallel  pipe1132         B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0144715, _sec 0
+P86a parallel  pipe1132         R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0145053, _sec 0
+P86a parallel  pipe1972         B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.018714, _sec 0
+P86a parallel  pipe1972         R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0187551, _sec 0
+P86a parallel  pipe3027         B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0143287, _sec 0
+P86a parallel  pipe3027         R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0143752, _sec 0
+P86a parallel  pipe6008         B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0139133, _sec 0
+P86a parallel  pipe6008         R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.013969, _sec 0
+P86a parallel  pipe12055        B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.00817206, _sec 0
+P86a parallel  pipe12055        R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.00823745, _sec 0
+P86a parallel  open_channel181  B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0349763, _sec 0
+P86a parallel  open_channel181  R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0349944, _sec 0
+P86a parallel  open_channel541  B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.010191, _sec 0
+P86a parallel  open_channel541  R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0102201, _sec 0
+P86a parallel  open_channel994  B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0149202, _sec 0
+P86a parallel  open_channel994  R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0149541, _sec 0
+P86a parallel  open_channel1996 B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0135537, _sec 0
+P86a parallel  open_channel1996 R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0135941, _sec 0
+P86a parallel  open_channel3009 B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.00373295, _sec 0
+P86a parallel  open_channel3009 R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.00377729, _sec 0
+P86a parallel  open_channel6010 B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0111029, _sec 0
+P86a parallel  open_channel6010 R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err 0.0111559, _sec 0
+P86a parallel  couette170       B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0350533, _sec 0
+P86a parallel  couette170       R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.035018, _sec 0
+P86a parallel  couette258       B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0390787, _sec 0
+P86a parallel  couette258       R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0390394, _sec 0
+P86a parallel  couette509       B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0695838, _sec 0
+P86a parallel  couette509       R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0695386, _sec 0
+P86a parallel  couette989       B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0625263, _sec 0
+P86a parallel  couette989       R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0624731, _sec 0
+P86a parallel  couette1033      B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0546602, _sec 0
+P86a parallel  couette1033      R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0546061, _sec 0
+P86a parallel  couette1975      B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0267936, _sec 0
+P86a parallel  couette1975      R2y: values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | err -0.0267295, _sec 0
+P86a kkh       CP1              B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | Rf 147.897, Rm 79.055, y0 1.55555
+P86a kkh       CP2              B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | Rf 151.52, Rm 54.484, y0 1.77101
+P86a kkh       CP3              B  : values IDENTICAL; final profile IDENTICAL; anchor calls 0, differing 0; at-cap T 0 L 0 | Rf 152.266, Rm 27.4794, y0 1.93692
+P86a: 69 of 70 identity jobs bit-identical: FAIL
+
+P86c': wall jet, same grid and settings for T and L
+P86c' wjB: S_T 0.069446  S_L 0.069055  ratio 0.99437 (< 1); ym/y1/2 T 0.1174  L 0.1181; anchors at an interior extremum 30260 of 30260
+P86c' wjR: S_T 0.069770  S_L 0.069335  ratio 0.99376 (< 1); ym/y1/2 T 0.1171  L 0.1177; anchors at an interior extremum 505077 of 505077
+P86c': PASS (sign); magnitude (bound, not a test) 0.9938-0.9944 against 0.982-0.996; two-grid change of S_L 0.41%, of S_T 0.47%
+
+P86d: rival rules on code outputs (L column frozen; U column a reading against its frozen ranges)
+P86d S:plane_jet: L 0.18140 (T 0.18140, bit-identical); U 0.2995: inside its frozen 0.274-0.357
+P86d S:round_jet: L 0.12391 (T 0.12391, bit-identical); U 0.1784: inside its frozen 0.163-0.194
+P86d S:plane_wake: L 0.06946 (T 0.06946, bit-identical); U 0.1131: inside its frozen 0.105-0.137
+P86d wall jet: U/T S ratio 1.0772: inside its frozen 1.060-1.185; M = T on the wall jet by construction (not run)
+
+VERDICT P86a: FAIL; P86c': PASS (sign)

@@ -1,0 +1,69 @@
+flow | kind | n | ratio_l ratio_om | ratioA_l ratioA_om | kin_l/b_l | eps=e/S | e*Lb/Uc | K | rho_uv uu/vv | T_e | dU/Uc
+D&S a0             sharp      6 | 1.02 1.19 | 0.88 0.94 | +0.14 | +0.0157 | +0.378 | -0.0015 | 0.498 1.56 | 0.034 | 2.64
+D&S a6             sharp      7 | 1.06 1.28 | 0.98 1.11 | +0.07 | +0.0115 | +0.421 | +0.0105 | 0.451 1.45 | 0.034 | 2.36
+hump PIV           smooth     2 | 1.72 1.52 | 1.39 1.15 | +0.19 | +0.0234 | +0.627 | +nan | 0.643 2.25 | 0.074 | 2.86
+curved step        smooth    23 | 2.29 2.76 | 2.19 2.65 | +0.04 | +0.0069 | +0.179 | +0.0021 | 0.617 1.63 | 0.037 | 2.38
+Krank hill 10595   smooth     3 | 2.21 2.00 | 2.19 1.98 | +0.01 | +0.0006 | +0.130 | +0.0212 | 0.530 1.68 | 0.162 | 2.89
+Krank hill 5600    smooth*    3 | 2.07 1.97 | 1.99 1.90 | +0.04 | +0.0043 | +0.171 | +0.0160 | 0.511 1.72 | 0.152 | 2.91
+hump Uzun          smooth*   28 | 1.51 1.80 | 1.38 1.66 | +0.09 | +0.0087 | +0.279 | -0.0521 | 0.569 1.79 | 0.036 | 2.78
+Coleman A          smooth*   17 | 0.56 0.46 | 0.10 -0.51 | +0.83 | +0.0579 | +0.341 | -0.0804 | 0.218 3.23 | 0.101 | 2.10
+Coleman B          smooth*   19 | 0.52 0.33 | 0.45 0.19 | +0.13 | +0.0083 | +0.039 | -0.0311 | 0.350 2.58 | 0.064 | 2.01
+Coleman C          smooth*   24 | 0.29 0.78 | 0.22 0.63 | +0.25 | +0.0088 | +0.056 | -0.0266 | 0.322 2.63 | 0.062 | 2.02
+
+== A kinematic stretching
+  R_l: raw 2.12  corrected 2.34
+  R_om: raw 1.62  corrected 1.94
+== B extra-strain, alpha from curved step
+  alpha = 186.7
+  D&S a0             pred 3.93 meas 1.02 pred/meas 3.85
+  D&S a6             pred 3.14 meas 1.06 pred/meas 2.97
+  hump PIV           pred 5.37 meas 1.72 pred/meas 3.11
+  Krank hill 10595   pred 1.11 meas 2.21 pred/meas 0.50
+  Krank hill 5600    pred 1.80 meas 2.07 pred/meas 0.87
+  hump Uzun          pred 2.63 meas 1.51 pred/meas 1.74
+  Coleman A          pred 11.81 meas 0.56 pred/meas 21.02
+  Coleman B          pred 2.55 meas 0.52 pred/meas 4.86
+  Coleman C          pred 2.65 meas 0.29 pred/meas 9.26
+== C curvature K: sharp median 0.0045 smooth median nan
+== D rho_uv: sharp median 0.475 smooth median 0.617
+== E T_e: sharp median 0.034 smooth median 0.074
+
+== Xiao 29 hills (Re 5600)
+  alph05-10071-2024 Lb 4.40 n 12 ratio_l 1.39 ratio_om 0.70 A_l 1.32 eps +0.0042 K +0.0161 rho 0.483 Te 0.157 sharp 1.13
+  alph05-10071-3036 Lb 0.68 n 13 ratio_l 4.94 ratio_om 3.83 A_l 5.06 eps -0.0056 K -0.0163 rho 0.441 Te 0.166 sharp 0.51
+  alph05-10071-4048 Lb 0.60 n 13 ratio_l -31.14 ratio_om 4.77 A_l -31.66 eps -0.0010 K -0.0288 rho 0.446 Te 0.132 sharp 0.45
+  alph05-4071-2024 Lb 0.58 n 14 ratio_l 4.47 ratio_om 4.29 A_l 4.45 eps +0.0011 K -0.0075 rho 0.545 Te 0.145 sharp 2.66
+  alph05-4071-3036 Lb 0.55 n 14 ratio_l -5.14 ratio_om 5.76 A_l -5.31 eps +0.0052 K -0.0196 rho 0.543 Te 0.112 sharp 1.77
+  alph05-4071-4048 Lb 0.52 n 13 ratio_l -27.46 ratio_om 6.65 A_l -27.75 eps +0.0059 K +0.0524 rho 0.543 Te 0.100 sharp 1.01
+  alph05-7071-2024 Lb 0.64 n 13 ratio_l 4.50 ratio_om 3.73 A_l 4.72 eps -0.0095 K -0.0111 rho 0.508 Te 0.212 sharp 2.39
+  alph05-7071-3036 Lb 0.61 n 14 ratio_l 5.34 ratio_om 4.70 A_l 5.36 eps -0.0007 K -0.0174 rho 0.488 Te 0.148 sharp 1.26
+  alph05-7071-4048 Lb 0.56 n 13 ratio_l 5.91 ratio_om 5.59 A_l 5.86 eps +0.0034 K -0.0268 rho 0.493 Te 0.119 sharp 0.75
+  alph075-80355-3036 Lb 4.82 n 12 ratio_l 1.67 ratio_om 1.69 A_l 1.62 eps +0.0036 K +0.0234 rho 0.504 Te 0.128 sharp 8.33
+  alph10-12-2024 Lb 4.35 n 13 ratio_l 1.78 ratio_om 1.65 A_l 1.64 eps +0.0076 K +0.0159 rho 0.515 Te 0.158 sharp 9.66
+  alph10-12-3036 Lb 4.22 n 13 ratio_l 2.20 ratio_om 1.78 A_l 2.22 eps -0.0009 K +0.0192 rho 0.520 Te 0.151 sharp 4.70
+  alph10-12-4048 Lb 4.36 n 13 ratio_l 2.15 ratio_om 1.95 A_l 2.27 eps -0.0069 K +0.0245 rho 0.508 Te 0.118 sharp 4.83
+  alph10-6-2024 Lb 4.37 n 14 ratio_l 2.03 ratio_om 1.56 A_l 1.88 eps +0.0081 K +0.0190 rho 0.521 Te 0.177 sharp 15.19
+  alph10-6-3036 Lb 4.48 n 12 ratio_l 2.07 ratio_om 2.01 A_l 2.05 eps +0.0007 K +0.0298 rho 0.511 Te 0.136 sharp 5.84
+  alph10-6-4048 Lb 4.55 n 13 ratio_l 2.12 ratio_om 2.68 A_l 2.08 eps +0.0029 K +0.0229 rho 0.496 Te 0.106 sharp 4.74
+  alph10-9-2024 Lb 3.99 n 13 ratio_l 2.10 ratio_om 1.82 A_l 1.88 eps +0.0113 K +0.0156 rho 0.533 Te 0.173 sharp 11.43
+  alph10-9-3036 Lb 4.05 n 13 ratio_l 2.33 ratio_om 2.12 A_l 2.29 eps +0.0020 K +0.0164 rho 0.525 Te 0.138 sharp 5.54
+  alph10-9-4048 Lb 4.25 n 14 ratio_l 2.26 ratio_om 2.28 A_l 2.36 eps -0.0067 K +0.0228 rho 0.512 Te 0.117 sharp 4.81
+  alph125-99645-3036 Lb 3.64 n 12 ratio_l 2.55 ratio_om 2.25 A_l 2.42 eps +0.0060 K +0.0136 rho 0.553 Te 0.138 sharp 4.50
+  alph15-10929-2024 Lb 3.41 n 13 ratio_l 3.02 ratio_om 2.19 A_l 2.77 eps +0.0108 K +0.0111 rho 0.566 Te 0.179 sharp 3.99
+  alph15-10929-3036 Lb 3.45 n 13 ratio_l 3.04 ratio_om 2.54 A_l 2.83 eps +0.0097 K +0.0027 rho 0.573 Te 0.142 sharp 2.76
+  alph15-10929-4048 Lb 3.42 n 13 ratio_l 3.27 ratio_om 2.85 A_l 3.28 eps -0.0007 K +0.0113 rho 0.567 Te 0.112 sharp 2.04
+  alph15-13929-2024 Lb 3.72 n 13 ratio_l 2.78 ratio_om 2.18 A_l 2.54 eps +0.0110 K +0.0081 rho 0.570 Te 0.163 sharp 6.17
+  alph15-13929-3036 Lb 3.64 n 12 ratio_l 2.73 ratio_om 2.30 A_l 2.58 eps +0.0069 K +0.0075 rho 0.564 Te 0.145 sharp 2.25
+  alph15-13929-4048 Lb 3.85 n 12 ratio_l 2.66 ratio_om 2.52 A_l 2.59 eps +0.0032 K +0.0073 rho 0.548 Te 0.103 sharp 2.43
+  alph15-7929-2024 Lb 3.25 n 12 ratio_l 3.10 ratio_om 2.38 A_l 2.69 eps +0.0173 K +0.0075 rho 0.574 Te 0.195 sharp 4.52
+  alph15-7929-3036 Lb 3.35 n 12 ratio_l 3.24 ratio_om 2.75 A_l 3.08 eps +0.0074 K +0.0106 rho 0.571 Te 0.141 sharp 2.62
+  alph15-7929-4048 Lb 3.60 n 12 ratio_l 3.07 ratio_om 3.17 A_l 3.03 eps +0.0014 K +0.0133 rho 0.558 Te 0.108 sharp 1.94
+  Spearman(ratio_l, eps) = -0.14 (p 0.482)
+  Spearman(ratio_l, K) = -0.53 (p 0.003)
+  Spearman(ratio_l, rho) = +0.24 (p 0.211)
+  Spearman(ratio_l, Te) = +0.25 (p 0.192)
+  Spearman(ratio_l, sharp) = -0.28 (p 0.136)
+  Spearman(ratio_l, e_rel) = -0.17 (p 0.377)
+  ratio_l by alpha group: {'alph05': 4.47, 'alph07': 1.67, 'alph10': 2.12, 'alph12': 2.55, 'alph15': 3.04}
+  B (alpha from curved step) on Xiao: median pred/meas 0.59, IQR [0.16 1.  ]
+  A on Xiao: median ratioA_l 2.42 (raw 2.55)

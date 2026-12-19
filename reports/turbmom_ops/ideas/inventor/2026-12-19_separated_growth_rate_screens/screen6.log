@@ -1,0 +1,37 @@
+  D&S a0                   ratio_l 1.02 Q 1.027
+  D&S a6                   ratio_l 1.06 Q 1.105
+  curved step              ratio_l 2.29 Q 0.835
+  Krank hill 10595         ratio_l 2.21 Q 0.905
+  Krank hill 5600          ratio_l 2.07 Q 0.855
+  hump PIV                 ratio_l 1.72 Q 0.839
+  Gaussian bump            ratio_l 0.79 Q 0.755
+  conv-div                 ratio_l 0.95 Q 0.668
+  hump Uzun                ratio_l 1.51 Q 0.768
+  Coleman A                ratio_l 0.56 Q 1.123
+  Coleman B                ratio_l 0.52 Q 0.295
+  Coleman C                ratio_l 0.29 Q 0.670
+  X alph05-10071-2024      ratio_l 1.39 Q 1.034
+  X alph075-80355-3036     ratio_l 1.67 Q 0.950
+  X alph10-12-2024         ratio_l 1.78 Q 0.896
+  X alph10-12-3036         ratio_l 2.20 Q 0.943
+  X alph10-12-4048         ratio_l 2.15 Q 0.955
+  X alph10-6-2024          ratio_l 2.03 Q 0.935
+  X alph10-6-3036          ratio_l 2.07 Q 0.947
+  X alph10-6-4048          ratio_l 2.12 Q 0.897
+  X alph10-9-2024          ratio_l 2.10 Q 0.857
+  X alph10-9-3036          ratio_l 2.33 Q 0.879
+  X alph10-9-4048          ratio_l 2.26 Q 0.904
+  X alph125-99645-3036     ratio_l 2.55 Q 0.860
+  X alph15-10929-2024      ratio_l 3.02 Q 0.890
+  X alph15-10929-3036      ratio_l 3.04 Q 0.887
+  X alph15-10929-4048      ratio_l 3.27 Q 0.899
+  X alph15-13929-2024      ratio_l 2.78 Q 0.864
+  X alph15-13929-3036      ratio_l 2.73 Q 0.865
+  X alph15-13929-4048      ratio_l 2.66 Q 0.855
+  X alph15-7929-2024       ratio_l 3.10 Q 0.884
+  X alph15-7929-3036       ratio_l 3.24 Q 0.876
+  X alph15-7929-4048       ratio_l 3.07 Q 0.867
+Spearman all (n 33): +0.02 p 9.06e-01
+Spearman non-Xiao (n 12): +0.36 p 0.255
+Spearman Xiao (n 21): -0.52 p 0.016
+median Q smooth core 0.8703785178036056 sharp 1.0660127818879634

@@ -1,0 +1,21 @@
+flow | ratio_l | stations in [0,0.1] | Q1 opening | Q2 early dom growth/own | Q4 L_b dP/dx/dU^2 | Q5 kappa_w L_b
+  D&S a0                    1.02 |  1 | +nan | +nan | -0.177 | +inf
+  D&S a6                    1.06 |  1 | +nan | +nan | -0.146 | +inf
+  curved step               2.29 |  3 | +0.136 | +1.13 | +0.163 | +0.88
+  Krank hill 10595          2.21 |  1 | +nan | +nan | +0.745 | +6.64
+  Krank hill 5600           2.07 |  1 | +nan | +nan | +0.437 | +7.46
+  hump Uzun                 1.51 |  5 | +0.572 | +3.17 | +0.684 | +5.76
+  Gaussian bump             0.79 | 27 | +0.205 | +0.88 | +0.127 | +0.43
+  conv-div                  0.95 |  9 | +0.054 | +0.25 | +0.064 | +0.17
+  Coleman A          (supp) 0.56 |  2 | +0.244 | +12.29 | +0.083 | +nan
+  Coleman B          (supp) 0.52 |  2 | +0.114 | +7.91 | +0.031 | +nan
+  Coleman C          (supp) 0.29 |  3 | +0.128 | +3.79 | +0.043 | +nan
+
+Q1 primary: n 4 Spearman +0.00 UNDECIDABLE (n<5)
+Q1 primary+Coleman (reported only): n 7 Spearman +0.29 
+Q2 primary: n 4 Spearman +0.60 UNDECIDABLE (n<5)
+Q2 primary+Coleman (reported only): n 7 Spearman -0.57 
+Q4 primary: n 8 Spearman +0.62 KILLED
+Q4 primary+Coleman (reported only): n 11 Spearman +0.58 
+Q5 primary: n 8 Spearman +0.23 KILLED
+Q5 primary+Coleman (reported only): n 8 Spearman +0.23 
