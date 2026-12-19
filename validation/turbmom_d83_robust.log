@@ -24,8 +24,8 @@ operator ev1
   bisection on kappa (certificate: weighted P/D < 1 at every k of K1), N 120 H 400: kappa_S = 0.5643
 
 Part K0 (diagnostic, not the criterion): streamwise-constant class alone, lam = (lam1, 1, 1), N 120 H 400
-  ev0: Phi(lam1)/(lam1^(1/2) Phi(1)) - 1 at lam1 1e-6, 1e-4, 1e-2, 1, 10: all |dev| below 1e-6: True; certificate exists for kappa > (lam1^(1/2) Phi(1))^(1/2), e.g. lam1 1e-6: kappa > 0.0197
-  ev1: Phi(lam1)/(lam1^(1/2) Phi(1)) - 1 at lam1 1e-6, 1e-4, 1e-2, 1, 10: all |dev| below 1e-6: True; certificate exists for kappa > (lam1^(1/2) Phi(1))^(1/2), e.g. lam1 1e-6: kappa > 0.0178
+  ev0: Phi(lam1)/(lam1^(1/2) Phi(1)) - 1 at lam1 1e-6, 1e-4, 1e-2, 1, 10: largest |dev| 7.0e-07, largest |dev| / (eps cond D_lam) 0.009; within the rounding bound: True; certificate exists for kappa > (lam1^(1/2) Phi(1))^(1/2), e.g. lam1 1e-6: kappa > 0.0197
+  ev1: Phi(lam1)/(lam1^(1/2) Phi(1)) - 1 at lam1 1e-6, 1e-4, 1e-2, 1, 10: largest |dev| 7.6e-08, largest |dev| / (eps cond D_lam) 0.005; within the rounding bound: True; certificate exists for kappa > (lam1^(1/2) Phi(1))^(1/2), e.g. lam1 1e-6: kappa > 0.0178
 
 kappa_S (K1, N 120 H 400): L_ev0 0.6243, L_ev1 0.5643
 verdict: KILL (kappa_S outside [0.30, 0.50] for both operators)

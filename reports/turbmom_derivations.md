@@ -14209,7 +14209,7 @@ The draft is `reports/turbmom_ops/constants/drafts/d83_robust_marginality.json`.
   - the log prints quantities at rounding level as bounds, and gives null vectors a fixed sign, so that it replays across machines.
 - **Part F: HOLDS.** The admissible dimension is 1, with λ ∝ (1, 1, 1), at every oblique k and on K1. It is 2 at α = 0 (λ₂ = λ₃) and 2 at β = 0 (λ₁ = λ₂). The stop rule was not triggered.
 - **Part S.** κ_S = 0.6243 (L_ev0) and 0.5643 (L_ev1) on all three grids, and the bisection agrees.
-- **Part K0.** Φ(λ₁)/(λ₁^½ Φ(1)) − 1 is below 10⁻⁶ in magnitude for both operators, so there is no positive threshold in that class. The value at λ₁ = 10⁻⁶ under L_ev0 was within a factor of about 1.5 of the bound.
+- **Part K0.** Φ(λ₁)/(λ₁^½ Φ(1)) − 1 is zero up to rounding for both operators, so there is no positive threshold in that class. (Amended 2026-12-19, `reports/turbmom_ops/nightly_drift.md` P2: the earlier text said "below 10⁻⁶", a fixed threshold that the λ₁ = 10⁻⁶ value under L_ev0 crosses on AVX2 machines, 7.0e-7 here and 1.7e-6 there. The log now compares every value with its first-order rounding bound ε cond(D_λ); the largest ratio is 0.009 for L_ev0 and 0.005 for L_ev1. No conclusion changes: the identity is exact.)
 - **P83 (both bands): PASS. Kill rule: fires.**
 
 **Outcome: a paper negative, not an experimental kill** (judge, finding 6: P83 is D78's committed κ_E, and the kill follows from E83.5 before any run).

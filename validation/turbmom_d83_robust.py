@@ -99,11 +99,16 @@ print("Part K0 (diagnostic, not the criterion): streamwise-constant class alone,
 for op in ("ev0", "ev1"):
     S = C83.setup(0.0, 1.0, N=120, H=400.0, op=op)
     p1 = C83.ratio(S, (1.0, 1.0, 1.0))
-    devs = []
+    # The identity is exact; its evaluation error is rounding in eigh(P, D_lam), whose first-order bound is
+    # eps * cond(D_lam) (1e-6 * cond at lam1 = 1e-6). A fixed threshold (1e-6, before 2026-12-19) flipped between
+    # AVX-512 and AVX2 machines (reports/turbmom_ops/nightly_drift.md, P2); the test is now against that bound.
+    devs, rel = [], []
     for l1 in (1e-6, 1e-4, 1e-2, 1.0, 10.0):
         devs.append(C83.ratio(S, (l1, 1.0, 1.0)) / (np.sqrt(l1) * p1) - 1)
+        rel.append(abs(devs[-1]) / (np.finfo(float).eps * np.linalg.cond(sum(l * D for l, D in zip((l1, 1.0, 1.0), S["Diss"])))))
     print(f"  {op}: Phi(lam1)/(lam1^(1/2) Phi(1)) - 1 at lam1 1e-6, 1e-4, 1e-2, 1, 10: "
-          + f"all |dev| below 1e-6: {max(abs(d) for d in devs) < 1e-6}"
+          + f"largest |dev| {max(abs(d) for d in devs):.1e}, largest |dev| / (eps cond D_lam) {max(rel):.3f}; "
+          + f"within the rounding bound: {max(rel) <= 1.0}"
           + f"; certificate exists for kappa > (lam1^(1/2) Phi(1))^(1/2), e.g. lam1 1e-6: kappa > "
           f"{np.sqrt(1e-3 * p1):.4f}")
 print()
