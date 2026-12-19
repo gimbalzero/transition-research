@@ -172,6 +172,7 @@ def test_bracket_reading_r116(monkeypatch):
     assert "up to 42% if every undecided cell passes; benchmark v7, reading of [Result 116]" in block
     assert "21/34 rows (up to 25)" in block
     assert "every flow family; never-seen rows 3/8" in block                       # v7: beside the headline
+    assert "lower bounds, partly unverified" in block                            # rev1 finding 4
     spec = json.loads(P.SPEC.read_text())
     passed = vt + "\n| R116 | turbmom_r116_rescore | PASS | test | test | |\n"
     assert P.bracket(spec, passed)["pending"] is None

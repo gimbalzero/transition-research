@@ -17,19 +17,24 @@
 - **2026-12-19 (owner decisions, on the principle-c1 calibration audits and the benchmark v7 audit).**
   - **Calibration rows are declared per column**, in `constants/calibration/principle-c1.json`, `komega2006.json` and
     `sa.json`.
-  - **One standard applies to every column, at data-set level.** A row is calibration in any of these cases:
+  - **One standard applies to every column, at data-set level** (full text in `principle-c1.md`). A row is
+    calibration in any of these cases:
     - a constant was fitted on that row's data set;
-    - the choice that governs the row was first fixed in a commit, or in the model's defining publication, that
-      showed the outcome of that row or of its data set (the referee's standard, extended to publications);
-    - the row cannot be excluded: the calibration data are not known from a source read, and the row's data set was
-      published before that source. Such a row is labelled unverified.
+    - "the choice that governs the row was first fixed in a commit that showed that row's outcome" (the referee,
+      verbatim). It is extended by us to the outcome of the row's data set, and to a model's defining publication;
+    - the row cannot be excluded: the calibration data are unknown and the data set is older than the source (our
+      clause);
+    - the data set is from the same year as the source, or the band mixes dates (our clause; ambiguous means
+      calibration).
 
-    Flow class alone never makes a row calibration.
+    Rows counted under the last two cases are labelled unverified. Flow class alone never makes a row calibration.
   - **Benchmark v7 prints each column's never-seen rows beside the headline.** These are different sets of rows, not a
     ranking:
     - Principle: 3 of 8.
-    - k-ω 2006: 18 of 55.
-    - S-A: 26 of 60.
+    - k-ω 2006: at least 18 of 55.
+    - S-A: at least 26 of 60.
+
+    The references' counts are lower bounds and partly unverified.
 
     The headline, rows, bands and weights are unchanged.
   - **The Principle's never-seen passes are the three KKH fixed-wall rows only.** They come from one data set, one

@@ -16,15 +16,21 @@ as a rule registry.
 
 A row is a calibration row of a column in any of these cases:
 - **(a)** A constant of the column was fitted on that row's data set.
-- **(b)** The choice that governs the row was first fixed in a commit, or in the model's defining publication, that
-  showed the outcome of that row or of its data set. This is the referee's standard ("the governing choice first fixed
-  in a commit showing the row's outcome"), extended here to publications.
-- **(c)** The row cannot be excluded: the calibration's data are not known from any source read, and the row's data
-  set was published before that source. Such a row is labelled **unverified** and counts as calibration.
+- **(b)** The choice that governs the row was first fixed in a commit that showed that row's outcome. This clause is
+  the referee's, verbatim: "the choice that governs the row was first fixed in a commit that showed that row's outcome"
+  (referee/principle-c1_calibration.md:22). Two extensions are ours: the outcome of the row's data set counts as well,
+  and so does a model's defining publication in place of a commit.
+- **(c)** *Our clause.* The row cannot be excluded: the calibration's data are not known from any source read, and the
+  row's data set was published before that source.
+- **Same-year or mixed-date** (*our clause*). If a row's data set dates from the calibration source's year, or its band
+  rests on several data sets of which at least one predates the source, the row is ambiguous and counts as calibration.
 
-A row is never-seen only when the record read excludes it, or when its data set was published after the column's
-calibration source. Flow class alone never makes a row calibration. The wording is this declaration's own; only
-clause (b) is the referee's. Publication dates of the data sets are listed in each reference's JSON.
+Every row counted under (c) or the same-year/mixed-date clause is labelled **unverified**. A row is never-seen only
+when the record read excludes it, or when every data set behind it is from a later year than the column's
+calibration source. Flow class alone never makes a row calibration.
+
+**Lower bounds.** The references' never-seen counts are lower bounds under this rule. Unverified rows may move to
+never-seen once the unread sources are read. Publication dates are listed in each reference's JSON (`dates`).
 
 ## principle-c1: 68 calibration rows, 8 never-seen (commit record complete; clauses a and b)
 
@@ -68,8 +74,10 @@ Sources: Wilcox (2008), read. The 2006 book was not read.
 - **Clause (c), unverified:**
   - mixing layer, plane jet and round jet: data not named; Wilcox's plane-jet range is identical to our band;
   - wall jet;
-  - channel 180/550/950/2000 and KKH: data that predate the 2006 book;
-  - NACA 4412 and NASA hump.
+  - channel 180/550/950 and KKH: data that predate the 2006 book;
+  - channel 2000 (Hoyas & Jiménez 2006, statistics 2008): same year as the book. Under the other reading k-ω would be
+    19/56, since it passes this row;
+  - NACA 4412 (1979), and the NASA hump (2004 data, 2006 paper: mixed-date).
 
 **Never-seen rows.** Channel 4179 (2014), pipe, open channel, plane Couette, ZPG, APG, periodic hill and cylinder.
 
@@ -80,8 +88,17 @@ Sources:
 - Bin et al. (2023), section II: a secondary source. It says the model was calibrated on free shear, then the log
   layer, then the sublayer, and names no data set.
 
-**Calibration rows** (all clause (c), unverified): the 11 free-shear rows, KKH, the backward-facing step and the
-NACA 4412.
+**Calibration rows** (all unverified):
+- **Clause (c):** the plane jet and the mixing layers (bands from experiments before 1992), KKH, the backward-facing
+  step and the NACA 4412.
+- **Mixed-date clause:**
+  - the plane wake (the band ends are Moser, Rogers & Ewing 1996/1998; the experiments inside it are from 1986-1993);
+  - the round jet (1969 to Hussein, Capp & George 1994, the paper's year);
+  - the wall jet (1983; 1998);
+  - the two ratios.
+
+Dates corrected after judge/benchmark_v7_audit_rev1.md finding 1. If only the DNS ends of the wake band counted, S-A
+would read 27/63; if the round jet moved as well, 27/65.
 
 **Never-seen rows.** Every channel, pipe, open-channel, Couette, ZPG and APG row, the periodic hill, the NASA hump and
 the cylinder. Their data sets were published after 1994.
@@ -93,8 +110,8 @@ Passed / rows. The upper end, where it differs, comes after the comma.
 | Column | Calibration rows | Never-seen rows |
 |---|---|---|
 | Principle | 40 / 68, up to 44 | **3 / 8** (wall 3/3, separated 0/5) |
-| k-ω 2006 | 13 / 21 | **18 / 55** (wall 12/19, BL 6/34, separated 0/2) |
-| S-A | 4 / 16 | **26 / 60** (wall 10/23, BL 16/34, separated 0/3) |
+| k-ω 2006 | 13 / 21 | **≥ 18 / 55** (wall 12/19, BL 6/34, separated 0/2; lower bound, partly unverified) |
+| S-A | 4 / 16 | **≥ 26 / 60** (wall 10/23, BL 16/34, separated 0/3; lower bound, partly unverified) |
 
 **Each column's never-seen rows are a different set.** The counts describe each column's own record. They are not a
 ranking, and the README says so.
@@ -125,7 +142,7 @@ hold them.
 
 **`progress_history.md` row** (that file says the parent adds its rows):
 
-> | 2026-12-19 | v7 | 39% | Principle | 39% (up to 42%) | not re-read | Calibration rows declared per column at one data-set-level standard (constants/calibration/). Headline and rows unchanged; never-seen rows printed beside it, each column's own set, not a ranking: Principle 3/8 (KKH fixed-wall only), k-ω 18/55, S-A 26/60 (references partly unverified: S-A primary and Wilcox's book not read) |
+> | 2026-12-19 | v7 | 39% | Principle | 39% (up to 42%) | not re-read | Calibration rows declared per column at one data-set-level standard (constants/calibration/). Headline and rows unchanged; never-seen rows printed beside it, each column's own set, not a ranking: Principle 3/8 (KKH fixed-wall only), k-ω at least 18/55, S-A at least 26/60 (lower bounds, partly unverified: S-A primary and Wilcox's book not read) |
 
 **`goal.md`.** The note and the correction of goal.md:76 are drafted in [goal_note_draft.md](goal_note_draft.md).
 

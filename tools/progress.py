@@ -341,6 +341,7 @@ def render_current(spec, c):
         L.append("")
         L.append("  Rows outside each column's calibration rows (never seen by its constants), passed / rows.")
         L.append("  Each column's never-seen rows are a different set: read each line alone, not as a ranking.")
+        L.append("  The standard models' never-seen counts are lower bounds, partly unverified (sources not read).")
         for name in [best[0]] + sorted((x[0] for x in cols if x[0] in refs), key=lambda n: -c["scores"][n]["new_total"]):
             label = spec["current_references"].get(name, name)
             L.append(f"  {label:<44} never-seen {ns(name):<12} calibration {cs(name)}")
@@ -359,9 +360,10 @@ def render_current(spec, c):
                 "the Principle, Result 61 and the two standard models (the K columns keep the Result 113 reading). " if br else "")
              + (f"{c['pending']} " if c.get("pending") else "")
              + ("Calibration rows (benchmark v7) are the rows whose data set a column's constants were fitted on, or "
-                "chosen with in view; a row that cannot be excluded counts as calibration (for the two standard "
-                "models this rests partly on sources not read, labelled unverified). One data-set-level standard for "
-                "every column. Never-seen rows are the rest, counted as rows, not weighted by family; they are a "
+                "chosen with in view; a row that cannot be excluded, or whose data are of the source's year or of "
+                "mixed dates, counts as calibration. One data-set-level standard for every column. For the two "
+                "standard models this rests partly on sources not read, so their never-seen counts are lower bounds, "
+                "partly unverified. Never-seen rows are the rest, counted as rows, not weighted by family; they are a "
                 "different set for each column, so the lines are not a ranking. Declarations: "
                 + ", ".join(f"[{spec['current_references'].get(k, k)}]({v['link']})" for k, v in split.items())
                 + ". " if split else "")
