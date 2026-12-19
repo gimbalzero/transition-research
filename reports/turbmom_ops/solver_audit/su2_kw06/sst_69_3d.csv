@@ -1,0 +1,2 @@
+model,grid,nk,lz,iterations,rms_rho_peak,rms_rho_final,orders_dropped,cd,cf_097_z0,cf_097_z1,cf_097_z2
+sst,69,3,0.05,2000,-3.911340,-14.848106,10.937,2.785622531646e-03,2.657071960498e-03,2.657071960498e-03,2.657071960498e-03

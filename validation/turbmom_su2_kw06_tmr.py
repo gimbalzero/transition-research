@@ -26,6 +26,8 @@ C_f(0.97) 2.699e-3, 2.688e-3, 2.7015e-3):
       within 2 % of each other at each Re_theta.
   Readings (no pass/fail): the 0.5 % / Richardson comparison of the SA/SST audit; C_f(x) against cf_plate_w06.dat;
   C_f(Re_theta) against TMR's CFL3D validation curve; mu_t/mu max and u+ at y+ 30, 100, 1000 at x = 0.97 against TMR.
+  Reading R11 (added after the 3-D runs, no criterion was frozen for it): the 69x49 plate extruded to 3-D
+  (tools/su2_tmr_3d.py, 3 z planes, symmetry sides; su2_kw06/<model>_69_3d.csv) against the 2-D run, KW2006 and SST.
 
     python validation/turbmom_su2_kw06_tmr.py > validation/turbmom_su2_kw06_tmr.log
 """
@@ -239,6 +241,21 @@ def main():
     if runs:
         print("Reading wall time: " + ", ".join(f"{g}: {float(r['wall_time_s']):.0f} s on {r['mpi_ranks']} rank(s)"
                                                for g, r in runs.items()) + " (wall time)")
+    print()
+    print("=== Reading R11: 3-D extruded plate (69x49 x 3 planes, patched build) against 2-D "
+          "(KW2006: same build; SST: the committed 4-rank conda-forge run of the SA/SST audit)")
+    for m in ("kw06", "sst"):
+        f3 = AUD / f"{m}_69_3d.csv"
+        f2 = RUNS / f"{m}_69.csv"
+        if not (f3.exists() and f2.exists()):
+            print(f"{m}: missing")
+            continue
+        r3, r2 = rows(f3)[0], rows(f2)[0]
+        cf2 = float(r2["cf_097"])
+        cfs = [float(v) for k, v in r3.items() if k.startswith("cf_097_z")]
+        print(f"{m}: 3-D {r3['iterations']} iterations, rms[Rho] down {r3['orders_dropped']} orders; "
+              f"Cf(0.97) per z plane vs 2-D: " + ", ".join(f"{pct(c, cf2):+.2e} %" for c in cfs)
+              + f"; CD vs 2-D: {pct(float(r3['cd']), float(r2['cd'])):+.2e} %")
     print()
     print("SUMMARY")
     print(f"K1 bit-identity {ok(k1_ok)}; K2 convergence {ok(k2_ok)}; K3 TMR {ok(k3_ok)}; K4 in-house {ok(k4_ok)}")

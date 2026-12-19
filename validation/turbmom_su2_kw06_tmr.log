@@ -47,5 +47,9 @@ Reading u+ at y+ = 100, x = 0.97, grid 137: SU2 16.6118, TMR CFL3D 16.4914 (+0.7
 Reading u+ at y+ = 1000, x = 0.97, grid 137: SU2 23.1625, TMR CFL3D 23.0427 (+0.520 %)
 Reading wall time: 35: 6 s on 1 rank(s), 69: 27 s on 1 rank(s), 137: 254 s on 1 rank(s) (wall time)
 
+=== Reading R11: 3-D extruded plate (69x49 x 3 planes, patched build) against 2-D (KW2006: same build; SST: the committed 4-rank conda-forge run of the SA/SST audit)
+kw06: 3-D 2000 iterations, rms[Rho] down 10.937 orders; Cf(0.97) per z plane vs 2-D: -2.03e-08 %, -2.02e-08 %, -2.03e-08 %; CD vs 2-D: -4.32e-08 %
+sst: 3-D 2000 iterations, rms[Rho] down 10.937 orders; Cf(0.97) per z plane vs 2-D: -1.11e-08 %, -1.11e-08 %, -1.11e-08 %; CD vs 2-D: -4.09e-08 %
+
 SUMMARY
 K1 bit-identity PASS; K2 convergence PASS; K3 TMR FAIL; K4 in-house FAIL
