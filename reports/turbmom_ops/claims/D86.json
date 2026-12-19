@@ -372,7 +372,7 @@
   {
    "id": "D86.P86d",
    "kind": "prediction",
-   "statement": "P86d (rival L): S:plane_jet with item 9' equals today's 0.18137 bit for bit (rival U predicts 0.274-0.357).",
+   "statement": "P86d (rival L): S:plane_jet with item 9', printed to five decimal places in the R117 log, equals today's 0.18137 (rival U predicts 0.274-0.357). Bit identity is checked separately against a fresh same-machine principle run (R117 §10 item 1).",
    "frozen_at": "51adb0fea2888f59603c70a24f99600aaa338676",
    "frozen_file": "reports/turbmom_derivations.md",
    "frozen_contains": "| S:plane_jet (0.18137) | bit-identical",

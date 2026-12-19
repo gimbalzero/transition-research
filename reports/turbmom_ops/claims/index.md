@@ -415,7 +415,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | D86.O6b | observation |  | yes | With the 1% dip tolerance the upper lobe of Mehta's measured r 0.6 profiles still ends inside the layer at 4 of 8 stations. |
 | D86.P86b2 | prediction | withdrawn | no | P86b': S_LEA/S_today in [1.547, 2.070] on S:mix0.6 and S:mix0.9; falsified outside 1.485-2.152 at the worst admissible ratio error; mark not predicted. |
 | D86.P86c2 | prediction | untested | no | P86c': wall jet, same grid, S_LEA/S_today < 1 on each grid of the pair (falsified if >= 1 on both). |
-| D86.P86d | prediction | untested | no | P86d (rival L): S:plane_jet with item 9' equals today's 0.18137 bit for bit (rival U predicts 0.274-0.357). |
+| D86.P86d | prediction | untested | no | P86d (rival L): S:plane_jet with item 9', printed to five decimal places in the R117 log, equals today's 0.18137 (rival U predicts 0.274-0.357). Bit identity is checked separately against a fresh same-machine principle run (R117 §10 item 1). |
 | D86.A2c | assumption |  | no | A86.2'' (#122): the marched scored mixing layer's R equals the closure's similarity R within the marched-to-similarity distance of today's S (0.59% at r 0.6, 0.15% at r 0.9). |
 | D86.T1 | conditional | numeric | no | Closure's temporal similarity solution: R = S(c' = 2c - 1)/S(c) = 1.6255 (n 1e5 and 4e5). |
 | D86.T2 | conditional | numeric | no | Closure's spatial similarity solution at r 0.6 and 0.9, two tolerances: R 1.6246-1.6254. |
