@@ -35,7 +35,12 @@ LEVELS = {"B": (dict(SC.FULL), {}),
           "R2x": (dict(SC.FULL, **R106.R2X), dict(R106.R1_MULT)),
           "wjB": (dict(SC.FULL), {}),
           "wjR": (dict(SC.FULL, wj_dx=0.0025), dict(R106.R1_MULT)),
-          "conv": (dict(SC.MODES["full_mlconv"]), {})}
+          "conv": (dict(SC.MODES["full_mlconv"]), {}),
+          # audit correction 1 (judge/R117_audit.md): the bar's APG levels, F8 inflow clip on (Result 115 / 116)
+          "F8x1": (dict(SC.FULL, apg_clip=True, apg_dx=0.005), {}),
+          "F8x2": (dict(SC.FULL, apg_clip=True, apg_dx=0.0025), {}),
+          "F8x3": (dict(SC.FULL, apg_clip=True, apg_dx=0.00125), {}),
+          "F8y": (dict(SC.FULL, apg_clip=True, apg_dx=0.005, bl_n=639), {})}
 S_COMMITTED = {0.6: 0.05803137143825671, 0.9: 0.0580013623819043}   # turbmom_r113_rescore.json Principle|mix|r|{}
 CKPT_DIR = Path(os.environ.get("CKPTDIR", "/tmp/r117_ckpt"))
 
@@ -48,8 +53,14 @@ def commit():
 
 
 def src_hash():
+    """Hash of src/turbmom, this module and the running script (not of the other R117 scripts, so that adding a
+    script does not change an earlier log's provenance line)."""
     h = hashlib.sha256()
-    for p in sorted((ROOT / "src" / "turbmom").glob("*.py")) + sorted(V.glob("turbmom_r117_*.py")):
+    files = sorted((ROOT / "src" / "turbmom").glob("*.py")) + [Path(__file__).resolve()]
+    main = Path(sys.argv[0]).resolve() if sys.argv and sys.argv[0] else None
+    if main is not None and main.exists() and main.suffix == ".py":
+        files.append(main)
+    for p in files:
         h.update(p.read_bytes())
     return h.hexdigest()[:16]
 
