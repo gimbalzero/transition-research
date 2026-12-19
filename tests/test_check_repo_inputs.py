@@ -54,3 +54,14 @@ def test_docstring_and_printed_mentions_are_not_inputs(tmp_path, monkeypatch):
     monkeypatch.setattr(CR, "ROOT", tmp_path)
     fs = {"validation/turbmom_y.log", "validation/turbmom_z.json", "validation/turbmom_w.log"}
     assert CR.script_inputs("validation/turbmom_x.py", fs) == ["validation/turbmom_z.json"]
+
+
+def test_acknowledged_regeneration_for_that_input_content():
+    last = {"validation/a.log": "c2", "validation/b.json": "c3"}.get
+    pair = [("validation/a.log", "validation/b.json")]
+    blob = {"validation/b.json": "f00dcafe1234"}.get
+    assert CR.stale_inputs(pair, last, anc, set(), {("validation/a.log", "validation/b.json", "f00dcafe")}, blob) == []
+    # an acknowledgement of other content (an older or newer input) does not cover this one
+    assert CR.stale_inputs(pair, last, anc, set(), {("validation/a.log", "validation/b.json", "deadbeef")}, blob) != []
+    # the acknowledgement covers a working-tree edit only if the edited content is the acknowledged one
+    assert CR.stale_inputs(pair, last, anc, {"validation/b.json"}, {("validation/a.log", "validation/b.json", "f00dcafe")}, blob) == []

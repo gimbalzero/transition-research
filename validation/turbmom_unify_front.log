@@ -118,7 +118,7 @@ nu_t = l sqrt(sigma), l = min(l_w(min(tau_hat,1)), Lambda W), sigma equation of 
    mixing layer r = 0.0       0.06-0.11    0.0769   0.0631   0.0568       nan   1.8936   0.1846 (n 801, dx .01)    0.1806 (n 1601, dx .005)   [S over the first half of the march: 0.1794]
    mixing layer r = 0.6       0.06-0.11    0.0580   0.0711   0.0411    0.0458   0.0724   0.0726 (n 801, dx .01)    0.0728 (n 1601, dx .005)   [S over the first half of the march: 0.0728]
    mixing layer r = 0.9       0.06-0.11    0.0580   0.0721   0.0402       nan   0.0721   0.0730 (n 801, dx .01)    0.0731 (n 1601, dx .005)   [S over the first half of the march: 0.0731]
-   wall jet                 0.073-0.081    0.0694 .065-.075   0.1050    0.0982   0.0620   0.0676 (dx .005)    0.0679 (dx .0025)
+   wall jet                 0.073-0.081    0.0694 .065-.075   0.1354    0.0982   0.0620   0.0676 (dx .005)    0.0679 (dx .0025)
      wall jet y_m/y_1/2       0.13-0.17     0.117 .111-.127    0.085     0.101    0.149    0.138 (dx .005)     0.137 (dx .0025)
    wall jet (dx .005): 1% point/y_1/2 2.13, sigma front/y_1/2 2.28, W/y_1/2 1.126, sqrt(tau_R)/U_m 0.1123, C_f 0.00811, momentum drift (last 3/4) -13.09%
    wall jet (dx .0025): 1% point/y_1/2 2.12, sigma front/y_1/2 2.26, W/y_1/2 1.127, sqrt(tau_R)/U_m 0.1125, C_f 0.00811, momentum drift (last 3/4) -12.86%

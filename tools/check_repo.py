@@ -12,7 +12,8 @@ Checks (each prints its own failures):
   ledger     every log named in reports/turbmom_ops/verification.md exists
   inputs     a validation log is committed with, or after, every other validation log or json its script reads
              (a log that reads another as "published" is stale once that input changes: scorecard_unified after the
-             2026-12-12 regeneration of unify_length.log, reports/turbmom_ops/nightly_drift.md P8)
+             2026-12-12 regeneration of unify_length.log, reports/turbmom_ops/nightly_drift.md P8); a consumer
+             regenerated after an input change with a byte-identical log is listed in validation/inputs_checked.txt
   derived    generated files are current: README progress block, blame.md, planner.md, scoreboard.md, Codex agent TOMLs
 """
 import ast
@@ -161,13 +162,30 @@ def script_inputs(py, fs):
     return sorted(out)
 
 
-def stale_inputs(pairs, last_commit, is_ancestor, dirty):
+def acknowledged():
+    """validation/inputs_checked.txt: '<consumer log> <input> <input blob>' lines (blob: `git hash-object <input>`).
+    The consumer was regenerated with that content of the input and its log came out byte-identical, so there was
+    nothing to commit (an unchanged log leaves no newer commit)."""
+    f = ROOT / "validation" / "inputs_checked.txt"
+    out = set()
+    if f.exists():
+        for ln in f.read_text().splitlines():
+            parts = ln.split("#")[0].split()
+            if len(parts) == 3 and len(parts[2]) >= 7:
+                out.add(tuple(parts))
+    return out
+
+
+def stale_inputs(pairs, last_commit, is_ancestor, dirty, acked=frozenset(), blob=lambda f: ""):
     """(consumer log, input) pairs whose input changed after the log: in the working tree (input edited, log not)
-    or in history (the input's last commit is not an ancestor of, or equal to, the log's). A file with no commit in
-    a shallow history is not judged."""
+    or in history (the input's last commit is not an ancestor of, or equal to, the log's), unless the pair is
+    acknowledged for the input's current content (regenerated, unchanged). A file with no commit in a shallow history
+    is not judged."""
     bad = []
     for log, inp in pairs:
         if log in dirty:
+            continue
+        if any(a == log and i == inp and blob(inp).startswith(c) for a, i, c in acked):
             continue
         if inp in dirty:
             bad.append((log, inp, "edited in the working tree"))
@@ -199,11 +217,14 @@ def check_inputs(fs):
     def is_ancestor(a, b):
         return subprocess.run(["git", "merge-base", "--is-ancestor", a, b], cwd=ROOT).returncode == 0
 
+    def blob(f):
+        return subprocess.run(["git", "hash-object", f], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
     st = subprocess.run(["git", "status", "--porcelain", "--", "validation"], cwd=ROOT, capture_output=True,
                         text=True).stdout.splitlines()
     dirty = {l[3:].strip() for l in st if l[:2].strip()}
     return [f"{log} reads {inp}, {why}: regenerate the log" for log, inp, why in
-            stale_inputs(pairs, last_commit, is_ancestor, dirty)]
+            stale_inputs(pairs, last_commit, is_ancestor, dirty, acknowledged(), blob)]
 
 
 CHECKS = {"logs": check_logs, "sources": check_sources, "citations": check_citations, "text": check_text,
