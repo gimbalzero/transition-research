@@ -162,6 +162,8 @@ ROWS_ALL = ROWS + ROWS_K
 _SIM_CARRIED = dict(inner=2, relax=0.2, iters=4000)            # Result 53, amendment 1
 MODELS = {
     "principle": dict(path="sigma", closure="principle"),
+    # D86 item 9' (Result 117 reservation): the Principle with the lobe-end edge anchor (option, principle-c1 unchanged)
+    "principle_lea": dict(path="sigma", closure="principle", const={"edge_anchor": "lobe"}),
     "r50": dict(path="sigma", closure="sigma", C=0.1),
     "r52": dict(path="r52", beta=0.3906038890506286),            # (c - 1) / <v_E/u_m> on the principle's ZPG march
     "r53": dict(path="sigma", closure="carried", C=0.1, alpha=0.296337, sim=_SIM_CARRIED),
@@ -203,7 +205,7 @@ def k2(cap, damped=False):
                 eps_cap=float(cap), bl_lam=1.0, share=dict(phi_inf=0.5, xi=0.175, damped=bool(damped)))
 
 
-LABEL = {"principle": "Principle", "r50": "Result 50", "r52": "Result 52", "r53": "Result 53", "r54": "Result 54", "r56": "Result 56",
+LABEL = {"principle": "Principle", "principle_lea": "Principle + item 9' (D86)", "r50": "Result 50", "r52": "Result 52", "r53": "Result 53", "r54": "Result 54", "r56": "Result 56",
          "komega": "k-w 2006", "r60": "Result 60", "r61": "Result 61", "r63": "Result 63", "sa": "S-A",
          "r74": "R74 consts", "k1": "K1"}
 
