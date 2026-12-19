@@ -46,10 +46,11 @@ def test_scorecard_unified_reads_the_logs_it_compares_with():
     assert "validation/turbmom_scorecard_unified.log" not in ins
 
 
-def test_docstring_mentions_are_not_inputs(tmp_path, monkeypatch):
+def test_docstring_and_printed_mentions_are_not_inputs(tmp_path, monkeypatch):
     (tmp_path / "validation").mkdir()
     (tmp_path / "validation" / "turbmom_x.py").write_text(
-        '"""Reads nothing; see turbmom_y.log for context."""\nopen("validation/turbmom_z.json")\n')
+        '"""Reads nothing; see turbmom_y.log for context."""\nopen("validation/turbmom_z.json")\n'
+        'print("source: validation/turbmom_w.log (lines 3-4)")\n')
     monkeypatch.setattr(CR, "ROOT", tmp_path)
-    fs = {"validation/turbmom_y.log", "validation/turbmom_z.json"}
+    fs = {"validation/turbmom_y.log", "validation/turbmom_z.json", "validation/turbmom_w.log"}
     assert CR.script_inputs("validation/turbmom_x.py", fs) == ["validation/turbmom_z.json"]

@@ -143,8 +143,9 @@ INPUT_NAME = re.compile(r"(turbmom_[A-Za-z0-9_]+\.(?:log|json))")
 
 
 def script_inputs(py, fs):
-    """Tracked validation logs and json named in the script's code (string literals; docstrings excluded), other
-    than its own log and json."""
+    """Tracked validation logs and json named in the script's code, other than its own log and json: string literals
+    without whitespace (a path or file name, as passed to Path or open), so docstrings, comments and printed notes
+    that only mention a file are not inputs."""
     tree = ast.parse((ROOT / py).read_text())
     docs = {id(n.body[0].value) for n in ast.walk(tree)
             if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.body
@@ -152,7 +153,7 @@ def script_inputs(py, fs):
     own = {Path(py).with_suffix(".log").name, Path(py).with_suffix(".json").name}
     out = set()
     for n in ast.walk(tree):
-        if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs:
+        if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs and not re.search(r"\s", n.value):
             for m in INPUT_NAME.findall(n.value):
                 f = f"validation/{m}"
                 if m not in own and f in fs:
