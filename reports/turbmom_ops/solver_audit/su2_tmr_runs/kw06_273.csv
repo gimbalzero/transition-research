@@ -1,0 +1,2 @@
+grid,ni,nj,cells,model,iterations,rms_rho_peak,rms_rho_final,orders_dropped,cf_097,cd,wall_time_s,mpi_ranks,cfl,converged,init
+273,273,193,52224,kw06,3000,-3.015800,-12.756325,9.741,2.711490040517e-03,2.878995497311e-03,2485.4,1,1000.0,V2b: Cf(0.97) relative change < 1e-7 over the last 1000 iterations,uniform freestream
