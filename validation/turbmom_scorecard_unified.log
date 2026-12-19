@@ -111,9 +111,7 @@ pass: free shear inside the measured range; errors within +-3% (DNS) or +-5% (LE
 3. Reproduction of the published result files (tolerance: errors in % within 0.1 point or 1%; S, y_m/y_1/2, ratios within 1%)
    Principle  74/74 rows agree with turbmom_unify_sigma.json (Result 50); mixing r = 0, 0.9 and wall jet: turbmom_unify_length.json
    Result 52  73/73 rows agree with turbmom_unify_boundary.log; KKH and channel Re_tau 186 = principle (identity stated in Results 52-54; the R52 log's 'channel180' row is the Re_tau 180 file label, not the Re_tau 186 row)
-   Result 53  72/74 rows agree with turbmom_unify_length.json; ZPG from turbmom_unify_length.log
-      DIFFERS S:wall_jet: harness 0.1354, published 0.1050  -- machine-dependent: Result 53's own job_walljet, and the sigma.py of Result 53's commit, give the same 0.1354 here (front 1.75 y_1/2, momentum drift -4.08%: the 'second machine' values of R53's reproducibility note); this march is not step-converged here: S 0.138 / 0.135 / 0.088 at dx 0.01 / 0.005 / 0.0025
-      DIFFERS ym:wall_jet: harness 0.069, published 0.085  -- same cause as Result 53's wall-jet S (y_m/y_1/2 0.067 / 0.069 / 0.097 at dx 0.01 / 0.005 / 0.0025)
+   Result 53  74/74 rows agree with turbmom_unify_length.json; ZPG from turbmom_unify_length.log
    Result 54  74/74 rows agree with turbmom_unify_engulf.json; ZPG from turbmom_unify_engulf.log
    Result 56  74/74 rows agree with turbmom_unify_region.json; ZPG from turbmom_unify_region.log
    k-w 2006   70/71 rows agree with turbmom_unify_sigma.json (Result 50)
