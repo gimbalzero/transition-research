@@ -1,0 +1,22 @@
+=== K1 bit-identity of S-A and SST (0001 vs 0001 + 0002)
+identity.csv not committed yet
+K1 -> FAIL
+
+=== KW2006 (KW2006_KLIM= YES) vs TMR Wilcox2006-klim-m, C_f(x = 0.970084) and C_D
+  grid  iters   drop   Cf(0.97) SU2 vs CFL3D % vs FUN3D %         CD SU2 vs CFL3D % vs FUN3D %
+K2 -> FAIL
+K3 needs grids (545, 273): have []
+K3 -> FAIL
+
+=== K4 C_f(Re_theta) against the in-house k-omega 2006 march (V10, step R4)
+ Re_theta  in-house R4    TMR CFL3D SU2 fine vs TMR %
+     3969 3.122843e-03 3.10134e-03              +nan
+     4061 3.108264e-03 3.08732e-03              +nan
+     6000 2.874562e-03 2.86181e-03              +nan
+    10000 2.609712e-03 2.60333e-03              +nan
+    14000 2.457385e-03 2.45576e-03              +nan
+K4 -> FAIL
+
+
+SUMMARY
+K1 bit-identity FAIL; K2 convergence FAIL; K3 TMR FAIL; K4 in-house FAIL

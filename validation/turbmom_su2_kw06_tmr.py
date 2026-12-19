@@ -91,6 +91,10 @@ def ok(b):
 
 def k1():
     print("=== K1 bit-identity of S-A and SST (0001 vs 0001 + 0002)")
+    if not (AUD / "identity.csv").exists():
+        print("identity.csv not committed yet")
+        print("K1 -> FAIL")
+        return False
     idr = rows(AUD / "identity.csv")
     good = len(idr) == 12
     for r in idr:
