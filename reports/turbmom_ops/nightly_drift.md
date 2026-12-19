@@ -237,3 +237,26 @@ emulated run made earlier in this session. `unify_engulf`: 8 of 117 lines differ
 differ and the agreement block is 6 lines longer (114 vs 120). With these, every script of the 14 DIFFs that was
 replayed under the emulation has an AVX2 reference or agrees across the two classes; `sep_hill_kw_192` is a listed
 long job (P9).
+
+## Stale-log fix, r115 test, and a gap in the `inputs` check (2026-12-19, commit 1114501)
+
+- **`unify_front`, `unify_region` regenerated** (check_repo `inputs` in a full-history clone: their logs predated
+  8f7777f and 2cc8923, the 12-12/13 regenerations of `unify_engulf.json` and `unify_length.json`; this container's
+  shallow clone had hidden that). Only the Result 53 comparison column moves: wall-jet S 0.1050 -> 0.1354 in both,
+  y_m/y_1/2 0.085 -> 0.069 in `unify_region`, i.e. R53's machine-dependent, unconverged wall-jet values as their
+  inputs now hold them; R53's plane-wake and round-jet S change in the last digit. The models' own columns (R55,
+  R56) are unchanged, so no claim of Result 55 or 56 changes; R56's "0.085" (line 36) is a different quantity.
+- **Regenerated, unchanged consumers.** A consumer whose regenerated log is byte-identical leaves no newer commit, so
+  the check could never clear it. `validation/inputs_checked.txt` lists such pairs with the input's git blob hash
+  (it covers that content only). Listed: `scorecard_unified` (reads `unify_region.json` and `.log`),
+  `unify_front_diag`, `unify_region_diag`, each regenerated in this session with a byte-identical log.
+- **Gap left as found.** The committed `turbmom_scorecard_unified.json` predates three diagnostic keys per
+  similarity row (`S_max`, `S_min`, `n_last`) that the current script writes; its log is verified, the json was not
+  changed here. Its readers (`scorecard_k`, `scorecard_mlconv`) were not re-run.
+- **`tests/test_r115_apg_clip.py`** (main CI run 50444990318, AMD EPYC 7763): the option-off results are now compared
+  bit for bit with a14199e's `src` (git archive with `data/apg_bl_dns`) run fresh in a subprocess on the same
+  machine, not with hashes frozen on an AVX-512 host. Under the AVX2 emulation a14199e gives b1n 5336287a..., the
+  runner's value, and the option-off path gives the same: the property holds on both classes. Without a14199e in the
+  history the test falls back to per-class references and fails on an unknown class. Equally strict as before.
+- The full test suite passes in a full-history clone (387 passed); the two failures reported earlier were the
+  shallow clone.
