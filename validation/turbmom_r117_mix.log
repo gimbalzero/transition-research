@@ -1,5 +1,5 @@
 Result 117, P86b'' (decisive): marched mixing layers, T = principle, L = principle_lea (item 9'), M = rival M
-source hash 5e2971b4a5dec880; levels B = FULL (mix_n 801, mix_dx 0.01), R2y mix_n 1601, R2x mix_dx 0.005
+source hash cd856b47736703b2; levels B = FULL (mix_n 801, mix_dx 0.01), R2y mix_n 1601, R2x mix_dx 0.005
 
 control r 0.6: fresh S_today 0.0580313714, committed 0.0580313714, |rel| 0.0e+00: S_TODAY MATCH
 control r 0.9: fresh S_today 0.0580013624, committed 0.0580013624, |rel| 0.0e+00: S_TODAY MATCH
