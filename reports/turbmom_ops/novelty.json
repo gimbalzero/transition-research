@@ -1311,6 +1311,22 @@
    "read_in_full": 0,
    "report": "reports/turbmom_ops/prior_art_reports/separated_growth_young_layer_after.md",
    "second_check": null
+  },
+  {
+   "item": "I27-self-excited-young-layer",
+   "title": "Self-excited young layer: carried coherent energy whose source is gated by the local pinch-point absolute growth rate (Orr-Sommerfeld, base eddy viscosity, wall BC), seeded by the base k, eigenfunction stress not an eddy viscosity (backlog I27)",
+   "rating": "N2",
+   "confidence": "medium",
+   "nearest": "Liu & Merkine 1976 / Alper & Liu 1978 carried coherent-amplitude energy method with eigenfunction stress (convective, free shear); Mantič-Lugo et al. 2014 self-consistent eigenmode stress (laminar)",
+   "difference": "source gated by local pinch-point absolute growth rate with wall boundary condition, seeded by RANS k, for turbulent separated layers; nearest work not excluded. Parts: carried coherent energy with eigenfunction stress N1 (Liu-Merkine); absolute/convective classification of turbulent bubbles N2",
+   "kind": "idea",
+   "stage": "before",
+   "date": "2026-12-19",
+   "commit": "969ba0a",
+   "depth": "shallow",
+   "read_in_full": 0,
+   "report": "reports/turbmom_ops/prior_art_reports/I27_self_excited_young_layer_before.md",
+   "second_check": null
   }
  ],
  "owed": [
