@@ -1,0 +1,21 @@
+APG m18n, level R2x: the profiles sigma.edges receives (T run), with today's and item 9' edges on each
+edge calls 8904; calls with max(u) - U_e > 1% of max|u - U_e| (interior maximum above the stream): 8904; calls where item 9' would move the edge: 29
+departing calls are a subset of the overshoot calls: True
+first departing call 8810: U_e 0.55151, max u 0.68007, overshoot 23.3% of max|u - U_e|, edge today 446428.0054, item 9' 404107.2816
+last departing call 8838: U_e 0.55151, max u 0.68007, overshoot 23.3%
+departing calls are calls 8810-8838 of 8904, i.e. near the end of the march (after the x 2100 station; only the last scored station, x 2300, changes below)
+scored C_f errors at x [600, 1500, 1800, 2100, 2300]: T [-0.200362, -0.022625, -0.011578, -0.00494, -0.059616]
+                                L [-0.200362, -0.022625, -0.011578, -0.00494, -0.059724]
+max |L - T| 1.09e-04 (units of the scored error, fraction of C_f)
+
+Reading on today's model (principle), every APG case: share of edge calls whose edge lies beyond the domain top, and the largest velocity overshoot above U_e (fraction of max|u - U_e|)
+  b1n   B  : calls 3387, edge beyond the domain top 0, max overshoot 9.3%
+  b1n   R2x: calls 6786, edge beyond the domain top 0, max overshoot 9.2%
+  b2n   B  : calls 2578, edge beyond the domain top 0, max overshoot 14.6%
+  b2n   R2x: calls 7364, edge beyond the domain top 0, max overshoot 14.4%
+  m13n  B  : calls 2915, edge beyond the domain top 0, max overshoot 11.0%
+  m13n  R2x: calls 5738, edge beyond the domain top 0, max overshoot 10.8%
+  m16n  B  : calls 1954, edge beyond the domain top 0, max overshoot 19.6%
+  m16n  R2x: calls 5086, edge beyond the domain top 0, max overshoot 19.4%
+  m18n  B  : calls 1926, edge beyond the domain top 0, max overshoot 23.6%
+  m18n  R2x: calls 8904, edge beyond the domain top 29, max overshoot 23.4%
