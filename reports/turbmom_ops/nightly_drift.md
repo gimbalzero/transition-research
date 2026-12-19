@@ -201,3 +201,15 @@ converged: `unify_engulf` and `scorecard_unified` (P5, held, or an approved clas
 `sep_hill_kw_192` (P9, held; not emulated to the end). Of the three FAILs, `annulus_neighbour` and `r97_mixing`
 are fixed and `r113_f3_dev` still fails (P1, held). Other runner classes (an Intel runner without AVX-512, an AVX-512 AMD) were not emulated;
 the `ENV` line will name them.
+
+## Owner decisions, 2026-12-19 (relayed by the coordinator): P1, P9 and P5
+
+- **P1 applied.** `validation/records.txt` lists append-only development records (`turbmom_r113_f3_dev.py`);
+  `verify_logs` prints `RECORD <script>` for each and never runs it, named or not; check_repo still requires the
+  `.log`. The nightly summary includes RECORD lines. Test: `tests/test_verify_logs.py`.
+- **P9 applied.** `turbmom_sep_hill_kw_192.py` is in `validation/long_jobs.txt` (2.6 h; replayed byte-identical on the
+  AVX-512 class, `verification.md` R114 row). R114 carries a note that the `*` on hill k-ω 192 depends on the machine
+  (U_b cycles at 2.5e-5 to 5.4e-5 from 1, around the 1e-5 closure test). The frozen recipe is unchanged.
+- **P5 handled through P0**, no cells excluded: class references for `apg_damping_r73`, `apg_outer_r84` and
+  `outer_screen_r84` (committed at 6fd2e6f). `unify_engulf` and `scorecard_unified` keep their AVX2 differences in
+  capped cells; no class reference was approved for them.

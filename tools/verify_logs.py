@@ -272,6 +272,16 @@ def run_parallel(scripts, timeout, jobs):
     return ok
 
 
+def records():
+    """Scripts listed in validation/records.txt: append-only development records that take arguments and append to
+    their .log (owner decision 2026-12-19, nightly_drift.md P1). Never run here, named or not; check_repo still
+    requires their .log."""
+    f = ROOT / "validation" / "records.txt"
+    if not f.exists():
+        return set()
+    return {l.split("#")[0].strip() for l in f.read_text().splitlines() if l.split("#")[0].strip()}
+
+
 def long_jobs():
     """Scripts listed in validation/long_jobs.txt: not replayed in full unless named (owner decision 2026-12-18)."""
     f = ROOT / "validation" / "long_jobs.txt"
@@ -326,10 +336,12 @@ def main():
                          "Use 3 on a 4-CPU container; keep 1 for scripts that already use every CPU (scorecards).")
     a = ap.parse_args()
     selected = (changed_scripts(a.changed) if a.changed else []) + (all_scripts() if a.all else [])
-    long = long_jobs()
+    long, rec = long_jobs(), records()
+    for s in sorted((set(selected) | set(a.scripts)) & rec):
+        print(f"RECORD {s}: append-only development record, not a replay target (validation/records.txt)")
     for s in sorted(set(selected) & long - set(a.scripts)):
         print(f"LONG {s}: not replayed in full here; sampled replay recorded in verification.md (validation/long_jobs.txt)")
-    scripts = sorted(set(a.scripts) | (set(selected) - long))
+    scripts = sorted((set(a.scripts) | (set(selected) - long)) - rec)
     if a.shard:
         scripts = shard(scripts, a.shard)
         print(f"shard {a.shard}: {len(scripts)} scripts")

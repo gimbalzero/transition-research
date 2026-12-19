@@ -1,0 +1,5 @@
+# Append-only development records (owner decision 2026-12-19; reports/turbmom_ops/nightly_drift.md, P1).
+# Each script takes command-line arguments and appends one line per run to its .log, which is the record itself
+# (timestamps, commit, notes), so the .log cannot be reproduced by replaying the script. tools/verify_logs.py prints
+# RECORD for each and never runs it; tools/check_repo.py still requires the committed .log.
+validation/turbmom_r113_f3_dev.py   # R113 fix F3 development log (R113.md condition C4)

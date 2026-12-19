@@ -131,3 +131,16 @@ def test_class_logs_are_not_scripts_of_their_own():
 def test_machine_class_format():
     c = V.machine_class()
     assert c is None or (c.count("-") == 1 and c.split("-")[0] in ("x86v2", "x86v3", "x86v4"))
+
+
+def test_records_are_listed_and_never_run(capsys, monkeypatch):
+    """validation/records.txt (P1): append-only records print RECORD and are not run, even when named."""
+    rec = V.records()
+    assert "validation/turbmom_r113_f3_dev.py" in rec
+    ran = []
+    monkeypatch.setattr(V, "verify", lambda s, t: ran.append(s) or True)
+    monkeypatch.setattr(sys, "argv", ["verify_logs.py", "validation/turbmom_r113_f3_dev.py"])
+    assert V.main() == 0
+    out = capsys.readouterr().out
+    assert "RECORD validation/turbmom_r113_f3_dev.py" in out and ran == []
+    assert (V.ROOT / "validation/turbmom_r113_f3_dev.log").exists()     # the record itself stays committed

@@ -84,7 +84,7 @@ jobs:
       - name: Summary
         if: always()
         run: |
-          { echo '```'; grep -E "^(OK|DIFF|FAIL|SKIP|TIMEOUT|LONG|ENV|shard)" replay.txt | head -200; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
+          { echo '```'; grep -E "^(OK|DIFF|FAIL|SKIP|TIMEOUT|LONG|RECORD|ENV|shard)" replay.txt | head -200; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
 
   canary:
     runs-on: ubuntu-latest
