@@ -53,11 +53,20 @@ def cc_dns(R, Re):
     return abs(a[0, 9]) / Re, abs(a[-1, 9]) / Re
 
 
+UB_SWEEPS = 40       # swirl/bulk-velocity sweeps (6 before 2026-12-19: every swirl call ended there unconverged)
+PIPE_TOL = 1e-8      # residual of the final rans1d solve, max |tau/(1 + nu_t) - S|
+
+
 def pipe(Reb, N, beta, m, Q=0.352):
+    """Friction factor and whether it is a converged solution: the final bulk-velocity fixed point met its 1e-6 test
+    and the final rans1d solve its equation to PIPE_TOL. With the swirl factor, rans1d.solve does not converge at
+    N 0.25-1 (it cycles; residual 0.02-0.55), so those friction factors are not solutions and depend on the
+    machine's rounding (reports/turbmom_ops/nightly_drift.md, P4)."""
     sw = (lambda r: N * r) if N > 0 else None
     def ub(Re):
         u = 0.5 * Reb / Re
-        for _ in range(6):
+        fp_ok = False
+        for _ in range(UB_SWEEPS):
             def cl(yp, eta, S, ctx, u=u):
                 l = length(yp, ctx["tau"], "pipe", eta, None, dict(q=Q))
                 if sw is not None:
@@ -68,11 +77,14 @@ def pipe(Reb, N, beta, m, Q=0.352):
                 return l**2 * np.abs(S)
             s = rans1d.solve(cl, "pipe", Re, yp=rans1d.grid(Re, n=300))
             if abs(s["Ub"] - u) < 1e-6 * s["Ub"]:
+                fp_ok = True
                 break
             u = s["Ub"]
+        s["ok"] = fp_ok and float(np.max(np.abs(s["tau"] / (1 + s["nut"]) - s["S"]))) < PIPE_TOL
         return s
     Re = brentq(lambda R: 2 * R * ub(R)["Ub"] - Reb, 40, Reb / 20, xtol=1e-5)
-    return 8 / ub(Re)["Ub"] ** 2
+    s = ub(Re)
+    return 8 / s["Ub"] ** 2, s["ok"]
 
 
 Rc = lambda R: 40.5 if R == 40 else float(R)
@@ -107,7 +119,10 @@ for key in sorted(summ):
     row = summ[key]; Reb, lam_d = row[8], row[11] * 1e-3
     if Rt0 not in base:
         base[Rt0] = pipe(Reb, 0.0, beta, m)
-    lam = pipe(Reb, N, beta, m)
-    lines.append(f"{Rt0:5d} N={N:4.2f}  DNS DR {row[13]:5.1f}%  model DR {100*(1-lam/base[Rt0]):5.1f}%  lambda err {100*(lam/lam_d-1):+6.1f}%")
+    lam, ok = pipe(Reb, N, beta, m)
+    if ok and base[Rt0][1]:
+        lines.append(f"{Rt0:5d} N={N:4.2f}  DNS DR {row[13]:5.1f}%  model DR {100*(1-lam/base[Rt0][0]):5.1f}%  lambda err {100*(lam/lam_d-1):+6.1f}%")
+    else:
+        lines.append(f"{Rt0:5d} N={N:4.2f}  DNS DR {row[13]:5.1f}%  model: not converged")
     print(lines[-1], flush=True)
 Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")
