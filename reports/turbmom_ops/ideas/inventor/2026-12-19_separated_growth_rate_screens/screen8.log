@@ -1,0 +1,31 @@
+uzun hump: x_s 0.6591 x_r 1.0941; column wall p vs wall C_p: slope 0.00700 r 1.0000 (P = p/(2*slope))
+  x 0.710 xi/Lb 0.12 h 0.0300 dP/dx col -0.3104 wall -0.3104 sigma_p col -0.00579
+  x 0.720 xi/Lb 0.14 h 0.0372 dP/dx col -0.2802 wall -0.2802 sigma_p col -0.00645
+  x 0.730 xi/Lb 0.16 h 0.0435 dP/dx col -0.1988 wall -0.1988 sigma_p col -0.00530
+  x 0.739 xi/Lb 0.18 h 0.0481 dP/dx col -0.1466 wall -0.1466 sigma_p col -0.00430
+  x 0.751 xi/Lb 0.21 h 0.0531 dP/dx col -0.1120 wall -0.1120 sigma_p col -0.00361
+  x 0.760 xi/Lb 0.23 h 0.0582 dP/dx col -0.0885 wall -0.0885 sigma_p col -0.00311
+  x 0.770 xi/Lb 0.25 h 0.0611 dP/dx col -0.0961 wall -0.0961 sigma_p col -0.00350
+  x 0.779 xi/Lb 0.28 h 0.0640 dP/dx col -0.1150 wall -0.1150 sigma_p col -0.00432
+  x 0.790 xi/Lb 0.30 h 0.0670 dP/dx col -0.1238 wall -0.1238 sigma_p col -0.00477
+  x 0.800 xi/Lb 0.32 h 0.0699 dP/dx col -0.1139 wall -0.1139 sigma_p col -0.00452
+  x 0.810 xi/Lb 0.35 h 0.0729 dP/dx col -0.1037 wall -0.1037 sigma_p col -0.00422
+  x 0.820 xi/Lb 0.37 h 0.0731 dP/dx col -0.0881 wall -0.0881 sigma_p col -0.00353
+  x 0.830 xi/Lb 0.39 h 0.0733 dP/dx col -0.0595 wall -0.0595 sigma_p col -0.00235
+  x 0.840 xi/Lb 0.41 h 0.0763 dP/dx col -0.0414 wall -0.0414 sigma_p col -0.00168
+  x 0.850 xi/Lb 0.44 h 0.0764 dP/dx col -0.0139 wall -0.0139 sigma_p col -0.00056
+  x 0.860 xi/Lb 0.46 h 0.0766 dP/dx col +0.0242 wall +0.0242 sigma_p col +0.00096
+  x 0.870 xi/Lb 0.48 h 0.0767 dP/dx col +0.1138 wall +0.1138 sigma_p col +0.00446
+  x 0.880 xi/Lb 0.51 h 0.0768 dP/dx col +0.2607 wall +0.2607 sigma_p col +0.01016
+  x 0.890 xi/Lb 0.53 h 0.0769 dP/dx col +0.3876 wall +0.3876 sigma_p col +0.01513
+  x 0.900 xi/Lb 0.55 h 0.0799 dP/dx col +0.5133 wall +0.5133 sigma_p col +0.02087
+  x 0.911 xi/Lb 0.58 h 0.0800 dP/dx col +0.6412 wall +0.6412 sigma_p col +0.02639
+  x 0.921 xi/Lb 0.60 h 0.0801 dP/dx col +0.7312 wall +0.7312 sigma_p col +0.03067
+  x 0.929 xi/Lb 0.62 h 0.0745 dP/dx col +0.7417 wall +0.7417 sigma_p col +0.02927
+  x 0.940 xi/Lb 0.64 h 0.0774 dP/dx col +0.7146 wall +0.7146 sigma_p col +0.02965
+  x 0.950 xi/Lb 0.67 h 0.0746 dP/dx col +0.7241 wall +0.7241 sigma_p col +0.02945
+  x 0.960 xi/Lb 0.69 h 0.0746 dP/dx col +0.7493 wall +0.7493 sigma_p col +0.03125
+  x 0.970 xi/Lb 0.72 h 0.0690 dP/dx col +0.8131 wall +0.8131 sigma_p col +0.03205
+  x 0.981 xi/Lb 0.74 h 0.0636 dP/dx col +0.9085 wall +0.9085 sigma_p col +0.03378
+median sigma_p: column pressure -0.00112; wall C_p (same stations) -0.00112
+C5 verdict (frozen: dead if <= 0.002): DEAD

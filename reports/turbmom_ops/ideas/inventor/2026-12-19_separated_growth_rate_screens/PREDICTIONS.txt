@@ -92,3 +92,31 @@ holds (D&S sigma_p -0.0004/+0.0016 < curved step 0.0089, Krank 0.0153), so J sep
 (pressure plateau, sigma_p -0.0004, ratio 1.51) and Coleman A-C (Pi 1.7-2.4, ratio 0.3-0.56) break it.
 Reference (mehta.py): Mehta r 0.5 plane mixing layer grows l_pk at 1.18-1.47x the closure's own G (median ~1.27) and
 delta_om at 1.43x the closure's own rate; rho_uv 0.44-0.52.
+
+ADDENDUM 7 (coordinator follow-up, 2026-12-19; written BEFORE screen8.py / screen9.py are written):
+(1) C5 re-check on the Uzun hump with its own column pressure (p in columns_retheta5000.csv, value at the wall point
+    of each column; scale to kinematic units fixed by regressing column wall p on the wall C_p file, as was done for
+    the curved step). sigma_p = h_c * dP/dx / dU^2, median over the same window.
+    Frozen: C5 DEAD if sigma_p <= 0.002. Predicted: dead (sigma_p within +-0.002 of the wall-C_p value -0.0004);
+    P(dead) 0.8.
+(2) First-window-station state: for each of the same 33 flows (core 5 + Krank 5600 + Uzun hump + Coleman A-C +
+    Gaussian bump + conv-div + 21 Xiao main bubbles; Balakumar excluded as before for lack of uu, vv), take the first
+    station with xi/L_b >= 0.1 and read rho_uv = -uv/sqrt(uu vv) and tau* = -uv_pk/dU^2 there.
+    Frozen bar: "inherited upstream state" = YES if Spearman(ratio_l, rho_uv_first) >= +0.5 OR
+    Spearman(ratio_l, tau*_first) >= +0.5 (n 33); otherwise NO. Both values reported, plus non-Xiao and Xiao subsets.
+    Predicted: rho_uv_first about +0.3, tau*_first about +0.4 -> NO; P(YES) 0.35.
+
+ADDENDUM 8 (results of the follow-up, appended after screen8.py and screen9.py ran; SG):
+(1) C5 on the Uzun hump with column pressure: DEAD by the frozen rule. Median sigma_p -0.00112 (<= 0.002).
+    Disclosure: the column wall pressure is the wall C_p file to r = 1.0000 (slope 0.00700, p = p/p_inf), so the
+    re-check was not an independent pressure source. POST HOC (screen8_posthoc.log, after the verdict): the hump layer
+    grows l_pk at 1.99x own over xi/Lb [0.1, 0.43), where dP/dx is FAVOURABLE (mean sigma_p -0.0041), and at 1.02x
+    over [0.43, 0.75), where the APG is strong (+0.0210; window mean +0.0084). Pressure support goes with SLOWER
+    growth inside one flow: the opposite of C5.
+(2) First-window-station state: YES by the frozen bar, against my prediction (I said NO, P(YES) 0.35).
+    n 33: Spearman(ratio_l, rho_uv_first) +0.57 (p 6e-4); Spearman(ratio_l, tau*_first) +0.72 (p 3e-6).
+    non-Xiao n 12: +0.67 / +0.82. Xiao n 21: +0.78 / +0.35.
+    Limits: the "first station" lies at xi/Lb 0.10-0.30, i.e. already inside the separated layer, so this shows the
+    state is set early, not that it is inherited from upstream of detachment. Not single-valued: conv-div rho 0.89 at
+    ratio 0.95; bump tau* 0.0076 at 0.79 vs D&S 0.0066 at 1.02.
+    The discriminating next screen (not run): the same two quantities on the last station UPSTREAM of x_s.
