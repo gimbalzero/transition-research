@@ -15,6 +15,14 @@ on the processor and the BLAS build (the same converged answer is reached in 383
 treated as such only when it is labelled so in the log: it follows the word `iters`, `dvel` or `dturb` directly, or
 it sits right-aligned under one of those words in the nearest table header above it. The line's layout must still
 match, and every other number on the line is compared as usual.
+
+Machine-class references. Some logs depend on the machine class itself, not only on the last digit: a solve that is
+ill-conditioned, stops at an iteration cap or ends on a threshold gives a different printed value on an AVX2 machine
+(numpy X86_V3 kernels, OpenBLAS Haswell, like GitHub's AMD runners) than on an AVX-512 one (reports/turbmom_ops/
+nightly_drift.md). If `validation/<stem>.<class>.log` exists for the class of the replaying machine (`machine_class()`,
+e.g. `x86v3-haswell`), the replay is compared with it instead of `<stem>.log`, with the same tolerance; the result line
+names the reference. Such a file is committed only with the coordinator's approval and an entry in nightly_drift.md;
+it never replaces `<stem>.log`, which stays the reference everywhere else.
 """
 import argparse
 import os
@@ -73,7 +81,7 @@ def changed_scripts(base):
     for f in out:
         p = Path(f)
         if p.parent.name == "validation" and p.suffix in (".py", ".log") and p.stem.startswith("turbmom"):
-            py = ROOT / "validation" / (p.stem + ".py")
+            py = ROOT / "validation" / (p.stem.split(".")[0] + ".py")    # <stem>.<class>.log belongs to <stem>.py
             if py.exists() and (ROOT / "validation" / (p.stem + ".log")).exists():
                 s.add(str(py.relative_to(ROOT)))
     return sorted(s)
@@ -99,7 +107,9 @@ def verify(script, timeout):
     if not log.exists():
         print(f"SKIP {script}: no .log")
         return True
-    ref = log.read_text()
+    ref_path = class_reference(py) or log
+    ref = ref_path.read_text()
+    tag = "" if ref_path == log else f" [reference {ref_path.name}]"
     t0 = log.stat().st_mtime_ns
     dirty0 = _dirty()
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", UNIFY_FRESH="1")
@@ -117,11 +127,11 @@ def verify(script, timeout):
     a, b = norm(ref), norm(new)
     bad = differing(a, b)
     if len(a) != len(b) or bad:
-        print(f"DIFF {script}: {len(a)} vs {len(b)} lines, {len(bad)} differ beyond tolerance")
+        print(f"DIFF {script}: {len(a)} vs {len(b)} lines, {len(bad)} differ beyond tolerance{tag}")
         for x, y in bad[:10]:
             print(f"  - {x}\n  + {y}")
         return False
-    print(f"OK   {script}")
+    print(f"OK   {script}{tag}")
     return True
 
 
@@ -134,7 +144,60 @@ def env_line():
         except ImportError:
             v.append(f"{m} missing")
     c = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    return ", ".join(v) + f", commit {c}"
+    return ", ".join(v + machine()) + f", commit {c}"
+
+
+def machine_class():
+    """'x86v4-skylakex', 'x86v3-haswell', ...: numpy's highest active x86 SIMD level and the OpenBLAS kernel, the two
+    things that set the rounding path of our solvers; None when either is unknown."""
+    try:
+        from numpy._core._multiarray_umath import __cpu_features__ as f
+    except Exception:
+        return None
+    level = next((lv for lv, key in (("x86v4", "X86_V4"), ("x86v3", "X86_V3"), ("x86v2", "X86_V2")) if f.get(key)), None)
+    core = next((x.split(" ", 1)[1] for x in machine() if x.startswith("openblas ")), None)
+    return f"{level}-{core.lower()}" if level and core else None
+
+
+def class_reference(py):
+    """validation/<stem>.<class>.log for this machine's class, if one is committed (see the module docstring)."""
+    c = machine_class()
+    p = py.with_name(f"{py.stem}.{c}.log") if c else None
+    return p if p is not None and p.exists() else None
+
+
+def machine():
+    """The rounding path: CPU model, numpy's SIMD dispatch targets and the OpenBLAS kernel. Logs of ill-conditioned or
+    cap-limited solves differ between an AVX-512 and an AVX2 machine (reports/turbmom_ops/nightly_drift.md); GitHub
+    runners vary night to night, so every replay record names the one it ran on."""
+    out = []
+    try:
+        with open("/proc/cpuinfo") as f:
+            name = next((l.split(":", 1)[1].strip() for l in f if l.startswith("model name")), "")
+        if name:
+            out.append(f"cpu {' '.join(name.split())}")
+    except OSError:
+        pass
+    try:
+        from numpy._core._multiarray_umath import __cpu_dispatch__, __cpu_features__
+        out.append("numpy simd " + ("/".join(t for t in __cpu_dispatch__ if __cpu_features__.get(t)) or "baseline"))
+    except Exception:
+        pass
+    try:
+        import ctypes
+        import glob
+        import numpy
+        for lib in glob.glob(os.path.join(os.path.dirname(numpy.__file__), os.pardir, "numpy.libs", "*openblas*")):
+            for sym in ("scipy_openblas_get_corename64_", "scipy_openblas_get_corename", "openblas_get_corename64_",
+                        "openblas_get_corename"):
+                fn = getattr(ctypes.CDLL(lib), sym, None)
+                if fn is not None:
+                    fn.restype = ctypes.c_char_p
+                    out.append(f"openblas {fn().decode()}")
+                    return out
+    except Exception:
+        pass
+    return out
 
 
 def pin_mismatches():

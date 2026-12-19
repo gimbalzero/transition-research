@@ -3,8 +3,9 @@ lambda = 1/sqrt 2 (stress and turbulence end together at both free edges): L = T
 C -> sqrt2 C and C_D -> C_D/sqrt2 (exact: W enters only as C W and C_D/W), as D20. Velocity ratios 0.6 and 0.9,
 n 2401 / 4801 and Richardson (2b - a).   python validation/turbmom_r96_mixing.py -> .log"""
 from multiprocessing import Pool
+import csv
+
 import numpy as np
-import pandas as pd
 import turbmom_r96_common as M
 from turbmom import sigma as SG
 
@@ -22,12 +23,15 @@ def job(a):
 
 
 def kmax_data():
-    d = pd.read_csv(M.ROOT / "data/mixing_layer_rogers_moser1994/fig14_normal_stresses.csv", comment="#")
+    # stdlib csv (pandas is not a pinned dependency: requirements-turbmom.txt; nightly FAIL, nightly_drift.md)
+    with open(M.ROOT / "data/mixing_layer_rogers_moser1994/fig14_normal_stresses.csv") as f:
+        d = list(csv.DictReader(l for l in f if not l.startswith("#")))
     out = {}
     for case in ("TBL", "BM"):
-        s = d[d.case == case]
         x = np.linspace(-5, 5, 2001)
-        k = 0.5 * sum(np.interp(x, *s[s.component == c].sort_values("xi")[["xi", "value"]].to_numpy().T) for c in ("u2", "v2", "w2"))
+        k = 0.5 * sum(np.interp(x, *np.array(sorted((float(r["xi"]), float(r["value"])) for r in d
+                                                     if r["case"] == case and r["component"] == c)).T)
+                      for c in ("u2", "v2", "w2"))
         out[case] = float(np.sqrt(k.max()))
     return out
 
