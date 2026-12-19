@@ -10,8 +10,13 @@ Checks (each prints its own failures):
   model-ids  no model identifier appears in tracked text files
   emails     no personal e-mail address appears in tracked text files
   ledger     every log named in reports/turbmom_ops/verification.md exists
+  inputs     a validation log is committed with, or after, every other validation log or json its script reads
+             (a log that reads another as "published" is stale once that input changes: scorecard_unified after the
+             2026-12-12 regeneration of unify_length.log, reports/turbmom_ops/nightly_drift.md P8); a consumer
+             regenerated after an input change with a byte-identical log is listed in validation/inputs_checked.txt
   derived    generated files are current: README progress block, blame.md, planner.md, scoreboard.md, Codex agent TOMLs
 """
+import ast
 import re
 import subprocess
 import sys
@@ -135,8 +140,95 @@ def check_derived():
     return bad
 
 
+INPUT_NAME = re.compile(r"(turbmom_[A-Za-z0-9_]+\.(?:log|json))")
+
+
+def script_inputs(py, fs):
+    """Tracked validation logs and json named in the script's code, other than its own log and json: string literals
+    without whitespace (a path or file name, as passed to Path or open), so docstrings, comments and printed notes
+    that only mention a file are not inputs."""
+    tree = ast.parse((ROOT / py).read_text())
+    docs = {id(n.body[0].value) for n in ast.walk(tree)
+            if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.body
+            and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
+    own = {Path(py).with_suffix(".log").name, Path(py).with_suffix(".json").name}
+    out = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs and not re.search(r"\s", n.value):
+            for m in INPUT_NAME.findall(n.value):
+                f = f"validation/{m}"
+                if m not in own and f in fs:
+                    out.add(f)
+    return sorted(out)
+
+
+def acknowledged():
+    """validation/inputs_checked.txt: '<consumer log> <input> <input blob>' lines (blob: `git hash-object <input>`).
+    The consumer was regenerated with that content of the input and its log came out byte-identical, so there was
+    nothing to commit (an unchanged log leaves no newer commit)."""
+    f = ROOT / "validation" / "inputs_checked.txt"
+    out = set()
+    if f.exists():
+        for ln in f.read_text().splitlines():
+            parts = ln.split("#")[0].split()
+            if len(parts) == 3 and len(parts[2]) >= 7:
+                out.add(tuple(parts))
+    return out
+
+
+def stale_inputs(pairs, last_commit, is_ancestor, dirty, acked=frozenset(), blob=lambda f: ""):
+    """(consumer log, input) pairs whose input changed after the log: in the working tree (input edited, log not)
+    or in history (the input's last commit is not an ancestor of, or equal to, the log's), unless the pair is
+    acknowledged for the input's current content (regenerated, unchanged). A file with no commit in a shallow history
+    is not judged."""
+    bad = []
+    for log, inp in pairs:
+        if log in dirty:
+            continue
+        if any(a == log and i == inp and blob(inp).startswith(c) for a, i, c in acked):
+            continue
+        if inp in dirty:
+            bad.append((log, inp, "edited in the working tree"))
+            continue
+        ci, cl = last_commit(inp), last_commit(log)
+        if ci and cl and ci != cl and not is_ancestor(ci, cl):
+            bad.append((log, inp, f"changed in {ci[:7]}, after the log's {cl[:7]}"))
+    return bad
+
+
+def check_inputs(fs):
+    pairs = []
+    for f in sorted(fs):
+        p = Path(f)
+        if p.parent.as_posix() == "validation" and p.name.startswith("turbmom") and p.suffix == ".py":
+            log = p.with_suffix(".log").as_posix()
+            if log in fs:
+                pairs += [(log, i) for i in script_inputs(f, fs)]
+    if not pairs:
+        return []
+    cache = {}
+
+    def last_commit(f):
+        if f not in cache:
+            cache[f] = subprocess.run(["git", "log", "-1", "--format=%H", "--", f], cwd=ROOT, capture_output=True,
+                                      text=True).stdout.strip()
+        return cache[f]
+
+    def is_ancestor(a, b):
+        return subprocess.run(["git", "merge-base", "--is-ancestor", a, b], cwd=ROOT).returncode == 0
+
+    def blob(f):
+        return subprocess.run(["git", "hash-object", f], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+    st = subprocess.run(["git", "status", "--porcelain", "--", "validation"], cwd=ROOT, capture_output=True,
+                        text=True).stdout.splitlines()
+    dirty = {l[3:].strip() for l in st if l[:2].strip()}
+    return [f"{log} reads {inp}, {why}: regenerate the log" for log, inp, why in
+            stale_inputs(pairs, last_commit, is_ancestor, dirty, acknowledged(), blob)]
+
+
 CHECKS = {"logs": check_logs, "sources": check_sources, "citations": check_citations, "text": check_text,
-          "ledger": check_ledger}
+          "ledger": check_ledger, "inputs": check_inputs}
 
 
 def main(argv):
@@ -144,7 +236,7 @@ def main(argv):
     fs = set(files)
     failures = 0
     for name, fn in CHECKS.items():
-        bad = fn(fs if name in ("logs", "ledger") else files)
+        bad = fn(fs if name in ("logs", "ledger", "inputs") else files)
         print(f"[{'FAIL' if bad else 'ok'}] {name}" + (f" ({len(bad)})" if bad else ""))
         for b in bad:
             print("   ", b)

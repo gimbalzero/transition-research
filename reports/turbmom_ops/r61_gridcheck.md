@@ -41,8 +41,10 @@ The shared helper is `validation/turbmom_r61_gridcheck_common.py`. It holds the 
 | 0.0025 | 0.0673 | 0.135 | 1.86 | 0 |
 | 0.00125 | 0.0673 | 0.135 | 1.86 | 0 |
 
-On this grid the step is converged from dx 0.0085 down. On the finest three, S has observed order 1.8 and a Richardson
-value of 0.0673. y_m/y½ is 0.132–0.135 and not monotone.
+On this grid the step is converged from dx 0.0085 down. On the finest three, S changes by +0.00018 and +0.00005, below
+the march's rounding floor (an AVX2 machine gives +0.00011 and +0.00013), so no observed order is derived; the
+earlier "order 1.8, Richardson 0.0673" held on one machine class only (amended 2026-12-19, nightly_drift.md P7).
+S is 0.0671-0.0673 on the three. y_m/y½ is 0.132–0.135 and not monotone.
 
 **The 17% jump at dx 0.01 is not truncation error.** At dx 0.01 the march enters a second state in the first records
 (x = 3000), with a soft outer tail: u ≈ 0.3–1% of U_m out to 2.7 y½. The 1% edge sits in that tail at 2.4 y½ instead of

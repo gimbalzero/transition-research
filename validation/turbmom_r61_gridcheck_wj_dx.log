@@ -10,8 +10,8 @@ bands: S 0.073-0.081, y_m/y_1/2 0.13-0.17; scorecard primary wj_dx 0.005, coarse
    0.005     0.06708  0.1317     1.853     0.0000              0.120    True
    0.0025    0.06726  0.1352     1.858     0.0000              0.120    True
    0.00125   0.06731  0.1347     1.863     0.0000              0.121    True
-   finest three (0.005, 0.0025, 0.00125): differences +0.00018, +0.00005; observed order 1.78, Richardson S 0.06734
-   y_m/y_1/2 finest three: 0.1317 0.1352 0.1347; not monotone
+   finest three (0.005, 0.0025, 0.00125): differences +0.00018, +0.00005; a difference is below the rounding floor (0.5% of the value): no observed order
+   y_m/y_1/2 finest three: 0.1317 0.1352 0.1347; a difference is below the rounding floor (0.5% of the value): no observed order
 
 2. Downstream fitting window (records of the x_end 2.4e6 marches; the scorecard window is (3e5, 6e5])
    window x          dx 0.005    dx 0.0025   Re_m at window ends

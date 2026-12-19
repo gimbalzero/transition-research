@@ -107,8 +107,8 @@ nu_t = min(l_w^2 |dU/dy|, Lambda W sqrt(tau_R));  constants frozen: kappa=0.401,
    mixing layer r = 0.0       0.06-0.11    0.0769   0.0631   0.0568       nan   0.2197   1.6246 (n 801, dx .01)    1.8936 (n 1601, dx .005)   [S over the first half of the march: 1.8993]
    mixing layer r = 0.6       0.06-0.11    0.0580   0.0711   0.0411    0.0458   0.1699   0.0722 (n 801, dx .01)    0.0724 (n 1601, dx .005)   [S over the first half of the march: 0.0723]
    mixing layer r = 0.9       0.06-0.11    0.0580   0.0721   0.0402       nan   0.1703   0.0721 (n 801, dx .01)    0.0721 (n 1601, dx .005)   [S over the first half of the march: 0.0722]
-   wall jet                 0.073-0.081    0.0694 .065-.075   0.1050    0.0982   0.1266   0.0618 (dx .005)    0.0620 (dx .0025)
-     wall jet y_m/y_1/2       0.13-0.17     0.117 .111-.127    0.085     0.101    0.071    0.144 (dx .005)     0.149 (dx .0025)
+   wall jet                 0.073-0.081    0.0694 .065-.075   0.1354    0.0982   0.1266   0.0618 (dx .005)    0.0620 (dx .0025)
+     wall jet y_m/y_1/2       0.13-0.17     0.117 .111-.127    0.069     0.101    0.071    0.144 (dx .005)     0.149 (dx .0025)
    wall jet (dx .0025): 1% point/y_1/2 3.21, W/y_1/2 1.297, sqrt(tau_R)/U_m 0.1091, outer N = nu_t/(U_m y_1/2) 0.0150, C_f 0.00800, momentum drift (last 3/4) -13.16%
 
    Ratios (measured: wake/plane jet 0.55-1.05 with the Result 55 wake range; round/plane jet 0.82-1.0)

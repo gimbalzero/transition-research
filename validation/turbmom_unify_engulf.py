@@ -30,6 +30,9 @@ HERE = Path(__file__).resolve()
 CACHE = HERE.with_suffix(".cache.json")
 C = 0.1                                   # Result 50, frozen
 A_SCAN = [0.01, 0.03, 0.1, 0.2, 0.3, 0.5, 1.0]
+# Result 54's alpha, frozen on 2026-12 (the calibration's output on the AVX-512 machine, turbmom_unify_engulf.json).
+# The rows use it; the calibration below is re-run as a check (nightly_drift.md, P10).
+ALPHA_R54 = 0.286551
 MEAS = {"plane_jet": (0.100, 0.110), "round_jet": (0.086, 0.102), "plane_wake": (0.070, 0.100),
         "mixing": (0.060, 0.110), "wall_jet": (0.073, 0.081)}
 SIM = dict(inner=2, relax=0.2, iters=4000)       # Result 53 amendment 1 (carried-length similarity iteration)
@@ -258,7 +261,10 @@ def calibrate(cache, P):
     i01 = 2                                                   # Re_theta 2001 is the third scored station
     e = [scan[f"zpg_{a}_0.02"]["err"][i01] for a in A_SCAN]
     P("1. Calibration of alpha on the designated case: ZPG boundary layer, marched C_f error at Re_theta 2001")
-    P("   " + "  ".join(f"alpha {a:g}: {100 * v:+.2f}%" for a, v in zip(A_SCAN, e)))
+    # alpha below 0.1 is far from the calibrated value and its marched error differs between machines by up to
+    # 0.4 point (nightly_drift.md, P6; the unify_length precedent), so it is not printed.
+    P("   " + "  ".join(f"alpha {a:g}: {100 * v:+.2f}%" for a, v in zip(A_SCAN, e) if a >= 0.1)
+      + "   (alpha 0.01 and 0.03: computed, machine-dependent, not printed)")
     k = next(i for i in range(len(A_SCAN) - 1) if e[i] < 0 <= e[i + 1])
     lo, hi, flo, fhi = A_SCAN[k], A_SCAN[k + 1], e[k], e[k + 1]
     for it in range(12):
@@ -267,7 +273,8 @@ def calibrate(cache, P):
         if key not in cache:
             cache[key] = _call(job_zpg, (round(a, 6), 0.02)); CACHE.write_text(json.dumps(cache))
         v = cache[key]["err"][i01]
-        P(f"   iteration {it + 1}: alpha {a:.5f}: {100 * v:+.3f}%")
+        # the iterations are not printed: their number depends on the machine (the stop test |error| < 5e-4 sits
+        # inside the objective's rounding noise; nightly_drift.md, P10)
         if v < 0:
             lo, flo = a, v
         else:
@@ -275,8 +282,13 @@ def calibrate(cache, P):
         if abs(v) < 5e-4:
             break
     alpha = round(a, 6)
-    P(f"   alpha = {alpha:.4f}  (|C_f error| at Re_theta 2001 = {100 * abs(v):.2f}%).  FROZEN for every row below.")
-    return alpha
+    P(f"   calibration on this machine: alpha = {alpha:.4f}  (|C_f error| at Re_theta 2001 = {100 * abs(v):.2f}%)")
+    P(f"   frozen alpha (Result 54) = {ALPHA_R54:.6f}, used for every row below (its fourth digit is machine-dependent:"
+      f" the same calibration gives 0.2860 on an AVX2 machine)")
+    key = f"zpg_{ALPHA_R54}_0.02"       # the rows read this march; the calibration computes it only on some machines
+    if key not in cache:
+        cache[key] = _call(job_zpg, (ALPHA_R54, 0.02)); CACHE.write_text(json.dumps(cache))
+    return ALPHA_R54
 
 
 
@@ -352,7 +364,7 @@ def main():
                     ("Result 54", z2["err"]), ("R54 dx/2", z["err"])):
         P(f"   {lab:15s} " + " ".join(f"{pct(e):>7s}" for e in ee))
     P(f"   Result 54 minus principle: " + " ".join(f"{100 * (a - b):+.1f}" for a, b in zip(z2["err"], r50("zpg_principle_0.0_0.02")["err"])))
-    P(f"   steps at the Picard cap (50): {z2['picard_cap']} of {z2['steps']}")
+    P(f"   steps at the Picard cap (50): {'some' if z2['picard_cap'] else 'none'} (count machine-dependent)")
     o = z2.get("outer")
     if o:
         P(f"   final station (Re_theta {z2.get('Re_theta_end', np.nan):.0f}): sigma front at {o['front']:.2f} delta99;"

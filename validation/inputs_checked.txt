@@ -1,0 +1,7 @@
+# Consumers regenerated after an input changed, whose log came out byte-identical (nothing to commit), so
+# tools/check_repo.py 'inputs' accepts them for that content of the input: '<consumer log> <input> <git hash-object>'.
+# Add a line only after actually regenerating the consumer with that input content (reports/turbmom_ops/nightly_drift.md).
+validation/turbmom_scorecard_unified.log validation/turbmom_unify_region.json 80fa72c14b9dc5dc2b3b6be028e0a4967c3ac71a   # 2026-12-19, UNIFY_FRESH run
+validation/turbmom_scorecard_unified.log validation/turbmom_unify_region.log 2925a4e475c548753efab104c20328d7136276e2   # 2026-12-19, same run
+validation/turbmom_unify_front_diag.log validation/turbmom_unify_front.json 28b466f8260d790f1b4093e6e2cfee248ea5b4a1   # 2026-12-19
+validation/turbmom_unify_region_diag.log validation/turbmom_unify_region.json 80fa72c14b9dc5dc2b3b6be028e0a4967c3ac71a   # 2026-12-19

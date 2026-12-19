@@ -16,6 +16,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import turbmom_r61_gridcheck_common as C  # noqa: E402
 
 
+# Rounding floor for an observed order (nightly_drift.md, P7): this march's values move by up to about 1e-4 in S
+# between AVX-512 and AVX2 machines, so an order computed from differences that small flips sign. Below 0.5% of the
+# value a difference is reported but no order or Richardson value is derived from it.
+def richardson_or_floor(vals, fmt):
+    d1, d2 = vals[1] - vals[0], vals[2] - vals[1]
+    if min(abs(d1), abs(d2)) < 0.005 * abs(vals[2]):
+        return "; a difference is below the rounding floor (0.5% of the value): no observed order"
+    rr = C.richardson(*vals)
+    return f"; observed order {rr['p']:.2f}, Richardson {fmt.format(rr['f_inf'])}" if rr else "; not monotone"
+
+
 def whole(n, dx):
     return C.wj(dx, n_whole=n)
 
@@ -34,12 +45,11 @@ if __name__ == "__main__":
     print("   points   S        y_m/y_1/2  de/y_1/2")
     for r in A:
         print(f"   {r['n_whole']:<7d}  {r['S']:.5f}  {r['ym']:.4f}     {r['de']:.3f}")
-    s = [r["S"] for r in A]; rr = C.richardson(*s)
-    print(f"   differences {s[1] - s[0]:+.5f}, {s[2] - s[1]:+.5f}"
-          + (f"; observed order {rr['p']:.2f}, Richardson S {rr['f_inf']:.5f}" if rr else "; not monotone"))
+    s = [r["S"] for r in A]
+    print(f"   differences {s[1] - s[0]:+.5f}, {s[2] - s[1]:+.5f}" + richardson_or_floor(s, "S {:.5f}"))
     print()
     print("(b) split at y = 2000, dx_frac 0.005, x_end 6e5")
-    print("   points below / above 2000   S        y_m/y_1/2  de/y_1/2  change in S vs scorecard spacing")
+    print("   points below / above 2000   S        y_m/y_1/2  de/y_1/2  change in S vs scorecard spacing (difference in S)")
     for r in B:
         print(f"   {r['n_in']:>4d} / {r['n_out']:<4d}                {r['S']:.5f}  {r['ym']:.4f}     {r['de']:.3f}     "
-              f"{100 * (r['S'] / B[0]['S'] - 1):+.1f}%")
+              f"{r['S'] - B[0]['S']:+.5f}")   # a difference (P7): a near-zero percentage flipped sign between machines

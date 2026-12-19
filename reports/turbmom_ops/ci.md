@@ -27,7 +27,7 @@ daily, on main). The old `tests.yml` is removed.
 | Job | Runs when | What |
 |---|---|---|
 | plan | always | `tools/ci_plan.py`: skip, base, and which groups to run |
-| integrity | not skipped | `tools/check_repo.py`: hard rules, derived files current (README progress block, blame.md), agent parity; `tools/check_claims.py` (claims files against their evidence, [design](claims/README.md)); byte-compile |
+| integrity | not skipped | `tools/check_repo.py`: hard rules, derived files current (README progress block, blame.md), agent parity, a validation log regenerated with or after every log or json its script reads (`inputs`, nightly_drift.md P8); `tools/check_claims.py` (claims files against their evidence, [design](claims/README.md)); byte-compile |
 | tests-turbmom | turbmom side changed | pytest without the hyptran test files, pinned env |
 | tests-hyptran | hyptran side changed, or data/environment/CI changed | the hyptran test files |
 | verify-logs | a `validation/turbmom*` file changed | `verify_logs.py --changed BASE --lane NAME` on four pools and eight dedicated R106 runners. Per-script limit 19800 s |
@@ -74,6 +74,11 @@ notes that were previously only appended to the archived log.
   `*_jobs.py`).
 - A new data directory needs a README with the citation.
 - Run `python tools/check_repo.py` before pushing. It is fast and catches what the integrity job would.
+- A DIFF that appears only on the GitHub runners is usually the machine class (AVX2 runner, AVX-512 container):
+  reproduce it with `NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR" OPENBLAS_CORETYPE=Haswell`, find the
+  cause, and see `nightly_drift.md` for the fixes used (never loosen the tolerance). The replay `ENV` line names the
+  CPU, numpy's SIMD targets and the OpenBLAS kernel; an approved `validation/<stem>.<class>.log` is the reference on
+  that machine class only.
 
 ## Deliberately not automated
 - **Merging research branches to main.** The judge audit and the verification verdict are judgements; the parent

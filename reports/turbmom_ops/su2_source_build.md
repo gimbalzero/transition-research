@@ -79,8 +79,13 @@ everywhere. The patch leaves S-A bit-identical (defaults untouched).
   containers should use the conda package, or build the conda-replica variant with `CPU_ARCH=haswell` (portable to
   any AVX2 machine). A `-march=native` build gives
   different last digits on hosts with different instruction sets.
-- verify_logs: the script runs in about 6 minutes on 4 cores, so verify_logs can reproduce it directly. It needs the
-  builds named in its docstring (about 25 minutes to build all of them).
+- verify_logs: since 2026-12-19 the check is split (the GitHub runners have no SU2; `nightly_drift.md`).
+  `tools/su2_source_check_run.py` runs A-H with the builds (about 4 minutes on 4 cores, plus about 25 minutes to
+  build them all) and writes `reports/turbmom_ops/solver_audit/su2_source_check/`: history rows as written, wall
+  C_f, per-field SHA-256 and maxima, and the per-pair restart-field statistics. The validation script reads only
+  those files. The re-run of 2026-12-19 (builds made again in a fresh container) gives the same verdicts; A, F, G
+  and H are bit-identical to the first run, B-E (`-march=native` builds) differ in the last digits, as section 2
+  explains.
 
 ## 3. The user algebraic eddy-viscosity hook (`tools/su2_patches/0001-user-algebraic-stub.patch`)
 The patch is 53 added lines in 5 files and changes no existing line of behaviour:
