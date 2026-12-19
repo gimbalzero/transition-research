@@ -1,11 +1,30 @@
 === K1 bit-identity of S-A and SST (0001 vs 0001 + 0002)
-identity.csv not committed yet
-K1 -> FAIL
+sa           restart.dat       grid 137 iters 1000: identical (sha256 914cd7beba329a24), max |diff| 0.0
+sa           history.csv       grid 137 iters 1000: identical (sha256 087694d6f1d9861f)
+sa           surface_flow.csv  grid 137 iters 1000: identical (sha256 62446a64fc93840c)
+sa-noft2     restart.dat       grid 137 iters 1000: identical (sha256 81b3e1b8d5e34c65), max |diff| 0.0
+sa-noft2     history.csv       grid 137 iters 1000: identical (sha256 0eb96e774ca2a3b1)
+sa-noft2     surface_flow.csv  grid 137 iters 1000: identical (sha256 2138d220f33de0e3)
+sst          restart.dat       grid 137 iters 1000: identical (sha256 7a4fd44cab85c4a1), max |diff| 0.0
+sst          history.csv       grid 137 iters 1000: identical (sha256 3fa5562fdd9cf1fc)
+sst          surface_flow.csv  grid 137 iters 1000: identical (sha256 963b7e2b07200332)
+sst-default  restart.dat       grid 137 iters 1000: identical (sha256 e86b810a5dbc85f9), max |diff| 0.0
+sst-default  history.csv       grid 137 iters 1000: identical (sha256 3642cf07e95b690b)
+sst-default  surface_flow.csv  grid 137 iters 1000: identical (sha256 556f38a9bb9e2f16)
+build ref: patches ['0001-user-algebraic-stub.patch'] -> match the committed files
+build new: patches ['0001-user-algebraic-stub.patch', '0002-wilcox2006-komega.patch'] -> match the committed files
+K1 -> PASS
 
 === KW2006 (KW2006_KLIM= YES) vs TMR Wilcox2006-klim-m, C_f(x = 0.970084) and C_D
   grid  iters   drop   Cf(0.97) SU2 vs CFL3D % vs FUN3D %         CD SU2 vs CFL3D % vs FUN3D %
-K2 -> FAIL
-K3 needs grids (545, 273): have []
+    35   1000  12.15 2.69903220e-03    +5.3400    +5.1211 2.82461818e-03    +3.3564    +7.4537
+    69   1000  11.26 2.68837325e-03    +1.3969    +0.7025 2.83296928e-03    +0.1484    +1.7561
+   137   2000  11.09 2.70146790e-03    +0.3709    +0.2748 2.86013202e-03    -0.4516    +0.5832
+K2 grid 35: V2a: rms[Rho] down 10 orders
+K2 grid 69: V2a: rms[Rho] down 10 orders
+K2 grid 137: V2a: rms[Rho] down 10 orders
+K2 -> PASS
+K3 needs grids (545, 273): have [35, 69, 137]
 K3 -> FAIL
 
 === K4 C_f(Re_theta) against the in-house k-omega 2006 march (V10, step R4)
@@ -17,6 +36,16 @@ K3 -> FAIL
     14000 2.457385e-03 2.45576e-03              +nan
 K4 -> FAIL
 
+Reading Cf(x) grid 137 vs CFL3D, 0.01 <= x <= 1.95: 108 nodes, mean -1.037 %, max |diff| 8.496 % at x = 0.0121
+Reading Cf(x) grid 137 vs CFL3D, 0.1 <= x <= 1.9: 87 nodes, mean -0.593 %, max |diff| 0.993 % at x = 0.1031
+Reading Cf(x) grid 137 vs FUN3D, 0.01 <= x <= 1.95: 108 nodes, mean -1.170 %, max |diff| 4.909 % at x = 0.0121
+Reading Cf(x) grid 137 vs FUN3D, 0.1 <= x <= 1.9: 87 nodes, mean -0.870 %, max |diff| 1.582 % at x = 0.1031
+Reading max mu_t/mu_inf at x = 0.97, grid 137: SU2 269.8618, TMR CFL3D 267.3558 (+0.937 %)
+Reading max mu_t/mu_inf at x = 0.97, grid 137: SU2 269.8618, TMR FUN3D 267.7982 (+0.771 %)
+Reading u+ at y+ = 30, x = 0.97, grid 137: SU2 12.9143, TMR CFL3D 12.8023 (+0.875 %)
+Reading u+ at y+ = 100, x = 0.97, grid 137: SU2 16.6118, TMR CFL3D 16.4914 (+0.731 %)
+Reading u+ at y+ = 1000, x = 0.97, grid 137: SU2 23.1625, TMR CFL3D 23.0427 (+0.520 %)
+Reading wall time: 35: 6 s on 1 rank(s), 69: 27 s on 1 rank(s), 137: 254 s on 1 rank(s) (wall time)
 
 SUMMARY
-K1 bit-identity FAIL; K2 convergence FAIL; K3 TMR FAIL; K4 in-house FAIL
+K1 bit-identity PASS; K2 convergence PASS; K3 TMR FAIL; K4 in-house FAIL

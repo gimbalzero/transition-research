@@ -1,0 +1,2 @@
+grid,ni,nj,cells,model,iterations,rms_rho_peak,rms_rho_final,orders_dropped,cf_097,cd,wall_time_s,mpi_ranks,cfl,converged,init
+35,35,25,816,kw06,1000,-1.680469,-13.834447,12.154,2.699032201773e-03,2.824618177565e-03,5.9,1,1000.0,V2a: rms[Rho] down 10 orders,uniform freestream
