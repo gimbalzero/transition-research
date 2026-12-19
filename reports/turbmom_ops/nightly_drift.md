@@ -213,3 +213,15 @@ the `ENV` line will name them.
 - **P5 handled through P0**, no cells excluded: class references for `apg_damping_r73`, `apg_outer_r84` and
   `outer_screen_r84` (committed at 6fd2e6f). `unify_engulf` and `scorecard_unified` keep their AVX2 differences in
   capped cells; no class reference was approved for them.
+
+## `turbmom_su2_source_check` (main CI run 50408581666, pool0: exit 1, no SU2 on the runner)
+
+Split as `turbmom_su2_tmr_flatplate` is: `tools/su2_source_check_run.py` runs A-H with the SU2 builds and writes
+`reports/turbmom_ops/solver_audit/su2_source_check/` (932 KB: history rows as SU2 wrote them, wall C_f as exact
+doubles, per-field SHA-256 and maxima, per-pair restart-field statistics); the validation script reads only those
+files. The builds were made again here (`/opt/su2`: patched, vanilla-haswell, conda-replica and conda-replica-haswell
+with conda-forge gcc 14.3; vanilla and the conda package already present) and A-H re-run. Every stated check and
+verdict is unchanged (1 not bit-identical; 1b F != A, F != B; 1c G = A bit-identical, H != A; 2 PASS; 3 PASS). Runs A, F,
+G and H are bit-identical to the first run; B-E (`-march=native` builds) differ in the last digits on this host,
+which is what checks 1b and 1c are about. The regenerated log agrees with the old one within verify_logs' tolerance;
+wall times are labelled and not compared.

@@ -1,0 +1,671 @@
+{
+ "A-B": {
+  "x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Density": {
+   "equal": false,
+   "maxrel": 2.338745856227138e-15,
+   "max_abs_diff": 3.1086244689504383e-15
+  },
+  "Momentum_x": {
+   "equal": false,
+   "maxrel": 3.6455910461233675e-14,
+   "max_abs_diff": 3.353761712787673e-12
+  },
+  "Momentum_y": {
+   "equal": false,
+   "maxrel": 4.600703367074597e-05,
+   "max_abs_diff": 5.578038031472943e-13
+  },
+  "Energy": {
+   "equal": false,
+   "maxrel": 1.2070030755985627e-15,
+   "max_abs_diff": 3.4924596548080444e-10
+  },
+  "Nu_Tilde": {
+   "equal": false,
+   "maxrel": 2.94770566036001e-13,
+   "max_abs_diff": 1.1666015375944028e-16
+  },
+  "Pressure": {
+   "equal": false,
+   "maxrel": 1.1442718605447726e-15,
+   "max_abs_diff": 1.3096723705530167e-10
+  },
+  "Temperature": {
+   "equal": false,
+   "maxrel": 2.0842148331584384e-15,
+   "max_abs_diff": 6.252776074688882e-13
+  },
+  "Mach": {
+   "equal": false,
+   "maxrel": 3.606676907802273e-14,
+   "max_abs_diff": 7.188694084447889e-15
+  },
+  "Pressure_Coefficient": {
+   "equal": false,
+   "maxrel": 1.8750231455086264e-07,
+   "max_abs_diff": 4.08683503705376e-14
+  },
+  "Velocity_x": {
+   "equal": false,
+   "maxrel": 3.572782183489155e-14,
+   "max_abs_diff": 2.4726887204451486e-12
+  },
+  "Velocity_y": {
+   "equal": false,
+   "maxrel": 4.6007033670366505e-05,
+   "max_abs_diff": 4.1965042552050136e-13
+  },
+  "Laminar_Viscosity": {
+   "equal": false,
+   "maxrel": 1.8354645753216356e-15,
+   "max_abs_diff": 3.3881317890172014e-20
+  },
+  "Skin_Friction_Coefficient_x": {
+   "equal": false,
+   "maxrel": 6.742296918424102e-15,
+   "max_abs_diff": 3.0357660829594124e-17
+  },
+  "Skin_Friction_Coefficient_y": {
+   "equal": false,
+   "maxrel": 5.495309641483103e-07,
+   "max_abs_diff": 3.595812646282493e-32
+  },
+  "Heat_Flux": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Y_Plus": {
+   "equal": false,
+   "maxrel": 3.5655623266884825e-15,
+   "max_abs_diff": 1.3322676295501878e-15
+  },
+  "Eddy_Viscosity": {
+   "equal": false,
+   "maxrel": 1.1477507830893133e-12,
+   "max_abs_diff": 9.107298248878237e-17
+  }
+ },
+ "F-A": {
+  "x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Density": {
+   "equal": false,
+   "maxrel": 2.3389145607002402e-15,
+   "max_abs_diff": 3.1086244689504383e-15
+  },
+  "Momentum_x": {
+   "equal": false,
+   "maxrel": 2.6716626629720212e-14,
+   "max_abs_diff": 2.4584778657299466e-12
+  },
+  "Momentum_y": {
+   "equal": false,
+   "maxrel": 8.220551845560454e-05,
+   "max_abs_diff": 3.8988257067273935e-13
+  },
+  "Energy": {
+   "equal": false,
+   "maxrel": 1.206935653813621e-15,
+   "max_abs_diff": 3.4924596548080444e-10
+  },
+  "Nu_Tilde": {
+   "equal": false,
+   "maxrel": 1.566111317099264e-13,
+   "max_abs_diff": 7.19910242530375e-17
+  },
+  "Pressure": {
+   "equal": false,
+   "maxrel": 1.2711035119353123e-15,
+   "max_abs_diff": 1.4551915228366852e-10
+  },
+  "Temperature": {
+   "equal": false,
+   "maxrel": 2.2736401399369735e-15,
+   "max_abs_diff": 6.821210263296962e-13
+  },
+  "Mach": {
+   "equal": false,
+   "maxrel": 2.617212559310522e-14,
+   "max_abs_diff": 5.218048215738236e-15
+  },
+  "Pressure_Coefficient": {
+   "equal": false,
+   "maxrel": 3.0406331973183806e-07,
+   "max_abs_diff": 4.5406386983692926e-14
+  },
+  "Velocity_x": {
+   "equal": false,
+   "maxrel": 2.5659128201833708e-14,
+   "max_abs_diff": 1.7763568394002505e-12
+  },
+  "Velocity_y": {
+   "equal": false,
+   "maxrel": 8.22055184556245e-05,
+   "max_abs_diff": 2.933764342571976e-13
+  },
+  "Laminar_Viscosity": {
+   "equal": false,
+   "maxrel": 2.0189363881461054e-15,
+   "max_abs_diff": 3.7269449679189215e-20
+  },
+  "Skin_Friction_Coefficient_x": {
+   "equal": false,
+   "maxrel": 5.904581417146055e-15,
+   "max_abs_diff": 2.168404344971009e-17
+  },
+  "Skin_Friction_Coefficient_y": {
+   "equal": false,
+   "maxrel": 9.316450997466779e-07,
+   "max_abs_diff": 5.222995327621363e-32
+  },
+  "Heat_Flux": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Y_Plus": {
+   "equal": false,
+   "maxrel": 3.2119825855729616e-15,
+   "max_abs_diff": 1.27675647831893e-15
+  },
+  "Eddy_Viscosity": {
+   "equal": false,
+   "maxrel": 5.895741104622917e-13,
+   "max_abs_diff": 1.1188966420050406e-16
+  }
+ },
+ "F-B": {
+  "x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Density": {
+   "equal": false,
+   "maxrel": 2.505913685125468e-15,
+   "max_abs_diff": 3.3306690738754696e-15
+  },
+  "Momentum_x": {
+   "equal": false,
+   "maxrel": 2.5808826398371e-14,
+   "max_abs_diff": 2.3732127374387346e-12
+  },
+  "Momentum_y": {
+   "equal": false,
+   "maxrel": 5.718887859652882e-05,
+   "max_abs_diff": 4.693329058724771e-13
+  },
+  "Energy": {
+   "equal": false,
+   "maxrel": 1.2149688181451676e-15,
+   "max_abs_diff": 3.4924596548080444e-10
+  },
+  "Nu_Tilde": {
+   "equal": false,
+   "maxrel": 1.9176060055360522e-13,
+   "max_abs_diff": 1.0234868508263162e-16
+  },
+  "Pressure": {
+   "equal": false,
+   "maxrel": 1.1442154682839709e-15,
+   "max_abs_diff": 1.3096723705530167e-10
+  },
+  "Temperature": {
+   "equal": false,
+   "maxrel": 2.4630921906981517e-15,
+   "max_abs_diff": 7.389644451905042e-13
+  },
+  "Mach": {
+   "equal": false,
+   "maxrel": 2.5634936968775826e-14,
+   "max_abs_diff": 5.10702591327572e-15
+  },
+  "Pressure_Coefficient": {
+   "equal": false,
+   "maxrel": 2.027088798704614e-07,
+   "max_abs_diff": 4.086748300879961e-14
+  },
+  "Velocity_x": {
+   "equal": false,
+   "maxrel": 2.5473180350757128e-14,
+   "max_abs_diff": 1.7621459846850485e-12
+  },
+  "Velocity_y": {
+   "equal": false,
+   "maxrel": 5.718887859649591e-05,
+   "max_abs_diff": 3.530786774064154e-13
+  },
+  "Laminar_Viscosity": {
+   "equal": false,
+   "maxrel": 1.8354466366425465e-15,
+   "max_abs_diff": 3.3881317890172014e-20
+  },
+  "Skin_Friction_Coefficient_x": {
+   "equal": false,
+   "maxrel": 9.500509294143054e-15,
+   "max_abs_diff": 2.688821387764051e-17
+  },
+  "Skin_Friction_Coefficient_y": {
+   "equal": false,
+   "maxrel": 3.821143455820324e-07,
+   "max_abs_diff": 3.923754728096058e-32
+  },
+  "Heat_Flux": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Y_Plus": {
+   "equal": false,
+   "maxrel": 5.19977839308737e-15,
+   "max_abs_diff": 1.942890293094024e-15
+  },
+  "Eddy_Viscosity": {
+   "equal": false,
+   "maxrel": 8.009709531761128e-13,
+   "max_abs_diff": 1.1102230246251565e-16
+  }
+ },
+ "G-A": {
+  "x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Density": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Momentum_x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Momentum_y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Energy": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Nu_Tilde": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Pressure": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Temperature": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Mach": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Pressure_Coefficient": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Velocity_x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Velocity_y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Laminar_Viscosity": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Skin_Friction_Coefficient_x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Skin_Friction_Coefficient_y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Heat_Flux": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Y_Plus": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Eddy_Viscosity": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  }
+ },
+ "H-A": {
+  "x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Density": {
+   "equal": false,
+   "maxrel": 2.5058184493899285e-15,
+   "max_abs_diff": 3.3306690738754696e-15
+  },
+  "Momentum_x": {
+   "equal": false,
+   "maxrel": 3.258690196528353e-14,
+   "max_abs_diff": 2.9984903449076228e-12
+  },
+  "Momentum_y": {
+   "equal": false,
+   "maxrel": 7.708398968135548e-05,
+   "max_abs_diff": 4.1618097856854774e-13
+  },
+  "Energy": {
+   "equal": false,
+   "maxrel": 1.4080809332908276e-15,
+   "max_abs_diff": 4.0745362639427185e-10
+  },
+  "Nu_Tilde": {
+   "equal": false,
+   "maxrel": 2.622795694590981e-13,
+   "max_abs_diff": 8.543513119185775e-17
+  },
+  "Pressure": {
+   "equal": false,
+   "maxrel": 1.2711705750302053e-15,
+   "max_abs_diff": 1.4551915228366852e-10
+  },
+  "Temperature": {
+   "equal": false,
+   "maxrel": 2.652596735202157e-15,
+   "max_abs_diff": 7.958078640513122e-13
+  },
+  "Mach": {
+   "equal": false,
+   "maxrel": 3.229947485394131e-14,
+   "max_abs_diff": 6.439293542825908e-15
+  },
+  "Pressure_Coefficient": {
+   "equal": false,
+   "maxrel": 2.428463299460483e-07,
+   "max_abs_diff": 4.5407254345430914e-14
+  },
+  "Velocity_x": {
+   "equal": false,
+   "maxrel": 3.18192340262077e-14,
+   "max_abs_diff": 2.2026824808563106e-12
+  },
+  "Velocity_y": {
+   "equal": false,
+   "maxrel": 7.708398968132884e-05,
+   "max_abs_diff": 3.131227915842416e-13
+  },
+  "Laminar_Viscosity": {
+   "equal": false,
+   "maxrel": 2.0189948830677945e-15,
+   "max_abs_diff": 3.7269449679189215e-20
+  },
+  "Skin_Friction_Coefficient_x": {
+   "equal": false,
+   "maxrel": 5.9288211898332e-15,
+   "max_abs_diff": 1.951563910473908e-17
+  },
+  "Skin_Friction_Coefficient_y": {
+   "equal": false,
+   "maxrel": 8.928336679866096e-07,
+   "max_abs_diff": 2.846993373521137e-32
+  },
+  "Heat_Flux": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Y_Plus": {
+   "equal": false,
+   "maxrel": 3.1134169978455035e-15,
+   "max_abs_diff": 1.3322676295501878e-15
+  },
+  "Eddy_Viscosity": {
+   "equal": false,
+   "maxrel": 9.490001521982252e-13,
+   "max_abs_diff": 1.1449174941446927e-16
+  }
+ },
+ "B-C": {
+  "x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Density": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Momentum_x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Momentum_y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Energy": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Nu_Tilde": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Pressure": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Temperature": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Mach": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Pressure_Coefficient": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Velocity_x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Velocity_y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Laminar_Viscosity": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Skin_Friction_Coefficient_x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Skin_Friction_Coefficient_y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Heat_Flux": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Y_Plus": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Eddy_Viscosity": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  }
+ },
+ "D-E": {
+  "x": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "y": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Density": {
+   "equal": false,
+   "maxrel": 2.6730644416762202e-15,
+   "max_abs_diff": 3.552713678800501e-15
+  },
+  "Momentum_x": {
+   "equal": false,
+   "maxrel": 2.9434006836992766e-14,
+   "max_abs_diff": 2.7142732506035827e-12
+  },
+  "Momentum_y": {
+   "equal": false,
+   "maxrel": 0.0001354979287021393,
+   "max_abs_diff": 4.019284904899223e-13
+  },
+  "Energy": {
+   "equal": false,
+   "maxrel": 1.0171056207392846e-15,
+   "max_abs_diff": 2.9103830456733704e-10
+  },
+  "Pressure": {
+   "equal": false,
+   "maxrel": 1.0171216982759969e-15,
+   "max_abs_diff": 1.1641532182693481e-10
+  },
+  "Temperature": {
+   "equal": false,
+   "maxrel": 2.6526706045630244e-15,
+   "max_abs_diff": 7.958078640513122e-13
+  },
+  "Mach": {
+   "equal": false,
+   "maxrel": 2.9864491783821155e-14,
+   "max_abs_diff": 5.9674487573602164e-15
+  },
+  "Pressure_Coefficient": {
+   "equal": false,
+   "maxrel": 3.5403669095241594e-06,
+   "max_abs_diff": 3.6326193789126826e-14
+  },
+  "Velocity_x": {
+   "equal": false,
+   "maxrel": 2.949420925714671e-14,
+   "max_abs_diff": 2.0463630789890885e-12
+  },
+  "Velocity_y": {
+   "equal": false,
+   "maxrel": 0.0001354979287017725,
+   "max_abs_diff": 3.0240740467313287e-13
+  },
+  "Laminar_Viscosity": {
+   "equal": false,
+   "maxrel": 2.2025590417012143e-15,
+   "max_abs_diff": 4.0657581468206416e-20
+  },
+  "Skin_Friction_Coefficient_x": {
+   "equal": false,
+   "maxrel": 2.7374161277674974e-14,
+   "max_abs_diff": 1.474514954580286e-17
+  },
+  "Skin_Friction_Coefficient_y": {
+   "equal": false,
+   "maxrel": 2.505256998034259e-07,
+   "max_abs_diff": 2.485940031118457e-32
+  },
+  "Heat_Flux": {
+   "equal": true,
+   "maxrel": 0.0,
+   "max_abs_diff": 0.0
+  },
+  "Y_Plus": {
+   "equal": false,
+   "maxrel": 1.0,
+   "max_abs_diff": 0.4021123587665809
+  }
+ }
+}
