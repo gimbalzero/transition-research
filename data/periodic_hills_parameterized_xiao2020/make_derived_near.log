@@ -1,0 +1,59 @@
+alph05-10071-2024: I 896 J 257; negative regions [[0.0, 0.78], [1.09, 5.47], [8.98, 9.32]]; bubble x 1.083..5.479, previous reattachment 0.776
+  near: Lx 10.0710; upstream xi [-0.2177, -0.4425, -0.6561, -0.8809, -1.0944]; 41 dense columns xi -0.0042..+0.4454 (0.1 L = 0.4395)
+alph05-10071-3036: I 896 J 385; negative regions [[0.07, 0.73], [1.18, 5.77], [8.88, 9.36]]; bubble x 0.061..0.736, previous reattachment 9.363
+  near: Lx 10.0710; upstream xi [-0.0385, -0.0722, -0.1059, -0.1396, -0.1733]; 8 dense columns xi -0.0047..+0.0739 (0.1 L = 0.0675)
+alph05-10071-4048: I 896 J 513; negative regions [[0.11, 0.7], [1.21, 5.81], [8.79, 9.4]]; bubble x 0.102..0.706, previous reattachment 9.397
+  near: Lx 10.0710; upstream xi [-0.0343, -0.0568, -0.0905, -0.1242, -0.1467]; 7 dense columns xi -0.0006..+0.0668 (0.1 L = 0.0604)
+alph05-4071-2024: I 384 J 257; negative regions [[0.18, 0.75], [1.16, 3.73]]; bubble x 0.171..0.755, previous reattachment 3.732
+  near: Lx 4.0710; upstream xi [-0.0329, -0.0541, -0.0859, -0.1178, -0.1496]; 7 dense columns xi -0.0011..+0.0625 (0.1 L = 0.0584)
+alph05-4071-3036: I 384 J 385; negative regions [[0.17, 0.71], [1.28, 3.74]]; bubble x 0.163..0.713, previous reattachment 3.742
+  near: Lx 4.0710; upstream xi [-0.0251, -0.0569, -0.0781, -0.1099, -0.1417]; 7 dense columns xi -0.0039..+0.0597 (0.1 L = 0.0550)
+alph05-4071-4048: I 384 J 513; negative regions [[0.17, 0.68], [1.28, 3.74]]; bubble x 0.167..0.688, previous reattachment 3.742
+  near: Lx 4.0710; upstream xi [-0.0293, -0.0505, -0.0823, -0.1035, -0.1353]; 7 dense columns xi -0.0081..+0.0555 (0.1 L = 0.0521)
+alph05-7071-2024: I 640 J 257; negative regions [[0.15, 0.78], [1.07, 6.47]]; bubble x 0.145..0.790, previous reattachment 6.474
+  near: Lx 7.0710; upstream xi [-0.0348, -0.0679, -0.1011, -0.1342, -0.1563]; 7 dense columns xi -0.0016..+0.0647 (0.1 L = 0.0645)
+alph05-7071-3036: I 640 J 385; negative regions [[0.14, 0.73], [1.15, 6.54]]; bubble x 0.135..0.740, previous reattachment 6.541
+  near: Lx 7.0710; upstream xi [-0.0352, -0.0573, -0.0904, -0.1236, -0.1567]; 7 dense columns xi -0.0020..+0.0643 (0.1 L = 0.0605)
+alph05-7071-4048: I 640 J 513; negative regions [[0.15, 0.71], [1.18, 6.56]]; bubble x 0.151..0.714, previous reattachment 6.563
+  near: Lx 7.0710; upstream xi [-0.0295, -0.0516, -0.0847, -0.1178, -0.1399]; 7 dense columns xi -0.0074..+0.0589 (0.1 L = 0.0563)
+alph075-80355-3036: I 704 J 385; negative regions [[0.24, 5.05], [6.45, 6.95]]; bubble x 0.229..5.051, previous reattachment 6.951
+  near: Lx 8.0355; upstream xi [-0.2402, -0.4799, -0.7196, -0.9592, -1.2104]; 44 dense columns xi -0.0005..+0.4903 (0.1 L = 0.4822)
+alph10-12-2024: I 1024 J 257; negative regions [[0.35, 4.69]]; bubble x 0.346..4.696, previous reattachment 4.688
+  near: Lx 12.0000; upstream xi [-0.2171, -0.4397, -0.6507, -0.8733, -1.0843]; 39 dense columns xi -0.0062..+0.4392 (0.1 L = 0.4350)
+alph10-12-3036: I 1024 J 385; negative regions [[0.29, 4.49]]; bubble x 0.284..4.499, previous reattachment 4.488
+  near: Lx 12.0000; upstream xi [-0.2136, -0.4245, -0.6354, -0.8464, -1.0573]; 38 dense columns xi -0.0026..+0.4310 (0.1 L = 0.4215)
+alph10-12-4048: I 1024 J 513; negative regions [[0.29, 4.64]]; bubble x 0.283..4.644, previous reattachment 4.641
+  near: Lx 12.0000; upstream xi [-0.2122, -0.4349, -0.6576, -0.8685, -1.0912]; 39 dense columns xi -0.0013..+0.4440 (0.1 L = 0.4361)
+alph10-6-2024: I 512 J 257; negative regions [[0.39, 4.75]]; bubble x 0.380..4.754, previous reattachment 4.746
+  near: Lx 6.0000; upstream xi [-0.2163, -0.439, -0.6617, -0.8726, -1.0953]; 39 dense columns xi -0.0054..+0.4399 (0.1 L = 0.4373)
+alph10-6-3036: I 512 J 385; negative regions [[0.36, 4.84]]; bubble x 0.361..4.843, previous reattachment 4.840
+  near: Lx 6.0000; upstream xi [-0.2209, -0.4435, -0.6779, -0.9005, -1.1232]; 41 dense columns xi -0.0099..+0.4588 (0.1 L = 0.4481)
+alph10-6-4048: I 512 J 513; negative regions [[0.38, 4.91]]; bubble x 0.365..4.918, previous reattachment 4.910
+  near: Lx 6.0000; upstream xi [-0.2243, -0.4587, -0.6814, -0.9157, -1.1384]; 40 dense columns xi -0.0017..+0.4553 (0.1 L = 0.4553)
+alph10-9-2024: I 768 J 257; negative regions [[0.36, 4.34]]; bubble x 0.358..4.348, previous reattachment 4.336
+  near: Lx 9.0000; upstream xi [-0.2053, -0.4045, -0.6037, -0.8029, -1.0021]; 36 dense columns xi -0.0061..+0.4041 (0.1 L = 0.3990)
+alph10-9-3036: I 768 J 385; negative regions [[0.34, 4.38]]; bubble x 0.331..4.385, previous reattachment 4.383
+  near: Lx 9.0000; upstream xi [-0.2026, -0.4018, -0.6127, -0.8119, -1.0112]; 36 dense columns xi -0.0033..+0.4068 (0.1 L = 0.4054)
+alph10-9-4048: I 768 J 513; negative regions [[0.34, 4.57]]; bubble x 0.332..4.582, previous reattachment 4.570
+  near: Lx 9.0000; upstream xi [-0.2153, -0.4262, -0.6371, -0.8481, -1.059]; 38 dense columns xi -0.0043..+0.4293 (0.1 L = 0.4249)
+alph125-99645-3036: I 864 J 385; negative regions [[0.45, 4.08]]; bubble x 0.446..4.089, previous reattachment 4.083
+  near: Lx 9.9645; upstream xi [-0.1806, -0.3652, -0.5497, -0.7342, -0.9072]; 34 dense columns xi -0.0076..+0.3729 (0.1 L = 0.3643)
+alph15-10929-2024: I 960 J 257; negative regions [[0.59, 4.0]]; bubble x 0.583..3.996, previous reattachment 3.996
+  near: Lx 10.9290; upstream xi [-0.173, -0.3437, -0.5145, -0.6853, -0.856]; 32 dense columns xi -0.0022..+0.3507 (0.1 L = 0.3413)
+alph15-10929-3036: I 960 J 385; negative regions [[0.56, 4.0]]; bubble x 0.555..4.002, previous reattachment 3.996
+  near: Lx 10.9290; upstream xi [-0.1675, -0.3497, -0.5205, -0.6912, -0.862]; 32 dense columns xi -0.0082..+0.3448 (0.1 L = 0.3447)
+alph15-10929-4048: I 960 J 513; negative regions [[0.58, 3.98]]; bubble x 0.570..3.986, previous reattachment 3.985
+  near: Lx 10.9290; upstream xi [-0.1717, -0.3425, -0.5133, -0.684, -0.8548]; 32 dense columns xi -0.0010..+0.3520 (0.1 L = 0.3416)
+alph15-13929-2024: I 1216 J 257; negative regions [[0.57, 4.28]]; bubble x 0.565..4.286, previous reattachment 4.284
+  near: Lx 13.9290; upstream xi [-0.1873, -0.3706, -0.5538, -0.7486, -0.9318]; 34 dense columns xi -0.0040..+0.3740 (0.1 L = 0.3721)
+alph15-13929-3036: I 1216 J 385; negative regions [[0.54, 4.17]]; bubble x 0.534..4.171, previous reattachment 4.170
+  near: Lx 13.9290; upstream xi [-0.1792, -0.3625, -0.5457, -0.729, -0.9123]; 34 dense columns xi -0.0074..+0.3706 (0.1 L = 0.3637)
+alph15-13929-4048: I 1216 J 513; negative regions [[0.53, 4.36]]; bubble x 0.523..4.371, previous reattachment 4.364
+  near: Lx 13.9290; upstream xi [-0.1906, -0.3853, -0.58, -0.7747, -0.958]; 36 dense columns xi -0.0073..+0.3936 (0.1 L = 0.3849)
+alph15-7929-2024: I 704 J 257; negative regions [[0.62, 3.86]]; bubble x 0.612..3.864, previous reattachment 3.863
+  near: Lx 7.9290; upstream xi [-0.1618, -0.3308, -0.4884, -0.6461, -0.8151]; 31 dense columns xi -0.0041..+0.3337 (0.1 L = 0.3252)
+alph15-7929-3036: I 704 J 385; negative regions [[0.61, 3.94]]; bubble x 0.600..3.953, previous reattachment 3.942
+  near: Lx 7.9290; upstream xi [-0.1717, -0.3407, -0.4983, -0.6673, -0.8362]; 32 dense columns xi -0.0028..+0.3464 (0.1 L = 0.3353)
+alph15-7929-4048: I 704 J 513; negative regions [[0.6, 4.18]]; bubble x 0.588..4.186, previous reattachment 4.178
+  near: Lx 7.9290; upstream xi [-0.1829, -0.3631, -0.5433, -0.7235, -0.9037]; 34 dense columns xi -0.0027..+0.3690 (0.1 L = 0.3598)
+derived.npz recomputed: 319 arrays, identical to the committed file: True

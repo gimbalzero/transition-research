@@ -1,0 +1,218 @@
+INVENTOR separated-layer growth rate -- predictions frozen BEFORE any screen script is written or run (2026-12-19).
+Base: repo commit ebbcac5. Screen-grade only. Window 0.1 <= xi/L_b <= 0.75, same station measures as c2_origin_screen.py
+(l_pk = sqrt(-uv)/|dU/dy| at argmax(-uv); delta_om = dU/max|dU/dy|; U_c = (U_hi+U_lo)/2).
+Core five flows (already SEEN): D&S a0, a6 (sharp); Greenblatt hump PIV, Bentaleb curved step, Krank hill 10595 (smooth).
+Fresh flows (not used in the C2 screens): Uzun hump WRLES, Coleman TSB (cases with a bubble long enough), Xiao 29 hills
+(dose-response in hill steepness), Krank hill Re 5600.
+Per station e = -dU_c/dxi (np.gradient over stations in (0, L_b)); S = dU/delta_om; eps = e/S.
+
+A  kinematic stretching (exact, zero constants): corrected slope b_A = b - <q*e/U_c>, q = l_pk or delta_om.
+   R_A = median smooth beta_A / median sharp beta_A. SURVIVE if R_l,A <= 1.3 and R_om,A <= 1.3; KILL if either >= 1.5.
+   Predicted: R_l,A ~ 1.5, R_om,A ~ 1.2 -> partial/kill. P(survive) 0.3.
+B  extra-strain (deceleration) amplification, l slope ratio to closure's own = 1 + alpha*<eps>; alpha set on the
+   curved step only. KILL if any of the other four core flows has pred/meas outside [0.75, 1.33], or alpha<0.
+   Dose-response: Spearman(beta_l, <eps>) over Xiao cases; KILL if rho_s < 0.3.
+   Predicted: eps sharp 0.01-0.02, smooth 0.04-0.08, alpha 20-30; D&S pred 1.2-1.6 (borderline). P(survive) 0.3.
+C  streamline curvature of the layer: K = U_c*kappa/S, kappa from a quadratic fit of the U = U_c line y_m(xi).
+   KILL if (median K_smooth - median K_sharp) has the stabilising sign (kappa toward low-speed side = more negative
+   in smooth) or |difference| < 0.01. Predicted: killed (both families curve gently toward the wall). P(survive) 0.2.
+D  flapping / unsteady detachment: rho_uv = -uv/sqrt(uu vv) at the stress peak. Flapping inflates uu, vv without uv.
+   KILL if median rho_smooth >= median rho_sharp - 0.03. Predicted: P(survive) 0.35.
+   Field-form proxy (detachment sharpness) checked on Xiao: Spearman(beta_l, L_b*|d u_near/dx| at x_sep);
+   KILL if rho_s > -0.3 (expected negative: blunter detachment -> faster growth).
+E  carried-over free-stream turbulence on the high-speed side: T_e = sqrt(k_e)/dU, k_e = (uu+vv+ww or 1.5(uu+vv)/2...)
+   taken where U first reaches 0.95*U_hi above the peak (k = (uu+vv)*0.75 if ww missing).
+   KILL if median T_e smooth <= median T_e sharp (external turbulence raises growth; smooth must be more turbulent).
+   Predicted: KILL (D&S high-speed side carries the thick incoming BL's turbulence). P(survive) 0.25.
+Overall expectation: A and B carry most of the chance; the best guess is that deceleration of the layer (A+B,
+the pressure gradient along it) separates the families, with D&S a0 vs a6 (same growth, different roof APG) as
+the internal control that can kill B.
+
+ADDENDUM 1 (2026-12-19, written after screens.py/screens2.py were run and BEFORE screen3.py is written):
+Outcome so far: A killed (R_l,A 2.34, R_om,A 1.94), B killed (alpha 187, D&S pred/meas 3-4; Xiao Spearman -0.14 / +0.14),
+C killed on magnitude and sign (Xiao Spearman(K) -0.72, i.e. destabilising curvature goes with SLOWER growth),
+D killed (rho_uv smooth 0.62 > sharp 0.48: the opposite of flapping), E formally survives the median test (0.074 vs
+0.034) but the curved step (T_e 0.037, ratio 2.29) is a direct counter-example; Xiao Spearman -0.07 -> killed in substance.
+POST HOC finding (anomaly hunt, NOT a screen pass): ratio_l rises with the wall descent under the layer,
+w = -dy_wall/dxi averaged over the window: Xiao main bubbles Spearman +0.89 (n 21); core+fresh roughly monotone
+except Coleman (w = 0, ratio 0.3-0.56).
+Candidate F frozen now: ratio_l = 1 + k_w * w with k_w = (2.29 - 1)/0.362 = 3.56 (curved step only).
+Blind screen on flows not yet read in this work: Uzun-Malik Gaussian bump DNS (thin bubble, wall descending),
+Laval converging-diverging channel lower wall (thin bubble, wall descending), Balakumar hill Re 2800 and Temmerman
+hill LES (same geometry as Krank; weak test).
+Rival (bubble-depth regime, G): thin bubbles (reversed-flow height << layer thickness, U_lo/dU > -0.03) grow BELOW
+the closure's own rate whatever w is, as Coleman does.
+Predictions: bump and convdiv: F predicts ratio_l = 1 + 3.56 w (w ~ 0.1-0.2 -> 1.4-1.7); G predicts < 1.
+My bet: G wins on the thin bubbles (P 0.65), i.e. F as a single geometric law is killed or must be gated by bubble
+depth. Hills: F predicts 2.0-2.2 (P pass 0.8).
+KILL F if bump or convdiv pred/meas outside [0.67, 1.5] (either), or hills outside [0.75, 1.33].
+
+ADDENDUM 2 (written after screen3.py ran, before screen4.py is written):
+screen3 outcome: F KILLED (Gaussian bump pred/meas 2.32, conv-div 1.81; Balakumar hill 0.95 passes). G's prediction
+held (bump 0.79, conv-div 0.95, both < 1).
+Candidate H (incoming-layer footprint; Stella et al. 2018 delta_e/h; Deck's class II vs III): the growth rate falls
+as the momentum thickness of the boundary layer arriving at detachment grows relative to the bubble length.
+Quantity for the screen: Theta = theta_s / L_b, theta_s from the profile nearest upstream of detachment, integrated
+from the wall to the U maximum (D&S: tabulated theta0 at x/H -4). Also reported: rho_uv for bump/conv-div.
+KILL H if Spearman(ratio_l, Theta) > -0.4 over all non-Xiao flows, or > -0.3 within the Xiao main bubbles.
+Predicted: survives across families (thin bubbles have big Theta), weaker inside Xiao (P survive 0.45 overall).
+Caveat written now: L_b is an output of the flow, so even a pass gives a diagnostic, not a field form.
+
+ADDENDUM 3 (after screen4.py, before screen5.py): H KILLED by its frozen rule (non-Xiao Spearman -0.48 passes,
+Xiao +0.19 fails; theta_s is ill-defined in the channel-type hills). Side fact: Spearman(ratio_l, rho_uv) +0.60 over
+33 flows, but conv-div (rho 0.79, ratio 0.95) breaks it.
+Candidate I (recirculated turbulence on the LOW-speed side): T_lo = sqrt(k)/dU at the reverse-flow velocity minimum
+under the stress peak (k = (uu+vv+ww)/2, or 0.75(uu+vv) without ww).
+KILL I if Spearman(ratio_l, T_lo) < +0.4 over all flows with stresses (core + fresh + bump + conv-div + Xiao main), or
+if median T_lo of {curved step, Krank 10595} <= median T_lo of {D&S a0, a6}. Predicted: P(survive) 0.35 (Simpson
+1996 says the step's low-speed side is already highly turbulent).
+
+ADDENDUM 4 (after screen5.py, before screen6.py): I SURVIVES its frozen screen (Spearman +0.82 n 33; non-Xiao +0.88;
+Xiao +0.62; smooth core 0.113 > sharp 0.086), with one direct counter-pair (curved step T_lo 0.093 ratio 2.29 vs
+D&S a6 0.095 ratio 1.06).
+Cause-or-effect screen (screen6): Q = T_lo / (sqrt(-uv_pk)/dU), the low-speed-side turbulence relative to the
+layer's own peak stress. If the recirculated turbulence is a CAUSE (an input independent of the layer), Q should rise
+with ratio_l (Spearman >= +0.4). If T_lo is only the layer's own turbulence spread downward (EFFECT), Q is flat or
+falls with ratio_l. KILL "I as cause" if Spearman(ratio_l, Q) < +0.4 over all 33. Predicted: killed (P 0.6):
+I expect Q roughly flat or falling.
+
+ADDENDUM 5 (after screen6.py, before screen7.py): "I as cause" KILLED: Q = T_lo/(sqrt(-uv_pk)/dU) is flat
+(Spearman +0.02, n 33); smooth layers have LESS low-side turbulence per unit of their own stress (0.87 vs 1.07).
+T_lo is an effect of a layer that carries more stress per dU^2, not an input.
+Candidate J (pressure-supported stress; exact x-momentum integrated from the wall to the stress peak, closure
+assumption only that the bubble's convective terms are small): -uv_pk ~ h_c * dP/dx + tau_w-terms, h_c = height
+of the stress peak above the local wall, dP/dx from the wall C_p. Screen quantity sigma_p = h_c * dP/dx / dU^2 at
+each window station, median per flow; Pi = sigma_p / (-uv_pk/dU^2).
+Predicted: Spearman(ratio_l, sigma_p) >= +0.6 on flows with wall C_p (no Xiao: no pressure committed);
+Pi ~ 0.5-1.5 on smooth flows, < 0.5 on sharp steps. KILL if Spearman < +0.4, or if the D&S median sigma_p >=
+the median of curved step and Krank 10595. P(survive) 0.4.
+
+ADDENDUM 6 (after screen7.py): J KILLED by its frozen rule (Spearman +0.34 < +0.4, n 12). The second condition
+holds (D&S sigma_p -0.0004/+0.0016 < curved step 0.0089, Krank 0.0153), so J separates the core five, but the Uzun hump
+(pressure plateau, sigma_p -0.0004, ratio 1.51) and Coleman A-C (Pi 1.7-2.4, ratio 0.3-0.56) break it.
+Reference (mehta.py): Mehta r 0.5 plane mixing layer grows l_pk at 1.18-1.47x the closure's own G (median ~1.27) and
+delta_om at 1.43x the closure's own rate; rho_uv 0.44-0.52.
+
+ADDENDUM 7 (coordinator follow-up, 2026-12-19; written BEFORE screen8.py / screen9.py are written):
+(1) C5 re-check on the Uzun hump with its own column pressure (p in columns_retheta5000.csv, value at the wall point
+    of each column; scale to kinematic units fixed by regressing column wall p on the wall C_p file, as was done for
+    the curved step). sigma_p = h_c * dP/dx / dU^2, median over the same window.
+    Frozen: C5 DEAD if sigma_p <= 0.002. Predicted: dead (sigma_p within +-0.002 of the wall-C_p value -0.0004);
+    P(dead) 0.8.
+(2) First-window-station state: for each of the same 33 flows (core 5 + Krank 5600 + Uzun hump + Coleman A-C +
+    Gaussian bump + conv-div + 21 Xiao main bubbles; Balakumar excluded as before for lack of uu, vv), take the first
+    station with xi/L_b >= 0.1 and read rho_uv = -uv/sqrt(uu vv) and tau* = -uv_pk/dU^2 there.
+    Frozen bar: "inherited upstream state" = YES if Spearman(ratio_l, rho_uv_first) >= +0.5 OR
+    Spearman(ratio_l, tau*_first) >= +0.5 (n 33); otherwise NO. Both values reported, plus non-Xiao and Xiao subsets.
+    Predicted: rho_uv_first about +0.3, tau*_first about +0.4 -> NO; P(YES) 0.35.
+
+ADDENDUM 8 (results of the follow-up, appended after screen8.py and screen9.py ran; SG):
+(1) C5 on the Uzun hump with column pressure: DEAD by the frozen rule. Median sigma_p -0.00112 (<= 0.002).
+    Disclosure: the column wall pressure is the wall C_p file to r = 1.0000 (slope 0.00700, p = p/p_inf), so the
+    re-check was not an independent pressure source. POST HOC (screen8_posthoc.log, after the verdict): the hump layer
+    grows l_pk at 1.99x own over xi/Lb [0.1, 0.43), where dP/dx is FAVOURABLE (mean sigma_p -0.0041), and at 1.02x
+    over [0.43, 0.75), where the APG is strong (+0.0210; window mean +0.0084). Pressure support goes with SLOWER
+    growth inside one flow: the opposite of C5.
+(2) First-window-station state: YES by the frozen bar, against my prediction (I said NO, P(YES) 0.35).
+    n 33: Spearman(ratio_l, rho_uv_first) +0.57 (p 6e-4); Spearman(ratio_l, tau*_first) +0.72 (p 3e-6).
+    non-Xiao n 12: +0.67 / +0.82. Xiao n 21: +0.78 / +0.35.
+    Limits: the "first station" lies at xi/Lb 0.10-0.30, i.e. already inside the separated layer, so this shows the
+    state is set early, not that it is inherited from upstream of detachment. Not single-valued: conv-div rho 0.89 at
+    ratio 0.95; bump tau* 0.0076 at 0.79 vs D&S 0.0066 at 1.02.
+    The discriminating next screen (not run): the same two quantities on the last station UPSTREAM of x_s.
+
+ADDENDUM 9 (coordinator request; frozen BEFORE screen10.py is written, 2026-12-19):
+Deciding screen: rho_uv and tau* at the LAST station strictly upstream of x_s (x < x_s), same 33 flows.
+Rules frozen now:
+- A flow with no committed station at x < x_s is DROPPED from the count (no substitute station). Expected drop: all
+  21 Xiao cases (derived columns start at k = 0, x = x_sep exactly), leaving n about 12. The n used is reported.
+- Station: profile from the wall to the U maximum (D&S: y_H >= 1 on the upstream wall, y below the U maximum; hill
+  stations y < 2). Peak = argmax(-uv) in that range. rho_uv = -uv/sqrt(uu vv) there.
+  tau* = -uv_pk / U_e^2 with U_e = max U in the range (attached layer: the low-speed side is the wall, U = 0 exactly;
+  this replaces the in-layer dU, which is undefined upstream). D&S has no wall point in its table; U_lo = 0 is used.
+- Verdict (bar already written): INHERITED if Spearman(ratio_l, rho_up) >= +0.5 OR Spearman(ratio_l, tau*_up) >= +0.5
+  over the n used; otherwise SET EARLY IN THE LAYER.
+- Prediction (as written in the follow-up report): rho_uv upstream still separates the groups (smooth APG layers
+  > ~0.5, sharp-lip ZPG ~0.45, thin-bubble cases low) -> INHERITED. P(INHERITED) 0.5. With n ~12 the p-value is
+  weak either way; this is disclosed, not a reason to change the bar.
+
+ADDENDUM 10 (result of the deciding screen, appended after screen10.py ran; SG):
+Verdict by the frozen bar: SET EARLY IN THE LAYER (not inherited). n used 12 (21 Xiao cases dropped: their first
+derived column is the grid column nearest x_sep, offset -0.0054..+0.0057 H, within half the 0.011 H wall-line spacing,
+i.e. the separation column, not an upstream station; screen10.py flagged 14 of them as numerically below x_sep and
+they were kept dropped per this addendum's own rule). Spearman(ratio_l, rho_up) +0.33 (p 0.30); (ratio_l, tau*_up)
++0.34 (p 0.29). My prediction (INHERITED, P 0.5) failed.
+Limits: n 12 gives little power; D&S upstream profile (x/H -1) has no point below y_H 1.1, so its peak is an outer
+value; the resolved LES/DNS peaks upstream can be near-wall peaks, so rho_up mixes inner and outer peaks.
+Robust part (independent of the statistic): the Krank hill crest layers (rho_up 0.25 / 0.41, accelerated, thin) feed
+the fastest-growing layers (2.2 / 2.1), while the D&S ZPG layer (0.34-0.36) feeds 1.0 and the hump/curved-step APG
+layers (0.86-0.88) feed 1.5-2.3: no monotone upstream state.
+
+ADDENDUM 11 (coordinator request; frozen BEFORE screen11.py is written, 2026-12-19):
+Near-detachment screen over 0 <= xi/L_b <= 0.1 (xi = x - x_s along x). Xiao skipped (no upstream/near columns).
+Primary flows (verdict): Uzun hump, Gaussian bump, conv-div, Bentaleb curved step, Krank 10595, Krank 5600,
+D&S a0, D&S a6 (n max 8). Supplementary, reported apart and NOT in the verdict: Coleman A-C.
+Station rule: every committed station/column with 0 <= xi/L_b <= 0.1; same station measures as screens.py
+(profile wall -> U max; D&S includes its lip station x = 0, Krank its x = 0.5 station). A quantity needing two
+stations is not computed for a flow with fewer; such flows are dropped from that quantity's n (no substitute).
+Growth ratio = ratio_l already logged (window 0.1-0.75).
+Candidates (all mean-flow or declared geometry):
+ Q1 opening angle gamma = slope of (y_m - y_wall) vs xi over the near window (rate the layer leaves the wall it
+    will reattach on). Needs >= 2 stations. Predicted sign +.
+ Q2 early mean-flow growth g_e = d(delta_om)/dxi over the near window / <dU/Uc> / own 0.0593 (roll-up measure from
+    the MEAN profile). Needs >= 2 stations. Predicted sign +. Disclosed: close to tautological (growth predicts
+    growth); a pass says "early", not "why".
+ Q4 early pressure gradient Pi_e = (L_b / dU^2) * dP/dx (wall C_p, P = C_p/2 in each flow's reference units),
+    averaged over the near window; dU from the near-window stations (lip/first station). Predicted sign - (favourable
+    or flat pressure right after detachment -> faster roll-up, as the Uzun hump first half suggests).
+ Q5 wall curvature at detachment kappa_w * L_b (signed, convex > 0) from the wall line (D&S: sharp convex corner =
+    +inf; Krank: wall line of the same ERCOFTAC geometry from Balakumar's hill_field y[:,0]; hump from Uzun y_wall_c;
+    curved step from its wall-quantities file; bump, conv-div from y[:,0]). Predicted sign - (sharper -> slower).
+Kill bar (per candidate): SURVIVES only if Spearman(ratio_l, Q) has the predicted sign and |rho_s| >= 0.7 over its
+n (and n >= 5; a quantity with n < 5 is reported as UNDECIDABLE, not as a pass).
+Predictions: Q1 survive P 0.35; Q2 P 0.5 (but n likely < 5 -> undecidable); Q4 P 0.35; Q5 P 0.3.
+Expectation: n will be small (8 at most); I expect no geometric or mean-flow survivor (P 0.6).
+
+ADDENDUM 12 (result of the near-detachment screen, appended after screen11.py ran; SG):
+Stations in [0, 0.1] L_b: D&S 1 each (lip x = 0), Krank 1 each (x = 0.5), curved step 3, Uzun hump 5, bump 27,
+conv-div 9. So Q1/Q2 have n 4 (primary) and Q4/Q5 n 8.
+Q1 opening angle: n 4, Spearman +0.00 -> UNDECIDABLE (n < 5).
+Q2 early mean-flow delta_om growth: n 4, +0.60 -> UNDECIDABLE; with Coleman (reported only) n 7, -0.57.
+Q4 early pressure gradient: n 8, +0.62 -> KILLED (predicted sign -, observed +, and |rho| < 0.7).
+Q5 wall curvature at detachment: n 8, +0.23 -> KILLED (wrong sign, small).
+Disclosed implementation gap: Coleman's flat wall gave Q5 = nan (two-point wall line) where the true value is 0;
+supplementary only, no effect on the verdict.
+Prediction "no geometric or mean-flow survivor" (P 0.6) held, with two of four undecidable for lack of stations.
+
+ADDENDUM 13 (coordinator request, owner-approved 2026-12-19; written by the Xiao data session BEFORE screen10x.py and
+screen11x.py exist; data: derived_near.npz from make_derived.py --near; SG):
+Purpose: rerun the screens of addenda 9 and 11 with the 21 Xiao main bubbles (the same 21 as before: derived bubble
+with L_b >= 2), which were dropped for lack of columns. The bars of addenda 9 and 11 are restated UNCHANGED:
+- Addendum 9 (upstream state): INHERITED if Spearman(ratio_l, rho_up) >= +0.5 OR Spearman(ratio_l, tau*_up) >= +0.5
+  over the n used; otherwise SET EARLY IN THE LAYER. Station measures exactly as addendum 9 (profile wall -> U max,
+  peak = argmax(-uv), rho_uv = -uv/sqrt(uu vv) there, tau* = -uv_pk / U_e^2, U_e = max U in the range).
+- Addendum 11 (near detachment): per candidate Q1, Q2, Q4, Q5 SURVIVES only if Spearman(ratio_l, Q) has the
+  predicted sign (Q1 +, Q2 +, Q4 -, Q5 -) and |rho_s| >= 0.7 over its n, with n >= 5 (n < 5 -> UNDECIDABLE).
+  Station rule 0 <= xi/L_b <= 0.1; a two-station quantity needs >= 2 stations. Coleman A-C stay supplementary.
+Xiao stations (declared now, before any script):
+- Upstream (addendum 9): the committed upstream columns at x_sep - k L_b/20, k = 1..5 (nearest grid column). The
+  "last station strictly upstream" is k = 1 (xi = -0.05 L_b, 0.15-0.35 H upstream). The dense columns with
+  -dx <= xi < 0 are within one grid spacing of x_sep and, as addendum 10 already ruled for k = 0, are the
+  separation column, not an upstream station; they are not used. Supplementary only (no verdict): k = 2.
+- Near window (addendum 11): every dense column with 0 <= xi <= 0.1 L_b (7-41 per case), same station() function and
+  the same column filters as screens.py uses for Xiao (>= 20 fluid points, >= 10 below the U maximum).
+- Q4 for Xiao: P = p_mean (Incompact3d, units rho U_b^2) along the wall line at y_wall + 0.02 H (the u_near height;
+  the first fluid point is unreliable at the immersed boundary). Disclosed limit: if the solver drives the flow by a
+  mean pressure gradient or body force not contained in p_mean, the periodic p_mean misses a constant slope; this is
+  not corrected (screen-grade).
+- Q5 for Xiao: quadratic fit of the immersed-boundary wall line y_wall (first fluid point per column, stair-stepped
+  at the grid spacing) over |x - x_sep| <= 0.05 L_b, as for the other smooth walls.
+n (expected from the data, before the scripts): addendum 9 n 12 -> 33. Addendum 11 (primary): Q1, Q2 n 4 -> 25;
+Q4, Q5 n 8 -> 29. A Xiao case lacking a required station is dropped and the n used is reported.
+Reporting: each verdict on the primary set WITH Xiao (the decision this addendum asks for) and WITHOUT Xiao (must
+reproduce screen10.log / screen11.log exactly), plus Xiao alone. Disclosed: 21 of the 33 (25-29) flows are one
+geometry family at one Re, so the with-Xiao rank statistic is dominated by within-family variation.
+Expectation (this session, stated before running): addendum 8 found Xiao-alone Spearman +0.78 for rho_uv at the first
+in-layer station; the upstream station is attached flow at the same Re, so I expect weak Xiao-alone upstream
+correlations (|rho| < 0.4) and the with-Xiao verdict SET EARLY (P 0.6). Near window: Q2 is near-tautological and may
+pass with Xiao (P 0.5); Q1, Q4, Q5 killed (P 0.65 each).
