@@ -92,3 +92,42 @@ def test_env_line_names_the_rounding_path():
     assert any(x.startswith("numpy simd ") for x in m)
     if Path("/proc/cpuinfo").exists():
         assert any(x.startswith("cpu ") for x in m)
+
+
+def _toy(tmp_path, monkeypatch, cls):
+    """A one-line script printing 'value 1.00' whose committed .log says 'value 2.00'."""
+    (tmp_path / "validation").mkdir()
+    py = tmp_path / "validation" / "turbmom_toy.py"
+    py.write_text("print('value 1.00')\n")
+    py.with_suffix(".log").write_text("value 2.00\n")
+    monkeypatch.setattr(V, "ROOT", tmp_path)
+    monkeypatch.setattr(V, "machine_class", lambda: cls)
+    return py
+
+
+def test_class_reference_used_only_for_its_own_machine_class(tmp_path, monkeypatch, capsys):
+    py = _toy(tmp_path, monkeypatch, "x86v3-haswell")
+    assert not V.verify("validation/turbmom_toy.py", 60)                  # no class reference: the .log decides
+    py.with_name("turbmom_toy.x86v3-haswell.log").write_text("value 1.00\n")
+    assert V.verify("validation/turbmom_toy.py", 60)
+    assert "[reference turbmom_toy.x86v3-haswell.log]" in capsys.readouterr().out
+    monkeypatch.setattr(V, "machine_class", lambda: "x86v4-skylakex")     # another class still uses the .log
+    assert not V.verify("validation/turbmom_toy.py", 60)
+    monkeypatch.setattr(V, "machine_class", lambda: None)                 # unknown class: the .log
+    assert not V.verify("validation/turbmom_toy.py", 60)
+
+
+def test_class_reference_keeps_the_tolerance(tmp_path, monkeypatch):
+    py = _toy(tmp_path, monkeypatch, "x86v3-haswell")
+    py.with_name("turbmom_toy.x86v3-haswell.log").write_text("value 1.20\n")   # 20% off: still a DIFF
+    assert not V.verify("validation/turbmom_toy.py", 60)
+
+
+def test_class_logs_are_not_scripts_of_their_own():
+    names = V.all_scripts()
+    assert all(Path(n).name.count(".") == 1 for n in names)
+
+
+def test_machine_class_format():
+    c = V.machine_class()
+    assert c is None or (c.count("-") == 1 and c.split("-")[0] in ("x86v2", "x86v3", "x86v4"))
