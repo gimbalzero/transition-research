@@ -668,6 +668,15 @@ Full report: `prior_art_reports/principle_2d_tensor_form_before.md`.
 - **Ratings:** lobe-end anchor N1 (medium confidence; cite Morel, Torda & Bradshaw 1973 as its source); quiescence detector N2 (low confidence).
 Full report: `prior_art_reports/edge_lobe_anchor_before.md`.
 
+## I27 self-excited young layer (BEFORE, 2026-12-19; charter ideas/scout_2026-12-19.md)
+
+- **Published (parts):** carried coherent energy with eigenfunction stress and a sink to fine-grained turbulence is the Liu-Merkine energy-integral method (1976-1989; convective, free shear); eigenmode stress fed back to the mean is Mantič-Lugo et al. 2014 (laminar); stability of turbulent separated mean flows with an eddy viscosity is published as global analysis (Kitsios 2011; Klopsch 2026; Rukes 2016); a stability-derived source in RANS exists for convective transition only (SA-AI 2026).
+- **Thresholds:** Huerre & Monkewitz 1985 R > 1.315 (13.6% counterflow) verified; bubble thresholds 15-20% (Alam & Sandham 2000; Rist & Maucher 2002), Hammond & Redekopp about 30% (the charter's 15-20% attribution is wrong); Avanci et al. 2019: peak-backflow criteria generally invalid, inflection point inside the recirculation decides (as low as 10%).
+- **Known failures:** linear theory on turbulent means gets shapes not amplitudes; results depend on the eddy viscosity (Rukes 2016); spurious modes from eddy-viscosity modelling (Klopsch 2026); a local pinch point is not the global-mode criterion.
+- **Untried, as far as found (shallow):** an ω₀ᵢ-gated coherent-energy source in RANS for turbulent separation; an absolute/convective classification of measured turbulent bubbles across sharp, thin and smooth flows.
+- **Ratings:** I27 N2 (medium confidence); carried coherent energy with eigenfunction stress N1; bubble classification N2.
+Full report: `prior_art_reports/I27_self_excited_young_layer_before.md`.
+
 ## Separated-layer growth set by young-layer turbulence (AFTER, 2026-12-19; inventor reports ideas/inventor/2026-12-19_separated_growth_rate*.md)
 
 - **Published:** algebraic mean-flow models fail in separated flow and the stress must be carried (Bradshaw, Ferriss & Atwell 1967; Johnson & King 1985; Simpson 1996); RANS under-predicts the separated-layer stress on smooth bodies so bubbles run long (Rumsey 2009; Simmons 2024 citing Rumsey); in flat-plate TSBs the models are over-viscous (Coleman, Rumsey & Spalart 2018: bubbles ~3Y vs 1.85Y DNS; frozen DNS stresses fix C_f, a frozen scalar ν_t does not).

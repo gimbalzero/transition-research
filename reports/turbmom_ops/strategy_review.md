@@ -3,6 +3,24 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-20, about 12:50 UTC (nineteenth entry; covers 2026-12-19 08:50 to now)
+
+1. **Movement.** None. Work stopped from about 10:45 UTC on 2026-12-19 to 11:00 UTC on 2026-12-20 on a weekly usage
+   limit; twelve heartbeats were missed. Before the stop: the prior-art AFTER check on the separated-layer conclusion
+   (N2; the implication that a turbulence quantity must be carried is N1, Johnson & King 1985), Xiao re-extraction
+   (the young-layer level is not inherited, n 33; four near-detachment candidates killed at n 25-29), scout charter I27
+   (absolute-instability-gated coherent energy; prior art N2), and the R118 reservation (blind scoring of eight data
+   sets outside the bar) committed for GATE.
+2. **Negatives in a row.** The separated-family screens above (screen-grade). Main CI found a fault the k-ω 2006 merge
+   introduced (the TMR flat-plate check read the new kw06 files); fixed at c448a58, log unchanged.
+3. **Due for change.** Nothing benched. Open owner decision: whether to run I27's first kill screen together with a
+   check of the thin-bubble growth measure (the scout and the prior art both flag that the slow tier may be an
+   artefact of the measure).
+4. **The frame.** The only work that can move the never-seen count soon is R118 (pending GATE) and, later, v8 in SU2
+   (wall rows paused by the limit since 01a8fab).
+5. **Recommendation.** GATE R118 and run it; resume v8; put the I27 and measure-check question to the owner.
+   **Owner notice:** no new rule has moved the bar or the held-out score for six reviews.
+
 ## 2026-12-19, about 08:50 UTC (eighteenth entry; covers 04:50 to now)
 
 1. **Movement.** None. Headline, never-seen counts and held-out score unchanged. Infrastructure moved: Wilcox k-ω 2006
