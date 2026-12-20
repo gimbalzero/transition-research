@@ -15763,7 +15763,7 @@ A86.2′ (A67's p). A67 stays as the cross-check of §13.2.
      - that the anchor is stable above 1% reversals, label-free ("faces a stream" is a boundary-type reading), or
        valid off the chord or in SU2 (item 7a is OPEN).
 
-## D87 (2026-12-20). The Principle as one complete 2-D/3-D field operator (PT2): a unique, finite mixing length at every point of any steady state, from one definition with no flow label. Paper first, helper session `claude/d87-principle-2d-field` (owner approval 2026-12-20: "continue the 2-D derivation, so that the solver is ready when SU2 is ready"). Status: REVISION 2 FOR JUDGE after `judge/D87_derivation.md` (rev 0 UNSOUND, answered in §12) and `judge/D87_derivation_rev1.md` (rev 1 UNSOUND, answered in §13; later sections hold where they disagree with earlier ones; rule version `principle-pt2`, distinct from the scored principle-c1). Builds on D85 (PT, SOUND WITH LIMITS) and D86 (item 9′, SOUND WITH LIMITS; R117 PASS with limits). It closes D85's six open items: item 7a off the chord, the reading A/B fork, τ̂ off the wall-normal line, ownership against the nearest wall, the |S| choice, and the chord direction where ∇U is degenerate. Frozen set `principle-c1` unchanged (κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118; no refit). No solver run on the rule, no held-out data read, nothing fitted. Prior art BEFORE: `prior_art_reports/principle_2d_field_operator_before.md` (overall N2; the field generalisation itself is N0, Baldwin & Lomax 1978). Check script `validation/turbmom_d87_field_operator.py` (`.log`); claims `claims/D87.json`; draft registry `constants/drafts/d87_principle_pt2.json`.
+## D87 (2026-12-20). The Principle's mixing length as a 2-D/3-D field operator, rule version `principle-pt2` (PT2): finite l ≥ 0 defined from one rule with no flow label, given the case's continuum wall geometry; checked on prescribed 2-D fields only (the earlier universal title, "unique at every point of any steady state", is withdrawn, §14). Paper first, helper session `claude/d87-principle-2d-field` (owner approval 2026-12-20: "continue the 2-D derivation, so that the solver is ready when SU2 is ready"). Status: SOUND WITH LIMITS at rev 2 (`judge/D87_derivation_rev2.md`); text changes for the freeze in §14. History: `judge/D87_derivation.md` (rev 0 UNSOUND, answered in §12) and `judge/D87_derivation_rev1.md` (rev 1 UNSOUND, answered in §13; later sections hold where they disagree with earlier ones; rule version `principle-pt2`, distinct from the scored principle-c1). Builds on D85 (PT, SOUND WITH LIMITS) and D86 (item 9′, SOUND WITH LIMITS; R117 PASS with limits). It closes D85's six open items: item 7a off the chord, the reading A/B fork, τ̂ off the wall-normal line, ownership against the nearest wall, the |S| choice, and the chord direction where ∇U is degenerate. Frozen set `principle-c1` unchanged (κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118; no refit). No solver run on the rule, no held-out data read, nothing fitted. Prior art BEFORE: `prior_art_reports/principle_2d_field_operator_before.md` (overall N2; the field generalisation itself is N0, Baldwin & Lomax 1978). Check script `validation/turbmom_d87_field_operator.py` (`.log`); claims `claims/D87.json`; draft registry `constants/drafts/d87_principle_pt2.json`.
 
 ### 0. Question, success and failure
 
@@ -15978,7 +15978,7 @@ The frozen object is PT2: this section's items together with D85 items 1-3 and D
 |---|---|---|---|
 | P87a | One implementation of PT2, called by the 1-D drivers with their own operators: every parallel-row C_f is bit-identical to the committed principle-c1 logs, and every marched or similarity cell is identical to R117's L column (69 cells identical to T; S:mix0, S:mix0.6, S:mix0.9, S:wall_jet and ym:wall_jet equal to L) | all bit-identical; any difference is an implementation fault | prediction: none (identity); numerical: none |
 | P87b | The 26 parallel rows in 2-D and 3-D periodic boxes (SU2, route (a)): \|C_f,multi-D − C_f,1D\|/C_f,1D ≤ 2.5% (D85 P2r, now for PT2), and the evaluated l column agrees with the 1-D PT2 within 10⁻⁸ relative on the converged state | both bands, on two grids | prediction: 0; numerical: 2% two-grid + 0.5% solver-to-solver |
-| P87c | Well-posedness on every state SU2 visits on the 26 parallel rows and the five separated rows: l finite and ≥ 0 at every node; bit-identical under node renumbering and under 1 against 4 MPI ranks | no exception on any state | none (definition) |
+| P87c (amended §13.2, §14.1) | Well-posedness on the 26 parallel rows and on three separated rows with committed continuum geometry (backward-facing step, NACA 4412, cylinder; §14.1): l finite and ≥ 0 at every node of every state SU2 visits; on a fixed gathered field, bit-identical under renumbering, evaluation order, search structure and split of the evaluation (an implementation test). The periodic hill and the NASA hump are excluded until their geometry is committed | no exception on any state | none (definition) |
 | P87d | Backward-facing step (Driver & Seegmiller row), same grids and settings: x_r(PT2) ≥ x_r(PT2-B) − e, where PT2-B is PT2 with the stream test off (streams by end type only, D85 reading B, now fully pinned) and e is the larger two-grid change of the two runs | holds unless x_r(PT2) < x_r(PT2-B) − e | prediction: sign only, conditional on A85.8 (#120); numerical: e; measurement: not involved (a comparison of two rules' outputs) |
 
 How each test reads:
@@ -16241,3 +16241,30 @@ Ledger #126 now says corners come from the continuum geometry, and records C1's 
   - corner convergence across the fan's edges;
   - that an SU2 PT2 reproduces scored principle-c1;
   - any evidence for the law.
+
+### 14. Text changes for the freeze (2026-12-20), after `judge/D87_derivation_rev2.md` (SOUND WITH LIMITS)
+
+No physics changes. §0 is unchanged.
+
+**14.1 P87c rows and their continuum geometry.** The rows that P87c covers are now named, each with the geometry that §13.1 requires, in the case's units.
+
+| Row | Geometry |
+|---|---|
+| Backward-facing step (Driver & Seegmiller) | Two wall components. Lower: the upstream floor y = H for x < 0, the step face x = 0 for 0 ≤ y ≤ H, and the downstream floor y = 0 for x ≥ 0. Upper: the top wall y = H + h_top. Corners: the convex lip (0, H) and the concave foot (0, 0). No others. |
+| Cylinder | The circle of radius D/2. No corners. |
+| NACA 4412 | The NACA 4-digit formula (m = 0.04, p = 0.4, t = 0.12, thickness on the camber normal), with the closed-trailing-edge coefficient −0.1036 on x⁴. Corner: the trailing edge only. The leading edge is smooth. |
+
+- **Excluded.** The periodic hill and the NASA hump have no committed continuum geometry. No hill or hump geometry file is under `data/`, and the hump's interpolant is not stated. Under §13.1 they cannot be run with PT2, so they are **removed from P87c** until a geometry (with the interpolant, and with the knots stated as smooth or as corners) is committed.
+- **The §6 table** is amended to match.
+- **Corner definition.** "Normal is discontinuous" is read on the committed geometry exactly as written. A geometry given in pieces must state at each knot whether it is a corner. A rounded coefficient must not create one.
+
+**14.2 Withdrawn: universal readings.**
+- The title's universal reading, "a unique, finite mixing length at every point of any steady state", is **withdrawn**. The entry is retitled.
+- §12.10's "a complete definition in 2-D" is **withdrawn**.
+- What stands: the definition gives a finite l ≥ 0 wherever the case supplies its continuum wall geometry and the inputs of §12.5 and §13.5. It has been evaluated only on the prescribed 2-D fields of the script. Nothing is claimed in 3-D beyond the definition.
+
+**14.3 Limits added.**
+- **C1** covers faceted **convex** walls only. Mesh convergence of the corner rule itself (inside the fan and across its edges) is not shown.
+- **Implementation test.** Bit-identity under renumbering (P87c) tests an implementation on a fixed field. It is not evidence about the operator's physics.
+- **A P87b2-pipe FAIL does not localise to the operator.** The two runs differ in mesh, dimension and solver path (axisymmetric against 3-D), so a FAIL may come from any of them.
+- **W4b.** The claims file now also checks the control's count (83 of 100 order-dependent without the rule). Without that check, a control that happened to show 0 would have let the claim pass unnoticed.

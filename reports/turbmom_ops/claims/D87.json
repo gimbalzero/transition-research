@@ -262,6 +262,13 @@
      "count": 1,
      "equals": 0,
      "tol": 0
+    },
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "W4b lattice of roots, .*tie rule off \\(control\\) (?P<v>{NUM})",
+     "count": 1,
+     "min": 1,
+     "max": 100
     }
    ]
   },
