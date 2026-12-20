@@ -57,6 +57,9 @@ solution (`sigma.similarity`).
 
 ### 3a. Chosen (enter R118)
 
+**The SEEN column below is incomplete; R118 §7 (Amendment 1, after `judge/R118_gate.md`) supersedes it.** The CPQS
+target is R32's zero-stress P, not the mean of the codes (R118 §3.4).
+
 | Data set | Target, band | c1 | kω | SA | Path | SEEN (committed outcomes) |
 |---|---|---|---|---|---|---|
 | Sillero, Jiménez & Moser 2013, ZPG DNS, Re_θ 4000-6500 | C_f, ±3% | ns | ns | ns | Z, all three | none on C_f |
