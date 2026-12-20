@@ -134,3 +134,14 @@ used), and fixed before the batch was launched:
    channel 541, Couette 509, KKH CP1; the pipe is 3-D in every row), decided before any 3-D result was seen.
 7. **Stop test S2** reads U_b (channel, open channel, pipe) or the lower-wall τ_w (Couette, KKH); the iteration cap is
    60000.
+8. **Plate length 3·10⁶ (not 2.2·10⁶).** A G1 S-A smoke run (scratch, not used) ended at Re_θ 3728 when stopped
+   too early; the longer plate keeps Re_θ 4061 inside the domain with margin whatever the model's growth rate.
+9. **Plate stop test: S2 only, on the whole C_f(x) curve** (max relative change over a chunk < 1e-7, and the domain
+   reaching past Re_θ 4061). The plate starts from a non-equilibrium field (inflow profile stretched with the in-house
+   θ(x)), whose first residual is not a peak to count 10 orders from: S1 fired after one chunk in the smoke run.
+10. **Plate G2 starts from the converged G1 solution**, interpolated onto the nested grid (as the TMR 545 runs did);
+   its convergence is tested in the same way.
+11. **k-ω ZPG in-house reference is run twice:** from the scorecard's own start ("scorecard", today's scored cell) and
+   from the same inflow state given to SU2 ("matched": k = −uv/0.3 + k_∞, ω = k/ν_t,DNS). The cross-check uses
+   "matched"; their difference (0.17 % at Re_θ 1007, 0.01 % at 4061) is the inflow-start sensitivity. S-A's inflow
+   is the same in both by construction (bl.march's own ν̃ inversion).

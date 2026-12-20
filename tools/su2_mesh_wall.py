@@ -14,7 +14,7 @@ Slab: 4 cells in x over L = 0.1; 3-D: 4 cells in z over W = 0.1.  Markers: lower
 wall units sqrt(tau_fixed) Re (the y1+ of the fixed wall is set with Re_tau = the row's DNS fixed-wall Re_tau).
 Pipe: a 5 degree wedge (one cell in azimuth) of radius 1 about the x axis, prisms on the axis, hexahedra elsewhere;
 markers wall, inlet, outlet, side0 (theta = 0), side1 (theta = 5 deg).
-Plate (ZPG boundary layer; units nu = 1, U_e = 1): x in [0, LX] from the Re_theta 677 inflow plane, y in [0, HY]
+Plate (ZPG boundary layer; units nu = 1, U_e = 1): x in [0, LX = 3e6] from the Re_theta 677 inflow plane, y in [0, HY]
 (HY = the in-house bl.make_grid height 2e5); first cell y1 = 10 (y1+ about 0.5 at the inlet), x geometric from
 dx1 = 1500 at the inlet; G1 192 x 96 cells, G2 nested 384 x 192; markers wall, inlet, outlet, farfield (top), and
 in 3-D front, back (4 cells over W = 8000).
@@ -26,7 +26,7 @@ import sys
 import numpy as np
 
 L_SLAB, W_SLAB, NX_SLAB, NZ = 1.0, 1.0, 4, 4
-LX, HY, DX1, Y1_PLATE, W_PLATE = 2.2e6, 2.0e5, 1500.0, 10.0, 8000.0
+LX, HY, DX1, Y1_PLATE, W_PLATE = 3.0e6, 2.0e5, 1500.0, 10.0, 8000.0
 WEDGE_DEG = 5.0
 
 
