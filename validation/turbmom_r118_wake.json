@@ -1,0 +1,32 @@
+[
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 0.03811388325991999,
+  "ok": false,
+  "set": "round_wake",
+  "station": "S",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 49.999999998387686,
+  "ok": false,
+  "set": "round_wake",
+  "station": "S",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 49.999999998387686,
+  "ok": false,
+  "set": "round_wake",
+  "station": "S",
+  "status": "FAIL(not converged)"
+ }
+]
