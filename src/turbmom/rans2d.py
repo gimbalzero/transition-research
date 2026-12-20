@@ -1075,3 +1075,95 @@ class KOmega2006:
         ch = max(float(np.max(np.abs(kn - k)) / np.max(kn)), float(np.max(np.abs(wn - w) / wn)))
         st["k"], st["w"] = kn, wn
         return ch
+
+
+class PT2:
+    """principle-pt2 (derivation D87, rule version `principle-pt2`, frozen set `principle-c1`): the mixing length l from
+    the field operator `turbmom.pt2` evaluated on the cell-centre state, nu_t = l^2 |S| with |S| = sqrt(2 S:S).
+    Nothing is transported: the state `st["l"]` is the length itself, refreshed every `update_every` outer iterations
+    (route (a) of the SU2 port plan: l is a frozen field between refreshes) and relaxed by `relax`; `step` returns the
+    relative change of l at a refresh (0 otherwise), so `solve`'s stop test sees it.
+
+    The operator's inputs come from the solver: nodal data on the extended tensor grid (cell centres, plus the wall
+    faces as nodes: no-slip velocity, the wall shear from the one-sided difference, f extrapolated), A from the cell
+    centres' own gradients (`grads`), f = (U.grad)U + grad p - (fx, fy) (the solver's body force). Boundary types:
+    WALL -> 'wall'; INLET/OUTLET -> 'stream' (D87 section 12.5: a declared dependence on where the domain is cut);
+    periodic x -> 'periodic'; SYM is not mapped (pass `sides` explicitly if a case needs it).
+    Not a transported closure: defaults of the solver and of the other closures are untouched (this class is new)."""
+    names = ("l",)
+
+    def __init__(self, update_every=10, relax=1.0, sampler="mesh", sides=None, gstar=None):
+        self.update_every, self.relax, self.sampler, self.sides_override, self.gstar = update_every, relax, sampler, sides, gstar
+        self._calls = 0
+        self.last = None
+
+    def init(self, sol):
+        return dict(l=np.zeros((sol.nx, sol.ny)))
+
+    def nut(self, sol, st, g):
+        return st["l"] ** 2 * np.sqrt(np.maximum(g["S2"], 0.0))
+
+    def _field(self, sol, g):
+        from . import pt2
+        nx, ny = sol.nx, sol.ny
+        xc = 0.5 * (sol.xf[1:] + sol.xf[:-1]); yc = 0.5 * (sol.yf[1:] + sol.yf[:-1])
+        per = sol.periodic_x
+        Lx = sol.xf[-1] - sol.xf[0]
+        xs = np.concatenate([xc, [xc[0] + Lx]]) if per else xc
+        ys = np.concatenate([[sol.yf[0]], yc, [sol.yf[-1]]])
+        pe = sol.cell_ext(sol.p, sol.mp)
+        dpx = (pe[2:, 1:-1] - pe[:-2, 1:-1]) / (sol.xce[2:] - sol.xce[:-2])[:, None]
+        dpy = (pe[1:-1, 2:] - pe[1:-1, :-2]) / (sol.yce[2:] - sol.yce[:-2])[None, :]
+        uc, vc = g["uc"], g["vc"]
+        arrs = dict(U=uc, V=vc, Ux=g["dudx"], Uy=g["dudy"], Vx=g["dvdx"], Vy=g["dvdy"],
+                    fx=uc * g["dudx"] + vc * g["dudy"] + dpx - sol.fx, fy=uc * g["dvdx"] + vc * g["dvdy"] + dpy - sol.fy)
+        full = {}
+        for k, a in arrs.items():
+            w = np.empty((nx, ny + 2)); w[:, 1:-1] = a
+            full[k] = w
+        for row, (side, nb, nb2) in ((0, ("S", 1, 2)), (ny + 1, ("N", ny, ny - 1))):
+            sd = sol.sides[side]
+            ut = np.where(sd.kind == WALL, sd.ut, 0.0)
+            ycs = (sol.yf[0] if row == 0 else sol.yf[-1])
+            for k in ("U", "V", "Ux", "Uy", "Vx", "Vy"):
+                full[k][:, row] = 0.0
+            full["U"][:, row] = ut
+            full["Uy"][:, row] = (full["U"][:, nb] - ut) / (yc[nb - 1] - ycs)
+            for k in ("fx", "fy"):                              # linear extrapolation of f to the wall face
+                a1, a2 = full[k][:, nb], full[k][:, nb2]
+                y1, y2 = yc[nb - 1], yc[nb2 - 1]
+                full[k][:, row] = a1 + (a1 - a2) * (ycs - y1) / (y1 - y2)
+        if per:
+            full = {k: np.concatenate([a, a[:1]], axis=0) for k, a in full.items()}
+        kind = lambda s: {WALL: "wall", INLET: "stream", OUTLET: "stream"}.get(int(sol.sides[s].kind[0]))   # noqa: E731
+        sides = dict(left="periodic" if per else kind("W"), right="periodic" if per else kind("E"),
+                     bottom=kind("S"), top=kind("N"))
+        if self.sides_override:
+            sides.update(self.sides_override)
+        if None in sides.values():
+            raise NotImplementedError("PT2 maps WALL, INLET, OUTLET and periodic sides only; pass sides=")
+        walls = []
+        xa, xb = (sol.xf[0] - Lx, sol.xf[-1] + Lx) if per else (sol.xf[0], sol.xf[-1])
+        if sides["bottom"] == "wall":
+            walls.append([(xa, sol.yf[0]), (xb, sol.yf[0])])
+        if sides["top"] == "wall":
+            walls.append([(xa, sol.yf[-1]), (xb, sol.yf[-1])])
+        F = pt2.Field(xs, ys, full["U"], full["V"], full["Ux"], full["Uy"], full["Vx"], full["Vy"], full["fx"],
+                      full["fy"], sol.nu, sides, walls, sampler=self.sampler)
+        return F
+
+    def step(self, sol, st, g):
+        self._calls += 1
+        if (self._calls - 1) % self.update_every:
+            return getattr(self, "_change", 1.0)                # the last refresh's change: the stop test waits for it
+        from . import pt2
+        F = self._field(sol, g)
+        nodes = [(i, j) for i in range(sol.nx) for j in range(1, sol.ny + 1)]
+        kw = {} if self.gstar is None else dict(gstar=self.gstar)
+        lnew, diag = pt2.evaluate(F, nodes, **kw)
+        lnew = lnew.reshape(sol.nx, sol.ny)
+        lold = st["l"]
+        st["l"] = lold + self.relax * (lnew - lold)
+        self.last = dict(l=lnew, diag=diag)
+        self._change = float(np.max(np.abs(st["l"] - lold)) / max(np.max(st["l"]), 1e-300))
+        return self._change
