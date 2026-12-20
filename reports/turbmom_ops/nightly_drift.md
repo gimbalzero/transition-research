@@ -272,3 +272,16 @@ replays OK natively here (Xeon, AVX-512, commit a6cce02).
 | `ladder` | (b) | the same wall-jet march: the Principle's y_m/y_1/2 cell becomes 0.121†x (not grid-converged on AVX2), which changes step 3's secondary criterion (b) (median |z| 0.648 vs 0.809 yes → 0.668 vs 0.628 no) and the summary row. The step-3 verdict, "does NOT beat the textbook baseline", is the same on both classes (criterion (a), 2 vs 3, fails on both). Emulated replay equals the runner | P0: `turbmom_ladder.x86v3-haswell.log` (3 of 190 lines differ) |
 | `rolls_saturation_check` | (b), round-off-limited stop | the uncapped PTC reading (no criterion) runs to Newton steps near an unstable root, where the update test upd ≤ 1e-9 sits at the round-off floor (res 7.5e-16, upd 2e-7): 94 steps natively, 197 on the runner, not within 400 under the emulation. The state is the same (max|v| 6.252e-01, Nu 1.6634880484). **Here the emulation does not reproduce the runner** (step counts differ), so a class reference would not be faithful | script fix, no solver change: the reading reads the final state back from the march checkpoint when the cap is reached and prints final res and `iters`; native and emulated logs now agree within tolerance. No reported number changes |
 | `d80_class_scan_sigma` (and `d80_class_scan`) | (a) small defect | the "same/opposite directions" label compared the sign of slopes that print as ±0.00; under emulation the base scan's 20-member table also reordered, its key tying at about 6.53% | label: a slope below 0.005 is "one flat"; table ranked at the printed resolution with ties broken by the member's parameters. Both logs regenerated; native and emulated agree. D80's verdict does not use either |
+
+### Same run, lanes pool0 and pool2 (finished 22:21-22:28)
+
+- **`sep_step_kw_l2`** timed out after 19800 s on the runner: a single long job, not a drift. It already has a full
+  byte-identical replay record (R114 row, job A2), so it is added to `validation/long_jobs.txt`.
+- **`r117_ladder_step3` changes a printed verdict between machine classes.** The wall-jet y_m/y_1/2 cell is 0.118†x
+  (not grid-converged) on AVX-512 and 0.122 (converged) on the runner, which moves step 3 for `principle_lea` from
+  "does NOT beat the textbook baseline" (rows 4 vs 3: yes; median |z| on 9 rows 0.668 vs 0.628: no) to "BEATS" (median
+  |z| on 10 rows 0.528 vs 0.809: yes). P0 does not apply (a verdict changes), so no class reference is written. The
+  cell is the R105 wall-jet march, chaotic at rounding level; whether it is marked converged decides the verdict.
+  R117 §15 records that its step-3 verdict is not determined. Open: a ruling on how the ladder should treat a row whose
+  convergence mark flips with the machine (the judge is asked; nothing is changed in the script until then). This CI
+  line stays red until that ruling is applied.
