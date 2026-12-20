@@ -27,3 +27,27 @@ are not lost. Its scripts were in that session's scratchpad and are gone; a resu
 2. Check the Picard cap (40 vs 160) on all three columns.
 3. Three-level convergence for c1, k-ω and S-A; chase the k-ω edge outliers.
 4. No re-scoring of R118 in this task.
+
+## Frozen choice of U_e smoothing width (written 2026-12-20 17:46Z, before any smoothed march is run)
+
+**sigma = 4 X-units** (Gaussian filter on the 1-unit samples of `evolution.csv` with mode "nearest", then a cubic
+spline in X, over the whole table). X is in outer units; delta99 over the march is 11.7 to 32.8 X-units.
+
+Why, from U_e alone (no C_f, no target, no solver was used). Over X = 54 to 697.875 the mean slope is
+-3.4e-4. Slope scatter about its own slowly varying trend (a 40-unit Gaussian trend), and the fraction of 1-unit
+intervals with a favourable slope (dU_e/dX < 0 is the APG sign here, so "wrong sign" means dU_e/dX > 0):
+
+| sigma | slope scatter / |mean slope| | wrong-sign fraction |
+|---|---|---|
+| 0 (raw) | 3.9 | 0.585 favourable-looking in the sense of the WIP note (43% wrong sign in the earlier count) |
+| 2 | 0.45 | 0.975 APG-signed |
+| 4 | 0.10 | 1.000 |
+| 8 | 0.07 | 1.000 |
+| 16 | 0.06 | 1.000 |
+
+Rule: the smallest sigma on {2, 4, 8, 16} for which slope scatter is at most 10% of the mean slope and every
+interval has the APG sign, and which stays below delta99_min / 2 = 5.9 so that it cannot smooth the boundary layer's
+own streamwise scale. sigma = 4 is the only value meeting both ends. Larger sigma buys nothing in U_e noise and
+moves toward the real beta change (WIP finding, sigma 16). The earlier session's observation that sigma 4 and 8 agree
+is not used as the reason. sigma is not varied or retuned after this commit. The sigma 2 / 8 runs, if any, are
+sensitivity checks, labelled so.
