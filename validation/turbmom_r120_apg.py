@@ -45,7 +45,7 @@ def main():
     for sg in (4.0, 8.0):
         print(f"\n=== sigma {sg:g} ({'HEADLINE' if sg == 4 else 'SENSITIVITY, not counted'}) ===")
         for c in COLS:
-            print(f"\n{NAME[c]}\n      X   Re_theta  Cf target | err L2   err L3 | L2-L3 % | L1-L2 % | mism % | margin to band | verdict")
+            print(f"\n{NAME[c]}\n      X   Re_theta  Cf target | err L2   err L3 | L2-L3 % | L1-L2 % | mism % | s4/s8 % | margin to band | verdict")
             for X, Rt in st:
                 t = case["cft"](X)
                 q = [A.at(H[(c, n, m, sg)], X) for n, m in LEV if (sg == 4.0 or n > 320)]
@@ -55,9 +55,11 @@ def main():
                 l12 = 100 * (q[0][0] / q2 - 1) if sg == 4.0 and q[0][0] and q2 else float("nan")
                 mm = 200 * (float(np.interp(X, ev["X"], ev["Ue"])) / float(sm[sg](X)) - 1)
                 marg = 3.0 - abs(e3)
-                nd = " ND" if v["status"] in ("PASS", "FAIL(band)") and abs(marg) < max(abs(mm), 0) else ""
+                c4 = A.at(H[(c, 1280, 0.25, 4.0)], X)[0]; c8 = A.at(H[(c, 1280, 0.25, 8.0)], X)[0]
+                d48 = abs(100 * (c8 / c4 - 1)) if c4 and c8 else float("nan")
+                nd = " ND" if v["status"] in ("PASS", "FAIL(band)") and (abs(marg) < abs(mm) or abs(marg) < d48) else ""
                 print(f" {X:8.3f} {Rt:8.1f} {t:.7f} | {e2:+7.2f} {e3:+8.2f} | {100 * (v['agree'] if v['agree'] is not None else np.nan):7.3f} | "
-                      f"{l12:+7.3f} | {mm:+6.2f} | {marg:+7.2f} | {v['status']}{nd}")
+                      f"{l12:+7.3f} | {mm:+6.2f} | {d48:6.2f} | {marg:+7.2f} | {v['status']}{nd}")
                 res[(sg, c, X)] = (v["ok"], v["status"], e3)
                 if sg == 4.0:
                     rows.append(dict(set="rkein", col=c, station=f"X {X:g}", cls="SEEN", err=e3, status=v["status"], ok=v["ok"], calib="ns"))
