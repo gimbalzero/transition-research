@@ -71,7 +71,7 @@ def pct(a, b):
 def load_runs():
     runs = {}
     for f in sorted(RUNS.glob("*.csv")):
-        if f.stem.endswith(("_cf", "_track")):
+        if f.stem.endswith(("_cf", "_track", "_bl", "_prof097")):  # kw06 adds _bl and _prof097 files (2026-12-19)
             continue
         row = next(csv.DictReader(open(f)))
         runs[(row["model"], int(row["grid"]))] = row
