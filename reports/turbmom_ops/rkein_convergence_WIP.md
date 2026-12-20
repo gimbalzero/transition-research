@@ -76,3 +76,8 @@ Levels L1 (n320, dx 1), L2 (n640, dx 1/2), L3 (n1280, dx 1/4). Grid X = 90..690 
 - Scope: convergence with the smoothed U_e only. The raw table stays unconverged (a data-input issue); results on it
   need either this option or a statement of that scatter. Whether sigma 4 is the right input for any scored row is the
   coordinator's decision.
+
+Proof of unchanged defaults (at 4b2f437): `tools/verify_logs.py` reproduces `turbmom_d70_t2p.log`, `turbmom_r118_apg.log`
+(both call `rkein` with the default) and the new `turbmom_rkein_conv.log`: all OK. No test in `tests/` imports the touched
+module, so there is no pytest to run on it. `check_repo.py` fails on 9 pre-existing `inputs` items (r105_s2, scorecard_unified,
+unify_engulf logs older than commit 67c6497), none from this branch. No R118 re-score, no target comparison.
