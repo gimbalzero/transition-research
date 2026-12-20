@@ -164,9 +164,13 @@ def main():
     report(F, meta, r80, r120)
 
 
-def report(F, meta, r80, r120):
+def report(F, meta, r80, r120, und_on=True):
+    def val(r):
+        # UNDETERMINED (temporally unstable, no verified saddle) counts as ON: tiny positive marker
+        if r["kind"].startswith("saddle not found"): return 1e-300 if und_on else -1e-300
+        return r["w0i"]
     def cls(k):
-        a = r80[k]["w0i"]; b = r120.get(k, {}).get("w0i")
+        a = val(r80[k]); b = val(r120[k]) if k in r120 else None
         v = b if b is not None else a
         unres = b is not None and np.isfinite(a) and np.isfinite(b) and (a > 0) != (b > 0)
         return v, unres
@@ -220,9 +224,11 @@ def report(F, meta, r80, r120):
         ks = sorted([k for k in flows[fl] if 0 < meta[k]["xi"] <= F[fl]["Lb"]], key=lambda q: meta[q]["xi"])
         if not ks: return np.nan
         xi = np.array([meta[k]["xi"] for k in ks]); v = np.array([max(cls(k)[0], 0) / meta[k]["dU"] for k in ks])
+        v[v < 1e-200] = 0.0                                   # UNDETERMINED contributes 0 to I
         return float(np.trapezoid(v, xi)) if len(ks) > 1 else float(v[0] * F[fl]["Lb"])
     names = [n for n in ratio if n in F]
     I = {n: integ(n) for n in names}
+    I["Balakumar hill"] = integ("Balakumar hill")
     print(f"\n== P5 ordering: I = int max(w0i,0)/dU dxi over the bubble; n {len(names)}")
     for n in names: print(f"  {n:28s} ratio_l {ratio[n]:.2f}  I {I[n]:.4f}")
     def sp(ns):
@@ -230,8 +236,7 @@ def report(F, meta, r80, r120):
         if np.ptp(y) == 0: return float("nan")
         return float(spearmanr(x, y).statistic)
     sa = sp(names); sx = sp([n for n in names if n.startswith("X ")])
-    sb = sp(names + ["Balakumar hill"]) if "Balakumar hill" in F else float("nan")
-    ratio["Balakumar hill"] = 1.78; I["Balakumar hill"] = integ("Balakumar hill"); sb = sp(names + ["Balakumar hill"])
+    ratio["Balakumar hill"] = 1.78; sb = sp(names + ["Balakumar hill"])
     print(f"  Spearman all (n {len(names)}): {sa:+.2f}   within Xiao (n {len([n for n in names if n.startswith('X ')])}): {sx:+.2f}   (side: with Balakumar n {len(names)+1}: {sb:+.2f})")
     p5 = (sa >= 0.5) and (sx >= 0.4)
     print("  P5:", "PASS" if p5 else "FAIL", "(nan = I constant, Spearman undefined -> FAIL)")
@@ -241,14 +246,30 @@ def report(F, meta, r80, r120):
     sharp_on = [fl for fl in ("D&S a0", "D&S a6") if any_pos(fl, 0, 0.3)[0]]
     k2 = mis_s > 0.2 or bool(sharp_on) or bool(thin_on)
     k3 = not split
-    k4 = not (sa >= 0.3)
+    k4 = not (sa >= 0.3)            # nan (I constant) -> P5 not >= +0.3 -> kill clause true
     print(f"  P1 fails outside y+ 30: {k1}")
     print(f"  on/off misclassifies >20% of smooth ({mis_s:.0%}) or any sharp ({sharp_on}) or thin ({thin_on}): {k2}")
     print(f"  curved-step / D&S a6 not split: {k3}")
     print(f"  P5 below +0.3 (Spearman all {sa:+.2f}): {k4}")
     print("  KILL VERDICT:", "KILLED" if (k1 or k2 or k3 or k4) else "SURVIVES")
     print(f"  unresolved stations (sign differs N80/N120): {len(unresolved)} {unresolved[:10]}")
+    und = [k for k in meta if (r120.get(k) or r80[k])["kind"].startswith("saddle not found")]
+    print(f"  UNDETERMINED stations (counted ON): {len(und)}: " + ", ".join(sorted({meta[k]['flow'] for k in und})))
 
 
 if __name__ == "__main__":
-    main()
+    if "--from-json" in sys.argv:      # re-print the report from the committed results of the full run (about 1 h)
+        d = json.load(open(HERE / "task_a_results.json")); F = P.load()
+        for rr in (d["r80"], d["r120"]):
+            for r in rr.values():
+                for k in ("w0i", "w0p", "wit", "witp"): r[k] = float(r[k])
+        for m in d["meta"].values():
+            for k in ("xi", "dU", "dom", "Uc"):
+                if k in m: m[k] = float(m[k])
+        print("Report re-printed from task_a_results.json (full run: python -I task_a.py, about 1 h on 4 cores).")
+        print("\n######## READING 1 (frozen, addendum 2): UNDETERMINED stations count as ON")
+        report(F, d["meta"], d["r80"], d["r120"], und_on=True)
+        print("\n######## READING 2 (sensitivity, not frozen): UNDETERMINED stations count as OFF")
+        report(F, d["meta"], d["r80"], d["r120"], und_on=False)
+    else:
+        main()

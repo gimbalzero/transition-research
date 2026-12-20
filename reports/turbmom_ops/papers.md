@@ -1122,3 +1122,14 @@ Launder, Reece & Rodi (1975) is already registered as `Launder1975`; Johnson & K
 | Wee2004 | Wee, D., Yi, T., Annaswamy, A. & Ghoniem, A. F. (2004). Self-sustained oscillations and vortex shedding in backward-facing step flows: simulation and linear instability analysis. Phys. Fluids 16 | https://dspace.mit.edu/handle/1721.1/119499 (unverified match) | prior_art (I27 before): secondary | wanted |
 | Cheung2025 | Cheung, L. et al. (2025). Modeling the effects of active wake mixing on wake behavior through large-scale coherent structures. Wind Energ. Sci. 10, 1403–1420 | https://wes.copernicus.org/articles/10/1403/2025/ | prior_art (I27 before): abstract + summary | open |
 | Chapman1958 | Chapman, D. R., Kuehn, D. M. & Larson, H. K. (1958). Investigation of separated flows in supersonic and subsonic streams with emphasis on the effect of transition. NACA Rep. 1356 (unverified) | none checked | prior_art (C2): not read | wanted |
+
+## I27 kill screen and thin-bubble measure check (added 2026-12-20, branch claude/i27-screen, sketch lane)
+
+The screen also uses rows already registered above: HuerreMonkewitz1985 (validation target, R_t = 1.315),
+WuMeneveauMittal2020 (C_δω = 0.16, fig. 16a caption, read via fetch summary), ReynoldsHussain1972 (eddy-viscosity OS
+operator form, from memory), and the data sources of every flow screened (their data READMEs).
+
+| Key | Full citation | DOI or URL | Used for | PDF |
+|---|---|---|---|---|
+| KosloffTalEzer1993 | Kosloff, D. & Tal-Ezer, H. (1993). A modified Chebyshev pseudospectral method with an O(N⁻¹) time step restriction. J. Comput. Phys. 104, 457–469 | 10.1006/jcph.1993.1044 | sketches/i27_screen (grid map, from memory) | wanted |
+| Howard1961 | Howard, L. N. (1961). Note on a paper of John W. Miles. J. Fluid Mech. 10, 509–512 | 10.1017/S0022112061000317 | sketches/i27_screen (semicircle filter on eigenvalues, from memory) | wanted |
