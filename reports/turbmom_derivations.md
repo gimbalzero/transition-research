@@ -15763,7 +15763,7 @@ A86.2′ (A67's p). A67 stays as the cross-check of §13.2.
      - that the anchor is stable above 1% reversals, label-free ("faces a stream" is a boundary-type reading), or
        valid off the chord or in SU2 (item 7a is OPEN).
 
-## D87 (2026-12-20). The Principle as one complete 2-D/3-D field operator (PT2): a unique, finite mixing length at every point of any steady state, from one definition with no flow label. Paper first, helper session `claude/d87-principle-2d-field` (owner approval 2026-12-20: "continue the 2-D derivation, so that the solver is ready when SU2 is ready"). Status: DRAFT FOR JUDGE (DERIVATION mode). Builds on D85 (PT, SOUND WITH LIMITS) and D86 (item 9′, SOUND WITH LIMITS; R117 PASS with limits). It closes D85's six open items: item 7a off the chord, the reading A/B fork, τ̂ off the wall-normal line, ownership against the nearest wall, the |S| choice, and the chord direction where ∇U is degenerate. Frozen set `principle-c1` unchanged (κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118; no refit). No solver run on the rule, no held-out data read, nothing fitted. Prior art BEFORE: `prior_art_reports/principle_2d_field_operator_before.md` (overall N2; the field generalisation itself is N0, Baldwin & Lomax 1978). Check script `validation/turbmom_d87_field_operator.py` (`.log`); claims `claims/D87.json`; draft registry `constants/drafts/d87_principle_pt2.json`.
+## D87 (2026-12-20). The Principle as one complete 2-D/3-D field operator (PT2): a unique, finite mixing length at every point of any steady state, from one definition with no flow label. Paper first, helper session `claude/d87-principle-2d-field` (owner approval 2026-12-20: "continue the 2-D derivation, so that the solver is ready when SU2 is ready"). Status: REVISION 1 FOR JUDGE after `judge/D87_derivation.md` (rev 0 UNSOUND; answered in §12, which holds where it disagrees with §4-§11; rule version `principle-pt2`, distinct from the scored principle-c1). Builds on D85 (PT, SOUND WITH LIMITS) and D86 (item 9′, SOUND WITH LIMITS; R117 PASS with limits). It closes D85's six open items: item 7a off the chord, the reading A/B fork, τ̂ off the wall-normal line, ownership against the nearest wall, the |S| choice, and the chord direction where ∇U is degenerate. Frozen set `principle-c1` unchanged (κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118; no refit). No solver run on the rule, no held-out data read, nothing fitted. Prior art BEFORE: `prior_art_reports/principle_2d_field_operator_before.md` (overall N2; the field generalisation itself is N0, Baldwin & Lomax 1978). Check script `validation/turbmom_d87_field_operator.py` (`.log`); claims `claims/D87.json`; draft registry `constants/drafts/d87_principle_pt2.json`.
 
 ### 0. Question, success and failure
 
@@ -16055,3 +16055,102 @@ Not yet run. Readings by outcome:
 - **P87b fails:** name A85.2, A85.3 or A85.6 at grid level (run the exact 1-D τ̂ substituted, D85 §10).
 - **P87c fails:** a definition is incomplete. Name the item, and the point type (corner, tie, no root, periodic chord).
 - **P87d fails:** A85.8 is refuted for the PT2 and PT2-B pair.
+
+### 12. Revision 1 (2026-12-20), after `judge/D87_derivation.md` (UNSOUND)
+
+§0 is unchanged. Where §4-§11 and this section disagree, this section holds. The judge's findings are answered in order. The script and its log are regenerated; the log gains lines R2 (with f), R2f, W3 (tree order, g*) and W4.
+
+**12.0 Naming (finding 10).**
+- PT2 is a **new rule version, `principle-pt2`**. It uses the constant values of `principle-c1`. Its 1-D reduction is the lobe-anchor column L (`principle_lea`, R117), not the scored principle-c1 (T).
+- **R11 is not claimed for T.** If PT2 is implemented in SU2, it satisfies R11's dimension check against L only. Two code paths are therefore never scored under one name.
+- On the five cells where L and T differ, an SU2 PT2 does not reproduce the scored principle-c1. One of those cells, S:mix0 under L, runs away and is not grid-converged (R117 correction 1C).
+- Choosing between T and L for the bar is the owner's decision. D87 changes nothing on the scoreboard.
+
+**12.1 Nearest-root tie rule (finding 1).**
+- **Rule.** A non-root takes (n, t) from the nearest root. Roots at equal distance (to 10⁻¹² relative) are ordered lexicographically by their coordinates (x, y, z), and the smallest wins.
+- **Status.** This is **numerical** but defined by the geometry alone: it does not depend on the node numbering, the evaluation order or the search structure. The registry's "KD-tree order" is withdrawn.
+- **Implementation.** Query the k nearest roots, widen k until the tied set is complete, and take the lexicographic minimum.
+- **Check.** On the wake at ε 0.04 (symmetric about its axis, so nearest-root ties are present) and on the step, the root tree was built in other orders, together with a permuted evaluation order. l is bit-identical in every case (W4, W3).
+- **Under MPI.** Route (a) gathers the root cloud; the rule makes the result independent of the partition.
+
+**12.2 Text and code agree (finding 2).**
+- (a) **A layer that touches a wall end or a mirror end of the chord is never absorbed into a stream** by the layer-significance test. This was already the code's behaviour; it is now the text's.
+  - Reason: a no-slip wall carries stress, so a wall-adjacent layer is not quiescent. A mirror end inherits the opposite end's type.
+  - Consequence (stated): a weak reversed-flow layer on a wall stays a layer, with its own edge if it faces a stream.
+- (b) **One floor reference.** σ1 counts as zero where it is at most 10⁻⁹ × the **domain** maximum of σ1, both for roots and on chords. The code now passes the domain maximum to the chord reading. A 1-D chord is its own domain, so R1 and R2 are unchanged.
+- **The momentum-quiet level** (1% of the maximum of |t·f|) is taken over the chord, as §4 states. The code already did this.
+
+**12.3 R2 now exercises the chosen stream test (finding 3).**
+- **R2.** Each marched witness profile now carries a forcing f = dτ/dy, with τ = (ν + l²|u_y|)u_y, the closure's own stress on that profile. It is zero beyond the edge apart from its laminar part. Quiet samples: 172-507 of 400-601 per profile.
+  - Result: **6 of 6 still bit-identical** to the lobe march.
+- **R2f.** The columns of the three analytic W2 fields at ε 0.04 carry the physical thin-layer f = u u_x + v u_y (133-193 quiet samples). Their 1-D PT2 reading is **bit-identical** to `march.geometry` with `sigma.edges(anchor='lobe')`, **3 of 3**.
+- **What this does and does not support.** The momentum-quiet half is now exercised on marched chords. P87a still rests on these witnesses, not on the drivers' states.
+
+**12.4 The corner denominator (finding 4).** The judge is right. At a sharp convex corner of a viscous flow the one-sided wall stress is singular, so "the largest one-sided |τ_w|" does not exist in the continuum, and τ̂ would tend to 0 under refinement.
+- **New definition** (replaces the corner part of §4 items 2-3; **chosen**). When the owner's foot is a sharp convex corner:
+  - τ̂_o := 1;
+  - the damping uses the local traction, D = 1 − exp(−d √|τ_F|/(νA)) (E85.2);
+  - the traction is E87.5's fillet limit (1/d)∫ s f ds, which is finite;
+  - validity is "τ_F keeps one sign on the segment", because the corner carries no wall sign.
+- Every quantity used at a corner foot is now finite and exists in the continuum.
+- **The first argument is then d (J_eff = 1).** That is the textbook wall length, as if the corner carried its stress unchanged.
+- **Limit kept.** l still jumps across the edges of the corner fan (from τ̂ = |τ_F|/|τ_w| on a face to 1 in the fan). No convergence at corners is claimed. Ledger #126 is updated.
+
+**12.5 Domain truncation (finding 5).**
+- **Periodic boundaries** now continue the chord, which wraps through the periodic pair. The result therefore does not depend on where the periodic cut is placed.
+  - A chord that never meets a wall or a free-stream boundary within the chord length cap (twice the domain diagonal here; numerical) is open on that side: no stream and no bound.
+- **Inflow and outflow boundaries remain "stream by type", and this is declared a dependence on the domain.** A chord that leaves a layer through an inflow or outflow plane is read against the velocity on that plane.
+  - That is not label-free in R10's sense: the answer depends on where the domain is cut, as any non-local closure's answer does near a truncation.
+  - Requirement on use (chosen): inflow and outflow planes are placed where the flow crossing them is the case's free stream or a fully developed layer. Rows that violate this report it.
+  - No row of the bar has a chord exit of this kind inside a scored region; this is not checked.
+
+**12.6 The gaps of finding 6, now specified.** Each item is labelled numerical unless stated.
+- **Continuum definition.** All chord and segment quantities are line functionals of the field. The discrete realisation is exact for a reconstruction that is linear in each primal element.
+  - SU2: barycentric P1 on triangles and tetrahedra; quads and hexes split along their lowest-index diagonal.
+  - Sampling: at every element-face crossing plus the element midpoint of each traversed piece. Line integrals use the trapezoid rule on those samples.
+  - The check script uses bilinear Q1 on its structured grids with step h = ¼ of the smallest spacing. That is an equivalent realisation for these fields, not the SU2 one.
+  - **The cost table's L is the number of elements crossed.** On stretched RANS meshes that is 10²-10³ per chord, not 10². The cost line is corrected accordingly.
+- **Gradients.** SU2's nodal Green-Gauss gradient is the A of record, interpolated in the same way.
+- **J on faceted walls.** The principal curvatures come from the geometry definition (an analytic or CAD surface) where the case supplies one. Otherwise they come from a least-squares quadratic fit through the foot's face and its face neighbours. A flat facet is never used alone.
+- **Pipe rows in more dimensions.** The pipe is run in 2-D as an axisymmetric (x, r) case, where J = r/R comes exactly from the metric, and in 3-D as a periodic pipe section. It is not run in a planar 2-D box, where it would be a channel.
+- **Orientation of n in 3-D.** n is oriented by the sign of its first non-zero component in (y, x, z) order.
+- **Lexicographic ties** use (x, y, z) everywhere: owner foot, nearest root.
+- **U_s at the far end of an interior stream run.** It is the value at that end, **chosen**. It is now listed as the 11th new chosen item. For a stream that reaches a free-stream end it equals the end value, as the march imposes it.
+
+**12.7 P87d (finding 7), restated.** Let Δ = x_r(PT2) − x_r(PT2-B), with e the larger two-grid change of the two runs.
+
+| Outcome | Verdict |
+|---|---|
+| Δ > e | holds (consistent with A85.8) |
+| Δ < −e | fails (A85.8 refuted for this pair) |
+| \|Δ\| ≤ e | **NO VERDICT**, recorded as such, never as a hold |
+
+On the synthetic step only 38 of 4287 nodes change between the two readings, so NO VERDICT is the likely outcome. It is stated in advance.
+
+**12.8 P87b (finding 8), its bands stated separately.**
+- **P87b1 (convergence).** For each parallel row in 2-D and 3-D, the two-grid change of C_f is ≤ 2%.
+- **P87b2 (dimension).** On the same grid family, |C_f(3-D) − C_f(2-D)|/C_f ≤ 0.1%, since the extrusion is exact.
+- **P87b3 (solver).** On the finest grid, |C_f,SU2 − C_f,1-D in-house|/C_f ≤ 0.5%. If P87b1's change on that row exceeds 0.5%, P87b3 is NO VERDICT on that row.
+- **The 10⁻⁸ l-column band is withdrawn.** It is replaced by a statement with no band: the SU2 l column on the converged state is compared with the 1-D PT2 on the same U(y), under the reconstruction of §12.6, and the difference is reported.
+
+**12.9 Labels (finding 9).**
+- **The interval is admissibility, not a derived value.** It is (1/3, 1) in 3-D and (0, 1) in 2-D. The registry no longer counts it, or the fillet limit, as a "new derived" rule value: the first is a constraint on a chosen number, and the second is now superseded at corners by §12.4. D87 therefore adds **no derived value**.
+- **g* = 2/3 stays chosen.** Sensitivity:
+  - wake at ε 0.04: g* = 0.5 and 0.8 change no node;
+  - synthetic step: they change 41 and 108 of 4287 nodes, of which 0.9% and 2.5% change by more than 2%.
+  - So the choice matters on non-1-D fields, at a small share of points.
+- **Objectivity.** |S| is objective, but the root test uses ω through g, so PT2 as a whole is not objective under frame rotation. The objectivity argument for |S| in §4 item 5 is restricted to ν_t's own invariant.
+
+**12.10 What D87 may claim, as revised.**
+- **May claim:**
+  - E87.1-E87.6 (exact);
+  - R1 bit-identity on 29 parallel row-grids;
+  - R2 and R2f bit-identity with the lobe march on 9 witness profiles (6 with a model-stress f, 3 with physical f);
+  - the thin-layer trend as ε²;
+  - on the 2-D fields evaluated (one synthetic step, symmetric wake columns): finite l ≥ 0 that does not depend on evaluation order or tree order;
+  - a complete definition in 2-D, subject to the domain-truncation dependence of §12.5.
+- **May not claim:**
+  - corner convergence;
+  - 3-D evaluation (none was run);
+  - that an SU2 PT2 reproduces the scored principle-c1 (T);
+  - any evidence for the law from P87a-P87d.

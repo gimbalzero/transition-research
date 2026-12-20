@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D87",
  "coverage": {
   "status": "partial",
-  "missing": "paper rows (E87.2 proof, E87.6, the candidate selections of section 4) are checked only by the judge; R2 and W1-W3 are witnesses on given profiles and prescribed fields, not solver states; no 3-D field evaluation; predictions P87a-P87d are added once frozen"
+  "missing": "paper rows (E87.2 proof, E87.6, the candidate selections of sections 4 and 12) are checked only by the judge; R2, R2f and W1-W4 are witnesses on given profiles and prescribed fields, not solver states; no 3-D field evaluation; predictions P87a-P87d are added once frozen"
  },
  "claims": [
   {
@@ -136,7 +136,7 @@
    "id": "D87.R2",
    "kind": "exact",
    "proof": "numeric",
-   "statement": "R2: PT2 equals march.geometry with sigma.edges(anchor='lobe') bit for bit on six witness profiles (BL, wall jet, wake, jet with co-flow, mixing layers r 0.6, 0.9); a witness, not the drivers' states.",
+   "statement": "R2: PT2 equals march.geometry with sigma.edges(anchor='lobe') bit for bit on six witness profiles, each with a model-stress forcing f that exercises the momentum-quiet test (rev 1); a witness, not the drivers' states.",
    "evidence": [
     {
      "log": "validation/turbmom_d87_field_operator.log",
@@ -221,6 +221,34 @@
    "id": "D87.A3",
    "kind": "assumption",
    "statement": "A87.3 (#126): fillet limit at sharp convex corners, largest one-sided |tau_w| as denominator, min(J, 1)."
+  },
+  {
+   "id": "D87.R2f",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "R2f: the three W2 analytic columns at eps 0.04 with the physical forcing f = u u_x + v u_y: PT2's 1-D chord reading equals the lobe march bit for bit.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "R2f .* eps 0.04, f = u u_x \\+ v u_y: l_PT2 == l_march\\(anchor lobe\\) bit for bit: (?P<v>\\S+);",
+     "count": 3,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D87.W4",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "W4/W3: with the lexicographic nearest-root tie rule, l is bit-identical when the root tree is built in other orders (wake with ties; synthetic step).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "W3  4287 fluid nodes: .*root tree built in another order: bit-identical (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
   }
  ]
 }

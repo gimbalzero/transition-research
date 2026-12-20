@@ -11,7 +11,10 @@ Part E (exact algebra; sympy and float identities):
   E6  adding a bound never lengthens: H(a, b, c) <= H(a, b)
 Part R (reductions on 1-D chords, bit for bit):
   R1  the 26 parallel rows (23 PAR on rans1d.grid + 3 KKH): PT2 assembled on the chord against the driver's inputs
-  R2  one marched profile per layer type: PT2 against sigma.edges(anchor='lobe') and march.geometry's arrays
+  R2  one marched profile per layer type: PT2 against sigma.edges(anchor='lobe') and march.geometry's arrays, with a
+      model-stress forcing f so the momentum-quiet test is exercised (rev 1)
+  R2f the three W2 columns at eps 0.04 with the physical thin-layer f, against the lobe march (rev 1)
+  W4  nearest-root tie rule (root tree built in other orders) and sensitivity to g* (rev 1)
 Part W (2-D evaluator on prescribed fields):
   W1  2-D extrusions of a two-wall channel and of a Couette-Poiseuille flow: every column against the 1-D PT2
   W2  thin layers (wake in co-flow, flat-plate layer, mixing layer r 0.6), eps = dDelta/dx at three values:
@@ -139,15 +142,15 @@ def runs_of(mask, min_len):
     return rr
 
 
-def chord_bounds(sc, uc, gc, end_lo, end_hi, k0, kinematic=True, sig=None, fc=None):
+def chord_bounds(sc, uc, gc, end_lo, end_hi, k0, kinematic=True, sig=None, fc=None, gstar=GSTAR, sigref=None):
     """One sampled chord (positions sc increasing, uc = U.t, gc = g), the point at index k0.
     end types: 'wall' | 'stream' | 'mirror' | 'periodic'. kinematic=False is reading B (streams only by end type).
     Returns (bm, bp, info): distances to the chord bounds below and above x (inf: none; 0: x beyond an edge), or
     (None, None, info) when the chord carries no layer (l = 0)."""
     n = len(sc)
-    root = gc >= GSTAR
-    if sig is not None:                                         # noise floor (numerical): sigma1 <= 1e-9 max is zero
-        root &= sig > 1e-9 * np.max(sig)
+    root = gc >= gstar
+    if sig is not None:                                         # noise floor (numerical): sigma1 <= 1e-9 x the domain
+        root &= sig > 1e-9 * (np.max(sig) if sigref is None else sigref)   # max (sigref; a 1-D chord is its domain)
     stream = np.zeros(n, bool)
     if kinematic:
         # a stream: not shear-dominated (g < g*) and momentum-quiet (|t.f| <= 1% of its chord maximum), over a
@@ -156,7 +159,8 @@ def chord_bounds(sc, uc, gc, end_lo, end_hi, k0, kinematic=True, sig=None, fc=No
         quiet = fa <= 0.01 * np.max(fa) if np.max(fa) > 0 else np.ones(n, bool)
         for i0, i1 in runs_of(~root & quiet, 2):
             stream[i0:i1 + 1] = True
-        # a layer whose velocity variation is at most 1% of the chord's largest layer variation is part of the stream
+        # a layer whose velocity variation is at most 1% of the chord's largest layer variation is part of the stream,
+        # unless it touches a wall or mirror end of the chord (a layer on a wall is never a stream; D87 section 12)
         Ls = runs_of(~stream, 1)
         dv = [float(np.max(uc[L[0]:L[1] + 1]) - np.min(uc[L[0]:L[1] + 1])) for L in Ls]
         if Ls and max(dv) > 0:
@@ -406,9 +410,15 @@ for name, kind, yc, uf, Ulo, Uhi in cases:
     th = np.clip(1.0 - yc / max(yc.max(), 1e-9), 0.0, None) if kind == "wall" else np.ones(len(yc))
     lc = code_layer(yc, uc, kind, Ulo, Uhi, th, "lobe")
     lt = code_layer(yc, uc, kind, Ulo, Uhi, th, None)
-    lp, infos = pt2_layer(yc, uc, kind, th)
+    # momentum forcing witness: f = d tau / dy with tau = (nu + l^2 |u_y|) u_y, the closure's own stress on this
+    # profile (zero beyond the edge up to the laminar part), so the quiet test is exercised (judge finding 3)
+    uyw = np.gradient(uc, yc)
+    fwit = np.gradient((1e-6 + lc**2 * np.abs(uyw)) * uyw, yc)
+    lp, infos = pt2_layer(yc, uc, kind, th, fwit=fwit)
+    nq = int(np.sum(np.abs(fwit) <= 0.01 * np.max(np.abs(fwit))))
     emit(f"R2  {name:20s}: l_PT2 == l_march(anchor lobe) bit for bit: {bool(np.array_equal(lc, lp))}; chord reading "
-         f"{sorted(infos)}; max |l_lobe - l_default| / max l = {float(np.max(np.abs(lc - lt)) / np.max(lc)):.3e}")
+         f"{sorted(infos)}; quiet samples {nq} of {len(yc)}; max |l_lobe - l_default| / max l = "
+         f"{float(np.max(np.abs(lc - lt)) / np.max(lc)):.3e}")
 
 # ================================================================================================ Part W: 2-D evaluator
 emit()
@@ -518,7 +528,10 @@ def owner_inputs(F, P):
         with np.errstate(divide="ignore", invalid="ignore"):
             tF = (a0w * tw + cum) / np.where(aw > 0, aw, np.nan)
         tF[0] = tw if not corner else (ft[0] * 0.5 if np.isfinite(ft[0]) else 0.0)
-        valid_sign = bool(np.all(np.sign(tF[1:]) == np.sign(tw))) and tw != 0.0
+        if corner:                                              # D87 section 12: the corner carries no wall sign;
+            valid_sign = bool(np.all(np.sign(tF[1:]) == np.sign(tF[-1]))) and tF[-1] != 0.0   # one-signed traction
+        else:
+            valid_sign = bool(np.all(np.sign(tF[1:]) == np.sign(tw))) and tw != 0.0
         cand.append(dict(d=dd, q=q, tw=tw, twa=tw_abs, tF=float(tF[-1]), valid=valid_sign, vis=visible,
                          corner=corner))
     twmax = max([c["twa"] for c in cand] + [0.0])
@@ -528,8 +541,14 @@ def owner_inputs(F, P):
     if not pool:
         return INF, 1.0, INF, 1.0, "none"
     o = min(pool, key=lambda c: (c["d"], c["q"][0], c["q"][1]))
-    th = abs(o["tF"]) / o["twa"]
-    dwp = o["d"] * np.sqrt(o["twa"]) / F.nu
+    if o["corner"]:
+        # D87 section 12: at a sharp convex corner tau_hat := 1 and the damping uses the local traction (E85.2),
+        # both defined in the continuum (the one-sided wall stress at a sharp corner is singular)
+        th = 1.0
+        dwp = o["d"] * np.sqrt(abs(o["tF"])) / F.nu
+    else:
+        th = abs(o["tF"]) / o["twa"]
+        dwp = o["d"] * np.sqrt(o["twa"]) / F.nu
     kind = ("valid" if val else "fallback") + (" corner" if o["corner"] else "")
     return o["d"], th, dwp, 1.0, kind                          # planar or corner walls here: J_eff = min(J, 1) = 1
 
@@ -547,6 +566,9 @@ def sample_chord(F, P, n_dir, t_dir, smax):
     for sgn in (-1.0, 1.0):
         k = np.arange(1, int(smax / h) + 2)
         px = P[0] + sgn * k * h * n_dir[0]; py = P[1] + sgn * k * h * n_dir[1]
+        if F.sides["left"] == "periodic":                     # periodic sides: the chord continues (wraps)
+            Lx = F.xs[-1] - F.xs[0]
+            px = F.xs[0] + np.mod(px - F.xs[0], Lx)
         ins = F.inside(px, py)
         kk = int(np.argmin(ins)) if not ins.all() else len(k)
         etype = F.exit_type(px[kk], py[kk]) if kk < len(k) else "periodic"
@@ -563,7 +585,7 @@ def sample_chord(F, P, n_dir, t_dir, smax):
     return s_all, uc, gc, sg, fcs, res[-1.0][3], res[1.0][3], len(res[-1.0][0])
 
 
-def evaluate(F, nodes, kinematic=True, order=None):
+def evaluate(F, nodes, kinematic=True, order=None, gstar=GSTAR, tree_perm=None):
     """PT2 on the given fluid nodes (list of (i, j)). Returns l and per-node diagnostics."""
     xs, ys = F.xs, F.ys
     pts = np.array([[xs[i], ys[j]] for i, j in nodes])
@@ -579,7 +601,7 @@ def evaluate(F, nodes, kinematic=True, order=None):
             A = np.array([[F.Ux[i, j], F.Uy[i, j]], [F.Vx[i, j], F.Vy[i, j]]])
             Uu, sv, Vt = np.linalg.svd(A)
             g = 0.0 if sv[0] == 0.0 else (sv[0] - sv[1]) / (sv[0] + sv[1])
-            if g >= GSTAR and sv[0] > 1e-9 * smax_dom:
+            if g >= gstar and sv[0] > 1e-9 * smax_dom:
                 nvec = Vt[0].copy()
                 if nvec[1] < 0 or (nvec[1] == 0 and nvec[0] < 0):
                     nvec = -nvec
@@ -587,8 +609,25 @@ def evaluate(F, nodes, kinematic=True, order=None):
                 allp.append((xs[i], ys[j])); dirs.append((nvec, tvec))
     if not allp:
         return np.zeros(len(nodes)), []
-    tree = cKDTree(np.array(allp))
+    if tree_perm is not None:                                   # build the root tree in another order (tie test)
+        pr = np.random.default_rng(tree_perm).permutation(len(allp))
+        allp = [allp[k] for k in pr]; dirs = [dirs[k] for k in pr]
+    rp = np.array(allp)
+    tree = cKDTree(rp)
     rootset = {p: k for k, p in enumerate(allp)}
+
+    def nearest_root(P):
+        # nearest root; ties (equal distance to 1e-12 relative) go to the lexicographically smallest root (x, y)
+        kq = 16
+        while True:
+            dq, iq = tree.query(P, k=min(kq, len(allp)))
+            dq = np.atleast_1d(dq); iq = np.atleast_1d(iq)
+            tied = dq <= dq[0] * (1 + 1e-12) + 1e-300
+            if tied.all() and len(iq) < len(allp):
+                kq *= 4
+                continue
+            cands = iq[tied]
+            return int(min(cands, key=lambda k: (rp[k][0], rp[k][1])))
     smax = 2.0 * np.hypot(xs[-1] - xs[0], ys[-1] - ys[0])
     idx = range(len(nodes)) if order is None else order
     l = np.zeros(len(nodes)); diag = [None] * len(nodes)
@@ -597,11 +636,12 @@ def evaluate(F, nodes, kinematic=True, order=None):
         k = rootset.get((P[0], P[1]))
         borrowed = k is None
         if borrowed:
-            _, k = tree.query(P)
+            k = nearest_root(P)
         nvec, tvec = dirs[k]
         d_o, th, dwp, Jo, okind = owner_inputs(F, P)
         sc, uc, gc, sg, fcs, elo, ehi, k0 = sample_chord(F, P, nvec, tvec, smax)
-        bm, bp, info = chord_bounds(sc, uc, gc, elo, ehi, k0, kinematic=kinematic, sig=sg, fc=fcs)
+        bm, bp, info = chord_bounds(sc, uc, gc, elo, ehi, k0, kinematic=kinematic, sig=sg, fc=fcs, gstar=gstar,
+                                    sigref=smax_dom)
         l[m] = pt2_length(d_o, th, dwp, Jo, bm, bp, Jo)
         diag[m] = dict(borrowed=borrowed, owner=okind, info=info, ends=(elo, ehi), bm=bm, bp=bp)
     return l, diag
@@ -713,6 +753,45 @@ for label, maker in (("plane wake, co-flow", wake_field), ("flat-plate layer", b
         emit(f"W2  {label:20s} eps {eps:.2f}: max |dl|/max l = {float(np.max(dlv)) / lm:.4f}; L1 |dl|/L1 l = {L1:.5f}; "
              f"share of nodes off by > 1% of max l = {frac:.4f}; borrowed directions inside the layer = {nb}")
 
+# ---- R2f: march identity with the physical thin-layer forcing f = u u_x + v u_y of the W2 fields (1-D chords)
+for label, maker, kind in (("plane wake, co-flow", wake_field, "stream"), ("flat-plate layer", bl_field, "wall"),
+                           ("mixing layer r 0.6", mix_field, "stream")):
+    F, i0 = maker(0.04)
+    yc = F.ys.copy(); uc = F.U[i0, :].copy()
+    if kind == "stream":
+        uc[0] = uc[0] if label.startswith("mix") else 1.0; uc[-1] = 1.0
+    th = np.clip(1.0 - yc / yc.max(), 0.0, None) if kind == "wall" else np.ones(len(yc))
+    Ylo, Yhi = SG.edges(yc, uc, kind, uc[0], uc[-1], C["c"], anchor="lobe")
+    n = len(yc)
+    if kind == "wall":
+        dw = yc - yc[0]; bmc = dw; bpc = np.where(yc < Yhi, Yhi - yc, 0.0); dwp = dw * 30.0
+    else:
+        dw = np.full(n, INF); dwp = dw; bmc = np.where(yc > Ylo, yc - Ylo, 0.0); bpc = np.where(yc < Yhi, Yhi - yc, 0.0)
+    lc = SG.length(dw, th, dwp, bmc, bpc, 1.0, 1.0)
+    uyc = np.gradient(uc, yc); gc = g_1d(uyc)
+    lp = np.empty(n)
+    for j in range(n):
+        bm, bp, _ = chord_bounds(yc, uc, gc, "wall" if kind == "wall" else "stream", "stream", j, sig=np.abs(uyc),
+                                 fc=F.fx[i0, :])
+        d_o = yc[j] - yc[0] if kind == "wall" else INF
+        lp[j] = pt2_length(d_o, th[j], d_o * 30.0 if kind == "wall" else INF, 1.0, bm, bp, 1.0)
+    nq = int(np.sum(np.abs(F.fx[i0, :]) <= 0.01 * np.max(np.abs(F.fx[i0, :]))))
+    emit(f"R2f {label:20s} eps 0.04, f = u u_x + v u_y: l_PT2 == l_march(anchor lobe) bit for bit: "
+         f"{bool(np.array_equal(lc, lp))}; quiet samples {nq} of {n}")
+
+# ---- W4: tie rule and sensitivity to g*
+Fw, iw = wake_field(0.04); Fw.U[iw, 0] = 1.0; Fw.U[iw, -1] = 1.0
+nodes_w = [(iw, j) for j in range(len(Fw.ys))]
+lw0, _ = evaluate(Fw, nodes_w)
+lw1, _ = evaluate(Fw, nodes_w, tree_perm=11)
+lw2, _ = evaluate(Fw, nodes_w, tree_perm=12, order=list(np.random.default_rng(5).permutation(len(nodes_w))))
+emit(f"W4  wake eps 0.04 (symmetric about its axis, nearest-root ties present): root tree built in two other orders "
+     f"(and evaluation order permuted): bit-identical {bool(np.array_equal(lw0, lw1))}, {bool(np.array_equal(lw0, lw2))}")
+for gs in (0.5, 0.8):
+    lg, _ = evaluate(Fw, nodes_w, gstar=gs)
+    emit(f"W4  wake eps 0.04, g* = {gs}: nodes whose l changes {int(np.sum(lg != lw0))} of {len(nodes_w)}; "
+         f"max |dl|/max l {float(np.max(np.abs(lg - lw0)) / np.max(lw0)):.4f}")
+
 # ---- W3: synthetic step
 emit("W3  synthetic step (lip at (0, 1), floor y = 0, top wall y = 3): prescribed smooth field, no solver")
 
@@ -752,9 +831,15 @@ lA, dA = evaluate(F, nodes)
 perm = list(np.random.default_rng(3).permutation(len(nodes)))
 lA2, _ = evaluate(F, nodes, order=perm)
 lB, dB = evaluate(F, nodes, kinematic=False)
+lA3, _ = evaluate(F, nodes, tree_perm=7)
 fin = bool(np.all(np.isfinite(lA)) and np.all(lA >= 0))
 emit(f"W3  {len(nodes)} fluid nodes: l finite and >= 0 everywhere: {fin}; max l = {float(np.max(lA)):.4f}; "
-     f"evaluation order permuted: bit-identical {bool(np.array_equal(lA, lA2))}")
+     f"evaluation order permuted: bit-identical {bool(np.array_equal(lA, lA2))}; root tree built in another order: "
+     f"bit-identical {bool(np.array_equal(lA, lA3))}")
+for gs in (0.5, 0.8):
+    lg, _ = evaluate(F, nodes, gstar=gs)
+    emit(f"W3  g* = {gs}: nodes whose l changes {int(np.sum(lg != lA))} of {len(nodes)}; share changed by more than 2%: "
+         f"{float(np.mean(np.abs(lg - lA) > 0.02 * np.maximum(lA, 1e-300))):.4f}")
 cnt = lambda pred: int(sum(1 for q in dA if pred(q)))  # noqa: E731
 emit(f"W3  directions: own {cnt(lambda q: not q['borrowed'])}, borrowed {cnt(lambda q: q['borrowed'])}")
 emit(f"W3  owner: valid {cnt(lambda q: q['owner'].startswith('valid'))}, fallback {cnt(lambda q: q['owner'].startswith('fallback'))}, "
