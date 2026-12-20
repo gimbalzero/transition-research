@@ -10,7 +10,7 @@ NACA 4412, hill, hump) are NOT run here. Does not touch `reports/turbmom_ops/v8/
 | 1 | shared evaluator `src/turbmom/pt2.py` (+ `pt2_fields.py`, `tests/test_pt2_field_operator.py`) | done: 10 tests reproduce the D87 `.log` (W1, W2, R2f, W3, W4, W4b) as text |
 | 2 | rans2d closure option `rans2d.PT2` (new class, nothing else in `rans2d.py` changes) | done; `tests/test_rans2d_pt2.py`; verify_logs on touched scripts: see below |
 | 3 | SU2 patch `tools/su2_patches/0003-principle-pt2.patch` (applies on 0001+0002), build `/opt/su2pt2/patched-haswell` (`CPU_ARCH=haswell`, serial) | done |
-| 4 | cross-check channel Re_tau 550 and ZPG plate (scripts + logs) | runs in progress (see state at the end) |
+| 4 | cross-check channel Re_tau 550 and ZPG plate (scripts + logs) | channel done (script, log). Plate: resumed 2026-12-20 after a container loss (the uncommitted plate runs were lost); origin/main merged, SU2 rebuilt (patches 0001-0003, haswell) ; SU2 2-D G1, rans2d G1 and G2 launched through run_resumable.sh; SU2 G2 starts from the converged G1; `tools/pt2_rans2d_plate.py` gained --grid G2 (the SU2 G2 mesh) |
 
 ## Scope notes (stated, not chosen)
 - 3-D: D87 §10/§14.2 define 3-D only as a definition and ran nothing. Implemented: the 3x3 conditioning g (E87.2) and

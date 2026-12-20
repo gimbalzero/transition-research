@@ -6,7 +6,7 @@ the top. l is refreshed every --update iterations (route (a)'s analogue: l froze
 the wall shear of a coarse run swung by 4-8 % between blocks, with 0.3 by 0.6 %). The run does a fixed budget of --iters
 outer iterations in blocks of 50 and reports C_f at the nine stations as the mean over the last 5 blocks, with the
 spread (max - min over those blocks) as the numerical uncertainty of the number. Grids: G1 = the SU2 plate's G1 mesh
-(192 x 96); G0 = every second node of it (96 x 48). Writes reports/turbmom_ops/pt2_su2/pt2_rans2d_zpg_<grid>.csv
+(192 x 96); G0 = every second node of it (96 x 48); G2 = the SU2 plate's G2 mesh (384 x 192). Writes reports/turbmom_ops/pt2_su2/pt2_rans2d_zpg_<grid>.csv
 (C_f at the nine stations, spread) and _curve.csv (last block).
 
     python tools/pt2_rans2d_plate.py --grid G0|G1 [--update 10] [--relax 0.3] [--iters 600]
@@ -27,13 +27,13 @@ from turbmom import rans2d as R  # noqa: E402
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--grid", choices=["G0", "G1"], required=True)
+    ap.add_argument("--grid", choices=["G0", "G1", "G2"], required=True)
     ap.add_argument("--update", type=int, default=10)
     ap.add_argument("--relax", type=float, default=0.3)
     ap.add_argument("--iters", type=int, default=600)
     ap.add_argument("--out", default=T.OUT)
     a = ap.parse_args()
-    xf, yf = T.plate_xy("G1")
+    xf, yf = T.plate_xy("G2" if a.grid == "G2" else "G1")
     if a.grid == "G0":
         xf, yf = xf[::2], yf[::2]
     nx, ny = len(xf) - 1, len(yf) - 1
