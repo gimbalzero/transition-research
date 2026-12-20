@@ -1,0 +1,226 @@
+{
+ "id": "D87",
+ "source": "reports/turbmom_derivations.md#D87",
+ "coverage": {
+  "status": "partial",
+  "missing": "paper rows (E87.2 proof, E87.6, the candidate selections of section 4) are checked only by the judge; R2 and W1-W3 are witnesses on given profiles and prescribed fields, not solver states; no 3-D field evaluation; predictions P87a-P87d are added once frozen"
+ },
+ "claims": [
+  {
+   "id": "D87.E1a",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E87.1: for traceless 2x2 A, sigma1^2 + sigma2^2 = (|S|^2 + |omega|^2)/2.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "E1  sigma1\\^2 \\+ sigma2\\^2 - \\(\\|S\\|\\^2 \\+ \\|omega\\|\\^2\\)/2 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D87.E1b",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E87.1: (sigma1 sigma2)^2 = ((|S|^2 - |omega|^2)/4)^2; hence sigma1 +- sigma2 = max/min(|S|, |omega|) and g = min(W_k, 1/W_k).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "E1  \\(sigma1 sigma2\\)\\^2 - \\(\\(\\|S\\|\\^2 - \\|omega\\|\\^2\\)/4\\)\\^2 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D87.E1n",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E87.1 numeric witness on 1e5 random matrices.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "E1  numeric, 1e5 random traceless 2x2: max relative residual of both identities = (?P<v>{NUM})",
+     "count": 1,
+     "max": 1e-12
+    }
+   ]
+  },
+  {
+   "id": "D87.E2",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E87.2: for incompressible irrotational strain in 3-D, g <= 1/3, equality for diag(2,-1,-1); so g* in (1/3, 1) separates irrotational strain from shear-dominated motion."
+  },
+  {
+   "id": "D87.E2n",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E87.2 numeric witness: max g over 2e5 random symmetric traceless 3x3 below 1/3.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "E2  numeric, 2e5 random symmetric traceless 3x3: max g = (?P<v>{NUM})",
+     "count": 1,
+     "max": 0.33333333334
+    }
+   ]
+  },
+  {
+   "id": "D87.E3",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E87.3: with v_x = 0 the right singular vector's tilt from the cross-layer normal satisfies cos 2 theta = g.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "E3  A = \\[\\[u_x, u_y\\], \\[0, -u_x\\]\\]: max \\|cos 2theta - g\\| over 2e4 samples = (?P<v>{NUM})",
+     "count": 1,
+     "max": 1e-12
+    }
+   ]
+  },
+  {
+   "id": "D87.E4",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "E87.4: sqrt(2 S:S) == |dU/dy| and g == 1 (0 at dU/dy = 0) bit for bit for parallel gradients.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "E4  5e5 random dU/dy \\(1e-150 to 1e150\\): sqrt\\(2 S:S\\) != \\|dU/dy\\| in (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D87.E5",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E87.5: fillet limit of the area-weighted traction at a sharp convex corner is (1/d) int s f ds (wall term dropped).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "E5  fillet radius eps, .*minus \\(1/d\\) int_0\\^d s f ds = (?P<v>\\S+)",
+     "count": 1,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "id": "D87.E6",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E87.6: adding a finite bound never lengthens the harmonic combination; hence l_PT2 <= l_B on chords with walls at both ends, on a fixed state."
+  },
+  {
+   "id": "D87.R1",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "R1: PT2 assembled from its field definitions on the 1-D chord is bit-identical to the driver's l, with equal owners, on 29 of 29 parallel row-grids (23 PAR, 3 KKH x 2 grids).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "R1  parallel rows .*\\(and owners equal\\) in (?P<v>{NUM}) of 29 row-grids",
+     "count": 1,
+     "equals": 29,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D87.R2",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "R2: PT2 equals march.geometry with sigma.edges(anchor='lobe') bit for bit on six witness profiles (BL, wall jet, wake, jet with co-flow, mixing layers r 0.6, 0.9); a witness, not the drivers' states.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "R2  .*: l_PT2 == l_march\\(anchor lobe\\) bit for bit: (?P<v>\\S+);",
+     "count": 6,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D87.W1",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "W1: 2-D extrusions of a two-wall channel and KKH CP1: column l agrees with the driver within rounding of the ray quadrature.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "W1  .*: 2-D column vs driver: max \\|dl\\|/max l = (?P<v>{NUM})",
+     "count": 2,
+     "max": 1e-09
+    }
+   ]
+  },
+  {
+   "id": "D87.W2",
+   "kind": "conditional",
+   "proof": "numeric",
+   "under": [
+    "D87.A1",
+    "D87.A2"
+   ],
+   "statement": "W2: thin layers (wake in co-flow, plate layer, mixing layer r 0.6): max |l_2D - l_1D|/max l_1D at eps 0.02 below 0.4%, falling about as eps^2.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "W2  .* eps 0.02: max \\|dl\\|/max l = (?P<v>{NUM});",
+     "count": 3,
+     "max": 0.004
+    }
+   ]
+  },
+  {
+   "id": "D87.W3a",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "W3: on the synthetic step (4287 nodes) l is finite and >= 0 everywhere and order-independent.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "W3  4287 fluid nodes: l finite and >= 0 everywhere: (?P<v>\\S+);",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D87.W3b",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "W3: l_PT2 <= l_B on every node whose chord ends at walls on both sides.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "W3  ordering l_PT2 <= l_B on chords with wall ends on both sides \\(\\d+ nodes\\): violations (?P<v>{NUM})",
+     "count": 1,
+     "equals": 0,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D87.A1",
+   "kind": "assumption",
+   "statement": "A87.1 (#124): a not-shear-dominated, momentum-quiet chord stretch is a stream (reading A)."
+  },
+  {
+   "id": "D87.A2",
+   "kind": "assumption",
+   "statement": "A87.2 (#125): non-roots take the cross-layer direction of the nearest root."
+  },
+  {
+   "id": "D87.A3",
+   "kind": "assumption",
+   "statement": "A87.3 (#126): fillet limit at sharp convex corners, largest one-sided |tau_w| as denominator, min(J, 1)."
+  }
+ ]
+}
