@@ -66,8 +66,9 @@ calibration flows declared before the fit, then frozen (`reports/turbmom_ops/goa
 
 ## Children
 
-At most one child session at a time, on model `opus` with effort `medium` (owner setting, 2026-12-11: you and
-everything you start run on `opus` at `medium`; pass both explicitly), on a branch
+At most one child session at a time, on model `sonnet` (owner setting, 2026-12-20, replacing the `opus` setting of
+2026-12-11: everything below the coordinator runs on `sonnet`, and `opus` only with the owner's yes for that task;
+pass the model explicitly), on a branch
 `line/<id>-<topic>`, archived when its work is merged into your branch. The usage limit is shared by every line.
 
 You are a peer of the coordinator, not its subordinate (owner setting, 2026-12-11): your role is permanent

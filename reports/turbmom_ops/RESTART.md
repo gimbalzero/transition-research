@@ -2,6 +2,21 @@
 
 **2026-12-18 22:35 UTC: helper claude/harness-fixes-1218.** Architecture docs follow today's owner decisions (frozen set, SU2 solver of record, 1-D/2-D/3-D, second opinion removed). Judge AUDIT of F8 and of the v6 scoring change: both UPHELD WITH LIMITS (judge/f8_convention_audit.md, judge/v6_scoring_audit.md); text fixes applied, scorer unchanged. Owed to the coordinator (scorer side): owner_switch has no end condition if the R116 replay fails; tests/test_progress.py 5 failures; planner.md labels v6 as 'reading of Result 113'; progress.py text 'corrected inflow ... for every model' (K columns are F8-off); bar does not separate calibration rows. Prior art D85 part A: N2 (Baldwin–Lomax is the published field-quantity form). Fifteenth strategy review written.
 
+**2026-12-20 17:25 UTC: owner setting on models; D87 and R119 merged.**
+
+Models: from now on, helper sessions and subagents run on `sonnet`. `opus` needs the owner's yes for each task. At most three helpers at once. The two role skills are updated.
+
+- D87 merged. Judge rev 2: SOUND WITH LIMITS. Referee: CONCUR WITH ADDITIONS. §15 additions made. The rule is version `principle-pt2`; it reduces to the lobe version L, not to the scored c1. Predictions are frozen in §15.3.
+- R119 merged, PROVISIONAL. AUDIT: upheld with limits.
+  - The textbook baseline passes 17/60 rows (Eitel-Amor 7/7, Superpipe 10/12).
+  - By the frozen rule, c1 beats it: 33 against 17. c1's side had been seen, and most of the lead comes from HRTF.
+  - Owed before PASS: the referee.
+
+Sessions:
+- D87, R119 and D88: archived.
+- Rkein WIP: being pushed.
+- v8: being restarted on `sonnet`.
+
 **2026-12-20 17:05 UTC: D88 closed (SOUND WITH LIMITS, merged); sessions cut back (owner: too many).**
 
 D88, the Superpipe diagnosis:
