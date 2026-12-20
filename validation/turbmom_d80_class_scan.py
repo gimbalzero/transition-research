@@ -69,7 +69,9 @@ def main():
     P_(f"members: {len(res) + nfail}; converged on both rows: {len(res)}; not converged or non-finite: {nfail}")
     both = [(c, e) for c, e in res if abs(e[0]) <= 3 and abs(e[1]) <= 3]
     P_(f"members with both rows inside +/-3% on the primary grid: {len(both)}")
-    near = sorted(res, key=lambda r: max(abs(r[1][0]), abs(r[1][1])))[:20]
+    # ranked at the printed resolution (0.01 points), ties broken by the member's parameters: the raw key ties at
+    # about 6.53% for many members and its order flipped between machine classes (2026-12-20)
+    near = sorted(res, key=lambda r: (round(max(abs(r[1][0]), abs(r[1][1])), 2), tuple(sorted(r[0].items()))))[:20]
     P_("")
     P_("20 members nearest to passing (smallest max |error|), rechecked on the second grid (n 1200, first y+ 0.025):")
     P_("| alpha | beta* | sigma | sigma* | sigma_d | beta | channel % (n600 / n1200) | Couette % (n600 / n1200) | both in band on both grids |")
@@ -100,7 +102,8 @@ def main():
         mc = [E[C[:, j] == v].mean(axis=0) for v in vals]
         d = (mc[-1] - mc[0]) / (len(vals) - 1)
         P_(f"  {k:3s}: channel {d[0]:+.2f} per step, Couette {d[1]:+.2f} per step "
-           f"({'opposite' if d[0] * d[1] < 0 else 'same'} directions)")
+           f"({'one flat' if min(abs(d[0]), abs(d[1])) < 0.005 else 'opposite directions' if d[0] * d[1] < 0 else 'same directions'})")
+        # a slope below the printed resolution has no sign to compare (it flipped -0.00/+0.00 between machine classes, 2026-12-20)
     P_("")
     verdict = ("(Y) NOT EXCLUDED: members pass both rows on both grids (listed above); none is selected or proposed."
                if npass2 else "(N) CLASS STATEMENT (scoped to the box): no member puts both rows inside +/-3%.")

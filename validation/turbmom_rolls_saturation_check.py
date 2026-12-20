@@ -136,12 +136,22 @@ def main():
     P(f"C3 final residual <= 1e-8: {'PASS' if c3 else 'FAIL'}")
     P(f"C4 Nu - 1 = {Nref - 1:.6f} > 0.05: {'PASS' if c4 else 'FAIL'}")
     ok &= c2 and c3 and c4
-    try:
-        Qu, iu = RS.ptc(pr, Q0s, BETA)
-        P(f"reading: uncapped PTC from the small seed: {iu['steps']} steps, max|v| {RS.roll_amplitude(pr, Qu, BETA)[0]:.3e}, "
-          f"Nu {torque(pr, Qu):.10f} (base Nu = 1)")
-    except RuntimeError as e:
-        P(f"reading: uncapped PTC from the small seed: {e}")
+    # The uncapped march reaches Newton steps near an unstable root, where its update test (upd <= TOL) sits at the
+    # round-off floor: whether and when it stops differs between machine classes (94 steps here, 197 on the AVX2
+    # runner, not within 400 under the AVX2 emulation; nightly_drift.md 2026-12-20) while the state does not. The
+    # reading therefore reports the final state either way (read back from the march checkpoint on a VOID), with the
+    # step count marked as an iteration count.
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        ck = str(Path(td) / "ptc.npz")
+        try:
+            Qu, iu = RS.ptc(pr, Q0s, BETA, ckpt=ck)
+            nst, rfin = iu["steps"], iu["res"]
+        except RuntimeError:
+            c = np.load(ck)
+            Qu, nst, rfin = c["Q"].copy(), int(c["step"]), float(c["hist"][-1][2])
+    P(f"reading: uncapped PTC from the small seed: max|v| {RS.roll_amplitude(pr, Qu, BETA)[0]:.3e}, "
+      f"Nu {torque(pr, Qu):.10f} (base Nu = 1), final res {rfin:.1e}, iters {nst}")
     # C5 fixed mean wall shear with the capped march (target: mean |dU/dy| at the walls = 1 in these units)
     Qf, Uwf, prf, inf_ = RS.couette_fixed_tau(lambda U: problem(gz, r2, U), ref, D * S, BETA, dt_max=cap, maxstep=4000)
     tf = RS.mean_wall_shear(prf, Qf)
