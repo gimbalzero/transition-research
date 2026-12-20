@@ -15795,7 +15795,7 @@ In a pipe τ̂ and r/r_w coincide, so p and q act as one exponent p + q.
   carries the top-of-log offset Δ(1/κ) ln(0.15 Re_τ/y₀⁺) uniformly into the outer region, which holds about 72% of
   the weight 2∫(1 − η)dη; so δU_b⁺ grows by Δ(1/κ) per e-fold of Re_τ. For κ 0.401 against 0.421, Δ(1/κ) = 0.118.
 
-**0.4 The assumptions at stake (new ledger rows #124-#130).**
+**0.4 The assumptions at stake (new ledger rows #127-#133; renumbered from #124-#130 in rev 1 because D87 holds #124-#126).**
 
 | Id | Assumption | Region where it acts |
 |---|---|---|
@@ -15941,7 +15941,7 @@ Nothing was fitted.
   - a 2% band on the Superpipe rows cannot be met by any rule that also matches the pipe DNS at Re_τ 6000-12000,
     because the two targets differ by 4.4-5.0% there;
   - R118's 0/12 for c1 measures that disagreement plus the slope, not an outer-length or q defect.
-- *Ledger:* rows #124-#130 (A88.1-A88.7).
+- *Ledger:* rows #127-#133 (A88.1-A88.7).
 - *SEEN after §0:* only the D88 log and the prior-art report.
 
 ### §2. Revision 1 (2026-12-20), after judge DERIVATION rev 0 UNSOUND (`judge/D88_derivation.md`), text only
@@ -15993,7 +15993,7 @@ No new run. Each judge finding and its change:
 - **R5a** is not contradicted (§2.2). **R6**: numerics are not the cause (λ, δU_b⁺, b and the core share agree within
   0.003 between grids).
 - **Unconverged.** c1's U_CL⁺ moves 0.05-0.16 between n 600 and 1200. The rev-0 numbers "+1.4 to +1.6 above DNS" and
-  "+1.6 to +3.0 above Superpipe" are **unconverged** and withdrawn as quantities (ledger #127 amended). T4 is not
+  "+1.6 to +3.0 above Superpipe" are **unconverged** and withdrawn as quantities (ledger #130 amended). T4 is not
   read.
 - **T2 does not close.** The "check" column (U_b,model − U_b,prof minus the split total) is +0.015 to +0.050 in U_b⁺,
   which is 22% of δU_b⁺ at survey 8 and 2-6% on the Hd surveys. Causes:
