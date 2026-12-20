@@ -121,7 +121,7 @@
    "id": "D87.R1",
    "kind": "exact",
    "proof": "numeric",
-   "statement": "R1: PT2 assembled from its field definitions on the 1-D chord is bit-identical to the driver's l, with equal owners, on 29 of 29 parallel row-grids (23 PAR, 3 KKH x 2 grids).",
+   "statement": "R1: PT2 on the 1-D chord of the parallel rows (field owner rule, carried traction, area Jacobian with cap, stream test, bounds), with the driver's crossing-node rule copied as a 1-D numerical rule at the first node past a stress zero (D87 §15.1), is bit-identical to the driver's l with equal owners on 29 of 29 row-grids. Without that rule, the field rule differs from the driver at one node on CP1 n601 and CP2 n301.",
    "evidence": [
     {
      "log": "validation/turbmom_d87_field_operator.log",

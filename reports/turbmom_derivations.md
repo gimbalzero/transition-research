@@ -15976,10 +15976,10 @@ The frozen object is PT2: this section's items together with D85 items 1-3 and D
 
 | ID | Statement | Pass | Uncertainties (separate) |
 |---|---|---|---|
-| P87a | One implementation of PT2, called by the 1-D drivers with their own operators: every parallel-row C_f is bit-identical to the committed principle-c1 logs, and every marched or similarity cell is identical to R117's L column (69 cells identical to T; S:mix0, S:mix0.6, S:mix0.9, S:wall_jet and ym:wall_jet equal to L) | all bit-identical; any difference is an implementation fault | prediction: none (identity); numerical: none |
-| P87b | The 26 parallel rows in 2-D and 3-D periodic boxes (SU2, route (a)): \|C_f,multi-D − C_f,1D\|/C_f,1D ≤ 2.5% (D85 P2r, now for PT2), and the evaluated l column agrees with the 1-D PT2 within 10⁻⁸ relative on the converged state | both bands, on two grids | prediction: 0; numerical: 2% two-grid + 0.5% solver-to-solver |
-| P87c (amended §13.2, §14.1) | Well-posedness on the 26 parallel rows and on three separated rows with committed continuum geometry (backward-facing step, NACA 4412, cylinder; §14.1): l finite and ≥ 0 at every node of every state SU2 visits; on a fixed gathered field, bit-identical under renumbering, evaluation order, search structure and split of the evaluation (an implementation test). The periodic hill and the NASA hump are excluded until their geometry is committed | no exception on any state | none (definition) |
-| P87d | Backward-facing step (Driver & Seegmiller row), same grids and settings: x_r(PT2) ≥ x_r(PT2-B) − e, where PT2-B is PT2 with the stream test off (streams by end type only, D85 reading B, now fully pinned) and e is the larger two-grid change of the two runs | holds unless x_r(PT2) < x_r(PT2-B) − e | prediction: sign only, conditional on A85.8 (#120); numerical: e; measurement: not involved (a comparison of two rules' outputs) |
+| ~~P87a~~ (superseded, §15) | One implementation of PT2, called by the 1-D drivers with their own operators: every parallel-row C_f is bit-identical to the committed principle-c1 logs, and every marched or similarity cell is identical to R117's L column (69 cells identical to T; S:mix0, S:mix0.6, S:mix0.9, S:wall_jet and ym:wall_jet equal to L) | all bit-identical; any difference is an implementation fault | prediction: none (identity); numerical: none |
+| ~~P87b~~ (superseded, §15) | The 26 parallel rows in 2-D and 3-D periodic boxes (SU2, route (a)): \|C_f,multi-D − C_f,1D\|/C_f,1D ≤ 2.5% (D85 P2r, now for PT2), and the evaluated l column agrees with the 1-D PT2 within 10⁻⁸ relative on the converged state | both bands, on two grids | prediction: 0; numerical: 2% two-grid + 0.5% solver-to-solver |
+| ~~P87c (amended §13.2, §14.1)~~ (superseded, §15) | Well-posedness on the 26 parallel rows and on three separated rows with committed continuum geometry (backward-facing step, NACA 4412, cylinder; §14.1): l finite and ≥ 0 at every node of every state SU2 visits; on a fixed gathered field, bit-identical under renumbering, evaluation order, search structure and split of the evaluation (an implementation test). The periodic hill and the NASA hump are excluded until their geometry is committed | no exception on any state | none (definition) |
+| ~~P87d~~ (superseded, §15) | Backward-facing step (Driver & Seegmiller row), same grids and settings: x_r(PT2) ≥ x_r(PT2-B) − e, where PT2-B is PT2 with the stream test off (streams by end type only, D85 reading B, now fully pinned) and e is the larger two-grid change of the two runs | holds unless x_r(PT2) < x_r(PT2-B) − e | prediction: sign only, conditional on A85.8 (#120); numerical: e; measurement: not involved (a comparison of two rules' outputs) |
 
 How each test reads:
 - **P87a and P87b test the implementation and R11's dimension check, not the law.**
@@ -16250,11 +16250,11 @@ No physics changes. §0 is unchanged.
 
 | Row | Geometry |
 |---|---|
-| Backward-facing step (Driver & Seegmiller) | Two wall components. Lower: the upstream floor y = H for x < 0, the step face x = 0 for 0 ≤ y ≤ H, and the downstream floor y = 0 for x ≥ 0. Upper: the top wall y = H + h_top. Corners: the convex lip (0, H) and the concave foot (0, 0). No others. |
+| Backward-facing step (Driver & Seegmiller) | Two wall components. Lower: the upstream floor y = H for x < 0, the step face x = 0 for 0 ≤ y ≤ H, and the downstream floor y = 0 for x ≥ 0. Upper: the top wall y = H + h_top, with h_top = 8H (pinned in §15.2). Corners: the convex lip (0, H) and the concave foot (0, 0). No others for the setup of §15.2. |
 | Cylinder | The circle of radius D/2. No corners. |
 | NACA 4412 | The NACA 4-digit formula (m = 0.04, p = 0.4, t = 0.12, thickness on the camber normal), with the closed-trailing-edge coefficient −0.1036 on x⁴. Corner: the trailing edge only. The leading edge is smooth. |
 
-- **Excluded.** The periodic hill and the NASA hump have no committed continuum geometry. No hill or hump geometry file is under `data/`, and the hump's interpolant is not stated. Under §13.1 they cannot be run with PT2, so they are **removed from P87c** until a geometry (with the interpolant, and with the knots stated as smooth or as corners) is committed.
+- **Excluded.** The periodic hill and the NASA hump have no stated continuum geometry. For the hump, the tabulated surface is committed (`data/tmr_hump/hump2newtop_noplenumZ409x109.p2dfmt.gz`, `data/hump_greenblatt2006_2dpiv/Coords_backend.dat`), but no interpolant is stated. The wording "no geometry file is under `data/`" is corrected by §15.4. Under §13.1 they cannot be run with PT2, so they are **removed from P87c** until a geometry (with the interpolant, and with the knots stated as smooth or as corners) is committed.
 - **The §6 table** is amended to match.
 - **Corner definition.** "Normal is discontinuous" is read on the committed geometry exactly as written. A geometry given in pieces must state at each knot whether it is a corner. A rounded coefficient must not create one.
 
@@ -16268,3 +16268,36 @@ No physics changes. §0 is unchanged.
 - **Implementation test.** Bit-identity under renumbering (P87c) tests an implementation on a fixed field. It is not evidence about the operator's physics.
 - **A P87b2-pipe FAIL does not localise to the operator.** The two runs differ in mesh, dimension and solver path (axisymmetric against 3-D), so a FAIL may come from any of them.
 - **W4b.** The claims file now also checks the control's count (83 of 100 order-dependent without the rule). Without that check, a control that happened to show 0 would have let the claim pass unnoticed.
+
+### 15. Referee additions before the freeze (2026-12-20), after `referee/D87.md` (CONCUR WITH ADDITIONS)
+
+No physics changes. §0 is unchanged.
+
+**15.1 The KKH crossing node.**
+- **The discrepancy.** On 2 of the 6 KKH row-grids (CP1 n 601 at y = 1.5577, CP2 n 301 at y = 1.8151), §4 item 4's validity rule assigns the first node past the stress zero to the upper wall. The driver assigns it to the lower wall: it applies its crossing-node rule, under which that node joins the lower wall when its |τ| is smaller than that of the node before the zero.
+- **What R1 shows.** R1's 29/29 uses the driver's rule, copied as a 1-D numerical rule. "R1 is assembled from the field definitions" is **withdrawn**. R1 holds with the driver's crossing-node rule at that node and with the field definitions everywhere else.
+- **Which rule SU2 uses.** The SU2 path of PT2 uses **§4 item 4's field rule** (validity on the node values), with no crossing-node branch, which exists only in 1-D. On the two row-grids above, its owner differs from the driver's at one node.
+- **Effect on P87b3.** P87b3 compares SU2 with the 1-D driver on the KKH rows, so its KKH differences can include this one-node owner difference. The effect on C_f is not derived.
+
+**15.2 The step case, pinned (for P87c and, through "same grids and settings", P87d).**
+- **Geometry.** H = 1. The upstream channel is 1 < y < 9 (h_top = 8H). Downstream, 0 < y < 9. The outlet is at x = 50H. This is the in-house setup of `validation/turbmom_rans2d_backstep.py`.
+- **Inflow.** The inflow plane is x = −110H, and **both no-slip walls begin at the inflow plane**. Their start points lie on the domain boundary, and no interior point has them as its foot except along the inflow plane itself.
+- **TMR's symmetry stretch is excluded from P87c.** TMR's grid has a symmetry stretch upstream of the walls, from x = −130H. In that setup the wall-start points are feet for interior points upstream of them, with a singular τ_w there, and neither the smooth-foot rule nor the corner rule covers them.
+
+**15.3 Frozen predictions.** These replace the §6 table rows, which are marked superseded. They quote §12.7, §12.8, §13.2, §13.3 and §14.3. The object is PT2 = `principle-pt2`: §4 as amended by §12-§15, constants of `principle-c1`, g* = 2/3, the 1% levels, and the numerical rules of `constants/drafts/d87_principle_pt2.json`.
+
+| ID | Statement | Pass / fail / no verdict | Uncertainties (separate) |
+|---|---|---|---|
+| P87a | One implementation of PT2, called by the 1-D drivers with their own operators (crossing-node rule of the driver in 1-D, §15.1): every parallel-row C_f bit-identical to the committed principle-c1 logs; every marched and similarity cell identical to R117's L column (69 cells identical to T; S:mix0, S:mix0.6, S:mix0.9, S:wall_jet, ym:wall_jet equal to L) | pass: all bit-identical; any difference is an implementation fault | prediction none; numerical none |
+| P87b1 | For each of the 26 parallel rows in 2-D and 3-D (SU2, route (a)): two-grid change of C_f ≤ 2% | pass ≤ 2% | numerical: the criterion itself |
+| P87b2 | True extrusions (channel, open channel, Couette, KKH; 20 rows): \|C_f(3-D) − C_f(2-D)\|/C_f ≤ 0.1% on the same grid family | pass ≤ 0.1% | numerical |
+| P87b2-pipe | 6 pipe rows: \|C_f(3-D periodic section) − C_f(2-D axisymmetric)\|/C_f ≤ 1% on each grid (chosen: half the two-grid criterion), with J from the continuum circle | pass ≤ 1%; NO VERDICT if the larger two-grid change of the two runs exceeds 1%; a FAIL does not localise to the operator (§14.3) | numerical |
+| P87b3 | Finest grid: \|C_f,SU2 − C_f,1-D in-house\|/C_f ≤ 0.5%, with SU2 using §4 item 4's field owner rule (§15.1) | pass ≤ 0.5%; NO VERDICT on a row whose P87b1 change exceeds 0.5% | numerical: solver-to-solver |
+| P87c | On a fixed gathered field (identical input bits), PT2's l is bit-identical under renumbering, evaluation order, search structure and split of the evaluation (an implementation test, §13.2, §14.3). On every state SU2 visits on the 26 parallel rows and on the step (setup §15.2), the cylinder and the NACA 4412 (geometry §14.1), l is finite and ≥ 0 at every node | pass: no exception | none (definition) |
+| P87d | Step (setup §15.2), same grids and settings for both: Δ = x_r(PT2) − x_r(PT2-B), with e the larger two-grid change of the two runs | Δ > e holds (consistent with A85.8); Δ < −e fails (A85.8 refuted for this pair); \|Δ\| ≤ e NO VERDICT, recorded as such, likely | prediction: sign only, conditional on A85.8 (#120); numerical e; no measurement involved |
+
+- **P87b2 row count corrected.** §13.3 counted the extrusions as 17 and then put KKH under P87b2. With KKH the count is **20** (17 + 3 KKH), and the pipe is the remaining 6.
+- **P87a-P87c** test the implementation and R11's dimension check against L, not the law.
+- **P87d** tests the direction of A85.8. None of P87a-P87d is evidence for the law.
+
+**15.4 Hump wording corrected.** The TMR hump surface (`data/tmr_hump/hump2newtop_noplenumZ409x109.p2dfmt.gz`) and Greenblatt's 2-D PIV coordinates (`data/hump_greenblatt2006_2dpiv/Coords_backend.dat`) are committed. What is missing is a stated interpolant, and a statement of which knots are corners. The hump stays out of P87c until both are committed. For the hill, no continuum geometry is stated in D87.
