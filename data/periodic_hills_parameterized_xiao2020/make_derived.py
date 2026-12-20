@@ -10,13 +10,20 @@ Per case (derived.npz, keys '<case>__<field>', plain float arrays):
            x_prev_reat = the end of the last negative region before x_sep going backward around the period
   columns at x_sep + k L/20, k = 0..20 (nearest grid column; k = 0 is the separation column, k = 20 reattachment):
   y, U, V, uu, vv, ww, uv, dissipation (fluid points only).
-Run with python -I from the repository root; untrusted input is parsed as numbers only."""
-import re, zipfile
+Run with python -I from the repository root; untrusted input is parsed as numbers only.
+Option --near (added 2026-12-19; derived.npz is then NOT rewritten, its arrays are recomputed and checked equal to the
+committed file, and derived_near.npz is written instead), per case with a bubble, keys '<case>__<field>':
+  Lx (period = I dx); p_near (p_mean interpolated at y_wall + 0.02 H, the u_near height; wall line, all x);
+  up_columns  at x_sep - k L/20, k = 1..5 (nearest grid column, periodic wrap): [k, xi, x, y, U, V, uu, vv, ww, uv, diss, p]
+  near_columns: every grid column with -dx <= xi <= 0.1 L + dx:                  [j, xi, x, y, U, V, uu, vv, ww, uv, diss, p]
+  where xi = x_column - x_sep (signed periodic distance) and j counts the dense columns from 0 (fluid points only)."""
+import re, sys, zipfile
 from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 SRC = HERE.parents[0] / "sources" / "periodic_hills_xiao2020" / "dns29.zip"
-out = {}
+NEAR = "--near" in sys.argv
+out = {}; near = {}
 z = zipfile.ZipFile(SRC)
 for info in sorted(z.infolist(), key=lambda i: i.filename):
     if not info.filename.endswith(".dat"): continue
@@ -63,8 +70,20 @@ for info in sorted(z.infolist(), key=lambda i: i.filename):
             ic = int(np.argmin(abs(x - (xs + k * L / 20)))); m = fluid[:, ic]
             cols.append(np.c_[np.full(m.sum(), x[ic]), y[m], a[m, ic][:, [2, 3, 8, 9, 10, 11, 6]]])
         rec.update(x_sep=xs, x_reat=xr, x_prev_reat=xpr, columns=np.array(cols, dtype=object))
+        if NEAR:
+            Lx = I * dx; xi_all = (x - xs + Lx / 2) % Lx - Lx / 2              # signed periodic distance from x_sep
+            pn = np.array([np.interp(y[jw[i]] + 0.02, y, a[:, i, 5]) for i in range(I)])
+            V8 = [2, 3, 8, 9, 10, 11, 6, 5]                                  # U V uu vv ww uv diss p
+            def colrows(tag, ic):
+                m = fluid[:, ic]; return np.c_[np.full(m.sum(), tag), np.full(m.sum(), xi_all[ic]), np.full(m.sum(), x[ic]), y[m], a[m, ic][:, V8]]
+            up = [colrows(k, int(np.argmin(np.abs(xi_all + k * L / 20)))) for k in range(1, 6)]
+            idx = np.where((xi_all >= -dx) & (xi_all <= 0.1 * L + dx))[0]; idx = idx[np.argsort(xi_all[idx])]
+            nc = [colrows(j, ic) for j, ic in enumerate(idx)]
+            near[name] = dict(Lx=Lx, p_near=pn, up_columns=np.concatenate(up).astype(np.float64), near_columns=np.concatenate(nc).astype(np.float64))
+            near[name]["msg"] = (f"  near: Lx {Lx:.4f}; upstream xi {[round(float(u[0, 1]), 4) for u in up]}; {len(idx)} dense columns xi {xi_all[idx[0]]:+.4f}..{xi_all[idx[-1]]:+.4f} (0.1 L = {0.1 * L:.4f})")
     out[name] = rec
     print(f"{name}: I {I} J {J}; negative regions {np.round(rec['neg_regions'], 2).tolist()}; " + (f"bubble x {rec['x_sep']:.3f}..{rec['x_reat']:.3f}, previous reattachment {rec['x_prev_reat']:.3f}" if 'x_sep' in rec else "no separation"))
+    if name in near: print(near[name].pop("msg"))
 flat = {}
 for name, r in out.items():
     for k_, v_ in r.items():
@@ -72,5 +91,12 @@ for name, r in out.items():
             flat[f"{name}__columns"] = np.concatenate([np.c_[np.full(len(c), q), c] for q, c in enumerate(v_)]).astype(np.float64)
         else:
             flat[f"{name}__{k_}"] = np.asarray(v_, dtype=np.float64)
-np.savez_compressed(HERE / "derived.npz", **flat)      # plain arrays, no pickle
+if not NEAR:
+    np.savez_compressed(HERE / "derived.npz", **flat)  # plain arrays, no pickle
+else:
+    old = np.load(HERE / "derived.npz")
+    same = set(old.files) == set(flat) and all(np.array_equal(old[k], flat[k]) for k in flat)
+    print(f"derived.npz recomputed: {len(flat)} arrays, identical to the committed file: {same}")
+    if not same: sys.exit("derived.npz arrays differ: refusing to write derived_near.npz")
+    np.savez_compressed(HERE / "derived_near.npz", **{f"{n}__{k}": np.asarray(v, dtype=np.float64) for n, r in near.items() for k, v in r.items()})
 # columns array: [k (0..20), x, y, U, V, uu, vv, ww, uv, dissipation]
