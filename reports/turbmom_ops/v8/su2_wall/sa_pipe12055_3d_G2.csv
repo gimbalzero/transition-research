@@ -1,0 +1,2 @@
+model,row,dim,grid,cells,ny,y1,nu,dp_per_L,u_wall,iterations,stop,rms_p_peak,rms_p_final,ub,uc,tau_lower,tau_upper,ub_spread,tw_spread,nonuniform,wall_s
+sa,pipe12055,3,G2,768,192,2.0328233395932425e-05,8.295313148071339e-05,2.0,,60000,NOT CONVERGED: maxiter 60000 reached,-5.79775008464628,-11.8570287951904,24.772200418117393,28.40589477197484,1.000014015424579,,8.214876103807001e-07,2.070203975801377e-06,7.763995066412122e-05,1387.5

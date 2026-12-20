@@ -1,0 +1,2 @@
+model,row,dim,grid,cells,ny,y1,nu,dp_per_L,u_wall,iterations,stop,rms_p_peak,rms_p_final,ub,uc,tau_lower,tau_upper,ub_spread,tw_spread,nonuniform,wall_s
+kw06,open_channel994,2,G2,512,128,0.00024648515176455606,0.001006036217303823,1.0,,30000,S2: ub relative change < 1e-7 over the last 1000 iterations,-3.27449634817073,-11.2972792055591,20.073821352771574,22.282586984965832,0.999876955702965,,1.3400089926562941e-09,2.297267709394646e-09,1.5311176326804343e-08,102.3
