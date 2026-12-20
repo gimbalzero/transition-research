@@ -2,6 +2,13 @@
 
 **2026-12-18 22:35 UTC: helper claude/harness-fixes-1218.** Architecture docs follow today's owner decisions (frozen set, SU2 solver of record, 1-D/2-D/3-D, second opinion removed). Judge AUDIT of F8 and of the v6 scoring change: both UPHELD WITH LIMITS (judge/f8_convention_audit.md, judge/v6_scoring_audit.md); text fixes applied, scorer unchanged. Owed to the coordinator (scorer side): owner_switch has no end condition if the R116 replay fails; tests/test_progress.py 5 failures; planner.md labels v6 as 'reading of Result 113'; progress.py text 'corrected inflow ... for every model' (K columns are F8-off); bar does not separate calibration rows. Prior art D85 part A: N2 (Baldwin–Lomax is the published field-quantity form). Fifteenth strategy review written.
 
+**2026-12-20 15:55 UTC: R118 verified PASS (not bar-moving).** In-house interim reading, never-seen rows outside the bar.
+- Passes: c1 33/57, k-ω 25/44, S-A 19/53. The columns' rows differ, so this is no ranking.
+- Blind rows: c1 5/5 on Sillero. That is not out-of-sample for c1's C_f curve, because R77's march already brackets the range. k-ω 4/9; S-A 2/5, which depends on resolution.
+- c1 fails Superpipe (−3.3 to −5.8%) and the round wake. Rkein is not passed in any column, and most of its rows are not two-level resolved.
+- Checks: judge upheld with limits, referee CONCUR WITH ADDITIONS (§15), replay byte-identical.
+- Owed: the Superpipe c1 shortfall and the Rkein march convergence are the clearest new failure rows for the frozen set.
+
 **2026-12-20 14:15 UTC: I27 KILLED; thin-bubble measure check reads ARTEFACT (both screen-grade, merged from `claude/i27-screen`).** Solver validated on the tanh layer: R_t 1.313–1.318 against 1.315. With the measured ν_t, all 364 two-grid-verified saddles are convective. The sharp lips come closest (−0.044); the smooth bubbles come no closer than −0.099. The kill holds however the 245 undetermined stations are read. Measure check: D > 1.5 on 3 of 5 flows, and conv-div's ratio_l is in band. But ratio_θ is 0.38–0.71 on all five flows, and none reaches WMM's C_δω of 0.16. So the measures disagree on how slow and in what order, but every one reads below canonical. The thin tier needs a measure-specific target before any line aims at it.
 
 **2026-12-20 13:20 UTC: R118 frozen; I27 screen started.** R118 re-GATE at 959aded6: FROZEN WITH LIMITS (`judge/R118_gate_rev1.md`); the R118 session was told to solve, carrying limits 1-4. Owner approved I27's first kill screen (P1-P5 from the charter) plus the thin-bubble growth-measure check (scout anomaly 1). Helper session on `claude/i27-screen`, sketch lane, screen-grade, with predictions committed before computing. Still in flight: v8 SU2 wall rows.
