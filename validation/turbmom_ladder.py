@@ -81,6 +81,25 @@ CONV = 0.02
 ARTEFACT = {("textbook", "S:mix0"): "harness artefact: the r = 0 march runs away on the stagnant side, and the value is "
                                     "set by the harness floor umin_rel (sigma.march), not by the textbook length"}
 
+# Ladder v2 (owner decision 2026-12-20; judge/R117_ladder_step3.md, judge/ladder_v2_gate.md). MACHINE rows are scored
+# "no value" for EVERY rule (the textbook baseline included) and their value is not printed: a printed value would
+# itself differ between machine classes.
+# Entry criterion: a row enters when, for at least one rule the ladder runs, on the ladder's own recipe (PRIMARY and the
+# row's CHECKS), either (i) its primary value differs by more than CONV (2%) between two tested machine classes, or
+# (ii) one of its two-grid marks differs between them. Values from other harnesses (e.g. Result 53's unify inputs) do
+# not count. Evidence (per-class values from a committed script) is committed before the entry.
+# Tested classes: AVX-512 (numpy X86_V4, OpenBLAS SkylakeX) and AVX2 (numpy X86_V3, OpenBLAS Haswell: GitHub's AMD
+# runners, and the emulation in nightly_drift.md). No claim is made for other classes.
+# Exit: a row leaves only by a further versioned change, with committed evidence that it meets neither (i) nor (ii)
+# for every rule the ladder runs.
+# Declared: v2 was adopted after the AVX-512 and AVX2 step-3 outcomes were both known (R117 §15). Its one entry removes
+# a row the textbook baseline fails (z 1.93), so it can only hurt a candidate; it turns principle_lea's AVX2 step-3
+# reading from BEATS to does not beat and the pilot principle's AVX-512 criterion (b) from yes to no.
+LADDER_VERSION = "v2 (2026-12-20: MACHINE rows scored no value for every rule)"
+MACHINE = {"ym:wall_jet": "wall-jet y_m/y_1/2: on the ladder recipe its primary value moves 3.4% (principle_lea) and 3.2%"
+                          " (principle) between AVX-512 and AVX2, and each rule's wj_dx two-grid mark flips"
+                          " (reports/turbmom_ops/nightly_drift/ladder_wj/)"}
+
 # ------------------------------------------------------------------------------------------------
 # rules: register a new candidate here (a MODELS name or a spec dict the scorecard accepts)
 # ------------------------------------------------------------------------------------------------
@@ -194,9 +213,12 @@ def grade(step, rows, V, lab=None):
         art = ARTEFACT.get((lab, r.key))
         if art:
             has = False
+        mach = MACHINE.get(r.key)
+        if mach:
+            has = False
         z = zval(r, a) if has else float("inf")
         out[r.key] = dict(v=a, note=note, chk=chk, has=has, z=z, passed=bool(has and z == 0.0), stop_ok=stop_ok,
-                          art=art)
+                          art=art, mach=mach)
     return out
 
 
@@ -228,6 +250,8 @@ def fmt(row, v):
 
 
 def cell(row, g):
+    if g.get("mach"):
+        return "§ z inf ✗"          # value withheld: not reproducible across machine classes (MACHINE)
     if g["v"] is None:
         return "–"
     bad = [d for d, _, ok in g["chk"] if not ok]
@@ -436,6 +460,7 @@ def run(rule, steps, jobs, P):
     BAR = bar_cells()
     P(f"Test ladder (validation/turbmom_ladder.py): candidate '{rule}' beside the textbook baseline (the baseline to "
       "beat) and the bare kappa y floor")
+    P(f"LADDER VERSION {LADDER_VERSION}; the verdict rule text below is unchanged since 2026-12-16")
     P("")
     for ln in VERDICT_RULE.splitlines():
         P(ln)
@@ -465,6 +490,10 @@ def run(rule, steps, jobs, P):
     P("  candidate's r = 0 row shows no value here only because its own two-grid check fails).")
     if rule == "principle":
         P("NOTE: the Principle has 6 fitted constants; this run exercises the ladder only and is no evidence.")
+    P("§ = no value for every rule, value withheld: the row is not reproducible across machine classes (MACHINE,")
+    P("  ladder v2, adopted 2026-12-20 after the AVX-512 and AVX2 step-3 outcomes were both known; judge/ladder_v2_gate.md).")
+    P("  " + "; ".join(MACHINE.values()) + ". Per-class values are recorded there, not in this log. The entry")
+    P("  removes a row the textbook baseline fails, so it can only hurt a candidate.")
     P("cell: ladder value; † + direction (x/y) = that two-grid check differs by more than 2% (no value); * = stop test not"
       " met (no value); z = beyond the band edge in band half-widths (inf = no value); ✓/✗ = passed/not.")
     P("bar columns: the bar's value and mark (Result 113 reading via reports/turbmom_ops/error_size.json); – = no value"
