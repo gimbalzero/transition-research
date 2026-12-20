@@ -1,0 +1,332 @@
+[
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "c1",
+  "err": -15.261468877366157,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 91.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "c1",
+  "err": -8.783835529008499,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 124",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "c1",
+  "err": -0.675305067332399,
+  "ok": true,
+  "set": "rkein",
+  "station": "X 178.875",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "c1",
+  "err": 8.400178835751838,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 243.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "c1",
+  "err": 14.635887446778773,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 310",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "c1",
+  "err": 19.083231680881752,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 385.5",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "c1",
+  "err": 18.77539795250387,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 464.25",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "c1",
+  "err": 23.84485673813339,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 518.875",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "c1",
+  "err": 20.066998262429657,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 632.75",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "c1",
+  "err": 20.01211231399662,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 693.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "c1",
+  "err": 21.23759445947888,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 697.875",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "kw",
+  "err": 1.4489981197729929,
+  "ok": true,
+  "set": "rkein",
+  "station": "X 91.125",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "kw",
+  "err": 10.644237195794837,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 124",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "kw",
+  "err": 18.020877399632738,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 178.875",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "kw",
+  "err": 25.077622874555395,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 243.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "kw",
+  "err": 29.137802487179364,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 310",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "kw",
+  "err": 31.600829640802395,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 385.5",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "kw",
+  "err": 29.88402802812096,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 464.25",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "kw",
+  "err": 34.704827327248424,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 518.875",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "kw",
+  "err": 30.27640338175457,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 632.75",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "kw",
+  "err": 29.97276352408582,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 693.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "kw",
+  "err": 31.295196883810682,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 697.875",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "sa",
+  "err": -15.17978277925317,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 91.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "sa",
+  "err": -14.026045271621513,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 124",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "sa",
+  "err": -11.000248137337476,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 178.875",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "sa",
+  "err": -3.918077713777124,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 243.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "sa",
+  "err": 2.6050831915889416,
+  "ok": true,
+  "set": "rkein",
+  "station": "X 310",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "sa",
+  "err": 8.855792566917708,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 385.5",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "sa",
+  "err": 10.934342769279715,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 464.25",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "sa",
+  "err": 17.323683565976932,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 518.875",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "sa",
+  "err": 16.57141519913672,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 632.75",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "sa",
+  "err": 17.63864436263529,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 693.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "SEEN",
+  "col": "sa",
+  "err": 18.82085571482037,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 697.875",
+  "status": "FAIL(band)"
+ }
+]
