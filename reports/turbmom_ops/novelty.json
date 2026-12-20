@@ -1327,6 +1327,22 @@
    "read_in_full": 0,
    "report": "reports/turbmom_ops/prior_art_reports/I27_self_excited_young_layer_before.md",
    "second_check": null
+  },
+  {
+   "item": "D88",
+   "title": "Diagnosis of principle-c1's Superpipe friction miss: facility offset at matched Re_tau plus an overlap-slope difference that grows with Re",
+   "rating": "N1",
+   "confidence": "medium",
+   "nearest": "Pirozzoli et al. 2021 JFM 926 A28 (Superpipe about +2% above Prandtl, DNS about -2%, kappa 0.387, DNS agrees with Hi-Reff and CICLoPE); Furuichi et al. 2015 (Hi-Reff 6% below McKeon at Re_D 1e7, kappa 0.385)",
+   "difference": "none in substance; the offset-plus-drift split applied to one DNS-calibrated mixing-length rule restates the published facility comparison",
+   "kind": "derivation",
+   "stage": "before",
+   "date": "2026-12-20",
+   "commit": "8db6639",
+   "depth": "standard",
+   "read_in_full": 5,
+   "report": "reports/turbmom_ops/prior_art_reports/d88_superpipe_before.md",
+   "second_check": null
   }
  ],
  "owed": [

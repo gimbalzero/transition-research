@@ -25,6 +25,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D84](D84.json) | partial: missing Judge DERIVATION rev1 SOUND WITH LIMITS (judge/D84_derivation_rev1.md); fixes 1-7 applied in D84 §12. The theorem (D84.T), the near-wall orders (E84.4b), the structural absence of diffusion coefficients from homogeneous states and the RDT-blocking reason are paper arguments; A84.1 is checked on two witnesses only; F4 is restricted to Rotta + IP members and checked algebraically, not solved at a wall; F3a has no solved standard member; Hunt-Graham blocking, inhomogeneous-shear RDT and flux realizability are not covered; the RNG constants are recalled, not read. Judge rev2 SOUND WITH LIMITS (judge/D84_derivation_rev2.md), fixes 1-6 in D84 §13 (F4 at paper level; wall-reflection members not covered; SSG and TCL undecided; joint sigma*=sigma family on one grid only). Second-opinion judge pending. | 0 | 8 | 3 | 3 | 1 | 0 | 0 / 0 / 0 |
 | [D85](D85.json) | partial: missing paper rows (fork of section 11.4, finding A-1, Part B mechanism and the R3 argument on nonlinear maps) are checked only by the judge; A9 is a witness on one profile per layer type, not the drivers' states; bit-identity of driver outputs is an implementation duty; the wall jet in Part B is not computed; P2-P6 withdrawn in revision 1; item 7a off the chord is OPEN (section 12.3); A9 shows edges and b+- agree, not an independent evaluation of the length formula; A5m withdrawn (cannot fail); P3rA withdrawn to OPEN; reading B's 2-D forks are pinned at GATE (section 12.9 item 5) | 0 | 18 | 14 | 0 | 14 | 2 | 0 / 0 / 9 |
 | [D86](D86.json) | partial: missing paper rows (E86.2 sign arguments, E86.4, E86.5 zero-number argument, the answer to section 0 (i), the wall-jet section 8) are checked only by the judge; E86.6 is a witness on given profiles, not the drivers' states; P86a (bit identity) is an implementation test with no band; the round jet has no non-held-out measured profile; amendment 1: the A67 transfer (A86.2') and the rival table's U column (Gaussian proxy shape) are checked only by the judge; P86d's other rows (round jet, wake, boundary layers) are stated in the entry, one row is in this file | 0 | 8 | 6 | 3 | 5 | 6 | 2 / 1 / 3 |
+| [D88](D88.json) | partial: missing T1 per-survey consistency, T2 region shares, T4' outer flatness and core share, R4 jumps and the c1-vs-DNS lambda are stated in the entry and the log but not each listed here; E88.1-E88.4 are paper rows checked by the judge only; the literature readings of §1.4 item 6 are not claims | 0 | 0 | 0 | 2 | 7 | 5 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -420,6 +421,25 @@ lemmas. Read the `paper` column and the coverage column first.
 | D86.T1 | conditional | numeric | no | Closure's temporal similarity solution: R = S(c' = 2c - 1)/S(c) = 1.6255 (n 1e5 and 4e5). |
 | D86.T2 | conditional | numeric | no | Closure's spatial similarity solution at r 0.6 and 0.9, two tolerances: R 1.6246-1.6254. |
 | D86.P86b3 | prediction | pass | yes | P86b'': S_LEA/S_today in [1.614, 1.635] on S:mix0.6 and S:mix0.9 (the entry widens this by the measured ratio error e_R, worst 1.549-1.700, before calling a failure). |
+
+## D88
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D88.E1 | exact | paper | no | E88.1-E88.2: at equal Re_tau, lambda_model/lambda_data = (U_b,data+/U_b,model+)^2 and dU_b+ = 2 int_0^1 dU+(eta)(1-eta) d eta, split exactly over any partition of [0,1]. |
+| D88.E3 | exact | paper | no | E88.3-E88.4: to first order dlambda/lambda = -2 dU_b+/U_b+; a pure overlap slope difference with matched outer defect carries the top-of-overlap offset into the outer region (weight (1-0.15)^2 = 0.7225), so dU_b+ grows by Delta(1/kappa) per e-fold of Re_tau. |
+| D88.A88.1 | assumption |  | no | A88.1: kappa 0.401 is the pipe's overlap slope at every Re_tau. |
+| D88.A88.2 | assumption |  | no | A88.2: the damping gives the pipe's additive constant at every Re_tau. |
+| D88.A88.3 | assumption |  | no | A88.3: the outer factor (1-eta)^(p+q) is Re-independent and right. |
+| D88.A88.4 | assumption |  | no | A88.4: the c1 core gives the right centreline. |
+| D88.A88.5 | assumption |  | no | A88.5: the Superpipe is hydraulically smooth at every survey. |
+| D88.A88.6 | assumption |  | no | A88.6: the Superpipe lambda and u_tau are a correct smooth-pipe target. |
+| D88.A88.7 | assumption |  | no | A88.7: the 1-D pipe solve is converged. |
+| D88.O1 | observation |  | yes | T5: Superpipe lambda (ln-interpolated) over pipe DNS lambda at Re_tau 12054.6, minus 1 (%). |
+| D88.O2 | observation |  | yes | T5: the same at Re_tau 6007.9 (%). |
+| D88.O3 | observation |  | yes | T3: mean overlap slope difference b (c1 minus Superpipe) over the 12 headline surveys. |
+| D88.O4 | observation |  | yes | T3: trend of the Superpipe windowed kappa over the headline surveys, per decade of Re_tau. |
+| D88.O5 | observation |  | yes | T5': Superpipe survey 12 minus DNS 12000 in U+ at y+ 50 (buffer agrees). |
 
 ## wake_proof
 
