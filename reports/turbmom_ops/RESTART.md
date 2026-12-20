@@ -257,6 +257,14 @@ Read this to resume the research from where it stands. The parent session update
 
 **Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
 
+
+**Coordinator note, 2026-12-20 20:45 UTC.**
+- Merged today: Rkein convergence (20ccd42), with the U_e smoothing option off by default; R120, the Rkein re-score (e962ffc, provisional), where each column passes 1/11 with numerics resolved, so the failure is physics.
+- CI machine-class fixes (a81b1d5).
+- Running: v8 SU2 wall rows (session …rFAbFae; ZPG and 3-D phases left) and principle-pt2 (session …sqVwwq; channel passes P87b1-3, flat plate running).
+- Owner to delete claude/frozen-run-alt and claude/baseline-verification on GitHub; the proxy refused this session's delete. Nothing unique is on them except checkpoint files.
+- Strategy review 21 written; next review at about 00:44.
+
 ## LRA-T checkpoint, 2026-12-15 06:07 UTC (overnight; owner away until ~12:00 UTC; supersedes the 05:28 one below)
 - **Step 5′ decided (DERIV 9.12 step 5′ READING).**
   - n80 agrees with n64 within 1.1%, so n80 decides.
