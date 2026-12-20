@@ -1,0 +1,16 @@
+R119 (R118 §3.3 rows) APG, Rkein & Laval 2023 DNS: march from X = 54.0 with the data set's U_e(x); textbook baseline.
+err = C_f,model/C_f,target - 1 (%), band +-3%. All rows headline. Spec {'path': 'sigma', 'closure': 'principle', 'ladder': {'rule': 'textbook'}}. Two-level check is the only numerical check.
+
+textbook
+      X   Re_theta  Cf target | err base  err fine | lvl diff | conv | verdict
+   91.125   3502.9 0.0022598 |    -5.11     -4.42 |   0.729% | Y    | FAIL(band)
+  124.000   4012.0 0.0020530 |    +5.38    +11.32 |   5.631% | Y    | FAIL(levels differ)
+  178.875   4516.0 0.0018272 |   +36.42    +53.07 |  12.199% | Y    | FAIL(levels differ)
+  243.125   5007.2 0.0016668 |   +18.15    +20.40 |   1.899% | Y    | FAIL(band)
+  310.000   5502.5 0.0015619 |   +30.44    +31.99 |   1.182% | Y    | FAIL(band)
+  385.500   6002.2 0.0015061 |   +25.94    +33.46 |   5.971% | Y    | FAIL(levels differ)
+  464.250   6500.5 0.0015028 |   +31.35    +45.05 |  10.427% | Y    | FAIL(levels differ)
+  518.875   7012.4 0.0014860 |   +66.67    +73.47 |   4.078% | Y    | FAIL(levels differ)
+  632.750   7512.6 0.0015220 |   +34.62    +54.17 |  14.521% | Y    | FAIL(levels differ)
+  693.125   7686.2 0.0015613 |   +30.79    +32.81 |   1.544% | Y    | FAIL(band)
+  697.875   7826.4 0.0015562 |   +70.50    +72.16 |   0.978% | Y    | FAIL(band)

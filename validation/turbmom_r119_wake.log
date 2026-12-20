@@ -1,0 +1,4 @@
+R119 (R118 §3.5 row) round wake, S band 0.27-0.68, textbook baseline (lam_axi branch, never run on a wake before R119).
+Spec {'path': 'sigma', 'closure': 'principle', 'ladder': {'rule': 'textbook'}}.
+column        S n1001     S n2001  | conv | lvl diff | last-iterate min/max (if not converged) | verdict
+textbook         0.0289      0.0289  | Y    |   0.009% | - | FAIL(band)

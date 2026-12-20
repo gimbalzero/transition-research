@@ -1,0 +1,123 @@
+[
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": -4.417030367389085,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 91.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": 11.317876738725708,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 124",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": 53.065791578597256,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 178.875",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": 20.395291956382877,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 243.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": 31.98651955095717,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 310",
+  "status": "FAIL(band)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": 33.45631061207062,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 385.5",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": 45.05061986913821,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 464.25",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": 73.46973337381581,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 518.875",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": 54.16812927688104,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 632.75",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": 32.81171223105701,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 693.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": 72.16327133033246,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 697.875",
+  "status": "FAIL(band)"
+ }
+]
