@@ -15762,3 +15762,99 @@ A86.2′ (A67's p). A67 stays as the cross-check of §13.2.
      - that P86d's jet and wake rows are blind;
      - that the anchor is stable above 1% reversals, label-free ("faces a stream" is a boundary-type reading), or
        valid off the chord or in SU2 (item 7a is OPEN).
+
+## D88 (2026-12-20). Which assumption breaks when the frozen principle-c1 under-predicts the Superpipe friction factor by 3.3-5.8%, growing with Re_τ (R118 §11)? A DIAGNOSIS, paper first. No fix and no refit is proposed; a refit is a versioned owner event. Helper session `claude/d88-superpipe-diagnosis`. Status: OPEN (§0 frozen before any diagnostic was computed).
+
+### §0. Rivals and their predicted signatures (frozen before computing)
+
+**0.1 Question.** R118 (verified PASS) scored principle-c1 on the 18 Superpipe surveys of McKeon et al. (2004)
+(`validation/turbmom_r118_pipe.log`): λ_model/λ − 1 = −3.28% to −5.81% on the 12 headline surveys (Re_τ
+14849-530030), −1.48% to −3.44% on the six interpolation surveys (1825-10914), both grid levels within 0.013%. k-ω
+2006 misses the same way (−3.75% to −6.45%); S-A passes (−1.81% to +0.68%). Which closure assumption of the c1 pipe
+path, or which property of the target, produces the miss and its growth with Re_τ?
+
+**0.2 The c1 pipe path (read from code, `src/turbmom/sigma.py` `parallel` and `length`, at 8db6639).** Fully
+developed pipe, wall at y = 0, axis at y = R, η = y/R. Total stress τ/τ_w = 1 − η (exact, mean momentum). One wall
+owns everything; no turbulent edge in a parallel flow, so H(b−, b+) = d_w and r_b = r_w. With r_w = r/R = 1 − η and
+τ̂ = 1 − η:
+
+  l = κ y D min(τ̂^p, 1) (1 − η)^q = κ y D (1 − η)^(p+q),  D = 1 − exp(−y⁺ √τ̂ / A),
+  ν_t = l² |dU/dy|,  (ν + ν_t) dU/dy = u_τ² (1 − η),
+
+κ 0.401, A 25.2, p 0.639 (channel DNS Re_τ 550-4179, R16), q 0.352 (pipe DNS Re_τ 1132, R04); p + q = 0.991.
+In a pipe τ̂ and r/r_w coincide, so p and q act as one exponent p + q.
+
+**0.3 Exact consequences used by the diagnostics (no closure).**
+- E88.1. At equal Re_τ, λ_model/λ_data = (U_b,data⁺ / U_b,model⁺)², since λ = 8/U_b⁺².
+- E88.2. U_b⁺ = 2 ∫₀¹ U⁺(η)(1 − η) dη, so δU_b⁺ = 2 ∫₀¹ δU⁺(η)(1 − η) dη with δU⁺ = U⁺_model − U⁺_data at the
+  same y⁺. The integral splits exactly over any partition of [0, 1]; each piece is that region's share of the miss.
+- E88.3. To first order δλ/λ = −2 δU_b⁺/U_b⁺. A Re-independent δU_b⁺ gives |δλ/λ| falling as 1/U_b⁺ (U_b⁺ rises
+  from 25.4 to 33.7 over the headline range, so by about 25%); a δU_b⁺ growing like ln Re_τ gives a growing
+  |δλ/λ|.
+- E88.4. A pure log-slope difference δU⁺ = Δ(1/κ) ln(y⁺/y₀⁺) over the overlap, with the outer defect matched,
+  carries the top-of-log offset Δ(1/κ) ln(0.15 Re_τ/y₀⁺) uniformly into the outer region, which holds about 72% of
+  the weight 2∫(1 − η)dη; so δU_b⁺ grows by Δ(1/κ) per e-fold of Re_τ. For κ 0.401 against 0.421, Δ(1/κ) = 0.118.
+
+**0.4 The assumptions at stake (new ledger rows #124-#130).**
+
+| Id | Assumption | Region where it acts |
+|---|---|---|
+| A88.1 | κ = 0.401 (channel, Re_τ ≤ 4179) is the pipe's log slope at every Re_τ | overlap, and by E88.4 the outer offset |
+| A88.2 | the damping (A, s = ½) gives the pipe's additive constant B at every Re_τ (inner similarity) | y⁺ ≲ 3√Re_τ |
+| A88.3 | the outer factor (1 − η)^(p+q) is Re-independent in outer scaling and right for the pipe | η ≳ 0.15 |
+| A88.4 | the core (η → 1, l → 0 as (1 − η)^0.991) gives the right centreline defect | η ≳ 0.6 |
+| A88.5 | the Superpipe is hydraulically smooth at every survey | log and outer, as a uniform downward shift of data U⁺ |
+| A88.6 | the target's reduction is right: λ and u_τ from the pressure drop, U_b consistent with the profile, no Re-growing static-tap or Pitot error | all regions |
+| A88.7 | the 1-D solve is converged | all |
+
+**0.5 Rivals and frozen signatures.** Diagnostics T1-T5 are defined in §0.6. "Hd" are the 12 headline surveys
+12-26; "rough?" are 22, 23, 26.
+
+| Rival | Assumption broken | Predicted signature (frozen) | Contradicted if |
+|---|---|---|---|
+| R1 κ mismatch, constant (data κ about 0.42 at every Re) | A88.1 | T3: slope difference b = (1/κ)_model − (1/κ)_data in the overlap ≈ +0.12 at every survey, no trend; data κ flat within ±0.01; T2: the overlap + outer share of δU_b⁺ grows about 0.12 per e-fold of Re_τ (E88.4); inner share flat; T4: defect-form outer error flat in Re_τ | b < 0.06 on most Hd surveys, or the overlap + outer share does not grow with Re_τ |
+| R1′ κ drift (data κ changes with Re_τ) | A88.1 (Re-dependent) | T3: data κ (and b) trend with Re_τ by more than 0.01 per decade; otherwise as R1 | data κ flat within ±0.01 over the Hd surveys |
+| R2 outer factor (r_w^q, (1 − η)^(p+q)) | A88.3 | T4: defect-form error δ(U_CL⁺ − U⁺) at η 0.2-0.5 nonzero (> 0.3) and flat in Re_τ; T3: b ≈ 0 (|b| < 0.04); T2: outer share flat in Re_τ, so by E88.3 its λ share falls with Re | outer share grows with Re_τ or defect error < 0.3 |
+| R3 core / wake length | A88.4 | T4: defect error confined to η > 0.6 and flat in Re_τ; T2 as R2 | defect error at η > 0.6 < 0.3 or Re-dependent |
+| R4 roughness onset (22-26) | A88.5 | T3: at 22, 23, 26 the overlap offset a (δU⁺ at y⁺ = 1000, model − data) jumps above the trend of surveys 17-21 by more than the U⁺ uncertainty (0.57% of U⁺, about 0.12-0.15), with b unchanged; nothing below Re_D 13.6e6 | no jump at 22-26 beyond 0.15, or the growth with Re_τ is already present on 12-21 |
+| R5a reduction: U_b inconsistent with λ | A88.6 | T1: |U_b⁺(profile)/√(8/λ) − 1| > 0.3% on the Hd surveys, trending with Re_τ | T1 within 0.3% at every survey |
+| R5b reduction: u_τ (pressure-gradient or static-tap) error | A88.6 | T2/T3: δU⁺/U⁺_data roughly constant across inner, overlap and outer (multiplicative, ratio spread < 0.3 percentage points); T5: Superpipe U⁺ off the pipe DNS by the same factor at matched Re_τ in the overlap | ratio grows from inner to outer, or T5 overlap U⁺ agree within the U⁺ uncertainty |
+| R6 numerics | A88.7 | λ or δU⁺ changes by ≥ 0.5% between n 600 and 1200 | level differences < 0.05% (already SEEN: 0.013% on λ) |
+| R7 inner offset (B) | A88.2 | T3: b ≈ 0 and a constant offset a in the overlap; T2: inner share carries a Re-independent part; |δλ/λ| falls with Re (E88.3) | b ≥ 0.06 or the miss grows with Re_τ |
+
+Rivals are not exclusive: the frozen reading is a share per rival, from T2 and T3, not one winner. R6 is listed for
+completeness; its signature is already contradicted by the SEEN level differences.
+
+**0.6 Diagnostics (each an assumption test, none evidence for a law).**
+- T1 (A88.6, data only). U_b⁺ from each survey's profile by E88.2 (trapezoid in η on the 57 points; below the first
+  point the c1 profile at the same Re_τ is used, and, as a sensitivity, the linear/log law of the wall with κ 0.421,
+  B 5.60; centreline by symmetry dU/dη = 0 at η = 1, last point to η = 1 by its value). Compared with √(8/λ_file).
+- T2 (A88.1-A88.4). c1 U⁺ at the survey's Re_τ (`sigma.parallel` exactly as `turbmom_r118_pipe.py`, n 600 and
+  1200) interpolated in ln y⁺ to the data points; δU_b⁺ split by E88.2 into: below the first point; inner
+  (y⁺ < 3√Re_τ); overlap (3√Re_τ ≤ y⁺ ≤ 0.15 Re_τ, the Marusic et al. 2013 bounds used by R77); outer (η > 0.15).
+  Each share converted to a λ share by E88.3. Also δU⁺/U⁺_data averaged per region (R5b).
+- T3 (A88.1, A88.2, A88.5). Least-squares U⁺ = (1/κ) ln y⁺ + B over the overlap points of each survey, for the data
+  and for the c1 profile at the same points; b and a = δU⁺(y⁺ = 1000) from a fit of δU⁺ = a + b ln(y⁺/1000) on the
+  same points. Surveys with fewer than 5 overlap points are reported but not read.
+- T4 (A88.3, A88.4). Defect error δ(U_CL⁺ − U⁺) = (U_CL⁺ − U⁺)_model − (U_CL⁺ − U⁺)_data at η 0.2, 0.3, 0.5, 0.7,
+  0.9 (linear interpolation in η), per survey.
+- T5 (A88.6, data only). The pipe DNS (Pirozzoli 2024 series, `data/pipe_dns/`, Re_τ 6000 and 12000) against the
+  Superpipe surveys that bracket it in Re_τ (9 and 10 for 6000; 11 and 12 for 12000), in inner form (overlap U⁺ at
+  y⁺ = 300, 1000 where inside the overlap) and defect form (η 0.2, 0.5); and λ_DNS (file header) against the
+  Superpipe λ interpolated linearly in ln Re_τ. The same T2 split of c1 against the DNS at Re_τ 6000 and 12000.
+
+**0.7 Numerics.** T2-T4 are reported at n 600 and 1200; a diagnostic number is read only if the two agree within 2%
+(or within 0.02 in U⁺ units). T1 is reported with both fills below the first point.
+
+**0.8 SEEN before §0 (everything looked at).**
+- `validation/turbmom_r118_pipe.log` (all rows, all columns), R118 §11-15.
+- R77 and `validation/turbmom_r77_compare.log`: c1 overlap max |δU⁺| +0.33 (Re_τ 5108) to +0.98 (284260), positive
+  and growing; Superpipe λ above the pipe DNS by +2.9% to +4.2% at matched Re_D in the overlap range (R77 diagnosis,
+  older DNS release); HRTF boundary layer C_f within 0.8% with a flat trend (−0.77% to +0.17%) to Re_τ 7.3e4.
+- `data/superpipe_mckeon2004/README.md` (κ 0.421 ± 0.002, B 5.60 ± 0.08 over 600 < y⁺ < 0.12 R⁺; possible
+  roughness above Re_D 13.6e6); the header of `data/pipe_dns/Pipe_profiles_Retau12000.dat` (λ 1.242e-2 at Re_τ
+  12054.6). No profile of either data set was plotted or fitted before this commit.
+- The HRTF observation is a cross-check on R1, not a diagnostic of D88: a pure κ difference in the principle
+  against a log law of 0.421 would also put a drift of about −2.8% into the HRTF C_f over Re_τ 2.6e3-7.3e4 (E88.4
+  with the boundary layer's U_e⁺ ≈ 28), and R77 saw +0.9% instead. Either the boundary layer's κ differs from the
+  pipe's, or the HRTF u_τ carries a log-law κ near 0.40 (its README caveat), or R1 is not the main cause.
