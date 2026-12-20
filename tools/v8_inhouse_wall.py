@@ -125,7 +125,7 @@ def main():
             w = csv.writer(f)
             w.writerow(["model", "row", "dim", "grid", "Re_tau_su2", "Uc_inhouse_fine"])
             for fn in sorted(os.listdir(OUT)):
-                if not (fn.endswith(".csv") and "_couette" in fn) or fn.endswith(("_track.csv", "_prof.csv")):
+                if not (fn.endswith(".csv") and "_couette" in fn) or fn.endswith(("_track.csv", "_prof.csv")) or fn.startswith("inhouse"):
                     continue
                 r = next(csv.DictReader(open(os.path.join(OUT, fn))))
                 rt = float(r["tau_lower"]) ** 0.5 / float(r["nu"])

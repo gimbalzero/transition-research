@@ -1,0 +1,119 @@
+v8, step 1: the wall rows in SU2 for S-A and k-omega 2006, cross-checked against today's in-house numbers
+SU2 build: /opt/su2 patched-haswell (patches 0001 + 0002), serial, INC_RANS; see plan.md
+
+1. Parallel rows. X = U_b+ (Couette U_c+); C_f ratio = (X_in / X_SU2)^2. In-house: primary (scorer) and fine grid.
+
+| row | model | scorer cell | in-house primary | in-house fine | SU2 G1 | SU2 G2 | G1-G2 | d (SU2 G2 vs in-house fine) | verdict | SU2 vs DNS |
+|---|---|---|---|---|---|---|---|---|---|---|
+| channel186 | S-A | -3.0% ok | -3.01% | 15.95197 | 15.93361 | pending | – | – | pending | – |
+| channel186 | k-w 2006 | +6.6% ok | +6.56% | 15.21863 | 15.45101 | pending | – | – | pending | – |
+| channel550 | S-A | -1.4% ok | -1.42% | 18.42256 | 18.38760 | pending | – | – | pending | – |
+| channel550 | k-w 2006 | -0.5% ok | -0.45% | 18.33176 | 18.60559 | pending | – | – | pending | – |
+| channel934 | S-A | +1.5% ok | +1.45% | 19.68383 | 19.64220 | pending | – | – | pending | – |
+| channel934 | k-w 2006 | +0.6% ok | +0.60% | 19.76547 | 20.04988 | pending | – | – | pending | – |
+| channel2000 | S-A | +2.5% ok | +2.53% | 21.52502 | 21.47428 | pending | – | – | pending | – |
+| channel2000 | k-w 2006 | +0.2% ok | +0.22% | 21.76866 | 22.06339 | pending | – | – | pending | – |
+| channel4179 | S-A | +1.8% ok | +1.76% | 23.31771 | 23.28033 | pending | – | – | pending | – |
+| channel4179 | k-w 2006 | -1.2% ok | -1.24% | 23.66684 | 23.95366 | pending | – | – | pending | – |
+| pipe496 | S-A | +1.3% ok | +1.34% | 17.02158 | 16.99655 | pending | – | – | pending | – |
+| pipe496 | k-w 2006 | +2.9% ok | +2.94% | 16.88808 | 17.15185 | pending | – | – | pending | – |
+| pipe1132 | S-A | +4.5% ok | +4.50% | 19.01559 | 18.97676 | pending | – | – | pending | – |
+| pipe1132 | k-w 2006 | +2.6% ok | +2.63% | 19.18718 | 19.46843 | pending | – | – | pending | – |
+| pipe1972 | S-A | +5.5% ok | +5.46% | 20.36564 | 20.31888 | pending | – | – | pending | – |
+| pipe1972 | k-w 2006 | +2.4% ok | +2.37% | 20.66989 | 20.96028 | pending | – | – | pending | – |
+| pipe3027 | S-A | +5.2% ok | +5.24% | 21.41057 | 21.38158 | pending | – | – | pending | – |
+| pipe3027 | k-w 2006 | +1.6% ok | +1.56% | 21.79310 | 22.07476 | pending | – | – | pending | – |
+| pipe6008 | S-A | +5.4% ok | +5.40% | 23.08245 | 23.04781 | pending | – | – | pending | – |
+| pipe6008 | k-w 2006 | +1.1% ok | +1.14% | 23.56207 | 23.84954 | pending | – | – | pending | – |
+| pipe12055 | S-A | +4.9% ok | +4.91% | 24.78115 | 24.74010 | pending | – | – | pending | – |
+| pipe12055 | k-w 2006 | +0.3% ok | +0.35% | 25.33702 | pending | pending | – | – | pending | – |
+| open_channel181 | S-A | -1.5% ok | -1.49% | 15.88263 | 15.87313 | pending | – | – | pending | – |
+| open_channel181 | k-w 2006 | +8.6% ok | +8.63% | 15.12487 | 15.36680 | pending | – | – | pending | – |
+| open_channel541 | S-A | +1.2% ok | +1.23% | 18.38187 | 18.34897 | pending | – | – | pending | – |
+| open_channel541 | k-w 2006 | +2.3% ok | +2.31% | 18.28422 | 18.55981 | pending | – | – | pending | – |
+| open_channel994 | S-A | +2.8% ok | +2.80% | 19.83457 | 19.79113 | pending | – | – | pending | – |
+| open_channel994 | k-w 2006 | +1.8% ok | +1.77% | 19.93266 | 20.21693 | pending | – | – | pending | – |
+| open_channel1996 | S-A | +3.3% ok | +3.28% | 21.51989 | 21.46944 | pending | – | – | pending | – |
+| open_channel1996 | k-w 2006 | +1.0% ok | +0.96% | 21.76317 | 22.05817 | pending | – | – | pending | – |
+| open_channel3009 | S-A | +2.5% ok | +2.50% | 22.51803 | 22.48388 | pending | – | – | pending | – |
+| open_channel3009 | k-w 2006 | -0.3% ok | -0.25% | 22.82439 | 23.10876 | pending | – | – | pending | – |
+| open_channel6010 | S-A | +3.5% ok | +3.51% | 24.20295 | 24.16227 | pending | – | – | pending | – |
+| open_channel6010 | k-w 2006 | +0.2% ok | +0.23% | 24.59356 | 24.88261 | pending | – | – | pending | – |
+| couette170 | S-A | -16.9% ok | -16.85% | 19.27209 | 19.25023 | pending | – | – | pending | – |
+| couette170 | k-w 2006 | -9.8% ok | -9.82% | 18.50454 | 18.73693 | pending | – | – | pending | – |
+| couette258 | S-A | -15.7% ok | -15.70% | 20.20153 | 20.17759 | pending | – | – | pending | – |
+| couette258 | k-w 2006 | -10.4% ok | -10.44% | 19.59861 | 19.84104 | pending | – | – | pending | – |
+| couette509 | S-A | -16.8% ok | -16.84% | 21.79822 | 21.76870 | pending | – | – | pending | – |
+| couette509 | k-w 2006 | -13.3% ok | -13.33% | 21.35140 | 21.60564 | pending | – | – | pending | – |
+| couette989 | S-A | -15.1% ok | -15.15% | 23.39789 | 23.36172 | pending | – | – | pending | – |
+| couette989 | k-w 2006 | -12.5% ok | -12.51% | 23.04164 | 23.30476 | pending | – | – | pending | – |
+| couette1033 | S-A | -14.4% ok | -14.37% | 23.50272 | 23.46659 | pending | – | – | pending | – |
+| couette1033 | k-w 2006 | -11.8% ok | -11.76% | 23.15126 | 23.41542 | pending | – | – | pending | – |
+| couette1975 | S-A | -11.0% ok | -10.99% | 25.07727 | 25.03240 | pending | – | – | pending | – |
+| couette1975 | k-w 2006 | -8.9% ok | -8.91% | 24.78823 | 25.05795 | pending | – | – | pending | – |
+
+Couette: SU2's upper wall moves at 2 U_c+ of the in-house fine solution; Re_tau is what SU2 reached, and the
+in-house solver is re-run at that Re_tau (inhouse_couette_matched.csv). SU2 vs DNS for Couette uses the
+in-house DNS error at the nominal Re_tau (the Re_tau shift is below 0.5 %, see section 4).
+
+2. Couette-Poiseuille (KKH): R_f = sqrt(tau_fixed) Re, R_m = sqrt(|tau_moving|) Re. S-A has no in-house solver.
+
+| case | model | quantity | DNS | in-house fine | SU2 G1 | SU2 G2 | G1-G2 | d (SU2 G2 / in-house - 1) | verdict | SU2 vs DNS |
+|---|---|---|---|---|---|---|---|---|---|---|
+| CP1 | S-A | fixed | 148 | – | 146.693 | pending | – | – | pending | – |
+| CP1 | S-A | moving | 79.0 | – | 80.973 | pending | – | – | pending | – |
+| CP1 | k-w 2006 | fixed | 148 | 147.589 | 147.126 | pending | – | – | pending | – |
+| CP1 | k-w 2006 | moving | 79.0 | 79.629 | 80.185 | pending | – | – | pending | – |
+| CP2 | S-A | fixed | 152 | – | 149.970 | pending | – | – | pending | – |
+| CP2 | S-A | moving | 49.0 | – | 58.252 | pending | – | – | pending | – |
+| CP2 | k-w 2006 | fixed | 152 | 151.914 | 151.395 | pending | – | – | pending | – |
+| CP2 | k-w 2006 | moving | 49.0 | 53.377 | 54.442 | pending | – | – | pending | – |
+| CP3 | S-A | fixed | 154 | – | 148.574 | pending | – | – | pending | – |
+| CP3 | S-A | moving | 17.7 | – | 42.741 | pending | – | – | pending | – |
+| CP3 | k-w 2006 | fixed | 154 | 151.691 | 151.104 | pending | – | – | pending | – |
+| CP3 | k-w 2006 | moving | 17.7 | 30.495 | 32.692 | pending | – | – | pending | – |
+
+Moving-wall R_m is not a counted row since benchmark v3 (it amplifies the fixed-wall error); shown for completeness.
+
+3. ZPG boundary layer: C_f at the scored Re_theta, SU2 plate from the in-house inflow state at Re_theta 677.
+   In-house: scorer cell (scorecard start) and the march from the inflow given to SU2 (S-A: the same).
+
+| Re_theta | model | scorer cell | in-house (scorecard start) | in-house (matched) | SU2 G1 | SU2 G2 | G1-G2 | d (G2 vs matched) | verdict | SU2 vs DNS |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1007 | S-A | -7.0% ok | 0.003966 | 0.003966 | pending | pending | – | – | pending | – |
+| 1421 | S-A | -4.4% ok | 0.003715 | 0.003715 | pending | pending | – | – | pending | – |
+| 2001 | S-A | -1.2% ok | 0.003497 | 0.003497 | pending | pending | – | – | pending | – |
+| 2537 | S-A | +1.1% ok | 0.003365 | 0.003365 | pending | pending | – | – | pending | – |
+| 3032 | S-A | +2.7% ok | 0.003276 | 0.003276 | pending | pending | – | – | pending | – |
+| 3274 | S-A | +3.8% ok | 0.003241 | 0.003241 | pending | pending | – | – | pending | – |
+| 3626 | S-A | +4.6% ok | 0.003195 | 0.003195 | pending | pending | – | – | pending | – |
+| 3969 | S-A | +5.7% ok | 0.003158 | 0.003158 | pending | pending | – | – | pending | – |
+| 4061 | S-A | +6.0% ok | 0.003148 | 0.003148 | pending | pending | – | – | pending | – |
+| 1007 | k-w 2006 | -2.8% ok | 0.004144 | 0.004151 | pending | pending | – | – | pending | – |
+| 1421 | k-w 2006 | -1.3% ok | 0.003833 | 0.003848 | pending | pending | – | – | pending | – |
+| 2001 | k-w 2006 | +1.5% ok | 0.003594 | 0.003594 | pending | pending | – | – | pending | – |
+| 2537 | k-w 2006 | +2.9% ok | 0.003426 | 0.003425 | pending | pending | – | – | pending | – |
+| 3032 | k-w 2006 | +3.5% ok | 0.003302 | 0.003301 | pending | pending | – | – | pending | – |
+| 3274 | k-w 2006 | +4.1% ok | 0.003250 | 0.003249 | pending | pending | – | – | pending | – |
+| 3626 | k-w 2006 | +4.1% ok | 0.003182 | 0.003181 | pending | pending | – | – | pending | – |
+| 3969 | k-w 2006 | +4.6% ok | 0.003123 | 0.003123 | pending | pending | – | – | pending | – |
+| 4061 | k-w 2006 | +4.6% ok | 0.003109 | 0.003108 | pending | pending | – | – | pending | – |
+
+4. 3-D against 2-D (G1), plan section 3 / su2_source_build.md section 5 checks 1-2.
+
+| row | model | read-out | 2-D | 3-D | rel. diff | spanwise non-uniformity | check |
+|---|---|---|---|---|---|---|---|
+| channel550 | S-A | | | | | | pending |
+| channel550 | k-w 2006 | | | | | | pending |
+| open_channel541 | S-A | | | | | | pending |
+| open_channel541 | k-w 2006 | | | | | | pending |
+| couette509 | S-A | | | | | | pending |
+| couette509 | k-w 2006 | | | | | | pending |
+| CP1 | S-A | | | | | | pending |
+| CP1 | k-w 2006 | | | | | | pending |
+| zpg | S-A | C_f(Re_theta) | | | | | pending |
+| zpg | k-w 2006 | C_f(Re_theta) | | | | | pending |
+
+5. Verdicts per model (parallel rows by C_f, KKH by the fixed-wall R_f where an in-house value exists, ZPG by station):
+   S-A: AGREE 0, CLOSE 0, DIFFER 0, pending 32
+   k-w 2006: AGREE 0, CLOSE 0, DIFFER 0, pending 35
