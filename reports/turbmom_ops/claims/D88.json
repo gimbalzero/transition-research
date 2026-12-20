@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D88",
  "coverage": {
   "status": "partial",
-  "missing": "T1 per-survey consistency, T2 region shares, T4' outer flatness and core share, R4 jumps and the c1-vs-DNS lambda are stated in the entry and the log but not each listed here; E88.1-E88.4 are paper rows checked by the judge only; the literature readings of §1.4 item 6 are not claims"
+  "missing": "T1 per-survey consistency, T2 region shares, T4' outer flatness and core share, R4 jumps and the c1-vs-DNS lambda are stated in the entry and the log but not each listed here; E88.1-E88.4 are paper rows checked by the judge only; the literature readings of §1.4 item 6 are not claims; T2 does not close (residual 0.015-0.050 in U_b+, D88 §2.3); c1 U_CL+ is unconverged and quoted nowhere"
  },
  "claims": [
   {
@@ -76,7 +76,7 @@
   {
    "id": "D88.O2",
    "kind": "observation",
-   "statement": "T5: the same at Re_tau 6007.9 (%).",
+   "statement": "T5: the same at Re_tau 6007.9 with surveys 9 and 10, which do not bracket it (extrapolation, t = -0.38); the bracketing pair 8-9 gives +4.44% (D88 §2.2) (%).",
    "data": [
     "data/superpipe_mckeon2004/profiles.csv",
     "data/superpipe_mckeon2004/friction.csv",
@@ -116,7 +116,7 @@
   {
    "id": "D88.O4",
    "kind": "observation",
-   "statement": "T3: trend of the Superpipe windowed kappa over the headline surveys, per decade of Re_tau.",
+   "statement": "T3: trend of the Superpipe windowed kappa over all 12 headline surveys including survey 26 (flagged rough), per decade of Re_tau; without 26 it exceeds 0.01 (D88 §2.3), so R1' is open.",
    "data": [
     "data/superpipe_mckeon2004/profiles.csv",
     "data/superpipe_mckeon2004/friction.csv",
