@@ -1,0 +1,1022 @@
+[
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "c1",
+  "err": -1.6974117375290088,
+  "ok": true,
+  "set": "sillero",
+  "station": "4000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.6735115002099001,
+  "ok": true,
+  "set": "sillero",
+  "station": "4500",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.04077638795230154,
+  "ok": true,
+  "set": "sillero",
+  "station": "5000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 0.4060484742619108,
+  "ok": true,
+  "set": "sillero",
+  "station": "5500",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 0.5221805062200824,
+  "ok": true,
+  "set": "sillero",
+  "station": "6000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 0.516283266553752,
+  "ok": true,
+  "set": "sillero",
+  "station": "6500",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "c1",
+  "err": -7.410698170755802,
+  "ok": false,
+  "set": "eitelamor",
+  "station": "1375.8",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "c1",
+  "err": -4.927415013493929,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "2240.6",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "c1",
+  "err": -3.225967133614349,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "3014.2",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "c1",
+  "err": -2.151284436826051,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "3739.2",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -1.2115072817221906,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "4427.9",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.9000787964324353,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "5095.3",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.7227549603165295,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "5746.1",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.5985969183041284,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "6381.0",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.41807344544289027,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "7000.8",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.32759802463299126,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "7603.1",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.5103737349917425,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "8183.2",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.7654957586278321,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 8402",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.5864835540609126,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 15121",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.37460889119435015,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 26884",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.18699723200895635,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 46732",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.03838844914304529,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 80579",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 0.07021613343092259,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 133040",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 0.17950830969304388,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 234670",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.7325609373877717,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 9378",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.5707384494274104,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 15974",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.356662939883845,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 28444",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.1663119123961776,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 50696",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.013498204183914897,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 90569",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 0.09213148654085845,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 147330",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 0.16807933390965424,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 223280",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -0.05307625049681963,
+  "ok": true,
+  "set": "nagib",
+  "station": "15000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 0.5419109151750146,
+  "ok": true,
+  "set": "nagib",
+  "station": "27000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 1.1043259287319085,
+  "ok": true,
+  "set": "nagib",
+  "station": "50000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "kw",
+  "err": 2.877982543125257,
+  "ok": true,
+  "set": "sillero",
+  "station": "4000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 3.788205460147376,
+  "ok": false,
+  "set": "sillero",
+  "station": "4500",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 4.305137660407943,
+  "ok": false,
+  "set": "sillero",
+  "station": "5000",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 4.644494845207192,
+  "ok": false,
+  "set": "sillero",
+  "station": "5500",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 4.654797534269561,
+  "ok": false,
+  "set": "sillero",
+  "station": "6000",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 4.5520633086398865,
+  "ok": false,
+  "set": "sillero",
+  "station": "6500",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "kw",
+  "err": -3.8051873512589096,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "1375.8",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "kw",
+  "err": -0.052305316821155134,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "2240.6",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "kw",
+  "err": 1.6140599026134517,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "3014.2",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "kw",
+  "err": 2.492087098621698,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "3739.2",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 3.248041764076337,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "4427.9",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 3.383238367667629,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "5095.3",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 3.4123885885602556,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "5746.1",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 3.413945299639054,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "6381.0",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 3.496212556955758,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "7000.8",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 3.5026793449061566,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "7603.1",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 3.240263626035267,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "8183.2",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.9507068470371323,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 8402",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.7304648556719213,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 15121",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.675505875796924,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 26884",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.69293211865822,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 46732",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.74125513410457,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 80579",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.7903961630024954,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 133040",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.8523036190015283,
+  "ok": true,
+  "set": "hrtf",
+  "station": "NSTAP 234670",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.8883151370182825,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 9378",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.7181378868250228,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 15974",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.6718697464821695,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 28444",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.6950525642248646,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 50696",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.7501457008618724,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 90569",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.8026268360974216,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 147330",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 2.8444263154147498,
+  "ok": true,
+  "set": "hrtf",
+  "station": "Pitot 223280",
+  "status": "PASS"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 3.2859433932127757,
+  "ok": false,
+  "set": "nagib",
+  "station": "15000",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 3.618368766290314,
+  "ok": false,
+  "set": "nagib",
+  "station": "27000",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 4.00528906927009,
+  "ok": false,
+  "set": "nagib",
+  "station": "50000",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "sa",
+  "err": 0.6412376764380001,
+  "ok": true,
+  "set": "sillero",
+  "station": "4000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 1.8741320419146001,
+  "ok": true,
+  "set": "sillero",
+  "station": "4500",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 2.722054011320063,
+  "ok": true,
+  "set": "sillero",
+  "station": "5000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 3.3695263907949524,
+  "ok": false,
+  "set": "sillero",
+  "station": "5500",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 3.670161937564531,
+  "ok": false,
+  "set": "sillero",
+  "station": "6000",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 3.8397938697112943,
+  "ok": false,
+  "set": "sillero",
+  "station": "6500",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "sa",
+  "err": -7.070720498702698,
+  "ok": false,
+  "set": "eitelamor",
+  "station": "1375.8",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "sa",
+  "err": -3.654415061072702,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "2240.6",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "sa",
+  "err": -1.2998389727880921,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "3014.2",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "sa",
+  "err": 0.04336674323419665,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "3739.2",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 1.292812936681953,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "4427.9",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 1.8751071820078513,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "5095.3",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 2.2962557316583476,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "5746.1",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 2.6470475436691565,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "6381.0",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 3.0448101052039878,
+  "ok": true,
+  "set": "eitelamor",
+  "station": "7000.8",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 3.3395548533244224,
+  "ok": false,
+  "set": "eitelamor",
+  "station": "7603.1",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 3.340286698303818,
+  "ok": false,
+  "set": "eitelamor",
+  "station": "8183.2",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 3.146233656309372,
+  "ok": false,
+  "set": "hrtf",
+  "station": "NSTAP 8402",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 5.435588349582088,
+  "ok": false,
+  "set": "hrtf",
+  "station": "NSTAP 15121",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 8.977686207078307,
+  "ok": false,
+  "set": "hrtf",
+  "station": "NSTAP 26884",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 13.882337025267244,
+  "ok": false,
+  "set": "hrtf",
+  "station": "NSTAP 46732",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 20.17967203951414,
+  "ok": false,
+  "set": "hrtf",
+  "station": "NSTAP 80579",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 26.05238470954323,
+  "ok": false,
+  "set": "hrtf",
+  "station": "NSTAP 133040",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 30.931742626129545,
+  "ok": false,
+  "set": "hrtf",
+  "station": "NSTAP 234670",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 3.493324708202139,
+  "ok": false,
+  "set": "hrtf",
+  "station": "Pitot 9378",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 5.708446374274123,
+  "ok": false,
+  "set": "hrtf",
+  "station": "Pitot 15974",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 9.404912555714407,
+  "ok": false,
+  "set": "hrtf",
+  "station": "Pitot 28444",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 14.72965823094221,
+  "ok": false,
+  "set": "hrtf",
+  "station": "Pitot 50696",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 21.691042558727425,
+  "ok": false,
+  "set": "hrtf",
+  "station": "Pitot 90569",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 26.93560713883032,
+  "ok": false,
+  "set": "hrtf",
+  "station": "Pitot 147330",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 30.52905155247563,
+  "ok": false,
+  "set": "hrtf",
+  "station": "Pitot 223280",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 5.96456868341011,
+  "ok": false,
+  "set": "nagib",
+  "station": "15000",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 10.011088284536672,
+  "ok": false,
+  "set": "nagib",
+  "station": "27000",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 16.045859038461785,
+  "ok": false,
+  "set": "nagib",
+  "station": "50000",
+  "status": "FAIL(levels differ)"
+ }
+]
