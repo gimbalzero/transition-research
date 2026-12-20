@@ -693,3 +693,11 @@ Full report: `prior_art_reports/separated_growth_young_layer_after.md`.
 - **Ratings:** C2 N2 (medium confidence); its parts (mixing layer from the separation point, linear growth with offset, step l/δ_h at the plane value) N1.
 Full report: `prior_art_reports/detachment_origin_bound_before.md`.
 
+
+## 3-D stress-strain misalignment plus the free-shear branch, one extension of the Principle (BEFORE, 2026-12-20)
+
+- **Item:** one extension that (a) lets the stress point away from the strain in 3-D mean flows (duct secondary flow, skewed layers), (b) improves the free-shear edge branch, (c) leaves parallel wall flows bit-identical.
+- **Known:** non-linear and algebraic-stress models give duct secondary flow (Speziale 1982, 1987; QCR, Spalart 2000; Gatski & Speziale 1993; Wallin & Johansson 2000). A pure quadratic term adds only normal stresses in parallel shear, so (c) holds almost by construction for it; EARSM and cubic forms change the effective C_mu. 3-D boundary-layer direction lag (Rotta 1979) added little to Johnson-King in one evaluation (DTIC ADA229495).
+- **Untried, as far as found (shallow search, nothing read in full, constants from memory):** a length-based rule with a stress-direction term tied to the same length that also fixes free shear.
+- **Ratings:** N2, low confidence. Moves to N1 if one frozen EARSM set already gives duct and jets/wakes with the channel unchanged (Wallin & Johansson 2000, Pettersson Reif 1999 to be read in full).
+Full report: `prior_art_reports/2026-12-20_3d_misalignment_freeshear_BEFORE.md`.
