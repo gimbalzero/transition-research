@@ -15886,7 +15886,7 @@ Nothing was fitted.
 | R7 inner offset B | T3: b = +0.065 to +0.208 on Hd (mean +0.136), not 0; the miss grows with Re_τ | **contradicted as the sole cause** (rev 1); its share is not measured, so B is not cleared as a contributor |
 | R2 outer factor (1 − η)^(p+q) | T4′: δU⁺(0.5) − δU⁺(0.15) = −0.12 to +0.04 on Hd, so the outer δU⁺ is flat at the value it has at the top of the overlap. T2: the outer share (67-78% of δU_b⁺ at every survey) is that carried offset, as E88.4 says (weight 0.72) | **contradicted as the sole cause** (no outer shape error ≥ 0.3 from η 0.15 to 0.5); not cleared as a contributor, relative to Pitot data whose reliability is open (rev 1) |
 | R3 core | T4′ core excess (δU⁺ above its η 0.6 value): λ share −0.20% to −0.31%, flat in Re_τ, converged. c1's U_CL⁺ is above the pipe DNS (T5′), but c1's U_CL⁺ is **not converged** (it moves 0.05-0.16 between grids), so no U_CL⁺ difference is quoted | **strained, not the cause**: a constant −0.25% ± 0.05% of λ (converged), which A88.4 owns |
-| R1′ κ drift in the data | T3 on Hd: data κ 0.398-0.426, trend +0.0049 per decade (< 0.01) | **OPEN** (rev 1). The frozen condition "κ_d flat within ±0.01" is not met (0.398-0.426 is ±0.014). The trend is +0.0049 per decade only with survey 26 (flagged rough); without 26 it is +0.0102, and on 12-21 +0.0154, both above 0.01 (judge recomputation). The DNS shows a window effect at lower Re (κ_d 0.361 at 6000, 0.376 at 12000) |
+| R1′ κ drift in the data | T3 on Hd: data κ 0.398-0.426, trend +0.0049 per decade (< 0.01) | **OPEN** (rev 1). The frozen condition "κ_d flat within ±0.01" is not met (0.398-0.426 is ±0.014). The trend is +0.0049 per decade only with survey 26 (flagged rough); without 26 it is +0.0102, and on 12-21 +0.0154, both above 0.01 (judge recomputation, now logged in the REV 1 block). The DNS shows a window effect at lower Re (κ_d 0.361 at 6000, 0.376 at 12000) |
 | R1 κ mismatch, constant | T3: b mean +0.136 (12 Hd, range +0.065 to +0.208), near the +0.118 of κ 0.421 against 0.401; c1's windowed κ 0.388-0.394 against the data's 0.398-0.426. But b rises from +0.065 (survey 12) to +0.208 (18), not R1's frozen "≈ 0.12 at every survey, no trend". The rev-0 figure "about three quarters of the growth" used a mean b over drifting surveys and is withdrawn | **survives, not separated from R1′** (rev 1) |
 | R4 roughness (22-26) | T3: the offset a jumps above the 17-21 trend by +0.133 (22), +0.176 (23) and +0.356 (26), against a threshold of 0.15. T4′: δU⁺(0.15) steps from 0.69 (21) to 0.92-0.99 (22-26) and then stops growing (22 → 26: +0.04). b falls to +0.074 at 26, so it is not unchanged as §0 required | **partial at 23 and 26 only** (rev 1). Most of the λ step falls at 22 (−4.35% → −5.37%), where the jump is 0.133, under the threshold. At 26, a at y⁺ 1000 is extrapolated below the data (first point y⁺ 1451, window from 2184), and b changes, against the frozen "b unchanged" |
 
@@ -15903,17 +15903,24 @@ Nothing was fitted.
   - DNS κ_d 0.376 against Superpipe 0.392-0.398, i.e. Δ(1/κ) ≈ 0.12-0.16;
   - c1 is between them (0.387; b against the DNS −0.074, against the Superpipe +0.03 to +0.07).
 
-**1.4 What breaks.** Superseded by §2.3 where they differ (rev 1).
-1. **Ruled out by committed data:** numerics (A88.7), an inconsistent U_b reduction (A88.6a), a u_τ (pressure-drop)
-   scale error (A88.6b), the inner offset (A88.2), and the outer factor (1 − η)^(p+q), including q (A88.3). The c1
+**1.4 What breaks.** Rev 0 text; each sentence that rev 1 withdrew is struck and marked inline. §2.3-§2.4 hold.
+1. ~~**Ruled out by committed data:** numerics (A88.7), an inconsistent U_b reduction (A88.6a), a u_τ (pressure-drop)
+   scale error (A88.6b), the inner offset (A88.2), and the outer factor (1 − η)^(p+q), including q (A88.3).~~
+   **[Withdrawn, rev 1]** Only numerics (A88.7) is ruled out. R5a is "not contradicted" (near-tautology), R5b is
+   OPEN, and the inner offset and the outer factor (with q) are contradicted only as sole causes, not cleared. The c1
    core is strained (A88.4): a constant −0.25% of λ.
-2. **The level (about −3.4% at Re_τ 1.2-1.5e4)** is the disagreement between the Superpipe and the smooth-pipe DNS at
-   matched Re_τ, with c1 on the DNS side (whether the pipe DNS rows at 6008 and 12055 were used to tune c1 is not checked here: κ, A, p come from channels, q from pipe Re_τ 1132). It is overlap-located and not multiplicative.
-3. **The growth to Re_τ 1.66e5 (−1.07 points)** has the signature of A88.1: an overlap slope difference b ≈ +0.14
-   between c1 and the Superpipe, which accounts for about 75% of the δU_b⁺ growth.
-4. **The step at 22-26 (about −1%)** has the R4 roughness signature at 23 and 26, as §0 defined it. McKeon et al.
-   (2005) prefer a different reading: the static-pressure correction extrapolated above Re_D 18e6, which is A88.6
-   again. The two are not separated here.
+2. **The level (about −3.4% at Re_τ 1.2-1.5e4)** coincides, **as a post-hoc reading with no frozen rival (rev 1)**,
+   with the disagreement between the Superpipe and the smooth-pipe DNS at matched Re_τ. c1 is on the DNS side
+   (whether the pipe DNS rows at 6008 and 12055 were used to tune c1 is not checked: κ, A, p come from channels,
+   q from pipe Re_τ 1132). The gap is overlap-located (y⁺ ≥ 100). ~~and not multiplicative~~ **[withdrawn, rev 1:
+   R5b is open]**
+3. **The growth to Re_τ 1.66e5 (−1.07 points)** has the signature of an overlap slope difference b between c1 and the
+   Superpipe (A88.1 or the Superpipe's overlap; R1 not separated from R1′). ~~which accounts for about 75% of the
+   δU_b⁺ growth.~~ **[Withdrawn, rev 1: no share of the growth is claimed; b drifts from +0.065 to +0.208.]**
+4. ~~**The step at 22-26 (about −1%)** has the R4 roughness signature at 23 and 26~~ **[Restricted, rev 1]** The
+   frozen R4 signature is met only partially, at surveys 23 and 26; most of the λ step falls at 22, under the
+   threshold. McKeon et al. (2005) prefer a different reading: the static-pressure correction extrapolated above
+   Re_D 18e6, which is A88.6 again. The two are not separated here.
 5. **Not separable with the data in hand: whether A88.1 breaks in c1, or the Superpipe overlap differs from a
    smooth-pipe overlap.** The Superpipe already departs from the DNS at Re_τ 12000 by a windowed slope difference
    (Δ(1/κ) 0.12-0.16) as large as the c1-Superpipe difference on the headline surveys (0.14). No committed pipe data
@@ -15924,23 +15931,26 @@ Nothing was fitted.
    - Hi-Reff, which meters its flow rate, is 6% below McKeon's law at Re_D 1e7, with κ 0.385.
    - The pipe DNS (κ 0.387-0.399) agree with Hi-Reff and CICLoPE.
    - Superpipe NSTAP profiles give κ 0.39-0.40 (Marusic et al. 2013; Bailey et al. 2014).
-   - On that evidence the Superpipe Pitot reduction (A88.6, in its static-pressure or Pitot part, not in u_τ alone)
-     is the more likely cause of both the level and the growth. This is a literature reading, not a D88 measurement.
+   - ~~On that evidence the Superpipe Pitot reduction is the more likely cause of both the level and the growth.~~
+     **[Withdrawn, rev 1]** These are literature readings only. D88 attributes neither the level nor the growth to
+     the target.
 
-**1.5 Status and what stays open.** Superseded by §2.3-§2.4 where they differ (rev 1).
-- *Status:* CLOSED as a diagnosis. The surviving rivals are R1 and R4 (with the McKeon static-pressure reading), plus
-  the Superpipe-DNS facility disagreement. The c1 assumptions on the outer factor, q and the inner constant are
-  cleared. No fix is proposed and nothing was refitted.
+**1.5 Status and what stays open.** Rev 0 text; withdrawn sentences are struck and marked inline. §2.4 holds.
+- *Status:* ~~CLOSED as a diagnosis. The surviving rivals are R1 and R4 (with the McKeon static-pressure reading),
+  plus the Superpipe-DNS facility disagreement. The c1 assumptions on the outer factor, q and the inner constant are
+  cleared.~~ **[Replaced, rev 1]** Diagnosis closed with R1, R1′, R5b and R4 (partial) open. The Superpipe-DNS
+  facility disagreement is a **post-hoc** reading. The outer factor, q and the inner constant are not cleared. No fix
+  is proposed and nothing was refitted.
 - *Open:*
   - an independent high-Re pipe friction table: Hi-Reff (Furuichi et al. 2015, Phys. Fluids 27, 095108; wanted) or
     CICLoPE, digitised as a data set with its spread;
   - the Superpipe NSTAP profiles (Hultmark et al. 2012/2013), so the overlap slope can be read without Pitot
     corrections;
-  - which of R1 and "Superpipe overlap" holds: separable by committed data only once one of the above is in.
-- *Consequence for scoring (for the coordinator, not decided here):*
-  - a 2% band on the Superpipe rows cannot be met by any rule that also matches the pipe DNS at Re_τ 6000-12000,
-    because the two targets differ by 4.4-5.0% there;
-  - R118's 0/12 for c1 measures that disagreement plus the slope, not an outer-length or q defect.
+  - which of R1, R1′ and "Superpipe overlap" holds: separable by committed data only once one of the above is in.
+- *Consequence for scoring:* ~~a 2% band on the Superpipe rows cannot be met by any rule that also matches the pipe
+  DNS at Re_τ 6000-12000, because the two targets differ by 4.4-5.0% there; R118's 0/12 for c1 measures that
+  disagreement plus the slope, not an outer-length or q defect.~~ **[Withdrawn, rev 1]** R118's verdict stands; no
+  incompatibility between the targets and no attribution of R118's 0/12 is claimed.
 - *Ledger:* rows #127-#133 (A88.1-A88.7).
 - *SEEN after §0:* only the D88 log and the prior-art report.
 
@@ -15958,7 +15968,7 @@ No new run. Each judge finding and its change:
 **2.2 The Superpipe-DNS gap (findings 4, 5).**
 - *Pairing at 6000.* §0 called surveys 9 and 10 the bracket of Re_τ 6008. They sit at 6617 and 8536, so the +5.01% in
   the log is an extrapolation (t = −0.38). Surveys 8 and 9 (5108, 6617) do bracket 6008, and give **+4.44%**
-  (recomputed: λ_SP 0.014851 against 0.01422). At 12055, surveys 11 and 12 (10914, 14849) do bracket, and the log's
+  (logged in the REV 1 block of `turbmom_d88_superpipe.log`: λ_SP 0.014851 against 0.01422). At 12055, surveys 11 and 12 (10914, 14849) do bracket, and the log's
   +4.35% stands.
 - *Uncertainty on the gap.*
   - Pairing: ±0.6 points at 6000, the difference between the two pairings.
@@ -16004,12 +16014,14 @@ No new run. Each judge finding and its change:
   - that the Pitot reduction is "the more likely cause of both the level and the growth" is a literature reading only;
     no committed pipe data above Re_τ 12055 is independent of the Superpipe;
   - "a 2% band cannot be met by any rule that also matches the pipe DNS". At matched Re_τ (surveys 8-12) the gap
-    (4.4-5.0%) exceeds two ±2% bands by only 0.4-1.0 points, within the gap's uncertainty, and nothing is claimed for
+    (4.35-4.44%, bracketing pairs) exceeds two ±2% bands by only 0.35-0.44 points, within the gap's uncertainty, and nothing is claimed for
     the headline rows.
 - **Committed baseline** (`validation/turbmom_dedalus_wall1d.log`, rows pipe6008 and pipe12055, S-A):
   - S-A's U_b⁺ is 23.08 and 24.78, against the DNS 23.70 and 25.38;
   - so S-A's λ is about +5.4% and +4.9% above the DNS;
-  - S-A's Superpipe passes in R118 therefore sit about as far above the DNS as the Superpipe does.
+  - this baseline comes from a different solver (Dedalus wall1d) than R118's S-A rows, so the comparison with R118's
+    S-A Superpipe passes crosses solvers: read it as consistent with S-A sitting about as far above the DNS as the
+    Superpipe does, not as a same-solver measurement.
 
 **2.4 What D88 claims after revision 1.**
 - *R118's verdict stands unchanged.* c1 is 0/12 on the Superpipe headline rows. D88 claims no target error and no
@@ -16028,4 +16040,16 @@ No new run. Each judge finding and its change:
   - whether the growth belongs to c1's κ or to the Superpipe.
 - *Data that would settle it:* Hi-Reff (Furuichi et al. 2015, Phys. Fluids 27, 095108) or CICLoPE friction tables, and
   the Superpipe NSTAP profiles.
+
+**2.5 Revision 1.1 (after judge DERIVATION rev 1, SOUND WITH LIMITS, `judge/D88_derivation_rev1.md`), text and log only.**
+- The withdrawn sentences in §1.4 (items 1, 3, 4 and 6) and §1.5 are struck and marked inline.
+- The facility offset is labelled post hoc in §1.4 item 2, in §1.5 and in the novelty entry. The after-stage novelty
+  check is owed.
+- §2.3 uses the bracketing-pair values: gap 4.35-4.44%, excess 0.35-0.44 points.
+- Ledger cross-references are fixed (#130 → #129, #133 → #130).
+- +4.44%, ±1.2 and the κ_d trends (+0.0102 without survey 26, +0.0154 on surveys 12-21) are now printed by the
+  script: a REV 1 block appended to the log, NOT FROZEN, with earlier lines unchanged.
+- The S-A baseline is labelled cross-solver.
+- **Closes as:** diagnosis closed, with R1, R1′, R5b and R4 open. It may claim only the items in the judge's "may
+  claim" list.
 

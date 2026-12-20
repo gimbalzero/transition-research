@@ -197,3 +197,9 @@ T5 (A88.6, data only): pipe DNS (Pirozzoli 2024 series) against the bracketing S
      T5' (not frozen) c1 U_CL+ 31.327 vs DNS 29.914 (d +1.413); c1 U_b+ 25.281 vs DNS 25.384
    c1 vs DNS n 1200: lambda err +0.82%; dU_b+ inner +0.005 overlap -0.018 outer -0.091 below +0.0000 total -0.104; fit: n 170, kd 0.3759, Bd 4.1119, km 0.3867, Bm 4.5396, a -0.0845, b -0.0742
      T5' (not frozen) c1 U_CL+ 31.454 vs DNS 29.914 (d +1.540); c1 U_b+ 25.280 vs DNS 25.384
+
+REV 1 (D88 §2, added after the judge's rev-0 and rev-1 reports; NOT FROZEN): numbers that rev 1 quotes.
+ Bracketing pair at DNS Re_tau 6007.9: surveys 8, 9 (t = 0.627): Superpipe lambda 0.014851; Superpipe/DNS - 1 = +4.44%
+ Gap uncertainty at 6008: quadrature of pairing (|5.01 - 4.44| = 0.57) and Superpipe lambda 1.0: +-1.2 points; at 12055: +-1.0 (DNS lambda uncertainty not stated)
+ kappa_d trend, Hd without survey 26 (11 surveys): +0.0102 per decade of Re_tau
+ kappa_d trend, surveys 12-21 (9 surveys): +0.0154 per decade of Re_tau

@@ -1330,7 +1330,7 @@
   },
   {
    "item": "D88",
-   "title": "Diagnosis of principle-c1's Superpipe friction miss: facility offset at matched Re_tau plus an overlap-slope difference that grows with Re",
+   "title": "Diagnosis of principle-c1's Superpipe friction miss (closed with R1, R1', R5b, R4 open): post hoc, the Superpipe lambda sits 4.35-4.44% above the pipe DNS at matched Re_tau; the growth with Re is not attributed",
    "rating": "N1",
    "confidence": "medium",
    "nearest": "Pirozzoli et al. 2021 JFM 926 A28 (Superpipe about +2% above Prandtl, DNS about -2%, kappa 0.387, DNS agrees with Hi-Reff and CICLoPE); Furuichi et al. 2015 (Hi-Reff 6% below McKeon at Re_D 1e7, kappa 0.385)",
@@ -1355,6 +1355,7 @@
   "wildcard-a32-misalignment: shallow (1 read in full); unread Revell 2006/2011, Hamlington & Dahm 2008, Gence & Mathieu, Gorle 2014; Wu et al. (2018) Fig. 5 maps misalignment. Equivalent low-rotation conditioning would lower to N1.",
   "CS-torque-target: scoring closures by T stays N2 at standard depth; Mompean et al. 1996 and Modesti 2020 are unread in full and could move it to N1 (if they compare model and DNS vorticity sources a priori in ducts).",
   "wildcard-F3: shallow, no source read in full; Hamlington & Dahm 2008 and Revell 2006/2011 full texts, Kassinos & Reynolds structure models not searched; an angle-only lag or a strain-only time there would make it N1.",
-  "nonlocal-rapid-phi22: shallow (1 read in full); Manceau, Wang & Laurence 2001 and Bentaleb, Lardeau & Leschziner 2012 unread; a non-local kernel tested a priori on step, hill or hump budgets there would make it N1."
+  "nonlocal-rapid-phi22: shallow (1 read in full); Manceau, Wang & Laurence 2001 and Bentaleb, Lardeau & Leschziner 2012 unread; a non-local kernel tested a priori on step, hill or hump budgets there would make it N1.",
+  "D88: after-stage prior-art check owed (the D88 rating is before-stage N1 at 8db6639; the conclusion changed in rev 1 to a post-hoc facility-offset reading with the growth unattributed)."
  ]
 }

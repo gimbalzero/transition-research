@@ -310,6 +310,23 @@ def main():
             print(f"     T5' (not frozen) c1 U_CL+ {Um[-1]:.3f} vs DNS {q['ucl']:.3f} (d {Um[-1] - q['ucl']:+.3f}); "
                   f"c1 U_b+ {ubm:.3f} vs DNS {q['ub']:.3f}")
 
+    print("\nREV 1 (D88 §2, added after the judge's rev-0 and rev-1 reports; NOT FROZEN): numbers that rev 1 quotes.")
+    q = dns("6000")
+    lo, hi = byS[8], byS[9]
+    t = (np.log(q["Rt"]) - np.log(lo["Rt"])) / (np.log(hi["Rt"]) - np.log(lo["Rt"]))
+    lam89 = float(np.exp((1 - t) * np.log(lo["lam"]) + t * np.log(hi["lam"])))
+    g89 = 100 * (lam89 / q["lam"] - 1)
+    print(f" Bracketing pair at DNS Re_tau {q['Rt']:.1f}: surveys 8, 9 (t = {t:.3f}): Superpipe lambda {lam89:.6f};"
+          f" Superpipe/DNS - 1 = {g89:+.2f}%")
+    print(f" Gap uncertainty at 6008: quadrature of pairing (|5.01 - {g89:.2f}| = {abs(5.01 - g89):.2f}) and Superpipe"
+          f" lambda 1.0: +-{np.hypot(abs(5.01 - g89), 1.0):.1f} points; at 12055: +-1.0 (DNS lambda uncertainty not stated)")
+    for lab, keep in (("Hd without survey 26", lambda s: s in HD and s != 26),
+                      ("surveys 12-21", lambda s: s in HD and s not in ROUGH)):
+        rr = [d for d in D if keep(d["s"]) and T3[d["s"]]["n"] >= 5]
+        xx = np.log10([d["Rt"] for d in rr])
+        kk = np.array([T3[d["s"]]["kd"] for d in rr])
+        print(f" kappa_d trend, {lab} ({len(rr)} surveys): {np.polyfit(xx, kk, 1)[0]:+.4f} per decade of Re_tau")
+
 
 if __name__ == "__main__":
     main()
