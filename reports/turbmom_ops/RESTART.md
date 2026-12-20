@@ -2,6 +2,20 @@
 
 **2026-12-18 22:35 UTC: helper claude/harness-fixes-1218.** Architecture docs follow today's owner decisions (frozen set, SU2 solver of record, 1-D/2-D/3-D, second opinion removed). Judge AUDIT of F8 and of the v6 scoring change: both UPHELD WITH LIMITS (judge/f8_convention_audit.md, judge/v6_scoring_audit.md); text fixes applied, scorer unchanged. Owed to the coordinator (scorer side): owner_switch has no end condition if the R116 replay fails; tests/test_progress.py 5 failures; planner.md labels v6 as 'reading of Result 113'; progress.py text 'corrected inflow ... for every model' (K columns are F8-off); bar does not separate calibration rows. Prior art D85 part A: N2 (Baldwin–Lomax is the published field-quantity form). Fifteenth strategy review written.
 
+**2026-12-20 17:05 UTC: D88 closed (SOUND WITH LIMITS, merged); sessions cut back (owner: too many).**
+
+D88, the Superpipe diagnosis:
+- Firm: numerics are not the cause. c1 sits +0.8 to +1.4% from the pipe DNS at Re_τ 6008 and 12055.
+- Post hoc: the Superpipe λ sits +4.4% ± 1.2% and +4.35% ± 1.0% above that DNS, at y⁺ ≥ 100.
+- Still open: R1, R1′, R5b and R4. R118 stands.
+- Owed: the after-stage novelty check, and independent high-Re friction data (Hi-Reff, CICLoPE).
+- Judge reports: `judge/D88_derivation.md` and `judge/D88_derivation_rev1.md`.
+
+Sessions:
+- The owner cap is at most three helper sessions at once.
+- Rkein march convergence is paused (WIP on `claude/rkein-march-convergence`).
+- Running: D87 (rev 2 with the judge), R119 (solving) and v8.
+
 **2026-12-20 16:40 UTC: D87 judged UNSOUND (rev 0); three helpers started (owner-approved).** D87: the algebra holds, but the operator is not unique (nearest-root ties depend on order). Text and code disagree in two places, R2 skipped the momentum-quiet test, the corner τ̂ is singular, and the result depends on the domain cut. PT2 reproduces the lobe version L, not scored c1 (T); I recommended to the owner that it be named as its own version. Corrections were sent to the session.
 
 New helpers:
