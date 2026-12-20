@@ -1,0 +1,27 @@
+principle-pt2 cross-check, periodic channel Re_tau = 550: C_f = 2/U_b+^2 (u_tau = 1 by the momentum balance)
+constants principle-c1 (kappa 0.401, A 25.2, p 0.639, q 0.352, c 1.118), g* = 2/3; implementation check, not a scored row
+1-D PT2 (sigma.parallel, principle): C_f = 0.0058774 (n 400, y1+ 0.05), 0.0058777 (n 800, y1+ 0.025); two-grid change +0.006 %
+rans2d PT2: C_f = 0.0058956 (128 cells, y1+ 0.5), 0.0058823 (256 cells, y1+ 0.25); stop test met: True, True
+SU2 2-D G1: 512 cells, 23500 iterations, C_f = 0.0058861 (U_b 18.4332721); wall tau_w 0.99954; spanwise non-uniformity 0.0e+00; stop: S2
+SU2 2-D G2: 1024 cells, 23500 iterations, C_f = 0.0058797 (U_b 18.4433034); wall tau_w 0.99978; spanwise non-uniformity 0.0e+00; stop: S2
+SU2 3-D G1: 2048 cells, 23500 iterations, C_f = 0.0058861 (U_b 18.4332721); wall tau_w 0.99954; spanwise non-uniformity 1.4e-14; stop: S2
+
+Bands (D87 15.3)
+P87b1  SU2 2-D two-grid change of C_f (G2 against G1) = -0.109 %  (band 2 %)  -> PASS
+P87b2  SU2 |C_f(3-D G1) - C_f(2-D G1)|/C_f = 0.0000 %  (band 0.1 %)  -> PASS
+P87b3  SU2 2-D G2 against the 1-D PT2 (n 800) = +0.033 %  (band 0.5 %, field owner rule as D87 15.1)  -> PASS
+       (SU2 G1 against 1-D n 400: +0.148 %)
+gradient sensitivity (SU2 WEIGHTED_LEAST_SQUARES instead of D87's GREEN_GAUSS, same runs): C_f G1 0.0058922, G2 0.0058812; Green-Gauss against WLS: -0.104 % (G1), -0.026 % (G2)
+
+rans2d (no band in D87; same levels)
+rans2d two-grid change = -0.225 %  (level 2 %)  -> within
+rans2d against SU2 on the same cell counts: 128 cells +0.162 %, 256 cells +0.046 %; finest against 1-D (n 800): +0.078 %
+
+l column, SU2 2-D G2 (257 nodes) against the 1-D PT2 (sigma.length on the same nodes, exact forcing 1 - y):
+  max |l_SU2 - l_1D| / max l = 3.880e-03 at y = 1.00000; L1 relative = 2.692e-04
+  centre node (y = 1): l_SU2 = 5.198e-04, l_1D = 5.930e-34 (max l = 0.1340); l ~ tau_hat^p with tau_hat -> 0 there, so it carries the 0.05 % wall-shear estimate (tau_w = 0.99978) as tau_hat = 2.2e-04
+  without the centre node: max |dl|/max l = 1.414e-03
+
+Implementation notes
+  - SU2 gradient: the evaluator's Green-Gauss copy reproduces SU2's |S| (mu_t = rho l^2 |S| to 1e-9 relative in the converged runs; see the _track.csv files).
+  - the 1-D rows' tau_w is the exact forcing (1.0); the 2-D/SU2 tau_w is read from the velocity gradient at the wall node.

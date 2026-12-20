@@ -1,0 +1,2 @@
+case,dim,grid,cells,ny,iterations,stop,ub,cf,tau_w,nonuniform,wall_s,eval_s,constants
+channel550,3,G1,2048,128,23500,S2: read-out change < 1e-7 over 500 iterations and l change 9.6e-07 < 1e-6,18.433272117824473,0.005886065993312189,0.9995377245204433,1.4210854715202004e-14,1274.7,38.0,"principle-c1: kappa 0.401, A 25.2, p 0.639, q 0.352, c 1.118; g* 2/3"

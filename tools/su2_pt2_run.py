@@ -17,10 +17,11 @@ Cases (units rho = 1):
               pressure outlet, velocity inlet with SPECIFIED_INLET_PROFILE (DNS u of the in-house inflow, v = 0).
               Read: C_f(Re_theta) at the nine scored stations. Start: the inflow profile at every x.
 Per chunk: SU2 runs --chunk iterations from the last restart; the driver reads U, V, P (and, in 3-D, the z-average after
-checking w = 0 and no z-variation), builds the field with SU2's own WLS gradient (pt2.field_from_nodes: f = (U.grad)U +
+checking w = 0 and no z-variation), builds the field with SU2's own Green-Gauss gradient (pt2.field_from_nodes: f = (U.grad)U +
 grad P - body, body = Delta p / L), evaluates l, relaxes it (l <- l + relax (l_new - l)), writes it into Nu_Tilde and
-continues. Stop: the read-out changed < 1e-7 relative over the chunk AND l changed < 1e-6 (relative to its maximum), or
---maxiter (NOT CONVERGED). Resumable (state.json), safe under tools/run_resumable.sh. Writes <out>/pt2_<case>_<dim>d_<grid>.csv
+continues. Stop: channel: the read-out changed < 1e-7 relative over the chunk AND l changed < 1e-6 (relative to its maximum);
+plate: C_f(x) at every wall node changed < 1e-6 relative over the chunk (the ambient l toggles at noise level, see
+reports/turbmom_ops/pt2_implement.md) and the domain reaches past Re_theta 4061; else --maxiter (NOT CONVERGED). Resumable (state.json), safe under tools/run_resumable.sh. Writes <out>/pt2_<case>_<dim>d_<grid>.csv
 (+ _prof.csv for the channel, _curve.csv for the plate, _track.csv) and prints DONE.
 """
 import argparse
@@ -44,6 +45,7 @@ OUT = os.path.join(ROOT, "reports/turbmom_ops/pt2_su2")
 RE_TAU, L_SLAB, NX_SLAB, NZ = 550.0, 1.0, 4, 4
 LX, HY, DX1, Y1_PLATE, W_PLATE = 3.0e6, 2.0e5, 1500.0, 10.0, 8000.0
 ZPG_RT = [1006.534, 1420.96, 2000.703, 2536.827, 3031.843, 3273.634, 3626.304, 3969.154, 4061.378]
+STOP_PLATE = 1e-6
 CONSTANTS = "principle-c1: kappa 0.401, A 25.2, p 0.639, q 0.352, c 1.118; g* 2/3"
 
 
@@ -190,7 +192,7 @@ VISCOSITY_MODEL= CONSTANT_VISCOSITY
 MU_CONSTANT= {self.nu!r}
 REF_LENGTH= 1.0
 REF_AREA= 1.0
-NUM_METHOD_GRAD= WEIGHTED_LEAST_SQUARES
+NUM_METHOD_GRAD= GREEN_GAUSS
 CFL_NUMBER= {cfl}
 CFL_ADAPT= NO
 ITER= {chunk}
@@ -450,12 +452,27 @@ def main():
         it = st["iter"] + len(hist)
         key = ro["ub"]
         prev = st["track"][-1]["ro"] if st["track"] else None
-        row = dict(iter=it, rms_p=rp[-1], ro=key, dl=dl, mu_t_check=smu, dev=info["dev"], wall_s=dt, eval_s=ev)
+        dcf = None
+        if a.case == "zpg":                      # plate: C_f(x) at every wall node, as the v8 plate rows' stop test
+            m = ro["x"] > 0
+            cpf = os.path.join(rundir, "cf_prev.npy")
+            if os.path.exists(cpf):
+                dcf = float(np.max(np.abs(ro["cf"][m] / np.load(cpf)[m] - 1.0)))
+            np.save(cpf, ro["cf"])
+        row = dict(iter=it, rms_p=rp[-1], ro=key, dl=dl, dcf=dcf, mu_t_check=smu, dev=info["dev"], wall_s=dt, eval_s=ev)
         st["track"].append(row)
         shutil.copyfile(os.path.join(rundir, "restart.dat"), os.path.join(rundir, f"restart_{it}.dat"))
         write_restart(os.path.join(rundir, f"restart_{it}.dat"), b, names, d)       # carries the next l
         old = st["iter"]; st["iter"], st["wall"], st["eval_s"] = it, st["wall"] + dt, st["eval_s"] + ev
-        if prev is not None and len(hist) == a.chunk and abs(key - prev) < 1e-7 * abs(key) and dl < 1e-6:
+        if a.case == "zpg":
+            # the ambient (outside the layer) l is read from noise-level shear and toggles between refreshes (nu_t there is
+            # < 1e-2 nu), so the plate's test is on the flow: C_f(x) at every wall node changed less than STOP_PLATE over a
+            # chunk, with the domain reaching past Re_theta 4061
+            if dcf is not None and len(hist) == a.chunk and dcf < STOP_PLATE and ro["theta_end"] > ZPG_RT[-1]:
+                st["converged"] = f"S2: C_f(x) max relative change < {STOP_PLATE:g} over the last {a.chunk} iterations"
+            elif it >= a.maxiter:
+                st["converged"] = f"NOT CONVERGED: maxiter {a.maxiter} reached"
+        elif prev is not None and len(hist) == a.chunk and abs(key - prev) < 1e-7 * abs(key) and dl < 1e-6:
             st["converged"] = f"S2: read-out change < 1e-7 over {a.chunk} iterations and l change {dl:.1e} < 1e-6"
         elif it >= a.maxiter:
             st["converged"] = f"NOT CONVERGED: maxiter {a.maxiter} reached"
@@ -463,7 +480,7 @@ def main():
         np.save(os.path.join(rundir, "lfinal.npy"), lnew)
         if old and os.path.exists(os.path.join(rundir, f"restart_{old}.dat")):
             os.remove(os.path.join(rundir, f"restart_{old}.dat"))
-        print(f"iter {it} rms[P] {rp[-1]:.2f} readout {key:.10g} dl {dl:.2e} mu_t check {smu:.1e} ({dt:.0f} s + {ev:.0f} s eval)", flush=True)
+        print(f"iter {it} rms[P] {rp[-1]:.2f} readout {key:.10g} dl {dl:.2e}" + (f" dcf {dcf:.2e}" if dcf is not None else "") + f" mu_t check {smu:.1e} ({dt:.0f} s + {ev:.0f} s eval)", flush=True)
     # final read-out on the last restart (the l written into it is the one SU2 last ran with)
     names, d, b = read_restart(os.path.join(rundir, f"restart_{st['iter']}.dat"))
     idx = grid_index(case, d, names)

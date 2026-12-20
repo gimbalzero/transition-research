@@ -11,9 +11,10 @@ additions that only change how a field is sampled and where it comes from:
     traversed piece (D87 section 12.6: "at every element-face crossing plus the element midpoint of each traversed
     piece", Q1 on a tensor grid) instead of at a fixed step (`sampler="uniform"`, the script's realisation, which
     costs ~10^6 samples per chord on a boundary-layer mesh with y1+ = 0.5);
-  * `wls_gradient` reproduces SU2's `WEIGHTED_LEAST_SQUARES` nodal gradient on a tensor-product (structured quad or
-    hex) mesh, which is the A of record (D87 section 12.6), and `field_from_nodes` assembles a `Field` from nodal
-    arrays (SU2 restart, rans2d cell centres).
+  * `gg_gradient` reproduces SU2's `GREEN_GAUSS` nodal gradient on a tensor-product (structured quad or hex) mesh,
+    which is the A of record (D87 section 12.6; `wls_gradient` does the same for `WEIGHTED_LEAST_SQUARES`, used only for
+    the sensitivity runs of reports/turbmom_ops/pt2_su2/wls_variant), and `field_from_nodes` assembles a `Field` from
+    nodal arrays (SU2 restart, rans2d cell centres).
 
 What the evaluator takes: nodal velocity, its gradient A = grad U, the momentum forcing f = (U.grad)U + grad P / rho
 (minus a body force where the solver applies one), the kinematic viscosity, the wall components as continuum polylines
@@ -532,16 +533,35 @@ def wls_gradient(xs, ys, Q, periodic_x=False):
     return gx, gy
 
 
+def gg_gradient(xs, ys, Q, periodic_x=False):
+    """SU2's NUM_METHOD_GRAD = GREEN_GAUSS (the A of record, D87 section 12.6) on a tensor-product quad mesh: the
+    median-dual cell of an interior node gives the central difference (Q[i+1] - Q[i-1]) / (x[i+1] - x[i-1]) on any
+    spacing; a node on a non-periodic boundary closes its dual cell with the boundary face (value Q[i]) and gets the
+    one-sided difference; the two images of a periodic pair get the central difference across the period."""
+    nx, ny = Q.shape
+    gx = np.empty_like(Q); gy = np.empty_like(Q)
+    gx[1:-1] = (Q[2:] - Q[:-2]) / (xs[2:] - xs[:-2])[:, None]
+    if periodic_x:
+        Lx = xs[-1] - xs[0]
+        gx[0] = gx[-1] = (Q[1] - Q[-2]) / (xs[1] - (xs[-2] - Lx))
+    else:
+        gx[0] = (Q[1] - Q[0]) / (xs[1] - xs[0]); gx[-1] = (Q[-1] - Q[-2]) / (xs[-1] - xs[-2])
+    gy[:, 1:-1] = (Q[:, 2:] - Q[:, :-2]) / (ys[2:] - ys[:-2])[None, :]
+    gy[:, 0] = (Q[:, 1] - Q[:, 0]) / (ys[1] - ys[0]); gy[:, -1] = (Q[:, -1] - Q[:, -2]) / (ys[-1] - ys[-2])
+    return gx, gy
+
+
 def field_from_nodes(xs, ys, U, V, P, nu, sides, walls, body=(0.0, 0.0), periodic_x=False, solid=None,
-                     sampler="mesh", grad=None):
+                     sampler="mesh", grad=None, gradient="gg"):
     """A Field from nodal U, V, P (arrays (nx, ny)) on a tensor grid. A = WLS gradient (SU2's), f = (U.grad)U +
     grad P (rho = 1) - body, with `body` the constant body force per unit mass the solver applies (the streamwise-
     periodic pressure drop of SU2: its -(Delta p / L) is the body acceleration). grad: optional precomputed
     (Ux, Uy, Vx, Vy, Px, Py)."""
     if grad is None:
-        Ux, Uy = wls_gradient(xs, ys, U, periodic_x)
-        Vx, Vy = wls_gradient(xs, ys, V, periodic_x)
-        Px, Py = wls_gradient(xs, ys, P, periodic_x)
+        gf = gg_gradient if gradient == "gg" else wls_gradient       # D87 12.6: SU2's Green-Gauss gradient is the A of record
+        Ux, Uy = gf(xs, ys, U, periodic_x)
+        Vx, Vy = gf(xs, ys, V, periodic_x)
+        Px, Py = gf(xs, ys, P, periodic_x)
     else:
         Ux, Uy, Vx, Vy, Px, Py = grad
     fx = U * Ux + V * Uy + Px - body[0]

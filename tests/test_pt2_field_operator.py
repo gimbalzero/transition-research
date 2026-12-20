@@ -169,3 +169,17 @@ def test_g_bound_3d_irrotational():
     assert gm <= 1 / 3 + 1e-12
     shear = np.zeros((3, 3)); shear[0, 1] = 1.0
     assert pt2.g_sv(shear) == 1.0
+
+
+def test_gg_gradient_central_inside_one_sided_at_boundaries_and_across_the_period():
+    xs = np.array([0.0, 0.1, 0.25, 0.45, 0.7]); ys = np.array([0.0, 0.01, 0.03, 0.07, 0.15, 0.31])
+    Q = 3.0 * xs[:, None] - 2.0 * ys[None, :]
+    gx, gy = pt2.gg_gradient(xs, ys, Q)
+    assert np.allclose(gx, 3.0) and np.allclose(gy, -2.0)
+    Q2 = ys[None, :] ** 2 + 0 * xs[:, None]
+    _, gy2 = pt2.gg_gradient(xs, ys, Q2)
+    assert abs(gy2[0, 0] - ys[1]) < 1e-15                                    # wall node: one-sided
+    assert abs(gy2[0, 2] - (ys[3] ** 2 - ys[1] ** 2) / (ys[3] - ys[1])) < 1e-15   # interior: central on any spacing
+    xp = np.array([0.0, 0.25, 0.5, 0.75, 1.0]); Qp = np.sin(2 * np.pi * xp)[:, None] * np.ones((1, 3))
+    gxp, _ = pt2.gg_gradient(xp, np.array([0.0, 1.0, 2.0]), Qp, periodic_x=True)
+    assert abs(gxp[0, 0] - gxp[-1, 0]) == 0.0 and abs(gxp[0, 0] - (Qp[1, 0] - Qp[-2, 0]) / 0.5) < 1e-15
