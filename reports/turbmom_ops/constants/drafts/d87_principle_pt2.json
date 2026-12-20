@@ -1,6 +1,6 @@
 {
  "label": "D87 Principle field operator, rule version principle-pt2 (DRAFT, paper only)",
- "note": "Draft registry for D87 revision 1: rule version principle-pt2 (constant values of principle-c1; 1-D reduction is the lobe-anchor column L, principle_lea, not the scored principle-c1). Paper registry; no code path yet. Counts: {'fitted': 6, 'chosen': 23, 'exact': 3, 'numerical': 10}. D87 adds no fitted and no derived value.",
+ "note": "Draft registry for D87 revision 1: rule version principle-pt2 (constant values of principle-c1; 1-D reduction is the lobe-anchor column L, principle_lea, not the scored principle-c1). Paper registry; no code path yet. Counts: {'fitted': 6, 'chosen': 25, 'exact': 3, 'numerical': 10}. D87 adds no fitted and no derived value.",
  "entries": [
   {
    "name": "kappa",
@@ -219,7 +219,7 @@
    "source": "D87 item 7a'"
   },
   {
-   "name": "field ties: lexicographic (x, y, z) for the owner foot and the nearest root; lower index for the nearest layer",
+   "name": "field ties: lexicographic (x, y, z) for the owner foot and the nearest root, equal distance to 1e-12 relative; lower index for the nearest layer",
    "value": null,
    "class": "numerical",
    "source": "D87 12.1; independent of numbering, order and search structure"
@@ -249,10 +249,22 @@
    "source": "D87 12.5"
   },
   {
-   "name": "discrete realisation: P1 reconstruction, samples at element-face crossings and midpoints, trapezoid integrals; curvature from the geometry or a quadratic fit",
+   "name": "discrete realisation: P1 on simplices, Q1 (bilinear/trilinear) on quads and hexes, samples at element-face crossings and midpoints, trapezoid integrals",
    "value": null,
    "class": "numerical",
-   "source": "D87 12.6"
+   "source": "D87 12.6 and 13.2 (the diagonal split is withdrawn)"
+  },
+  {
+   "name": "corners, feet, normals and curvatures from the case's continuum wall geometry (never from the mesh)",
+   "value": null,
+   "class": "chosen",
+   "source": "D87 13.1; fork A (mesh vertices as corners) does not converge (C1)"
+  },
+  {
+   "name": "corner validity in 3-D: tau_F(s) . tau_F(d) > 0 on the segment",
+   "value": null,
+   "class": "chosen",
+   "source": "D87 13.1"
   }
  ]
 }

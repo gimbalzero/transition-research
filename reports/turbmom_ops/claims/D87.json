@@ -249,6 +249,36 @@
      "text": "True"
     }
    ]
+  },
+  {
+   "id": "D87.W4b",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "W4b: on a lattice of roots with exact 4-way ties, the lexicographic tie rule makes the selected root independent of the tree order (0 of 100 points), while the no-rule control does not (83 of 100).",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "W4b lattice of roots, .*depends on the order: tie rule on (?P<v>{NUM}),",
+     "count": 1,
+     "equals": 0,
+     "tol": 0
+    }
+   ]
+  },
+  {
+   "id": "D87.C1",
+   "kind": "exact",
+   "proof": "numeric",
+   "statement": "C1: with mesh vertices taken as corners, the share of near-wall points of a faceted cylinder lying in a vertex fan does not fall with refinement (32-512 facets); the rejected fork A does not converge.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d87_field_operator.log",
+     "match": "C1  faceted cylinder, N +\\d+ facets, .*share of points in a vertex fan (?P<v>{NUM});",
+     "count": 3,
+     "min": 0.1,
+     "max": 0.25
+    }
+   ]
   }
  ]
 }

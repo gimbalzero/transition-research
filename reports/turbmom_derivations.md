@@ -15763,7 +15763,7 @@ A86.2′ (A67's p). A67 stays as the cross-check of §13.2.
      - that the anchor is stable above 1% reversals, label-free ("faces a stream" is a boundary-type reading), or
        valid off the chord or in SU2 (item 7a is OPEN).
 
-## D87 (2026-12-20). The Principle as one complete 2-D/3-D field operator (PT2): a unique, finite mixing length at every point of any steady state, from one definition with no flow label. Paper first, helper session `claude/d87-principle-2d-field` (owner approval 2026-12-20: "continue the 2-D derivation, so that the solver is ready when SU2 is ready"). Status: REVISION 1 FOR JUDGE after `judge/D87_derivation.md` (rev 0 UNSOUND; answered in §12, which holds where it disagrees with §4-§11; rule version `principle-pt2`, distinct from the scored principle-c1). Builds on D85 (PT, SOUND WITH LIMITS) and D86 (item 9′, SOUND WITH LIMITS; R117 PASS with limits). It closes D85's six open items: item 7a off the chord, the reading A/B fork, τ̂ off the wall-normal line, ownership against the nearest wall, the |S| choice, and the chord direction where ∇U is degenerate. Frozen set `principle-c1` unchanged (κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118; no refit). No solver run on the rule, no held-out data read, nothing fitted. Prior art BEFORE: `prior_art_reports/principle_2d_field_operator_before.md` (overall N2; the field generalisation itself is N0, Baldwin & Lomax 1978). Check script `validation/turbmom_d87_field_operator.py` (`.log`); claims `claims/D87.json`; draft registry `constants/drafts/d87_principle_pt2.json`.
+## D87 (2026-12-20). The Principle as one complete 2-D/3-D field operator (PT2): a unique, finite mixing length at every point of any steady state, from one definition with no flow label. Paper first, helper session `claude/d87-principle-2d-field` (owner approval 2026-12-20: "continue the 2-D derivation, so that the solver is ready when SU2 is ready"). Status: REVISION 2 FOR JUDGE after `judge/D87_derivation.md` (rev 0 UNSOUND, answered in §12) and `judge/D87_derivation_rev1.md` (rev 1 UNSOUND, answered in §13; later sections hold where they disagree with earlier ones; rule version `principle-pt2`, distinct from the scored principle-c1). Builds on D85 (PT, SOUND WITH LIMITS) and D86 (item 9′, SOUND WITH LIMITS; R117 PASS with limits). It closes D85's six open items: item 7a off the chord, the reading A/B fork, τ̂ off the wall-normal line, ownership against the nearest wall, the |S| choice, and the chord direction where ∇U is degenerate. Frozen set `principle-c1` unchanged (κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118; no refit). No solver run on the rule, no held-out data read, nothing fitted. Prior art BEFORE: `prior_art_reports/principle_2d_field_operator_before.md` (overall N2; the field generalisation itself is N0, Baldwin & Lomax 1978). Check script `validation/turbmom_d87_field_operator.py` (`.log`); claims `claims/D87.json`; draft registry `constants/drafts/d87_principle_pt2.json`.
 
 ### 0. Question, success and failure
 
@@ -16154,3 +16154,90 @@ On the synthetic step only 38 of 4287 nodes change between the two readings, so 
   - 3-D evaluation (none was run);
   - that an SU2 PT2 reproduces the scored principle-c1 (T);
   - any evidence for the law from P87a-P87d.
+
+### 13. Revision 2 (2026-12-20), after `judge/D87_derivation_rev1.md` (UNSOUND)
+
+§0 is unchanged. Where §4-§12 and this section disagree, this section holds. The rev 1 report found items 2, 3, 7, 8 and 9 met; this section answers its five required changes and its overclaims. The log gains lines C1, W4 (tie count and control) and W4b.
+
+**13.0 Scope of the title (overclaim).** D87's object is PT2 = `principle-pt2`. "A unique, finite mixing length at every point of any steady state" is now claimed only as follows:
+- **2-D:** under the case inputs listed in 13.1 and 13.5, and as an operator on a fixed field (13.2).
+- **3-D:** not evaluated; claimed only as a definition.
+
+Stale text is replaced here:
+- §7's L ≈ 10² is replaced by §12.6's 10²-10³ elements crossed.
+- §8's counts are replaced by the registry note (13.6).
+
+**13.1 Corners come from the continuum geometry (required change 1).**
+- **Rule (chosen).** The wall is the continuum surface of the case's geometry: an analytic shape, CAD, or the tabulated contour with its stated interpolant. This is part of the problem statement, in the same way that which boundaries are walls is; it is not a flow label.
+  - Foot points, normals, principal curvatures and corners are those of that surface.
+  - **A corner is a point where the continuum surface's normal is discontinuous**: the step lip, a trailing edge, the step's foot.
+  - The mesh never defines a corner. A faceted mesh wall is only the discretisation of the surface. Feet are found on the continuum surface (route (a): from the gathered wall geometry).
+- **Why not a mesh criterion.** A mesh rule with no threshold is fork A of the rev 1 report: every facet vertex with a normal jump is a corner. Check C1 makes this concrete on a faceted circular cylinder (circumscribed polygon) with vertices taken as corners:
+
+  | Facets | Share of near-wall points in a vertex fan | Median \|τ̂ − τ̂_continuum\|/τ̂ |
+  |---|---|---|
+  | 32 | 0.180 | 0.195 |
+  | 128 | 0.138 | 0.091 |
+  | 512 | 0.152 | 0.070 |
+
+  The share of points in a vertex fan does not fall with refinement, so fork A does not converge to the smooth-foot definition. It is rejected. With the continuum circle, no point is a corner and τ̂ is finite at all 400 points.
+- **Convergence consequence, stated.** l converges with the mesh to the continuum operator away from corners. At a true corner it converges to the corner definition of §12.4 inside the fan, with the stated jump at the fan's edges.
+- **Case input.** A case that supplies no continuum geometry cannot be run with PT2 until it does. On the bar: the step and the cylinder are analytic, the NACA 4412 has its formula (and a sharp trailing edge, which is a corner), the hill has a polynomial, and the hump has a tabulated contour whose interpolant must be stated.
+- **3-D reference for "one sign".** At a corner foot, the carried traction τ_F (a 2-vector in e_r^⊥ in 3-D) is valid if τ_F(s)·τ_F(d) > 0 on the whole segment, where τ_F(d) is its value at x. That is the reference the code already used in 2-D. At a smooth foot the reference stays τ_w (D85).
+
+**13.2 P87c restated, and the quad rule replaced (required change 2).**
+- **P87c (restated).** PT2 is an operator on a fixed gathered field: identical input bits for node coordinates, U, ∇U, P, f, the wall geometry and τ_w. On such a field its l is bit-identical:
+  - under any renumbering of the nodes and elements;
+  - under any evaluation order;
+  - under any search structure;
+  - under any split of the evaluation among processes.
+- **Not claimed.** SU2 states computed on different partitions are not bit-identical inputs (nodal Green-Gauss sums depend on the partition), and l on them is not claimed bit-identical. The claims "independent of the partition" (§12.1) and "rotation covariant" (§4 item 6′, which fails on the tie set, where a coordinate rule is used) are withdrawn.
+- **Failure attribution.** A P87c failure on a fixed field is an incomplete definition or an implementation fault, and it is attributed with the input bits shown equal.
+- **Quads and hexes** are reconstructed with bilinear Q1 or trilinear Q1 (numerical). That rule does not depend on the numbering. The lowest-index diagonal split of §12.6 is withdrawn. Triangles and tetrahedra stay P1.
+
+**13.3 The pipe's own band (required change 3).**
+- **P87b2** (|C_f,3-D − C_f,2-D|/C_f ≤ 0.1%) applies only to rows that are true extrusions: channel, open channel and Couette, 17 rows.
+- **P87b2-pipe.** For the 6 pipe rows, |C_f,3-D periodic section − C_f,2-D axisymmetric|/C_f ≤ 1%, on each grid.
+  - The two runs discretise the same continuum problem with different meshes. J comes from the continuum circle in both (13.1), not from a fit.
+  - The 1% is **chosen**: half the 2% two-grid criterion. It is not derived. If the larger of the two runs' two-grid changes exceeds 1%, P87b2-pipe is NO VERDICT on that row.
+- **KKH** is a true extrusion; it falls under P87b2.
+
+**13.4 W4 can now fail, and the claims are narrowed (required change 4).**
+- **W4** (wake at ε 0.04) logs the number of borrowed nodes whose nearest roots tie with different (n, t): **1**. Its control (tie rule off, the search structure's first answer, four tree orders) changes l at **0** nodes. On this field the tie therefore does not change l, and W4 by itself could not have detected a bad tie rule. This is reported as such.
+- **W4b** tests the selection rule where it matters: a lattice of roots, 100 query points with exact 4-way ties, 8 tree orders.
+  - Tie rule on: the selected root depends on the order at **0** points.
+  - Control (rule off): it does at **83**.
+  - The tie tolerance 10⁻¹² (relative) is now in the registry.
+- **Withdrawn:** "rotation covariant" for the tie set, and "independent of the partition" (13.2).
+
+**13.5 The period length (required change 5).**
+- **Declared.** A chord nearly parallel to a periodic direction can stay inside the layer up to the cap, which is twice the domain diagonal (numerical). l at such points then depends on the period length chosen for the case, through the cap. That is a case dependence like §12.5's inflow and outflow placement.
+- **Scope.** The cap matters only for chords that meet no wall or free-stream boundary within it. In wall-bounded periodic cases (channel boxes, periodic hill), that requires a chord within about (wall gap)/(cap) radians of the periodic direction.
+- **Coverage.** No log line exercises a wrapping chord. The script wraps in x only; the definition wraps every periodic pair.
+
+**13.6 Registry and ledger.** `constants/drafts/d87_principle_pt2.json`:
+- "corners from the continuum geometry" (chosen), replacing the vertex test;
+- the tie tolerance 10⁻¹² (numerical);
+- Q1 reconstruction for quads and hexes, replacing the diagonal split (numerical);
+- the pipe band (a prediction band, not a rule constant; not listed).
+
+Ledger #126 now says corners come from the continuum geometry, and records C1's fork-A non-convergence.
+
+**13.7 What D87 may claim, as revised.**
+- **May claim:**
+  - E87.1-E87.6;
+  - R1 (29/29);
+  - R2 and R2f (9 witness profiles);
+  - the ε² trend on three analytic thin layers;
+  - on the two prescribed 2-D fields: finite l ≥ 0, independent of evaluation order and tree order;
+  - a selection rule that removes order dependence at exact ties (W4b);
+  - a finite corner value in the continuum;
+  - that vertex-defined corners do not converge on faceted curved walls (C1).
+- **May not claim:**
+  - uniqueness on meshed walls without a continuum geometry;
+  - 3-D evaluation;
+  - partition or renumbering bit-identity of SU2 states;
+  - independence from the period length for near-periodic chords;
+  - corner convergence across the fan's edges;
+  - that an SU2 PT2 reproduces scored principle-c1;
+  - any evidence for the law.

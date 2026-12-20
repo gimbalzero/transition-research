@@ -40,9 +40,16 @@ W2  mixing layer r 0.6   eps 0.02: max |dl|/max l = 0.0032; L1 |dl|/L1 l = 0.001
 R2f plane wake, co-flow  eps 0.04, f = u u_x + v u_y: l_PT2 == l_march(anchor lobe) bit for bit: True; quiet samples 176 of 401
 R2f flat-plate layer     eps 0.04, f = u u_x + v u_y: l_PT2 == l_march(anchor lobe) bit for bit: True; quiet samples 193 of 301
 R2f mixing layer r 0.6   eps 0.04, f = u u_x + v u_y: l_PT2 == l_march(anchor lobe) bit for bit: True; quiet samples 133 of 401
-W4  wake eps 0.04 (symmetric about its axis, nearest-root ties present): root tree built in two other orders (and evaluation order permuted): bit-identical True, True
+W4  wake eps 0.04: borrowed nodes whose nearest roots tie with different (n, t): 1
+W4  tie rule on: root tree built in two other orders (and evaluation order permuted): bit-identical True, True
+W4  control, tie rule off (search structure's first answer), four tree orders: largest number of nodes whose l differs between orders = 0
 W4  wake eps 0.04, g* = 0.5: nodes whose l changes 0 of 401; max |dl|/max l 0.0000
 W4  wake eps 0.04, g* = 0.8: nodes whose l changes 0 of 401; max |dl|/max l 0.0000
+W4b lattice of roots, 100 query points with 4-way ties, 8 tree orders: query points whose selected root depends on the order: tie rule on 0, tie rule off (control) 83
+C1  faceted cylinder, N  32 facets, vertices as corners (rejected fork A): share of points in a vertex fan 0.180; median |tau_hat - tau_hat(continuum)|/tau_hat 0.195
+C1  faceted cylinder, N 128 facets, vertices as corners (rejected fork A): share of points in a vertex fan 0.138; median |tau_hat - tau_hat(continuum)|/tau_hat 0.091
+C1  faceted cylinder, N 512 facets, vertices as corners (rejected fork A): share of points in a vertex fan 0.152; median |tau_hat - tau_hat(continuum)|/tau_hat 0.070
+C1  continuum geometry (chosen): the foot, the curvature and corners are those of the circle; no point is a corner; tau_hat finite at 400 of 400 points
 W3  synthetic step (lip at (0, 1), floor y = 0, top wall y = 3): prescribed smooth field, no solver
 W3  4287 fluid nodes: l finite and >= 0 everywhere: True; max l = 1.1779; evaluation order permuted: bit-identical True; root tree built in another order: bit-identical True
 W3  g* = 0.5: nodes whose l changes 41 of 4287; share changed by more than 2%: 0.0091

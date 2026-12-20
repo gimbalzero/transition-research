@@ -14,7 +14,9 @@ Part R (reductions on 1-D chords, bit for bit):
   R2  one marched profile per layer type: PT2 against sigma.edges(anchor='lobe') and march.geometry's arrays, with a
       model-stress forcing f so the momentum-quiet test is exercised (rev 1)
   R2f the three W2 columns at eps 0.04 with the physical thin-layer f, against the lobe march (rev 1)
-  W4  nearest-root tie rule (root tree built in other orders) and sensitivity to g* (rev 1)
+  W4  nearest-root tie rule (root tree built in other orders, tie count, no-rule control) and sensitivity to g*
+  W4b the selection rule on a lattice of roots with exact ties, against the no-rule control (rev 2)
+  C1  corners from the continuum geometry against mesh vertices as corners on a faceted cylinder (rev 2)
 Part W (2-D evaluator on prescribed fields):
   W1  2-D extrusions of a two-wall channel and of a Couette-Poiseuille flow: every column against the 1-D PT2
   W2  thin layers (wake in co-flow, flat-plate layer, mixing layer r 0.6), eps = dDelta/dx at three values:
@@ -502,6 +504,23 @@ def owner_inputs(F, P):
     |tau_w| > 0. Returns (d_o, tau_hat, d+, J_eff, kind) or (inf, 1, inf, 1, 'none')."""
     cand = []
     for ci, comp in enumerate(F.walls):
+        if isinstance(comp, dict):                              # continuum geometry: a circle (cx, cy, R), fluid outside
+            cx, cy, Rc = comp["circle"]
+            rr = float(np.hypot(P[0] - cx, P[1] - cy)); dd = rr - Rc
+            if dd <= 0.0:
+                return 0.0, 1.0, 0.0, 1.0, "on wall"
+            er = (P - np.array([cx, cy])) / rr; q = np.array([cx, cy]) + Rc * er
+            A = F.A_at(q[0] + 1e-12 * er[0], q[1] + 1e-12 * er[1])
+            t = np.array([-er[1], er[0]]); tw = F.nu * float(t @ A @ er)
+            m = max(8, int(np.ceil(dd / F.h))); ss = np.linspace(0.0, dd, m + 1)
+            px, py = q[0] + ss * er[0], q[1] + ss * er[1]
+            ft = F.interp(F.fx, px, py) * t[0] + F.interp(F.fy, px, py) * t[1]
+            aw = (Rc + ss) / Rc                                 # smooth convex foot: a(s) = 1 - s kappa, kappa = -1/R
+            cum = np.concatenate([[0.0], np.cumsum(0.5 * (aw[1:] * ft[1:] + aw[:-1] * ft[:-1]) * np.diff(ss))])
+            tF = (tw + cum) / aw
+            valid_sign = bool(np.all(np.sign(tF[1:]) == np.sign(tw))) and tw != 0.0
+            cand.append(dict(d=dd, q=q, tw=tw, twa=abs(tw), tF=float(tF[-1]), valid=valid_sign, vis=True, corner=False))
+            continue
         dd, q, segs = wall_data(F, P, comp)
         if dd == 0.0:
             return 0.0, 1.0, 0.0, 1.0, "on wall"
@@ -585,7 +604,27 @@ def sample_chord(F, P, n_dir, t_dir, smax):
     return s_all, uc, gc, sg, fcs, res[-1.0][3], res[1.0][3], len(res[-1.0][0])
 
 
-def evaluate(F, nodes, kinematic=True, order=None, gstar=GSTAR, tree_perm=None):
+def pick_root(tree, rp, dirs, P, tie_rule=True, ntie=None):
+    """Nearest root; ties (equal distance to 1e-12 relative, numerical) go to the lexicographically smallest root
+    (x, y). tie_rule=False is the control: the search structure's own first answer."""
+    kq = 16; nr = len(rp)
+    while True:
+        dq, iq = tree.query(P, k=min(kq, nr))
+        dq = np.atleast_1d(dq); iq = np.atleast_1d(iq)
+        tied = dq <= dq[0] * (1 + 1e-12) + 1e-300
+        if tied.all() and len(iq) < nr:
+            kq *= 4
+            continue
+        cands = iq[tied]
+        if ntie is not None and dirs is not None:
+            dset = {tuple(np.round(np.concatenate(dirs[k]), 15)) for k in cands}
+            ntie[0] += int(len(dset) > 1)                    # tied roots that carry different (n, t)
+        if not tie_rule:
+            return int(iq[0])
+        return int(min(cands, key=lambda k: (rp[k][0], rp[k][1])))
+
+
+def evaluate(F, nodes, kinematic=True, order=None, gstar=GSTAR, tree_perm=None, tie_rule=True):
     """PT2 on the given fluid nodes (list of (i, j)). Returns l and per-node diagnostics."""
     xs, ys = F.xs, F.ys
     pts = np.array([[xs[i], ys[j]] for i, j in nodes])
@@ -615,19 +654,10 @@ def evaluate(F, nodes, kinematic=True, order=None, gstar=GSTAR, tree_perm=None):
     rp = np.array(allp)
     tree = cKDTree(rp)
     rootset = {p: k for k, p in enumerate(allp)}
+    ntie = [0]
 
     def nearest_root(P):
-        # nearest root; ties (equal distance to 1e-12 relative) go to the lexicographically smallest root (x, y)
-        kq = 16
-        while True:
-            dq, iq = tree.query(P, k=min(kq, len(allp)))
-            dq = np.atleast_1d(dq); iq = np.atleast_1d(iq)
-            tied = dq <= dq[0] * (1 + 1e-12) + 1e-300
-            if tied.all() and len(iq) < len(allp):
-                kq *= 4
-                continue
-            cands = iq[tied]
-            return int(min(cands, key=lambda k: (rp[k][0], rp[k][1])))
+        return pick_root(tree, rp, dirs, P, tie_rule, ntie)
     smax = 2.0 * np.hypot(xs[-1] - xs[0], ys[-1] - ys[0])
     idx = range(len(nodes)) if order is None else order
     l = np.zeros(len(nodes)); diag = [None] * len(nodes)
@@ -644,6 +674,7 @@ def evaluate(F, nodes, kinematic=True, order=None, gstar=GSTAR, tree_perm=None):
                                     sigref=smax_dom)
         l[m] = pt2_length(d_o, th, dwp, Jo, bm, bp, Jo)
         diag[m] = dict(borrowed=borrowed, owner=okind, info=info, ends=(elo, ehi), bm=bm, bp=bp)
+    evaluate.ties = ntie[0]
     return l, diag
 
 
@@ -782,15 +813,69 @@ for label, maker, kind in (("plane wake, co-flow", wake_field, "stream"), ("flat
 # ---- W4: tie rule and sensitivity to g*
 Fw, iw = wake_field(0.04); Fw.U[iw, 0] = 1.0; Fw.U[iw, -1] = 1.0
 nodes_w = [(iw, j) for j in range(len(Fw.ys))]
-lw0, _ = evaluate(Fw, nodes_w)
+lw0, _ = evaluate(Fw, nodes_w); nt0 = evaluate.ties
 lw1, _ = evaluate(Fw, nodes_w, tree_perm=11)
 lw2, _ = evaluate(Fw, nodes_w, tree_perm=12, order=list(np.random.default_rng(5).permutation(len(nodes_w))))
-emit(f"W4  wake eps 0.04 (symmetric about its axis, nearest-root ties present): root tree built in two other orders "
-     f"(and evaluation order permuted): bit-identical {bool(np.array_equal(lw0, lw1))}, {bool(np.array_equal(lw0, lw2))}")
+emit(f"W4  wake eps 0.04: borrowed nodes whose nearest roots tie with different (n, t): {nt0}")
+emit(f"W4  tie rule on: root tree built in two other orders (and evaluation order permuted): bit-identical "
+     f"{bool(np.array_equal(lw0, lw1))}, {bool(np.array_equal(lw0, lw2))}")
+ctrl = [evaluate(Fw, nodes_w, tree_perm=sd, tie_rule=False)[0] for sd in (None, 11, 12, 13)]
+ndc = max(int(np.sum(c != ctrl[0])) for c in ctrl[1:])
+emit(f"W4  control, tie rule off (search structure's first answer), four tree orders: largest number of nodes whose l "
+     f"differs between orders = {ndc}")
 for gs in (0.5, 0.8):
     lg, _ = evaluate(Fw, nodes_w, gstar=gs)
     emit(f"W4  wake eps 0.04, g* = {gs}: nodes whose l changes {int(np.sum(lg != lw0))} of {len(nodes_w)}; "
          f"max |dl|/max l {float(np.max(np.abs(lg - lw0)) / np.max(lw0)):.4f}")
+
+# ---- W4b: the selection rule itself, on a lattice of roots with exact ties (it can fail)
+lat = np.array([(0.1 * i, 0.1 * j) for i in range(-10, 11) for j in range(-10, 11)])
+qpts = np.array([(0.1 * i + 0.05, 0.1 * j + 0.05) for i in range(-5, 5) for j in range(-5, 5)])   # 4-way ties
+sel_on = []; sel_off = []
+for sd in range(8):
+    pr = np.random.default_rng(100 + sd).permutation(len(lat)); L_ = lat[pr]; tr = cKDTree(L_)
+    sel_on.append([tuple(L_[pick_root(tr, L_, None, q)]) for q in qpts])
+    sel_off.append([tuple(L_[pick_root(tr, L_, None, q, tie_rule=False)]) for q in qpts])
+nd_on = sum(len({s_[k] for s_ in sel_on}) > 1 for k in range(len(qpts)))
+nd_off = sum(len({s_[k] for s_ in sel_off}) > 1 for k in range(len(qpts)))
+emit(f"W4b lattice of roots, {len(qpts)} query points with 4-way ties, 8 tree orders: query points whose selected root "
+     f"depends on the order: tie rule on {nd_on}, tie rule off (control) {nd_off}")
+
+# ---- C1: corners from the continuum geometry against vertex corners on a faceted convex wall (judge rev 1, item 1)
+
+
+def cyl_field(n=241, Rc=1.0, wall=None):
+    xs = np.linspace(-2.2, 2.2, n); ys = np.linspace(-2.2, 2.2, n)
+    X, Y = np.meshgrid(xs, ys, indexing="ij")
+    rr = np.hypot(X, Y); th_ = np.arctan2(Y, X)
+    ur = (1 - Rc**2 / np.maximum(rr, 1e-9) ** 2) * np.cos(th_); ut = -(1 + Rc**2 / np.maximum(rr, 1e-9) ** 2) * np.sin(th_)
+    bl = np.tanh(np.maximum(rr - Rc, 0.0) / 0.08)
+    U = (ur * np.cos(th_) - ut * np.sin(th_)) * bl; V = (ur * np.sin(th_) + ut * np.cos(th_)) * bl
+    Ux = np.gradient(U, xs, axis=0); Uy = np.gradient(U, ys, axis=1); Vx = np.gradient(V, xs, axis=0); Vy = np.gradient(V, ys, axis=1)
+    fx = U * Ux + V * Uy; fy = U * Vx + V * Vy
+    return Field(xs, ys, U, V, Ux, Uy, Vx, Vy, fx, fy, 1e-4,
+                 dict(left="stream", right="stream", bottom="stream", top="stream"), [wall],
+                 solid=lambda x, y: np.hypot(np.asarray(x), np.asarray(y)) < Rc - 1e-12)
+
+
+rng_c = np.random.default_rng(87)
+angs = rng_c.uniform(0.6, 2.5, 400); dists = rng_c.uniform(0.02, 0.4, 400)
+pts_c = np.stack([(1 + dists) * np.cos(angs), (1 + dists) * np.sin(angs)], axis=1)
+Fc = cyl_field(wall={"circle": (0.0, 0.0, 1.0)})
+ref = np.array([owner_inputs(Fc, P)[1] for P in pts_c])
+for N in (32, 128, 512):
+    # circumscribed polygon so that every fluid point stays outside the faceted wall
+    Rp = 1.0 / np.cos(np.pi / N); ang = np.linspace(0, 2 * np.pi, N + 1)
+    poly = [(Rp * np.cos(a_), Rp * np.sin(a_)) for a_ in ang]
+    Fp = cyl_field(wall=poly)
+    res = [owner_inputs(Fp, P) for P in pts_c]
+    share = float(np.mean(["corner" in r[4] for r in res]))
+    thp = np.array([r[1] for r in res])
+    dev = float(np.median(np.abs(thp - ref) / np.maximum(np.abs(ref), 1e-300)))
+    emit(f"C1  faceted cylinder, N {N:3d} facets, vertices as corners (rejected fork A): share of points in a vertex fan "
+         f"{share:.3f}; median |tau_hat - tau_hat(continuum)|/tau_hat {dev:.3f}")
+emit("C1  continuum geometry (chosen): the foot, the curvature and corners are those of the circle; no point is a corner; "
+     f"tau_hat finite at {int(np.sum(np.isfinite(ref)))} of {len(ref)} points")
 
 # ---- W3: synthetic step
 emit("W3  synthetic step (lip at (0, 1), floor y = 0, top wall y = 3): prescribed smooth field, no solver")
