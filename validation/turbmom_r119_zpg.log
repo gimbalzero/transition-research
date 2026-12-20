@@ -1,0 +1,44 @@
+R119 (R118 §3.1 rows) ZPG boundary layer beyond the bar, textbook baseline. err = C_f,model/C_f,target - 1 (%).
+One march per level from Schlatter-Orlu Re_theta 677; END 250000, YMAX 7.5e+06; model spec {'path': 'sigma', 'closure': 'principle', 'ladder': {'rule': 'textbook'}}.
+inflow keywords for this spec: [] (none: closure 'principle').
+Bands: Sillero +-3%, Eitel-Amor +-5%, HRTF +-3% (u_tau probably log-law fitted), Nagib +-1.5%. For marches the
+two-level check is the only numerical check. Classes: Int = Re_theta <= 4142; Hd otherwise (no Cal rows).
+  march N  640 DX 0.010: Re_theta reached 250013
+  march N 1280 DX 0.005: Re_theta reached 250011
+
+textbook
+ set        station          Re_theta  Cf target | err base  err fine | lvl diff | conv | class | verdict
+ sillero    4000               4000.0 0.0030307 |    +2.80     +2.76 |   0.047% | Y    | Int   | PASS
+ sillero    4500               4500.0 0.0029330 |    +3.86     +3.81 |   0.046% | Y    | Hd    | FAIL(band)
+ sillero    5000               5000.0 0.0028572 |    +4.51     +4.46 |   0.045% | Y    | Hd    | FAIL(band)
+ sillero    5500               5500.0 0.0027944 |    +4.97     +4.92 |   0.044% | Y    | Hd    | FAIL(band)
+ sillero    6000               6000.0 0.0027466 |    +5.09     +5.04 |   0.044% | Y    | Hd    | FAIL(band)
+ sillero    6500               6500.0 0.0027068 |    +5.08     +5.03 |   0.043% | Y    | Hd    | FAIL(band)
+ eitelamor  1375.8             1375.8 0.0040024 |    -2.63     -2.69 |   0.062% | Y    | Int   | PASS
+ eitelamor  2240.6             2240.6 0.0035140 |    -0.43     -0.48 |   0.054% | Y    | Int   | PASS
+ eitelamor  3014.2             3014.2 0.0032527 |    +1.26     +1.20 |   0.051% | Y    | Int   | PASS
+ eitelamor  3739.2             3739.2 0.0030845 |    +2.34     +2.29 |   0.048% | Y    | Int   | PASS
+ eitelamor  4427.9             4427.9 0.0029580 |    +3.30     +3.25 |   0.046% | Y    | Hd    | PASS
+ eitelamor  5095.3             5095.3 0.0028718 |    +3.61     +3.57 |   0.045% | Y    | Hd    | PASS
+ eitelamor  5746.1             5746.1 0.0028033 |    +3.79     +3.74 |   0.044% | Y    | Hd    | PASS
+ eitelamor  6381.0             6381.0 0.0027464 |    +3.91     +3.87 |   0.043% | Y    | Hd    | PASS
+ eitelamor  7000.8             7000.8 0.0026956 |    +4.09     +4.05 |   0.042% | Y    | Hd    | PASS
+ eitelamor  7603.1             7603.1 0.0026533 |    +4.19     +4.14 |   0.042% | Y    | Hd    | PASS
+ eitelamor  8183.2             8183.2 0.0026234 |    +3.99     +3.95 |   0.041% | Y    | Hd    | PASS
+ hrtf       NSTAP 8402         8402.1 0.0026178 |    +3.72     +3.68 |   0.041% | Y    | Hd    | FAIL(band)
+ hrtf       NSTAP 15121       15121.0 0.0023602 |    +3.91     +3.87 |   0.037% | Y    | Hd    | FAIL(band)
+ hrtf       NSTAP 26884       26884.0 0.0021432 |    +4.13     +4.10 |   0.033% | Y    | Hd    | FAIL(band)
+ hrtf       NSTAP 46732       46732.0 0.0019616 |    +4.33     +4.29 |   0.030% | Y    | Hd    | FAIL(band)
+ hrtf       NSTAP 80579       80579.0 0.0018044 |    +4.48     +4.45 |   0.028% | Y    | Hd    | FAIL(band)
+ hrtf       NSTAP 133040     133040.0 0.0016759 |    +4.59     +4.56 |   0.027% | Y    | Hd    | FAIL(band)
+ hrtf       NSTAP 234670     234670.0 0.0015462 |    +4.70     +4.68 |   0.025% | Y    | Hd    | FAIL(band)
+ hrtf       Pitot 9378         9377.8 0.0025665 |    +3.76     +3.71 |   0.040% | Y    | Hd    | FAIL(band)
+ hrtf       Pitot 15974       15974.0 0.0023382 |    +3.93     +3.89 |   0.036% | Y    | Hd    | FAIL(band)
+ hrtf       Pitot 28444       28444.0 0.0021236 |    +4.15     +4.12 |   0.033% | Y    | Hd    | FAIL(band)
+ hrtf       Pitot 50696       50696.0 0.0019369 |    +4.35     +4.31 |   0.030% | Y    | Hd    | FAIL(band)
+ hrtf       Pitot 90569       90569.0 0.0017732 |    +4.50     +4.47 |   0.028% | Y    | Hd    | FAIL(band)
+ hrtf       Pitot 147330     147330.0 0.0016514 |    +4.61     +4.59 |   0.026% | Y    | Hd    | FAIL(band)
+ hrtf       Pitot 223280     223280.0 0.0015570 |    +4.69     +4.67 |   0.025% | Y    | Hd    | FAIL(band)
+ nagib      15000             15000.0 0.0023508 |    +4.47     +4.43 |   0.037% | Y    | Hd    | FAIL(band)
+ nagib      27000             27000.0 0.0021222 |    +5.09     +5.06 |   0.033% | Y    | Hd    | FAIL(band)
+ nagib      50000             50000.0 0.0019166 |    +5.67     +5.64 |   0.030% | Y    | Hd    | FAIL(band)

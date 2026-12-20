@@ -1,0 +1,79 @@
+[
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": -14.585894596339378,
+  "ok": false,
+  "set": "cheng",
+  "station": "Re 4000",
+  "status": "FAIL(band)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": -14.018024424853914,
+  "ok": false,
+  "set": "cheng",
+  "station": "Re 6000",
+  "status": "FAIL(band)"
+ },
+ {
+  "band": 0.05,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": -13.94269070928037,
+  "ok": false,
+  "set": "cheng",
+  "station": "Re 10000",
+  "status": "FAIL(band)"
+ },
+ {
+  "band": 0.05,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": -11.9008159749729,
+  "ok": false,
+  "set": "cheng",
+  "station": "Re 20000",
+  "status": "FAIL(band)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": -19.464000843920914,
+  "ok": false,
+  "set": "cpqs",
+  "station": "Re 3000",
+  "status": "FAIL(band)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": -19.519527111361757,
+  "ok": false,
+  "set": "cpqs",
+  "station": "Re 6000",
+  "status": "FAIL(band)"
+ },
+ {
+  "band": 0.03,
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": -20.457038640980684,
+  "ok": false,
+  "set": "cpqs",
+  "station": "Re 12000",
+  "status": "FAIL(band)"
+ }
+]

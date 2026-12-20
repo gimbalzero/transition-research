@@ -1,0 +1,17 @@
+R119 (R118 §3.4 rows) Couette-Poiseuille with one frictionless wall, textbook baseline. err = Re_tau,model/Re_tau,target - 1 (%).
+Spec {'path': 'sigma', 'closure': 'principle', 'ladder': {'rule': 'textbook'}}. Frictionless-wall branch of SG.parallel (stressed wall owns the gap; cap 0.09 x half-gap), never run before R119.
+
+textbook  Cheng (band +-3% DNS, +-5% WRLES)
+   Re   ref  target | Re_tau N1201  N2401 | err N2401 | lvl diff | theta ref model | conv | verdict
+   4000 DNS      304 |     259.66   259.66 |   -14.59  |   0.001% |  36.0  29.16 | Y    | FAIL(band)
+   6000 DNS      433 |     372.30   372.30 |   -14.02  |   0.001% |  36.7  29.78 | Y    | FAIL(band)
+  10000 WRLES    685 |     589.48   589.49 |   -13.94  |   0.002% |  37.0  30.49 | Y    | FAIL(band)
+  20000 WRLES   1256 |    1106.49  1106.53 |   -11.90  |   0.003% |  37.7  31.35 | Y    | FAIL(band)
+
+CPQS (Coleman et al. 2017): target Re_tau = Re (2 P0)^1/2, P0 at zero APG-wall stress (R32's convention); band +-3%.
+
+textbook  CPQS
+   Re   P0        target | Re_tau N1201  N2401 | err N2401 | lvl diff | P model | conv | verdict
+   3000 0.0044000   281.4 |     226.65   226.65 |   -19.46  |   0.001% | 0.002854 | Y    | FAIL(band)
+   6000 0.0038454   526.2 |     423.47   423.48 |   -19.52  |   0.001% | 0.002491 | Y    | FAIL(band)
+  12000 0.0035043  1004.6 |     799.08   799.10 |   -20.46  |   0.002% | 0.002217 | Y    | FAIL(band)
