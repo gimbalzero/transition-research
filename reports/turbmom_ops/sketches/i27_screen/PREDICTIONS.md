@@ -83,3 +83,26 @@ Question: is the slow tier (thin bubbles at 0.29–0.95× the closure's G) a rea
 - **Comparison only (not in the rule).** Wu, Meneveau & Mittal 2020 (JFM 883 A45, fig. 16a) give dδ_ω/dx =
   0.16·(U_max − U_min)/(U_max + U_min). Per flow, C_δω = 2·β_ω is compared with 0.16 (ratio_ω ≈ 1.35). A second window,
   0 < ξ/L_b ≤ 0.5, is reported as a sensitivity and does not enter the rule.
+
+## Addendum 2: implementation fixes (written before the full Task A run; disclosed deviations)
+
+While testing on a handful of stations, three numerical faults showed up. None of those trial numbers is used, and the
+full run has not been made.
+1. **Smoother.** The GCV smoothing spline of Addendum 1 collapsed to a straight line on the non-uniform DNS/LES grids
+   (U″ ≡ 0, so the KH mode disappears). It is replaced by: PCHIP resampling onto 2001 uniform points, a Gaussian filter
+   (σ = 0.01 of the span for U, 0.02 for ν_t), then an interpolating cubic spline. D&S stays flagged SPLINE.
+2. **Spurious modes.** With a linear Chebyshev map, mode-tracking produced grid-dependent spurious eigenvalues
+   (ω_i⁺ up to 3). Three changes:
+   - a Kosloff–Tal-Ezer map (β = 0.98);
+   - the Howard semicircle filter |c − (U_max+U_min)/2| ≤ 1.05·(U_max−U_min)/2;
+   - an eigenvalue (and the final saddle) is accepted only if it reappears on a second grid of 1.5N, within
+     0.01·|α|·ΔU + 10⁻³|ω|.
+   
+   Saddles with α₀,r ≤ 0.05·α_temporal (the imaginary-axis symmetry point) are rejected. The tanh validation is re-run
+   with the final solver (`validate_tanh.log` is regenerated).
+3. **Saddle not found.** If the temporal maximum is > 0 but no saddle verifies on both grids, the station is recorded
+   as UNDETERMINED. For the verdicts, an UNDETERMINED station counts as ON (ω₀ᵢ > 0 not excluded). This is the
+   conservative reading for P1–P3, which require OFF, and is reported separately for P4/P5 (where I takes 0 for it).
+   The count of UNDETERMINED stations is reported.
+
+The pairs used for the frozen "two resolutions" check are N = 80 (verified on 120) and N = 120 (verified on 180).

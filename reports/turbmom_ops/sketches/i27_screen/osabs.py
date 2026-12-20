@@ -27,16 +27,22 @@ def cheb(N):
 
 
 class OS:
-    def __init__(self, N, y0, y1, prof, map_s=None):
-        """prof(y) -> (U, U'', nuT, nuT', nuT''). map_s: optional tanh-type clustering is not used; linear map."""
+    def __init__(self, N, y0, y1, prof, beta=0.98):
+        """prof(y) -> (U, U'', nuT, nuT', nuT''). Kosloff-Tal-Ezer map xi = arcsin(beta x)/arcsin(beta) (beta=0 linear),
+        which spreads the Chebyshev points towards uniform spacing while keeping the end clustering moderate."""
         D, x = cheb(N)
-        self.y = y0 + (y1 - y0) * (1 - x) / 2          # x=1 -> y0
-        s = -2.0 / (y1 - y0)
-        self.D1 = s * D; self.D2 = self.D1 @ self.D1; self.D3 = self.D2 @ self.D1; self.D4 = self.D2 @ self.D2
+        if beta > 0:
+            q = np.arcsin(beta * x) / np.arcsin(beta); dq = beta / np.arcsin(beta) / np.sqrt(1 - (beta * x) ** 2)
+        else:
+            q, dq = x, np.ones_like(x)
+        self.y = y0 + (y1 - y0) * (1 - q) / 2          # x=1 -> y0
+        J = -(y1 - y0) / 2 * dq                         # dy/dx
+        self.D1 = D / J[:, None]; self.D2 = self.D1 @ self.D1; self.D3 = self.D2 @ self.D1; self.D4 = self.D2 @ self.D2
         U, U2, n0, n1, n2 = prof(self.y)
         self.U, self.U2, self.n0, self.n1, self.n2 = U, U2, n0, n1, n2
         self.N = N; self.I = np.eye(N + 1)
         self.crange = (U.min() - 0.1 * np.ptp(U), U.max() + 0.1 * np.ptp(U))
+        self.cmid, self.crad = 0.5 * (U.max() + U.min()), 0.5 * np.ptp(U) * 1.05   # Howard semicircle (inviscid bound)
 
     def mats(self, a):
         I, D1, D2, D4 = self.I, self.D1, self.D2, self.D4
@@ -61,12 +67,22 @@ class OS:
         ar = a.real if abs(a.real) > 1e-12 else 1e-12
         c = w.real / ar
         lo, hi = self.crange
-        return w[(c > lo) & (c < hi) & (np.abs(w) < 1e3 * (abs(a) * (abs(self.U).max() + 1)))]
+        cc = w / a
+        semi = np.abs(cc - self.cmid) <= self.crad
+        return w[(c > lo) & (c < hi) & semi & (np.abs(w) < 1e3 * (abs(a) * (abs(self.U).max() + 1)))]
 
-    def temporal_max(self, alphas):
+    def verified(self, a, other):
+        """Eigenvalues of this grid that reappear on the other grid (spurious-mode rejection)."""
+        w = self.physical(a, self.eigs(a))
+        if other is None or len(w) == 0: return w
+        w2 = other.eigs(a)
+        tol = 0.01 * abs(a) * np.ptp(self.U) + 1e-3 * np.abs(w)
+        return w[np.array([np.min(np.abs(w2 - x)) for x in w]) < tol]
+
+    def temporal_max(self, alphas, other=None):
         best = (-np.inf, None, None)
         for a in alphas:
-            w = self.physical(a, self.eigs(a))
+            w = self.verified(a, other)
             if len(w) == 0: continue
             k = int(np.argmax(w.imag))
             if w[k].imag > best[0]: best = (float(w[k].imag), a, w[k])
@@ -95,9 +111,10 @@ class OS:
         g = (self.track(a + h, w) - self.track(a - h, w)) / (2 * h)
         return a, w, bool(abs(g) < 1e-4 * max(abs(self.U).max(), 1))
 
-    def omega0(self, alphas, starts=(-0.3, -0.7)):
-        """Return dict: temporal max, and saddle omega_0 (or the temporal bound if temporally stable)."""
-        wi_max, a_star, w_star = self.temporal_max(alphas)
+    def omega0(self, alphas, starts=(-0.3, -0.7), other=None):
+        """Return dict: temporal max, and saddle omega_0 (or the temporal bound if temporally stable).
+        other: an OS object on a second grid; temporal modes and the saddle must reappear on it."""
+        wi_max, a_star, w_star = self.temporal_max(alphas, other)
         out = dict(wi_temporal=wi_max, a_temporal=a_star)
         if a_star is None:
             out.update(w0i=-np.inf, kind="no physical mode"); return out
@@ -109,7 +126,10 @@ class OS:
                 a, w, ok = self.saddle(a_star * (1 + 1j * s), self.track(a_star * (1 + 1j * s), w_star))
             except Exception:
                 continue
-            if not ok or a.real <= 0: continue
+            if not ok or a.real <= 0.05 * a_star: continue
+            if other is not None:
+                w2 = other.track(a, w)
+                if abs(w2 - w) > 0.01 * abs(a) * np.ptp(self.U) + 1e-3 * abs(w): continue
             allsad.append((complex(a), complex(w)))
             if best is None or w.imag > best[1].imag: best = (a, w)
         if best is None:
