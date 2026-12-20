@@ -7,7 +7,7 @@ capped march, large seed: 29 steps, Nu 1.6634880478 (rel diff 8.9e-09), max|v| 6
 C2 capped march reaches the reference from both seeds: PASS
 C3 final residual <= 1e-8: PASS
 C4 Nu - 1 = 0.663488 > 0.05: PASS
-reading: uncapped PTC from the small seed: 94 steps, max|v| 6.252e-01, Nu 1.6634880484 (base Nu = 1)
+reading: uncapped PTC from the small seed: max|v| 6.252e-01, Nu 1.6634880484 (base Nu = 1), final res 7.7e-16, iters 94
 C5 couette_fixed_tau (capped): U_w 10.39720165, mean wall shear 0.9999999969, max|v| 8.493e-01, secant steps 5: PASS
 C6 G-driven channel: max |u - parabola| / max 1.1e-16, mean wall shear / (G H) - 1 2.2e-16, max|psi| 2.7e-30: PASS
 ALL PASS
