@@ -1,0 +1,1531 @@
+Report re-printed from task_a_results.json (full run: python -I task_a.py, about 1 h on 4 cores).
+
+######## READING 1 (frozen, addendum 2): UNDETERMINED stations count as ON
+SCREEN-GRADE. omega_0i+ = omega_0i delta_om/dU. kind: 'temporal bound' = temporally stable (omega_0i <= value < 0).
+
+== per station: flow | xi/Lb | N80 w0i+ (kind) | N120 w0i+ | temporal max+
+D&S a0                        0.16 |  -0.0434 saddle          |  -0.0443 | +0.1679  SPLINE
+D&S a0                        0.24 |  -0.0531 saddle          |     -    | +0.1573  SPLINE
+D&S a0                        0.32 |     +nan saddle not foun |  -0.1052 | +0.1652  UNRESOLVED  SPLINE
+D&S a0                        0.40 |  -0.1042 saddle          |     -    | +0.1001  SPLINE
+D&S a0                        0.48 |  -0.0984 saddle          |     -    | +0.0621  SPLINE
+D&S a0                        0.64 |  -0.1683 saddle          |     -    | +0.0091  SPLINE
+D&S a0                        0.80 |     +nan saddle not foun |     +nan | +0.0003  SPLINE
+D&S a0                        0.88 |  -1.2026 saddle          |     -    | +0.0004  SPLINE
+D&S a0                        0.96 |  -1.6701 saddle          |     -    | +0.0006  SPLINE
+D&S a6                        0.12 |     +nan saddle not foun |  -0.1179 | +0.0003  UNRESOLVED  SPLINE
+D&S a6                        0.18 |  -0.1008 saddle          |     -    | +0.1309  SPLINE
+D&S a6                        0.24 |  -0.1115 saddle          |     -    | +0.0005  SPLINE
+D&S a6                        0.36 |  -0.0001 temporal bound  |  -0.1357 | -0.0001  SPLINE
+D&S a6                        0.48 |     +nan saddle not foun |  -0.1578 | +0.0283  UNRESOLVED  SPLINE
+D&S a6                        0.60 |     +nan saddle not foun |     +nan | +0.0673  SPLINE
+D&S a6                        0.72 |  -0.0001 temporal bound  |  -0.0001 | -0.0001  SPLINE
+D&S a6                        0.86 |  -1.1923 saddle          |     -    | +0.0007  SPLINE
+D&S a6                        0.92 |  -1.2907 saddle          |     -    | +0.0002  SPLINE
+D&S a6                        0.98 |  -1.6291 saddle          |     -    | +0.0002  SPLINE
+hump PIV                      0.30 |     +nan saddle not foun |     +nan | +0.1110
+hump PIV                      0.53 |  -0.1625 saddle          |     -    | +0.0693
+hump PIV                      0.75 |  -0.0001 temporal bound  |  -0.0001 | -0.0001
+hump PIV                      0.98 |     +nan saddle not foun |  -7.8866 | +0.4158  UNRESOLVED
+curved step                   0.03 |  -0.0001 temporal bound  |  -0.0001 | -0.0001
+curved step                   0.05 |  -0.0001 temporal bound  |  -0.0001 | -0.0001
+curved step                   0.08 |  -0.0002 temporal bound  |  -0.0002 | -0.0002
+curved step                   0.11 |  -0.0002 temporal bound  |  -0.0002 | -0.0002
+curved step                   0.14 |  -0.0002 temporal bound  |  -0.0002 | -0.0002
+curved step                   0.17 |  -0.0002 temporal bound  |  -0.0002 | -0.0002
+curved step                   0.19 |  -0.0003 temporal bound  |  -0.0002 | -0.0003
+curved step                   0.22 |  -0.0003 temporal bound  |  -0.0003 | -0.0003
+curved step                   0.25 |  -0.0003 temporal bound  |  -0.0003 | -0.0003
+curved step                   0.28 |  -0.0003 temporal bound  |  -0.0003 | -0.0003
+curved step                   0.31 |  -0.0004 temporal bound  |  -0.0003 | -0.0004
+curved step                   0.33 |  -0.0004 temporal bound  |  -0.0003 | -0.0004
+curved step                   0.36 |  -0.3251 saddle          |     -    | +0.0109
+curved step                   0.39 |  -0.2865 saddle          |     -    | +0.0254
+curved step                   0.42 |  -0.2601 saddle          |     -    | +0.0363
+curved step                   0.45 |  -0.2489 saddle          |     -    | +0.0439
+curved step                   0.47 |  -0.2498 saddle          |     -    | +0.0461
+curved step                   0.51 |  -0.2723 saddle          |     -    | +0.0336
+curved step                   0.54 |  -0.2698 saddle          |     -    | +0.0326
+curved step                   0.56 |  -0.2711 saddle          |     -    | +0.0320
+curved step                   0.59 |  -0.2823 saddle          |     -    | +0.0291
+curved step                   0.62 |  -0.3243 saddle          |     -    | +0.0183
+curved step                   0.65 |  -0.3592 saddle          |     -    | +0.0094
+curved step                   0.68 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.70 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.73 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.76 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.79 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.82 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.84 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.87 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.90 |     +nan saddle not foun |     +nan | +0.0001
+curved step                   0.93 |     +nan saddle not foun |     +nan | +0.0001
+curved step                   0.96 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.98 |     +nan saddle not foun |  -4.6128 | +0.0001  UNRESOLVED
+Krank hill 10595              0.07 |     +nan saddle not foun | -18.7017 | +0.0599  UNRESOLVED
+Krank hill 10595              0.19 |     +nan saddle not foun |  -0.1481 | +0.0511  UNRESOLVED
+Krank hill 10595              0.42 |     +nan saddle not foun |     +nan | +0.1682
+Krank hill 10595              0.65 |     +nan saddle not foun |     +nan | +0.1274
+Krank hill 10595              0.88 |  -0.0010 temporal bound  |  -0.0011 | -0.0010
+Krank hill 5600               0.07 |  -0.1997 saddle          |  -0.2007 | +0.0495
+Krank hill 5600               0.17 |     +nan saddle not foun |  -0.1287 | +0.0632  UNRESOLVED
+Krank hill 5600               0.38 |  -0.1393 saddle          |     -    | +0.0620
+Krank hill 5600               0.58 |     +nan saddle not foun |     +nan | +0.0682
+Krank hill 5600               0.79 |  -0.0017 temporal bound  |  -0.0018 | -0.0017
+Krank hill 5600               0.99 |  -0.0012 temporal bound  |  -0.0012 | -0.0012
+hump Uzun                     0.00 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+hump Uzun                     0.03 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+hump Uzun                     0.05 |  -0.3632 saddle          |     -    | +0.0134
+hump Uzun                     0.07 |  -0.2017 saddle          |     -    | +0.0802
+hump Uzun                     0.09 |  -0.1632 saddle          |     -    | +0.0994
+hump Uzun                     0.12 |  -0.1442 saddle          |     -    | +0.1063
+hump Uzun                     0.14 |  -0.1406 saddle          |     -    | +0.1078
+hump Uzun                     0.16 |  -0.1420 saddle          |     -    | +0.1063
+hump Uzun                     0.18 |  -0.1443 saddle          |     -    | +0.1040
+hump Uzun                     0.21 |  -0.1431 saddle          |     -    | +0.1043
+hump Uzun                     0.23 |  -0.1507 saddle          |     -    | +0.1026
+hump Uzun                     0.25 |  -0.1629 saddle          |     -    | +0.1018
+hump Uzun                     0.28 |  -0.1658 saddle          |     -    | +0.0996
+hump Uzun                     0.30 |  -0.1841 saddle          |     -    | +0.0967
+hump Uzun                     0.32 |  -0.2007 saddle          |     -    | +0.0944
+hump Uzun                     0.35 |  -0.2093 saddle          |     -    | +0.0917
+hump Uzun                     0.37 |  -0.2084 saddle          |     -    | +0.0899
+hump Uzun                     0.39 |  -0.2061 saddle          |     -    | +0.0864
+hump Uzun                     0.41 |  -0.1940 saddle          |     -    | +0.0817
+hump Uzun                     0.44 |  -0.1920 saddle          |     -    | +0.0779
+hump Uzun                     0.46 |  -0.1913 saddle          |     -    | +0.0739
+hump Uzun                     0.48 |  -0.1825 saddle          |     -    | +0.0704
+hump Uzun                     0.51 |  -0.1793 saddle          |     -    | +0.0654
+hump Uzun                     0.53 |  -0.1759 saddle          |     -    | +0.0611
+hump Uzun                     0.55 |  -0.1846 saddle          |     -    | +0.0565
+hump Uzun                     0.58 |  -0.1995 saddle          |     -    | +0.0538
+hump Uzun                     0.60 |  -0.2031 saddle          |     -    | +0.0499
+hump Uzun                     0.62 |  -0.2084 saddle          |     -    | +0.0480
+hump Uzun                     0.64 |  -0.2327 saddle          |     -    | +0.0456
+hump Uzun                     0.67 |  -0.2485 saddle          |     -    | +0.0411
+hump Uzun                     0.69 |  -0.3192 saddle          |     -    | +0.0235
+hump Uzun                     0.72 |  -0.3434 saddle          |     -    | +0.0193
+hump Uzun                     0.74 |  -0.3798 saddle          |     -    | +0.0114
+hump Uzun                     0.76 |  -0.4083 saddle          |     -    | +0.0061
+hump Uzun                     0.78 |  -0.4344 saddle          |     -    | +0.0021
+hump Uzun                     0.81 |     +nan saddle not foun |  -4.2949 | +0.0002  UNRESOLVED
+hump Uzun                     0.83 |     +nan saddle not foun |     +nan | +0.0002
+hump Uzun                     0.85 |     +nan saddle not foun |     +nan | +0.0002
+hump Uzun                     0.88 |     +nan saddle not foun |     +nan | +0.0001
+hump Uzun                     0.90 |     +nan saddle not foun |     +nan | +0.0001
+hump Uzun                     0.92 |     +nan saddle not foun |     +nan | +0.0000
+hump Uzun                     0.94 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+hump Uzun                     0.97 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+hump Uzun                     0.99 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+Coleman A                     0.04 |  -0.0004 temporal bound  |  -0.0004 | -0.0004
+Coleman A                     0.08 |  -0.0005 temporal bound  |  -0.0005 | -0.0005
+Coleman A                     0.12 |  -0.0007 temporal bound  |  -0.0007 | -0.0007
+Coleman A                     0.15 |  -0.8273 saddle          |     -    | +0.0010
+Coleman A                     0.20 |  -0.7315 saddle          |     -    | +0.0064
+Coleman A                     0.23 |  -0.6681 saddle          |     -    | +0.0108
+Coleman A                     0.28 |  -0.6063 saddle          |     -    | +0.0154
+Coleman A                     0.31 |  -0.5600 saddle          |     -    | +0.0199
+Coleman A                     0.35 |  -0.5190 saddle          |     -    | +0.0242
+Coleman A                     0.39 |  -0.1869 saddle          |     -    | +0.0313
+Coleman A                     0.43 |  -0.4555 saddle          |     -    | +0.0358
+Coleman A                     0.47 |  -0.4374 saddle          |     -    | +0.0386
+Coleman A                     0.51 |  -0.4245 saddle          |     -    | +0.0395
+Coleman A                     0.55 |  -0.4180 saddle          |     -    | +0.0397
+Coleman A                     0.59 |  -0.4152 saddle          |     -    | +0.0405
+Coleman A                     0.63 |  -0.4152 saddle          |     -    | +0.0416
+Coleman A                     0.66 |  -0.4179 saddle          |     -    | +0.0422
+Coleman A                     0.71 |  -0.4269 saddle          |     -    | +0.0419
+Coleman A                     0.74 |  -0.4415 saddle          |     -    | +0.0409
+Coleman A                     0.79 |  -0.4640 saddle          |     -    | +0.0382
+Coleman A                     0.82 |  -0.4965 saddle          |     -    | +0.0363
+Coleman A                     0.86 |  -0.5353 saddle          |     -    | +0.0341
+Coleman A                     0.90 |  -0.5893 saddle          |     -    | +0.0312
+Coleman A                     0.94 |  -0.6453 saddle          |     -    | +0.0291
+Coleman A                     0.98 |  -0.7238 saddle          |     -    | +0.0257
+Coleman B                     0.03 |  -0.6462 saddle          |  -0.6464 | +0.0328
+Coleman B                     0.07 |  -0.2106 saddle          |     -    | +0.0347
+Coleman B                     0.10 |  -0.2290 saddle          |     -    | +0.0351
+Coleman B                     0.14 |  -0.6764 saddle          |     -    | +0.0394
+Coleman B                     0.18 |  -0.6541 saddle          |     -    | +0.0389
+Coleman B                     0.21 |  -0.6402 saddle          |     -    | +0.0385
+Coleman B                     0.24 |  -0.2319 saddle          |     -    | +0.0380
+Coleman B                     0.28 |  -0.6158 saddle          |     -    | +0.0425
+Coleman B                     0.32 |  -0.6068 saddle          |     -    | +0.0421
+Coleman B                     0.35 |  -0.5961 saddle          |     -    | +0.0411
+Coleman B                     0.39 |  -0.5894 saddle          |     -    | +0.0461
+Coleman B                     0.42 |  -0.5829 saddle          |     -    | +0.0455
+Coleman B                     0.46 |  -0.2174 saddle          |     -    | +0.0450
+Coleman B                     0.49 |  -0.2229 saddle          |     -    | +0.0443
+Coleman B                     0.53 |  -0.2297 saddle          |     -    | +0.0433
+Coleman B                     0.56 |  -0.2359 saddle          |     -    | +0.0422
+Coleman B                     0.60 |  -0.2083 saddle          |     -    | +0.0485
+Coleman B                     0.64 |  -0.2131 saddle          |     -    | +0.0480
+Coleman B                     0.67 |  -0.2176 saddle          |     -    | +0.0476
+Coleman B                     0.70 |  -0.2220 saddle          |     -    | +0.0471
+Coleman B                     0.74 |  -0.2267 saddle          |     -    | +0.0464
+Coleman B                     0.77 |  -0.2313 saddle          |     -    | +0.0460
+Coleman B                     0.81 |  -0.2363 saddle          |     -    | +0.0458
+Coleman B                     0.85 |  -0.2393 saddle          |     -    | +0.0455
+Coleman B                     0.88 |  -0.2413 saddle          |     -    | +0.0450
+Coleman B                     0.92 |  -0.2434 saddle          |     -    | +0.0444
+Coleman B                     0.95 |  -0.2456 saddle          |     -    | +0.0441
+Coleman B                     0.99 |  -0.2376 saddle          |     -    | +0.0411
+Coleman C                     0.02 |  -0.5471 saddle          |  -0.5473 | +0.0246
+Coleman C                     0.05 |  -0.5505 saddle          |     -    | +0.0255
+Coleman C                     0.08 |  -0.5475 saddle          |     -    | +0.0271
+Coleman C                     0.10 |     +nan saddle not foun |     +nan | +0.0273
+Coleman C                     0.13 |  -0.5522 saddle          |     -    | +0.0297
+Coleman C                     0.16 |  -0.5952 saddle          |     -    | +0.0365
+Coleman C                     0.18 |  -0.1908 saddle          |     -    | +0.0380
+Coleman C                     0.21 |  -0.5911 saddle          |     -    | +0.0427
+Coleman C                     0.24 |  -0.1901 saddle          |     -    | +0.0424
+Coleman C                     0.27 |  -0.1988 saddle          |     -    | +0.0422
+Coleman C                     0.29 |  -0.1892 saddle          |     -    | +0.0455
+Coleman C                     0.32 |  -0.1926 saddle          |     -    | +0.0444
+Coleman C                     0.35 |  -0.1961 saddle          |     -    | +0.0434
+Coleman C                     0.38 |  -0.2012 saddle          |     -    | +0.0433
+Coleman C                     0.40 |  -0.4091 saddle          |     -    | +0.0483
+Coleman C                     0.43 |  -0.1916 saddle          |     -    | +0.0484
+Coleman C                     0.46 |  -0.1966 saddle          |     -    | +0.0488
+Coleman C                     0.48 |  -0.2042 saddle          |     -    | +0.0497
+Coleman C                     0.51 |  -0.4320 saddle          |     -    | +0.0521
+Coleman C                     0.54 |  -0.5110 saddle          |     -    | +0.0506
+Coleman C                     0.57 |  -0.1957 saddle          |     -    | +0.0501
+Coleman C                     0.59 |  -0.1977 saddle          |     -    | +0.0504
+Coleman C                     0.62 |  -0.1998 saddle          |     -    | +0.0506
+Coleman C                     0.65 |  -0.2027 saddle          |     -    | +0.0499
+Coleman C                     0.67 |  -0.5051 saddle          |     -    | +0.0523
+Coleman C                     0.70 |  -0.5109 saddle          |     -    | +0.0533
+Coleman C                     0.73 |  -0.5168 saddle          |     -    | +0.0540
+Coleman C                     0.76 |  -0.5218 saddle          |     -    | +0.0538
+Coleman C                     0.78 |  -0.5261 saddle          |     -    | +0.0533
+Coleman C                     0.81 |  -0.5272 saddle          |     -    | +0.0527
+Coleman C                     0.84 |  -0.5317 saddle          |     -    | +0.0526
+Coleman C                     0.86 |  -0.5377 saddle          |     -    | +0.0522
+Coleman C                     0.89 |  -0.5481 saddle          |     -    | +0.0525
+Coleman C                     0.92 |  -0.5608 saddle          |     -    | +0.0530
+Coleman C                     0.95 |  -0.5742 saddle          |     -    | +0.0527
+Coleman C                     0.97 |  -0.1883 saddle          |     -    | +0.0482
+Gaussian bump                 0.08 |  -0.3113 saddle          |  -0.3111 | +0.0825
+Gaussian bump                 0.17 |  -0.2558 saddle          |     -    | +0.1057
+Gaussian bump                 0.25 |  -0.2395 saddle          |     -    | +0.1109
+Gaussian bump                 0.33 |  -0.2313 saddle          |     -    | +0.1087
+Gaussian bump                 0.42 |  -0.2372 saddle          |     -    | +0.1063
+Gaussian bump                 0.50 |  -0.2576 saddle          |     -    | +0.0953
+Gaussian bump                 0.58 |     +nan saddle not foun |     +nan | +0.1117
+Gaussian bump                 0.67 |  -0.2490 saddle          |     -    | +0.0611
+Gaussian bump                 0.75 |  -0.3280 saddle          |     -    | +0.0374
+Gaussian bump                 0.83 |  -0.4577 saddle          |     -    | +0.0020
+Gaussian bump                 0.92 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+Gaussian bump                 1.00 |     +nan saddle not foun |     +nan | +0.0006
+conv-div                      0.09 |  -0.4147 saddle          |  -0.3951 | +0.0616
+conv-div                      0.17 |  -0.3607 saddle          |     -    | +0.0700
+conv-div                      0.25 |  -0.3701 saddle          |     -    | +0.0767
+conv-div                      0.34 |  -0.3338 saddle          |     -    | +0.0802
+conv-div                      0.42 |  -0.3019 saddle          |     -    | +0.0772
+conv-div                      0.51 |  -0.3158 saddle          |     -    | +0.0630
+conv-div                      0.58 |  -0.3868 saddle          |     -    | +0.0384
+conv-div                      0.66 |  -0.4881 saddle          |     -    | +0.0090
+conv-div                      0.75 |  -0.0003 temporal bound  |  -0.0003 | -0.0003
+conv-div                      0.83 |  -0.0004 temporal bound  |  -0.0004 | -0.0004
+conv-div                      0.92 |  -0.0002 temporal bound  |  -0.0004 | -0.0002
+Balakumar hill                0.08 |     +nan saddle not foun |  -0.1025 | +0.3045  UNRESOLVED
+Balakumar hill                0.17 |     +nan saddle not foun |  -0.0986 | +0.1809  UNRESOLVED
+Balakumar hill                0.25 |     +nan saddle not foun |     +nan | +0.1126
+Balakumar hill                0.33 |  -0.1301 saddle          |     -    | +0.0675
+Balakumar hill                0.42 |  -0.1414 saddle          |     -    | +0.0377
+Balakumar hill                0.50 |  -0.1901 saddle          |     -    | +0.0117
+Balakumar hill                0.58 |  -0.0010 temporal bound  |  -0.0010 | -0.0010
+Balakumar hill                0.67 |     +nan saddle not foun |     +nan | +0.0008
+Balakumar hill                0.75 |     +nan saddle not foun |  -9.3763 | +0.0231  UNRESOLVED
+Balakumar hill                0.83 |     +nan saddle not foun |     +nan | +0.2094
+Balakumar hill                0.92 |     +nan saddle not foun |     +nan | +0.2009
+X alph05-10071-2024           0.05 |  -0.0888 saddle          |  -0.0920 | +0.1097
+X alph05-10071-2024           0.10 |  -0.1215 saddle          |     -    | +0.1024
+X alph05-10071-2024           0.15 |  -0.1630 saddle          |     -    | +0.0895
+X alph05-10071-2024           0.20 |  -0.0582 saddle          |     -    | +0.0757
+X alph05-10071-2024           0.25 |  -0.0708 saddle          |     -    | +0.0616
+X alph05-10071-2024           0.30 |  -0.1388 saddle          |     -    | +0.0485
+X alph05-10071-2024           0.35 |  -0.1551 saddle          |     -    | +0.0353
+X alph05-10071-2024           0.40 |  -0.1782 saddle          |     -    | +0.0206
+X alph05-10071-2024           0.45 |  -0.2033 saddle          |     -    | +0.0072
+X alph05-10071-2024           0.50 |     +nan saddle not foun |     +nan | +0.0097
+X alph05-10071-2024           0.55 |     +nan saddle not foun |     +nan | +0.0255
+X alph05-10071-2024           0.60 |     +nan saddle not foun |     +nan | +0.0556
+X alph05-10071-2024           0.65 |     +nan saddle not foun |     +nan | +0.0849
+X alph05-10071-2024           0.70 |     +nan saddle not foun |     +nan | +0.2287
+X alph05-10071-2024           0.75 |     +nan saddle not foun |  -0.0012 | +0.3363  UNRESOLVED
+X alph05-10071-2024           0.80 |  -0.0013 temporal bound  |  -0.0013 | -0.0013
+X alph05-10071-2024           0.85 |  -0.0014 temporal bound  |  -0.0014 | -0.0014
+X alph05-10071-2024           0.90 |  -0.0016 temporal bound  |  -0.0015 | -0.0016
+X alph05-10071-2024           0.95 |  -0.0017 temporal bound  |  -0.0017 | -0.0017
+X alph05-10071-2024           1.00 |  -0.0025 temporal bound  |  -0.0042 | -0.0025
+X alph075-80355-3036          0.05 |     +nan saddle not foun |  -0.1445 | +0.4304  UNRESOLVED
+X alph075-80355-3036          0.10 |     +nan saddle not foun |     +nan | +0.1192
+X alph075-80355-3036          0.15 |     +nan saddle not foun |     +nan | +0.1689
+X alph075-80355-3036          0.20 |     +nan saddle not foun |     +nan | +0.1309
+X alph075-80355-3036          0.25 |     +nan saddle not foun |     +nan | +0.1439
+X alph075-80355-3036          0.30 |  -0.1421 saddle          |     -    | +0.0641
+X alph075-80355-3036          0.35 |  -0.1373 saddle          |     -    | +0.0488
+X alph075-80355-3036          0.40 |  -0.1606 saddle          |     -    | +0.0326
+X alph075-80355-3036          0.45 |  -0.1902 saddle          |     -    | +0.0184
+X alph075-80355-3036          0.50 |     +nan saddle not foun |     +nan | +0.0089
+X alph075-80355-3036          0.55 |     +nan saddle not foun |  -8.4430 | +0.0125  UNRESOLVED
+X alph075-80355-3036          0.60 |     +nan saddle not foun |  -4.7801 | +0.0192  UNRESOLVED
+X alph075-80355-3036          0.65 |  -5.1104 saddle          |     -    | +0.0272
+X alph075-80355-3036          0.70 |     +nan saddle not foun | -10.5813 | +0.0469  UNRESOLVED
+X alph075-80355-3036          0.75 |     +nan saddle not foun |     +nan | +0.0968
+X alph075-80355-3036          0.80 |     +nan saddle not foun |     +nan | +0.1803
+X alph075-80355-3036          0.85 |     +nan saddle not foun |     +nan | +0.1910
+X alph075-80355-3036          0.90 |     +nan saddle not foun |     +nan | +0.2249
+X alph075-80355-3036          0.95 |     +nan saddle not foun |     +nan | +0.2103
+X alph10-12-2024              0.00 |     +nan saddle not foun |     +nan | +0.0110
+X alph10-12-2024              0.05 |  -0.1783 saddle          |     -    | +0.0445
+X alph10-12-2024              0.10 |     +nan saddle not foun |  -0.1313 | +0.0704  UNRESOLVED
+X alph10-12-2024              0.15 |  -0.1234 saddle          |     -    | +0.0810
+X alph10-12-2024              0.20 |  -0.1486 saddle          |     -    | +0.0898
+X alph10-12-2024              0.25 |  -0.1521 saddle          |     -    | +0.0914
+X alph10-12-2024              0.30 |  -0.1574 saddle          |     -    | +0.0869
+X alph10-12-2024              0.35 |  -0.1661 saddle          |     -    | +0.0748
+X alph10-12-2024              0.40 |  -0.1575 saddle          |     -    | +0.0586
+X alph10-12-2024              0.45 |  -0.1839 saddle          |     -    | +0.0481
+X alph10-12-2024              0.50 |  -0.2091 saddle          |     -    | +0.0343
+X alph10-12-2024              0.55 |  -0.2439 saddle          |     -    | +0.0198
+X alph10-12-2024              0.60 |  -0.2813 saddle          |     -    | +0.0040
+X alph10-12-2024              0.65 |     +nan saddle not foun |     +nan | +0.0005
+X alph10-12-2024              0.70 |     +nan saddle not foun |  -4.0696 | +0.0280  UNRESOLVED
+X alph10-12-2024              0.75 |     +nan saddle not foun | -10.7268 | +0.0850  UNRESOLVED
+X alph10-12-2024              0.80 |     +nan saddle not foun |     +nan | +0.2225
+X alph10-12-2024              0.85 |     +nan saddle not foun |     +nan | +0.3815
+X alph10-12-2024              0.90 |  +0.3266 saddle          |     +nan | +0.4941
+X alph10-12-2024              0.95 |     +nan saddle not foun |     +nan | +0.3670
+X alph10-12-3036              0.05 |     +nan saddle not foun |     +nan | +0.1490
+X alph10-12-3036              0.10 |     +nan saddle not foun |  -0.1463 | +0.5323  UNRESOLVED
+X alph10-12-3036              0.15 |     +nan saddle not foun |  -0.1322 | +0.0999  UNRESOLVED
+X alph10-12-3036              0.20 |     +nan saddle not foun |     +nan | +0.0807
+X alph10-12-3036              0.25 |     +nan saddle not foun |  -0.1481 | +0.0706  UNRESOLVED
+X alph10-12-3036              0.30 |  -0.1529 saddle          |     -    | +0.0659
+X alph10-12-3036              0.35 |  -0.1562 saddle          |     -    | +0.0629
+X alph10-12-3036              0.40 |  -0.1751 saddle          |     -    | +0.0477
+X alph10-12-3036              0.45 |  -0.2078 saddle          |     -    | +0.0304
+X alph10-12-3036              0.50 |  -0.2432 saddle          |     -    | +0.0170
+X alph10-12-3036              0.55 |  -0.2854 saddle          |     -    | +0.0032
+X alph10-12-3036              0.60 |     +nan saddle not foun |     +nan | +0.0036
+X alph10-12-3036              0.65 |     +nan saddle not foun |     +nan | +0.0034
+X alph10-12-3036              0.70 |     +nan saddle not foun |     +nan | +0.0049
+X alph10-12-3036              0.75 |     +nan saddle not foun |     +nan | +0.0110
+X alph10-12-3036              0.80 |     +nan saddle not foun |     +nan | +0.0434
+X alph10-12-3036              0.85 |     +nan saddle not foun |     +nan | +0.0429
+X alph10-12-3036              0.90 |     +nan saddle not foun |     +nan | +0.0417
+X alph10-12-3036              0.95 |     +nan saddle not foun |     +nan | +0.0657
+X alph10-12-4048              0.05 |     +nan saddle not foun |     +nan | +0.1211
+X alph10-12-4048              0.10 |     +nan saddle not foun |  -0.1568 | +0.4005  UNRESOLVED
+X alph10-12-4048              0.15 |     +nan saddle not foun |  -0.1356 | +0.0872  UNRESOLVED
+X alph10-12-4048              0.20 |     +nan saddle not foun |     +nan | +0.1202
+X alph10-12-4048              0.25 |     +nan saddle not foun |     +nan | +0.0714
+X alph10-12-4048              0.30 |  -0.1435 saddle          |     -    | +0.0491
+X alph10-12-4048              0.35 |  -0.1473 saddle          |     -    | +0.0464
+X alph10-12-4048              0.40 |  -0.1772 saddle          |     -    | +0.0283
+X alph10-12-4048              0.45 |  -0.2136 saddle          |     -    | +0.0120
+X alph10-12-4048              0.50 |     +nan saddle not foun |     +nan | +0.0076
+X alph10-12-4048              0.55 | -17.8014 saddle          |     -    | +0.0080
+X alph10-12-4048              0.60 |     +nan saddle not foun |     +nan | +0.0131
+X alph10-12-4048              0.65 |     +nan saddle not foun |     +nan | +0.0162
+X alph10-12-4048              0.70 |     +nan saddle not foun |     +nan | +0.0441
+X alph10-12-4048              0.75 |  -6.7030 saddle          |     -    | +0.0973
+X alph10-12-4048              0.80 |  -7.0227 saddle          |     -    | +0.1248
+X alph10-12-4048              0.85 |  -7.3198 saddle          |     -    | +0.1069
+X alph10-12-4048              0.90 |  -7.8608 saddle          |     -    | +0.1121
+X alph10-12-4048              0.95 |  -8.2289 saddle          |     -    | +0.1408
+X alph10-12-4048              1.00 |  -8.2190 saddle          |     -    | +0.1901
+X alph10-6-2024               0.05 |     +nan saddle not foun |     +nan | +0.1203
+X alph10-6-2024               0.10 |     +nan saddle not foun |     +nan | +0.0728
+X alph10-6-2024               0.15 |     +nan saddle not foun |  -0.1313 | +0.0621  UNRESOLVED
+X alph10-6-2024               0.20 |     +nan saddle not foun |  -0.1317 | +0.0748  UNRESOLVED
+X alph10-6-2024               0.25 |     +nan saddle not foun |  -0.1371 | +0.0795  UNRESOLVED
+X alph10-6-2024               0.30 |     +nan saddle not foun |  -0.1408 | +0.0764  UNRESOLVED
+X alph10-6-2024               0.35 |  -0.1389 saddle          |     -    | +0.0655
+X alph10-6-2024               0.40 |  -0.1594 saddle          |     -    | +0.0498
+X alph10-6-2024               0.45 |  -0.1900 saddle          |     -    | +0.0318
+X alph10-6-2024               0.50 |  -0.2283 saddle          |     -    | +0.0139
+X alph10-6-2024               0.55 |  -4.1535 saddle          |     -    | +0.0171
+X alph10-6-2024               0.60 |  -5.1158 saddle          |     -    | +0.0367
+X alph10-6-2024               0.65 |  -5.3657 saddle          |     -    | +0.0807
+X alph10-6-2024               0.70 |  -6.3771 saddle          |     -    | +0.1920
+X alph10-6-2024               0.75 |     +nan saddle not foun |     +nan | +0.3221
+X alph10-6-2024               0.80 |     +nan saddle not foun |     +nan | +0.3491
+X alph10-6-2024               0.85 |     +nan saddle not foun |     +nan | +0.5688
+X alph10-6-2024               0.90 |     +nan saddle not foun |     +nan | +0.3937
+X alph10-6-2024               0.95 |     +nan saddle not foun |     +nan | +0.8021
+X alph10-6-3036               0.00 |     +nan saddle not foun |     +nan | +0.0068
+X alph10-6-3036               0.05 |     +nan saddle not foun |     +nan | +0.3029
+X alph10-6-3036               0.10 |     +nan saddle not foun |     +nan | +0.0831
+X alph10-6-3036               0.15 |     +nan saddle not foun |     +nan | +0.0730
+X alph10-6-3036               0.20 |     +nan saddle not foun |     +nan | +0.0776
+X alph10-6-3036               0.25 |     +nan saddle not foun |     +nan | +0.1100
+X alph10-6-3036               0.30 |     +nan saddle not foun |     +nan | +0.0856
+X alph10-6-3036               0.35 |  -0.1495 saddle          |     -    | +0.0417
+X alph10-6-3036               0.40 |  -0.1819 saddle          |     -    | +0.0240
+X alph10-6-3036               0.45 |     +nan saddle not foun | -11.1904 | +0.0178  UNRESOLVED
+X alph10-6-3036               0.50 |     +nan saddle not foun |     +nan | +0.0208
+X alph10-6-3036               0.55 |     +nan saddle not foun |     +nan | +0.0322
+X alph10-6-3036               0.60 |     +nan saddle not foun |     +nan | +0.0526
+X alph10-6-3036               0.65 |  -8.1505 saddle          |     -    | +0.1034
+X alph10-6-3036               0.70 |  -8.4059 saddle          |     -    | +0.1204
+X alph10-6-3036               0.75 |     +nan saddle not foun |     +nan | +0.1521
+X alph10-6-3036               0.80 |     +nan saddle not foun |     +nan | +0.1158
+X alph10-6-3036               0.85 |     +nan saddle not foun |     +nan | +0.1578
+X alph10-6-3036               0.90 |     +nan saddle not foun |     +nan | +0.0945
+X alph10-6-3036               0.95 |     +nan saddle not foun |     +nan | +0.2500
+X alph10-6-3036               1.00 |     +nan saddle not foun |     +nan | +0.2653
+X alph10-6-4048               0.05 |     +nan saddle not foun |     +nan | +0.1826
+X alph10-6-4048               0.10 |     +nan saddle not foun |     +nan | +0.4418
+X alph10-6-4048               0.15 |     +nan saddle not foun |     +nan | +0.0952
+X alph10-6-4048               0.20 |     +nan saddle not foun |     +nan | +0.0706
+X alph10-6-4048               0.25 |     +nan saddle not foun |     +nan | +0.0645
+X alph10-6-4048               0.30 |     +nan saddle not foun |     +nan | +0.0603
+X alph10-6-4048               0.35 |  -0.1385 saddle          |     -    | +0.0358
+X alph10-6-4048               0.40 |  -0.1663 saddle          |     -    | +0.0168
+X alph10-6-4048               0.45 |     +nan saddle not foun |     +nan | +0.0127
+X alph10-6-4048               0.50 |     +nan saddle not foun |     +nan | +0.0132
+X alph10-6-4048               0.55 |     +nan saddle not foun |     +nan | +0.0162
+X alph10-6-4048               0.60 |  -4.6850 saddle          |     -    | +0.0177
+X alph10-6-4048               0.65 |  -4.9591 saddle          |     -    | +0.0271
+X alph10-6-4048               0.70 |     +nan saddle not foun |     +nan | +0.0338
+X alph10-6-4048               0.75 |     +nan saddle not foun | -24.9110 | +0.0281  UNRESOLVED
+X alph10-6-4048               0.80 |     +nan saddle not foun |     +nan | +0.0350
+X alph10-6-4048               0.85 |     +nan saddle not foun |     +nan | +0.0128
+X alph10-6-4048               0.90 |     +nan saddle not foun |     +nan | +0.0554
+X alph10-6-4048               0.95 |     +nan saddle not foun |     +nan | +0.0935
+X alph10-9-2024               0.00 |     +nan saddle not foun |  -0.0035 | +0.0002  UNRESOLVED
+X alph10-9-2024               0.05 |     +nan saddle not foun |  -0.1882 | +0.0510  UNRESOLVED
+X alph10-9-2024               0.10 |     +nan saddle not foun |  -0.1374 | +0.0745  UNRESOLVED
+X alph10-9-2024               0.15 |     +nan saddle not foun |  -0.1340 | +0.0694  UNRESOLVED
+X alph10-9-2024               0.20 |  -0.1261 saddle          |     -    | +0.0774
+X alph10-9-2024               0.25 |  -0.1530 saddle          |     -    | +0.0825
+X alph10-9-2024               0.30 |     +nan saddle not foun |  -0.1521 | +0.0828  UNRESOLVED
+X alph10-9-2024               0.35 |  -0.1523 saddle          |     -    | +0.0749
+X alph10-9-2024               0.40 |  -0.1465 saddle          |     -    | +0.0620
+X alph10-9-2024               0.45 |  -0.1727 saddle          |     -    | +0.0473
+X alph10-9-2024               0.50 |  -0.2050 saddle          |     -    | +0.0315
+X alph10-9-2024               0.55 |  -0.2402 saddle          |     -    | +0.0152
+X alph10-9-2024               0.60 |  -0.0007 temporal bound  |  -0.0007 | -0.0007
+X alph10-9-2024               0.65 |     +nan saddle not foun |     +nan | +0.0027
+X alph10-9-2024               0.70 |  -5.0942 saddle          |     -    | +0.0299
+X alph10-9-2024               0.75 |     +nan saddle not foun |     +nan | +0.0749
+X alph10-9-2024               0.80 |     +nan saddle not foun |     +nan | +0.2432
+X alph10-9-2024               0.85 |     +nan saddle not foun |     +nan | +0.3581
+X alph10-9-2024               0.90 |     +nan saddle not foun |     +nan | +0.4816
+X alph10-9-2024               0.95 |     +nan saddle not foun |     +nan | +0.5729
+X alph10-9-3036               0.05 |     +nan saddle not foun |     +nan | +0.2912
+X alph10-9-3036               0.10 |     +nan saddle not foun |     +nan | +0.0828
+X alph10-9-3036               0.15 |     +nan saddle not foun |     +nan | +0.0901
+X alph10-9-3036               0.20 |     +nan saddle not foun |     +nan | +0.0862
+X alph10-9-3036               0.25 |     +nan saddle not foun |     +nan | +0.0982
+X alph10-9-3036               0.30 |  -0.1588 saddle          |     -    | +0.0502
+X alph10-9-3036               0.35 |  -0.1618 saddle          |     -    | +0.0462
+X alph10-9-3036               0.40 |  -0.1854 saddle          |     -    | +0.0335
+X alph10-9-3036               0.45 |  -0.2220 saddle          |     -    | +0.0171
+X alph10-9-3036               0.50 |     +nan saddle not foun |     +nan | +0.0120
+X alph10-9-3036               0.55 |     +nan saddle not foun |     +nan | +0.0082
+X alph10-9-3036               0.60 |     +nan saddle not foun |  -9.3310 | +0.0133  UNRESOLVED
+X alph10-9-3036               0.65 |     +nan saddle not foun |     +nan | +0.0232
+X alph10-9-3036               0.70 |     +nan saddle not foun |     +nan | +0.0537
+X alph10-9-3036               0.75 |  -6.7677 saddle          |     -    | +0.0885
+X alph10-9-3036               0.80 |     +nan saddle not foun |  -8.0016 | +0.1475  UNRESOLVED
+X alph10-9-3036               0.85 |     +nan saddle not foun |     +nan | +0.1661
+X alph10-9-3036               0.90 |     +nan saddle not foun |     +nan | +0.2257
+X alph10-9-3036               0.95 |     +nan saddle not foun |     +nan | +0.2213
+X alph10-9-3036               1.00 |     +nan saddle not foun |     +nan | +0.2715
+X alph10-9-4048               0.05 |     +nan saddle not foun |     +nan | +0.0894
+X alph10-9-4048               0.10 |     +nan saddle not foun |     +nan | +0.3605
+X alph10-9-4048               0.15 |     +nan saddle not foun |  -0.1379 | +0.0597  UNRESOLVED
+X alph10-9-4048               0.20 |     +nan saddle not foun |     +nan | +0.0805
+X alph10-9-4048               0.25 |     +nan saddle not foun |  -0.1442 | +0.0474  UNRESOLVED
+X alph10-9-4048               0.30 |  -0.1442 saddle          |     -    | +0.0431
+X alph10-9-4048               0.35 |  -0.1480 saddle          |     -    | +0.0378
+X alph10-9-4048               0.40 |  -0.1793 saddle          |     -    | +0.0204
+X alph10-9-4048               0.45 |     +nan saddle not foun |     +nan | +0.0019
+X alph10-9-4048               0.50 |     +nan saddle not foun |     +nan | +0.0020
+X alph10-9-4048               0.55 |     +nan saddle not foun |     +nan | +0.0043
+X alph10-9-4048               0.60 |     +nan saddle not foun |     +nan | +0.0127
+X alph10-9-4048               0.65 |     +nan saddle not foun |     +nan | +0.0284
+X alph10-9-4048               0.70 |     +nan saddle not foun |  -5.4198 | +0.0613  UNRESOLVED
+X alph10-9-4048               0.75 |     +nan saddle not foun |     +nan | +0.1093
+X alph10-9-4048               0.80 |     +nan saddle not foun |     +nan | +0.1210
+X alph10-9-4048               0.85 |     +nan saddle not foun |     +nan | +0.1310
+X alph10-9-4048               0.90 |     +nan saddle not foun |     +nan | +0.1434
+X alph10-9-4048               0.95 |     +nan saddle not foun |     +nan | +0.1587
+X alph125-99645-3036          0.00 |     +nan saddle not foun |     +nan | +0.0092
+X alph125-99645-3036          0.05 |     +nan saddle not foun |     +nan | +0.0919
+X alph125-99645-3036          0.10 |     +nan saddle not foun |     +nan | +0.4037
+X alph125-99645-3036          0.15 |     +nan saddle not foun |     +nan | +0.1078
+X alph125-99645-3036          0.20 |     +nan saddle not foun |     +nan | +0.0795
+X alph125-99645-3036          0.25 |     +nan saddle not foun |     +nan | +0.0358
+X alph125-99645-3036          0.30 |     +nan saddle not foun |     +nan | +0.0387
+X alph125-99645-3036          0.35 |  -0.2074 saddle          |     -    | +0.0271
+X alph125-99645-3036          0.40 |  -0.2231 saddle          |     -    | +0.0214
+X alph125-99645-3036          0.45 |  -0.2323 saddle          |     -    | +0.0177
+X alph125-99645-3036          0.50 |  -0.2554 saddle          |     -    | +0.0096
+X alph125-99645-3036          0.55 |     +nan saddle not foun |     +nan | +0.0037
+X alph125-99645-3036          0.60 |     +nan saddle not foun |     +nan | +0.0046
+X alph125-99645-3036          0.65 |     +nan saddle not foun |     +nan | +0.0087
+X alph125-99645-3036          0.70 |     +nan saddle not foun |     +nan | +0.0200
+X alph125-99645-3036          0.75 |     +nan saddle not foun |     +nan | +0.0520
+X alph125-99645-3036          0.80 |     +nan saddle not foun |  -7.8179 | +0.0993  UNRESOLVED
+X alph125-99645-3036          0.85 |     +nan saddle not foun |     +nan | +0.0888
+X alph125-99645-3036          0.90 |  -6.6790 saddle          |     -    | +0.1084
+X alph125-99645-3036          0.95 |  -7.2820 saddle          |     -    | +0.1174
+X alph15-10929-2024           0.05 |     +nan saddle not foun |     +nan | +0.0207
+X alph15-10929-2024           0.10 |     +nan saddle not foun |  -0.2219 | +0.0271  UNRESOLVED
+X alph15-10929-2024           0.15 |  -0.0011 temporal bound  |  -0.2180 | -0.0011
+X alph15-10929-2024           0.20 |     +nan saddle not foun |  -0.2253 | +0.0276  UNRESOLVED
+X alph15-10929-2024           0.25 |     +nan saddle not foun |  -0.2351 | +0.0272  UNRESOLVED
+X alph15-10929-2024           0.30 |     +nan saddle not foun |  -0.2595 | +0.0180  UNRESOLVED
+X alph15-10929-2024           0.35 |  -0.2611 saddle          |     -    | +0.0193
+X alph15-10929-2024           0.40 |  -0.2427 saddle          |     -    | +0.0240
+X alph15-10929-2024           0.45 |  -0.2605 saddle          |     -    | +0.0146
+X alph15-10929-2024           0.50 |  -0.2638 saddle          |     -    | +0.0110
+X alph15-10929-2024           0.55 |  -0.0007 temporal bound  |  -0.0007 | -0.0007
+X alph15-10929-2024           0.60 |  -0.0007 temporal bound  |  -0.0006 | -0.0007
+X alph15-10929-2024           0.65 |  -0.0009 temporal bound  |  -0.0008 | -0.0009
+X alph15-10929-2024           0.70 |  -4.9986 saddle          |     -    | +0.0074
+X alph15-10929-2024           0.75 |  -5.5308 saddle          |     -    | +0.0502
+X alph15-10929-2024           0.80 |  -6.3362 saddle          |     -    | +0.1327
+X alph15-10929-2024           0.85 |     +nan saddle not foun |     +nan | +0.2832
+X alph15-10929-2024           0.90 |     +nan saddle not foun |     +nan | +0.3523
+X alph15-10929-2024           0.95 |     +nan saddle not foun |     +nan | +0.3961
+X alph15-10929-2024           1.00 |     +nan saddle not foun |     +nan | +0.6779
+X alph15-10929-3036           0.00 |     +nan saddle not foun |     +nan | +0.0019
+X alph15-10929-3036           0.05 |     +nan saddle not foun |     +nan | +0.0171
+X alph15-10929-3036           0.10 |     +nan saddle not foun |     +nan | +0.1161
+X alph15-10929-3036           0.15 |     +nan saddle not foun |     +nan | +0.3945
+X alph15-10929-3036           0.20 |     +nan saddle not foun |     +nan | +0.5677
+X alph15-10929-3036           0.25 |     +nan saddle not foun |     +nan | +0.0645
+X alph15-10929-3036           0.30 |     +nan saddle not foun |     +nan | +0.0446
+X alph15-10929-3036           0.35 |     +nan saddle not foun |     +nan | +0.0292
+X alph15-10929-3036           0.40 |     +nan saddle not foun |     +nan | +0.0168
+X alph15-10929-3036           0.45 |     +nan saddle not foun |     +nan | +0.0110
+X alph15-10929-3036           0.50 |     +nan saddle not foun |     +nan | +0.0039
+X alph15-10929-3036           0.55 |     +nan saddle not foun |     +nan | +0.0032
+X alph15-10929-3036           0.60 |     +nan saddle not foun |     +nan | +0.0023
+X alph15-10929-3036           0.65 |     +nan saddle not foun |     +nan | +0.0040
+X alph15-10929-3036           0.70 |     +nan saddle not foun |     +nan | +0.0064
+X alph15-10929-3036           0.75 |     +nan saddle not foun |  -4.2358 | +0.0153  UNRESOLVED
+X alph15-10929-3036           0.80 |  -4.5580 saddle          |     -    | +0.0171
+X alph15-10929-3036           0.85 |  -4.9278 saddle          |     -    | +0.0354
+X alph15-10929-3036           0.90 |  -5.2663 saddle          |     -    | +0.0452
+X alph15-10929-3036           0.95 |     +nan saddle not foun |  -5.5309 | +0.0547  UNRESOLVED
+X alph15-10929-4048           0.05 |     +nan saddle not foun |     +nan | +0.0072
+X alph15-10929-4048           0.10 |     +nan saddle not foun |     +nan | +0.0900
+X alph15-10929-4048           0.15 |     +nan saddle not foun |     +nan | +0.2526
+X alph15-10929-4048           0.20 |     +nan saddle not foun |     +nan | +0.4179
+X alph15-10929-4048           0.25 |     +nan saddle not foun |     +nan | +0.0662
+X alph15-10929-4048           0.30 |     +nan saddle not foun |     +nan | +0.0648
+X alph15-10929-4048           0.35 |     +nan saddle not foun |     +nan | +0.0348
+X alph15-10929-4048           0.40 |     +nan saddle not foun |     +nan | +0.0243
+X alph15-10929-4048           0.45 |     +nan saddle not foun |     +nan | +0.0291
+X alph15-10929-4048           0.50 | -16.2097 saddle          |     -    | +0.0089
+X alph15-10929-4048           0.55 |     +nan saddle not foun |     +nan | +0.0120
+X alph15-10929-4048           0.60 |     +nan saddle not foun |     +nan | +0.0173
+X alph15-10929-4048           0.65 |     +nan saddle not foun |     +nan | +0.0263
+X alph15-10929-4048           0.70 |     +nan saddle not foun |     +nan | +0.0433
+X alph15-10929-4048           0.75 |     +nan saddle not foun |  -4.7439 | +0.0400  UNRESOLVED
+X alph15-10929-4048           0.80 |     +nan saddle not foun |     +nan | +0.0438
+X alph15-10929-4048           0.85 |     +nan saddle not foun |  -5.1019 | +0.0464  UNRESOLVED
+X alph15-10929-4048           0.90 |  -5.6796 saddle          |     -    | +0.0509
+X alph15-10929-4048           0.95 |     +nan saddle not foun |  -6.3280 | +0.0744  UNRESOLVED
+X alph15-10929-4048           1.00 |     +nan saddle not foun |  -6.5266 | +0.0929  UNRESOLVED
+X alph15-13929-2024           0.05 |  -0.1891 saddle          |  -0.1925 | +0.0522
+X alph15-13929-2024           0.10 |     +nan saddle not foun |  -0.1835 | +0.0525  UNRESOLVED
+X alph15-13929-2024           0.15 |     +nan saddle not foun |  -0.1788 | +0.0536  UNRESOLVED
+X alph15-13929-2024           0.20 |     +nan saddle not foun |  -0.1787 | +0.0478  UNRESOLVED
+X alph15-13929-2024           0.25 |     +nan saddle not foun |  -0.1941 | +0.0382  UNRESOLVED
+X alph15-13929-2024           0.30 |     +nan saddle not foun |  -0.1879 | +0.0388  UNRESOLVED
+X alph15-13929-2024           0.35 |     +nan saddle not foun |  -0.2009 | +0.0310  UNRESOLVED
+X alph15-13929-2024           0.40 |  -0.1987 saddle          |     -    | +0.0294
+X alph15-13929-2024           0.45 |  -0.2062 saddle          |     -    | +0.0267
+X alph15-13929-2024           0.50 |  -0.2339 saddle          |     -    | +0.0137
+X alph15-13929-2024           0.55 |  -0.2642 saddle          |     -    | +0.0040
+X alph15-13929-2024           0.60 |  -0.0007 temporal bound  |  -0.0006 | -0.0007
+X alph15-13929-2024           0.65 |  -0.0008 temporal bound  |  -0.0008 | -0.0008
+X alph15-13929-2024           0.70 |  -5.1507 saddle          |     -    | +0.0003
+X alph15-13929-2024           0.75 |  -5.7843 saddle          |     -    | +0.0245
+X alph15-13929-2024           0.80 |     +nan saddle not foun | -11.8115 | +0.0931  UNRESOLVED
+X alph15-13929-2024           0.85 |     +nan saddle not foun |     +nan | +0.2013
+X alph15-13929-2024           0.90 |     +nan saddle not foun |     +nan | +0.3454
+X alph15-13929-2024           0.95 |     +nan saddle not foun |     +nan | +0.3645
+X alph15-13929-2024           1.00 |     +nan saddle not foun |     +nan | +0.5690
+X alph15-13929-3036           0.00 |     +nan saddle not foun |     +nan | +0.0034
+X alph15-13929-3036           0.05 |  -0.2919 saddle          |     -    | +0.0103
+X alph15-13929-3036           0.10 |     +nan saddle not foun |     +nan | +0.0161
+X alph15-13929-3036           0.15 |     +nan saddle not foun |     +nan | +0.1278
+X alph15-13929-3036           0.20 |     +nan saddle not foun |     +nan | +0.4437
+X alph15-13929-3036           0.25 |     +nan saddle not foun |  -0.2267 | +0.6861  UNRESOLVED
+X alph15-13929-3036           0.30 |  -0.2273 saddle          |     -    | +0.0234
+X alph15-13929-3036           0.35 |  -0.2381 saddle          |     -    | +0.0222
+X alph15-13929-3036           0.40 |  -0.2462 saddle          |     -    | +0.0196
+X alph15-13929-3036           0.45 |  -0.2453 saddle          |     -    | +0.0207
+X alph15-13929-3036           0.50 |  -0.2783 saddle          |     -    | +0.0099
+X alph15-13929-3036           0.55 |  -0.2846 saddle          |     -    | +0.0062
+X alph15-13929-3036           0.60 |     +nan saddle not foun |     +nan | +0.0015
+X alph15-13929-3036           0.65 |     +nan saddle not foun |     +nan | +0.0037
+X alph15-13929-3036           0.70 |     +nan saddle not foun |     +nan | +0.0017
+X alph15-13929-3036           0.75 |     +nan saddle not foun |  -5.2518 | +0.0083  UNRESOLVED
+X alph15-13929-3036           0.80 |     +nan saddle not foun |  -5.7913 | +0.0174  UNRESOLVED
+X alph15-13929-3036           0.85 |     +nan saddle not foun |  -6.1273 | +0.0125  UNRESOLVED
+X alph15-13929-3036           0.90 |     +nan saddle not foun |     +nan | +0.0185
+X alph15-13929-3036           0.95 |     +nan saddle not foun |  -9.5397 | +0.0230  UNRESOLVED
+X alph15-13929-3036           1.00 |     +nan saddle not foun |     +nan | +0.0391
+X alph15-13929-4048           0.00 |     +nan saddle not foun |     +nan | +0.0054
+X alph15-13929-4048           0.05 |     +nan saddle not foun |     +nan | +0.0092
+X alph15-13929-4048           0.10 |     +nan saddle not foun |     +nan | +0.1024
+X alph15-13929-4048           0.15 |     +nan saddle not foun |     +nan | +0.2761
+X alph15-13929-4048           0.20 |     +nan saddle not foun |     +nan | +0.4913
+X alph15-13929-4048           0.25 |     +nan saddle not foun |     +nan | +0.0975
+X alph15-13929-4048           0.30 |     +nan saddle not foun |     +nan | +0.1010
+X alph15-13929-4048           0.35 |     +nan saddle not foun |     +nan | +0.0692
+X alph15-13929-4048           0.40 |     +nan saddle not foun |     +nan | +0.0530
+X alph15-13929-4048           0.45 |     +nan saddle not foun |     +nan | +0.0257
+X alph15-13929-4048           0.50 |     +nan saddle not foun |     +nan | +0.0156
+X alph15-13929-4048           0.55 |     +nan saddle not foun |     +nan | +0.0125
+X alph15-13929-4048           0.60 |     +nan saddle not foun |     +nan | +0.0289
+X alph15-13929-4048           0.65 |     +nan saddle not foun |     +nan | +0.0348
+X alph15-13929-4048           0.70 |     +nan saddle not foun |  -6.8390 | +0.0377  UNRESOLVED
+X alph15-13929-4048           0.75 |     +nan saddle not foun |     +nan | +0.0754
+X alph15-13929-4048           0.80 |     +nan saddle not foun |  -4.4650 | +0.0797  UNRESOLVED
+X alph15-13929-4048           0.85 |  -5.1143 saddle          |     -    | +0.0835
+X alph15-13929-4048           0.90 |  -5.0323 saddle          |     -    | +0.1148
+X alph15-13929-4048           0.95 |     +nan saddle not foun |  -4.7377 | +0.1125  UNRESOLVED
+X alph15-7929-2024            0.05 |     +nan saddle not foun |     +nan | +0.0033
+X alph15-7929-2024            0.10 |     +nan saddle not foun |     +nan | +0.0696
+X alph15-7929-2024            0.15 |     +nan saddle not foun |     +nan | +0.0327
+X alph15-7929-2024            0.20 |  -0.2748 saddle          |     -    | +0.0076
+X alph15-7929-2024            0.25 |  -0.2649 saddle          |     -    | +0.0108
+X alph15-7929-2024            0.30 |  -0.3009 saddle          |     -    | +0.0071
+X alph15-7929-2024            0.35 |  -0.2932 saddle          |     -    | +0.0092
+X alph15-7929-2024            0.40 |  -0.3069 saddle          |     -    | +0.0075
+X alph15-7929-2024            0.45 |  -0.3019 saddle          |     -    | +0.0051
+X alph15-7929-2024            0.50 |  -0.2855 saddle          |     -    | +0.0081
+X alph15-7929-2024            0.55 |  -0.0007 temporal bound  |  -0.0007 | -0.0007
+X alph15-7929-2024            0.60 |  -0.0009 temporal bound  |  -0.0008 | -0.0009
+X alph15-7929-2024            0.65 |  -3.6944 saddle          |     -    | +0.0226
+X alph15-7929-2024            0.70 |  -3.9545 saddle          |     -    | +0.0368
+X alph15-7929-2024            0.75 |  -4.3058 saddle          |     -    | +0.1047
+X alph15-7929-2024            0.80 |  -4.8334 saddle          |     -    | +0.2248
+X alph15-7929-2024            0.85 |     +nan saddle not foun |     +nan | +0.4603
+X alph15-7929-2024            0.90 |     +nan saddle not foun |     +nan | +0.5908
+X alph15-7929-2024            0.95 |     +nan saddle not foun |     +nan | +0.6333
+X alph15-7929-2024            1.00 |  +5.0516 saddle          |     +nan | +0.7638
+X alph15-7929-3036            0.05 |     +nan saddle not foun |     +nan | +0.0206
+X alph15-7929-3036            0.10 |     +nan saddle not foun |     +nan | +0.3063
+X alph15-7929-3036            0.15 |     +nan saddle not foun |     +nan | +0.0955
+X alph15-7929-3036            0.20 |     +nan saddle not foun |     +nan | +0.0747
+X alph15-7929-3036            0.25 |     +nan saddle not foun |     +nan | +0.0475
+X alph15-7929-3036            0.30 |     +nan saddle not foun |     +nan | +0.0207
+X alph15-7929-3036            0.35 |     +nan saddle not foun |     +nan | +0.0266
+X alph15-7929-3036            0.40 |     +nan saddle not foun |     +nan | +0.0182
+X alph15-7929-3036            0.45 |     +nan saddle not foun |     +nan | +0.0150
+X alph15-7929-3036            0.50 |     +nan saddle not foun |     +nan | +0.0028
+X alph15-7929-3036            0.55 |     +nan saddle not foun |     +nan | +0.0101
+X alph15-7929-3036            0.60 |     +nan saddle not foun |  -8.2465 | +0.0292  UNRESOLVED
+X alph15-7929-3036            0.65 |     +nan saddle not foun |  -3.9249 | +0.0396  UNRESOLVED
+X alph15-7929-3036            0.70 |  -4.2428 saddle          |     -    | +0.0509
+X alph15-7929-3036            0.75 |     +nan saddle not foun |     +nan | +0.1025
+X alph15-7929-3036            0.80 |  -4.8399 saddle          |     -    | +0.0864
+X alph15-7929-3036            0.85 |  -9.5441 saddle          |     -    | +0.1414
+X alph15-7929-3036            0.90 |     +nan saddle not foun | -10.3456 | +0.1655  UNRESOLVED
+X alph15-7929-3036            0.95 |     +nan saddle not foun | -10.9678 | +0.1452  UNRESOLVED
+X alph15-7929-4048            0.05 |     +nan saddle not foun |     +nan | +0.0312
+X alph15-7929-4048            0.10 |     +nan saddle not foun |     +nan | +0.1399
+X alph15-7929-4048            0.15 |     +nan saddle not foun |     +nan | +0.3494
+X alph15-7929-4048            0.20 |     +nan saddle not foun |     +nan | +0.5163
+X alph15-7929-4048            0.25 |     +nan saddle not foun |     +nan | +0.0536
+X alph15-7929-4048            0.30 | -12.1671 saddle          |     -    | +0.0564
+X alph15-7929-4048            0.35 |     +nan saddle not foun |     +nan | +0.0473
+X alph15-7929-4048            0.40 |     +nan saddle not foun |     +nan | +0.0395
+X alph15-7929-4048            0.45 |     +nan saddle not foun |     +nan | +0.0164
+X alph15-7929-4048            0.50 |     +nan saddle not foun |     +nan | +0.0207
+X alph15-7929-4048            0.55 |     +nan saddle not foun |     +nan | +0.0101
+X alph15-7929-4048            0.60 |     +nan saddle not foun |     +nan | +0.0167
+X alph15-7929-4048            0.65 |     +nan saddle not foun |  -6.0504 | +0.0392  UNRESOLVED
+X alph15-7929-4048            0.70 |     +nan saddle not foun |     +nan | +0.0687
+X alph15-7929-4048            0.75 |  -4.5796 saddle          |     -    | +0.0582
+X alph15-7929-4048            0.80 |     +nan saddle not foun |  -5.6636 | +0.0629  UNRESOLVED
+X alph15-7929-4048            0.85 |     +nan saddle not foun |  -5.0337 | +0.0853  UNRESOLVED
+X alph15-7929-4048            0.90 |     +nan saddle not foun |  -6.7245 | +0.0936  UNRESOLVED
+X alph15-7929-4048            0.95 |     +nan saddle not foun |     +nan | +0.0995
+channel 550                   0.00 |  -0.0016 temporal bound  |  -0.0016 | -0.0016
+channel 2000                  0.00 |  -0.0004 temporal bound  |  -0.0004 | -0.0004
+Couette 509                   0.00 |  -0.0048 temporal bound  |  -0.0048 | -0.0048
+ZPG Schlatter Re_th 4061      0.00 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+Bobke m18n x=1343             0.00 |     +nan saddle not foun |     +nan | +0.0001
+Mehta r0.5 X = 267 cm         0.00 |  -0.0016 temporal bound  |  -0.0018 | -0.0016
+plane jet vRH2014             0.00 |     +nan saddle not foun |     +nan | +0.0580
+wall jet ERCOFTAC x/b=100     0.00 |  -0.1545 saddle          |  -0.1548 | +0.0142
+
+== P1 attached controls (omega_0i <= 0 required)
+  channel 550                    w0i -1.5753e-03  (temporal bound)
+  channel 2000                   w0i -3.5866e-04  (temporal bound)
+  Couette 509                    w0i -4.8270e-03  (temporal bound)
+  ZPG Schlatter Re_th 4061       w0i -1.5712e-05  (temporal bound)
+  Bobke m18n x=1343              w0i +1.0000e-300  (saddle not found)
+  Mehta r0.5 X = 267 cm          w0i -6.7621e-04  (temporal bound)
+  plane jet vRH2014              w0i +1.0000e-300  (saddle not found)
+  wall jet ERCOFTAC x/b=100      w0i -5.6186e-01  (saddle)
+  P1: FAIL
+
+== P2 sharp lips, 0 < xi <= 0.3 Lb (SPLINE)
+  D&S a0: any omega_0i > 0: False (n 2)
+  D&S a6: any omega_0i > 0: False (n 3)
+  P2: PASS
+
+== P3 thin flows, every station 0 < xi <= Lb
+  Coleman A: any omega_0i > 0: False (n 25)
+  Coleman B: any omega_0i > 0: False (n 28)
+  Coleman C: any omega_0i > 0: True (n 36)
+  Gaussian bump: any omega_0i > 0: True (n 12)
+  conv-div: any omega_0i > 0: False (n 11)
+  P3: FAIL
+
+== P4 smooth flows (27): ON somewhere in 0-1 Lb: 27 (100%)
+  hump PIV                     ON
+  curved step                  ON
+  Krank hill 10595             ON
+  Krank hill 5600              ON
+  hump Uzun                    ON
+  Balakumar hill               ON
+  X alph05-10071-2024          ON
+  X alph075-80355-3036         ON
+  X alph10-12-2024             ON
+  X alph10-12-3036             ON
+  X alph10-12-4048             ON
+  X alph10-6-2024              ON
+  X alph10-6-3036              ON
+  X alph10-6-4048              ON
+  X alph10-9-2024              ON
+  X alph10-9-3036              ON
+  X alph10-9-4048              ON
+  X alph125-99645-3036         ON
+  X alph15-10929-2024          ON
+  X alph15-10929-3036          ON
+  X alph15-10929-4048          ON
+  X alph15-13929-2024          ON
+  X alph15-13929-3036          ON
+  X alph15-13929-4048          ON
+  X alph15-7929-2024           ON
+  X alph15-7929-3036           ON
+  X alph15-7929-4048           ON
+  curved step ON: True; D&S a6 OFF (0-0.3 Lb): True; split: True
+  P4: PASS
+
+== P5 ordering: I = int max(w0i,0)/dU dxi over the bubble; n 33
+  D&S a0                       ratio_l 1.02  I 0.0000
+  D&S a6                       ratio_l 1.06  I 0.0000
+  curved step                  ratio_l 2.29  I 0.0000
+  Krank hill 10595             ratio_l 2.21  I 0.0000
+  Krank hill 5600              ratio_l 2.07  I 0.0000
+  hump PIV                     ratio_l 1.72  I 0.0000
+  Gaussian bump                ratio_l 0.79  I 0.0000
+  conv-div                     ratio_l 0.95  I 0.0000
+  hump Uzun                    ratio_l 1.51  I 0.0000
+  Coleman A                    ratio_l 0.56  I 0.0000
+  Coleman B                    ratio_l 0.52  I 0.0000
+  Coleman C                    ratio_l 0.29  I 0.0000
+  X alph05-10071-2024          ratio_l 1.39  I 0.0000
+  X alph075-80355-3036         ratio_l 1.67  I 0.0000
+  X alph10-12-2024             ratio_l 1.78  I 0.0000
+  X alph10-12-3036             ratio_l 2.20  I 0.0000
+  X alph10-12-4048             ratio_l 2.15  I 0.0000
+  X alph10-6-2024              ratio_l 2.03  I 0.0000
+  X alph10-6-3036              ratio_l 2.07  I 0.0000
+  X alph10-6-4048              ratio_l 2.12  I 0.0000
+  X alph10-9-2024              ratio_l 2.10  I 0.0000
+  X alph10-9-3036              ratio_l 2.33  I 0.0000
+  X alph10-9-4048              ratio_l 2.26  I 0.0000
+  X alph125-99645-3036         ratio_l 2.55  I 0.0000
+  X alph15-10929-2024          ratio_l 3.02  I 0.0000
+  X alph15-10929-3036          ratio_l 3.04  I 0.0000
+  X alph15-10929-4048          ratio_l 3.27  I 0.0000
+  X alph15-13929-2024          ratio_l 2.78  I 0.0000
+  X alph15-13929-3036          ratio_l 2.73  I 0.0000
+  X alph15-13929-4048          ratio_l 2.66  I 0.0000
+  X alph15-7929-2024           ratio_l 3.10  I 0.0000
+  X alph15-7929-3036           ratio_l 3.24  I 0.0000
+  X alph15-7929-4048           ratio_l 3.07  I 0.0000
+  Spearman all (n 33): +nan   within Xiao (n 21): +nan   (side: with Balakumar n 34: +nan)
+  P5: FAIL (nan = I constant, Spearman undefined -> FAIL)
+
+== KILL CONDITION (frozen text)
+  P1 fails outside y+ 30: True
+  on/off misclassifies >20% of smooth (0%) or any sharp ([]) or thin (['Coleman C', 'Gaussian bump']): True
+  curved-step / D&S a6 not split: False
+  P5 below +0.3 (Spearman all +nan): True
+  KILL VERDICT: KILLED
+  unresolved stations (sign differs N80/N120): 75 ['D&S a0|2.0000', 'D&S a6|1.0000', 'D&S a6|4.0000', 'hump PIV|1.0997', 'curved step|4.2946', 'Krank hill 10595|0.5000', 'Krank hill 10595|1.0000', 'Krank hill 5600|1.0000', 'hump Uzun|1.0099', 'Balakumar hill|0.6750']
+  UNDETERMINED stations (counted ON): 245: Balakumar hill, Bobke m18n x=1343, Coleman C, D&S a0, D&S a6, Gaussian bump, Krank hill 10595, Krank hill 5600, X alph05-10071-2024, X alph075-80355-3036, X alph10-12-2024, X alph10-12-3036, X alph10-12-4048, X alph10-6-2024, X alph10-6-3036, X alph10-6-4048, X alph10-9-2024, X alph10-9-3036, X alph10-9-4048, X alph125-99645-3036, X alph15-10929-2024, X alph15-10929-3036, X alph15-10929-4048, X alph15-13929-2024, X alph15-13929-3036, X alph15-13929-4048, X alph15-7929-2024, X alph15-7929-3036, X alph15-7929-4048, curved step, hump PIV, hump Uzun, plane jet vRH2014
+
+######## READING 2 (sensitivity, not frozen): UNDETERMINED stations count as OFF
+SCREEN-GRADE. omega_0i+ = omega_0i delta_om/dU. kind: 'temporal bound' = temporally stable (omega_0i <= value < 0).
+
+== per station: flow | xi/Lb | N80 w0i+ (kind) | N120 w0i+ | temporal max+
+D&S a0                        0.16 |  -0.0434 saddle          |  -0.0443 | +0.1679  SPLINE
+D&S a0                        0.24 |  -0.0531 saddle          |     -    | +0.1573  SPLINE
+D&S a0                        0.32 |     +nan saddle not foun |  -0.1052 | +0.1652  SPLINE
+D&S a0                        0.40 |  -0.1042 saddle          |     -    | +0.1001  SPLINE
+D&S a0                        0.48 |  -0.0984 saddle          |     -    | +0.0621  SPLINE
+D&S a0                        0.64 |  -0.1683 saddle          |     -    | +0.0091  SPLINE
+D&S a0                        0.80 |     +nan saddle not foun |     +nan | +0.0003  SPLINE
+D&S a0                        0.88 |  -1.2026 saddle          |     -    | +0.0004  SPLINE
+D&S a0                        0.96 |  -1.6701 saddle          |     -    | +0.0006  SPLINE
+D&S a6                        0.12 |     +nan saddle not foun |  -0.1179 | +0.0003  SPLINE
+D&S a6                        0.18 |  -0.1008 saddle          |     -    | +0.1309  SPLINE
+D&S a6                        0.24 |  -0.1115 saddle          |     -    | +0.0005  SPLINE
+D&S a6                        0.36 |  -0.0001 temporal bound  |  -0.1357 | -0.0001  SPLINE
+D&S a6                        0.48 |     +nan saddle not foun |  -0.1578 | +0.0283  SPLINE
+D&S a6                        0.60 |     +nan saddle not foun |     +nan | +0.0673  SPLINE
+D&S a6                        0.72 |  -0.0001 temporal bound  |  -0.0001 | -0.0001  SPLINE
+D&S a6                        0.86 |  -1.1923 saddle          |     -    | +0.0007  SPLINE
+D&S a6                        0.92 |  -1.2907 saddle          |     -    | +0.0002  SPLINE
+D&S a6                        0.98 |  -1.6291 saddle          |     -    | +0.0002  SPLINE
+hump PIV                      0.30 |     +nan saddle not foun |     +nan | +0.1110
+hump PIV                      0.53 |  -0.1625 saddle          |     -    | +0.0693
+hump PIV                      0.75 |  -0.0001 temporal bound  |  -0.0001 | -0.0001
+hump PIV                      0.98 |     +nan saddle not foun |  -7.8866 | +0.4158
+curved step                   0.03 |  -0.0001 temporal bound  |  -0.0001 | -0.0001
+curved step                   0.05 |  -0.0001 temporal bound  |  -0.0001 | -0.0001
+curved step                   0.08 |  -0.0002 temporal bound  |  -0.0002 | -0.0002
+curved step                   0.11 |  -0.0002 temporal bound  |  -0.0002 | -0.0002
+curved step                   0.14 |  -0.0002 temporal bound  |  -0.0002 | -0.0002
+curved step                   0.17 |  -0.0002 temporal bound  |  -0.0002 | -0.0002
+curved step                   0.19 |  -0.0003 temporal bound  |  -0.0002 | -0.0003
+curved step                   0.22 |  -0.0003 temporal bound  |  -0.0003 | -0.0003
+curved step                   0.25 |  -0.0003 temporal bound  |  -0.0003 | -0.0003
+curved step                   0.28 |  -0.0003 temporal bound  |  -0.0003 | -0.0003
+curved step                   0.31 |  -0.0004 temporal bound  |  -0.0003 | -0.0004
+curved step                   0.33 |  -0.0004 temporal bound  |  -0.0003 | -0.0004
+curved step                   0.36 |  -0.3251 saddle          |     -    | +0.0109
+curved step                   0.39 |  -0.2865 saddle          |     -    | +0.0254
+curved step                   0.42 |  -0.2601 saddle          |     -    | +0.0363
+curved step                   0.45 |  -0.2489 saddle          |     -    | +0.0439
+curved step                   0.47 |  -0.2498 saddle          |     -    | +0.0461
+curved step                   0.51 |  -0.2723 saddle          |     -    | +0.0336
+curved step                   0.54 |  -0.2698 saddle          |     -    | +0.0326
+curved step                   0.56 |  -0.2711 saddle          |     -    | +0.0320
+curved step                   0.59 |  -0.2823 saddle          |     -    | +0.0291
+curved step                   0.62 |  -0.3243 saddle          |     -    | +0.0183
+curved step                   0.65 |  -0.3592 saddle          |     -    | +0.0094
+curved step                   0.68 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.70 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.73 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.76 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.79 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.82 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.84 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.87 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.90 |     +nan saddle not foun |     +nan | +0.0001
+curved step                   0.93 |     +nan saddle not foun |     +nan | +0.0001
+curved step                   0.96 |     +nan saddle not foun |     +nan | +0.0002
+curved step                   0.98 |     +nan saddle not foun |  -4.6128 | +0.0001
+Krank hill 10595              0.07 |     +nan saddle not foun | -18.7017 | +0.0599
+Krank hill 10595              0.19 |     +nan saddle not foun |  -0.1481 | +0.0511
+Krank hill 10595              0.42 |     +nan saddle not foun |     +nan | +0.1682
+Krank hill 10595              0.65 |     +nan saddle not foun |     +nan | +0.1274
+Krank hill 10595              0.88 |  -0.0010 temporal bound  |  -0.0011 | -0.0010
+Krank hill 5600               0.07 |  -0.1997 saddle          |  -0.2007 | +0.0495
+Krank hill 5600               0.17 |     +nan saddle not foun |  -0.1287 | +0.0632
+Krank hill 5600               0.38 |  -0.1393 saddle          |     -    | +0.0620
+Krank hill 5600               0.58 |     +nan saddle not foun |     +nan | +0.0682
+Krank hill 5600               0.79 |  -0.0017 temporal bound  |  -0.0018 | -0.0017
+Krank hill 5600               0.99 |  -0.0012 temporal bound  |  -0.0012 | -0.0012
+hump Uzun                     0.00 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+hump Uzun                     0.03 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+hump Uzun                     0.05 |  -0.3632 saddle          |     -    | +0.0134
+hump Uzun                     0.07 |  -0.2017 saddle          |     -    | +0.0802
+hump Uzun                     0.09 |  -0.1632 saddle          |     -    | +0.0994
+hump Uzun                     0.12 |  -0.1442 saddle          |     -    | +0.1063
+hump Uzun                     0.14 |  -0.1406 saddle          |     -    | +0.1078
+hump Uzun                     0.16 |  -0.1420 saddle          |     -    | +0.1063
+hump Uzun                     0.18 |  -0.1443 saddle          |     -    | +0.1040
+hump Uzun                     0.21 |  -0.1431 saddle          |     -    | +0.1043
+hump Uzun                     0.23 |  -0.1507 saddle          |     -    | +0.1026
+hump Uzun                     0.25 |  -0.1629 saddle          |     -    | +0.1018
+hump Uzun                     0.28 |  -0.1658 saddle          |     -    | +0.0996
+hump Uzun                     0.30 |  -0.1841 saddle          |     -    | +0.0967
+hump Uzun                     0.32 |  -0.2007 saddle          |     -    | +0.0944
+hump Uzun                     0.35 |  -0.2093 saddle          |     -    | +0.0917
+hump Uzun                     0.37 |  -0.2084 saddle          |     -    | +0.0899
+hump Uzun                     0.39 |  -0.2061 saddle          |     -    | +0.0864
+hump Uzun                     0.41 |  -0.1940 saddle          |     -    | +0.0817
+hump Uzun                     0.44 |  -0.1920 saddle          |     -    | +0.0779
+hump Uzun                     0.46 |  -0.1913 saddle          |     -    | +0.0739
+hump Uzun                     0.48 |  -0.1825 saddle          |     -    | +0.0704
+hump Uzun                     0.51 |  -0.1793 saddle          |     -    | +0.0654
+hump Uzun                     0.53 |  -0.1759 saddle          |     -    | +0.0611
+hump Uzun                     0.55 |  -0.1846 saddle          |     -    | +0.0565
+hump Uzun                     0.58 |  -0.1995 saddle          |     -    | +0.0538
+hump Uzun                     0.60 |  -0.2031 saddle          |     -    | +0.0499
+hump Uzun                     0.62 |  -0.2084 saddle          |     -    | +0.0480
+hump Uzun                     0.64 |  -0.2327 saddle          |     -    | +0.0456
+hump Uzun                     0.67 |  -0.2485 saddle          |     -    | +0.0411
+hump Uzun                     0.69 |  -0.3192 saddle          |     -    | +0.0235
+hump Uzun                     0.72 |  -0.3434 saddle          |     -    | +0.0193
+hump Uzun                     0.74 |  -0.3798 saddle          |     -    | +0.0114
+hump Uzun                     0.76 |  -0.4083 saddle          |     -    | +0.0061
+hump Uzun                     0.78 |  -0.4344 saddle          |     -    | +0.0021
+hump Uzun                     0.81 |     +nan saddle not foun |  -4.2949 | +0.0002
+hump Uzun                     0.83 |     +nan saddle not foun |     +nan | +0.0002
+hump Uzun                     0.85 |     +nan saddle not foun |     +nan | +0.0002
+hump Uzun                     0.88 |     +nan saddle not foun |     +nan | +0.0001
+hump Uzun                     0.90 |     +nan saddle not foun |     +nan | +0.0001
+hump Uzun                     0.92 |     +nan saddle not foun |     +nan | +0.0000
+hump Uzun                     0.94 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+hump Uzun                     0.97 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+hump Uzun                     0.99 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+Coleman A                     0.04 |  -0.0004 temporal bound  |  -0.0004 | -0.0004
+Coleman A                     0.08 |  -0.0005 temporal bound  |  -0.0005 | -0.0005
+Coleman A                     0.12 |  -0.0007 temporal bound  |  -0.0007 | -0.0007
+Coleman A                     0.15 |  -0.8273 saddle          |     -    | +0.0010
+Coleman A                     0.20 |  -0.7315 saddle          |     -    | +0.0064
+Coleman A                     0.23 |  -0.6681 saddle          |     -    | +0.0108
+Coleman A                     0.28 |  -0.6063 saddle          |     -    | +0.0154
+Coleman A                     0.31 |  -0.5600 saddle          |     -    | +0.0199
+Coleman A                     0.35 |  -0.5190 saddle          |     -    | +0.0242
+Coleman A                     0.39 |  -0.1869 saddle          |     -    | +0.0313
+Coleman A                     0.43 |  -0.4555 saddle          |     -    | +0.0358
+Coleman A                     0.47 |  -0.4374 saddle          |     -    | +0.0386
+Coleman A                     0.51 |  -0.4245 saddle          |     -    | +0.0395
+Coleman A                     0.55 |  -0.4180 saddle          |     -    | +0.0397
+Coleman A                     0.59 |  -0.4152 saddle          |     -    | +0.0405
+Coleman A                     0.63 |  -0.4152 saddle          |     -    | +0.0416
+Coleman A                     0.66 |  -0.4179 saddle          |     -    | +0.0422
+Coleman A                     0.71 |  -0.4269 saddle          |     -    | +0.0419
+Coleman A                     0.74 |  -0.4415 saddle          |     -    | +0.0409
+Coleman A                     0.79 |  -0.4640 saddle          |     -    | +0.0382
+Coleman A                     0.82 |  -0.4965 saddle          |     -    | +0.0363
+Coleman A                     0.86 |  -0.5353 saddle          |     -    | +0.0341
+Coleman A                     0.90 |  -0.5893 saddle          |     -    | +0.0312
+Coleman A                     0.94 |  -0.6453 saddle          |     -    | +0.0291
+Coleman A                     0.98 |  -0.7238 saddle          |     -    | +0.0257
+Coleman B                     0.03 |  -0.6462 saddle          |  -0.6464 | +0.0328
+Coleman B                     0.07 |  -0.2106 saddle          |     -    | +0.0347
+Coleman B                     0.10 |  -0.2290 saddle          |     -    | +0.0351
+Coleman B                     0.14 |  -0.6764 saddle          |     -    | +0.0394
+Coleman B                     0.18 |  -0.6541 saddle          |     -    | +0.0389
+Coleman B                     0.21 |  -0.6402 saddle          |     -    | +0.0385
+Coleman B                     0.24 |  -0.2319 saddle          |     -    | +0.0380
+Coleman B                     0.28 |  -0.6158 saddle          |     -    | +0.0425
+Coleman B                     0.32 |  -0.6068 saddle          |     -    | +0.0421
+Coleman B                     0.35 |  -0.5961 saddle          |     -    | +0.0411
+Coleman B                     0.39 |  -0.5894 saddle          |     -    | +0.0461
+Coleman B                     0.42 |  -0.5829 saddle          |     -    | +0.0455
+Coleman B                     0.46 |  -0.2174 saddle          |     -    | +0.0450
+Coleman B                     0.49 |  -0.2229 saddle          |     -    | +0.0443
+Coleman B                     0.53 |  -0.2297 saddle          |     -    | +0.0433
+Coleman B                     0.56 |  -0.2359 saddle          |     -    | +0.0422
+Coleman B                     0.60 |  -0.2083 saddle          |     -    | +0.0485
+Coleman B                     0.64 |  -0.2131 saddle          |     -    | +0.0480
+Coleman B                     0.67 |  -0.2176 saddle          |     -    | +0.0476
+Coleman B                     0.70 |  -0.2220 saddle          |     -    | +0.0471
+Coleman B                     0.74 |  -0.2267 saddle          |     -    | +0.0464
+Coleman B                     0.77 |  -0.2313 saddle          |     -    | +0.0460
+Coleman B                     0.81 |  -0.2363 saddle          |     -    | +0.0458
+Coleman B                     0.85 |  -0.2393 saddle          |     -    | +0.0455
+Coleman B                     0.88 |  -0.2413 saddle          |     -    | +0.0450
+Coleman B                     0.92 |  -0.2434 saddle          |     -    | +0.0444
+Coleman B                     0.95 |  -0.2456 saddle          |     -    | +0.0441
+Coleman B                     0.99 |  -0.2376 saddle          |     -    | +0.0411
+Coleman C                     0.02 |  -0.5471 saddle          |  -0.5473 | +0.0246
+Coleman C                     0.05 |  -0.5505 saddle          |     -    | +0.0255
+Coleman C                     0.08 |  -0.5475 saddle          |     -    | +0.0271
+Coleman C                     0.10 |     +nan saddle not foun |     +nan | +0.0273
+Coleman C                     0.13 |  -0.5522 saddle          |     -    | +0.0297
+Coleman C                     0.16 |  -0.5952 saddle          |     -    | +0.0365
+Coleman C                     0.18 |  -0.1908 saddle          |     -    | +0.0380
+Coleman C                     0.21 |  -0.5911 saddle          |     -    | +0.0427
+Coleman C                     0.24 |  -0.1901 saddle          |     -    | +0.0424
+Coleman C                     0.27 |  -0.1988 saddle          |     -    | +0.0422
+Coleman C                     0.29 |  -0.1892 saddle          |     -    | +0.0455
+Coleman C                     0.32 |  -0.1926 saddle          |     -    | +0.0444
+Coleman C                     0.35 |  -0.1961 saddle          |     -    | +0.0434
+Coleman C                     0.38 |  -0.2012 saddle          |     -    | +0.0433
+Coleman C                     0.40 |  -0.4091 saddle          |     -    | +0.0483
+Coleman C                     0.43 |  -0.1916 saddle          |     -    | +0.0484
+Coleman C                     0.46 |  -0.1966 saddle          |     -    | +0.0488
+Coleman C                     0.48 |  -0.2042 saddle          |     -    | +0.0497
+Coleman C                     0.51 |  -0.4320 saddle          |     -    | +0.0521
+Coleman C                     0.54 |  -0.5110 saddle          |     -    | +0.0506
+Coleman C                     0.57 |  -0.1957 saddle          |     -    | +0.0501
+Coleman C                     0.59 |  -0.1977 saddle          |     -    | +0.0504
+Coleman C                     0.62 |  -0.1998 saddle          |     -    | +0.0506
+Coleman C                     0.65 |  -0.2027 saddle          |     -    | +0.0499
+Coleman C                     0.67 |  -0.5051 saddle          |     -    | +0.0523
+Coleman C                     0.70 |  -0.5109 saddle          |     -    | +0.0533
+Coleman C                     0.73 |  -0.5168 saddle          |     -    | +0.0540
+Coleman C                     0.76 |  -0.5218 saddle          |     -    | +0.0538
+Coleman C                     0.78 |  -0.5261 saddle          |     -    | +0.0533
+Coleman C                     0.81 |  -0.5272 saddle          |     -    | +0.0527
+Coleman C                     0.84 |  -0.5317 saddle          |     -    | +0.0526
+Coleman C                     0.86 |  -0.5377 saddle          |     -    | +0.0522
+Coleman C                     0.89 |  -0.5481 saddle          |     -    | +0.0525
+Coleman C                     0.92 |  -0.5608 saddle          |     -    | +0.0530
+Coleman C                     0.95 |  -0.5742 saddle          |     -    | +0.0527
+Coleman C                     0.97 |  -0.1883 saddle          |     -    | +0.0482
+Gaussian bump                 0.08 |  -0.3113 saddle          |  -0.3111 | +0.0825
+Gaussian bump                 0.17 |  -0.2558 saddle          |     -    | +0.1057
+Gaussian bump                 0.25 |  -0.2395 saddle          |     -    | +0.1109
+Gaussian bump                 0.33 |  -0.2313 saddle          |     -    | +0.1087
+Gaussian bump                 0.42 |  -0.2372 saddle          |     -    | +0.1063
+Gaussian bump                 0.50 |  -0.2576 saddle          |     -    | +0.0953
+Gaussian bump                 0.58 |     +nan saddle not foun |     +nan | +0.1117
+Gaussian bump                 0.67 |  -0.2490 saddle          |     -    | +0.0611
+Gaussian bump                 0.75 |  -0.3280 saddle          |     -    | +0.0374
+Gaussian bump                 0.83 |  -0.4577 saddle          |     -    | +0.0020
+Gaussian bump                 0.92 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+Gaussian bump                 1.00 |     +nan saddle not foun |     +nan | +0.0006
+conv-div                      0.09 |  -0.4147 saddle          |  -0.3951 | +0.0616
+conv-div                      0.17 |  -0.3607 saddle          |     -    | +0.0700
+conv-div                      0.25 |  -0.3701 saddle          |     -    | +0.0767
+conv-div                      0.34 |  -0.3338 saddle          |     -    | +0.0802
+conv-div                      0.42 |  -0.3019 saddle          |     -    | +0.0772
+conv-div                      0.51 |  -0.3158 saddle          |     -    | +0.0630
+conv-div                      0.58 |  -0.3868 saddle          |     -    | +0.0384
+conv-div                      0.66 |  -0.4881 saddle          |     -    | +0.0090
+conv-div                      0.75 |  -0.0003 temporal bound  |  -0.0003 | -0.0003
+conv-div                      0.83 |  -0.0004 temporal bound  |  -0.0004 | -0.0004
+conv-div                      0.92 |  -0.0002 temporal bound  |  -0.0004 | -0.0002
+Balakumar hill                0.08 |     +nan saddle not foun |  -0.1025 | +0.3045
+Balakumar hill                0.17 |     +nan saddle not foun |  -0.0986 | +0.1809
+Balakumar hill                0.25 |     +nan saddle not foun |     +nan | +0.1126
+Balakumar hill                0.33 |  -0.1301 saddle          |     -    | +0.0675
+Balakumar hill                0.42 |  -0.1414 saddle          |     -    | +0.0377
+Balakumar hill                0.50 |  -0.1901 saddle          |     -    | +0.0117
+Balakumar hill                0.58 |  -0.0010 temporal bound  |  -0.0010 | -0.0010
+Balakumar hill                0.67 |     +nan saddle not foun |     +nan | +0.0008
+Balakumar hill                0.75 |     +nan saddle not foun |  -9.3763 | +0.0231
+Balakumar hill                0.83 |     +nan saddle not foun |     +nan | +0.2094
+Balakumar hill                0.92 |     +nan saddle not foun |     +nan | +0.2009
+X alph05-10071-2024           0.05 |  -0.0888 saddle          |  -0.0920 | +0.1097
+X alph05-10071-2024           0.10 |  -0.1215 saddle          |     -    | +0.1024
+X alph05-10071-2024           0.15 |  -0.1630 saddle          |     -    | +0.0895
+X alph05-10071-2024           0.20 |  -0.0582 saddle          |     -    | +0.0757
+X alph05-10071-2024           0.25 |  -0.0708 saddle          |     -    | +0.0616
+X alph05-10071-2024           0.30 |  -0.1388 saddle          |     -    | +0.0485
+X alph05-10071-2024           0.35 |  -0.1551 saddle          |     -    | +0.0353
+X alph05-10071-2024           0.40 |  -0.1782 saddle          |     -    | +0.0206
+X alph05-10071-2024           0.45 |  -0.2033 saddle          |     -    | +0.0072
+X alph05-10071-2024           0.50 |     +nan saddle not foun |     +nan | +0.0097
+X alph05-10071-2024           0.55 |     +nan saddle not foun |     +nan | +0.0255
+X alph05-10071-2024           0.60 |     +nan saddle not foun |     +nan | +0.0556
+X alph05-10071-2024           0.65 |     +nan saddle not foun |     +nan | +0.0849
+X alph05-10071-2024           0.70 |     +nan saddle not foun |     +nan | +0.2287
+X alph05-10071-2024           0.75 |     +nan saddle not foun |  -0.0012 | +0.3363
+X alph05-10071-2024           0.80 |  -0.0013 temporal bound  |  -0.0013 | -0.0013
+X alph05-10071-2024           0.85 |  -0.0014 temporal bound  |  -0.0014 | -0.0014
+X alph05-10071-2024           0.90 |  -0.0016 temporal bound  |  -0.0015 | -0.0016
+X alph05-10071-2024           0.95 |  -0.0017 temporal bound  |  -0.0017 | -0.0017
+X alph05-10071-2024           1.00 |  -0.0025 temporal bound  |  -0.0042 | -0.0025
+X alph075-80355-3036          0.05 |     +nan saddle not foun |  -0.1445 | +0.4304
+X alph075-80355-3036          0.10 |     +nan saddle not foun |     +nan | +0.1192
+X alph075-80355-3036          0.15 |     +nan saddle not foun |     +nan | +0.1689
+X alph075-80355-3036          0.20 |     +nan saddle not foun |     +nan | +0.1309
+X alph075-80355-3036          0.25 |     +nan saddle not foun |     +nan | +0.1439
+X alph075-80355-3036          0.30 |  -0.1421 saddle          |     -    | +0.0641
+X alph075-80355-3036          0.35 |  -0.1373 saddle          |     -    | +0.0488
+X alph075-80355-3036          0.40 |  -0.1606 saddle          |     -    | +0.0326
+X alph075-80355-3036          0.45 |  -0.1902 saddle          |     -    | +0.0184
+X alph075-80355-3036          0.50 |     +nan saddle not foun |     +nan | +0.0089
+X alph075-80355-3036          0.55 |     +nan saddle not foun |  -8.4430 | +0.0125
+X alph075-80355-3036          0.60 |     +nan saddle not foun |  -4.7801 | +0.0192
+X alph075-80355-3036          0.65 |  -5.1104 saddle          |     -    | +0.0272
+X alph075-80355-3036          0.70 |     +nan saddle not foun | -10.5813 | +0.0469
+X alph075-80355-3036          0.75 |     +nan saddle not foun |     +nan | +0.0968
+X alph075-80355-3036          0.80 |     +nan saddle not foun |     +nan | +0.1803
+X alph075-80355-3036          0.85 |     +nan saddle not foun |     +nan | +0.1910
+X alph075-80355-3036          0.90 |     +nan saddle not foun |     +nan | +0.2249
+X alph075-80355-3036          0.95 |     +nan saddle not foun |     +nan | +0.2103
+X alph10-12-2024              0.00 |     +nan saddle not foun |     +nan | +0.0110
+X alph10-12-2024              0.05 |  -0.1783 saddle          |     -    | +0.0445
+X alph10-12-2024              0.10 |     +nan saddle not foun |  -0.1313 | +0.0704
+X alph10-12-2024              0.15 |  -0.1234 saddle          |     -    | +0.0810
+X alph10-12-2024              0.20 |  -0.1486 saddle          |     -    | +0.0898
+X alph10-12-2024              0.25 |  -0.1521 saddle          |     -    | +0.0914
+X alph10-12-2024              0.30 |  -0.1574 saddle          |     -    | +0.0869
+X alph10-12-2024              0.35 |  -0.1661 saddle          |     -    | +0.0748
+X alph10-12-2024              0.40 |  -0.1575 saddle          |     -    | +0.0586
+X alph10-12-2024              0.45 |  -0.1839 saddle          |     -    | +0.0481
+X alph10-12-2024              0.50 |  -0.2091 saddle          |     -    | +0.0343
+X alph10-12-2024              0.55 |  -0.2439 saddle          |     -    | +0.0198
+X alph10-12-2024              0.60 |  -0.2813 saddle          |     -    | +0.0040
+X alph10-12-2024              0.65 |     +nan saddle not foun |     +nan | +0.0005
+X alph10-12-2024              0.70 |     +nan saddle not foun |  -4.0696 | +0.0280
+X alph10-12-2024              0.75 |     +nan saddle not foun | -10.7268 | +0.0850
+X alph10-12-2024              0.80 |     +nan saddle not foun |     +nan | +0.2225
+X alph10-12-2024              0.85 |     +nan saddle not foun |     +nan | +0.3815
+X alph10-12-2024              0.90 |  +0.3266 saddle          |     +nan | +0.4941  UNRESOLVED
+X alph10-12-2024              0.95 |     +nan saddle not foun |     +nan | +0.3670
+X alph10-12-3036              0.05 |     +nan saddle not foun |     +nan | +0.1490
+X alph10-12-3036              0.10 |     +nan saddle not foun |  -0.1463 | +0.5323
+X alph10-12-3036              0.15 |     +nan saddle not foun |  -0.1322 | +0.0999
+X alph10-12-3036              0.20 |     +nan saddle not foun |     +nan | +0.0807
+X alph10-12-3036              0.25 |     +nan saddle not foun |  -0.1481 | +0.0706
+X alph10-12-3036              0.30 |  -0.1529 saddle          |     -    | +0.0659
+X alph10-12-3036              0.35 |  -0.1562 saddle          |     -    | +0.0629
+X alph10-12-3036              0.40 |  -0.1751 saddle          |     -    | +0.0477
+X alph10-12-3036              0.45 |  -0.2078 saddle          |     -    | +0.0304
+X alph10-12-3036              0.50 |  -0.2432 saddle          |     -    | +0.0170
+X alph10-12-3036              0.55 |  -0.2854 saddle          |     -    | +0.0032
+X alph10-12-3036              0.60 |     +nan saddle not foun |     +nan | +0.0036
+X alph10-12-3036              0.65 |     +nan saddle not foun |     +nan | +0.0034
+X alph10-12-3036              0.70 |     +nan saddle not foun |     +nan | +0.0049
+X alph10-12-3036              0.75 |     +nan saddle not foun |     +nan | +0.0110
+X alph10-12-3036              0.80 |     +nan saddle not foun |     +nan | +0.0434
+X alph10-12-3036              0.85 |     +nan saddle not foun |     +nan | +0.0429
+X alph10-12-3036              0.90 |     +nan saddle not foun |     +nan | +0.0417
+X alph10-12-3036              0.95 |     +nan saddle not foun |     +nan | +0.0657
+X alph10-12-4048              0.05 |     +nan saddle not foun |     +nan | +0.1211
+X alph10-12-4048              0.10 |     +nan saddle not foun |  -0.1568 | +0.4005
+X alph10-12-4048              0.15 |     +nan saddle not foun |  -0.1356 | +0.0872
+X alph10-12-4048              0.20 |     +nan saddle not foun |     +nan | +0.1202
+X alph10-12-4048              0.25 |     +nan saddle not foun |     +nan | +0.0714
+X alph10-12-4048              0.30 |  -0.1435 saddle          |     -    | +0.0491
+X alph10-12-4048              0.35 |  -0.1473 saddle          |     -    | +0.0464
+X alph10-12-4048              0.40 |  -0.1772 saddle          |     -    | +0.0283
+X alph10-12-4048              0.45 |  -0.2136 saddle          |     -    | +0.0120
+X alph10-12-4048              0.50 |     +nan saddle not foun |     +nan | +0.0076
+X alph10-12-4048              0.55 | -17.8014 saddle          |     -    | +0.0080
+X alph10-12-4048              0.60 |     +nan saddle not foun |     +nan | +0.0131
+X alph10-12-4048              0.65 |     +nan saddle not foun |     +nan | +0.0162
+X alph10-12-4048              0.70 |     +nan saddle not foun |     +nan | +0.0441
+X alph10-12-4048              0.75 |  -6.7030 saddle          |     -    | +0.0973
+X alph10-12-4048              0.80 |  -7.0227 saddle          |     -    | +0.1248
+X alph10-12-4048              0.85 |  -7.3198 saddle          |     -    | +0.1069
+X alph10-12-4048              0.90 |  -7.8608 saddle          |     -    | +0.1121
+X alph10-12-4048              0.95 |  -8.2289 saddle          |     -    | +0.1408
+X alph10-12-4048              1.00 |  -8.2190 saddle          |     -    | +0.1901
+X alph10-6-2024               0.05 |     +nan saddle not foun |     +nan | +0.1203
+X alph10-6-2024               0.10 |     +nan saddle not foun |     +nan | +0.0728
+X alph10-6-2024               0.15 |     +nan saddle not foun |  -0.1313 | +0.0621
+X alph10-6-2024               0.20 |     +nan saddle not foun |  -0.1317 | +0.0748
+X alph10-6-2024               0.25 |     +nan saddle not foun |  -0.1371 | +0.0795
+X alph10-6-2024               0.30 |     +nan saddle not foun |  -0.1408 | +0.0764
+X alph10-6-2024               0.35 |  -0.1389 saddle          |     -    | +0.0655
+X alph10-6-2024               0.40 |  -0.1594 saddle          |     -    | +0.0498
+X alph10-6-2024               0.45 |  -0.1900 saddle          |     -    | +0.0318
+X alph10-6-2024               0.50 |  -0.2283 saddle          |     -    | +0.0139
+X alph10-6-2024               0.55 |  -4.1535 saddle          |     -    | +0.0171
+X alph10-6-2024               0.60 |  -5.1158 saddle          |     -    | +0.0367
+X alph10-6-2024               0.65 |  -5.3657 saddle          |     -    | +0.0807
+X alph10-6-2024               0.70 |  -6.3771 saddle          |     -    | +0.1920
+X alph10-6-2024               0.75 |     +nan saddle not foun |     +nan | +0.3221
+X alph10-6-2024               0.80 |     +nan saddle not foun |     +nan | +0.3491
+X alph10-6-2024               0.85 |     +nan saddle not foun |     +nan | +0.5688
+X alph10-6-2024               0.90 |     +nan saddle not foun |     +nan | +0.3937
+X alph10-6-2024               0.95 |     +nan saddle not foun |     +nan | +0.8021
+X alph10-6-3036               0.00 |     +nan saddle not foun |     +nan | +0.0068
+X alph10-6-3036               0.05 |     +nan saddle not foun |     +nan | +0.3029
+X alph10-6-3036               0.10 |     +nan saddle not foun |     +nan | +0.0831
+X alph10-6-3036               0.15 |     +nan saddle not foun |     +nan | +0.0730
+X alph10-6-3036               0.20 |     +nan saddle not foun |     +nan | +0.0776
+X alph10-6-3036               0.25 |     +nan saddle not foun |     +nan | +0.1100
+X alph10-6-3036               0.30 |     +nan saddle not foun |     +nan | +0.0856
+X alph10-6-3036               0.35 |  -0.1495 saddle          |     -    | +0.0417
+X alph10-6-3036               0.40 |  -0.1819 saddle          |     -    | +0.0240
+X alph10-6-3036               0.45 |     +nan saddle not foun | -11.1904 | +0.0178
+X alph10-6-3036               0.50 |     +nan saddle not foun |     +nan | +0.0208
+X alph10-6-3036               0.55 |     +nan saddle not foun |     +nan | +0.0322
+X alph10-6-3036               0.60 |     +nan saddle not foun |     +nan | +0.0526
+X alph10-6-3036               0.65 |  -8.1505 saddle          |     -    | +0.1034
+X alph10-6-3036               0.70 |  -8.4059 saddle          |     -    | +0.1204
+X alph10-6-3036               0.75 |     +nan saddle not foun |     +nan | +0.1521
+X alph10-6-3036               0.80 |     +nan saddle not foun |     +nan | +0.1158
+X alph10-6-3036               0.85 |     +nan saddle not foun |     +nan | +0.1578
+X alph10-6-3036               0.90 |     +nan saddle not foun |     +nan | +0.0945
+X alph10-6-3036               0.95 |     +nan saddle not foun |     +nan | +0.2500
+X alph10-6-3036               1.00 |     +nan saddle not foun |     +nan | +0.2653
+X alph10-6-4048               0.05 |     +nan saddle not foun |     +nan | +0.1826
+X alph10-6-4048               0.10 |     +nan saddle not foun |     +nan | +0.4418
+X alph10-6-4048               0.15 |     +nan saddle not foun |     +nan | +0.0952
+X alph10-6-4048               0.20 |     +nan saddle not foun |     +nan | +0.0706
+X alph10-6-4048               0.25 |     +nan saddle not foun |     +nan | +0.0645
+X alph10-6-4048               0.30 |     +nan saddle not foun |     +nan | +0.0603
+X alph10-6-4048               0.35 |  -0.1385 saddle          |     -    | +0.0358
+X alph10-6-4048               0.40 |  -0.1663 saddle          |     -    | +0.0168
+X alph10-6-4048               0.45 |     +nan saddle not foun |     +nan | +0.0127
+X alph10-6-4048               0.50 |     +nan saddle not foun |     +nan | +0.0132
+X alph10-6-4048               0.55 |     +nan saddle not foun |     +nan | +0.0162
+X alph10-6-4048               0.60 |  -4.6850 saddle          |     -    | +0.0177
+X alph10-6-4048               0.65 |  -4.9591 saddle          |     -    | +0.0271
+X alph10-6-4048               0.70 |     +nan saddle not foun |     +nan | +0.0338
+X alph10-6-4048               0.75 |     +nan saddle not foun | -24.9110 | +0.0281
+X alph10-6-4048               0.80 |     +nan saddle not foun |     +nan | +0.0350
+X alph10-6-4048               0.85 |     +nan saddle not foun |     +nan | +0.0128
+X alph10-6-4048               0.90 |     +nan saddle not foun |     +nan | +0.0554
+X alph10-6-4048               0.95 |     +nan saddle not foun |     +nan | +0.0935
+X alph10-9-2024               0.00 |     +nan saddle not foun |  -0.0035 | +0.0002
+X alph10-9-2024               0.05 |     +nan saddle not foun |  -0.1882 | +0.0510
+X alph10-9-2024               0.10 |     +nan saddle not foun |  -0.1374 | +0.0745
+X alph10-9-2024               0.15 |     +nan saddle not foun |  -0.1340 | +0.0694
+X alph10-9-2024               0.20 |  -0.1261 saddle          |     -    | +0.0774
+X alph10-9-2024               0.25 |  -0.1530 saddle          |     -    | +0.0825
+X alph10-9-2024               0.30 |     +nan saddle not foun |  -0.1521 | +0.0828
+X alph10-9-2024               0.35 |  -0.1523 saddle          |     -    | +0.0749
+X alph10-9-2024               0.40 |  -0.1465 saddle          |     -    | +0.0620
+X alph10-9-2024               0.45 |  -0.1727 saddle          |     -    | +0.0473
+X alph10-9-2024               0.50 |  -0.2050 saddle          |     -    | +0.0315
+X alph10-9-2024               0.55 |  -0.2402 saddle          |     -    | +0.0152
+X alph10-9-2024               0.60 |  -0.0007 temporal bound  |  -0.0007 | -0.0007
+X alph10-9-2024               0.65 |     +nan saddle not foun |     +nan | +0.0027
+X alph10-9-2024               0.70 |  -5.0942 saddle          |     -    | +0.0299
+X alph10-9-2024               0.75 |     +nan saddle not foun |     +nan | +0.0749
+X alph10-9-2024               0.80 |     +nan saddle not foun |     +nan | +0.2432
+X alph10-9-2024               0.85 |     +nan saddle not foun |     +nan | +0.3581
+X alph10-9-2024               0.90 |     +nan saddle not foun |     +nan | +0.4816
+X alph10-9-2024               0.95 |     +nan saddle not foun |     +nan | +0.5729
+X alph10-9-3036               0.05 |     +nan saddle not foun |     +nan | +0.2912
+X alph10-9-3036               0.10 |     +nan saddle not foun |     +nan | +0.0828
+X alph10-9-3036               0.15 |     +nan saddle not foun |     +nan | +0.0901
+X alph10-9-3036               0.20 |     +nan saddle not foun |     +nan | +0.0862
+X alph10-9-3036               0.25 |     +nan saddle not foun |     +nan | +0.0982
+X alph10-9-3036               0.30 |  -0.1588 saddle          |     -    | +0.0502
+X alph10-9-3036               0.35 |  -0.1618 saddle          |     -    | +0.0462
+X alph10-9-3036               0.40 |  -0.1854 saddle          |     -    | +0.0335
+X alph10-9-3036               0.45 |  -0.2220 saddle          |     -    | +0.0171
+X alph10-9-3036               0.50 |     +nan saddle not foun |     +nan | +0.0120
+X alph10-9-3036               0.55 |     +nan saddle not foun |     +nan | +0.0082
+X alph10-9-3036               0.60 |     +nan saddle not foun |  -9.3310 | +0.0133
+X alph10-9-3036               0.65 |     +nan saddle not foun |     +nan | +0.0232
+X alph10-9-3036               0.70 |     +nan saddle not foun |     +nan | +0.0537
+X alph10-9-3036               0.75 |  -6.7677 saddle          |     -    | +0.0885
+X alph10-9-3036               0.80 |     +nan saddle not foun |  -8.0016 | +0.1475
+X alph10-9-3036               0.85 |     +nan saddle not foun |     +nan | +0.1661
+X alph10-9-3036               0.90 |     +nan saddle not foun |     +nan | +0.2257
+X alph10-9-3036               0.95 |     +nan saddle not foun |     +nan | +0.2213
+X alph10-9-3036               1.00 |     +nan saddle not foun |     +nan | +0.2715
+X alph10-9-4048               0.05 |     +nan saddle not foun |     +nan | +0.0894
+X alph10-9-4048               0.10 |     +nan saddle not foun |     +nan | +0.3605
+X alph10-9-4048               0.15 |     +nan saddle not foun |  -0.1379 | +0.0597
+X alph10-9-4048               0.20 |     +nan saddle not foun |     +nan | +0.0805
+X alph10-9-4048               0.25 |     +nan saddle not foun |  -0.1442 | +0.0474
+X alph10-9-4048               0.30 |  -0.1442 saddle          |     -    | +0.0431
+X alph10-9-4048               0.35 |  -0.1480 saddle          |     -    | +0.0378
+X alph10-9-4048               0.40 |  -0.1793 saddle          |     -    | +0.0204
+X alph10-9-4048               0.45 |     +nan saddle not foun |     +nan | +0.0019
+X alph10-9-4048               0.50 |     +nan saddle not foun |     +nan | +0.0020
+X alph10-9-4048               0.55 |     +nan saddle not foun |     +nan | +0.0043
+X alph10-9-4048               0.60 |     +nan saddle not foun |     +nan | +0.0127
+X alph10-9-4048               0.65 |     +nan saddle not foun |     +nan | +0.0284
+X alph10-9-4048               0.70 |     +nan saddle not foun |  -5.4198 | +0.0613
+X alph10-9-4048               0.75 |     +nan saddle not foun |     +nan | +0.1093
+X alph10-9-4048               0.80 |     +nan saddle not foun |     +nan | +0.1210
+X alph10-9-4048               0.85 |     +nan saddle not foun |     +nan | +0.1310
+X alph10-9-4048               0.90 |     +nan saddle not foun |     +nan | +0.1434
+X alph10-9-4048               0.95 |     +nan saddle not foun |     +nan | +0.1587
+X alph125-99645-3036          0.00 |     +nan saddle not foun |     +nan | +0.0092
+X alph125-99645-3036          0.05 |     +nan saddle not foun |     +nan | +0.0919
+X alph125-99645-3036          0.10 |     +nan saddle not foun |     +nan | +0.4037
+X alph125-99645-3036          0.15 |     +nan saddle not foun |     +nan | +0.1078
+X alph125-99645-3036          0.20 |     +nan saddle not foun |     +nan | +0.0795
+X alph125-99645-3036          0.25 |     +nan saddle not foun |     +nan | +0.0358
+X alph125-99645-3036          0.30 |     +nan saddle not foun |     +nan | +0.0387
+X alph125-99645-3036          0.35 |  -0.2074 saddle          |     -    | +0.0271
+X alph125-99645-3036          0.40 |  -0.2231 saddle          |     -    | +0.0214
+X alph125-99645-3036          0.45 |  -0.2323 saddle          |     -    | +0.0177
+X alph125-99645-3036          0.50 |  -0.2554 saddle          |     -    | +0.0096
+X alph125-99645-3036          0.55 |     +nan saddle not foun |     +nan | +0.0037
+X alph125-99645-3036          0.60 |     +nan saddle not foun |     +nan | +0.0046
+X alph125-99645-3036          0.65 |     +nan saddle not foun |     +nan | +0.0087
+X alph125-99645-3036          0.70 |     +nan saddle not foun |     +nan | +0.0200
+X alph125-99645-3036          0.75 |     +nan saddle not foun |     +nan | +0.0520
+X alph125-99645-3036          0.80 |     +nan saddle not foun |  -7.8179 | +0.0993
+X alph125-99645-3036          0.85 |     +nan saddle not foun |     +nan | +0.0888
+X alph125-99645-3036          0.90 |  -6.6790 saddle          |     -    | +0.1084
+X alph125-99645-3036          0.95 |  -7.2820 saddle          |     -    | +0.1174
+X alph15-10929-2024           0.05 |     +nan saddle not foun |     +nan | +0.0207
+X alph15-10929-2024           0.10 |     +nan saddle not foun |  -0.2219 | +0.0271
+X alph15-10929-2024           0.15 |  -0.0011 temporal bound  |  -0.2180 | -0.0011
+X alph15-10929-2024           0.20 |     +nan saddle not foun |  -0.2253 | +0.0276
+X alph15-10929-2024           0.25 |     +nan saddle not foun |  -0.2351 | +0.0272
+X alph15-10929-2024           0.30 |     +nan saddle not foun |  -0.2595 | +0.0180
+X alph15-10929-2024           0.35 |  -0.2611 saddle          |     -    | +0.0193
+X alph15-10929-2024           0.40 |  -0.2427 saddle          |     -    | +0.0240
+X alph15-10929-2024           0.45 |  -0.2605 saddle          |     -    | +0.0146
+X alph15-10929-2024           0.50 |  -0.2638 saddle          |     -    | +0.0110
+X alph15-10929-2024           0.55 |  -0.0007 temporal bound  |  -0.0007 | -0.0007
+X alph15-10929-2024           0.60 |  -0.0007 temporal bound  |  -0.0006 | -0.0007
+X alph15-10929-2024           0.65 |  -0.0009 temporal bound  |  -0.0008 | -0.0009
+X alph15-10929-2024           0.70 |  -4.9986 saddle          |     -    | +0.0074
+X alph15-10929-2024           0.75 |  -5.5308 saddle          |     -    | +0.0502
+X alph15-10929-2024           0.80 |  -6.3362 saddle          |     -    | +0.1327
+X alph15-10929-2024           0.85 |     +nan saddle not foun |     +nan | +0.2832
+X alph15-10929-2024           0.90 |     +nan saddle not foun |     +nan | +0.3523
+X alph15-10929-2024           0.95 |     +nan saddle not foun |     +nan | +0.3961
+X alph15-10929-2024           1.00 |     +nan saddle not foun |     +nan | +0.6779
+X alph15-10929-3036           0.00 |     +nan saddle not foun |     +nan | +0.0019
+X alph15-10929-3036           0.05 |     +nan saddle not foun |     +nan | +0.0171
+X alph15-10929-3036           0.10 |     +nan saddle not foun |     +nan | +0.1161
+X alph15-10929-3036           0.15 |     +nan saddle not foun |     +nan | +0.3945
+X alph15-10929-3036           0.20 |     +nan saddle not foun |     +nan | +0.5677
+X alph15-10929-3036           0.25 |     +nan saddle not foun |     +nan | +0.0645
+X alph15-10929-3036           0.30 |     +nan saddle not foun |     +nan | +0.0446
+X alph15-10929-3036           0.35 |     +nan saddle not foun |     +nan | +0.0292
+X alph15-10929-3036           0.40 |     +nan saddle not foun |     +nan | +0.0168
+X alph15-10929-3036           0.45 |     +nan saddle not foun |     +nan | +0.0110
+X alph15-10929-3036           0.50 |     +nan saddle not foun |     +nan | +0.0039
+X alph15-10929-3036           0.55 |     +nan saddle not foun |     +nan | +0.0032
+X alph15-10929-3036           0.60 |     +nan saddle not foun |     +nan | +0.0023
+X alph15-10929-3036           0.65 |     +nan saddle not foun |     +nan | +0.0040
+X alph15-10929-3036           0.70 |     +nan saddle not foun |     +nan | +0.0064
+X alph15-10929-3036           0.75 |     +nan saddle not foun |  -4.2358 | +0.0153
+X alph15-10929-3036           0.80 |  -4.5580 saddle          |     -    | +0.0171
+X alph15-10929-3036           0.85 |  -4.9278 saddle          |     -    | +0.0354
+X alph15-10929-3036           0.90 |  -5.2663 saddle          |     -    | +0.0452
+X alph15-10929-3036           0.95 |     +nan saddle not foun |  -5.5309 | +0.0547
+X alph15-10929-4048           0.05 |     +nan saddle not foun |     +nan | +0.0072
+X alph15-10929-4048           0.10 |     +nan saddle not foun |     +nan | +0.0900
+X alph15-10929-4048           0.15 |     +nan saddle not foun |     +nan | +0.2526
+X alph15-10929-4048           0.20 |     +nan saddle not foun |     +nan | +0.4179
+X alph15-10929-4048           0.25 |     +nan saddle not foun |     +nan | +0.0662
+X alph15-10929-4048           0.30 |     +nan saddle not foun |     +nan | +0.0648
+X alph15-10929-4048           0.35 |     +nan saddle not foun |     +nan | +0.0348
+X alph15-10929-4048           0.40 |     +nan saddle not foun |     +nan | +0.0243
+X alph15-10929-4048           0.45 |     +nan saddle not foun |     +nan | +0.0291
+X alph15-10929-4048           0.50 | -16.2097 saddle          |     -    | +0.0089
+X alph15-10929-4048           0.55 |     +nan saddle not foun |     +nan | +0.0120
+X alph15-10929-4048           0.60 |     +nan saddle not foun |     +nan | +0.0173
+X alph15-10929-4048           0.65 |     +nan saddle not foun |     +nan | +0.0263
+X alph15-10929-4048           0.70 |     +nan saddle not foun |     +nan | +0.0433
+X alph15-10929-4048           0.75 |     +nan saddle not foun |  -4.7439 | +0.0400
+X alph15-10929-4048           0.80 |     +nan saddle not foun |     +nan | +0.0438
+X alph15-10929-4048           0.85 |     +nan saddle not foun |  -5.1019 | +0.0464
+X alph15-10929-4048           0.90 |  -5.6796 saddle          |     -    | +0.0509
+X alph15-10929-4048           0.95 |     +nan saddle not foun |  -6.3280 | +0.0744
+X alph15-10929-4048           1.00 |     +nan saddle not foun |  -6.5266 | +0.0929
+X alph15-13929-2024           0.05 |  -0.1891 saddle          |  -0.1925 | +0.0522
+X alph15-13929-2024           0.10 |     +nan saddle not foun |  -0.1835 | +0.0525
+X alph15-13929-2024           0.15 |     +nan saddle not foun |  -0.1788 | +0.0536
+X alph15-13929-2024           0.20 |     +nan saddle not foun |  -0.1787 | +0.0478
+X alph15-13929-2024           0.25 |     +nan saddle not foun |  -0.1941 | +0.0382
+X alph15-13929-2024           0.30 |     +nan saddle not foun |  -0.1879 | +0.0388
+X alph15-13929-2024           0.35 |     +nan saddle not foun |  -0.2009 | +0.0310
+X alph15-13929-2024           0.40 |  -0.1987 saddle          |     -    | +0.0294
+X alph15-13929-2024           0.45 |  -0.2062 saddle          |     -    | +0.0267
+X alph15-13929-2024           0.50 |  -0.2339 saddle          |     -    | +0.0137
+X alph15-13929-2024           0.55 |  -0.2642 saddle          |     -    | +0.0040
+X alph15-13929-2024           0.60 |  -0.0007 temporal bound  |  -0.0006 | -0.0007
+X alph15-13929-2024           0.65 |  -0.0008 temporal bound  |  -0.0008 | -0.0008
+X alph15-13929-2024           0.70 |  -5.1507 saddle          |     -    | +0.0003
+X alph15-13929-2024           0.75 |  -5.7843 saddle          |     -    | +0.0245
+X alph15-13929-2024           0.80 |     +nan saddle not foun | -11.8115 | +0.0931
+X alph15-13929-2024           0.85 |     +nan saddle not foun |     +nan | +0.2013
+X alph15-13929-2024           0.90 |     +nan saddle not foun |     +nan | +0.3454
+X alph15-13929-2024           0.95 |     +nan saddle not foun |     +nan | +0.3645
+X alph15-13929-2024           1.00 |     +nan saddle not foun |     +nan | +0.5690
+X alph15-13929-3036           0.00 |     +nan saddle not foun |     +nan | +0.0034
+X alph15-13929-3036           0.05 |  -0.2919 saddle          |     -    | +0.0103
+X alph15-13929-3036           0.10 |     +nan saddle not foun |     +nan | +0.0161
+X alph15-13929-3036           0.15 |     +nan saddle not foun |     +nan | +0.1278
+X alph15-13929-3036           0.20 |     +nan saddle not foun |     +nan | +0.4437
+X alph15-13929-3036           0.25 |     +nan saddle not foun |  -0.2267 | +0.6861
+X alph15-13929-3036           0.30 |  -0.2273 saddle          |     -    | +0.0234
+X alph15-13929-3036           0.35 |  -0.2381 saddle          |     -    | +0.0222
+X alph15-13929-3036           0.40 |  -0.2462 saddle          |     -    | +0.0196
+X alph15-13929-3036           0.45 |  -0.2453 saddle          |     -    | +0.0207
+X alph15-13929-3036           0.50 |  -0.2783 saddle          |     -    | +0.0099
+X alph15-13929-3036           0.55 |  -0.2846 saddle          |     -    | +0.0062
+X alph15-13929-3036           0.60 |     +nan saddle not foun |     +nan | +0.0015
+X alph15-13929-3036           0.65 |     +nan saddle not foun |     +nan | +0.0037
+X alph15-13929-3036           0.70 |     +nan saddle not foun |     +nan | +0.0017
+X alph15-13929-3036           0.75 |     +nan saddle not foun |  -5.2518 | +0.0083
+X alph15-13929-3036           0.80 |     +nan saddle not foun |  -5.7913 | +0.0174
+X alph15-13929-3036           0.85 |     +nan saddle not foun |  -6.1273 | +0.0125
+X alph15-13929-3036           0.90 |     +nan saddle not foun |     +nan | +0.0185
+X alph15-13929-3036           0.95 |     +nan saddle not foun |  -9.5397 | +0.0230
+X alph15-13929-3036           1.00 |     +nan saddle not foun |     +nan | +0.0391
+X alph15-13929-4048           0.00 |     +nan saddle not foun |     +nan | +0.0054
+X alph15-13929-4048           0.05 |     +nan saddle not foun |     +nan | +0.0092
+X alph15-13929-4048           0.10 |     +nan saddle not foun |     +nan | +0.1024
+X alph15-13929-4048           0.15 |     +nan saddle not foun |     +nan | +0.2761
+X alph15-13929-4048           0.20 |     +nan saddle not foun |     +nan | +0.4913
+X alph15-13929-4048           0.25 |     +nan saddle not foun |     +nan | +0.0975
+X alph15-13929-4048           0.30 |     +nan saddle not foun |     +nan | +0.1010
+X alph15-13929-4048           0.35 |     +nan saddle not foun |     +nan | +0.0692
+X alph15-13929-4048           0.40 |     +nan saddle not foun |     +nan | +0.0530
+X alph15-13929-4048           0.45 |     +nan saddle not foun |     +nan | +0.0257
+X alph15-13929-4048           0.50 |     +nan saddle not foun |     +nan | +0.0156
+X alph15-13929-4048           0.55 |     +nan saddle not foun |     +nan | +0.0125
+X alph15-13929-4048           0.60 |     +nan saddle not foun |     +nan | +0.0289
+X alph15-13929-4048           0.65 |     +nan saddle not foun |     +nan | +0.0348
+X alph15-13929-4048           0.70 |     +nan saddle not foun |  -6.8390 | +0.0377
+X alph15-13929-4048           0.75 |     +nan saddle not foun |     +nan | +0.0754
+X alph15-13929-4048           0.80 |     +nan saddle not foun |  -4.4650 | +0.0797
+X alph15-13929-4048           0.85 |  -5.1143 saddle          |     -    | +0.0835
+X alph15-13929-4048           0.90 |  -5.0323 saddle          |     -    | +0.1148
+X alph15-13929-4048           0.95 |     +nan saddle not foun |  -4.7377 | +0.1125
+X alph15-7929-2024            0.05 |     +nan saddle not foun |     +nan | +0.0033
+X alph15-7929-2024            0.10 |     +nan saddle not foun |     +nan | +0.0696
+X alph15-7929-2024            0.15 |     +nan saddle not foun |     +nan | +0.0327
+X alph15-7929-2024            0.20 |  -0.2748 saddle          |     -    | +0.0076
+X alph15-7929-2024            0.25 |  -0.2649 saddle          |     -    | +0.0108
+X alph15-7929-2024            0.30 |  -0.3009 saddle          |     -    | +0.0071
+X alph15-7929-2024            0.35 |  -0.2932 saddle          |     -    | +0.0092
+X alph15-7929-2024            0.40 |  -0.3069 saddle          |     -    | +0.0075
+X alph15-7929-2024            0.45 |  -0.3019 saddle          |     -    | +0.0051
+X alph15-7929-2024            0.50 |  -0.2855 saddle          |     -    | +0.0081
+X alph15-7929-2024            0.55 |  -0.0007 temporal bound  |  -0.0007 | -0.0007
+X alph15-7929-2024            0.60 |  -0.0009 temporal bound  |  -0.0008 | -0.0009
+X alph15-7929-2024            0.65 |  -3.6944 saddle          |     -    | +0.0226
+X alph15-7929-2024            0.70 |  -3.9545 saddle          |     -    | +0.0368
+X alph15-7929-2024            0.75 |  -4.3058 saddle          |     -    | +0.1047
+X alph15-7929-2024            0.80 |  -4.8334 saddle          |     -    | +0.2248
+X alph15-7929-2024            0.85 |     +nan saddle not foun |     +nan | +0.4603
+X alph15-7929-2024            0.90 |     +nan saddle not foun |     +nan | +0.5908
+X alph15-7929-2024            0.95 |     +nan saddle not foun |     +nan | +0.6333
+X alph15-7929-2024            1.00 |  +5.0516 saddle          |     +nan | +0.7638  UNRESOLVED
+X alph15-7929-3036            0.05 |     +nan saddle not foun |     +nan | +0.0206
+X alph15-7929-3036            0.10 |     +nan saddle not foun |     +nan | +0.3063
+X alph15-7929-3036            0.15 |     +nan saddle not foun |     +nan | +0.0955
+X alph15-7929-3036            0.20 |     +nan saddle not foun |     +nan | +0.0747
+X alph15-7929-3036            0.25 |     +nan saddle not foun |     +nan | +0.0475
+X alph15-7929-3036            0.30 |     +nan saddle not foun |     +nan | +0.0207
+X alph15-7929-3036            0.35 |     +nan saddle not foun |     +nan | +0.0266
+X alph15-7929-3036            0.40 |     +nan saddle not foun |     +nan | +0.0182
+X alph15-7929-3036            0.45 |     +nan saddle not foun |     +nan | +0.0150
+X alph15-7929-3036            0.50 |     +nan saddle not foun |     +nan | +0.0028
+X alph15-7929-3036            0.55 |     +nan saddle not foun |     +nan | +0.0101
+X alph15-7929-3036            0.60 |     +nan saddle not foun |  -8.2465 | +0.0292
+X alph15-7929-3036            0.65 |     +nan saddle not foun |  -3.9249 | +0.0396
+X alph15-7929-3036            0.70 |  -4.2428 saddle          |     -    | +0.0509
+X alph15-7929-3036            0.75 |     +nan saddle not foun |     +nan | +0.1025
+X alph15-7929-3036            0.80 |  -4.8399 saddle          |     -    | +0.0864
+X alph15-7929-3036            0.85 |  -9.5441 saddle          |     -    | +0.1414
+X alph15-7929-3036            0.90 |     +nan saddle not foun | -10.3456 | +0.1655
+X alph15-7929-3036            0.95 |     +nan saddle not foun | -10.9678 | +0.1452
+X alph15-7929-4048            0.05 |     +nan saddle not foun |     +nan | +0.0312
+X alph15-7929-4048            0.10 |     +nan saddle not foun |     +nan | +0.1399
+X alph15-7929-4048            0.15 |     +nan saddle not foun |     +nan | +0.3494
+X alph15-7929-4048            0.20 |     +nan saddle not foun |     +nan | +0.5163
+X alph15-7929-4048            0.25 |     +nan saddle not foun |     +nan | +0.0536
+X alph15-7929-4048            0.30 | -12.1671 saddle          |     -    | +0.0564
+X alph15-7929-4048            0.35 |     +nan saddle not foun |     +nan | +0.0473
+X alph15-7929-4048            0.40 |     +nan saddle not foun |     +nan | +0.0395
+X alph15-7929-4048            0.45 |     +nan saddle not foun |     +nan | +0.0164
+X alph15-7929-4048            0.50 |     +nan saddle not foun |     +nan | +0.0207
+X alph15-7929-4048            0.55 |     +nan saddle not foun |     +nan | +0.0101
+X alph15-7929-4048            0.60 |     +nan saddle not foun |     +nan | +0.0167
+X alph15-7929-4048            0.65 |     +nan saddle not foun |  -6.0504 | +0.0392
+X alph15-7929-4048            0.70 |     +nan saddle not foun |     +nan | +0.0687
+X alph15-7929-4048            0.75 |  -4.5796 saddle          |     -    | +0.0582
+X alph15-7929-4048            0.80 |     +nan saddle not foun |  -5.6636 | +0.0629
+X alph15-7929-4048            0.85 |     +nan saddle not foun |  -5.0337 | +0.0853
+X alph15-7929-4048            0.90 |     +nan saddle not foun |  -6.7245 | +0.0936
+X alph15-7929-4048            0.95 |     +nan saddle not foun |     +nan | +0.0995
+channel 550                   0.00 |  -0.0016 temporal bound  |  -0.0016 | -0.0016
+channel 2000                  0.00 |  -0.0004 temporal bound  |  -0.0004 | -0.0004
+Couette 509                   0.00 |  -0.0048 temporal bound  |  -0.0048 | -0.0048
+ZPG Schlatter Re_th 4061      0.00 |  -0.0000 temporal bound  |  -0.0000 | -0.0000
+Bobke m18n x=1343             0.00 |     +nan saddle not foun |     +nan | +0.0001
+Mehta r0.5 X = 267 cm         0.00 |  -0.0016 temporal bound  |  -0.0018 | -0.0016
+plane jet vRH2014             0.00 |     +nan saddle not foun |     +nan | +0.0580
+wall jet ERCOFTAC x/b=100     0.00 |  -0.1545 saddle          |  -0.1548 | +0.0142
+
+== P1 attached controls (omega_0i <= 0 required)
+  channel 550                    w0i -1.5753e-03  (temporal bound)
+  channel 2000                   w0i -3.5866e-04  (temporal bound)
+  Couette 509                    w0i -4.8270e-03  (temporal bound)
+  ZPG Schlatter Re_th 4061       w0i -1.5712e-05  (temporal bound)
+  Bobke m18n x=1343              w0i -1.0000e-300  (saddle not found)
+  Mehta r0.5 X = 267 cm          w0i -6.7621e-04  (temporal bound)
+  plane jet vRH2014              w0i -1.0000e-300  (saddle not found)
+  wall jet ERCOFTAC x/b=100      w0i -5.6186e-01  (saddle)
+  P1: PASS
+
+== P2 sharp lips, 0 < xi <= 0.3 Lb (SPLINE)
+  D&S a0: any omega_0i > 0: False (n 2)
+  D&S a6: any omega_0i > 0: False (n 3)
+  P2: PASS
+
+== P3 thin flows, every station 0 < xi <= Lb
+  Coleman A: any omega_0i > 0: False (n 25)
+  Coleman B: any omega_0i > 0: False (n 28)
+  Coleman C: any omega_0i > 0: False (n 36)
+  Gaussian bump: any omega_0i > 0: False (n 12)
+  conv-div: any omega_0i > 0: False (n 11)
+  P3: PASS
+
+== P4 smooth flows (27): ON somewhere in 0-1 Lb: 0 (0%)
+  hump PIV                     off
+  curved step                  off
+  Krank hill 10595             off
+  Krank hill 5600              off
+  hump Uzun                    off
+  Balakumar hill               off
+  X alph05-10071-2024          off
+  X alph075-80355-3036         off
+  X alph10-12-2024             off
+  X alph10-12-3036             off
+  X alph10-12-4048             off
+  X alph10-6-2024              off
+  X alph10-6-3036              off
+  X alph10-6-4048              off
+  X alph10-9-2024              off
+  X alph10-9-3036              off
+  X alph10-9-4048              off
+  X alph125-99645-3036         off
+  X alph15-10929-2024          off
+  X alph15-10929-3036          off
+  X alph15-10929-4048          off
+  X alph15-13929-2024          off
+  X alph15-13929-3036          off
+  X alph15-13929-4048          off
+  X alph15-7929-2024           off
+  X alph15-7929-3036           off
+  X alph15-7929-4048           off
+  curved step ON: False; D&S a6 OFF (0-0.3 Lb): True; split: False
+  P4: FAIL
+
+== P5 ordering: I = int max(w0i,0)/dU dxi over the bubble; n 33
+  D&S a0                       ratio_l 1.02  I 0.0000
+  D&S a6                       ratio_l 1.06  I 0.0000
+  curved step                  ratio_l 2.29  I 0.0000
+  Krank hill 10595             ratio_l 2.21  I 0.0000
+  Krank hill 5600              ratio_l 2.07  I 0.0000
+  hump PIV                     ratio_l 1.72  I 0.0000
+  Gaussian bump                ratio_l 0.79  I 0.0000
+  conv-div                     ratio_l 0.95  I 0.0000
+  hump Uzun                    ratio_l 1.51  I 0.0000
+  Coleman A                    ratio_l 0.56  I 0.0000
+  Coleman B                    ratio_l 0.52  I 0.0000
+  Coleman C                    ratio_l 0.29  I 0.0000
+  X alph05-10071-2024          ratio_l 1.39  I 0.0000
+  X alph075-80355-3036         ratio_l 1.67  I 0.0000
+  X alph10-12-2024             ratio_l 1.78  I 0.0000
+  X alph10-12-3036             ratio_l 2.20  I 0.0000
+  X alph10-12-4048             ratio_l 2.15  I 0.0000
+  X alph10-6-2024              ratio_l 2.03  I 0.0000
+  X alph10-6-3036              ratio_l 2.07  I 0.0000
+  X alph10-6-4048              ratio_l 2.12  I 0.0000
+  X alph10-9-2024              ratio_l 2.10  I 0.0000
+  X alph10-9-3036              ratio_l 2.33  I 0.0000
+  X alph10-9-4048              ratio_l 2.26  I 0.0000
+  X alph125-99645-3036         ratio_l 2.55  I 0.0000
+  X alph15-10929-2024          ratio_l 3.02  I 0.0000
+  X alph15-10929-3036          ratio_l 3.04  I 0.0000
+  X alph15-10929-4048          ratio_l 3.27  I 0.0000
+  X alph15-13929-2024          ratio_l 2.78  I 0.0000
+  X alph15-13929-3036          ratio_l 2.73  I 0.0000
+  X alph15-13929-4048          ratio_l 2.66  I 0.0000
+  X alph15-7929-2024           ratio_l 3.10  I 0.0000
+  X alph15-7929-3036           ratio_l 3.24  I 0.0000
+  X alph15-7929-4048           ratio_l 3.07  I 0.0000
+  Spearman all (n 33): +nan   within Xiao (n 21): +nan   (side: with Balakumar n 34: +nan)
+  P5: FAIL (nan = I constant, Spearman undefined -> FAIL)
+
+== KILL CONDITION (frozen text)
+  P1 fails outside y+ 30: False
+  on/off misclassifies >20% of smooth (100%) or any sharp ([]) or thin ([]): True
+  curved-step / D&S a6 not split: True
+  P5 below +0.3 (Spearman all +nan): True
+  KILL VERDICT: KILLED
+  unresolved stations (sign differs N80/N120): 2 ['X alph10-12-2024|4.2656', 'X alph15-7929-2024|3.8631']
+  UNDETERMINED stations (counted ON): 245: Balakumar hill, Bobke m18n x=1343, Coleman C, D&S a0, D&S a6, Gaussian bump, Krank hill 10595, Krank hill 5600, X alph05-10071-2024, X alph075-80355-3036, X alph10-12-2024, X alph10-12-3036, X alph10-12-4048, X alph10-6-2024, X alph10-6-3036, X alph10-6-4048, X alph10-9-2024, X alph10-9-3036, X alph10-9-4048, X alph125-99645-3036, X alph15-10929-2024, X alph15-10929-3036, X alph15-10929-4048, X alph15-13929-2024, X alph15-13929-3036, X alph15-13929-4048, X alph15-7929-2024, X alph15-7929-3036, X alph15-7929-4048, curved step, hump PIV, hump Uzun, plane jet vRH2014
