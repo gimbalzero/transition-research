@@ -1,0 +1,86 @@
+turbmom patch 0003 for SU2 v8.5.0 (applied after 0001 and 0002): principle-pt2 route (a), length slot.
+
+Engineering only, no physics (derivation D87, rule version principle-pt2, frozen set principle-c1). With
+  KIND_TURB_MODEL= USER_ALGEBRAIC
+  USER_ALGEBRAIC_LENGTH_SLOT= YES        (default NO: mu_t = 0, the stub of patch 0001)
+  USER_ALGEBRAIC_RELAX= 1.0              (default 1: mu_t <- mu_t,old + relax (mu_t,new - mu_t,old) each iteration)
+the eddy viscosity is mu_t = rho l^2 |S|, |S| = sqrt(2 S:S) from SU2's own primitive gradient, and l is the frozen,
+untransported solver variable: the restart column Nu_Tilde. The mixing length l itself (D87: owner, carried
+traction, chords, streams, layers, item 9') is computed outside SU2 by src/turbmom/pt2.py between SU2 chunks and written
+into that column (porting plan, route (a)). The patch reads no constant: principle-c1 lives in the evaluator, and the
+driver records it in every cfg. S-A, SST and KW2006 are untouched (the branch is inside UserAlgebraic_EddyViscosity).
+
+diff --git a/Common/include/CConfig.hpp b/Common/include/CConfig.hpp
+index 38d3b77..f80d774 100644
+--- a/Common/include/CConfig.hpp
++++ b/Common/include/CConfig.hpp
+@@ -765,6 +765,8 @@ private:
+   ROUGHSST_MODEL Kind_RoughSST_Model;         /*!< \brief List of modifications/corrections/versions of rough-wall boundary conditions for SST turbulence model.*/
+   unsigned short nSST_Options;        /*!< \brief Number of SST options specified. */
+   bool KW2006_Klim = false;           /*!< \brief KW2006: limit k production to 20 beta* rho omega k (TMR "klim"). */
++  bool UserAlg_LengthSlot = false;    /*!< \brief USER_ALGEBRAIC: mu_t = rho l^2 |S| with l read from the solver-variable slot (turbmom patch 0003). */
++  su2double UserAlg_Relax = 1.0;      /*!< \brief USER_ALGEBRAIC: under-relaxation of mu_t per iteration (1 = none). */
+   unsigned short nSA_Options;         /*!< \brief Number of SA options specified. */
+   unsigned short nLM_Options;         /*!< \brief Number of SA options specified. */
+   WALL_FUNCTIONS  *Kind_WallFunctions;        /*!< \brief The kind of wall function to use for the corresponding markers. */
+@@ -4622,6 +4624,12 @@ public:
+    */
+   bool GetKW2006_Klim(void) const { return KW2006_Klim; }
+ 
++  /*!\brief USER_ALGEBRAIC_LENGTH_SLOT: mu_t = rho l^2 |S|, l = the frozen solver variable (restart column Nu_Tilde). */
++  bool GetUserAlg_LengthSlot(void) const { return UserAlg_LengthSlot; }
++
++  /*!\brief USER_ALGEBRAIC_RELAX: mu_t <- mu_t,old + relax (mu_t,new - mu_t,old). */
++  su2double GetUserAlg_Relax(void) const { return UserAlg_Relax; }
++
+   /*!
+    * \brief Get the kind of the transition model.
+    * \return Kind of the transion model.
+diff --git a/Common/src/CConfig.cpp b/Common/src/CConfig.cpp
+index 26be1da..8df9125 100644
+--- a/Common/src/CConfig.cpp
++++ b/Common/src/CConfig.cpp
+@@ -1139,6 +1139,12 @@ void CConfig::SetConfig_Options() {
+   /*!\brief KW2006_KLIM \n DESCRIPTION: KIND_TURB_MODEL= KW2006 only: limit the k production to 20 beta* rho omega k
+    *  (NASA TMR "Wilcox2006-klim"; not part of the official model). \n DEFAULT: NO \ingroup Config*/
+   addBoolOption("KW2006_KLIM", KW2006_Klim, NO);
++  /*!\brief USER_ALGEBRAIC_LENGTH_SLOT \n DESCRIPTION: KIND_TURB_MODEL= USER_ALGEBRAIC only: mu_t = rho l^2 |S| with the mixing
++   *  length l read from the (untransported) solver variable, i.e. the restart column Nu_Tilde (turbmom patch 0003,
++   *  route (a) of reports/turbmom_ops/v8/plan.md). NO: mu_t = 0 (stub of patch 0001). \n DEFAULT: NO \ingroup Config*/
++  addBoolOption("USER_ALGEBRAIC_LENGTH_SLOT", UserAlg_LengthSlot, NO);
++  /*!\brief USER_ALGEBRAIC_RELAX \n DESCRIPTION: under-relaxation factor of mu_t per iteration for the length-slot rule. \n DEFAULT: 1.0 \ingroup Config*/
++  addDoubleOption("USER_ALGEBRAIC_RELAX", UserAlg_Relax, 1.0);
+ 
+   /*!\brief ROUGHSST_OPTIONS \n DESCRIPTION: Specify type of boundary condition for rough walls for SST turbulence model. \n Options: see \link ROUGHSST_Options_Map \endlink \n DEFAULT: wilcox1998 \ingroup Config*/
+   addEnumOption("KIND_ROUGHSST_MODEL", Kind_RoughSST_Model, RoughSST_Model_Map, ROUGHSST_MODEL::WILCOX1998);
+diff --git a/SU2_CFD/src/solvers/CTurbSASolver.cpp b/SU2_CFD/src/solvers/CTurbSASolver.cpp
+index f2814f8..37fe1d8 100644
+--- a/SU2_CFD/src/solvers/CTurbSASolver.cpp
++++ b/SU2_CFD/src/solvers/CTurbSASolver.cpp
+@@ -360,7 +360,25 @@ void CTurbSASolver::UserAlgebraic_EddyViscosity(CGeometry *geometry, CSolver **s
+     const su2double user_scalar = nodes->GetSolution(iPoint, 0);
+     (void)rho; (void)mu; (void)dist; (void)user_scalar;
+ 
+-    const su2double muT = 0.0;
++    su2double muT = 0.0;
++    if (config->GetUserAlg_LengthSlot()) {
++      /*--- turbmom patch 0003: mu_t = rho l^2 |S|, |S| = sqrt(2 S:S) from the primitive gradient SU2 holds, l = the
++       *    frozen solver variable (written between chunks by the driver from the evaluator, restart column
++       *    Nu_Tilde). Nothing is transported and no constant is read here: the rule's constants live in the
++       *    evaluator that produces l. ---*/
++      su2double s2 = 0.0;
++      for (unsigned short iDim = 0; iDim < nDim; iDim++) {
++        for (unsigned short jDim = 0; jDim < nDim; jDim++) {
++          const su2double sij = 0.5 * (flowNodes->GetGradient_Primitive(iPoint, 1 + iDim, jDim) +
++                                       flowNodes->GetGradient_Primitive(iPoint, 1 + jDim, iDim));
++          s2 += 2.0 * sij * sij;
++        }
++      }
++      const su2double l = max(user_scalar, su2double(0.0));
++      const su2double muTnew = rho * l * l * sqrt(s2);
++      const su2double relax = config->GetUserAlg_Relax();
++      muT = (relax >= 1.0) ? muTnew : nodes->GetmuT(iPoint) + relax * (muTnew - nodes->GetmuT(iPoint));
++    }
+     nodes->SetmuT(iPoint, muT);
+   }
+   END_SU2_OMP_FOR
