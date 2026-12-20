@@ -51,3 +51,28 @@ own streamwise scale. sigma = 4 is the only value meeting both ends. Larger sigm
 moves toward the real beta change (WIP finding, sigma 16). The earlier session's observation that sigma 4 and 8 agree
 is not used as the reason. sigma is not varied or retuned after this commit. The sigma 2 / 8 runs, if any, are
 sensitivity checks, labelled so.
+
+## Result (2026-12-20, screen-grade numerics; no target read, nothing scored)
+
+Option: `turbmom_d70_t2p.rkein(..., ue_sigma=None)`; `None` is the old path, untouched. Script
+`validation/turbmom_rkein_conv.py`, log `validation/turbmom_rkein_conv.log` (9 min on one core). sigma = 4 as frozen above.
+Levels L1 (n320, dx 1), L2 (n640, dx 1/2), L3 (n1280, dx 1/4). Grid X = 90..690 in steps of 10 (from the first station).
+
+| column | max abs L1-L2 | max abs L2-L3 | stations L2-L3 | within 2% |
+|---|---|---|---|---|
+| c1 | 0.47% | 0.19% | 0.16% | yes |
+| k-omega | 0.58% | 0.39% | 0.26% | yes |
+| S-A | 2.14% (X 90, first-order step) | 0.45% | 0.39% | yes (L2 vs L3; L1 is just outside) |
+
+- **Picard cap 40 vs 160** (at L2): c1 0.004%, S-A 0.000%, k-omega 0.19% (max, at X 90). The cap does not matter once
+  U_e is smooth. (Raw-U_e behaviour was not re-run.)
+- **Start transient, X < 90**: not converged for k-omega at any level (C_f rings, 17 to 22 e-4 at X 58-60, and moves
+  with the Picard cap by up to 5%): the DNS start profile is not in equilibrium with the k-omega closure, so the
+  first steps are a closure adjustment, not a discretisation error. c1 and S-A are smooth there. Excluded from the claim;
+  no station lies in it (first station X = 91.1).
+- **k-omega edge-lag outliers**: with sigma 4 none seen. Extra sweeps (n1920 dx 1/4, n1280 dx 1/6, n1920 dx 1/6) differ
+  from L3 by at most 0.16% on X 90..690. The WIP's sporadic outliers (sigma 8 at n1280, sigma 4 at n1920 with the
+  earlier code) were not reproduced; sigma 8 was not re-run. Nothing to fix in numerics; the cause stays unexplained.
+- Scope: convergence with the smoothed U_e only. The raw table stays unconverged (a data-input issue); results on it
+  need either this option or a statement of that scatter. Whether sigma 4 is the right input for any scored row is the
+  coordinator's decision.
