@@ -307,7 +307,8 @@ def shard(scripts, spec):
 # One four-process audit per runner. Partition *after* selecting the
 # changed set or rotating shard so no script migrates to a different day.
 AUDITS = ("R0", "R1", "R2x", "R2xy", "R2y", "R5", "Rn", "Rw")
-LANES = ("pool0", "pool1", "pool2", "pool3", *AUDITS)
+POOLS = 8   # ordinary-script lanes; 4 lanes timed out at 340 min on a 122-script backlog (2026-12-20)
+LANES = (*(f"pool{i}" for i in range(POOLS)), *AUDITS)
 
 
 def replay_lanes(scripts):
@@ -317,7 +318,7 @@ def replay_lanes(scripts):
     for script in sorted(scripts):
         key = dedicated.get(Path(script).name)
         if key is None:
-            key = f"pool{ordinary % 4}"
+            key = f"pool{ordinary % POOLS}"
             ordinary += 1
         lanes[key].append(script)
     return lanes

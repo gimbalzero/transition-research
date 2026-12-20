@@ -196,3 +196,9 @@ REPORT" and containing the commit picked a tool result in which the judge had qu
 was stored as rev2's text. Match the report's own header line (item and revision) and check the first line after
 writing. A second-opinion judge caught it.
 
+
+**A CI base that only advances on green can lock itself red (2026-12-20).** Main CI diffs against the last green
+main commit, so a red or timed-out run makes the next one larger. From 2026-12-15 the changed set grew to 122
+scripts, and two of the four replay lanes hit the 340-minute job limit every time, so main could never go green
+again. Fix: 8 pool lanes and `--jobs 3` in CI (`tools/verify_logs.py` POOLS). At each heartbeat, check the date of the
+last green main CI, not only the latest run's status, and treat a growing backlog as a blocked gate.

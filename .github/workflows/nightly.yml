@@ -63,7 +63,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [pool0, pool1, pool2, pool3, R0, R1, R2x, R2xy, R2y, R5, Rn, Rw]
+        lane: [pool0, pool1, pool2, pool3, pool4, pool5, pool6, pool7, R0, R1, R2x, R2xy, R2y, R5, Rn, Rw]
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
