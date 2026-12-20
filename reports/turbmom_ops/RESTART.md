@@ -2,6 +2,13 @@
 
 **2026-12-18 22:35 UTC: helper claude/harness-fixes-1218.** Architecture docs follow today's owner decisions (frozen set, SU2 solver of record, 1-D/2-D/3-D, second opinion removed). Judge AUDIT of F8 and of the v6 scoring change: both UPHELD WITH LIMITS (judge/f8_convention_audit.md, judge/v6_scoring_audit.md); text fixes applied, scorer unchanged. Owed to the coordinator (scorer side): owner_switch has no end condition if the R116 replay fails; tests/test_progress.py 5 failures; planner.md labels v6 as 'reading of Result 113'; progress.py text 'corrected inflow ... for every model' (K columns are F8-off); bar does not separate calibration rows. Prior art D85 part A: N2 (Baldwin–Lomax is the published field-quantity form). Fifteenth strategy review written.
 
+**2026-12-20 16:40 UTC: D87 judged UNSOUND (rev 0); three helpers started (owner-approved).** D87: the algebra holds, but the operator is not unique (nearest-root ties depend on order). Text and code disagree in two places, R2 skipped the momentum-quiet test, the corner τ̂ is singular, and the result depends on the domain cut. PT2 reproduces the lobe version L, not scored c1 (T); I recommended to the owner that it be named as its own version. Corrections were sent to the session.
+
+New helpers:
+- D88, Superpipe diagnosis, paper or data only (`claude/d88-superpipe-diagnosis`).
+- Rkein APG march convergence, numerics behind an option (`claude/rkein-march-convergence`).
+- R119, the textbook mixing-length baseline on R118's rows; reservation and GATE first (`claude/r119-baseline-r118-rows`).
+
 **2026-12-20 15:35 UTC: D87 started, the Principle's 2-D/3-D field form (owner request).** It continues D85's open items: item 7a off the chord, the reading A/B fork, τ̂ off the wall-normal line, ownership versus nearest wall, |S|, and the chord direction. It builds on D86's lobe-end edge. The aim is a unique l at every point of any state, bit-identical to 1-D, and implementable in SU2 (v8 `principle_su2_port.md`). Failing on accuracy is acceptable; being undefined is not. Earlier work it rests on: D39, D42, D43 (negatives), D85, D86, prior art `principle_2d_tensor_form_before.md` (field generalisation N0, Baldwin & Lomax 1978). Helper session on `claude/d87-principle-2d-field`. The judge reviews in DERIVATION mode when the draft is ready.
 
 **2026-12-20 15:55 UTC: R118 verified PASS (not bar-moving).** In-house interim reading, never-seen rows outside the bar.

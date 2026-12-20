@@ -3,6 +3,35 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-20, about 16:50 UTC (twentieth entry; covers 12:50 to now)
+
+1. **Movement.**
+   - The bar and held-out score are unchanged.
+   - R118 is verified PASS. It is the first scoring of the frozen sets on eight data sets the constants never saw, and the result is in-house interim.
+     - c1 passes 33/57. Its blind rows pass 5/5, but they are not out-of-sample for the curve.
+     - k-ω passes 25/44 (blind 4/9). S-A passes 19/53 (blind 2/5, depending on resolution).
+     - c1 fails the Superpipe 0/12, 3.3-5.8% low and growing with Re. It also fails the round wake.
+     - No column passes Rkein: most rows are not two-level resolved.
+   - I27 is KILLED at screen grade: all 364 verified saddles are convective.
+   - The thin-bubble measure check reads ARTEFACT under its frozen rule, but every measure reads below canonical.
+2. **Negatives in a row.**
+   - I27.
+   - D87 rev 0 is UNSOUND: the operator was not unique, and the text and code disagreed. Rev 1 is under review.
+3. **Due for change.**
+   - Main CI had not been green since 2026-12-15. The last-green base had grown to 122 scripts, and two lanes hit the 340-minute limit each run. Fixed: 8 pool lanes and 3 jobs (085430b); see the lesson of today.
+   - Nothing is benched.
+4. **The frame.**
+   - The owner set the 2-D/3-D Principle as the next aim: D87 (PT2), ready for when SU2 is ready.
+   - A label-free 2-D rule reduces to the lobe version L, not to scored c1 (T), because c1's edge split is per-geometry. So the SU2 Principle will be a separate named version, principle-pt2. This was put to the owner as a recommendation.
+   - Three owner-approved helpers are running:
+     - D88, the Superpipe diagnosis;
+     - Rkein march convergence;
+     - R119, the textbook baseline on R118's rows (GATE FROZEN WITH LIMITS, solving).
+   - v8 SU2 wall rows: long runs in progress.
+5. **Recommendation.** Take D87 through the judge and the referee. Then build PT2 in rans2d and as SU2 patch 0003 together, cross-checked on the channel and the flat plate. Use D88's named assumption before proposing any versioned refit.
+
+**Owner notice:** no new rule has moved the bar or the held-out score for seven reviews. The owner has been told, and the current direction (the 2-D form, blind scoring) is the owner's.
+
 ## 2026-12-20, about 12:50 UTC (nineteenth entry; covers 2026-12-19 08:50 to now)
 
 1. **Movement.** None. Work stopped from about 10:45 UTC on 2026-12-19 to 11:00 UTC on 2026-12-20 on a weekly usage
