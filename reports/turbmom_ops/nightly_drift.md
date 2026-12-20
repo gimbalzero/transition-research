@@ -282,6 +282,7 @@ replays OK natively here (Xeon, AVX-512, commit a6cce02).
   "does NOT beat the textbook baseline" (rows 4 vs 3: yes; median |z| on 9 rows 0.668 vs 0.628: no) to "BEATS" (median
   |z| on 10 rows 0.528 vs 0.809: yes). P0 does not apply (a verdict changes), so no class reference is written. The
   cell is the R105 wall-jet march, chaotic at rounding level; whether it is marked converged decides the verdict.
-  R117 §15 records that its step-3 verdict is not determined. Open: a ruling on how the ladder should treat a row whose
-  convergence mark flips with the machine (the judge is asked; nothing is changed in the script until then). This CI
-  line stays red until that ruling is applied.
+  R117 §15 records that its step-3 verdict is not determined. Judge ruling (`judge/R117_ladder_step3.md`): the value
+  itself moves 3.4% across classes; the frozen ladder text does not decide such a row; any fix is a versioned ladder
+  rule applied to every candidate, or a record-only change. Neither is applied yet (owner question raised 2026-12-20);
+  the CI line stays red until one is chosen.
