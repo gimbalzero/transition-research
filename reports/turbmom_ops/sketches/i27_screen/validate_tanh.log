@@ -1,0 +1,13 @@
+tanh mixing layer, phi=phi'=0 at y=+-L. omega_0 at the saddle reached from the temporal maximum.
+Re 1000 N 80 L 12: R=1.0 omega_0 = 0.3425-0.1139i alpha_0 = 0.1762-0.4782j saddles [((0.176-0.478j), -0.1139), ((0.176-0.478j), -0.1139)]
+Re 1000 N 80 L 12: threshold R_t = 1.3161  (H&M 1985 inviscid 1.315; rel. diff +0.09%)
+Re 1000 N 120 L 12: R=1.0 omega_0 = 0.3426-0.1138i alpha_0 = 0.1760-0.4787j saddles [((0.176-0.479j), -0.1138), ((0.176-0.479j), -0.1138)]
+Re 1000 N 120 L 12: threshold R_t = 1.3142  (H&M 1985 inviscid 1.315; rel. diff -0.06%)
+Re 1000 N 120 L 16: R=1.0 omega_0 = 0.3412-0.1259i alpha_0 = 0.1690-0.5434j saddles [((0.169-0.543j), -0.1259), ((0.169-0.543j), -0.1259)]
+Re 1000 N 120 L 16: threshold R_t = 1.3186  (H&M 1985 inviscid 1.315; rel. diff +0.27%)
+Re 4000 N 80 L 12: R=1.0 omega_0 = 0.3431-0.1137i alpha_0 = 0.1748-0.4788j saddles [((0.175-0.479j), -0.1137), ((0.175-0.479j), -0.1137)]
+Re 4000 N 80 L 12: threshold R_t = 1.3149  (H&M 1985 inviscid 1.315; rel. diff -0.01%)
+Re 4000 N 120 L 12: R=1.0 omega_0 = 0.3432-0.1136i alpha_0 = 0.1746-0.4795j saddles [((0.175-0.48j), -0.1136), ((0.175-0.48j), -0.1136)]
+Re 4000 N 120 L 12: threshold R_t = 1.3127  (H&M 1985 inviscid 1.315; rel. diff -0.17%)
+Re 4000 N 120 L 16: R=1.0 omega_0 = 0.3419-0.1256i alpha_0 = 0.1680-0.5440j saddles [((0.168-0.544j), -0.1256), ((0.168-0.544j), -0.1256)]
+Re 4000 N 120 L 16: threshold R_t = 1.3174  (H&M 1985 inviscid 1.315; rel. diff +0.18%)
