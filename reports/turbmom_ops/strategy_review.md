@@ -3,6 +3,30 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-20, about 20:45 UTC (twenty-first entry; covers 16:50 to now)
+
+1. **Movement.**
+   - The bar and held-out score are unchanged.
+   - R119 is verified PASS. The textbook mixing-length baseline passes 17/60 of R118's rows, and c1 beats it by the frozen rule (33 vs 17). That win depends on HRTF and Nagib: without both, 16 vs 17. Not a ladder step.
+   - D87 (principle-pt2, the label-free 2-D/3-D form) is merged with frozen predictions (judge SOUND WITH LIMITS at rev 2, referee CONCUR WITH ADDITIONS).
+   - principle-pt2 now runs in rans2d and in SU2 (patch 0003, built). On the channel at Re_τ 550 it passes the frozen P87b checks: SU2 two-grid 0.11%, 3-D against 2-D 0.0000%, SU2 2-D against 1-D 0.033%; rans2d agrees with SU2 within 0.16%. This is a code check on a flow that is 1-D on average, not evidence for the 2-D physics. The flat plate is still running.
+2. **Negatives in a row.**
+   - R120, the owner-approved Rkein re-score with U_e smoothed (σ 4, σ 8 beside), is merged and provisional (AUDIT upheld with limits).
+     - Every station is now two-level resolved, and each column passes 1/11; the S-A pass is not distinguishable.
+     - The other 30 rows miss the ±3% band by up to about 35%.
+     - So Rkein's failure is not numerical, for any of the three closures. The rows were seen in R118: this is a re-score, not a never-seen test.
+3. **Due for change.**
+   - Main CI: the first 8-lane run (085430b) ended the timeouts on six lanes. It exposed four machine-class reproducibility failures, fixed at a81b1d5 (two AVX2 class references; two script defects corrected; `nightly_drift.md`). Pools 0 and 2 are still running at about 4 h, so a green main is not yet confirmed.
+   - Model setting (owner): helpers and subagents run on sonnet, the judge and referee on opus, at most three helpers. The three sonnet helpers so far finished their tasks at about a third of the earlier opus cost.
+4. **The frame.**
+   - What can move the never-seen count is still blind scoring with frozen constants: the D87 P87c rows (step, cylinder, NACA 4412) once PT2's flat-plate check passes, and v8 in SU2 (ZPG and 3-D phases left).
+   - Rkein is now a physics question: what history effect is missing in an out-of-equilibrium APG layer. The Superpipe offset (D88: +4.4% between facilities) stays a data question.
+5. **Recommendation.**
+   - Finish the PT2 flat plate, then put the P87c run (held-out, frozen) to the owner.
+   - Do not start new Rkein physics until R118's other failures are ranked. Rkein is one data set, and three closures of different kinds all fail it, so it may be a target-definition issue as much as a closure one: ask the prior-art agent what the literature says first.
+
+**Owner notice:** no new rule has moved the bar or the held-out score for eight reviews. The owner has been told, and the direction (the 2-D form, blind scoring) is the owner's.
+
 ## 2026-12-20, about 16:50 UTC (twentieth entry; covers 12:50 to now)
 
 1. **Movement.**
