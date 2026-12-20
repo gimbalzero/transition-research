@@ -15763,6 +15763,544 @@ A86.2′ (A67's p). A67 stays as the cross-check of §13.2.
      - that the anchor is stable above 1% reversals, label-free ("faces a stream" is a boundary-type reading), or
        valid off the chord or in SU2 (item 7a is OPEN).
 
+## D87 (2026-12-20). The Principle's mixing length as a 2-D/3-D field operator, rule version `principle-pt2` (PT2): finite l ≥ 0 defined from one rule with no flow label, given the case's continuum wall geometry; checked on prescribed 2-D fields only (the earlier universal title, "unique at every point of any steady state", is withdrawn, §14). Paper first, helper session `claude/d87-principle-2d-field` (owner approval 2026-12-20: "continue the 2-D derivation, so that the solver is ready when SU2 is ready"). Status: SOUND WITH LIMITS at rev 2 (`judge/D87_derivation_rev2.md`); text changes for the freeze in §14. History: `judge/D87_derivation.md` (rev 0 UNSOUND, answered in §12) and `judge/D87_derivation_rev1.md` (rev 1 UNSOUND, answered in §13; later sections hold where they disagree with earlier ones; rule version `principle-pt2`, distinct from the scored principle-c1). Builds on D85 (PT, SOUND WITH LIMITS) and D86 (item 9′, SOUND WITH LIMITS; R117 PASS with limits). It closes D85's six open items: item 7a off the chord, the reading A/B fork, τ̂ off the wall-normal line, ownership against the nearest wall, the |S| choice, and the chord direction where ∇U is degenerate. Frozen set `principle-c1` unchanged (κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118; no refit). No solver run on the rule, no held-out data read, nothing fitted. Prior art BEFORE: `prior_art_reports/principle_2d_field_operator_before.md` (overall N2; the field generalisation itself is N0, Baldwin & Lomax 1978). Check script `validation/turbmom_d87_field_operator.py` (`.log`); claims `claims/D87.json`; draft registry `constants/drafts/d87_principle_pt2.json`.
+
+### 0. Question, success and failure
+
+This section was written in the same commit as the derivation, not frozen before it (disclosed in §9).
+
+**Question.** Can PT (D85 items 1-9, with D86's item 9′) be completed so that it returns exactly one finite l ≥ 0 at every point of every steady mean state (U, P) on any 2-D or 3-D domain? The domain may have no-slip walls, free-stream boundaries (inflow, outflow, far field), symmetry boundaries and periodic boundaries. The answer must come from one definition with no flow label, and must satisfy three reductions:
+- (i) on the 26 parallel rows it is bit-identical to the 1-D driver's l;
+- (ii) on a marched 1-D chord it is bit-identical to `sigma.march` with `edge_anchor='lobe'` (D86 item 9′);
+- (iii) on a thin 2-D layer it tends to the 1-D chord value as ε = dδ/dx → 0.
+
+The cost of every non-local piece is to be stated for SU2 on unstructured grids under MPI.
+
+**Success.**
+- Every open item has a definition, chosen among listed candidates by five criteria: uniqueness, 1-D bit-identity, no label, frame invariance and SU2 cost. Each definition is labelled exact, derived, chosen or numerical.
+- The check script shows (i) and (ii) bit for bit, and (iii) as a trend over three values of ε.
+- It shows well-posedness on a synthetic separated field with a sharp lip: l finite, l ≥ 0, and independent of the evaluation order.
+
+**Failure (each is reported as such).** Any of:
+- an item with no definition;
+- a parallel row that changes;
+- a thin-layer reduction that does not improve as ε falls;
+- a point where l is undefined, infinite or order-dependent.
+
+A definition that needs a transported quantity is reported as a finding.
+
+**Not the goal.** Accuracy on separated rows. The separated-row prediction (§6) is a conditional sign.
+
+**A consequence of the choices, stated in advance (the decision belongs to the coordinator and the owner).** PT2 uses item 9′, the only label-free anchor (D86). It therefore reduces to the lobe march, not to the default march, on the five cells where the two differ (R117 correction 1C: S:mix0, S:mix0.6, S:mix0.9, S:wall_jet, ym:wall_jet). The same operator with item 9's three-way split would reduce to the default march on those cells, but it does not meet R10 (#119, E85.8). D87 changes no default.
+
+### 1. Literature
+
+- **The field generalisation itself is N0.** Baldwin & Lomax 1978 replaced profile readings by searches along lines. Mavriplis 1990 (ICASE 90-61, read by the prior-art agent) carried those searches to unstructured meshes: the lines are bounded at the first zero of vorticity and cut where they meet another component. TMR's S-A page takes the distance to a sharp convex corner as the distance to the corner.
+- **Known failures.** The F_max search is multi-peaked in separation. Visbal & Knight's fixes still refit their constants per flow class (prior art of D85). Mavriplis 1990 notes that separated flow needs either a refined algebraic model or a field equation.
+- **The kinematics of item 6 are Kolář's triple decomposition (2004).** In 2-D the shear part is min(|S|, |ω|), so E87.1 below is a rearrangement of it (N1). Not found in the literature:
+  - the singular-vector cross-layer direction with g*-conditioned roots and borrowing;
+  - the 3-D bound g ≤ 1/3;
+  - the momentum-quiet kinematic stream test;
+  - the fillet-limit corner rule with min(J, 1).
+
+  These are rated N2.
+- **Ownership at the stress zero** is classical practice in annuli (N1, low confidence).
+
+### 2. Governing equations and the object
+
+Mean momentum, incompressible: ∇·T = f, where f = (U·∇)U + ∇P/ρ and T = 2νS + R. Here A = ∇U, S = sym A, |S| = √(2S:S) and ω = ∇×U. PT is D85 §4 items 1-9 with §11.1 (item 7a on the chord) and D86 item 9′. The rule:
+
+    l = κ D min( d_o J_o^q τ̂_o^p , H(bounds) J_b^q ),   D = 1 − exp(−d_o √|τ_F,o| /(νA)),
+
+with ν_t = l²|S| and the constants of `principle-c1`.
+
+### 3. Exact consequences (each in the `.log`)
+
+- **E87.1 (singular gap, 2-D).** For a traceless 2×2 A:
+  - σ1² + σ2² = (|S|² + |ω|²)/2 and σ1σ2 = ||S|² − |ω|²|/4 (symbolic, both residuals 0);
+  - hence σ1 + σ2 = max(|S|, |ω|) and σ1 − σ2 = min(|S|, |ω|);
+  - the conditioning of the right singular vector is therefore g := (σ1 − σ2)/(σ1 + σ2) = min(W_k, 1/W_k), with W_k = |ω|/|S|, Truesdell's kinematic vorticity number;
+  - g = 0 exactly in irrotational 2-D flow, and g = 1 in pure shear. The numeric check gives a residual of 1.3·10⁻¹⁵ on 10⁵ random matrices.
+- **E87.2 (3-D irrotational bound).** For an incompressible irrotational A (symmetric and traceless), g ≤ 1/3.
+  - Proof: let λ1 be the eigenvalue of largest magnitude. If λ2 and λ3 share a sign, |λ1| = |λ2| + |λ3| ≤ 2|λ_mid|. Otherwise |λ1| ≤ |λ_mid|, so the two are equal.
+  - Equality holds for diag(2, −1, −1). The numeric maximum over 2·10⁵ random matrices is 0.33261.
+  - Pure shear has g = 1 in 3-D, and its right singular vector is e_y exactly.
+  - So any threshold g* in (1/3, 1) separates every irrotational strain from shear-dominated motion. **This interval is derived.**
+- **E87.3 (tilt in a thin layer).** With v_x = 0, the right singular vector makes an angle θ with the cross-layer normal, where cos 2θ = g (residual 9·10⁻¹⁶). A point with g ≥ g* therefore has its chord tilted by at most θ* = ½ arccos g*: 24.09° for g* = 2/3, which lengthens the chord by at most 1/cos θ* − 1 = 9.5%.
+- **E87.4 (float identity on parallel rows).** For A = (dU/dy) e_x e_y, √(2S:S) equals |dU/dy| bit for bit, and g = 1.0 exactly (0 where dU/dy = 0). There were 0 failures in 5·10⁵ samples over 10^±150.
+- **E87.5 (sharp convex corner as a fillet limit).** With a fillet of radius ε the area weight along the ray is a(s) = (ε + s)/ε, so
+
+      τ_F = (ε τ_w + ∫(ε + s) f ds)/(ε + d) → (1/d)∫ s f ds   as ε → 0.
+
+  The wall term drops out (symbolic). A flat face (a = 1) gives D85's τ_w + ∫f ds.
+- **E87.6 (an added bound never lengthens).** H(b1, b2) − H(b1, b2, b3) > 0.
+
+### 4. The operator PT2 and the six items
+
+PT2 is PT with the following items replaced or added. Where they disagree, PT2 holds.
+
+**Item 5 (|S|): kept, now justified.**
+
+| Candidate | 1-D identity | Frame | Cost |
+|---|---|---|---|
+| √(2S:S) | bit for bit (E87.4) | objective | pointwise |
+| \|ω\| | bit for bit | not objective in rotating frames | pointwise |
+| min(\|S\|, \|ω\|) or √(\|S\|\|ω\|) | bit for bit | not objective | pointwise |
+
+Every candidate is unique and label-free. **Choice: |S| = √(2S:S), chosen**, because it is objective and it is D85's choice. Its stagnation-point excess is limited by item 7a′ below: an irrotational region has no root and no layer, so l = 0 there (W3).
+
+**Item 6′ (chord direction, the degenerate set). Roots and borrowing.**
+- A point is a **root** if g ≥ g* and σ1 > 10⁻⁹ × (the domain maximum of σ1). Its chord direction n is the right singular vector of A for σ1, and t = A n/σ1 is held fixed along the chord.
+- Any other point **borrows** (n, t) from the nearest root (Euclidean distance). If the domain has no root, l = 0 everywhere.
+- Orientation (numerical): n is fixed by the sign of its first non-zero component in (y, x) order. t then follows from A n = σ1 t.
+
+Candidates:
+- (a) D85's rule unchanged (undefined at σ1 = σ2);
+- (b) the streamline normal;
+- (c) the gradient of a Poisson "vorticity potential";
+- (d) roots and borrowing.
+
+Assessment:
+- (b) is not Galilean invariant. It also fails near the front of a jet into still fluid, where v ≳ u and the chord turns along the layer.
+- (c) adds a global solve and a boundary-condition choice, and it degenerates at the vorticity centroid.
+- (a) is undefined on every 2-D irrotational region (E87.1) and on jet and wake axes. That is a set of positive measure, so it fails uniqueness.
+- **(d) is chosen.** It is defined everywhere and Galilean and rotation covariant. On parallel rows A is pure shear, so every node with dU/dy ≠ 0 is a root with n = e_y (E87.4, E87.2), and the one node with dU/dy = 0 borrows e_y. Its cost is one nearest-neighbour search, O(N log N), the same machinery as SU2's wall-distance ADT.
+
+Labels: g* = 2/3 is **chosen** (the midpoint of the derived interval (1/3, 1)); the floor 10⁻⁹ is **numerical** (the driver's own zero convention). Neither moves a 1-D row: on a 1-D chord g ∈ {0, 1}.
+
+Limit: near a jet or wake axis there is a band of width O(εδ) in which g < g* (u_y → 0 while u_x ≠ 0). Chords there are tilted by at most θ*. W2 measures the effect.
+
+**Item 4 (ownership against the nearest wall): D85's rule kept, with field tie rules.**
+- **Rule.** Wall component i is *valid* at x if |τ_w,i| > 10⁻⁹ max_j|τ_w,j| and the carried traction τ_F,i keeps the sign of τ_w,i on the whole segment from its foot to x. The owner is the nearest valid component; if none is valid, the nearest component with non-zero stress; if none, no owner.
+- **Candidates:**
+  - (a) the nearest wall: SU2-native and free, but it fails the KKH rows, whose split is at y0/δ 1.556-1.974, not at mid-gap;
+  - (b) D85's rule;
+  - (c) a harmonic multi-wall distance (prior art, LRR 1975 and Tucker 2004): it changes Couette (E85.6) and the KKH rows.
+- **Choice: (b), chosen** (it reproduces the drivers). R1 shows owners equal to the driver's on 29/29 row-grids. On KKH CP1 the last node owned by the lower wall lies at y = 1.5577, against a stress zero at 1.556 and mid-gap at 1.
+- **Field ties (numerical, a measure-zero set):**
+  - at equal distance, the component whose foot point is lexicographically smaller (x, then y) wins; this is the 1-D driver's "lower wall" rule;
+  - the driver's crossing-node rule remains the 1-D realisation, as in D85.
+- **Visibility (chosen).** A component whose segment to x crosses a solid region is not a candidate. The nearest component's segment always lies in an open ball free of walls.
+- **Cost.** One ADT search per wall component, O(N log M) each, plus the segment integrals below. Under MPI the wall surface is already gathered on every rank for SU2's wall distance.
+
+**Items 2-3 (τ̂ off the wall-normal line).** For every point and every wall component i, the segment runs from x to its nearest point x_i* on component i, with unit vector e_r.
+- **Traction.** The traction is the vector τ_F,i in the plane e_r^⊥, from the area-weighted flux form
+
+      a(d) τ_F,i = a(0) τ_w,i + ∫₀^d a(s) f_⊥ ds,
+
+  where f_⊥ is f projected on e_r^⊥, and τ̂_o = |τ_F,o|/|τ_w,o|.
+- **Smooth foot.** a(s) = Π_k(1 − sκ_k), with κ_k the principal curvatures at the foot. This is D85's J (exact, E85.3).
+- **Sharp convex corner (2-D vertex, 3-D edge or vertex).** The fillet limit of E87.5: a(0) = 0, so the wall term drops out. This is **derived** as a limit of the smooth definition.
+  - The denominator |τ_w,o| at a corner is the largest one-sided face limit: **chosen**, with no row behind it. The step lip is the case that meets it.
+  - A concave corner is a foot only on its bisector, which is a tie.
+- **Transverse-curvature factor.** J_eff = min(J, 1) in J_o^q and J_b^q. **Chosen.**
+  - It is exact on the pipe (J = r/R ≤ 1) and on planar walls (J = 1).
+  - Without the cap, a convex wall gives J > 1, and at a corner J → ∞. The q-factor would then be unbounded, and l would be infinite at the step lip, where both arguments use the corner.
+  - The flux form keeps the uncapped a(s), because that is geometry.
+- **3-D.** f_⊥ and τ_F are 2-vectors in e_r^⊥. Validity is τ_F·τ_w > 0 on the segment.
+- **Cost.** Per point and per component, about d/h samples: O(N L_ray K). Values along the segment cross partitions, so this needs route (a) (a gather to one process between chunks, O(N) memory) or route (b) (a global cell ADT with point location).
+
+**Item 5′ (bounds) replaces items 5 and 6 of D85.**
+- **Bounds.** The bounds of x are:
+  - the owner's distance d_o (along its own segment, not along the chord);
+  - the chord bound below, b−;
+  - the chord bound above, b+.
+- **Combination.** H takes the harmonic combination of the finite ones, in the order (d_o, b−, b+). J_b is the J_eff of the nearest bound: the owner's J for a wall, and for an edge the area Jacobian of the edge surface (r/Y for a round-jet chord, E85.3/A3d; 1 for a planar chord).
+- **Walls on the chord.** A wall reached by the chord ends that side with no bound from it. Walls enter only through d_o (A85.5 kept: a non-owning wall is not a bound).
+- **Pipe.** The second argument is then H(d_o) J_o^q = d (r/R)^q, the code's expression, so D85's pipe lemma E85.7 is no longer needed.
+- **No bound at all.** If there is no owner and no finite bound (a turbulent region with no wall and no stream, such as homogeneous shear in a periodic box), l = 0. **Chosen**; no row has this case. It is a stated limit: PT2 gives no mixing length in homogeneous shear.
+
+**Item 7a′ (l = 0 beyond the edge, off the chord) and the fork, as one chord reading.** Sample the chord of x (direction n, held-fixed t, values u = U·t) in both senses until it exits. A wall or solid ends the chord (type wall). A free-stream boundary gives type stream. A symmetry plane reflects the chord: the reflected chord's far end is the image of the opposite end, which is exact for a chord normal to the plane. A periodic boundary gives type periodic, with no stream and no bound. On the sampled chord:
+1. A **stream** is a run of at least 2 samples (positive length; the 2 is numerical) on which the point is not a root (g < g*) **and** is momentum-quiet: |t·f| ≤ 1% of its maximum on the chord. A free-stream end is a stream by type.
+2. A **layer** is a maximal stretch between streams and ends that contains a root. A layer whose velocity variation is at most 1% of the largest layer variation on the chord is absorbed into the stream around it.
+3. The layer of x is the layer that contains x, or else the nearest one along the chord (ties: the lower index, numerical). If the chord has no layer, l = 0.
+4. Each side of that layer that faces a stream gets item 9′'s edge. U_s is the value at the stream's far end, which is the chord end when the stream reaches it, as the march imposes it.
+5. b± are signed distances from x to those edges, clipped at 0. So l = 0 at every point beyond an edge on its own chord, and at every point whose chord carries no layer.
+
+Candidates for item 7a′:
+- (a) D85 §12.3's candidate: l = 0 on each component of (Ω minus Γ_e) with no owning wall and no layer point. It needs a global edge surface Γ_e and a connected-component labelling, which is costly under MPI.
+- (b) membership by coverage: x is turbulent if it lies on the active segment of some root's chord. Coverage of a point by a line is a measure-zero event on a grid, so it needs a tolerance.
+- (c) the chord reading above, with borrowed directions. This is **chosen**. Ambient points borrow a cross-layer direction, so their chords cross the layer and find them beyond its edge (W2, W3: l finite and ≥ 0 everywhere).
+
+Candidates for the fork ("faces a stream" on a side that ends at a wall):
+- (A0) the boundary type only, i.e. reading B. It breaks reduction (iii) for any thin layer under a wall or slip surface (the hump's incoming boundary layer under its slip top, the step's inlet layer): B gives those layers no edge, while the march gives them one.
+- (A1) D85's reading A with no detector: not a definition.
+- (A2) the inventor's C3 (|τ_F|/max + |∂τ_F/∂n|/max < 1%): it needs a chord traction, whose start value depends on the end.
+- (A3) the purely kinematic test g < g*: **killed by W2.** In a 2-D wake the axis band, where g < g* and the strain is O(ε), read as a stream and split the wake in two: the l error was 85% at ε 0.08 and 0.04 in the first run of the script, before this test was changed. That run is reported here (max |dl|/max l 0.848 and 0.859, L1 ratio 0.43); it is not in the committed log, which is the run of the chosen test.
+- (A4) A3 together with the momentum-quiet condition (the pointwise half of C3). **Chosen.** An irrotational inviscid core has f = −U×ω + ∇(P + ½|U|²)/ρ → 0 (Euler), while a jet or wake axis carries t·f = O(ε) together with the rest of the layer, a scale-consistent O(1) fraction of the chord maximum.
+  - Parallel rows: f is constant and non-zero, or the chord is all roots (Couette, f = 0, g = 1), so no stream exists and no edge appears (R1).
+  - A stress peak inside a layer is a root (g ≈ 1), not a stream.
+
+Labels: the 1% level of the quiet test and of the layer-significance test reuses the edge's 1% (**chosen**). The mirror-image rule is **exact**.
+
+**Fork resolved: reading A, made definite by A4.** This is a change of reading for internal separated flows, not a new constant. Under A4 the recirculating core of a bubble can count as a stream (low g and quiet), which gives the separated shear layer a lower edge. W3 counts these cases.
+
+**Item 9′ (D86) unchanged.** It is applied on the chord, with the code's own `sigma.lobe_anchor` and 1% operator as the discrete realisation.
+
+**What is not label-free.** The boundary types (wall, stream, symmetry, periodic) are geometry inputs, of the same status as declaring the walls. Nothing reads a flow name or a topology case.
+
+**Closure assumptions.** New ledger rows #124-#126. D85's #109-#120 and D86's #121-#123 stand.
+
+| # | Assumption | Physics | Where it should fail |
+|---|---|---|---|
+| A87.1 (#124) | A stretch of the chord that is not shear-dominated and is momentum-quiet is a stream, and the layer's edge is read against it (reading A) | Kelvin: an irrotational, inviscid core carries no stress and no forcing | weak-shear cores (a fully turbulent periodic-hill core reads as a layer, i.e. reading B); a recirculating core that is quiet reads as a stream and gives the shear layer a lower edge |
+| A87.2 (#125) | A point with an ill-conditioned velocity gradient takes the cross-layer direction of the nearest shear-dominated point | the layer's direction is set by its shear, not by the local strain at an axis or in the irrotational ambient | jet and wake axis bands (tilt ≤ θ* = 24°, W2); points far from any layer whose borrowed chord misses it; vortex cores |
+| A87.3 (#126) | At a sharp convex corner the carried traction is the fillet limit, normalised by the largest one-sided wall stress, and the curvature factor is capped at 1 | geometric limit of a rounded corner; a point exerts no force | the step lip and trailing edges: l jumps across the edges of the corner fan; no row tests it |
+
+### 5. Results of the check script (`.log`)
+
+- **R1.** On the 23 PAR rows (`rans1d.grid`) and the 3 KKH rows (kkh_n 301 and 601, so 29 row-grids), PT2 is assembled from its field definitions on the 1-D chord: field owner, carried traction, area Jacobian with cap, stream test, layer, and bounds. Its l is **bit-identical** to the driver's l, and the owners are equal, in **29 of 29**.
+- **R2.** On the boundary layer, wall jet, wake (mirror), jet with co-flow (mirror), and mixing layers r 0.6 and 0.9, PT2's l is **bit-identical** to `march.geometry` with `sigma.edges(anchor='lobe')`, in **6 of 6**. The stream values at the ends are imposed as the march imposes them.
+  - The lobe and default anchors differ on the wall jet (3.5% of max l) and on the mixing layers (18%). That is the stated consequence of §0.
+  - R2 calls the code's edge operator, so it checks the chord reading, the stream and layer decomposition, the mirror rule and the bound assembly, not the 1% operator itself (as D85 N6).
+- **W1.** Two-wall channel (Re_τ 550) and KKH CP1, extruded in 2-D. The column l agrees with the driver to 1.3·10⁻¹¹ and 2.4·10⁻¹¹ (relative to max l). The traction here comes from ray quadrature, so the agreement is to rounding of the quadrature, not bit for bit. Bit-identity on 1-D rows is a duty of the 1-D drivers' own operators, as in D85. The one zero-shear centreline node borrows its direction.
+- **W2 (reduction iii).** Max |l_2D − l_1D| / max l_1D at ε = 0.08, 0.04, 0.02:
+
+  | Layer | ε 0.08 | ε 0.04 | ε 0.02 | L1 ratio at ε 0.02 |
+  |---|---|---|---|---|
+  | plane wake in co-flow (compact deficit) | 0.0421 | 0.0123 | 0.0032 | 0.00021 |
+  | flat-plate layer | 0.0045 | 0.0011 | 0.0003 | 0.00008 |
+  | mixing layer r 0.6 | 0.0520 | 0.0130 | 0.0032 | 0.00132 |
+
+  All three fall roughly as ε². In the wake, 11 axis-band nodes borrow their direction.
+- **W3 (well-posedness).** A synthetic step with a sharp lip, two wall components, reversed flow and a vortex core; prescribed, not solved; 4287 nodes.
+  - l is finite and ≥ 0 everywhere, and bit-identical when the evaluation order is permuted.
+  - Directions: 84 borrowed. Owners: 70 by fallback, 133 at the corner (fillet rule).
+  - Chord readings: 4157 no stream, 66 upper stream, 56 lower stream, 8 two streams; 50 nodes have l = 0.
+  - l_PT2 ≤ l_B on every node whose chord has walls at both ends: 4193 nodes, 0 violations.
+  - Sampling the same field on two grids: 94% of 613 common nodes agree within 2%. The rest lie at the discontinuities of the rule (corner fan, chord readings).
+
+### 6. Prediction (to be frozen by the judge; no solver is run here)
+
+The frozen object is PT2: this section's items together with D85 items 1-3 and D86 item 9′, constants `principle-c1`, g* = 2/3, the 1% levels, and the numerical rules of the registry.
+
+| ID | Statement | Pass | Uncertainties (separate) |
+|---|---|---|---|
+| ~~P87a~~ (superseded, §15) | One implementation of PT2, called by the 1-D drivers with their own operators: every parallel-row C_f is bit-identical to the committed principle-c1 logs, and every marched or similarity cell is identical to R117's L column (69 cells identical to T; S:mix0, S:mix0.6, S:mix0.9, S:wall_jet and ym:wall_jet equal to L) | all bit-identical; any difference is an implementation fault | prediction: none (identity); numerical: none |
+| ~~P87b~~ (superseded, §15) | The 26 parallel rows in 2-D and 3-D periodic boxes (SU2, route (a)): \|C_f,multi-D − C_f,1D\|/C_f,1D ≤ 2.5% (D85 P2r, now for PT2), and the evaluated l column agrees with the 1-D PT2 within 10⁻⁸ relative on the converged state | both bands, on two grids | prediction: 0; numerical: 2% two-grid + 0.5% solver-to-solver |
+| ~~P87c (amended §13.2, §14.1)~~ (superseded, §15) | Well-posedness on the 26 parallel rows and on three separated rows with committed continuum geometry (backward-facing step, NACA 4412, cylinder; §14.1): l finite and ≥ 0 at every node of every state SU2 visits; on a fixed gathered field, bit-identical under renumbering, evaluation order, search structure and split of the evaluation (an implementation test). The periodic hill and the NASA hump are excluded until their geometry is committed | no exception on any state | none (definition) |
+| ~~P87d~~ (superseded, §15) | Backward-facing step (Driver & Seegmiller row), same grids and settings: x_r(PT2) ≥ x_r(PT2-B) − e, where PT2-B is PT2 with the stream test off (streams by end type only, D85 reading B, now fully pinned) and e is the larger two-grid change of the two runs | holds unless x_r(PT2) < x_r(PT2-B) − e | prediction: sign only, conditional on A85.8 (#120); numerical: e; measurement: not involved (a comparison of two rules' outputs) |
+
+How each test reads:
+- **P87a and P87b test the implementation and R11's dimension check, not the law.**
+- **P87d tests A85.8's direction on an ordering that is exact on a fixed state.** l_PT2 ≤ l_B on every chord with walls at both ends (E87.6, W3: 0 violations). On the step almost every chord has walls at both ends. If P87d holds, the result is consistent with A85.8; if it fails, the monotone response A85.8 is refuted for these two rules. It is not evidence for the law.
+- **PT2-B pins D85 §12.9 item 5 (a)-(c).** The lip corner follows the fillet rule. The top wall's validity is computed by item 4's segment integral. The ties follow the field tie rules. Item (d) (solver, grid, inflow, which C_f crossing) stays with GATE.
+- **No absolute sign is frozen for PT2 on the step (P3rA stays OPEN).** Under A4 the bubble core may give the shear layer a lower edge, which can shorten its length below T85.2's reading-A value. T85.2's sign argument therefore does not transfer without a data test of A4 on the step's profiles. That test needs ∂U/∂x between LDV stations, which T85.3 showed to be crude.
+
+### 7. Cost in SU2 (every non-local piece)
+
+Notation: N points, M wall faces, K wall components, L the samples per chord or segment.
+
+| Piece | Kind | Cost per evaluation | MPI |
+|---|---|---|---|
+| A, \|S\|, g, singular vectors, f | pointwise (f needs ∇P, already in the gradient loop) | O(N) | local |
+| distance and foot to each wall component | ADT search | O(K N log M) | wall surface already gathered on every rank |
+| τ_w at the foot, corner one-sided limits | lookup | O(N) | gather of wall τ_w, O(M) |
+| curvature at the foot | geometry, once per mesh | O(M) | gathered once |
+| segment integral of f (traction, validity) | line integral | O(K N L_ray) | route (a), or route (b) with a global cell ADT |
+| nearest root | KD-tree | O(N log N) | gather the root cloud |
+| chord sampling, exit type, reflections | line search | O(N L_chord): about N^{3/2} in 2-D, N^{4/3} in 3-D | route (a); route (b) needs point location across partitions |
+| chord reading (streams, layers, item 9′) | 1-D on each chord | O(N L_chord) | local to the chord |
+
+Notes:
+- **No transported quantity is needed.** PT2 is algebraic plus line integrals, so it has no extra equation (finding).
+- **Route (a)** (between SU2 chunks, l written into the untransported slot, port plan §3) is the first implementation. 2-D rows (N ≈ 10⁵, L ≈ 10²) cost about 10⁷ samples per chunk, a few seconds vectorised. 3-D boxes of 10⁶ points cost about 10⁸, minutes per chunk; evaluating l every few chunks is a numerical setting to record.
+
+### 8. Constants and structural choices
+
+Draft registry `constants/drafts/d87_principle_pt2.json`:
+- **Fitted:** 6, `principle-c1`, unchanged.
+- **New exact:** 2. The mirror-image rule; the smooth-foot area weight.
+- **New derived:** 2. The interval (1/3, 1) for g*; the fillet limit at convex corners.
+- **New chosen:** 10.
+  1. g* = 2/3.
+  2. Borrowing from the nearest root.
+  3. The momentum-quiet 1% level.
+  4. The layer-significance 1% level.
+  5. min(J, 1).
+  6. The corner denominator (largest one-sided |τ_w|).
+  7. Walls enter only through d_o.
+  8. l = 0 with no bound.
+  9. Visibility.
+  10. Reading A on sides that end at a wall (the fork's resolution).
+- **New numerical:** 4. The σ1 floor 10⁻⁹; the stream run length ≥ 2 samples; the lexicographic ties; the nearest-layer index tie.
+- **Kept from D85 and D86:** |S| and ownership (chosen). D85's cross-layer direction is now restricted to roots.
+
+D87 adds no fitted number.
+
+### 9. SEEN
+
+Read before §4-§6:
+- the code (`sigma.length`, `edges`, `lobe_anchor`, `parallel`, `march.geometry`; `scorecard._job` parallel and KKH);
+- D85, D86, and R117's verdict and limits;
+- the port plan on `claude/v8-su2-wall-rows` (§1-§6);
+- the RESTART notes of 2026-12-19 and 2026-12-20 and the backlog row for I27;
+- the three prior-art reports named in the task, and the new BEFORE report (written before §4 and saved verbatim);
+- D85's T85.2 and T85.3 numbers, already committed.
+
+No step data, no separated-row result and no held-out file was read in this session. §0 was written with the derivation, after the candidates had been considered, not before (disclosed). The kinematic test A3 was tried first and killed by W2 before any prediction was written. The first run's numbers (wake 0.85 and 0.86) are reported in §4.
+
+### 10. Unresolved
+
+- **The step's absolute sign under PT2 (P3rA).** It needs a data test of A87.1 on the step's profiles.
+- **3-D coverage.** The 3-D pieces (2-vector tractions, edge and vertex corners, the 3-D bound E87.2) are defined and partly checked, but no 3-D field evaluation was run. W1-W3 are 2-D.
+- **Discontinuities.** l is discontinuous across the corner fan's edges, across changes of chord reading and across the root boundary. A discrete solver meets these as kinks, and route (a)'s under-relaxation is the first remedy (port plan §5 item 4).
+- **Rotating frames.** The root test uses ω, which is not objective in rotating frames (W_k). Rotating rows would need the absolute vorticity, which is a choice for a later entry.
+- **Homogeneous shear** gets l = 0 (item 5′). If such a row is added, PT2 has no answer for it.
+
+### 11. After the test
+
+Not yet run. Readings by outcome:
+- **P87a fails:** the implementation is wrong.
+- **P87b fails:** name A85.2, A85.3 or A85.6 at grid level (run the exact 1-D τ̂ substituted, D85 §10).
+- **P87c fails:** a definition is incomplete. Name the item, and the point type (corner, tie, no root, periodic chord).
+- **P87d fails:** A85.8 is refuted for the PT2 and PT2-B pair.
+
+### 12. Revision 1 (2026-12-20), after `judge/D87_derivation.md` (UNSOUND)
+
+§0 is unchanged. Where §4-§11 and this section disagree, this section holds. The judge's findings are answered in order. The script and its log are regenerated; the log gains lines R2 (with f), R2f, W3 (tree order, g*) and W4.
+
+**12.0 Naming (finding 10).**
+- PT2 is a **new rule version, `principle-pt2`**. It uses the constant values of `principle-c1`. Its 1-D reduction is the lobe-anchor column L (`principle_lea`, R117), not the scored principle-c1 (T).
+- **R11 is not claimed for T.** If PT2 is implemented in SU2, it satisfies R11's dimension check against L only. Two code paths are therefore never scored under one name.
+- On the five cells where L and T differ, an SU2 PT2 does not reproduce the scored principle-c1. One of those cells, S:mix0 under L, runs away and is not grid-converged (R117 correction 1C).
+- Choosing between T and L for the bar is the owner's decision. D87 changes nothing on the scoreboard.
+
+**12.1 Nearest-root tie rule (finding 1).**
+- **Rule.** A non-root takes (n, t) from the nearest root. Roots at equal distance (to 10⁻¹² relative) are ordered lexicographically by their coordinates (x, y, z), and the smallest wins.
+- **Status.** This is **numerical** but defined by the geometry alone: it does not depend on the node numbering, the evaluation order or the search structure. The registry's "KD-tree order" is withdrawn.
+- **Implementation.** Query the k nearest roots, widen k until the tied set is complete, and take the lexicographic minimum.
+- **Check.** On the wake at ε 0.04 (symmetric about its axis, so nearest-root ties are present) and on the step, the root tree was built in other orders, together with a permuted evaluation order. l is bit-identical in every case (W4, W3).
+- **Under MPI.** Route (a) gathers the root cloud; the rule makes the result independent of the partition.
+
+**12.2 Text and code agree (finding 2).**
+- (a) **A layer that touches a wall end or a mirror end of the chord is never absorbed into a stream** by the layer-significance test. This was already the code's behaviour; it is now the text's.
+  - Reason: a no-slip wall carries stress, so a wall-adjacent layer is not quiescent. A mirror end inherits the opposite end's type.
+  - Consequence (stated): a weak reversed-flow layer on a wall stays a layer, with its own edge if it faces a stream.
+- (b) **One floor reference.** σ1 counts as zero where it is at most 10⁻⁹ × the **domain** maximum of σ1, both for roots and on chords. The code now passes the domain maximum to the chord reading. A 1-D chord is its own domain, so R1 and R2 are unchanged.
+- **The momentum-quiet level** (1% of the maximum of |t·f|) is taken over the chord, as §4 states. The code already did this.
+
+**12.3 R2 now exercises the chosen stream test (finding 3).**
+- **R2.** Each marched witness profile now carries a forcing f = dτ/dy, with τ = (ν + l²|u_y|)u_y, the closure's own stress on that profile. It is zero beyond the edge apart from its laminar part. Quiet samples: 172-507 of 400-601 per profile.
+  - Result: **6 of 6 still bit-identical** to the lobe march.
+- **R2f.** The columns of the three analytic W2 fields at ε 0.04 carry the physical thin-layer f = u u_x + v u_y (133-193 quiet samples). Their 1-D PT2 reading is **bit-identical** to `march.geometry` with `sigma.edges(anchor='lobe')`, **3 of 3**.
+- **What this does and does not support.** The momentum-quiet half is now exercised on marched chords. P87a still rests on these witnesses, not on the drivers' states.
+
+**12.4 The corner denominator (finding 4).** The judge is right. At a sharp convex corner of a viscous flow the one-sided wall stress is singular, so "the largest one-sided |τ_w|" does not exist in the continuum, and τ̂ would tend to 0 under refinement.
+- **New definition** (replaces the corner part of §4 items 2-3; **chosen**). When the owner's foot is a sharp convex corner:
+  - τ̂_o := 1;
+  - the damping uses the local traction, D = 1 − exp(−d √|τ_F|/(νA)) (E85.2);
+  - the traction is E87.5's fillet limit (1/d)∫ s f ds, which is finite;
+  - validity is "τ_F keeps one sign on the segment", because the corner carries no wall sign.
+- Every quantity used at a corner foot is now finite and exists in the continuum.
+- **The first argument is then d (J_eff = 1).** That is the textbook wall length, as if the corner carried its stress unchanged.
+- **Limit kept.** l still jumps across the edges of the corner fan (from τ̂ = |τ_F|/|τ_w| on a face to 1 in the fan). No convergence at corners is claimed. Ledger #126 is updated.
+
+**12.5 Domain truncation (finding 5).**
+- **Periodic boundaries** now continue the chord, which wraps through the periodic pair. The result therefore does not depend on where the periodic cut is placed.
+  - A chord that never meets a wall or a free-stream boundary within the chord length cap (twice the domain diagonal here; numerical) is open on that side: no stream and no bound.
+- **Inflow and outflow boundaries remain "stream by type", and this is declared a dependence on the domain.** A chord that leaves a layer through an inflow or outflow plane is read against the velocity on that plane.
+  - That is not label-free in R10's sense: the answer depends on where the domain is cut, as any non-local closure's answer does near a truncation.
+  - Requirement on use (chosen): inflow and outflow planes are placed where the flow crossing them is the case's free stream or a fully developed layer. Rows that violate this report it.
+  - No row of the bar has a chord exit of this kind inside a scored region; this is not checked.
+
+**12.6 The gaps of finding 6, now specified.** Each item is labelled numerical unless stated.
+- **Continuum definition.** All chord and segment quantities are line functionals of the field. The discrete realisation is exact for a reconstruction that is linear in each primal element.
+  - SU2: barycentric P1 on triangles and tetrahedra; quads and hexes split along their lowest-index diagonal.
+  - Sampling: at every element-face crossing plus the element midpoint of each traversed piece. Line integrals use the trapezoid rule on those samples.
+  - The check script uses bilinear Q1 on its structured grids with step h = ¼ of the smallest spacing. That is an equivalent realisation for these fields, not the SU2 one.
+  - **The cost table's L is the number of elements crossed.** On stretched RANS meshes that is 10²-10³ per chord, not 10². The cost line is corrected accordingly.
+- **Gradients.** SU2's nodal Green-Gauss gradient is the A of record, interpolated in the same way.
+- **J on faceted walls.** The principal curvatures come from the geometry definition (an analytic or CAD surface) where the case supplies one. Otherwise they come from a least-squares quadratic fit through the foot's face and its face neighbours. A flat facet is never used alone.
+- **Pipe rows in more dimensions.** The pipe is run in 2-D as an axisymmetric (x, r) case, where J = r/R comes exactly from the metric, and in 3-D as a periodic pipe section. It is not run in a planar 2-D box, where it would be a channel.
+- **Orientation of n in 3-D.** n is oriented by the sign of its first non-zero component in (y, x, z) order.
+- **Lexicographic ties** use (x, y, z) everywhere: owner foot, nearest root.
+- **U_s at the far end of an interior stream run.** It is the value at that end, **chosen**. It is now listed as the 11th new chosen item. For a stream that reaches a free-stream end it equals the end value, as the march imposes it.
+
+**12.7 P87d (finding 7), restated.** Let Δ = x_r(PT2) − x_r(PT2-B), with e the larger two-grid change of the two runs.
+
+| Outcome | Verdict |
+|---|---|
+| Δ > e | holds (consistent with A85.8) |
+| Δ < −e | fails (A85.8 refuted for this pair) |
+| \|Δ\| ≤ e | **NO VERDICT**, recorded as such, never as a hold |
+
+On the synthetic step only 38 of 4287 nodes change between the two readings, so NO VERDICT is the likely outcome. It is stated in advance.
+
+**12.8 P87b (finding 8), its bands stated separately.**
+- **P87b1 (convergence).** For each parallel row in 2-D and 3-D, the two-grid change of C_f is ≤ 2%.
+- **P87b2 (dimension).** On the same grid family, |C_f(3-D) − C_f(2-D)|/C_f ≤ 0.1%, since the extrusion is exact.
+- **P87b3 (solver).** On the finest grid, |C_f,SU2 − C_f,1-D in-house|/C_f ≤ 0.5%. If P87b1's change on that row exceeds 0.5%, P87b3 is NO VERDICT on that row.
+- **The 10⁻⁸ l-column band is withdrawn.** It is replaced by a statement with no band: the SU2 l column on the converged state is compared with the 1-D PT2 on the same U(y), under the reconstruction of §12.6, and the difference is reported.
+
+**12.9 Labels (finding 9).**
+- **The interval is admissibility, not a derived value.** It is (1/3, 1) in 3-D and (0, 1) in 2-D. The registry no longer counts it, or the fillet limit, as a "new derived" rule value: the first is a constraint on a chosen number, and the second is now superseded at corners by §12.4. D87 therefore adds **no derived value**.
+- **g* = 2/3 stays chosen.** Sensitivity:
+  - wake at ε 0.04: g* = 0.5 and 0.8 change no node;
+  - synthetic step: they change 41 and 108 of 4287 nodes, of which 0.9% and 2.5% change by more than 2%.
+  - So the choice matters on non-1-D fields, at a small share of points.
+- **Objectivity.** |S| is objective, but the root test uses ω through g, so PT2 as a whole is not objective under frame rotation. The objectivity argument for |S| in §4 item 5 is restricted to ν_t's own invariant.
+
+**12.10 What D87 may claim, as revised.**
+- **May claim:**
+  - E87.1-E87.6 (exact);
+  - R1 bit-identity on 29 parallel row-grids;
+  - R2 and R2f bit-identity with the lobe march on 9 witness profiles (6 with a model-stress f, 3 with physical f);
+  - the thin-layer trend as ε²;
+  - on the 2-D fields evaluated (one synthetic step, symmetric wake columns): finite l ≥ 0 that does not depend on evaluation order or tree order;
+  - a complete definition in 2-D, subject to the domain-truncation dependence of §12.5.
+- **May not claim:**
+  - corner convergence;
+  - 3-D evaluation (none was run);
+  - that an SU2 PT2 reproduces the scored principle-c1 (T);
+  - any evidence for the law from P87a-P87d.
+
+### 13. Revision 2 (2026-12-20), after `judge/D87_derivation_rev1.md` (UNSOUND)
+
+§0 is unchanged. Where §4-§12 and this section disagree, this section holds. The rev 1 report found items 2, 3, 7, 8 and 9 met; this section answers its five required changes and its overclaims. The log gains lines C1, W4 (tie count and control) and W4b.
+
+**13.0 Scope of the title (overclaim).** D87's object is PT2 = `principle-pt2`. "A unique, finite mixing length at every point of any steady state" is now claimed only as follows:
+- **2-D:** under the case inputs listed in 13.1 and 13.5, and as an operator on a fixed field (13.2).
+- **3-D:** not evaluated; claimed only as a definition.
+
+Stale text is replaced here:
+- §7's L ≈ 10² is replaced by §12.6's 10²-10³ elements crossed.
+- §8's counts are replaced by the registry note (13.6).
+
+**13.1 Corners come from the continuum geometry (required change 1).**
+- **Rule (chosen).** The wall is the continuum surface of the case's geometry: an analytic shape, CAD, or the tabulated contour with its stated interpolant. This is part of the problem statement, in the same way that which boundaries are walls is; it is not a flow label.
+  - Foot points, normals, principal curvatures and corners are those of that surface.
+  - **A corner is a point where the continuum surface's normal is discontinuous**: the step lip, a trailing edge, the step's foot.
+  - The mesh never defines a corner. A faceted mesh wall is only the discretisation of the surface. Feet are found on the continuum surface (route (a): from the gathered wall geometry).
+- **Why not a mesh criterion.** A mesh rule with no threshold is fork A of the rev 1 report: every facet vertex with a normal jump is a corner. Check C1 makes this concrete on a faceted circular cylinder (circumscribed polygon) with vertices taken as corners:
+
+  | Facets | Share of near-wall points in a vertex fan | Median \|τ̂ − τ̂_continuum\|/τ̂ |
+  |---|---|---|
+  | 32 | 0.180 | 0.195 |
+  | 128 | 0.138 | 0.091 |
+  | 512 | 0.152 | 0.070 |
+
+  The share of points in a vertex fan does not fall with refinement, so fork A does not converge to the smooth-foot definition. It is rejected. With the continuum circle, no point is a corner and τ̂ is finite at all 400 points.
+- **Convergence consequence, stated.** l converges with the mesh to the continuum operator away from corners. At a true corner it converges to the corner definition of §12.4 inside the fan, with the stated jump at the fan's edges.
+- **Case input.** A case that supplies no continuum geometry cannot be run with PT2 until it does. On the bar: the step and the cylinder are analytic, the NACA 4412 has its formula (and a sharp trailing edge, which is a corner), the hill has a polynomial, and the hump has a tabulated contour whose interpolant must be stated.
+- **3-D reference for "one sign".** At a corner foot, the carried traction τ_F (a 2-vector in e_r^⊥ in 3-D) is valid if τ_F(s)·τ_F(d) > 0 on the whole segment, where τ_F(d) is its value at x. That is the reference the code already used in 2-D. At a smooth foot the reference stays τ_w (D85).
+
+**13.2 P87c restated, and the quad rule replaced (required change 2).**
+- **P87c (restated).** PT2 is an operator on a fixed gathered field: identical input bits for node coordinates, U, ∇U, P, f, the wall geometry and τ_w. On such a field its l is bit-identical:
+  - under any renumbering of the nodes and elements;
+  - under any evaluation order;
+  - under any search structure;
+  - under any split of the evaluation among processes.
+- **Not claimed.** SU2 states computed on different partitions are not bit-identical inputs (nodal Green-Gauss sums depend on the partition), and l on them is not claimed bit-identical. The claims "independent of the partition" (§12.1) and "rotation covariant" (§4 item 6′, which fails on the tie set, where a coordinate rule is used) are withdrawn.
+- **Failure attribution.** A P87c failure on a fixed field is an incomplete definition or an implementation fault, and it is attributed with the input bits shown equal.
+- **Quads and hexes** are reconstructed with bilinear Q1 or trilinear Q1 (numerical). That rule does not depend on the numbering. The lowest-index diagonal split of §12.6 is withdrawn. Triangles and tetrahedra stay P1.
+
+**13.3 The pipe's own band (required change 3).**
+- **P87b2** (|C_f,3-D − C_f,2-D|/C_f ≤ 0.1%) applies only to rows that are true extrusions: channel, open channel and Couette, 17 rows.
+- **P87b2-pipe.** For the 6 pipe rows, |C_f,3-D periodic section − C_f,2-D axisymmetric|/C_f ≤ 1%, on each grid.
+  - The two runs discretise the same continuum problem with different meshes. J comes from the continuum circle in both (13.1), not from a fit.
+  - The 1% is **chosen**: half the 2% two-grid criterion. It is not derived. If the larger of the two runs' two-grid changes exceeds 1%, P87b2-pipe is NO VERDICT on that row.
+- **KKH** is a true extrusion; it falls under P87b2.
+
+**13.4 W4 can now fail, and the claims are narrowed (required change 4).**
+- **W4** (wake at ε 0.04) logs the number of borrowed nodes whose nearest roots tie with different (n, t): **1**. Its control (tie rule off, the search structure's first answer, four tree orders) changes l at **0** nodes. On this field the tie therefore does not change l, and W4 by itself could not have detected a bad tie rule. This is reported as such.
+- **W4b** tests the selection rule where it matters: a lattice of roots, 100 query points with exact 4-way ties, 8 tree orders.
+  - Tie rule on: the selected root depends on the order at **0** points.
+  - Control (rule off): it does at **83**.
+  - The tie tolerance 10⁻¹² (relative) is now in the registry.
+- **Withdrawn:** "rotation covariant" for the tie set, and "independent of the partition" (13.2).
+
+**13.5 The period length (required change 5).**
+- **Declared.** A chord nearly parallel to a periodic direction can stay inside the layer up to the cap, which is twice the domain diagonal (numerical). l at such points then depends on the period length chosen for the case, through the cap. That is a case dependence like §12.5's inflow and outflow placement.
+- **Scope.** The cap matters only for chords that meet no wall or free-stream boundary within it. In wall-bounded periodic cases (channel boxes, periodic hill), that requires a chord within about (wall gap)/(cap) radians of the periodic direction.
+- **Coverage.** No log line exercises a wrapping chord. The script wraps in x only; the definition wraps every periodic pair.
+
+**13.6 Registry and ledger.** `constants/drafts/d87_principle_pt2.json`:
+- "corners from the continuum geometry" (chosen), replacing the vertex test;
+- the tie tolerance 10⁻¹² (numerical);
+- Q1 reconstruction for quads and hexes, replacing the diagonal split (numerical);
+- the pipe band (a prediction band, not a rule constant; not listed).
+
+Ledger #126 now says corners come from the continuum geometry, and records C1's fork-A non-convergence.
+
+**13.7 What D87 may claim, as revised.**
+- **May claim:**
+  - E87.1-E87.6;
+  - R1 (29/29);
+  - R2 and R2f (9 witness profiles);
+  - the ε² trend on three analytic thin layers;
+  - on the two prescribed 2-D fields: finite l ≥ 0, independent of evaluation order and tree order;
+  - a selection rule that removes order dependence at exact ties (W4b);
+  - a finite corner value in the continuum;
+  - that vertex-defined corners do not converge on faceted curved walls (C1).
+- **May not claim:**
+  - uniqueness on meshed walls without a continuum geometry;
+  - 3-D evaluation;
+  - partition or renumbering bit-identity of SU2 states;
+  - independence from the period length for near-periodic chords;
+  - corner convergence across the fan's edges;
+  - that an SU2 PT2 reproduces scored principle-c1;
+  - any evidence for the law.
+
+### 14. Text changes for the freeze (2026-12-20), after `judge/D87_derivation_rev2.md` (SOUND WITH LIMITS)
+
+No physics changes. §0 is unchanged.
+
+**14.1 P87c rows and their continuum geometry.** The rows that P87c covers are now named, each with the geometry that §13.1 requires, in the case's units.
+
+| Row | Geometry |
+|---|---|
+| Backward-facing step (Driver & Seegmiller) | Two wall components. Lower: the upstream floor y = H for x < 0, the step face x = 0 for 0 ≤ y ≤ H, and the downstream floor y = 0 for x ≥ 0. Upper: the top wall y = H + h_top, with h_top = 8H (pinned in §15.2). Corners: the convex lip (0, H) and the concave foot (0, 0). No others for the setup of §15.2. |
+| Cylinder | The circle of radius D/2. No corners. |
+| NACA 4412 | The NACA 4-digit formula (m = 0.04, p = 0.4, t = 0.12, thickness on the camber normal), with the closed-trailing-edge coefficient −0.1036 on x⁴. Corner: the trailing edge only. The leading edge is smooth. |
+
+- **Excluded.** The periodic hill and the NASA hump have no stated continuum geometry. For the hump, the tabulated surface is committed (`data/tmr_hump/hump2newtop_noplenumZ409x109.p2dfmt.gz`, `data/hump_greenblatt2006_2dpiv/Coords_backend.dat`), but no interpolant is stated. The wording "no geometry file is under `data/`" is corrected by §15.4. Under §13.1 they cannot be run with PT2, so they are **removed from P87c** until a geometry (with the interpolant, and with the knots stated as smooth or as corners) is committed.
+- **The §6 table** is amended to match.
+- **Corner definition.** "Normal is discontinuous" is read on the committed geometry exactly as written. A geometry given in pieces must state at each knot whether it is a corner. A rounded coefficient must not create one.
+
+**14.2 Withdrawn: universal readings.**
+- The title's universal reading, "a unique, finite mixing length at every point of any steady state", is **withdrawn**. The entry is retitled.
+- §12.10's "a complete definition in 2-D" is **withdrawn**.
+- What stands: the definition gives a finite l ≥ 0 wherever the case supplies its continuum wall geometry and the inputs of §12.5 and §13.5. It has been evaluated only on the prescribed 2-D fields of the script. Nothing is claimed in 3-D beyond the definition.
+
+**14.3 Limits added.**
+- **C1** covers faceted **convex** walls only. Mesh convergence of the corner rule itself (inside the fan and across its edges) is not shown.
+- **Implementation test.** Bit-identity under renumbering (P87c) tests an implementation on a fixed field. It is not evidence about the operator's physics.
+- **A P87b2-pipe FAIL does not localise to the operator.** The two runs differ in mesh, dimension and solver path (axisymmetric against 3-D), so a FAIL may come from any of them.
+- **W4b.** The claims file now also checks the control's count (83 of 100 order-dependent without the rule). Without that check, a control that happened to show 0 would have let the claim pass unnoticed.
+
+### 15. Referee additions before the freeze (2026-12-20), after `referee/D87.md` (CONCUR WITH ADDITIONS)
+
+No physics changes. §0 is unchanged.
+
+**15.1 The KKH crossing node.**
+- **The discrepancy.** On 2 of the 6 KKH row-grids (CP1 n 601 at y = 1.5577, CP2 n 301 at y = 1.8151), §4 item 4's validity rule assigns the first node past the stress zero to the upper wall. The driver assigns it to the lower wall: it applies its crossing-node rule, under which that node joins the lower wall when its |τ| is smaller than that of the node before the zero.
+- **What R1 shows.** R1's 29/29 uses the driver's rule, copied as a 1-D numerical rule. "R1 is assembled from the field definitions" is **withdrawn**. R1 holds with the driver's crossing-node rule at that node and with the field definitions everywhere else.
+- **Which rule SU2 uses.** The SU2 path of PT2 uses **§4 item 4's field rule** (validity on the node values), with no crossing-node branch, which exists only in 1-D. On the two row-grids above, its owner differs from the driver's at one node.
+- **Effect on P87b3.** P87b3 compares SU2 with the 1-D driver on the KKH rows, so its KKH differences can include this one-node owner difference. The effect on C_f is not derived.
+
+**15.2 The step case, pinned (for P87c and, through "same grids and settings", P87d).**
+- **Geometry.** H = 1. The upstream channel is 1 < y < 9 (h_top = 8H). Downstream, 0 < y < 9. The outlet is at x = 50H. This is the in-house setup of `validation/turbmom_rans2d_backstep.py`.
+- **Inflow.** The inflow plane is x = −110H, and **both no-slip walls begin at the inflow plane**. Their start points lie on the domain boundary, and no interior point has them as its foot except along the inflow plane itself.
+- **TMR's symmetry stretch is excluded from P87c.** TMR's grid has a symmetry stretch upstream of the walls, from x = −130H. In that setup the wall-start points are feet for interior points upstream of them, with a singular τ_w there, and neither the smooth-foot rule nor the corner rule covers them.
+
+**15.3 Frozen predictions.** These replace the §6 table rows, which are marked superseded. They quote §12.7, §12.8, §13.2, §13.3 and §14.3. The object is PT2 = `principle-pt2`: §4 as amended by §12-§15, constants of `principle-c1`, g* = 2/3, the 1% levels, and the numerical rules of `constants/drafts/d87_principle_pt2.json`.
+
+| ID | Statement | Pass / fail / no verdict | Uncertainties (separate) |
+|---|---|---|---|
+| P87a | One implementation of PT2, called by the 1-D drivers with their own operators (crossing-node rule of the driver in 1-D, §15.1): every parallel-row C_f bit-identical to the committed principle-c1 logs; every marched and similarity cell identical to R117's L column (69 cells identical to T; S:mix0, S:mix0.6, S:mix0.9, S:wall_jet, ym:wall_jet equal to L) | pass: all bit-identical; any difference is an implementation fault | prediction none; numerical none |
+| P87b1 | For each of the 26 parallel rows in 2-D and 3-D (SU2, route (a)): two-grid change of C_f ≤ 2% | pass ≤ 2% | numerical: the criterion itself |
+| P87b2 | True extrusions (channel, open channel, Couette, KKH; 20 rows): \|C_f(3-D) − C_f(2-D)\|/C_f ≤ 0.1% on the same grid family | pass ≤ 0.1% | numerical |
+| P87b2-pipe | 6 pipe rows: \|C_f(3-D periodic section) − C_f(2-D axisymmetric)\|/C_f ≤ 1% on each grid (chosen: half the two-grid criterion), with J from the continuum circle | pass ≤ 1%; NO VERDICT if the larger two-grid change of the two runs exceeds 1%; a FAIL does not localise to the operator (§14.3) | numerical |
+| P87b3 | Finest grid: \|C_f,SU2 − C_f,1-D in-house\|/C_f ≤ 0.5%, with SU2 using §4 item 4's field owner rule (§15.1) | pass ≤ 0.5%; NO VERDICT on a row whose P87b1 change exceeds 0.5% | numerical: solver-to-solver |
+| P87c | On a fixed gathered field (identical input bits), PT2's l is bit-identical under renumbering, evaluation order, search structure and split of the evaluation (an implementation test, §13.2, §14.3). On every state SU2 visits on the 26 parallel rows and on the step (setup §15.2), the cylinder and the NACA 4412 (geometry §14.1), l is finite and ≥ 0 at every node | pass: no exception | none (definition) |
+| P87d | Step (setup §15.2), same grids and settings for both: Δ = x_r(PT2) − x_r(PT2-B), with e the larger two-grid change of the two runs | Δ > e holds (consistent with A85.8); Δ < −e fails (A85.8 refuted for this pair); \|Δ\| ≤ e NO VERDICT, recorded as such, likely | prediction: sign only, conditional on A85.8 (#120); numerical e; no measurement involved |
+
+- **P87b2 row count corrected.** §13.3 counted the extrusions as 17 and then put KKH under P87b2. With KKH the count is **20** (17 + 3 KKH), and the pipe is the remaining 6.
+- **P87a-P87c** test the implementation and R11's dimension check against L, not the law.
+- **P87d** tests the direction of A85.8. None of P87a-P87d is evidence for the law.
+
+**15.4 Hump wording corrected.** The TMR hump surface (`data/tmr_hump/hump2newtop_noplenumZ409x109.p2dfmt.gz`) and Greenblatt's 2-D PIV coordinates (`data/hump_greenblatt2006_2dpiv/Coords_backend.dat`) are committed. What is missing is a stated interpolant, and a statement of which knots are corners. The hump stays out of P87c until both are committed. For the hill, no continuum geometry is stated in D87.
 ## D88 (2026-12-20). Which assumption breaks when the frozen principle-c1 under-predicts the Superpipe friction factor by 3.3-5.8%, growing with Re_τ (R118 §11)? A DIAGNOSIS, paper first. No fix and no refit is proposed; a refit is a versioned owner event. Helper session `claude/d88-superpipe-diagnosis`. Status: REVISION 1 (§2) after judge rev 0 UNSOUND, text only (`judge/D88_derivation.md`); §0 frozen at 8f89604 before any diagnostic was computed. R118's verdict stands unchanged. May claim: numerics are not the cause; c1 is within +0.8% to +1.4% of the pipe DNS at Re_τ 6008 and 12055; the Superpipe λ is about 4-5% above that DNS at matched Re_τ (post-hoc reading, not a frozen rival), with the gap at y⁺ ≥ 100; the outer shape from η 0.15 to 0.5 is flat; the core is a constant −0.25% of λ. Open: R1, R1′, R5b, R4 (partial at 23 and 26), and the shares of B and the outer factor.
 
 ### §0. Rivals and their predicted signatures (frozen before computing)

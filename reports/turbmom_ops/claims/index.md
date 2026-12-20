@@ -25,6 +25,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D84](D84.json) | partial: missing Judge DERIVATION rev1 SOUND WITH LIMITS (judge/D84_derivation_rev1.md); fixes 1-7 applied in D84 §12. The theorem (D84.T), the near-wall orders (E84.4b), the structural absence of diffusion coefficients from homogeneous states and the RDT-blocking reason are paper arguments; A84.1 is checked on two witnesses only; F4 is restricted to Rotta + IP members and checked algebraically, not solved at a wall; F3a has no solved standard member; Hunt-Graham blocking, inhomogeneous-shear RDT and flux realizability are not covered; the RNG constants are recalled, not read. Judge rev2 SOUND WITH LIMITS (judge/D84_derivation_rev2.md), fixes 1-6 in D84 §13 (F4 at paper level; wall-reflection members not covered; SSG and TCL undecided; joint sigma*=sigma family on one grid only). Second-opinion judge pending. | 0 | 8 | 3 | 3 | 1 | 0 | 0 / 0 / 0 |
 | [D85](D85.json) | partial: missing paper rows (fork of section 11.4, finding A-1, Part B mechanism and the R3 argument on nonlinear maps) are checked only by the judge; A9 is a witness on one profile per layer type, not the drivers' states; bit-identity of driver outputs is an implementation duty; the wall jet in Part B is not computed; P2-P6 withdrawn in revision 1; item 7a off the chord is OPEN (section 12.3); A9 shows edges and b+- agree, not an independent evaluation of the length formula; A5m withdrawn (cannot fail); P3rA withdrawn to OPEN; reading B's 2-D forks are pinned at GATE (section 12.9 item 5) | 0 | 18 | 14 | 0 | 14 | 2 | 0 / 0 / 9 |
 | [D86](D86.json) | partial: missing paper rows (E86.2 sign arguments, E86.4, E86.5 zero-number argument, the answer to section 0 (i), the wall-jet section 8) are checked only by the judge; E86.6 is a witness on given profiles, not the drivers' states; P86a (bit identity) is an implementation test with no band; the round jet has no non-held-out measured profile; amendment 1: the A67 transfer (A86.2') and the rival table's U column (Gaussian proxy shape) are checked only by the judge; P86d's other rows (round jet, wake, boundary layers) are stated in the entry, one row is in this file | 0 | 8 | 6 | 3 | 5 | 6 | 2 / 1 / 3 |
+| [D87](D87.json) | partial: missing paper rows (E87.2 proof, E87.6, the candidate selections of sections 4 and 12) are checked only by the judge; R2, R2f and W1-W4 are witnesses on given profiles and prescribed fields, not solver states; no 3-D field evaluation; predictions P87a-P87d are added once frozen | 0 | 3 | 14 | 2 | 3 | 0 | 0 / 0 / 0 |
 | [D88](D88.json) | partial: missing T1 per-survey consistency, T2 region shares, T4' outer flatness and core share, R4 jumps and the c1-vs-DNS lambda are stated in the entry and the log but not each listed here; E88.1-E88.4 are paper rows checked by the judge only; the literature readings of §1.4 item 6 are not claims; T2 does not close (residual 0.015-0.050 in U_b+, D88 §2.3); c1 U_CL+ is unconverged and quoted nowhere | 0 | 0 | 0 | 2 | 7 | 6 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
@@ -421,6 +422,33 @@ lemmas. Read the `paper` column and the coverage column first.
 | D86.T1 | conditional | numeric | no | Closure's temporal similarity solution: R = S(c' = 2c - 1)/S(c) = 1.6255 (n 1e5 and 4e5). |
 | D86.T2 | conditional | numeric | no | Closure's spatial similarity solution at r 0.6 and 0.9, two tolerances: R 1.6246-1.6254. |
 | D86.P86b3 | prediction | pass | yes | P86b'': S_LEA/S_today in [1.614, 1.635] on S:mix0.6 and S:mix0.9 (the entry widens this by the measured ratio error e_R, worst 1.549-1.700, before calling a failure). |
+
+## D87
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D87.E1a | exact | symbolic | yes | E87.1: for traceless 2x2 A, sigma1^2 + sigma2^2 = (/S/^2 + /omega/^2)/2. |
+| D87.E1b | exact | symbolic | yes | E87.1: (sigma1 sigma2)^2 = ((/S/^2 - /omega/^2)/4)^2; hence sigma1 +- sigma2 = max/min(/S/, /omega/) and g = min(W_k, 1/W_k). |
+| D87.E1n | exact | numeric | no | E87.1 numeric witness on 1e5 random matrices. |
+| D87.E2 | exact | paper | no | E87.2: for incompressible irrotational strain in 3-D, g <= 1/3, equality for diag(2,-1,-1); so g* in (1/3, 1) separates irrotational strain from shear-dominated motion. |
+| D87.E2n | exact | numeric | no | E87.2 numeric witness: max g over 2e5 random symmetric traceless 3x3 below 1/3. |
+| D87.E3 | exact | numeric | no | E87.3: with v_x = 0 the right singular vector's tilt from the cross-layer normal satisfies cos 2 theta = g. |
+| D87.E4 | exact | numeric | no | E87.4: sqrt(2 S:S) == /dU/dy/ and g == 1 (0 at dU/dy = 0) bit for bit for parallel gradients. |
+| D87.E5 | exact | symbolic | yes | E87.5: fillet limit of the area-weighted traction at a sharp convex corner is (1/d) int s f ds (wall term dropped). |
+| D87.E6 | exact | paper | no | E87.6: adding a finite bound never lengthens the harmonic combination; hence l_PT2 <= l_B on chords with walls at both ends, on a fixed state. |
+| D87.R1 | exact | numeric | no | R1: PT2 on the 1-D chord of the parallel rows (field owner rule, carried traction, area Jacobian with cap, stream test, bounds), with the driver's crossing-node rule copied as a 1-D numerical rule at the first node past a stress zero (D87 §15.1), is bit-identical to the driver's l with equal owners on 29 of 29 row-grids. Without that rule, the field rule differs from the driver at one node on CP1 n601 and CP2 n301. |
+| D87.R2 | exact | numeric | no | R2: PT2 equals march.geometry with sigma.edges(anchor='lobe') bit for bit on six witness profiles, each with a model-stress forcing f that exercises the momentum-quiet test (rev 1); a witness, not the drivers' states. |
+| D87.W1 | exact | numeric | no | W1: 2-D extrusions of a two-wall channel and KKH CP1: column l agrees with the driver within rounding of the ray quadrature. |
+| D87.W2 | conditional | numeric | no | W2: thin layers (wake in co-flow, plate layer, mixing layer r 0.6): max /l_2D - l_1D//max l_1D at eps 0.02 below 0.4%, falling about as eps^2. |
+| D87.W3a | exact | numeric | no | W3: on the synthetic step (4287 nodes) l is finite and >= 0 everywhere and order-independent. |
+| D87.W3b | exact | numeric | no | W3: l_PT2 <= l_B on every node whose chord ends at walls on both sides. |
+| D87.A1 | assumption |  | no | A87.1 (#124): a not-shear-dominated, momentum-quiet chord stretch is a stream (reading A). |
+| D87.A2 | assumption |  | no | A87.2 (#125): non-roots take the cross-layer direction of the nearest root. |
+| D87.A3 | assumption |  | no | A87.3 (#126): fillet limit at sharp convex corners, largest one-sided /tau_w/ as denominator, min(J, 1). |
+| D87.R2f | exact | numeric | no | R2f: the three W2 analytic columns at eps 0.04 with the physical forcing f = u u_x + v u_y: PT2's 1-D chord reading equals the lobe march bit for bit. |
+| D87.W4 | exact | numeric | no | W4/W3: with the lexicographic nearest-root tie rule, l is bit-identical when the root tree is built in other orders (wake with ties; synthetic step). |
+| D87.W4b | exact | numeric | no | W4b: on a lattice of roots with exact 4-way ties, the lexicographic tie rule makes the selected root independent of the tree order (0 of 100 points), while the no-rule control does not (83 of 100). |
+| D87.C1 | exact | numeric | no | C1: with mesh vertices taken as corners, the share of near-wall points of a faceted cylinder lying in a vertex fan does not fall with refinement (32-512 facets); the rejected fork A does not converge. |
 
 ## D88
 
