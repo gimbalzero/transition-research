@@ -114,3 +114,8 @@ Owner order: the three reference models only; no rule of ours is run on any B1D 
 - **D9. Units run before the tolerance change** (channel Re_tau 186 and 2004, three models) used the stricter stop
   (estimated remaining error 1e-4 for G1 to G3, 3e-6 drift before it) and the path check; later units use 5e-4 and no path
   check for half-domain flows. Re-running them changes no row outcome beyond the stated tolerance.
+- **D10. Geometric extrapolation of the pseudo-time decay.** The segregated flow-turbulence iteration converges
+  geometrically but slowly on the finer grids (ratio 0.7-0.95 per 1000 iterations). With the force frozen for four chunks,
+  successive changes of U_b and the wall shears with a stable ratio r (0.1 < r < 0.985) and a correction below 5e-3, the
+  limit x + d r/(1-r) is reported (flag `aitken`, raw values kept). Check: channel Re_tau 934 SST G2 gives 19.68258 with
+  7 chunks against 19.68360 (0.005%) from 20 chunks run to a 1e-4 stop. Units finished before D10 were run to the plain stop.

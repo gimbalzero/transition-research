@@ -555,7 +555,7 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
         prof = dict(init)
         prof["wedge"] = dim == 3 and sp["axisym"]
     write_restart(wd / "restart.csv", wd / "restart.csv", prof)
-    hist, prev, drifts = [], None, []
+    hist, prev, drifts, series, okh = [], None, [], [], []
     ub_t = sp["ub_target"]
     cfl_cap = cfl
     for ic in range(max_chunks):
@@ -594,8 +594,28 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
             est = drift * rho / (1.0 - rho)       # remaining error if the decay stays geometric
         if drift is not None and ok_ub and (drift < tol / 5.0 or (drift < 1e-4 and est is not None and est < tol)):
             break
-        if ub_t is not None and sp["theta"] is None:
-            Gc = Gc * ratio ** 1.0        # U_b ~ G^0.55: gain 1 keeps the loop monotone (1.6 oscillated by +-0.2%)
+        # geometric (Aitken) extrapolation of the slow pseudo-time decay: with the force frozen for four chunks and a stable
+        # ratio of successive changes (0.1 < r < 0.985, drifting by < 0.04), the limit x + d r / (1 - r) is reported
+        keys = ["ub"] + [k for k in out if k.startswith("tau_")]
+        okh.append(ok_ub)
+        series.append([out[k] for k in keys])
+        if len(series) >= 5 and all(okh[-4:]) and theta_ctrl is None:
+            S = np.array(series[-5:])
+            D = np.diff(S, axis=0)
+            if np.all(np.abs(D[:-1]) > 0):
+                r = D[1:] / D[:-1]
+                scale = np.array([sp["u_ref"]] + [max(abs(v), 1e-12) for v in S[-1, 1:]])
+                if (np.all((r[-1] > 0.1) & (r[-1] < 0.985)) and np.all(np.abs(r[-1] - r[-2]) < 0.04)
+                        and np.all(np.abs(r[-2] - r[-3]) < 0.06)):
+                    xinf = S[-1] + D[-1] * r[-1] / (1.0 - r[-1])
+                    if np.all(np.abs(xinf - S[-1]) / scale < 5e-3):
+                        for k, v, v0 in zip(keys, xinf, S[-1]):
+                            out["raw_" + k] = float(v0)
+                            out[k] = float(v)
+                        out["aitken"] = True
+                        break
+        if ub_t is not None and sp["theta"] is None and not ok_ub:
+            Gc = Gc * ratio ** 1.0        # U_b ~ G^0.55: gain 1 keeps the loop monotone (1.6 oscillated by +-0.2%); frozen inside 5e-4
         prev = out
     else:
         out["unconverged"] = True
