@@ -106,3 +106,24 @@ at most eight reductions). `Re_theta = int f(1-f) deta / K`, `H = int(1-f) / int
 
 Clarification added after the first comparison of the two codes: "m=1" was not written in the annulus and
 curved-channel lines of section 6. Sections 1 to 4 already give the operator; a flow solved in `r` uses `m = 1`.
+
+## 8. Choices made where SPEC.md and design section 6 are silent (for the judge)
+Each was made before any wall-bounded or transitional row was solved (none has been). "Effect" says whether it can move a scored number.
+
+| # | choice made | alternative | effect |
+|---|---|---|---|
+| 1 | Supersonic energy equation: no k diffusion, and no 2/3 rho k in the stress (as SU2) | heat flux with `(mu + sk mu_t) dk/dr` and the 2/3 rho k term (compressible TMR form) | yes, F6 with k-omega and SST; size not measured |
+| 2 | Supersonic S-A: the nu~ equation has no density, with local `nu` (as SU2) | the density-weighted form with density-gradient terms | yes, F6 S-A; not measured |
+| 3 | SST cross-diffusion floor `CD >= 1e-20` (SU2 V1994) | `1e-10` (TMR's text for SST-V) | yes where F1 < 1; not measured |
+| 4 | SST smooth wall: the exact near-wall asymptote `om = 6 nu/(be1 d^2)` | SU2's `60 nu/(be1 d1^2)` at the wall node | no in the grid limit; differs from SU2 on a given mesh |
+| 5 | SST production of omega `al rho W^2`, unlimited (SU2 V1994) | `al rho P_k/mu_t` with the limited `P_k` (the 2003 form) | yes where the k-production limiter acts |
+| 6 | Rough S-A: `f_v2` uses `nt/nu` without the `0.5 ks/d` shift of `chi` (SU2/TMR) | the shifted `chi` in `f_v2` too | yes, F5 S-A; not measured |
+| 7 | Start: omega raised to `6 nu/(beta d^2)` below the height where `nu_t = nu` | `om = k/nu_t` literally (tends to zero at the wall) | only the path of the iteration, unless a case has two solutions |
+| 8 | Start of the rotating channel's half domain: rms of the two walls' friction velocities | mean, or one wall's value | as 7 |
+| 9 | Start of the sink flow: layer thickness `10 theta` from the reference Re_theta | the thickness of a first solution | as 7 |
+| 10 | Start where a Couette-Poiseuille wall has no reference value: the other wall's | half of it, or a force-balance estimate | as 7 |
+| 11 | A start is "unconverged" when the iteration fails on two grid levels in a row | keep doubling to 25600 whatever happened on coarser levels | could turn an "unconverged" into a value |
+| 12 | Sink flow: omega decays to a floor of `1e-7 U_e/L` in place of zero (numerical; `solver_verification.md`) | no floor (fails on the doubled domain), or a logarithmic variable | none found: see the measured table |
+| 13 | Sink flow: the doubled domain is solved starting from the converged solution | a fresh solve on the wide domain (fell to the laminar solution in one trial) | can decide "unconverged" |
+| 14 | Rough k-omega and SST: `u_tau` of a wall from the resultant wall stress of all momentum components | the axial component only | none in these rows (the swirl is zero in the wall frame) |
+| 15 | Transitional rows: rough channel with both walls rough, `bulk` = mean over the half height from the zero-plane | bulk over the physical height, which the data do not give | part of the measure's definition |
