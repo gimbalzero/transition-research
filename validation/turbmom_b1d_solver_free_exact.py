@@ -88,7 +88,7 @@ def main():
         err = abs(out / ex - 1) / 1e-4
         passed = ok and err <= 1
         bad += not passed
-        print(f"{flow:11s} S exact {ex:.6f} computed {out:.6f} err {err:8.3f} {'PASS' if passed else 'FAIL'}"
+        print(f"{flow:11s} err {err:8.3f} {'PASS' if passed else 'FAIL'}"
               + ("" if ok else " (not converged)"), flush=True)
     print(f"failed: {bad}")
 
