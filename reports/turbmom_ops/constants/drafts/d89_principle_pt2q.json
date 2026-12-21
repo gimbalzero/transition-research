@@ -1,0 +1,48 @@
+{
+ "label": "D89 principle-pt2q (DRAFT, paper only, revision 1)",
+ "note": "Draft registry for D89 (judge/D89_derivation_rev1.md required change 3). In constants/drafts/ because principle-pt2q has no code path yet. Counts: fitted 7 (principle-c1's six, disclosed in constants/principle.json, plus c_q); chosen 5 structural choices listed below. Nothing is labelled derived or measured.",
+ "entries": [
+  {
+   "name": "principle-c1 (kappa 0.401, A 25.2, p 0.639, q 0.352, c 1.118, D's form)",
+   "value": null,
+   "class": "fitted",
+   "source": "constants/principle.json; six fitted constants, unchanged"
+  },
+  {
+   "name": "c_q",
+   "value": 1.88,
+   "class": "fitted",
+   "source": "Hoyas-Jimenez channel Re_tau 550, mean of 4(w_rms^2 - v_rms^2)/|<uv>| over 0.2 <= y/h <= 0.7, by the calibration rule committed at 36248a5 before the value (D89 sections 5-6); prediction interval 1.74-3.51 (Re_tau 180/950/2000 windows and the near-wall window 30 <= y+ <= 0.2h at Re_tau 550); through the model identity nu_t|U'| = |<uv>|"
+  },
+  {
+   "name": "added tensor adj(S) (cofactor of the raw symmetric velocity gradient)",
+   "value": null,
+   "class": "chosen",
+   "source": "D89 section 10 R1: planar invisibility for raw S in compressible form; Q and T3 rejected (judge D89 report 1 findings 1, 3)"
+  },
+  {
+   "name": "strain only, no rotation term (adj(S) rather than T4)",
+   "value": null,
+   "class": "chosen",
+   "source": "A89.3; the duct fixes only c_3 - c_4"
+  },
+  {
+   "name": "normalisation nu_t/|S| with |S| = sqrt(2 S:S)",
+   "value": null,
+   "class": "chosen",
+   "source": "D89 section 3; makes the added stress of order nu_t |S|"
+  },
+  {
+   "name": "zero where |S| = 0",
+   "value": null,
+   "class": "chosen",
+   "source": "D89 section 6 rule statement"
+  },
+  {
+   "name": "evaluation as explicit cofactors (not S^2 - I1 S + I2 I)",
+   "value": null,
+   "class": "chosen",
+   "source": "judge D89 rev1 finding 1: bit-identity of planar rows holds only for explicit cofactors"
+  }
+ ]
+}
