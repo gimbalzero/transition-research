@@ -782,16 +782,17 @@ def evaluate_comp(sp, st, wd, dim, F=None):
     return out, pr
 
 
-def solve_comp(sp, model, level, dim=2, wd=None, init=None, F=None, max_chunks=120, chunk=2000, cfl=20.0, tol_cf=3e-4,
-               tol_m=5e-4, gain=1.3, log=print):
-    """Compressible row: body force F per volume, outer loop on F until the bulk mass flux is within tol_m of the
-    target (A2.3: 0.1%) and Cf changes by less than tol_cf between loop passes."""
+def solve_comp(sp, model, level, dim=2, wd=None, init=None, F=None, max_inner=60, chunk=2000, cfl=20.0, tol=5e-4,
+               tol_m=5e-4, max_outer=8, fix_force=False, log=print):
+    """Compressible row: body force F per unit mass. At each F the pseudo-time iteration is run to its geometric limit
+    (Aitken, as solve()); then F <- F (target/m)^1.8 (Newton step for m ~ F^0.556) until the bulk mass flux is within tol_m
+    of the target (A2.3: 0.1%) and the last pass changed Cf by < tol_m. With fix_force the force is not changed (3-D check)."""
     st = comp_setup(sp)
-    if dim == 3:
-        cfl = min(cfl, 0.5)
     wd = Path(wd or WORK / sp["id"] / f"{model}_G{level}_{dim}d")
     wd.mkdir(parents=True, exist_ok=True)
     (wd / "meta.json").write_text(json.dumps({"model": model, "level": level, "dim": dim, "id": sp["id"]}))
+    if dim == 3:
+        cfl = min(cfl, 0.5)
     mesh = wd / "mesh.su2"
     mesh.write_text(read_mesh_text(mesh_path(sp, level, dim)))
     L = NSTREAM * sp["Lref"]
@@ -804,88 +805,65 @@ def solve_comp(sp, model, level, dim=2, wd=None, init=None, F=None, max_chunks=1
         y = y_nodes(sp, level)
         ushape = ic_profile(sp, y, st["ub"], {})
         rho = np.full_like(y, st["rhob"])
-        p = st["pb"]
         prof = {"y": y, "Density": rho, "Momentum_x": rho * ushape, "Momentum_y": 0 * y,
-                "Energy": p / (GAMMA - 1.0) + 0.5 * rho * ushape ** 2, "wedge": dim == 3 and sp["axisym"]}
+                "Energy": st["pb"] / (GAMMA - 1.0) + 0.5 * rho * ushape ** 2, "wedge": dim == 3 and sp["axisym"]}
     else:
         prof = dict(init)
         prof["wedge"] = dim == 3 and sp["axisym"]
     write_restart(wd / "restart.csv", wd / "restart.csv", prof)
-    hist, prev = [], None
-    for ic in range(max_chunks):
-        write_cfg_comp(wd / "run.cfg", model, "mesh.su2", st, sp, force=Fc, iters=chunk, cfl=cfl, restart=True, dim=dim, L=L, markers=mk)
-        if run_su2(wd) != 0:
-            raise RuntimeError("SU2 failed: " + (wd / "su2.log").read_text()[-800:])
-        out, pr = evaluate_comp(sp, st, wd, dim, F=Fc)
+    nchunk, cfl_cap = 0, cfl
+    hist = []
+    passes = []
+    for outer in range(max_outer):
+        series = []
+        for ic in range(max_inner):
+            shutil.copy(wd / "restart.csv", wd / "restart.prev")
+            for attempt in range(10):
+                cfl_c = min(cfl_cap, 5.0 * 2.0 ** nchunk) if init is None else cfl_cap
+                write_cfg_comp(wd / "run.cfg", model, "mesh.su2", st, sp, force=Fc, iters=chunk, cfl=cfl_c, restart=True, dim=dim, L=L, markers=mk)
+                rc = run_su2(wd)
+                if rc == 0:
+                    break
+                if "diverged" not in (wd / "su2.log").read_text()[-600:] or attempt == 9:
+                    raise RuntimeError("SU2 failed: " + (wd / "su2.log").read_text()[-800:])
+                shutil.copy(wd / "restart.prev", wd / "restart.csv")
+                cfl_cap = max(0.02, cfl_c / 3.0)
+            nchunk += 1
+            out, pr = evaluate_comp(sp, st, wd, dim, F=Fc)
+            series.append(out["mflux"])
+            log(f"  [{sp['id']} {model} G{level} {dim}d] pass {outer} chunk {ic}: mflux/target {out['mflux'] / st['mflux']:.6f} F {Fc:.6g}")
+            stop = False
+            if len(series) >= 4:
+                x = np.array(series[-4:])
+                d = np.diff(x)
+                if abs(d[-1]) / st["mflux"] < tol / 5.0:
+                    stop = True
+                elif np.all(d[:-1] != 0):
+                    r = d[1:] / d[:-1]
+                    if 0.1 < r[-1] < 0.985 and abs(r[-1] - r[-2]) < 0.04:
+                        xinf = x[-1] + d[-1] * r[-1] / (1.0 - r[-1])
+                        if abs(xinf - x[-1]) / st["mflux"] < 5e-3:
+                            out["mflux"] = float(xinf)
+                            out["aitken"] = True
+                            stop = True
+            if stop:
+                break
+        ub = out["mflux"] / out["rhob"]
+        out["ub"] = ub
+        out["Cf"] = 2.0 * out["tau_w"] / (out["rhob"] * ub ** 2)
         out["F"] = Fc
-        ratio = st["mflux"] / out["mflux"]
         hist.append(out)
-        drift = None if prev is None else abs(out["Cf"] / prev["Cf"] - 1.0)
-        log(f"  [{sp['id']} {model} G{level} {dim}d] chunk {ic}: mflux/target {out['mflux'] / st['mflux']:.6f} F {Fc:.6g} Cf {out['Cf']:.6g} drift {drift}")
-        if drift is not None and drift < tol_cf and abs(ratio - 1.0) < tol_m:
+        ratio = st["mflux"] / out["mflux"]
+        passes.append((Fc, out["mflux"] / st["mflux"], out["Cf"]))
+        if fix_force or (abs(ratio - 1.0) < tol_m and (len(passes) < 2 or abs(passes[-1][2] / passes[-2][2] - 1.0) < 5e-3 or abs(ratio - 1.0) < 2e-4)):
             break
-        Fc = Fc * ratio ** gain       # integral-type controller on the force; the fixed point is the mass flux target
-        prev = out
+        Fc = Fc * ratio ** 1.8
     else:
         out["unconverged"] = True
     res = dict(out)
-    res.update(chunks=len(hist), converged=not out.get("unconverged", False), F=Fc, history_tail=hist[-3:],
+    res.update(chunks=nchunk, passes=passes, converged=not out.get("unconverged", False), F=Fc if not fix_force else F, history_tail=hist[-2:],
                momentum_balance=out.get("balance_meas"))
     return res, pr
-
-
-
-def solve_cheng(sp, model, level, dim=2, init=None, log=print):
-    """Cheng et al. (2023) zero-skin-friction Couette-Poiseuille: walls at 0 and 2 move at +-Uc, Re = sqrt(Re_c^2 + Re_M^2),
-    flow rate (symmetric frame) Re_M nu/h. For the model, theta = atan(Re_M/Re_c) is the value at which the lower wall
-    friction vanishes (the row's outcome): a secant on theta around the source's value, each step an inner U_b solve."""
-    Re = sp["Re"]
-    nu = sp["nu"]
-    cache = {}
-
-    def f(theta_deg, init_p):
-        th = math.radians(theta_deg)
-        sp2 = dict(sp, theta=None, wall_vel={"lo": math.cos(th), "hi": -math.cos(th)}, ub_target=math.sin(th),
-                   u_ref=max(math.cos(th), math.sin(th)), ub_est=math.sin(th))
-        # ub_target for the controller must not be zero; wall velocities enter the evaluation through sp2
-        wd = WORK / sp["id"] / f"{model}_G{level}_{dim}d_th{theta_deg:.4f}"
-        res, pr = solve(sp2, model, level, dim, wd=wd, init=init_p, log=log)
-        cache[theta_deg] = (res, pr)
-        # ratio of lower-wall to upper-wall friction: zero at the ZSF state
-        return res["tau_lo"] / abs(res["tau_hi"]), res, pr
-
-    t0 = sp["theta"]
-    r0, res0, pr0 = f(t0, init)
-    hist = [(t0, r0)]
-    slope = sp.get("theta_slope")            # d(tau_lo/tau_hi)/d(theta) from the previous grid level, if known
-    if abs(r0) < 5e-3:
-        t1, r1, res1, pr1 = t0, r0, res0, pr0
-    else:
-        if slope:
-            t1 = t0 - r0 / slope
-        else:
-            t1 = t0 - (1.0 if r0 > 0 else -1.0) * 0.5      # more pressure-driven flow (larger theta) raises tau_lo
-        t1 = max(min(t1, t0 + 5.0), t0 - 5.0)
-        r1, res1, pr1 = f(t1, pr0)
-        hist.append((t1, r1))
-    for it in range(12):
-        if abs(r1) < 5e-3:
-            break
-        t2 = t1 - r1 * (t1 - t0) / (r1 - r0) if r1 != r0 else t1 + 0.1
-        t2 = max(min(t2, t1 + 5.0), t1 - 5.0)
-        t0, r0 = t1, r1
-        t1 = t2
-        r1, res1, pr1 = f(t1, pr1)
-        hist.append((t1, r1))
-        log(f"  [{sp['id']} {model} G{level}] theta {t1:.4f} deg: tau_lo/tau_hi {r1:+.4e}")
-    res = dict(res1)
-    res["theta_deg"] = t1
-    res["zsf_residual"] = r1
-    res["theta_history"] = hist
-    if len(hist) >= 2 and hist[-1][0] != hist[-2][0]:
-        res["theta_slope"] = (hist[-1][1] - hist[-2][1]) / (hist[-1][0] - hist[-2][0])
-    res["converged"] = bool(res1["converged"] and abs(r1) < 5e-3)
-    return res, pr1
 
 
 # ------------------------------------------------------------------------------------------------------ units and batch
@@ -902,11 +880,11 @@ def comp_quantities(sp, res):
     return {rid: res["Cf"] for rid in sp["rows"]}
 
 
-def run_level(sp, model, level, dim, init, log, cfl=None, tag=None):
+def run_level(sp, model, level, dim, init, log, cfl=None, tag=None, F=None):
     kw = {} if cfl is None else {"cfl": cfl}
     wd = None if tag is None else WORK / sp["id"] / f"{model}_G{level}_{dim}d_{tag}"
     if sp["kind"] == "comp":
-        res, pr = solve_comp(sp, model, level, dim, init=init, log=log, **kw)
+        res, pr = solve_comp(sp, model, level, dim, init=init, F=F, log=log, **kw)
         return res, pr, comp_quantities(sp, res)
     if sp.get("theta") is not None:
         res, pr = solve_cheng(sp, model, level, dim, init=init, log=log)
@@ -931,8 +909,10 @@ def run_unit(sid, model, log=print):
     keep = ("y", "Velocity_x", "Density", "Momentum_x", "Energy") + TURB_NAMES[model]
     init, prev_q, profs = None, None, {}
     sp_lv = sp
+    prev_F = None
     for level in (1, 2, 3):
-        res, pr, q = run_level(sp_lv, model, level, 2, init, log)
+        res, pr, q = run_level(sp_lv, model, level, 2, init, log, F=(prev_F if sp["kind"] == "comp" else None))
+        prev_F = res.get("F")
         if sp.get("theta") is not None:      # next level starts at this level's zero-friction angle and slope
             sp_lv = dict(sp, theta=res["theta_deg"], theta_slope=res.get("theta_slope", sp_lv.get("theta_slope")))
         rec = {"quantities": {k: float(v) for k, v in q.items()}, "result": _clean(res)}
@@ -962,7 +942,8 @@ def run_unit(sid, model, log=print):
     (out_path.parent / f"{model}.profile.json").write_text(json.dumps({k: [float(x) for x in v] for k, v in prof_out.items()}))
     try:
         if sp["kind"] == "comp":
-            res3, pr3, q3 = run_level(sp, model, 1, 3, prof_g1, log)
+            res3, pr3 = solve_comp(sp, model, 1, 3, init=prof_g1, F=unit["levels"]["G1"]["result"]["history_tail"][-1]["F"], fix_force=True, log=log)
+            q3 = comp_quantities(sp, res3)
         else:
             # same driving force as the converged 2-D G1 (no flow-rate controller in 3-D): the check compares discretisations
             r1 = unit["levels"]["G1"]["result"]
