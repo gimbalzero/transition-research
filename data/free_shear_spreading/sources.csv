@@ -15,9 +15,9 @@ plane_wake,Mehta,WeygandtMehta1989,S_WM,,1,"JIAA TR-95 figs 3-4 (stations_mean.d
 plane_wake,Wygnanski,WCM1986_table2,S_W,,1,"JFM 168 table 2 (table2.csv)",every unforced generator; forced rows excluded
 round_wake,George,JohanssonGeorgeGourlay2003_disk,S,0.679,1,"Phys. Fluids 15 (thesis paper 5); S=1.375a/(3b)",disk wake
 round_wake,George,JohanssonGeorgeGourlay2003_DNS,S,0.267,1,"same paper",temporal DNS; exact small-deficit conversion
-mixing_r0,Tollmien,Tollmien1926,sigma0,11.8,0,"Birch & Eggers 1973 table 1 p.29",only one profile used
+mixing_r0,Tollmien,Tollmien1926,sigma0,11.8,1,"Birch & Eggers 1973 table 1 p.29",B&E: only one profile used
 mixing_r0,Cordes,Cordes1937,sigma0,12.0,1,"Birch & Eggers 1973 table 1 p.29",
-mixing_r0,Reichardt,Reichardt1942,sigma0,13.5,0,"Birch & Eggers 1973 table 1 p.29",B&E: very high value
+mixing_r0,Reichardt,Reichardt1942,sigma0,13.5,1,"Birch & Eggers 1973 table 1 p.29",B&E: very high value
 mixing_r0,LiepmannLaufer,LiepmannLaufer1947_a,sigma0,11.0,1,"Birch & Eggers 1973 table 1 p.29",
 mixing_r0,LiepmannLaufer,LiepmannLaufer1947_b,sigma0,12.0,1,"Birch & Eggers 1973 table 1 p.29",
 mixing_r0,Crane,Crane1957,sigma0,12.7,1,"Birch & Eggers 1973 table 1 p.29",B&E: rather limited data
@@ -29,7 +29,7 @@ mixing_r0,Wygnanski,WygnanskiFiedler1970,sigma0,9.0,1,"Birch & Eggers 1973 table
 mixing_r0,Spencer,Spencer1970,sigma0,11.0,1,"Birch & Eggers 1973 table 1 p.29",B&E: appears to be best data available
 mixing_r0,Batt,BattKubotaLaufer1970_lam,sigma0,12.0,1,"Birch & Eggers 1973 table 1 p.29",laminar initial layer
 mixing_r0,Batt,BattKubotaLaufer1970_trip,sigma0,9.0,1,"Birch & Eggers 1973 table 1 p.29",tripped
-mixing_r0,Johnson,Johnson1971,sigma0,9.0,0,"Birch & Eggers 1973 table 1 p.29",B&E: very low R_x
+mixing_r0,Johnson,Johnson1971,sigma0,9.0,0,"Birch & Eggers 1973 table 1 p.29",R_x 1.3e5 (below 4e5)
 mixing_r06,Spencer,SpencerJones1971_r0.61,sigma,50.4,1,"Birch & Eggers 1973 table 2 p.30",r=0.61 (within 2%); R_x 2.6e6
 mixing_r06,Yule,Yule1972_r0.6,sigma,36,1,"Birch & Eggers 1973 table 2 p.30",R_x 8e5
 mixing_r06,Wygnanski,OsterWygnanski1982,theta_fit,,1,"AGARD SHL03 c16 (theta) and c29 (profile)",fit to all eight stations
