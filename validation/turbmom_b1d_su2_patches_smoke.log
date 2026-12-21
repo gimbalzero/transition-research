@@ -1,0 +1,16 @@
+A. S-A (no correction) and SST: U(y) with and without rotation (SMOKE)
+  SA ny  48: U_b(Omega=0) 0.700076, U_b(Omega=0.4) 0.693973 (Ro_b = 2 Omega h / U_b = 1.14); max|dU|/U_cl 9.11e-03; max|dp - (-2 Omega int U)|/range 1.11e-05
+  SA ny  96: U_b(Omega=0) 0.704943, U_b(Omega=0.4) 0.704172 (Ro_b = 2 Omega h / U_b = 1.13); max|dU|/U_cl 1.14e-03; max|dp - (-2 Omega int U)|/range 1.04e-06
+  SA ny 192: U_b(Omega=0) 0.706831, U_b(Omega=0.4) 0.706630 (Ro_b = 2 Omega h / U_b = 1.13); max|dU|/U_cl 2.86e-04; max|dp - (-2 Omega int U)|/range 1.28e-07
+  SST ny  96: U_b(Omega=0) 0.693366, U_b(Omega=0.4) 0.692608 (Ro_b = 2 Omega h / U_b = 1.15); max|dU|/U_cl 1.11e-03; max|dp - (-2 Omega int U)|/range 8.46e-07
+  S-A: the rotating/non-rotating difference falls with the grid, observed order 3.00, 1.99 (numerical, not physical)
+B. S-A with SA_OPTIONS= ROTATION (SMOKE)
+  U_b: Omega=0 0.704943; Omega, relative vorticity 0.704172; Omega, absolute vorticity 0.940377
+  max|U - U(Omega=0)|/U_cl: relative-vorticity form 1.14e-03, absolute-vorticity form 5.78e-01
+  relative form reproduces the non-rotating answer, absolute form differs: True
+C. KW2006 on a blowing wall, Wilcox surface mass-transfer omega on and off (SMOKE)
+  mass-transfer omega off: U_b 0.524411, wall omega 1.033919e+06
+  mass-transfer omega on: U_b 0.510175, wall omega 1.398992e+02
+  wall omega differs between on and off: True
+
+SMOKE COMPLETE (no number is a result)

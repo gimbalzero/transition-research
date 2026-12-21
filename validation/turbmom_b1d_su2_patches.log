@@ -1,0 +1,47 @@
+== 0. defaults bit-identical: patched build (0001-0005) against base build (0001-0003), options absent
+  laminar Poiseuille slab (PRESSURE_DROP): restart bytes identical True, history identical True
+  S-A channel (PRESSURE_DROP): restart bytes identical True, history identical True
+  SST channel (PRESSURE_DROP): restart bytes identical True, history identical True
+  options present but OFF (INC_CORIOLIS= NO, vector set, sub-options set): identical to default True
+  S-A with SA_OPTIONS= ROTATION, Coriolis off: base and patched identical True
+
+== 1. laminar spanwise-rotating channel at fixed flow rate (Omega along z, flow along x, walls at y = 0, 2h)
+  U_b (SU2, rotating) against the imposed flow rate, relative: -5.998e-08 (criterion 0.001) pass
+  max |U - exact parabola| / u_max, rotating: +7.051e-05 (criterion 0.001) pass
+  max |U(Omega) - U(0)| / u_max (Coriolis must not change U; limited by the solver's residual floor): +1.216e-06 (criterion 0.0001) pass
+  max |(p - p_wall) - exact| / range(exact), wall-normal pressure from -2 Omega U: +1.305e-04 (criterion 0.001) pass
+  max |p(0) - p_wall(0)| without rotation (must be 0 to solver tolerance): +3.389e-09 (criterion 1e-06) pass
+  interior dp/dy / (-2 Omega U) - 1 (pointwise): +3.671e-04 (criterion 0.001) pass
+
+== 2. 2-D case where Coriolis matters: channel inclined by 30 degrees in the (x, y) plane (both velocity components
+      and both momentum rows carry the Coriolis term; exact solution derived in reports/turbmom_ops/b1d/patches_STATE.md)
+  ny  32: max|U-exact|/umax 3.349e-04, max|dp-exact|/range 3.604e-03, max|v_n| 3.22e-04
+  ny  64: max|U-exact|/umax 4.454e-05, max|dp-exact|/range 1.010e-03, max|v_n| 8.29e-05
+  ny 128: max|U-exact|/umax 6.300e-06, max|dp-exact|/range 2.867e-04, max|v_n| 2.04e-05
+  observed order: U 2.91, 2.82; p 1.83, 1.82
+  finest-grid U error: +6.300e-06 (criterion 0.001) pass
+  finest-grid p error: +2.867e-04 (criterion 0.001) pass
+  order > 1.7 on both pairs, both quantities: True
+
+== 3. laminar channel, uniform injection at y = 0 and equal suction at y = 2h (v = +vw everywhere)
+  ny  16: U_b 0.62166408 (exact 0.62606744) err -7.03e-03; tau_lo err -2.40e-03; tau_hi err -1.58e-02; v_mid 0.05000000
+  ny  32: U_b 0.62501125 (exact 0.62606744) err -1.69e-03; tau_lo err -6.97e-04; tau_hi err -4.16e-03; v_mid 0.05000000
+  ny  64: U_b 0.62581173 (exact 0.62606744) err -4.08e-04; tau_lo err -1.87e-04; tau_hi err -1.07e-03; v_mid 0.05000000
+  ny 128: U_b 0.62600721 (exact 0.62606744) err -9.62e-05; tau_lo err -4.76e-05; tau_hi err -2.69e-04; v_mid 0.05000000
+  observed order U_b: 2.06, 2.05, 2.09
+  finest-grid U_b error (relative): -9.621e-05 (criterion 0.001) pass
+  observed order tau lower wall: 1.78, 1.90, 1.97
+  finest-grid tau lower wall error (relative): -4.764e-05 (criterion 0.001) pass
+  observed order tau upper wall: 1.92, 1.96, 1.99
+  finest-grid tau upper wall error (relative): -2.690e-04 (criterion 0.001) pass
+  order > 1.7 on the two finest pairs for all three quantities
+
+== 4. asymptotic suction profile: wall y = 0 with suction vs, velocity inlet (U_inf, -vs) at y = H
+  ny  40: wall shear 0.04987624 (exact vs*U_inf = 0.05000000) err -2.48e-03; max|u-exact|/U_inf 7.82e-04
+  ny  80: wall shear 0.04996964 (exact vs*U_inf = 0.05000000) err -6.07e-04; max|u-exact|/U_inf 2.10e-04
+  ny 160: wall shear 0.04999266 (exact vs*U_inf = 0.05000000) err -1.47e-04; max|u-exact|/U_inf 5.35e-05
+  observed order (profile): 1.90, 1.97
+  finest-grid wall-shear error (relative): -1.468e-04 (criterion 0.001) pass
+  finest-grid profile error / U_inf: +5.346e-05 (criterion 0.001) pass
+
+ALL CHECKS PASS

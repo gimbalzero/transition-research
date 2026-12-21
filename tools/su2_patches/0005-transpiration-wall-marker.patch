@@ -1,0 +1,139 @@
+diff --git a/Common/include/CConfig.hpp b/Common/include/CConfig.hpp
+--- a/Common/include/CConfig.hpp
++++ b/Common/include/CConfig.hpp
+@@ -1140,6 +1140,10 @@
+   bool Inc_Coriolis;                    /*!< \brief turbmom patch 0004: relative-frame Coriolis source, incompressible solver. */
+   bool Inc_Coriolis_AbsVort;            /*!< \brief turbmom patch 0004: S-A rotation correction uses absolute vorticity. */
+   su2double inc_coriolis_rate[3];       /*!< \brief turbmom patch 0004: frame rotation vector (dimensional, rad/s). */
++  unsigned short nMarker_Transpiration; /*!< \brief turbmom patch 0005: number of transpiration walls. */
++  string *Marker_Transpiration;         /*!< \brief turbmom patch 0005: transpiration wall markers. */
++  su2double *Transpiration_Vn;          /*!< \brief turbmom patch 0005: wall-normal velocity into the flow (injection positive). */
++  bool Transpiration_OmegaMT;           /*!< \brief turbmom patch 0005: Wilcox surface mass-transfer omega wall condition (sub-option). */
+ 
+   struct CMUSCLRampParam {
+     su2double RampMUSCLPower; /*!< \brief Exponent by which to raise the MUSCL ramp to the power of */
+@@ -6481,6 +6485,19 @@
+   bool GetInc_Coriolis(void) const { return Inc_Coriolis; }
+   bool GetInc_Coriolis_AbsVort(void) const { return Inc_Coriolis_AbsVort; }
+   const su2double* GetInc_Coriolis_Rate(void) const { return inc_coriolis_rate; }
++  unsigned short GetnMarker_Transpiration(void) const { return nMarker_Transpiration; }
++  bool GetTranspiration_OmegaMT(void) const { return Transpiration_OmegaMT; }
++  /*! \brief Wall-normal velocity (into the flow, injection positive) of a transpiration marker; NaN-free: 0 if not one. */
++  su2double GetTranspiration_Vn(const string& val_marker) const {
++    for (unsigned short i = 0; i < nMarker_Transpiration; i++)
++      if (Marker_Transpiration[i] == val_marker) return Transpiration_Vn[i];
++    return 0.0;
++  }
++  bool IsTranspiration(const string& val_marker) const {
++    for (unsigned short i = 0; i < nMarker_Transpiration; i++)
++      if (Marker_Transpiration[i] == val_marker) return true;
++    return false;
++  }
+ 
+   /*!
+    * \brief Get a pointer to the body force vector.
+diff --git a/Common/src/CConfig.cpp b/Common/src/CConfig.cpp
+--- a/Common/src/CConfig.cpp
++++ b/Common/src/CConfig.cpp
+@@ -879,6 +879,7 @@
+   Marker_Fluid_Load           = nullptr;
+   Marker_Inlet                = nullptr;    Marker_Outlet               = nullptr;    Marker_Inlet_Species       = nullptr;
+   Marker_Supersonic_Inlet     = nullptr;    Marker_Supersonic_Outlet    = nullptr;    Marker_Smoluchowski_Maxwell= nullptr;
++  Marker_Transpiration = nullptr; Transpiration_Vn = nullptr; nMarker_Transpiration = 0;
+   Marker_Isothermal           = nullptr;    Marker_HeatFlux             = nullptr;    Marker_EngineInflow        = nullptr;
+   Marker_Load                 = nullptr;    Marker_Disp_Dir             = nullptr;    Marker_RoughWall           = nullptr;
+   Marker_EngineExhaust        = nullptr;    Marker_Displacement         = nullptr;    Marker_Load                = nullptr;
+@@ -1189,6 +1190,11 @@
+   /* DESCRIPTION: with INC_CORIOLIS and SA_OPTIONS= ROTATION, the Dacles-Mariani correction uses the absolute
+    * vorticity (relative + 2 Omega). DEFAULT: YES */
+   addBoolOption("INC_CORIOLIS_ABSOLUTE_VORTICITY", Inc_Coriolis_AbsVort, true);
++  /* turbmom patch 0005. DESCRIPTION: transpiration walls: no-slip tangentially, prescribed wall-normal velocity
++   * into the flow (injection positive). Format: ( marker, v_n, ... ) */
++  addStringDoubleListOption("MARKER_TRANSPIRATION", nMarker_Transpiration, Marker_Transpiration, Transpiration_Vn);
++  /* DESCRIPTION: Wilcox surface mass-transfer condition for omega at transpiration walls. DEFAULT: NO */
++  addBoolOption("TRANSPIRATION_OMEGA_MASS_TRANSFER", Transpiration_OmegaMT, false);
+ 
+   /* DESCRIPTION: Apply a body force as a source term for periodic boundary conditions \n Options: NONE, PRESSURE_DROP, MASSFLOW \n DEFAULT: NONE \ingroup Config */
+   addEnumOption("KIND_STREAMWISE_PERIODIC", Kind_Streamwise_Periodic, Streamwise_Periodic_Map, ENUM_STREAMWISE_PERIODIC::NONE);
+@@ -3660,6 +3666,28 @@
+   if (Kind_Turb_Model == TURB_MODEL::NONE && Kind_Trans_Model != TURB_TRANS_MODEL::NONE) {
+     SU2_MPI::Error("KIND_TURB_MODEL cannot be NONE to use a transition model", CURRENT_FUNCTION);
+   }
++  /*--- turbmom patch 0005: a transpiration marker is a wall (adiabatic, zero heat flux) that also carries v_n. ---*/
++  if (nMarker_Transpiration > 0) {
++    if (Kind_Solver != MAIN_SOLVER::INC_NAVIER_STOKES && Kind_Solver != MAIN_SOLVER::INC_RANS)
++      SU2_MPI::Error("MARKER_TRANSPIRATION is implemented for the incompressible Navier-Stokes/RANS solver only.", CURRENT_FUNCTION);
++    /*--- Already merged by an earlier call (SetPostprocessing can run twice on one object): nothing to do. ---*/
++    bool merged = false;
++    for (unsigned short j = 0; j < nMarker_HeatFlux; j++)
++      if (Marker_HeatFlux[j] == Marker_Transpiration[0]) merged = true;
++    if (!merged) {
++      const unsigned short nNew = nMarker_HeatFlux + nMarker_Transpiration;
++      string* newTag = new string[nNew];
++      su2double* newQ = new su2double[nNew];
++      for (unsigned short j = 0; j < nMarker_HeatFlux; j++) { newTag[j] = Marker_HeatFlux[j]; newQ[j] = Heat_Flux[j]; }
++      for (unsigned short i = 0; i < nMarker_Transpiration; i++) {
++        newTag[nMarker_HeatFlux + i] = Marker_Transpiration[i];
++        newQ[nMarker_HeatFlux + i] = 0.0;
++      }
++      delete[] Marker_HeatFlux; delete[] Heat_Flux;
++      Marker_HeatFlux = newTag; Heat_Flux = newQ; nMarker_HeatFlux = nNew;
++    }
++  }
++
+   switch (Kind_Solver) {
+     case MAIN_SOLVER::EULER:
+     case MAIN_SOLVER::INC_EULER:
+diff --git a/SU2_CFD/src/solvers/CIncNSSolver.cpp b/SU2_CFD/src/solvers/CIncNSSolver.cpp
+--- a/SU2_CFD/src/solvers/CIncNSSolver.cpp
++++ b/SU2_CFD/src/solvers/CIncNSSolver.cpp
+@@ -435,6 +435,10 @@
+ 
+   const auto Marker_Tag = config->GetMarker_All_TagBound(val_marker);
+ 
++  /*--- turbmom patch 0005: transpiration wall (wall-normal velocity into the flow, injection positive). ---*/
++  const bool transpiration = config->IsTranspiration(Marker_Tag);
++  const su2double Transp_vn = transpiration ? config->GetTranspiration_Vn(Marker_Tag) / config->GetVelocity_Ref() : 0.0;
++
+   /*--- Get the specified wall heat flux, temperature or heat transfer coefficient from config ---*/
+ 
+   su2double Wall_HeatFlux = 0.0, Twall = 0.0, Tinfinity = 0.0, Transfer_Coefficient = 0.0;
+@@ -489,6 +493,14 @@
+ 
+     if (dynamic_grid) {
+       nodes->SetVelocity_Old(iPoint, geometry->nodes->GetGridVel(iPoint));
++    } else if (transpiration) {
++      /*--- turbmom patch 0005: zero tangential velocity, wall-normal velocity vn into the flow. The stored vertex
++       * normal points into the domain (SU2 negates it to get the outward normal), so u = +vn n_stored/|n_stored|. ---*/
++      su2double uwall[MAXNDIM] = {0.0};
++      for (unsigned short iDim = 0; iDim < nDim; iDim++) uwall[iDim] = Transp_vn * Normal[iDim] / Area;
++      nodes->SetVelocity_Old(iPoint, uwall);
++      /*--- mass leaving the control volume through the wall face: rho u.n_out A = -rho vn A (injection reduces outflow) ---*/
++      LinSysRes(iPoint, 0) += -nodes->GetDensity(iPoint) * Transp_vn * Area;
+     } else {
+       su2double zero[MAXNDIM] = {0.0};
+       nodes->SetVelocity_Old(iPoint, zero);
+diff --git a/SU2_CFD/src/solvers/CTurbSSTSolver.cpp b/SU2_CFD/src/solvers/CTurbSSTSolver.cpp
+--- a/SU2_CFD/src/solvers/CTurbSSTSolver.cpp
++++ b/SU2_CFD/src/solvers/CTurbSSTSolver.cpp
+@@ -550,6 +550,20 @@
+       su2double beta_1 = constants[4];
+       solution[0] = 0.0;
+       solution[1] = 60.0*laminar_viscosity/(density*beta_1*pow(wall_dist,2));
++
++      /*--- turbmom patch 0005, sub-option TRANSPIRATION_OMEGA_MASS_TRANSFER: Wilcox (2008) Eqs. 17-18, blowing only, KIND_TURB_MODEL= KW2006 only:
++       * omega_w = u_tau^2 S_B / nu, S_B = 25 / (vw+ (1 + 5 vw+)), vw+ = vw/u_tau. Suction keeps the smooth value. ---*/
++      if (config->GetTranspiration_OmegaMT() && config->GetKind_Turb_Model() == TURB_MODEL::KW2006 &&
++          config->IsTranspiration(Marker_Tag)) {
++        const su2double vw = config->GetTranspiration_Vn(Marker_Tag);
++        const su2double tauw = fabs(solver_container[FLOW_SOL]->GetWallShearStress(val_marker, iVertex));
++        const su2double utau = sqrt(tauw/density);
++        if (vw > 0.0 && utau > 1e-12) {
++          const su2double vwp = vw/utau;
++          const su2double SB = 25.0/(vwp*(1.0 + 5.0*vwp));
++          solution[1] = utau*utau*SB*density/laminar_viscosity;
++        }
++      }
+     }
+ 
+     /*--- Set the solution values and zero the residual ---*/
