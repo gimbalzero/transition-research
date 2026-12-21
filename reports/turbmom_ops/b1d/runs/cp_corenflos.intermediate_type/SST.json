@@ -1,0 +1,178 @@
+{
+ "id": "cp_corenflos.intermediate_type",
+ "model": "SST",
+ "tolerances": {
+  "cp_corenflos.Retau_fixed.intermediate_type": 0.005
+ },
+ "levels": {
+  "G1": {
+   "quantities": {
+    "cp_corenflos.Retau_fixed.intermediate_type": 145.62921898605396
+   },
+   "result": {
+    "ub": 0.99917909794164,
+    "tau_lo": 8.97793469395542e-05,
+    "tau_hi": 0.003366275046822758,
+    "G": 0.001727680278222355,
+    "raw_ub": 0.9992342441284806,
+    "raw_tau_lo": 8.99125032526087e-05,
+    "raw_tau_hi": 0.0033666272980969482,
+    "aitken": true,
+    "chunks": 18,
+    "converged": true,
+    "momentum_balance": 0.00020080026563595865,
+    "history_tail": [
+     {
+      "ub": 0.9994527391351515,
+      "tau_lo": 9.044014183077993e-05,
+      "tau_hi": 0.003368023255337409,
+      "G": 0.001727680278222355
+     },
+     {
+      "ub": 0.9993019403951513,
+      "tau_lo": 9.007597635717974e-05,
+      "tau_hi": 0.003367059781603965,
+      "G": 0.001727680278222355
+     },
+     {
+      "ub": 0.99917909794164,
+      "tau_lo": 8.97793469395542e-05,
+      "tau_hi": 0.003366275046822758,
+      "G": 0.001727680278222355,
+      "raw_ub": 0.9992342441284806,
+      "raw_tau_lo": 8.99125032526087e-05,
+      "raw_tau_hi": 0.0033666272980969482,
+      "aitken": true
+     }
+    ]
+   }
+  },
+  "G2": {
+   "quantities": {
+    "cp_corenflos.Retau_fixed.intermediate_type": 147.54386085069063
+   },
+   "result": {
+    "ub": 1.0000120836197892,
+    "tau_lo": 9.173802341139139e-05,
+    "tau_hi": 0.0034553722757937116,
+    "G": 0.0017735470610924212,
+    "raw_ub": 0.9998522499205034,
+    "raw_tau_lo": 9.134716376884289e-05,
+    "raw_tau_hi": 0.00345432376567845,
+    "aitken": true,
+    "chunks": 48,
+    "converged": true,
+    "momentum_balance": 4.560640260331539e-06,
+    "history_tail": [
+     {
+      "ub": 0.9997634410478365,
+      "tau_lo": 9.113003960151649e-05,
+      "tau_hi": 0.0034537412174861816,
+      "G": 0.0017735470610924212
+     },
+     {
+      "ub": 0.9998127310123943,
+      "tau_lo": 9.125054383786756e-05,
+      "tau_hi": 0.0034540645368541572,
+      "G": 0.0017735470610924212
+     },
+     {
+      "ub": 1.0000120836197892,
+      "tau_lo": 9.173802341139139e-05,
+      "tau_hi": 0.0034553722757937116,
+      "G": 0.0017735470610924212,
+      "raw_ub": 0.9998522499205034,
+      "raw_tau_lo": 9.134716376884289e-05,
+      "raw_tau_hi": 0.00345432376567845,
+      "aitken": true
+     }
+    ]
+   },
+   "rel_diff_previous": {
+    "cp_corenflos.Retau_fixed.intermediate_type": 0.013147374393458922
+   },
+   "agrees_with_previous": false
+  },
+  "G3": {
+   "quantities": {
+    "cp_corenflos.Retau_fixed.intermediate_type": 148.39181905424624
+   },
+   "result": {
+    "ub": 0.9986849988107768,
+    "tau_lo": 8.832577131882682e-05,
+    "tau_hi": 0.003495203562201896,
+    "G": 0.0018014385264010482,
+    "unconverged": true,
+    "chunks": 100,
+    "converged": false,
+    "momentum_balance": -0.0053700748035035994,
+    "history_tail": [
+     {
+      "ub": 0.998686813577724,
+      "tau_lo": 8.65141333196217e-05,
+      "tau_hi": 0.003494934519519442,
+      "G": 0.0017760882906284587
+     },
+     {
+      "ub": 0.9986349763116187,
+      "tau_lo": 8.726771552594969e-05,
+      "tau_hi": 0.0034947865559966295,
+      "G": 0.001784423797415142
+     },
+     {
+      "ub": 0.9986849988107768,
+      "tau_lo": 8.832577131882682e-05,
+      "tau_hi": 0.003495203562201896,
+      "G": 0.0017930890760090822,
+      "unconverged": true
+     }
+    ]
+   },
+   "rel_diff_previous": {
+    "cp_corenflos.Retau_fixed.intermediate_type": 0.0057471601913259285
+   },
+   "agrees_with_previous": false
+  }
+ },
+ "scored_grid": null,
+ "path_check": {
+  "quantities": {
+   "cp_corenflos.Retau_fixed.intermediate_type": 145.8632369963129
+  },
+  "rel_diff": {
+   "cp_corenflos.Retau_fixed.intermediate_type": 0.001606944072682026
+  }
+ },
+ "threeD": {
+  "quantities": {
+   "cp_corenflos.Retau_fixed.intermediate_type": 145.6368208809998
+  },
+  "result": {
+   "ub": 0.9992333599921193,
+   "tau_lo": 8.991248839670321e-05,
+   "tau_hi": 0.003366626497408679,
+   "G": 0.001727680278222355,
+   "chunks": 2,
+   "converged": true,
+   "momentum_balance": 0.0003410438191389087,
+   "history_tail": [
+    {
+     "ub": 0.9992338033684501,
+     "tau_lo": 8.991266543161048e-05,
+     "tau_hi": 0.003366627192329604,
+     "G": 0.001727680278222355
+    },
+    {
+     "ub": 0.9992333599921193,
+     "tau_lo": 8.991248839670321e-05,
+     "tau_hi": 0.003366626497408679,
+     "G": 0.001727680278222355
+    }
+   ]
+  },
+  "rel_diff_to_2d_G1": {
+   "cp_corenflos.Retau_fixed.intermediate_type": 5.220034137920493e-05
+  },
+  "ok": true
+ }
+}

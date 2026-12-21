@@ -1,0 +1,186 @@
+{
+ "id": "cp_corenflos.poiseuille_type",
+ "model": "SA",
+ "tolerances": {
+  "cp_corenflos.Retau_fixed.poiseuille_type": 0.005,
+  "cp_corenflos.Retau_moving.poiseuille_type": 0.005
+ },
+ "levels": {
+  "G1": {
+   "quantities": {
+    "cp_corenflos.Retau_fixed.poiseuille_type": 149.05985711214512,
+    "cp_corenflos.Retau_moving.poiseuille_type": 77.1065729504934
+   },
+   "result": {
+    "ub": 1.0004272560872387,
+    "tau_lo": 0.0009215424998713127,
+    "tau_hi": 0.00344392724320992,
+    "G": 0.0021821277763504616,
+    "chunks": 19,
+    "converged": true,
+    "momentum_balance": 0.00027821248449977354,
+    "history_tail": [
+     {
+      "ub": 1.0002991219872315,
+      "tau_lo": 0.0009212439294995955,
+      "tau_hi": 0.003443075002043453,
+      "G": 0.0021821277763504616
+     },
+     {
+      "ub": 1.0003964537834238,
+      "tau_lo": 0.0009214707073622395,
+      "tau_hi": 0.003443722364418449,
+      "G": 0.0021821277763504616
+     },
+     {
+      "ub": 1.0004272560872387,
+      "tau_lo": 0.0009215424998713127,
+      "tau_hi": 0.00344392724320992,
+      "G": 0.0021821277763504616
+     }
+    ]
+   }
+  },
+  "G2": {
+   "quantities": {
+    "cp_corenflos.Retau_fixed.poiseuille_type": 148.28399461073062,
+    "cp_corenflos.Retau_moving.poiseuille_type": 76.74951301076638
+   },
+   "result": {
+    "ub": 0.9989988249668453,
+    "tau_lo": 0.0009130274269002726,
+    "tau_hi": 0.0034081689902838337,
+    "G": 0.0021605663325819594,
+    "raw_ub": 0.999414662354839,
+    "raw_tau_lo": 0.0009139491363280555,
+    "raw_tau_hi": 0.00341090204839141,
+    "aitken": true,
+    "chunks": 32,
+    "converged": true,
+    "momentum_balance": 1.4753543833734284e-05,
+    "history_tail": [
+     {
+      "ub": 0.9997989037472601,
+      "tau_lo": 0.0009148021838340632,
+      "tau_hi": 0.0034134263081684302,
+      "G": 0.0021605663325819594
+     },
+     {
+      "ub": 0.9995756288071904,
+      "tau_lo": 0.0009143064148587374,
+      "tau_hi": 0.003411959578004571,
+      "G": 0.0021605663325819594
+     },
+     {
+      "ub": 0.9989988249668453,
+      "tau_lo": 0.0009130274269002726,
+      "tau_hi": 0.0034081689902838337,
+      "G": 0.0021605663325819594,
+      "raw_ub": 0.999414662354839,
+      "raw_tau_lo": 0.0009139491363280555,
+      "raw_tau_hi": 0.00341090204839141,
+      "aitken": true
+     }
+    ]
+   },
+   "rel_diff_previous": {
+    "cp_corenflos.Retau_fixed.poiseuille_type": -0.005205039884284779,
+    "cp_corenflos.Retau_moving.poiseuille_type": -0.00463073284240334
+   },
+   "agrees_with_previous": false
+  },
+  "G3": {
+   "quantities": {
+    "cp_corenflos.Retau_fixed.poiseuille_type": 148.28003279825018,
+    "cp_corenflos.Retau_moving.poiseuille_type": 76.8136559042419
+   },
+   "result": {
+    "ub": 0.9998486429970207,
+    "tau_lo": 0.0009145541777815234,
+    "tau_hi": 0.0034079868756045247,
+    "G": 0.002160841483590784,
+    "raw_ub": 1.000501349044787,
+    "raw_tau_lo": 0.0009159230064973086,
+    "raw_tau_hi": 0.0034116599560077444,
+    "aitken": true,
+    "chunks": 77,
+    "converged": true,
+    "momentum_balance": 0.0001985537141424576,
+    "history_tail": [
+     {
+      "ub": 1.000625755661095,
+      "tau_lo": 0.0009161918477346776,
+      "tau_hi": 0.003412511690825284,
+      "G": 0.002160841483590784
+     },
+     {
+      "ub": 1.0005608410984201,
+      "tau_lo": 0.0009160514051052308,
+      "tau_hi": 0.0034120636402672887,
+      "G": 0.002160841483590784
+     },
+     {
+      "ub": 0.9998486429970207,
+      "tau_lo": 0.0009145541777815234,
+      "tau_hi": 0.0034079868756045247,
+      "G": 0.002160841483590784,
+      "raw_ub": 1.000501349044787,
+      "raw_tau_lo": 0.0009159230064973086,
+      "raw_tau_hi": 0.0034116599560077444,
+      "aitken": true
+     }
+    ]
+   },
+   "rel_diff_previous": {
+    "cp_corenflos.Retau_fixed.poiseuille_type": -2.6717735051806635e-05,
+    "cp_corenflos.Retau_moving.poiseuille_type": 0.000835743328645222
+   },
+   "agrees_with_previous": true
+  }
+ },
+ "scored_grid": "G3",
+ "path_check": {
+  "quantities": {
+   "cp_corenflos.Retau_fixed.poiseuille_type": 148.9255018411002,
+   "cp_corenflos.Retau_moving.poiseuille_type": 76.98615589170103
+  },
+  "rel_diff": {
+   "cp_corenflos.Retau_fixed.poiseuille_type": -0.0009013511326784185,
+   "cp_corenflos.Retau_moving.poiseuille_type": -0.0015616964181469628
+  }
+ },
+ "threeD": {
+  "quantities": {
+   "cp_corenflos.Retau_fixed.poiseuille_type": 149.05986673437116,
+   "cp_corenflos.Retau_moving.poiseuille_type": 77.10657533748537
+  },
+  "result": {
+   "ub": 1.0004275061896823,
+   "tau_lo": 0.0009215425569277862,
+   "tau_hi": 0.003443927687839992,
+   "G": 0.0021821277763504616,
+   "chunks": 2,
+   "converged": true,
+   "momentum_balance": 0.0002783274380215861,
+   "history_tail": [
+    {
+     "ub": 1.0004273812581126,
+     "tau_lo": 0.0009215424824659654,
+     "tau_hi": 0.003443927317053799,
+     "G": 0.0021821277763504616
+    },
+    {
+     "ub": 1.0004275061896823,
+     "tau_lo": 0.0009215425569277862,
+     "tau_hi": 0.003443927687839992,
+     "G": 0.0021821277763504616
+    }
+   ]
+  },
+  "rel_diff_to_2d_G1": {
+   "cp_corenflos.Retau_fixed.poiseuille_type": 6.455276579941938e-08,
+   "cp_corenflos.Retau_moving.poiseuille_type": 3.095704914635178e-08
+  },
+  "ok": true
+ }
+}
