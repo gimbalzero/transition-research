@@ -1,6 +1,6 @@
 """B1D 1-D solver, check (c): the solver against the independent second code (SPEC section 8).
 
-turbmom.b1d (finite volumes) and turbmom_b1d_second.py (spectral elements, written from solver_equations.md by a
+turbmom.b1d (finite volumes) and turbmom.b1d_second (spectral elements, written from solver_equations.md by a
 separate agent that did not read the first code) on the verification cases of solver_cases.json (none is a row).
 Pass: every output agrees within 0.1 %.  Each code must change by less than 0.02 % under its own refinement,
 otherwise the pair is "not settled", which is not a pass.  Differences are printed in units of 0.1 %.
@@ -11,10 +11,10 @@ from multiprocessing import Pool
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "src"), str(ROOT / "validation")]
+sys.path.insert(0, str(ROOT / "src"))
 import numpy as np  # noqa: E402
 
-import turbmom_b1d_second as second  # noqa: E402
+from turbmom import b1d_second as second  # noqa: E402
 from turbmom import b1d  # noqa: E402
 
 CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_cases.json").read_text())["cases"]

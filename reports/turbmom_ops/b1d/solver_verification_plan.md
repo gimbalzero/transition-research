@@ -18,7 +18,7 @@ at `n = 800` is below `1e-3`, and the observed order `log2(e_400/e_800) >= 1.8`.
 also the azimuthal-momentum, transpiration, compressible and similarity (sink) terms.
 
 ## (c) Independent second code
-`validation/turbmom_b1d_second.py`, a different discretisation, written from `solver_equations.md` by a separate agent
+`src/turbmom/b1d_second.py` (first planned under `validation/`), a different discretisation, written from `solver_equations.md` by a separate agent
 that does not read the first code. Every verification case, all three models where the second code gets an answer.
 Pass: every output agrees within `1e-3` relative (0.1%). Each code's own value must change by less than `2e-4` under
 refinement; if not, the comparison is "not settled" and is not a pass.
