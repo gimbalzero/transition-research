@@ -68,7 +68,7 @@ notes that were previously only appended to the archived log.
 - **A red gate on main stops the line.** The parent fixes it before merging anything else. A failure is fixed,
   never skipped, disabled or quarantined.
 - **Frozen floating-point references.** Compare across machines with a relative tolerance of 1e-12. Use exact `==`
-  only between two runs in the same process (option off vs option absent). "Bit-identical" in the hard rules means
+  only between two runs in the same process (option off vs option absent). "Bit-identical" in the research rules means
   within one machine and environment.
 - **A new validation script needs a committed `.log`, or a name the checker treats as a helper** (`*_common.py`,
   `*_jobs.py`).

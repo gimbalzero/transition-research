@@ -10,7 +10,7 @@ description: Set up or repair the Python environment for the turbmom/hyptran rep
 2. Export single-threaded BLAS for small dense problems (much faster here; CI does the same):
    `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`.
 3. Check the available CPU and memory for this session. Run independent validation scripts in parallel within the
-   parent’s CPU budget, up to four processes per session. Keep each script single-threaded.
+   CPU budget your task gives, and never more processes than cores. Keep each script single-threaded.
 4. Test suite: `python3 -m pytest -q` can take several minutes. Run it once at the end, not after every edit.
 5. Caches: `validation/*.cache.json` are gitignored. `UNIFY_FRESH=1` bypasses them (verify_logs sets it).
 6. Before launching long work, check free disk: `du -sh /tmp ~/.cache` and delete stale worktrees and caches if needed.

@@ -1,79 +1,40 @@
 ---
 name: turbmom-run-result
-description: The end-to-end workflow for a turbmom research session producing Result NN (rule commit before solving, held-out tests, convergence, scorecard, verification, write-up, run report, report to parent). Use whenever your task is to test a rule or idea and write RNN.md.
+description: How a turbmom research session produces Result NN - commit the rule before solving, solve with convergence shown, stop at the decisive answer, verify, write up and report. Use whenever your task is to test a rule or an assumption and write RNN.md.
 ---
 # Producing Result NN
 
-Run `date -u` at every phase boundary and keep the times for the run report.
+Read `AGENTS.md`, `reports/turbmom_ops/lessons.md`, the reservation, and the results and code your task names. Set up with
+`turbmom-env-setup`.
 
-0. **Orient (aim for 15 min or less).** Run the remote sync and assignment check in
-   `reports/turbmom_ops/orchestration.md`. Confirm your reservation and assigned base. Read AGENTS.md, `reports/turbmom_session_brief.md`,
-   `reports/turbmom_ops/lessons.md`, the result files your task names, and only the code they cite. Load
-   `turbmom-env-setup`.
-0b. **Paper first.** Find out what kind of run this is (see `orchestration.md#paper-first-the-research-loop`):
-   - A **law test** must cite a derivation entry (DNN) that the judge rated SOUND. The frozen prediction is that
-     entry's number and uncertainty. Do not re-tune it.
-   - An **assumption test** names its ledger assumption. Report whether that assumption holds where tested, and do
-     not claim anything about a law.
+**Which kind of run?** A **law test** cites a derivation (DNN) that the judge rated SOUND and uses that derivation's
+number, not a re-tuned one. An **assumption test** names one ledger assumption and claims nothing about a law.
 
-   On a failure, end the write-up with "Assumption that broke:" and the evidence. Never end with a new constant.
-1. **Screen first** (`turbmom-quick-screen`) if the rule is new. A rule that fails a data-only or fast-mode screen
-   can be reported in an hour instead of four.
-2. **Rule commit (before any held-out solve).** In RNN.md write:
-   - the rule;
-   - each constant, and the designated case that fixes it;
-   - the pass criteria;
-   - the expected outcome per row, with reasoning;
-   - which rows are not blind;
-   - the held-out targets, with sources.
+**Which benchmark?** 1-D rows: `reports/turbmom_ops/b1d/SPEC.md`, which fixes the solver, grids and bands. Our own rules
+are not run on it without the owner's go. The in-house scorecard below is the older v7 reading.
 
-   Commit, check the remote, and push to your assigned branch if available. Then send the parent one message: "rule committed: <one line> <hash>".
-3. **Code.** Add new ingredients as options; defaults stay unchanged. Add a test that the option-off path is
-   bit-identical. Reuse `src/turbmom/{unify,sigma,bl,walljet,scorecard}.py`.
-4. **Solve.** Write the validation script as `validation/turbmom_<topic>.py` writing a `.log`. Run independent
-   pieces as parallel background jobs. Watch them with your runtime’s job controls and wait for their exit status.
-   Every rate is solved at two resolutions and counts only if the two agree within 2%. Mixing layers: n 2401/4801
-   plus Richardson extrapolation, never n 1201 alone. Log min/max of the last iterates for any solve that
-   does not converge. Use at most 4 processes per session, within the CPU budget set by the parent. While
-   jobs run, draft the RNN.md skeleton.
-   Commit the logs as soon as they exist and push if available.
-5. **Stop at the decisive answer (hard rule).** Declare one decisive criterion in the rule commit. Once it is
-   answered:
-   - **If it fails:** message the parent ("decisive fail: ..."). Let jobs that are already running finish,
-     start NO new runs (no extra held-out tests, no scorecard, no diagnostics), write up and stop.
-   - **If it passes:** run the full scorecard and the held-out set.
-   The shared usage limit is the project's scarcest resource, so spend it only on open questions.
-   **Accuracy guard:** the decisive number must itself be converged (two resolutions agreeing within 2%, or a
-   stated bound that already settles the verdict) before you stop. A "screened negative" needs at least one solved
-   confirmation of the screen. A screen alone is a prediction, not a result.
-6. **Standard held-out set (after a decisive pass).** `from turbmom import heldout; out = heldout.run(model, row_cache=False)`
-   (path `r52` models directly; other paths pass `solve_sym`/`solve_ml`). Print `out["lines"]` into your log; do not
-   copy the definitions. On 4 cores this takes about 25 minutes, mostly in the round-jet g2 solve. It covers:
-   - the round wake (`unify.symmetric(kind="round_wake")`, target S 0.27-0.68, round/plane wake 2.6-9.4);
-   - the HCG round-jet profiles (`data/round_jet_hcg1994`);
-   - the MRE wake stress shape (`data/plane_wake_moser1998`);
-   - the Rogers & Moser mixing-layer growth (`data/mixing_layer_rogers_moser1994`).
-7. **Scorecard (after a decisive pass).** `src/turbmom/scorecard.py`, `score(model, mode)`: add your model and run full mode if
-   feasible, fast mode otherwise, and say which. For screening, `row_cache=True` re-solves only rows your new
-   options act on (e.g. an option acting only on axisymmetric flows re-runs one job); the published table comes
-   from a fresh run (no cache; verify_logs sets `UNIFY_FRESH=1`, which bypasses it). Also run
-   `mode="full_mlconv"` for the grid-converged mixing-layer rows and print `SC.unconverged(res)`. Usage:
-   `reports/turbmom_results/scorecard.md`.
-8. **Accuracy and reproducibility (never traded for speed).**
-   - Published numbers (RNN.md tables, scorecard.md) come from fresh runs. Row caches are for screening only.
-   - Install from `requirements-turbmom.txt`. A change of pin is its own commit, with re-verification.
-   - Targets come from the data READMEs (the source of truth). Do not copy a number from a skill or a prompt without
-     checking the README.
-   - Every validation script writes everything it reports to its `.log`. No number goes in RNN.md that is not in a log.
-9. **Verify.** `python3 tools/verify_logs.py --jobs 3 validation/<your scripts>` (parallel, each script in its own temporary worktree; keep `--jobs 1` for scorecard scripts that already use every CPU) and, started at the same time in the background, `python3 -m pytest -q` must both
-   pass.
-10. **Write-up.** RNN.md: Question, Data, Rule (as committed), Results, Diagnosis, Verdict (met/missed per
-   criterion). Put `Index line: ...` and, if the synthesis changes, `Findings bullet: ...` at the top. Do not edit the
-   plan index or the findings file; the parent adds both at merge. End with "## Run report" from `reports/turbmom_ops/run_report_template.md`
-   (measured minutes per phase, hiccups and their cost, speed-ups).
-11. **Report.** Push to your branch, never main. If push is unavailable in a shared checkout, give the parent the local
-    branch and commit SHA to publish. Report the verdict, key numbers, verification status, commit SHA and a
-    three-line timing summary through your runtime’s parent messaging or final result.
+1. **Commit the rule before any held-out solve.** In `reports/turbmom_results/RNN.md`: the rule with every symbol
+   defined; each constant and what fixed it; the one decisive criterion with its bands and their source; the expected
+   outcome per row; the rows that are not blind, and what you have already seen; the grids. Push, then tell the
+   coordinator.
+2. **Code.** New ingredients are options, with a test that the option-off path is bit-identical. Reuse
+   `src/turbmom/{unify,sigma,bl,walljet,scorecard}.py`.
+3. **Solve** in `validation/turbmom_<topic>.py`, which writes everything it reports to a `.log`. Show two resolutions
+   within 2% for every number (1-D rows: the tighter limit in SPEC.md), and log the range of the last iterates of a solve that does not converge. Mixing layers:
+   n 2401/4801 with Richardson. Adverse-gradient march: dx 0.0025. Commit logs as they appear.
+4. **Stop at the decisive answer**, once that number is converged. After a failure, start no further runs: write it up. After a pass,
+   run the full score and the held-out checks:
+   - `src/turbmom/heldout.py`: `heldout.run(model, row_cache=False)`; print `out["lines"]` into the log.
+   - `src/turbmom/scorecard.py`: `score(model, "full")`, plus `mode="full_mlconv"` and `SC.unconverged(res)`. Usage:
+     `reports/turbmom_results/scorecard.md`. For the v7 bar, set `apg_clip` on.
+   - Caches (`row_cache=True`, fast mode) are for screening. Published numbers come from a fresh run.
+5. **Verify.** `python tools/verify_logs.py --jobs 3 validation/<your scripts>` and `python -m pytest -q` both pass.
+   Commit before verifying.
+6. **Write up** in RNN.md: question, data, rule as committed, results including every failed row, the standard models on
+   the same rows, verdict per criterion. After a failure add "Assumption that broke:" with the evidence. Put
+   `Index line:` and, if the synthesis changes, `Findings bullet:` at the top; the coordinator files both. End with
+   what went wrong in the process and what was not checked.
+7. **Report** the verdict, key numbers, verification status and commit. Push to your own branch, never to main.
 
-Message the parent only at these milestones: rule committed, decisive fail, blocked (needs data or a decision),
-final.
+Do not end your turn with a job running unless a background watch will wake you. Message the coordinator when the rule is
+committed, when the decisive test fails, when blocked, and when done.
