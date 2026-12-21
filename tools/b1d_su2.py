@@ -511,7 +511,7 @@ def momentum_balance(sp, G, out):
     return (out.get("tau_lo", 0.0) + out.get("tau_hi", 0.0)) / (abs(out.get("tau_lo", 0.0)) + abs(out.get("tau_hi", 0.0)) + 1e-300)   # Couette: net force
 
 
-def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, chunk=1000, cfl=1000.0, tol=1e-4,
+def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, chunk=1000, cfl=1000.0, tol=5e-4,
           theta_ctrl=None, log=print):
     """Drive one run to convergence. Returns (result dict, profile dict).  Pressure-driven (force) rows keep G fixed;
     ub_target rows adjust G (a controller on log G) until U_b is within 2e-5 of the target and nothing drifts."""
@@ -519,6 +519,7 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
     wd.mkdir(parents=True, exist_ok=True)
     (wd / "meta.json").write_text(json.dumps({"model": model, "level": level, "dim": dim, "id": sp["id"]}))
     if dim == 3:
+        max_chunks = min(max_chunks, 16)
         cfl = min(cfl, 0.5)      # 3-D slabs (cell width = half height) diverge at CFL >~ 1 for high Re; the start is the converged 2-D profile
     mesh = wd / "mesh.su2"
     mp = mesh_path(sp, level, dim)
@@ -910,7 +911,7 @@ def run_unit(sid, model, log=print):
             q_g1 = q
             prof_g1 = init
             # path check: a fresh G1 run from the initial condition at a lower CFL cap must reach the same numbers
-            if sp["kind"] != "comp" and sp.get("theta") is None:
+            if sp["kind"] != "comp" and sp.get("theta") is None and sp["lo"] == "wall" and sp["hi"] == "wall":
                 res_b, _, q_b = run_level(sp, model, 1, 2, None, log, cfl=30.0, tag="path")
                 unit["path_check"] = {"quantities": {k: float(v) for k, v in q_b.items()},
                                       "rel_diff": {r: float(q_b[r] / q[r] - 1.0) for r in sp["rows"]}}

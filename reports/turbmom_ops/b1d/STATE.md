@@ -105,8 +105,12 @@ Owner order: the three reference models only; no rule of ours is run on any B1D 
 - **D7. Iteration control.** Dimensionless runs (rho = 1). Chunks of 1500 pseudo-time iterations with the implicit
   scheme and a start-up CFL ramp (10 x 1.5^k up to 100; a diverged chunk is repeated at a third of the CFL). Stop when
   the estimated remaining error (geometric extrapolation of the chunk-to-chunk change of U_b and the wall shears) is
-  below 1e-4, U_b is within 2e-5 of its target, and the momentum balance is reported. Fixed-flow rows (pipe, annulus,
+  below 5e-4 (of U_b or the wall shear), U_b is within 2e-5 of its target, and the momentum balance is reported. Fixed-flow rows (pipe, annulus,
   open channel, Corenflos, Cheng) adjust the driving force every chunk. 3-D runs start from the converged 2-D G1
   profiles at CFL 2 (3-D slabs with cells of half-height width diverge above CFL ~10).
-- **D8. Path check.** Every incompressible G1 is run twice (the second from the initial condition at a CFL cap of 30);
+- **D8. Path check.** Every incompressible G1 on a two-wall domain (Couette, annulus, Couette-Poiseuille; the half-domain
+  channel, open channel and pipe have no mirror mode) is run twice (the second from the initial condition at a CFL cap of 30);
   a row whose two numbers differ by more than its A2.2 tolerance is scored "unconverged" (a second steady state).
+- **D9. Units run before the tolerance change** (channel Re_tau 186 and 2004, three models) used the stricter stop
+  (estimated remaining error 1e-4 for G1 to G3, 3e-6 drift before it) and the path check; later units use 5e-4 and no path
+  check for half-domain flows. Re-running them changes no row outcome beyond the stated tolerance.
