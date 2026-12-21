@@ -22,3 +22,8 @@ also the azimuthal-momentum, transpiration, compressible and similarity (sink) t
 that does not read the first code. Every verification case, all three models where the second code gets an answer.
 Pass: every output agrees within `1e-3` relative (0.1%). Each code's own value must change by less than `2e-4` under
 refinement; if not, the comparison is "not settled" and is not a pass.
+
+## Free shear, check (a) (added before its first run)
+Constant eddy viscosity `g`, momentum only: `S` against the exact similarity solution (jets `sech^2` and
+`(1 + (eta/b)^2)^-2`, wakes Gaussian; mixing layers, which have no closed form, against a `scipy.integrate.solve_bvp`
+solution at tolerance 1e-10). Pass: `|S / S_exact - 1| <= 1e-4`.
