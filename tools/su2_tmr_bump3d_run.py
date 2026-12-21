@@ -35,6 +35,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import su2_tmr_run as T  # noqa: E402
 import su2_tmr_bump3d_mesh as M  # noqa: E402
 
+T.RE = 3.0e6      # TMR 3DB: Re = 3e6 on length 1; freestream(), the inlet total pressure and the outlet pressure follow it
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 REF_AREA = 1.5
 
@@ -42,7 +43,6 @@ REF_AREA = 1.5
 def config(model, mesh, chunk, cfl, restart_in):
     c = T.config(model, mesh, chunk, cfl, restart_in)
     c = c.replace("TMR VERIF/2DZP", "TMR VERIF/3DB")
-    c = c.replace("REYNOLDS_NUMBER= 5000000.0", "REYNOLDS_NUMBER= 3000000.0")
     c = c.replace("REF_AREA= 2.0", f"REF_AREA= {REF_AREA}")
     c = c.replace("MARKER_FAR= ( farfield )\n", "")
     c = c.replace("LINEAR_SOLVER_ITER= 25", "LINEAR_SOLVER_ITER= 8")     # 3x cheaper per iteration; residual equals the lin25 one for ~3 iterations only (cost/README.md); retries: plan section 4
