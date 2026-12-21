@@ -119,3 +119,8 @@ Owner order: the three reference models only; no rule of ours is run on any B1D 
   successive changes of U_b and the wall shears with a stable ratio r (0.1 < r < 0.985) and a correction below 5e-3, the
   limit x + d r/(1-r) is reported (flag `aitken`, raw values kept). Check: channel Re_tau 934 SST G2 gives 19.68258 with
   7 chunks against 19.68360 (0.005%) from 20 chunks run to a 1e-4 stop. Units finished before D10 were run to the plain stop.
+- **D11. 3-D check at the 2-D force.** From unit annulus alpha 0.0244 on, the 3-D G1 run is driven with the converged
+  2-D G1 force (no flow-rate controller in 3-D) and its T1 value is compared with the 2-D G1 value (Cf, lambda, U_b+ use the
+  3-D run's own U_b). The earlier 3-D runs (channel, open channel, Couette, pipe, superpipe up to 18f) held U_b to the
+  target with a controller; two of them missed 0.5% by a drifting flow rate (annulus 0.0244 S-A, superpipe 18f
+  k-omega) and were re-run with the fixed force.

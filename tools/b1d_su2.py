@@ -512,7 +512,7 @@ def momentum_balance(sp, G, out):
 
 
 def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, chunk=1000, cfl=1000.0, tol=5e-4,
-          theta_ctrl=None, log=print):
+          theta_ctrl=None, fix_force=False, log=print):
     """Drive one run to convergence. Returns (result dict, profile dict).  Pressure-driven (force) rows keep G fixed;
     ub_target rows adjust G (a controller on log G) until U_b is within 2e-5 of the target and nothing drifts."""
     wd = Path(wd or WORK / sp["id"] / f"{model}_G{level}_{dim}d")
@@ -574,7 +574,7 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
             cfl_cap = max(0.02, cfl_c / 3.0)
         out, pr = evaluate(sp, wd, dim)
         out["G"] = Gc
-        if ub_t is not None and sp["theta"] is None:
+        if ub_t is not None and sp["theta"] is None and not fix_force:
             ratio = ub_t / out["ub"]
         else:
             ratio = 1.0
@@ -586,7 +586,7 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
                         max(abs(out[k] / prev[k] - 1) for k in out if k.startswith("tau_") and abs(prev[k]) > 1e-14))
         log(f"  [{sp['id']} {model} G{level} {dim}d] chunk {ic}: Ub {out['ub']:.8g} G {Gc:.8g} " +
             " ".join(f"{k} {v:.6g}" for k, v in out.items() if k.startswith("tau_")) + f" drift {drift}")
-        ok_ub = (ub_t is None) or abs(ratio - 1.0) < 1e-3      # target flow rate to 0.1% (A2.3 asks 0.1% for F6); Cf varies as Re^-0.2: effect < 3e-4
+        ok_ub = (ub_t is None) or fix_force or abs(ratio - 1.0) < 1e-3      # target flow rate to 0.1% (A2.3 asks 0.1% for F6); Cf varies as Re^-0.2: effect < 3e-4
         drifts.append(drift)
         est = None
         if drift is not None and len(drifts) >= 3 and drifts[-2]:
@@ -614,7 +614,7 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
                             out[k] = float(v)
                         out["aitken"] = True
                         break
-        if ub_t is not None and sp["theta"] is None and not ok_ub:
+        if ub_t is not None and sp["theta"] is None and not ok_ub and not fix_force:
             Gc = Gc * ratio ** 1.0        # U_b ~ G^0.55: gain 1 keeps the loop monotone (1.6 oscillated by +-0.2%); frozen inside 5e-4
         prev = out
     else:
@@ -941,7 +941,18 @@ def run_unit(sid, model, log=print):
     (out_path.parent).mkdir(parents=True, exist_ok=True)
     (out_path.parent / f"{model}.profile.json").write_text(json.dumps({k: [float(x) for x in v] for k, v in prof_out.items()}))
     try:
-        res3, pr3, q3 = run_level(sp, model, 1, 3, prof_g1, log)
+        if sp["kind"] == "comp":
+            res3, pr3, q3 = run_level(sp, model, 1, 3, prof_g1, log)
+        else:
+            # same driving force as the converged 2-D G1 (no flow-rate controller in 3-D): the check compares discretisations
+            r1 = unit["levels"]["G1"]["result"]
+            sp3 = sp
+            if sp.get("theta") is not None:
+                th = math.radians(r1["theta_deg"])
+                sp3 = dict(sp, theta=None, wall_vel={"lo": math.cos(th), "hi": -math.cos(th)}, ub_target=None, ub_est=math.sin(th),
+                           u_ref=max(math.cos(th), math.sin(th)))
+            res3, pr3 = solve(sp3, model, 1, 3, init=prof_g1, G=r1["G"], fix_force=True, log=log)
+            q3 = quantities(sp, res3)
         unit["threeD"] = {"quantities": {k: float(v) for k, v in q3.items()}, "result": _clean(res3),
                           "rel_diff_to_2d_G1": {r: float(q3[r] / q_g1[r] - 1.0) for r in sp["rows"]}}
         unit["threeD"]["ok"] = bool(all(abs(v) <= THREED_TOL for v in unit["threeD"]["rel_diff_to_2d_G1"].values()))
