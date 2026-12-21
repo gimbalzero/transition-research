@@ -1,0 +1,112 @@
+rows 108
+set by: a 11, a_partial 2, b 10, c 3, floor 82
+rows with an independent source: 12
+rows wider than before: 11; narrower: 12
+channel.Ub.Re186                                           a=0(none) b=0.00427113 c=0 band=0.00427113 b 
+channel.Ub.Re547                                           a=0(none) b=0.00474169 c=0 band=0.00474169 b 
+channel.Ub.Re934                                           a=0(none) b=- c=0 band=0.005 floor 
+channel.Ub.Re2004                                          a=0(none) b=0.00499336 c=0 band=0.00499336 b HJ2006_1pct_is_partial_on_Ub=0.02
+channel.Ub.Re4179                                          a=0(none) b=0.00396144 c=0 band=0.00396144 b 
+pipe.Ub.Re496                                              a=0(none) b=- c=0 band=0.005 floor P2024_bound_1pct_is_w_i=0.01 P2021_same_code_transferred=0.0015
+pipe.Ub.Re1132                                             a=0(none) b=- c=0 band=0.005 floor P2024_bound_1pct_is_w_i=0.01 P2021_same_code_transferred=0.0015
+pipe.Ub.Re1972                                             a=0(none) b=0.00448251 c=0 band=0.00448251 b P2024_bound_1pct_is_w_i=0.01 P2021_same_code_transferred=0.00448251
+pipe.Ub.Re3027                                             a=0(none) b=- c=0 band=0.005 floor P2024_bound_1pct_is_w_i=0.01 P2021_same_code_transferred=0.0015
+pipe.Ub.Re6008                                             a=0(none) b=- c=0 band=0.005 floor P2024_bound_1pct_is_w_i=0.01 P2021_same_code_transferred=0.0015
+pipe.Ub.Re12055                                            a=0(none) b=- c=0 band=0.005 floor P2024_bound_1pct_is_w_i=0.01 P2021_same_code_transferred=0.0015
+superpipe.lambda.4af                                       a=0.022(full) b=- c=0 band=0.022 a McK_1p1_taken_as_95=0.011
+superpipe.lambda.8f                                        a=0.022(full) b=- c=0 band=0.022 a McK_1p1_taken_as_95=0.011
+superpipe.lambda.11f                                       a=0.022(full) b=- c=0 band=0.022 a McK_1p1_taken_as_95=0.011
+superpipe.lambda.14f                                       a=0.022(full) b=- c=0 band=0.022 a McK_1p1_taken_as_95=0.011
+superpipe.lambda.18f                                       a=0.022(full) b=- c=0 band=0.022 a McK_1p1_taken_as_95=0.011
+superpipe.lambda.21f                                       a=0.022(full) b=- c=0 band=0.022 a McK_1p1_taken_as_95=0.011
+open_channel.Ub.Re181                                      a=0.003(full) b=0.00258044 c=0 band=0.003 a P2023_bound_taken_as_95=0.00258044
+open_channel.Ub.Re541                                      a=0.003(full) b=0.00587235 c=0 band=0.00587235 b P2023_bound_taken_as_95=0.00587235
+open_channel.Ub.Re994                                      a=0.003(full) b=0.0047524 c=0 band=0.0047524 b P2023_bound_taken_as_95=0.0047524
+open_channel.Ub.Re1996                                     a=0.003(full) b=0.00430364 c=0 band=0.00430364 b P2023_bound_taken_as_95=0.00430364
+open_channel.Ub.Re3009                                     a=0.003(full) b=- c=0 band=0.003 a P2023_bound_taken_as_95=0.0015
+open_channel.Ub.Re6010                                     a=0.003(full) b=- c=0 band=0.003 a P2023_bound_taken_as_95=0.0015
+annulus_axial.Cf_i.alpha0.0244                             a=0(none) b=- c=0 band=0.01 floor 
+annulus_axial.Cf_i.alpha0.0476                             a=0(none) b=- c=0 band=0.01 floor 
+annulus_axial.Cf_i.alpha0.111                              a=0(none) b=- c=0 band=0.01 floor 
+annulus_axial.Cf_i.alpha0.2                                a=0(none) b=- c=0 band=0.01 floor 
+annulus_axial.Cf_i.alpha0.5                                a=0(none) b=- c=0 band=0.01 floor 
+annulus_axial.Cf_i.alpha0.99                               a=0(none) b=0.00846088 c=0 band=0.00846088 b 
+annulus_axial.Cf_o.alpha0.0244                             a=0(none) b=- c=0 band=0.01 floor 
+annulus_axial.Cf_o.alpha0.0476                             a=0(none) b=- c=0 band=0.01 floor 
+annulus_axial.Cf_o.alpha0.111                              a=0(none) b=- c=0 band=0.01 floor 
+annulus_axial.Cf_o.alpha0.2                                a=0(none) b=- c=0 band=0.01 floor 
+annulus_axial.Cf_o.alpha0.5                                a=0(none) b=- c=0 band=0.01 floor 
+annulus_axial.Cf_o.alpha0.99                               a=0(none) b=0.00732311 c=0 band=0.00732311 b 
+couette.Cf.Re170                                           a=0(none) b=- c=0 band=0.01 floor 
+couette.Cf.Re258                                           a=0(none) b=- c=0 band=0.01 floor 
+couette.Cf.Re509                                           a=0.00903161(partial) b=0.00415427 c=0 band=0.01 floor 
+couette.Cf.Re989                                           a=0(none) b=- c=0 band=0.01 floor 
+couette.Cf.Re1033                                          a=0.004(partial) b=- c=0 band=0.01 floor HO2024_std_of_data_0p4=0.016
+couette.Cf.Re1975                                          a=0.004(partial) b=- c=0 band=0.01 floor HO2024_std_of_data_0p4=0.016
+cp_kkh.Retau_fixed.CP1                                     a=0(not obtained) b=- c=0.00049775 band=0.005 floor 
+cp_kkh.Retau_fixed.CP2                                     a=0(not obtained) b=- c=0.0090894 band=0.0090894 c 
+cp_kkh.Retau_fixed.CP3                                     a=0(not obtained) b=- c=0.00188426 band=0.005 floor 
+cp_kkh.Retau_moving.CP1                                    a=0(not obtained) b=- c=0.00496305 band=0.005 floor 
+cp_kkh.Retau_moving.CP2                                    a=0(not obtained) b=- c=0.00920805 band=0.00920805 c 
+cp_kkh.Retau_moving.CP3                                    a=0(not obtained) b=- c=0.00681025 band=0.00681025 c 
+cp_corenflos.Retau_fixed.poiseuille_type                   a=0(not obtained) b=- c=0 band=0.01 floor 
+cp_corenflos.Retau_fixed.intermediate_type                 a=0(not obtained) b=- c=0 band=0.01 floor 
+cp_corenflos.Retau_fixed.couette_type.typcou4              a=0(not obtained) b=- c=0 band=0.01 floor 
+cp_corenflos.Retau_moving.poiseuille_type                  a=0(not obtained) b=- c=0 band=0.01 floor 
+cp_corenflos.Retau_moving.couette_type.typcou4             a=0(not obtained) b=- c=0 band=0.01 floor 
+cp_cpqs.Retau_fpg.C3000a                                   a=0(none) b=- c=0 band=0.005 floor CPQS_codes_A_B_C_count_as_independent=0.000230085
+cp_cpqs.Retau_fpg.C6000a                                   a=0(none) b=- c=0 band=0.005 floor CPQS_codes_A_B_C_count_as_independent=0.000849279
+cp_cpqs.Retau_fpg.C6000b                                   a=0(none) b=- c=0 band=0.005 floor CPQS_codes_A_B_C_count_as_independent=0
+cp_cpqs.Retau_fpg.C12000a                                  a=0(none) b=- c=0 band=0.005 floor 
+cp_cpqs.Retau_fpg.C12000b                                  a=0(none) b=- c=0 band=0.005 floor 
+cp_cheng.Retau_top.Re4000                                  a=0(not obtained) b=- c=0 band=0.005 floor 
+cp_cheng.Retau_top.Re6000                                  a=0(not obtained) b=- c=0 band=0.005 floor 
+rotating_channel.Retau_unstable.Reb31600.Ro0.45            a=0(none) b=- c=0 band=0.005 floor 
+rotating_channel.Retau_unstable.Reb31600.Ro0.9             a=0(none) b=- c=0 band=0.005 floor 
+rotating_channel.Retau_unstable.Reb31600.Ro1.2             a=0(none) b=- c=0 band=0.005 floor 
+rotating_channel.Retau_unstable.Reb30000.Ro1.5             a=0(none) b=- c=0 band=0.005 floor 
+rotating_channel.Retau_unstable.Reb30000.Ro2.1             a=0(none) b=- c=0 band=0.005 floor 
+rotating_channel.Retau_unstable.Reb30000.Ro2.7             a=0(none) b=- c=0 band=0.005 floor 
+rotating_channel.Retau_stable.Reb31600.Ro0.45              a=0(none) b=- c=0 band=0.005 floor 
+rotating_channel.Retau_stable.Reb31600.Ro0.9               a=0(none) b=- c=0 band=0.005 floor 
+rotating_channel.Retau_stable.Reb31600.Ro1.2               a=0(none) b=- c=0 band=0.005 floor 
+rotating_channel.Retau_stable.Reb30000.Ro1.5               a=0(none) b=- c=0 band=0.005 floor 
+rotating_channel.Retau_stable.Reb30000.Ro2.1               a=0(none) b=- c=0 band=0.005 floor 
+rotating_channel.Retau_stable.Reb30000.Ro2.7               a=0(none) b=- c=0 band=0.005 floor 
+rotating_pipe.lambda.Re0_3020.16.N0.25.case31              a=0.0074(partial) b=- c=0 band=0.01 floor 
+rotating_pipe.lambda.Re0_3020.16.N0.5.case32               a=0.0054(partial) b=- c=0 band=0.01 floor 
+rotating_pipe.lambda.Re0_3020.16.N1.case33                 a=0.0108(partial) b=- c=0 band=0.0108 a_partial 
+rotating_pipe.lambda.Re0_3020.16.N2.case34                 a=0.006(partial) b=- c=0 band=0.01 floor 
+rotating_pipe.lambda.Re0_3020.16.N4.case35                 a=0.0146(partial) b=- c=0 band=0.0146 a_partial 
+curved_channel.Cf_convex.R10.Re87000                       a=0(not obtained) b=- c=0 band=0.01 floor 
+curved_channel.Cf_convex.R20.Re87000                       a=0(not obtained) b=- c=0 band=0.01 floor 
+curved_channel.Cf_convex.R3.Re87000                        a=0(not obtained) b=- c=0 band=0.01 floor 
+curved_channel.Cf_convex.R40.5.Re87000                     a=0(not obtained) b=- c=0 band=0.01 floor 
+curved_channel.Cf_convex.R6.Re87000                        a=0(not obtained) b=- c=0 band=0.01 floor 
+curved_channel.Cf_concave.R10.Re87000                      a=0(not obtained) b=- c=0 band=0.01 floor 
+curved_channel.Cf_concave.R20.Re87000                      a=0(not obtained) b=- c=0 band=0.01 floor 
+curved_channel.Cf_concave.R3.Re87000                       a=0(not obtained) b=- c=0 band=0.01 floor 
+curved_channel.Cf_concave.R40.5.Re87000                    a=0(not obtained) b=- c=0 band=0.01 floor 
+curved_channel.Cf_concave.R6.Re87000                       a=0(not obtained) b=- c=0 band=0.01 floor 
+injection.Cf_blown                                         a=0(not obtained) b=- c=0 band=0.01 floor 
+injection.Cf_suction                                       a=0(not obtained) b=- c=0 band=0.01 floor 
+rough_pipe.lambda.rk15.logRe6.006                          a=0(none) b=- c=0 band=0.02 floor 
+rough_pipe.lambda.rk30.6.logRe6.000                        a=0(none) b=- c=0 band=0.02 floor 
+rough_pipe.lambda.rk60.logRe5.962                          a=0(none) b=- c=0 band=0.02 floor 
+rough_pipe.lambda.rk126.logRe5.970                         a=0(none) b=- c=0 band=0.02 floor 
+rough_pipe.lambda.rk252.logRe5.991                         a=0(none) b=- c=0 band=0.02 floor 
+rough_channel.dU.Retau750.kplus75                          a=0.798606(full) b=- c=0 band=0.798606 abs a Yang_5pct_taken_as_95=0.399303 Yang_99pct_realisation_interval=0.31 Yang_sampling_only=0.3
+rough_channel.dU.Retau1000.kplus100                        a=0.889536(full) b=- c=0 band=0.889536 abs a Yang_5pct_taken_as_95=0.444768 Yang_99pct_realisation_interval=0.31 Yang_sampling_only=0.3
+compressible_channel.Cf.CH15A                              a=0(none) b=- c=0 band=0.01 floor 
+compressible_channel.Cf.CH15B                              a=0(none) b=- c=0 band=0.01 floor 
+compressible_channel.Cf.CH15C                              a=0(none) b=- c=0 band=0.01 floor 
+compressible_channel.Cf.CH3                                a=0(none) b=- c=0 band=0.01 floor 
+compressible_pipe.Cf.P15A                                  a=0(none) b=- c=0 band=0.01 floor 
+compressible_pipe.Cf.P15B                                  a=0(none) b=- c=0 band=0.01 floor 
+compressible_pipe.Cf.P15C                                  a=0(none) b=- c=0 band=0.01 floor 
+sink_flow.Re_theta.K1.5e-06                                a=0(none) b=- c=0 band=0.03 floor 
+sink_flow.Re_theta.K2.5e-06                                a=0(none) b=- c=0 band=0.03 floor 
+sink_flow.Re_theta.K2.75e-06                               a=0(none) b=- c=0 band=0.03 floor 
+sink_flow.H.K1.5e-06                                       a=0(none) b=- c=0 band=0.01 floor 
+sink_flow.H.K2.5e-06                                       a=0(none) b=- c=0 band=0.01 floor 
+sink_flow.H.K2.75e-06                                      a=0(none) b=- c=0 band=0.01 floor 
