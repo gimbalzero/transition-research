@@ -1,0 +1,12 @@
+case | U_b (SU2) | U_b (exact) | error (%) | criterion (%) | pass
+plane Poiseuille, 2-D | 3.333000 | 3.333333 | -0.0100 | 0.1 | yes
+plane Poiseuille, 3-D extruded (4 spanwise cells) | 3.332988 | 3.333333 | -0.0104 | 0.1 | yes
+plane Couette (upper wall at 1, lower fixed), 2-D | 0.500000 | 0.500000 | +0.0000 | 0.1 | yes
+Hagen-Poiseuille pipe, 2-D AXISYMMETRIC (body force) | 1.249750 | 1.250000 | -0.0200 | 0.1 | yes
+Hagen-Poiseuille pipe, 3-D 5 deg wedge (1 cell, symmetry sides) | 1.249500 | 1.250000 | -0.0400 | 0.1 | yes
+annulus r_i/r_o = 0.5, 2-D AXISYMMETRIC (body force) | 0.209887 | 0.209973 | -0.0414 | 0.1 | yes
+annulus r_i/r_o = 0.5, 3-D 5 deg wedge (4 cells, rotational periodic) | 0.209885 | 0.209973 | -0.0423 | 0.1 | yes
+compressible plane Poiseuille, M_b 0.3, body force, 2-D (O(M^2) heating: 0.5% criterion) | 104.147188 | 104.167137 | -0.0192 | 0.5 | yes
+compressible Hagen-Poiseuille, M_b 0.3, 2-D AXISYMMETRIC, body force (O(M^2): 0.5% criterion) | 104.101265 | 104.167137 | -0.0632 | 0.5 | yes
+
+ALL CHECKS PASS

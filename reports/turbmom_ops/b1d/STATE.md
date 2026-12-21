@@ -62,3 +62,37 @@ Not done: reading the DNS primary papers (92 rows keep "not read"); G1-G3 / head
 Opened this revision: McKeon et al. 2004 (author page https://smits.princeton.edu/wp-content/uploads/sites/356/2016/03/MCKEjfm04b.pdf), Nikuradse NACA TM 1292 (https://ntrs.nasa.gov/citations/19930093938), Coleman et al. 2017 (Drive, already). Wilcox 2008 is in Drive already (id 1w-zouy5w0u9ynjGMNd-ncitxWwrp-Qxf). Menter TM-103975 is open at
 https://ntrs.nasa.gov/citations/19930013620 (already in papers.md as Menter1992TM). Not obtained: Spalart & Allmaras
 1992/1994, Menter 1994 (AIAA J.), McKeon et al. 2004 (JFM, second-hand through the data README).
+
+# B1D stage three (branch claude/b1d-su2-f1f2f6): reference models S-A, KW2006(klim), SST-Vm on F1, F2, F6 in SU2
+
+Owner order: the three reference models only; no rule of ours is run on any B1D row. Driver: `tools/b1d_su2.py`
+(grids, configs, drivers, extraction, batch). Grids and their y+ check per run: `reports/turbmom_ops/b1d/grids/<run>/`
+(committed before the first model run). Run results: `reports/turbmom_ops/b1d/runs/<run>/<model>.json`.
+
+## Disclosed deviations from the frozen design (none silent)
+- **D1. SU2 patch 0003 (build = vanilla 8.5.0 + 0001 + 0002 + 0003).** Vanilla 8.5.0 cannot run the design's 2-D
+  AXISYMMETRIC periodic pipe or annulus: (i) it refuses `KIND_STREAMWISE_PERIODIC` with `AXISYMMETRIC`; (ii) with
+  `BODY_FORCE= YES` and `AXISYMMETRIC= YES` the single first-term source object is the body force, so the axisymmetric
+  source is dropped and the body force is added twice (found by the laminar check: Hagen-Poiseuille U_b 4x too large,
+  the annulus profile a planar parabola with twice the force; incompressible and compressible solvers alike);
+  (iii) patch 0002 refused `AXISYMMETRIC` with KW2006 because its source has no 1/r convection-diffusion terms.
+  Patch 0003 (`tools/su2_patches/0003-axisymmetric-bodyforce-kw2006.patch`, 5 hunks, no default changes): the
+  axisymmetric source goes in the second source slot when a body force is on; the KW2006 source gets the same 1/r
+  terms as the SST source (diffusivities mu + sigma rho k/omega); the config check is removed. Pipe and annulus 2-D runs
+  use a body force (the periodic pressure-drop path stays blocked in axisymmetric). Verified by laminar exact checks
+  (`validation/turbmom_b1d_su2_laminar.py`, all <= 0.07% against 0.1%).
+- **D2. Pipe 3-D wedge.** The design's 5 degree wedge with 4 azimuthal cells and rotational periodic sides is
+  inaccurate in SU2 for the pipe: the slender axis prisms (apex 1.25 degrees) give U_b -10 to -19% in the laminar
+  check (apex 5 degrees: -0.12%), and rotational periodic sides at the axis fail even with one cell (-12%). The pipe
+  3-D check therefore uses one 5 degree azimuthal cell with symmetry side planes (exact for a flow without swirl;
+  laminar -0.04%). The annulus wedge is as designed (4 cells, rotational periodic; laminar -0.04%).
+- **D3. Streamwise cell width.** A2.1 fixes 4 cells but not their width. Thin slabs (cell width 2% of the half height)
+  converged too slowly in the laminar check; the width is the half height (slab length 4 half heights), the same on
+  every grid. Spanwise cells (3-D planar) have the same width.
+- **D4. Grid detail.** The junction between the two stretched regions is filled with uniform cells of about the
+  mean of the neighbouring spacings (no rule in A2.1/N1). Where the wall-unit first cell exceeds 2% of the half
+  height (KKH moving wall, Re_tau 17.7) the first cell is capped at 2% (y+ <= 1 holds).
+- **D5. Compressible F6 settings not fixed by the design** (declared choices): Sutherland viscosity (air constants),
+  T_w = 300 K, h or R = 1 m, Pr = 0.72 (channel) / 0.71 (pipe), Pr_t = 0.9; Roe with MUSCL, first-order turbulence; body
+  force per unit mass (SU2's convention) with an outer loop on the force; bulk quantities with the mass-averaged
+  velocity and volume-averaged density (Modesti & Pirozzoli definitions).

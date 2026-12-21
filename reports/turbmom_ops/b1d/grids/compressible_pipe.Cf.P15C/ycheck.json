@@ -1,0 +1,41 @@
+{
+ "id": "compressible_pipe.Cf.P15C",
+ "levels": {
+  "G1": {
+   "cells": 65,
+   "y_check": {
+    "hi": {
+     "first_cell": 0.0009655173380471727,
+     "u_tau_ref": 34.249962202584925,
+     "y_plus_top_face": 1.0000000000000429
+    }
+   },
+   "max_ratio": 1.355713361659873,
+   "max_spacing_over_Lref": 0.027114267233197487
+  },
+  "G2": {
+   "cells": 130,
+   "y_check": {
+    "hi": {
+     "first_cell": 0.00048275866902358633,
+     "u_tau_ref": 34.249962202584925,
+     "y_plus_top_face": 0.5000000000000214
+    }
+   },
+   "max_ratio": 1.355713361659876,
+   "max_spacing_over_Lref": 0.013557133616598771
+  },
+  "G3": {
+   "cells": 260,
+   "y_check": {
+    "hi": {
+     "first_cell": 0.00024137933451173765,
+     "u_tau_ref": 34.249962202584925,
+     "y_plus_top_face": 0.2499999999999532
+    }
+   },
+   "max_ratio": 1.3557133616598815,
+   "max_spacing_over_Lref": 0.006778566808299413
+  }
+ }
+}

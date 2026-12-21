@@ -1,0 +1,277 @@
+{
+ "channel.Ub.Re186": {
+  "G1": 109,
+  "G2": 218,
+  "G3": 436
+ },
+ "channel.Ub.Re547": {
+  "G1": 123,
+  "G2": 246,
+  "G3": 492
+ },
+ "channel.Ub.Re934": {
+  "G1": 129,
+  "G2": 258,
+  "G3": 516
+ },
+ "channel.Ub.Re2004": {
+  "G1": 140,
+  "G2": 280,
+  "G3": 560
+ },
+ "channel.Ub.Re4179": {
+  "G1": 151,
+  "G2": 302,
+  "G3": 604
+ },
+ "pipe.Ub.Re496": {
+  "G1": 60,
+  "G2": 120,
+  "G3": 240
+ },
+ "pipe.Ub.Re1132": {
+  "G1": 66,
+  "G2": 132,
+  "G3": 264
+ },
+ "pipe.Ub.Re1972": {
+  "G1": 70,
+  "G2": 140,
+  "G3": 280
+ },
+ "pipe.Ub.Re3027": {
+  "G1": 73,
+  "G2": 146,
+  "G3": 292
+ },
+ "pipe.Ub.Re6008": {
+  "G1": 78,
+  "G2": 156,
+  "G3": 312
+ },
+ "pipe.Ub.Re12055": {
+  "G1": 83,
+  "G2": 166,
+  "G3": 332
+ },
+ "superpipe.lambda.4af": {
+  "G1": 69,
+  "G2": 138,
+  "G3": 276
+ },
+ "superpipe.lambda.8f": {
+  "G1": 77,
+  "G2": 154,
+  "G3": 308
+ },
+ "superpipe.lambda.11f": {
+  "G1": 82,
+  "G2": 164,
+  "G3": 328
+ },
+ "superpipe.lambda.14f": {
+  "G1": 88,
+  "G2": 176,
+  "G3": 352
+ },
+ "superpipe.lambda.18f": {
+  "G1": 96,
+  "G2": 192,
+  "G3": 384
+ },
+ "superpipe.lambda.21f": {
+  "G1": 101,
+  "G2": 202,
+  "G3": 404
+ },
+ "open_channel.Ub.Re181": {
+  "G1": 54,
+  "G2": 108,
+  "G3": 216
+ },
+ "open_channel.Ub.Re541": {
+  "G1": 61,
+  "G2": 122,
+  "G3": 244
+ },
+ "open_channel.Ub.Re994": {
+  "G1": 65,
+  "G2": 130,
+  "G3": 260
+ },
+ "open_channel.Ub.Re1996": {
+  "G1": 70,
+  "G2": 140,
+  "G3": 280
+ },
+ "open_channel.Ub.Re3009": {
+  "G1": 73,
+  "G2": 146,
+  "G3": 292
+ },
+ "open_channel.Ub.Re6010": {
+  "G1": 78,
+  "G2": 156,
+  "G3": 312
+ },
+ "annulus_axial.alpha0.0244": {
+  "G1": 110,
+  "G2": 220,
+  "G3": 440
+ },
+ "annulus_axial.alpha0.0476": {
+  "G1": 109,
+  "G2": 218,
+  "G3": 436
+ },
+ "annulus_axial.alpha0.111": {
+  "G1": 108,
+  "G2": 216,
+  "G3": 432
+ },
+ "annulus_axial.alpha0.2": {
+  "G1": 108,
+  "G2": 216,
+  "G3": 432
+ },
+ "annulus_axial.alpha0.5": {
+  "G1": 108,
+  "G2": 216,
+  "G3": 432
+ },
+ "annulus_axial.alpha0.99": {
+  "G1": 108,
+  "G2": 216,
+  "G3": 432
+ },
+ "couette.Cf.Re170": {
+  "G1": 109,
+  "G2": 218,
+  "G3": 436
+ },
+ "couette.Cf.Re258": {
+  "G1": 113,
+  "G2": 226,
+  "G3": 452
+ },
+ "couette.Cf.Re509": {
+  "G1": 121,
+  "G2": 242,
+  "G3": 484
+ },
+ "couette.Cf.Re989": {
+  "G1": 131,
+  "G2": 262,
+  "G3": 524
+ },
+ "couette.Cf.Re1033": {
+  "G1": 131,
+  "G2": 262,
+  "G3": 524
+ },
+ "couette.Cf.Re1975": {
+  "G1": 140,
+  "G2": 280,
+  "G3": 560
+ },
+ "cp_kkh.CP1": {
+  "G1": 107,
+  "G2": 214,
+  "G3": 428
+ },
+ "cp_kkh.CP2": {
+  "G1": 107,
+  "G2": 214,
+  "G3": 428
+ },
+ "cp_kkh.CP3": {
+  "G1": 107,
+  "G2": 214,
+  "G3": 428
+ },
+ "cp_corenflos.poiseuille_type": {
+  "G1": 107,
+  "G2": 214,
+  "G3": 428
+ },
+ "cp_corenflos.intermediate_type": {
+  "G1": 107,
+  "G2": 214,
+  "G3": 428
+ },
+ "cp_corenflos.couette_type": {
+  "G1": 105,
+  "G2": 210,
+  "G3": 420
+ },
+ "cp_cpqs.C3000a": {
+  "G1": 114,
+  "G2": 228,
+  "G3": 456
+ },
+ "cp_cpqs.C6000a": {
+  "G1": 122,
+  "G2": 244,
+  "G3": 488
+ },
+ "cp_cpqs.C6000b": {
+  "G1": 122,
+  "G2": 244,
+  "G3": 488
+ },
+ "cp_cpqs.C12000a": {
+  "G1": 130,
+  "G2": 260,
+  "G3": 520
+ },
+ "cp_cpqs.C12000b": {
+  "G1": 131,
+  "G2": 262,
+  "G3": 524
+ },
+ "cp_cheng.Retau_top.Re4000": {
+  "G1": 115,
+  "G2": 230,
+  "G3": 460
+ },
+ "cp_cheng.Retau_top.Re6000": {
+  "G1": 119,
+  "G2": 238,
+  "G3": 476
+ },
+ "compressible_channel.Cf.CH15A": {
+  "G1": 111,
+  "G2": 222,
+  "G3": 444
+ },
+ "compressible_channel.Cf.CH15B": {
+  "G1": 121,
+  "G2": 242,
+  "G3": 484
+ },
+ "compressible_channel.Cf.CH15C": {
+  "G1": 131,
+  "G2": 262,
+  "G3": 524
+ },
+ "compressible_channel.Cf.CH3": {
+  "G1": 120,
+  "G2": 240,
+  "G3": 480
+ },
+ "compressible_pipe.Cf.P15A": {
+  "G1": 56,
+  "G2": 112,
+  "G3": 224
+ },
+ "compressible_pipe.Cf.P15B": {
+  "G1": 61,
+  "G2": 122,
+  "G3": 244
+ },
+ "compressible_pipe.Cf.P15C": {
+  "G1": 65,
+  "G2": 130,
+  "G3": 260
+ }
+}

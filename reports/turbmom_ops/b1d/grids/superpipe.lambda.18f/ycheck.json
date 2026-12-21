@@ -1,0 +1,41 @@
+{
+ "id": "superpipe.lambda.18f",
+ "levels": {
+  "G1": {
+   "cells": 96,
+   "y_check": {
+    "hi": {
+     "first_cell": 1.3075751268742941e-05,
+     "u_tau_ref": 0.03427790833758676,
+     "y_plus_top_face": 1.0000000000039495
+    }
+   },
+   "max_ratio": 1.0983314416069283,
+   "max_spacing_over_Lref": 0.020000000000000018
+  },
+  "G2": {
+   "cells": 192,
+   "y_check": {
+    "hi": {
+     "first_cell": 6.537875634426982e-06,
+     "u_tau_ref": 0.03427790833758676,
+     "y_plus_top_face": 0.5000000000062201
+    }
+   },
+   "max_ratio": 1.0983314416069216,
+   "max_spacing_over_Lref": 0.010000000000000009
+  },
+  "G3": {
+   "cells": 384,
+   "y_check": {
+    "hi": {
+     "first_cell": 3.268937817213491e-06,
+     "u_tau_ref": 0.03427790833758676,
+     "y_plus_top_face": 0.25000000000311007
+    }
+   },
+   "max_ratio": 1.0983314416069216,
+   "max_spacing_over_Lref": 0.0050000000000000044
+  }
+ }
+}

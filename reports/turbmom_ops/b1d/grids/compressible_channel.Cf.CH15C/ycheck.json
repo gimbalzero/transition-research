@@ -1,0 +1,56 @@
+{
+ "id": "compressible_channel.Cf.CH15C",
+ "levels": {
+  "G1": {
+   "cells": 131,
+   "y_check": {
+    "lo": {
+     "first_cell": 0.000989193927427032,
+     "u_tau_ref": 30.972079733177225,
+     "y_plus_top_face": 1.0
+    },
+    "hi": {
+     "first_cell": 0.0009891939274271344,
+     "u_tau_ref": 30.972079733177225,
+     "y_plus_top_face": 1.0000000000001035
+    }
+   },
+   "max_ratio": 2.593616957967249,
+   "max_spacing_over_Lref": 0.020000000000000018
+  },
+  "G2": {
+   "cells": 262,
+   "y_check": {
+    "lo": {
+     "first_cell": 0.000494596963713516,
+     "u_tau_ref": 30.972079733177225,
+     "y_plus_top_face": 0.5
+    },
+    "hi": {
+     "first_cell": 0.0004945969637135672,
+     "u_tau_ref": 30.972079733177225,
+     "y_plus_top_face": 0.5000000000000517
+    }
+   },
+   "max_ratio": 2.5936169579672863,
+   "max_spacing_over_Lref": 0.010000000000000009
+  },
+  "G3": {
+   "cells": 524,
+   "y_check": {
+    "lo": {
+     "first_cell": 0.000247298481856758,
+     "u_tau_ref": 30.972079733177225,
+     "y_plus_top_face": 0.25
+    },
+    "hi": {
+     "first_cell": 0.0002472984818568946,
+     "u_tau_ref": 30.972079733177225,
+     "y_plus_top_face": 0.2500000000001381
+    }
+   },
+   "max_ratio": 2.5936169579670794,
+   "max_spacing_over_Lref": 0.0050000000000001155
+  }
+ }
+}

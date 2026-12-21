@@ -1,0 +1,56 @@
+{
+ "id": "channel.Ub.Re2004",
+ "levels": {
+  "G1": {
+   "cells": 140,
+   "y_check": {
+    "lo": {
+     "first_cell": 0.0004989262110086671,
+     "u_tau_ref": 1.0,
+     "y_plus_top_face": 1.0
+    },
+    "hi": {
+     "first_cell": 0.0004989262110086656,
+     "u_tau_ref": 1.0,
+     "y_plus_top_face": 0.999999999999997
+    }
+   },
+   "max_ratio": 1.1500000000000012,
+   "max_spacing_over_Lref": 0.020000000000000018
+  },
+  "G2": {
+   "cells": 280,
+   "y_check": {
+    "lo": {
+     "first_cell": 0.0002494631055043336,
+     "u_tau_ref": 1.0,
+     "y_plus_top_face": 0.5
+    },
+    "hi": {
+     "first_cell": 0.0002494631055043328,
+     "u_tau_ref": 1.0,
+     "y_plus_top_face": 0.4999999999999985
+    }
+   },
+   "max_ratio": 1.1500000000000028,
+   "max_spacing_over_Lref": 0.010000000000000009
+  },
+  "G3": {
+   "cells": 560,
+   "y_check": {
+    "lo": {
+     "first_cell": 0.0001247315527521668,
+     "u_tau_ref": 1.0,
+     "y_plus_top_face": 0.25
+    },
+    "hi": {
+     "first_cell": 0.0001247315527521664,
+     "u_tau_ref": 1.0,
+     "y_plus_top_face": 0.24999999999999925
+    }
+   },
+   "max_ratio": 1.1500000000000075,
+   "max_spacing_over_Lref": 0.0050000000000001155
+  }
+ }
+}

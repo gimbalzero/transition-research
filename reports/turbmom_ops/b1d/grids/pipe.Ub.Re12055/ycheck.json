@@ -1,0 +1,41 @@
+{
+ "id": "pipe.Ub.Re12055",
+ "levels": {
+  "G1": {
+   "cells": 83,
+   "y_check": {
+    "hi": {
+     "first_cell": 8.295588406082022e-05,
+     "u_tau_ref": 0.03939411764705882,
+     "y_plus_top_face": 0.9999999999995633
+    }
+   },
+   "max_ratio": 1.2340350320887414,
+   "max_spacing_over_Lref": 0.020000000000000018
+  },
+  "G2": {
+   "cells": 166,
+   "y_check": {
+    "hi": {
+     "first_cell": 4.14779420303546e-05,
+     "u_tau_ref": 0.03939411764705882,
+     "y_plus_top_face": 0.49999999999911254
+    }
+   },
+   "max_ratio": 1.234035032088733,
+   "max_spacing_over_Lref": 0.010000000000000009
+  },
+  "G3": {
+   "cells": 332,
+   "y_check": {
+    "hi": {
+     "first_cell": 2.07389710151773e-05,
+     "u_tau_ref": 0.03939411764705882,
+     "y_plus_top_face": 0.24999999999955627
+    }
+   },
+   "max_ratio": 1.234035032088733,
+   "max_spacing_over_Lref": 0.0050000000000000044
+  }
+ }
+}

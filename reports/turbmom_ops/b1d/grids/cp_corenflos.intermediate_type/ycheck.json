@@ -1,0 +1,56 @@
+{
+ "id": "cp_corenflos.intermediate_type",
+ "levels": {
+  "G1": {
+   "cells": 107,
+   "y_check": {
+    "lo": {
+     "first_cell": 0.0071638369510709935,
+     "u_tau_ref": 0.05561354581673307,
+     "y_plus_top_face": 1.0
+    },
+    "hi": {
+     "first_cell": 0.007163836951070923,
+     "u_tau_ref": 0.05561354581673307,
+     "y_plus_top_face": 0.9999999999999902
+    }
+   },
+   "max_ratio": 6.012122019357358,
+   "max_spacing_over_Lref": 0.020000000000000018
+  },
+  "G2": {
+   "cells": 214,
+   "y_check": {
+    "lo": {
+     "first_cell": 0.0035819184755354967,
+     "u_tau_ref": 0.05561354581673307,
+     "y_plus_top_face": 0.5
+    },
+    "hi": {
+     "first_cell": 0.0035819184755354616,
+     "u_tau_ref": 0.05561354581673307,
+     "y_plus_top_face": 0.4999999999999951
+    }
+   },
+   "max_ratio": 6.012122019357358,
+   "max_spacing_over_Lref": 0.010000000000000009
+  },
+  "G3": {
+   "cells": 428,
+   "y_check": {
+    "lo": {
+     "first_cell": 0.0017909592377677484,
+     "u_tau_ref": 0.05561354581673307,
+     "y_plus_top_face": 0.25
+    },
+    "hi": {
+     "first_cell": 0.0017909592377676198,
+     "u_tau_ref": 0.05561354581673307,
+     "y_plus_top_face": 0.24999999999998204
+    }
+   },
+   "max_ratio": 6.0121220193576255,
+   "max_spacing_over_Lref": 0.0050000000000001155
+  }
+ }
+}
