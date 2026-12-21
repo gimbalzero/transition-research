@@ -17,6 +17,7 @@ section 5); two-grid change <= 2 % (project rule). No band is frozen for this ro
 """
 import csv
 import os
+import re
 import sys
 
 import numpy as np
@@ -30,9 +31,13 @@ OUT = os.path.join(ROOT, "reports", "turbmom_ops", "pt2_su2")
 RT = [1006.534, 1420.96, 2000.703, 2536.827, 3031.843, 3273.634, 3626.304, 3969.154, 4061.378]
 
 
+def num(v):  # the rans2d runner wrote numpy reprs ("np.float64(0.004)")
+    return float(re.sub(r"^np\.float64\((.*)\)$", r"\1", v))
+
+
 def stations(path):
     rows = list(csv.DictReader(open(path)))
-    return np.array([float(r["cf"]) for r in rows]), rows[0]
+    return np.array([num(r["cf"]) for r in rows]), rows[0]
 
 
 def verdict(d):
@@ -51,8 +56,13 @@ print("principle-pt2 cross-check, ZPG plate from Re_theta 677: C_f at the nine s
 print("constants principle-c1 (kappa 0.401, A 25.2, p 0.639, q 0.352, c 1.118), g* = 2/3")
 print(f"1-D march (principle_lea, dx_frac 0.02): {len(h)} steps to Re_theta {th[-1]:.1f}")
 for nm, m in (("SU2 2-D G1", m1), ("SU2 2-D G2", m2), ("rans2d G1", k1), ("rans2d G2", k2)):
-    print(f"{nm}: {int(m['cells'])} cells, {int(m['iterations'])} iterations, stop: {m['stop'][:2]}; theta at the last column "
+    print(f"{nm}: {int(m['cells'])} cells, {int(m['iterations'])} iterations, stop: {m['stop'].split(':')[0]}; theta at the last column "
           f"{float(m['theta_end']):.1f}" + (f"; spanwise non-uniformity n/a" if False else ""))
+print("rans2d spread (max - min of the last 5 blocks of 50, relative), per station: G1 "
+      + " ".join(f"{100 * num(r['spread']):.2f}" for r in csv.DictReader(open(os.path.join(OUT, 'pt2_rans2d_zpg_G1.csv')))) + " %; G2 "
+      + " ".join(f"{100 * num(r['spread']):.2f}" for r in csv.DictReader(open(os.path.join(OUT, 'pt2_rans2d_zpg_G2.csv')))) + " %")
+print("SU2 stop: both grids ended at maxiter (the driver's C_f(x) change < 1e-6 per chunk test was not met: the change sat at 4e-4 to 1.5e-3, "
+      "the ambient l toggling); the C_f(4061) read-out of each was stable to 4e-6 (G1, last 5000 iterations) and 2e-4 per chunk (G2, last chunks)")
 print()
 print("  Re_theta      1-D    SU2 G1    SU2 G2  rans2d G1 rans2d G2")
 for k, r in enumerate(RT):

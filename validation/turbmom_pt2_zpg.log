@@ -1,0 +1,28 @@
+principle-pt2 cross-check, ZPG plate from Re_theta 677: C_f at the nine scored Re_theta; implementation check, not a scored row
+constants principle-c1 (kappa 0.401, A 25.2, p 0.639, q 0.352, c 1.118), g* = 2/3
+1-D march (principle_lea, dx_frac 0.02): 3529 steps to Re_theta 4100.7
+SU2 2-D G1: 18432 cells, 30000 iterations, stop: NOT CONVERGED; theta at the last column 4735.6
+SU2 2-D G2: 73728 cells, 8000 iterations, stop: NOT CONVERGED; theta at the last column 4728.8
+rans2d G1: 18432 cells, 600 iterations, stop: fixed budget 600 iterations (mean of the last 5 blocks of 50); theta at the last column 5915.9
+rans2d G2: 73728 cells, 600 iterations, stop: fixed budget 600 iterations (mean of the last 5 blocks of 50); theta at the last column 5752.1
+rans2d spread (max - min of the last 5 blocks of 50, relative), per station: G1 1.05 0.62 0.03 0.83 1.58 0.40 0.38 2.36 2.99 %; G2 0.74 1.53 0.42 0.19 0.26 0.16 1.67 0.91 1.16 %
+SU2 stop: both grids ended at maxiter (the driver's C_f(x) change < 1e-6 per chunk test was not met: the change sat at 4e-4 to 1.5e-3, the ambient l toggling); the C_f(4061) read-out of each was stable to 4e-6 (G1, last 5000 iterations) and 2e-4 per chunk (G2, last chunks)
+
+  Re_theta      1-D    SU2 G1    SU2 G2  rans2d G1 rans2d G2
+    1006.5  0.003997  0.003506  0.003487  0.004099  0.004086
+    1421.0  0.003677  0.003359  0.003346  0.004100  0.004048
+    2000.7  0.003417  0.003206  0.003198  0.003796  0.003838
+    2536.8  0.003255  0.003097  0.003092  0.003637  0.003682
+    3031.8  0.003141  0.003016  0.003011  0.003556  0.003552
+    3273.6  0.003094  0.002981  0.002977  0.003527  0.003490
+    3626.3  0.003033  0.002934  0.002931  0.003348  0.003393
+    3969.2  0.002981  0.002894  0.002891  0.003306  0.003318
+    4061.4  0.002967  0.002884  0.002881  0.003302  0.003308
+
+Two-grid change (G2 against G1; project rule: within 2 %)
+SU2                                max  0.554 %  mean  0.224 %  at Re_theta 4061  -0.119 %  -> CLOSE
+rans2d                             max  1.369 %  mean  0.774 %  at Re_theta 4061  +0.175 %  -> CLOSE
+Solver against solver on the finest grid (levels AGREE 0.5 %, CLOSE 2 %)
+SU2 G2 against rans2d G2           max 17.339 %  mean 14.891 %  at Re_theta 4061 -12.894 %  -> DIFFER
+SU2 G2 against the 1-D march       max 12.752 %  mean  5.597 %  at Re_theta 4061  -2.908 %  -> DIFFER
+rans2d G2 against the 1-D march    max 13.114 %  mean 10.923 %  at Re_theta 4061 +11.463 %  -> DIFFER
