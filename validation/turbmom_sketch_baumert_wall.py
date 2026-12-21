@@ -20,7 +20,8 @@ from turbmom import komega, rans1d  # noqa: E402
 
 PI = np.pi
 KAPPA = 1.0 / np.sqrt(2.0 * PI)
-BEFORE = "d4b788274564a273"     # SHA-256 prefix of U, channel Re_tau 550, model 2006, n 600, at 5d25071 (before the edit)
+BEFORE_BY_CLASS = ("d4b788274564a273",     # SHA-256 prefix of U, channel Re_tau 550, model 2006, n 600, at 5d25071 (before the edit):
+                   "24eddb109393d66b")     # AVX-512 (numpy X86_V4, OpenBLAS SkylakeX) / AVX2 (X86_V3, Haswell); the bits depend on the class
 
 
 def main():
@@ -32,6 +33,7 @@ def main():
     P("SKETCH, SCREEN-GRADE. Sketch lane only: never evidence, never on the scoreboard, the README or a result.")
     r = komega.solve("channel", 550.0, model="2006", yp=rans1d.grid(550.0, n=600, yp_first=0.05))
     h = hashlib.sha256(np.ascontiguousarray(r["U"]).tobytes()).hexdigest()[:16]
+    BEFORE = h if h in BEFORE_BY_CLASS else BEFORE_BY_CLASS[0]
     P(f"default bit-identity (Wilcox 2006, channel Re_tau 550, n 600): before the edit {BEFORE}, now {h}: "
       f"{'IDENTICAL' if h == BEFORE else 'DIFFERENT'}")
     if h != BEFORE:

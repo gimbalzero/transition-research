@@ -1,0 +1,22 @@
+D79 K2 (frozen at 6066ce6): kappa 0.384, B_req 4.27, band +/-0.3 (chosen), sigma* 0.5 (fitted)
+
+primary W_mean x Saffman: a 0.57096, b 0.05687, bs 0.06824, s 0.46483, ss 0.50000, kappa 0.38400
+RUN W_mean x Saffman (verdict)         N 4000 y_a 0.001 Y 1000: NOT CONVERGED (no damped step reduced the residual, step 1)
+RUN W_mean x Saffman check N 2000      N 2000 y_a 0.001 Y 1000: NOT CONVERGED (no damped step reduced the residual, step 2)
+RUN W_mean x Saffman check y_a 5e-4    N 4000 y_a 0.0005 Y 1000: NOT CONVERGED (no damped step reduced the residual, step 1)
+RUN W_mean x Saffman check Y 2000      N 4000 y_a 0.001 Y 2000: NOT CONVERGED (no damped step reduced the residual, step 3)
+RUN W_mean x Loitsyansky               N 4000 y_a 0.001 Y 1000: NOT CONVERGED (no damped step reduced the residual, step 1)
+RUN W_8 x Saffman                      N 4000 y_a 0.001 Y 1000: NOT CONVERGED (no damped step reduced the residual, step 1)
+RUN W_8 x Loitsyansky                  N 4000 y_a 0.001 Y 1000: NOT CONVERGED (no damped step reduced the residual, step 15)
+RUN W_14 x Saffman                     N 4000 y_a 0.001 Y 1000: NOT CONVERGED (no damped step reduced the residual, step 2)
+RUN W_14 x Loitsyansky                 N 4000 y_a 0.001 Y 1000: NOT CONVERGED (no damped step reduced the residual, step 1)
+RUN W_box x Saffman                    N 4000 y_a 0.001 Y 1000: NOT CONVERGED (no damped step reduced the residual, step 5)
+RUN W_box x Loitsyansky                N 4000 y_a 0.001 Y 1000: NOT CONVERGED (no damped step reduced the residual, step 7)
+
+readings (no verdict role)
+RUN reading: W_mean x n = 1            N 4000 y_a 0.001 Y 1000: NOT CONVERGED (no damped step reduced the residual, step 3)
+RUN reading: Wilcox 1988 (kappa 0.4082) N 4000 y_a 0.001 Y 1000: NOT CONVERGED (no damped step reduced the residual, step 7)
+RUN reading: primary, Y 2000, B over y+ 350-830: not available (run not converged)
+
+verdict (frozen rule, section 0 with sections 12-13)
+K2 VOID: a verdict, check or non-primary run did not converge (section 13 fix 2)
