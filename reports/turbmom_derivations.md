@@ -16592,7 +16592,7 @@ No new run. Each judge finding and its change:
   claim" list.
 
 
-## D89 (2026-12-21). Can the Principle carry the 3-D stress anisotropy that drives secondary flow in a straight duct, with every 1-D and planar 2-D row unchanged and no constant fitted to a duct? Paper first, coordinator (owner request 2026-12-20/21; opus by the owner's yes for this task). Status: REVISION 1 (section 10) after judge DERIVATION report 1 (UNSOUND, `reports/turbmom_ops/judge/D89_derivation.md`): Q is replaced by the cofactor adj(S); the planar identity is restated; the round jet is not invisible; c_q is calibrated (7 constants); P89c's interval comes from solves at the interval ends, not from linear scaling; the duct test does not separate the rule from S-A-QCR. Sections 3-8 stand only as corrected by section 10.
+## D89 (2026-12-21). Can the Principle carry the 3-D stress anisotropy that drives secondary flow in a straight duct, with every 1-D and planar 2-D row unchanged and no constant fitted to a duct? Paper first, coordinator (owner request 2026-12-20/21; opus by the owner's yes for this task). Status: REVISION 2 (section 11, text only) after judge DERIVATION report 2 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D89_derivation_rev1.md`); revision 1 (section 10) followed report 1 (UNSOUND, `reports/turbmom_ops/judge/D89_derivation.md`): Q is replaced by the cofactor adj(S); the planar identity is restated; the round jet is not invisible; c_q is calibrated (7 constants); P89c's interval comes from solves at the interval ends, not from linear scaling; the duct test does not separate the rule from S-A-QCR. Sections 3-8 stand only as corrected by section 10.
 
 ### 1. Question and literature
 
@@ -16797,4 +16797,52 @@ matching section 2.
 **What this rule is, stated plainly.** principle-pt2q is QCR's duct mechanism with its coefficient taken from the
 channel DNS and with no effect on planar flows. Its duct result is expected to resemble S-A-QCR's; its claim to
 difference is the planar invisibility, which fact 46 says matters.
+
+### 11. Revision 2 (2026-12-21, text only), answering judge report 2 (SOUND WITH LIMITS)
+
+**F1, rule statement (final).** principle-pt2q: R = 2ν_tS − ⅔k-part as the host solver already treats it (unchanged)
++ c_q(ν_t/|S|)C, with **S the raw symmetric velocity gradient** (not the deviatoric strain) for both |S| = √(2S:S) and
+C, and **C evaluated component by component as explicit cofactors of S** (C_11 = S_22S_33 − S_23², C_12 =
+S_13S_23 − S_12S_33, and so on), not by the formula S² − I₁S + I₂I, which leaves round-off in the plane (judge's
+sample: 8,636 of 10,000 planar states nonzero, up to 7.6·10⁻¹⁶|S|²). The added term is zero where |S| = 0. The first
+term, 2ν_tS and its compressible deviator, is exactly the host's existing Boussinesq term, untouched.
+
+**F2, F3, P89a″ (replaces P89a′).** (i) In 1-D and 2-D codes (in-house and SU2 2-D), where out-of-plane gradients are
+exact zeros, every planar row is bit-identical under principle-pt2q and PT2. (ii) In 3-D extruded runs of planar rows,
+the out-of-plane gradients are round-off (commit 193d58e: extrusion reproduces 2-D to 1·10⁻¹⁰), so the claim is
+identity of every scored quantity to 1·10⁻⁸ relative. (iii) The fully developed pipe: C_f bit-identical in
+incompressible solvers; in a compressible SU2 run |ΔC_f|/C_f ≤ 1·10⁻³ (the density change is ≤ 2.1·10⁻⁴, E89.7).
+
+**F4.** Draft constants registry committed: `reports/turbmom_ops/constants/drafts/d89_principle_pt2q.json` (fitted 7,
+with c_q's rule and interval; five structural choices labelled chosen). The claims file gains E89.7r, the QCR
+equivalence and the predictions at the freeze.
+
+**F5, P89b″ and P89c″ (replace P89b′, P89c′).**
+- **Reynolds number:** each run is at the DNS row's bulk Reynolds number Re_b (pressure gradient adjusted); V and W
+  are normalised by U_b.
+- **DNS maximum:** max over the cross-section of √(V² + W²)/U_b after the DNS field is averaged with its reflections
+  (the four quadrants as available and the diagonal reflection y ↔ z with V ↔ W). The raw (unfolded) maximum is
+  reported beside it, and their difference is added to the measurement term.
+- **Topology test (P89b″), on the folded field of the model and of the DNS, in each quadrant:** (i) at the midpoint
+  of the segment from the duct centre to the corner, the bisector component of (V, W) points into the corner; (ii) on
+  the wall bisector at 0.25 h from the wall (h the half-side), the wall-normal velocity points away from the wall;
+  (iii) the stream function of the cross-plane flow changes sign across the corner bisector and nowhere else on the
+  segment from the centre to each wall midpoint (two cells per quadrant, eight in all). Pass when (i)-(iii) hold for
+  the model wherever they hold for the DNS.
+- **Combination:** P89c″ passes only if both rows (Re_τ 227 and 519) pass; it fails if either fails; a row whose
+  two-grid change exceeds 2% is NO VERDICT, and the prediction is then NO VERDICT unless the other row fails.
+- **Measurement band, labelled as a declared choice:** 9% (Re_τ 227) and 5% (Re_τ 519) of the maximum are fact 41's
+  screen-grade y ↔ z asymmetry (max|V − Wᵀ|/max|V|), not a measured spread of the maximum. They are used as the
+  measurement term by declaration.
+
+**F8, freeze order.** The predictions are frozen before any S-A-QCR duct result is committed anywhere (the
+`claude/3d-baselines` helper runs the 3-D bump first; the duct follows). The SEEN list at the freeze will state that
+no QCR or other secondary-flow duct result existed at the freeze commit.
+
+**F9.** E89.3: a skewed layer's lag needs dependence beyond the local ∇U (history, non-locality, or other local
+fields such as ∇P).
+
+**F10.** Round jet: near the axis |S| ≈ 3.5V/r, so the relative change there is about c_q/7 (≈ 0.27 at 1.88), not
+O(1). The 1-D/2-D gap is the thin-layer truncation of an O(spreading-rate) term, not a rule defect; P89e stays
+report-only.
 
