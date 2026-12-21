@@ -2,7 +2,7 @@
 """B1D bands proposal (SPEC section 11 item 3) from the source papers and committed data.
 
 Writes reports/turbmom_ops/b1d/bands_proposal.json and bands_proposal.md and prints a summary (the .log).
-No turbulence model is run; rows.json is only read.
+No turbulence model is run; rows.json is only read. Part c comes from validation/turbmom_b1d_targets.log.
 
     python -I validation/turbmom_b1d_bands.py
 """
@@ -21,6 +21,19 @@ B1D = ROOT / "reports" / "turbmom_ops" / "b1d"
 ROWS = json.loads((B1D / "rows.json").read_text())["rows"]
 BY = {r["row_id"]: r for r in ROWS}
 TOL = 0.02  # "within 2% of the row's parameter"
+TARGETS_LOG = ROOT / "validation" / "turbmom_b1d_targets.log"
+
+
+def self_consistency():
+    """SPEC section 5: w_c is the largest difference over all routes the targets check prints for a row."""
+    out = {}
+    for ln in TARGETS_LOG.read_text().splitlines():
+        m = re.match(r"\s+(\S+)\s+centre \S+\s+second \S+\s+diff\s+([+-][\d.]+)%", ln)
+        if m:
+            out[m[1]] = max(out.get(m[1], 0.0), abs(float(m[2])) / 100)
+    unknown = set(out) - set(BY)
+    assert out and not unknown, unknown
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -279,11 +292,12 @@ def band(a, wb, wc, floor):
 
 def build():
     out = []
+    routes = self_consistency()
     for row in ROWS:
         a, alts = primary(row)
         ind = independents(row)
         wb = part_b(row, ind)
-        wc = float(row["w_c"])
+        wc = routes.get(row["row_id"], 0.0)
         floor = float(row["w_iii"])
         w, part = band(a, wb, wc, floor)
         absolute = row["value_unit"].startswith("absolute")

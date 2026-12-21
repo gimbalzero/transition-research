@@ -2,7 +2,10 @@
 
 ## Result of the rule
 108 rows: band set by the source (a) 11, by a partial figure 2, by independent sources (b) 10, by the source against
-itself (c) 3, by the present floor 82. 11 rows get wider than before, 12 narrower. Most sources state nothing for the
+itself (c) 4, by the present floor 81. Against `rows.json` as of SPEC draft 4, 12 rows get wider and 15 narrower.
+c is read from `validation/turbmom_b1d_targets.log` (SPEC section 5): the largest difference over its "second" routes.
+The rough-channel window lines there are labelled "reading only" (another definition) and are not counted; counting
+them would not change a band under the primary reading. Most sources state nothing for the
 scored quantity, and few rows have another group's run within 2% of their parameter.
 
 ## Open readings (none chosen silently; every alternative band is in the tables)

@@ -18,25 +18,25 @@ Columns: a = the primary source (kind: full, partial = sampling only, none, not 
 
 | row | a (kind) | b | c | floor | band | set by | was | other readings (band) |
 |---|---|---|---|---|---|---|---|---|
-| pipe.Ub.Re496 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | P2024_bound_1pct_is_w_i 1%; P2021_same_code_transferred 0.15% |
-| pipe.Ub.Re1132 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | P2024_bound_1pct_is_w_i 1%; P2021_same_code_transferred 0.15% |
+| pipe.Ub.Re496 | none | - | 0.01% | 0.5% | **0.5%** | floor | 0.5% | P2024_bound_1pct_is_w_i 1%; P2021_same_code_transferred 0.15% |
+| pipe.Ub.Re1132 | none | - | 0.07% | 0.5% | **0.5%** | floor | 0.5% | P2024_bound_1pct_is_w_i 1%; P2021_same_code_transferred 0.15% |
 | pipe.Ub.Re1972 | none | 0.448% | - | 0.5% | **0.448%** | b | 0.5% | P2024_bound_1pct_is_w_i 1%; P2021_same_code_transferred 0.448% |
 | pipe.Ub.Re3027 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | P2024_bound_1pct_is_w_i 1%; P2021_same_code_transferred 0.15% |
-| pipe.Ub.Re6008 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | P2024_bound_1pct_is_w_i 1%; P2021_same_code_transferred 0.15% |
+| pipe.Ub.Re6008 | none | - | 0.08% | 0.5% | **0.5%** | floor | 0.5% | P2024_bound_1pct_is_w_i 1%; P2021_same_code_transferred 0.15% |
 | pipe.Ub.Re12055 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | P2024_bound_1pct_is_w_i 1%; P2021_same_code_transferred 0.15% |
-| superpipe.lambda.4af | 2.2% (full) | - | - | 2% | **2.2%** | a | 2% | McK_1p1_taken_as_95 1.1% |
-| superpipe.lambda.8f | 2.2% (full) | - | - | 2% | **2.2%** | a | 2% | McK_1p1_taken_as_95 1.1% |
-| superpipe.lambda.11f | 2.2% (full) | - | - | 2% | **2.2%** | a | 2% | McK_1p1_taken_as_95 1.1% |
-| superpipe.lambda.14f | 2.2% (full) | - | - | 2% | **2.2%** | a | 2% | McK_1p1_taken_as_95 1.1% |
+| superpipe.lambda.4af | 2.2% (full) | - | 0.12% | 2% | **2.2%** | a | 2% | McK_1p1_taken_as_95 1.1% |
+| superpipe.lambda.8f | 2.2% (full) | - | 0.33% | 2% | **2.2%** | a | 2% | McK_1p1_taken_as_95 1.1% |
+| superpipe.lambda.11f | 2.2% (full) | - | 0.18% | 2% | **2.2%** | a | 2% | McK_1p1_taken_as_95 1.1% |
+| superpipe.lambda.14f | 2.2% (full) | - | 0.19% | 2% | **2.2%** | a | 2% | McK_1p1_taken_as_95 1.1% |
 | superpipe.lambda.18f | 2.2% (full) | - | - | 2% | **2.2%** | a | 2% | McK_1p1_taken_as_95 1.1% |
-| superpipe.lambda.21f | 2.2% (full) | - | - | 2% | **2.2%** | a | 2% | McK_1p1_taken_as_95 1.1% |
+| superpipe.lambda.21f | 2.2% (full) | - | 0.02% | 2% | **2.2%** | a | 2% | McK_1p1_taken_as_95 1.1% |
 
 ## open_channel
 
 | row | a (kind) | b | c | floor | band | set by | was | other readings (band) |
 |---|---|---|---|---|---|---|---|---|
-| open_channel.Ub.Re181 | 0.3% (full) | 0.258% | - | 0.5% | **0.3%** | a | 0.5% | P2023_bound_taken_as_95 0.258% |
-| open_channel.Ub.Re541 | 0.3% (full) | 0.587% | - | 0.5% | **0.587%** | b | 0.5% | P2023_bound_taken_as_95 0.587% |
+| open_channel.Ub.Re181 | 0.3% (full) | 0.258% | 0.02% | 0.5% | **0.3%** | a | 0.5% | P2023_bound_taken_as_95 0.258% |
+| open_channel.Ub.Re541 | 0.3% (full) | 0.587% | 0.01% | 0.5% | **0.587%** | b | 0.5% | P2023_bound_taken_as_95 0.587% |
 | open_channel.Ub.Re994 | 0.3% (full) | 0.475% | - | 0.5% | **0.475%** | b | 0.5% | P2023_bound_taken_as_95 0.475% |
 | open_channel.Ub.Re1996 | 0.3% (full) | 0.43% | - | 0.5% | **0.43%** | b | 0.5% | P2023_bound_taken_as_95 0.43% |
 | open_channel.Ub.Re3009 | 0.3% (full) | - | - | 0.5% | **0.3%** | a | 0.5% | P2023_bound_taken_as_95 0.15% |
@@ -74,22 +74,22 @@ Columns: a = the primary source (kind: full, partial = sampling only, none, not 
 
 | row | a (kind) | b | c | floor | band | set by | was | other readings (band) |
 |---|---|---|---|---|---|---|---|---|
-| cp_kkh.Retau_fixed.CP1 | not obtained | - | 0.0498% | 0.5% | **0.5%** | floor | 0.5% | - |
-| cp_kkh.Retau_fixed.CP2 | not obtained | - | 0.909% | 0.5% | **0.909%** | c | 0.909% | - |
-| cp_kkh.Retau_fixed.CP3 | not obtained | - | 0.188% | 0.5% | **0.5%** | floor | 0.5% | - |
-| cp_kkh.Retau_moving.CP1 | not obtained | - | 0.496% | 0.5% | **0.5%** | floor | 0.5% | - |
-| cp_kkh.Retau_moving.CP2 | not obtained | - | 0.921% | 0.5% | **0.921%** | c | 0.921% | - |
-| cp_kkh.Retau_moving.CP3 | not obtained | - | 0.681% | 0.5% | **0.681%** | c | 0.681% | - |
+| cp_kkh.Retau_fixed.CP1 | not obtained | - | 0.05% | 0.5% | **0.5%** | floor | 0.5% | - |
+| cp_kkh.Retau_fixed.CP2 | not obtained | - | 0.91% | 0.5% | **0.91%** | c | 0.909% | - |
+| cp_kkh.Retau_fixed.CP3 | not obtained | - | 0.19% | 0.5% | **0.5%** | floor | 0.5% | - |
+| cp_kkh.Retau_moving.CP1 | not obtained | - | 0.5% | 0.5% | **0.5%** | floor | 0.5% | - |
+| cp_kkh.Retau_moving.CP2 | not obtained | - | 8.43% | 0.5% | **8.43%** | c | 8.43% | - |
+| cp_kkh.Retau_moving.CP3 | not obtained | - | 15.4% | 0.5% | **15.4%** | c | 15.4% | - |
 | cp_corenflos.Retau_fixed.poiseuille_type | not obtained | - | - | 1% | **1%** | floor | 1% | - |
 | cp_corenflos.Retau_fixed.intermediate_type | not obtained | - | - | 1% | **1%** | floor | 1% | - |
 | cp_corenflos.Retau_fixed.couette_type.typcou4 | not obtained | - | - | 1% | **1%** | floor | 1% | - |
 | cp_corenflos.Retau_moving.poiseuille_type | not obtained | - | - | 1% | **1%** | floor | 1% | - |
 | cp_corenflos.Retau_moving.couette_type.typcou4 | not obtained | - | - | 1% | **1%** | floor | 1% | - |
-| cp_cpqs.Retau_fpg.C3000a | none | - | - | 0.5% | **0.5%** | floor | 0.5% | CPQS_codes_A_B_C_count_as_independent 0.023% |
-| cp_cpqs.Retau_fpg.C6000a | none | - | - | 0.5% | **0.5%** | floor | 0.5% | CPQS_codes_A_B_C_count_as_independent 0.0849% |
-| cp_cpqs.Retau_fpg.C6000b | none | - | - | 0.5% | **0.5%** | floor | 0.5% | CPQS_codes_A_B_C_count_as_independent 0% |
-| cp_cpqs.Retau_fpg.C12000a | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
-| cp_cpqs.Retau_fpg.C12000b | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
+| cp_cpqs.Retau_fpg.C3000a | none | - | 0.05% | 0.5% | **0.5%** | floor | 0.5% | CPQS_codes_A_B_C_count_as_independent 0.05% |
+| cp_cpqs.Retau_fpg.C6000a | none | - | 0.02% | 0.5% | **0.5%** | floor | 0.5% | CPQS_codes_A_B_C_count_as_independent 0.0849% |
+| cp_cpqs.Retau_fpg.C6000b | none | - | 0.07% | 0.5% | **0.5%** | floor | 0.5% | CPQS_codes_A_B_C_count_as_independent 0.07% |
+| cp_cpqs.Retau_fpg.C12000a | none | - | 0.29% | 0.5% | **0.5%** | floor | 0.5% | - |
+| cp_cpqs.Retau_fpg.C12000b | none | - | 0.02% | 0.5% | **0.5%** | floor | 0.5% | - |
 | cp_cheng.Retau_top.Re4000 | not obtained | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
 | cp_cheng.Retau_top.Re6000 | not obtained | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
 
@@ -97,17 +97,17 @@ Columns: a = the primary source (kind: full, partial = sampling only, none, not 
 
 | row | a (kind) | b | c | floor | band | set by | was | other readings (band) |
 |---|---|---|---|---|---|---|---|---|
-| rotating_channel.Retau_unstable.Reb31600.Ro0.45 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
-| rotating_channel.Retau_unstable.Reb31600.Ro0.9 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
-| rotating_channel.Retau_unstable.Reb31600.Ro1.2 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
-| rotating_channel.Retau_unstable.Reb30000.Ro1.5 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
-| rotating_channel.Retau_unstable.Reb30000.Ro2.1 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
+| rotating_channel.Retau_unstable.Reb31600.Ro0.45 | none | - | 0.02% | 0.5% | **0.5%** | floor | 0.5% | - |
+| rotating_channel.Retau_unstable.Reb31600.Ro0.9 | none | - | 0.03% | 0.5% | **0.5%** | floor | 0.5% | - |
+| rotating_channel.Retau_unstable.Reb31600.Ro1.2 | none | - | 0.04% | 0.5% | **0.5%** | floor | 0.5% | - |
+| rotating_channel.Retau_unstable.Reb30000.Ro1.5 | none | - | 0.18% | 0.5% | **0.5%** | floor | 0.5% | - |
+| rotating_channel.Retau_unstable.Reb30000.Ro2.1 | none | - | 0.31% | 0.5% | **0.5%** | floor | 0.5% | - |
 | rotating_channel.Retau_unstable.Reb30000.Ro2.7 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
-| rotating_channel.Retau_stable.Reb31600.Ro0.45 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
-| rotating_channel.Retau_stable.Reb31600.Ro0.9 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
-| rotating_channel.Retau_stable.Reb31600.Ro1.2 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
-| rotating_channel.Retau_stable.Reb30000.Ro1.5 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
-| rotating_channel.Retau_stable.Reb30000.Ro2.1 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
+| rotating_channel.Retau_stable.Reb31600.Ro0.45 | none | - | 0.05% | 0.5% | **0.5%** | floor | 0.5% | - |
+| rotating_channel.Retau_stable.Reb31600.Ro0.9 | none | - | 0.07% | 0.5% | **0.5%** | floor | 0.5% | - |
+| rotating_channel.Retau_stable.Reb31600.Ro1.2 | none | - | 0.11% | 0.5% | **0.5%** | floor | 0.5% | - |
+| rotating_channel.Retau_stable.Reb30000.Ro1.5 | none | - | 0.29% | 0.5% | **0.5%** | floor | 0.5% | - |
+| rotating_channel.Retau_stable.Reb30000.Ro2.1 | none | - | 0.31% | 0.5% | **0.5%** | floor | 0.5% | - |
 | rotating_channel.Retau_stable.Reb30000.Ro2.7 | none | - | - | 0.5% | **0.5%** | floor | 0.5% | - |
 
 ## rotating_pipe
@@ -125,32 +125,32 @@ Columns: a = the primary source (kind: full, partial = sampling only, none, not 
 | row | a (kind) | b | c | floor | band | set by | was | other readings (band) |
 |---|---|---|---|---|---|---|---|---|
 | curved_channel.Cf_convex.R10.Re87000 | not obtained | - | - | 1% | **1%** | floor | 1% | - |
-| curved_channel.Cf_convex.R20.Re87000 | not obtained | - | - | 1% | **1%** | floor | 1% | - |
-| curved_channel.Cf_convex.R3.Re87000 | not obtained | - | - | 1% | **1%** | floor | 1% | - |
-| curved_channel.Cf_convex.R40.5.Re87000 | not obtained | - | - | 1% | **1%** | floor | 1% | - |
-| curved_channel.Cf_convex.R6.Re87000 | not obtained | - | - | 1% | **1%** | floor | 1% | - |
-| curved_channel.Cf_concave.R10.Re87000 | not obtained | - | - | 1% | **1%** | floor | 1% | - |
-| curved_channel.Cf_concave.R20.Re87000 | not obtained | - | - | 1% | **1%** | floor | 1% | - |
-| curved_channel.Cf_concave.R3.Re87000 | not obtained | - | - | 1% | **1%** | floor | 1% | - |
-| curved_channel.Cf_concave.R40.5.Re87000 | not obtained | - | - | 1% | **1%** | floor | 1% | - |
-| curved_channel.Cf_concave.R6.Re87000 | not obtained | - | - | 1% | **1%** | floor | 1% | - |
+| curved_channel.Cf_convex.R20.Re87000 | not obtained | - | 0.01% | 1% | **1%** | floor | 1% | - |
+| curved_channel.Cf_convex.R3.Re87000 | not obtained | - | 0.01% | 1% | **1%** | floor | 1% | - |
+| curved_channel.Cf_convex.R40.5.Re87000 | not obtained | - | 0.01% | 1% | **1%** | floor | 1% | - |
+| curved_channel.Cf_convex.R6.Re87000 | not obtained | - | 0.01% | 1% | **1%** | floor | 1% | - |
+| curved_channel.Cf_concave.R10.Re87000 | not obtained | - | 0.03% | 1% | **1%** | floor | 1% | - |
+| curved_channel.Cf_concave.R20.Re87000 | not obtained | - | 0.03% | 1% | **1%** | floor | 1% | - |
+| curved_channel.Cf_concave.R3.Re87000 | not obtained | - | 0.01% | 1% | **1%** | floor | 1% | - |
+| curved_channel.Cf_concave.R40.5.Re87000 | not obtained | - | 0.03% | 1% | **1%** | floor | 1% | - |
+| curved_channel.Cf_concave.R6.Re87000 | not obtained | - | 0.01% | 1% | **1%** | floor | 1% | - |
 
 ## injection_suction
 
 | row | a (kind) | b | c | floor | band | set by | was | other readings (band) |
 |---|---|---|---|---|---|---|---|---|
-| injection.Cf_blown | not obtained | - | - | 1% | **1%** | floor | 1% | - |
-| injection.Cf_suction | not obtained | - | - | 1% | **1%** | floor | 1% | - |
+| injection.Cf_blown | not obtained | - | 0.03% | 1% | **1%** | floor | 1% | - |
+| injection.Cf_suction | not obtained | - | 0.12% | 1% | **1%** | floor | 1% | - |
 
 ## rough_wall
 
 | row | a (kind) | b | c | floor | band | set by | was | other readings (band) |
 |---|---|---|---|---|---|---|---|---|
-| rough_pipe.lambda.rk15.logRe6.006 | none | - | - | 2% | **2%** | floor | 2% | - |
-| rough_pipe.lambda.rk30.6.logRe6.000 | none | - | - | 2% | **2%** | floor | 2% | - |
-| rough_pipe.lambda.rk60.logRe5.962 | none | - | - | 2% | **2%** | floor | 2% | - |
-| rough_pipe.lambda.rk126.logRe5.970 | none | - | - | 2% | **2%** | floor | 2% | - |
-| rough_pipe.lambda.rk252.logRe5.991 | none | - | - | 2% | **2%** | floor | 2% | - |
+| rough_pipe.lambda.rk15.logRe6.006 | none | - | 0.9% | 2% | **2%** | floor | 2% | - |
+| rough_pipe.lambda.rk30.6.logRe6.000 | none | - | 1.21% | 2% | **2%** | floor | 2% | - |
+| rough_pipe.lambda.rk60.logRe5.962 | none | - | 0.68% | 2% | **2%** | floor | 2% | - |
+| rough_pipe.lambda.rk126.logRe5.970 | none | - | 0.77% | 2% | **2%** | floor | 2% | - |
+| rough_pipe.lambda.rk252.logRe5.991 | none | - | 0.72% | 2% | **2%** | floor | 2% | - |
 | rough_channel.dU.Retau750.kplus75 | 0.799 (full) | - | - | 0.300 | **0.799** | a | 0.300 | Yang_5pct_taken_as_95 0.399; Yang_99pct_realisation_interval 0.310; Yang_sampling_only 0.300 |
 | rough_channel.dU.Retau1000.kplus100 | 0.890 (full) | - | - | 0.300 | **0.890** | a | 0.300 | Yang_5pct_taken_as_95 0.445; Yang_99pct_realisation_interval 0.310; Yang_sampling_only 0.300 |
 
@@ -158,18 +158,18 @@ Columns: a = the primary source (kind: full, partial = sampling only, none, not 
 
 | row | a (kind) | b | c | floor | band | set by | was | other readings (band) |
 |---|---|---|---|---|---|---|---|---|
-| compressible_channel.Cf.CH15A | none | - | - | 1% | **1%** | floor | 1% | - |
-| compressible_channel.Cf.CH15B | none | - | - | 1% | **1%** | floor | 1% | - |
-| compressible_channel.Cf.CH15C | none | - | - | 1% | **1%** | floor | 1% | - |
-| compressible_channel.Cf.CH3 | none | - | - | 1% | **1%** | floor | 1% | - |
+| compressible_channel.Cf.CH15A | none | - | 0.68% | 1% | **1%** | floor | 1% | - |
+| compressible_channel.Cf.CH15B | none | - | 0.55% | 1% | **1%** | floor | 1% | - |
+| compressible_channel.Cf.CH15C | none | - | 0.37% | 1% | **1%** | floor | 1% | - |
+| compressible_channel.Cf.CH3 | none | - | 2.34% | 1% | **2.34%** | c | 2.34% | - |
 
 ## compressible_pipe
 
 | row | a (kind) | b | c | floor | band | set by | was | other readings (band) |
 |---|---|---|---|---|---|---|---|---|
-| compressible_pipe.Cf.P15A | none | - | - | 1% | **1%** | floor | 1% | - |
-| compressible_pipe.Cf.P15B | none | - | - | 1% | **1%** | floor | 1% | - |
-| compressible_pipe.Cf.P15C | none | - | - | 1% | **1%** | floor | 1% | - |
+| compressible_pipe.Cf.P15A | none | - | 0.12% | 1% | **1%** | floor | 1% | - |
+| compressible_pipe.Cf.P15B | none | - | 0.1% | 1% | **1%** | floor | 1% | - |
+| compressible_pipe.Cf.P15C | none | - | 0.02% | 1% | **1%** | floor | 1% | - |
 
 ## sink_flow
 
