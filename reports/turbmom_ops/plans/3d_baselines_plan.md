@@ -50,7 +50,7 @@ chunk are committed (`reports/turbmom_ops/solver_audit/su2_bump3d_runs/`).
 SA: L9 C_D 5.1687e-3 | 5.2334e-3, C_D,p 1.9810e-3 | 2.1451e-3, C_D,v 3.1877e-3 | 3.0883e-3, C_L 2.3469e-2 | 2.4413e-2.
 L17 C_D 3.8918e-3 | 3.8597e-3, C_D,p 6.961e-4 | 7.169e-4, C_D,v 3.1958e-3 | 3.1428e-3, C_L 2.4611e-2 | 2.4816e-2.
 SST-Vm and Wilcox2006-klim-m values are in the same files (L9 and L17 rows, `ref/force_convergence_sstv.dat`, `_w06.dat`).
-Finest published (65x705x321) SA: C_D 3.5897e-3 | 3.5741e-3, C_L 2.5006e-2 | 2.5046e-2 (for the grid-trend report only).
+Finest published (65x705x321) SA: C_D 3.5897e-3 | 3.5741e-3, C_L 2.5006e-2 | 2.5046e-2 (grid-trend report only).
 
 ## 6. Reproduction criterion (frozen; applied separately to each model, level L9 and L17, quantity q)
 m = mean of the CFL3D and FUN3D values of that model on that level, s = |CFL3D - FUN3D|. PASS if

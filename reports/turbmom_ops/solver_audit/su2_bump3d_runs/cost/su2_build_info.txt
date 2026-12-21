@@ -1,0 +1,13 @@
+key: commit 12eb826f049ef7f67df974dfcb44cf36ee07c0f8; patches [7b8c6e518ce0a720b46129f675b0155493250d6acefc37212707ead4231666ce dd09ced1363cb94d3a11002d9004adbf2ffa9ed99296c99223cff150ef892d46 ]; options --buildtype=release -Dcpu-arch=haswell -Dwith-mpi=disabled -Denable-tecio=false -Denable-cgns=false; CXX g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; CXXFLAGS 
+variant: patched
+source: https://github.com/su2code/SU2.git tag v8.5.0 commit 12eb826f049ef7f67df974dfcb44cf36ee07c0f8
+patch: 0001-user-algebraic-stub.patch sha256 7b8c6e518ce0a720b46129f675b0155493250d6acefc37212707ead4231666ce
+patch: 0002-wilcox2006-komega.patch sha256 dd09ced1363cb94d3a11002d9004adbf2ffa9ed99296c99223cff150ef892d46
+meson options: --buildtype=release -Dcpu-arch=haswell -Dwith-mpi=disabled -Denable-tecio=false -Denable-cgns=false
+CC: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CXX: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+CXXFLAGS (environment): 
+compile flags (CEulerSolver.cpp): -fdiagnostics-color=always -DNDEBUG -D_FILE_OFFSET_BITS=64 -std=c++17 -O3 -fPIC -march=haswell -ffast-math -fno-finite-math-only
+host: Intel(R) Xeon(R) Processor @ 2.30GHz; 4 cores
+configure_s: 82; build_s: 178; ninja jobs: 4
+built: 2026-12-20T23:59:48Z

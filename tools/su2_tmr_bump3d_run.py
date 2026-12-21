@@ -1,7 +1,7 @@
 """Run SU2 on the NASA TMR 3-D bump-in-channel (VERIF/3DB) and write a committed summary.
 
-    python tools/su2_tmr_bump3d_run.py --model sa|sst|kw06 --level 9|17|33 [--chunk 500] [--maxiter 20000]
-        [--cfl 100] [--su2 /opt/su2/patched-haswell] [--rundir DIR] [--out DIR] [--cost N]
+    python tools/su2_tmr_bump3d_run.py --model sa|sst|kw06 --level 9|17|33 [--chunk 500] [--maxiter 8000]
+        [--cfl 50] [--su2 /opt/su2/patched-haswell] [--rundir DIR] [--out DIR] [--cost N]
 
 Case (TMR bump3d.html): M = 0.2, Re = 3e6 on length 1, compressible RANS, adiabatic no-slip bump wall, symmetry on the
 flat lower wall, the top (z = 5) and both sides (y = 0, -1), total-condition inflow (Pt/Pref = 1.02828, Tt/Tref =
@@ -76,8 +76,8 @@ def main():
     ap.add_argument("--model", required=True, choices=["sa", "sst", "kw06"])
     ap.add_argument("--level", required=True, type=int, choices=[5, 9, 17, 33])
     ap.add_argument("--chunk", type=int, default=500)
-    ap.add_argument("--maxiter", type=int, default=20000)
-    ap.add_argument("--cfl", type=float, default=100.0)
+    ap.add_argument("--maxiter", type=int, default=8000)
+    ap.add_argument("--cfl", type=float, default=50.0)
     ap.add_argument("--su2", default="/opt/su2/patched-haswell")
     ap.add_argument("--rundir", default=None)
     ap.add_argument("--meshdir", default="runs/su2_bump3d/meshes")

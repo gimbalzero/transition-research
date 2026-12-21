@@ -14,11 +14,16 @@ Files were downloaded 2026-12-20 and are untrusted data (read them with `python3
   14417920, 1802240, 225280, 28160, 3520): C_L, C_D, C_D,p, C_D,v. `ref/eddy_convergence_sa.dat`: mu_t/mu_ref at
   (x=0.3, y=-0.2, z=0.0035) and (x=1.2, y=-0.2, z=0.01) (SA only; not used for the frozen criteria).
   From https://tmbwg.github.io/turbmodels/Bump3d/{SA,SSTV,W06}/.
-- `ref_cp/cp-{surface,y0}-{sa,sstv,w06}-{cfl3d,fun3d}.zip`: Tecplot ASCII (`cp_surface_*.dat`: ordered I=33 x J=353
-  block, variables X, Y, Z, Cp, on the whole lower wall of the 33x353x161 grid, I fastest; `cp_y0_*.dat`: the y=0
-  plane of the lower wall, FE quads). Second-finest grid only. From
+- `ref_cp/cp-{surface,y0}-{sa,sstv,w06}-{cfl3d,fun3d}.zip`: Tecplot ASCII, second-finest grid (33x353x161) only.
+  `cp_surface_*_cfl3d.dat`: one ordered zone I=33 x J=353 (I fastest; X, Y, Z, Cp) covering the whole lower wall.
+  `cp_surface_*_fun3d.dat`: unstructured FE-quadrilateral zones, no grid indices: for SA and SST three zones (symmetry
+  3201 nodes, viscous wall "4000_QUAD" 5313 nodes = 33x161, symmetry 3201); for Wilcox2006 only the wall zone (5313
+  nodes). `cp_y0_*`: Cp on the vertical y=0 plane (CFL3D ordered I=1, J=353, K=161; FUN3D FE zone of 56833 nodes),
+  not wall values; the wall line is its k=1 edge. From
   https://www.nasa.gov/wp-content/uploads/2026/01/cp-{surface,y0}-{sa,sstv,w06}-{cfl3d,fun3d}-dat.zip (the link
   list on the TMR pages; the raw `.dat.gz` paths on the TMR site return 404).
+- `pages_text/`: the text of the TMR pages bump3d, bump3d_sa, bump3d_sstv, bump3d_w06, bump3d_grids (tags stripped,
+  fetched 2026-12-21; equations are images and absent), so that the model-variant statements can be checked.
 - `grids/`: the 2-D PLOT3D grids `bump_<n>levelsdown_<jdim>x<kdim>.p2dfmt[.gz]` (levels 1-5 down: 705x321 ... 45x21),
   TMR's `make3d_bump.f90` (2-D -> 3-D), the FUN3D neutral map `grid17x177x81.nmf` and `grid_all_vol.mapbc`. From the
   TMR grid archive https://www.nasa.gov/wp-content/uploads/2026/02/bump3dgrids-grids.zip (130 MB, sha256

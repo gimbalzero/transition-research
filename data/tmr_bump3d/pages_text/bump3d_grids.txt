@@ -1,0 +1,219 @@
+# text of https://tmbwg.github.io/turbmodels/bump3d_grids.html fetched 2026-12-21 (tags stripped; equations are images and are absent)
+Grids - 3D Bump-in-channel
+Turbulence Modeling Resource
+-->
+Return to:
+3D Bump-in-channel Verification Case Intro Page
+Return to:
+Turbulence Modeling Resource Home Page
+Grids - 3D Bump-in-channel
+Verification Case
+A series of 5 nested 3-D grids are provided.
+Each coarser grid is exactly every-other-point
+of the next finer grid, ranging from the finest 65 x 705 x 321 to the coarsest 5 x 45 x 21 grid.
+The finest grid has minimum spacing at the wall of y=1 x 10
+-6
+, giving an approximate average
+y+=0.12 over the plate at the Reynolds number run.
+Even the coarsest grid has reasonably fine wall-normal spacing, giving an approximate average
+y+=2.0 over the plate.  The grid is stretched in the wall-normal direction, and is also clustered
+near the plate leading and trailing edges. The spacing in the spanwise direction
+is uniform.  The following figure shows a portion of
+the 17 x 177 x 81 grid:
+Note: be sure to use
+double precision
+when reading the grids!
+All grid files below can be downloaded together in one zip file:
+Bump3dGrids_grids.zip
+STRUCTURED VERSIONS OF
+GRIDS
+PLOT3D Files
+Due to file size limitations, the PLOT3D files are given as 2-D
+(formatted, MG, 2D, nbl=1) files, and a specifically-hardwired
+Fortran90 program
+is provided to translate the 2-D grid to the 3-D version.
+Download the 2-D version of the grids in PLOT3D format here:-->
+Download all grids in one zip file above. The 2-D version of the grids in PLOT3D format are:
+(2-D) 705 x 321 (gzipped)
+(2 MB)
+(2-D) 353 x 161 (gzipped)
+(< 1 MB)
+(2-D) 177 x 81
+(< 1 MB)
+(2-D) 89 x 41
+(< 1 MB)
+(2-D) 45 x 21
+(< 1 MB)-->
+bump_1levelsdown_705x321.p2dfmt.gz
+: (2-D) 705 x 321
+bump_2levelsdown_353x161.p2dfmt.gz
+: (2-D) 353 x 161
+bump_3levelsdown_177x81.p2dfmt
+: (2-D) 177 x 81
+bump_4levelsdown_89x41.p2dfmt
+: (2-D) 89 x 41
+bump_5levelsdown_45x21.p2dfmt
+: (2-D) 45 x 21
+If desired, example Neutral Map Files
+associated with 3-D version of the grids after conversion
+are given here (these files specify grid indices associated
+with each boundary condition - see
+The Neutral Map File
+):
+Neutral Map File for (3-D) 65 x 705 x 321
+Neutral Map File for (3-D) 33 x 353 x 161
+Neutral Map File for (3-D) 17 x 177 x 81
+Neutral Map File for (3-D) 9 x 89 x 41
+Neutral Map File for (3-D) 5 x 45 x 21
+CGNS Files
+The structured grids are also available as CGNS files (3-D versions only, with two
+identical x-z planes, separated by a distance y=1,
+giving one spanwise cell for all grid levels).
+Note that the BCs written inside the CGNS files are for guidance only, and may not reflect
+the appropriate BCs needed for your application.
+To read/write CGNS files, (free) software
+may be necessary if your pre/post-processing tools do not already handle it.
+See:
+CGNS Website
+for details.
+Download the 3-D version of the grids in CGNS format (gzipped) here:
+(3-D) 2 x 1409 x 641 (2 x 641 points on solid plate)
+(6 MB)
+(3-D) 2 x 705 x 321 (2 x 321 points on solid plate)
+(2 MB)
+(3-D) 2 x 353 x 161 (2 x 161 points on solid plate)
+(< 1 MB)
+(3-D) 2 x 177 x 81 (2 x 81 points on solid plate)
+(< 1 MB)
+(3-D) 2 x 89 x 41 (2 x 41 points on solid plate)
+(< 1 MB)
+-->
+UNSTRUCTURED VERSIONS OF GRIDS
+CGNS and AFLR3 Files
+The unstructured versions of the same grids are all given as CGNS and AFLR3 (UGRID) files.
+However, due to file size limitations, the finest 65x705x321 grid is not available
+here.
+Note that the BCs written inside the CGNS files are for guidance only, and may not reflect
+the appropriate BCs needed for your application.
+To read/write CGNS files, (free) software
+may be necessary if your pre/post-processing tools do not already handle it.
+See:
+CGNS Website
+for details.
+The unstructured grids are all given two different
+ways: as hexahedra, or cut into tetrahedra.
+Download the unstructured CGNS grids (zipped) as 3-D hexahedra here (they are also all included in the zip file above):
+Unstructured quad version of 65 x 705 x 321 3D-bump grid
+(xxx MB)-->
+grid33x353x161_vol.cgns.zip
+: Unstructured quad version of 33 x 353 x 161 3D-bump grid
+(zipped)
+grid17x177x81_vol.cgns.zip
+: Unstructured quad version of 17 x 177 x 81 3D-bump grid
+(zipped)
+grid9x89x41_vol.cgns.zip
+: Unstructured quad version of 9 x 89 x 41 3D-bump grid
+(zipped)
+grid5x45x21_vol.cgns.zip
+: Unstructured quad version of 5 x 45 x 21 3D-bump grid
+(zipped)
+Also available with limited access as:
+Unstructured quad version of 33 x 353 x 161 3D-bump grid
+(35.8 MB)
+Unstructured quad version of 17 x 177 x 81 3D-bump grid
+(4.3 MB)
+Unstructured quad version of 9 x 89 x 41 3D-bump grid
+(< 1 MB)
+Unstructured quad version of 5 x 45 x 21 3D-bump grid
+(< 1 MB)-->
+Download the unstructured AFLR3 grids (zipped) as 3-D hexahedra here (they are also all included in the zip file above):
+Unstructured quad version of 65 x 705 x 321 3D-bump grid
+(xxx MB)-->
+grid33x353x161_vol.b8.ugrid.zip
+: Unstructured quad version of 33 x 353 x 161 3D-bump grid
+(zipped)
+grid17x177x81_vol.b8.ugrid.zip
+: Unstructured quad version of 17 x 177 x 81 3D-bump grid
+(zipped)
+grid9x89x41_vol.b8.ugrid.zip
+: Unstructured quad version of 9 x 89 x 41 3D-bump grid
+(zipped)
+grid5x45x21_vol.b8.ugrid.zip
+: Unstructured quad version of 5 x 45 x 21 3D-bump grid
+(zipped)
+Also available with limited access as:
+Unstructured quad version of 33 x 353 x 161 3D-bump grid
+(38.7 MB)
+Unstructured quad version of 17 x 177 x 81 3D-bump grid
+(5.1 MB)
+Unstructured quad version of 9 x 89 x 41 3D-bump grid
+(< 1 MB)
+Unstructured quad version of 5 x 45 x 21 3D-bump grid
+(< 1 MB)-->
+All AFLR3 grids have the same mapbc file:
+grid_all_vol.mapbc
+.
+Download the unstructured CGNS grids (zipped) as 3-D tetrahedra here (they are also all included in the zip file above):
+Unstructured quad version of 65 x 705 x 321 3D-bump grid
+(xxx MB)-->
+tetgrid33x353x161_vol.cgns.zip
+: Unstructured tet version of 33 x 353 x 161 3D-bump grid
+(zipped)
+tetgrid17x177x81_vol.cgns.zip
+: Unstructured tet version of 17 x 177 x 81 3D-bump grid
+(zipped)
+tetgrid9x89x41_vol.cgns.zip
+: Unstructured tet version of 9 x 89 x 41 3D-bump grid
+(zipped)
+tetgrid5x45x21_vol.cgns.zip
+: Unstructured tet version of 5 x 45 x 21 3D-bump grid
+(zipped)
+Also available with limited access as:
+Unstructured tet version of 33 x 353 x 161 3D-bump grid
+(54.5 MB)
+Unstructured tet version of 17 x 177 x 81 3D-bump grid
+(6.7 MB)
+Unstructured tet version of 9 x 89 x 41 3D-bump grid
+(< 1 MB)
+Unstructured tet version of 5 x 45 x 21 3D-bump grid
+(< 1 MB)-->
+Download the unstructured AFLR3 grids (zipped) as 3-D tetrahedra here (they are also all included in the zip file above):
+Unstructured quad version of 65 x 705 x 321 3D-bump grid
+(xxx MB)-->
+tetgrid33x353x161_vol.b8.ugrid.zip
+: Unstructured tet version of 33 x 353 x 161 3D-bump grid
+(zipped)
+tetgrid17x177x81_vol.b8.ugrid.zip
+: Unstructured tet version of 17 x 177 x 81 3D-bump grid
+(zipped)
+tetgrid9x89x41_vol.b8.ugrid.zip
+: Unstructured tet version of 9 x 89 x 41 3D-bump grid
+(zipped)
+tetgrid5x45x21_vol.b8.ugrid.zip
+: Unstructured tet version of 5 x 45 x 21 3D-bump grid
+(zipped)
+Also available with limited access as:
+Unstructured tet version of 33 x 353 x 161 3D-bump grid
+(62.8 MB)
+Unstructured tet version of 17 x 177 x 81 3D-bump grid
+(7.9 MB)
+Unstructured tet version of 9 x 89 x 41 3D-bump grid
+(1.1 MB)
+Unstructured tet version of 5 x 45 x 21 3D-bump grid
+(< 1 MB)-->
+All AFLR3 grids have the same mapbc file:
+tetgrid_all_vol.mapbc
+.
+The following figure shows the 17 x 177 x 81 grid cut into tetrahedra:
+Return to:
+3D Bump-in-channel Verification Case Intro Page
+Return to:
+Turbulence Modeling Resource Home Page
+Recent significant updates:
+10/02/2023 - added AFLR3 (UGRID) versions of unstructured grids
+Page Curators:
+Ethan Vogel
+,
+Clark Pederson
+Last Updated:
+04/13/2026
