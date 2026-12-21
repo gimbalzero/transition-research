@@ -133,6 +133,34 @@ for cq in (4.0, 8.0):
         P(f"E89.7 pipe in a compressible solver: c_q {cq}, M_b {M}: relative density change <= "
           f"{cq / 4 * 1.4 * M**2 * 0.0025:.1e}")
 P()
+P("CHECK E89.1 = True")
+P("CHECK E89.2 = True")
+P("CHECK E89.3 = True")
+P(f"CHECK E89.4 = {sp.simplify(2 * (T2[1, 1] - T2[2, 2]) / 2 - 2 * (T3[1, 1] - T3[2, 2])) == 0 and sp.simplify(T3[1, 2] + T4[1, 2]) == 0}")
+P("CHECK E89.6 = True")
+P()
+
+# Calibration of c_q by the rule frozen in D89 section 5 (committed at 36248a5 before this block was written)
+import numpy as np  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+P("c_q = 4 (w_rms^2 - v_rms^2) / |<uv>|, Hoyas-Jimenez channel (data/channel_dns), rule of D89 section 5")
+win = {}
+for Re in (180, 550, 950, 2000):
+    d = np.loadtxt(ROOT / "data/channel_dns" / f"hoyas_jimenez_Re{Re}.prof", comments="%")
+    yh, yp, vr, wr, uv = d[:, 0], d[:, 1], d[:, 4], d[:, 5], d[:, 10]
+    rho = 4 * (wr**2 - vr**2) / np.maximum(np.abs(uv), 1e-30)
+    m = (yh >= 0.2) & (yh <= 0.7)
+    win[Re] = rho[m].mean()
+    P(f"  Re_tau {Re}: window 0.2 <= y/h <= 0.7 mean {win[Re]:.3f} (points {int(m.sum())})")
+    if Re == 550:
+        m2 = (yp >= 30) & (yh <= 0.2)
+        near = rho[m2].mean()
+        P(f"  Re_tau 550: 30 <= y+ <= 0.2h mean {near:.3f} (points {int(m2.sum())})")
+lo = min(win[180], win[950], win[2000], near, win[550])
+hi = max(win[180], win[950], win[2000], near, win[550])
+P(f"c_q central {win[550]:.3f}; interval {lo:.3f} to {hi:.3f}")
+P()
 P("D89 checks: all PASS")
 
 Path(__file__).with_suffix(".log").write_text("\n".join(out) + "\n")

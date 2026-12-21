@@ -16672,3 +16672,55 @@ published DNS table value. Nothing is fitted to a duct.
   advection of ω_x is second order). The prediction interval for the duct then scales with the c_q interval.
 
 Prediction, SEEN list and check-script evaluation follow in part 2, after c_q is computed by this rule.
+
+### 6. Part 2 (2026-12-21): c_q by the frozen rule, and the prediction
+
+**c_q (rule of section 5, computed after 36248a5; `validation/turbmom_d89_stress_direction.log`).** Window means of
+4(w_rms² − v_rms²)/|⟨uv⟩|: Re_τ 180 2.098, 550 **1.883**, 950 1.743, 2000 1.832; near-wall window at Re_τ 550
+(30 ≤ y⁺ ≤ 0.2h) 3.507. **c_q = 1.88, prediction interval 1.74 to 3.51.** The interval is wide on the upper side
+because the cross-plane anisotropy relative to the shear stress is about twice as large near the wall as in the
+outer layer: A89.2's single constant is strained, and the wide interval is the finding that says so.
+
+**Rule version `principle-pt2q`:** PT2 (D87) with R_dev = 2ν_tS + c_q(ν_t/|S|)Q, Q = S² − ½tr(S²)I, c_q = 1.88; zero
+where |S| = 0. principle-c1's six constants unchanged.
+
+**Predictions (frozen when this section is committed; tested only by a later solve on the frozen rule):**
+
+| ID | Statement | Pass / fail | Kind |
+|---|---|---|---|
+| P89a | Every 1-D and planar 2-D row (all 26 wall rows, every boundary-layer, free-shear and separated row as scored) gives the identical result under principle-pt2q and PT2, in incompressible form and in SU2's compressible form; the pipe changes by less than 3·10⁻⁴ relative density (E89.7) | identity (bit-identical for planar rows; the pipe within the E89.7 bound) | exact consequence; an implementation test |
+| P89b | Square duct (data/square_duct_dns, Pirozzoli et al. 2018), Re_τ 227 and 519: the secondary flow is eight vortices with the flow directed into the corners along the bisectors | DNS pattern matched in sign and topology: pass; otherwise fail | sign, from E89.4 with c_q > 0 |
+| P89c | Same rows: the maximum cross-plane speed max√(V² + W²)/U_b computed with c_q = 1.88, with the interval from the linear scaling to c_q 1.74 and 3.51 | fails if the DNS value lies outside that interval by more than the DNS spread (backlog fact 41: 9% of the maximum at Re_τ 227, 5% at 519) plus the larger two-grid change | magnitude; prediction uncertainty from c_q only |
+| P89d | S-A, k-ω (Boussinesq): zero secondary flow on the same rows (E89.1) | identity | exact; a code check of the reference columns |
+
+Three uncertainties, kept apart: prediction (c_q 1.74-3.51, linear response; A89.1 and the corner validity of A89.2
+are not bounded); measurement (fact 41's 5-25% of the maximum, maximum-based values above); numerical (two grids,
+2%).
+
+**What this entry does not do.**
+- It does not touch skewed boundary layers: E89.3 proves no local term can, so the 3-D boundary layer's stress-direction
+  lag needs history. It is recorded as the next open 3-D problem.
+- It does not touch free shear: Q is invisible in planar flows (E89.6), and the T2 route to the jets is closed by D55
+  revision 2.
+- It does not change the bar: no current row is 3-D (E89.6, P89a).
+
+### 7. SEEN
+
+Before sections 4-6 the author had seen:
+- the channel profiles (D55 revision 2's anisotropy table, u² − v² only; w² − v² was computed first here, by the
+  rule);
+- backlog facts 41 (duct asymmetry, including the secondary-flow uncertainty), 46, 47 and 54;
+- the general literature statement that duct secondary flow is 1-2% of U_b.
+The duct secondary-flow maxima in `data/square_duct_dns/` were not opened in this session. No solver has been run on
+a duct with any rule.
+
+### 8. Unresolved
+- The duct needs a solver path. The PT2 duct cross-section (U, V, W of (y, z), periodic in x) is a 3-D state on a 2-D
+  grid; SU2 runs it as a 3-D periodic section. The 3-D baseline helper (`claude/3d-baselines`) builds the S-A,
+  S-A-QCR and k-ω duct first.
+- A89.3's split (Q against T4) changes rotating and swirling flows; no row tests it.
+- The near-wall/outer difference in c_q (a factor of 1.9) says a constant is a compromise. A c_q tied to τ̂ or d_w⁺
+  would be a second constant and needs its own derivation.
+
+### 9. Check script
+`validation/turbmom_d89_stress_direction.py` (`.log`): E89.1-E89.7 symbolic, the E89.7 bound, and c_q by the rule.
