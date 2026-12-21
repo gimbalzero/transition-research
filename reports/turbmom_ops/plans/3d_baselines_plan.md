@@ -4,6 +4,22 @@ Branch `claude/3d-baselines`. Frozen BEFORE any scored SU2 run. No scored run ha
 iterations on the SA model that read s/iteration and memory and nothing else (their C_D was not read). The reference
 files are in `data/tmr_bump3d/` (README: citation, URLs, checksums).
 
+## 0. Revision after the judge GATE of commit 0cbf168 (reports/turbmom_ops/judge/3d_baselines_plan_gate.md)
+All 8 required changes are made in this revision; they are marked "(R1)" ... "(R8)" below. Still true: no scored run exists.
+
+**Overall statement (R1).** "SU2 reproduces the TMR 3DB baselines" is claimed if and only if SA AND Wilcox2006-klim-m
+(the owner's baselines) each pass all four quantities of section 6 at BOTH L9 and L17, from iteratively converged runs
+(section 4). SST-Vm is in scope as a reported extra: its result is shown but does not enter the statement. Any other
+outcome is reported per model, level and quantity, with the failing items named, and the statement is "not reproduced"
+(or "partly reproduced: ..." listing them).
+
+**Label (R8).** Every C_D and C_D,p number (and any other number that fails the 2% two-resolution rule) is written
+"same-grid code-to-code verification, grid-unconverged (2% rule not met)". This is a recorded exception to the
+two-resolution rule, granted by the coordinator for code-to-code verification on identical grids; it is not a
+convergence claim and no grid-converged C_D or C_D,p is claimed. The result may claim only that SU2's forces agree or
+disagree with CFL3D and FUN3D on the same grid within the stated bands. It may not claim model-specific verification from
+C_L or C_D,p (those bands do not separate the models, see section 6), or that the 3-D k-omega f_beta term is verified.
+
 ## 1. Case and tools
 TMR VERIF/3DB, https://tmbwg.github.io/turbmodels/bump3d.html: M 0.2, Re 3e6 on length 1, T = 300 K, adiabatic
 no-slip bump wall, symmetry on the flat lower wall, top and sides, total-condition inflow (Pt/Pref 1.02828, Tt/Tref
@@ -16,17 +32,32 @@ quads outward, checked). Driver: `tools/su2_tmr_bump3d_run.py` (chunked, resumab
 | Model | SU2 options | TMR model |
 |---|---|---|
 | SA | `KIND_TURB_MODEL= SA`, `SA_OPTIONS= WITHFT2`, `FREESTREAM_NU_FACTOR= 3` | SA (with f_t2) |
-| k-omega | `KIND_TURB_MODEL= KW2006`, `KW2006_KLIM= YES` (patch 0002-wilcox2006-komega, `tools/su2_patches`), Tu 0.0387298 %, mu_t/mu 0.009 | Wilcox2006-klim-m (the TMR k-omega page, exactly) |
+| Wilcox k-omega | `KIND_TURB_MODEL= KW2006`, `KW2006_KLIM= YES` (patch 0002-wilcox2006-komega, `tools/su2_patches`), Tu 0.0387298 %, mu_t/mu 0.009 | Wilcox2006-klim-m (the TMR k-omega page, exactly) |
 | SST | `KIND_TURB_MODEL= SST`, `SST_OPTIONS= V1994m, VORTICITY`, same inflow turbulence | SST-Vm (extra; uses the third core) |
+**Variant evidence (R4).** The committed TMR page texts (`data/tmr_bump3d/pages_text/`) say: SA page "version SA - see full
+description on Spalart-Allmaras page" (the f_t2 statement is the flat-plate audit's, `solver_audit/su2_tmr_flatplate.md`,
+not this page's: the SA option WITHFT2 is therefore supported by that audit only); SST page "version SST-Vm ... in the
+production the second term is not included"; Wilcox page "Wilcox2006-klim-m ... the production term is approximated by
+[equation image] which is exact for incompressible flow ... the term is ignored in tau_ij in the momentum and energy
+equations" (the equation itself is an image and is not in the committed text). The force files label the runs only
+"sst" and "w06". **Disclosure:** the KW2006 patch has a branch active only in 3-D, Pope's f_beta with chi != 0 (patch 0002
+lines 281-296). No committed check has ever run it (su2_kw06.md checked 2-D only, where chi = 0), and nothing on the TMR
+pages says whether CFL3D and FUN3D included f_beta in 3-D. A k-omega mismatch may therefore come from this term; the
+k-omega result is reported with this caveat, and if it fails, one extra run of the same grid with the f_beta branch
+switched off is allowed as a diagnostic, labelled as such (not scored).
+
 Numerics as `tools/su2_tmr_run.py` (the TMR flat plate, already reproduced there): Roe, MUSCL without limiter on the
 mean flow, first-order upwind turbulence, implicit Euler, weighted least squares gradients; here `LINEAR_SOLVER_ITER= 8`
-(measured: residual history equal to three digits for the first 12 iterations, 3x cheaper per iteration). CFL is a
-numerical choice (start 50 with the flat-plate ramp unavailable; raised only if stable); every CFL used is logged and the
-frozen criteria below do not depend on it. No SU2 source change except the committed patches.
+(measured: 3x cheaper per iteration; the residual agrees with the 25-iteration setting to about three digits for the
+first three iterations and then differs, so this is a numerical choice, not an equivalence; logs in
+`reports/turbmom_ops/solver_audit/su2_bump3d_runs/cost/`). CFL starts at 50 (the driver default) and is raised only if
+the run is stable; every CFL used is logged and the frozen criteria below do not depend on it. SU2 build:
+`cost/su2_build_info.txt` (SU2 8.5.0 commit 12eb826f, patches 0001-user-algebraic-stub sha256 7b8c6e51..., 0002-wilcox2006-komega
+sha256 dd09ced1...). No SU2 source change except these patches.
 
 ## 3. Grid levels and measured cost
 Cells (i x j x k nodes): L9 = 9x89x41 = 28 160; L17 = 17x177x81 = 225 280; L33 = 33x353x161 = 1 802 240 (TMR names the
-levels by spanwise nodes). Measured here (serial, SA, 2 jobs at a time, 12 iterations, `LINEAR_SOLVER_ITER= 8`):
+levels by spanwise nodes). Measured here (serial, SA, 2 jobs at a time, 12 iterations, `LINEAR_SOLVER_ITER= 8`; logs committed in `solver_audit/su2_bump3d_runs/cost/` (R5)):
 
 | Level | cells | s/iteration | peak RSS |
 |---|---|---|---|
@@ -36,14 +67,16 @@ levels by spanwise nodes). Measured here (serial, SA, 2 jobs at a time, 12 itera
 | L33 | 1 802 240 | not measured | projected 11.5 GB by linear scaling of the L9/L17 values (container has 15 GB): too risky to measure alongside other jobs |
 
 Run: L9 and L17 for SA, k-omega and SST-Vm (6 runs; L5 as a free third level, informational only). Iterations needed
-are unknown until run; cap 8000, i.e. at most 4.6 h per L17 run. L33 (SA only, alone in the container, about 16 s/iteration
+are unknown until run; cap 8000 (the driver default, R6), i.e. at most 4.6 h per L17 run. L33 (SA only, alone in the container, about 16 s/iteration
 extrapolated from L17 x 8 cells: an extrapolation, not a measurement) is a stretch goal that I will attempt only if the
 coordinator asks after L9 and L17 are done. The finest published grid (65x705x321, 14.4 M cells) is out of reach (about 90 GB).
 
 ## 4. Iterative convergence criteria (frozen)
 Chunks of 500 iterations from uniform free stream, restart between chunks. A run is converged when, over the last 500
-iterations, C_D, C_L and C_D,v each change by less than 1e-6 relative AND rms[Rho] is at least 6 orders below its peak.
-Otherwise it is reported "iteratively unconverged" at its last value with the drift. Residual history, C_D and C_L per
+iterations, C_D, C_L and C_D,v each change by less than 1e-6 relative, i.e. |q(n) - q(n-500)| / |q(n)| < 1e-6 (q at
+iteration n over its value 500 iterations earlier), AND rms[Rho] is at least 6 orders below its peak. A run that
+reaches the cap without this is "iteratively unconverged": its last value and drift are reported, it is NOT scored
+against the bands, and that model and level count as NOT VERIFIED (so the overall statement of section 0 fails). Residual history, C_D and C_L per
 chunk are committed (`reports/turbmom_ops/solver_audit/su2_bump3d_runs/`).
 
 ## 5. Reference values per grid level (from `force_convergence_*.dat`, published CFL3D | FUN3D)
@@ -56,17 +89,27 @@ Finest published (65x705x321) SA: C_D 3.5897e-3 | 3.5741e-3, C_L 2.5006e-2 | 2.5
 m = mean of the CFL3D and FUN3D values of that model on that level, s = |CFL3D - FUN3D|. PASS if
 |q_SU2 - m| <= max(s, f_q |m|), with f = 1% for C_D, 1.5% for C_D,v, 1.5% for C_L and 3% for C_D,p
 (the larger of the published code-to-code gap and a floor). The model passes a level if all four quantities pass.
+**The floors were chosen (R7) after the published gaps were seen** (L17 SA gaps: C_D 0.83%, C_D,v 1.7%, C_L 0.8%, C_D,p
+2.9%) and before any SU2 value of this plan exists; each is just above the L17 gap of the three models and is the width
+one would call code-to-code agreement for that quantity: C_D 1% (gaps 0.5-1.0%), C_L 1.5% (0.8-2.2% for SST), C_D,v
+1.5% (0.0-1.7%), C_D,p 3% (2.9-3.1%, a difference of two large numbers on a nearly cancelling split, hence the widest).
+They are limitations of the plan, not derived numbers. Discrimination (judge): C_L and C_D,p bands do not separate the
+three models at either level, and C_D,v does not separate SA from SST at L17; only C_D (and C_D,v at L9) does. The bands
+are tight enough to reject a solution one grid level off (SA L33 C_D is 6.7% from the L17 mean).
 Quantity definitions: C_D and C_L are the SU2 wall-marker forces over reference area 1.5 (drag along x, lift along z);
 C_D,v is the integral of the SU2 wall skin-friction vector (x component) over the wall using dual-cell areas
 (1/4 of each adjacent quad's area vector), C_D,p = C_D - C_D,v. Check: the same integration of the pressure must
 agree with C_D,p to 0.5% of C_D, or C_D,p is reported as "split unresolved".
-Surface pressure: SU2 L17 wall Cp at the nodes it shares with the published 33x353x161 grid (every second node of
-that grid; wall nodes of the viscous wall) is compared with the published CFL3D and FUN3D Cp (`cp_surface_*`). PASS if
-the relative L2 difference over those nodes is <= 5% against each code and the minimum Cp differs by <= 5%. This is a
-grid-offset comparison (L17 against L33); a miss is reported as "not separable from grid error", not as a model error.
-Cp(y=0) on the same nodes is reported with it.
+Surface pressure (informational only, R3; it never enters the pass/fail statement and a miss is not a model verdict):
+SU2 L17 wall Cp at the viscous-wall nodes is compared with the published L33 Cp at the same (x, y) positions. Every
+L17 node is also an L33 node (the grids are nested, every second node). Matching is by coordinates, not index: each SU2
+wall node is matched to the published node of the same code and model with |dx|, |dy| < 1e-6 (CFL3D: the ordered
+`cp_surface` zone; FUN3D: the zone "4000_QUAD" viscous wall, 5313 nodes; unmatched nodes are counted and printed).
+Reported per code: the relative L2 difference ||Cp_SU2 - Cp_ref||_2 / ||Cp_ref||_2 over the matched nodes (plain
+unweighted sum over nodes), the difference of the minimum Cp, and the location of the minimum. `cp_y0` is a vertical-plane
+slice, not used. Context for reading it: L17 vs L33 differ by the grid alone.
 
-## 7. Grid check (honest statement of what is possible)
+## 7. Grid check (honest statement of what is possible; exception recorded by the coordinator, R8)
 The owner's rule is two resolutions within 2%. For C_D and C_D,p this cannot hold on L9 and L17: the published CFL3D
 value of C_D falls 25% from L9 to L17 (and C_D,p by 65%). So the 2% rule is applied to the quantities that converge
 this fast (C_D,v, C_L at L17 vs L9 for each model: marked converged only if within 2%), and every other number is marked
