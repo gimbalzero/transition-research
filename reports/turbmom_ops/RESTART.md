@@ -9,17 +9,21 @@ Last rewritten 2026-12-21.
   transitional roughness): [b1d/SPEC.md](b1d/SPEC.md), judge reports `judge/b1d_spec_draft4_gate.md` and
   `judge/b1d_f7_f5t_gate.md`. No model has been scored on it.
 - **1-D solver: being built and verified** on `claude/b1d-solver-1d` (S-A, k-ω 2006, SST; SPEC section 8). Its
-  tolerances were committed before its first run. The helper adds free shear and transitional roughness last.
+  tolerances were committed before its first run. Wall-bounded flows and transitional roughness: at the judge's audit
+  (d9f8042). Free shear: `claude/b1d-solver-free`, not verified.
+- **Scoring script: FROZEN WITH LIMITS** (4979057, [b1d/scoring.md](b1d/scoring.md)). The solver does not yet write its
+  answers format; that adapter comes after the audit.
 - **Everything else is paused** by the owner.
 
 ## Next, in order
 
-1. The judge audits the solver.
+1. The judge audits the solver; then the adapter from solver to scoring script.
 2. S-A, k-ω 2006 and SST are scored on B1D.
 3. **On the owner's go:** our frozen rule (`principle-c1`). First it needs its own edge and start statement for free
    shear, and one calibration-label standard for all rows.
 4. Misses go back to the 1-D derivation. The owner decides when 1-D is done.
-5. Then 2-D, 3-D and checks across dimensions: [parked_2d_3d/README.md](parked_2d_3d/README.md).
+5. Then 2-D, 3-D and checks across dimensions. Each dimension first gets the same setup as 1-D (owner, 2026-12-21):
+   the six steps in [parked_2d_3d/README.md](parked_2d_3d/README.md).
 
 ## What is known
 
