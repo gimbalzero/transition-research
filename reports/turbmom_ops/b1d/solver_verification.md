@@ -34,12 +34,15 @@ of 0.1 % (pass <= 1). Status: the grid-doubling and two-start rules of SPEC sect
 ## (b) Manufactured solutions
 Observed order 2.00 or better and error below 0.1 % at n = 800 for every unknown, every model: planar, cylindrical,
 on a pipe axis, azimuthal momentum, transpiration, compressible (planar and cylindrical), similarity (sink) terms.
-Not covered by (b): the S-A rough-wall condition and the rough-wall omega conditions, and the sink outer edge.
+Rough walls (added after the first run, test side only, no solver change): the S-A Robin condition and both omega
+conditions, planar and cylindrical, orders 1.94 or better, with k_s+ from 8 to 30 at the walls (SST: both branches of
+its S_R; k-omega: only the branch above k_s+ = 5, the other is in neither (b) nor (c)).
+Not covered by (b): the sink outer edge.
 
 ## Transitional roughness (the two measures of the six rows)
 Verification cases `solver_cases_f5t.json` (not rows): centre-line and bulk Delta U+. (a) laminar PASS; (c) all three
-models agree with the second code (largest 0.07 in units of 0.1 %) PASS; two starts give one turbulent answer. The
-equations are those of the rough channel above; one of the six rows has a doubtful input (`solver_1d_STATE.md`).
+models agree with the second code (largest 0.07 in units of 0.1 %) PASS; two starts give one turbulent answer. The equations
+are those of the rough channel above.
 
 ## Free shear: not part of this report
 Handed to a separate session (branch `claude/b1d-solver-free`). Left here: the constant-eddy-viscosity check (passes for

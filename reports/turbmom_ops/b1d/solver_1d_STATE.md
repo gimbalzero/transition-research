@@ -29,7 +29,7 @@ free-shear row cases, unverified and unscored.
 
 ## Not done
 - Side columns: S-A rotation/curvature correction on F3; Wilcox's mass-transfer omega condition on injection.
-- S-A rough-wall Robin condition and the rough omega conditions have no manufactured solution (second code only).
+- k-omega rough omega branch for k_s+ <= 5: no manufactured solution and no verification case reaches it.
 
 ## Solver notes (for whoever resumes)
 - k-omega and SST solve phi = omega^(-1/2). Momentum in the warm-up is Picard: where a stress limiter is active the
