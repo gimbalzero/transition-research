@@ -230,7 +230,8 @@ Barros rows. Centre line: the two grit and two graphite rows.
   transition only.
 - The two Barros bands (0.15) equal our own digitisation error (0.15).
 - Graphite at Re_τ 90 also tests the model's smooth channel near relaminarisation.
-- k_s/δ is 0.15-0.22 on the four simulation rows: outer-layer similarity is doubtful there.
+- k_s/δ is 0.15-0.22 on three of the four simulation rows: outer-layer similarity is doubtful there. On the grit row at
+  Re_τ 180 it is 0.0725 (corrected from 0.145 on 2026-12-21, SPEC section 12).
 
 **Selected:** Barros p05 (k_s⁺ 5.1) and p15 (8.0), grit 13, graphite 20, grit 35, graphite 53.
 

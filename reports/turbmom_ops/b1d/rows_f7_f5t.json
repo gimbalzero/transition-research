@@ -893,8 +893,7 @@
    },
    "dU_definition": "centre_line",
    "limits": [
-    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only",
-    "k_s/delta = 0.14: outer-layer similarity doubtful"
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only"
    ],
    "row_id": "rough_channel.dU_trans.grit.Retau180.kplus15",
    "family": "F5",
@@ -909,11 +908,11 @@
     "surface": "grit",
     "Re_tau": 180.0,
     "k_s_plus": 13.05,
-    "k_s_over_delta": 0.145
+    "k_s_over_delta": 0.0725
    },
    "case_inputs": {
     "Re_tau": 180.0,
-    "k_s_over_delta": 0.145,
+    "k_s_over_delta": 0.0725,
     "k_s_plus": 13.05,
     "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
     "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)",

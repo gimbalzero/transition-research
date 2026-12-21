@@ -314,6 +314,7 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Supersonic channel, 4 (setting) | Pr 0.71, assumed | 0.72 | stated in Modesti & Pirozzoli 2016, section 2 |
 | Couette, Re_τ 509 (input) | Re_c 10133 | 10000 | the target is Lee & Moser's; the input was another simulation's (0.28% in C_f) |
 | Injection and suction, 2 (input) | V/U_m 0.0034 | 0.003443 | the source's rounded number replaced by its own V/u_τ, Re_τ and Re_m |
+| Transitional roughness, grit at Re_τ 180, k⁺ 15 (input, after the freeze; owner's approval) | k_s/δ 0.145 | 0.0725 | the generator assumed k = δ/6 for every case; k⁺/Re_τ gives k = δ/12 here, and the old value contradicted the row's own k_s⁺ 13.05. Target and band unchanged |
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.
@@ -332,7 +333,7 @@ Every table of results on these rows repeats the ones that apply.
   jet averaging window were not set blind.
 - **Transitional roughness.** The rows test the shape of the transition for a given k_s, not drag from geometry. The two
   Barros bands (0.15) equal our own digitisation error, and their half-height comes from the facility's description. The
-  graphite row at Re_τ 90 also tests the smooth channel near relaminarisation. k_s/δ is 0.15 to 0.22 on four rows.
+  graphite row at Re_τ 90 also tests the smooth channel near relaminarisation. k_s/δ is 0.15 to 0.22 on three rows.
 - **Calibration labels** of the 108 rows and of F7 follow different standards (S-A is "source not read" on the first and
   "unverified" on the second; the 108 have no principle-c1 label). They are reconciled before any count is compared
   across families.
