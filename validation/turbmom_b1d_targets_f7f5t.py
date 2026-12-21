@@ -33,8 +33,12 @@ print("2. SPEC section 5 rule c: every route from a source's own numbers, per ro
 d = b.build()
 for row in d["rows"]:
     for r_ in row.get("routes", []):
-        print(f"   {row['flow']}: {r_['route']}: S = {r_['S']:.4f}, {100 * r_['from_centre']:.1f}% from the centre "
+        print(f"   {row['row_id']}: {r_['route']}: S = {r_['S']:.4f}, {100 * r_['from_centre']:.1f}% from the centre "
               f"{row['value_centre']:.4f}")
+print("2b. readings of unlabelled files: printed, not routes")
+for row in d["rows"]:
+    for r_ in row.get("not_routes", []):
+        print(f"   {row['row_id']}: {r_['reading']}: S = {r_['S']:.4f}, {100 * r_['from_centre']:.1f}% from the centre")
 
 print("3. the peak-stress method on a forced wake (not admitted, so not a route of any row)")
 m = np.genfromtxt(D / "plane_wake_moser1998/fig4_mean_deficit.csv", delimiter=",", names=True, dtype=None, encoding=None)
@@ -48,5 +52,5 @@ for x in sorted(b.f5_candidates()[0], key=lambda x: x["ks_plus"]):
 
 print("6. rows")
 for row in d["rows"]:
-    w = "-" if row["w"] is None else f"{row['w']:.4f}"
+    w = "-" if row["w"] is None else f"{100 * row['w']:.2f}%" if row["family"] == "F7" else f"{row['w']:.4f}"
     print(f"   {row['row_id']}: centre {row['value_centre']:.6g} w {w} scored {row['scored']}")

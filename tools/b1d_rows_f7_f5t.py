@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""B1D rows for F7 (free shear) and F5 transitional roughness (proposal for the judge).
+"""B1D rows for F7 (free shear) and F5 transitional roughness (judged: judge/b1d_f7_f5t_gate.md).
 
 Writes reports/turbmom_ops/b1d/rows_f7_f5t.json from committed data.  Nothing here runs a turbulence model.
 Definitions, derivations and the evidence: reports/turbmom_ops/b1d/rows_f7_f5t.md.
@@ -168,8 +168,9 @@ ROUTE_WINDOW = (0.04, 0.12)   # eta = y/x over which the two jet routes are aver
 
 
 def routes():
-    """SPEC section 5 rule c: {flow: [(label, S implied by the source's own other numbers)]}."""
-    out = {}
+    """SPEC section 5 rule c: ({flow: [(label, S implied by the source's own other numbers)]}, the same for readings that
+    are printed but are no routes, because no source, database or README identifies the file)."""
+    out, disclosed = {}, {}
     a = table(DATA / "free_shear_agard/SHL31_planejet.dat", 3)
     u, up, vp, uv = a[0], a[1], a[2], a[4]
     eta = uv[:, 0]
@@ -201,20 +202,19 @@ def routes():
     w, th = width_theta(wf[:, 0], wf[:, 1])
     c61 = table(DATA / "free_shear_r85/wygnanski_fiedler1970_shl00/c61.dat")[0]
     slope = float(np.polyfit(c61[:, 0], c61[:, 1], 1)[0])
-    out["mixing_r0"] = [("Wygnanski and Fiedler: width of the mean profile c02", 0.5 * w),
-                        ("Wygnanski and Fiedler: slope of c61 (unlabelled, read as theta(x)) times w/theta", 0.5 * slope * w / th),
-                        ("Birch and Eggers: sigma = 9", 0.5 * ERF_W / 9)]
+    out["mixing_r0"] = [("Birch and Eggers: sigma = 9", 0.5 * ERF_W / 9)]
+    disclosed["mixing_r0"] = [("unlabelled file c02, read as the mean profile", 0.5 * w),
+                              ("unlabelled file c61, read as theta(x), times w/theta of c02", 0.5 * slope * w / th)]
     ratio, th = oster_w_theta()
     out["mixing_r06"] = [("Oster and Wygnanski: theta growth, all stations", 2 * ratio * oster_theta_slope(0)),
                          ("Oster and Wygnanski: theta growth from station 3", 2 * ratio * oster_theta_slope(2)),
                          ("Oster and Wygnanski: theta/x of the profile", 2 * ratio * th)]
-    return out
+    return out, disclosed
 
 
 DECL = {"S-A": "sa.json", "k-omega-2006": "komega2006.json", "principle-c1": "principle-c1.json"}
 DECL_ID = {"plane_jet": "S:plane_jet", "round_jet": "S:round_jet", "plane_wake": "S:plane_wake", "mixing_r0": "S:mix0",
            "mixing_r06": "S:mix0.6", "mixing_r09": "S:mix0.9"}
-CAL = "cal (named in source read)"
 NOT_NAMED = "not named in source read (source cited)"
 NOT_READ = "source not read"
 
@@ -225,21 +225,25 @@ def cal_f7(flow):
     for col, f in DECL.items():
         d = json.loads((ROOT / "reports/turbmom_ops/constants/calibration" / f).read_text())
         if DECL_ID.get(flow) in d["calibration_row_ids"]:
-            out[col] = f"cal (calibration/{f}, {DECL_ID[flow]})"
+            grade = {"S-A": "unverified: secondary source", "principle-c1": "declared",
+                     "k-omega-2006": ("data set named in the source" if flow == "plane_wake" else
+                                      "flow named in the source, data set not")}[col]
+            out[col] = f"cal, {grade} (calibration/{f}, {DECL_ID[flow]})"
         elif col == "k-omega-2006":
             out[col] = NOT_NAMED
         elif col == "S-A":
             out[col] = NOT_READ
         else:
             out[col] = "not a calibration row (calibration/principle-c1.json)"
-    out["SST"] = NOT_READ
+    out["SST"] = "not known: source not read; not to be read as unseen"
     return out
 
 
 # design A2.6 and section 19 N2: k_s is an equivalent sand grain, defined by the fully rough asymptote of Nikuradse,
 # and both two-equation roughness conditions (Wilcox's S_R) were chosen to match Nikuradse
 def cal_f5():
-    return {"S-A": NOT_READ, "k-omega-2006": CAL, "SST": CAL, "principle-c1": "not a calibration row (no roughness data in the declaration)"}
+    by_ks = "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)"
+    return {"S-A": NOT_READ, "k-omega-2006": by_ks, "SST": by_ks, "principle-c1": "not a calibration row (no roughness data in the declaration)"}
 
 
 # stated uncertainty of the sources (fraction of S, 95%); partial (sampling only) figures are recorded, not used
@@ -251,15 +255,15 @@ STRESS = {
     "plane_jet": "the thin-layer route gives 0.099 (stated 0.100); the full momentum balance gives 0.082 and sets w_c",
     "round_jet": "the full momentum balance gives 0.091 (stated 0.094); the thin-layer form, which the scored equations use, "
                  "gives 0.103 and sets w_c",
-    "mixing_r0": "w_c is set by the c61 route. That file carries no label: if it is not theta(x) the route falls and the band is "
-                 "22.2% (profile route)",
+    "mixing_r0": "two unlabelled files of Wygnanski and Fiedler are no routes (judge/b1d_f7_f5t_gate.md, finding 1); counted, "
+                 "they would give bands of 22.1% (c02) and 33.9% (c61)",
     "round_wake": "proposal and judge's ruling depart from design 4.1, which keeps a flagged round wake in the score",
 }
 
 
 def build_f7():
     src = sources()
-    rc = routes()
+    rc, disclosed = routes()
     rows = []
     for flow, label, primary, sfile, scored, inp in F7:
         adm = [s for s in src if s["flow"] == flow and s["admitted"]]
@@ -274,19 +278,19 @@ def build_f7():
         w = max(w_ii, w_c)
         pv = [s["S"] for s in src if s["flow"] == flow and s["ref"].startswith(primary)]
         quant = QUANT.get(flow, QUANT["mixing"])
-        notes = [f"centre = mid-range and band = half-range of {len(adm)} admitted values from {len({s['group'] for s in adm})} "
+        notes = [f"centre = mid-range and w_ii = half-range of {len(adm)} admitted values from {len({s['group'] for s in adm})} "
                  f"groups ({lo:.4f} to {hi:.4f})"]
         if flow == "round_wake":
             notes.append("one author group (disk experiment and temporal DNS), so no w_ii; the 2.5-fold difference between its own "
-                         "two realisations sets w_c. REPORTED, NOT SCORED (proposal)")
+                         "two realisations sets w_c. REPORTED, NOT SCORED")
         if flow == "mixing_r09":
             notes.append("one source, whose author states that r = 0.8 and 0.9 carry the splitter-plate wake and are not "
-                         "self-similar. REPORTED, NOT SCORED (proposal); no band")
+                         "self-similar. REPORTED, NOT SCORED; no band")
             w = w_c = 0.0
         if flow in STRESS:
             notes.append(STRESS[flow])
         rows.append(dict(
-            row_id=f"free_shear.S.{flow}", family="F7", flow=flow, quantity="S", quantity_group=f"free_shear.{flow}",
+            row_id=f"free_shear.S.{flow}", family="F7", flow=("mixing_layer" if flow.startswith("mixing") else flow), quantity="S", quantity_group=f"free_shear.{flow}",
             quantity_label=f"{label}: {quant}", value_centre=centre,
             row_source_value=(pv[0] if pv else None), value_unit="fraction of the centre",
             parameters={k: v for k, v in inp.items() if k == "r"},
@@ -298,8 +302,10 @@ def build_f7():
                                   not_admitted=[dict(ref=s["ref"], value=round(s["S"], 5), reason=s["reason"])
                                                 for s in src if s["flow"] == flow and not s["admitted"]]),
             wi_source=WI.get(flow, "none stated for S"), w_i=0.0, w_ii=w_ii, w_iii=None, w_c=w_c, w=(w or None),
-            w_set=(None if not w else ("w_c" if w_c > w_ii else "w_ii")),
-            routes=[dict(route=a, S=v, from_centre=abs(v - centre) / centre) for a, v in rt], cal=cal_f7(flow),
+            w_set=(None if not w else ("w_c" if w_c > w_ii + 1e-12 else "w_ii")),
+            routes=[dict(route=a, S=v, from_centre=abs(v - centre) / centre) for a, v in rt],
+            not_routes=[dict(reading=a, S=v, from_centre=abs(v - centre) / centre) for a, v in disclosed.get(flow, [])],
+            cal=cal_f7(flow),
             flag_non_discriminating=bool(w > 0.25), scored=scored, digitisation_flag=None,
             seen=dict(seen=True, note="our code had scored this flow before the benchmark existed (scorecard free-shear rows)"),
             notes=notes))
@@ -398,6 +404,7 @@ def build_f5():
         limits = ["k_s from the same surface at higher k_s+: the row tests the shape of the transition only"]
         if barros:
             limits.append("the band (0.15) equals our own digitisation error (0.15)")
+            limits.append("the half-height 12.5 mm behind Re_tau and k_s/delta is from the facility's description, not the paper")
         if x["surface"] == "graphite" and x["Re_tau"] < 100:
             limits.append("Re_tau 90: the row also tests the model's smooth channel near relaminarisation")
         if x["ks_over_delta"] >= 0.14:
@@ -429,8 +436,8 @@ def build():
     f7 = build_f7()
     f5, ex = build_f5()
     rows = f7 + f5
-    return dict(version="B1D F7 and F5-transitional rows, proposal for the judge, 2026-12-21",
-                design="reports/turbmom_ops/b1d/SPEC.md (draft 3) sections 2, 4, 11.3; rows_f7_f5t.md",
+    return dict(version="B1D F7 and F5-transitional rows, 2026-12-21, as judged (judge/b1d_f7_f5t_gate.md)",
+                design="reports/turbmom_ops/b1d/SPEC.md sections 2 to 6; rows_f7_f5t.md",
                 rows=rows, excluded=ex,
                 counts=dict(rows=len(rows), scored=sum(r["scored"] for r in rows), by_family=dict(F7=len(f7), F5=len(f5)),
                             flagged=[r["row_id"] for r in rows if r["flag_non_discriminating"]]))

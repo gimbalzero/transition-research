@@ -1,7 +1,7 @@
-# B1D rows for F7 (free shear) and F5 transitional roughness: proposal for the judge
+# B1D rows for F7 (free shear) and F5 transitional roughness: as judged
 
-Status: proposal, revision 2, 2026-12-21, after the judge's gate `../judge/b1d_spec_draft4_gate.md` (F7 and F5 transitional: not frozen). Nothing here is frozen, and `rows.json` is untouched. No turbulence model was run and no
-result of any model on these flows was opened.
+Status: **frozen with limits**, 2026-12-21 (`../judge/b1d_f7_f5t_gate.md`; its fixes are applied). The evidence behind the
+free-shear and transitional rows is here; the rules are in [`SPEC.md`](SPEC.md). No turbulence model was run for this page.
 
 Files: [`rows_f7_f5t.json`](rows_f7_f5t.json) (builder `tools/b1d_rows_f7_f5t.py`, `--check`),
 `validation/turbmom_b1d_targets_f7f5t.py` with its `.log`, `data/free_shear_spreading/`.
@@ -11,17 +11,18 @@ Files: [`rows_f7_f5t.json`](rows_f7_f5t.json) (builder `tools/b1d_rows_f7_f5t.py
 | Row | Centre | Band | Set by | Proposal |
 |---|---|---|---|---|
 | plane jet | 0.105 | 22.1% | w_c | score |
-| round jet | 0.091 | 12.9% (see question 1) | w_c | score |
+| round jet | 0.091 | 12.95% | w_c | score |
 | plane wake | 0.0813 | 30.3% (flag) | w_c | score, flagged |
 | round wake | 0.473 | 43.6% (flag) | w_c | report only |
-| mixing layer, r = 0 | 0.0839 | 33.9% (flag) | w_c | score, flagged |
+| mixing layer, r = 0 | 0.0839 | 20.0% | w_ii | score |
 | mixing layer, r = 0.6 | 0.0839 | 20.1% | w_ii | score |
 | mixing layer, r = 0.9 | 0.124 | none | | report only |
 | ΔU⁺, 6 transitional surfaces | 0.95 to 5.93 | 0.15 or 0.3 (U⁺) | w_i or floor | score |
 
 F7: 7 rows, 5 scored. F5 transitional: 6 rows, all scored. Calibration labels (`cal` in the JSON): every F7 row but the
 round wake is a calibration row for S-A, k-ω 2006 and `principle-c1` (the declarations in `../../constants/calibration/`);
-SST is "source not read". The transitional rows are "cal" for the k-ω and SST roughness conditions (design A2.6, N2).
+SST's source was not read,
+so its calibration is not known. The S-A entries are unverified (secondary source). The transitional rows are "cal" for the k-ω and SST roughness conditions (design A2.6, N2).
 **So the scored free-shear rows are no unseen test for those columns.**
 
 ## 2. What counts as 1-D: the similarity forms
@@ -87,7 +88,7 @@ the limit ΔU/(U1+U2) → 0 only, so temporal DNS is **not** converted and not u
 ### 2.4 The models in these equations
 - **S-A:** with ν = 0 and d = ∞: χ = ∞, f_v1 = 1, f_v2 = 0, f_t2 = 0, S̃ = vorticity, no wall destruction.
 - **SST:** with d = ∞ both F1 and F2 are zero: set-2 constants and ν_t = k/ω.
-- **k-ω 2006:** the stress limiter and cross-diffusion act as written. The vortex-stretching factor χ_ω is zero in
+- **k-ω 2006:** the stress limiter, the k-production limiter (SPEC section 7) and cross-diffusion act as written. The vortex-stretching factor χ_ω is zero in
   plane flows. In the round jet, thin-layer form: χ_ω = |¼ (∂U/∂r)² (V/r) / (β* ω)³|. In the round wake the same form
   vanishes in the small-deficit limit (V/r is of order S u_s/x, so χ_ω ∝ (u_s/U_∞)).
 - Constants and limiters are those of design section 6.
@@ -104,13 +105,10 @@ the limit ΔU/(U1+U2) → 0 only, so temporal DNS is **not** converted and not u
 
 1. **Reference scales**, from the current solution. U_s: axis excess (jets), centre deficit (wakes), U1 − U2 (mixing).
    L: the half-width y_1/2 (jets, wakes); the width w of section 4 (mixing layers).
-2. **One sequence, both fields together.** Level n = 0, 1, 2, ...: at every free edge
-   ω_e = 10^-(2+n) U_s/L, ν_t,e = 10^-(3+n) max ν_t, k_e = ν_t,e ω_e. So k_e is reset at every level.
-   S-A: ν̃_e = 10^-(3+n) max ν̃.
-3. At each level the domain, fixed from level 0 on, is 3 times the distance at which |U − U_edge| falls below 1% of
-   U_s. Lower n until S changes by less than the step-2 limit between successive levels. **At most eight levels after
-   n = 0, in total**; otherwise "cannot run". Then double the domain at the last level: S must not change beyond the
-   same limit, otherwise the doubled domain replaces it and the check repeats, at most three times.
+2. **One sequence, both fields together.** Level j = 0, 1, 2, ...: at every free edge
+   ω_e = 10^-(2+j) U_s/L, ν_t,e = 10^-(3+j) max ν_t, k_e = ν_t,e ω_e. So k_e is reset at every level.
+   S-A: ν̃_e = 10^-(3+j) max ν̃.
+3. The sequence, the domain and their statuses: SPEC section 4, "Free shear".
 4. Jets and wakes on the half domain with symmetry; mixing layers on the whole domain, F(0) = 0.
 5. **Starts** (SPEC section 4 has wall distances, which do not exist here). Starting velocity: f = exp(−ln 2 (η/L₀)²)
    for jets and wakes, f = r/(1−r) + (1 + erf(1.8124 η/L₀))/2 for mixing layers; L₀ = 0.1 in η, except wakes, where
@@ -134,7 +132,7 @@ no derivative of data and does not depend on the far tails. A model is measured 
 ## 5. Evidence per flow, and the band
 
 **Admission rule** (one rule for all flows): measurement or scale-resolving simulation; unforced; velocity width;
-spatial, or temporal with an exact conversion; one value per data set, the instrument set its authors endorse; for
+spatial, or temporal with an exact conversion; one value per realisation, from the instrument set its authors endorse; for
 compiled mixing-layer data, Re_x ≥ 4×10⁵ (Birch and Eggers, eq. 5). **No value is excluded for being high or low, or
 for a compiler's remark about it.** (Revision 1 dropped Reichardt, "very high value", and Tollmien, "only one profile";
 both are now in.) Centre = mid-range of the admitted values; w_ii = half their range, which is the largest difference
@@ -152,14 +150,18 @@ over other windows.
 | plane jet | 12.4% | 22.1% (stresses with u² − v²: 0.082) | 22.1% |
 | round jet | 5.5% | 12.9% (thin-layer stresses: 0.103) | 12.9% |
 | plane wake | 26.2% | 30.3% (Moser unforced peak stress: 0.057) | 30.3% |
-| mixing r = 0 | 20.0% | 33.9% (c61: 0.112) | 33.9% |
+| mixing r = 0 | 20.0% | 20.0% (Birch and Eggers, σ = 9) | 20.0% |
 | mixing r = 0.6 | 20.1% | 13.9% (Oster and Wygnanski θ fit: 0.072) | 20.1% |
 
-**The 0.1123 route.** Revision 1 reported 0.103 and 0.101 for Wygnanski and Fiedler and left out 0.1123, which its own
-log printed. It comes from the slope of AGARD SHL00 file c61. The file carries no label; reading it as θ(x) is our
-assumption. The slope is 0.048 against θ/x = 0.044 from the mean profile c02 (which lacks the far tails). Rule c as
-written counts every printed route, so it sets the r = 0 band. If the gate holds that an unlabelled file is not a
-route, the band is 22.2% (the profile route) and the row is not flagged.
+**Unlabelled files are no routes.** The Wygnanski-Fiedler files c02 and c61 carry no label and no README identifies them
+(R72.md: "identifying curves by shape would be guessing"). Read as the mean profile and as θ(x) they give S = 0.1025 and
+0.1123, which would mean bands of 22.1% and 33.9%. The log prints both; neither counts. The 0.1123 is also too high,
+because c02 lacks its far tail; with the error-function ratio it is 0.1085. Files c71 to c73 of the same set, with an
+inferred unit, imply 0.063 to 0.065 (judge's computation).
+
+**Limits found by the judge.** Oster and Wygnanski's stress envelope implies S = 0.066 to 0.092 at r = 0.6, whose low end is
+21.6% from the centre. Moser's peak stress is read by eye to ±0.002, so that route is 0.053 to 0.061. Over nine averaging
+windows the plane-jet band runs from 13.9 to 27.2% and the round-jet band from 10.3 to 15.6%.
 
 - **Plane jet.** 0.092 (DNS, x/h 6-12) to 0.118; experiments 0.100 to 0.118 (Stanley, Sarkar and Mellado 2002, table 2,
   p.389).
@@ -240,31 +242,13 @@ Barros rows. Centre line: the two grit and two graphite rows.
 Our code had used every F7 flow and the transitional-roughness files before this benchmark existed. Every table must
 say so.
 
-## 8. Proposed text for SPEC (not applied)
+## 8. SPEC text
+Applied to [`SPEC.md`](SPEC.md) as the judge worded it (sections 2 to 6, 9 to 11 and 13). Where this page and SPEC differ,
+SPEC governs. Nikuradse's transitional points are not part of this set and may not be added after a model is scored.
 
-- Section 2, second bullet, add: "Free shear layers are solved as exact solutions of the thin-shear-layer equations at
-  infinite Reynolds number, wakes also in the small-deficit limit. S is measured in a flow that keeps the dropped
-  terms; the normal-stress term is about 10% of the momentum balance of the round jet."
-- Section 3, F7: "plane jet, round jet, plane wake, mixing layer r = 0 and 0.6: 5 rows. Reported: round wake (a departure
-  from design 4.1), mixing layer r = 0.9." F5: "transitionally rough channel: 6 rows; ΔU⁺ is the bulk-velocity
-  difference (2 rows, Barros) or the centre-line difference (4 rows, grit and graphite) at the same Re_τ, smooth and
-  rough both solved by the model. They test the shape of the transition with k_s given."
-- Section 4: the definitions of section 4 above and the edge, start and laminar rules of section 3.
-- Section 5 or 11: "For spreading rates the centre is the mid-range of every admitted realisation, several from one
-  group included; w_ii is half their range. Jet routes of rule c are averaged over 0.04 ≤ η ≤ 0.12."
-- Section 6: F7 has one row per flow; family score by flow as elsewhere.
-- Section 7: each model's roughness condition uses the row's k_s.
-- Section 9: the calibration labels of `rows_f7_f5t.json`, counted apart for every column.
-- Nikuradse's transitional points are not part of this set and may not be added after a model is scored.
-
-## 9. Open questions for the next gate
-
-The eight questions of revision 1 were ruled on. Left open:
-1. Round jet: rule c gives 12.95% from the unrounded route. The gate asked for "at least 13.0%", a figure computed from
-   the four-digit 0.1028. Is 12.95% the same band (proposed), or is the row reported only?
-2. Mixing layer r = 0: does the c61 route count (band 33.9%) or not (22.2%)?
-3. The bands now rest mostly on second routes (rule c) that carry their own assumptions: the averaging window, the
-   thin-layer form and unlabelled or digitised files. Four of five scored F7 rows are set by one.
+## 9. Open questions
+None. The judge's rulings: the round jet's band is 12.95%; unlabelled files are no routes, so the r = 0 band is 20.0%; wide
+bands are scored as coarse tests.
 
 ## 10. Departures and limits of this work
 

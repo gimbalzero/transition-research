@@ -3,30 +3,31 @@
    round jet: max residual of g f' = -p F f / eta^m  7.4e-08
    small-deficit wake: max residual of g f' = -S eta f  1.7e-08
 2. SPEC section 5 rule c: every route from a source's own numbers, per row (jets: averaged over 0.04 <= eta <= 0.12)
-   plane_jet: stresses and momentum equation with u2-v2: S = 0.0818, 22.1% from the centre 0.1050
-   plane_jet: stresses and thin-layer momentum equation: S = 0.0988, 5.9% from the centre 0.1050
-   round_jet: stresses and momentum equation with u2-v2: S = 0.0910, 0.0% from the centre 0.0910
-   round_jet: stresses and thin-layer momentum equation: S = 0.1028, 12.9% from the centre 0.0910
-   plane_wake: Moser et al. unforced: peak -uv = 0.029 over max(xi f): S = 0.0566, 30.3% from the centre 0.0813
-   plane_wake: Weygandt and Mehta: peak uv at x/theta 722-1064 over max(xi f): S = 0.0885, 8.9% from the centre 0.0813
-   mixing_r0: Wygnanski and Fiedler: width of the mean profile c02: S = 0.1025, 22.1% from the centre 0.0839
-   mixing_r0: Wygnanski and Fiedler: slope of c61 (unlabelled, read as theta(x)) times w/theta: S = 0.1123, 33.9% from the centre 0.0839
-   mixing_r0: Birch and Eggers: sigma = 9: S = 0.1007, 20.0% from the centre 0.0839
-   mixing_r06: Oster and Wygnanski: theta growth, all stations: S = 0.0722, 13.9% from the centre 0.0839
-   mixing_r06: Oster and Wygnanski: theta growth from station 3: S = 0.0771, 8.1% from the centre 0.0839
-   mixing_r06: Oster and Wygnanski: theta/x of the profile: S = 0.0727, 13.3% from the centre 0.0839
+   free_shear.S.plane_jet: stresses and momentum equation with u2-v2: S = 0.0818, 22.1% from the centre 0.1050
+   free_shear.S.plane_jet: stresses and thin-layer momentum equation: S = 0.0988, 5.9% from the centre 0.1050
+   free_shear.S.round_jet: stresses and momentum equation with u2-v2: S = 0.0910, 0.0% from the centre 0.0910
+   free_shear.S.round_jet: stresses and thin-layer momentum equation: S = 0.1028, 12.9% from the centre 0.0910
+   free_shear.S.plane_wake: Moser et al. unforced: peak -uv = 0.029 over max(xi f): S = 0.0566, 30.3% from the centre 0.0813
+   free_shear.S.plane_wake: Weygandt and Mehta: peak uv at x/theta 722-1064 over max(xi f): S = 0.0885, 8.9% from the centre 0.0813
+   free_shear.S.mixing_r0: Birch and Eggers: sigma = 9: S = 0.1007, 20.0% from the centre 0.0839
+   free_shear.S.mixing_r06: Oster and Wygnanski: theta growth, all stations: S = 0.0722, 13.9% from the centre 0.0839
+   free_shear.S.mixing_r06: Oster and Wygnanski: theta growth from station 3: S = 0.0771, 8.1% from the centre 0.0839
+   free_shear.S.mixing_r06: Oster and Wygnanski: theta/x of the profile: S = 0.0727, 13.3% from the centre 0.0839
+2b. readings of unlabelled files: printed, not routes
+   free_shear.S.mixing_r0: unlabelled file c02, read as the mean profile: S = 0.1025, 22.1% from the centre
+   free_shear.S.mixing_r0: unlabelled file c61, read as theta(x), times w/theta of c02: S = 0.1123, 33.9% from the centre
 3. the peak-stress method on a forced wake (not admitted, so not a route of any row)
    Moser et al. weakly forced: 0.1075 [0.105]
 5. transitional roughness
    yang_g24.Retau250.kplus25: recomputed 3.480; the authors print 3.300, a shift from ln(y+)/0.4 + 5.2 at one height
    yang_g24.Retau500.kplus50: recomputed 6.470; the authors print 6.556, a shift from ln(y+)/0.4 + 5.2 at one height
 6. rows
-   free_shear.S.plane_jet: centre 0.105 w 0.2207 scored True
-   free_shear.S.round_jet: centre 0.091 w 0.1295 scored True
-   free_shear.S.plane_wake: centre 0.0812821 w 0.3032 scored True
-   free_shear.S.round_wake: centre 0.473 w 0.4355 scored False
-   free_shear.S.mixing_r0: centre 0.0839068 w 0.3389 scored True
-   free_shear.S.mixing_r06: centre 0.0838512 w 0.2008 scored True
+   free_shear.S.plane_jet: centre 0.105 w 22.07% scored True
+   free_shear.S.round_jet: centre 0.091 w 12.95% scored True
+   free_shear.S.plane_wake: centre 0.0812821 w 30.32% scored True
+   free_shear.S.round_wake: centre 0.473 w 43.55% scored False
+   free_shear.S.mixing_r0: centre 0.0839068 w 20.00% scored True
+   free_shear.S.mixing_r06: centre 0.0838512 w 20.08% scored True
    free_shear.S.mixing_r09: centre 0.123702 w - scored False
    rough_channel.dU_trans.barros_p05.pt06: centre 0.955 w 0.1500 scored True
    rough_channel.dU_trans.barros_p15.pt26: centre 1.738 w 0.1500 scored True
