@@ -3,6 +3,40 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-21, about 12:45 UTC (twenty-fifth entry; covers 08:45 to now)
+
+1. **Movement.**
+   - The bar and the held-out score are unchanged, which is expected under the owner's 1-D-first pause.
+   - B1D stage three (SU2 reference models on F1, F2, F6) is still running. Branch `claude/b1d-su2-f1f2f6` is at
+     275989f, with channel and open-channel units in. No score has been reported yet.
+2. **Negatives in a row.** None new. The helper has disclosed ten deviations from the frozen design in its
+   STATE.md:
+   - D1: SU2 patch 0003, axisymmetric with periodic, plus the KW2006 1/r terms.
+   - D2: the pipe 3-D wedge.
+   - D3–D4: grid detail the design left open.
+   - D5: F6 gas settings.
+   - D6: half channels.
+   - D7: iteration control, with the stop loosened to 5e-4.
+   - D8: path check.
+   - D9: units run before the tolerance change.
+   - D10: Aitken extrapolation of the slow pseudo-time decay. Raw values are kept and the extrapolation is
+     flagged. The check is 0.005% against a 1e-4 run.
+3. **Due for change.**
+   - The design under-specified the solver control: stop criterion, extrapolation and slab width. Every one of
+     these is now a helper's choice.
+   - Amendment 3 must put D1–D10 to the judge before any B1D score is reported, with D7 and D10 checked hardest
+     because they decide whether the scored numbers are converged.
+4. **The frame.** Unchanged since entry 24.
+5. **Recommendation.**
+   - When stage three reports, the coordinator drafts amendment 3 (D1–D10). The judge gates it against the scores'
+     raw data, and the referee checks it, since it fixes the reference columns.
+   - The owner's decisions on the SU2 patches (F3 rotating, F4) and CFL3D are still owed.
+
+**Owner notice:**
+- No rule has moved the bar or the held-out score for twelve reviews. This is known to the owner and expected under
+  the pause.
+- Blocked: F3 rotating channel and F4 (owner decision asked).
+
 ## 2026-12-21, about 08:45 UTC (twenty-fourth entry; covers 04:50 to now)
 
 1. **Movement.** The bar and the held-out score are unchanged.
