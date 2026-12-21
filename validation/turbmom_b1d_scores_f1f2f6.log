@@ -1,0 +1,212 @@
+B1D reference models on F1, F2, F6: pass counts (rows passed / rows)
+  F1.channel                       S-A 1/5  k-omega 2006 0/5  SST-Vm 0/5
+  F1.pipe                          S-A 0/12  k-omega 2006 0/12  SST-Vm 0/12
+  F1.open_channel                  S-A 0/6  k-omega 2006 0/6  SST-Vm 0/6
+  F1.annulus_axial                 S-A 0/12  k-omega 2006 0/12  SST-Vm 0/12
+  F2.couette                       S-A 0/6  k-omega 2006 0/6  SST-Vm 0/6
+  F2.couette_poiseuille            S-A 0/18  k-omega 2006 0/18  SST-Vm 0/18
+  F6.compressible_channel          S-A 0/4  k-omega 2006 0/4  SST-Vm 0/4
+  F6.compressible_pipe             S-A 0/3  k-omega 2006 0/3  SST-Vm 0/3
+  family F1: S-A 0.050  k-omega 2006 0.000  SST-Vm 0.000
+  family F2: S-A 0.000  k-omega 2006 0.000  SST-Vm 0.000
+  family F6: S-A 0.000  k-omega 2006 0.000  SST-Vm 0.000
+  all rows: S-A 1/66  k-omega 2006 0/66  SST-Vm 0/66
+  S-A outcomes: pass 1, marginal 3, fail 2, cannot run 60
+  k-omega 2006 outcomes: unconverged 6, cannot run 60
+  SST-Vm outcomes: unconverged 5, cannot run 61
+  unconverged: 11
+    channel.Ub.Re186 / k-omega 2006
+    channel.Ub.Re547 / k-omega 2006
+    channel.Ub.Re934 / k-omega 2006
+    channel.Ub.Re2004 / k-omega 2006
+    channel.Ub.Re4179 / k-omega 2006
+    open_channel.Ub.Re181 / k-omega 2006
+    channel.Ub.Re186 / SST-Vm
+    channel.Ub.Re547 / SST-Vm
+    channel.Ub.Re934 / SST-Vm
+    channel.Ub.Re2004 / SST-Vm
+    channel.Ub.Re4179 / SST-Vm
+  3-D mismatch: 0
+  3-D failed: 0
+  cannot run: 181
+    pipe.Ub.Re496 / S-A
+    pipe.Ub.Re1132 / S-A
+    pipe.Ub.Re1972 / S-A
+    pipe.Ub.Re3027 / S-A
+    pipe.Ub.Re6008 / S-A
+    pipe.Ub.Re12055 / S-A
+    superpipe.lambda.4af / S-A
+    superpipe.lambda.8f / S-A
+    superpipe.lambda.11f / S-A
+    superpipe.lambda.14f / S-A
+    superpipe.lambda.18f / S-A
+    superpipe.lambda.21f / S-A
+    open_channel.Ub.Re541 / S-A
+    open_channel.Ub.Re994 / S-A
+    open_channel.Ub.Re1996 / S-A
+    open_channel.Ub.Re3009 / S-A
+    open_channel.Ub.Re6010 / S-A
+    annulus_axial.Cf_i.alpha0.0244 / S-A
+    annulus_axial.Cf_i.alpha0.0476 / S-A
+    annulus_axial.Cf_i.alpha0.111 / S-A
+    annulus_axial.Cf_i.alpha0.2 / S-A
+    annulus_axial.Cf_i.alpha0.5 / S-A
+    annulus_axial.Cf_i.alpha0.99 / S-A
+    annulus_axial.Cf_o.alpha0.0244 / S-A
+    annulus_axial.Cf_o.alpha0.0476 / S-A
+    annulus_axial.Cf_o.alpha0.111 / S-A
+    annulus_axial.Cf_o.alpha0.2 / S-A
+    annulus_axial.Cf_o.alpha0.5 / S-A
+    annulus_axial.Cf_o.alpha0.99 / S-A
+    couette.Cf.Re170 / S-A
+    couette.Cf.Re258 / S-A
+    couette.Cf.Re509 / S-A
+    couette.Cf.Re989 / S-A
+    couette.Cf.Re1033 / S-A
+    couette.Cf.Re1975 / S-A
+    cp_kkh.Retau_fixed.CP1 / S-A
+    cp_kkh.Retau_fixed.CP2 / S-A
+    cp_kkh.Retau_fixed.CP3 / S-A
+    cp_kkh.Retau_moving.CP1 / S-A
+    cp_kkh.Retau_moving.CP2 / S-A
+    cp_kkh.Retau_moving.CP3 / S-A
+    cp_corenflos.Retau_fixed.poiseuille_type / S-A
+    cp_corenflos.Retau_fixed.intermediate_type / S-A
+    cp_corenflos.Retau_fixed.couette_type.typcou4 / S-A
+    cp_corenflos.Retau_moving.poiseuille_type / S-A
+    cp_corenflos.Retau_moving.couette_type.typcou4 / S-A
+    cp_cpqs.Retau_fpg.C3000a / S-A
+    cp_cpqs.Retau_fpg.C6000a / S-A
+    cp_cpqs.Retau_fpg.C6000b / S-A
+    cp_cpqs.Retau_fpg.C12000a / S-A
+    cp_cpqs.Retau_fpg.C12000b / S-A
+    cp_cheng.Retau_top.Re4000 / S-A
+    cp_cheng.Retau_top.Re6000 / S-A
+    compressible_channel.Cf.CH15A / S-A
+    compressible_channel.Cf.CH15B / S-A
+    compressible_channel.Cf.CH15C / S-A
+    compressible_channel.Cf.CH3 / S-A
+    compressible_pipe.Cf.P15A / S-A
+    compressible_pipe.Cf.P15B / S-A
+    compressible_pipe.Cf.P15C / S-A
+    pipe.Ub.Re496 / k-omega 2006
+    pipe.Ub.Re1132 / k-omega 2006
+    pipe.Ub.Re1972 / k-omega 2006
+    pipe.Ub.Re3027 / k-omega 2006
+    pipe.Ub.Re6008 / k-omega 2006
+    pipe.Ub.Re12055 / k-omega 2006
+    superpipe.lambda.4af / k-omega 2006
+    superpipe.lambda.8f / k-omega 2006
+    superpipe.lambda.11f / k-omega 2006
+    superpipe.lambda.14f / k-omega 2006
+    superpipe.lambda.18f / k-omega 2006
+    superpipe.lambda.21f / k-omega 2006
+    open_channel.Ub.Re541 / k-omega 2006
+    open_channel.Ub.Re994 / k-omega 2006
+    open_channel.Ub.Re1996 / k-omega 2006
+    open_channel.Ub.Re3009 / k-omega 2006
+    open_channel.Ub.Re6010 / k-omega 2006
+    annulus_axial.Cf_i.alpha0.0244 / k-omega 2006
+    annulus_axial.Cf_i.alpha0.0476 / k-omega 2006
+    annulus_axial.Cf_i.alpha0.111 / k-omega 2006
+    annulus_axial.Cf_i.alpha0.2 / k-omega 2006
+    annulus_axial.Cf_i.alpha0.5 / k-omega 2006
+    annulus_axial.Cf_i.alpha0.99 / k-omega 2006
+    annulus_axial.Cf_o.alpha0.0244 / k-omega 2006
+    annulus_axial.Cf_o.alpha0.0476 / k-omega 2006
+    annulus_axial.Cf_o.alpha0.111 / k-omega 2006
+    annulus_axial.Cf_o.alpha0.2 / k-omega 2006
+    annulus_axial.Cf_o.alpha0.5 / k-omega 2006
+    annulus_axial.Cf_o.alpha0.99 / k-omega 2006
+    couette.Cf.Re170 / k-omega 2006
+    couette.Cf.Re258 / k-omega 2006
+    couette.Cf.Re509 / k-omega 2006
+    couette.Cf.Re989 / k-omega 2006
+    couette.Cf.Re1033 / k-omega 2006
+    couette.Cf.Re1975 / k-omega 2006
+    cp_kkh.Retau_fixed.CP1 / k-omega 2006
+    cp_kkh.Retau_fixed.CP2 / k-omega 2006
+    cp_kkh.Retau_fixed.CP3 / k-omega 2006
+    cp_kkh.Retau_moving.CP1 / k-omega 2006
+    cp_kkh.Retau_moving.CP2 / k-omega 2006
+    cp_kkh.Retau_moving.CP3 / k-omega 2006
+    cp_corenflos.Retau_fixed.poiseuille_type / k-omega 2006
+    cp_corenflos.Retau_fixed.intermediate_type / k-omega 2006
+    cp_corenflos.Retau_fixed.couette_type.typcou4 / k-omega 2006
+    cp_corenflos.Retau_moving.poiseuille_type / k-omega 2006
+    cp_corenflos.Retau_moving.couette_type.typcou4 / k-omega 2006
+    cp_cpqs.Retau_fpg.C3000a / k-omega 2006
+    cp_cpqs.Retau_fpg.C6000a / k-omega 2006
+    cp_cpqs.Retau_fpg.C6000b / k-omega 2006
+    cp_cpqs.Retau_fpg.C12000a / k-omega 2006
+    cp_cpqs.Retau_fpg.C12000b / k-omega 2006
+    cp_cheng.Retau_top.Re4000 / k-omega 2006
+    cp_cheng.Retau_top.Re6000 / k-omega 2006
+    compressible_channel.Cf.CH15A / k-omega 2006
+    compressible_channel.Cf.CH15B / k-omega 2006
+    compressible_channel.Cf.CH15C / k-omega 2006
+    compressible_channel.Cf.CH3 / k-omega 2006
+    compressible_pipe.Cf.P15A / k-omega 2006
+    compressible_pipe.Cf.P15B / k-omega 2006
+    compressible_pipe.Cf.P15C / k-omega 2006
+    pipe.Ub.Re496 / SST-Vm
+    pipe.Ub.Re1132 / SST-Vm
+    pipe.Ub.Re1972 / SST-Vm
+    pipe.Ub.Re3027 / SST-Vm
+    pipe.Ub.Re6008 / SST-Vm
+    pipe.Ub.Re12055 / SST-Vm
+    superpipe.lambda.4af / SST-Vm
+    superpipe.lambda.8f / SST-Vm
+    superpipe.lambda.11f / SST-Vm
+    superpipe.lambda.14f / SST-Vm
+    superpipe.lambda.18f / SST-Vm
+    superpipe.lambda.21f / SST-Vm
+    open_channel.Ub.Re181 / SST-Vm
+    open_channel.Ub.Re541 / SST-Vm
+    open_channel.Ub.Re994 / SST-Vm
+    open_channel.Ub.Re1996 / SST-Vm
+    open_channel.Ub.Re3009 / SST-Vm
+    open_channel.Ub.Re6010 / SST-Vm
+    annulus_axial.Cf_i.alpha0.0244 / SST-Vm
+    annulus_axial.Cf_i.alpha0.0476 / SST-Vm
+    annulus_axial.Cf_i.alpha0.111 / SST-Vm
+    annulus_axial.Cf_i.alpha0.2 / SST-Vm
+    annulus_axial.Cf_i.alpha0.5 / SST-Vm
+    annulus_axial.Cf_i.alpha0.99 / SST-Vm
+    annulus_axial.Cf_o.alpha0.0244 / SST-Vm
+    annulus_axial.Cf_o.alpha0.0476 / SST-Vm
+    annulus_axial.Cf_o.alpha0.111 / SST-Vm
+    annulus_axial.Cf_o.alpha0.2 / SST-Vm
+    annulus_axial.Cf_o.alpha0.5 / SST-Vm
+    annulus_axial.Cf_o.alpha0.99 / SST-Vm
+    couette.Cf.Re170 / SST-Vm
+    couette.Cf.Re258 / SST-Vm
+    couette.Cf.Re509 / SST-Vm
+    couette.Cf.Re989 / SST-Vm
+    couette.Cf.Re1033 / SST-Vm
+    couette.Cf.Re1975 / SST-Vm
+    cp_kkh.Retau_fixed.CP1 / SST-Vm
+    cp_kkh.Retau_fixed.CP2 / SST-Vm
+    cp_kkh.Retau_fixed.CP3 / SST-Vm
+    cp_kkh.Retau_moving.CP1 / SST-Vm
+    cp_kkh.Retau_moving.CP2 / SST-Vm
+    cp_kkh.Retau_moving.CP3 / SST-Vm
+    cp_corenflos.Retau_fixed.poiseuille_type / SST-Vm
+    cp_corenflos.Retau_fixed.intermediate_type / SST-Vm
+    cp_corenflos.Retau_fixed.couette_type.typcou4 / SST-Vm
+    cp_corenflos.Retau_moving.poiseuille_type / SST-Vm
+    cp_corenflos.Retau_moving.couette_type.typcou4 / SST-Vm
+    cp_cpqs.Retau_fpg.C3000a / SST-Vm
+    cp_cpqs.Retau_fpg.C6000a / SST-Vm
+    cp_cpqs.Retau_fpg.C6000b / SST-Vm
+    cp_cpqs.Retau_fpg.C12000a / SST-Vm
+    cp_cpqs.Retau_fpg.C12000b / SST-Vm
+    cp_cheng.Retau_top.Re4000 / SST-Vm
+    cp_cheng.Retau_top.Re6000 / SST-Vm
+    compressible_channel.Cf.CH15A / SST-Vm
+    compressible_channel.Cf.CH15B / SST-Vm
+    compressible_channel.Cf.CH15C / SST-Vm
+    compressible_channel.Cf.CH3 / SST-Vm
+    compressible_pipe.Cf.P15A / SST-Vm
+    compressible_pipe.Cf.P15B / SST-Vm
+    compressible_pipe.Cf.P15C / SST-Vm

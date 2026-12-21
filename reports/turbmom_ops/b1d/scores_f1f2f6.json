@@ -3,7 +3,7 @@
   "flows": {
    "F1.channel": {
     "SA": {
-     "passed": 0,
+     "passed": 1,
      "rows": 5
     },
     "KW2006": {
@@ -117,8 +117,8 @@
   "families": {
    "F1": {
     "SA": {
-     "flow_mean": 0.0,
-     "passed": 0,
+     "flow_mean": 0.05,
+     "passed": 1,
      "rows": 35
     },
     "KW2006": {
@@ -170,7 +170,7 @@
   "labels": {
    "SA": {
     "source not read": {
-     "passed": 0,
+     "passed": 1,
      "rows": 66
     }
    },
@@ -189,7 +189,7 @@
   },
   "total": {
    "SA": {
-    "passed": 0,
+    "passed": 1,
     "rows": 66
    },
    "KW2006": {
@@ -203,38 +203,38 @@
   },
   "status_counts": {
    "SA": {
-    "pass": 0,
-    "marginal": 0,
+    "pass": 1,
+    "marginal": 3,
     "fail": 2,
     "unconverged": 0,
     "3-D mismatch": 0,
-    "3-D failed": 1,
-    "cannot run": 63
+    "3-D failed": 0,
+    "cannot run": 60
    },
    "KW2006": {
     "pass": 0,
     "marginal": 0,
     "fail": 0,
-    "unconverged": 2,
+    "unconverged": 6,
     "3-D mismatch": 0,
     "3-D failed": 0,
-    "cannot run": 64
+    "cannot run": 60
    },
    "SST": {
     "pass": 0,
     "marginal": 0,
     "fail": 0,
-    "unconverged": 2,
+    "unconverged": 5,
     "3-D mismatch": 0,
     "3-D failed": 0,
-    "cannot run": 64
+    "cannot run": 61
    }
   },
   "flip": {
    "SA": {
-    "pass_at_w/2": 0,
-    "pass_at_w": 0,
-    "pass_at_2w": 0
+    "pass_at_w/2": 1,
+    "pass_at_w": 1,
+    "pass_at_2w": 4
    },
    "KW2006": {
     "pass_at_w/2": 0,
@@ -304,30 +304,106 @@
   },
   "channel.Ub.Re547": {
    "SA": {
-    "status": "cannot run",
-    "note": "no run result"
+    "value": 18.400280638943595,
+    "centre": 18.400811187464583,
+    "rel_err": -2.8832887614682612e-05,
+    "w": 0.005,
+    "scored_grid": "G3",
+    "run": "channel.Ub.Re547",
+    "rel_diff_3d": -7.85419977944457e-08,
+    "grids": {
+     "G1": 18.294373642607773,
+     "G2": 18.37988607313033,
+     "G3": 18.400280638943595
+    },
+    "path_check_rel_diff": null,
+    "status": "pass",
+    "pass_at_w/2": true,
+    "pass_at_2w": true
    },
    "KW2006": {
-    "status": "cannot run",
-    "note": "no run result"
+    "value": 18.449140648645766,
+    "centre": 18.400811187464583,
+    "rel_err": 0.0026264853591948523,
+    "w": 0.005,
+    "scored_grid": null,
+    "run": "channel.Ub.Re547",
+    "rel_diff_3d": -2.5127221336962435e-07,
+    "grids": {
+     "G1": 18.812305588821804,
+     "G2": 18.579750431362324,
+     "G3": 18.449140648645766
+    },
+    "path_check_rel_diff": null,
+    "status": "unconverged"
    },
    "SST": {
-    "status": "cannot run",
-    "note": "no run result"
+    "value": 18.18242793771536,
+    "centre": 18.400811187464583,
+    "rel_err": -0.011868131655956349,
+    "w": 0.005,
+    "scored_grid": null,
+    "run": "channel.Ub.Re547",
+    "rel_diff_3d": -2.3822017303221088e-07,
+    "grids": {
+     "G1": 18.545663560927377,
+     "G2": 18.313498191400992,
+     "G3": 18.18242793771536
+    },
+    "path_check_rel_diff": null,
+    "status": "unconverged"
    }
   },
   "channel.Ub.Re934": {
    "SA": {
-    "status": "cannot run",
-    "note": "no run result"
+    "value": 19.674856459922246,
+    "centre": 19.827104887366495,
+    "rel_err": -0.007678802745491042,
+    "w": 0.005,
+    "scored_grid": "G3",
+    "run": "channel.Ub.Re934",
+    "rel_diff_3d": -2.1548599271614677e-07,
+    "grids": {
+     "G1": 19.563901955684653,
+     "G2": 19.65353561955924,
+     "G3": 19.674856459922246
+    },
+    "path_check_rel_diff": null,
+    "status": "marginal",
+    "pass_at_w/2": false,
+    "pass_at_2w": true
    },
    "KW2006": {
-    "status": "cannot run",
-    "note": "no run result"
+    "value": 19.90205405202644,
+    "centre": 19.827104887366495,
+    "rel_err": 0.0037801365900727024,
+    "w": 0.005,
+    "scored_grid": null,
+    "run": "channel.Ub.Re934",
+    "rel_diff_3d": -1.8824576919485025e-07,
+    "grids": {
+     "G1": 20.273508895237452,
+     "G2": 20.035702670166383,
+     "G3": 19.90205405202644
+    },
+    "path_check_rel_diff": null,
+    "status": "unconverged"
    },
    "SST": {
-    "status": "cannot run",
-    "note": "no run result"
+    "value": 19.548879118740373,
+    "centre": 19.827104887366495,
+    "rel_err": -0.014032596801533126,
+    "w": 0.005,
+    "scored_grid": null,
+    "run": "channel.Ub.Re934",
+    "rel_diff_3d": -2.2325716619864266e-07,
+    "grids": {
+     "G1": 19.920076386665492,
+     "G2": 19.68303318018184,
+     "G3": 19.548879118740373
+    },
+    "path_check_rel_diff": null,
+    "status": "unconverged"
    }
   },
   "channel.Ub.Re2004": {
@@ -384,29 +460,54 @@
   },
   "channel.Ub.Re4179": {
    "SA": {
-    "value": 23.308800916284227,
+    "value": 23.308036850366907,
     "centre": 23.523412374148457,
-    "rel_err": -0.00912331316778181,
+    "rel_err": -0.0091557942511028,
     "w": 0.005,
     "scored_grid": "G3",
     "run": "channel.Ub.Re4179",
-    "rel_diff_3d": null,
+    "rel_diff_3d": -9.76945417896502e-08,
     "grids": {
-     "G1": 23.18733657443473,
-     "G2": 23.284930638768397,
-     "G3": 23.308800916284227
+     "G1": 23.187317773092353,
+     "G2": 23.284774016975245,
+     "G3": 23.308036850366907
     },
-    "path_check_rel_diff": 3.445597340778761e-08,
-    "status": "3-D failed",
-    "note": "------------------------------------- SU2 has diverged (Residual > 10^20 detected). ------------------------------ Error Exit -------------------------------   "
+    "path_check_rel_diff": null,
+    "status": "marginal",
+    "pass_at_w/2": false,
+    "pass_at_2w": true
    },
    "KW2006": {
-    "status": "cannot run",
-    "note": "no run result"
+    "value": 23.80671770898171,
+    "centre": 23.523412374148457,
+    "rel_err": 0.012043547523088005,
+    "w": 0.005,
+    "scored_grid": null,
+    "run": "channel.Ub.Re4179",
+    "rel_diff_3d": -2.986958803630202e-07,
+    "grids": {
+     "G1": 24.18657401086217,
+     "G2": 23.943745338073715,
+     "G3": 23.80671770898171
+    },
+    "path_check_rel_diff": null,
+    "status": "unconverged"
    },
    "SST": {
-    "status": "cannot run",
-    "note": "no run result"
+    "value": 23.305536036936005,
+    "centre": 23.523412374148457,
+    "rel_err": -0.009262105928640296,
+    "w": 0.005,
+    "scored_grid": null,
+    "run": "channel.Ub.Re4179",
+    "rel_diff_3d": -3.8803380031371404e-07,
+    "grids": {
+     "G1": 23.68484358247163,
+     "G2": 23.44246424926394,
+     "G3": 23.305536036936005
+    },
+    "path_check_rel_diff": null,
+    "status": "unconverged"
    }
   },
   "pipe.Ub.Re496": {
@@ -579,12 +680,38 @@
   },
   "open_channel.Ub.Re181": {
    "SA": {
-    "status": "cannot run",
-    "note": "no run result"
+    "value": 15.863948721912283,
+    "centre": 15.773990907596856,
+    "rel_err": 0.005702920385994625,
+    "w": 0.005,
+    "scored_grid": "G3",
+    "run": "open_channel.Ub.Re181",
+    "rel_diff_3d": -1.3457364920199666e-06,
+    "grids": {
+     "G1": 15.785737202292763,
+     "G2": 15.848457508409263,
+     "G3": 15.863948721912283
+    },
+    "path_check_rel_diff": null,
+    "status": "marginal",
+    "pass_at_w/2": false,
+    "pass_at_2w": true
    },
    "KW2006": {
-    "status": "cannot run",
-    "note": "no run result"
+    "value": 15.33428805975154,
+    "centre": 15.773990907596856,
+    "rel_err": -0.027875180759331597,
+    "w": 0.005,
+    "scored_grid": null,
+    "run": "open_channel.Ub.Re181",
+    "rel_diff_3d": -0.0002910881793897202,
+    "grids": {
+     "G1": 15.612553026424816,
+     "G2": 15.435291890881174,
+     "G3": 15.33428805975154
+    },
+    "path_check_rel_diff": null,
+    "status": "unconverged"
    },
    "SST": {
     "status": "cannot run",

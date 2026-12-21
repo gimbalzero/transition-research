@@ -6,7 +6,7 @@ Reference models only: S-A (WITHFT2), k-omega 2006 (KLIM), SST-Vm (V1994m, VORTI
 
 | flow | rows | S-A | k-omega 2006 | SST-Vm |
 |---|---|---|---|---|
-| F1.channel | 5 | 0/5 | 0/5 | 0/5 |
+| F1.channel | 5 | 1/5 | 0/5 | 0/5 |
 | F1.pipe | 12 | 0/12 | 0/12 | 0/12 |
 | F1.open_channel | 6 | 0/6 | 0/6 | 0/6 |
 | F1.annulus_axial | 12 | 0/12 | 0/12 | 0/12 |
@@ -14,26 +14,26 @@ Reference models only: S-A (WITHFT2), k-omega 2006 (KLIM), SST-Vm (V1994m, VORTI
 | F2.couette_poiseuille | 18 | 0/18 | 0/18 | 0/18 |
 | F6.compressible_channel | 4 | 0/4 | 0/4 | 0/4 |
 | F6.compressible_pipe | 3 | 0/3 | 0/3 | 0/3 |
-| **F1 (mean of flows)** | 35 | 0.000 (0/35) | 0.000 (0/35) | 0.000 (0/35) |
+| **F1 (mean of flows)** | 35 | 0.050 (1/35) | 0.000 (0/35) | 0.000 (0/35) |
 | **F2 (mean of flows)** | 24 | 0.000 (0/24) | 0.000 (0/24) | 0.000 (0/24) |
 | **F6 (mean of flows)** | 7 | 0.000 (0/7) | 0.000 (0/7) | 0.000 (0/7) |
-| **all rows** | 66 | 0/66 | 0/66 | 0/66 |
+| **all rows** | 66 | 1/66 | 0/66 | 0/66 |
 
-Row outcomes: S-A fail 2, 3-D failed 1, cannot run 63; k-omega 2006 unconverged 2, cannot run 64; SST-Vm unconverged 2, cannot run 64
+Row outcomes: S-A pass 1, marginal 3, fail 2, cannot run 60; k-omega 2006 unconverged 6, cannot run 60; SST-Vm unconverged 5, cannot run 61
 
-Sensitivity (rows passing at w/2, w, 2w): S-A 0/0/0; k-omega 2006 0/0/0; SST-Vm 0/0/0
+Sensitivity (rows passing at w/2, w, 2w): S-A 1/1/4; k-omega 2006 0/0/0; SST-Vm 0/0/0
 
-By calibration label (passed/rows): S-A: source not read 0/66; k-omega 2006: not named in source read (source cited) 0/66; SST-Vm: source not read 0/66
+By calibration label (passed/rows): S-A: source not read 1/66; k-omega 2006: not named in source read (source cited) 0/66; SST-Vm: source not read 0/66
 
 ## Rows
 
 | row | centre | w | S-A value (err %) status | k-omega 2006 value (err %) status | SST-Vm value (err %) status |
 |---|---|---|---|---|---|
 | channel.Ub.Re186 | 15.711 | 0.50% | 15.946 (+1.49) fail [G3] | 15.339 (-2.37) unconverged [None] | 15.354 (-2.27) unconverged [None] |
-| channel.Ub.Re547 | 18.401 | 0.50% | cannot run | cannot run | cannot run |
-| channel.Ub.Re934 | 19.827 | 0.50% | cannot run | cannot run | cannot run |
+| channel.Ub.Re547 | 18.401 | 0.50% | 18.4 (-0.00) pass [G3] | 18.449 (+0.26) unconverged [None] | 18.182 (-1.19) unconverged [None] |
+| channel.Ub.Re934 | 19.827 | 0.50% | 19.675 (-0.77) marginal [G3] | 19.902 (+0.38) unconverged [None] | 19.549 (-1.40) unconverged [None] |
 | channel.Ub.Re2004 | 21.748 | 0.50% | 21.522 (-1.04) fail [G3] | 21.912 (+0.75) unconverged [None] | 21.475 (-1.26) unconverged [None] |
-| channel.Ub.Re4179 | 23.523 | 0.50% | 23.309 (-0.91) 3-D failed [G3] | cannot run | cannot run |
+| channel.Ub.Re4179 | 23.523 | 0.50% | 23.308 (-0.92) marginal [G3] | 23.807 (+1.20) unconverged [None] | 23.306 (-0.93) unconverged [None] |
 | pipe.Ub.Re496 | 17.151 | 0.50% | cannot run | cannot run | cannot run |
 | pipe.Ub.Re1132 | 19.431 | 0.50% | cannot run | cannot run | cannot run |
 | pipe.Ub.Re1972 | 20.918 | 0.50% | cannot run | cannot run | cannot run |
@@ -46,7 +46,7 @@ By calibration label (passed/rows): S-A: source not read 0/66; k-omega 2006: not
 | superpipe.lambda.14f | 0.011283 | 2.00% | cannot run | cannot run | cannot run |
 | superpipe.lambda.18f | 0.0093998 | 2.00% | cannot run | cannot run | cannot run |
 | superpipe.lambda.21f | 0.0082588 | 2.00% | cannot run | cannot run | cannot run |
-| open_channel.Ub.Re181 | 15.774 | 0.50% | cannot run | cannot run | cannot run |
+| open_channel.Ub.Re181 | 15.774 | 0.50% | 15.864 (+0.57) marginal [G3] | 15.334 (-2.79) unconverged [None] | cannot run |
 | open_channel.Ub.Re541 | 18.499 | 0.50% | cannot run | cannot run | cannot run |
 | open_channel.Ub.Re994 | 20.252 | 0.50% | cannot run | cannot run | cannot run |
 | open_channel.Ub.Re1996 | 21.871 | 0.50% | cannot run | cannot run | cannot run |
@@ -96,25 +96,30 @@ By calibration label (passed/rows): S-A: source not read 0/66; k-omega 2006: not
 | compressible_pipe.Cf.P15B | 0.0073784 | 1.00% | cannot run | cannot run | cannot run |
 | compressible_pipe.Cf.P15C | 0.0062127 | 1.00% | cannot run | cannot run | cannot run |
 
-## unconverged (4)
+## unconverged (11)
 
 - channel.Ub.Re186 / k-omega 2006: 
+- channel.Ub.Re547 / k-omega 2006: 
+- channel.Ub.Re934 / k-omega 2006: 
 - channel.Ub.Re2004 / k-omega 2006: 
+- channel.Ub.Re4179 / k-omega 2006: 
+- open_channel.Ub.Re181 / k-omega 2006: 
 - channel.Ub.Re186 / SST-Vm: 
+- channel.Ub.Re547 / SST-Vm: 
+- channel.Ub.Re934 / SST-Vm: 
 - channel.Ub.Re2004 / SST-Vm: 
+- channel.Ub.Re4179 / SST-Vm: 
 
 ## 3-D mismatch (0)
 
 none
 
-## 3-D failed (1)
+## 3-D failed (0)
 
-- channel.Ub.Re4179 / S-A: ------------------------------------- SU2 has diverged (Residual > 10^20 detected). ------------------------------ Error Exit -------------------------------   
+none
 
-## cannot run (191)
+## cannot run (181)
 
-- channel.Ub.Re547 / S-A: no run result
-- channel.Ub.Re934 / S-A: no run result
 - pipe.Ub.Re496 / S-A: no run result
 - pipe.Ub.Re1132 / S-A: no run result
 - pipe.Ub.Re1972 / S-A: no run result
@@ -127,7 +132,6 @@ none
 - superpipe.lambda.14f / S-A: no run result
 - superpipe.lambda.18f / S-A: no run result
 - superpipe.lambda.21f / S-A: no run result
-- open_channel.Ub.Re181 / S-A: no run result
 - open_channel.Ub.Re541 / S-A: no run result
 - open_channel.Ub.Re994 / S-A: no run result
 - open_channel.Ub.Re1996 / S-A: no run result
@@ -176,9 +180,6 @@ none
 - compressible_pipe.Cf.P15A / S-A: no run result
 - compressible_pipe.Cf.P15B / S-A: no run result
 - compressible_pipe.Cf.P15C / S-A: no run result
-- channel.Ub.Re547 / k-omega 2006: no run result
-- channel.Ub.Re934 / k-omega 2006: no run result
-- channel.Ub.Re4179 / k-omega 2006: no run result
 - pipe.Ub.Re496 / k-omega 2006: no run result
 - pipe.Ub.Re1132 / k-omega 2006: no run result
 - pipe.Ub.Re1972 / k-omega 2006: no run result
@@ -191,7 +192,6 @@ none
 - superpipe.lambda.14f / k-omega 2006: no run result
 - superpipe.lambda.18f / k-omega 2006: no run result
 - superpipe.lambda.21f / k-omega 2006: no run result
-- open_channel.Ub.Re181 / k-omega 2006: no run result
 - open_channel.Ub.Re541 / k-omega 2006: no run result
 - open_channel.Ub.Re994 / k-omega 2006: no run result
 - open_channel.Ub.Re1996 / k-omega 2006: no run result
@@ -240,9 +240,6 @@ none
 - compressible_pipe.Cf.P15A / k-omega 2006: no run result
 - compressible_pipe.Cf.P15B / k-omega 2006: no run result
 - compressible_pipe.Cf.P15C / k-omega 2006: no run result
-- channel.Ub.Re547 / SST-Vm: no run result
-- channel.Ub.Re934 / SST-Vm: no run result
-- channel.Ub.Re4179 / SST-Vm: no run result
 - pipe.Ub.Re496 / SST-Vm: no run result
 - pipe.Ub.Re1132 / SST-Vm: no run result
 - pipe.Ub.Re1972 / SST-Vm: no run result
