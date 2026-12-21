@@ -101,8 +101,9 @@ Q = {
                 "[sampling, 95%] dU+ +- 0.07, 0.07, 0.05 and 0.03 for minimal channel M1 at Re_tau = 250 ... 1000"),
 }
 NOT_OBTAINED = {
-    "KKH1993": "Kuroda, Kasagi & Hirata 1993 (conference proceedings)",
-    "Cor1993": "Corenflos et al. 1993 (proceedings and PhD thesis); the ERCOFTAC page answered 503",
+    "KKH1993": "Kuroda, Kasagi & Hirata 1993 (conference proceedings); the ERCOFTAC case 046 page states no uncertainty",
+    "Cor1993": "Corenflos et al. 1993 (proceedings and PhD thesis); the ERCOFTAC case 036 page states no uncertainty "
+               "(u_tau on the fixed wall from the uv profile)",
     "Cheng2023": "Cheng et al. 2023, JFM 955 A4 (paywalled; metadata-only at CaltechAUTHORS)",
     "Por2026": "Porpora et al. 2026, AIAA J. (stats files only)",
     "SK1995": "Sumitani & Kasagi 1995, AIAA J. 33(12)",
@@ -191,6 +192,18 @@ def slope(x, y, x0):
     return float((y[i + 1] - y[i]) / math.log(x[i + 1] / x[i]))
 
 
+def furuichi(c, re_d):
+    """lambda from the authors' fit (data/pipe_exp_furuichi2015/README.md)."""
+    lam = 0.02
+    for _ in range(100):
+        x = re_d * math.sqrt(lam)
+        u = c["a_plus"] / x
+        rhs = (math.log10(x) - 8 * math.sqrt(2) * u * (math.log10(u) + math.log10(4 * math.sqrt(2)))) / (
+            2 * math.sqrt(2) * c["kappa"] * math.log10(math.e)) + c["C"]
+        lam = 1 / rhs ** 2
+    return lam
+
+
 def independents(row):
     """List of dicts: source, dataset, param, raw, corrected, correction (text)."""
     flow, rid = row["flow"], row["row_id"]
@@ -215,6 +228,14 @@ def independents(row):
             ub = float(np.trapezoid(np.r_[0.0, u, u[-1]], np.r_[0.0, eta, 1.0]))
             add("Bernardini, Pirozzoli & Orlandi 2014", f"data/channel_dns_bpo2014/bpo_chann{n}.dat", ret, p, ub,
                 slope(x, y, p))
+        for n in ("0180", "0550", "2000"):
+            f = f"channel_dns_lm2015/LM_Channel_{n}_mean_prof.txt"
+            a = np.array([[float(v) for v in ln.split()] for ln in (DATA / f).read_text().splitlines()
+                          if ln.strip() and not ln.startswith("%")])
+            eta, yp, u = a[:, 0], a[:, 1], a[:, 2]
+            ret = float(np.median(yp[eta > 0.2] / eta[eta > 0.2]))
+            add("Lee & Moser 2015", "data/" + f, ret, p, float(np.trapezoid(np.r_[u, u[-1]], np.r_[eta, 1.0])),
+                slope(x, y, p))
     elif flow in ("pipe", "open_channel") and row["quantity"] == "Ub+":
         fam = [r for r in ROWS if r["flow"] == flow and r["quantity"] == "Ub+"]
         x = [r["parameters"]["Re_b"] for r in fam]
@@ -224,10 +245,19 @@ def independents(row):
             for t in table("pipe_dns_yao2023/yao2023_table.csv"):
                 add("Yao et al. 2023", "data/pipe_dns_yao2023/yao2023_table.csv", float(t["Re_b"]), p,
                     math.sqrt(8 / float(t["lambda"])), slope(x, y, p), " (Re_b)")
+            # Wu & Moin 2008, abstract: Re_D = 44000, R+ = 1142
+            add("Wu & Moin 2008 (abstract)", "J. Fluid Mech. 608, 81: abstract", 44000.0, p, 44000 / (2 * 1142),
+                slope(x, y, p), " (Re_b)")
         else:
             for t in table("open_channel_dns_yao2022/yao2022_table1.csv"):
                 add("Yao, Chen & Hussain 2022", "data/open_channel_dns_yao2022/yao2022_table1.csv", float(t["Re_b"]), p,
                     float(t["Re_b"]) / float(t["Re_tau"]), slope(x, y, p), " (Re_b)")
+    elif row["quantity"] == "lambda" and row["primary_reference"]["ref"] == "McK2004":
+        c = {k: float(v) for k, v in table("pipe_exp_furuichi2015/furuichi2015_fit.csv")[0].items()}
+        p = row["parameters"]["Re_D"]
+        if c["Re_D_min"] <= p <= c["Re_D_max"]:
+            add("Furuichi et al. 2015 (their fit at this Re_D)", "data/pipe_exp_furuichi2015/furuichi2015_fit.csv", p, p,
+                furuichi(c, p), 0.0)
     elif flow == "couette":
         fam = [r for r in ROWS if r["flow"] == "couette"]
         x = [r["case_inputs"]["Re_c"] for r in fam]
@@ -260,6 +290,14 @@ def independents(row):
                 add(f"Wang, Zhang & Zhao 2026, case {c['case']} (eta = {c['eta']:g})", "data/annulus_wang2026/wang2026_cases.dat",
                     2 * c["ref"], p, cf(c), n * cf(c), f" (C_f ~ R_b^{n:.3f}, their eta = 0.1 pair)")
     return out
+
+
+def part_b_max(row, ind):
+    """Second measure for the judge: the largest |corrected independent value - centre|."""
+    if not ind:
+        return None
+    m = max(abs(i["corrected"] - row["value_centre"]) for i in ind)
+    return m if row["value_unit"].startswith("absolute") else m / abs(row["value_centre"])
 
 
 def part_b(row, ind):
@@ -315,7 +353,7 @@ def build():
         for k, v in alts.items():
             aw, ap = band(v, wb, wc, floor)
             alt[k] = dict(w_i=v["value"], kind=v["kind"], factor=v["factor"], band=aw, set_by=ap)
-        ref = row["primary_reference"]["ref"]
+        ref, rid_ = row["primary_reference"]["ref"], row["row_id"]
         if ref == "CPQS2017" and row["parameters"]["Re"] in (3000.0, 6000.0):
             # other codes of the same paper: P is imposed and fixes Re_tau by the force balance
             codes = [ln.split() for ln in (DATA / "couette_poiseuille" / "coleman2017_table1.dat").read_text().splitlines()
@@ -332,10 +370,23 @@ def build():
         if row["flow"] == "annulus_axial" and row["parameters"]["alpha"] == 0.5:
             alt["annulus_alpha0.5_Wang_case2_at_nominal_Rb_5000"] = dict(
                 note="Wang case 2 is at R_b 4900, 2.2% below this row's 5010: excluded by 0.2 points; see the .md")
+        wbm = part_b_max(row, ind)
+        wm, pm = band(a, wbm, wc, floor)
+        if rid_ == "superpipe.lambda.4af":
+            c = {k: float(v) for k, v in table("pipe_exp_furuichi2015/furuichi2015_fit.csv")[0].items()}
+            v = abs(furuichi(c, row["parameters"]["Re_D"]) / row["value_centre"] - 1) / 2
+            aw, ap = band(a, v, wc, floor)
+            alt["Furuichi_fit_used_below_its_stated_range"] = dict(w_ii=v, band=aw, set_by=ap)
+        if rid_ == "pipe.Ub.Re3027":
+            # Ahn et al. 2015: Re_D 133000, Re_tau 3008 as quoted by a web search; neither paper nor abstract was read
+            v = abs(133000 / (2 * 3008) / row["value_centre"] - 1) / 2
+            aw, ap = band(a, v, wc, floor)
+            alt["Ahn2015_from_a_search_summary_not_read"] = dict(w_ii=v, band=aw, set_by=ap)
         entry = dict(row_id=row["row_id"], flow=row["flow"], quantity=row["quantity"], centre=row["value_centre"],
                      unit="absolute" if absolute else "fraction of the centre", w_i=a["value"], w_i_level=a["kind"],
                      w_i_source=a.get("source", ""), w_i_page=a.get("page", ""), w_i_wording=a.get("wording", ""),
-                     w_i_conversion=a["factor"], w_i_note=a["note"], w_ii=wb, w_ii_sources=ind, w_c=wc, floor=floor,
+                     w_i_conversion=a["factor"], w_i_note=a["note"], w_ii=wb, w_ii_max_difference=wbm, band_with_max_difference=wm, set_by_with_max_difference=pm,
+                     w_ii_sources=ind, w_c=wc, floor=floor,
                      band=w, set_by=part, previous_band=row["w"], flags=flags, alternative_readings=alt)
         out.append(entry)
     return out
@@ -359,14 +410,14 @@ def write_md(E):
         if e["flow"] not in flows:
             flows.append(e["flow"])
     for f in flows:
-        L += [f"## {f}", "", "| row | a (kind) | b | c | floor | band | set by | was | other readings (band) |",
-              "|---|---|---|---|---|---|---|---|---|"]
+        L += [f"## {f}", "", "| row | a (kind) | b (half range) | b2 (largest difference) | c | floor | band | set by | band with b2 | was | other readings (band) |",
+              "|---|---|---|---|---|---|---|---|---|---|---|"]
         for e in [x for x in E if x["flow"] == f]:
             ab = e["unit"] == "absolute"
             a = f"{pct(e['w_i'], ab)} ({e['w_i_level']})" if e["w_i_level"] in ("full", "partial") else e["w_i_level"]
             alt = "; ".join(f"{k} {pct(v['band'], ab)}" for k, v in e["alternative_readings"].items() if "band" in v)
-            L.append(f"| {e['row_id']} | {a} | {pct(e['w_ii'], ab)} | {pct(e['w_c'], ab) if e['w_c'] else '-'} | "
-                     f"{pct(e['floor'], ab)} | **{pct(e['band'], ab)}** | {e['set_by']} | {pct(e['previous_band'], ab)} | "
+            L.append(f"| {e['row_id']} | {a} | {pct(e['w_ii'], ab)} | {pct(e['w_ii_max_difference'], ab)} | {pct(e['w_c'], ab) if e['w_c'] else '-'} | "
+                     f"{pct(e['floor'], ab)} | **{pct(e['band'], ab)}** | {e['set_by']} | {pct(e['band_with_max_difference'], ab)} | {pct(e['previous_band'], ab)} | "
                      f"{alt or '-'} |")
         L.append("")
     L += ["## Independent values used (part b) and their corrections", "",
@@ -400,7 +451,8 @@ def main():
         ab = e["unit"] == "absolute"
         alts = " ".join(f"{k}={v['band']:.6g}" for k, v in e["alternative_readings"].items() if "band" in v)
         print(f"{e['row_id']:58s} a={e['w_i']:.6g}({e['w_i_level']}) b={'-' if e['w_ii'] is None else format(e['w_ii'], '.6g')} "
-              f"c={e['w_c']:.6g} band={e['band']:.6g}{' abs' if ab else ''} {e['set_by']} {alts}")
+              f"b2={'-' if e['w_ii_max_difference'] is None else format(e['w_ii_max_difference'], '.6g')} "
+              f"c={e['w_c']:.6g} band2={e['band_with_max_difference']:.6g} band={e['band']:.6g}{' abs' if ab else ''} {e['set_by']} {alts}")
 
 
 if __name__ == "__main__":

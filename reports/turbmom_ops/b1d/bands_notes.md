@@ -1,12 +1,14 @@
 # B1D bands: reading notes (hand-written; the numbers are in bands_proposal.md and .json)
 
 ## Result of the rule
-108 rows: band set by the source (a) 11, by a partial figure 2, by independent sources (b) 10, by the source against
-itself (c) 4, by the present floor 81. Against `rows.json` as of SPEC draft 4, 12 rows get wider and 15 narrower.
+108 rows: band set by the source (a) 9, by a partial figure 2, by independent sources (b) 13, by the source against
+itself (c) 4, by the present floor 80. 18 rows have an independent source. Against `rows.json` as of SPEC draft 4, 14
+rows get wider and 14 narrower.
 c is read from `validation/turbmom_b1d_targets.log` (SPEC section 5): the largest difference over its "second" routes.
-The rough-channel window lines there are labelled "reading only" (another definition) and are not counted; counting
-them would not change a band under the primary reading. Most sources state nothing for the
-scored quantity, and few rows have another group's run within 2% of their parameter.
+The rough-channel window lines there are labelled "reading only" (another definition) and are not counted.
+
+**Two measures of b** are printed for the judge: the half range (the rule's words, and what `band` uses) and b2, the
+largest |corrected independent value - centre|. `band_with_max_difference` gives each row's band under b2.
 
 ## Open readings (none chosen silently; every alternative band is in the tables)
 | Rows | Primary reading used | Other readings |
@@ -29,15 +31,15 @@ scored quantity, and few rows have another group's run within 2% of their parame
 - Integer Re_tau in Yao's open-channel table (0.27% at 182) and in Wang's table (0.6% in C_f) limit those values.
 
 ## Findings from the papers that the parent should see
-1. **Modesti & Pirozzoli 2016 use Pr = 0.72** (section 2 of the authors' preprint). SPEC section 4 assumes 0.71 for
-   the supersonic channel. The pipe paper's 0.71 is correct.
+1. **Modesti & Pirozzoli 2016 use Pr = 0.72** (section 2 of the authors' preprint), not the 0.71 assumed before.
+   Corrected on main by the parent (2668aff).
 2. **C_f in the channel file headers is not defined in that paper** (it gives no C_f formula or table). No standard
    definition reproduces the header: 2 tau_w/(rho_b u_b^2) from the profile is 1.28 times the header at Mach 1.5 and
    0.71 times at Mach 3. The centre from the profile stands.
 3. **Open channel Re_tau 994:** table 1 of Pirozzoli 2023 gives Re_b = 20000, which agrees with the profile; the
    flowprop file's 20139 does not. (The table's caption writes Re_b = 2 h u_b/nu; the numbers are h u_b/nu.)
-4. **couette.Cf.Re509:** the centre is Lee & Moser's value at Re_c = 9992, not reduced to the row's input
-   Re_c = 10133. Reduced with the flow's trend it is 0.005013 (0.28% lower). rows.json was not edited.
+4. **couette.Cf.Re509:** the centre was not reduced to the row's input Re_c. Corrected on main by the parent (2668aff);
+   the bands here are built on the corrected centre.
 5. **Rotating pipe:** the source's own checks at Re_b 44000, N = 4 move lambda by about 3% (30R pipe or doubled radial
    grid, same table as the standard uncertainties). The scored rows are at Re_b 133000, where no such check is given.
    Not used as a band.
@@ -47,12 +49,23 @@ Read or text-searched for this proposal (open copies; PDFs stay in the gitignore
 quote table in bands_proposal.md. "Text searched" there means the statement of absence rests on a text search plus the
 numerics section, not on a full reading.
 
-Not obtained (primary): Kuroda et al. 1993; Corenflos 1993 (ERCOFTAC answered 503, so its pages were not read either);
-Cheng et al. 2023; Porpora et al. 2026; Sumitani & Kasagi 1995. These cover 25 rows.
+Not obtained (primary): Kuroda et al. 1993; Corenflos 1993 (both ERCOFTAC case pages are now read and state no
+uncertainty); Cheng et al. 2023; Porpora et al. 2026; Sumitani & Kasagi 1995. These cover 25 rows.
 
-Not obtained or not sought (possible independent sources, so b may be incomplete): Lee & Moser 2015 profiles at Re_tau
-180, 550, 2000 (the server's TLS certificate does not verify); Wu & Moin 2008 (pipe 1142) and Ahn et al. 2015 (pipe
-3008), which would add b to two pipe rows; Furuichi et al. 2015 (Superpipe rows); McKeon et al. 2004, JFM 511;
-Coleman, Kim & Moser 1995 (supersonic channel: the CTR brief on NTRS matches CH15A and CH3 in Re and Mach number but
-gives no C_f, and uses Pr 0.7 and a power-law viscosity); supersonic pipe (Ghosh et al. 2010); annulus DNS of other
-groups at other alpha; rotating and curved flows; sink-flow experiments (Jones & Launder 1972).
+## Independent sources looked for in the second pass
+
+| Rows | Source | Outcome |
+|---|---|---|
+| channel | Lee & Moser 2015, Re_tau 180, 550, 2000 (authors' Houston page) | used at 547 and 2004; 182 is 2.3% from 186 |
+| pipe 1132 | Wu & Moin 2008 | abstract read (Re_D 44000, R+ 1142); used |
+| pipe 3027 | Ahn et al. 2015 | not obtained: core.ac.uk and the APS abstract answered 403. A web-search summary gives Re_D 133000, Re_tau 3008; shown only as an alternative (b 0.32%) |
+| Superpipe | Furuichi et al. 2015 (conference paper; their fit) | used at 5 rows; sets the band at 18f and 21f (2.75%). 4af is below the fit's stated range |
+| supersonic channel | Coleman, Kim & Moser 1995; Huang, Coleman & Bradshaw 1995 | not obtained (paywalled; the Southampton repository answered 403). The CTR brief gives no C_f |
+| supersonic pipe | Ghosh 2008-2010 (TUM thesis read in part) | one M 1.5 case at Re_tau 245; no row within 2% (P15A is 229) |
+| rotating channel | searched | only Brethouwer's group found at these Re_b and Ro |
+| rotating pipe | searched | no other source found at Re_b 133000 |
+| curved channel | Brethouwer 2022 (read in part) | Re_b = 40000 on the gap, rows are 87000: does not count. Soldati et al. 2025 is the row source's group |
+| annulus | searched | Chung et al. 2002 and other DNS found by search are at other Re (not read); none added |
+| sink flow | Jones & Launder 1972; Jones et al. 2001 | not obtained (paywalled; the Melbourne proceedings URL returned a block page) |
+
+"Searched" means web searches, not an exhaustive literature review. Also not obtained: McKeon et al. 2004, JFM 511.
