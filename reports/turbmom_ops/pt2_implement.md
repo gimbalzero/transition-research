@@ -33,3 +33,11 @@ NACA 4412, hill, hump) are NOT run here. Does not touch `reports/turbmom_ops/v8/
   node's tau_hat is the mismatch between the numerical wall shear (SU2's wall-node gradient, 0.9995-0.9998 of the exact 1) and the
   body force, ~5e-4, giving l(centre) ~ 3e-3 against 0 in 1-D (max l 0.134). It converges with the flow; it slows the
   l-iteration (the stop test `dl < 1e-6` needs the flow converged to ~1e-12).
+
+## Plate progress (2026-12-21)
+- SU2 2-D G1: 30000 iterations, flagged NOT CONVERGED by the driver's own stop test (C_f(x) change < 1e-6 per chunk); the
+  change per 1000-iteration chunk sat at 5e-4 to 1.5e-3 from iteration 8000 on (the ambient l toggles; D87 finding above), while
+  the C_f(4061) read-out is stable to 4e-6 relative over the last 5000 iterations (0.0028845). Reported as such, not as converged.
+- rans2d G1 (600 iterations, fixed budget, relax 0.3): done; spread over the last 5 blocks up to 3 % at Re_theta 4061.
+- SU2 G2 starts from G1 with the new flag `--init-unconverged` (stated), fixed budget maxiter 8000 (G1's read-out was flat
+  long before that); rans2d G2 running (about 15 min per block of 50).

@@ -369,6 +369,7 @@ def main():
     ap.add_argument("--relax-l", type=float, default=1.0)
     ap.add_argument("--relax-mut", type=float, default=1.0)
     ap.add_argument("--init-from", default=None, help="rundir of the converged nested coarser grid (plate): start from its solution")
+    ap.add_argument("--init-unconverged", action="store_true", help="accept --init-from a run that ended at maxiter (its read-out is then stated stable in the log)")
     ap.add_argument("--su2", default="/opt/su2pt2/patched-haswell")
     ap.add_argument("--rundir", default=None)
     ap.add_argument("--out", default=OUT)
@@ -397,7 +398,7 @@ def main():
         U0, V0, P0 = case.initial()
         if a.init_from:                                   # nested coarser solution, bilinear in (x, y)
             cst = json.load(open(os.path.join(a.init_from, "state.json")))
-            if not (cst["converged"] or "").startswith("S"):
+            if not ((cst["converged"] or "").startswith("S") or a.init_unconverged):
                 sys.exit("--init-from needs a converged run")
             cn, cd, _ = read_restart(os.path.join(a.init_from, f"restart_{cst['iter']}.dat"))
             cc = Case(a.case, a.dim, "G1")
