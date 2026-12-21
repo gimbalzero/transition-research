@@ -856,11 +856,20 @@ def solve_cheng(sp, model, level, dim=2, init=None, log=print):
 
     t0 = sp["theta"]
     r0, res0, pr0 = f(t0, init)
-    t1 = t0 + (1.0 if r0 > 0 else -1.0) * 0.5
-    r1, res1, pr1 = f(t1, pr0)
-    hist = [(t0, r0), (t1, r1)]
+    hist = [(t0, r0)]
+    slope = sp.get("theta_slope")            # d(tau_lo/tau_hi)/d(theta) from the previous grid level, if known
+    if abs(r0) < 5e-3:
+        t1, r1, res1, pr1 = t0, r0, res0, pr0
+    else:
+        if slope:
+            t1 = t0 - r0 / slope
+        else:
+            t1 = t0 - (1.0 if r0 > 0 else -1.0) * 0.5      # more pressure-driven flow (larger theta) raises tau_lo
+        t1 = max(min(t1, t0 + 5.0), t0 - 5.0)
+        r1, res1, pr1 = f(t1, pr0)
+        hist.append((t1, r1))
     for it in range(12):
-        if abs(r1) < 2e-3:
+        if abs(r1) < 5e-3:
             break
         t2 = t1 - r1 * (t1 - t0) / (r1 - r0) if r1 != r0 else t1 + 0.1
         t2 = max(min(t2, t1 + 5.0), t1 - 5.0)
@@ -873,7 +882,9 @@ def solve_cheng(sp, model, level, dim=2, init=None, log=print):
     res["theta_deg"] = t1
     res["zsf_residual"] = r1
     res["theta_history"] = hist
-    res["converged"] = bool(res1["converged"] and abs(r1) < 2e-3)
+    if len(hist) >= 2 and hist[-1][0] != hist[-2][0]:
+        res["theta_slope"] = (hist[-1][1] - hist[-2][1]) / (hist[-1][0] - hist[-2][0])
+    res["converged"] = bool(res1["converged"] and abs(r1) < 5e-3)
     return res, pr1
 
 
@@ -919,8 +930,11 @@ def run_unit(sid, model, log=print):
     unit = {"id": sid, "model": model, "tolerances": tols, "levels": {}, "scored_grid": None}
     keep = ("y", "Velocity_x", "Density", "Momentum_x", "Energy") + TURB_NAMES[model]
     init, prev_q, profs = None, None, {}
+    sp_lv = sp
     for level in (1, 2, 3):
-        res, pr, q = run_level(sp, model, level, 2, init, log)
+        res, pr, q = run_level(sp_lv, model, level, 2, init, log)
+        if sp.get("theta") is not None:      # next level starts at this level's zero-friction angle and slope
+            sp_lv = dict(sp, theta=res["theta_deg"], theta_slope=res.get("theta_slope", sp_lv.get("theta_slope")))
         rec = {"quantities": {k: float(v) for k, v in q.items()}, "result": _clean(res)}
         unit["levels"][f"G{level}"] = rec
         profs[level] = {k: v for k, v in pr.items() if k in keep}

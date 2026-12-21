@@ -129,3 +129,6 @@ Owner order: the three reference models only; no rule of ours is run on any B1D 
   negative; the multiplicative controller cannot cross zero (U_b stuck at 1.04 U_q, 200 chunks). These two flows step the
   force additively, dG = 0.5 (U_t - U_b) 0.3 u_tau / L_ref; the Corenflos Couette-type and intermediate-type S-A units run
   with the multiplicative controller were discarded and re-run.
+- **D13. Cheng zero-friction angle search.** theta (the row's outcome, never an input) is found by a secant on the
+  ratio tau_bottom/tau_top, accepted at |ratio| < 5e-3 (an error of that size changes Re_tau,top by < 0.3%); G2 and G3 start
+  at the previous level's angle and slope.
