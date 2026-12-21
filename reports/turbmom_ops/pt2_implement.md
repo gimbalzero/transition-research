@@ -50,3 +50,28 @@ NACA 4412, hill, hump) are NOT run here. Does not touch `reports/turbmom_ops/v8/
   drifting), its top is a pressure outlet where SU2 has MARKER_FAR, and its tau_w is cell-centred. Reported, not tuned. Ask for the coordinator: whether
   rans2d on the plate is wanted as a cross-check at all or only SU2 vs the 1-D march.
 - check_repo: the 9 `inputs` FAILs ("log reads file changed after the log") are on origin/main as well, none are pt2 files.
+
+## WIP note: R11 findings from the plate cross-check and the rans2d-vs-SU2 gap (coordinator's request 2026-12-21; all G1)
+Implementation findings, not scored rows, not evidence for the law.
+1. **Marched rows (R11).** SU2 G2 against the 1-D march (`principle_lea`): -2.9 % at Re_theta 4061, up to 12.8 % at the first station
+   (1006), where the 2-D flow is still adjusting from the inflow (both 2-D codes relaminarise the Re_theta 677 DNS inflow to Re_theta
+   ~280-440 before it regrows; the 1-D march does not see this). So a marched 1-D row and its SU2 row differ by a few percent far downstream
+   and by ~10 % near the inlet; a 1-D-only bar is not the SU2 bar for plates.
+2. **SU2 stop test.** Neither SU2 grid met the driver's C_f(x) < 1e-6 test (G1 30000 it, G2 8000 it); C_f(4061) is flat (4e-6 relative over the
+   last 5000 it on G1, 2e-4 per 1000 it on G2). The test is dominated by the ambient (free-stream) l toggling, as in the finding above.
+3. **rans2d vs SU2, diagnosis (time-boxed ~2 h of runs).**
+   (1) rans2d run to a stop test (2000 it, stop at 2e-4 over 3 blocks): **not met**; C_f(4061) wanders 0.00326-0.00338 (block-to-block l
+   chatter); it does not settle, and the converged-or-not question does not remove the gap (still +14 to +22 % over SU2 at every station;
+   `pt2_rans2d_zpg_G1_conv.csv`). (2) Same mesh, same inflow profile, same x origin by construction (`su2_pt2_run.plate_xy`,
+   `inflow_profile`); the first-cell values differ only because rans2d's first point is a cell centre (y 5) and SU2's a node (y 10).
+   (3) Profiles and l at x = 3e4, 1.9e5, 4.1e5, 8.2e5, 1.6e6 (SU2 final restart against rans2d dump): near the wall u and l agree to a few %
+   at x <= 2e5 (identical C_f there); from x ~ 4e5 rans2d carries a **non-zero l in the free stream** (l = 3600 at y = 1e4, 1600 at y = 1e5;
+   SU2: 0 there) and a free-stream velocity defect (u = 0.959 at y = 3e4, x = 1.6e6). The cause is the top boundary: rans2d's pressure
+   outlet lets the free stream sag, the shear/pressure gradient it creates is read by the operator as an edge and a stress zero away from the
+   wall, and the extra l thickens the layer (D87 finding: l is not Lipschitz at a stress zero). SU2's MARKER_FAR pins the free stream.
+   **Test:** the same rans2d run with the top set to v = 0, u = U_e = 1 (`--top lid`, 1000 it, spread 2e-4): the gap falls from +14..+22 % to
+   **+2.5 % at Re_theta 4061 (+8.3 % at 1006, +3 % from 3000)** (`pt2_rans2d_zpg_G1_lid.csv`). Cause found for the bulk of the gap: the top
+   boundary condition; the remaining 2.5-8 % (largest near the inlet) is not diagnosed (cell-centred vs nodal A and tau_w, l relax 0.3 with
+   refresh 10 against SU2's 1.0 with chunks of 1000).
+   Not done: the dump of the operator's own inputs (tau_hat, owner, edge Y) at one station from both codes; profiles and l above are the
+   substitute. The default rans2d plate runner (`--top outlet`) is unchanged, and the committed zpg log still uses the outlet-top G1/G2 files.
