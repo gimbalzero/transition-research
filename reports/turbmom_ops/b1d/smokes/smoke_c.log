@@ -1,0 +1,14 @@
+(c) transpiration markers: lower = velocity inlet (+y, v0, blowing), upper = velocity inlet with velocity +y (suction: the fluid leaves), periodic in x
+  [laminar] exit 0; last lines:
+      max |u - exact|/u_max = 9.72e-02; v at mid-height 0.09999 (v0 = 0.1); v at the walls 0.09999, 0.10001
+      tangential velocity in the first cell at the markers: u = 0.0735 (blowing), 0.4610 (suction); exact 0 and 0 (no-slip not enforced); U_b = 3.3688 vs exact 3.1290
+      wall shear injection 0.7110 (exact 0.6870); suction -1.3013 (exact -1.3130)
+  [SA, nu 0.001, v0 0.05] exit 0; last lines:
+      Velocity_x: first cell -0.001971, mid 8.454, last cell 0.3699
+      Velocity_y: first cell 0.05017, mid 0.05169, last cell 0.05005
+      Nu_Tilde: first cell 0.001359, mid 0.003075, last cell 0.002935
+  [SST, nu 0.001, v0 0.05] exit 0; last lines:
+      Velocity_x: first cell -0.001974, mid 8.461, last cell 0.399
+      Velocity_y: first cell 0.05017, mid 0.0517, last cell 0.05005
+      Turb_Kin_Energy: first cell 2.948e-07, mid 1.542e-06, last cell 1.457e-06
+      Omega: first cell 0.0002948, mid 0.001542, last cell 0.001457

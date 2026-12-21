@@ -1,0 +1,8 @@
+(b) compressible NAVIER_STOKES, isothermal walls, BODY_FORCE_VECTOR, MARKER_PERIODIC (laminar, restarted from the laminar Poiseuille profile of each force, dimensional)
+  [initial M 0.29, body force 0.0054] exit 0; screen: |           0|  -11.139163|   -4.950228|   -8.625204|   -2.406078|  ...  |        5999|   -8.139526|   -4.977822|   -5.855827|   -2.493881|
+      u_b 99.98 m/s (initial 100.69); bulk Mach 0.288; sum of wall shears 2 tau_w 0.010773; f_x * 2H (force per unit volume) 0.0108; ratio 0.9975; integral rho f_x dy (per unit mass reading) 0.012707
+  [initial M 0.29, body force 0.0108] exit 0; screen: |           0|  -11.067023|   -4.649198|   -8.531968|   -1.804018|  ...  |        5999|   -7.155576|   -4.371594|   -6.126486|   -1.469730|
+      u_b 199.96 m/s (initial 100.69); bulk Mach 0.576; sum of wall shears 2 tau_w 0.021553; f_x * 2H (force per unit volume) 0.0216; ratio 0.9978; integral rho f_x dy (per unit mass reading) 0.025412
+  [initial M 1.5, body force 0.028] exit 0; screen: |           0|  -11.240808|   -4.235464|   -8.549373|   -0.976549|  ...  |        5999|   -6.428700|   -3.746177|   -5.362023|   -0.802693|
+      u_b 518.48 m/s (initial 520.84); bulk Mach 1.493; sum of wall shears 2 tau_w 0.055918; f_x * 2H (force per unit volume) 0.056; ratio 0.9985; integral rho f_x dy (per unit mass reading) 0.065865
+  at initial M 0.29 the bulk velocity responds to the force: 99.98 -> 199.96 m/s (doubling f): a constant-mass-flow row needs an outer loop on f_x

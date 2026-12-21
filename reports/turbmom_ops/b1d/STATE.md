@@ -11,7 +11,12 @@
   - `validation/turbmom_b1d_rows.py` and `.log`; `tools/verify_logs.py` reproduces it. It reproduces every list of
     design section 16: rotating channel, curved channel, rotating pipe, Superpipe, Cheng and the annulus alpha reading.
   - F7 and F5 transitional roughness: not read, no rows. The F5 fully rough rows (Nikuradse, Yang 2022) are in.
-- **Feasibility smokes (a)-(c): see `smokes.md` in this directory.**
+- **Feasibility smokes (a)-(c) done** (`smokes/smokes.md`, script and three logs; SU2 8.5.0 vanilla, 2-D slabs, no
+  number used): (a) spanwise rotation + streamwise periodic **does not work** (absolute-velocity rotating frame gives the walls
+  the rigid-rotation velocity); (b) compressible body force + periodic markers **works** (wall shear balances force to 0.2%;
+  needs an outer loop for constant mass flow); (c) transpiration via velocity-inlet markers **does not work as designed**
+  (normal velocity exact, but no no-slip / wall shear: +7.7% on U_b in the laminar exact check). F3 rotating channel and F4
+  are blocked R11 items for SU2 until a source patch or an owner decision.
 - **Not done / not claimed.** Rows are not gated. rows.json is not blind. Floors were written knowing the S-A and
   k-omega 2006 v7 outcomes. No SU2 path is claimed except as `smokes.md` states.
 
