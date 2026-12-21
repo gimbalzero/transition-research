@@ -384,13 +384,13 @@ def build_specs(rows=None):
                 nu = 2.0 / Rq
                 rt_ref = max(_corenflos_retau(case, "m"), _corenflos_retau(case, "f"))
                 q = "Retau_fixed" if ".Retau_fixed." in rid else "Retau_moving"
-                add(sid, flow=fl, y0=0.0, y1=2.0, Lref=1.0, nu=nu, ub_target=1.0, wall_vel={"lo": Rw / Rq, "hi": 0.0},
+                add(sid, flow=fl, y0=0.0, y1=2.0, Lref=1.0, nu=nu, ub_target=1.0, additive_ctrl=True, wall_vel={"lo": Rw / Rq, "hi": 0.0},
                     d_lo=1.0 / rt_ref, d_hi=1.0 / rt_ref, ub_est=1.0, row=(rid, q), u_ref=max(1.0, Rw / Rq),
                     g_est=0.5 * ((_corenflos_retau(case, "f") * nu / 2.0) ** 2 + (_corenflos_retau(case, "m") * nu / 2.0) ** 2))
             elif grp == "cp_cheng":
                 Re = ci["Re"]
                 th0 = pa["theta_c_deg"]
-                add(rid, flow=fl, y0=0.0, y1=2.0, Lref=1.0, nu=1.0 / Re, theta=th0, Re=Re, d_lo=1.0 / c, d_hi=1.0 / c,
+                add(rid, flow=fl, y0=0.0, y1=2.0, Lref=1.0, nu=1.0 / Re, theta=th0, Re=Re, additive_ctrl=True, d_lo=1.0 / c, d_hi=1.0 / c,
                     ub_est=1.0, row=(rid, "Retau_top"), u_ref=1.0, g_est=0.5 * (c / Re) ** 2)
         elif fl in ("compressible_channel", "compressible_pipe"):
             add(rid, flow=fl, kind="comp", row=(rid, "Cf_comp"), params=pa, c=c)
@@ -615,7 +615,13 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
                         out["aitken"] = True
                         break
         if ub_t is not None and sp["theta"] is None and not ok_ub and not fix_force:
-            Gc = Gc * ratio ** 1.0        # U_b ~ G^0.55: gain 1 keeps the loop monotone (1.6 oscillated by +-0.2%); frozen inside 5e-4
+            if sp.get("additive_ctrl"):
+                # Couette-dominated flow rate: the force can change sign, so step it additively with the turbulent sensitivity
+                # dU_b/dG ~ L/(0.3 u_tau)  (nu_t ~ 0.1 u_tau L)
+                ustar = math.sqrt(max(np.mean([abs(v) for k, v in out.items() if k.startswith("tau_")]), 1e-12))
+                Gc = Gc + 0.5 * (ub_t - out["ub"]) * 0.3 * ustar / sp["Lref"]
+            else:
+                Gc = Gc * ratio ** 1.0        # U_b ~ G^0.55: gain 1 keeps the loop monotone (1.6 oscillated by +-0.2%); frozen inside 1e-3
         prev = out
     else:
         out["unconverged"] = True

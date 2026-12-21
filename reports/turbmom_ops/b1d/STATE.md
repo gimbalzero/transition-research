@@ -124,3 +124,8 @@ Owner order: the three reference models only; no rule of ours is run on any B1D 
   3-D run's own U_b). The earlier 3-D runs (channel, open channel, Couette, pipe, superpipe up to 18f) held U_b to the
   target with a controller; two of them missed 0.5% by a drifting flow rate (annulus 0.0244 S-A, superpipe 18f
   k-omega) and were re-run with the fixed force.
+- **D12. Additive flow-rate controller for Corenflos and Cheng.** In the Couette-type Corenflos case the mean velocity
+  of the pure Couette flow (U_w/2 = 1.03 U_q) exceeds the prescribed flow rate, so the force needed is slightly
+  negative; the multiplicative controller cannot cross zero (U_b stuck at 1.04 U_q, 200 chunks). These two flows step the
+  force additively, dG = 0.5 (U_t - U_b) 0.3 u_tau / L_ref; the Corenflos Couette-type and intermediate-type S-A units run
+  with the multiplicative controller were discarded and re-run.
