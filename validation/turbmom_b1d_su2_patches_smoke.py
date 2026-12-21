@@ -4,8 +4,8 @@ Claims examined (all on a laminar-to-turbulent plane channel, forced by a pressu
   A. For an eddy-viscosity model the fully developed spanwise-rotating channel is the non-rotating channel: Coriolis
      enters only through the mean flow, so U(y) does not change and the wall-normal pressure carries -2 Omega U.
      Checked for S-A (no correction) and SST (V1994m, vorticity production, the B1D reference form).
-  B. S-A with SA_OPTIONS= ROTATION: the correction uses the absolute vorticity (INC_CORIOLIS_ABSOLUTE_VORTICITY, default
-     YES with INC_CORIOLIS) or the relative vorticity (NO, the model as solved in the rotating frame); the two differ.
+  B. S-A with SA_OPTIONS= ROTATION: the correction uses the absolute vorticity (SA_ROT_FRAME_VORTICITY= ABSOLUTE) or the relative
+     vorticity (RELATIVE, the default and the scored form, the model as solved in the rotating frame); the two differ.
   C. KW2006 on a blowing wall: the Wilcox (2008) Eqs. 17-18 omega condition (TRANSPIRATION_OMEGA_MASS_TRANSFER= YES)
      changes the wall omega and the run completes.
 Non-row parameters: nu = 1e-4, h = 1, force G = 1.6e-3 (u_tau about 0.04, Re_tau about 400), Omega = 0.4; blowing v/u_tau = 0.1.
@@ -74,7 +74,7 @@ OK &= trend[-1] < 5e-4 and min(o) > 1.5
 print("B. S-A with SA_OPTIONS= ROTATION (SMOKE)")
 q0, _, _ = run("SAR_Ro0", "SA", sa_rot=True)
 qa, _, _ = run("SAR_abs", "SA", sa_rot=True, coriolis=Om, coriolis_abs=True)
-qr, _, _ = run("SAR_rel", "SA", sa_rot=True, coriolis=Om, coriolis_abs=False)
+qr, _, _ = run("SAR_rel", "SA", sa_rot=True, coriolis=Om)   # default: SA_ROT_FRAME_VORTICITY= RELATIVE
 print(f"  U_b: Omega=0 {bulk(q0):.6f}; Omega, relative vorticity {bulk(qr):.6f}; Omega, absolute vorticity {bulk(qa):.6f}")
 dr = np.abs(qr["u"] - q0["u"]).max() / q0["u"].max()
 da = np.abs(qa["u"] - q0["u"]).max() / q0["u"].max()

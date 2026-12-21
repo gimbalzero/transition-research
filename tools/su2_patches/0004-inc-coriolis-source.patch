@@ -6,7 +6,7 @@ diff --git a/Common/include/CConfig.hpp b/Common/include/CConfig.hpp
    array<su2double, N_POLY_COEFFS> kt_polycoeffs{{0.0}};  /*!< \brief Array for thermal conductivity polynomial coefficients. */
    bool Body_Force;                      /*!< \brief Flag to know if a body force is included in the formulation. */
 +  bool Inc_Coriolis;                    /*!< \brief turbmom patch 0004: relative-frame Coriolis source, incompressible solver. */
-+  bool Inc_Coriolis_AbsVort;            /*!< \brief turbmom patch 0004: S-A rotation correction uses absolute vorticity. */
++  SA_ROT_FRAME Sa_Rot_Frame;            /*!< \brief turbmom patch 0004: vorticity of the S-A rotation correction under INC_CORIOLIS. */
 +  su2double inc_coriolis_rate[3];       /*!< \brief turbmom patch 0004: frame rotation vector (dimensional, rad/s). */
  
    struct CMUSCLRampParam {
@@ -16,11 +16,28 @@ diff --git a/Common/include/CConfig.hpp b/Common/include/CConfig.hpp
     */
    bool GetBody_Force(void) const { return Body_Force; }
 +  bool GetInc_Coriolis(void) const { return Inc_Coriolis; }
-+  bool GetInc_Coriolis_AbsVort(void) const { return Inc_Coriolis_AbsVort; }
++  bool GetInc_Coriolis_AbsVort(void) const { return Sa_Rot_Frame == SA_ROT_FRAME::ABSOLUTE; }
 +  const su2double* GetInc_Coriolis_Rate(void) const { return inc_coriolis_rate; }
  
    /*!
     * \brief Get a pointer to the body force vector.
+diff --git a/Common/include/option_structure.hpp b/Common/include/option_structure.hpp
+--- a/Common/include/option_structure.hpp
++++ b/Common/include/option_structure.hpp
+@@ -1160,6 +1160,13 @@
+   BC,       /*!< \brief Bas-Cakmakcioclu transition. */
+   EXP,      /*!< \brief Allow experimental combinations of options (according to TMR). */
+ };
++/*! \brief turbmom patch 0004: vorticity used by the S-A rotation correction under INC_CORIOLIS. */
++enum class SA_ROT_FRAME { RELATIVE, ABSOLUTE };
++static const MapType<std::string, SA_ROT_FRAME> SA_Rot_Frame_Map = {
++  MakePair("RELATIVE", SA_ROT_FRAME::RELATIVE)
++  MakePair("ABSOLUTE", SA_ROT_FRAME::ABSOLUTE)
++};
++
+ static const MapType<std::string, SA_OPTIONS> SA_Options_Map = {
+   MakePair("NONE", SA_OPTIONS::NONE)
+   MakePair("NEGATIVE", SA_OPTIONS::NEG)
 diff --git a/Common/src/CConfig.cpp b/Common/src/CConfig.cpp
 --- a/Common/src/CConfig.cpp
 +++ b/Common/src/CConfig.cpp
@@ -34,9 +51,9 @@ diff --git a/Common/src/CConfig.cpp b/Common/src/CConfig.cpp
 +  inc_coriolis_rate[0] = 0.0; inc_coriolis_rate[1] = 0.0; inc_coriolis_rate[2] = 0.0;
 +  /* DESCRIPTION: frame rotation vector Omega (rad/s, dimensional; 2-D: only the z component) */
 +  addDoubleArrayOption("INC_CORIOLIS_VECTOR", 3, false, inc_coriolis_rate);
-+  /* DESCRIPTION: with INC_CORIOLIS and SA_OPTIONS= ROTATION, the Dacles-Mariani correction uses the absolute
-+   * vorticity (relative + 2 Omega). DEFAULT: YES */
-+  addBoolOption("INC_CORIOLIS_ABSOLUTE_VORTICITY", Inc_Coriolis_AbsVort, true);
++  /* DESCRIPTION: with INC_CORIOLIS and SA_OPTIONS= ROTATION, the vorticity of the Dacles-Mariani correction:
++   * RELATIVE (solved frame, default) or ABSOLUTE (relative + 2 Omega). Production itself always uses the relative one. */
++  addEnumOption("SA_ROT_FRAME_VORTICITY", Sa_Rot_Frame, SA_Rot_Frame_Map, SA_ROT_FRAME::RELATIVE);
  
    /* DESCRIPTION: Apply a body force as a source term for periodic boundary conditions \n Options: NONE, PRESSURE_DROP, MASSFLOW \n DEFAULT: NONE \ingroup Config */
    addEnumOption("KIND_STREAMWISE_PERIODIC", Kind_Streamwise_Periodic, Streamwise_Periodic_Map, ENUM_STREAMWISE_PERIODIC::NONE);

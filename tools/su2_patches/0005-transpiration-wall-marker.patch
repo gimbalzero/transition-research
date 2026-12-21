@@ -3,7 +3,7 @@ diff --git a/Common/include/CConfig.hpp b/Common/include/CConfig.hpp
 +++ b/Common/include/CConfig.hpp
 @@ -1140,6 +1140,10 @@
    bool Inc_Coriolis;                    /*!< \brief turbmom patch 0004: relative-frame Coriolis source, incompressible solver. */
-   bool Inc_Coriolis_AbsVort;            /*!< \brief turbmom patch 0004: S-A rotation correction uses absolute vorticity. */
+   SA_ROT_FRAME Sa_Rot_Frame;            /*!< \brief turbmom patch 0004: vorticity of the S-A rotation correction under INC_CORIOLIS. */
    su2double inc_coriolis_rate[3];       /*!< \brief turbmom patch 0004: frame rotation vector (dimensional, rad/s). */
 +  unsigned short nMarker_Transpiration; /*!< \brief turbmom patch 0005: number of transpiration walls. */
 +  string *Marker_Transpiration;         /*!< \brief turbmom patch 0005: transpiration wall markers. */
@@ -14,7 +14,7 @@ diff --git a/Common/include/CConfig.hpp b/Common/include/CConfig.hpp
      su2double RampMUSCLPower; /*!< \brief Exponent by which to raise the MUSCL ramp to the power of */
 @@ -6481,6 +6485,19 @@
    bool GetInc_Coriolis(void) const { return Inc_Coriolis; }
-   bool GetInc_Coriolis_AbsVort(void) const { return Inc_Coriolis_AbsVort; }
+   bool GetInc_Coriolis_AbsVort(void) const { return Sa_Rot_Frame == SA_ROT_FRAME::ABSOLUTE; }
    const su2double* GetInc_Coriolis_Rate(void) const { return inc_coriolis_rate; }
 +  unsigned short GetnMarker_Transpiration(void) const { return nMarker_Transpiration; }
 +  bool GetTranspiration_OmegaMT(void) const { return Transpiration_OmegaMT; }
@@ -44,9 +44,9 @@ diff --git a/Common/src/CConfig.cpp b/Common/src/CConfig.cpp
    Marker_Load                 = nullptr;    Marker_Disp_Dir             = nullptr;    Marker_RoughWall           = nullptr;
    Marker_EngineExhaust        = nullptr;    Marker_Displacement         = nullptr;    Marker_Load                = nullptr;
 @@ -1189,6 +1190,11 @@
-   /* DESCRIPTION: with INC_CORIOLIS and SA_OPTIONS= ROTATION, the Dacles-Mariani correction uses the absolute
-    * vorticity (relative + 2 Omega). DEFAULT: YES */
-   addBoolOption("INC_CORIOLIS_ABSOLUTE_VORTICITY", Inc_Coriolis_AbsVort, true);
+   /* DESCRIPTION: with INC_CORIOLIS and SA_OPTIONS= ROTATION, the vorticity of the Dacles-Mariani correction:
+    * RELATIVE (solved frame, default) or ABSOLUTE (relative + 2 Omega). Production itself always uses the relative one. */
+   addEnumOption("SA_ROT_FRAME_VORTICITY", Sa_Rot_Frame, SA_Rot_Frame_Map, SA_ROT_FRAME::RELATIVE);
 +  /* turbmom patch 0005. DESCRIPTION: transpiration walls: no-slip tangentially, prescribed wall-normal velocity
 +   * into the flow (injection positive). Format: ( marker, v_n, ... ) */
 +  addStringDoubleListOption("MARKER_TRANSPIRATION", nMarker_Transpiration, Marker_Transpiration, Transpiration_Vn);

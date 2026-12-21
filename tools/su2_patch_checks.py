@@ -73,7 +73,7 @@ def write_cfg(path, *, model="LAMINAR", nu, mesh, dx, theta=0.0, dp=None, massfl
     if coriolis is not None:
         lines += ["INC_CORIOLIS= YES", f"INC_CORIOLIS_VECTOR= ( 0.0, 0.0, {coriolis:.15g} )"]
         if coriolis_abs is not None:
-            lines.append(f"INC_CORIOLIS_ABSOLUTE_VORTICITY= {'YES' if coriolis_abs else 'NO'}")
+            lines.append(f"SA_ROT_FRAME_VORTICITY= {'ABSOLUTE' if coriolis_abs else 'RELATIVE'}")
     plain = [w for w in walls if not (transp and w in transp)]
     if plain:
         lines.append("MARKER_HEATFLUX= ( " + ", ".join(f"{m}, 0.0" for m in plain) + " )")

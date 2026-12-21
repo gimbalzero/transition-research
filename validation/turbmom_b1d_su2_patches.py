@@ -65,7 +65,7 @@ for k, (label, kw) in enumerate(runs.items()):
 kw = dict(runs["S-A channel (PRESSURE_DROP)"])
 b0 = case("id_off_default", c.SU2, **dict(kw))
 b1 = case("id_off_explicit", c.SU2, **dict(kw), extra=["INC_CORIOLIS= NO", "INC_CORIOLIS_VECTOR= ( 0.0, 0.0, 3.0 )",
-                                                       "INC_CORIOLIS_ABSOLUTE_VORTICITY= YES", "TRANSPIRATION_OMEGA_MASS_TRANSFER= NO"])
+                                                       "SA_ROT_FRAME_VORTICITY= ABSOLUTE", "TRANSPIRATION_OMEGA_MASS_TRANSFER= NO"])
 same = (b0 / "restart.csv").read_bytes() == (b1 / "restart.csv").read_bytes() and history_rows(b0) == history_rows(b1)
 OK &= same
 print(f"  options present but OFF (INC_CORIOLIS= NO, vector set, sub-options set): identical to default {same}")

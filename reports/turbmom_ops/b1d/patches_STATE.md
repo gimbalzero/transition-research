@@ -10,19 +10,17 @@
 - **Done.**
   - `0004-inc-coriolis-source.patch`: `INC_CORIOLIS= YES`, `INC_CORIOLIS_VECTOR= (Ox, Oy, Oz)`, relative-frame Coriolis
     source for the incompressible solver; S-A rotation correction on the absolute vorticity
-    (`INC_CORIOLIS_ABSOLUTE_VORTICITY`).
+    (`SA_ROT_FRAME_VORTICITY= RELATIVE|ABSOLUTE`, default RELATIVE after the coordinator's decision, see below).
   - `0005-transpiration-wall-marker.patch`: `MARKER_TRANSPIRATION= (name, v_n, ...)`; sub-option
     `TRANSPIRATION_OMEGA_MASS_TRANSFER` (Wilcox 2008 Eqs. 17-18, KW2006 only).
   - Defaults OFF and bit-identical on three cases (laminar, S-A, SST), and with the options present but off.
   - Checks: `validation/turbmom_b1d_su2_patches.py` (+ `.log`), smoke `validation/turbmom_b1d_su2_patches_smoke.py` (+ `.log`).
   - Feasibility notes: `feasibility_pipe_curved.md` (rotating pipe, curved channel). No patch for either.
 - **Open for the coordinator (amendment 3).**
-  1. **Which vorticity the S-A rotation correction uses in the rotating channel.** Default with `INC_CORIOLIS= YES` is the
-     absolute vorticity, as the task states. It is a large change: smoke B, S-A with `SA_OPTIONS= ROTATION`, Ro_b = 1.13:
-     U_b 0.7049 (Omega = 0) -> 0.7042 (relative form) -> 0.9404 (absolute form). The correction is a published
-     non-frame-aware model (Dacles-Mariani et al.), so "the model as published" has no frame term. Choose the form for the
-     reference column and write it down; `INC_CORIOLIS_ABSOLUTE_VORTICITY= NO` gives the relative form. Plain S-A and SST
-     are unaffected by the choice.
+  1. **S-A rotation correction vorticity: decided (coordinator, `prior_art_sa_rotating_frame.md` on main, aaf1079).** Scored
+     form = relative-frame vorticity: `SA_ROT_FRAME_VORTICITY= RELATIVE`, now the default. The absolute form
+     (`ABSOLUTE`) is a labelled sensitivity only. The option replaces the earlier `INC_CORIOLIS_ABSOLUTE_VORTICITY`. Smoke B
+     (Ro_b = 1.13): U_b 0.7049 (Omega = 0), 0.7042 (RELATIVE), 0.9404 (ABSOLUTE). Plain S-A and SST are unaffected.
   2. The Wilcox mass-transfer omega condition exists in Wilcox 2008 (Eqs. 17-18) and is implemented behind a sub-option,
      default OFF, as the task decided beforehand (section below). Whether the F4 KW2006 column uses it is the design's
      "printed apart" question.
@@ -60,7 +58,7 @@ are not checkpointed (`tools/run_resumable.sh` is for long runs).
   solved velocity gradient. With patch 0004 the solved velocity is the velocity relative to the rotating frame, so SU2's
   vorticity is the relative vorticity, there is no frame term anywhere, and `SA_OPTIONS= ROTATION` (production
   += CRot min(0, |S| - |omega|), Dacles-Mariani et al.) takes |omega_rel|. The absolute vorticity is omega_rel + 2 Omega.
-  Patch: with `INC_CORIOLIS= YES` and `INC_CORIOLIS_ABSOLUTE_VORTICITY= YES` (default) the correction uses |omega_rel + 2 Omega|;
+  Patch: with `INC_CORIOLIS= YES` and `SA_ROT_FRAME_VORTICITY= ABSOLUTE` (not the default) the correction uses |omega_rel + 2 Omega|; `RELATIVE` (default) leaves the model as solved;
   the vorticity inside S-hat (the production itself) stays the relative one. Nothing else in the model changes, and nothing
   changes without `SA_OPTIONS= ROTATION`. SST (strain-based production, or vorticity with the `VORTICITY` option) takes
   the solved-frame quantities, unchanged.
@@ -118,7 +116,7 @@ Turbulent smoke (`validation/turbmom_b1d_su2_patches_smoke.log`, nu = 1e-4, forc
 1. Coriolis inline in `Source_Residual`, no numerics class (fewest touched files; same residual convention as the body force).
 2. Omega given dimensionally (rad/s) and nondimensionalised by L_ref / V_ref, as SU2 does for the body force.
 3. v_n positive into the flow; one marker list entry per wall; marker merged into the heat-flux wall list.
-4. S-A absolute vorticity default YES with INC_CORIOLIS, per the task; the switch is the coordinator's decision (open item 1).
+4. S-A correction vorticity: first drafted with ABSOLUTE as default (the task text); changed to an explicit option `SA_ROT_FRAME_VORTICITY` with RELATIVE default on the coordinator's decision.
 5. The Wilcox condition is KW2006-only (the SST classes serve both; SST's own mass-transfer behaviour is not changed).
 6. Grids and criteria written before the final runs: 0.1% on U_b and wall shears, order > 1.7. The first two runs of the
    script failed on solver convergence (cfl 10, 3000 iterations: residual floor), not on the patches; the final settings
