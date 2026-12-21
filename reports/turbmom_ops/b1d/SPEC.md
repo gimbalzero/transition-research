@@ -177,9 +177,22 @@ sink flow; the judge audits them before the first score.
 ## 11. Open before the freeze
 1. **Free-shear rows (F7).** Definitions, sources and bands for the seven similarity cases.
 2. **Transitional-roughness rows (F5).**
-3. **Bands.** All 108 are floors we chose; 92 primary papers were not read for a stated uncertainty. Whether to replace
-   the floors by the sources' own uncertainties is the owner's decision, and it is settled before any reference model is
-   scored, so that no band can be moved after seeing a score.
+3. **Bands: decided by the owner on 2026-12-21; the reading is in progress.** The rule below was written before any
+   paper was read for it. It replaces the floor-first rule of design section 4.1. No row may be scored until the bands
+   built with it are judged.
+   - **a. The source's own uncertainty, w_i.** Taken from the primary source, with page and wording. Stated at 95%: used
+     as is. Stated as a standard deviation, or as ± with no level: doubled. Carried to the row's quantity by the
+     quantity's definition (for example, C_f ∝ u_τ² at fixed flow rate).
+   - **b. Independent sources, w_ii.** Half the range over independent references (another group and another code or
+     facility) within 2% of the row's parameter. A difference in the parameter itself is first removed with the flow's
+     own trend in the data, and the correction is printed.
+   - **c. The source against itself, w_c.** As in section 5.
+   - **The band is the largest of a, b and c.** The present floor is used only when neither a nor b exists.
+   - **Partial uncertainties.** A figure that covers only statistical sampling is not the uncertainty of the value: it
+     leaves out grid, box size and calibration. It is recorded, and the band is then the largest of it, b, c and the floor.
+   - A band wider than 25% of its centre is flagged. A band narrower than 0.2% is printed with a warning, because the
+     solver check is 0.1%.
+   - Each row records which of a, b, c or the floor set its band. Papers that could not be obtained are listed.
 4. **Range of Wilcox's roughness condition.** It is stated up to k_s⁺ of about 400; the Nikuradse rows go to about 3000.
    The k-ω result there is an extrapolation and is labelled so.
 5. **Targets with no second route: 25 rows** (annulus 12, Corenflos 5, Cheng 2, sink flow 6). Their sources give one
