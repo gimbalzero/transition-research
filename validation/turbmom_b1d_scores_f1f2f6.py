@@ -67,6 +67,10 @@ def score_row(r, model):
         d["status"] = "marginal"
     else:
         d["status"] = "fail"
+    # information only (never scored): would the finest grid's value be inside the band?
+    if "G3" in u["levels"] or "G2" in u["levels"]:
+        gf = u["levels"].get("G3") or u["levels"]["G2"]
+        d["finest_grid_value_inside_w"] = bool(abs(gf["quantities"][r["row_id"]] / centre - 1.0) <= w)
     # sensitivity: does the outcome flip at w/2 and 2w (only for rows with a scored number)
     if sg is not None and td.get("ok", False):
         d["pass_at_w/2"] = abs(err) <= w / 2
@@ -111,6 +115,7 @@ summary["status_counts"] = {m: {s: sum(table[i][m]["status"] == s for i in allid
 summary["flip"] = {m: {"pass_at_w/2": sum(bool(table[i][m].get("pass_at_w/2")) for i in allids),
                        "pass_at_w": summary["total"][m]["passed"],
                        "pass_at_2w": sum(bool(table[i][m].get("pass_at_2w")) for i in allids)} for m in MODELS}
+summary["unconverged_but_finest_grid_inside_w"] = {m: sum(table[i][m]["status"] == "unconverged" and bool(table[i][m].get("finest_grid_value_inside_w")) for i in allids) for m in MODELS}
 summary["flagged_non_discriminating"] = [r["row_id"] for r in rows if r.get("flag_non_discriminating")]
 json.dump({"summary": summary, "rows": table, "scope": "F1, F2, F6 (design 4, A1.1, A2.1-A2.3, N1); reference models only"},
           open(OUT / "scores_f1f2f6.json", "w"), indent=1, default=float)
@@ -128,6 +133,7 @@ for fam, v in summary["families"].items():
 L.append("| **all rows** | " + str(summary["total"]["SA"]["rows"]) + " | " + " | ".join(f"{summary['total'][m]['passed']}/{summary['total'][m]['rows']}" for m in MODELS) + " |")
 L += ["", "Row outcomes: " + "; ".join(f"{NAME[m]} " + ", ".join(f"{k} {v}" for k, v in summary['status_counts'][m].items() if v) for m in MODELS), "",
       "Sensitivity (rows passing at w/2, w, 2w): " + "; ".join(f"{NAME[m]} {summary['flip'][m]['pass_at_w/2']}/{summary['flip'][m]['pass_at_w']}/{summary['flip'][m]['pass_at_2w']}" for m in MODELS), "",
+      "Information only, not scored: unconverged rows whose finest-grid value is inside w: " + "; ".join(f"{NAME[m]} {summary['unconverged_but_finest_grid_inside_w'][m]}" for m in MODELS), "",
       "By calibration label (passed/rows): " + "; ".join(f"{NAME[m]}: " + ", ".join(f"{k} {v['passed']}/{v['rows']}" for k, v in summary['labels'][m].items()) for m in MODELS), "",
       "## Rows", "", "| row | centre | w | " + " | ".join(f"{NAME[m]} value (err %) status" for m in MODELS) + " |", "|---|---|---|" + "---|" * len(MODELS)]
 for rid, t in table.items():

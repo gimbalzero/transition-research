@@ -586,7 +586,7 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
                         max(abs(out[k] / prev[k] - 1) for k in out if k.startswith("tau_") and abs(prev[k]) > 1e-14))
         log(f"  [{sp['id']} {model} G{level} {dim}d] chunk {ic}: Ub {out['ub']:.8g} G {Gc:.8g} " +
             " ".join(f"{k} {v:.6g}" for k, v in out.items() if k.startswith("tau_")) + f" drift {drift}")
-        ok_ub = (ub_t is None) or abs(ratio - 1.0) < 5e-4      # target flow rate to 0.05% (A2.3 asks 0.1% for F6)
+        ok_ub = (ub_t is None) or abs(ratio - 1.0) < 1e-3      # target flow rate to 0.1% (A2.3 asks 0.1% for F6); Cf varies as Re^-0.2: effect < 3e-4
         drifts.append(drift)
         est = None
         if drift is not None and len(drifts) >= 3 and drifts[-2]:

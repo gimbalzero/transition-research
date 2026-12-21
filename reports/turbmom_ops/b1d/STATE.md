@@ -105,7 +105,7 @@ Owner order: the three reference models only; no rule of ours is run on any B1D 
 - **D7. Iteration control.** Dimensionless runs (rho = 1). Chunks of 1500 pseudo-time iterations with the implicit
   scheme and a start-up CFL ramp (10 x 1.5^k up to 100; a diverged chunk is repeated at a third of the CFL). Stop when
   the estimated remaining error (geometric extrapolation of the chunk-to-chunk change of U_b and the wall shears) is
-  below 5e-4 (of U_b or the wall shear), U_b is within 5e-4 of its target, and the momentum balance is reported. Fixed-flow rows (pipe, annulus,
+  below 5e-4 (of U_b or the wall shear), U_b is within 1e-3 of its target (A2.3), and the momentum balance is reported. Fixed-flow rows (pipe, annulus,
   open channel, Corenflos, Cheng) adjust the driving force every chunk. 3-D runs start from the converged 2-D G1
   profiles at CFL 2 (3-D slabs with cells of half-height width diverge above CFL ~10).
 - **D8. Path check.** Every incompressible G1 on a two-wall domain (Couette, annulus, Couette-Poiseuille; the half-domain
