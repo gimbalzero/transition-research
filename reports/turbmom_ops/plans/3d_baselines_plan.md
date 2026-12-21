@@ -153,3 +153,11 @@ converges but is far from the references. Section 2 is amended by choosing the f
   candidate 3 also "limited, so first-order-accurate at extrema"; candidate 2 would need no label but already failed.
   The criteria of sections 5 and 6 are unchanged; the bands are NOT adjusted to the scheme.
 Selection outcome and the chosen scheme are recorded below before any scored run is launched.
+
+### 9.1 Selection outcome (2026-12-21, `tools/su2_bump3d_select.py`, L9 SA, CFL 20, 3000 iterations, forces not read)
+rms[Rho] peak-to-final drop in orders: JST 3.97; Roe unlimited MUSCL 2.96; Venkat K = 50 2.53, K = 10 3.39, K = 5 3.81, K = 1 3.87.
+By the amendment's rule (at least 6 orders from the peak) NO candidate passes. Cause: this case starts from a uniform stream whose
+first-iteration residual is already small (rms[Rho] about -2.5, which is the peak), so a 6-order drop would need rms[Rho] about
+-8.5, which the earlier diagnostics never reached even for the limited scheme (-6.4). The same 6-orders-from-peak criterion is in
+section 4 and would fail every run for the same reason. No scheme is chosen and no scored run is launched; the criterion
+needs the coordinator's decision (for example: final rms[Rho] at most -6 absolute, together with the section 4 force-drift test).
