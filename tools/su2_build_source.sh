@@ -17,6 +17,7 @@
 #   --buildtype=release (SU2 default, -O3), -Dcpu-arch=native (SU2 default; conda-forge's build uses the same),
 #   -Dwith-mpi=disabled (serial), -Denable-tecio=false -Denable-cgns=false (not needed; faster), everything else
 #   SU2's defaults (no AD, no OpenMP, no pywrapper).
+# PATCH_UPTO=NNNN applies only the patches numbered up to NNNN (installs to DIR/<variant>-upto-NNNN[-arch]).
 # CPU_ARCH=<gcc -march value> replaces -Dcpu-arch=native (diagnostic; installs to DIR/<variant>-<arch>).
 # Compiler: the system g++ unless CXX/CC are set (e.g. CC=gcc-14 CXX=g++-14). Threads for ninja: NJOBS (default nproc).
 # Variant "conda-replica" (diagnostic): no patch, the conda-forge recipe's options (-Dcpu-arch=native
@@ -46,15 +47,20 @@ fi
 export CC=${CC:-gcc} CXX=${CXX:-g++}
 PATCHES=()
 if [ "$VARIANT" = patched ]; then
-  for p in "$REPO"/tools/su2_patches/*.patch; do [ -e "$p" ] && PATCHES+=("$p"); done
+  for p in "$REPO"/tools/su2_patches/*.patch; do
+    [ -e "$p" ] || continue
+    # PATCH_UPTO=0003 applies only patches numbered up to 0003 (the baseline of the patch-0004/0005 identity checks)
+    if [ -n "${PATCH_UPTO:-}" ] && [ "$((10#$(basename "$p" | cut -c1-4)))" -gt "$((10#$PATCH_UPTO))" ]; then continue; fi
+    PATCHES+=("$p")
+  done
 fi
 PHASH=$( { for p in "${PATCHES[@]+"${PATCHES[@]}"}"; do sha256sum "$p" | cut -c1-64; done; } | tr '\n' ' ')
 KEY="commit $COMMIT; patches [$PHASH]; options $OPTS; CXX $($CXX --version | head -1); CXXFLAGS ${CXXFLAGS:-}"
-PREFIX="$DIR/$VARIANT${CPU_ARCH:+-$CPU_ARCH}"
+PREFIX="$DIR/$VARIANT${PATCH_UPTO:+-upto-$PATCH_UPTO}${CPU_ARCH:+-$CPU_ARCH}"
 if [ -x "$PREFIX/bin/SU2_CFD" ] && [ -f "$PREFIX/build_info.txt" ] && grep -qxF "key: $KEY" "$PREFIX/build_info.txt"; then
   echo "su2_build_source: $PREFIX/bin/SU2_CFD is up to date ($VARIANT)"; exit 0
 fi
-SRC="$DIR/src-$VARIANT${CPU_ARCH:+-$CPU_ARCH}"
+SRC="$DIR/src-$VARIANT${PATCH_UPTO:+-upto-$PATCH_UPTO}${CPU_ARCH:+-$CPU_ARCH}"
 rm -rf "$SRC" "$PREFIX"
 git -c advice.detachedHead=false clone -q --depth 1 --branch "$TAG" "$GITURL" "$SRC"
 GOT=$(git -C "$SRC" rev-parse HEAD)
@@ -65,10 +71,10 @@ for p in "${PATCHES[@]+"${PATCHES[@]}"}"; do
 done
 T0=$(date +%s)
 cd "$SRC"
-python3 ./meson.py setup build --prefix="$PREFIX" $OPTS > "$DIR/configure-$VARIANT${CPU_ARCH:+-$CPU_ARCH}.log" 2>&1 \
-  || { tail -40 "$DIR/configure-$VARIANT${CPU_ARCH:+-$CPU_ARCH}.log"; exit 1; }
+python3 ./meson.py setup build --prefix="$PREFIX" $OPTS > "$DIR/configure-$VARIANT${PATCH_UPTO:+-upto-$PATCH_UPTO}${CPU_ARCH:+-$CPU_ARCH}.log" 2>&1 \
+  || { tail -40 "$DIR/configure-$VARIANT${PATCH_UPTO:+-upto-$PATCH_UPTO}${CPU_ARCH:+-$CPU_ARCH}.log"; exit 1; }
 T1=$(date +%s)
-./ninja -C build -j "${NJOBS:-$(nproc)}" install > "$DIR/build-$VARIANT${CPU_ARCH:+-$CPU_ARCH}.log" 2>&1 || { tail -60 "$DIR/build-$VARIANT${CPU_ARCH:+-$CPU_ARCH}.log"; exit 1; }
+./ninja -C build -j "${NJOBS:-$(nproc)}" install > "$DIR/build-$VARIANT${PATCH_UPTO:+-upto-$PATCH_UPTO}${CPU_ARCH:+-$CPU_ARCH}.log" 2>&1 || { tail -60 "$DIR/build-$VARIANT${PATCH_UPTO:+-upto-$PATCH_UPTO}${CPU_ARCH:+-$CPU_ARCH}.log"; exit 1; }
 T2=$(date +%s)
 FLAGS=$(python3 - "$SRC/build/compile_commands.json" <<'EOF'
 import json, sys, shlex

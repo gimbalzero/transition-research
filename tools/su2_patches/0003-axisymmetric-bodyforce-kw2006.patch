@@ -1,0 +1,100 @@
+--- a/SU2_CFD/src/drivers/CDriver.cpp
++++ b/SU2_CFD/src/drivers/CDriver.cpp
+@@ -1882,7 +1882,16 @@
+       }
+ 
+       /*--- At the moment it is necessary to have the RHT equation in order to have a volumetric heat source. ---*/
+-      if (config->AddRadiation())
++      if (config->GetBody_Force() == YES && config->GetAxisymmetric() == YES && !config->AddRadiation()) {
++        /*--- turbmom patch 0003: body force (first term) and axisymmetric source (second term) together. ---*/
++        if (incompressible)
++          numerics[iMGlevel][FLOW_SOL][source_second_term] = new CSourceIncAxisymmetric_Flow(nDim, nVar_Flow, config);
++        else if (ideal_gas)
++          numerics[iMGlevel][FLOW_SOL][source_second_term] = new CSourceAxisymmetric_Flow(nDim, nVar_Flow, config);
++        else
++          numerics[iMGlevel][FLOW_SOL][source_second_term] = new CSourceGeneralAxisymmetric_Flow(nDim, nVar_Flow, config);
++      }
++      else if (config->AddRadiation())
+         numerics[iMGlevel][FLOW_SOL][source_second_term] = new CSourceRadiation(nDim, nVar_Flow, config);
+       else if ((incompressible && (config->GetKind_Streamwise_Periodic() != ENUM_STREAMWISE_PERIODIC::NONE)) &&
+                (config->GetEnergy_Equation() && !config->GetStreamwise_Periodic_Temperature()))
+--- a/SU2_CFD/src/solvers/CIncEulerSolver.cpp
++++ b/SU2_CFD/src/solvers/CIncEulerSolver.cpp
+@@ -1548,6 +1548,9 @@
+ 
+   if (axisymmetric) {
+ 
++    /*--- turbmom patch 0003: with a body force the first slot holds the body-force numerics. ---*/
++    if (body_force) numerics = numerics_container[SOURCE_SECOND_TERM + omp_get_thread_num()*MAX_TERMS];
++
+     /*--- For viscous problems, we need an additional gradient. ---*/
+ 
+     if (viscous) {
+--- a/SU2_CFD/src/solvers/CEulerSolver.cpp
++++ b/SU2_CFD/src/solvers/CEulerSolver.cpp
+@@ -2154,6 +2154,9 @@
+ 
+   if (axisymmetric) {
+ 
++    /*--- turbmom patch 0003: with a body force the first slot holds the body-force numerics. ---*/
++    if (body_force) numerics = numerics_container[SOURCE_SECOND_TERM + omp_get_thread_num()*MAX_TERMS];
++
+     /*--- For viscous problems, we need an additional gradient. ---*/
+     if (viscous) {
+       ComputeAxisymmetricAuxGradients(geometry, config);
+--- a/SU2_CFD/include/numerics/turbulent/turb_kw2006.hpp
++++ b/SU2_CFD/include/numerics/turbulent/turb_kw2006.hpp
+@@ -86,6 +86,8 @@
+   const su2double beta_0, beta_star, C_lim, gamma, prod_lim_const;
+   const su2double sigma_do = 0.125;
+   const bool klim;
++  const bool axisymmetric;      /*!< turbmom patch 0003 */
++  const su2double sigma_k, sigma_w;
+ 
+   su2double Residual[2];
+   su2double* Jacobian_i[2];
+@@ -100,7 +102,10 @@
+         C_lim(constants[7]),
+         gamma(constants[8]),
+         prod_lim_const(constants[10]),
+-        klim(config->GetKW2006_Klim()) {
++        klim(config->GetKW2006_Klim()),
++        axisymmetric(config->GetAxisymmetric()),
++        sigma_k(constants[0]),
++        sigma_w(constants[2]) {
+     Jacobian_i[0] = Jacobian_Buffer;
+     Jacobian_i[1] = Jacobian_Buffer + 2;
+   }
+@@ -165,6 +170,20 @@
+       Residual[0] = (pk - beta_star * rho * w * k) * Volume;
+       Residual[1] = (pw - beta * rho * w * w + cd) * Volume;
+ 
++      /*--- turbmom patch 0003: axisymmetric convection-diffusion (the 1/r terms), as CSourcePieceWise_TurbSST. ---*/
++      if (axisymmetric && Coord_i[1] > 1e-12) {
++        const su2double yinv = 1.0 / Coord_i[1];
++        const su2double rhov = rho * V_i[idx.Velocity() + 1];
++        const su2double mukw = rho * k / w;
++        const su2double mu = V_i[idx.LaminarViscosity()];
++        const su2double cdk_axi = rhov * k - (mu + sigma_k * mukw) * ScalarVar_Grad_i[0][1];
++        const su2double cdw_axi = rhov * w - (mu + sigma_w * mukw) * ScalarVar_Grad_i[1][1];
++        Residual[0] -= yinv * Volume * cdk_axi;
++        Residual[1] -= yinv * Volume * cdw_axi;
++        Jacobian_i[0][0] -= yinv * Volume * rhov;
++        Jacobian_i[1][1] -= yinv * Volume * rhov;
++      }
++
+       Jacobian_i[0][0] = -beta_star * w * Volume;
+       Jacobian_i[0][1] = -beta_star * k * Volume;
+       Jacobian_i[1][1] = -2.0 * beta * w * Volume;
+--- a/Common/src/CConfig.cpp
++++ b/Common/src/CConfig.cpp
+@@ -3674,8 +3674,7 @@
+       SU2_MPI::Error("SST_OPTIONS cannot be used with KIND_TURB_MODEL= KW2006.", CURRENT_FUNCTION);
+     if (Kind_Trans_Model != TURB_TRANS_MODEL::NONE)
+       SU2_MPI::Error("Transition models are not available with KIND_TURB_MODEL= KW2006.", CURRENT_FUNCTION);
+-    if (Axisymmetric)
+-      SU2_MPI::Error("AXISYMMETRIC is not available with KIND_TURB_MODEL= KW2006.", CURRENT_FUNCTION);
++    /*--- turbmom patch 0003: the axisymmetric terms were added to the KW2006 source (turb_kw2006.hpp). ---*/
+   } else if (Kind_Turb_Model == TURB_MODEL::SA) {
+     saParsedOptions = ParseSAOptions(SA_Options, nSA_Options, rank);
+   }

@@ -1,0 +1,139 @@
+diff --git a/Common/include/CConfig.hpp b/Common/include/CConfig.hpp
+--- a/Common/include/CConfig.hpp
++++ b/Common/include/CConfig.hpp
+@@ -1137,6 +1137,9 @@
+   array<su2double, N_POLY_COEFFS> mu_polycoeffs{{0.0}};  /*!< \brief Array for viscosity polynomial coefficients. */
+   array<su2double, N_POLY_COEFFS> kt_polycoeffs{{0.0}};  /*!< \brief Array for thermal conductivity polynomial coefficients. */
+   bool Body_Force;                      /*!< \brief Flag to know if a body force is included in the formulation. */
++  bool Inc_Coriolis;                    /*!< \brief turbmom patch 0004: relative-frame Coriolis source, incompressible solver. */
++  SA_ROT_FRAME Sa_Rot_Frame;            /*!< \brief turbmom patch 0004: vorticity of the S-A rotation correction under INC_CORIOLIS. */
++  su2double inc_coriolis_rate[3];       /*!< \brief turbmom patch 0004: frame rotation vector (dimensional, rad/s). */
+ 
+   struct CMUSCLRampParam {
+     su2double RampMUSCLPower; /*!< \brief Exponent by which to raise the MUSCL ramp to the power of */
+@@ -6475,6 +6478,9 @@
+    * \return <code>TRUE</code> if it uses a body force; otherwise <code>FALSE</code>.
+    */
+   bool GetBody_Force(void) const { return Body_Force; }
++  bool GetInc_Coriolis(void) const { return Inc_Coriolis; }
++  bool GetInc_Coriolis_AbsVort(void) const { return Sa_Rot_Frame == SA_ROT_FRAME::ABSOLUTE; }
++  const su2double* GetInc_Coriolis_Rate(void) const { return inc_coriolis_rate; }
+ 
+   /*!
+    * \brief Get a pointer to the body force vector.
+diff --git a/Common/include/option_structure.hpp b/Common/include/option_structure.hpp
+--- a/Common/include/option_structure.hpp
++++ b/Common/include/option_structure.hpp
+@@ -1160,6 +1160,13 @@
+   BC,       /*!< \brief Bas-Cakmakcioclu transition. */
+   EXP,      /*!< \brief Allow experimental combinations of options (according to TMR). */
+ };
++/*! \brief turbmom patch 0004: vorticity used by the S-A rotation correction under INC_CORIOLIS. */
++enum class SA_ROT_FRAME { RELATIVE, ABSOLUTE };
++static const MapType<std::string, SA_ROT_FRAME> SA_Rot_Frame_Map = {
++  MakePair("RELATIVE", SA_ROT_FRAME::RELATIVE)
++  MakePair("ABSOLUTE", SA_ROT_FRAME::ABSOLUTE)
++};
++
+ static const MapType<std::string, SA_OPTIONS> SA_Options_Map = {
+   MakePair("NONE", SA_OPTIONS::NONE)
+   MakePair("NEGATIVE", SA_OPTIONS::NEG)
+diff --git a/Common/src/CConfig.cpp b/Common/src/CConfig.cpp
+--- a/Common/src/CConfig.cpp
++++ b/Common/src/CConfig.cpp
+@@ -1180,6 +1180,15 @@
+   body_force[0] = 0.0; body_force[1] = 0.0; body_force[2] = 0.0;
+   /* DESCRIPTION: Vector of body force values (BodyForce_X, BodyForce_Y, BodyForce_Z) */
+   addDoubleArrayOption("BODY_FORCE_VECTOR", 3, false, body_force);
++  /* turbmom patch 0004. DESCRIPTION: relative-frame Coriolis source -2 rho Omega x u in the incompressible solver
++   * (the centrifugal part is absorbed in the pressure; walls stay no-slip in the rotating frame). DEFAULT: NO */
++  addBoolOption("INC_CORIOLIS", Inc_Coriolis, false);
++  inc_coriolis_rate[0] = 0.0; inc_coriolis_rate[1] = 0.0; inc_coriolis_rate[2] = 0.0;
++  /* DESCRIPTION: frame rotation vector Omega (rad/s, dimensional; 2-D: only the z component) */
++  addDoubleArrayOption("INC_CORIOLIS_VECTOR", 3, false, inc_coriolis_rate);
++  /* DESCRIPTION: with INC_CORIOLIS and SA_OPTIONS= ROTATION, the vorticity of the Dacles-Mariani correction:
++   * RELATIVE (solved frame, default) or ABSOLUTE (relative + 2 Omega). Production itself always uses the relative one. */
++  addEnumOption("SA_ROT_FRAME_VORTICITY", Sa_Rot_Frame, SA_Rot_Frame_Map, SA_ROT_FRAME::RELATIVE);
+ 
+   /* DESCRIPTION: Apply a body force as a source term for periodic boundary conditions \n Options: NONE, PRESSURE_DROP, MASSFLOW \n DEFAULT: NONE \ingroup Config */
+   addEnumOption("KIND_STREAMWISE_PERIODIC", Kind_Streamwise_Periodic, Streamwise_Periodic_Map, ENUM_STREAMWISE_PERIODIC::NONE);
+diff --git a/SU2_CFD/include/numerics/turbulent/turb_sources.hpp b/SU2_CFD/include/numerics/turbulent/turb_sources.hpp
+--- a/SU2_CFD/include/numerics/turbulent/turb_sources.hpp
++++ b/SU2_CFD/include/numerics/turbulent/turb_sources.hpp
+@@ -81,6 +81,10 @@
+ 
+   bool transition_LM;
+ 
++  /*--- turbmom patch 0004: frame rotation (nondimensional) for the rotation correction on the absolute vorticity. ---*/
++  bool coriolis_absvort = false;
++  su2double frame_rate[3] = {0.0, 0.0, 0.0};
++
+   /*!
+    * \brief Add contribution from diffusion due to axisymmetric formulation to 2D residual
+    */
+@@ -196,6 +200,9 @@
+         options(config->GetSAParsedOptions()),
+         axisymmetric(config->GetAxisymmetric()),
+         transition_LM(config->GetKind_Trans_Model() == TURB_TRANS_MODEL::LM) {
++    coriolis_absvort = config->GetInc_Coriolis() && config->GetInc_Coriolis_AbsVort();
++    for (unsigned short k = 0; k < 3; k++)
++      frame_rate[k] = config->GetInc_Coriolis_Rate()[k] * config->GetLength_Ref() / config->GetVelocity_Ref();
+     /*--- Setup the Jacobian pointer, we need to return su2double** but we know
+      * the Jacobian is 1x1 so we use this trick to avoid heap allocation. ---*/
+     /*--- Setup the Jacobian pointer (size increased for Stochastic Backscatter Model). ---*/
+@@ -275,7 +282,14 @@
+ 
+       /*--- Dacles-Mariani et. al. rotation correction ("-R"). ---*/
+       if (options.rot) {
+-        var.Prod += var.CRot * min(0.0, StrainMag_i - var.Omega);
++        su2double OmegaRot = var.Omega;
++        if (coriolis_absvort) {
++          /*--- absolute vorticity = relative vorticity + 2 Omega_frame (used in the correction only, not in Shat) ---*/
++          su2double wabs[3];
++          for (unsigned short k = 0; k < 3; k++) wabs[k] = Vorticity_i[k] + 2.0 * frame_rate[k];
++          OmegaRot = GeometryToolbox::Norm(3, wabs);
++        }
++        var.Prod += var.CRot * min(0.0, StrainMag_i - OmegaRot);
+         /*--- Do not allow negative production for SA-neg. ---*/
+         if (ScalarVar_i[0] < 0) var.Prod = abs(var.Prod);
+       }
+diff --git a/SU2_CFD/src/solvers/CIncEulerSolver.cpp b/SU2_CFD/src/solvers/CIncEulerSolver.cpp
+--- a/SU2_CFD/src/solvers/CIncEulerSolver.cpp
++++ b/SU2_CFD/src/solvers/CIncEulerSolver.cpp
+@@ -1544,6 +1544,36 @@
+     END_SU2_OMP_FOR
+   }
+ 
++  /*--- turbmom patch 0004: relative-frame Coriolis source, force per volume = -2 rho Omega x u (the centrifugal
++   * part is absorbed in the pressure). Residual convention: R = -(source) * Volume, as the body force above. ---*/
++  if (config->GetInc_Coriolis()) {
++    su2double Om[3] = {0.0, 0.0, 0.0};
++    const su2double* OmDim = config->GetInc_Coriolis_Rate();
++    for (unsigned short iDim = 0; iDim < 3; iDim++)
++      Om[iDim] = OmDim[iDim] * config->GetLength_Ref() / config->GetVelocity_Ref();
++
++    SU2_OMP_FOR_STAT(omp_chunk_size)
++    for (auto iPoint = 0ul; iPoint < nPointDomain; iPoint++) {
++      const su2double rho = nodes->GetDensity(iPoint);
++      const su2double vol = geometry->nodes->GetVolume(iPoint);
++      su2double u[3] = {0.0, 0.0, 0.0};
++      for (unsigned short iDim = 0; iDim < nDim; iDim++) u[iDim] = nodes->GetVelocity(iPoint, iDim);
++      const su2double cross[3] = {Om[1]*u[2] - Om[2]*u[1], Om[2]*u[0] - Om[0]*u[2], Om[0]*u[1] - Om[1]*u[0]};
++      for (unsigned short iDim = 0; iDim < nDim; iDim++)
++        LinSysRes(iPoint, iDim+1) += 2.0 * rho * vol * cross[iDim];
++      if (implicit) {
++        /*--- d R_i / d u_k = 2 rho Vol eps_ijk Omega_j (skew-symmetric). ---*/
++        const su2double K[3][3] = {{0.0, -Om[2], Om[1]}, {Om[2], 0.0, -Om[0]}, {-Om[1], Om[0], 0.0}};
++        su2double blk[MAXNVAR][MAXNVAR] = {};
++        for (unsigned short i = 0; i < nDim; i++)
++          for (unsigned short k = 0; k < nDim; k++)
++            blk[i+1][k+1] = 2.0 * rho * vol * K[i][k];
++        Jacobian.AddBlock2Diag(iPoint, blk);
++      }
++    }
++    END_SU2_OMP_FOR
++  }
++
+   AD::EndNoSharedReading();
+ 
+   if (axisymmetric) {
