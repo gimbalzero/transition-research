@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D89",
  "coverage": {
   "status": "partial",
-  "missing": "E89.5 and E89.7 (parallel-shear pattern and the compressible pipe bound) are printed but not cited; predictions P89a-P89d are added once frozen after the judge's DERIVATION ruling"
+  "missing": "E89.5, E89.7 and E89.7r printed but not cited; the frozen predictions P89a''-P89e (frozen at f521ae8) have no numeric pass band until the duct solves exist (P89c'' is defined by three solves), so they are listed as rows only when evaluated"
  },
  "claims": [
   {
