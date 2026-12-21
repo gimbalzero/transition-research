@@ -448,12 +448,17 @@ class FreeRun:
         self.flow, self.model, self.mult, self.limit, self.tol = flow, model, mult, limit, tol
         self.n = n
         self.status, self.why = "turbulent", ""
+        self.history = []                   # (stage, relative change of S): never S itself
 
     def solve(self, layer, U, g, edge, cold=False):
         if cold and self.model in ("kw", "sst"):
             layer.warm(U, g, edge)
+        keep = {k: v.copy() for k, v in U.items()}, dict(g)
         ok, _ = layer.newton(U, g, edge, tol=self.tol, cfl=1e3)
         if not ok:
+            for k, v in keep[0].items():                  # the failed attempt may have left nonsense behind
+                U[k] = v.copy()
+            g.update(keep[1])
             ok, _ = layer.newton(U, g, edge, tol=self.tol, cfl=0.3, maxit=4000)
         return ok
 
@@ -490,6 +495,8 @@ class FreeRun:
             if not self.solve(layer, U, g, edge):
                 return self.fail("unconverged", f"ambient level {j} did not converge")
             s = self.S(layer, U, g)
+            if prev is not None:
+                self.history.append((f"ambient {j}", abs(s - prev) / abs(s)))
             if prev is not None and abs(s - prev) <= self.limit(s):
                 break
             prev = s
@@ -502,6 +509,7 @@ class FreeRun:
             V, h = interpolate(layer, U, g, new, edge)
             if not self.solve(new, V, h, edge):
                 return self.fail("unconverged", "doubled domain did not converge")
+            self.history.append((f"domain x{2 ** (doubling + 1)}", abs(self.S(new, V, h) / s - 1)))
             if abs(self.S(new, V, h) - s) <= self.limit(s):
                 break
             if doubling == 3:
@@ -532,6 +540,7 @@ class FreeRun:
                 return self.fail("unconverged", "iteration did not converge on a finer grid")
             t = self.S(new, V, h)
             layer, U, g = new, V, h
+            self.history.append((f"grid n={layer.n - 1}", abs(s / t - 1)))
             if abs(t - s) <= self.limit(t):
                 break
             s = t
@@ -539,6 +548,8 @@ class FreeRun:
         V, h = {k: v.copy() for k, v in U.items()}, dict(g)
         ok = self.solve(layer, V, h, self.edge)
         self.tol = keep
+        if ok:
+            self.history.append(("tolerance /10", abs(self.S(layer, V, h) / t - 1)))
         if not ok or abs(self.S(layer, V, h) - t) > self.limit(t) / 10:
             return self.fail("unconverged", "iteration tolerance (step 3)")
         self.layer, self.U, self.g, self.value = layer, U, g, t
