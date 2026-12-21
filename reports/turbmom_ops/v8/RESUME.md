@@ -1,3 +1,25 @@
+# PAUSED 2026-12-21 (coordinator order, owner decision 05:07 UTC): state and restart
+
+Batch stopped; nothing runs. Resume ONLY on the coordinator's go. (Written here, not in plan.md, which is frozen.)
+
+Done and committed in `su2_wall/`: everything in the list below, plus k-omega G2 CP2, CP3 and pipe x6 (all six pipe
+G2 rows NOT CONVERGED at the 60000 cap, as is `sa_pipe496_3d_G2`), ZPG sa 2-D G1, 2-D G2 and 3-D G1 (converged), ZPG
+kw06 2-D G1 (NOT CONVERGED at 30000; its G2 refused, "--init-from needs a converged run").
+In progress, stopped: `kw06_zpg_3d_G1` at iteration 6000 (resumes from its own state.json).
+Left: kw06_zpg_3d_G1, then the 3d phase (channel550, open_channel541, couette509, CP1 at G1, both models).
+Owed after that: plan_amendment_1 (one kw06_zpg_2d rerun at a 60000 cap on G1 then G2; G1 restart_30000.dat is
+kept, so G1 continues from it; record that start; commit a declaration first; one attempt, `*` if it fails) -
+NOT started. Then `--couette-matched`, regenerate and verify the log, check_repo, push, message the coordinator.
+Open: the G3 check below is not approved.
+
+Restart command (same as below; finished runs are skipped):
+
+    tools/run_resumable.sh runs/v8_su2_wall/batch_all runs/v8_su2_wall/batch_all.log \
+        'runs/v8_su2_wall/*/state.json' -- tools/su2_wall_all.sh all
+
+The amendment rerun, when told to go: `python3 tools/su2_zpg_run.py --model kw06 --dim 2 --grid G1 --maxiter 60000`
+(same chunk and cfl as the batch), then G2 with `--init-from runs/v8_su2_wall/kw06_zpg_2d_G1` only if G1 converges.
+
 # v8 SU2 wall rows: resume note (2026-12-20, 17:15 UTC)
 
 Branch `claude/v8-su2-wall-rows`. Plan (frozen before any run): [plan.md](plan.md). Port note (paper only):
