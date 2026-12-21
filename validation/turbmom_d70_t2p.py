@@ -60,7 +60,7 @@ def bobke(case, xt, n=320):
 RK = ROOT / "data" / "apg_bl_dns_rkein2023"
 
 
-def rkein(x0t, xend, n=320):
+def rkein(x0t, xend, n=320, ue_sigma=None):
     ev = np.genfromtxt(RK / "evolution.csv", delimiter=",", names=True)
     cs = np.genfromtxt(RK / "cases.csv", delimiter=",", names=True, dtype=None, encoding="utf-8-sig")
     k = int(np.argmin(np.abs(cs["X"] - x0t))); x0 = float(cs["X"][k]); ut = float(cs["u_tau"][k])
@@ -69,6 +69,11 @@ def rkein(x0t, xend, n=320):
     yd = np.concatenate([[0.0], pr["y_plus"] / ut])            # y/nu  (y = y+ nu/u_tau)
     Ud = np.concatenate([[0.0], pr["U_plus"] * ut]); uvd = np.concatenate([[0.0], pr["uv_plus"] * ut ** 2])
     ue = lambda xs, x0=x0, nu=nu: float(np.interp(x0 + xs * nu, ev["X"], ev["Ue"]))
+    if ue_sigma:       # option (default None = unchanged): Gaussian-smoothed U_e table (sigma in X units), cubic spline
+        from scipy.ndimage import gaussian_filter1d
+        from scipy.interpolate import CubicSpline
+        spl = CubicSpline(ev["X"], gaussian_filter1d(ev["Ue"], float(ue_sigma) / float(np.median(np.diff(ev["X"]))), mode="nearest"))
+        ue = lambda xs, x0=x0, nu=nu, spl=spl: float(spl(x0 + xs * nu))
     d99 = float(cs["delta99"][k])
     g = build(yd, Ud, uvd, d99 / nu, ue, 77.0 * d99 / nu, n)
     cf = 2.0 * (ev["u_tau"] / ev["Ue"]) ** 2

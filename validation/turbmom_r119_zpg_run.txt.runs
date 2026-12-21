@@ -1,0 +1,1 @@
+# launch 2026-12-20T16:45:52Z commit 8df5bbc mode fresh: bash -c cd validation && ../.venv/bin/python turbmom_r119_zpg.py > turbmom_r119_zpg.log

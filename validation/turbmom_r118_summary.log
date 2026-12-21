@@ -1,0 +1,43 @@
+R118 summary (in-house interim reading; not the solver of record; no 2-D/3-D; no ranking across columns).
+
+principle-c1: headline never-seen 33/57; blind rows 5/5
+  data set     headline ns | interpolation | calibration (cal / cal-u) | data set passed
+  sillero              5/5 |           1/1 |                         - | yes
+  eitelamor            7/7 |           3/4 |                         - | yes
+  hrtf               14/14 |             - |                         - | yes
+  nagib                3/3 |             - |                         - | yes
+  superpipe           0/12 |           2/6 |                         - | no
+  rkein               0/11 |             - |                         - | no
+  cheng                4/4 |             - |                         - | yes
+  cpqs                   - |             - |                       3/3 | -
+  round_wake           0/1 |             - |                         - | no
+  data sets with every headline row passed: 5/8
+  failure reasons (headline): FAIL(band) 14, FAIL(levels differ) 10, PASS 33
+
+k-w 2006: headline never-seen 25/44; blind rows 4/9
+  data set     headline ns | interpolation | calibration (cal / cal-u) | data set passed
+  sillero              0/5 |           1/1 |                         - | no
+  eitelamor            7/7 |           4/4 |                         - | yes
+  hrtf               14/14 |             - |                         - | yes
+  nagib                  - |             - |                       0/3 | -
+  superpipe              - |           1/6 |                      0/12 | -
+  rkein               0/11 |             - |                         - | no
+  cheng                4/4 |             - |                         - | yes
+  cpqs                 0/3 |             - |                         - | no
+  round_wake             - |             - |                       0/1 | -
+  data sets with every headline row passed: 3/6
+  failure reasons (headline): FAIL(band) 11, FAIL(levels differ) 8, PASS 25
+
+S-A: headline never-seen 19/53; blind rows 2/5
+  data set     headline ns | interpolation | calibration (cal / cal-u) | data set passed
+  sillero              2/5 |           1/1 |                         - | no
+  eitelamor            5/7 |           3/4 |                         - | no
+  hrtf                0/14 |             - |                         - | no
+  nagib                0/3 |             - |                         - | no
+  superpipe          12/12 |           6/6 |                         - | yes
+  rkein               0/11 |             - |                         - | no
+  cheng        no path
+  cpqs         no path
+  round_wake           0/1 |             - |                         - | no
+  data sets with every headline row passed: 1/7
+  failure reasons (headline): FAIL(band) 6, FAIL(levels differ) 23, FAIL(not converged) 5, PASS 19

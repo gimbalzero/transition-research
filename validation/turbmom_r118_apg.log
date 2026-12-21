@@ -1,0 +1,45 @@
+R118 §3.3 APG, Rkein & Laval 2023 DNS: march from X = 54.0 (Re_theta 3003) with the data set's U_e(x).
+err = C_f,model/C_f,target - 1 (%), band +-3%. All rows headline never-seen for all three columns.
+X = 54 was chosen with D70/D72/D73 outcomes in view (disclosed). For marches the two-level check is the only numerical check.
+
+principle-c1
+      X   Re_theta  Cf target | err base  err fine | lvl diff | conv | verdict
+   91.125   3502.9 0.0022598 |    -6.29    -10.18 |   4.146% | Y    | FAIL(levels differ)
+  124.000   4012.0 0.0020530 |    +2.74     +6.00 |   3.174% | Y    | FAIL(levels differ)
+  178.875   4516.0 0.0018272 |   +31.26    +47.42 |  12.308% | Y    | FAIL(levels differ)
+  243.125   5007.2 0.0016668 |   +15.01    +20.15 |   4.467% | Y    | FAIL(levels differ)
+  310.000   5502.5 0.0015619 |   +29.59    +27.84 |   1.351% | Y    | FAIL(band)
+  385.500   6002.2 0.0015061 |   +24.40    +29.48 |   4.085% | Y    | FAIL(levels differ)
+  464.250   6500.5 0.0015028 |   +30.01    +36.97 |   5.354% | Y    | FAIL(levels differ)
+  518.875   7012.4 0.0014860 |   +48.06    +61.12 |   8.823% | Y    | FAIL(levels differ)
+  632.750   7512.6 0.0015220 |   +30.37    +44.51 |  10.847% | Y    | FAIL(levels differ)
+  693.125   7686.2 0.0015613 |   +24.19    +28.05 |   3.108% | Y    | FAIL(levels differ)
+  697.875   7826.4 0.0015562 |   +47.73    +61.05 |   9.014% | Y    | FAIL(levels differ)
+
+k-w 2006
+      X   Re_theta  Cf target | err base  err fine | lvl diff | conv | verdict
+   91.125   3502.9 0.0022598 |   +10.03     +9.95 |   0.072% | Y    | FAIL(band)
+  124.000   4012.0 0.0020530 |   +20.65    +25.77 |   4.240% | Y    | FAIL(levels differ)
+  178.875   4516.0 0.0018272 |   +52.08    +53.62 |   1.016% | Y    | FAIL(band)
+  243.125   5007.2 0.0016668 |   +29.45    +32.16 |   2.088% | Y    | FAIL(levels differ)
+  310.000   5502.5 0.0015619 |   +36.29    +40.17 |   2.845% | Y    | FAIL(levels differ)
+  385.500   6002.2 0.0015061 |   +34.17    +42.03 |   5.859% | Y    | FAIL(levels differ)
+  464.250   6500.5 0.0015028 |   +40.55    +45.28 |   3.365% | Y    | FAIL(levels differ)
+  518.875   7012.4 0.0014860 |   +31.51    +62.87 |  23.845% | Y    | FAIL(levels differ)
+  632.750   7512.6 0.0015220 |   +52.97    +57.01 |   2.641% | Y    | FAIL(levels differ)
+  693.125   7686.2 0.0015613 |   +29.96    +34.16 |   3.232% | Y    | FAIL(levels differ)
+  697.875   7826.4 0.0015562 |   +68.80    +68.92 |   0.074% | Y    | FAIL(band)
+
+S-A
+      X   Re_theta  Cf target | err base  err fine | lvl diff | conv | verdict
+   91.125   3502.9 0.0022598 |   -12.86    -15.98 |   3.583% | Y    | FAIL(levels differ)
+  124.000   4012.0 0.0020530 |    +1.20    +10.47 |   9.162% | Y    | FAIL(levels differ)
+  178.875   4516.0 0.0018272 |   +40.20    +35.40 |   3.426% | Y    | FAIL(levels differ)
+  243.125   5007.2 0.0016668 |    +4.95     +5.36 |   0.387% | Y    | FAIL(band)
+  310.000   5502.5 0.0015619 |   +18.52    +20.67 |   1.816% | Y    | FAIL(band)
+  385.500   6002.2 0.0015061 |   +13.89     +8.14 |   5.047% | Y    | FAIL(levels differ)
+  464.250   6500.5 0.0015028 |   +33.90    +33.42 |   0.358% | Y    | FAIL(band)
+  518.875   7012.4 0.0014860 |   +48.89    +44.14 |   3.195% | N    | FAIL(not converged)
+  632.750   7512.6 0.0015220 |   +38.99    +34.82 |   3.002% | N    | FAIL(not converged)
+  693.125   7686.2 0.0015613 |   +16.98    +22.64 |   4.839% | N    | FAIL(not converged)
+  697.875   7826.4 0.0015562 |   +62.90    +67.74 |   2.971% | N    | FAIL(not converged)

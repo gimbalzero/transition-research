@@ -25,6 +25,9 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D84](D84.json) | partial: missing Judge DERIVATION rev1 SOUND WITH LIMITS (judge/D84_derivation_rev1.md); fixes 1-7 applied in D84 §12. The theorem (D84.T), the near-wall orders (E84.4b), the structural absence of diffusion coefficients from homogeneous states and the RDT-blocking reason are paper arguments; A84.1 is checked on two witnesses only; F4 is restricted to Rotta + IP members and checked algebraically, not solved at a wall; F3a has no solved standard member; Hunt-Graham blocking, inhomogeneous-shear RDT and flux realizability are not covered; the RNG constants are recalled, not read. Judge rev2 SOUND WITH LIMITS (judge/D84_derivation_rev2.md), fixes 1-6 in D84 §13 (F4 at paper level; wall-reflection members not covered; SSG and TCL undecided; joint sigma*=sigma family on one grid only). Second-opinion judge pending. | 0 | 8 | 3 | 3 | 1 | 0 | 0 / 0 / 0 |
 | [D85](D85.json) | partial: missing paper rows (fork of section 11.4, finding A-1, Part B mechanism and the R3 argument on nonlinear maps) are checked only by the judge; A9 is a witness on one profile per layer type, not the drivers' states; bit-identity of driver outputs is an implementation duty; the wall jet in Part B is not computed; P2-P6 withdrawn in revision 1; item 7a off the chord is OPEN (section 12.3); A9 shows edges and b+- agree, not an independent evaluation of the length formula; A5m withdrawn (cannot fail); P3rA withdrawn to OPEN; reading B's 2-D forks are pinned at GATE (section 12.9 item 5) | 0 | 18 | 14 | 0 | 14 | 2 | 0 / 0 / 9 |
 | [D86](D86.json) | partial: missing paper rows (E86.2 sign arguments, E86.4, E86.5 zero-number argument, the answer to section 0 (i), the wall-jet section 8) are checked only by the judge; E86.6 is a witness on given profiles, not the drivers' states; P86a (bit identity) is an implementation test with no band; the round jet has no non-held-out measured profile; amendment 1: the A67 transfer (A86.2') and the rival table's U column (Gaussian proxy shape) are checked only by the judge; P86d's other rows (round jet, wake, boundary layers) are stated in the entry, one row is in this file | 0 | 8 | 6 | 3 | 5 | 6 | 2 / 1 / 3 |
+| [D87](D87.json) | partial: missing paper rows (E87.2 proof, E87.6, the candidate selections of sections 4 and 12) are checked only by the judge; R2, R2f and W1-W4 are witnesses on given profiles and prescribed fields, not solver states; no 3-D field evaluation; predictions P87a-P87d are added once frozen | 0 | 3 | 14 | 2 | 3 | 0 | 0 / 0 / 0 |
+| [D88](D88.json) | partial: missing T1 per-survey consistency, T2 region shares, T4' outer flatness and core share, R4 jumps and the c1-vs-DNS lambda are stated in the entry and the log but not each listed here; E88.1-E88.4 are paper rows checked by the judge only; the literature readings of §1.4 item 6 are not claims; T2 does not close (residual 0.015-0.050 in U_b+, D88 §2.3); c1 U_CL+ is unconverged and quoted nowhere | 0 | 0 | 0 | 2 | 7 | 6 | 0 / 0 / 0 |
+| [D89](D89.json) | partial: missing E89.5, E89.7 and E89.7r printed but not cited; the frozen predictions P89a''-P89e (frozen at f521ae8) have no numeric pass band until the duct solves exist (P89c'' is defined by three solves), so they are listed as rows only when evaluated | 0 | 6 | 0 | 0 | 4 | 2 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -420,6 +423,70 @@ lemmas. Read the `paper` column and the coverage column first.
 | D86.T1 | conditional | numeric | no | Closure's temporal similarity solution: R = S(c' = 2c - 1)/S(c) = 1.6255 (n 1e5 and 4e5). |
 | D86.T2 | conditional | numeric | no | Closure's spatial similarity solution at r 0.6 and 0.9, two tolerances: R 1.6246-1.6254. |
 | D86.P86b3 | prediction | pass | yes | P86b'': S_LEA/S_today in [1.614, 1.635] on S:mix0.6 and S:mix0.9 (the entry widens this by the measured ratio error e_R, worst 1.549-1.700, before calling a failure). |
+
+## D87
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D87.E1a | exact | symbolic | yes | E87.1: for traceless 2x2 A, sigma1^2 + sigma2^2 = (/S/^2 + /omega/^2)/2. |
+| D87.E1b | exact | symbolic | yes | E87.1: (sigma1 sigma2)^2 = ((/S/^2 - /omega/^2)/4)^2; hence sigma1 +- sigma2 = max/min(/S/, /omega/) and g = min(W_k, 1/W_k). |
+| D87.E1n | exact | numeric | no | E87.1 numeric witness on 1e5 random matrices. |
+| D87.E2 | exact | paper | no | E87.2: for incompressible irrotational strain in 3-D, g <= 1/3, equality for diag(2,-1,-1); so g* in (1/3, 1) separates irrotational strain from shear-dominated motion. |
+| D87.E2n | exact | numeric | no | E87.2 numeric witness: max g over 2e5 random symmetric traceless 3x3 below 1/3. |
+| D87.E3 | exact | numeric | no | E87.3: with v_x = 0 the right singular vector's tilt from the cross-layer normal satisfies cos 2 theta = g. |
+| D87.E4 | exact | numeric | no | E87.4: sqrt(2 S:S) == /dU/dy/ and g == 1 (0 at dU/dy = 0) bit for bit for parallel gradients. |
+| D87.E5 | exact | symbolic | yes | E87.5: fillet limit of the area-weighted traction at a sharp convex corner is (1/d) int s f ds (wall term dropped). |
+| D87.E6 | exact | paper | no | E87.6: adding a finite bound never lengthens the harmonic combination; hence l_PT2 <= l_B on chords with walls at both ends, on a fixed state. |
+| D87.R1 | exact | numeric | no | R1: PT2 on the 1-D chord of the parallel rows (field owner rule, carried traction, area Jacobian with cap, stream test, bounds), with the driver's crossing-node rule copied as a 1-D numerical rule at the first node past a stress zero (D87 §15.1), is bit-identical to the driver's l with equal owners on 29 of 29 row-grids. Without that rule, the field rule differs from the driver at one node on CP1 n601 and CP2 n301. |
+| D87.R2 | exact | numeric | no | R2: PT2 equals march.geometry with sigma.edges(anchor='lobe') bit for bit on six witness profiles, each with a model-stress forcing f that exercises the momentum-quiet test (rev 1); a witness, not the drivers' states. |
+| D87.W1 | exact | numeric | no | W1: 2-D extrusions of a two-wall channel and KKH CP1: column l agrees with the driver within rounding of the ray quadrature. |
+| D87.W2 | conditional | numeric | no | W2: thin layers (wake in co-flow, plate layer, mixing layer r 0.6): max /l_2D - l_1D//max l_1D at eps 0.02 below 0.4%, falling about as eps^2. |
+| D87.W3a | exact | numeric | no | W3: on the synthetic step (4287 nodes) l is finite and >= 0 everywhere and order-independent. |
+| D87.W3b | exact | numeric | no | W3: l_PT2 <= l_B on every node whose chord ends at walls on both sides. |
+| D87.A1 | assumption |  | no | A87.1 (#124): a not-shear-dominated, momentum-quiet chord stretch is a stream (reading A). |
+| D87.A2 | assumption |  | no | A87.2 (#125): non-roots take the cross-layer direction of the nearest root. |
+| D87.A3 | assumption |  | no | A87.3 (#126): fillet limit at sharp convex corners, largest one-sided /tau_w/ as denominator, min(J, 1). |
+| D87.R2f | exact | numeric | no | R2f: the three W2 analytic columns at eps 0.04 with the physical forcing f = u u_x + v u_y: PT2's 1-D chord reading equals the lobe march bit for bit. |
+| D87.W4 | exact | numeric | no | W4/W3: with the lexicographic nearest-root tie rule, l is bit-identical when the root tree is built in other orders (wake with ties; synthetic step). |
+| D87.W4b | exact | numeric | no | W4b: on a lattice of roots with exact 4-way ties, the lexicographic tie rule makes the selected root independent of the tree order (0 of 100 points), while the no-rule control does not (83 of 100). |
+| D87.C1 | exact | numeric | no | C1: with mesh vertices taken as corners, the share of near-wall points of a faceted cylinder lying in a vertex fan does not fall with refinement (32-512 facets); the rejected fork A does not converge. |
+
+## D88
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D88.E1 | exact | paper | no | E88.1-E88.2: at equal Re_tau, lambda_model/lambda_data = (U_b,data+/U_b,model+)^2 and dU_b+ = 2 int_0^1 dU+(eta)(1-eta) d eta, split exactly over any partition of [0,1]. |
+| D88.E3 | exact | paper | no | E88.3-E88.4: to first order dlambda/lambda = -2 dU_b+/U_b+; a pure overlap slope difference with matched outer defect carries the top-of-overlap offset into the outer region (weight (1-0.15)^2 = 0.7225), so dU_b+ grows by Delta(1/kappa) per e-fold of Re_tau. |
+| D88.A88.1 | assumption |  | no | A88.1: kappa 0.401 is the pipe's overlap slope at every Re_tau. |
+| D88.A88.2 | assumption |  | no | A88.2: the damping gives the pipe's additive constant at every Re_tau. |
+| D88.A88.3 | assumption |  | no | A88.3: the outer factor (1-eta)^(p+q) is Re-independent and right. |
+| D88.A88.4 | assumption |  | no | A88.4: the c1 core gives the right centreline. |
+| D88.A88.5 | assumption |  | no | A88.5: the Superpipe is hydraulically smooth at every survey. |
+| D88.A88.6 | assumption |  | no | A88.6: the Superpipe lambda and u_tau are a correct smooth-pipe target. |
+| D88.A88.7 | assumption |  | no | A88.7: the 1-D pipe solve is converged. |
+| D88.O1 | observation |  | yes | T5: Superpipe lambda (ln-interpolated) over pipe DNS lambda at Re_tau 12054.6, minus 1 (%). |
+| D88.O2 | observation |  | yes | T5 (REV 1 block): Superpipe lambda ln-interpolated between the bracketing surveys 8 and 9, over pipe DNS lambda at Re_tau 6007.9, minus 1 (%). The rev-0 pairing 9-10 (an extrapolation) gave +5.01%, withdrawn. |
+| D88.O3 | observation |  | yes | T3: mean overlap slope difference b (c1 minus Superpipe) over the 12 headline surveys. |
+| D88.O4 | observation |  | yes | T3: trend of the Superpipe windowed kappa over all 12 headline surveys including survey 26 (flagged rough), per decade of Re_tau; without 26 it exceeds 0.01 (D88 §2.3), so R1' is open. |
+| D88.O5 | observation |  | yes | T5': Superpipe survey 12 minus DNS 12000 in U+ at y+ 50 (buffer agrees). |
+| D88.O6 | observation |  | yes | T3 (REV 1 block): trend of the Superpipe windowed kappa over headline surveys 12-21 (rough-flagged surveys excluded), per decade of Re_tau; above the frozen 0.01, so R1' is open. |
+
+## D89
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D89.E1 | exact | symbolic | yes | E89.1: scalar nu_t (Boussinesq) in a duct with V = W = 0 gives R_yy - R_zz = R_yz = 0: no secondary flow of the second kind. |
+| D89.E2 | exact | symbolic | yes | E89.2: in parallel shear every quadratic term (T2, T3, T4) is diagonal, so R_xy and every parallel or thin-layer row is unchanged. |
+| D89.E3 | exact | symbolic | yes | E89.3: in a thin 3-D layer the shear-stress vector of 2S, T2, T3, T4 and two cubic terms is parallel to the gradient; no local tensor function gives stress-direction lag. |
+| D89.E4 | exact | symbolic | yes | E89.4: duct forcing of T2, T3, T4 has weights 1/2, 1/4, -1/4 of one pattern; it depends only on 2c2 + c3 - c4. |
+| D89.E6 | exact | symbolic | yes | E89.6: Q = S^2 - (1/2) tr(S^2) I vanishes on the plane of every planar flow and forces the duct as T3 does. (Superseded for compressible flow by E89.6r: Q is not zero on the plane when div U != 0.) |
+| D89.E6r | exact | symbolic | yes | E89.6r: adj(S) vanishes on the plane of every planar flow, compressible or not, and equals Q when tr S = 0. |
+| D89.A1 | assumption |  | no | A89.1 (revision 1): the 3-D part of the stress is c_q (nu_t//S/) adj(S) with nu_t from PT2. |
+| D89.A2 | assumption |  | no | A89.2 (revision 1): one constant c_q, fitted on the channel by the rule committed at 36248a5 (calibrated, not measured). |
+| D89.A3 | assumption |  | no | A89.3: Q (strain only) chosen over T4 (rotation). |
+| D89.A4 | assumption |  | no | A89.4: ownership, tau_hat and length in the duct cross-section are PT2's. |
+| D89.O1 | observation |  | yes | c_q central value: window 0.2-0.7 mean at Re_tau 550 (Hoyas-Jimenez). |
+| D89.O2 | observation |  | yes | c_q interval upper end: near-wall window 30 <= y+ <= 0.2h at Re_tau 550. |
 
 ## wake_proof
 

@@ -46,11 +46,12 @@ instructions are byte-identical. Agents: `turbmom-discriminator` (DESIGN/HUNT), 
 Read `reports/turbmom_ops/orchestration.md` for the shared assignment, handoff, integration and replay workflow.
 
 ## Launch
-- Owner setting (2026-12-10, confirmed 2026-12-11): every session other than the coordinator runs on model `opus`
-  with effort `medium` (pass both to `create_session`, and to the Agent tool for subagents). That covers line
-  leads, research children, and anything a lead starts below itself. Only the coordinator runs on a stronger
-  model, because it holds the judging and the final read of every result. After launching a lead, check with
-  `get_session` that it reports `opus`.
+- Owner setting (2026-12-20, replaces 2026-12-10/11): to lower usage, every session other than the coordinator
+  runs on model `sonnet` (pass it to `create_session`, and to the Agent tool for subagents: judge, referee,
+  verifier, prior-art, inventor, scout, discriminator). Standing exception (owner, 2026-12-20): the judge and the
+  referee stay on `opus`. Any other task that is extremely difficult or needs `opus` gets it only after the owner
+  says yes for that task; ask first. The coordinator itself runs on `opus`. At most three helper sessions run at once (owner,
+  2026-12-20). After launching, check with `get_session` that it reports the model asked for.
 - Fetch and check for overlapping assignments using the shared runbook. Publish the reservation before launch.
   With `create_session`, set `source_url` to the repo and `source_revision` to the pushed assignment SHA. Set
   `outcome_branch` to the assigned branch (`research/turbmom-rNN` for a new numbered result),

@@ -1,0 +1,6 @@
+R118 §3.5 round wake, S band 0.27-0.68. c1 and S-A never-seen; k-w 2006 calibration-unverified.
+Path (similarity only) chosen with R62's outcomes known (disclosed, R118 §3.5).
+column        S n1001     S n2001  | conv | lvl diff | last-iterate min/max (if not converged) | verdict
+principle-c1     0.0381      0.0381  | Y    |   0.010% | - | FAIL(band)
+k-w 2006        50.0000     50.0000  | Y    |   0.000% | - | FAIL(band)
+S-A             50.0000     50.0000  | N    |   0.000% | [50, 50] [50, 50] | FAIL(not converged)

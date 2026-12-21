@@ -1,0 +1,129 @@
+R118 §3.1 ZPG boundary layer beyond the bar. err = C_f,model/C_f,target - 1 (%). One march per column and level
+from Schlatter-Orlu Re_theta 677; END 250000, YMAX 7.5e+06. For marches the two-level check is the only numerical check.
+Bands: Sillero +-3% (DNS), Eitel-Amor +-5% (LES), HRTF +-3% (README; u_tau probably log-law fitted), Nagib +-1.5%.
+Classes: Int = Re_theta <= 4142 (bar ZPG range +2%); Hd otherwise. k-w on Nagib: calibration-unverified.
+  march principle-c1 N  640 DX 0.010: Re_theta reached 250019
+  march principle-c1 N 1280 DX 0.005: Re_theta reached 250006
+  march k-w 2006     N  640 DX 0.010: Re_theta reached 250016
+  march k-w 2006     N 1280 DX 0.005: Re_theta reached 250012
+  march S-A          N  640 DX 0.010: Re_theta reached 250019
+  march S-A          N 1280 DX 0.005: Re_theta reached 250005
+
+Sillero target check: C_f = 2/U+max^2 vs 2 u_tau,code^2 (flag if > 0.6%):
+  Re_theta 4000: 0.0030307 vs 0.0030420  +0.37%
+  Re_theta 4500: 0.0029330 vs 0.0029491  +0.55%
+  Re_theta 5000: 0.0028572 vs 0.0028728  +0.55%
+  Re_theta 5500: 0.0027944 vs 0.0027975  +0.11%
+  Re_theta 6000: 0.0027466 vs 0.0027528  +0.23%
+  Re_theta 6500: 0.0027068 vs 0.0027085  +0.06%
+
+principle-c1
+ set        station          Re_theta  Cf target | err base  err fine | lvl diff | conv | class | verdict
+ sillero    4000               4000.0 0.0030307 |    -1.67     -1.70 |   0.030% | Y    | Int   | PASS
+ sillero    4500               4500.0 0.0029330 |    -0.64     -0.67 |   0.030% | Y    | Hd    | PASS
+ sillero    5000               5000.0 0.0028572 |    -0.01     -0.04 |   0.030% | Y    | Hd    | PASS
+ sillero    5500               5500.0 0.0027944 |    +0.44     +0.41 |   0.030% | Y    | Hd    | PASS
+ sillero    6000               6000.0 0.0027466 |    +0.55     +0.52 |   0.030% | Y    | Hd    | PASS
+ sillero    6500               6500.0 0.0027068 |    +0.55     +0.52 |   0.031% | Y    | Hd    | PASS
+ eitelamor  1375.8             1375.8 0.0040024 |    -7.40     -7.41 |   0.015% | Y    | Int   | FAIL(band)
+ eitelamor  2240.6             2240.6 0.0035140 |    -4.90     -4.93 |   0.024% | Y    | Int   | PASS
+ eitelamor  3014.2             3014.2 0.0032527 |    -3.20     -3.23 |   0.028% | Y    | Int   | PASS
+ eitelamor  3739.2             3739.2 0.0030845 |    -2.12     -2.15 |   0.030% | Y    | Int   | PASS
+ eitelamor  4427.9             4427.9 0.0029580 |    -1.18     -1.21 |   0.030% | Y    | Hd    | PASS
+ eitelamor  5095.3             5095.3 0.0028718 |    -0.87     -0.90 |   0.030% | Y    | Hd    | PASS
+ eitelamor  5746.1             5746.1 0.0028033 |    -0.69     -0.72 |   0.031% | Y    | Hd    | PASS
+ eitelamor  6381.0             6381.0 0.0027464 |    -0.57     -0.60 |   0.030% | Y    | Hd    | PASS
+ eitelamor  7000.8             7000.8 0.0026956 |    -0.39     -0.42 |   0.030% | Y    | Hd    | PASS
+ eitelamor  7603.1             7603.1 0.0026533 |    -0.30     -0.33 |   0.030% | Y    | Hd    | PASS
+ eitelamor  8183.2             8183.2 0.0026234 |    -0.48     -0.51 |   0.030% | Y    | Hd    | PASS
+ hrtf       NSTAP 8402         8402.1 0.0026178 |    -0.74     -0.77 |   0.031% | Y    | Hd    | PASS
+ hrtf       NSTAP 15121       15121.0 0.0023602 |    -0.55     -0.59 |   0.037% | Y    | Hd    | PASS
+ hrtf       NSTAP 26884       26884.0 0.0021432 |    -0.33     -0.37 |   0.048% | Y    | Hd    | PASS
+ hrtf       NSTAP 46732       46732.0 0.0019616 |    -0.12     -0.19 |   0.062% | Y    | Hd    | PASS
+ hrtf       NSTAP 80579       80579.0 0.0018044 |    +0.02     -0.04 |   0.061% | Y    | Hd    | PASS
+ hrtf       NSTAP 133040     133040.0 0.0016759 |    +0.13     +0.07 |   0.060% | Y    | Hd    | PASS
+ hrtf       NSTAP 234670     234670.0 0.0015462 |    +0.24     +0.18 |   0.057% | Y    | Hd    | PASS
+ hrtf       Pitot 9378         9377.8 0.0025665 |    -0.70     -0.73 |   0.030% | Y    | Hd    | PASS
+ hrtf       Pitot 15974       15974.0 0.0023382 |    -0.53     -0.57 |   0.038% | Y    | Hd    | PASS
+ hrtf       Pitot 28444       28444.0 0.0021236 |    -0.31     -0.36 |   0.050% | Y    | Hd    | PASS
+ hrtf       Pitot 50696       50696.0 0.0019369 |    -0.10     -0.17 |   0.062% | Y    | Hd    | PASS
+ hrtf       Pitot 90569       90569.0 0.0017732 |    +0.05     -0.01 |   0.063% | Y    | Hd    | PASS
+ hrtf       Pitot 147330     147330.0 0.0016514 |    +0.15     +0.09 |   0.060% | Y    | Hd    | PASS
+ hrtf       Pitot 223280     223280.0 0.0015570 |    +0.22     +0.17 |   0.057% | Y    | Hd    | PASS
+ nagib      15000             15000.0 0.0023508 |    -0.02     -0.05 |   0.035% | Y    | Hd    | PASS
+ nagib      27000             27000.0 0.0021222 |    +0.59     +0.54 |   0.048% | Y    | Hd    | PASS
+ nagib      50000             50000.0 0.0019166 |    +1.17     +1.10 |   0.061% | Y    | Hd    | PASS
+
+k-w 2006
+ set        station          Re_theta  Cf target | err base  err fine | lvl diff | conv | class | verdict
+ sillero    4000               4000.0 0.0030307 |    +2.88     +2.88 |   0.004% | Y    | Int   | PASS
+ sillero    4500               4500.0 0.0029330 |    +3.79     +3.79 |   0.004% | Y    | Hd    | FAIL(band)
+ sillero    5000               5000.0 0.0028572 |    +4.31     +4.31 |   0.004% | Y    | Hd    | FAIL(band)
+ sillero    5500               5500.0 0.0027944 |    +4.65     +4.64 |   0.004% | Y    | Hd    | FAIL(band)
+ sillero    6000               6000.0 0.0027466 |    +4.66     +4.65 |   0.004% | Y    | Hd    | FAIL(band)
+ sillero    6500               6500.0 0.0027068 |    +4.56     +4.55 |   0.004% | Y    | Hd    | FAIL(band)
+ eitelamor  1375.8             1375.8 0.0040024 |    -3.71     -3.81 |   0.097% | Y    | Int   | PASS
+ eitelamor  2240.6             2240.6 0.0035140 |    -0.03     -0.05 |   0.026% | Y    | Int   | PASS
+ eitelamor  3014.2             3014.2 0.0032527 |    +1.62     +1.61 |   0.009% | Y    | Int   | PASS
+ eitelamor  3739.2             3739.2 0.0030845 |    +2.50     +2.49 |   0.005% | Y    | Int   | PASS
+ eitelamor  4427.9             4427.9 0.0029580 |    +3.25     +3.25 |   0.004% | Y    | Hd    | PASS
+ eitelamor  5095.3             5095.3 0.0028718 |    +3.39     +3.38 |   0.004% | Y    | Hd    | PASS
+ eitelamor  5746.1             5746.1 0.0028033 |    +3.42     +3.41 |   0.004% | Y    | Hd    | PASS
+ eitelamor  6381.0             6381.0 0.0027464 |    +3.42     +3.41 |   0.004% | Y    | Hd    | PASS
+ eitelamor  7000.8             7000.8 0.0026956 |    +3.50     +3.50 |   0.005% | Y    | Hd    | PASS
+ eitelamor  7603.1             7603.1 0.0026533 |    +3.51     +3.50 |   0.005% | Y    | Hd    | PASS
+ eitelamor  8183.2             8183.2 0.0026234 |    +3.25     +3.24 |   0.005% | Y    | Hd    | PASS
+ hrtf       NSTAP 8402         8402.1 0.0026178 |    +2.96     +2.95 |   0.005% | Y    | Hd    | PASS
+ hrtf       NSTAP 15121       15121.0 0.0023602 |    +2.74     +2.73 |   0.006% | Y    | Hd    | PASS
+ hrtf       NSTAP 26884       26884.0 0.0021432 |    +2.68     +2.68 |   0.006% | Y    | Hd    | PASS
+ hrtf       NSTAP 46732       46732.0 0.0019616 |    +2.70     +2.69 |   0.007% | Y    | Hd    | PASS
+ hrtf       NSTAP 80579       80579.0 0.0018044 |    +2.75     +2.74 |   0.008% | Y    | Hd    | PASS
+ hrtf       NSTAP 133040     133040.0 0.0016759 |    +2.80     +2.79 |   0.008% | Y    | Hd    | PASS
+ hrtf       NSTAP 234670     234670.0 0.0015462 |    +2.86     +2.85 |   0.009% | Y    | Hd    | PASS
+ hrtf       Pitot 9378         9377.8 0.0025665 |    +2.89     +2.89 |   0.005% | Y    | Hd    | PASS
+ hrtf       Pitot 15974       15974.0 0.0023382 |    +2.72     +2.72 |   0.006% | Y    | Hd    | PASS
+ hrtf       Pitot 28444       28444.0 0.0021236 |    +2.68     +2.67 |   0.006% | Y    | Hd    | PASS
+ hrtf       Pitot 50696       50696.0 0.0019369 |    +2.70     +2.70 |   0.007% | Y    | Hd    | PASS
+ hrtf       Pitot 90569       90569.0 0.0017732 |    +2.76     +2.75 |   0.008% | Y    | Hd    | PASS
+ hrtf       Pitot 147330     147330.0 0.0016514 |    +2.81     +2.80 |   0.008% | Y    | Hd    | PASS
+ hrtf       Pitot 223280     223280.0 0.0015570 |    +2.85     +2.84 |   0.008% | Y    | Hd    | PASS
+ nagib      15000             15000.0 0.0023508 |    +3.29     +3.29 |   0.006% | Y    | Hd    | FAIL(band)
+ nagib      27000             27000.0 0.0021222 |    +3.63     +3.62 |   0.006% | Y    | Hd    | FAIL(band)
+ nagib      50000             50000.0 0.0019166 |    +4.01     +4.01 |   0.007% | Y    | Hd    | FAIL(band)
+
+S-A
+ set        station          Re_theta  Cf target | err base  err fine | lvl diff | conv | class | verdict
+ sillero    4000               4000.0 0.0030307 |    +1.42     +0.64 |   0.768% | Y    | Int   | PASS
+ sillero    4500               4500.0 0.0029330 |    +2.87     +1.87 |   0.971% | Y    | Hd    | PASS
+ sillero    5000               5000.0 0.0028572 |    +3.92     +2.72 |   1.150% | Y    | Hd    | PASS
+ sillero    5500               5500.0 0.0027944 |    +4.76     +3.37 |   1.332% | Y    | Hd    | FAIL(band)
+ sillero    6000               6000.0 0.0027466 |    +5.27     +3.67 |   1.517% | Y    | Hd    | FAIL(band)
+ sillero    6500               6500.0 0.0027068 |    +5.64     +3.84 |   1.701% | Y    | Hd    | FAIL(band)
+ eitelamor  1375.8             1375.8 0.0040024 |    -6.93     -7.07 |   0.156% | Y    | Int   | FAIL(band)
+ eitelamor  2240.6             2240.6 0.0035140 |    -3.42     -3.65 |   0.247% | Y    | Int   | PASS
+ eitelamor  3014.2             3014.2 0.0032527 |    -0.96     -1.30 |   0.338% | Y    | Int   | PASS
+ eitelamor  3739.2             3739.2 0.0030845 |    +0.74     +0.04 |   0.695% | Y    | Int   | PASS
+ eitelamor  4427.9             4427.9 0.0029580 |    +2.26     +1.29 |   0.946% | Y    | Hd    | PASS
+ eitelamor  5095.3             5095.3 0.0028718 |    +3.10     +1.88 |   1.184% | Y    | Hd    | PASS
+ eitelamor  5746.1             5746.1 0.0028033 |    +3.77     +2.30 |   1.423% | Y    | Hd    | PASS
+ eitelamor  6381.0             6381.0 0.0027464 |    +4.38     +2.65 |   1.657% | Y    | Hd    | PASS
+ eitelamor  7000.8             7000.8 0.0026956 |    +5.02     +3.04 |   1.883% | Y    | Hd    | PASS
+ eitelamor  7603.1             7603.1 0.0026533 |    +5.55     +3.34 |   2.097% | Y    | Hd    | FAIL(levels differ)
+ eitelamor  8183.2             8183.2 0.0026234 |    +5.77     +3.34 |   2.299% | Y    | Hd    | FAIL(levels differ)
+ hrtf       NSTAP 8402         8402.1 0.0026178 |    +5.65     +3.15 |   2.374% | Y    | Hd    | FAIL(levels differ)
+ hrtf       NSTAP 15121       15121.0 0.0023602 |   +10.13     +5.44 |   4.262% | Y    | Hd    | FAIL(levels differ)
+ hrtf       NSTAP 26884       26884.0 0.0021432 |   +16.21     +8.98 |   6.226% | Y    | Hd    | FAIL(levels differ)
+ hrtf       NSTAP 46732       46732.0 0.0019616 |   +23.55    +13.88 |   7.826% | Y    | Hd    | FAIL(levels differ)
+ hrtf       NSTAP 80579       80579.0 0.0018044 |   +29.28    +20.18 |   7.037% | Y    | Hd    | FAIL(levels differ)
+ hrtf       NSTAP 133040     133040.0 0.0016759 |   +33.59    +26.05 |   5.644% | Y    | Hd    | FAIL(levels differ)
+ hrtf       NSTAP 234670     234670.0 0.0015462 |   +37.17    +30.93 |   4.546% | Y    | Hd    | FAIL(levels differ)
+ hrtf       Pitot 9378         9377.8 0.0025665 |    +6.36     +3.49 |   2.697% | Y    | Hd    | FAIL(levels differ)
+ hrtf       Pitot 15974       15974.0 0.0023382 |   +10.63     +5.71 |   4.451% | Y    | Hd    | FAIL(levels differ)
+ hrtf       Pitot 28444       28444.0 0.0021236 |   +16.90     +9.40 |   6.408% | Y    | Hd    | FAIL(levels differ)
+ hrtf       Pitot 50696       50696.0 0.0019369 |   +24.67    +14.73 |   7.974% | Y    | Hd    | FAIL(levels differ)
+ hrtf       Pitot 90569       90569.0 0.0017732 |   +30.36    +21.69 |   6.649% | Y    | Hd    | FAIL(levels differ)
+ hrtf       Pitot 147330     147330.0 0.0016514 |   +34.34    +26.94 |   5.510% | Y    | Hd    | FAIL(levels differ)
+ hrtf       Pitot 223280     223280.0 0.0015570 |   +36.90    +30.53 |   4.653% | Y    | Hd    | FAIL(levels differ)
+ nagib      15000             15000.0 0.0023508 |   +10.65     +5.96 |   4.235% | Y    | Hd    | FAIL(levels differ)
+ nagib      27000             27000.0 0.0021222 |   +17.33    +10.01 |   6.240% | Y    | Hd    | FAIL(levels differ)
+ nagib      50000             50000.0 0.0019166 |   +26.07    +16.05 |   7.954% | Y    | Hd    | FAIL(levels differ)

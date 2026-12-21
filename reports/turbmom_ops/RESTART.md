@@ -1,6 +1,67 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+**2026-12-21 04:50 UTC: owner decision, 2-D fully benchmarked before any 3-D.**
+
+Order:
+1. SU2 baselines reproduce NASA TMR in 2-D: flat plate (done), 2-D bump (gate running), hump and NACA 4412 (helper `claude/3d-baselines`, plan first).
+2. rans2d vs SU2 flat-plate gap (12.9%) explained (helper `claude/pt2-implement`).
+3. PT2 SU2 vs 1-D march gap on the plate (−2.9%, 12.8% near the inlet) explained.
+4. v8: every 2-D row re-scored in SU2.
+5. P87c blind separated rows (owner's go).
+
+Paused: the 3-D bump runs and the D89 duct implementation. D89 (principle-pt2q) stays FROZEN at f521ae8 for later. Survey of 3-D flows: `survey_3d_flows_2026-12-20.md`.
+Owner decision 2026-12-21: one k-ω ZPG rerun in v8 at a 60000-iteration cap, declared on the v8 branch before it runs; G2 only if G1 converges; a second failure is recorded as unconverged, no further retry.
+
 **2026-12-18 22:35 UTC: helper claude/harness-fixes-1218.** Architecture docs follow today's owner decisions (frozen set, SU2 solver of record, 1-D/2-D/3-D, second opinion removed). Judge AUDIT of F8 and of the v6 scoring change: both UPHELD WITH LIMITS (judge/f8_convention_audit.md, judge/v6_scoring_audit.md); text fixes applied, scorer unchanged. Owed to the coordinator (scorer side): owner_switch has no end condition if the R116 replay fails; tests/test_progress.py 5 failures; planner.md labels v6 as 'reading of Result 113'; progress.py text 'corrected inflow ... for every model' (K columns are F8-off); bar does not separate calibration rows. Prior art D85 part A: N2 (Baldwin–Lomax is the published field-quantity form). Fifteenth strategy review written.
+
+**2026-12-20 17:25 UTC: owner setting on models; D87 and R119 merged.**
+
+Models: from now on, helper sessions and subagents run on `sonnet`. `opus` needs the owner's yes for each task. At most three helpers at once. The two role skills are updated.
+
+- D87 merged. Judge rev 2: SOUND WITH LIMITS. Referee: CONCUR WITH ADDITIONS. §15 additions made. The rule is version `principle-pt2`; it reduces to the lobe version L, not to the scored c1. Predictions are frozen in §15.3.
+- R119 merged, PROVISIONAL. AUDIT: upheld with limits.
+  - The textbook baseline passes 17/60 rows (Eitel-Amor 7/7, Superpipe 10/12).
+  - By the frozen rule, c1 beats it: 33 against 17. c1's side had been seen, and most of the lead comes from HRTF.
+  - Owed before PASS: the referee.
+
+Sessions:
+- D87, R119 and D88: archived.
+- Rkein WIP: being pushed.
+- v8: being restarted on `sonnet`.
+
+**2026-12-20 17:05 UTC: D88 closed (SOUND WITH LIMITS, merged); sessions cut back (owner: too many).**
+
+D88, the Superpipe diagnosis:
+- Firm: numerics are not the cause. c1 sits +0.8 to +1.4% from the pipe DNS at Re_τ 6008 and 12055.
+- Post hoc: the Superpipe λ sits +4.4% ± 1.2% and +4.35% ± 1.0% above that DNS, at y⁺ ≥ 100.
+- Still open: R1, R1′, R5b and R4. R118 stands.
+- Owed: the after-stage novelty check, and independent high-Re friction data (Hi-Reff, CICLoPE).
+- Judge reports: `judge/D88_derivation.md` and `judge/D88_derivation_rev1.md`.
+
+Sessions:
+- The owner cap is at most three helper sessions at once.
+- Rkein march convergence is paused (WIP on `claude/rkein-march-convergence`).
+- Running: D87 (rev 2 with the judge), R119 (solving) and v8.
+
+**2026-12-20 16:40 UTC: D87 judged UNSOUND (rev 0); three helpers started (owner-approved).** D87: the algebra holds, but the operator is not unique (nearest-root ties depend on order). Text and code disagree in two places, R2 skipped the momentum-quiet test, the corner τ̂ is singular, and the result depends on the domain cut. PT2 reproduces the lobe version L, not scored c1 (T); I recommended to the owner that it be named as its own version. Corrections were sent to the session.
+
+New helpers:
+- D88, Superpipe diagnosis, paper or data only (`claude/d88-superpipe-diagnosis`).
+- Rkein APG march convergence, numerics behind an option (`claude/rkein-march-convergence`).
+- R119, the textbook mixing-length baseline on R118's rows; reservation and GATE first (`claude/r119-baseline-r118-rows`).
+
+**2026-12-20 15:35 UTC: D87 started, the Principle's 2-D/3-D field form (owner request).** It continues D85's open items: item 7a off the chord, the reading A/B fork, τ̂ off the wall-normal line, ownership versus nearest wall, |S|, and the chord direction. It builds on D86's lobe-end edge. The aim is a unique l at every point of any state, bit-identical to 1-D, and implementable in SU2 (v8 `principle_su2_port.md`). Failing on accuracy is acceptable; being undefined is not. Earlier work it rests on: D39, D42, D43 (negatives), D85, D86, prior art `principle_2d_tensor_form_before.md` (field generalisation N0, Baldwin & Lomax 1978). Helper session on `claude/d87-principle-2d-field`. The judge reviews in DERIVATION mode when the draft is ready.
+
+**2026-12-20 15:55 UTC: R118 verified PASS (not bar-moving).** In-house interim reading, never-seen rows outside the bar.
+- Passes: c1 33/57, k-ω 25/44, S-A 19/53. The columns' rows differ, so this is no ranking.
+- Blind rows: c1 5/5 on Sillero. That is not out-of-sample for c1's C_f curve, because R77's march already brackets the range. k-ω 4/9; S-A 2/5, which depends on resolution.
+- c1 fails Superpipe (−3.3 to −5.8%) and the round wake. Rkein is not passed in any column, and most of its rows are not two-level resolved.
+- Checks: judge upheld with limits, referee CONCUR WITH ADDITIONS (§15), replay byte-identical.
+- Owed: the Superpipe c1 shortfall and the Rkein march convergence are the clearest new failure rows for the frozen set.
+
+**2026-12-20 14:15 UTC: I27 KILLED; thin-bubble measure check reads ARTEFACT (both screen-grade, merged from `claude/i27-screen`).** Solver validated on the tanh layer: R_t 1.313–1.318 against 1.315. With the measured ν_t, all 364 two-grid-verified saddles are convective. The sharp lips come closest (−0.044); the smooth bubbles come no closer than −0.099. The kill holds however the 245 undetermined stations are read. Measure check: D > 1.5 on 3 of 5 flows, and conv-div's ratio_l is in band. But ratio_θ is 0.38–0.71 on all five flows, and none reaches WMM's C_δω of 0.16. So the measures disagree on how slow and in what order, but every one reads below canonical. The thin tier needs a measure-specific target before any line aims at it.
+
+**2026-12-20 13:20 UTC: R118 frozen; I27 screen started.** R118 re-GATE at 959aded6: FROZEN WITH LIMITS (`judge/R118_gate_rev1.md`); the R118 session was told to solve, carrying limits 1-4. Owner approved I27's first kill screen (P1-P5 from the charter) plus the thin-bubble growth-measure check (scout anomaly 1). Helper session on `claude/i27-screen`, sketch lane, screen-grade, with predictions committed before computing. Still in flight: v8 SU2 wall rows.
 
 **2026-12-19 10:20 UTC: separated-layer evidence complete (screen-grade).** Xiao re-extracted near detachment (derived_near.npz; derived.npz unchanged); with Xiao the upstream screen reads SET EARLY IN THE LAYER at n 33 (+0.32/+0.29) and all four near-detachment candidates are KILLED at n 25-29. Prior art AFTER (N2; the implication 'a turbulence quantity must be carried' is N1, Johnson & King 1985, Simpson 1996; transported models also mis-predict these bubbles, Rumsey 2009, Coleman et al. 2018). The foundation question for separated rows goes to the owner.
 
@@ -207,6 +268,14 @@ audit and replay, then the owner notice and the second-opinion prompt; R114 tabl
 Read this to resume the research from where it stands. The parent session updates it after every result.
 
 **Current state: read [HANDOVER.md](HANDOVER.md) first (2026-12-13).** The sections below are the running log; the opening sections date from 2026-12-10 and are superseded where they differ.
+
+
+**Coordinator note, 2026-12-20 20:45 UTC.**
+- Merged today: Rkein convergence (20ccd42), with the U_e smoothing option off by default; R120, the Rkein re-score (e962ffc, provisional), where each column passes 1/11 with numerics resolved, so the failure is physics.
+- CI machine-class fixes (a81b1d5).
+- Running: v8 SU2 wall rows (session …rFAbFae; ZPG and 3-D phases left) and principle-pt2 (session …sqVwwq; channel passes P87b1-3, flat plate running).
+- Owner to delete claude/frozen-run-alt and claude/baseline-verification on GitHub; the proxy refused this session's delete. Nothing unique is on them except checkpoint files.
+- Strategy review 21 written; next review at about 00:44.
 
 ## LRA-T checkpoint, 2026-12-15 06:07 UTC (overnight; owner away until ~12:00 UTC; supersedes the 05:28 one below)
 - **Step 5′ decided (DERIV 9.12 step 5′ READING).**

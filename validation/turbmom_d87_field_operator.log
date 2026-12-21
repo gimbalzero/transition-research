@@ -1,0 +1,66 @@
+PART E: exact consequences
+E1  |S|^2 = 4*a**2 + 4*s**2, |omega|^2 = 4*r**2
+E1  sigma1^2 + sigma2^2 - (|S|^2 + |omega|^2)/2 = 0
+E1  (sigma1 sigma2)^2 - ((|S|^2 - |omega|^2)/4)^2 = 0
+E1  hence (sigma1 +- sigma2)^2 = (|S|^2 + |omega|^2)/2 +- ||S|^2 - |omega|^2|/2 = max^2 / min^2
+E1  numeric, 1e5 random traceless 2x2: max relative residual of both identities = 1.32e-15
+E2  family diag(2, -1, -1): g = 1/3; diag(1, -1, 0): g = 0
+E2  numeric, 2e5 random symmetric traceless 3x3: max g = 0.332607604658 (bound 1/3 = 0.333333333333)
+E2  pure shear 3x3: g = 1.0; right singular vector = [0.0, 1.0, 0.0]
+E3  A = [[u_x, u_y], [0, -u_x]]: max |cos 2theta - g| over 2e4 samples = 8.88e-16
+E3  largest tilt of a root (g >= g* = 0.6667): theta* = arccos(g*)/2 = 24.09 deg, 1/cos theta* - 1 = 0.0954
+E4  5e5 random dU/dy (1e-150 to 1e150): sqrt(2 S:S) != |dU/dy| in 0; g != 1 (0 at dU/dy = 0) in 0
+E5  fillet radius eps, area weight a(s) = (eps + s)/eps: lim tau_F = d*(2*d*f1 + 3*f0)/6; minus (1/d) int_0^d s f ds = 0
+E5  flat wall (a = 1): tau_F = tau_w + int f ds = d**2*f1/2 + d*f0 + tau_w
+E6  H(b1, b2) - H(b1, b2, b3) = b1**2*b2**2/((b1 + b2)*(b1*b2 + b1*b3 + b2*b3)) (> 0)
+
+PART R: reductions on 1-D chords
+R1  parallel rows (23 PAR on rans1d.grid, 3 KKH on two kkh_n): l_PT2 bit-identical to the driver's l (and owners equal) in 29 of 29 row-grids
+R1  KKH CP1: last node owned by the lower wall at y = 1.5577 (stress zero 1.556, mid-gap 1.0)
+R2  boundary layer      : l_PT2 == l_march(anchor lobe) bit for bit: True; chord reading ['upper stream']; quiet samples 434 of 601; max |l_lobe - l_default| / max l = 0.000e+00
+R2  wall jet            : l_PT2 == l_march(anchor lobe) bit for bit: True; chord reading ['upper stream']; quiet samples 172 of 400; max |l_lobe - l_default| / max l = 3.548e-02
+R2  wake                : l_PT2 == l_march(anchor lobe) bit for bit: True; chord reading ['upper stream (mirror)']; quiet samples 387 of 601; max |l_lobe - l_default| / max l = 0.000e+00
+R2  jet, co-flow 0.2    : l_PT2 == l_march(anchor lobe) bit for bit: True; chord reading ['upper stream (mirror)']; quiet samples 374 of 601; max |l_lobe - l_default| / max l = 0.000e+00
+R2  mixing layer r 0.6  : l_PT2 == l_march(anchor lobe) bit for bit: True; chord reading ['two streams']; quiet samples 507 of 601; max |l_lobe - l_default| / max l = 1.812e-01
+R2  mixing layer r 0.9  : l_PT2 == l_march(anchor lobe) bit for bit: True; chord reading ['two streams']; quiet samples 507 of 601; max |l_lobe - l_default| / max l = 1.812e-01
+
+PART W: the 2-D evaluator on prescribed fields
+W1  channel Re_tau 550 (two walls): 2-D column vs driver: max |dl|/max l = 1.34e-11 (traction by ray quadrature, owner by distance and validity); chords ['no stream']; borrowed directions 1
+W1  KKH CP1: 2-D column vs driver: max |dl|/max l = 2.44e-11 (traction by ray quadrature, owner by distance and validity); chords ['no stream']; borrowed directions 0
+W2  thin layers: 2-D column at x0 against the 1-D chord at x0 (same PT2 functions); eps = dDelta/dx
+W2  plane wake, co-flow  eps 0.08: max |dl|/max l = 0.0421; L1 |dl|/L1 l = 0.00315; share of nodes off by > 1% of max l = 0.0224; borrowed directions inside the layer = 11
+W2  plane wake, co-flow  eps 0.04: max |dl|/max l = 0.0123; L1 |dl|/L1 l = 0.00083; share of nodes off by > 1% of max l = 0.0075; borrowed directions inside the layer = 11
+W2  plane wake, co-flow  eps 0.02: max |dl|/max l = 0.0032; L1 |dl|/L1 l = 0.00021; share of nodes off by > 1% of max l = 0.0000; borrowed directions inside the layer = 11
+W2  flat-plate layer     eps 0.08: max |dl|/max l = 0.0045; L1 |dl|/L1 l = 0.00115; share of nodes off by > 1% of max l = 0.0000; borrowed directions inside the layer = 0
+W2  flat-plate layer     eps 0.04: max |dl|/max l = 0.0011; L1 |dl|/L1 l = 0.00030; share of nodes off by > 1% of max l = 0.0000; borrowed directions inside the layer = 0
+W2  flat-plate layer     eps 0.02: max |dl|/max l = 0.0003; L1 |dl|/L1 l = 0.00008; share of nodes off by > 1% of max l = 0.0000; borrowed directions inside the layer = 0
+W2  mixing layer r 0.6   eps 0.08: max |dl|/max l = 0.0520; L1 |dl|/L1 l = 0.02277; share of nodes off by > 1% of max l = 0.2294; borrowed directions inside the layer = 0
+W2  mixing layer r 0.6   eps 0.04: max |dl|/max l = 0.0130; L1 |dl|/L1 l = 0.00544; share of nodes off by > 1% of max l = 0.0449; borrowed directions inside the layer = 0
+W2  mixing layer r 0.6   eps 0.02: max |dl|/max l = 0.0032; L1 |dl|/L1 l = 0.00132; share of nodes off by > 1% of max l = 0.0000; borrowed directions inside the layer = 0
+R2f plane wake, co-flow  eps 0.04, f = u u_x + v u_y: l_PT2 == l_march(anchor lobe) bit for bit: True; quiet samples 176 of 401
+R2f flat-plate layer     eps 0.04, f = u u_x + v u_y: l_PT2 == l_march(anchor lobe) bit for bit: True; quiet samples 193 of 301
+R2f mixing layer r 0.6   eps 0.04, f = u u_x + v u_y: l_PT2 == l_march(anchor lobe) bit for bit: True; quiet samples 133 of 401
+W4  wake eps 0.04: borrowed nodes whose nearest roots tie with different (n, t): 1
+W4  tie rule on: root tree built in two other orders (and evaluation order permuted): bit-identical True, True
+W4  control, tie rule off (search structure's first answer), four tree orders: largest number of nodes whose l differs between orders = 0
+W4  wake eps 0.04, g* = 0.5: nodes whose l changes 0 of 401; max |dl|/max l 0.0000
+W4  wake eps 0.04, g* = 0.8: nodes whose l changes 0 of 401; max |dl|/max l 0.0000
+W4b lattice of roots, 100 query points with 4-way ties, 8 tree orders: query points whose selected root depends on the order: tie rule on 0, tie rule off (control) 83
+C1  faceted cylinder, N  32 facets, vertices as corners (rejected fork A): share of points in a vertex fan 0.180; median |tau_hat - tau_hat(continuum)|/tau_hat 0.195
+C1  faceted cylinder, N 128 facets, vertices as corners (rejected fork A): share of points in a vertex fan 0.138; median |tau_hat - tau_hat(continuum)|/tau_hat 0.091
+C1  faceted cylinder, N 512 facets, vertices as corners (rejected fork A): share of points in a vertex fan 0.152; median |tau_hat - tau_hat(continuum)|/tau_hat 0.070
+C1  continuum geometry (chosen): the foot, the curvature and corners are those of the circle; no point is a corner; tau_hat finite at 400 of 400 points
+W3  synthetic step (lip at (0, 1), floor y = 0, top wall y = 3): prescribed smooth field, no solver
+W3  4287 fluid nodes: l finite and >= 0 everywhere: True; max l = 1.1779; evaluation order permuted: bit-identical True; root tree built in another order: bit-identical True
+W3  g* = 0.5: nodes whose l changes 41 of 4287; share changed by more than 2%: 0.0091
+W3  g* = 0.8: nodes whose l changes 108 of 4287; share changed by more than 2%: 0.0247
+W3  directions: own 4203, borrowed 84
+W3  owner: valid 4217, fallback 70, corner (fillet rule) 133
+W3  chord reading 'lower stream': 56 nodes
+W3  chord reading 'no stream': 4157 nodes
+W3  chord reading 'two streams': 8 nodes
+W3  chord reading 'upper stream': 66 nodes
+W3  l = 0 (beyond an edge or no layer): 50 nodes; reading B: 42
+W3  ordering l_PT2 <= l_B on chords with wall ends on both sides (4193 nodes): violations 0
+W3  nodes where the kinematic stream test changes l (PT2 vs reading B): 38
+W3  two samplings of the field (97x49, 193x97), 613 common nodes: share agreeing within 2%: 0.942; median relative difference 0.00e+00; l = 0 on one and not the other: 3

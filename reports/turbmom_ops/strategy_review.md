@@ -3,6 +3,108 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-21, about 04:50 UTC (twenty-third entry; covers 00:50 to now)
+
+1. **Movement.** The bar and held-out score are unchanged.
+   - principle-pt2 flat plate (implementation check): two-grid change within 2% (SU2 0.55%, rans2d 1.4%). SU2 G2 against the 1-D march: −2.9% at Re_θ 4061 and up to 12.8% near the inlet, an R11 dimension mismatch for marched rows. rans2d sits 12.9% above SU2 (undiagnosed; time-boxed diagnosis running). Both SU2 grids hit maxiter with C_f(4061) flat.
+   - Main CI on 20597cb: the two lanes that failed on machine drift before (pools 1 and 7) now pass; five pools still running at 4 h.
+2. **Negatives in a row.** The 3-D bump baselines are blocked on numerics, not physics. With the frozen settings SU2's unlimited second-order schemes limit-cycle or wander, and every candidate shows a common slow force drift (about 0.9% per 1000 iterations). The selection rule was ill-posed twice (6 orders unreachable from a low residual peak; a 1e-6 drift test needing about 1e5 iterations). Coordinator amendment: JST (first in order to pass the residual test), adaptive CFL, drift < 1e-4 per 1000 iterations, fixed caps, extrapolated values labelled iteration-unconverged; judge re-gate before any scored run. Every threshold choice here was made after seeing residuals (never forces) and is disclosed.
+3. **Due for change.**
+   - The flat-plate result says the BL rows may move when re-scored in SU2 (−2.9% at the end station). v8's ZPG rows should be read with that in mind; it is a property of the march (thin-layer, lagged τ̂), to be diagnosed before any v8 BL bar reading.
+   - rans2d against SU2 (12.9%) must be explained before rans2d is used to screen any 2-D rule.
+4. **The frame.** Unchanged: blind scoring with frozen constants on the separated family (P87c) is the only route to move the bar; D89's duct is the first 3-D test and is a new-benchmark-version row.
+5. **Recommendation.** Hold P87c until the rans2d/SU2 gap is explained (P87c runs in SU2, but the march/SU2 gap on the plate is the same family of question). Ask the owner about the k-ω ZPG rerun cap (still open).
+
+**Owner notice:** no rule has moved the bar or the held-out score for ten reviews (known to the owner; direction is the owner's). Blocked states this window: 3-D bump numerics (amendment pending re-gate); k-ω ZPG G2 (owner decision on the cap).
+
+## 2026-12-21, about 00:50 UTC (twenty-second entry; covers 20:45 to now)
+
+1. **Movement.**
+   - The bar and held-out score are unchanged.
+   - Ladder v2 (owner decision): the machine-dependent wall-jet y_m/y_1/2 row is scored no value for every rule (judge GATE FROZEN WITH LIMITS). Both ladder logs now agree across machine classes, and the stale AVX2 reference is removed (4fe858d). Under v2, principle_lea's step 3 reads "does NOT beat" on both classes.
+   - Owner request: add genuinely 3-D mean flows so the paper walks 1-D, 2-D, 3-D, with baselines reproducing published solutions. Survey committed (1b84876): TMR 3-D bump (published SA/k-ω code-to-code numbers), then square/rectangular duct; Boeing 3-D bump, TMR supersonic duct, juncture flow later. The 3-D baselines helper's plan is FROZEN WITH LIMITS after three gates; its SU2 bump runs started 00:31 (a driver Re bug was found and the runs restarted; attempt 1 at CFL 50 diverged on three runs, so the frozen retry ladder is in use).
+   - D89 (principle-pt2q, coordinator, opus by the owner's yes) FROZEN at f521ae8: one added stress term c_q(ν_t/|S|)adj(S) that is exactly zero in every planar flow, with c_q = 1.88 fitted on the channel's cross-plane anisotropy (7 constants). Blind duct predictions (sign, and magnitude from three solves) against the Pirozzoli DNS. Judge UNSOUND, then SOUND WITH LIMITS; referee CONCUR WITH ADDITIONS. Exact by-products: no local function of ∇U can produce a skewed layer's stress lag (needs history or non-locality); anisotropy cannot carry free shear (D55 rev 2 stands).
+2. **Negatives in a row.** None new. D89's limits are honest negatives: the duct test cannot separate the rule from S-A-QCR (implied c_q 2.40), and the round jet moves under the new term.
+3. **Due for change.**
+   - Main CI: every push in this window cancelled the previous run (concurrency), so no main run completed since a81b1d5's pools; a0fc790 is running. The ladder step-3 machine drift is resolved by v2.
+   - v8 SU2 wall rows: S-A 3-D plate matches 2-D; k-ω ZPG 2-D G1 hit its 30000 cap unconverged and its G2 was refused by the plan (owner decision owed on a higher cap). 3-D short runs remain.
+   - principle-pt2 flat plate: SU2 G1 at 24k/30k iterations; G2 queued.
+4. **The frame.** The bar can move only through blind scoring with frozen constants: P87c (step, cylinder, NACA 4412) after the PT2 flat plate, and the separated family is the only place with room (each row 5 points; S-A and k-ω are 0/5 there). 3-D rows will be a new benchmark version and are expected to lower every column at first.
+5. **Recommendation.** Keep the order: PT2 flat plate → merge → P87c run (owner's go) → principle-pt2q implementation → duct. Decide the k-ω ZPG cap question in v8 (recommend: allow one rerun at 60000 iterations, declared before it runs, matching the pipe rows' cap).
+
+**Owner notice:** no rule has moved the bar or the held-out score for nine reviews. The owner has been told and has set the direction (2-D/3-D form, 3-D benchmark).
+
+## 2026-12-20, about 20:45 UTC (twenty-first entry; covers 16:50 to now)
+
+1. **Movement.**
+   - The bar and held-out score are unchanged.
+   - R119 is verified PASS. The textbook mixing-length baseline passes 17/60 of R118's rows, and c1 beats it by the frozen rule (33 vs 17). That win depends on HRTF and Nagib: without both, 16 vs 17. Not a ladder step.
+   - D87 (principle-pt2, the label-free 2-D/3-D form) is merged with frozen predictions (judge SOUND WITH LIMITS at rev 2, referee CONCUR WITH ADDITIONS).
+   - principle-pt2 now runs in rans2d and in SU2 (patch 0003, built). On the channel at Re_τ 550 it passes the frozen P87b checks: SU2 two-grid 0.11%, 3-D against 2-D 0.0000%, SU2 2-D against 1-D 0.033%; rans2d agrees with SU2 within 0.16%. This is a code check on a flow that is 1-D on average, not evidence for the 2-D physics. The flat plate is still running.
+2. **Negatives in a row.**
+   - R120, the owner-approved Rkein re-score with U_e smoothed (σ 4, σ 8 beside), is merged and provisional (AUDIT upheld with limits).
+     - Every station is now two-level resolved, and each column passes 1/11; the S-A pass is not distinguishable.
+     - The other 30 rows miss the ±3% band by up to about 35%.
+     - So Rkein's failure is not numerical, for any of the three closures. The rows were seen in R118: this is a re-score, not a never-seen test.
+3. **Due for change.**
+   - Main CI: the first 8-lane run (085430b) ended the timeouts on six lanes. It exposed four machine-class reproducibility failures, fixed at a81b1d5 (two AVX2 class references; two script defects corrected; `nightly_drift.md`). Pools 0 and 2 are still running at about 4 h, so a green main is not yet confirmed.
+   - Model setting (owner): helpers and subagents run on sonnet, the judge and referee on opus, at most three helpers. The three sonnet helpers so far finished their tasks at about a third of the earlier opus cost.
+4. **The frame.**
+   - What can move the never-seen count is still blind scoring with frozen constants: the D87 P87c rows (step, cylinder, NACA 4412) once PT2's flat-plate check passes, and v8 in SU2 (ZPG and 3-D phases left).
+   - Rkein is now a physics question: what history effect is missing in an out-of-equilibrium APG layer. The Superpipe offset (D88: +4.4% between facilities) stays a data question.
+5. **Recommendation.**
+   - Finish the PT2 flat plate, then put the P87c run (held-out, frozen) to the owner.
+   - Do not start new Rkein physics until R118's other failures are ranked. Rkein is one data set, and three closures of different kinds all fail it, so it may be a target-definition issue as much as a closure one: ask the prior-art agent what the literature says first.
+
+**Owner notice:** no new rule has moved the bar or the held-out score for eight reviews. The owner has been told, and the direction (the 2-D form, blind scoring) is the owner's.
+
+## 2026-12-20, about 16:50 UTC (twentieth entry; covers 12:50 to now)
+
+1. **Movement.**
+   - The bar and held-out score are unchanged.
+   - R118 is verified PASS. It is the first scoring of the frozen sets on eight data sets the constants never saw, and the result is in-house interim.
+     - c1 passes 33/57. Its blind rows pass 5/5, but they are not out-of-sample for the curve.
+     - k-ω passes 25/44 (blind 4/9). S-A passes 19/53 (blind 2/5, depending on resolution).
+     - c1 fails the Superpipe 0/12, 3.3-5.8% low and growing with Re. It also fails the round wake.
+     - No column passes Rkein: most rows are not two-level resolved.
+   - I27 is KILLED at screen grade: all 364 verified saddles are convective.
+   - The thin-bubble measure check reads ARTEFACT under its frozen rule, but every measure reads below canonical.
+2. **Negatives in a row.**
+   - I27.
+   - D87 rev 0 is UNSOUND: the operator was not unique, and the text and code disagreed. Rev 1 is under review.
+3. **Due for change.**
+   - Main CI had not been green since 2026-12-15. The last-green base had grown to 122 scripts, and two lanes hit the 340-minute limit each run. Fixed: 8 pool lanes and 3 jobs (085430b); see the lesson of today.
+   - Nothing is benched.
+4. **The frame.**
+   - The owner set the 2-D/3-D Principle as the next aim: D87 (PT2), ready for when SU2 is ready.
+   - A label-free 2-D rule reduces to the lobe version L, not to scored c1 (T), because c1's edge split is per-geometry. So the SU2 Principle will be a separate named version, principle-pt2. This was put to the owner as a recommendation.
+   - Three owner-approved helpers are running:
+     - D88, the Superpipe diagnosis;
+     - Rkein march convergence;
+     - R119, the textbook baseline on R118's rows (GATE FROZEN WITH LIMITS, solving).
+   - v8 SU2 wall rows: long runs in progress.
+5. **Recommendation.** Take D87 through the judge and the referee. Then build PT2 in rans2d and as SU2 patch 0003 together, cross-checked on the channel and the flat plate. Use D88's named assumption before proposing any versioned refit.
+
+**Owner notice:** no new rule has moved the bar or the held-out score for seven reviews. The owner has been told, and the current direction (the 2-D form, blind scoring) is the owner's.
+
+## 2026-12-20, about 12:50 UTC (nineteenth entry; covers 2026-12-19 08:50 to now)
+
+1. **Movement.** None. Work stopped from about 10:45 UTC on 2026-12-19 to 11:00 UTC on 2026-12-20 on a weekly usage
+   limit; twelve heartbeats were missed. Before the stop: the prior-art AFTER check on the separated-layer conclusion
+   (N2; the implication that a turbulence quantity must be carried is N1, Johnson & King 1985), Xiao re-extraction
+   (the young-layer level is not inherited, n 33; four near-detachment candidates killed at n 25-29), scout charter I27
+   (absolute-instability-gated coherent energy; prior art N2), and the R118 reservation (blind scoring of eight data
+   sets outside the bar) committed for GATE.
+2. **Negatives in a row.** The separated-family screens above (screen-grade). Main CI found a fault the k-ω 2006 merge
+   introduced (the TMR flat-plate check read the new kw06 files); fixed at c448a58, log unchanged.
+3. **Due for change.** Nothing benched. Open owner decision: whether to run I27's first kill screen together with a
+   check of the thin-bubble growth measure (the scout and the prior art both flag that the slow tier may be an
+   artefact of the measure).
+4. **The frame.** The only work that can move the never-seen count soon is R118 (pending GATE) and, later, v8 in SU2
+   (wall rows paused by the limit since 01a8fab).
+5. **Recommendation.** GATE R118 and run it; resume v8; put the I27 and measure-check question to the owner.
+   **Owner notice:** no new rule has moved the bar or the held-out score for six reviews.
+
 ## 2026-12-19, about 08:50 UTC (eighteenth entry; covers 04:50 to now)
 
 1. **Movement.** None. Headline, never-seen counts and held-out score unchanged. Infrastructure moved: Wilcox k-ω 2006

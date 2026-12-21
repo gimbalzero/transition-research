@@ -1,0 +1,332 @@
+[
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -10.176326249172874,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 91.125",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 6.001315582869959,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 124",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 47.41728578223054,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 178.875",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 20.148192249099985,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 243.125",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 27.83776145468686,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 310",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 29.47643939601816,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 385.5",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 36.97484669542661,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 464.25",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 61.12129456323079,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 518.875",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 44.509683544424725,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 632.75",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 28.04967766936737,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 693.125",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 61.047758476837366,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 697.875",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 9.952217326899282,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 91.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 25.770122441314804,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 124",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 53.62036908924757,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 178.875",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 32.1550126035953,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 243.125",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 40.16940745324851,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 310",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 42.03446470257344,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 385.5",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 45.27791494912652,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 464.25",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 62.874224592779136,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 518.875",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 57.007470039390014,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 632.75",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 34.156474558666886,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 693.125",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": 68.92190060056681,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 697.875",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": -15.9838623510847,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 91.125",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 10.46695816125418,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 124",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 35.39507418782062,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 178.875",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 5.3586130220909745,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 243.125",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 20.668487088047407,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 310",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 8.138711419901256,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 385.5",
+  "status": "FAIL(levels differ)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 33.42046988724714,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 464.25",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 44.13697271925749,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 518.875",
+  "status": "FAIL(not converged)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 34.81568562872568,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 632.75",
+  "status": "FAIL(not converged)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 22.639413426957567,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 693.125",
+  "status": "FAIL(not converged)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 67.74173351223523,
+  "ok": false,
+  "set": "rkein",
+  "station": "X 697.875",
+  "status": "FAIL(not converged)"
+ }
+]

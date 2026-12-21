@@ -1,0 +1,148 @@
+{
+ "id": "D89",
+ "source": "reports/turbmom_derivations.md#D89",
+ "coverage": {
+  "status": "partial",
+  "missing": "E89.5, E89.7 and E89.7r printed but not cited; the frozen predictions P89a''-P89e (frozen at f521ae8) have no numeric pass band until the duct solves exist (P89c'' is defined by three solves), so they are listed as rows only when evaluated"
+ },
+ "claims": [
+  {
+   "id": "D89.E1",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E89.1: scalar nu_t (Boussinesq) in a duct with V = W = 0 gives R_yy - R_zz = R_yz = 0: no secondary flow of the second kind.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d89_stress_direction.log",
+     "match": "CHECK E89\\.1 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D89.E2",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E89.2: in parallel shear every quadratic term (T2, T3, T4) is diagonal, so R_xy and every parallel or thin-layer row is unchanged.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d89_stress_direction.log",
+     "match": "CHECK E89\\.2 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D89.E3",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E89.3: in a thin 3-D layer the shear-stress vector of 2S, T2, T3, T4 and two cubic terms is parallel to the gradient; no local tensor function gives stress-direction lag.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d89_stress_direction.log",
+     "match": "CHECK E89\\.3 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D89.E4",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E89.4: duct forcing of T2, T3, T4 has weights 1/2, 1/4, -1/4 of one pattern; it depends only on 2c2 + c3 - c4.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d89_stress_direction.log",
+     "match": "CHECK E89\\.4 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D89.E6",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E89.6: Q = S^2 - (1/2) tr(S^2) I vanishes on the plane of every planar flow and forces the duct as T3 does. (Superseded for compressible flow by E89.6r: Q is not zero on the plane when div U != 0.)",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d89_stress_direction.log",
+     "match": "CHECK E89\\.6 = (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D89.E6r",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E89.6r: adj(S) vanishes on the plane of every planar flow, compressible or not, and equals Q when tr S = 0.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d89_stress_direction.log",
+     "match": "CHECK E89\\.6r = (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D89.A1",
+   "kind": "assumption",
+   "statement": "A89.1 (revision 1): the 3-D part of the stress is c_q (nu_t/|S|) adj(S) with nu_t from PT2."
+  },
+  {
+   "id": "D89.A2",
+   "kind": "assumption",
+   "statement": "A89.2 (revision 1): one constant c_q, fitted on the channel by the rule committed at 36248a5 (calibrated, not measured)."
+  },
+  {
+   "id": "D89.A3",
+   "kind": "assumption",
+   "statement": "A89.3: Q (strain only) chosen over T4 (rotation)."
+  },
+  {
+   "id": "D89.A4",
+   "kind": "assumption",
+   "statement": "A89.4: ownership, tau_hat and length in the duct cross-section are PT2's."
+  },
+  {
+   "id": "D89.O1",
+   "kind": "observation",
+   "statement": "c_q central value: window 0.2-0.7 mean at Re_tau 550 (Hoyas-Jimenez).",
+   "data": [
+    "data/channel_dns/hoyas_jimenez_Re550.prof"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d89_stress_direction.log",
+     "match": "c_q central (?P<v>{NUM}); interval",
+     "count": 1,
+     "min": 1.88,
+     "max": 1.89
+    }
+   ]
+  },
+  {
+   "id": "D89.O2",
+   "kind": "observation",
+   "statement": "c_q interval upper end: near-wall window 30 <= y+ <= 0.2h at Re_tau 550.",
+   "data": [
+    "data/channel_dns/hoyas_jimenez_Re550.prof"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d89_stress_direction.log",
+     "match": "Re_tau 550: 30 <= y\\+ <= 0\\.2h mean (?P<v>{NUM})",
+     "count": 1,
+     "min": 3.5,
+     "max": 3.51
+    }
+   ]
+  }
+ ]
+}

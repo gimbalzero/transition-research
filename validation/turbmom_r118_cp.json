@@ -1,0 +1,142 @@
+[
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -1.5065067518019837,
+  "ok": true,
+  "set": "cheng",
+  "station": "Re 4000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -1.015377692469699,
+  "ok": true,
+  "set": "cheng",
+  "station": "Re 6000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -1.4009047962856735,
+  "ok": true,
+  "set": "cheng",
+  "station": "Re 10000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": 0.12499610412535223,
+  "ok": true,
+  "set": "cheng",
+  "station": "Re 20000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -2.7041657131740116,
+  "ok": true,
+  "set": "cheng",
+  "station": "Re 4000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -2.188164429037298,
+  "ok": true,
+  "set": "cheng",
+  "station": "Re 6000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -2.5359080447372673,
+  "ok": true,
+  "set": "cheng",
+  "station": "Re 10000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -1.0004848483927131,
+  "ok": true,
+  "set": "cheng",
+  "station": "Re 20000",
+  "status": "PASS"
+ },
+ {
+  "calib": "cal",
+  "cls": "Cal",
+  "col": "c1",
+  "err": -0.47510501590203313,
+  "ok": true,
+  "set": "cpqs",
+  "station": "Re 3000",
+  "status": "PASS"
+ },
+ {
+  "calib": "cal",
+  "cls": "Cal",
+  "col": "c1",
+  "err": -0.7739010824043047,
+  "ok": true,
+  "set": "cpqs",
+  "station": "Re 6000",
+  "status": "PASS"
+ },
+ {
+  "calib": "cal",
+  "cls": "Cal",
+  "col": "c1",
+  "err": -2.72775095447636,
+  "ok": true,
+  "set": "cpqs",
+  "station": "Re 12000",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -3.9244537682884495,
+  "ok": false,
+  "set": "cpqs",
+  "station": "Re 3000",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -3.42722708635268,
+  "ok": false,
+  "set": "cpqs",
+  "station": "Re 6000",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -4.677475335239589,
+  "ok": false,
+  "set": "cpqs",
+  "station": "Re 12000",
+  "status": "FAIL(band)"
+ }
+]

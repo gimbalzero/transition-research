@@ -1,0 +1,14 @@
+[
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "tb",
+  "err": 0.028930876321065314,
+  "hi": 0.68,
+  "lo": 0.27,
+  "ok": false,
+  "set": "round_wake",
+  "station": "S",
+  "status": "FAIL(band)"
+ }
+]

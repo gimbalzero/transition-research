@@ -14,6 +14,15 @@ probes (a: 57 points, nearest the wall; taken here as the 0.3 mm probe, the data
 probe and 0.5/0.9/1.8 mm at selected Re); single files (8-26) are the 0.3 mm probe. Survey 16 (Re_D about 2.3e6)
 is linked on the page but the link is dead: not available.
 
+How lambda was reduced (added 2026-12-20, D88 rev 1; target values unchanged): the sentence above ("from the
+measured pressure drop and flow rate") is not confirmed for these files. McKeon, Zagarola & Smits (2005, JFM 538,
+section 2) state that for the Superpipe friction factors "the average velocity must first be found by integration
+across the pipe area" of the Pitot profile, with Spalding's profile (kappa 0.42, B 5.6) near the wall
+(reports/turbmom_ops/prior_art_reports/d88_superpipe_before.md). If that holds for the 2004 files, lambda rests on
+the Pitot profile and its static-pressure correction, and U_b from the profile matches sqrt(8/lambda) by
+construction (D88 T1: within 0.21%). McKeon et al. (2004) do not describe the step; the u_tau from the pressure drop
+is not in question.
+
 Definitions: Re_D = U_bar D/nu; lambda = 8 (u_tau/U_bar)^2 = Darcy friction factor; Re_tau = u_tau R/nu (the
 files' "Karman number"); profile columns y/R, y+, U+, U_CL+ - U+.
 

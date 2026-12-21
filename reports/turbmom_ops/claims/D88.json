@@ -1,0 +1,175 @@
+{
+ "id": "D88",
+ "source": "reports/turbmom_derivations.md#D88",
+ "coverage": {
+  "status": "partial",
+  "missing": "T1 per-survey consistency, T2 region shares, T4' outer flatness and core share, R4 jumps and the c1-vs-DNS lambda are stated in the entry and the log but not each listed here; E88.1-E88.4 are paper rows checked by the judge only; the literature readings of §1.4 item 6 are not claims; T2 does not close (residual 0.015-0.050 in U_b+, D88 §2.3); c1 U_CL+ is unconverged and quoted nowhere"
+ },
+ "claims": [
+  {
+   "id": "D88.E1",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E88.1-E88.2: at equal Re_tau, lambda_model/lambda_data = (U_b,data+/U_b,model+)^2 and dU_b+ = 2 int_0^1 dU+(eta)(1-eta) d eta, split exactly over any partition of [0,1]."
+  },
+  {
+   "id": "D88.E3",
+   "kind": "exact",
+   "proof": "paper",
+   "statement": "E88.3-E88.4: to first order dlambda/lambda = -2 dU_b+/U_b+; a pure overlap slope difference with matched outer defect carries the top-of-overlap offset into the outer region (weight (1-0.15)^2 = 0.7225), so dU_b+ grows by Delta(1/kappa) per e-fold of Re_tau."
+  },
+  {
+   "id": "D88.A88.1",
+   "kind": "assumption",
+   "statement": "A88.1: kappa 0.401 is the pipe's overlap slope at every Re_tau."
+  },
+  {
+   "id": "D88.A88.2",
+   "kind": "assumption",
+   "statement": "A88.2: the damping gives the pipe's additive constant at every Re_tau."
+  },
+  {
+   "id": "D88.A88.3",
+   "kind": "assumption",
+   "statement": "A88.3: the outer factor (1-eta)^(p+q) is Re-independent and right."
+  },
+  {
+   "id": "D88.A88.4",
+   "kind": "assumption",
+   "statement": "A88.4: the c1 core gives the right centreline."
+  },
+  {
+   "id": "D88.A88.5",
+   "kind": "assumption",
+   "statement": "A88.5: the Superpipe is hydraulically smooth at every survey."
+  },
+  {
+   "id": "D88.A88.6",
+   "kind": "assumption",
+   "statement": "A88.6: the Superpipe lambda and u_tau are a correct smooth-pipe target."
+  },
+  {
+   "id": "D88.A88.7",
+   "kind": "assumption",
+   "statement": "A88.7: the 1-D pipe solve is converged."
+  },
+  {
+   "id": "D88.O1",
+   "kind": "observation",
+   "statement": "T5: Superpipe lambda (ln-interpolated) over pipe DNS lambda at Re_tau 12054.6, minus 1 (%).",
+   "data": [
+    "data/superpipe_mckeon2004/profiles.csv",
+    "data/superpipe_mckeon2004/friction.csv",
+    "data/pipe_dns/Pipe_profiles_Retau12000.dat",
+    "data/pipe_dns/Pipe_profiles_Retau6000.dat"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d88_superpipe.log",
+     "match": "Superpipe \\(surveys 11, 12, ln-interpolated\\) \\S+; Superpipe/DNS - 1 = (?P<v>{NUM})%",
+     "count": 1,
+     "equals": 4.35,
+     "tol": 0.005
+    }
+   ]
+  },
+  {
+   "id": "D88.O2",
+   "kind": "observation",
+   "statement": "T5 (REV 1 block): Superpipe lambda ln-interpolated between the bracketing surveys 8 and 9, over pipe DNS lambda at Re_tau 6007.9, minus 1 (%). The rev-0 pairing 9-10 (an extrapolation) gave +5.01%, withdrawn.",
+   "data": [
+    "data/superpipe_mckeon2004/profiles.csv",
+    "data/superpipe_mckeon2004/friction.csv",
+    "data/pipe_dns/Pipe_profiles_Retau12000.dat",
+    "data/pipe_dns/Pipe_profiles_Retau6000.dat"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d88_superpipe.log",
+     "match": "surveys 8, 9 \\(t = \\S+\\): Superpipe lambda \\S+; Superpipe/DNS - 1 = (?P<v>{NUM})%",
+     "count": 1,
+     "equals": 4.44,
+     "tol": 0.005
+    }
+   ]
+  },
+  {
+   "id": "D88.O3",
+   "kind": "observation",
+   "statement": "T3: mean overlap slope difference b (c1 minus Superpipe) over the 12 headline surveys.",
+   "data": [
+    "data/superpipe_mckeon2004/profiles.csv",
+    "data/superpipe_mckeon2004/friction.csv",
+    "data/pipe_dns/Pipe_profiles_Retau12000.dat",
+    "data/pipe_dns/Pipe_profiles_Retau6000.dat"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d88_superpipe.log",
+     "match": "b mean (?P<v>{NUM}), range",
+     "count": 1,
+     "min": 0.13,
+     "max": 0.14
+    }
+   ]
+  },
+  {
+   "id": "D88.O4",
+   "kind": "observation",
+   "statement": "T3: trend of the Superpipe windowed kappa over all 12 headline surveys including survey 26 (flagged rough), per decade of Re_tau; without 26 it exceeds 0.01 (D88 §2.3), so R1' is open.",
+   "data": [
+    "data/superpipe_mckeon2004/profiles.csv",
+    "data/superpipe_mckeon2004/friction.csv",
+    "data/pipe_dns/Pipe_profiles_Retau12000.dat",
+    "data/pipe_dns/Pipe_profiles_Retau6000.dat"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d88_superpipe.log",
+     "match": "trend (?P<v>{NUM}) per decade of Re_tau",
+     "count": 1,
+     "min": 0.0,
+     "max": 0.01
+    }
+   ]
+  },
+  {
+   "id": "D88.O5",
+   "kind": "observation",
+   "statement": "T5': Superpipe survey 12 minus DNS 12000 in U+ at y+ 50 (buffer agrees).",
+   "data": [
+    "data/superpipe_mckeon2004/profiles.csv",
+    "data/superpipe_mckeon2004/friction.csv",
+    "data/pipe_dns/Pipe_profiles_Retau12000.dat",
+    "data/pipe_dns/Pipe_profiles_Retau6000.dat"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d88_superpipe.log",
+     "match": "T5' survey 12 vs DNS, \\(SP - DNS\\) and \\(SP/DNS - 1\\) in U\\+: y\\+ 50: (?P<v>{NUM})",
+     "count": 1,
+     "min": -0.1,
+     "max": 0.0
+    }
+   ]
+  },
+  {
+   "id": "D88.O6",
+   "kind": "observation",
+   "statement": "T3 (REV 1 block): trend of the Superpipe windowed kappa over headline surveys 12-21 (rough-flagged surveys excluded), per decade of Re_tau; above the frozen 0.01, so R1' is open.",
+   "data": [
+    "data/superpipe_mckeon2004/profiles.csv",
+    "data/superpipe_mckeon2004/friction.csv"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d88_superpipe.log",
+     "match": "kappa_d trend, surveys 12-21 \\(9 surveys\\): (?P<v>{NUM}) per decade",
+     "count": 1,
+     "min": 0.015,
+     "max": 0.016
+    }
+   ]
+  }
+ ]
+}

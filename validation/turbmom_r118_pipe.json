@@ -1,0 +1,542 @@
+[
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "c1",
+  "err": -1.4822655685930775,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 4",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "c1",
+  "err": -2.9072527178229945,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 6",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "c1",
+  "err": -1.9572844134680745,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 8",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "c1",
+  "err": -3.188407343615962,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 9",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "c1",
+  "err": -2.8553445738091154,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 10",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "c1",
+  "err": -3.441910774548773,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 11",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -3.2845134306989987,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 12",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -3.402722321633689,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 13",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -3.6789703201027146,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 14",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -3.448114029379412,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 15",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -3.9579702550834983,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 17",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -4.769184531557091,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 18",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -4.6117616596716315,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 19",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -4.230882901166078,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 20",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -4.353685036098076,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 21",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -5.3671321674732315,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 22",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -5.749488904736544,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 23",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "c1",
+  "err": -5.812991625502906,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 26",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Int",
+  "col": "kw",
+  "err": -0.9024146526426691,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 4",
+  "status": "PASS"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Int",
+  "col": "kw",
+  "err": -2.8228139511729533,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 6",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Int",
+  "col": "kw",
+  "err": -2.1065928622324814,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 8",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Int",
+  "col": "kw",
+  "err": -3.4418222745183025,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 9",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Int",
+  "col": "kw",
+  "err": -3.1945441455062062,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 10",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Int",
+  "col": "kw",
+  "err": -3.8452636130804296,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 11",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -3.7543917900259127,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 12",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -3.9194312078659865,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 13",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -4.226193739878736,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 14",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -4.023934020957098,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 15",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -4.567461627447578,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 17",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -5.389431931658062,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 18",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -5.242771651073063,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 19",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -4.87001973006056,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 20",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -4.996753584221459,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 21",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -6.006733852890466,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 22",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -6.388590347037281,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 23",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "cal-u",
+  "cls": "Hd",
+  "col": "kw",
+  "err": -6.4530404775499095,
+  "ok": false,
+  "set": "superpipe",
+  "station": "survey 26",
+  "status": "FAIL(band)"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "sa",
+  "err": 1.9454873146515173,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 4",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "sa",
+  "err": 0.779150584179078,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 6",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "sa",
+  "err": 1.8925601689945504,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 8",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "sa",
+  "err": 0.6671500994700041,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 9",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "sa",
+  "err": 1.0557492664323709,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 10",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Int",
+  "col": "sa",
+  "err": 0.4783012364502959,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 11",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 0.675069179012433,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 12",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 0.5766481575250948,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 13",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 0.30657653490913095,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 14",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 0.5630787660201753,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 15",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": 0.05708571794709183,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 17",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": -0.7744969429569926,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 18",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": -0.6002549559609882,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 19",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": -0.1961384636000929,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 20",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": -0.3164484837239412,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 21",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": -1.3653860073137514,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 22",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": -1.7571706265811282,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 23",
+  "status": "PASS"
+ },
+ {
+  "calib": "ns",
+  "cls": "Hd",
+  "col": "sa",
+  "err": -1.8094386025421016,
+  "ok": true,
+  "set": "superpipe",
+  "station": "survey 26",
+  "status": "PASS"
+ }
+]

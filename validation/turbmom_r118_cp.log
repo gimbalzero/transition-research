@@ -1,0 +1,31 @@
+R118 §3.4 Couette-Poiseuille with one frictionless wall. err = Re_tau,model/Re_tau,target - 1 (%).
+Cheng et al. 2023 (Re_tau,t; theta_c logged, not scored); band +-3% DNS, +-5% WRLES. c1 and k-w: never-seen.
+
+principle-c1  Cheng
+   Re   ref  target | Re_tau N1201  N2401 | err N2401 | lvl diff | theta ref model | conv | verdict
+   4000 DNS      304 |     299.42   299.42 |    -1.51  |   0.001% |  36.0  36.10 | Y    | PASS
+   6000 DNS      433 |     428.60   428.60 |    -1.02  |   0.001% |  36.7  36.57 | Y    | PASS
+  10000 WRLES    685 |     675.39   675.40 |    -1.40  |   0.002% |  37.0  37.06 | Y    | PASS
+  20000 WRLES   1256 |    1257.52  1257.57 |    +0.12  |   0.004% |  37.7  37.62 | Y    | PASS
+
+k-w 2006  Cheng
+   Re   ref  target | Re_tau N1201  N2401 | err N2401 | lvl diff | theta ref model | conv | verdict
+   4000 DNS      304 |     295.64   295.78 |    -2.70  |   0.046% |  36.0  34.11 | Y    | PASS
+   6000 DNS      433 |     423.26   423.53 |    -2.19  |   0.062% |  36.7  35.02 | Y    | PASS
+  10000 WRLES    685 |     667.04   667.63 |    -2.54  |   0.088% |  37.0  36.00 | Y    | PASS
+  20000 WRLES   1256 |    1241.67  1243.43 |    -1.00  |   0.142% |  37.7  37.07 | Y    | PASS
+
+CPQS (Coleman et al. 2017): target Re_tau = Re (2 P0)^1/2, P0 at zero APG-wall stress (R32's convention); band +-3%.
+c1: calibration (clause b, R32 87fd8e2); k-w: never-seen. Quantity and band declared with R32's numbers in view (gate limit 1).
+
+principle-c1  CPQS
+   Re   P0        target | Re_tau N1201  N2401 | err N2401 | lvl diff | P model | conv | verdict
+   3000 0.0044000   281.4 |     280.09   280.09 |    -0.48  |   0.001% | 0.004358 | Y    | PASS
+   6000 0.0038454   526.2 |     522.10   522.11 |    -0.77  |   0.002% | 0.003786 | Y    | PASS
+  12000 0.0035043  1004.6 |     977.18   977.21 |    -2.73  |   0.003% | 0.003316 | Y    | PASS
+
+k-w 2006  CPQS
+   Re   P0        target | Re_tau N1201  N2401 | err N2401 | lvl diff | P model | conv | verdict
+   3000 0.0044000   281.4 |     270.27   270.38 |    -3.92  |   0.042% | 0.004061 | Y    | FAIL(band)
+   6000 0.0038454   526.2 |     507.81   508.15 |    -3.43  |   0.067% | 0.003586 | Y    | FAIL(band)
+  12000 0.0035043  1004.6 |     956.57   957.62 |    -4.68  |   0.109% | 0.003184 | Y    | FAIL(band)

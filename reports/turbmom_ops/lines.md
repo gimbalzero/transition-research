@@ -155,6 +155,15 @@ needs 23 of 34 on step 4, and no fitted reference reaches that. A step-3 win by 
 baseline's r = 0 mixing-layer artefact (scored as no value for the baseline only; a candidate row set by the same
 floor is not flagged).
 
+**Ladder v2 (owner decision 2026-12-20; [gate](judge/ladder_v2_gate.md)).** A row whose value is not reproducible
+across machine classes is scored "no value" for every rule, the textbook baseline included, and its value is not
+printed (`MACHINE` in the script). A row enters when, for at least one rule the ladder runs, on the ladder's own recipe,
+its primary value differs by more than 2% between two tested classes (AVX-512 and AVX2) or one of its two-grid marks
+differs between them; evidence from a committed script comes first, and a row leaves only by a further versioned
+change. One row is listed: the wall-jet y_m/y_½ (3.2-3.4% between classes; evidence in
+`nightly_drift/ladder_wj/`). Step 3 therefore scores 10 of its 11 rows for every rule. v2 was adopted after both
+classes' step-3 outcomes were known; its entry removes a row the baseline fails, so it can only hurt a candidate.
+
 Steps 2-4 are `validation/turbmom_ladder.py`. They are screens in the sketch lane until the rule is frozen and the
 claim lane's reservation, gate, audit and replay are done; only then does a number reach the scoreboard.
 
