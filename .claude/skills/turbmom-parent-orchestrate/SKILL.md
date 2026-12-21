@@ -46,12 +46,10 @@ instructions are byte-identical. Agents: `turbmom-discriminator` (DESIGN/HUNT), 
 Read `reports/turbmom_ops/orchestration.md` for the shared assignment, handoff, integration and replay workflow.
 
 ## Launch
-- Owner setting (2026-12-20, replaces 2026-12-10/11): to lower usage, every session other than the coordinator
-  runs on model `sonnet` (pass it to `create_session`, and to the Agent tool for subagents: judge, referee,
-  verifier, prior-art, inventor, scout, discriminator). Standing exception (owner, 2026-12-20): the judge and the
-  referee stay on `opus`. Any other task that is extremely difficult or needs `opus` gets it only after the owner
-  says yes for that task; ask first. The coordinator itself runs on `opus`. At most three helper sessions run at once (owner,
-  2026-12-20). After launching, check with `get_session` that it reports the model asked for.
+- Models: follow "Models" in `AGENTS.md`. Pass the exact current Sonnet ID to `create_session`, and after the first
+  turn check `last_served_model` with `get_session`. The project agents carry their family in their front matter (judge
+  and referee `opus`, the rest `sonnet`); do not override it without the owner's yes.
+- At most three helper sessions run at once (owner, 2026-12-20). A paused session counts.
 - Fetch and check for overlapping assignments using the shared runbook. Publish the reservation before launch.
   With `create_session`, set `source_url` to the repo and `source_revision` to the pushed assignment SHA. Set
   `outcome_branch` to the assigned branch (`research/turbmom-rNN` for a new numbered result),
@@ -60,8 +58,11 @@ Read `reports/turbmom_ops/orchestration.md` for the shared assignment, handoff, 
   "You are a research session ... Load the `turbmom-run-result` skill and follow it. Read RNN.md (the files that
   matter). CONTEXT: <what the last result established, with numbers>. TASK: Result NN: <rule or idea>, <the declared
   diagnostics>, <the required held-out tests>. Report to session <parent id>."
-- Concurrency follows the owner's budget: default 2 research + 1 infra; with the raised budget (2026-12-10, 5x) up to 7 children. Archive each child (archive_session) as soon as its work is merged: finished sessions wake after stalls and re-write their caches. Usage limits are shared across the account, so
-  more children stall each other.
+- Archive each child (`archive_session`) as soon as its work is merged or its branch holds everything: finished
+  sessions wake after stalls and re-write their caches. Usage limits are shared across the account, so more children
+  stall each other.
+- Give the whole task in the launch prompt: goal, governing files, what is frozen, what is out of scope, the compute
+  budget, and when to report. A helper cannot take a new task by message; that needs a new session.
 - Screen ideas yourself first (`turbmom-quick-screen`). Do not launch a session for a rule that fails a data-only
   screen.
 

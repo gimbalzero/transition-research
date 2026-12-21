@@ -14,7 +14,7 @@ generated scoreboard: [scoreboard.md](scoreboard.md).
 | Role | Does | Never does |
 |---|---|---|
 | **Coordinator** (one session, autonomous) | owns `main`, CI, the benchmark, the sealed held-out sets, verification and the scoreboard; chooses what to work on, **may propose physics**, and hands derivations, runs and tooling to helper sessions | judge its own or a helper's work; skip the claim lane |
-| **Helper session** (as many as the work needs, each with one bounded task and its own branch) | a paper derivation, a run, a tool, a literature audit; reports once, with a commit | merge to `main`; edit the benchmark, the scorer, a vault, the goal or the rules |
+| **Helper session** (at most three at once, each with one bounded task and its own branch; models in `AGENTS.md`) | a paper derivation, a run, a tool, a literature audit; reports once, with a commit | merge to `main`; edit the benchmark, the scorer, a vault, the goal or the rules |
 | **Judge, discriminator, verifier** (isolated contexts) | rule on every derivation, reservation and result ([orchestration.md](orchestration.md)) | propose physics or fixes |
 | **Prior-art checker** (`turbmom-prior-art`) | reports what the literature already says and rates novelty N0-N4 for the [novelty register](novelty.md) | judge correctness |
 | **Scout** (`turbmom-scout`, isolated context) | proposes new foundations as one-page charters for the backlog | run a line; judge |

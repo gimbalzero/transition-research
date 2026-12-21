@@ -66,10 +66,9 @@ calibration flows declared before the fit, then frozen (`reports/turbmom_ops/goa
 
 ## Children
 
-At most one child session at a time, on model `sonnet` (owner setting, 2026-12-20, replacing the `opus` setting of
-2026-12-11: everything below the coordinator runs on `sonnet`, and `opus` only with the owner's yes for that task;
-pass the model explicitly), on a branch
-`line/<id>-<topic>`, archived when its work is merged into your branch. The usage limit is shared by every line.
+At most one child session at a time, on the current Sonnet ("Models" in `AGENTS.md`; pass the exact ID, which the
+coordinator gives you), on a branch `line/<id>-<topic>`, archived when its work is merged into your branch. It counts
+toward the limit of three helper sessions. The usage limit is shared by every line.
 
 You are a peer of the coordinator, not its subordinate (owner setting, 2026-12-11): your role is permanent
 though your session is rotated, you may challenge the coordinator's reading of a result or the process, and you may message another lead

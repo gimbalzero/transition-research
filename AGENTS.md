@@ -83,9 +83,7 @@ proposes physics. See [the judge steps](reports/turbmom_ops/orchestration.md#jud
 derivation or an audition and again after a conclusion, and rates its novelty on the fixed N0-N4 scale; its entries
 go in `reports/turbmom_ops/prior_art.md` and the rating in `reports/turbmom_ops/novelty.md`
 ([novelty loop](reports/turbmom_ops/orchestration.md#novelty-loop)). Neither proposes a verdict on correctness. Review is done by
-these agents and the judge, each in its own isolated context; the earlier rule requiring a second judge from a
-different model family was removed by the owner on 2026-12-18 ([second_opinion.md](reports/turbmom_ops/second_opinion.md)
-keeps the record of past second opinions).
+these agents and the judge, each in its own isolated context.
 
 ## Referee and inventor (owner decision, 2026-12-18)
 
@@ -96,6 +94,31 @@ item back to the judge and is reported to the owner. Reports are stored verbatim
 `.claude/agents/turbmom-inventor.md` attacks one named blocker inside the current work: three to five candidate
 mechanisms, each with its constraints and the cheapest kill screen written before it is run (screen-grade only).
 Reports go in `reports/turbmom_ops/ideas/inventor/`. A candidate reaches a result only through the claim lane.
+
+## Models (owner, 2026-12-21)
+- The coordinator, the judge and the referee run on the current Opus. Every helper session and every other subagent
+  runs on the current Sonnet. Opus for any other task needs the owner's yes for that task.
+- "Current" means the version the owner last named. Version numbers and model IDs stay out of the repository
+  (`tools/check_repo.py` rejects them), so the coordinator carries the exact ID in its session.
+- Launch a session with the exact ID, not the family name: the name `sonnet` can still resolve to the previous version
+  in a container whose Claude Code is older than the model. After the first turn, confirm `last_served_model` with
+  `get_session`. The Agent tool takes only family names, so work that must run on the current Sonnet goes to a session
+  when the name lags.
+- A session on an older version is moved by handover (rotation, below), at a checkpoint.
+
+## How to work
+- Finish the assigned task. Where the task leaves a detail open, pick the sensible option, go on, and record the choice.
+  Stop and ask for: a change to anything frozen, held-out data, a step that is hard to undo or visible outside the
+  repository, or a decision reserved for the owner.
+- Make the smallest change that does the task. Suggest other improvements in the report.
+- A frozen grid, tolerance, stop criterion, constant or band is never changed to get a run through. Report the evidence,
+  go on with the rows it does not affect, and wait for the amendment; affected numbers are marked pending until it is
+  judged.
+- A report names every change made, everything that failed, was assumed, or was not read or tested, and states as fact
+  only what a tool result shows. "Not run yet", "cannot run" and "unconverged" are three different statuses.
+- In a long batch, write each finished unit to `STATE.md` or the log before starting the next, so that a resumed or
+  replacement session repeats nothing.
+- Run independent slow checks in parallel within the CPU budget. Never drop or shorten a check to save time.
 
 ## Hard rules
 - Paper first, in the claim lane. No solver is run on a law proposed as a result until its derivation entry separates

@@ -1,7 +1,7 @@
 ---
 name: turbmom-researcher
 description: Run one assigned turbulent momentum result in its own checkout.
-model: inherit
+model: sonnet
 ---
 Work in the worktree or isolated checkout assigned by the parent. Read AGENTS.md
 and the turbmom-run-result skill under .claude/skills/ (Codex: .agents/skills/, the same files). Check that the starting

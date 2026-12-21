@@ -32,7 +32,7 @@ Each lesson: evidence, then the change made. The parent updates this after every
 13. **Fetched PDFs come back as raw bytes.** Change: save the PDF and run `pdftotext -layout` locally, in an isolated
     directory.
 14. **The 5-hour usage limit is shared**: every child stalled at once (03:43-06:30 UTC on 2026-12-10). Change: run
-    at most 2 research children at a time, plus at most 1 cheap infrastructure child. The parent schedules a check
+    at most three helper sessions at a time (owner limit since 2026-12-20). The parent schedules a check
     at the reset time it reads from the child's error ("resets HH:MM").
 15. **Work continued after the decisive answer** (2026-12-10: Result 62 kept running held-out tests after its
     decisive round-wake fail; Result 63 ran mixing layers and the wall jet after its screen had predicted failure). This
@@ -60,7 +60,7 @@ Each lesson: evidence, then the change made. The parent updates this after every
    (194k), R66 $4.0 (203k), R65 $2.3 (154k). R67 wrote 382k cache tokens for 14 min of work because it woke after
    a 5 h stall with an expired cache. Rules: keep children short (data-first, one question); archive every child as
    soon as its work is merged (finished sessions wake after stalls and re-write their caches); restart at most two
-   sessions at once after a usage-limit reset; never more than 2 research + 1 infra children.
+   sessions at once after a usage-limit reset; at most three helper sessions (owner, 2026-12-20).
 23. If every input of a test is already in committed logs or json (as for R71), the parent screens it in the main session with a short script instead of launching a child: a child costs about $2-5 even when the compute takes seconds.
 24. A shared harness is not a convergence guarantee. The scorecard's `full` adverse-gradient march (dx 0.02) was 1-5 points from its step limit for a year of results (audit 2026-12-10). Any number taken from a harness needs its own two-resolution check, and a new harness row needs a committed convergence study before it is used to rank rules.
 25. Two implementations of one law must be reconciled before either is quoted: `bl.march` and `sigma.march` differ by 2-4 points on the APG layers through their stress definitions. Check which code path a headline number comes from.

@@ -2,6 +2,8 @@
 
 Every session that works on the turbulent-momentum project follows this brief, in addition to its own task.
 
+How to work, what to stop for and what a report must contain are in `AGENTS.md`, "How to work".
+
 ## Goal (the owner's conviction, which governs the work)
 
 One fundamental principle predicts momentum transport in wall flows, jets and wakes: one law with one small set of constants, fitted once on calibration flows declared before the fit and then frozen, one code path applied identically to every flow (owner decision 2026-12-18, replacing the zero-constant goal of 2026-12-16; see [goal.md](turbmom_ops/goal.md)). A derived number is still preferred to a fitted one. No flow-class switches, no per-class options, no validity windows. We are looking for a principle, not another turbulence model: keep every rule as short as possible. A failing row is evidence about missing physics, not a boundary to draw.
@@ -22,7 +24,7 @@ unchanged; what counts as done and as impossible is in `reports/turbmom_ops/goal
 
 ## Method
 
-- Write the rule, its constants, its designated calibration case and the pass criteria into your result file, and commit it, BEFORE solving any held-out case. Later changes are disclosed amendments.
+- Write the rule, its constants, its designated calibration case and the pass criteria into your result file, and commit it, BEFORE solving any held-out case. A later change is an amendment: disclosed, made before the runs it affects, and judged before their numbers count.
 - At most the new constants your task allows, each fixed on one designated case declared in advance.
 - Solver of record and dimensions (owner, 2026-12-18): SU2 scores every row; the in-house solvers and the shared scorecard below are screens and cross-checks. A claimed rule is written once as a tensor closure and run in 1-D, 2-D and 3-D; a multi-D run of a flow that is 1-D on average must reproduce the 1-D answer (requirement R11). Until the rows are re-set in SU2, the bar is the in-house reading and is labelled so.
 - Bar convention for boundary layers (benchmark v6): the APG inflow clip (scorecard option `apg_clip`, Result 115) is on for every column that has an APG solver. It is off by default, so a candidate scored for the bar names it.
