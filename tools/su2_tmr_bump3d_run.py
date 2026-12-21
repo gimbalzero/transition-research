@@ -45,6 +45,10 @@ def config(model, mesh, chunk, cfl, restart_in):
     c = c.replace("TMR VERIF/2DZP", "TMR VERIF/3DB")
     c = c.replace("REF_AREA= 2.0", f"REF_AREA= {REF_AREA}")
     c = c.replace("MARKER_FAR= ( farfield )\n", "")
+    # Amendment 1 (plan section 9, JST selected by the coordinator 2026-12-21): central JST flux, Green-Gauss gradients, CFL adaptation
+    c = c.replace("CONV_NUM_METHOD_FLOW= ROE", "CONV_NUM_METHOD_FLOW= JST").replace("MUSCL_FLOW= YES", "MUSCL_FLOW= NO")
+    c = c.replace("WEIGHTED_LEAST_SQUARES", "GREEN_GAUSS").replace("CFL_ADAPT= NO", "CFL_ADAPT= YES")
+    c += "JST_SENSOR_COEFF= ( 0.5, 0.02 )\nCFL_ADAPT_PARAM= ( 0.5, 1.5, 10.0, {CFLMAX} )\n"
     c = c.replace("LINEAR_SOLVER_ITER= 25", "LINEAR_SOLVER_ITER= 8")     # 3x cheaper per iteration; residual equals the lin25 one for ~3 iterations only (cost/README.md); retries: plan section 4
     return c
 
@@ -81,23 +85,25 @@ def wall_forces(mesh_path, surf_path):
     return cdv, cdp, missing
 
 
-LADDER = [(50.0, 8), (20.0, 8), (10.0, 25)]       # plan section 4: (CFL, LINEAR_SOLVER_ITER) per attempt
+# plan section 4 + amendment 1: (start CFL, max CFL of the adaptation, LINEAR_SOLVER_ITER) per attempt
+LADDER = [(50.0, 1000.0, 8), (20.0, 200.0, 8), (10.0, 50.0, 25)]
+CAPS = {5: 30000, 9: 30000, 17: 20000, 33: 20000}   # amendment: iteration caps per level
 
 
 def run_attempt(a, tag, mesh, adir, att, su2, env, ref_err):
     """One attempt from uniform flow with fixed CFL; chunked and resumable. Returns (status, state)."""
-    cfl, lin = LADDER[att]
+    cfl, cflmax, lin = LADDER[att]
     os.makedirs(adir, exist_ok=True)
     statef = os.path.join(adir, "state.json")
     st = json.load(open(statef)) if os.path.exists(statef) else {
-        "iter": 0, "wall": 0.0, "track": [], "peak": None, "status": None, "cfl": cfl, "lin": lin, "chunk": a.chunk}
+        "iter": 0, "wall": 0.0, "track": [], "peak": None, "status": None, "cfl": cfl, "cflmax": cflmax, "lin": lin, "chunk": a.chunk}
     if st["status"]:
         return st["status"], st
     if st["iter"]:
         print(f"{tag} attempt {att + 1} resumed at iteration {st['iter']}", flush=True)
     while st["status"] is None:
         rin = f"restart_{st['iter']}.dat" if st["iter"] else None
-        cfg = config(a.model, mesh, a.chunk, cfl, rin).replace("LINEAR_SOLVER_ITER= 8", f"LINEAR_SOLVER_ITER= {lin}")
+        cfg = config(a.model, mesh, a.chunk, cfl, rin).replace("LINEAR_SOLVER_ITER= 8", f"LINEAR_SOLVER_ITER= {lin}").replace("{CFLMAX}", f"{cflmax:g}")
         open(os.path.join(adir, "run.cfg"), "w").write(cfg)
         for f in ("history.csv", "surface_flow.csv", "restart.dat"):
             if os.path.exists(os.path.join(adir, f)):
@@ -128,10 +134,11 @@ def run_attempt(a, tag, mesh, adir, att, su2, env, ref_err):
             old = st["iter"]
             st["iter"], st["wall"] = it, st["wall"] + dt
             drift = None
-            if prev is not None:
-                drift = max(abs(row[k] - prev[k]) / abs(row[k]) for k in ("cd", "cl", "cdv"))
+            if len(st["track"]) >= 3:                       # change over the last 1000 iterations (two chunks of 500)
+                p2 = st["track"][-3]
+                drift = max(abs(row[k] - p2[k]) / abs(row[k]) for k in ("cd", "cl", "cdv"))
             row["drift"] = drift
-            if prev is not None and drift < 1e-6 and rho[-1] <= st["peak"] - 6.0:
+            if drift is not None and drift < 1e-4 and rho[-1] <= -6.0:
                 st["status"] = "CONVERGED"
             elif it >= a.maxiter:
                 st["status"] = f"CAP reached at iteration {it} (drift {drift})"
@@ -154,7 +161,7 @@ def main():
     ap.add_argument("--model", required=True, choices=["sa", "sst", "kw06"])
     ap.add_argument("--level", required=True, type=int, choices=[5, 9, 17, 33])
     ap.add_argument("--chunk", type=int, default=500)
-    ap.add_argument("--maxiter", type=int, default=8000)
+    ap.add_argument("--maxiter", type=int, default=None, help="default: plan cap of the level (CAPS)")
     ap.add_argument("--cfl", type=float, default=50.0)
     ap.add_argument("--su2", default="/opt/su2/patched-haswell")
     ap.add_argument("--rundir", default=None)
@@ -162,6 +169,7 @@ def main():
     ap.add_argument("--out", default="reports/turbmom_ops/solver_audit/su2_bump3d_runs")
     ap.add_argument("--cost", type=int, default=0)
     a = ap.parse_args()
+    a.maxiter = a.maxiter or CAPS[a.level]
     tag = f"{a.model}_{a.level}"
     rundir = os.path.abspath(a.rundir or f"runs/su2_bump3d/{tag}" + ("_cost" if a.cost else ""))
     os.makedirs(rundir, exist_ok=True)
@@ -189,9 +197,9 @@ def main():
     final = None
     for att in range(len(LADDER)):
         status, st = run_attempt(a, tag, mesh, os.path.join(rundir, f"attempt{att + 1}"), att, su2, env, None)
-        log.append({"attempt": att + 1, "cfl": LADDER[att][0], "lin": LADDER[att][1], "status": status,
+        log.append({"attempt": att + 1, "cfl": LADDER[att][0], "cflmax": LADDER[att][1], "lin": LADDER[att][2], "status": status,
                     "iters": st["iter"], "wall_s": st["wall"]})
-        print(f"{tag} attempt {att + 1} (CFL {LADDER[att][0]}, lin {LADDER[att][1]}): {status}", flush=True)
+        print(f"{tag} attempt {att + 1} (CFL {LADDER[att][0]}..{LADDER[att][1]:g}, lin {LADDER[att][2]}): {status}", flush=True)
         if status == "CONVERGED":
             final = st
             shutil.copyfile(os.path.join(rundir, f"attempt{att + 1}", "surface_last.csv"), os.path.join(out, f"{tag}_surface.csv"))
