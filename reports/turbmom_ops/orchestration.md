@@ -100,7 +100,7 @@ the branch or hand back its changes through that runtime’s normal review flow.
 
 ## Solver of record and dimensions (owner decisions 2026-12-18)
 
-- **SU2 is the solver of record for every row**, built from source with our closures compiled into it. The in-house
+- (Owner, 2026-12-21: one dimension at a time. The 1-D set is scored with the verified 1-D solver, and SU2 scores rows from the 2-D stage on; see `benchmark_1d_design.md` section 20.) **SU2 is the solver of record for every row**, built from source with our closures compiled into it. The in-house
   solvers are screening tools and cross-checks; a number from them may screen an idea but does not score a row once
   that row is set up in SU2. The scoreboard's references become SU2's own S-A and SST.
 - **Every rule and every row runs in 1-D, 2-D and 3-D** (requirement R11), plus whatever a row needs. A reservation

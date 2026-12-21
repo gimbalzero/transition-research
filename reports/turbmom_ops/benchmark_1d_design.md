@@ -563,3 +563,57 @@ change: no uncertainty is stated for λ, so w_i stays 0.
 - The headline family set changes as SU2 paths arrive. Headlines with different family sets are never compared.
 - The grids are not unique across implementers. They are contained by committing the grid files per row.
 - F3 rotating pipe, F3 curved channel and F8 cannot be scored before their own setup gates.
+
+## 20. Amendment 3 (2026-12-21, owner decision: 1-D is separated from 2-D and 3-D; to be gated before any 1-D score)
+
+**Owner's decision.** 1-D must be checked off, complete or incomplete, on 1-D answers alone. If it is incomplete, the
+work goes back to the 1-D derivation. Only then does it scale up to 2-D, and after that to 3-D.
+
+**Known when this was written.** SU2 slab values for the plain channel (all three models) and the supersonic flows,
+and partial results for other F1 and F2 flows; the v7 outcomes of S-A, k-ω 2006 and the Principle. No row, centre or
+band changes here.
+
+**A3.1 Four sets.**
+
+| Set | Contents | Solver | Blocks 1-D? |
+|---|---|---|---|
+| **1-D** | the 108 rows of `b1d/rows.json`; each is an ordinary differential equation across the layer | 1-D solver | it is the 1-D verdict |
+| **2-D** | the same flows as 2-D slabs (SU2, CFL3D), then the boundary layers and separated flows of v7 | SU2 | no |
+| **3-D** | the extrusions and wedges, then the 3-D mean flows | SU2 | no |
+| **Sealed** | `vault/heldout1` | as its row needs | no; opened only on the owner's decision |
+
+**A3.2 The scored number (replaces A1.1 for the 1-D set).** A row's value is the 1-D solution of the model's own
+equations for that flow. The 3-D consistency test, the G1-G3 slab grids of A2.1 and section 19 (N1), and the rule that
+a 3-D mismatch counts as fail do not apply to the 1-D set. They move unchanged to the 2-D and 3-D sets.
+
+**A3.3 Convergence.** Each solve is run on grid n and on 2n. The two agree within min(0.1%, w/5) for relative bands
+and min(0.1% of |centre|, w/5) for absolute bands; otherwise n doubles again until two successive grids do, up to
+n = 25600. A row that never does is "unconverged" and counts as fail. The iteration residual is small enough that
+tightening it tenfold changes the value by less than a tenth of that tolerance. The finest value is scored. For the
+ω-equation models the wall condition is applied so that its error vanishes under refinement, and this is shown.
+
+**A3.4 Is the 1-D solver right?** Before any row is scored, each flow and model passes:
+1. a laminar exact solution, within 0.01%;
+2. a manufactured solution of the model equations, with the observed order of accuracy;
+3. a second code on at least one case per flow, within 0.5%: SU2 or CFL3D where their mesh has settled, otherwise the
+   independent spectral solver (`validation/turbmom_dedalus_wall1d.py` route). Where no second code settles, the flow is
+   marked "single-code" beside its score.
+
+**A3.5 Headline (replaces the SU2 condition of section 4.3 for the 1-D set).** A family enters when every one of its
+rows has a 1-D number for all three reference models. F7 (free shear) and F5-transitional have no rows; until they do,
+the set is called "wall-bounded 1-D", never "1-D complete".
+
+**A3.6 What "checked off" means.**
+- **Benchmark complete:** every 1-D row has a status of pass or fail, from a converged and verified number, for S-A,
+  k-ω 2006 and SST; and F7 and F5-transitional have gated rows.
+- **Our rule complete in 1-D:** the frozen rule passes every 1-D row. It is scored once, after the reference columns.
+  Each failing row is listed with the assumption it points to, and that list is the input to the next 1-D derivation.
+- 2-D work starts when the owner says 1-D is checked off.
+
+**A3.7 Models.** Equations and constants as in section 6. The SST column uses the same form (vorticity production, 1994
+constants). Published rotation, curvature and roughness corrections stay side columns as in section 6. The k-ω
+roughness rows become scoreable in 1-D, because the SU2 gap no longer applies.
+
+**A3.8 Open limits.** All 108 bands are floors we chose, and 92 primary papers were not read for a stated uncertainty.
+The bands stay frozen here. Any change needs its own amendment, based on the sources' stated uncertainties, before our
+rule is scored.

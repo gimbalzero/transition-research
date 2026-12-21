@@ -25,7 +25,7 @@ write the strategy review at every second heartbeat and tell the owner when noth
 steps are in `reports/turbmom_ops/orchestration.md` under "Lines, scout and strategy review".
 
 Owner decisions of 2026-12-18: the goal is one small set of constants fitted once on declared calibration flows,
-then frozen and checked continuously (`reports/turbmom_ops/goal.md`); SU2 is the solver of record for every row and
+then frozen and checked continuously (`reports/turbmom_ops/goal.md`); (Owner, 2026-12-21: one dimension at a time. The 1-D set is scored with the verified 1-D solver, and SU2 scores rows from the 2-D stage on; see `benchmark_1d_design.md` section 20.) SU2 is the solver of record for every row and
 the in-house solvers are screens and cross-checks; every rule and row runs in 1-D, 2-D and 3-D with the
 dimension-consistency check (requirement R11; orchestration.md, "Solver of record and dimensions"); the
 different-model-family second opinion is removed (an N3/N4 novelty item needs a second, independent prior-art run).
