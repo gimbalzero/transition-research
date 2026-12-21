@@ -130,3 +130,26 @@ If L33 is run, the 2% rule is tested on it too.
 `validation/turbmom_su2_bump3d.py` plus `.log` (reads the committed run summaries, applies sections 5 and 6, prints the
 table), the comparison in `reports/turbmom_ops/solver_audit/su2_bump3d.md`, state in `3d_baselines_STATE.md`. Negative
 results are reported as negative. Any deviation from this plan (CFL, a restart, a changed grid level) is logged there.
+
+## 9. Amendment 1 (after the failure of the frozen numerics; coordinator approval in principle 2026-12-21)
+Observed (not scored; `solver_audit/su2_bump3d_numerics_diag.md`, commit 34e36d3): the section 2 numerics (Roe, unlimited
+2nd-order MUSCL, weighted-least-squares gradients) do not converge on this 3-D grid at any CFL of the ladder; first-order
+converges but is far from the references. Section 2 is amended by choosing the flow scheme by convergence ONLY:
+- Candidates, tried in this order on the L9 SA case (CFL 20, LINEAR_SOLVER_ITER 8, Green-Gauss gradients, 3000
+  iterations from uniform flow) with `tools/su2_bump3d_select.py`, which prints only the orders of rms[Rho] drop. A
+  candidate passes with at least 6 orders. Forces of these selection runs are not read until the choice is committed.
+  1. JST central scheme, default sensor coefficients (0.5, 0.02), unlimited, no MUSCL.
+  2. Roe with unlimited 2nd-order MUSCL and first-order turbulence convection. NOTE: this is already the section 2 setting
+     (MUSCL_TURB = NO in `su2_tmr_run.config`); it was tried with Green-Gauss in the diagnostics (res about -3.5, limit
+     cycle) and is recorded as failed; it is re-run only to put the line in the selection record.
+  3. Roe + MUSCL + Green-Gauss + Venkatakrishnan limiter, K from the fixed list {50, 10, 5, 1}, the largest K that passes.
+     Disclosure: the diagnostics already showed K = 5 converges (-6.3) and K = 50 does not (-5.0), and the L9 forces of K = 0.05,
+     5, 50, 500 were seen then; K = 10 and K = 1 have not been run.
+- The first candidate that passes is used for EVERY model and level; then the section 4 ladder (CFL 50/8, 20/8, 10/25) applies
+  to that scheme unchanged. If SST or k-omega or L17 does not converge with it, that model-level is NOT VERIFIED (no second
+  selection).
+- Gradients are Green-Gauss in all attempts of this amendment (the diagnostics with unlimited MUSCL were better with it).
+- Labels: a result from candidate 1 or 3 is labelled "scheme differs from the references (CFL3D, FUN3D: Roe UMUSCL)";
+  candidate 3 also "limited, so first-order-accurate at extrema"; candidate 2 would need no label but already failed.
+  The criteria of sections 5 and 6 are unchanged; the bands are NOT adjusted to the scheme.
+Selection outcome and the chosen scheme are recorded below before any scored run is launched.
