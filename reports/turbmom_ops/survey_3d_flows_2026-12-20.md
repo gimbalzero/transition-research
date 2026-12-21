@@ -69,6 +69,8 @@ Use A for "secondary flow / stress-strain misalignment" and B for "3-D verificat
 
 The TMR 3-D bump baselines are compared with CFL3D and FUN3D level by level on identical grids (L9, L17). This is a
 check that the models are implemented correctly, not a convergence check: published C_D moves 25% from L9 to L17, so
-the 2% two-resolution rule cannot hold at the affordable levels. Every C_D and C_D,p number from it is labelled
+the 2% two-resolution rule cannot hold at the affordable levels. Every C_D, C_D,p, C_D,v and C_L number from it
+(and any other quantity whose published L9-to-L17 change exceeds 2%; C_L moves 4.6-4.8% and C_D,v up to 4.4% in the
+reference data, judge re-gate `judge/3d_baselines_plan_gate_rev1.md` finding 3) is labelled
 "same-grid code-to-code verification, grid-unconverged (2% rule not met)" and never enters the bar or a physical
 claim (judge GATE, `judge/3d_baselines_plan_gate.md`, required change 8).
