@@ -1,7 +1,7 @@
 """B1D stage two: build the row list and check it against the judge's hand-derived lists (design section 16).
 
 No turbulence model is run.  The rows come from tools/b1d_rows.py (committed data, thinning of section 3, bands of
-section 4.1 with amendment 1).  This script prints the row list, the band of every row, the exclusions, and compares
+SPEC section 5).  This script prints the row list, the band of every row, the exclusions, and compares
 the five lists the judge derived by hand (judge/b1d_design_gate_rev5.md) with the tool's output.
 
     python validation/turbmom_b1d_rows.py          # output = validation/turbmom_b1d_rows.log
@@ -112,9 +112,9 @@ for qid, log in doc["thinning"].items():
     for l in log:
         print("   ", l)
 
-print("\n== 4. Rows: centre, band half-width w = max(w_i, w_ii, w_iii), which set, T2 window points, calibration flags ==")
+print("\n== 4. Rows: centre, band half-width w (SPEC section 5), which part set it, T2 window points, calibration flags ==")
 print("(w as a fraction of the centre, absolute for dU+; log/outer = points in the T2 windows of 4.2; cal = S-A / k-omega 2006 / SST with")
-print(" cal = cal (named in source read), nn = not named in source read (source cited), snr = source not read; w_i = wi_source: none/not;")
+print(" cal = cal (named in source read), nn = not named in source read (source cited), snr = source not read; w_i = wi_source: full/part(ial)/none/not (obtained);")
 print(" seen = the row's data directory is referenced by our own committed files, tools/b1d_seen.py)")
 for qid, rs in by.items():
     print(f"\n{qid}  [{rs[0]['quantity_label']}]  {len(rs)} rows")

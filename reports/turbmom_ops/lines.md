@@ -64,7 +64,7 @@ A freeze the coordinator has verified on the remote may be run without a second 
 
 ## Solver of record and dimensions (owner, 2026-12-18)
 
-- (Owner, 2026-12-21: one dimension at a time. The 1-D set is scored with the verified 1-D solver, and SU2 scores rows from the 2-D stage on; see `benchmark_1d_design.md` section 20.) **SU2 is the solver of record for every row.** Our closures are compiled into SU2 built from source; the in-house
+- (Owner, 2026-12-21: one dimension at a time. The 1-D set is scored with the verified 1-D solver, and SU2 scores rows from the 2-D stage on; see `reports/turbmom_ops/b1d/SPEC.md`.) **SU2 is the solver of record for every row.** Our closures are compiled into SU2 built from source; the in-house
   solvers (1-D parallel, marching, similarity, `rans2d`, `flow3d`) are screening tools and cross-checks, and must
   reproduce SU2 on shared cases. The references on the scoreboard become SU2's own S-A, k-ω 2006 and SST (SST a reference by owner decision 2026-12-21).
 - **Every rule and every row runs in 1-D, 2-D and 3-D**, plus whatever a row needs. A rule is written once as a

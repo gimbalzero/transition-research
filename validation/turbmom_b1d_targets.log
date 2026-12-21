@@ -1,0 +1,137 @@
+== pipe, Superpipe, open channel: bulk velocity from the profile ==
+  pipe.Ub.Re496                                    centre 17.151     second 17.15      diff   -0.01% band  0.5% ok  [profile integral]
+  pipe.Ub.Re1132                                   centre 19.431     second 19.444     diff   +0.07% band  0.9% ok  [profile integral]
+  pipe.Ub.Re1972                                   centre 20.918     second 20.917     diff   -0.00% band  0.9% ok  [profile integral]
+  pipe.Ub.Re3027                                   centre 21.967     second 21.966     diff   -0.00% band  0.5% ok  [profile integral]
+  pipe.Ub.Re6008                                   centre 23.719     second 23.699     diff   -0.08% band  0.5% ok  [profile integral]
+  pipe.Ub.Re12055                                  centre 25.385     second 25.384     diff   -0.00% band  0.5% ok  [profile integral]
+  superpipe.lambda.4af                             centre 0.019277   second 0.0193     diff   +0.12% band  2.2% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.8f                              centre 0.015255   second 0.015306   diff   +0.33% band  2.2% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.11f                             centre 0.013223   second 0.013247   diff   +0.18% band  3.2% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.14f                             centre 0.011283   second 0.011304   diff   +0.19% band  3.9% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.18f                             centre 0.0093998  second 0.0093999  diff   +0.00% band  5.5% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.21f                             centre 0.0082588  second 0.0082602  diff   +0.02% band  5.5% ok  [profile integral, log fill below the first point]
+  open_channel.Ub.Re181                            centre 15.774     second 15.771     diff   -0.02% band  0.5% ok  [profile integral]
+  open_channel.Ub.Re541                            centre 18.499     second 18.498     diff   -0.01% band  1.2% ok  [profile integral]
+  open_channel.Ub.Re994                            centre 20.111     second 20.111     diff   +0.00% band  1.0% ok  [profile integral]
+  open_channel.Ub.Re1996                           centre 21.871     second 21.87      diff   -0.00% band  0.9% ok  [profile integral]
+  open_channel.Ub.Re3009                           centre 22.799     second 22.798     diff   -0.00% band  0.3% ok  [profile integral]
+  open_channel.Ub.Re6010                           centre 24.625     second 24.625     diff   -0.00% band  0.3% ok  [profile integral]
+
+== channel, Couette: the centre is itself a profile integral or limit; the wall slope must be 1 in wall units ==
+  channel.Ub.Re186                                 U+/y+ below y+ = 1: 0.9987   last y/h 1.0000
+  channel.Ub.Re547                                 U+/y+ below y+ = 1: 0.9997   last y/h 1.0000
+  channel.Ub.Re934                                 U+/y+ below y+ = 1: 1.0000   last y/h 1.0000
+  channel.Ub.Re2004                                U+/y+ below y+ = 1: 1.0002   last y/h 1.0000
+  channel.Ub.Re4179                                U+/y+ below y+ = 1: 1.0001   last y/h 1.0000
+  couette.Cf.Re170                                 U+/y+ below y+ = 1: 0.9998   last y/h 0.9911
+  couette.Cf.Re258                                 U+/y+ below y+ = 1: 0.9998   last y/h 0.9911
+  couette.Cf.Re509                                 U+/y+ below y+ = 1: 0.9998   last y/h 0.9941
+  couette.Cf.Re989                                 U+/y+ below y+ = 1: 0.9997   last y/h 0.9956
+  couette.Cf.Re1033                                U+/y+ below y+ = 1: 1.0008   last y/h 1.0000
+  couette.Cf.Re1975                                U+/y+ below y+ = 1: 1.0003   last y/h 1.0000
+
+== Couette-Poiseuille: force balance, 2 P Re^2 = Re_tau,1^2 - s Re_tau,2^2 ==
+  cp_kkh.Retau_fixed.CP1                           centre 148        second 147.93     diff   -0.05% band  0.5% ok  [force balance with the other wall]
+  cp_kkh.Retau_moving.CP1                          centre 79         second 78.862     diff   -0.17% band  0.5% ok  [force balance with the other wall]
+  cp_kkh.Retau_moving.CP1                          centre 79         second 78.608     diff   -0.50% band  0.5% ok  [wall slope of the profile]
+  cp_kkh.Retau_fixed.CP2                           centre 152        second 153.38     diff   +0.91% band  0.9% ok  [force balance with the other wall]
+  cp_kkh.Retau_moving.CP2                          centre 49         second 53.131     diff   +8.43% band  8.4% ok  [force balance with the other wall]
+  cp_kkh.Retau_moving.CP2                          centre 49         second 48.549     diff   -0.92% band  8.4% ok  [wall slope of the profile]
+  cp_kkh.Retau_fixed.CP3                           centre 154        second 153.71     diff   -0.19% band  0.5% ok  [force balance with the other wall]
+  cp_kkh.Retau_moving.CP3                          centre 17.7       second 14.967     diff  -15.44% band 15.4% ok  [force balance with the other wall]
+  cp_kkh.Retau_moving.CP3                          centre 17.7       second 17.821     diff   +0.68% band 15.4% ok  [wall slope of the profile]
+  cp_cpqs.Retau_fpg.C3000a                         centre 281.38     second 281.25     diff   -0.05% band  0.5% ok  [force balance, P from the paper]
+  cp_cpqs.Retau_fpg.C6000a                         centre 525.7      second 525.6      diff   -0.02% band  0.5% ok  [force balance, P from the paper]
+  cp_cpqs.Retau_fpg.C6000b                         centre 532.1      second 532.49     diff   +0.07% band  0.5% ok  [force balance, P from the paper]
+  cp_cpqs.Retau_fpg.C12000a                        centre 979.33     second 976.49     diff   -0.29% band  0.5% ok  [force balance, P from the paper]
+  cp_cpqs.Retau_fpg.C12000b                        centre 997.61     second 997.81     diff   +0.02% band  0.5% ok  [force balance, P from the paper]
+
+== rotating channel: the two walls against the tabulated mean ==
+  rotating_channel.Retau_unstable.Reb31600.Ro0.45  centre 1445       second 1444.7     diff   -0.02% band  0.5% ok  [tabulated mean and the other wall]
+  rotating_channel.Retau_stable.Reb31600.Ro0.45    centre 925        second 924.51     diff   -0.05% band  0.5% ok  [tabulated mean and the other wall]
+  rotating_channel.Retau_unstable.Reb31600.Ro0.9   centre 988        second 987.72     diff   -0.03% band  0.5% ok  [tabulated mean and the other wall]
+  rotating_channel.Retau_stable.Reb31600.Ro0.9     centre 613        second 612.56     diff   -0.07% band  0.5% ok  [tabulated mean and the other wall]
+  rotating_channel.Retau_unstable.Reb31600.Ro1.2   centre 670        second 669.7      diff   -0.04% band  0.5% ok  [tabulated mean and the other wall]
+  rotating_channel.Retau_stable.Reb31600.Ro1.2     centre 428        second 427.54     diff   -0.11% band  0.5% ok  [tabulated mean and the other wall]
+  rotating_channel.Retau_unstable.Reb30000.Ro1.5   centre 462        second 461.17     diff   -0.18% band  0.5% ok  [tabulated mean and the other wall]
+  rotating_channel.Retau_stable.Reb30000.Ro1.5     centre 363        second 361.95     diff   -0.29% band  0.5% ok  [tabulated mean and the other wall]
+  rotating_channel.Retau_unstable.Reb30000.Ro2.1   centre 318        second 319        diff   +0.31% band  0.5% ok  [tabulated mean and the other wall]
+  rotating_channel.Retau_stable.Reb30000.Ro2.1     centre 319        second 320        diff   +0.31% band  0.5% ok  [tabulated mean and the other wall]
+  rotating_channel.Retau_unstable.Reb30000.Ro2.7   centre 302        second 302        diff   -0.00% band  0.5% ok  [tabulated mean and the other wall]
+  rotating_channel.Retau_stable.Reb30000.Ro2.7     centre 300        second 300        diff   -0.00% band  0.5% ok  [tabulated mean and the other wall]
+
+== rotating pipe: lambda = 32 (Re_tau/Re_b)^2 ==
+  rotating_pipe.lambda.Re0_3020.16.N0.25.case31    centre 0.01439    second 0.01439    diff   -0.00% band  1.0% ok  [Re_tau and Re_b of the file]
+  rotating_pipe.lambda.Re0_3020.16.N0.5.case32     centre 0.0121     second 0.0121     diff   -0.00% band  1.0% ok  [Re_tau and Re_b of the file]
+  rotating_pipe.lambda.Re0_3020.16.N1.case33       centre 0.0093645  second 0.0093645  diff   -0.00% band  1.1% ok  [Re_tau and Re_b of the file]
+  rotating_pipe.lambda.Re0_3020.16.N2.case34       centre 0.0064135  second 0.0064135  diff   -0.00% band  1.0% ok  [Re_tau and Re_b of the file]
+  rotating_pipe.lambda.Re0_3020.16.N4.case35       centre 0.0052243  second 0.0052243  diff   -0.00% band  1.5% ok  [Re_tau and Re_b of the file]
+
+== curved channel: wall slope of the mean velocity ==
+  curved_channel.Cf_convex.R10.Re87000             centre 0.0030905  second 0.0030904  diff   -0.00% band  1.0% ok  [first-cell slope]
+  curved_channel.Cf_convex.R20.Re87000             centre 0.0032779  second 0.0032782  diff   +0.01% band  1.0% ok  [first-cell slope]
+  curved_channel.Cf_convex.R3.Re87000              centre 0.0024633  second 0.0024632  diff   -0.01% band  1.0% ok  [first-cell slope]
+  curved_channel.Cf_convex.R40.5.Re87000           centre 0.0034755  second 0.0034758  diff   +0.01% band  1.0% ok  [first-cell slope]
+  curved_channel.Cf_convex.R6.Re87000              centre 0.0029179  second 0.0029178  diff   -0.01% band  1.0% ok  [first-cell slope]
+  curved_channel.Cf_concave.R10.Re87000            centre 0.0054066  second 0.0054049  diff   -0.03% band  1.0% ok  [first-cell slope]
+  curved_channel.Cf_concave.R20.Re87000            centre 0.0052316  second 0.0052299  diff   -0.03% band  1.0% ok  [first-cell slope]
+  curved_channel.Cf_concave.R3.Re87000             centre 0.0053248  second 0.0053256  diff   +0.01% band  1.0% ok  [first-cell slope]
+  curved_channel.Cf_concave.R40.5.Re87000          centre 0.0049931  second 0.0049915  diff   -0.03% band  1.0% ok  [first-cell slope]
+  curved_channel.Cf_concave.R6.Re87000             centre 0.0054221  second 0.0054228  diff   +0.01% band  1.0% ok  [first-cell slope]
+
+== injection and suction: wall slope and bulk velocity of the profile ==
+  injection.Cf_blown                               centre 0.006292   second 0.0062942  diff   +0.03% band  1.0% ok  [first-cell slope, profile bulk velocity]
+  injection.Cf_suction                             centre 0.012693   second 0.012677   diff   -0.12% band  1.0% ok  [first-cell slope, profile bulk velocity]
+
+== supersonic channel and pipe: C_f = 2 tau_w/(rho_b u_b^2) and Re_b = 2 rho_b u_b h/mu_w from the profile ==
+  (since 2026-12-21 the channel centres come from this same integral, so for them this is a reproduction, not a second
+   route; the pipe centres are the source's printed values and are an independent check of the definition. The total-stress
+   fit is a second route for all seven.)
+  compressible_channel.Cf.CH15A                    centre 0.0077865  second 0.0077865  diff   +0.00% band  1.0% ok  [profile integral]
+  compressible_channel.Cf.CH15A                    centre 0.0077865  second 0.0078397  diff   +0.68% band  1.0% ok  [wall stress from the total stress of the profile]
+      Re_b from the profile 5958, row input 5958
+  compressible_channel.Cf.CH15B                    centre 0.0064048  second 0.0064048  diff   +0.00% band  1.0% ok  [profile integral]
+  compressible_channel.Cf.CH15B                    centre 0.0064048  second 0.0064402  diff   +0.55% band  1.0% ok  [wall stress from the total stress of the profile]
+      Re_b from the profile 15147, row input 15147
+  compressible_channel.Cf.CH15C                    centre 0.00535    second 0.00535    diff   +0.00% band  1.0% ok  [profile integral]
+  compressible_channel.Cf.CH15C                    centre 0.00535    second 0.0053299  diff   -0.37% band  1.0% ok  [wall stress from the total stress of the profile]
+      Re_b from the profile 33532, row input 33532
+  compressible_channel.Cf.CH3                      centre 0.0070014  second 0.0070014  diff   +0.00% band  2.3% ok  [profile integral]
+  compressible_channel.Cf.CH3                      centre 0.0070014  second 0.0071656  diff   +2.34% band  2.3% ok  [wall stress from the total stress of the profile]
+      Re_b from the profile 9657, row input 9657
+  compressible_pipe.Cf.P15A                        centre 0.0087329  second 0.0087381  diff   +0.06% band  1.0% ok  [profile integral]
+  compressible_pipe.Cf.P15A                        centre 0.0087329  second 0.0087429  diff   +0.12% band  1.0% ok  [wall stress from the total stress of the profile]
+      Re_b from the profile 5897, row input 5897
+  compressible_pipe.Cf.P15B                        centre 0.0073784  second 0.0073796  diff   +0.02% band  1.0% ok  [profile integral]
+  compressible_pipe.Cf.P15B                        centre 0.0073784  second 0.0073712  diff   -0.10% band  1.0% ok  [wall stress from the total stress of the profile]
+      Re_b from the profile 14595, row input 14595
+  compressible_pipe.Cf.P15C                        centre 0.0062127  second 0.0062131  diff   +0.01% band  1.0% ok  [profile integral]
+  compressible_pipe.Cf.P15C                        centre 0.0062127  second 0.0062118  diff   -0.02% band  1.0% ok  [wall stress from the total stress of the profile]
+      Re_b from the profile 31490, row input 31489
+
+== fully rough pipe: Nikuradse's own law 1/sqrt(lambda) = 2 log10(r/k) + 1.74 ==
+  rough_pipe.lambda.rk15.logRe6.006                centre 0.060256   second 0.059716   diff   -0.90% band  2.0% ok  [the paper's fitted law]
+  rough_pipe.lambda.rk30.6.logRe6.000              centre 0.045604   second 0.04505    diff   -1.21% band  2.0% ok  [the paper's fitted law]
+  rough_pipe.lambda.rk60.logRe5.962                centre 0.035892   second 0.03565    diff   -0.68% band  2.0% ok  [the paper's fitted law]
+  rough_pipe.lambda.rk126.logRe5.970               centre 0.028119   second 0.028335   diff   +0.77% band  2.0% ok  [the paper's fitted law]
+  rough_pipe.lambda.rk252.logRe5.991               centre 0.023529   second 0.02336    diff   -0.72% band  2.0% ok  [the paper's fitted law]
+
+== rough channel: shift against ln(y+)/0.4 + 5.2 by window in (y-d)/H (reading only; the centre is smooth minus rough DNS) ==
+  rough_channel.dU.Retau750.kplus75 window 0.1-0.2: 8.381 (19 points), centre 7.986
+  rough_channel.dU.Retau750.kplus75 window 0.15-0.25: 8.283 (18 points), centre 7.986
+  rough_channel.dU.Retau750.kplus75 window 0.2-0.3: 8.179 (17 points), centre 7.986
+  rough_channel.dU.Retau1000.kplus100 window 0.1-0.2: 9.403 (20 points), centre 8.895
+  rough_channel.dU.Retau1000.kplus100 window 0.15-0.25: 9.249 (18 points), centre 8.895
+  rough_channel.dU.Retau1000.kplus100 window 0.2-0.3: 9.088 (16 points), centre 8.895
+
+== no second route in the committed data ==
+  annulus_axial: 12 rows
+  cp_cheng.Retau_top: 2 rows
+  cp_corenflos.Retau_fixed: 3 rows
+  cp_corenflos.Retau_fixed.couette_type: 1 rows
+  cp_corenflos.Retau_moving: 2 rows
+  cp_corenflos.Retau_moving.couette_type: 1 rows
+  sink_flow: 6 rows
+
+rows 108; second route or slope check 83; none 25; flagged 0

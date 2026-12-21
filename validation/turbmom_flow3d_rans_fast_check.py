@@ -146,12 +146,14 @@ def main():
         r = part_a(spec)
         name = spec[0]
         print(f"  {name}: N {r['N']}, nz {r['nz']}, dt {r['dt']}; clips (k, om) python {r['clips'][0]}, cpp {r['clips'][1]}")
-        print("    field       cpp-python     ulp ctrl")
+        # round-off readings depend on the CPU class (the backend is built with -march=native): stderr, not the log
+        print("    field       cpp-python     ulp ctrl", file=sys.stderr)
         for f in FIELDS:
-            print(f"    {f:<8s} {r['d'][f]:12.2e} {r['u'][f]:12.2e}")
+            print(f"    {f:<8s} {r['d'][f]:12.2e} {r['u'][f]:12.2e}", file=sys.stderr)
         mx = max(r["d"].values()); mu = max(r["u"].values())
         ok_a[name] = mx <= 2.0 * mu
-        print(f"    max      {mx:12.2e} {mu:12.2e}   cpp-python / ulp ctrl {mx / mu:.2f} (criterion <= 2): "
+        print(f"    max      {mx:12.2e} {mu:12.2e}   ratio {mx / mu:.2f}", file=sys.stderr)
+        print(f"    max over fields: cpp-python / ulp ctrl (criterion <= 2): "
               f"{'PASS' if ok_a[name] else 'FAIL'}; first bound 1e-10 (replaced): {'met' if mx <= TOL else 'not met'}")
         ok_t[name] = r["same14"]
         print(f"    fast path 1 thread and {NTH} threads equal bit for bit after {NSTEP} steps: {r['same14']}")

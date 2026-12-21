@@ -1,6 +1,6 @@
 {
- "version": "B1D rows, stage two (row list for the GATE; no model has been run on any row)",
- "design": "reports/turbmom_ops/benchmark_1d_design.md @ 93ff30f (FROZEN WITH LIMITS; amendment 1 section 17)",
+ "version": "B1D rows, 2026-12-21, bands as judged (judge/b1d_spec_draft4_gate.md)",
+ "design": "reports/turbmom_ops/b1d/SPEC.md (thinning and floors from benchmark_1d_design.md @ 93ff30f and its amendment 1)",
  "scope_out": [
   "F7 free shear: no rows (own gated plan)",
   "F5 transitional roughness: no rows (own gated plan)",
@@ -493,13 +493,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
-   "w_ii": 0.0,
+   "w_ii": 0.008542266726053864,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.008542266726053864,
+   "w_set": "w_ii",
+   "w_i_note": "Hoyas & Jimenez 2008, Phys. Fluids 20, 101511, 101511-3: \"[budgets only] the statistical uncertainty ranges from 4%-5% for B11 and BK, to 1%-2% for the other three budgets. Nothing is stated for the mean velocity.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -595,7 +596,8 @@
    },
    "notes": [
     "U_b+ = trapezoid integral of U+ over y/h in [0, 1] of the committed profile"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "channel.Ub.Re547",
@@ -646,13 +648,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
-   "w_ii": 0.0,
+   "w_ii": 0.009483382662885972,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.009483382662885972,
+   "w_set": "w_ii",
+   "w_i_note": "Hoyas & Jimenez 2008, Phys. Fluids 20, 101511, 101511-3: \"[budgets only] the statistical uncertainty ranges from 4%-5% for B11 and BK, to 1%-2% for the other three budgets. Nothing is stated for the mean velocity.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -889,7 +892,8 @@
    },
    "notes": [
     "U_b+ = trapezoid integral of U+ over y/h in [0, 1] of the committed profile"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "channel.Ub.Re934",
@@ -940,13 +944,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Hoyas & Jimenez 2008, Phys. Fluids 20, 101511, 101511-3: \"[budgets only] the statistical uncertainty ranges from 4%-5% for B11 and BK, to 1%-2% for the other three budgets. Nothing is stated for the mean velocity.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -1303,7 +1308,8 @@
    },
    "notes": [
     "U_b+ = trapezoid integral of U+ over y/h in [0, 1] of the committed profile"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "channel.Ub.Re2004",
@@ -1354,13 +1360,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
-   "w_ii": 0.0,
+   "w_ii": 0.009986711883342384,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.009986711883342384,
+   "w_set": "w_ii",
+   "w_i_note": "Hoyas & Jimenez 2006, Phys. Fluids 18, 011702, 011702-1: \"The rms differences between one-point statistics over the first and second halves of the run are of the order of 1%, and the asymmetry of the profiles is of the same order.\"; a split-half difference over 'one-point statistics', not a statement on U_b",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -1985,7 +1992,8 @@
    },
    "notes": [
     "U_b+ = trapezoid integral of U+ over y/h in [0, 1] of the committed profile"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "channel.Ub.Re4179",
@@ -2036,13 +2044,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
-   "w_ii": 0.0,
+   "w_ii": 0.007922880523712929,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.007922880523712929,
+   "w_set": "w_ii",
+   "w_i_note": "Lozano-Duran & Jimenez 2014, Phys. Fluids 26, 011702, 011702-3: \"one-standard-deviation error bar has been added to Fig. 1(b) [the indicator function] for case M4200 at y+ = 1000. Nothing is stated for U or U_b.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -3115,7 +3124,8 @@
    },
    "notes": [
     "U_b+ = trapezoid integral of U+ over y/h in [0, 1] of the committed profile"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "pipe.Ub.Re496",
@@ -3166,13 +3176,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Pirozzoli 2024, J. Fluid Mech. 989, A5 (arXiv:2407.14104), PDF p. 16, appendix A: \"[finer radial grid, 30R and 45R pipes] The resulting change in the one-point statistics is well below 1%\"; a sensitivity bound on one-point statistics, not an uncertainty of U_b+",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -3345,7 +3356,8 @@
    },
    "notes": [
     "U_b+ = Re_b/(2 Re_tau) from the file header; sqrt(8/lambda) = 17.1530; profile integral (axis row missing) = 17.1357"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "pipe.Ub.Re1132",
@@ -3396,13 +3408,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
-   "w_ii": 0.0,
+   "w_ii": 0.00858143607705768,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.00858143607705768,
+   "w_set": "w_ii",
+   "w_i_note": "Pirozzoli 2024, J. Fluid Mech. 989, A5 (arXiv:2407.14104), PDF p. 16, appendix A: \"[finer radial grid, 30R and 45R pipes] The resulting change in the one-point statistics is well below 1%\"; a sensitivity bound on one-point statistics, not an uncertainty of U_b+",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -3711,7 +3724,8 @@
    },
    "notes": [
     "U_b+ = Re_b/(2 Re_tau) from the file header; sqrt(8/lambda) = 19.4303; profile integral (axis row missing) = 19.4393"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "pipe.Ub.Re1972",
@@ -3762,13 +3776,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
-   "w_ii": 0.0,
+   "w_ii": 0.008965011593513188,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.008965011593513188,
+   "w_set": "w_ii",
+   "w_i_note": "Pirozzoli 2024, J. Fluid Mech. 989, A5 (arXiv:2407.14104), PDF p. 16, appendix A: \"[finer radial grid, 30R and 45R pipes] The resulting change in the one-point statistics is well below 1%\"; a sensitivity bound on one-point statistics, not an uncertainty of U_b+",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -4235,7 +4250,8 @@
    },
    "notes": [
     "U_b+ = Re_b/(2 Re_tau) from the file header; sqrt(8/lambda) = 20.9198; profile integral (axis row missing) = 20.9155"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "pipe.Ub.Re3027",
@@ -4286,13 +4302,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Pirozzoli 2024, J. Fluid Mech. 989, A5 (arXiv:2407.14104), PDF p. 16, appendix A: \"[finer radial grid, 30R and 45R pipes] The resulting change in the one-point statistics is well below 1%\"; a sensitivity bound on one-point statistics, not an uncertainty of U_b+",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -4929,7 +4946,8 @@
    },
    "notes": [
     "U_b+ = Re_b/(2 Re_tau) from the file header; sqrt(8/lambda) = 21.9661; profile integral (axis row missing) = 21.9652"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "pipe.Ub.Re6008",
@@ -4980,13 +4998,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Pirozzoli 2024, J. Fluid Mech. 989, A5 (arXiv:2407.14104), PDF p. 16, appendix A: \"[finer radial grid, 30R and 45R pipes] The resulting change in the one-point statistics is well below 1%\"; a sensitivity bound on one-point statistics, not an uncertainty of U_b+",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -6061,7 +6080,8 @@
    },
    "notes": [
     "U_b+ = Re_b/(2 Re_tau) from the file header; sqrt(8/lambda) = 23.7189; profile integral (axis row missing) = 23.6989"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "pipe.Ub.Re12055",
@@ -6112,13 +6132,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Pirozzoli 2024, J. Fluid Mech. 989, A5 (arXiv:2407.14104), PDF p. 16, appendix A: \"[finer radial grid, 30R and 45R pipes] The resulting change in the one-point statistics is well below 1%\"; a sensitivity bound on one-point statistics, not an uncertainty of U_b+",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -8145,7 +8166,8 @@
    },
    "notes": [
     "U_b+ = Re_b/(2 Re_tau) from the file header; sqrt(8/lambda) = 25.3796; profile integral (axis row missing) = 25.3841"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "superpipe.lambda.4af",
@@ -8198,13 +8220,14 @@
      }
     ]
    },
-   "wi_source": "none stated (paper read)",
-   "w_i": 0.0,
+   "wi_source": "full",
+   "w_i": 0.022,
    "w_ii": 0.0,
    "w_iii": 0.02,
-   "w": 0.02,
-   "w_set": "w_iii",
-   "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
+   "w_c": 0.0,
+   "w": 0.022,
+   "w_set": "w_i",
+   "w_i_note": "McKeon, Zagarola & Smits 2005, J. Fluid Mech. 538, 429 (same Superpipe friction data), 434: \"compared with the experimental accuracy in lambda of +-1.1 %.\"; 1.1% x 2 (+- with no level)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -8316,7 +8339,8 @@
    "notes": [
     "no lambda uncertainty at a stated level is in the committed README (it gives velocity +-0.3% and U+ +-0.57% at 95%, and a ~1% reprocessing spread); the paper itself is not read, so w_i = 0 and the 2% experimental floor sets w",
     "thinning variable p = Re_D (the judge's hand list is the same with p = Re_tau)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "superpipe.lambda.8f",
@@ -8369,13 +8393,14 @@
      }
     ]
    },
-   "wi_source": "none stated (paper read)",
-   "w_i": 0.0,
-   "w_ii": 0.0,
+   "wi_source": "full",
+   "w_i": 0.022,
+   "w_ii": 0.014177182642168901,
    "w_iii": 0.02,
-   "w": 0.02,
-   "w_set": "w_iii",
-   "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
+   "w_c": 0.0,
+   "w": 0.022,
+   "w_set": "w_i",
+   "w_i_note": "McKeon, Zagarola & Smits 2005, J. Fluid Mech. 538, 429 (same Superpipe friction data), 434: \"compared with the experimental accuracy in lambda of +-1.1 %.\"; 1.1% x 2 (+- with no level)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -8507,7 +8532,8 @@
    "notes": [
     "no lambda uncertainty at a stated level is in the committed README (it gives velocity +-0.3% and U+ +-0.57% at 95%, and a ~1% reprocessing spread); the paper itself is not read, so w_i = 0 and the 2% experimental floor sets w",
     "thinning variable p = Re_D (the judge's hand list is the same with p = Re_tau)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "superpipe.lambda.11f",
@@ -8560,13 +8586,14 @@
      }
     ]
    },
-   "wi_source": "none stated (paper read)",
-   "w_i": 0.0,
-   "w_ii": 0.0,
+   "wi_source": "full",
+   "w_i": 0.022,
+   "w_ii": 0.03178377417803353,
    "w_iii": 0.02,
-   "w": 0.02,
-   "w_set": "w_iii",
-   "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
+   "w_c": 0.0,
+   "w": 0.03178377417803353,
+   "w_set": "w_ii",
+   "w_i_note": "McKeon, Zagarola & Smits 2005, J. Fluid Mech. 538, 429 (same Superpipe friction data), 434: \"compared with the experimental accuracy in lambda of +-1.1 %.\"; 1.1% x 2 (+- with no level)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -8712,7 +8739,8 @@
    "notes": [
     "no lambda uncertainty at a stated level is in the committed README (it gives velocity +-0.3% and U+ +-0.57% at 95%, and a ~1% reprocessing spread); the paper itself is not read, so w_i = 0 and the 2% experimental floor sets w",
     "thinning variable p = Re_D (the judge's hand list is the same with p = Re_tau)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "superpipe.lambda.14f",
@@ -8765,13 +8793,14 @@
      }
     ]
    },
-   "wi_source": "none stated (paper read)",
-   "w_i": 0.0,
-   "w_ii": 0.0,
+   "wi_source": "full",
+   "w_i": 0.022,
+   "w_ii": 0.038848399237555065,
    "w_iii": 0.02,
-   "w": 0.02,
-   "w_set": "w_iii",
-   "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
+   "w_c": 0.0,
+   "w": 0.038848399237555065,
+   "w_set": "w_ii",
+   "w_i_note": "McKeon, Zagarola & Smits 2005, J. Fluid Mech. 538, 429 (same Superpipe friction data), 434: \"compared with the experimental accuracy in lambda of +-1.1 %.\"; 1.1% x 2 (+- with no level)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -8917,7 +8946,8 @@
    "notes": [
     "no lambda uncertainty at a stated level is in the committed README (it gives velocity +-0.3% and U+ +-0.57% at 95%, and a ~1% reprocessing spread); the paper itself is not read, so w_i = 0 and the 2% experimental floor sets w",
     "thinning variable p = Re_D (the judge's hand list is the same with p = Re_tau)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "superpipe.lambda.18f",
@@ -8970,13 +9000,14 @@
      }
     ]
    },
-   "wi_source": "none stated (paper read)",
-   "w_i": 0.0,
-   "w_ii": 0.0,
+   "wi_source": "full",
+   "w_i": 0.022,
+   "w_ii": 0.05491615417998148,
    "w_iii": 0.02,
-   "w": 0.02,
-   "w_set": "w_iii",
-   "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
+   "w_c": 0.0,
+   "w": 0.05491615417998148,
+   "w_set": "w_ii",
+   "w_i_note": "McKeon, Zagarola & Smits 2005, J. Fluid Mech. 538, 429 (same Superpipe friction data), 434: \"compared with the experimental accuracy in lambda of +-1.1 %.\"; 1.1% x 2 (+- with no level)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -9122,7 +9153,8 @@
    "notes": [
     "no lambda uncertainty at a stated level is in the committed README (it gives velocity +-0.3% and U+ +-0.57% at 95%, and a ~1% reprocessing spread); the paper itself is not read, so w_i = 0 and the 2% experimental floor sets w",
     "thinning variable p = Re_D (the judge's hand list is the same with p = Re_tau)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "superpipe.lambda.21f",
@@ -9175,13 +9207,14 @@
      }
     ]
    },
-   "wi_source": "none stated (paper read)",
-   "w_i": 0.0,
-   "w_ii": 0.0,
+   "wi_source": "full",
+   "w_i": 0.022,
+   "w_ii": 0.054957332424817006,
    "w_iii": 0.02,
-   "w": 0.02,
-   "w_set": "w_iii",
-   "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
+   "w_c": 0.0,
+   "w": 0.054957332424817006,
+   "w_set": "w_ii",
+   "w_i_note": "McKeon, Zagarola & Smits 2005, J. Fluid Mech. 538, 429 (same Superpipe friction data), 434: \"compared with the experimental accuracy in lambda of +-1.1 %.\"; 1.1% x 2 (+- with no level)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -9327,7 +9360,8 @@
    "notes": [
     "no lambda uncertainty at a stated level is in the committed README (it gives velocity +-0.3% and U+ +-0.57% at 95%, and a ~1% reprocessing spread); the paper itself is not read, so w_i = 0 and the 2% experimental floor sets w",
     "thinning variable p = Re_D (the judge's hand list is the same with p = Re_tau)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "open_channel.Ub.Re181",
@@ -9363,13 +9397,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
-   "w_ii": 0.0,
+   "wi_source": "full",
+   "w_i": 0.003,
+   "w_ii": 0.005160884908882261,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.005160884908882261,
+   "w_set": "w_ii",
+   "w_i_note": "Pirozzoli 2023, J. Fluid Mech. 971, A15, 971 A15-5 (section 2): \"we find that the sampling and discretization errors are at most 0.3 % for the friction coefficient, 0.5 % for the mean velocity at the free surface, and 0.6 % for the peak velocity variances.\"; C_f 0.3% -> U_b+ 0.15%, x 2 (no level stated)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -9479,7 +9514,8 @@
    },
    "notes": [
     "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "open_channel.Ub.Re541",
@@ -9515,13 +9551,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
-   "w_ii": 0.0,
+   "wi_source": "full",
+   "w_i": 0.003,
+   "w_ii": 0.01174469007820794,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.01174469007820794,
+   "w_set": "w_ii",
+   "w_i_note": "Pirozzoli 2023, J. Fluid Mech. 971, A15, 971 A15-5 (section 2): \"we find that the sampling and discretization errors are at most 0.3 % for the friction coefficient, 0.5 % for the mean velocity at the free surface, and 0.6 % for the peak velocity variances.\"; C_f 0.3% -> U_b+ 0.15%, x 2 (no level stated)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -9732,7 +9769,8 @@
    },
    "notes": [
     "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "open_channel.Ub.Re994",
@@ -9741,15 +9779,15 @@
    "quantity": "Ub+",
    "quantity_group": "open_channel.Ub",
    "quantity_label": "U_b+",
-   "value_centre": 20.251578894279323,
-   "row_source_value": 20.251578894279323,
+   "value_centre": 20.111416125311056,
+   "row_source_value": 20.111416125311056,
    "value_unit": "fraction of the centre",
    "parameters": {
     "Re_tau": 994.435486,
-    "Re_b": 20138.8887
+    "Re_b": 19999.505868721935
    },
    "case_inputs": {
-    "Re_b": 20138.8887,
+    "Re_b": 19999.505868721935,
     "note": "constant bulk velocity; Re_tau is an outcome"
    },
    "source_file": "data/open_channel_dns/oc_Retau1000_profiles.dat",
@@ -9758,7 +9796,7 @@
     "cite": "Pirozzoli 2023 (J. Fluid Mech. 971, A15)",
     "type": "DNS",
     "dataset": "data/open_channel_dns/oc_Retau1000_profiles.dat",
-    "value": 20.251578894279323,
+    "value": 20.111416125311056,
     "param": 994.435486,
     "is_row_source": true,
     "run": null
@@ -9768,13 +9806,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
-   "w_ii": 0.0,
+   "wi_source": "full",
+   "w_i": 0.003,
+   "w_ii": 0.009504794789932512,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.009504794789932512,
+   "w_set": "w_ii",
+   "w_i_note": "Pirozzoli 2023, J. Fluid Mech. 971, A15, 971 A15-5 (section 2): \"we find that the sampling and discretization errors are at most 0.3 % for the friction coefficient, 0.5 % for the mean velocity at the free surface, and 0.6 % for the peak velocity variances.\"; C_f 0.3% -> U_b+ 0.15%, x 2 (no level stated)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -10088,8 +10127,9 @@
     "n_files": 13
    },
    "notes": [
-    "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
-   ]
+    "U_b+ from the profile: the flowprop Re_b = 20139 disagrees with the profile by +0.70%, while the README's nominal Re_b = 20000 agrees with it; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
+   ],
+   "band_flags": []
   },
   {
    "row_id": "open_channel.Ub.Re1996",
@@ -10125,13 +10165,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
-   "w_ii": 0.0,
+   "wi_source": "full",
+   "w_i": 0.003,
+   "w_ii": 0.0086072789273593,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.0086072789273593,
+   "w_set": "w_ii",
+   "w_i_note": "Pirozzoli 2023, J. Fluid Mech. 971, A15, 971 A15-5 (section 2): \"we find that the sampling and discretization errors are at most 0.3 % for the friction coefficient, 0.5 % for the mean velocity at the free surface, and 0.6 % for the peak velocity variances.\"; C_f 0.3% -> U_b+ 0.15%, x 2 (no level stated)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -10636,7 +10677,8 @@
    },
    "notes": [
     "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "open_channel.Ub.Re3009",
@@ -10672,13 +10714,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
+   "wi_source": "full",
+   "w_i": 0.003,
    "w_ii": 0.0,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.003,
+   "w_set": "w_i",
+   "w_i_note": "Pirozzoli 2023, J. Fluid Mech. 971, A15, 971 A15-5 (section 2): \"we find that the sampling and discretization errors are at most 0.3 % for the friction coefficient, 0.5 % for the mean velocity at the free surface, and 0.6 % for the peak velocity variances.\"; C_f 0.3% -> U_b+ 0.15%, x 2 (no level stated)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -11373,7 +11416,8 @@
    },
    "notes": [
     "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "open_channel.Ub.Re6010",
@@ -11409,13 +11453,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
+   "wi_source": "full",
+   "w_i": 0.003,
    "w_ii": 0.0,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.003,
+   "w_set": "w_i",
+   "w_i_note": "Pirozzoli 2023, J. Fluid Mech. 971, A15, 971 A15-5 (section 2): \"we find that the sampling and discretization errors are at most 0.3 % for the friction coefficient, 0.5 % for the mean velocity at the free surface, and 0.6 % for the peak velocity variances.\"; C_f 0.3% -> U_b+ 0.15%, x 2 (no level stated)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -12582,7 +12627,8 @@
    },
    "notes": [
     "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "annulus_axial.Cf_i.alpha0.0244",
@@ -12644,13 +12690,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Orlandi, Soldati & Pirozzoli 2025, J. Fluid Mech. 1009, A29, -: \"No uncertainty of C_f is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -12670,7 +12717,8 @@
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "annulus_axial.Cf_i.alpha0.0476",
@@ -12732,13 +12780,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Orlandi, Soldati & Pirozzoli 2025, J. Fluid Mech. 1009, A29, -: \"No uncertainty of C_f is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -12758,7 +12807,8 @@
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "annulus_axial.Cf_i.alpha0.111",
@@ -12820,13 +12870,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Orlandi, Soldati & Pirozzoli 2025, J. Fluid Mech. 1009, A29, -: \"No uncertainty of C_f is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -12846,7 +12897,8 @@
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "annulus_axial.Cf_i.alpha0.2",
@@ -12908,13 +12960,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Orlandi, Soldati & Pirozzoli 2025, J. Fluid Mech. 1009, A29, -: \"No uncertainty of C_f is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -12934,7 +12987,8 @@
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "annulus_axial.Cf_i.alpha0.5",
@@ -12996,13 +13050,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Orlandi, Soldati & Pirozzoli 2025, J. Fluid Mech. 1009, A29, -: \"No uncertainty of C_f is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -13022,7 +13077,8 @@
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "annulus_axial.Cf_i.alpha0.99",
@@ -13084,13 +13140,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
-   "w_ii": 0.0,
+   "w_ii": 0.016921767071163593,
    "w_iii": 0.01,
-   "w": 0.01,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.016921767071163593,
+   "w_set": "w_ii",
+   "w_i_note": "Orlandi, Soldati & Pirozzoli 2025, J. Fluid Mech. 1009, A29, -: \"No uncertainty of C_f is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -13110,7 +13167,8 @@
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "annulus_axial.Cf_o.alpha0.0244",
@@ -13172,13 +13230,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Orlandi, Soldati & Pirozzoli 2025, J. Fluid Mech. 1009, A29, -: \"No uncertainty of C_f is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -13198,7 +13257,8 @@
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "annulus_axial.Cf_o.alpha0.0476",
@@ -13260,13 +13320,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Orlandi, Soldati & Pirozzoli 2025, J. Fluid Mech. 1009, A29, -: \"No uncertainty of C_f is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -13286,7 +13347,8 @@
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "annulus_axial.Cf_o.alpha0.111",
@@ -13348,13 +13410,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Orlandi, Soldati & Pirozzoli 2025, J. Fluid Mech. 1009, A29, -: \"No uncertainty of C_f is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -13374,7 +13437,8 @@
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "annulus_axial.Cf_o.alpha0.2",
@@ -13436,13 +13500,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Orlandi, Soldati & Pirozzoli 2025, J. Fluid Mech. 1009, A29, -: \"No uncertainty of C_f is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -13462,7 +13527,8 @@
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "annulus_axial.Cf_o.alpha0.5",
@@ -13524,13 +13590,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Orlandi, Soldati & Pirozzoli 2025, J. Fluid Mech. 1009, A29, -: \"No uncertainty of C_f is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -13550,7 +13617,8 @@
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "annulus_axial.Cf_o.alpha0.99",
@@ -13612,13 +13680,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
-   "w_ii": 0.0,
+   "w_ii": 0.014646223724635447,
    "w_iii": 0.01,
-   "w": 0.01,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.014646223724635447,
+   "w_set": "w_ii",
+   "w_i_note": "Orlandi, Soldati & Pirozzoli 2025, J. Fluid Mech. 1009, A29, -: \"No uncertainty of C_f is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -13638,7 +13707,8 @@
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "couette.Cf.Re170",
@@ -13689,13 +13759,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Pirozzoli, Bernardini & Orlandi 2014, J. Fluid Mech. 758, 327, 329: \"[variances only] the running average of the streamwise velocity variance ranges within a band of no more that 1% with respect to its final value. Nothing is stated for U or C_f.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -13857,7 +13928,8 @@
    },
    "notes": [
     "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "couette.Cf.Re258",
@@ -13908,13 +13980,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Pirozzoli, Bernardini & Orlandi 2014, J. Fluid Mech. 758, 327, 329: \"[variances only] the running average of the streamwise velocity variance ranges within a band of no more that 1% with respect to its final value. Nothing is stated for U or C_f.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -14089,7 +14162,8 @@
    },
    "notes": [
     "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "couette.Cf.Re509",
@@ -14106,8 +14180,8 @@
     "u_c_plus": 19.889870115995
    },
    "case_inputs": {
-    "Re_c": 10133.378455896542,
-    "note": "Re_c = h u_c/nu (u_c = half the wall-speed difference); Re_c from Re_tau times the extrapolated u_c+"
+    "Re_c": 10000.04137003665,
+    "note": "Re_c = h u_c/nu of the primary reference (LM2018), whose C_f is the centre; the row's source file is at Re_c = 10133"
    },
    "source_file": "data/couette_dns/coue507.dat",
    "primary_reference": {
@@ -14149,13 +14223,14 @@
      }
     ]
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
-   "w_ii": 0.0027973911088948165,
+   "wi_source": "partial",
+   "w_i": 0.009031610637230306,
+   "w_ii": 0.008357556527830289,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Lee & Moser 2018, J. Fluid Mech. 842, 128 (arXiv:1706.09800), figure 10a, appendix A: \"Standard deviations of estimated statistical quantities due to finite sample size. [mean velocity, case R500L at the centreline, read from the figure: about 0.045 u_tau, +-0.005; no number is in the text]\"; sigma(U_c)/U_c = 0.23% (read from a figure), x 2 for C_f, x 2",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -14442,6 +14517,9 @@
    },
    "notes": [
     "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
+   ],
+   "band_flags": [
+    "source states a partial (sampling-only) uncertainty"
    ]
   },
   {
@@ -14493,13 +14571,14 @@
      }
     ]
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Pirozzoli, Bernardini & Orlandi 2014, J. Fluid Mech. 758, 327, 329: \"[variances only] the running average of the streamwise velocity variance ranges within a band of no more that 1% with respect to its final value. Nothing is stated for U or C_f.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -14916,7 +14995,8 @@
    },
    "notes": [
     "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "couette.Cf.Re1033",
@@ -14967,13 +15047,14 @@
      }
     ]
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
+   "wi_source": "partial",
+   "w_i": 0.004,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Hoyas & Oberlack 2024, J. Fluid Mech. 987, R9, 987 R9-4: \"While the standard deviation of the data is below 0.4 % for U, it is considerably larger, up to 7 %, for the intensities. ... As the number of samples is 85000, the standard error is below 0.1 % in every statistic presented.\"; standard error 0.1% x 2 on u_c+, C_f = 2/u_c+^2: x 2",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -15350,6 +15431,9 @@
    },
    "notes": [
     "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
+   ],
+   "band_flags": [
+    "source states a partial (sampling-only) uncertainty"
    ]
   },
   {
@@ -15401,13 +15485,14 @@
      }
     ]
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
+   "wi_source": "partial",
+   "w_i": 0.004,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Hoyas & Oberlack 2024, J. Fluid Mech. 987, R9, 987 R9-4: \"While the standard deviation of the data is below 0.4 % for U, it is considerably larger, up to 7 %, for the intensities. ... As the number of samples is 85000, the standard error is below 0.1 % in every statistic presented.\"; standard error 0.1% x 2 on u_c+, C_f = 2/u_c+^2: x 2",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -16032,6 +16117,9 @@
    },
    "notes": [
     "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
+   ],
+   "band_flags": [
+    "source states a partial (sampling-only) uncertainty"
    ]
   },
   {
@@ -16074,13 +16162,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0004977498818551362,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Kuroda, Kasagi & Hirata 1993 (conference proceedings); the ERCOFTAC case 046 page states no uncertainty",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -16202,6 +16291,9 @@
    },
    "notes": [
     "Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -16244,13 +16336,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.00908940465788155,
+   "w": 0.00908940465788155,
+   "w_set": "w_c",
+   "w_i_note": "Kuroda, Kasagi & Hirata 1993 (conference proceedings); the ERCOFTAC case 046 page states no uncertainty",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -16388,6 +16481,9 @@
    },
    "notes": [
     "Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -16430,13 +16526,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0018842596158682445,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Kuroda, Kasagi & Hirata 1993 (conference proceedings); the ERCOFTAC case 046 page states no uncertainty",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -16611,6 +16708,9 @@
    },
    "notes": [
     "Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -16653,13 +16753,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.00496305178539469,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Kuroda, Kasagi & Hirata 1993 (conference proceedings); the ERCOFTAC case 046 page states no uncertainty",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -16727,6 +16828,9 @@
    },
    "notes": [
     "Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -16769,13 +16873,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.08430782002303161,
+   "w": 0.08430782002303161,
+   "w_set": "w_c",
+   "w_i_note": "Kuroda, Kasagi & Hirata 1993 (conference proceedings); the ERCOFTAC case 046 page states no uncertainty",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -16831,6 +16936,9 @@
    },
    "notes": [
     "Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -16873,13 +16981,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.15442770920362903,
+   "w": 0.15442770920362903,
+   "w_set": "w_c",
+   "w_i_note": "Kuroda, Kasagi & Hirata 1993 (conference proceedings); the ERCOFTAC case 046 page states no uncertainty",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -16919,6 +17028,9 @@
    },
    "notes": [
     "Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -16962,13 +17074,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
+   "w_i_note": "Corenflos et al. 1993 (proceedings and PhD thesis); the ERCOFTAC case 036 page states no uncertainty (u_tau on the fixed wall from the uv profile)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -17029,6 +17142,9 @@
    "notes": [
     "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either",
     "station 5 profile file"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -17072,13 +17188,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
+   "w_i_note": "Corenflos et al. 1993 (proceedings and PhD thesis); the ERCOFTAC case 036 page states no uncertainty (u_tau on the fixed wall from the uv profile)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -17143,6 +17260,9 @@
    "notes": [
     "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either",
     "station 5 profile file"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -17186,13 +17306,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
+   "w_i_note": "Corenflos et al. 1993 (proceedings and PhD thesis); the ERCOFTAC case 036 page states no uncertainty (u_tau on the fixed wall from the uv profile)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -17247,6 +17368,9 @@
    "notes": [
     "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either",
     "couette-type: stations 4 (typcou4) and 5 (typcou5) share every parameter; step 2 keeps the first in file order, typcou4"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -17290,13 +17414,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
+   "w_i_note": "Corenflos et al. 1993 (proceedings and PhD thesis); the ERCOFTAC case 036 page states no uncertainty (u_tau on the fixed wall from the uv profile)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -17345,6 +17470,9 @@
    "notes": [
     "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either",
     "station 5 profile file"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -17388,13 +17516,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
+   "w_i_note": "Corenflos et al. 1993 (proceedings and PhD thesis); the ERCOFTAC case 036 page states no uncertainty (u_tau on the fixed wall from the uv profile)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -17451,6 +17580,9 @@
    "notes": [
     "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either",
     "couette-type: stations 4 (typcou4) and 5 (typcou5) share every parameter; step 2 keeps the first in file order, typcou4"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -17492,13 +17624,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "none stated (paper read)",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
+   "w_i_note": "Coleman et al. 2017, Flow Turbul. Combust. 99, 553, section 3: \"No number is stated; 'The close agreement [of three codes] points to the accuracy and reliability of the DNS data'.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -17972,7 +18105,8 @@
    "notes": [
     "Re_tau,FPG = Re * sqrt(|dU/dy h/Uw| / Re) at the wall row",
     "APG wall (tau ratio -1.23e-03) is not a row: zero-stress rule"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "cp_cpqs.Retau_fpg.C6000a",
@@ -18013,13 +18147,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "none stated (paper read)",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
+   "w_i_note": "Coleman et al. 2017, Flow Turbul. Combust. 99, 553, section 3: \"No number is stated; 'The close agreement [of three codes] points to the accuracy and reliability of the DNS data'.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -18513,7 +18648,8 @@
    "notes": [
     "Re_tau,FPG = Re * sqrt(|dU/dy h/Uw| / Re) at the wall row",
     "APG wall (tau ratio 3.37e-03) is not a row: zero-stress rule"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "cp_cpqs.Retau_fpg.C6000b",
@@ -18554,13 +18690,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "none stated (paper read)",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
+   "w_i_note": "Coleman et al. 2017, Flow Turbul. Combust. 99, 553, section 3: \"No number is stated; 'The close agreement [of three codes] points to the accuracy and reliability of the DNS data'.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -19054,7 +19191,8 @@
    "notes": [
     "Re_tau,FPG = Re * sqrt(|dU/dy h/Uw| / Re) at the wall row",
     "APG wall (tau ratio -1.51e-03) is not a row: zero-stress rule"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "cp_cpqs.Retau_fpg.C12000a",
@@ -19095,13 +19233,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "none stated (paper read)",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
+   "w_i_note": "Coleman et al. 2017, Flow Turbul. Combust. 99, 553, section 3: \"No number is stated; 'The close agreement [of three codes] points to the accuracy and reliability of the DNS data'.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -19845,7 +19984,8 @@
    "notes": [
     "Re_tau,FPG = Re * sqrt(|dU/dy h/Uw| / Re) at the wall row",
     "APG wall (tau ratio 6.49e-03) is not a row: zero-stress rule"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "cp_cpqs.Retau_fpg.C12000b",
@@ -19886,13 +20026,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "none stated (paper read)",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
+   "w_i_note": "Coleman et al. 2017, Flow Turbul. Combust. 99, 553, section 3: \"No number is stated; 'The close agreement [of three codes] points to the accuracy and reliability of the DNS data'.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -20400,7 +20541,8 @@
    "notes": [
     "Re_tau,FPG = Re * sqrt(|dU/dy h/Uw| / Re) at the wall row",
     "APG wall (tau ratio 1.62e-03) is not a row: zero-stress rule"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "cp_cheng.Retau_top.Re4000",
@@ -20439,13 +20581,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Cheng et al. 2023, JFM 955 A4 (paywalled; metadata-only at CaltechAUTHORS)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -20463,7 +20606,10 @@
     "directory": "couette_poiseuille_cheng2023",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": [
+    "primary paper not obtained"
+   ]
   },
   {
    "row_id": "cp_cheng.Retau_top.Re6000",
@@ -20502,13 +20648,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Cheng et al. 2023, JFM 955 A4 (paywalled; metadata-only at CaltechAUTHORS)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -20526,7 +20673,10 @@
     "directory": "couette_poiseuille_cheng2023",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": [
+    "primary paper not obtained"
+   ]
   },
   {
    "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro0.45",
@@ -20564,13 +20714,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Brethouwer 2017, J. Fluid Mech. 828, 424 (arXiv:1612.00254), -: \"No uncertainty is stated (text searched); burst periods are excluded from the statistics.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -20588,7 +20739,8 @@
     "directory": "rotating_channel_dns",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": []
   },
   {
    "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro0.9",
@@ -20626,13 +20778,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Brethouwer 2017, J. Fluid Mech. 828, 424 (arXiv:1612.00254), -: \"No uncertainty is stated (text searched); burst periods are excluded from the statistics.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -20650,7 +20803,8 @@
     "directory": "rotating_channel_dns",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": []
   },
   {
    "row_id": "rotating_channel.Retau_unstable.Reb31600.Ro1.2",
@@ -20688,13 +20842,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Brethouwer 2017, J. Fluid Mech. 828, 424 (arXiv:1612.00254), -: \"No uncertainty is stated (text searched); burst periods are excluded from the statistics.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -20712,7 +20867,8 @@
     "directory": "rotating_channel_dns",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": []
   },
   {
    "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro1.5",
@@ -20750,13 +20906,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Brethouwer 2017, J. Fluid Mech. 828, 424 (arXiv:1612.00254), -: \"No uncertainty is stated (text searched); burst periods are excluded from the statistics.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -20774,7 +20931,8 @@
     "directory": "rotating_channel_dns",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": []
   },
   {
    "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro2.1",
@@ -20812,13 +20970,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Brethouwer 2017, J. Fluid Mech. 828, 424 (arXiv:1612.00254), -: \"No uncertainty is stated (text searched); burst periods are excluded from the statistics.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -20836,7 +20995,8 @@
     "directory": "rotating_channel_dns",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": []
   },
   {
    "row_id": "rotating_channel.Retau_unstable.Reb30000.Ro2.7",
@@ -20874,13 +21034,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Brethouwer 2017, J. Fluid Mech. 828, 424 (arXiv:1612.00254), -: \"No uncertainty is stated (text searched); burst periods are excluded from the statistics.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -20898,7 +21059,8 @@
     "directory": "rotating_channel_dns",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": []
   },
   {
    "row_id": "rotating_channel.Retau_stable.Reb31600.Ro0.45",
@@ -20936,13 +21098,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Brethouwer 2017, J. Fluid Mech. 828, 424 (arXiv:1612.00254), -: \"No uncertainty is stated (text searched); burst periods are excluded from the statistics.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -20960,7 +21123,8 @@
     "directory": "rotating_channel_dns",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": []
   },
   {
    "row_id": "rotating_channel.Retau_stable.Reb31600.Ro0.9",
@@ -20998,13 +21162,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Brethouwer 2017, J. Fluid Mech. 828, 424 (arXiv:1612.00254), -: \"No uncertainty is stated (text searched); burst periods are excluded from the statistics.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -21022,7 +21187,8 @@
     "directory": "rotating_channel_dns",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": []
   },
   {
    "row_id": "rotating_channel.Retau_stable.Reb31600.Ro1.2",
@@ -21060,13 +21226,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Brethouwer 2017, J. Fluid Mech. 828, 424 (arXiv:1612.00254), -: \"No uncertainty is stated (text searched); burst periods are excluded from the statistics.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -21084,7 +21251,8 @@
     "directory": "rotating_channel_dns",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": []
   },
   {
    "row_id": "rotating_channel.Retau_stable.Reb30000.Ro1.5",
@@ -21122,13 +21290,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Brethouwer 2017, J. Fluid Mech. 828, 424 (arXiv:1612.00254), -: \"No uncertainty is stated (text searched); burst periods are excluded from the statistics.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -21146,7 +21315,8 @@
     "directory": "rotating_channel_dns",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": []
   },
   {
    "row_id": "rotating_channel.Retau_stable.Reb30000.Ro2.1",
@@ -21184,13 +21354,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Brethouwer 2017, J. Fluid Mech. 828, 424 (arXiv:1612.00254), -: \"No uncertainty is stated (text searched); burst periods are excluded from the statistics.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -21208,7 +21379,8 @@
     "directory": "rotating_channel_dns",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": []
   },
   {
    "row_id": "rotating_channel.Retau_stable.Reb30000.Ro2.7",
@@ -21246,13 +21418,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Brethouwer 2017, J. Fluid Mech. 828, 424 (arXiv:1612.00254), -: \"No uncertainty is stated (text searched); burst periods are excluded from the statistics.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -21270,7 +21443,8 @@
     "directory": "rotating_channel_dns",
     "n_files": 6
    },
-   "notes": []
+   "notes": [],
+   "band_flags": []
   },
   {
    "row_id": "rotating_pipe.lambda.Re0_3020.16.N0.25.case31",
@@ -21311,13 +21485,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
+   "wi_source": "partial",
+   "w_i": 0.0074,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Xiao et al. 2024, J. Fluid Mech. 996, A24 (arXiv:2407.18861), PDF p. 4, table of flow cases: \"The standard uncertainty of the friction factor is estimated using a modified batch means method (Russo & Luchini 2017) [lambda x 1000 +- per cent, per case]\"; standard uncertainty 0.37% x 2",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -21950,6 +22125,9 @@
    },
    "notes": [
     "grouped by nominal Re_tau0 (column 2) per the table; same groups as Re_b (section 16 N4)"
+   ],
+   "band_flags": [
+    "source states a partial (sampling-only) uncertainty"
    ]
   },
   {
@@ -21991,13 +22169,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
+   "wi_source": "partial",
+   "w_i": 0.0054,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Xiao et al. 2024, J. Fluid Mech. 996, A24 (arXiv:2407.18861), PDF p. 4, table of flow cases: \"The standard uncertainty of the friction factor is estimated using a modified batch means method (Russo & Luchini 2017) [lambda x 1000 +- per cent, per case]\"; standard uncertainty 0.27% x 2",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -22628,6 +22807,9 @@
    },
    "notes": [
     "grouped by nominal Re_tau0 (column 2) per the table; same groups as Re_b (section 16 N4)"
+   ],
+   "band_flags": [
+    "source states a partial (sampling-only) uncertainty"
    ]
   },
   {
@@ -22669,13 +22851,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
+   "wi_source": "partial",
+   "w_i": 0.0108,
    "w_ii": 0.0,
    "w_iii": 0.01,
-   "w": 0.01,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.0108,
+   "w_set": "w_i_partial",
+   "w_i_note": "Xiao et al. 2024, J. Fluid Mech. 996, A24 (arXiv:2407.18861), PDF p. 4, table of flow cases: \"The standard uncertainty of the friction factor is estimated using a modified batch means method (Russo & Luchini 2017) [lambda x 1000 +- per cent, per case]\"; standard uncertainty 0.54% x 2",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -23304,6 +23487,9 @@
    },
    "notes": [
     "grouped by nominal Re_tau0 (column 2) per the table; same groups as Re_b (section 16 N4)"
+   ],
+   "band_flags": [
+    "source states a partial (sampling-only) uncertainty"
    ]
   },
   {
@@ -23345,13 +23531,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
+   "wi_source": "partial",
+   "w_i": 0.006,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Xiao et al. 2024, J. Fluid Mech. 996, A24 (arXiv:2407.18861), PDF p. 4, table of flow cases: \"The standard uncertainty of the friction factor is estimated using a modified batch means method (Russo & Luchini 2017) [lambda x 1000 +- per cent, per case]\"; standard uncertainty 0.3% x 2",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -23976,6 +24163,9 @@
    },
    "notes": [
     "grouped by nominal Re_tau0 (column 2) per the table; same groups as Re_b (section 16 N4)"
+   ],
+   "band_flags": [
+    "source states a partial (sampling-only) uncertainty"
    ]
   },
   {
@@ -24017,13 +24207,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
+   "wi_source": "partial",
+   "w_i": 0.0146,
    "w_ii": 0.0,
    "w_iii": 0.01,
-   "w": 0.01,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.0146,
+   "w_set": "w_i_partial",
+   "w_i_note": "Xiao et al. 2024, J. Fluid Mech. 996, A24 (arXiv:2407.18861), PDF p. 4, table of flow cases: \"The standard uncertainty of the friction factor is estimated using a modified batch means method (Russo & Luchini 2017) [lambda x 1000 +- per cent, per case]\"; standard uncertainty 0.73% x 2",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -24644,6 +24835,9 @@
    },
    "notes": [
     "grouped by nominal Re_tau0 (column 2) per the table; same groups as Re_b (section 16 N4)"
+   ],
+   "band_flags": [
+    "source states a partial (sampling-only) uncertainty"
    ]
   },
   {
@@ -24683,13 +24877,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Porpora et al. 2026, AIAA J. (stats files only)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -25042,6 +25237,9 @@
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -25081,13 +25279,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Porpora et al. 2026, AIAA J. (stats files only)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -25468,6 +25667,9 @@
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -25507,13 +25709,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Porpora et al. 2026, AIAA J. (stats files only)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -25780,6 +25983,9 @@
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -25819,13 +26025,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Porpora et al. 2026, AIAA J. (stats files only)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -26232,6 +26439,9 @@
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -26271,13 +26481,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Porpora et al. 2026, AIAA J. (stats files only)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -26596,6 +26807,9 @@
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -26635,13 +26849,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Porpora et al. 2026, AIAA J. (stats files only)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -27232,6 +27447,9 @@
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -27271,13 +27489,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Porpora et al. 2026, AIAA J. (stats files only)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -27840,6 +28059,9 @@
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -27879,13 +28101,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Porpora et al. 2026, AIAA J. (stats files only)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -28560,6 +28783,9 @@
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -28599,13 +28825,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Porpora et al. 2026, AIAA J. (stats files only)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -29142,6 +29369,9 @@
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -29181,13 +29411,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Porpora et al. 2026, AIAA J. (stats files only)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -29812,6 +30043,9 @@
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -29833,8 +30067,8 @@
    },
    "case_inputs": {
     "Re_m": 4357.0,
-    "v0_over_Um": 0.0034,
-    "note": "uniform blowing/suction velocity v0 (v0/u_tau = 0.05); Re_tau is an outcome"
+    "v0_over_Um": 0.003443,
+    "note": "uniform blowing/suction velocity v0 (v0/u_tau = 0.05 with the average u_tau; the source prints v0/Um = 0.0034, rounded); Re_tau is an outcome"
    },
    "source_file": "data/channel_injection_suction/sumitani_kasagi_bs.dat",
    "primary_reference": {
@@ -29852,13 +30086,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Sumitani & Kasagi 1995, AIAA J. 33(12)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -30023,6 +30258,9 @@
    "notes": [
     "C_f = 2 (u_tau,wall/U_m)^2, U_m = Re_m nu/(2 delta); header ratios u_tau,i/u_tau = 0.8146, u_tau,s/u_tau = 1.1570",
     "one case; F4 turbulence values at transpiration markers are the declared SU2 smooth-wall choice (design section 7)"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -30044,8 +30282,8 @@
    },
    "case_inputs": {
     "Re_m": 4357.0,
-    "v0_over_Um": 0.0034,
-    "note": "uniform blowing/suction velocity v0 (v0/u_tau = 0.05); Re_tau is an outcome"
+    "v0_over_Um": 0.003443,
+    "note": "uniform blowing/suction velocity v0 (v0/u_tau = 0.05 with the average u_tau; the source prints v0/Um = 0.0034, rounded); Re_tau is an outcome"
    },
    "source_file": "data/channel_injection_suction/sumitani_kasagi_bs.dat",
    "primary_reference": {
@@ -30063,13 +30301,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "not obtained",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Sumitani & Kasagi 1995, AIAA J. 33(12)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -30160,6 +30399,9 @@
    "notes": [
     "C_f = 2 (u_tau,wall/U_m)^2, U_m = Re_m nu/(2 delta); header ratios u_tau,i/u_tau = 0.8146, u_tau,s/u_tau = 1.1570",
     "one case; F4 turbulence values at transpiration markers are the declared SU2 smooth-wall choice (design section 7)"
+   ],
+   "band_flags": [
+    "primary paper not obtained"
    ]
   },
   {
@@ -30199,13 +30441,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "none stated (paper read)",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
+   "w_i_note": "Nikuradse 1933 (NACA TM 1292), -: \"No uncertainty of lambda was found (OCR text searched only).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -30225,7 +30468,8 @@
    },
    "notes": [
     "Nikuradse rows are OCR-extracted (324 kept, 29 dropped by the data README); roughness extension of each model is what is tested"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "rough_pipe.lambda.rk30.6.logRe6.000",
@@ -30264,13 +30508,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "none stated (paper read)",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
+   "w_i_note": "Nikuradse 1933 (NACA TM 1292), -: \"No uncertainty of lambda was found (OCR text searched only).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -30290,7 +30535,8 @@
    },
    "notes": [
     "Nikuradse rows are OCR-extracted (324 kept, 29 dropped by the data README); roughness extension of each model is what is tested"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "rough_pipe.lambda.rk60.logRe5.962",
@@ -30329,13 +30575,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "none stated (paper read)",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
+   "w_i_note": "Nikuradse 1933 (NACA TM 1292), -: \"No uncertainty of lambda was found (OCR text searched only).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -30355,7 +30602,8 @@
    },
    "notes": [
     "Nikuradse rows are OCR-extracted (324 kept, 29 dropped by the data README); roughness extension of each model is what is tested"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "rough_pipe.lambda.rk126.logRe5.970",
@@ -30394,13 +30642,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "none stated (paper read)",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
+   "w_i_note": "Nikuradse 1933 (NACA TM 1292), -: \"No uncertainty of lambda was found (OCR text searched only).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -30420,7 +30669,8 @@
    },
    "notes": [
     "Nikuradse rows are OCR-extracted (324 kept, 29 dropped by the data README); roughness extension of each model is what is tested"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "rough_pipe.lambda.rk252.logRe5.991",
@@ -30459,13 +30709,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "none stated (paper read)",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
+   "w_i_note": "Nikuradse 1933 (NACA TM 1292), -: \"No uncertainty of lambda was found (OCR text searched only).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -30485,7 +30736,8 @@
    },
    "notes": [
     "Nikuradse rows are OCR-extracted (324 kept, 29 dropped by the data README); roughness extension of each model is what is tested"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "rough_channel.dU.Retau750.kplus75",
@@ -30494,8 +30746,8 @@
    "quantity": "dU+",
    "quantity_group": "rough_channel.dU",
    "quantity_label": "Delta U+ (rough channel)",
-   "value_centre": 7.5656,
-   "row_source_value": 7.5656,
+   "value_centre": 7.98605980423197,
+   "row_source_value": 7.98605980423197,
    "value_unit": "absolute (U+)",
    "parameters": {
     "Re_tau": 750.0,
@@ -30514,7 +30766,7 @@
     "cite": "Yang, Stroh, Chung & Forooghi 2022 (J. Fluid Mech. 941, A47), G24 surface",
     "type": "DNS",
     "dataset": "data/rough_wall/yang2022_G24_profiles.dat",
-    "value": 7.5656,
+    "value": 7.98605980423197,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -30524,13 +30776,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
+   "wi_source": "full",
+   "w_i": 0.7986059804231971,
    "w_ii": 0.0,
    "w_iii": 0.3,
-   "w": 0.3,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.7986059804231971,
+   "w_set": "w_i",
+   "w_i_note": "Yang et al. 2022, J. Fluid Mech. 941, A47 (arXiv:2106.08160), PDF pp. 1, 14: \"both the roughness function (dU+) and the zero-plane displacement can be predicted with +-5% accuracy using DNS in properly sized minimal channels.\"; 5% of dU+ x 2 (+- with no level)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -30540,8 +30793,8 @@
    ],
    "cal": {
     "S-A": "source not read",
-    "k-omega-2006": "not named in source read (source cited)",
-    "SST": "source not read"
+    "k-omega-2006": "cal (named in source read)",
+    "SST": "cal (named in source read)"
    },
    "seen": {
     "seen": true,
@@ -30549,8 +30802,9 @@
     "n_files": 3
    },
    "notes": [
-    "Delta U+ relative to U+ = ln(y+)/0.4 + 5.2 (authors' definition, tikz/KsRe.tex)"
-   ]
+    "Delta U+ = smooth DNS minus rough DNS at equal (y-d)/H, mean over 0.2-0.3 (SPEC section 4); smooth profile interpolated in log Re_tau from the channel rows' files. The authors print 7.566: the shift from ln(y+)/0.4 + 5.2 at one height, y_c = 0.4 L_z (their section on the roughness function), which no smooth profile obeys there"
+   ],
+   "band_flags": []
   },
   {
    "row_id": "rough_channel.dU.Retau1000.kplus100",
@@ -30559,8 +30813,8 @@
    "quantity": "dU+",
    "quantity_group": "rough_channel.dU",
    "quantity_label": "Delta U+ (rough channel)",
-   "value_centre": 8.5828,
-   "row_source_value": 8.5828,
+   "value_centre": 8.89536264869766,
+   "row_source_value": 8.89536264869766,
    "value_unit": "absolute (U+)",
    "parameters": {
     "Re_tau": 1000.0,
@@ -30579,7 +30833,7 @@
     "cite": "Yang, Stroh, Chung & Forooghi 2022 (J. Fluid Mech. 941, A47), G24 surface",
     "type": "DNS",
     "dataset": "data/rough_wall/yang2022_G24_profiles.dat",
-    "value": 8.5828,
+    "value": 8.89536264869766,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -30589,13 +30843,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
-   "w_i": 0.0,
+   "wi_source": "full",
+   "w_i": 0.889536264869766,
    "w_ii": 0.0,
    "w_iii": 0.3,
-   "w": 0.3,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.0,
+   "w": 0.889536264869766,
+   "w_set": "w_i",
+   "w_i_note": "Yang et al. 2022, J. Fluid Mech. 941, A47 (arXiv:2106.08160), PDF pp. 1, 14: \"both the roughness function (dU+) and the zero-plane displacement can be predicted with +-5% accuracy using DNS in properly sized minimal channels.\"; 5% of dU+ x 2 (+- with no level)",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -30605,8 +30860,8 @@
    ],
    "cal": {
     "S-A": "source not read",
-    "k-omega-2006": "not named in source read (source cited)",
-    "SST": "source not read"
+    "k-omega-2006": "cal (named in source read)",
+    "SST": "cal (named in source read)"
    },
    "seen": {
     "seen": true,
@@ -30614,8 +30869,9 @@
     "n_files": 3
    },
    "notes": [
-    "Delta U+ relative to U+ = ln(y+)/0.4 + 5.2 (authors' definition, tikz/KsRe.tex)"
-   ]
+    "Delta U+ = smooth DNS minus rough DNS at equal (y-d)/H, mean over 0.2-0.3 (SPEC section 4); smooth profile interpolated in log Re_tau from the channel rows' files. The authors print 8.583: the shift from ln(y+)/0.4 + 5.2 at one height, y_c = 0.4 L_z (their section on the roughness function), which no smooth profile obeys there"
+   ],
+   "band_flags": []
   },
   {
    "row_id": "compressible_channel.Cf.CH15A",
@@ -30624,18 +30880,18 @@
    "quantity": "Cf",
    "quantity_group": "compressible_channel.Cf",
    "quantity_label": "C_f (channel)",
-   "value_centre": 0.0060798276914303,
-   "row_source_value": 0.0060798276914303,
+   "value_centre": 0.007786512144215674,
+   "row_source_value": 0.007786512144215674,
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 1.5,
-    "Re_b": 6000.0,
+    "Re_b": 5958.434533922114,
     "Re_tau": 215.56931941
    },
    "case_inputs": {
     "M_b": 1.5,
-    "Re_b": 6000.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 5958.434533922114,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/supchan_CH15A.dat",
    "primary_reference": {
@@ -30643,7 +30899,7 @@
     "cite": "Modesti & Pirozzoli 2016 (Int. J. Heat Fluid Flow 59, 33)",
     "type": "DNS",
     "dataset": "data/compressible_dns/supchan_CH15A.dat",
-    "value": 0.0060798276914303,
+    "value": 0.007786512144215674,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -30653,13 +30909,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.006819077111984706,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Modesti & Pirozzoli 2016, Int. J. Heat Fluid Flow 59, 33 (authors' preprint), -: \"No uncertainty of C_f is stated (text searched). C_f is not defined in the paper. Pr = 0.72 (section 2).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -30774,8 +31031,9 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
-   ]
+    "C_f = 2 tau_w/(rho_b u_b^2) integrated from the profile; the header prints 0.00607983, whose definition is not stated and which the profile does not reproduce (targets check, 2026-12-21); Re_b from the profile (the source states 6000)"
+   ],
+   "band_flags": []
   },
   {
    "row_id": "compressible_channel.Cf.CH15B",
@@ -30784,18 +31042,18 @@
    "quantity": "Cf",
    "quantity_group": "compressible_channel.Cf",
    "quantity_label": "C_f (channel)",
-   "value_centre": 0.00498633288222452,
-   "row_source_value": 0.00498633288222452,
+   "value_centre": 0.00640477186974314,
+   "row_source_value": 0.00640477186974314,
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 1.5,
-    "Re_b": 15334.0,
+    "Re_b": 15147.378671363678,
     "Re_tau": 499.59202332
    },
    "case_inputs": {
     "M_b": 1.5,
-    "Re_b": 15334.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 15147.378671363678,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/supchan_CH15B.dat",
    "primary_reference": {
@@ -30803,7 +31061,7 @@
     "cite": "Modesti & Pirozzoli 2016 (Int. J. Heat Fluid Flow 59, 33)",
     "type": "DNS",
     "dataset": "data/compressible_dns/supchan_CH15B.dat",
-    "value": 0.00498633288222452,
+    "value": 0.00640477186974314,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -30813,13 +31071,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.005514350341465191,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Modesti & Pirozzoli 2016, Int. J. Heat Fluid Flow 59, 33 (authors' preprint), -: \"No uncertainty of C_f is stated (text searched). C_f is not defined in the paper. Pr = 0.72 (section 2).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -31071,8 +31330,9 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
-   ]
+    "C_f = 2 tau_w/(rho_b u_b^2) integrated from the profile; the header prints 0.00498633, whose definition is not stated and which the profile does not reproduce (targets check, 2026-12-21); Re_b from the profile (the source states 15334)"
+   ],
+   "band_flags": []
   },
   {
    "row_id": "compressible_channel.Cf.CH15C",
@@ -31081,18 +31341,18 @@
    "quantity": "Cf",
    "quantity_group": "compressible_channel.Cf",
    "quantity_label": "C_f (channel)",
-   "value_centre": 0.00417804298582042,
-   "row_source_value": 0.00417804298582042,
+   "value_centre": 0.00534995467336224,
+   "row_source_value": 0.00534995467336224,
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 1.5,
-    "Re_b": 34000.0,
+    "Re_b": 33532.25697795773,
     "Re_tau": 1010.9241194
    },
    "case_inputs": {
     "M_b": 1.5,
-    "Re_b": 34000.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 33532.25697795773,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/supchan_CH15C.dat",
    "primary_reference": {
@@ -31100,7 +31360,7 @@
     "cite": "Modesti & Pirozzoli 2016 (Int. J. Heat Fluid Flow 59, 33)",
     "type": "DNS",
     "dataset": "data/compressible_dns/supchan_CH15C.dat",
-    "value": 0.00417804298582042,
+    "value": 0.00534995467336224,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -31110,13 +31370,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0037533541211745014,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Modesti & Pirozzoli 2016, Int. J. Heat Fluid Flow 59, 33 (authors' preprint), -: \"No uncertainty of C_f is stated (text searched). C_f is not defined in the paper. Pr = 0.72 (section 2).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -31626,8 +31887,9 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
-   ]
+    "C_f = 2 tau_w/(rho_b u_b^2) integrated from the profile; the header prints 0.00417804, whose definition is not stated and which the profile does not reproduce (targets check, 2026-12-21); Re_b from the profile (the source states 34000)"
+   ],
+   "band_flags": []
   },
   {
    "row_id": "compressible_channel.Cf.CH3",
@@ -31636,18 +31898,18 @@
    "quantity": "Cf",
    "quantity_group": "compressible_channel.Cf",
    "quantity_label": "C_f (channel)",
-   "value_centre": 0.0098208755105,
-   "row_source_value": 0.0098208755105,
+   "value_centre": 0.007001436389705751,
+   "row_source_value": 0.007001436389705751,
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 3.0,
-    "Re_b": 9760.0,
+    "Re_b": 9656.698717834559,
     "Re_tau": 448.49864369
    },
    "case_inputs": {
     "M_b": 3.0,
-    "Re_b": 9760.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 9656.698717834559,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/supchan_CH3.dat",
    "primary_reference": {
@@ -31655,7 +31917,7 @@
     "cite": "Modesti & Pirozzoli 2016 (Int. J. Heat Fluid Flow 59, 33)",
     "type": "DNS",
     "dataset": "data/compressible_dns/supchan_CH3.dat",
-    "value": 0.0098208755105,
+    "value": 0.007001436389705751,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -31665,13 +31927,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
-   "w": 0.01,
-   "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_c": 0.023423478236667794,
+   "w": 0.023423478236667794,
+   "w_set": "w_c",
+   "w_i_note": "Modesti & Pirozzoli 2016, Int. J. Heat Fluid Flow 59, 33 (authors' preprint), -: \"No uncertainty of C_f is stated (text searched). C_f is not defined in the paper. Pr = 0.72 (section 2).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -31919,8 +32182,9 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
-   ]
+    "C_f = 2 tau_w/(rho_b u_b^2) integrated from the profile; the header prints 0.00982088, whose definition is not stated and which the profile does not reproduce (targets check, 2026-12-21); Re_b from the profile (the source states 9760)"
+   ],
+   "band_flags": []
   },
   {
    "row_id": "compressible_pipe.Cf.P15A",
@@ -31934,13 +32198,13 @@
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 1.5,
-    "Re_b": 6000.0,
+    "Re_b": 5896.784038833863,
     "Re_tau": 229.061164997051
    },
    "case_inputs": {
     "M_b": 1.5,
-    "Re_b": 6000.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 5896.784038833863,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/suppipe_P15A.dat",
    "primary_reference": {
@@ -31958,13 +32222,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0001731627420539228,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Modesti & Pirozzoli 2019, Int. J. Heat Fluid Flow 76, 100 (arXiv:1810.03747), -: \"No uncertainty of C_f is stated (text searched). Pr = 0.71.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -32081,8 +32346,9 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
-   ]
+    "C_f = 2 tau_w/(rho_b u_b^2) as printed in the file header (the profile gives the same within 0.1%); Re_b from the profile (the source states 6000)"
+   ],
+   "band_flags": []
   },
   {
    "row_id": "compressible_pipe.Cf.P15B",
@@ -32096,13 +32362,13 @@
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 1.5,
-    "Re_b": 14600.0,
+    "Re_b": 14594.755195356718,
     "Re_tau": 521.875265619986
    },
    "case_inputs": {
     "M_b": 1.5,
-    "Re_b": 14600.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 14594.755195356718,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/suppipe_P15B.dat",
    "primary_reference": {
@@ -32120,13 +32386,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0016160526317502422,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Modesti & Pirozzoli 2019, Int. J. Heat Fluid Flow 76, 100 (arXiv:1810.03747), -: \"No uncertainty of C_f is stated (text searched). Pr = 0.71.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -32370,8 +32637,9 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
-   ]
+    "C_f = 2 tau_w/(rho_b u_b^2) as printed in the file header (the profile gives the same within 0.1%); Re_b from the profile (the source states 14600)"
+   ],
+   "band_flags": []
   },
   {
    "row_id": "compressible_pipe.Cf.P15C",
@@ -32385,13 +32653,13 @@
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 1.5,
-    "Re_b": 31500.0,
+    "Re_b": 31489.174644669474,
     "Re_tau": 1035.71418201833
    },
    "case_inputs": {
     "M_b": 1.5,
-    "Re_b": 31500.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 31489.174644669474,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/suppipe_P15C.dat",
    "primary_reference": {
@@ -32409,13 +32677,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0005078886348512945,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Modesti & Pirozzoli 2019, Int. J. Heat Fluid Flow 76, 100 (arXiv:1810.03747), -: \"No uncertainty of C_f is stated (text searched). Pr = 0.71.\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -32907,8 +33176,9 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
-   ]
+    "C_f = 2 tau_w/(rho_b u_b^2) as printed in the file header (the profile gives the same within 0.1%); Re_b from the profile (the source states 31500)"
+   ],
+   "band_flags": []
   },
   {
    "row_id": "sink_flow.Re_theta.K1.5e-06",
@@ -32943,13 +33213,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.03,
+   "w_c": 0.0,
    "w": 0.03,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Spalart 1986, NASA TM-88220, -: \"No uncertainty of R_theta or H is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -32969,7 +33240,8 @@
    },
    "notes": [
     "source: text p.14"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "sink_flow.Re_theta.K2.5e-06",
@@ -33004,13 +33276,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.03,
+   "w_c": 0.0,
    "w": 0.03,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Spalart 1986, NASA TM-88220, -: \"No uncertainty of R_theta or H is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
    "t2": [
@@ -33030,7 +33303,8 @@
    },
    "notes": [
     "source: text p.14"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "sink_flow.Re_theta.K2.75e-06",
@@ -33065,13 +33339,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.03,
+   "w_c": 0.0,
    "w": 0.03,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Spalart 1986, NASA TM-88220, -: \"No uncertainty of R_theta or H is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": "our digitisation of Fig. 1 (log axis): about 2% (data README); a flag, not w_i (amendment 2, A2.5)",
    "t2": [
@@ -33091,7 +33366,8 @@
    },
    "notes": [
     "source: Fig.1 digitized"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "sink_flow.H.K1.5e-06",
@@ -33126,13 +33402,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Spalart 1986, NASA TM-88220, -: \"No uncertainty of R_theta or H is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": "our digitisation of Fig. 2: about 0.01 in H (data README); a flag, not w_i (amendment 2, A2.5)",
    "t2": [
@@ -33152,7 +33429,8 @@
    },
    "notes": [
     "source: Fig.2 digitized"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "sink_flow.H.K2.5e-06",
@@ -33187,13 +33465,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Spalart 1986, NASA TM-88220, -: \"No uncertainty of R_theta or H is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": "our digitisation of Fig. 2: about 0.01 in H (data README); a flag, not w_i (amendment 2, A2.5)",
    "t2": [
@@ -33213,7 +33492,8 @@
    },
    "notes": [
     "source: Fig.2 digitized"
-   ]
+   ],
+   "band_flags": []
   },
   {
    "row_id": "sink_flow.H.K2.75e-06",
@@ -33248,13 +33528,14 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "wi_source": "not read",
+   "wi_source": "none",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "w_i_note": "Spalart 1986, NASA TM-88220, -: \"No uncertainty of R_theta or H is stated (text searched).\"",
    "flag_non_discriminating": false,
    "digitisation_flag": "our digitisation of Fig. 2: about 0.01 in H (data README); a flag, not w_i (amendment 2, A2.5)",
    "t2": [
@@ -33274,7 +33555,8 @@
    },
    "notes": [
     "source: Fig.2 digitized"
-   ]
+   ],
+   "band_flags": []
   }
  ],
  "excluded": [

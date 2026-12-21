@@ -173,7 +173,7 @@ Reports go in `reports/turbmom_ops/ideas/inventor/`. A candidate reaches a resul
   principle unless the result says otherwise.
 - Work goes up one dimension at a time (owner, 2026-12-21): 1-D is checked off first, on 1-D solves alone; then 2-D;
   then 3-D. A 2-D or 3-D check never blocks or fails a 1-D row. A 1-D miss goes back to the 1-D derivation. The 1-D
-  set is scored with a verified 1-D solver (`benchmark_1d_design.md` section 20); the next rule applies from the 2-D
+  set is scored with a verified 1-D solver (`reports/turbmom_ops/b1d/SPEC.md`); the next rule applies from the 2-D
   stage on.
 - SU2 is the solver of record, and everything runs in 1-D, 2-D and 3-D (owner decisions 2026-12-18; requirement R11
   in `reports/turbmom_ops/requirements.md`). Every row is scored with SU2 (built from source, our closures compiled

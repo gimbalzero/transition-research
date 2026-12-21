@@ -50,7 +50,7 @@ discriminator DESIGN; a frozen reservation; judge GATE; the run (skill `turbmom-
 You may call the judge and discriminator agents yourself to prepare; the verdict that counts is the one the
 coordinator obtains and stores. Derivation and result numbers are reserved through the coordinator.
 
-(Owner, 2026-12-21: one dimension at a time. The 1-D set is scored with the verified 1-D solver, and SU2 scores rows from the 2-D stage on; see `benchmark_1d_design.md` section 20.) Solver and dimensions (owner, 2026-12-18): sketches and screens may use the in-house solvers; a claim is run in
+(Owner, 2026-12-21: one dimension at a time. The 1-D set is scored with the verified 1-D solver, and SU2 scores rows from the 2-D stage on; see `reports/turbmom_ops/b1d/SPEC.md`.) Solver and dimensions (owner, 2026-12-18): sketches and screens may use the in-house solvers; a claim is run in
 SU2 (the solver of record) in 1-D, 2-D and 3-D, with the rule written once as a tensor closure and a multi-D run of a
 flow that is 1-D on average reproducing the 1-D answer (requirement R11). Constants: one small set, fitted once on
 calibration flows declared before the fit, then frozen (`reports/turbmom_ops/goal.md`).

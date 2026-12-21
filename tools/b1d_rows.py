@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """B1D stage two: generate reports/turbmom_ops/b1d/rows.json from committed data.
 
-Rules: reports/turbmom_ops/benchmark_1d_design.md (FROZEN WITH LIMITS, 93ff30f), sections 3-4 and 16-17
-(amendment 1: floors A1.2).  Nothing here runs a turbulence model.  F7 (free shear) and F5 transitional
+Rules: reports/turbmom_ops/b1d/SPEC.md governs; it keeps the thinning and floors of
+reports/turbmom_ops/benchmark_1d_design.md (93ff30f), sections 3-4 and 16-17 (amendment 1: floors A1.2).  Nothing here runs a turbulence model.  F7 (free shear) and F5 transitional
 roughness are outside this stage and are not read.
 
     python -I tools/b1d_rows.py            # writes rows.json, prints a summary
@@ -12,7 +12,8 @@ Thinning (design section 3): step 1 exclusions, step 2 duplicates (first in file
 all, step 4 two parameters (10% groups on the input Re, most distinct q, tie larger Re, equal q keeps larger Re),
 step 5 one parameter (6 targets, log-spaced when every p > 0, nearest unused, ascending, tie smaller p; fewer
 candidates than targets keeps all, N3).
-Bands (section 4.1): w = max(w_i, w_ii, w_iii); floors per quantity with amendment 1 (A1.2).
+Bands: SPEC section 5, set by tools/b1d_bands.py (w_i source, w_ii independent sources, w_c own data, w_iii floor of
+amendment 1, A1.2).
 """
 from __future__ import annotations
 
@@ -26,11 +27,11 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "reports" / "turbmom_ops" / "b1d" / "rows.json"
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 from turbmom import data as D  # noqa: E402  (profile readers shared with the scorecard)
 
 NMAX = 6
-DESIGN = "reports/turbmom_ops/benchmark_1d_design.md @ 93ff30f (FROZEN WITH LIMITS; amendment 1 section 17)"
+DESIGN = "reports/turbmom_ops/b1d/SPEC.md (thinning and floors from benchmark_1d_design.md @ 93ff30f and its amendment 1)"
 
 # ---------------------------------------------------------------------------------------------------------
 # floors (section 4.1 table with amendment 1, A1.2).  (value, kind)
@@ -349,12 +350,19 @@ def build_open_channel():
         p = D._open_channel(f)
         re_b = p.meta["Re_b"]
         ub = re_b / p.Re_tau
+        ub_prof = float(np.trapezoid(np.r_[0.0, p.U, p.U[-1]], np.r_[0.0, p.eta, 1.0])) if p.eta[0] > 0 else \
+            float(np.trapezoid(np.r_[p.U, p.U[-1]], np.r_[p.eta, 1.0]))
+        note = "U_b+ = Re_b/Re_tau from the flowprop file"
+        if abs(ub / ub_prof - 1) > 0.002:                       # targets check, 2026-12-21
+            note = (f"U_b+ from the profile: the flowprop Re_b = {re_b:.0f} disagrees with the profile by {100 * (ub / ub_prof - 1):+.2f}%, "
+                    f"while the README's nominal Re_b = {round(ub_prof * p.Re_tau, -2):.0f} agrees with it")
+            ub, re_b = ub_prof, ub_prof * p.Re_tau
         def t2(p=p):
             return [windows(p.yp, p.eta, "wall", "depth h (zero-stress surface)")]
         cs.append(mk(id=f"open_channel.Ub.Re{p.Re_tau:.0f}", flow="open_channel", qid="open_channel.Ub", qty="Ub+", ref="P2023",
                      value=ub, order=i, pm=float(p.Re_tau), params=dict(Re_tau=float(p.Re_tau), Re_b=re_b),
                      inputs=dict(Re_b=re_b, note="constant bulk velocity; Re_tau is an outcome"), src=str(f.relative_to(ROOT)),
-                     t2=t2, notes=["U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"]))
+                     t2=t2, notes=[note + "; four Re_tau~1000 sensitivity runs have no profile file and are not rows"]))
     add_group("open_channel", "open_channel.Ub", "Ub+", "U_b+", cs)
 
 
@@ -395,13 +403,38 @@ def build_couette():
     add_group("couette", "couette.Cf", "Cf", "C_f = 2 tau_w/(rho u_c^2)", cs)
 
 
+def kkh_closure(a, uw, pp, ref_f, ref_m, wall):
+    """How far the source's own numbers disagree (SPEC section 5): the largest relative difference between the printed Re_tau
+    of this wall and the values implied by the force balance 2 P Re^2 = Re_f^2 + Re_m^2 (both walls) and by the wall slope of
+    the profile (moving wall; the profile is in fixed-wall units, so the fixed-wall slope is 1 by construction)."""
+    G = 2 * pp * uw ** 2
+    me, other = (ref_f, ref_m) if wall == "fixed" else (ref_m, ref_f)
+    alts = [math.sqrt(max(G - other ** 2, 0.0))]
+    if wall == "moving":
+        k = np.argsort(-a[:, 0])[:3]
+        c = np.polyfit(a[k, 0] - a[k[0], 0], a[k, 1], 2)
+        alts.append(ref_f * math.sqrt(abs(c[1]) / ref_f))
+    return max(abs(v / me - 1) for v in alts)
+
+
+def stress_closure(y, yp, u, rho, mu, uv, pipe):
+    """Supersonic flows: |tau - 1|, tau the wall stress (in the file's own wall units) that the file's total stress implies.
+    Total stress mu dU+/dy+ + rho uv+ is fitted by tau (1 - y/h), least squares over the layer.  The pipe file's stresses
+    are first multiplied by rho_b/rho_w (its README: the balance closes only then)."""
+    if pipe:
+        wt = 1 - y
+        uv = uv * np.trapezoid(rho * wt, y) / np.trapezoid(wt, y)
+    t, g, dy = mu * np.gradient(u, yp) + rho * uv, 1 - y, np.gradient(y)
+    return abs(float(np.sum(dy * t * g) / np.sum(dy * g * g)) - 1)
+
+
 def build_cp():
     cp = DATA
     # --- KKH (both walls)
     for wall, key, lab in (("fixed", "f", "Re_tau, fixed wall"), ("moving", "m", "Re_tau, moving wall")):
         cs = []
         for i in (1, 2, 3):
-            f = cp / "couette_poiseuille_kkh" / f"kkh_cp{i}.dat"
+            f = cp / "couette_poiseuille_kkh" / f"kkh_cp{i}.dat"       # header, force balance and wall slope disagree: w_c
             h = f.read_text().splitlines()[1]
             uw = float(h.split("Uw*delta/nu =")[1].split(",")[0])
             pp = float(h.split("dP/dx =")[1].split(",")[0])
@@ -422,7 +455,7 @@ def build_cp():
                          value=ref_f if wall == "fixed" else ref_m, order=i, pm=None,
                          params=dict(Uw_delta_nu=uw, P=pp, Retau_fixed=ref_f, Retau_moving=ref_m, y_zero_stress_over_delta=round(y0, 4)),
                          inputs=dict(Uw_delta_over_nu=uw, minus_dP_dx_delta_over_rhoUw2=pp, note="moving wall at Uw, fixed wall at rest, pressure gradient imposed"),
-                         src=str(f.relative_to(ROOT)), t2=t2, dup_key=(uw, pp),
+                         src=str(f.relative_to(ROOT)), t2=t2, dup_key=(uw, pp), w_c=kkh_closure(a, uw, pp, ref_f, ref_m, wall),
                          notes=["Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"]))
         add_group("couette_poiseuille", f"cp_kkh.Retau_{wall}", "Retau", f"KKH {lab}", cs)
 
@@ -630,11 +663,23 @@ def build_injection():
             return [windows(yp[m], eta[m], side, f"distance to the zero of <u'v'>, {dl:.2f} (average-u_tau wall units from this wall)")]
         c = mk(id=f"{qid}", flow="injection_suction", qid=qid, qty="Cf", ref="SK1995", value=cf, order=0, pm=None,
                params=dict(Re_tau_avg=ret, Re_m=rem, v0_over_u_tau=0.05, u_tau_wall_over_avg=rat, Re_tau_wall=rat * ret),
-               inputs=dict(Re_m=rem, v0_over_Um=0.0034, note="uniform blowing/suction velocity v0 (v0/u_tau = 0.05); Re_tau is an outcome"),
+               inputs=dict(Re_m=rem, v0_over_Um=round(0.05 * ub_ratio, 6), note="uniform blowing/suction velocity v0 (v0/u_tau = 0.05 with the average u_tau; the source prints v0/Um = 0.0034, rounded); Re_tau is an outcome"),
                src=str(f.relative_to(ROOT)), t2=t2,
                notes=["C_f = 2 (u_tau,wall/U_m)^2, U_m = Re_m nu/(2 delta); header ratios u_tau,i/u_tau = 0.8146, u_tau,s/u_tau = 1.1570",
                       "one case; F4 turbulence values at transpiration markers are the declared SU2 smooth-wall choice (design section 7)"])
         add_group("injection_suction", qid, "Cf", lab, [c])
+
+
+def rough_dU(ret, kp, lo=0.2, hi=0.3):
+    """Smooth-minus-rough mean velocity over lo <= (y-d)/H <= hi at the same Re_tau: the reference measured as a model is."""
+    a = np.array([[float(x) for x in l.split()] for l in (DATA / "rough_wall" / "yang2022_G24_profiles.dat").read_text().splitlines()
+                  if l.strip() and not l.startswith("#")])
+    b = a[(a[:, 0] == ret) & (a[:, 1] == kp)]
+    eta = np.linspace(lo, hi, 21)
+    sm = [D._channel(DATA / "channel_dns" / f"hoyas_jimenez_Re{n}.prof", "HJ2006", re_from_grid=True) for n in (180, 550, 950, 2000)]
+    x = np.log([p.Re_tau for p in sm])
+    us = np.array([np.interp(math.log(ret), x, [float(np.interp(e, p.eta, p.U)) for p in sm]) for e in eta])
+    return float(np.mean(us - np.interp(eta, b[:, 4] / ret, b[:, 5])))
 
 
 def build_rough():
@@ -670,12 +715,17 @@ def build_rough():
             s = l.split()
             ys[(float(s[0]), float(s[1]))] = (float(s[2]), float(s[3]))
     cs = []
+    printed = {}
     for i, ((ret, kp), (ksp, du)) in enumerate(sorted(ys.items())):
+        printed[(ret, kp)] = du
+        du = rough_dU(ret, kp)
         c = mk(id=f"rough_channel.dU.Retau{ret:g}.kplus{kp:g}", flow="rough_wall", qid="rough_channel.dU", qty="dU+", ref="Y2022", value=du,
                order=i, pm=None, p=ksp, params=dict(Re_tau=ret, k_plus=kp, k_s_plus=ksp),
                inputs=dict(Re_tau=ret, k_over_H=0.1, k_s_over_k=1.05, note="irregular Gaussian-PDF roughness G24; k_s = 1.05 k (authors' fit)"),
                src="data/rough_wall/yang2022_G24_profiles.dat", t2=lambda: no_t2("double-averaged profiles exist in the file; the rough-channel T2 windows need the displacement-height convention and are not defined by the design (reported later)"),
-               notes=["Delta U+ relative to U+ = ln(y+)/0.4 + 5.2 (authors' definition, tikz/KsRe.tex)"])
+               notes=["Delta U+ = smooth DNS minus rough DNS at equal (y-d)/H, mean over 0.2-0.3 (SPEC section 4); smooth profile interpolated in "
+                      f"log Re_tau from the channel rows' files. The authors print {printed[(ret, kp)]:.3f}: the shift from ln(y+)/0.4 + 5.2 at one "
+                      "height, y_c = 0.4 L_z (their section on the roughness function), which no smooth profile obeys there"])
         if ksp < 70:
             exclude(c, 1, f"k_s+ = {ksp:.2f} < 70 (fully rough only)")
             continue
@@ -704,12 +754,28 @@ def build_compressible():
                 continue
             cf, ret, reb = float(mcf.group(1)), float(mrt.group(1)), float(mrb.group(1))
             a = numeric(f)
+            note = "C_f = 2 tau_w/(rho_b u_b^2) as printed in the file header (the profile gives the same within 0.1%)"
+            if kind == "channel":
+                yy, uu = np.r_[a[:, 0], 1.0], np.r_[a[:, 3], a[-1, 3]]
+                rr = np.r_[a[:, 10] ** 2, a[-1, 10] ** 2]           # column 11 is sqrt(rho/rho_w)
+                note = (f"C_f = 2 tau_w/(rho_b u_b^2) integrated from the profile; the header prints {cf:.6g}, whose definition is not "
+                        "stated and which the profile does not reproduce (targets check, 2026-12-21)")
+                cf = float(2 * np.trapezoid(rr, yy) / np.trapezoid(rr * uu, yy) ** 2)
+            # the flow rate of the same profile: the stated Re_b is up to 1.7% higher, and input and target must come from one source
+            wt = np.ones(len(a) + 1) if kind == "channel" else 2 * (1 - np.r_[a[:, 0], 1.0])
+            rp = np.r_[a[:, 10] ** 2, a[-1, 10] ** 2] if kind == "channel" else np.r_[a[:, 10], a[-1, 10]]
+            yq, uq = np.r_[a[:, 0], 1.0], np.r_[a[:, 3], a[-1, 3]]
+            stated = reb
+            reb = float(2 * np.trapezoid(rp * uq * wt, yq) * np.median(a[5:-1, 1] / a[5:-1, 0]))
+            note += f"; Re_b from the profile (the source states {stated:.0f})"
             def t2(a=a, ret=ret, delta=delta):
                 return [windows(a[:, 1], a[:, 0], "wall", delta)]
             cs.append(mk(id=f"{flow}.Cf.{nm}", flow=flow, qid=f"{flow}.Cf", qty="Cf", ref=ref, value=cf, order=i, pm=None,
                          params=dict(M_b=mach[nm], Re_b=reb, Re_tau=ret), p=mach[nm],
-                         inputs=dict(M_b=mach[nm], Re_b=reb, note="isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"),
-                         src=str(f.relative_to(ROOT)), t2=t2, notes=["C_f as printed in the file header"]))
+                         inputs=dict(M_b=mach[nm], Re_b=reb, note="isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"),
+                         src=str(f.relative_to(ROOT)), t2=t2, notes=[note],
+                         w_c=stress_closure(a[:, 0], a[:, 1], a[:, 3], a[:, 10] ** 2 if kind == "channel" else a[:, 10], a[:, 12], a[:, 9],
+                                            kind == "pipe")))
         add_group(flow, f"{flow}.Cf", "Cf", f"C_f ({kind})", cs, mode="auto")
 
 
@@ -917,10 +983,10 @@ def band(c, pool):
     w_i, w_i_note = 0.0, wi_note
     typ = REFS[primary["ref"]]["type"]
     fl = FLOORS.get((qty, typ), 0.01 if typ == "DNS" else 0.02)
-    ws = {"w_i": w_i, "w_ii": w_ii, "w_iii": fl}
+    ws = {"w_i": w_i, "w_ii": w_ii, "w_iii": fl, "w_c": c.get("w_c", 0.0)}      # w_c: SPEC section 5, own-data closure
     w = max(ws.values())
-    winner = [k for k in ("w_iii", "w_ii", "w_i") if ws[k] == w][0]
-    out = dict(centre=centre, wi_source=wi_label, w_i=w_i, w_ii=w_ii, w_iii=fl, w=w, w_set=winner, w_i_note=w_i_note,
+    winner = [k for k in ("w_iii", "w_ii", "w_i", "w_c") if ws[k] == w][0]
+    out = dict(centre=centre, wi_source=wi_label, w_i=w_i, w_ii=w_ii, w_iii=fl, w_c=ws["w_c"], w=w, w_set=winner, w_i_note=w_i_note,
                unit="absolute (U+)" if qty in ABSOLUTE else "fraction of the centre",
                primary=dict(ref=primary["ref"], cite=REFS[primary["ref"]]["cite"], type=typ, dataset=primary["dataset"], value=centre,
                             param=primary["pm"], is_row_source=primary["own"], run=primary.get("run")),
@@ -963,7 +1029,7 @@ NOT_READ = "source not read"
 def cal_flags(c):
     """Amendment 2, A2.6.  S-A: source not read.  k-omega 2006: Wilcox 2008 read.  SST: Menter 1994 not read; its roughness option
     (WILCOX1998) uses Wilcox's S_R condition, which Wilcox 2008 says was chosen to match Nikuradse, so the Nikuradse rows are cal."""
-    nik = c["qid"] == "rough_pipe.lambda"
+    nik = c["qid"] in ("rough_pipe.lambda", "rough_channel.dU")      # Yang: k_s fitted to the Nikuradse asymptote (design section 19, N2)
     return {"S-A": NOT_READ, "k-omega-2006": CAL if nik else NOT_NAMED, "SST": CAL if nik else NOT_READ}
 
 
@@ -1009,6 +1075,10 @@ def run():
             t2 = c["t2"]() if callable(c.get("t2")) else no_t2("no profile")
             wfrac = b["w"] / abs(b["centre"]) if g["unit"] == "abs" else b["w"]       # w is already a fraction unless the band is absolute
             wide = wfrac > 0.25
+            if g["qid"] == "couette.Cf" and not b["primary"]["is_row_source"]:      # input and target from one source
+                c["inputs"] = dict(Re_c=b["primary"]["param"] * math.sqrt(2.0 / b["centre"]),
+                                   note=f"Re_c = h u_c/nu of the primary reference ({b['primary']['ref']}), whose C_f is the centre; "
+                                        f"the row's source file is at Re_c = {c['inputs']['Re_c']:.0f}")
             rows.append(dict(
                 row_id=c["id"], family=FLOWS[g["flow"]]["family"], flow=g["flow"], quantity=g["qty"], quantity_group=g["qid"],
                 quantity_label=g["label"], value_centre=b["centre"], row_source_value=c["value"], value_unit=b["unit"],
@@ -1016,7 +1086,7 @@ def run():
                 primary_reference=b["primary"], other_references=dict(
                     band_only_directories=FLOWS[g["flow"]]["band_only"], matched_independent=b["matched_independent_references"],
                     nearest_non_matching=b["near_misses"]),
-                wi_source=b["wi_source"], w_i=b["w_i"], w_ii=b["w_ii"], w_iii=b["w_iii"], w=b["w"], w_set=b["w_set"], w_i_note=b["w_i_note"],
+                wi_source=b["wi_source"], w_i=b["w_i"], w_ii=b["w_ii"], w_iii=b["w_iii"], w_c=b["w_c"], w=b["w"], w_set=b["w_set"], w_i_note=b["w_i_note"],
                 flag_non_discriminating=bool(wide), digitisation_flag=c.get("digit_flag"), t2=t2, cal=cal_flags(c),
                 seen=seen_row(c), notes=c["notes"] + g["notes"]))
     return rows, thin_logs, pools
@@ -1024,13 +1094,15 @@ def run():
 
 def build_doc():
     rows, thin_logs, pools = run()
+    import b1d_bands
+    b1d_bands.apply(rows)                 # SPEC section 5: the bands; band() above still chooses the centre
     flows = {}
     for r in rows:
         f = flows.setdefault(r["flow"], dict(family=r["family"], row_source_directories=FLOWS[r["flow"]]["dirs"],
                                               band_only_directories=FLOWS[r["flow"]]["band_only"], quantities={}))
         f["quantities"].setdefault(r["quantity_group"], []).append(r["row_id"])
     doc = dict(
-        version="B1D rows, stage two (row list for the GATE; no model has been run on any row)",
+        version="B1D rows, 2026-12-21, bands as judged (judge/b1d_spec_draft4_gate.md)",
         design=DESIGN,
         scope_out=["F7 free shear: no rows (own gated plan)", "F5 transitional roughness: no rows (own gated plan)",
                    "F9 homogeneous shear etc.: reported, not rows"],

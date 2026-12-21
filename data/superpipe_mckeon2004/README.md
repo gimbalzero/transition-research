@@ -47,7 +47,8 @@ files' "Karman number"); profile columns y/R, y+, U+, U_CL+ - U+.
 | 23 | 1.83e7 | 284260 | 0.0077146 |
 | 26 | 3.57e7 | 530030 | 0.0070443 |
 
-Uncertainty and spread (from the paper): velocity +-0.3%, U+ +-0.57% (95%); the ZS 0.9 mm data reprocessed
+Uncertainty and spread (from the paper): velocity +-0.3%, U+ +-0.57% (p. 142: "The experimental errors for U and
+U+ were estimated to be about", no confidence level given; the 95% this file stated before 2026-12-21 was a mistake); the ZS 0.9 mm data reprocessed
 (table 1 of the paper) give lambda within about 1% of these at matched Re_D (e.g. 0.0071 at 3.53e7). Log law
 fitted by the authors: kappa = 0.421 +- 0.002, B = 5.60 +- 0.08 over 600 < y+ < 0.12 R+ (310e3 <= Re_D <= 13.6e6).
 Roughness: the authors find no roughness effect up to Re_D 13.6e6 at a minimum; an apparent drop of B above
