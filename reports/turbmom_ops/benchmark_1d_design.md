@@ -215,7 +215,7 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
 
 | Column | SU2 setting (solver of record) | Notes |
 |---|---|---|
-| S-A | `KIND_TURB_MODEL= SA`, `SA_OPTIONS= NONE` | as verified on TMR flat plate |
+| S-A | `KIND_TURB_MODEL= SA`, `SA_OPTIONS= WITHFT2` (TMR standard "SA", with f_t2) | as verified on the TMR flat plate (`solver_audit/su2_tmr_flatplate.md`); SU2's default (no f_t2) is TMR's SA-noft2 and is not used |
 | k-ω 2006 | patched KW2006 (`tools/su2_patches/0002`) | |
 | SST | `KIND_TURB_MODEL= SST`, `SST_OPTIONS= V1994m, VORTICITY` (TMR SST-Vm) | the setting verified in `solver_audit/su2_tmr_flatplate.md`; "SST" in this project means this |
 
