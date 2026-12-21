@@ -3,6 +3,20 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-21, about 04:50 UTC (twenty-third entry; covers 00:50 to now)
+
+1. **Movement.** The bar and held-out score are unchanged.
+   - principle-pt2 flat plate (implementation check): two-grid change within 2% (SU2 0.55%, rans2d 1.4%). SU2 G2 against the 1-D march: −2.9% at Re_θ 4061 and up to 12.8% near the inlet, an R11 dimension mismatch for marched rows. rans2d sits 12.9% above SU2 (undiagnosed; time-boxed diagnosis running). Both SU2 grids hit maxiter with C_f(4061) flat.
+   - Main CI on 20597cb: the two lanes that failed on machine drift before (pools 1 and 7) now pass; five pools still running at 4 h.
+2. **Negatives in a row.** The 3-D bump baselines are blocked on numerics, not physics. With the frozen settings SU2's unlimited second-order schemes limit-cycle or wander, and every candidate shows a common slow force drift (about 0.9% per 1000 iterations). The selection rule was ill-posed twice (6 orders unreachable from a low residual peak; a 1e-6 drift test needing about 1e5 iterations). Coordinator amendment: JST (first in order to pass the residual test), adaptive CFL, drift < 1e-4 per 1000 iterations, fixed caps, extrapolated values labelled iteration-unconverged; judge re-gate before any scored run. Every threshold choice here was made after seeing residuals (never forces) and is disclosed.
+3. **Due for change.**
+   - The flat-plate result says the BL rows may move when re-scored in SU2 (−2.9% at the end station). v8's ZPG rows should be read with that in mind; it is a property of the march (thin-layer, lagged τ̂), to be diagnosed before any v8 BL bar reading.
+   - rans2d against SU2 (12.9%) must be explained before rans2d is used to screen any 2-D rule.
+4. **The frame.** Unchanged: blind scoring with frozen constants on the separated family (P87c) is the only route to move the bar; D89's duct is the first 3-D test and is a new-benchmark-version row.
+5. **Recommendation.** Hold P87c until the rans2d/SU2 gap is explained (P87c runs in SU2, but the march/SU2 gap on the plate is the same family of question). Ask the owner about the k-ω ZPG rerun cap (still open).
+
+**Owner notice:** no rule has moved the bar or the held-out score for ten reviews (known to the owner; direction is the owner's). Blocked states this window: 3-D bump numerics (amendment pending re-gate); k-ω ZPG G2 (owner decision on the cap).
+
 ## 2026-12-21, about 00:50 UTC (twenty-second entry; covers 20:45 to now)
 
 1. **Movement.**
