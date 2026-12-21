@@ -1,0 +1,144 @@
+"""The rows of reports/turbmom_ops/b1d/rows.json as cases of turbmom.b1d.
+
+Nothing here compares a solution with a row's centre or band.  Two numbers of a row are read for purposes SPEC.md
+names: the reference friction velocity of the starting guess (section 4 step 4) and the limit of the grid-doubling
+test (section 4 step 2), which depends on the band width and, for absolute bands, on the centre.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+from . import b1d
+
+ROWS = Path(__file__).resolve().parents[2] / "reports" / "turbmom_ops" / "b1d" / "rows.json"
+QUANTITY = {"annulus_axial.Cf_inner": "Cf_inner", "annulus_axial.Cf_outer": "Cf_outer",
+            "curved_channel.Cf_convex": "Cf_convex", "curved_channel.Cf_concave": "Cf_concave",
+            "injection.Cf_blown": "Cf_blown", "injection.Cf_suction": "Cf_suction",
+            "rotating_channel.Retau_unstable": "Retau_unstable", "rotating_channel.Retau_stable": "Retau_stable"}
+
+
+def quantity_key(row):
+    """name of the solver output that is this row's scored quantity."""
+    q, group = row["quantity"], row["quantity_group"]
+    if group in QUANTITY:
+        return QUANTITY[group]
+    if q == "Retau":
+        for suffix, key in (("Retau_fixed", "Retau_fixed"), ("Retau_moving", "Retau_moving"),
+                            ("Retau_fpg", "Retau_fpg"), ("Retau_top", "Retau_top")):
+            if group.endswith(suffix):
+                return key
+    return {"Ub+": "Ub_plus", "lambda": "lambda", "Cf": "Cf", "dU+": "dUplus", "Re_theta": "Re_theta", "H": "H"}[q]
+
+
+def case_inputs(row):
+    """the case (solver_equations.md section 6) from the row's `case_inputs`; no starting guess yet."""
+    c, flow = row["case_inputs"], row["flow"]
+    if flow == "channel":
+        return dict(flow="channel", Re_tau=c["Re_tau"])
+    if flow == "pipe":
+        return dict(flow="pipe", Re_b=c["Re_b"] if "Re_b" in c else c["Re_D"])
+    if flow == "open_channel":
+        return dict(flow="open_channel", Re_b=c["Re_b"])
+    if flow == "annulus_axial":
+        return dict(flow="annulus", alpha=c["alpha"], R_b=c["R_b"])
+    if flow == "couette":
+        return dict(flow="couette", Re_c=c["Re_c"])
+    if flow == "couette_poiseuille":
+        if "Uw_delta_over_nu" in c:
+            return dict(flow="cp_kkh", Re_w=c["Uw_delta_over_nu"], P=c["minus_dP_dx_delta_over_rhoUw2"])
+        if "Re_q" in c:
+            return dict(flow="cp_flowrate", Re_q=c["Re_q"], Re_w=c["Re_w"])
+        if "Re_Uw_h_over_nu" in c:
+            return dict(flow="cp_cpqs", Re=c["Re_Uw_h_over_nu"], P=c["P"])
+        return dict(flow="cp_cheng", Re=c["Re"])
+    if flow == "rotating_channel":
+        return dict(flow=flow, Re_b=c["Re_b"], Ro=c["Ro"])
+    if flow == "rotating_pipe":
+        return dict(flow=flow, Re_b=c["Re_b"], N=c["N"])
+    if flow == "curved_channel":
+        return dict(flow=flow, Re_b=c["Re_b"], R=c["r_c_over_H"])
+    if flow == "injection_suction":
+        return dict(flow="injection", Re_m=c["Re_m"], v_over_Um=c["v0_over_Um"])
+    if flow == "rough_wall":
+        if "r_over_k" in c:
+            return dict(flow="rough_pipe", r_over_k=c["r_over_k"], Re_D=c["Re_D"])
+        return dict(flow="rough_channel", Re_tau=c["Re_tau"], k_over_H=c["k_over_H"], ks_over_k=c["k_s_over_k"])
+    if flow == "compressible_channel":
+        return dict(flow=flow, M=c["M_b"], Re_b=c["Re_b"], Pr=0.72)
+    if flow == "compressible_pipe":
+        return dict(flow=flow, M=c["M_b"], Re_b=c["Re_b"], Pr=0.71)
+    if flow == "sink_flow":
+        return dict(flow="sink", K=c["K"])
+    raise ValueError(flow)
+
+
+def start_guess(case, refs):
+    """friction velocity (per wall) of the starting guess, in the case's units, from the reference values `refs`
+    {quantity key: centre} of the case's rows."""
+    f = case["flow"]
+    mean = lambda v: math.sqrt(sum(x * x for x in v) / len(v))
+    if f in ("channel", "rough_channel"):
+        return dict(utau=1.0)
+    if f == "sink":
+        re_th, h = refs.get("Re_theta", 500.0), refs.get("H", 1.45)
+        # C_f / 2 = K Re_theta (1 + H), the momentum integral; theta / L = K Re_theta; layer thickness about 10 theta
+        return dict(utau=math.sqrt(case["K"] * re_th * (1 + h)), delta=10 * case["K"] * re_th)
+    if "Ub_plus" in refs:
+        return dict(utau=1 / refs["Ub_plus"])
+    if "lambda" in refs:
+        return dict(utau=math.sqrt(refs["lambda"] / 8))
+    cf = [v for k, v in refs.items() if k.startswith("Cf")]
+    if cf:
+        walls = [math.sqrt(v / 2) for v in cf]
+        return dict(utau=walls if len(walls) == 2 else walls[0])
+    nu = {"cp_kkh": lambda: 1 / case["Re_w"], "cp_flowrate": lambda: 2 / case["Re_q"], "cp_cpqs": lambda: 1 / case["Re"],
+          "cp_cheng": lambda: 1 / case["Re"], "rotating_channel": lambda: 1 / case["Re_b"]}[f]()
+    ret = {k: v * nu for k, v in refs.items() if k.startswith("Retau")}
+    if f == "cp_kkh":
+        a, b = ret.get("Retau_fixed"), ret.get("Retau_moving")
+        return dict(utau=[a or b, b or a])
+    if f == "cp_flowrate":                    # the moving wall is at y = 0
+        a, b = ret.get("Retau_moving"), ret.get("Retau_fixed")
+        return dict(utau=[a or b, b or a])
+    return dict(utau=mean(list(ret.values())))
+
+
+def cases(path=ROWS):
+    """[(case, rows)] for the distinct cases of the rows, each with its starting guess."""
+    out = {}
+    for row in json.loads(Path(path).read_text())["rows"]:
+        case = case_inputs(row)
+        out.setdefault(json.dumps(case, sort_keys=True), (case, []))[1].append(row)
+    result = []
+    for case, rows in out.values():
+        case = dict(case, **start_guess(case, {quantity_key(r): r["value_centre"] for r in rows}))
+        result.append((case, rows))
+    return result
+
+
+def limits(rows):
+    """limit(name, value) of the grid-doubling test: min(0.1 %, w/5) relative, min(0.1 % of |centre|, w/5) absolute."""
+    table = {}
+    for r in rows:
+        w = r["w"]
+        if r["value_unit"].startswith("fraction"):
+            table[quantity_key(r)] = ("rel", min(1e-3, w / 5))
+        else:
+            table[quantity_key(r)] = ("abs", min(1e-3 * abs(r["value_centre"]), w / 5))
+
+    def limit(name, value):
+        kind, lim = table.get(name, ("rel", 1e-3))
+        return lim * abs(value) if kind == "rel" else lim
+
+    return limit
+
+
+def run_case(case, rows, model, **kw):
+    """status and values of one row case (SPEC section 4).  Values are not compared with anything here."""
+    res = b1d.two_starts(case, model, limits(rows), **kw)
+    keys = [quantity_key(r) for r in rows]
+    return dict(status=res["status"],
+                rows={r["row_id"]: res["values"][k] for r, k in zip(rows, keys)} if res["values"] else {},
+                starts=[{k: s[k] for k in ("status", "values", "n", "why")} for s in res["starts"]])

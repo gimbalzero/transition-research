@@ -713,7 +713,7 @@ def solve(su: Setup, model: str, n: int, mult: float = 1.0, tol: float = 1e-8, g
         F, g = interpolated() if guess is not None else P.start(mult)
         if guess is None:
             P.momentum(F, g, iters=30)
-        P.warm(F, g, iters=4000, tol=2e-5)
+        P.warm(F, g, iters=1500, tol=2e-5)
         ok, it = P.newton(F, g, tol=tol, cfl=1.0)
     return Solution(P, F, g, ok, it, tol)
 
@@ -840,7 +840,8 @@ def eta99(sol):
 class CaseRun:
     """one case, one model, one start; `level(n)` solves on n intervals, continuing from the previous level."""
 
-    def __init__(self, case, model, mult=1.0, tol=1e-7, inertial=False, stretch=3.0):
+    def __init__(self, case, model, mult=1.0, tol=1e-7, inertial=False, stretch=3.0, limit=None):
+        self.limit = limit or (lambda name, value: 2e-4 * abs(value))
         self.case, self.model, self.mult, self.tol, self.inertial = case, model, mult, tol, inertial
         self.sol = self.smooth = None
         self.ok = True
@@ -894,7 +895,7 @@ class CaseRun:
         for red in range(8):
             new = self._sink_at(n, self.kinf / 10)
             self.kinf /= 10
-            if all(abs(new[k] - out[k]) <= 2e-4 * abs(new[k]) for k in new):
+            if all(abs(new[k] - out[k]) <= self.limit(k, new[k]) for k in new):
                 self.settled = True
                 return new
             out = new
@@ -909,10 +910,14 @@ class CaseRun:
 def converge(case, model, mult, limit, inertial=False, tol=1e-7, n0=200, nmax=25600, tight=True, stretch=3.0):
     """SPEC section 4 steps 2-3 for one start.  `limit(name, value)` is the allowed absolute change.
     Returns dict(status 'turbulent'|'laminar'|'unconverged', values, n, change, why)."""
-    run = CaseRun(case, model, mult, tol, inertial, stretch)
-    n, prev = n0, None
+    run = CaseRun(case, model, mult, tol, inertial, stretch, limit)
+    n, prev, failed = n0, None, 0
     while n <= nmax:
         out = run.level(n)
+        failed = 0 if run.ok else failed + 1
+        if failed == 2:                     # "fails to converge" (SPEC section 4): two levels in a row
+            n *= 2
+            break
         if prev is not None and run.ok:
             ch = {k: abs(out[k] - prev[k]) for k in out}
             if all(ch[k] <= limit(k, out[k]) for k in out):
@@ -922,6 +927,11 @@ def converge(case, model, mult, limit, inertial=False, tol=1e-7, n0=200, nmax=25
                     again = run.level(n)
                     if not run.ok or any(abs(again[k] - out[k]) > limit(k, out[k]) / 10 for k in out):
                         res.update(status="unconverged", why="iteration tolerance (step 3)")
+                if res["status"] == "turbulent" and case["flow"] == "sink" and stretch == 3.0:
+                    wide = CaseRun(case, model, mult, tol, inertial, 6.0, limit)      # doubled domain (SPEC section 4)
+                    other = wide.level(2 * n)
+                    if not wide.ok or any(abs(other[k] - out[k]) > limit(k, out[k]) for k in out):
+                        res.update(status="unconverged", why="outer edge: doubling the domain changes the result")
                 if res["status"] == "turbulent" and model != "lam" and run.nut_ratio() < 1:
                     res["status"] = "laminar"
                 return res
