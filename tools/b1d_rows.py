@@ -1046,12 +1046,25 @@ def build_doc():
     return doc
 
 
+def same_doc(a, b, rtol=1e-9):
+    """Structural equality with a relative float tolerance: the row list is rebuilt with numpy (least squares in the
+    Couette extrapolation), whose last bits differ between CPU classes (AVX-512 vs AVX2); see nightly_drift.md."""
+    if isinstance(a, dict):
+        return isinstance(b, dict) and a.keys() == b.keys() and all(same_doc(a[k], b[k], rtol) for k in a)
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(same_doc(x, y, rtol) for x, y in zip(a, b))
+    if isinstance(a, float) or isinstance(b, float):
+        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)) or isinstance(a, bool) or isinstance(b, bool):
+            return False
+        return abs(a - b) <= rtol * max(abs(a), abs(b))
+    return a == b
+
+
 def main(argv):
     doc = build_doc()
     text = json.dumps(doc, indent=1, sort_keys=False)
     if "--check" in argv:
-        old = OUT.read_text() if OUT.exists() else ""
-        ok = old == text
+        ok = OUT.exists() and same_doc(json.loads(OUT.read_text()), json.loads(text))
         print("rows.json", "reproduced" if ok else "DIFFERS from the committed file")
         return 0 if ok else 1
     OUT.parent.mkdir(parents=True, exist_ok=True)

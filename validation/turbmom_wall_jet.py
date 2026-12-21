@@ -24,5 +24,8 @@ for dxf in [float(a) for a in sys.argv[1:]] or [0.04, 0.02, 0.01, 0.005]:
     lines.append(f"{dxf:.3f}      {np.polyfit(x[k], yh[k], 1)[0]:.4f}                  {h[-1]['ym']/h[-1]['yh']:.3f}       "
                  f"{h[-1]['cf']:.3e} {h[-1]['Rem']:.3e}")
     print(lines[-1], flush=True)
+# Note moved here from the log on 2026-12-21: the script never printed it, so the log could not replay:
+#   (the self-referential stress, (1 + nu_t) du/dy, gave non-convergent results with dx:
+#   0.093 / 0.105 / 0.070 at dx/y_1/2 = 0.04 / 0.02 / 0.01, the instability of Result 14)
 lines.append("measured: dy_1/2/dx 0.073 +- 0.002 / 0.078 / 0.081;  y_m/y_1/2 0.13-0.17")
 Path(__file__).with_suffix(".log").write_text("\n".join(lines) + "\n")

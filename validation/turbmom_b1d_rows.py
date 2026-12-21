@@ -158,7 +158,7 @@ for e in doc["excluded"]:
 
 print("\n== 7. rows.json reproduced ==")
 out = ROOT / "reports" / "turbmom_ops" / "b1d" / "rows.json"
-same = out.exists() and out.read_text() == json.dumps(doc, indent=1, sort_keys=False)
+same = out.exists() and B.same_doc(json.loads(out.read_text()), json.loads(json.dumps(doc, indent=1, sort_keys=False)))
 print("  committed rows.json equals the rebuilt list:", "yes" if same else "NO (run tools/b1d_rows.py)")
 if not same:
     fails.append("rows.json differs")
