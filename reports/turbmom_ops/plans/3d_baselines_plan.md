@@ -183,3 +183,20 @@ approaching its steady state, probably the wall layer and far field under local 
 At that rate (about 1/n^2) a 1e-6 drift needs many tens of thousands of iterations: not affordable at L17 (2.05 s per iteration,
 8000 iterations = 4.6 h; 1e-6 would be of order 1e5 iterations). The 1e-6 force-drift test of 9.2 cannot be met here. No scheme is
 chosen; no scored run launched; the criterion and the budget need a decision.
+
+## 10. Amendment 2 (coordinator decision 2026-12-21: JST selected; CFL adaptation; drift 1e-4; caps) and its test
+Frozen numerics for every model and level, replacing section 2's flow scheme and section 4's criterion and caps:
+- Flow: JST central flux, `JST_SENSOR_COEFF= ( 0.5, 0.02 )`, no MUSCL, Green-Gauss gradients; turbulence equations first-order
+  upwind as before. Label on every result: "scheme differs from the references (CFL3D, FUN3D: Roe UMUSCL)".
+- CFL adaptation (`CFL_ADAPT= YES`, `CFL_ADAPT_PARAM= ( 0.5, 1.5, 10, CFLmax )`; factors 0.5 and 1.5 and the minimum 10 are my choice,
+  disclosed). Ladder attempts: (start 50, max 1000, lin 8), (20, 200, 8), (10, 50, 25).
+- Converged when final rms[Rho] <= -6.0 AND C_D, C_L and C_D,v each change by < 1e-4 relative over the last 1000 iterations
+  (C_D,v added to the coordinator's "every force coefficient"; the side force is zero by symmetry). Caps: 30000 iterations at L5 and L9, 20000 at L17.
+  If a cap is hit: the value is reported with a fit C(n) = C_inf + a / n^p to the last chunks, with its spread, labelled
+  "iteration-unconverged", and is NOT scored as verified.
+Test (L9 SA, the driver of commit 3d59222, 6000 iterations, `/tmp` scratch, not a scored run): the residual reaches -5.9 after 500
+iterations and -7.5 after 6000 (adaptation works, no NaN). C_D is settled (relative change 1.5e-4 per 500 iterations at 3500
+falling to 2e-5 at 6000), C_D,v likewise, but C_L is still falling by 1.3% per 1000 iterations at 6000 (0.0265 at 1000, 0.0249 at 6000),
+so the 1e-4 test is not yet met and the cap of 30000 decides whether it will be. Forces were seen in this test (C_D about 4.36e-3, C_L about
+2.49e-2 at 6000 iterations, against published L9 values 5.2e-3 and 2.4e-2): the scheme was already fixed, but the numbers are
+disclosed and the bands of section 6 are not changed.
