@@ -173,3 +173,13 @@ None passes at 3000 iterations: the residual is below -6 for JST, K=5 and K=1 bu
 iterations. Decision (mine, after seeing these drifts; to be re-gated): the selection runs are extended to the section 4 cap of 8000
 iterations (fresh runs, same settings, JST, K = 50, 10, 5, 1; Roe unlimited is excluded: it limit-cycles at -3.5), and the rule of 9
 applies unchanged to the 8000-iteration outcome (first candidate in the order JST, Roe, K = 50, 10, 5, 1 that passes 9.2).
+
+### 9.3 Selection outcome at 8000 iterations (2026-12-21; 9.2 criterion; residuals and drift only, forces' values not read)
+Final rms[Rho] / max relative drift of C_D, C_L over the last 1000 iterations: JST -7.39 / 8.8e-3; Venkat K=50 -5.05 / 9.2e-3;
+K=10 -5.94 / 8.5e-3; K=5 -6.44 / 8.8e-3; K=1 -6.70 / 9.1e-3. NO candidate passes (the drift test needs < 1e-6).
+Observation: the drift is the same, about 0.9% per 1000 iterations, for schemes whose residuals differ by 2.3 orders (JST -7.4, K=50
+-5.05), and it fell from 2-3% at 3000 iterations to 0.9% at 8000. So it is a slow mode common to all schemes (the solution
+approaching its steady state, probably the wall layer and far field under local time stepping at CFL 20), not a limit cycle.
+At that rate (about 1/n^2) a 1e-6 drift needs many tens of thousands of iterations: not affordable at L17 (2.05 s per iteration,
+8000 iterations = 4.6 h; 1e-6 would be of order 1e5 iterations). The 1e-6 force-drift test of 9.2 cannot be met here. No scheme is
+chosen; no scored run launched; the criterion and the budget need a decision.
