@@ -566,6 +566,10 @@ change: no uncertainty is stated for λ, so w_i stays 0.
 
 ## 20. Amendment 3 (2026-12-21, owner decision: 1-D is separated from 2-D and 3-D; to be gated before any 1-D score)
 
+**Superseded before it was frozen.** The judge ruled it NOT FROZEN (`judge/b1d_amendment3_gate.md`). The separation now
+lives in [`b1d/SPEC.md`](b1d/SPEC.md), which answers the nine findings and is the only text to be frozen. This section
+stays as the record.
+
 **Owner's decision.** 1-D must be checked off, complete or incomplete, on 1-D answers alone. If it is incomplete, the
 work goes back to the 1-D derivation. Only then does it scale up to 2-D, and after that to 3-D.
 
