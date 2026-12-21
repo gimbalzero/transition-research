@@ -511,7 +511,7 @@ def momentum_balance(sp, G, out):
     return (out.get("tau_lo", 0.0) + out.get("tau_hi", 0.0)) / (abs(out.get("tau_lo", 0.0)) + abs(out.get("tau_hi", 0.0)) + 1e-300)   # Couette: net force
 
 
-def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=80, chunk=1500, cfl=100.0, tol=1e-4,
+def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, chunk=1000, cfl=1000.0, tol=1e-4,
           theta_ctrl=None, log=print):
     """Drive one run to convergence. Returns (result dict, profile dict).  Pressure-driven (force) rows keep G fixed;
     ub_target rows adjust G (a controller on log G) until U_b is within 2e-5 of the target and nothing drifts."""
@@ -560,7 +560,9 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=80, ch
     for ic in range(max_chunks):
         shutil.copy(wd / "restart.csv", wd / "restart.prev")
         for attempt in range(8):
-            cfl_c = min(cfl_cap, 10.0 * 1.5 ** ic)     # start-up ramp; a diverged chunk is repeated at a third of the CFL
+            # start-up ramp (cold start: 10 x 1.5^k; warm start from a nearby solution: cap/30 x 3^k);
+            # a diverged chunk is repeated at a third of the CFL
+            cfl_c = min(cfl_cap, 10.0 * 1.5 ** ic) if init is None else min(cfl_cap, max(10.0, cfl_cap / 30.0) * 3.0 ** ic)
             cfg(True, chunk, Gc, cfl_c)
             rc = run_su2(wd)
             if rc == 0:
