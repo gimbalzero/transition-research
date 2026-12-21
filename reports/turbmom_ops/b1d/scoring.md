@@ -4,7 +4,7 @@ Script: [`tools/b1d_score.py`](../../../tools/b1d_score.py). Rules: [`SPEC.md`](
 written before any answer for a benchmark row was given to it; it has been run on made-up answers only
 (`tests/test_b1d_score.py`, `validation/turbmom_b1d_score.py` with its `.log`). The judge read b74187f and ruled it
 not testable as written, and read 9b96cdf, leaving one defect and small points; this version answers those and **has
-not been read again**. SPEC's wording on the open points is with the owner.
+not been read again**. SPEC section 4 now states the readings of points 1, 3, 4 and 22 (owner's approval, 2026-12-21; SPEC section 12).
 
 ```
 python tools/b1d_score.py answers.json --md tables.md --json tables.json

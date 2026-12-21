@@ -2,7 +2,7 @@
 
 **Status: all 119 scored rows are FROZEN WITH LIMITS, 2026-12-21**: 108 wall-bounded rows
 (`../judge/b1d_spec_draft4_gate.md`), 5 free-shear rows and 6 transitional-roughness rows
-(`../judge/b1d_f7_f5t_gate.md`; one input corrected after the freeze, section 12). The limits are in section 13. No model has been scored.
+(`../judge/b1d_f7_f5t_gate.md`; one input corrected and four wordings settled after the freeze, section 12). The limits are in section 13. No model has been scored.
 
 This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
 to run it, and no 2-D or 3-D result can change a score in it. It governs; `../benchmark_1d_design.md` keeps
@@ -64,8 +64,8 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 ## 4. The scored number
 1. Solve the rule's own 1-D equations for the row's case, driven by the input the row gives (Re_τ, flow rate or wall
    speed).
-2. Solve on n and 2n points. They must agree within min(0.1%, w/5), or min(0.1% of |centre|, w/5) for absolute bands.
-   If they do not, keep doubling, up to n = 25600.
+2. Solve on n and 2n intervals. They must agree within min(0.1%, w/5), or min(0.1% of |centre|, w/5) for absolute bands.
+   If they do not, keep doubling. The finest grid is 25600 intervals, and the starting grid must reach it by doubling.
 3. The finest value is the score. A tenfold tighter iteration tolerance must change it by less than a tenth of that
    limit.
 
@@ -76,10 +76,13 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
    ω = k/ν_t.
    - Free shear layers use the starts and the laminar test given under "Free shear" below instead.
    - A solution is **laminar** if its largest ν_t/ν anywhere is below 1. It is not the answer to a turbulent row.
-   - Both starts turbulent and equal within the limit of step 2: that value is scored.
+   - Both starts turbulent and equal within the limit of step 2: the finest-grid value of the first start, at the
+     ordinary tolerance, is scored.
    - Both turbulent and different, or one turbulent and one laminar: "not unique". Both values are printed.
    - Both laminar: "laminar".
    - Either start fails step 2 or 3, or fails to converge: "unconverged", whatever the other start gives.
+   - Each row is judged on its own quantity with its own limit, so two rows of one case (two walls, or Re_θ and H) may have
+     different statuses. The sink flow's ambient and domain tests still use both Re_θ and H.
 
 ### Settings that decide a verdict
 - **Rotation (rotating channel, rotating pipe).** One rule for every model: the equations are written in the frame in
@@ -123,7 +126,11 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   H − d for the rough run would move ΔU⁺ by 0.05 to 0.07, by the judge's estimate; it is not done.) The authors' own number is a shift from ln(y⁺)/0.4 + 5.2 at a single height and is
   recorded in the row's note. For the six transitional rows ΔU⁺ is smooth minus rough at the same Re_τ, both solved by the
   model: the bulk velocity U_b⁺ for the two Barros rows, the centre-line velocity for the four grit and graphite rows.
-  Both solves must meet steps 2 to 4. If either does not, the row takes that status.
+  For all eight ΔU⁺ rows the smooth solve, the rough solve and their difference must each meet steps 2 to 4 with the row's
+  absolute limit: the grid pair and the two starts within it, the tighter tolerance within a tenth of it. If one of them
+  does not, the row takes that status; a laminar smooth solve decides the row as much as a laminar rough one. If the two
+  solves fail differently, the first of these that occurs is the status: no defined form ("cannot run"), unconverged,
+  cannot run, not unique, laminar.
 - **Supersonic flows.** As in the source simulations: ideal gas with γ = 1.4; isothermal wall; uniform pressure across the
   layer; Sutherland viscosity with S/T_w = 0.41 (fits the viscosity printed in the source files within 0.1% at Mach 1.5
   and 0.5% at Mach 3); Pr = 0.72 for the channel and 0.71 for the pipe, as each source states; a
@@ -318,6 +325,7 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Couette, Re_τ 509 (input) | Re_c 10133 | 10000 | the target is Lee & Moser's; the input was another simulation's (0.28% in C_f) |
 | Injection and suction, 2 (input) | V/U_m 0.0034 | 0.003443 | the source's rounded number replaced by its own V/u_τ, Re_τ and Re_m |
 | Transitional roughness, grit at Re_τ 180, k⁺ 15 (input, after the freeze; owner's approval) | k_s/δ 0.145 | 0.0725 | the generator assumed k = δ/6 for every case; k⁺/Re_τ gives k = δ/12 here, and the old value contradicted the row's own k_s⁺ 13.05. Target and band unchanged. Judge: FROZEN WITH LIMITS (`../judge/b1d_f5t_grit180_amendment_gate.md`) |
+| Wording of section 4, 4 places (after the freeze, before any row was scored; owner's approval) | which start is scored, whether a status is per row or per case, what the ΔU⁺ limit covers, and what 25600 counts were open | first start, finest grid; per row; smooth, rough and difference, all eight rows; intervals, the finest grid | the scoring script's gate found that each could move a row (`../judge/b1d_scorer_gate1.md`, `b1d_scorer_gate2.md`). No centre, band or input changed |
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.
