@@ -76,7 +76,7 @@ Wall = no slip plus the model's wall condition; "sym" = zero gradient of u and o
 | pipe | r 0..1: sym, wall; m=1 | `Re_b = 2 u_b R/nu`: mean `u_b = 1` (area mean), G unknown | `Ub_plus`, `lambda = 8 (u_tau/u_b)^2` |
 | open_channel | as channel (the free surface is the sym condition) | `Re_b = u_b h/nu`, `u_b = 1`, G unknown | `Ub_plus` |
 | couette | y 0..1: wall u=0 at y=0; centre u = 1 (Dirichlet) with zero gradient of turbulence | `Re_c = h u_c/nu`; G=0 | `Cf = 2 tau_w/u_c^2` |
-| annulus | r ri..ri+1, both walls; `alpha = ri/(ri+1)` | `R_b = u_b delta/nu` (delta = gap), area mean u = 1 | `Cf_inner`, `Cf_outer` (`2 tau_w/u_b^2`) |
+| annulus | r ri..ri+1, m=1 (every equation), both walls; `alpha = ri/(ri+1)` | `R_b = u_b delta/nu` (delta = gap), area mean u = 1 | `Cf_inner`, `Cf_outer` (`2 tau_w/u_b^2`) |
 | cp_kkh | y 0..2: wall u=0, wall u=1 | `Re_w = Uw delta/nu` (Uw=1, delta=1), `G = P` given (`P = -(delta/(rho Uw^2)) dP/dx`) | `Retau_fixed`, `Retau_moving` (`u_tau delta/nu`) |
 | cp_flowrate | gap h = 1: y 0..1, y=0 wall moving at Uw, y=1 wall at rest | `Re_q = u_q h/nu`, `Re_w = Uw h/nu`; mean u = u_q = 1, G unknown | `Retau_fixed`, `Retau_moving` (`u_tau (h/2)/nu`) |
 | cp_cpqs | y -1..1: wall u=-1 (y=-1), wall u=+1 (y=+1) | `Re = Uw h/nu` (h=1), `G = P` given | `Retau_fpg` (wall y=-1, `u_tau h/nu`) |
@@ -85,7 +85,7 @@ Wall = no slip plus the model's wall condition; "sym" = zero gradient of u and o
 | rotating_channel, inertial side | y 0..2, two walls; `W = abs(du/dy - Ro)` in the model, S unchanged | same | `Retau_unstable` (wall y=0), `Retau_stable` (wall y=2) |
 | rotating_pipe | r 0..1, m=1, u and w (w = velocity relative to the rotating wall, zero at wall and axis) | `Re_b = 2 u_b R/nu`, `u_b = 1`; `N = Om R/u_b` | `lambda` |
 | rotating_pipe, inertial side | same, `Om = N` in `W` | same | `lambda` |
-| curved_channel | r (R-1/2)..(R+1/2), both walls, velocity `w` | `Re_b = u_b H/nu`, `u_b = int w dr / H = 1`, `R = r_c/H`, `G = -dp/dtheta` unknown | `Cf_convex` (inner), `Cf_concave` (`2 abs(tau_w)/u_b^2`, `tau = mu (dw/dr - w/r)`) |
+| curved_channel | r (R-1/2)..(R+1/2), m=1 (every turbulence equation), both walls, velocity `w` | `Re_b = u_b H/nu`, `u_b = int w dr / H = 1`, `R = r_c/H`, `G = -dp/dtheta` unknown | `Cf_convex` (inner), `Cf_concave` (`2 abs(tau_w)/u_b^2`, `tau = mu (dw/dr - w/r)`) |
 | injection | y 0..2 (delta = 1), walls; `V = v_over_Um * U_m` from y=0 to y=2 | `Re_m = 2 delta U_m/nu`, mean u = U_m = 1 | `Cf_blown` (y=0), `Cf_suction` (y=2) |
 | rough_pipe | pipe; `ks/R = 1/r_over_k` | `Re_D`, as pipe | `lambda` |
 | rough_channel | channel half height H=1; `ks = ks_over_k * k_over_H` | `Re_tau` | `dUplus` = mean over 0.2 <= y <= 0.3 (uniform in y) of smooth u+ minus rough u+ at the same Re_tau |
@@ -103,3 +103,6 @@ production) and an added `-2 f kap` and `-2 f w` respectively; S-A as section 2 
 Outer edge `eta_e = 3 eta99` (`f(eta99) = 0.99`): `f = 1`; `nt = 3 K`; `kap = kap_inf`, `w = 10`. k-omega and SST:
 solve with `kap_inf = 2.25e-7`, then tenfold smaller each time, until Re_theta and H stop changing (SPEC section 4;
 at most eight reductions). `Re_theta = int f(1-f) deta / K`, `H = int(1-f) / int f(1-f)`.
+
+Clarification added after the first comparison of the two codes: "m=1" was not written in the annulus and
+curved-channel lines of section 6. Sections 1 to 4 already give the operator; a flow solved in `r` uses `m = 1`.
