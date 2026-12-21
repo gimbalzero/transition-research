@@ -2,9 +2,9 @@
 
 Script: [`tools/b1d_score.py`](../../../tools/b1d_score.py). Rules: [`SPEC.md`](SPEC.md) sections 3 to 9 and 13. It was
 written before any answer for a benchmark row was given to it; it has been run on made-up answers only
-(`tests/test_b1d_score.py`, `validation/turbmom_b1d_score.py` with its `.log`). The judge read b74187f and ruled it
-not testable as written, and read 9b96cdf, leaving one defect and small points; this version answers those and **has
-not been read again**. SPEC section 4 now states the readings of points 1, 3, 4 and 22 (owner's approval, 2026-12-21; SPEC section 12).
+(`tests/test_b1d_score.py`, `validation/turbmom_b1d_score.py` with its `.log`). **FROZEN WITH LIMITS at 4979057**
+(`../judge/b1d_scorer_gate3.md`; earlier readings `b1d_scorer_gate1.md`, `b1d_scorer_gate2.md`). SHA-256 of the frozen script:
+`64b34a733c87ced98f7727d13f9827b9eb5817305ec7b6c03fe12c5cb8a9f99d`. Any edit to it ends the freeze. SPEC section 4 now states the readings of points 1, 3, 4 and 22 (owner's approval, 2026-12-21; SPEC section 12).
 
 ```
 python tools/b1d_score.py answers.json --md tables.md --json tables.json
