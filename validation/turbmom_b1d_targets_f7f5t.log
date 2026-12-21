@@ -30,8 +30,14 @@
    free_shear.S.mixing_r06: centre 0.0838512 w 20.08% scored True
    free_shear.S.mixing_r09: centre 0.123702 w - scored False
    rough_channel.dU_trans.barros_p05.pt06: centre 0.955 w 0.1500 scored True
+      inputs: Re_tau 1199.53  k_s/delta 0.00424  k_s+ 5.086
    rough_channel.dU_trans.barros_p15.pt26: centre 1.738 w 0.1500 scored True
+      inputs: Re_tau 4776.19  k_s/delta 0.00168  k_s+ 8.024
    rough_channel.dU_trans.grit.Retau180.kplus15: centre 2.12 w 0.3000 scored True
+      inputs: Re_tau 180  k_s/delta 0.0725  k_s+ 13.05
    rough_channel.dU_trans.graphite.Retau90.kplus15: centre 3.43 w 0.3000 scored True
+      inputs: Re_tau 90  k_s/delta 0.222222  k_s+ 20
    rough_channel.dU_trans.grit.Retau240.kplus40: centre 5.28 w 0.3000 scored True
+      inputs: Re_tau 240  k_s/delta 0.145  k_s+ 34.8
    rough_channel.dU_trans.graphite.Retau240.kplus40: centre 5.93 w 0.3000 scored True
+      inputs: Re_tau 240  k_s/delta 0.222222  k_s+ 53.33

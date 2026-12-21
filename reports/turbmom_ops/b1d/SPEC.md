@@ -2,7 +2,7 @@
 
 **Status: all 119 scored rows are FROZEN WITH LIMITS, 2026-12-21**: 108 wall-bounded rows
 (`../judge/b1d_spec_draft4_gate.md`), 5 free-shear rows and 6 transitional-roughness rows
-(`../judge/b1d_f7_f5t_gate.md`). The limits are in section 13. No model has been scored.
+(`../judge/b1d_f7_f5t_gate.md`; one input corrected after the freeze, section 12). The limits are in section 13. No model has been scored.
 
 This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
 to run it, and no 2-D or 3-D result can change a score in it. It governs; `../benchmark_1d_design.md` keeps
@@ -249,6 +249,9 @@ sink flow; the judge audits them before the first score.
   - Independent 1-D spectral values for S-A and k-ω, close to the forms used here, on 23 rows
     (`data/dedalus_wall1d/results.csv`).
   - The old benchmark's results for S-A, k-ω and our rule.
+  - Earlier values of our own roughness rules at the transitional points, from Result 49
+    (`validation/turbmom_transitional_roughness.log`). They take k_s⁺ as input, so the k_s/δ corrected in section 12 did
+    not enter them.
 - **The band rule moves known results, mostly in favour of the reference models.** The bands were set with model results
   already in the repository, so they are not blind. The judge compared them with the SU2 values (a0a6629, finest mesh):
   - Against the floor-first bands of draft 4, S-A gains the open channel at Re_τ 541 (−0.60%) and Superpipe 4af (+2.01%);
@@ -314,7 +317,7 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Supersonic channel, 4 (setting) | Pr 0.71, assumed | 0.72 | stated in Modesti & Pirozzoli 2016, section 2 |
 | Couette, Re_τ 509 (input) | Re_c 10133 | 10000 | the target is Lee & Moser's; the input was another simulation's (0.28% in C_f) |
 | Injection and suction, 2 (input) | V/U_m 0.0034 | 0.003443 | the source's rounded number replaced by its own V/u_τ, Re_τ and Re_m |
-| Transitional roughness, grit at Re_τ 180, k⁺ 15 (input, after the freeze; owner's approval) | k_s/δ 0.145 | 0.0725 | the generator assumed k = δ/6 for every case; k⁺/Re_τ gives k = δ/12 here, and the old value contradicted the row's own k_s⁺ 13.05. Target and band unchanged |
+| Transitional roughness, grit at Re_τ 180, k⁺ 15 (input, after the freeze; owner's approval) | k_s/δ 0.145 | 0.0725 | the generator assumed k = δ/6 for every case; k⁺/Re_τ gives k = δ/12 here, and the old value contradicted the row's own k_s⁺ 13.05. Target and band unchanged. Judge: FROZEN WITH LIMITS (`../judge/b1d_f5t_grit180_amendment_gate.md`) |
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.
@@ -333,7 +336,7 @@ Every table of results on these rows repeats the ones that apply.
   jet averaging window were not set blind.
 - **Transitional roughness.** The rows test the shape of the transition for a given k_s, not drag from geometry. The two
   Barros bands (0.15) equal our own digitisation error, and their half-height comes from the facility's description. The
-  graphite row at Re_τ 90 also tests the smooth channel near relaminarisation. k_s/δ is 0.15 to 0.22 on three rows.
+  graphite row at Re_τ 90 also tests the smooth channel near relaminarisation. k_s/δ is 0.145 to 0.222 on three rows.
 - **Calibration labels** of the 108 rows and of F7 follow different standards (S-A is "source not read" on the first and
   "unverified" on the second; the 108 have no principle-c1 label). They are reconciled before any count is compared
   across families.

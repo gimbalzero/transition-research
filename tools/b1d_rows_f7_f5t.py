@@ -439,7 +439,7 @@ def build():
     f7 = build_f7()
     f5, ex = build_f5()
     rows = f7 + f5
-    return dict(version="B1D F7 and F5-transitional rows, 2026-12-21, as judged (judge/b1d_f7_f5t_gate.md)",
+    return dict(version="B1D F7 and F5-transitional rows, 2026-12-21, as judged (judge/b1d_f7_f5t_gate.md; grit Re_tau 180 k_s/delta: judge/b1d_f5t_grit180_amendment_gate.md)",
                 design="reports/turbmom_ops/b1d/SPEC.md sections 2 to 6; rows_f7_f5t.md",
                 rows=rows, excluded=ex,
                 counts=dict(rows=len(rows), scored=sum(r["scored"] for r in rows), by_family=dict(F7=len(f7), F5=len(f5)),

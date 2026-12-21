@@ -54,3 +54,6 @@ print("6. rows")
 for row in d["rows"]:
     w = "-" if row["w"] is None else f"{100 * row['w']:.2f}%" if row["family"] == "F7" else f"{row['w']:.4f}"
     print(f"   {row['row_id']}: centre {row['value_centre']:.6g} w {w} scored {row['scored']}")
+    if row["family"] == "F5":
+        q = row["case_inputs"]
+        print(f"      inputs: Re_tau {q['Re_tau']:.6g}  k_s/delta {q['k_s_over_delta']:.6g}  k_s+ {q['k_s_plus']:.6g}")
