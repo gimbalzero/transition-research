@@ -51,7 +51,7 @@ def closed(y, f, y0=0.0, f0=0.0, y1=1.0):
 def report(r, second, route, absolute=False):
     c, w = r["value_centre"], r["w"]
     d = second - c if absolute else second / c - 1.0
-    bad = abs(d) > w
+    bad = abs(d) > w * (1 + 1e-9)          # w_c rows sit exactly on their own closure error
     if bad:
         flagged.append(r["row_id"])
     dtxt = f"{d:+.3f}" if absolute else f"{100 * d:+.2f}%"
