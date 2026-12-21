@@ -161,3 +161,15 @@ first-iteration residual is already small (rms[Rho] about -2.5, which is the pea
 -8.5, which the earlier diagnostics never reached even for the limited scheme (-6.4). The same 6-orders-from-peak criterion is in
 section 4 and would fail every run for the same reason. No scheme is chosen and no scored run is launched; the criterion
 needs the coordinator's decision (for example: final rms[Rho] at most -6 absolute, together with the section 4 force-drift test).
+
+### 9.2 Convergence criterion for selection and for section 4 (coordinator decision 2026-12-21; replaces "6 orders from the peak")
+A run is converged when its final rms[Rho] <= -6.0 (absolute log10) AND the relative change of C_D and C_L over the last
+1000 iterations is < 1e-6, |q(n) - q(n-1000)| / |q(n)|. (Section 4's "500 iterations" and "6 orders below the peak" are replaced by
+this; its retry ladder, cap and scoring rules stay.) The -6.0 threshold was set AFTER the selection residuals of 9.1 were seen
+(residuals only, no forces). Forces are read only for the drift test, not their values, until the scheme is fixed.
+Evaluation of the existing 3000-iteration selection runs (`tools/su2_bump3d_select.py --evaluate-only`): final rms[Rho] / drift:
+JST -6.48 / 3.1e-2; Roe unlimited -3.50 / 7.6e-1; Venkat K=50 -5.04 / 2.9e-2; K=10 -5.90 / 2.9e-2; K=5 -6.32 / 2.4e-2; K=1 -6.37 / 2.1e-2.
+None passes at 3000 iterations: the residual is below -6 for JST, K=5 and K=1 but C_D and C_L are still drifting by 2-3% per 1000
+iterations. Decision (mine, after seeing these drifts; to be re-gated): the selection runs are extended to the section 4 cap of 8000
+iterations (fresh runs, same settings, JST, K = 50, 10, 5, 1; Roe unlimited is excluded: it limit-cycles at -3.5), and the rule of 9
+applies unchanged to the 8000-iteration outcome (first candidate in the order JST, Roe, K = 50, 10, 5, 1 that passes 9.2).

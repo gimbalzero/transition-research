@@ -33,13 +33,32 @@ def scheme_config(cfg, cand):
     return cfg
 
 
+def evaluate(rd):
+    """Selection criterion (plan section 9.2): final rms[Rho] <= -6.0 absolute AND C_D, C_L each change by less than 1e-6
+    relative over the last 1000 iterations. Prints only residual and the drift, never a force value."""
+    rows = list(csv.reader(open(os.path.join(rd, "history.csv"))))
+    h = [x.strip().strip('"') for x in rows[0]]
+    col = lambda n: [float(x[h.index(n)]) for x in rows[1:]]
+    rho, cd, cl = col("rms[Rho]"), col("CD"), col("CL")
+    drift = max(abs(q[-1] - q[-1001]) / abs(q[-1]) for q in (cd, cl))
+    ok = rho[-1] <= -6.0 and drift < 1e-6
+    return rho[-1], drift, ok
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("candidate")
     ap.add_argument("--iters", type=int, default=3000)
     ap.add_argument("--cfl", type=float, default=20.0)
     ap.add_argument("--rundir", default=None)
+    ap.add_argument("--evaluate-only", action="store_true", help="apply the section 9.2 criterion to an existing run directory")
     a = ap.parse_args()
+    if a.evaluate_only:
+        rd = os.path.abspath(a.rundir or os.path.join(ROOT, "runs/su2_bump3d/select", a.candidate.replace(":", "_")))
+        r, d, ok = evaluate(rd)
+        print(f"{a.candidate}: final rms[Rho] {r:.2f}, max relative drift of C_D, C_L over the last 1000 iterations {d:.2e}, "
+              f"{'PASS' if ok else 'FAIL'}")
+        return
     mesh = os.path.join(ROOT, "runs/su2_bump3d/meshes/bump3d_9.su2")
     rd = os.path.abspath(a.rundir or os.path.join(ROOT, "runs/su2_bump3d/select", a.candidate.replace(":", "_")))
     os.makedirs(rd, exist_ok=True)
