@@ -27,6 +27,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D86](D86.json) | partial: missing paper rows (E86.2 sign arguments, E86.4, E86.5 zero-number argument, the answer to section 0 (i), the wall-jet section 8) are checked only by the judge; E86.6 is a witness on given profiles, not the drivers' states; P86a (bit identity) is an implementation test with no band; the round jet has no non-held-out measured profile; amendment 1: the A67 transfer (A86.2') and the rival table's U column (Gaussian proxy shape) are checked only by the judge; P86d's other rows (round jet, wake, boundary layers) are stated in the entry, one row is in this file | 0 | 8 | 6 | 3 | 5 | 6 | 2 / 1 / 3 |
 | [D87](D87.json) | partial: missing paper rows (E87.2 proof, E87.6, the candidate selections of sections 4 and 12) are checked only by the judge; R2, R2f and W1-W4 are witnesses on given profiles and prescribed fields, not solver states; no 3-D field evaluation; predictions P87a-P87d are added once frozen | 0 | 3 | 14 | 2 | 3 | 0 | 0 / 0 / 0 |
 | [D88](D88.json) | partial: missing T1 per-survey consistency, T2 region shares, T4' outer flatness and core share, R4 jumps and the c1-vs-DNS lambda are stated in the entry and the log but not each listed here; E88.1-E88.4 are paper rows checked by the judge only; the literature readings of §1.4 item 6 are not claims; T2 does not close (residual 0.015-0.050 in U_b+, D88 §2.3); c1 U_CL+ is unconverged and quoted nowhere | 0 | 0 | 0 | 2 | 7 | 6 | 0 / 0 / 0 |
+| [D89](D89.json) | partial: missing E89.5 and E89.7 (parallel-shear pattern and the compressible pipe bound) are printed but not cited; predictions P89a-P89d are added once frozen after the judge's DERIVATION ruling | 0 | 5 | 0 | 0 | 4 | 2 | 0 / 0 / 0 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -469,6 +470,22 @@ lemmas. Read the `paper` column and the coverage column first.
 | D88.O4 | observation |  | yes | T3: trend of the Superpipe windowed kappa over all 12 headline surveys including survey 26 (flagged rough), per decade of Re_tau; without 26 it exceeds 0.01 (D88 §2.3), so R1' is open. |
 | D88.O5 | observation |  | yes | T5': Superpipe survey 12 minus DNS 12000 in U+ at y+ 50 (buffer agrees). |
 | D88.O6 | observation |  | yes | T3 (REV 1 block): trend of the Superpipe windowed kappa over headline surveys 12-21 (rough-flagged surveys excluded), per decade of Re_tau; above the frozen 0.01, so R1' is open. |
+
+## D89
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D89.E1 | exact | symbolic | yes | E89.1: scalar nu_t (Boussinesq) in a duct with V = W = 0 gives R_yy - R_zz = R_yz = 0: no secondary flow of the second kind. |
+| D89.E2 | exact | symbolic | yes | E89.2: in parallel shear every quadratic term (T2, T3, T4) is diagonal, so R_xy and every parallel or thin-layer row is unchanged. |
+| D89.E3 | exact | symbolic | yes | E89.3: in a thin 3-D layer the shear-stress vector of 2S, T2, T3, T4 and two cubic terms is parallel to the gradient; no local tensor function gives stress-direction lag. |
+| D89.E4 | exact | symbolic | yes | E89.4: duct forcing of T2, T3, T4 has weights 1/2, 1/4, -1/4 of one pattern; it depends only on 2c2 + c3 - c4. |
+| D89.E6 | exact | symbolic | yes | E89.6: Q = S^2 - (1/2) tr(S^2) I vanishes on the plane of every planar flow and forces the duct as T3 does. |
+| D89.A1 | assumption |  | no | A89.1: the 3-D part of the stress deviator is c_q (nu_t//S/) Q with nu_t from PT2. |
+| D89.A2 | assumption |  | no | A89.2: one constant c_q = 4(w^2 - v^2)//uv/ from the channel, by the rule of D89 section 5. |
+| D89.A3 | assumption |  | no | A89.3: Q (strain only) chosen over T4 (rotation). |
+| D89.A4 | assumption |  | no | A89.4: ownership, tau_hat and length in the duct cross-section are PT2's. |
+| D89.O1 | observation |  | yes | c_q central value: window 0.2-0.7 mean at Re_tau 550 (Hoyas-Jimenez). |
+| D89.O2 | observation |  | yes | c_q interval upper end: near-wall window 30 <= y+ <= 0.2h at Re_tau 550. |
 
 ## wake_proof
 
