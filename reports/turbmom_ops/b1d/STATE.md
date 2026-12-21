@@ -96,3 +96,17 @@ Owner order: the three reference models only; no rule of ours is run on any B1D 
   T_w = 300 K, h or R = 1 m, Pr = 0.72 (channel) / 0.71 (pipe), Pr_t = 0.9; Roe with MUSCL, first-order turbulence; body
   force per unit mass (SU2's convention) with an outer loop on the force; bulk quantities with the mass-averaged
   velocity and volume-averaged density (Modesti & Pirozzoli definitions).
+- **D6. Mirror-symmetric channels run as half channels.** F1 channel and F6 compressible channel are run on the half
+  height (wall at y = 0, symmetry plane at the centreline, same cells and y+ rule). In the full channel the pseudo-time
+  iteration of SST broke the mirror symmetry and reached a second steady state 0.7% away in U_b+ (Re_tau 547: 18.669 at
+  a constant CFL 30, 18.547 at CFL 10 and for the half channel, 18.543 with the ramp), i.e. the full-channel number
+  depended on the CFL path. Couette (antisymmetric) was tested at CFL 30, 100, 300: tau agrees to 1e-6, so it keeps both
+  walls. The open channel is a half channel by the design.
+- **D7. Iteration control.** Dimensionless runs (rho = 1). Chunks of 1500 pseudo-time iterations with the implicit
+  scheme and a start-up CFL ramp (10 x 1.5^k up to 100; a diverged chunk is repeated at a third of the CFL). Stop when
+  the estimated remaining error (geometric extrapolation of the chunk-to-chunk change of U_b and the wall shears) is
+  below 1e-4, U_b is within 2e-5 of its target, and the momentum balance is reported. Fixed-flow rows (pipe, annulus,
+  open channel, Corenflos, Cheng) adjust the driving force every chunk. 3-D runs start from the converged 2-D G1
+  profiles at CFL 2 (3-D slabs with cells of half-height width diverge above CFL ~10).
+- **D8. Path check.** Every incompressible G1 is run twice (the second from the initial condition at a CFL cap of 30);
+  a row whose two numbers differ by more than its A2.2 tolerance is scored "unconverged" (a second steady state).

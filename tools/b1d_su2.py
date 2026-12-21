@@ -19,6 +19,7 @@ Grids (design 19 N1, A2.1):
 """
 import gzip
 import json
+import shutil
 import math
 import os
 import subprocess
@@ -32,6 +33,7 @@ SU2 = os.environ.get("B1D_SU2", "/opt/su2/patched-haswell/bin/SU2_CFD")
 RATIO = 1.15
 CAP_FRAC = 0.02
 NSTREAM = 4
+LIN_ITER = 25
 NSPAN = 4   # spanwise (planar) or azimuthal (wedge) cells
 WEDGE_DEG = 5.0
 
@@ -213,8 +215,8 @@ def write_cfg_inc(path, model, mesh, *, nu, dp, uref, iters, cfl, restart, axisy
     lines += [periodic_pairs or "MARKER_PERIODIC= ( inlet, outlet, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, %.15g, 0.0, 0.0 )" % 0.0,
               "MARKER_PLOTTING= ( " + ", ".join(walls) + " )", "MARKER_MONITORING= ( " + ", ".join(walls) + " )",
               "REF_LENGTH= 1.0", "REF_AREA= 1.0", "NUM_METHOD_GRAD= WEIGHTED_LEAST_SQUARES",
-              f"CFL_NUMBER= {cfl}", "CFL_ADAPT= NO", f"ITER= {iters}", "LINEAR_SOLVER= FGMRES", "LINEAR_SOLVER_PREC= ILU",
-              "LINEAR_SOLVER_ERROR= 1E-12", "LINEAR_SOLVER_ITER= 25", "CONV_NUM_METHOD_FLOW= FDS", "MUSCL_FLOW= YES",
+              f"CFL_NUMBER= {cfl}", "CFL_ADAPT= NO", f"ITER= {iters}", "LINEAR_SOLVER= FGMRES",
+              "LINEAR_SOLVER_PREC= ILU", "LINEAR_SOLVER_ERROR= 1E-12", f"LINEAR_SOLVER_ITER= {LIN_ITER}", "CONV_NUM_METHOD_FLOW= FDS", "MUSCL_FLOW= YES",
               "SLOPE_LIMITER_FLOW= NONE", "TIME_DISCRE_FLOW= EULER_IMPLICIT", "CONV_NUM_METHOD_TURB= SCALAR_UPWIND",
               "MUSCL_TURB= NO", "TIME_DISCRE_TURB= EULER_IMPLICIT", "CONV_FIELD= RMS_PRESSURE",
               f"CONV_RESIDUAL_MINVAL= {conv}", f"MESH_FILENAME= {mesh}", "MESH_FORMAT= SU2",
@@ -323,7 +325,8 @@ def build_specs(rows=None):
         c = r["value_centre"]
         if fl == "channel":
             Re = ci["Re_tau"]
-            add(rid, flow=fl, y0=0.0, y1=2.0, Lref=1.0, nu=1.0 / Re, force=1.0, d_lo=1.0 / Re, d_hi=1.0 / Re,
+            # mirror-symmetric: run the half channel with a symmetry plane at the centreline (deviation D6)
+            add(rid, flow=fl, y0=0.0, y1=1.0, Lref=1.0, nu=1.0 / Re, force=1.0, hi="sym", d_lo=1.0 / Re, d_hi=None,
                 ub_est=c, row=(rid, "Ub_plus"), u_ref=c)
         elif fl == "open_channel":
             Re = ci["Re_b"]
@@ -508,13 +511,15 @@ def momentum_balance(sp, G, out):
     return (out.get("tau_lo", 0.0) + out.get("tau_hi", 0.0)) / (abs(out.get("tau_lo", 0.0)) + abs(out.get("tau_hi", 0.0)) + 1e-300)   # Couette: net force
 
 
-def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=60, chunk=1500, cfl=100.0, tol=2e-6,
+def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=80, chunk=1500, cfl=100.0, tol=1e-4,
           theta_ctrl=None, log=print):
     """Drive one run to convergence. Returns (result dict, profile dict).  Pressure-driven (force) rows keep G fixed;
     ub_target rows adjust G (a controller on log G) until U_b is within 2e-5 of the target and nothing drifts."""
     wd = Path(wd or WORK / sp["id"] / f"{model}_G{level}_{dim}d")
     wd.mkdir(parents=True, exist_ok=True)
     (wd / "meta.json").write_text(json.dumps({"model": model, "level": level, "dim": dim, "id": sp["id"]}))
+    if dim == 3:
+        cfl = min(cfl, 2.0)      # 3-D slabs (cell width = half height) diverge above CFL ~ 10; the start is the converged 2-D profile
     mesh = wd / "mesh.su2"
     mp = mesh_path(sp, level, dim)
     mesh.write_text(read_mesh_text(mp))
@@ -533,8 +538,8 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=60, ch
     use_force = axisym2d
     Gc = G0
 
-    def cfg(restart, iters, Gc):
-        write_cfg_inc(wd / "run.cfg", model, "mesh.su2", nu=sp["nu"], dp=Gc * L, uref=uref, iters=iters, cfl=cfl,
+    def cfg(restart, iters, Gc, cfl_c=None):
+        write_cfg_inc(wd / "run.cfg", model, "mesh.su2", nu=sp["nu"], dp=Gc * L, uref=uref, iters=iters, cfl=cfl_c or cfl,
                       restart=restart, axisym=axisym2d, wall_vel=wv or None, markers=mk,
                       periodic_pairs=periodic_string(sp, dim, L), force=(Gc if use_force else None), conv=-14)
 
@@ -549,13 +554,21 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=60, ch
         prof = dict(init)
         prof["wedge"] = dim == 3 and sp["axisym"]
     write_restart(wd / "restart.csv", wd / "restart.csv", prof)
-    hist, prev = [], None
+    hist, prev, drifts = [], None, []
     ub_t = sp["ub_target"]
+    cfl_cap = cfl
     for ic in range(max_chunks):
-        cfg(True, chunk, Gc)
-        rc = run_su2(wd)
-        if rc != 0:
-            raise RuntimeError("SU2 failed: " + (wd / "su2.log").read_text()[-800:])
+        shutil.copy(wd / "restart.csv", wd / "restart.prev")
+        for attempt in range(8):
+            cfl_c = min(cfl_cap, 10.0 * 1.5 ** ic)     # start-up ramp; a diverged chunk is repeated at a third of the CFL
+            cfg(True, chunk, Gc, cfl_c)
+            rc = run_su2(wd)
+            if rc == 0:
+                break
+            if "diverged" not in (wd / "su2.log").read_text()[-600:] or attempt == 7:
+                raise RuntimeError("SU2 failed: " + (wd / "su2.log").read_text()[-800:])
+            shutil.copy(wd / "restart.prev", wd / "restart.csv")
+            cfl_cap = max(1.0, cfl_c / 3.0)
         out, pr = evaluate(sp, wd, dim)
         out["G"] = Gc
         if ub_t is not None and sp["theta"] is None:
@@ -571,7 +584,12 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=60, ch
         log(f"  [{sp['id']} {model} G{level} {dim}d] chunk {ic}: Ub {out['ub']:.8g} G {Gc:.8g} " +
             " ".join(f"{k} {v:.6g}" for k, v in out.items() if k.startswith("tau_")) + f" drift {drift}")
         ok_ub = (ub_t is None) or abs(ratio - 1.0) < 2e-5
-        if drift is not None and drift < tol and ok_ub:
+        drifts.append(drift)
+        est = None
+        if drift is not None and len(drifts) >= 3 and drifts[-2]:
+            rho = min(max(drift / drifts[-2], 0.0), 0.995)
+            est = drift * rho / (1.0 - rho)       # remaining error if the decay stays geometric
+        if drift is not None and ok_ub and (drift < tol / 5.0 or (drift < 1e-4 and est is not None and est < tol)):
             break
         if ub_t is not None and sp["theta"] is None:
             Gc = Gc * ratio ** 1.6        # U_b ~ G^0.55
@@ -677,8 +695,9 @@ def comp_setup(sp):
 
 def comp_spec(sp):
     st = comp_setup(sp)
-    sp.update(dict(kind="comp", y0=0.0, y1=(1.0 if st["axis"] else 2.0), Lref=1.0, axisym=st["axis"],
-                   lo=("axis" if st["axis"] else "wall"), hi="wall", d_lo=st["d1"], d_hi=st["d1"], nu=st["muw"] / st["rhob"],
+    sp.update(dict(kind="comp", y0=0.0, y1=1.0, Lref=1.0, axisym=st["axis"],
+                   lo=("axis" if st["axis"] else "wall"), hi=("wall" if st["axis"] else "sym"), d_lo=(None if st["axis"] else st["d1"]),
+                   d_hi=(st["d1"] if st["axis"] else None), nu=st["muw"] / st["rhob"],
                    u_ref=st["ub"], ub_est=st["ub"], wall_vel={}, g_est=st["f_est"], mass_target=st["mflux"]))
     return sp
 
@@ -734,6 +753,8 @@ def solve_comp(sp, model, level, dim=2, wd=None, init=None, F=None, max_chunks=8
     """Compressible row: body force F per volume, outer loop on F until the bulk mass flux is within tol_m of the
     target (A2.3: 0.1%) and Cf changes by less than tol_cf between loop passes."""
     st = comp_setup(sp)
+    if dim == 3:
+        cfl = min(cfl, 2.0)
     wd = Path(wd or WORK / sp["id"] / f"{model}_G{level}_{dim}d")
     wd.mkdir(parents=True, exist_ok=True)
     (wd / "meta.json").write_text(json.dumps({"model": model, "level": level, "dim": dim, "id": sp["id"]}))
@@ -836,14 +857,16 @@ def comp_quantities(sp, res):
     return {rid: res["Cf"] for rid in sp["rows"]}
 
 
-def run_level(sp, model, level, dim, init, log):
+def run_level(sp, model, level, dim, init, log, cfl=None, tag=None):
+    kw = {} if cfl is None else {"cfl": cfl}
+    wd = None if tag is None else WORK / sp["id"] / f"{model}_G{level}_{dim}d_{tag}"
     if sp["kind"] == "comp":
-        res, pr = solve_comp(sp, model, level, dim, init=init, log=log)
+        res, pr = solve_comp(sp, model, level, dim, init=init, log=log, **kw)
         return res, pr, comp_quantities(sp, res)
     if sp.get("theta") is not None:
         res, pr = solve_cheng(sp, model, level, dim, init=init, log=log)
     else:
-        res, pr = solve(sp, model, level, dim, init=init, log=log)
+        res, pr = solve(sp, model, level, dim, init=init, log=log, wd=wd, **kw)
     return res, pr, quantities(sp, res)
 
 
@@ -879,6 +902,11 @@ def run_unit(sid, model, log=print):
         if level == 1:
             q_g1 = q
             prof_g1 = init
+            # path check: a fresh G1 run from the initial condition at a lower CFL cap must reach the same numbers
+            if sp["kind"] != "comp":
+                res_b, _, q_b = run_level(sp, model, 1, 2, None, log, cfl=30.0, tag="path")
+                unit["path_check"] = {"quantities": {k: float(v) for k, v in q_b.items()},
+                                      "rel_diff": {r: float(q_b[r] / q[r] - 1.0) for r in sp["rows"]}}
         prev_q = q
     sg = unit["scored_grid"]
     prof_out = profs[int(sg[1])] if sg else profs[max(profs)]
@@ -1025,7 +1053,11 @@ def _unit_job(args):
 def cmd_batch(prefix, workers):
     import concurrent.futures as cf
     specs = build_specs()
-    jobs = [(sid, m) for sid in specs if sid.startswith(prefix) for m in MODELS if not (RESDIR / sid / f"{m}.json").exists()]
+    order = ["channel", "open_channel", "couette", "pipe", "superpipe", "annulus", "cp_kkh", "cp_cpqs", "cp_corenflos", "cp_cheng",
+             "compressible_channel", "compressible_pipe"]
+    rank = lambda sid: next((i for i, o in enumerate(order) if sid.startswith(o)), len(order))
+    jobs = [(sid, m) for sid in sorted(specs, key=lambda x: (rank(x), x)) if sid.startswith(prefix) for m in MODELS
+            if not (RESDIR / sid / f"{m}.json").exists()]
     print(f"{len(jobs)} units to run, {workers} workers", flush=True)
     with cf.ProcessPoolExecutor(max_workers=workers) as ex:
         for sid, m, st in ex.map(_unit_job, jobs):
