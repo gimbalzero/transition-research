@@ -1,0 +1,1268 @@
+{
+ "summary": {
+  "flows": {
+   "F1.channel": {
+    "SA": {
+     "passed": 0,
+     "rows": 5
+    },
+    "KW2006": {
+     "passed": 0,
+     "rows": 5
+    },
+    "SST": {
+     "passed": 0,
+     "rows": 5
+    }
+   },
+   "F1.pipe": {
+    "SA": {
+     "passed": 0,
+     "rows": 12
+    },
+    "KW2006": {
+     "passed": 0,
+     "rows": 12
+    },
+    "SST": {
+     "passed": 0,
+     "rows": 12
+    }
+   },
+   "F1.open_channel": {
+    "SA": {
+     "passed": 0,
+     "rows": 6
+    },
+    "KW2006": {
+     "passed": 0,
+     "rows": 6
+    },
+    "SST": {
+     "passed": 0,
+     "rows": 6
+    }
+   },
+   "F1.annulus_axial": {
+    "SA": {
+     "passed": 0,
+     "rows": 12
+    },
+    "KW2006": {
+     "passed": 0,
+     "rows": 12
+    },
+    "SST": {
+     "passed": 0,
+     "rows": 12
+    }
+   },
+   "F2.couette": {
+    "SA": {
+     "passed": 0,
+     "rows": 6
+    },
+    "KW2006": {
+     "passed": 0,
+     "rows": 6
+    },
+    "SST": {
+     "passed": 0,
+     "rows": 6
+    }
+   },
+   "F2.couette_poiseuille": {
+    "SA": {
+     "passed": 0,
+     "rows": 18
+    },
+    "KW2006": {
+     "passed": 0,
+     "rows": 18
+    },
+    "SST": {
+     "passed": 0,
+     "rows": 18
+    }
+   },
+   "F6.compressible_channel": {
+    "SA": {
+     "passed": 0,
+     "rows": 4
+    },
+    "KW2006": {
+     "passed": 0,
+     "rows": 4
+    },
+    "SST": {
+     "passed": 0,
+     "rows": 4
+    }
+   },
+   "F6.compressible_pipe": {
+    "SA": {
+     "passed": 0,
+     "rows": 3
+    },
+    "KW2006": {
+     "passed": 0,
+     "rows": 3
+    },
+    "SST": {
+     "passed": 0,
+     "rows": 3
+    }
+   }
+  },
+  "families": {
+   "F1": {
+    "SA": {
+     "flow_mean": 0.0,
+     "passed": 0,
+     "rows": 35
+    },
+    "KW2006": {
+     "flow_mean": 0.0,
+     "passed": 0,
+     "rows": 35
+    },
+    "SST": {
+     "flow_mean": 0.0,
+     "passed": 0,
+     "rows": 35
+    }
+   },
+   "F2": {
+    "SA": {
+     "flow_mean": 0.0,
+     "passed": 0,
+     "rows": 24
+    },
+    "KW2006": {
+     "flow_mean": 0.0,
+     "passed": 0,
+     "rows": 24
+    },
+    "SST": {
+     "flow_mean": 0.0,
+     "passed": 0,
+     "rows": 24
+    }
+   },
+   "F6": {
+    "SA": {
+     "flow_mean": 0.0,
+     "passed": 0,
+     "rows": 7
+    },
+    "KW2006": {
+     "flow_mean": 0.0,
+     "passed": 0,
+     "rows": 7
+    },
+    "SST": {
+     "flow_mean": 0.0,
+     "passed": 0,
+     "rows": 7
+    }
+   }
+  },
+  "labels": {
+   "SA": {
+    "source not read": {
+     "passed": 0,
+     "rows": 66
+    }
+   },
+   "KW2006": {
+    "not named in source read (source cited)": {
+     "passed": 0,
+     "rows": 66
+    }
+   },
+   "SST": {
+    "source not read": {
+     "passed": 0,
+     "rows": 66
+    }
+   }
+  },
+  "total": {
+   "SA": {
+    "passed": 0,
+    "rows": 66
+   },
+   "KW2006": {
+    "passed": 0,
+    "rows": 66
+   },
+   "SST": {
+    "passed": 0,
+    "rows": 66
+   }
+  },
+  "status_counts": {
+   "SA": {
+    "pass": 0,
+    "marginal": 0,
+    "fail": 2,
+    "unconverged": 0,
+    "3-D mismatch": 0,
+    "3-D failed": 1,
+    "cannot run": 63
+   },
+   "KW2006": {
+    "pass": 0,
+    "marginal": 0,
+    "fail": 0,
+    "unconverged": 2,
+    "3-D mismatch": 0,
+    "3-D failed": 0,
+    "cannot run": 64
+   },
+   "SST": {
+    "pass": 0,
+    "marginal": 0,
+    "fail": 0,
+    "unconverged": 2,
+    "3-D mismatch": 0,
+    "3-D failed": 0,
+    "cannot run": 64
+   }
+  },
+  "flip": {
+   "SA": {
+    "pass_at_w/2": 0,
+    "pass_at_w": 0,
+    "pass_at_2w": 0
+   },
+   "KW2006": {
+    "pass_at_w/2": 0,
+    "pass_at_w": 0,
+    "pass_at_2w": 0
+   },
+   "SST": {
+    "pass_at_w/2": 0,
+    "pass_at_w": 0,
+    "pass_at_2w": 0
+   }
+  },
+  "flagged_non_discriminating": []
+ },
+ "rows": {
+  "channel.Ub.Re186": {
+   "SA": {
+    "value": 15.945792083088117,
+    "centre": 15.711028562965646,
+    "rel_err": 0.014942593935311166,
+    "w": 0.005,
+    "scored_grid": "G3",
+    "run": "channel.Ub.Re186",
+    "rel_diff_3d": -1.1234342960353416e-06,
+    "grids": {
+     "G1": 15.85618837640425,
+     "G2": 15.92801340236124,
+     "G3": 15.945792083088117
+    },
+    "path_check_rel_diff": 3.2889541545788603e-06,
+    "status": "fail",
+    "pass_at_w/2": false,
+    "pass_at_2w": false
+   },
+   "KW2006": {
+    "value": 15.339081988309538,
+    "centre": 15.711028562965646,
+    "rel_err": -0.02367423451401962,
+    "w": 0.005,
+    "scored_grid": null,
+    "run": "channel.Ub.Re186",
+    "rel_diff_3d": -3.8568422788820556e-07,
+    "grids": {
+     "G1": 15.673485252218292,
+     "G2": 15.459094628731247,
+     "G3": 15.339081988309538
+    },
+    "path_check_rel_diff": 9.230227091316934e-06,
+    "status": "unconverged"
+   },
+   "SST": {
+    "value": 15.3544198902539,
+    "centre": 15.711028562965646,
+    "rel_err": -0.022697983857807413,
+    "w": 0.005,
+    "scored_grid": null,
+    "run": "channel.Ub.Re186",
+    "rel_diff_3d": -4.0336011475350375e-07,
+    "grids": {
+     "G1": 15.686740333694015,
+     "G2": 15.474180857327806,
+     "G3": 15.3544198902539
+    },
+    "path_check_rel_diff": 4.2743316319704405e-06,
+    "status": "unconverged"
+   }
+  },
+  "channel.Ub.Re547": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "channel.Ub.Re934": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "channel.Ub.Re2004": {
+   "SA": {
+    "value": 21.521610231145356,
+    "centre": 21.748211941310544,
+    "rel_err": -0.010419326001452123,
+    "w": 0.005,
+    "scored_grid": "G3",
+    "run": "channel.Ub.Re2004",
+    "rel_diff_3d": 1.9502256586312328e-05,
+    "grids": {
+     "G1": 21.40427662509745,
+     "G2": 21.49850660609143,
+     "G3": 21.521610231145356
+    },
+    "path_check_rel_diff": 1.4580292597710098e-06,
+    "status": "fail",
+    "pass_at_w/2": false,
+    "pass_at_2w": false
+   },
+   "KW2006": {
+    "value": 21.912045011199424,
+    "centre": 21.748211941310544,
+    "rel_err": 0.007533174236622253,
+    "w": 0.005,
+    "scored_grid": null,
+    "run": "channel.Ub.Re2004",
+    "rel_diff_3d": 0.0005926336004862254,
+    "grids": {
+     "G1": 22.290960885788557,
+     "G2": 22.049059155958656,
+     "G3": 21.912045011199424
+    },
+    "path_check_rel_diff": 1.2902116199864366e-06,
+    "status": "unconverged"
+   },
+   "SST": {
+    "value": 21.474731912922422,
+    "centre": 21.748211941310544,
+    "rel_err": -0.012574828180180075,
+    "w": 0.005,
+    "scored_grid": null,
+    "run": "channel.Ub.Re2004",
+    "rel_diff_3d": 1.224122984533338e-06,
+    "grids": {
+     "G1": 21.853143530526403,
+     "G2": 21.613126899384433,
+     "G3": 21.474731912922422
+    },
+    "path_check_rel_diff": 7.677255058347043e-07,
+    "status": "unconverged"
+   }
+  },
+  "channel.Ub.Re4179": {
+   "SA": {
+    "value": 23.308800916284227,
+    "centre": 23.523412374148457,
+    "rel_err": -0.00912331316778181,
+    "w": 0.005,
+    "scored_grid": "G3",
+    "run": "channel.Ub.Re4179",
+    "rel_diff_3d": null,
+    "grids": {
+     "G1": 23.18733657443473,
+     "G2": 23.284930638768397,
+     "G3": 23.308800916284227
+    },
+    "path_check_rel_diff": 3.445597340778761e-08,
+    "status": "3-D failed",
+    "note": "------------------------------------- SU2 has diverged (Residual > 10^20 detected). ------------------------------ Error Exit -------------------------------   "
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "pipe.Ub.Re496": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "pipe.Ub.Re1132": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "pipe.Ub.Re1972": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "pipe.Ub.Re3027": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "pipe.Ub.Re6008": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "pipe.Ub.Re12055": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "superpipe.lambda.4af": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "superpipe.lambda.8f": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "superpipe.lambda.11f": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "superpipe.lambda.14f": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "superpipe.lambda.18f": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "superpipe.lambda.21f": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "open_channel.Ub.Re181": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "open_channel.Ub.Re541": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "open_channel.Ub.Re994": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "open_channel.Ub.Re1996": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "open_channel.Ub.Re3009": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "open_channel.Ub.Re6010": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "annulus_axial.Cf_i.alpha0.0244": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "annulus_axial.Cf_i.alpha0.0476": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "annulus_axial.Cf_i.alpha0.111": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "annulus_axial.Cf_i.alpha0.2": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "annulus_axial.Cf_i.alpha0.5": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "annulus_axial.Cf_i.alpha0.99": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "annulus_axial.Cf_o.alpha0.0244": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "annulus_axial.Cf_o.alpha0.0476": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "annulus_axial.Cf_o.alpha0.111": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "annulus_axial.Cf_o.alpha0.2": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "annulus_axial.Cf_o.alpha0.5": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "annulus_axial.Cf_o.alpha0.99": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "couette.Cf.Re170": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "couette.Cf.Re258": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "couette.Cf.Re509": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "couette.Cf.Re989": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "couette.Cf.Re1033": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "couette.Cf.Re1975": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_kkh.Retau_fixed.CP1": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_kkh.Retau_fixed.CP2": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_kkh.Retau_fixed.CP3": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_kkh.Retau_moving.CP1": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_kkh.Retau_moving.CP2": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_kkh.Retau_moving.CP3": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_corenflos.Retau_fixed.poiseuille_type": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_corenflos.Retau_fixed.intermediate_type": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_corenflos.Retau_fixed.couette_type.typcou4": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_corenflos.Retau_moving.poiseuille_type": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_corenflos.Retau_moving.couette_type.typcou4": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_cpqs.Retau_fpg.C3000a": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_cpqs.Retau_fpg.C6000a": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_cpqs.Retau_fpg.C6000b": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_cpqs.Retau_fpg.C12000a": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_cpqs.Retau_fpg.C12000b": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_cheng.Retau_top.Re4000": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "cp_cheng.Retau_top.Re6000": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "compressible_channel.Cf.CH15A": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "compressible_channel.Cf.CH15B": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "compressible_channel.Cf.CH15C": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "compressible_channel.Cf.CH3": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "compressible_pipe.Cf.P15A": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "compressible_pipe.Cf.P15B": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  },
+  "compressible_pipe.Cf.P15C": {
+   "SA": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "KW2006": {
+    "status": "cannot run",
+    "note": "no run result"
+   },
+   "SST": {
+    "status": "cannot run",
+    "note": "no run result"
+   }
+  }
+ },
+ "scope": "F1, F2, F6 (design 4, A1.1, A2.1-A2.3, N1); reference models only"
+}

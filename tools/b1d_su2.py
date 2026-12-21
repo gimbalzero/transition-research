@@ -519,7 +519,7 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
     wd.mkdir(parents=True, exist_ok=True)
     (wd / "meta.json").write_text(json.dumps({"model": model, "level": level, "dim": dim, "id": sp["id"]}))
     if dim == 3:
-        cfl = min(cfl, 2.0)      # 3-D slabs (cell width = half height) diverge above CFL ~ 10; the start is the converged 2-D profile
+        cfl = min(cfl, 0.5)      # 3-D slabs (cell width = half height) diverge at CFL >~ 1 for high Re; the start is the converged 2-D profile
     mesh = wd / "mesh.su2"
     mp = mesh_path(sp, level, dim)
     mesh.write_text(read_mesh_text(mp))
@@ -559,18 +559,18 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
     cfl_cap = cfl
     for ic in range(max_chunks):
         shutil.copy(wd / "restart.csv", wd / "restart.prev")
-        for attempt in range(8):
+        for attempt in range(10):
             # start-up ramp (cold start: 10 x 2.5^k; warm start from a nearby solution: cap/30 x 3^k);
             # a diverged chunk is repeated at a third of the CFL
-            cfl_c = min(cfl_cap, 10.0 * 2.5 ** ic) if init is None else min(cfl_cap, max(10.0, cfl_cap / 30.0) * 3.0 ** ic)
+            cfl_c = min(cfl_cap, 10.0 * 2.5 ** ic) if init is None else min(cfl_cap, max(min(10.0, cfl_cap), cfl_cap / 30.0) * 3.0 ** ic)
             cfg(True, chunk, Gc, cfl_c)
             rc = run_su2(wd)
             if rc == 0:
                 break
-            if "diverged" not in (wd / "su2.log").read_text()[-600:] or attempt == 7:
+            if "diverged" not in (wd / "su2.log").read_text()[-600:] or attempt == 9:
                 raise RuntimeError("SU2 failed: " + (wd / "su2.log").read_text()[-800:])
             shutil.copy(wd / "restart.prev", wd / "restart.csv")
-            cfl_cap = max(1.0, cfl_c / 3.0)
+            cfl_cap = max(0.02, cfl_c / 3.0)
         out, pr = evaluate(sp, wd, dim)
         out["G"] = Gc
         if ub_t is not None and sp["theta"] is None:
@@ -761,7 +761,7 @@ def solve_comp(sp, model, level, dim=2, wd=None, init=None, F=None, max_chunks=1
     target (A2.3: 0.1%) and Cf changes by less than tol_cf between loop passes."""
     st = comp_setup(sp)
     if dim == 3:
-        cfl = min(cfl, 2.0)
+        cfl = min(cfl, 0.5)
     wd = Path(wd or WORK / sp["id"] / f"{model}_G{level}_{dim}d")
     wd.mkdir(parents=True, exist_ok=True)
     (wd / "meta.json").write_text(json.dumps({"model": model, "level": level, "dim": dim, "id": sp["id"]}))
