@@ -3,6 +3,40 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-21, about 16:45 UTC (twenty-sixth entry; covers 12:45 to now)
+
+1. **Movement.**
+   - The bar and the held-out score are unchanged, as expected under the 1-D-first pause.
+   - B1D stage three is still running (latest push ac6fa8a: pipe, annulus, KKH started).
+   - Interim channel reading:
+     - S-A converges on the grid, 0.8–1.5% from the DNS, and passes 1 of 5 rows.
+     - k-ω 2006 and SST do not converge on the G1–G3 grids: they move 0.7–1.2% per halving because the ω wall value depends on y1. G4 and G5 were requested, labelled pending amendment 3.
+   - New tools, all on owner yes:
+     - SU2 patches 0004 (Coriolis) and 0005 (transpiration) pass the laminar exact checks at 0.03% or better, with defaults bit-identical (claude/b1d-su2-patches 829d47f, not merged).
+     - CFL3D was built and reproduces TMR's CFL3D flat-plate C_f and C_D on three grids to 0.0035% (8586bcb).
+     - The CFL3D body-force patch is running.
+2. **Negatives in a row.**
+   - Main CI is red on the AVX2 runner class.
+   - Two causes were fixed at source (62c6ca1):
+     - the B1D rows check compared bytes, and now compares floats to 1e-9;
+     - the wall_jet log held notes the script never printed.
+   - Triage of ten other scripts is running: it will decide whether each is pure class drift and needs a class log per nightly_drift.md.
+   - selfsimilar_r86 flips Y/N verdict flags between CPU classes. It needs a judge reading before any class log is committed.
+3. **Due for change.**
+   - The A2.1 grid rule (first cell y⁺ ≤ 1) is too coarse for ω-equation models.
+   - Verify_logs sharding by sorted position lets old scripts enter CI months after their logs were committed. Shard by a stable hash.
+   - The S-A frame-vorticity setting was decided (relative-frame vorticity scored, absolute as a sensitivity), with the +33% smoke known. It goes in amendment 3.
+4. **The frame.**
+   - CFL3D becomes the second solver for the reference models. Our rules keep in-house against SU2 as their second check.
+   - The verification suite follows B1D (owner yes).
+5. **Recommendation.**
+   - When stage three reports, draft amendment 3: D1–D10, G4/G5, patches 0004/0005, the SA frame setting, the CI float-compare change. Then run the judge GATE and the referee.
+   - Use CFL3D k-ω/SST on the unsettled channel rows to separate the solver from the model.
+
+**Owner notice:**
+- No rule has moved the bar or the held-out score for thirteen reviews. This is known and expected under the pause.
+- Blocked: main CI on the AVX2 class (triage running). Nothing awaits an owner decision.
+
 ## 2026-12-21, about 12:45 UTC (twenty-fifth entry; covers 08:45 to now)
 
 1. **Movement.**
