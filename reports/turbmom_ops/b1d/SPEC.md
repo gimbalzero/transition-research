@@ -1,6 +1,7 @@
 # The 1-D benchmark (B1D): specification
 
-**Status: draft 3 for the judge, 2026-12-21** (answers `../judge/b1d_spec_draft2_gate.md`, NOT FROZEN). This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
+**Status: draft 4, 2026-12-21** (answers `../judge/b1d_spec_draft3_gate.md`, NOT FROZEN; the bands and two families of
+rows are still open, section 11). This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
 to run it, and no 2-D or 3-D result can change a score in it. Once frozen it governs; `../benchmark_1d_design.md` keeps
 the history, the reasons and the judge's answers. For the 1-D set this page replaces design sections 4.3, 7, 9, A1.1,
 A1.3, A2.1-A2.4, 19 (N1) and 20. It keeps sections 4.1 (with the Re_τ and u_τ floors of
@@ -43,7 +44,8 @@ boundary layers, the plane wall jet and the jet in co-flow in the 2-D set.
 | F8 accelerating layer | sink flow | 6 | Re_θ (3), H (3) | ready |
 
 "Ready" means the rows exist in [`rows.json`](rows.json) (108 rows, 82 distinct cases, rebuilt by
-`tools/b1d_rows.py --check`) and were frozen with limits by the judge. It does not mean that any model has been scored.
+`tools/b1d_rows.py --check`). The judge froze the list with limits; 15 of its rows were corrected afterwards (section 12),
+and no band is frozen (section 11). It does not mean that any model has been scored.
 
 **Reported, never scored:** homogeneous shear, strain and rotation, and isotropic decay (ordinary differential
 equations in time).
@@ -68,6 +70,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
    - Both starts turbulent and equal within the limit of step 2: that value is scored.
    - Both turbulent and different, or one turbulent and one laminar: "not unique". Both values are printed.
    - Both laminar: "laminar".
+   - Either start fails step 2 or 3, or fails to converge: "unconverged", whatever the other start gives.
 
 ### Settings that decide a verdict
 - **Rotation (rotating channel, rotating pipe).** One rule for every model: the equations are written in the frame in
@@ -86,7 +89,8 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 - **Roughness function ΔU⁺.** Smooth U⁺ minus rough U⁺ at the same Re_τ and the same height, averaged over
   0.2 ≤ y/H ≤ 0.3. **The reference is measured the same way**: smooth DNS (the channel rows' files, interpolated in
   log Re_τ) minus the rough DNS. For the rough DNS the height is measured from the zero-plane, y − d with d = 0.092 H; a
-  model's wall is at its zero-plane. The authors' own number is a shift from ln(y⁺)/0.4 + 5.2 at a single height and is
+  model's wall is at its zero-plane. The model's smooth and rough runs both use half-height H and the row's Re_τ. (Taking
+  H − d for the rough run would move ΔU⁺ by 0.05 to 0.07, by the judge's estimate; it is not done.) The authors' own number is a shift from ln(y⁺)/0.4 + 5.2 at a single height and is
   recorded in the row's note.
 - **Supersonic flows.** As in the source simulations: ideal gas with γ = 1.4; isothermal wall; uniform pressure across the
   layer; Sutherland viscosity with S/T_w = 0.41 (fits the viscosity printed in the source files within 0.1% at Mach 1.5
@@ -95,7 +99,8 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   pipe radius: Re_b = 2ρ_b u_b h/μ_w, C_f = 2τ_w/(ρ_b u_b²), M_b = u_b/c_w, ρ_b and u_b being the bulk density and the
   mass-weighted bulk velocity. Models: Pr_t = 0.90; k and ω (or ε) equations in conservative
   variable-density form; S-A with the local ν = μ/ρ; no compressibility corrections.
-- **Injection and suction.** Constant wall-normal velocity V. Turbulence wall values are the smooth-wall ones; Wilcox's
+- **Injection and suction.** Constant wall-normal velocity V, with V/U_m from the row's input (0.05 u_τ/U_m = 0.003443; the
+  source's 0.0034 is the same number rounded). Turbulence wall values are the smooth-wall ones; Wilcox's
   mass-transfer ω condition is printed beside k-ω, not scored.
 - **k-ω on rough walls** is scored with Wilcox's published roughness condition. The earlier "reported only" rule came from
   a gap in SU2 and no longer applies.
@@ -104,9 +109,21 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 - **Centre and band** (w) come from `rows.json`, by the rule of design section 4.1. They are frozen, with the owner's
   decision on section 11 item 3 recorded, before any model is scored under this page.
 - **Every centre is checked against its own data** by a second route wherever the data allow
-  (`validation/turbmom_b1d_targets.py`). If a source's own numbers disagree by more than the band, the band widens to that
-  disagreement (`w_c` in `rows.json`; it applies to three Couette-Poiseuille rows, up to 0.9%). A reference cannot be
-  sharper than it is consistent with itself.
+  (`validation/turbmom_b1d_targets.py`).
+- **A source against itself (w_c).** For a row, w_c is the largest difference between its centre and any value the source's
+  own other numbers imply for it, over **all** the routes that script prints for the row. Where it exceeds the band, the
+  band widens to it. A reference cannot be sharper than it is consistent with itself. Today this sets four bands:
+
+| Row | w_c | Route that sets it |
+|---|---|---|
+| Couette-Poiseuille KKH CP2, fixed wall | 0.9% | force balance with the other wall |
+| Couette-Poiseuille KKH CP2, moving wall | 8.4% | force balance with the other wall |
+| Couette-Poiseuille KKH CP3, moving wall | 15.4% | force balance with the other wall |
+| Supersonic channel, Mach 3 | 2.3% | total stress of the profile, which implies a wall stress 2.3% higher |
+
+  The two moving-wall bands are wide because a small wall stress is there the difference of two large numbers. Any rule
+  obeys the force balance exactly, so with a tighter band a rule that hits the fixed wall's centre would have to fail the
+  moving wall. These two rows still catch large errors only.
 - Each row has exactly one status:
 
 | Status | Meaning | Counts as |
@@ -153,7 +170,12 @@ sink flow; the judge audits them before the first score.
     old rule, taking each row alone, the judge counts S-A 11, k-ω 2 and SST 4 of 59 passed, with another 11 k-ω and 4 SST
     rows inside their band but not settled on the mesh. (Requiring both walls of a case to settle: 11, 0 and 3, with 13
     and 5.)
-  - Supersonic SU2 values, seen by the coordinator in the helper's session and not committed.
+  - SU2 values for the 7 supersonic rows and all three models (same branch, a0a6629, committed three minutes before the
+    corrections of section 12 were), against the old centres.
+  - **The corrections of section 12 move two of these known results.** On the finest mesh, k-ω on the open channel at Re_τ
+    994 goes from −0.81% (outside) to −0.12% (inside, not settled), and S-A on the supersonic channel CH15B from +29.7% to
+    +0.93% (inside; that run also failed its 3-D check). So the k-ω count "inside but not settled" becomes 12. The four
+    bands widened by w_c move none. The corrections rest on the sources' data alone.
   - Independent 1-D spectral values for S-A and k-ω, close to the forms used here, on 23 rows
     (`data/dedalus_wall1d/results.csv`).
   - The old benchmark's results for S-A, k-ω and our rule.
@@ -195,8 +217,19 @@ sink flow; the judge audits them before the first score.
    - Each row records which of a, b, c or the floor set its band. Papers that could not be obtained are listed.
 4. **Range of Wilcox's roughness condition.** It is stated up to k_s⁺ of about 400; the Nikuradse rows go to about 3000.
    The k-ω result there is an extrapolation and is labelled so.
-5. **Targets with no second route: 25 rows** (annulus 12, Corenflos 5, Cheng 2, sink flow 6). Their sources give one
-   number per quantity. They stand on the transcription alone and are marked so in every table.
+5. **How well each centre is checked.** Only the first line is a check of the scored number by another route:
+
+| Check | Rows |
+|---|---|
+| second route to the scored number | 65: pipe 6, Superpipe 6, open channel 6, KKH 6, CPQS 5, rotating channel 12, curved channel 10, injection 2, supersonic 7, rough pipe 5 (the paper's own fitted law) |
+| identity between columns of one file | 5: rotating pipe (the judge also integrated the profiles: within 0.005%) |
+| wall slope only, which does not test the scored number | 11: channel 5, Couette 6 |
+| read against a different definition | 2: rough channel ΔU⁺ |
+| none; the source gives one number | 25: annulus 12, Corenflos 5, Cheng 2, sink flow 6 |
+
+   The last three lines stand on the transcription alone and are marked so in every table. The open channel row at Re_τ 994
+   and the supersonic channel centres are themselves profile integrals; for the supersonic ones the second route is the total
+   stress.
 
 ## 12. Targets corrected on 2026-12-21
 Found by the 1-D solver helper, the judge and the targets check, before any model was scored under this page.
@@ -207,4 +240,6 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Supersonic channel and pipe, 7 (input) | Re_b as stated; pipe defined with ν_w | Re_b of the same profile, up to 1.7% lower; one definition | input and target now come from one source |
 | Open channel, Re_τ 994 | 20.25 | 20.11 | the file's flow rate (20139) disagrees with its profile and with the nominal 20000 |
 | Rough channel ΔU⁺, 2 | 7.57, 8.58 | 7.99, 8.90 | the reference is now measured the way a model is |
-| Couette-Poiseuille KKH, 3 (band) | 0.5% | 0.9%, 0.9%, 0.7% | the source's force balance and wall slopes disagree by that much |
+| Couette-Poiseuille KKH, 3 (band): CP2 fixed, CP2 moving, CP3 moving | 0.5% | 0.9%, 8.4%, 15.4% | the source's force balance disagrees with its wall values by that much (draft 3 had left the moving-wall balance out: 0.9%, 0.7%) |
+| Supersonic channel, Mach 3 (band) | 1% | 2.3% | its total stress implies a higher wall stress |
+| Injection and suction, 2 (input) | V/U_m 0.0034 | 0.003443 | the source's rounded number replaced by its own V/u_τ, Re_τ and Re_m |

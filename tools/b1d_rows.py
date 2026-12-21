@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """B1D stage two: generate reports/turbmom_ops/b1d/rows.json from committed data.
 
-Rules: reports/turbmom_ops/benchmark_1d_design.md (FROZEN WITH LIMITS, 93ff30f), sections 3-4 and 16-17
-(amendment 1: floors A1.2).  Nothing here runs a turbulence model.  F7 (free shear) and F5 transitional
+Rules: reports/turbmom_ops/b1d/SPEC.md governs; it keeps the thinning and floors of
+reports/turbmom_ops/benchmark_1d_design.md (93ff30f), sections 3-4 and 16-17 (amendment 1: floors A1.2).  Nothing here runs a turbulence model.  F7 (free shear) and F5 transitional
 roughness are outside this stage and are not read.
 
     python -I tools/b1d_rows.py            # writes rows.json, prints a summary
@@ -12,7 +12,8 @@ Thinning (design section 3): step 1 exclusions, step 2 duplicates (first in file
 all, step 4 two parameters (10% groups on the input Re, most distinct q, tie larger Re, equal q keeps larger Re),
 step 5 one parameter (6 targets, log-spaced when every p > 0, nearest unused, ascending, tie smaller p; fewer
 candidates than targets keeps all, N3).
-Bands (section 4.1): w = max(w_i, w_ii, w_iii); floors per quantity with amendment 1 (A1.2).
+Bands: w = max(w_i, w_ii, w_iii, w_c); floors w_iii per quantity with amendment 1 (A1.2); w_c is the source's
+disagreement with itself (SPEC section 5).  SPEC section 11 item 3 replaces this rule once its bands are judged.
 """
 from __future__ import annotations
 
@@ -30,7 +31,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from turbmom import data as D  # noqa: E402  (profile readers shared with the scorecard)
 
 NMAX = 6
-DESIGN = "reports/turbmom_ops/benchmark_1d_design.md @ 93ff30f (FROZEN WITH LIMITS; amendment 1 section 17)"
+DESIGN = "reports/turbmom_ops/b1d/SPEC.md (thinning and floors from benchmark_1d_design.md @ 93ff30f and its amendment 1)"
 
 # ---------------------------------------------------------------------------------------------------------
 # floors (section 4.1 table with amendment 1, A1.2).  (value, kind)
@@ -403,16 +404,28 @@ def build_couette():
 
 
 def kkh_closure(a, uw, pp, ref_f, ref_m, wall):
-    """How far the source's own numbers disagree: the largest relative difference between the printed Re_tau of this wall and
-    the values implied by the force balance 2 P Re^2 = Re_f^2 + Re_m^2 and (moving wall) the wall slope of the profile."""
+    """How far the source's own numbers disagree (SPEC section 5): the largest relative difference between the printed Re_tau
+    of this wall and the values implied by the force balance 2 P Re^2 = Re_f^2 + Re_m^2 (both walls) and by the wall slope of
+    the profile (moving wall; the profile is in fixed-wall units, so the fixed-wall slope is 1 by construction)."""
     G = 2 * pp * uw ** 2
     me, other = (ref_f, ref_m) if wall == "fixed" else (ref_m, ref_f)
-    alts = [math.sqrt(max(G - other ** 2, 0.0))] if wall == "fixed" else []
+    alts = [math.sqrt(max(G - other ** 2, 0.0))]
     if wall == "moving":
         k = np.argsort(-a[:, 0])[:3]
         c = np.polyfit(a[k, 0] - a[k[0], 0], a[k, 1], 2)
         alts.append(ref_f * math.sqrt(abs(c[1]) / ref_f))
     return max(abs(v / me - 1) for v in alts)
+
+
+def stress_closure(y, yp, u, rho, mu, uv, pipe):
+    """Supersonic flows: |tau - 1|, tau the wall stress (in the file's own wall units) that the file's total stress implies.
+    Total stress mu dU+/dy+ + rho uv+ is fitted by tau (1 - y/h), least squares over the layer.  The pipe file's stresses
+    are first multiplied by rho_b/rho_w (its README: the balance closes only then)."""
+    if pipe:
+        wt = 1 - y
+        uv = uv * np.trapezoid(rho * wt, y) / np.trapezoid(wt, y)
+    t, g, dy = mu * np.gradient(u, yp) + rho * uv, 1 - y, np.gradient(y)
+    return abs(float(np.sum(dy * t * g) / np.sum(dy * g * g)) - 1)
 
 
 def build_cp():
@@ -421,7 +434,7 @@ def build_cp():
     for wall, key, lab in (("fixed", "f", "Re_tau, fixed wall"), ("moving", "m", "Re_tau, moving wall")):
         cs = []
         for i in (1, 2, 3):
-            f = cp / "couette_poiseuille_kkh" / f"kkh_cp{i}.dat"       # header, force balance and wall slope disagree by up to 0.9%
+            f = cp / "couette_poiseuille_kkh" / f"kkh_cp{i}.dat"       # header, force balance and wall slope disagree: w_c
             h = f.read_text().splitlines()[1]
             uw = float(h.split("Uw*delta/nu =")[1].split(",")[0])
             pp = float(h.split("dP/dx =")[1].split(",")[0])
@@ -650,7 +663,7 @@ def build_injection():
             return [windows(yp[m], eta[m], side, f"distance to the zero of <u'v'>, {dl:.2f} (average-u_tau wall units from this wall)")]
         c = mk(id=f"{qid}", flow="injection_suction", qid=qid, qty="Cf", ref="SK1995", value=cf, order=0, pm=None,
                params=dict(Re_tau_avg=ret, Re_m=rem, v0_over_u_tau=0.05, u_tau_wall_over_avg=rat, Re_tau_wall=rat * ret),
-               inputs=dict(Re_m=rem, v0_over_Um=0.0034, note="uniform blowing/suction velocity v0 (v0/u_tau = 0.05); Re_tau is an outcome"),
+               inputs=dict(Re_m=rem, v0_over_Um=round(0.05 * ub_ratio, 6), note="uniform blowing/suction velocity v0 (v0/u_tau = 0.05 with the average u_tau; the source prints v0/Um = 0.0034, rounded); Re_tau is an outcome"),
                src=str(f.relative_to(ROOT)), t2=t2,
                notes=["C_f = 2 (u_tau,wall/U_m)^2, U_m = Re_m nu/(2 delta); header ratios u_tau,i/u_tau = 0.8146, u_tau,s/u_tau = 1.1570",
                       "one case; F4 turbulence values at transpiration markers are the declared SU2 smooth-wall choice (design section 7)"])
@@ -760,7 +773,9 @@ def build_compressible():
             cs.append(mk(id=f"{flow}.Cf.{nm}", flow=flow, qid=f"{flow}.Cf", qty="Cf", ref=ref, value=cf, order=i, pm=None,
                          params=dict(M_b=mach[nm], Re_b=reb, Re_tau=ret), p=mach[nm],
                          inputs=dict(M_b=mach[nm], Re_b=reb, note="isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"),
-                         src=str(f.relative_to(ROOT)), t2=t2, notes=[note]))
+                         src=str(f.relative_to(ROOT)), t2=t2, notes=[note],
+                         w_c=stress_closure(a[:, 0], a[:, 1], a[:, 3], a[:, 10] ** 2 if kind == "channel" else a[:, 10], a[:, 12], a[:, 9],
+                                            kind == "pipe")))
         add_group(flow, f"{flow}.Cf", "Cf", f"C_f ({kind})", cs, mode="auto")
 
 
