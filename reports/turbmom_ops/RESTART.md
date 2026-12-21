@@ -1,5 +1,7 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+**2026-12-21 05:21 UTC: owner decision, SST is a standard reference model** beside S-A and k-ω 2006, everywhere (CLAUDE.md, goal.md tier 1, lines.md). It is scored in SU2 (`SST_OPTIONS= V1994m`, TMR SST-Vm); no in-house SST yet; no SST column on v7 until scored; first on B1D.
+
 **2026-12-21 05:13 UTC: owner decision, build a world-class 1-D benchmark first.** Design what is missing (rows, data, bands, profile scoring, solver and SU2 paths), run only the standard models (S-A, k-ω 2006, SST) on it, and do not run our rules yet. Step 1: in-repo inventory and literature survey (sonnet subagents), then a design document, judge GATE, then build. Rubric of the current 1-D rows: `rubric_1d.md`.
 
 **2026-12-21 05:07 UTC: owner decision, everything paused; focus is getting 1-D to 100% first.**

@@ -26,7 +26,7 @@ under these conditions:
    frozen set has a version name (for example `principle-c1`), and every score names the set it used.
 4. **Checked continuously, corrected rarely** (see "Keeping the constants honest" below).
 
-The standard models (S-A, k-ω) stay as references: their constants were set by their authors, not by this project's
+The standard models (S-A, k-ω 2006 and, by owner decision of 2026-12-21, Menter SST) stay as references: their constants were set by their authors, not by this project's
 calibration rule. Our rules compete on the bar with their fitted constants counted.
 
 **Keeping the constants honest (owner question, 2026-12-18).** Frozen does not mean unchecked. Four checks run on every
@@ -77,7 +77,7 @@ The Principle (κ 0.401, A 25.2, p 0.639, q 0.352, c 1.118 and the damping expon
 boundary-layer data before the fitted-once rule existed) is a candidate under the 2026-12-18 goal, as frozen set
 `principle-c1`, kept and disclosed as predating the rule; its calibration rows are declared in
 `constants/calibration/principle-c1.json`. The standard
-models (S-A, k-ω) are references. (Under the 2026-12-16 goal fitted rules could not reach tier 1; that limit is
+models (S-A, k-ω 2006, SST) are references; SST has no column on v7 and is scored first on the 1-D benchmark B1D, in SU2. (Under the 2026-12-16 goal fitted rules could not reach tier 1; that limit is
 withdrawn.)
 
 "Simple" is measured, not felt: the registry counts (fitted, measured, chosen), the number of closure assumptions,
@@ -96,7 +96,7 @@ only; this rule is applied in the claim lane, at the audit of a result.)
 | 0, where we are | best rule 39.2% (up to 42.2%; the Principle, frozen set `principle-c1`, 6 fitted) on benchmark v7 (reading of Result 116, shown by owner decision 2026-12-18 with 541 of 542 replay jobs identical), against the reference models k-ω 37.6% and S-A 30.5% scored by the same code and rules (all on the in-house solvers; SU2 is the solver of record from 2026-12-18 and the rows are still to be re-scored on it in 1-D, 2-D and 3-D); ahead of k-ω by about two cells only; held-out 1/8 on Result 61's own eight held-out checks (not re-read); the sealed set of nine has not been revealed; on the rows its constants never saw, 3 of 8: one KKH data set, wall family, Re_τ about 150; the other 5 are separated rows with no solver | "a benchmark, a ledger of judged negatives, and a frozen-constant rule level with the standard models" |
 | 0a, a frozen set beats the baseline | a rule with one frozen constant set (calibration flows declared) passes the judge (DERIVATION), runs the wall step of the test ladder ([lines.md](lines.md)) with every value converged, and beats the textbook baseline there by the ladder's frozen rule on rows outside its calibration set | "a rule with N frozen constants for pipes and channels", with its registry counts and its error size |
 | 0b, across families | the same frozen set beats the textbook baseline on the wall, free-shear and boundary-layer steps of the ladder, verified in the claim lane | "a rule with N frozen constants across wall, free-shear and boundary-layer flows", with its error size beside the references |
-| 1, better than the standard models everywhere | one rule **with one frozen constant set** ahead of both reference models in **every** family, counting only rows outside its calibration set, and on the sealed held-out set | "one rule that beats the standard one- and two-equation models across the tested families" |
+| 1, better than the standard models everywhere | one rule **with one frozen constant set** ahead of every reference model (S-A, k-ω 2006, SST; owner decision 2026-12-21) in **every** family, counting only rows outside its calibration set, and on the sealed held-out set | "one rule that beats the standard one- and two-equation models across the tested families" |
 | 2, a working unification | at least 80% of rows in every family, at least 6 of 9 on the sealed held-out set (`heldout1`, nine targets), one frozen constant set with its drift check clean (no constant whose implied values trend with a flow parameter), no per-flow switch | "one rule for the tested families", with the families named |
 | 3, the stated goal | tier 2 at 95%, held on a second sealed set drawn from flow classes added after the rule was frozen, and checked by an outside researcher | "one rule for every flow tested", with the coverage table attached |
 

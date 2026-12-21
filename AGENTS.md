@@ -139,8 +139,8 @@ Reports go in `reports/turbmom_ops/ideas/inventor/`. A candidate reaches a resul
   apart from rows the constants never saw. Every frozen set is checked continuously (every new flow scored blind
   first, implied-constant drift, sensitivity) and refitted only as a versioned event that re-scores every row. A
   derived number is still preferred to a fitted one: a number our own code computes by solving the governing equations on a parameter-free canonical problem,
-  converged and untuned, counts as derived, and a published DNS table counts as measured (owner ruling, 2026-12-16). A number a published theory derives from its own premises may be used, labelled chosen, once its derivation is checked and no other way is available; the theory stays open to question unless extremely fundamental (owner ruling, 2026-12-16). S-A
-  and k-ω are references on the scoreboard; our rules compete with their fitted count shown. Every rule carries a constants registry
+  converged and untuned, counts as derived, and a published DNS table counts as measured (owner ruling, 2026-12-16). A number a published theory derives from its own premises may be used, labelled chosen, once its derivation is checked and no other way is available; the theory stays open to question unless extremely fundamental (owner ruling, 2026-12-16). S-A,
+  k-ω (2006) and SST (owner decision 2026-12-21; SST to be scored in SU2) are references on the scoreboard; our rules compete with their fitted count shown. Every rule carries a constants registry
   (`reports/turbmom_ops/constants/<rule>.json`, checked by `tools/constants.py`): each number and structural choice is
   labelled exact, derived, measured, fitted, chosen or numerical, and a derived one needs its condition committed
   before its value. A candidate climbs the test ladder in `lines.md` and must beat its textbook mixing-length baseline.

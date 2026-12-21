@@ -54,15 +54,16 @@ To cite this work, use [CITATION.cff](CITATION.cff) (the "Cite this repository" 
 
 ### The measuring stick: the two standard models
 
-Every rule here is compared with two models that industry uses every day. Both are *RANS* models: they do not
+Every rule here is compared with three models that industry uses every day. All are *RANS* models: they do not
 compute the eddies, they replace their effect on the mean flow by an extra "eddy" viscosity and solve one or two
-additional equations for it.
+additional equations for it. Menter's SST joined the references by the owner's decision of 2026-12-21; it is run in
+SU2 and has no column on the current bar until it is scored (first on the 1-D benchmark).
 
-| | Spalart–Allmaras (S-A) | Wilcox k-ω (2006 version) |
-|---|---|---|
-| What it solves | one transport equation for the eddy viscosity | two equations: turbulence energy k and a frequency ω |
-| Built for | attached flow over wings and bodies | boundary layers, later extended to free flows |
-| Source | Spalart & Allmaras (1992) | Wilcox (2008), AIAA J. 46(11) |
+| | Spalart–Allmaras (S-A) | Wilcox k-ω (2006 version) | Menter SST |
+|---|---|---|---|
+| What it solves | one transport equation for the eddy viscosity | two equations: turbulence energy k and a frequency ω | two equations, k-ω near walls blended to k-ε away from them, with a shear-stress limiter |
+| Built for | attached flow over wings and bodies | boundary layers, later extended to free flows | aerodynamic flows with adverse pressure gradient and separation |
+| Source | Spalart & Allmaras (1992) | Wilcox (2008), AIAA J. 46(11) | Menter (1994), AIAA J. 32(8); run as NASA TMR's SST-Vm |
 
 **Do our copies match the published models?** Yes, where a published value exists
 ([baseline verification](reports/turbmom_ops/baseline_verification.md)): flat-plate skin friction against NASA's

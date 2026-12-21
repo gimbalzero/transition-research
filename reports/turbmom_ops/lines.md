@@ -66,7 +66,7 @@ A freeze the coordinator has verified on the remote may be run without a second 
 
 - **SU2 is the solver of record for every row.** Our closures are compiled into SU2 built from source; the in-house
   solvers (1-D parallel, marching, similarity, `rans2d`, `flow3d`) are screening tools and cross-checks, and must
-  reproduce SU2 on shared cases. The references on the scoreboard become SU2's own S-A and SST.
+  reproduce SU2 on shared cases. The references on the scoreboard become SU2's own S-A, k-ω 2006 and SST (SST a reference by owner decision 2026-12-21).
 - **Every rule and every row runs in 1-D, 2-D and 3-D**, plus whatever a row needs. A rule is written once as a
   tensor closure (R11). A 2-D or 3-D run of a flow that is 1-D on average must reproduce the 1-D answer: this
   dimension-consistency check is part of every claim.
