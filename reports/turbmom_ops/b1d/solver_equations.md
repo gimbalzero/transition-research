@@ -1,0 +1,105 @@
+# B1D 1-D solver: the equations and definitions both codes implement
+
+SPEC.md governs; this page only writes out what it and design section 6 name, so that two codes can be written from
+the same statement and not from each other. Nothing here is a result. Parameters of the verification cases are in
+[`solver_cases.json`](solver_cases.json); none of them is a row.
+
+## 1. Common
+`mu` laminar viscosity, `mu_t` eddy viscosity, `rho` density, `nu = mu/rho`, `d` distance to the nearest solid wall,
+`m = 0` planar, `m = 1` cylindrical (operator `(1/r^m) d/dr (r^m ...)`). Incompressible: `rho = 1`, `mu = nu`.
+
+Momentum, axial component `u`:
+`(1/r^m) d/dr [r^m (mu+mu_t) du/dr] + G - rho V du/dr = 0`, `G` = driving force per unit volume (`-dp/dx`),
+`V` = constant transpiration velocity (zero except injection/suction).
+
+Momentum, azimuthal component `w` (curved channel, rotating pipe):
+`(1/r^2) d/dr [r^2 (mu+mu_t) r d(w/r)/dr] + G/r = 0`, `G = -dp/dtheta`.
+
+Strain magnitude `S = sqrt(2 S_ij S_ij)`: `sqrt((du/dr)^2 + (dw/dr - w/r)^2)`.
+Vorticity magnitude `W`: `sqrt((du/dr)^2 + (dw/dr + w/r + 2 Om)^2)`, with `Om = 0` in the scored (wall-fixed) frame.
+
+A solution is "laminar" if `max(mu_t/mu) < 1`.
+
+## 2. S-A with f_t2 (TMR "SA"; no density in the nu~ equation)
+`0 = cb1 (1-ft2) St nt - (cw1 fw - cb1 ft2/k^2) (nt/d)^2 + (1/sig) [ (1/r^m) d/dr (r^m (nu+nt) dnt/dr) + cb2 (dnt/dr)^2 ]
+     - V dnt/dr`
+`mu_t = rho nt fv1`, `chi = nt/nu`, `fv1 = chi^3/(chi^3+cv1^3)`, `fv2 = 1 - chi/(1+chi fv1)`,
+`ft2 = ct3 exp(-ct4 chi^2)`, `Sbar = nt fv2/(k^2 d^2)`;
+`St = W + Sbar` if `Sbar >= -c2 W`, else `W + W (c2^2 W + c3 Sbar)/((c3 - 2 c2) W - Sbar)`; then `St = max(St, 1e-10)`
+(units of the solver); `c2 = 0.7`, `c3 = 0.9`. `r = min(nt/(St k^2 d^2), 10)`, `g = r + cw2 (r^6 - r)`,
+`fw = g [(1+cw3^6)/(g^6+cw3^6)]^(1/6)`.
+`cb1 = 0.1355, cb2 = 0.622, sig = 2/3, k = 0.41, cw2 = 0.3, cw3 = 2, cv1 = 7.1, ct3 = 1.2, ct4 = 0.5`,
+`cw1 = cb1/k^2 + (1+cb2)/sig`. Wall: `nt = 0`. Free stream: `nt = 3 nu`.
+Rough wall (SU2/TMR "SA-rough"): everywhere `d -> d + 0.03 ks`; `chi = nt/nu + 0.5 ks/d` (shifted d) in `fv1` and
+`ft2`; `fv2 = 1 - nt/(nu + nt fv1)`; wall condition `d nt/dn = nt/(0.03 ks)` (n into the fluid).
+
+## 3. k-omega 2006 with stress limiter and production limiter (TMR "Wilcox2006-klim")
+`wh = max(om, (7/8) S/sqrt(0.09))`, `mu_t = rho k/wh`.
+`k:  (1/r^m) d/dr [r^m (mu + 0.6 rho k/om) dk/dr] + Pk - 0.09 rho om k - rho V dk/dr = 0`
+`om: (1/r^m) d/dr [r^m (mu + 0.5 rho k/om) dom/dr] + Pw - 0.0708 rho om^2 + Xd - rho V dom/dr = 0`
+`Pk = min(mu_t S^2, 20*0.09 rho om k)`, `Pw = (13/25) rho S^2 om/wh`,
+`Xd = (1/8) (rho/om) max(dk/dr dom/dr, 0)`. `f_beta = 1` (all these flows have zero vortex stretching).
+Smooth wall: `k = 0`, `om -> 6 nu/(0.0708 d^2)` as `d -> 0`.
+Rough wall (Wilcox 2006): `k = 0`, `om_w = u_tau^2 S_R/nu`, `ks+ = u_tau ks/nu`,
+`S_R = (200/ks+)^2` if `ks+ <= 5`, else `100/ks+ + [(200/ks+)^2 - 100/ks+] exp(5 - ks+)`;
+`u_tau = sqrt(|tau_w|/rho_w)` of that wall, from the solution.
+
+## 4. SST 1994, vorticity production (SU2 `V1994m, VORTICITY`)
+`mu_t = rho a1 k / max(a1 om, W F2)`.
+`k:  (1/r^m) d/dr [r^m (mu + sk mu_t) dk/dr] + min(mu_t W^2, 20 b* rho om k) - b* rho om k - rho V dk/dr = 0`
+`om: (1/r^m) d/dr [r^m (mu + sw mu_t) dom/dr] + al rho W^2 - be rho om^2 + 2 (1-F1) rho sw2 (dk/dr)(dom/dr)/om
+     - rho V dom/dr = 0`
+`phi = F1 phi1 + (1-F1) phi2` for `sk, sw, be, al`; `al_i = be_i/b* - sw_i kap^2/sqrt(b*)`.
+`sk1 = 0.85, sw1 = 0.5, be1 = 0.075, sk2 = 1.0, sw2 = 0.856, be2 = 0.0828, b* = 0.09, a1 = 0.31, kap = 0.41`.
+`CD = max(2 rho sw2 (dk/dr)(dom/dr)/om, 1e-20)`,
+`arg1 = min( max( sqrt(k)/(b* om d), 500 nu/(d^2 om) ), 4 rho sw2 k/(CD d^2) )`, `F1 = tanh(arg1^4)`,
+`arg2 = max( 2 sqrt(k)/(b* om d), 500 nu/(d^2 om) )`, `F2 = tanh(arg2^2)`.
+Smooth wall: `k = 0`, `om -> 6 nu/(0.075 d^2)` as `d -> 0` (the exact solution of the near-wall balance; SU2's
+`60 nu/(be1 d1^2)` is its device for the same limit).
+Rough wall (SU2 `WILCOX1998`): `k = 0`, `om_w = u_tau^2 S_R/nu`, `S_R = (50/ks+)^2` if `ks+ <= 25`, else `100/ks+`.
+
+## 5. Supersonic flows
+Ideal gas, `gamma = 1.4`; `theta = T/T_w`; `mu/mu_w = theta^1.5 (1+s)/(theta+s)`, `s = 0.41`; uniform pressure, so
+`rho = p_hat/theta`. Uniform force per unit volume `F` in place of `G`. Energy (as SU2: no k-diffusion term, no
+2/3 rho k in the stress):
+`(1/r^m) d/dr [r^m (mu/Pr + mu_t/Pr_t) dtheta/dr] + (gamma-1) M^2 (mu+mu_t) (du/dr)^2 = 0`, in units
+`u_b = 1, rho_b = 1, h = 1` (`h` half height or pipe radius), with `M = M_b = u_b/c_w`, `mu_w = 2/Re_b`.
+`Pr_t = 0.9`; `Pr` = 0.72 channel, 0.71 pipe. `rho_b` = volume mean of `rho`; `u_b` = mass-weighted mean
+`int(rho u)/int(rho)`. Wall `u = 0, theta = 1`; symmetry at the centre. `C_f = 2 tau_w/(rho_b u_b^2)`.
+S-A uses local `nu = mu/rho` and its equation has no density; k and omega equations as written above.
+
+## 6. Flows: domain, forcing, outputs
+Wall = no slip plus the model's wall condition; "sym" = zero gradient of u and of the turbulence variables.
+| key | domain, conditions | driven by | outputs |
+|---|---|---|---|
+| channel | y 0..1: wall, sym; h=1 | `Re_tau`: `u_tau = 1, nu = 1/Re_tau, G = 1` | `Ub_plus` = mean u/u_tau |
+| pipe | r 0..1: sym, wall; m=1 | `Re_b = 2 u_b R/nu`: mean `u_b = 1` (area mean), G unknown | `Ub_plus`, `lambda = 8 (u_tau/u_b)^2` |
+| open_channel | as channel (the free surface is the sym condition) | `Re_b = u_b h/nu`, `u_b = 1`, G unknown | `Ub_plus` |
+| couette | y 0..1: wall u=0 at y=0; centre u = 1 (Dirichlet) with zero gradient of turbulence | `Re_c = h u_c/nu`; G=0 | `Cf = 2 tau_w/u_c^2` |
+| annulus | r ri..ri+1, both walls; `alpha = ri/(ri+1)` | `R_b = u_b delta/nu` (delta = gap), area mean u = 1 | `Cf_inner`, `Cf_outer` (`2 tau_w/u_b^2`) |
+| cp_kkh | y 0..2: wall u=0, wall u=1 | `Re_w = Uw delta/nu` (Uw=1, delta=1), `G = P` given (`P = -(delta/(rho Uw^2)) dP/dx`) | `Retau_fixed`, `Retau_moving` (`u_tau delta/nu`) |
+| cp_flowrate | gap h = 1: y 0..1, y=0 wall moving at Uw, y=1 wall at rest | `Re_q = u_q h/nu`, `Re_w = Uw h/nu`; mean u = u_q = 1, G unknown | `Retau_fixed`, `Retau_moving` (`u_tau (h/2)/nu`) |
+| cp_cpqs | y -1..1: wall u=-1 (y=-1), wall u=+1 (y=+1) | `Re = Uw h/nu` (h=1), `G = P` given | `Retau_fpg` (wall y=-1, `u_tau h/nu`) |
+| cp_cheng | y 0..2: stressed wall u=0 at y=0; wall at y=2 has zero shear (du/dy=0) but is a wall for the turbulence (its velocity `U2` is an outcome) | `Re = sqrt(Re_c^2+Re_M^2)`, `Re_c = U2/(2 nu)`, `Re_M = (mean u - U2/2)/nu`, h=1; G unknown | `Retau_top` = stressed wall `u_tau h/nu` |
+| rotating_channel | as channel half domain (scored: rotation does not enter) | `Re_b = u_b h/nu`, mean u = 1; `Ro = 2 Om h/u_b` | `Retau_unstable = Retau_stable` |
+| rotating_channel, inertial side | y 0..2, two walls; `W = abs(du/dy - Ro)` in the model, S unchanged | same | `Retau_unstable` (wall y=0), `Retau_stable` (wall y=2) |
+| rotating_pipe | r 0..1, m=1, u and w (w = velocity relative to the rotating wall, zero at wall and axis) | `Re_b = 2 u_b R/nu`, `u_b = 1`; `N = Om R/u_b` | `lambda` |
+| rotating_pipe, inertial side | same, `Om = N` in `W` | same | `lambda` |
+| curved_channel | r (R-1/2)..(R+1/2), both walls, velocity `w` | `Re_b = u_b H/nu`, `u_b = int w dr / H = 1`, `R = r_c/H`, `G = -dp/dtheta` unknown | `Cf_convex` (inner), `Cf_concave` (`2 abs(tau_w)/u_b^2`, `tau = mu (dw/dr - w/r)`) |
+| injection | y 0..2 (delta = 1), walls; `V = v_over_Um * U_m` from y=0 to y=2 | `Re_m = 2 delta U_m/nu`, mean u = U_m = 1 | `Cf_blown` (y=0), `Cf_suction` (y=2) |
+| rough_pipe | pipe; `ks/R = 1/r_over_k` | `Re_D`, as pipe | `lambda` |
+| rough_channel | channel half height H=1; `ks = ks_over_k * k_over_H` | `Re_tau` | `dUplus` = mean over 0.2 <= y <= 0.3 (uniform in y) of smooth u+ minus rough u+ at the same Re_tau |
+| compressible_channel | section 5, y 0..1 | `Re_b = 2 rho_b u_b h/mu_w`, `M` | `Cf` |
+| compressible_pipe | section 5, r 0..1 | same with radius | `Cf` |
+| sink | section 7 | `K` | `Re_theta`, `H` |
+
+## 7. Sink flow (similarity)
+`eta = y/L` (`L` distance to the sink), `u = U_e f(eta)`, `K = nu/(U_e L)` = the given constant, `nu_t = U_e L n_t`,
+`k = U_e^2 kap(eta)`, `om = (U_e/L) w(eta)`, S-A `nt = U_e L n(eta)`. The mean wall-normal velocity cancels every
+convective term except the decay of k and omega:
+`d/deta [(K + n_t) df/deta] + 1 - f^2 = 0`, `f(0) = 0`;
+k and omega equations as sections 3 and 4 with `nu = K`, `rho = 1`, `y = eta`, `S = W = |df/deta|` (boundary-layer
+production) and an added `-2 f kap` and `-2 f w` respectively; S-A as section 2 with `nu = K` and no added term.
+Outer edge `eta_e = 3 eta99` (`f(eta99) = 0.99`): `f = 1`; `nt = 3 K`; `kap = kap_inf`, `w = 10`. k-omega and SST:
+solve with `kap_inf = 2.25e-7`, then tenfold smaller each time, until Re_theta and H stop changing (SPEC section 4;
+at most eight reductions). `Re_theta = int f(1-f) deta / K`, `H = int(1-f) / int f(1-f)`.
