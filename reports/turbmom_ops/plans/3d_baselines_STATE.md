@@ -31,8 +31,10 @@ ladder), su2_tmr_bump2d_check.py (2-D bump through the same config). No scored r
   Published SA (force_convergence.dat, 14 080 cells): CFL3D C_D 3.739e-3 C_L 2.444e-2; FUN3D C_D 3.649e-3 C_L 2.467e-2. Gate band max(gap 2.4%, 1%)
   around the mean: C_D +2.7% vs mean (inside), C_L +8% vs mean (OUTSIDE).
 - 2-D 89x41 (3 520 cells), 6000 its: C_D 5.167e-3, C_L 2.468e-2 (published C_D 4.70e-3 | 4.21e-3, C_L 2.350e-2 | 2.416e-2): outside on both.
-- 2-D 177x81 with Roe + unlimited MUSCL + GG: diverges/wanders (C_D -2.2e-3..7.5e-3); 2-D 353x161 runs (JST, Roe) were cut off at 1500 its.
-- 3-D extruded (no spanwise shift) L9 test (to check the 3-D implementation against 2-D L9): killed early, no usable result.
+- 2-D 177x81 with Roe + unlimited MUSCL + GG: diverges/wanders (C_D -2.2e-3..7.5e-3).
+- 2-D 353x161 (56 320 cells), 4500 its when killed, rms[Rho] -6.9 / -7.1, UNCONVERGED: JST C_D 4.07e-3, C_L 2.70e-2, C_D,v 3.68e-3; Roe + unlimited MUSCL + GG C_D 3.51e-3,
+  C_L 2.62e-2, C_D,v 3.15e-3. Published (56 320 cells) CFL3D C_D 3.597e-3 C_L 2.472e-2; FUN3D C_D 3.561e-3 C_L 2.484e-2. Roe is -2% on C_D (+6% C_L); JST is +13% on C_D.
+- 3-D extruded (no spanwise shift) L9 test (3-D implementation vs 2-D L9): killed at 2500 its, unconverged (C_D 4.11e-3 still falling, C_L 2.69e-2); 2-D L9 JST gave C_D 5.17e-3: not comparable yet.
 Open: the C_L +8% at 2-D L17 and the 3-D L9 C_D -15% are unexplained; setup checked against TMR CFL3D/FUN3D input files (M 0.2, Re 3e6/unit, T 540 R, SREF 1.5,
 nu~/nu 3, Ptot 1.02828, Ttot 1.008, outlet p/pinf 1, wall j 49..129 adiabatic) and agrees. Suspects not yet tested: turbulence inflow/freestream values, JST vs Roe
 UMUSCL difference on coarse grids, pressure/wall-extent details, SU2 CL definition (force axis).
