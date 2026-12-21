@@ -1,8 +1,8 @@
-# B1D: a complete benchmark of one-dimensional turbulent flows (design, revision 1)
+# B1D: a complete benchmark of one-dimensional turbulent flows (design, revision 2)
 
-Status: **DRAFT rev1 for judge GATE.**
-- Draft 1 (766745d) was ruled NOT FROZEN, with 7 blocking findings (`judge/b1d_design_gate.md`). Each finding is
-  answered in section 11.
+Status: **DRAFT rev2 for judge GATE.**
+- Draft 1 (766745d) and rev1 (b83e48b) were ruled NOT FROZEN (`judge/b1d_design_gate.md`,
+  `judge/b1d_design_gate_rev1.md`). The findings are answered in sections 11 (draft 1) and 12 (rev1).
 - Owner orders:
   - 2026-12-21 05:13: build a world-class 1-D benchmark, run the standard models on it, do not run our rules yet.
   - 2026-12-21 05:21: SST is a standard reference model.
@@ -51,28 +51,47 @@ been read by earlier scripts (section 5). Blindness comes only from sealed sets 
 
 ## 3. Flows (families F1-F8 scored; F9 reported)
 
-**Flow and row.** A flow is one physical configuration. Its rows are its parameter values (Re, Ro, k_s⁺, M, wall).
-Where a reference gives a quantity on each of two walls, each wall is its own row of the same flow. Each row has
-exactly one T1 quantity. A flow keeps at most 6 rows per quantity. If its data hold more, `b1d_rows.py` keeps 6,
-evenly spaced in log(parameter) and including both ends (deterministic, no choice).
+**Flow and row.** A flow is one physical configuration. Its rows are its parameter values (Re, Ro, k_s⁺, M).
+- Each row has exactly one T1 quantity.
+- Where a reference gives a quantity on each of two walls, each wall is a separate quantity of the same flow, capped
+  separately.
+
+**Row sources and band-only sources.**
+- For each flow and quantity, the table names the *row source*: the data directory whose committed numeric files
+  generate the rows.
+- Every other directory listed for the flow is *band-only*. It feeds w_ii (4.1) and never creates a row.
+- A value counts only if it is in a committed numeric data file. A value a reference states only in its text is
+  first committed as a numeric file, with its page citation, during the row-list stage (`turbmom-find-target`).
+  Otherwise the row is not made.
+
+**Thinning (deterministic).** A quantity keeps at most 6 rows.
+- **One parameter p:**
+  - The 6 targets are evenly spaced in log p between the smallest and largest candidate when every p > 0, and
+    evenly spaced in p when any p = 0.
+  - Each target takes the nearest unused candidate, measured in the same scale. On a tie, the smaller p wins.
+  - With fewer than 6 candidates, all are kept.
+- **Two parameters (Re and a physics parameter q:** Ro, r_c/H, M, pressure parameter P, k_s/R, k_s⁺, or surface
+  index):
+  - keep the Re value with the most candidates; on a tie, the smaller Re;
+  - then thin on q by the one-parameter rule.
 
 | Family | Flow | Data | T1 quantity per row | Notes |
 |---|---|---|---|---|
-| F1 pressure-driven | channel | `channel_dns`, `wall_budget_dns/channel_lee_moser` | U_b⁺ | |
-| F1 | pipe | `pipe_dns`, `wall_budget_dns/pipe_el_khoury`, `superpipe_mckeon2004` | U_b⁺ (DNS); λ (Superpipe) | the Superpipe gives rows of the pipe flow, not a separate flow |
+| F1 pressure-driven | channel | rows: `channel_dns`; band-only: `wall_budget_dns/channel_lee_moser` | U_b⁺ | |
+| F1 | pipe | rows: `pipe_dns` (U_b⁺), `superpipe_mckeon2004` (λ; surveys flagged roughness-affected excluded); band-only: `wall_budget_dns/pipe_el_khoury`; excluded: `wall_budget_dns/pipe_pirozzoli2021` (same group and runs as `pipe_dns`) | U_b⁺; λ | two quantities of one flow |
 | F1 | open channel | `open_channel_dns` | U_b⁺ | |
-| F1 | annulus, axial | `annulus_dns` (axial cases), `annulus_wang2026` | C_f inner, C_f outer | integrals only |
-| F2 shear-driven | plane Couette | `couette_dns`, `couette_dns_lee_moser2018` | C_f | |
-| F2 | Couette-Poiseuille | `couette_poiseuille_kkh`, `_cpqs`, `_corenflos`; `_cheng2023` DNS rows only (Re ≤ 6000); WMLES rows excluded as model output | Re_τ (or u_τ) on each wall | KKH moving-wall rows included |
+| F1 | annulus, axial | rows: `annulus_dns` (axial cases); band-only: `annulus_wang2026` | C_f inner, C_f outer | integrals only |
+| F2 shear-driven | plane Couette | rows: `couette_dns`; band-only: `couette_dns_lee_moser2018` | C_f | |
+| F2 | Couette-Poiseuille | rows, each data set its own quantity group: `couette_poiseuille_kkh` (both walls), `_corenflos` (both walls), `_cpqs` (the FPG wall), `_cheng2023` (rows the source labels turbulent DNS only; laminar, incipient and WMLES rows excluded); excluded: `couette_poiseuille` (Coleman 2017 table: its APG-wall stress is ≈ 0, so a fractional band is undefined, and codes A/B/C are one reference) | Re_τ (or u_τ) on each wall | KKH moving wall included |
 | F3 rotation and curvature | spanwise-rotating channel | `rotating_channel_dns` | Re_τ on unstable wall, on stable wall | |
 | F3 | axially rotating pipe | `rotating_pipe_dns` | drag ratio to N = 0 at the same Re_τ0 | |
-| F3 | curved channel (incl. azimuthal annulus) | `curved_channel_dns`, `annulus_dns` (azimuthal) | C_f convex, C_f concave | Dean cells averaged by the reference |
+| F3 | curved channel (incl. azimuthal annulus) | rows: `curved_channel_dns` (Porpora 2026); band-only: Soldati 2025 table in the same directory, `annulus_dns` (azimuthal) | C_f convex, C_f concave | Dean cells averaged by the reference |
 | F4 transpiration | blowing/suction channel | `channel_injection_suction` | C_f blowing wall, C_f suction wall | one case |
-| F5 roughness | fully rough pipe/channel | `rough_wall` (Nikuradse rows with k_s⁺ ≥ 70; Yang 2022) | λ (pipe); ΔU⁺ (channel) | each model's own roughness option, section 6 |
-| F5 | transitional roughness | `rough_wall_transitional` | ΔU⁺ | |
+| F5 roughness | fully rough pipe/channel | `rough_wall`: Nikuradse rows (λ) and Yang 2022 points (ΔU⁺), only those with k_s⁺ ≥ 70 | λ (pipe); ΔU⁺ (channel) | each model's own roughness option, section 6 |
+| F5 | transitional roughness | `rough_wall_transitional`, points with k_s⁺ < 70 only | ΔU⁺ | |
 | F6 compressible | channel | `compressible_dns` (channel) | C_f | flows: channel and pipe are two flows |
 | F6 | pipe | `compressible_dns` (pipe) | C_f | |
-| F7 free shear | plane jet | `free_shear_agard`, `plane_jet_spatial_stanley2002` | S = dy_1/2/dx | |
+| F7 free shear | plane jet | `free_shear_agard`, `plane_jet_spatial_stanley2002`; excluded for now: `plane_jet_temporal*` (temporal; enters only through the F7 SU2 plan) | S = dy_1/2/dx | |
 | F7 | round jet | `round_jet_hcg1994`, `free_shear_agard` | S | |
 | F7 | plane wake | `plane_wake_*` | S | |
 | F7 | round wake | `round_wake_johansson2003` | S | |
@@ -98,10 +117,17 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
 - **Centre:** the primary reference's value. The primary reference is chosen by a fixed order: DNS before LES
   before experiment; among those, the one that states an uncertainty; then the most recent. `rows.json` records it.
 - **Half-width** w = max(w_i, w_ii, w_iii), each as a fraction of the centre unless marked absolute:
-  - **w_i:** the primary reference's stated uncertainty, taken at 95%. A stated standard deviation σ is used as 2σ.
-    A stated 95% interval is used as is. If none is stated, w_i = 0.
-  - **w_ii:** half the full range of all independent references, the primary included, whose parameter matches the
-    row within 2%. No interpolation; if there is no match, w_ii = 0.
+  - **w_i:** the primary reference's stated uncertainty, taken at 95%.
+    - A stated standard deviation σ is used as 2σ.
+    - A stated 95% interval is used as is.
+    - An uncertainty stated with no level ("±x") is treated as σ, so 2x: the wider reading.
+    - If none is stated, w_i = 0.
+  - **w_ii:** half the full range of the values of all independent references, the primary included, whose parameter
+    matches the row within 2%. No interpolation; if there is no match, w_ii = 0.
+    - *Independent:* a different research group (no shared author) and a different code or facility. Runs by one
+      group, and several codes in one paper, count as one reference.
+    - *Match:* on the parameter value each reference reports for its own run: the actual Re_τ where given, else the
+      nominal value.
   - **w_iii:** the floor in this table.
 
 | Quantity | Floor w_iii |
@@ -113,9 +139,11 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
 | ΔU⁺ | 0.3 absolute |
 | Re_θ | 3% |
 | H | 1% |
-| spreading rate S, growth rate, y_m/y_1/2 | half the min-max range of the cited references for that flow, centre at the mid-range (this overrides the centre rule) |
+| spreading rate S, growth rate, y_m/y_1/2 | half the min-max range of the values in the flow's listed data directories (committed numeric files only), per row parameter (each mixing-layer r, each co-flow velocity ratio); centre at the mid-range (this overrides the centre rule) |
 
 - **Floors are labelled chosen.** The U_b⁺ floor is half the C_f floor because C_f = 2/U_b⁺².
+- **Units.** ΔU⁺ bands are absolute: w_i, w_ii and the floor are all in units of U⁺. Every other quantity is
+  fractional.
 - **Outcome:** pass inside w; fail otherwise. Rows inside 2w are listed as marginal but count as fail.
 - **Non-discriminating rows.** A row whose w exceeds 25% of its centre is flagged. Today this is expected for the
   round wake (0.27-0.68). It stays in the score, and the flag is printed.
@@ -132,7 +160,10 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
     - log window: y⁺ ≥ 30 and y/δ ≤ 0.15. It is skipped if it holds fewer than 5 points.
     - outer window: 0.15 < y/δ ≤ 1.
     - δ is the half-height, the pipe radius, or the distance to the zero-stress point.
-  - **Free shear:** η/η_1/2 in [0, 2].
+  - **Free shear:** η/η_1/2 in [0, 2]. The error is normalised by a scale that does not vanish:
+    - jets: (U_model − U_ref)/U_c;
+    - mixing layer: (U_model − U_ref)/ΔU;
+    - wakes: the defect, (ΔU_model − ΔU_ref)/ΔU_max.
 - **Band:** max(the same metric between two independent references at a matched parameter, 1%).
 - **T3 (uv⁺, k⁺):** printed only.
 
@@ -140,11 +171,13 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
 
 - **Flow score:** the share of its rows passed.
 - **Family score:** the mean of its flows.
-- **Headline:** the mean of F1-F8.
+- **Headline:** the mean of the families among F1-F8 whose every row has an SU2 number (R11). A family that does not
+  is printed apart, with its in-house score, as "SU2 pending" or "SU2 blocked", and it is not in the headline.
 - **Also printed:**
   - rows passed;
   - flows fully passed;
-  - a bootstrap 90% interval over flows (seed 0, 10000 draws);
+  - a bootstrap 90% interval: `numpy.random.default_rng(0)`, 10000 draws, flows resampled with replacement within
+    each family, and the headline recomputed;
   - the T2 share;
   - the calibration and unseen split per column.
 
@@ -160,9 +193,12 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
 
 ### 5.2 Seen marking for our rules
 - `tools/b1d_seen.py` marks a B1D flow "seen" when any committed file references any of its data directories, by
-  path or by directory name. The search covers `validation/`, `src/`, `tools/`, `reports/` (including
-  `turbmom_ops/lines/` and sketches) and `tests/`. It covers every line and every rule of ours, not only the
-  Principle.
+  path or by directory name.
+- **Searched:** `validation/`, `src/`, `tests/`, `reports/turbmom_results/`, `reports/turbmom_derivations.md`,
+  `reports/turbmom_ops/lines/` (sketches included), `reports/turbmom_ops/ideas/` and `reports/turbmom_ops/judge/`.
+- **Excluded,** because they name every directory by construction: this design, `inventory_*`, `survey_*`,
+  `rubric_1d.md`, `reports/turbmom_ops/b1d/`, and the B1D tools themselves.
+- It covers every line and every rule of ours, not only the Principle.
 - The tool prints the referencing files per flow.
 - This is conservative: a mention counts as seen. The inventory and the judge already list the Couette-Poiseuille
   (R89, R92, R93, `turbmom_cp_cheng.py`), Superpipe (R77, R118, D88), round wake (R72), temporal jets (R79),
@@ -182,7 +218,6 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
 | S-A | `KIND_TURB_MODEL= SA`, `SA_OPTIONS= NONE` | as verified on TMR flat plate |
 | k-ω 2006 | patched KW2006 (`tools/su2_patches/0002`) | |
 | SST | `KIND_TURB_MODEL= SST`, `SST_OPTIONS= V1994m, VORTICITY` (TMR SST-Vm) | the setting verified in `solver_audit/su2_tmr_flatplate.md`; "SST" in this project means this |
-| Mixing length (baseline) | in-house only: Prandtl mixing length with van Driest damping (κ 0.41, A⁺ 26) on wall flows; Prandtl free-shear mixing length (l = 0.09 δ) on F7 | required by the hard rules as the baseline every candidate must beat |
 
 - **Corrections stay off.** Rotation and curvature corrections (S-A `ROTATION`), compressibility options and
   free-stream "sustaining" terms are off in every scored column.
@@ -194,6 +229,22 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
   - SU2 has no k-ω 2006 roughness option. That column is scored in-house with Wilcox's 2006 ω-wall roughness
     condition, and the R11 exception is recorded for those rows.
 - **No k-ε, EARSM or Reynolds-stress reference.** SU2 does not provide these. This is a stated limit.
+- **The mixing-length baseline is not a B1D column.** The hard rules' textbook baseline stays on the test ladder
+  (`validation/turbmom_ladder.py`), where candidates must beat it. It has no defined form for rotation,
+  transpiration, roughness or compressibility, and it has no SU2 path.
+- **Free-stream and ambient turbulence values,** frozen per column. These are the NASA TMR non-dimensional values
+  used in the verified setups (`tools/su2_tmr_run.py`):
+  - S-A: ν̃_∞ = 3ν (`FREESTREAM_NU_FACTOR= 3.0`).
+  - k-ω 2006 and SST: μ_t,∞/μ = 0.009 and k_∞/U_ref² = 2.25·10⁻⁷. This is TMR's 9·10⁻⁹ a_∞² at its M = 0.2.
+  - U_ref is:
+    - the bulk velocity for wall flows;
+    - the inflow centreline velocity for jets and wall jets;
+    - the free-stream velocity for wakes, mixing layers and co-flow;
+    - the outer velocity at the inflow for the sink flow.
+  - The in-house similarity solvers use the same ratios, expressed in their own scales; `rows.json` records the
+    conversion.
+  - Every F7 row also prints S with the free-stream ν_t and k at ×10 and ×0.1, as a reported sensitivity that is not
+    scored.
 
 ## 7. Solvers (R11: every scored row in 1-D, 2-D and 3-D on SU2)
 
@@ -201,7 +252,7 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
 |---|---|---|---|
 | F1, F2 | `rans1d`, `cpflow`, `sa`, `komega`; SST-1D new | streamwise-periodic slab (v8); pipe as a 1° wedge | the slab extruded with spanwise symmetry planes, as v8 does |
 | F3 | `rotcurv` drivers for the standard models (new options) | rotating frame; feasibility smoke first (below) | extrusion |
-| F4 | new option V dU/dy in `rans1d` | wall markers as inlet/outlet with prescribed wall-normal velocity; turbulence values at those markers set to each model's wall values (ν̃ = 0; k = 0; ω from the model's wall condition) | extrusion |
+| F4 | new option V dU/dy in `rans1d` | wall markers as inlet/outlet with prescribed wall-normal velocity; turbulence values at those markers: ν̃ = 0, k = 0, and ω from the model's smooth-wall condition as SU2 applies it (the declared choice; the in-house k-ω also reports Wilcox's mass-transfer ω condition, printed apart) | extrusion |
 | F5 | `rans1d` roughness options | `WALL_ROUGHNESS` | extrusion |
 | F6 | `compressible.py` | compressible solver, isothermal walls, body force; feasibility smoke first | extrusion |
 | F7 | `freeshear`, `unify`, `walljet` (similarity) | spatially developing plane cases; round cases axisymmetric | round cases in 3-D; plane cases extruded |
@@ -221,9 +272,12 @@ number from a smoke is used.
 If a smoke fails, that family's SU2 path is reported to the owner as a blocked R11 item. It is not replaced
 silently.
 
-**F7 in SU2** needs its own plan: inflow, free-stream floors, similarity range, and the temporal-to-spatial mapping
-for references that are temporal DNS. That plan is gated before any F7 SU2 run. The F7 similarity solutions
-in-house are scored meanwhile and marked "in-house, SU2 pending".
+**F7 in SU2** needs its own plan: inflow, similarity range, and the temporal-to-spatial mapping for references that
+are temporal DNS. That plan is gated before any F7 SU2 run. Until F7 has SU2 numbers, it is printed apart as "SU2
+pending", outside the headline (4.3).
+
+The k-ω 2006 roughness rows (F5) are in-house only, because SU2 has no option for them. Those rows are printed apart
+and kept out of the headline until an SU2 path exists. This is a recorded R11 item, not a silent exception.
 
 **Tolerances:**
 - an in-house result against its SU2 twin: within 0.5% (the referee level used elsewhere);
@@ -245,12 +299,12 @@ papers go in `papers.md`, and their PDFs go to Drive when lawful.
 
 ## 9. Order of work
 
-1. This rev1 is gated, then refereed, because it restates the bar.
+1. This design is gated, then refereed, because it restates the bar.
 2. `b1d_rows.py`, `b1d_seen.py`, `rows.json` and its log are written; the row list is gated.
 3. SU2 feasibility smokes (a)-(c).
 4. SU2 setups and verification: F1 and F2, then F6, F4, F5, F3, F8, F7 (after its own plan).
 5. In-house cross-checks; SST-1D added.
-6. S-A, k-ω 2006, SST and mixing-length columns scored: T1, T2 and T3.
+6. S-A, k-ω 2006 and SST columns scored: T1, T2 and T3.
 7. Published: B1D tables; README split into 1-D, 2-D and 3-D.
 8. Our rules are not run until the owner says so.
 
@@ -280,4 +334,19 @@ papers go in `papers.md`, and their PDFs go to Drive when lawful.
 | 9 | SU2 feasibility | smokes (a)-(c) first; transpiration turbulence values stated; k-ω roughness in-house with an exception; F7 own plan; 0.5% tolerance |
 | 10 | classification | 1-D defined by the reference's reported mean; Taylor-Couette moved to phase 2; wall jet and co-flow marked marched; S-A not run on F9 |
 | 11 | non-discriminating rows | 25% flag |
-| 12 | missing | mixing-length baseline added; AGARD strain/rotation and isotropic decay added to F9; no k-ε/EARSM/RSM stated as a limit; calibration lists read from papers |
+| 12 | missing | AGARD strain/rotation and isotropic decay added to F9; no k-ε/EARSM/RSM stated as a limit; calibration lists read from papers; mixing-length baseline: see section 12, N1 |
+
+## 12. Answers to the GATE findings on rev1
+
+| # | Finding | Answer |
+|---|---|---|
+| F1 | band forks | unlabelled ± is read as σ (2x); "independent" means a different group and a different code or facility; matching uses each reference's own reported parameter; matching references are band-only and never make rows; free-shear ranges come from committed numeric files, per row parameter; prose values must be committed as a data file first |
+| F2 | thinning and inclusion | deterministic thinning for one and two parameters, including p = 0; nearest-unused with tie-break; walls capped as separate quantities; Cheng turbulent DNS rows only; Coleman 2017 table, Pirozzoli 2021 budget pipe and temporal jets excluded, with reasons; Yang points split at k_s⁺ = 70; row sources and band-only sources named per flow |
+| F5 | R11 | the mixing-length column is withdrawn from B1D; families without SU2 numbers (F7 now; k-ω rough rows) are printed apart, outside the headline |
+| F7 | T2 free shear | normalised by U_c, ΔU or the maximum defect |
+| F9 | transpiration ω | SU2 smooth-wall ω, declared; Wilcox's mass-transfer form printed apart in-house |
+| N1 | mixing length undefined | the column is withdrawn; the baseline stays on the ladder |
+| N2 | free-stream values | TMR non-dimensional values frozen per column, U_ref per flow class, and a ×10 / ×0.1 sensitivity printed for F7 |
+| N3 | seen search includes the design | design, inventory, survey, rubric and B1D tools excluded from the search |
+| N4 | bootstrap | `default_rng(0)`, flows resampled within families |
+| N5 | ΔU⁺ units | absolute throughout |
