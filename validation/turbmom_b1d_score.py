@@ -34,7 +34,8 @@ def start(k, row, value, odd):
     state = "laminar" if lam else "unconverged" if odd == "unconverged" else "turbulent"
     nut = (5e-5 if lam else 0.02) if kind == "free" else (0.5 if lam else 50.0)
     grid = 3 * S.step2_limit(row, value) if odd == "unconverged" else 0.0
-    out = dict(start=k, status=state, iteration_converged=True, grids=[200, 400], values=[value - grid, value],
+    grids = [12800, 25600] if odd == "unconverged" else [200, 400]        # unconverged only on the finest grid
+    out = dict(start=k, status=state, iteration_converged=True, grids=grids, values=[value - grid, value],
                value_tight=value, tol=1e-7, tol_tight=1e-8, nut_max=nut)
     if kind == "free":
         out.update(ambient_sequence=[value, value], domain_sequence=[value, value])
@@ -67,6 +68,17 @@ def answer(column, row, step, odd=""):
     return out
 
 
+def checks(rows, column):
+    """invented results of checks 1 and 2 of SPEC section 8; made-up C has not done one flow."""
+    out = {}
+    for flow in sorted({r["flow"] for r in rows.values()}):
+        missing = column == "made-up C" and flow == "rotating_pipe"
+        out[flow] = {n: dict(result="not done" if missing and n == "manufactured" else "pass",
+                             log=None if missing and n == "manufactured" else f"invented/{n}_{flow}.log")
+                     for n in S.SECTION8}
+    return out
+
+
 def made_up(rows):
     answers = []
     for i, row in enumerate(rows.values()):
@@ -76,6 +88,8 @@ def made_up(rows):
             answers.append(answer("made-up C", row, STEPS[(i + 3) % len(STEPS)]))
     cols = {"made-up A": dict(cal_key="k-omega-2006", wilcox_rough_condition=True),
             "made-up B": dict(cal_key="principle-c1"), "made-up C": dict(cal_key=None)}
+    for name, col in cols.items():
+        col["section8"] = checks(rows, name)
     return dict(format=S.FORMAT, invented=True, columns=cols, answers=answers)
 
 
@@ -90,10 +104,11 @@ def pct(x):
 
 def show(title, out):
     cols = list(out["columns"])
-    print(f"\n== {title} (label: {out['label']})")
+    print(f"\n== {title} (label: {out['label']}{S.partial(out['left_out'])})")
     for name, h in out["headline"].items():
         scores = "  ".join(f"{c}: {pct(h['columns'][c]['score'])}%" for c in cols)
-        print(f"headline {name:10s} [{h['label']}] families {','.join(h['families']) or 'none'}: {scores}")
+        print(f"headline {name:10s} [{h['label']}] families {','.join(h['families']) or 'none'}"
+              f"{S.partial(h['left_out'])}: {scores}")
     print("family score (%) and rows passed at w/2, w, 2w of rows")
     for f in list(out["families"]) + ["all"]:
         cells = []

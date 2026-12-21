@@ -1,9 +1,9 @@
 THE ANSWERS ARE INVENTED. No solver ran; no model is scored. * = single-code.
 rows: 121 (119 scored)
 
-== made-up A and B: every row run (label: 1-D)
-headline with F7    [1-D] families F1,F2,F3,F4,F5,F7,F8: made-up A: 100.0%  made-up B:  67.2%
-headline without F7 [wall-bounded 1-D] families F1,F2,F3,F4,F5,F8: made-up A: 100.0%  made-up B:  70.1%
+== made-up A and B: every row run (label: 1-D, partial: F6 left out)
+headline with F7    [1-D] families F1,F2,F3,F4,F5,F7,F8, partial: F6 left out: made-up A: 100.0%  made-up B:  67.2%
+headline without F7 [wall-bounded 1-D] families F1,F2,F3,F4,F5,F8, partial: F6 left out: made-up A: 100.0%  made-up B:  70.1%
 family score (%) and rows passed at w/2, w, 2w of rows
   F1   made-up A: 100.0  35/35/35 of 35 (35 run) | made-up B:  70.0  13/25/28 of 35 (35 run)
   F2   made-up A: 100.0  24/24/24 of 24 (24 run) | made-up B:  69.4  8/17/20 of 24 (24 run)
@@ -44,19 +44,19 @@ fitted rows counted apart: passed/rows
   F7 made-up A: fitted 5/5 | made-up B: fitted 3/5
   F8 made-up A: not known 6/6 | made-up B: no label 5/6
 
-== made-up A, B and C: C leaves rows out (label: wall-bounded 1-D)
-headline with F7    [wall-bounded 1-D] families none: made-up A:    --%  made-up B:    --%  made-up C:    --%
-headline without F7 [wall-bounded 1-D] families F4,F8: made-up A: 100.0%  made-up B:  66.7%  made-up C:  83.3%
+== made-up A, B and C: C leaves rows out (label: wall-bounded 1-D, partial: F1, F2, F3, F5, F6, F7 left out)
+headline with F7    [wall-bounded 1-D] families none, partial: F1, F2, F3, F5, F6, F7 left out: made-up A:    --%  made-up B:    --%  made-up C:    --%
+headline without F7 [wall-bounded 1-D] families F4,F8, partial: F1, F2, F3, F5, F6 left out: made-up A: 100.0%  made-up B:  66.7%  made-up C:  83.3%
 family score (%) and rows passed at w/2, w, 2w of rows
   F1   made-up A: 100.0  35/35/35 of 35 (35 run) | made-up B:  70.0  13/25/28 of 35 (35 run) | made-up C:    --  10/23/27 of 35 (31 run)
   F2   made-up A: 100.0  24/24/24 of 24 (24 run) | made-up B:  69.4  8/17/20 of 24 (24 run) | made-up C:    --  9/17/19 of 24 (22 run)
-  F3   made-up A: 100.0  27/27/27 of 27 (27 run) | made-up B:  78.9  9/20/24 of 27 (27 run) | made-up C:    --  9/17/20 of 27 (24 run)
+  F3   made-up A: 100.0  27/27/27 of 27 (27 run) | made-up B:  78.9  9/20/24 of 27 (27 run) | made-up C:    --  9/14/16 of 27 (19 run)
   F4   made-up A: 100.0  2/2/2 of 2 (2 run) | made-up B:  50.0  1/1/1 of 2 (2 run) | made-up C: 100.0  1/2/2 of 2 (2 run)
   F5   made-up A: 100.0  13/13/13 of 13 (13 run) | made-up B:  69.0  4/9/11 of 13 (13 run) | made-up C:    --  3/5/5 of 13 (6 run)
   F6   made-up A: 100.0  7/7/7 of 7 (7 run) | made-up B:    --  3/4/4 of 7 (4 run) | made-up C:    --  1/4/5 of 7 (6 run)
   F7   made-up A: 100.0  5/5/5 of 5 (5 run) | made-up B:  50.0  2/3/4 of 5 (5 run) | made-up C:    --  2/4/4 of 5 (4 run)
   F8   made-up A: 100.0  6/6/6 of 6 (6 run) | made-up B:  83.3  3/5/5 of 6 (6 run) | made-up C:  66.7  1/4/5 of 6 (6 run)
-  all  made-up A: 119/119/119 of 119 (119 run) | made-up B: 43/84/97 of 119 (116 run) | made-up C: 36/76/87 of 119 (101 run)
+  all  made-up A: 119/119/119 of 119 (119 run) | made-up B: 43/84/97 of 119 (116 run) | made-up C: 36/73/83 of 119 (96 run)
 flow score (%)
   F1 channel                 100.0  80.0    -- 
   F1 pipe                    100.0  66.7    -- 
@@ -65,7 +65,7 @@ flow score (%)
   F2 couette                 100.0  66.7    -- 
   F2 couette_poiseuille      100.0  72.2    -- 
   F3 rotating_channel        100.0  66.7    -- 
-  F3 rotating_pipe           100.0 100.0  60.0 
+  F3 rotating_pipe           100.0 100.0    -- 
   F3 curved_channel          100.0  70.0*   -- 
   F4 injection_suction       100.0  50.0 100.0 
   F5 rough_wall              100.0  71.4    -- 
@@ -80,7 +80,7 @@ flow score (%)
 fitted rows counted apart: passed/rows
   F1 made-up A: not known 35/35 | made-up B: no label 25/35 | made-up C: no label 23/35
   F2 made-up A: not known 24/24 | made-up B: no label 17/24 | made-up C: no label 17/24
-  F3 made-up A: not known 27/27 | made-up B: no label 20/27 | made-up C: no label 17/27
+  F3 made-up A: not known 27/27 | made-up B: no label 20/27 | made-up C: no label 14/27
   F4 made-up A: not known 2/2 | made-up B: no label 1/2 | made-up C: no label 2/2
   F5 made-up A: fitted 13/13 | made-up B: no label 5/7, not fitted 4/6 | made-up C: no label 5/13
   F6 made-up A: not known 7/7 | made-up B: no label 4/7 | made-up C: no label 4/7
@@ -90,7 +90,7 @@ fitted rows counted apart: passed/rows
 == status counts over all rows
   made-up A: pass 119, reported 2
   made-up B: cannot run 1, fail 28, laminar 1, not run 3, not unique 1, pass 84, reported 2, unconverged 1
-  made-up C: fail 25, not run 18, pass 76, reported 2
+  made-up C: fail 23, not run 23, pass 73, reported 2
 
 == every row: status and signed error (% of the centre; U+ for absolute bands), made-up A | B | C
   channel.Ub.Re186                                    pass          +0.00      | pass          +0.00      | not run                 
@@ -164,11 +164,11 @@ fitted rows counted apart: passed/rows
   rotating_channel.Retau_stable.Reb30000.Ro1.5        pass          -0.17      | pass          -0.50      | pass          +0.20     
   rotating_channel.Retau_stable.Reb30000.Ro2.1        pass          +0.00      | fail          +0.75 near | pass          +0.00     
   rotating_channel.Retau_stable.Reb30000.Ro2.7        pass          +0.08      | fail          -1.25      | not run                 
-  rotating_pipe.lambda.Re0_3020.16.N0.25.case31       pass          -0.35      | pass          +0.40      | pass          -0.70     
-  rotating_pipe.lambda.Re0_3020.16.N0.5.case32        pass          +0.00      | pass          +0.00      | pass          +0.90     
-  rotating_pipe.lambda.Re0_3020.16.N1.case33          pass          +0.16      | pass          +0.32      | pass          -1.08     
-  rotating_pipe.lambda.Re0_3020.16.N2.case34          pass          -0.35      | pass          -0.70      | fail          +1.50 near
-  rotating_pipe.lambda.Re0_3020.16.N4.case35          pass          +0.00      | pass          +1.31      | fail          -3.65     
+  rotating_pipe.lambda.Re0_3020.16.N0.25.case31       pass          -0.35      | pass          +0.40      | not run                 
+  rotating_pipe.lambda.Re0_3020.16.N0.5.case32        pass          +0.00      | pass          +0.00      | not run                 
+  rotating_pipe.lambda.Re0_3020.16.N1.case33          pass          +0.16      | pass          +0.32      | not run                 
+  rotating_pipe.lambda.Re0_3020.16.N2.case34          pass          -0.35      | pass          -0.70      | not run                 
+  rotating_pipe.lambda.Re0_3020.16.N4.case35          pass          +0.00      | pass          +1.31      | not run                 
   curved_channel.Cf_convex.R10.Re87000                pass          +0.15      | pass          -1.00      | pass          +0.40     
   curved_channel.Cf_convex.R20.Re87000                pass          -0.35      | fail          +1.50 near | pass          +0.00     
   curved_channel.Cf_convex.R3.Re87000                 pass          +0.00      | fail          -2.50      | pass          +0.30     
@@ -215,7 +215,7 @@ fitted rows counted apart: passed/rows
   free_shear.S.round_wake                             reported      +0.00      | reported     +17.42      | reported     -30.49     
   free_shear.S.mixing_r09                             reported      +0.00      | reported      -7.00      | reported     +15.00     
 
-Markdown tables: 12 sections; notes on the full row set: 16
+Markdown tables: 13 sections; notes on the full row set: 16
   - Not blind: our code had touched the data of 106 of the 108 wall-bounded rows before the benchmark existed, and every F7 and transitional row was seen. Neither the rows nor the bands were set blind, and the band rule moved known results, mostly in favour of the reference models.
   - Not comparable with scores from SU2 or from benchmark v7.
   - Classes with no data here: heated, stratified, Ekman, oscillating, Taylor-Couette. Reported, never scored: round wake, mixing layer r = 0.9, homogeneous shear, strain and rotation, isotropic decay.

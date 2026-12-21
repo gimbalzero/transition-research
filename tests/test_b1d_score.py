@@ -60,9 +60,15 @@ def answer(rid, value=None, column="made-up A", status="turbulent", starts=None,
     return out
 
 
+def checks(result="pass", flows=None):
+    flows = flows or {r["flow"] for r in ROWS.values()}
+    return {f: {n: dict(result=result, log=f"made-up/{n}.log") for n in S.SECTION8} for f in flows}
+
+
 def doc(answers, columns=("made-up A",), cal=None):
-    return dict(format=S.FORMAT, invented=True, columns={c: dict(cal_key=cal) for c in columns},
-                answers=json.loads(json.dumps(answers)))
+    return json.loads(json.dumps(dict(format=S.FORMAT, invented=True,
+                                      columns={c: dict(cal_key=cal, section8=checks()) for c in columns},
+                                      answers=answers)))
 
 
 def result_of(a):
@@ -109,7 +115,7 @@ def test_step2_limit_values():
 def test_grid_change_either_side_of_the_limit(rid, limit):
     v = at(rid)
     for factor, state in ((0.99, "turbulent"), (1.01, "unconverged")):
-        s = [start(k, rid, v, status=state, grid=factor * limit * v) for k in (1, 2)]
+        s = [start(k, rid, v, status=state, grid=factor * limit * v, grids=[12800, 25600]) for k in (1, 2)]
         assert result_of(answer(rid, v, status=state, starts=s))["state"] == state
 
 
@@ -136,11 +142,29 @@ def test_tighter_tolerance_must_move_less_than_a_tenth_of_the_limit():
         assert result_of(answer(ANNULUS, v, status=state, starts=s))["status"] in ("pass", state)
 
 
-@pytest.mark.parametrize("change", [dict(tol_tight=2e-8), dict(grids=[200, 300]), dict(grids=[25600, 51200])])
-def test_procedure_not_followed_is_unconverged(change):
+@pytest.mark.parametrize("change, why", [
+    (dict(tol_tight=2e-8), "tenfold tighter"), (dict(grids=[200, 300]), "n and 2n"),
+    (dict(grids=[25600, 51200]), "finest grid is 25600"),
+    (dict(values=[0.9 * at(ANNULUS), at(ANNULUS)], grids=[6400, 12800]), "stopped below 25600")])
+def test_unfinished_procedure_is_refused(change, why):
     v = at(ANNULUS)
     s = [start(k, ANNULUS, v, status="unconverged", **change) for k in (1, 2)]
-    assert result_of(answer(ANNULUS, v, status="unconverged", starts=s))["status"] == "unconverged"
+    refused([answer(ANNULUS, v, status="unconverged", starts=s)], why)
+
+
+def test_unconverged_needs_the_full_attempt():
+    v = at(ANNULUS)
+    full = [start(k, ANNULUS, v, status="unconverged", values=[0.9 * v, v], grids=[12800, 25600]) for k in (1, 2)]
+    assert result_of(answer(ANNULUS, v, status="unconverged", starts=full))["status"] == "unconverged"
+    bare = [dict(start=k, status="unconverged", iteration_converged=False) for k in (1, 2)]
+    refused([answer(ANNULUS, v, status="unconverged", starts=bare)], "recorded with grid")
+
+
+def test_delta_u_difference_stopped_below_the_finest_grid_is_refused():
+    b = answer(BARROS, status="unconverged")
+    b["solves"]["smooth"]["starts"] = [start(k, BARROS, 20.955, grid=0.0009) for k in (1, 2)]
+    b["solves"]["rough"]["starts"] = [start(k, BARROS, 20.0, grid=-0.0009) for k in (1, 2)]
+    refused([b], "stopped below 25600")
 
 
 # ------------------------------------------------------------------------------------------------ the statuses
@@ -163,7 +187,7 @@ def test_free_shear_laminar_threshold():
 
 def test_one_unconverged_start_decides():
     v = at(ANNULUS)
-    bad = dict(start=2, status="unconverged", iteration_converged=False)
+    bad = dict(start=2, status="unconverged", iteration_converged=False, grid=400, attempts=["made-up restart"])
     lam = start(1, ANNULUS, v, status="laminar", nut=0.5)
     r = result_of(answer(ANNULUS, v, status="unconverged", starts=[lam, bad]))
     assert (r["status"], r["value"], r["starts"][1]) == ("unconverged", None, None)
@@ -191,8 +215,60 @@ def test_sink_needs_both_quantities_to_settle():
 
 def test_domain_doubling_changes_the_result():
     v = at(JET)
-    s = [start(k, JET, v, status="unconverged", domain_sequence=[v, v * 1.002]) for k in (1, 2)]
+    seq = [v * 1.002 ** j for j in range(5)]                                      # 0.2% at all four doublings
+    s = [start(k, JET, v, status="unconverged", domain_sequence=seq) for k in (1, 2)]
     assert result_of(answer(JET, v, status="unconverged", starts=s))["status"] == "unconverged"
+    for short, why in ((seq[:4], "before its allowed repeats"), ([v, v, v], "goes on after it had settled")):
+        s = [start(k, JET, v, status="unconverged", domain_sequence=short) for k in (1, 2)]
+        refused([answer(JET, v, status="unconverged", starts=s)], why)
+
+
+def test_sink_without_an_ambient_sequence_says_why():
+    def sink(**extra):
+        s = [start(k, SINK_RE, 690.0, ambient_sequence=None, **extra) for k in (1, 2)]
+        return answer(SINK_RE, 690.0, starts=s)
+    good = dict(reason="made-up fixed ambient", k=None, omega=None)
+    out = S.build(doc([sink(ambient_null=good)]), ROWS)
+    row = next(r for r in out["rows"]["made-up A"]["rows"] if r["row_id"] == SINK_RE)
+    assert row["status"] == "pass" and "no ambient sequence: made-up fixed ambient" in row["marks"]
+    refused([sink()], "needs ambient_null")
+    refused([sink(ambient_null=dict(good, reason=" "))], "say why")
+    for q in ("k", "omega"):
+        refused([sink(ambient_null={**good, q: 1e-6})], f"non-zero ambient {q}")
+
+
+@pytest.mark.parametrize("name", ["laminar", "manufactured"])
+@pytest.mark.parametrize("result", ["fail", "not done", None])
+def test_pair_that_has_not_passed_both_checks_is_not_run(name, result):
+    d = doc([answer(F4[0]), answer(F4[1])])
+    if result is None:                                                            # no entry for the flow at all
+        del d["columns"]["made-up A"]["section8"]["injection_suction"]
+    else:
+        d["columns"]["made-up A"]["section8"]["injection_suction"][name]["result"] = result
+    out = S.build(d, ROWS)
+    assert out["families"]["F4"]["made-up A"]["score"] is None
+    assert out["rows_passed"]["F4"]["made-up A"]["run"] == 0
+
+
+def test_flow_with_no_second_code_in_any_column_is_not_run():
+    cols = ("made-up A", "made-up B")
+    alone = [answer(r, column=c, single=True) for c in cols for r in F4]
+    out = S.build(doc(alone, columns=cols), ROWS)
+    assert out["rows_passed"]["F4"]["made-up A"]["run"] == 0
+    one = [answer(r, column="made-up A") for r in F4] + [answer(r, column="made-up B", single=True) for r in F4]
+    out = S.build(doc(one, columns=cols), ROWS)
+    assert out["families"]["F4"]["made-up B"] == dict(score=1.0, single_code=True)
+
+
+def test_partial_and_the_families_left_out_are_named():
+    out = S.build(doc(_column("made-up A", {F4[0]: 0.0, F4[1]: 0.0})), ROWS)
+    assert out["left_out"] == ["F1", "F2", "F3", "F5", "F6", "F7", "F8"]
+    assert out["headline"]["without F7"]["left_out"] == ["F1", "F2", "F3", "F5", "F6", "F8"]
+    text = S.render(out, ROWS)
+    assert text.splitlines()[0].endswith("partial: F1, F2, F3, F5, F6, F7, F8 left out")
+    assert "(1 of 8 families), partial: F1, F2, F3, F5, F6, F8 left out" in text
+    every = S.build(doc([answer(r) for r, row in ROWS.items() if row["scored"]]), ROWS)
+    assert every["left_out"] == [] and "partial" not in S.render(every, ROWS)
 
 
 def test_delta_u_takes_the_status_of_either_solve():
@@ -200,9 +276,10 @@ def test_delta_u_takes_the_status_of_either_solve():
     a["solves"]["smooth"]["starts"] = [start(k, BARROS, 20.955, status="laminar", nut=0.5) for k in (1, 2)]
     assert result_of(a)["status"] == "laminar"
     # each solve inside 0.000955 U+, their difference (0.0018 U+) outside it
+    fine = [12800, 25600]
     b = answer(BARROS, status="unconverged")
-    b["solves"]["smooth"]["starts"] = [start(k, BARROS, 20.955, grid=0.0009) for k in (1, 2)]
-    b["solves"]["rough"]["starts"] = [start(k, BARROS, 20.0, grid=-0.0009) for k in (1, 2)]
+    b["solves"]["smooth"]["starts"] = [start(k, BARROS, 20.955, grid=0.0009, grids=fine) for k in (1, 2)]
+    b["solves"]["rough"]["starts"] = [start(k, BARROS, 20.0, grid=-0.0009, grids=fine) for k in (1, 2)]
     assert result_of(b)["status"] == "unconverged"
 
 
@@ -305,6 +382,12 @@ def test_no_with_f7_headline_without_f7_rows():
     assert "Headline with F7: not available" in S.render(out, ROWS)
 
 
+def test_dean_cell_caveat_is_on_the_curved_channel_rows():
+    out = S.build(doc([]), ROWS)
+    for r in out["rows"]["made-up A"]["rows"]:
+        assert (S.DEAN in r["marks"]) == (r["flow"] == "curved_channel")
+
+
 def test_reported_rows_are_listed_and_never_counted():
     rid = "free_shear.S.round_wake"
     out = S.build(doc([answer(rid, at(rid, 5.0))]), ROWS)
@@ -332,6 +415,9 @@ def test_tables_and_notes(tmp_path):
     assert S.main([str(p), "--md", str(md), "--json", str(js)]) == 0
     text = md.read_text()
     assert "THE ANSWERS ARE INVENTED" in text
+    assert S.sha256(p.read_bytes()) in text
+    assert all(S.sha256(f.read_bytes()) in text for f in S.ROW_FILES + (Path(S.__file__),))
+    assert text.count("SHA-256:") == sum(l.startswith("## ") and "not available" not in l for l in text.splitlines())
     assert "106 of the 108" in text and "80 of the 108" in text and "25 centres have no second route and 13" in text
     assert json.loads(js.read_text())["label"] == "wall-bounded 1-D"
     p.write_text('{"format": "other"}')
