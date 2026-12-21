@@ -1,4 +1,4 @@
-"""B1D free-shear solver, check (b): manufactured solutions of every turbulence model (SPEC section 8).
+"""B1D free-shear solver, check (b), second set: manufactured solutions with the limiters on and off (SPEC section 8).
 
 src/turbmom/b1d_free.py is solved with a source added to each transport equation.  The source is this script's own
 statement of the equations (solver_equations_free.md section 2), evaluated on the manufactured fields with analytic
@@ -147,7 +147,6 @@ def volume_average(form, model, ev, x, h, sub=64):
 class Manufactured(free.Layer):
     def __init__(self, form, model, n, ev):
         kind, m, r, L = FORMS[form]
-        free.FLOWS.setdefault("mixing_r03", ("mixing", 0, 0.3))
         super().__init__(form, model, L, n)
         self.q = volume_average(form, model, ev, self.x, self.h)
 
@@ -186,6 +185,11 @@ def solve(form, model, fieldset, n, ev, fixed_momentum=False):
     return err, ok
 
 
+def shown(res, name):
+    """errors by grid; a grid on which Newton did not converge has no error, only noise: "diverged"."""
+    return " ".join(f"{r[0][name]:.2e}" if r[1] else "diverged" for r in res)
+
+
 def main(argv):
     np.seterr(all="ignore")
     bad = 0
@@ -207,8 +211,9 @@ def main(argv):
                 order = np.log2(e[-2] / e[-1])
                 passed = ok and e[-1] < 1e-3 and order >= 1.8
                 bad += not passed
-                print(f"   {name:3s} err " + " ".join(f"{v:.2e}" for v in e)
-                      + f"  order {order:5.2f}  {'PASS' if passed else 'FAIL'}", flush=True)
+                tail = f"order {order:5.2f}" if res[-2][1] and res[-1][1] else "order  none"
+                print(f"   {name:3s} err " + shown(res, name)
+                      + f"  {tail}  {'PASS' if passed else 'FAIL'}", flush=True)
     print(f"failed: {bad}")
     supplement()
 
@@ -219,8 +224,8 @@ def line(form, model, fieldset, ev, grids, **kw):
           + " converged " + " ".join("y" if r[1] else "n" for r in res))
     for name in res[-1][0]:
         e = [r[0][name] for r in res]
-        print(f"   {name:3s} err " + " ".join(f"{v:.2e}" for v in e) + f"  last order {np.log2(e[-2] / e[-1]):5.2f}",
-              flush=True)
+        tail = f"last order {np.log2(e[-2] / e[-1]):5.2f}" if res[-2][1] and res[-1][1] else "last order  none"
+        print(f"   {name:3s} err " + shown(res, name) + f"  {tail}", flush=True)
 
 
 def supplement():

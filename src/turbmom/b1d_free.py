@@ -20,7 +20,7 @@ from .b1d import BSTAR, CB1, CB2, SIG, SW2, BE2, AL2
 
 FLOWS = {"plane_jet": ("jet", 0, None), "round_jet": ("jet", 1, None), "plane_wake": ("wake", 0, None),
          "round_wake": ("wake", 1, None), "mixing_r0": ("mixing", 0, 0.0), "mixing_r06": ("mixing", 0, 0.6),
-         "mixing_r09": ("mixing", 0, 0.9)}
+         "mixing_r09": ("mixing", 0, 0.9), "mixing_r03": ("mixing", 0, 0.3)}       # r = 0.3: verification only
 
 
 @dataclass
@@ -186,7 +186,7 @@ class Layer:
         return float(wts @ U["f"][j - 1:j + 2] - 0.5), j, wts
 
     # ---- Newton ---------------------------------------------------------------------------------------------------
-    def newton(self, U, g, edge, tol=1e-8, maxit=1500, cfl=1.0, freeze=()):
+    def newton(self, U, g, edge, tol=1e-8, maxit=1500, cfl=1.0, freeze=(), source=None):
         n, nv = self.n, len(self.names)
         N = n * nv
         act = [i for i, v in enumerate(self.names) if v not in freeze]
@@ -217,7 +217,7 @@ class Layer:
             if "F" in self.names and self.names.index("F") in act:
                 # F_i depends on F_(i-1) only one node away: already inside the stencil
                 pass
-            b = R.ravel()
+            b = (R if source is None else R + source).ravel()       # source: manufactured solutions only
             M = N + len(self.gnames)
             if self.gnames:
                 c, j, wts = self.constraint(U, g)

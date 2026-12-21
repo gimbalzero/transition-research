@@ -1,7 +1,8 @@
 """B1D free-shear solver, check (d): the full SPEC section 4 procedure on every free-shear flow and model.
 
-Two starts, ambient sequence, domain doubling, grid doubling, tolerance check (solver_verification_plan.md).  Only
-statuses and RELATIVE changes are printed: no S, width, length or eddy viscosity of any flow.  The limit is 1e-3
+Two starts, ambient sequence, domain doubling, grid doubling, tolerance check (solver_verification_plan.md).
+The row flows only.  Only
+statuses and RELATIVE changes are printed: no S, width, length or eddy viscosity of any flow.  The limit is 2e-4
 relative (the row's band is not read).  Finished cases are kept in validation/turbmom_b1d_solver_free_spec.cache.json;
 UNIFY_FRESH=1 ignores it.
 """
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
 
-LIMIT = 1e-3
+LIMIT = 2e-4                  # solver_verification_plan.md, the two plans reconciled
 CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_spec.cache.json"
 MODELS = ("sa", "kw", "sst")
 
@@ -51,10 +52,11 @@ def combine(a, b):
 
 
 def main(argv):
+    rows = [f for f in free.FLOWS if f != "mixing_r03"]        # r = 0.3 is a verification case, not a row
     workers = int(os.environ.get("B1D_WORKERS", "3"))
     fresh = os.environ.get("UNIFY_FRESH") == "1"
     done = {} if fresh or not CACHE.exists() else json.loads(CACHE.read_text())
-    jobs = [(f, m, mult) for f in free.FLOWS for m in MODELS for mult in (1.0, 10.0)]
+    jobs = [(f, m, mult) for f in rows for m in MODELS for mult in (1.0, 10.0)]
     todo = [j for j in jobs if "|".join(map(str, j)) not in done]
     with Pool(workers) as pool:
         for job, res in pool.imap_unordered(one_start, todo):
@@ -63,7 +65,7 @@ def main(argv):
             print(f"# {job[0]} {job[1]} start x{job[2]:g}: {res['status']} ({res['sec']:.0f} s)",
                   file=sys.stderr, flush=True)
     print(f"B1D free shear, SPEC section 4; limit {LIMIT:g} relative; changes are |dS/S| (S is not printed)")
-    for flow in free.FLOWS:
+    for flow in rows:
         for model in MODELS:
             a, b = (done[f"{flow}|{model}|{mult}"] for mult in (1.0, 10.0))
             status = combine(a, b)

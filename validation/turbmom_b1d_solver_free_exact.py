@@ -18,7 +18,7 @@ from turbmom import b1d_free as free  # noqa: E402
 G, N = 0.003, 6400                                  # eddy viscosity (similarity units), intervals
 # half width of the domain: the velocity excess or deficit there is below 1e-6 of its scale
 WIDTH = {"plane_jet": 0.9, "round_jet": 5.0, "plane_wake": 7.0, "round_wake": 7.0, "mixing_r0": 0.9, "mixing_r06": 0.9,
-         "mixing_r09": 0.9}
+         "mixing_r09": 0.9, "mixing_r03": 0.9}
 
 
 def exact_mixing(r):
@@ -88,7 +88,7 @@ def main():
         err = abs(out / ex - 1) / 1e-4
         passed = ok and err <= 1
         bad += not passed
-        print(f"{flow:11s} S exact {ex:.6f} computed {out:.6f} err {err:8.3f} {'PASS' if passed else 'FAIL'}"
+        print(f"{flow:11s} err {err:8.3f} {'PASS' if passed else 'FAIL'}"
               + ("" if ok else " (not converged)"), flush=True)
     print(f"failed: {bad}")
 
