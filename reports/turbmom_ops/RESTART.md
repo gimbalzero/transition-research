@@ -10,7 +10,7 @@ Order:
 5. P87c blind separated rows (owner's go).
 
 Paused: the 3-D bump runs and the D89 duct implementation. D89 (principle-pt2q) stays FROZEN at f521ae8 for later. Survey of 3-D flows: `survey_3d_flows_2026-12-20.md`.
-Open owner question: one k-ω ZPG rerun in v8 at a 60000-iteration cap.
+Owner decision 2026-12-21: one k-ω ZPG rerun in v8 at a 60000-iteration cap, declared on the v8 branch before it runs; G2 only if G1 converges; a second failure is recorded as unconverged, no further retry.
 
 **2026-12-18 22:35 UTC: helper claude/harness-fixes-1218.** Architecture docs follow today's owner decisions (frozen set, SU2 solver of record, 1-D/2-D/3-D, second opinion removed). Judge AUDIT of F8 and of the v6 scoring change: both UPHELD WITH LIMITS (judge/f8_convention_audit.md, judge/v6_scoring_audit.md); text fixes applied, scorer unchanged. Owed to the coordinator (scorer side): owner_switch has no end condition if the R116 replay fails; tests/test_progress.py 5 failures; planner.md labels v6 as 'reading of Result 113'; progress.py text 'corrected inflow ... for every model' (K columns are F8-off); bar does not separate calibration rows. Prior art D85 part A: N2 (Baldwin–Lomax is the published field-quantity form). Fifteenth strategy review written.
 
