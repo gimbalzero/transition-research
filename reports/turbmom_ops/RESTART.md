@@ -1,5 +1,17 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+**2026-12-21 04:50 UTC: owner decision, 2-D fully benchmarked before any 3-D.**
+
+Order:
+1. SU2 baselines reproduce NASA TMR in 2-D: flat plate (done), 2-D bump (gate running), hump and NACA 4412 (helper `claude/3d-baselines`, plan first).
+2. rans2d vs SU2 flat-plate gap (12.9%) explained (helper `claude/pt2-implement`).
+3. PT2 SU2 vs 1-D march gap on the plate (−2.9%, 12.8% near the inlet) explained.
+4. v8: every 2-D row re-scored in SU2.
+5. P87c blind separated rows (owner's go).
+
+Paused: the 3-D bump runs and the D89 duct implementation. D89 (principle-pt2q) stays FROZEN at f521ae8 for later. Survey of 3-D flows: `survey_3d_flows_2026-12-20.md`.
+Open owner question: one k-ω ZPG rerun in v8 at a 60000-iteration cap.
+
 **2026-12-18 22:35 UTC: helper claude/harness-fixes-1218.** Architecture docs follow today's owner decisions (frozen set, SU2 solver of record, 1-D/2-D/3-D, second opinion removed). Judge AUDIT of F8 and of the v6 scoring change: both UPHELD WITH LIMITS (judge/f8_convention_audit.md, judge/v6_scoring_audit.md); text fixes applied, scorer unchanged. Owed to the coordinator (scorer side): owner_switch has no end condition if the R116 replay fails; tests/test_progress.py 5 failures; planner.md labels v6 as 'reading of Result 113'; progress.py text 'corrected inflow ... for every model' (K columns are F8-off); bar does not separate calibration rows. Prior art D85 part A: N2 (Baldwin–Lomax is the published field-quantity form). Fifteenth strategy review written.
 
 **2026-12-20 17:25 UTC: owner setting on models; D87 and R119 merged.**
