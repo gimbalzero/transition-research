@@ -1,6 +1,7 @@
 # B1D: a complete benchmark of one-dimensional turbulent flows (design, revision 5)
 
-Status: **DRAFT rev5 for judge GATE.**
+Status: **FROZEN WITH LIMITS** (judge GATE on rev5 at c47d98e, `judge/b1d_design_gate_rev5.md`; referee pending). The
+rules text is unchanged from c47d98e except the readings fixed in section 16.
 - Draft 1 (766745d) and rev1-rev4 (b83e48b, bd8197d, 2e6a64e, e31cbc6) were ruled NOT FROZEN
   (`judge/b1d_design_gate.md`, `_rev1.md` ... `_rev4.md`). The findings are answered in sections 11-15.
 - Owner orders:
@@ -99,7 +100,7 @@ the previous one leaves:
 | F1 | annulus, axial | rows: `annulus_dns` (axial cases; q = radius ratio, Re grouped by the 10% rule); band-only: `annulus_wang2026` | C_f inner, C_f outer | integrals only |
 | F2 shear-driven | plane Couette | rows: `couette_dns`; band-only: `couette_dns_lee_moser2018` | C_f | |
 | F2 | Couette-Poiseuille | rows, each data set its own quantity group: `couette_poiseuille_kkh` (both walls), `_corenflos` (both walls), `_cpqs` (Coleman 2017 code C files: the FPG wall), `_cheng2023` (only rows the source labels DNS: laminar, incipient, WRLES and WMLES rows excluded); band-only: `couette_poiseuille` (Coleman 2017 Table 1, the same reference as `_cpqs`); **zero-stress rule:** a wall quantity the source designs or reports as zero (Coleman's APG wall; Corenflos' intermediate moving wall with dU/dy ≈ 0) is not a row, because a fractional band is undefined there | Re_τ (or u_τ) on each wall | KKH moving wall included |
-| F3 rotation and curvature | spanwise-rotating channel | `rotating_channel_dns` (Ro > 0; step 6) | Re_τ on unstable wall, on stable wall | |
+| F3 rotation and curvature | spanwise-rotating channel | `rotating_channel_dns` (Ro > 0; step 1) | Re_τ on unstable wall, on stable wall | |
 | F3 | axially rotating pipe | `rotating_pipe_dns` (`summary_all_cases.dat`) | λ from the authors' file values (column 12), rows with N > 0 only; grouped by nominal Re_τ0 (column 2); q = N | N = 0 is the plain pipe and is not a row here |
 | F3 | curved channel (incl. azimuthal annulus) | rows: `curved_channel_dns` (Porpora 2026 stats files: C_f from the wall rows, not the README's rounded table); band-only: Soldati 2025 table in the same directory, `annulus_dns` (azimuthal) | C_f convex, C_f concave | Dean cells averaged by the reference |
 | F4 transpiration | blowing/suction channel | `channel_injection_suction` | C_f blowing wall, C_f suction wall | one case |
@@ -411,3 +412,27 @@ papers go in `papers.md`, and their PDFs go to Drive when lawful.
 | P3 | transitional-roughness plan | added to section 9 |
 | P4 | `_cpqs` input P | the tabulated input (Table 1) |
 | P5 | which Re | the source's input Re (Re_b for the rotating channel) |
+
+## 16. Freeze record (judge GATE rev5: FROZEN WITH LIMITS)
+
+Readings fixed at the freeze, each the judge's reading. No row the judge derived changes.
+
+- **N1, annulus.** q = α = r_i/r_o. The stage-two gate confirms that `rows.json` uses α.
+- **N2.** "(Ro > 0; step 6)" in the F3 table means step 1.
+- **N3.** If fewer candidates than targets remain, all candidates are kept.
+- **N4.** The rotating pipe is grouped by nominal Re_τ0, as the table says. It gives the same groups and the same
+  winner as grouping by Re_b.
+
+**Limits (from the judge, carried into every B1D report):**
+- not blind;
+- floors were written knowing the S-A and k-ω 2006 v7 outcomes;
+- F7 and F5-transitional have no rows until their own plans are gated;
+- the row list needs its own GATE;
+- no SU2 path is claimed before feasibility smokes (a)-(c).
+
+**Row lists the judge derived by hand,** for checking `b1d_rows.py`:
+- rotating channel: Re_b 30000/31600, Ro 0.45, 0.9, 1.2, 1.5, 2.1, 2.7;
+- curved channel: Re_b 87000, R 3, 6, 10, 20, 40.5;
+- rotating pipe: Re_τ0 3020, N 0.25-4;
+- Superpipe: surveys 4, 8, 11, 14, 18, 21;
+- Cheng: Re 4000 and 6000.
