@@ -1,6 +1,7 @@
 # B1D: a complete benchmark of one-dimensional turbulent flows (design, revision 5)
 
-Status: **FROZEN WITH LIMITS** (judge GATE on rev5 at c47d98e, `judge/b1d_design_gate_rev5.md`; referee pending). The
+Status: **FROZEN WITH LIMITS** (judge GATE on rev5 at c47d98e, `judge/b1d_design_gate_rev5.md`; referee CONCUR WITH
+ADDITIONS, `referee/b1d_design.md`; amendment 1 in section 17, gated with the row list). The
 rules text is unchanged from c47d98e except the readings fixed in section 16.
 - Draft 1 (766745d) and rev1-rev4 (b83e48b, bd8197d, 2e6a64e, e31cbc6) were ruled NOT FROZEN
   (`judge/b1d_design_gate.md`, `_rev1.md` ... `_rev4.md`). The findings are answered in sections 11-15.
@@ -436,3 +437,32 @@ Readings fixed at the freeze, each the judge's reading. No row the judge derived
 - rotating pipe: Re_τ0 3020, N 0.25-4;
 - Superpipe: surveys 4, 8, 11, 14, 18, 21;
 - Cheng: Re 4000 and 6000.
+
+**Referee additions (CONCUR WITH ADDITIONS, `referee/b1d_design.md`):**
+- **R1.** No B1D score may be recorded until the scored run is fixed in a committed, gated file: its dimension, its
+  grid, and the rule when a tolerance fails. This is amendment 1, section 17.
+- **R2.** The Re_τ and u_τ floor (1%) is inconsistent with the U_b⁺/C_f argument: Re_τ ∝ C_f^½, so it equals 2% on
+  C_f. It is corrected in amendment 1, before any model has run on a B1D row. Until amendment 1 is gated, this note
+  stands beside every F2 and F3 score.
+- **R3.** B1D may not be called complete. Its headline (integrals, wall-bounded families, F7 and F5 out) may not stand
+  for 1-D momentum transport as a whole. B1D does not replace the v7 bar for our rules until they are scored on it.
+
+## 17. Amendment 1 (drafted 2026-12-21 after the referee; to be gated together with `rows.json`, before any model run)
+
+**A1.1 The scored number.**
+- **Which run is scored.** A row's scored value is SU2 2-D on grid G2.
+- **Grid convergence.** G1 and G2 must agree within min(2%, w/2), with w the row's band half-width, in the row's own
+  units. If they do not, a G3 is run, refined by the same factor. G2 and G3 must then agree within min(2%, w/2), and
+  G3 is scored. If they still do not, the row is "unconverged" and counts as fail.
+- **3-D consistency.** The 3-D extrusion on G1 must reproduce the 2-D G1 value within 0.5%. If it does not, the row is
+  flagged "3-D mismatch", counts as fail, and is reported as a finding.
+- **In-house cross-check.** An in-house 1-D value more than 0.5% from SU2 is a finding to diagnose. It never replaces
+  the SU2 value.
+
+**A1.2 Floor correction.**
+- Re_τ and u_τ on a wall (DNS): **0.5%**, which is consistent with C_f 1% because Re_τ ∝ C_f^½.
+- Experiment: **1%**.
+- The C_f and λ floors are unchanged. Set before any model has run on any B1D row.
+
+**A1.3 Naming.** Reports call B1D "the B1D 1-D benchmark, v1", never "complete". The headline is labelled "wall-bounded
+integrals (F1-F4, F6, F8)" while F5 and F7 are out.
