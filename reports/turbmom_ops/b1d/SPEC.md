@@ -160,3 +160,12 @@ sink flow; the judge audits them before the first score.
 3. **Bands.** All 108 are floors we chose; 92 primary papers were not read for a stated uncertainty. Whether to replace
    the floors by the sources' own uncertainties is the owner's decision, and it is settled before any reference model is
    scored, so that no band can be moved after seeing a score.
+4. **The four supersonic channel targets are wrong and must be replaced.** `rows.json` takes C_f from the header of each
+   source file. The friction computed from the same file's profile, 2τ_w/(ρ_b u_b²), is 1.28 times the header value for
+   CH15A, CH15B and CH15C and 0.71 times for CH3. The three pipe headers agree with their profiles within 0.1%, so the
+   two flows are now graded on different definitions. The channel header's definition is unknown (paper not read).
+   Proposed centres, on the pipe's definition: 0.00779, 0.00640, 0.00535 and 0.00700. Found by the 1-D solver helper
+   and recomputed by the coordinator on 2026-12-21. **No supersonic channel row may be scored until this is fixed in
+   `tools/b1d_rows.py` and judged.**
+5. **Range of Wilcox's roughness condition.** It is stated up to k_s⁺ of about 400; the Nikuradse rows go to about 3000.
+   The k-ω result there is an extrapolation and is labelled so.

@@ -15,7 +15,7 @@ Nothing here can change a 1-D score.
 |---|---|---|
 | SU2 slabs and 3-D checks, S-A / k-ω / SST on F1, F2, F6 | `claude/b1d-su2-f1f2f6` | stopping; k-ω and SST not settled on the mesh; the supersonic 3-D runs seen were 5-18% below 2-D and look unconverged |
 | SU2 patches: Coriolis, transpiration wall | `claude/b1d-su2-patches` (829d47f) | done; main check script not yet replayed by the coordinator |
-| SU2 setups: rotating pipe, curved channel, sink flow | `claude/b1d-su2-setups` | stopping |
+| SU2 setups: rotating pipe, curved channel, sink flow | `claude/b1d-su2-setups` (c15a87c) | stopped at the start; no setup ready, no patch written; handover on the branch |
 | CFL3D, second code | `reports/turbmom_ops/cfl3d/` | flat plate and laminar channel verified |
 | CFL3D turbulent channel | `cfl3d_channel_unreviewed/` | stopped part-way, scripts only, unreviewed; no number may be quoted |
 | SU2 wall rows (v8) | `claude/v8-su2-wall-rows` (32491c5) | paused; restart note on the branch |
