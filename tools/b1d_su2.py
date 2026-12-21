@@ -586,7 +586,7 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
                         max(abs(out[k] / prev[k] - 1) for k in out if k.startswith("tau_") and abs(prev[k]) > 1e-14))
         log(f"  [{sp['id']} {model} G{level} {dim}d] chunk {ic}: Ub {out['ub']:.8g} G {Gc:.8g} " +
             " ".join(f"{k} {v:.6g}" for k, v in out.items() if k.startswith("tau_")) + f" drift {drift}")
-        ok_ub = (ub_t is None) or abs(ratio - 1.0) < 2e-5
+        ok_ub = (ub_t is None) or abs(ratio - 1.0) < 5e-4      # target flow rate to 0.05% (A2.3 asks 0.1% for F6)
         drifts.append(drift)
         est = None
         if drift is not None and len(drifts) >= 3 and drifts[-2]:
@@ -595,7 +595,7 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
         if drift is not None and ok_ub and (drift < tol / 5.0 or (drift < 1e-4 and est is not None and est < tol)):
             break
         if ub_t is not None and sp["theta"] is None:
-            Gc = Gc * ratio ** 1.6        # U_b ~ G^0.55
+            Gc = Gc * ratio ** 1.0        # U_b ~ G^0.55: gain 1 keeps the loop monotone (1.6 oscillated by +-0.2%)
         prev = out
     else:
         out["unconverged"] = True
