@@ -5,7 +5,7 @@ iterations on the SA model that read s/iteration and memory and nothing else (th
 files are in `data/tmr_bump3d/` (README: citation, URLs, checksums).
 
 ## 0. Revision after the judge GATE of commit 0cbf168 (reports/turbmom_ops/judge/3d_baselines_plan_gate.md)
-All 8 required changes are made in this revision; they are marked "(R1)" ... "(R8)" below. Still true: no scored run exists.
+Revision 1 made the 8 required changes of the first gate (marks "(R1)" ... "(R8)"); revision 2 (after `judge/3d_baselines_plan_gate_rev1.md`) makes the five changes of the re-gate (marks "(G1)" ... "(G5)"). Still true: no scored run exists.
 
 **Overall statement (R1).** "SU2 reproduces the TMR 3DB baselines" is claimed if and only if SA AND Wilcox2006-klim-m
 (the owner's baselines) each pass all four quantities of section 6 at BOTH L9 and L17, from iteratively converged runs
@@ -48,7 +48,7 @@ switched off is allowed as a diagnostic, labelled as such (not scored).
 
 Numerics as `tools/su2_tmr_run.py` (the TMR flat plate, already reproduced there): Roe, MUSCL without limiter on the
 mean flow, first-order upwind turbulence, implicit Euler, weighted least squares gradients; here `LINEAR_SOLVER_ITER= 8`
-(measured: 3x cheaper per iteration; the residual agrees with the 25-iteration setting to about three digits for the
+(a numerical choice, measured 3x cheaper per iteration; the residual agrees with the 25-iteration setting to about three digits for the
 first three iterations and then differs, so this is a numerical choice, not an equivalence; logs in
 `reports/turbmom_ops/solver_audit/su2_bump3d_runs/cost/`). CFL starts at 50 (the driver default) and is raised only if
 the run is stable; every CFL used is logged and the frozen criteria below do not depend on it. SU2 build:
@@ -75,7 +75,11 @@ coordinator asks after L9 and L17 are done. The finest published grid (65x705x32
 Chunks of 500 iterations from uniform free stream, restart between chunks. A run is converged when, over the last 500
 iterations, C_D, C_L and C_D,v each change by less than 1e-6 relative, i.e. |q(n) - q(n-500)| / |q(n)| < 1e-6 (q at
 iteration n over its value 500 iterations earlier), AND rms[Rho] is at least 6 orders below its peak. A run that
-reaches the cap without this is "iteratively unconverged": its last value and drift are reported, it is NOT scored
+reaches the cap, diverges or produces NaN may be retried (G1), at most 3 attempts per model and level, in this fixed
+order: (1) CFL 50, LINEAR_SOLVER_ITER 8; (2) CFL 20, LINEAR_SOLVER_ITER 8; (3) CFL 10, LINEAR_SOLVER_ITER 25. Each
+attempt restarts from uniform free stream, all attempts are logged in the run summary, and the first attempt that meets
+the criterion is the one scored (no choosing among converged attempts by their values). A run that fails all three, or
+that reaches the cap without this, is "iteratively unconverged": its last value and drift are reported, it is NOT scored
 against the bands, and that model and level count as NOT VERIFIED (so the overall statement of section 0 fails). Residual history, C_D and C_L per
 chunk are committed (`reports/turbmom_ops/solver_audit/su2_bump3d_runs/`).
 
@@ -90,16 +94,19 @@ m = mean of the CFL3D and FUN3D values of that model on that level, s = |CFL3D -
 |q_SU2 - m| <= max(s, f_q |m|), with f = 1% for C_D, 1.5% for C_D,v, 1.5% for C_L and 3% for C_D,p
 (the larger of the published code-to-code gap and a floor). The model passes a level if all four quantities pass.
 **The floors were chosen (R7) after the published gaps were seen** (L17 SA gaps: C_D 0.83%, C_D,v 1.7%, C_L 0.8%, C_D,p
-2.9%) and before any SU2 value of this plan exists; each is just above the L17 gap of the three models and is the width
-one would call code-to-code agreement for that quantity: C_D 1% (gaps 0.5-1.0%), C_L 1.5% (0.8-2.2% for SST), C_D,v
-1.5% (0.0-1.7%), C_D,p 3% (2.9-3.1%, a difference of two large numbers on a nearly cancelling split, hence the widest).
+2.9%) and before any SU2 value of this plan exists; each is the width one would call code-to-code agreement for that quantity, and
+the floor is only a floor because the criterion uses max(gap, floor) (G5). L17 gaps of the three models (SA/SST/W06):
+C_D 0.8/1.0/0.5% against floor 1%; C_L 0.8/2.2/1.2% against 1.5%; C_D,v 1.7/1.9/0.1% against 1.5%; C_D,p 3.0/3.1/2.9%
+against 3%. For SST the L17 gaps of C_L, C_D,v and C_D,p exceed the floors, so there the published gap, not the floor,
+sets the band; the floors bind only where the two codes happen to agree closely (C_D, and W06 C_D,v).
 They are limitations of the plan, not derived numbers. Discrimination (judge): C_L and C_D,p bands do not separate the
 three models at either level, and C_D,v does not separate SA from SST at L17; only C_D (and C_D,v at L9) does. The bands
 are tight enough to reject a solution one grid level off (SA L33 C_D is 6.7% from the L17 mean).
 Quantity definitions: C_D and C_L are the SU2 wall-marker forces over reference area 1.5 (drag along x, lift along z);
 C_D,v is the integral of the SU2 wall skin-friction vector (x component) over the wall using dual-cell areas
-(1/4 of each adjacent quad's area vector), C_D,p = C_D - C_D,v. Check: the same integration of the pressure must
-agree with C_D,p to 0.5% of C_D, or C_D,p is reported as "split unresolved".
+(1/4 of each adjacent quad's area vector), C_D,p = C_D - C_D,v. C_D,v is divided by the reference area 1.5 (G2), like C_D.
+Check: the same integration of the pressure must agree with C_D,p to 0.5% of C_D; if not, the split is "unresolved",
+C_D,p and C_D,v are NOT scored, and that model-level is NOT VERIFIED (strict reading: a pass needs all four quantities scored).
 Surface pressure (informational only, R3; it never enters the pass/fail statement and a miss is not a model verdict):
 SU2 L17 wall Cp at the viscous-wall nodes is compared with the published L33 Cp at the same (x, y) positions. Every
 L17 node is also an L33 node (the grids are nested, every second node). Matching is by coordinates, not index: each SU2
@@ -110,12 +117,14 @@ unweighted sum over nodes), the difference of the minimum Cp, and the location o
 slice, not used. Context for reading it: L17 vs L33 differ by the grid alone.
 
 ## 7. Grid check (honest statement of what is possible; exception recorded by the coordinator, R8)
-The owner's rule is two resolutions within 2%. For C_D and C_D,p this cannot hold on L9 and L17: the published CFL3D
-value of C_D falls 25% from L9 to L17 (and C_D,p by 65%). So the 2% rule is applied to the quantities that converge
-this fast (C_D,v, C_L at L17 vs L9 for each model: marked converged only if within 2%), and every other number is marked
-"grid-unconverged; verified against the published value on the same level" with the criterion above. A grid-sequence
-check (the SU2 difference L9 -> L17 against the published difference of the same model, within the same tolerance
-rule) and a Richardson estimate with L5, L9, L17 are reported beside it. If L33 is run, the 2% rule is tested on it too.
+The owner's rule is two resolutions within 2%. It cannot hold on L9 and L17 for the force coefficients: the published
+values move from L9 to L17 by C_D -25% (SA CFL3D), C_D,p -65%, C_L +4.6% (SA; SST +4.8%, W06 +4.7%) and C_D,v +0.3% (SA)
+but +2.2% to +4.4% for SST and W06. So (G3) every force number of this case, C_D, C_D,p, C_L and C_D,v alike, is labelled
+"same-grid code-to-code verification, grid-unconverged (2% rule not met)" unless the SU2 L9 -> L17 change of that quantity
+is itself within 2%, in which case it is marked converged by the 2% rule. The coordinator's recorded exception is asked
+to cover every quantity that fails the 2% rule, not only C_D and C_D,p. A grid-sequence check (the SU2 difference L9 -> L17
+against the published difference of the same model) and a Richardson estimate with L5, L9, L17 are reported beside it.
+If L33 is run, the 2% rule is tested on it too.
 
 ## 8. Outputs
 `validation/turbmom_su2_bump3d.py` plus `.log` (reads the committed run summaries, applies sections 5 and 6, prints the

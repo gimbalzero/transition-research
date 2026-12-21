@@ -45,7 +45,7 @@ def config(model, mesh, chunk, cfl, restart_in):
     c = c.replace("REYNOLDS_NUMBER= 5000000.0", "REYNOLDS_NUMBER= 3000000.0")
     c = c.replace("REF_AREA= 2.0", f"REF_AREA= {REF_AREA}")
     c = c.replace("MARKER_FAR= ( farfield )\n", "")
-    c = c.replace("LINEAR_SOLVER_ITER= 25", "LINEAR_SOLVER_ITER= 8")     # 3x cheaper per iteration, same residual history (measured)
+    c = c.replace("LINEAR_SOLVER_ITER= 25", "LINEAR_SOLVER_ITER= 8")     # 3x cheaper per iteration; residual equals the lin25 one for ~3 iterations only (cost/README.md); retries: plan section 4
     return c
 
 

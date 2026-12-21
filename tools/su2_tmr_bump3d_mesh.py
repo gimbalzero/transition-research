@@ -9,7 +9,7 @@ LEVEL is the number of spanwise points idim (5, 9, 17, 33, 65): the 3-D grid is 
 (Bump3d/Grids/make3d_bump.f90): i is spanwise (y = 0 down to -1 in idim-1 equal steps), j streamwise, k up (z);
 x(i,j,k) = x2d(j,k) + 0.3 sin^4(pi y) for 1 < j < jdim, z from the 2-D file.
 Boundaries follow the TMR neutral map file (grid17x177x81.nmf): k = 1 is the lower wall, viscous for
-j in [(jdim-1)/4+1, 3(jdim-1)/4+1] and symmetry elsewhere; k = kdim top and i = 1, i = idim sides are symmetry;
+the nodes with 0 <= x <= 1.5 of the 2-D grid (j = 25..65, 49..129, 97..257 of 89, 177, 353; 1-based) and symmetry elsewhere; k = kdim top and i = 1, i = idim sides are symmetry;
 j = 1 inflow, j = jdim outflow. SU2 markers: wall, symmetry, inlet, outlet.
 Hexahedra are SU2 type 12, boundary quadrilaterals type 9, boundary quads ordered with the outward normal.
 """
