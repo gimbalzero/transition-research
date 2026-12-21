@@ -34,6 +34,8 @@ N_MAX = 25600
 AMBIENT_LEVELS = 9                                                        # levels j = 0..8, or 0 to 8 reductions
 DOMAIN_MAX = {"free": 5, "sink": 2}                                       # the first domain and its doublings
 EPS = 1e-9                                                                # rounding slack on "inside" and "within"
+REFERENCES = {"S-A": "S-A (with f_t2)", "k-omega-2006": "k-omega 2006", "SST": "SST 1994"}   # SPEC section 7
+NO_FORM = "no defined form"
 F7_LABEL = "calibration flows for S-A (unverified), k-ω 2006 and principle-c1; SST not known"
 NO_DATA_CLASSES = "heated, stratified, Ekman, oscillating, Taylor-Couette"
 REPORTED_ELSEWHERE = "homogeneous shear, strain and rotation, isotropic decay"
@@ -185,6 +187,14 @@ def check_ambient_null(start, where):
             raise Refused(f"{where}.ambient_null: a non-zero ambient {q} needs the ambient sequence of SPEC section 4")
 
 
+def check_reaches(n, where):
+    """doubling from the starting grid must arrive at N_MAX (both counted in intervals, as in the solver)."""
+    times, rest = divmod(N_MAX, n)
+    if rest or times & (times - 1):
+        raise Refused(f"{where}: a grid of {n} intervals cannot reach {N_MAX} by doubling, so SPEC's finest grid "
+                      "cannot be tried")
+
+
 def domain_settled(start, row, siblings, where):
     """True: the last doubling changes nothing.  False: every allowed doubling was made and it still does.  A
     sequence that stops earlier, or goes on after it settled, is not the procedure and is refused."""
@@ -220,6 +230,8 @@ def start_state(start, row, siblings, where):
         for v in values:
             _number(v, f"{where}.values")
     value = values[1] if values else None
+    if start.get("ambient_null") is not None:              # whatever became of the start
+        check_ambient_null(start, where)
 
     def done(state, reason=""):
         if state != start["status"]:
@@ -234,18 +246,20 @@ def start_state(start, row, siblings, where):
 
     why_not = start.get("cannot_run")
     if why_not is not None:
-        if why_not != "no defined form":
+        if why_not != NO_FORM:
             raise Refused(f"{where}.cannot_run: only 'no defined form'; an ambient sequence that does not settle is "
                           "worked out from ambient_sequence")
         value = None
         return done("cannot run", why_not)
     if not start["iteration_converged"]:
         grid, attempts = start.get("grid"), start.get("attempts")
+        if type(grid) is int and 0 < grid <= N_MAX:
+            check_reaches(grid, where)
         if not (type(grid) is int and 0 < grid <= N_MAX and isinstance(attempts, list) and attempts
                 and all(isinstance(a, str) and a for a in attempts)):
-            raise Refused(f"{where}: an iteration that did not converge is recorded with grid (points, up to "
+            raise Refused(f"{where}: an iteration that did not converge is recorded with grid (intervals, up to "
                           f"{N_MAX}) and attempts (what was tried, a list of strings)")
-        return done("unconverged", f"the iteration did not converge on {grid} points; tried: {', '.join(attempts)}")
+        return done("unconverged", f"the iteration did not converge on {grid} intervals; tried: {', '.join(attempts)}")
 
     if kind != "wall":
         if "ambient_sequence" not in start:
@@ -280,13 +294,14 @@ def start_state(start, row, siblings, where):
     if grids[1] != 2 * grids[0]:
         raise Refused(f"{where}.grids: step 2 is on n and 2n points")
     if grids[1] > N_MAX:
-        raise Refused(f"{where}.grids: the finest grid is {N_MAX} points")
+        raise Refused(f"{where}.grids: the finest grid is {N_MAX} intervals")
+    check_reaches(grids[1], where)
     nut = _number(start["nut_max"], f"{where}.nut_max")
     lim = step2_limit(row, value)
     if not _within(values[1] - values[0], lim):
         if grids[1] < N_MAX:
-            raise Refused(f"{where}: step 2 is not met on {grids[1]} points and the doubling stopped below {N_MAX}")
-        return done("unconverged", f"step 2 is not met on the finest grid, {N_MAX} points")
+            raise Refused(f"{where}: step 2 is not met on {grids[1]} intervals and the doubling stopped below {N_MAX}")
+        return done("unconverged", f"step 2 is not met on the finest grid, {N_MAX} intervals")
 
     need("value_tight", "tol", "tol_tight")
     tight, tol, tol_tight = (_number(start[k], f"{where}.{k}") for k in ("value_tight", "tol", "tol_tight"))
@@ -317,10 +332,10 @@ def solve_state(starts, row, value_pair):
 
 
 def row_state(answer, row, siblings, where):
-    """(state, value, printed values of both starts, reasons) of one answered row."""
+    """(state, value, printed values of both starts, reasons, no defined form) of one answered row."""
     names = solve_names(row)
     _keys(answer["solves"], f"{where}.solves", names)
-    per_solve, raw = {}, {}
+    per_solve, raw, no_form = {}, {}, False
     for name in names:
         solve = answer["solves"][name]
         _keys(solve, f"{where}.solves.{name}", ("starts",))
@@ -329,6 +344,10 @@ def row_state(answer, row, siblings, where):
                 [s.get("start") if isinstance(s, dict) else None for s in starts] == [1, 2]):
             raise Refused(f"{where}.solves.{name}: two starts are expected, start 1 and start 2 in that order")
         got = [start_state(s, row, siblings, f"{where}.solves.{name}.start{i + 1}") for i, s in enumerate(starts)]
+        declared = [s.get("cannot_run") == NO_FORM for s in starts]
+        if any(declared) and not all(declared):
+            raise Refused(f"{where}.solves.{name}: {NO_FORM!r} is declared by both starts or by neither")
+        no_form = no_form or all(declared)
         per_solve[name] = (solve_state(got, row, [g[1] for g in got]), got)
         raw[name] = starts
 
@@ -348,9 +367,11 @@ def row_state(answer, row, siblings, where):
         have = all(per_solve[n][1][i][1] is not None for n in names)
         both.append(combine(i, 1) if have else None)
 
+    if no_form:                                            # the rule has no form here: nothing else can decide
+        return "cannot run", None, both, reasons, no_form
     for state in ("unconverged", "cannot run", "not unique", "laminar"):
         if state in states:
-            return state, None, both, reasons
+            return state, None, both, reasons, no_form
 
     if names != ("main",):                                 # the scored difference meets steps 2 to 4 as well
         lim = step2_limit(row, row["value_centre"])
@@ -359,12 +380,12 @@ def row_state(answer, row, siblings, where):
                 if min(raw[n][i]["grids"][1] for n in names) < N_MAX:
                     raise Refused(f"{where}: Delta U+ differs between the two grids by more than the limit and the "
                                   f"doubling stopped below {N_MAX}")
-                return "unconverged", None, both, reasons + ["step 2: Delta U+ differs between the grids"]
+                return "unconverged", None, both, reasons + ["step 2: Delta U+ differs between the grids"], no_form
             if not abs(combine(i) - combine(i, 1)) < lim / 10 * (1 - EPS):
-                return "unconverged", None, both, reasons + ["step 3: Delta U+ moves at the tighter tolerance"]
+                return "unconverged", None, both, reasons + ["step 3: Delta U+ moves at the tighter tolerance"], no_form
         if not _within(both[1] - both[0], lim):
-            return "not unique", None, both, reasons + ["the two starts give different Delta U+"]
-    return "turbulent", both[0], both, reasons
+            return "not unique", None, both, reasons + ["the two starts give different Delta U+"], no_form
+    return "turbulent", both[0], both, reasons, no_form
 
 
 def signed_error(row, value):
@@ -402,6 +423,8 @@ def check_side(side, row, where):
                 raise Refused(f"{where}.{key}: a list is expected")
             for i, p in enumerate(val):
                 _keys(p, f"{where}.{key}[{i}]", ("wall", "window", "rms"))
+                if not (isinstance(p["wall"], str) and isinstance(p["window"], str)):
+                    raise Refused(f"{where}.{key}[{i}]: wall and window are strings")
                 _number(p["rms"], f"{where}.{key}[{i}].rms")
                 for t in row.get("t2") or []:
                     if t["wall"] == p["wall"] and (t.get(p["window"]) or {}).get("skipped"):
@@ -445,10 +468,12 @@ def evaluate(doc, rows):
     keys = {k for r in rows.values() for k in r["cal"]}
     columns = {}
     for name, col in doc["columns"].items():
-        _keys(col, f"columns.{name}", ("cal_key",), ("wilcox_rough_condition", "section8"))
-        if col["cal_key"] is not None and col["cal_key"] not in keys:
+        _keys(col, f"columns.{name}", ("cal_key", "reference"), ("wilcox_rough_condition", "section8"))
+        if col["reference"] is not None and col["reference"] not in list(REFERENCES):
+            raise Refused(f"columns.{name}.reference: null or one of {list(REFERENCES)}")
+        if col["cal_key"] is not None and col["cal_key"] not in sorted(keys):
             raise Refused(f"columns.{name}.cal_key: null or one of {sorted(keys)}")
-        columns[name] = dict(cal_key=col["cal_key"], wilcox=bool(col.get("wilcox_rough_condition", False)),
+        columns[name] = dict(cal_key=col["cal_key"], reference=col["reference"], wilcox=bool(col.get("wilcox_rough_condition", False)),
                              section8=check_section8(col.get("section8", {}), {r["flow"] for r in rows.values()},
                                                      f"columns.{name}.section8"),
                              provenance=[])
@@ -466,6 +491,8 @@ def evaluate(doc, rows):
         _keys(a, where, ("row_id", "column", "inputs", "status", "single_code", "provenance", "solves"),
               ("second_code", "side"))
         rid, col = a["row_id"], a["column"]
+        if not (isinstance(rid, str) and isinstance(col, str)):
+            raise Refused(f"{where}: row_id and column are strings")
         if rid not in rows:
             raise Refused(f"{where}: unknown row id {rid!r}")
         if col not in columns:
@@ -487,7 +514,7 @@ def evaluate(doc, rows):
             raise Refused(f"{where}: unknown status {a['status']!r}")
 
         siblings = sink.get(row["case_inputs"]["K"]) if row["flow_kind"] == "sink" else None
-        state, value, both, reasons = row_state(a, row, siblings, where)
+        state, value, both, reasons, no_form = row_state(a, row, siblings, where)
         if state != a["status"]:
             raise Refused(f"{where}: the answers say {a['status']!r}, the numbers give {state!r}"
                           + (f" ({'; '.join(reasons)})" if reasons else ""))
@@ -510,6 +537,7 @@ def evaluate(doc, rows):
         check_side(side, row, f"{where}.side")
 
         res = dict(state=state, value=value, starts=both, reasons=reasons, error=None, near=False,
+                   no_form=no_form, worked_out=None,
                    single_code=a["single_code"], side=side, straddle=False,
                    ambient=sorted({t["ambient_null"]["reason"] for v in a["solves"].values() for t in v["starts"]
                                    if t.get("ambient_null") is not None}))
@@ -527,18 +555,23 @@ def evaluate(doc, rows):
 
     # SPEC section 8, "before a row is scored"
     agrees = lambda d: abs(d) <= 1e-3 * (1 + EPS)
-    covered = {flow for (flow, _), d in second.items() if agrees(d)}
+    covered = {flow for (flow, col), d in second.items()
+               if agrees(d) and passed_section8(columns[col]["section8"], flow)}
     for (rid, col), res in results.items():
+        if res["no_form"]:                                 # checks that cannot exist cannot be passed: it fails
+            res["reasons"] = res["reasons"] or [NO_FORM]
+            continue
         flow, why = rows[rid]["flow"], []
         if not passed_section8(columns[col]["section8"], flow):
-            why.append("checks 1 and 2 of SPEC section 8 have not both passed for this flow and column")
+            why.append("check not passed: checks 1 and 2 of SPEC section 8 for this flow and column")
         if (flow, col) in second and not agrees(second[flow, col]):
-            why.append("the two codes differ by more than 0.1% (SPEC section 8)")
+            why.append("codes disagree: by more than 0.1% (SPEC section 8)")
         if flow not in covered:
-            why.append("no column has an agreeing second code on this flow (SPEC section 8)")
+            why.append("check not passed: no column that passed checks 1 and 2 has an agreeing second code on this "
+                       "flow (SPEC section 8)")
         if why:
-            res.update(status="not run", value=None, error=None, near=False, straddle=False,
-                       reasons=res["reasons"] + why)
+            res.update(worked_out=res["status"], status="not run", value=None, error=None, near=False,
+                       straddle=False, reasons=why + res["reasons"])
     return columns, results
 
 
@@ -733,10 +766,10 @@ def build(doc, rows=None, answers_sha=None):
         marks = []
         if r is None:
             out.update(status="not run", value=None, starts=[None, None], error=None, near=False, single_code=False,
-                       side={}, reasons=[])
+                       side={}, reasons=["no answer given"], worked_out=None)
         else:
             out.update({k: r[k] for k in ("status", "value", "starts", "error", "near", "single_code", "side",
-                                          "reasons")})
+                                          "reasons", "worked_out")})
             if r["straddle"]:
                 marks.append("the two starts fall on different sides of the band")
         if out["near"]:
@@ -772,6 +805,7 @@ def build(doc, rows=None, answers_sha=None):
     return dict(
         invented=bool(doc.get("invented", False)), label=label_of(whole), columns=columns,
         left_out=s["headline"]["with F7"]["left_out"],
+        reference_absent=[v for k, v in REFERENCES.items() if k not in {c["reference"] for c in columns.values()}],
         sha256={**{p.name: sha256(p.read_bytes()) for p in ROW_FILES},
                 "answers": answers_sha or sha256(json.dumps(doc, sort_keys=True).encode()),
                 Path(__file__).name: sha256(Path(__file__).read_bytes())},
@@ -839,6 +873,7 @@ def render(result, rows=None):
     scored_ids = [r["row_id"] for r in rows.values() if r["scored"]]
     lines = [f"# B1D scores ({result['label']}){partial(result['left_out'])}", ""]
     hashes = "SHA-256: " + "; ".join(f"{k} {v}" for k, v in result["sha256"].items())
+    absent = "Reference columns of SPEC section 7 absent: " + (", ".join(result["reference_absent"]) or "none") + "."
     if result["invented"]:
         lines += ["**THE ANSWERS ARE INVENTED. This is a test of the scoring script, not a result for any model.**", ""]
     for c in cols:
@@ -849,7 +884,7 @@ def render(result, rows=None):
     def table(title, head, body, ids, label=None):
         lines.extend(["", f"## {title} ({label or result['label']})", ""] + _table(head, body) + [""])
         lines.extend(f"- {n}" for n in notes_for(rows, ids))
-        lines.extend(["", hashes])
+        lines.extend(["", absent, "", hashes])
 
     for name, h in result["headline"].items():
         if h["families"]:
@@ -917,7 +952,10 @@ def render(result, rows=None):
             for r in per[key]:
                 marks = "; ".join(r["marks"] + r["reasons"])
                 both = " / ".join(_num(x) for x in r["starts"])
-                body.append([r["row_id"], f"{r['centre']:.6g}", _band(r["band"], r["band_unit"]), r["status"],
+                status = r["status"]
+                if r["worked_out"]:
+                    status += f" (worked out: {r['worked_out']}, not scored)"
+                body.append([r["row_id"], f"{r['centre']:.6g}", _band(r["band"], r["band_unit"]), status,
                              _num(r["value"]), both, _err(r["error"], r["band_unit"]), marks,
                              _side(r["side"]) or "none given"])
             table(f"{title}: {c}", ["row", "centre", "band w", "status", "value", "start 1 / start 2",

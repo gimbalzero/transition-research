@@ -67,7 +67,8 @@ def checks(result="pass", flows=None):
 
 def doc(answers, columns=("made-up A",), cal=None):
     return json.loads(json.dumps(dict(format=S.FORMAT, invented=True,
-                                      columns={c: dict(cal_key=cal, section8=checks()) for c in columns},
+                                      columns={c: dict(cal_key=cal, reference=None, section8=checks())
+                                               for c in columns},
                                       answers=answers)))
 
 
@@ -258,6 +259,71 @@ def test_flow_with_no_second_code_in_any_column_is_not_run():
     one = [answer(r, column="made-up A") for r in F4] + [answer(r, column="made-up B", single=True) for r in F4]
     out = S.build(doc(one, columns=cols), ROWS)
     assert out["families"]["F4"]["made-up B"] == dict(score=1.0, single_code=True)
+
+
+def _no_form(rid, column):
+    s = [dict(start=k, status="cannot run", iteration_converged=True, cannot_run="no defined form") for k in (1, 2)]
+    a = answer(rid, column=column, status="cannot run", starts=s)
+    del a["second_code"]
+    return a
+
+
+def test_no_defined_form_fails_whatever_the_checks_say():
+    # "ours" passes every scored row outside F4: seven families at 1 and F4 at 0, (7 + 0) / 8 = 0.875.
+    answers = [_no_form(r, "ours") if r in F4 else answer(r, column="ours")
+               for r, row in ROWS.items() if row["scored"]]
+    d = doc(answers, columns=("ours",))
+    del d["columns"]["ours"]["section8"]["injection_suction"]                      # no check can exist for it
+    out = S.build(d, ROWS)
+    assert out["families"]["F4"]["ours"]["score"] == 0.0
+    assert out["headline"]["with F7"]["columns"]["ours"]["score"] == pytest.approx(0.875)
+    assert out["left_out"] == []
+    # one start cannot declare it alone
+    half = _no_form(F4[0], "ours")
+    half["solves"]["main"]["starts"][1] = start(2, F4[0], at(F4[0]))
+    refused([half], "both starts or by neither", columns=("ours",))
+
+
+def test_a_column_that_failed_the_checks_is_no_second_code_cover():
+    cols = ("made-up A", "made-up B")
+    d = doc([answer(r, column="made-up A") for r in F4] + [answer(r, column="made-up B", single=True) for r in F4],
+            columns=cols)
+    d["columns"]["made-up A"]["section8"]["injection_suction"]["laminar"]["result"] = "fail"
+    out = S.build(d, ROWS)
+    assert out["rows_passed"]["F4"]["made-up B"]["run"] == 0
+    row = next(r for r in out["rows"]["made-up B"]["rows"] if r["row_id"] == F4[0])
+    assert (row["status"], row["worked_out"]) == ("not run", "pass")
+    assert row["reasons"][0].startswith("check not passed")
+    assert "not run (worked out: pass, not scored)" in S.render(out, ROWS)
+    missing = next(r for r in out["rows"]["made-up B"]["rows"] if r["row_id"] == ANNULUS)
+    assert missing["reasons"] == ["no answer given"]
+
+
+def test_malformed_ambient_null_on_a_failed_iteration_is_refused():
+    for bad in ("fixed", 1, {"reason": "x"}, {"reason": "x", "k": 1.0, "omega": None}):
+        s = [dict(start=k, status="unconverged", iteration_converged=False, grid=400, attempts=["made-up"],
+                  ambient_sequence=None, ambient_null=bad) for k in (1, 2)]
+        refused([answer(SINK_RE, 690.0, status="unconverged", starts=s)], "ambient")
+
+
+def test_a_grid_that_cannot_reach_the_finest_is_refused():
+    v = at(ANNULUS)
+    s = [start(k, ANNULUS, v, grids=[300, 600]) for k in (1, 2)]
+    refused([answer(ANNULUS, v, starts=s)], "cannot reach 25600 by doubling")
+    for grids in ([25, 50], [12800, 25600]):
+        s = [start(k, ANNULUS, v, grids=grids) for k in (1, 2)]
+        assert result_of(answer(ANNULUS, v, starts=s))["status"] == "pass"
+
+
+def test_absent_reference_columns_are_named_and_change_nothing():
+    d = doc(_column("made-up A", {F4[0]: 0.0, F4[1]: 0.05}))
+    base = S.build(d, ROWS)
+    d["columns"]["made-up A"]["reference"] = "SST"
+    out = S.build(d, ROWS)
+    assert base["reference_absent"] == ["S-A (with f_t2)", "k-omega 2006", "SST 1994"]
+    assert out["reference_absent"] == ["S-A (with f_t2)", "k-omega 2006"]
+    assert out["families"] == base["families"] and out["rows"] == base["rows"]
+    assert "Reference columns of SPEC section 7 absent: S-A (with f_t2), k-omega 2006." in S.render(out, ROWS)
 
 
 def test_partial_and_the_families_left_out_are_named():

@@ -90,6 +90,7 @@ def made_up(rows):
             "made-up B": dict(cal_key="principle-c1"), "made-up C": dict(cal_key=None)}
     for name, col in cols.items():
         col["section8"] = checks(rows, name)
+        col["reference"] = None                             # no made-up column stands for a reference model
     return dict(format=S.FORMAT, invented=True, columns=cols, answers=answers)
 
 
