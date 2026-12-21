@@ -3,6 +3,38 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-21, about 08:45 UTC (twenty-fourth entry; covers 04:50 to now)
+
+1. **Movement.** The bar and the held-out score are unchanged.
+   - By owner order (05:07) every rule-side line is paused, and the work is the B1D 1-D benchmark with reference
+     models only.
+   - The design passed through five GATE rounds and was frozen with limits (87db9a9). The referee concurred with
+     additions.
+   - Amendments 1 and 2 were made. The row list was frozen with limits at ca4a844 (108 rows, 14 flows; bbabc92).
+   - Stage three (SU2 S-A, k-ω 2006 klim and SST-Vm on F1, F2, F6) is running. The SU2 build is verified on
+     laminar exact solutions to 0.07% or better (15afa7f).
+2. **Negatives in a row.**
+   - The SU2 smokes show that vanilla 8.5.0 cannot run the F3 rotating channel (absolute-frame wall velocity) or
+     F4 (no transpiration wall). It also cannot run a periodic axisymmetric pipe; the helper wrote patch 0003,
+     disclosed as deviation D1.
+   - The pipe 3-D wedge was changed to 1 cell with symmetry sides (D2).
+   - D1 and D2 change frozen §19 rules. Amendment 3 goes to the judge before any pipe or annulus score.
+3. **Due for change.**
+   - The B1D bands are 106/108 chosen floors, and 92 primaries were not read. Reading the DNS primaries' stated
+     uncertainties would turn floors into measured bands.
+   - The benchmark is not blind. No rule of ours can claim unseen rows on it.
+4. **The frame.**
+   - B1D replaces the v7 wall rows as the 1-D measuring stick once the reference columns are in.
+   - Our rules are scored on it only after the owner's go.
+5. **Recommendation.**
+   - Get the owner's decision on the SU2 patches for F3 rotating and F4, and on CFL3D. Without the patches those
+     two families stay out of the headline.
+   - Then judge amendment 3 when stage three reports.
+
+**Owner notice:** no rule has moved the bar or the held-out score for eleven reviews. This is known to the owner
+and is expected under the 1-D-first pause. Blocked: F3 rotating channel and F4 in vanilla SU2 (owner decision
+asked).
+
 ## 2026-12-21, about 04:50 UTC (twenty-third entry; covers 00:50 to now)
 
 1. **Movement.** The bar and held-out score are unchanged.
