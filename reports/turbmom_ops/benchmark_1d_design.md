@@ -1,8 +1,8 @@
-# B1D: a complete benchmark of one-dimensional turbulent flows (design, revision 3)
+# B1D: a complete benchmark of one-dimensional turbulent flows (design, revision 4)
 
-Status: **DRAFT rev3 for judge GATE.**
-- Draft 1 (766745d), rev1 (b83e48b) and rev2 (bd8197d) were ruled NOT FROZEN (`judge/b1d_design_gate.md`,
-  `_rev1.md`, `_rev2.md`). The findings are answered in sections 11, 12 and 13.
+Status: **DRAFT rev4 for judge GATE.**
+- Draft 1 (766745d), rev1 (b83e48b), rev2 (bd8197d) and rev3 (2e6a64e) were ruled NOT FROZEN
+  (`judge/b1d_design_gate.md`, `_rev1.md`, `_rev2.md`, `_rev3.md`). The findings are answered in sections 11-14.
 - Owner orders:
   - 2026-12-21 05:13: build a world-class 1-D benchmark, run the standard models on it, do not run our rules yet.
   - 2026-12-21 05:21: SST is a standard reference model.
@@ -65,21 +65,25 @@ been read by earlier scripts (section 5). Blindness comes only from sealed sets 
   Otherwise the row is not made.
 
 **Thinning (deterministic).** Each quantity keeps at most 6 rows, chosen in this order:
-1. **Duplicates.** Candidates that share every parameter value (repeat runs, the same survey listed twice, domain
-   or grid variants) are reduced to one: the one that comes first in file order.
+1. **Duplicates.** These are reduced to one, the one that comes first in file order:
+   - candidates that share every parameter value (repeat runs, the same survey listed twice, domain or grid
+     variants);
+   - files the source describes as a repeat or a second averaging of another run (e.g. `_cpqs` C3000b of C3000a).
 2. **Six or fewer.** If 6 or fewer candidates remain, all are kept.
 3. **One parameter p.**
    - Targets: 6 values evenly spaced in log p between the smallest and largest candidate, when every p > 0;
      evenly spaced in p when any p = 0.
-   - Each target takes the nearest unused candidate, measured in the same scale.
+   - Targets are processed in ascending order. Each takes the nearest unused candidate, measured in the same scale.
    - Tie: the smaller p wins.
 4. **Two parameters: Re and a physics parameter q.** The possible q are Ro, r_c/H, radius ratio, M, a pressure
    parameter P, k_s/R, k_s⁺, N, or a surface index.
-   - Group the candidates by Re:
-     - by the nominal Re the source gives, where it gives one;
-     - otherwise, values within 10% of the smallest member form one group, formed in increasing order.
+   - Group the candidates by Re, always by one rule: sort by the Re the source tabulates. Starting from the smallest,
+     a group holds every value within 10% of its smallest member; the next group starts at the first value outside.
    - Keep the group with the most distinct q. On a tie, the larger Re wins.
-   - Thin that group on q by step 3.
+   - Inside the group, candidates with equal q keep only the one with the larger Re.
+   - Thin on q by step 3.
+6. **Zero parameter.** A rotation or curvature flow's zero value (Ro = 0, N = 0, r_c → ∞) is the plain flow already in
+   F1 and is never a row of the F3 flow.
 5. **Fully rough data (Nikuradse).** λ does not depend on Re in the fully rough range. So for each k_s/R the point
    with the largest Re is the candidate, and step 3 then thins on k_s/R.
 
@@ -91,12 +95,12 @@ been read by earlier scripts (section 5). Blindness comes only from sealed sets 
 | F1 | annulus, axial | rows: `annulus_dns` (axial cases; q = radius ratio, Re grouped by the 10% rule); band-only: `annulus_wang2026` | C_f inner, C_f outer | integrals only |
 | F2 shear-driven | plane Couette | rows: `couette_dns`; band-only: `couette_dns_lee_moser2018` | C_f | |
 | F2 | Couette-Poiseuille | rows, each data set its own quantity group: `couette_poiseuille_kkh` (both walls), `_corenflos` (both walls), `_cpqs` (Coleman 2017 code C files: the FPG wall), `_cheng2023` (only rows the source labels DNS: laminar, incipient, WRLES and WMLES rows excluded); band-only: `couette_poiseuille` (Coleman 2017 Table 1, the same reference as `_cpqs`); **zero-stress rule:** a wall quantity the source designs or reports as zero (Coleman's APG wall; Corenflos' intermediate moving wall with dU/dy ≈ 0) is not a row, because a fractional band is undefined there | Re_τ (or u_τ) on each wall | KKH moving wall included |
-| F3 rotation and curvature | spanwise-rotating channel | `rotating_channel_dns` | Re_τ on unstable wall, on stable wall | |
+| F3 rotation and curvature | spanwise-rotating channel | `rotating_channel_dns` (Ro > 0; step 6) | Re_τ on unstable wall, on stable wall | |
 | F3 | axially rotating pipe | `rotating_pipe_dns` (`summary_all_cases.dat`) | λ from the authors' file values (column 12), rows with N > 0 only; grouped by nominal Re_τ0 (column 2); q = N | N = 0 is the plain pipe and is not a row here |
-| F3 | curved channel (incl. azimuthal annulus) | rows: `curved_channel_dns` (Porpora 2026); band-only: Soldati 2025 table in the same directory, `annulus_dns` (azimuthal) | C_f convex, C_f concave | Dean cells averaged by the reference |
+| F3 | curved channel (incl. azimuthal annulus) | rows: `curved_channel_dns` (Porpora 2026 stats files: C_f from the wall rows, not the README's rounded table); band-only: Soldati 2025 table in the same directory, `annulus_dns` (azimuthal) | C_f convex, C_f concave | Dean cells averaged by the reference |
 | F4 transpiration | blowing/suction channel | `channel_injection_suction` | C_f blowing wall, C_f suction wall | one case |
 | F5 roughness | fully rough pipe/channel | `rough_wall`: Nikuradse rows (λ) and Yang 2022 points (ΔU⁺), only those with k_s⁺ ≥ 70 | λ (pipe); ΔU⁺ (channel) | each model's own roughness option, section 6 |
-| F5 | transitional roughness | `rough_wall_transitional`, points with k_s⁺ < 70 only | ΔU⁺ | |
+| F5 | transitional roughness | `rough_wall_transitional`; **outside the stage-two gate**, given its own gated plan like F7 (its files differ in which parameters they carry) | ΔU⁺ | |
 | F6 compressible | channel | `compressible_dns` (channel) | C_f | flows: channel and pipe are two flows |
 | F6 | pipe | `compressible_dns` (pipe) | C_f | |
 | F7 free shear | plane jet | `free_shear_agard`, `plane_jet_spatial_stanley2002`; excluded for now: `plane_jet_temporal*` (temporal; enters only through the F7 SU2 plan) | S = dy_1/2/dx | |
@@ -141,9 +145,10 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
 | Quantity | Floor w_iii |
 |---|---|
 | U_b⁺ (DNS) | 0.5% |
-| C_f, Re_τ, u_τ on a wall (DNS) | 1% |
+| C_f, Re_τ, u_τ on a wall, λ (DNS) | 1% |
+| C_f, u_τ on a wall (experiment) | 2% |
+| any other drag-type quantity not listed | 1% (DNS), 2% (experiment) |
 | λ (experiment) | 2% |
-| drag ratio (rotating pipe) | 2% |
 | ΔU⁺ | 0.3 absolute |
 | Re_θ | 3% |
 | H | 1% |
@@ -251,8 +256,8 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
     - the inflow centreline velocity for jets and wall jets;
     - the free-stream velocity for wakes, mixing layers and co-flow;
     - the outer velocity at the inflow for the sink flow.
-  - The in-house similarity solvers use the same ratios, expressed in their own scales; `rows.json` records the
-    conversion.
+  - The in-house solvers use the same ratios, expressed in their own scales; each solver's log records the
+    conversion (they are cross-checks only).
   - Every F7 row also prints S with the free-stream ν_t and k at ×10 and ×0.1, as a reported sensitivity that is not
     scored.
 
@@ -377,3 +382,16 @@ papers go in `papers.md`, and their PDFs go to Drive when lawful.
 | B2 | headline family set | one set for every column; F5 and F7 out until all three columns have SU2 numbers |
 | B3 | Coleman code C; Corenflos zero-stress wall | `_cpqs` and Table 1 are one reference (rows from `_cpqs`, the table is band-only); the zero-stress rule excludes Coleman's APG wall and Corenflos' intermediate wall alike |
 | N2, N3 | | the in-house free-stream conversion moves to the F7 plan; the conservative seen search is declared |
+
+## 14. Answers to the GATE findings on rev3
+
+| # | Finding | Answer |
+|---|---|---|
+| 1 | transitional roughness | moved out of the stage-two gate, into its own plan (like F7) |
+| 2 | rotating channel: Ro = 0; nominal grouping | step 6: zero rotation or curvature is never an F3 row. Grouping always uses the 10% rule on the tabulated Re, so 30000 and 31600 merge, and equal q keeps the larger Re |
+| 3 | floors for λ (DNS) and experimental u_τ | λ (DNS) 1%; C_f or u_τ (experiment) 2%; a default for any other drag-type quantity |
+| 4 | `_cpqs` C3000b | step 1: a file the source calls a repeat or second averaging is a duplicate; the first in file order is kept |
+| 5 | zero-friction case input | each case is driven by the parameters the source lists as its inputs (wall velocity, pressure gradient or bulk Re); outcomes such as zero stress or θ_c are targets, never inputs. `rows.json` records the inputs per row |
+| 6 | target order | ascending |
+| 7 | curved-channel source | the stats files |
+| N2 | in-house free-stream conversion | in-house runs are cross-checks; each solver's log records its conversion (F7's goes in its plan) |
