@@ -86,11 +86,11 @@
    "id": "D87.E4",
    "kind": "exact",
    "proof": "numeric",
-   "statement": "E87.4: sqrt(2 S:S) == |dU/dy| and g == 1 (0 at dU/dy = 0) bit for bit for parallel gradients.",
+   "statement": "E87.4: sqrt(2 S:S) == |dU/dy| and g == 1 (0 at dU/dy = 0) bit for bit for parallel gradients with 2 sqrt(DBL_MIN) <= |dU/dy| <= sqrt(DBL_MAX) (about 3e-154 to 1.3e154); below that range the identity fails in IEEE arithmetic (judge 2026-12-21).",
    "evidence": [
     {
      "log": "validation/turbmom_d87_field_operator.log",
-     "match": "E4  5e5 random dU/dy \\(1e-150 to 1e150\\): sqrt\\(2 S:S\\) != \\|dU/dy\\| in (?P<v>{NUM})",
+     "match": "E4  random dU/dy with 2 sqrt\\(DBL_MIN\\) <= \\|dU/dy\\| <= sqrt\\(DBL_MAX\\), plus the two ends: sqrt\\(2 S:S\\) != \\|dU/dy\\| in (?P<v>{NUM})",
      "count": 1,
      "equals": 0,
      "tol": 0

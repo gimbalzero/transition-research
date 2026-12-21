@@ -434,7 +434,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | D87.E2 | exact | paper | no | E87.2: for incompressible irrotational strain in 3-D, g <= 1/3, equality for diag(2,-1,-1); so g* in (1/3, 1) separates irrotational strain from shear-dominated motion. |
 | D87.E2n | exact | numeric | no | E87.2 numeric witness: max g over 2e5 random symmetric traceless 3x3 below 1/3. |
 | D87.E3 | exact | numeric | no | E87.3: with v_x = 0 the right singular vector's tilt from the cross-layer normal satisfies cos 2 theta = g. |
-| D87.E4 | exact | numeric | no | E87.4: sqrt(2 S:S) == /dU/dy/ and g == 1 (0 at dU/dy = 0) bit for bit for parallel gradients. |
+| D87.E4 | exact | numeric | no | E87.4: sqrt(2 S:S) == /dU/dy/ and g == 1 (0 at dU/dy = 0) bit for bit for parallel gradients with 2 sqrt(DBL_MIN) <= /dU/dy/ <= sqrt(DBL_MAX) (about 3e-154 to 1.3e154); below that range the identity fails in IEEE arithmetic (judge 2026-12-21). |
 | D87.E5 | exact | symbolic | yes | E87.5: fillet limit of the area-weighted traction at a sharp convex corner is (1/d) int s f ds (wall term dropped). |
 | D87.E6 | exact | paper | no | E87.6: adding a finite bound never lengthens the harmonic combination; hence l_PT2 <= l_B on chords with walls at both ends, on a fixed state. |
 | D87.R1 | exact | numeric | no | R1: PT2 on the 1-D chord of the parallel rows (field owner rule, carried traction, area Jacobian with cap, stream test, bounds), with the driver's crossing-node rule copied as a 1-D numerical rule at the first node past a stress zero (D87 §15.1), is bit-identical to the driver's l with equal owners on 29 of 29 row-grids. Without that rule, the field rule differs from the driver at one node on CP1 n601 and CP2 n301. |

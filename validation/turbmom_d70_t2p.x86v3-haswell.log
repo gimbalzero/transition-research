@@ -1,0 +1,7 @@
+D70 T2' (frozen D70 §9.3-9.6, §9.12, §9.13). Values: C_f error Delta and excess E in points (per cent of C_f).
+
+C1: M at x0 = 347 (Bobke, F8 construction) against R115's F8 implementation-check rows (dx_frac 0.02, both models)
+  b1n: Principle [-15.08, -6.57, -4.03] | S-A [-15.77, -4.28, -0.64]   R115: [-15.08, -6.57, -4.03] | [-15.77, -4.28, -0.64]   MATCH
+  m18n: Principle [-18.65, 2.08, -3.82] | S-A [-20.66, -4.6, -6.34]   R115: [-18.65, 2.13, -3.8] | [-20.66, -4.6, -6.34]   MISMATCH
+  C1: FAIL
+C1 failed: T2' is not run further (§9.9 item 4); the construction must be fixed and re-frozen.

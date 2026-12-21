@@ -9,7 +9,8 @@ E2  numeric, 2e5 random symmetric traceless 3x3: max g = 0.332607604658 (bound 1
 E2  pure shear 3x3: g = 1.0; right singular vector = [0.0, 1.0, 0.0]
 E3  A = [[u_x, u_y], [0, -u_x]]: max |cos 2theta - g| over 2e4 samples = 8.88e-16
 E3  largest tilt of a root (g >= g* = 0.6667): theta* = arccos(g*)/2 = 24.09 deg, 1/cos theta* - 1 = 0.0954
-E4  5e5 random dU/dy (1e-150 to 1e150): sqrt(2 S:S) != |dU/dy| in 0; g != 1 (0 at dU/dy = 0) in 0
+E4  random dU/dy with 2 sqrt(DBL_MIN) <= |dU/dy| <= sqrt(DBL_MAX), plus the two ends: sqrt(2 S:S) != |dU/dy| in 0; g != 1 (0 at dU/dy = 0) in 0
+E4  below the range (subnormal (b/2)^2): dU/dy = 2.8248e-154 gives sqrt(2 S:S)/|dU/dy| - 1 = 2.2e-16; g at 4e-162 = 0.90 (still >= g* = 2/3)
 E5  fillet radius eps, area weight a(s) = (eps + s)/eps: lim tau_F = d*(2*d*f1 + 3*f0)/6; minus (1/d) int_0^d s f ds = 0
 E5  flat wall (a = 1): tau_F = tau_w + int f ds = d**2*f1/2 + d*f0 + tau_w
 E6  H(b1, b2) - H(b1, b2, b3) = b1**2*b2**2/((b1 + b2)*(b1*b2 + b1*b3 + b2*b3)) (> 0)

@@ -312,3 +312,12 @@ OPENBLAS_CORETYPE=Haswell OMP_NUM_THREADS=1` and the native (x86v4-skylakex) rep
 Not resolved: `flow3d_rans_fast_check` (cpp backend is built with `-march=native` by the host's g++; numpy/OpenBLAS emulation
 does not change it: with -march=znver3 the first table reproduces the runner, the second does not, 3.59e-12 vs 2.56e-12; PASS
 tokens identical everywhere) and `selfsimilar_r86` (about 67 min on 4 cores; runner lines flip Y/N in principle and opt rows).
+
+### Judge reading 2026-12-21 on the three held scripts (`judge/machine_verdicts_d87_d70_r86.md`)
+- **d87_field_operator.** This was not machine drift. D87.E4 was false in IEEE arithmetic below about 3e-154. The claim, the derivation and the test are restricted to 2√DBL_MIN ≤ |dU/dy| ≤ √DBL_MAX, and the log is regenerated. The new log replays OK natively and under AVX2 emulation, so no class log is needed.
+- **d70_t2p.** This is a FAILED-CONTROL class log, not P0. On AVX2 the frozen C1 fails and T2′ does not run. The class log records exactly that, and D70 §10 carries the disclosed limit that T2′ is a single-class (AVX-512) result.
+- **selfsimilar_r86.** No class log. Its runner DIFF cannot be attributed to the machine, because the log was last made at 7effc88 and sigma.py and scorecard.py have changed since. Three things are owed:
+  - a native replay at the current code;
+  - an emulated replay matching the runner byte for byte;
+  - R86 text saying that sink-flow pass membership is machine-dependent.
+

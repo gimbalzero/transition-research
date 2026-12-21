@@ -99,16 +99,34 @@ emit(f"E3  A = [[u_x, u_y], [0, -u_x]]: max |cos 2theta - g| over 2e4 samples = 
 emit(f"E3  largest tilt of a root (g >= g* = {GSTAR:.4f}): theta* = arccos(g*)/2 = {np.degrees(np.arccos(GSTAR) / 2):.2f} deg, "
      f"1/cos theta* - 1 = {1 / np.cos(np.arccos(GSTAR) / 2) - 1:.4f}")
 
-# E4: float identity on parallel gradients
-bad_s = bad_g = 0
-for b in np.concatenate([rng.normal(size=500000) * 10.0 ** rng.uniform(-150, 150, size=500000), [0.0, -0.0, 1.0, -3.0]]):
+# E4: float identity on parallel gradients. It holds bit for bit only for 2*sqrt(DBL_MIN) <= |dU/dy| <= sqrt(DBL_MAX)
+# (about 2.98e-154 to 1.34e154): below that range (b/2)**2 is subnormal and the identity fails in plain IEEE arithmetic
+# (judge/machine_verdicts_d87_d70_r86.md, 2026-12-21). The draw is restricted to that range, so the count does not depend
+# on which samples a CPU class happens to draw. Below the range one fixed value is shown.
+LO, HI = 2.0 * np.sqrt(np.finfo(float).tiny), np.sqrt(np.finfo(float).max)
+
+
+def e4_parts(b):
     Ag = np.array([[0.0, b], [0.0, 0.0]])
     Sg = 0.5 * (Ag + Ag.T)
     Sn = np.sqrt(2.0 * np.sum(Sg * Sg)); On = abs(Ag[1, 0] - Ag[0, 1])
-    bad_s += int(Sn != abs(b))
     gg = 0.0 if max(Sn, On) == 0.0 else min(Sn, On) / max(Sn, On)
+    return Sn, gg
+
+
+bad_s = bad_g = 0
+draw = rng.normal(size=500000) * 10.0 ** rng.uniform(-150, 150, size=500000)
+draw = draw[(np.abs(draw) >= LO) & (np.abs(draw) <= HI)]
+for b in np.concatenate([draw, [0.0, -0.0, 1.0, -3.0, LO, -LO, HI]]):
+    Sn, gg = e4_parts(b)
+    bad_s += int(Sn != abs(b))
     bad_g += int(gg != (1.0 if b != 0.0 else 0.0))
-emit(f"E4  5e5 random dU/dy (1e-150 to 1e150): sqrt(2 S:S) != |dU/dy| in {bad_s}; g != 1 (0 at dU/dy = 0) in {bad_g}")
+emit(f"E4  random dU/dy with 2 sqrt(DBL_MIN) <= |dU/dy| <= sqrt(DBL_MAX), plus the two ends: sqrt(2 S:S) != |dU/dy| in {bad_s}; "
+     f"g != 1 (0 at dU/dy = 0) in {bad_g}")
+Sn_lo, g_lo = e4_parts(2.8248311357003794e-154)
+_, g_4 = e4_parts(4e-162)
+emit(f"E4  below the range (subnormal (b/2)^2): dU/dy = 2.8248e-154 gives sqrt(2 S:S)/|dU/dy| - 1 = {Sn_lo / 2.8248311357003794e-154 - 1:.1e}; "
+     f"g at 4e-162 = {g_4:.2f} (still >= g* = 2/3)")
 
 # E5: fillet limit
 eps, d_, tw_, f0, f1 = sp.symbols("epsilon d tau_w f0 f1", positive=True)

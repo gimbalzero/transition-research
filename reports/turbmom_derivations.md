@@ -8599,6 +8599,14 @@ bound: R1 m18n β 0.241 against 0.25; r91 Δβ₆ 0.333 against 0.30.
 
 ### 10. T2′ outcome (run as frozen at 6a7b3ff8; `validation/turbmom_d70_t2p.py`, `.log`)
 
+**Machine-class limit (disclosed 2026-12-21, judge `judge/machine_verdicts_d87_d70_r86.md`).**
+- T2′ is a result on the AVX-512 machine class only.
+- On an AVX2 machine (the CI runner, reproduced byte for byte by emulation), the m18n march moves about 0.05 points: Principle [−18.65, 2.13, −3.80] → [−18.65, 2.08, −3.82].
+- The frozen control C1 (0.01 points against R115's F8 rows) then fails by 0.04 beyond its tolerance, and T2′ does not run as frozen.
+- C1's reference rows are themselves single-class values, so C1 tests whether the arithmetic is the same, not whether the construction is correct.
+- The T2′ cell margins in the AVX-512 log are at least 0.37 points, which suggests the classes would hold on AVX2. This is not shown.
+- The control is not re-stated after the fact. The AVX2 class log `validation/turbmom_d70_t2p.x86v3-haswell.log` records the failed control and "T2′ not run".
+
 **Implementation notes, made after the freeze and changing no rule:**
 - **C1 reading.** C1 is read as R115's §A implementation-check rows (F8, dx_frac 0.02, Principle and S-A, b1n and m18n,
   at x 600/1500/2300). [Audit correction: R115 §2 also has default-setting F8 cells at apg_dx 0.01/0.005, so the earlier
@@ -15827,7 +15835,7 @@ with ν_t = l²|S| and the constants of `principle-c1`.
   - Pure shear has g = 1 in 3-D, and its right singular vector is e_y exactly.
   - So any threshold g* in (1/3, 1) separates every irrotational strain from shear-dominated motion. **This interval is derived.**
 - **E87.3 (tilt in a thin layer).** With v_x = 0, the right singular vector makes an angle θ with the cross-layer normal, where cos 2θ = g (residual 9·10⁻¹⁶). A point with g ≥ g* therefore has its chord tilted by at most θ* = ½ arccos g*: 24.09° for g* = 2/3, which lengthens the chord by at most 1/cos θ* − 1 = 9.5%.
-- **E87.4 (float identity on parallel rows).** For A = (dU/dy) e_x e_y, √(2S:S) equals |dU/dy| bit for bit, and g = 1.0 exactly (0 where dU/dy = 0). There were 0 failures in 5·10⁵ samples over 10^±150.
+- **E87.4 (float identity on parallel rows).** For A = (dU/dy) e_x e_y, √(2S:S) equals |dU/dy| bit for bit, and g = 1.0 exactly (0 where dU/dy = 0), for 2√DBL_MIN ≤ |dU/dy| ≤ √DBL_MAX (about 3·10⁻¹⁵⁴ to 1.3·10¹⁵⁴). There were 0 failures over that range. *Correction 2026-12-21 (judge, `judge/machine_verdicts_d87_d70_r86.md`):* the original statement had no range and was false in IEEE arithmetic below about 3·10⁻¹⁵⁴, where (b/2)² is subnormal; the earlier 0-failure count depended on which samples a CPU class drew. Below the range g drifts from 1 (g = 0.90 at 4·10⁻¹⁶²) and reaches 0 below about 10⁻¹⁶³.
 - **E87.5 (sharp convex corner as a fillet limit).** With a fillet of radius ε the area weight along the ray is a(s) = (ε + s)/ε, so
 
       τ_F = (ε τ_w + ∫(ε + s) f ds)/(ε + d) → (1/d)∫ s f ds   as ε → 0.
@@ -15843,7 +15851,7 @@ PT2 is PT with the following items replaced or added. Where they disagree, PT2 h
 
 | Candidate | 1-D identity | Frame | Cost |
 |---|---|---|---|
-| √(2S:S) | bit for bit (E87.4) | objective | pointwise |
+| √(2S:S) | bit for bit for 3·10⁻¹⁵⁴ ≤ \|dU/dy\| ≤ 1.3·10¹⁵⁴ (E87.4) | objective | pointwise |
 | \|ω\| | bit for bit | not objective in rotating frames | pointwise |
 | min(\|S\|, \|ω\|) or √(\|S\|\|ω\|) | bit for bit | not objective | pointwise |
 
@@ -15864,7 +15872,7 @@ Assessment:
 - (b) is not Galilean invariant. It also fails near the front of a jet into still fluid, where v ≳ u and the chord turns along the layer.
 - (c) adds a global solve and a boundary-condition choice, and it degenerates at the vorticity centroid.
 - (a) is undefined on every 2-D irrotational region (E87.1) and on jet and wake axes. That is a set of positive measure, so it fails uniqueness.
-- **(d) is chosen.** It is defined everywhere and Galilean and rotation covariant. On parallel rows A is pure shear, so every node with dU/dy ≠ 0 is a root with n = e_y (E87.4, E87.2), and the one node with dU/dy = 0 borrows e_y. Its cost is one nearest-neighbour search, O(N log N), the same machinery as SU2's wall-distance ADT.
+- **(d) is chosen.** It is defined everywhere and Galilean and rotation covariant. On parallel rows A is pure shear, so every node with |dU/dy| ≥ about 4·10⁻¹⁶² is a root with n = e_y (g ≥ g*; E87.4, E87.2; far below any physical gradient scale), and the one node with dU/dy = 0 borrows e_y. Its cost is one nearest-neighbour search, O(N log N), the same machinery as SU2's wall-distance ADT.
 
 Labels: g* = 2/3 is **chosen** (the midpoint of the derived interval (1/3, 1)); the floor 10⁻⁹ is **numerical** (the driver's own zero convention). Neither moves a 1-D row: on a 1-D chord g ∈ {0, 1}.
 
