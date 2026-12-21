@@ -1,5 +1,7 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+**2026-12-21 05:13 UTC: owner decision, build a world-class 1-D benchmark first.** Design what is missing (rows, data, bands, profile scoring, solver and SU2 paths), run only the standard models (S-A, k-ω 2006, SST) on it, and do not run our rules yet. Step 1: in-repo inventory and literature survey (sonnet subagents), then a design document, judge GATE, then build. Rubric of the current 1-D rows: `rubric_1d.md`.
+
 **2026-12-21 05:07 UTC: owner decision, everything paused; focus is getting 1-D to 100% first.**
 
 All three helpers were told to stop at a checkpoint, commit a RESUME note and wait (v8 `claude/v8-su2-wall-rows`, 3-D/2-D baselines `claude/3d-baselines`, pt2 `claude/pt2-implement`). The 2-D-first order below and the kw06 rerun (v8 plan amendment 1) are on hold, not cancelled. Next: define the 1-D row set and target with the owner, then a derivation aimed at the 1-D misses (plane Couette 5/6 low by 3.5-7%, KKH moving wall, open channel Re_tau 181, ZPG low Re_theta, APG x = 600, free-shear spreading 2/11).
