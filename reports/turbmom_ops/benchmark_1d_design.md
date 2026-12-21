@@ -528,3 +528,38 @@ The judge's report is `reports/turbmom_ops/judge/b1d_rows_gate.md` (NOT FROZEN).
 - **Smoke (a) criterion.** The criterion written beforehand was "drag independent of x0", and it passed. The FAIL
   rests on a check added afterwards: U_b 6.626 against the exact 3.333, with the wall velocity ±1 in the solved
   frame. The verdict stands on the physics, and the change of criterion is declared.
+
+## 19. Row-list freeze record (judge re-GATE at ca4a844: FROZEN WITH LIMITS)
+
+The report is stored verbatim at `reports/turbmom_ops/judge/b1d_rows_regate.md`.
+- The frozen row list is `reports/turbmom_ops/b1d/rows.json` at ca4a844: 108 rows. `tools/b1d_rows.py --check`
+  reproduces it.
+- No model had been run on any B1D row at the freeze.
+
+The judge's new findings are settled here, before any F1 or F5 run.
+
+**N1: grid and dimension forks.** A2.1 governs and replaces §7 where they differ.
+- Pipe and annulus 2-D: `AXISYMMETRIC= YES`.
+- Pipe and annulus 3-D: a 5° wedge, 4 azimuthal cells, periodic (rotational) sides, built from the G1 axial-radial
+  grid.
+- Planar flows 3-D: 4 periodic spanwise cells.
+- G1 is fixed as follows:
+  - the first cell height gives y⁺ ≤ 1 at the cell's top face;
+  - the stretching ratio is exactly 1.15 until the spacing reaches 2% of the half-height (or radius), then uniform;
+  - the cell count follows from that rule.
+- G2 and G3 are as in A2.1.
+
+**N2: Yang 2022 ΔU⁺ rows.** These are relabelled "cal" for k-ω and SST rough. Their k_s was fitted to the Nikuradse
+asymptote, the same reasoning as A2.6. The helper applies this in rows.json before the first F5 run. F5 is out of
+the headline in any case.
+
+**N4: the Superpipe w_i note.** The note is corrected to say that λ's error is twice U_b⁺'s error. The band does not
+change: no uncertainty is stated for λ, so w_i stays 0.
+
+**Limits (judge).**
+- The benchmark is not blind.
+- Every w is a chosen floor. 92 of 108 primaries were not read.
+- The k-ω "unseen" rows mean "not named in Wilcox 2008". S-A and SST have no unseen split.
+- The headline family set changes as SU2 paths arrive. Headlines with different family sets are never compared.
+- The grids are not unique across implementers. They are contained by committing the grid files per row.
+- F3 rotating pipe, F3 curved channel and F8 cannot be scored before their own setup gates.
