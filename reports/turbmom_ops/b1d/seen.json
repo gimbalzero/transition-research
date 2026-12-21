@@ -1,0 +1,1095 @@
+{
+ "scope": [
+  "validation/",
+  "src/",
+  "tests/",
+  "reports/turbmom_results/",
+  "reports/turbmom_derivations.md",
+  "reports/turbmom_ops/lines/",
+  "reports/turbmom_ops/ideas/",
+  "reports/turbmom_ops/judge/"
+ ],
+ "excluded_prefixes": [
+  "reports/turbmom_ops/b1d/",
+  "tools/b1d_",
+  "validation/turbmom_b1d_",
+  "reports/turbmom_ops/judge/b1d_",
+  "reports/turbmom_ops/benchmark_1d_design.md",
+  "reports/turbmom_ops/rubric_1d.md"
+ ],
+ "files_searched": 1884,
+ "flows": {
+  "channel": {
+   "seen": true,
+   "directories": [
+    "channel_dns",
+    "wall_budget_dns/channel_lee_moser"
+   ],
+   "n_files": 78,
+   "files": {
+    "reports/turbmom_derivations.md": [
+     "channel_dns",
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-12.md": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-12b.md": [
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-12c.md": [
+     "channel_dns",
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-12e.md": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-13.md": [
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-18.md": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/ideas/scout_scripts/2026-12-13/match.py": [
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "reports/turbmom_ops/ideas/scout_scripts/2026-12-13/ratios.py": [
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "reports/turbmom_ops/ideas/scout_scripts/2026-12-13/sk.py": [
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "reports/turbmom_ops/ideas/scout_scripts/scoutc_uvbud.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/judge/D49_derivation.md": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/judge/D77_derivation_rev1.md": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/judge/D81_derivation.md": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/judge/benchmark_v7_audit_rev1.md": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/judge/fp_DERIV_LRA_T_rereview_8_9.md": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/ASSUMPTIONS.md": [
+     "channel_dns",
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/cs_data.py": [
+     "channel_dns",
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/diag_hj_production_check.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/diag_t11_production.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/diag_t9_normalisation.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/t10_pressure_strain_locality.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/t11_dissipation_outer_scaling.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/t13_k_based_dissipation.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/t15_overlap_layer.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/t5_outer_eddy_viscosity.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/t5b_outer_eddy_viscosity.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/t9_dissipation_isotropy.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/stability/STATE.md": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/stability/sketches/channel_optimal.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/stability/sketches/s5_odl_channel.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/STATE.md": [
+     "channel_dns",
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a11_i19_twoband.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a16_gate_I.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a30_lm_over_L.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a31_class_angle.py": [
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a34_same_peps.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a35_kinematic.py": [
+     "channel_dns",
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a8_tau_vv.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a9_i17_ellrelax.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/i12_couette.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/i13_step1.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/i16_link.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/i16_steps23.py": [
+     "channel_dns"
+    ],
+    "reports/turbmom_results/R80.md": [
+     "channel_dns"
+    ],
+    "src/turbmom/data.py": [
+     "channel_dns"
+    ],
+    "src/turbmom/scorecard.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d11_free_edge_scales.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d16_stress_ratios.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d26_eps_length_from_production.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d27_blocking_ratio_true_dissipation.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d28_v2_share_vs_ylambda.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d34_active_energy_cap.py": [
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "validation/turbmom_d49_operator_scale.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d54_matched_state.py": [
+     "channel_dns",
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "validation/turbmom_d55_rev1_screens.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d55_rev2_anisotropy.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d5_width_length.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d67_collapse.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d6_dissipation_length.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d77_constants.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d78_compare.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d7_same_width.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d80_kflux_reading.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d81_rdt_k1.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d89_stress_direction.log": [
+     "channel_dns"
+    ],
+    "validation/turbmom_d89_stress_direction.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_diag_tke_length.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_entry_exam_targets.py": [
+     "channel_dns",
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "validation/turbmom_highre_wall_targets.py": [
+     "channel_dns",
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "validation/turbmom_hunt1_lm.py": [
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "validation/turbmom_midlayer_budget_trends.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_profile_diag.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_r66_vprime.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_r69_rayleigh.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_r98_couette_oracle.py": [
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "validation/turbmom_unify_invariant.py": [
+     "channel_dns"
+    ],
+    "validation/turbmom_wall_budget_dns.py": [
+     "wall_budget_dns/channel_lee_moser"
+    ]
+   }
+  },
+  "pipe": {
+   "seen": true,
+   "directories": [
+    "pipe_dns",
+    "superpipe_mckeon2004",
+    "wall_budget_dns/pipe_el_khoury"
+   ],
+   "n_files": 45,
+   "files": {
+    "reports/turbmom_derivations.md": [
+     "pipe_dns",
+     "superpipe_mckeon2004",
+     "wall_budget_dns/pipe_el_khoury"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-12.md": [
+     "pipe_dns"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-12b.md": [
+     "wall_budget_dns/pipe_el_khoury"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-18.md": [
+     "pipe_dns"
+    ],
+    "reports/turbmom_ops/judge/fp_DERIV_LRA_T_derivation.md": [
+     "superpipe_mckeon2004"
+    ],
+    "reports/turbmom_ops/judge/fp_DERIV_LRA_T_rereview_8_9.md": [
+     "superpipe_mckeon2004"
+    ],
+    "reports/turbmom_ops/judge/lra_t_9_11_rereview.md": [
+     "superpipe_mckeon2004"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/ASSUMPTIONS.md": [
+     "wall_budget_dns/pipe_el_khoury"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/cs_data.py": [
+     "wall_budget_dns/pipe_el_khoury"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/t13_k_based_dissipation.py": [
+     "wall_budget_dns/pipe_el_khoury"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/t15_overlap_layer.py": [
+     "pipe_dns"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/t15_synthetic_check.py": [
+     "pipe_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/STATE.md": [
+     "pipe_dns",
+     "wall_budget_dns/pipe_el_khoury"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a30_lm_over_L.py": [
+     "wall_budget_dns/pipe_el_khoury"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a34_same_peps.py": [
+     "wall_budget_dns/pipe_el_khoury"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a35_kinematic.py": [
+     "wall_budget_dns/pipe_el_khoury"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/i13_step1.py": [
+     "pipe_dns"
+    ],
+    "reports/turbmom_results/R118.md": [
+     "superpipe_mckeon2004"
+    ],
+    "reports/turbmom_results/R67.md": [
+     "pipe_dns"
+    ],
+    "reports/turbmom_results/R77.md": [
+     "superpipe_mckeon2004"
+    ],
+    "reports/turbmom_results/R80.md": [
+     "pipe_dns"
+    ],
+    "src/turbmom/data.py": [
+     "pipe_dns"
+    ],
+    "src/turbmom/scorecard.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_d11_free_edge_scales.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_d16_stress_ratios.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_d26_eps_length_from_production.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_d28_v2_share_vs_ylambda.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_d35_independent_active_caps.py": [
+     "wall_budget_dns/pipe_el_khoury"
+    ],
+    "validation/turbmom_d54_matched_state.py": [
+     "wall_budget_dns/pipe_el_khoury"
+    ],
+    "validation/turbmom_d5_width_length.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_d6_dissipation_length.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_d77_constants.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_d7_same_width.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_d88_superpipe.py": [
+     "pipe_dns",
+     "superpipe_mckeon2004"
+    ],
+    "validation/turbmom_diag_tke_length.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_entry_exam_targets.py": [
+     "wall_budget_dns/pipe_el_khoury"
+    ],
+    "validation/turbmom_highre_wall_targets.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_profile_diag.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_r118_pipe.py": [
+     "superpipe_mckeon2004"
+    ],
+    "validation/turbmom_r67_bwall.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_r77_compare.log": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_r77_compare.py": [
+     "pipe_dns",
+     "superpipe_mckeon2004"
+    ],
+    "validation/turbmom_r77_predict.py": [
+     "superpipe_mckeon2004"
+    ],
+    "validation/turbmom_r80_factor_screen.py": [
+     "pipe_dns"
+    ],
+    "validation/turbmom_unify_invariant.py": [
+     "pipe_dns"
+    ]
+   }
+  },
+  "open_channel": {
+   "seen": true,
+   "directories": [
+    "open_channel_dns"
+   ],
+   "n_files": 13,
+   "files": {
+    "reports/turbmom_ops/ideas/scout_2026-12-16_cross_field.md": [
+     "open_channel_dns"
+    ],
+    "reports/turbmom_results/R80.md": [
+     "open_channel_dns"
+    ],
+    "src/turbmom/data.py": [
+     "open_channel_dns"
+    ],
+    "src/turbmom/scorecard.py": [
+     "open_channel_dns"
+    ],
+    "validation/turbmom_d11_free_edge_scales.py": [
+     "open_channel_dns"
+    ],
+    "validation/turbmom_d16_stress_ratios.py": [
+     "open_channel_dns"
+    ],
+    "validation/turbmom_d26_eps_length_from_production.py": [
+     "open_channel_dns"
+    ],
+    "validation/turbmom_d28_v2_share_vs_ylambda.py": [
+     "open_channel_dns"
+    ],
+    "validation/turbmom_d5_width_length.py": [
+     "open_channel_dns"
+    ],
+    "validation/turbmom_d7_same_width.py": [
+     "open_channel_dns"
+    ],
+    "validation/turbmom_diag_tke_length.py": [
+     "open_channel_dns"
+    ],
+    "validation/turbmom_r80_factor_screen.py": [
+     "open_channel_dns"
+    ],
+    "validation/turbmom_unify_invariant.py": [
+     "open_channel_dns"
+    ]
+   }
+  },
+  "annulus_axial": {
+   "seen": true,
+   "directories": [
+    "annulus_dns",
+    "annulus_wang2026"
+   ],
+   "n_files": 21,
+   "files": {
+    "reports/turbmom_ops/ideas/scout_2026-12-16_cross_field.md": [
+     "annulus_dns"
+    ],
+    "reports/turbmom_results/R25.md": [
+     "annulus_dns"
+    ],
+    "reports/turbmom_results/R26.md": [
+     "annulus_dns"
+    ],
+    "reports/turbmom_results/R40.md": [
+     "annulus_wang2026"
+    ],
+    "reports/turbmom_results/R87.md": [
+     "annulus_dns",
+     "annulus_wang2026"
+    ],
+    "reports/turbmom_results/R92.md": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_annulus.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_annulus_neighbour.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_annulus_wang.py": [
+     "annulus_wang2026"
+    ],
+    "validation/turbmom_azimuthal_annulus.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_convex_curvature.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_lowre_damping.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_marginal_curvature.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_nonlocal_import.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_r87_width.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_r90_wall.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_r92_annulus.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_r93_annulus.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_r96_ducts.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_rotcurv_rule.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_stabilised_side.py": [
+     "annulus_dns"
+    ]
+   }
+  },
+  "couette": {
+   "seen": true,
+   "directories": [
+    "couette_dns",
+    "couette_dns_lee_moser2018"
+   ],
+   "n_files": 62,
+   "files": {
+    "reports/turbmom_derivations.md": [
+     "couette_dns",
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-12.md": [
+     "couette_dns"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-12b.md": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-12c.md": [
+     "couette_dns",
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-12e.md": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-13.md": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-13b.md": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-16_cross_field.md": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-18.md": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/ideas/scout_scripts/2026-12-13/match.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/ideas/scout_scripts/2026-12-13/ratios.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/ideas/scout_scripts/2026-12-13/sk.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/ideas/scout_scripts/scoutc_uvbud.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/judge/D52_derivation.md": [
+     "couette_dns",
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/judge/D80_derivation.md": [
+     "couette_dns"
+    ],
+    "reports/turbmom_ops/judge/D81_derivation_rev5.md": [
+     "couette_dns"
+    ],
+    "reports/turbmom_ops/judge/scripts/D52_r3_j3.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/judge/scripts/D52_r3_j4.py": [
+     "couette_dns"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/ASSUMPTIONS.md": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/cs_data.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/lines/cleanslate/sketches/t4_couette_boxes.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/lines/wildcard/STATE.md": [
+     "couette_dns",
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a11_i19_twoband.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a16_gate_I.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a30_lm_over_L.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a34_same_peps.py": [
+     "couette_dns",
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a35_kinematic.py": [
+     "couette_dns",
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a8_tau_vv.py": [
+     "couette_dns",
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/a9_i17_ellrelax.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/i12_couette.py": [
+     "couette_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/i13_step1.py": [
+     "couette_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/i16_link.py": [
+     "couette_dns"
+    ],
+    "reports/turbmom_ops/lines/wildcard/sketches/i16_steps23.py": [
+     "couette_dns"
+    ],
+    "reports/turbmom_results/R100.md": [
+     "couette_dns"
+    ],
+    "reports/turbmom_results/R101.md": [
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_results/R102.md": [
+     "couette_dns",
+     "couette_dns_lee_moser2018"
+    ],
+    "reports/turbmom_results/R67.md": [
+     "couette_dns"
+    ],
+    "reports/turbmom_results/R80.md": [
+     "couette_dns"
+    ],
+    "src/turbmom/data.py": [
+     "couette_dns"
+    ],
+    "src/turbmom/scorecard.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_d16_stress_ratios.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_d27_blocking_ratio_true_dissipation.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_d28_v2_share_vs_ylambda.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_d37_couette_ho2000.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_d52_algebra.py": [
+     "couette_dns",
+     "couette_dns_lee_moser2018"
+    ],
+    "validation/turbmom_d54_matched_state.py": [
+     "couette_dns",
+     "couette_dns_lee_moser2018"
+    ],
+    "validation/turbmom_d5_width_length.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_d80_kflux_reading.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "validation/turbmom_diag_tke_length.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_entry_exam_targets.py": [
+     "couette_dns",
+     "couette_dns_lee_moser2018"
+    ],
+    "validation/turbmom_hunt1_cou.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_hunt1_couette_ho2000.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_hunt1_couette_lm501.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "validation/turbmom_oracle_baumert_inner.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "validation/turbmom_profile_diag.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_r100_couette_tabulated.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_r101_couette_lm501.py": [
+     "couette_dns_lee_moser2018"
+    ],
+    "validation/turbmom_r67_bwall.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_r80_factor_screen.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_r89_diag_lk.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_unify_invariant.py": [
+     "couette_dns"
+    ],
+    "validation/turbmom_wall_budget_dns.py": [
+     "couette_dns"
+    ]
+   }
+  },
+  "couette_poiseuille": {
+   "seen": true,
+   "directories": [
+    "couette_poiseuille_kkh",
+    "couette_poiseuille_corenflos",
+    "couette_poiseuille_cpqs",
+    "couette_poiseuille_cheng2023",
+    "couette_poiseuille"
+   ],
+   "n_files": 23,
+   "files": {
+    "reports/turbmom_derivations.md": [
+     "couette_poiseuille",
+     "couette_poiseuille_corenflos",
+     "couette_poiseuille_kkh"
+    ],
+    "reports/turbmom_ops/judge/D37_derivation.md": [
+     "couette_poiseuille_kkh"
+    ],
+    "reports/turbmom_results/R118.md": [
+     "couette_poiseuille",
+     "couette_poiseuille_cheng2023"
+    ],
+    "reports/turbmom_results/R32.md": [
+     "couette_poiseuille"
+    ],
+    "reports/turbmom_results/R40.md": [
+     "couette_poiseuille_kkh"
+    ],
+    "reports/turbmom_results/R43.md": [
+     "couette_poiseuille_cheng2023"
+    ],
+    "reports/turbmom_results/R80.md": [
+     "couette_poiseuille_cpqs",
+     "couette_poiseuille_kkh"
+    ],
+    "reports/turbmom_results/R89.md": [
+     "couette_poiseuille_corenflos",
+     "couette_poiseuille_kkh"
+    ],
+    "validation/turbmom_couette_poiseuille.py": [
+     "couette_poiseuille"
+    ],
+    "validation/turbmom_cp_cheng.py": [
+     "couette_poiseuille_cheng2023"
+    ],
+    "validation/turbmom_cp_kkh.py": [
+     "couette_poiseuille_kkh"
+    ],
+    "validation/turbmom_kkh_conditioning.py": [
+     "couette_poiseuille_kkh"
+    ],
+    "validation/turbmom_r80_factor_screen.py": [
+     "couette_poiseuille_cpqs",
+     "couette_poiseuille_kkh"
+    ],
+    "validation/turbmom_r89_corenflos.py": [
+     "couette_poiseuille_corenflos"
+    ],
+    "validation/turbmom_r89_diag_lk.py": [
+     "couette_poiseuille_cpqs",
+     "couette_poiseuille_kkh"
+    ],
+    "validation/turbmom_r89_kkh.py": [
+     "couette_poiseuille_kkh"
+    ],
+    "validation/turbmom_r89_zsf.py": [
+     "couette_poiseuille",
+     "couette_poiseuille_cheng2023"
+    ],
+    "validation/turbmom_r92_cp_corenflos.py": [
+     "couette_poiseuille_corenflos"
+    ],
+    "validation/turbmom_r92_cp_kkh.py": [
+     "couette_poiseuille_kkh"
+    ],
+    "validation/turbmom_r92_cp_zsf.py": [
+     "couette_poiseuille",
+     "couette_poiseuille_cheng2023"
+    ],
+    "validation/turbmom_r93_cp_corenflos.py": [
+     "couette_poiseuille_corenflos"
+    ],
+    "validation/turbmom_r93_cp_kkh.py": [
+     "couette_poiseuille_kkh"
+    ],
+    "validation/turbmom_r93_cp_zsf.py": [
+     "couette_poiseuille",
+     "couette_poiseuille_cheng2023"
+    ]
+   }
+  },
+  "rotating_channel": {
+   "seen": true,
+   "directories": [
+    "rotating_channel_dns"
+   ],
+   "n_files": 6,
+   "files": {
+    "reports/turbmom_ops/ideas/scout_2026-12-12.md": [
+     "rotating_channel_dns"
+    ],
+    "reports/turbmom_results/R28.md": [
+     "rotating_channel_dns"
+    ],
+    "validation/turbmom_convex_curvature.py": [
+     "rotating_channel_dns"
+    ],
+    "validation/turbmom_rotating_channel.py": [
+     "rotating_channel_dns"
+    ],
+    "validation/turbmom_rotcurv_rule.py": [
+     "rotating_channel_dns"
+    ],
+    "validation/turbmom_stabilised_side.py": [
+     "rotating_channel_dns"
+    ]
+   }
+  },
+  "rotating_pipe": {
+   "seen": true,
+   "directories": [
+    "rotating_pipe_dns"
+   ],
+   "n_files": 7,
+   "files": {
+    "reports/turbmom_ops/ideas/scout_2026-12-12.md": [
+     "rotating_pipe_dns"
+    ],
+    "reports/turbmom_results/R20.md": [
+     "rotating_pipe_dns"
+    ],
+    "validation/turbmom_compressible_lowre.py": [
+     "rotating_pipe_dns"
+    ],
+    "validation/turbmom_curvature_law.py": [
+     "rotating_pipe_dns"
+    ],
+    "validation/turbmom_lowre_damping.py": [
+     "rotating_pipe_dns"
+    ],
+    "validation/turbmom_rotating_pipe.py": [
+     "rotating_pipe_dns"
+    ],
+    "validation/turbmom_stabilised_side.py": [
+     "rotating_pipe_dns"
+    ]
+   }
+  },
+  "curved_channel": {
+   "seen": true,
+   "directories": [
+    "curved_channel_dns",
+    "annulus_dns"
+   ],
+   "n_files": 27,
+   "files": {
+    "reports/turbmom_derivations.md": [
+     "curved_channel_dns"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-12.md": [
+     "curved_channel_dns"
+    ],
+    "reports/turbmom_ops/ideas/scout_2026-12-16_cross_field.md": [
+     "annulus_dns"
+    ],
+    "reports/turbmom_results/R25.md": [
+     "annulus_dns"
+    ],
+    "reports/turbmom_results/R26.md": [
+     "annulus_dns"
+    ],
+    "reports/turbmom_results/R30.md": [
+     "curved_channel_dns"
+    ],
+    "reports/turbmom_results/R87.md": [
+     "annulus_dns"
+    ],
+    "reports/turbmom_results/R92.md": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_annulus.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_annulus_neighbour.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_azimuthal_annulus.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_convex_curvature.py": [
+     "annulus_dns",
+     "curved_channel_dns"
+    ],
+    "validation/turbmom_curvature_law.py": [
+     "curved_channel_dns"
+    ],
+    "validation/turbmom_curved_channel.py": [
+     "curved_channel_dns"
+    ],
+    "validation/turbmom_curved_channel_ri.py": [
+     "curved_channel_dns"
+    ],
+    "validation/turbmom_curved_r1_marginal.py": [
+     "curved_channel_dns"
+    ],
+    "validation/turbmom_curved_soldati.py": [
+     "curved_channel_dns"
+    ],
+    "validation/turbmom_lowre_damping.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_marginal_curvature.py": [
+     "annulus_dns",
+     "curved_channel_dns"
+    ],
+    "validation/turbmom_nonlocal_import.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_r87_width.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_r90_wall.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_r92_annulus.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_r93_annulus.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_r96_ducts.py": [
+     "annulus_dns"
+    ],
+    "validation/turbmom_rotcurv_rule.py": [
+     "annulus_dns",
+     "curved_channel_dns"
+    ],
+    "validation/turbmom_stabilised_side.py": [
+     "annulus_dns",
+     "curved_channel_dns"
+    ]
+   }
+  },
+  "injection_suction": {
+   "seen": false,
+   "directories": [
+    "channel_injection_suction"
+   ],
+   "n_files": 0,
+   "files": {}
+  },
+  "rough_wall": {
+   "seen": true,
+   "directories": [
+    "rough_wall"
+   ],
+   "n_files": 3,
+   "files": {
+    "reports/turbmom_results/R39.md": [
+     "rough_wall"
+    ],
+    "validation/turbmom_rough_wall.py": [
+     "rough_wall"
+    ],
+    "validation/turbmom_transitional_roughness.py": [
+     "rough_wall"
+    ]
+   }
+  },
+  "compressible_channel": {
+   "seen": true,
+   "directories": [
+    "compressible_dns"
+   ],
+   "n_files": 5,
+   "files": {
+    "reports/turbmom_derivations.md": [
+     "compressible_dns"
+    ],
+    "reports/turbmom_results/R22.md": [
+     "compressible_dns"
+    ],
+    "validation/turbmom_compressible.py": [
+     "compressible_dns"
+    ],
+    "validation/turbmom_compressible_lowre.py": [
+     "compressible_dns"
+    ],
+    "validation/turbmom_lowre_damping.py": [
+     "compressible_dns"
+    ]
+   }
+  },
+  "compressible_pipe": {
+   "seen": true,
+   "directories": [
+    "compressible_dns"
+   ],
+   "n_files": 5,
+   "files": {
+    "reports/turbmom_derivations.md": [
+     "compressible_dns"
+    ],
+    "reports/turbmom_results/R22.md": [
+     "compressible_dns"
+    ],
+    "validation/turbmom_compressible.py": [
+     "compressible_dns"
+    ],
+    "validation/turbmom_compressible_lowre.py": [
+     "compressible_dns"
+    ],
+    "validation/turbmom_lowre_damping.py": [
+     "compressible_dns"
+    ]
+   }
+  },
+  "sink_flow": {
+   "seen": true,
+   "directories": [
+    "sink_flow_spalart1986"
+   ],
+   "n_files": 4,
+   "files": {
+    "reports/turbmom_derivations.md": [
+     "sink_flow_spalart1986"
+    ],
+    "reports/turbmom_results/R81.md": [
+     "sink_flow_spalart1986"
+    ],
+    "reports/turbmom_results/R86.md": [
+     "sink_flow_spalart1986"
+    ],
+    "validation/turbmom_selfsimilar_r86.py": [
+     "sink_flow_spalart1986"
+    ]
+   }
+  }
+ }
+}

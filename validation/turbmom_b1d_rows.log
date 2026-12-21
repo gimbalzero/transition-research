@@ -1,0 +1,502 @@
+B1D rows, stage two: reports/turbmom_ops/benchmark_1d_design.md @ 93ff30f (FROZEN WITH LIMITS; amendment 1 section 17)
+rows 110, flows 14, by family {'F1': 35, 'F2': 26, 'F3': 27, 'F4': 2, 'F5': 7, 'F6': 7, 'F8': 6}
+no turbulence model has been run on any row; F7 and F5-transitional are not read
+
+== 1. Judge's hand-derived row lists (design section 16) ==
+  [ok] rotating channel Re_b: got [31600.0, 31600.0, 31600.0, 30000.0, 30000.0, 30000.0]  judge [31600, 31600, 31600, 30000, 30000, 30000]
+  [ok] rotating channel Ro: got [0.45, 0.9, 1.2, 1.5, 2.1, 2.7]  judge [0.45, 0.9, 1.2, 1.5, 2.1, 2.7]
+  [ok] rotating channel Re_tau unstable: got [1445.0, 988.0, 670.0, 462.0, 318.0, 302.0]  judge [1445, 988, 670, 462, 318, 302]
+  [ok] rotating channel Re_tau stable: got [925.0, 613.0, 428.0, 363.0, 319.0, 300.0]  judge [925, 613, 428, 363, 319, 300]
+  [ok] curved R: got [3.0, 6.0, 10.0, 20.0, 40.5]  judge [3, 6, 10, 20, 40.5]
+  [ok] curved Re_b: got [87000.0, 87000.0, 87000.0, 87000.0, 87000.0]  judge [87000, 87000, 87000, 87000, 87000]
+  [ok] curved C_f convex: got [0.00246334, 0.00291791, 0.00309051, 0.00327786, 0.00347546]  judge [0.0024633, 0.0029179, 0.0030905, 0.0032779, 0.0034755]
+  [ok] curved C_f concave: got [0.00532484, 0.00542209, 0.00540663, 0.00523161, 0.00499308]  judge [0.0053248, 0.0054221, 0.0054066, 0.0052316, 0.0049931]
+  [ok] rotating pipe N: got [0.25, 0.5, 1.0, 2.0, 4.0]  judge [0.25, 0.5, 1, 2, 4]
+  [ok] rotating pipe Re_tau0: got [3020.16, 3020.16, 3020.16, 3020.16, 3020.16]  judge [3020.16, 3020.16, 3020.16, 3020.16, 3020.16]
+  [ok] rotating pipe lambda x1e3: got [14.3904, 12.1004, 9.3645, 6.4135, 5.2243]  judge [14.3904, 12.1004, 9.3645, 6.4135, 5.2243]
+  [ok] Superpipe surveys: got [4.0, 8.0, 11.0, 14.0, 18.0, 21.0]  judge [4, 8, 11, 14, 18, 21]
+  Superpipe step 1 (roughness): ['22f', '23f', '26f'] | step 2 duplicates: ['4bf', '4cf', '4df', '6bf', '6cf', '6df']
+  [ok] Cheng Re: got [4000.0, 6000.0]  judge [4000, 6000]
+  [ok] Cheng Re_tau,t: got [304.0, 433.0]  judge [304, 433]
+  [ok] annulus r_i/delta (reading A, alpha = r_i/r_o): got [0.025, 0.05, 0.125, 0.25, 1.0, 95.5]  judge [0.025, 0.05, 0.125, 0.25, 1.0, 95.5]
+
+== 2. Alternative variables the judge said give the same result ==
+  Superpipe, p = Re_tau: [4, 8, 11, 14, 18, 21] vs p = Re_D: [4, 8, 11, 14, 18, 21]
+  Rotating pipe grouped by Re_b: kept N [0.25, 0.5, 1.0, 2.0, 4.0] at Re_b [133001]
+
+== 3. Thinning log per quantity group ==
+channel.Ub
+    candidates after step 1: 5; after step 2 (duplicates): 5
+    step3 5 candidates <= 6: all kept
+pipe.Ub
+    candidates after step 1: 6; after step 2 (duplicates): 6
+    step3 6 candidates <= 6: all kept
+pipe.lambda_superpipe
+    candidates after step 1: 21; after step 2 (duplicates): 15
+    step5 log-spaced targets over 74345..1.0314e+07 (6): kept 74345, 233970, 536930, 1.3462e+06, 4.4622e+06, 1.0314e+07
+open_channel.Ub
+    candidates after step 1: 6; after step 2 (duplicates): 6
+    step3 6 candidates <= 6: all kept
+annulus_axial.Cf_inner
+    candidates after step 1: 16; after step 2 (duplicates): 16
+    step4 groups (Re_min, Re_max, distinct q): (4990, 5380, 16); chosen group Re 4990-5380
+    step5 log-spaced targets over 0.0244..0.99 (6): kept 0.0244, 0.0476, 0.111, 0.2, 0.5, 0.99
+annulus_axial.Cf_outer
+    candidates after step 1: 16; after step 2 (duplicates): 16
+    step4 groups (Re_min, Re_max, distinct q): (4990, 5380, 16); chosen group Re 4990-5380
+    step5 log-spaced targets over 0.0244..0.99 (6): kept 0.0244, 0.0476, 0.111, 0.2, 0.5, 0.99
+couette.Cf
+    candidates after step 1: 6; after step 2 (duplicates): 6
+    step3 6 candidates <= 6: all kept
+cp_kkh.Retau_fixed
+    candidates after step 1: 3; after step 2 (duplicates): 3
+    step3 3 candidates <= 6: all kept
+cp_kkh.Retau_moving
+    candidates after step 1: 3; after step 2 (duplicates): 3
+    step3 3 candidates <= 6: all kept
+cp_corenflos.Retau_fixed
+    candidates after step 1: 4; after step 2 (duplicates): 4
+    step3 4 candidates <= 6: all kept
+cp_corenflos.Retau_moving
+    candidates after step 1: 3; after step 2 (duplicates): 3
+    step3 3 candidates <= 6: all kept
+cp_cpqs.Retau_fpg
+    candidates after step 1: 6; after step 2 (duplicates): 5
+    step3 5 candidates <= 6: all kept
+cp_cheng.Retau_top
+    candidates after step 1: 2; after step 2 (duplicates): 2
+    step3 2 candidates <= 6: all kept
+rotating_channel.Retau_unstable
+    candidates after step 1: 32; after step 2 (duplicates): 32
+    step4 groups (Re_min, Re_max, distinct q): (3000, 3000, 5); (5000, 5000, 7); (10000, 10000, 6); (20000, 20000, 7); (30000, 31600, 7); chosen group Re 30000-31600
+    step5 log-spaced targets over 0.45..2.7 (6): kept 0.45, 0.9, 1.2, 1.5, 2.1, 2.7
+rotating_channel.Retau_stable
+    candidates after step 1: 32; after step 2 (duplicates): 32
+    step4 groups (Re_min, Re_max, distinct q): (3000, 3000, 5); (5000, 5000, 7); (10000, 10000, 6); (20000, 20000, 7); (30000, 31600, 7); chosen group Re 30000-31600
+    step5 log-spaced targets over 0.45..2.7 (6): kept 0.45, 0.9, 1.2, 1.5, 2.1, 2.7
+rotating_pipe.lambda
+    candidates after step 1: 30; after step 2 (duplicates): 25
+    step4 groups (Re_min, Re_max, distinct q): (180.1, 180.1, 5); (495.29, 495.29, 5); (1136.59, 1136.59, 5); (1979.32, 1979.32, 5); (3020.16, 3020.16, 5); chosen group Re 3020.16-3020.16
+    after step4 5 candidates; fewer targets than 6 means all kept (N3)
+    step5 log-spaced targets over 0.25..4 (6): kept 0.25, 0.5, 1, 2, 4
+curved_channel.Cf_convex
+    candidates after step 1: 25; after step 2 (duplicates): 25
+    step4 groups (Re_min, Re_max, distinct q): (5000, 5000, 5); (10000, 10000, 5); (20000, 20000, 5); (40000, 40000, 5); (87000, 87000, 5); chosen group Re 87000-87000
+    after step4 5 candidates; fewer targets than 6 means all kept (N3)
+    step5 log-spaced targets over 3..40.5 (6): kept 3, 6, 10, 20, 40.5
+curved_channel.Cf_concave
+    candidates after step 1: 25; after step 2 (duplicates): 25
+    step4 groups (Re_min, Re_max, distinct q): (5000, 5000, 5); (10000, 10000, 5); (20000, 20000, 5); (40000, 40000, 5); (87000, 87000, 5); chosen group Re 87000-87000
+    after step4 5 candidates; fewer targets than 6 means all kept (N3)
+    step5 log-spaced targets over 3..40.5 (6): kept 3, 6, 10, 20, 40.5
+injection.Cf_blown
+    candidates after step 1: 1; after step 2 (duplicates): 1
+    step3 1 candidates <= 6: all kept
+injection.Cf_suction
+    candidates after step 1: 1; after step 2 (duplicates): 1
+    step3 1 candidates <= 6: all kept
+rough_pipe.lambda
+    candidates after step 1: 5; after step 2 (duplicates): 5
+    step3 5 candidates <= 6: all kept
+rough_channel.dU
+    candidates after step 1: 2; after step 2 (duplicates): 2
+    step3 2 candidates <= 6: all kept
+compressible_channel.Cf
+    candidates after step 1: 4; after step 2 (duplicates): 4
+    step3 4 candidates <= 6: all kept
+compressible_pipe.Cf
+    candidates after step 1: 3; after step 2 (duplicates): 3
+    step3 3 candidates <= 6: all kept
+sink_flow.Re_theta
+    candidates after step 1: 3; after step 2 (duplicates): 3
+    step3 3 candidates <= 6: all kept
+sink_flow.H
+    candidates after step 1: 3; after step 2 (duplicates): 3
+    step3 3 candidates <= 6: all kept
+
+== 4. Rows: centre, band half-width w = max(w_i, w_ii, w_iii), which set, T2 window points, calibration flags ==
+(w as a fraction of the centre, absolute for dU+; log/outer = points in the T2 windows of 4.2; cal = S-A / k-omega 2006 / SST)
+
+channel.Ub  [U_b+ (bulk velocity in wall units)]  5 rows
+  channel.Ub.Re186                                             15.711 w=0.005 (w_iii)  wall log skip outer 32  cal not read/no/no
+  channel.Ub.Re547                                             18.401 w=0.005 (w_iii)  wall log 18 outer 83  cal not read/no/no
+  channel.Ub.Re934                                             19.827 w=0.005 (w_iii)  wall log 36 outer 125  cal not read/no/no
+  channel.Ub.Re2004                                            21.748 w=0.005 (w_iii)  wall log 68 outer 227  cal not read/no/no
+  channel.Ub.Re4179                                            23.523 w=0.005 (w_iii)  wall log 124 outer 395  cal not read/no/no
+
+pipe.Ub  [U_b+ (bulk velocity in wall units)]  6 rows
+  pipe.Ub.Re496                                                17.151 w=0.005 (w_iii)  wall log 11 outer 58  cal not read/no/no
+  pipe.Ub.Re1132                                               19.431 w=0.005 (w_iii)  wall log 27 outer 110  cal not read/no/no
+  pipe.Ub.Re1972                                               20.918 w=0.005 (w_iii)  wall log 45 outer 171  cal not read/no/no
+  pipe.Ub.Re3027                                               21.967 w=0.005 (w_iii)  wall log 64 outer 237  cal not read/no/no
+  pipe.Ub.Re6008                                               23.719 w=0.005 (w_iii)  wall log 114 outer 406  cal not read/no/no
+  pipe.Ub.Re12055                                              25.385 w=0.005 (w_iii)  wall log 224 outer 772  cal not read/no/no
+
+pipe.lambda_superpipe  [lambda (Darcy friction factor, Superpipe)]  6 rows
+  superpipe.lambda.4af                                       0.019277 w=0.02 (w_iii) WIDE  wall log 21 outer 17  cal not read/no/no
+  superpipe.lambda.8f                                        0.015255 w=0.02 (w_iii) WIDE  wall log 31 outer 17  cal not read/no/no
+  superpipe.lambda.11f                                       0.013223 w=0.02 (w_iii) WIDE  wall log 38 outer 17  cal not read/no/no
+  superpipe.lambda.14f                                       0.011283 w=0.02 (w_iii) WIDE  wall log 38 outer 17  cal not read/no/no
+  superpipe.lambda.18f                                      0.0093998 w=0.02 (w_iii) WIDE  wall log 38 outer 17  cal not read/no/no
+  superpipe.lambda.21f                                      0.0082588 w=0.02 (w_iii) WIDE  wall log 38 outer 17  cal not read/no/no
+
+open_channel.Ub  [U_b+]  6 rows
+  open_channel.Ub.Re181                                        15.774 w=0.005 (w_iii)  wall log skip outer 39  cal not read/no/no
+  open_channel.Ub.Re541                                        18.499 w=0.005 (w_iii)  wall log 12 outer 76  cal not read/no/no
+  open_channel.Ub.Re994                                        20.252 w=0.005 (w_iii)  wall log 25 outer 115  cal not read/no/no
+  open_channel.Ub.Re1996                                       21.871 w=0.005 (w_iii)  wall log 46 outer 189  cal not read/no/no
+  open_channel.Ub.Re3009                                       22.799 w=0.005 (w_iii)  wall log 64 outer 266  cal not read/no/no
+  open_channel.Ub.Re6010                                       24.625 w=0.005 (w_iii)  wall log 114 outer 452  cal not read/no/no
+
+annulus_axial.Cf_inner  [C_f inner wall]  6 rows
+  annulus_axial.Cf_i.alpha0.0244                               0.0205 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+  annulus_axial.Cf_i.alpha0.0476                               0.0152 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+  annulus_axial.Cf_i.alpha0.111                                0.0112 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+  annulus_axial.Cf_i.alpha0.2                                 0.00988 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+  annulus_axial.Cf_i.alpha0.5                                 0.00875 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+  annulus_axial.Cf_i.alpha0.99                                 0.0083 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+
+annulus_axial.Cf_outer  [C_f outer wall]  6 rows
+  annulus_axial.Cf_o.alpha0.0244                               0.0069 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+  annulus_axial.Cf_o.alpha0.0476                              0.00708 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+  annulus_axial.Cf_o.alpha0.111                               0.00733 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+  annulus_axial.Cf_o.alpha0.2                                 0.00755 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+  annulus_axial.Cf_o.alpha0.5                                 0.00788 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+  annulus_axial.Cf_o.alpha0.99                                0.00829 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+
+couette.Cf  [C_f = 2 tau_w/(rho u_c^2)]  6 rows
+  couette.Cf.Re170                                          0.0064559 w=0.01 (w_iii) WIDE  wall (fo log skip outer 65  cal not read/no/no
+  couette.Cf.Re258                                           0.005797 w=0.01 (w_iii) WIDE  wall (fo log 5 outer 65  cal not read/no/no
+  couette.Cf.Re509                                          0.0050528 w=0.01 (w_iii) WIDE  wall (fo log 29 outer 97  cal not read/no/no
+      primary reference is LM2018 (fixed order of 4.1), centre 0.0050528; row-source value 0.00505552; w_ii 0.00027
+  couette.Cf.Re989                                          0.0043018 w=0.01 (w_iii) WIDE  wall (fo log 62 outer 129  cal not read/no/no
+  couette.Cf.Re1033                                          0.004228 w=0.01 (w_iii) WIDE  wall (fo log 35 outer 136  cal not read/no/no
+  couette.Cf.Re1975                                         0.0035725 w=0.01 (w_iii) WIDE  wall (fo log 68 outer 227  cal not read/no/no
+
+cp_kkh.Retau_fixed  [KKH Re_tau, fixed wall]  3 rows
+  cp_kkh.Retau_fixed.CP1                                          148 w=0.005 (w_iii)  fixed log skip outer 45  cal not read/no/no
+  cp_kkh.Retau_fixed.CP2                                          152 w=0.005 (w_iii)  fixed log skip outer 53  cal not read/no/no
+  cp_kkh.Retau_fixed.CP3                                          154 w=0.005 (w_iii)  fixed log 5 outer 65  cal not read/no/no
+
+cp_kkh.Retau_moving  [KKH Re_tau, moving wall]  3 rows
+  cp_kkh.Retau_moving.CP1                                          79 w=0.005 (w_iii)  moving log skip outer 18  cal not read/no/no
+  cp_kkh.Retau_moving.CP2                                          49 w=0.005 (w_iii)  moving log skip outer 12  cal not read/no/no
+  cp_kkh.Retau_moving.CP3                                        17.7 w=0.005 (w_iii)  moving log skip outer 4  cal not read/no/no
+
+cp_corenflos.Retau_fixed  [Corenflos Re_tau (u_tau), fixed wall]  4 rows
+  cp_corenflos.Retau_fixed.pure_poiseuille                     160.38 w=0.01 (w_iii)  fixed log skip outer 10  cal not read/no/no
+  cp_corenflos.Retau_fixed.poiseuille_type                     143.55 w=0.01 (w_iii)  fixed log skip outer 14  cal not read/no/no
+  cp_corenflos.Retau_fixed.intermediate_type                   139.59 w=0.01 (w_iii)  fixed log skip outer 16  cal not read/no/no
+  cp_corenflos.Retau_fixed.couette_type                        114.84 w=0.01 (w_iii)  fixed log skip outer 11  cal not read/no/no
+
+cp_corenflos.Retau_moving  [Corenflos Re_tau (u_tau), moving wall]  3 rows
+  cp_corenflos.Retau_moving.pure_poiseuille                    160.38 w=0.01 (w_iii)  moving log skip outer 9  cal not read/no/no
+  cp_corenflos.Retau_moving.poiseuille_type                     82.17 w=0.01 (w_iii)  moving log skip outer 8  cal not read/no/no
+  cp_corenflos.Retau_moving.couette_type                       114.84 w=0.01 (w_iii)  moving log skip outer 11  cal not read/no/no
+
+cp_cpqs.Retau_fpg  [CPQS Re_tau on the FPG wall]  5 rows
+  cp_cpqs.Retau_fpg.C3000a                                     281.38 w=0.005 (w_iii)  FPG wall log 27 outer 192  cal not read/no/no
+  cp_cpqs.Retau_fpg.C6000a                                      525.7 w=0.005 (w_iii)  FPG wall log 37 outer 192  cal not read/no/no
+  cp_cpqs.Retau_fpg.C6000b                                      532.1 w=0.005 (w_iii)  FPG wall log 37 outer 192  cal not read/no/no
+  cp_cpqs.Retau_fpg.C12000a                                    979.33 w=0.005 (w_iii)  FPG wall log 67 outer 287  cal not read/no/no
+  cp_cpqs.Retau_fpg.C12000b                                    997.61 w=0.005 (w_iii)  FPG wall log 44 outer 192  cal not read/no/no
+
+cp_cheng.Retau_top  [Cheng Re_tau on the friction (top) wall]  2 rows
+  cp_cheng.Retau_top.Re4000                                       304 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  cp_cheng.Retau_top.Re6000                                       433 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+
+rotating_channel.Retau_unstable  [Re_tau on the unstable wall]  6 rows
+  rotating_channel.Retau_unstable.Reb31600.Ro0.45                1445 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  rotating_channel.Retau_unstable.Reb31600.Ro0.9                  988 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  rotating_channel.Retau_unstable.Reb31600.Ro1.2                  670 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  rotating_channel.Retau_unstable.Reb30000.Ro1.5                  462 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  rotating_channel.Retau_unstable.Reb30000.Ro2.1                  318 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  rotating_channel.Retau_unstable.Reb30000.Ro2.7                  302 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+
+rotating_channel.Retau_stable  [Re_tau on the stable wall]  6 rows
+  rotating_channel.Retau_stable.Reb31600.Ro0.45                   925 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  rotating_channel.Retau_stable.Reb31600.Ro0.9                    613 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  rotating_channel.Retau_stable.Reb31600.Ro1.2                    428 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  rotating_channel.Retau_stable.Reb30000.Ro1.5                    363 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  rotating_channel.Retau_stable.Reb30000.Ro2.1                    319 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  rotating_channel.Retau_stable.Reb30000.Ro2.7                    300 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+
+rotating_pipe.lambda  [lambda from the authors' file values (column 12)]  5 rows
+  rotating_pipe.lambda.Re0_3020.16.N0.25.case31               0.01439 w=0.01 (w_iii) WIDE  wall log 63 outer 236  cal not read/no/no
+  rotating_pipe.lambda.Re0_3020.16.N0.5.case32                 0.0121 w=0.01 (w_iii) WIDE  wall log 62 outer 236  cal not read/no/no
+  rotating_pipe.lambda.Re0_3020.16.N1.case33                0.0093645 w=0.01 (w_iii) WIDE  wall log 61 outer 236  cal not read/no/no
+  rotating_pipe.lambda.Re0_3020.16.N2.case34                0.0064135 w=0.01 (w_iii) WIDE  wall log 59 outer 236  cal not read/no/no
+  rotating_pipe.lambda.Re0_3020.16.N4.case35                0.0052243 w=0.01 (w_iii) WIDE  wall log 57 outer 236  cal not read/no/no
+
+curved_channel.Cf_convex  [C_f on the convex (inner) wall]  5 rows
+  curved_channel.Cf_convex.R10.Re87000                      0.0030905 w=0.01 (w_iii) WIDE  convex log 31 outer 128  cal not read/no/no
+  curved_channel.Cf_convex.R20.Re87000                      0.0032779 w=0.01 (w_iii) WIDE  convex log 34 outer 139  cal not read/no/no
+  curved_channel.Cf_convex.R3.Re87000                       0.0024633 w=0.01 (w_iii) WIDE  convex log 20 outer 96  cal not read/no/no
+  curved_channel.Cf_convex.R40.5.Re87000                    0.0034755 w=0.01 (w_iii) WIDE  convex log 38 outer 148  cal not read/no/no
+  curved_channel.Cf_convex.R6.Re87000                       0.0029179 w=0.01 (w_iii) WIDE  convex log 27 outer 115  cal not read/no/no
+
+curved_channel.Cf_concave  [C_f on the concave (outer) wall]  5 rows
+  curved_channel.Cf_concave.R10.Re87000                     0.0054066 w=0.01 (w_iii) WIDE  concave log 59 outer 219  cal not read/no/no
+  curved_channel.Cf_concave.R20.Re87000                     0.0052316 w=0.01 (w_iii) WIDE  concave log 56 outer 208  cal not read/no/no
+  curved_channel.Cf_concave.R3.Re87000                      0.0053248 w=0.01 (w_iii) WIDE  concave log 67 outer 253  cal not read/no/no
+  curved_channel.Cf_concave.R40.5.Re87000                   0.0049931 w=0.01 (w_iii) WIDE  concave log 53 outer 198  cal not read/no/no
+  curved_channel.Cf_concave.R6.Re87000                      0.0054221 w=0.01 (w_iii) WIDE  concave log 62 outer 233  cal not read/no/no
+
+injection.Cf_blown  [C_f on the blowing wall]  1 rows
+  injection.Cf_blown                                         0.006292 w=0.01 (w_iii) WIDE  blown log skip outer 66  cal not read/no/no
+
+injection.Cf_suction  [C_f on the suction wall]  1 rows
+  injection.Cf_suction                                       0.012693 w=0.01 (w_iii) WIDE  suction log skip outer 29  cal not read/no/no
+
+rough_pipe.lambda  [lambda (Nikuradse sand-roughened pipe)]  5 rows
+  rough_pipe.lambda.rk15.logRe6.006                          0.060256 w=0.02 (w_iii) WIDE  T2 n/a  cal not read/cal/no
+  rough_pipe.lambda.rk30.6.logRe6.000                        0.045604 w=0.02 (w_iii) WIDE  T2 n/a  cal not read/cal/no
+  rough_pipe.lambda.rk60.logRe5.962                          0.035892 w=0.02 (w_iii) WIDE  T2 n/a  cal not read/cal/no
+  rough_pipe.lambda.rk126.logRe5.970                         0.028119 w=0.02 (w_iii) WIDE  T2 n/a  cal not read/cal/no
+  rough_pipe.lambda.rk252.logRe5.991                         0.023529 w=0.02 (w_iii) WIDE  T2 n/a  cal not read/cal/no
+
+rough_channel.dU  [Delta U+ (rough channel)]  2 rows
+  rough_channel.dU.Retau750.kplus75                            7.5656 w=0.3 (w_iii)  T2 n/a  cal not read/no/no
+  rough_channel.dU.Retau1000.kplus100                          8.5828 w=0.3 (w_iii)  T2 n/a  cal not read/no/no
+
+compressible_channel.Cf  [C_f (channel)]  4 rows
+  compressible_channel.Cf.CH15A                             0.0060798 w=0.01 (w_iii) WIDE  wall log skip outer 42  cal not read/no/no
+  compressible_channel.Cf.CH15B                             0.0049863 w=0.01 (w_iii) WIDE  wall log 19 outer 90  cal not read/no/no
+  compressible_channel.Cf.CH15C                              0.004178 w=0.01 (w_iii) WIDE  wall log 52 outer 186  cal not read/no/no
+  compressible_channel.Cf.CH3                               0.0098209 w=0.01 (w_iii) WIDE  wall log 17 outer 90  cal not read/no/no
+
+compressible_pipe.Cf  [C_f (pipe)]  3 rows
+  compressible_pipe.Cf.P15A                                 0.0087329 w=0.01 (w_iii) WIDE  wall log skip outer 43  cal not read/no/no
+  compressible_pipe.Cf.P15B                                 0.0073784 w=0.01 (w_iii) WIDE  wall log 21 outer 84  cal not read/no/no
+  compressible_pipe.Cf.P15C                                 0.0062127 w=0.01 (w_iii) WIDE  wall log 61 outer 168  cal not read/no/no
+
+sink_flow.Re_theta  [R_theta]  3 rows
+  sink_flow.Re_theta.K1.5e-06                                     690 w=0.03 (w_iii)  T2 n/a  cal not read/no/no
+  sink_flow.Re_theta.K2.5e-06                                     415 w=0.03 (w_iii)  T2 n/a  cal not read/no/no
+  sink_flow.Re_theta.K2.75e-06                                    393 w=0.04 (w_i)  T2 n/a  cal not read/no/no
+
+sink_flow.H  [shape factor H]  3 rows
+  sink_flow.H.K1.5e-06                                          1.435 w=0.01394 (w_i)  T2 n/a  cal not read/no/no
+  sink_flow.H.K2.5e-06                                          1.544 w=0.01295 (w_i)  T2 n/a  cal not read/no/no
+  sink_flow.H.K2.75e-06                                         1.553 w=0.01288 (w_i)  T2 n/a  cal not read/no/no
+
+== 5. Band summary ==
+w set: {'w_iii': 106, 'w_i': 4}
+non-discriminating rows (w > 25% of centre): ['superpipe.lambda.4af', 'superpipe.lambda.8f', 'superpipe.lambda.11f', 'superpipe.lambda.14f', 'superpipe.lambda.18f', 'superpipe.lambda.21f', 'annulus_axial.Cf_i.alpha0.0244', 'annulus_axial.Cf_i.alpha0.0476', 'annulus_axial.Cf_i.alpha0.111', 'annulus_axial.Cf_i.alpha0.2', 'annulus_axial.Cf_i.alpha0.5', 'annulus_axial.Cf_i.alpha0.99', 'annulus_axial.Cf_o.alpha0.0244', 'annulus_axial.Cf_o.alpha0.0476', 'annulus_axial.Cf_o.alpha0.111', 'annulus_axial.Cf_o.alpha0.2', 'annulus_axial.Cf_o.alpha0.5', 'annulus_axial.Cf_o.alpha0.99', 'couette.Cf.Re170', 'couette.Cf.Re258', 'couette.Cf.Re509', 'couette.Cf.Re989', 'couette.Cf.Re1033', 'couette.Cf.Re1975', 'rotating_pipe.lambda.Re0_3020.16.N0.25.case31', 'rotating_pipe.lambda.Re0_3020.16.N0.5.case32', 'rotating_pipe.lambda.Re0_3020.16.N1.case33', 'rotating_pipe.lambda.Re0_3020.16.N2.case34', 'rotating_pipe.lambda.Re0_3020.16.N4.case35', 'curved_channel.Cf_convex.R10.Re87000', 'curved_channel.Cf_convex.R20.Re87000', 'curved_channel.Cf_convex.R3.Re87000', 'curved_channel.Cf_convex.R40.5.Re87000', 'curved_channel.Cf_convex.R6.Re87000', 'curved_channel.Cf_concave.R10.Re87000', 'curved_channel.Cf_concave.R20.Re87000', 'curved_channel.Cf_concave.R3.Re87000', 'curved_channel.Cf_concave.R40.5.Re87000', 'curved_channel.Cf_concave.R6.Re87000', 'injection.Cf_blown', 'injection.Cf_suction', 'rough_pipe.lambda.rk15.logRe6.006', 'rough_pipe.lambda.rk30.6.logRe6.000', 'rough_pipe.lambda.rk60.logRe5.962', 'rough_pipe.lambda.rk126.logRe5.970', 'rough_pipe.lambda.rk252.logRe5.991', 'compressible_channel.Cf.CH15A', 'compressible_channel.Cf.CH15B', 'compressible_channel.Cf.CH15C', 'compressible_channel.Cf.CH3', 'compressible_pipe.Cf.P15A', 'compressible_pipe.Cf.P15B', 'compressible_pipe.Cf.P15C']
+rows with w_ii > 0: [('couette.Cf.Re509', 0.00027)]
+rows with w_i > 0: [('sink_flow.Re_theta.K2.75e-06', 0.04), ('sink_flow.H.K1.5e-06', 0.01394), ('sink_flow.H.K2.5e-06', 0.01295), ('sink_flow.H.K2.75e-06', 0.01288)]
+near-miss matches (independent reference within 2.5% of the row parameter but not within 2%):
+   annulus_axial.Cf_i.alpha0.5: W2026 at (0.5, 2450.0) is 2.20% away
+   annulus_axial.Cf_o.alpha0.5: W2026 at (0.5, 2450.0) is 2.20% away
+
+== 6. Exclusions by step ==
+  annulus_axial.Cf_inner             step 5: 10
+  annulus_axial.Cf_outer             step 5: 10
+  compressible_pipe.Cf               step 1: 1
+  cp_cheng.Retau_top                 step 1: 11
+  cp_corenflos.Retau_moving          step 1: 1
+  cp_cpqs.Retau_fpg                  step 2: 1
+  curved_channel.Cf_concave          step 4: 20
+  curved_channel.Cf_convex           step 4: 20
+  pipe.lambda_superpipe              step 1: 3
+  pipe.lambda_superpipe              step 2: 6
+  pipe.lambda_superpipe              step 5: 9
+  rotating_channel.Retau_stable      step 1: 5
+  rotating_channel.Retau_stable      step 4: 25
+  rotating_channel.Retau_stable      step 5: 1
+  rotating_channel.Retau_unstable    step 1: 5
+  rotating_channel.Retau_unstable    step 4: 25
+  rotating_channel.Retau_unstable    step 5: 1
+  rotating_pipe.lambda               step 1: 5
+  rotating_pipe.lambda               step 2: 5
+  rotating_pipe.lambda               step 4: 20
+  rough_channel.dU                   step 1: 2
+  rough_pipe.lambda                  step 1: 319
+  examples of reasons:
+   annulus_axial.Cf_i.alpha0.0698: not the nearest unused candidate to any of the 6 targets
+   annulus_axial.Cf_o.alpha0.0698: not the nearest unused candidate to any of the 6 targets
+   compressible_pipe.Cf.P3: C_f is stated only in the README text for P15A-C; P3.dat has no header and its README row has no C_f: no committed numeric value, so the row is not made (section 3, row sources)
+   cp_cheng.Retau_top.Re100: source README_source.txt: laminar (Re 100, 300) or incipient turbulence (Re 1000)
+   cp_cheng.Retau_top.Re10000: method WRLES: only rows the source labels DNS are rows
+   cp_cheng.Retau_top.Re100000: method WMLES: only rows the source labels DNS are rows
+   cp_corenflos.Retau_moving.intermediate_type: zero-stress rule: Corenflos' intermediate moving wall has dU/dy ~ 0 (u_tau_m = 0.036 m/s is the source's near-zero value)
+   cp_cpqs.Retau_fpg.C3000b: duplicate of cp_cpqs.Retau_fpg.C3000a (shares every parameter value); the first in file order is kept
+   curved_channel.Cf_concave.R10.Re10000: not in the chosen 10% Re group
+   curved_channel.Cf_convex.R10.Re10000: not in the chosen 10% Re group
+   superpipe.lambda.10f: not the nearest unused candidate to any of the 6 targets
+   superpipe.lambda.22f: survey flagged possibly roughness-affected by the data README (surveys 22, 23, 26)
+   superpipe.lambda.4bf: duplicate of superpipe.lambda.4af (shares every parameter value); the first in file order is kept
+   superpipe.lambda.6bf: duplicate of superpipe.lambda.6af (shares every parameter value); the first in file order is kept
+   rotating_channel.Retau_stable.Reb10000.Ro0: Ro = 0 is the plain channel of F1, never an F3 row (step 1)
+   rotating_channel.Retau_stable.Reb10000.Ro0.45: not in the chosen 10% Re group
+   rotating_channel.Retau_stable.Reb30000.Ro2.4: not the nearest unused candidate to any of the 6 targets
+   rotating_channel.Retau_unstable.Reb10000.Ro0: Ro = 0 is the plain channel of F1, never an F3 row (step 1)
+   rotating_channel.Retau_unstable.Reb10000.Ro0.45: not in the chosen 10% Re group
+   rotating_channel.Retau_unstable.Reb30000.Ro2.4: not the nearest unused candidate to any of the 6 targets
+   rotating_pipe.lambda.Re0_1136.59.N0.25.case15: not in the chosen 10% Re group
+   rotating_pipe.lambda.Re0_1136.59.N0.case14: N = 0 is the plain pipe of F1, never an F3 row (step 1)
+   rotating_pipe.lambda.Re0_1136.59.N4.case20: duplicate of rotating_pipe.lambda.Re0_1136.59.N4.case19 (shares every parameter value); the first in file order is kept
+   rotating_pipe.lambda.Re0_495.29.N1.case11: duplicate of rotating_pipe.lambda.Re0_495.29.N1.case10 (shares every parameter value); the first in file order is kept
+   rough_channel.dU.Retau250.kplus25: k_s+ = 26.25 < 70 (fully rough only)
+   rough_channel.dU.Retau500.kplus50: k_s+ = 52.50 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe3.630: k_s+ = 1.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe3.675: k_s+ = 1.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe3.715: k_s+ = 1.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe3.760: k_s+ = 1.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe3.810: k_s+ = 1.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe3.833: k_s+ = 1.9 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe3.895: k_s+ = 2.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe3.925: k_s+ = 2.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe3.950: k_s+ = 2.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.015: k_s+ = 2.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.111: k_s+ = 3.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.196: k_s+ = 3.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.265: k_s+ = 4.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.330: k_s+ = 5.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.386: k_s+ = 5.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.425: k_s+ = 5.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.470: k_s+ = 6.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.496: k_s+ = 7.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.511: k_s+ = 7.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.550: k_s+ = 8.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.620: k_s+ = 9.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.697: k_s+ = 11.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.760: k_s+ = 13.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.820: k_s+ = 15.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.910: k_s+ = 18.5 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe4.985: k_s+ = 22.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.021: k_s+ = 24.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.049: k_s+ = 26.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.057: k_s+ = 26.5 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.100: k_s+ = 29.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.121: k_s+ = 30.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.164: k_s+ = 34.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.225: k_s+ = 39.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.225: k_s+ = 39.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.250: k_s+ = 41.9 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.310: k_s+ = 48.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.330: k_s+ = 50.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.350: k_s+ = 53.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.366: k_s+ = 55.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.393: k_s+ = 58.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.423: k_s+ = 63.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.455: k_s+ = 68.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk126.logRe5.476: fully rough: each k_s/R keeps only its largest-Re point
+   rough_pipe.lambda.rk15.logRe3.770: k_s+ = 15.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe3.820: k_s+ = 17.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe3.855: k_s+ = 18.9 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe3.905: k_s+ = 20.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe3.955: k_s+ = 23.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe4.041: k_s+ = 30.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe4.076: k_s+ = 32.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe4.079: k_s+ = 33.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe4.114: k_s+ = 36.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe4.133: k_s+ = 37.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe4.179: k_s+ = 41.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe4.196: k_s+ = 43.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe4.270: k_s+ = 52.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe4.290: k_s+ = 54.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe4.314: k_s+ = 58.5 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe4.340: k_s+ = 61.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk15.logRe4.366: k_s+ = 69.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe4.465: k_s+ = 3.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe4.507: k_s+ = 3.5 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe4.644: k_s+ = 4.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe4.708: k_s+ = 5.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe4.748: k_s+ = 5.9 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe4.820: k_s+ = 6.9 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe4.869: k_s+ = 7.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe4.916: k_s+ = 8.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe4.954: k_s+ = 9.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe4.987: k_s+ = 10.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.057: k_s+ = 11.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.100: k_s+ = 13.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.134: k_s+ = 14.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.173: k_s+ = 15.5 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.210: k_s+ = 16.9 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.255: k_s+ = 18.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.283: k_s+ = 20.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.305: k_s+ = 21.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.366: k_s+ = 24.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.415: k_s+ = 28.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.494: k_s+ = 33.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.544: k_s+ = 38.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.580: k_s+ = 41.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.623: k_s+ = 45.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.702: k_s+ = 55.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.748: k_s+ = 60.5 < 70 (fully rough only)
+   rough_pipe.lambda.rk252.logRe5.787: k_s+ = 69.5 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe3.708: k_s+ = 5.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe3.748: k_s+ = 6.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe3.826: k_s+ = 7.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe3.869: k_s+ = 8.5 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe3.935: k_s+ = 9.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe3.978: k_s+ = 10.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.009: k_s+ = 11.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.049: k_s+ = 12.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.079: k_s+ = 13.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.124: k_s+ = 15.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.130: k_s+ = 15.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.190: k_s+ = 18.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.270: k_s+ = 21.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.290: k_s+ = 23.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.309: k_s+ = 24.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.425: k_s+ = 32.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.440: k_s+ = 33.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.560: k_s+ = 43.9 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.584: k_s+ = 46.5 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.636: k_s+ = 52.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk30.6.logRe4.740: k_s+ = 67.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe4.230: k_s+ = 1.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe4.532: k_s+ = 1.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe4.568: k_s+ = 2.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe4.672: k_s+ = 2.5 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe4.716: k_s+ = 2.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe4.763: k_s+ = 3.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe4.898: k_s+ = 3.9 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe4.973: k_s+ = 4.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.009: k_s+ = 4.9 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.025: k_s+ = 5.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.100: k_s+ = 6.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.236: k_s+ = 8.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.270: k_s+ = 8.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.281: k_s+ = 9.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.377: k_s+ = 11.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.493: k_s+ = 14.9 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.534: k_s+ = 16.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.608: k_s+ = 20.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.668: k_s+ = 22.5 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.709: k_s+ = 24.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.756: k_s+ = 27.9 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.792: k_s+ = 30.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.929: k_s+ = 42.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.954: k_s+ = 44.5 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.965: k_s+ = 45.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk507.logRe5.987: k_s+ = 47.9 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe3.700: k_s+ = 2.8 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe3.740: k_s+ = 3.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe3.909: k_s+ = 4.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe3.996: k_s+ = 5.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.090: k_s+ = 6.3 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.161: k_s+ = 7.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.236: k_s+ = 8.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.290: k_s+ = 10.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.391: k_s+ = 12.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.412: k_s+ = 13.2 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.512: k_s+ = 16.6 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.540: k_s+ = 17.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.553: k_s+ = 18.4 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.609: k_s+ = 21.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.699: k_s+ = 26.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.740: k_s+ = 29.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.769: k_s+ = 31.0 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.849: k_s+ = 37.7 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.875: k_s+ = 40.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.930: k_s+ = 46.1 < 70 (fully rough only)
+   rough_pipe.lambda.rk60.logRe4.954: k_s+ = 48.2 < 70 (fully rough only)
+
+== 7. rows.json reproduced ==
+  committed rows.json equals the rebuilt list: yes
+
+== result ==
+ALL CHECKS PASS
