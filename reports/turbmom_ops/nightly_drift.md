@@ -309,7 +309,9 @@ OPENBLAS_CORETYPE=Haswell OMP_NUM_THREADS=1` and the native (x86v4-skylakex) rep
 | `d70_t2p` | control C1 (to 0.01 points against R115's F8 rows): m18n Principle [-18.65, 2.13, -3.8] -> [-18.65, 2.08, -3.82]; C1 PASS -> FAIL, T2' not run (6 lines instead of 86) | **yes: C1 PASS/FAIL, MATCH/MISMATCH, whole T2' body absent** | judge reading; a 0.01-point control sits below the machine noise (0.05) of the m18n march; a class log would record "T2' not run" |
 | `sketch_baumert_wall` | FAIL: the hard-coded pre-edit hash `d4b788274564a273` is the AVX-512 bits; at 5d25071 AVX2 gives `24eddb109393d66b` (checked on the old tree) | none after the fix; one iteration count 337 -> 236 | script fix (bit-identity claim holds on both classes), then P0 reference |
 
-Not resolved: `flow3d_rans_fast_check` (cpp backend is built with `-march=native` by the host's g++; numpy/OpenBLAS emulation
+Resolved later the same day: the script now sends its round-off readings to stderr and logs only the criterion and its verdict
+(native values at the change: channel 6.64e-10 against a floor of 8.13e-10, Couette 1.70e-12 against 7.24e-12; the criterion is
+unchanged). Original note: `flow3d_rans_fast_check` (cpp backend is built with `-march=native` by the host's g++; numpy/OpenBLAS emulation
 does not change it: with -march=znver3 the first table reproduces the runner, the second does not, 3.59e-12 vs 2.56e-12; PASS
 tokens identical everywhere) and `selfsimilar_r86` (about 67 min on 4 cores; runner lines flip Y/N in principle and opt rows).
 

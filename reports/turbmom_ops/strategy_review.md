@@ -3,6 +3,31 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-21, about 20:55 UTC (twenty-seventh entry; covers 16:45 to now)
+
+1. **Movement.**
+   - The bar and the held-out score are unchanged, as expected: the owner paused everything but the 1-D benchmark.
+   - The benchmark is now one self-contained page for 1-D alone (`b1d/SPEC.md`, draft 4). 2-D and 3-D work is parked.
+   - The judge has refused two drafts of the page. After the last one, 104 of 108 rows had sound definitions, inputs and
+     centres; the other four are answered in draft 4 and not yet re-judged. No band is frozen and no model is scored.
+   - Two helpers have pushed first versions: bands from the source papers (1fbe324) and rows for free shear and
+     transitional roughness (12e3334: 5 scored free-shear rows, 2 reported only, 6 roughness rows).
+2. **Negatives in a row.** None on physics; nothing was tried. On the benchmark, 16 of the 108 rows needed a correction
+   after the list was frozen. Most were targets or inputs taken from file headers, or two sources mixed in one row.
+3. **Due for change.**
+   - The papers rarely state an uncertainty: 81 of 108 bands still rest on our own floor. That is a limit of the
+     literature, and it must be printed with every score.
+   - Free-shear bands are 5% to 26%. Those rows can show a large error, not separate two decent models.
+4. **The frame.**
+   - Free shear is 1-D only within the thin-layer approximation, which is worth about 10% in the round jet by the helper's
+     estimate. The SPEC says "exactly", so either the wording or the place of these flows must change. The judge decides.
+   - Main CI: at 440742f every finished job but one is green (two still running at this entry). The one failure printed
+     round-off digits; fixed in this commit.
+5. **Recommendation.** No change of direction. One judge gate on draft 4, the bands and the new rows together; freeze;
+   build and verify the 1-D solver; score S-A, k-ω and SST. Our own rule waits for the owner.
+
+**Owner notice:** no rule has moved the bar or the held-out score for fourteen reviews; expected under the pause.
+
 ## 2026-12-21, about 16:45 UTC (twenty-sixth entry; covers 12:45 to now)
 
 1. **Movement.**
