@@ -225,7 +225,7 @@ class Problem:
             nu = 1.0 / c["Re_tau"]
             self.G = 1.0
             if rough:
-                self.ks = c["ks_over_k"] * c["k_over_H"]
+                self.ks = c["ks_over_delta"] if "ks_over_delta" in c else c["ks_over_k"] * c["k_over_H"]
         elif self.comp:
             if fl == "compressible_pipe":
                 self.m = 1
@@ -1090,7 +1090,16 @@ def solve(case, model, inertial=False, const_mu=False, P=None, levels=None, tol=
         rs = refine(case, model, levels, P, 1e-7 if model != "lam" else tol, verbose, dict(pkw, rough=False))
         rr = refine(case, model, levels, P, 1e-7 if model != "lam" else tol, verbose, dict(pkw, rough=True))
 
+        measure = case.get("measure")
+        if measure not in (None, "centre", "bulk"):
+            raise ValueError(f"unknown measure {measure!r}")
+
         def band_mean(S, U):
+            """u+ (u_tau = 1) by the case's measure: 0.2-0.3 band mean (default), centre-line or half-height mean"""
+            if measure == "centre":
+                return U[S.mesh.nn - 1]
+            if measure == "bulk":
+                return np.sum(S.mesh.w * S.mesh.interp(U[:S.mesh.nn])[0])
             xq, wq = leg.leggauss(8)
             # integrate piecewise between element edges inside [0.2, 0.3]
             e = S.mesh.edges
@@ -1133,18 +1142,19 @@ def solve(case, model, inertial=False, const_mu=False, P=None, levels=None, tol=
 
 
 def main(argv):
-    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-    cases = json.load(open(os.path.join(root, "reports/turbmom_ops/b1d/solver_cases.json")))["cases"]
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
     import argparse
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cases", default=",".join(cases))
+    ap.add_argument("--casefile", default=os.path.join(root, "reports/turbmom_ops/b1d/solver_cases.json"))
+    ap.add_argument("--cases", default=None)
     ap.add_argument("--models", default="sa,kw,sst")
     ap.add_argument("--out", default=None)
     ap.add_argument("-v", action="store_true")
     a = ap.parse_args(argv)
+    cases = json.load(open(a.casefile))["cases"]
     results = {}
-    for name in a.cases.split(","):
+    for name in (a.cases or ",".join(cases)).split(","):
         for model in a.models.split(","):
             variants = [("", {})]
             if name in ("rotating_channel", "rotating_pipe") and model != "lam":

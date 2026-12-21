@@ -31,3 +31,11 @@ def test_every_row_maps_to_a_case_without_solving():
         assert su.nu > 0 and all(u > 0 for u in su.utau) and math.isfinite(su.x1)
         limit = b1d_rows_map.limits(rows)
         assert all(limit(b1d_rows_map.quantity_key(r), 1.0) > 0 for r in rows)
+
+
+def test_transitional_rows_map_to_cases_without_solving():
+    cases = b1d_rows_map.cases(b1d_rows_map.ROWS.with_name("rows_f7_f5t.json"))
+    assert len(cases) == 6
+    assert sorted(c["measure"] for c, _ in cases) == ["bulk"] * 2 + ["centre"] * 4
+    for case, _ in cases:
+        assert b1d.setup(case).ks == case["ks_over_delta"]

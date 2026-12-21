@@ -61,7 +61,11 @@ def case_inputs(row):
         return dict(flow=flow, Re_b=c["Re_b"], R=c["r_c_over_H"])
     if flow == "injection_suction":
         return dict(flow="injection", Re_m=c["Re_m"], v_over_Um=c["v0_over_Um"])
-    if flow == "rough_wall":
+    if flow in ("rough_wall", "rough_wall_transitional"):
+        if row["quantity_group"].endswith("dU_trans"):
+            p = row["parameters"]
+            return dict(flow="rough_channel", Re_tau=p["Re_tau"], ks_over_delta=p["k_s_over_delta"],
+                        measure="bulk" if "barros" in row["row_id"] else "centre")
         if "r_over_k" in c:
             return dict(flow="rough_pipe", r_over_k=c["r_over_k"], Re_D=c["Re_D"])
         return dict(flow="rough_channel", Re_tau=c["Re_tau"], k_over_H=c["k_over_H"], ks_over_k=c["k_s_over_k"])
@@ -106,9 +110,12 @@ def start_guess(case, refs):
 
 
 def cases(path=ROWS):
-    """[(case, rows)] for the distinct cases of the rows, each with its starting guess."""
+    """[(case, rows)] for the distinct wall-bounded cases of the rows in `path`, each with its starting guess.  The
+    free-shear rows of rows_f7_f5t.json (family F7) are not cases of this solver."""
     out = {}
     for row in json.loads(Path(path).read_text())["rows"]:
+        if row["family"] == "F7":
+            continue
         case = case_inputs(row)
         out.setdefault(json.dumps(case, sort_keys=True), (case, []))[1].append(row)
     result = []

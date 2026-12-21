@@ -13,15 +13,20 @@ a centre only for the starting friction velocity and the step-2 limit, as SPEC s
 **Wall-bounded checks done**: every case and model passes (a), (b) and (c) except SST on the curved channel
 (`solver_verification.md`).
 
-**Next.** Free shear (7 cases) and the 6 transitional-roughness rows (frozen on main 934fed8).
-- `src/turbmom/b1d_free.py` is a first draft, NOT verified. Seen to converge at one grid: all S-A cases tried, k-omega on
-  plane jet, round jet, plane wake, mixing r = 0 and 0.6, SST on plane wake and mixing r = 0.6. SST on the jets and on
-  mixing r = 0 does not converge (the march settles into a cycle; spikes of omega at the front).
+**Transitional rows: checked** (`turbmom_b1d_solver_f5t.py`, verification cases that are not rows); mapped in
+`b1d_rows_map.py` (`cases(.../rows_f7_f5t.json)`); no row solved.
+
+**Next: free shear** (`src/turbmom/b1d_free.py`, `b1d_second.py` has no free-shear part).
+- Done: (a) constant eddy viscosity, all 7 flows (`turbmom_b1d_solver_free_exact.py`).
+- Missing: manufactured solutions, second code, the SPEC sequence run through (FreeRun / two_starts never exercised).
+- The pseudo-time mass is the streamwise velocity (marching downstream); with unit mass the jet grows without bound.
+  A segregated warm-up precedes Newton for k-omega and SST. S-A converges from its start on the cases tried; k-omega too;
+  SST does not on the two jets and mixing r = 0: the march cycles, omega spikes at the front, where SST produces omega
+  from the strain alone (alpha S^2) while k is at its ambient value.
 - While drafting, S values of free-shear ROW cases were printed to the screen (jets and wakes have no parameter that
   would make a non-row case). They were not compared with any centre or band, are in no committed file, and nothing was
   chosen by them. The measured ranges are in `rows_f7_f5t.md` section 5, which this session has read. Check (c) for jets
   and wakes therefore needs a rule from the coordinator: print differences only, or compare at a fixed ambient level.
-- Transitional rows: the rough channel needs the centre-line and bulk-velocity measures; not started.
 
 ## Items for the coordinator
 1. **Frozen row input looks wrong.** `rows_f7_f5t.json`, `rough_channel.dU_trans.grit.Retau180.kplus15`:

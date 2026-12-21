@@ -776,7 +776,8 @@ def setup(case: dict, inertial: bool = False, **over) -> Setup:
     elif f == "injection":
         su = Setup(0, 2, ("wall", "wall"), 2.0 / c["Re_m"], ut, 1.0, G=None, constraint="bulk", V=c["v_over_Um"])
     elif f == "rough_channel":
-        su = Setup(0, 1, ("wall", "sym"), 1.0 / c["Re_tau"], (1.0, 1.0), 1.0, G=1.0, ks=c["ks_over_k"] * c["k_over_H"])
+        ks = c["ks_over_delta"] if "ks_over_delta" in c else c["ks_over_k"] * c["k_over_H"]
+        su = Setup(0, 1, ("wall", "sym"), 1.0 / c["Re_tau"], (1.0, 1.0), 1.0, G=1.0, ks=ks)
     elif f in ("compressible_channel", "compressible_pipe"):
         pipe = f.endswith("pipe")
         su = Setup(0, 1, ("sym", "wall") if pipe else ("wall", "sym"), 2.0 / c["Re_b"], ut, 1.0, m=int(pipe), G=None,
@@ -837,6 +838,18 @@ def outputs(case: dict, sol: Solution, inertial: bool = False) -> dict:
     raise ValueError(f)
 
 
+def velocity_measure(case, sol):
+    """the velocity whose smooth-minus-rough difference is Delta U+ (SPEC section 4): "band" (mean over
+    0.2 <= y <= 0.3, the default), "centre" (centre-line) or "bulk" (mean over the half height)."""
+    x, u, how = sol.prob.x, sol.F["u"], case.get("measure", "band")
+    if how == "centre":
+        return float(u[-1])
+    if how == "bulk":
+        return float(np.sum(sol.prob.vol * u) / np.sum(sol.prob.vol))
+    y = np.linspace(0.2, 0.3, 201)
+    return float(np.trapezoid(np.interp(y, x, u), y) / 0.1)
+
+
 def eta99(sol):
     return float(np.interp(0.99, sol.F["u"], sol.prob.x))
 
@@ -870,10 +883,7 @@ class CaseRun:
         out = None if f == "rough_channel" else outputs(self.case, self.sol, self.inertial)
         if f == "rough_channel":
             self.smooth = self._solve(n, self.smooth, ks=0.0)
-            y = np.linspace(0.2, 0.3, 201)
-            us = np.interp(y, self.smooth.prob.x, self.smooth.F["u"])
-            ur = np.interp(y, self.sol.prob.x, self.sol.F["u"])
-            out = {"dUplus": float(np.trapezoid(us - ur, y) / 0.1)}
+            out = {"dUplus": velocity_measure(self.case, self.smooth) - velocity_measure(self.case, self.sol)}
         return out
 
     def _sink_at(self, n, kinf):

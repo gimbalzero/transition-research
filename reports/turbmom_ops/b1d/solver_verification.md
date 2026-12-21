@@ -1,6 +1,6 @@
 # B1D 1-D solver: verification (SPEC section 8)
 
-Logs: `validation/turbmom_b1d_solver_{laminar,mms,compare,status}.log`. Plan and tolerances, committed before the first
+Logs: `validation/turbmom_b1d_solver_{laminar,mms,compare,status,f5t,free_exact}.log`. Plan and tolerances, committed before the first
 run: [`solver_verification_plan.md`](solver_verification_plan.md). No row has been solved; no model has been scored.
 
 (a) laminar exact solution: largest error in units of 0.01 % (pass <= 1). (c) second code: largest difference in units
@@ -35,6 +35,21 @@ Observed order 2.00 or better and error below 0.1 % at n = 800 for every unknown
 on a pipe axis, azimuthal momentum, transpiration, compressible (planar and cylindrical), similarity (sink) terms.
 Not covered by (b): the S-A rough-wall condition and the rough-wall omega conditions, and the sink outer edge.
 
+## Transitional roughness (the two measures of the six rows)
+Verification cases `solver_cases_f5t.json` (not rows): centre-line and bulk Delta U+. (a) laminar PASS; (c) all three
+models agree with the second code (largest 0.07 in units of 0.1 %) PASS; two starts give one turbulent answer. The
+equations are those of the rough channel above; one of the six rows has a doubtful input (`solver_1d_STATE.md`).
+
+## Free shear: NOT verified
+| check | state |
+|---|---|
+| (a) constant eddy viscosity, momentum equation, all 7 flows | PASS (largest 0.76 in units of 0.01 %) |
+| (b) manufactured solutions of the turbulence equations | not done |
+| (c) second code | not done (none written) |
+| SPEC sequence (ambient levels, domain, grid doubling, two starts) | coded, never run through on any case |
+
+Do not run or score F7 with `b1d_free.py` yet. SST does not converge on the two jets and mixing r = 0.
+
 ## What failed or is open
 - **SST on the curved channel does not converge** (verification case R = 5), in either code. Probable cause, an analysis
   and not a proof: where the limiter is active on the concave side, mu_t = rho a1 k / W and the shear stress falls as
@@ -50,5 +65,4 @@ Not covered by (b): the S-A rough-wall condition and the rough-wall omega condit
 - The domain-doubling check of the sink flow and the status rules of SPEC section 4 are in the first code only.
 
 ## Not done
-- Free shear (7 cases) and transitional roughness (6 rows): frozen after the wall-bounded work started; not verified.
 - Side columns: S-A rotation/curvature correction on F3; Wilcox mass-transfer omega condition on injection.
