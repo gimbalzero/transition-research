@@ -61,6 +61,10 @@ def score_row(r, model):
         d["status"] = "3-D mismatch" if "error" not in td else "3-D failed"
         if "error" in td:
             d["note"] = td["error"][-160:].replace("\n", " ")
+        else:
+            bal = td.get("result", {}).get("momentum_balance")
+            d["note"] = f"3-D G1 differs from 2-D G1 by {100 * (d['rel_diff_3d'] or 0):+.2f}%" + (
+                f"; the 3-D run's measured wall shear is {100 * bal:+.1f}% off its force balance (not at steady state)" if bal is not None else "")
     elif abs(err) <= w:
         d["status"] = "pass"
     elif abs(err) <= 2 * w:

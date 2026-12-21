@@ -1,3 +1,24 @@
+# HANDOVER (stage three, F1/F2/F6 reference models in SU2; session rotated 2026-12-21; read this first)
+Branch claude/b1d-su2-f1f2f6. Owner decision 2026-12-21: 1-D is separated from 2-D/3-D; these SU2 results are the cross-check set. No new SU2 runs.
+- **Build:** `CPU_ARCH=haswell tools/su2_build_source.sh /opt/su2 patched` (vanilla 8.5.0 + patches 0001, 0002, 0003; ~5 min). Env `B1D_SU2` overrides the binary.
+  Python: `pip install -r requirements-turbmom.txt`. Laminar checks: `python -I validation/turbmom_b1d_su2_laminar.py` (all <= 0.07%).
+- **Resume (not needed, all units exist):** `tools/run_resumable.sh b1d_f1f2f6 /tmp/b1d_runs/batch.log "/tmp/b1d_runs/*/*/restart.csv" -- python3 tools/b1d_su2.py batch --workers 3`
+  (skips units whose `runs/<run>/<model>.json` exists). Grids: `python tools/b1d_su2.py grids`. Score: `python validation/turbmom_b1d_scores_f1f2f6.py`.
+- **Units:** 55 runs x 3 models = 165, ALL done, no error files (F1 channel 5, open channel 6, pipe 6, superpipe 6, annulus 6 runs; F2 Couette 6, KKH 3, CPQS 5, Corenflos 3, Cheng 2; F6 channel 4, pipe 3).
+  Redone: annulus 0.0244 S-A and k-omega and superpipe 18f k-omega (3-D check had missed 0.5% through a drifting flow rate, D11); Corenflos couette/intermediate S-A (D12).
+- **Scores (frozen rules, rows passed/66):** S-A 11, k-omega 2006 0, SST-Vm 3. Outcomes: S-A pass 11, marginal 9, fail 39, 3-D mismatch 7; k-omega fail 8, unconverged 58;
+  SST pass 3, marginal 5, unconverged 58. k-omega and SST are "unconverged" because G1-G2-G3 keep moving 0.7-1.2% per halving (omega wall value depends on y1);
+  finest-grid value inside w for 13 (k-omega) and 5 (SST) of those, information only. G4/G5 (coordinator's request) NOT run: no new SU2 runs.
+- **F6 3-D mismatch:** every compressible 3-D check differs from 2-D by -5 to -18% in Cf at the same force. The 3-D runs are not at steady state (their wall shear is up to 6% off the
+  force balance; CFL >= 2 diverges or collapses, CFL 0.5 creeps), so these read as unconverged 3-D runs, not a proven solver finding. Laminar 3-D compressible reproduces the exact solution (-0.01%);
+  incompressible 3-D = 2-D to 1e-7; independent of gradient method and spanwise width. The 7 S-A "3-D mismatch" are the F6 rows.
+- **Pending amendment 3 (coordinator):** pipe and annulus rows (D1, D2) must be flagged pending. NOT yet done: the four patch-0003 checks (a) option-off bit-identity (patch 0003 is NOT behind an option;
+  default paths change only when body force and axisymmetric are both on, or KW2006 axisymmetric), (b) pipe vs in-house 1-D per model within 0.5%, (c) wedge vs 2-D (laminar done; turbulent pipe wedge is checked by every pipe unit's 3-D G1, see runs/*/<model>.json threeD),
+  (d) the "pending" flag in scores.
+- **Not done:** T2 profiles are stored (`runs/<run>/<model>.profile.json`, scored grid) but not scored; the scoring log may predate the last commit, rerun the script.
+- **Open problems:** slow geometric pseudo-time convergence (D10 Aitken); k-omega/SST grid sensitivity; compressible 3-D; in-house 1-D cross-check (0.5%) not run.
+- **Deviations:** D1-D13 below (D1 patch 0003; D2 pipe wedge; D3 slab length; D4 grid junction; D5 compressible settings; D6 half channels; D7 iteration control; D8 path check; D9 early tolerances; D10 Aitken; D11 3-D at fixed force; D12 additive controller; D13 Cheng angle search).
+
 # B1D stage two: state (branch claude/b1d-rows)
 
 ## HANDOVER (read this first)

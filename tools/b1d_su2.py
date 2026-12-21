@@ -34,6 +34,9 @@ RATIO = 1.15
 CAP_FRAC = 0.02
 NSTREAM = 4
 LIN_ITER = 25
+CFL3D = 0.5          # 3-D CFL cap
+GRAD_COMP = "WEIGHTED_LEAST_SQUARES"
+ZFRAC = 1.0          # spanwise width of the 3-D planar slab as a fraction of the streamwise length
 NSPAN = 4   # spanwise (planar) or azimuthal (wedge) cells
 WEDGE_DEG = 5.0
 
@@ -108,7 +111,8 @@ def write_mesh(path, y, spec, dim=2):
         wedge = bool(spec["axisym"])
         axis_row = wedge and abs(y[0]) < 1e-14
         th = np.radians(WEDGE_DEG) * np.arange(nz + 1) / nz if wedge else None
-        zs = np.linspace(0.0, L, nz + 1)
+        Lz = L * ZFRAC
+        zs = np.linspace(0.0, Lz, nz + 1)
         ids, pts = {}, []
 
         def node(i, j, k):
@@ -248,8 +252,8 @@ def periodic_string(spec, dim, L, wedge_sign=+1.0):
             pass            # pipe wedge: symmetry side planes (see write_mesh)
         elif spec["axisym"]:
             s += f", zlo, zhi, 0.0, 0.0, 0.0, {wedge_sign * WEDGE_DEG:.15g}, 0.0, 0.0, 0.0, 0.0, 0.0"
-        else:
-            s += f", zlo, zhi, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, {L:.15g}"
+        elif not spec.get("z_sym"):
+            s += f", zlo, zhi, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, {L * ZFRAC:.15g}"
     return s + " )"
 
 
@@ -417,7 +421,7 @@ def spec_markers(sp, dim=2):
     """SU2 marker names by role: lo/hi are wall or sym (axis, free surface)."""
     wall = [m for m, kind in (("lo", sp["lo"]), ("hi", sp["hi"])) if kind == "wall"]
     sym = [m for m, kind in (("lo", sp["lo"]), ("hi", sp["hi"])) if kind in ("sym", "axis") and not (dim == 3 and kind == "axis")]
-    if dim == 3 and sp["axisym"] and sp["lo"] == "axis":
+    if dim == 3 and ((sp["axisym"] and sp["lo"] == "axis") or sp.get("z_sym")):
         sym += ["zlo", "zhi"]
     return {"wall": wall, "sym": sym}
 
@@ -520,7 +524,7 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
     (wd / "meta.json").write_text(json.dumps({"model": model, "level": level, "dim": dim, "id": sp["id"]}))
     if dim == 3:
         max_chunks = min(max_chunks, 16)
-        cfl = min(cfl, 0.5)      # 3-D slabs (cell width = half height) diverge at CFL >~ 1 for high Re; the start is the converged 2-D profile
+        cfl = min(cfl, CFL3D)      # 3-D slabs (cell width = half height) diverge at CFL >~ 1 for high Re; the start is the converged 2-D profile
     mesh = wd / "mesh.su2"
     mp = mesh_path(sp, level, dim)
     mesh.write_text(read_mesh_text(mp))
@@ -748,7 +752,7 @@ def write_cfg_comp(path, model, mesh, st, sp, *, force, iters, cfl, restart, dim
         lines.append("AXISYMMETRIC= YES")
     lines += [periodic_string(sp, dim, L), "BODY_FORCE= YES", f"BODY_FORCE_VECTOR= ( {force:.15g}, 0.0, 0.0 )",
               "MARKER_PLOTTING= ( " + ", ".join(markers["wall"]) + " )", "MARKER_MONITORING= ( " + ", ".join(markers["wall"]) + " )",
-              "NUM_METHOD_GRAD= WEIGHTED_LEAST_SQUARES", f"CFL_NUMBER= {cfl}", "CFL_ADAPT= NO", f"ITER= {iters}",
+              f"NUM_METHOD_GRAD= {GRAD_COMP}", f"CFL_NUMBER= {cfl}", "CFL_ADAPT= NO", f"ITER= {iters}",
               "LINEAR_SOLVER= FGMRES", "LINEAR_SOLVER_PREC= ILU", "LINEAR_SOLVER_ERROR= 1E-10", "LINEAR_SOLVER_ITER= 10",
               "CONV_NUM_METHOD_FLOW= ROE", "MUSCL_FLOW= YES", "SLOPE_LIMITER_FLOW= NONE", "TIME_DISCRE_FLOW= EULER_IMPLICIT",
               "CONV_NUM_METHOD_TURB= SCALAR_UPWIND", "MUSCL_TURB= NO", "TIME_DISCRE_TURB= EULER_IMPLICIT",
@@ -792,7 +796,7 @@ def solve_comp(sp, model, level, dim=2, wd=None, init=None, F=None, max_inner=60
     wd.mkdir(parents=True, exist_ok=True)
     (wd / "meta.json").write_text(json.dumps({"model": model, "level": level, "dim": dim, "id": sp["id"]}))
     if dim == 3:
-        cfl = min(cfl, 0.5)
+        cfl = min(cfl, CFL3D)
     mesh = wd / "mesh.su2"
     mesh.write_text(read_mesh_text(mesh_path(sp, level, dim)))
     L = NSTREAM * sp["Lref"]
