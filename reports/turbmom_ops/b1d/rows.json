@@ -19,9 +19,9 @@
   "H/DNS": 0.01
  },
  "cal_basis": {
-  "S-A": "not read: Spalart & Allmaras (1992) AIAA 92-0439 / (1994) La Recherche Aerospatiale 1: no lawful copy found (papers.md); every row is 'not read', never filled in from memory",
-  "k-omega-2006": "Wilcox (2008) AIAA J. 46(11) read in full. It names these data as the basis of closure choices: (i) the sand-grain roughness condition omega = u_tau^2 S_R/nu, S_R 'chosen to provide a close match to measured rough-surface boundary-layer data of Nikuradse' (Eqs. 14-15), so the Nikuradse rough-pipe rows are 'cal'; (ii) the cross-diffusion and sigma values are chosen from free-shear spreading rates (far wake, mixing layer, plane jet, round jet, radial jet; Table 1, Figs. 1-2) - F7, not in this row list; (iii) the blowing condition omega = u_tau^2 S_B/nu is matched to Andersen, Kays & Moffat boundary-layer velocities (Eqs. 17-18), not to the F4 channel DNS, and SU2 does not apply it. The paper does not name the wall flows behind beta*, beta_0, kappa and alpha (inherited from the author's earlier papers and book, not read): those are recorded 'no' for lack of any named flow, which is a limit of this reading.",
-  "SST": "Menter's AIAA J. 32(8) (1994) paper not obtained. Menter (1992) NASA TM-103975 (NTRS 19930013620) read as the nearest open source: constants from Wilcox (set 1) and Jones-Launder (set 2), a1 = 0.31 from Bradshaw's shear-stress assumption; the model is exercised on a flat-plate ZPG boundary layer, the Fage-Falkner far wake, a Wygnanski-Fiedler flow, the Liepmann-Laufer mixing layer, Samuel-Joubert and Driver adverse-pressure-gradient boundary layers, a backward-facing step and an airfoil. None of those is a B1D row in this list, so every row is 'no' under that source; the 1994 paper may differ."
+  "S-A": "source not read: Spalart & Allmaras (1992) AIAA 92-0439 / (1994) La Recherche Aerospatiale 1: no lawful copy found (papers.md); every row is 'source not read', never filled in from memory",
+  "k-omega-2006": "Wilcox (2008) AIAA J. 46(11) read in full. It names these data as the basis of closure choices: (i) the sand-grain roughness condition omega = u_tau^2 S_R/nu, S_R 'chosen to provide a close match to measured rough-surface boundary-layer data of Nikuradse' (Eqs. 14-15), so the Nikuradse rough-pipe rows are 'cal'; (ii) the cross-diffusion and sigma values are chosen from free-shear spreading rates (far wake, mixing layer, plane jet, round jet, radial jet; Table 1, Figs. 1-2) - F7, not in this row list; (iii) the blowing condition omega = u_tau^2 S_B/nu is matched to Andersen, Kays & Moffat boundary-layer velocities (Eqs. 17-18), not to the F4 channel DNS, and SU2 does not apply it. The paper does not name the wall flows behind beta*, beta_0, kappa and alpha (inherited from the author's earlier papers and book, not read): those rows are labelled 'not named in source read (source cited)', which says nothing about the earlier papers (a limit of this reading).",
+  "SST": "Menter's AIAA J. 32(8) (1994) paper not obtained, so SST rows are 'source not read' except the Nikuradse rows, which are 'cal (named in source read)' because the SST roughness option KIND_ROUGHSST_MODEL= WILCOX1998 (design section 6) applies Wilcox's S_R condition, chosen to match Nikuradse (Wilcox 2008, read). Menter's AIAA J. 32(8) (1994) paper not obtained. Menter (1992) NASA TM-103975 (NTRS 19930013620) read as the nearest open source: constants from Wilcox (set 1) and Jones-Launder (set 2), a1 = 0.31 from Bradshaw's shear-stress assumption; the model is exercised on a flat-plate ZPG boundary layer, the Fage-Falkner far wake, a Wygnanski-Fiedler flow, the Liepmann-Laufer mixing layer, Samuel-Joubert and Driver adverse-pressure-gradient boundary layers, a backward-facing step and an airfoil. None of those is a B1D row in this list; that read is not the 1994 paper, so the label stays 'source not read'."
  },
  "thinning": {
   "channel.Ub": [
@@ -63,12 +63,12 @@
    "step3 3 candidates <= 6: all kept"
   ],
   "cp_corenflos.Retau_fixed": [
-   "candidates after step 1: 4; after step 2 (duplicates): 4",
-   "step3 4 candidates <= 6: all kept"
+   "candidates after step 1: 4; after step 2 (duplicates): 3",
+   "step3 3 candidates <= 6: all kept"
   ],
   "cp_corenflos.Retau_moving": [
-   "candidates after step 1: 3; after step 2 (duplicates): 3",
-   "step3 3 candidates <= 6: all kept"
+   "candidates after step 1: 3; after step 2 (duplicates): 2",
+   "step3 2 candidates <= 6: all kept"
   ],
   "cp_cpqs.Retau_fpg": [
    "candidates after step 1: 6; after step 2 (duplicates): 5",
@@ -272,15 +272,13 @@
      "cp_kkh.Retau_moving.CP3"
     ],
     "cp_corenflos.Retau_fixed": [
-     "cp_corenflos.Retau_fixed.pure_poiseuille",
      "cp_corenflos.Retau_fixed.poiseuille_type",
      "cp_corenflos.Retau_fixed.intermediate_type",
-     "cp_corenflos.Retau_fixed.couette_type"
+     "cp_corenflos.Retau_fixed.couette_type.typcou4"
     ],
     "cp_corenflos.Retau_moving": [
-     "cp_corenflos.Retau_moving.pure_poiseuille",
      "cp_corenflos.Retau_moving.poiseuille_type",
-     "cp_corenflos.Retau_moving.couette_type"
+     "cp_corenflos.Retau_moving.couette_type.typcou4"
     ],
     "cp_cpqs.Retau_fpg": [
      "cp_cpqs.Retau_fpg.C3000a",
@@ -472,7 +470,8 @@
     "dataset": "data/channel_dns/hoyas_jimenez_Re180.prof",
     "value": 15.711028562965646,
     "param": 186.33725,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -494,13 +493,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -583,9 +584,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "channel_dns",
+    "n_files": 68
    },
    "notes": [
     "U_b+ = trapezoid integral of U+ over y/h in [0, 1] of the committed profile"
@@ -617,7 +623,8 @@
     "dataset": "data/channel_dns/hoyas_jimenez_Re550.prof",
     "value": 18.400811187464583,
     "param": 546.73907,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -639,13 +646,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -869,9 +878,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "channel_dns",
+    "n_files": 68
    },
    "notes": [
     "U_b+ = trapezoid integral of U+ over y/h in [0, 1] of the committed profile"
@@ -903,7 +917,8 @@
     "dataset": "data/channel_dns/hoyas_jimenez_Re950.prof",
     "value": 19.827104887366495,
     "param": 933.96381,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -925,13 +940,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -1275,9 +1292,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "channel_dns",
+    "n_files": 68
    },
    "notes": [
     "U_b+ = trapezoid integral of U+ over y/h in [0, 1] of the committed profile"
@@ -1309,7 +1331,8 @@
     "dataset": "data/channel_dns/hoyas_jimenez_Re2000.prof",
     "value": 21.748211941310544,
     "param": 2004.3044,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -1331,13 +1354,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -1949,9 +1974,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "channel_dns",
+    "n_files": 68
    },
    "notes": [
     "U_b+ = trapezoid integral of U+ over y/h in [0, 1] of the committed profile"
@@ -1983,7 +2013,8 @@
     "dataset": "data/channel_dns/lozano_jimenez_Re4200.prof",
     "value": 23.523412374148457,
     "param": 4178.88,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -2005,13 +2036,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -3071,9 +3104,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "channel_dns",
+    "n_files": 68
    },
    "notes": [
     "U_b+ = trapezoid integral of U+ over y/h in [0, 1] of the committed profile"
@@ -3105,7 +3143,8 @@
     "dataset": "data/pipe_dns/Pipe_profiles_Retau500.dat",
     "value": 17.15092816787732,
     "param": 495.6,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -3127,13 +3166,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -3293,9 +3334,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "pipe_dns",
+    "n_files": 28
    },
    "notes": [
     "U_b+ = Re_b/(2 Re_tau) from the file header; sqrt(8/lambda) = 17.1530; profile integral (axis row missing) = 17.1357"
@@ -3327,7 +3373,8 @@
     "dataset": "data/pipe_dns/Pipe_profiles_Retau1140.dat",
     "value": 19.431195901784136,
     "param": 1132.2,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -3349,13 +3396,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -3651,9 +3700,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "pipe_dns",
+    "n_files": 28
    },
    "notes": [
     "U_b+ = Re_b/(2 Re_tau) from the file header; sqrt(8/lambda) = 19.4303; profile integral (axis row missing) = 19.4393"
@@ -3685,7 +3739,8 @@
     "dataset": "data/pipe_dns/Pipe_profiles_Retau2000.dat",
     "value": 20.917849898580123,
     "param": 1972.0,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -3707,13 +3762,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -4167,9 +4224,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "pipe_dns",
+    "n_files": 28
    },
    "notes": [
     "U_b+ = Re_b/(2 Re_tau) from the file header; sqrt(8/lambda) = 20.9198; profile integral (axis row missing) = 20.9155"
@@ -4201,7 +4263,8 @@
     "dataset": "data/pipe_dns/Pipe_profiles_Retau3000.dat",
     "value": 21.966769068146533,
     "param": 3027.3,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -4223,13 +4286,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -4853,9 +4918,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "pipe_dns",
+    "n_files": 28
    },
    "notes": [
     "U_b+ = Re_b/(2 Re_tau) from the file header; sqrt(8/lambda) = 21.9661; profile integral (axis row missing) = 21.9652"
@@ -4887,7 +4957,8 @@
     "dataset": "data/pipe_dns/Pipe_profiles_Retau6000.dat",
     "value": 23.718770285790377,
     "param": 6007.9,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -4909,13 +4980,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -5977,9 +6050,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "pipe_dns",
+    "n_files": 28
    },
    "notes": [
     "U_b+ = Re_b/(2 Re_tau) from the file header; sqrt(8/lambda) = 23.7189; profile integral (axis row missing) = 23.6989"
@@ -6011,7 +6089,8 @@
     "dataset": "data/pipe_dns/Pipe_profiles_Retau12000.dat",
     "value": 25.38450052262207,
     "param": 12054.6,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -6033,13 +6112,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -8053,9 +8134,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "pipe_dns",
+    "n_files": 28
    },
    "notes": [
     "U_b+ = Re_b/(2 Re_tau) from the file header; sqrt(8/lambda) = 25.3796; profile integral (axis row missing) = 25.3841"
@@ -8089,7 +8175,8 @@
     "dataset": "data/superpipe_mckeon2004/friction.csv",
     "value": 0.019277,
     "param": 1824.7,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -8111,13 +8198,15 @@
      }
     ]
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -8215,9 +8304,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "superpipe_mckeon2004",
+    "n_files": 10
    },
    "notes": [
     "no lambda uncertainty at a stated level is in the committed README (it gives velocity +-0.3% and U+ +-0.57% at 95%, and a ~1% reprocessing spread); the paper itself is not read, so w_i = 0 and the 2% experimental floor sets w",
@@ -8252,7 +8346,8 @@
     "dataset": "data/superpipe_mckeon2004/friction.csv",
     "value": 0.015255,
     "param": 5108.5,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -8274,13 +8369,15 @@
      }
     ]
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -8398,9 +8495,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "superpipe_mckeon2004",
+    "n_files": 10
    },
    "notes": [
     "no lambda uncertainty at a stated level is in the committed README (it gives velocity +-0.3% and U+ +-0.57% at 95%, and a ~1% reprocessing spread); the paper itself is not read, so w_i = 0 and the 2% experimental floor sets w",
@@ -8435,7 +8537,8 @@
     "dataset": "data/superpipe_mckeon2004/friction.csv",
     "value": 0.013223,
     "param": 10914.0,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -8457,13 +8560,15 @@
      }
     ]
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -8595,9 +8700,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "superpipe_mckeon2004",
+    "n_files": 10
    },
    "notes": [
     "no lambda uncertainty at a stated level is in the committed README (it gives velocity +-0.3% and U+ +-0.57% at 95%, and a ~1% reprocessing spread); the paper itself is not read, so w_i = 0 and the 2% experimental floor sets w",
@@ -8632,7 +8742,8 @@
     "dataset": "data/superpipe_mckeon2004/friction.csv",
     "value": 0.011283,
     "param": 25279.0,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -8654,13 +8765,15 @@
      }
     ]
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -8792,9 +8905,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "superpipe_mckeon2004",
+    "n_files": 10
    },
    "notes": [
     "no lambda uncertainty at a stated level is in the committed README (it gives velocity +-0.3% and U+ +-0.57% at 95%, and a ~1% reprocessing spread); the paper itself is not read, so w_i = 0 and the 2% experimental floor sets w",
@@ -8829,7 +8947,8 @@
     "dataset": "data/superpipe_mckeon2004/friction.csv",
     "value": 0.0093998,
     "param": 76478.0,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -8851,13 +8970,15 @@
      }
     ]
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -8989,9 +9110,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "superpipe_mckeon2004",
+    "n_files": 10
    },
    "notes": [
     "no lambda uncertainty at a stated level is in the committed README (it gives velocity +-0.3% and U+ +-0.57% at 95%, and a ~1% reprocessing spread); the paper itself is not read, so w_i = 0 and the 2% experimental floor sets w",
@@ -9026,7 +9152,8 @@
     "dataset": "data/superpipe_mckeon2004/friction.csv",
     "value": 0.0082588,
     "param": 165700.0,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -9048,13 +9175,15 @@
      }
     ]
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -9186,9 +9315,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "superpipe_mckeon2004",
+    "n_files": 10
    },
    "notes": [
     "no lambda uncertainty at a stated level is in the committed README (it gives velocity +-0.3% and U+ +-0.57% at 95%, and a ~1% reprocessing spread); the paper itself is not read, so w_i = 0 and the 2% experimental floor sets w",
@@ -9221,20 +9355,23 @@
     "dataset": "data/open_channel_dns/oc_Retau180_profiles.dat",
     "value": 15.773990907596856,
     "param": 180.686005,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -9331,9 +9468,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "open_channel_dns",
+    "n_files": 13
    },
    "notes": [
     "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
@@ -9365,20 +9507,23 @@
     "dataset": "data/open_channel_dns/oc_Retau550_profiles.dat",
     "value": 18.498810536807557,
     "param": 540.578308,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -9576,9 +9721,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "open_channel_dns",
+    "n_files": 13
    },
    "notes": [
     "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
@@ -9610,20 +9760,23 @@
     "dataset": "data/open_channel_dns/oc_Retau1000_profiles.dat",
     "value": 20.251578894279323,
     "param": 994.435486,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -9925,9 +10078,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "open_channel_dns",
+    "n_files": 13
    },
    "notes": [
     "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
@@ -9959,20 +10117,23 @@
     "dataset": "data/open_channel_dns/oc_Retau2000_profiles.dat",
     "value": 21.871131501155816,
     "param": 1995.78223,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -10464,9 +10625,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "open_channel_dns",
+    "n_files": 13
    },
    "notes": [
     "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
@@ -10498,20 +10664,23 @@
     "dataset": "data/open_channel_dns/oc_Retau3000_profiles.dat",
     "value": 22.798631890180907,
     "param": 3008.95728,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -11193,9 +11362,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "open_channel_dns",
+    "n_files": 13
    },
    "notes": [
     "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
@@ -11227,20 +11401,23 @@
     "dataset": "data/open_channel_dns/oc_Retau6000_profiles.dat",
     "value": 24.62509783931893,
     "param": 6010.12207,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -12394,9 +12571,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "open_channel_dns",
+    "n_files": 13
    },
    "notes": [
     "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
@@ -12433,7 +12615,8 @@
      0.0244,
      2690.0
     ],
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -12461,22 +12644,29 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (C_f table)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "annulus_dns",
+    "n_files": 19
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
@@ -12513,7 +12703,8 @@
      0.0476,
      2630.0
     ],
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -12541,22 +12732,29 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (C_f table)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "annulus_dns",
+    "n_files": 19
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
@@ -12593,7 +12791,8 @@
      0.111,
      2575.0
     ],
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -12621,22 +12820,29 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (C_f table)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "annulus_dns",
+    "n_files": 19
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
@@ -12673,7 +12879,8 @@
      0.2,
      2545.0
     ],
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -12701,22 +12908,29 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (C_f table)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "annulus_dns",
+    "n_files": 19
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
@@ -12753,7 +12967,8 @@
      0.5,
      2505.0
     ],
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -12781,22 +12996,29 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (C_f table)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "annulus_dns",
+    "n_files": 19
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
@@ -12833,7 +13055,8 @@
      0.99,
      2495.0
     ],
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -12861,22 +13084,29 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (C_f table)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "annulus_dns",
+    "n_files": 19
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
@@ -12913,7 +13143,8 @@
      0.0244,
      2690.0
     ],
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -12941,22 +13172,29 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (C_f table)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "annulus_dns",
+    "n_files": 19
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
@@ -12993,7 +13231,8 @@
      0.0476,
      2630.0
     ],
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -13021,22 +13260,29 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (C_f table)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "annulus_dns",
+    "n_files": 19
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
@@ -13073,7 +13319,8 @@
      0.111,
      2575.0
     ],
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -13101,22 +13348,29 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (C_f table)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "annulus_dns",
+    "n_files": 19
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
@@ -13153,7 +13407,8 @@
      0.2,
      2545.0
     ],
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -13181,22 +13436,29 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (C_f table)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "annulus_dns",
+    "n_files": 19
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
@@ -13233,7 +13495,8 @@
      0.5,
      2505.0
     ],
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -13261,22 +13524,29 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (C_f table)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "annulus_dns",
+    "n_files": 19
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
@@ -13313,7 +13583,8 @@
      0.99,
      2495.0
     ],
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -13341,22 +13612,29 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (C_f table)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "annulus_dns",
+    "n_files": 19
    },
    "notes": [
     "q = alpha = r_i/r_o (section 16 N1)"
@@ -13388,7 +13666,8 @@
     "dataset": "data/couette_dns/coue171.dat",
     "value": 0.006455931123350091,
     "param": 170.4466092609367,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -13410,13 +13689,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall (folded half channel)",
@@ -13565,9 +13846,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_dns",
+    "n_files": 39
    },
    "notes": [
     "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
@@ -13599,7 +13885,8 @@
     "dataset": "data/couette_dns/coue260.dat",
     "value": 0.005797046043458108,
     "param": 258.42455958459306,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -13621,13 +13908,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall (folded half channel)",
@@ -13789,9 +14078,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_dns",
+    "n_files": 39
    },
    "notes": [
     "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
@@ -13804,7 +14098,7 @@
    "quantity": "Cf",
    "quantity_group": "couette.Cf",
    "quantity_label": "C_f = 2 tau_w/(rho u_c^2)",
-   "value_centre": 0.0050527981501585955,
+   "value_centre": 0.005027395941203089,
    "row_source_value": 0.00505552312661672,
    "value_unit": "fraction of the centre",
    "parameters": {
@@ -13820,10 +14114,11 @@
     "ref": "LM2018",
     "cite": "Lee & Moser 2018 (J. Fluid Mech. 842, 128)",
     "type": "DNS",
-    "dataset": "data/couette_dns_lee_moser2018/LM_Couette_R0500_020PI_mean_prof.txt",
-    "value": 0.0050527981501585955,
-    "param": 502.635,
-    "is_row_source": false
+    "dataset": "data/couette_dns_lee_moser2018/LM_Couette_R0500_100PI_mean_prof.txt",
+    "value": 0.005027395941203089,
+    "param": 501.37,
+    "is_row_source": false,
+    "run": "R0500_100PI, the paper's main case (100 pi box)"
    },
    "other_references": {
     "band_only_directories": [
@@ -13833,9 +14128,10 @@
      {
       "ref": "LM2018",
       "cite": "Lee & Moser 2018 (J. Fluid Mech. 842, 128)",
-      "value": 0.0050527981501585955,
-      "param": 502.635,
-      "dataset": "data/couette_dns_lee_moser2018/LM_Couette_R0500_020PI_mean_prof.txt"
+      "value": 0.005027395941203089,
+      "param": 501.37,
+      "dataset": "data/couette_dns_lee_moser2018/LM_Couette_R0500_100PI_mean_prof.txt",
+      "run": "R0500_100PI, the paper's main case (100 pi box)"
      }
     ],
     "nearest_non_matching": [
@@ -13853,13 +14149,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
-   "w_ii": 0.00026965023905010455,
+   "w_ii": 0.0027973911088948165,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall (folded half channel)",
@@ -14133,9 +14431,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_dns",
+    "n_files": 39
    },
    "notes": [
     "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
@@ -14167,7 +14470,8 @@
     "dataset": "data/couette_dns/coue986.dat",
     "value": 0.00430179054018786,
     "param": 989.3925269269909,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -14189,13 +14493,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall (folded half channel)",
@@ -14599,9 +14905,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_dns",
+    "n_files": 39
    },
    "notes": [
     "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
@@ -14633,7 +14944,8 @@
     "dataset": "data/couette_dns/Cou1000.16pi.avg.txt",
     "value": 0.004227998719823894,
     "param": 1033.13149884,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -14655,13 +14967,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall (folded half channel)",
@@ -15025,9 +15339,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_dns",
+    "n_files": 39
    },
    "notes": [
     "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
@@ -15059,7 +15378,8 @@
     "dataset": "data/couette_dns/Cou2000.16pi.avg.txt",
     "value": 0.003572457655097537,
     "param": 1975.308761,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -15081,13 +15401,15 @@
      }
     ]
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall (folded half channel)",
@@ -15699,9 +16021,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_dns",
+    "n_files": 39
    },
    "notes": [
     "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
@@ -15737,7 +16064,8 @@
     "dataset": "data/couette_poiseuille_kkh/kkh_cp1.dat",
     "value": 148.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -15746,13 +16074,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "fixed",
@@ -15861,9 +16191,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_kkh",
+    "n_files": 12
    },
    "notes": [
     "Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"
@@ -15899,7 +16234,8 @@
     "dataset": "data/couette_poiseuille_kkh/kkh_cp2.dat",
     "value": 152.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -15908,13 +16244,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "fixed",
@@ -16039,9 +16377,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_kkh",
+    "n_files": 12
    },
    "notes": [
     "Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"
@@ -16077,7 +16420,8 @@
     "dataset": "data/couette_poiseuille_kkh/kkh_cp3.dat",
     "value": 154.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -16086,13 +16430,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "fixed",
@@ -16254,9 +16600,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_kkh",
+    "n_files": 12
    },
    "notes": [
     "Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"
@@ -16292,7 +16643,8 @@
     "dataset": "data/couette_poiseuille_kkh/kkh_cp1.dat",
     "value": 79.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -16301,13 +16653,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "moving",
@@ -16362,9 +16716,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_kkh",
+    "n_files": 12
    },
    "notes": [
     "Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"
@@ -16400,7 +16759,8 @@
     "dataset": "data/couette_poiseuille_kkh/kkh_cp2.dat",
     "value": 49.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -16409,13 +16769,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "moving",
@@ -16458,9 +16820,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_kkh",
+    "n_files": 12
    },
    "notes": [
     "Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"
@@ -16496,7 +16863,8 @@
     "dataset": "data/couette_poiseuille_kkh/kkh_cp3.dat",
     "value": 17.7,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -16505,13 +16873,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "moving",
@@ -16538,105 +16908,17 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_kkh",
+    "n_files": 12
    },
    "notes": [
     "Re_tau = u_tau delta/nu, delta = half gap; value as printed in the file header and README"
-   ]
-  },
-  {
-   "row_id": "cp_corenflos.Retau_fixed.pure_poiseuille",
-   "family": "F2",
-   "flow": "couette_poiseuille",
-   "quantity": "Retau",
-   "quantity_group": "cp_corenflos.Retau_fixed",
-   "quantity_label": "Corenflos Re_tau (u_tau), fixed wall",
-   "value_centre": 160.38,
-   "row_source_value": 160.38,
-   "value_unit": "fraction of the centre",
-   "parameters": {
-    "case": "pure_poiseuille",
-    "Re_q": 5100.0,
-    "Re_w": 0.0,
-    "u_tau_m_s": 0.162,
-    "delta_mm": 14.85
-   },
-   "case_inputs": {
-    "Re_q": 5100.0,
-    "Re_w": 0.0,
-    "note": "Re_q = Uq h/nu, Re_w = Uw h/nu, h = 29.7 mm full gap, nu = 1.5e-5"
-   },
-   "source_file": "data/couette_poiseuille_corenflos/corenflos_cases.dat",
-   "primary_reference": {
-    "ref": "Cor1993",
-    "cite": "Corenflos et al. 1993 (5th Int. Symp. Refined Flow Modelling); ERCOFTAC case 036",
-    "type": "exp",
-    "dataset": "data/couette_poiseuille_corenflos/corenflos_cases.dat",
-    "value": 160.38,
-    "param": null,
-    "is_row_source": true
-   },
-   "other_references": {
-    "band_only_directories": [
-     "couette_poiseuille"
-    ],
-    "matched_independent": [],
-    "nearest_non_matching": []
-   },
-   "w_i": 0.0,
-   "w_ii": 0.0,
-   "w_iii": 0.01,
-   "w": 0.01,
-   "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": false,
-   "t2": [
-    {
-     "wall": "fixed",
-     "delta": "distance to the zero-stress point from the linear stress law, 0.5000 h",
-     "log": {
-      "n": 0,
-      "skipped": "fewer than 5 points in the log window"
-     },
-     "outer": {
-      "n": 10,
-      "y_over_delta": [
-       0.15318,
-       0.18648,
-       0.21978,
-       0.25308,
-       0.31968,
-       0.45288,
-       0.58608,
-       0.71928,
-       0.85248,
-       0.98568
-      ],
-      "y_plus": [
-       24.567,
-       29.9077,
-       35.2483,
-       40.589,
-       51.2703,
-       72.6329,
-       93.9955,
-       115.358,
-       136.721,
-       158.083
-      ]
-     }
-    }
-   ],
-   "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
-   },
-   "notes": [
-    "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either",
-    "pure Poiseuille inflow (Uw = 0) is included as the source lists it as a case; an F1 reading would drop it (flag for the GATE)"
    ]
   },
   {
@@ -16651,6 +16933,7 @@
    "value_unit": "fraction of the centre",
    "parameters": {
     "case": "poiseuille_type",
+    "station_file": "typpoi5",
     "Re_q": 5080.0,
     "Re_w": 3960.0,
     "u_tau_m_s": 0.145,
@@ -16669,7 +16952,8 @@
     "dataset": "data/couette_poiseuille_corenflos/corenflos_cases.dat",
     "value": 143.54999999999998,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -16678,13 +16962,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "fixed",
@@ -16731,12 +17017,18 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_corenflos",
+    "n_files": 5
    },
    "notes": [
-    "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either"
+    "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either",
+    "station 5 profile file"
    ]
   },
   {
@@ -16751,6 +17043,7 @@
    "value_unit": "fraction of the centre",
    "parameters": {
     "case": "intermediate_type",
+    "station_file": "typint5",
     "Re_q": 5020.0,
     "Re_w": 5940.0,
     "u_tau_m_s": 0.141,
@@ -16769,7 +17062,8 @@
     "dataset": "data/couette_poiseuille_corenflos/corenflos_cases.dat",
     "value": 139.59,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -16778,13 +17072,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "fixed",
@@ -16835,16 +17131,22 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_corenflos",
+    "n_files": 5
    },
    "notes": [
-    "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either"
+    "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either",
+    "station 5 profile file"
    ]
   },
   {
-   "row_id": "cp_corenflos.Retau_fixed.couette_type",
+   "row_id": "cp_corenflos.Retau_fixed.couette_type.typcou4",
    "family": "F2",
    "flow": "couette_poiseuille",
    "quantity": "Retau",
@@ -16855,6 +17157,7 @@
    "value_unit": "fraction of the centre",
    "parameters": {
     "case": "couette_type",
+    "station_file": "typcou4",
     "Re_q": 4800.0,
     "Re_w": 9900.0,
     "u_tau_m_s": 0.116,
@@ -16873,7 +17176,8 @@
     "dataset": "data/couette_poiseuille_corenflos/corenflos_cases.dat",
     "value": 114.84,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -16882,13 +17186,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "fixed",
@@ -16900,132 +17206,47 @@
      "outer": {
       "n": 11,
       "y_over_delta": [
-       0.154,
-       0.174,
-       0.214,
-       0.254,
-       0.314,
-       0.414,
-       0.514,
-       0.614,
-       0.714,
-       0.814,
-       0.914
+       0.16,
+       0.2,
+       0.24,
+       0.3,
+       0.4,
+       0.5,
+       0.6,
+       0.7,
+       0.8,
+       0.9,
+       1.0
       ],
       "y_plus": [
-       17.6854,
-       19.9822,
-       24.5758,
-       29.1694,
-       36.0598,
-       47.5438,
-       59.0278,
-       70.5118,
-       81.9958,
-       93.4798,
-       104.964
+       18.3744,
+       22.968,
+       27.5616,
+       34.452,
+       45.936,
+       57.42,
+       68.904,
+       80.388,
+       91.872,
+       103.356,
+       114.84
       ]
      }
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
    },
-   "notes": [
-    "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either"
-   ]
-  },
-  {
-   "row_id": "cp_corenflos.Retau_moving.pure_poiseuille",
-   "family": "F2",
-   "flow": "couette_poiseuille",
-   "quantity": "Retau",
-   "quantity_group": "cp_corenflos.Retau_moving",
-   "quantity_label": "Corenflos Re_tau (u_tau), moving wall",
-   "value_centre": 160.38,
-   "row_source_value": 160.38,
-   "value_unit": "fraction of the centre",
-   "parameters": {
-    "case": "pure_poiseuille",
-    "Re_q": 5100.0,
-    "Re_w": 0.0,
-    "u_tau_m_s": 0.162,
-    "delta_mm": 14.85
-   },
-   "case_inputs": {
-    "Re_q": 5100.0,
-    "Re_w": 0.0,
-    "note": "Re_q = Uq h/nu, Re_w = Uw h/nu, h = 29.7 mm full gap, nu = 1.5e-5"
-   },
-   "source_file": "data/couette_poiseuille_corenflos/corenflos_cases.dat",
-   "primary_reference": {
-    "ref": "Cor1993",
-    "cite": "Corenflos et al. 1993 (5th Int. Symp. Refined Flow Modelling); ERCOFTAC case 036",
-    "type": "exp",
-    "dataset": "data/couette_poiseuille_corenflos/corenflos_cases.dat",
-    "value": 160.38,
-    "param": null,
-    "is_row_source": true
-   },
-   "other_references": {
-    "band_only_directories": [
-     "couette_poiseuille"
-    ],
-    "matched_independent": [],
-    "nearest_non_matching": []
-   },
-   "w_i": 0.0,
-   "w_ii": 0.0,
-   "w_iii": 0.01,
-   "w": 0.01,
-   "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": false,
-   "t2": [
-    {
-     "wall": "moving",
-     "delta": "distance to the zero-stress point from the linear stress law, 0.5000 h",
-     "log": {
-      "n": 0,
-      "skipped": "fewer than 5 points in the log window"
-     },
-     "outer": {
-      "n": 9,
-      "y_over_delta": [
-       0.881118,
-       0.747918,
-       0.614708,
-       0.481518,
-       0.348318,
-       0.281718,
-       0.248418,
-       0.215118,
-       0.181818
-      ],
-      "y_plus": [
-       141.314,
-       119.951,
-       98.5869,
-       77.2259,
-       55.8632,
-       45.1819,
-       39.8413,
-       34.5006,
-       29.16
-      ]
-     }
-    }
-   ],
-   "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_corenflos",
+    "n_files": 5
    },
    "notes": [
     "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either",
-    "pure Poiseuille inflow (Uw = 0) is included as the source lists it as a case; an F1 reading would drop it (flag for the GATE)"
+    "couette-type: stations 4 (typcou4) and 5 (typcou5) share every parameter; step 2 keeps the first in file order, typcou4"
    ]
   },
   {
@@ -17040,6 +17261,7 @@
    "value_unit": "fraction of the centre",
    "parameters": {
     "case": "poiseuille_type",
+    "station_file": "typpoi5",
     "Re_q": 5080.0,
     "Re_w": 3960.0,
     "u_tau_m_s": 0.083,
@@ -17058,7 +17280,8 @@
     "dataset": "data/couette_poiseuille_corenflos/corenflos_cases.dat",
     "value": 82.17,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -17067,13 +17290,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "moving",
@@ -17108,16 +17333,22 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_corenflos",
+    "n_files": 5
    },
    "notes": [
-    "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either"
+    "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either",
+    "station 5 profile file"
    ]
   },
   {
-   "row_id": "cp_corenflos.Retau_moving.couette_type",
+   "row_id": "cp_corenflos.Retau_moving.couette_type.typcou4",
    "family": "F2",
    "flow": "couette_poiseuille",
    "quantity": "Retau",
@@ -17128,6 +17359,7 @@
    "value_unit": "fraction of the centre",
    "parameters": {
     "case": "couette_type",
+    "station_file": "typcou4",
     "Re_q": 4800.0,
     "Re_w": 9900.0,
     "u_tau_m_s": 0.116,
@@ -17146,7 +17378,8 @@
     "dataset": "data/couette_poiseuille_corenflos/corenflos_cases.dat",
     "value": 114.84,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -17155,13 +17388,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "moving",
@@ -17171,43 +17406,51 @@
       "skipped": "fewer than 5 points in the log window"
      },
      "outer": {
-      "n": 11,
+      "n": 12,
       "y_over_delta": [
-       0.986,
-       0.886,
-       0.786,
-       0.686,
-       0.586,
-       0.486,
-       0.386,
-       0.326,
-       0.266,
-       0.226,
-       0.186
+       1.0,
+       0.9,
+       0.8,
+       0.7,
+       0.6,
+       0.5,
+       0.4,
+       0.34,
+       0.28,
+       0.24,
+       0.2,
+       0.16
       ],
       "y_plus": [
-       113.232,
-       101.748,
-       90.2642,
-       78.7802,
-       67.2962,
-       55.8122,
-       44.3282,
-       37.4378,
-       30.5474,
-       25.9538,
-       21.3602
+       114.84,
+       103.356,
+       91.872,
+       80.388,
+       68.904,
+       57.42,
+       45.936,
+       39.0456,
+       32.1552,
+       27.5616,
+       22.968,
+       18.3744
       ]
      }
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_corenflos",
+    "n_files": 5
    },
    "notes": [
-    "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either"
+    "quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either",
+    "couette-type: stations 4 (typcou4) and 5 (typcou5) share every parameter; step 2 keeps the first in file order, typcou4"
    ]
   },
   {
@@ -17239,7 +17482,8 @@
     "dataset": "data/couette_poiseuille_cpqs/cpqs_C3000a.dat",
     "value": 281.37997396758715,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -17248,13 +17492,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "FPG wall",
@@ -17714,9 +17960,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_cpqs",
+    "n_files": 3
    },
    "notes": [
     "Re_tau,FPG = Re * sqrt(|dU/dy h/Uw| / Re) at the wall row",
@@ -17752,7 +18003,8 @@
     "dataset": "data/couette_poiseuille_cpqs/cpqs_C6000a.dat",
     "value": 525.6980558077041,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -17761,13 +18013,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "FPG wall",
@@ -18247,9 +18501,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_cpqs",
+    "n_files": 3
    },
    "notes": [
     "Re_tau,FPG = Re * sqrt(|dU/dy h/Uw| / Re) at the wall row",
@@ -18285,7 +18544,8 @@
     "dataset": "data/couette_poiseuille_cpqs/cpqs_C6000b.dat",
     "value": 532.0993242995146,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -18294,13 +18554,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "FPG wall",
@@ -18780,9 +19042,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_cpqs",
+    "n_files": 3
    },
    "notes": [
     "Re_tau,FPG = Re * sqrt(|dU/dy h/Uw| / Re) at the wall row",
@@ -18818,7 +19085,8 @@
     "dataset": "data/couette_poiseuille_cpqs/cpqs_C12000a.dat",
     "value": 979.3255711764091,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -18827,13 +19095,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "FPG wall",
@@ -19563,9 +19833,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_cpqs",
+    "n_files": 3
    },
    "notes": [
     "Re_tau,FPG = Re * sqrt(|dU/dy h/Uw| / Re) at the wall row",
@@ -19601,7 +19876,8 @@
     "dataset": "data/couette_poiseuille_cpqs/cpqs_C12000b.dat",
     "value": 997.6054948124535,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -19610,13 +19886,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "FPG wall",
@@ -20110,9 +20388,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_cpqs",
+    "n_files": 3
    },
    "notes": [
     "Re_tau,FPG = Re * sqrt(|dU/dy h/Uw| / Re) at the wall row",
@@ -20146,7 +20429,8 @@
     "dataset": "data/couette_poiseuille_cheng2023/cheng2023_table1.dat",
     "value": 304.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -20155,22 +20439,29 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table 1)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_cheng2023",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20201,7 +20492,8 @@
     "dataset": "data/couette_poiseuille_cheng2023/cheng2023_table1.dat",
     "value": 433.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -20210,22 +20502,29 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table 1)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_poiseuille_cheng2023",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20257,29 +20556,37 @@
     "dataset": "data/rotating_channel_dns/brethouwer2017_table1.dat",
     "value": 1445.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table I)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_channel_dns",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20311,29 +20618,37 @@
     "dataset": "data/rotating_channel_dns/brethouwer2017_table1.dat",
     "value": 988.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table I)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_channel_dns",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20365,29 +20680,37 @@
     "dataset": "data/rotating_channel_dns/brethouwer2017_table1.dat",
     "value": 670.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table I)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_channel_dns",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20419,29 +20742,37 @@
     "dataset": "data/rotating_channel_dns/brethouwer2017_table1.dat",
     "value": 462.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table I)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_channel_dns",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20473,29 +20804,37 @@
     "dataset": "data/rotating_channel_dns/brethouwer2017_table1.dat",
     "value": 318.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table I)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_channel_dns",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20527,29 +20866,37 @@
     "dataset": "data/rotating_channel_dns/brethouwer2017_table1.dat",
     "value": 302.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table I)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_channel_dns",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20581,29 +20928,37 @@
     "dataset": "data/rotating_channel_dns/brethouwer2017_table1.dat",
     "value": 925.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table I)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_channel_dns",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20635,29 +20990,37 @@
     "dataset": "data/rotating_channel_dns/brethouwer2017_table1.dat",
     "value": 613.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table I)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_channel_dns",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20689,29 +21052,37 @@
     "dataset": "data/rotating_channel_dns/brethouwer2017_table1.dat",
     "value": 428.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table I)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_channel_dns",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20743,29 +21114,37 @@
     "dataset": "data/rotating_channel_dns/brethouwer2017_table1.dat",
     "value": 363.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table I)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_channel_dns",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20797,29 +21176,37 @@
     "dataset": "data/rotating_channel_dns/brethouwer2017_table1.dat",
     "value": 319.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table I)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_channel_dns",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20851,29 +21238,37 @@
     "dataset": "data/rotating_channel_dns/brethouwer2017_table1.dat",
     "value": 300.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
    "w": 0.005,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (Table I)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_channel_dns",
+    "n_files": 6
    },
    "notes": []
   },
@@ -20908,20 +21303,23 @@
     "dataset": "data/rotating_pipe_dns/summary_all_cases.dat",
     "value": 0.0143904,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -21541,9 +21939,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_pipe_dns",
+    "n_files": 7
    },
    "notes": [
     "grouped by nominal Re_tau0 (column 2) per the table; same groups as Re_b (section 16 N4)"
@@ -21580,20 +21983,23 @@
     "dataset": "data/rotating_pipe_dns/summary_all_cases.dat",
     "value": 0.0121004,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -22211,9 +22617,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_pipe_dns",
+    "n_files": 7
    },
    "notes": [
     "grouped by nominal Re_tau0 (column 2) per the table; same groups as Re_b (section 16 N4)"
@@ -22250,20 +22661,23 @@
     "dataset": "data/rotating_pipe_dns/summary_all_cases.dat",
     "value": 0.0093645,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -22879,9 +23293,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_pipe_dns",
+    "n_files": 7
    },
    "notes": [
     "grouped by nominal Re_tau0 (column 2) per the table; same groups as Re_b (section 16 N4)"
@@ -22918,20 +23337,23 @@
     "dataset": "data/rotating_pipe_dns/summary_all_cases.dat",
     "value": 0.0064135,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -23543,9 +23965,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_pipe_dns",
+    "n_files": 7
    },
    "notes": [
     "grouped by nominal Re_tau0 (column 2) per the table; same groups as Re_b (section 16 N4)"
@@ -23582,20 +24009,23 @@
     "dataset": "data/rotating_pipe_dns/summary_all_cases.dat",
     "value": 0.0052243,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -24203,9 +24633,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rotating_pipe_dns",
+    "n_files": 7
    },
    "notes": [
     "grouped by nominal Re_tau0 (column 2) per the table; same groups as Re_b (section 16 N4)"
@@ -24238,7 +24673,8 @@
     "dataset": "data/curved_channel_dns/R10_Re87000_stats_out.dat",
     "value": 0.0030905113172413796,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -24247,13 +24683,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "convex",
@@ -24593,9 +25031,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "curved_channel_dns",
+    "n_files": 12
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
@@ -24628,7 +25071,8 @@
     "dataset": "data/curved_channel_dns/R20_Re87000_stats_out.dat",
     "value": 0.0032778615517241377,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -24637,13 +25081,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "convex",
@@ -25011,9 +25457,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "curved_channel_dns",
+    "n_files": 12
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
@@ -25046,7 +25497,8 @@
     "dataset": "data/curved_channel_dns/R3_Re87000_stats_out.dat",
     "value": 0.002463339108045977,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -25055,13 +25507,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "convex",
@@ -25315,9 +25769,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "curved_channel_dns",
+    "n_files": 12
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
@@ -25350,7 +25809,8 @@
     "dataset": "data/curved_channel_dns/R40_Re87000_stats_out.dat",
     "value": 0.003475455197701149,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -25359,13 +25819,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "convex",
@@ -25759,9 +26221,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "curved_channel_dns",
+    "n_files": 12
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
@@ -25794,7 +26261,8 @@
     "dataset": "data/curved_channel_dns/R6_Re87000_stats_out.dat",
     "value": 0.002917908556321839,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -25803,13 +26271,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "convex",
@@ -26115,9 +26585,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "curved_channel_dns",
+    "n_files": 12
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
@@ -26150,7 +26625,8 @@
     "dataset": "data/curved_channel_dns/R10_Re87000_stats_out.dat",
     "value": 0.005406625022988506,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -26159,13 +26635,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "concave",
@@ -26743,9 +27221,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "curved_channel_dns",
+    "n_files": 12
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
@@ -26778,7 +27261,8 @@
     "dataset": "data/curved_channel_dns/R20_Re87000_stats_out.dat",
     "value": 0.005231607540229885,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -26787,13 +27271,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "concave",
@@ -27343,9 +27829,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "curved_channel_dns",
+    "n_files": 12
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
@@ -27378,7 +27869,8 @@
     "dataset": "data/curved_channel_dns/R3_Re87000_stats_out.dat",
     "value": 0.0053248391034482765,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -27387,13 +27879,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "concave",
@@ -28055,9 +28549,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "curved_channel_dns",
+    "n_files": 12
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
@@ -28090,7 +28589,8 @@
     "dataset": "data/curved_channel_dns/R40_Re87000_stats_out.dat",
     "value": 0.004993077604597701,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -28099,13 +28599,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "concave",
@@ -28629,9 +29131,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "curved_channel_dns",
+    "n_files": 12
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
@@ -28664,7 +29171,8 @@
     "dataset": "data/curved_channel_dns/R6_Re87000_stats_out.dat",
     "value": 0.0054220868643678165,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [
@@ -28673,13 +29181,15 @@
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "concave",
@@ -29291,9 +29801,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "curved_channel_dns",
+    "n_files": 12
    },
    "notes": [
     "C_f = 2 |col 10 at the wall row| / Re_b (the stats files, not the README's rounded table; section 3 table)"
@@ -29329,20 +29844,23 @@
     "dataset": "data/channel_injection_suction/sumitani_kasagi_bs.dat",
     "value": 0.006291963530968477,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "blown",
@@ -29493,9 +30011,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": false,
+    "directory": "channel_injection_suction",
+    "n_files": 0
    },
    "notes": [
     "C_f = 2 (u_tau,wall/U_m)^2, U_m = Re_m nu/(2 delta); header ratios u_tau,i/u_tau = 0.8146, u_tau,s/u_tau = 1.1570",
@@ -29532,20 +30055,23 @@
     "dataset": "data/channel_injection_suction/sumitani_kasagi_bs.dat",
     "value": 0.012692994829337915,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "suction",
@@ -29622,9 +30148,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": false,
+    "directory": "channel_injection_suction",
+    "n_files": 0
    },
    "notes": [
     "C_f = 2 (u_tau,wall/U_m)^2, U_m = Re_m nu/(2 delta); header ratios u_tau,i/u_tau = 0.8146, u_tau,s/u_tau = 1.1570",
@@ -29660,29 +30191,37 @@
     "dataset": "data/rough_wall/nikuradse_friction.dat",
     "value": 0.06025595860743578,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (lambda); no profile in the committed file"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "cal",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "cal (named in source read)",
+    "SST": "cal (named in source read)"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rough_wall",
+    "n_files": 3
    },
    "notes": [
     "Nikuradse rows are OCR-extracted (324 kept, 29 dropped by the data README); roughness extension of each model is what is tested"
@@ -29717,29 +30256,37 @@
     "dataset": "data/rough_wall/nikuradse_friction.dat",
     "value": 0.045603691595129614,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (lambda); no profile in the committed file"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "cal",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "cal (named in source read)",
+    "SST": "cal (named in source read)"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rough_wall",
+    "n_files": 3
    },
    "notes": [
     "Nikuradse rows are OCR-extracted (324 kept, 29 dropped by the data README); roughness extension of each model is what is tested"
@@ -29774,29 +30321,37 @@
     "dataset": "data/rough_wall/nikuradse_friction.dat",
     "value": 0.035892193464500524,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (lambda); no profile in the committed file"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "cal",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "cal (named in source read)",
+    "SST": "cal (named in source read)"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rough_wall",
+    "n_files": 3
    },
    "notes": [
     "Nikuradse rows are OCR-extracted (324 kept, 29 dropped by the data README); roughness extension of each model is what is tested"
@@ -29831,29 +30386,37 @@
     "dataset": "data/rough_wall/nikuradse_friction.dat",
     "value": 0.028119008303989404,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (lambda); no profile in the committed file"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "cal",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "cal (named in source read)",
+    "SST": "cal (named in source read)"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rough_wall",
+    "n_files": 3
    },
    "notes": [
     "Nikuradse rows are OCR-extracted (324 kept, 29 dropped by the data README); roughness extension of each model is what is tested"
@@ -29888,29 +30451,37 @@
     "dataset": "data/rough_wall/nikuradse_friction.dat",
     "value": 0.023528812019381687,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "none stated (paper read)",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
    "w": 0.02,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (lambda); no profile in the committed file"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "cal",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "cal (named in source read)",
+    "SST": "cal (named in source read)"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rough_wall",
+    "n_files": 3
    },
    "notes": [
     "Nikuradse rows are OCR-extracted (324 kept, 29 dropped by the data README); roughness extension of each model is what is tested"
@@ -29945,29 +30516,37 @@
     "dataset": "data/rough_wall/yang2022_G24_profiles.dat",
     "value": 7.5656,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.3,
    "w": 0.3,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "double-averaged profiles exist in the file; the rough-channel T2 windows need the displacement-height convention and are not defined by the design (reported later)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rough_wall",
+    "n_files": 3
    },
    "notes": [
     "Delta U+ relative to U+ = ln(y+)/0.4 + 5.2 (authors' definition, tikz/KsRe.tex)"
@@ -30002,29 +30581,37 @@
     "dataset": "data/rough_wall/yang2022_G24_profiles.dat",
     "value": 8.5828,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.3,
    "w": 0.3,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "double-averaged profiles exist in the file; the rough-channel T2 windows need the displacement-height convention and are not defined by the design (reported later)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "rough_wall",
+    "n_files": 3
    },
    "notes": [
     "Delta U+ relative to U+ = ln(y+)/0.4 + 5.2 (authors' definition, tikz/KsRe.tex)"
@@ -30058,20 +30645,23 @@
     "dataset": "data/compressible_dns/supchan_CH15A.dat",
     "value": 0.0060798276914303,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -30174,9 +30764,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "compressible_dns",
+    "n_files": 5
    },
    "notes": [
     "C_f as printed in the file header"
@@ -30210,20 +30805,23 @@
     "dataset": "data/compressible_dns/supchan_CH15B.dat",
     "value": 0.00498633288222452,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -30463,9 +31061,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "compressible_dns",
+    "n_files": 5
    },
    "notes": [
     "C_f as printed in the file header"
@@ -30499,20 +31102,23 @@
     "dataset": "data/compressible_dns/supchan_CH15C.dat",
     "value": 0.00417804298582042,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -31010,9 +31616,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "compressible_dns",
+    "n_files": 5
    },
    "notes": [
     "C_f as printed in the file header"
@@ -31046,20 +31657,23 @@
     "dataset": "data/compressible_dns/supchan_CH3.dat",
     "value": 0.0098208755105,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -31295,9 +31909,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "compressible_dns",
+    "n_files": 5
    },
    "notes": [
     "C_f as printed in the file header"
@@ -31331,20 +31950,23 @@
     "dataset": "data/compressible_dns/suppipe_P15A.dat",
     "value": 0.00873288969482796,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -31449,9 +32071,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "compressible_dns",
+    "n_files": 5
    },
    "notes": [
     "C_f as printed in the file header"
@@ -31485,20 +32112,23 @@
     "dataset": "data/compressible_dns/suppipe_P15B.dat",
     "value": 0.007378375909522303,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -31730,9 +32360,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "compressible_dns",
+    "n_files": 5
    },
    "notes": [
     "C_f as printed in the file header"
@@ -31766,20 +32401,23 @@
     "dataset": "data/compressible_dns/suppipe_P15C.dat",
     "value": 0.00621274286400039,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
    "w": 0.01,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
-   "flag_non_discriminating": true,
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "wall": "wall",
@@ -32259,9 +32897,14 @@
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "compressible_dns",
+    "n_files": 5
    },
    "notes": [
     "C_f as printed in the file header"
@@ -32292,29 +32935,37 @@
     "dataset": "data/sink_flow_spalart1986/targets.csv",
     "value": 690.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.03,
    "w": 0.03,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (targets.csv)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "sink_flow_spalart1986",
+    "n_files": 4
    },
    "notes": [
     "source: text p.14"
@@ -32345,29 +32996,37 @@
     "dataset": "data/sink_flow_spalart1986/targets.csv",
     "value": 415.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
+   "wi_source": "not read",
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.03,
    "w": 0.03,
    "w_set": "w_iii",
-   "w_i_note": "none stated in the committed data files for this quantity",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": null,
    "t2": [
     {
      "unavailable": "integral data only (targets.csv)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "sink_flow_spalart1986",
+    "n_files": 4
    },
    "notes": [
     "source: text p.14"
@@ -32398,29 +33057,37 @@
     "dataset": "data/sink_flow_spalart1986/targets.csv",
     "value": 393.0,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "w_i": 0.04,
+   "wi_source": "not read",
+   "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.03,
-   "w": 0.04,
-   "w_set": "w_i",
-   "w_i_note": "digitised from Fig. 1 (log axis), about 2% (README, no level stated: read as sigma): w_i = 2 x 0.02",
+   "w": 0.03,
+   "w_set": "w_iii",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": "our digitisation of Fig. 1 (log axis): about 2% (data README); a flag, not w_i (amendment 2, A2.5)",
    "t2": [
     {
      "unavailable": "integral data only (targets.csv)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "sink_flow_spalart1986",
+    "n_files": 4
    },
    "notes": [
     "source: Fig.1 digitized"
@@ -32451,29 +33118,37 @@
     "dataset": "data/sink_flow_spalart1986/targets.csv",
     "value": 1.435,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "w_i": 0.013937282229965157,
+   "wi_source": "not read",
+   "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
-   "w": 0.013937282229965157,
-   "w_set": "w_i",
-   "w_i_note": "digitised from Fig. 2, about 0.01 (README, no level stated: read as sigma): w_i = 2 x 0.01 / centre",
+   "w": 0.01,
+   "w_set": "w_iii",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": "our digitisation of Fig. 2: about 0.01 in H (data README); a flag, not w_i (amendment 2, A2.5)",
    "t2": [
     {
      "unavailable": "integral data only (targets.csv)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "sink_flow_spalart1986",
+    "n_files": 4
    },
    "notes": [
     "source: Fig.2 digitized"
@@ -32504,29 +33179,37 @@
     "dataset": "data/sink_flow_spalart1986/targets.csv",
     "value": 1.544,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "w_i": 0.012953367875647668,
+   "wi_source": "not read",
+   "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
-   "w": 0.012953367875647668,
-   "w_set": "w_i",
-   "w_i_note": "digitised from Fig. 2, about 0.01 (README, no level stated: read as sigma): w_i = 2 x 0.01 / centre",
+   "w": 0.01,
+   "w_set": "w_iii",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": "our digitisation of Fig. 2: about 0.01 in H (data README); a flag, not w_i (amendment 2, A2.5)",
    "t2": [
     {
      "unavailable": "integral data only (targets.csv)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "sink_flow_spalart1986",
+    "n_files": 4
    },
    "notes": [
     "source: Fig.2 digitized"
@@ -32557,29 +33240,37 @@
     "dataset": "data/sink_flow_spalart1986/targets.csv",
     "value": 1.553,
     "param": null,
-    "is_row_source": true
+    "is_row_source": true,
+    "run": null
    },
    "other_references": {
     "band_only_directories": [],
     "matched_independent": [],
     "nearest_non_matching": []
    },
-   "w_i": 0.012878300064391501,
+   "wi_source": "not read",
+   "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
-   "w": 0.012878300064391501,
-   "w_set": "w_i",
-   "w_i_note": "digitised from Fig. 2, about 0.01 (README, no level stated: read as sigma): w_i = 2 x 0.01 / centre",
+   "w": 0.01,
+   "w_set": "w_iii",
+   "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
+   "digitisation_flag": "our digitisation of Fig. 2: about 0.01 in H (data README); a flag, not w_i (amendment 2, A2.5)",
    "t2": [
     {
      "unavailable": "integral data only (targets.csv)"
     }
    ],
    "cal": {
-    "S-A": "not read",
-    "k-omega-2006": "no",
-    "SST": "no"
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "sink_flow_spalart1986",
+    "n_files": 4
    },
    "notes": [
     "source: Fig.2 digitized"
@@ -32812,11 +33503,39 @@
    "reason": "source README_source.txt: laminar (Re 100, 300) or incipient turbulence (Re 1000)"
   },
   {
+   "id": "cp_corenflos.Retau_fixed.couette_type.typcou5",
+   "flow": "couette_poiseuille",
+   "quantity": "cp_corenflos.Retau_fixed",
+   "step": 2,
+   "reason": "duplicate of cp_corenflos.Retau_fixed.couette_type.typcou4 (shares every parameter value); the first in file order is kept"
+  },
+  {
+   "id": "cp_corenflos.Retau_fixed.pure_poiseuille",
+   "flow": "couette_poiseuille",
+   "quantity": "cp_corenflos.Retau_fixed",
+   "step": 1,
+   "reason": "Uw = 0 is a plain channel, which F1 covers (amendment 2, A2.5)"
+  },
+  {
+   "id": "cp_corenflos.Retau_moving.couette_type.typcou5",
+   "flow": "couette_poiseuille",
+   "quantity": "cp_corenflos.Retau_moving",
+   "step": 2,
+   "reason": "duplicate of cp_corenflos.Retau_moving.couette_type.typcou4 (shares every parameter value); the first in file order is kept"
+  },
+  {
    "id": "cp_corenflos.Retau_moving.intermediate_type",
    "flow": "couette_poiseuille",
    "quantity": "cp_corenflos.Retau_moving",
    "step": 1,
    "reason": "zero-stress rule: Corenflos' intermediate moving wall has dU/dy ~ 0 (u_tau_m = 0.036 m/s is the source's near-zero value)"
+  },
+  {
+   "id": "cp_corenflos.Retau_moving.pure_poiseuille",
+   "flow": "couette_poiseuille",
+   "quantity": "cp_corenflos.Retau_moving",
+   "step": 1,
+   "reason": "Uw = 0 is a plain channel, which F1 covers (amendment 2, A2.5)"
   },
   {
    "id": "cp_cpqs.Retau_fpg.C3000b",
@@ -36124,10 +36843,10 @@
   }
  ],
  "counts": {
-  "rows": 110,
+  "rows": 108,
   "by_family": {
    "F1": 35,
-   "F2": 26,
+   "F2": 24,
    "F3": 27,
    "F4": 2,
    "F5": 7,

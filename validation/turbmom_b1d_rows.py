@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import b1d_rows as B  # noqa: E402
+from collections import Counter  # noqa: E402
 
 fails = []
 
@@ -65,6 +66,25 @@ check("Cheng Re_tau,t", [r["value_centre"] for r in ch], [304, 433])
 an = sorted(by["annulus_axial.Cf_inner"], key=lambda r: r["parameters"]["alpha"])
 check("annulus r_i/delta (reading A, alpha = r_i/r_o)", [r["parameters"]["r_i_over_gap"] for r in an], [0.025, 0.05, 0.125, 0.25, 1.0, 95.5])
 
+print("\n== 1b. Amendment 2 readings ==")
+cr = [r for r in rows if r["row_id"].startswith("cp_corenflos")]
+print("  Corenflos rows:", [r["row_id"].replace("cp_corenflos.", "") for r in cr])
+if any("pure_poiseuille" in r["row_id"] for r in cr):
+    fails.append("pure Poiseuille present")
+if not any("couette_type.typcou4" in r["row_id"] for r in cr) or any("typcou5" in r["row_id"] for r in cr):
+    fails.append("typcou4 not kept")
+co = [r for r in rows if r["row_id"] == "couette.Cf.Re509"][0]
+pr = co["primary_reference"]
+print(f"  Couette Re 509: centre {co['value_centre']:.6g} from {pr['ref']} run {pr['run']} (row source {co['row_source_value']:.6g}); w {co['w']} ({co['w_set']})")
+if abs(co["value_centre"] - 0.0050274) > 2e-6 or "main case" not in (pr["run"] or ""):
+    fails.append("Couette Re509 not the LM2018 main run")
+print("  rows flagged non-discriminating (w > 25% of the centre, w a fraction):", sum(r["flag_non_discriminating"] for r in rows), "of", len(rows))
+if any(r["flag_non_discriminating"] for r in rows):
+    fails.append("flag")
+print("  wi_source counts:", dict(Counter(r["wi_source"] for r in rows)))
+print("  digitisation flags (not w_i):", [(r["row_id"], r["digitisation_flag"][:30]) for r in rows if r["digitisation_flag"]])
+print("  sink flow w:", [(r["row_id"].split(".")[-1], r["quantity"], round(r["w"], 4)) for r in rows if r["flow"] == "sink_flow"])
+print("  seen rows:", sum(1 for r in rows if r["seen"]["seen"]), "of", len(rows), "; not seen:", sorted({r["flow"] for r in rows if not r["seen"]["seen"]}))
 print("\n== 2. Alternative variables the judge said give the same result ==")
 # Superpipe thinning on Re_tau instead of Re_D
 cands = [g for g in B.GROUPS if g["qid"] == "pipe.lambda_superpipe"][0]["cands"]
@@ -93,7 +113,9 @@ for qid, log in doc["thinning"].items():
         print("   ", l)
 
 print("\n== 4. Rows: centre, band half-width w = max(w_i, w_ii, w_iii), which set, T2 window points, calibration flags ==")
-print("(w as a fraction of the centre, absolute for dU+; log/outer = points in the T2 windows of 4.2; cal = S-A / k-omega 2006 / SST)")
+print("(w as a fraction of the centre, absolute for dU+; log/outer = points in the T2 windows of 4.2; cal = S-A / k-omega 2006 / SST with")
+print(" cal = cal (named in source read), nn = not named in source read (source cited), snr = source not read; w_i = wi_source: none/not;")
+print(" seen = the row's data directory is referenced by our own committed files, tools/b1d_seen.py)")
 for qid, rs in by.items():
     print(f"\n{qid}  [{rs[0]['quantity_label']}]  {len(rs)} rows")
     for r in rs:
@@ -103,15 +125,15 @@ for qid, rs in by.items():
                 return "T2 n/a"
             lg = t["log"].get("n", 0) if "skipped" not in t["log"] else "skip"
             return f"{t.get('wall', '')[:8]} log {lg} outer {t['outer']['n']}"
-        c = r["cal"]
+        ab = {B.CAL: "cal", B.NOT_NAMED: "nn", B.NOT_READ: "snr"}
+        c = {k: ab[v] for k, v in r["cal"].items()}
         print(f"  {r['row_id']:55s} {r['value_centre']:11.5g} w={r['w']:.4g} ({r['w_set']})"
-              f"{' WIDE' if r['flag_non_discriminating'] else ''}  {'; '.join(fmt(t) for t in t2)}  cal {c['S-A']}/{c['k-omega-2006']}/{c['SST']}")
+              f"{' WIDE' if r['flag_non_discriminating'] else ''}  {'; '.join(fmt(t) for t in t2)}  cal {c['S-A']}/{c['k-omega-2006']}/{c['SST']}  w_i {r['wi_source'][:4]}  seen {r['seen']['seen']}")
         if not r["primary_reference"]["is_row_source"]:
             print(f"      primary reference is {r['primary_reference']['ref']} (fixed order of 4.1), centre {r['value_centre']:.6g}; "
                   f"row-source value {r['row_source_value']:.6g}; w_ii {r['w_ii']:.3g}")
 
 print("\n== 5. Band summary ==")
-from collections import Counter
 print("w set:", dict(Counter(r["w_set"] for r in rows)))
 print("non-discriminating rows (w > 25% of centre):", [r["row_id"] for r in rows if r["flag_non_discriminating"]] or "none")
 print("rows with w_ii > 0:", [(r["row_id"], round(r["w_ii"], 5)) for r in rows if r["w_ii"] > 0] or "none")

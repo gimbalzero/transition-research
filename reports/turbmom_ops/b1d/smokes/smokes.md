@@ -69,3 +69,11 @@ mechanism, not turbulence. Nothing here ran a turbulence model on a B1D row.
   patch, a gated choice of how to handle it, or an R11 exception recorded openly. The design already says a failed smoke
   is reported to the owner as a blocked R11 item and is not replaced silently.
 - The other F3 flows (axially rotating pipe, curved channel) and F5, F8 are not covered by these three smokes.
+
+## Deviations recorded (design section 18, A2.7)
+- **Order.** The smokes ran before the row-list gate, against section 9's order. Smoke (c) also ran S-A and SST on a
+  transpiration slab (nu = 0.001, v0 = 0.05). Those numbers are unused and are not scored.
+- **Smoke (a) criterion.** The criterion written beforehand was "drag independent of x0", and it **passed**: U_b 6.62625
+  (x0 = 0) against 6.62671 (x0 = L/2). The FAIL verdict rests on a check added afterwards: U_b 6.626 against the exact
+  3.333 of the rotation-free channel, with the wall velocity +-1 in the solved frame (a channel at rest in the rotating frame
+  has 0). The verdict stands on that physics; the change of criterion is declared here.

@@ -1,5 +1,5 @@
 B1D rows, stage two: reports/turbmom_ops/benchmark_1d_design.md @ 93ff30f (FROZEN WITH LIMITS; amendment 1 section 17)
-rows 110, flows 14, by family {'F1': 35, 'F2': 26, 'F3': 27, 'F4': 2, 'F5': 7, 'F6': 7, 'F8': 6}
+rows 108, flows 14, by family {'F1': 35, 'F2': 24, 'F3': 27, 'F4': 2, 'F5': 7, 'F6': 7, 'F8': 6}
 no turbulence model has been run on any row; F7 and F5-transitional are not read
 
 == 1. Judge's hand-derived row lists (design section 16) ==
@@ -19,6 +19,15 @@ no turbulence model has been run on any row; F7 and F5-transitional are not read
   [ok] Cheng Re: got [4000.0, 6000.0]  judge [4000, 6000]
   [ok] Cheng Re_tau,t: got [304.0, 433.0]  judge [304, 433]
   [ok] annulus r_i/delta (reading A, alpha = r_i/r_o): got [0.025, 0.05, 0.125, 0.25, 1.0, 95.5]  judge [0.025, 0.05, 0.125, 0.25, 1.0, 95.5]
+
+== 1b. Amendment 2 readings ==
+  Corenflos rows: ['Retau_fixed.poiseuille_type', 'Retau_fixed.intermediate_type', 'Retau_fixed.couette_type.typcou4', 'Retau_moving.poiseuille_type', 'Retau_moving.couette_type.typcou4']
+  Couette Re 509: centre 0.0050274 from LM2018 run R0500_100PI, the paper's main case (100 pi box) (row source 0.00505552); w 0.01 (w_iii)
+  rows flagged non-discriminating (w > 25% of the centre, w a fraction): 0 of 108
+  wi_source counts: {'not read': 92, 'none stated (paper read)': 16}
+  digitisation flags (not w_i): [('sink_flow.Re_theta.K2.75e-06', 'our digitisation of Fig. 1 (lo'), ('sink_flow.H.K1.5e-06', 'our digitisation of Fig. 2: ab'), ('sink_flow.H.K2.5e-06', 'our digitisation of Fig. 2: ab'), ('sink_flow.H.K2.75e-06', 'our digitisation of Fig. 2: ab')]
+  sink flow w: [('5e-06', 'Re_theta', 0.03), ('5e-06', 'Re_theta', 0.03), ('75e-06', 'Re_theta', 0.03), ('5e-06', 'H', 0.01), ('5e-06', 'H', 0.01), ('75e-06', 'H', 0.01)]
+  seen rows: 106 of 108 ; not seen: ['injection_suction']
 
 == 2. Alternative variables the judge said give the same result ==
   Superpipe, p = Re_tau: [4, 8, 11, 14, 18, 21] vs p = Re_D: [4, 8, 11, 14, 18, 21]
@@ -55,11 +64,11 @@ cp_kkh.Retau_moving
     candidates after step 1: 3; after step 2 (duplicates): 3
     step3 3 candidates <= 6: all kept
 cp_corenflos.Retau_fixed
-    candidates after step 1: 4; after step 2 (duplicates): 4
-    step3 4 candidates <= 6: all kept
-cp_corenflos.Retau_moving
-    candidates after step 1: 3; after step 2 (duplicates): 3
+    candidates after step 1: 4; after step 2 (duplicates): 3
     step3 3 candidates <= 6: all kept
+cp_corenflos.Retau_moving
+    candidates after step 1: 3; after step 2 (duplicates): 2
+    step3 2 candidates <= 6: all kept
 cp_cpqs.Retau_fpg
     candidates after step 1: 6; after step 2 (duplicates): 5
     step3 5 candidates <= 6: all kept
@@ -115,176 +124,176 @@ sink_flow.H
     step3 3 candidates <= 6: all kept
 
 == 4. Rows: centre, band half-width w = max(w_i, w_ii, w_iii), which set, T2 window points, calibration flags ==
-(w as a fraction of the centre, absolute for dU+; log/outer = points in the T2 windows of 4.2; cal = S-A / k-omega 2006 / SST)
+(w as a fraction of the centre, absolute for dU+; log/outer = points in the T2 windows of 4.2; cal = S-A / k-omega 2006 / SST with
+ cal = cal (named in source read), nn = not named in source read (source cited), snr = source not read; w_i = wi_source: none/not;
+ seen = the row's data directory is referenced by our own committed files, tools/b1d_seen.py)
 
 channel.Ub  [U_b+ (bulk velocity in wall units)]  5 rows
-  channel.Ub.Re186                                             15.711 w=0.005 (w_iii)  wall log skip outer 32  cal not read/no/no
-  channel.Ub.Re547                                             18.401 w=0.005 (w_iii)  wall log 18 outer 83  cal not read/no/no
-  channel.Ub.Re934                                             19.827 w=0.005 (w_iii)  wall log 36 outer 125  cal not read/no/no
-  channel.Ub.Re2004                                            21.748 w=0.005 (w_iii)  wall log 68 outer 227  cal not read/no/no
-  channel.Ub.Re4179                                            23.523 w=0.005 (w_iii)  wall log 124 outer 395  cal not read/no/no
+  channel.Ub.Re186                                             15.711 w=0.005 (w_iii)  wall log skip outer 32  cal snr/nn/snr  w_i not   seen True
+  channel.Ub.Re547                                             18.401 w=0.005 (w_iii)  wall log 18 outer 83  cal snr/nn/snr  w_i not   seen True
+  channel.Ub.Re934                                             19.827 w=0.005 (w_iii)  wall log 36 outer 125  cal snr/nn/snr  w_i not   seen True
+  channel.Ub.Re2004                                            21.748 w=0.005 (w_iii)  wall log 68 outer 227  cal snr/nn/snr  w_i not   seen True
+  channel.Ub.Re4179                                            23.523 w=0.005 (w_iii)  wall log 124 outer 395  cal snr/nn/snr  w_i not   seen True
 
 pipe.Ub  [U_b+ (bulk velocity in wall units)]  6 rows
-  pipe.Ub.Re496                                                17.151 w=0.005 (w_iii)  wall log 11 outer 58  cal not read/no/no
-  pipe.Ub.Re1132                                               19.431 w=0.005 (w_iii)  wall log 27 outer 110  cal not read/no/no
-  pipe.Ub.Re1972                                               20.918 w=0.005 (w_iii)  wall log 45 outer 171  cal not read/no/no
-  pipe.Ub.Re3027                                               21.967 w=0.005 (w_iii)  wall log 64 outer 237  cal not read/no/no
-  pipe.Ub.Re6008                                               23.719 w=0.005 (w_iii)  wall log 114 outer 406  cal not read/no/no
-  pipe.Ub.Re12055                                              25.385 w=0.005 (w_iii)  wall log 224 outer 772  cal not read/no/no
+  pipe.Ub.Re496                                                17.151 w=0.005 (w_iii)  wall log 11 outer 58  cal snr/nn/snr  w_i not   seen True
+  pipe.Ub.Re1132                                               19.431 w=0.005 (w_iii)  wall log 27 outer 110  cal snr/nn/snr  w_i not   seen True
+  pipe.Ub.Re1972                                               20.918 w=0.005 (w_iii)  wall log 45 outer 171  cal snr/nn/snr  w_i not   seen True
+  pipe.Ub.Re3027                                               21.967 w=0.005 (w_iii)  wall log 64 outer 237  cal snr/nn/snr  w_i not   seen True
+  pipe.Ub.Re6008                                               23.719 w=0.005 (w_iii)  wall log 114 outer 406  cal snr/nn/snr  w_i not   seen True
+  pipe.Ub.Re12055                                              25.385 w=0.005 (w_iii)  wall log 224 outer 772  cal snr/nn/snr  w_i not   seen True
 
 pipe.lambda_superpipe  [lambda (Darcy friction factor, Superpipe)]  6 rows
-  superpipe.lambda.4af                                       0.019277 w=0.02 (w_iii) WIDE  wall log 21 outer 17  cal not read/no/no
-  superpipe.lambda.8f                                        0.015255 w=0.02 (w_iii) WIDE  wall log 31 outer 17  cal not read/no/no
-  superpipe.lambda.11f                                       0.013223 w=0.02 (w_iii) WIDE  wall log 38 outer 17  cal not read/no/no
-  superpipe.lambda.14f                                       0.011283 w=0.02 (w_iii) WIDE  wall log 38 outer 17  cal not read/no/no
-  superpipe.lambda.18f                                      0.0093998 w=0.02 (w_iii) WIDE  wall log 38 outer 17  cal not read/no/no
-  superpipe.lambda.21f                                      0.0082588 w=0.02 (w_iii) WIDE  wall log 38 outer 17  cal not read/no/no
+  superpipe.lambda.4af                                       0.019277 w=0.02 (w_iii)  wall log 21 outer 17  cal snr/nn/snr  w_i none  seen True
+  superpipe.lambda.8f                                        0.015255 w=0.02 (w_iii)  wall log 31 outer 17  cal snr/nn/snr  w_i none  seen True
+  superpipe.lambda.11f                                       0.013223 w=0.02 (w_iii)  wall log 38 outer 17  cal snr/nn/snr  w_i none  seen True
+  superpipe.lambda.14f                                       0.011283 w=0.02 (w_iii)  wall log 38 outer 17  cal snr/nn/snr  w_i none  seen True
+  superpipe.lambda.18f                                      0.0093998 w=0.02 (w_iii)  wall log 38 outer 17  cal snr/nn/snr  w_i none  seen True
+  superpipe.lambda.21f                                      0.0082588 w=0.02 (w_iii)  wall log 38 outer 17  cal snr/nn/snr  w_i none  seen True
 
 open_channel.Ub  [U_b+]  6 rows
-  open_channel.Ub.Re181                                        15.774 w=0.005 (w_iii)  wall log skip outer 39  cal not read/no/no
-  open_channel.Ub.Re541                                        18.499 w=0.005 (w_iii)  wall log 12 outer 76  cal not read/no/no
-  open_channel.Ub.Re994                                        20.252 w=0.005 (w_iii)  wall log 25 outer 115  cal not read/no/no
-  open_channel.Ub.Re1996                                       21.871 w=0.005 (w_iii)  wall log 46 outer 189  cal not read/no/no
-  open_channel.Ub.Re3009                                       22.799 w=0.005 (w_iii)  wall log 64 outer 266  cal not read/no/no
-  open_channel.Ub.Re6010                                       24.625 w=0.005 (w_iii)  wall log 114 outer 452  cal not read/no/no
+  open_channel.Ub.Re181                                        15.774 w=0.005 (w_iii)  wall log skip outer 39  cal snr/nn/snr  w_i not   seen True
+  open_channel.Ub.Re541                                        18.499 w=0.005 (w_iii)  wall log 12 outer 76  cal snr/nn/snr  w_i not   seen True
+  open_channel.Ub.Re994                                        20.252 w=0.005 (w_iii)  wall log 25 outer 115  cal snr/nn/snr  w_i not   seen True
+  open_channel.Ub.Re1996                                       21.871 w=0.005 (w_iii)  wall log 46 outer 189  cal snr/nn/snr  w_i not   seen True
+  open_channel.Ub.Re3009                                       22.799 w=0.005 (w_iii)  wall log 64 outer 266  cal snr/nn/snr  w_i not   seen True
+  open_channel.Ub.Re6010                                       24.625 w=0.005 (w_iii)  wall log 114 outer 452  cal snr/nn/snr  w_i not   seen True
 
 annulus_axial.Cf_inner  [C_f inner wall]  6 rows
-  annulus_axial.Cf_i.alpha0.0244                               0.0205 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
-  annulus_axial.Cf_i.alpha0.0476                               0.0152 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
-  annulus_axial.Cf_i.alpha0.111                                0.0112 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
-  annulus_axial.Cf_i.alpha0.2                                 0.00988 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
-  annulus_axial.Cf_i.alpha0.5                                 0.00875 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
-  annulus_axial.Cf_i.alpha0.99                                 0.0083 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+  annulus_axial.Cf_i.alpha0.0244                               0.0205 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  annulus_axial.Cf_i.alpha0.0476                               0.0152 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  annulus_axial.Cf_i.alpha0.111                                0.0112 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  annulus_axial.Cf_i.alpha0.2                                 0.00988 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  annulus_axial.Cf_i.alpha0.5                                 0.00875 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  annulus_axial.Cf_i.alpha0.99                                 0.0083 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
 
 annulus_axial.Cf_outer  [C_f outer wall]  6 rows
-  annulus_axial.Cf_o.alpha0.0244                               0.0069 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
-  annulus_axial.Cf_o.alpha0.0476                              0.00708 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
-  annulus_axial.Cf_o.alpha0.111                               0.00733 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
-  annulus_axial.Cf_o.alpha0.2                                 0.00755 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
-  annulus_axial.Cf_o.alpha0.5                                 0.00788 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
-  annulus_axial.Cf_o.alpha0.99                                0.00829 w=0.01 (w_iii) WIDE  T2 n/a  cal not read/no/no
+  annulus_axial.Cf_o.alpha0.0244                               0.0069 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  annulus_axial.Cf_o.alpha0.0476                              0.00708 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  annulus_axial.Cf_o.alpha0.111                               0.00733 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  annulus_axial.Cf_o.alpha0.2                                 0.00755 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  annulus_axial.Cf_o.alpha0.5                                 0.00788 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  annulus_axial.Cf_o.alpha0.99                                0.00829 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
 
 couette.Cf  [C_f = 2 tau_w/(rho u_c^2)]  6 rows
-  couette.Cf.Re170                                          0.0064559 w=0.01 (w_iii) WIDE  wall (fo log skip outer 65  cal not read/no/no
-  couette.Cf.Re258                                           0.005797 w=0.01 (w_iii) WIDE  wall (fo log 5 outer 65  cal not read/no/no
-  couette.Cf.Re509                                          0.0050528 w=0.01 (w_iii) WIDE  wall (fo log 29 outer 97  cal not read/no/no
-      primary reference is LM2018 (fixed order of 4.1), centre 0.0050528; row-source value 0.00505552; w_ii 0.00027
-  couette.Cf.Re989                                          0.0043018 w=0.01 (w_iii) WIDE  wall (fo log 62 outer 129  cal not read/no/no
-  couette.Cf.Re1033                                          0.004228 w=0.01 (w_iii) WIDE  wall (fo log 35 outer 136  cal not read/no/no
-  couette.Cf.Re1975                                         0.0035725 w=0.01 (w_iii) WIDE  wall (fo log 68 outer 227  cal not read/no/no
+  couette.Cf.Re170                                          0.0064559 w=0.01 (w_iii)  wall (fo log skip outer 65  cal snr/nn/snr  w_i not   seen True
+  couette.Cf.Re258                                           0.005797 w=0.01 (w_iii)  wall (fo log 5 outer 65  cal snr/nn/snr  w_i not   seen True
+  couette.Cf.Re509                                          0.0050274 w=0.01 (w_iii)  wall (fo log 29 outer 97  cal snr/nn/snr  w_i not   seen True
+      primary reference is LM2018 (fixed order of 4.1), centre 0.0050274; row-source value 0.00505552; w_ii 0.0028
+  couette.Cf.Re989                                          0.0043018 w=0.01 (w_iii)  wall (fo log 62 outer 129  cal snr/nn/snr  w_i not   seen True
+  couette.Cf.Re1033                                          0.004228 w=0.01 (w_iii)  wall (fo log 35 outer 136  cal snr/nn/snr  w_i not   seen True
+  couette.Cf.Re1975                                         0.0035725 w=0.01 (w_iii)  wall (fo log 68 outer 227  cal snr/nn/snr  w_i not   seen True
 
 cp_kkh.Retau_fixed  [KKH Re_tau, fixed wall]  3 rows
-  cp_kkh.Retau_fixed.CP1                                          148 w=0.005 (w_iii)  fixed log skip outer 45  cal not read/no/no
-  cp_kkh.Retau_fixed.CP2                                          152 w=0.005 (w_iii)  fixed log skip outer 53  cal not read/no/no
-  cp_kkh.Retau_fixed.CP3                                          154 w=0.005 (w_iii)  fixed log 5 outer 65  cal not read/no/no
+  cp_kkh.Retau_fixed.CP1                                          148 w=0.005 (w_iii)  fixed log skip outer 45  cal snr/nn/snr  w_i not   seen True
+  cp_kkh.Retau_fixed.CP2                                          152 w=0.005 (w_iii)  fixed log skip outer 53  cal snr/nn/snr  w_i not   seen True
+  cp_kkh.Retau_fixed.CP3                                          154 w=0.005 (w_iii)  fixed log 5 outer 65  cal snr/nn/snr  w_i not   seen True
 
 cp_kkh.Retau_moving  [KKH Re_tau, moving wall]  3 rows
-  cp_kkh.Retau_moving.CP1                                          79 w=0.005 (w_iii)  moving log skip outer 18  cal not read/no/no
-  cp_kkh.Retau_moving.CP2                                          49 w=0.005 (w_iii)  moving log skip outer 12  cal not read/no/no
-  cp_kkh.Retau_moving.CP3                                        17.7 w=0.005 (w_iii)  moving log skip outer 4  cal not read/no/no
+  cp_kkh.Retau_moving.CP1                                          79 w=0.005 (w_iii)  moving log skip outer 18  cal snr/nn/snr  w_i not   seen True
+  cp_kkh.Retau_moving.CP2                                          49 w=0.005 (w_iii)  moving log skip outer 12  cal snr/nn/snr  w_i not   seen True
+  cp_kkh.Retau_moving.CP3                                        17.7 w=0.005 (w_iii)  moving log skip outer 4  cal snr/nn/snr  w_i not   seen True
 
-cp_corenflos.Retau_fixed  [Corenflos Re_tau (u_tau), fixed wall]  4 rows
-  cp_corenflos.Retau_fixed.pure_poiseuille                     160.38 w=0.01 (w_iii)  fixed log skip outer 10  cal not read/no/no
-  cp_corenflos.Retau_fixed.poiseuille_type                     143.55 w=0.01 (w_iii)  fixed log skip outer 14  cal not read/no/no
-  cp_corenflos.Retau_fixed.intermediate_type                   139.59 w=0.01 (w_iii)  fixed log skip outer 16  cal not read/no/no
-  cp_corenflos.Retau_fixed.couette_type                        114.84 w=0.01 (w_iii)  fixed log skip outer 11  cal not read/no/no
+cp_corenflos.Retau_fixed  [Corenflos Re_tau (u_tau), fixed wall]  3 rows
+  cp_corenflos.Retau_fixed.poiseuille_type                     143.55 w=0.01 (w_iii)  fixed log skip outer 14  cal snr/nn/snr  w_i not   seen True
+  cp_corenflos.Retau_fixed.intermediate_type                   139.59 w=0.01 (w_iii)  fixed log skip outer 16  cal snr/nn/snr  w_i not   seen True
+  cp_corenflos.Retau_fixed.couette_type.typcou4                114.84 w=0.01 (w_iii)  fixed log skip outer 11  cal snr/nn/snr  w_i not   seen True
 
-cp_corenflos.Retau_moving  [Corenflos Re_tau (u_tau), moving wall]  3 rows
-  cp_corenflos.Retau_moving.pure_poiseuille                    160.38 w=0.01 (w_iii)  moving log skip outer 9  cal not read/no/no
-  cp_corenflos.Retau_moving.poiseuille_type                     82.17 w=0.01 (w_iii)  moving log skip outer 8  cal not read/no/no
-  cp_corenflos.Retau_moving.couette_type                       114.84 w=0.01 (w_iii)  moving log skip outer 11  cal not read/no/no
+cp_corenflos.Retau_moving  [Corenflos Re_tau (u_tau), moving wall]  2 rows
+  cp_corenflos.Retau_moving.poiseuille_type                     82.17 w=0.01 (w_iii)  moving log skip outer 8  cal snr/nn/snr  w_i not   seen True
+  cp_corenflos.Retau_moving.couette_type.typcou4               114.84 w=0.01 (w_iii)  moving log skip outer 12  cal snr/nn/snr  w_i not   seen True
 
 cp_cpqs.Retau_fpg  [CPQS Re_tau on the FPG wall]  5 rows
-  cp_cpqs.Retau_fpg.C3000a                                     281.38 w=0.005 (w_iii)  FPG wall log 27 outer 192  cal not read/no/no
-  cp_cpqs.Retau_fpg.C6000a                                      525.7 w=0.005 (w_iii)  FPG wall log 37 outer 192  cal not read/no/no
-  cp_cpqs.Retau_fpg.C6000b                                      532.1 w=0.005 (w_iii)  FPG wall log 37 outer 192  cal not read/no/no
-  cp_cpqs.Retau_fpg.C12000a                                    979.33 w=0.005 (w_iii)  FPG wall log 67 outer 287  cal not read/no/no
-  cp_cpqs.Retau_fpg.C12000b                                    997.61 w=0.005 (w_iii)  FPG wall log 44 outer 192  cal not read/no/no
+  cp_cpqs.Retau_fpg.C3000a                                     281.38 w=0.005 (w_iii)  FPG wall log 27 outer 192  cal snr/nn/snr  w_i none  seen True
+  cp_cpqs.Retau_fpg.C6000a                                      525.7 w=0.005 (w_iii)  FPG wall log 37 outer 192  cal snr/nn/snr  w_i none  seen True
+  cp_cpqs.Retau_fpg.C6000b                                      532.1 w=0.005 (w_iii)  FPG wall log 37 outer 192  cal snr/nn/snr  w_i none  seen True
+  cp_cpqs.Retau_fpg.C12000a                                    979.33 w=0.005 (w_iii)  FPG wall log 67 outer 287  cal snr/nn/snr  w_i none  seen True
+  cp_cpqs.Retau_fpg.C12000b                                    997.61 w=0.005 (w_iii)  FPG wall log 44 outer 192  cal snr/nn/snr  w_i none  seen True
 
 cp_cheng.Retau_top  [Cheng Re_tau on the friction (top) wall]  2 rows
-  cp_cheng.Retau_top.Re4000                                       304 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
-  cp_cheng.Retau_top.Re6000                                       433 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  cp_cheng.Retau_top.Re4000                                       304 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  cp_cheng.Retau_top.Re6000                                       433 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
 
 rotating_channel.Retau_unstable  [Re_tau on the unstable wall]  6 rows
-  rotating_channel.Retau_unstable.Reb31600.Ro0.45                1445 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
-  rotating_channel.Retau_unstable.Reb31600.Ro0.9                  988 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
-  rotating_channel.Retau_unstable.Reb31600.Ro1.2                  670 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
-  rotating_channel.Retau_unstable.Reb30000.Ro1.5                  462 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
-  rotating_channel.Retau_unstable.Reb30000.Ro2.1                  318 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
-  rotating_channel.Retau_unstable.Reb30000.Ro2.7                  302 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  rotating_channel.Retau_unstable.Reb31600.Ro0.45                1445 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  rotating_channel.Retau_unstable.Reb31600.Ro0.9                  988 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  rotating_channel.Retau_unstable.Reb31600.Ro1.2                  670 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  rotating_channel.Retau_unstable.Reb30000.Ro1.5                  462 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  rotating_channel.Retau_unstable.Reb30000.Ro2.1                  318 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  rotating_channel.Retau_unstable.Reb30000.Ro2.7                  302 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
 
 rotating_channel.Retau_stable  [Re_tau on the stable wall]  6 rows
-  rotating_channel.Retau_stable.Reb31600.Ro0.45                   925 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
-  rotating_channel.Retau_stable.Reb31600.Ro0.9                    613 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
-  rotating_channel.Retau_stable.Reb31600.Ro1.2                    428 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
-  rotating_channel.Retau_stable.Reb30000.Ro1.5                    363 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
-  rotating_channel.Retau_stable.Reb30000.Ro2.1                    319 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
-  rotating_channel.Retau_stable.Reb30000.Ro2.7                    300 w=0.005 (w_iii)  T2 n/a  cal not read/no/no
+  rotating_channel.Retau_stable.Reb31600.Ro0.45                   925 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  rotating_channel.Retau_stable.Reb31600.Ro0.9                    613 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  rotating_channel.Retau_stable.Reb31600.Ro1.2                    428 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  rotating_channel.Retau_stable.Reb30000.Ro1.5                    363 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  rotating_channel.Retau_stable.Reb30000.Ro2.1                    319 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  rotating_channel.Retau_stable.Reb30000.Ro2.7                    300 w=0.005 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
 
 rotating_pipe.lambda  [lambda from the authors' file values (column 12)]  5 rows
-  rotating_pipe.lambda.Re0_3020.16.N0.25.case31               0.01439 w=0.01 (w_iii) WIDE  wall log 63 outer 236  cal not read/no/no
-  rotating_pipe.lambda.Re0_3020.16.N0.5.case32                 0.0121 w=0.01 (w_iii) WIDE  wall log 62 outer 236  cal not read/no/no
-  rotating_pipe.lambda.Re0_3020.16.N1.case33                0.0093645 w=0.01 (w_iii) WIDE  wall log 61 outer 236  cal not read/no/no
-  rotating_pipe.lambda.Re0_3020.16.N2.case34                0.0064135 w=0.01 (w_iii) WIDE  wall log 59 outer 236  cal not read/no/no
-  rotating_pipe.lambda.Re0_3020.16.N4.case35                0.0052243 w=0.01 (w_iii) WIDE  wall log 57 outer 236  cal not read/no/no
+  rotating_pipe.lambda.Re0_3020.16.N0.25.case31               0.01439 w=0.01 (w_iii)  wall log 63 outer 236  cal snr/nn/snr  w_i not   seen True
+  rotating_pipe.lambda.Re0_3020.16.N0.5.case32                 0.0121 w=0.01 (w_iii)  wall log 62 outer 236  cal snr/nn/snr  w_i not   seen True
+  rotating_pipe.lambda.Re0_3020.16.N1.case33                0.0093645 w=0.01 (w_iii)  wall log 61 outer 236  cal snr/nn/snr  w_i not   seen True
+  rotating_pipe.lambda.Re0_3020.16.N2.case34                0.0064135 w=0.01 (w_iii)  wall log 59 outer 236  cal snr/nn/snr  w_i not   seen True
+  rotating_pipe.lambda.Re0_3020.16.N4.case35                0.0052243 w=0.01 (w_iii)  wall log 57 outer 236  cal snr/nn/snr  w_i not   seen True
 
 curved_channel.Cf_convex  [C_f on the convex (inner) wall]  5 rows
-  curved_channel.Cf_convex.R10.Re87000                      0.0030905 w=0.01 (w_iii) WIDE  convex log 31 outer 128  cal not read/no/no
-  curved_channel.Cf_convex.R20.Re87000                      0.0032779 w=0.01 (w_iii) WIDE  convex log 34 outer 139  cal not read/no/no
-  curved_channel.Cf_convex.R3.Re87000                       0.0024633 w=0.01 (w_iii) WIDE  convex log 20 outer 96  cal not read/no/no
-  curved_channel.Cf_convex.R40.5.Re87000                    0.0034755 w=0.01 (w_iii) WIDE  convex log 38 outer 148  cal not read/no/no
-  curved_channel.Cf_convex.R6.Re87000                       0.0029179 w=0.01 (w_iii) WIDE  convex log 27 outer 115  cal not read/no/no
+  curved_channel.Cf_convex.R10.Re87000                      0.0030905 w=0.01 (w_iii)  convex log 31 outer 128  cal snr/nn/snr  w_i not   seen True
+  curved_channel.Cf_convex.R20.Re87000                      0.0032779 w=0.01 (w_iii)  convex log 34 outer 139  cal snr/nn/snr  w_i not   seen True
+  curved_channel.Cf_convex.R3.Re87000                       0.0024633 w=0.01 (w_iii)  convex log 20 outer 96  cal snr/nn/snr  w_i not   seen True
+  curved_channel.Cf_convex.R40.5.Re87000                    0.0034755 w=0.01 (w_iii)  convex log 38 outer 148  cal snr/nn/snr  w_i not   seen True
+  curved_channel.Cf_convex.R6.Re87000                       0.0029179 w=0.01 (w_iii)  convex log 27 outer 115  cal snr/nn/snr  w_i not   seen True
 
 curved_channel.Cf_concave  [C_f on the concave (outer) wall]  5 rows
-  curved_channel.Cf_concave.R10.Re87000                     0.0054066 w=0.01 (w_iii) WIDE  concave log 59 outer 219  cal not read/no/no
-  curved_channel.Cf_concave.R20.Re87000                     0.0052316 w=0.01 (w_iii) WIDE  concave log 56 outer 208  cal not read/no/no
-  curved_channel.Cf_concave.R3.Re87000                      0.0053248 w=0.01 (w_iii) WIDE  concave log 67 outer 253  cal not read/no/no
-  curved_channel.Cf_concave.R40.5.Re87000                   0.0049931 w=0.01 (w_iii) WIDE  concave log 53 outer 198  cal not read/no/no
-  curved_channel.Cf_concave.R6.Re87000                      0.0054221 w=0.01 (w_iii) WIDE  concave log 62 outer 233  cal not read/no/no
+  curved_channel.Cf_concave.R10.Re87000                     0.0054066 w=0.01 (w_iii)  concave log 59 outer 219  cal snr/nn/snr  w_i not   seen True
+  curved_channel.Cf_concave.R20.Re87000                     0.0052316 w=0.01 (w_iii)  concave log 56 outer 208  cal snr/nn/snr  w_i not   seen True
+  curved_channel.Cf_concave.R3.Re87000                      0.0053248 w=0.01 (w_iii)  concave log 67 outer 253  cal snr/nn/snr  w_i not   seen True
+  curved_channel.Cf_concave.R40.5.Re87000                   0.0049931 w=0.01 (w_iii)  concave log 53 outer 198  cal snr/nn/snr  w_i not   seen True
+  curved_channel.Cf_concave.R6.Re87000                      0.0054221 w=0.01 (w_iii)  concave log 62 outer 233  cal snr/nn/snr  w_i not   seen True
 
 injection.Cf_blown  [C_f on the blowing wall]  1 rows
-  injection.Cf_blown                                         0.006292 w=0.01 (w_iii) WIDE  blown log skip outer 66  cal not read/no/no
+  injection.Cf_blown                                         0.006292 w=0.01 (w_iii)  blown log skip outer 66  cal snr/nn/snr  w_i not   seen False
 
 injection.Cf_suction  [C_f on the suction wall]  1 rows
-  injection.Cf_suction                                       0.012693 w=0.01 (w_iii) WIDE  suction log skip outer 29  cal not read/no/no
+  injection.Cf_suction                                       0.012693 w=0.01 (w_iii)  suction log skip outer 29  cal snr/nn/snr  w_i not   seen False
 
 rough_pipe.lambda  [lambda (Nikuradse sand-roughened pipe)]  5 rows
-  rough_pipe.lambda.rk15.logRe6.006                          0.060256 w=0.02 (w_iii) WIDE  T2 n/a  cal not read/cal/no
-  rough_pipe.lambda.rk30.6.logRe6.000                        0.045604 w=0.02 (w_iii) WIDE  T2 n/a  cal not read/cal/no
-  rough_pipe.lambda.rk60.logRe5.962                          0.035892 w=0.02 (w_iii) WIDE  T2 n/a  cal not read/cal/no
-  rough_pipe.lambda.rk126.logRe5.970                         0.028119 w=0.02 (w_iii) WIDE  T2 n/a  cal not read/cal/no
-  rough_pipe.lambda.rk252.logRe5.991                         0.023529 w=0.02 (w_iii) WIDE  T2 n/a  cal not read/cal/no
+  rough_pipe.lambda.rk15.logRe6.006                          0.060256 w=0.02 (w_iii)  T2 n/a  cal snr/cal/cal  w_i none  seen True
+  rough_pipe.lambda.rk30.6.logRe6.000                        0.045604 w=0.02 (w_iii)  T2 n/a  cal snr/cal/cal  w_i none  seen True
+  rough_pipe.lambda.rk60.logRe5.962                          0.035892 w=0.02 (w_iii)  T2 n/a  cal snr/cal/cal  w_i none  seen True
+  rough_pipe.lambda.rk126.logRe5.970                         0.028119 w=0.02 (w_iii)  T2 n/a  cal snr/cal/cal  w_i none  seen True
+  rough_pipe.lambda.rk252.logRe5.991                         0.023529 w=0.02 (w_iii)  T2 n/a  cal snr/cal/cal  w_i none  seen True
 
 rough_channel.dU  [Delta U+ (rough channel)]  2 rows
-  rough_channel.dU.Retau750.kplus75                            7.5656 w=0.3 (w_iii)  T2 n/a  cal not read/no/no
-  rough_channel.dU.Retau1000.kplus100                          8.5828 w=0.3 (w_iii)  T2 n/a  cal not read/no/no
+  rough_channel.dU.Retau750.kplus75                            7.5656 w=0.3 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  rough_channel.dU.Retau1000.kplus100                          8.5828 w=0.3 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
 
 compressible_channel.Cf  [C_f (channel)]  4 rows
-  compressible_channel.Cf.CH15A                             0.0060798 w=0.01 (w_iii) WIDE  wall log skip outer 42  cal not read/no/no
-  compressible_channel.Cf.CH15B                             0.0049863 w=0.01 (w_iii) WIDE  wall log 19 outer 90  cal not read/no/no
-  compressible_channel.Cf.CH15C                              0.004178 w=0.01 (w_iii) WIDE  wall log 52 outer 186  cal not read/no/no
-  compressible_channel.Cf.CH3                               0.0098209 w=0.01 (w_iii) WIDE  wall log 17 outer 90  cal not read/no/no
+  compressible_channel.Cf.CH15A                             0.0060798 w=0.01 (w_iii)  wall log skip outer 42  cal snr/nn/snr  w_i not   seen True
+  compressible_channel.Cf.CH15B                             0.0049863 w=0.01 (w_iii)  wall log 19 outer 90  cal snr/nn/snr  w_i not   seen True
+  compressible_channel.Cf.CH15C                              0.004178 w=0.01 (w_iii)  wall log 52 outer 186  cal snr/nn/snr  w_i not   seen True
+  compressible_channel.Cf.CH3                               0.0098209 w=0.01 (w_iii)  wall log 17 outer 90  cal snr/nn/snr  w_i not   seen True
 
 compressible_pipe.Cf  [C_f (pipe)]  3 rows
-  compressible_pipe.Cf.P15A                                 0.0087329 w=0.01 (w_iii) WIDE  wall log skip outer 43  cal not read/no/no
-  compressible_pipe.Cf.P15B                                 0.0073784 w=0.01 (w_iii) WIDE  wall log 21 outer 84  cal not read/no/no
-  compressible_pipe.Cf.P15C                                 0.0062127 w=0.01 (w_iii) WIDE  wall log 61 outer 168  cal not read/no/no
+  compressible_pipe.Cf.P15A                                 0.0087329 w=0.01 (w_iii)  wall log skip outer 43  cal snr/nn/snr  w_i not   seen True
+  compressible_pipe.Cf.P15B                                 0.0073784 w=0.01 (w_iii)  wall log 21 outer 84  cal snr/nn/snr  w_i not   seen True
+  compressible_pipe.Cf.P15C                                 0.0062127 w=0.01 (w_iii)  wall log 61 outer 168  cal snr/nn/snr  w_i not   seen True
 
 sink_flow.Re_theta  [R_theta]  3 rows
-  sink_flow.Re_theta.K1.5e-06                                     690 w=0.03 (w_iii)  T2 n/a  cal not read/no/no
-  sink_flow.Re_theta.K2.5e-06                                     415 w=0.03 (w_iii)  T2 n/a  cal not read/no/no
-  sink_flow.Re_theta.K2.75e-06                                    393 w=0.04 (w_i)  T2 n/a  cal not read/no/no
+  sink_flow.Re_theta.K1.5e-06                                     690 w=0.03 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  sink_flow.Re_theta.K2.5e-06                                     415 w=0.03 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  sink_flow.Re_theta.K2.75e-06                                    393 w=0.03 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
 
 sink_flow.H  [shape factor H]  3 rows
-  sink_flow.H.K1.5e-06                                          1.435 w=0.01394 (w_i)  T2 n/a  cal not read/no/no
-  sink_flow.H.K2.5e-06                                          1.544 w=0.01295 (w_i)  T2 n/a  cal not read/no/no
-  sink_flow.H.K2.75e-06                                         1.553 w=0.01288 (w_i)  T2 n/a  cal not read/no/no
+  sink_flow.H.K1.5e-06                                          1.435 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  sink_flow.H.K2.5e-06                                          1.544 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
+  sink_flow.H.K2.75e-06                                         1.553 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
 
 == 5. Band summary ==
-w set: {'w_iii': 106, 'w_i': 4}
-non-discriminating rows (w > 25% of centre): ['superpipe.lambda.4af', 'superpipe.lambda.8f', 'superpipe.lambda.11f', 'superpipe.lambda.14f', 'superpipe.lambda.18f', 'superpipe.lambda.21f', 'annulus_axial.Cf_i.alpha0.0244', 'annulus_axial.Cf_i.alpha0.0476', 'annulus_axial.Cf_i.alpha0.111', 'annulus_axial.Cf_i.alpha0.2', 'annulus_axial.Cf_i.alpha0.5', 'annulus_axial.Cf_i.alpha0.99', 'annulus_axial.Cf_o.alpha0.0244', 'annulus_axial.Cf_o.alpha0.0476', 'annulus_axial.Cf_o.alpha0.111', 'annulus_axial.Cf_o.alpha0.2', 'annulus_axial.Cf_o.alpha0.5', 'annulus_axial.Cf_o.alpha0.99', 'couette.Cf.Re170', 'couette.Cf.Re258', 'couette.Cf.Re509', 'couette.Cf.Re989', 'couette.Cf.Re1033', 'couette.Cf.Re1975', 'rotating_pipe.lambda.Re0_3020.16.N0.25.case31', 'rotating_pipe.lambda.Re0_3020.16.N0.5.case32', 'rotating_pipe.lambda.Re0_3020.16.N1.case33', 'rotating_pipe.lambda.Re0_3020.16.N2.case34', 'rotating_pipe.lambda.Re0_3020.16.N4.case35', 'curved_channel.Cf_convex.R10.Re87000', 'curved_channel.Cf_convex.R20.Re87000', 'curved_channel.Cf_convex.R3.Re87000', 'curved_channel.Cf_convex.R40.5.Re87000', 'curved_channel.Cf_convex.R6.Re87000', 'curved_channel.Cf_concave.R10.Re87000', 'curved_channel.Cf_concave.R20.Re87000', 'curved_channel.Cf_concave.R3.Re87000', 'curved_channel.Cf_concave.R40.5.Re87000', 'curved_channel.Cf_concave.R6.Re87000', 'injection.Cf_blown', 'injection.Cf_suction', 'rough_pipe.lambda.rk15.logRe6.006', 'rough_pipe.lambda.rk30.6.logRe6.000', 'rough_pipe.lambda.rk60.logRe5.962', 'rough_pipe.lambda.rk126.logRe5.970', 'rough_pipe.lambda.rk252.logRe5.991', 'compressible_channel.Cf.CH15A', 'compressible_channel.Cf.CH15B', 'compressible_channel.Cf.CH15C', 'compressible_channel.Cf.CH3', 'compressible_pipe.Cf.P15A', 'compressible_pipe.Cf.P15B', 'compressible_pipe.Cf.P15C']
-rows with w_ii > 0: [('couette.Cf.Re509', 0.00027)]
-rows with w_i > 0: [('sink_flow.Re_theta.K2.75e-06', 0.04), ('sink_flow.H.K1.5e-06', 0.01394), ('sink_flow.H.K2.5e-06', 0.01295), ('sink_flow.H.K2.75e-06', 0.01288)]
+w set: {'w_iii': 108}
+non-discriminating rows (w > 25% of centre): none
+rows with w_ii > 0: [('couette.Cf.Re509', 0.0028)]
+rows with w_i > 0: none
 near-miss matches (independent reference within 2.5% of the row parameter but not within 2%):
    annulus_axial.Cf_i.alpha0.5: W2026 at (0.5, 2450.0) is 2.20% away
    annulus_axial.Cf_o.alpha0.5: W2026 at (0.5, 2450.0) is 2.20% away
@@ -294,7 +303,10 @@ near-miss matches (independent reference within 2.5% of the row parameter but no
   annulus_axial.Cf_outer             step 5: 10
   compressible_pipe.Cf               step 1: 1
   cp_cheng.Retau_top                 step 1: 11
-  cp_corenflos.Retau_moving          step 1: 1
+  cp_corenflos.Retau_fixed           step 1: 1
+  cp_corenflos.Retau_fixed           step 2: 1
+  cp_corenflos.Retau_moving          step 1: 2
+  cp_corenflos.Retau_moving          step 2: 1
   cp_cpqs.Retau_fpg                  step 2: 1
   curved_channel.Cf_concave          step 4: 20
   curved_channel.Cf_convex           step 4: 20
@@ -319,7 +331,11 @@ near-miss matches (independent reference within 2.5% of the row parameter but no
    cp_cheng.Retau_top.Re100: source README_source.txt: laminar (Re 100, 300) or incipient turbulence (Re 1000)
    cp_cheng.Retau_top.Re10000: method WRLES: only rows the source labels DNS are rows
    cp_cheng.Retau_top.Re100000: method WMLES: only rows the source labels DNS are rows
+   cp_corenflos.Retau_fixed.couette_type.typcou5: duplicate of cp_corenflos.Retau_fixed.couette_type.typcou4 (shares every parameter value); the first in file order is kept
+   cp_corenflos.Retau_fixed.pure_poiseuille: Uw = 0 is a plain channel, which F1 covers (amendment 2, A2.5)
+   cp_corenflos.Retau_moving.couette_type.typcou5: duplicate of cp_corenflos.Retau_moving.couette_type.typcou4 (shares every parameter value); the first in file order is kept
    cp_corenflos.Retau_moving.intermediate_type: zero-stress rule: Corenflos' intermediate moving wall has dU/dy ~ 0 (u_tau_m = 0.036 m/s is the source's near-zero value)
+   cp_corenflos.Retau_moving.pure_poiseuille: Uw = 0 is a plain channel, which F1 covers (amendment 2, A2.5)
    cp_cpqs.Retau_fpg.C3000b: duplicate of cp_cpqs.Retau_fpg.C3000a (shares every parameter value); the first in file order is kept
    curved_channel.Cf_concave.R10.Re10000: not in the chosen 10% Re group
    curved_channel.Cf_convex.R10.Re10000: not in the chosen 10% Re group

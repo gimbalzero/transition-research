@@ -68,7 +68,13 @@ def main():
                     hits.setdefault(f, []).append(d)
         result[flow] = dict(seen=bool(hits), directories=dirs, n_files=len(hits),
                             files={f: sorted(set(ds)) for f, ds in sorted(hits.items())})
-    doc = dict(scope=SCOPE, excluded_prefixes=EXCLUDE_PREFIX, files_searched=len(files), flows=result)
+    bydir = {}
+    dirs = {d for spec in b1d_rows.FLOWS.values() for d in spec["dirs"] + spec.get("band_only", [])}
+    for d in sorted(dirs):
+        pats = dir_patterns(d)
+        n = [f for f, t in texts.items() if any(p.search(t) for p in pats)]
+        bydir[d] = dict(seen=bool(n), n_files=len(n))
+    doc = dict(by_directory=bydir, scope=SCOPE, excluded_prefixes=EXCLUDE_PREFIX, files_searched=len(files), flows=result)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(doc, indent=1))
     print(f"files searched: {len(files)}")

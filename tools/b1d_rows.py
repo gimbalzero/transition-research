@@ -429,19 +429,22 @@ def build_cp():
     # --- Corenflos (both walls; experiment)
     hdr = [l.split() for l in (cp / "couette_poiseuille_corenflos" / "corenflos_cases.dat").read_text().splitlines() if l.strip() and not l.startswith("#")]
     cases = {r[0]: dict(Re_q=float(r[1]), Re_w=float(r[2]), Uw=float(r[3]), um=float(r[4]), uf=float(r[5])) for r in hdr}
-    filemap = {"pure_poiseuille": "poispur1", "poiseuille_type": "typpoi5", "intermediate_type": "typint5", "couette_type": "typcou5"}
+    # (case, file, order): the Couette-type case has two stations; step 2 keeps the first in file order, typcou4 (amendment 2, A2.5)
+    filemap = [("pure_poiseuille", "poispur1"), ("poiseuille_type", "typpoi5"), ("intermediate_type", "typint5"),
+               ("couette_type", "typcou4"), ("couette_type", "typcou5")]
     nu, hgap = 1.5e-5, 0.0297
     delta = hgap / 2.0
     for wall in ("fixed", "moving"):
         cs = []
-        for i, (cn, fn) in enumerate(filemap.items()):
+        for i, (cn, fn) in enumerate(filemap):
             c = cases[cn]
             f = cp / "couette_poiseuille_corenflos" / f"corenflos_{fn}.dat"
             ut = c["uf"] if wall == "fixed" else c["um"]
             ret = ut * delta / nu
-            cand = mk(id=f"cp_corenflos.Retau_{wall}.{cn}", flow="couette_poiseuille", qid=f"cp_corenflos.Retau_{wall}", qty="Retau",
+            cand = mk(id=f"cp_corenflos.Retau_{wall}.{cn}" + (f".{fn}" if cn == "couette_type" else ""), flow="couette_poiseuille", qid=f"cp_corenflos.Retau_{wall}", qty="Retau",
                       ref="Cor1993", value=ret, order=i, pm=None,
-                      params=dict(case=cn, Re_q=c["Re_q"], Re_w=c["Re_w"], u_tau_m_s=ut, delta_mm=delta * 1e3),
+                      params=dict(case=cn, station_file=fn, Re_q=c["Re_q"], Re_w=c["Re_w"], u_tau_m_s=ut, delta_mm=delta * 1e3),
+                      dup_key=(cn,),
                       inputs=dict(Re_q=c["Re_q"], Re_w=c["Re_w"], note="Re_q = Uq h/nu, Re_w = Uw h/nu, h = 29.7 mm full gap, nu = 1.5e-5"),
                       src="data/couette_poiseuille_corenflos/corenflos_cases.dat", file=str(f.relative_to(ROOT)),
                       notes=["quantity Re_tau = u_tau delta/nu with delta = h/2 = 14.85 mm; the experiment is stated in u_tau (m/s), 1% floor applies to either"])
@@ -449,9 +452,11 @@ def build_cp():
                 exclude(cand, 1, "zero-stress rule: Corenflos' intermediate moving wall has dU/dy ~ 0 (u_tau_m = 0.036 m/s is the source's near-zero value)")
                 continue
             if cn == "pure_poiseuille":
-                cand["notes"].append("pure Poiseuille inflow (Uw = 0) is included as the source lists it as a case; an F1 reading would drop it (flag for the GATE)")
+                exclude(cand, 1, "Uw = 0 is a plain channel, which F1 covers (amendment 2, A2.5)")
+                continue
             # T2: linear stress law from the two wall stresses; walls sign convention as the source's magnitudes
             same = cn == "couette_type"
+            cand["notes"].append("couette-type: stations 4 (typcou4) and 5 (typcou5) share every parameter; step 2 keeps the first in file order, typcou4" if same else "station 5 profile file")
             r2 = (c["um"] / c["uf"]) ** 2
             if same:
                 y0 = None
@@ -719,12 +724,12 @@ def build_sink():
             val = float(r["Re_theta"] if qty == "Re_theta" else r["H"])
             unc = None
             if qty == "Re_theta" and "Fig." in r["source_Re_theta"]:
-                unc = ("frac", 0.02, "digitised from Fig. 1 (log axis), about 2% (README, no level stated: read as sigma)")
+                unc = "our digitisation of Fig. 1 (log axis): about 2% (data README); a flag, not w_i (amendment 2, A2.5)"
             if qty == "H":
-                unc = ("abs", 0.01, "digitised from Fig. 2, about 0.01 (README, no level stated: read as sigma)")
+                unc = "our digitisation of Fig. 2: about 0.01 in H (data README); a flag, not w_i (amendment 2, A2.5)"
             cs.append(mk(id=f"{qid}.K{K:g}", flow="sink_flow", qid=qid, qty=qty, ref="Sp1986", value=val, order=i, pm=None, p=K,
                          params=dict(K=K), inputs=dict(K=K, note="constant acceleration parameter K = nu (dU_e/dx)/U_e^2; C_f dropped (derived from R_theta and H in the source)"),
-                         src="data/sink_flow_spalart1986/targets.csv", unc=unc, t2=lambda: no_t2("integral data only (targets.csv)"),
+                         src="data/sink_flow_spalart1986/targets.csv", digit_flag=unc, t2=lambda: no_t2("integral data only (targets.csv)"),
                          notes=[f"source: {r['source_Re_theta'] if qty == 'Re_theta' else r['source_H']}"]))
         add_group("sink_flow", qid, qty, lab, cs)
 
@@ -764,7 +769,8 @@ def lm2018_pool():
         a = numeric(f)
         # columns: y/delta, y+, U+ ...
         uc = extrapolate_to_one(a[:, 0], a[:, 2])
-        out.append(dict(ref="LM2018", dataset=str(f.relative_to(ROOT)), pm=ret, value=2.0 / uc ** 2, qty="Cf"))
+        out.append(dict(ref="LM2018", dataset=str(f.relative_to(ROOT)), pm=ret, value=2.0 / uc ** 2, qty="Cf", main=(n == "100PI"),
+                        run=("R0500_100PI, the paper's main case (100 pi box)" if n == "100PI" else "R0500_020PI, 20 pi box (domain check)")))
     return out
 
 
@@ -846,6 +852,28 @@ def pool_key(c):
 RANK = {"DNS": 0, "LES": 1, "exp": 2}
 
 
+def e_main(e):
+    return bool(e.get("main"))
+
+
+def wi_source(c):
+    """Amendment 2, A2.5: where w_i comes from.  No row has a stated uncertainty that fits the band quantity, so w_i = 0 on every row."""
+    q = c["qid"]
+    if q == "pipe.lambda_superpipe":
+        return ("none stated (paper read)", "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ "
+                "(no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%")
+    if q == "rough_pipe.lambda":
+        return ("none stated (paper read)", "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: "
+                "no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0")
+    if q == "cp_cpqs.Retau_fpg":
+        return ("none stated (paper read)", "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 "
+                "and the residual APG-wall stress (Table 1), not an error bar. w_i = 0")
+    if q.startswith("cp_corenflos"):
+        return ("not read", "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and "
+                "the 1% experimental floor applies")
+    return ("not read", "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit")
+
+
 def band(c, pool):
     """Section 4.1.  Returns the dict of band fields and the (possibly reassigned) centre."""
     own = REFS[c["ref"]]
@@ -867,10 +895,11 @@ def band(c, pool):
         d = near(e["pm"], c["pm"])
         (matches if d <= 0.02 else near_miss).append((d, e))
     best = {}
-    for d, e in sorted(matches, key=lambda t: t[0]):
+    # several runs of one group inside the window: the run the paper names as its main case (amendment 2, A2.5), else the nearest
+    for d, e in sorted(matches, key=lambda t: (0 if e_main(t[1]) else 1, t[0])):
         best.setdefault(REFS[e["ref"]]["group"], e)
-    members = [dict(ref=c["ref"], value=c["value"], pm=c["pm"], dataset=c["src"], own=True, unc=bool(c.get("unc")))] + \
-              [dict(ref=e["ref"], value=e["value"], pm=e["pm"], dataset=e["dataset"], own=False, unc=False) for e in best.values()]
+    members = [dict(ref=c["ref"], value=c["value"], pm=c["pm"], dataset=c["src"], own=True, unc=False)] + \
+              [dict(ref=e["ref"], value=e["value"], pm=e["pm"], dataset=e["dataset"], own=False, unc=False, run=e.get("run")) for e in best.values()]
     def key(m):
         r = REFS[m["ref"]]
         return (RANK[r["type"]], 0 if m["unc"] else 1, -r["year"])
@@ -884,21 +913,18 @@ def band(c, pool):
     else:
         w_ii = 0.0
     # w_i from the primary's stated uncertainty (only the sink-flow digitisation notes carry one in committed files)
-    w_i, w_i_note = 0.0, "none stated in the committed data files for this quantity"
-    if primary["own"] and c.get("unc"):
-        kind, x, why = c["unc"]
-        w_i = 2 * x if kind == "frac" else 2 * x / abs(centre)
-        w_i_note = f"{why}: w_i = 2 x {x:g}" + ("" if kind == "frac" else f" / centre")
+    wi_label, wi_note = wi_source(c)
+    w_i, w_i_note = 0.0, wi_note
     typ = REFS[primary["ref"]]["type"]
     fl = FLOORS.get((qty, typ), 0.01 if typ == "DNS" else 0.02)
     ws = {"w_i": w_i, "w_ii": w_ii, "w_iii": fl}
     w = max(ws.values())
     winner = [k for k in ("w_iii", "w_ii", "w_i") if ws[k] == w][0]
-    out = dict(centre=centre, w_i=w_i, w_ii=w_ii, w_iii=fl, w=w, w_set=winner, w_i_note=w_i_note,
+    out = dict(centre=centre, wi_source=wi_label, w_i=w_i, w_ii=w_ii, w_iii=fl, w=w, w_set=winner, w_i_note=w_i_note,
                unit="absolute (U+)" if qty in ABSOLUTE else "fraction of the centre",
                primary=dict(ref=primary["ref"], cite=REFS[primary["ref"]]["cite"], type=typ, dataset=primary["dataset"], value=centre,
-                            param=primary["pm"], is_row_source=primary["own"]),
-               matched_independent_references=[dict(ref=m["ref"], cite=REFS[m["ref"]]["cite"], value=m["value"], param=m["pm"], dataset=m["dataset"])
+                            param=primary["pm"], is_row_source=primary["own"], run=primary.get("run")),
+               matched_independent_references=[dict(ref=m["ref"], cite=REFS[m["ref"]]["cite"], value=m["value"], param=m["pm"], dataset=m["dataset"], run=m.get("run"))
                                                for m in members if not m["own"]],
                near_misses=[dict(ref=e["ref"], param=e["pm"], value=e["value"], distance=round(d, 4)) for d, e in sorted(near_miss, key=lambda t: t[0])[:2]
                             if REFS[e["ref"]]["group"] != own["group"]])
@@ -910,7 +936,7 @@ def band(c, pool):
 # k-omega 2006: Wilcox 2008 AIAA J. 46 read in full from the owner's Drive copy.  SST: Menter's AIAA J. 32 (1994) paper not
 # obtained; NASA TM-103975 (Menter 1992, NTRS 19930013620) was read as the nearest open source.
 CAL_BASIS = {
-    "S-A": "not read: Spalart & Allmaras (1992) AIAA 92-0439 / (1994) La Recherche Aerospatiale 1: no lawful copy found (papers.md); every row is 'not read', never filled in from memory",
+    "S-A": "source not read: Spalart & Allmaras (1992) AIAA 92-0439 / (1994) La Recherche Aerospatiale 1: no lawful copy found (papers.md); every row is 'source not read', never filled in from memory",
     "k-omega-2006": "Wilcox (2008) AIAA J. 46(11) read in full. It names these data as the basis of closure choices: "
                     "(i) the sand-grain roughness condition omega = u_tau^2 S_R/nu, S_R 'chosen to provide a close match to measured rough-surface "
                     "boundary-layer data of Nikuradse' (Eqs. 14-15), so the Nikuradse rough-pipe rows are 'cal'; "
@@ -919,24 +945,46 @@ CAL_BASIS = {
                     "(iii) the blowing condition omega = u_tau^2 S_B/nu is matched to Andersen, Kays & Moffat boundary-layer velocities (Eqs. 17-18), "
                     "not to the F4 channel DNS, and SU2 does not apply it. "
                     "The paper does not name the wall flows behind beta*, beta_0, kappa and alpha (inherited from the author's earlier papers and book, not read): "
-                    "those are recorded 'no' for lack of any named flow, which is a limit of this reading.",
-    "SST": "Menter's AIAA J. 32(8) (1994) paper not obtained. Menter (1992) NASA TM-103975 (NTRS 19930013620) read as the nearest open source: constants from Wilcox "
+                    "those rows are labelled 'not named in source read (source cited)', which says nothing about the earlier papers (a limit of this reading).",
+    "SST": "Menter's AIAA J. 32(8) (1994) paper not obtained, so SST rows are 'source not read' except the Nikuradse rows, which are 'cal (named in source read)' "
+           "because the SST roughness option KIND_ROUGHSST_MODEL= WILCOX1998 (design section 6) applies Wilcox's S_R condition, chosen to match Nikuradse (Wilcox 2008, read). "
+           "Menter's AIAA J. 32(8) (1994) paper not obtained. Menter (1992) NASA TM-103975 (NTRS 19930013620) read as the nearest open source: constants from Wilcox "
            "(set 1) and Jones-Launder (set 2), a1 = 0.31 from Bradshaw's shear-stress assumption; the model is exercised on a flat-plate ZPG boundary layer, "
            "the Fage-Falkner far wake, a Wygnanski-Fiedler flow, the Liepmann-Laufer mixing layer, Samuel-Joubert and Driver adverse-pressure-gradient "
-           "boundary layers, a backward-facing step and an airfoil. None of those is a B1D row in this list, so every row is 'no' under that source; the 1994 paper may differ.",
+           "boundary layers, a backward-facing step and an airfoil. None of those is a B1D row in this list; that read is not the 1994 paper, so the label stays 'source not read'.",
 }
 
 
+CAL = "cal (named in source read)"
+NOT_NAMED = "not named in source read (source cited)"
+NOT_READ = "source not read"
+
+
 def cal_flags(c):
-    cal = {"S-A": "not read", "k-omega-2006": "no", "SST": "no"}
-    if c["qid"] == "rough_pipe.lambda":
-        cal["k-omega-2006"] = "cal"
-    return cal
+    """Amendment 2, A2.6.  S-A: source not read.  k-omega 2006: Wilcox 2008 read.  SST: Menter 1994 not read; its roughness option
+    (WILCOX1998) uses Wilcox's S_R condition, which Wilcox 2008 says was chosen to match Nikuradse, so the Nikuradse rows are cal."""
+    nik = c["qid"] == "rough_pipe.lambda"
+    return {"S-A": NOT_READ, "k-omega-2006": CAL if nik else NOT_NAMED, "SST": CAL if nik else NOT_READ}
 
 
 # ---------------------------------------------------------------------------------------------------------
 BUILDERS = [build_channel, build_pipe, build_open_channel, build_annulus, build_couette, build_cp, build_rotating_channel,
             build_rotating_pipe, build_curved, build_injection, build_rough, build_compressible, build_sink]
+
+
+SEEN = ROOT / "reports" / "turbmom_ops" / "b1d" / "seen.json"
+
+
+def seen_row(c):
+    """Per-row seen field (design section 8): whether the row's own data directory is referenced by any committed file in the 5.2 scope
+    (tools/b1d_seen.py -> seen.json).  `seen` is conservative: a mention counts."""
+    if not SEEN.exists():
+        return dict(seen=None, note="seen.json missing: run tools/b1d_seen.py")
+    d = json.loads(SEEN.read_text())["by_directory"]
+    parts = c["src"].split("/")
+    key = parts[1] if parts[0] == "data" else None
+    r = d.get(key, {})
+    return dict(seen=bool(r.get("n_files")), directory=key, n_files=r.get("n_files", 0))
 
 
 def run():
@@ -959,7 +1007,8 @@ def run():
         for c in kept:
             b = band(c, pools)
             t2 = c["t2"]() if callable(c.get("t2")) else no_t2("no profile")
-            wide = b["w"] > 0.25 * abs(b["centre"]) if g["unit"] != "abs" else False
+            wfrac = b["w"] / abs(b["centre"]) if g["unit"] == "abs" else b["w"]       # w is already a fraction unless the band is absolute
+            wide = wfrac > 0.25
             rows.append(dict(
                 row_id=c["id"], family=FLOWS[g["flow"]]["family"], flow=g["flow"], quantity=g["qty"], quantity_group=g["qid"],
                 quantity_label=g["label"], value_centre=b["centre"], row_source_value=c["value"], value_unit=b["unit"],
@@ -967,8 +1016,9 @@ def run():
                 primary_reference=b["primary"], other_references=dict(
                     band_only_directories=FLOWS[g["flow"]]["band_only"], matched_independent=b["matched_independent_references"],
                     nearest_non_matching=b["near_misses"]),
-                w_i=b["w_i"], w_ii=b["w_ii"], w_iii=b["w_iii"], w=b["w"], w_set=b["w_set"], w_i_note=b["w_i_note"],
-                flag_non_discriminating=bool(wide), t2=t2, cal=cal_flags(c), notes=c["notes"] + g["notes"]))
+                wi_source=b["wi_source"], w_i=b["w_i"], w_ii=b["w_ii"], w_iii=b["w_iii"], w=b["w"], w_set=b["w_set"], w_i_note=b["w_i_note"],
+                flag_non_discriminating=bool(wide), digitisation_flag=c.get("digit_flag"), t2=t2, cal=cal_flags(c),
+                seen=seen_row(c), notes=c["notes"] + g["notes"]))
     return rows, thin_logs, pools
 
 

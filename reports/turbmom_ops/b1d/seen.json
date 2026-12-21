@@ -1,4 +1,94 @@
 {
+ "by_directory": {
+  "annulus_dns": {
+   "seen": true,
+   "n_files": 19
+  },
+  "annulus_wang2026": {
+   "seen": true,
+   "n_files": 3
+  },
+  "channel_dns": {
+   "seen": true,
+   "n_files": 68
+  },
+  "channel_injection_suction": {
+   "seen": false,
+   "n_files": 0
+  },
+  "compressible_dns": {
+   "seen": true,
+   "n_files": 5
+  },
+  "couette_dns": {
+   "seen": true,
+   "n_files": 39
+  },
+  "couette_dns_lee_moser2018": {
+   "seen": true,
+   "n_files": 34
+  },
+  "couette_poiseuille": {
+   "seen": true,
+   "n_files": 7
+  },
+  "couette_poiseuille_cheng2023": {
+   "seen": true,
+   "n_files": 6
+  },
+  "couette_poiseuille_corenflos": {
+   "seen": true,
+   "n_files": 5
+  },
+  "couette_poiseuille_cpqs": {
+   "seen": true,
+   "n_files": 3
+  },
+  "couette_poiseuille_kkh": {
+   "seen": true,
+   "n_files": 12
+  },
+  "curved_channel_dns": {
+   "seen": true,
+   "n_files": 12
+  },
+  "open_channel_dns": {
+   "seen": true,
+   "n_files": 13
+  },
+  "pipe_dns": {
+   "seen": true,
+   "n_files": 28
+  },
+  "rotating_channel_dns": {
+   "seen": true,
+   "n_files": 6
+  },
+  "rotating_pipe_dns": {
+   "seen": true,
+   "n_files": 7
+  },
+  "rough_wall": {
+   "seen": true,
+   "n_files": 3
+  },
+  "sink_flow_spalart1986": {
+   "seen": true,
+   "n_files": 4
+  },
+  "superpipe_mckeon2004": {
+   "seen": true,
+   "n_files": 10
+  },
+  "wall_budget_dns/channel_lee_moser": {
+   "seen": true,
+   "n_files": 19
+  },
+  "wall_budget_dns/pipe_el_khoury": {
+   "seen": true,
+   "n_files": 12
+  }
+ },
  "scope": [
   "validation/",
   "src/",
