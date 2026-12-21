@@ -1,8 +1,8 @@
-# B1D: a complete benchmark of one-dimensional turbulent flows (design, revision 2)
+# B1D: a complete benchmark of one-dimensional turbulent flows (design, revision 3)
 
-Status: **DRAFT rev2 for judge GATE.**
-- Draft 1 (766745d) and rev1 (b83e48b) were ruled NOT FROZEN (`judge/b1d_design_gate.md`,
-  `judge/b1d_design_gate_rev1.md`). The findings are answered in sections 11 (draft 1) and 12 (rev1).
+Status: **DRAFT rev3 for judge GATE.**
+- Draft 1 (766745d), rev1 (b83e48b) and rev2 (bd8197d) were ruled NOT FROZEN (`judge/b1d_design_gate.md`,
+  `_rev1.md`, `_rev2.md`). The findings are answered in sections 11, 12 and 13.
 - Owner orders:
   - 2026-12-21 05:13: build a world-class 1-D benchmark, run the standard models on it, do not run our rules yet.
   - 2026-12-21 05:21: SST is a standard reference model.
@@ -64,27 +64,35 @@ been read by earlier scripts (section 5). Blindness comes only from sealed sets 
   first committed as a numeric file, with its page citation, during the row-list stage (`turbmom-find-target`).
   Otherwise the row is not made.
 
-**Thinning (deterministic).** A quantity keeps at most 6 rows.
-- **One parameter p:**
-  - The 6 targets are evenly spaced in log p between the smallest and largest candidate when every p > 0, and
-    evenly spaced in p when any p = 0.
-  - Each target takes the nearest unused candidate, measured in the same scale. On a tie, the smaller p wins.
-  - With fewer than 6 candidates, all are kept.
-- **Two parameters (Re and a physics parameter q:** Ro, r_c/H, M, pressure parameter P, k_s/R, k_s⁺, or surface
-  index):
-  - keep the Re value with the most candidates; on a tie, the smaller Re;
-  - then thin on q by the one-parameter rule.
+**Thinning (deterministic).** Each quantity keeps at most 6 rows, chosen in this order:
+1. **Duplicates.** Candidates that share every parameter value (repeat runs, the same survey listed twice, domain
+   or grid variants) are reduced to one: the one that comes first in file order.
+2. **Six or fewer.** If 6 or fewer candidates remain, all are kept.
+3. **One parameter p.**
+   - Targets: 6 values evenly spaced in log p between the smallest and largest candidate, when every p > 0;
+     evenly spaced in p when any p = 0.
+   - Each target takes the nearest unused candidate, measured in the same scale.
+   - Tie: the smaller p wins.
+4. **Two parameters: Re and a physics parameter q.** The possible q are Ro, r_c/H, radius ratio, M, a pressure
+   parameter P, k_s/R, k_s⁺, N, or a surface index.
+   - Group the candidates by Re:
+     - by the nominal Re the source gives, where it gives one;
+     - otherwise, values within 10% of the smallest member form one group, formed in increasing order.
+   - Keep the group with the most distinct q. On a tie, the larger Re wins.
+   - Thin that group on q by step 3.
+5. **Fully rough data (Nikuradse).** λ does not depend on Re in the fully rough range. So for each k_s/R the point
+   with the largest Re is the candidate, and step 3 then thins on k_s/R.
 
 | Family | Flow | Data | T1 quantity per row | Notes |
 |---|---|---|---|---|
 | F1 pressure-driven | channel | rows: `channel_dns`; band-only: `wall_budget_dns/channel_lee_moser` | U_b⁺ | |
 | F1 | pipe | rows: `pipe_dns` (U_b⁺), `superpipe_mckeon2004` (λ; surveys flagged roughness-affected excluded); band-only: `wall_budget_dns/pipe_el_khoury`; excluded: `wall_budget_dns/pipe_pirozzoli2021` (same group and runs as `pipe_dns`) | U_b⁺; λ | two quantities of one flow |
 | F1 | open channel | `open_channel_dns` | U_b⁺ | |
-| F1 | annulus, axial | rows: `annulus_dns` (axial cases); band-only: `annulus_wang2026` | C_f inner, C_f outer | integrals only |
+| F1 | annulus, axial | rows: `annulus_dns` (axial cases; q = radius ratio, Re grouped by the 10% rule); band-only: `annulus_wang2026` | C_f inner, C_f outer | integrals only |
 | F2 shear-driven | plane Couette | rows: `couette_dns`; band-only: `couette_dns_lee_moser2018` | C_f | |
-| F2 | Couette-Poiseuille | rows, each data set its own quantity group: `couette_poiseuille_kkh` (both walls), `_corenflos` (both walls), `_cpqs` (the FPG wall), `_cheng2023` (rows the source labels turbulent DNS only; laminar, incipient and WMLES rows excluded); excluded: `couette_poiseuille` (Coleman 2017 table: its APG-wall stress is ≈ 0, so a fractional band is undefined, and codes A/B/C are one reference) | Re_τ (or u_τ) on each wall | KKH moving wall included |
+| F2 | Couette-Poiseuille | rows, each data set its own quantity group: `couette_poiseuille_kkh` (both walls), `_corenflos` (both walls), `_cpqs` (Coleman 2017 code C files: the FPG wall), `_cheng2023` (only rows the source labels DNS: laminar, incipient, WRLES and WMLES rows excluded); band-only: `couette_poiseuille` (Coleman 2017 Table 1, the same reference as `_cpqs`); **zero-stress rule:** a wall quantity the source designs or reports as zero (Coleman's APG wall; Corenflos' intermediate moving wall with dU/dy ≈ 0) is not a row, because a fractional band is undefined there | Re_τ (or u_τ) on each wall | KKH moving wall included |
 | F3 rotation and curvature | spanwise-rotating channel | `rotating_channel_dns` | Re_τ on unstable wall, on stable wall | |
-| F3 | axially rotating pipe | `rotating_pipe_dns` | drag ratio to N = 0 at the same Re_τ0 | |
+| F3 | axially rotating pipe | `rotating_pipe_dns` (`summary_all_cases.dat`) | λ from the authors' file values (column 12), rows with N > 0 only; grouped by nominal Re_τ0 (column 2); q = N | N = 0 is the plain pipe and is not a row here |
 | F3 | curved channel (incl. azimuthal annulus) | rows: `curved_channel_dns` (Porpora 2026); band-only: Soldati 2025 table in the same directory, `annulus_dns` (azimuthal) | C_f convex, C_f concave | Dean cells averaged by the reference |
 | F4 transpiration | blowing/suction channel | `channel_injection_suction` | C_f blowing wall, C_f suction wall | one case |
 | F5 roughness | fully rough pipe/channel | `rough_wall`: Nikuradse rows (λ) and Yang 2022 points (ΔU⁺), only those with k_s⁺ ≥ 70 | λ (pipe); ΔU⁺ (channel) | each model's own roughness option, section 6 |
@@ -171,8 +179,10 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
 
 - **Flow score:** the share of its rows passed.
 - **Family score:** the mean of its flows.
-- **Headline:** the mean of the families among F1-F8 whose every row has an SU2 number (R11). A family that does not
-  is printed apart, with its in-house score, as "SU2 pending" or "SU2 blocked", and it is not in the headline.
+- **Headline:** the mean over one family set, the same for every column. A family enters it only if every one of its
+  rows has an SU2 number for all three columns (R11). Any other family is printed apart for every column, with its
+  in-house score, as "SU2 pending" or "SU2 blocked". Today this keeps F7 out (no SU2 plan yet) and F5 out (no SU2 k-ω
+  roughness), for all columns alike.
 - **Also printed:**
   - rows passed;
   - flows fully passed;
@@ -216,7 +226,7 @@ scalar), stably stratified channel, Ekman layer, Taylor-Couette torque, oscillat
 | Column | SU2 setting (solver of record) | Notes |
 |---|---|---|
 | S-A | `KIND_TURB_MODEL= SA`, `SA_OPTIONS= WITHFT2` (TMR standard "SA", with f_t2) | as verified on the TMR flat plate (`solver_audit/su2_tmr_flatplate.md`); SU2's default (no f_t2) is TMR's SA-noft2 and is not used |
-| k-ω 2006 | patched KW2006 (`tools/su2_patches/0002`) | |
+| k-ω 2006 | `KIND_TURB_MODEL= KW2006`, `KW2006_KLIM= YES` (patch `tools/su2_patches/0002`) | the verified form (`su2_tmr_run.py`, `solver_audit/su2_kw06.md`): TMR's Wilcox2006-klim, with the k-production limiter that TMR notes is not part of the official model; the official form (`KLIM= NO`) is not verified and is not a column |
 | SST | `KIND_TURB_MODEL= SST`, `SST_OPTIONS= V1994m, VORTICITY` (TMR SST-Vm) | the setting verified in `solver_audit/su2_tmr_flatplate.md`; "SST" in this project means this |
 
 - **Corrections stay off.** Rotation and curvature corrections (S-A `ROTATION`), compressibility options and
@@ -300,6 +310,9 @@ papers go in `papers.md`, and their PDFs go to Drive when lawful.
 ## 9. Order of work
 
 1. This design is gated, then refereed, because it restates the bar.
+   - F7 rows are outside the stage-two gate. F7 gets its own plan, gated, which covers the spreading-rate definitions
+     (thickness measure per data set), turning README-only values into committed files, the SU2 setup and the
+     similarity-solver free-stream conversion.
 2. `b1d_rows.py`, `b1d_seen.py`, `rows.json` and its log are written; the row list is gated.
 3. SU2 feasibility smokes (a)-(c).
 4. SU2 setups and verification: F1 and F2, then F6, F4, F5, F3, F8, F7 (after its own plan).
@@ -350,3 +363,17 @@ papers go in `papers.md`, and their PDFs go to Drive when lawful.
 | N3 | seen search includes the design | design, inventory, survey, rubric and B1D tools excluded from the search |
 | N4 | bootstrap | `default_rng(0)`, flows resampled within families |
 | N5 | ΔU⁺ units | absolute throughout |
+
+## 13. Answers to the GATE findings on rev2
+
+| # | Finding | Answer |
+|---|---|---|
+| F1 | free-shear S definitions; README values | F7 is moved out of the stage-two gate into its own gated plan (section 9). It is outside the headline. |
+| F2 | Re grouping | nominal Re where the source gives one, else 10% groups; radius ratio added to q; at most 6 candidates means all are kept (compressible keeps every M); Nikuradse takes the largest-Re point per k_s/R |
+| F2 | rotating pipe | q = N > 0; grouped by nominal Re_τ0; tie → larger Re; T1 = λ from column 12; duplicates → first in file order |
+| F2 | duplicates (Superpipe, others) | step 1: first in file order |
+| F2 | Cheng | DNS-labelled rows only; WRLES excluded |
+| B1 | k-ω 2006 option | `KW2006_KLIM= YES`, the verified TMR klim form, declared |
+| B2 | headline family set | one set for every column; F5 and F7 out until all three columns have SU2 numbers |
+| B3 | Coleman code C; Corenflos zero-stress wall | `_cpqs` and Table 1 are one reference (rows from `_cpqs`, the table is band-only); the zero-stress rule excludes Coleman's APG wall and Corenflos' intermediate wall alike |
+| N2, N3 | | the in-house free-stream conversion moves to the F7 plan; the conservative seen search is declared |
