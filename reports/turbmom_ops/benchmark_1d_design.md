@@ -466,3 +466,65 @@ Readings fixed at the freeze, each the judge's reading. No row the judge derived
 
 **A1.3 Naming.** Reports call B1D "the B1D 1-D benchmark, v1", never "complete". The headline is labelled "wall-bounded
 integrals (F1-F4, F6, F8)" while F5 and F7 are out.
+
+## 18. Amendment 2 (2026-12-21, answers the GATE on rows.json + amendment 1; to be gated with the revised rows.json, before any model run)
+
+The judge's report is `reports/turbmom_ops/judge/b1d_rows_gate.md` (NOT FROZEN). No model has run on any B1D row.
+
+**A2.1 Grids (replaces the undefined G1/G2/G3 in A1.1; values chosen).**
+- A 1-D-mean flow is run in SU2 2-D as a streamwise-periodic slab, 4 cells long in the streamwise direction, the
+  same on every grid. A pipe or annulus uses `AXISYMMETRIC= YES`.
+- G1 is wall-normal geometric stretching from each wall, ratio at most 1.15. The first cell has y⁺ ≤ 1, where y⁺ is
+  computed from the row's reference centre (u_τ from its C_f, λ or Re_τ).
+- G2 halves every wall-normal cell of G1: twice the cells, the first spacing halved.
+- G3 halves G2 in the same way.
+- The 3-D extrusion is G1 with 4 periodic spanwise cells.
+- Each row's grid files and their y⁺ check are committed before its first model run.
+
+**A2.2 Tolerance units.**
+- For a relative band, the tolerance is min(2%, w/2), relative.
+- For an absolute band (ΔU⁺), the tolerance is min(0.02·|centre|, w/2) in absolute units.
+
+**A2.3 Extraction.**
+- **F6.** The outer mass-flow loop stops when the bulk mass flux is within 0.1% of its target and the scored
+  quantity changes by less than 0.1% between the last two loop passes.
+- **F8, the F3 rotating pipe and the F3 curved channel.** These have no SU2 setup yet. None of them is run until a
+  setup note, with its station and extraction rule, passes its own GATE.
+- **In-house k-ω roughness rows.** These are reported only, never scored. The value is the in-house 1-D result on
+  its own two-grid check, using the A1.1 tolerance.
+
+**A2.4 Headline label (replaces A1.3's fixed list).**
+- The headline label is generated from the families that enter under §4.3, for example "wall-bounded integrals
+  (entered: F1, F2, F6; out: F3, F4 blocked in SU2; F5, F7, F8 no SU2 setup)". It is never written by hand.
+- The smokes showed that vanilla SU2 8.5.0 cannot run the F3 rotating channel or F4. Both families stay out of the
+  headline unless an SU2 patch, behind an option, passes a laminar exact-solution check. That patch needs the
+  owner's decision. F3 enters only when every one of its rows has SU2 numbers.
+
+**A2.5 Forks closed (decided with no B1D model output; the v7 Couette outcomes were known).**
+- **Several primary runs inside the 2% window (Couette Re_τ 509).** The centre is the run the paper names as its
+  main case. If the paper names none, the centre is the largest domain. Here that is LM2018's main box run; the
+  helper records the citation.
+- **Corenflos pure-Poiseuille case (U_w = 0).** Excluded at step 1, because it is a plain channel and F1 covers it.
+- **Duplicates.** Step 2 is applied literally: keep the first in file order, which is typcou4, not typcou5.
+- **Our own digitisation error.** This is not w_i. It is reported as a flag beside the row, and the band uses
+  the floor.
+- **w_i.**
+  - Every row records `wi_source` as one of: "stated (cite)", "none stated (paper read)" or "not read".
+  - The experimental rows' primary papers must be read where a lawful copy exists.
+  - A "not read" row keeps the floor. The count of such rows is a declared limit of v1.
+
+**A2.6 Calibration labels (replaces "no" where the paper was not read).**
+- Each row and model is labelled one of:
+  - "cal (named in source read)";
+  - "not named in source read (source cited)";
+  - "source not read".
+- The §4.3 split counts as "unseen" only rows labelled "not named in source read".
+- The SST roughness option `WILCOX1998` uses Wilcox's S_R condition, which was chosen to match Nikuradse. The
+  Nikuradse rows are therefore "cal" for SST rough.
+
+**A2.7 Deviations recorded.**
+- **Order.** The smokes ran before the row-list gate, against §9. Smoke (c) ran S-A and SST on a transpiration
+  slab. Those numbers are unused and are not scored.
+- **Smoke (a) criterion.** The criterion written beforehand was "drag independent of x0", and it passed. The FAIL
+  rests on a check added afterwards: U_b 6.626 against the exact 3.333, with the wall velocity ±1 in the solved
+  frame. The verdict stands on the physics, and the change of criterion is declared.
