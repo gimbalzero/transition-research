@@ -1,0 +1,60 @@
+### p33_400000 (kdim=33)
+rho_mean 1.000048842  U_b(mass-wtd) 1.0019412678e-02  U_b(exact) 1.0000000000e-02  rel.err 1.941e-03  (volume-avg U 1.0019437240e-02)
+u profile: max|u-ue|/Ub 1.465e-03 ; max j-spread 1.78e-10 ; max|w| 6.90e-08
+tau_w one-sided (CFL3D-style): bottom 5.99999920e-06 top 5.99999920e-06 ; quadratic-extrap: bottom 5.99999414e-06 top 5.99999414e-06 ; exact f*H = 6.00000000e-06
+momentum balance: (tau_b+tau_t)/(f*2H) one-sided: 0.99999987  extrap: 0.99999902
+rel err tau_w (extrap) -9.770e-07  one-sided -1.339e-07
+### p65_a (kdim=65)
+rho_mean 1.000039518  U_b(mass-wtd) 1.0004763475e-02  U_b(exact) 1.0000000000e-02  rel.err 4.763e-04  (volume-avg U 1.0004788164e-02)
+u profile: max|u-ue|/Ub 3.662e-04 ; max j-spread 6.09e-10 ; max|w| 1.29e-07
+tau_w one-sided (CFL3D-style): bottom 5.99999983e-06 top 5.99999983e-06 ; quadratic-extrap: bottom 5.99999837e-06 top 5.99999837e-06 ; exact f*H = 6.00000000e-06
+momentum balance: (tau_b+tau_t)/(f*2H) one-sided: 0.99999997  extrap: 0.99999973
+rel err tau_w (extrap) -2.709e-07  one-sided -2.817e-08
+### p129_a (kdim=129)
+rho_mean 1.000026049  U_b(mass-wtd) 1.0001101148e-02  U_b(exact) 1.0000000000e-02  rel.err 1.101e-04  (volume-avg U 1.0001125870e-02)
+u profile: max|u-ue|/Ub 9.155e-05 ; max j-spread 1.57e-09 ; max|w| 2.51e-07
+tau_w one-sided (CFL3D-style): bottom 5.99999996e-06 top 5.99999996e-06 ; quadratic-extrap: bottom 5.99999957e-06 top 5.99999957e-06 ; exact f*H = 6.00000000e-06
+momentum balance: (tau_b+tau_t)/(f*2H) one-sided: 0.99999999  extrap: 0.99999993
+rel err tau_w (extrap) -7.129e-08  one-sided -6.282e-09
+### s33 (kdim=33)
+rho_mean 1.000052661  U_b(mass-wtd) 1.0022786939e-02  U_b(exact) 1.0000000000e-02  rel.err 2.279e-03  (volume-avg U 1.0022811698e-02)
+u profile: max|u-ue|/Ub 2.502e-03 ; max j-spread 4.80e-10 ; max|w| 1.11e-07
+tau_w one-sided (CFL3D-style): bottom 6.00000006e-06 top 6.00000007e-06 ; quadratic-extrap: bottom 6.00496600e-06 top 6.00496587e-06 ; exact f*H = 6.00000000e-06
+momentum balance: (tau_b+tau_t)/(f*2H) one-sided: 1.00000001  extrap: 1.00082766
+rel err tau_w (extrap) 8.277e-04  one-sided 1.036e-08
+### s65 (kdim=65)
+rho_mean 1.000040051  U_b(mass-wtd) 1.0005609145e-02  U_b(exact) 1.0000000000e-02  rel.err 5.609e-04  (volume-avg U 1.0005633884e-02)
+u profile: max|u-ue|/Ub 6.144e-04 ; max j-spread 1.37e-09 ; max|w| 2.23e-07
+tau_w one-sided (CFL3D-style): bottom 6.00000002e-06 top 6.00000002e-06 ; quadratic-extrap: bottom 6.00123252e-06 top 6.00123243e-06 ; exact f*H = 6.00000000e-06
+momentum balance: (tau_b+tau_t)/(f*2H) one-sided: 1.00000000  extrap: 1.00020541
+rel err tau_w (extrap) 2.054e-04  one-sided 2.612e-09
+### s129 (kdim=129)
+rho_mean 1.000024997  U_b(mass-wtd) 1.0001312695e-02  U_b(exact) 1.0000000000e-02  rel.err 1.313e-04  (volume-avg U 1.0001337430e-02)
+u profile: max|u-ue|/Ub 1.412e-04 ; max j-spread 2.55e-09 ; max|w| 4.37e-07
+tau_w one-sided (CFL3D-style): bottom 6.00000000e-06 top 6.00000000e-06 ; quadratic-extrap: bottom 6.00030762e-06 top 6.00030757e-06 ; exact f*H = 6.00000000e-06
+momentum balance: (tau_b+tau_t)/(f*2H) one-sided: 1.00000000  extrap: 1.00005127
+rel err tau_w (extrap) 5.127e-05  one-sided 6.287e-10
+### c0_33 Couette f=0 Uw=0.01
+rho_mean 1.000075966  U_b(mass-wtd) 5.0000000240e-03  U_b(exact) 5.0000000000e-03  rel.err 4.810e-09  (volume-avg U 5.0000000000e-03)
+u profile: max|u-ue|/Ub 3.563e-07 ; max j-spread 1.78e-10 ; max|w| 6.45e-08
+tau_w bottom 1.00000182e-06 (exact 1.00000000e-06, rel 1.82e-06)  top(=-mu u_z) -1.00000182e-06 (exact -1.00000000e-06, rel 1.82e-06)  sum/(f 2H)=n/a
+### cp_33 Couette+force
+rho_mean 1.000019198  U_b(mass-wtd) 1.5019399260e-02  U_b(exact) 1.5000000000e-02  rel.err 1.293e-03  (volume-avg U 1.5019418951e-02)
+u profile: max|u-ue|/Ub 9.768e-04 ; max j-spread 3.07e-10 ; max|w| 6.90e-08
+tau_w bottom 7.00001480e-06 (exact 7.00000000e-06, rel 2.11e-06)  top(=-mu u_z) 4.99997236e-06 (exact 5.00000000e-06, rel -5.53e-06)  sum/(f 2H)=0.99999893
+### c0_65 Couette f=0 Uw=0.01
+rho_mean 1.000059893  U_b(mass-wtd) 5.0000000243e-03  U_b(exact) 5.0000000000e-03  rel.err 4.867e-09  (volume-avg U 5.0000000000e-03)
+u profile: max|u-ue|/Ub 3.555e-07 ; max j-spread 6.09e-10 ; max|w| 1.28e-07
+tau_w bottom 1.00000184e-06 (exact 1.00000000e-06, rel 1.84e-06)  top(=-mu u_z) -1.00000184e-06 (exact -1.00000000e-06, rel 1.84e-06)  sum/(f 2H)=n/a
+### cp_65 Couette+force
+rho_mean 1.000016367  U_b(mass-wtd) 1.5004749900e-02  U_b(exact) 1.5000000000e-02  rel.err 3.167e-04  (volume-avg U 1.5004769754e-02)
+u profile: max|u-ue|/Ub 2.443e-04 ; max j-spread 6.37e-10 ; max|w| 1.29e-07
+tau_w bottom 7.00002147e-06 (exact 7.00000000e-06, rel 3.07e-06)  top(=-mu u_z) 4.99997499e-06 (exact 5.00000000e-06, rel -5.00e-06)  sum/(f 2H)=0.99999970
+### c0_129 Couette f=0 Uw=0.01
+rho_mean 1.000039014  U_b(mass-wtd) 5.0000000244e-03  U_b(exact) 5.0000000000e-03  rel.err 4.885e-09  (volume-avg U 5.0000000000e-03)
+u profile: max|u-ue|/Ub 3.551e-07 ; max j-spread 1.57e-09 ; max|w| 2.51e-07
+tau_w bottom 1.00000184e-06 (exact 1.00000000e-06, rel 1.84e-06)  top(=-mu u_z) -1.00000184e-06 (exact -1.00000000e-06, rel 1.84e-06)  sum/(f 2H)=n/a
+### cp_129 Couette+force
+rho_mean 1.000011030  U_b(mass-wtd) 1.5001087533e-02  U_b(exact) 1.5000000000e-02  rel.err 7.250e-05  (volume-avg U 1.5001107428e-02)
+u profile: max|u-ue|/Ub 6.120e-05 ; max j-spread 1.58e-09 ; max|w| 2.51e-07
+tau_w bottom 7.00002333e-06 (exact 7.00000000e-06, rel 3.33e-06)  top(=-mu u_z) 4.99997574e-06 (exact 5.00000000e-06, rel -4.85e-06)  sum/(f 2H)=0.99999992
