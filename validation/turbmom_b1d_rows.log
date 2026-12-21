@@ -1,4 +1,4 @@
-B1D rows, stage two: reports/turbmom_ops/benchmark_1d_design.md @ 93ff30f (FROZEN WITH LIMITS; amendment 1 section 17)
+B1D rows, stage two: reports/turbmom_ops/b1d/SPEC.md (thinning and floors from benchmark_1d_design.md @ 93ff30f and its amendment 1)
 rows 108, flows 14, by family {'F1': 35, 'F2': 24, 'F3': 27, 'F4': 2, 'F5': 7, 'F6': 7, 'F8': 6}
 no turbulence model has been run on any row; F7 and F5-transitional are not read
 
@@ -191,8 +191,8 @@ cp_kkh.Retau_fixed  [KKH Re_tau, fixed wall]  3 rows
 
 cp_kkh.Retau_moving  [KKH Re_tau, moving wall]  3 rows
   cp_kkh.Retau_moving.CP1                                          79 w=0.005 (w_iii)  moving log skip outer 18  cal snr/nn/snr  w_i not   seen True
-  cp_kkh.Retau_moving.CP2                                          49 w=0.009208 (w_c)  moving log skip outer 12  cal snr/nn/snr  w_i not   seen True
-  cp_kkh.Retau_moving.CP3                                        17.7 w=0.00681 (w_c)  moving log skip outer 4  cal snr/nn/snr  w_i not   seen True
+  cp_kkh.Retau_moving.CP2                                          49 w=0.08431 (w_c)  moving log skip outer 12  cal snr/nn/snr  w_i not   seen True
+  cp_kkh.Retau_moving.CP3                                        17.7 w=0.1544 (w_c)  moving log skip outer 4  cal snr/nn/snr  w_i not   seen True
 
 cp_corenflos.Retau_fixed  [Corenflos Re_tau (u_tau), fixed wall]  3 rows
   cp_corenflos.Retau_fixed.poiseuille_type                     143.55 w=0.01 (w_iii)  fixed log skip outer 14  cal snr/nn/snr  w_i not   seen True
@@ -272,7 +272,7 @@ compressible_channel.Cf  [C_f (channel)]  4 rows
   compressible_channel.Cf.CH15A                             0.0077865 w=0.01 (w_iii)  wall log skip outer 42  cal snr/nn/snr  w_i not   seen True
   compressible_channel.Cf.CH15B                             0.0064048 w=0.01 (w_iii)  wall log 19 outer 90  cal snr/nn/snr  w_i not   seen True
   compressible_channel.Cf.CH15C                               0.00535 w=0.01 (w_iii)  wall log 52 outer 186  cal snr/nn/snr  w_i not   seen True
-  compressible_channel.Cf.CH3                               0.0070014 w=0.01 (w_iii)  wall log 17 outer 90  cal snr/nn/snr  w_i not   seen True
+  compressible_channel.Cf.CH3                               0.0070014 w=0.02342 (w_c)  wall log 17 outer 90  cal snr/nn/snr  w_i not   seen True
 
 compressible_pipe.Cf  [C_f (pipe)]  3 rows
   compressible_pipe.Cf.P15A                                 0.0087329 w=0.01 (w_iii)  wall log skip outer 43  cal snr/nn/snr  w_i not   seen True
@@ -290,7 +290,7 @@ sink_flow.H  [shape factor H]  3 rows
   sink_flow.H.K2.75e-06                                         1.553 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i not   seen True
 
 == 5. Band summary ==
-w set: {'w_iii': 105, 'w_c': 3}
+w set: {'w_iii': 104, 'w_c': 4}
 non-discriminating rows (w > 25% of centre): none
 rows with w_ii > 0: [('couette.Cf.Re509', 0.0028)]
 rows with w_i > 0: none

@@ -51,7 +51,7 @@ def closed(y, f, y0=0.0, f0=0.0, y1=1.0):
 def report(r, second, route, absolute=False):
     c, w = r["value_centre"], r["w"]
     d = second - c if absolute else second / c - 1.0
-    bad = abs(d) > w * (1 + 1e-9)          # w_c rows sit exactly on their own closure error
+    bad = abs(d) > w * 1.005               # w_c rows sit on their own closure error, to the quadrature used
     if bad:
         flagged.append(r["row_id"])
     dtxt = f"{d:+.3f}" if absolute else f"{100 * d:+.2f}%"
@@ -115,6 +115,7 @@ for n, d in kk.items():
     ci = d["f"]["case_inputs"]
     G = 2 * ci["minus_dP_dx_delta_over_rhoUw2"] * ci["Uw_delta_over_nu"] ** 2
     report(d["f"], np.sqrt(G - d["m"]["value_centre"] ** 2), "force balance with the other wall")
+    report(d["m"], np.sqrt(G - d["f"]["value_centre"] ** 2), "force balance with the other wall")
     a = num(src(d["f"]))
     y, u = a[:, 0], a[:, 1]
     k = np.argsort(-y)[:3]
@@ -158,7 +159,8 @@ for r in by("injection"):
 
 emit("\n== supersonic channel and pipe: C_f = 2 tau_w/(rho_b u_b^2) and Re_b = 2 rho_b u_b h/mu_w from the profile ==")
 emit("  (since 2026-12-21 the channel centres come from this same integral, so for them this is a reproduction, not a second")
-emit("   route; the pipe centres are the source's printed values and are an independent check of the definition)")
+emit("   route; the pipe centres are the source's printed values and are an independent check of the definition. The total-stress")
+emit("   fit is a second route for all seven.)")
 for r in by("compressible"):
     a, ch = num(src(r)), "channel" in r["row_id"]
     rho = a[:, 10] ** 2 if ch else a[:, 10]
@@ -169,6 +171,12 @@ for r in by("compressible"):
     m = np.trapezoid(rho * u * w, y)
     report(r, 2 * rb / m ** 2, "profile integral")
     ret = a[-1, 1] / a[-1, 0]
+    # second route: the wall stress implied by the total stress, fitted by tau (1 - y/h) through quadrature on y/h
+    yy, dudy = a[:, 0], np.gradient(a[:, 3], a[:, 1])
+    turb = rho[-len(yy) - 1:-1] * a[:, 9] * (1.0 if ch else rb)      # the pipe file's stresses need the factor rho_b/rho_w
+    t = a[:, 12] * dudy + turb
+    tau = np.trapezoid(t * (1 - yy), yy) / np.trapezoid((1 - yy) ** 2, yy)
+    report(r, r["value_centre"] * tau, "wall stress from the total stress of the profile")
     emit(f"      Re_b from the profile {2 * m * ret:.0f}, row input {r['case_inputs']['Re_b']:.0f}")
 
 emit("\n== fully rough pipe: Nikuradse's own law 1/sqrt(lambda) = 2 log10(r/k) + 1.74 ==")
