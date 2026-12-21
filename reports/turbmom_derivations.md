@@ -16591,3 +16591,84 @@ No new run. Each judge finding and its change:
 - **Closes as:** diagnosis closed, with R1, R1′, R5b and R4 open. It may claim only the items in the judge's "may
   claim" list.
 
+
+## D89 (2026-12-21). Can the Principle carry the 3-D stress anisotropy that drives secondary flow in a straight duct, with every 1-D and planar 2-D row unchanged and no constant fitted to a duct? Paper first, coordinator (owner request 2026-12-20/21; opus by the owner's yes for this task). Status: OPEN, part 1 (sections 1-5 and the calibration rule) committed before the constant is computed.
+
+### 1. Question and literature
+
+The owner asked for genuinely 3-D mean flows on the benchmark (survey `reports/turbmom_ops/survey_3d_flows_2026-12-20.md`)
+and for a rule that also aligns there. Every rule we run today, the Principle, S-A and k-ω, is Boussinesq: the stress
+deviator is 2ν_t S. Prior art (BEFORE, `prior_art_reports/2026-12-20_3d_misalignment_freeshear_BEFORE.md`, N2):
+quadratic and algebraic-stress closures give duct secondary flow (Speziale 1987; Spalart 2000 QCR; Gatski & Speziale
+1993; Wallin & Johansson 2000). Wallin's thesis (KTH 2000, read in full 2026-12-21, open copy) shows no jet, wake or
+mixing-layer spreading test and no square-duct secondary flow (its 3-D showcase is the rotating pipe), and its
+effective C_µ changes the channel. Committed constraints: D54 and backlog fact 54 (no local map from (S, Ω, k, ε)
+fits both channel and Couette normal stresses); fact 46 (QCR killed by the hill-bubble misalignment; channel
+misalignment under-predicted 1.5-2.3× by QCR and Wallin-Johansson); D55 revision 2 (a constant normal-stress ratio
+cannot carry the plane jet: even GW76's full measured u² − v² leaves S at 0.1118, above the band).
+
+### 2. Governing equations
+
+Incompressible mean momentum ∂_j(U_iU_j) = −∂_iP/ρ + ∂_j(2νS_ij + R_ij), R the Reynolds stress (R_ij = −⟨u_iu_j⟩).
+Fully developed straight duct: U = U(y, z)e_x + V e_y + W e_z, ∂_x = 0 except the driving pressure gradient. The
+streamwise vorticity ω_x = ∂_yW − ∂_zV obeys (V·∇)ω_x = ν∇²ω_x + ∂_y∂_z(R_zz − R_yy) + (∂_y² − ∂_z²)R_yz
+(with the sign of R above); the cross-plane stresses R_yy − R_zz and R_yz are the only source of secondary flow of
+the second kind.
+
+### 3. Exact consequences (each checked in `validation/turbmom_d89_stress_direction.py`, `.log`)
+
+For a stress deviator that is a tensor function of the local ∇U only, R_dev = ν_t[2S + Σ c_k T_k/|S|] with
+T2 = SΩ − ΩS, T3 = S² − ⅓tr(S²)I, T4 = Ω² − ⅓tr(Ω²)I:
+- **E89.1.** Boussinesq (all c_k = 0) in a duct with V = W = 0: R_yy − R_zz = R_yz = 0. Any scalar-ν_t rule, ours,
+  S-A and k-ω included, has no secondary flow of the second kind.
+- **E89.2.** Parallel shear U(y)e_x: every quadratic term is diagonal. R_xy is untouched for every choice of c_k,
+  so every fully developed parallel row, and every marched or similarity row whose equations carry only R_xy, is
+  bit-identical. In parallel shear T2 = U′²·diag(−½, ½, 0), T3 = U′²·diag(1/12, 1/12, −1/6),
+  T4 = U′²·diag(−1/12, −1/12, 1/6).
+- **E89.3.** Thin 3-D layer, ∇U = (a e_x + b e_z)⊗e_y: the shear-stress vector (R_xy, R_zy) of 2S, T2, T3, T4 and
+  the two cubic terms checked is parallel to (a, b). **No local tensor function of ∇U can make the stress direction
+  lag the strain direction in a skewed boundary layer.** That lag needs memory (history), not anisotropy. It is out
+  of this entry's reach and is recorded as such.
+- **E89.4.** In the duct at V = W = 0 all three quadratic terms force the same pattern:
+  R_yy − R_zz ∝ (U_y² − U_z²), R_yz ∝ U_yU_z, with weights ½, ¼, −¼ for T2, T3, T4. **The duct forcing depends on
+  the single combination c_d = 2c_2 + c_3 − c_4, and so does the parallel-shear difference R_yy − R_zz
+  (= c_d ν_t|U′|/4, E89.5).** The duct's secondary flow is therefore fixed by the cross-plane normal-stress anisotropy
+  of parallel shear, which the channel DNS measures.
+- **E89.6 (planar invisibility).** For a planar 2-D flow, S has no out-of-plane component, so S² = (½ tr S²)·diag(1, 1, 0)
+  in the plane's frame. The tensor **Q = S² − ½tr(S²)I** is then zero on the plane and has only its normal component
+  −½tr(S²). So a term c_q(ν_t/|S|)Q changes nothing in any 1-D or planar 2-D mean flow, in incompressible and in
+  compressible form (no isotropic in-plane part is added, so nothing has to be absorbed into the pressure). In the
+  duct Q and T3 differ by an isotropic tensor, so they give the same forcing (E89.4 with c_3 → c_q).
+  T2, by contrast, changes the in-plane stress of every 2-D flow (misalignment, fact 46) and u² − v² in thin layers
+  (the D55 route).
+- **E89.7 (axisymmetric rows).** In a pipe or round jet with no swirl, S lies in the (x, r) plane and Q has only the
+  θθ component. A fully developed pipe stays exact in incompressible form (the hoop term (R_rr − R_θθ)/r is balanced
+  by the radial pressure gradient). In a compressible solver that radial pressure change alters the density by a
+  relative amount of order R_θθ/p ≤ (c_q/4)γM_b²(u_τ/U_b)², below 3·10⁻⁴ for c_q ≤ 8 and M_b ≤ 0.2 (check script);
+  it is not bit-identical there. The round jet's full axisymmetric equations gain −∂_x∫(R_rr − R_θθ)/r dr; the similarity driver drops it.
+
+### 4. Closure assumptions
+
+| ID | Statement | Why | Where it should fail |
+|---|---|---|---|
+| A89.1 | The 3-D part of the stress deviator is c_q(ν_t/\|S\|)Q, with ν_t the Principle's l²\|S\| (PT2 field form, D87) | the lowest-order term that forces duct secondary flow (E89.4) and is invisible in every planar row (E89.6) | rotating and swirling flows, where Ω enters and Q carries none of it (A89.3); strong 3-D strain away from walls |
+| A89.2 | One constant c_q, taken from the channel's measured parallel-shear anisotropy: c_q = 4(⟨w²⟩ − ⟨v²⟩)/\|⟨uv⟩\| (E89.4-E89.6 with ν_t\|U′\| = \|⟨uv⟩\|) | the duct's walls are pressure-driven wall layers; the duct forcing is the channel's own cross-plane anisotropy (E89.4) | near corners, where two walls meet and the local state is not channel-like; the ratio varies with y and Re (quantified below as the prediction interval); Couette-like flows (fact 54) |
+| A89.3 | Q (strain only) is chosen over T4 (rotation): the duct fixes only c_3 − c_4 | Q is frame-indifferent; T4 is not under frame rotation | rotating ducts and swirling pipes: the split is untested and changes them |
+| A89.4 | Ownership, τ̂ and the length in the duct cross-section are PT2's (D87 items 2-4) | one code path | the corner bisector, where two walls tie |
+
+### 5. Derived results and the calibration rule (frozen here, before c_q is computed)
+
+**Constants.** principle-c1 unchanged (six fitted, disclosed). One new constant, c_q, labelled **measured**: a
+published DNS table value. Nothing is fitted to a duct.
+
+**Calibration rule (committed before any value is computed).** Source: the Hoyas-Jiménez channel profiles committed in
+`data/channel_dns/` (Re_τ 180, 550, 950, 2000), columns u_rms, v_rms, w_rms, ⟨uv⟩ in wall units. Ratio
+ρ(y) = 4(w_rms² − v_rms²)/|⟨uv⟩|.
+- **Central value:** the mean of ρ over 0.2 ≤ y/h ≤ 0.7 (the D55 window) at Re_τ 550, the channel nearest the duct
+  rows' Re_τ 519 and 227.
+- **Prediction interval for c_q:** the smallest and largest of (i) the same window mean at Re_τ 180, 950 and 2000,
+  and (ii) the mean of ρ over 30 ≤ y⁺ ≤ 0.2h at Re_τ 550 (the near-wall part of the forcing region).
+- The secondary-flow response is linear in c_q to first order (the secondary velocity is about 1-2% of U_b, so its
+  advection of ω_x is second order). The prediction interval for the duct then scales with the c_q interval.
+
+Prediction, SEEN list and check-script evaluation follow in part 2, after c_q is computed by this rule.

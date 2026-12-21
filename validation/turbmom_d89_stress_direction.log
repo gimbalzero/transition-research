@@ -1,0 +1,42 @@
+D89 check script: exact consequences for local tensor-function closures (no solver run)
+
+E89.1 Boussinesq duct (V = W = 0): R_yy - R_zz = 0 ; R_yz = 0
+  PASS: no cross-plane forcing; secondary flow of the second kind is identically absent
+
+E89.2 parallel shear, T2 off-diagonal components: [0, 0, 0, 0, 0, 0]  diagonal: [-U_prime**2/2, U_prime**2/2, 0]
+E89.2 parallel shear, T3 off-diagonal components: [0, 0, 0, 0, 0, 0]  diagonal: [U_prime**2/12, U_prime**2/12, -U_prime**2/6]
+E89.2 parallel shear, T4 off-diagonal components: [0, 0, 0, 0, 0, 0]  diagonal: [-U_prime**2/12, -U_prime**2/12, U_prime**2/6]
+  PASS: every quadratic term is diagonal in parallel shear; R_xy = 2 nu_t S_xy is untouched for any c_k
+
+E89.3 thin 3-D layer, 2S: (R_xy, R_zy) = (a, b); R_xy*b - R_zy*a = 0
+E89.3 thin 3-D layer, T2: (R_xy, R_zy) = (0, 0); R_xy*b - R_zy*a = 0
+E89.3 thin 3-D layer, T3: (R_xy, R_zy) = (0, 0); R_xy*b - R_zy*a = 0
+E89.3 thin 3-D layer, T4: (R_xy, R_zy) = (0, 0); R_xy*b - R_zy*a = 0
+E89.3 thin 3-D layer, S2W-WS2: R_xy*b - R_zy*a = 0
+E89.3 thin 3-D layer, SW2+W2S: R_xy*b - R_zy*a = 0
+  PASS: the shear-stress vector is parallel to the gradient (a, b) for every term checked; a skewed layer's
+  measured lag between stress and strain direction cannot come from a local tensor function of grad U
+
+E89.4 duct, quadratic terms at V = W = 0 (cross-plane components that force streamwise vorticity):
+  T2: R_yy - R_zz = (U_y - U_z)*(U_y + U_z)/2;  R_yz = U_y*U_z/2
+  T3: R_yy - R_zz = (U_y - U_z)*(U_y + U_z)/4;  R_yz = U_y*U_z/4
+  T4: R_yy - R_zz = -(U_y - U_z)*(U_y + U_z)/4;  R_yz = -U_y*U_z/4
+  streamwise vorticity source: d_yz (R_yy - R_zz) + (d_yy - d_zz) R_yz (sign convention of the x-vorticity eq.)
+  PASS: nonzero for generic U(y, z); the size and sign are set by the coefficients c_k
+
+E89.5 parallel shear normal stresses per unit nu_t U'^2/|S| = nu_t |U'| (|S| = |U'|):
+  T2: (xx, yy, zz) = [-1/2, 1/2, 0] x U'^2
+  T3: (xx, yy, zz) = [1/12, 1/12, -1/6] x U'^2
+  T4: (xx, yy, zz) = [-1/12, -1/12, 1/6] x U'^2
+
+E89.6 planar flow, Q in-plane and mixed components: [0, 0, 0, 0, 0, 0] ; Q_zz = -(4*u11**2 + u12**2 + 2*u12*u21 + u21**2)/4
+E89.6 duct, Q - T3 off-diagonal: [0, 0, 0, 0, 0, 0] ; (Q - T3) diagonal equal: True
+E89.6 parallel shear, Q diagonal / U'^2: [0, 0, -1/4] -> R_yy - R_zz = c_q nu_t |U'| / 4
+  PASS: Q vanishes on the plane of every planar flow and forces the duct exactly as T3 does
+
+E89.7 pipe in a compressible solver: c_q 4.0, M_b 0.1: relative density change <= 3.5e-05
+E89.7 pipe in a compressible solver: c_q 4.0, M_b 0.2: relative density change <= 1.4e-04
+E89.7 pipe in a compressible solver: c_q 8.0, M_b 0.1: relative density change <= 7.0e-05
+E89.7 pipe in a compressible solver: c_q 8.0, M_b 0.2: relative density change <= 2.8e-04
+
+D89 checks: all PASS
