@@ -16592,7 +16592,7 @@ No new run. Each judge finding and its change:
   claim" list.
 
 
-## D89 (2026-12-21). Can the Principle carry the 3-D stress anisotropy that drives secondary flow in a straight duct, with every 1-D and planar 2-D row unchanged and no constant fitted to a duct? Paper first, coordinator (owner request 2026-12-20/21; opus by the owner's yes for this task). Status: REVISION 2 (section 11, text only) after judge DERIVATION report 2 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D89_derivation_rev1.md`); revision 1 (section 10) followed report 1 (UNSOUND, `reports/turbmom_ops/judge/D89_derivation.md`): Q is replaced by the cofactor adj(S); the planar identity is restated; the round jet is not invisible; c_q is calibrated (7 constants); P89c's interval comes from solves at the interval ends, not from linear scaling; the duct test does not separate the rule from S-A-QCR. Sections 3-8 stand only as corrected by section 10.
+## D89 (2026-12-21). Can the Principle carry the 3-D stress anisotropy that drives secondary flow in a straight duct, with every 1-D and planar 2-D row unchanged and no constant fitted to a duct? Paper first, coordinator (owner request 2026-12-20/21; opus by the owner's yes for this task). Status: FROZEN (section 12) after referee CONCUR WITH ADDITIONS (`reports/turbmom_ops/referee/D89_derivation.md`), limits a-d attached. REVISION 2 (section 11, text only) after judge DERIVATION report 2 (SOUND WITH LIMITS, `reports/turbmom_ops/judge/D89_derivation_rev1.md`); revision 1 (section 10) followed report 1 (UNSOUND, `reports/turbmom_ops/judge/D89_derivation.md`): Q is replaced by the cofactor adj(S); the planar identity is restated; the round jet is not invisible; c_q is calibrated (7 constants); P89c's interval comes from solves at the interval ends, not from linear scaling; the duct test does not separate the rule from S-A-QCR. Sections 3-8 stand only as corrected by section 10.
 
 ### 1. Question and literature
 
@@ -16845,4 +16845,31 @@ fields such as ∇P).
 **F10.** Round jet: near the axis |S| ≈ 3.5V/r, so the relative change there is about c_q/7 (≈ 0.27 at 1.88), not
 O(1). The 1-D/2-D gap is the thin-layer truncation of an O(spreading-rate) term, not a rule defect; P89e stays
 report-only.
+
+### 12. Freeze (2026-12-21), with the referee's limits a-d
+
+Judge report 2 SOUND WITH LIMITS (`judge/D89_derivation_rev1.md`), answered in section 11; referee CONCUR WITH
+ADDITIONS (`referee/D89_derivation.md`). **Frozen predictions: P89a″, P89b‴, P89c″, P89d′, P89e**, as in sections 10-11
+with these changes and limits:
+
+- **P89b‴ (replaces P89b″).** The topology test is (i) and (ii) of section 11 only: (i) at the midpoint of the
+  segment from the duct centre to the corner, the bisector component of the folded (V, W) points into the corner;
+  (ii) on the wall bisector at 0.25 h from the wall, the wall-normal velocity points away from the wall. Pass when
+  each holds for the model wherever it holds for the DNS. Item (iii) is withdrawn: after the diagonal fold the stream
+  function is zero on the wall-bisector segments, so (iii) cannot be evaluated as written (referee, own point 3). **A
+  pass may not be cited as confirming eight cells or the absence of extra cells (limit a).** No path for (iii) will
+  be chosen after the solves.
+- **Limit b.** P89a″ and E89.7 cover the low-Mach pipe only (M_b ≤ 0.2). No invisibility claim is made for the
+  supersonic pipe (data/compressible_dns/suppipe, M_b 1.5 and 3; density change up to about 1% by E89.7's formula)
+  or for any compressible row above M_b 0.2.
+- **Limit c.** P89a″(ii)'s 1·10⁻⁸ tolerance rests on one attached flat-plate extrusion run with KW2006/SST
+  (193d58e), not with PT2. A failure on a separated row is an implementation finding, not evidence against E89.6r.
+- **Limit d.** c_q's rule reads "mean" as the mean over grid points (1.883; interval 1.743-3.507). A y-weighted
+  (trapezoid) mean gives 1.843 and 1.71-3.38. That is the same rule read another way, not an independent second
+  derivation; the frozen values are the grid-point ones.
+- **Discrimination, restated.** P89b‴ and P89c″ separate principle-pt2q from Boussinesq rules only. They do not
+  separate it from S-A-QCR (c_q-equivalent 2.40).
+- **SEEN at the freeze.** No secondary-flow duct result (DNS maximum printed, QCR, or any model) exists in a
+  committed log at this commit; the files on `claude/3d-baselines` are input data only (referee finding 8). The DNS
+  quadrant file `duct_Retau227.npz` holds one 72×72 quadrant (referee); its values were not printed.
 
