@@ -64,3 +64,11 @@ Use A for "secondary flow / stress-strain misalignment" and B for "3-D verificat
 - van den Berg et al. (1975), JFM 70; Bradshaw & Pontikos (1985), JFM 159, 105 (volume/page UNVERIFIED); Devenport & Simpson (1990), JFM 210, 23-55 (LDA data not open; VT archive https://archive.aoe.vt.edu/simpson/3Dpfluct/ holds only wall-pressure fluctuations); Martinuzzi & Tropea (1993), J. Fluids Eng. 115 (UNVERIFIED volume).
 - Schmitt & Charpin (1979), AGARD AR-138.
 - SU2 V&V: https://su2code.github.io/vandv/Bump_Channel
+
+## Coordinator record (2026-12-21): exception to the two-resolution rule for the 3-D bump code-to-code check
+
+The TMR 3-D bump baselines are compared with CFL3D and FUN3D level by level on identical grids (L9, L17). This is a
+check that the models are implemented correctly, not a convergence check: published C_D moves 25% from L9 to L17, so
+the 2% two-resolution rule cannot hold at the affordable levels. Every C_D and C_D,p number from it is labelled
+"same-grid code-to-code verification, grid-unconverged (2% rule not met)" and never enters the bar or a physical
+claim (judge GATE, `judge/3d_baselines_plan_gate.md`, required change 8).
