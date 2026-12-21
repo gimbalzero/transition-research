@@ -1,5 +1,9 @@
 # turbmom: restart guide (state as of 2026-12-10)
 
+**2026-12-21 05:07 UTC: owner decision, everything paused; focus is getting 1-D to 100% first.**
+
+All three helpers were told to stop at a checkpoint, commit a RESUME note and wait (v8 `claude/v8-su2-wall-rows`, 3-D/2-D baselines `claude/3d-baselines`, pt2 `claude/pt2-implement`). The 2-D-first order below and the kw06 rerun (v8 plan amendment 1) are on hold, not cancelled. Next: define the 1-D row set and target with the owner, then a derivation aimed at the 1-D misses (plane Couette 5/6 low by 3.5-7%, KKH moving wall, open channel Re_tau 181, ZPG low Re_theta, APG x = 600, free-shear spreading 2/11).
+
 **2026-12-21 04:50 UTC: owner decision, 2-D fully benchmarked before any 3-D.**
 
 Order:
