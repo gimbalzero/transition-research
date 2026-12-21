@@ -21,7 +21,7 @@ E89.4 duct, quadratic terms at V = W = 0 (cross-plane components that force stre
   T2: R_yy - R_zz = (U_y - U_z)*(U_y + U_z)/2;  R_yz = U_y*U_z/2
   T3: R_yy - R_zz = (U_y - U_z)*(U_y + U_z)/4;  R_yz = U_y*U_z/4
   T4: R_yy - R_zz = -(U_y - U_z)*(U_y + U_z)/4;  R_yz = -U_y*U_z/4
-  streamwise vorticity source: d_yz (R_yy - R_zz) + (d_yy - d_zz) R_yz (sign convention of the x-vorticity eq.)
+  streamwise vorticity source (R = -<u_i u_j>): d_yz (R_zz - R_yy) + (d_yy - d_zz) R_yz
   PASS: nonzero for generic U(y, z); the size and sign are set by the coefficients c_k
 
 E89.5 parallel shear normal stresses per unit nu_t U'^2/|S| = nu_t |U'| (|S| = |U'|):
@@ -34,11 +34,21 @@ E89.6 duct, Q - T3 off-diagonal: [0, 0, 0, 0, 0, 0] ; (Q - T3) diagonal equal: T
 E89.6 parallel shear, Q diagonal / U'^2: [0, 0, -1/4] -> R_yy - R_zz = c_q nu_t |U'| / 4
   PASS: Q vanishes on the plane of every planar flow and forces the duct exactly as T3 does
 
-E89.7 pipe in a compressible solver: c_q 4.0, M_b 0.1: relative density change <= 3.5e-05
-E89.7 pipe in a compressible solver: c_q 4.0, M_b 0.2: relative density change <= 1.4e-04
-E89.7 pipe in a compressible solver: c_q 8.0, M_b 0.1: relative density change <= 7.0e-05
-E89.7 pipe in a compressible solver: c_q 8.0, M_b 0.2: relative density change <= 2.8e-04
+E89.7 pipe in a compressible solver: c_q 1.88, M_b 0.1, u_tau/U_b <= 0.065: relative density change <= 2.8e-05
+E89.7 pipe in a compressible solver: c_q 1.88, M_b 0.2, u_tau/U_b <= 0.065: relative density change <= 1.1e-04
+E89.7 pipe in a compressible solver: c_q 3.51, M_b 0.1, u_tau/U_b <= 0.065: relative density change <= 5.2e-05
+E89.7 pipe in a compressible solver: c_q 3.51, M_b 0.2, u_tau/U_b <= 0.065: relative density change <= 2.1e-04
 
+E89.6r compressible planar flow, adj(S) in-plane and mixed components: [0, 0, 0, 0, 0, 0] ; adj_zz = (4*u11*u22 - u12**2 - 2*u12*u21 - u21**2)/4
+E89.6r same flow, Q_xy = (u11 + u22)*(u12 + u21)/2 (nonzero: the judge's finding 1; Q is replaced by adj(S))
+E89.6r duct (incompressible): adj(S) - Q = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+E89.6r parallel shear adj(S) diagonal / U'^2: [0, 0, -1/4] ; off-diagonal: [0, 0, 0, 0, 0, 0]
+E89.7r axisymmetric, V != 0: adj_xr = -V_over_r*(U_r + V_x)/2 ; adj_xx - adj_rr = -V_over_r*(U_x - V_r)
+  the round jet's shear stress changes by the factor c_q (V/r)/(2|S|) relative to 2 nu_t S_xr: not invisible
+
+QCR c_cr1 = 0.3: cross-plane |R_yy - R_zz| = 2 c_cr1 nu_t |U'| = 0.6 nu_t |U'|; implied c_q = 4 x that = 2.40
+
+CHECK E89.6r = True
 CHECK E89.1 = True
 CHECK E89.2 = True
 CHECK E89.3 = True

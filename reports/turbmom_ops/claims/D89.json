@@ -66,7 +66,7 @@
    "id": "D89.E6",
    "kind": "exact",
    "proof": "symbolic",
-   "statement": "E89.6: Q = S^2 - (1/2) tr(S^2) I vanishes on the plane of every planar flow and forces the duct as T3 does.",
+   "statement": "E89.6: Q = S^2 - (1/2) tr(S^2) I vanishes on the plane of every planar flow and forces the duct as T3 does. (Superseded for compressible flow by E89.6r: Q is not zero on the plane when div U != 0.)",
    "evidence": [
     {
      "log": "validation/turbmom_d89_stress_direction.log",
@@ -77,14 +77,28 @@
    ]
   },
   {
+   "id": "D89.E6r",
+   "kind": "exact",
+   "proof": "symbolic",
+   "statement": "E89.6r: adj(S) vanishes on the plane of every planar flow, compressible or not, and equals Q when tr S = 0.",
+   "evidence": [
+    {
+     "log": "validation/turbmom_d89_stress_direction.log",
+     "match": "CHECK E89\\.6r = (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
    "id": "D89.A1",
    "kind": "assumption",
-   "statement": "A89.1: the 3-D part of the stress deviator is c_q (nu_t/|S|) Q with nu_t from PT2."
+   "statement": "A89.1 (revision 1): the 3-D part of the stress is c_q (nu_t/|S|) adj(S) with nu_t from PT2."
   },
   {
    "id": "D89.A2",
    "kind": "assumption",
-   "statement": "A89.2: one constant c_q = 4(w^2 - v^2)/|uv| from the channel, by the rule of D89 section 5."
+   "statement": "A89.2 (revision 1): one constant c_q, fitted on the channel by the rule committed at 36248a5 (calibrated, not measured)."
   },
   {
    "id": "D89.A3",
