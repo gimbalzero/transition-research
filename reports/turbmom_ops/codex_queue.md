@@ -1,4 +1,6 @@
-# Work queue for the Codex side (set by the research lead)
+# Work queue for the Codex side: archive
+
+Closed; not a source of tasks. Kept because the paper register cites its items.
 
 How to use it. Take the first item marked OPEN, mark it TAKEN in a commit on your branch, do it, post the branch and
 SHA in Slack `#transition-research`, then **start the next OPEN item without waiting for a reply**. If an item is

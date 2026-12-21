@@ -12,11 +12,10 @@ mean flow and the shear stress enters through the test ladder ([lines.md](lines.
 normal stresses.
 
 On paper or from a cheap script, with no held-out data: its prediction for each row below, and the assumptions it used
-to get it. This sits beside the entry exam in `lines.md` (channel and pipe mean profile and friction), which is unchanged.
+to get it. The foundation also reproduces the plane channel and the pipe (mean profile and friction).
 
-The screen and the entry exam may be answered with the in-house solvers or on paper. From the claim lane on, a
-foundation is written as one tensor closure and run in SU2 in 1-D, 2-D and 3-D, with a multi-D run of a flow that is
-1-D on average reproducing the 1-D answer (owner decisions 2026-12-18; requirement R11).
+The screen may be answered with the in-house solvers or on paper. Claims are made one dimension at a time, 1-D first
+(requirement R11).
 
 Notation: u is streamwise, v is the direction of the mean gradient, k = (uu + vv + ww)/2, N = uu - vv, S = dU/dy,
 P = -uv S. delta is the channel half-height, the Couette half-gap, the pipe radius or the boundary-layer delta99.

@@ -2,7 +2,11 @@
 name: turbmom-quick-screen
 description: Screen a candidate turbmom unification rule in minutes (data-only a-priori checks, closed-form similarity, scorecard fast mode) before committing a full research session to it. Use before launching or starting any new rule.
 ---
-# Quick screen (target: under 30 min)
+# Quick screen
+
+Every number here is screen-grade: it decides where to spend time and is never evidence. A
+negative found by a screen needs at least one solved confirmation before it is reported as a result. No held-out or sealed data, and
+no run of our rules on the 1-D benchmark without the owner's go.
 
 Most negative results (Results 54, 56-59) could have been predicted by a cheap screen. Screen in this order and
 stop at the first decisive failure.
@@ -18,10 +22,9 @@ stop at the first decisive failure.
 3. **Similarity solve.** `unify.symmetric(kind=...)` for plane_jet, round_jet, plane_wake and round_wake: seconds
    to minutes each.
 4. **Scorecard fast mode.** `from turbmom.scorecard import score; score(model_dict, "fast", row_cache=True)`.
-   Full mode is the slow path (r61 alone: about 20 min cold on 4 CPUs). With `row_cache=True`, rows the new option
+   Full mode is the slow path. With `row_cache=True`, rows the new option
    does not act on are reused from any earlier run of the same code, so a full-mode check of an option that acts
    on a few rows costs only those rows (see `reports/turbmom_ops/infra_speed.md` for measured times).
-5. **Held-out preview.** `heldout.run(model, grids=("g1",), ml_n={0.9: (2401, 4801)}, row_cache=True)` gives the
-   held-out flags on the coarse similarity grid in about half the full time; the real result uses the defaults.
 
-Report the screen in the result file, or in the parent's notes if the idea is dropped.
+Write the decisive test and its kill threshold down before running it. Report the screen in the derivation or the result
+file, or in the backlog if the idea is dropped.

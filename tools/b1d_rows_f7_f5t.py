@@ -329,6 +329,8 @@ def f5_candidates():
 
     def add(**kw):
         ks = kw["ks_plus"]
+        # k_s+ = (k_s/delta) Re_tau by definition; 1% covers the sources' rounding
+        assert abs(kw["ks_over_delta"] * kw["Re_tau"] / ks - 1) < 0.01, (kw["id"], kw["ks_over_delta"], kw["Re_tau"], ks)
         if ks < KS_LOW:
             ex.append(dict(id=kw["id"], reason=f"k_s+ = {ks:.2f} < 5 (hydraulically smooth: no roughness to score)"))
         elif ks >= KS_HIGH:
@@ -349,14 +351,15 @@ def f5_candidates():
             ks_over_delta=1.05 * 0.1, ks_source="k_s = 1.05 k, the authors' fit to their fully rough asymptote (same surface)",
             src="data/rough_wall/yang2022_G24_profiles.dat", ref="Yang2022", type="DNS",
             note=f"the authors print {printed:.3f}, a shift from ln(y+)/0.4 + 5.2 at one height")
-    meta = {"grit": (0.87 / 6.0, "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+", "Thakkar2018"),
-            "graphite": ((4.0 / 3.0) / 6.0, "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs", "Busse2017"),
+    meta = {"grit": (0.87, "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+", "Thakkar2018"),
+            "graphite": (4.0 / 3.0, "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs", "Busse2017"),
             "g24": None, "sinus018": (None, "k_s = 4.1 k from Chan et al. 2015 (fully rough pipe runs, a different study)", "MacDonald2016")}
     for r in t_points("dns_points.dat"):
         sid, ret, kp, ksp, du = r[0], float(r[1]), float(r[2]), float(r[3]), float(r[4])
         if sid == "g24":
             continue
-        ks_d, ks_s, ref = meta[sid]
+        ks_k, ks_s, ref = meta[sid]                     # k_s/k; k/delta = k+/Re_tau (the source rescales the surface)
+        ks_d = None if ks_k is None else ks_k * (kp / ret)
         if sid == "sinus018":
             ks_d = ksp / ret
             dfn = "mean of smooth minus rough U+ over 40 <= y+ <= the channel half height (minimal-channel source)"
@@ -436,7 +439,7 @@ def build():
     f7 = build_f7()
     f5, ex = build_f5()
     rows = f7 + f5
-    return dict(version="B1D F7 and F5-transitional rows, 2026-12-21, as judged (judge/b1d_f7_f5t_gate.md)",
+    return dict(version="B1D F7 and F5-transitional rows, 2026-12-21, as judged (judge/b1d_f7_f5t_gate.md; grit Re_tau 180 k_s/delta: judge/b1d_f5t_grit180_amendment_gate.md)",
                 design="reports/turbmom_ops/b1d/SPEC.md sections 2 to 6; rows_f7_f5t.md",
                 rows=rows, excluded=ex,
                 counts=dict(rows=len(rows), scored=sum(r["scored"] for r in rows), by_family=dict(F7=len(f7), F5=len(f5)),
