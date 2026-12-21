@@ -1,7 +1,8 @@
 # The 1-D benchmark (B1D): specification
 
-**Status: the 108 wall-bounded rows are FROZEN WITH LIMITS, 2026-12-21** (`../judge/b1d_spec_draft4_gate.md`; limits in
-section 13). Free shear (F7) and transitional roughness are not frozen (section 11). No model has been scored.
+**Status: all 119 scored rows are FROZEN WITH LIMITS, 2026-12-21**: 108 wall-bounded rows
+(`../judge/b1d_spec_draft4_gate.md`), 5 free-shear rows and 6 transitional-roughness rows
+(`../judge/b1d_f7_f5t_gate.md`). The limits are in section 13. No model has been scored.
 
 This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
 to run it, and no 2-D or 3-D result can change a score in it. It governs; `../benchmark_1d_design.md` keeps
@@ -19,7 +20,9 @@ A flow belongs here only if its mean equations, with the rule's own equations, r
 differential equations in one coordinate:
 - fully developed flow between or inside walls, in y or r;
 - an exactly self-similar layer, in the similarity coordinate, **with free-stream values that are themselves
-  self-similar**.
+  self-similar**. Free shear layers are solved as exact solutions of the thin-shear-layer equations at infinite Reynolds
+  number, wakes also in the small-deficit limit. S is measured in flows that keep the dropped terms. In the sources' own
+  stresses the normal-stress term changes S by about 12% in the round jet and 17% in the plane jet.
 
 A flow that must be marched in x is 2-D, however thin the layer. This puts the zero- and adverse-pressure-gradient
 boundary layers, the plane wall jet and the jet in co-flow in the 2-D set.
@@ -39,19 +42,23 @@ boundary layers, the plane wall jet and the jet in co-flow in the 2-D set.
 | | curved channel | 10 | C_f on each wall | ready |
 | F4 transpiration | injection/suction channel | 2 | C_f on each wall | ready |
 | F5 roughness | fully rough pipe and channel | 7 | λ (5), ΔU⁺ (2) | ready |
-| | transitionally rough channel | none yet | ΔU⁺ | data in the repository; rows to be made |
+| | transitionally rough channel, a flow of its own | 6 | ΔU⁺ | ready |
 | F6 supersonic | channel | 4 | C_f | ready |
 | | pipe | 3 | C_f | ready |
-| F7 free shear | plane jet, round jet, plane wake, round wake, mixing layer (r = 0, 0.6, 0.9) | none yet | spreading rate S | data in the repository; rows to be made |
+| F7 free shear | plane jet | 1 | spreading rate S | ready |
+| | round jet | 1 | S | ready |
+| | plane wake | 1 | S | ready, flagged |
+| | mixing layer (r = 0 and 0.6) | 2 | S | ready |
 | F8 accelerating layer | sink flow | 6 | Re_θ (3), H (3) | ready |
 
-"Ready" means the rows exist in [`rows.json`](rows.json) (108 rows, 82 distinct cases, rebuilt by
-`tools/b1d_rows.py --check`) and are frozen with their bands. It does not mean that any model has been scored.
+"Ready" means the rows exist and are frozen with their bands: 108 rows, 82 distinct cases, in [`rows.json`](rows.json)
+(rebuilt by `tools/b1d_rows.py --check`), and the 5 free-shear and 6 transitional rows in
+[`rows_f7_f5t.json`](rows_f7_f5t.json) (`tools/b1d_rows_f7_f5t.py --check`; evidence in [`rows_f7_f5t.md`](rows_f7_f5t.md)). It does not mean that any model has been scored.
 
-**Reported, never scored:** homogeneous shear, strain and rotation, and isotropic decay (ordinary differential
+**Reported, never scored:** round wake (a departure from design 4.1), mixing layer r = 0.9, homogeneous shear, strain and rotation, and isotropic decay (ordinary differential
 equations in time).
 
-**The name.** Until F7 and transitional roughness have rows, results are labelled "wall-bounded 1-D". Known classes with
+**The name.** A table that leaves out F7 or transitional roughness is labelled "wall-bounded 1-D". Known classes with
 no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed with every result.
 
 ## 4. The scored number
@@ -67,6 +74,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
    value in the reference data, and L is the half gap, the pipe radius, the open-channel depth, or the layer thickness
    for the sink flow. For two-equation models k = u_τ²/0.3 where that ν_t is above ν, falling as d² to the wall, and
    ω = k/ν_t.
+   - Free shear layers use the starts and the laminar test given under "Free shear" below instead.
    - A solution is **laminar** if its largest ν_t/ν anywhere is below 1. It is not the answer to a turbulent row.
    - Both starts turbulent and equal within the limit of step 2: that value is scored.
    - Both turbulent and different, or one turbulent and one laminar: "not unique". Both values are printed.
@@ -87,12 +95,35 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   that μ_t/μ outside falls with k. This is repeated until Re_θ and H stop changing within the limit of step 2. If they do
   not settle within eight reductions, the row is "cannot run". The domain ends at three times the thickness at which
   U = 0.99 U_e, and doubling it must change nothing beyond the same limit. S-A keeps ν̃ = 3ν, which is self-similar.
-- **Roughness function ΔU⁺.** Smooth U⁺ minus rough U⁺ at the same Re_τ and the same height, averaged over
+- **Free shear.** The similarity equations and the definition of S for each flow are in `rows_f7_f5t.md`, sections 2 and 4.
+  There is no molecular viscosity and no ambient turbulence.
+  1. *Scales,* from the current solution. U_s: axis excess (jets), centre deficit (wakes), U1 − U2 (mixing). L: the
+     half-width y_1/2 (jets, wakes); the width between U* = 0.1 and 0.9 (mixing layers).
+  2. *Ambient sequence,* levels j = 0, 1, 2, ...: at every free edge ω_e = 10^-(2+j) U_s/L, ν_t,e = 10^-(3+j) max ν_t and
+     k_e = ν_t,e ω_e, so k_e is reset at every level. S-A: ν̃_e = 10^-(3+j) max ν̃.
+  3. Each of the two starts is taken through the whole sequence. The domain is set at level 0 to 3 times the largest
+     distance from η = 0 at which |U − U_edge| is 1% of U_s. Raise j until S changes by less than the step-2 limit between
+     successive levels, on one grid. If that has not happened by j = 8, the row is "cannot run". Then double the domain at
+     the last level. If S changes by more than the limit, keep the doubled domain and repeat, at most three times. If it
+     still changes, the row is "unconverged". Steps 2 and 3 are then applied at the last level and domain. These ambient
+     values replace those of design section 6. The sensitivity to ambient values that design section 6 requires is still
+     printed.
+  4. Jets and wakes on the half domain with symmetry; mixing layers on the whole domain, with F(0) = 0.
+  5. *Starts.* f = exp(−ln 2 (η/L₀)²) for jets and wakes, f = r/(1−r) + (1 + erf(1.8124 η/L₀))/2 for mixing layers;
+     L₀ = 0.1 in η, except wakes, where η = y/y_1/2 and L₀ = 1. Inside |η| < 2 L₀: ν_t = 0.02 U_s L₀ (second start: ten
+     times that), k = (0.1 U_s)², ω = k/ν_t; S-A: ν̃ = the same ν_t. Outside: the level-0 edge values.
+  6. *Laminar:* max ν_t/(U_s L) < 10⁻⁴.
+
+  These numbers are chosen, and no solve has tested them. They cover the three reference models; our rule needs its own
+  statement before it is scored.
+- **Roughness function ΔU⁺.** For the two fully rough rows: smooth U⁺ minus rough U⁺ at the same Re_τ and the same height, averaged over
   0.2 ≤ y/H ≤ 0.3. **The reference is measured the same way**: smooth DNS (the channel rows' files, interpolated in
   log Re_τ) minus the rough DNS. For the rough DNS the height is measured from the zero-plane, y − d with d = 0.092 H; a
   model's wall is at its zero-plane. The model's smooth and rough runs both use half-height H and the row's Re_τ. (Taking
   H − d for the rough run would move ΔU⁺ by 0.05 to 0.07, by the judge's estimate; it is not done.) The authors' own number is a shift from ln(y⁺)/0.4 + 5.2 at a single height and is
-  recorded in the row's note.
+  recorded in the row's note. For the six transitional rows ΔU⁺ is smooth minus rough at the same Re_τ, both solved by the
+  model: the bulk velocity U_b⁺ for the two Barros rows, the centre-line velocity for the four grit and graphite rows.
+  Both solves must meet steps 2 to 4. If either does not, the row takes that status.
 - **Supersonic flows.** As in the source simulations: ideal gas with γ = 1.4; isothermal wall; uniform pressure across the
   layer; Sutherland viscosity with S/T_w = 0.41 (fits the viscosity printed in the source files within 0.1% at Mach 1.5
   and 0.5% at Mach 3); Pr = 0.72 for the channel and 0.71 for the pipe, as each source states; a
@@ -120,19 +151,23 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
     largest difference. Where the centre is the mid-range, as design section 4.1 sets for spreading rates, the two are
     the same.)
   - **c. The source against itself, w_c**, below.
+  - **Spreading rates.** The centre is the mid-range of all admitted realisations, several from one group included, and
+    w_ii is half their range. Routes are those printed by `validation/turbmom_b1d_targets_f7f5t.py`. A file whose quantity
+    or unit is not identified by its source, its database or a committed README is not a route. Jet routes are averaged
+    over 0.04 ≤ η ≤ 0.12, a chosen window.
   - **The floor** of design section 4.1 is used only when neither a nor b exists.
   - **Partial uncertainties.** A figure that covers only statistical sampling leaves out grid, box size and calibration.
     The band is then the largest of it, b, c and the floor.
   - A band wider than 25% of its centre is flagged. A band narrower than 0.2% is printed with a warning, because the
     solver check is 0.1%.
-  - Today a sets 6 bands, a partial figure 2, b 16, c 4 and the floor 80.
+  - On the 108 wall-bounded rows a sets 6 bands, a partial figure 2, b 16, c 4 and the floor 80.
   - Superpipe: the row's paper gives U⁺ ±0.57% (p. 142) and the 2005 paper gives λ ±1.1% (p. 434), neither with a level.
     Both are therefore doubled, to 2.2% on λ.
 - **Every centre is checked against its own data** by a second route wherever the data allow
   (`validation/turbmom_b1d_targets.py`).
 - **A source against itself (w_c).** For a row, w_c is the largest difference between its centre and any value the source's
   own other numbers imply for it, over **all** the routes that script prints for the row. Where it exceeds the other parts, it
-  sets the band. A reference cannot be sharper than it is consistent with itself. Today this sets four bands:
+  sets the band. A reference cannot be sharper than it is consistent with itself. On the wall-bounded rows this sets four bands:
 
 | Row | w_c | Route that sets it |
 |---|---|---|
@@ -153,7 +188,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 | unconverged | step 2 or 3 of section 4 not met | fail |
 | not unique | step 4 of section 4: two starts, two answers | fail |
 | laminar | step 4 of section 4: no turbulent solution from either start | fail |
-| cannot run | the rule has no defined form for this flow | fail |
+| cannot run | the rule has no defined form for this flow, or its ambient sequence does not settle (sink flow, free shear) | fail |
 | not run | nobody has run it yet | no score is reported for its family |
 
 - **Printed beside every score:** rows passed at w/2, w and 2w; signed error per row; and the profile errors of design
@@ -161,8 +196,10 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 
 ## 6. The score
 - Flow score: share of its rows passed. Family score: mean of its flows. Headline: mean of the families.
-- A family enters the headline only when all of its rows have been run for every column shown. F5 enters on its seven
-  fully rough rows and is labelled "fully rough only" until transitional roughness has rows.
+- A family enters the headline only when all of its rows have been run for every column shown. F5 has two flows,
+  fully rough and transitional. F7 has four flows and enters on its five scored rows.
+- The headline is printed with and without F7, because F7 holds calibration flows of S-A (unverified), k-ω 2006 and
+  `principle-c1`; for SST it is not known. The F7 score carries that label.
 - Every table prints rows passed as well, because a mean of families hides how many rows stand behind it.
 
 ## 7. Reference models
@@ -184,7 +221,20 @@ for 2-D or 3-D work. These checks replace the separate setup gates for the rotat
 sink flow; the judge audits them before the first score.
 
 ## 9. Honesty rules
-- **Not blind.** Our code had touched the data of 106 of the 108 rows before the benchmark existed. Every table says so.
+- **Not blind.** Our code had touched the data of 106 of the 108
+  wall-bounded rows before the benchmark existed, and every
+  F7 and transitional row was seen. Every table says so.
+- **Known free-shear results** (in-house solvers, `validation/turbmom_r113_rescore.log` and the scorecard, same definition
+  of S; collected by the judge). No converged verdict of S-A or k-ω depends on how the bands were read:
+
+| Row (band) | k-ω 2006 | S-A | principle-c1 |
+|---|---|---|---|
+| plane jet (22.1%) | +1.9% | +36.6% | +73% |
+| round jet (12.95%) | +0.5% | +175% | +36% |
+| plane wake (30.3%) | +35.8% | +43.7% | −14.5% |
+| mixing r = 0 (20.0%) | −2.0% | −1.2% | not converged: −8% to −31%, one setting far higher |
+| mixing r = 0.6 (20.1%) | −18.4% | −22.0% | −30.8% |
+
 - **What was already known when this was written.**
   - SU2 slab results for all 59 F1 and F2 rows and all three models (branch `claude/b1d-su2-f1f2f6`, 2b86a5b). Under the
     old rule, taking each row alone, the judge counts S-A 11, k-ω 2 and SST 4 of 59 passed, with another 11 k-ω and 4 SST
@@ -225,12 +275,13 @@ sink flow; the judge audits them before the first score.
 - **Our rule** is checked off in 1-D when it passes every row of that full set. The rule meant is the frozen set
   `principle-c1`, or a later frozen set named before it is scored. Otherwise each failing row is listed with the
   assumption it points to, and that list starts the next 1-D derivation.
-- Results on the present 108 rows are interim, are labelled "wall-bounded 1-D", and check nothing off.
+- Reported rows need a value but do not count for checking off.
+- Results on the 108 wall-bounded rows alone are interim, are labelled "wall-bounded 1-D", and check nothing off.
 - Our rule is run only when the owner says so. The owner also decides when to move to 2-D.
 
-## 11. Open before the freeze
-1. **Free-shear rows (F7).** Definitions, sources and bands for the seven similarity cases.
-2. **Transitional-roughness rows (F5).**
+## 11. What was open before the freeze
+1. **Free-shear rows (F7): closed** (`../judge/b1d_f7_f5t_gate.md`).
+2. **Transitional-roughness rows (F5): closed** (same report).
 3. **Bands: closed for the 108 rows** (rule in section 5, judged in `../judge/b1d_spec_draft4_gate.md`). Still wanted:
    primary papers that could not be obtained (listed in [`bands_notes.md`](bands_notes.md)); their rows stand on the floor.
 4. **Range of Wilcox's roughness condition.** It is stated up to k_s⁺ of about 400; the Nikuradse rows go to about 3000.
@@ -274,5 +325,14 @@ Every table of results on these rows repeats the ones that apply.
 - Open channel at Re_τ 3009 and 6010: 0.3% is probably too tight, because independent simulations of this flow at lower
   Re_τ differ from this source by 0.5 to 1.2%.
 - 25 centres have no second route and 13 more are checked only indirectly (section 11 item 5).
-- Results may be called "converged 1-D scores on the wall-bounded 1-D rows". They say nothing yet about free shear or
-  transitional roughness, and are not comparable with SU2 or v7 scores.
+- Results may be called "converged 1-D scores on the wall-bounded 1-D rows". They are not
+  comparable with SU2 or v7 scores.
+- **Free shear.** A pass means "inside the scatter of measured spreading rates", not accuracy and not prediction: these are
+  calibration flows. Mixing r = 0 separates none of the reference models, and r = 0.6 cannot order them. The bands and the
+  jet averaging window were not set blind.
+- **Transitional roughness.** The rows test the shape of the transition for a given k_s, not drag from geometry. The two
+  Barros bands (0.15) equal our own digitisation error, and their half-height comes from the facility's description. The
+  graphite row at Re_τ 90 also tests the smooth channel near relaminarisation. k_s/δ is 0.15 to 0.22 on four rows.
+- **Calibration labels** of the 108 rows and of F7 follow different standards (S-A is "source not read" on the first and
+  "unverified" on the second; the 108 have no principle-c1 label). They are reconciled before any count is compared
+  across families.

@@ -1,6 +1,6 @@
 {
- "version": "B1D F7 and F5-transitional rows, proposal for the judge, 2026-12-21",
- "design": "reports/turbmom_ops/b1d/SPEC.md (draft 3) sections 2, 4, 11.3; rows_f7_f5t.md",
+ "version": "B1D F7 and F5-transitional rows, 2026-12-21, as judged (judge/b1d_f7_f5t_gate.md)",
+ "design": "reports/turbmom_ops/b1d/SPEC.md sections 2 to 6; rows_f7_f5t.md",
  "rows": [
   {
    "row_id": "free_shear.S.plane_jet",
@@ -69,9 +69,28 @@
    "w_i": 0.0,
    "w_ii": 0.12380952380952379,
    "w_iii": null,
-   "w_c": 0.0,
-   "w": 0.12380952380952379,
-   "w_set": "w_ii",
+   "w_c": 0.2207118027112134,
+   "w": 0.2207118027112134,
+   "w_set": "w_c",
+   "routes": [
+    {
+     "route": "stresses and momentum equation with u2-v2",
+     "S": 0.08182526071532259,
+     "from_centre": 0.2207118027112134
+    },
+    {
+     "route": "stresses and thin-layer momentum equation",
+     "S": 0.09881905343199239,
+     "from_centre": 0.05886615779054863
+    }
+   ],
+   "not_routes": [],
+   "cal": {
+    "S-A": "cal, unverified: secondary source (calibration/sa.json, S:plane_jet)",
+    "k-omega-2006": "cal, flow named in the source, data set not (calibration/komega2006.json, S:plane_jet)",
+    "principle-c1": "cal, declared (calibration/principle-c1.json, S:plane_jet)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
    "flag_non_discriminating": false,
    "scored": true,
    "digitisation_flag": null,
@@ -80,8 +99,8 @@
     "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
    },
    "notes": [
-    "centre = mid-range and band = half-range of 6 admitted values from 6 groups (0.0920 to 0.1180)",
-    "second route (validation section 2): the source's shear stress and the thin-layer momentum equation give S = 0.099 (stated 0.100); with its u2 - v2 term added they give 0.082. The band is not widened (rows_f7_f5t.md, open question)"
+    "centre = mid-range and w_ii = half-range of 6 admitted values from 6 groups (0.0920 to 0.1180)",
+    "the thin-layer route gives 0.099 (stated 0.100); the full momentum balance gives 0.082 and sets w_c"
    ]
   },
   {
@@ -139,9 +158,28 @@
    "w_i": 0.0,
    "w_ii": 0.05494505494505499,
    "w_iii": null,
-   "w_c": 0.0,
-   "w": 0.05494505494505499,
-   "w_set": "w_ii",
+   "w_c": 0.12945961115199633,
+   "w": 0.12945961115199633,
+   "w_set": "w_c",
+   "routes": [
+    {
+     "route": "stresses and momentum equation with u2-v2",
+     "S": 0.09098871089167404,
+     "from_centre": 0.00012405613545007666
+    },
+    {
+     "route": "stresses and thin-layer momentum equation",
+     "S": 0.10278082461483166,
+     "from_centre": 0.12945961115199633
+    }
+   ],
+   "not_routes": [],
+   "cal": {
+    "S-A": "cal, unverified: secondary source (calibration/sa.json, S:round_jet)",
+    "k-omega-2006": "cal, flow named in the source, data set not (calibration/komega2006.json, S:round_jet)",
+    "principle-c1": "cal, declared (calibration/principle-c1.json, S:round_jet)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
    "flag_non_discriminating": false,
    "scored": true,
    "digitisation_flag": null,
@@ -150,8 +188,8 @@
     "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
    },
    "notes": [
-    "centre = mid-range and band = half-range of 3 admitted values from 3 groups (0.0860 to 0.0960)",
-    "second route (validation section 2): the source's stresses give S = 0.091 with u2 - v2 (stated 0.094) and 0.103 in the thin-layer form; the scored equations leave that term out"
+    "centre = mid-range and w_ii = half-range of 3 admitted values from 3 groups (0.0860 to 0.0960)",
+    "the full momentum balance gives 0.091 (stated 0.094); the thin-layer form, which the scored equations use, gives 0.103 and sets w_c"
    ]
   },
   {
@@ -263,9 +301,28 @@
    "w_i": 0.0,
    "w_ii": 0.2618296529968454,
    "w_iii": null,
-   "w_c": 0.0,
-   "w": 0.2618296529968454,
-   "w_set": "w_ii",
+   "w_c": 0.30315950315457413,
+   "w": 0.30315950315457413,
+   "w_set": "w_c",
+   "routes": [
+    {
+     "route": "Moser et al. unforced: peak -uv = 0.029 over max(xi f)",
+     "S": 0.056640625,
+     "from_centre": 0.30315950315457413
+    },
+    {
+     "route": "Weygandt and Mehta: peak uv at x/theta 722-1064 over max(xi f)",
+     "S": 0.0885100348834352,
+     "from_centre": 0.08892471938611135
+    }
+   ],
+   "not_routes": [],
+   "cal": {
+    "S-A": "cal, unverified: secondary source (calibration/sa.json, S:plane_wake)",
+    "k-omega-2006": "cal, data set named in the source (calibration/komega2006.json, S:plane_wake)",
+    "principle-c1": "cal, declared (calibration/principle-c1.json, S:plane_wake)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
    "flag_non_discriminating": true,
    "scored": true,
    "digitisation_flag": null,
@@ -274,7 +331,7 @@
     "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
    },
    "notes": [
-    "centre = mid-range and band = half-range of 12 admitted values from 3 groups (0.0600 to 0.1026)"
+    "centre = mid-range and w_ii = half-range of 12 admitted values from 3 groups (0.0600 to 0.1026)"
    ]
   },
   {
@@ -323,6 +380,14 @@
    "w_c": 0.4355179704016913,
    "w": 0.4355179704016913,
    "w_set": "w_c",
+   "routes": [],
+   "not_routes": [],
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "principle-c1": "not a calibration row (calibration/principle-c1.json)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
    "flag_non_discriminating": true,
    "scored": false,
    "digitisation_flag": null,
@@ -331,18 +396,19 @@
     "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
    },
    "notes": [
-    "centre = mid-range and band = half-range of 2 admitted values from 1 groups (0.2670 to 0.6790)",
-    "one author group (disk experiment and temporal DNS), so no w_ii; the 2.5-fold difference between its own two realisations sets w_c. REPORTED, NOT SCORED (proposal)"
+    "centre = mid-range and w_ii = half-range of 2 admitted values from 1 groups (0.2670 to 0.6790)",
+    "one author group (disk experiment and temporal DNS), so no w_ii; the 2.5-fold difference between its own two realisations sets w_c. REPORTED, NOT SCORED",
+    "proposal and judge's ruling depart from design 4.1, which keeps a flagged round wake in the score"
    ]
   },
   {
    "row_id": "free_shear.S.mixing_r0",
    "family": "F7",
-   "flow": "mixing_r0",
+   "flow": "mixing_layer",
    "quantity": "S",
    "quantity_group": "free_shear.mixing_r0",
    "quantity_label": "plane mixing layer, U2/U1 = 0: S = ((U1+U2)/(2(U1-U2))) dw/dx, w = distance between U* = 0.1 and 0.9, U* = (U-U2)/(U1-U2)",
-   "value_centre": 0.08602102125984253,
+   "value_centre": 0.08390683333333335,
    "row_source_value": 0.1006882,
    "value_unit": "fraction of the centre",
    "parameters": {
@@ -363,9 +429,21 @@
    "other_references": {
     "admitted": [
      {
+      "ref": "Tollmien1926",
+      "group": "Tollmien",
+      "value": 0.0768,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
       "ref": "Cordes1937",
       "group": "Cordes",
       "value": 0.07552,
+      "where": "Birch & Eggers 1973 table 1 p.29"
+     },
+     {
+      "ref": "Reichardt1942",
+      "group": "Reichardt",
+      "value": 0.06713,
       "where": "Birch & Eggers 1973 table 1 p.29"
      },
      {
@@ -431,16 +509,6 @@
     ],
     "not_admitted": [
      {
-      "ref": "Tollmien1926",
-      "value": 0.0768,
-      "reason": "only one profile used"
-     },
-     {
-      "ref": "Reichardt1942",
-      "value": 0.06713,
-      "reason": "B&E: very high value"
-     },
-     {
       "ref": "Mills1968",
       "value": 0.09062,
       "reason": "R_x below 4e5"
@@ -448,17 +516,42 @@
      {
       "ref": "Johnson1971",
       "value": 0.10069,
-      "reason": "B&E: very low R_x"
+      "reason": "R_x 1.3e5 (below 4e5)"
      }
     ]
    },
    "wi_source": "none stated for S",
    "w_i": 0.0,
-   "w_ii": 0.1705069124423963,
+   "w_ii": 0.19999999999999996,
    "w_iii": null,
-   "w_c": 0.0,
-   "w": 0.1705069124423963,
+   "w_c": 0.19999999999999987,
+   "w": 0.19999999999999996,
    "w_set": "w_ii",
+   "routes": [
+    {
+     "route": "Birch and Eggers: sigma = 9",
+     "S": 0.1006882,
+     "from_centre": 0.19999999999999987
+    }
+   ],
+   "not_routes": [
+    {
+     "reading": "unlabelled file c02, read as the mean profile",
+     "S": 0.1024569345804147,
+     "from_centre": 0.22107974416562837
+    },
+    {
+     "reading": "unlabelled file c61, read as theta(x), times w/theta of c02",
+     "S": 0.11233939281646985,
+     "from_centre": 0.3388586883047248
+    }
+   ],
+   "cal": {
+    "S-A": "cal, unverified: secondary source (calibration/sa.json, S:mix0)",
+    "k-omega-2006": "cal, flow named in the source, data set not (calibration/komega2006.json, S:mix0)",
+    "principle-c1": "cal, declared (calibration/principle-c1.json, S:mix0)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
    "flag_non_discriminating": false,
    "scored": true,
    "digitisation_flag": null,
@@ -467,13 +560,14 @@
     "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
    },
    "notes": [
-    "centre = mid-range and band = half-range of 11 admitted values from 7 groups (0.0714 to 0.1007)"
+    "centre = mid-range and w_ii = half-range of 13 admitted values from 9 groups (0.0671 to 0.1007)",
+    "two unlabelled files of Wygnanski and Fiedler are no routes (judge/b1d_f7_f5t_gate.md, finding 1); counted, they would give bands of 22.1% (c02) and 33.9% (c61)"
    ]
   },
   {
    "row_id": "free_shear.S.mixing_r06",
    "family": "F7",
-   "flow": "mixing_r06",
+   "flow": "mixing_layer",
    "quantity": "S",
    "quantity_group": "free_shear.mixing_r06",
    "quantity_label": "plane mixing layer, U2/U1 = 0.6: S = ((U1+U2)/(2(U1-U2))) dw/dx, w = distance between U* = 0.1 and 0.9, U* = (U-U2)/(U1-U2)",
@@ -561,9 +655,33 @@
    "w_i": 0.0,
    "w_ii": 0.20079603049826178,
    "w_iii": null,
-   "w_c": 0.0,
+   "w_c": 0.1392972081918114,
    "w": 0.20079603049826178,
    "w_set": "w_ii",
+   "routes": [
+    {
+     "route": "Oster and Wygnanski: theta growth, all stations",
+     "S": 0.07217097045714019,
+     "from_centre": 0.1392972081918114
+    },
+    {
+     "route": "Oster and Wygnanski: theta growth from station 3",
+     "S": 0.07705870957682433,
+     "from_centre": 0.08100658691714584
+    },
+    {
+     "route": "Oster and Wygnanski: theta/x of the profile",
+     "S": 0.07272829534359779,
+     "from_centre": 0.13265061493305635
+    }
+   ],
+   "not_routes": [],
+   "cal": {
+    "S-A": "cal, unverified: secondary source (calibration/sa.json, S:mix0.6)",
+    "k-omega-2006": "cal, flow named in the source, data set not (calibration/komega2006.json, S:mix0.6)",
+    "principle-c1": "cal, declared (calibration/principle-c1.json, S:mix0.6)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
    "flag_non_discriminating": false,
    "scored": true,
    "digitisation_flag": null,
@@ -572,13 +690,13 @@
     "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
    },
    "notes": [
-    "centre = mid-range and band = half-range of 6 admitted values from 4 groups (0.0670 to 0.1007)"
+    "centre = mid-range and w_ii = half-range of 6 admitted values from 4 groups (0.0670 to 0.1007)"
    ]
   },
   {
    "row_id": "free_shear.S.mixing_r09",
    "family": "F7",
-   "flow": "mixing_r09",
+   "flow": "mixing_layer",
    "quantity": "S",
    "quantity_group": "free_shear.mixing_r09",
    "quantity_label": "plane mixing layer, U2/U1 = 0.9: S = ((U1+U2)/(2(U1-U2))) dw/dx, w = distance between U* = 0.1 and 0.9, U* = (U-U2)/(U1-U2)",
@@ -618,6 +736,14 @@
    "w_c": 0.0,
    "w": null,
    "w_set": null,
+   "routes": [],
+   "not_routes": [],
+   "cal": {
+    "S-A": "cal, unverified: secondary source (calibration/sa.json, S:mix0.9)",
+    "k-omega-2006": "cal, flow named in the source, data set not (calibration/komega2006.json, S:mix0.9)",
+    "principle-c1": "cal, declared (calibration/principle-c1.json, S:mix0.9)",
+    "SST": "not known: source not read; not to be read as unseen"
+   },
    "flag_non_discriminating": false,
    "scored": false,
    "digitisation_flag": null,
@@ -626,11 +752,23 @@
     "note": "our code had scored this flow before the benchmark existed (scorecard free-shear rows)"
    },
    "notes": [
-    "centre = mid-range and band = half-range of 1 admitted values from 1 groups (0.1237 to 0.1237)",
-    "one source, whose author states that r = 0.8 and 0.9 carry the splitter-plate wake and are not self-similar. REPORTED, NOT SCORED (proposal); no band"
+    "centre = mid-range and w_ii = half-range of 1 admitted values from 1 groups (0.1237 to 0.1237)",
+    "one source, whose author states that r = 0.8 and 0.9 carry the splitter-plate wake and are not self-similar. REPORTED, NOT SCORED; no band"
    ]
   },
   {
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "SST": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "principle-c1": "not a calibration row (no roughness data in the declaration)"
+   },
+   "dU_definition": "bulk",
+   "limits": [
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only",
+    "the band (0.15) equals our own digitisation error (0.15)",
+    "the half-height 12.5 mm behind Re_tau and k_s/delta is from the facility's description, not the paper"
+   ],
    "row_id": "rough_channel.dU_trans.barros_p05.pt06",
    "family": "F5",
    "flow": "rough_wall_transitional",
@@ -683,6 +821,18 @@
    ]
   },
   {
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "SST": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "principle-c1": "not a calibration row (no roughness data in the declaration)"
+   },
+   "dU_definition": "bulk",
+   "limits": [
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only",
+    "the band (0.15) equals our own digitisation error (0.15)",
+    "the half-height 12.5 mm behind Re_tau and k_s/delta is from the facility's description, not the paper"
+   ],
    "row_id": "rough_channel.dU_trans.barros_p15.pt26",
    "family": "F5",
    "flow": "rough_wall_transitional",
@@ -735,6 +885,17 @@
    ]
   },
   {
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "SST": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "principle-c1": "not a calibration row (no roughness data in the declaration)"
+   },
+   "dU_definition": "centre_line",
+   "limits": [
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only",
+    "k_s/delta = 0.14: outer-layer similarity doubtful"
+   ],
    "row_id": "rough_channel.dU_trans.grit.Retau180.kplus15",
    "family": "F5",
    "flow": "rough_wall_transitional",
@@ -785,6 +946,18 @@
    "notes": []
   },
   {
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "SST": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "principle-c1": "not a calibration row (no roughness data in the declaration)"
+   },
+   "dU_definition": "centre_line",
+   "limits": [
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only",
+    "Re_tau 90: the row also tests the model's smooth channel near relaminarisation",
+    "k_s/delta = 0.22: outer-layer similarity doubtful"
+   ],
    "row_id": "rough_channel.dU_trans.graphite.Retau90.kplus15",
    "family": "F5",
    "flow": "rough_wall_transitional",
@@ -835,6 +1008,17 @@
    "notes": []
   },
   {
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "SST": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "principle-c1": "not a calibration row (no roughness data in the declaration)"
+   },
+   "dU_definition": "centre_line",
+   "limits": [
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only",
+    "k_s/delta = 0.14: outer-layer similarity doubtful"
+   ],
    "row_id": "rough_channel.dU_trans.grit.Retau240.kplus40",
    "family": "F5",
    "flow": "rough_wall_transitional",
@@ -885,6 +1069,17 @@
    "notes": []
   },
   {
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "SST": "cal (design section 19 N2: k_s is tied to Nikuradse's asymptote, which the roughness condition was matched to)",
+    "principle-c1": "not a calibration row (no roughness data in the declaration)"
+   },
+   "dU_definition": "centre_line",
+   "limits": [
+    "k_s from the same surface at higher k_s+: the row tests the shape of the transition only",
+    "k_s/delta = 0.22: outer-layer similarity doubtful"
+   ],
    "row_id": "rough_channel.dU_trans.graphite.Retau240.kplus40",
    "family": "F5",
    "flow": "rough_wall_transitional",
