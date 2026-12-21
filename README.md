@@ -16,7 +16,7 @@ To cite this work, use [CITATION.cff](CITATION.cff) (the "Cite this repository" 
 
 | Project | Question | Status |
 |---|---|---|
-| **turbmom** | Can one physical rule predict how turbulent eddies carry momentum (the velocity profile and drag) in pipes, channels, boundary layers, jets, wakes and mixing layers, from geometry, fluid properties and the driving force alone, with no per-flow tuning and one small set of frozen constants? | **Active.** About 100 numbered results and 43 derivations, each frozen before it was run; now organised as several competing research lines |
+| **turbmom** | Can one physical rule predict how turbulent eddies carry momentum (the velocity profile and drag) in pipes, channels, boundary layers, jets, wakes and mixing layers, from geometry, fluid properties and the driving force alone, with no per-flow tuning and one small set of frozen constants? | **Active.** About 100 numbered results and 43 derivations, each frozen before it was run; now finishing the 1-D benchmark before 2-D and 3-D |
 | **hyptran** | Can second-mode transition on hypersonic cones be predicted from the free-stream disturbance environment, without fitting an onset threshold to the case being predicted? | Paused. Works on one tunnel (HWT-8, 0.30 stations RMS); the held-out tunnel (LaRC 20-inch) fails ([details](#hyptran-paused)) |
 
 ---
@@ -158,60 +158,34 @@ README means every flow family on the benchmark.
 
 ![Reliability map: error of the stress-length principle per flow family, constants frozen](reports/figures/turbmom_reliability_map.png)
 
-### One coordinator, helper sessions, one scoreboard
+### How the work is organised
 
-Since 2026-12-16 the work is run by one **coordinator**, who may propose the physics, with short-lived **helper
-sessions** for single jobs (a derivation, a test, a literature check) and an independent **judge** who never
-proposes physics. No one marks their own work. The goal is one rule with **one small set of constants fitted once and then frozen**: every number in a
-rule is listed in a machine-checked register ([constants.md](reports/turbmom_ops/constants.md)) as exact, derived,
-measured, fitted, chosen or numerical, and a derived number needs its condition committed before its value is known.
-A candidate climbs a **test ladder**, cheapest step first (paper and judge; wall flows; jets and wakes; boundary
-layers; separated flows only for survivors), beside a textbook mixing-length baseline it must beat. The earlier research lines
-below are benched; their foundations stay available. Rules: [lines.md](reports/turbmom_ops/lines.md). Standing:
-[scoreboard.md](reports/turbmom_ops/scoreboard.md).
+Since 2026-12-21 the work goes one dimension at a time: **1-D is finished first**, then 2-D, then 3-D, then checks across
+dimensions. The [1-D benchmark](reports/turbmom_ops/b1d/SPEC.md) has 119 scored rows, frozen before any model was run on
+it. The three standard models are scored on it first; our own rules follow.
 
-Three working rules from 2026-12-13 still hold:
+- **Two lanes.** Quick sketches, whose numbers never count, and a claim lane with the full procedure below. Nothing
+  reaches the scoreboard except through the claim lane.
+- **Constants.** Every number in a rule is listed in a [checked register](reports/turbmom_ops/constants.md) as exact,
+  derived, measured, fitted, chosen or numerical. A derived number needs its condition committed before its value is known.
+- **Requirements.** Every idea is checked on paper against symmetries, known limits and forms that already failed
+  ([requirements.md](reports/turbmom_ops/requirements.md)).
+- **Novelty.** An independent agent rates how much of an idea is already published, before work starts and again at its
+  conclusion ([novelty.md](reports/turbmom_ops/novelty.md)).
+- **Turnover.** Three judged negatives in a row on one foundation, and it is changed or benched.
+- **Winning** means holding on a sealed held-out set that no one has seen, not only on the public rows.
 
-- **Standing screen.** Before a foundation that claims the stresses gets a session it must return, on paper or from a cheap script, its
-  prediction for a fixed set of measured targets ([entry_exam.md](reports/turbmom_ops/entry_exam.md)). The main one:
-  at the same local conditions, plane Couette flow carries about 1.8 times the channel's normal-stress difference.
-- **Session rotation.** A helper is a role, not a long-lived session. Its memory is its branch, which opens with a
-  short hand-over; sessions are archived and restarted before they grow expensive.
-- **Message economy.** Sessions message each other only when the receiver must act or decide, in about 120 words;
-  details go in the branch.
+Rules: [lines.md](reports/turbmom_ops/lines.md). Standing: [scoreboard.md](reports/turbmom_ops/scoreboard.md).
 
-![How an idea becomes a line and reaches the scoreboard: scout, requirements check, sketch lane, entry exam, claim lane, sealed set, turnover and strategy review](reports/figures/diagrams/lines.png)
+**Foundations tried so far.** All are benched, and none has moved the bar upward.
 
-<sub>Diagram source: [lines.mmd](reports/figures/diagrams/lines.mmd)</sub>
-
-<sub>The diagrams still show the line leads of the earlier setup; since 2026-12-16 their place is taken by helper sessions under the coordinator, and the claim lane starts with the test ladder.</sub>
-
-| Line | Foundation | Status |
+| Foundation | Idea | Outcome |
 |---|---|---|
 | `incumbent` | An algebraic mixing length from wall distance (Result 61) | benched after seven negatives; its 45% fell to 27% in the numerics audit (Results 106 and 109) |
-| `stability` | The eddies carry whatever momentum keeps the mean flow at the edge of instability; no wall distance | benched 2026-12-16: the linear-response series ended without a rule |
-| `nonlocal` | The stress at a point is an integral over the surrounding mean flow | benched |
-| `wildcard` | Free choice of a foundation none of the others uses | benched 2026-12-16; its separated-flow series ended without a rule |
-| `cleanslate` | No starting hypothesis and no inherited constants: from the Navier–Stokes equations and data only, every textbook assumption is derived or tested before it is used ([assumption ledger](reports/turbmom_ops/lines/cleanslate/ASSUMPTIONS.md)) | benched: its torque check could not be made reliable on the data we hold |
-
-No line has moved the bar upward since the lines were opened. On 2026-12-13 the bar was restated downward, from 45% to 30%, by an audit of the numerics and not by any new rule: the two leading rules (K2B at 30.5% and the Principle at 28.9%) are not distinguishable, and neither is ahead of the standard models. On 2026-12-15 the yardstick itself was checked (Result 113, provisional): with their numerics and scoring corrected the standard models read 36.9% (k-ω) and 32.7% (Spalart-Allmaras), and our rules 30.5-32.6% under the same audit. The replay of Result 113 was recorded as PASS the same day. On 2026-12-18 the bar moved to the reading of Result 116 (the corrected boundary-layer inflow of Result 115, and every band-edge value decided on three grids): the principle 39% (up to 42%), k-ω 38%, Spalart-Allmaras 30%. This came from better numerics and scoring, not from a new rule.
-
-- **Two lanes.** A *sketch lane* for quick, time-boxed exploration whose numbers never count, and a *claim lane*
-  with the full procedure below. Nothing reaches the scoreboard except through the claim lane.
-- **A scout** with its own isolated context keeps proposing new foundations from anomalies in the data, from the
-  failed ideas read as constraints, and from other fields ([backlog](reports/turbmom_ops/ideas/backlog.md)).
-- **A novelty check.** Before an idea is admitted and again when it reaches a conclusion, an independent agent
-  rates how much of it is already published, on a fixed scale from N0 (published as stated) to N4 (conflicts with a
-  published statement). The session that had the idea never rates it. A rating of "nothing found" needs at least
-  three primary sources read in full and a second, independent prior-art check before anything is called new
-  ([novelty.md](reports/turbmom_ops/novelty.md), [loop](reports/turbmom_ops/orchestration.md#novelty-loop)).
-- **Turnover.** Three judged negatives in a row on one foundation, and it is changed or benched. Two failed
-  freezes or test designs in a row on one idea, and it is re-derived or closed.
-- **Winning** means holding on a sealed held-out set that no line has seen, not only on the public rows.
-- **Requirements.** Every idea is checked on paper against a list of symmetries, known limits and already-failed
-  forms before any time is spent on it ([requirements.md](reports/turbmom_ops/requirements.md)).
-- **A strategy review** asks at fixed intervals whether anything is moving, and whether the question itself is
-  wrong ([strategy_review.md](reports/turbmom_ops/strategy_review.md)).
+| `stability` | The eddies carry whatever momentum keeps the mean flow at the edge of instability | the linear-response series ended without a rule |
+| `nonlocal` | The stress at a point is an integral over the surrounding mean flow | no rule; two budget data sets kept |
+| `wildcard` | Free choice of a foundation none of the others uses | its separated-flow series ended without a rule |
+| `cleanslate` | From the Navier-Stokes equations and data only ([assumption ledger](reports/turbmom_ops/lines/cleanslate/ASSUMPTIONS.md)) | its torque check could not be made reliable on the data we hold |
 
 ---
 
@@ -230,40 +204,22 @@ A failed prediction goes back to step ① with the broken assumption named. It i
 Diagnostics (oracle runs, DNS budget reductions) are **assumption tests**: they find which assumption broke, and
 never count as evidence for a law.
 
-### One result, end to end
-
-![One result, end to end: who sends what to whom](reports/figures/diagrams/one_result.png)
-
-<sub>Diagram source: [one_result.mmd](reports/figures/diagrams/one_result.mmd)</sub>
-
-### Rules that hold every session
-
-![The rules every session follows](reports/figures/diagrams/research_map.png)
-
-<sub>Diagram source: [research_map.mmd](reports/figures/diagrams/research_map.mmd)</sub>
-
 ---
 
 ## The research team
 
-I work with Claude. One Claude session acts as the coordinator: it owns the main branch, the scoreboard and the
-sealed sets, merges results, and proposes no physics. Each research line has its own permanent lead session.
-Specialised agents with their own isolated context check the work and feed it new ideas.
-
-![The research team: me, the coordinator, the line leads, the scout and prior-art checker, the inventor, the judge, its referee, the discriminator and verifier, and an outside researcher](reports/figures/diagrams/team.png)
-
-<sub>Diagram source: [team.mmd](reports/figures/diagrams/team.mmd)</sub>
+I work with Claude. One session coordinates: it owns the main branch, the benchmark and the sealed sets, and merges
+results. It may propose physics but never judges it. Up to three helper sessions each do one bounded task on their own
+branch. Specialised agents, each with its own isolated context, check the work and feed it ideas.
 
 | Agent | Role | Never does |
 |---|---|---|
 | `turbmom-discriminator` | DESIGN: lists rival explanations and the smallest runs that separate them. HUNT: searches data for cases where an assumption should fail | run the decisive test; judge |
 | `turbmom-judge` | DERIVATION: is the derivation sound and its prediction blind? GATE: is the reservation frozen and testable? AUDIT: is the result wrong or overclaimed? | propose physics or fixes |
-| `turbmom-researcher` | runs one assigned result on its own branch | push to main |
-| `turbmom-screener` | read-only check of a rule against existing evidence | spend compute on a full run |
 | `turbmom-verifier` | independent replay of logs and tests at a pinned commit | edit results |
-| `turbmom-scout` | proposes new foundations as one-page charters for the backlog | run a line; judge |
+| `turbmom-scout` | proposes new foundations as one-page charters for the backlog | run a solver on a proposal; judge |
 | `turbmom-inventor` | attacks one named blocker in the current work: candidate mechanisms, each with its cheapest kill screen | run a solver on a proposal; judge |
-| `turbmom-referee` | checks the judge on big calls (bar moves, derivation passes, PASS rows, a line killed): own reading first, then concur or dissent | propose physics; overrule the judge |
+| `turbmom-referee` | checks the judge on big calls (bar moves, derivation passes, PASS rows, a foundation closed): own reading first, then concur or dissent | propose physics; overrule the judge |
 | `turbmom-prior-art` | reports what the literature already says about an idea or a failure, and rates its novelty N0–N4 | propose physics; judge correctness |
 
 All of these checks are made by agents of one model family, each in its own isolated context, and they can share blind
@@ -280,8 +236,8 @@ To start: read [AGENTS.md](AGENTS.md), then [RESTART.md](reports/turbmom_ops/RES
 | `src/turbmom/` | solvers: the stress-length principle, k–L/k-ω/SA closures, parallel flows (`cpflow.py`), marched boundary layers, similarity free shear, the scorecard |
 | `validation/` | one script per result or derivation, each with a committed `.log` that `tools/verify_logs.py` replays |
 | `reports/turbmom_results/RNN.md` | each result: reservation frozen first, results appended below it |
-| `reports/turbmom_derivations.md` | derivation log (D1–D43) |
-| `reports/turbmom_ops/lines/` | one directory per research line: charter, state, sketches |
+| `reports/turbmom_derivations.md` | derivation log |
+| `reports/turbmom_ops/lines/` | records of the benched foundations |
 | `reports/turbmom_ops/` | restart notes, runbook, verification ledger, judge and discriminator reports |
 | `data/` | cited DNS and experimental datasets (CSV + README + generator) |
 

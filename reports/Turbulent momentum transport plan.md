@@ -86,7 +86,7 @@ Check: the momentum-balance residual of every file is below 0.03. Pipe λ and Re
 
 ## Results (one file per result)
 
-Each result lives in its own file under `reports/turbmom_results/` (`RNN.md`). New results are new files: do not append them here. Sessions follow `reports/turbmom_session_brief.md`; `tools/verify_logs.py` re-runs a validation script and checks it reproduces its `.log` (CI runs it on every pushed branch). Numbers are in order of assignment, not of the evidence trail; read Results 50–55 for the unification work.
+Each result lives in its own file under `reports/turbmom_results/` (`RNN.md`). New results are new files: do not append them here. Sessions follow `AGENTS.md`; `tools/verify_logs.py` re-runs a validation script and checks it reproduces its `.log` (CI runs it on every pushed branch). Numbers are in order of assignment, not of the evidence trail; read Results 50–55 for the unification work.
 
 - [Result 1: no reference closure transfers across geometries](turbmom_results/R01.md)
 - [Result 2: a stress-scaled mixing length, fitted on channel only, transfers to Couette](turbmom_results/R02.md)

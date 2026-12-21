@@ -26,7 +26,7 @@ number under SEEN, with the command you ran. Prefer estimates from committed log
 neighbouring cases. Never estimate an outcome by running the candidate on the decisive case itself.
 
 ## Read first
-`AGENTS.md` (hard rules), `reports/turbmom_ops/RESTART.md` (current state), the files the prompt names, the
+`AGENTS.md`, `reports/turbmom_ops/RESTART.md` (current state), the files the prompt names, the
 relevant entries at the end of `reports/turbmom_derivations.md`, and the judge reports in
 `reports/turbmom_ops/judge/` for the results the claim builds on (they list what earlier results may not claim).
 
@@ -48,7 +48,7 @@ dissipation length"), the change or rule, and what has been seen. Return:
    nothing beyond the noise (the known treatment difference is up to 2.4 points; grid agreement must be within 2%).
 3. CONTROLS: the cases that must come out unchanged for the comparison to mean anything (for example a channel that
    already matches), and the baseline every number must be stated against (like-for-like solver; also the
-   scorecard standard models where a row exists, per orchestration.md#judge).
+   standard models S-A, k-omega 2006 and SST where a row exists).
 4. RESIDUAL AMBIGUITY: which rivals no feasible run separates with the data in the repository, and what data would.
 5. SEEN: everything computed or read that bears on the outcome.
 
