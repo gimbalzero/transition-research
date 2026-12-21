@@ -44,7 +44,7 @@ boundary layers, the plane wall jet and the jet in co-flow in the 2-D set.
 | F8 accelerating layer | sink flow | 6 | Re_θ (3), H (3) | ready |
 
 "Ready" means the rows exist in [`rows.json`](rows.json) (108 rows, 82 distinct cases, rebuilt by
-`tools/b1d_rows.py --check`). The judge froze the list with limits; 15 of its rows were corrected afterwards (section 12),
+`tools/b1d_rows.py --check`). The judge froze the list with limits; 16 of its rows were corrected afterwards (section 12),
 and no band is frozen (section 11). It does not mean that any model has been scored.
 
 **Reported, never scored:** homogeneous shear, strain and rotation, and isotropic decay (ordinary differential
@@ -94,7 +94,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   recorded in the row's note.
 - **Supersonic flows.** As in the source simulations: ideal gas with γ = 1.4; isothermal wall; uniform pressure across the
   layer; Sutherland viscosity with S/T_w = 0.41 (fits the viscosity printed in the source files within 0.1% at Mach 1.5
-  and 0.5% at Mach 3); Pr = 0.71 (stated by the pipe source; assumed for the channel, same group and code family); a
+  and 0.5% at Mach 3); Pr = 0.72 for the channel and 0.71 for the pipe, as each source states; a
   uniform force per unit volume (the source's total stress is linear in y). For both flows, with h the half-height or the
   pipe radius: Re_b = 2ρ_b u_b h/μ_w, C_f = 2τ_w/(ρ_b u_b²), M_b = u_b/c_w, ρ_b and u_b being the bulk density and the
   mass-weighted bulk velocity. Models: Pr_t = 0.90; k and ω (or ε) equations in conservative
@@ -214,6 +214,11 @@ sink flow; the judge audits them before the first score.
      leaves out grid, box size and calibration. It is recorded, and the band is then the largest of it, b, c and the floor.
    - A band wider than 25% of its centre is flagged. A band narrower than 0.2% is printed with a warning, because the
      solver check is 0.1%.
+   - **Open question for the judge, raised before looking at its effect on any model.** Part b takes *half* the range while
+     the centre stays at the row's own value. With one independent reference, that reference then lies outside the band by
+     construction: a second good simulation would fail the row. Part c already uses the full difference from the centre.
+     The proposal is to do the same in b: the largest difference between the centre and any corrected independent value.
+     Until it is judged, both are printed and neither is in force.
    - Each row records which of a, b, c or the floor set its band. Papers that could not be obtained are listed.
 4. **Range of Wilcox's roughness condition.** It is stated up to k_s⁺ of about 400; the Nikuradse rows go to about 3000.
    The k-ω result there is an extrapolation and is labelled so.
@@ -242,4 +247,6 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Rough channel ΔU⁺, 2 | 7.57, 8.58 | 7.99, 8.90 | the reference is now measured the way a model is |
 | Couette-Poiseuille KKH, 3 (band): CP2 fixed, CP2 moving, CP3 moving | 0.5% | 0.9%, 8.4%, 15.4% | the source's force balance disagrees with its wall values by that much (draft 3 had left the moving-wall balance out: 0.9%, 0.7%) |
 | Supersonic channel, Mach 3 (band) | 1% | 2.3% | its total stress implies a higher wall stress |
+| Supersonic channel, 4 (setting) | Pr 0.71, assumed | 0.72 | stated in Modesti & Pirozzoli 2016, section 2 |
+| Couette, Re_τ 509 (input) | Re_c 10133 | 10000 | the target is Lee & Moser's; the input was another simulation's (0.28% in C_f) |
 | Injection and suction, 2 (input) | V/U_m 0.0034 | 0.003443 | the source's rounded number replaced by its own V/u_τ, Re_τ and Re_m |

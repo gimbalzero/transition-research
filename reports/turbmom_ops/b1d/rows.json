@@ -14143,8 +14143,8 @@
     "u_c_plus": 19.889870115995
    },
    "case_inputs": {
-    "Re_c": 10133.378455896542,
-    "note": "Re_c = h u_c/nu (u_c = half the wall-speed difference); Re_c from Re_tau times the extrapolated u_c+"
+    "Re_c": 10000.04137003665,
+    "note": "Re_c = h u_c/nu of the primary reference (LM2018), whose C_f is the centre; the row's source file is at Re_c = 10133"
    },
    "source_file": "data/couette_dns/coue507.dat",
    "primary_reference": {

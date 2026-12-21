@@ -1075,6 +1075,10 @@ def run():
             t2 = c["t2"]() if callable(c.get("t2")) else no_t2("no profile")
             wfrac = b["w"] / abs(b["centre"]) if g["unit"] == "abs" else b["w"]       # w is already a fraction unless the band is absolute
             wide = wfrac > 0.25
+            if g["qid"] == "couette.Cf" and not b["primary"]["is_row_source"]:      # input and target from one source
+                c["inputs"] = dict(Re_c=b["primary"]["param"] * math.sqrt(2.0 / b["centre"]),
+                                   note=f"Re_c = h u_c/nu of the primary reference ({b['primary']['ref']}), whose C_f is the centre; "
+                                        f"the row's source file is at Re_c = {c['inputs']['Re_c']:.0f}")
             rows.append(dict(
                 row_id=c["id"], family=FLOWS[g["flow"]]["family"], flow=g["flow"], quantity=g["qty"], quantity_group=g["qid"],
                 quantity_label=g["label"], value_centre=b["centre"], row_source_value=c["value"], value_unit=b["unit"],
