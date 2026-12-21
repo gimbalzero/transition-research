@@ -1,8 +1,8 @@
-# B1D: a complete benchmark of one-dimensional turbulent flows (design, revision 4)
+# B1D: a complete benchmark of one-dimensional turbulent flows (design, revision 5)
 
-Status: **DRAFT rev4 for judge GATE.**
-- Draft 1 (766745d), rev1 (b83e48b), rev2 (bd8197d) and rev3 (2e6a64e) were ruled NOT FROZEN
-  (`judge/b1d_design_gate.md`, `_rev1.md`, `_rev2.md`, `_rev3.md`). The findings are answered in sections 11-14.
+Status: **DRAFT rev5 for judge GATE.**
+- Draft 1 (766745d) and rev1-rev4 (b83e48b, bd8197d, 2e6a64e, e31cbc6) were ruled NOT FROZEN
+  (`judge/b1d_design_gate.md`, `_rev1.md` ... `_rev4.md`). The findings are answered in sections 11-15.
 - Owner orders:
   - 2026-12-21 05:13: build a world-class 1-D benchmark, run the standard models on it, do not run our rules yet.
   - 2026-12-21 05:21: SST is a standard reference model.
@@ -64,28 +64,32 @@ been read by earlier scripts (section 5). Blindness comes only from sealed sets 
   first committed as a numeric file, with its page citation, during the row-list stage (`turbmom-find-target`).
   Otherwise the row is not made.
 
-**Thinning (deterministic).** Each quantity keeps at most 6 rows, chosen in this order:
-1. **Duplicates.** These are reduced to one, the one that comes first in file order:
+**Thinning (deterministic).** Each quantity keeps at most 6 rows. The steps run in this order, and each acts on what
+the previous one leaves:
+1. **Exclusions.**
+   - A rotation or curvature flow's zero value (Ro = 0, N = 0, r_c → ∞) is the plain flow already in F1. It is
+     removed and is never an F3 row.
+   - Fully rough data (Nikuradse): λ does not depend on Re in the fully rough range, so each k_s/R keeps only its
+     point with the largest Re.
+   - The exclusions named per flow in the table (zero-stress walls, labels, k_s⁺ limits) are applied here.
+2. **Duplicates.** These are reduced to one, the one that comes first in file order:
    - candidates that share every parameter value (repeat runs, the same survey listed twice, domain or grid
      variants);
    - files the source describes as a repeat or a second averaging of another run (e.g. `_cpqs` C3000b of C3000a).
-2. **Six or fewer.** If 6 or fewer candidates remain, all are kept.
-3. **One parameter p.**
+3. **Six or fewer.** If 6 or fewer candidates remain, all are kept.
+4. **Two parameters: Re and a physics parameter q.** The possible q are Ro, r_c/H, radius ratio, M, a pressure
+   parameter P, k_s/R, k_s⁺, N, or a surface index. Re means the Reynolds number the source uses as the run's
+   input parameter (e.g. Re_b for the rotating channel, not the resulting Re_τ).
+   - Sort by that Re. Starting from the smallest, a group holds every value within 10% of its smallest member; the
+     next group starts at the first value outside.
+   - Keep the group with the most distinct q. On a tie, the larger Re wins.
+   - Inside the group, candidates with equal q keep only the one with the larger Re.
+   - Continue to step 5 with the parameter q.
+5. **One parameter p (or q from step 4).**
    - Targets: 6 values evenly spaced in log p between the smallest and largest candidate, when every p > 0;
      evenly spaced in p when any p = 0.
    - Targets are processed in ascending order. Each takes the nearest unused candidate, measured in the same scale.
    - Tie: the smaller p wins.
-4. **Two parameters: Re and a physics parameter q.** The possible q are Ro, r_c/H, radius ratio, M, a pressure
-   parameter P, k_s/R, k_s⁺, N, or a surface index.
-   - Group the candidates by Re, always by one rule: sort by the Re the source tabulates. Starting from the smallest,
-     a group holds every value within 10% of its smallest member; the next group starts at the first value outside.
-   - Keep the group with the most distinct q. On a tie, the larger Re wins.
-   - Inside the group, candidates with equal q keep only the one with the larger Re.
-   - Thin on q by step 3.
-6. **Zero parameter.** A rotation or curvature flow's zero value (Ro = 0, N = 0, r_c → ∞) is the plain flow already in
-   F1 and is never a row of the F3 flow.
-5. **Fully rough data (Nikuradse).** λ does not depend on Re in the fully rough range. So for each k_s/R the point
-   with the largest Re is the candidate, and step 3 then thins on k_s/R.
 
 | Family | Flow | Data | T1 quantity per row | Notes |
 |---|---|---|---|---|
@@ -318,6 +322,8 @@ papers go in `papers.md`, and their PDFs go to Drive when lawful.
    - F7 rows are outside the stage-two gate. F7 gets its own plan, gated, which covers the spreading-rate definitions
      (thickness measure per data set), turning README-only values into committed files, the SU2 setup and the
      similarity-solver free-stream conversion.
+   - F5 transitional roughness is outside the stage-two gate too, with its own gated plan: which parameters each file
+     carries, how its groups are formed, and how digitised fragments are de-duplicated.
 2. `b1d_rows.py`, `b1d_seen.py`, `rows.json` and its log are written; the row list is gated.
 3. SU2 feasibility smokes (a)-(c).
 4. SU2 setups and verification: F1 and F2, then F6, F4, F5, F3, F8, F7 (after its own plan).
@@ -374,7 +380,7 @@ papers go in `papers.md`, and their PDFs go to Drive when lawful.
 | # | Finding | Answer |
 |---|---|---|
 | F1 | free-shear S definitions; README values | F7 is moved out of the stage-two gate into its own gated plan (section 9). It is outside the headline. |
-| F2 | Re grouping | nominal Re where the source gives one, else 10% groups; radius ratio added to q; at most 6 candidates means all are kept (compressible keeps every M); Nikuradse takes the largest-Re point per k_s/R |
+| F2 | Re grouping | (superseded by section 14: always 10% groups on the input Re); radius ratio added to q; at most 6 candidates means all are kept (compressible keeps every M); Nikuradse takes the largest-Re point per k_s/R |
 | F2 | rotating pipe | q = N > 0; grouped by nominal Re_τ0; tie → larger Re; T1 = λ from column 12; duplicates → first in file order |
 | F2 | duplicates (Superpipe, others) | step 1: first in file order |
 | F2 | Cheng | DNS-labelled rows only; WRLES excluded |
@@ -391,7 +397,17 @@ papers go in `papers.md`, and their PDFs go to Drive when lawful.
 | 2 | rotating channel: Ro = 0; nominal grouping | step 6: zero rotation or curvature is never an F3 row. Grouping always uses the 10% rule on the tabulated Re, so 30000 and 31600 merge, and equal q keeps the larger Re |
 | 3 | floors for λ (DNS) and experimental u_τ | λ (DNS) 1%; C_f or u_τ (experiment) 2%; a default for any other drag-type quantity |
 | 4 | `_cpqs` C3000b | step 1: a file the source calls a repeat or second averaging is a duplicate; the first in file order is kept |
-| 5 | zero-friction case input | each case is driven by the parameters the source lists as its inputs (wall velocity, pressure gradient or bulk Re); outcomes such as zero stress or θ_c are targets, never inputs. `rows.json` records the inputs per row |
+| 5 | zero-friction case input | each case is driven by the parameters the source lists as its inputs (wall velocity, pressure gradient or bulk Re); outcomes such as zero stress or θ_c are targets, never inputs. `rows.json` records the inputs per row. Where a source tabulates an input and a file also allows it to be fitted, the tabulated input is used (e.g. `_cpqs` P from Coleman 2017 Table 1) |
 | 6 | target order | ascending |
 | 7 | curved-channel source | the stats files |
 | N2 | in-house free-stream conversion | in-house runs are cross-checks; each solver's log records its conversion (F7's goes in its plan) |
+
+## 15. Answers to the GATE findings on rev4
+
+| # | Finding | Answer |
+|---|---|---|
+| P1 | step order | the steps are renumbered and run in order: exclusions (zero rotation, Nikuradse largest-Re, per-flow exclusions) come first, then duplicates, the six-or-fewer rule, two-parameter grouping and one-parameter thinning. The rotating channel therefore drops Ro = 0 before thinning (the judge's reading A) |
+| P2 | section 13 wording | marked superseded |
+| P3 | transitional-roughness plan | added to section 9 |
+| P4 | `_cpqs` input P | the tabulated input (Table 1) |
+| P5 | which Re | the source's input Re (Re_b for the rotating channel) |
