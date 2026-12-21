@@ -1,0 +1,562 @@
+"""Free-shear similarity flows of the 1-D benchmark (jets, small-deficit wakes, mixing layers).
+
+Equations: reports/turbmom_ops/b1d/rows_f7_f5t.md section 2; ambient sequence, domain, starts and laminar test: SPEC.md
+section 4 ("Free shear").  No molecular viscosity.  Reads no reference value.
+
+Discretisation: uniform grid in eta, central diffusion, second-order upwind advection (the entrainment flow carries
+information towards the layer and the diffusivity is tiny at the edges), Newton with pseudo-time damping.
+Unknowns: f, F (F' = eta^m f; jets and mixing layers), ln k and ln w, or ln n for S-A; the wake eigenvalue S.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+import numpy as np
+import scipy.sparse as sp
+from scipy.sparse.linalg import splu
+
+from .b1d import BSTAR, CB1, CB2, SIG, SW2, BE2, AL2
+
+FLOWS = {"plane_jet": ("jet", 0, None), "round_jet": ("jet", 1, None), "plane_wake": ("wake", 0, None),
+         "round_wake": ("wake", 1, None), "mixing_r0": ("mixing", 0, 0.0), "mixing_r06": ("mixing", 0, 0.6),
+         "mixing_r09": ("mixing", 0, 0.9)}
+
+
+@dataclass
+class Edge:
+    omega: float
+    k: float
+    nt: float
+
+
+class Layer:
+    """one flow, one model, one grid: eta in [lo, hi] with n intervals (mixing layers: n over the whole domain)."""
+
+    def __init__(self, flow, model, half_width, n):
+        self.kind, self.m, self.r = FLOWS[flow]
+        self.model = model
+        lo = -half_width if self.kind == "mixing" else 0.0
+        n = n + (n % 2)
+        self.x = np.linspace(lo, half_width, n + 1)
+        self.h = self.x[1] - self.x[0]
+        self.n = n + 1
+        self.mid = n // 2 if self.kind == "mixing" else 0
+        self.p = (self.m + 1) / 2
+        turb = {"sa": ["nt"], "kw": ["k", "w"], "sst": ["k", "w"], "lam": []}[model]
+        self.names = ["f"] + (["F"] if self.kind != "wake" else []) + turb
+        self.gnames = ["S"] if self.kind == "wake" else []
+        self.frozen = None                  # constant eddy viscosity (exact-solution check)
+
+    @property
+    def edge_f(self):
+        if self.kind == "mixing":
+            return self.r / (1 - self.r), 1 / (1 - self.r)
+        return None, 0.0
+
+    # ---- differences -----------------------------------------------------------------------------------------------
+    def central(self, f):
+        g = np.zeros_like(f)
+        g[1:-1] = (f[2:] - f[:-2]) / (2 * self.h)
+        if self.kind == "mixing":
+            g[0] = (-3 * f[0] + 4 * f[1] - f[2]) / (2 * self.h)
+        g[-1] = (3 * f[-1] - 4 * f[-2] + f[-3]) / (2 * self.h)
+        return g
+
+    def upwind(self, f, speed):
+        """f' for the term +speed * f' of the left-hand side: forward where speed > 0, backward where < 0."""
+        h = self.h
+        sym = self.kind != "mixing"
+        e = np.r_[f[2] if sym else f[0], f[1] if sym else f[0], f, f[-1], f[-1]]
+        fwd = (-3 * e[2:-2] + 4 * e[3:-1] - e[4:]) / (2 * h)
+        bwd = (3 * e[2:-2] - 4 * e[1:-3] + e[:-4]) / (2 * h)
+        fwd[-2:] = (f[-1] - f[-3]) / (2 * h), (f[-1] - f[-2]) / h
+        if not sym:
+            bwd[:2] = (f[1] - f[0]) / h, (f[2] - f[0]) / (2 * h)
+        return np.where(speed > 0, fwd, bwd)
+
+    def diffusion(self, gam, f):
+        """(eta^m gam f')' / eta^m; at the axis the limit (m + 1) gam f''."""
+        x, h, m = self.x, self.h, self.m
+        xf = 0.5 * (x[1:] + x[:-1])
+        flux = (np.abs(xf) if m else 1.0) * 0.5 * (gam[1:] + gam[:-1]) * np.diff(f) / h
+        out = np.zeros_like(f)
+        out[1:-1] = np.diff(flux) / h / (x[1:-1] ** m if m else 1.0)
+        if self.kind != "mixing":
+            out[0] = (m + 1) * 0.5 * (gam[0] + gam[1]) * 2 * (f[1] - f[0]) / h**2
+        return out
+
+    # ---- eddy viscosity ---------------------------------------------------------------------------------------------
+    def eddy(self, U, df):
+        if self.frozen is not None:
+            return np.full(self.n, self.frozen)
+        if self.model == "lam":
+            return np.zeros(self.n)
+        if self.model == "sa":
+            return U["nt"]
+        k, w = U["k"], np.maximum(U["w"], 1e-30)
+        if self.model == "kw":
+            return k / np.maximum(w, 0.875 * np.abs(df) / math.sqrt(BSTAR))
+        return k / w
+
+    # ---- residual -----------------------------------------------------------------------------------------------
+    def residual(self, U, g, edge):
+        x, m, p, h = self.x, self.m, self.p, self.h
+        f = U["f"]
+        df = self.central(f)
+        nut = self.eddy(U, df)
+        F = U.get("F")
+        S = g.get("S", 0.0)
+        xm = np.where(x != 0, x, 1.0) ** m
+        if self.kind == "jet":
+            a = p * np.where(x != 0, F / xm, 0.0)
+            src_m = p * f**2
+        elif self.kind == "wake":
+            a = S * x
+            src_m = S * (m + 1) * f
+        else:
+            a = F.copy()
+            src_m = 0.0
+        R = {}
+        R["f"] = self.diffusion(nut, f) + a * self.upwind(f, a) + src_m
+        lo, hi = self.edge_f
+        R["f"][-1] = hi - f[-1]
+        R["f"][0] = (lo - f[0]) if self.kind == "mixing" else (1.0 - f[0])
+        if F is not None:
+            integrand = (np.abs(x) ** m if m else 1.0) * f
+            cell = 0.5 * (integrand[1:] + integrand[:-1]) * h
+            if m:                                   # exact for f linear in the cell, so that F is right at the axis
+                x0, x1, f0, f1 = x[:-1], x[1:], f[:-1], f[1:]
+                cell = h * (f0 * (2 * x0 + x1) + f1 * (x0 + 2 * x1)) / 6
+            step = np.diff(F) - cell
+            RF = np.zeros(self.n)
+            j = self.mid
+            RF[j] = -F[j]
+            RF[j + 1:] = -step[j:]
+            RF[:j] = step[:j]
+            R["F"] = RF
+        jet, wake = self.kind == "jet", self.kind == "wake"
+        if self.model == "sa":
+            n_ = U["nt"]
+            decay = -(1 - p) * f if jet else (S * m + 0 * x if wake else -f)
+            R["nt"] = (CB1 * np.abs(df) * n_ + (self.diffusion(n_, n_) + CB2 * self.central(n_) ** 2) / SIG
+                       + decay * n_ + a * self.upwind(n_, a))
+            ends = [("nt", edge.nt)]
+        elif self.model in ("kw", "sst"):
+            k, w = U["k"], np.maximum(U["w"], 1e-30)
+            dk_, dw_ = self.central(k), self.central(w)
+            if self.model == "kw":
+                gk, gw = 0.6 * k / w, 0.5 * k / w
+                Pk = np.minimum(nut * df**2, 20 * BSTAR * w * k)
+                Pw = 13.0 / 25.0 * df**2 * w / np.maximum(w, 0.875 * np.abs(df) / math.sqrt(BSTAR))
+                beta = 0.0708 * np.ones(self.n)
+                if jet and m == 1:                  # vortex stretching, thin-layer form (section 2.4)
+                    v_r = f - p * np.where(x != 0, F / np.where(x != 0, x, 1.0) ** 2, 0.5 * f)
+                    chi = np.abs(0.25 * df**2 * v_r / (BSTAR * w) ** 3)
+                    beta = beta * (1 + 85 * chi) / (1 + 100 * chi)
+                X = 0.125 * np.maximum(dk_ * dw_, 0.0) / w
+            else:
+                gk, gw = 1.0 * k / w, SW2 * k / w
+                Pk = np.minimum(nut * df**2, 20 * BSTAR * w * k)
+                Pw = AL2 * df**2
+                beta = BE2 * np.ones(self.n)
+                X = 2 * SW2 * dk_ * dw_ / w
+            if jet:
+                ck, cw = 2 * p * f, (1 + p) * f
+            elif wake:
+                ck, cw = S * 2 * (m + 1) + 0 * x, S * (m + 2) + 0 * x
+            else:
+                ck, cw = 0 * x, f
+            R["k"] = self.diffusion(gk, k) + Pk - BSTAR * w * k + ck * k + a * self.upwind(k, a)
+            R["w"] = self.diffusion(gw, w) + Pw - beta * w**2 + X + cw * w + a * self.upwind(w, a)
+            ends = [("k", edge.k), ("w", edge.omega)]
+        else:
+            ends = []
+        for name, value in ends:
+            R[name][-1] = value - U[name][-1]
+            if self.kind == "mixing":
+                R[name][0] = value - U[name][0]
+        return np.stack([R[v] for v in self.names], axis=1)
+
+    def constraint(self, U, g):
+        """wake: f = 1/2 at eta = 1 (quadratic interpolation)."""
+        j = int(np.clip(round((1.0 - self.x[0]) / self.h), 1, self.n - 2))
+        t = (1.0 - self.x[j]) / self.h
+        wts = np.array([t * (t - 1) / 2, 1 - t * t, t * (t + 1) / 2])
+        return float(wts @ U["f"][j - 1:j + 2] - 0.5), j, wts
+
+    # ---- Newton ---------------------------------------------------------------------------------------------------
+    def newton(self, U, g, edge, tol=1e-8, maxit=1500, cfl=1.0, freeze=()):
+        n, nv = self.n, len(self.names)
+        N = n * nv
+        act = [i for i, v in enumerate(self.names) if v not in freeze]
+        keep = np.concatenate([(np.arange(n)[:, None] * nv + np.array(act)).ravel(), N + np.arange(len(self.gnames))])
+        idx = np.arange(n)
+        for it in range(maxit):
+            R = self.residual(U, g, edge)
+            rows, cols, vals = [], [], []
+            for v in act:
+                name = self.names[v]
+                f0 = U[name]
+                step = 1e-7 * (np.abs(f0) + (1.0 if name in ("f", "F") else 1e-6 * np.max(np.abs(f0))) + 1e-30)
+                for c in range(5):
+                    sel = idx[c::5]
+                    f1 = f0.copy()
+                    f1[sel] += step[sel]
+                    U1 = dict(U)
+                    U1[name] = f1
+                    dR = self.residual(U1, g, edge) - R
+                    for off in (-2, -1, 0, 1, 2):
+                        i = sel + off
+                        ok = (i >= 0) & (i < n)
+                        i, j = i[ok], sel[ok]
+                        for w in act:
+                            rows.append(i * nv + w)
+                            cols.append(j * nv + v)
+                            vals.append(dR[i, w] / (f1 - f0)[j])
+            if "F" in self.names and self.names.index("F") in act:
+                # F_i depends on F_(i-1) only one node away: already inside the stencil
+                pass
+            b = R.ravel()
+            M = N + len(self.gnames)
+            if self.gnames:
+                c, j, wts = self.constraint(U, g)
+                col = (self.residual(U, {"S": g["S"] + 1e-7}, edge) - R).ravel() / 1e-7
+                nz = np.nonzero(col)[0]
+                rows.append(nz)
+                cols.append(np.full(nz.size, N))
+                vals.append(col[nz])
+                rows.append(np.full(3, N))
+                cols.append(np.arange(j - 1, j + 2) * nv)
+                vals.append(wts)
+                b = np.r_[b, c]
+            J = sp.csc_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(M, M))
+            # pseudo-time = marching downstream in similarity variables: the mass of a transport equation is the local
+            # streamwise velocity (uniform for a small-deficit wake); F' = eta^m f is a constraint and has none
+            if self.kind == "jet":
+                mass = np.maximum(U["f"], 0.0) + 0.01
+            elif self.kind == "mixing":
+                mass = np.maximum(U["f"], 0.0) + 0.01
+            else:
+                mass = np.ones(n)
+            diag = np.zeros(M)
+            for i, v in enumerate(self.names):
+                if v != "F":
+                    diag[i:N:nv] = mass / cfl
+            A = (sp.diags(diag) - J).tocsc()[keep][:, keep]
+            try:
+                d = splu(A.tocsc()).solve(b[keep])
+            except RuntimeError:
+                return False, it
+            if not np.all(np.isfinite(d)):
+                cfl *= 0.1
+                if cfl < 1e-8:
+                    return False, it
+                continue
+            full = np.zeros(M)
+            full[keep] = d
+            dU = full[:N].reshape(n, nv)
+            change = 0.0
+            for v in act:
+                name = self.names[v]
+                old = U[name]
+                new = old + dU[:, v]
+                if name in ("nt", "k", "w"):
+                    new = np.where(new < 0.2 * old, 0.2 * old, new)
+                    new = np.minimum(new, 5 * old + 0.2 * np.max(old))
+                change = max(change, float(np.max(np.abs(new - old)) / (np.max(np.abs(old)) + 1e-30)))
+                U[name] = new
+            if self.gnames:
+                g["S"] += full[N]
+                change = max(change, abs(full[N]) / (abs(g["S"]) + 1e-12))
+            if not np.isfinite(change):
+                return False, it
+            if change < tol and cfl >= 1e5:
+                return True, it + 1
+            if change < 0.05:
+                cfl = min(cfl * 2, 1e12)
+            elif change < 0.3:
+                cfl = min(cfl * 1.3, 1e12)
+            elif change >= 1.0:
+                cfl = max(cfl * 0.5, 1e-3)
+        return False, maxit
+
+    # ---- warm-up for the two-equation models -------------------------------------------------------------------------
+    def _march(self, gam, a, sink, rhs, ends):
+        """solve sink f - diffusion(gam, f) - a upwind(f) = rhs with Dirichlet values `ends` (None: none)."""
+        n = self.n
+        rows, cols, vals = [], [], []
+        idx = np.arange(n)
+        zero = np.zeros(n)
+        for c in range(5):
+            e = zero.copy()
+            e[idx[c::5]] = 1.0
+            out = sink * e - self.diffusion(gam, e) - a * self.upwind(e, a)
+            for off in (-2, -1, 0, 1, 2):
+                i = idx[c::5] + off
+                ok = (i >= 0) & (i < n)
+                i, j = i[ok], idx[c::5][ok]
+                rows.append(i)
+                cols.append(j)
+                vals.append(out[i])
+        A = sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(n, n)).tolil()
+        b = rhs.copy()
+        for i, value in ends:
+            if value is not None:
+                A[i, :] = 0.0
+                A[i, i] = 1.0
+                b[i] = value
+        return splu(A.tocsc()).solve(b)
+
+    def warm(self, U, g, edge, iters=1500, tol=1e-4):
+        x, m, p = self.x, self.m, self.p
+        jet, wake = self.kind == "jet", self.kind == "wake"
+        frozen = [v for v in self.names if v not in ("f", "F")]
+        dtau = 0.05
+        for it in range(iters):
+            f = U["f"]
+            df = self.central(f)
+            self.frozen = self.eddy(U, df) if it else self.eddy(U, df)
+            self.newton(U, g, edge, tol=1e-9, maxit=1 if not wake else 3, cfl=1e12 if it > 20 else 0.2,
+                        freeze=frozen)
+            self.frozen = None
+            f = U["f"]
+            df = self.central(f)
+            F, S = U.get("F"), g.get("S", 0.0)
+            k, w = U["k"], U["w"]
+            nut = self.eddy(U, df)
+            if jet:
+                a = p * np.where(x != 0, F / (np.where(x != 0, x, 1.0) ** m), 0.0)
+                mass, ck, cw = np.maximum(f, 0) + 0.01, 2 * p * np.maximum(f, 0), (1 + p) * np.maximum(f, 0)
+            elif wake:
+                a, mass = S * x, np.ones(self.n)
+                ck, cw = S * 2 * (m + 1) + 0 * x, S * (m + 2) + 0 * x
+            else:
+                a, mass = F, np.maximum(f, 0) + 0.01
+                ck, cw = 0 * x, np.maximum(f, 0)
+            dk_, dw_ = self.central(k), self.central(w)
+            if self.model == "kw":
+                gk, gw = 0.6 * k / w, 0.5 * k / w
+                Pk = np.minimum(nut * df**2, 20 * BSTAR * w * k)
+                Pw = 13.0 / 25.0 * df**2 * w / np.maximum(w, 0.875 * np.abs(df) / math.sqrt(BSTAR))
+                beta = 0.0708 * np.ones(self.n)
+                if jet and m == 1:
+                    v_r = f - p * np.where(x != 0, F / np.where(x != 0, x, 1.0) ** 2, 0.5 * f)
+                    chi = np.abs(0.25 * df**2 * v_r / (BSTAR * w) ** 3)
+                    beta = beta * (1 + 85 * chi) / (1 + 100 * chi)
+                X = 0.125 * np.maximum(dk_ * dw_, 0.0) / w
+            else:
+                gk, gw = k / w, SW2 * k / w
+                Pk = np.minimum(nut * df**2, 20 * BSTAR * w * k)
+                Pw = AL2 * df**2
+                beta = BE2 * np.ones(self.n)
+                X = 2 * SW2 * dk_ * dw_ / w
+            lo = self.kind == "mixing"
+            kn = self._march(gk, a, BSTAR * w + mass / dtau, Pk + ck * k + mass / dtau * k,
+                             [(self.n - 1, edge.k), (0, edge.k if lo else None)])
+            wn = self._march(gw, a, 2 * beta * w + mass / dtau + np.maximum(-X, 0) / w,
+                             Pw + beta * w**2 + np.maximum(X, 0) + cw * w + mass / dtau * w,
+                             [(self.n - 1, edge.omega), (0, edge.omega if lo else None)])
+            kn = np.maximum(kn, np.maximum(0.3 * k, 0.5 * edge.k))
+            wn = np.maximum(wn, np.maximum(0.3 * w, 0.5 * edge.omega))
+            ch = max(np.max(np.abs(kn - k)) / (np.max(k) + 1e-30), np.max(np.abs(wn - w)) / (np.max(w) + 1e-30))
+            U["k"], U["w"] = kn, wn
+            if not np.all(np.isfinite(kn)) or not np.all(np.isfinite(wn)):
+                return False
+            if it > 20:
+                dtau = min(dtau * 1.05, 2.0)
+            if it > 100 and ch / dtau < tol:
+                return True
+        return False
+
+    # ---- start and scales ------------------------------------------------------------------------------------------
+    def start(self, mult):
+        x = self.x
+        L0 = 1.0 if self.kind == "wake" else 0.1
+        if self.kind == "mixing":
+            f = self.r / (1 - self.r) + 0.5 * (1 + np.array([math.erf(1.8124 * v / L0) for v in x]))
+        else:
+            f = np.exp(-math.log(2) * (x / L0) ** 2)
+        inside = np.abs(x) < 2 * L0
+        nut0 = 0.02 * L0 * mult
+        k_in = 0.01
+        edge = Edge(omega=1e-2 / L0, nt=1e-3 * nut0, k=1e-3 * nut0 * 1e-2 / L0)
+        U, g = {"f": f}, {}
+        if self.kind != "wake":
+            m = self.m
+            integrand = (np.abs(x) ** m if m else 1.0) * f
+            F = np.r_[0.0, np.cumsum(0.5 * (integrand[1:] + integrand[:-1]) * self.h)]
+            U["F"] = F - F[self.mid]
+        else:
+            g["S"] = nut0 * 2 * math.log(2) / L0**2
+        if self.model == "sa":
+            U["nt"] = np.where(inside, nut0, edge.nt)
+        elif self.model in ("kw", "sst"):
+            U["k"] = np.where(inside, k_in, edge.k)
+            U["w"] = np.where(inside, k_in / nut0, edge.omega)
+        return U, g, edge
+
+    def measure(self, U):
+        """S of rows_f7_f5t.md section 4, the length L and max nu_t."""
+        x, f = self.x, U["f"]
+
+        def crossing(target, side):
+            d = f - target
+            idx = np.nonzero(d[:-1] * d[1:] <= 0)[0]
+            if not len(idx):
+                return float("nan")
+            i = idx[-1] if side > 0 else idx[0]
+            return float(x[i] - d[i] * (x[i + 1] - x[i]) / (d[i + 1] - d[i])) if d[i + 1] != d[i] else float(x[i])
+
+        nut = float(np.max(self.eddy(U, self.central(f))))
+        if self.kind == "jet":
+            y = crossing(0.5, 1)
+            return y, y, nut
+        if self.kind == "wake":
+            return None, 1.0, nut
+        base = self.r / (1 - self.r)
+        w = abs(crossing(base + 0.1, -1) - crossing(base + 0.9, 1))
+        return (1 + self.r) / (2 * (1 - self.r)) * w, w, nut
+
+    def one_percent(self, U):
+        """largest |eta| at which |f - f_edge| is 1 % of the velocity scale."""
+        x, f = self.x, U["f"]
+        lo, hi = self.edge_f
+        ref = np.where(x < 0, lo if lo is not None else 0.0, hi)
+        if self.kind == "mixing":
+            ref = np.where(x < 0, lo, hi)
+        away = np.abs(f - ref) > 0.01
+        return float(np.max(np.abs(x[away]))) if away.any() else float(abs(x[-1]))
+
+
+def interpolate(layer_from, U, g, layer_to, edge):
+    V = {}
+    for name, v in U.items():
+        V[name] = np.interp(layer_to.x, layer_from.x, v)
+    if "F" in V:                                                  # outside the old domain F keeps growing with f
+        f, x, m = V["f"], layer_to.x, layer_to.m
+        integrand = (np.abs(x) ** m if m else 1.0) * f
+        F = np.r_[0.0, np.cumsum(0.5 * (integrand[1:] + integrand[:-1]) * layer_to.h)]
+        V["F"] = F - F[layer_to.mid]
+    return V, dict(g)
+
+
+class FreeRun:
+    """one flow, one model, one start, on one grid level: ambient sequence and domain of SPEC section 4."""
+
+    def __init__(self, flow, model, mult, limit, n=400, tol=1e-8):
+        self.flow, self.model, self.mult, self.limit, self.tol = flow, model, mult, limit, tol
+        self.n = n
+        self.status, self.why = "turbulent", ""
+
+    def solve(self, layer, U, g, edge, cold=False):
+        if cold and self.model in ("kw", "sst"):
+            layer.warm(U, g, edge)
+        ok, _ = layer.newton(U, g, edge, tol=self.tol, cfl=1e3)
+        if not ok:
+            ok, _ = layer.newton(U, g, edge, tol=self.tol, cfl=0.3, maxit=4000)
+        return ok
+
+    def S(self, layer, U, g):
+        return g["S"] if layer.kind == "wake" else layer.measure(U)[0]
+
+    def edge_values(self, layer, U, j):
+        _, L, nut = layer.measure(U)
+        we = 10.0 ** -(2 + j) / L
+        ne = 10.0 ** -(3 + j) * nut
+        return Edge(omega=we, k=ne * we, nt=ne)
+
+    def run(self):
+        L0 = 1.0 if self.flow.endswith("wake") else 0.1
+        width = 6 * L0
+        layer = Layer(self.flow, self.model, width, self.n)
+        U, g, edge = layer.start(self.mult)
+        # level 0, with the domain at three times the 1 % distance
+        for trip in range(20):
+            if not self.solve(layer, U, g, edge, cold=trip == 0):
+                return self.fail("unconverged", "level 0 did not converge")
+            want = 3 * layer.one_percent(U)
+            edge = self.edge_values(layer, U, 0)
+            if abs(want / width - 1) < 0.02:
+                break
+            width = want
+            new = Layer(self.flow, self.model, width, self.n)
+            (U, g), layer = interpolate(layer, U, g, new, edge), new
+        else:
+            return self.fail("unconverged", "the domain did not settle at level 0")
+        prev = None
+        for j in range(9):
+            edge = self.edge_values(layer, U, j)
+            if not self.solve(layer, U, g, edge):
+                return self.fail("unconverged", f"ambient level {j} did not converge")
+            s = self.S(layer, U, g)
+            if prev is not None and abs(s - prev) <= self.limit(s):
+                break
+            prev = s
+        else:
+            return self.fail("cannot run", "S still changes at ambient level 8")
+        self.level = j
+        for doubling in range(4):
+            s = self.S(layer, U, g)
+            new = Layer(self.flow, self.model, 2 * width, 2 * (layer.n - 1) if layer.kind != "mixing" else 2 * (layer.n - 1))
+            V, h = interpolate(layer, U, g, new, edge)
+            if not self.solve(new, V, h, edge):
+                return self.fail("unconverged", "doubled domain did not converge")
+            if abs(self.S(new, V, h) - s) <= self.limit(s):
+                break
+            if doubling == 3:
+                return self.fail("unconverged", "S still changes with the domain")
+            width, layer, U, g = 2 * width, new, V, h
+        self.layer, self.U, self.g, self.edge, self.width = layer, U, g, edge, width
+        _, L, nut = layer.measure(U)
+        self.value = self.S(layer, U, g)
+        if self.model != "lam" and nut / L < 1e-4:
+            self.status = "laminar"
+        return self
+
+    def fail(self, status, why):
+        self.status, self.why, self.value = status, why, None
+        return self
+
+    def refine(self, nmax=25600):
+        """SPEC section 4 steps 2 and 3 at the last ambient level and domain."""
+        if self.status not in ("turbulent", "laminar"):
+            return self
+        layer, U, g, s = self.layer, self.U, self.g, self.value
+        while True:
+            if layer.n - 1 > nmax / 2:
+                return self.fail("unconverged", "grid doubling to 25600 not met")
+            new = Layer(self.flow, self.model, self.width, 2 * (layer.n - 1))
+            V, h = interpolate(layer, U, g, new, self.edge)
+            if not self.solve(new, V, h, self.edge):
+                return self.fail("unconverged", "iteration did not converge on a finer grid")
+            t = self.S(new, V, h)
+            layer, U, g = new, V, h
+            if abs(t - s) <= self.limit(t):
+                break
+            s = t
+        keep, self.tol = self.tol, self.tol / 10
+        V, h = {k: v.copy() for k, v in U.items()}, dict(g)
+        ok = self.solve(layer, V, h, self.edge)
+        self.tol = keep
+        if not ok or abs(self.S(layer, V, h) - t) > self.limit(t) / 10:
+            return self.fail("unconverged", "iteration tolerance (step 3)")
+        self.layer, self.U, self.g, self.value = layer, U, g, t
+        return self
+
+
+def two_starts(flow, model, limit, n=400):
+    a = FreeRun(flow, model, 1.0, limit, n).run().refine()
+    b = FreeRun(flow, model, 10.0, limit, n).run().refine()
+    st = (a.status, b.status)
+    if "cannot run" in st:
+        status = "cannot run"
+    elif "unconverged" in st:
+        status = "unconverged"
+    elif st == ("laminar", "laminar"):
+        status = "laminar"
+    elif "laminar" in st or abs(a.value - b.value) > limit(a.value):
+        status = "not unique"
+    else:
+        status = "turbulent"
+    return dict(status=status, value=a.value, starts=[dict(status=s.status, value=s.value, why=s.why) for s in (a, b)])

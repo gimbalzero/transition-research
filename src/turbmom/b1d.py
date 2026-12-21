@@ -20,6 +20,9 @@ from scipy.optimize import brentq
 from scipy.sparse.linalg import splu
 
 GAMMA, SUTH, PR_T = 1.4, 0.41, 0.9
+# Sink flow only, numerical: k-omega and SST let omega fall without bound in the free stream, where phi = omega^(-1/2)
+# then grows until the arithmetic fails; omega decays towards this floor (units of U_e / L) instead of zero.
+SINK_OMEGA_FLOOR = 1e-7
 # S-A
 CB1, CB2, SIG, KAP, CW2, CW3, CV1, CT3, CT4 = 0.1355, 0.622, 2.0 / 3.0, 0.41, 0.3, 2.0, 7.1, 1.2, 0.5
 CW1 = CB1 / KAP**2 + (1 + CB2) / SIG
@@ -313,7 +316,7 @@ class Problem:
             Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * dp**2 / p - 0.5 * p**3 * (Pw + Xd)
                   + 0.5 * beta * rho / p)
             if su.sink:
-                Rp = Rp + F["u"] * pr
+                Rp = Rp + F["u"] * pr * (1 - SINK_OMEGA_FLOOR * pr**2)
             if V:
                 Rp -= self.convect(pr) / self.vol
             R["p"] = Rp
@@ -451,13 +454,14 @@ class Problem:
         J = sp.csc_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(M, M))
         return J, np.array([c for c, _ in cons])
 
-    def newton(self, F, g, vars_=None, tol=1e-8, maxit=600, cfl=1.0, source=None):
+    def newton(self, F, g, vars_=None, tol=1e-8, maxit=None, cfl=1.0, source=None):
         """pseudo-transient Newton on the variables `vars_` (all by default).  Returns (converged, iterations)."""
         n, nv = self.n, self.nv
         vars_ = list(range(nv)) if vars_ is None else vars_
         N = n * nv
         keep = np.concatenate([(np.arange(n)[:, None] * nv + np.array(vars_)).ravel(), N + np.arange(len(self.gnames))])
         alpha, past = 1.0, []
+        maxit = maxit or (3000 if self.su.sink else 600)      # the sink layer's free stream settles slowly
         for it in range(maxit):
             R = self.residual(F, g)
             J, cons = self.jacobian(F, g, R, vars_)
@@ -593,7 +597,7 @@ class Problem:
             lo = omw[0] if walls[0] else None
             hi = omw[1] if walls[1] else (su.winf if su.bc[1] == "far" else None)
             wn = self._linear(gw, 2 * beta * rho * om + decay + np.maximum(-Xd, 0) / om,
-                              Pw + beta * rho * om**2 + np.maximum(Xd, 0), lo, hi)
+                              Pw + beta * rho * om**2 + np.maximum(Xd, 0) + decay * (SINK_OMEGA_FLOOR if su.sink else 0.0), lo, hi)
             near = (self.d > 0) & (self.d < 30 * d1)
             floor = 6 * su.nu / (beta0 * (np.maximum(self.d, 1e-30) + y0) ** 2)
             kn = np.maximum(kn, 1e-3 * np.maximum(k, 0))
@@ -879,6 +883,8 @@ class CaseRun:
             if self.width is not None:
                 over["x1"] = self.width
             self.sol = self._solve(n, self.sol, **over)
+            if not self.sol.converged:                # a failed solve must not set the next domain
+                return outputs(self.case, self.sol)
             want = self.stretch * eta99(self.sol)
             have = self.sol.prob.su.x1
             if abs(want / have - 1) < 1e-3:
@@ -929,6 +935,9 @@ def converge(case, model, mult, limit, inertial=False, tol=1e-7, n0=200, nmax=25
                         res.update(status="unconverged", why="iteration tolerance (step 3)")
                 if res["status"] == "turbulent" and case["flow"] == "sink" and stretch == 3.0:
                     wide = CaseRun(case, model, mult, tol, inertial, 6.0, limit)      # doubled domain (SPEC section 4)
+                    # continued from the converged solution, with its ambient level and the same spacing
+                    wide.sol, wide.kinf, wide.settled = run.sol, run.kinf, True
+                    wide.width = 2 * run.sol.prob.su.x1
                     other = wide.level(2 * n)
                     if not wide.ok or any(abs(other[k] - out[k]) > limit(k, out[k]) for k in out):
                         res.update(status="unconverged", why="outer edge: doubling the domain changes the result")

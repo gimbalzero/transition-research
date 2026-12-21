@@ -1,0 +1,63 @@
+channel/sa                             turbulent    Ub_plus=18.993
+channel/kw                             turbulent    Ub_plus=18.989
+channel/sst                            turbulent    Ub_plus=18.677
+pipe/sa                                turbulent    Ub_plus=19.731 lambda=0.020548
+pipe/kw                                turbulent    Ub_plus=19.949 lambda=0.020102
+pipe/sst                               turbulent    Ub_plus=19.63 lambda=0.020761
+pipe_high/sa                           turbulent    Ub_plus=27.475 lambda=0.010598
+pipe_high/kw                           turbulent    Ub_plus=28.071 lambda=0.010152
+pipe_high/sst                          turbulent    Ub_plus=27.513 lambda=0.010568
+open_channel/sa                        turbulent    Ub_plus=20.738
+open_channel/kw                        turbulent    Ub_plus=20.901
+open_channel/sst                       turbulent    Ub_plus=20.542
+couette/sa                             turbulent    Cf=0.0039688
+couette/kw                             turbulent    Cf=0.0041007
+couette/sst                            turbulent    Cf=0.0042423
+annulus/sa                             turbulent    Cf_inner=0.0084201 Cf_outer=0.0068773
+annulus/kw                             turbulent    Cf_inner=0.008934 Cf_outer=0.0072589
+annulus/sst                            turbulent    Cf_inner=0.0088966 Cf_outer=0.0073629
+cp_kkh/sa                              turbulent    Retau_fixed=141.58 Retau_moving=64.466
+cp_kkh/kw                              turbulent    Retau_fixed=142.91 Retau_moving=61.45
+cp_kkh/sst                             turbulent    Retau_fixed=142.74 Retau_moving=61.85
+cp_flowrate/sa                         turbulent    Retau_fixed=170.95 Retau_moving=81.088
+cp_flowrate/kw                         turbulent    Retau_fixed=177.8 Retau_moving=84.627
+cp_flowrate/sst                        turbulent    Retau_fixed=178.53 Retau_moving=86.196
+cp_cpqs/sa                             turbulent    Retau_fpg=668.05
+cp_cpqs/kw                             turbulent    Retau_fpg=674.67
+cp_cpqs/sst                            turbulent    Retau_fpg=678.28
+cp_cheng/sa                            turbulent    Retau_top=348.51
+cp_cheng/kw                            turbulent    Retau_top=360.39
+cp_cheng/sst                           turbulent    Retau_top=365.77
+rotating_channel/sa                    turbulent    Retau_unstable=1006.9 Retau_stable=1006.9
+rotating_channel/kw                    turbulent    Retau_unstable=1002.4 Retau_stable=1002.4
+rotating_channel/sst                   turbulent    Retau_unstable=1018.8 Retau_stable=1018.8
+rotating_pipe/sa                       turbulent    lambda=0.021395
+rotating_pipe/kw                       turbulent    lambda=0.020998
+rotating_pipe/sst                      turbulent    lambda=0.021665
+curved_channel/sa                      turbulent    Cf_convex=0.0055765 Cf_concave=0.0053631
+curved_channel/kw                      turbulent    Cf_convex=0.0049413 Cf_concave=0.0059019
+curved_channel/sst                     unconverged  iteration did not converge
+injection/sa                           turbulent    Cf_blown=0.0058893 Cf_suction=0.010486
+injection/kw                           turbulent    Cf_blown=0.0061991 Cf_suction=0.011445
+injection/sst                          turbulent    Cf_blown=0.0062233 Cf_suction=0.011403
+rough_pipe/sa                          turbulent    lambda=0.038594
+rough_pipe/kw                          turbulent    lambda=0.029782
+rough_pipe/sst                         turbulent    lambda=0.025035
+rough_channel/sa                       turbulent    dUplus=5.9151
+rough_channel/kw                       turbulent    dUplus=5.9801
+rough_channel/sst                      turbulent    dUplus=5.1548
+compressible_channel/sa                turbulent    Cf=0.0071067
+compressible_channel/kw                turbulent    Cf=0.0085278
+compressible_channel/sst               turbulent    Cf=0.0086232
+compressible_pipe/sa                   turbulent    Cf=0.0087615
+compressible_pipe/kw                   turbulent    Cf=0.010949
+compressible_pipe/sst                  turbulent    Cf=0.011074
+sink/sa                                turbulent    Re_theta=589.38 H=1.3927
+sink/kw                                turbulent    Re_theta=605.58 H=1.4052
+sink/sst                               turbulent    Re_theta=574.62 H=1.4376
+rotating_channel (inertial side)/sa    turbulent    Retau_unstable=1117.4 Retau_stable=1214.5
+rotating_channel (inertial side)/kw    turbulent    Retau_unstable=1002.4 Retau_stable=1002.4
+rotating_channel (inertial side)/sst   turbulent    Retau_unstable=1504.3 Retau_stable=1568.5
+rotating_pipe (inertial side)/sa       turbulent    lambda=0.027932
+rotating_pipe (inertial side)/kw       turbulent    lambda=0.020998
+rotating_pipe (inertial side)/sst      turbulent    lambda=0.042705
