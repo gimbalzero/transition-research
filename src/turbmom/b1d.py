@@ -99,7 +99,7 @@ class Problem:
         turb = {"sa": ["nt"], "kw": ["k", "p"], "sst": ["k", "p"], "lam": []}[model]
         self.names = list(su.mom) + (["th"] if su.comp else []) + turb
         self.nv = len(self.names)
-        self.gnames = (["G"] if su.G is None else []) + (["P"] if su.comp else [])
+        self.gnames = (["G"] if su.G is None else []) + (["P"] if su.comp and "p" not in su.comp else [])
 
     # ---- derivatives ------------------------------------------------------------------------------------------
     def grad(self, f, sym=(False, False)):
@@ -137,8 +137,10 @@ class Problem:
         su = self.su
         if su.comp:
             th = F["th"]
-            rho = g["P"] / th
+            rho = g.get("P", su.comp.get("p")) / th
             mu = su.nu * th**1.5 * (1 + SUTH) / (th + SUTH)
+            if su.comp.get("const_mu"):                    # used by the laminar exact-solution check only
+                mu = np.full(self.n, su.nu)
         else:
             rho = np.ones(self.n)
             mu = np.full(self.n, su.nu)
@@ -390,7 +392,7 @@ class Problem:
                 du = (b / h) * w / su.nu
                 du[-1] += (a / h) / (2 * su.nu) - (b / h) / (2 * su.nu)
                 out.append((h / su.Re_norm - 1, {"u": du / su.Re_norm}))
-        if su.comp:
+        if su.comp and "p" not in su.comp:
             w = self.vol / self.vol.sum()
             out.append((float(np.sum(w * g["P"] / F["th"]) - 1),
                         {"th": -w * g["P"] / F["th"] ** 2, "P": float(np.sum(w / F["th"]))}))

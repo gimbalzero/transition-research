@@ -1,0 +1,33 @@
+B1D laminar exact solutions, n = 400; err in units of 1e-4 (pass <= 1.000)
+channel                            Ub_plus         exact       233.333 computed       233.332 err    0.049 PASS
+pipe                               Ub_plus         exact       86.6025 computed       86.6022 err    0.043 PASS
+pipe                               lambda          exact    0.00106667 computed    0.00106668 err    0.085 PASS
+pipe_high                          Ub_plus         exact           500 computed       499.994 err    0.113 PASS
+pipe_high                          lambda          exact       3.2e-05 computed   3.20007e-05 err    0.226 PASS
+open_channel                       Ub_plus         exact           100 computed       99.9997 err    0.034 PASS
+couette                            Cf              exact   0.000133333 computed   0.000133333 err    0.000 PASS
+annulus                            Cf_inner        exact    0.00201037 computed    0.00201041 err    0.186 PASS
+annulus                            Cf_outer        exact    0.00130311 computed    0.00130313 err    0.150 PASS
+cp_kkh                             Retau_fixed     exact       114.891 computed       114.891 err    0.000 PASS
+cp_kkh                             Retau_moving    exact       104.881 computed       104.881 err    0.000 PASS
+cp_flowrate                        Retau_fixed     exact       80.6226 computed        80.623 err    0.051 PASS
+cp_flowrate                        Retau_moving    exact       63.2456 computed       63.2461 err    0.083 PASS
+cp_cpqs                            Retau_fpg       exact       488.262 computed       488.262 err    0.000 PASS
+cp_cheng                           Retau_top       exact       97.4004 computed       97.4005 err    0.010 PASS
+rotating_channel                   Retau_unstable  exact       244.949 computed        244.95 err    0.029 PASS
+rotating_channel                   Retau_stable    exact       244.949 computed        244.95 err    0.029 PASS
+rotating_pipe                      lambda          exact       0.00128 computed    0.00128001 err    0.079 PASS
+curved_channel                     Cf_convex       exact   0.000428689 computed   0.000428702 err    0.307 PASS
+curved_channel                     Cf_concave      exact   0.000375069 computed   0.000375079 err    0.260 PASS
+injection                          Cf_blown        exact   0.000799929 computed   0.000799929 err    0.002 PASS
+injection                          Cf_suction      exact    0.00879993 computed    0.00879993 err    0.000 PASS
+rough_pipe                         lambda          exact      0.000128 computed   0.000128002 err    0.185 PASS
+rough_channel                      dUplus          exact             0 computed             0 err    0.000 PASS
+compressible_channel               Cf              exact    0.00130473 computed    0.00130473 err    0.052 PASS
+compressible_pipe                  Cf              exact    0.00242363 computed    0.00242365 err    0.113 PASS
+sink                               Re_theta        exact       265.986 computed       265.987 err    0.031 PASS
+sink                               H               exact       2.06969 computed       2.06975 err    0.260 PASS
+rotating_channel (inertial side)   Retau_unstable  exact       244.949 computed       244.953 err    0.152 PASS
+rotating_channel (inertial side)   Retau_stable    exact       244.949 computed       244.953 err    0.152 PASS
+rotating_pipe (inertial side)      lambda          exact       0.00128 computed    0.00128001 err    0.079 PASS
+failed: 0
