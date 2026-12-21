@@ -176,7 +176,7 @@ def main():
     mesh = os.path.abspath(os.path.join(a.meshdir, f"bump3d_{a.level}.su2"))
     if not os.path.exists(mesh):
         os.makedirs(os.path.dirname(mesh), exist_ok=True)
-        X, Y, Z = M.build(a.level, os.path.join(ROOT, "data/tmr_bump3d/grids"))
+        X, Y, Z = M.build(a.level, os.path.join(ROOT, "data/tmr_bump3d/grids"), shift=float(os.environ.get("BUMP3D_SHIFT", "0.30")))
         M.write_su2(X, Y, Z, mesh)
     su2 = os.path.join(a.su2, "bin", "SU2_CFD")
     env = dict(os.environ, OMP_NUM_THREADS="1")

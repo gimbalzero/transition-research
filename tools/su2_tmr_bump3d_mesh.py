@@ -37,7 +37,7 @@ def read_p2d(path):
     return x, z
 
 
-def build(level, gdir):
+def build(level, gdir, shift=0.30):
     jd, kd, lv = LEVELS[level]
     stem = f"bump_{lv}levelsdown_{jd}x{kd}.p2dfmt"
     p = os.path.join(gdir, stem)
@@ -51,7 +51,7 @@ def build(level, gdir):
     X = np.empty((level, jd, kd))
     for i in range(level):
         X[i] = x2
-        X[i, 1:-1] += 0.30 * np.sin(pi * y[i]) ** 4
+        X[i, 1:-1] += shift * np.sin(pi * y[i]) ** 4
     Y = np.broadcast_to(y[:, None, None], X.shape).copy()
     Z = np.broadcast_to(z2[None], X.shape).copy()
     return X, Y, Z
