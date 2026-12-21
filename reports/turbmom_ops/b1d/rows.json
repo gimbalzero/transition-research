@@ -1,5 +1,5 @@
 {
- "version": "B1D rows, stage two (row list for the GATE; no model has been run on any row)",
+ "version": "B1D rows, 2026-12-21, after the targets check (validation/turbmom_b1d_targets.py)",
  "design": "reports/turbmom_ops/benchmark_1d_design.md @ 93ff30f (FROZEN WITH LIMITS; amendment 1 section 17)",
  "scope_out": [
   "F7 free shear: no rows (own gated plan)",
@@ -497,6 +497,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -650,6 +651,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -944,6 +946,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -1358,6 +1361,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -2040,6 +2044,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -3170,6 +3175,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -3400,6 +3406,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -3766,6 +3773,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -4290,6 +4298,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -4984,6 +4993,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -6116,6 +6126,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -8202,6 +8213,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
    "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
@@ -8373,6 +8385,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
    "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
@@ -8564,6 +8577,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
    "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
@@ -8769,6 +8783,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
    "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
@@ -8974,6 +8989,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
    "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
@@ -9179,6 +9195,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
    "w_i_note": "McKeon et al. 2004 read (open copy, author page): states errors of about +-0.3% in U and +-0.57% in U+ (no level given at that passage) and kappa, B at 95%; no uncertainty for lambda. w_i = 0; the 2% experimental floor exceeds 2 x 0.57%",
@@ -9367,6 +9384,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -9519,6 +9537,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -9741,15 +9760,15 @@
    "quantity": "Ub+",
    "quantity_group": "open_channel.Ub",
    "quantity_label": "U_b+",
-   "value_centre": 20.251578894279323,
-   "row_source_value": 20.251578894279323,
+   "value_centre": 20.111416125311056,
+   "row_source_value": 20.111416125311056,
    "value_unit": "fraction of the centre",
    "parameters": {
     "Re_tau": 994.435486,
-    "Re_b": 20138.8887
+    "Re_b": 19999.505868721935
    },
    "case_inputs": {
-    "Re_b": 20138.8887,
+    "Re_b": 19999.505868721935,
     "note": "constant bulk velocity; Re_tau is an outcome"
    },
    "source_file": "data/open_channel_dns/oc_Retau1000_profiles.dat",
@@ -9758,7 +9777,7 @@
     "cite": "Pirozzoli 2023 (J. Fluid Mech. 971, A15)",
     "type": "DNS",
     "dataset": "data/open_channel_dns/oc_Retau1000_profiles.dat",
-    "value": 20.251578894279323,
+    "value": 20.111416125311056,
     "param": 994.435486,
     "is_row_source": true,
     "run": null
@@ -9772,6 +9791,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -10088,7 +10108,7 @@
     "n_files": 13
    },
    "notes": [
-    "U_b+ = Re_b/Re_tau from the flowprop file; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
+    "U_b+ from the profile: the flowprop Re_b = 20139 disagrees with the profile by +0.70%, while the README's nominal Re_b = 20000 agrees with it; four Re_tau~1000 sensitivity runs have no profile file and are not rows"
    ]
   },
   {
@@ -10129,6 +10149,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -10676,6 +10697,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -11413,6 +11435,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -12648,6 +12671,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -12736,6 +12760,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -12824,6 +12849,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -12912,6 +12938,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -13000,6 +13027,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -13088,6 +13116,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -13176,6 +13205,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -13264,6 +13294,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -13352,6 +13383,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -13440,6 +13472,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -13528,6 +13561,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -13616,6 +13650,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -13693,6 +13728,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -13912,6 +13948,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -14153,6 +14190,7 @@
    "w_i": 0.0,
    "w_ii": 0.0027973911088948165,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -14497,6 +14535,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -14971,6 +15010,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -15405,6 +15445,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -16078,6 +16119,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0004977498818551362,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -16248,8 +16290,9 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
+   "w_c": 0.00908940465788155,
+   "w": 0.00908940465788155,
+   "w_set": "w_c",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
@@ -16434,6 +16477,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0018842596158682445,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -16657,6 +16701,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.00496305178539469,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -16773,8 +16818,9 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
+   "w_c": 0.009208054163668433,
+   "w": 0.009208054163668433,
+   "w_set": "w_c",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
@@ -16877,8 +16923,9 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
-   "w": 0.005,
-   "w_set": "w_iii",
+   "w_c": 0.00681024632024152,
+   "w": 0.00681024632024152,
+   "w_set": "w_c",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
    "flag_non_discriminating": false,
    "digitisation_flag": null,
@@ -16966,6 +17013,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
@@ -17076,6 +17124,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
@@ -17190,6 +17239,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
@@ -17294,6 +17344,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
@@ -17392,6 +17443,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "Corenflos et al. 1993 / Corenflos thesis not obtained; the ERCOFTAC case 036 page was read and states no uncertainty. w_i = 0 and the 1% experimental floor applies",
@@ -17496,6 +17548,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
@@ -18017,6 +18070,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
@@ -18558,6 +18612,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
@@ -19099,6 +19154,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
@@ -19890,6 +19946,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "Coleman et al. 2017 read (Drive copy): no uncertainty on Re_tau; it reports the wall-to-wall momentum balance 0.998-1.006 and the residual APG-wall stress (Table 1), not an error bar. w_i = 0",
@@ -20443,6 +20500,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -20506,6 +20564,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -20568,6 +20627,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -20630,6 +20690,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -20692,6 +20753,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -20754,6 +20816,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -20816,6 +20879,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -20878,6 +20942,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -20940,6 +21005,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -21002,6 +21068,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -21064,6 +21131,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -21126,6 +21194,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -21188,6 +21257,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -21250,6 +21320,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.005,
+   "w_c": 0.0,
    "w": 0.005,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -21315,6 +21386,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -21995,6 +22067,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -22673,6 +22746,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -23349,6 +23423,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -24021,6 +24096,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -24687,6 +24763,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -25085,6 +25162,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -25511,6 +25589,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -25823,6 +25902,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -26275,6 +26355,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -26639,6 +26720,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -27275,6 +27357,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -27883,6 +27966,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -28603,6 +28687,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -29185,6 +29270,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -29856,6 +29942,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -30067,6 +30154,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -30203,6 +30291,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
    "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
@@ -30268,6 +30357,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
    "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
@@ -30333,6 +30423,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
    "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
@@ -30398,6 +30489,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
    "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
@@ -30463,6 +30555,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.02,
+   "w_c": 0.0,
    "w": 0.02,
    "w_set": "w_iii",
    "w_i_note": "Nikuradse 1933 (NACA TM 1292 translation, NTRS 19930093938) read by text-layer search for accuracy/error/per cent: no uncertainty on lambda is stated (only gauge accuracies); the scan is OCR text, not read page by page. w_i = 0",
@@ -30494,8 +30587,8 @@
    "quantity": "dU+",
    "quantity_group": "rough_channel.dU",
    "quantity_label": "Delta U+ (rough channel)",
-   "value_centre": 7.5656,
-   "row_source_value": 7.5656,
+   "value_centre": 7.98605980423197,
+   "row_source_value": 7.98605980423197,
    "value_unit": "absolute (U+)",
    "parameters": {
     "Re_tau": 750.0,
@@ -30514,7 +30607,7 @@
     "cite": "Yang, Stroh, Chung & Forooghi 2022 (J. Fluid Mech. 941, A47), G24 surface",
     "type": "DNS",
     "dataset": "data/rough_wall/yang2022_G24_profiles.dat",
-    "value": 7.5656,
+    "value": 7.98605980423197,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -30528,6 +30621,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.3,
+   "w_c": 0.0,
    "w": 0.3,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -30540,8 +30634,8 @@
    ],
    "cal": {
     "S-A": "source not read",
-    "k-omega-2006": "not named in source read (source cited)",
-    "SST": "source not read"
+    "k-omega-2006": "cal (named in source read)",
+    "SST": "cal (named in source read)"
    },
    "seen": {
     "seen": true,
@@ -30549,7 +30643,7 @@
     "n_files": 3
    },
    "notes": [
-    "Delta U+ relative to U+ = ln(y+)/0.4 + 5.2 (authors' definition, tikz/KsRe.tex)"
+    "Delta U+ = smooth DNS minus rough DNS at equal (y-d)/H, mean over 0.2-0.3 (SPEC section 4); smooth profile interpolated in log Re_tau from the channel rows' files. The authors print 7.566: the shift from ln(y+)/0.4 + 5.2 at one height, y_c = 0.4 L_z (their section on the roughness function), which no smooth profile obeys there"
    ]
   },
   {
@@ -30559,8 +30653,8 @@
    "quantity": "dU+",
    "quantity_group": "rough_channel.dU",
    "quantity_label": "Delta U+ (rough channel)",
-   "value_centre": 8.5828,
-   "row_source_value": 8.5828,
+   "value_centre": 8.89536264869766,
+   "row_source_value": 8.89536264869766,
    "value_unit": "absolute (U+)",
    "parameters": {
     "Re_tau": 1000.0,
@@ -30579,7 +30673,7 @@
     "cite": "Yang, Stroh, Chung & Forooghi 2022 (J. Fluid Mech. 941, A47), G24 surface",
     "type": "DNS",
     "dataset": "data/rough_wall/yang2022_G24_profiles.dat",
-    "value": 8.5828,
+    "value": 8.89536264869766,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -30593,6 +30687,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.3,
+   "w_c": 0.0,
    "w": 0.3,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -30605,8 +30700,8 @@
    ],
    "cal": {
     "S-A": "source not read",
-    "k-omega-2006": "not named in source read (source cited)",
-    "SST": "source not read"
+    "k-omega-2006": "cal (named in source read)",
+    "SST": "cal (named in source read)"
    },
    "seen": {
     "seen": true,
@@ -30614,7 +30709,7 @@
     "n_files": 3
    },
    "notes": [
-    "Delta U+ relative to U+ = ln(y+)/0.4 + 5.2 (authors' definition, tikz/KsRe.tex)"
+    "Delta U+ = smooth DNS minus rough DNS at equal (y-d)/H, mean over 0.2-0.3 (SPEC section 4); smooth profile interpolated in log Re_tau from the channel rows' files. The authors print 8.583: the shift from ln(y+)/0.4 + 5.2 at one height, y_c = 0.4 L_z (their section on the roughness function), which no smooth profile obeys there"
    ]
   },
   {
@@ -30624,18 +30719,18 @@
    "quantity": "Cf",
    "quantity_group": "compressible_channel.Cf",
    "quantity_label": "C_f (channel)",
-   "value_centre": 0.0060798276914303,
-   "row_source_value": 0.0060798276914303,
+   "value_centre": 0.007786512144215674,
+   "row_source_value": 0.007786512144215674,
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 1.5,
-    "Re_b": 6000.0,
+    "Re_b": 5958.434533922114,
     "Re_tau": 215.56931941
    },
    "case_inputs": {
     "M_b": 1.5,
-    "Re_b": 6000.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 5958.434533922114,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/supchan_CH15A.dat",
    "primary_reference": {
@@ -30643,7 +30738,7 @@
     "cite": "Modesti & Pirozzoli 2016 (Int. J. Heat Fluid Flow 59, 33)",
     "type": "DNS",
     "dataset": "data/compressible_dns/supchan_CH15A.dat",
-    "value": 0.0060798276914303,
+    "value": 0.007786512144215674,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -30657,6 +30752,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -30774,7 +30870,7 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
+    "C_f = 2 tau_w/(rho_b u_b^2) integrated from the profile; the header prints 0.00607983, whose definition is not stated and which the profile does not reproduce (targets check, 2026-12-21); Re_b from the profile (the source states 6000)"
    ]
   },
   {
@@ -30784,18 +30880,18 @@
    "quantity": "Cf",
    "quantity_group": "compressible_channel.Cf",
    "quantity_label": "C_f (channel)",
-   "value_centre": 0.00498633288222452,
-   "row_source_value": 0.00498633288222452,
+   "value_centre": 0.00640477186974314,
+   "row_source_value": 0.00640477186974314,
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 1.5,
-    "Re_b": 15334.0,
+    "Re_b": 15147.378671363678,
     "Re_tau": 499.59202332
    },
    "case_inputs": {
     "M_b": 1.5,
-    "Re_b": 15334.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 15147.378671363678,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/supchan_CH15B.dat",
    "primary_reference": {
@@ -30803,7 +30899,7 @@
     "cite": "Modesti & Pirozzoli 2016 (Int. J. Heat Fluid Flow 59, 33)",
     "type": "DNS",
     "dataset": "data/compressible_dns/supchan_CH15B.dat",
-    "value": 0.00498633288222452,
+    "value": 0.00640477186974314,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -30817,6 +30913,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -31071,7 +31168,7 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
+    "C_f = 2 tau_w/(rho_b u_b^2) integrated from the profile; the header prints 0.00498633, whose definition is not stated and which the profile does not reproduce (targets check, 2026-12-21); Re_b from the profile (the source states 15334)"
    ]
   },
   {
@@ -31081,18 +31178,18 @@
    "quantity": "Cf",
    "quantity_group": "compressible_channel.Cf",
    "quantity_label": "C_f (channel)",
-   "value_centre": 0.00417804298582042,
-   "row_source_value": 0.00417804298582042,
+   "value_centre": 0.00534995467336224,
+   "row_source_value": 0.00534995467336224,
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 1.5,
-    "Re_b": 34000.0,
+    "Re_b": 33532.25697795773,
     "Re_tau": 1010.9241194
    },
    "case_inputs": {
     "M_b": 1.5,
-    "Re_b": 34000.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 33532.25697795773,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/supchan_CH15C.dat",
    "primary_reference": {
@@ -31100,7 +31197,7 @@
     "cite": "Modesti & Pirozzoli 2016 (Int. J. Heat Fluid Flow 59, 33)",
     "type": "DNS",
     "dataset": "data/compressible_dns/supchan_CH15C.dat",
-    "value": 0.00417804298582042,
+    "value": 0.00534995467336224,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -31114,6 +31211,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -31626,7 +31724,7 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
+    "C_f = 2 tau_w/(rho_b u_b^2) integrated from the profile; the header prints 0.00417804, whose definition is not stated and which the profile does not reproduce (targets check, 2026-12-21); Re_b from the profile (the source states 34000)"
    ]
   },
   {
@@ -31636,18 +31734,18 @@
    "quantity": "Cf",
    "quantity_group": "compressible_channel.Cf",
    "quantity_label": "C_f (channel)",
-   "value_centre": 0.0098208755105,
-   "row_source_value": 0.0098208755105,
+   "value_centre": 0.007001436389705751,
+   "row_source_value": 0.007001436389705751,
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 3.0,
-    "Re_b": 9760.0,
+    "Re_b": 9656.698717834559,
     "Re_tau": 448.49864369
    },
    "case_inputs": {
     "M_b": 3.0,
-    "Re_b": 9760.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 9656.698717834559,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/supchan_CH3.dat",
    "primary_reference": {
@@ -31655,7 +31753,7 @@
     "cite": "Modesti & Pirozzoli 2016 (Int. J. Heat Fluid Flow 59, 33)",
     "type": "DNS",
     "dataset": "data/compressible_dns/supchan_CH3.dat",
-    "value": 0.0098208755105,
+    "value": 0.007001436389705751,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -31669,6 +31767,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -31919,7 +32018,7 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
+    "C_f = 2 tau_w/(rho_b u_b^2) integrated from the profile; the header prints 0.00982088, whose definition is not stated and which the profile does not reproduce (targets check, 2026-12-21); Re_b from the profile (the source states 9760)"
    ]
   },
   {
@@ -31934,13 +32033,13 @@
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 1.5,
-    "Re_b": 6000.0,
+    "Re_b": 5896.784038833863,
     "Re_tau": 229.061164997051
    },
    "case_inputs": {
     "M_b": 1.5,
-    "Re_b": 6000.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 5896.784038833863,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/suppipe_P15A.dat",
    "primary_reference": {
@@ -31962,6 +32061,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -32081,7 +32181,7 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
+    "C_f = 2 tau_w/(rho_b u_b^2) as printed in the file header (the profile gives the same within 0.1%); Re_b from the profile (the source states 6000)"
    ]
   },
   {
@@ -32096,13 +32196,13 @@
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 1.5,
-    "Re_b": 14600.0,
+    "Re_b": 14594.755195356718,
     "Re_tau": 521.875265619986
    },
    "case_inputs": {
     "M_b": 1.5,
-    "Re_b": 14600.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 14594.755195356718,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/suppipe_P15B.dat",
    "primary_reference": {
@@ -32124,6 +32224,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -32370,7 +32471,7 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
+    "C_f = 2 tau_w/(rho_b u_b^2) as printed in the file header (the profile gives the same within 0.1%); Re_b from the profile (the source states 14600)"
    ]
   },
   {
@@ -32385,13 +32486,13 @@
    "value_unit": "fraction of the centre",
    "parameters": {
     "M_b": 1.5,
-    "Re_b": 31500.0,
+    "Re_b": 31489.174644669474,
     "Re_tau": 1035.71418201833
    },
    "case_inputs": {
     "M_b": 1.5,
-    "Re_b": 31500.0,
-    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (channel) or 2 u_b R/nu_w (pipe); Re_tau is an outcome"
+    "Re_b": 31489.174644669474,
+    "note": "isothermal wall, constant mass flow; Re_b = 2 rho_b u_b h/mu_w (h the half-height or the pipe radius); C_f = 2 tau_w/(rho_b u_b^2); Re_tau is an outcome"
    },
    "source_file": "data/compressible_dns/suppipe_P15C.dat",
    "primary_reference": {
@@ -32413,6 +32514,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -32907,7 +33009,7 @@
     "n_files": 5
    },
    "notes": [
-    "C_f as printed in the file header"
+    "C_f = 2 tau_w/(rho_b u_b^2) as printed in the file header (the profile gives the same within 0.1%); Re_b from the profile (the source states 31500)"
    ]
   },
   {
@@ -32947,6 +33049,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.03,
+   "w_c": 0.0,
    "w": 0.03,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -33008,6 +33111,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.03,
+   "w_c": 0.0,
    "w": 0.03,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -33069,6 +33173,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.03,
+   "w_c": 0.0,
    "w": 0.03,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -33130,6 +33235,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -33191,6 +33297,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",
@@ -33252,6 +33359,7 @@
    "w_i": 0.0,
    "w_ii": 0.0,
    "w_iii": 0.01,
+   "w_c": 0.0,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "the primary paper was not read (data README and committed files only). w_i = 0 and the floor applies; counted in the v1 limit",

@@ -1,9 +1,10 @@
 # The 1-D benchmark (B1D): specification
 
-**Status: draft 2 for the judge, 2026-12-21** (answers `../judge/b1d_amendment3_gate.md`, NOT FROZEN). This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
+**Status: draft 3 for the judge, 2026-12-21** (answers `../judge/b1d_spec_draft2_gate.md`, NOT FROZEN). This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
 to run it, and no 2-D or 3-D result can change a score in it. Once frozen it governs; `../benchmark_1d_design.md` keeps
 the history, the reasons and the judge's answers. For the 1-D set this page replaces design sections 4.3, 7, 9, A1.1,
-A1.3, A2.1-A2.4, 19 (N1) and 20. It keeps sections 4.1, 4.2, 5 and 6, except where it says otherwise below. The parked 2-D and 3-D work is in
+A1.3, A2.1-A2.4, 19 (N1) and 20. It keeps sections 4.1 (with the Re_τ and u_τ floors of
+A1.2: 0.5% for simulations, 1% for experiments), 4.2, 5 and 6, and section 19 N2, except where it says otherwise below. The parked 2-D and 3-D work is in
 [`../parked_2d_3d/README.md`](../parked_2d_3d/README.md).
 
 ## 1. Purpose
@@ -58,10 +59,15 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 3. The finest value is the score. A tenfold tighter iteration tolerance must change it by less than a tenth of that
    limit.
 
-4. **Which solution.** Symmetric flows are solved on the half domain with symmetry. The solve starts from a turbulent
-   state (ν_t⁺ = 0.41 y⁺, capped at 0.09 Re_τ). It is repeated from a second start with ten times that ν_t. A solution
-   with ν_t = 0 everywhere is not a turbulent solution and is discarded. If the two starts give values further apart than
-   the limit in step 2, the row is "not unique" and both values are printed.
+4. **Which solution.** Symmetric flows are solved on the half domain with symmetry. Every case is solved from two starts:
+   ν_t = min(0.41 u_τ d, 0.09 u_τ L), and ten times that. Here d is the distance to the nearest wall, u_τ is that wall's
+   value in the reference data, and L is the half gap, the pipe radius, the open-channel depth, or the layer thickness
+   for the sink flow. For two-equation models k = u_τ²/0.3 where that ν_t is above ν, falling as d² to the wall, and
+   ω = k/ν_t.
+   - A solution is **laminar** if its largest ν_t/ν anywhere is below 1. It is not the answer to a turbulent row.
+   - Both starts turbulent and equal within the limit of step 2: that value is scored.
+   - Both turbulent and different, or one turbulent and one laminar: "not unique". Both values are printed.
+   - Both laminar: "laminar".
 
 ### Settings that decide a verdict
 - **Rotation (rotating channel, rotating pipe).** One rule for every model: the equations are written in the frame in
@@ -73,15 +79,21 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 - **Sink flow.** Solved in similarity variables with boundary-layer (shear-only) production. A non-zero free-stream k or
   ω cannot be self-similar there, because the model makes both decay while similarity needs them to grow. For k-ω and SST
   the ambient values are therefore taken to zero, not to the values of design section 6: the solve is repeated with
-  μ_t/μ outside the layer reduced tenfold until Re_θ and H stop changing within the limit of step 2. If they do not
-  settle, the row is "cannot run". S-A keeps ν̃ = 3ν, which is self-similar.
-- **Roughness function ΔU⁺.** The model's own smooth-channel U⁺ minus its rough-channel U⁺, at the same Re_τ and the same
-  y/H, averaged over 0.2 ≤ y/H ≤ 0.3. The value against the authors' line ln(y⁺)/0.4 + 5.2 is printed beside it, not
-  scored. Reason: the row tests roughness; the smooth log law is already tested by F1.
+  k outside the layer reduced tenfold each time and ω outside held at 10 U_e/L (L is the distance to the sink), so
+  that μ_t/μ outside falls with k. This is repeated until Re_θ and H stop changing within the limit of step 2. If they do
+  not settle within eight reductions, the row is "cannot run". The domain ends at three times the thickness at which
+  U = 0.99 U_e, and doubling it must change nothing beyond the same limit. S-A keeps ν̃ = 3ν, which is self-similar.
+- **Roughness function ΔU⁺.** Smooth U⁺ minus rough U⁺ at the same Re_τ and the same height, averaged over
+  0.2 ≤ y/H ≤ 0.3. **The reference is measured the same way**: smooth DNS (the channel rows' files, interpolated in
+  log Re_τ) minus the rough DNS. For the rough DNS the height is measured from the zero-plane, y − d with d = 0.092 H; a
+  model's wall is at its zero-plane. The authors' own number is a shift from ln(y⁺)/0.4 + 5.2 at a single height and is
+  recorded in the row's note.
 - **Supersonic flows.** As in the source simulations: ideal gas with γ = 1.4; isothermal wall; uniform pressure across the
-  layer; Sutherland viscosity with S/T_w = 0.41 (fits the viscosity
-  printed in all eight source files within 0.3%); Pr = 0.71; a uniform force per unit volume (the source's total stress is
-  linear in y); Re_b and M_b as defined in `rows.json`. Models: Pr_t = 0.90; k and ω (or ε) equations in conservative
+  layer; Sutherland viscosity with S/T_w = 0.41 (fits the viscosity printed in the source files within 0.1% at Mach 1.5
+  and 0.5% at Mach 3); Pr = 0.71 (stated by the pipe source; assumed for the channel, same group and code family); a
+  uniform force per unit volume (the source's total stress is linear in y). For both flows, with h the half-height or the
+  pipe radius: Re_b = 2ρ_b u_b h/μ_w, C_f = 2τ_w/(ρ_b u_b²), M_b = u_b/c_w, ρ_b and u_b being the bulk density and the
+  mass-weighted bulk velocity. Models: Pr_t = 0.90; k and ω (or ε) equations in conservative
   variable-density form; S-A with the local ν = μ/ρ; no compressibility corrections.
 - **Injection and suction.** Constant wall-normal velocity V. Turbulence wall values are the smooth-wall ones; Wilcox's
   mass-transfer ω condition is printed beside k-ω, not scored.
@@ -89,8 +101,12 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   a gap in SU2 and no longer applies.
 
 ## 5. Pass or fail
-- **Centre and band** (w) come from `rows.json`, by the rule of design section 4.1. They are fixed before any model is
-  scored.
+- **Centre and band** (w) come from `rows.json`, by the rule of design section 4.1. They are frozen, with the owner's
+  decision on section 11 item 3 recorded, before any model is scored under this page.
+- **Every centre is checked against its own data** by a second route wherever the data allow
+  (`validation/turbmom_b1d_targets.py`). If a source's own numbers disagree by more than the band, the band widens to that
+  disagreement (`w_c` in `rows.json`; it applies to three Couette-Poiseuille rows, up to 0.9%). A reference cannot be
+  sharper than it is consistent with itself.
 - Each row has exactly one status:
 
 | Status | Meaning | Counts as |
@@ -99,6 +115,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 | fail | outside w (listed as "near" if inside 2w) | fail |
 | unconverged | step 2 or 3 of section 4 not met | fail |
 | not unique | step 4 of section 4: two starts, two answers | fail |
+| laminar | step 4 of section 4: no turbulent solution from either start | fail |
 | cannot run | the rule has no defined form for this flow | fail |
 | not run | nobody has run it yet | no score is reported for its family |
 
@@ -107,11 +124,13 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 
 ## 6. The score
 - Flow score: share of its rows passed. Family score: mean of its flows. Headline: mean of the families.
-- A family enters the headline only when all of its rows have been run for every column shown.
+- A family enters the headline only when all of its rows have been run for every column shown. F5 enters on its seven
+  fully rough rows and is labelled "fully rough only" until transitional roughness has rows.
 - Every table prints rows passed as well, because a mean of families hides how many rows stand behind it.
 
 ## 7. Reference models
-S-A with f_t2; k-ω 2006 with the stress limiter in the klim form; SST 1994 with vorticity production. The equations,
+S-A with f_t2; k-ω 2006 with its stress limiter and TMR's k-production limiter (the "klim" form); SST 1994 with
+vorticity production. The equations,
 constants and ambient values are those of design section 6. Rotation and curvature corrections are printed as side
 columns on F3 only. Each model uses its own published roughness condition on F5.
 
@@ -131,8 +150,9 @@ sink flow; the judge audits them before the first score.
 - **Not blind.** Our code had touched the data of 106 of the 108 rows before the benchmark existed. Every table says so.
 - **What was already known when this was written.**
   - SU2 slab results for all 59 F1 and F2 rows and all three models (branch `claude/b1d-su2-f1f2f6`, 2b86a5b). Under the
-    old rule the judge counts S-A 11, k-ω 0 and SST 3 of 59 passed; another 13 k-ω and 5 SST rows sit inside their band
-    but were not settled on the mesh.
+    old rule, taking each row alone, the judge counts S-A 11, k-ω 2 and SST 4 of 59 passed, with another 11 k-ω and 4 SST
+    rows inside their band but not settled on the mesh. (Requiring both walls of a case to settle: 11, 0 and 3, with 13
+    and 5.)
   - Supersonic SU2 values, seen by the coordinator in the helper's session and not committed.
   - Independent 1-D spectral values for S-A and k-ω, close to the forms used here, on 23 rows
     (`data/dedalus_wall1d/results.csv`).
@@ -160,12 +180,18 @@ sink flow; the judge audits them before the first score.
 3. **Bands.** All 108 are floors we chose; 92 primary papers were not read for a stated uncertainty. Whether to replace
    the floors by the sources' own uncertainties is the owner's decision, and it is settled before any reference model is
    scored, so that no band can be moved after seeing a score.
-4. **The four supersonic channel targets are wrong and must be replaced.** `rows.json` takes C_f from the header of each
-   source file. The friction computed from the same file's profile, 2τ_w/(ρ_b u_b²), is 1.28 times the header value for
-   CH15A, CH15B and CH15C and 0.71 times for CH3. The three pipe headers agree with their profiles within 0.1%, so the
-   two flows are now graded on different definitions. The channel header's definition is unknown (paper not read).
-   Proposed centres, on the pipe's definition: 0.00779, 0.00640, 0.00535 and 0.00700. Found by the 1-D solver helper
-   and recomputed by the coordinator on 2026-12-21. **No supersonic channel row may be scored until this is fixed in
-   `tools/b1d_rows.py` and judged.**
-5. **Range of Wilcox's roughness condition.** It is stated up to k_s⁺ of about 400; the Nikuradse rows go to about 3000.
+4. **Range of Wilcox's roughness condition.** It is stated up to k_s⁺ of about 400; the Nikuradse rows go to about 3000.
    The k-ω result there is an extrapolation and is labelled so.
+5. **Targets with no second route: 25 rows** (annulus 12, Corenflos 5, Cheng 2, sink flow 6). Their sources give one
+   number per quantity. They stand on the transcription alone and are marked so in every table.
+
+## 12. Targets corrected on 2026-12-21
+Found by the 1-D solver helper, the judge and the targets check, before any model was scored under this page.
+
+| Rows | Was | Now | Why |
+|---|---|---|---|
+| Supersonic channel, 4 | 0.00608, 0.00499, 0.00418, 0.00982 | 0.00779, 0.00640, 0.00535, 0.00700 | the file header's C_f does not match the file's own profile; its definition is not stated |
+| Supersonic channel and pipe, 7 (input) | Re_b as stated; pipe defined with ν_w | Re_b of the same profile, up to 1.7% lower; one definition | input and target now come from one source |
+| Open channel, Re_τ 994 | 20.25 | 20.11 | the file's flow rate (20139) disagrees with its profile and with the nominal 20000 |
+| Rough channel ΔU⁺, 2 | 7.57, 8.58 | 7.99, 8.90 | the reference is now measured the way a model is |
+| Couette-Poiseuille KKH, 3 (band) | 0.5% | 0.9%, 0.9%, 0.7% | the source's force balance and wall slopes disagree by that much |
