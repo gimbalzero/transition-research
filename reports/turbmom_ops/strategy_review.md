@@ -3,6 +3,23 @@
 Written by the coordinator at every second heartbeat ([lines.md](lines.md#strategy-review-reports-to-the-owner-unprompted)).
 Newest first. Each entry answers the five questions and ends in one recommendation.
 
+## 2026-12-21, about 00:50 UTC (twenty-second entry; covers 20:45 to now)
+
+1. **Movement.**
+   - The bar and held-out score are unchanged.
+   - Ladder v2 (owner decision): the machine-dependent wall-jet y_m/y_1/2 row is scored no value for every rule (judge GATE FROZEN WITH LIMITS). Both ladder logs now agree across machine classes, and the stale AVX2 reference is removed (4fe858d). Under v2, principle_lea's step 3 reads "does NOT beat" on both classes.
+   - Owner request: add genuinely 3-D mean flows so the paper walks 1-D, 2-D, 3-D, with baselines reproducing published solutions. Survey committed (1b84876): TMR 3-D bump (published SA/k-ω code-to-code numbers), then square/rectangular duct; Boeing 3-D bump, TMR supersonic duct, juncture flow later. The 3-D baselines helper's plan is FROZEN WITH LIMITS after three gates; its SU2 bump runs started 00:31 (a driver Re bug was found and the runs restarted; attempt 1 at CFL 50 diverged on three runs, so the frozen retry ladder is in use).
+   - D89 (principle-pt2q, coordinator, opus by the owner's yes) FROZEN at f521ae8: one added stress term c_q(ν_t/|S|)adj(S) that is exactly zero in every planar flow, with c_q = 1.88 fitted on the channel's cross-plane anisotropy (7 constants). Blind duct predictions (sign, and magnitude from three solves) against the Pirozzoli DNS. Judge UNSOUND, then SOUND WITH LIMITS; referee CONCUR WITH ADDITIONS. Exact by-products: no local function of ∇U can produce a skewed layer's stress lag (needs history or non-locality); anisotropy cannot carry free shear (D55 rev 2 stands).
+2. **Negatives in a row.** None new. D89's limits are honest negatives: the duct test cannot separate the rule from S-A-QCR (implied c_q 2.40), and the round jet moves under the new term.
+3. **Due for change.**
+   - Main CI: every push in this window cancelled the previous run (concurrency), so no main run completed since a81b1d5's pools; a0fc790 is running. The ladder step-3 machine drift is resolved by v2.
+   - v8 SU2 wall rows: S-A 3-D plate matches 2-D; k-ω ZPG 2-D G1 hit its 30000 cap unconverged and its G2 was refused by the plan (owner decision owed on a higher cap). 3-D short runs remain.
+   - principle-pt2 flat plate: SU2 G1 at 24k/30k iterations; G2 queued.
+4. **The frame.** The bar can move only through blind scoring with frozen constants: P87c (step, cylinder, NACA 4412) after the PT2 flat plate, and the separated family is the only place with room (each row 5 points; S-A and k-ω are 0/5 there). 3-D rows will be a new benchmark version and are expected to lower every column at first.
+5. **Recommendation.** Keep the order: PT2 flat plate → merge → P87c run (owner's go) → principle-pt2q implementation → duct. Decide the k-ω ZPG cap question in v8 (recommend: allow one rerun at 60000 iterations, declared before it runs, matching the pipe rows' cap).
+
+**Owner notice:** no rule has moved the bar or the held-out score for nine reviews. The owner has been told and has set the direction (2-D/3-D form, 3-D benchmark).
+
 ## 2026-12-20, about 20:45 UTC (twenty-first entry; covers 16:50 to now)
 
 1. **Movement.**
