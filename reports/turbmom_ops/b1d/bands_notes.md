@@ -1,14 +1,14 @@
-# B1D bands: reading notes (hand-written; the numbers are in bands_proposal.md and .json)
+# B1D bands: reading notes (hand-written; the numbers are in bands.md and .json)
 
 ## Result of the rule
-108 rows: band set by the source (a) 9, by a partial figure 2, by independent sources (b) 13, by the source against
-itself (c) 4, by the present floor 80. 18 rows have an independent source. Against `rows.json` as of SPEC draft 4, 14
-rows get wider and 14 narrower.
-c is read from `validation/turbmom_b1d_targets.log` (SPEC section 5): the largest difference over its "second" routes.
+108 rows: band set by the source (a) 6, by a partial figure 2, by independent sources (b) 16, by the source against
+itself (c) 4, by the present floor 80. 18 rows have an independent source.
+c is the row's own w_c, unrounded, computed in `tools/b1d_rows.py` for the four rows where it can set the band. For every
+other row `validation/turbmom_b1d_targets.py` checks that no second route differs by more than the band.
 The rough-channel window lines there are labelled "reading only" (another definition) and are not counted.
 
-**Two measures of b** are printed for the judge: the half range (the rule's words, and what `band` uses) and b2, the
-largest |corrected independent value - centre|. `band_with_max_difference` gives each row's band under b2.
+**b is the largest |corrected independent value - centre|** (`../judge/b1d_spec_draft4_gate.md`, ruling 1). The half
+range, the rule's first wording, is printed beside it and not used. The judge upheld every primary reading below.
 
 ## Open readings (none chosen silently; every alternative band is in the tables)
 | Rows | Primary reading used | Other readings |
@@ -16,12 +16,11 @@ largest |corrected independent value - centre|. `band_with_max_difference` gives
 | pipe U_b+ (6) | Pirozzoli 2024 states no uncertainty of U_b+ or C_f; its "well below 1%" is a box and grid sensitivity of one-point statistics: recorded, not w_i | (i) w_i = 1% (bands 1%, loosens 6 rows); (ii) transfer the 2021 paper's 0.3% on C_f (same code, other runs) |
 | channel Re_tau 2004 | the 1% split-half difference of "one-point statistics" is not a statement on U_b | partial 1% x 2 = 2% |
 | open channel (6) | "at most 0.3%" (no level) is doubled | taken as 95% |
-| Superpipe (6) | +-1.1% (no level) is doubled: 2.2% | taken as 95%: 1.1%, below the old floor of 2% |
+| Superpipe (6) | +-1.1% (no level) is doubled: 2.2%. The row's own paper agrees (McKeon et al. 2004, J. Fluid Mech. 501, p. 142: "The experimental errors for U and U+ were estimated to be about +-0.3% and +-0.57%, respectively", no level) | taken as 95%: 1.1%, below the old floor of 2% |
 | Couette Re 1033, 1975 | standard error 0.1% is the uncertainty of the mean | standard deviation 0.4% of the data: C_f 1.6% |
 | rough channel dU+ (2) | "+-5% accuracy" in minimal channels (no level) is doubled: 0.80, 0.89 | 5% as stated (0.40, 0.44); the 99% realisation interval 0.31; sampling only |
 | CPQS Re_tau (C3000a, C6000a/b) | codes A, B, C of the paper impose the same pressure gradient, which fixes Re_tau by the force balance: not independent evidence; floor | count them: bands of 0 to 0.08% |
 | annulus alpha 0.5 | Wang case 2 (R_b 4900) is 2.2% from the row's R_b 5010: excluded | at the nominal R_b 5000 it is 2.0% and would count |
-| all of part b | "half the range" includes the row's own value | independent values only: with one of them the range is zero |
 
 ## Choices made in applying part b
 - The parameter is the row's input: Re_tau for channel, Re_b for pipe and open channel, Re_c for Couette, R_b and
@@ -46,7 +45,7 @@ largest |corrected independent value - centre|. `band_with_max_difference` gives
 
 ## Papers
 Read or text-searched for this proposal (open copies; PDFs stay in the gitignored data/sources/): the sources of the
-quote table in bands_proposal.md. "Text searched" there means the statement of absence rests on a text search plus the
+quote table in bands.md. "Text searched" there means the statement of absence rests on a text search plus the
 numerics section, not on a full reading.
 
 Not obtained (primary): Kuroda et al. 1993; Corenflos 1993 (both ERCOFTAC case pages are now read and state no

@@ -6,4 +6,4 @@ the Pirozzoli open-channel rows.
 
 `yao2022_table1.csv`: table 1 (p. A19-3), transcribed by hand. Re_b = U_b h / nu, h the depth; so U_b+ = Re_b/Re_tau.
 Re_tau is printed as an integer (half a digit is 0.27% at 182, 0.05% at 1004). Used by
-`validation/turbmom_b1d_bands.py`. The PDF is not redistributed.
+`tools/b1d_bands.py`. The PDF is not redistributed.

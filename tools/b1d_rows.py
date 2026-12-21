@@ -12,8 +12,8 @@ Thinning (design section 3): step 1 exclusions, step 2 duplicates (first in file
 all, step 4 two parameters (10% groups on the input Re, most distinct q, tie larger Re, equal q keeps larger Re),
 step 5 one parameter (6 targets, log-spaced when every p > 0, nearest unused, ascending, tie smaller p; fewer
 candidates than targets keeps all, N3).
-Bands: w = max(w_i, w_ii, w_iii, w_c); floors w_iii per quantity with amendment 1 (A1.2); w_c is the source's
-disagreement with itself (SPEC section 5).  SPEC section 11 item 3 replaces this rule once its bands are judged.
+Bands: SPEC section 5, set by tools/b1d_bands.py (w_i source, w_ii independent sources, w_c own data, w_iii floor of
+amendment 1, A1.2).
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = ROOT / "reports" / "turbmom_ops" / "b1d" / "rows.json"
-sys.path.insert(0, str(ROOT / "src"))
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 from turbmom import data as D  # noqa: E402  (profile readers shared with the scorecard)
 
 NMAX = 6
@@ -1094,13 +1094,15 @@ def run():
 
 def build_doc():
     rows, thin_logs, pools = run()
+    import b1d_bands
+    b1d_bands.apply(rows)                 # SPEC section 5: the bands; band() above still chooses the centre
     flows = {}
     for r in rows:
         f = flows.setdefault(r["flow"], dict(family=r["family"], row_source_directories=FLOWS[r["flow"]]["dirs"],
                                               band_only_directories=FLOWS[r["flow"]]["band_only"], quantities={}))
         f["quantities"].setdefault(r["quantity_group"], []).append(r["row_id"])
     doc = dict(
-        version="B1D rows, 2026-12-21, after the targets check (validation/turbmom_b1d_targets.py)",
+        version="B1D rows, 2026-12-21, bands as judged (judge/b1d_spec_draft4_gate.md)",
         design=DESIGN,
         scope_out=["F7 free shear: no rows (own gated plan)", "F5 transitional roughness: no rows (own gated plan)",
                    "F9 homogeneous shear etc.: reported, not rows"],

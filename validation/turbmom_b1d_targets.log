@@ -1,22 +1,22 @@
 == pipe, Superpipe, open channel: bulk velocity from the profile ==
   pipe.Ub.Re496                                    centre 17.151     second 17.15      diff   -0.01% band  0.5% ok  [profile integral]
-  pipe.Ub.Re1132                                   centre 19.431     second 19.444     diff   +0.07% band  0.5% ok  [profile integral]
-  pipe.Ub.Re1972                                   centre 20.918     second 20.917     diff   -0.00% band  0.5% ok  [profile integral]
+  pipe.Ub.Re1132                                   centre 19.431     second 19.444     diff   +0.07% band  0.9% ok  [profile integral]
+  pipe.Ub.Re1972                                   centre 20.918     second 20.917     diff   -0.00% band  0.9% ok  [profile integral]
   pipe.Ub.Re3027                                   centre 21.967     second 21.966     diff   -0.00% band  0.5% ok  [profile integral]
   pipe.Ub.Re6008                                   centre 23.719     second 23.699     diff   -0.08% band  0.5% ok  [profile integral]
   pipe.Ub.Re12055                                  centre 25.385     second 25.384     diff   -0.00% band  0.5% ok  [profile integral]
-  superpipe.lambda.4af                             centre 0.019277   second 0.0193     diff   +0.12% band  2.0% ok  [profile integral, log fill below the first point]
-  superpipe.lambda.8f                              centre 0.015255   second 0.015306   diff   +0.33% band  2.0% ok  [profile integral, log fill below the first point]
-  superpipe.lambda.11f                             centre 0.013223   second 0.013247   diff   +0.18% band  2.0% ok  [profile integral, log fill below the first point]
-  superpipe.lambda.14f                             centre 0.011283   second 0.011304   diff   +0.19% band  2.0% ok  [profile integral, log fill below the first point]
-  superpipe.lambda.18f                             centre 0.0093998  second 0.0093999  diff   +0.00% band  2.0% ok  [profile integral, log fill below the first point]
-  superpipe.lambda.21f                             centre 0.0082588  second 0.0082602  diff   +0.02% band  2.0% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.4af                             centre 0.019277   second 0.0193     diff   +0.12% band  2.2% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.8f                              centre 0.015255   second 0.015306   diff   +0.33% band  2.2% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.11f                             centre 0.013223   second 0.013247   diff   +0.18% band  3.2% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.14f                             centre 0.011283   second 0.011304   diff   +0.19% band  3.9% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.18f                             centre 0.0093998  second 0.0093999  diff   +0.00% band  5.5% ok  [profile integral, log fill below the first point]
+  superpipe.lambda.21f                             centre 0.0082588  second 0.0082602  diff   +0.02% band  5.5% ok  [profile integral, log fill below the first point]
   open_channel.Ub.Re181                            centre 15.774     second 15.771     diff   -0.02% band  0.5% ok  [profile integral]
-  open_channel.Ub.Re541                            centre 18.499     second 18.498     diff   -0.01% band  0.5% ok  [profile integral]
-  open_channel.Ub.Re994                            centre 20.111     second 20.111     diff   +0.00% band  0.5% ok  [profile integral]
-  open_channel.Ub.Re1996                           centre 21.871     second 21.87      diff   -0.00% band  0.5% ok  [profile integral]
-  open_channel.Ub.Re3009                           centre 22.799     second 22.798     diff   -0.00% band  0.5% ok  [profile integral]
-  open_channel.Ub.Re6010                           centre 24.625     second 24.625     diff   -0.00% band  0.5% ok  [profile integral]
+  open_channel.Ub.Re541                            centre 18.499     second 18.498     diff   -0.01% band  1.2% ok  [profile integral]
+  open_channel.Ub.Re994                            centre 20.111     second 20.111     diff   +0.00% band  1.0% ok  [profile integral]
+  open_channel.Ub.Re1996                           centre 21.871     second 21.87      diff   -0.00% band  0.9% ok  [profile integral]
+  open_channel.Ub.Re3009                           centre 22.799     second 22.798     diff   -0.00% band  0.3% ok  [profile integral]
+  open_channel.Ub.Re6010                           centre 24.625     second 24.625     diff   -0.00% band  0.3% ok  [profile integral]
 
 == channel, Couette: the centre is itself a profile integral or limit; the wall slope must be 1 in wall units ==
   channel.Ub.Re186                                 U+/y+ below y+ = 1: 0.9987   last y/h 1.0000
@@ -64,9 +64,9 @@
 == rotating pipe: lambda = 32 (Re_tau/Re_b)^2 ==
   rotating_pipe.lambda.Re0_3020.16.N0.25.case31    centre 0.01439    second 0.01439    diff   -0.00% band  1.0% ok  [Re_tau and Re_b of the file]
   rotating_pipe.lambda.Re0_3020.16.N0.5.case32     centre 0.0121     second 0.0121     diff   -0.00% band  1.0% ok  [Re_tau and Re_b of the file]
-  rotating_pipe.lambda.Re0_3020.16.N1.case33       centre 0.0093645  second 0.0093645  diff   -0.00% band  1.0% ok  [Re_tau and Re_b of the file]
+  rotating_pipe.lambda.Re0_3020.16.N1.case33       centre 0.0093645  second 0.0093645  diff   -0.00% band  1.1% ok  [Re_tau and Re_b of the file]
   rotating_pipe.lambda.Re0_3020.16.N2.case34       centre 0.0064135  second 0.0064135  diff   -0.00% band  1.0% ok  [Re_tau and Re_b of the file]
-  rotating_pipe.lambda.Re0_3020.16.N4.case35       centre 0.0052243  second 0.0052243  diff   -0.00% band  1.0% ok  [Re_tau and Re_b of the file]
+  rotating_pipe.lambda.Re0_3020.16.N4.case35       centre 0.0052243  second 0.0052243  diff   -0.00% band  1.5% ok  [Re_tau and Re_b of the file]
 
 == curved channel: wall slope of the mean velocity ==
   curved_channel.Cf_convex.R10.Re87000             centre 0.0030905  second 0.0030904  diff   -0.00% band  1.0% ok  [first-cell slope]

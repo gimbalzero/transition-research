@@ -1,11 +1,13 @@
 # The 1-D benchmark (B1D): specification
 
-**Status: draft 4, 2026-12-21** (answers `../judge/b1d_spec_draft3_gate.md`, NOT FROZEN; the bands and two families of
-rows are still open, section 11). This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
-to run it, and no 2-D or 3-D result can change a score in it. Once frozen it governs; `../benchmark_1d_design.md` keeps
+**Status: the 108 wall-bounded rows are FROZEN WITH LIMITS, 2026-12-21** (`../judge/b1d_spec_draft4_gate.md`; limits in
+section 13). Free shear (F7) and transitional roughness are not frozen (section 11). No model has been scored.
+
+This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
+to run it, and no 2-D or 3-D result can change a score in it. It governs; `../benchmark_1d_design.md` keeps
 the history, the reasons and the judge's answers. For the 1-D set this page replaces design sections 4.3, 7, 9, A1.1,
-A1.3, A2.1-A2.4, 19 (N1) and 20. It keeps sections 4.1 (with the Re_τ and u_τ floors of
-A1.2: 0.5% for simulations, 1% for experiments), 4.2, 5 and 6, and section 19 N2, except where it says otherwise below. The parked 2-D and 3-D work is in
+A1.3, A2.1-A2.4, 19 (N1) and 20. It keeps section 4.1 for the choice of centres and for the
+floors only (with the Re_τ and u_τ floors of A1.2: 0.5% for simulations, 1% for experiments), and sections 4.2, 5 and 6, and section 19 N2, except where it says otherwise below. The parked 2-D and 3-D work is in
 [`../parked_2d_3d/README.md`](../parked_2d_3d/README.md).
 
 ## 1. Purpose
@@ -44,8 +46,7 @@ boundary layers, the plane wall jet and the jet in co-flow in the 2-D set.
 | F8 accelerating layer | sink flow | 6 | Re_θ (3), H (3) | ready |
 
 "Ready" means the rows exist in [`rows.json`](rows.json) (108 rows, 82 distinct cases, rebuilt by
-`tools/b1d_rows.py --check`). The judge froze the list with limits; 16 of its rows were corrected afterwards (section 12),
-and no band is frozen (section 11). It does not mean that any model has been scored.
+`tools/b1d_rows.py --check`) and are frozen with their bands. It does not mean that any model has been scored.
 
 **Reported, never scored:** homogeneous shear, strain and rotation, and isotropic decay (ordinary differential
 equations in time).
@@ -106,13 +107,32 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   a gap in SU2 and no longer applies.
 
 ## 5. Pass or fail
-- **Centre and band** (w) come from `rows.json`, by the rule of design section 4.1. They are frozen, with the owner's
-  decision on section 11 item 3 recorded, before any model is scored under this page.
+- **Centre and band** (w) come from `rows.json`. Both are frozen before any model is scored under this page.
+- **The band is the largest of three parts** (owner's decision of 2026-12-21; `tools/b1d_bands.py`; every part of every
+  row is in [`bands.md`](bands.md)):
+  - **a. The source's own uncertainty, w_i.** Taken from the primary source, with page and wording. Stated at 95%: used
+    as is. Stated as a standard deviation, or as ± with no level: doubled. Carried to the row's quantity by the
+    quantity's definition (for example, C_f ∝ u_τ² at fixed flow rate).
+  - **b. Independent sources, w_ii.** The largest difference between the centre and any independent reference (another
+    group and another code or facility) within 2% of the row's parameter. A difference in the parameter itself is first
+    removed with the flow's own trend in the data, and the correction is printed. (The first wording said half the range.
+    With one independent reference that puts the reference outside the band by construction, so the judge ruled for the
+    largest difference. Where the centre is the mid-range, as design section 4.1 sets for spreading rates, the two are
+    the same.)
+  - **c. The source against itself, w_c**, below.
+  - **The floor** of design section 4.1 is used only when neither a nor b exists.
+  - **Partial uncertainties.** A figure that covers only statistical sampling leaves out grid, box size and calibration.
+    The band is then the largest of it, b, c and the floor.
+  - A band wider than 25% of its centre is flagged. A band narrower than 0.2% is printed with a warning, because the
+    solver check is 0.1%.
+  - Today a sets 6 bands, a partial figure 2, b 16, c 4 and the floor 80.
+  - Superpipe: the row's paper gives U⁺ ±0.57% (p. 142) and the 2005 paper gives λ ±1.1% (p. 434), neither with a level.
+    Both are therefore doubled, to 2.2% on λ.
 - **Every centre is checked against its own data** by a second route wherever the data allow
   (`validation/turbmom_b1d_targets.py`).
 - **A source against itself (w_c).** For a row, w_c is the largest difference between its centre and any value the source's
-  own other numbers imply for it, over **all** the routes that script prints for the row. Where it exceeds the band, the
-  band widens to it. A reference cannot be sharper than it is consistent with itself. Today this sets four bands:
+  own other numbers imply for it, over **all** the routes that script prints for the row. Where it exceeds the other parts, it
+  sets the band. A reference cannot be sharper than it is consistent with itself. Today this sets four bands:
 
 | Row | w_c | Route that sets it |
 |---|---|---|
@@ -179,6 +199,18 @@ sink flow; the judge audits them before the first score.
   - Independent 1-D spectral values for S-A and k-ω, close to the forms used here, on 23 rows
     (`data/dedalus_wall1d/results.csv`).
   - The old benchmark's results for S-A, k-ω and our rule.
+- **The band rule moves known results, mostly in favour of the reference models.** The bands were set with model results
+  already in the repository, so they are not blind. The judge compared them with the SU2 values (a0a6629, finest mesh):
+  - Against the floor-first bands of draft 4, S-A gains the open channel at Re_τ 541 (−0.60%) and Superpipe 4af (+2.01%);
+    k-ω gains the channel at 2004 (+0.75%) and Superpipe 21f (−5.49%, band 5.50%), and loses the open channel at 6010
+    (+0.40%, band 0.3%).
+  - Reading b as the largest difference instead of half the range lets in, for S-A, the annulus α = 0.99 (inner −0.86%,
+    outer −0.92%) and the open channel at 541; for k-ω, the channel at 2004, the pipe at 1132 (−0.50%) and 1972 (−0.48%),
+    and Superpipe 21f; for SST, none. The three k-ω channel and pipe values are not settled on the mesh. In the spectral
+    values it lets in S-A on the open channel at 541, and k-ω on the channel at 4179 and the open channel at 541, 994 and
+    1996. It pushes none out.
+  - Doubling the Superpipe figure matters for four known values: 4af S-A +2.01%, k-ω −1.95% and SST +1.34%, and 8f S-A
+    +1.97%, pass at 2.2% and would fail had the 1.1% been a 95% figure (bands 1.1% and 1.4%).
 - **Effect of scoring in 1-D, stated in advance.** It turns k-ω rows from fail (unsettled mesh) to a real verdict. The
   spectral values put at least 7 of them inside the band. This helps a reference model, not our rule.
 - **Not comparable** with scores from SU2 or from benchmark v7.
@@ -199,27 +231,8 @@ sink flow; the judge audits them before the first score.
 ## 11. Open before the freeze
 1. **Free-shear rows (F7).** Definitions, sources and bands for the seven similarity cases.
 2. **Transitional-roughness rows (F5).**
-3. **Bands: decided by the owner on 2026-12-21; the reading is in progress.** The rule below was written before any
-   paper was read for it. It replaces the floor-first rule of design section 4.1. No row may be scored until the bands
-   built with it are judged.
-   - **a. The source's own uncertainty, w_i.** Taken from the primary source, with page and wording. Stated at 95%: used
-     as is. Stated as a standard deviation, or as ± with no level: doubled. Carried to the row's quantity by the
-     quantity's definition (for example, C_f ∝ u_τ² at fixed flow rate).
-   - **b. Independent sources, w_ii.** Half the range over independent references (another group and another code or
-     facility) within 2% of the row's parameter. A difference in the parameter itself is first removed with the flow's
-     own trend in the data, and the correction is printed.
-   - **c. The source against itself, w_c.** As in section 5.
-   - **The band is the largest of a, b and c.** The present floor is used only when neither a nor b exists.
-   - **Partial uncertainties.** A figure that covers only statistical sampling is not the uncertainty of the value: it
-     leaves out grid, box size and calibration. It is recorded, and the band is then the largest of it, b, c and the floor.
-   - A band wider than 25% of its centre is flagged. A band narrower than 0.2% is printed with a warning, because the
-     solver check is 0.1%.
-   - **Open question for the judge, raised before looking at its effect on any model.** Part b takes *half* the range while
-     the centre stays at the row's own value. With one independent reference, that reference then lies outside the band by
-     construction: a second good simulation would fail the row. Part c already uses the full difference from the centre.
-     The proposal is to do the same in b: the largest difference between the centre and any corrected independent value.
-     Until it is judged, both are printed and neither is in force.
-   - Each row records which of a, b, c or the floor set its band. Papers that could not be obtained are listed.
+3. **Bands: closed for the 108 rows** (rule in section 5, judged in `../judge/b1d_spec_draft4_gate.md`). Still wanted:
+   primary papers that could not be obtained (listed in [`bands_notes.md`](bands_notes.md)); their rows stand on the floor.
 4. **Range of Wilcox's roughness condition.** It is stated up to k_s⁺ of about 400; the Nikuradse rows go to about 3000.
    The k-ω result there is an extrapolation and is labelled so.
 5. **How well each centre is checked.** Only the first line is a check of the scored number by another route:
@@ -250,3 +263,16 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Supersonic channel, 4 (setting) | Pr 0.71, assumed | 0.72 | stated in Modesti & Pirozzoli 2016, section 2 |
 | Couette, Re_τ 509 (input) | Re_c 10133 | 10000 | the target is Lee & Moser's; the input was another simulation's (0.28% in C_f) |
 | Injection and suction, 2 (input) | V/U_m 0.0034 | 0.003443 | the source's rounded number replaced by its own V/u_τ, Re_τ and Re_m |
+
+## 13. Limits of the freeze
+Every table of results on these rows repeats the ones that apply.
+- 80 of the 108 bands are the chosen floor, not a measured uncertainty.
+- Neither the rows nor the bands were set blind (section 9).
+- Couette-Poiseuille KKH CP2: its two walls are not independent tests. A rule that obeys the force balance passes both
+  only if its fixed wall lands between 0 and +0.91%.
+- Superpipe 18f and 21f (±5.5%) separate models poorly, and their independent evidence lies on the low side only.
+- Open channel at Re_τ 3009 and 6010: 0.3% is probably too tight, because independent simulations of this flow at lower
+  Re_τ differ from this source by 0.5 to 1.2%.
+- 25 centres have no second route and 13 more are checked only indirectly (section 11 item 5).
+- Results may be called "converged 1-D scores on the wall-bounded 1-D rows". They say nothing yet about free shear or
+  transitional roughness, and are not comparable with SU2 or v7 scores.
