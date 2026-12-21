@@ -1148,3 +1148,19 @@ operator form, from memory), and the data sources of every flow screened (their 
 |---|---|---|---|---|
 | KosloffTalEzer1993 | Kosloff, D. & Tal-Ezer, H. (1993). A modified Chebyshev pseudospectral method with an O(N⁻¹) time step restriction. J. Comput. Phys. 104, 457–469 | 10.1006/jcph.1993.1044 | sketches/i27_screen (grid map, from memory) | wanted |
 | Howard1961 | Howard, L. N. (1961). Note on a paper of John W. Miles. J. Fluid Mech. 10, 509–512 | 10.1017/S0022112061000317 | sketches/i27_screen (semicircle filter on eigenvalues, from memory) | wanted |
+
+## 1-D benchmark free-shear and transitional-roughness rows (added 2026-12-21, branch claude/b1d-rows-freeshear)
+
+Papers already listed above and used here: AGARD1998, Barros2018, Birch1973, Busse2017, Chan2015, Gutmark1976,
+Hussein1994, Johansson2003, MacDonald2016, Mehta1991, Moser1998, Oster1982, Stanley2002, Thakkar2018, Weygandt1989,
+Wygnanski1969, Wygnanski1970, Wygnanski1986, Yang2022, Bell1990. The values below were **not** read in the original:
+each is quoted from a compilation that was read.
+
+| Key | Citation | Read through | Used for | PDF |
+|---|---|---|---|---|
+| Ramaprian1985jet | Ramaprian & Chandrasekhara (1985), plane jet, J. Fluids Eng. 107 | Stanley2002 table 2 | data/free_shear_spreading | wanted |
+| Browne1983jet | Browne et al. (1983), plane jet | Stanley2002 table 2 | data/free_shear_spreading | wanted |
+| ThomasChu1989 | Thomas & Chu (1989), plane jet | Stanley2002 table 2 | data/free_shear_spreading | wanted |
+| HussainClark1977 | Hussain & Clark (1977), plane jet | Stanley2002 table 2 | data/free_shear_spreading | wanted |
+| Panchapakesan1993 | Panchapakesan & Lumley (1993), round jet, J. Fluid Mech. 246 | Hussein1994 | data/free_shear_spreading | wanted |
+| ShearCompiled1973 | Tollmien 1926, Cordes 1937, Reichardt 1942, Liepmann & Laufer 1947, Crane 1957, Maydew & Reed 1963, Mills 1968, Spencer 1970, Spencer & Jones 1971, Batt et al. 1970, Johnson 1971, Sabin 1963, Seban & Back 1962, Yule 1972 (mixing-layer Goertler parameters) | Birch1973 tables 1-2 | data/free_shear_spreading | wanted |

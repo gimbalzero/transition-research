@@ -1,0 +1,43 @@
+flow,group,ref,kind,x,admitted,where,reason
+plane_jet,Wygnanski-Gutmark,GutmarkWygnanski1976,S,0.100,1,"AGARD SHL31 header; Stanley 2002 table 2 p.389",experiment
+plane_jet,Ramaprian,RamaprianChandrasekhara1985,S,0.110,1,"Stanley 2002 table 2 p.389",experiment
+plane_jet,Antonia,Browne1983,S,0.104,1,"Stanley 2002 table 2 p.389",experiment (Stanley: documents the near field well)
+plane_jet,Thomas,ThomasChu1989,S,0.110,1,"Stanley 2002 table 2 p.389",experiment (ThomasPrakash1991 same group and value)
+plane_jet,HussainClark,HussainClark1977,S,0.118,1,"Stanley 2002 table 2 p.389",experiment
+plane_jet,Stanley,Stanley2002,S,0.092,1,"Stanley 2002 table 2 p.389 and section 7",spatial DNS; fit x/h 6-12; authors say approximately self-similar
+round_jet,George,HusseinCappGeorge1994,S,0.094,1,"JFM 258 p.44; AGARD SHL30 header",LDA and flying hot wire
+round_jet,George,HCG_stationary_wire,S,0.102,0,"JFM 258 p.44",same group; the authors show it is biased (cross-flow and rectification errors)
+round_jet,Lumley,PanchapakesanLumley1993,S,0.096,1,"quoted in HCG 1994 p.66-67",moving hot wire
+round_jet,WygnanskiFiedler,WygnanskiFiedler1969,S,0.086,1,"quoted in HCG 1994 p.44",kept by the independence rule; HCG p.47 call it unreliable (enclosure)
+plane_wake,Illinois,MoserRogersEwing1998_unforced,S,0.060,1,"TAM829 section 3.2: beta=0.12, S=beta/2",temporal DNS; exact small-deficit conversion
+plane_wake,Illinois,MoserRogersEwing1998_weak,S,0.105,0,"TAM829 section 3.2: beta=0.21",forced (added 2-D disturbances)
+plane_wake,Mehta,WeygandtMehta1989,S_WM,,1,"JIAA TR-95 figs 3-4 (stations_mean.dat)",flat plate; computed from the stations
+plane_wake,Wygnanski,WCM1986_table2,S_W,,1,"JFM 168 table 2 (table2.csv)",every unforced generator; forced rows excluded
+round_wake,George,JohanssonGeorgeGourlay2003_disk,S,0.679,1,"Phys. Fluids 15 (thesis paper 5); S=1.375a/(3b)",disk wake
+round_wake,George,JohanssonGeorgeGourlay2003_DNS,S,0.267,1,"same paper",temporal DNS; exact small-deficit conversion
+mixing_r0,Tollmien,Tollmien1926,sigma0,11.8,0,"Birch & Eggers 1973 table 1 p.29",only one profile used
+mixing_r0,Cordes,Cordes1937,sigma0,12.0,1,"Birch & Eggers 1973 table 1 p.29",
+mixing_r0,Reichardt,Reichardt1942,sigma0,13.5,0,"Birch & Eggers 1973 table 1 p.29",B&E: very high value
+mixing_r0,LiepmannLaufer,LiepmannLaufer1947_a,sigma0,11.0,1,"Birch & Eggers 1973 table 1 p.29",
+mixing_r0,LiepmannLaufer,LiepmannLaufer1947_b,sigma0,12.0,1,"Birch & Eggers 1973 table 1 p.29",
+mixing_r0,Crane,Crane1957,sigma0,12.7,1,"Birch & Eggers 1973 table 1 p.29",B&E: rather limited data
+mixing_r0,MaydewReed,MaydewReed1963_a,sigma0,10.5,1,"Birch & Eggers 1973 table 1 p.29",
+mixing_r0,MaydewReed,MaydewReed1963_b,sigma0,10.8,1,"Birch & Eggers 1973 table 1 p.29",
+mixing_r0,MaydewReed,MaydewReed1963_c,sigma0,11.0,1,"Birch & Eggers 1973 table 1 p.29",
+mixing_r0,Mills,Mills1968,sigma0,10.0,0,"Birch & Eggers 1973 table 1 p.29",R_x below 4e5
+mixing_r0,Wygnanski,WygnanskiFiedler1970,sigma0,9.0,1,"Birch & Eggers 1973 table 1 p.29",
+mixing_r0,Spencer,Spencer1970,sigma0,11.0,1,"Birch & Eggers 1973 table 1 p.29",B&E: appears to be best data available
+mixing_r0,Batt,BattKubotaLaufer1970_lam,sigma0,12.0,1,"Birch & Eggers 1973 table 1 p.29",laminar initial layer
+mixing_r0,Batt,BattKubotaLaufer1970_trip,sigma0,9.0,1,"Birch & Eggers 1973 table 1 p.29",tripped
+mixing_r0,Johnson,Johnson1971,sigma0,9.0,0,"Birch & Eggers 1973 table 1 p.29",B&E: very low R_x
+mixing_r06,Spencer,SpencerJones1971_r0.61,sigma,50.4,1,"Birch & Eggers 1973 table 2 p.30",r=0.61 (within 2%); R_x 2.6e6
+mixing_r06,Yule,Yule1972_r0.6,sigma,36,1,"Birch & Eggers 1973 table 2 p.30",R_x 8e5
+mixing_r06,Wygnanski,OsterWygnanski1982,theta_fit,,1,"AGARD SHL03 c16 (theta) and c29 (profile)",fit to all eight stations
+mixing_r06,Mehta,BellMehta1990_untripped,delta_fit,0.023160,1,"AGARD SHL01 C05 dashed line; profile C01",
+mixing_r06,Mehta,BellMehta1990_tripped,delta_fit,0.018520,1,"AGARD SHL01 C05 dashed line; profile C03",
+mixing_r06,Mehta,Mehta1991_r0.6,delta_fit,0.023469,1,"AGARD SHL02 C06 dashed line; profile C02",
+mixing_r06,Sabin,Sabin1963,sigma,47,0,"Birch & Eggers 1973 table 2 p.30",R_x 2.3e5
+mixing_r06,Mills,Mills1968_r0.6,sigma,25.5,0,"Birch & Eggers 1973 table 2 p.30",R_x below 4e5
+mixing_r06,Johnson,Johnson1971_r0.6,sigma,25.2,0,"Birch & Eggers 1973 table 2 p.30",R_x 1.3e5
+mixing_r06,SebanBack,SebanBack1962_r0.6,sigma,27.9,0,"Birch & Eggers 1973 table 2 p.30",R_x 9e4
+mixing_r09,Mehta,Mehta1991_r0.9,delta_fit,,1,"AGARD SHL02 C06 r=0.9; profile C05",splitter-plate wake; author: not self-similar
