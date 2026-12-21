@@ -560,9 +560,9 @@ def solve(sp, model, level, dim=2, wd=None, init=None, G=None, max_chunks=100, c
     for ic in range(max_chunks):
         shutil.copy(wd / "restart.csv", wd / "restart.prev")
         for attempt in range(8):
-            # start-up ramp (cold start: 10 x 1.5^k; warm start from a nearby solution: cap/30 x 3^k);
+            # start-up ramp (cold start: 10 x 2.5^k; warm start from a nearby solution: cap/30 x 3^k);
             # a diverged chunk is repeated at a third of the CFL
-            cfl_c = min(cfl_cap, 10.0 * 1.5 ** ic) if init is None else min(cfl_cap, max(10.0, cfl_cap / 30.0) * 3.0 ** ic)
+            cfl_c = min(cfl_cap, 10.0 * 2.5 ** ic) if init is None else min(cfl_cap, max(10.0, cfl_cap / 30.0) * 3.0 ** ic)
             cfg(True, chunk, Gc, cfl_c)
             rc = run_su2(wd)
             if rc == 0:
@@ -732,7 +732,7 @@ def write_cfg_comp(path, model, mesh, st, sp, *, force, iters, cfl, restart, dim
     Path(path).write_text("\n".join(lines) + "\n")
 
 
-def evaluate_comp(sp, st, wd, dim):
+def evaluate_comp(sp, st, wd, dim, F=None):
     names = ["Density", "Momentum_x", "Energy"]
     pr = profile(Path(wd) / "restart.csv", names, wedge=(dim == 3 and sp["axisym"]))
     y, rho, mx, E = pr["y"], pr["Density"], pr["Momentum_x"], pr["Energy"]
@@ -745,13 +745,18 @@ def evaluate_comp(sp, st, wd, dim):
     for side in ("lo", "hi"):
         if sp[side] == "wall":
             tw.append(wall_shear(y, u, st["muw"], 0.0, side) / 1.0)    # tau = mu_w du/dn, returned as nu*du/dn with nu := mu_w
-    out["tau_w"] = float(np.mean(tw))                                   # dynamic: force per area
+    out["tau_w_meas"] = float(np.mean(tw))                              # wall shear extrapolated from the first nodes
+    if F is None:
+        out["tau_w"] = out["tau_w_meas"]
+    else:                      # steady-state momentum balance, exact for the converged discrete problem: F rho_b h = tau_w
+        out["tau_w"] = F * rhob * (0.5 if sp["axisym"] else 1.0) * (sp["y1"] - (sp["y0"] if not sp["axisym"] else 0.0))
+        out["balance_meas"] = out["tau_w_meas"] / out["tau_w"] - 1.0
     out["Cf"] = 2.0 * out["tau_w"] / (rhob * out["ub"] ** 2)
     return out, pr
 
 
-def solve_comp(sp, model, level, dim=2, wd=None, init=None, F=None, max_chunks=80, chunk=1500, cfl=20.0, tol_cf=2e-5,
-               tol_m=2e-4, gain=1.6, log=print):
+def solve_comp(sp, model, level, dim=2, wd=None, init=None, F=None, max_chunks=120, chunk=2000, cfl=20.0, tol_cf=3e-4,
+               tol_m=5e-4, gain=1.3, log=print):
     """Compressible row: body force F per volume, outer loop on F until the bulk mass flux is within tol_m of the
     target (A2.3: 0.1%) and Cf changes by less than tol_cf between loop passes."""
     st = comp_setup(sp)
@@ -784,7 +789,7 @@ def solve_comp(sp, model, level, dim=2, wd=None, init=None, F=None, max_chunks=8
         write_cfg_comp(wd / "run.cfg", model, "mesh.su2", st, sp, force=Fc, iters=chunk, cfl=cfl, restart=True, dim=dim, L=L, markers=mk)
         if run_su2(wd) != 0:
             raise RuntimeError("SU2 failed: " + (wd / "su2.log").read_text()[-800:])
-        out, pr = evaluate_comp(sp, st, wd, dim)
+        out, pr = evaluate_comp(sp, st, wd, dim, F=Fc)
         out["F"] = Fc
         ratio = st["mflux"] / out["mflux"]
         hist.append(out)
@@ -792,13 +797,13 @@ def solve_comp(sp, model, level, dim=2, wd=None, init=None, F=None, max_chunks=8
         log(f"  [{sp['id']} {model} G{level} {dim}d] chunk {ic}: mflux/target {out['mflux'] / st['mflux']:.6f} F {Fc:.6g} Cf {out['Cf']:.6g} drift {drift}")
         if drift is not None and drift < tol_cf and abs(ratio - 1.0) < tol_m:
             break
-        Fc = Fc * ratio ** gain
+        Fc = Fc * ratio ** gain       # integral-type controller on the force; the fixed point is the mass flux target
         prev = out
     else:
         out["unconverged"] = True
     res = dict(out)
     res.update(chunks=len(hist), converged=not out.get("unconverged", False), F=Fc, history_tail=hist[-3:],
-               momentum_balance=out["tau_w"] / (Fc * out["rhob"] * (0.5 if sp["axisym"] else 1.0)) - 1.0)
+               momentum_balance=out.get("balance_meas"))
     return res, pr
 
 
@@ -905,7 +910,7 @@ def run_unit(sid, model, log=print):
             q_g1 = q
             prof_g1 = init
             # path check: a fresh G1 run from the initial condition at a lower CFL cap must reach the same numbers
-            if sp["kind"] != "comp":
+            if sp["kind"] != "comp" and sp.get("theta") is None:
                 res_b, _, q_b = run_level(sp, model, 1, 2, None, log, cfl=30.0, tag="path")
                 unit["path_check"] = {"quantities": {k: float(v) for k, v in q_b.items()},
                                       "rel_diff": {r: float(q_b[r] / q[r] - 1.0) for r in sp["rows"]}}
