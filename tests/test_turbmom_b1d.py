@@ -8,6 +8,8 @@ import pytest
 
 from turbmom import b1d, b1d_rows_map
 
+ROOT = Path(__file__).resolve().parents[1]
+
 CASES = json.loads((Path(__file__).resolve().parents[1] / "reports/turbmom_ops/b1d/solver_cases.json").read_text())["cases"]
 
 
@@ -248,3 +250,41 @@ def test_no_value_reaches_the_texts_of_a_record(monkeypatch):
     rec = b1d.records(dict(flow="channel", Re_tau=500), "sa", 1.0, {"Ub_plus": lambda v: 1e-3 * v})["Ub_plus"]["main"]
     assert rec["iteration_converged"] is False and not any("86.9" in x for x in rec["attempts"])
     assert rec["attempts"][0] == "200 intervals: FloatingPointError"
+
+
+def test_newton_correction_of_a_bumped_node():
+    sol = b1d.refine(b1d.setup(dict(flow="pipe", Re_b=40000, utau=0.05)), "sa", 200)
+    sol.F["nt"][100] *= 1 + 1e-4
+    assert b1d.newton_correction(sol) == pytest.approx(9.8e-5, rel=0.15)
+
+
+def test_every_solve_the_sink_record_rests_on_is_measured_whatever_its_grid(monkeypatch):
+    real, seen = b1d.newton_correction, []
+
+    def marked(sol, corrected=False):
+        value, moved = real(sol, corrected=True)
+        seen.append(sol.prob.n)
+        if sol.prob.n == 201:                                    # every 200-interval solve carries a mark
+            value, moved = 0.5, sol
+        return (value, moved) if corrected else value
+
+    monkeypatch.setattr(b1d, "newton_correction", marked)
+    case = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_cases.json").read_text())["cases"]["sink"]
+    lim = {"H": lambda v: 5e-5 * abs(v)}                         # the accepted pair is 400/800 at this limit
+    newton = {}
+    rec = b1d.records(case, "sst", 1.0, lim, newton=newton)
+    assert rec["H"]["main"]["grids"][0] > 200                    # the accepted pair is above the ambient grid
+    assert newton["H"]["main"] == 0.5 and 201 in seen
+
+
+def test_a_failed_first_ambient_value_is_a_failed_check(monkeypatch):
+    run = b1d.CaseRun(dict(flow="sink", K=2e-6), "kw", 1.0)
+
+    def fails(n, kinf):
+        run.ok = False
+        return {"Re_theta": 1.0, "H": 1.0}
+
+    monkeypatch.setattr(run, "_sink_at", fails)
+    run.ok, run.ambient_failed = True, None
+    run._sink(200)
+    assert run.ambient_failed == 0

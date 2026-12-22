@@ -432,7 +432,9 @@ class Problem:
         return out
 
     # ---- Newton --------------------------------------------------------------------------------------------------
-    def jacobian(self, F, g, R0, vars_):
+    def jacobian(self, F, g, R0, vars_, central=False):
+        """one-sided differences (the iteration).  central: two-sided, for newton_correction only, which at a limiter's
+        switch would otherwise take one side's slope and overstate what is left."""
         n, nv = self.n, self.nv
         rows, cols, vals = [], [], []
         idx = np.arange(n)
@@ -450,7 +452,15 @@ class Problem:
                 hh = f1 - f
                 F1 = dict(F)
                 F1[name] = f1
-                dR = self.residual(F1, g) - R0
+                if central:
+                    f2 = f.copy()
+                    f2[sel] -= h[sel]
+                    F2 = dict(F)
+                    F2[name] = f2
+                    hh = f1 - f2
+                    dR = self.residual(F1, g) - self.residual(F2, g)
+                else:
+                    dR = self.residual(F1, g) - R0
                 for off in (-2, -1, 0, 1, 2):
                     i = sel + off
                     ok = (i >= 0) & (i < n)
@@ -465,7 +475,12 @@ class Problem:
             g1 = dict(g)
             hg = 1e-7 * (abs(g[gn]) + 1e-6)
             g1[gn] += hg
-            col = (self.residual(F, g1) - R0).ravel() / hg
+            if central:
+                g2 = dict(g)
+                g2[gn] -= hg
+                col = (self.residual(F, g1) - self.residual(F, g2)).ravel() / (2 * hg)
+            else:
+                col = (self.residual(F, g1) - R0).ravel() / hg
             nz = np.nonzero(col)[0]
             rows.append(nz)
             cols.append(np.full(nz.size, N + q))
@@ -811,38 +826,51 @@ def refine(su, model, n_final, mult=1.0, tol=1e-8, n0=None):
     return sol
 
 
-def newton_correction(sol: Solution, corrected=False):
-    """a diagnostic of a converged solve, which changes nothing: the full Newton correction J^-1 R from its fields (no
-    damping, clipping or pseudo-time term), the largest over all nodes and unknowns.  Relative to the local value (k and
-    nu~ with a floor of 1e-6 of the field's maximum, omega^(-1/2) or omega with none) and, for u, w and theta, to the
-    field's maximum; prescribed wall values are left out.  inf if it cannot be formed.
-
-    corrected: return (value, the solution with the full correction added once)."""
+def linearised(sol: Solution):
+    """(fields, globals, residual, central-difference Jacobian, full Newton correction or None) at a converged state."""
     P = sol.prob
-    n, nv = P.n, P.nv
     F, g = {k: v.copy() for k, v in sol.F.items()}, dict(sol.g)
     with np.errstate(all="ignore"):
         R = P.residual(F, g)
-        J, cons = P.jacobian(F, g, R, list(range(nv)))
+        J, cons = P.jacobian(F, g, R, list(range(P.nv)), central=True)
         try:
             delta = splu((-J).tocsc()).solve(np.r_[R.ravel(), cons])
         except RuntimeError as exc:
             if not numerical_failure(exc):
                 raise
-            return (math.inf, None) if corrected else math.inf
-        diag, worst = J.diagonal(), 0.0
+            delta = None
+    return F, g, R, J, delta
+
+
+def node_scale(P, F, name):
+    """what a change of one unknown is measured against, node by node."""
+    f = F[name]
+    top = np.max(np.abs(f)) + 1e-30
+    if name == "w":
+        top = max(top, np.max(np.abs(F.get("u", f))))
+    if name in ("k", "nt"):
+        return np.abs(f) + 1e-6 * top
+    if name == "p":
+        return np.abs(f) + 1e-300
+    return np.full(P.n, top)
+
+
+def newton_correction(sol: Solution, corrected=False):
+    """a diagnostic of a converged solve, which changes nothing: the full Newton correction J^-1 R from its fields (no
+    damping, clipping or pseudo-time term; J by central differences), the largest over all nodes and unknowns.  Relative
+    to the local value (k and nu~ with a floor of 1e-6 of the field's maximum, omega^(-1/2) or omega with none) and, for
+    u, w and theta, to the field's maximum; prescribed wall values are left out.  inf if it cannot be formed.
+
+    corrected: return (value, the solution with the full correction added once)."""
+    P = sol.prob
+    n, nv = P.n, P.nv
+    F, g, _, J, delta = linearised(sol)
+    if delta is None:
+        return (math.inf, None) if corrected else math.inf
+    diag, worst = J.diagonal(), 0.0
+    with np.errstate(all="ignore"):
         for v, name in enumerate(P.names):
-            f = F[name]
-            top = np.max(np.abs(f)) + 1e-30
-            if name == "w":
-                top = max(top, np.max(np.abs(F.get("u", f))))
-            if name in ("k", "nt"):
-                scale = np.abs(f) + 1e-6 * top
-            elif name == "p":
-                scale = np.abs(f) + 1e-300
-            else:
-                scale = np.full(n, top)
-            value = np.where(diag[v: n * nv: nv] != -1.0, np.abs(delta[v: n * nv: nv]) / scale, 0.0)
+            value = np.where(diag[v: n * nv: nv] != -1.0, np.abs(delta[v: n * nv: nv]) / node_scale(P, F, name), 0.0)
             worst = max(worst, float(np.max(value)))
     worst = worst if math.isfinite(worst) else math.inf
     if not corrected:
@@ -1097,6 +1125,8 @@ class CaseRun:
         if not self.settled:
             self.kinf = 2.25e-7                     # the ambient sequence starts from its first level
         out = self._sink_at(n, self.kinf)
+        if not self.ok and not self.settled and self.model not in ("sa", "lam"):
+            self.ambient_failed = 0                  # the first ambient value is a check solve too
         if self.model in ("sa", "lam") or self.settled or not self.ok:
             return out
         self.ambient = [dict(out)]
@@ -1155,6 +1185,7 @@ def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NM
     run = CaseRun(case, model, mult, tol, inertial, stretch, lim_sink if sink else None)
     run.measure = newton is not None
     levels, done, checks, attempts, n = [], {}, {}, [], n0
+    ambient_grid = None                      # (newton, shift) of the grid that settled the ambient sequence
 
     def check(b):
         """the check solves of grid b: the tighter tolerance (step 3) and, for the sink, the doubled domain."""
@@ -1178,7 +1209,10 @@ def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NM
         return c
 
     while n <= nmax:
+        had = run.ambient
         out = run.level(n)
+        if run.ambient is not had and run.settled:
+            ambient_grid = (dict(run.newton), dict(run.shift))
         lv = dict(n=n, ok=run.ok and out is not None and not run.cannot_run, out=out, parts=dict(run.parts),
                   nut=dict(run.nut), sol=run.sol, smooth=run.smooth, newton=dict(run.newton), shift=dict(run.shift),
                   coarse=True, rejected=False)
@@ -1265,6 +1299,8 @@ def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NM
                 ref = next((lv["out"][q] for lv in reversed(levels) if lv["out"] is not None), None)
             basis = [(lv["newton"], lv["shift"]) for lv in grids]
             basis += [(run_.newton, run_.shift) for c in used for run_ in (c["tight"], c["wide"]) if run_ is not None]
+            if ambient_grid is not None:              # the record's ambient sequence, whatever its grid
+                basis.append(ambient_grid)
             worst, moved = {}, {}
             for values, changes in basis:
                 _largest(worst, values)

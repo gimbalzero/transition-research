@@ -17,8 +17,6 @@ import sys
 from multiprocessing import Pool
 
 import numpy as np
-import scipy.sparse as sp
-from scipy.sparse.linalg import splu
 
 from turbmom_b1d_solver_common import ROOT, solver_tag
 from turbmom import b1d
@@ -41,30 +39,19 @@ PICK = dict(curved_channel=range(12), rotating_channel=[0, 3, 6, 9, 11], rotatin
 
 def node_test(sol):
     """(newton, bare, jacobi) each (value, unknown, x, value over the field maximum) for one converged solution."""
-    P, F, g = sol.prob, sol.F, sol.g
+    P = sol.prob
     n, nv = P.n, P.nv
-    F = {k: v.copy() for k, v in F.items()}
-    g = dict(g)
-    R = P.residual(F, g)
-    J, cons = P.jacobian(F, g, R, list(range(nv)))
-    delta = splu((-J).tocsc()).solve(np.r_[R.ravel(), cons])
+    F, g, R, J, delta = b1d.linearised(sol)                  # the solver's own correction (central differences)
     diag = J.diagonal()
     worst = dict(newton=(0.0, "-", 0.0, 0.0), bare=(0.0, "-", 0.0, 0.0), jacobi=(0.0, "-", 0.0, 0.0))
     for v, name in enumerate(P.names):
         f = F[name]
         top = np.max(np.abs(f)) + 1e-30
-        if name == "w":
-            top = max(top, np.max(np.abs(F.get("u", f))))
         free = diag[v: n * nv: nv] != -1.0
         d = np.abs(delta[v: n * nv: nv])
         with np.errstate(divide="ignore", invalid="ignore"):
             j = np.abs(R[:, v] / diag[v: n * nv: nv])
-        if name in ("k", "nt"):
-            scale = np.abs(f) + 1e-6 * top
-        elif name == "p":
-            scale = np.abs(f) + 1e-300
-        else:
-            scale = np.full(n, top)
+        scale = b1d.node_scale(P, F, name)
         tests = [("newton", d / scale), ("jacobi", j / scale)]
         if name in ("k", "nt"):
             tests.append(("bare", d / (np.abs(f) + 1e-300)))

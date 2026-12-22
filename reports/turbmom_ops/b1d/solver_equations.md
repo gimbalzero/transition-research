@@ -144,3 +144,14 @@ other settled state more than 0.1 % away. Coarse meshes can hold several discret
 off-row case `curved_channel` 0 with SST, a 20-element mesh gave concave C_f of 0.00590, 0.00599, 0.00609 and 0.00614
 from starts differing in the last digits.
 
+Sink and rough-channel solves of the second code use one start. A laminar answer is not "settled", so the second code
+goes on to the next start of its list.
+
+## 10. The held-row correction
+The iteration measures its step after clipping it. A clip changes a value by at least 0.8 of itself, so a clipped step can
+pass the convergence test only at a k or nu~ node below about 1e-13 of the field's maximum. The residual itself is not
+tested by the solver; `newton_correction` is the check (SPEC section 4). Its Jacobian is by central differences: at a
+limiter's switch one-sided differences overstate the correction (`turbmom_b1d_solver_central.log`: 1.4e-5 and 3.8e-5
+against 1.4e-7 and 1.6e-7). The states flagged with one-sided differences were all one off-row case (`rough_trans` 8, SST,
+3200 intervals) from two starts, two of the four being its smooth-wall solve.
+
