@@ -34,12 +34,14 @@ def first(flow, model, level, start):
 
 def other(flow, model, level, start):
     res = second.solve(flow, model, ambient_level=level, start=start)
-    n = res["resolution"].get("intervals_per_half")
-    n = None if n is None else n * (2 if flow.startswith("mixing") else 1)
+    n = res["resolution"].get("intervals_total")
+    path = res["resolution"].get("path", {})
     status, why = res["status"], res["why"]
     if status == "turbulent" and (res["grid_change"] is None or res["grid_change"] > 2e-4 or n > 25600):
         status, why = "unconverged", "grid change not below 2e-4 within 25600 intervals"
-    return dict(status=status, why=why, S=res["S"] if status == "turbulent" else None, n=n)
+    how = f"{path.get('dt_scale', 0):.0e} step control" + (
+        ", secant Jacobian" if path.get("momentum_jacobian") == "secant" else "")
+    return dict(status=status, why=why, S=res["S"] if status == "turbulent" else None, n=n, path=how)
 
 
 def quiet():
@@ -83,7 +85,8 @@ def main():
             diff = abs(a["S"] / b["S"] - 1) / 1e-3
             verdict = "PASS" if diff <= 1 else "FAIL"
             count[verdict] += 1
-            print(f"{head} diff {diff:9.3f} {verdict}")
+            note = f"   [second: {b['path']}]" if model == "kw" else ""
+            print(f"{head} diff {diff:9.3f} {verdict}{note}")
         else:
             count["NOT"] += 1
             print(f"{head} not compared: first {a['status']}" + (f" ({a['why']})" if a["why"] else "")

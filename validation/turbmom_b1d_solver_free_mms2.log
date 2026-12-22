@@ -1,0 +1,39 @@
+A. round jet k-omega, smooth fields, finer grids (information; the n = 800 limit 1e-3 is unchanged)
+   n = 800 1600 3200 6400  converged y y y y
+   f   err 1.13e-04 2.75e-05 6.78e-06 1.68e-06  last order  2.01
+   F   err 6.29e-06 1.59e-06 3.98e-07 9.98e-08  last order  2.00
+   k   err 8.46e-03 2.06e-03 5.07e-04 1.26e-04  last order  2.01
+   w   err 1.69e-03 4.10e-04 1.00e-04 2.48e-05  last order  2.02
+
+B. k-omega, stress limiter on over part of the domain
+plane_jet  limiter fraction of domain [stress:0.57 production:0.00 cross:0.00]
+   f   err 6.34e-04 1.10e-04 9.76e-05 3.47e-05  order  1.49  FAIL
+   F   err 7.68e-05 4.68e-05 1.52e-05 6.14e-06  order  1.31  FAIL
+   k   err 7.75e-04 2.34e-04 5.77e-05 1.54e-05  order  1.90  PASS
+   w   err 3.53e-04 2.20e-04 1.53e-05 1.48e-05  order  0.05  FAIL
+round_jet  limiter fraction of domain [stress:0.57 production:0.00 cross:0.00]
+   f   err 3.67e-03 1.67e-03 3.92e-04 2.03e-04  order  0.95  FAIL
+   F   err 4.15e-04 1.69e-04 2.42e-05 1.32e-05  order  0.87  FAIL
+   k   err 8.10e-03 3.16e-03 5.30e-04 2.45e-04  order  1.11  FAIL
+   w   err 7.34e-03 2.51e-03 5.80e-04 2.21e-04  order  1.39  FAIL
+plane_wake  limiter fraction of domain [stress:0.41 production:0.00 cross:0.00]
+   f   err 3.39e-04 1.16e-04 3.73e-05 7.60e-06  order  2.30  PASS
+   k   err 5.45e-04 1.54e-04 7.38e-05 1.34e-05  order  2.46  PASS
+   w   err 4.46e-04 1.63e-04 7.35e-05 6.12e-06  order  3.59  PASS
+   S   err 6.91e-06 2.28e-06 1.77e-06 2.06e-06  order -0.22  FAIL
+round_wake  limiter fraction of domain [stress:0.41 production:0.00 cross:0.00]
+   f   err 6.16e-04 1.92e-04 6.45e-05 8.82e-06  order  2.87  PASS
+   k   err 1.02e-03 2.54e-04 8.14e-05 1.18e-05  order  2.79  PASS
+   w   err 9.15e-04 2.59e-04 9.96e-05 3.47e-06  order  4.85  PASS
+   S   err 4.77e-05 1.76e-05 5.61e-06 9.21e-07  order  2.61  PASS
+mixing_r03  limiter fraction of domain [stress:0.43 production:0.00 cross:0.00]
+   f   err 7.56e-04 2.06e-04 6.69e-05 1.91e-05  order  1.81  PASS
+   F   err 2.65e-04 6.58e-05 1.53e-05 2.93e-06  order  2.38  PASS
+   k   err 7.74e-03 1.88e-03 5.09e-04 1.29e-04  order  1.98  PASS
+   w   err 1.87e-02 4.44e-03 1.21e-03 3.03e-04  order  2.00  PASS
+mixing_r0  limiter fraction of domain [stress:0.43 production:0.00 cross:0.00]
+   f   err 9.99e-04 2.67e-04 7.54e-05 1.33e-05  order  2.50  PASS
+   F   err 4.35e-04 1.04e-04 2.57e-05 4.17e-06  order  2.62  PASS
+   k   err 3.37e-03 6.51e-04 2.05e-04 5.52e-05  order  1.89  PASS
+   w   err 5.14e-03 1.04e-03 3.05e-04 6.62e-05  order  2.21  PASS
+failed: 8

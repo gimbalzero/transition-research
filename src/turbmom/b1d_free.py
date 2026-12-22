@@ -408,6 +408,92 @@ class Layer:
                 return True
         return False
 
+    # ---- time march: the path to Newton's starting state ----------------------------------------------------------------
+    def march(self, U, g, edge, steps=6000, stop=1e-3, relax=1.0, dtmax=100.0):
+        """Linearised implicit Euler in the similarity equations (mass = local streamwise velocity, 1 in wakes): momentum
+        with the eddy viscosity held, then the turbulence variables, with the positive source diagonal left out of the
+        implicit operator.  A step that changes a turbulence field by more than half its local value is halved and
+        redone.  Changes the path only: the answer is Newton's.  True once the change per step is below `stop`."""
+        x, m, p, n = self.x, self.m, self.p, self.n
+        jet, wake, mix = self.kind == "jet", self.kind == "wake", self.kind == "mixing"
+        turb = [v for v in self.names if v not in ("f", "F")]
+        floor = dict(nt=edge.nt, k=edge.k, w=edge.omega)
+        ends = [n - 1] + ([0] if mix else [])
+        dt = 0.05
+        for it in range(steps):
+            old = {k: v.copy() for k, v in U.items()}, dict(g)
+            self.frozen = self.eddy(U, self.central(U["f"]))
+            self.newton(U, g, edge, tol=1e-9, maxit=3 if wake else 1, cfl=0.2 if mix and it < 20 else 1e12, freeze=turb)
+            self.frozen = None
+            f, F, S = U["f"], U.get("F"), g.get("S", 0.0)
+            df = self.central(f)
+            if jet:
+                a = p * np.where(x != 0, F / (np.where(x != 0, x, 1.0) ** m), 0.0)
+                mass = np.maximum(f, 0) + 0.01
+            elif wake:
+                a, mass = S * x, np.ones(n)
+            else:
+                a, mass = F, np.maximum(f, 0) + 0.01
+            new = {}
+            if self.model == "sa":
+                nt = U["nt"]
+                add = (1 - p) * f if jet else (-S * m + 0 * x if wake else f)    # the similarity decay term as a sink
+                src = CB1 * np.abs(df) * nt + CB2 * self.central(nt) ** 2 / SIG + np.maximum(-add, 0) * nt
+                new["nt"] = self._march(nt / SIG, a, np.maximum(add, 0) + mass / dt, src + mass / dt * nt,
+                                        [(i, edge.nt) for i in ends])
+            else:
+                k, w = U["k"], np.maximum(U["w"], 1e-30)
+                nut = self.eddy(U, df)
+                dk_, dw_ = self.central(k), self.central(w)
+                if self.model == "kw":
+                    gk, gw = 0.6 * k / w, 0.5 * k / w
+                    Pw = 13.0 / 25.0 * df**2 * w / np.maximum(w, 0.875 * np.abs(df) / math.sqrt(BSTAR))
+                    beta = 0.0708 * np.ones(n)
+                    if jet and m == 1:
+                        v_r = f - p * np.where(x != 0, F / np.where(x != 0, x, 1.0) ** 2, 0.5 * f)
+                        chi = np.abs(0.25 * df**2 * v_r / (BSTAR * w) ** 3)
+                        beta = beta * (1 + 85 * chi) / (1 + 100 * chi)
+                    X = 0.125 * np.maximum(dk_ * dw_, 0.0) / w
+                else:
+                    gk, gw = k / w, SW2 * k / w
+                    Pw = AL2 * df**2
+                    beta = BE2 * np.ones(n)
+                    X = 2 * SW2 * dk_ * dw_ / w
+                Pk = np.minimum(nut * df**2, 20 * BSTAR * w * k)
+                if jet:
+                    ck, cw = 2 * p * f, (1 + p) * f
+                elif wake:
+                    ck, cw = S * 2 * (m + 1) + 0 * x, S * (m + 2) + 0 * x
+                else:
+                    ck, cw = 0 * x, f
+                new["k"] = self._march(gk, a, BSTAR * w + mass / dt + np.maximum(-ck, 0), Pk + np.maximum(ck, 0) * k
+                                       + mass / dt * k, [(i, edge.k) for i in ends])
+                new["w"] = self._march(gw, a, 2 * beta * w + mass / dt + np.maximum(-X, 0) / w + np.maximum(-cw, 0),
+                                       Pw + beta * w**2 + np.maximum(X, 0) + np.maximum(cw, 0) * w + mass / dt * w,
+                                       [(i, edge.omega) for i in ends])
+            change = 0.0
+            for name, v in new.items():
+                if not np.all(np.isfinite(v)):
+                    change = np.inf
+                    break
+                # against the local value plus 0.1 % of the field's maximum: a front entering ambient fluid must be able to
+                size = np.maximum(U[name], floor[name]) + 1e-3 * np.max(U[name])
+                change = max(change, float(np.max(np.abs(v - U[name]) / size)))
+            if not (change <= 0.5 and np.all(np.isfinite(U["f"]))):          # redo the whole step with half the dt
+                for name, v in old[0].items():
+                    U[name] = v
+                g.update(old[1])
+                dt *= 0.5
+                if dt < 1e-9:
+                    return False
+                continue
+            for name, v in new.items():
+                U[name] = np.maximum(U[name] + relax * (v - U[name]), 0.5 * floor[name])
+            if change < stop * min(dt, 1.0) and dt >= min(1.0, dtmax):      # per unit time, so a capped step is fair
+                return True
+            dt = min(dt * 1.2, dtmax)
+        return False
+
     # ---- start and scales ------------------------------------------------------------------------------------------
     def start(self, mult):
         x = self.x
@@ -483,7 +569,8 @@ def interpolate(layer_from, U, g, layer_to, edge):
 class FreeRun:
     """one flow, one model, one start, on one grid level: ambient sequence and domain of SPEC section 4."""
 
-    def __init__(self, flow, model, mult, limit, n=400, tol=1e-8, level=None):
+    def __init__(self, flow, model, mult, limit, n=400, tol=1e-8, level=None, path="march"):
+        self.path = path                    # "march", or "warm" (the first version's warm-up, kept to compare)
         self.fixed = level                  # code comparison: stop at this ambient level, no domain doubling
         self.flow, self.model, self.mult, self.limit, self.tol = flow, model, mult, limit, tol
         self.n = n
@@ -491,6 +578,8 @@ class FreeRun:
         self.history = []                   # (stage, relative change of S): never S itself
 
     def solve(self, layer, U, g, edge, cold=False):
+        if self.path == "march":
+            return self.solve_march(layer, U, g, edge, cold)
         if cold and self.model in ("kw", "sst"):
             layer.warm(U, g, edge)
         keep = {k: v.copy() for k, v in U.items()}, dict(g)
@@ -502,6 +591,37 @@ class FreeRun:
             ok, _ = layer.newton(U, g, edge, tol=self.tol, **opts)
             if ok:
                 return True
+        return False
+
+    def solve_march(self, layer, U, g, edge, cold):
+        """Newton from the present state; else march from it and Newton again, damped at last."""
+        keep = {k: v.copy() for k, v in U.items()}, dict(g)
+
+        def back():
+            for name, v in keep[0].items():
+                U[name] = v.copy()
+            g.update(keep[1])
+
+        if not (cold and self.model in ("kw", "sst")):
+            if layer.newton(U, g, edge, tol=self.tol, cfl=1e3, maxit=200)[0]:
+                return True
+            back()
+        # further and more cautiously each time it is not enough (under-relaxation and a step cap stop the chatter of
+        # the limiter switches; neither moves the fixed point)
+        for how in (dict(stop=1e-2), dict(stop=1e-7, relax=0.3), dict(stop=1e-7, dtmax=0.01),
+                    dict(stop=1e-8, relax=0.5, dtmax=0.1, steps=20000)):
+            layer.march(U, g, edge, **how)                          # each stage goes on from the last march
+            marched = {k: v.copy() for k, v in U.items()}, dict(g)
+            for opts in (dict(cfl=1e3, maxit=300), dict(cfl=0.3, maxit=1500, damp=True)):
+                for name, v in marched[0].items():
+                    U[name] = v.copy()
+                g.update(marched[1])
+                if layer.newton(U, g, edge, tol=self.tol, **opts)[0]:
+                    return True
+            for name, v in marched[0].items():
+                U[name] = v.copy()
+            g.update(marched[1])
+        back()
         return False
 
     def S(self, layer, U, g):
