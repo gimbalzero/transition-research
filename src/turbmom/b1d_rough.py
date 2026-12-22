@@ -1,0 +1,188 @@
+"""Rough walls for our rule on the 1-D benchmark: an option beside version 1 (src/turbmom/b1d_v1.py, frozen, unchanged).
+
+Equations: reports/turbmom_ops/b1d/rough_equations.md.  The wall distance d of a rough wall becomes d + delta in the
+length and in the damping, with U0+(delta+) = Delta U+(k_s+), U0 the rule's own smooth constant-stress profile.
+A wall with k_s = 0 takes version 1's own function, and a case without roughness goes to b1d_v1.solve, so the smooth
+results are bit-identical.  Nothing here reads a row's centre or band.
+"""
+from __future__ import annotations
+
+import math
+from functools import lru_cache
+
+import numpy as np
+
+from . import b1d_v1 as V
+
+BS = 8.5                                               # fully rough intercept: what k_s means (Nikuradse's sand)
+K_ROUGH = 90.0                                         # k_s+ from which sand is fully rough (Ligrani & Moffat's fit)
+LAYER_TOP, LAYER_N = 1e8, 400_000                      # the canonical layer's table (numerics only)
+MID_GAP = 0.5
+
+
+@lru_cache(maxsize=1)
+def canonical():
+    """(y+, U0+, B0) of the smooth constant-stress layer.  The table is even in ln(1 + y+)."""
+    x = np.linspace(0.0, math.log1p(LAYER_TOP), LAYER_N + 1)
+    y = np.expm1(x)
+    f = V.shear(1.0, 1.0, V.length(y, y, 1.0) ** 2) * (1.0 + y)
+    h = x[1]
+    # trapezoid with its end-point derivative correction, so that the table is fourth order in h
+    U = np.r_[0.0, np.cumsum(0.5 * h * (f[1:] + f[:-1]))]
+    df = np.gradient(f, h, edge_order=2)
+    U = U - h * h / 12.0 * (df - df[0])
+    tail = 1.0 / (2.0 * V.KAPPA**2 * y[-1])            # U0' = 1/(kappa y) - 1/(2 kappa^2 y^2) + ... far out
+    return y, U, float(U[-1] - math.log(y[-1]) / V.KAPPA - tail)
+
+
+def sand(k_plus, B0):
+    """Delta U+ of uniform sand: Ligrani & Moffat (1986) as printed by Durbin & Yin (2026), eq. 2, with the onset where
+    the fully rough and the smooth log laws cross."""
+    if k_plus <= 0.0:
+        return 0.0
+    onset = math.exp(V.KAPPA * (BS - B0))
+    if k_plus <= onset:
+        return 0.0
+    b = math.log(k_plus / onset) / V.KAPPA
+    if k_plus >= K_ROUGH:
+        return b
+    return b * math.sin(0.5 * math.pi * math.log(k_plus / onset) / math.log(K_ROUGH / onset))
+
+
+def shift(k_plus, law=sand):
+    """delta+ of a wall."""
+    y, U, B0 = canonical()
+    dU = law(k_plus, B0)
+    if dU < 0.0:
+        raise ValueError("the shift form has no solution for a negative Delta U+")
+    if dU > U[-1]:
+        raise ValueError("k_s+ beyond the canonical table")
+    return float(np.interp(dU, U, y)) if dU else 0.0
+
+
+def region(grid, depth, tau_of_d, tau_w, nu, ks=0.0, ratio_of_d=None, law=sand):
+    """(d, S, nu_t) at the nodes of one wall region, as b1d_v1.region_shear; ks in the units of depth."""
+    if not ks:
+        return V.region_shear(grid, depth, tau_of_d, tau_w, nu, ratio_of_d)
+    d = grid.s * depth
+    tau = tau_of_d(d)
+    ut = math.sqrt(max(abs(tau_w), 1e-300))
+    delta = shift(ks * ut / nu, law) * nu / ut
+    ratio = 1.0 if ratio_of_d is None else ratio_of_d(d)
+    l = V.length(d + delta, (d + delta) * ut / nu, np.abs(tau) / max(abs(tau_w), 1e-300), ratio)
+    S = V.shear(tau, nu, l * l)
+    return d, S, l * l * np.abs(S)
+
+
+def _pair(ks):
+    return (float(ks[0]), float(ks[1])) if np.ndim(ks) else (float(ks), float(ks))
+
+
+def channel(case, n, law=sand):
+    """both walls alike, u_tau = h = 1.  Bulk, centre-line and 0.2-0.3 band velocities."""
+    nu = 1.0 / case["Re_tau"]
+    g = V._one_wall(n, nu, 1.0)
+    d, S, nt = region(g, 1.0, lambda y: 1 - y, 1.0, nu, case.get("ks", 0.0), law=law)
+    U = g.cumulative(S, 1.0)
+    y = np.linspace(0.2, 0.3, 2001)
+    return {"Ub_plus": g.integral(S * (1 - d), 1.0), "Uc_plus": g.integral(S, 1.0),
+            "Uband_plus": float(np.trapezoid(np.interp(y, d, U), y) / 0.1)}, float(nt.max() / nu)
+
+
+def pipe(case, n, start=1, tol=1e-8, law=sand):
+    nu = 2.0 / case["Re_b"]
+    g = V._one_wall(n, nu, case.get("utau", 0.05))
+
+    def profile(tw):
+        return region(g, 1.0, lambda d: tw * (1 - d), tw, nu, case.get("ks", 0.0), lambda d: 1 - d, law)
+
+    def res(tw):
+        d, S, _ = profile(tw)
+        return g.integral(S * (1 - d) ** 2, 1.0) - 1.0
+
+    tw = V.pick(res, start, tol=tol)
+    return {"lambda": 8 * tw, "Ub_plus": 1 / math.sqrt(tw)}, float(profile(tw)[2].max() / nu)
+
+
+class Gap:
+    """plane flow between two walls that may differ, tau = t1 - G y, gap H, split at zero stress or at mid-gap."""
+
+    def __init__(self, n, H, nu, utau, ks, law=sand):
+        self.g = V.Grid(n // 2, 60.0 * nu / (max(utau, 1e-12) * H / 2))
+        self.H, self.nu, self.ks, self.law = H, nu, _pair(ks), law
+
+    def __call__(self, t1, G):
+        """(U(H) - U(0), int (U - U(0)) dy, largest nu_t/nu, t2)"""
+        H = self.H
+        t2 = t1 - G * H
+        z = t1 / G if t1 * t2 < 0 else MID_GAP * H
+        rise = flow = peak = 0.0
+        for depth, tw, to_y, ks in ((z, t1, lambda d: d, self.ks[0]), (H - z, t2, lambda d: H - d, self.ks[1])):
+            d, S, nt = region(self.g, depth, lambda d, to_y=to_y: t1 - G * to_y(d), tw, self.nu, ks, law=self.law)
+            rise += self.g.integral(S, depth)
+            flow += self.g.integral(S * (H - to_y(d)), depth)
+            peak = max(peak, float(nt.max() / self.nu))
+        return rise, flow, peak, t2
+
+
+def two_walls(case, n, start=1, tol=1e-8, law=sand):
+    """channel whose walls may differ, h = G = 1 (gap 2), both walls at rest."""
+    gap = Gap(n, 2.0, 1.0 / case["Re_star"], 1.0, case["ks"], law)
+    t1 = V.pick(lambda t: gap(t, 1.0)[0], start, tol=tol, lo=0.02, hi=1.98)
+    _, flow, nt, t2 = gap(t1, 1.0)
+    return {"tau_ratio": t1 / abs(t2), "Ub": flow / 2.0}, nt
+
+
+def couette(case, n, start=1, tol=1e-8, law=sand):
+    """walls at -1 and +1 (their speed is the unit), gap 2."""
+    gap = Gap(n, 2.0, 1.0 / case["Re_c"], case.get("utau", 0.05), case["ks"], law)
+    tw = V.pick(lambda t: gap(t, 0.0)[0] - 2.0, start, tol=tol)
+    return {"Cf": 2 * tw}, gap(tw, 0.0)[2]
+
+
+def annulus(case, n, start=1, tol=1e-8, law=sand):
+    """gap 1, bulk velocity 1; ks = (inner, outer) in units of the gap."""
+    ri = case["alpha"] / (1 - case["alpha"])
+    ro, nu, ks = ri + 1.0, 1.0 / case["R_b"], _pair(case["ks"])
+    utau = case.get("utau", 0.05)
+    g = V.Grid(n // 2, 60.0 * nu / (utau * 0.5))
+    M = np.array([[ri, 1 / ri], [ro, 1 / ro]])
+
+    def profile(x):
+        ti, to = np.exp(x)
+        a, b = np.linalg.solve(M, [ti, -to])
+        r0 = math.sqrt(-b / a)
+        out = []
+        for depth, tw, to_r, rw, k in ((r0 - ri, ti, lambda d: ri + d, ri, ks[0]),
+                                       (ro - r0, to, lambda d: ro - d, ro, ks[1])):
+            d, S, nt = region(g, depth, lambda d, to_r=to_r: a * to_r(d) + b / to_r(d), tw, nu, k,
+                              lambda d, to_r=to_r, rw=rw: to_r(d) / rw, law)
+            out.append((depth, to_r(d), S, nt))
+        return out
+
+    def res(x):
+        parts = profile(x)
+        return [sum(g.integral(S, depth) for depth, _, S, _ in parts),
+                -sum(g.integral(S * r**2, depth) for depth, r, S, _ in parts) / (ro**2 - ri**2) - 1.0]
+
+    x = V.solve_system(res, np.log([utau**2] * 2) + (0.0 if start == 1 else 0.7), tol)
+    ti, to = np.exp(x)
+    return {"Cf_inner": 2 * ti, "Cf_outer": 2 * to}, float(max(p[3].max() for p in profile(x)) / nu)
+
+
+FLOWS = {"rough_channel": channel, "rough_pipe": pipe, "two_walls": two_walls, "rough_couette": couette,
+         "rough_annulus": annulus}
+
+
+def solve(case, n, start=1, tol=1e-8, law=sand):
+    """({quantity: value}, largest nu_t/nu).  A case without the key 'ks' is version 1's: b1d_v1.solve, unchanged."""
+    if "ks" not in case:
+        return V.solve(case, n, start, tol)
+    f = FLOWS[case["flow"]]
+    return f(case, n, law=law) if f is channel else f(case, n, start, tol, law)
+
+
+def roughness_function(case, n, measure="Uband_plus", law=sand):
+    """Delta U+ of a channel: smooth minus rough at the same Re_tau, by Uband_plus, Uc_plus or Ub_plus."""
+    smooth = solve(dict(case, ks=0.0), n)[0][measure]
+    return smooth - solve(case, n, law=law)[0][measure]

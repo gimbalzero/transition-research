@@ -1,6 +1,6 @@
 # Screen S-ROUGH-A: at the same roughness function, can the rough-wall forms be told apart?
 
-Screen-grade, not judged. Plan committed first: [screen_rough_plan.md](screen_rough_plan.md) (c0b6379). Script and log:
+**Count: 20** (five forms, four cases); the register is kept by the coordinator. Screen-grade, not judged. Plan committed first: [screen_rough_plan.md](screen_rough_plan.md) (c0b6379). Script and log:
 [`turbmom_rough_forms.py`](../../../validation/turbmom_rough_forms.py). Models only, no flow data, no benchmark row.
 
 **Answer: not by friction or by the outer velocity.** Forms set to the same ΔU⁺ in a constant-stress layer, then solved in a channel

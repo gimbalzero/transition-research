@@ -2,7 +2,7 @@
 
 Written 2026-12-22 before any number was computed. Screen-grade, not evidence. Page: [rough_wall.md](../ideas/rough_wall.md).
 S-ROUGH-A uses models only: no flow data is read, and no case is a benchmark row. Its result decides which measurement
-S-ROUGH-B uses; S-ROUGH-B gets its own line, added to this page and committed before it runs.
+S-ROUGH-B uses; S-ROUGH-B has its own line below, added and committed before it ran.
 
 ## S-ROUGH-A: where do the forms differ, at the same roughness function?
 
@@ -35,3 +35,43 @@ Rotta's form is F0 with another δ⁺(k_s⁺) law, so at equal ΔU⁺ it is F0. 
 **Expected.** M1 and M3 separate nothing but R1 at most; M2 separates little; M4 separates F0 from R1 and R3.
 
 **Count in the register:** 20 (five forms, four cases).
+
+---
+
+## S-ROUGH-B: the transition law on cubes (added after S-ROUGH-A, before any result of the source was opened)
+
+S-ROUGH-A showed that the form can't be tested by friction, so this tests the **law** ΔU⁺(k_s⁺) (assumption A137: every surface follows sand).
+
+**Flow.** Channel with cube posts on both walls, collocated layout, Re_τ about 180 (Abderrahaman-Elena, Fairhall & García-Mayoral 2019,
+arXiv:1808.10825). Not benchmark rows. I know only the set-up, sent to me without results: k_s⁺ and Re_τ per case, k_s/k = 1.60 in all, zero plane at the
+virtual origin of the mean profile, ΔU⁺ smooth minus rough at equal height from there, in the log part.
+
+**k_s's source is not stated.** One ratio for all cases means a fit or one case set it. So C36, the largest, is dropped, and this tests the
+**shape** of the law, not its level: each law gets one free factor f on k_s, fitted to the six cases by least squares. f is thrown away afterwards.
+
+**Compared quantity.** Smooth minus rough from our solver at the case's Re_τ, mean over 0.2 ≤ y/h ≤ 0.3, against the source's ΔU⁺.
+
+**Predictions as given, f = 1** ([script](../../../validation/turbmom_rough_laws.py), committed with this page):
+
+| Case | k_s⁺ | **sand (ours)** | Rotta | Afzal, 11 | Afzal, 22 | Colebrook |
+|---|---|---|---|---|---|---|
+| C06 | 9.6 | **0.86** | 0.95 | 1.30 | 0.50 | 2.81 |
+| C09 | 14.1 | **1.71** | 1.98 | 2.20 | 1.26 | 3.47 |
+| C12 | 18.7 | **2.48** | 2.87 | 2.94 | 2.04 | 4.00 |
+| C15 | 23.1 | **3.12** | 3.53 | 3.50 | 2.68 | 4.41 |
+| C18 | 27.8 | **3.70** | 4.07 | 4.00 | 3.27 | 4.78 |
+| C24 | 36.0 | **4.52** | 4.75 | 4.67 | 4.07 | 5.30 |
+
+**Lines, the same for every law**
+- A law **fails** if, at its best f, any of the six residuals exceeds 0.3, or if f lies outside 0.8 to 1.25.
+- The screen **supports** the sand law only if sand passes and Colebrook fails.
+- Sand fails: the law is not carried to the judge as it stands. No other law is taken up because it fits better.
+- Anything else: undecided.
+
+**Known beforehand, against reading too much into a pass**
+- Cubes are steep roughness, and reviews say steep roughness behaves like sand. This is the favourable side; low-slope surfaces are not tested.
+- Rotta and Afzal's forms are also fits to sand. This screen isn't expected to separate them from ours.
+- Six points with one free factor: a smooth curve of about the right slope passes.
+
+**Count:** 55, all without data so far: five laws on seven cube cases and two random-surface cases (45), and five variations of the sand law's inputs
+on the latter two (10). The comparison itself adds no formula.

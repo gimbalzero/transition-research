@@ -1,0 +1,37 @@
+B0 5.057888  onset k_s+ 3.97604
+case, output, value on 6400 intervals, change from 3200, change with the second start (relative)
+  1 rough_channel  Ub_plus    16.239605  -1.2e-07  +0.0e+00
+  1 rough_channel  Uc_plus    19.106344  -1.0e-07  +0.0e+00
+  1 rough_channel  Uband_plus 15.228298  -1.6e-07  +0.0e+00
+  2 rough_channel  Ub_plus    18.661293  -1.0e-07  +0.0e+00
+  2 rough_channel  Uc_plus    21.519148  -9.1e-08  +0.0e+00
+  2 rough_channel  Uband_plus 17.550532  -1.6e-07  +0.0e+00
+  3 rough_channel  Ub_plus    8.8689107  +4.3e-08  +0.0e+00
+  3 rough_channel  Uc_plus    11.463122  +3.0e-08  +0.0e+00
+  3 rough_channel  Uband_plus 7.7921815  -1.7e-08  +0.0e+00
+  4 rough_pipe     lambda     0.024581442  +2.9e-07  +0.0e+00
+  4 rough_pipe     Ub_plus    18.040199  -1.5e-07  +0.0e+00
+  5 rough_pipe     lambda     0.048689674  +4.7e-08  +0.0e+00
+  5 rough_pipe     Ub_plus    12.818186  -2.4e-08  +0.0e+00
+  6 rough_pipe     lambda     0.035218262  +3.6e-08  +0.0e+00
+  6 rough_pipe     Ub_plus    15.071658  -1.8e-08  +0.0e+00
+  7 two_walls      tau_ratio  1.6016349  -7.3e-07  +0.0e+00
+  7 two_walls      Ub         16.289576  +1.7e-08  +0.0e+00
+  8 two_walls      tau_ratio  2.0148978  -4.5e-07  +0.0e+00
+  8 two_walls      Ub         17.679721  -7.7e-08  +0.0e+00
+  9 two_walls      tau_ratio  0.62748523  +9.3e-07  +0.0e+00
+  9 two_walls      Ub         14.256926  +9.6e-08  +0.0e+00
+ 10 rough_couette  Cf         0.0072925173  +1.6e-07  +0.0e+00
+ 11 rough_couette  Cf         0.0059187937  +5.1e-07  +0.0e+00
+ 12 rough_couette  Cf         0.005715822  +7.5e-07  +0.0e+00
+ 13 rough_annulus  Cf_inner   0.010453878  -8.3e-07  -7.8e-16
+ 13 rough_annulus  Cf_outer   0.0052749161  +5.0e-07  -1.0e-15
+ 14 rough_annulus  Cf_inner   0.017735208  +5.5e-08  +7.0e-13
+ 14 rough_annulus  Cf_outer   0.012519008  -1.1e-07  -7.1e-13
+ 15 rough_annulus  Cf_inner   0.0064946381  +7.5e-08  -3.6e-15
+ 15 rough_annulus  Cf_outer   0.010940433  -1.8e-06  +0.0e+00
+ 16 rough_channel  Ub_plus    18.200068  -1.1e-07  +0.0e+00
+ 16 rough_channel  Uc_plus    21.139341  -1.0e-07  +0.0e+00
+ 16 rough_channel  Uband_plus 17.227208  -1.6e-07  +0.0e+00
+largest grid change 1.8e-06 (limit 5e-5): ok
+case 16, k_s = 0 equals version 1 bit for bit: True
