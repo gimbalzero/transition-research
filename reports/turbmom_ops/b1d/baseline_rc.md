@@ -229,3 +229,18 @@ Tests: `tests/test_turbmom_b1d_rc.py`. Off-row identity against the launch commi
 `validation/turbmom_b1d_rc_guard.py` and its log (six stand-in runs identical; the guard fired in none of them, so its
 firing path is tested by the unit tests only). The single part may be repeated only at a new hash the judge has
 cleared, with the first event kept in the run list.
+
+## 11. Equation residual of converged solves, off the rows
+
+`validation/turbmom_b1d_rc_residual.py`, criterion committed before the run. **Verdict: FAIL** (42 solved, 2 harmless,
+15 not harmless). Cases: rotating channel Ro 1.0 and 2.2, rotating pipe N 0.7, curved channel R 5; grids 200 to 3200.
+
+- **All 15 are `w` of the rotating pipe** (both columns). In the rotating frame the exact swirl of an eddy-viscosity
+  model is zero; `turbmom_b1d_rc_residual_swirl.py` (written after the verdict, changes none of it) shows `|w|` at most
+  2e-21 of `|u|`, so every term of that equation is round-off and `rel` is 1 by construction. The other unknowns of the
+  same solves have `rel` <= 2.3e-9. The verdict above is left as the criterion gives it.
+- The 2 harmless are S-A-RC on the channel at Ro 2.2, 400 intervals (`nt`, `glob` <= 4e-15).
+- **SST-VRC on the rotating channel: no grid converged at either rotation or start**, so nothing was checked there.
+- Curved channel: every solve is solved.
+
+Not looked at: grids above 3200, the tighter-tolerance check solves, and any row.
