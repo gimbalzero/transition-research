@@ -140,3 +140,22 @@ two starts and the second code.
 
 Path as built: Newton from the present state; else a march (step capped or update under-relaxed in later stages, each
 going on from the one before) followed by Newton.
+
+## Free shear, third round (after the judge's audit of d1855ca3; committed before the changed solver is run)
+
+**The fault.** `Layer.newton` clips a falling `k`, `w`, `n~` to 0.2 of its old value and measures the change after the
+clip, relative to the field maximum; the residual is not tested. A front node driven to zero looks converged.
+
+**Acceptance criterion** (all three models, every solve of every stage: level 0, ambient levels, domains, grids, tighter
+tolerance, finer grids). Scale of an unknown at a node: `|value| + e`, with `e` the ambient value of that variable for
+`k`, `w`, `n~`, 1 for `f` and `F`. A state is converged only if, in addition to the present test, at **every** node:
+1. the full Newton step from the state (no pseudo-time, clip or damping) is below `100 tol` times the scale
+   (`tol` = 1e-8, so 1e-6); and
+2. the scaled residual `|R_i| / sum_j |J_ij| (|U_j| + e_j)` is below `tol` (1e-8).
+A state that fails is not accepted: the solver goes on to the march and Newton again, and "unconverged" if that fails.
+The two numbers are chosen before any run. The row's limit, the equations, limiters and starts do not change.
+
+**Off-row demonstration** (limit 0.1 % relative, the rows' own): mixing layers at `r = 0.3` from both starts, and
+`r = 0.05, 0.55, 0.65`; plane jet, round jet, plane wake with the k-omega limiter constant 7/8 replaced by 0.92 and by
+0.80 (a probe, never a result). Printed: statuses, grid changes, scaled residual and step, and whether a second march
+from the accepted state moves the answer (relative change only). S-A and SST on the rows must keep their values.
