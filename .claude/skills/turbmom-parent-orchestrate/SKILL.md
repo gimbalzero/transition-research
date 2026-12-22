@@ -15,13 +15,14 @@ independent reading or judging. Use a helper session for long solves or a separa
 
 ## Launch a helper
 - `create_session` with `source_url`, `source_revision` (a pushed commit), `outcome_branch`, `permission_mode: auto` and
-  the exact current Sonnet ID. After its first turn, check `last_served_model`.
+  the exact model ID (current Sonnet, or current Opus for a hard problem in layer 2). After its first turn, check `last_served_model`.
 - Put the whole task in the prompt: the goal and why it matters, the files that govern it, what is frozen, what is out of
   scope, the CPU budget, what "done" looks like, and when to report. Say what is known, with numbers. Leave the method
   to the helper unless a method is frozen.
 - Say in the prompt that the coordinator decides for it (`AGENTS.md`, Working rules) and which `claude/` branches it may create and push to, so
   that nobody has to approve them later. New work on a new branch goes to a new session with that `outcome_branch`: a running session may
   accept no other branch than its own, and a relayed approval may not count there.
+- State its layer (2) and whether the job may be split into sessions of its own (`AGENTS.md`, Nested sessions).
 - For long runs, tell it to use `tools/run_resumable.sh` and to keep a background watch: an idle session loses its
   processes.
 
