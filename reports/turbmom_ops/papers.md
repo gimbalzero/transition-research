@@ -1255,3 +1255,12 @@ each is quoted from a compilation that was read.
 | Laar2026 | Laar, Y., Chedevergne, Bézard & Er-Raiy (2026; other initials not recorded). Modelling strong adverse pressure gradient flows using a two-layer RSM. TSFP14 | https://www.tsfp-conference.org/proceedings/2026/226.pdf | prior_art_reports/length_scale_equation_before.md; read | open |
 | Kays1971 | Kays, W. M. (1971). Heat transfer to the transpired turbulent boundary layer. Stanford report HMT-14 | https://ntrs.nasa.gov/citations/19710026871 | prior_art_reports/low_re_damping_before.md: eqs 19-21, 25; part read (its text holds blowing and suction) | open |
 | Freitag2026 | Freitag (2026; initials and title not recorded). Preprint, Research Square, not reviewed | https://doi.org/10.21203/rs.3.rs-10727561/v1 | same; read | open |
+| Jimenez2004 | Jiménez, J. (2004). Turbulent flows over rough walls. Annu. Rev. Fluid Mech. 36, 173 | https://torroja.dmt.upm.es/pubs/2004/Jimenez_ARFM04.pdf | prior_art_reports/transitional_roughness_before.md: k_s and transitional behaviour; partly read | open |
+| Chung2021 | Chung, D., Hutchins, N., Schultz, M. P. & Flack, K. A. (2021). Annu. Rev. Fluid Mech. 53, 439 | https://www.usna.edu/NAOE/_files/documents/Faculty/schultz/papers_updated2025/Chung,_Hutchins,_Schultz___Flack_ARFM_2021.pdf | same; partly read | open |
+| Genic2019 | Genic & Jacimovic (2019; initials not recorded). ITM Web Conf. 29, 02001 | 10.1051/itmconf/20192902001 | same: transcribes Afzal's friction formula (its eq. 17); partly read | open |
+| Afzal2007 | Afzal, N. (2007). J. Fluids Eng. 129, 1255 (title not recorded) | doi? | same: transitional roughness relation, exponent to be checked in the original; cited elsewhere only | wanted |
+| Ligrani1986 | Ligrani, P. M. & Moffat, R. J. (1986). J. Fluid Mech. 162, 69 (title not recorded) | doi? | same: sand-grain interpolation; cited elsewhere only | wanted |
+| Bradshaw2000 | Bradshaw, P. (2000). Phys. Fluids 12, 1611 (title not recorded) | doi? | same: small-roughness limit; cited elsewhere only | wanted |
+| Ibrahim2021 | Ibrahim et al. (2021; names and title not recorded) | arXiv:2006.16118 | same: virtual origins; partly read | open |
+| AbderrahamanElena2019 | Abderrahaman-Elena et al. (2019; title not recorded) | arXiv:1808.10825 | same: channel with cube posts, set-up only; partly read | open |
+| Ma2020 | Ma, Alamé & Mahesh (initials and title not recorded) | arXiv:1907.10716 | same: channel with random roughness, set-up only; partly read | open |
