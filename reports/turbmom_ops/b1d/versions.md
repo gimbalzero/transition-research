@@ -33,7 +33,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 152.**
+**M so far: 171.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -68,6 +68,10 @@ already been touched by some version of our code (SPEC section 9).
 | 15 | 12-22 | full local linear operator with the azimuthal shear, isotropic start, one rotation-blind lifetime, S-V2-1; lines judged first ([result](screen_v2_1.md), [audit](../judge/v2_screen_result_audit.md)) | rotating pipe, Re_τ0 1140 series, N 0.25 to 4 (not row Reynolds numbers) | swirl exponent, stress ratio, u_θu_z | killed for this package: exponent 2.5 to 3.4 against 2.0 to 1.9, no root at N 2 and 4; stress ratio over data 0.84, 0.67, 0.36 |
 | 5 | 12-22 | the same without the azimuthal shear, converged (control) | the same | stress ratio | 0.99 to 4.43 against 0.86 to 0.21 |
 | 3 | 12-22 | second derivation, paper comparisons after seeing the numbers: dephasing over isotropic directions, swirl shear as the ordering number, aligned eddies ([page](https://github.com/gimbalzero/transition-research/blob/claude/b1d-v2-rival/reports/turbmom_ops/ideas/v2_rival.md)) | the same | extra loss rate, stress ratio | post hoc; none used to set anything |
+| 3 | 12-22 | two-point linear operator across the pipe, plain-pipe control of S-V2-3 only; the screen itself stays closed ([judge](../judge/v2_pipe_operator_audit.md)) | rotating pipe without rotation | stress coefficient | control only; no result for rotation |
+| 6 | 12-22 | renewed eddies, S-RENEW, frozen before the run ([judge](../judge/v2_renew_audit.md)) | rotating pipe, Re_τ0 500, 1140, 2000, simulated shears (not rows) | stress ratios L1 to L3, convex side L4 | failed by its frozen text at Re_τ0 500, N 1; no verdict at N 2; equal lives fail at N 1 |
+| 9 | 12-22 | exactly symmetric rapid term with a size-dependent pair, route A screen, lines first ([page](screen_route_a.md), [judge](../judge/v2_renew_audit.md)) | homogeneous shear, plain and rotating | plain shear, rotation range, pipe share, two laboratory sets | failed: range too narrow at both ends |
+| 1 | 12-22 | "the same rolls in both flows", paper estimate ([page](../ideas/v2_couette_bound.md)) | plane Couette against plane channel, Re_τ about 500, 950, 2000 | ww at equal y/h | can't be the whole explanation: Couette +0.8 u_τ² at y/h 0.1. |
 
 ## Owed before version 1
 
