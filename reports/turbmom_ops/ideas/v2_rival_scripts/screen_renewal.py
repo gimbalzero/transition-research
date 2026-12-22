@@ -72,7 +72,7 @@ def calibrate(S):
 
 
 def efficiency(R, i, S):
-    return abs(R[0, i]) / (R[0, 0] * abs(S))
+    return -R[0, i] / (R[0, 0] * S)
 
 
 def pipe(Re, N):
@@ -116,6 +116,13 @@ def ratios(St, S0, T, law, i):
     return list(zip(*out)), max(ages)
 
 
+def at_rest(S0, T, law, i):
+    try:
+        return f"{efficiency(model(S0, T, law, GRIDS[1])[1], i, S0[2 - i]):.3f}"
+    except NoVerdict as e:
+        return f"no verdict ({e})"
+
+
 def show(name, v, line, good):
     """Verdict at one point. Values in the order: coarse, coarse doubled age, fine, fine doubled age."""
     word = "NO VERDICT (grids or ages differ)" if not same(v, line) else "holds" if good(v[-1]) else "fails"
@@ -126,7 +133,7 @@ def main():
     for law in ("along", "equal"):
         print(f"== lives: {law}")
         for Re in (500, 1140, 2000):
-            S0, d0 = pipe(Re, "0")
+            S0, d0 = pipe(Re, 0)
             try:
                 T = calibrate(abs(S0[0])) if law == "along" else CONTROL
             except NoVerdict as e:
@@ -135,7 +142,8 @@ def main():
             print(f"pipe {Re}: S k/eps at N 0 {abs(S0[0]):.3f}, T/(k/eps) {T}")
             if T is None:
                 continue
-            for N in ("0.25", "0.5", "1", "2", "4"):
+            print(f"   efficiency at N 0: model {at_rest(S0, T, law, 2)} data {d0:.3f}")
+            for N in (0.25, 0.5, 1, 2, 4):
                 St, d = pipe(Re, N)
                 try:
                     (F, tz, rt), age = ratios(St, S0, T, law, 2)
@@ -152,6 +160,8 @@ def main():
             print(f"plane: NO VERDICT ({e})")
             continue
         print(f"plane: S k/eps {S0[1]:.3f}, T/(k/eps) {T}")
+        if T is not None:
+            print(f"   efficiency: model {at_rest(S0, T, law, 1)} data {d0:.3f}")
         for name, Rc in (("R40", 40.5), ("R20", 20.0)) if T else ():
             St, d = convex(name, Rc)
             try:

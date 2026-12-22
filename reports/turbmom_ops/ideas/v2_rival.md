@@ -84,7 +84,7 @@ Two fitted, against six in version 1. The size step of the hand-over is a furthe
 
 | Class | Expected | Confidence |
 |---|---|---|
-| Homogeneous shear | stress ratio up to 0.284 k at `S T` 1.25 with `rr`, `zz`, `tt` 0.38, 1.08, 0.54 (`along_k.out`). Beyond `S T` about 1.6 it falls into a streak-only state | computed; two grids within 0.5% up to 1.25, 4% in `rr` at 1.5 |
+| Homogeneous shear | stress ratio 0.288 k at `S T` 1.25 with `rr`, `zz`, `tt` 0.37, 1.09, 0.54 (`along_k.out`). Beyond `S T` about 1.6 it falls into a streak-only state | computed; two grids within 0.5% up to 1.25, 3.5% in `rr` at 1.5 |
 | Channel, pipe | too much `u²`, as in published linear models; log layer by scaling; its constant from number 2. A computed-memory relative of this closure gave κ 1.4 here (LRA-T), a serious warning | low |
 | Plane Couette | rolls are fed because production persists to the centre (E6), then lift streaks from the whole velocity difference; in a channel production vanishes there. Right direction | medium for sign, low for size |
 | Couette-Poiseuille, annulus, one rough wall | zero stress and velocity maximum separate by themselves, because the stress is an integral over a layer with different eddies on each side | medium for sign |
@@ -157,15 +157,22 @@ No number may be changed afterwards. If there is no life with production = dissi
 **Averages over age (changed 2026-12-22, before any run; nothing else in the script's physics, inputs or lines changed).** The first version stopped at a fixed age and did not test it. Now the oldest age grows by 1.5 until every stress changes by
 less than 0.1% of its normal stresses, and is then doubled. Both grids and both ages must agree within 2% of the larger of the value and its line. A non-finite average, one that does not converge, or a disagreement is **no verdict at that point**: never a pass, never a fail.
 Statement N is dead if any judged point fails, and has passed only if every judged point holds. Tested on plane shear without rotation and on made-up gradients (`test_screen.py`).
-*Found while testing, not changed:* the age step of N's own law is a first-order rule and is the same on both grids, so the grid check can't see it. In plane shear at `S T` = 1 the stress ratio is 0.257 at the script's step, 0.260
-at half and 0.261 at a quarter: about 2% low. Giving the first age half weight would remove most of it. It needs a ruling, as it is a change of the script.
-N = 4, Re_τ0 500 and the control are printed, not judged. **Control:** equal lives, `T = 0.38 k/ε`, the earlier screen with only the swirl shear added.
+*Corrected on the judge's ruling, before the run:* the first and last age now carry half weight in N's own law (its plane-shear stress was about 2% low); a stress of reversed sign now fails L1 and L4; N is passed as a number
+(as text the script stopped at the first read); the efficiencies without rotation are printed.
 
-**What each outcome says.**
-- All met: rotation and curvature need no new nonlinear physics, only the eddies' direction. Next: the layer form on Couette against channel.
-- L1 alone fails, too little suppression: A3 broke. The loss itself changes under rotation (E1), and that change must be derived.
-- L2 or L3 fails: the direction of the eddies is wrong, and with it statement N.
-- L4 alone fails: the same number can't serve pipe and convex wall, as with the Rayleigh-frequency rate.
+**Read beside L1 and L4: the starting point is already off.** Without rotation N gives efficiencies of 0.125, 0.119 and 0.126 in the pipe (Re_τ0 500, 1140, 2000) where the simulations have 0.158, 0.146 and 0.148. In the plane channel
+it is 8% low (the judge's numbers). L1 and L4 judge only the *change* with rotation or curvature.
+
+**What each outcome says** (the judge's table). Any point without a verdict means no pass. None may be possible at N = 2.
+
+| Control (equal lives) | N | Reading |
+|---|---|---|
+| holds | holds | the wrong shear explains S-V2-1's stress miss; direction is not needed |
+| fails | holds | the life matters; whether its form or its length is unknown |
+| holds | fails | N's life law is worse |
+| fails | fails | neither the shear nor this life is enough; A2, A3 and locality stay open |
+
+L2 or L3 fails: N is dead for the pipe; which assumption broke is not known.
 
 **Expected, first version** (lowered after S-V2-1 to 35%, 25%, 35%, 20% and 4%; see [v2_two_foundations.md](v2_two_foundations.md)): L2 met (75%), L3 met (55%), L4 met (45%), L1 met (30%); all four about 15%. For aligned eddies alone E4 gives far too little suppression at N = 1
 (about 0.9 against 0.51), so L1 rests on the inclined eddies and E5.

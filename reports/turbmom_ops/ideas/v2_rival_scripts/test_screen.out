@@ -9,9 +9,9 @@ fast growth, along: no verdict (average not converged with age)
 == part 3
 equal: no rotation against itself, pipe and channel axes: (np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)) (np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)); |tz/rz| 1.5e-17 |rt/rz| 3.7e-17
 equal: made-up gradient, age 21: 0.8430 0.8430 0.8434 0.8434 | 0.3415 0.3415 0.3411 0.3411 | 0.1357 0.1357 0.1357 0.1357
-along: no rotation against itself, pipe and channel axes: (np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)) (np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)); |tz/rz| 1.2e-18 |rt/rz| 2.3e-17
-along: made-up gradient, age 60: 0.8139 0.8139 0.8136 0.8136 | 0.3689 0.3689 0.3689 0.3689 | 0.3085 0.3085 0.3085 0.3085
+along: no rotation against itself, pipe and channel axes: (np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)) (np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)); |tz/rz| 9.8e-18 |rt/rz| 2.8e-17
+along: made-up gradient, age 60: 0.8307 0.8307 0.8304 0.8304 | 0.3739 0.3739 0.3738 0.3738 | 0.3119 0.3119 0.3119 0.3119
 == part 4
-along, plane shear S T 1, step 0.04: -rz/k 0.2571 rr/k 0.4788
-along, plane shear S T 1, step 0.02: -rz/k 0.2600 rr/k 0.4770
-along, plane shear S T 1, step 0.01: -rz/k 0.2614 rr/k 0.4762
+along, plane shear S T 1, step 0.04: -rz/k 0.2627 rr/k 0.4753
+along, plane shear S T 1, step 0.02: -rz/k 0.2628 rr/k 0.4753
+along, plane shear S T 1, step 0.01: -rz/k 0.2628 rr/k 0.4753

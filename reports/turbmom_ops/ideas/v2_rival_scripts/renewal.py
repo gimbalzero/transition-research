@@ -70,7 +70,7 @@ def life_along(T, G, Om, K, W, span=40.0, dt=0.04):
     for _ in range(300):
         r = 3 * (N @ (R * [1, 1, 1, 2, 2, 2])) / R[:3].sum() / T
         age = np.concatenate([np.zeros((1, len(W))), np.cumsum((r[1:] + r[:-1]) * h / 2, 0)])
-        new = np.einsum("tp,tpc->c", np.exp(-age) * W, Q)
+        new = np.einsum("tp,tpc->c", np.exp(-age) * W * np.r_[.5, np.ones(n - 1), .5][:, None], Q)
         new *= 2 / new[:3].sum()
         if abs(new - R).max() < 1e-6:
             return new[[0, 3, 4, 3, 1, 5, 4, 5, 2]].reshape(3, 3)
