@@ -39,6 +39,11 @@ CARRIES = {"sa_rc": None,
 CURVED_NOTE = "vorticity production (SST-V base): in the curved channel it differs from production by the strain rate"
 CAP = {("sst_vrc", "rotating_channel"): 3200}                    # SPEC section 7: the one exception to 25600
 CAP_NOTE = "not converged to 3200 intervals; SPEC's 25600 not tried"
+# the highest rotation (Ro or N) at which the two codes were compared in a turbulent state and agreed within 0.1 %
+# (validation/turbmom_b1d_rc_extremes.log).  SST-VRC on the rotating channel was never compared: every turbulent row
+COMPARED_TO = {("sa_rc", "rotating_channel"): 1.90, ("sst_vrc", "rotating_channel"): 0.0,
+               ("sa_rc", "rotating_pipe"): 0.97, ("sst_vrc", "rotating_pipe"): 1.84}
+UNCOMPARED_NOTE = "no turbulent two-code comparison at this rotation"
 FLOWS = ("rotating_channel", "rotating_pipe", "curved_channel")
 FORMAT = "b1d-rc-side-1"
 LEDGER = "reports/turbmom_ops/b1d/rc_runs.jsonl"                 # append-only; committed with the values
@@ -138,13 +143,16 @@ def capped_unfinished(rec, cap):
     return unfinished_starts(rec)
 
 
-def notes(rec, model, flow):
+def notes(rec, model, case):
     """what is printed with a row's value."""
-    out = [CARRIES[model]] if CARRIES[model] else []
+    flow, out = case["flow"], [CARRIES[model]] if CARRIES[model] else []
     if model == "sst_vrc" and flow == "curved_channel":
         out.append(CURVED_NOTE)
     if (model, flow) in CAP and any("value_tight" not in t for v in rec["solves"].values() for t in v["starts"]):
         out.append(CAP_NOTE)                                     # no accepted pair for that start
+    turbulent = any(t.get("nut_max", 0) >= 1 for v in rec["solves"].values() for t in v["starts"])     # SPEC 4
+    if turbulent and case.get("Ro", case.get("N", 0.0)) > COMPARED_TO.get((model, flow), math.inf):
+        out.append(UNCOMPARED_NOTE)
     return out
 
 
@@ -179,7 +187,7 @@ def solve_case(case, group, model, saved=None):
         missing = missing_labels(row, rec)
         if missing:
             raise RuntimeError(f"{rid}: the solver gave no {missing}; no record is written")
-        rec.update(column=COLUMNS[model], notes=notes(rec, model, row["flow"]))
+        rec.update(column=COLUMNS[model], notes=notes(rec, model, case))
     return out
 
 

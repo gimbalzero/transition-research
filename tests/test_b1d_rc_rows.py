@@ -109,11 +109,25 @@ def test_names_labels_and_the_one_cap():
     assert T.capped_unfinished(rec, 3200) == [] and len(T.capped_unfinished(rec, None)) == 2
     early = dict(solves={"main": {"starts": [dict(failed, grid=1600)]}})
     assert len(T.capped_unfinished(early, 3200)) == 1
-    assert T.CAP_NOTE in T.notes(rec, "sst_vrc", "rotating_channel")
+    channel, curved = dict(flow="rotating_channel", Ro=0.5), dict(flow="curved_channel", R=10.0)
+    assert T.CAP_NOTE in T.notes(rec, "sst_vrc", channel)
     good = dict(solves={"main": {"starts": [accepted, dict(accepted, start=2)]}})
-    assert T.notes(good, "sst_vrc", "rotating_channel") == [T.CARRIES["sst_vrc"]]
-    assert T.notes(rec, "sst_vrc", "curved_channel") == [T.CARRIES["sst_vrc"], T.CURVED_NOTE]
-    assert T.notes(rec, "sa_rc", "rotating_channel") == []
+    assert T.notes(good, "sst_vrc", channel) == [T.CARRIES["sst_vrc"]]
+    assert T.notes(rec, "sst_vrc", curved) == [T.CARRIES["sst_vrc"], T.CURVED_NOTE]
+    assert T.notes(rec, "sa_rc", channel) == []
+
+
+@pytest.mark.parametrize("model, flow, key, limit", [("sa_rc", "rotating_channel", "Ro", 1.90),
+                                                     ("sa_rc", "rotating_pipe", "N", 0.97),
+                                                     ("sst_vrc", "rotating_pipe", "N", 1.84),
+                                                     ("sst_vrc", "rotating_channel", "Ro", 0.0)])
+def test_the_label_above_the_compared_rotation(model, flow, key, limit):
+    start = lambda nut: dict(solves={"main": {"starts": [dict(start=1, grids=[200, 400], values=[1.0, 1.0],
+                                                             value_tight=1.0, nut_max=nut)]}})
+    noted = lambda nut, x: T.UNCOMPARED_NOTE in T.notes(start(nut), model, {"flow": flow, key: x})
+    assert noted(2.0, limit + 0.01) and not noted(0.9, limit + 0.01)          # laminar rows do not carry it
+    if limit:
+        assert not noted(2.0, limit)
 
 
 @pytest.mark.parametrize("flow, model, nmax", [("rotating_channel", "sst_vrc", 3200), ("rotating_channel", "sa_rc", None),

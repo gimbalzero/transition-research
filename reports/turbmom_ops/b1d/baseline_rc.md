@@ -196,5 +196,14 @@ Without `--run-rows` it solves off-row stand-ins. With it, the F3 rows, and only
 lock and the frozen-row recognition are imported from `tools/b1d_run_rows.py`, and the permission must name `sa_rc` /
 `sst_vrc`, so one given for the scored run does not open these. Records go to `side_records/` in their own format with
 their own run list (`rc_runs.jsonl`); the adapter refuses them. `--flows` leaves a flow out ("not run"). The names, what each
-column carries and the one cap (3200) are fixed in the file, which is hashed into every record; no option changes a
+column carries, the one cap (3200) and the limits of the rotation label below are fixed in the file, which is hashed into every record; no option changes a
 grid or a tolerance. Tests: `tests/test_b1d_rc_rows.py`.
+
+**Rotation label** (judge's second report): a turbulent row above the highest rotation at which the codes were compared
+turbulent carries "no turbulent two-code comparison at this rotation". With the switch cases of section 8 the limits
+are Ro 1.90 (S-A-RC), N 0.97 (S-A-RC) and N 1.84 (SST-VRC). SST-VRC was never compared on the rotating channel, so
+every turbulent SST-VRC row there carries it (stricter than the report's Ro 1.0).
+
+**Launch** (judge): only after SST's run 2 is published, with a permission naming `sa_rc` and `sst_vrc`. The first
+capped SST-VRC record is inspected before the rest start: `part --model sst_vrc --index 0 --run-rows --out DIR`, then
+`start` with the same `--out` (a written part is not solved again).
