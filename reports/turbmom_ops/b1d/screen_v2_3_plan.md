@@ -1,5 +1,8 @@
 # Screen S-V2-3: the same linear dynamics in the real pipe. Plan
 
+> **CLOSED 2026-12-22: undecided.** The N = 0 control failed line (c). Judge's ruling: this version is closed; it may only come back as a new, judged version, with nothing run at N > 0 before that. The corrections
+> the ruling asks for are at the end of this page. The text above that section is kept as committed, including statements the ruling found wrong.
+
 Written 2026-12-22, before any run on the pipe, N = 0 included. Script: `screens/screen_v2_3.py`. Screen-grade; diagnosis only.
 **Nothing at N > 0 is run before the judge's yes.** The control (N = 0) is run after this page is committed.
 
@@ -116,3 +119,25 @@ forcings. The *distribution* of the stress over the radius follows the forcing's
    and a non-negative solution may not exist.
 
 I lean to 3, and to doing none of them before S-RENEW is in, since three of its outcomes make this screen pointless.
+
+## Ruling and corrections
+
+**Status: closed, undecided.** The three options above are settled: dropping line (c) is not legitimate; solving g(r) at N = 0 is legitimate only as a new version, with this failure reported and counted.
+
+**Statements above that are wrong or too strong**
+
+| Statement | Correction |
+|---|---|
+| "Only the geometry changes"; "S-V2-3 minus that control is the effect of geometry alone" | Viscosity, eddy size, the forcing's shape and the radial variation of T differ from S-V2-1 as well |
+| G2 as a line | It does not survive the solver's accuracy. On made-up flows the azimuthal stress was off always the same way (0.095 against 0.107; 0.001 against 0.006), so four settings that agree do not reveal it. The judge estimates that a shift of 0.15 in the exponent moves the torque by 0.03, 0.05, 0.09, 0.17, 0.34 at N = 0.25 to 4: within that error up to N = 1 |
+| "An unstable mode: G1 and G2 fail at that N" | As coded, G1 would fail also if only a *shifted* swirl were unstable |
+| "S-RENEW passes: A0 is not what broke" | A pass shows that A0 *need not* have broken, not that it did not |
+| "Its control inside the band makes the screen pointless" | Wrong: that control's torque is not zero at the simulated shear, and "the band" was not defined |
+| "L1, L2 or L3 fails: A0 is the assumption they share" | Not the only one: isotropic rebirth, the rotation-blind rate and stationarity are shared too |
+
+**Cause of the azimuthal offset, found afterwards:** part solver error, part a real effect of eddy size. A spectral operator that removes the first is in [pipe_operator.md](pipe_operator.md). So the
+test above counted a real effect as error, and its accuracy figure (5 to 10%) is not a measure of the solver.
+
+**What a new version would have to fix before solving for g(r):** the equation (stress is quadratic in sqrt(g) as the script forces it), radial range, target, tolerance; regularisation from N = 0 only; several starts, a line counting only if
+all acceptable g agree; no non-negative solution for any shape means stop; a new control quantity not used in the solve; g held as a strength over N. The shapes would then differ mainly in eddy size, so their agreement would show less.
+No new version is written until S-RENEW is in (coordinator).
