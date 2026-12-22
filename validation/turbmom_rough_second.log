@@ -1,0 +1,79 @@
+B0      coarse 5.057887768157  fine 5.057887768157
+B0      scipy.integrate.quad 5.057887768157
+k1+     coarse 3.976042607738  fine 3.976042607738
+case  1  channel 500, 0.03
+    wall 1: tau_w 1  k+ 15  delta+ 2.054197448
+    U_b+          coarse 16.2396060786  fine 16.2396061238  grid 2.8e-09  ode 6.3e-13
+    U_c+          coarse 19.1063443706  fine 19.1063444162  grid 2.4e-09  ode 1.5e-11
+    U_band+       coarse 15.2282988119  fine 15.2282988582  grid 3.0e-09  ode 2.9e-14
+case  2  channel 2500, 0.01
+    wall 1: tau_w 1  k+ 25  delta+ 3.693423028
+    U_b+          coarse 18.6612936308  fine 18.6612937983  grid 9.0e-09  ode 2.0e-14
+    U_c+          coarse 21.5191481458  fine 21.519148313  grid 7.8e-09  ode 1.7e-12
+    U_band+       coarse 17.5505323279  fine 17.5505324953  grid 9.5e-09  ode 9.3e-15
+case  3  channel 300, 0.4
+    wall 1: tau_w 1  k+ 120  delta+ 10.16020535
+    U_b+          coarse 8.86891055334  fine 8.86891055348  grid 1.5e-11  ode 3.8e-13
+    U_c+          coarse 11.4631217954  fine 11.4631217947  grid 6.1e-11  ode 4.6e-12
+    U_band+       coarse 7.79218153833  fine 7.79218153847  grid 1.7e-11  ode 3.9e-15
+case  4  pipe 50000, 0.01
+    wall 1: tau_w 0.003072679931  k+ 13.85793981  delta+ 1.83210226
+    lambda        coarse 0.0245814404539  fine 0.0245814394497  grid 4.1e-08  ode 2.9e-13
+case  5  pipe 300000, 0.05
+    wall 1: tau_w 0.006086209202  k+ 585.106202  delta+ 24.38539138
+    lambda        coarse 0.0486896747917  fine 0.0486896736175  grid 2.4e-08  ode 2.3e-13
+case  6  pipe 2e+06, 0.02
+    wall 1: tau_w 0.004402282648  k+ 1326.993994  delta+ 45.70632247
+    lambda        coarse 0.0352182622055  fine 0.0352182611834  grid 2.9e-08  ode 2.4e-13
+case  7  two_walls 1000, 0.05, 0
+    wall 1: tau_w 1.231252741  k+ 55.4809143  delta+ 6.803901384
+    wall 2: tau_w 0.7687472593  k+ 0  delta+ 0
+    tau1/|tau2|   coarse 1.60163531005  fine 1.60163529132  grid 1.2e-08
+    U_b/sqrt(Gh)  coarse 16.2895757716  fine 16.2895759167  grid 8.9e-09  ode 6.6e-15
+case  8  two_walls 5000, 0.04, 0
+    wall 1: tau_w 1.336627662  k+ 231.2252289  delta+ 14.08002881
+    wall 2: tau_w 0.6633723382  k+ 0  delta+ 0
+    tau1/|tau2|   coarse 2.01489810192  fine 2.01489809698  grid 2.5e-09
+    U_b/sqrt(Gh)  coarse 17.6797212508  fine 17.6797214634  grid 1.2e-08  ode 4.7e-14
+case  9  two_walls 600, 0.02, 0.1
+    wall 1: tau_w 0.7711100498  k+ 10.53754465  delta+ 1.145649153
+    wall 2: tau_w 1.22888995  k+ 66.51318531  delta+ 7.579820745
+    tau1/|tau2|   coarse 0.627485044199  fine 0.627485032056  grid 1.9e-08
+    U_b/sqrt(Gh)  coarse 14.2569255227  fine 14.2569257279  grid 1.4e-08  ode 1.3e-13
+case 10  couette 12000, 0.05, 0.05
+    wall 1: tau_w 0.003646258436  k+ 36.23055392  delta+ 5.067551979
+    wall 2: tau_w 0.003646258436  k+ 36.23055392  delta+ 5.067551979
+    C_f           coarse 0.00729251700851  fine 0.00729251687278  grid 1.9e-08  ode 2.8e-14
+case 11  couette 20000, 0.1, 0
+    wall 1: tau_w 0.002959396357  k+ 108.8006683  delta+ 9.698560678
+    wall 2: tau_w 0.002959396357  k+ 0  delta+ 0
+    C_f           coarse 0.00591879289928  fine 0.00591879271431  grid 3.1e-08  ode 6.3e-14
+case 12  couette 5000, 0.03, 0
+    wall 1: tau_w 0.002857910284  k+ 8.018913979  delta+ 0.605195644
+    wall 2: tau_w 0.002857910284  k+ 0  delta+ 0
+    C_f           coarse 0.00571582056986  fine 0.00571582056868  grid 2.1e-10  ode 1.3e-13
+case 13  annulus 0.5, 40000, 0.03, 0
+    wall 1: tau_w 0.005226940661  k+ 86.75710087  delta+ 8.716838704
+    wall 2: tau_w 0.002637457634  k+ 0  delta+ 0
+    C_f,i         coarse 0.010453881477  fine 0.0104538813224  grid 1.5e-08  ode 2.3e-13
+    C_f,o         coarse 0.00527491514193  fine 0.005274915268  grid 2.4e-08  ode 2.3e-13
+    r_0/r_o       coarse 0.789485231803  fine 0.789485227209  grid 5.8e-09
+case 14  annulus 0.2, 100000, 0.05, 0.05
+    wall 1: tau_w 0.008867603744  k+ 470.8397749  delta+ 21.16747147
+    wall 2: tau_w 0.006259504182  k+ 395.585142  delta+ 19.01899754
+    C_f,i         coarse 0.0177352077908  fine 0.0177352074877  grid 1.7e-08  ode 1.1e-14
+    C_f,o         coarse 0.0125190085901  fine 0.012519008364  grid 1.8e-08  ode 1.1e-14
+    r_0/r_o       coarse 0.501943767333  fine 0.501943767492  grid 3.2e-10
+case 15  annulus 0.8, 25000, 0, 0.04
+    wall 1: tau_w 0.003247318993  k+ 0  delta+ 0
+    wall 2: tau_w 0.005470219736  k+ 73.96093385  delta+ 8.036895861
+    C_f,i         coarse 0.00649463865021  fine 0.00649463798561  grid 1.0e-07  ode 8.1e-14
+    C_f,o         coarse 0.0109404398225  fine 0.0109404394724  grid 3.2e-08  ode 8.1e-14
+    r_0/r_o       coarse 0.86943493614  fine 0.869434932961  grid 3.7e-09
+case 16  channel 500, 0
+    wall 1: tau_w 1  k+ 0  delta+ 0
+    U_b+          coarse 18.2000676486  fine 18.2000685243  grid 4.8e-08  ode 1.4e-13
+    U_c+          coarse 21.1393410199  fine 21.1393419021  grid 4.2e-08  ode 1.1e-12
+    U_band+       coarse 17.2272077561  fine 17.2272086389  grid 5.1e-08  ode 1.9e-14
+largest coarse-fine relative difference 1.0e-07 (limit 5e-5): PASS
+largest fine-ODE relative difference    1.5e-11 (limit 5e-5): PASS
