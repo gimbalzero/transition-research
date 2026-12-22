@@ -234,7 +234,25 @@ model: exact solution within 0.01 %, manufactured solution with observed order, 
   read from `b1d.py` are unchanged (if so the free-shear log tags and caches stay valid); the free-shear tests and
   `check_repo.py` on the merged tree; the replays above, run on the merged commit.
 
-## 9. Direct residual of accepted solves (no Jacobian): stopped at the first finding
+## 9. Direct residual of accepted solves
+
+Criteria written before the runs (plan, last section). (1), (2): residual, no Jacobian, over the node's largest term and
+over the equation's largest term anywhere, at most 1e-4. (3): one full correction from a central-difference Jacobian with
+a node-relative step, at most 1e-5. All stages and grids, both starts, off the rows (jets and plane wake with one
+constant changed).
+
+**The script's self-check, and why the first run stopped.** It compares the sum of the terms written out in the script
+with the solver's own residual at every node, to catch a slip in the copy; it is not a criterion on the solution. In the
+jet and wake momentum balance the solver differences the summed face flux once, while the copy differences the diffusive
+and convective fluxes separately, so they differ by the rounding of the face fluxes. The first comparison scale held the
+terms but not those fluxes and stopped at 1.5e-7 against 1e-9. The scale now includes them, as the planned form does.
+The limit 1e-9 and the criteria are unchanged.
+
+### 9a. S-A and SST (`..._residual.py` and log): every accepted solve on all five flows passes (1), (2) and (3)
+
+(1) at most 2e-6, (3) at most 1.8e-9, S moved by the correction at most 2.4e-7 of the limit.
+
+### 9b. k-omega, first run (stopped at the first finding)
 
 Criterion written before the run (plan, last section): solved means residual over the node's largest term (1) and over
 the equation's largest term anywhere (2), both at most 1e-4. Screen-grade: from a script that is not committed.
