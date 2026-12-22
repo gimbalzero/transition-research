@@ -231,3 +231,27 @@ Warburton & Pirie and Kays & Leung: not found (I recall Kays & Leung being smoot
 
 Hanjalic1972 is already registered; add title "Fully developed asymmetric flow in a plane channel", pages 301-335.
 
+
+
+---
+
+**Best lead: KfK 2885. No k_s independent of the run was confirmed for any source.**
+
+| Source | Set-up | Stress on each wall | k_s / h+ | Verdict |
+|---|---|---|---|---|
+| [KfK 2885, Meyer & Vogel 1979](https://publikationen.bibliothek.kit.edu/270013991/3812013) (open; setup pages) | Air, flat channel, one ribbed wall (rectangular or trapezoidal), other smooth; p=90 mm, p/h=10.71, h/(wall spacing) 0.04-0.14; Re 1e5-5e5 | Smooth: Preston tube. Rough: dp/dx balance and direct rib force | R from this run; no outside source found. h+ above 300 (my estimate) | Both walls measured |
+| [AE-243, 1966](https://www.osti.gov/etdeweb/servlets/purl/20949487) (open; setup pages) | Annulus, smooth tube 130.05 mm; rod root 29.0 mm, smooth and two finned; Re about 1.6e5-4e5 | dp/dx plus hot-wire zero-shear radius; authors caution on hot-wire accuracy | None independent; h+ not found | Weaker |
+| [AE-271, 1967](https://www.osti.gov/etdeweb/servlets/purl/20949452) (open; setup pages) | Same tube diameter, 55/58 mm rods, 24 roughnesses | Pressure drop, Hall split | Annulus-derived; rods differ from AE-243 | Not a match |
+| TRG 539(W), Cowin, Wilkie et al. 1963 | Rectangular channel, rectangular fins on one **or both** walls (per AE-271's table) | Not read | Symmetric run could give independent k_s | **Get this** |
+| [KfK 3026, Meyer 1980](https://publikationen.bibliothek.kit.edu/270014944/3812122) | Rectangular channel, 3-D roughness | Not read | Not read | Check |
+
+Not found online: Wilkie 1967, Lawn & Hamlin, TRG 539(W). Maubach and Dalle Donne reports were not opened. I found no register row for Wilkie or Meyer; "Meyer 1979" may be KfK 2885 (unverified).
+
+**Blindness:** AE-243's summary, conclusions and a results table, and KfK 2885's abstract and results pages, show values. I saw some; none is repeated.
+
+**papers.md**
+- | Meyer1979 | Meyer, L. & Vogel, L. (1979). The velocity distribution and pressure loss at artificial roughnesses with sharp and rounded edges. KfK 2885 | KIT link | rough/smooth search | open |
+- | KjellstromLarsson1967 | Kjellström, B. & Larsson, A.E. (1967). Improvement of reactor fuel element heat transfer by surface roughness. AE-271 | OSTI link | search | open |
+- | Cowin1963 | Cowin, M., Wilkie, D. et al. (1963). Friction factor measurements in a rectangular channel with artificially roughened walls. TRG 539(W) | no URL | search | wanted |
+- Kjellstrom1966: add the OSTI link, status open.
+
