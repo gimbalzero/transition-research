@@ -48,3 +48,22 @@ dropped as a yardstick.** A and B1 differ by 0.08 in `U+` at `y+` 100 of the cha
 What this overturns: reading R4 as the page states it (form C) is contradicted by the report's own fig. 5.1. The
 channel and rotating-channel reproductions in the other logs were made with form C; they did not separate the forms.
 No score of this column exists, and none is to be made.
+
+## Cross-check with the second code (after the stop; both on the rejected form C, so no value is a result)
+
+Second code: branch `claude/b1d-baseline-asbm-second`, commit a5c95ff. Compared with
+`validation/turbmom_b1d_asbm_cases.log` (finest grid of each).
+
+- **A fault in the first code, found by this comparison: `cp_cpqs` is wrong.** `solver_equations.md` section 6 has the
+  walls at `u = -1` and `+1`; `b1d_asbm.py` sets 0 and 1, half the relative wall speed (`Retau` 656.2 against the second
+  code's 744.3). Its laminar check used the same wrong setup, so it passed. The code and its logs are left as they were;
+  **no `cp_cpqs` number of the first code is usable**, and "all flow types pass" in the page's table 6.1 does not hold
+  for it.
+- Ten other cases agree within 0.05% (channel, open channel, pipe, annulus, Couette, KKH, Corenflos, Cheng, curved,
+  injection).
+- Rotating channel: unstable wall 905.04 against 904.63 (0.05%); stable wall 481.64 against 482.53 (0.18%, not settled
+  in either code).
+- Not compared: the channel at `Re_tau` 3000 (the gap to fig. 5.2 stays unexplained).
+- The second code reports, at a frozen state on the rotating channel's stable side, a total stress that is not monotone in
+  the shear, so its solution depends on grid and start; and that the page gives no closure order for `eps` and `F`
+  (both codes solve them together at each point). Neither was checked here.
