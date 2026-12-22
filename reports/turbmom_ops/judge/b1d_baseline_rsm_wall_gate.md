@@ -105,3 +105,47 @@ VERDICT: joining FROZEN; page NOT TESTABLE as the quoted page; own-wall starts r
 3. **Sink and supersonic laminar checks:** good enough; rerun, largest error 3.6e-5. They use constant viscosity and no turbulence. A launch still needs the second code and a gated runner and reader.
 
 NOT CHECKED: Couette-Poiseuille near zero stress from the tenfold own-wall start did not converge on 200 or 400 cells; finer grids not tried. No run record opened. Worktrees removed.
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D SSG/LRR-omega, per-wall run and page  commit=c4559a0f
+VERDICT: per-wall run FROZEN WITH LIMITS: it may run at c4559a0f, values unopened. Join FROZEN. Page NOT TESTABLE until finding 1 is fixed.
+
+**1. Runner: right.** 24 cases, 47 rows; starts taken per wall. One off-row case ran in 15 s; restarting it left the record unchanged. Solver files the rows use are unchanged since both earlier runs.
+- [minor] Corenflos intermediate has one reference wall; the other wall gets the same value. The five CPQS rows, also with one, stay in the rms run.
+
+**2. Near zero stress: both are right.** With the log's wall values, started directly:
+- 200 cells: both starts fail
+- 400 cells: the tenfold start fails, the ordinary one converges
+
+The runner starts at 100 cells and carries that field up, so it converges as the helper says.
+- [limits] Convergence there depends on the 100-cell solve. After it both starts gave the same values, so their agreement is weak evidence of a unique solution.
+
+**3. Join: right.** On invented records for all 88 rows, every two-wall answer came from the per-wall run and every number was unchanged. With a part missing, nothing was written.
+
+**4. Page**
+
+FINDINGS
+1. [decides] The second-edition text is missing, though SPEC wants it directly above the tables. The page prints the stale "69 of 108" and "25 centres". The edition 1 count is missing too.
+2. [limits] Held rows appear only among the row notes, and the tables call them "not run: no answer given". Nothing explains this.
+3. [limits] Second code: good on the flows claimed, except strong rotation. Rotating channel Ro 2.1 and 2.7 and rotating pipe N 2 and 4 (6 rows) get verdicts without a comparison there. Off-row at Ro 2.5 and N 3 neither code converged. The row notes say so; the front text doesn't.
+4. [limits] The tables print a partial headline and "of 117". Neither may be quoted.
+
+Present and right: verdicts by its own second code, rough walls "cannot run" and apart from "not run", finer grids and labels, failed solves, faults, repeats, held hashes, laminar distance and transport mark, starts and algebraic-model sentences, reason for missing flows.
+
+**Count to quote:** "x of 99 wall rows, 13 of them rough rows it cannot run; 13 sink and supersonic rows not run". Compare other models on the same 99 only (97 for version 1).
+
+**5. Two parts: acceptable, on conditions.** Wall verdicts don't depend on the other 13 rows. It would spoil:
+- the headline and any "of 112" until part two
+- the blindness of choices still open for sink and supersonic
+
+So before part one is opened, commit those flows' equations, solver hashes, settings and rows, and the promise to publish part two whatever it shows. Without that, wait.
+
+NOT CHECKED: any run record, answer or score of this model; other trial cases; rulings through the join; the comparison logs (read, not rerun); second-code source; sink and supersonic code. Worktree removed.
+
+---
+
+## Coordinator's decision, 2026-12-22, before any value is opened
+
+The wall flows of this model are published first (99 rows), sink and supersonic (13 rows) as a named part two, on the judge's condition in point 5. Reason: the choice of
+version 2 waits on the rotating and curved rows, and their verdicts do not depend on the other 13. Part two is published whatever it shows.
