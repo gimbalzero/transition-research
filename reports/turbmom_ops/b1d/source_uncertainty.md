@@ -1,5 +1,24 @@
 # B1D: what the sources say about the rows whose limit is the floor
 
+## Handover (2026-12-22)
+
+**State.** Evidence only; no frozen file, limit, centre or row changed, and no limit is proposed. The judge's ruling
+(`judge/b1d_limits_rulings.md` on `claude/upbeat-ptolemy-prz23u`) lets none of it into the limits; the coordinator
+accepted the three follow-ups (pipe law, scan check, scatter measure in words) as evidence.
+
+**Open.**
+- A second, independent reading of the Nikuradse scan (rough-wall helper) against
+  `data/rough_wall/nikuradse_scan_quadratic.dat`; if they differ, the rough-pipe figures here need another look.
+- Curved-channel imbalance at Re_b 87000: cause not established (averaging time of P26's profiles not printed).
+- The scatter measure is a proposal in words; nothing was computed with it.
+- Papers and files wanted: last section.
+
+**Logs** (each beside its script in `validation/`):
+- `turbmom_b1d_stress_route.log`: stress balance, the rule in [stress_route.md](stress_route.md).
+- `turbmom_b1d_nikuradse_scan.log`: recognised values against the scan reading.
+- `turbmom_b1d_source_routes.log`: curved-channel closure, S25, Coleman-Kim-Moser. Its rough-pipe part uses the
+  recognised text and is superseded by the scan log.
+
 Evidence for a later judged amendment. **No frozen file, limit, centre or row is changed.** Data and papers only: no
 model was run or looked at.
 
