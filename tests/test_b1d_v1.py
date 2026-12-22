@@ -73,3 +73,37 @@ def test_the_plan_leaves_out_exactly_the_held_back_rows():
     assert set(left) == {"injection_suction"} and len(left) == 2
     assert len(planned) == len(set(planned))
     assert sum(len(ids) for case, ids in parts if case is None) == 13
+
+
+@pytest.mark.parametrize("later, labels", [
+    ({1600: 1.0, 3200: 1.0}, []), ({1600: None, 3200: 1.0}, [V.FAILED]), ({1600: 1.0, 3200: 1.01}, [V.MOVED]),
+    ({1600: None, 3200: 1.01}, [V.FAILED, V.MOVED])])
+def test_an_accepted_pair_is_followed_to_the_finer_grids_and_only_labelled(monkeypatch, later, labels):
+    """SPEC section 4: the accepted value stays the score; later grids are printed and label the row."""
+    grids = {200: 1.0, 400: 1.0, 800: 1.0, **later}
+
+    def fake(case, n, start=1, tol=1e-8, source=None, domain=1.0):
+        if grids[n] is None:
+            raise V.NoSolution("invented")
+        return {"Ub_plus": grids[n]}, 50.0
+
+    monkeypatch.setattr(V, "solve", fake)
+    beside = {}
+    got = V.records({"flow": "channel"}, ["Ub_plus"], {"Ub_plus": lambda v: 1e-3}, beside=beside)
+    for start, finer in zip(got["Ub_plus"]["starts"], beside["Ub_plus"]["finer_grids"]):
+        assert start["grids"] == [200, 400] and start["values"] == [1.0, 1.0]
+        assert set(start) == {"start", "iteration_converged", "tol", "tol_tight", "grids", "values", "nut_max",
+                              "value_tight"}
+        assert finer["grids"][-1] == 3200 and finer["labels"] == labels
+        assert finer["values"] == [grids[n] for n in finer["grids"]]
+
+
+def test_the_curved_channel_scores_the_r_weighted_mean_and_prints_the_gap_mean():
+    assert V.CURVED_BULK == "r-weighted"
+    case = dict(CASES["curved_channel"], utau=0.05)
+    beside = {}
+    got = V.records(case, ["Cf_convex"], {"Cf_convex": lambda v: 1e-3 * v}, beside=beside)
+    scored = got["Cf_convex"]["starts"][0]["values"][1]
+    gap = V.solve(dict(case, bulk="gap"), got["Cf_convex"]["starts"][0]["grids"][1])[0]["Cf_convex"]
+    assert beside["Cf_convex"]["gap_mean"] == pytest.approx(gap, rel=1e-12)
+    assert abs(gap / scored - 1) > 1e-3

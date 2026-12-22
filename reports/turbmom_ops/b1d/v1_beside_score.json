@@ -4,7 +4,7 @@
   "Of 117 rows, final check not run: the 2 injection/suction rows are held back (SPEC section 9), have no answer and read \"not run\"; family F4 is left out of this column's headline.",
   "13 rows of F5 have no defined form (\"cannot run\"), so version 1 cannot pass all 117.",
   "Free shear: Result 50 amendment 3 records other self-consistent solutions, reached from other starting edges: plane jet 0.181 or 0.111, round jet 0.124, 0.105 or 0.072, plane wake 0.069 or 0.049 (that code, its grids). Version 1 is the upper branch.",
-  "Curved channel: the mean velocity held at 1 is the gap mean (CURVED_BULK); the choice against the r-weighted mean is with the judge.",
+  "Curved channel: the mean velocity held at 1 is the r-weighted mean (SPEC section 4); the value with the plain gap mean is printed beside and never scored.",
   "Mixing layer, SPEC section 8 item 1: the exact-solution check is against a high-accuracy numerical reference, not a closed form; for the judge to accept or not.",
   "Calibration rows of principle-c1 (50) are listed here; the row files label only the free-shear ones."
  ],

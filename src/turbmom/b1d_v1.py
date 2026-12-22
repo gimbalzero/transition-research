@@ -25,11 +25,14 @@ KAPPA, A, P, Q, C = CONST["kappa"], CONST["A"], CONST["p"], CONST["q"], CONST["c
 DAMP_EXP = 0.5
 GAMMA, SUTH, PR_T = 1.4, 0.41, 0.9                     # SPEC section 4, supersonic flows
 NO_FORM = "no defined form"
-# Which mean velocity of the curved channel is held at 1 (the u_b of Re_b): "gap", int u dr / (r_o - r_i), the page's
-# definition as it stands; or "r-weighted", int u r dr / int r dr.  With the judge; a change of this line is all.
-CURVED_BULK = "gap"
+# The mean velocity of the curved channel held at 1 (the u_b of Re_b and C_f): SPEC section 4, "r-weighted",
+# int u r dr / (r_c H).  "gap", the plain mean int u dr / H, is solved too and printed beside, never scored.
+CURVED_BULK = "r-weighted"
 END_POWER = 4                                          # grading toward the far end of a wall region (numerics only)
 N0, N_MAX = 200, 25600
+FINE_N = 3200                        # SPEC section 4: after an accepted pair every solve goes on to at least this
+MOVED = "finer grid moved more than the limit"
+FAILED = "finer grid failed"
 FREE_SIDE = ("Result 50 amendment 3 records other self-consistent solutions, reached from other starting edges: "
              "plane jet 0.181 or 0.111, round jet 0.124, 0.105 or 0.072, plane wake 0.069 or 0.049 (that code, "
              "its grids). Version 1 is the upper branch.")
@@ -305,12 +308,13 @@ def _annular(case, n, start, tol, source, utau):
         parts = profile(x, nut)
         if curved:
             noslip = sum(g.integral(S / r, depth) for depth, r, S, _ in parts)
-            if CURVED_BULK == "gap":                                  # by parts: u = r int S/r, u = 0 at both walls
+            bulk = case.get("bulk", CURVED_BULK)
+            if bulk == "gap":                                  # by parts: u = r int S/r, u = 0 at both walls
                 mean = -0.5 * sum(g.integral(S * r, depth) for depth, r, S, _ in parts) / (ro - ri)
-            elif CURVED_BULK == "r-weighted":
+            elif bulk == "r-weighted":
                 mean = -sum(g.integral(S * r**2, depth) for depth, r, S, _ in parts) / 3.0 / (0.5 * (ro**2 - ri**2))
             else:
-                raise ValueError(CURVED_BULK)
+                raise ValueError(bulk)
         else:
             noslip = sum(g.integral(S, depth) for depth, r, S, _ in parts)
             mean = -sum(g.integral(S * r**2, depth) for depth, r, S, _ in parts) / (ro**2 - ri**2)
@@ -647,32 +651,33 @@ def mixing_shoot(r, lo, hi, a, b, Fa, n, visc=None, source=None, sig_a=0.0):
     F(0)] and the nodes.  visc: a constant viscosity instead of the rule (laminar check only): sig is then the stress
     visc f', sig_a its value at a, and lo, hi are unused."""
     out = []
-    y = np.array([sig_a, r / (1 - r), Fa])
+    s, f, F = float(sig_a), float(r / (1 - r)), float(Fa)
 
-    def rhs(x, y):
-        sig, f, F = y
+    def rhs(x, sig, f, F):                                          # plain floats: this is the slow loop
         if visc is not None:
-            return np.array([-F * sig / visc, sig / visc, f])
-        L = KAPPA * max(x - lo, 0.0) * max(hi - x, 0.0) / (hi - lo)
-        L = max(L, 1e-12)
+            return -F * sig / visc, sig / visc, f
+        L = max(KAPPA * max(x - lo, 0.0) * max(hi - x, 0.0) / (hi - lo), 1e-12)
         s1, s2 = (0.0, 0.0) if source is None else (source[0](x), source[1](x))
-        return np.array([-F / (2 * L) + s1, sig / L + s2, f])
+        return -F / (2 * L) + s1, sig / L + s2, f
 
     F0 = None
-    for x0, x1 in ((a, 0.0), (0.0, b)):
-        xs = np.linspace(x0, x1, n // 2 + 1)
-        h = xs[1] - xs[0]
-        for x in xs[:-1]:
-            out.append((x, *y))
-            k1 = rhs(x, y)
-            k2 = rhs(x + h / 2, y + h / 2 * k1)
-            k3 = rhs(x + h / 2, y + h / 2 * k2)
-            k4 = rhs(x + h, y + h * k3)
-            y = y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+    for x0, x1 in ((float(a), 0.0), (0.0, float(b))):
+        half = n // 2
+        h = (x1 - x0) / half
+        for i in range(half):
+            x = x0 + i * h
+            out.append((x, s, f, F))
+            a1, b1, c1 = rhs(x, s, f, F)
+            a2, b2, c2 = rhs(x + h / 2, s + h / 2 * a1, f + h / 2 * b1, F + h / 2 * c1)
+            a3, b3, c3 = rhs(x + h / 2, s + h / 2 * a2, f + h / 2 * b2, F + h / 2 * c2)
+            a4, b4, c4 = rhs(x + h, s + h * a3, f + h * b3, F + h * c3)
+            s = s + h / 6 * (a1 + 2 * a2 + 2 * a3 + a4)
+            f = f + h / 6 * (b1 + 2 * b2 + 2 * b3 + b4)
+            F = F + h / 6 * (c1 + 2 * c2 + 2 * c3 + c4)
         if F0 is None:
-            F0 = y[2]
-    out.append((b, *y))
-    return np.array([y[0], y[1] - 1 / (1 - r), F0]), np.array(out)
+            F0 = F
+    out.append((b, s, f, F))
+    return np.array([s, f - 1 / (1 - r), F0]), np.array(out)
 
 
 def mixing(r, n, start=1, tol=1e-8, source=None):
@@ -780,8 +785,36 @@ def solve(case, n, start=1, tol=1e-8, source=None, domain=1.0):
 FREE = ("plane_jet", "round_jet", "plane_wake", "round_wake", "mixing_layer")
 
 
-def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0):
-    """one start by SPEC section 4 steps 2 and 3, for every wanted quantity: {quantity: start record}."""
+def finer_grids(levels, done, quantities, limits, case, start, tol, fine):
+    """SPEC section 4: after an accepted pair solve on to at least `fine` intervals, whatever the pair says.  Returns
+    {quantity: dict(start, grids, values (None: that grid failed), labels)}.  A label compares a later grid with the
+    accepted (scored) value and never changes a status."""
+    if done:
+        n = levels[-1][0]
+        while n < fine:
+            n *= 2
+            try:
+                levels.append((n, *solve(case, n, start, tol)))
+            except NoSolution:
+                levels.append((n, None, None))
+    out = {}
+    for q in quantities:
+        labels = []
+        if q in done:
+            accepted_n, value = done[q][1][0], done[q][1][1][q]
+            later = [lv[1] for lv in levels if lv[0] > accepted_n]
+            if any(v is None for v in later):
+                labels.append(FAILED)
+            if any(v is not None and abs(v[q] - value) > limits[q](v[q]) for v in later):
+                labels.append(MOVED)
+        out[q] = dict(start=start, grids=[lv[0] for lv in levels],
+                      values=[None if lv[1] is None else lv[1][q] for lv in levels], labels=labels)
+    return out
+
+
+def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0, fine=FINE_N):
+    """one start by SPEC section 4 steps 2 and 3, for every wanted quantity: ({quantity: start record},
+    {quantity: its finer grids})."""
     f = case["flow"]
     free, is_sink = f in FREE, f == "sink"
     base = dict(start=start, iteration_converged=True, tol=tol, tol_tight=tol / 10)
@@ -800,6 +833,9 @@ def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0):
         if len(done) == len(quantities):
             break
         n *= 2
+    pairs_levels = list(levels)                                  # the levels of steps 2 and 3; finer ones only print
+    finer = finer_grids(levels, done, quantities, limits, case, start, tol, fine)
+    levels = pairs_levels
     out, tight = {}, {}
     for q in quantities:
         r = dict(base)
@@ -834,13 +870,20 @@ def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0):
                 here = levels[[lv[0] for lv in levels].index(m)][1]
                 r["domain_sequence"] = [dict(Re_theta=here["Re_theta"], H=here["H"]), wide]
         out[q] = r
-    return out
+    return out, finer
 
 
-def records(case, quantities, limits, **kw):
-    """{quantity: {"starts": [start 1, start 2]}} for one case."""
-    a = _start_record(case, 1, quantities, limits, **kw)
-    b = _start_record(case, 2, quantities, limits, **kw)
+def records(case, quantities, limits, beside=None, **kw):
+    """{quantity: {"starts": [start 1, start 2]}} for one case, in the scorer's format.  beside: a dict that receives
+    what the scorer has no field for, {quantity: {"finer_grids": [start 1, start 2], "gap_mean": value}}."""
+    a, fa = _start_record(case, 1, quantities, limits, **kw)
+    b, fb = _start_record(case, 2, quantities, limits, **kw)
+    if beside is not None:
+        for q in quantities:
+            beside[q] = dict(finer_grids=[fa[q], fb[q]])
+            if case["flow"] == "curved_channel" and "grids" in a[q]:
+                beside[q]["gap_mean"] = solve(dict(case, bulk="gap"), a[q]["grids"][1], 1,
+                                              kw.get("tol", 1e-8))[0][q]
     return {q: {"starts": [a[q], b[q]]} for q in quantities}
 
 

@@ -9,7 +9,7 @@
 
 Agreement between solutions is printed; no distance from data.  Injection/suction is not solved (held back), rough
 walls have no form.  The curved channel uses tau = a + b/r^2 (judge, b1d_version1_statement_gate_rev2.md) and holds
-the gap mean of the velocity at 1 (V.CURVED_BULK).
+the r-weighted mean of the velocity at 1 (SPEC section 4).
     python validation/turbmom_b1d_v1_check.py            all parts, 4 processes -> stdout
 """
 from __future__ import annotations
@@ -84,9 +84,10 @@ def exact_laminar(name):
     if f == "curved_channel":
         ri, ro, nu = c["R"] - 0.5, c["R"] + 0.5, 1 / c["Re_b"]
         lr = lambda r: r * math.log(r)
-        mean = [quad(u, ri, ro)[0] for u in (lambda r: lr(r) / nu, lambda r: -1 / (2 * nu * r), lambda r: r)]
+        mean = [quad(lambda r: u(r) * r, ri, ro)[0] for u in (lambda r: lr(r) / nu, lambda r: -1 / (2 * nu * r),
+                                                              lambda r: r)]
         rows = [[lr(r) / nu, -1 / (2 * nu * r), r] for r in (ri, ro)] + [mean]
-        a, b, _ = np.linalg.solve(np.array(rows), [0, 0, ro - ri])
+        a, b, _ = np.linalg.solve(np.array(rows), [0, 0, 0.5 * (ro**2 - ri**2)])
         return {"Cf_convex": 2 * abs(a + b / ri**2), "Cf_concave": 2 * abs(a + b / ro**2)}
     if f == "annulus":
         ri = c["alpha"] / (1 - c["alpha"])
@@ -361,15 +362,16 @@ def manufactured(name):
             for depth, tw, to_r in regs:
                 s = lambda d: rule_shear(d, tau(to_r(d)), tw, nu)
                 noslip += region_integral(lambda d: s(d) / to_r(d), depth)
-                mean -= 0.5 * region_integral(lambda d: s(d) * to_r(d), depth) / (ro - ri)
+                mean -= region_integral(lambda d: s(d) * to_r(d) ** 2, depth) / 3 / (0.5 * (ro**2 - ri**2))
             return [noslip, mean - 1]
 
         got = V.solve(c, 400)[0]
         sol = root(res, [got["Cf_convex"] / 2, got["Cf_concave"] / 2], tol=1e-13).x
         tau, r0, _ = parts(sol)
-        # p orthogonal to 1/r (no slip) and to r (gap mean) on [ri, ro]
+        # p orthogonal to 1/r (no slip) and to r^2 (r-weighted mean) on [ri, ro]
         basis = [lambda r, k=k: np.cos(math.pi * k * (r - ri)) for k in (1, 2, 3)]
-        A2 = np.array([[Q_(lambda r: q(r) / r, ri, ro) for q in basis], [Q_(lambda r: q(r) * r, ri, ro) for q in basis]])
+        A2 = np.array([[Q_(lambda r: q(r) / r, ri, ro) for q in basis],
+                       [Q_(lambda r: q(r) * r * r, ri, ro) for q in basis]])
         k = np.linalg.svd(A2)[2][-1]
         p = lambda r: sum(kk * q(r) for kk, q in zip(k, basis))
 
@@ -566,7 +568,8 @@ def part_c(name):
     import b1d_score as S
     c, qs = guess(name), QUANTITIES[name]
     limits = {q: (lambda v: 1e-3 * abs(v)) for q in qs}
-    out = V.records(c, qs, limits)
+    beside = {}
+    out = V.records(c, qs, limits, beside=beside)
     kind = "sink" if c["flow"] == "sink" else "free" if c["flow"] in V.FREE else "wall"
     lines = []
     for q in qs:
@@ -590,8 +593,12 @@ def part_c(name):
         diff = abs(b / a - 1)
         t = out[q]["starts"][0]
         good = words == ["turbulent", "turbulent"] and diff < 1e-3
+        finer = beside[q]["finer_grids"]
+        labels = sorted({x for f in finer for x in f["labels"]})
+        good = good and not labels and all(f["grids"][-1] >= V.FINE_N for f in finer)
         lines.append(f"C {name:22s} {q:15s} {words[0]:10s} grids {t['grids']}  starts differ {diff:.1e}  "
-                     f"tighter tolerance {abs(t['value_tight'] / t['values'][1] - 1):.1e}  {'PASS' if good else 'FAIL'}")
+                     f"tighter tolerance {abs(t['value_tight'] / t['values'][1] - 1):.1e}  to {finer[0]['grids'][-1]} "
+                     f"{'; '.join(labels) or 'no label'}  {'PASS' if good else 'FAIL'}")
     return lines
 
 

@@ -143,3 +143,20 @@ def test_version_1_record_of_a_flow_with_no_form(tmp_path):
     starts = next(iter(record["rows"].values()))["solves"]
     assert all(t["cannot_run"] == S.NO_FORM for s in starts.values() for t in s["starts"])
     assert set(record["provenance"]["source_sha256"]) == set(A.V1_SOURCES)
+
+
+def test_finer_grid_labels_are_printed_beside_and_never_reach_the_answers(tmp_path, capsys):
+    out = v1_records(tmp_path)
+    path = sorted(out.glob("*.json"))[0]
+    doc = json.loads(path.read_text())
+    rid, row = next(iter(doc["rows"].items()))
+    row["finer_grids"] = {"main": [dict(start=1, grids=[200, 400, 800], values=[1.0, 1.0, None],
+                                        labels=["finer grid failed"])]}
+    row["gap_mean"] = 2.5
+    path.write_text(json.dumps(doc))
+    code, ans = adapt(tmp_path, out)
+    assert code == 0
+    assert "finer" not in ans.read_text() and "gap_mean" not in ans.read_text()
+    beside = (tmp_path / "answers.json.beside.md").read_text()
+    assert f"{rid} [v1] main start 1: 200 1, 400 1, 800 failed  LABEL: finer grid failed" in beside
+    assert "plain gap mean as u_b (not scored): 2.5" in beside

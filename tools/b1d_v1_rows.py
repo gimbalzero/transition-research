@@ -2,8 +2,9 @@
 """The B1D rows as cases of version 1 of our rule (turbmom.b1d_v1), and the records of one case.  Library of
 tools/b1d_run_rows.py (`--v1`), which alone solves rows and only with --run-rows.
 
-Rough walls are recorded as "cannot run".  Not planned at all: injection/suction (held back for the final check).  The
-curved channel's bulk velocity is the setting turbmom.b1d_v1.CURVED_BULK.  Nothing is compared with a centre or a
+Rough walls are recorded as "cannot run".  Not planned at all: injection/suction (held back for the final check).
+A row record also holds `finer_grids` (every grid to at least 3200, with its label) and, on the curved channel,
+`gap_mean` (the plain mean as u_b, printed and never scored).  Nothing is compared with a centre or a
 band: a row's centre enters the starting friction velocity and the step-2 limit, its band the limit.
 """
 from __future__ import annotations
@@ -123,7 +124,11 @@ def solve_part(case, ids, rows):
         row = rows[rid]
         return lambda v: S.step2_limit(row, v) if row["w"] is not None else 1e-3 * abs(v)
 
-    got = V.records(case, list(wanted), {q: limit(i) for q, i in wanted.items()})
+    beside = {}
+    got = V.records(case, list(wanted), {q: limit(i) for q, i in wanted.items()}, beside=beside)
     for q, rid in wanted.items():
         out[rid]["solves"] = dict(main=got[q])
+        out[rid]["finer_grids"] = dict(main=beside[q]["finer_grids"])
+        if "gap_mean" in beside[q]:
+            out[rid]["gap_mean"] = beside[q]["gap_mean"]
     return out

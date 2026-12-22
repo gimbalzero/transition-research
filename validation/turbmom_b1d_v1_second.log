@@ -16,8 +16,8 @@ cp_cheng               Retau_top       n=800 364.667278  n=1600 364.667278  diff
 rotating_channel       Retau_unstable  n=800 1001.09122  n=1600 1001.09122  diff 2.86e-10%
 rotating_channel       Retau_stable    n=800 1001.09122  n=1600 1001.09122  diff 2.86e-10%
 rotating_pipe          lambda          n=800 0.0208113776  n=1600 0.0208113776  diff 0.00e+00%
-curved_channel         Cf_convex       n=800 0.00481071435  n=1600 0.00481071402  diff 6.79e-06%
-curved_channel         Cf_concave      n=800 0.00597662752  n=1600 0.00597662777  diff 4.24e-06%
+curved_channel         Cf_convex       n=800 0.00479992531  n=1600 0.00479992495  diff 7.48e-06%
+curved_channel         Cf_concave      n=800 0.00596312538  n=1600 0.00596312563  diff 4.22e-06%
 compressible_channel   Cf              n=800 0.00735511275  n=1600 0.00735511275  diff 3.11e-13%
 compressible_pipe      Cf              n=800 0.00918480861  n=1600 0.00918480861  diff 1.11e-13%
 sink                   Re_theta        n=800 485.343185  n=1600 485.343185  diff 1.74e-08%
@@ -27,4 +27,4 @@ round_jet_src          S               n=800 0.0862653286  n=1600 0.0862653283  
 plane_wake_src         S               n=800 0.0441588878  n=1600 0.0441588876  diff 3.80e-07%
 mixing_r03             S               n=800 0.0595351012  n=1600 0.0595351012  diff 1.95e-09%
 round_wake_src         S               n=800 0.0243232883  n=1600 0.0243232882  diff 3.01e-07%
-curved_channel, tau = a r + b/r^2 as first printed (not exact), n=1600: {'Cf_convex': 0.00476371501, 'Cf_concave': 0.00600601222}
+curved_channel, tau = a r + b/r^2 as first printed (not exact), n=1600: {'Cf_convex': 0.00475122213, 'Cf_concave': 0.00599015343}

@@ -13,8 +13,9 @@ being derived. Azimuthal momentum gives τ = a + b/r². The judge ruled it a cor
 rule ([report](../judge/b1d_version1_statement_gate_rev2.md)); the code uses it. On the off-row case the printed form
 had differed by −0.98% (convex C_f) and +0.49% (concave).
 
-**Open:** which mean velocity Re_b is built on. The code holds the gap mean ∫u dr/(r_o − r_i) at 1, the named setting
-`CURVED_BULK`; `"r-weighted"` is ∫u r dr/∫r dr. The page writes u_b without saying which. With the judge.
+**Bulk velocity** (SPEC section 4; [judge](../judge/b1d_solver_wall_gate2.md)): u_b is the r-weighted mean
+∫u r dr/(r_c H), held at 1 (`CURVED_BULK`). The value with the plain gap mean is solved too, at the scored grid, and
+printed beside; it is never scored.
 
 ## Where the mean equations come from
 
@@ -39,9 +40,19 @@ had differed by −0.98% (convex C_f) and +0.49% (concave).
 | jets, wakes | Runge-Kutta from the axis in √ξ, variable √f; S from f(1) = ½; the page's edge iteration |
 | mixing layer | shooting across the turbulent span, whose ends are unknowns; edge iteration |
 
-Steps 2 and 3 of SPEC section 4 are followed per row, from 200 intervals to at most 25600. Numerical choices of this
+Steps 2 and 3 of SPEC section 4 are followed per row, from 200 intervals to at most 25600. After an accepted pair
+every solve goes on to at least 3200 intervals. Numerical choices of this
 code, none of which enters the equations: far-end grading of a wall region (power 4), the root-search range (300 times
 the start's stress each way), the stop tolerances.
+
+## Finer grids (SPEC section 4)
+
+A row record carries `finer_grids`: `{solve: [start 1, start 2]}`, each `{start, grids, values, labels}`, with every
+grid from 200 on, `values` null where that grid failed, and `labels` holding "finer grid failed" and/or "finer grid
+moved more than the limit". A move is a later grid against the **accepted (scored) value**, by more than the step-2
+limit. A label changes no status. The curved channel adds `gap_mean`. The adapter accepts these fields (`BESIDE_KEYS`),
+prints them in `<answers>.beside.md` and never puts them in the answers. The reference solver branch had not defined
+names when these were chosen.
 
 ## Checks (SPEC section 8), off-row cases only
 

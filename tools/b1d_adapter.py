@@ -23,6 +23,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import b1d_score as S  # noqa: E402  (frozen; imported, never edited)
 
 RECORD_FORMAT = "b1d-record-1"
+# Optional row-record fields the frozen scorer has no place for.  They are printed beside the answers, never put in them.
+BESIDE_KEYS = ("finer_grids",        # {solve: [per start {start, grids, values (None: failed), labels}]}
+               "gap_mean")           # curved channel: the value with the plain gap mean as u_b
 SOURCES = {"wall": ("src/turbmom/b1d.py", "src/turbmom/b1d_rows_map.py"),          # hashed into every record
            "free": ("src/turbmom/b1d_free.py", "src/turbmom/b1d.py")}
 MODELS = {"sa": dict(column="S-A", key="S-A", wilcox=False),
@@ -320,6 +323,26 @@ def beside_text(path, result=None):
     return "\n".join(lines) + "\n"
 
 
+def finer_notes(records):
+    """the printed note of SPEC section 4: every grid's value and the label of a later failure or move, per row, solve
+    and start; and the curved channel's value with the plain gap mean.  Empty if no record carries them."""
+    lines = []
+    for (rid, model), (r, _) in sorted(records.items()):
+        try:
+            for name, starts in r.get("finer_grids", {}).items():
+                for f in starts:
+                    values = ", ".join(f"{n} {'failed' if v is None else format(v, '.8g')}"
+                                       for n, v in zip(f["grids"], f["values"], strict=True))
+                    labels = "; ".join(f["labels"])
+                    lines.append(f"- {rid} [{model}] {name} start {f['start']}: {values}"
+                                 + (f"  LABEL: {labels}" if labels else ""))
+            if "gap_mean" in r:
+                lines.append(f"- {rid} [{model}] with the plain gap mean as u_b (not scored): {r['gap_mean']:.8g}")
+        except (AttributeError, KeyError, TypeError, ValueError) as e:
+            raise AdapterError(f"{rid} [{model}]: malformed beside-score field ({type(e).__name__}: {e})") from None
+    return "".join(x + "\n" for x in ["Grid values and labels (SPEC section 4):", *lines]) if lines else ""
+
+
 # ------------------------------------------------------------------------------------------------------------- records
 
 def _keys(obj, where, required, optional=()):
@@ -366,7 +389,7 @@ def read_records(directory, models, rows, roots):
                 raise AdapterError(f"{where}: this flow is held back for the final check; it must have no record")
             if (rid, rec["model"]) in out:
                 raise AdapterError(f"{where}: solved twice for {rec['model']}")
-            _keys(r, where, ("inputs", "w", "value_centre", "solves"), ("side", "unfinished"))
+            _keys(r, where, ("inputs", "w", "value_centre", "solves"), ("side", "unfinished", *BESIDE_KEYS))
             row = rows[rid]
             if r["inputs"] != S.inputs_of(row) or r["w"] != row["w"] or r["value_centre"] != row["value_centre"]:
                 raise AdapterError(f"{where}: solved with another input, centre or band than the frozen row has now")
@@ -479,6 +502,9 @@ def main(argv=None):
         if V1 in args.model:
             logs[V1] = read_v1_log(args.v1_root)
             beside = beside_text(Path(args.v1_root) / V1_BESIDE)
+        notes = finer_notes(records)
+        if notes:
+            beside = (beside or "") + notes
         doc = build(records, args.model, rows, logs)
     except AdapterError as e:
         print(f"refused: {e}", file=sys.stderr)

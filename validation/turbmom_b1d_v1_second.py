@@ -244,7 +244,8 @@ def annulus(n, alpha, R_b):
     return {"Cf_inner": float(2 * tws[0]), "Cf_outer": float(2 * tws[1])}
 
 
-def solve_curved(n, Re_b, R, literal=False):
+def solve_curved(n, Re_b, R, literal=False, plain_mean=False):
+    """u_b = int U r dr / (R H), R the centreline radius; plain_mean=True: the gap mean int U dr / H."""
     ri, ro = R - 0.5, R + 0.5
     nu = 1.0 / Re_b                          # u_b = 1, H = 1
 
@@ -263,7 +264,7 @@ def solve_curved(n, Re_b, R, literal=False):
             r = rw + d if wall == 0 else rw - d
             S = strain(tau(r), d, tw, nu)
             I0 += m.integral(S / r)
-            I1 += m.integral(S * r)
+            I1 += m.integral(S * r if plain_mean else S * r * r)
             tws.append(tw)
         return I0, I1, tws
 
@@ -271,7 +272,9 @@ def solve_curved(n, Re_b, R, literal=False):
         if not (ri < z[1] < ro) or z[0] <= 0:
             return [1e3, 1e3]
         I0, I1, _ = parts(z)
-        return [I0 * R, -0.5 * I1 - 1.0]
+        # int S/r = 0 (both walls at rest) turns the bulk integral into one over S
+        ub = -0.5 * I1 if plain_mean else -I1 / (3.0 * R)
+        return [I0 * R, ub - 1.0]
 
     sols = []
     for guess in ((0.004, R), (0.002, R - 0.1), (0.006, R + 0.1)):
