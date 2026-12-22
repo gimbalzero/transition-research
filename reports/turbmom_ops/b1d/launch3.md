@@ -56,6 +56,6 @@ misses, next to those of three standard models solved by the same procedure, sho
   before. A new test walks every planned row on a stand-in solver; it fails on the old file.
 - **What follows.** The whole run is repeated once, in a new directory, declared with `--repeat-of fec9d1a02b96`; the published file says so. The first
   attempt stays sealed (`run3/first_attempt_fec9d1a02b96.sha256`), is never scored, and is compared once after publication: every row that both hold must be
-  bit-identical.
+  bit-identical. The repeat stands whatever it shows; a difference is reported, and those rows are pending until the cause is found without targets.
 - Also found: two tests in `tests/test_b1d_v1_tools.py` still expected the first edition's row count, and failed since edition 2, run 2's launch included. The
   code was right: one now runs on the first edition's kept files with its bytes unchanged, the other expects 102 passes of 115 instead of 104 of 117.
