@@ -387,21 +387,25 @@ In short, upper values that work from both starts: 0.09, 0.06, 0.04, 0.02; upper
 
 ## 18. Amendment: the grid of the six added cases is graded at each wall by its own value
 
+**The six cases have NOT started:** the permission check of the session that was to run them refused its setup step, and
+the coordinator is asking the owner.
+
 Decided by the coordinator after the judge's off-row finding, when none of these six cases had been solved from own-wall
 starts (the 24-case run from own-wall starts was under way, its values unopened).
 
 **Reason.** The six cases of `tools/b1d_rsm_walls_add.py` (five CPQS rows, Corenflos intermediate) have walls of very
-different friction. A grid graded at both walls by one wall's friction velocity is a poor grid for them, and a failure
-caused by it would say nothing about the model.
+different friction. The choice made then: a grid graded at both walls by one wall's friction velocity is a poor grid for them,
+and a failure caused by it would say nothing about the model. The later off-row cases below do not show the grid to be
+the cause of the failure.
 
 **Change.** Each wall's grid parameter is g = stretch_for(u_τ,wall Re, n = 200), the same rule as before; the two are
 joined by Vinokur's two-sided tanh function, which is the old grid exactly when the walls are equal. The same rule holds
 on every grid to 25600. Nothing else changes (`src/turbmom/b1d_ssglrr_graded.py`). An "unconverged" on these rows means
 this iteration on this grid.
 
-**What existed when this was decided.** Results of these six rows from equal starts for the two walls were already in
-the run records (CPQS from the run at 7989db2b, Corenflos intermediate from the per-wall run), unopened. None had been
-solved from each wall's own start.
+**What existed when this was decided.** Results of these six rows from equal starts for the two walls existed, unopened:
+CPQS in the records of the run at 7989db2b, Corenflos intermediate in the 24-case per-wall run, which was still under
+way when this was written. None had been solved from each wall's own start.
 
 **Off the rows** (CPQS definition, Re 4500, P 0.0041, lower wall 0.09; `turbmom_b1d_ssglrr_graded.log`). Three grids:
 one-wall (graded by 0.09 at both walls), rms (by the rms of the two, as the 24-case run does; this is the "grid from both
@@ -413,9 +417,13 @@ on which the first start converges (the tenfold start converges on all of them, 
 | 0.003 | none | 200 to 3200 | 100 to 3200 |
 | 0.007 | 400 to 3200 | 100 to 3200 | 800 to 3200 |
 
-**The judge's case** (off the rows, Re 9000, wall ratio 0.08): the first start converges from 800 cells on the one-wall
+**The judge's case** (off the rows, Re 9000, wall ratio 0.08; source: the judge's report
+`../judge/b1d_baseline_rsm_wall_gate.md`, not in the log above): the first start converges from 800 cells on the one-wall
 grid and fails on all of 100 to 3200 on the two-wall grid. So the two-wall grid is neutral, not a cure: it helps one case
-and hurts another. There is no second grid change, and an "unconverged" stands.
+and hurts another. On the rms grid the first start also converges more widely at 0.007 (from 100 cells against 800) and
+slightly less at 0.003. There is no second grid change. An "unconverged" is worded only as: this iteration on this
+grid; off the rows the same start reached the common solution on another grid. Not: the model has no solution, nor: the
+row would converge elsewhere.
 
 At every converged solve of the log the largest scaled residual is at most 7.4e-9 and the held correction at most 1.2e-8
 (a small shift alone cannot tell a false state; a large correction can). From 800 cells up the one-wall and two-wall
@@ -429,18 +437,19 @@ grade each wall by its own. In the 24-case run stronger over weaker wall is 8.7 
 CP2 (the stronger wall's first cell at y+ 0.56 and 0.54 in place of 0.4, the weaker far finer than needed), at most 1.9
 elsewhere. The judge accepted it; it counts, and it is not rerun on a regraded grid later.
 
-## 19. Run 1 (52dfa9cf): parts moved to a second machine
+## 19. Run 1 (52dfa9cf): two parts solved on a second machine
 
-Ordered by the coordinator (five parts, 031 032 035 036 037) to use a free machine. At 2026-12-22 21:58:46 UTC parts 031,
-032 and 035 had already started on the first machine, so only **036 and 037** move. The first machine's permission file
-was removed then, so its shards can no longer start a part (the running ones are past the check; their shard logs will
-show 036 and 037 as not run there). The second machine uses the same commit 52dfa9cf, options, package versions and run
-list (`rsm_runs.jsonl`, copied as it stood), each part once. No record had been opened.
+The coordinator ordered run 1's five waiting parts (031 032 035 036 037) onto a free machine. When the order arrived,
+031, 032 and 035 had already started on the first machine, so only **036 and 037** moved. The first machine's permission
+file for run 1 was removed at 21:58:46 UTC, so its shards cannot start a part (their logs will show 036 and 037 as not
+run there). The second machine uses the same commit 52dfa9cf, options, package versions and run list (`rsm_runs.jsonl`,
+copied as it stood), each part once. The coordinator then put the move on hold; the second machine had already set up
+without a refusal and was solving, and was left running, as ordered for that case. No record was opened.
 
-**Per-wall run (c4559a0f), parts 017 to 023** moved the same way (coordinator): part 016 alone was running with the others
-waiting behind it in one process. The first machine's permission file for that run was removed at 22:00:22 UTC (just after
-the commit that first recorded the move: a first removal had named the wrong path), with no part above 016 started; a further machine takes parts 017 to 023 with the same commit, run list (`rsm_walls_runs.jsonl`, as it stood) and
-options, at most four at once, each once. Run 1's parts 031 and 035 were written on the first machine meanwhile.
+**Per-wall run (c4559a0f).** A move of its waiting parts 017 to 023 was begun and then stopped: the further session had
+made no checkout, permission file or solve. The first machine's permission file for that run had been removed at
+22:00:22 UTC and was put back, with the same contents, at 22:01:53 UTC, with part 016 still running; 017 to 023 run
+there in their original order.
 
 ## 11. Further disclosure
 
