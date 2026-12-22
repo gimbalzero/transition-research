@@ -199,3 +199,17 @@ the sizes subtracted to make `R`.
   `|R|` over the prescribed value (or 1).
 - **Solved means (1) and (2) at most 1e-4 at every node of every equation.** Anything else is reported as it is, with its
   place; (2) above 1e-4 is a falsely converged state. In either case nothing is changed and the work stops at the report.
+
+**Addition, fixed before its run** (after the first run stopped: mixing k-omega fails (1); measure (1), (2) and their
+1e-4 are unchanged and those failures stay failures).
+
+- *Self-check of the script.* It compares, node by node, the sum of the terms written out again with the solver's own
+  residual, to stop a slip in the copy. In jets and wakes the solver differences the summed face flux once; the copy
+  differences the diffusive and convective fluxes separately, so the two differ by rounding of the face fluxes. The first
+  scale of that comparison held the terms but not the face fluxes, which the planned form (the wall branch's) includes.
+  The scale is now terms + face fluxes over the volume. It is the script's test of itself, not the criterion.
+- **(3), a separate measure** (the judge's for the wall solver): one full Newton correction `J^-1 R`, `J` by central
+  differences with step 1e-6 of each value's own magnitude (`|f|+1`, `|F|+1` for `f`, `F`), size
+  `max |correction| / (|value| + ambient value or 1)` as in the acceptance test. Above 1e-5 (the wall solver's held test)
+  is a failure. Also printed, for information: how far that correction moves S, in units of the 2e-4 limit.
+- S-A and SST on all flows first (one log), k-omega after (a second log).
