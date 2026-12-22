@@ -1,0 +1,151 @@
+Written from the rejected form of the ASBM page (reading R4: F = Ce (3 fd)^(1/6) with constant C_T, C_P fails the report's fig. 5.1). The model is dropped; no value here is a result.
+ASBM yardstick column, second 1-D code. Off-row cases only; no scored row.
+
+A. Constitutive law alone
+  eq 3.15, residual of the 3x3 form, 200 random plane states: 1.7e-16
+  eq 3.21, Omega/Gamma = +0.3: a11 a22 a12 = 0.65000 0.35000 0.47697; largest difference from 3.21 1.0e-09
+  eq 3.21, Omega/Gamma = -0.7: a11 a22 a12 = 0.15000 0.85000 0.35707; largest difference from 3.21 1.7e-09
+  shear at P/eps = 0.98: s tau = 3.3366, r12 = -0.1469, r11 r22 r33 = 0.508 0.202 0.291   (page R1: -0.147; .51 .20 .29)
+  4000 random blocked, rotating states: trace r, d, f - 1 at most 1.0e-14; smallest eigenvalue r 0.000, d 0.002, f 0.001
+
+B. Manufactured solutions, order 4 elements: largest nodal errors (u, k relative; ln w2, w2 at the walls included; u_tau relative) and observed order
+  planar   n=4   u 5.8e-04  k 2.1e-03  ln w2 1.8e-03  u_tau < 1e-12
+  planar   n=8   u 1.8e-07  k 3.6e-06  ln w2 2.4e-06  u_tau < 1e-12  order 11.7 9.2 9.5
+  planar   n=16  u 5.1e-09  k 6.8e-08  ln w2 4.5e-08  u_tau < 1e-12  order 5.1 5.7 5.8
+  planar   n=32  u 4.7e-11  k 1.3e-09  ln w2 1.1e-09  u_tau < 1e-12  order 6.8 5.7 5.4
+  annulus  n=4   u 2.7e-08  k 3.5e-06  ln w2 1.9e-06  u_tau 2.9e-09
+  annulus  n=8   u 6.6e-10  k 1.1e-07  ln w2 5.6e-08  u_tau 5.4e-12  order 5.4 5.0 5.1
+  annulus  n=16  u 8.8e-12  k 2.3e-09  ln w2 1.2e-09  u_tau < 1e-12  order 6.2 5.6 5.5
+  annulus  n=32  u 1.4e-13  k 4.0e-11  ln w2 2.4e-11  u_tau < 1e-12  order 6.0 5.8 5.7
+
+C, D. Off-row cases: spectral elements of order 4, n elements per half layer (per layer with one wall)
+  channel: {"Re_tau": 700}
+    n=12   Ub_plus 18.80294   (1 s)
+    n=24   Ub_plus 18.80292   (1 s)
+    n=48   Ub_plus 18.80292   (3 s)
+    n=96   Ub_plus 18.80292   (3 s)
+    n=192  Ub_plus 18.80292   (5 s)
+    finest Ub_plus = 18.80292, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    start x10 on n=12 differs from start x1 by 0.00000 %
+  open_channel: {"Re_b": 25000}
+    n=12   Ub_plus 20.33431   (2 s)
+    n=24   Ub_plus 20.3343   (1 s)
+    n=48   Ub_plus 20.3343  [same stress at more than one shear: 19.4 % of points, 0.25 <= y <= 0.63]   (3 s)
+    n=96   Ub_plus 20.3343   (3 s)
+    n=192  Ub_plus 20.3343   (5 s)
+    finest Ub_plus = 20.3343, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    start x10 on n=12 differs from start x1 by 0.00000 %
+  pipe: {"Re_b": 60000}
+    n=12   lambda 0.02060932   (1 s)
+    n=24   lambda 0.0206094   (1 s)
+    n=48   lambda 0.0206094  [same stress at more than one shear: 20.8 % of points, 0.43 <= y <= 0.79]   (3 s)
+    n=96   lambda 0.0206094   (3 s)
+    n=192  lambda 0.0206094   (5 s)
+    finest lambda = 0.0206094, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    start x10 on n=12 differs from start x1 by 0.00000 %
+  annulus: {"alpha": 0.3, "R_b": 8000}
+    n=12   Cf_inner 0.008862718  Cf_outer 0.007399451   (1 s)
+    n=24   Cf_inner 0.008862743  Cf_outer 0.007399453   (2 s)
+    n=48   Cf_inner 0.008862744  Cf_outer 0.007399452   (4 s)
+    n=96   Cf_inner 0.008862745  Cf_outer 0.007399452   (5 s)
+    n=192  Cf_inner 0.008862745  Cf_outer 0.007399452   (10 s)
+    finest Cf_inner = 0.008862745, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    finest Cf_outer = 0.007399452, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    start x10 on n=12 differs from start x1 by 0.00000 %
+  couette: {"Re_c": 15000}
+    n=12   Cf 0.004168916   (1 s)
+    n=24   Cf 0.004168958   (1 s)
+    n=48   Cf 0.004168958  [same stress at more than one shear: 25.3 % of points, 0.36 <= y <= 1.00]   (3 s)
+    n=96   Cf 0.004168958   (3 s)
+    n=192  Cf 0.004168958   (5 s)
+    finest Cf = 0.004168958, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    start x10 on n=12 differs from start x1 by 0.00000 %
+  cp_kkh: {"Uw_delta_over_nu": 2400, "minus_dP_dx_delta_over_rhoUw2": 0.0025}
+    n=12   Retau_fixed 154.1242  Retau_moving 71.0333   (3 s)
+    n=24   Retau_fixed 154.1236  Retau_moving 71.03454   (2 s)
+    n=48   Retau_fixed 154.1237  Retau_moving 71.03448   (4 s)
+    n=96   Retau_fixed 154.1237  Retau_moving 71.03446   (6 s)
+    n=192  Retau_fixed 154.1237  Retau_moving 71.03446   (9 s)
+    finest Retau_fixed = 154.1237, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    finest Retau_moving = 71.03446, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    start x2 on n=12 differs from start x1 by 0.00000 %
+  cp_cpqs: {"Re_Uw_h_over_nu": 9000, "P": 0.0035}
+    n=12   Retau_fpg 744.3288   (7 s)
+    n=24   Retau_fpg 744.3442   (20 s)
+    n=48   Retau_fpg 744.3338  [same stress at more than one shear: 15.6 % of points, -0.60 <= y <= 0.96]   (33 s)
+    n=96   Retau_fpg 744.3338   (5 s)
+    n=192  Retau_fpg 744.3338   (11 s)
+    finest Retau_fpg = 744.3338, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    start x10 on n=12 differs from start x1 by 0.00000 %
+  cp_corenflos: {"Re_q": 5500, "Re_w": 5000}
+    n=12   Retau_fixed 160.6043  Retau_moving 74.09734   (1 s)
+    n=24   Retau_fixed 160.6043  Retau_moving 74.09844   (2 s)
+    n=48   Retau_fixed 160.6043  Retau_moving 74.09847   (4 s)
+    n=96   Retau_fixed 160.6043  Retau_moving 74.09845   (5 s)
+    n=192  Retau_fixed 160.6043  Retau_moving 74.09844   (14 s)
+    finest Retau_fixed = 160.6043, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    finest Retau_moving = 74.09844, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    start x10 on n=12 differs from start x1 by 0.00000 %
+  cp_cheng: {"Re": 5000}
+    n=12   Retau_top 350.6428   (4 s)
+    n=24   Retau_top 350.6453   (2 s)
+    n=48   Retau_top 350.6454   (4 s)
+    n=96   Retau_top 350.6454   (5 s)
+    n=192  Retau_top 350.6454   (10 s)
+    finest Retau_top = 350.6454, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    start x10 on n=12 differs from start x1 by 0.00000 %
+  rotating_channel: {"Re_b": 20000, "Ro": 0.6}
+    n=12   Retau_unstable 905.1394  Retau_stable 482.3558, shear jumps on the stable side 1   (7 s)
+    n=24   Retau_unstable 905.0622  Retau_stable 481.7271, shear jumps on the stable side 3   (3 s)
+    n=48   Retau_unstable 905.0102  Retau_stable 481.5536, shear jumps on the stable side 2  [same stress at more than one shear: 0.3 % of points, 1.64 <= y <= 1.69]   (6 s)
+    n=96   Retau_unstable 905.0446  Retau_stable 481.64, shear jumps on the stable side 3   (114 s)
+    finest Retau_unstable = 905.0446, last change 0.0038 %, spread of the last three meshes 0.0057 %
+    finest Retau_stable = 481.64, last change 0.0180 %, spread of the last three meshes 0.0360 %
+    start x10 on n=12 differs from start x1 by 0.25425 %
+  curved_channel: {"Re_b": 60000, "r_c_over_H": 8}
+    n=12   Cf_convex 0.00393785  Cf_concave 0.005007456   (17 s)
+    n=24   Cf_convex 0.003940969  Cf_concave 0.005005501   (2 s)
+    n=48   Cf_convex 0.003939746  Cf_concave 0.005006454  [same stress at more than one shear: 0.3 % of points, 7.90 <= y <= 7.90]   (5 s)
+    n=96   Cf_convex 0.003940071  Cf_concave 0.005006269   (9 s)
+    n=192  Cf_convex 0.003939908  Cf_concave 0.005006406   (22 s)
+    finest Cf_convex = 0.003939908, last change 0.0041 %, spread of the last three meshes 0.0082 %
+    finest Cf_concave = 0.005006406, last change 0.0027 %, spread of the last three meshes 0.0037 %
+    start x10 on n=12 differs from start x1 by 0.00000 %
+  injection: {"Re_m": 6000, "v0_over_Um": 0.005}
+    n=12   Cf_blown 0.004836952  Cf_suction 0.01623304   (1 s)
+    n=24   Cf_blown 0.004836949  Cf_suction 0.01623318   (2 s)
+    n=48   Cf_blown 0.004836951  Cf_suction 0.01623316   (4 s)
+    n=96   Cf_blown 0.004836952  Cf_suction 0.01623315   (5 s)
+    n=192  Cf_blown 0.004836952  Cf_suction 0.01623315   (10 s)
+    finest Cf_blown = 0.004836952, last change 0.0000 %, spread of the last three meshes 0.0000 %
+    finest Cf_suction = 0.01623315, last change 0.0000 %, spread of the last three meshes 0.0001 %
+    start x10 on n=12 differs from start x1 by 0.00000 %
+
+Rotating channel on other meshes (order 4 unless said)
+  (n, order) [(12, 4), (32, 4), (64, 4)]: Retau_unstable 905.1263  Retau_stable 482.4224
+  (n, order) [(12, 4), (40, 4), (80, 4)]: Retau_unstable 905.0063  Retau_stable 481.0234
+  (n, order) [(12, 4), (24, 3), (48, 3)]: Retau_unstable 905.0774  Retau_stable 481.8593
+  (n, order) [(12, 6), (24, 6)]: Retau_unstable 904.8485  Retau_stable 482.0467
+
+Summary: finest values
+  channel           Ub_plus              18.80292   last change 0.0000 %   spread 0.0000 %
+  open_channel      Ub_plus               20.3343   last change 0.0000 %   spread 0.0000 %
+  pipe              lambda              0.0206094   last change 0.0000 %   spread 0.0000 %
+  annulus           Cf_inner          0.008862745   last change 0.0000 %   spread 0.0000 %
+  annulus           Cf_outer          0.007399452   last change 0.0000 %   spread 0.0000 %
+  couette           Cf                0.004168958   last change 0.0000 %   spread 0.0000 %
+  cp_kkh            Retau_fixed          154.1237   last change 0.0000 %   spread 0.0000 %
+  cp_kkh            Retau_moving         71.03446   last change 0.0000 %   spread 0.0000 %
+  cp_cpqs           Retau_fpg            744.3338   last change 0.0000 %   spread 0.0000 %
+  cp_corenflos      Retau_fixed          160.6043   last change 0.0000 %   spread 0.0000 %
+  cp_corenflos      Retau_moving         74.09844   last change 0.0000 %   spread 0.0000 %
+  cp_cheng          Retau_top            350.6454   last change 0.0000 %   spread 0.0000 %
+  rotating_channel  Retau_unstable       905.0446   last change 0.0038 %   spread 0.0057 %
+  rotating_channel  Retau_stable           481.64   last change 0.0180 %   spread 0.0360 %
+  curved_channel    Cf_convex         0.003939908   last change 0.0041 %   spread 0.0082 %
+  curved_channel    Cf_concave        0.005006406   last change 0.0027 %   spread 0.0037 %
+  injection         Cf_blown          0.004836952   last change 0.0000 %   spread 0.0000 %
+  injection         Cf_suction         0.01623315   last change 0.0000 %   spread 0.0001 %
+
+Frozen-input guard: a frozen channel row's inputs are refused
+run time 233 s

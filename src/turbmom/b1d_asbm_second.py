@@ -1,4 +1,6 @@
-"""Second 1-D code of the ASBM yardstick column (Langer and Reynolds 2003), for comparison with the first one.
+"""Written from the rejected form of the ASBM page (reading R4: F = Ce (3 fd)^(1/6) with constant C_T, C_P fails the report's fig. 5.1). The model is dropped; no value here is a result.
+
+Second 1-D code of the ASBM yardstick column (Langer and Reynolds 2003), for comparison with the first one.
 
 Written from reports/turbmom_ops/b1d/baseline_asbm.md (the page) and solver_equations.md, not from the first code.
 It scores nothing.
@@ -91,7 +93,8 @@ def rotation_matrix(What, theta):
 
 def r_of_a(a, W, S):
     """eq. 3.23: a_pq W_qr S_rp / (S_kn S_nm a_mk)."""
-    return tr(mul(mul(a, W), S)) / tr(mul(mul(S, S), a))
+    den = tr(mul(mul(S, S), a))
+    return tr(mul(mul(a, W), S)) / np.where(den > 0, den, 1.0)          # no strain: 0
 
 
 def homogeneous_axes(S, W, tau):
@@ -489,7 +492,7 @@ class Problem:
             elif iv == 5:
                 h = 1e-6 * (np.abs(v) + 1.0 / he)
             else:
-                h = np.minimum(1e-6, 0.5 * (1 - v))
+                h = np.clip(0.5 * (1 - v), 1e-11, 1e-6)
             xp, xm = x.copy(), x.copy()
             xp[iv] += h
             xm[iv] -= h
@@ -784,15 +787,20 @@ class Problem:
         i = np.nonzero(sh[:-1] * sh[1:] < 0)[0]
         return [float(x[j] - sh[j] * (x[j + 1] - x[j]) / (sh[j + 1] - sh[j])) for j in i]
 
-    def incremental_viscosity(self, y):
-        """d(shear stress)/d(mean shear) / nu at the quadrature points, k, w2 and their gradients held.
-        Negative: the stress-strain relation falls there and the momentum equation is not elliptic."""
+    def shears_per_stress(self, y, samples=160):
+        """Per quadrature point: how many mean shears give the solution's shear stress there (k, w2 and their
+        gradients and Phi held). More than one: the point could sit on another branch, the profile can jump."""
         x = self.point_inputs(y)
-        h = 1e-6 * (np.abs(x[1]) + 0.1)
-        xp, xm = x.copy(), x.copy()
-        xp[1] += h
-        xm[1] -= h
-        return (self.law(xp, y[self.iG])[0][0] - self.law(xm, y[self.iG])[0][0]) / (xp[1] - xm[1]) / self.s["nu"]
+        have = self.law(x, y[self.iG])[0][0]
+        base = x[0] / self.mesh.xq.ravel() if self.s["curved"] else 0.0       # shear = du - u/r there
+        half = np.logspace(-3, math.log10(2 * np.max(np.abs(x[1] - base))), samples // 2)
+        vals = np.concatenate([-half[::-1], half])
+        g = np.empty((len(vals), x.shape[1]))
+        for i, v in enumerate(vals):
+            xv = x.copy()
+            xv[1] = v + base
+            g[i] = self.law(xv, y[self.iG])[0][0] - have
+        return np.sum((g[:-1] < 0) != (g[1:] < 0), axis=0)
 
     # -- outputs
     def outputs(self, y, names):
