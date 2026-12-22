@@ -47,15 +47,74 @@ FRONT = (
 )
 
 
-ABSENT = ("Sink flow and supersonic channel and pipe are absent: their run is not joined here. Their rows read "
-          "\"not run\".")
+ABSENT = ("Part one of two: the wall flows. Sink flow and supersonic channel and pipe (13 rows) are part two, frozen "
+          "before part one was opened (baseline_rsm_part2.md) and published whatever it shows. Their rows read "
+          "\"not run\" here.")
+ALWAYS = (
+    "Held rows (SPEC section 4) appear in the tables as \"not run: no answer given\".",
+    "Six verdicts have no second-code comparison at their rotation rate: rotating channel Ro 2.1 and 2.7 (both walls), "
+    "rotating pipe N 2 and 4. Off the rows, at Ro 2.5 and at N 3, neither code converged.",
+    "The partial headline and the \"of 117\" in the tables below are not to be quoted. The count to quote is the one "
+    "stated here; other models are compared on the same 99 wall rows only.",
+    "Couette-Poiseuille near zero stress: the per-wall runner reaches its answer by carrying up the 100-cell field. "
+    "Started directly on 200 cells both starts fail there, and on 400 the tenfold one (judge, off the rows), so "
+    "agreement of the two starts is weak evidence of a unique solution there.",
+    "Corenflos intermediate: the wall without a reference value starts from the other wall's. The five CPQS rows (one "
+    "reference wall) stay in the rms-start run.",
+)
 LAYERS = ("Sink flow and supersonic channel and pipe: second code turbmom_b1d_ssglrr_layers_compare.log; checks of SPEC "
           "section 8 from turbmom_b1d_ssglrr_laminar_layers.log and the flow's own lines of "
           "turbmom_b1d_ssglrr_layers_mms.log.")
 
 
 def front(layers):
-    return FRONT + (LAYERS if layers else ABSENT,)
+    return FRONT + ALWAYS + (LAYERS if layers else ABSENT,)
+
+
+def wall_rows(rows):
+    return [i for i, r in rows.items() if r["scored"] and r["flow_kind"] == "wall"
+            and not r["flow"].startswith("compressible")]
+
+
+def first_edition():
+    return S.load_rows(tuple(S.B1D / "edition1" / p.name for p in S.ROW_FILES))
+
+
+def count_line(doc, rows, edition, layers=False):
+    """rows passed among the wall rows of one edition, and how many of them this model cannot run."""
+    results = S.evaluate(json.loads(json.dumps(doc)), rows)[1]
+    ids = wall_rows(rows)
+    states = [r["status"] for (rid, _), r in results.items() if rid in set(ids)]
+    return (f"{edition}: {states.count('pass')} of {len(ids)} wall rows passed, "
+            f"{sum(rows[i]['flow'] in ROUGH for i in ids)} of them rough rows it cannot run; 13 sink and supersonic "
+            "rows " + ("counted apart" if layers else "not run") + ".")
+
+
+def edition_text():
+    """SPEC section 13's text for the top of every table, as it stands there."""
+    spec = (S.B1D / "SPEC.md").read_text(encoding="utf-8").split("## 13. Limits of the freeze")[1]
+    block = spec.split("the tables:")[1].lstrip("\n").split("\n")
+    out = []
+    for line in block:
+        if not line.lstrip().startswith(">"):
+            break
+        out.append(line.strip())
+    if not out:
+        raise A.Refused("SPEC section 13's text for the tables was not found")
+    return "\n".join(out)
+
+
+def above_tables(rendered, text):
+    """the text directly above every table of the scorer's output."""
+    out, pending = [], False
+    for line in rendered.split("\n"):
+        if line.startswith("## "):
+            pending = True
+        elif pending and line.startswith("|"):
+            out += [text, ""]
+            pending = False
+        out.append(line)
+    return "\n".join(out)
 
 
 def same_model(dirs):
@@ -162,7 +221,8 @@ def page(front, per_row, lists):
 
 def document(doc, notes, rows, answers_sha=None):
     """the front matter and notes, then the frozen scorer's tables."""
-    return notes + "\n---\n\n" + S.render(S.build(doc, rows, answers_sha=answers_sha), rows)
+    rendered = S.render(S.build(doc, rows, answers_sha=answers_sha), rows)
+    return notes + "\n---\n\n" + above_tables(rendered, edition_text())
 
 
 def rows_of(trial):
@@ -213,7 +273,11 @@ def main(argv=None):
         if not args.trial:
             column = next(iter(doc["columns"]))
             doc["answers"] += cannot_run(rows, column, docs["six"]["answers"][0]["provenance"]["commit"])
-        text = page(front("layers" in docs), {r: per_row[r] for r in rows if r in per_row}, run_lists(dirs))
+        head = front("layers" in docs)
+        if not args.trial:
+            head = (count_line(doc, rows, "Second edition", "layers" in docs),
+                    count_line(doc, first_edition(), "First edition", "layers" in docs)) + head
+        text = page(head, {r: per_row[r] for r in rows if r in per_row}, run_lists(dirs))
         data = (json.dumps(doc, indent=1, allow_nan=False) + "\n").encode()
         try:
             S.evaluate(json.loads(data), rows)

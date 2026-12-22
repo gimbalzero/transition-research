@@ -345,7 +345,7 @@ forms (one wall near zero stress) and injection/suction, ten off-row cases, firs
 TMR text: largest difference 8.1e-05. The reader entry `tools/b1d_rsm_other.py` now reads that log instead of marking
 these flows "single-code". No record and no solver setting is changed by this.
 
-## 16. Sink flow and supersonic channel and pipe: runner, reader, second code (no row solved)
+## 16. Sink flow and supersonic channel and pipe: runner, reader, second code (no row solved; part two, `baseline_rsm_part2.md`)
 
 `src/turbmom/b1d_ssglrr_layer_rows.py` is the SPEC section 4 procedure for these flows (two starts, grid pairs, tighter
 tolerance, the sink's ambient sequence and doubled domain, finer grids to 3200, held correction by central differences
