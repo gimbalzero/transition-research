@@ -4,7 +4,7 @@
 
 ## 0. Answer
 
-> **Judged 2026-12-22: unsound as written at 9b1e740; corrected since.** S-A was wrong (section 10). No direction for a new rule comes out of this page, except stress memory at the 8 sign-change rows (section 11), which isn't judged.
+> **Judged 2026-12-22: unsound as written at 9b1e740; corrected since.** S-A was wrong (section 10). No direction for a new rule comes out of this page, except stress memory at the 8 sign-change rows (section 11).
 
 - **What would ours do that plain gradient diffusion doesn't? Nothing.** Law L below *is* plain gradient diffusion. The coordinator has told me that S-A, k-ω and SST all miss the 15 target rows. They all have such diffusion. So by the test I set in section 6, **L is pointless and is dropped.** SUP-1 needn't run.
 - **A number to watch, not a criterion** (section 8): in a steady layer without mean shear, the velocity scale should fall as distance^-n with n between 1 and 1.5. k-ω 2006 gives 1.34; standard k-ε and SST fall outside. The range rests on abstracts and quotations.
@@ -230,13 +230,13 @@ Both can hold only if, with `r = p + q`, `Y = ν_t k/(ε d²)` and diffusion num
 
 (C1 = 1.8, C2 = 0.6, from memory; `a₁ = 0.34` at P = ε.)
 
-- **Withdrawn:** that the standard models give arriving turbulence the same stress per energy as home-made. They don't. A viscosity `k²/ε` or `k/ω` lowers it as `√(P/ε)`, within 6% of the stress equations when the arrivals carry no stress. (S-A has no energy to compare.)
-- **What the stress equations add is memory of the stress:** where there is no shear, `a = a_s/C1`, about 0.56 of what arrives, with its sign. This is the offset between zero stress and zero shear. An eddy viscosity gives zero there.
+- **Withdrawn:** that the standard models give arriving turbulence the same stress per energy as home-made. They don't. A viscosity `k²/ε` or `k/ω` lowers it as `√(P/ε)`, within 6% of the stress equations when the arrivals carry no stress **and have the home-made `vv/k` of 0.52**. If they arrive with `vv/k` = 1 it is 18 to 21% too low at P/ε of 0.25 and below, and up to 32% with C1 = 1.5, C2 = 0.4. (S-A has no energy to compare.)
+- **What the stress equations add is memory of the stress:** where there is no shear, `a = a_s/C1`, 0.56 of what arrives, with its sign (0.67 at C1 = 1.5, 0.33 at C1 = 3). This is the offset between zero stress and zero shear. An eddy viscosity gives zero there.
 - **Size:** it matters where production is under about half of the dissipation, so near the zeros only.
 - `vv/k` hardly changes (0.52 to 0.58): no new effect.
 - *Assumed:* the two pressure constants, local homogeneous pressure, and that supply of `uv` has a definite ratio to supply of `k`. In Stratford's layer that ratio is `a` itself, by similarity, so section 10 is unchanged.
 
-**What is left of supply: stress memory only,** at the 8 sign-change rows. Eddy viscosities lack it, stress models have it. *Not judged yet.* The square-root fault is withdrawn (section 10).
+**What is left of supply: stress memory only,** at the 8 sign-change rows. Eddy viscosities lack it, stress models have it. *Judged sound with limits, as a statement about form.* The square-root fault is withdrawn: S-A has the layer in practice, and k-ω doesn't (section 10).
 
 **The decay number, sources now opened.**
 - *Briggs et al. 1996, abstract read at the journal:* a forced simulation gives 1.35; two-equation models 1.25 to 2.5; grid experiments 1 (Hannoun et al. 1989) to 1.5 (Nokes 1988). My 1.34 for k-ω 2006 and 2.49 for k-ε fall inside their range for models.
@@ -248,4 +248,10 @@ Both can hold only if, with `r = p + q`, `Y = ν_t k/(ε d²)` and diffusion num
 
 Stopped on the coordinator's word; the longer version is in commit df7028d, algebra in [kl_models.py](v2_rival_scripts/kl_models.py).
 - **Read:** k-kL-MEAH2015, KSKL and Mellor-Yamada `q²l` have no square-root layer with their published constants. A stress model on kL exists (Abdol-Hamid 2018). Knopp et al. 2023 add a half-power term to SSG/LRR-ω, switched off where the wall stress isn't positive. So stress transport with a repaired length equation is published, not ours.
-- **Not a direction:** a plain equation for `1/l` can satisfy five basic flows at once. That is existence only, the same weakness as the `k·l` layer, and its stability wasn't tested.
+- **An option, not built** (coordinator's decision): a plain equation for `1/l`, to be used only if a route needs a length equation. It can satisfy decay in time, homogeneous shear, log law, shear-free decay and the square-root layer at once.
+  - *The test is thin.* Given the other four, its layer exists exactly when `2n² > 1 + n`, so for any shear-free exponent n above 1. My scan started at 1.05. At n = 1, a measured value quoted in section 11, 0 of 9 sets pass. This is a consistency check, not a prediction.
+  - *A family, not a point.* All 36 sets pass for `k^p l^q` with q = -½, p -0.66 to -0.26; q = -1, p -0.83 to -0.51 and -0.21 to 0.01; q = -2, p -1.16 to -1.01 and -0.42 to 0.27. `1/l` sits near an edge and nothing selects it. Its `c₁` runs from -0.10 to 0.21.
+  - *In its favour:* the layer is approached from both ends in all 36 sets, though slowly (slowest exponent 0.05 to 0.55).
+  - *In a full gap without viscosity* the local exponent is 0.51, 0.54, 0.66, 0.83 at y/H = 0.001, 0.01, 0.1, 0.2 (one set of constants). S-A gives 0.55, 0.56, 0.60, 0.89. Over the outer 1 to 10% it is no closer to a square root than S-A.
+  - *Prior art:* a member (m = 0, n = -1) of the family `k^m l^n` of Umlauf & Burchard 2003, by the prior-art check; that paper wasn't read.
+  - Script: the second part of [stressfree_gap.py](v2_rival_scripts/stressfree_gap.py).

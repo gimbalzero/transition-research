@@ -27,3 +27,8 @@ for x in (.75, .5, .25, .05):
     e = max(residual(x, state(x, s * a1, b1)[0], state(x, s * a1, b1)[1], s * a1, b1) for s in (0, 1, -1))
     print(f"  {x:4.2f}    | {r[0]:.3f} | {r[1]:.3f} | {r[2]:.3f} | {a1*np.sqrt(x):.3f}     residual {e:.0e}   vv/k {state(x, a1, b1)[1]:.3f}")
 print(f"no shear at all: a = a_s/C1 = {a1/1.8:.3f}, that is 1/C1 = {1/1.8:.2f} of what arrives")
+print("What the eddy viscosity's deficit depends on: arrivals without stress, a1 sqrt(x) over the stress equations, minus 1, x = .75 .5 .25 .05")
+for C1, C2 in ((1.8, .6), (1.5, .4), (1.5, .6), (3., .6)):
+    a1, b1 = state(1, 0, 0, C1, C2)
+    for nm, bs in (("home-made vv/k", b1), ("vv/k 1", 1.)):
+        print(f"  C1 {C1} C2 {C2}, {nm:14s} ({bs:.2f}): " + " ".join(f"{100*(a1*np.sqrt(x)/state(x, 0, bs, C1, C2)[0]-1):+.0f}%" for x in (.75, .5, .25, .05)) + f"   memory 1/C1 {1/C1:.2f}")

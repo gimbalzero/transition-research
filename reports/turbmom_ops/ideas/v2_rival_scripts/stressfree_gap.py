@@ -1,5 +1,5 @@
 """Full gap with zero stress at one smooth wall: does the velocity look like Stratford's square root? S-A and k-omega 2006.
-Not a benchmark row; no data read. Units nu = 1, dp/dx = 1 (so u_p = 1, lengths in nu/u_p): total stress = y, gap H.
+Not a benchmark row; no data read. Second part: the plain 1/l equation (../v2_supply.md, section 12). Units nu = 1, dp/dx = 1 (so u_p = 1, lengths in nu/u_p): total stress = y, gap H.
 Because the stress is given, S = dU/dy follows from the viscosity and only the turbulence equations are solved.
 Model terms as in src/turbmom/b1d.py; this solver is separate from it. Printed: local exponent 1 + d ln S/d ln y
 (0.5 for a square root with any offset), d ln U/d ln y, and dU/d(sqrt y)."""
@@ -131,3 +131,66 @@ if __name__ == "__main__":
                 x = np.interp(np.log(np.array(fr) * H), np.log(y[1:-1]), 1 + y[1:-1] * grad(y, S) / S[1:-1])
                 print(f"  {name:12s} H {H:.0e} cells {n}: local exponent " + " ".join("%.3f" % a for a in x) + "   d ln U/d ln y " + " ".join("%.3f" % a for a in e)
                       + "   dU/d sqrt(y) " + " ".join("%.2f" % a for a in g) + f"   ({it} steps)", flush=True)
+
+    # ---- plain equation for psi = k^p l^q, constants from four flows (kl_models.py: plain, Y_log = 1) ----
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()):
+        from kl_models import plain
+    sets = [(m, X, n) for m in (1.0, 1.2, 1.4) for X in (1.4, 1.6, 1.8) for n in (1.05, 1.2, 1.35, 1.5)]
+    print("\n1/l: the layer exists only if 2 n^2 > 1 + n, that is n > 1 (n: shear-free decay)")
+    for n in (.95, 1.0, 1.001, 1.05, 1.2):
+        ok = sum((plain(0, -1, m, X, n) or (0,) * 6)[5] > 1e-9 for m in (1.0, 1.2, 1.4) for X in (1.4, 1.6, 1.8))
+        print(f"   n {n:.3f}: {ok}/9 sets, 2n^2 - 1 - n = {2*n*n-1-n:+.4f}")
+    print("Family: range of p with all 36 sets, step 0.01")
+    for q in (-.5, -1, -2):
+        good = [p for p in np.round(np.arange(-300, 301) / 100, 2) if all(plain(p, q, *c) for c in sets)]
+        parts = np.split(np.array(good), np.where(np.diff(good) > .011)[0] + 1)
+        print(f"   q {q:4.1f}: p " + " and ".join(f"{a[0]:+.2f} to {a[-1]:+.2f}" for a in parts))
+    c = np.array([plain(0, -1, *s)[0] for s in sets])
+    print(f"   1/l: c1 {c.min():+.2f} to {c.max():+.2f}")
+
+    def powers(p, q, C):
+        """k(1 + a d^s), psi(1 + b d^s) about the square-root layer: the four s."""
+        c1, c2, sk, sp, Y, PE = C
+        r = p + q
+
+        def det(s):
+            M = []
+            for a, b in ((1., 0.), (0., 1.)):
+                l = (b - p * a) / q
+                n, e = a / 2 + l, 1.5 * a - l
+                M.append((-PE * n - e + Y / sk * (s + 1.5) * (n + (1 + s) * a),
+                          (b - a) * (c1 * PE - c2) - c1 * PE * n - c2 * e + Y / sp * (s + r + .5) * (r * n + (r + s) * b)))
+            return M[0][0] * M[1][1] - M[0][1] * M[1][0]
+        t = np.linspace(-6, 6, 5)
+        return np.sort_complex(np.roots(np.polyfit(t, [det(v) for v in t], 4)))
+
+    s = np.array([powers(0, -1, plain(0, -1, *c)) for c in sets])
+    grow, fall = (s.real > 0).sum(1), (s.real < 0).sum(1)
+    print(f"1/l layer approached (two growing, two decaying exponents): {((grow == 2) & (fall == 2)).sum()}/36 sets; "
+          f"slowest exponent {np.abs(s.real).min(1).min():.2f} to {np.abs(s.real).min(1).max():.2f}; largest imaginary part {np.abs(s.imag).max():.1e}")
+
+    # ---- the 1/l equation in the full gap, viscosity left out: gap 1, stress y, layer values at y0, log law at 1 - y0 ----
+    C = plain(0, -1, 1.2, 1.6, 1.35)
+    c1, c2, sk, sp, Y, PE = C
+    Yl = kap**2 / .3
+    sk, sp, Y = sk * Yl, sp * Yl, Y * Yl
+
+    def ell(y, q):
+        k, l = q
+        nt, ep = .09**.25 * np.sqrt(k) * l, .09**.75 * k**1.5 / l
+        P = y**2 / nt
+        return [diff(y, nt / sk, k) + (P - ep)[1:-1], -l[1:-1]**2 * (diff(y, nt / sp, 1 / l) + ((c1 * P - c2 * ep) / k / l)[1:-1])], y / nt
+
+    print("1/l in the full gap without viscosity (m 1.2, P/eps 1.6, n 1.35), local exponent at y/H =", *fr)
+    for y0 in (1e-6, 1e-8):
+        for n in (400, 800):
+            z = np.linspace(np.log(y0), -np.log(y0), n + 1)
+            y = 1 / (1 + np.exp(-z))
+            lam = np.sqrt(Y * .3)
+            q0 = [np.minimum(y / np.sqrt(.09 * PE), 1 / .3), np.minimum(lam * y, kap / (1 + np.exp(z)))]
+            q, it = solve(ell, y, q0)
+            S = ell(y, q)[1]
+            e = np.interp(np.log(fr), np.log(y[1:-1]), 1 + y[1:-1] * grad(y, S) / S[1:-1])
+            print(f"  y0 {y0:.0e} cells {n}: " + " ".join("%.3f" % a for a in e) + f"   ({it} steps)")
