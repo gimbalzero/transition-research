@@ -16,7 +16,7 @@ One dimension at a time. **1-D is finished first**, then 2-D, then 3-D, then che
   verified 1-D solver. A 1-D miss goes back to the 1-D derivation; a 2-D or 3-D result never blocks or fails a 1-D row.
 - The standard models (S-A, k-ω 2006, SST) are scored on it first. **Our own rules are not run on it until those
   scores are in and judged** (owner's go, 2026-12-22). Then each new version is judged, frozen and scored once on every row,
-  and every version is reported (SPEC section 9).
+  and every version is reported; two rows are kept as a final check (SPEC section 9).
 - **Before any 2-D or 3-D work, that dimension gets the same setup as 1-D**, all six steps of
   [parked_2d_3d](reports/turbmom_ops/parked_2d_3d/README.md): own page, checked targets, source-based limits, judged
   freeze, verified solver with a frozen scoring script, standard models first.

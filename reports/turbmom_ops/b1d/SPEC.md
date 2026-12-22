@@ -291,20 +291,28 @@ sink flow; the judge audits them before the first score.
   below, with its constants frozen beforehand. The register is [`versions.md`](versions.md); no score of our rule is quoted without it.
   - **A version** is a named set of equations, constants, boundary, edge and start conditions, inputs and numerical
     options. Any change that can move a row is a new version.
-  - **Version 1 is `principle-c1`**, scored as it stands once its free-shear edge and start statement is committed and
-    judged. Its calibration record is late and is disclosed as such. The conditions below hold from version 2.
+  - **Version 1 is `principle-c1`**: the six numbers of `../constants/calibration/principle-c1.json` with no added option.
+    It is exempt from Entry, Calibration list and Constants only; its calibration record is late and is disclosed as such.
+    Before scoring, a judged statement says for each flow of section 3 which form is used, free-shear edge and start
+    included. A flow with none is "cannot run".
   - **Entry.** Before it is scored a version is committed with the one broken assumption it repairs, its derivation, its
     constants and its prediction for the rows it is meant to repair. The judge has passed it in DERIVATION (SOUND or SOUND
     WITH LIMITS) and in GATE (FROZEN or FROZEN WITH LIMITS).
-  - **Calibration list, fixed for all versions from 2 on:** the smooth plane channel and the smooth pipe; and flows that
-    are not scored here: the zero-pressure-gradient boundary layer, decaying and homogeneous turbulence, the round wake
-    and the mixing layer at r = 0.9. No constant is fitted to, or chosen on, any other flow. An addition needs the owner.
-    The passes outside the list are always quoted beside the total.
+  - **Calibration list, fixed for all versions from 2 on:** the smooth plane channel (incompressible, not rotating, two walls
+    at rest, no transpiration) and the smooth pipe (incompressible, not rotating); and flows that are not scored here: the
+    zero-pressure-gradient boundary layer, decaying isotropic turbulence, homogeneous shear without rotation, and the
+    round wake. No constant is fitted to, or chosen on, any other flow. An addition needs the owner. The passes outside
+    the list are always quoted beside the total. A version that keeps a number or choice of an earlier version keeps its
+    calibration rows too, and they are left out of that count. "Outside the list" does not mean "never seen". A boundary
+    layer used here is a calibration flow in the later 2-D set as well.
   - **Constants.** A new constant needs a judged derivation and is counted. No constant is added only to repair a row.
-  - **Screens.** Every solve of a candidate, and every comparison of a candidate with data, on a flow of section 3 is
-    logged in the register, whatever the solver and whether or not the point is a row. That count is quoted beside the
-    version count. Off-row solves in the 1-D solver report agreement between codes, not distance from data. The drift and
-    sensitivity checks of `../goal.md` are not run on these rows before a full pass, and never set a constant.
+  - **Screens.** A candidate is any formula, term, assumption or constant that may enter a version. Solving a candidate on a
+    flow of section 3, or reading that flow's data to choose or check one, is a screen: in any solver, on paper too, and
+    whether or not the point is a row. The count M is formulas or values times flows: a scan of n values on one flow counts
+    n. The line goes into the register with the script or note, before the next screen. Outcomes already known when a
+    derivation is written go in its SEEN list. M is quoted wherever the version count is. No candidate is solved on a row
+    in the 1-D solver before it is scored; off-row solves there report agreement between codes, not distance from data.
+    The drift and sensitivity checks of `../goal.md` are not run on these rows before a full pass, and never set a constant.
   - **Scoring again.** The same version is scored again only for a fault shown without using a row's target. Both scores
     stay, and every column the fault touches is rerun.
   - **Every version stays** in the register with its rows passed, rows that passed in any earlier version and fail now,
@@ -318,9 +326,12 @@ sink flow; the judge audits them before the first score.
     calibration list. It is not a prediction. The sealed set tests a few flows only: channel, radial jets, suction layer
     and sink flow; nothing on Couette flow, rotation, curvature, roughness or supersonic flow. It is opened once, on the
     owner's decision.
+  - **Other pages.** Where this differs from `../goal.md`, the stricter reading holds until the owner edits that page. A refit
+    that loses a row outside its calibration list is reported and is not adopted as the best version. A scored version that
+    fails counts as a judged negative for the turnover rule of `../lines.md`.
   - **Final check (owner, 2026-12-22):** the two injection/suction rows (F4), the only ones our code has not touched, are
-    kept back. No candidate or version of our rule is solved on that flow or compared with its data, in any solver, until
-    a version passes the other 117 rows. That version, unchanged, is then scored on them once. Until then they read "not
+    kept back. No candidate or version of our rule is solved on that flow or compared with its data, in any solver or on paper, until
+    a version passes the other 117 rows. That version, unchanged, is then scored on them once, as part of its one scoring. 117 of 117 is not a full pass. Until then they read "not
     run" for our rule and every quoted score says "of 117, final check not run". If the version misses, the miss is
     reported, and the rows are ordinary rows from then on. The reference models are scored on them as usual.
 
@@ -376,7 +387,7 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Sink flow at K 2.5e-6, 2 (band) (2026-12-22, after the freeze, before any row was scored; owner's approval) | Re_θ 3%, H 1% | Re_θ 17.9%, H 1.3% | part b had been left empty although the source's own figures 1 and 2 plot the independent experiment of Jones & Launder (1972) at the same K. At K 1.5e-6 it lies 1.5% and 0.7% from the DNS, inside the floors, which stay. How it was found, and what had been seen: `bands_notes.md`. No centre or input changed |
 | Sink flow, 4 (centre) (2026-12-22, after the freeze, before any row was scored; owner's approval) | Re_θ at K 2.75e-6: 393; H at K 1.5, 2.5, 2.75e-6: 1.435, 1.544, 1.553 | 385; 1.419, 1.530, 1.540 | our reading of the source's figures 1 and 2 was 1 to 2% high. The new values are the judge's (`../judge/b1d_sink_bands_gate.md`, item 6). The limits stay at 3%, 1%, 1.3% and 1%: at K 1.5e-6 the text's β = −0.58 is 0.7% from the new H once its rounding is allowed for, below the floor (2.7% if the digits were exact). The known results on these rows, S-A's published H of 1.35 and Result 86, fail before and after. In H the change moves S-A closer (−5.9% to −4.9%) and our own rules further away (by about 1 point); in Re_θ at K 2.75e-6 it moves our own rules closer (−14.2% to −12.5%). A second judge, reading the figures before seeing these values, confirms them within 0.001 in H (`../judge/b1d_sink_centres_gate.md`). Result 86 keeps the old values |
 | Section 9, how often our rule is scored, and section 10, when it is run (2026-12-22, after the freeze, before any row was scored; owner's approval) | our rule is scored once; run only when the owner says so | each version is scored once on every row, every version reported; run after the three reference columns | the owner's plan is to correct the 1-D derivation until the set is passed, which needs more than one scoring. No centre, band, input or status changed |
-| Section 9, the conditions for versions (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day) | one paragraph per version | what a version is, version 1, a fixed calibration list, a log of screens, scoring again, a stop rule, what a full pass says, two rows kept as a final check (the owner's own decision) | the judge found the first wording NOT TESTABLE (`../judge/b1d_versions_gate.md`). Later versions need the judge, not a new approval by the owner. No centre, band, input or status changed |
+| Section 9, the conditions for versions (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day) | one paragraph per version | what a version is, version 1, a fixed calibration list, a log of screens, scoring again, a stop rule, what a full pass says, two rows kept as a final check (the owner's own decision) | the judge found the first wording NOT TESTABLE (`../judge/b1d_versions_gate.md`). Its second report (`../judge/b1d_versions_gate_rev1.md`) gave the closing wordings now used. Later versions need the judge, not a new approval by the owner. No centre, band, input or status changed |
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.
