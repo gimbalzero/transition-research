@@ -1,4 +1,4 @@
-Launder-Sharma: published channel solution (off-row) and the E form in r [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:eec10a8ed727ea68]
+Launder-Sharma: published channel solution (off-row) and the E form in r [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:784bd6d980ac70d6]
 channel Re_tau 300  n   200  Ub+ 18.115099  Re_b 10869.1
 channel Re_tau 300  n   400  Ub+ 18.145071  Re_b 10887.0
 channel Re_tau 300  n   800  Ub+ 18.152634  Re_b 10891.6

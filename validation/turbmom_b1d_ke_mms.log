@@ -1,4 +1,4 @@
-Launder-Sharma manufactured solutions: max error / max field, units of 1e-4, at n = 100 200 400 800; order 400->800 [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:eec10a8ed727ea68]
+Launder-Sharma manufactured solutions: max error / max field, units of 1e-4, at n = 100 200 400 800; order 400->800 [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:784bd6d980ac70d6]
 planar low                 u       0.029     0.007     0.002     0.000  order  2.00 PASS
 planar low                 k       1.367     0.342     0.085     0.021  order  2.00 PASS
 planar low                 p       0.770     0.193     0.048     0.012  order  2.00 PASS

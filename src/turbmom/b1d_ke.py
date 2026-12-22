@@ -103,6 +103,12 @@ class KEProblem(_Frozen):
                 h = 1e-7 * (np.abs(f) + 1e-6 * typ + 1e-30)
             else:
                 h = 1e-7 * (np.abs(f) + 1e-3 * typ + 1e-30)
+            if name in ("k", "p") and self.su.V:
+                # transpired flows only: never a step beyond the node's own value: next to a blown wall k is smaller than the step above, the
+                # quotient then straddles k = 0 in eps^2 / k, Newton and the march cannot move that node, and the
+                # small change passes for convergence.  Elsewhere k stays far above the step, and capping it loses the
+                # quotient in round-off (the smooth channel no longer finished)
+                h = np.where(np.abs(f) > 0, np.minimum(h, 1e-4 * np.abs(f)), h)
             for c in range(5):
                 sel = idx[c::5]
                 f1, f2 = f.copy(), f.copy()
@@ -157,45 +163,51 @@ class KEProblem(_Frozen):
             return False, 0
 
     def march(self, F, g, maxit=3000, tol=None):
-        """the frozen march, except for the sink flow, where it does not reach a solution of this model (it splits
+        """the frozen march, except for the transpired flow (same reason, seen off-row) and the sink flow, where it does not reach a solution of this model (it splits
         momentum from turbulence and leaves the positive sources out of the implicit operator, and k and eps spike in
         the free stream).  There: implicit Euler on all unknowns together with the full Jacobian and a real time
         derivative; a step that changes an unknown by more than half is halved.  A path only."""
-        if not self.su.sink:
+        if not (self.su.sink or self.su.V):
             return super().march(F, g, maxit, tol)
         n, nv = self.n, self.nv
+        N = n * nv
         T = self.su.L / max(max(self.su.utau), 1e-12)
         dt = 1e-2 * T
         for _ in range(maxit):
             R = self.residual(F, g)
-            J, _cons = self.jacobian(F, g, R, list(range(nv)))
-            mass = np.where(J.diagonal() == -1.0, 0.0, 1.0 / dt)          # Dirichlet rows have no time derivative
+            J, cons = self.jacobian(F, g, R, list(range(nv)))
+            mass = np.zeros(N + len(self.gnames))
+            mass[:N] = np.where(J.diagonal()[:N] == -1.0, 0.0, 1.0 / dt)   # Dirichlet rows have no time derivative
             try:
-                d = splu((sp.diags(mass) - J).tocsc()).solve(R.ravel()).reshape(n, nv)
+                step = splu((sp.diags(mass) - J).tocsc()).solve(np.r_[R.ravel(), cons])
             except RuntimeError as exc:
                 if not (b1d.numerical_failure(exc) or "failed to factorize" in str(exc)):
                     raise
-                d = np.full((n, nv), np.nan)
+                step = np.full(N + len(self.gnames), np.nan)
+            d = step[:N].reshape(n, nv)
             new, worst = {}, 0.0
             for j, name in enumerate(self.names):
                 f, v = F[name], F[name] + d[:, j]
-                if name == "u":
+                if name in ("u", "th"):
                     worst = max(worst, float(np.abs(d[:, j]).max()) / 0.2)
                 else:
                     worst = max(worst, float((np.abs(d[:, j]) / (f + 1e-2 * f.max() + 1e-30)).max()))
                     v = np.where(v < 0.2 * f, 0.2 * f, v)
                 new[name] = v
-            if not worst <= 0.5:                                      # also a non-finite step
+            if not (worst <= 0.5 and np.all(np.isfinite(step))):          # also a non-finite step
                 dt *= 0.5
                 if dt < 1e-12 * T:
                     return False
                 continue
-            old = dict(F)
+            old, gold = dict(F), dict(g)
             F.update(new)
+            for q, gn in enumerate(self.gnames):
+                g[gn] += step[N + q]
             if tol is None:
                 if dt > 100 * T and worst < 1e-3:
                     return True
-            elif dt > 100 * T and max(self.local_change(x, F, old) for x in self.names) < tol:
+            elif dt > 100 * T and max(self.local_change(x, F, old) for x in self.names) < tol \
+                    and all(abs(g[q] - gold[q]) <= tol * (abs(gold[q]) + 1e-12) for q in self.gnames):
                 return True
             if worst < 0.1:
                 dt *= 1.5

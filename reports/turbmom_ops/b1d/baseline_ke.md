@@ -170,8 +170,8 @@ not be unseen tests of this column, and it says so wherever it is printed.
 **Runner.** `tools/b1d_ke_rows.py`, with its own record folder (`ke_records/`) and run list (`ke_runs.jsonl`). A scored
 row is solved only with the launch permission of the reference runner naming the model `ke`. It stores, beside each value:
 the tensor-`E` value for rows in `r`; for sink rows the accepted ambient level and, from six tenfold reductions on (where
-`k` outside is below the k floor of section 10), the floor test there. No script publishes these records yet: the frozen
-adapter and publisher know the three reference models.
+`k` outside is below the k floor of section 10), the floor test there. The frozen adapter and publisher know the three
+reference models only; `tools/b1d_ke_answers.py` reads these records (section 14).
 
 ## 12. Verification results (no row is in them)
 
@@ -181,21 +181,39 @@ adapter and publisher know the three reference models.
 | manufactured solutions, free shear (jets, wakes, mixing) | 20 entries at order 2.0 | `turbmom_b1d_ke_free_mms.log` |
 | published channel, Re_tau 300 | +0.04 % | `turbmom_b1d_ke_published.log` |
 | SPEC section 4 on 36 off-row wall cases | 35 turbulent from both starts; `injection_x` (V/U_m 0.008) not finished in 1200 s | `turbmom_b1d_ke_status.log` |
-| second code (spectral elements, another session, from the pages) | 34 cases within 0.006 %; `injection_x` not compared | `turbmom_b1d_ke_compare.log`, `turbmom_b1d_ke_second.log` |
+| second code (spectral elements, another session, from the pages) | 34 cases within 0.006 %; `injection_x` not compared (not finished) | `turbmom_b1d_ke_compare.log`, `turbmom_b1d_ke_second.log` |
 | sink: accepted ambient level | 1 on all three sink cases, so the floor test at six or more reductions does not arise | `turbmom_b1d_ke_sinkfloor.log` |
 | free mixing layer r = 0.3 | both codes settle from both starts: S 0.070757 and 0.070763 (+0.008 %). The second code holds floors on k and eps in the free stream that the pages do not state | `turbmom_b1d_ke_free_status.log`, `turbmom_b1d_ke_second_free.log` |
 
-**F4 (injection and suction) is not verified.** Off-row at Re_m 5000, V/U_m 0.0035 (the rows are at Re_m 4357, V/U_m
-0.003443, and were not solved), C_f blown/suction:
+**F4 (injection and suction): held back** (coordinator, 2026-12-22; `NOT_SOLVED` in the runner) until the judge has
+seen the cause and the fix below. The rows read "not run: not verified".
 
-| | 200 | 400 | 800 | 1600 intervals |
-|---|---|---|---|---|
-| first code, start x10 | 0.003602/0.011867 | 0.003534/0.011847 | 0.003430/0.011834 | 0.003373/0.011829 |
-| second code, both starts | 0.0034449/0.011834, settled | | | |
+## 13. The transpiration failure: cause and fix (2026-12-22)
 
-Both F4 rows are taken out of the launch until the cause is known (coordinator, 2026-12-22; `HELD_BACK` in the runner).
+At 9a4de317 the first code did not converge with the grid off-row at Re_m 5000, V/U_m 0.0035 (C_f blown 0.003602,
+0.003534, 0.003430, 0.003373 on 200 to 1600 intervals from one start; the other failed). Laminar injection flow was
+exact in both codes, so momentum convection, wall stress and the flow-rate constraint were not the cause.
 
-The first code does not converge with the grid there, and from start x1 it fails on 400 intervals, although its discrete
-equations are solved (held-row correction 1e-10 to 1e-8). The case on 1600 intervals is 2 % from the second code. The
-cause is not known; neither code has been changed for it. The manufactured transpiration case passes and the off-row case
-V/U_m 0.002 agrees within 0.002 %.
+**Cause: false convergence, not the scheme.** Next to the blown wall `k` is as small as 6e-13, smaller than the step of
+the finite-difference Jacobian (about 1e-12, scaled with the field's maximum). The quotient then straddled `k = 0` in
+`eps^2/k`, so the first node's Jacobian entries were meaningless, Newton and the march could not move that node, and "the
+change is small" passed with a residual of 5e-2 in the `eps` equation there. The held-row correction uses the same
+Jacobian and did not see it (9e-9).
+
+**Fix, for transpired flows only** (`V != 0`): the step of `k` and `eps` is at most 1e-4 of the node's value, and the
+march takes all unknowns together (as for the sink flow; the split march then no longer reached a solution). Capping
+the step in every flow was tried and lost the quotient in round-off (the smooth channel no longer finished). Every other
+flow runs the code it ran before: the status and comparison tables are unchanged.
+
+After the fix both starts give 0.003737, 0.003534, 0.003469, 0.003451 on 200 to 1600 intervals (second order; the
+second code gives 0.0034449), with residuals below 1e-9 (`turbmom_b1d_ke_transpiration.log`). `injection_x`
+(V/U_m 0.008) still does not finish.
+
+**What this shows about the diagnostic.** The held-row correction is blind to an error of the Jacobian itself. On every
+other off-row case the two codes agree, which is the check that would show it.
+
+## 14. Launch tools
+
+`tools/b1d_ke_rows.py` (wall rows without F4 and F5; free shear not in this launch) and `tools/b1d_ke_answers.py`
+(answers for the frozen scorer and the column's quoted page: notes per row with both starts, finer grids and their
+labels, failed solves, held rows with their record hash, faults and repeats, then the scorer's tables).

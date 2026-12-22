@@ -1,4 +1,4 @@
-Launder-Sharma statuses on the verification cases [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:eec10a8ed727ea68]
+Launder-Sharma statuses on the verification cases [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:784bd6d980ac70d6]
 case                   quantity        status              value  grids        finest (value)        held-row correction  labels
 channel                Ub_plus         turbulent        20.15375  [800, 1600]   3200 20.15441        3.8e-08   
 pipe                   Ub_plus         turbulent        20.60829  [800, 1600]   3200 20.609          3.6e-08   
@@ -20,8 +20,8 @@ rotating_channel       Retau_stable    turbulent        957.5652  [800, 1600]   
 rotating_pipe          lambda          turbulent      0.01956192  [1600, 3200]  3200 0.01956192      4.2e-08   
 curved_channel         Cf_convex       turbulent      0.00439536  [1600, 3200]  3200 0.00439536      3.8e-08   
 curved_channel         Cf_concave      turbulent     0.005396425  [1600, 3200]  3200 0.005396425     3.8e-08   
-injection              Cf_blown        turbulent     0.004976356  [3200, 6400]  6400 0.004976356     2.7e-08   
-injection              Cf_suction      turbulent     0.009432579  [800, 1600]   6400 0.009431989     2.7e-08   
+injection              Cf_blown        turbulent     0.004976356  [3200, 6400]  6400 0.004976356     3.1e-11   
+injection              Cf_suction      turbulent     0.009432579  [800, 1600]   6400 0.009431989     3.0e-11   
 compressible_channel   Cf              turbulent     0.007581619  [800, 1600]   3200 0.007581374     4.2e-08   
 compressible_pipe      Cf              turbulent     0.009674051  [800, 1600]   3200 0.009673766     4.3e-08   
 sink                   Re_theta        turbulent        441.1955  [1600, 3200]  3200 441.1955        3.5e-09   
