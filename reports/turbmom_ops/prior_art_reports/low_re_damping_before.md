@@ -64,3 +64,52 @@ read_in_full: 2
 nearest: Kays 1971 (HMT-14), eqs 19–20: A+ as a critical mixing-length Reynolds number, local stress in van Driest damping
 difference: the length inside the Reynolds number carries τ̂^p (effective exponent p+½, not ½); that specific combination was not found, nearest work not excluded
 would_change: a published D using a stress-reduced length or y+·τ/τ_w would confirm N1 or move it to N0; if the caller counts only the exponent p+½ as the claim, it is at most N2
+
+**Follow-up (BEFORE): one stress taken at the viscous-layer edge**
+
+**1. Who has done it**
+- **Cebeci 1970**, as reported in NASA CR-1893 (Anderson & Lewis 1971, pp. 17–21).
+  - Earlier form: A+ = 26(1−P+y+)^(−½), with local stress and P+ = −(dp/dx)ν/(ρu_τ³).
+  - Cebeci then replaced y+ by 11.8, "an experimentally determined value for the laminar sublayer thickness": A+ = 26(1−11.8P+)^(−½).
+  - Only the damping changes. The length keeps κ = 0.4 and no stress factor.
+  - A channel has P+ = 1/Re_τ, so this is the Cebeci row in my earlier table.
+- **Known failure.** The square root turns negative for P+ > 1/11.8 (strong acceleration), and no remedy was given. The earlier local form had the same problem, patched with absolute values.
+- **Tests at low Re.** None found. The 1970 paper concerns porous walls with pressure gradient; I did not read it.
+- **Related.** Kays 1971 reports Andersen's critical l√τ/ν ≈ 33, evaluated at y+ = 2B+.
+- **Unverified (memory).** Johnson & King damp with max(u_τ, u_m), the maximum-stress velocity. Griffin & Fu confirm only that the model uses √(peak stress) as a velocity scale.
+- **Not found.** An implicit height where the damping exponent equals 1, or that stress also setting the length below.
+
+**Your form in a channel (my arithmetic).** Solve y+(1−y+/Re_τ)^1.139 = 25.2.
+
+| Re_τ | 120 | 180 | 395 |
+|---|---|---|---|
+| y_e+ (effective A+) | 40 | 31 | 27 |
+
+Below Re_τ ≈ 110 there is **no solution**, so the rule needs a stated behaviour there.
+
+**2. Common stress against local stress.** I found no published collapse in channels, pipes or accelerating layers showing that the buffer layer follows one stress taken at a height. This was a short search.
+- A+(p+) correlations fit one wall or sublayer-edge quantity, but that does not test the two against each other.
+- Kays says local-stress damping gets the trends but too weak an effect. This does not show that a common stress does better.
+
+**Sources (additions; the earlier list stands)**
+
+| Source | Read | Link |
+|---|---|---|
+| Anderson & Lewis 1971, NASA CR-1893 | part | https://ntrs.nasa.gov/citations/19720003639 |
+| Cebeci 1970, AIAA J. 8, 2152 | cited only | none |
+| Cebeci 1969, report version (DAC 70014) | not read (server refused, 403) | https://apps.dtic.mil/sti/pdfs/AD0710435.pdf |
+
+**Register:** AndersonLewis1971 | NASA CR-1893 | NTRS 19720003639 | Cebeci A+ with y+ = 11.8, eqs 57–63 | part read. Cebeci1970 (porous wall) | AIAA J. 8, 2152 | wanted. The page numbers come from a search summary.
+
+NOVELTY
+stage: before
+rating: N1
+confidence: medium
+depth: shallow
+read_in_full: 2
+nearest: Cebeci 1970 (via NASA CR-1893, 1971): damping stress evaluated at one height, y+ = 11.8
+difference: implicit height (damping exponent = 1) instead of 11.8, and the same stress also sets τ̂^p in the length below; that extension not found (N2 for this part), nearest work not excluded
+would_change: a published damping or length using the stress at a self-consistent sublayer edge would confirm N1 or give N0; if the implicit height plus the length is judged the central claim, N2
+
+
+*Coordinator's note: the channel table above uses the exponent p + 1/2. The form asked about puts its edge at y+ sqrt(tau) = A, exponent 1/2; there the limit is near Re_tau 65, not 110.*
