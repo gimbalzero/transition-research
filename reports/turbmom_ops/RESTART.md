@@ -36,6 +36,14 @@ Last rewritten 2026-12-22.
 - **SST** (wall flows) waits for those supporting logs, the curved grid log above all; estimated at least 4.7 core-hours, most of it in the curved channel.
 - **Everything else is paused** by the owner.
 
+## The aim, in the owner's words of 2026-12-22 (about 14:56 UTC)
+
+The rule must pass **everything in 1-D, 100%**, however long it takes. Version 1 is expected to fall short; the derivation goes on until a rule
+passes. This changes no research rule: no per-flow case, no fitting to rows, every version reported. Known obstacle: two Corenflos rows contradict two
+KKH rows (4.7 and 1.4 limits), so a literal 100% is out of reach until that is settled from the sources
+([final gate](judge/b1d_target_amendment_gate_final.md): the amendment is FROZEN WITH CHANGES, 117 scored rows, 14 limits widened; it is being
+applied on `claude/b1d-target-consistency`).
+
 ## Mandate, 2026-12-22 about 04:05 UTC, for 24 hours (owner)
 
 The coordinator directs the 1-D research, with the aim that our rule, in whatever form the derivation takes, passes all of

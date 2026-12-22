@@ -3,6 +3,23 @@
 Governed by [SPEC.md](SPEC.md) section 9. The scoring script is frozen and does not record how many versions were
 tried, their constants or a new calibration set, so this page does. It accompanies every quoted score of our rule.
 
+## The loop (owner, 2026-12-22)
+
+The aim is every row of 1-D, however many versions it takes, and a result fit for a leading fluid-mechanics journal. SPEC section 9 governs; in short:
+
+1. **Score** the frozen version once on every row but the two of the final check. The judge audits it. All of it is published.
+2. **Diagnose.** Group the misses by mechanism and name the assumption that broke. The failing rows' errors say *which physics* is missing; they
+   never set a number.
+3. **Derive** the missing physics from the equations. One change must explain a whole class of flows, not one row.
+4. **Constants.** A new one is allowed only if the derivation shows it is needed and cannot give its value. It is fitted once, on
+   declared calibration flows that are not the rows it repairs. Preferred order: no constant, a constant fixed by an exact limit, a fitted one.
+5. **Predict** a flow that could fail, off the benchmark, before solving. The judge rules on derivation and freeze.
+6. **Score again**, once. Rows lost are reported with rows gained; a version that gains by losing elsewhere is not an improvement by itself.
+
+**What the loop cannot prove.** Each round has seen the scores of the one before, so passing the rows in the end shows that the rule is
+consistent with them, not that it predicts. Prediction is shown only by data the loop never touched: the two final-check rows, the sealed set, new
+experiments, and 2-D and 3-D flows. They are kept for that. The number of versions and screens is printed with every score.
+
 ## Versions scored
 
 None. The three reference models come first.
@@ -16,7 +33,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 123.**
+**M so far: 129.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -47,6 +64,7 @@ already been touched by some version of our code (SPEC section 9).
 | 1 | 12-22 | laminar limit (arithmetic; the whole rotating-channel table, row values included, was printed) | rotating channel Re_b 30000 | Re_τ | laminar only at Ro 2.4 and 2.7 |
 | 16 | 12-22 | rotating pipe with the simulated u_θu_z: what the pressure terms must do, and an extra loss rate equal to the Rayleigh frequency (post hoc) ([report](../ideas/inventor/2026-12-22_stabilised_walls_followup.md)) | rotating pipe, four Reynolds series | four quantities | the elongation factor is dead: it leaves u_θu_z 2 to 18 times too large; the rate fits u_zu_r up to N = 2 but not u_θu_z |
 | 4 | 12-22 | the same rate, unchanged; line first | curved channel Re_b 40000, convex side, r_c/H 40.5, 20, 10, 6 | required rate over predicted | killed: 0.82, 0.54, 0.32, 0.19 (allowed 0.5 to 1.5 at three of four) |
+| 6 | 12-22 | D90 rough-wall form, screen S1: does the outer part leave the input ΔU+ alone; line first ([page](../ideas/rough_wall.md)) | rough channel, six off-row (Re_τ, k_s+) cases; no flow data | ΔU+ over 0.2-0.3 against the input | failed by its line at (330, 22): -0.175 (allowed 0.10) |
 
 ## Owed before version 1
 

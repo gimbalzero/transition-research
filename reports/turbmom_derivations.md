@@ -16881,3 +16881,115 @@ with these changes and limits:
   committed log at this commit; the files on `claude/3d-baselines` are input data only (referee finding 8). The DNS
   quadrant file `duct_Retau227.npz` holds one 72×72 quadrant (referee); its values were not printed.
 
+
+
+## D90 (2026-12-22). What must `principle-c1` do at a rough wall? Status: SOUND WITH LIMITS (`turbmom_ops/judge/D90_derivation.md`); no code in `src/`, not frozen as a rule
+
+Helper session, branch `claude/b1d-rough-wall`. Full page with the literature table: `turbmom_ops/ideas/rough_wall.md`.
+Check script `validation/turbmom_d90_rough_wall.py` (`.log`), claims `claims/D90.json`. All numbers are screen-grade.
+No benchmark row was solved and the form was compared with no benchmark target.
+Revised after the judge's report (its eight findings; its numbers are reproduced in the log, sections J1-J5).
+
+**May claim:** given k_s, a zero plane and an assumed ΔU⁺ law, the rule has a defined rough-wall form with the correct
+smooth (k_s = 0) and fully rough intercept limits. **May not claim:** predicted roughness drag; a derived transition; a
+hydraulically smooth regime; that a finite channel returns the input ΔU⁺; that P90 supports this form in particular; a
+blind test on Meyer or on any of the 7 fully rough rows; novelty.
+
+### 1. Question and literature
+Version 1 has no form on rough walls (13 of 119 rows). A displaced wall in a mixing length is old (Rotta 1962;
+Cebeci & Chang 1978, Δy⁺ fitted to sand); S-A (Aupoix & Spalart 2003) and k-ω (Wilcox; Knopp et al. 2009) use roughness
+constants or functions. Results 39 and 49 (provisional, unjudged) tried a shift proportional to k_s (−20% in λ, fully
+rough), a split shift with a chosen coefficient (+12% smooth sand) and a protrusion switch with a fitted constant (missed
+its declared line). **The form here is not new**; only the way Δy⁺ is obtained differs.
+
+### 2. Governing equations
+Double-averaged momentum. Above the highest element the total (viscous + Reynolds + dispersive) stress is linear in y in a
+channel. y is measured from a zero plane that the case supplies; τ_w is the linear stress extrapolated there. The layer of
+form drag is not resolved.
+
+### 3. Exact consequences
+- **E90.1** (momentum): the linear total stress above the elements.
+- **E90.2** (dimensions): at the wall l(0)/k_s = f(k_s⁺, shape); in the fully rough limit f depends on shape only. That
+  k_s absorbs the shape is exact for the **log intercept** (its definition); for l(0) it needs A135.
+
+### 4. Closure assumptions
+| # | Statement | Should fail |
+|---|---|---|
+| A134 | away from the elements the rule is unchanged (outer similarity) | large k_s/h; ridges |
+| A135 | the whole effect on the length is one shift δ of the wall distance, in the length and the damping | inside the roughness layer |
+| A136 | transition: ΔU⁺ = ln(1 + e^(−κ(B_s − B0)) k_s⁺)/κ (Colebrook) | every surface with another transition, Nikuradse's sand among them; **wrong at the smooth end** (ΔU⁺ 1.40 at k_s⁺ 3, where Result 39 has 0.18 for sand); it also adds 0.14 at k_s⁺ 70 and 0.10 at 100 |
+| B_s = 8.5 | the number that defines k_s (Nikuradse). Measured, not fitted by us, not derivable | the 5 pipe rows are the data it was read from: calibration rows |
+
+No new fitted constant, which means only this: one added measured number (8.5), one imported empirical law (Colebrook),
+and two inputs per case (k_s and the zero plane). k_s is obtained from measured drag, not from geometry; R9 (inputs from
+geometry, fluid properties and driving forces) is therefore **not met** by a rough-wall row as it stands.
+
+### 5. Derived results
+Form, for a point owned by a rough wall, d_s = d + δ:
+l = D κ min(d_s τ̂^p (r/r_w)^q, H(b−, b+) (r/r_b)^q), D = 1 − exp(−d_s⁺ τ̂^s / A), with U₀⁺(δ⁺) = ΔU⁺(k_s⁺), U₀ the
+rule's smooth constant-stress profile, B0 = 5.058 its intercept.
+- **D90.1** (under A135): in a constant-stress layer U_r⁺(y⁺) = U₀⁺(y⁺ + δ⁺) − U₀⁺(δ⁺); the intercept drops by U₀⁺(δ⁺).
+  Proof: the length with d + δ is the smooth length at y + δ, and the equation contains no other y.
+- **D90.2** (under A135, B_s): fully rough, δ → k_s e^(−κB_s) = k_s/30.2, l(0) → 0.0133 k_s; approached slowly
+  (δ/k_s = 0.116 at k_s⁺ 70, 0.033 at 3000). The length is slower still: l(0)/k_s is 0.0127, 0.0104, 0.0111, 0.0129 at k_s⁺
+  70, 300, 1000, 3000; the form is fully rough in ΔU⁺ long before it is in l(0).
+- **D90.3** (under A135): ΔU⁺ = 0 gives δ = 0 and the smooth length bit for bit.
+- **D90.4** (under A135, A136): no roughness effect is predicted from the surface. ΔU⁺(k_s⁺) is an input; the rule only
+  carries it to the outer flow. The fully rough end of that input is the definition of k_s; the transition is A136.
+- **D90.5** (screen S1, fail line committed first, **failed**): −0.175 at (Re_τ 330, k_s⁺ 22), line 0.10. **Most of the
+  miss is the form's own shift identity**: at a finite height U_s − U_r = U₀(y) − U₀(y + δ) + U₀(δ), so the outer ΔU⁺ falls short
+  by U₀(y + δ) − U₀(y), about δ/(κy). The identity alone gives −0.146, −0.044, −0.149 at (330, 22), (1500, 45),
+  (750, 150), against S1's −0.175, −0.047, −0.144. The miss scales with δ/h, not with low Reynolds number as such. It
+  does not refute the form; **it refutes "a channel returns the input ΔU⁺".** It depends on the measure: at (330, 22),
+  −0.05 at the centre line and −0.27 in bulk velocity, so 0.175 does not carry over to the rows (four use the centre
+  line, two the bulk velocity).
+- **D90.6** (under A134-A136, B_s): in a channel with one rough and one smooth wall each side of the zero-stress plane is a
+  half channel with its own h_i, u_i, joined by continuity of U and u_i² = G h_i. Nothing is free. This puts zero stress
+  at the velocity maximum, **which measurement contradicts** (section 6).
+
+### 6. Prediction
+P90: one fully rough wall (h/k_s = 50) and one smooth wall, h √(G h)/ν = 5000: **τ_rough/τ_smooth = 1.757, pass band 1.730 to 1.784**.
+- **P90 does not test this form in particular, and a standard model would probably pass it too.** Judge's check,
+  reproduced (log, J5):
+
+| h/k_s | D90 | two textbook log laws, same κ and intercepts | smooth rule minus Colebrook ΔU⁺ (judge) |
+|---|---|---|---|
+| 50 | 1.757 | 1.768 | 1.757 |
+| 25 | 2.022 | 2.050 | 2.023 |
+
+  It tests the rule's outer part, zero stress at the velocity maximum, and k_s.
+- Prediction uncertainty: the band, from B_s = 8.5 ± 0.2 (chosen range). It covers **only** B_s, not A134, A136 or the
+  zero-stress assumption.
+- Numerical error: below 0.01% (two grids).
+- Measurement spread: unknown; no data in the repository.
+- Falsified if a measured ratio lies outside the band by more than the source's uncertainty plus numerical error.
+For a source with other parameters the frozen script `validation/turbmom_d90_asymmetric_eval.py` (commit c974e0c) applies:
+k_s/h from the source's symmetric runs through the rule itself, then C_f of the asymmetric channel from its Re_b alone;
+fail line max(source uncertainty, 5%). That is a different and weak test: in the script's own made-up case the plain mean
+of the two symmetric C_f values is within 3.2% of D90 (log, J5). The script is left as frozen.
+
+**Source: Meyer 1979 (KfK 2764; Meyer 1980, IJHMT 23, 591), replacing Wilkie. It is not a blind test.** Its text says the
+rough-wall log constants of one-side and two-side rough channels do not differ, and that friction computed with them is the
+same in both: the very transfer the script tests. It can serve only as a disclosed quantitative check. Friction values not
+opened.
+
+**Evidence of missing physics, recorded for a version 2.** Meyer also reports that zero shear stress does not lie at the
+velocity maximum in any one-side rough channel (nor in strongly asymmetric smooth ones), and that the rough-wall log slope
+varies. Every eddy viscosity of the form ν_t |S|, this rule among them, puts the two together. Neither is repaired here.
+
+### 7. Seen
+Results 39 and 49. **Result 49 prints data that are rows** (ΔU⁺ at grit k_s⁺ 13 and graphite k_s⁺ 20), besides errors of
+Colebrook and displaced-origin forms at row points; the row inputs of the 13 rows; `rows_f7_f5t.md` §6; a search summary of Wilkie's abstract; qualitative statements of Meyer's report (section 6). The form
+was compared with no row target; no score, vault or injection/suction data opened.
+
+### 8. Unresolved
+The transition (no mechanism without a fitted constant was **found**; that none can be derived is not proved; the Stokes-flow limit at k⁺ → 0 gives no bridge and, for
+isotropic roughness, no linear term, against A136). The k_s convention of the three transitional sources (offset
+conventions, smooth intercept not stated); the fully rough sources agree with B_s within 0.02. Pipe, annulus, Couette and
+compressible rough walls unchecked; no second code. **Not enough for a version by itself** (SPEC section 9): there is no
+prediction for the rows to be repaired; B_s comes from rough pipes, outside the calibration list, and needs the owner's
+ruling; the form is unchecked in a pipe, where five rows lie. S1's six cases are counted in `turbmom_ops/b1d/versions.md`.
+The transitional rows' k_s uncertainty is in `turbmom_ops/b1d/ks_uncertainty.md`.
+
+### 10. After the test
+Not tested.

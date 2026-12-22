@@ -19,6 +19,10 @@ ROUGH-WALL DATA (Result 39, validation/turbmom_rough_wall.py)
    Known caveats: OCR (rows checked as above); Nikuradse's u_b/U_max gives (U_max-u_b)/v* = 3.75,
             below modern smooth-pipe DNS (4.4-4.8), already for his hydraulically smooth rows.
 
+1b. nikuradse_scan_quadratic.dat
+   Rows of tables 3-7 with log10(v*k/nu) > 1.83, read by eye from images of the same scan (2026-12-22, once), to check
+   file 1: validation/turbmom_b1d_nikuradse_scan.py lists the wrong recognised values. File 1 is unchanged.
+
 2. yang2022_G24_profiles.dat
    Source:  J. Yang, A. Stroh, D. Chung, P. Forooghi (2022) "Direct numerical simulation-based
             characterization of pseudo-random roughness in minimal channels", J. Fluid Mech. 941, A47,
@@ -39,3 +43,8 @@ Not obtained (paywalled or not public as tables; would strengthen the test if su
    - Flack & Schultz (2010) J. Fluids Eng. 132, 041203, doi:10.1115/1.4001492.
    - Jelly & Busse (2018) JFM 852, 710-724, doi:10.1017/jfm.2018.541 (data: Univ. Glasgow Enlighten).
    - Forooghi, Stroh, Magagnato, Jakirlic & Frohnapfel (2017) J. Fluids Eng. 139, 121201, doi:10.1115/1.4037280.
+
+1b. nikuradse_friction_v2.dat (2026-12-22) supersedes 1 for new work: the same tables read by eye from the scan
+   (rows wrong or missing in 1: validation/turbmom_nikuradse_second_reading.log). Built by build_nikuradse_v2.py from
+   nikuradse_scan_second_reading.dat and nikuradse_scan_second_reading_below70.dat. Same columns; misprinted rows are
+   flagged in trailing comments. File 1 is kept unchanged: Results 39 and 49 and the frozen rows were made from it.
