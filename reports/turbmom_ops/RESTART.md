@@ -11,8 +11,9 @@ Last rewritten 2026-12-22.
 - **Wall-flow solver: UPHELD WITH LIMITS** at e624b66 ([difference check](judge/b1d_solver_wall_diffcheck.md)). Ready for every wall flow; the curved
   channel waits for its reruns. Before any row is run: the row runner must keep the finer-grid labels (`claude/b1d-row-runner`), and
   the `compare`, `status` and curved logs must be committed. Branch `claude/b1d-solver-1d`.
-- **Free-shear solver:** at the judge (d1855ca). Open: k-ω misses the manufactured order where its stress limiter switches.
-  Branch `claude/b1d-solver-free`.
+- **Free-shear solver** at d1855ca ([report](judge/b1d_solver_free_gate.md)): UPHELD WITH LIMITS for S-A and SST; **not upheld for k-ω**, whose
+  iteration accepts states that do not satisfy the equations at a front node (off-row, up to 0.47% in the spreading rate, unseen by starts,
+  grids and labels). Being fixed. Branch `claude/b1d-solver-free`.
 - **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
   limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); two adapter faults are being fixed. Not merged: CI on
   main comes first. Branch `claude/b1d-version1-statement`.
