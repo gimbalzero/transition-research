@@ -76,3 +76,5 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - "The change is small" is not "the equation is solved": where k is smaller than the difference step, a solver stopped with an equation unsolved,
   and the check that shared its Jacobian agreed. Every solver prints each equation's residual, evaluated directly, off the rows, before it is trusted.
 - A finding a helper must act on is sent with priority "next": ordinary messages wait for the end of its turn, once for 52 minutes.
+- `check_repo.py` doesn't run the tests, and each push cancels the CI run before it: four tests stayed broken on the session branch for hours, found by a helper.
+  After a change to a file a test reads, records included, run that part of the tests before pushing.
