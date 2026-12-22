@@ -33,7 +33,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 129.**
+**M so far: 152.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -65,6 +65,9 @@ already been touched by some version of our code (SPEC section 9).
 | 16 | 12-22 | rotating pipe with the simulated u_θu_z: what the pressure terms must do, and an extra loss rate equal to the Rayleigh frequency (post hoc) ([report](../ideas/inventor/2026-12-22_stabilised_walls_followup.md)) | rotating pipe, four Reynolds series | four quantities | the elongation factor is dead: it leaves u_θu_z 2 to 18 times too large; the rate fits u_zu_r up to N = 2 but not u_θu_z |
 | 4 | 12-22 | the same rate, unchanged; line first | curved channel Re_b 40000, convex side, r_c/H 40.5, 20, 10, 6 | required rate over predicted | killed: 0.82, 0.54, 0.32, 0.19 (allowed 0.5 to 1.5 at three of four) |
 | 6 | 12-22 | D90 rough-wall form, screen S1: does the outer part leave the input ΔU+ alone; line first ([page](../ideas/rough_wall.md)) | rough channel, six off-row (Re_τ, k_s+) cases; no flow data | ΔU+ over 0.2-0.3 against the input | failed by its line at (330, 22): -0.175 (allowed 0.10) |
+| 15 | 12-22 | full local linear operator with the azimuthal shear, isotropic start, one rotation-blind lifetime, S-V2-1; lines judged first ([result](screen_v2_1.md), [audit](../judge/v2_screen_result_audit.md)) | rotating pipe, Re_τ0 1140 series, N 0.25 to 4 (not row Reynolds numbers) | swirl exponent, stress ratio, u_θu_z | killed for this package: exponent 2.5 to 3.4 against 2.0 to 1.9, no root at N 2 and 4; stress ratio over data 0.84, 0.67, 0.36 |
+| 5 | 12-22 | the same without the azimuthal shear, converged (control) | the same | stress ratio | 0.99 to 4.43 against 0.86 to 0.21 |
+| 3 | 12-22 | second derivation, paper comparisons after seeing the numbers: dephasing over isotropic directions, swirl shear as the ordering number, aligned eddies ([page](https://github.com/gimbalzero/transition-research/blob/claude/b1d-v2-rival/reports/turbmom_ops/ideas/v2_rival.md)) | the same | extra loss rate, stress ratio | post hoc; none used to set anything |
 
 ## Owed before version 1
 
