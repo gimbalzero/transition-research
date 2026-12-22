@@ -4,10 +4,12 @@
 
 **Status:** paper statement, 2026-12-22, written *as if* A were chosen. No fit, no solver, no score. Algebra: `validation/turbmom_v2_route_a.py` / `.log`. R = 2 Omega/S; R > 0 is the stabilised side, R = -1 is zero absolute vorticity.
 
+**Judge: SOUND WITH LIMITS.** Not building A was earned as a priority; "it can't do better" was not, because the exact line **together with** the pair g1\*, g3\* had been passed over. That option was then screened and **failed**: [../b1d/screen_route_a.md](../b1d/screen_route_a.md). **Route A is closed for the forms tried:** rapid term linear in the stress, with or without the pair, one P/eps for all rotations.
+
 ## Answer
-1. **I find no reason why A would beat the published elliptic-blending model** on the stable wall (-31%) or in Couette flow (-5%). In the pipe (-59% at N = 1) there is a reason for the *direction* only, and it costs the unstable side of the rotating channel.
+1. **I find no reason why A would beat the published elliptic-blending model** on the stable wall (-31%) or in Couette flow (-5%). In the pipe (-59% at N = 1) there is a reason for the *direction* only, and for constants that also give plain shear it costs the unstable side of the rotating channel.
 2. **Nothing in A is ours except bookkeeping:** which flow sets which constant. The equations are Launder-Reece-Rodi or SSG, with Manceau's wall blending.
-3. **The calibration list as it stands cannot fix the rotation response.** In the SSG form the constants are nearly undetermined by it. In the form with exact symmetry they are determined, but that form loses its turbulence too early on the unstable side.
+3. **The calibration list as it stands cannot fix the rotation response.** In the SSG form one direction in the constants is weak (mainly g1\*, g3\*, g5). In the form with exact symmetry they are determined, but that form loses its turbulence too early on the unstable side.
 4. **Recommendation: do not build A as version 2.** Keep the published model as yardstick. If A is built all the same, use exact linear theory of rotating shear as a constraint, not rotating data.
 
 ## 1. Equations
@@ -31,7 +33,7 @@ S, W: strain and absolute rotation. Full 1-D forms, wall terms and T, L: `../b1d
 | sink flow (6) | decay along the stream: -2 f for the stresses, -4 f for eps; normal strain in production | nothing more. The two-equation models leave the normal strain out | yes, equations not written |
 
 **106 of 119 rows have a form,** 13 of them only with an added assumption. The solver has none of: density, sink, free shear, free surface.
-**SPEC section 4 must be amended first:** it says that the Coriolis force enters the mean momentum only. For a stress model that is wrong. Owner's decision.
+SPEC section 4 on the Coriolis force has been amended (2026-12-22): a stress model carries it in every stress equation.
 
 ## 2. Constants
 Two versions of the rapid term:
@@ -64,7 +66,7 @@ Two versions of the rapid term:
 
 | | (a) list as it stands | (b) with rotating elementary flows |
 |---|---|---|
-| A-free | rotation response is mostly fitting noise. **A "prediction" of rotation from it would mean little** | HOM12 b to d, HOM14 and Brethouwer 2005 would fix g3s, g4, g5. Most lie at higher S k/eps than our flows |
+| A-free | rotation response is mostly fitting noise. **A "prediction" of rotation from it would mean little** | HOM14 and Brethouwer 2005 would fix g3s, g4, g5. Most lie at higher S k/eps than our flows |
 | A-exact | rotation response is a true prediction, and a poor one (section 4) | nothing is left to fit |
 | Blindness | full | no row touched; but these flows stop being a check, and rotating rows are no longer predicted from flows without rotation |
 
@@ -90,15 +92,18 @@ Two versions of the rapid term:
 | published elliptic blending (SSG) | -1.02 | +0.12 | reaches zero absolute vorticity |
 | LRR, C1 1.5, C2 0.40 | **-0.68** | +0.16 | |
 | LRR, C1 1.8, C2 0.52 | **-0.72** | +0.12 | |
-| A-exact with g1 = 3.4, g5 from 0 to 1.6 | **-0.86 to -0.68** | -0.14 to +0.34 | the window shifts; it never reaches -1 |
+| A-exact with g1 = 3.4, g5 from 0 to 1.6, no pair | **-0.86 to -0.68** | -0.14 to +0.34 | the window shifts; it doesn't reach -1 in this range of g5 |
+| SSG's g4, g5 without the pair (judge) | -0.78 | -0.09 | so the reach to -1 comes from the pair, not from the broken symmetry alone |
+| exact line **with** the published pair, g5 1.31 | -1.00 | +0.50 | wide, but plain shear is wrong: b_12 -0.22, b_11 0.09 |
+| exact line, pair **refitted** to plain shear | **-0.68** | +0.10 | the screen: no admissible set that gives plain shear keeps R = -1 or +0.35 |
 
-- **In A-exact, one number moves both ends the same way.** What helps the stable side hurts the unstable side. Rotating channel cores sit near R = -1, so A-exact should lose turbulence there at high rotation.
+- **In A-exact without the pair, one number moves both ends the same way.** What helps the stable side hurts the unstable side. Rotating channel cores sit near R = -1, so A-exact should lose turbulence there at high rotation.
 - *Limits:* equilibrium at one P/eps, g1 tried at three values only. A channel adds transport.
 
 | Known miss of the published model | A reason why A would be better? |
 |---|---|
 | Stable rotating wall, -31% | **None.** It sits at the edge +0.12 to +0.15. LRR's values give +0.12 to +0.16: the same |
-| Pipe, N = 1, -59% | **Direction only.** With both Omega and A in the source of u_theta u_z, the rapid pressure cancels 0.44 to 0.46 of it for LRR's values against 0.20 for the published model. About 0.95 to 1.05 is needed, so more than half of the gap stays. No size for the friction follows |
+| Pipe, N = 1, -59% | **Direction only.** With both Omega and A in the source of u_theta u_z, the rapid pressure cancels 0.44 to 0.46 of it for LRR's values against 0.20 for the published model. Along the exact line the fraction runs from 0.27 (g5 = 0) to 0.51 (g5 = 1.6); 1 would take g5 near 4.6. About 0.95 to 1.05 is needed, so more than half of the gap stays. No size for the friction follows |
 | Couette, -5% | **None.** No rolls, same class |
 | Curved channel, convex +8% to -24% | **None.** The same window seen in a mirror |
 
@@ -116,7 +121,7 @@ On held flows that are not scored. **None is blind to me:** I have seen all of t
 | 1 | rotating homogeneous shear, R = -1 (Brethouwer: energy grows to 4.4 times by St 14) | A-exact: grows too little | k at St 14 below half the measured growth | killed: 65% |
 | 2 | the same, R = 1/2 and -3/2 (energy falls to 0.60 and 0.36 by St 8) | falls faster | k below half of measured at St 8 | killed: 40% |
 | 3 | curved homogeneous shear (HOM27 E, F) | shear stress falls too far on the stable side | below half of measured in case E | killed: 45% |
-| 4 | contraction with rotation (HOM12 b, c) | rotation effect of the right sign | wrong sign, or more than twice the measured one | killed: 35% |
+| 4 | contraction with rotation (HOM12 b, d) | **withdrawn:** the effect is exactly zero in any such model, because the turbulence is symmetric about the axis of rotation. Measured: about +0.04 | - | - |
 | 5 | boundary layer friction, Re_theta 2000 to 4000 | within 6% | outside 10% | killed: 15% |
 
 **Order:** 1 to 4 need only ordinary differential equations in time, no wall and no wall constants. **They come before step 4 and cost minutes.** If 1 fails, A-exact stops there. A-free can't be tested by them under list (b), which uses them up.
@@ -124,6 +129,7 @@ On held flows that are not scored. **None is blind to me:** I have seen all of t
 **Odds for A as version 2:** more rows than the published elliptic-blending model outside the calibration list: 15%. More than SSG/LRR-omega there: 35% (unchanged from `v2_next.md`; the gain would come from the wall layer, which is Manceau's). Full pass: under 1%.
 
 ## 7. Seen, and not checked
+- **Not examined by anybody here:** a P/eps target that varies with rotation; terms quadratic in b.
 - **Seen by accident today:** a listing of row *parameters* in `rows.json` printed values that amount to targets: the wall-stress ratios of the injection and suction row (a flow closed to me), Re_tau of the rotating-channel and rotating-pipe rows, and wall values of the Couette-Poiseuille rows. Used for nothing here. No score was seen.
 - Constants of the elliptic model that I could not trace: Cmu, sig_k, sig_e, CT, Ceta (`rsm_equations.md`).
 - Forms for sink flow, free shear, density and the free surface are named, not derived.
