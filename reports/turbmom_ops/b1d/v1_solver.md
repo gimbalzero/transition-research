@@ -24,7 +24,8 @@ printed beside; it is never scored.
   independent check of the numerics and of the rule's formulas, not of the mean equations.
 - The mean equations are checked by the judge's re-derivation (every flow of section 2), and by a separate derivation
   done without the repository (see below).
-- That separate derivation (a fresh agent that read no file) gives the same mean equations as the corrected page for
+- That separate derivation ([v1_mean_equations_derivation.md](v1_mean_equations_derivation.md); a fresh agent that read
+  no file) gives the same mean equations as the corrected page for
   every flow of section 2, injection/suction included: no mismatch. It reads the curved channel's "constant pressure
   gradient" as constant ∂p/∂θ, and lists the gap mean and the r-weighted mean as possible bulk velocities without
   choosing.
@@ -42,8 +43,7 @@ printed beside; it is never scored.
 
 Steps 2 and 3 of SPEC section 4 are followed per row, from 200 intervals to at most 25600. After an accepted pair
 every solve goes on to at least 3200 intervals. Numerical choices of this
-code, none of which enters the equations: far-end grading of a wall region (power 4), the root-search range (300 times
-the start's stress each way), the stop tolerances.
+code, none of which enters the equations: far-end grading of a wall region (power 4), the fixed root-search ranges (table below), the stop tolerances.
 
 ## Finer grids (SPEC section 4)
 
@@ -62,6 +62,7 @@ names when these were chosen.
 | B, manufactured solutions | second order for wall flows, supersonic and sink; fourth order or round-off for free shear |
 | C, two starts, steps 2 and 3, records read by the scorer's `start_state` | pass |
 | D, second code | every quantity within 0.1%; largest difference 5e-5 (mixing layer) |
+| E, root search next to the no-solution band; mixing at r = 0.02, 0.8 | pass |
 
 **Mixing layer, SPEC section 8 item 1 (for the judge to accept or not).** With a constant viscosity the similarity
 equation −F f′ = ν f″ has no closed form. The reference is numerical: r = 0.3, ν = 4·10⁻⁴ on [−0.2, 0.2], shot
@@ -75,8 +76,7 @@ the F(0) condition and S; it does not test the search for the turbulent span's t
   first.
 - The second code found one fault in the first (a factor of two in the zero-friction Couette-Poiseuille condition,
   fixed before this log) and the curved-channel error above.
-- Not verified: the injection/suction flow (not coded), mixing r = 0 (a row; only r = 0.02 and 0.8 were seen to converge
-  off-row), and any benchmark row.
+- Not verified: the injection/suction flow (not coded), mixing r = 0 (a row; check E shows convergence at r = 0.02 and 0.8), and any benchmark row.
 
 ## What the second code's author saw
 
@@ -98,11 +98,25 @@ stop is n against 2n. No jet, wake, sink or curved-channel value was seen. For t
 answer agrees with the first code's, written without those lines in that search, to 5e-7. **The first code's author
 (this session) had read more: Result files with this rule's errors, and SPEC in full.**
 
-## For the start and the score
+## What the two starts do, and do not
 
-- Starts. For an algebraic rule SPEC's ν_t start moves only the first guess. In free shear the second start's ten times
-  ν_t cannot change the answer (page, section 2.3).
-- Start friction velocities come from the rows' reference values, as SPEC section 4 says; they centre a search.
+| Flows | Start 1 and start 2 |
+|---|---|
+| one-wall flows, plane Couette, KKH, CPQS, Cheng, Corenflos, supersonic | every root of the constraint in a **fixed** range is found (wall stresses 1e-8 to 1; supersonic Re_τ from Re_b/400 to Re_b/4); start 1 takes the lowest, start 2 the highest |
+| annulus, curved channel | two Newton solves from SPEC's ν_t and ten times it |
+| sink flow | two iterations from SPEC's ν_t and ten times it |
+| jets, wakes, mixing layer | **empty**: the two starts are the same iteration (similarity rescales ν_t), so their agreement is no evidence of uniqueness; other free-shear branches exist (Result 50) |
+
+- The start does not only set a first guess: among several roots it chooses one, and it sets the grid's first cell on
+  the one-wall flows. It does not enter the range searched.
+- **Corenflos** (the audit's fault, fixed): the earlier search dropped any interval next to the region with no solution,
+  and its points moved with the start, which comes from the row's values. The edges of that region are now found by
+  bisection, the points are fixed, and check E covers both sides of the band with four starts and three grids.
+- **Free-shear domain:** the record's doubled-domain value is equal by construction (l = 0 and U = the stream value
+  beyond the edges). It is **not a test** and is not claimed as one.
+- A solve that fails for any reason goes on to the next grid; a failed tighter-tolerance or doubled-domain solve makes
+  that start "unconverged".
+- In the manufactured one-wall cases the added stress creates further roots; check B searches only around its own.
 
 ## Adapter and runner
 

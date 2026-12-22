@@ -6,6 +6,8 @@
   B. manufactured solutions of the rule's equations, with the observed order of accuracy
   C. both starts, steps 2 and 3, and the records as the frozen scorer reads them
   D. the independent second code (validation/turbmom_b1d_v1_second.py, written without reading the first)
+  E. Corenflos form on both sides of its no-solution band (four starts, three grids, against the second code), and
+     that the mixing layer converges at r = 0.02 and 0.8
 
 Agreement between solutions is printed; no distance from data.  Injection/suction is not solved (held back), rough
 walls have no form.  The curved channel uses tau = a + b/r^2 (judge, b1d_version1_statement_gate_rev2.md) and holds
@@ -425,6 +427,9 @@ def manufactured(name):
 
 def part_b(name):
     c, exact, source = manufactured(name)
+    if c["flow"] in ("pipe", "open_channel", "rotating_channel", "rotating_pipe", "couette", "cp_cheng"):
+        # the added stress of a manufactured problem gives it further roots; search around its own wall stress only
+        V.ROOT_LO, V.ROOT_HI = 0.6 * c["utau"] ** 2, 1.6 * c["utau"] ** 2
     got = [V.solve(c, n, source=source)[0] for n in (200, 400, 800)]
     return [order_line(name, q, [g[q] for g in got], e) for q, e in exact.items()]
 
@@ -617,12 +622,62 @@ def part_d(name):
     return lines
 
 
+SEARCH = (V.ROOT_LO, V.ROOT_HI)
+BAND_RE_Q = 6000
+BAND = {1.1586: True, 1.17: True, 1.19: False, 1.23: False, 1.275: True, 1.29: True}   # Re_w/Re_q: has a solution?
+
+
+def part_e_band(ratio):
+    """the mid-gap switch leaves a band of wall speeds with no solution; a root next to it must be found whatever the
+    start."""
+    import turbmom_b1d_v1_second as second
+    c = dict(flow="cp_flowrate", Re_q=BAND_RE_Q, Re_w=ratio * BAND_RE_Q)
+
+    def first(n, utau):
+        try:
+            return V.solve(dict(c, utau=utau), n)[0]["Retau_moving"]
+        except V.NoSolution:
+            return None
+
+    try:
+        other = second.solve("cp_flowrate", c, 1600)["Retau_moving"]
+    except RuntimeError:
+        other = None
+    lines = []
+    for n in (400, 800, 1600):
+        got = [first(n, u) for u in (0.04, 0.05, 0.055, 0.06)]
+        if BAND[ratio]:
+            good = all(x is not None for x in got) and other is not None
+            spread = max(got) / min(got) - 1 if good else float("nan")
+            diff = abs(got[0] / other - 1) if good else float("nan")
+            good = good and spread < 1e-8 and diff < 1e-3
+            said = f"Retau_moving {got[0]:.6g}  four starts differ {spread:.0e}  second code diff {diff:.1e}" if good else \
+                f"starts {got}  second {other}"
+        else:
+            good = all(x is None for x in got) and other is None
+            said = "no solution: all four starts and the second code" if good else f"starts {got}  second {other}"
+        lines.append(f"E cp_flowrate ratio {ratio:<7g} n {n:<5d} {said}  {'PASS' if good else 'FAIL'}")
+    return lines
+
+
+def part_e_mixing(r):
+    S = [V.mixing(r, n)[0] for n in (200, 400)]
+    good = abs(S[1] / S[0] - 1) < 1e-3
+    return [f"E mixing r {r:<5g} converges: S on 200 and 400 intervals differ {abs(S[1] / S[0] - 1):.1e}  "
+            f"{'PASS' if good else 'FAIL'}"]
+
+
 def run(task):
     part, name = task
+    V.ROOT_LO, V.ROOT_HI = SEARCH                                    # a worker may have narrowed it (part B)
     fn = dict(a=part_a, af=part_a_free, b=part_b, bc=part_b_compressible, bf=part_b_free, c=part_c, d=part_d)
     try:
         if part == "bs":
             return part_b_sink()
+        if part == "eb":
+            return part_e_band(name)
+        if part == "em":
+            return part_e_mixing(name)
         if part == "am":
             return part_a_mixing()
         if part == "bm":
@@ -645,6 +700,7 @@ def main():
     tasks += [("bf", n) for n in jets]
     tasks += [("c", n) for n in QUANTITIES]
     tasks += [("d", n) for n in list(CASES)]
+    tasks += [("eb", r) for r in BAND] + [("em", r) for r in (0.02, 0.8)]
     print("version 1 (principle-c1) solver checks; no benchmark row, no target")
     with Pool(4) as pool:
         results = pool.map(run, tasks, chunksize=1)

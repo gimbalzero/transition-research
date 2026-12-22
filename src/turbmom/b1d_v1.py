@@ -24,11 +24,13 @@ from .sigma import CONST
 KAPPA, A, P, Q, C = CONST["kappa"], CONST["A"], CONST["p"], CONST["q"], CONST["c"]
 DAMP_EXP = 0.5
 GAMMA, SUTH, PR_T = 1.4, 0.41, 0.9                     # SPEC section 4, supersonic flows
+COMPRESSIBLE_RANGE = (1 / 400, 1 / 4)                  # Re_tau / Re_b searched for roots
 NO_FORM = "no defined form"
 # The mean velocity of the curved channel held at 1 (the u_b of Re_b and C_f): SPEC section 4, "r-weighted",
 # int u r dr / (r_c H).  "gap", the plain mean int u dr / H, is solved too and printed beside, never scored.
 CURVED_BULK = "r-weighted"
 END_POWER = 4                                          # grading toward the far end of a wall region (numerics only)
+GAP_GRID_UTAU = 0.1                                    # sets the first cell of the two-wall grids (numerics only)
 N0, N_MAX = 200, 25600
 FINE_N = 3200                        # SPEC section 4: after an accepted pair every solve goes on to at least this
 MOVED = "finer grid moved more than the limit"
@@ -106,30 +108,88 @@ def region_shear(grid, depth, tau_of_d, tau_w, nu, ratio_of_d=None, nut=None, so
 
 # ------------------------------------------------------------------------------------------------------ root searching
 
-def all_roots(res, guess, signed=False, tol=1e-12, span=300.0, npts=161):
-    """every root of the scalar residual between guess/span and guess*span (signed: also the negatives and zero).
-    A bracket that closes on a jump of the residual is not a solution."""
-    pos = guess * np.geomspace(1.0 / span, span, npts)
-    xs = np.r_[-pos[::-1], 0.0, pos] if signed else pos
-    fs = np.array([res(x) for x in xs])
+# The range of wall stresses (and pressure gradients) searched, in the case's own units, where the driving velocity is
+# 1.  Fixed: what is found does not depend on the start.
+ROOT_LO, ROOT_HI = 1e-8, 1.0
+ROOT_POINTS = 241                                      # per sign, log-spaced
+
+
+def gap_edge(res, good, f_good, bad, rtol=1e-13):
+    """the last point of the defined side, by bisection between `good` (residual finite) and `bad` (not)."""
+    for _ in range(200):
+        mid = 0.5 * (good + bad)
+        if mid in (good, bad) or abs(bad - good) <= rtol * max(abs(good), ROOT_LO):
+            break
+        f = res(mid)
+        if math.isfinite(f):
+            good, f_good = mid, f
+        else:
+            bad = mid
+    return good, f_good
+
+
+class _Undefined(Exception):
+    """the residual is not defined at a point inside a bracket."""
+
+
+def _bracket(res, a, fa, b, fb, tol, roots, jumps, depth=0):
+    """the roots of res between two points where it is defined.  A gap inside the interval (res not finite) is
+    located and each side of it searched."""
+    if fa == 0.0:
+        roots.append(float(a))
+        return
+    if fa * fb < 0:
+        def guarded(x):
+            f = res(x)
+            if not math.isfinite(f):
+                raise _Undefined(x)
+            return f
+        try:
+            x = brentq(guarded, a, b, xtol=1e-16, rtol=max(tol, 9e-16), maxiter=200)
+        except _Undefined as gap:
+            hole = gap.args[0]
+        else:
+            (roots if abs(res(x)) <= 1e-6 else jumps).append(float(x))
+            return
+    else:
+        return
+    if depth < 8:
+        left, f_left = gap_edge(res, a, fa, hole)
+        right, f_right = gap_edge(res, b, fb, hole)
+        _bracket(res, a, fa, left, f_left, tol, roots, jumps, depth + 1)
+        _bracket(res, right, f_right, b, fb, tol, roots, jumps, depth + 1)
+
+
+def all_roots(res, signed=False, tol=1e-12, lo=None, hi=None, npts=ROOT_POINTS):
+    """every root of the scalar residual between lo and hi (signed: also the negatives and zero), and the places
+    where its sign changes at a jump, which are not solutions.  res may be undefined (nan) on parts of the range: the
+    edges of those parts are found and the search runs up to them."""
+    pos = np.geomspace(ROOT_LO if lo is None else lo, ROOT_HI if hi is None else hi, npts)
+    xs = [float(x) for x in (np.r_[-pos[::-1], 0.0, pos] if signed else pos)]
+    fs = [float(res(x)) for x in xs]
     roots, jumps = [], []
     for i in range(len(xs) - 1):
-        if not (math.isfinite(fs[i]) and math.isfinite(fs[i + 1])):
+        a, b, fa, fb = xs[i], xs[i + 1], fs[i], fs[i + 1]
+        if math.isfinite(fa) and not math.isfinite(fb):
+            b, fb = gap_edge(res, a, fa, b)
+        elif math.isfinite(fb) and not math.isfinite(fa):
+            a, fa = gap_edge(res, b, fb, a)
+        elif not math.isfinite(fa):
             continue
-        if fs[i] == 0.0:
-            roots.append(float(xs[i]))
-        elif fs[i] * fs[i + 1] < 0:
-            try:
-                x = brentq(res, xs[i], xs[i + 1], xtol=tol * guess, rtol=max(tol / 10, 9e-16), maxiter=200)
-            except (ValueError, RuntimeError):              # the residual is undefined inside the bracket
-                continue
-            (roots if abs(res(x)) <= 1e-6 else jumps).append(float(x))
-    return roots, jumps
+        if a != b:
+            _bracket(res, a, fa, b, fb, tol, roots, jumps)
+    if fs[-1] == 0.0:
+        roots.append(xs[-1])
+    distinct = []
+    for x in sorted(roots):
+        if not distinct or abs(x - distinct[-1]) > 1e-7 * max(abs(x), ROOT_LO):
+            distinct.append(x)
+    return distinct, jumps
 
 
-def pick(res, guess, start, signed=False, tol=1e-8):
+def pick(res, start, signed=False, tol=1e-8, **kw):
     """start 1 takes the lowest root and start 2 the highest, so two roots come out as "not unique"."""
-    roots, jumps = all_roots(res, guess, signed, tol=tol * 1e-3)
+    roots, jumps = all_roots(res, signed, tol=tol * 1e-3, **kw)
     if not roots:
         raise NoSolution("the residual changes sign only at a jump" if jumps else "no root in the search range")
     return roots[0] if start == 1 else roots[-1]
@@ -177,7 +237,7 @@ def _driven(case, n, start, tol, source, utau):
         d, S, _ = profile(tw)
         return g.integral(S * weight(d), 1.0) - 1.0
 
-    tw = pick(res, utau**2, start, tol=tol)
+    tw = pick(res, start, tol=tol)
     nt = float(profile(tw)[2].max() / nu)
     ut = math.sqrt(tw)
     if f == "pipe":
@@ -198,7 +258,7 @@ def _couette(case, n, start, tol, source, utau):
     def profile(tw):
         return region_shear(g, 1.0, lambda d: np.full_like(d, tw), tw, nu, source=source)
 
-    tw = pick(lambda t: g.integral(profile(t)[1], 1.0) - 1.0, utau**2, start, tol=tol)
+    tw = pick(lambda t: g.integral(profile(t)[1], 1.0) - 1.0, start, tol=tol)
     return {"Cf": 2 * tw}, float(profile(tw)[2].max() / nu)
 
 
@@ -231,8 +291,8 @@ def _cp_given_G(case, n, start, tol, source, utau):
     kkh = case["flow"] == "cp_kkh"
     nu = 1.0 / case["Re_w" if kkh else "Re"]
     G, rise = case["P"], 1.0 if kkh else 2.0
-    gap = Gap(n, 2.0, nu, utau, source)
-    t1 = pick(lambda t: gap(t, G)[0] - rise, utau**2, start, signed=True, tol=tol)
+    gap = Gap(n, 2.0, nu, GAP_GRID_UTAU, source)
+    t1 = pick(lambda t: gap(t, G)[0] - rise, start, signed=True, tol=tol)
     _, _, nt, t2 = gap(t1, G)
     if kkh:
         return {"Retau_fixed": math.sqrt(abs(t1)) / nu, "Retau_moving": math.sqrt(abs(t2)) / nu}, nt
@@ -241,22 +301,29 @@ def _cp_given_G(case, n, start, tol, source, utau):
 
 def _cp_flowrate(case, n, start, tol, source, utau):
     """Corenflos: full gap 1, lower wall moving at U_w, upper at rest, bulk velocity 1; G and t1 unknown.
-    For each G the wall stress is found on its own (the velocity rise increases with t1), then the flow rate fixes G."""
+    For each G the wall stress is found on its own, then the flow rate fixes G.  The velocity rise increases with t1
+    and jumps upward at the mid-gap switch, so one bracket holds its only crossing; where the crossing is a jump there
+    is no solution at that G, and the search over G runs up to the edges of that region."""
     nu = 1.0 / case["Re_q"]
     U0 = case["Re_w"] / case["Re_q"]
-    gap = Gap(n, 1.0, nu, utau, source)
-    scale = utau**2
+    gap = Gap(n, 1.0, nu, GAP_GRID_UTAU, source)
 
     def inner(G):
-        return pick(lambda t: U0 + gap(t, G)[0], scale, start, signed=True, tol=tol)
+        def rise(t):
+            return U0 + gap(t, G)[0]
+
+        lo, hi = -ROOT_HI, ROOT_HI
+        f_lo, f_hi = rise(lo), rise(hi)
+        if not f_lo < 0 < f_hi:
+            return None
+        t1 = brentq(rise, lo, hi, xtol=1e-16, rtol=max(tol * 1e-3, 9e-16), maxiter=200)
+        return t1 if abs(rise(t1)) <= 1e-6 else None
 
     def outer(G):
-        try:
-            return U0 + gap(inner(G), G)[1] - 1.0
-        except NoSolution:                              # no wall stress at this G: no solution can lie here
-            return math.nan
+        t1 = inner(G)
+        return math.nan if t1 is None else U0 + gap(t1, G)[1] - 1.0
 
-    G = pick(outer, 2 * scale, start, signed=True, tol=tol)
+    G = pick(outer, start, signed=True, tol=tol, npts=121)
     t1 = inner(G)
     _, _, nt, t2 = gap(t1, G)
     return {"Retau_moving": math.sqrt(abs(t1)) * 0.5 / nu, "Retau_fixed": math.sqrt(abs(t2)) * 0.5 / nu}, nt
@@ -274,7 +341,7 @@ def _cp_cheng(case, n, start, tol, source, utau):
         Re_M = 0.5 * (g.integral(S * (2.0 - d), 2.0) - U[-1]) / nu            # M / (2 nu), M = int (U - U(2)/2)
         return Re_c, Re_M, nt
 
-    tw = pick(lambda t: math.hypot(*profile(t)[:2]) / case["Re"] - 1.0, utau**2, start, tol=tol)
+    tw = pick(lambda t: math.hypot(*profile(t)[:2]) / case["Re"] - 1.0, start, tol=tol)
     return {"Retau_top": math.sqrt(tw) / nu}, float(profile(tw)[2].max() / nu)
 
 
@@ -333,21 +400,20 @@ def _annular(case, n, start, tol, source, utau):
 # ------------------------------------------------------------------------------------- supersonic channel, pipe (2.2)
 
 def _compressible(case, n, start, tol, source, utau):
-    """wall units (rho_w, mu_w, u_tau); unknowns Re_tau and the temperature profile."""
+    """wall units (rho_w, mu_w, u_tau); unknowns Re_tau and the temperature profile.  Every root Re_tau between
+    Re_b / 400 and Re_b / 4 is looked for (COMPRESSIBLE_RANGE), whatever the start: start 1 takes the lowest, start 2
+    the highest."""
     pipe = case["flow"] == "compressible_pipe"
     M, Re_b, Pr = case["M"], case["Re_b"], case["Pr"]
-    guess = 0.5 * Re_b * utau
-    g = Grid(n, 60.0 / guess)
+    g = Grid(n, 60.0 / (Re_b / 20.0))
     eta = g.s
     w = 1.0 - eta if pipe else np.ones_like(eta)                        # (r/R)^m
     const_mu = case.get("const_mu", False)                              # laminar exact-solution check only
-    mult = 1.0 if start == 1 else 10.0
-    memory = {"T": np.ones_like(eta), "mix": mult}
 
     def profile(D):
         d = eta * D
         tau = 1.0 - eta
-        T = memory["T"]
+        T = np.ones_like(eta)
         ratio = w if pipe else 1.0
         area = g.integral(w, D)
         for it in range(400):
@@ -374,23 +440,17 @@ def _compressible(case, n, start, tol, source, utau):
                 break
         else:
             raise NoSolution("the temperature iteration did not converge")
-        memory["T"] = T
         return flux, rb, ub, float(np.max(mut / mu))
 
     def res(D):
-        return 2 * D * profile(D)[0] / Re_b - 1.0
+        try:
+            with np.errstate(all="ignore"):
+                return 2 * D * profile(D)[0] / Re_b - 1.0
+        except NoSolution:                             # no temperature field at this Re_tau
+            return math.nan
 
-    lo, hi = guess / 1.1, guess * 1.1
-    for _ in range(40):
-        memory["T"] = np.ones_like(eta)
-        if res(lo) < 0:
-            break
-        lo /= 1.2
-    for _ in range(40):
-        if res(hi) > 0:
-            break
-        hi *= 1.2
-    D = brentq(res, lo, hi, xtol=tol * guess * 1e-2, rtol=max(tol * 1e-2, 9e-16))
+    lo, hi = (x * Re_b for x in COMPRESSIBLE_RANGE)
+    D = pick(res, start, tol=tol, lo=lo, hi=hi, npts=25)
     _, rb, ub, nt = profile(D)
     return {"Cf": 2.0 / (rb * ub**2), "Re_tau": D}, nt
 
@@ -785,6 +845,17 @@ def solve(case, n, start=1, tol=1e-8, source=None, domain=1.0):
 FREE = ("plane_jet", "round_jet", "plane_wake", "round_wake", "mixing_layer")
 
 
+def attempt(case, n, start, tol, domain=1.0):
+    """(outputs, nu_t ratio, None), or (None, None, why) if the solve on this grid failed for any reason.  A held-back
+    flow is not a failure: it is refused."""
+    try:
+        return (*solve(case, n, start, tol, domain=domain), None)
+    except NotRun:
+        raise
+    except (ArithmeticError, ValueError, RuntimeError, np.linalg.LinAlgError) as e:
+        return None, None, f"{type(e).__name__}: {e}"
+
+
 def finer_grids(levels, done, quantities, limits, case, start, tol, fine):
     """SPEC section 4: after an accepted pair solve on to at least `fine` intervals, whatever the pair says.  Returns
     {quantity: dict(start, grids, values (None: that grid failed), labels)}.  A label compares a later grid with the
@@ -793,10 +864,7 @@ def finer_grids(levels, done, quantities, limits, case, start, tol, fine):
         n = levels[-1][0]
         while n < fine:
             n *= 2
-            try:
-                levels.append((n, *solve(case, n, start, tol)))
-            except NoSolution:
-                levels.append((n, None, None))
+            levels.append((n, *attempt(case, n, start, tol)[:2]))
     out = {}
     for q in quantities:
         labels = []
@@ -820,11 +888,10 @@ def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0, 
     base = dict(start=start, iteration_converged=True, tol=tol, tol_tight=tol / 10)
     levels, done, notes, n = [], {}, [], n0
     while n <= nmax:
-        try:
-            levels.append((n, *solve(case, n, start, tol)))
-        except NoSolution as e:
-            levels.append((n, None, None))
-            notes.append(f"{n} intervals: {e}")
+        out_n, nt, why = attempt(case, n, start, tol)
+        levels.append((n, out_n, nt))
+        if why:
+            notes.append(f"{n} intervals: {why}")
         if len(levels) > 1 and levels[-1][1] and levels[-2][1]:
             a, b = levels[-2], levels[-1]
             for q in quantities:
@@ -850,25 +917,37 @@ def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0, 
         else:
             a, b = pair
             r.update(grids=[a[0], b[0]], values=[a[1][q], b[1][q]], nut_max=b[2])
+        failed = None
         if free and r["iteration_converged"]:
             v = r["values"][1]
-            wide = solve(case, b[0], start, tol, domain=2.0)[0][q] if f != "mixing_layer" else v
-            r.update(ambient_sequence=[v, v], domain_sequence=[v, wide])
+            wide, _, failed = (attempt(case, b[0], start, tol, domain=2.0) if f != "mixing_layer"
+                               else ({q: v}, None, None))
+            if not failed:
+                r.update(ambient_sequence=[v, v], domain_sequence=[v, wide[q]])
         if free and not r["iteration_converged"]:
             r.pop("tol", None)
         if r.get("grids") and finished:
             key = r["grids"][1]
             if key not in tight:
-                tight[key] = solve(case, key, start, tol / 10)[0]
-            r["value_tight"] = tight[key][q]
+                tight[key] = attempt(case, key, start, tol / 10)
+            if tight[key][2]:
+                failed = failed or f"tighter tolerance (step 3): {tight[key][2]}"
+            else:
+                r["value_tight"] = tight[key][0][q]
         if is_sink:
             r.update(ambient_sequence=None,
                      ambient_null=dict(reason="version 1 carries no transported quantity", k=None, omega=None))
             if r["iteration_converged"] and "value_tight" in r:
                 m = r["grids"][1]
-                wide = solve(case, 2 * m, start, tol, domain=2.0)[0]
+                wide, _, why = attempt(case, 2 * m, start, tol, domain=2.0)
                 here = levels[[lv[0] for lv in levels].index(m)][1]
-                r["domain_sequence"] = [dict(Re_theta=here["Re_theta"], H=here["H"]), wide]
+                if why:
+                    failed = f"doubled domain: {why}"
+                else:
+                    r["domain_sequence"] = [dict(Re_theta=here["Re_theta"], H=here["H"]), wide]
+        if failed:                                   # a solve the procedure needs failed: the start is unconverged
+            kept = {k: r[k] for k in ("ambient_sequence", "ambient_null") if k in r}
+            r = dict(start=start, iteration_converged=False, grid=r["grids"][1], attempts=[failed], **kept)
         out[q] = r
     return out, finer
 
@@ -882,8 +961,9 @@ def records(case, quantities, limits, beside=None, **kw):
         for q in quantities:
             beside[q] = dict(finer_grids=[fa[q], fb[q]])
             if case["flow"] == "curved_channel" and "grids" in a[q]:
-                beside[q]["gap_mean"] = solve(dict(case, bulk="gap"), a[q]["grids"][1], 1,
-                                              kw.get("tol", 1e-8))[0][q]
+                out, _, why = attempt(dict(case, bulk="gap"), a[q]["grids"][1], 1, kw.get("tol", 1e-8))
+                if not why:
+                    beside[q]["gap_mean"] = out[q]
     return {q: {"starts": [a[q], b[q]]} for q in quantities}
 
 

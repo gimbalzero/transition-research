@@ -96,8 +96,19 @@ def test_version_1_reaches_the_frozen_scorer(tmp_path, capsys):
     assert result["left_out"] == ["F4"]                       # the headline of the 117
     beside = (tmp_path / "answers.json.beside.md").read_text()
     assert "Calibration rows: 50" in beside and "final check not run" in beside and "upper branch" in beside
-    with_scores = A.beside_text(ROOT / A.V1_BESIDE, result)
-    assert "Rows passed: 104 of 117" in with_scores
+    assert ("Version 1: 104 of 117, final check not run; 13 of the 117 cannot run; 50 are calibration rows, "
+            f"{104 - 50} passes outside them.") in beside
+    assert "no reference column in this document" in beside
+
+
+def test_passes_on_rows_a_reference_fails_are_listed(tmp_path):
+    result = S.build(json.loads(adapt(tmp_path, v1_records(tmp_path))[1].read_text()), ROWS)
+    bad, good = "channel.Ub.Re186", "channel.Ub.Re547"
+    theirs = [dict(r, status="fail" if r["row_id"] == bad else "pass") for r in result["rows"][V1]["rows"]]
+    result["rows"]["S-A"] = dict(rows=theirs)
+    result["columns"]["S-A"] = dict(reference="S-A")
+    text = A.beside_text(ROOT / A.V1_BESIDE, result)
+    assert f"(S-A): 1: {bad}." in text and good not in text.split("reference model fails")[1].split("\n")[0]
 
 
 def test_a_record_for_a_held_back_row_is_refused(tmp_path, capsys):

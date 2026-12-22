@@ -84,7 +84,8 @@ def read_v1_log(root):
     fails = 0
     for name, m in matched(lines[1:-1], V1_LOG, [
             ("A", r"A (\S+)\s+.*\s(PASS|FAIL)"), ("B", r"B (\S+)\s+.*\s(PASS|FAIL)"), ("C", r"C \S+\s+.*\s(PASS|FAIL)"),
-            ("D", r"D (\S+)\s+\S+\s+first \S+\s+second \S+\s+diff (\S+)\s+(PASS|FAIL)"), ("note", r"note: .*")]):
+            ("D", r"D (\S+)\s+\S+\s+first \S+\s+second \S+\s+diff (\S+)\s+(PASS|FAIL)"), ("note", r"note: .*"),
+            ("E", r"E .*\s(PASS|FAIL)")]):
         if name == "note":
             continue
         word = m.group(m.lastindex)
@@ -95,8 +96,8 @@ def read_v1_log(root):
             mms.setdefault(m.group(1), []).append(word == "PASS")
         elif name == "D":
             second.setdefault(m.group(1), []).append((float(m.group(2)), word == "PASS"))
-        elif word == "FAIL":
-            raise AdapterError(f"{V1_LOG}: a check of the starts or records failed: {m.group(0)}")
+        elif word == "FAIL":                                   # C (starts, records) and E (root search)
+            raise AdapterError(f"{V1_LOG}: a check of the starts, records or root search failed: {m.group(0)}")
     closed(lines, V1_LOG, r"failed: (\d+)", fails)
     return dict(laminar=lam, mms=mms, second=second)
 
@@ -306,7 +307,8 @@ def second_code(logs, flow, model):
 
 def beside_text(path, result=None):
     """what goes beside every score of version 1 and the frozen scorer has no field for (from `path`).  result: the
-    scorer's --json tables; then the rows passed are split by the calibration list (SPEC section 9)."""
+    frozen scorer's tables (its build(), or --json); then the passes are split by the calibration list and by whether
+    a reference model of the same document fails the row (SPEC section 9)."""
     if not Path(path).is_file():
         raise AdapterError(f"missing: {path}")
     b = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -317,9 +319,27 @@ def beside_text(path, result=None):
                                                                   b["calibration_rows"].items()) + ").")
     lines += [f"  - {k}: {', '.join(v)}" for k, v in b["calibration_rows"].items()]
     if result is not None:
-        passed = [r["row_id"] for r in result["rows"][V1_META["column"]]["rows"] if r["status"] == "pass"]
-        lines.append(f"- Rows passed: {len(passed)} of 117, final check not run; {sum(i not in cal for i in passed)} of "
-                     f"them outside the calibration list.")
+        held = lambda r: r["flow"] in V1_HELD_BACK
+        ours = [r for r in result["rows"][V1_META["column"]]["rows"] if not held(r)]
+        passed = [r["row_id"] for r in ours if r["status"] == "pass"]
+        no_form = sum(r["status"] == "cannot run" for r in ours)
+        lines.append(f"- Version 1: {len(passed)} of {len(ours)}, final check not run; {no_form} of the {len(ours)} "
+                     f"cannot run; {len(cal)} are calibration rows, {sum(i not in cal for i in passed)} passes outside "
+                     f"them.")
+        fails = ("fail", "unconverged", "not unique", "laminar", "cannot run")          # SPEC section 5: a fail
+        theirs = [c for c, meta in result["columns"].items() if meta["reference"] is not None]
+        if theirs:
+            failed = {r["row_id"] for c in theirs for r in result["rows"][c]["rows"] if r["status"] in fails}
+            hard = [i for i in passed if i in failed]
+            lines.append(f"- Passes on rows that at least one reference model fails ({', '.join(theirs)}): {len(hard)}"
+                         + (f": {', '.join(hard)}" if hard else "") + ".")
+            missing = [c for c in theirs if any(r["status"] == "not run" and not held(r)
+                                                for r in result["rows"][c]["rows"])]
+            if missing:
+                lines.append(f"  - Some rows read \"not run\" for {', '.join(missing)}: not counted as failed.")
+        else:
+            lines.append("- Passes on rows that a reference model fails: not available, no reference column in this "
+                         "document; adapt the models together.")
     return "\n".join(lines) + "\n"
 
 
@@ -506,6 +526,9 @@ def main(argv=None):
         if notes:
             beside = (beside or "") + notes
         doc = build(records, args.model, rows, logs)
+        if beside is not None:
+            tables = S.build(json.loads(json.dumps(doc)), rows)
+            beside = beside_text(Path(args.v1_root) / V1_BESIDE, tables) + finer_notes(records)
     except AdapterError as e:
         print(f"refused: {e}", file=sys.stderr)
         return 2
