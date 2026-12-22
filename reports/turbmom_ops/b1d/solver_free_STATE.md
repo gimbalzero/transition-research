@@ -11,5 +11,5 @@ Done in the second round
   removed (plan, departure).
 - `..._free_mms2.py`: finer grids (resolution only) and the partial-limiter set (8 lines fail: both jets, one wake S).
 
-Running (scratchpad logs, copy into validation/ when done): spec, then warm; compare, then roundwake.
+Running: final runs of spec, warm, compare, roundwake from the committed solver (scratchpad logs; copy into validation/).
 Next: page, replay with `verify_logs.py --jobs 2` (never without --jobs while editing), report to the coordinator.
