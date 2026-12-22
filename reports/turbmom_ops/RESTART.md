@@ -21,8 +21,8 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
   three standard models passes a rotation or curvature row; 65 of 112 rows are passed by none.
 - **Solver check of runs 1 and 2: done, scores stand** ([ruling](judge/b1d_solver_check_runs12.md)). 264 parts reproduced bit for bit; no accepted solve is a false
   state. Six rows had a copied start for the second wall (disclosed). Every further solver shows a direct equation residual off the rows before it is trusted.
-- **Free shear:** the solver is upheld with limits (branch `claude/b1d-solver-free`); its last check log is being finished. Then S-A, k-ω
-  and SST are scored on the five rows.
+- **Free shear:** S-A and SST judged fit and run once on the five rows ([launch 4](b1d/launch4.md)); sealed until k-ω is in or ruled out, then all three are
+  published together. k-ω: residuals, order of accuracy and r = 0.6 being finished (`claude/b1d-solver-free`). Then version 1, after its own free-shear statement.
 - Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
   `b1d_run_rows.py`, `b1d_adapter.py`, `b1d_publish.py`.
 

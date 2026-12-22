@@ -11,3 +11,8 @@ Written before the start, 2026-12-22. Ruling: [judge](../judge/b1d_free_launch_g
   are published together, in one document. Reason: k-omega's solver is still being checked, and seeing the other two models' scores could steer that work.
 - **What may not be said:** that this is a blind test. These rows were solved while the solver was developed, and older in-house results were seen.
 - Version 1 of our rule follows with the same solver file, after these scores are judged. It needs its own statement for free shear first (SPEC section 4).
+
+## Outcome
+
+Run e9b9dc3dd90f, 21:33 to 21:36 UTC, 2026-12-22: ten of ten parts written, none failed, none repeated; permission file removed. Nothing opened or displayed. The
+sealed directory's `SHA256SUMS` has the sha256 5285e719bccdd1f9dde88decafb579e77fbbe13f51947454e6397e6d5ec92f58; the records are committed when they are published.
