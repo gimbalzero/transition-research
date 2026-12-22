@@ -93,7 +93,7 @@
 | Couette-Poiseuille, main wall | *4.1 to 5.0* | *3.4 to 4.1* | yes |
 | Couette-Poiseuille, the other wall | *7 to 19* | *5 to 10* | can't say, see below |
 
-*Italics:* the source gives no dissipation; the value is k/|uv|, which equals S k/eps where production equals dissipation. Where dissipation is known this is off by at most 14% in channel, pipe and Couette flow, but by a factor 4 to 5 in the core of the stable rotating side. **It means little near a point of zero shear stress,**
+*Italics:* the source gives no dissipation; the value is k/|uv|, which equals S k/eps where production equals dissipation. Where dissipation is known this is off by at most 14% in channel, pipe and Couette flow, but in the rotating channel it is too high by up to 1.6 times on the unstable side and by 3.6 to 4.9 times in the core of the stable side. So the concave wall may lie lower than shown. **It means little near a point of zero shear stress,**
 which is where the other wall of Couette-Poiseuille flow and the strongly curved convex core lie. The rotating channel is Kasagi's, whose numbers may not be stored here; only these medians are quoted.
 
 **What it says**
