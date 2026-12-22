@@ -172,3 +172,28 @@ row is solved only with the launch permission of the reference runner naming the
 the tensor-`E` value for rows in `r`; for sink rows the accepted ambient level and, from six tenfold reductions on (where
 `k` outside is below the k floor of section 10), the floor test there. No script publishes these records yet: the frozen
 adapter and publisher know the three reference models.
+
+## 12. Verification results (no row is in them)
+
+| Check | Result | Log |
+|---|---|---|
+| manufactured solutions, wall equations | 49 entries at order 2.00 | `turbmom_b1d_ke_mms.log` |
+| manufactured solutions, free shear (jets, wakes, mixing) | 20 entries at order 2.0 | `turbmom_b1d_ke_free_mms.log` |
+| published channel, Re_tau 300 | +0.04 % | `turbmom_b1d_ke_published.log` |
+| SPEC section 4 on 36 off-row wall cases | 35 turbulent from both starts; `injection_x` (V/U_m 0.008) not finished in 1200 s | `turbmom_b1d_ke_status.log` |
+| second code (spectral elements, another session, from the pages) | 34 cases within 0.006 %; `injection_x` not compared | `turbmom_b1d_ke_compare.log`, `turbmom_b1d_ke_second.log` |
+| sink: accepted ambient level | 1 on all three sink cases, so the floor test at six or more reductions does not arise | `turbmom_b1d_ke_sinkfloor.log` |
+| free mixing layer r = 0.3 | first code settles from both starts; **second code unfinished: single-code** | `turbmom_b1d_ke_free_status.log` |
+
+**F4 (injection and suction) is not verified.** Off-row at Re_m 5000, V/U_m 0.0035 (the rows are at Re_m 4357, V/U_m
+0.003443, and were not solved), C_f blown/suction:
+
+| | 200 | 400 | 800 | 1600 intervals |
+|---|---|---|---|---|
+| first code, start x10 | 0.003602/0.011867 | 0.003534/0.011847 | 0.003430/0.011834 | 0.003373/0.011829 |
+| second code, both starts | 0.0034449/0.011834, settled | | | |
+
+The first code does not converge with the grid there, and from start x1 it fails on 400 intervals, although its discrete
+equations are solved (held-row correction 1e-10 to 1e-8). The case on 1600 intervals is 2 % from the second code. The
+cause is not known; neither code has been changed for it. The manufactured transpiration case passes and the off-row case
+V/U_m 0.002 agrees within 0.002 %.

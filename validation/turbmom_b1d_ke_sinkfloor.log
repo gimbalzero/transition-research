@@ -9,3 +9,6 @@ k floor 1e-12  omega floor 1e-08  start 1: Re_theta 442.48812 (+9.2e-09 %)  H 1.
 k floor 1e-12  omega floor 1e-08  start 10: Re_theta 442.48812 (+9.2e-09 %)  H 1.5575801 (-5.8e-09 %)
 k floor 1e-12  omega floor 1e-06  start 1: Re_theta 442.48812 (-9.2e-08 %)  H 1.5575801 (+5.8e-08 %)
 k floor 1e-12  omega floor 1e-06  start 10: Re_theta 442.48812 (-9.2e-08 %)  H 1.5575801 (+5.8e-08 %)
+sink: accepted ambient level (start 1, start 2): [1, 1]
+sink_x: accepted ambient level (start 1, start 2): [1, 1]
+sink_hi: accepted ambient level (start 1, start 2): [1, 1]

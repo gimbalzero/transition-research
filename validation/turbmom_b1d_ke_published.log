@@ -6,13 +6,17 @@ channel Re_tau 300  n  1600  Ub+ 18.154531  Re_b 10892.7
 channel Re_tau 300  n  3200  Ub+ 18.155005  Re_b 10893.0
 channel Re_tau 300  limit (second order) Ub+ 18.155164  Re_b 10893.1
 Hunsaker et al. 401 nodes Re_b 10889: difference of ours at the limit +0.038 %
-E form pipe               Ub_plus     normal 20.60548  tensor 20.60779  difference +0.0112 %
-E form pipe               lambda      normal 0.01884189  tensor 0.01883767  difference -0.0224 %
-E form pipe_high          Ub_plus     normal 28.05735  tensor 28.05744  difference +0.0003 %
-E form pipe_high          lambda      normal 0.01016241  tensor 0.01016234  difference -0.0006 %
-E form annulus            Cf_inner    normal 0.0072196  tensor 0.0072085  difference -0.1538 %
-E form annulus            Cf_outer    normal 0.006285839  tensor 0.006283777  difference -0.0328 %
-E form rotating_pipe      lambda      normal 0.01956854  tensor 0.01956322  difference -0.0272 %
-E form curved_channel     Cf_convex   normal 0.004398537  tensor 0.004398489  difference -0.0011 %
-E form curved_channel     Cf_concave  normal 0.005400325  tensor 0.005400265  difference -0.0011 %
-E form compressible_pipe  Cf          normal 0.009675189  tensor 0.009646451  difference -0.2970 %
+E form pipe               Ub_plus     normal 20.60829  tensor 20.61061  difference +0.0112 %
+E form pipe               lambda      normal 0.01883675  tensor 0.01883252  difference -0.0224 %
+E form pipe_high          Ub_plus     normal 28.06275  tensor 28.06284  difference +0.0003 %
+E form pipe_high          lambda      normal 0.0101585  tensor 0.01015843  difference -0.0006 %
+E form annulus            Cf_inner    normal 0.007216852  tensor 0.007205753  difference -0.1538 %
+E form annulus            Cf_outer    normal 0.006283331  tensor 0.00628127  difference -0.0328 %
+E form annulus 0.05       Cf_inner    normal 0.01162165  tensor 0.01097791  difference -5.5392 %
+E form annulus 0.05       Cf_outer    normal 0.007046555  tensor 0.007039861  difference -0.0950 %
+E form annulus 0.12       Cf_inner    normal 0.008167564  tensor 0.00809267  difference -0.9170 %
+E form annulus 0.12       Cf_outer    normal 0.00625277  tensor 0.006249103  difference -0.0586 %
+E form rotating_pipe      lambda      normal 0.01956325  tensor 0.01955793  difference -0.0272 %
+E form curved_channel     Cf_convex   normal 0.004395996  tensor 0.004395948  difference -0.0011 %
+E form curved_channel     Cf_concave  normal 0.005397206  tensor 0.005397146  difference -0.0011 %
+E form compressible_pipe  Cf          normal 0.009674051  tensor 0.009645316  difference -0.2970 %

@@ -5,6 +5,7 @@ values and doubled domain, finer grids to 3200, the held-row correction).  Statu
 Each case is saved as it finishes (--ckpt DIR, default out/b1d_ke_status), so an interrupted run repeats nothing.
 """
 import json
+import signal
 import sys
 import time
 from multiprocessing import Pool
@@ -25,6 +26,7 @@ NAMES = dict(channel=["Ub_plus"], pipe=["Ub_plus", "lambda"], open_channel=["Ub_
              compressible_channel=["Cf"], compressible_pipe=["Cf"], sink=["Re_theta", "H"])
 CKPT = ROOT / "out" / "b1d_ke_status"
 LIMIT = 2e-4
+SECONDS = 1200                     # per case; one that does not finish is printed as such, never dropped
 
 
 def job(name):
@@ -38,6 +40,26 @@ def job(name):
     case = CASES[name]
     not_a_row(case)
     t = time.time()
+
+    def out_of_time(*_):
+        raise TimeoutError
+
+    signal.signal(signal.SIGALRM, out_of_time)
+    signal.alarm(SECONDS)
+    try:
+        lines = solve_case(case)
+    except TimeoutError:
+        lines = [dict(quantity=q, state="not finished", starts=[], why=f"no answer within {SECONDS} s", failed=[],
+                      finest_value=None, ambient=None) for q in NAMES[case["flow"]]]
+    finally:
+        signal.alarm(0)
+    got = dict(tag=key, name=name, lines=lines, seconds=round(time.time() - t))
+    CKPT.mkdir(parents=True, exist_ok=True)
+    saved.write_text(json.dumps(got))
+    return got
+
+
+def solve_case(case):
     names = NAMES[case["flow"]]
     limits = {q: (lambda v: LIMIT * abs(v)) for q in names}
     runs, extra = [], []
@@ -59,10 +81,7 @@ def job(name):
                               finest_value=last[-1] if last else None, labels=f.get("labels", []),
                               newton=max((max(e[1][q].values()) for e in extra if q in e[1]), default=None),
                               failed=sorted({x for e in extra for x in e[2]})))
-    got = dict(tag=key, name=name, lines=lines, seconds=round(time.time() - t))
-    CKPT.mkdir(parents=True, exist_ok=True)
-    saved.write_text(json.dumps(got))
-    return got
+    return lines
 
 
 def main():

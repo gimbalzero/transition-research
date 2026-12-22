@@ -25,4 +25,41 @@ injection              Cf_suction      turbulent     0.009432579  [800, 1600]   
 compressible_channel   Cf              turbulent     0.007581619  [800, 1600]   3200 0.007581374     4.2e-08   
 compressible_pipe      Cf              turbulent     0.009674051  [800, 1600]   3200 0.009673766     4.3e-08   
 sink                   Re_theta        turbulent        441.1955  [1600, 3200]  3200 441.1955        3.5e-09   
+    accepted ambient level (tenfold reductions of k outside), start 1 and 2: [1, 1]
 sink                   H               turbulent        1.559042  [800, 1600]   3200 1.559097        2.2e-08   
+    accepted ambient level (tenfold reductions of k outside), start 1 and 2: [1, 1]
+annulus_x              Cf_inner        turbulent      0.01115817  [1600, 3200]  3200 0.01115817      2.3e-08   
+annulus_x              Cf_outer        turbulent     0.006272005  [1600, 3200]  3200 0.006272005     2.3e-08   
+channel_lo             Ub_plus         turbulent        17.17558  [800, 1600]   3200 17.17596        3.6e-08   
+channel_x              Ub_plus         turbulent        24.21271  [800, 1600]   3200 24.21372        3.9e-08   
+compressible_channel_x Cf              turbulent     0.007175214  [800, 1600]   3200 0.007174992     3.2e-08   
+compressible_pipe_x    Cf              turbulent     0.009805888  [800, 1600]   3200 0.009805642     3.7e-08   
+couette_x              Cf              turbulent     0.005534279  [800, 1600]   3200 0.005534036     3.9e-08   
+cp_cheng_x             Retau_top       turbulent        934.6636  [1600, 3200]  3200 934.6636        3.5e-08   
+cp_cpqs_x              Retau_fpg       turbulent        1342.144  [800, 1600]   3200 1342.113        3.9e-08   
+cp_flowrate_x          Retau_fixed     turbulent         137.314  [1600, 3200]  3200 137.314         1.8e-08   
+cp_flowrate_x          Retau_moving    turbulent        184.4626  [1600, 3200]  3200 184.4626        1.8e-08   
+cp_kkh_x               Retau_fixed     turbulent         464.315  [800, 1600]   3200 464.309         4.4e-08   
+cp_kkh_x               Retau_moving    turbulent        290.5368  [800, 1600]   3200 290.5462        4.4e-08   
+curved_channel_x       Cf_convex       turbulent     0.003115866  [1600, 3200]  3200 0.003115866     4.0e-08   
+curved_channel_x       Cf_concave      turbulent      0.00623623  [1600, 3200]  3200 0.00623623      4.0e-08   
+injection_x            Cf_blown        not finished starts [] no answer within 1200 s
+injection_x            Cf_suction      not finished starts [] no answer within 1200 s
+open_channel_x         Ub_plus         turbulent        27.22797  [800, 1600]   3200 27.22908        4.2e-08   
+pipe_lo                Ub_plus         turbulent        18.27584  [800, 1600]   3200 18.27633        4.3e-08   
+pipe_lo                lambda          turbulent      0.02395035  [1600, 3200]  3200 0.02395035      4.3e-08   
+pipe_x                 Ub_plus         turbulent        31.03927  [1600, 3200]  3200 31.03927        3.9e-08   
+pipe_x                 lambda          turbulent      0.00830361  [1600, 3200]  3200 0.00830361      3.9e-08   
+rotating_channel_x     Retau_unstable  turbulent        3360.194  [800, 1600]   3200 3360.075        3.1e-08   
+rotating_channel_x     Retau_stable    turbulent        3360.194  [800, 1600]   3200 3360.075        3.1e-08   
+rotating_pipe_x        lambda          turbulent      0.01700317  [1600, 3200]  3200 0.01700317      3.5e-08   
+sink_hi                Re_theta        turbulent        328.5446  [1600, 3200]  3200 328.5446        2.4e-08   
+    accepted ambient level (tenfold reductions of k outside), start 1 and 2: [1, 1]
+    failed check solve: start 1: ambient step 0 failed to iterate at 200 intervals
+sink_hi                H               turbulent        1.674589  [800, 1600]   3200 1.674667        3.8e-08   
+    accepted ambient level (tenfold reductions of k outside), start 1 and 2: [1, 1]
+    failed check solve: start 1: ambient step 0 failed to iterate at 200 intervals
+sink_x                 Re_theta        turbulent        548.4729  [1600, 3200]  3200 548.4729        4.3e-10   
+    accepted ambient level (tenfold reductions of k outside), start 1 and 2: [1, 1]
+sink_x                 H               turbulent        1.496901  [800, 1600]   3200 1.496945        2.6e-11   
+    accepted ambient level (tenfold reductions of k outside), start 1 and 2: [1, 1]
