@@ -78,13 +78,28 @@ These keep the results believable. They bind every session, and speed is never a
   `tools/run_resumable.sh`, with a solver whose resume is shown bit-identical.
 - Run `python tools/check_repo.py` before pushing, on its own and never through a pipe. A red CI gate is fixed before
   anything else is merged; a test is never skipped, disabled or loosened to get green.
-- Helpers push only to their own branch. The coordinator merges to main.
+- Helpers push only to their own branch, or to a `claude/` branch the coordinator names for the task. The coordinator merges to main.
+- **The coordinator decides for helper sessions** (owner, 2026-12-22). A helper takes working decisions from the coordinator's messages: its
+  task, which branch to create or push, what to run, stop or hand over, and in what order. It does not ask the owner to repeat them in its own
+  session. This does not cover what the owner decides (list above), force-pushes, deleting work, access or permission settings, or a prompt
+  the app itself shows; those go to the coordinator, who asks the owner once.
 
 ## Sessions, agents and models (owner)
 
-- The coordinator, judge and referee run on the current Opus; helper sessions and all other subagents on the current
-  Sonnet. Any other use of Opus needs the owner's yes for that task. At most three helper sessions at once, paused
-  ones included.
+- The coordinator, judge and referee run on the current Opus; all other subagents and all sessions on the current Sonnet. The coordinator
+  may start a helper (layer 2) on the current Opus where it finds the problem hard enough, and records the reason with the task; layers 3
+  and 4 always run on the current Sonnet. Older versions are not used. Any other use of Opus needs the owner's yes for that task. The
+  coordinator starts as many sessions as the work needs (owner, 2026-12-22) and archives those that are done.
+- **Every session has its own machine** (owner, 2026-12-22): its own cores (4), memory and disk. Sessions do not slow each other down, so
+  independent jobs go to separate sessions, one job and one branch each, and start at once. Only what runs inside one session, its subagents
+  included, shares that machine: plan cores there. Sessions share no files; they exchange work through pushed branches.
+- **Nested sessions, at most four layers** (owner, 2026-12-22). Layer 1 is the coordinator, layer 2 its helpers; a helper may start its own
+  sessions (layer 3), and those theirs (layer 4), which start none. Only when a separate machine or a separate job is needed.
+  - Each prompt states the session's layer, its one job, its parent's session ID, the exact model ID for sessions below it, and its branch
+    (`<parent's branch>-<job>`, set as `outcome_branch`).
+  - Results go up one layer at a time: the parent checks and merges them into its own branch, answers for them, tells the coordinator
+    which sessions it started, and archives them when done.
+  - The limits of a task (closed files, frozen files, no scores) pass down unchanged. Only the coordinator calls the judge and referee.
 - Pass `create_session` the exact model ID, not the family name, and confirm `last_served_model` after the first turn.
   The Agent tool takes only family names, which can lag; work that must run on the current Sonnet then goes to a session.
 - Agents (`.claude/agents/`): `turbmom-judge`, `turbmom-referee`, `turbmom-discriminator` (designs the test that

@@ -1,0 +1,74 @@
+commit f093d80; cmd: /home/user/transition-research/.venv/bin/python3 /tmp/claude-0/s/755704392552/scratchpad/wt_launch/tools/b1d_run_rows.py shard --shard 4/4 --out /tmp/claude-0/s/755704392552/scratchpad/b1d-run/m1 --wall-root /tmp/claude-0/s/755704392552/scratchpad/b1d-wall --free-root /tmp/claude-0/s/755704392552/scratchpad/wt_launch --machine 1/1 --ledger /tmp/claude-0/s/755704392552/scratchpad/wt_launch/reports/turbmom_ops/b1d/runs.jsonl --run-rows --model sa kw --wall-only --repeat-of 110057307d49 --reason solved by accident before the scored run; env: OMP_NUM_THREADS=1 
+kw wall 001: written
+kw wall 003: written
+kw wall 005: written
+kw wall 007: written
+kw wall 009: written
+kw wall 011: written
+kw wall 013: written
+kw wall 015: written
+kw wall 017: written
+kw wall 019: written
+kw wall 021: written
+kw wall 023: written
+kw wall 025: written
+kw wall 027: written
+kw wall 029: written
+kw wall 031: written
+kw wall 033: written
+kw wall 035: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:325: RuntimeWarning: overflow encountered in multiply
+  Pw = 13.0 / 25.0 * rho * S**2 * om / aux["wh"]
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:327: RuntimeWarning: overflow encountered in divide
+  Xd = 0.125 * rho / om * np.maximum(dk * dp if su.ks else -2 * dk * dp / p**3, 0.0)
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:463: RuntimeWarning: invalid value encountered in subtract
+  dR = self.residual(F1, g) - R0
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in multiply
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:185: RuntimeWarning: overflow encountered in square
+  s2 = s2 + du**2
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:186: RuntimeWarning: overflow encountered in square
+  w2 = w2 + (du - su.vort_shift) ** 2
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:279: RuntimeWarning: overflow encountered in divide
+  diss = (np.r_[E, 0.0] + np.r_[0.0, E]) / (2 * self.vol)
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:324: RuntimeWarning: invalid value encountered in multiply
+  Pk = np.minimum(mut * S**2, 20 * BSTAR * rho * om * k)
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:325: RuntimeWarning: invalid value encountered in divide
+  Pw = 13.0 / 25.0 * rho * S**2 * om / aux["wh"]
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:278: RuntimeWarning: overflow encountered in multiply
+  E = Fl * np.diff(F["u"])
+kw wall 037: written
+kw wall 039: written
+kw wall 041: written
+kw wall 043: written
+kw wall 045: written
+kw wall 047: written
+kw wall 049: written
+kw wall 051: written
+kw wall 053: written
+kw wall 055: written
+kw wall 057: written
+kw wall 059: written
+kw wall 061: written
+kw wall 063: written
+kw wall 065: written
+kw wall 067: written
+kw wall 069: written
+kw wall 071: written
+kw wall 073: written
+kw wall 075: written
+kw wall 077: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in multiply
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:327: RuntimeWarning: overflow encountered in divide
+  Xd = 0.125 * rho / om * np.maximum(dk * dp if su.ks else -2 * dk * dp / p**3, 0.0)
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:463: RuntimeWarning: invalid value encountered in subtract
+  dR = self.residual(F1, g) - R0
+kw wall 079: written
+/tmp/claude-0/s/755704392552/scratchpad/b1d-wall/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in multiply
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+kw wall 081: written
+kw wall 083: written
+kw wall 085: written
+kw wall 087: written
+DONE exit 0

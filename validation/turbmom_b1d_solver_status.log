@@ -1,0 +1,96 @@
+channel/sa                             main   Ub_plus         turbulent    18.993
+channel/kw                             main   Ub_plus         turbulent    18.989
+channel/sst                            main   Ub_plus         turbulent    18.677
+pipe/sa                                main   Ub_plus         turbulent    19.731
+pipe/sa                                main   lambda          turbulent    0.020548
+pipe/kw                                main   Ub_plus         turbulent    19.949
+pipe/kw                                main   lambda          turbulent    0.020102
+pipe/sst                               main   Ub_plus         turbulent    19.63
+pipe/sst                               main   lambda          turbulent    0.020761
+pipe_high/sa                           main   Ub_plus         turbulent    27.474
+pipe_high/sa                           main   lambda          turbulent    0.010598
+pipe_high/kw                           main   Ub_plus         turbulent    28.071
+pipe_high/kw                           main   lambda          turbulent    0.010152
+pipe_high/sst                          main   Ub_plus         turbulent    27.514
+pipe_high/sst                          main   lambda          turbulent    0.010568
+open_channel/sa                        main   Ub_plus         turbulent    20.738
+open_channel/kw                        main   Ub_plus         turbulent    20.901
+open_channel/sst                       main   Ub_plus         turbulent    20.541
+couette/sa                             main   Cf              turbulent    0.0039688
+couette/kw                             main   Cf              turbulent    0.0041006
+couette/sst                            main   Cf              turbulent    0.0042422
+annulus/sa                             main   Cf_inner        turbulent    0.0084201
+annulus/sa                             main   Cf_outer        turbulent    0.0068773
+annulus/kw                             main   Cf_inner        turbulent    0.008934
+annulus/kw                             main   Cf_outer        turbulent    0.0072593
+annulus/sst                            main   Cf_inner        turbulent    0.0088966
+annulus/sst                            main   Cf_outer        turbulent    0.0073632
+cp_kkh/sa                              main   Retau_fixed     turbulent    141.58
+cp_kkh/sa                              main   Retau_moving    turbulent    64.466
+cp_kkh/kw                              main   Retau_fixed     turbulent    142.91
+cp_kkh/kw                              main   Retau_moving    turbulent    61.45
+cp_kkh/sst                             main   Retau_fixed     turbulent    142.74
+cp_kkh/sst                             main   Retau_moving    turbulent    61.851
+cp_flowrate/sa                         main   Retau_fixed     turbulent    170.95
+cp_flowrate/sa                         main   Retau_moving    turbulent    81.088
+cp_flowrate/kw                         main   Retau_fixed     turbulent    177.8
+cp_flowrate/kw                         main   Retau_moving    turbulent    84.627
+cp_flowrate/sst                        main   Retau_fixed     turbulent    178.53
+cp_flowrate/sst                        main   Retau_moving    turbulent    86.196
+cp_cpqs/sa                             main   Retau_fpg       turbulent    668.05
+cp_cpqs/kw                             main   Retau_fpg       turbulent    674.67
+cp_cpqs/sst                            main   Retau_fpg       turbulent    678.27
+cp_cheng/sa                            main   Retau_top       turbulent    348.51
+cp_cheng/kw                            main   Retau_top       turbulent    360.39
+cp_cheng/sst                           main   Retau_top       turbulent    365.77
+rotating_channel/sa                    main   Retau_unstable  turbulent    1006.9
+rotating_channel/sa                    main   Retau_stable    turbulent    1006.9
+rotating_channel/kw                    main   Retau_unstable  turbulent    1002.4
+rotating_channel/kw                    main   Retau_stable    turbulent    1002.4
+rotating_channel/sst                   main   Retau_unstable  turbulent    1018.8
+rotating_channel/sst                   main   Retau_stable    turbulent    1018.8
+rotating_pipe/sa                       main   lambda          turbulent    0.021395
+rotating_pipe/kw                       main   lambda          turbulent    0.020998
+rotating_pipe/sst                      main   lambda          turbulent    0.021665
+curved_channel/sa                      main   Cf_convex       turbulent    0.0055765
+curved_channel/sa                      main   Cf_concave      turbulent    0.0053631
+curved_channel/kw                      main   Cf_convex       turbulent    0.0049413
+curved_channel/kw                      main   Cf_concave      turbulent    0.0059018
+curved_channel/sst                     main   Cf_convex       unconverged  starts ['unconverged', 'unconverged'] the iteration did not converge on 25600 intervals; tried: 800 intervals: iteration did not converge,
+curved_channel/sst                     main   Cf_concave      unconverged  starts ['unconverged', 'unconverged'] the iteration did not converge on 25600 intervals; tried: 800 intervals: iteration did not converge,
+injection/sa                           main   Cf_blown        turbulent    0.0058893
+injection/sa                           main   Cf_suction      turbulent    0.010487
+injection/kw                           main   Cf_blown        turbulent    0.0061991
+injection/kw                           main   Cf_suction      turbulent    0.011445
+injection/sst                          main   Cf_blown        turbulent    0.0062233
+injection/sst                          main   Cf_suction      turbulent    0.011403
+rough_pipe/sa                          main   lambda          turbulent    0.038594
+rough_pipe/kw                          main   lambda          turbulent    0.029781
+rough_pipe/sst                         main   lambda          turbulent    0.025036
+rough_channel/sa                       smooth dUplus          turbulent    17.661
+rough_channel/sa                       rough  dUplus          turbulent    11.746
+rough_channel/kw                       smooth dUplus          turbulent    17.722
+rough_channel/kw                       rough  dUplus          turbulent    11.742
+rough_channel/sst                      smooth dUplus          turbulent    17.54
+rough_channel/sst                      rough  dUplus          turbulent    12.385
+compressible_channel/sa                main   Cf              turbulent    0.0071067
+compressible_channel/kw                main   Cf              turbulent    0.0085279
+compressible_channel/sst               main   Cf              turbulent    0.0086234
+compressible_pipe/sa                   main   Cf              turbulent    0.0087615
+compressible_pipe/kw                   main   Cf              turbulent    0.010949
+compressible_pipe/sst                  main   Cf              turbulent    0.011074
+sink/sa                                main   Re_theta        turbulent    589.38
+sink/sa                                main   H               turbulent    1.3927
+sink/kw                                main   Re_theta        turbulent    605.57
+sink/kw                                main   H               turbulent    1.4052
+sink/sst                               main   Re_theta        turbulent    574.62
+sink/sst                               main   H               turbulent    1.4376
+rotating_channel (inertial side)/sa    main   Retau_unstable  turbulent    1117.4
+rotating_channel (inertial side)/sa    main   Retau_stable    turbulent    1214.5
+rotating_channel (inertial side)/kw    main   Retau_unstable  turbulent    1002.4
+rotating_channel (inertial side)/kw    main   Retau_stable    turbulent    1002.4
+rotating_channel (inertial side)/sst   main   Retau_unstable  turbulent    1504.2
+rotating_channel (inertial side)/sst   main   Retau_stable    turbulent    1568.5
+rotating_pipe (inertial side)/sa       main   lambda          turbulent    0.027932
+rotating_pipe (inertial side)/kw       main   lambda          turbulent    0.020998
+rotating_pipe (inertial side)/sst      main   lambda          turbulent    0.042705

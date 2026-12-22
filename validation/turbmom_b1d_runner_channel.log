@@ -1,0 +1,5 @@
+B1D row runner with the real wall solver, off the rows: tighter tolerance, channel flows [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2]
+item 2  tighter tolerance: forced on one grid, the next grid is taken and the failure is listed: PASS
+item 3  tighter tolerance: forced on every grid, unconverged on 25600 intervals and not refused as unfinished: PASS
+item 5  no failed-check or attempt text holds a number beyond start, grid and ambient step (some texts read): PASS
+failed: 0
