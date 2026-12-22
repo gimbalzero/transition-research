@@ -1,6 +1,8 @@
 # Near-wall damping at low Reynolds number (version 2)
 
-Status: **the form of section 3 failed its screen (section 5); the cause is being narrowed down.** Not judged. Author: a helper session. No benchmark row was solved
+Status: **no form passes yet; stopped after two failed forms, decision with the coordinator.** The cause is found (section 8): the falling
+stress, felt by the whole buffer layer at once. The second form removes most of the Reynolds dependence but misses two of its five lines
+(section 9). Screen-grade, not judged. Author: a helper session. No benchmark row was solved
 or compared for this page.
 
 ## 1. Question
@@ -76,7 +78,7 @@ Tsukahara's channel tables were not reachable from here (connection reset), so t
 L4 holds (−0.73% at 1000, −0.05% at 10000). L1 fails in two of three flows. L2 fails in two: inside 10%, but not nearer to 1. L3 fails
 in all three. The pass at 109 is not evidence, because the core is wrong there. **C3 is dropped as the repair.**
 
-**Where the miss is (read after the run, version 1, exact split of U_b⁺ at equal Re_τ, % of U_b).**
+**Where the miss is ([read after the run](../b1d/screens/low_re_where_output.txt), version 1, exact split of U_b⁺ at equal Re_τ, % of U_b).**
 
 | y⁺ | channel 109 | channel 150 | pipe 180 | pipe 360 | pipe 550 | pipe 1000 |
 |---|---|---|---|---|---|---|
@@ -122,8 +124,17 @@ measured length over y⁺ 5 to 15 against channel Re_τ 5200:
 - **The falling stress is the cause, not Re_τ and not the end of the layer** (ratio −0.10 at Re_τ 360; line 0.5).
 - The fall is about 24 to 31 over Re_τ in the channel and 30 to 40 in the pipe. p⁺ would make the pipe twice the channel: it is not
   the variable.
-- From the same profiles (read after the run, by hand, channel 109): ln of the fall is 0.30, 0.31, 0.32, 0.34, 0.35 at y⁺ 5, 8, 10, 20, 30. **It is
-  nearly the same at every height**, although τ̂ goes from 0.95 to 0.73. So the length there does not follow the local stress.
+- Read after the run ([script](../b1d/screens/low_re_where.py), [output](../b1d/screens/low_re_where_output.txt)): −ln of the measured
+  length over its value at Re_τ 5200, same y⁺.
+
+  | y⁺ | 5 | 8 | 10 | 15 | 20 | 30 | 40 |
+  |---|---|---|---|---|---|---|---|
+  | channel 109 | 0.33 | 0.33 | 0.33 | 0.34 | 0.34 | 0.33 | 0.36 |
+  | channel 150 | 0.21 | 0.20 | 0.20 | 0.20 | 0.19 | 0.19 | 0.22 |
+  | pipe 181 | 0.26 | 0.25 | 0.25 | 0.24 | 0.24 | 0.22 | 0.23 |
+
+  **The fall is nearly the same at every height**, although τ̂ goes from 0.95 to 0.63 (channel 109). In the pipe at 361 and above it
+  drifts down with height (0.11 to 0.07). So the length there does not follow the local stress.
 
 **The assumption that broke is locality** (C2, and C3 with it): the motion at y⁺ 10 is not an eddy of its own.
 
@@ -139,7 +150,7 @@ layer. Version 1 gave each height its own.
     l  = κ d (r*/r_w)^q min(τ̂*^p, 1) [1 − exp(−d (|τ*|/ρ)^½/(νA))],   starred: taken at y*
 
 **Constants.** None is fitted. The value 1 in C5 is **chosen** (the e-folding point). I had seen that the data ask for a stress taken near
-y⁺ 27 before I chose it; A is 25.2. That agreement is a reading, not a prediction.
+y⁺ 27 (my estimate by hand) before I chose it; A is 25.2. That agreement is a reading, not a prediction.
 
 **Consequences, on paper.**
 - Constant stress and plane Couette: version 1, unchanged. Log layer and κ unchanged. −uv ∝ y⁴ at the wall.
@@ -157,3 +168,57 @@ the local size at y⁺ 10, against 24 to 31 measured.
 ## 9. Screen S-DAMP-3 (lines fixed before the run)
 
 [Script](../b1d/screens/low_re_driver_damping.py), five lines in its header. Its core line is relative to version 1, because this form does not act on the core.
+
+**Result: failed as it stands** ([output](../b1d/screens/low_re_driver_damping_output.txt), lines committed at 6f8a311 before the run).
+
+| | L1 friction, version 1 | L1 friction, driver | L2 error at y⁺ 5 to 30, version 1 / driver (% of U_b) | error above y⁺ 30 (both forms) |
+|---|---|---|---|---|
+| channel 109 | +8.3% | −1.1% | −7.3 / **−2.3** | +2.6 |
+| channel 150 | +2.9% | **−2.8%** | −4.6 / −1.4 | +2.8 |
+| pipe 181 | +4.6% | −1.3% | −5.5 / **−2.3** | +2.8 |
+| pipe 361 | −0.6% | **−3.2%** | −2.6 / −1.2 | +2.8 |
+| pipe 550 (no line) | −1.3% | −2.9% | −2.0 / −1.2 | +2.6 |
+| pipe 1000 (no line) | −1.0% | −1.8% | −1.6 / −1.2 | +2.0 |
+
+- L1 missed at channel 150 and pipe 361 (limit 2%). L2 missed at channel 109 and pipe 181, by 0.07 and 0.08 (limit: within 1 of −1.18).
+  L3, L4 (−0.57%, −0.04%) and L5 (at most 2 points too much fall) hold.
+- **At pipe 361 to 1000 the form is worse in friction than version 1.** A version with it and the old constants would lose accuracy there.
+- What it does do (read after the run): the friction errors of the six flows spread over 2.1 points, against 9.6 for version 1. They are
+  all negative, −1.1 to −3.2%.
+- Why negative: the error above y⁺ 30, +2.0 to +2.8% of U_b in every flow and untouched by this form, used to be cancelled by the
+  low-Re error near the wall. It comes from the exponential's shape and the core. A was fitted to the sum, with the old form.
+
+**Not shown:** that a refit of A would bring all flows inside 2%. That is a guess from the constant offset. It has not been tried.
+
+## 10. Open decision
+
+| Option | For | Against |
+|---|---|---|
+| a. Refit A alone (same count of constants) on declared off-row high-Re flows, channel Re_τ 1000 and 5200 (Lee & Moser), then predict the four low-Re flows once, lines first | tests whether one constant offset is all that is left; low-Re flows stay out of the fit | those flows are no longer blind; A also sets y_e; a third attempt after two failures |
+| b. First repair the shape: the error above y⁺ 30 and the core, then return | the offset is that error, not the damping's Re dependence | larger job; touches the outer length |
+| c. Stop, and record only the cause | clean | the miss at low Re_τ stays |
+
+My recommendation is a, with b as the next step if a misses.
+
+## 11. Predictions that could fail (from the form's structure, not its constants' fit)
+
+1. **Plane Couette flow has no low-Re fall of the near-wall length**: over y⁺ 5 to 15, at Re_τ 100 to 150, within 3 points of its high-Re value, where the channel
+   loses 18 to 28%. It fails if Couette loses more than 10%. Version 1 says the same, so this tests the cause, not the driver.
+2. **The fall in a channel is the same at every height from y⁺ 5 to 25.** Local forms make it vary with height. Already seen at Re_τ 109 and 150; blind for any other
+   low-Re channel, for example Re_τ 80.
+3. **No fully turbulent channel or pipe below Re_τ 65.5.** I know from the literature, from memory, that channel turbulence becomes patchy near Re_τ 80 and is
+   reported down to about 60, so this is not blind.
+
+No quantitative friction prediction is frozen: with the present constants it would carry the known −1 to −3% offset. It waits for section 10.
+
+## 12. Count and sources of doubt
+
+- **Forms: 3** (two solved, one stopped on paper). By SPEC's count (forms times flows, section 3 flows only): S-DAMP-1, 5 (three data
+  flows, two without data) plus 1 for version 1 on the pipe at Re_b 5300; S-DAMP-3, 8 (six data flows, two without) plus 3 for version 1 on
+  the pipes at 361, 550 and 1000; the paper form, 1; S-DAMP-2, no candidate. **Total 18.** These lines still have to be entered in `../b1d/versions.md`.
+- One source for the channel at 109 and 150, from one database. Tsukahara's tables were not reachable. Its friction lies 4.7% and 2.9% below Dean's
+  1978 correlation (0.073 Re^−0.25, from memory), so the last percent or two at 109 can't be judged.
+- The pipe data (El Khoury) are also used for bands of the benchmark as an independent source; the cases read here are not rows.
+- Prior art: not yet checked. "Stress at the sublayer edge" is known (Cebeci and Smith, y⁺ 11.8, from memory). The form of section 8
+  may be a variant of it.
+- The two-dimensional form of y_e (R11) is not written: "the wall region above a point" needs a definition there.
