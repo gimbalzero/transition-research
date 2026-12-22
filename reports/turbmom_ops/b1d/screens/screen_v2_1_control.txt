@@ -1,16 +1,11 @@
-self-test: mode equation against its matrix form, worst difference below 1e-12: True
-self-test: two shears equal one turned shear, within 0.1%: True
-self-test: A alone equals S alone, relabelled, within 0.1%: True
-control: A = 0 against S-RDT's printed values (F, uv0/vv0, uv ratio, vv ratio)
-  N 0.25 0.969/0.969 0.669/0.67 1.011/1.01 1.043/1.04 same
-  N 0.5  0.974/0.974 0.740/0.74 1.101/1.1 1.130/1.13 same
-  N 1    1.147/1.147 0.878/0.88 1.804/1.8 1.573/1.57 same
-  N 2    1.655/1.655 1.203/1.2 27.256/27.26 16.471/16.47 same
-  N 4    1.217/1.217 1.386/1.39 851.777/851.78 699.944/699.94 same
-control: PASS
-numerics at A = 0: change of F against base
-  N 0.25 fine -0.00%  long +2.11%
-  N 0.5  fine -0.00%  long +6.55%
-  N 1    fine -0.01%  long +29.80%
-  N 2    fine -0.03%  long +61.59%
-  N 4    fine -0.03%  long +54.24%
+self-test: two shears equal one turned shear: True
+self-test: A alone equals S alone, relabelled: True
+self-test: rotation alone leaves isotropic turbulence unchanged: True
+control, A = 0: F at a cut of 6 (S-RDT printed), at 24 (judge), and converged in horizon at three settings; |tz/rz|
+  N 0.25 cut 6: 0.969 (0.969)  cut 24: 0.990 (0.99)  converged: 0.990 0.990 0.990  horizon 27  |tz/rz| 0.288
+  N 0.5  cut 6: 0.974 (0.974)  cut 24: 1.040 (1.04)  converged: 1.040 1.040 1.040  horizon 27  |tz/rz| 0.620
+  N 1    cut 6: 1.147 (1.147)  cut 24: 1.538 (1.538)  converged: 1.538 1.538 1.538  horizon 40  |tz/rz| 1.346
+  N 2    cut 6: 1.655 (1.655)  cut 24: 3.644 (3.644)  converged: 3.799 3.798 3.799  horizon 61  |tz/rz| 2.197
+  N 4    cut 6: 1.217 (1.217)  cut 24: 3.015 (3.015)  converged: 4.427 4.422 4.427  horizon 137  |tz/rz| 2.389
+code check against both truncated sets: PASS
+converged within 2% at every N: True

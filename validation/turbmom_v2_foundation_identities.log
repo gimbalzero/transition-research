@@ -14,5 +14,9 @@ E4 frequency^2 minus 2 Om A (1 + 2 Om A/(S^2 + A^2)): 0
 E5 A = 0, growth^2 + 2 Om c (2 Om c - S sqrt(1-c^2)) (k_r = 0, turning of k left out): 0
 E5b growth^2 - 2 Om c (S s - (A + 2 Om) c) (turning of k left out): 0
 E5b dk_r/dt + A s + S c: 0
-E6 spanwise rotation, growth^2 - 2 Om_s (G - 2 Om_s): 0
+E6 S = 0, rolls: growth^2 + 2 Om (A + 2 Om): 0
+E6 dk/dt: 0
+E8 dw/dt + 2 Om k_z e: 0
+E8 de/dt - ((A + 2 Om) k_z - S k_t) w/k^2: 0
+E9 k_r = 0: u_r''/u_r + Q + 2 T^2: 0
 E7 Hankel determinants of size 1..8 all positive: True

@@ -15,3 +15,7 @@ T4 Omega/h0 20    loss/h0 0.0291   times Omega/h0 0.5821   weak form -473.0741
 T5 change of C beyond an overall decay, minus -h f (C - I): 0
 T6 total loss positive for this state: True ; eigenvalues of H all positive: True
 T6 H = sum (P sqrt(s) P)^2: smallest eigenvalue positive: True
+T7 <u_r u_e> + G I/(h^2 + 4 w^2) = 0
+T7 (<u_r^2> + <u_e^2>) - (2 I/h)(1 + G^2/(h^2 + 4 w^2)) = 0
+T7 at Omega = 0: <u_r u_e> + G I/h^2 = 0
+T8 2 Om k_z B/k^2 - w0^2 k_p^2/k^2 = 0

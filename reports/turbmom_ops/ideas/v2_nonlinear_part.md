@@ -1,7 +1,7 @@
 # Version 2: loss and return under rotation, and candidate Y's local rate
 
 **Status:** paper work of 2026-12-22, second part of [v2_foundation.md](v2_foundation.md) (that page is under review and is not changed). No comparison with
-data. Algebra: `validation/turbmom_v2_nonlinear_identities.py` / `.log` (T1 to T6). Not judged.
+data. Algebra: `validation/turbmom_v2_nonlinear_identities.py` / `.log` (T1 to T8). Not judged.
 
 ## 0. Answer
 
@@ -9,7 +9,8 @@ data. Algebra: `validation/turbmom_v2_nonlinear_identities.py` / `.log` (T1 to T
    second order for weak rotation and leaves a rate proportional to 1/Omega for strong rotation.
 2. **A form without a new constant exists** (section 2), given three closure choices. So A3 ("the rate does not contain rotation") is not
    forced and can be replaced.
-3. **It can't supply extra loss in the rotating pipe.** Its sign is the opposite. If the pipe is explained, the linear operator must do it.
+3. **It makes loss smaller, not larger, in the rotating pipe.** But for the long-lived eddies there, less loss means **less stress per unit energy**, because they
+   oscillate (section 2b). The stress is lost by oscillation, a linear effect, and the weaker loss strengthens it. My first version of this page missed that.
 4. **A2 (isotropic return) also breaks** at strong rotation: exact resonance forbids any return to eddies uniform along the axis.
 5. **The factor of three in N3 can't tell A2 from A3** (section 3).
 6. **Y's local rate can be defined in any geometry, but not uniquely.** It needs one chosen resolution in size (section 4).
@@ -30,6 +31,14 @@ Helical modes, amplitude a_k with sign s_k, triad k + p + q = 0, pure rotation O
 With shear the last line does not hold: Omega and S together have a sense.
 
 ## 2. Closing it
+
+**Published form.** Mahalov & Zhou (ICASE 95-72, 1995; pages 8 to 19 read): the triple relaxation time from EDQNM for each combination of signs is mu/(mu^2 + D^2) apart from
+oscillating and decaying terms (their eqs 4.4 to 4.7), with mu the eddy damping, not changed by rotation. The denominators are printed with (phi +- psi +- chi)^2 Omega^2 while
+the numerators carry 2 Omega; their own integral (4.3) gives (2 Omega)^2, so I take the print to be a slip. They then assume an isotropic spectrum. They cite Cambon & Jacquin's EDQNM2 for the same
+choice. So the factor below is **not ours (N1)**. What is added here is B2, the reduction to direction, and section 2b.
+
+**Can it be a function of direction alone?** D depends on the three directions only, never on size: that part is exact. Which triads occur, and with what weight, depends on
+the size ratios. So not exactly; one assumption on sizes (B3) is enough.
 
 **Assumptions.** B1: fourth moments are taken as Gaussian and their remainder as a decay m of the third moment (EDQNM). B2: m is the sum of the
 three modes' own loss rates, m = (h_k + h_p + h_q)/2, not a separate rate. B3: the three eddies have equal size.
@@ -57,10 +66,24 @@ exact linear operator of each of the three eddies:
     response of the triad = integral over t of exp(-m t) G_k(t) G_p(t) G_q(t)
 
 It is frame independent, reduces to the factor above in pure rotation, and adds no constant. It also changes **plain shear**, so c_s would have
-to be fitted with it in place. Its size in shear is not known, and G grows there, so the integral may not converge when m is small.
+to be fitted with it in place.
+- *Does it converge?* The mode equation (E8) is w'' = -Q w/k^2 with k^2 growing as t^2 for any mode that turns, so its growth is in the end a power of t and the
+  integral converges for every m > 0. In plain shear Q = 0 and it always converges. Only never-turning modes can grow exponentially (Q < 0: rolls on a destabilised wall); there it needs m larger than the
+  sum of the growth rates.
 
-**Consequence for the pipe.** The follow-up asks for a loss of u_r u_z that rises with rotation. In this class nonlinear loss falls. The extra loss can only be linear:
-eddies turned by the azimuthal shear, and the stable oscillation. If S-V2-1 is killed for too much stress, a triad-based rate is not an obvious rescue, because it makes eddies live longer.
+## 2b. The pipe's long-lived eddies
+
+Eddies along the total mean shear are never turned (E4). Their wave vectors fill the plane of r and the third direction, and triads among them stay in it.
+- **Frequency:** w0 k_p/k, with w0^2 = 2 Omega A [1 + 2 Omega A/(S^2 + A^2)] and k_p the wave number along the third direction (T8). This has the form of an inertial wave, with w0 in place of 2 Omega.
+- **Resonance factor:** m/(m^2 + D^2) with D the sum of three such frequencies. Loss and return among these eddies fall once w0 exceeds m, as in pure rotation. The average over their triads is not computed.
+- **Stress of the elongated ones (k_r = 0), loss h, isotropic feed I (T7), G^2 = S^2 + A^2:**
+
+      <u_r u_e> = -G I/(h^2 + 4 w0^2)          stress over energy = (h G/2)/(h^2 + 4 w0^2 + G^2)
+
+  Without rotation the first is -G I/h^2. So rotation cuts the stress at given feed and loss by 1 + 4 (w0/h)^2, with no constant beyond h.
+- **Lower h then lowers the stress per unit energy** when h^2 < G^2 + 4 w0^2. A one-point model would record this as an extra loss of u_r u_z of 4 w0^2/h, although nothing is lost faster.
+
+*Limits.* One family of eddies; the others, amplified or sheared, are not in this formula. h is taken equal for all. The pipe data were known when it was written, and no number is compared.
 
 ## 3. What N3 can and can't tell
 
@@ -107,6 +130,7 @@ knows size. No limit removes the choice. It is one **chosen** number, and result
 - Rotation: the factor of section 2 needs the direction of each eddy, which has no meaning near a wall. The operator form (three propagators) does, at a much higher cost.
 - It inherits the known fault of isotropic return: too much streamwise and too little wall-normal energy (I24's prior art).
 - Cost: all sizes down to the viscous ones are carried. High Reynolds numbers need a cut-off, which is one more closure.
+- Published quasi-linear runs with no given mean flow report kappa 0.71 and 0.77 (Bretheim et al., as read by the prior-art agent).
 - LRA-T is a derived version of the same object and gave kappa 1.43 to 1.93. I know of no reason why this cruder form should do better by itself; it has two fitted
   numbers where LRA-T has none.
 
@@ -118,9 +142,11 @@ knows size. No limit removes the choice. It is one **chosen** number, and result
 | A2 | suspected | contradicts an exact limit at strong rotation |
 | N3 | the main practical threat | weaker: entry states differ, and it can't name the assumption |
 | Y | a direction | defined, with 3 numbers; kappa is still the test (S-V2-2) |
+| Pipe | nonlinear part opposes the observed trend | nonlinear part and oscillation work together for the long-lived eddies; net effect unknown |
 | Odds on the foundation page | - | unchanged |
 
-**Next, if S-V2-1 is not killed:** evaluate the three-propagator response in plain shear, by mathematics alone, to see whether it converges.
+**Next, if S-V2-1 is not killed:** the triad average for the long-lived eddies and for plain shear, by mathematics alone.
 
-**Limits.** Waleffe (1992, 1993), Greenspan (1969) and Cambon & Jacquin (1989) are used from memory; the search on 2026-12-22 returned only secondary pages.
-The coefficients and the resonance statement were re-derived (T1, T2). Prior art is being checked by the coordinator. HOM12 numbers were read in committed logs; no new comparison was made.
+**Limits.** Waleffe (1992, 1993), Greenspan (1969) and Cambon & Jacquin (1989) are used from memory. Rubinstein & Zhou (2004), a reduced eddy viscosity for this pipe from two-point closure, is closed; no open copy was found and it is not read.
+Zhu et al. (2019, abstract) needed a return-to-isotropy hybrid for growth in plain shear, so A2 is under pressure without rotation as well.
+The coefficients and the resonance statement were re-derived (T1, T2). Prior art: `ideas/v2_foundation_prior_art.md` on the coordinator's branch. HOM12 numbers were read in committed logs; no new comparison was made.

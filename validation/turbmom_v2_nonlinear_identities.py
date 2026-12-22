@@ -64,3 +64,22 @@ print("T6 total loss positive for this state:", rho.sum() > 0, "; eigenvalues of
 B = [P[i] @ np.diag(np.sqrt(s[i])) @ P[i] for i in range(4)]
 H2 = sum(x @ x for x in B)
 print("T6 H = sum (P sqrt(s) P)^2: smallest eigenvalue positive:", np.linalg.eigvalsh(H2).min() > 0)
+
+# T7. long-lived eddies of the pipe (aligned with the total mean shear), loss h, isotropic feed I to u_r and u_e:
+#     du_r/dt = 2 Om (A/G) u_e,  du_e/dt = -(G + 2 Om A/G) u_r   (E4). Steady covariance.
+Om, A, G, In = sp.symbols("Omega A G I", positive=True)
+al, be = 2 * Om * A / G, G + 2 * Om * A / G
+rr, re, uu = sp.symbols("rr re uu")
+sol = sp.solve([-h * rr + 2 * al * re + In, -h * uu - 2 * be * re + In, al * uu - be * rr - h * re], [rr, re, uu], dict=True)[0]
+w2 = 2 * Om * A * (1 + 2 * Om * A / G**2)
+print("T7 <u_r u_e> + G I/(h^2 + 4 w^2) =", sp.simplify(sol[re] + G * In / (h**2 + 4 * w2)))
+print("T7 (<u_r^2> + <u_e^2>) - (2 I/h)(1 + G^2/(h^2 + 4 w^2)) =",
+      sp.simplify(sol[rr] + sol[uu] - 2 * In / h * (1 + G**2 / (h**2 + 4 * w2))))
+print("T7 at Omega = 0: <u_r u_e> + G I/h^2 =", sp.simplify(sol[re].subs(Om, 0) + G * In / h**2))
+# T8. frequency of any never-turning mode, k = (k_r, k_perp along the third direction): w0^2 k_perp^2/k^2
+S_, kr_, kp_ = sp.symbols("S k_r k_p", positive=True)
+g = sp.sqrt(S_**2 + A**2)
+kt_, kz_ = kp_ * S_ / g, -kp_ * A / g
+Bq = (A + 2 * Om) * kz_ - S_ * kt_
+print("T8 2 Om k_z B/k^2 - w0^2 k_p^2/k^2 =",
+      sp.simplify((2 * Om * kz_ * Bq - w2.subs(G, g) * kp_**2) / (kr_**2 + kp_**2)))

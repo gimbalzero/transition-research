@@ -89,11 +89,33 @@ out("E5b growth^2 - 2 Om c (S s - (A + 2 Om) c) (turning of k left out)",
     (-M.det() - want).subs(s, sp.sqrt(1 - c**2)))
 out("E5b dk_r/dt + A s + S c", (-G3.T * k)[0] + A * s + S * c)
 
-# 6. spanwise rotation Om_s of shear G, streamwise-uniform mode: same 2x2 system
-Os, Gs = sp.symbols("Omega_s G", real=True)
-v, uu = sp.symbols("v u_e", real=True)
-M = sp.Matrix([[0, -2 * Os], [-(Gs - 2 * Os), 0]])
-out("E6 spanwise rotation, growth^2 - 2 Om_s (G - 2 Om_s)", -M.det() - 2 * Os * (Gs - 2 * Os))
+# 6. one plane of shear (S = 0): spanwise rotation and curvature. Rolls: k along the rotation axis, never turned
+G3 = sp.Matrix([[0, 0, 0], [A, 0, 0], [0, 0, 0]])
+k = sp.Matrix([0, 0, 1])
+u = sp.Matrix([ur, ut2 := sp.Symbol("u_t", real=True), 0])
+d, kdot = rate(k, u, Om, 0, A)
+M = sp.Matrix([[sp.diff(d[0], ur), sp.diff(d[0], ut2)], [sp.diff(d[1], ur), sp.diff(d[1], ut2)]])
+out("E6 S = 0, rolls: growth^2 + 2 Om (A + 2 Om)", -M.det() + 2 * Om * (A + 2 * Om))
+out("E6 dk/dt", kdot.norm())
+
+# 8. the exact mode equation, turning included: w = k^2 u_r, e = k_t u_z - k_z u_t... signs as in the screen
+k = sp.Matrix([kr, kt, kz])
+uz1, ut1 = sp.symbols("u_z1 u_t1", real=True)
+u = sp.Matrix([-(kt * ut1 + kz * uz1) / kr, ut1, uz1])
+d, kdot = rate(k, u, Om, S, A)
+k2 = k.dot(k)
+w = k2 * u[0]
+e = kt * u[2] - kz * u[1]
+dw = k2 * d[0] + 2 * k.dot(kdot) * u[0]
+de = kt * d[2] - kz * d[1]
+out("E8 dw/dt + 2 Om k_z e", dw + 2 * Om * kz * e)
+out("E8 de/dt - ((A + 2 Om) k_z - S k_t) w/k^2", de - ((A + 2 * Om) * kz - S * kt) * w / k2)
+# second derivative of u_r at k_r = 0: w'' = -2 Om k_z B w/k^2 and k^2 = 1 + (T t)^2, T = A k_t + S k_z
+T = sp.Symbol("T", real=True)
+q = sp.Symbol("Q", real=True)                         # Q = 2 Om k_z B
+wf = sp.Function("w")
+ddu = sp.diff(wf(t) / (1 + T**2 * t**2), t, 2).subs(sp.Derivative(wf(t), (t, 2)), -q * wf(t) / (1 + T**2 * t**2))
+out("E9 k_r = 0: u_r''/u_r + Q + 2 T^2", ddu.subs(t, 0).doit() / wf(0) + q + 2 * T**2)
 
 # 7. no finite linear state reproduces pure rotation: Hankel determinants of the moments of cos(4 Om n t)
 # signal g(t) = int_{-1}^{1} w(n) cos(4 Om n t) dn, w = (1 - n^2)^2 ; its even derivatives at 0 are +-(4 Om)^(2j) m_j
