@@ -67,6 +67,9 @@ def front(result, notes, rows):
     lines = [f"# B1D published scores ({'; '.join(label)})", "",
              "Quote this file only. The tables further down come from the frozen scorer, which has no word for a held "
              "row or a machine fault: there both read \"not run: no answer given\".", ""]
+    if any(run["out"] == A.ACCIDENT for r in notes["repeats"] for run in r["runs"]):
+        lines[2:2] = [f"**Some of these rows were solved once before this run, by accident (run {A.ACCIDENT}; its "
+                      "records are kept sealed). The scores here are from the scored run alone.**", ""]
     lines[2:2] = [f"**{column}: {why}, not shown.**" for column, why in notes["left_out"].items()] \
         + ([""] if notes["left_out"] else [])
     if result["invented"]:

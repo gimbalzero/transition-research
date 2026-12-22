@@ -1,6 +1,8 @@
 # B1D: from the solvers to the scoring script
 
-No benchmark row has been solved with these tools. The judge's [final check](../judge/b1d_row_runner_final.md) of
+No benchmark row has been solved for a score with these tools. A mistaken test launch solved some real S-A and
+k-omega rows once (run 110057307d49): no record was read; its run-list lines are in `runs.jsonl`, its files are sealed
+(names and hashes in `accidental_run_110057307d49.sha256`). The judge's [final check](../judge/b1d_row_runner_final.md) of
 commit 8071405 asked for the changes now in; its reading of them is pending. The first run and its publishing rules:
 [launch1.md](launch1.md).
 
@@ -29,6 +31,21 @@ row files are always this checkout's.
 `--v1` (runner) and `--model v1` (adapter): see [v1_solver.md](v1_solver.md). Adding version 1 changed nothing written for
 the reference models. A version 1 wall row whose `newton_correction` is above 1e-5 is held: left out of the answers
 and listed in `.beside.md`; a converged wall solve without the field is refused.
+
+## Frozen rows are solved only with the permission of the launch
+
+`start`, `shard` and `part` (version 1 and free shear included) refuse any row whose inputs are those of a frozen row,
+recognised by content (`frozen_inputs.json`), unless a permission file is on the machine. It lies outside every
+checkout (`~/.b1d_scored_run.json`, or the path in `B1D_SCORED_RUN`), is never committed, and is given at launch:
+
+```
+{"repo": "<absolute path of the runner checkout>", "commit": "<its HEAD>", "models": ["sa", "kw"],
+ "out": ["<absolute path of each output directory>"]}
+```
+
+It does not work for another checkout, commit, model or directory. **Calling a solver's `run_case` (or `FreeRun`)
+directly on a frozen row is forbidden: no code stops it.** To try the real commands off the rows use
+`python tools/b1d_offrow_run.py DIR`, which works in a copy with other rows and stops if one of them is frozen.
 
 ## Runner
 
@@ -103,18 +120,21 @@ python3 -m pip install -q -r requirements-turbmom.txt
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python3 -c "import sys; sys.path.insert(0, 'tools'); import b1d_adapter as A; A.read_logs('../b1d-wall'); print('wall logs read')"
 sha256sum tools/b1d_score.py                      # 64b34a73...
-wc -c reports/turbmom_ops/b1d/runs.jsonl          # 0
+grep -c . reports/turbmom_ops/b1d/runs.jsonl       # 52: the accidental run's lines and no others
 cat reports/turbmom_ops/b1d/held_rulings.json     # no ruling
 ```
 
-If the log line does not print "wall logs read", stop.
+If the log line does not print "wall logs read", stop. Then put the permission file in place (above).
 
 **Solve**, one line a machine (one machine: leave out `--machine`, and there is nothing to merge):
 
 ```
-python3 tools/b1d_run_rows.py start --model sa kw --wall-only --machine 1/2 --jobs 4 --out ../b1d-run/m1 --wall-root ../b1d-wall --run-rows
-python3 tools/b1d_run_rows.py start --model sa kw --wall-only --machine 2/2 --jobs 4 --out ../b1d-run/m2 --wall-root ../b1d-wall --run-rows
+python3 tools/b1d_run_rows.py start --model sa kw --wall-only --machine 1/2 --jobs 4 --out ../b1d-run/m1 --wall-root ../b1d-wall --repeat-of 110057307d49 --reason "solved by accident before the scored run" --run-rows
+python3 tools/b1d_run_rows.py start --model sa kw --wall-only --machine 2/2 --jobs 4 --out ../b1d-run/m2 --wall-root ../b1d-wall --repeat-of 110057307d49 --reason "solved by accident before the scored run" --run-rows
 ```
+
+`--repeat-of` and `--reason` declare that some of these rows were solved once before, by accident; the published file
+lists them as solved more than once and says so at the top.
 
 - **Progress:** `tail -n 3 ../b1d-run/m1/shard*.log`. A shard is finished when its log ends `DONE exit 0`;
   `DONE exit 1`: a part failed, and the lines above say which and why.
@@ -181,6 +201,10 @@ converged solve. A row above 1e-5 is **held**, whatever its status: no score for
 such word, so the adapter leaves the row out of the answers and the published file names it, with no value of it shown.
 
 The rule covers every wall row, version 1's included.
+
+**Sink flow, a second reason to hold.** Where a case's records list failed check solves and H and Re_theta were accepted
+on different grids, both rows are held ("ambient solves of an earlier pass not in the correction test"): the wall solver
+can miss a solve in that test. The judge may rule either way.
 
 **The judge's blind file.** While rows are held the adapter writes `answers.json.held_blind.json`: row, flow, model,
 record sha256, corrections, shifts, grids, iteration flags, failed checks, attempts and labels; no value, centre, band or

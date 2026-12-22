@@ -1,0 +1,373 @@
+{
+ "_comment": "Off the rows: the wall solver's verification inputs with invented centres, for tools/b1d_offrow_run.py. No value here is a target.",
+ "rows": [
+  {
+   "row_id": "offrow.channel",
+   "family": "F1",
+   "flow": "channel",
+   "quantity": "Ub+",
+   "quantity_group": "channel.Ub",
+   "quantity_label": "U_b+ (bulk velocity in wall units)",
+   "value_centre": 18.0,
+   "row_source_value": 15.711028562965646,
+   "value_unit": "fraction of the centre",
+   "parameters": {},
+   "case_inputs": {
+    "Re_tau": 700
+   },
+   "source_file": "data/channel_dns/hoyas_jimenez_Re180.prof",
+   "primary_reference": {
+    "ref": "HJ2006",
+    "cite": "Hoyas & Jimenez 2006/2008 (Phys. Fluids 18, 011702; 20, 101511)",
+    "type": "DNS",
+    "dataset": "data/channel_dns/hoyas_jimenez_Re180.prof",
+    "value": 15.711028562965646,
+    "param": 186.33725,
+    "is_row_source": true,
+    "run": null
+   },
+   "other_references": {
+    "band_only_directories": [
+     "wall_budget_dns/channel_lee_moser"
+    ],
+    "matched_independent": [],
+    "nearest_non_matching": [
+     {
+      "ref": "LM2015",
+      "param": 1000.512,
+      "value": 19.919375000930216,
+      "distance": 4.3694
+     },
+     {
+      "ref": "LM2015",
+      "param": 5185.897,
+      "value": 24.077301589562815,
+      "distance": 26.8307
+     }
+    ]
+   },
+   "wi_source": "none",
+   "w_i": 0.0,
+   "w_ii": 0.008542266726053864,
+   "w_iii": 0.005,
+   "w_c": 0.0,
+   "w": 0.008542266726053864,
+   "w_set": "w_ii",
+   "w_i_note": "Hoyas & Jimenez 2008, Phys. Fluids 20, 101511, 101511-3: \"[budgets only] the statistical uncertainty ranges from 4%-5% for B11 and BK, to 1%-2% for the other three budgets. Nothing is stated for the mean velocity.\"",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
+   "t2": [
+    {
+     "wall": "wall",
+     "delta": "half-height h",
+     "log": {
+      "n": 0,
+      "skipped": "fewer than 5 points in the log window"
+     },
+     "outer": {
+      "n": 32,
+      "y_over_delta": [
+       0.150798,
+       0.16853,
+       0.187153,
+       0.206647,
+       0.22699,
+       0.24816,
+       0.270136,
+       0.292893,
+       0.316408,
+       0.340654,
+       0.365607,
+       0.391239,
+       0.417522,
+       0.44443,
+       0.471932,
+       0.5,
+       0.528603,
+       0.557711,
+       0.587293,
+       0.617317,
+       0.64775,
+       0.678561,
+       0.709715,
+       0.741181,
+       0.772924,
+       0.80491,
+       0.837105,
+       0.869474,
+       0.901983,
+       0.934597,
+       0.967281,
+       1.0
+      ],
+      "y_plus": [
+       28.0993,
+       31.4035,
+       34.8736,
+       38.506,
+       42.2966,
+       46.2415,
+       50.3364,
+       54.5769,
+       58.9585,
+       63.4766,
+       68.1262,
+       72.9023,
+       77.8,
+       82.8138,
+       87.9385,
+       93.1686,
+       98.4985,
+       103.922,
+       109.435,
+       115.029,
+       120.7,
+       126.441,
+       132.246,
+       138.11,
+       144.024,
+       149.985,
+       155.984,
+       162.015,
+       168.073,
+       174.15,
+       180.24,
+       186.337
+      ]
+     }
+    }
+   ],
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "channel_dns",
+    "n_files": 68
+   },
+   "notes": [
+    "U_b+ = trapezoid integral of U+ over y/h in [0, 1] of the committed profile"
+   ],
+   "band_flags": []
+  },
+  {
+   "row_id": "offrow.couette",
+   "family": "F2",
+   "flow": "couette",
+   "quantity": "Cf",
+   "quantity_group": "couette.Cf",
+   "quantity_label": "C_f = 2 tau_w/(rho u_c^2)",
+   "value_centre": 0.005,
+   "row_source_value": 0.006455931123350091,
+   "value_unit": "fraction of the centre",
+   "parameters": {},
+   "case_inputs": {
+    "Re_c": 15000
+   },
+   "source_file": "data/couette_dns/coue171.dat",
+   "primary_reference": {
+    "ref": "P2014",
+    "cite": "Pirozzoli, Bernardini & Orlandi 2014 (J. Fluid Mech. 758, 327)",
+    "type": "DNS",
+    "dataset": "data/couette_dns/coue171.dat",
+    "value": 0.006455931123350091,
+    "param": 170.4466092609367,
+    "is_row_source": true,
+    "run": null
+   },
+   "other_references": {
+    "band_only_directories": [
+     "couette_dns_lee_moser2018"
+    ],
+    "matched_independent": [],
+    "nearest_non_matching": [
+     {
+      "ref": "LM2018",
+      "param": 501.37,
+      "value": 0.005027395941203089,
+      "distance": 1.9415
+     },
+     {
+      "ref": "LM2018",
+      "param": 502.635,
+      "value": 0.0050527981501585955,
+      "distance": 1.9489
+     }
+    ]
+   },
+   "wi_source": "none",
+   "w_i": 0.0,
+   "w_ii": 0.0,
+   "w_iii": 0.01,
+   "w_c": 0.0,
+   "w": 0.01,
+   "w_set": "w_iii",
+   "w_i_note": "Pirozzoli, Bernardini & Orlandi 2014, J. Fluid Mech. 758, 327, 329: \"[variances only] the running average of the streamwise velocity variance ranges within a band of no more that 1% with respect to its final value. Nothing is stated for U or C_f.\"",
+   "flag_non_discriminating": false,
+   "digitisation_flag": null,
+   "t2": [
+    {
+     "wall": "wall (folded half channel)",
+     "delta": "half-height h",
+     "log": {
+      "n": 0,
+      "skipped": "fewer than 5 points in the log window"
+     },
+     "outer": {
+      "n": 65,
+      "y_over_delta": [
+       0.150131,
+       0.156648,
+       0.163371,
+       0.170301,
+       0.177443,
+       0.184799,
+       0.192371,
+       0.200164,
+       0.208177,
+       0.216415,
+       0.22488,
+       0.233572,
+       0.242495,
+       0.251649,
+       0.261036,
+       0.270658,
+       0.280515,
+       0.290608,
+       0.300938,
+       0.311505,
+       0.322309,
+       0.333351,
+       0.34463,
+       0.356145,
+       0.367896,
+       0.379881,
+       0.3921,
+       0.404551,
+       0.417232,
+       0.430141,
+       0.443275,
+       0.456633,
+       0.47021,
+       0.484005,
+       0.498014,
+       0.512233,
+       0.526658,
+       0.541285,
+       0.55611,
+       0.571128,
+       0.586335,
+       0.601724,
+       0.61729,
+       0.633029,
+       0.648933,
+       0.664998,
+       0.681217,
+       0.697582,
+       0.714088,
+       0.730727,
+       0.747493,
+       0.764378,
+       0.781374,
+       0.798475,
+       0.815672,
+       0.832957,
+       0.850323,
+       0.86776,
+       0.885263,
+       0.902819,
+       0.920424,
+       0.938067,
+       0.955741,
+       0.973436,
+       0.991144
+      ],
+      "y_plus": [
+       25.5893,
+       26.7002,
+       27.8459,
+       29.0272,
+       30.2445,
+       31.4983,
+       32.7891,
+       34.1172,
+       35.4831,
+       36.8873,
+       38.33,
+       39.8116,
+       41.3324,
+       42.8927,
+       44.4928,
+       46.1327,
+       47.8128,
+       49.5331,
+       51.2938,
+       53.095,
+       54.9365,
+       56.8186,
+       58.741,
+       60.7037,
+       62.7066,
+       64.7495,
+       66.8322,
+       68.9544,
+       71.1158,
+       73.316,
+       75.5547,
+       77.8315,
+       80.1458,
+       82.4971,
+       84.8848,
+       87.3084,
+       89.7671,
+       92.2603,
+       94.7871,
+       97.3469,
+       99.9387,
+       102.562,
+       105.215,
+       107.898,
+       110.609,
+       113.347,
+       116.111,
+       118.9,
+       121.714,
+       124.55,
+       127.408,
+       130.286,
+       133.183,
+       136.097,
+       139.029,
+       141.975,
+       144.935,
+       147.907,
+       150.89,
+       153.882,
+       156.883,
+       159.89,
+       162.903,
+       165.919,
+       168.937
+      ]
+     }
+    }
+   ],
+   "cal": {
+    "S-A": "source not read",
+    "k-omega-2006": "not named in source read (source cited)",
+    "SST": "source not read"
+   },
+   "seen": {
+    "seen": true,
+    "directory": "couette_dns",
+    "n_files": 39
+   },
+   "notes": [
+    "C_f = 2/u_c+^2, u_c+ = linear extrapolation of the last four rows to y/h = 1 (data README, target-definition check)"
+   ],
+   "band_flags": []
+  }
+ ]
+}

@@ -19,6 +19,12 @@ import test_b1d_adapter as T  # noqa: E402
 
 ROWS = S.load_rows()
 V1 = A.V1_META["column"]
+
+
+@pytest.fixture(autouse=True)
+def no_solve_needs_permission_here(monkeypatch):
+    """stand-in solvers and rows with no form; the permission has tests/test_b1d_guard.py."""
+    monkeypatch.setattr(RR, "require_permission", lambda *a: None)
 GOLDEN_ANSWERS = "88deade906d8d6acbe7cb79f3ff5b89ba29328a866d61ac81af08c7a208deb55"
 invented_checkouts = T.invented_checkouts                    # autouse: the invented roots are not git checkouts
 GOLDEN_RECORDS = "aa3599038aa1842414921df164a3b7e12b7aa670f5df89928f7ec3c564494b98"

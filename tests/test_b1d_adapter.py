@@ -26,11 +26,19 @@ SCORED = [r for r, row in ROWS.items() if row["scored"]]
 F4 = ["injection.Cf_blown", "injection.Cf_suction"]
 JET = "free_shear.S.plane_jet"
 ANNULUS = "annulus_axial.Cf_i.alpha0.5"
+FIRST = next(r for r in SCORED if ROWS[r]["flow"] == "channel" and ROWS[r]["quantity"] == "Ub+")
+SINK = next(r for r in SCORED if ROWS[r]["flow"] == "sink_flow")
 WALL_ROOT = Path(os.environ.get("B1D_WALL_ROOT", ROOT))
 FREE_ROOT = Path(os.environ.get("B1D_FREE_ROOT", ROOT))
 
 
 # ------------------------------------------------------------------------------------------------------ invented input
+
+@pytest.fixture(autouse=True)
+def no_solve_needs_permission_here(monkeypatch):
+    """the runner tests here put stand-in solvers under frozen row names; the permission has tests/test_b1d_guard.py."""
+    monkeypatch.setattr(R, "require_permission", lambda *a: None)
+
 
 @pytest.fixture(autouse=True)
 def invented_checkouts(monkeypatch):
@@ -179,8 +187,9 @@ def make(tmp_path, changes=None, models=("sa",), drop=(), bare=False):
 
 def run(tmp_path, root, out, models=("sa",)):
     ans = tmp_path / "answers.json"
+    (tmp_path / "empty.jsonl").touch()                # not the repository's run list, which holds real runs
     code = A.main(["--records", str(out), "--model", *models, "--wall-root", str(root), "--free-root", str(root),
-                   "-o", str(ans)])
+                   "--ledger", str(tmp_path / "empty.jsonl"), "-o", str(ans)])
     return code, ans
 
 
@@ -1181,6 +1190,51 @@ def test_s_a_and_k_omega_are_published_together_and_every_call_is_listed(tmp_pat
     import b1d_publish as P
     assert P.main([str(ans), "--run", str(tmp_path), "--publish-log", str(tmp_path / "no"), "-o",
                    str(tmp_path / "y.md")]) == 2 and not (tmp_path / "no").exists()
+
+
+def test_the_accidental_run_shows_as_an_earlier_solve_with_one_sentence_at_the_top(tmp_path, capsys,
+                                                                             one_model_may_be_published):
+    listed = (ROOT / A.RUN_LIST).read_text().splitlines()
+    imported = [x for x in listed if A.ACCIDENT in x]
+    assert len(imported) == 52
+    root, out = make(tmp_path)
+    mine = [dict(event="written", model=json.loads(p.read_text())["model"], rows=list(json.loads(p.read_text())["rows"]),
+                 out="official", time="later", record_sha256=sha(p), repeat_of=A.ACCIDENT, reason="scored run")
+            for p in out.glob("*.json")]
+    (tmp_path / "list.jsonl").write_text("\n".join(imported + [json.dumps(e) for e in mine]) + "\n")
+    ans = tmp_path / "answers.json"
+    assert A.main(["--records", str(out), "--model", "sa", "--wall-root", str(root), "--free-root", str(root),
+                   "--ledger", str(tmp_path / "list.jsonl"), "-o", str(ans)]) == 0
+    text = publish(tmp_path, ans)
+    head = text[:text.index("\n# B1D scores")]
+    assert f"by accident (run {A.ACCIDENT};" in "".join(head.split("\n")[:9])
+    assert f"- {FIRST} [S-A], record used" in head and f"run {A.ACCIDENT} at" in head
+
+
+def test_sink_rows_with_a_failed_check_and_different_accepted_grids_are_held(tmp_path, capsys):
+    pair = sorted(r for r in SCORED if ROWS[r]["flow"] == "sink_flow"
+                  and ROWS[r]["case_inputs"]["K"] == ROWS[SINK]["case_inputs"]["K"])
+    assert {ROWS[r]["quantity"] for r in pair} == {"Re_theta", "H"}
+    later = record_row(pair[1], failed_checks=["start 1: ambient step 2 failed to iterate at 200 intervals"])
+    for t in later["solves"]["main"]["starts"]:
+        t["grids"] = [800, 1600]
+    first = record_row(pair[0], failed_checks=list(later["failed_checks"]))
+    for failed, grids_differ, held in ((True, True, True), (False, True, False), (True, False, False)):
+        a, b = json.loads(json.dumps(first)), json.loads(json.dumps(later))
+        if not failed:
+            a["failed_checks"], b["failed_checks"] = [], []
+        if not grids_differ:
+            for t, u in zip(b["solves"]["main"]["starts"], a["solves"]["main"]["starts"]):
+                t["grids"] = u["grids"]
+        records = {(pair[0], "sa"): (a, {}, "x"), (pair[1], "sa"): (b, {}, "y")}
+        got = A.held_rows(records, ROWS)
+        assert got == ({(r, "sa"): {"main": A.AMBIENT_HELD} for r in pair} if held else {}), (failed, grids_differ)
+        assert not held or A.AMBIENT_HELD in A.held_notes(got)
+    rulings = {(r, "sa", "main"): dict(row=r, model="sa", solve="main", record_sha256=h, ruling="accept", report="x")
+               for r, h in ((pair[0], "x"), (pair[1], "y"))}
+    records = {(pair[0], "sa"): (dict(first, newton_shift={"main": 0.0}), {}, "x"),
+               (pair[1], "sa"): (dict(later, newton_shift={"main": 0.0}), {}, "y")}
+    assert A.ruled(records, ROWS, rulings)[1] == {}                        # the judge releases it
 
 
 def test_start_takes_the_models_to_solve_and_has_no_default(tmp_path, monkeypatch):

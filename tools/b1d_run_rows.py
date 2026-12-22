@@ -9,7 +9,8 @@
     python tools/b1d_run_rows.py merge --out ALL DIR1 DIR2 DIR3                              # records and run lists
     python tools/b1d_run_rows.py plan --v1;  start --v1 --out DIR --run-rows                 # version 1 of our rule
 
-`--run-rows` is required by every command that solves rows.  One part is one case (or one free-shear row) with one
+`--run-rows` is required by every command that solves rows, and a frozen row is solved only with the permission of
+the launch (require_permission).  One part is one case (or one free-shear row) with one
 model, both starts; its record is written whole or not at all, and a part with a record is not solved again, so a
 resumed run ends with the same files.  Nothing here compares a solution with a centre or a band: a row's centre and
 band enter only the starting friction velocity and the step-2 limit, as SPEC section 4 names.  By default S-A,
@@ -91,6 +92,56 @@ def provenance(root, solver):
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True,
                             check=True).stdout.strip()
     return dict(commit=commit, script="tools/b1d_run_rows.py", source_sha256=hashes, tool_sha256=tools)
+
+
+# ----------------------------------------------------------------------------------------------- frozen rows: permission
+
+FROZEN = ROOT / "reports" / "turbmom_ops" / "b1d" / "frozen_inputs.json"
+PERMISSION = "~/.b1d_scored_run.json"        # on the machine, outside every checkout; B1D_SCORED_RUN names another
+ALIASES = {"Re_D": "Re_b"}                   # one quantity under two names (pipe)
+
+
+def is_frozen(rid, row):
+    """is what would be solved for this row what a frozen row has?  By content: the inputs the solver reads, whatever
+    file or row name they come from."""
+    frozen = json.loads(FROZEN.read_text(encoding="utf-8"))
+    if row["family"] == "F7":
+        return rid.split(".")[-1] in frozen["free"]
+    named = lambda d: {ALIASES.get(k, k): v for k, v in d.items() if k != "note"}
+    if str(row.get("quantity_group", "")).endswith("dU_trans"):
+        given = named(row.get("parameters") or {})
+    else:
+        given = named(row.get("case_inputs") or {})
+    return any(f["flow"] == row["flow"] and all(k in given and given[k] == v for k, v in named(f["inputs"]).items())
+               for f in frozen["wall"])
+
+
+def require_permission(args, models, ids, rows):
+    """refuse to solve a frozen row unless the permission of the launch is on this machine and names this checkout,
+    its commit, the models and the output directory.  It is not a file of the repository, so no clone carries it, and
+    it names one checkout, so it does not work in another."""
+    if not any(is_frozen(rid, rows[rid]) for rid in ids):
+        return
+    refuse = lambda why: SystemExit(f"refused: frozen rows are not solved without the permission of the launch ({why})")
+    path = Path(os.environ.get("B1D_SCORED_RUN") or PERMISSION).expanduser().resolve()
+    if path.is_relative_to(ROOT.resolve()):
+        raise refuse("it must lie outside the repository")
+    try:
+        given = json.loads(path.read_text(encoding="utf-8"))
+        repo, commit = Path(given["repo"]).resolve(), given["commit"]
+        allowed, outs = set(given["models"]), given["out"]
+        outs = {Path(x).resolve() for x in ([outs] if isinstance(outs, str) else outs)}
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise refuse(f"{path.name}: {type(e).__name__}") from None
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if repo != ROOT.resolve():
+        raise refuse("it names another checkout")
+    if not head or commit != head:
+        raise refuse("it names another commit")
+    if not set(models) <= allowed:
+        raise refuse("it does not name these models")
+    if Path(args.out).resolve() not in outs:
+        raise refuse("it does not name this output directory")
 
 
 # ---------------------------------------------------------------------------------------------------------------- runs list
@@ -433,6 +484,8 @@ def run_part(args, solver, model, index):
     """one part: refused if its rows were solved before under another --out (unless that run is named and the reason
     given), listed in the run list when it starts and when it ends, and written only if nothing went wrong."""
     lists = [Path(args.out) / "runs.jsonl", ledger_of(getattr(args, "ledger", None))]
+    rows = S.load_rows()
+    require_permission(args, [model], part_rows(args, solver, model, index, rows), rows)     # every route solves here
     lock = Path(args.out) / "running" / f"{model}_{solver}_{index:03d}.lock"
     lock.parent.mkdir(parents=True, exist_ok=True)
     with open(lock, "ab") as held:                             # released by the system when the process ends
@@ -589,7 +642,9 @@ def run_shard(args):
     k, n = (int(x) for x in args.shard.split("/"))
     if not 1 <= k <= n <= MAX_JOBS:
         raise SystemExit(f"--shard k/n with n <= {MAX_JOBS}")
-    failed = []
+    failed, rows = [], S.load_rows()
+    for model, solver, index in shard_parts(args, k, n):          # nothing is launched that would be refused
+        require_permission(args, [model], part_rows(args, solver, model, index, rows), rows)
     for model, solver, index in shard_parts(args, k, n):
         if part_path(args.out, model, solver, index).exists():
             continue
@@ -632,6 +687,9 @@ def start(args):
         raise SystemExit(f"--jobs 1 to {MAX_JOBS}")
     out = Path(args.out).resolve()
     ledger = ledger_of(args.ledger).resolve()
+    rows = S.load_rows()
+    for model, solver, index in all_parts(args):                  # nothing is launched that would be refused
+        require_permission(args, [model], part_rows(args, solver, model, index, rows), rows)
     print(f"run {out_id(out)} ({out})")
     for k in range(1, args.jobs + 1):
         name, log = shard_log(args, out, k)

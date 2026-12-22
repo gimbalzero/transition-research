@@ -36,6 +36,8 @@ DOC_TOOLS = ("tools/b1d_adapter.py", "tools/b1d_publish.py")   # hashed into the
 RUN_LIST = "reports/turbmom_ops/b1d/runs.jsonl"                    # append-only; committed with the results
 RULINGS = ROOT / "reports" / "turbmom_ops" / "b1d" / "held_rulings.json"
 N_MAX = 25600
+AMBIENT_HELD = "ambient solves of an earlier pass not in the correction test"
+ACCIDENT = "110057307d49"       # the run that solved frozen rows by mistake before the scored run; its lines are listed
 # Optional row-record fields the frozen scorer has no place for.  They are printed beside the answers, never put in them.
 BESIDE_KEYS = ("finer_grids",        # {solve: [per start {start, grids, values (None: failed), labels}]}
                "gap_mean",           # curved channel: the value with the plain gap mean as u_b
@@ -504,6 +506,29 @@ def finer_notes(records, held=(), checks=True):
     return "".join(x + "\n" for x in ["Grid values and labels (SPEC section 4):", *lines]) if lines else ""
 
 
+def ambient_held(records, rows):
+    """the sink-flow rows the judge reads first: failed check solves listed, and H and Re_theta of one case accepted on
+    different grids.  The wall solver can then miss a solve in its correction test."""
+    cases = {}
+    for (rid, model), entry in records.items():
+        if rows[rid]["flow"] == "sink_flow":
+            cases.setdefault((model, rows[rid]["case_inputs"]["K"]), []).append((rid, entry[0]))
+    out = []
+    for (model, _), found in cases.items():
+        try:
+            grids = [[t.get("grids") for t in r["solves"]["main"]["starts"]] for _, r in found]
+            differ = any(a and b and a != b for other in grids[1:] for a, b in zip(grids[0], other))
+            if differ and any(r.get("failed_checks") for _, r in found):
+                out += [(rid, model) for rid, _ in found]
+        except (AttributeError, KeyError, TypeError) as e:
+            raise AdapterError(f"{found[0][0]} [{model}]: malformed record ({type(e).__name__}: {e})") from None
+    return out
+
+
+def shown(correction):
+    return correction if isinstance(correction, str) else format(correction, ".3g")
+
+
 def held_rows(records, rows):
     """{(row_id, model): {solve: correction}} of the wall rows, of every model and version 1, with a solve above
     HELD_ABOVE (SPEC section 4, "Held").  A converged version 1 wall solve without its correction and shift is
@@ -528,6 +553,8 @@ def held_rows(records, rows):
             raise AdapterError(f"{rid} [{model}]: malformed record ({type(e).__name__}: {e})") from None
         if high:
             out[rid, model] = high
+    for key in ambient_held(records, rows):
+        out.setdefault(key, {})["main"] = out.get(key, {}).get("main", AMBIENT_HELD)
     return out
 
 
@@ -537,7 +564,7 @@ def held_notes(held):
     lines = [f"HELD: {len(held)} rows with a wall solve whose Newton correction is above {HELD_ABOVE:g}. They are neither "
              "pass nor fail until the judge has read them; the answers leave them out, so the tables show \"not run\" "
              "and withhold their families."]
-    lines += [f"- {rid} [{model}] held: " + ", ".join(f"{n} correction {v:.3g}" for n, v in high.items())
+    lines += [f"- {rid} [{model}] held: " + ", ".join(f"{n} correction {shown(v)}" for n, v in high.items())
               for (rid, model), high in sorted(held.items())]
     return "".join(x + "\n" for x in lines)
 
@@ -587,7 +614,7 @@ def ruled(records, rows, rulings):
         for name, r in verdicts.items():
             shift = record["newton_shift"][name]
             accept = shift != "inf" and shift < SHIFT_ACCEPTED
-            if (r["ruling"] == "accept") != accept:            # SPEC section 4 leaves the judge no choice here
+            if high[name] != AMBIENT_HELD and (r["ruling"] == "accept") != accept:            # SPEC section 4 leaves the judge no choice here
                 raise AdapterError(f"ruling on {rid} [{model}] {name}: {r['ruling']!r}, but the recorded shift is "
                                    f"{shift} of the step-2 limit (accept below {SHIFT_ACCEPTED})")
             applied.append(dict(r, correction=str(high[name]), shift=str(shift)))
@@ -1020,7 +1047,7 @@ def publish_notes(records, rows, args_models, wall_only, still, applied, events,
     """what the publish step puts above the scorer's tables (tools/b1d_publish.py)."""
     column = lambda m: (V1_META if m == V1 else MODELS[m])["column"]
     held = [dict(row=rid, column=column(m), model=m, record_sha256=records[rid, m][2],
-                 corrections={n: str(v) if not math.isfinite(v) else v for n, v in high.items()})
+                 corrections={n: str(v) if isinstance(v, str) or not math.isfinite(v) else v for n, v in high.items()})
             for (rid, m), high in sorted(still.items())]
     labels = [f"{rid} [{column(m)}] {name} start {f['start']}: {'; '.join(f['labels'])}"
               for (rid, m), (r, *_) in sorted(records.items()) if (rid, m) not in still
