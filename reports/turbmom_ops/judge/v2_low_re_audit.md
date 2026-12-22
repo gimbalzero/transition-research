@@ -66,3 +66,37 @@ MAY NOT CLAIM: a fading fall above 180 as a design target ("stays near the wall 
 
 NOT CHECKED: channels 109 and 150 (data not committed); plane Couette flow, left unopened because it is the page's own untested refutation; source error bars. For Hoyas & Jimenez and channel 4179 I differentiated U myself, so their y+ 5 values are less certain. No scores file or injection/suction data opened. Worktree removed.
 
+
+
+---
+
+JUDGE REPORT  mode=AUDIT  item=V2 pipe against channel at equal stress  commit=2a4bc468
+VERDICT: item 1 UPHELD WITH LIMITS; item 2 UPHELD. Both outputs reproduce exactly.
+
+1. PIPE AGAINST CHANNEL
+- **The logic holds.** With equal stress and one solution, S + l²S² = τ̂ gives both flows the same S and l.
+- **limits. The one-solution condition carries it.** Checked on given data, with dU/dy as input, the statement fails: l = sqrt(τ̂-S)/S is exact in both flows. It binds only a rule solved for its own dU/dy.
+- **limits. The size is 4 to 8%, not "6 to 7%".** Two committed sources were omitted. Mean over y+ 5 to 40, %:
+
+  | Pipe | Lee & Moser | Bernardini | Hoyas & Jimenez (186) |
+  |---|---|---|---|
+  | El Khoury | 7.1 | 6.0 | 8.2 |
+  | Xiao | 7.2 | 6.1 | 8.2 |
+  | Pirozzoli 2021 | 5.0 | 3.9 | 6.1 |
+
+- **Resolved in sign at every height:** all nine pairs, at least 2.2%. The nearest pipe and channel stay 2.2 to 5.3% apart; codes for one geometry differ by up to 4.7%. The size at one height isn't resolved.
+- **limits. "Four codes" overstates independence.** Xiao, Pirozzoli and Bernardini are one group; the two pipes share a solver.
+- **Re_tau mismatch:** at most 0.3 points for the page's pairs, 0.6 for 186.
+- **Derivatives and averaging:** the stress table instead of the balance moves l by at most 2.1%, usually under 0.7%. Neither removes the difference.
+- **Pressure gradient:** rightly excluded in the conditions. But v2_wall_layer_shape.md section 6 says the rule "must contain the radius, or something carried across the layer", dropping that exception and the one-solution condition.
+- **limits. As a requirement:** it is shown only near Re_tau 181. A rule without geometry could still miss each flow by only 2 to 4% in length, so it can't be exact in both, but this doesn't show it fails a row. Rules using bulk or centreline velocity, or a Laplacian of U, aren't covered.
+
+MAY CLAIM: "Near Re_tau 181 the mixing length over y+ 5 to 40 is about 4 to 8% shorter in a pipe than in a channel at equal stress. A rule with one solution that uses only wall distance, viscosity, half-width, stress and wall-normal derivatives of U can't be exact in both."
+
+2. ENERGY READING
+- **Line applied as committed.** The only script change is the residual's sign.
+- I ran the 3208e99 version: X, E and the outcome at each kappa are identical, and it also ends "undecided".
+- **"Undecided" is right:** E/X is 0.38 at both Re_tau, between 1/4 and 1/2. The flip with kappa independently requires it.
+
+NOT CHECKED: domain-length effects; the sources' own statistical errors; the "could transport explain the pipe" paragraph. No scores file or injection/suction data opened. Worktree removed.
+
