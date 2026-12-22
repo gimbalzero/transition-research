@@ -781,8 +781,8 @@ def build_compressible():
 
 def build_sink():
     import csv
-    rows = list(csv.DictReader((DATA / "sink_flow_spalart1986" / "targets.csv").read_text().splitlines()))
-    # stated uncertainty: README: K=2.75e-6 R_theta digitised (about 2%); H digitised about 0.01
+    rows = list(csv.DictReader((DATA / "sink_flow_spalart1986" / "targets_b1d.csv").read_text().splitlines()))
+    # centres read again on 2026-12-22 (SPEC section 12); targets.csv keeps the values Result 86 used
     for qid, qty, lab in (("sink_flow.Re_theta", "Re_theta", "R_theta"), ("sink_flow.H", "H", "shape factor H")):
         cs = []
         for i, r in enumerate(rows):
@@ -790,12 +790,18 @@ def build_sink():
             val = float(r["Re_theta"] if qty == "Re_theta" else r["H"])
             unc = None
             if qty == "Re_theta" and "Fig." in r["source_Re_theta"]:
-                unc = "our digitisation of Fig. 1 (log axis): about 2% (data README); a flag, not w_i (amendment 2, A2.5)"
+                unc = "our digitisation of Fig. 1 (log axis): +-4, about 1% (targets_b1d.csv); a flag, not w_i (amendment 2, A2.5)"
             if qty == "H":
-                unc = "our digitisation of Fig. 2: about 0.01 in H (data README); a flag, not w_i (amendment 2, A2.5)"
+                unc = "our digitisation of Fig. 2: +-0.005 in H (targets_b1d.csv); a flag, not w_i (amendment 2, A2.5)"
+            wc = 0.0
+            if qty == "H" and r["beta_printed"]:
+                # the text's beta = -H/(1+H), printed to two digits: distance of the centre from the rounding interval
+                b = [abs(float(r["beta_printed"])) + d for d in (-0.005, 0.005)]
+                lo, hi = (x / (1 - x) for x in b)
+                wc = max(lo - val, val - hi, 0.0) / val
             cs.append(mk(id=f"{qid}.K{K:g}", flow="sink_flow", qid=qid, qty=qty, ref="Sp1986", value=val, order=i, pm=None, p=K,
                          params=dict(K=K), inputs=dict(K=K, note="constant acceleration parameter K = nu (dU_e/dx)/U_e^2; C_f dropped (derived from R_theta and H in the source)"),
-                         src="data/sink_flow_spalart1986/targets.csv", digit_flag=unc, t2=lambda: no_t2("integral data only (targets.csv)"),
+                         src="data/sink_flow_spalart1986/targets_b1d.csv", digit_flag=unc, w_c=wc, t2=lambda: no_t2("integral data only (targets_b1d.csv)"),
                          notes=[f"source: {r['source_Re_theta'] if qty == 'Re_theta' else r['source_H']}"]))
         add_group("sink_flow", qid, qty, lab, cs)
 
@@ -1102,7 +1108,7 @@ def build_doc():
                                               band_only_directories=FLOWS[r["flow"]]["band_only"], quantities={}))
         f["quantities"].setdefault(r["quantity_group"], []).append(r["row_id"])
     doc = dict(
-        version="B1D rows, 2026-12-21, bands as judged (judge/b1d_spec_draft4_gate.md)",
+        version="B1D rows, 2026-12-22, bands as judged (judge/b1d_spec_draft4_gate.md), sink flow amended (SPEC section 12)",
         design=DESIGN,
         scope_out=["F7 free shear: no rows (own gated plan)", "F5 transitional roughness: no rows (own gated plan)",
                    "F9 homogeneous shear etc.: reported, not rows"],

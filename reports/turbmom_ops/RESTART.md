@@ -18,8 +18,8 @@ Last rewritten 2026-12-22.
 
 ## Next, in order
 
-0. Sink-flow bands: Jones & Launder 1972 added on the owner's approval; judge: FROZEN WITH LIMITS. Open for the owner: four
-   sink-flow centres are 1 to 2% high, confirmed by the judge (b1d/bands_notes.md). The three H rows wait for that.
+0. Sink flow: Jones & Launder added to the bands (judge: FROZEN WITH LIMITS); then four centres corrected on the owner's
+   approval (b1d/SPEC.md section 12). The judge checks the centres before any sink row is scored.
 1. The solver fix and its sweep; the judge again, with the five solver details added to SPEC section 4 on 2026-12-22;
    then the adapter from solver to scoring script.
 2. S-A, k-ω 2006 and SST are scored on B1D.

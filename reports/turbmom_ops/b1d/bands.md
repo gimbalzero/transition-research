@@ -178,7 +178,7 @@ Columns: a = the primary source (kind: full, partial = sampling only, none, not 
 | sink_flow.Re_theta.K1.5e-06 | none | 1.46% | 0.73% | - | 3% | **3%** | floor | - |
 | sink_flow.Re_theta.K2.5e-06 | none | 17.9% | 8.94% | - | 3% | **17.9%** | b | - |
 | sink_flow.Re_theta.K2.75e-06 | none | - | - | - | 3% | **3%** | floor | - |
-| sink_flow.H.K1.5e-06 | none | 0.68% | 0.34% | - | 1% | **1%** | floor | - |
+| sink_flow.H.K1.5e-06 | none | 0.68% | 0.34% | 0.66% | 1% | **1%** | floor | - |
 | sink_flow.H.K2.5e-06 | none | 1.32% | 0.66% | - | 1% | **1.32%** | b | - |
 | sink_flow.H.K2.75e-06 | none | - | - | - | 1% | **1%** | floor | - |
 
@@ -209,8 +209,8 @@ Columns: a = the primary source (kind: full, partial = sampling only, none, not 
 | couette.Cf.Re509 | Pirozzoli, Bernardini & Orlandi 2014 | 10133.4 (10000) | 0.00505552 | +1.38896e-05 = slope -0.001049 x ln(10000/10133.4) | 0.00506941 | 0.0050274 |
 | sink_flow.Re_theta.K1.5e-06 | Jones & Launder 1972 (read off figures 1 and 2 of Spalart 1986) | 1.5e-06 (1.5e-06) | 679.2 | centre x (1 -0.0146), cross against dot in the figure | 679.926 | 690 |
 | sink_flow.Re_theta.K2.5e-06 | Jones & Launder 1972 (read off figures 1 and 2 of Spalart 1986) | 2.5e-06 (2.5e-06) | 341.2 | centre x (1 -0.1787), cross against dot in the figure | 340.839 | 415 |
-| sink_flow.H.K1.5e-06 | Jones & Launder 1972 (read off figures 1 and 2 of Spalart 1986) | 1.5e-06 (1.5e-06) | 1.4277 | centre x (1 +0.0068), cross against dot in the figure | 1.44476 | 1.435 |
-| sink_flow.H.K2.5e-06 | Jones & Launder 1972 (read off figures 1 and 2 of Spalart 1986) | 2.5e-06 (2.5e-06) | 1.549 | centre x (1 +0.0132), cross against dot in the figure | 1.56438 | 1.544 |
+| sink_flow.H.K1.5e-06 | Jones & Launder 1972 (read off figures 1 and 2 of Spalart 1986) | 1.5e-06 (1.5e-06) | 1.4277 | centre x (1 +0.0068), cross against dot in the figure | 1.42865 | 1.419 |
+| sink_flow.H.K2.5e-06 | Jones & Launder 1972 (read off figures 1 and 2 of Spalart 1986) | 2.5e-06 (2.5e-06) | 1.549 | centre x (1 +0.0132), cross against dot in the figure | 1.5502 | 1.53 |
 
 ## Source wording
 

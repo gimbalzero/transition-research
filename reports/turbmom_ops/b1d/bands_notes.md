@@ -103,7 +103,7 @@ README already gave the difference.
 - Judge: FROZEN WITH LIMITS (`../judge/b1d_sink_bands_gate.md`). Its own readings of the four differences are -1.4%, -18.0%,
   +0.69% and +1.33%. The clause that keeps the floor is upheld. Jones & Launder's own paper has not been read.
 
-## Open: four sink-flow centres look 1 to 2% high (found 2026-12-22; nothing changed)
+## Four sink-flow centres were 1 to 2% high (found and corrected 2026-12-22; owner's approval)
 The centres that are our own readings of the two figures were read again with references inside the plot: for Re_theta the two
 dots whose values are in the text, for H the laminar line 2.07 at the same x. The first reproduces 690 and 415 within 0.1%.
 Against the axis ticks alone H comes out about 0.004 higher than against the line.
@@ -116,8 +116,7 @@ Against the axis ticks alone H comes out about 0.004 higher than against the lin
 | H, K 2.75e-6 | 1.553 | 1.538 | 1.0% | 1% |
 
 The data README had warned of about 2% in Re_theta (its reading gave 700 and 422 for 690 and 415) and 0.01 in H. An H error as
-large as the band can decide a row. Changing a centre needs the owner's approval.
-
+large as the band can decide a row. 
 **The judge's reading (2026-12-22) agrees**, and the paper has other routes to H:
 
 | Centre | Frozen | Judge's reading of the dot | Figure 4 edge velocity with Re_theta | Figure 3 profile integrated |
@@ -128,8 +127,12 @@ large as the band can decide a row. Changing a centre needs the owner's approval
 | H, K 2.75e-6 | 1.553 | 1.540 ± 0.005 | - | - |
 
 The text's beta = -0.58 at K 1.5e-6 gives H 1.381, anywhere from 1.353 to 1.410 once its rounding is allowed for. Part c would
-be 2.7% from the printed digits and 0.6% allowing for the rounding; SPEC does not say which, so that is part of the decision.
-The three H rows are not scored until it is made.
+be 2.7% from the printed digits and 0.6% allowing for the rounding; SPEC did not say which.
+
+**Decision (owner, 2026-12-22):** the judge's readings are the centres, 385, 1.419, 1.530 and 1.540, and the rounding of beta is
+allowed for, so the 1% floor stands at K 1.5e-6. They are in `data/sink_flow_spalart1986/targets_b1d.csv`; `targets.csv` keeps the
+values Result 86 was run against. Known results on these rows fail before and after: S-A's published H of 1.35 at K 1.5e-6
+(-5.9%, now -4.9%) and Result 86.
 
 ## Independent sources looked for in the second pass
 

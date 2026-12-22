@@ -107,6 +107,6 @@ compressible_pipe.Cf.P15C                                  a=0(none) b=- half=- 
 sink_flow.Re_theta.K1.5e-06                                a=0(none) b=0.0146 half=0.0073 c=0 band=0.03 floor 
 sink_flow.Re_theta.K2.5e-06                                a=0(none) b=0.1787 half=0.08935 c=0 band=0.1787 b 
 sink_flow.Re_theta.K2.75e-06                               a=0(none) b=- half=- c=0 band=0.03 floor 
-sink_flow.H.K1.5e-06                                       a=0(none) b=0.0068 half=0.0034 c=0 band=0.01 floor 
+sink_flow.H.K1.5e-06                                       a=0(none) b=0.0068 half=0.0034 c=0.00659721 band=0.01 floor 
 sink_flow.H.K2.5e-06                                       a=0(none) b=0.0132 half=0.0066 c=0 band=0.0132 b 
 sink_flow.H.K2.75e-06                                      a=0(none) b=- half=- c=0 band=0.01 floor 

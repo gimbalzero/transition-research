@@ -25,4 +25,6 @@ the J&L value as the spread.
 
 `digitized.csv` (2026-12-22): both figures read again at 600 dpi by `digitize_jones_launder.py` (usage in its header), with
 Jones & Launder's points: R_theta 679 and 341, H 1.428 and 1.549 at K = 1.5e-6 and 2.5e-6. It puts the DNS dots lower than
-`targets.csv` where that file was digitized: R_theta 385 at 2.75e-6, H 1.418, 1.529, 1.538. `targets.csv` is unchanged.
+`targets.csv` where that file was digitized: R_theta 385 at 2.75e-6, H 1.418, 1.529, 1.538. `targets.csv` is
+unchanged, because Result 86 used it. The B1D benchmark uses `targets_b1d.csv`, the judge's readings
+(`reports/turbmom_ops/judge/b1d_sink_bands_gate.md`), by the owner's decision of 2026-12-22.

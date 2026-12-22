@@ -25,7 +25,7 @@ no turbulence model has been run on any row; F7 and F5-transitional are not read
   Couette Re 509: centre 0.0050274 from LM2018 run R0500_100PI, the paper's main case (100 pi box) (row source 0.00505552); w 0.01 (w_iii)
   rows flagged non-discriminating (w > 25% of the centre, w a fraction): 0 of 108
   wi_source counts: {'none': 61, 'full': 14, 'partial': 8, 'not obtained': 25}
-  digitisation flags (not w_i): [('sink_flow.Re_theta.K2.75e-06', 'our digitisation of Fig. 1 (lo'), ('sink_flow.H.K1.5e-06', 'our digitisation of Fig. 2: ab'), ('sink_flow.H.K2.5e-06', 'our digitisation of Fig. 2: ab'), ('sink_flow.H.K2.75e-06', 'our digitisation of Fig. 2: ab')]
+  digitisation flags (not w_i): [('sink_flow.Re_theta.K2.75e-06', 'our digitisation of Fig. 1 (lo'), ('sink_flow.H.K1.5e-06', 'our digitisation of Fig. 2: +-'), ('sink_flow.H.K2.5e-06', 'our digitisation of Fig. 2: +-'), ('sink_flow.H.K2.75e-06', 'our digitisation of Fig. 2: +-')]
   sink flow w: [('5e-06', 'Re_theta', 0.03), ('5e-06', 'Re_theta', 0.1787), ('75e-06', 'Re_theta', 0.03), ('5e-06', 'H', 0.01), ('5e-06', 'H', 0.0132), ('75e-06', 'H', 0.01)]
   seen rows: 106 of 108 ; not seen: ['injection_suction']
 
@@ -282,12 +282,12 @@ compressible_pipe.Cf  [C_f (pipe)]  3 rows
 sink_flow.Re_theta  [R_theta]  3 rows
   sink_flow.Re_theta.K1.5e-06                                     690 w=0.03 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
   sink_flow.Re_theta.K2.5e-06                                     415 w=0.1787 (w_ii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
-  sink_flow.Re_theta.K2.75e-06                                    393 w=0.03 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
+  sink_flow.Re_theta.K2.75e-06                                    385 w=0.03 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
 
 sink_flow.H  [shape factor H]  3 rows
-  sink_flow.H.K1.5e-06                                          1.435 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
-  sink_flow.H.K2.5e-06                                          1.544 w=0.0132 (w_ii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
-  sink_flow.H.K2.75e-06                                         1.553 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
+  sink_flow.H.K1.5e-06                                          1.419 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
+  sink_flow.H.K2.5e-06                                           1.53 w=0.0132 (w_ii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
+  sink_flow.H.K2.75e-06                                          1.54 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
 
 == 5. Band summary ==
 w set: {'w_ii': 18, 'w_iii': 78, 'w_i': 6, 'w_c': 4, 'w_i_partial': 2}

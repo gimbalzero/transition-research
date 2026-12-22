@@ -15,7 +15,7 @@ OPEN = "open_channel.Ub.Re3009"                  # w = 0.003 relative: limit min
 BARROS = "rough_channel.dU_trans.barros_p05.pt06"  # centre 0.955, w = 0.15 U+: limit min(0.000955, 0.03) U+
 JET = "free_shear.S.plane_jet"
 SINK_RE = "sink_flow.Re_theta.K1.5e-06"          # centre 690, w = 0.03
-SINK_H = "sink_flow.H.K1.5e-06"                  # centre 1.435, w = 0.01
+SINK_H = "sink_flow.H.K1.5e-06"                  # centre 1.419, w = 0.01
 F4 = ["injection.Cf_blown", "injection.Cf_suction"]
 F7 = [JET, "free_shear.S.round_jet", "free_shear.S.plane_wake", "free_shear.S.mixing_r0",
       "free_shear.S.mixing_r06"]

@@ -1,5 +1,5 @@
 {
- "version": "B1D rows, 2026-12-21, bands as judged (judge/b1d_spec_draft4_gate.md)",
+ "version": "B1D rows, 2026-12-22, bands as judged (judge/b1d_spec_draft4_gate.md), sink flow amended (SPEC section 12)",
  "design": "reports/turbmom_ops/b1d/SPEC.md (thinning and floors from benchmark_1d_design.md @ 93ff30f and its amendment 1)",
  "scope_out": [
   "F7 free shear: no rows (own gated plan)",
@@ -33197,12 +33197,12 @@
     "K": 1.5e-06,
     "note": "constant acceleration parameter K = nu (dU_e/dx)/U_e^2; C_f dropped (derived from R_theta and H in the source)"
    },
-   "source_file": "data/sink_flow_spalart1986/targets.csv",
+   "source_file": "data/sink_flow_spalart1986/targets_b1d.csv",
    "primary_reference": {
     "ref": "Sp1986",
     "cite": "Spalart 1986 (J. Fluid Mech. 172, 307; NASA TM-88220)",
     "type": "DNS",
-    "dataset": "data/sink_flow_spalart1986/targets.csv",
+    "dataset": "data/sink_flow_spalart1986/targets_b1d.csv",
     "value": 690.0,
     "param": null,
     "is_row_source": true,
@@ -33225,7 +33225,7 @@
    "digitisation_flag": null,
    "t2": [
     {
-     "unavailable": "integral data only (targets.csv)"
+     "unavailable": "integral data only (targets_b1d.csv)"
     }
    ],
    "cal": {
@@ -33260,12 +33260,12 @@
     "K": 2.5e-06,
     "note": "constant acceleration parameter K = nu (dU_e/dx)/U_e^2; C_f dropped (derived from R_theta and H in the source)"
    },
-   "source_file": "data/sink_flow_spalart1986/targets.csv",
+   "source_file": "data/sink_flow_spalart1986/targets_b1d.csv",
    "primary_reference": {
     "ref": "Sp1986",
     "cite": "Spalart 1986 (J. Fluid Mech. 172, 307; NASA TM-88220)",
     "type": "DNS",
-    "dataset": "data/sink_flow_spalart1986/targets.csv",
+    "dataset": "data/sink_flow_spalart1986/targets_b1d.csv",
     "value": 415.0,
     "param": null,
     "is_row_source": true,
@@ -33288,7 +33288,7 @@
    "digitisation_flag": null,
    "t2": [
     {
-     "unavailable": "integral data only (targets.csv)"
+     "unavailable": "integral data only (targets_b1d.csv)"
     }
    ],
    "cal": {
@@ -33313,8 +33313,8 @@
    "quantity": "Re_theta",
    "quantity_group": "sink_flow.Re_theta",
    "quantity_label": "R_theta",
-   "value_centre": 393.0,
-   "row_source_value": 393.0,
+   "value_centre": 385.0,
+   "row_source_value": 385.0,
    "value_unit": "fraction of the centre",
    "parameters": {
     "K": 2.75e-06
@@ -33323,13 +33323,13 @@
     "K": 2.75e-06,
     "note": "constant acceleration parameter K = nu (dU_e/dx)/U_e^2; C_f dropped (derived from R_theta and H in the source)"
    },
-   "source_file": "data/sink_flow_spalart1986/targets.csv",
+   "source_file": "data/sink_flow_spalart1986/targets_b1d.csv",
    "primary_reference": {
     "ref": "Sp1986",
     "cite": "Spalart 1986 (J. Fluid Mech. 172, 307; NASA TM-88220)",
     "type": "DNS",
-    "dataset": "data/sink_flow_spalart1986/targets.csv",
-    "value": 393.0,
+    "dataset": "data/sink_flow_spalart1986/targets_b1d.csv",
+    "value": 385.0,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -33348,10 +33348,10 @@
    "w_set": "w_iii",
    "w_i_note": "Spalart 1986, NASA TM-88220, -: \"No uncertainty of R_theta or H is stated (text searched).\"",
    "flag_non_discriminating": false,
-   "digitisation_flag": "our digitisation of Fig. 1 (log axis): about 2% (data README); a flag, not w_i (amendment 2, A2.5)",
+   "digitisation_flag": "our digitisation of Fig. 1 (log axis): +-4, about 1% (targets_b1d.csv); a flag, not w_i (amendment 2, A2.5)",
    "t2": [
     {
-     "unavailable": "integral data only (targets.csv)"
+     "unavailable": "integral data only (targets_b1d.csv)"
     }
    ],
    "cal": {
@@ -33365,7 +33365,7 @@
     "n_files": 4
    },
    "notes": [
-    "source: Fig.1 digitized"
+    "source: Fig.1 read at 600 dpi against the two dots given in the text (+-4)"
    ],
    "band_flags": []
   },
@@ -33376,8 +33376,8 @@
    "quantity": "H",
    "quantity_group": "sink_flow.H",
    "quantity_label": "shape factor H",
-   "value_centre": 1.435,
-   "row_source_value": 1.435,
+   "value_centre": 1.419,
+   "row_source_value": 1.419,
    "value_unit": "fraction of the centre",
    "parameters": {
     "K": 1.5e-06
@@ -33386,13 +33386,13 @@
     "K": 1.5e-06,
     "note": "constant acceleration parameter K = nu (dU_e/dx)/U_e^2; C_f dropped (derived from R_theta and H in the source)"
    },
-   "source_file": "data/sink_flow_spalart1986/targets.csv",
+   "source_file": "data/sink_flow_spalart1986/targets_b1d.csv",
    "primary_reference": {
     "ref": "Sp1986",
     "cite": "Spalart 1986 (J. Fluid Mech. 172, 307; NASA TM-88220)",
     "type": "DNS",
-    "dataset": "data/sink_flow_spalart1986/targets.csv",
-    "value": 1.435,
+    "dataset": "data/sink_flow_spalart1986/targets_b1d.csv",
+    "value": 1.419,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -33404,17 +33404,17 @@
    },
    "wi_source": "none",
    "w_i": 0.0,
-   "w_ii": 0.006799999999999954,
+   "w_ii": 0.006799999999999939,
    "w_iii": 0.01,
-   "w_c": 0.0,
+   "w_c": 0.006597213377824387,
    "w": 0.01,
    "w_set": "w_iii",
    "w_i_note": "Spalart 1986, NASA TM-88220, -: \"No uncertainty of R_theta or H is stated (text searched).\"",
    "flag_non_discriminating": false,
-   "digitisation_flag": "our digitisation of Fig. 2: about 0.01 in H (data README); a flag, not w_i (amendment 2, A2.5)",
+   "digitisation_flag": "our digitisation of Fig. 2: +-0.005 in H (targets_b1d.csv); a flag, not w_i (amendment 2, A2.5)",
    "t2": [
     {
-     "unavailable": "integral data only (targets.csv)"
+     "unavailable": "integral data only (targets_b1d.csv)"
     }
    ],
    "cal": {
@@ -33428,7 +33428,7 @@
     "n_files": 4
    },
    "notes": [
-    "source: Fig.2 digitized"
+    "source: Fig.2 read at 600 dpi against the line H = 2.07 and the ticks (+-0.005)"
    ],
    "band_flags": []
   },
@@ -33439,8 +33439,8 @@
    "quantity": "H",
    "quantity_group": "sink_flow.H",
    "quantity_label": "shape factor H",
-   "value_centre": 1.544,
-   "row_source_value": 1.544,
+   "value_centre": 1.53,
+   "row_source_value": 1.53,
    "value_unit": "fraction of the centre",
    "parameters": {
     "K": 2.5e-06
@@ -33449,13 +33449,13 @@
     "K": 2.5e-06,
     "note": "constant acceleration parameter K = nu (dU_e/dx)/U_e^2; C_f dropped (derived from R_theta and H in the source)"
    },
-   "source_file": "data/sink_flow_spalart1986/targets.csv",
+   "source_file": "data/sink_flow_spalart1986/targets_b1d.csv",
    "primary_reference": {
     "ref": "Sp1986",
     "cite": "Spalart 1986 (J. Fluid Mech. 172, 307; NASA TM-88220)",
     "type": "DNS",
-    "dataset": "data/sink_flow_spalart1986/targets.csv",
-    "value": 1.544,
+    "dataset": "data/sink_flow_spalart1986/targets_b1d.csv",
+    "value": 1.53,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -33467,17 +33467,17 @@
    },
    "wi_source": "none",
    "w_i": 0.0,
-   "w_ii": 0.013200000000000057,
+   "w_ii": 0.013200000000000068,
    "w_iii": 0.01,
    "w_c": 0.0,
-   "w": 0.013200000000000057,
+   "w": 0.013200000000000068,
    "w_set": "w_ii",
    "w_i_note": "Spalart 1986, NASA TM-88220, -: \"No uncertainty of R_theta or H is stated (text searched).\"",
    "flag_non_discriminating": false,
-   "digitisation_flag": "our digitisation of Fig. 2: about 0.01 in H (data README); a flag, not w_i (amendment 2, A2.5)",
+   "digitisation_flag": "our digitisation of Fig. 2: +-0.005 in H (targets_b1d.csv); a flag, not w_i (amendment 2, A2.5)",
    "t2": [
     {
-     "unavailable": "integral data only (targets.csv)"
+     "unavailable": "integral data only (targets_b1d.csv)"
     }
    ],
    "cal": {
@@ -33491,7 +33491,7 @@
     "n_files": 4
    },
    "notes": [
-    "source: Fig.2 digitized"
+    "source: Fig.2 read at 600 dpi against the line H = 2.07 and the ticks (+-0.005)"
    ],
    "band_flags": []
   },
@@ -33502,8 +33502,8 @@
    "quantity": "H",
    "quantity_group": "sink_flow.H",
    "quantity_label": "shape factor H",
-   "value_centre": 1.553,
-   "row_source_value": 1.553,
+   "value_centre": 1.54,
+   "row_source_value": 1.54,
    "value_unit": "fraction of the centre",
    "parameters": {
     "K": 2.75e-06
@@ -33512,13 +33512,13 @@
     "K": 2.75e-06,
     "note": "constant acceleration parameter K = nu (dU_e/dx)/U_e^2; C_f dropped (derived from R_theta and H in the source)"
    },
-   "source_file": "data/sink_flow_spalart1986/targets.csv",
+   "source_file": "data/sink_flow_spalart1986/targets_b1d.csv",
    "primary_reference": {
     "ref": "Sp1986",
     "cite": "Spalart 1986 (J. Fluid Mech. 172, 307; NASA TM-88220)",
     "type": "DNS",
-    "dataset": "data/sink_flow_spalart1986/targets.csv",
-    "value": 1.553,
+    "dataset": "data/sink_flow_spalart1986/targets_b1d.csv",
+    "value": 1.54,
     "param": null,
     "is_row_source": true,
     "run": null
@@ -33537,10 +33537,10 @@
    "w_set": "w_iii",
    "w_i_note": "Spalart 1986, NASA TM-88220, -: \"No uncertainty of R_theta or H is stated (text searched).\"",
    "flag_non_discriminating": false,
-   "digitisation_flag": "our digitisation of Fig. 2: about 0.01 in H (data README); a flag, not w_i (amendment 2, A2.5)",
+   "digitisation_flag": "our digitisation of Fig. 2: +-0.005 in H (targets_b1d.csv); a flag, not w_i (amendment 2, A2.5)",
    "t2": [
     {
-     "unavailable": "integral data only (targets.csv)"
+     "unavailable": "integral data only (targets_b1d.csv)"
     }
    ],
    "cal": {
@@ -33554,7 +33554,7 @@
     "n_files": 4
    },
    "notes": [
-    "source: Fig.2 digitized"
+    "source: Fig.2 read at 600 dpi against the line H = 2.07 and the ticks (+-0.005)"
    ],
    "band_flags": []
   }
