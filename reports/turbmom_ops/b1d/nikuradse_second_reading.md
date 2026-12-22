@@ -32,7 +32,18 @@ Both scripts load the whole file. Touched: their Nikuradse statistics for k_s⁺
 None is affected. Result 39's d0 was fitted on r/k 60 at log Re 5.962, read correctly; Result 49's c_v on another surface;
 B_s = 8.5 is not fitted from this file; D90 does not load it.
 
+## The rows below k_s⁺ = 70, and the corrected file
+
+One reading by eye (mine), committed (`a70792bf`) before it was compared with the file. Of 192 rows the file has there,
+6 are wrong in some column (3 in λ, 1 in log Re, 1 in log k_s⁺, 1 in u/U); 20 rows are missing. Each difference was
+settled on an enlarged image of the scan, and the reading held in all of them. The 20 missing rows rest on this one
+reading.
+
+[`nikuradse_friction_v2.dat`](../../../data/rough_wall/nikuradse_friction_v2.dat) holds all 362 rows, with the provenance
+of both readings and each misprint in the source flagged. The old file is unchanged. Results 39 and 49 are to be re-run on
+the new file later, not now. **Decision (coordinator):** the frozen rows stay as they are; both points go into SPEC
+section 13.
+
 ## Not checked
 
-The file's rows with k_s⁺ < 70 (both Results use them) have been checked by neither reading. Eleven rows print columns that
-disagree among themselves (misprints in the source or a doubtful glyph; listed in the log).
+Only the columns named here; ū, ν and dp/dx were not transcribed. u/U was not compared on the fully rough rows.

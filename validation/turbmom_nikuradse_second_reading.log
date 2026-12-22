@@ -53,3 +53,32 @@ rows whose printed columns disagree among themselves (|log k_s+| > 0.015 or |1/s
   r/k  30.6 log Re 5.776: log k_s+ 2.814 (from the others 2.867), c1 1.71 (1.71)
   r/k  15.0 log Re 4.466: log k_s+ 1.924 (from the others 1.930), c1 1.74 (1.70)
   r/k  15.0 log Re 4.722: log k_s+ 2.210 (from the others 2.182), c1 1.75 (1.74)
+rows with printed log k_s+ < 1.84 (one reading by eye against the file)
+rows read 212; in the file 192; wrong in some column 6; missing 20
+  wrong   r/k  15.0 log Re 4.314: u/U -> 4.314 0.7690 1.767 0.758
+  wrong   r/k  30.6 log Re 4.270: log100lam -> 4.270 0.6090 1.338 0.790
+  wrong   r/k  30.6 log Re 4.290: log100lam -> 4.290 0.6180 1.362 0.788
+  wrong   r/k  60.0 log Re 3.765: logRe -> 3.785 0.5600 0.526 0.798
+  wrong   r/k  60.0 log Re 4.540: log100lam -> 4.540 0.4870 1.248 0.811
+  wrong   r/k  60.0 log Re 4.580: logks+ -> 4.580 0.4930 1.288 0.810
+  missing r/k 507.0 log Re 4.114 log100lam 0.4560 logks+ 0.000
+  missing r/k 507.0 log Re 5.833 log100lam 0.2830 logks+ 1.525
+  missing r/k 507.0 log Re 5.940 log100lam 0.2860 logks+ 1.633
+  missing r/k 252.0 log Re 4.778 log100lam 0.3257 logks+ 0.798
+  missing r/k 252.0 log Re 5.580 log100lam 0.3551 logks+ 1.692
+  missing r/k 126.0 log Re 4.950 log100lam 0.4300 logks+ 1.377
+  missing r/k 126.0 log Re 5.130 log100lam 0.4220 logks+ 1.497
+  missing r/k 126.0 log Re 5.179 log100lam 0.4300 logks+ 1.549
+  missing r/k 126.0 log Re 5.196 log100lam 0.4300 logks+ 1.565
+  missing r/k 126.0 log Re 5.274 log100lam 0.4380 logks+ 1.647
+  missing r/k 126.0 log Re 5.290 log100lam 0.4380 logks+ 1.694
+  missing r/k 126.0 log Re 5.432 log100lam 0.4470 logks+ 1.817
+  missing r/k  60.0 log Re 3.869 log100lam 0.5310 logks+ 0.600
+  missing r/k  60.0 log Re 5.083 log100lam 0.5450 logks+ 1.818
+  missing r/k  60.0 log Re 4.924 log100lam 0.5340 logks+ 1.651
+  missing r/k  60.0 log Re 4.954 log100lam 0.5420 logks+ 1.685
+  missing r/k  60.0 log Re 5.052 log100lam 0.5350 logks+ 1.780
+  missing r/k  60.0 log Re 5.033 log100lam 0.5400 logks+ 1.763
+  missing r/k  15.0 log Re 4.000 log100lam 0.7300 logks+ 1.435
+  missing r/k  15.0 log Re 4.366 log100lam 0.7780 logks+ 1.822
+version 2: 362 rows; flagged misprints 29

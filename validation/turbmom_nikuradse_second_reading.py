@@ -51,3 +51,30 @@ for rk, lre, l100, c1, lk, _ in new:
     k2, c = lre + 0.5 * math.log10(lam / 8) - math.log10(2 * rk), 1 / math.sqrt(lam) - 2 * math.log10(rk)
     if abs(k2 - lk) > 0.015 or abs(c - c1) > 0.03:
         print(f"  r/k {rk:5.1f} log Re {lre:.3f}: log k_s+ {lk:.3f} (from the others {k2:.3f}), c1 {c1:.2f} ({c:.2f})")
+
+print("rows with printed log k_s+ < 1.84 (one reading by eye against the file)")
+low = np.loadtxt(D / "nikuradse_scan_second_reading_below70.dat")
+full_file = np.loadtxt(D / "nikuradse_friction.dat")
+full_file = full_file[full_file[:, 3] < 1.8395]
+used, bad, unmatched = set(), [], []
+for r in full_file:
+    at = {3.765: 3.785}.get(round(r[1], 3), r[1]) if r[0] == 60.0 else r[1]      # r/k 60: log Re misread in the file
+    j = [i for i in range(len(low)) if low[i, 0] == r[0] and abs(low[i, 1] - at) < 5e-4 and i not in used]
+    assert j, (r[0], r[1])
+    i = min(j, key=lambda i: (abs(low[i, 2] - r[2]), abs(low[i, 4] - r[3])))
+    used.add(i)
+    n = low[i]
+    cols = [name for name, a, b in (("logRe", r[1], n[1]), ("log100lam", r[2], n[2]), ("logks+", r[3], n[4]),
+                                    ("u/U", r[4], n[5])) if not math.isnan(a) and abs(a - b) > 5e-4]
+    if cols:
+        bad.append((r[0], r[1], n, cols))
+print(f"rows read {len(low)}; in the file {len(full_file)}; wrong in some column {len(bad)}; missing {len(low) - len(used)}")
+for rk, lre, n, cols in bad:
+    print(f"  wrong   r/k {rk:5.1f} log Re {lre:.3f}: {' '.join(cols)} -> {n[1]:.3f} {n[2]:.4f} {n[4]:.3f} {n[5]:.3f}")
+for i in range(len(low)):
+    if i not in used:
+        print(f"  missing r/k {low[i, 0]:5.1f} log Re {low[i, 1]:.3f} log100lam {low[i, 2]:.4f} logks+ {low[i, 4]:.3f}")
+
+v2 = np.loadtxt(D / "nikuradse_friction_v2.dat")
+print(f"version 2: {len(v2)} rows; flagged misprints "
+      f"{sum('# misprint' in l for l in (D / 'nikuradse_friction_v2.dat').read_text().split(chr(10))[10:])}")
