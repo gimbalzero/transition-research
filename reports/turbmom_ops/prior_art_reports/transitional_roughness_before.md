@@ -305,3 +305,5 @@ would_change: a transitional-range sand or cube prediction with no rough-data co
 
 No repository files changed.
 
+
+Note (coordinator): the "Failure" sentence above describes a fixed shift k_s/30, not D90 revision 2, which solves for the shift at each k_s+ ([judge](../judge/D90r1_derivation.md), last part). Not to be quoted against it.

@@ -109,3 +109,35 @@ WHAT IT MAY NOT CLAIM: that the definition of k_s alone requires it; that revisi
 STILL OWED: the seven-row prediction and a GATE.
 NOT CHECKED: any row or score; which plane each row's source uses, for the pipes and for Yang's d = 0.092 H; the rest of 2da180bb; the second code line by line.
 
+
+
+---
+
+JUDGE REPORT  mode=DERIVATION  item=D90 revision 2, check of the prior-art claim (8342310)  commit=87bbeda0
+VERDICT: unchanged, SOUND WITH LIMITS. The shortfall does not apply to this form. The "origin moved" statement is right, with the wording in item 2.
+
+**1. The shortfall: you are right, it does not arise.** The agent's arithmetic is correct, but for another form, with δ fixed at k_s/30. The entry solves U₀⁺(δ⁺) = ln(k_s⁺)/κ + B₀ − B_s for δ at each k_s⁺, so the input comes back by construction. My own check, constant stress:
+
+| k_s⁺ | ΔU⁺, fixed δ = k_s/30 | ΔU⁺, entry | input | entry's δ/k_s |
+|---|---|---|---|---|
+| 70 | 2.33 | 7.15 | 7.15 | 0.113 |
+| 300 | 8.41 | 10.78 | 10.78 | 0.054 |
+| 1000 | 13.53 | 13.78 | 13.78 | 0.036 |
+| 3000 | 16.56 | 16.52 | 16.52 | 0.033 |
+
+- In the entry, k_s/30.2 is only the limit at large k_s⁺ (D90s.1). The report took that limit as the rule.
+- What the entry does lose is small and stated in D90s.3: 0.027 at Re_τ 600, k_s⁺ 57.
+- Because ΔU⁺ is put in, recovering it is not evidence for the form.
+
+**2. "Revision 2 = revision 1 with the origin moved": right.**
+- Exact in a constant-stress layer: revision 1 at height y equals revision 2 at height y + δ.
+- In a channel, a no-slip wall placed at δ with length l(y + δ) and the stress of the true position reproduces revision 2 to 10⁻¹³ (my check). This is an identity, not an approximation.
+- Against revision 1 itself, whose stress is counted from its own wall, a difference of order δ/h remains: 0.023 u_τ at Re_τ 600, k_s⁺ 57 and 0.013 at Re_τ 3000, k_s⁺ 300, over 0.2 to 0.3 h. Compared at the same height without the move, they differ by 0.099 and 0.043.
+
+**Consequences**
+- This confirms finding 1 of my report: the choice between the revisions is a choice of zero plane, not a consequence of k_s.
+- It supports the entry's "nothing here is new". The form belongs to Rotta's family. What differs is only how δ is obtained: from the rule's own smooth profile and B_s, not from a fit of δ⁺ to rough-wall data.
+- The prior-art report's "Failure" sentence should not be quoted against revision 2. It describes the fixed-δ form.
+
+NOT CHECKED: Rotta or Cebeci & Chang at first hand; the rest of the prior-art report; pipe, annulus and Couette flow for the identity in item 2; any row or score.
+
