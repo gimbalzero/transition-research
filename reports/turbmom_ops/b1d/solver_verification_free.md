@@ -32,7 +32,8 @@ and passes repeated on finer grids use a smaller march budget (path only). It do
 exact = constant-eddy-viscosity solution (momentum only, 1e-4). MMS A = smooth fields (`..._mms.py`). MMS B = limiters
 on over nearly all or none of the domain (`..._mms_limiters.py`); partial = stress limiter on over part of it
 (`..._mms2.py`, k-omega only). Two codes = sweep at fixed ambient level, both starts. SPEC = SPEC section 4 with the
-first code at 2e-4 (`..._spec.py`), rows only. Old = status with the first round's warm-up (`..._warm.py`).
+first code at 2e-4 (`..._spec.py`), rows only. Old = status with the first round's warm-up: history, seen at commit
+`f5bc6f0c`, not repeated with the present code.
 
 | flow | model | exact | MMS A | MMS B | partial | two codes | SPEC run | old |
 |---|---|---|---|---|---|---|---|---|
@@ -127,7 +128,8 @@ r = 0.5, 0.55, 0.65 and 0.7 are **off the rows**. r = 0.6 **is a row**, and was 
    "finer grid failed" / "finer grid moved more than the limit") is in `two_starts` and the run object. The limit used
    here is 2e-4 (band not read). The labels are in the SPEC log: no converged solve of a row flow has one.
 
-**The warm-up did change statuses:** 8 of 21 flow-model pairs were unconverged with it and are turbulent now.
+**The warm-up did change statuses** (history, seen at commit `f5bc6f0c`, not repeated with the present code): 8 of 21
+flow-model pairs were unconverged with it and turbulent with the march.
 
 **A departure from the committed plan:** the extra local-value measure of Newton's change was removed (plan, "Departure").
 
@@ -190,9 +192,10 @@ has a disagreement. All row mixing ratios: first code only, by design of the swe
 - Uniqueness is tested only by the two starts. There is no local guard against a turbulence field decaying to zero
   (plan, "Departure"): the laminar test, the two starts and the second code stand in for it.
 - The row's `w/5` part of the step-2 limit was not applied (bands not read).
-- The old-warm-up run refines to 12800 only.
+- The warm-up comparison (`..._warm.py` and its log) was removed: it compares an old path, is not a gate and would take
+  about 10 h. No limit, start or stop test was chosen from it. Script and log can be read at commit `f5bc6f0c`.
 - **Replay:** the exact, MMS, limiter, MMS-second-round and fine-grid logs are replayed by `verify_logs.py`. The SPEC,
-  compare, round-wake and warm-up logs were being replayed when this page was written: see `solver_free_STATE.md`.
+  compare and round-wake logs: see `solver_free_STATE.md`.
 
 ## 7. What was seen
 
@@ -226,7 +229,7 @@ model: exact solution within 0.01 %, manufactured solution with observed order, 
   levels 3 and 4, not at other parameters. No manufactured set exists at r = 0.6. Two-start uniqueness at r = 0.05 to
   0.55 rests on the first code. At r = 0.85 the two codes disagree on the state (1a). Judge condition D asks for r on
   both sides of each scored row: for k-omega at r = 0.6 that is 0.55 (start 1) and 0.75.
-- **Logs not yet redone with the final solver file:** off-row, round-wake sweep, warm-up (running). The old files in
+- **Logs not yet redone with the final solver file:** round-wake sweep (running). The old file in
   `validation/` are from earlier solver files.
 - **Replays without cache not yet done:** the final `spec` and `compare` logs (the replays on two processors covered the
   S-A and SST versions before k-omega was added), `mms2`, `mmsfine`, and the three logs above.

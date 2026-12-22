@@ -120,6 +120,7 @@ failing lines stay in the table. No S, width or length of a row case is printed,
    unknown is also measured against its local value (stricter than the present measure, never looser).
    **Goal:** every row flow and model that the second code solves, the first solves from both SPEC starts.
 2. **Warm-up test:** the same jobs with the old warm-up and with the new path; report every status that differs.
+   (History: seen at commit `f5bc6f0c`, not repeated with the present code; script and log since removed, see the page.)
 3. **MMS A, round jet k-omega:** `n = 1600, 3200, 6400` as information; the limit at `n = 800` stays failed.
 4. **MMS B, a "partial" set for k-omega** (stress limiter on over part of the domain): the fields of the "low" set with
    `w = a (2 - c)`, `c` the cosine shape of the set, `a = 1.5` (jets), `1.0` (wakes and mixing layers); limiter on over
