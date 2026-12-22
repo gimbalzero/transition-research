@@ -92,3 +92,48 @@ difference: Afzal-type curve with one sand j for all surfaces, used as the shift
 would_change: an Afzal or later paper using this relation as a mixing-length origin shift would lower it to N1
 
 Other parts: the fully rough 8.5 shift is N0; the Afzal functional form is N0 (its exponent constant needs checking); "no linear term" for isotropic surfaces is N1.
+
+**Follow-up: set-up facts only**
+
+**1. Abderrahaman-Elena et al. (arXiv:1808.10825 v1), collocated cubes**
+
+| Case | k+ | ks+ | Re_tau |
+|---|---|---|---|
+| C06 | 6.0 | 9.6 | 183.9 |
+| C09 | 8.8 | 14.1 | 180.8 |
+| C12 | 11.7 | 18.7 | 180.0 |
+| C15 | 14.4 | 23.1 | 178.7 |
+| C18 | 17.4 | 27.8 | 179.0 |
+| C24 | 22.5 | 36.0 | 174.5 |
+| C36 | 35.7 | 57.2 | 186.7 |
+
+- **ks:** the preprint does not say how it was found or from which cases. All rows have ks/k = 1.60 (my arithmetic).
+- **Walls:** both rough.
+- **Zero plane:** the virtual origin of the mean profile, a depth lU below the crests, where the profile extrapolates to zero. Re_tau = u_tau(delta + lU)/nu, with delta measured from the crests and u_tau from the total stress extrapolated to that height.
+- **DeltaU+:** rough minus smooth U+ at the same height H+ from that origin, far enough out to be logarithmic. H+ is not specified.
+- **Mean profiles of the cases:** neither figure nor table.
+- Table 1 and Figs. 1, 17-19 show results.
+
+**2. Ma, Alame & Mahesh (arXiv:1907.10716 v2)**
+
+- **ks:** "obtained from experiment" (Flack et al. 2019). The fitting procedure is not given in pages 1-15.
+- **u_tau:** Re_tau uses the average, from the imposed pressure gradient (both walls). The wall for ks+ is not stated. My inference is the average, since 6.4/400 = 9.6/600.
+- **Walls:** bottom rough, top smooth.
+- **Zero plane:** arithmetic mean roughness height y0; delta = (Ly - y0)/2.
+- **DeltaU+:** smooth minus rough mean velocity in wall units in the log layer. The rough-wall u_tau scaling is my reading of the profile section.
+- **Surface:** scanned tiles from Flack et al. 2019, made with the power-law-spectrum, random-phase method discussed by Barros et al. 2017. I saw no statement that it is one of Barros's specimens.
+- **Friction or bulk velocity reported:** yes.
+
+**3. Durbin & Yin 2026, eq. 2** (natural log, r+ is sand roughness)
+```
+DeltaU+ = 0                                  r+ < r_smooth
+DeltaU+ = xi (8.5 - B - log(r+)/kappa)       90 > r+ > r_smooth
+DeltaU+ = 8.5 - B - log(r+)/kappa            r+ > 90
+xi = sin[ (pi/2) log(r+/r_smooth) / log(90/r_smooth) ]
+(eq. 3)  8.5 - B - log(r_smooth)/kappa = 0
+```
+- Words: "were suggested by Ligrani and Moffat as a fit to the Nikuradse data".
+- They add that eq. (3) "is for uniform, sand grains", and that the transitional correlation can depend on geometry.
+- No Ligrani & Moffat equation number is cited.
+
+**Rating:** unchanged (N2, shallow). `read_in_full` becomes 1 (the Abderrahaman-Elena preprint).

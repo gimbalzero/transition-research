@@ -34,7 +34,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 214.**
+**M so far: 218.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -78,6 +78,7 @@ already been touched by some version of our code (SPEC section 9).
 | 6 | 12-22 | damping by the local eddy size, l₀√τ/ν, no new constant, S-DAMP-1; line first ([page](https://github.com/gimbalzero/transition-research/blob/99e69ce602811436c0c712b6c78014c35068dc54/reports/turbmom_ops/ideas/v2_low_re_damping.md)); 1 of the 6 is version 1 as control | plane channel Re_τ 109, 150; pipe Re_b 5300 (not rows); two flows without data | friction, near-wall length | failed: friction -4.5% (channel 150), -3.5% (pipe), core too peaked |
 | 11 | 12-22 | damping and length below the viscous layer's edge follow the stress at that edge, S-DAMP-3; line first, the edge value 1 chosen after seeing the data; 3 of the 11 are version 1 as control (same page) | the same with pipes Re_τ 361, 550, 1000 and others (not rows) | friction, near-wall length | failed 2 of 5 lines: friction -2.8% (channel 150), -3.2% (pipe 361); spread over six flows 9.6 to 2.1 points |
 | 1 | 12-22 | a third form, stopped on paper (same page) | none | none | not run |
+| 4 | 12-22 | Kays's damping constant against the pressure gradient, on paper, no line ([page, section 13](https://github.com/gimbalzero/transition-research/blob/5022e976ff04cbb90115a23c7950589e541d24b8/reports/turbmom_ops/ideas/v2_low_re_damping.md)) | the same low-Re_τ channels and pipe | near-wall length | reading only: too strong, about twice the measured fall in the pipe at Re_b 5300 |
 | 20 | 12-22 | five ways to put roughness in (shift, slip, added length, changed damping, k-ω with Wilcox's condition) at the same ΔU⁺ ([page](https://github.com/gimbalzero/transition-research/blob/dd3d028/reports/turbmom_ops/b1d/screen_rough.md)) | models only, no flow data | friction, outer velocity | can't be told apart: largest gap 0.25, below the 0.3 floor; they differ near the wall only |
 
 ## Owed before version 1
