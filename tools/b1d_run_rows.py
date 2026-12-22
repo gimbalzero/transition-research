@@ -4,6 +4,8 @@
     python tools/b1d_run_rows.py plan
     python tools/b1d_run_rows.py start --out DIR --wall-root R1 --free-root R2 --run-rows     # 4 resumable processes
     python tools/b1d_run_rows.py shard --shard 1/4 --out DIR ... --run-rows                  # what `start` launches
+    python tools/b1d_run_rows.py start ... --machine 2/3                                     # one of three machines
+    python tools/b1d_run_rows.py merge --out ALL DIR1 DIR2 DIR3                              # their records together
     python tools/b1d_run_rows.py plan --v1;  start --v1 --out DIR --run-rows                 # version 1 of our rule
 
 `--run-rows` is required by every command that solves rows.  One part is one case (or one free-shear row) with one
@@ -31,6 +33,7 @@ from b1d_adapter import RECORD_FORMAT, SOURCES, V1, V1_SOURCES  # noqa: E402
 
 MODELS = ("sa", "kw", "sst")
 MAX_JOBS = 4
+FINE_N, FINER_FAILED, FINER_MOVED = 3200, "finer grid failed", "finer grid moved more than the limit"   # SPEC 4
 ROTATING = ("rotating_channel", "rotating_pipe")
 
 
@@ -87,10 +90,16 @@ def part_path(out, model, solver, index):
 def wall_part(root, model, index, rows):
     b1d, rows_map = load(root, "b1d"), load(root, "b1d_rows_map")
     case, group = [c for path in S.ROW_FILES for c in rows_map.cases(path)][index]
-    solved = rows_map.run_case(case, group, model)
+    beside = {}
+    solved = rows_map.run_case(case, group, model, beside=beside)
     out = {}
     for row in group:
-        out[row["row_id"]] = dict(row_header(rows[row["row_id"]]), solves=solved[row["row_id"]])
+        rid = row["row_id"]
+        out[rid] = dict(row_header(rows[rid]), solves=solved[rid])
+        note = beside.get(rid, {})
+        out[rid].update({k: note[k] for k in ("finer_grids", "gap_mean") if k in note})
+        if row["flow"] == "curved_channel" and "gap_mean" not in note:       # the solver drops it silently
+            out[rid]["gap_mean_failed"] = "the solver gave no value (no accepted grid, or that solve did not converge)"
     if group[0]["flow"] in ROTATING:                       # SPEC section 4: the inertial-frame result, not scored
         lim = rows_map.limits(group)
         side = b1d.records(case, model, 1.0, lim, inertial=True)
@@ -104,96 +113,131 @@ def wall_part(root, model, index, rows):
 # ------------------------------------------------------------------------------------------------------------ free part
 
 def free_start(free, flow, model, mult, limit, **kw):
-    """the raw numbers of one start of the free-shear solver, in the scorer's start format.  The solver returns only a
-    status and a value, so every solve it makes is recorded here and matched with its own history of changes; if the two
-    do not match, the solver has changed and this stops."""
+    """one start of the free-shear solver: (start record in the scorer's format, its finer-grid entry or None, reason
+    the procedure is unfinished or None).  The numbers are the solver's own record of each solve; the subclass only adds
+    to each entry the laminar measure and the fields, which the finer grids start from."""
 
     class Recorder(free.FreeRun):
         def solve(self, layer, U, g, edge, cold=False):
             ok = super().solve(layer, U, g, edge, cold)
-            call = dict(n=int(layer.n - 1), tol=self.tol, ok=bool(ok))
             if ok:
-                s = float(self.S(layer, U, g))
                 _, length, nut = layer.measure(U)
-                if math.isfinite(s) and math.isfinite(nut / length):
-                    call.update(S=s, ratio=float(nut / length))
-            self.calls.append(call)
+                self.record[-1].update(ratio=float(nut / length),
+                                       state=(layer, {k: v.copy() for k, v in U.items()}, dict(g), edge))
             return ok
 
     run = Recorder(flow, model, mult, limit, **kw)
-    run.calls = []
     tol = run.tol
     run.run()
-    in_run = len(run.calls)
     run.refine()
-    return assemble(run.calls, in_run, run.history, getattr(run, "level", None), run.status, run.why, tol)
+    rec, chain, unfinished = assemble(run.record, run.status, run.why, tol)
+    finer = finer_grids(free, run, flow, model, chain, limit) if chain else None
+    return rec, finer, unfinished
 
 
-def assemble(calls, in_run, history, level, status, why, tol):
-    """(start record without its number, reason the procedure is unfinished or None)."""
+def _good(e):
+    return e["status"] == "converged" and e["value"] is not None and math.isfinite(e["value"])
+
+
+def assemble(record, status, why, tol):
+    """(start record without its number, the grid chain up to an accepted pair or None, unfinished reason or None).
+    `record`: the free-shear solver's list of solves, each with stage, grid (intervals), status and value."""
     out = dict(iteration_converged=True, tol=tol, tol_tight=tol / 10, solver_status=status)
-    last = calls[-1]
-    diverged = not last["ok"] or "S" not in last
-    if status == "unconverged" and (diverged or why == "the domain did not settle at level 0"):
-        out.update(iteration_converged=False, grid=last["n"], attempts=[why])
-        unfinished = None
-        if why == "iteration did not converge on a finer grid" and last["n"] < 25600:
-            unfinished = (f"the free-shear solver stopped at {last['n']} intervals after a failed iteration; SPEC "
-                          "section 4 keeps doubling to 25600")
-        return out, unfinished
+    stages = {"level 0": [], "ambient": [], "domain": [], "grid": [], "tolerance": []}
+    for e in record:
+        key = "level 0" if e["stage"] == "level 0" else "grid" if e["stage"] == "grid" else e["stage"].split()[0]
+        if key not in stages:
+            raise RuntimeError(f"the free-shear solver records a stage this runner does not know: {e['stage']!r}")
+        stages[key].append(e)
+    ambient, domain, grid, tight = (stages[k] for k in ("ambient", "domain", "grid", "tolerance"))
+    last = record[-1]
 
-    def same(stage, expected):
-        got = [h for name, h in history if name == stage]
-        if len(got) != 1 or not math.isclose(got[0], expected, rel_tol=1e-9, abs_tol=1e-12):
-            raise RuntimeError(f"the recorded solves do not match the solver's history at {stage!r}")
+    def stopped(intervals, attempts):
+        for k in ("ambient_sequence", "domain_sequence", "grids", "values", "value_tight", "nut_max"):
+            out.pop(k, None)
+        out.update(iteration_converged=False, grid=intervals, attempts=attempts)
 
-    run_calls = calls[:in_run]
+    before_grid = last["stage"] not in ("grid", "tolerance / 10")
+    if status == "unconverged" and before_grid and (not _good(last) or why == "the domain did not settle at level 0"):
+        stopped(last["grid"], [why])
+        return out, None, None
     if status == "cannot run":
-        ambient, domain = run_calls[-9:], []
-    else:
-        doubled = sum(1 for name, _ in history if name.startswith("domain "))
-        if level is None or doubled < 1:
-            raise RuntimeError(f"no ambient level or domain doubling recorded for a run that ended {status!r}: {why}")
-        domain = run_calls[-doubled:]
-        ambient = run_calls[-doubled - (level + 1):-doubled]
-    for j in range(1, len(ambient)):
-        same(f"ambient {j}", abs(ambient[j]["S"] - ambient[j - 1]["S"]) / abs(ambient[j]["S"]))
-    out["ambient_sequence"] = [c["S"] for c in ambient]
-    if status == "cannot run":
-        return out, None
+        out["ambient_sequence"] = [e["value"] for e in ambient]
+        return out, None, None
+    if not ambient:
+        raise RuntimeError(f"no ambient solve recorded for a run that ended {status!r}: {why}")
+    out["ambient_sequence"] = [e["value"] for e in ambient]
+    if not domain:
+        raise RuntimeError(f"no domain doubling recorded for a run that ended {status!r}: {why}")
     chain = [ambient[-1]] + domain
-    for k in range(1, len(chain)):
-        same(f"domain x{2 ** k}", abs(chain[k]["S"] / chain[k - 1]["S"] - 1))
-    out["domain_sequence"] = [c["S"] for c in chain]
+    out["domain_sequence"] = [e["value"] for e in chain]
     if why == "S still changes with the domain":
-        return out, None
-
-    refine = calls[in_run:]
-    grids = [chain[-2]] + [c for c in refine if c["tol"] == tol]
-    tight = [c for c in refine if c["tol"] < tol]
-    if len(grids) < 2:
-        raise RuntimeError(f"no grid doubling recorded: {why}")
-    for a, b in zip(grids, grids[1:]):
-        same(f"grid n={b['n']}", abs(a["S"] / b["S"] - 1))
-    out.update(grids=[grids[-2]["n"], grids[-1]["n"]], values=[grids[-2]["S"], grids[-1]["S"]],
-               nut_max=grids[-1]["ratio"])
-    if tight:
-        out["value_tight"] = tight[-1]["S"]
-    elif status != "unconverged":
+        return out, None, None
+    chain = [chain[-2]] + grid                             # the domain of the last doubling that changed nothing
+    accepted = len(chain) > 1 and _good(chain[-2]) and _good(chain[-1])
+    if why == "grid doubling to 25600 not met":
+        failed = [f"the iteration did not converge on {e['grid']} intervals" for e in chain if not _good(e)]
+        if accepted:                                       # both solved, and they differ by more than the limit
+            out.update(grids=[chain[-2]["grid"], chain[-1]["grid"]], values=[chain[-2]["value"], chain[-1]["value"]],
+                       nut_max=chain[-1]["ratio"])
+        else:
+            stopped(chain[-1]["grid"], failed or [why])
+        short = chain[-1]["grid"] < 25600
+        return out, None, (f"the grids stop at {chain[-1]['grid']} intervals" if short else None)
+    if not accepted:
+        raise RuntimeError(f"no accepted grid pair recorded for a run that ended {status!r}: {why}")
+    out.update(grids=[chain[-2]["grid"], chain[-1]["grid"]], values=[chain[-2]["value"], chain[-1]["value"]],
+               nut_max=chain[-1]["ratio"])
+    if not tight:
         raise RuntimeError("no solve at the tighter tolerance recorded")
-    return out, None
+    if _good(tight[-1]):
+        out["value_tight"] = tight[-1]["value"]
+    else:
+        stopped(tight[-1]["grid"], [why])
+    return out, chain, None
+
+
+def finer_grids(free, run, flow, model, chain, limit):
+    """SPEC section 4: after an accepted pair the solve goes on to at least 3200 intervals.  The free-shear solver
+    stops at the pair, so it is done here with its own layer, interpolation and solve; the entry and labels are those of
+    the wall solver.  Status numbers are all in hand before this and are not touched."""
+    accepted = chain[-1]
+    base = accepted["value"]
+    grids, values = [e["grid"] for e in chain], [e["value"] if _good(e) else None for e in chain]
+    layer, U, g, edge = accepted["state"]
+    later = []
+    run.stage = "finer"
+    while layer.n - 1 < FINE_N:
+        new = free.Layer(flow, model, float(layer.x[-1]), 2 * (layer.n - 1))
+        V, h = free.interpolate(layer, U, g, new, edge)
+        W, q = {k: v.copy() for k, v in V.items()}, dict(h)
+        ok = run.solve(new, V, h, edge) and _good(run.record[-1])
+        value = run.record[-1]["value"] if ok else None
+        layer, U, g = new, (V if ok else W), (h if ok else q)   # after a failure: the last solution, interpolated
+        later.append(value)
+        grids.append(new.n - 1)
+        values.append(value)
+    labels = []
+    if any(v is None for v in later):
+        labels.append(FINER_FAILED)
+    if any(v is not None and abs(v - base) > limit(v) for v in later):
+        labels.append(FINER_MOVED)
+    return dict(grids=grids, values=values, labels=labels)
 
 
 def free_part(root, model, index, rows):
     free = load(root, "b1d_free")
     rid = [r for r, row in rows.items() if row["family"] == "F7"][index]
     row, flow = rows[rid], rid.split(".")[-1]
-    starts, unfinished = [], []
+    starts, finer, unfinished = [], [], []
     for k, mult in ((1, 1.0), (2, 10.0)):
-        rec, why = free_start(free, flow, model, mult, lambda s: S.step2_limit(row, s))
+        rec, fine, why = free_start(free, flow, model, mult, lambda s: S.step2_limit(row, s))
         starts.append(dict(rec, start=k))
+        finer += [dict(fine, start=k)] if fine else []
         unfinished += [f"start {k}: {why}"] if why else []
     out = dict(row_header(row), solves={"main": {"starts": starts}})
+    if finer:
+        out["finer_grids"] = {"main": finer}
     if unfinished:
         out["unfinished"] = "; ".join(unfinished)
     return {rid: out}
@@ -229,10 +273,54 @@ def run_part(args, solver, model, index):
 
 
 def all_parts(args):
+    """this machine's parts: every M-th of the full list for --machine m/M, so the machines' records never overlap.
+    The slow parts (SST on the curved channel, adapter.md) stand first, so that they spread over machines and
+    shards."""
     rows = S.load_rows()
     if args.v1:
-        return [(V1, solver, i) for solver, i, _ in v1_parts(rows)]
-    return [(m, solver, i) for solver, i, _ in plan(rows, args.wall_root) for m in MODELS]
+        parts = [(V1, solver, i) for solver, i, _ in v1_parts(rows)]
+    else:
+        cases = plan(rows, args.wall_root)
+        slow = {(solver, i) for solver, i, ids in cases if rows[ids[0]]["flow"] == "curved_channel"}
+        parts = [(m, solver, i) for solver, i, _ in cases for m in MODELS]
+        parts.sort(key=lambda p: not (p[0] == "sst" and p[1:] in slow))          # stable: the rest keep their order
+    m, of = machine_of(args.machine)
+    return parts[m - 1::of]
+
+
+def machine_of(text):
+    try:
+        m, of = (int(x) for x in text.split("/"))
+    except ValueError:
+        raise SystemExit("--machine m/M") from None
+    if not 1 <= m <= of:
+        raise SystemExit("--machine m/M with 1 <= m <= M")
+    return m, of
+
+
+def merge(args):
+    """copy the records of several output directories into one.  Refused: two different files of one name, and records
+    of one solver made with different solver sources.  Nothing is copied then."""
+    files, hashes = {}, {}
+    for directory in [*args.sources, args.out]:
+        for path in sorted((Path(directory) / "records").glob("*.json")):
+            data = path.read_bytes()
+            if files.setdefault(path.name, data) != data:
+                raise SystemExit(f"refused: {path.name} differs between the directories")
+            rec = json.loads(data)
+            made = (V1 if rec["model"] == V1 else rec["solver"], rec["provenance"]["source_sha256"])
+            if hashes.setdefault(made[0], made[1]) != made[1]:
+                raise SystemExit(f"refused: {path} was solved with other {made[0]} sources than the rest")
+    if not files:
+        raise SystemExit("refused: no records found")
+    target = Path(args.out) / "records"
+    target.mkdir(parents=True, exist_ok=True)
+    for name, data in files.items():
+        tmp = (target / name).with_suffix(".tmp")
+        tmp.write_bytes(data)
+        os.replace(tmp, target / name)
+    print(f"{len(files)} records in {target}")
+    return 0
 
 
 def run_shard(args):
@@ -267,7 +355,8 @@ def start(args):
         cmd = [str(ROOT / "tools" / "run_resumable.sh"), str(out / f"shard{k}"), str(out / f"shard{k}.log"),
                str(out / "records" / "*.json"), "--", sys.executable, str(Path(__file__).resolve()), "shard",
                "--shard", f"{k}/{args.jobs}", "--out", str(out), "--wall-root", str(Path(args.wall_root).resolve()),
-               "--free-root", str(Path(args.free_root).resolve()), "--run-rows"] + (["--v1"] if args.v1 else [])
+               "--free-root", str(Path(args.free_root).resolve()), "--machine", args.machine,
+               "--run-rows"] + (["--v1"] if args.v1 else [])
         subprocess.run(cmd, cwd=ROOT, check=True)
     return 0
 
@@ -286,7 +375,7 @@ def verification(args):
             raise SystemExit("mixing_r03 is the only free-shear flow that is not a row")
         starts, unfinished = [], []
         for k, mult in ((1, 1.0), (2, 10.0)):
-            rec, why = free_start(free, args.case, args.model, mult, lambda s: 1e-3 * abs(s))
+            rec, _, why = free_start(free, args.case, args.model, mult, lambda s: 1e-3 * abs(s))
             starts.append(dict(rec, start=k))
             unfinished += [why] if why else []
         out = {"S": {"main": {"starts": starts}}}
@@ -296,7 +385,9 @@ def verification(args):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("command", choices=("plan", "start", "shard", "part", "verification"))
+    ap.add_argument("command", choices=("plan", "start", "shard", "part", "verification", "merge"))
+    ap.add_argument("sources", nargs="*", help="merge: the output directories to copy from")
+    ap.add_argument("--machine", default="1/1", help="m/M: this machine's share of the parts")
     ap.add_argument("--out")
     ap.add_argument("--wall-root", default=str(ROOT))
     ap.add_argument("--free-root", default=str(ROOT))
@@ -322,6 +413,10 @@ def main(argv=None):
             print(f"{solver} {i:03d}: {' '.join(ids)}")
         print(f"{len(parts)} cases x {len(MODELS)} models = {len(parts) * len(MODELS)} parts")
         return 0
+    if args.command == "merge":
+        return merge(args)
+    if args.sources:
+        raise SystemExit("only merge takes directories")
     if args.command == "verification":
         return verification(args)
     if not args.run_rows:

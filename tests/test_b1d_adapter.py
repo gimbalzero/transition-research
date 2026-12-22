@@ -185,6 +185,20 @@ def test_single_code_and_a_disagreeing_second_code_come_from_the_logs(tmp_path):
     assert all(r["status"] == "not run" and "codes disagree" in r["reasons"][0] for r in curved)
 
 
+def test_a_not_settled_compare_line_is_not_compared_and_never_a_pass(tmp_path):
+    root = fake_root(tmp_path / "root")
+    log = root / A.WALL_LOGS["compare"]
+    first = log.read_text()
+    line = "curved_channel                       sst  not settled (first and second code)\n"
+    log.write_text(first + line + "outputs passed 1, failed 0; case-model pairs not settled 1\n")
+    assert A.read_logs(root, root)["second"][("curved_channel", "sst")] == [(pytest.approx(2e-4), True)]  # sweep only
+    for bad, why in ((line.replace("first and second", "third"), "line not understood"),
+                     (line + "outputs passed 1, failed 2; case-model pairs not settled 1\n", "counts 2 failures")):
+        log.write_text(first + bad)
+        with pytest.raises(A.AdapterError, match=why):
+            A.read_logs(root, root)
+
+
 def test_a_failed_check_in_a_log_makes_the_pair_not_run(tmp_path):
     root, out = make(tmp_path)
     log = root / A.FREE_LOGS["mms"]
@@ -318,39 +332,161 @@ def test_shards_cover_every_part_once_and_skip_what_is_written(tmp_path, monkeyp
     assert sorted(seen) == sorted(p for p in parts if p[2] == 4)                  # only the failed ones again
 
 
-def invented_calls():
-    """one level-0 solve, two ambient levels, one doubling, one finer grid, the tighter tolerance."""
-    def c(n, s, tol=1e-8):
-        return dict(n=n, tol=tol, ok=True, S=s, ratio=0.02)
-    calls = [c(400, 0.2), c(400, 0.1001), c(400, 0.1), c(800, 0.1), c(800, 0.1), c(800, 0.1, 1e-9)]
-    history = [("ambient 1", abs(0.1 - 0.1001) / 0.1), ("domain x2", 0.0), ("grid n=800", 0.0),
-               ("tolerance /10", 0.0)]
-    return calls, history
+def solve_of(stage, grid, value=0.1, ok=True):
+    return dict(stage=stage, grid=grid, status="converged" if ok else "failed", value=value if ok else None,
+                ratio=0.02)
 
 
-def test_free_shear_record_is_put_together_from_the_recorded_solves():
-    calls, history = invented_calls()
-    rec, why = R.assemble(calls, 4, history, 1, "turbulent", "", 1e-8)
-    assert why is None
+def record(*grid, tight=0.1, tight_ok=True):
+    """level 0, two ambient levels, one doubling, the grids given as (intervals, value), the tighter tolerance."""
+    solves = [solve_of("level 0", 400, 0.2), solve_of("ambient 0", 400, 0.1001), solve_of("ambient 1", 400),
+              solve_of("domain x2", 800)]
+    solves += [solve_of("grid", n, v, v is not None) for n, v in grid]
+    if tight is not None:
+        solves.append(solve_of("tolerance / 10", grid[-1][0], tight, tight_ok))
+    return solves
+
+
+def test_free_shear_record_is_put_together_from_the_solver_own_record():
+    rec, chain, why = R.assemble(record((800, 0.1)), "turbulent", "", 1e-8)
+    assert why is None and [e["grid"] for e in chain] == [400, 800]
     assert rec["ambient_sequence"] == [0.1001, 0.1] and rec["domain_sequence"] == [0.1, 0.1]
-    assert (rec["grids"], rec["values"], rec["value_tight"]) == ([400, 800], [0.1, 0.1], 0.1)
-    with pytest.raises(RuntimeError, match="do not match"):
-        R.assemble(calls, 4, [("ambient 1", 0.5)] + history[1:], 1, "turbulent", "", 1e-8)
+    assert (rec["grids"], rec["values"], rec["value_tight"], rec["nut_max"]) == ([400, 800], [0.1, 0.1], 0.1, 0.02)
+    with pytest.raises(RuntimeError, match="does not know"):
+        R.assemble(record((800, 0.1)) + [solve_of("new stage", 800)], "turbulent", "", 1e-8)
 
 
-def test_free_shear_failures_are_records_or_unfinished():
-    bad = dict(n=800, tol=1e-8, ok=False)
-    why = "iteration did not converge on a finer grid"
-    rec, unfinished = R.assemble([bad], 0, [], None, "unconverged", why, 1e-8)
-    assert rec["iteration_converged"] is False and (rec["grid"], rec["attempts"]) == (800, [why])
-    assert "keeps doubling" in unfinished
-    rec, unfinished = R.assemble([dict(bad, n=400)], 1, [], None, "unconverged", "ambient level 2 did not converge",
+def test_a_failed_grid_does_not_end_the_sequence():
+    # 800 fails, so 1600 needs its own pair with 3200
+    rec, chain, why = R.assemble(record((800, None), (1600, 0.1), (3200, 0.1)), "turbulent", "", 1e-8)
+    assert why is None and rec["grids"] == [1600, 3200]
+    name = "grid doubling to 25600 not met"
+    rec, chain, why = R.assemble(record((800, 0.1), (1600, 0.1), (25600, None), tight=None), "unconverged", name, 1e-8)
+    assert chain is None and why is None and rec["iteration_converged"] is False and rec["grid"] == 25600
+    assert rec["attempts"] == ["the iteration did not converge on 25600 intervals"] and "grids" not in rec
+    rec, chain, why = R.assemble(record((12800, 0.2), (25600, 0.1), tight=None), "unconverged", name, 1e-8)
+    assert why is None and rec["grids"] == [12800, 25600]                       # step 2 not met on the finest grid
+    assert R.assemble(record((6400, None), tight=None), "unconverged", name, 1e-8)[2] is not None
+
+
+def test_free_shear_failures_before_the_grids_and_at_step_3():
+    solves = record((800, 0.1))[:2] + [solve_of("ambient 1", 400, ok=False)]
+    rec, chain, why = R.assemble(solves, "unconverged", "ambient level 1 did not converge", 1e-8)
+    assert chain is None and why is None and (rec["grid"], rec["iteration_converged"]) == (400, False)
+    rec, chain, why = R.assemble(record((800, 0.1), tight_ok=False), "unconverged", "iteration tolerance (step 3)",
                                  1e-8)
-    assert unfinished is None and rec["grid"] == 400
-    calls = [dict(n=400, tol=1e-8, ok=True, S=0.1 * 1.01 ** i, ratio=0.02) for i in range(9)]
-    history = [(f"ambient {j}", abs(calls[j]["S"] - calls[j - 1]["S"]) / calls[j]["S"]) for j in range(1, 9)]
-    rec, unfinished = R.assemble(calls, 9, history, None, "cannot run", "S still changes at ambient level 8", 1e-8)
-    assert unfinished is None and len(rec["ambient_sequence"]) == 9 and "grids" not in rec
+    assert rec["iteration_converged"] is False and chain[-1]["grid"] == 800          # the finer grids still follow
+    nine = [solve_of(f"ambient {j}", 400, 0.1 * 1.01 ** j) for j in range(9)]
+    rec, chain, why = R.assemble(nine, "cannot run", "S still changes at ambient level 8", 1e-8)
+    assert why is None and len(rec["ambient_sequence"]) == 9 and "grids" not in rec
+
+
+class FakeFree:
+    """a layer that only counts; the solve gives the value listed for its grid."""
+    def __init__(self, values):
+        self.values, self.record, self.stage = values, [], ""
+
+    class Layer:
+        def __init__(self, flow, model, width, n):
+            self.n, self.x = n + 1, [width]
+
+    @staticmethod
+    def interpolate(old, U, g, new, edge):
+        return dict(U), dict(g)
+
+    def solve(self, layer, U, g, edge):
+        v = self.values[layer.n - 1]
+        self.record.append(solve_of(self.stage, layer.n - 1, v, v is not None))
+        return v is not None
+
+
+@pytest.mark.parametrize("values, labels", [
+    ({1600: 0.1, 3200: 0.1}, []), ({1600: None, 3200: 0.1}, [R.FINER_FAILED]),
+    ({1600: 0.2, 3200: None}, [R.FINER_FAILED, R.FINER_MOVED])])
+def test_free_shear_goes_on_to_3200_and_labels(values, labels):
+    free = FakeFree(values)
+    pair = [solve_of("domain x2", 400), dict(solve_of("grid", 800), state=(FakeFree.Layer("", "", 1.0, 800), {}, {}, 0))]
+    out = R.finer_grids(free, free, "plane_jet", "sa", pair, lambda v: 1e-4)
+    assert out["grids"] == [400, 800, 1600, 3200] and out["values"][2:] == [values[1600], values[3200]]
+    assert out["labels"] == labels
+
+
+# ------------------------------------------------------------------------------------------ labels beside the answers
+
+def test_wall_part_keeps_the_labels_and_names_a_missing_gap_mean(monkeypatch):
+    curved = [r for r, row in ROWS.items() if row["flow"] == "curved_channel"][:2]
+    finer = dict(main=[dict(start=k, grids=[200, 400], values=[1.0, 1.0], labels=[]) for k in (1, 2)])
+
+    class Map:
+        cases = staticmethod(lambda path: [({}, [ROWS[r] for r in curved])] if path == S.ROW_FILES[0] else [])
+        limits = staticmethod(lambda group: {})
+
+        @staticmethod
+        def run_case(case, group, model, beside=None):
+            beside[curved[0]] = dict(finer_grids=finer, gap_mean=0.5)
+            beside[curved[1]] = dict(finer_grids=finer)
+            return {r: {} for r in curved}
+
+    monkeypatch.setattr(R, "load", lambda root, module: Map)
+    out = R.wall_part("x", "sa", 0, ROWS)
+    assert out[curved[0]]["gap_mean"] == 0.5 and out[curved[0]]["finer_grids"] == finer
+    assert "gap_mean" not in out[curved[1]] and "no value" in out[curved[1]]["gap_mean_failed"]
+
+
+def test_reference_document_prints_the_labels_beside_and_not_in_the_answers(tmp_path):
+    finer = dict(main=[dict(start=k, grids=[400, 3200], values=[1.5, None], labels=["finer grid failed"])
+                       for k in (1, 2)])
+    root, out = make(tmp_path, {ANNULUS: record_row(ANNULUS, finer_grids=finer, gap_mean=0.25)})
+    code, ans = run(tmp_path, root, out)
+    beside = Path(str(ans) + ".beside.md")
+    assert code == 0 and "LABEL: finer grid failed" in beside.read_text() and "gap mean" in beside.read_text()
+    assert "finer" not in ans.read_text() and "gap_mean" not in ans.read_text()
+    root, out = make(tmp_path)                                                    # no labels: no stale file
+    assert run(tmp_path, root, out)[0] == 0 and not beside.exists()
+
+
+# ---------------------------------------------------------------------------------------------------- several machines
+
+def test_machines_share_the_parts_without_overlap(monkeypatch):
+    plain, bent = "channel.Ub.Re186", next(r for r, row in ROWS.items() if row["flow"] == "curved_channel")
+    fake = [("wall", i, [bent if i >= 5 else plain]) for i in range(10)]
+    monkeypatch.setattr(R, "plan", lambda rows, root: fake)
+    args = lambda m: type("A", (), dict(v1=False, wall_root="x", machine=m))
+    shares = [R.all_parts(args(f"{m}/3")) for m in (1, 2, 3)]
+    assert sorted(sum(shares, [])) == sorted(R.all_parts(args("1/1"))) and sum(map(len, shares)) == 30
+    for of in (1, 2, 3):                                              # the five slow parts spread evenly
+        held = [sum(p[0] == "sst" and p[2] >= 5 for p in R.all_parts(args(f"{m}/{of}"))[k::4])
+                for m in range(1, of + 1) for k in range(4)]
+        assert sum(held) == 5 and max(held) == (2 if of == 1 else 1)
+    for bad in ("0/3", "4/3", "2"):
+        with pytest.raises(SystemExit, match="--machine"):
+            R.all_parts(args(bad))
+
+
+def test_merge_refuses_other_solver_sources_and_conflicting_files(tmp_path):
+    def put(d, name, sha, extra=0):
+        R.write(tmp_path / d / "records" / name,
+                dict(model="sa", solver="wall", provenance=dict(source_sha256=sha), rows={}, extra=extra))
+
+    put("a", "sa_wall_000.json", "1")
+    put("b", "sa_wall_001.json", "1")
+    merge = lambda *src: R.main(["merge", "--out", str(tmp_path / "all"), *(str(tmp_path / d) for d in src)])
+    assert merge("a", "b") == 0 and len(list((tmp_path / "all" / "records").glob("*.json"))) == 2
+    put("c", "sa_wall_002.json", "2")
+    with pytest.raises(SystemExit, match="other wall sources"):
+        merge("c")
+    put("d", "sa_wall_000.json", "1", extra=1)
+    with pytest.raises(SystemExit, match="differs"):
+        merge("d")
+    assert len(list((tmp_path / "all" / "records").glob("*.json"))) == 2
+
+
+def test_one_document_refuses_records_of_two_solver_versions(tmp_path, capsys):
+    root, out = make(tmp_path)
+    rec = json.loads((out / "sa_000.json").read_text())
+    rec["provenance"]["source_sha256"]["src/turbmom/b1d.py"] = "0" * 64
+    (out / "sa_000.json").write_text(json.dumps(rec))
+    refused(tmp_path, root, out, "solved with another src/turbmom/b1d.py", capsys)
 
 
 # ------------------------------------------------------------------------------- the real solvers, verification cases
@@ -398,6 +534,12 @@ def test_wall_solver_records_are_readable_and_repeat_bit_for_bit(tmp_path, case,
 def test_free_solver_record_agrees_with_the_solver_own_status(tmp_path):
     a = verification(tmp_path / "a.json", "free", "mixing_r03", "sa")
     assert words(a, "free", ("S",)) == {"turbulent"}
+    code = (f"import sys; sys.path.insert(0, 'tools'); import b1d_run_rows as R; "
+            f"free = R.load({str(FREE_ROOT)!r}, 'b1d_free'); "
+            "rec, finer, why = R.free_start(free, 'mixing_r03', 'sa', 1.0, lambda s: 1e-3 * abs(s)); "
+            "print(finer['grids'][-1] >= 3200, finer['labels'], why)")
+    out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    assert out.split() == ["True", "[]", "None"]
 
 
 @pytest.mark.skipif(not has(WALL_ROOT, "b1d_rows_map.py"), reason="wall solver not checked out")

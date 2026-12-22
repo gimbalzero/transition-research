@@ -40,9 +40,10 @@ def stub_records(runner, tmp_path, monkeypatch):
             (tmp_path / rel).write_text("# invented\n")
     wall = [r for r in ROWS.values() if r["flow"] == "channel"][:1]
     fake_map = SimpleNamespace(cases=lambda path: [({"flow": "channel"}, wall)] if path == S.ROW_FILES[0] else [],
-                               run_case=lambda case, group, model: {wall[0]["row_id"]: {"main": {"starts": [1, 2]}}})
+                               run_case=lambda case, group, model, beside=None: {
+                                   wall[0]["row_id"]: {"main": {"starts": [1, 2]}}})
     monkeypatch.setattr(runner, "load", lambda root, name: fake_map)
-    monkeypatch.setattr(runner, "free_start", lambda *a, **k: ({"x": 1.5}, None))
+    monkeypatch.setattr(runner, "free_start", lambda *a, **k: ({"x": 1.5}, None, None))
     monkeypatch.setattr(runner.subprocess, "run",
                         lambda *a, **k: SimpleNamespace(stdout="0" * 40 + "\n", returncode=0))
     args = SimpleNamespace(wall_root=str(tmp_path), free_root=str(tmp_path), out=str(tmp_path / "o"))

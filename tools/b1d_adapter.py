@@ -193,14 +193,22 @@ def read_logs(wall_root, free_root):
 
     rel = WALL_LOGS["compare"]
     lines = read_log(wall_root, rel)
-    body = lines[1:-1] if lines and lines[-1].startswith("failed") else lines[1:]
+    summaries = (r"failed: (\d+)", r"outputs passed \d+, failed (\d+); case-model pairs not settled \d+")
+    summary = next((p for p in summaries if lines and re.fullmatch(p, lines[-1].strip())), None)
     fails = 0
-    for name, m in matched(body, rel, [
-            ("row", rf"(\S+)\s+{TURB}\s+\S+\s+first\s+\S+\s+second\s+\S+\s+diff\s+(\S+)\s+(PASS|FAIL)")]):
+    for name, m in matched(lines[1:-1] if summary else lines[1:], rel, [
+            ("row", rf"(\S+)\s+{TURB}\s+\S+\s+first\s+\S+\s+second\s+\S+\s+diff\s+(\S+)\s+(PASS|FAIL)"),
+            ("side", rf"\S+ \(inertial side\)\s+{TURB}\s+\S+\s+first\s+\S+\s+second\s+\S+\s+diff\s+\S+\s+(PASS|FAIL)"),
+            ("none", rf"\S+\s+{TURB}\s+not settled \((?:first|second|first and second) code\)")]):
+        if name == "none":                                    # not compared: it adds no difference and no pass
+            continue
+        if name == "side":                                    # an unscored side value: no part of the pair's number
+            fails += not ok(m.group(2))
+            continue
         second.setdefault((m.group(1), m.group(2)), []).append((float(m.group(3)) * 1e-3, ok(m.group(4))))
         fails += not ok(m.group(4))
-    if lines and lines[-1].startswith("failed"):
-        closed(lines, rel, r"failed: (\d+)", fails)
+    if summary:
+        closed(lines, rel, summary, fails)
 
     for group in SWEEP_LOGS:
         rel = f"validation/turbmom_b1d_sweep_{group}.log"
@@ -259,7 +267,7 @@ def read_logs(wall_root, free_root):
     lines = read_log(free_root, rel)
     fails = 0
     head = rf"(\S+)\s+{TURB}\s+j=\d+ start [12]"
-    for name, m in matched(lines[1:-1], rel, [("diff", head + r" diff\s+(\S+)\s+(PASS|FAIL)"),
+    for name, m in matched(lines[1:-1], rel, [("diff", head + r" diff\s+(\S+)\s+(PASS|FAIL)(?:\s+\[second: [^\]]*\])?"),
                                               ("none", head + r" not compared: .*")]):
         if name == "diff":
             second.setdefault((free_flow(m.group(1)), m.group(2)), []).append((float(m.group(3)) * 1e-3,
@@ -541,6 +549,8 @@ def main(argv=None):
     if beside is not None:
         Path(args.out + ".beside.md").write_text(beside, encoding="utf-8")
         print(beside)
+    else:
+        Path(args.out + ".beside.md").unlink(missing_ok=True)      # no stale text beside new answers
     return 0
 
 
