@@ -126,7 +126,7 @@ They were seen first, so they are requirements. Worded after the judge ([page](b
 
 The second fact is the sharpest, with its limits: near Re_τ 181 only, about 4 to 8% in length. A rule that has one solution and uses neither the radius, nor the pressure gradient as an input, nor
 transport across the layer gives both flows the same length ([conditions and data](buffer_layer_uniform_fall.md)). An exact rule therefore needs one of these three, or
-more than one solution. A rule without them could still miss each flow by only 2 to 4%. The pressure gradient is an input a rule may use, although it enters no equation for the
+more than one solution, or an input the argument doesn't cover (bulk or centre velocity, a Laplacian of U). A rule without them could still miss each flow by only 2 to 4%. The pressure gradient is an input a rule may use, although it enters no equation for the
 fluctuations. Version 1's (r/r_w)^q contains the radius, with q fitted.
 
 ## 7. Assumed, not checked
@@ -160,7 +160,7 @@ y⁺ 60 to 100; Re_τ 1000 / 5200:
 - My memory in section 4 that ε/P is "near 1" was wrong by more than 10% here, and the estimate of route 2 in section 3 (about 1.00) was too low
   for the energy part, which is 1.03.
 
-**Could transport also explain the shorter length in a pipe?** A paper argument, not judged: energy leaves the production peak in both directions.
+**Could transport also explain the shorter length in a pipe?** A paper argument, not checked by the judge: energy leaves the production peak in both directions.
 Towards the wall the area grows, so it is diluted: a shorter length below y⁺ 12, the right sign. Towards the axis the area shrinks, so it is
 concentrated: a **longer** length above, the wrong sign, since the pipe's is shorter up to y⁺ 40 at least. So on this argument transport alone
 is not one cause for both facts. A change of the peak's own strength could overrule it; that needs a solve.

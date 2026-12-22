@@ -43,16 +43,19 @@ at every Re_τ. Neither "uniform" nor "fading" above 180 is established. "32 to 
 
 ## Pipe and channel at equal stress
 
-**Judged UPHELD WITH LIMITS** (`judge/v2_low_re_audit.md`, third part). My first statement was worded too widely and is withdrawn. *The judge's MAY CLAIM sentence
-goes here word for word once the report is on the coordinator's branch; until then, quote nothing from this section.*
+**Judged UPHELD WITH LIMITS** (`judge/v2_low_re_audit.md`, third part). My first statement was worded too widely and is
+withdrawn. What may be claimed, in the judge's words:
+
+> Near Re_tau 181 the mixing length over y+ 5 to 40 is about 4 to 8% shorter in a pipe than in a channel at equal stress. A rule with one solution that uses only wall distance, viscosity, half-width, stress and wall-normal derivatives of U can't be exact in both.
 
 *What the data show.* Near Re_τ 181, at constant density and the same total stress at every wall distance, the mixing length over y⁺ 5 to 40 is **about 4 to 8% shorter
 in a pipe than in a plane channel**. The judge added Hoyas & Jiménez 186 and Pirozzoli et al. 2021, which I had left out: all nine pairs have the same sign at every
-height, by at least 2.2%.
+height, by at least 2.2%. The size at a single height isn't resolved: codes for one geometry differ by up to 4.7% there.
 
 *Conditions for the argument about rules.*
 - Constant density, smooth wall, fully developed, equal Re_τ, so equal τ̂ = 1 − y⁺/Re_τ.
-- The rule uses neither the radius, nor the pressure gradient as an input, nor transport across the layer.
+- The rule uses neither the radius, nor the pressure gradient as an input, nor transport across the layer. Rules with the bulk or centre velocity, or a Laplacian
+  of U, aren't covered either.
 - **The rule has one solution, and the mean shear is solved for, not given. This condition carries the argument.** With the simulated shear as input,
   l = (τ̂ − S)^½/S is exact in both flows, and it uses only stress and shear.
 
