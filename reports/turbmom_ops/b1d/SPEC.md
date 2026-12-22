@@ -69,6 +69,8 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
    An iteration that fails on a coarser grid does not end the sequence: keep doubling up to the finest grid.
 3. The finest value is the score. A tenfold tighter iteration tolerance must change it by less than a tenth of that
    limit.
+   The solve then goes on to at least 3200 intervals whatever the pair says. Each grid's value is printed, and the row gets the
+   label "finer grid failed" or "finer grid moved more than the limit" where that happens. The label does not change the status.
 
 4. **Which solution.** Symmetric flows are solved on the half domain with symmetry. Every case is solved from two starts:
    ν_t = min(0.41 u_τ d, 0.09 u_τ L), and ten times that. Here d is the distance to the nearest wall, u_τ is that wall's
@@ -93,7 +95,9 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   on the frame. Models built on strain rate alone do not depend on this choice; S-A and SST do. Their
   inertial-frame vorticity result is printed beside the score and never scored.
 - **Curved channel.** One-dimensional in r, with no Dean cells. The reference averages over them, so a miss may come from
-  the missing cells as well as from the rule. This is printed with the row.
+  the missing cells as well as from the rule. This is printed with the row. U_b in Re_b and C_f is the r-weighted mean,
+  ∫U r dr/(r_c H), which the reference's own data hold at 1; the plain gap mean is up to 0.2% lower. The result with the plain
+  mean is printed beside the score and never scored.
 - **Sink flow.** Solved in similarity variables with boundary-layer (shear-only) production. A non-zero free-stream k or
   ω cannot be self-similar there, because the model makes both decay while similarity needs them to grow. For k-ω and SST
   the ambient values are therefore taken to zero, not to the values of design section 6: the solve is repeated with
@@ -395,6 +399,8 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Section 9, how often our rule is scored, and section 10, when it is run (2026-12-22, after the freeze, before any row was scored; owner's approval) | our rule is scored once; run only when the owner says so | each version is scored once on every row, every version reported; run after the three reference columns | the owner's plan is to correct the 1-D derivation until the set is passed, which needs more than one scoring. No centre, band, input or status changed |
 | Section 9, the conditions for versions (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day) | one paragraph per version | what a version is, version 1, a fixed calibration list, a log of screens, scoring again, a stop rule, what a full pass says, two rows kept as a final check (the owner's own decision) | the judge found the first wording NOT TESTABLE (`../judge/b1d_versions_gate.md`). Its next reports (`../judge/b1d_versions_gate_rev1.md`, `../judge/b1d_versions_gate_rev1b.md`) gave the closing wordings now used. Later versions need the judge, not a new approval by the owner. No centre, band, input or status changed |
 | Section 4, rotating flows (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day; not yet judged) | the Coriolis force enters the mean momentum only | the same for models without stress equations; a rule that carries the stresses also has the exact Coriolis production | the term is exact, and without it the answer would depend on the frame. The three reference models are not affected |
+| Section 4, curved channel (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day; [judge](../judge/b1d_solver_wall_gate2.md): a correction of the solver, no centre, band or input moves) | U_b not defined; the solvers used the plain gap mean | the r-weighted mean, as in the reference's data; the plain mean printed beside | the two differ by up to 0.5% in C_f at the smallest r_c/H, against a 1% band |
+| Section 4, finer grids (same date and authority; the judge's finding 2 in the same report) | nothing after an accepted pair | solve on to at least 3200 and label a later failure or move; the status is unchanged | SST on an off-row curved channel passed the test on 200 and 400 intervals and failed from 800 on |
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.
