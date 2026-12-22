@@ -25,6 +25,8 @@ p + ρR_nn uniform (supersonic).
 | `tools/b1d_run_rows.py` | 41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c |
 | `tools/b1d_score.py` | 64b34a733c87ced98f7727d13f9827b9eb5817305ec7b6c03fe12c5cb8a9f99d |
 | `tools/b1d_adapter.py` | 47d185ed1f43ce378c405be8d18ae359afde6165ca5e2aee268b78c36ee420a3 |
+| `reports/turbmom_ops/b1d/rows.json` | c5abb3beecd5e9ff09226bf354e2e41ed369aa8690c2bd58cde86ff3b2041f46 |
+| `reports/turbmom_ops/b1d/rows_f7_f5t.json` | 4277906810c80b74f335c05dd66fac7cc97455f5298dc8d92b9d2b368e18a58f |
 
 ## Settings
 - Grids from 100 cells, doubling, at most 25600; the accepted pair by the row's limit; finer grids to 3200.
@@ -55,4 +57,5 @@ C_f/2 = K Re_θ (1 + H) of the reference values (`b1d_rows_map.start_guess`).
     009 sink: sink_flow.Re_theta.K2.75e-06 sink_flow.H.K2.75e-06
 
 ## Second code (before this file, off the rows)
-`turbmom_b1d_ssglrr_layers_compare.log`: supersonic 3.2e-7 and 1.1e-7, sink Re_θ 1.6e-6 and H 3.5e-7.
+`turbmom_b1d_ssglrr_layers_compare.log`: supersonic 3.2e-7 and 1.1e-7, sink Re_θ 1.6e-6 and H 3.5e-7. This covers one condition per flow; the judge's own solver adds the sink at
+K 2e-6 and the channel at Mach 2 and 3.3, within 2e-5.

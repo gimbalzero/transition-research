@@ -56,23 +56,26 @@ ALWAYS = (
     "Held rows (SPEC section 4) appear in the tables as \"not run: no answer given\".",
     "Six verdicts have no second-code comparison at their rotation rate: rotating channel Ro 2.1 and 2.7 (both walls), "
     "rotating pipe N 2 and 4. Off the rows, at Ro 2.5 and at N 3, neither code converged.",
-    "The partial headline and the \"of 117\" in the tables below are not to be quoted. The count to quote is the one "
-    "stated here; other models are compared on the same 99 wall rows only.",
     "Couette-Poiseuille near zero stress: the per-wall runner reaches its answer by carrying up the 100-cell field. "
     "Started directly on 200 cells both starts fail there, and on 400 the tenfold one (judge, off the rows), so "
     "agreement of the two starts is weak evidence of a unique solution there.",
 )
-NOT_ADDED = ("Corenflos intermediate: the wall without a row starts from the other wall's value. The five CPQS rows (one "
-             "row wall) are from the rms-start run.")
+NOT_ADDED = ("Corenflos intermediate and the five CPQS rows: the source gives a reference value for the wall that has no "
+             "row, but the runs joined here did not start that wall from it (Corenflos started it from the other wall's "
+             "value; the CPQS rows are from the rms-start run).")
 ADDED = ("The five CPQS rows and Corenflos intermediate are started from each wall's own reference value (the wall "
          "without a row from the source's value); those results count and the earlier ones are printed beside.")
 LAYERS = ("Sink flow and supersonic channel and pipe: second code turbmom_b1d_ssglrr_layers_compare.log; checks of SPEC "
           "section 8 from turbmom_b1d_ssglrr_laminar_layers.log and the flow's own lines of "
-          "turbmom_b1d_ssglrr_layers_mms.log.")
+          "turbmom_b1d_ssglrr_layers_mms.log. That second code covers one condition per flow; the judge's own solver adds "
+          "the sink at K 2e-6 and the channel at Mach 2 and 3.3, within 2e-5.")
 
 
 def front(layers, added=False):
-    return FRONT + ALWAYS + (ADDED if added else NOT_ADDED, LAYERS if layers else ABSENT)
+    quote = ("The partial headline and the \"of 117\" in the tables below are not to be quoted. The count to quote is "
+             "the one stated here; other models are compared on the same " + ("112" if layers else "99 wall") +
+             " rows only.")
+    return FRONT + ALWAYS + (quote, ADDED if added else NOT_ADDED, LAYERS if layers else ABSENT)
 
 
 def take_added(parts, added, held):
@@ -94,14 +97,23 @@ def first_edition():
     return S.load_rows(tuple(S.B1D / "edition1" / p.name for p in S.ROW_FILES))
 
 
+def layer_rows(rows):
+    """the sink and supersonic rows that are scored."""
+    return [i for i, r in rows.items() if r["scored"]
+            and (r["flow_kind"] == "sink" or r["flow"].startswith("compressible"))]
+
+
 def count_line(doc, rows, edition, layers=False):
-    """rows passed among the wall rows of one edition, and how many of them this model cannot run."""
+    """rows passed in one edition: among the wall rows, and with the sink and supersonic run joined among those too;
+    how many of them this model cannot run."""
     results = S.evaluate(json.loads(json.dumps(doc)), rows)[1]
-    ids = wall_rows(rows)
+    others = layer_rows(rows)
+    ids = wall_rows(rows) + (others if layers else [])
     states = [r["status"] for (rid, _), r in results.items() if rid in set(ids)]
-    return (f"{edition}: {states.count('pass')} of {len(ids)} wall rows passed, "
-            f"{sum(rows[i]['flow'] in ROUGH for i in ids)} of them rough rows it cannot run; 13 sink and supersonic "
-            "rows " + ("counted apart" if layers else "not run") + ".")
+    rough = sum(rows[i]["flow"] in ROUGH for i in ids)
+    what = f"rows passed (wall rows, with the {len(others)} sink and supersonic rows)" if layers else "wall rows passed"
+    tail = "." if layers else f"; {len(others)} sink and supersonic rows not run."
+    return f"{edition}: {states.count('pass')} of {len(ids)} {what}, {rough} of them rough rows it cannot run{tail}"
 
 
 def edition_text():

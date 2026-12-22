@@ -187,7 +187,8 @@ not coded here.
 ## 7. What the code does and does not cover
 
 `src/turbmom/b1d_ssglrr.py` (added after this page's first commit) covers the incompressible plane and cylindrical forms of 4.1 and 4.2 with the boundary
-conditions of section 5. Not coded: sink, compressible, free shear; rough walls cannot be run.
+conditions of section 5. The sink, compressible and free-shear forms were coded later, in `b1d_ssglrr_layers.py`
+(sections 12 and 16; free shear is unfinished); rough walls cannot be run.
 
 ## 8. Verification plan and pass lines (fixed before the first solve)
 
@@ -258,11 +259,11 @@ SPEC.md on this branch (sink flow and free shear).
 
 The one stiff point: the rotating-pipe verification case from the ten-times start needs the march on the 100-cell grid.
 **Not done:** Yin's rotating points at Re_b 20000 (only in a figure whose other panels show benchmark conditions); any
-published pipe or curved-channel value (none found); the AIAA J. 2016 paper and erratum; sink, supersonic and free shear
-are not coded. SPEC's procedure takes every row to at least 3200 cells: one start of the channel, rotating pipe or curved
+published pipe or curved-channel value (none found); the AIAA J. 2016 paper and erratum. At the time of this section sink,
+supersonic and free shear were not coded (for the first two see section 16). SPEC's procedure takes every row to at least 3200 cells: one start of the channel, rotating pipe or curved
 channel to 3200 took 4-5 s on one core, and a tenfold tighter solve there 4-9 s.
 
-## 12. Sink, supersonic and free shear (added after the coordinator's second task; NOT ready for rows)
+## 12. Sink, supersonic and free shear (added after the coordinator's second task; sink and supersonic completed in section 16, free shear NOT ready)
 
 Code `src/turbmom/b1d_ssglrr_layers.py`. Manufactured solutions (`turbmom_b1d_ssglrr_layers_mms.log`): sink (4 cases) and
 supersonic channel and pipe (6 cases) second order; plane jet second order. **Free shear is unfinished and parked:**
@@ -381,6 +382,8 @@ start fails on 100 and 200 cells at 0.01 and on 100 to 3200 at 0.003 (each grid 
 converged to continue from). At 0.01 it converges on 400 cells to another state (Re_τ 347.7 against 406.6, residual
 8e-12), which carried to 800 and 1600 cells goes over to the common solution: that state exists on the coarse grid only.
 So the solution the model has here is reached from other starts; the failure of the first start is the iteration's.
+In short, upper values that work from both starts: 0.09, 0.06, 0.04, 0.02; upper values that do not from the first start:
+0.01 (only the coarse-grid state, on 400 cells) and 0.003 (nothing); from the tenfold start all of them work.
 
 ## 11. Further disclosure
 
