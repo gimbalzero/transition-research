@@ -34,12 +34,6 @@
    rotating Ro 0.45         stable      0.03    -0.023  0.313
    rotating Ro 0.45         stable      0.10    -0.043  0.606
    rotating Ro 0.45         stable      0.30    -0.363  0.892
-   rotating Ro 1.5          unstable    0.03    +0.811  0.521
-   rotating Ro 1.5          unstable    0.10    +0.619  0.895
-   rotating Ro 1.5          unstable    0.30    +0.532  0.995
-   rotating Ro 1.5          stable      0.03    -0.160  0.176
-   rotating Ro 1.5          stable      0.10    -0.178  0.478
-   rotating Ro 1.5          stable      0.30    -0.265  0.886
    curved r_c/H 40.5        convex      0.03   +0.0014  0.781
    curved r_c/H 40.5        convex      0.10   +0.0075  0.979
    curved r_c/H 40.5        convex      0.30   +0.0215  0.999
@@ -53,23 +47,12 @@
    curved r_c/H 20          concave     0.10   -0.0165  0.987
    curved r_c/H 20          concave     0.30   -0.0544  1.000
 
-3. the two starts where a point is unconverged (n = 400); residual: rms of residual over (|q| + scale)
-   rotating channel Ro 0.9  start    1  iterations  400  converged     residual  2.7e-13  largest k/U_b^2  7.5e-03  unstable 1.7488e-03  stable 4.6035e-04
-   rotating channel Ro 0.9  start   10  iterations  400  NOT CONVERGED residual  4.9e+01  largest k/U_b^2  7.3e-03  unstable 2.1858e-03  stable 1.1705e-03
-   rotating channel Ro 0.9  start   10  iterations 3000  NOT CONVERGED residual  4.9e+01  largest k/U_b^2  7.3e-03  unstable 2.1858e-03  stable 1.1705e-03
-   rotating pipe N 2        start    1  iterations  400  NOT CONVERGED residual  4.5e-01  largest k/U_b^2  5.4e-06  wall 1.6619e-03
-   rotating pipe N 2        start    1  iterations 3000  NOT CONVERGED residual  2.0e-03  largest k/U_b^2  1.8e-06  wall 1.5874e-03
-   rotating pipe N 2        start   10  iterations  400  NOT CONVERGED residual  5.5e+00  largest k/U_b^2  2.2e-05  wall 2.3243e-03
-   rotating pipe N 2        start   10  iterations 3000  NOT CONVERGED residual  1.1e-01  largest k/U_b^2  7.9e-06  wall 2.0800e-03
-
-4. friction over the plane channel's (model plane u_tau^2/U_b^2 2.503807e-03, simulation 2.500e-03)
+3. friction over the plane channel's (model plane u_tau^2/U_b^2 2.503807e-03, simulation 2.500e-03)
    point                    wall         model      sim model change / sim change
    rotating Ro 0.15         unstable     1.148    1.225                   0.65
    rotating Ro 0.15         stable       0.471    0.681                   1.66
    rotating Ro 0.45         unstable     0.979    0.929                   0.30
    rotating Ro 0.45         stable       0.207    0.353                   1.23
-   rotating Ro 1.5          unstable     0.177    0.137                   0.95
-   rotating Ro 1.5          stable       0.098    0.085                   0.99
    curved r_c/H 40.5        convex       0.914    0.846                   0.56
    curved r_c/H 40.5        concave      1.079    1.176                   0.45
    curved r_c/H 20          convex       0.837    0.811                   0.86
@@ -78,3 +61,5 @@
    curved r_c/H 10          concave      1.201    1.272                   0.74
    curved r_c/H 6           convex       0.630    0.706                   1.26
    curved r_c/H 6           concave      1.237    1.281                   0.84
+   curved r_c/H 3           convex       0.438    0.575                   1.32
+   curved r_c/H 3           concave      1.246    1.241                   1.02

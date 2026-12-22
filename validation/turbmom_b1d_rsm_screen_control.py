@@ -26,7 +26,7 @@ if __name__ == "__main__":
     row = tab[(tab[:, 0] == 20000) & (tab[:, 1] == 0)][0]
     p = dict(name="plane", Re_b=row[0], dns=dict(wall=(row[2] / row[0])**2))
     S.friction = friction_wall
-    status, fine, two, _ = S.run_point("control", case, p)
+    status, fine, two = S.run_point("control", case, p)
     v, d = fine["fr"]["wall"], p["dns"]["wall"]
     print("  status: %s" % status)
     print("\nplane channel Re_b %.0f: u_tau^2/U_b^2 model %.6e, simulation %.6e (Re_tau %.0f), error %+.1f%%, n %d"

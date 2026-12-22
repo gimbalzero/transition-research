@@ -145,42 +145,97 @@ def friction(kind, s, q):
     return dict(wall=8 * abs(tau[1][1]))                                             # lambda
 
 
+CAPS = (3.0, 0.3)                # time-step caps of the march, tried in this order
+
+
+def converge(s, q, tol=1e-9):
+    """(q, converged): the damped march with each cap in turn, from the same field and driving value."""
+    drive = s.get_drive() if s.case.constraint else None
+    for cap in CAPS:
+        if drive is not None:
+            s.set_drive(drive)
+        out, info = s.solve_march(q.copy(), cap=cap, tol=tol)
+        if info["converged"]:
+            return out, True
+    return out, False
+
+
+def ladder(kind, case_of, p, factor, weight=None):
+    """Solves of one start: n = 200 from the starting field, each finer grid from the one before. Yields dicts."""
+    n, prev = 200, None
+    while True:
+        case = case_of(p, weight) if weight else case_of(p)
+        if prev is not None and case.constraint:
+            setattr_drive = prev["s"].get_drive()
+        s = m.Solver(case, n)
+        if prev is None:
+            q0 = s.start(factor)
+        else:
+            if case.constraint:
+                s.set_drive(setattr_drive)
+            q0 = np.stack([np.interp(s.yc, prev["s"].yc, prev["q"][:, j]) for j in range(m.NV)], axis=1)
+        q, ok = converge(s, q0)
+        prev = dict(n=n, factor=factor, ok=ok, s=s, q=q, case_of=case_of)
+        if ok:
+            prev.update(fr=friction(kind, s, q), nut=s.max_nut_ratio(q))
+        yield prev
+        n *= 2
+
+
 def one_solve(kind, case_of, p, n, factor, tol, weight):
-    case = case_of(p, weight) if weight else case_of(p)
-    s = m.Solver(case, n)
-    q, info = s.solve(s.start(factor), tol=tol, max_iter=400)
-    return dict(n=n, factor=factor, ok=info["converged"], iters=info["iters"], fr=friction(kind, s, q),
-                nut=s.max_nut_ratio(q), s=s, q=q)
+    """The first-start solve on n intervals (ladder up to n)."""
+    for r in ladder(kind, case_of, p, factor, weight):
+        if r["n"] >= n or not r["ok"]:
+            return r
 
 
 def same(a, b, limit=LIMIT):
     return all(abs(a["fr"][w] / b["fr"][w] - 1) < limit for w in a["fr"])
 
 
+def show(r, tol="1e-09"):
+    """One log line of a converged solve."""
+    head = "    n %5d  start %4.0f  tol %s  " % (r["n"], r["factor"], tol)
+    return head + "%s  max nu_t/nu %8.2f  converged" % ("  ".join("%s %.6e" % kv for kv in r["fr"].items()), r["nut"])
+
+
 def run_point(kind, case_of, p, weight=None, log=print):
-    """Grids 200, 400, ... until the friction of every wall changes by < 0.5% (first start), two starts, tight
-    tolerance. Returns (status, finest solve of the first start, solves)."""
-    solves = []
+    """Grids 200, 400, ... until the friction of every wall changes by < 0.5% (first start); the second start taken
+    through the same grids; tolerance ten times tighter on the finest. Returns (status, first, second).
 
-    def do(n, factor, tol=1e-9):
-        r = one_solve(kind, case_of, p, n, factor, tol, weight)
-        solves.append(r)
-        log("    n %5d  start %4.0f  tol %.0e  %s  max nu_t/nu %8.2f  %s iters %d"
-            % (n, factor, tol, "  ".join("%s %.6e" % (w, v) for w, v in r["fr"].items()), r["nut"],
-               "converged" if r["ok"] else "NOT CONVERGED", r["iters"]))
-        return r
+    A start that fails on any grid of its ladder prints one line with no grid and no number: on which grid a solve that
+    does not settle gives up depends on the machine (seen on the laminar-like pipe at N = 2)."""
+    first = ladder(kind, case_of, p, 1.0, weight)
+    def report(factor, seq):
+        if seq and seq[-1]["ok"]:
+            for r in seq:
+                log(show(r))
+        else:
+            log("    start %4.0f  tol 1e-09  NOT CONVERGED (on the 200 or a finer grid)" % factor)
 
-    n = 200
-    coarse, fine = do(n, 1.0), do(2 * n, 1.0)
-    n = 2 * n
-    while not (coarse["ok"] and fine["ok"] and same(fine, coarse)) and 2 * n <= MAXN:
-        coarse, fine = fine, do(2 * n, 1.0)
-        n = 2 * n
-    two = do(n, 10.0)
-    tight = do(n, 1.0, 1e-10)
-    if not (fine["ok"] and two["ok"] and tight["ok"] and coarse["ok"]):
-        status = "unconverged"
-    elif not same(fine, coarse) or not same(tight, fine, LIMIT / 10):
+    coarse, fine = None, next(first)
+    seq = [fine]
+    while fine["ok"] and fine["n"] < MAXN and (coarse is None or not same(fine, coarse)):
+        coarse, fine = fine, next(first)
+        seq.append(fine)
+    report(1.0, seq)
+    target = fine["n"] if fine["ok"] else 400
+    seq = []
+    for two in ladder(kind, case_of, p, 10.0, weight):
+        seq.append(two)
+        if not two["ok"] or two["n"] >= target:
+            break
+    report(10.0, seq)
+    if not (fine["ok"] and two["ok"]):
+        return "unconverged", fine, two
+    q, ok = converge(fine["s"], fine["q"], tol=1e-10)
+    tight = dict(fine, q=q, ok=ok)
+    if ok:
+        tight.update(fr=friction(kind, fine["s"], q), nut=fine["s"].max_nut_ratio(q))
+        log(show(tight, "1e-10"))
+    else:
+        log("    tol 1e-10  NOT CONVERGED")
+    if not ok or coarse is None or not same(fine, coarse) or not same(tight, fine, LIMIT / 10):
         status = "unconverged"
     else:
         lam1, lam2 = fine["nut"] < 1, two["nut"] < 1
@@ -190,4 +245,9 @@ def run_point(kind, case_of, p, weight=None, log=print):
             status = "not unique"
         else:
             status = "ok"
-    return status, fine, two, solves
+    return status, fine, two
+
+
+def cell(r, wall, fmt="%12.6e"):
+    """A friction value for a table; '-' when the solve did not converge."""
+    return fmt % r["fr"][wall] if r["ok"] else "%12s" % "-"

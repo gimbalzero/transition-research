@@ -518,6 +518,52 @@ class Solver:
             rn = rn_new
         return q, dict(converged=False, iters=max_iter, change=np.nan)
 
+    # ----- damped march: the same result on every machine ----------------------------------------------------------
+    def solve_march(self, q, cap=3.0, tol=1e-9, max_iter=1500):
+        """(q, info). Pseudo-time march that accepts every step: the step is damped to a relative change of at most
+        0.3, and the time step (in units lref/utau) is a continuous function of that change, at most `cap` until the
+        change is small and unbounded then. No accept/reject branch, so rounding cannot send it down another path
+        (solve() has such a branch, and at stiff points converged or not with the processor)."""
+        from scipy.sparse import diags
+        c, n = self.case, self.n
+        con = c.constraint is not None
+        mass = np.ones((n, NV))
+        mass[:, 9] = 0.0
+        scale = self.scales(q)
+        T = c.lref / c.utau
+        dt = 1e-2 * T
+        for it in range(1, max_iter + 1):
+            r = self.residual(q)
+            lu = splu((diags((mass / dt).ravel()) - self.jacobian(q, r, scale)).tocsc())
+            dq = lu.solve(r.ravel()).reshape(n, NV)
+            dc = 0.0
+            if con:
+                value, grad, direct = self.measure(q)
+                x2 = lu.solve(self.drive_column(q, r).ravel()).reshape(n, NV)
+                dc = (c.constraint[2] - value - np.sum(grad * dq)) / (np.sum(grad * x2) + direct)
+                dq = dq + x2 * dc
+            change = float(np.max(np.abs(dq) / (np.abs(q) + 100 * scale)))
+            if not np.isfinite(change):
+                break
+            w = min(1.0, 0.3 / max(change, TINY))
+            new = q + w * dq
+            if con:
+                self.set_drive(self.get_drive() + w * dc)
+                change = max(change, abs(dc) / max(abs(self.get_drive()), TINY))
+            for j in (2, 3, 4, 8):
+                new[:, j] = np.maximum(new[:, j], 0.5 * q[:, j])
+            for j, (a, b) in zip((5, 6, 7), ((2, 3), (2, 4), (3, 4))):
+                lim = np.sqrt(np.abs(new[:, a] * new[:, b]))
+                new[:, j] = np.clip(new[:, j], -lim, lim)
+            new[:, 9] = np.clip(new[:, 9], 0.0, 1.0)
+            q = new
+            if change < tol and dt > 1e4 * T:
+                return q, dict(converged=True, iters=it)
+            dt = min(dt * min(max(0.1 / max(change, TINY), 0.7), 3.0),
+                     cap * T * max(1.0, (1e-2 / max(change, TINY))**3), 1e12 * T)
+            dt = max(dt, 1e-4 * T)
+        return q, dict(converged=False, iters=max_iter)
+
     # ----- driving as an unknown ----------------------------------------------------------------------------------
     def get_drive(self):
         c = self.case

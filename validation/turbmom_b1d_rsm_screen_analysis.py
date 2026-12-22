@@ -5,8 +5,7 @@ Run:  python validation/turbmom_b1d_rsm_screen_analysis.py
    solver's own model routine at alpha = 1): where a turbulent equilibrium exists, against the exact linear limits.
    No flow data is read.
 2. The local rotation or curvature ratio and alpha in the screen's own channel solutions.
-3. What the two starts did at Ro 0.9 and N 2 (longer iterations of the same solves).
-4. The response of the friction to rotation and curvature, against the plane channel.
+3. The response of the friction to rotation and curvature, against the plane channel.
 """
 import os
 import sys
@@ -95,20 +94,20 @@ def section1():
                 print("    %8.3f %10.4f %8.3f" % (key, abs(2 * sol[2]), 1 / sol[3]))
 
 
-def solve(kind, case_of, p, factor=1.0, n=400, iters=400, weight=None):
-    case = case_of(p, weight) if weight else case_of(p)
-    s = m.Solver(case, n)
-    q, info = s.solve(s.start(factor), max_iter=iters)
-    return s, q, info
+def solve(kind, case_of, p, weight=None):
+    """The screen's first-start solve on 400 intervals."""
+    r = S.one_solve(kind, case_of, p, 400, 1.0, 1e-9, weight)
+    assert r["ok"] and r["n"] == 400, (kind, p["name"])
+    return r["s"], r["q"]
 
 
 def section2():
     print("\n2. local ratio and alpha in the screen's solutions (first start, n = 400); H = half gap")
     print("   %-24s %-9s %6s %9s %6s" % ("point", "wall", "y/H", "ratio", "alpha"))
     for p in S.rotating_channel_points():
-        if p["Ro"] == 0.9:
+        if p["Ro"] in (0.9, 1.5):                                   # status: unconverged
             continue
-        s, q, info = solve("rotch", S.rotating_channel_case, p)
+        s, q = solve("rotch", S.rotating_channel_case, p)
         x, _, _ = s.extended(q)
         dU = s.cell_grad(x)[:, 0]
         om = 0.5 * p["Ro"]
@@ -122,7 +121,7 @@ def section2():
     for p in S.curved_points():
         if p["rc"] not in (40.5, 20.0):
             continue
-        s, q, info = solve("curved", S.curved_case, p, weight="area")
+        s, q = solve("curved", S.curved_case, p, weight="area")
         x, _, _ = s.extended(q)
         dU = s.cell_grad(x)[:, 0]
         for wall in ("convex", "concave"):
@@ -146,42 +145,22 @@ def response():
     q, info = s.solve(s.start(1.0))
     assert info["converged"]
     plane = abs(s.wall_stress(q)[0][0])                              # u_tau^2/U_b^2; C_f is twice this
-    print("\n4. friction over the plane channel's (model plane u_tau^2/U_b^2 %.6e, simulation 2.500e-03)" % plane)
+    print("\n3. friction over the plane channel's (model plane u_tau^2/U_b^2 %.6e, simulation 2.500e-03)" % plane)
     print("   %-24s %-9s %8s %8s %22s" % ("point", "wall", "model", "sim", "model change / sim change"))
     for kind, pts, case_of, weight, base_m, base_d, label in (
             ("rotch", S.rotating_channel_points(), S.rotating_channel_case, None, plane, 0.0025, "rotating "),
             ("curved", S.curved_points(), S.curved_case, "area", 2 * plane, 0.005, "curved ")):
         for p in pts:
-            if p["name"] in ("Ro 0.9", "r_c/H 3"):                    # unconverged
+            if p["name"] in ("Ro 0.9", "Ro 1.5"):                     # unconverged
                 continue
-            s, q, info = solve(kind, case_of, p, weight=weight)
-            assert info["converged"]
+            s, q = solve(kind, case_of, p, weight=weight)
             fr = S.friction(kind, s, q)
             for wall in fr:
                 rm, rd = fr[wall] / base_m, p["dns"][wall] / base_d
                 print("   %-24s %-9s %8.3f %8.3f %22.2f" % (label + p["name"], wall, rm, rd, (rm - 1) / (rd - 1)))
 
 
-def section3():
-    print("\n3. the two starts where a point is unconverged (n = 400); residual: rms of residual over (|q| + scale)")
-    rot = [p for p in S.rotating_channel_points() if p["Ro"] == 0.9][0]
-    pipe = [p for p in S.rotating_pipe_points() if p["N"] == 2.0][0]
-    for name, kind, case_of, p in (("rotating channel Ro 0.9", "rotch", S.rotating_channel_case, rot),
-                                   ("rotating pipe N 2", "pipe", S.rotating_pipe_case, pipe)):
-        for factor in (1.0, 10.0):
-            for iters in (400, 3000):
-                s, q, info = solve(kind, case_of, p, factor, iters=iters)
-                res = float(np.sqrt(np.mean((s.residual(q) / (np.abs(q) + s.scales(q)))**2)))
-                k = 0.5 * q[:, 2:5].sum(axis=1)
-                print("   %-24s start %4.0f  iterations %4d  %-13s residual %8.1e  largest k/U_b^2 %8.1e  %s"
-                      % (name, factor, iters, "converged" if info["converged"] else "NOT CONVERGED", res, k.max(),
-                         "  ".join("%s %.4e" % kv for kv in S.friction(kind, s, q).items())), flush=True)
-                if info["converged"]:
-                    break
-
-
 if __name__ == "__main__":
     section1()
     section2()
-    section3()
     response()

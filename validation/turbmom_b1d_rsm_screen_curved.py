@@ -19,11 +19,12 @@ if __name__ == "__main__":
     print("%-11s %-8s %12s %12s %9s %-12s %5s %12s %-12s" % ("point", "wall", "model", "simulation", "error", "status",
                                                             "n", "gap: error", "gap: status"))
     for p, res in table:
-        status, fine, two, _ = res["area"]
+        status, fine, two = res["area"]
         for wall in ("convex", "concave"):
-            v, d = fine["fr"][wall], p["dns"][wall]
-            print("%-11s %-8s %12.6e %12.6e %+8.1f%% %-12s %5d %+11.1f%% %-12s"
-                  % (p["name"], wall, v, d, 100 * (v / d - 1), status, fine["n"],
-                     100 * (res["gap"][1]["fr"][wall] / d - 1), res["gap"][0]))
+            d, gap = p["dns"][wall], res["gap"][1]
+            err = lambda r: "%+.1f%%" % (100 * (r["fr"][wall] / d - 1)) if r["ok"] else "-"
+            print("%-11s %-8s %s %12.6e %9s %-12s %5s %12s %-12s"
+                  % (p["name"], wall, S.cell(fine, wall), d, err(fine), status, fine["n"] if fine["ok"] else "-", err(gap),
+                     res["gap"][0]))
             if status != "ok":
-                print("%-11s %-8s %12.6e  (second start)" % ("", "", two["fr"][wall]))
+                print("%-11s %-8s %s  (second start)" % ("", "", S.cell(two, wall)))

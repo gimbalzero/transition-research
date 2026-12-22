@@ -9,7 +9,7 @@ if __name__ == "__main__":
     p = S.couette_points()[0]
     print("plane Couette  %s; simulation end points (Re_tau, C_f): %s"
           % (p["name"], ", ".join("%.2f %.6f" % e for e in p["ends"])))
-    status, fine, two, _ = S.run_point("couette", S.couette_case, p)
+    status, fine, two = S.run_point("couette", S.couette_case, p)
     print("  status: %s" % status)
     print("\nC_f by wall")
     print("%-11s %-6s %12s %12s %9s %-12s %5s" % ("point", "wall", "model", "simulation", "error", "status", "n"))
