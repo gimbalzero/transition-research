@@ -1,0 +1,211 @@
+{
+ "format": "b1d-record-1",
+ "model": "kw",
+ "provenance": {
+  "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+  "script": "tools/b1d_run_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2"
+  },
+  "tool_sha256": {
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "annulus_axial.Cf_i.alpha0.111": {
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       0.01277836093696727,
+       0.012767584572929603,
+       0.012764894755524482,
+       0.01276421979301447,
+       0.012764051250549585
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       0.012778360937005072,
+       0.012767584572929598,
+       0.012764894755524482,
+       0.01276421979301447,
+       0.012764051250549547
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "R_b": 5150.0,
+    "alpha": 0.111
+   },
+   "newton_correction": {
+    "main": 2.453149252233129e-10
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.02756701282887,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.012767584572929582,
+       "values": [
+        0.01277836093696727,
+        0.012767584572929603
+       ]
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.02756701282891,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.012767584572929586,
+       "values": [
+        0.012778360937005072,
+        0.012767584572929598
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.0112,
+   "w": 0.01
+  },
+  "annulus_axial.Cf_o.alpha0.111": {
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       0.008190900534930228,
+       0.008185979690783324,
+       0.00818474840302142,
+       0.008184440547708564,
+       0.008184363625977423
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       0.008190900534928247,
+       0.008185979690783324,
+       0.008184748403021427,
+       0.008184440547708564,
+       0.00818436362597742
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "R_b": 5150.0,
+    "alpha": 0.111
+   },
+   "newton_correction": {
+    "main": 2.453149252233129e-10
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.02756701282887,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008185979690783263,
+       "values": [
+        0.008190900534930228,
+        0.008185979690783324
+       ]
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 21.02756701282891,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008185979690783262,
+       "values": [
+        0.008190900534928247,
+        0.008185979690783324
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.00733,
+   "w": 0.01
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T13:14:47+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "34559957053a",
+  "start": "2026-12-22T13:14:46+00:00"
+ },
+ "solver": "wall"
+}

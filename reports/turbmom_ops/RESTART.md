@@ -14,18 +14,35 @@ Last rewritten 2026-12-22.
   SST may be scored once the row runner is shown on r = 0.3 and `compare` agrees; k-ω after conditions B to E there. Its long logs are running. Branch `claude/b1d-solver-free`.
 - **First scored run** (S-A and k-ω on the wall flows): rules, tick list, accepted limits and the accident of 2026-12-22 (some of these rows
   solved before launch, unseen) in [launch1.md](b1d/launch1.md). The row runner is frozen with limits at 3527e1b, branch `claude/b1d-row-runner`: its tool files must not
-  change before SST and free shear are scored. All 25 wall logs are read and upheld (97c94d4). Next: the run, the judge's ruling on
-  held rows from the blind file, one publication, the judge's audit, then the one comparison with the accidental run.
+  change before SST and free shear are scored. **Done 2026-12-22** ([run1](b1d/run1/README.md), run 34559957053a): S-A 22 of 114, k-ω 20 of 114;
+  audit upheld with limits. The accidental run agrees exactly. Open: the Corenflos Couette-type target, which contradicts the
+  Couette rows (changing a target or limit is the owner's decision). Next: SST on the wall flows, then free shear.
 - **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
-  limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); two adapter faults are being fixed. Not merged: CI on
-  main comes first. Branch `claude/b1d-version1-statement`.
-- **CI on main** has had no green run since 2026-12-15 (reports/turbmom_ops/nightly_drift.md, last section). Fixed on 2026-12-22: a script over the
-  time limit, a source-tree hash compared as a result, and stress-model points that depended on the processor. Solvers are merged after a green run.
-- **Scoring script: FROZEN WITH LIMITS** (4979057, [b1d/scoring.md](b1d/scoring.md)). **Row runner, adapter and publish step: UPHELD WITH LIMITS**
-  at cb1f605 ([difference check](judge/b1d_row_runner_diffcheck.md)), branch `claude/b1d-row-runner`. Before the first scored run, the
-  report's list "to show with the real solvers" (items 1 to 7 for the wall flows) is run off-row. Wall rows alone: at least 5.1
-  core-hours, of which SST in the curved channel 4.2 or more.
+  limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); its later changes (883c1cc8, Newton-correction measure) also
+  ([difference check 2](judge/b1d_version1_solver_diffcheck2.md), with what is still owed before scoring). Branch `claude/b1d-version1-statement`. Scored on 117 rows only after SST's scores are judged.
+- **CI on main** had its first full green run since 2026-12-15 on 2026-12-22 (51026929894). The run, the runner and the wall solver are on
+  `claude/upbeat-ptolemy-prz23u`, not on main: they are merged when the wall solver's last supporting logs (sinkfloor, status, residual, curved
+  grid) are remade, because CI would replay the old ones and fail.
+- **Can all targets be met at once? Not as frozen.** [Check](b1d/target_consistency.md), [judge: upheld with limits](judge/b1d_target_consistency_audit.md).
+  The two Corenflos Couette-type rows contradict the Couette rows and the source's own near-wall profile; the other three Corenflos limits (1%) are
+  tighter than the source allows; Superpipe and the pipe simulations contradict narrowly. The owner gave this decision to the coordinator (2026-12-22, about
+  14:40 UTC). **Decided, not in force until the exact amendment is judged:** (1) the two Couette-type rows stay in the tables but are not scored: the
+  source's near-wall points need a friction velocity at least 9 to 12% above its own table; (2) the other affected limits follow SPEC section 5
+  plus a stress-balance check on the source's own data, no wall law and no model; (3) the pipe pair gets its cross-source difference. The
+  [Gate](judge/b1d_target_amendment_gate.md), [second](judge/b1d_target_amendment_gate2.md): (1) and (2) approved with the judge's wording; (3) must be one rule for every row, computed for all rows
+  and judged again. All three then come into force together, before SST is scored if possible. A contradictory annulus pair was found too. The
+  coordinator had seen the S-A and k-ω scores before deciding, so: the judge rules from the sources without scores, nobody works out which
+  verdicts change before that, the new limits apply to every model alike, and the counts under the old limits stay published beside the new.
+- **SST** (wall flows) waits for those supporting logs, the curved grid log above all; estimated at least 4.7 core-hours, most of it in the curved channel.
 - **Everything else is paused** by the owner.
+
+## The aim, in the owner's words of 2026-12-22 (about 14:56 UTC)
+
+The rule must pass **everything in 1-D, 100%**, however long it takes. Version 1 is expected to fall short; the derivation goes on until a rule
+passes. This changes no research rule: no per-flow case, no fitting to rows, every version reported. Known obstacle: two Corenflos rows contradict two
+KKH rows (4.7 and 1.4 limits), so a literal 100% is out of reach until that is settled from the sources
+([final gate](judge/b1d_target_amendment_gate_final.md): the amendment is FROZEN WITH CHANGES, 117 scored rows, 14 limits widened; it is being
+applied on `claude/b1d-target-consistency`).
 
 ## Mandate, 2026-12-22 about 04:05 UTC, for 24 hours (owner)
 

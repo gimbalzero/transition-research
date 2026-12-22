@@ -1,0 +1,101 @@
+A. Corenflos: routes to u_tau against the source page's table (value of the route / tabulated - 1)
+
+  pure_poiseuille: Re_q 5100, Re_w 0, tabulated u_tau moving 0.162, fixed 0.162 m/s
+    poispur1 stress balance: total stress at moving wall -1.045 (tabulated -1.000, sign expected -), at fixed wall +1.069 (tabulated +1); rms about the line 0.014
+    poispur1 wall law, fixed  wall, y+ >  5 (13 points): (0.41, 5) +6.0% [control +4.2%] -> +1.8%; (0.4, 5.5) +2.2% [control +0.4%] -> +1.7%; (0.384, 4.17) +7.2% [control +5.4%] -> +1.8%
+    poispur1 wall law, fixed  wall, y+ > 30 ( 4 points): (0.41, 5) +8.0% [control +4.0%] -> +3.8%; (0.4, 5.5) +3.6% [control -0.2%] -> +3.8%; (0.384, 4.17) +9.0% [control +5.0%] -> +3.8%
+    poispur1 wall law, moving wall, y+ >  5 (13 points): (0.41, 5) +9.0% [control +4.3%] -> +4.6%; (0.4, 5.5) +5.0% [control +0.4%] -> +4.5%; (0.384, 4.17) +10.2% [control +5.4%] -> +4.5%
+    poispur1 wall law, moving wall, y+ > 30 ( 5 points): (0.41, 5) +7.9% [control +4.0%] -> +3.8%; (0.4, 5.5) +3.6% [control -0.2%] -> +3.8%; (0.384, 4.17) +8.9% [control +5.0%] -> +3.7%
+    poispur1 3-D: largest |W/Uq| 0.0150, |uw|/u_tau,f^2 0.170 over 0.2 < y/h < 0.8
+
+  poiseuille_type: Re_q 5080, Re_w 3960, tabulated u_tau moving 0.083, fixed 0.145 m/s
+    typpoi5  stress balance: total stress at moving wall -0.292 (tabulated -0.328, sign expected -), at fixed wall +1.080 (tabulated +1); rms about the line 0.017
+    typpoi5  wall law, fixed  wall, y+ >  5 (12 points): (0.41, 5) +9.2% [control +4.3%] -> +4.7%; (0.4, 5.5) +5.1% [control +0.5%] -> +4.6%; (0.384, 4.17) +10.4% [control +5.5%] -> +4.6%
+    typpoi5  wall law, fixed  wall, y+ > 30 ( 4 points): (0.41, 5) +9.9% [control +4.0%] -> +5.7%; (0.4, 5.5) +5.5% [control -0.2%] -> +5.7%; (0.384, 4.17) +10.9% [control +4.9%] -> +5.7%
+    typpoi5  wall law, moving wall, y+ >  5 ( 9 points): (0.41, 5) -10.3% [control +4.6%] -> -14.2%; (0.4, 5.5) -13.4% [control +0.8%] -> -14.1%; (0.384, 4.17) -9.2% [control +5.9%] -> -14.2%
+    typpoi5  wall law, moving wall, y+ > 30 ( 2 points): (0.41, 5) -12.7% [control +4.4%] -> -16.3%; (0.4, 5.5) -16.1% [control +0.2%] -> -16.3%; (0.384, 4.17) -11.6% [control +5.6%] -> -16.2%
+    typpoi5  3-D: largest |W/Uq| 0.0100, |uw|/u_tau,f^2 0.139 over 0.2 < y/h < 0.8
+    flow rate, integral of U/Uq (1 if two-dimensional): station 1 1.002, station 2 1.000, station 3 1.000, station 4 1.000, station 5 1.000
+    station 5 - station 4: largest |dU|/U_w 0.024, mean -0.001 | U(h/2)/U_w at stations 4, 5: 1.407, 1.402
+
+  intermediate_type: Re_q 5020, Re_w 5940, tabulated u_tau moving 0.036, fixed 0.141 m/s
+    typint5  stress balance: total stress at moving wall +0.005 (tabulated +0.000, sign expected about 0), at fixed wall +0.985 (tabulated +1); rms about the line 0.013
+    typint5  wall law, fixed  wall, y+ >  5 (11 points): (0.41, 5) +4.7% [control +4.4%] -> +0.3%; (0.4, 5.5) +0.9% [control +0.7%] -> +0.3%; (0.384, 4.17) +6.0% [control +5.7%] -> +0.3%
+    typint5  wall law, fixed  wall, y+ > 30 ( 3 points): (0.41, 5) +6.5% [control +4.1%] -> +2.2%; (0.4, 5.5) +2.1% [control -0.1%] -> +2.2%; (0.384, 4.17) +7.5% [control +5.1%] -> +2.2%
+    typint5  wall law, moving wall: not applied (tabulated u_tau 0.036 m/s)
+    typint5  3-D: largest |W/Uq| 0.0140, |uw|/u_tau,f^2 0.196 over 0.2 < y/h < 0.8
+    flow rate, integral of U/Uq (1 if two-dimensional): station 1 1.002, station 2 0.998, station 3 0.998, station 4 1.003, station 5 0.999
+    station 5 - station 4: largest |dU|/U_w 0.010, mean -0.003 | U(h/2)/U_w at stations 4, 5: 0.891, 0.890
+
+  couette_type: Re_q 4800, Re_w 9900, tabulated u_tau moving 0.116, fixed 0.116 m/s
+    typcou4  stress balance: total stress at moving wall +0.953 (tabulated +1.000, sign expected +), at fixed wall +1.023 (tabulated +1); rms about the line 0.072
+    typcou4  wall law, fixed  wall, y+ >  5 (11 points): (0.41, 5) +15.6% [control +1.9%] -> +13.4%; (0.4, 5.5) +11.3% [control -1.7%] -> +13.3%; (0.384, 4.17) +16.9% [control +3.1%] -> +13.4%
+    typcou4  wall law, fixed  wall, y+ > 30 ( 3 points): (0.41, 5) +15.9% [control +0.6%] -> +15.2%; (0.4, 5.5) +11.2% [control -3.5%] -> +15.2%; (0.384, 4.17) +16.9% [control +1.6%] -> +15.1%
+    typcou4  wall law, moving wall, y+ >  5 (10 points): (0.41, 5) +17.4% [control +1.6%] -> +15.6%; (0.4, 5.5) +12.9% [control -2.1%] -> +15.4%; (0.384, 4.17) +18.8% [control +2.8%] -> +15.5%
+    typcou4  wall law, moving wall, y+ > 30 ( 4 points): (0.41, 5) +25.1% [control +0.7%] -> +24.2%; (0.4, 5.5) +20.0% [control -3.4%] -> +24.2%; (0.384, 4.17) +26.2% [control +1.7%] -> +24.0%
+    typcou4  3-D: largest |W/Uq| 0.0048, |uw|/u_tau,f^2 0.175 over 0.2 < y/h < 0.8
+    typcou5  stress balance: total stress at moving wall +1.221 (tabulated +1.000, sign expected +), at fixed wall +1.007 (tabulated +1); rms about the line 0.072
+    typcou5  wall law, fixed  wall, y+ >  5 (12 points): (0.41, 5) +13.8% [control +2.1%] -> +11.5%; (0.4, 5.5) +9.8% [control -1.5%] -> +11.4%; (0.384, 4.17) +15.2% [control +3.3%] -> +11.5%
+    typcou5  wall law, fixed  wall, y+ > 30 ( 2 points): (0.41, 5) +15.1% [control +0.7%] -> +14.2%; (0.4, 5.5) +10.4% [control -3.3%] -> +14.2%; (0.384, 4.17) +16.2% [control +1.8%] -> +14.1%
+    typcou5  wall law, moving wall, y+ >  5 (10 points): (0.41, 5) +19.0% [control +1.6%] -> +17.1%; (0.4, 5.5) +14.5% [control -2.1%] -> +17.0%; (0.384, 4.17) +20.4% [control +2.8%] -> +17.1%
+    typcou5  wall law, moving wall, y+ > 30 ( 4 points): (0.41, 5) +25.9% [control +0.8%] -> +24.9%; (0.4, 5.5) +20.8% [control -3.3%] -> +24.9%; (0.384, 4.17) +27.0% [control +1.9%] -> +24.7%
+    typcou5  3-D: largest |W/Uq| 0.0055, |uw|/u_tau,f^2 0.161 over 0.2 < y/h < 0.8
+    flow rate, integral of U/Uq (1 if two-dimensional): station 1 1.002, station 2 1.001, station 3 1.001, station 4 1.000, station 5 0.988
+    station 5 - station 4: largest |dU|/U_w 0.024, mean -0.006 | U(h/2)/U_w at stations 4, 5: 0.471, 0.464
+
+B. groups of rows, one law per group
+  channel                             5 rows | largest miss/limit by form: 0.28, 0.26 | consistent
+  pipe (DNS)                          6 rows | largest miss/limit by form: 0.70, 0.19 | consistent
+  Superpipe                           6 rows | largest miss/limit by form: 0.17, 0.14 | consistent
+  pipe DNS and Superpipe together    12 rows | largest miss/limit by form: 1.24, 1.13 | CONTRADICTORY
+      a + b ln Re          row minus law over limit, by Re_tau: 496 -1.24, 1132 +0.50, 1825 -0.82, 1972 +0.88, 3027 +1.18, 5108 -1.04, 6008 +1.24, 10914 -1.24, 12055 +0.40, 25279 -1.12, 76478 -1.04, 165700 -0.99
+      a + b ln Re + c/Re   row minus law over limit, by Re_tau: 496 +1.13, 1132 +0.39, 1825 -1.07, 1972 +0.58, 3027 +0.70, 5108 -1.13, 6008 +1.13, 10914 -1.13, 12055 +0.81, 25279 -0.86, 76478 -0.71, 165700 -0.56
+      a form not listed beforehand, a + b ln Re + c/Re + d/Re^2: 1.13
+  open channel                        6 rows | largest miss/limit by form: 0.55, 0.46 | consistent
+  plane Couette                       6 rows | largest miss/limit by form: 1.81, 1.11 | CONTRADICTORY
+      a + b ln Re          row minus law over limit, by Re_tau: 170 +1.81, 258 +1.21, 509 -1.81, 989 -1.77, 1033 -1.00, 1975 +1.81
+      a + b ln Re + c/Re   row minus law over limit, by Re_tau: 170 -1.11, 258 +1.11, 509 -0.57, 989 -1.11, 1033 -0.42, 1975 +1.11
+      without the row at Re_tau 1975 every form fits: 0.92, 0.70
+      a form not listed beforehand, a + b ln Re + c/Re + d/Re^2: 0.30
+
+  comparisons through a bridge
+  control: Corenflos pure Poiseuille tabulated Re_tau 160.4; channel law at U_b h/nu 2550: 165.2 / 165.9 (-3.1%)
+  annulus 0.99, C_f i wall / channel law (Re_tau 162)     0.0083 against 0.0084479 / 0.008518 | gap 0.65, bridge 0.12 (limit units) | consistent
+  annulus 0.99, C_f o wall / channel law (Re_tau 162)    0.00829 against 0.0084479 / 0.008518 | gap 0.73, bridge 0.13 (limit units) | consistent
+  rotating channel source at Ro 0, Re_b 31600: Re_tau       1505 against 1504.7 / 1504.5 | gap 0.03, bridge 0.01 (limit units) | consistent
+  rotating channel source at Ro 0, Re_b 20000: Re_tau       1000 against 1001.3 / 1001.1 | gap 0.12, bridge 0.01 (limit units) | consistent
+  rotating-pipe source N 0 / pipe row, Re_b 17000: lambda    0.02716 against 0.027197 | gap 0.07, bridge 0.00 (limit units) | consistent
+  rotating-pipe source N 0 / pipe row, Re_b 44000: lambda   0.021188 against 0.021188 | gap 0.00, bridge 0.00 (limit units) | consistent
+  rotating-pipe source N 0 / pipe row, Re_b 82500: lambda    0.01842 against 0.018283 | gap 0.27, bridge 0.00 (limit units) | consistent
+  rotating-pipe source N 0 / pipe row, Re_b 133000: lambda   0.016501 against 0.016579 | gap 0.24, bridge 0.00 (limit units) | consistent
+  rotating-pipe source N 0 / pipe and Superpipe law, Re_b 133000   0.016501 against 0.016756 / 0.016684 | gap 0.66, bridge 0.11 (limit units) | consistent
+  CPQS at zero residual stress: Re_tau [ 281.4  530.1 1003.7] at Re [ 3000  6000 12000]
+  Cheng Re4000 (U_c h/nu 3236) / CPQS                     304 against 301.39 / 301.45 / 301.55 | gap 0.83, bridge 0.03 (limit units) | consistent
+  Cheng Re6000 (U_c h/nu 4811) / CPQS                     433 against 433.14 / 432.94 / 433.21 | gap 0.02, bridge 0.03 (limit units) | consistent
+  Corenflos Couette-type, fixed wall / Couette law at U_c h/nu 2475     114.84 against 145.17 / 142.07 | gap 16.71, bridge 0.90 (limit units) | CONTRADICTORY
+  Corenflos Couette-type, moving wall / Couette law at U_c h/nu 2475     114.84 against 145.17 / 142.07 | gap 16.71, bridge 0.90 (limit units) | CONTRADICTORY
+  rough pipe, 1/sqrt(lambda) = a + b log10(r/k): b free 2.014 -> miss/limit 0.40; b = 2 (a 1.734) -> 0.48 | consistent
+  rough channel dU+(k+ 100) - dU+(k+ 75) / log law slope     0.9093 against 0.75706 / 0.68496 | gap 0.11, bridge 0.02 (limit units) | consistent
+  mixing layers, S at r = 0 / r = 0.6                0.083907 against 0.083851 | gap 0.00, bridge 0.00 (limit units) | consistent
+
+  supersonic against incompressible: Delta C_f = -2 Delta U_b+ of the transformed profile from the law of the incompressible rows
+  bridges: van Driest (law at Re_tau) and Trettel-Larsson (law at the semi-local Re_tau at the centre)
+  CH15A  M 1.5 Re_tau  216: Delta C_f van Driest -11.8%, Trettel-Larsson -7.4% | gap 4.82, bridge 1.10 | the rule applied mechanically says CONTRADICTORY
+  CH15B  M 1.5 Re_tau  500: Delta C_f van Driest -5.9%, Trettel-Larsson -1.5% | gap 1.85, bridge 1.08 | the rule applied mechanically says can't tell
+  CH15C  M 1.5 Re_tau 1011: Delta C_f van Driest -5.1%, Trettel-Larsson -0.9% | gap 1.50, bridge 1.04 | the rule applied mechanically says can't tell
+  CH3    M 3.0 Re_tau  448: Delta C_f van Driest -22.6%, Trettel-Larsson -10.7% | gap 4.98, bridge 1.78 | the rule applied mechanically says CONTRADICTORY
+  P15A   M 1.5 Re_tau  229: Delta C_f van Driest -18.5%, Trettel-Larsson -22.3% | gap 10.21, bridge 0.96 | the rule applied mechanically says CONTRADICTORY
+  P15B   M 1.5 Re_tau  522: Delta C_f van Driest -3.2%, Trettel-Larsson -1.9% | gap 1.27, bridge 0.32 | the rule applied mechanically says marginal
+  P15C   M 1.5 Re_tau 1036: Delta C_f van Driest +0.5%, Trettel-Larsson +2.8% | gap 0.82, bridge 0.59 | the rule applied mechanically says marginal
+  reported as can't tell: these rows are not a limit of the incompressible ones (M 1.5 and 3, not M to 0), so any smooth dependence on M fits them; the transforms are models of that dependence, not bridges
+
+  added after computing: near-zero moving-wall stress, fixed wall Re_tau against U_c h/nu
+  KKH CP3                  U_c h/nu 1500: row 154.0; zero-friction family interpolated 152.3 (power) / 149.2 (linear)
+  Corenflos intermediate   U_c h/nu 1485: row 139.6; zero-friction family interpolated 150.9 (power) / 147.9 (linear)
+
+source against itself, scored Corenflos rows (largest |route / tabulated - 1|; limit of each row 1%)
+  fixed  poiseuille_type    stress balance +3.9% | wall law +4.6% to +4.7% | with itself 4.7%
+  fixed  intermediate_type  stress balance -0.7% | wall law +0.3% to +0.3% | with itself 0.7%
+  fixed  couette_type       stress balance +1.1% | wall law +13.3% to +13.4% | with itself 13.4%
+  moving poiseuille_type    stress balance -5.6% | wall law -14.2% to -14.1% | with itself 14.2%
+  moving couette_type       stress balance -2.4% | wall law +15.4% to +15.6% | with itself 15.6%

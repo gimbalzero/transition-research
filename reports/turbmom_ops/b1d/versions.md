@@ -3,6 +3,23 @@
 Governed by [SPEC.md](SPEC.md) section 9. The scoring script is frozen and does not record how many versions were
 tried, their constants or a new calibration set, so this page does. It accompanies every quoted score of our rule.
 
+## The loop (owner, 2026-12-22)
+
+The aim is every row of 1-D, however many versions it takes, and a result fit for a leading fluid-mechanics journal. SPEC section 9 governs; in short:
+
+1. **Score** the frozen version once on every row but the two of the final check. The judge audits it. All of it is published.
+2. **Diagnose.** Group the misses by mechanism and name the assumption that broke. The failing rows' errors say *which physics* is missing; they
+   never set a number.
+3. **Derive** the missing physics from the equations. One change must explain a whole class of flows, not one row.
+4. **Constants.** A new one is allowed only if the derivation shows it is needed and cannot give its value. It is fitted once, on
+   declared calibration flows that are not the rows it repairs. Preferred order: no constant, a constant fixed by an exact limit, a fitted one.
+5. **Predict** a flow that could fail, off the benchmark, before solving. The judge rules on derivation and freeze.
+6. **Score again**, once. Rows lost are reported with rows gained; a version that gains by losing elsewhere is not an improvement by itself.
+
+**What the loop cannot prove.** Each round has seen the scores of the one before, so passing the rows in the end shows that the rule is
+consistent with them, not that it predicts. Prediction is shown only by data the loop never touched: the two final-check rows, the sealed set, new
+experiments, and 2-D and 3-D flows. They are kept for that. The number of versions and screens is printed with every score.
+
 ## Versions scored
 
 None. The three reference models come first.
@@ -53,7 +70,10 @@ already been touched by some version of our code (SPEC section 9).
 
 - Done 2026-12-22: the [statement of the form](version1_statement.md) used on each flow, judged FROZEN WITH LIMITS. It has a form on
   106 rows and none on the 13 rough-wall rows, so version 1 cannot pass all 117. Its solver is upheld with limits
-  ([audit](../judge/b1d_version1_solver_audit.md), [difference check](../judge/b1d_version1_solver_diffcheck.md)): 104 rows can be solved, 13 cannot run, 2 are held back. Still owed: small adapter fixes, then the scores of the three reference models.
+  ([audit](../judge/b1d_version1_solver_audit.md), [difference check](../judge/b1d_version1_solver_diffcheck.md)): 104 rows can be solved, 13 cannot run, 2 are held back. The later changes are upheld with limits too
+  ([difference check 2](../judge/b1d_version1_solver_diffcheck2.md)). Still owed: the scores of the three reference models, judged; and, at the
+  launch commit, the judge's confirmation of the hashes of `b1d_v1.py` and `sigma.py` and of the log's replay, because the adapter reads
+  version 1's log without checking which solver file made it (the adapter stays as frozen until the reference models are scored).
 - Calibration labels: the judged statement counts 50 rows as calibration and 54 not. In `rows.json`, 108 of 119 rows have none, and the frozen script accepts only the label sets it was frozen with. For a
   later version the calibration rows are listed here.
 

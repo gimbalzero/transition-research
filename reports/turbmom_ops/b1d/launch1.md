@@ -52,8 +52,8 @@ off-row cases in place of the frozen rows crashed, the next command did not depe
 - [x] Launch commit fixed: the merge of main (with this page), 3527e1b and 97c94d4, pushed before the start; its tool files are identical to
       3527e1b; nothing is committed in that checkout until the run has ended. `--wall-root` is a separate checkout of 97c94d4.
 - [x] `publishes.jsonl` is empty; the official run is started with `--repeat-of 110057307d49` and the reason.
-- [ ] The permission file is written last and removed when the run has ended.
-- [ ] Before publishing: official records exist for the four parts the accident left unended (S-A Superpipe 8f and 11f, k-ω pipe
+- [x] The permission file is written last and removed when the run has ended.
+- [x] Before publishing: official records exist for the four parts the accident left unended (S-A Superpipe 8f and 11f, k-ω pipe
       Re1972 and open channel Re541), and every sink record with failed checks has been read by hand.
 - [x] Main's SPEC is merged; the scorer's sha256 is unchanged (64b34a73…).
 - [x] `runs.jsonl` holds only the accidental run's lines; `held_rulings.json` is empty.
