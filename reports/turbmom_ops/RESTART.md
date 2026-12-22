@@ -57,6 +57,10 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
     still misses these rows. Left over, not judged: memory of the stress where it changes sign (8 rows), which stress-transport models have.
   - **Class limit for rotation** ([map](b1d/what_a_rule_needs.md), [judge](judge/v2_class_limit.md)): the algebra is right, the page claimed too much and
     is being corrected. What may be claimed is one sentence on homogeneous shear, not on our rows. The range formula is known since 1989.
+  - **Length equation 1/l** ([judge](judge/v2_length_equation.md), [prior art](prior_art_reports/length_scale_equation_before.md)): sound with limits, not
+    built. An option if a route needs a length equation; no gain over S-A shown.
+  - **No new paper ideas until scores are in.** Order: SST, version 1, SSG/LRR-omega. Side columns run at 214ddad of claude/b1d-baseline-rc.
+    Candidate yardstick later: Knopp 2023 (modified SSG/LRR-omega).
   - Fallback, not plan: a report on which rows this class of rule cannot reach.
 - The 13 rough rows have no form in any route; separate line D90 ([page](ideas/rough_wall.md)).
 - What is ruled out for good: [requirements.md](requirements.md) and the [ledger](discriminator/assumptions.md).

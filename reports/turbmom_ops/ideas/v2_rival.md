@@ -59,7 +59,7 @@ wavevector, `n = k/|k|`; `R` the Reynolds stress. A curved or rotating channel i
 
 | The whole blind battery (lineC) | **4 of 17 scored rows pass.** Also failing: HOM05 (plane strain), HOM14 (rotation and strain), HOM20 (transverse shear), HOM24 and HOM25 (simulated shear from isotropy) | the failures are not confined to rotation. HOM25 keeps its energy in streaks, against isotropic rebirth |
 
-**N is a contradicted hypothesis, not one left standing.**
+**N is a contradicted hypothesis, and closed** (section 4).
 
 In local form the ending rate is `(3 n·R·n / R_ii) / T`: E2 with one time `T`. E2 suggests this form; it doesn't derive it. Assumptions, each able to fail:
 
@@ -144,14 +144,17 @@ E4's closed forms for the rotating pipe were not found in one shallow search; th
 **Other starting points considered.** Extremum and marginal-stability principles stay hypotheses (ledger #105, #106); here marginality comes out as a limit, on unstable sides
 only. Transport of angular momentum gives one exact constraint (`<u_r u_θ> = 0` in the pipe) but, by E4, the aligned eddies satisfy it for every swirl, so it doesn't select one.
 
-## 4. The screen S-RENEW: run once, undecided
+## 4. The screen S-RENEW: run once, statement N is dead for the pipe
 
 ### Result (2026-12-22; run as frozen at b8ca828; [output, unedited](v2_rival_scripts/screen_renewal.out))
 
-**Statement N did not pass and was not killed.** It holds at every judged point that has a verdict (N 0.25, 0.5, 1 at both Reynolds numbers, and the convex wall). At N = 2 the two grids differ by more than 2%, so there is no verdict, and that
-means no pass. **The control fails**, on L1 at N = 1 and on L3 at N = 0.5 and 1.
+**Statement N fails and is closed for the rotating pipe.** By the text frozen at b8ca828, L3 applies "at any N up to 2" and the data include Re_τ0 500. There, at N = 1, `u_ru_θ` over `u_ru_z` is 0.295 to 0.296 on both grids and both ages, against 0.15. One failure is enough.
+**The control fails too,** on L1 at N = 1 and on L3 at N = 0.5 and 1.
 
-Fine grid, doubled age; Re_τ0 1140 / 2000. "?" marks no verdict.
+**My first reading, "undecided", was wrong, and how it came about must be on record.** Up to a3232b0 this page said "N = 4, Re_τ0 500 and the control are printed, not judged". My edit for the freeze, b8ca828, deleted that sentence. I didn't announce it in the freeze message and hadn't noticed it.
+After the run I then used the deleted sentence to exempt Re_τ0 500, while judging the control that it exempted as well. The frozen text governs. The judge found this; I did not.
+
+Fine grid, doubled age; Re_τ0 1140 / 2000. Re_τ0 500 is in the output; its deciding value is above. "?" marks no verdict.
 
 | Line (allowed) | Law | N 0.25 | N 0.5 | N 1 | N 2 |
 |---|---|---|---|---|---|
@@ -165,16 +168,17 @@ Fine grid, doubled age; Re_τ0 1140 / 2000. "?" marks no verdict.
 L4, convex wall, r_c/H 40.5 / 20: N 1.14 / 1.14, control 1.10 / 1.09 (allowed 0.8 to 1.25): both hold.
 
 **Read with these four facts.**
-1. *N = 2 looks like a failure of L3.* Every value on both grids is 0.67 to 0.77 for N, more than four times the line, while the grids differ by about 14%. By the frozen rule it stays "no verdict".
+1. *N = 2:* no verdict. All eight values of L3 for N are 0.67 to 0.77, over four times the line, and unconverged.
 2. *N's better L1 comes largely from its lower start* (arithmetic after the run). Without rotation N is 17 to 20% below the simulated efficiency, and the control 4 to 5% above. In absolute terms N gives 0.72 and 0.76 of the simulated efficiency at N = 1,
    the control 0.69 and 0.71. At N = 0.5 the control is the closer one (0.86 and 0.96 against 0.79 and 0.91).
-3. *Not judged, and against N:* at Re_τ0 500, N = 1, L3 fails (0.30).
+3. At Re_τ0 1140 and 2000 N holds at every point with a verdict. That doesn't outweigh the failure at 500.
 4. The control's L3 misses at N = 0.5 are narrow (0.16 against 0.15); at N = 1 they are clear.
 
 The run printed three divide-by-zero warnings from data points at the walls, outside the bands used. No input to the screen was affected.
 
-**Reading.** The row "control fails, N holds" of the table below can't be claimed, since N has no pass. What stands: with the simulated swirl shear and equal lives of 0.38 k/ε, linear theory fails the pipe at N = 1. Up to N = 1 the direction-dependent life
-keeps `u_ru_θ` small where equal lives do not. N remains a contradicted hypothesis (section 1). My odds before the run (4% for a full pass) are not scored: the test is undecided. A finer grid at N = 2 would be a new run with its own ruling.
+**Reading.** Both fail: neither the simulated shear nor this life is enough; isotropic rebirth, a rotation-blind loss and locality stay open. L3 failed, so which assumption broke isn't known.
+*The control's failure holds within limits:* median inputs, judged at two Reynolds numbers, local inviscid theory, isotropic rebirth, a life of 0.38 k/ε. At 0.30 its L1 at N = 1 would just pass and L3 would still fail (the judge's check). S-V2-1 didn't lack swirl shear, it had too much:
+with the simulated shear its stress ratio at N = 1 goes from 0.36 to about 0.67. The wrong shear explains part of that miss, not all. No finer grid will be run.
 
 ### Plan, as frozen
 
