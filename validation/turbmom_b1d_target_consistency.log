@@ -191,6 +191,9 @@ source against itself, scored Corenflos rows (largest |route / tabulated - 1|; l
       outer wall, in alpha   : -1.2% from the source's own value
       outer wall, in ln alpha: -0.1% from the source's own value
 
+  step-2 limit min(0.1 %, w/5), 106 wall-bounded rows without F4: moved on 0 []; limits narrowed on 0
+  a widening cannot move it where the present w is 0.5 % or more; rows with a smaller present w: open_channel.Ub.Re3009 (0.30%), open_channel.Ub.Re6010 (0.30%)
+
 ========== every pair again with the proposed limits (amendment_bands_draft.json); set aside: cp_corenflos.Retau_fixed.couette_type.typcou4, cp_corenflos.Retau_moving.couette_type.typcou4 ==========
 
 B. groups of rows, one law per group

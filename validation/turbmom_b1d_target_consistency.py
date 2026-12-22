@@ -749,6 +749,32 @@ def annulus_pair():
             print("      %-5s wall, %-11s: %+.1f%% from the source's own value" % (name, label, 100 * (v / a[k, col] - 1)))
 
 
+def step2_check():
+    """SPEC section 4 step 2: min(0.1 %, w/5).  Does any row's grid limit move between the two editions?"""
+    doc = json.load(open(os.path.join(ROOT, "reports", "turbmom_ops", "b1d", "rows.json")))["rows"]
+    table_ = {e["row_id"]: e for e in
+              json.load(open(os.path.join(ROOT, "reports", "turbmom_ops", "b1d", "amendment_bands_draft.json")))}
+    moved, seen, narrow = [], 0, []
+    for r in doc:
+        if r["family"] == "F4":
+            continue
+        seen += 1
+        e = table_[r["row_id"]]
+        new = r["w"] if e["new"] is None else e["new"]                # a set-aside row keeps its first-edition limit
+        unit = abs(r["value_centre"]) if r["value_unit"].startswith("absolute") else 1.0
+        if min(1e-3, r["w"] / unit / 5) != min(1e-3, new / unit / 5):
+            moved.append(r["row_id"])
+        if new < r["w"] - 1e-9:
+            narrow.append(r["row_id"])
+    print("\n  step-2 limit min(0.1 %%, w/5), %d wall-bounded rows without F4: moved on %d %s; limits narrowed on %d"
+          % (seen, len(moved), moved, len(narrow)))
+    print("  a widening cannot move it where the present w is 0.5 %% or more; rows with a smaller present w: %s"
+          % ", ".join("%s (%.2f%%%s)" % (r["row_id"], 100 * r["w"],
+                                         "" if table_[r["row_id"]]["new"] in (None, r["w"]) else ", CHANGES")
+                      for r in doc if r["family"] != "F4" and not r["value_unit"].startswith("absolute")
+                      and r["w"] < 0.005 - 1e-12) )
+
+
 def with_proposed_limits(res):
     table_ = json.load(open(os.path.join(ROOT, "reports", "turbmom_ops", "b1d", "amendment_bands_draft.json")))
     set_aside = []
@@ -784,4 +810,5 @@ if __name__ == "__main__":
     other_after_audit()
     span_test()
     annulus_pair()
+    step2_check()
     with_proposed_limits(carried_res)
