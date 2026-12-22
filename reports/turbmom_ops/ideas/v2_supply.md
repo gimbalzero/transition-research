@@ -160,3 +160,44 @@ The first two matter only in the 8 sign-change rows, not at a stress-free wall. 
 
 **Where that leaves supply.** I have no law to offer that does more than the yardsticks. The next honest step isn't a law but a diagnosis: *which way* do the yardsticks miss, too much or too little friction on the driven wall and on the weak wall? That separates "too much supply" from "too little", and "wrong stress per energy" from both. It needs the scores, so it is
 the coordinator's to do. Odds that a one-scalar supply law passes most of the 15 rows: under 5%.
+
+## 10. Stress models: Stratford's square root and the log law from one set of constants
+
+(There is no section 9; the number was given by the coordinator.) Algebra in [squareroot.py](v2_rival_scripts/squareroot.py) (Q1 to Q4). No flow solved; the SSG/LRR-ω score isn't needed.
+
+**What decides is the length equation, not the stresses.** Next to a stress-free wall, with `τ = p'd` and viscosity left out, Stratford's layer has stresses and `k` proportional to `d`, length to `d`, shear to `d^-1/2`. Any model with constant ratios `uv/k`, `vv/k` allows that *scaling*.
+Whether a *solution* exists is another matter, and depends on two balances:
+- energy: supply is always positive here, so production must be **less** than dissipation;
+- scale equation `ψ/k (c₁P - c₂ε)` + diffusion, `ψ = k^p l^q`: without enough diffusion of `ψ` it demands production **greater** than dissipation, by `c₂/c₁`.
+
+Both can hold only if, with `r = p + q`, `Y = ν_t k/(ε d²)` and diffusion numbers `s_k`, `s_ψ`:
+
+    c₂ - c₁ = Y [ r(r + ½)/s_ψ - 1.5 c₁/s_k ],   Y > 0
+    log law:  c₂ - c₁ = q² Y_log/s_ψ,            Y_log > 0      (so c₂ > c₁)
+
+**Condition R:** `r(r + ½)/s_ψ > 1.5 c₁/s_k`. With it, one set of constants gives both laws.
+
+| Scale variable | r | Square-root layer? |
+|---|---|---|
+| ω: k-ω 2006, SSG/LRR-ω near walls | -½ | **no:** its diffusion is exactly zero there |
+| ε: k-ε, elliptic stress model | ½ | **no:** diffusion about five times too weak or more |
+| S-A (own equation) | - | **no:** its source is positive for every shear |
+| `k·l` type | 2 | **yes** by form, if `c₂` is set by the log law |
+| Law L, prescribed length | - | yes |
+
+**So the published stress models don't have it, by this argument.** Separating zero stress from zero shear doesn't help: that is another fault. Where no such layer exists, supply from the strong side takes over near the wall. The velocity then goes as `d^0.75` for k-ω 2006, `d^0.74` for SSG/LRR-ω and `d^1` for S-A, against `d^0.5`.
+
+**This conflicts with a published sentence.** Coleman et al. 2017 write that "models of the classical type will naturally satisfy Stratford scaling and produce square-root layers", S-A with inaccurate constants. They show no derivation in the text I searched. Either they mean the scaling, or a finite range at their Reynolds numbers, or I am wrong.
+**I can't settle it on paper; the judge should check Q1 to Q4 first.** My result is for the limit of a long layer, far from viscosity and from the other wall.
+
+**What the near-wall limit adds.** With no wall stress the units are `u_p = (ν p')^{1/3}` and `ν/u_p`, and the velocity starts as `½(y⁻)²`.
+- It gives the additive constant, not the exponent, and one condition on form: near-wall damping mustn't use the wall's `u_τ`, which is zero there. Damping on the local stress gives a finite answer. The elliptic model's length and the ω wall value contain no `u_τ` either.
+- So `u⁺ = f(y⁺)` can't hold as the wall stress goes to zero. A rule built on it fails there.
+
+**Could it be built?** Stresses from a published pressure model with a `k·l`-type length equation. Such length equations exist (Rotta; Mellor & Yamada), but the ones I remember need a wall-distance term for the log law. Constants: `c₂` from the log law, `c₁` and `s_ψ` free, to be fitted on homogeneous shear, the shear-free layer (condition S) and channel. *Whether conditions R and S can
+hold together isn't checked.*
+
+**What it could reach:** the 7 rows with a stress-free wall by form; the 8 sign-change rows only through the stress equations. Rotation, rolls and roughness get nothing. **Odds:** that both conditions can be met with one set, 50%; that this passes most of the 15 rows at our limits, about 5%. The rows score the *driven* wall in the 7 cases, and the weak side may matter
+little there. That last point is a reason not to choose this class for these rows alone.
+
+*From memory:* the constants of all models except the elliptic one, and the form of the `k·l` equation.

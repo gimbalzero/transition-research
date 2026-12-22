@@ -1,0 +1,15 @@
+Q1 square-root layer, constants from memory or from the repository
+  k-omega 2006                       r -0.5  bracket -0.468  Y -0.570  P/eps +1.51  NONE
+  omega equation of SSG/LRR-omega (wall) r -0.5  bracket -0.417  Y -0.667  P/eps +1.50  NONE
+  standard k-eps                     r +0.5  bracket -1.775  Y -0.270  P/eps +1.41  NONE
+  elliptic stress model (eps)        r +0.5  bracket -1.725  Y -0.226  P/eps +1.34  NONE
+  k-kl type (Mellor-Yamada, no wall term) r +2.0  bracket +1.496  Y -0.267  P/eps +1.16  NONE
+Q2 with a k-l variable c2 must also exceed c1 for the log law (c2 - c1 = q^2 Y_log/s_psi): wall term counted in c2
+  k-kl type, c2 set by the log law   r +2.0  bracket +1.496  Y +0.146  P/eps +0.91  square-root layer
+Q3 what is left when supply wins (production negligible near the wall): k ~ d^a, viscosity ~ d^(1+a/2), U ~ d^(1-a/2)
+  k-omega 2006: a 0.509, velocity exponent 0.746
+     residuals 7.2e-08 9.2e-08
+  SSG/LRR-omega, wall constants: a 0.528, velocity exponent 0.736
+     residuals 8.2e-08 9.7e-08
+Q4 S-A: viscosity N d^1.5 needs cb1 (x + 1/kap^2) - cw1 fw(r) + (3 + 2.25 cb2)/sig = 0 with x = S d^.5/N > 0
+  smallest value over all x > 0: 4.166 -> NONE; supply alone: viscosity ~ d^1, velocity ~ d^1
