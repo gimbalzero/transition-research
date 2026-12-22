@@ -69,6 +69,9 @@ class Case:
     source: object = None           # manufactured: callable(yc) -> (n, NV) added to the residual
     wall_values: dict = field(default_factory=dict)     # manufactured: {"lo": (NV,), "hi": (NV,)}
     f1_fixed: float = None          # manufactured only: freeze the blending function
+    cd_floor: float = 0.0           # 0: the published CD. Above 0: the separately named variant "CD floor"
+    wall_omega: str = "exact"       # "first_cell": Yin's discretisation (omega itself, set in the wall cell), for his
+                                    # published numbers only; smooth walls, no transpiration
 
 
 class Solver:
@@ -176,12 +179,30 @@ class Solver:
         w = (self.yc - self.yf[:-1]) / self.dy
         return (1 - w) * prod[:-1] + w * prod[1:]
 
+    def omega_faces(self, q):
+        """Face gradients of omega = s^-2 (first_cell only); a wall face copies its neighbour (the wall cell is set)."""
+        om = np.maximum(np.abs(q[:, S]), TINY)**-2
+        g = np.zeros(self.n + 1)
+        g[1:-1] = (om[1:] - om[:-1]) / (self.yc[1:] - self.yc[:-1])
+        for i, j, kind in ((0, 1, self.case.lo), (-1, -2, self.case.hi)):
+            if kind in SOLID:
+                g[i] = g[j]
+        return g
+
+    def omega_product(self, q, gf):
+        """grad k . grad omega per cell (first_cell only)."""
+        prod = 0.5 * (gf[:, 2] + gf[:, 3] + gf[:, 4]) * self.omega_faces(q)
+        w = (self.yc - self.yf[:-1]) / self.dy
+        return (1 - w) * prod[:-1] + w * prod[1:]
+
     def blend(self, q, gf):
         """F1 and the blended coefficients per cell."""
         c = self.case
         k = np.maximum(0.5 * (q[:, 2] + q[:, 3] + q[:, 4]), TINY)
         s = np.maximum(np.abs(q[:, S]), TINY)
         kdot = self.grad_product(gf)                             # grad k . grad s; grad w = -2 grad s / s^3
+        if c.wall_omega == "first_cell":
+            kdot = -0.5 * s**3 * self.omega_product(q, gf)
         if self.f1_lag is not None:
             F1 = self.f1_lag
         elif c.f1_fixed is not None:
@@ -190,6 +211,7 @@ class Solver:
             d = self.dist
             arg = np.maximum(np.sqrt(k) * s**2 / (CMU * d), 500 * c.nu * s**2 / d**2)
             cd = COEF["sd"][1] * np.maximum(-2 * kdot, 0.0) / s              # sigma_d max(grad k.grad w, 0)/w
+            cd = np.maximum(cd, c.cd_floor)
             with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
                 third = np.where(cd > 0, 4 * COEF["sig"][1] * k / (np.maximum(cd, 1e-300) * d**2), np.inf)
             z = np.minimum(np.minimum(arg, third), 10.0)
@@ -314,6 +336,15 @@ class Solver:
         cross = co["sd"] * s**2 * np.maximum(-m["kdot"], 0.0)
         res[:, S] = (div(flux_s, 1 if self.cyl else 0) - 3 * Gam * g2 / s - co["al"] * m["P"] * s / (2 * k)
                      + co["be"] / (2 * s) - cross - (0.0 if self.cyl else c.V * gc[:, S]))
+        if c.wall_omega == "first_cell":
+            om = s**-2
+            gw = self.omega_faces(q)
+            cross_w = co["sd"] * np.maximum(self.omega_product(q, gf), 0.0) / om
+            rw = (div(Gf * gw, 1 if self.cyl else 0) + co["al"] * om * m["P"] / k - co["be"] * om**2 + cross_w)
+            res[:, S] = -0.5 * s**3 * rw
+            for i, kind in ((0, c.lo), (-1, c.hi)):
+                if kind in SOLID:                                   # omega_1 = 6 nu / (beta y1^2)
+                    res[i, S] = 1e3 * (np.sqrt(COEF["be"][0] / (6 * c.nu)) * self.dist[i] - q[i, S])
         if self.src is not None:
             res += self.src
         return res
