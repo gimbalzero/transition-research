@@ -1,4 +1,9 @@
-# B1D side columns: S-A-RC and SST-RC on family F3
+# B1D side columns: S-A-RC and SST-VRC on family F3
+
+**Names** (NASA's; judge's [gate](../judge/b1d_baseline_rc_gate.md), equations and verification frozen with limits):
+the columns are **S-A-RC** and **SST-VRC**. The SST column carries: "SST-VRC, from NASA's page; no published result
+reproduced; primary paper not read." Code, test names and logs written before the gate call the same column SST-RC.
+In sections 2 and 3, "SST-RC" means NASA's correction as published, which this column puts on the SST-V base.
 
 SPEC section 7: rotation and curvature corrections of the standard models are side columns on F3 (spanwise-rotating
 channel, axially rotating pipe, curved channel). They are never scored. This page fixes equations, constants and every
@@ -37,7 +42,7 @@ is multiplied by `fr1` and its `ft2` part is not). Nothing else changes.
 |---|---|---|---|
 | 1 | S-A-RC keeps `ft2` | the baseline is S-A with f_t2; TMR names the form without it SA-noft2-RC | noft2 (built only for the published comparison, as an option) |
 | 2 | In `St` (the S-A vorticity) the baseline's vorticity of the velocity in the equations is kept; `Om'` enters only `r*`, `rt` | TMR: the model is the standard one except the factor; same convention as SPEC section 4 | `St` built on the absolute vorticity |
-| 3 | SST base is the baseline's SST-V (`P = mu_t W_rel^2`), so the column is, in TMR's naming, SST-VRC | the side column then differs from the scored column by the correction only | Smirnov & Menter's own base model, production from the strain rate; differs where `S != W_rel` (curved channel, rotating pipe) |
+| 3 | SST base is the baseline's SST-V (`P = mu_t W_rel^2`), so the column is, in TMR's naming, SST-VRC. It can change the curved channel, where `S != W_rel` | the side column then differs from the scored column by the correction only | Smirnov & Menter's own base model, production from the strain rate; differs where `S != W_rel` (curved channel, rotating pipe) |
 | 4 | `Pk = fr1 min(mu_t W_rel^2, 20 b* rho om k)`; `Pw = fr1 al rho W_rel^2` | TMR: `P` "gets multiplied"; the limiter replaces `P` in the k equation by `min(P, 20 b* rho om k)` and is then part of the base term | `min(fr1 P, 20 b* rho om k)` |
 | 5 | Limiter constant stays 20 | the base model's | 10 (SST-2003) |
 | 6 | `0/0`: `2 r*/(1+r*) = 2S/(S+w)`, taken as 1 where `S = w = 0`; `rt, rh = 0` where `N = 0` | limit of a straight flow; a single node at a symmetry point | none |
@@ -78,11 +83,13 @@ differences of the three-dimensional Cartesian velocity field (no use of the red
 
 - **Rotating channel.** `N < 0` where `a > 2 Om` (anticyclonic side, wall y = 0): `fr1 > 1` is possible, production is
   raised. `N > 0` where `a < 0 < Om` (wall y = 2h): production is lowered or (S-A) reversed. At the centre `a = 0`:
-  `r* = 0`, `fr1 = -1` (S-A), 0 (SST). Where `a` is near `2 Om` (the neutral core) `rh` of SST-RC changes sign with
-  `Q`, so `f_rot` jumps while `P_k = mu_t a^2` does not vanish: the SST-RC source is discontinuous there.
+  `r* = 0`, `fr1 = -1` (S-A), 0 (SST). Where `a` is near `2 Om` (the neutral core) `rh` of SST-VRC changes sign with
+  `Q`, so `f_rot` jumps between 0 and 1.25 while `P_k = mu_t a^2` does not vanish: the SST-VRC source is discontinuous
+  where `Q` changes sign (section 8 says what is and is not shown about its effect).
   **The correction needs the full width**, so the side column solves y = 0..2h with two walls, not the baseline's half.
 - **Curved channel.** `G = w/r > 0`: where `q > 0` (convex, inner side) `N > 0`, production lowered; where `q < 0`
-  (concave side) raised. `R -> infinity` gives `fr1 -> 1`. SST-RC: at `q = 0`, `rh` jumps, but `P = mu_t q^2` is zero
+  (concave side) raised. `R -> infinity` gives `fr1 -> 1`. SST-VRC (vorticity production, choice 3, which differs from
+  strain-rate production in this flow): at `q = 0`, `rh` jumps, but `P = mu_t q^2` is zero
   there, so the source stays continuous.
 - **Axially rotating pipe.** Every eddy-viscosity model here gives solid-body swirl, `w = 0` in the wall frame
   (no azimuthal forcing), so `s = 0`, `q = 0`, `G = Om`, `Q = 2 Om`:
@@ -116,7 +123,7 @@ route from the tensor formula to the number.
 
 Rotating channel, Re 5800 (full width), Ro 0.5: `U/Um` and `nu_t/nu` of S-A-RC against the curves of Shur et al. 2000
 as reprinted by Alletto, and Alletto's own (OpenFOAM's S-A has no ft2). Read off raster figures, so screen-grade; no
-tolerance is set and no choice above is changed because of it. No published 1-D SST-RC number was obtained.
+tolerance is set and no choice above is changed because of it. No published 1-D SST-VRC or SST-RC number was obtained.
 
 ## 8. Results of the checks (none of them a row)
 
@@ -125,23 +132,33 @@ Scripts `validation/turbmom_b1d_rc_*.py`, logs beside them; `tests/test_turbmom_
 | check | result |
 |---|---|
 | formula (`_formula`) | closed form and matrix form both match the finite-difference tensor formula below 1e-6: PASS |
-| option off, straight flows | outside the block the frozen solver is restored; channel, pipe, annulus bit-identical for both models. Pipe at rest: SST-RC bit-identical, **S-A-RC not (FAIL)**: round-off swirl of about 1e-35 makes `2S/(S+w)` noise on the axis and the fields move by 2e-9. No row has N = 0 |
+| option off, straight flows | outside the block the frozen solver is restored; channel, pipe, annulus bit-identical for both models. Pipe at rest: SST-VRC bit-identical, **S-A-RC not (FAIL)**: round-off swirl of about 1e-35 makes `2S/(S+w)` noise on the axis and the fields move by 2e-9. No row has N = 0 |
 | (a) laminar (`_laminar`) | all outputs within 0.31e-4: PASS |
 | (b) manufactured (`_mms`) | all 34 unknowns, both strengths, order 1.96 to 2.01, largest error at 800 7.7e-6: PASS |
-| (c) second code (`_compare`) | 18 outputs agree within 0.007 %: PASS. SST-RC on the rotating channel: **not compared** |
+| (c) second code (`_compare`) | 18 outputs agree within 0.007 %: PASS. SST-VRC on the rotating channel: **not compared** |
 | grids, starts (`_grids`) | accepted pairs and equal turbulent starts in every case but those below |
 | `run_case` (`_runcase`) | finer grids to 3200 and check solves on off-row stand-ins: no labels, no failed checks, none held |
 | published (`_published`) | see below |
 
+**Off-row extremes** (`_extremes`, added at the judge's gate; no row, checked against the frozen inputs): 14 outputs
+agree within 0.007 %: PASS. Turbulent: pipe Re_b 1e5, N 0.3; curved Re_b 80000, r_c/H 3.5 and 35. **Laminar in both
+codes, so they do not test the correction in turbulence:** S-A-RC rotating channel Re_b 30000, Ro 2.5; both models,
+pipe Re_b 1e5, N 3. The two codes have not been compared in a turbulent state at high N or high Ro.
+
 **Not verified / failures**
 
-- **SST-RC on the spanwise-rotating channel is unconverged** in all three off-row cases (Re_b 20000 Ro 1.0, 10000
-  Ro 0.3, 2900 Ro 0.5), both starts, on 200, 400 and 800 intervals (not run beyond). The source is discontinuous where
-  dU/dy = 2 Om with the core neutral there (section 5): the factor jumps between 0 and 1.25 from node to node. This
-  follows from the published form; no smoothing was added. There is therefore **no verified SST-RC on this flow**.
-  Whether other readings of choices 3 and 4 behave better was not tried.
-- S-A-RC and SST-RC both return the **laminar** solution on the off-row pipe at Re_b 20000, N 2.5 (both codes).
-- No published 1-D SST-RC solution was reproduced. Neither primary paper was read.
+- **SST-VRC on the spanwise-rotating channel did not converge** in the three off-row cases (Re_b 20000 Ro 1.0,
+  10000 Ro 0.3, 2900 Ro 0.5), both starts, on 200, 400 and 800 intervals (nothing above was run for this table).
+  **The cause is only partly shown.** The published factor is discontinuous where dU/dy = 2 Om (section 5). The judge
+  smoothed that jump (off-row, one start): Re_b 2900, Ro 0.5 then converged at every width tried (200 or 400
+  intervals), so there the jump is a cause; Re_b 20000, Ro 1.0 still failed at both widths tried (200 intervals), so
+  there it is not shown to be the only one. In the first case the factor switches once, at the edge of the core.
+  Nothing here says that no solution exists. No smoothing is in the column.
+- **Grid cap** (SPEC section 7): SST-VRC on the rotating channel is tried to 3200 intervals, both starts; without an
+  accepted pair the row prints "not converged to 3200 intervals; SPEC's 25600 not tried". This is not SPEC's
+  "unconverged". A pair accepted earlier is treated as SPEC says.
+- S-A-RC and SST-VRC both return the **laminar** solution on the off-row pipe at Re_b 20000, N 2.5 (both codes).
+- No published 1-D SST-VRC or SST-RC solution was reproduced. Neither primary paper was read.
 
 **Published comparison** (rotating channel Re 5800, Ro 0.5; raster figure, screen-grade): S-A-RC against the curves of
 Shur et al. 2000: `U/Um` rms 0.026, max 0.045; peak `nu_t/nu` 15.6 against about 14.9; `nu_t/nu` rms 2.0, max 2.7.
@@ -153,18 +170,19 @@ are the same to the printed figures. Without the correction the profile is symme
 Run time on one core of this machine, one case, one model, both starts, `run_case` or the grid sequence, at
 **off-row** Reynolds numbers (rows are higher, so expect somewhat more):
 
-| flow (cases, rows) | S-A-RC | SST-RC |
+| flow (cases, rows) | S-A-RC | SST-VRC |
 |---|---|---|
-| rotating channel (6 cases, 2 rows each) | about 40 s | 18 min to 800 intervals, unconverged; the full SPEC sequence to 25600 was not run (of order 10 h per case, extrapolated) |
+| rotating channel (6 cases, 2 rows each) | about 40 s | 18 min to 800 intervals, not converged; to the 3200 cap about 80 min (judge's extrapolation) |
 | rotating pipe (5 cases, 1 row each) | 1 min or less | about 4 min |
 | curved channel (5 cases, 2 rows each) | about 40 s | under 10 s |
 
 `turbmom.b1d_rc.run_case(case, rows, model)` returns what `b1d_rows_map.run_case` does, for F3 rows and models `sa`
 and `sst` (`with b1d_rc.corrected():` around `b1d.records` also works). There is no k-omega column. No row has been solved.
 
-The runner for the columns is `tools/b1d_rc_rows.py` (`plan`, `start`, `shard`, `part`; models `sa_rc`, `sst_rc`).
+The runner for the columns is `tools/b1d_rc_rows.py` (`plan`, `start`, `shard`, `part`; models `sa_rc`, `sst_vrc`).
 Without `--run-rows` it solves off-row stand-ins. With it, the F3 rows, and only with the permission of the launch: the
 lock and the frozen-row recognition are imported from `tools/b1d_run_rows.py`, and the permission must name `sa_rc` /
-`sst_rc`, so one given for the scored run does not open these. Records go to `side_records/` in their own format with
-their own run list (`rc_runs.jsonl`); the adapter refuses them. `--flows` leaves a flow out ("not run"); no grid or
-tolerance can be changed. Tests: `tests/test_b1d_rc_rows.py`.
+`sst_vrc`, so one given for the scored run does not open these. Records go to `side_records/` in their own format with
+their own run list (`rc_runs.jsonl`); the adapter refuses them. `--flows` leaves a flow out ("not run"). The names, what each
+column carries and the one cap (3200) are fixed in the file, which is hashed into every record; no option changes a
+grid or a tolerance. Tests: `tests/test_b1d_rc_rows.py`.

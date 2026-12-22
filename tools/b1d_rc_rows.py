@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Solve the rotation/curvature side columns (S-A-RC, SST-RC) on family F3.  Side values: printed, never scored.
+"""Solve the rotation/curvature side columns (S-A-RC, SST-VRC) on family F3.  Side values: printed, never scored.
 
     python tools/b1d_rc_rows.py plan
-    python tools/b1d_rc_rows.py start --model sa_rc sst_rc --out DIR                 # trial: off-row stand-ins
-    python tools/b1d_rc_rows.py start --model sa_rc sst_rc --out DIR --run-rows      # the F3 rows: needs permission
+    python tools/b1d_rc_rows.py start --model sa_rc sst_vrc --out DIR                # trial: off-row stand-ins
+    python tools/b1d_rc_rows.py start --model sa_rc sst_vrc --out DIR --run-rows     # the F3 rows: needs permission
     python tools/b1d_rc_rows.py part --model sa_rc --index 0 --out DIR [--run-rows]
 
 Without --run-rows every command runs on stand-in rows of off-row cases.  With it, a frozen row is solved only with
 the permission of the launch: the same file, lock and frozen-row recognition as tools/b1d_run_rows.py (imported, not
-edited), which must name this checkout, its commit, the models "sa_rc" / "sst_rc" and the output directory.
+edited), which must name this checkout, its commit, the models "sa_rc" / "sst_vrc" and the output directory.
+SST-VRC on the rotating channel is tried to 3200 intervals (SPEC section 7; the other parts run as SPEC section 4).
 Records go to DIR/side_records/ in their own format, with their own run list: nothing here is a record the adapter,
 the scorer or the publisher reads.  The equations and the checks: reports/turbmom_ops/b1d/baseline_rc.md.
 Nothing here compares a solution with a centre or a band.
@@ -30,7 +31,14 @@ import b1d_run_rows as R  # noqa: E402  the lock, the frozen rows, the run list,
 import b1d_score as S  # noqa: E402
 from b1d_adapter import RUN_LIST, AdapterError, ledger_of, missing_labels, out_id, read_runs, scrub, unfinished_starts  # noqa: E402
 
-MODELS = {"sa_rc": "sa", "sst_rc": "sst"}
+MODELS = {"sa_rc": "sa", "sst_vrc": "sst"}
+# the printed names and what each column carries (judge's gate, reports/turbmom_ops/judge/b1d_baseline_rc_gate.md)
+COLUMNS = {"sa_rc": "S-A-RC", "sst_vrc": "SST-VRC"}
+CARRIES = {"sa_rc": None,
+           "sst_vrc": "SST-VRC, from NASA's page; no published result reproduced; primary paper not read."}
+CURVED_NOTE = "vorticity production (SST-V base): in the curved channel it differs from production by the strain rate"
+CAP = {("sst_vrc", "rotating_channel"): 3200}                    # SPEC section 7: the one exception to 25600
+CAP_NOTE = "not converged to 3200 intervals; SPEC's 25600 not tried"
 FLOWS = ("rotating_channel", "rotating_pipe", "curved_channel")
 FORMAT = "b1d-rc-side-1"
 LEDGER = "reports/turbmom_ops/b1d/rc_runs.jsonl"                 # append-only; committed with the values
@@ -122,6 +130,24 @@ def provenance():
     return prov
 
 
+def capped_unfinished(rec, cap):
+    """unfinished_starts, except that a failed iteration on the capped grid itself is where this column stops."""
+    if cap:
+        rec = dict(rec, solves={n: dict(v, starts=[t for t in v["starts"] if not (
+            t.get("iteration_converged") is False and t.get("grid") == cap)]) for n, v in rec["solves"].items()})
+    return unfinished_starts(rec)
+
+
+def notes(rec, model, flow):
+    """what is printed with a row's value."""
+    out = [CARRIES[model]] if CARRIES[model] else []
+    if model == "sst_vrc" and flow == "curved_channel":
+        out.append(CURVED_NOTE)
+    if (model, flow) in CAP and any("value_tight" not in t for v in rec["solves"].values() for t in v["starts"]):
+        out.append(CAP_NOTE)                                     # no accepted pair for that start
+    return out
+
+
 def solve_case(case, group, model, saved=None):
     """the row records of one case, one model: b1d_rc.run_case, as tools/b1d_run_rows.wall_part without the
     inertial-frame side value (SPEC gives these columns one value per row)."""
@@ -130,7 +156,8 @@ def solve_case(case, group, model, saved=None):
         R.save_solves(b1d, saved)
     captured, beside = {}, {}
     R.capture_finer(b1d, captured)
-    solved = rc.run_case(case, group, MODELS[model], beside=beside)
+    cap = CAP.get((model, case["flow"]))
+    solved = rc.run_case(case, group, MODELS[model], beside=beside, **({"nmax": cap} if cap else {}))
     out = {}
     for row in group:
         rid = row["row_id"]
@@ -152,6 +179,7 @@ def solve_case(case, group, model, saved=None):
         missing = missing_labels(row, rec)
         if missing:
             raise RuntimeError(f"{rid}: the solver gave no {missing}; no record is written")
+        rec.update(column=COLUMNS[model], notes=notes(rec, model, row["flow"]))
     return out
 
 
@@ -195,10 +223,11 @@ def _solve_and_record(args, model, index, case, group, ids, lists):
         saved = Path(args.out) / "solves" / f"{model}_{index:03d}_{made}"
         solved = solve_case(case, group, model, saved=saved)
         R.refuse_faults(solved)
-        left = [f"{rid}: {x}" for rid, r in solved.items() for x in unfinished_starts(r)]
+        cap = CAP.get((model, case["flow"]))
+        left = [f"{rid}: {x}" for rid, r in solved.items() for x in capped_unfinished(r, cap)]
         if left:
             raise RuntimeError(f"SPEC section 4 is not finished, no record is written: {'; '.join(left)}")
-        record = dict(format=FORMAT, model=model, solver="wall", trial=not args.run_rows, provenance=prov, rows=solved,
+        record = dict(format=FORMAT, model=model, column=COLUMNS[model], grid_cap=cap, solver="wall", trial=not args.run_rows, provenance=prov, rows=solved,
                       run=dict(start=began, end=R.now(), machine=event["machine"], attempt=event["attempt"], out=mine))
         R.write(path, record)
     except BaseException as exc:
@@ -292,7 +321,7 @@ def main(argv=None):
                 print(f"  {i:03d} {case['flow']}: {' '.join(r['row_id'] for r in group)}")
         return 0
     if not args.model or not args.out:
-        raise SystemExit("give --model (sa_rc sst_rc) and --out")
+        raise SystemExit("give --model (sa_rc sst_vrc) and --out")
     if args.command == "start":
         return start(args)
     if args.command == "shard":

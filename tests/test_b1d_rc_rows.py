@@ -98,3 +98,36 @@ def test_side_records_stay_apart(stubbed, tmp_path, monkeypatch):
            str(ROOT / A.RUN_LIST)]
     with pytest.raises(SystemExit, match="its own run list|their own run list|no run list"):
         T.main(ref)
+
+
+def test_names_labels_and_the_one_cap():
+    assert list(T.MODELS) == ["sa_rc", "sst_vrc"] and T.COLUMNS == {"sa_rc": "S-A-RC", "sst_vrc": "SST-VRC"}
+    assert T.CAP == {("sst_vrc", "rotating_channel"): 3200}
+    failed = dict(start=1, iteration_converged=False, grid=3200)
+    accepted = dict(start=1, grids=[200, 400], values=[1.0, 1.0], value_tight=1.0, iteration_converged=True)
+    rec = dict(solves={"main": {"starts": [failed, dict(failed, start=2)]}})
+    assert T.capped_unfinished(rec, 3200) == [] and len(T.capped_unfinished(rec, None)) == 2
+    early = dict(solves={"main": {"starts": [dict(failed, grid=1600)]}})
+    assert len(T.capped_unfinished(early, 3200)) == 1
+    assert T.CAP_NOTE in T.notes(rec, "sst_vrc", "rotating_channel")
+    good = dict(solves={"main": {"starts": [accepted, dict(accepted, start=2)]}})
+    assert T.notes(good, "sst_vrc", "rotating_channel") == [T.CARRIES["sst_vrc"]]
+    assert T.notes(rec, "sst_vrc", "curved_channel") == [T.CARRIES["sst_vrc"], T.CURVED_NOTE]
+    assert T.notes(rec, "sa_rc", "rotating_channel") == []
+
+
+@pytest.mark.parametrize("flow, model, nmax", [("rotating_channel", "sst_vrc", 3200), ("rotating_channel", "sa_rc", None),
+                                               ("curved_channel", "sst_vrc", None)])
+def test_the_cap_reaches_the_solver(monkeypatch, flow, model, nmax):
+    rc = R.load(ROOT, "b1d_rc")
+    seen = {}
+
+    def run_case(case, group, key, **kw):
+        seen.update(kw)
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(rc, "run_case", run_case)
+    case, group = next(c for c in T.cases(T.the_rows(False)) if c[0]["flow"] == flow)
+    with pytest.raises(KeyboardInterrupt):
+        T.solve_case(case, group, model)
+    assert seen.get("nmax") == nmax
