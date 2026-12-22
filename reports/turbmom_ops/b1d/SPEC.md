@@ -472,7 +472,12 @@ Every table of results on these rows repeats the ones that apply.
   is not claimed to be possible.**
 - Limits not confirmed: curved channel convex R 3, 10, 20 and 40.5 and rotating pipe N 4 (their profiles do not close the
   momentum balance; cause not established); supersonic CH15A (an independent simulation differs by 3.1%); rough pipe r/k
-  15, 30.6 and 60 (scatter of the source's own points).
+  30.6 and 60 (scatter of the source's own points). Rough pipe r/k 15 is not on this list: its scatter was mostly misread
+  values in our file (the farthest point is -1.8% on the scan, not -4.3%; two readings agree, `nikuradse_second_reading.md`).
+- Known data errors, rows unchanged (coordinator, 2026-12-22): (a) rough pipe r/k 15: the scan prints log Re 6.008 where
+  the row uses 6.006 (Re 0.46% low, lambda unchanged). (b) Rough pipe r/k 126: by the largest-Re rule the point would be
+  log Re 5.987, missing from our file, with lambda 0.46% lower; the row keeps 5.970, a correct reading whose columns
+  agree, while the printed k_s+ of the 5.987 line contradicts its other columns. Both are far inside the 2% limit.
 - Neither the rows nor the bands were set blind (section 9).
 - Couette-Poiseuille KKH CP2: its two walls are not independent tests. A rule that obeys the force balance passes both
   only if its fixed wall lands between 0 and +0.91%.
@@ -492,6 +497,7 @@ Every table of results on these rows repeats the ones that apply.
 - **Transitional roughness.** The rows test the shape of the transition for a given k_s, not drag from geometry. The two
   Barros bands (0.15) equal our own digitisation error, and their half-height comes from the facility's description. The
   graphite row at Re_τ 90 also tests the smooth channel near relaminarisation. k_s/δ is 0.145 to 0.222 on three rows.
+  **Limits not confirmed: all six transitional rows.** Each row's k_s is an input whose uncertainty no source states, and the limit does not contain it. For grit, one group gives about 1.0 and 0.87 S_z from the same simulations, mainly because the matching line differs. On the source's own curve that is about 0.3 to 0.45 in ΔU⁺, as large as the limit (0.3). For graphite and Barros no second value exists. A pass or a miss on these rows is quoted with this sentence, and a miss by less than 0.45 on a grit row is not evidence against a model's transition. Status and count are unchanged. This holds for every model.
 - **Calibration labels** of the 108 rows and of F7 follow different standards (S-A is "source not read" on the first and
   "unverified" on the second; the 108 have no principle-c1 label). They are reconciled before any count is compared
   across families.
