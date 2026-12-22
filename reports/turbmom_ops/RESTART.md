@@ -16,6 +16,14 @@ Last rewritten 2026-12-22.
   answers format; that adapter comes after the audit.
 - **Everything else is paused** by the owner.
 
+## Mandate, 2026-12-22 about 04:05 UTC, for 24 hours (owner)
+
+The coordinator directs the 1-D research, with the aim that our rule, in whatever form the derivation takes, passes all of
+B1D. Included: the choice of foundation, derivations, screens, freezes, helper tasks, and scoring judged versions.
+The coordinator reads it as not including: a changed target, limit or row; the sealed set; 2-D or 3-D; our rule scored
+before the three standard models; more helpers or other models than the standing rules allow. The research rules hold.
+Work now: paper derivation for rotation, curvature and the moving wall, looking for one shared missing ingredient.
+
 ## Next, in order
 
 0. Sink flow: Jones & Launder added to the bands (judge: FROZEN WITH LIMITS); then four centres corrected on the owner's
