@@ -131,3 +131,25 @@ def test_curved_channel_holds_the_r_weighted_mean():
         sol = b1d.refine(su, "lam", 200)
         w = getattr(sol.prob, weight)
         assert float(np.sum(w * sol.F["w"]) / w.sum()) == pytest.approx(1.0, abs=1e-9)
+
+
+class _Rough(b1d.CaseRun):
+    """smooth and rough values per grid, for the label on their difference."""
+    plan = []
+
+    def _level(self, n):
+        a, b = self.plan.pop(0)
+        self.parts = {"smooth": {"dUplus": a}, "rough": {"dUplus": b}}
+        self.nut, self.sol = {"smooth": 50.0, "rough": 50.0}, None
+        return {"dUplus": a - b}
+
+
+def test_finer_grids_label_the_roughness_difference(monkeypatch):
+    monkeypatch.setattr(b1d, "CaseRun", _Rough)
+    # each part moves by less than the limit of the difference's size; their difference moves by more
+    _Rough.plan = [(20.0, 12.0), (20.0, 12.0), (20.0, 12.0), (20.006, 11.994), (20.006, 11.994), (20.006, 11.994)]
+    finer = {}
+    b1d.records(dict(flow="rough_channel", Re_tau=500), "sa", 1.0, {"dUplus": lambda v: 1e-3 * abs(v)}, finer=finer)
+    assert set(finer["dUplus"]) == {"smooth", "rough", "dU"}
+    assert finer["dUplus"]["smooth"]["labels"] == []
+    assert finer["dUplus"]["dU"]["labels"] == ["finer grid moved more than the limit"]

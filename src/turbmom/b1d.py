@@ -399,7 +399,7 @@ class Problem:
                 else:
                     out.append((float(np.sum(w * F["u"]) - 1), {"u": w}))
             elif su.constraint in ("wbulk", "gapmean"):
-                # 'wbulk': u_b = int w r dr / (r_c H), SPEC section 6; 'gapmean': the plain mean, a side value only
+                # 'wbulk': u_b = int w r dr / (r_c H), SPEC section 4; 'gapmean': the plain mean, a side value only
                 w = self.vol if su.constraint == "wbulk" else self.len
                 w = w / w.sum()
                 out.append((float(np.sum(w * F["w"]) - 1), {"w": w}))
@@ -1146,3 +1146,16 @@ def _finer_grids(run, levels, done, limits, names, start, fine, out):
                 if any(v is not None and abs(v - base) > lim(v) for v in later):
                     labels.append(FINER_MOVED)
             out[q][s] = dict(start=start, grids=[lv["n"] for lv in levels], values=values, labels=labels)
+        if names == ["smooth", "rough"]:                          # the scored Delta U+ is the difference of the two
+            values = [None if a is None or b is None else a - b
+                      for a, b in zip(out[q]["smooth"]["values"], out[q]["rough"]["values"])]
+            labels = []
+            if q in done:
+                accepted = done[q][1]
+                base = accepted["parts"]["smooth"][q] - accepted["parts"]["rough"][q]
+                later = [v for lv, v in zip(levels, values) if lv["n"] > accepted["n"]]
+                if any(v is None for v in later):
+                    labels.append(FINER_FAILED)
+                if any(v is not None and abs(v - base) > lim(v) for v in later):
+                    labels.append(FINER_MOVED)
+            out[q]["dU"] = dict(start=start, grids=[lv["n"] for lv in levels], values=values, labels=labels)

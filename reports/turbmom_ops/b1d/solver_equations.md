@@ -87,7 +87,7 @@ Wall = no slip plus the model's wall condition; "sym" = zero gradient of u and o
 | rotating_channel, inertial side | y 0..2, two walls; `W = abs(du/dy - Ro)` in the model, S unchanged | same | `Retau_unstable` (wall y=0), `Retau_stable` (wall y=2) |
 | rotating_pipe | r 0..1, m=1, u and w (w = velocity relative to the rotating wall, zero at wall and axis) | `Re_b = 2 u_b R/nu`, `u_b = 1`; `N = Om R/u_b` | `lambda` |
 | rotating_pipe, inertial side | same, `Om = N` in `W` | same | `lambda` |
-| curved_channel | r (R-1/2)..(R+1/2), m=1 (every turbulence equation), both walls, velocity `w` | `Re_b = u_b H/nu`, `u_b = int w r dr / (r_c H) = 1` (SPEC section 6; the plain mean `int w dr / H` is printed beside as `gap_mean` and never scored), `R = r_c/H`, `G = -dp/dtheta` unknown | `Cf_convex` (inner), `Cf_concave` (`2 abs(tau_w)/u_b^2`, `tau = mu (dw/dr - w/r)`) |
+| curved_channel | r (R-1/2)..(R+1/2), m=1 (every turbulence equation), both walls, velocity `w` | `Re_b = u_b H/nu`, `u_b = int w r dr / (r_c H) = 1` (SPEC section 4; the plain mean `int w dr / H` is printed beside as `gap_mean` and never scored), `R = r_c/H`, `G = -dp/dtheta` unknown | `Cf_convex` (inner), `Cf_concave` (`2 abs(tau_w)/u_b^2`, `tau = mu (dw/dr - w/r)`) |
 | injection | y 0..2 (delta = 1), walls; `V = v_over_Um * U_m` from y=0 to y=2 | `Re_m = 2 delta U_m/nu`, mean u = U_m = 1 | `Cf_blown` (y=0), `Cf_suction` (y=2) |
 | rough_pipe | pipe; `ks/R = 1/r_over_k` | `Re_D`, as pipe | `lambda` |
 | rough_channel | channel half height H=1; `ks = ks_over_k * k_over_H` | `Re_tau` | `dUplus` = mean over 0.2 <= y <= 0.3 (uniform in y) of smooth u+ minus rough u+ at the same Re_tau |

@@ -491,7 +491,7 @@ class Problem:
     # ---------------- constraints: list of (integrands, point functionals, function(I, P, g))
     def constraints(self, mesh):
         fl, out = self.flow, []
-        # u_b is the area mean in r; on the curved channel int w r dr / (r_c H) (SPEC section 6).  c["bulk"] = "gap"
+        # u_b is the area mean in r; on the curved channel int w r dr / (r_c H) (SPEC section 4).  c["bulk"] = "gap"
         # gives the plain mean, a side value only
         cyl = self.m == 1 and not (self.azim and self.c.get("bulk") == "gap")
         r = (lambda y: y) if cyl else (lambda y: np.ones_like(y))
