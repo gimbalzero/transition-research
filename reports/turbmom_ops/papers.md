@@ -1174,3 +1174,11 @@ each is quoted from a compilation that was read.
 | Ashton2019 | Ashton, N., Davis, J. & Brehm, C. (2019). AIAA Paper 2019-2966 | https://par.nsf.gov/servlets/purl/10317510 | prior_art (stress closure, 1-D set): rotating pipe; read; data/rotating_pipe_ashton2019 (digitised, diagnosis only) | open |
 | Younis1994 | Younis, B. A., Gatski, T. B. & Speziale, C. G. (1994). ICASE 94-70 / NASA CR-194964 | https://ntrs.nasa.gov/citations/19950009656 | prior_art (stress closure, 1-D set): jet spreading rates; read | open |
 | Spalart2013 | Spalart, P. R., Garbaruk, A. & Strelets, M. (2013). RANS solutions in Couette flow with streamwise vortices. TSFP-8 | https://torroja.dmt.upm.es/congresos/TSFP_8_2013/papers/TSFE.pdf | prior_art (stress closure, 1-D set): Couette rolls; read | open |
+
+## Rough-wall derivation (added 2026-12-22, branch claude/b1d-rough-wall)
+
+| Key | Full citation | DOI or URL | Used for | PDF |
+|---|---|---|---|---|
+| Rotta1962 | Rotta, J. C. (1962). Turbulent boundary layers in incompressible flow. Prog. Aerospace Sci. 2 (details unverified) | none found | ideas/rough_wall.md (displaced wall); not read | wanted |
+| AupoixSpalart2003 | Aupoix, B. & Spalart, P. R. (2003). Extensions of the Spalart-Allmaras turbulence model to account for wall roughness. Int. J. Heat Fluid Flow 24, 454-462 | 10.1016/S0142-727X(03)00043-2 | ideas/rough_wall.md, through the NASA TMR page (https://tmbwg.github.io/turbmodels/spalart.html); paper not read | wanted |
+| Knopp2009 | Knopp, T., Eisfeld, B. & Calvo, J. B. (2009). A new extension for k-ω turbulence models to account for wall roughness. Int. J. Heat Fluid Flow (details unverified) | doi? | ideas/rough_wall.md; search summary only | wanted |

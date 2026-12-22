@@ -1,0 +1,27 @@
+kappa 0.401 A 25.2 Bs 8.5
+E1 smooth intercept B0 of the rule's constant-stress layer: 5.0579
+E1 onset scale exp(kappa (Bs - B0)): k_s+ 3.976
+E2 shift identity: B(delta) = B0 - U0(delta)
+  delta+    0.5: B(delta)   4.5579   B0 - U0(delta)   4.5579
+  delta+    5.0: B(delta)   0.1763   B0 - U0(delta)   0.1763
+  delta+   30.0: B(delta)  -8.1223   B0 - U0(delta)  -8.1223
+  delta+  100.0: B(delta) -11.5055   B0 - U0(delta) -11.5055
+E3 fully rough limit: delta+/k_s+ -> exp(-kappa Bs) = 0.03309
+  k_s+       70: delta+     8.092  delta+/k_s+ 0.11559  dU+   7.290  asymptote   7.153
+  k_s+      100: delta+     9.493  delta+/k_s+ 0.09493  dU+   8.139  asymptote   8.042
+  k_s+      300: delta+    16.330  delta+/k_s+ 0.05443  dU+  10.815  asymptote  10.782
+  k_s+     1000: delta+    36.244  delta+/k_s+ 0.03624  dU+  13.794  asymptote  13.784
+  k_s+     3000: delta+    98.568  delta+/k_s+ 0.03286  dU+  16.527  asymptote  16.524
+  k_s+    30000: delta+   991.608  delta+/k_s+ 0.03305  dU+  22.266  asymptote  22.266
+E4 k_s = 0 gives the smooth length bit for bit: True
+S1 outer part leaves the shift alone (e = window mean of U+ smooth - rough, minus input dU+)
+  Re_tau   330 k_s+   22 k_s/h 0.0667: e -0.1748  (coarse grid -0.1748)
+  Re_tau  1500 k_s+   45 k_s/h 0.0300: e -0.0470  (coarse grid -0.0470)
+  Re_tau  2600 k_s+  130 k_s/h 0.0500: e -0.0390  (coarse grid -0.0390)
+  Re_tau  4000 k_s+  270 k_s/h 0.0675: e -0.0341  (coarse grid -0.0341)
+  Re_tau  9000 k_s+   90 k_s/h 0.0100: e -0.0095  (coarse grid -0.0095)
+  Re_tau   750 k_s+  150 k_s/h 0.2000: e -0.1444  (coarse grid -0.1444)
+P1 friction ratio tau_rough/tau_smooth, one rough wall, Re* = h sqrt(G h)/nu = 5000
+  h/k_s    25: ratio 2.0223  (Bs +0.2: 1.9883, Bs -0.2: 2.0573; coarse grid 2.0223)
+  h/k_s    50: ratio 1.7566  (Bs +0.2: 1.7297, Bs -0.2: 1.7843; coarse grid 1.7566)
+  h/k_s   100: ratio 1.5459  (Bs +0.2: 1.5245, Bs -0.2: 1.5679; coarse grid 1.5459)

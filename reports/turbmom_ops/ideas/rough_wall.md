@@ -1,6 +1,163 @@
-# Rough walls for `principle-c1`: derivation (draft)
+# Rough walls for `principle-c1`: a derivation for the judge
 
-## Screen S1, written before any run of this form
+Status: **paper entry with screen-grade numbers. Not judged, not frozen, no code in `src/`.** No benchmark row was solved
+and the form was compared with no benchmark target. Check script:
+[`turbmom_rough_wall_derivation.py`](../../../validation/turbmom_rough_wall_derivation.py) (`.log` beside it).
+
+## 0. Result
+
+- **Form.** On a rough wall, the wall distance d becomes d + δ in the length and in the damping. δ is not a constant:
+  δ⁺ is the height at which the rule's own smooth constant-stress profile reaches the roughness function,
+  U₀⁺(δ⁺) = ΔU⁺(k_s⁺).
+- **New fitted constants: 0.** One measured number enters, B_s = 8.5, because it is what k_s means. It was read from
+  Nikuradse's data, which are also 5 of the rows.
+- **One input law is not derived:** ΔU⁺(k_s⁺). Its fully rough end is fixed by the definition of k_s; its transitional part
+  is Colebrook's assumption, which is known not to hold for all surfaces.
+- **So the rule predicts no roughness effect.** It takes the roughness function in and carries it to the outer flow.
+- **Rows:** all 13 become defined. None of the 7 fully rough rows is a blind test of roughness. The 6 transitional rows
+  cannot be passed by design.
+- **Screen S1 failed** on one low-Reynolds-number case (section 5).
+
+## 1. What was already tried
+
+### Here
+
+| Form | What happened | Named failure |
+|---|---|---|
+| Result 39 rule 1: one origin shift d0·k_s in length and damping, d0 fitted on one Nikuradse point | 129 held-out fully rough pipe rows −20% in λ on average | shift proportional to k_s: at k_s⁺ 70-400 it is far inside the damped layer, so the wall stays damped |
+| Result 39 rule 2: length shift d0·k_s, damping shift 1·k_s | fully rough +4% (rms 5.6%); hydraulically smooth sand +12% | a second origin with a chosen coefficient 1; roughness acts at any k_s⁺ |
+| Result 49: rule 2 times a protrusion switch in k_rms/k_s, one fitted c_v | transitional mean ΔU⁺ error 0.72 against a declared 0.5 | needs a second geometry input and a fitted constant; onset too abrupt |
+
+Results 39 and 49 have no judge report and no row in `verification.md`: they are provisional.
+
+### In the literature
+
+| Family | Form | Note |
+|---|---|---|
+| Displaced wall in a mixing length (Rotta 1962; Cebeci & Chang 1978) | y → y + Δy in κy and in the van Driest damping | Δy⁺(k_s⁺) is a fit to sand. The Cebeci-Chang formula is taken from our Result 39 script; neither paper was read |
+| Changed damping (van Driest 1956) | an extra roughness term in the damping function | not read; recalled only |
+| S-A, Boeing form (Aupoix & Spalart 2003; read on the NASA TMR page) | d → d + 0.03 k_s, χ gets c_R1 k_s/d with c_R1 = 0.5, a new wall condition on ν̃ | two numbers chosen for roughness |
+| k-ω (Wilcox; Knopp et al. 2009) | a wall value of ω (and k) as a function of k_s⁺ | the function is fitted to sand. Knopp: search summary only |
+| Interpolation for engineering surfaces (Colebrook 1939) | smooth and rough resistance laws added | no new number; disagrees with Nikuradse's sand in the transition |
+
+The form below belongs to the first family. **It is not new.** What differs is that Δy⁺ is not fitted: it follows from the
+rule's own smooth profile and a declared ΔU⁺.
+
+## 2. Derivation
+
+### 2.1 Governing equations and inputs
+
+Average in time and over the wall plane. In the roughness layer the momentum equation carries form drag, viscous drag
+and dispersive stress. The 1-D rule does not resolve that layer. Above the highest element the total stress
+(viscous + Reynolds + dispersive) is linear in y in a channel, exactly. y is measured from a chosen zero plane (volume-mean
+surface, or centroid of the drag), and τ_w is that linear stress extrapolated to y = 0. **The zero plane is an input of the
+case**, like the channel height. The rule does not supply it.
+
+Inputs for a rough wall: the zero plane, and k_s.
+
+### 2.2 Exact consequences (no closure)
+
+- **E-dim.** Near the wall the mean shear depends on u_τ, y, ν, k_s and the surface's shape. So a length at the wall obeys
+  l(0)/k_s = f(k_s⁺, shape). Fully rough means ν drops out: f is a number for each shape.
+- **E-def.** k_s is the sand size whose fully rough profile matches: U⁺ = ln(y/k_s)/κ + B_s far above the elements and far
+  below the outer layer. This absorbs the shape in the fully rough limit, and only there.
+- **E-shift** (exact for this rule in a constant-stress layer). The length with d + δ is the smooth length evaluated at
+  y + δ. The equation has no other y, so U_r⁺(y⁺) = U₀⁺(y⁺ + δ⁺) − U₀⁺(δ⁺), with U₀ the smooth solution. Far from the
+  wall this lies below the smooth profile by **ΔU⁺ = U₀⁺(δ⁺)**. U₀ rises strictly from 0 without bound, so every
+  ΔU⁺ ≥ 0 has exactly one δ⁺. (Log, E2.)
+- **E-rough.** For large k_s⁺, δ → k_s e^(−κB_s) = k_s/30.2, and then l(0) → κ k_s e^(−κB_s) = 0.0133 k_s. This is the
+  usual roughness length. The approach is slow, because at moderate k_s⁺ viscosity and damping still act: δ/k_s is 0.116
+  at k_s⁺ 70, 0.054 at 300 and 0.033 at 3000 (log, E3). A shift proportional to k_s cannot do this, which is what broke
+  Result 39 rule 1.
+- **E-smooth.** ΔU⁺ = 0 gives δ = 0, and the length is the smooth one bit for bit (log, E4).
+
+### 2.3 Closure assumptions
+
+| # | Assumption | Why | Where it should fail |
+|---|---|---|---|
+| A134 | Away from the roughness the rule is unchanged: τ̂, r/r_w, edges and the ownership split are those of the true positions | outer-layer similarity (Townsend); Result 39 saw it in Nikuradse's and one DNS surface | large k_s/h; ridge-like surfaces with secondary flows |
+| A135 | The whole effect of roughness on the length is one shift δ of the wall distance. Dispersive stress is part of the modelled stress | one length per wall (E-dim) | inside the roughness layer; k-type against d-type cavities |
+| A136 | Transition: the smooth and fully rough log-intercept lengths add, ΔU⁺ = ln(1 + e^(−κ(B_s − B0)) k_s⁺)/κ (Colebrook's form) | needs no new number; correct at both ends | **any surface whose transition differs, Nikuradse's sand among them** |
+
+### 2.4 The form
+
+For a point owned by a rough wall, with δ of that wall and d_s = d + δ:
+
+    l = D κ min( d_s τ̂^p (r/r_w)^q ,  H(b−, b+) (r/r_b)^q ),     D = 1 − exp(−d_s⁺ τ̂^s / A)
+    δ⁺:  U₀⁺(δ⁺) = ΔU⁺(k_s⁺),   k_s⁺ = k_s u_τ/ν with that wall's u_τ
+    wall condition: U = wall speed at y = 0, and no other
+
+A bound in H that is a rough wall is b + δ of that wall. Turbulent edges are not shifted. At y = 0, ν_t is not zero on a
+rough wall, so requirement R7 applies to smooth walls only. Free shear flows are untouched. Compressible rough walls are
+not defined here (no row needs them).
+
+### 2.5 Numbers, by origin
+
+| Number | Origin | Status |
+|---|---|---|
+| κ, A, p, q, s, c | version 1 | unchanged |
+| B_s = 8.5 | definition of k_s (Nikuradse) | measured, not fitted by us, not derivable from κ |
+| B0 = 5.058 | the rule's own constant-stress smooth profile | derived (computed, E1) |
+| δ⁺(k_s⁺) | inversion of that profile | derived |
+| the form of A136 | Colebrook | assumed, no number |
+
+k_s can be defined by the rough intercept (B_s) or by an offset in ΔU⁺ against some smooth law. This page uses the
+intercept, because it is a property of the rough profile alone. A source that fitted k_s with another smooth intercept
+(5.2 is common) differs from B0 by about 0.14 in ΔU⁺. Which convention each row's source used was not checked.
+
+## 3. The transitional regime
+
+**Exact:** k_s is defined by the fully rough end (E-def). Nothing fixes ΔU⁺ at finite k_s⁺: by E-dim it depends on the
+shape. Sand has a late, sharp onset; Colebrook's surfaces a gradual one. Results 39 and 49 record surfaces that differ by
+more than 1 in ΔU⁺ at about the same k_s⁺.
+
+- A rule whose only roughness input is k_s **can** give: the fully rough limit, the smooth limit, one ΔU⁺ per k_s⁺, and the
+  outer flow once ΔU⁺ is right.
+- It **cannot** give two surfaces two values at one k_s⁺. No k_s-only function is right for all surfaces.
+- **The 6 rows.** They come from four surfaces at six different k_s⁺, so some function of k_s⁺ might pass all six. I did
+  not look at their targets to find out. Such a function could only be chosen with the targets in view, which is fitting.
+  So they are **not attainable by derivation**. Version 1 with this form defines them and should be expected to fail some:
+  Result 49 already records Colebrook's errors at these points.
+- A second input (a height statistic, Result 49) needs a mechanism we do not have and was not derived here.
+
+## 4. Rows and prediction
+
+### 4.1 Rows that become defined
+
+| Rows | What they would test | Not a blind test because |
+|---|---|---|
+| 5 rough pipe (λ) | the rule's outer part in a rough pipe | B_s was read from these data: they are **calibration** rows (clause (a)) |
+| 2 rough channel (ΔU⁺) | A134 | k_s = 1.05 k was fitted by the source to this surface |
+| 6 transitional (ΔU⁺) | A136, and at low Re_τ also A134 | the law was chosen with Results 39 and 49 in view |
+
+SPEC section 9 bars added options, so this would be part of a new version, judged and frozen whole.
+
+### 4.2 Blind prediction: one rough wall, one smooth wall
+
+A channel with one fully rough and one smooth wall. It is not a benchmark row and no such data are in the repository.
+Under this rule each side of the zero-stress plane is exactly a half channel with its own height h_i and u_i, joined by
+continuity of U and one pressure gradient: u_i² = G h_i. The friction ratio follows with nothing free.
+
+With Re\* = h √(G h)/ν = 5000 (h the half gap), computed by quadrature (log, P1):
+
+| h/k_s | τ_rough/τ_smooth | with B_s = 8.7 / 8.3 |
+|---|---|---|
+| 50 (rough-side k_s⁺ about 110) | **1.757** | 1.730 / 1.784 |
+| 25 | **2.022** | 1.988 / 2.057 |
+
+- **Prediction uncertainty:** ±1.6%, from B_s ± 0.2 (chosen range). A source with other h/k_s or Re\* is evaluated with
+  the same frozen script before its friction values are read.
+- **Numerical error:** below 0.01% (two grids).
+- **Measurement spread:** unknown until a source is chosen.
+- **Fails** if the measured ratio is outside the prediction range by more than the source's uncertainty. A source
+  qualifies only if its k_s comes from symmetric runs of the same surface and its rough side is fully rough.
+- **Already suspect:** the rule puts zero stress exactly at the velocity maximum. Hanjalić & Launder (1972; cited from
+  memory) report that the two differ in this flow. No eddy viscosity can give that, so a miss would not be specific to
+  the roughness form.
+
+## 5. Screen S1 and its result
+
+The text below was committed before the script existed (commit `7642911`).
 
 The form under test: the wall distance d of a rough wall is replaced by d + δ in the length and the damping,
 with δ⁺ set by U⁺_smooth,CS(δ⁺) = ΔU⁺(k_s⁺). Here U_smooth,CS is the rule's own constant-stress smooth profile and
@@ -16,3 +173,33 @@ the rule at the same Re_τ.
 
 **Fail line.** S1 fails if |e| > 0.10 on any case with k_s/h ≤ 1/15. The k_s/h = 0.2 case is reported only.
 0.10 is a third of the 0.3 floor band. All numbers are screen-grade.
+
+**Result: S1 failed.** (Log, section S1. The (750, 150) case is the reported-only one.)
+
+| Re_τ, k_s⁺ | k_s/h | e |
+|---|---|---|
+| 330, 22 | 1/15 | **−0.175** |
+| 1500, 45 | 0.030 | −0.047 |
+| 2600, 130 | 0.050 | −0.039 |
+| 4000, 270 | 0.0675 | −0.034 |
+| 9000, 90 | 0.010 | −0.010 |
+| 750, 150 (reported) | 0.2 | −0.144 |
+
+(4000, 270) has k_s/h = 0.0675, just over 1/15, so strictly it was also outside the line's scope; it passes either way.
+The statement "a finite channel returns the input ΔU⁺" is **false at low Re_τ** for this form. A likely cause, not
+tested: at Re_τ 330 the layer the shift acts in is not at constant stress, so E-shift does not apply exactly. The form is
+left as it is: nothing is tuned to remove this. Consequence: on rows with low Re_τ, the output is the input ΔU⁺ plus a
+finite-Reynolds-number term that belongs to the rule: 0.175 at Re_τ 330, as large as a row's band. Rows go down to Re_τ 90,
+where it was not computed.
+
+**Next cheapest decisive test** (not run): the same e against DNS pairs, smooth and rough at equal Re_τ ≤ 400, from a
+surface that is not a row, with its own measured constant-stress ΔU⁺. None is in the repository.
+
+## 6. Seen, and not checked
+
+- **Seen before writing:** Results 39 and 49 in full (their tables include Colebrook and displaced-origin errors at points
+  that are now rows); the row inputs of the 13 rows; `rows_f7_f5t.md` section 6. No row target was printed or compared.
+  No b1d score, no vault file and no injection/suction data were opened.
+- **Not checked:** the judge; a claims file (needed if this becomes a DNN entry); the form in pipe, annulus or Couette
+  flow; a second code; any source for the asymmetric channel; which smooth intercept each row's source used.
+- **Weakest assumption:** A136.
