@@ -118,3 +118,42 @@ SPEC section 4 says that for rotating flows "the Coriolis force enters the mean 
 eddy-viscosity models. For a stress-transport model the Coriolis production F_ij in the stress equations is exact, and
 leaving it out would be wrong. With F_ij and the absolute W the answer does not depend on the frame, which satisfies
 the purpose of the rule. The sentence should say so before a stress model is scored.
+
+## 5. The solver and what has been checked
+
+`src/turbmom/b1d_rsm.py`: cell-centred finite volumes, second order, on tanh-stretched grids (nested smoothly under
+doubling); coupled Newton with a pseudo-time step on all unknowns. Unknowns per cell: two mean velocities, six
+stresses, eps, alpha. It imports only numpy and scipy and changes nothing else.
+
+- **Wall value of eps:** 2 nu times the linear extrapolation of k/d^2 from the two cells next to the wall.
+- **Starts:** nu_t = factor x min(0.41 u_tau d, 0.09 u_tau L), factor 1 and 10, with k as in SPEC section 4;
+  eps = u_tau^4 / (0.41 nu max(d+, 12)), not below u_tau^3/(0.41 L); shear stress from that nu_t.
+- **Limits on trial states only:** eps and normal stresses fall at most fivefold in a step, shear stresses stay
+  realisable, 0 <= alpha <= 1. Convergence is tested on the unlimited Newton step (relative change below 1e-9, pseudo
+  time step above 1e4).
+- **Grids in the runs:** 100, 200, 400 cells across a half channel or radius, first face at y+ = 0.4 on 100 cells.
+
+| Check | Script and log in `validation/` | Result |
+|---|---|---|
+| terms, symbolic | `turbmom_b1d_rsm_terms` | all differences zero |
+| laminar exact solutions, 10 cases | `turbmom_b1d_rsm_laminar` | within 0.01% on 400 cells. The two transpiration cases (V h/nu = 5) are 0.024-0.027% on 200 cells and 0.006-0.007% on 400 |
+| manufactured solutions: plane with two walls, plane with symmetry, annulus, axis to wall; rotation, curvature, swirl, transpiration | `turbmom_b1d_rsm_mms` | second order in every group (lowest 1.97 on the finest pair) |
+| two starts; two grids; tighter tolerance | `turbmom_b1d_rsm_channel` | channel and pipe: same solution from both starts; 200 to 400 cells changes C_f by 0.03% at most |
+| published channel values | the same | 3 of 3 within the pass line of `rsm_reproduction.md`: C_f -0.24%, +0.86%, +0.81%; U_c+ +0.13%, -0.45%, -0.41% |
+
+The pipe at Re_tau 180, 360, 1000 is solved and converged (lambda 0.038466, 0.030724, 0.023021). No published EB-RSM
+pipe value was found, and nothing is compared.
+
+**Not checked or not done.** No independent second code (SPEC section 8, item 3), so every pair would be
+"single-code". The 0.8% gap at Re_tau 392 and 587 is inside the pass line and unexplained; the published code sets eps
+in the first cell differently (difference 5 above), which was not tried. No variable density, roughness condition, sink
+similarity, free shear or fixed-flow-rate driving: the B1D rows that need them cannot be run with this file yet (flow
+rate: the pipe rows, among others). No B1D row was solved.
+
+## 6. Solves on flows of SPEC section 3, for the register
+
+One formula and constant set (the published reference model), on two flows, none of them a row value:
+plane channel at Re_tau 178.1, 392.2, 587.2 and smooth pipe at Re_tau 180, 360, 1000. The same set was also solved on
+the channel at 392.2 and the pipe at 180 while the solver was being made to converge (one of those channel values was
+seen before the pass line was committed, and the pipe start x10 first stalled without converging). Data compared: the
+published channel C_f and U_c+ only. No other flow of section 3 was solved or read.

@@ -468,11 +468,16 @@ class Solver:
             J = self.jacobian(q, r, scale)
             A = (diags((mass / dt).ravel()) - J).tocsc()
             dq = splu(A).solve(r.ravel()).reshape(n, NV)
-            # positivity: epsilon and the normal stresses fall by at most a factor 5 in one step
+            # limits on the trial state only: epsilon and the normal stresses fall by at most a factor 5 in one step,
+            # shear stresses stay realisable, 0 <= alpha <= 1. The stop test below uses the unlimited Newton step, so a
+            # limit that is still acting can never pass as convergence.
             new = q + dq
             for j in (2, 3, 4, 8):
                 new[:, j] = np.maximum(new[:, j], 0.2 * q[:, j])
-            new[:, 9] = np.clip(new[:, 9], 0.0, 1.5)
+            for j, (a, b) in zip((5, 6, 7), ((2, 3), (2, 4), (3, 4))):
+                lim = np.sqrt(np.abs(new[:, a] * new[:, b]))
+                new[:, j] = np.clip(new[:, j], -lim, lim)
+            new[:, 9] = np.clip(new[:, 9], 0.0, 1.0)
             r_new = self.residual(new)
             rn_new = norm(r_new, new)
             if not np.isfinite(rn_new) or rn_new > 3 * rn + 1e-6:
@@ -480,7 +485,7 @@ class Solver:
                 if dt < 1e-12:
                     break
                 continue
-            change = float(np.max(np.abs(new - q) / (np.abs(new) + 100 * scale)))
+            change = float(np.max(np.abs(dq) / (np.abs(new) + 100 * scale)))
             q, r = new, r_new
             if verbose:
                 print("  it %3d dt %.2e res %.3e change %.3e" % (it, dt, rn_new, change))
