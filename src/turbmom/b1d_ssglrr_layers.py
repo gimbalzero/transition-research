@@ -411,9 +411,8 @@ class Sink(Walled):
         return sc
 
     def limit(self, new, q):
-        floor = 2 * self.kinf / 3 * 1e-3
-        for j in (1, 2, 3):
-            new[:, j] = np.maximum(new[:, j], np.maximum(0.2 * q[:, j], np.minimum(q[:, j], floor)))
+        for j in (1, 2, 3):                 # positivity only: a floor would hold the wall cells of fine grids
+            new[:, j] = np.maximum(new[:, j], 0.2 * q[:, j])
         new[:, 5] = np.clip(new[:, 5], 0.5 * q[:, 5], 2.0 * q[:, 5])
         lim = np.sqrt(np.abs(new[:, 1] * new[:, 2]))
         new[:, 4] = np.clip(new[:, 4], -lim, lim)

@@ -5,10 +5,10 @@
                                  [--trial] [--six-rulings R.json] [--other-rulings R.json] [--walls-rulings R.json]
 
 DIR: the run directory of tools/b1d_rsm_rows.py (--six), tools/b1d_rsm_other.py (--other) and tools/b1d_rsm_walls.py
-(--walls). Each is read by its own reader, in its own process, so nothing is written unless all three are complete; all
+(--walls); --layers, when given, is tools/b1d_rsm_layers.py's (sink and supersonic). Each is read by its own reader, in its own process, so nothing is written unless all three are complete; all
 must have been solved with identical model files. For the rows of the two-wall cases the answers of --walls (SPEC's own
 starts) count and those of the rms-start runs are printed beside; no other mixing. The rough-wall rows are answered
-"cannot run": the published model has no roughness condition. The sink, supersonic and free-shear rows are not answered.
+"cannot run": the published model has no roughness condition. The free-shear rows are not answered, and the sink and supersonic rows only with --layers.
 The joined answers must pass the frozen scorer (tools/b1d_score.py). --document writes the front matter and notes
 followed by the scorer's own tables; tools/b1d_publish.py cannot take these records (it reads the reference adapter's
 notes and record layout), so this document is the column's quoted page. Only counts are printed.
@@ -30,7 +30,8 @@ import b1d_rsm_rows as T  # noqa: E402
 import b1d_score as S  # noqa: E402
 
 READERS = (("six", ["tools/b1d_rsm_answers.py"]), ("other", ["tools/b1d_rsm_other.py", "answers"]),
-           ("walls", ["tools/b1d_rsm_walls.py", "answers"]))
+           ("walls", ["tools/b1d_rsm_walls.py", "answers"]), ("layers", ["tools/b1d_rsm_layers.py", "answers"]))
+OPTIONAL = ("layers",)
 ROUGH = ("rough_wall", "rough_wall_transitional")
 FRONT = (
     "Column: SSG/LRR-omega (SSGLRR-RSM-w2012, NASA TMR), a further yardstick with transport equations for the stresses. "
@@ -40,11 +41,21 @@ FRONT = (
     "Laminar test for this column: the largest k/(omega nu) below 1. Algebraic stress models are not covered by that "
     "sentence of SPEC section 4.",
     "Rough-wall rows read \"cannot run\", a fail: no roughness condition is published for this model.",
-    "Sink flow, supersonic channel and pipe, and free shear are absent: they are not solved for this column (no gated "
-    "second code and runner yet; free shear unfinished). Their rows read \"not run\".",
+    "Free shear is absent: it is not solved for this column (unfinished). Its rows read \"not run\".",
     "Second code: this model's own, written from the TMR text; no other model's comparison is used. Logs: "
     "validation/turbmom_b1d_ssglrr_compare.log, _extremes.log, _rotation.log, _more_compare.log.",
 )
+
+
+ABSENT = ("Sink flow and supersonic channel and pipe are absent: their run is not joined here. Their rows read "
+          "\"not run\".")
+LAYERS = ("Sink flow and supersonic channel and pipe: second code turbmom_b1d_ssglrr_layers_compare.log; checks of SPEC "
+          "section 8 from turbmom_b1d_ssglrr_laminar_layers.log and the flow's own lines of "
+          "turbmom_b1d_ssglrr_layers_mms.log.")
+
+
+def front(layers):
+    return FRONT + (LAYERS if layers else ABSENT,)
 
 
 def same_model(dirs):
@@ -163,7 +174,7 @@ def rows_of(trial):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     for name, _ in READERS:
-        ap.add_argument(f"--{name}", required=True)
+        ap.add_argument(f"--{name}", required=name not in OPTIONAL)
         ap.add_argument(f"--{name}-rulings")
     ap.add_argument("--answers", required=True)
     ap.add_argument("--notes", required=True)
@@ -173,11 +184,12 @@ def main(argv=None):
     if args.document and args.trial:
         raise SystemExit("refused: the scorer's tables need the rows' own fields; no --document with --trial")
     try:
-        dirs = [(name, getattr(args, name)) for name, _ in READERS]
+        readers = [(name, reader) for name, reader in READERS if getattr(args, name)]
+        dirs = [(name, getattr(args, name)) for name, _ in readers]
         same_model([d for _, d in dirs])
         docs, notes = {}, {}
         with tempfile.TemporaryDirectory() as tmp:
-            for name, reader in READERS:
+            for name, reader in readers:
                 a, n = Path(tmp) / f"{name}.json", Path(tmp) / f"{name}.md"
                 cmd = [sys.executable, str(ROOT / reader[0]), *reader[1:], getattr(args, name), "--answers", str(a),
                        "--notes", str(n)] + (["--trial"] if args.trial else [])
@@ -192,16 +204,16 @@ def main(argv=None):
         unanswered = {r for r, block in notes["walls"].items() if any("HELD (SPEC" in x for x in block)}
         parts, beside = take_walls(docs["six"], docs["other"], docs["walls"], unanswered)
         per_row = {}
-        for name in ("six", "other"):
-            per_row.update(notes[name])
+        for name in ("six", "other", "layers"):
+            per_row.update(notes.get(name, {}))
         for rid in set(beside) | {a["row_id"] for a in docs["walls"]["answers"]} | unanswered:
             old = [x.replace("- ", "- rms start run: ", 1) for x in per_row.get(rid, [])]
             per_row[rid] = notes["walls"].get(rid, []) + ([said(beside[rid])] if rid in beside else []) + old
-        doc = join(parts)
+        doc = join(parts + ([docs["layers"]] if "layers" in docs else []))
         if not args.trial:
             column = next(iter(doc["columns"]))
             doc["answers"] += cannot_run(rows, column, docs["six"]["answers"][0]["provenance"]["commit"])
-        text = page(FRONT, {r: per_row[r] for r in rows if r in per_row}, run_lists(dirs))
+        text = page(front("layers" in docs), {r: per_row[r] for r in rows if r in per_row}, run_lists(dirs))
         data = (json.dumps(doc, indent=1, allow_nan=False) + "\n").encode()
         try:
             S.evaluate(json.loads(data), rows)
