@@ -43,3 +43,8 @@ Not obtained (paywalled or not public as tables; would strengthen the test if su
    - Flack & Schultz (2010) J. Fluids Eng. 132, 041203, doi:10.1115/1.4001492.
    - Jelly & Busse (2018) JFM 852, 710-724, doi:10.1017/jfm.2018.541 (data: Univ. Glasgow Enlighten).
    - Forooghi, Stroh, Magagnato, Jakirlic & Frohnapfel (2017) J. Fluids Eng. 139, 121201, doi:10.1115/1.4037280.
+
+1b. nikuradse_friction_v2.dat (2026-12-22) supersedes 1 for new work: the same tables read by eye from the scan
+   (rows wrong or missing in 1: validation/turbmom_nikuradse_second_reading.log). Built by build_nikuradse_v2.py from
+   nikuradse_scan_second_reading.dat and nikuradse_scan_second_reading_below70.dat. Same columns; misprinted rows are
+   flagged in trailing comments. File 1 is kept unchanged: Results 39 and 49 and the frozen rows were made from it.
