@@ -43,7 +43,11 @@ gradient, which no factor tested on a mixing length gives. The published stress-
 curvature too weakly. Its failing term is not named. A roll equation on the straight-channel eddy viscosity is killed
 ([report](ideas/inventor/2026-12-22_roll_carried_stress.md)); the inventor argues that rotation and curvature can drive rolls by a
 linear instability and plane Couette cannot, so one such mechanism does not cover both. The same roll equation on
-the stress model's own viscosity is killed too ([screen](b1d/screen_roll.md)): rolls grow and could repair the concave wall, but do nothing for the convex one. No candidate at hand is expected to pass every row.
+the stress model's own viscosity is killed too ([screen](b1d/screen_roll.md)): rolls grow and could repair the concave wall, but do nothing for the convex one. The published stress model's errors are its own: a second code agrees within 0.05% and 12 of 12 published values are reproduced (branch
+`claude/b1d-stress-transport`); near Ro 0.15 it has a fold and an oscillating state. In the rotating pipe its pressure-strain for the shear stress is
+the failing term ([report](ideas/inventor/2026-12-22_stabilised_walls.md)): it turns the axial stress into the azimuthal one too strongly. One lead, for the pipe only: eddies
+elongated along the rotation axis are turned less. Deciding quantity: the simulated u_θu_z. The stable and the convex wall err in opposite directions, so no single
+added term is known. No candidate at hand is expected to pass every row.
 
 ## Next, in order
 

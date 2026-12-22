@@ -16,7 +16,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 66.**
+**M so far: 92.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -36,6 +36,11 @@ already been touched by some version of our code (SPEC section 9).
 | 3 | 12-22 | roll equation on the published stress model's own viscosity, S-ROLL ([plan](screen_roll_plan.md), [result](screen_roll.md)) | curved channel Re_b 40000, r_c/H 40.5, 20, 10 | growth; convex error once the concave wall is repaired | killed, narrowly: rolls grow but leave the convex error unchanged |
 | 1 | 12-22 | EB-RSM as published, control added after the screen's plan ([report](screen_rsm.md)) | plane channel Re_b 20000 (half gap) | u_τ² against the simulation | +0.2% |
 | 1 | 12-22 | EB-RSM's homogeneous equilibrium against linear limits (no flow data read; counted because SPEC section 3 lists the flow as reported) | homogeneous rotating and curved shear | range of existence | -0.076 < Ω/S < 0.521 |
+| 12 | 12-22 | which term fails in the rotating pipe, D-PIPE: dissipation from its exact identity, shear-stress coefficient, the published model's shear pair, ε equation ([report](../ideas/inventor/2026-12-22_stabilised_walls.md), [scripts](../ideas/inventor/2026-12-22_stabilised_scripts)); lines written first | rotating pipe simulations, Re_τ 500, 1140, 2000 (not row Reynolds numbers), N 0 to 4 | each against its value without rotation | the model's pressure-strain in the shear pair is named: 0.15 to 0.17 at N = 1 (allowed 0.67 to 1.5); ε equation marginal; u_θu_z is not in the data and is taken from the model |
+| 9 | 12-22 | the same, how much turning the data need (post hoc) | the same | factor on the turning terms | 0.47 to 0.66 at N 0.25, 0.34 to 0.39 at N 1, 0.02 to 0.06 at N 2 and 4: no constant factor |
+| 2 | 12-22 | linear rapid distortion as the cause, S-RDT; line first | the same | shear-stress coefficient | killed: 0.97 to 1.7 against 0.86 to 0.21 |
+| 2 | 12-22 | eddy elongation (structure dimensionality) as that factor, S-DIM; line first | linear sheared turbulence, against the pipe's factor | streamwise and spanwise factor | inside: 0.54 and 1.17. Covers the pipe only |
+| 1 | 12-22 | laminar limit (arithmetic; the whole rotating-channel table, row values included, was printed) | rotating channel Re_b 30000 | Re_τ | laminar only at Ro 2.4 and 2.7 |
 
 ## Owed before version 1
 
