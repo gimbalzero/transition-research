@@ -120,13 +120,14 @@ They were seen first, so they are requirements. Worded after the judge ([page](b
 | Fact | Route 1 | Route 2 |
 |---|---|---|
 | Up to Re_τ about 180: nearly the same fall from y⁺ 5 to 40 | no: it is local | right kind: below the peak the energy is imported, so one amplitude sets the layer. **Size not derived** |
-| Equal stress, yet 1.35 to 1.7 times more fall in a pipe than in a channel | no: same local stress, same length | possible, not shown: transport is the only term that sees the converging wall, (1/r) d/dr(r …) |
+| Equal stress near Re_τ 181, yet a length about 4 to 8% shorter in a pipe than in a channel | no: same local stress, same length | possible, not shown: transport is the only term that sees the converging wall, (1/r) d/dr(r …) |
 | None in the boundary layer (Re_τ 252 and above) | yes | yes: the stress hardly falls near the wall |
 | A fall by geometry alone does not count (thin cylinder; untested reading) | no | not shown |
 
-The second fact is the sharpest. The mean pressure gradient can't explain it, since it enters no fluctuation equation. For any rule of the local mean flow and the stress alone
-it is a contradiction ([conditions and data](buffer_layer_uniform_fall.md)): the rule must contain the radius, or something carried across the layer. Version 1's (r/r_w)^q contains
-it, with q fitted.
+The second fact is the sharpest, with its limits: near Re_τ 181 only, about 4 to 8% in length. A rule that has one solution and uses neither the radius, nor the pressure gradient as an input, nor
+transport across the layer gives both flows the same length ([conditions and data](buffer_layer_uniform_fall.md)). An exact rule therefore needs one of these three, or
+more than one solution. A rule without them could still miss each flow by only 2 to 4%. The pressure gradient is an input a rule may use, although it enters no equation for the
+fluctuations. Version 1's (r/r_w)^q contains the radius, with q fitted.
 
 ## 7. Assumed, not checked
 
@@ -136,7 +137,7 @@ it, with q fitted.
   profile; Bi 2026 (arXiv:2612.06983) finds the minimum of y dU/dy at y⁺ about 70, whatever the Re_τ. No derivation of its shape was found.
 - The boundary layer and pipe were not used for section 2; the ratios there are close (0.82 to 0.86 at y⁺ 60, Re_τ 361 to 5200).
 
-## 8. Reading S-SHAPE-1: undecided
+## 8. Reading S-SHAPE-1: undecided (judged UPHELD)
 
 [Script](../b1d/screens/wall_layer_energy.py), committed at 3208e99 before the budgets were opened; [output](../b1d/screens/wall_layer_energy_output.txt). Means over
 y⁺ 60 to 100; Re_τ 1000 / 5200:
@@ -168,5 +169,5 @@ is not one cause for both facts. A change of the peak's own strength could overr
 
 - No shape, no factor, no candidate. Count: route 2 on two flows, 2 entries.
 - The reading was to be made once and has been made. It can't be decided by choosing κ, so it isn't repeated.
-- What a next idea has to give, together: a length 4 to 11% above κy near y⁺ 70 (depending on κ) that returns to it by about 150, and one 6 to 7% shorter in a pipe than in
-  a channel at Re_τ 181, about equally from y⁺ 5 to 40. I have no single cause for both.
+- What a next idea has to give, together: a length 4 to 11% above κy near y⁺ 70 (depending on κ) that returns to it by about 150, and one about 4 to 8% shorter in a pipe than in
+  a channel near Re_τ 181, about equally from y⁺ 5 to 40. I have no single cause for both.

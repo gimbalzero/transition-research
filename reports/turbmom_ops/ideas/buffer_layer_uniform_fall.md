@@ -41,18 +41,28 @@ What may be claimed, in the judge's words:
 **Withdrawn.** "Fades with height above Re_τ 180": that comes largely from the reference. Divided by the boundary layer at 1272 the fall is about uniform
 at every Re_τ. Neither "uniform" nor "fading" above 180 is established. "32 to 47 over Re_τ at y⁺ 5 in every channel and pipe": other channels give 24 to 30.
 
-## Pipe and channel (for the judge; this section is new and not judged)
+## Pipe and channel at equal stress
 
-> **At Re_τ about 181 and constant density, a pipe and a plane channel have the same total stress at every wall distance, yet the mixing length over y⁺ 5 to 40 is 6
-> to 7% shorter in the pipe. A rule that sets the length from the wall distance, the viscosity, the half-width, the stress and the mean shear with
-> their wall-normal derivatives, and nothing else, gives both flows the same length, so it can't be right in both.**
+**Judged UPHELD WITH LIMITS** (`judge/v2_low_re_audit.md`, third part). My first statement was worded too widely and is withdrawn. *The judge's MAY CLAIM sentence
+goes here word for word once the report is on the coordinator's branch; until then, quote nothing from this section.*
 
-*Conditions.* Constant density, smooth wall, fully developed, equal Re_τ (180 to 183), so equal τ̂ = 1 − y⁺/Re_τ. The rule must have one solution. It isn't touched if
-it contains the radius, the pressure gradient (twice as large in the pipe), or transport across the layer, whose divergence has the radius in it.
+*What the data show.* Near Re_τ 181, at constant density and the same total stress at every wall distance, the mixing length over y⁺ 5 to 40 is **about 4 to 8% shorter
+in a pipe than in a plane channel**. The judge added Hoyas & Jiménez 186 and Pirozzoli et al. 2021, which I had left out: all nine pairs have the same sign at every
+height, by at least 2.2%.
+
+*Conditions for the argument about rules.*
+- Constant density, smooth wall, fully developed, equal Re_τ, so equal τ̂ = 1 − y⁺/Re_τ.
+- The rule uses neither the radius, nor the pressure gradient as an input, nor transport across the layer.
+- **The rule has one solution, and the mean shear is solved for, not given. This condition carries the argument.** With the simulated shear as input,
+  l = (τ̂ − S)^½/S is exact in both flows, and it uses only stress and shear.
+
+*What it does not show.* It is shown near Re_τ 181 only. A rule without geometry could miss each flow by just 2 to 4% in length. So this is a requirement on an exact rule,
+not a proof that any benchmark row fails.
 
 *Why it follows.* With the same τ̂(y⁺) and the same l(y⁺; …), S + l²S² = τ̂ is the same equation in both flows.
 
-*Data* ([script](../b1d/screens/pipe_against_channel.py), [output](../b1d/screens/pipe_against_channel_output.txt)): four codes, no reference flow needed. 1 − l_pipe/l_channel, %:
+*Data* ([script](../b1d/screens/pipe_against_channel.py), [output](../b1d/screens/pipe_against_channel_output.txt)): my four pairs, no reference flow needed. The codes are not four independent ones: Xiao, Pirozzoli and Bernardini are one
+group, and its two pipes share a solver. 1 − l_pipe/l_channel, %:
 
 | Pipe / channel | y⁺ 5 | 10 | 20 | 30 | 40 | mean |
 |---|---|---|---|---|---|---|
@@ -63,7 +73,7 @@ it contains the radius, the pressure gradient (twice as large in the pipe), or t
 | *scatter:* the two pipes | −2.5 | −2.8 | −0.1 | 2.5 | 0.7 | 0.1 |
 | *scatter:* the two channels | 2.9 | 2.9 | 2.0 | 0.1 | −2.1 | 1.1 |
 
-- The difference is about six times the scatter of the mean, and at least 1.5 times the scatter at any one height.
+- In these four pairs the difference is 6.1 to 7.3% in the mean. The judge's nine pairs widen that to about 4 to 8%.
 - At Re_τ about 550 it is 1.4% and at 1000 0.4%, one pair each. That is no larger than the scatter seen at 181, so **nothing is claimed there.**
 - Averaged over y⁺ 5 to 40 the pipe falls 1.4 to 1.5 times as much as the channel, by this script.
 - I first read two columns of the Xiao file the wrong way round; the output was plainly impossible and was corrected before this table was made.
