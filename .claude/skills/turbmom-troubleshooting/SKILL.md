@@ -4,6 +4,9 @@ description: Known errors and their fixes in this project (environment, solvers,
 ---
 # Known problems and fixes
 
+**A solver gives a wrong, odd or patchy answer and the cause is not in the table:** use the two-code sweep in
+`reports/turbmom_ops/lessons.md`, "Finding solver bugs". Compare laminar or turbulent state first, then numbers.
+
 | Symptom | Cause | Fix |
 |---|---|---|
 | `ModuleNotFoundError: scipy` after a restart | container restart dropped packages | `turbmom-env-setup` step 1 |
