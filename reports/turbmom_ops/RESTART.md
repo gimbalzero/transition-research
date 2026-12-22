@@ -46,8 +46,8 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
 - **Open routes:** [ideas/v2_next.md](ideas/v2_next.md) (its author's odds: about 2% for a full pass by all of them together). **Decided 2026-12-22:**
   - **B, rapid pressure from the eddies' structure: stopped as a new expression** ([judge](judge/v2_rapid_pressure.md)); its honest name is the
     published structure-based model. The complete public version is built as a yardstick instead (yardstick table above).
-  - **A, own stress transport: not built** ([its author's page](ideas/v2_route_a.md): no reason found why it would beat the published elliptic
-    model; not judged yet). Reopened only if the SSG/LRR-omega scores contradict that.
+  - **A, own stress transport: not built** ([page](ideas/v2_route_a.md), [judge](judge/v2_route_a.md)): no reason found why it would beat the published elliptic
+    model, but one form was passed over (exact symmetry with a size-dependent pair). An algebraic screen of that form decides.
   - **C, two points across the layer: next derivation.** The forcing is solved once from the plain channel's momentum balance, then frozen and
     used unchanged on Couette and rotation. Paper first (`ideas/v2_route_c.md`), then the judge.
   - Fallback, not plan: a report on which rows this class of rule cannot reach.
