@@ -114,7 +114,16 @@ not defined here (no row needs them).
 
 So the fully rough rows are not biased by the k_s convention. In the two ΔU⁺ rows the rule's input is smooth minus rough
 with its own smooth intercept (B0 = 5.058, against the 5.2 in Yang's formula), which makes its input 0.14 lower than that
-formula. That is a property of the rule's smooth profile, not of k_s. The transitional sources' convention stays open.
+formula. That is a property of the rule's smooth profile, not of k_s.
+
+**Thakkar and Busse, settled further.** Thakkar et al. 2017 (J. Turbulence, eq. 3 and figure 1; open) and 2018 use one
+convention, attributed to Jiménez: Colebrook ΔU⁺ = ln(1 + 0.3 k_s⁺)/κ with asymptote ln(0.3 k_s⁺)/κ, κ = 0.4. It is an
+offset convention; no smooth intercept enters it (it equals B_s = 8.5 only for a smooth intercept of 5.5). The rule's
+asymptote is ln(0.252 k_s⁺)/0.401. **Given the source's k_s, the rule's fully rough ΔU⁺ for these two surfaces is about
+0.44 below the source's own asymptote**, more than the 0.3 band of the grit and graphite rows. This is a mismatch of
+conventions between the row input and the rule, not a result against data; the form and the row inputs are unchanged.
+Busse et al. 2017 state no constant themselves (same group). Barros et al. 2018 state none in their text either; that they
+use Schultz and Flack's convention is my recollection, unchecked.
 
 ## 3. The transitional regime
 
@@ -171,13 +180,22 @@ With Re\* = h √(G h)/ν = 5000 (h the half gap), computed by quadrature (log, 
 - **Measurement spread:** unknown until a source is chosen.
 - **Fails** if the measured ratio is outside the prediction range by more than the source's uncertainty. A source
   qualifies only if its k_s comes from symmetric runs of the same surface and its rough side is fully rough.
-- **Intended source** (not opened): Wilkie, Cowin, Burnett & Burgoyne (1967), Int. J. Heat Mass Transfer 10, 611-622,
-  doi 10.1016/0017-9310(67)90108-1, a rectangular channel with identical and non-identical rough walls (paywalled; not
-  obtained). The evaluation is frozen at commit `c974e0c`
-  ([script](../../../validation/turbmom_d90_asymmetric_eval.py)). Not yet known from the title: whether one wall pair is
-  smooth with rough, whether per-wall stresses are reported (the script needs only the pressure drop), the aspect ratio,
-  and whether its ribs are fully rough. Seen: a search summary of its abstract, which says its results differ from a
-  "transformation" method by under 10%.
+- **Sources** (no friction value opened; checked 2026-12-22 from abstracts and set-up only). The evaluation is frozen at
+  commit `c974e0c` ([script](../../../validation/turbmom_d90_asymmetric_eval.py)).
+
+| Source | Rough-smooth pair | Same surface on both walls too | Fully rough | Open | Note |
+|---|---|---|---|---|---|
+| **Meyer 1979, KfK 2764** (and Meyer 1980, IJHMT 23, 591) | yes | **yes**: six rib roughnesses, four channel heights | yes (abstract) | report: yes | **first choice** |
+| Hanjalić 1970, thesis (Hanjalić & Launder 1972) | yes (square ribs) | not found: smooth-rough and smooth-smooth | not checked | yes | k_s would have to come from elsewhere |
+| Wilkie et al. 1967 | not confirmed: the abstract speaks of two ribbed plates, identical or not | yes | not checked | no | |
+| Aghaei Jouybari et al. database; Yang et al. 2022 data | no | yes | partly | yes | no pair |
+
+  **Seen in Meyer's report while finding the set-up:** it states that the log-law constants of one-side and two-side rough
+  channels do not differ at equal relative height, and that friction coefficients computed with them agree. That supports
+  A134 and the side decomposition, so the test on this source is **not blind** in that respect. It also states that the
+  log-law slope over ribs is below 1/0.4 and falls with relative height, which would count against using the rule's κ
+  and one k_s on tall ribs. Still unchecked: aspect ratio and side-wall correction, how friction is tabulated, the rib
+  geometries.
 - **Already suspect:** the rule puts zero stress exactly at the velocity maximum. Hanjalić & Launder (1972; cited from
   memory) report that the two differ in this flow. No eddy viscosity can give that, so a miss would not be specific to
   the roughness form.
