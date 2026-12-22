@@ -161,3 +161,43 @@ VERDICT: FROZEN WITH LIMITS. **Both parts may be repeated once at 723cddba. The 
 
 NOT CHECKED: the two failed parts, any record, and replays of the logs. Neither off-row case I tried reproduced the breakdown.
 
+
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D baseline k-epsilon, second gate  commit=c75d57e3
+
+VERDICT: FROZEN WITH LIMITS. **Launchable on the 99 wall rows, with F4 left out and labelled.** Free shear (F7) is not in this launch. My previous gate was at f2cdfdf1; I have no ruling on e26933ff.
+
+**1. Can an unsolved state still pass? I found none.** Off-row, all wall flow types except F4.
+- **decides:** 135 accepted solves (both starts, 200 to 1600 intervals): my own full correction is at most 4e-8 and moves outputs by at most 1.3e-8.
+- **decides:** I planted near-zero k and eps beside walls in nine flows, 46 trials. Each was refused or returned to the right answer (within 2e-9).
+- The trial runs through runner and reader. The 18 k-epsilon tests pass. The `mms`, `published`, `walls` and `sinkfloor` logs replay OK.
+
+**2. Limit and fallback**
+- **decides:** 1e-4 is well placed. Genuine states measure at most 4e-6, false ones 0.57 to 1. When I disturbed good solutions up to the limit, outputs moved at most 1.6e-5, below the 1e-4 allowed for the tolerance check.
+- **limits:** The repository cannot show that the limit and fallback came before the reruns. Code, limit and logs share one commit (6de8da5). The wide gap makes this harmless.
+- **decides:** The fallback opens no way round: it ends in the same residual test. With the coupled march switched off, all 15 solves I completed gave the same answers (2.4e-11).
+
+**3. F4**
+- Yes, the other rows may run. The runner excludes F4, and the reader prints "not run: not verified" with the reason. F4 then has no family score.
+- I opened nothing of its rows.
+
+**4. Row data in solver settings: none found**
+- The k-epsilon run list is empty, and settings were argued on off-row cases.
+- Reference friction velocities enter only the starts, as SPEC asks. All six corrected two-wall cases match their rows.
+- The rotating channel still starts from the rms of both walls: `minor`, since its walls are equal in this model.
+
+**Other findings**
+- **limits:** The reader marks free-shear and F4 flows "pass" on checks 1 and 2, citing wall logs. For free shear that is the wrong evidence. The page must not be quoted that way.
+- **limits:** The reader does not check that the comparison log's source hash matches the records. It matches now.
+- `minor`: after a resumed part, the residual table omits solves loaded from disk.
+
+**Conditions**
+- Permission naming c75d57e3, "ke" and a fresh `--out`. Any source or tool change needs a new check.
+- Held rows go to the judge blind, before any value is opened.
+
+MAY NOT CLAIM: independence from errors in the model page (the second code was written from it); unseen calibration; anything on F4 or F7.
+
+NOT CHECKED: `status`, `compare`, `old_states`, `transpiration` and second-code logs were read, not replayed. My runs stopped at 1600 intervals. Planted states were not tried on sink, Couette or rotating flows. No row was solved.
+
