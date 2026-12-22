@@ -137,3 +137,68 @@ xi = sin[ (pi/2) log(r+/r_smooth) / log(90/r_smooth) ]
 - No Ligrani & Moffat equation number is cited.
 
 **Rating:** unchanged (N2, shallow). `read_in_full` becomes 1 (the Abderrahaman-Elena preprint).
+
+
+**Transitional width (stage: before).** Flack 2019/2020 contains the third source's surface (matched by its statistics). Keep those papers, and the wind-shade figures that use them, closed if it stays blind.
+
+**1. What sets the width.** I found no closed width law.
+- **Uniformity:** mixed sizes lengthen it; 2.5% larger grains sufficed (Colebrook & White, via Jimenez).
+- **Slope (ES):** low ES tends to Colebrook-like gradual, high ES to Nikuradse-like (Chung).
+- **Skewness:** strong positive skew delays onset and makes it abrupt (Flack 2020).
+- **Height:** onset follows peak-to-trough kt+, about 9-10 on painted and sanded surfaces, not across all classes (Flack 2012).
+- **Aspect ratio:** it changes the upper critical Reynolds number (Bandyopadhyay, abstract via search).
+- **Viscous share:** in the wind-shade model, gradual surfaces lose viscous drag share more slowly.
+
+**2. Geometry-only drag balance.** Yes: Meneveau, Hutchins & Chung 2024.
+- `Uk+ = [W_L + 0.5 cf(Re_k) Fv]^(-1/2)`
+- `cf = 0.0288 Re_k^(-1/5) (1 + 577 Re_k^(-6/5))^(2/3)`
+- `Fv = <Fsh> + (1-<Fsh>)[1 + (zk+/10)^2]^(-1/2)`
+- W_L is a sheltered potential-flow pressure integral. zk = 3 kp' (kp' is the 8th-moment positive height); shading angle 10 degrees.
+- DeltaU+ follows from a smooth-profile fit at zk+ (their eq. 6.30).
+- On 104 surfaces, ks correlation is 0.77 and mean log10 error 0.16. The set includes Flack 2020 and cube surfaces, so it is not blind.
+- The transitional curves are illustrations; the authors say consistency with data is undetermined.
+
+**3. Nikuradse's sand.**
+- 0.8 +- 0.02 mm (Genic); a search snippet says 0.78 and 0.82 mm sieves. I did not read the primary text or check other grain sizes.
+- Colebrook's explanation: equal grains become active together.
+- Gioia & Chakraborty: the dip comes from the dissipative range of the eddy spectrum acting on one roughness scale. Qualitative agreement only.
+- Thakkar et al. 2018 (abstract via search) obtain inflectional behaviour with an irregular surface, so one size may not be necessary.
+
+**4. Irregular surfaces.**
+
+| Method | Inputs | Claimed accuracy |
+|---|---|---|
+| Thakkar 2017 | frontal solidity, Sk, krms, streamwise correlation length; one Re_tau only | figure not retrieved |
+| Shi et al. 2024 (Re_tau 500, 1018 surfaces) | krms, ESx, ESz, Sk (SVR and others) | negative skew, transitional: linear about 25% error, neural network about 11% |
+| Flack fits (fully rough ks only) | Sk>0: 2.48 krms(1+Sk)^2.24; Sk=0: 2.11 krms; Sk<0: 2.73 krms(2+Sk)^-0.45 | ES also needed for wavy surfaces |
+
+I found no validated method for the whole transitional curve from statistics.
+
+**Sources**
+
+| Source | How read |
+|---|---|
+| [Flack, Schultz & Rose 2012](https://www.usna.edu/NAOE/_files/documents/Faculty/schultz/Flack,%20Schultz,%20Rose%20-%20Onset%20of%20Roughness,%202012.pdf) | full |
+| [Gioia & Chakraborty 2006](https://www.oist.jp/sites/default/files/img/pages/units/fm/chakraborty-pinaki-pubs/gioia_Chakraborty_pipes_prl06.pdf) | full |
+| [Flack, Schultz & Barros 2020](https://oist.repo.nii.ac.jp/record/1571) | body |
+| [Meneveau et al.](https://arxiv.org/abs/2406.05062) | most |
+| [Shi et al.](https://arxiv.org/html/2405.09256) | tool summary |
+| Jimenez 2004, Chung 2021, Genic 2019 | parts |
+| Thakkar 2017/2018, Bandyopadhyay 1987 | search summaries |
+
+**papers.md rows** (Thakkar, Flack 2020 and Shi already listed)
+- `| Flack2012 | Flack, K. A., Schultz, M. P. & Rose, W. B. (2012). The onset of roughness effects in the transitionally rough regime. Int. J. Heat Fluid Flow 35, 160-167 | 10.1016/j.ijheatfluidflow.2012.02.003 | prior_art (rough width) | open |`
+- `| Gioia2006 | Gioia, G. & Chakraborty, P. (2006). Turbulent friction in rough pipes and the energy spectrum of the phenomenological theory. Phys. Rev. Lett. 96, 044502 | 10.1103/PhysRevLett.96.044502 | prior_art (rough width) | open |`
+- `| Meneveau2024 | Meneveau, C., Hutchins, N. & Chung, D. (2024). The wind-shade roughness model for turbulent wall-bounded flows. J. Fluid Mech. 1001, A3 | arXiv:2406.05062 | prior_art (rough width) | open |`
+- `| Bandyopadhyay1987 | Bandyopadhyay, P. R. (1987). Rough-wall turbulent boundary layers in the transition regime. J. Fluid Mech. 180, 231-266 | doi? | prior_art (not read) | wanted |`
+
+NOVELTY
+stage: before
+rating: N0
+confidence: high
+depth: standard
+read_in_full: 3
+nearest: Jimenez 2004 and Chung et al. 2021, ks alone does not fix transitional behaviour across surfaces
+difference: none (the particular cube-array instance was not found stated)
+would_change: nothing likely for the general claim; a narrower claim tying cube width to a named geometric law would need its own rating
+
