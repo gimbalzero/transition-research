@@ -223,8 +223,8 @@ error stopped that.
 
 **The guard** (`b1d_rc.guarded_splu`, in place only inside `corrected()`; `b1d.py` is unchanged). A matrix with a
 non-finite entry is not handed to SuperLU, and SuperLU's factorisation error is caught; both are raised as a singular
-matrix, which the frozen solver already treats as a failed iteration (Newton: not converged; march: shorter step;
-Newton correction: inf). Any other error is passed on. Tests: `tests/test_turbmom_b1d_rc.py`; off-row identity against
+matrix: the guard makes no finite step, it turns the error into a failed iteration on that grid, which the frozen solver
+already handles (Newton: not converged; march: shorter step; Newton correction: inf). Any other error is passed on. Tests: `tests/test_turbmom_b1d_rc.py`; off-row identity against
 the launch commit: `validation/turbmom_b1d_rc_guard.py` and its log (six stand-in runs identical; the guard fired in
 none of them, so its firing path is tested by the unit tests only).
 
@@ -235,6 +235,14 @@ Newton-correction check could look small.
 
 **The repeat** (judge: frozen with limits, at 723cddba): `sst_vrc 005` and `013` once each, whole, the failed events
 kept, the outcome printed whatever it is.
+
+**Judge's general rule, for every part, past or future.** A part is repeated whole, once, at 723cddba if (a) it ran at
+214ddad and left no record, and (b) its event is `failed`, `fault` false, with exactly `RuntimeError: failed to
+factorize matrix`. Not covered: `Factor is exactly singular` (already handled at 214ddad) or any other text, which goes
+to the judge first. A second breakdown stays "not finished".
+
+Under this rule `sst_vrc 008` (rotating pipe N1; broke off at start 10 on 25600 intervals, the last grid, continued
+from 12800) is repeated once.
 
 ## 11. Equation residual of converged solves, off the rows
 

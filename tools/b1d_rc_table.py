@@ -58,7 +58,8 @@ def broken(run):
     path = Path(run) / "breakdowns.json"
     out = {}
     for part, d in (json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}).items():
-        words = (f"not finished: singular matrix on {d['grid']} intervals, start {d['start']}; finer grids not tried")
+        words = f"not finished: singular matrix on {d['grid']} intervals, start {d['start']}"
+        words += "; finer grids not tried" if d["grid"] < 25600 else ""
         for rid in d["rows"]:
             out[rid, part.rsplit("_", 1)[0]] = words
     return out
