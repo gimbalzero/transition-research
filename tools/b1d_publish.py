@@ -59,6 +59,7 @@ def front(result, notes, rows):
              "row or a machine fault: there both read \"not run: no answer given\".", ""]
     if result["invented"]:
         lines += ["**THE ANSWERS ARE INVENTED.**", ""]
+    lines += [f"Made with{notes.get('stamp', '').replace(';', '', 1)}.", ""]
     lines += [f"## Held rows: {len(notes['held'])}", ""]
     lines += [f"- {h['row']} [{h['column']}]: **held**, neither passed nor failed; Newton correction "
               + ", ".join(f"{n} {v if isinstance(v, str) else format(v, '.3g')}" for n, v in h["corrections"].items())
@@ -89,6 +90,12 @@ def front(result, notes, rows):
     if notes["not_in_run_list"]:
         lines.append(f"- NOT IN THE RUN LIST ({len(notes['not_in_run_list'])} records): "
                      + ", ".join(notes["not_in_run_list"]))
+    if notes["ruled_fails"]:
+        lines += ["", "## Manufactured-solution lines that FAIL and bar no row", "",
+                  f"Ruled line by line in {A.FREE_RULING}. They stay FAIL; the tables' \"pass\" of the check rests on "
+                  "that ruling."]
+        lines += [f"- {x['flow']} {x['model']} {x['fields']} {x['quantity']}: FAIL ({x['log']})"
+                  for x in notes["ruled_fails"]]
     lines += ["", "## Failed check solves (SPEC section 4 step 3)", ""]
     lines += [f"- {x}" for x in notes["failed_checks"]] or ["None."]
     lines += ["", "## Finer-grid labels (SPEC section 4; no status changes; held rows' values are not shown)", ""]
@@ -96,13 +103,32 @@ def front(result, notes, rows):
     return "\n".join(lines) + "\n"
 
 
+def same_tools(doc):
+    """the answers name the adapter and publish step that made them: they must be the files here."""
+    now = A.tool_stamp()
+    found = [s["provenance"]["script"] for s in doc["answers"] if "tools/b1d_adapter.py" in s["provenance"]["script"]]
+    if {s["column"] for s in doc["answers"]} != {s["column"] for s in doc["answers"]
+                                                 if s["provenance"]["script"].endswith(now)} or \
+            not all(x.endswith(now) for x in found):
+        raise S.Refused("the answers were made with another adapter or publish step: run the adapter again (no row "
+                        "is solved again)")
+    return now
+
+
 def publish(answers_path, notes_path):
     data = Path(answers_path).read_bytes()
     notes = json.loads(Path(notes_path).read_text(encoding="utf-8"))
     if notes.get("answers_sha256") != S.sha256(data):
         raise S.Refused(f"{notes_path} is not about {answers_path}")
+    busy = notes["running"] + (A.running_parts(notes["run_dir"]) if notes["run_dir"] else [])
+    if busy:
+        raise S.Refused(f"parts were or are still running ({', '.join(sorted(set(busy)))}); wait, then run the adapter "
+                        "and this again")
     rows = S.load_rows()
-    result = S.build(S.read_answers(answers_path, data), rows, answers_sha=S.sha256(data))
+    doc = S.read_answers(answers_path, data)
+    stamp = same_tools(doc)
+    notes = dict(notes, stamp=stamp)
+    result = S.build(doc, rows, answers_sha=S.sha256(data))
     return (front(result, notes, rows) + "\n---\n\n" + S.render(result, rows)
             + "\n---\n\n## Every grid's value\n\n" + (notes.get("labels_and_grids") or "None recorded.\n"))
 

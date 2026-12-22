@@ -27,10 +27,16 @@ GOLDEN_RECORDS = "aa3599038aa1842414921df164a3b7e12b7aa670f5df89928f7ec3c564494b
 # ------------------------------------------------------------------------------------- the reference models are unchanged
 
 def without_record_hashes(answers):
-    """the answers file's bytes without the record hashes its provenance now carries."""
+    """the answers file's bytes without the record and tool hashes its provenance now carries."""
     doc = json.loads(answers.read_text())
     for a in doc["answers"]:
         a["provenance"]["script"] = a["provenance"]["script"].split(" record sha256:")[0]
+    for column in doc["columns"].values():         # since the hash: the judge's choice of manufactured logs
+        for checks in column.get("section8", {}).values():
+            log = checks["manufactured"]["log"]
+            if log and "solver_free" in log:
+                checks["manufactured"]["log"] = ", ".join(f"validation/turbmom_b1d_solver_free_{k}.log"
+                                                          for k in ("mms", "mms_limiters", "mms2"))
     return (json.dumps(doc, indent=1, allow_nan=False) + "\n").encode()
 
 
@@ -62,7 +68,9 @@ def stub_records(runner, tmp_path, monkeypatch):
     monkeypatch.setattr(runner, "free_start", lambda *a, **k: ({"x": 1.5}, None, None, None))
     monkeypatch.setattr(runner.subprocess, "run",
                         lambda *a, **k: SimpleNamespace(stdout="0" * 40 + "\n", returncode=0))
-    args = SimpleNamespace(wall_root=str(tmp_path), free_root=str(tmp_path), out=str(tmp_path / "o"))
+    (tmp_path / "list.jsonl").touch()
+    args = SimpleNamespace(wall_root=str(tmp_path), free_root=str(tmp_path), out=str(tmp_path / "o"),
+                           ledger=str(tmp_path / "list.jsonl"))
     data = b""
     for solver in ("wall", "free"):
         runner.run_part(args, solver, "sa", 0)
@@ -92,6 +100,8 @@ def v1_records(tmp_path, extra=None):
         if row["family"] == "F5":
             rec["solves"] = {name: {"starts": [dict(start=k, iteration_converged=False, cannot_run=S.NO_FORM)
                                                for k in (1, 2)]} for name in S.solve_names(row)}
+        elif row["family"] != "F7":
+            rec["newton_correction"] = {name: 1e-12 for name in rec["solves"]}
         doc = dict(format=A.RECORD_FORMAT, model=A.V1, solver="free" if row["family"] == "F7" else "wall",
                    provenance=prov, rows={rid: rec}, run=T.RUN)
         (out / f"v1_{n:03d}.json").write_text(json.dumps(doc))
@@ -137,6 +147,24 @@ def test_a_record_for_a_held_back_row_is_refused(tmp_path, capsys):
     assert code == 2 and not ans.exists() and "held back" in capsys.readouterr().err
 
 
+def test_a_version_1_wall_row_above_the_correction_limit_is_held(tmp_path, capsys):
+    out = v1_records(tmp_path)
+    rid = "channel.Ub.Re186"
+    path = next(p for p in out.glob("*.json") if rid in json.loads(p.read_text())["rows"])
+    doc = json.loads(path.read_text())
+    doc["rows"][rid].update(newton_correction={"main": "inf"}, newton_shift={"main": "inf"})
+    path.write_text(json.dumps(doc))
+    code, ans = adapt(tmp_path, out)
+    assert code == 0 and rid not in [a["row_id"] for a in json.loads(ans.read_text())["answers"]]
+    beside = (tmp_path / "answers.json.beside.md").read_text()
+    assert beside.startswith("HELD: 1 rows") and f"- {rid} [v1] held: main correction inf" in beside
+
+    del doc["rows"][rid]["newton_correction"], doc["rows"][rid]["newton_shift"]
+    path.write_text(json.dumps(doc))
+    ans.unlink()
+    assert adapt(tmp_path, out)[0] == 2 and "no newton_correction" in capsys.readouterr().err
+
+
 def test_the_calibration_list_is_the_judged_one():
     cal = json.loads((ROOT / A.V1_BESIDE).read_text())["calibration_rows"]
     assert [len(v) for v in cal.values()] == [5, 6, 6, 6, 5, 10, 7, 5]
@@ -170,6 +198,7 @@ def test_version_1_record_of_a_flow_with_no_form(tmp_path, monkeypatch):
     index = next(i for _, i, ids in RR.v1_parts(rows) if rows[ids[0]]["family"] == "F5")
     monkeypatch.setattr(RR, "committed", lambda root, rel: hashlib.sha256((Path(root) / rel).read_bytes())
                         .hexdigest())                        # the test does not ask for a committed tree
+    (tmp_path / "runs.jsonl").touch()
     assert RR.main(["part", "--model", "v1", "--solver", "wall", "--index", str(index), "--out", str(tmp_path),
                     "--ledger", str(tmp_path / "runs.jsonl"), "--run-rows"]) == 0
     record = json.loads(RR.part_path(tmp_path, "v1", "wall", index).read_text())

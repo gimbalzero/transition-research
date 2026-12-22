@@ -45,6 +45,22 @@ Steps 2 and 3 of SPEC section 4 are followed per row, from 200 intervals to at m
 every solve goes on to at least 3200 intervals. Numerical choices of this
 code, none of which enters the equations: far-end grading of a wall region (power 4), the fixed root-search ranges (table below), the stop tolerances.
 
+## Held rows (SPEC section 4)
+
+A wall record carries `newton_correction` = `{solve: value}`, the largest over both starts and over every converged
+solve of the accepted (or recorded) pair, its check solves and the finer grids; `newton_shift` = `{solve: value}`, the
+change of the row's quantity when the full correction is added once, in units of the step-2 limit (the largest of the
+flagged solves, or of all if none is above 1e-5); and `failed_checks`, the check solves that failed to iterate. These
+are the row runner's field names and units. "inf" stands for a correction that is not finite or cannot be had. Version 1 is not a Newton solver on its wall flows
+(a quadrature and a root search), so the measure is taken on the discrete equations: the momentum equation at every
+node, the temperature equation at every node in the supersonic flows, and the driving condition; their full Newton
+correction, by GMRES, with each field against its largest value and each scalar against itself or the largest wall
+stress. The velocity's correction is measured too. The sink flow uses its own Jacobian. The adapter leaves a held row
+out of the answers and names it in `.beside.md`.
+
+The records are otherwise the same as before this change: check C compares every off-row record with
+`v1_records_before_check_solves.json` (the solver at 6da42297), and all are equal.
+
 ## Finer grids (SPEC section 4)
 
 A row record carries `finer_grids`: `{solve: [start 1, start 2]}`, each `{start, grids, values, labels}`, with every
@@ -63,6 +79,7 @@ names when these were chosen.
 | C, two starts, steps 2 and 3, records read by the scorer's `start_state` | pass |
 | D, second code | every quantity within 0.1%; largest difference 5e-5 (mixing layer) |
 | E, root search next to the no-solution band; mixing at r = 0.02, 0.8 | pass |
+| Correction test: every wall solve of C; F, a state moved by 1e-3 on purpose | at most 4e-11; F returns it to within 1e-5 |
 
 **Mixing layer, SPEC section 8 item 1 (accepted by the judge as a numerical reference).** With a constant viscosity the similarity
 equation −F f′ = ν f″ has no closed form. The reference is numerical: r = 0.3, ν = 4·10⁻⁴ on [−0.2, 0.2], shot
@@ -115,9 +132,14 @@ answer agrees with the first code's, written without those lines in that search,
 - **Free-shear domain:** the record's doubled-domain value is equal by construction (l = 0 and U = the stream value
   beyond the edges). It is **not a test** and is not claimed as one.
 - A **named numerical failure** (`NoSolution` and its kinds: bracket, iteration, singular system; or numpy's
-  `LinAlgError`) goes on to the next grid, and its reason is kept in the record (`finer_grids ... failures`); a failed
-  tighter-tolerance or doubled-domain solve makes that start "unconverged". Every other error stops the run. A failed
-  gap-mean solve is recorded and printed (`gap_mean_failed`).
+  `LinAlgError`) goes on to the next grid, and its reason is kept in the record (`finer_grids ... failures`). Every
+  other error, a fault of the machine included, stops the part: no record, no status. A failed gap-mean solve is
+  recorded and printed (`gap_mean_failed`).
+- **Check solves** (SPEC section 4 step 3): the tighter tolerance, the sink's doubled domain (twice the intervals, past
+  25600 if need be) and the free-shear domain. If one fails to iterate, that grid gives no accepted pair and the
+  doubling goes on; its ordinary value may still be the coarse half of the next pair if only the tighter solve failed.
+  The start is "unconverged" only if no grid up to 25600 passes. Each failure is printed with the row. Version 1 has no
+  level 0 and no ambient levels. Its jets and wakes stop at their own edge, so their doubled domain adds no intervals.
 - In the manufactured one-wall cases the added stress creates further roots; check B searches only around its own.
 
 ## Adapter and runner

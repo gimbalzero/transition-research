@@ -11,6 +11,7 @@ is missing, malformed or unfinished stops the run; nothing is written then.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import json
 import math
@@ -27,7 +28,9 @@ import b1d_score as S  # noqa: E402  (frozen; imported, never edited)
 RECORD_FORMAT = "b1d-record-1"
 HELD_ABOVE = 1e-5        # a wall solve with a larger Newton correction: neither pass nor fail until the judge reads it
 SHIFT_ACCEPTED = 0.1     # "accept": one full correction moves the quantity by less than this share of the step-2 limit
-TOOLS = ("tools/b1d_run_rows.py", "tools/b1d_adapter.py")          # hashed into every record with the solver
+TOOLS = ("tools/b1d_run_rows.py",)                  # hashed into every record with the solver and the row map
+DOC_TOOLS = ("tools/b1d_adapter.py", "tools/b1d_publish.py")   # hashed into the answers: a change needs new answers,
+                                                               # never a new solve
 RUN_LIST = "reports/turbmom_ops/b1d/runs.jsonl"                    # append-only; committed with the results
 RULINGS = ROOT / "reports" / "turbmom_ops" / "b1d" / "held_rulings.json"
 N_MAX = 25600
@@ -81,7 +84,24 @@ SWEEP_LOGS = ("annulus channel compressible_channel compressible_pipe couette cp
               "rough_trans sink_1 sink_2 sink_3").split()
 WALL_LOGS = {k: f"validation/turbmom_b1d_solver_{k}.log" for k in ("laminar", "mms", "compare", "f5t")}
 FREE_LOGS = {k: f"validation/turbmom_b1d_solver_free_{k}.log"
-             for k in ("exact", "mms", "mms_limiters", "mms2", "compare")}
+             for k in ("exact", "mms", "mms_limiters", "mms3", "serr", "compare")}
+# Which manufactured log counts (judge/b1d_solver_free_diffcheck.md section 7): per model and set of fields.
+FREE_MMS_COUNTS = {"sa": {"smooth": "mms", "low": "mms_limiters"},
+                   "kw": {"smooth": "mms", "low": "mms3", "high": "mms3", "partial": "mms3"},
+                   "sst": {"smooth": "mms", "low": "mms_limiters", "high": "mms3"}}
+FREE_RULING = "reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+# The 21 FAIL lines that report names, and no others: (flow, model, set, quantity).  They stay FAIL and bar no row.
+FREE_RULED_FAILS = frozenset(
+    [("round_jet", "kw", "smooth", q) for q in ("k", "w")]
+    + [("plane_wake", "sst", "high", q) for q in ("f", "S")]
+    + [("round_jet", "kw", "low", "k")]
+    + [("plane_jet", "kw", "partial", q) for q in ("f", "w")]
+    + [("plane_wake", "kw", "partial", q) for q in ("f", "S")] + [("round_wake", "kw", "partial", "S")]
+    + [("round_jet", "kw", "partial", q) for q in ("f", "F", "k", "w")]
+    + [(flow, "kw", "high", "f") for flow in ("plane_jet", "round_jet", "plane_wake")]
+    + [("round_wake", "kw", "high", q) for q in ("f", "k", "w", "S")])
+# The report's condition: the k-omega lines of these flows are excused only once a committed log shows the error in S.
+FREE_NEEDS_SERR = ("plane_jet", "round_jet", "plane_wake")
 WALL_CODE, WALL_SECOND = "src/turbmom/b1d.py", "src/turbmom/b1d_second.py"
 FREE_CODE, FREE_SECOND = "src/turbmom/b1d_free.py", "src/turbmom/b1d_second_free.py"
 WALL_TAG = (WALL_CODE, "src/turbmom/b1d_rows_map.py")          # every wall log names these
@@ -103,7 +123,7 @@ def read_v1_log(root):
     for name, m in matched(lines[1:-1], V1_LOG, [
             ("A", r"A (\S+)\s+.*\s(PASS|FAIL)"), ("B", r"B (\S+)\s+.*\s(PASS|FAIL)"), ("C", r"C \S+\s+.*\s(PASS|FAIL)"),
             ("D", r"D (\S+)\s+\S+\s+first \S+\s+second \S+\s+diff (\S+)\s+(PASS|FAIL)"), ("note", r"note: .*"),
-            ("E", r"E .*\s(PASS|FAIL)")]):
+            ("E", r"E .*\s(PASS|FAIL)"), ("F", r"F .*\s(PASS|FAIL)")]):
         if name == "note":
             continue
         word = m.group(m.lastindex)
@@ -114,7 +134,7 @@ def read_v1_log(root):
             mms.setdefault(m.group(1), []).append(word == "PASS")
         elif name == "D":
             second.setdefault(m.group(1), []).append((float(m.group(2)), word == "PASS"))
-        elif word == "FAIL":                                   # C (starts, records) and E (root search)
+        elif word == "FAIL":                                   # C (starts, records), E (root search), F (correction)
             raise AdapterError(f"{V1_LOG}: a check of the starts, records or root search failed: {m.group(0)}")
     closed(lines, V1_LOG, r"failed: (\d+)", fails)
     return dict(laminar=lam, mms=mms, second=second)
@@ -192,6 +212,60 @@ def matched(lines, rel, rules):
                 break
         else:
             raise AdapterError(f"{rel}:{i}: line not understood: {line!r}")
+
+
+def free_manufactured(free_root, mms, free_flow):
+    """fill mms[(flow, model)] of free shear from the log that counts for each model and set of fields; a set with no
+    line leaves the check "not done".  Returns the ruled FAIL lines met, for the published file."""
+    serr = (Path(free_root) / FREE_LOGS["serr"]).is_file()
+    if serr:
+        tagged(free_root, FREE_LOGS["serr"], *FREE_TAG)
+    met, sets = [], {}
+
+    def add(log, flow, model, fieldset, quantity, passed, converged=True):
+        if FREE_MMS_COUNTS[model].get(fieldset) != log:
+            return                                              # an older line for a set counted elsewhere
+        if not passed and converged and (flow, model, fieldset, quantity) in FREE_RULED_FAILS \
+                and (serr or model != "kw" or flow not in FREE_NEEDS_SERR):
+            met.append(dict(flow=flow, model=model, fields=fieldset, quantity=quantity, log=FREE_LOGS[log]))
+            passed = True                                       # it does not bar the row; the line stays FAIL
+        sets.setdefault((free_flow(flow), model), {}).setdefault(fieldset, []).append(passed)
+
+    rel = FREE_LOGS["mms"]
+    lines = tagged(free_root, rel, *FREE_TAG)
+    fails = 0
+    for _, m in matched(lines[1:-1], rel, [("row", rf"(\S+)\s+{TURB}\s+(\S+)\s+.*\s(PASS|FAIL)")]):
+        add("mms", m.group(1), m.group(2), "smooth", m.group(3), m.group(4) == "PASS")
+        fails += m.group(4) == "FAIL"
+    closed(lines, rel, r"failed: (\d+)", fails)
+
+    rows = {"mms_limiters": r"\s+(\S+)\s+err .*?order\s+\S+\s+(PASS|FAIL)",
+            "mms3": r"\s+(\S+)\s+err400\s+.*?order\s+\S+\s+fitted\s+\S+\s+(PASS|FAIL)"}
+    heads = {"mms_limiters": rf"(\S+) {TURB} (low|high)\s+limiter fraction.*?(NOT CONVERGED.*)?",
+             "mms3": rf"(\S+) {TURB} (low|high|partial)(\s+\(NOT CONVERGED.*\))?"}
+    for key in ("mms_limiters", "mms3"):
+        rel = FREE_LOGS[key]
+        lines = tagged(free_root, rel, *FREE_TAG)
+        last = next((i for i, x in enumerate(lines) if x.startswith("failed:")), None)
+        if last is None:
+            raise AdapterError(f"{rel}: the summary of the pass criterion is missing")
+        fails, cur = 0, None
+        for name, m in matched(lines[1:last], rel, [("head", heads[key]), ("row", rows[key])]):
+            if name == "head":
+                cur, converged = (m.group(1), m.group(2), m.group(3)), "NOT CONVERGED" not in m.group(0)
+                if not converged and FREE_MMS_COUNTS[cur[1]].get(cur[2]) == key:
+                    sets.setdefault((free_flow(cur[0]), cur[1]), {}).setdefault(cur[2], []).append(False)
+            elif cur is None:
+                raise AdapterError(f"{rel}: a result line before its heading")
+            else:
+                add(key, *cur, m.group(1), m.group(2) == "PASS", converged)
+                fails += m.group(2) == "FAIL"
+        closed(lines[: last + 1], rel, r"failed: (\d+)", fails)
+
+    for key, found in sets.items():                             # the mixing cases stand together for their flow
+        complete = set(found) == set(FREE_MMS_COUNTS[key[1]])    # a set is missing: not done
+        mms[key] = [x for values in found.values() for x in values] if complete else []
+    return met
 
 
 def read_logs(wall_root, free_root=None):
@@ -276,35 +350,7 @@ def read_logs(wall_root, free_root=None):
 
     free_flow = lambda f: "mixing_layer" if f.startswith("mixing") else f
 
-    rel = FREE_LOGS["mms"]
-    lines = tagged(free_root, rel, *FREE_TAG)
-    fails = 0
-    for name, m in matched(lines[1:-1], rel, [("row", rf"(\S+)\s+{TURB}\s+\S+\s+.*\s(PASS|FAIL)")]):
-        mms.setdefault((free_flow(m.group(1)), m.group(2)), []).append(ok(m.group(3)))
-        fails += not ok(m.group(3))
-    closed(lines, rel, r"failed: (\d+)", fails)
-
-    var = r"\s+(?:f|F|k|w|nt|S)\s+err .*?order\s+\S+\s+(PASS|FAIL)"
-    for key, head, start in (("mms_limiters", rf"(\S+) {TURB} (?:low|high)\s+limiter fraction.*?(NOT CONVERGED.*)?",
-                              None), ("mms2", r"(\S+)\s+limiter fraction of domain .*?(NOT CONVERGED.*)?", "B. ")):
-        rel = FREE_LOGS[key]
-        lines = tagged(free_root, rel, *FREE_TAG)
-        first = next((i for i, x in enumerate(lines) if start and x.startswith(start)), None if start else 0)
-        last = next((i for i, x in enumerate(lines) if x.startswith("failed:")), None)
-        if first is None or last is None:
-            raise AdapterError(f"{rel}: the section of the pass criterion or its summary is missing")
-        fails, cur = 0, None
-        for name, m in matched(lines[first + 1:last], rel, [("head", head), ("row", var)]):
-            if name == "head":
-                cur = (free_flow(m.group(1)), m.group(2) if key == "mms_limiters" else "kw")
-                if m.group(m.lastindex or 1) and "NOT CONVERGED" in m.group(0):
-                    mms.setdefault(cur, []).append(False)
-            elif cur is None:
-                raise AdapterError(f"{rel}: a result line before its heading")
-            else:
-                mms.setdefault(cur, []).append(ok(m.group(1)))
-                fails += not ok(m.group(1))
-        closed(lines[: last + 1], rel, r"failed: (\d+)", fails)
+    ruled_fails = free_manufactured(free_root, mms, free_flow)
 
     rel = FREE_LOGS["compare"]
     lines = tagged(free_root, rel, *FREE_TAG, FREE_SECOND)
@@ -317,7 +363,7 @@ def read_logs(wall_root, free_root=None):
                                                                               ok(m.group(4))))
             fails += not ok(m.group(4))
     closed(lines, rel, r"compared and passed \d+, compared and failed (\d+), not compared \d+", fails)
-    return dict(laminar=lam, mms=mms, second=second)
+    return dict(laminar=lam, mms=mms, second=second, ruled_fails=ruled_fails)
 
 
 def section8(logs, flow, model):
@@ -333,8 +379,7 @@ def section8(logs, flow, model):
     lam_logs = paths["exact"] if free else paths["f5t" if flow == "rough_wall_transitional" else "laminar"]
     laminar = check([logs["laminar"].get(c, []) for c in LAMINAR_CASES[flow]], lam_logs)
     if free:
-        mms = check([logs["mms"].get((flow, model), [])],
-                    ", ".join(FREE_LOGS[k] for k in ("mms", "mms_limiters", "mms2")))
+        mms = check([logs["mms"].get((flow, model), [])], ", ".join(FREE_LOGS[k] for k in ("mms", "mms_limiters", "mms3")) + f"; {FREE_RULING}")
     else:
         mms = check([logs["mms"].get(("*", model), [])], WALL_LOGS["mms"])
     return dict(laminar=laminar, manufactured=mms)
@@ -412,6 +457,7 @@ def finer_notes(records, held=()):
                     lines.append(f"- {rid} [{model}] {name} start {f['start']}: {values}"
                                  + (f"  LABEL: {labels}" if labels else ""))
                     lines += [f"  - failed: {why}" for why in f.get("failures", [])]
+            lines += [f"- {rid} [{model}] failed check solve: {why}" for why in r.get("failed_checks", [])]
             if "gap_mean" in r:
                 lines.append(f"- {rid} [{model}] with the plain gap mean as u_b (not scored): {r['gap_mean']:.8g}")
             if "inertial_failed" in r:
@@ -424,15 +470,30 @@ def finer_notes(records, held=()):
     return "".join(x + "\n" for x in ["Grid values and labels (SPEC section 4):", *lines]) if lines else ""
 
 
-def held_rows(records):
-    """{(row_id, model): {solve: correction}} of the reference models' wall rows above HELD_ABOVE."""
+def held_rows(records, rows):
+    """{(row_id, model): {solve: correction}} of the wall rows, of every model and version 1, with a solve above
+    HELD_ABOVE (SPEC section 4, "Held").  A converged version 1 wall solve without its correction and shift is
+    refused here; the reference models' records are checked when they are read (missing_labels)."""
     out = {}
     for (rid, model), entry in records.items():
-        if model in MODELS:
-            given = {n: math.inf if v == "inf" else v for n, v in (entry[0].get("newton_correction") or {}).items()}
-            high = {n: v for n, v in given.items() if v is not None and v > HELD_ABOVE}
-            if high:
-                out[rid, model] = high
+        if rows[rid]["family"] == "F7":
+            continue
+        record = entry[0]
+        try:
+            given = record.get("newton_correction") or {}
+            high = {n: math.inf if v == "inf" else v for n, v in given.items()
+                    if v is not None and (v == "inf" or v > HELD_ABOVE)}
+            if model == V1:
+                shift = record.get("newton_shift") or {}
+                lacks = [f"newton_correction of {n}" for n, v in record["solves"].items()
+                         if given.get(n) is None and any("grids" in t for t in v["starts"])]
+                lacks += [f"newton_shift of {n}" for n in high if shift.get(n) is None]
+                if lacks:
+                    raise AdapterError(f"{rid} [{model}]: no {', '.join(lacks)}")
+        except (AttributeError, KeyError, TypeError) as e:
+            raise AdapterError(f"{rid} [{model}]: malformed record ({type(e).__name__}: {e})") from None
+        if high:
+            out[rid, model] = high
     return out
 
 
@@ -442,7 +503,7 @@ def held_notes(held):
     lines = [f"HELD: {len(held)} rows with a wall solve whose Newton correction is above {HELD_ABOVE:g}. They are neither "
              "pass nor fail until the judge has read them; the answers leave them out, so the tables show \"not run\" "
              "and withhold their families."]
-    lines += [f"- {rid} [{model}] held: " + ", ".join(f"{n} {v:.3g}" for n, v in high.items())
+    lines += [f"- {rid} [{model}] held: " + ", ".join(f"{n} correction {v:.3g}" for n, v in high.items())
               for (rid, model), high in sorted(held.items())]
     return "".join(x + "\n" for x in lines)
 
@@ -469,10 +530,10 @@ def read_rulings(path):
     return out
 
 
-def ruled(records, rulings):
+def ruled(records, rows, rulings):
     """(records with released rows as ruled, rows still held, rulings applied).  A ruling is about one record: its hash
     must match.  "accept" takes the recorded numbers; "unconverged" makes the solve's starts unconverged."""
-    held, records, applied = held_rows(records), dict(records), []
+    held, records, applied = held_rows(records, rows), dict(records), []
     for (rid, model, solve), r in rulings.items():
         if (rid, model) not in records:
             continue                                            # about a model that is not in this document
@@ -611,6 +672,13 @@ def read_runs(paths):
     return out
 
 
+def ledger_of(path):
+    """the run list: named and there.  Without it a second solve of a row would not show."""
+    if not path or not Path(path).is_file():
+        raise AdapterError(f"no run list at {path!r}: --ledger names an existing file")
+    return Path(path)
+
+
 def read_records(directory, models, rows, roots):
     """{(row_id, model): (row record, provenance, sha256 of the record file)} from every record file of the wanted
     models."""
@@ -676,6 +744,29 @@ def sha256_of(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def tool_stamp():
+    """"; <file> sha256:<hex>" of the adapter and the publish step, which must be the committed files."""
+    out = ""
+    for rel in DOC_TOOLS:
+        here = sha256_of(ROOT / rel)
+        if at_commit(ROOT, "HEAD", rel) != here:
+            raise AdapterError(f"{rel} differs from the checkout's HEAD commit; commit it first")
+        out += f"; {rel} sha256:{here}"
+    return out
+
+
+def running_parts(directory):
+    """the parts of a run directory that a process is working on now: each holds a lock on its file in running/."""
+    out = []
+    for path in sorted((Path(directory) / "running").glob("*.lock")):
+        with open(path, "rb") as f:
+            try:
+                fcntl.flock(f, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            except BlockingIOError:
+                out.append(path.stem)
+    return out
+
+
 def start_word(start, row, siblings, where):
     """the status of one start as the frozen scorer works it out from its numbers."""
     error = None
@@ -729,20 +820,44 @@ def machine_faults(events, model):
             if e["event"] == "start" or (e["event"] == "failed" and e.get("fault"))}
 
 
+GRIDS = tuple(25 * 2 ** k for k in range(1, 12))        # 50 ... 51200
+LABELS = ("finer grid failed", "finer grid moved more than the limit")
+# the first pattern that fits names the kind; "other" if none does
+FAILURE_KINDS = (("tighter tolerance", r"tighter tolerance|tolerance / 10|step 3"),
+                 ("doubled domain", r"doubled domain|domain x\d"), ("level 0", r"level 0"), ("ambient", r"ambient"),
+                 ("ruled unconverged", r"held solve ruled"), ("grid", r"intervals|grid"))
+
+
+def failure_fields(text, solve=None):
+    """one failed check solve or attempt as fixed fields.  None of the solver's text is copied: the judge reads these
+    before the row's value may be known."""
+    text = str(text)
+    head = re.match(r"start ([12])\b", text)
+    grid = re.search(r"(\d+) intervals", text)
+    return dict(solve=solve, start=int(head.group(1)) if head else None,
+                grid=int(grid.group(1)) if grid and int(grid.group(1)) in GRIDS else None,
+                kind=next((k for k, rx in FAILURE_KINDS if re.search(rx, text)), "other"))
+
+
 def blind(records, rows, held):
     """what the judge gets of a held row (SPEC section 4): the record without value, centre, band or error.  Only the
-    fields listed here are copied."""
-    start = lambda t: {k: t[k] for k in ("start", "iteration_converged", "grid", "grids", "attempts", "tol",
-                                         "tol_tight") if k in t}
+    fields listed here are copied, and no free text."""
+    def start(t, solve):
+        out = {k: t[k] for k in ("start", "iteration_converged", "grid", "grids", "tol", "tol_tight") if k in t}
+        if "attempts" in t:
+            out["attempts"] = [failure_fields(x, solve) for x in t["attempts"]]
+        return out
+
     out = []
     for (rid, model), high in sorted(held.items()):
         record, _, digest = records[rid, model]
         out.append(dict(
             row=rid, flow=rows[rid]["flow"], model=model, record_sha256=digest, held_solves=sorted(high),
-            solves={n: [start(t) for t in v["starts"]] for n, v in record["solves"].items()},
+            solves={n: [start(t, n) for t in v["starts"]] for n, v in record["solves"].items()},
             newton_correction=record["newton_correction"], newton_shift=record["newton_shift"],
-            failed_checks=record.get("failed_checks", []),
-            finer_grids={n: [dict(start=f["start"], grids=f.get("grids"), labels=f.get("labels")) for f in v]
+            failed_checks=[failure_fields(x) for x in record.get("failed_checks", [])],
+            finer_grids={n: [dict(start=f["start"], grids=f.get("grids"),
+                                  labels=[x for x in f.get("labels") or [] if x in LABELS]) for f in v]
                          for n, v in (record.get("finer_grids") or {}).items()}))
     return dict(held=out)
 
@@ -762,7 +877,7 @@ def build(records, models, rows, logs, wall_only=False, rulings=None, events=())
             sink.setdefault(r["case_inputs"]["K"], {})[r["quantity"]] = r
     flows = sorted({r["flow"] for r in rows.values()})
     columns, answers = {}, []
-    records, held, _ = ruled(records, rulings or {})
+    records, held, _ = ruled(records, rows, rulings or {})
     for model in models:
         meta = V1_META if model == V1 else MODELS[model]
         columns[meta["column"]] = dict(
@@ -783,6 +898,11 @@ def build(records, models, rows, logs, wall_only=False, rulings=None, events=())
             if diff is not None:
                 a["second_code"] = dict(max_rel_difference=diff)
             answers.append(a)
+    stamp = tool_stamp()
+    for column in columns:                  # the scorer has no other field: once per column, on its first answer
+        first = next((a for a in answers if a["column"] == column), None)
+        if first is not None:
+            first["provenance"]["script"] += stamp
     doc = dict(format=S.FORMAT, columns=columns, answers=answers)
     try:
         S.evaluate(json.loads(json.dumps(doc)), rows)     # the scorer accepts it, or nothing is written
@@ -791,7 +911,7 @@ def build(records, models, rows, logs, wall_only=False, rulings=None, events=())
     return doc
 
 
-def publish_notes(records, rows, args_models, wall_only, still, applied, events):
+def publish_notes(records, rows, args_models, wall_only, still, applied, events, ruled_fails=(), run_dir=None):
     """what the publish step puts above the scorer's tables (tools/b1d_publish.py)."""
     column = lambda m: (V1_META if m == V1 else MODELS[m])["column"]
     held = [dict(row=rid, column=column(m), model=m, record_sha256=records[rid, m][2],
@@ -815,7 +935,8 @@ def publish_notes(records, rows, args_models, wall_only, still, applied, events)
             repeats.append(dict(row=rid, column=column(m), used=entry[2],
                                 runs=[{k: e.get(k) for k in ("out", "time", "record_sha256", "repeat_of", "reason")}
                                       for e in written]))
-    return dict(wall_only=bool(wall_only), held=held, ruled=applied, labels=labels, repeats=repeats,
+    return dict(wall_only=bool(wall_only), ruled_fails=list(ruled_fails), run_dir=run_dir and str(run_dir),
+                running=running_parts(run_dir) if run_dir else [], held=held, ruled=applied, labels=labels, repeats=repeats,
                 not_in_run_list=unlisted, failed_checks=checks, faults=faults, repeated_after_fault=repeated,
                 records={f"{rid} [{column(m)}]": entry[2] for (rid, m), entry in sorted(records.items())})
 
@@ -843,14 +964,17 @@ def main(argv=None):
         if V1 in args.model:
             logs[V1] = read_v1_log(args.v1_root)
         rulings = read_rulings(args.rulings)
-        events = read_runs([args.ledger, Path(args.records).parent / "runs.jsonl"])
+        run_dir = Path(args.records).resolve().parent
+        events = read_runs([ledger_of(args.ledger), run_dir / "runs.jsonl"])
         doc = build(records, args.model, rows, logs, args.wall_only, rulings, events)
-        _, still, applied = ruled(records, rulings)
-        sidecar = publish_notes(records, rows, args.model, args.wall_only, still, applied, events)
+        _, still, applied = ruled(records, rows, rulings)
+        sidecar = publish_notes(records, rows, args.model, args.wall_only, still, applied, events,
+                                logs.get("ruled_fails", []), run_dir)
         notes = held_notes(still) + finer_notes(records, still)
         if V1 in args.model:                                  # its column, split as SPEC section 9 asks
             tables = S.build(json.loads(json.dumps(doc)), rows)
-            beside = beside_text(Path(args.v1_root) / V1_BESIDE, tables) + notes
+            beside = (held_notes(still) + beside_text(Path(args.v1_root) / V1_BESIDE, tables)
+                      + finer_notes(records, still))
         else:                                                 # reference models only: what their records carry
             beside = notes or None
     except AdapterError as e:

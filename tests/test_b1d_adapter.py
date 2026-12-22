@@ -113,10 +113,13 @@ def fake_root(path):
         A.FREE_LOGS["exact"]: [head] + [f"{c}  err  0.1 PASS" for c in free] + ["failed: 0"],
         A.FREE_LOGS["mms"]: [head] + [f"{c}  {m}  f  1 1 1 1  order  2.00 PASS" for c in free for m in models]
         + ["failed: 0"],
-        A.FREE_LOGS["mms_limiters"]: [head, "plane_jet sa low  limiter fraction of domain []",
-                                      "   f   err 1 1 1 1  order  2.00  PASS", "failed: 0", "SUPPLEMENT", "anything"],
-        A.FREE_LOGS["mms2"]: [head, "A. information", "B. partial", "plane_jet  limiter fraction of domain [x]",
-                              "   f   err 1 1 1 1  order  2.00  PASS", "failed: 0"],
+        A.FREE_LOGS["mms_limiters"]: [head] + [x for c in free for m in ("sa", "sst") for x in (
+            f"{c} {m} low  limiter fraction of domain []", "   f   err 1 1 1 1  order  2.00  PASS")]
+        + ["failed: 0", "SUPPLEMENT", "anything"],
+        A.FREE_LOGS["mms3"]: [head] + [x for c in free for m, s in (("kw", "low"), ("kw", "high"), ("kw", "partial"),
+                                                                    ("sst", "high")) for x in (
+            f"{c} {m} {s}", "   f   err400 1 err800 1 err1600 1  order  2.00  fitted  2.00  PASS")] + ["failed: 0"],
+        A.FREE_LOGS["serr"]: [head, "anything"],
         A.FREE_LOGS["compare"]: [head] + [f"{c}  {m}  j=3 start 1 diff  0.5 PASS" for c in
                                           ("plane_jet", "round_jet", "plane_wake", "round_wake", "mixing_0.3")
                                           for m in models]
@@ -349,7 +352,7 @@ def test_bad_record_files(tmp_path, capsys):
     ("validation/turbmom_b1d_sweep_pipe.log", lambda s: None, "log missing"),
     ("validation/turbmom_b1d_sweep_channel.log", lambda s: s.replace("diff  0.20 PASS", "diff  0.20 FAIL", 1)
      .replace("failed 0", "failed 1"), "FAIL with a difference within"),
-    (A.FREE_LOGS["mms2"], lambda s: s.replace("B. partial", "C. partial"), "pass criterion")])
+    (A.FREE_LOGS["mms3"], lambda s: s.rsplit("failed", 1)[0], "summary of the pass criterion is missing")])
 def test_bad_log_stops_the_run(tmp_path, capsys, rel, change, why):
     root, out = make(tmp_path)
     new = change((root / rel).read_text())
@@ -722,7 +725,7 @@ def test_a_row_with_a_large_newton_correction_is_held(tmp_path, capsys):
     ids = {a["row_id"] for a in doc["answers"]}
     assert F4[0] not in ids and F4[1] in ids and len(ids) == 118 and "newton" not in ans.read_text()
     beside = Path(f"{ans}.beside.md").read_text()
-    assert f"- {F4[0]} [sa] held: main 2e-05" in beside and "HELD: 1 rows" in beside
+    assert f"- {F4[0]} [sa] held: main correction 2e-05" in beside and "HELD: 1 rows" in beside
     result = S.build(doc, ROWS)
     assert row_of(result, F4[0])["status"] == "not run"
     assert result["families"]["F4"]["S-A"]["score"] is None                  # neither pass nor fail
@@ -746,7 +749,7 @@ def test_a_non_finite_correction_is_recorded_as_inf_and_held(tmp_path, monkeypat
     assert out[ANNULUS]["newton_correction"] == {"main": "inf"}
     R.write(tmp_path / "r.json", out)                                               # a record can hold it
     assert A.missing_labels(row, out[ANNULUS]) == ""
-    assert A.held_rows({(ANNULUS, "sa"): (out[ANNULUS], {})}) == {(ANNULUS, "sa"): {"main": float("inf")}}
+    assert A.held_rows({(ANNULUS, "sa"): (out[ANNULUS], {})}, ROWS) == {(ANNULUS, "sa"): {"main": float("inf")}}
 
 
 # ------------------------------------------------------------------------------------- machine faults are not statuses
@@ -877,14 +880,14 @@ def test_a_source_that_differs_from_its_commit_is_refused(tmp_path):
         R.committed(tmp_path, "f.py")
 
 
-def test_record_of_an_edited_adapter_or_another_commit_is_refused(tmp_path, capsys, monkeypatch):
+def test_record_of_an_edited_runner_or_another_commit_is_refused(tmp_path, capsys, monkeypatch):
     root, out = make(tmp_path)
     path = out / "sa_000.json"
     good = path.read_text()
     rec = json.loads(good)
-    rec["provenance"]["tool_sha256"]["tools/b1d_adapter.py"] = "0" * 64
+    rec["provenance"]["tool_sha256"]["tools/b1d_run_rows.py"] = "0" * 64
     path.write_text(json.dumps(rec))
-    refused(tmp_path, root, out, "tools/b1d_adapter.py is not the committed file", capsys)
+    refused(tmp_path, root, out, "tools/b1d_run_rows.py is not the committed file", capsys)
     path.write_text(good)
     monkeypatch.setattr(A, "at_commit", lambda root, commit, rel: "other")
     refused(tmp_path, root, out, "differs from the commit the record names", capsys)
@@ -980,8 +983,131 @@ def test_answers_carry_the_hash_of_each_record(tmp_path):
     root, out = make(tmp_path)
     code, ans = run(tmp_path, root, out)
     answers = json.loads(ans.read_text())["answers"]
-    assert code == 0 and {a["provenance"]["script"].split("record sha256:")[1] for a in answers} \
+    assert code == 0 and {a["provenance"]["script"].split("record sha256:")[1].split(";")[0] for a in answers} \
         == {sha(p) for p in out.glob("*.json")}
+
+
+def test_a_changed_adapter_needs_new_answers_and_no_new_solve(tmp_path, monkeypatch, capsys):
+    import b1d_publish as P
+    root, out = make(tmp_path)
+    code, ans = run(tmp_path, root, out)
+    assert json.loads(ans.read_text())["answers"][0]["provenance"]["script"].endswith(A.tool_stamp())
+    records = {p.name: p.read_bytes() for p in out.glob("*.json")}
+    changed = A.tool_stamp().replace("sha256:", "sha256:0", 1)
+    monkeypatch.setattr(A, "tool_stamp", lambda: changed)
+    assert P.main([str(ans), "-o", str(tmp_path / "x.md")]) == 2
+    assert "no row is solved again" in capsys.readouterr().err
+    assert run(tmp_path, root, out)[0] == 0 and P.main([str(ans), "-o", str(tmp_path / "x.md")]) == 0
+    assert records == {p.name: p.read_bytes() for p in out.glob("*.json")}
+
+
+def test_an_empty_or_missing_run_list_is_refused(tmp_path, capsys):
+    root, out = make(tmp_path)
+    ans = tmp_path / "answers.json"
+    argv = ["--records", str(out), "--model", "sa", "--wall-root", str(root), "--free-root", str(root), "-o", str(ans)]
+    for bad in ("", str(tmp_path / "no.jsonl")):
+        assert A.main(argv + ["--ledger", bad]) == 2 and "no run list" in capsys.readouterr().err
+        for command in ("start", "shard", "part", "merge"):
+            with pytest.raises(SystemExit, match="no run list"):
+                R.main([command, "--out", str(tmp_path / "o"), "--run-rows", "--ledger", bad])
+        with pytest.raises(A.AdapterError, match="no run list"):
+            R.run_part(type("A", (), dict(out=str(tmp_path / "o"), ledger=bad)), "wall", "sa", 0)
+    assert not ans.exists() and not (tmp_path / "o").exists() and not (tmp_path / "no.jsonl").exists()
+
+
+def test_nothing_is_published_or_merged_while_a_part_runs(tmp_path, capsys):
+    import fcntl
+
+    import b1d_publish as P
+    (tmp_path / "d").mkdir()
+    root, out = make(tmp_path / "d")
+    code, ans = run(tmp_path, root, out)
+    lock = tmp_path / "d" / "running" / "sa_wall_000.lock"
+    lock.parent.mkdir()
+    lock.touch()
+    assert A.running_parts(tmp_path / "d") == []                        # a file left by a finished or killed part
+    with open(lock, "ab") as held:
+        fcntl.flock(held, fcntl.LOCK_EX)
+        assert A.running_parts(tmp_path / "d") == ["sa_wall_000"]
+        assert P.main([str(ans), "-o", str(tmp_path / "x.md")]) == 2 and "still running" in capsys.readouterr().err
+        (tmp_path / "list").touch()
+        with pytest.raises(SystemExit, match="still running"):
+            R.main(["merge", "--out", str(tmp_path / "all"), str(tmp_path / "d"), "--ledger", str(tmp_path / "list")])
+        assert run(tmp_path, root, out)[0] == 0                          # made while running: never published
+    assert P.main([str(ans), "-o", str(tmp_path / "x.md")]) == 2
+    assert run(tmp_path, root, out)[0] == 0 and P.main([str(ans), "-o", str(tmp_path / "x.md")]) == 0
+
+
+def test_the_blind_file_holds_no_text_of_the_solver(tmp_path):
+    secret = "value 86.90 vs 79.0"
+    stuck = [raw(1, F4[0], at(F4[0])),
+             dict(start=2, iteration_converged=False, grid=25600,
+                  attempts=[f"200 intervals: {secret}",
+                            f"start 2: ambient value 3 failed to iterate at 400 intervals {secret}", secret])]
+    checks = [f"start 1: tighter tolerance failed to iterate at 400 intervals: {secret}",
+              f"start 2, 800 intervals, doubled domain on 1600: {secret}", "start 1: level 0 on 100 intervals",
+              f"start 9: {secret} on 8690 intervals"]
+    root, out = make(tmp_path, {F4[0]: record_row(F4[0], starts=stuck, newton_correction={"main": 2e-5},
+                                                  failed_checks=checks)})
+    code, ans = run(tmp_path, root, out)
+    assert code == 0
+    text = Path(f"{ans}.held_blind.json").read_text()
+    assert "86.90" not in text and "8690" not in text
+    row = json.loads(text)["held"][0]
+    assert row["failed_checks"] == [dict(solve=None, start=1, grid=400, kind="tighter tolerance"),
+                                    dict(solve=None, start=2, grid=800, kind="doubled domain"),
+                                    dict(solve=None, start=1, grid=100, kind="level 0"),
+                                    dict(solve=None, start=None, grid=None, kind="grid")]
+    assert row["solves"]["main"][1]["attempts"] == [dict(solve="main", start=None, grid=200, kind="grid"),
+                                                    dict(solve="main", start=2, grid=400, kind="ambient"),
+                                                    dict(solve="main", start=None, grid=None, kind="other")]
+
+
+def with_free_lines(tmp_path, key, head, row, serr):
+    """the invented checkout with one more block in a manufactured log."""
+    root, out = make(tmp_path, models=("kw", "sst"))
+    path = root / A.FREE_LOGS[key]
+    lines = path.read_text().split("\n")
+    end = next(i for i, x in enumerate(lines) if x.startswith("failed:"))
+    lines[end:end + 1] = ([head] if head else []) + [row, f"failed: {int('FAIL' in row)}"]
+    path.write_text("\n".join(lines))
+    if not serr:
+        (root / A.FREE_LOGS["serr"]).unlink()
+    return root, out
+
+
+BAD3 = "   f   err400 1 err800 1 err1600 1  order  1.00  fitted  1.00  FAIL"
+
+
+@pytest.mark.parametrize("key, head, row, serr, column, barred", [
+    ("mms3", "plane_jet kw high", BAD3, True, "k-omega 2006", False),       # a ruled line
+    ("mms3", "plane_jet kw high", BAD3, False, "k-omega 2006", True),       # ... its condition not yet met
+    ("mms3", "plane_wake sst high", BAD3, False, "SST", False),             # no such condition for SST
+    ("mms3", "plane_jet kw low", BAD3, True, "k-omega 2006", True),         # not on the list
+    ("mms3", "plane_jet sst high", BAD3, True, "SST", True),
+    ("mms3", "plane_jet kw high  (NOT CONVERGED on n=400)", BAD3, True, "k-omega 2006", True),
+    ("mms", None, "plane_jet  kw  k  1 1 1 1  order  2.00 FAIL", True, "k-omega 2006", True),
+    ("mms_limiters", "plane_jet kw high  limiter fraction of domain []",
+     "   f   err 1 1 1 1  order  0.50  FAIL", True, "k-omega 2006", False)])   # superseded by mms3
+def test_only_the_ruled_fail_lines_bar_no_row(tmp_path, key, head, row, serr, column, barred):
+    root, out = with_free_lines(tmp_path, key, head, row, serr)
+    code, ans = run(tmp_path, root, out, ("kw", "sst"))
+    assert code == 0
+    flow = (head or row).split()[0]
+    check = json.loads(ans.read_text())["columns"][column]["section8"][flow]["manufactured"]
+    assert check["result"] == ("fail" if barred else "pass")
+    text = publish(tmp_path, ans)
+    listed = f"- {flow} {(head or row).split()[1]} " in text[:text.index("\n# B1D scores")]
+    assert listed == (key != "mms_limiters" and (not barred))
+
+
+def test_a_missing_set_of_fields_is_not_done(tmp_path):
+    root, out = make(tmp_path)
+    path = root / A.FREE_LOGS["mms3"]
+    path.write_text(path.read_text().replace("plane_jet kw partial", "round_wake kw partial"))
+    logs = A.read_logs(root, root)
+    assert A.section8(logs, "plane_jet", "kw")["manufactured"]["result"] == "not done"
+    assert A.section8(logs, "plane_jet", "sa")["manufactured"]["result"] == "pass"
 
 
 # ------------------------------------------------------------------------------------------- not run: machine fault
@@ -1006,6 +1132,7 @@ def test_a_row_lost_to_a_machine_fault_is_named_not_silently_missing(tmp_path, c
 # ------------------------------------------------------------------------------------------- the run list, one solve
 
 def part_args(tmp_path, out, **kw):
+    (tmp_path / "runs.jsonl").touch()
     return type("A", (), dict(v1=False, wall_root="x", free_root="x", out=str(tmp_path / out),
                               ledger=str(tmp_path / "runs.jsonl"), **kw))
 
@@ -1174,6 +1301,9 @@ def test_committed_logs_are_read_for_every_flow_and_model(tmp_path):
     for root, sub in ((WALL_ROOT, "wall"), (FREE_ROOT, "free")):
         shutil.copytree(root / "validation", tmp_path / sub / "validation")
         shutil.copytree(root / "src", tmp_path / sub / "src")
+    serr = tmp_path / "free" / A.FREE_LOGS["serr"]           # still to come: an invented stand-in, tagged
+    if not serr.is_file():
+        serr.write_text("invented\n")
     for sub in ("wall", "free"):
         for rel in [*(A.WALL_LOGS.values() if sub == "wall" else A.FREE_LOGS.values()),
                     *(f"validation/turbmom_b1d_sweep_{g}.log" for g in A.SWEEP_LOGS if sub == "wall")]:
@@ -1182,6 +1312,11 @@ def test_committed_logs_are_read_for_every_flow_and_model(tmp_path):
             lines[0] = lines[0].split(" [solver ")[0] + tag(tmp_path / sub, *files)
             (tmp_path / sub / rel).write_text("\n".join(lines))
     logs = A.read_logs(tmp_path / "wall", tmp_path / "free")
+    met = {(x["flow"], x["model"], x["fields"], x["quantity"]) for x in logs["ruled_fails"]}
+    assert met == A.FREE_RULED_FAILS and len(met) == 21                  # the report's lines, all and no other
+    for flow in ("plane_jet", "round_jet", "plane_wake", "mixing_layer"):
+        for model in A.MODELS:
+            assert A.section8(logs, flow, model)["manufactured"]["result"] == "pass", (flow, model)
     for flow in sorted({r["flow"] for r in ROWS.values()}):
         for model in A.MODELS:
             sec = A.section8(logs, flow, model)

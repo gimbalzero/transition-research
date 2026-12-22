@@ -19,8 +19,9 @@ row files are always this checkout's.
 
 ## Version 1 of our rule
 
-`--v1` (runner) and `--model v1` (adapter): see [v1_solver.md](v1_solver.md). What is written for the reference models
-is unchanged byte for byte.
+`--v1` (runner) and `--model v1` (adapter): see [v1_solver.md](v1_solver.md). Adding version 1 changed nothing written for
+the reference models. A version 1 wall row whose `newton_correction` is above 1e-5 is held: left out of the answers
+and listed in `.beside.md`; a converged wall solve without the field is refused.
 
 ## Runner
 
@@ -30,13 +31,15 @@ one thread each. A part's record is written whole or not at all and is not solve
 record and its shard ends "exit 1": read the shard's log; the same `start` command then launches that shard again under a
 new log name (`....a2.log`). No log is deleted or overwritten. Every command that solves rows needs `--run-rows`.
 
-**Sources.** A part is solved only if the solver's files, the row map, the runner and the adapter are those of their
-checkout's HEAD commit; their hashes are in the record, and the adapter refuses a record whose files differ from the ones
-it reads or from the commit named.
+**Sources.** A part is solved only if the solver's files, the row map and the runner are those of their checkout's HEAD
+commit; their hashes are in the record, and the adapter refuses a record whose files differ from the ones it reads or from
+the commit named. **Records are not locked to the adapter.** The answers name the adapter's and the publish step's hashes
+(both committed files), and the publish step refuses answers made with others: a changed adapter or publish step needs new
+answers, never a new solve.
 
 **Run list.** Every record carries start and end time, machine (processor and a hash of the host name) and attempt
 number. Each start, end and failure is appended to `DIR/runs.jsonl` and to `reports/turbmom_ops/b1d/runs.jsonl`, which is
-committed with the results. Rows the list shows as solved under another `--out` (or whose record was deleted) are solved
+committed with the results. `--ledger` must name an existing file: an empty name or a missing file is refused. Rows the list shows as solved under another `--out` (or whose record was deleted) are solved
 again only with `--repeat-of <that run's id> --reason "..."`, and the published file then shows both. The answers carry
 each record's hash.
 
@@ -44,6 +47,10 @@ each record's hash.
 with `MachineFault`: no record (a damaged saved file is removed). Fault and repeat are in the run list. Until the repeat
 the adapter leaves the row out and the published file names it "not run: machine fault"; a start that never ended
 (a killed process) counts the same.
+
+**Running parts.** A part holds a lock on `DIR/running/<part>.lock` while it works (the system drops it when the process
+ends, killed or not). `merge` refuses a directory with a running part, and the publish step refuses answers made while one
+ran or while one runs now: nothing is published before the run has stopped. A part running on another machine is not seen.
 
 **Failed check solves** are recorded with the row (`failed_checks`) and listed in the published file. A wall record
 without the list is refused.
@@ -124,7 +131,8 @@ python3 tools/b1d_publish.py ../b1d-run/answers.json -o ../b1d-run/scores.md
 Commit with the results: `reports/turbmom_ops/b1d/runs.jsonl`, the records, `answers.json`, its notes file and
 `scores.md`.
 
-The adapter wants every wall row of each model named. While the fourth shards still run, use `--model sa kw`.
+The adapter wants every wall row of each model named. While the fourth shards still run nothing is published from their
+directory (above).
 
 ## Run time (estimate, not measured on any row)
 
@@ -178,9 +186,13 @@ step-2 limit (non-finite is written "inf"). Either one missing or null is refuse
 converged solve. A row above 1e-5 is **held**, whatever its status: no score for its family. The frozen scorer has no
 such word, so the adapter leaves the row out of the answers and the published file names it, with no value of it shown.
 
+The rule covers every wall row, version 1's included.
+
 **The judge's blind file.** While rows are held the adapter writes `answers.json.held_blind.json`: row, flow, model,
-record sha256, corrections, shifts, grids, iteration flags, failed checks and labels; no value, centre, band or error.
-Only listed fields are copied.
+record sha256, corrections, shifts, grids, iteration flags, failed checks, attempts and labels; no value, centre, band or
+error. Only listed fields are copied and **no text of a solver**: a failed check solve or attempt is given as solve,
+start, grid and a kind from a fixed list ("tighter tolerance", "doubled domain", "level 0", "ambient",
+"ruled unconverged", "grid", "other").
 
 **Release.** `reports/turbmom_ops/b1d/held_rulings.json` holds the judge's rulings, one per held solve:
 
@@ -203,17 +215,34 @@ so the runner writes no wall record until it does.
 | start and row status words | the scorer's own `start_state` and `row_state` on the raw numbers |
 | `second_code`, `single_code` | largest difference over the pair's lines in the compare, f5t and off-row sweep logs; single-code if a case group of the flow has no compared line |
 | `section8.laminar` | the laminar and f5t logs (free shear: the exact log), per flow |
-| `section8.manufactured` | wall flows: every line of that model in the manufactured log. Free shear: every line of that flow and model in `mms`, `mms_limiters` (up to the supplement) and `mms2` (part B) |
+| `section8.manufactured` | wall flows: every line of that model in the manufactured log. Free shear: the table below |
 | `reference`, `cal_key` | the model |
 | `wilcox_rough_condition` | k-omega and SST |
 | `side.inertial_frame` | rotating channel and pipe: a third solve, first start |
 
-## What the committed logs give today (formats read from wall `e624b66`, free `f5bc6f0`; tags not yet in them)
+## Free shear: which manufactured log counts
 
-Every wall flow: checks pass and a second code is present for all three models (SST curved channel: from the sweep
-only; its compare case is "not settled"). Free shear: S-A all pass; **manufactured "fail" for k-omega on all five flows,
-and for SST on the plane wake**, so those rows will be "not run" and F7 does not enter a headline that shows k-omega or
-SST. Single-code: k-omega on the round wake (a reported row).
+The judge's table and list (`../judge/b1d_solver_free_diffcheck.md` section 7):
+
+| Model | smooth fields | "low" | "high" | "partial" |
+|---|---|---|---|---|
+| S-A | `mms` | `mms_limiters` | | |
+| k-omega 2006 | `mms` | `mms3` | `mms3` | `mms3` |
+| SST | `mms` | `mms_limiters` | `mms3` | |
+
+Older lines of a set counted elsewhere are read and not counted; `mms2` is not read. A set with no line for a flow and
+model is "not done" (the mixing cases stand together). The 21 FAIL lines the report names (flow, model, set, quantity;
+`FREE_RULED_FAILS`) bar no row and are listed as FAIL in the published file. **Any other FAIL line, or a listed one in a
+block that did not converge, gives "not run".** The report's condition: the k-omega lines of the plane jet, round jet and
+plane wake count as ruled only once a committed log shows the error in S. The adapter looks for
+`validation/turbmom_b1d_solver_free_serr.log`, tagged like the others; **it does not exist yet**, so those k-omega rows
+read "not run" today. It does not read the log's numbers.
+
+## Committed logs
+
+The logs at wall `e624b66` and free `f5bc6f0` showed every wall check passing with a second code for all three models
+(SST curved channel: from the sweep only). Logs without the solver tag are refused; the regenerated ones have not been
+read here.
 
 ## Unfinished starts
 
@@ -256,7 +285,7 @@ Logs:
   repeat. The published file names every record that is not in the list.
 - A free-shear start that fails a level-0, ambient or domain solve on its base grid, or whose tighter solve fails, is
   refused as unfinished until the solver goes on as SPEC section 4 step 3 now says (`83867c2` does not yet).
-- The manufactured check of free shear is read from `mms`, `mms_limiters` and `mms2`, not from the newer `mms3` re-run
-  (`83867c2`), which also has failing lines; it passes the mixing layer for k-omega where the older logs fail it.
+- The S-error log of free shear is only checked to exist and to carry the solver tag.
+- A ruled FAIL line is matched by flow, model, set and quantity, not by its numbers.
 - No row has gone through the runner. The solver tests use verification cases and are skipped in CI until the solvers
   are on the branch.

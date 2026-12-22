@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import fcntl
 import hashlib
 import json
 import math
@@ -37,8 +38,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import b1d_score as S  # noqa: E402
-from b1d_adapter import (RECORD_FORMAT, RUN_LIST, SOURCES, TOOLS, V1, V1_SOURCES, missing_labels, read_runs,  # noqa: E402
-                         unfinished_starts)
+from b1d_adapter import (RECORD_FORMAT, RUN_LIST, SOURCES, TOOLS, V1, V1_SOURCES, AdapterError, ledger_of,  # noqa: E402
+                         missing_labels, read_runs, running_parts, unfinished_starts)
 
 MODELS = ("sa", "kw", "sst")
 MAX_JOBS = 4
@@ -418,9 +419,20 @@ def part_rows(args, solver, model, index, rows):
 def run_part(args, solver, model, index):
     """one part: refused if its rows were solved before under another --out (unless that run is named and the reason
     given), listed in the run list when it starts and when it ends, and written only if nothing went wrong."""
+    lists = [Path(args.out) / "runs.jsonl", ledger_of(getattr(args, "ledger", None))]
+    lock = Path(args.out) / "running" / f"{model}_{solver}_{index:03d}.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with open(lock, "ab") as held:                             # released by the system when the process ends
+        try:
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit(f"refused: {model} {solver} {index:03d} is running in another process") from None
+        solve_and_record(args, solver, model, index, lists)
+
+
+def solve_and_record(args, solver, model, index, lists):
     rows = S.load_rows()
     ids = part_rows(args, solver, model, index, rows)
-    lists = [Path(args.out) / "runs.jsonl"] + ([Path(args.ledger)] if getattr(args, "ledger", None) else [])
     events = read_runs(lists)
     mine = out_id(args.out)
     before = [e for e in events if e["event"] == "written" and e["model"] == model and set(e["rows"]) & set(ids)]
@@ -522,6 +534,10 @@ def machine_of(text):
 def merge(args):
     """copy the records of several output directories into one.  Refused: two different files of one name, and records
     of one solver made with different solver sources.  Nothing is copied then."""
+    ledger = ledger_of(args.ledger)
+    busy = [x for d in args.sources for x in running_parts(d)]
+    if busy:
+        raise SystemExit(f"refused: parts are still running: {', '.join(busy)}")
     files, hashes = {}, {}
     for directory in [*args.sources, args.out]:
         for path in sorted((Path(directory) / "records").glob("*.json")):
@@ -536,7 +552,7 @@ def merge(args):
         raise SystemExit("refused: no records found")
     target = Path(args.out) / "records"
     target.mkdir(parents=True, exist_ok=True)
-    for listed in [Path(args.out) / "runs.jsonl"] + ([Path(args.ledger)] if args.ledger else []):
+    for listed in [Path(args.out) / "runs.jsonl", ledger]:
         have = {json.dumps(e, sort_keys=True) for e in read_runs([listed])}
         for event in read_runs([Path(d) / "runs.jsonl" for d in args.sources]):
             if json.dumps(event, sort_keys=True) not in have:
@@ -561,7 +577,7 @@ def run_shard(args):
             continue
         cmd = [sys.executable, str(Path(__file__).resolve()), "part", "--model", model, "--solver", solver,
                "--index", str(index), "--out", args.out, "--wall-root", args.wall_root, "--free-root",
-               args.free_root, "--run-rows", "--ledger", args.ledger or ""] + repeat_args(args)
+               args.free_root, "--run-rows", "--ledger", args.ledger] + repeat_args(args)
         code = subprocess.run(cmd).returncode
         print(f"{model} {solver} {index:03d}: {'written' if code == 0 else f'FAILED ({code})'}", flush=True)
         if code:
@@ -596,14 +612,14 @@ def start(args):
     if not 1 <= args.jobs <= MAX_JOBS:
         raise SystemExit(f"--jobs 1 to {MAX_JOBS}")
     out = Path(args.out).resolve()
+    ledger = ledger_of(args.ledger).resolve()
     print(f"run {out_id(out)} ({out})")
     for k in range(1, args.jobs + 1):
         name, log = shard_log(args, out, k)
         cmd = [str(ROOT / "tools" / "run_resumable.sh"), str(name), str(log),
                str(out / "records" / "*.json"), "--", sys.executable, str(Path(__file__).resolve()), "shard",
                "--shard", f"{k}/{args.jobs}", "--out", str(out), "--wall-root", str(Path(args.wall_root).resolve()),
-               "--free-root", str(Path(args.free_root).resolve()), "--machine", args.machine, "--ledger",
-               str(Path(args.ledger).resolve()) if args.ledger else "",
+               "--free-root", str(Path(args.free_root).resolve()), "--machine", args.machine, "--ledger", str(ledger),
                "--run-rows"] + (["--v1"] if args.v1 else []) + (["--wall-only"] if args.wall_only else []) \
             + repeat_args(args)
         subprocess.run(cmd, cwd=ROOT, check=True)
@@ -669,6 +685,11 @@ def main(argv=None):
             print(f"{solver} {i:03d}: {' '.join(ids)}")
         print(f"{len(parts)} cases x {len(MODELS)} models = {len(parts) * len(MODELS)} parts")
         return 0
+    if args.command in ("merge", "start", "shard", "part"):
+        try:
+            ledger_of(args.ledger)
+        except AdapterError as e:
+            raise SystemExit(f"refused: {e}") from None
     if args.command == "merge":
         return merge(args)
     if args.sources:
