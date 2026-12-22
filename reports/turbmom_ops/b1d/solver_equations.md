@@ -152,6 +152,12 @@ The iteration measures its step after clipping it. A clip changes a value by at 
 pass the convergence test only at a k or nu~ node below about 1e-13 of the field's maximum. The residual itself is not
 tested by the solver; `newton_correction` is the check (SPEC section 4). Its Jacobian is by central differences: at a
 limiter's switch one-sided differences overstate the correction (`turbmom_b1d_solver_central.log`: 1.4e-5 and 3.8e-5
-against 1.4e-7 and 1.6e-7). The states flagged with one-sided differences were all one off-row case (`rough_trans` 8, SST,
-3200 intervals) from two starts, two of the four being its smooth-wall solve.
+against 1.4e-7 and 1.6e-7). Above 1e-5 with one-sided differences: the four states the residual check flagged (all one
+off-row case, `rough_trans` 8, SST, 3200 intervals, from two starts, two of them its smooth-wall solve) and, in
+`turbmom_b1d_solver_central.log`, the SST channel at Re_tau 514 and 887 on 3200 intervals. All are below 2e-6 with central
+differences.
+
+One limit of the held test: if H and Re_theta of a sink record are accepted on different grids and a check solve fails on
+a grid after the first of them, the ambient sequence is solved again, and the earlier ambient solves are no longer in the
+test. The row's `failed_checks` line shows that this happened.
 
