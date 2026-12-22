@@ -1,0 +1,12 @@
+Launder-Sharma free shear, mixing layer r = 0.3 [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff; src/turbmom/b1d_ke_free.py sha256:00229000a4a43867]
+status turbulent  S 0.07075746
+start 1: status turbulent  S 0.07075746
+  ambient levels j, S: 0 0.07073939  1 0.07073916
+  domain factor, S: 1 0.07073916  2 0.07073916
+  pair [400, 800] [0.0707392, 0.0707575]  tighter 0.07075746
+  finer [400, 800, 1600, 3200] [0.0707392, 0.0707575, 0.0707615, 0.0707625]  labels []
+start 10: status turbulent  S 0.07075746
+  ambient levels j, S: 0 0.07073939  1 0.07073916
+  domain factor, S: 1 0.07073916  2 0.07073916
+  pair [400, 800] [0.0707392, 0.0707575]  tighter 0.07075746
+  finer [400, 800, 1600, 3200] [0.0707392, 0.0707575, 0.0707615, 0.0707625]  labels []

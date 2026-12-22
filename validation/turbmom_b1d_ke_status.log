@@ -1,0 +1,28 @@
+Launder-Sharma statuses on the verification cases [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:eec10a8ed727ea68]
+case                   quantity        status              value  grids        finest (value)        held-row correction  labels
+channel                Ub_plus         turbulent        20.15375  [800, 1600]   3200 20.15441        3.8e-08   
+pipe                   Ub_plus         turbulent        20.60829  [800, 1600]   3200 20.609          3.6e-08   
+pipe                   lambda          turbulent      0.01883546  [1600, 3200]  3200 0.01883546      3.3e-08   
+pipe_high              Ub_plus         turbulent        28.06275  [800, 1600]   3200 28.06411        4.3e-08   
+pipe_high              lambda          turbulent      0.01015752  [1600, 3200]  3200 0.01015752      4.0e-08   
+open_channel           Ub_plus         turbulent        21.73867  [800, 1600]   3200 21.73935        3.9e-08   
+couette                Cf              turbulent     0.004093886  [1600, 3200]  3200 0.004093886     2.7e-08   
+annulus                Cf_inner        turbulent     0.007216164  [1600, 3200]  3200 0.007216164     3.3e-08   
+annulus                Cf_outer        turbulent     0.006282704  [1600, 3200]  3200 0.006282704     3.3e-08   
+cp_kkh                 Retau_fixed     turbulent        140.9551  [400, 800]    3200 140.9505        4.0e-08   
+cp_kkh                 Retau_moving    turbulent        65.82317  [800, 1600]   3200 65.82513        4.0e-08   
+cp_flowrate            Retau_fixed     turbulent        164.8331  [800, 1600]   3200 164.8258        1.7e-08   
+cp_flowrate            Retau_moving    turbulent        77.12181  [800, 1600]   3200 77.11942        1.7e-08   
+cp_cpqs                Retau_fpg       turbulent        667.0712  [800, 1600]   3200 667.0541        3.6e-08   
+cp_cheng               Retau_top       turbulent        346.4999  [1600, 3200]  3200 346.4999        4.0e-08   
+rotating_channel       Retau_unstable  turbulent        957.5652  [800, 1600]   3200 957.5365        4.4e-08   
+rotating_channel       Retau_stable    turbulent        957.5652  [800, 1600]   3200 957.5365        4.4e-08   
+rotating_pipe          lambda          turbulent      0.01956192  [1600, 3200]  3200 0.01956192      4.2e-08   
+curved_channel         Cf_convex       turbulent      0.00439536  [1600, 3200]  3200 0.00439536      3.8e-08   
+curved_channel         Cf_concave      turbulent     0.005396425  [1600, 3200]  3200 0.005396425     3.8e-08   
+injection              Cf_blown        turbulent     0.004976356  [3200, 6400]  6400 0.004976356     2.7e-08   
+injection              Cf_suction      turbulent     0.009432579  [800, 1600]   6400 0.009431989     2.7e-08   
+compressible_channel   Cf              turbulent     0.007581619  [800, 1600]   3200 0.007581374     4.2e-08   
+compressible_pipe      Cf              turbulent     0.009674051  [800, 1600]   3200 0.009673766     4.3e-08   
+sink                   Re_theta        turbulent        441.1955  [1600, 3200]  3200 441.1955        3.5e-09   
+sink                   H               turbulent        1.559042  [800, 1600]   3200 1.559097        2.2e-08   

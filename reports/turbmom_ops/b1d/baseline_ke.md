@@ -132,3 +132,19 @@ so they are pointers, not findings.
 
 The wall-bounded and free-shear rows and their targets are printed in this repository, and this page was written with
 access to them. Nothing above was chosen by a result: no solve of this model had been made when it was committed.
+
+## 10. Numerical choices made while solving (added after sections 1-9 were committed)
+
+None was chosen by distance from a target; no scored row has been solved. Code: `src/turbmom/b1d_ke.py`,
+`b1d_ke_free.py`. The frozen solver files are not edited.
+
+| Choice | Why | Effect |
+|---|---|---|
+| `mu_t = 0` imposed at wall nodes | it is exactly zero there; without it a difference quotient in the wall's `k` (at `eps = 0`) enters the Jacobian as an enormous `mu_t` | none on a solution |
+| Jacobian by central differences (frozen iteration: one-sided) | `E` goes as `u''^2` and the system is ill-conditioned: with one-sided quotients Newton left a good state and diverged on 400 intervals | path only |
+| sink flow: steps of `k`, `eps` in that Jacobian relative to each node's value | both fall by many decades in the free stream | path only |
+| sink flow: own time march (all unknowns together, real time derivative) | the frozen march, which splits momentum from turbulence and leaves positive sources explicit, did not reach a solution | path only |
+| sink flow: `omega = eps/(Cmu k)` decays to `b1d.SINK_OMEGA_FLOOR` (1e-7 U_e/L), not to zero: `eps` equation `- 4 f eps + 2 f Cmu k floor` | SPEC section 4's floor, written for `eps` | changes the equations; size in `validation/turbmom_b1d_ke_sinkfloor.log` |
+| sink flow: `k` decays to 1e-12 U_e^2: `k` equation `- 2 f (k - 1e-12)` | without it `k` and `eps` run to zero together and no relative change settles. **New for this model** | changes the equations; size in the same log |
+
+Free shear: no change of equations. `eps` is held in the slot the frozen code uses for `omega`.

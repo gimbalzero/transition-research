@@ -1,0 +1,51 @@
+Launder-Sharma manufactured solutions: max error / max field, units of 1e-4, at n = 100 200 400 800; order 400->800 [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:eec10a8ed727ea68]
+planar low                 u       0.029     0.007     0.002     0.000  order  2.00 PASS
+planar low                 k       1.367     0.342     0.085     0.021  order  2.00 PASS
+planar low                 p       0.770     0.193     0.048     0.012  order  2.00 PASS
+annulus low                u       0.068     0.017     0.004     0.001  order  2.00 PASS
+annulus low                k       1.667     0.417     0.104     0.026  order  2.00 PASS
+annulus low                p       0.884     0.221     0.055     0.014  order  2.00 PASS
+pipe axis low              u       0.101     0.025     0.006     0.002  order  2.00 PASS
+pipe axis low              k       0.264     0.066     0.016     0.004  order  2.00 PASS
+pipe axis low              p       0.115     0.029     0.007     0.002  order  2.00 PASS
+azimuthal low              w       0.037     0.009     0.002     0.001  order  2.00 PASS
+azimuthal low              k       1.666     0.417     0.104     0.026  order  2.00 PASS
+azimuthal low              p       0.884     0.221     0.055     0.014  order  2.00 PASS
+swirling pipe low          u       0.101     0.025     0.006     0.002  order  2.00 PASS
+swirling pipe low          w       0.712     0.179     0.045     0.011  order  2.00 PASS
+swirling pipe low          k       0.264     0.066     0.016     0.004  order  2.00 PASS
+swirling pipe low          p       0.115     0.029     0.007     0.002  order  2.00 PASS
+planar high                u       0.065     0.016     0.004     0.001  order  2.00 PASS
+planar high                k       1.382     0.345     0.086     0.022  order  2.00 PASS
+planar high                p       0.778     0.195     0.049     0.012  order  2.00 PASS
+annulus high               u       0.136     0.034     0.008     0.002  order  2.00 PASS
+annulus high               k       1.685     0.421     0.105     0.026  order  2.00 PASS
+annulus high               p       0.894     0.224     0.056     0.014  order  2.00 PASS
+pipe axis high             u       0.293     0.073     0.018     0.005  order  2.00 PASS
+pipe axis high             k       0.262     0.066     0.016     0.004  order  2.00 PASS
+pipe axis high             p       0.115     0.029     0.007     0.002  order  2.00 PASS
+azimuthal high             w       0.077     0.019     0.005     0.001  order  2.00 PASS
+azimuthal high             k       1.665     0.416     0.104     0.026  order  2.00 PASS
+azimuthal high             p       0.884     0.221     0.055     0.014  order  2.00 PASS
+swirling pipe high         u       0.293     0.073     0.018     0.005  order  2.00 PASS
+swirling pipe high         w       0.712     0.179     0.045     0.011  order  2.00 PASS
+swirling pipe high         k       0.262     0.066     0.016     0.004  order  2.00 PASS
+swirling pipe high         p       0.114     0.029     0.007     0.002  order  2.00 PASS
+couette centre             u       0.092     0.023     0.006     0.001  order  2.00 PASS
+couette centre             k       0.107     0.027     0.007     0.002  order  2.00 PASS
+couette centre             p       0.061     0.015     0.004     0.001  order  2.00 PASS
+transpiration              u       0.122     0.030     0.008     0.002  order  2.00 PASS
+transpiration              k       3.191     0.798     0.199     0.050  order  2.00 PASS
+transpiration              p       1.395     0.349     0.087     0.022  order  2.00 PASS
+compressible planar        u       0.044     0.011     0.003     0.001  order  2.00 PASS
+compressible planar        th      0.054     0.014     0.003     0.001  order  2.00 PASS
+compressible planar        k       1.574     0.394     0.099     0.025  order  2.00 PASS
+compressible planar        p       0.900     0.225     0.056     0.014  order  2.00 PASS
+compressible cylindrical   u       0.086     0.022     0.005     0.001  order  2.00 PASS
+compressible cylindrical   th      0.071     0.018     0.004     0.001  order  2.00 PASS
+compressible cylindrical   k       1.928     0.482     0.121     0.030  order  2.00 PASS
+compressible cylindrical   p       1.048     0.262     0.066     0.016  order  2.00 PASS
+similarity (sink)          u       0.007     0.002     0.000     0.000  order  2.00 PASS
+similarity (sink)          k       0.832     0.208     0.052     0.013  order  2.00 PASS
+similarity (sink)          p       0.464     0.116     0.029     0.007  order  2.00 PASS
+failed: 0

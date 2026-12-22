@@ -1,0 +1,18 @@
+Launder-Sharma: published channel solution (off-row) and the E form in r [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:eec10a8ed727ea68]
+channel Re_tau 300  n   200  Ub+ 18.115099  Re_b 10869.1
+channel Re_tau 300  n   400  Ub+ 18.145071  Re_b 10887.0
+channel Re_tau 300  n   800  Ub+ 18.152634  Re_b 10891.6
+channel Re_tau 300  n  1600  Ub+ 18.154531  Re_b 10892.7
+channel Re_tau 300  n  3200  Ub+ 18.155005  Re_b 10893.0
+channel Re_tau 300  limit (second order) Ub+ 18.155164  Re_b 10893.1
+Hunsaker et al. 401 nodes Re_b 10889: difference of ours at the limit +0.038 %
+E form pipe               Ub_plus     normal 20.60548  tensor 20.60779  difference +0.0112 %
+E form pipe               lambda      normal 0.01884189  tensor 0.01883767  difference -0.0224 %
+E form pipe_high          Ub_plus     normal 28.05735  tensor 28.05744  difference +0.0003 %
+E form pipe_high          lambda      normal 0.01016241  tensor 0.01016234  difference -0.0006 %
+E form annulus            Cf_inner    normal 0.0072196  tensor 0.0072085  difference -0.1538 %
+E form annulus            Cf_outer    normal 0.006285839  tensor 0.006283777  difference -0.0328 %
+E form rotating_pipe      lambda      normal 0.01956854  tensor 0.01956322  difference -0.0272 %
+E form curved_channel     Cf_convex   normal 0.004398537  tensor 0.004398489  difference -0.0011 %
+E form curved_channel     Cf_concave  normal 0.005400325  tensor 0.005400265  difference -0.0011 %
+E form compressible_pipe  Cf          normal 0.009675189  tensor 0.009646451  difference -0.2970 %
