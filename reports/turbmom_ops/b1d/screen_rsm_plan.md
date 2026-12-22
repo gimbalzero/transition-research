@@ -16,6 +16,8 @@ No point is a benchmark row. The injection/suction flow is not touched.
 rotating channel relaminarises too early from Ro 0.45 on; the rotating pipe loses too much friction from N 1 on; Couette
 C_f 3-15% low, because the large rolls are not in a 1-D mean closure.
 
+"Friction" is the wall stress (C_f, λ, or u_τ²); every wall counts by itself.
+
 **Lines, fixed now.** Mild points: Ro 0.15; r_c/H 40.5 and 20; N 0.25 and 0.5.
 - *Keep the foundation* if at least 3 of the 4 flows are inside: friction within 5% on every mild point of the first three;
   Couette within 5%.
