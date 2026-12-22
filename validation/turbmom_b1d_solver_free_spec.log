@@ -3,26 +3,26 @@ plane_jet   sa  turbulent   between starts 1.0e-15
     start 1 turbulent: ambient 1: 2.5e-05, domain x2: 2.2e-16, grid n=800: 3.2e-04, grid n=1600: 8.9e-05, tolerance /10: 0.0e+00
     start 2 turbulent: ambient 1: 2.5e-05, domain x2: 2.2e-16, grid n=800: 3.2e-04, grid n=1600: 8.9e-05, tolerance /10: 2.2e-16
 plane_jet   kw  unconverged
-    start 1 unconverged (ambient level 1 did not converge)
-    start 2 unconverged (ambient level 1 did not converge)
+    start 1 unconverged (iteration tolerance (step 3)): ambient 1: 9.9e-05, domain x2: 3.4e-07, grid n=800: 6.9e-04, grid n=1600: 7.0e-05
+    start 2 turbulent: ambient 1: 2.1e-04, ambient 2: 6.4e-03, ambient 3: 3.0e-05, domain x2: 1.7e-10, grid n=800: 1.3e-04, tolerance /10: 7.3e-11
 plane_jet   sst unconverged
-    start 1 unconverged (level 0 did not converge)
+    start 1 turbulent: ambient 1: 7.3e-06, domain x2: 1.7e-09, grid n=800: 1.1e-04, tolerance /10: 7.8e-16
     start 2 unconverged (level 0 did not converge)
 round_jet   sa  turbulent   between starts 6.7e-16
     start 1 turbulent: ambient 1: 4.6e-05, domain x2: 0.0e+00, grid n=800: 3.5e-04, grid n=1600: 9.6e-05, tolerance /10: 0.0e+00
     start 2 turbulent: ambient 1: 4.6e-05, domain x2: 0.0e+00, grid n=800: 3.5e-04, grid n=1600: 9.6e-05, tolerance /10: 2.0e-15
 round_jet   kw  unconverged
-    start 1 unconverged (level 0 did not converge)
-    start 2 unconverged (level 0 did not converge)
+    start 1 unconverged (ambient level 3 did not converge): ambient 1: 1.5e-03, ambient 2: 1.5e-02
+    start 2 unconverged (ambient level 3 did not converge): ambient 1: 1.5e-03, ambient 2: 1.5e-02
 round_jet   sst unconverged
-    start 1 unconverged (level 0 did not converge)
+    start 1 turbulent: ambient 1: 4.5e-06, domain x2: 5.2e-09, grid n=800: 1.3e-04, tolerance /10: 2.2e-16
     start 2 unconverged (level 0 did not converge)
 plane_wake  sa  turbulent   between starts 3.8e-15
     start 1 turbulent: ambient 1: 5.7e-05, domain x2: 4.4e-16, grid n=800: 4.9e-04, grid n=1600: 1.5e-04, tolerance /10: 1.3e-15
     start 2 turbulent: ambient 1: 5.7e-05, domain x2: 1.1e-16, grid n=800: 4.9e-04, grid n=1600: 1.5e-04, tolerance /10: 4.2e-15
-plane_wake  kw  unconverged
-    start 1 unconverged (ambient level 1 did not converge)
-    start 2 unconverged (ambient level 1 did not converge)
+plane_wake  kw  turbulent   between starts 1.8e-04
+    start 1 turbulent: ambient 1: 1.5e-01, ambient 2: 5.7e-03, ambient 3: 1.5e-02, ambient 4: 9.4e-05, domain x2: 4.8e-05, grid n=800: 2.1e-04, grid n=1600: 6.7e-05, tolerance /10: 1.1e-07
+    start 2 turbulent: ambient 1: 1.5e-01, ambient 2: 5.7e-03, ambient 3: 1.5e-02, ambient 4: 1.4e-04, domain x2: 1.2e-06, grid n=800: 1.4e-04, tolerance /10: 1.2e-12
 plane_wake  sst turbulent   between starts 1.8e-15
     start 1 turbulent: ambient 1: 2.2e-04, ambient 2: 6.7e-06, domain x2: 1.4e-06, grid n=800: 2.8e-05, tolerance /10: 4.4e-16
     start 2 turbulent: ambient 1: 2.2e-04, ambient 2: 6.7e-06, domain x2: 1.4e-06, grid n=800: 2.8e-05, tolerance /10: 4.4e-16
@@ -39,16 +39,16 @@ mixing_r0   sa  turbulent   between starts 2.2e-15
     start 1 turbulent: ambient 1: 2.4e-05, domain x2: 2.6e-08, grid n=800: 3.4e-04, grid n=1600: 1.2e-04, tolerance /10: 5.8e-15
     start 2 turbulent: ambient 1: 2.4e-05, domain x2: 2.6e-08, grid n=800: 3.4e-04, grid n=1600: 1.2e-04, tolerance /10: 7.1e-15
 mixing_r0   kw  unconverged
-    start 1 unconverged (ambient level 4 did not converge): ambient 1: 1.4e-02, ambient 2: 1.2e-03, ambient 3: 2.9e-03
+    start 1 unconverged (iteration did not converge on a finer grid): ambient 1: 1.4e-02, ambient 2: 1.2e-03, ambient 3: 2.9e-03, ambient 4: 1.1e-05, domain x2: 8.4e-07, grid n=800: 2.0e-03, grid n=1600: 6.0e-04
     start 2 unconverged (iteration did not converge on a finer grid): ambient 1: 1.4e-02, ambient 2: 1.2e-03, ambient 3: 2.9e-03, ambient 4: 1.1e-05, domain x2: 8.4e-07, grid n=800: 2.0e-03, grid n=1600: 6.0e-04
 mixing_r0   sst unconverged
     start 1 unconverged (level 0 did not converge)
-    start 2 unconverged (level 0 did not converge)
+    start 2 turbulent: ambient 1: 4.3e-05, domain x2: 3.0e-06, grid n=800: 3.6e-04, grid n=1600: 1.2e-04, tolerance /10: 1.8e-15
 mixing_r06  sa  turbulent   between starts 4.9e-15
     start 1 turbulent: ambient 1: 5.1e-06, domain x2: 2.7e-07, grid n=800: 2.1e-04, grid n=1600: 5.8e-05, tolerance /10: 7.8e-15
     start 2 turbulent: ambient 1: 5.1e-06, domain x2: 2.7e-07, grid n=800: 2.1e-04, grid n=1600: 5.8e-05, tolerance /10: 2.2e-15
 mixing_r06  kw  unconverged
-    start 1 unconverged (ambient level 1 did not converge)
+    start 1 unconverged (iteration did not converge on a finer grid): ambient 1: 8.2e-03, ambient 2: 5.4e-03, ambient 3: 7.6e-05, domain x2: 4.0e-06, grid n=800: 4.2e-04
     start 2 unconverged (iteration did not converge on a finer grid): ambient 1: 9.9e-03, ambient 2: 3.4e-03, ambient 3: 3.3e-04, ambient 4: 5.9e-05, domain x2: 9.0e-07
 mixing_r06  sst turbulent   between starts 1.2e-15
     start 1 turbulent: ambient 1: 2.8e-05, domain x2: 1.6e-06, grid n=800: 3.2e-04, grid n=1600: 1.0e-04, tolerance /10: 2.4e-15
@@ -57,7 +57,7 @@ mixing_r09  sa  turbulent   between starts 4.2e-15
     start 1 turbulent: ambient 1: 5.0e-06, domain x2: 2.7e-07, grid n=800: 1.7e-04, tolerance /10: 2.5e-14
     start 2 turbulent: ambient 1: 5.0e-06, domain x2: 2.7e-07, grid n=800: 1.7e-04, tolerance /10: 9.2e-15
 mixing_r09  kw  unconverged
-    start 1 unconverged (level 0 did not converge)
+    start 1 unconverged (iteration did not converge on a finer grid): ambient 1: 7.4e-03, ambient 2: 5.3e-03, ambient 3: 6.9e-05, domain x2: 3.2e-06, grid n=800: 3.5e-04
     start 2 unconverged (iteration did not converge on a finer grid): ambient 1: 7.4e-03, ambient 2: 5.3e-03, ambient 3: 6.9e-05, domain x2: 3.2e-06, grid n=800: 3.5e-04
 mixing_r09  sst turbulent   between starts 2.9e-15
     start 1 turbulent: ambient 1: 2.6e-05, domain x2: 1.4e-06, grid n=800: 2.9e-04, grid n=1600: 9.4e-05, tolerance /10: 2.2e-15
