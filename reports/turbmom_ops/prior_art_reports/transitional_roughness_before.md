@@ -307,3 +307,24 @@ No repository files changed.
 
 
 Note (coordinator): the "Failure" sentence above describes a fixed shift k_s/30, not D90 revision 2, which solves for the shift at each k_s+ ([judge](../judge/D90r1_derivation.md), last part). Not to be quoted against it.
+
+
+---
+
+PRIOR-ART REPORT  stage=BEFORE  item=Nikuradse's pipe diameter
+
+**The text does not say.** TM 1292 p.6 (read at first hand): "The diameters of the pipe were determined from the weight of the water which could be contained in the pipe with closed ends and from the length of the pipe." This precedes the roughening section. p.7 ("After the treatment just described the pipes were ready to be measured") does not mention diameter. German original: not found openly.
+
+**Listed d (Tables 2-7) imply after sanding** (my inference):
+- k = 0.1, 0.2, 0.4, 0.8, 1.6 mm: d = 9.94, 9.94, 9.92, 9.80, 9.64 cm
+- k = 0.1, 0.8, 1.6 mm: d = 4.94, 4.87, 4.82 cm
+- k = 0.1, 0.2, 0.4, 0.8 mm: d = 2.474, 2.434, 2.434, 2.412 cm
+
+d falls as grains coarsen, by about 0.8-2 times the change in k. Bare-tube tolerances could contribute.
+
+**Secondary:** Kandlikar 2005 (Bull. Pol. Acad. Sci. 53(4), p.344, https://journals.pan.pl/Content/111787) says "the base diameter of the pipe before the lacquer or the sand grains were applied", citing no passage; the tables argue against it. Schlichting, Jiménez, Zagarola/Allen/Shockling: not checked.
+
+Scan read: https://boulderschool.yale.edu/sites/default/files/files/Nikuradse%20Laws%20of%20Flow%20in%20Rough%20Pipes%201933.pdf
+
+
+Note (coordinator): no row, target or limit is changed. The question is open in print: the text is silent, the tables point to a diameter measured after sanding, one secondary source says before without a passage. It goes into the paper as an uncertainty of the sand-roughened pipe rows for every model; the German original (VDI-Forschungsheft 361) is wanted.
