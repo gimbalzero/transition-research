@@ -10,7 +10,7 @@ import sys
 import numpy as np
 from numpy.polynomial import legendre as leg
 
-from turbmom_b1d_solver_common import ROOT, both_starts
+from turbmom_b1d_solver_common import ROOT, both_starts, solver_tag
 from turbmom import b1d_second as second
 
 CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_sweep_cases.json").read_text())["flows"]
@@ -120,7 +120,7 @@ def job(flow, index, model):
 
 
 def main(title, flows, indices=range(12)):
-    print(f"B1D off-row sweep, {title}: per solve and start, first code against second code; diff in units of 0.1 %")
+    print(f"B1D off-row sweep, {title}: per solve and start, first code against second code; diff in units of 0.1 %" + solver_tag("b1d", "b1d_second"))
     total = dict(PASS=0, FAIL=0, NOREF=0)
     for flow in flows:
         for index in indices:

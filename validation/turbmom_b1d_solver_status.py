@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import numpy as np  # noqa: E402
 
 from turbmom import b1d  # noqa: E402
-from turbmom_b1d_solver_common import both_starts, state_of  # noqa: E402
+from turbmom_b1d_solver_common import both_starts, solver_tag, state_of  # noqa: E402
 
 CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_cases.json").read_text())["cases"]
 
@@ -32,6 +32,7 @@ def job(args):
 def main():
     jobs = [(n, m, False) for n in CASES for m in b1d.MODELS]
     jobs += [(n, m, True) for n in ("rotating_channel", "rotating_pipe") for m in b1d.MODELS]
+    print("B1D statuses on the verification cases" + solver_tag())
     with Pool(3) as pool:
         for (name, model, inertial), res in zip(jobs, pool.imap(job, jobs, chunksize=1)):
             key = f"{name}{' (inertial side)' if inertial else ''}/{model}"

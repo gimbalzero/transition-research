@@ -15,6 +15,7 @@ from scipy.optimize import brentq
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d  # noqa: E402
+from turbmom_b1d_solver_common import solver_tag  # noqa: E402
 
 N = 400
 CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_cases.json").read_text())["cases"]
@@ -136,7 +137,7 @@ def computed(c, inertial):
 
 
 def main():
-    print(f"B1D laminar exact solutions, n = {N}; err in units of 1e-4 (pass <= 1.000)")
+    print(f"B1D laminar exact solutions, n = {N}; err in units of 1e-4 (pass <= 1.000)" + solver_tag())
     todo = [(n, c, False) for n, c in CASES.items()]
     todo += [(n + " (inertial side)", c, True) for n, c in CASES.items() if n in ("rotating_channel", "rotating_pipe")]
     bad = 0

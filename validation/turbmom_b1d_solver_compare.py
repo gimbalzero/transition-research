@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import numpy as np  # noqa: E402
 
 from turbmom import b1d_second as second  # noqa: E402
-from turbmom_b1d_solver_common import both_starts  # noqa: E402
+from turbmom_b1d_solver_common import both_starts, solver_tag  # noqa: E402
 from turbmom import b1d  # noqa: E402
 
 CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_cases.json").read_text())["cases"]
@@ -43,7 +43,7 @@ def job(args):
 def main():
     jobs = [(n, m, False) for n in CASES for m in b1d.MODELS]
     jobs += [(n, m, True) for n in ("rotating_channel", "rotating_pipe") for m in b1d.MODELS]
-    print("B1D solver (first) against the second code; diff in units of 0.1 % (pass <= 1.000)")
+    print("B1D solver (first) against the second code; diff in units of 0.1 % (pass <= 1.000)" + solver_tag("b1d", "b1d_second"))
     count = dict(PASS=0, FAIL=0, unsettled=0)
     with Pool(3) as pool:
         for (name, model, inertial), (a_ok, b_ok, a, b) in zip(jobs, pool.imap(job, jobs, chunksize=1)):

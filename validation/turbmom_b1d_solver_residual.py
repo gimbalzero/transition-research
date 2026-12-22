@@ -20,7 +20,7 @@ import numpy as np
 import scipy.sparse as sp
 from scipy.sparse.linalg import splu
 
-from turbmom_b1d_solver_common import ROOT
+from turbmom_b1d_solver_common import ROOT, solver_tag
 from turbmom import b1d
 
 FLAG = 1e-5
@@ -124,7 +124,7 @@ def main():
     flows = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_sweep_cases.json").read_text())["flows"]
     only = sys.argv[1:] or list(PICK)
     jobs = [(f, i, m, flows[f][i]) for f in only for i in PICK[f] for m in ("sa", "kw", "sst")]
-    print("B1D accepted states: largest node-wise test values over all unknowns and nodes (see the script)")
+    print("B1D accepted states: largest node-wise test values over all unknowns and nodes (see the script)" + solver_tag())
     flagged = total = 0
     with Pool(1) as pool:
         for lines in pool.imap(job, jobs, chunksize=1):

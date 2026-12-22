@@ -14,6 +14,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d  # noqa: E402
+from turbmom_b1d_solver_common import solver_tag  # noqa: E402
 
 H = 1e-3
 
@@ -259,7 +260,7 @@ def rough_cases():
 
 def main():
     ns = (100, 200, 400, 800)
-    print("B1D manufactured solutions: max error / max field, units of 1e-4, at n = 100 200 400 800; order 400->800")
+    print("B1D manufactured solutions: max error / max field, units of 1e-4, at n = 100 200 400 800; order 400->800" + solver_tag())
     bad = 0
     for name, su, kind, level in list(cases()) + list(rough_cases()):
         f = fields(kind, su.x0, su.x1, level)

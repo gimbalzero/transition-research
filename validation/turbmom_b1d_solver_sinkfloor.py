@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import numpy as np  # noqa: E402
 
 from turbmom import b1d  # noqa: E402
-from turbmom_b1d_solver_common import both_starts, state_of  # noqa: E402
+from turbmom_b1d_solver_common import both_starts, state_of, solver_tag  # noqa: E402
 
 CASE = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_cases.json").read_text())["cases"]["sink"]
 FLOORS = (1e-7, 0.0, 1e-9, 1e-8, 1e-6, 1e-5, 1e-3)
@@ -33,7 +33,7 @@ def main():
     jobs = [(f, m) for m in ("kw", "sst") for f in FLOORS]
     with Pool(4) as pool:
         res = dict(zip(jobs, pool.map(job, jobs, chunksize=1)))
-    print("sink flow: omega floor, status, difference from the floor 1e-7 in units of 1e-4")
+    print("sink flow: omega floor, status, difference from the floor 1e-7 in units of 1e-4" + solver_tag())
     for floor, model in jobs:
         status, values = res[(floor, model)]
         ref = res[(1e-7, model)][1]

@@ -1,5 +1,6 @@
 """Shared by the B1D solver checks: run a case from both starts and let the scorer's own functions (tools/b1d_score.py)
 say what each start and each solve is.  There is one set of status rules, the scorer's."""
+import hashlib
 import sys
 from pathlib import Path
 
@@ -7,6 +8,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 import b1d_score as score  # noqa: E402
 from turbmom import b1d  # noqa: E402
+
+
+def solver_tag(*names):
+    """ " [solver <path> sha256:<64 hex>; ...]" for a log's first line: the solver files that made it, hashed."""
+    files = [f"src/turbmom/{n}.py" for n in names or ("b1d",)]
+    return " [solver " + "; ".join(f"{f} sha256:{hashlib.sha256((ROOT / f).read_bytes()).hexdigest()}"
+                                   for f in files) + "]"
 
 
 def check_row(case, quantity, value=1.0):
