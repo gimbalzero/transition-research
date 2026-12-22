@@ -202,3 +202,32 @@ nearest: Jimenez 2004 and Chung et al. 2021, ks alone does not fix transitional 
 difference: none (the particular cube-array instance was not found stated)
 would_change: nothing likely for the general claim; a narrower claim tying cube width to a named geometric law would need its own rating
 
+
+
+---
+
+**Rough/smooth search: no source confirmed to meet every requirement.** "Not found" means not found at shallow depth. Rows seen in the F5 benchmark: Nikuradse, Forooghi/Yang 2022, Thakkar, Busse, MacDonald, Chan. No candidate below is among them by name.
+
+| Source | Set-up, k_s, stresses | Access; read | Verdict |
+|---|---|---|---|
+| Flack, Schultz & Rose 2012 | Water channel, H=10 mm, AR 8, one 220-grit sandpaper wall; Re_H 5800-64000. k_s=206 um from Schultz & Myers 2003 boundary layer (k_s/h=0.041, h=H/2). k_s+ ≥60 at top Re (my smooth-wall-scale arithmetic); above 90 unconfirmed. Pressure drop only; smooth-wall stress assumed from smooth runs | [author copy](https://www.usna.edu/NAOE/_files/documents/Faculty/schultz/Flack,%20Schultz,%20Rose%20-%20Onset%20of%20Roughness,%202012.pdf); pp.1-4 | Independent k_s, but no two-wall split |
+| Hanjalić & Launder 1972 | One rough, one smooth; element size, AR, Re, method, k_s origin not read | Paywalled; landing page | Get the paper |
+| Burattini et al. 2008 | Experiment+DNS, square bars k/h=0.1, pitch 4k; rough-side Re_tau 300-1100. k_s, AR, stress method not found | Paywalled (repository returned 403); abstract page | k_s independence unshown |
+| Orlandi, Antonia & Leonardi 2010 | DNS, one rough wall, k/h=0.2, low Re; no independent k_s | [open](https://people.eng.unimelb.edu.au/imarusic/proceedings/17/058_Paper.pdf); pp.1-2 | Fails |
+| Kjellström & Hedberg 1966 | Annulus, rough inner, smooth outer | Not read | Unchecked |
+| Flack & Schultz 2023 | Both walls rough | Open; set-up pages | Excluded |
+| Zhang & Che 2010 | Grooves; no independent k_s | Open; pp.1-2 | Excluded |
+
+Warburton & Pirie and Kays & Leung: not found (I recall Kays & Leung being smooth; unverified).
+
+**Blindness:** a search summary showed me a stress-ratio figure for Hanjalić & Launder, and pages I opened showed friction/roughness-function plots. None is repeated here.
+
+**papers.md rows**
+
+| Flack2012 | Flack, K.A., Schultz, M.P. & Rose, W.B. (2012). The onset of roughness effects in the transitionally rough regime. Int. J. Heat Fluid Flow 35, 160-167 | 10.1016/j.ijheatfluidflow.2012.02.003 | rough/smooth search | wanted |
+| SchultzMyers2003 | Schultz, M.P. & Myers, A. (2003). Comparison of three roughness function determination methods. Exp. Fluids 35, 372-379 | 10.1007/s00348-003-0686-x | k_s source; not read | wanted |
+| Burattini2008 | Burattini, P., Leonardi, S., Orlandi, P. & Antonia, R.A. (2008). Comparison between experiments and direct numerical simulations in a channel flow with roughness on one wall. J. Fluid Mech. 600, 403-426 | 10.1017/S0022112008000657 | search | wanted |
+| Kjellstrom1966 | Kjellström, B. & Hedberg, S. (1966). On shear stress distributions for flow in smooth or partially rough annuli. AB Atomenergi AE-243 | no URL | search; not read | wanted |
+
+Hanjalic1972 is already registered; add title "Fully developed asymmetric flow in a plane channel", pages 301-335.
+
