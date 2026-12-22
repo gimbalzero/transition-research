@@ -73,3 +73,6 @@ comparison case per flow had passed; the judge's sweep against the second code f
   scatter: 12 of 133 of Nikuradse's fully rough values were wrong, and 18 were missing.
 - After an edit to the derivations file, diff it against main: a rewrite once landed in another, already judged entry.
 - Take timestamps from `date -u`, never from memory.
+- "The change is small" is not "the equation is solved": where k is smaller than the difference step, a solver stopped with an equation unsolved,
+  and the check that shared its Jacobian agreed. Every solver prints each equation's residual, evaluated directly, off the rows, before it is trusted.
+- A finding a helper must act on is sent with priority "next": ordinary messages wait for the end of its turn, once for 52 minutes.
