@@ -345,3 +345,7 @@ tokens identical everywhere) and `selfsimilar_r86` (about 67 min on 4 cores; run
     claim depends on it. All other lines agree.
   - `rkein_conv`: only the position X of a largest difference moves (650 to 120, 0.189% to 0.187%; and for S-A where the difference is
     0.0000%). The place of a maximum among near-equal small values is not a result; the three-level convergence reads the same.
+- **`r62_wakes`** (nightly 51029227217, pool 4, at d0b96cd; AMD EPYC runner). Full emulated run (54 min; 4 processes): every `+` line CI printed is reproduced exactly. What
+  differs: Result 54's similarity cells and shape line, all starred "stop test not met" on both classes (1.2063* to 0.1651* and so on), last digits of
+  the starred Result 53 and S-A cells, and k-ω's iteration count (174 to 182, same values). The verdict table is identical: Result 54, k-ω and S-A are
+  judged by the march, whose numbers agree. Class reference added (coordinator).
