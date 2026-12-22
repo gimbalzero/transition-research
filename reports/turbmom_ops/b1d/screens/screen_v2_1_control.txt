@@ -1,0 +1,11 @@
+self-test: two shears equal one turned shear: True
+self-test: A alone equals S alone, relabelled: True
+self-test: rotation alone leaves isotropic turbulence unchanged: True
+control, A = 0: F at a cut of 6 (S-RDT printed), at 24 (judge), and converged in horizon at three settings; |tz/rz|
+  N 0.25 cut 6: 0.969 (0.969)  cut 24: 0.990 (0.99)  converged: 0.990 0.990 0.990  horizon 27  |tz/rz| 0.288
+  N 0.5  cut 6: 0.974 (0.974)  cut 24: 1.040 (1.04)  converged: 1.040 1.040 1.040  horizon 27  |tz/rz| 0.620
+  N 1    cut 6: 1.147 (1.147)  cut 24: 1.538 (1.538)  converged: 1.538 1.538 1.538  horizon 40  |tz/rz| 1.346
+  N 2    cut 6: 1.655 (1.655)  cut 24: 3.644 (3.644)  converged: 3.799 3.798 3.799  horizon 61  |tz/rz| 2.197
+  N 4    cut 6: 1.217 (1.217)  cut 24: 3.015 (3.015)  converged: 4.427 4.422 4.427  horizon 137  |tz/rz| 2.389
+code check against both truncated sets: PASS
+converged within 2% at every N: True

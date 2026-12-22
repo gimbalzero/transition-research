@@ -1,0 +1,16 @@
+points across the half channel: 65, y+ 0.20 to 179.5
+Checks at y+ 30 to 125 (wall units; largest difference)
+  11: five parts minus total 0.00107; total is -0.0513 to -0.0084
+  12: five parts minus total 0.00248; total is +0.0553 to +0.0045
+  22: five parts minus total 0.00057; total is +0.0237 to +0.0040
+  33: five parts minus total 0.00080; total is +0.0276 to +0.0044
+  total      11 + 22 + 33: 0.00005
+  rapid      11 + 22 + 33: 0.00005
+  rapid_wall 11 + 22 + 33: 0.00004
+  slow       11 + 22 + 33: 0.00004
+  slow_wall  11 + 22 + 33: 0.00003
+  stokes     11 + 22 + 33: 0.00003
+  11: total over the held Re 186 simulation 0.90 to 0.93, median 0.92
+  12: total over the held Re 186 simulation 0.75 to 0.97, median 0.94
+  22: total over the held Re 186 simulation 0.88 to 0.92, median 0.91
+  33: total over the held Re 186 simulation 0.90 to 0.97, median 0.93

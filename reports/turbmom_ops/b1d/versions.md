@@ -33,7 +33,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 129.**
+**M so far: 171.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -59,12 +59,19 @@ already been touched by some version of our code (SPEC section 9).
 | 4 | 12-22 | published model's turning in the rotating pipe against simulated <u_θu_z>, S-PIPE-TZ; the inventor's line ([page](screen_pipe_turning.md)) | rotating pipe Re_b 5300, 19000 (not rows) | u_θu_z over u_ru_z | 0.04 to 0.08 of the model's: lead supported; after the fact, the chi remedy misses tz too |
 | 12 | 12-22 | which term fails in the rotating pipe, D-PIPE: dissipation from its exact identity, shear-stress coefficient, the published model's shear pair, ε equation ([report](../ideas/inventor/2026-12-22_stabilised_walls.md), [scripts](../ideas/inventor/2026-12-22_stabilised_scripts)); lines written first | rotating pipe simulations, Re_τ 500, 1140, 2000 (not row Reynolds numbers), N 0 to 4 | each against its value without rotation | the model's pressure-strain in the shear pair is named: 0.15 to 0.17 at N = 1 (allowed 0.67 to 1.5); ε equation marginal; u_θu_z is not in the data and is taken from the model |
 | 9 | 12-22 | the same, how much turning the data need (post hoc) | the same | factor on the turning terms | 0.47 to 0.66 at N 0.25, 0.34 to 0.39 at N 1, 0.02 to 0.06 at N 2 and 4: no constant factor |
-| 2 | 12-22 | linear rapid distortion as the cause, S-RDT; line first | the same | shear-stress coefficient | killed: 0.97 to 1.7 against 0.86 to 0.21 |
+| 2 | 12-22 | linear rapid distortion as the cause, S-RDT; line first | the same | shear-stress coefficient | failed for axial shear plus rotation, without the azimuthal shear, from an isotropic start with one rotation-blind lifetime: 0.97 to 1.7 against 0.86 to 0.21 (values not converged in the horizon; [ruling](../judge/v2_foundation_derivation.md)). The full linear operator is untested |
 | 2 | 12-22 | eddy elongation (structure dimensionality) as that factor, S-DIM; line first | linear sheared turbulence, against the pipe's factor | streamwise and spanwise factor | inside: 0.54 and 1.17. Covers the pipe only |
 | 1 | 12-22 | laminar limit (arithmetic; the whole rotating-channel table, row values included, was printed) | rotating channel Re_b 30000 | Re_τ | laminar only at Ro 2.4 and 2.7 |
 | 16 | 12-22 | rotating pipe with the simulated u_θu_z: what the pressure terms must do, and an extra loss rate equal to the Rayleigh frequency (post hoc) ([report](../ideas/inventor/2026-12-22_stabilised_walls_followup.md)) | rotating pipe, four Reynolds series | four quantities | the elongation factor is dead: it leaves u_θu_z 2 to 18 times too large; the rate fits u_zu_r up to N = 2 but not u_θu_z |
 | 4 | 12-22 | the same rate, unchanged; line first | curved channel Re_b 40000, convex side, r_c/H 40.5, 20, 10, 6 | required rate over predicted | killed: 0.82, 0.54, 0.32, 0.19 (allowed 0.5 to 1.5 at three of four) |
 | 6 | 12-22 | D90 rough-wall form, screen S1: does the outer part leave the input ΔU+ alone; line first ([page](../ideas/rough_wall.md)) | rough channel, six off-row (Re_τ, k_s+) cases; no flow data | ΔU+ over 0.2-0.3 against the input | failed by its line at (330, 22): -0.175 (allowed 0.10) |
+| 15 | 12-22 | full local linear operator with the azimuthal shear, isotropic start, one rotation-blind lifetime, S-V2-1; lines judged first ([result](screen_v2_1.md), [audit](../judge/v2_screen_result_audit.md)) | rotating pipe, Re_τ0 1140 series, N 0.25 to 4 (not row Reynolds numbers) | swirl exponent, stress ratio, u_θu_z | killed for this package: exponent 2.5 to 3.4 against 2.0 to 1.9, no root at N 2 and 4; stress ratio over data 0.84, 0.67, 0.36 |
+| 5 | 12-22 | the same without the azimuthal shear, converged (control) | the same | stress ratio | 0.99 to 4.43 against 0.86 to 0.21 |
+| 3 | 12-22 | second derivation, paper comparisons after seeing the numbers: dephasing over isotropic directions, swirl shear as the ordering number, aligned eddies ([page](https://github.com/gimbalzero/transition-research/blob/claude/b1d-v2-rival/reports/turbmom_ops/ideas/v2_rival.md)) | the same | extra loss rate, stress ratio | post hoc; none used to set anything |
+| 3 | 12-22 | two-point linear operator across the pipe, plain-pipe control of S-V2-3 only; the screen itself stays closed ([judge](../judge/v2_pipe_operator_audit.md)) | rotating pipe without rotation | stress coefficient | control only; no result for rotation |
+| 6 | 12-22 | renewed eddies, S-RENEW, frozen before the run ([judge](../judge/v2_renew_audit.md)) | rotating pipe, Re_τ0 500, 1140, 2000, simulated shears (not rows) | stress ratios L1 to L3, convex side L4 | failed by its frozen text at Re_τ0 500, N 1; no verdict at N 2; equal lives fail at N 1 |
+| 9 | 12-22 | exactly symmetric rapid term with a size-dependent pair, route A screen, lines first ([page](screen_route_a.md), [judge](../judge/v2_renew_audit.md)) | homogeneous shear, plain and rotating | plain shear, rotation range, pipe share, two laboratory sets | failed: range too narrow at both ends |
+| 1 | 12-22 | "the same rolls in both flows", paper estimate ([page](../ideas/v2_couette_bound.md)) | plane Couette against plane channel, Re_τ about 500, 950, 2000 | ww at equal y/h | can't be the whole explanation: Couette +0.8 u_τ² at y/h 0.1. |
 
 ## Owed before version 1
 
@@ -81,6 +88,15 @@ already been touched by some version of our code (SPEC section 9).
 
 - `goal.md` says the sealed set is read for each refitted version; the vault says it is opened once. The stricter one is
   followed here: once. `goal.md` was not edited.
+
+## Exposures
+
+- 2026-12-22: the session that derives version 2 printed a listing of row parameters that also held target values: the wall-stress ratios of
+  the injection/suction rows, Re_τ of rotating-channel and rotating-pipe rows, Couette-Poiseuille wall values. It used none and reported it
+  at once. That session therefore writes, chooses and checks nothing specific to the injection/suction flow; a session that has not seen the
+  values states that flow's form in any later version.
+- 2026-12-22: the session on moving walls saw the friction Reynolds numbers of the KKH and CPQS Couette-Poiseuille rows in data READMEs. It
+  used none and reported it. No constant, form or test line of its may be argued from those values.
 
 ## Final check
 

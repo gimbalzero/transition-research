@@ -1,0 +1,36 @@
+1. Couette minus channel at equal y/h, and the ww that equal local shear stress can't explain: ww_C - ww_P (uv_C/uv_P)
+   Couette 501, channel 550
+      y/h 0.10: uu +3.13 vv +0.09 ww +0.80; uu's share of the extra energy 78%; left over ww +0.60, vv -0.02
+      y/h 0.20: uu +3.68 vv +0.21 ww +0.87; uu's share of the extra energy 77%; left over ww +0.48, vv -0.06
+      y/h 0.30: uu +4.20 vv +0.29 ww +0.88; uu's share of the extra energy 78%; left over ww +0.30, vv -0.12
+      y/h 0.50: uu +4.83 vv +0.48 ww +0.92; uu's share of the extra energy 78%
+      y/h 0.95: uu +5.37 vv +0.80 ww +1.10; uu's share of the extra energy 74%
+   Couette 986, channel 950
+      y/h 0.10: uu +3.24 vv +0.11 ww +0.78; uu's share of the extra energy 78%; left over ww +0.57, vv -0.02
+      y/h 0.20: uu +4.00 vv +0.20 ww +0.85; uu's share of the extra energy 79%; left over ww +0.46, vv -0.07
+      y/h 0.30: uu +4.52 vv +0.29 ww +0.87; uu's share of the extra energy 80%; left over ww +0.30, vv -0.13
+      y/h 0.50: uu +5.06 vv +0.49 ww +0.93; uu's share of the extra energy 78%
+      y/h 0.95: uu +5.43 vv +0.85 ww +1.14; uu's share of the extra energy 73%
+   Couette 1976, channel 2000
+      y/h 0.10: uu +2.85 vv +0.12 ww +0.81; uu's share of the extra energy 75%; left over ww +0.59, vv -0.02
+      y/h 0.20: uu +3.48 vv +0.23 ww +0.90; uu's share of the extra energy 76%; left over ww +0.50, vv -0.06
+      y/h 0.30: uu +3.92 vv +0.33 ww +0.95; uu's share of the extra energy 75%; left over ww +0.36, vv -0.10
+      y/h 0.50: uu +4.39 vv +0.57 ww +1.05; uu's share of the extra energy 73%
+      y/h 0.95: uu +4.85 vv +0.94 ww +1.34; uu's share of the extra energy 68%
+
+2. Lift-up by prescribed, everlasting rolls (the longest-lived give the most stress per v^2). Channel's eddy viscosity in both flows: 0.080 at y/h 0.5, 0.076 in the core
+   Couette's measured gradient in the core 2.18: that viscosity carries 0.17 of the stress, so rolls must carry the rest if it is the same in both flows
+   v2: roll v^2 (mean over z) at its own middle height that lifts the missing stress there; as a share of the channel's vv; streak uu that comes with it; stress the same rolls lift in the channel at y/h 0.5 (total 0.5); their ww at y/h 0.1
+   one roll over the full gap, spacing 2.0 h, viscosity x1: missing 0.83; v2 0.231 = 51% of vv; uu 3.0; channel stress +0.66; ww 0.06 (left over: 0.59)
+   one roll over the full gap, spacing 3.0 h, viscosity x1: missing 0.83; v2 0.104 = 23% of vv; uu 6.7; channel stress +0.47; ww 0.06 (left over: 0.59)
+   one roll over the full gap, spacing 4.5 h, viscosity x1: missing 0.83; v2 0.054 = 12% of vv; uu 12.9; channel stress +0.33; ww 0.07 (left over: 0.59)
+   one roll over the full gap, spacing 6.0 h, viscosity x1: missing 0.83; v2 0.037 = 8% of vv; uu 18.7; channel stress +0.25; ww 0.08 (left over: 0.59)
+   one roll over the full gap, spacing 2.0 h, viscosity x2: missing 0.67; v2 0.369 = 81% of vv; uu 1.2; channel stress +0.53; ww 0.09 (left over: 0.59)
+   one roll over the full gap, spacing 3.0 h, viscosity x2: missing 0.67; v2 0.167 = 37% of vv; uu 2.7; channel stress +0.38; ww 0.09 (left over: 0.59)
+   one roll over the full gap, spacing 4.5 h, viscosity x2: missing 0.67; v2 0.086 = 19% of vv; uu 5.2; channel stress +0.26; ww 0.11 (left over: 0.59)
+   one roll over the full gap, spacing 6.0 h, viscosity x2: missing 0.67; v2 0.060 = 13% of vv; uu 7.5; channel stress +0.20; ww 0.13 (left over: 0.59)
+   largest change between 400 and 800 points 2.4e-04
+   Without any lift-up model (Cauchy-Schwarz): v^2 of the rolls >= stress^2 / uu, with all of Couette's uu given to them: viscosity x1: 0.123 = 27% of the channel's vv in the core; viscosity x2: 0.079 = 17% of the channel's vv in the core
+
+3. The published elliptic model misses 5.1% of the friction coefficient at Re_tau 700: 2.6% of the centre velocity, about 0.5 u_tau.
+   Extra stress over y/h from y1 to 1, gradient 1/(0.4 y): y1 0.05: 0.07, y1 0.1: 0.09, y1 0.2: 0.13, y1 0.3: 0.18 of the wall stress

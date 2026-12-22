@@ -217,7 +217,7 @@ def test_all_rows_of_three_models_reach_the_scorer(tmp_path):
     code, ans = run(tmp_path, root, out, ("sa", "kw", "sst"))
     assert code == 0
     doc = json.loads(ans.read_text())
-    assert len(doc["answers"]) == 3 * 119 and list(doc["columns"]) == ["S-A", "k-omega 2006", "SST"]
+    assert len(doc["answers"]) == 3 * 117 and list(doc["columns"]) == ["S-A", "k-omega 2006", "SST"]
     assert doc["columns"]["k-omega 2006"]["wilcox_rough_condition"] and not doc["columns"]["S-A"]["wilcox_rough_condition"]
     result = S.build(doc, ROWS)
     assert result["left_out"] == [] and result["reference_absent"] == []
@@ -784,7 +784,7 @@ def test_a_row_with_a_large_newton_correction_is_held(tmp_path, capsys):
     assert code == 0
     doc = json.loads(ans.read_text())
     ids = {a["row_id"] for a in doc["answers"]}
-    assert F4[0] not in ids and F4[1] in ids and len(ids) == 118 and "newton" not in ans.read_text()
+    assert F4[0] not in ids and F4[1] in ids and len(ids) == 116 and "newton" not in ans.read_text()
     beside = Path(f"{ans}.beside.md").read_text()
     assert f"- {F4[0]} [sa] held: main correction 2e-05" in beside and "HELD: 1 rows" in beside
     result = S.build(doc, ROWS)
