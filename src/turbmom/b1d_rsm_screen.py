@@ -112,10 +112,32 @@ def fit_exponent(r, v):
     return float(np.polyfit(np.log(r[use]), np.log(v[use]), 1)[0])
 
 
+def couette_points():
+    cf, ret = [], []
+    for name in ("coue507.dat", "coue986.dat"):
+        v = numeric(DATA / "couette_dns" / name)
+        eta, up = v[:, 0], v[:, 2]
+        uc = np.polyval(np.polyfit(eta[-4:], up[-4:], 1), 1.0)          # last four rows, extrapolated to y/h = 1
+        cf.append(2 / uc**2)
+        ret.append(v[-1, 1] / v[-1, 0])
+    value = float(np.exp(np.interp(np.log(700.0), np.log(ret), np.log(cf))))
+    return [dict(name="Re_tau 700", Re_tau=700.0, dns=dict(lower=value, upper=value), ends=list(zip(ret, cf)))]
+
+
+def couette_case(p, weight=None):
+    """Half gap 1, u_tau = 1: y in (0, 2), lower wall at rest, upper wall speed 2 u_c solved for."""
+    ret = p["Re_tau"]
+    return m.Case("plane", 0.0, 2.0, "wall", "wall", nu=1.0 / ret, Uhi=(40.0, 0.0), utau=1.0, lref=1.0,
+                  stretch=m.stretch_for(ret, 100), constraint=("wall_lo", 0, 1.0), drive="Uhi")
+
+
 # ----- solving ------------------------------------------------------------------------------------------------------
 def friction(kind, s, q):
     """Friction by wall, in the simulation's definition."""
     tau = s.wall_stress(q)
+    if kind == "couette":
+        uc = 0.5 * s.case.Uhi[0]                                                     # half the wall-speed difference
+        return dict(lower=2 * abs(tau[0][0]) / uc**2, upper=2 * abs(tau[1][0]) / uc**2)
     if kind == "rotch":
         return dict(unstable=abs(tau[0][0]), stable=abs(tau[1][0]))                  # u_tau^2 / U_b^2
     if kind == "curved":
