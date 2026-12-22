@@ -1,0 +1,7 @@
+straight channel, principle / simulated nu_t: 1.198
+R6 form a its 1097: convex C2 0.17 (principle 2.90) r 0.42 sigma 0.08; concave C2 0.13 (principle 0.31) r 0.92 sigma 0.44
+R6 form b its 196: convex C2 0.15 (principle 2.90) r 0.35 sigma 0.08; concave C2 0.11 (principle 0.31) r 0.65 sigma 0.44
+R10 form a its 1298: convex C2 1.17 (principle 2.37) r 0.61 sigma 0.57; concave C2 0.09 (principle 0.13) r 1.08 sigma 0.76
+R10 form b its 312: convex C2 1.10 (principle 2.37) r 0.54 sigma 0.57; concave C2 0.08 (principle 0.13) r 0.83 sigma 0.76
+R20 form a its 1369: convex C2 1.27 (principle 1.85) r 0.77 sigma 0.78; concave C2 0.09 (principle 0.06) r 1.17 sigma 1.21
+R20 form b its 520: convex C2 1.24 (principle 1.85) r 0.73 sigma 0.78; concave C2 0.09 (principle 0.06) r 1.11 sigma 1.21
