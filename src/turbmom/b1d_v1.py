@@ -128,8 +128,8 @@ class Probe:
         return self.scale * y
 
     def measure(self):
-        """(largest relative correction, {quantity: its change when the full correction is added once});
-        (inf, {}) if the correction cannot be had."""
+        """(largest relative correction, {quantity: its change when the full correction is added once},
+        {quantity: its value}); (inf, {}, {}) if the correction cannot be had."""
         try:
             with np.errstate(all="ignore"):
                 delta = self.step()
@@ -140,18 +140,18 @@ class Probe:
                     worst = max(worst, float(np.max(np.abs(du)) / max(float(np.max(np.abs(u))), 1e-300)))
                 before, after = self.quantities(self.x), self.quantities(self.x + delta)
         except (NoSolution, np.linalg.LinAlgError):
-            return math.inf, {}
+            return math.inf, {}, {}
         shift = {q: abs(after[q] - before[q]) for q in before}
         if not (math.isfinite(worst) and all(math.isfinite(v) for v in shift.values())):
-            return math.inf, {}
-        return worst, shift
+            return math.inf, {}, {}
+        return worst, shift, before
 
 
 class Direct:
     """a probe whose correction is already worked out (the sink flow, which has its own Jacobian)."""
 
-    def __init__(self, worst, shift):
-        self.value = (worst, shift) if math.isfinite(worst) else (math.inf, {})
+    def __init__(self, worst, shift, before):
+        self.value = (worst, shift, before) if math.isfinite(worst) else (math.inf, {}, {})
 
     def measure(self):
         return self.value
@@ -881,9 +881,9 @@ def sink(K, utau, delta_eta, X, n, start=1, tol=1e-8, laminar=False, source=None
             step = factor(jacobian(f, T, None, e99, de)).solve(-r)
             worst = max(float(np.max(np.abs(step[:m]))) / top(f), float(np.max(np.abs(step[m:]))) / top(T))
             before, after = integral(f), integral(f + step[:m])
-            probe.append(Direct(worst, {q: abs(after[q] - before[q]) for q in before}))
+            probe.append(Direct(worst, {q: abs(after[q] - before[q]) for q in before}, before))
         except NoSolution:
-            probe.append(Direct(math.inf, {}))
+            probe.append(Direct(math.inf, {}, {}))
     return eta, f, T, nt
 
 
@@ -1219,10 +1219,11 @@ def _keep(probes, key):
     return probes[key]
 
 
-def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0, fine=FINE_N, newton=None):
+def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0, fine=FINE_N, newton=None, failed_checks=None):
     """one start by SPEC section 4 steps 2 and 3, for every wanted quantity: ({quantity: start record},
-    {quantity: its finer grids}).  newton: a dict that receives {quantity: [(correction, change of the quantity) of
-    every converged solve of the accepted grids, their check solves and the finer grids]}."""
+    {quantity: its finer grids}).  newton: a dict that receives {quantity: [(correction, change of the quantity in
+    step-2 limits) of every converged solve of the accepted grids, their check solves and the finer grids]}.
+    failed: a list that receives every check solve that failed to iterate."""
     f = case["flow"]
     free, is_sink = f in FREE, f == "sink"
     base = dict(start=start, iteration_converged=True, tol=tol, tol_tight=tol / 10)
@@ -1274,6 +1275,8 @@ def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0, 
     finer = finer_grids(levels, done, quantities, limits, case, start, tol, fine, failures, probes)
     later = levels[len(pairs_levels):]
     levels = pairs_levels
+    if failed_checks is not None:
+        failed_checks += [f"start {start}, {x}" for x in checks]
     for q in quantities:
         if checks:
             finer[q]["failures"] = finer[q].get("failures", []) + checks
@@ -1325,34 +1328,37 @@ def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0, 
                 if probes.get(key):                      # empty: that solve did not converge or was not run
                     if not isinstance(probes[key][-1], tuple):
                         probes[key].append(probes[key][-1].measure())
-                    worst, shift = probes[key][-1]
-                    found.append((worst, shift.get(q, math.inf)))
+                    worst, shift, value = probes[key][-1]
+                    found.append((worst, shift[q] / limits[q](value[q]) if q in shift else math.inf))
             newton[q] = found
     return out, finer
 
 
 def _held_fields(found):
-    """{"newton_correction": ..., "newton_shift": ...} of one quantity from both starts' solves; inf is written "inf"."""
+    """{"newton_correction": ..., "newton_shift": ...} of one quantity from both starts' solves: the largest
+    correction, and the largest change of the quantity it makes, in step-2 limits (of the flagged solves if any is
+    above HELD_ABOVE, else of all); inf is written "inf"."""
     if not found:
         return {}
     text = lambda v: float(v) if math.isfinite(v) else "inf"
-    out = dict(newton_correction=text(max(w for w, _ in found)))
     high = [s for w, s in found if w > HELD_ABOVE]
-    if high:
-        out["newton_shift"] = text(max(high))
-    return out
+    return dict(newton_correction=text(max(w for w, _ in found)),
+                newton_shift=text(max(high or [s for _, s in found])))
 
 
 def records(case, quantities, limits, beside=None, **kw):
     """{quantity: {"starts": [start 1, start 2]}} for one case, in the scorer's format.  beside: a dict that receives
     what the scorer has no field for, {quantity: {"finer_grids": [start 1, start 2], "gap_mean": value,
-    "newton_correction": largest, "newton_shift": largest change of the quantity, above HELD_ABOVE only}}."""
+    "newton_correction": largest, "newton_shift": its change of the quantity in step-2 limits, "failed_checks":
+    [every check solve that failed to iterate]}}."""
     one, two = ({}, {}) if beside is not None else (None, None)
-    a, fa = _start_record(case, 1, quantities, limits, newton=one, **kw)
-    b, fb = _start_record(case, 2, quantities, limits, newton=two, **kw)
+    failed = []
+    a, fa = _start_record(case, 1, quantities, limits, newton=one, failed_checks=failed, **kw)
+    b, fb = _start_record(case, 2, quantities, limits, newton=two, failed_checks=failed, **kw)
     if beside is not None:
         for q in quantities:
-            beside[q] = dict(finer_grids=[fa[q], fb[q]], **_held_fields(one.get(q, []) + two.get(q, [])))
+            beside[q] = dict(finer_grids=[fa[q], fb[q]], failed_checks=list(failed),
+                             **_held_fields(one.get(q, []) + two.get(q, [])))
             if case["flow"] == "curved_channel":
                 if "grids" not in a[q]:
                     beside[q]["gap_mean_failed"] = "start 1 has no grid to solve it on"

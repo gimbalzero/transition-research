@@ -227,7 +227,8 @@ def test_a_wall_record_carries_its_correction_and_the_shift_only_when_large(monk
     case = dict(CASES["channel"], utau=0.05)
     beside = {}
     V.records(case, ["Ub_plus"], LIM, beside=beside)
-    assert 0 <= beside["Ub_plus"]["newton_correction"] < V.HELD_ABOVE and "newton_shift" not in beside["Ub_plus"]
-    monkeypatch.setattr(V.Probe, "measure", lambda self: (3e-4, {"Ub_plus": 0.02}))
+    assert 0 <= beside["Ub_plus"]["newton_correction"] < V.HELD_ABOVE and beside["Ub_plus"]["newton_shift"] < 1e-6
+    assert beside["Ub_plus"]["failed_checks"] == []
+    monkeypatch.setattr(V.Probe, "measure", lambda self: (3e-4, {"Ub_plus": 0.02}, {"Ub_plus": 10.0}))
     V.records(case, ["Ub_plus"], LIM, beside=beside)
-    assert beside["Ub_plus"]["newton_correction"] == 3e-4 and beside["Ub_plus"]["newton_shift"] == 0.02
+    assert beside["Ub_plus"]["newton_correction"] == 3e-4 and beside["Ub_plus"]["newton_shift"] == pytest.approx(2.0)  # 0.02 of 1e-2

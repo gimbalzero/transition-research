@@ -48,9 +48,10 @@ code, none of which enters the equations: far-end grading of a wall region (powe
 ## Held rows (SPEC section 4)
 
 A wall record carries `newton_correction` = `{solve: value}`, the largest over both starts and over every converged
-solve of the accepted (or recorded) pair, its check solves and the finer grids; and, only above 1e-5, `newton_shift` =
-`{solve: value}`, the largest change of the row's quantity when the full correction of one such solve is added once.
-"inf" stands for a correction that is not finite or cannot be had. Version 1 is not a Newton solver on its wall flows
+solve of the accepted (or recorded) pair, its check solves and the finer grids; `newton_shift` = `{solve: value}`, the
+change of the row's quantity when the full correction is added once, in units of the step-2 limit (the largest of the
+flagged solves, or of all if none is above 1e-5); and `failed_checks`, the check solves that failed to iterate. These
+are the row runner's field names and units. "inf" stands for a correction that is not finite or cannot be had. Version 1 is not a Newton solver on its wall flows
 (a quadrature and a root search), so the measure is taken on the discrete equations: the momentum equation at every
 node, the temperature equation at every node in the supersonic flows, and the driving condition; their full Newton
 correction, by GMRES, with each field against its largest value and each scalar against itself or the largest wall

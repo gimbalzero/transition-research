@@ -30,7 +30,8 @@ BESIDE_KEYS = ("finer_grids",        # {solve: [per start {start, grids, values 
                "gap_mean",           # curved channel: the value with the plain gap mean as u_b
                "gap_mean_failed",    # ... or why that solve failed
                "newton_correction",  # wall: {solve: largest unclipped Newton correction of its converged solves}
-               "newton_shift")       # ... above HELD_ABOVE: {solve: largest change of the quantity with it added}
+               "newton_shift",       # wall: {solve: that correction's change of the quantity, in step-2 limits}
+               "failed_checks")      # check solves that failed to iterate, printed with the row
 SOURCES = {"wall": ("src/turbmom/b1d.py", "src/turbmom/b1d_rows_map.py"),          # hashed into every record
            "free": ("src/turbmom/b1d_free.py", "src/turbmom/b1d.py")}
 MODELS = {"sa": dict(column="S-A", key="S-A", wilcox=False),
@@ -362,6 +363,7 @@ def finer_notes(records):
                     lines.append(f"- {rid} [{model}] {name} start {f['start']}: {values}"
                                  + (f"  LABEL: {labels}" if labels else ""))
                     lines += [f"  - failed: {why}" for why in f.get("failures", [])]
+            lines += [f"- {rid} [{model}] failed check solve: {why}" for why in r.get("failed_checks", [])]
             if "gap_mean" in r:
                 lines.append(f"- {rid} [{model}] with the plain gap mean as u_b (not scored): {r['gap_mean']:.8g}")
             if "gap_mean_failed" in r:
@@ -401,7 +403,7 @@ def held_notes(held):
              "pass nor fail until the judge has read them; the answers leave them out, so the tables show \"not run\" "
              "and withhold their families."]
     lines += [f"- {rid} [{model}] held: " + ", ".join(
-        f"{n} correction {v:.3g}" + ("" if d is None else f", quantity moves by {d}") for n, (v, d) in high.items())
+        f"{n} correction {v:.3g}" + ("" if d is None else f", quantity moves by {d} step-2 limits") for n, (v, d) in high.items())
         for (rid, model), high in sorted(held.items())]
     return "".join(x + "\n" for x in lines)
 

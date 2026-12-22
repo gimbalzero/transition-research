@@ -578,7 +578,7 @@ def part_c(name):
     beside = {}
     out = V.records(c, qs, limits, beside=beside)
     before = json.loads(BEFORE.read_text())[name]
-    plain = {q: {k: v for k, v in beside[q].items() if k not in ("newton_correction", "newton_shift")} for q in qs}
+    plain = {q: {k: v for k, v in beside[q].items() if k not in ("newton_correction", "newton_shift", "failed_checks")} for q in qs}
     same = json.loads(json.dumps(out)) == before["solves"] and json.loads(json.dumps(plain)) == before["beside"]
     kind = "sink" if c["flow"] == "sink" else "free" if c["flow"] in V.FREE else "wall"
     lines = []
@@ -614,7 +614,7 @@ def part_c(name):
             ok = worst != "inf" and worst <= V.HELD_ABOVE
             lines.append(f"C {name:22s} {q:15s} largest Newton correction of its solves {float(worst):.1e}  "
                          f"{'PASS' if ok else 'FAIL'}")
-    lines.append(f"C {name:22s} records, without the two correction fields, equal to those of the solver before the "
+    lines.append(f"C {name:22s} records, without the fields added since, equal to those of the solver before the "
                  f"check-solve change: {same}  {'PASS' if same else 'FAIL'}")
     return lines
 
