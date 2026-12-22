@@ -1,0 +1,6 @@
+S-C (Couette coverage of a forced, linear lift-up roll; formulas only, no data). Written before running.
+Same eddy viscosity nu(y) (Cess form each half) for both flows; total stress: Couette tau=ut^2, channel tau=ut^2(1-2y) on gap [0,1].
+v = least damped eigenmode of the roll operator at span wavenumber k (no rotation); u = streak it forces through U' = tau/nu.
+G(k) = integral of -u v sign(tau) dy / integral of v^2 dy, in h/u_tau units (h=0.5): momentum flux per unit roll v-variance.
+Prediction: max_k G(Couette)/max_k G(channel) >= 2 at Re_tau 500 and 2000.
+KILL (of 'forced gap-spanning rolls separate Couette from channel'): ratio < 1.3 at either Re_tau.

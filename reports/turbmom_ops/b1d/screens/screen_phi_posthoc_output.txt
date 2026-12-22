@@ -1,0 +1,15 @@
+Couette 1976 true eps Q ratio 0.819  D diff +0.287  (reference: channel 2000)  eps/P 0.92
+Couette 1976 eps=P    Q ratio 0.851  D diff +0.265  (reference: channel 2000)  eps/P 0.92
+
+place                   eps/P needed   Q ratio there   (median over d/delta 0.2-0.6)
+curved 40.5 convex         1.13 (21 of 21 points)      1.025
+curved 40.5 concave        3.76 (18 of 21 points)      1.913
+curved 20 convex           1.33 (19 of 21 points)      1.118
+curved 20 concave          3.61 (16 of 21 points)      1.848
+curved 10 convex           0.81 (13 of 21 points)      1.027
+curved 10 concave          2.27 (21 of 21 points)      1.565
+curved 6 convex            0.47 (5 of 21 points)      0.940
+curved 6 concave           1.56 (21 of 21 points)      1.427
+curved 3 convex            1.16 (4 of 21 points)      1.489
+curved 3 concave           1.23 (21 of 21 points)      1.326
+Couette 1976                nan (0 of 21 points)        nan
