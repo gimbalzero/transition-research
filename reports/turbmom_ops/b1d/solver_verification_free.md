@@ -233,3 +233,19 @@ model: exact solution within 0.01 %, manufactured solution with observed order, 
 - **Waits on the final wall commit:** merging it (free-shear files kept, its `b1d.py`); checking that the seven constants
   read from `b1d.py` are unchanged (if so the free-shear log tags and caches stay valid); the free-shear tests and
   `check_repo.py` on the merged tree; the replays above, run on the merged commit.
+
+## 9. Direct residual of accepted solves (no Jacobian): stopped at the first finding
+
+Criterion written before the run (plan, last section): solved means residual over the node's largest term (1) and over
+the equation's largest term anywhere (2), both at most 1e-4. Screen-grade: from a script that is not committed.
+
+Mixing r = 0.3, both starts: **S-A and SST solved** on every accepted solve. **k-omega is not solved by (1)** on 4 of 12
+accepted solves (800 to 3200 intervals): momentum only, 8 to 30 nodes; worst 4.7e-2 at one node at 1600, 1.3e-3 to 2.9e-3
+on the other three. (2) is at most 2.9e-6, so none is a falsely converged state as defined. At the worst node of each
+solve the two momentum terms are 1e-6 to 1e-4 of the equation's largest and k is 4e3 to 3e5 times ambient: not the case
+of k below the difference step. The acceptance test stops at its tolerance (step up to 6e-7), not at round-off; that
+this is the cause is not tested.
+
+Jets and wakes were **not evaluated**: the script's own check that its terms add up to the solver's residual stopped on
+the momentum balance (1.5e-7 against 1e-9; its scale leaves out the face fluxes). Nothing was changed.
+
