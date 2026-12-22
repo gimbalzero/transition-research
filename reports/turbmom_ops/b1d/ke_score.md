@@ -77,3 +77,36 @@ Every table of results on these rows repeats the ones that apply.
   across families.
 
 ## Results
+
+Opened once, 2026-12-22, with the reader and scorer of c75d57e3, all 99 run rows together with the 13 "cannot run" rows.
+No held row, no fault, no repeat. The output is unchanged: [ke_run1/page.md](ke_run1/page.md) (notes per row and the
+scorer's tables), [ke_run1/answers.json](ke_run1/answers.json), [ke_run1/tables_edition1.md](ke_run1/tables_edition1.md),
+hashes in `ke_run1/SHA256SUMS.opened`.
+
+> Second edition. 67 of the 106 scored wall-bounded limits are the chosen floor, not a measured uncertainty; 20 of the
+> 106 scored centres have no second route. These replace the figures 69 of 108 and 25 printed by the scorer. Limits not
+> confirmed: curved channel convex R 3, 10, 20 and 40.5; rotating pipe N 4; supersonic CH15A; rough pipe r/k 30.6 and
+> 60; all six transitional rows. A verdict on rough pipe r/k 126 that a 0.46% lower centre would flip is undecided.
+
+Neither the rows nor the bands were set blind. Partial: F4 and free shear not run.
+
+| family | passed / run, second edition | passed / run, first edition |
+|---|---|---|
+| F1 pressure-driven | 7 / 35 | 3 / 35 |
+| F2 shear-driven | 4 / 22 | 4 / 24 |
+| F3 rotation, curvature | 1 / 27 | 1 / 27 |
+| F4 transpiration | not run (2 rows) | not run (2 rows) |
+| F5 roughness ("cannot run") | 0 / 13 | 0 / 13 |
+| F6 supersonic | 3 / 7 | 3 / 7 |
+| F7 free shear | not run (5 rows) | not run (5 rows) |
+| F8 accelerating layer | 1 / 6 | 1 / 6 |
+| **total** | **16 / 110** | **12 / 112** |
+| headline of the families run (mean of F1, F2, F3, F5, F6, F8) | 15.4% | 13.8% |
+
+At w/2, w and 2w (second edition): 11, 16 and 22 of 110.
+
+**Rows the model was not calibrated on.** This page cannot say which they are: no row is declared fitted, and the
+calibration is unverified. F8 may not be unseen; without it the count is 15 of 104. The low-Reynolds-number rows of F1
+may not be unseen either and are not separated here.
+
+The reader's page prints "tools/b1d_ke_answers.py @ none" for its own commit; it ran from the checkout of c75d57e3.
