@@ -1,0 +1,10 @@
+497 markers; largest distance of an abscissa from a whole St: 0.005
+values at St 0 that must be zero: largest 0.0071
+rapid13 at St 0 (exact 0.4 for isotropic turbulence): 0.396, 0.397, 0.399, 0.400, 0.402, 0.404
+b11 + b22 + b33 (exact 0), 29 points: largest 0.0081
+b11 {-1.5: 9, -1.0: 14, -0.5: 8, 0.0: 12, 0.5: 9}
+b13 {-1.5: 9, -1.0: 14, -0.5: 8, 0.0: 12, 0.5: 9}
+b33 {-1.5: 5, -1.0: 8, -0.5: 4, 0.0: 7, 0.5: 5}
+slow11 {-1.5: 9, -1.0: 14, -0.5: 8, 0.0: 12, 0.5: 9}
+slow13 {-1.5: 9, -1.0: 14, -0.5: 8, 0.0: 12, 0.5: 9}
+slow33 {-1.5: 9, -1.0: 14, -0.5: 8, 0.0: 12, 0.5: 9}

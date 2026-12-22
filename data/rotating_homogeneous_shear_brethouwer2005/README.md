@@ -1,0 +1,19 @@
+# Homogeneous shear with spanwise rotation: stresses, slow and rapid pressure-strain (digitised)
+
+**Use: diagnosis only.** Not a benchmark flow; nothing is fitted to it.
+
+Source: Brethouwer, G. (2005). *The effect of rotation on rapidly sheared homogeneous turbulence and passive scalar transport. Linear theory and direct numerical simulation.* J. Fluid Mech. 542, 305-342 (pages from the
+copy's own numbering). Author's free copy: <https://www.mech.kth.se/~geert/papers/jfm542.pdf>, read 2026-12-22. The PDF is copyrighted and not committed; only values read from its figures are here.
+
+Simulations: pseudo-spectral, five rotation rates R = 2 Omega/S = 0, -1/2, -1, -3/2, +1/2 (anticyclonic is negative), each run twice (series A and B: different start field, grid and box). Initial Taylor Reynolds number 32.
+**S k/eps** (text): 18 at the start; for R = 0, -1/2, -1 at least 13 up to St 8; 11.8 at the end of R = 0; for R = -3/2 and 1/2 never below 8.9. **Stated uncertainty:** none as a number. The author says energy lost in remeshing is negligible, dissipation lost
+at most 1.5%, and stops the runs when two-point correlations no longer decay in the box.
+
+**Axes of the paper, kept in the file: 1 stream, 2 span, 3 gradient.**
+
+`shear.csv`: `quantity, R, series, St, value`. b11, b13, b22, b33 (figures 5 to 8); rapid and slow pressure-strain over S k, components 11, 33, 13 (figures 10 to 12). The 22 component is minus the sum of the other two.
+
+Checks (`digitize.log`): every abscissa within 0.005 of a whole St; trace of b zero within 0.008; values at St 0 zero within 0.007; rapid 13 at St 0 is 0.396 to 0.404 (exact 0.4). So the reading error is below 0.01, usually about 0.002.
+Second reading, by eye from the printed page before the script was run, at R = 0 and St 12: slow 11, 33, 13 = -0.142, 0.107, 0.116; the script gives -0.143, 0.107, 0.117.
+
+**Not in the paper:** the dissipation tensor; anything split by wave vector or direction (it has two-point correlations and an elongation parameter only).

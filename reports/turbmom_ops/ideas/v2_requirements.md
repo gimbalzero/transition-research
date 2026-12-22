@@ -3,6 +3,9 @@
 2026-12-22. Evidence already in the repository plus exact statements. **No new candidate; nothing solved; no scored value used.** Not judged. One new reading of held data:
 `validation/turbmom_v2_requirements_hom25.py` / `.log`. "Nonlinear part" = slow pressure-strain, transfer between sizes and directions, and dissipation.
 
+> **Update, same day:** a second simulation, with rotation, confirms R7 at high shear, weakens R6 (2 to 3 times, and reversed at zero absolute vorticity) and shows directly that rotation changes the slow term. Neither is tested at our shear numbers.
+> Read [v2_requirements_papers.md](v2_requirements_papers.md) with sections 1 and 4 below, which are left as sent to the judge.
+
 **Notation.** b = stress anisotropy, S k/eps shear, Om k/eps rotation. **Grade:** X exact. M measured directly. M1 measured, with one stated assumption. D derived through a model, so model-dependent.
 **Use:** C = on the calibration list; S = seen, not on it. Paths are under `data/` or `first_principles/` (`fp/`) unless given in full.
 
