@@ -345,6 +345,23 @@ forms (one wall near zero stress) and injection/suction, ten off-row cases, firs
 TMR text: largest difference 8.1e-05. The reader entry `tools/b1d_rsm_other.py` now reads that log instead of marking
 these flows "single-code". No record and no solver setting is changed by this.
 
+## 16. Sink flow and supersonic channel and pipe: runner, reader, second code (no row solved)
+
+`src/turbmom/b1d_ssglrr_layer_rows.py` is the SPEC section 4 procedure for these flows (two starts, grid pairs, tighter
+tolerance, the sink's ambient sequence and doubled domain, finer grids to 3200, held correction by central differences
+with the global unknowns bordered in). `tools/b1d_rsm_layers.py` runs it with the same permission, locks and hashes as
+the other runners (13 rows, 10 cases, run list `rsm_layers_runs.jsonl`) and reads it; `b1d_rsm_join.py --layers` joins
+it. Beside each score: shear-only production for the sink, p + ρR_nn uniform for the supersonic flows.
+
+One solver fault was found off-row and fixed before any row: the sink's step limiter also held a floor under the normal
+stresses, which the wall cells of grids of 1600 cells and more sit below. Newton then stopped at a field that was not a
+solution there (held correction 1.3e-3). The limiter now keeps the stresses positive only: correction 1e-11, the printed
+values unchanged to six figures, laminar and manufactured-solution logs identical.
+
+Second code (`turbmom_b1d_ssglrr_layers_compare.log`, off-row): supersonic channel and pipe 3.2e-7 and 1.1e-7, sink
+flow Re_θ 4e-9 and H 3.4e-7. The second code's sink solve on 800 cells does not converge; its value is extrapolated from
+200 and 400.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
