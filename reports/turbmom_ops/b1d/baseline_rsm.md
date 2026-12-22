@@ -367,6 +367,21 @@ values unchanged to six figures, laminar and manufactured-solution logs identica
 Second code (`turbmom_b1d_ssglrr_layers_compare.log`, off-row): supersonic channel and pipe 3.2e-7 and 1.1e-7, sink
 flow Re_θ 1.6e-6 and H 3.5e-7.
 
+## 17. Residual test and unequal starts (off the rows; no setting changed)
+
+**Residuals** (`turbmom_b1d_ssglrr_residual.log`): every equation's residual at each converged solution, over its own
+largest term, grids 100 to 3200: at most 3.6e-8 (Couette-Poiseuille in the CPQS definition at Re 4500, P 0.0041, and a
+channel rotating at Ro 1.5). No false convergence. The run records keep no final fields, so this cannot be applied to
+them without solving again.
+
+**CPQS from unequal starts** (`turbmom_b1d_ssglrr_cpqs_starts.log`). The wall values enter the starting field only.
+With the upper value taken from 0.09 down to 0.02 (lower 0.09), both starts converge on 100 to 400 cells to the same
+solution as from 0.09/0.09 (differences 1e-12 or less). The tenfold start does so at 0.01 and 0.003 too. The first
+start fails on 100 and 200 cells at 0.01 and on 100 to 3200 at 0.003 (each grid tried from the SPEC start, none
+converged to continue from). At 0.01 it converges on 400 cells to another state (Re_τ 347.7 against 406.6, residual
+8e-12), which carried to 800 and 1600 cells goes over to the common solution: that state exists on the coarse grid only.
+So the solution the model has here is reached from other starts; the failure of the first start is the iteration's.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
