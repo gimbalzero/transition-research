@@ -1,39 +1,23 @@
 #!/usr/bin/env python3
-"""Solve the B1D rows for version 1 of our rule and write records in the form of tools/b1d_adapter.py.
+"""The B1D rows as cases of version 1 of our rule (turbmom.b1d_v1), and the records of one case.  Library of
+tools/b1d_run_rows.py (`--v1`), which alone solves rows and only with --run-rows.
 
-    python tools/b1d_v1_rows.py plan
-    python tools/b1d_v1_rows.py run --out DIR --run-rows [--jobs 4]
-
-Not to be run before the three reference columns are in and judged (SPEC section 9).  `run` solves benchmark rows and
-needs --run-rows.  One part is one case; its record is written whole, and a part with a record is not solved again.
-Rough walls are recorded as "cannot run".  Not written at all: injection/suction (held back for the final check).
-The curved channel's bulk velocity is the setting turbmom.b1d_v1.CURVED_BULK, which is with the judge.  Nothing is compared
-with a centre or a band: a row's centre enters the starting friction velocity and the step-2 limit, its band the limit.
+Rough walls are recorded as "cannot run".  Not planned at all: injection/suction (held back for the final check).  The
+curved channel's bulk velocity is the setting turbmom.b1d_v1.CURVED_BULK.  Nothing is compared with a centre or a
+band: a row's centre enters the starting friction velocity and the step-2 limit, its band the limit.
 """
 from __future__ import annotations
 
-import argparse
-import hashlib
 import json
 import math
-import os
-import subprocess
 import sys
-from multiprocessing import Pool
 from pathlib import Path
-
-for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
-    os.environ[_v] = "1"
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "src")]
 import b1d_score as S  # noqa: E402  (frozen; imported, never edited)
-from b1d_adapter import RECORD_FORMAT  # noqa: E402
 from turbmom import b1d_v1 as V  # noqa: E402
 
-MODEL = "v1"
-SOURCES = ("src/turbmom/b1d_v1.py", "src/turbmom/sigma.py")
-MAX_JOBS = 4
 
 
 def quantity_key(row):
@@ -143,56 +127,3 @@ def solve_part(case, ids, rows):
     for q, rid in wanted.items():
         out[rid]["solves"] = dict(main=got[q])
     return out
-
-
-def provenance():
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
-                            check=True).stdout.strip()
-    return dict(commit=commit, script="tools/b1d_v1_rows.py",
-                source_sha256={f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in SOURCES})
-
-
-def run_part(task):
-    index, out = task
-    path = Path(out) / "records" / f"{MODEL}_{index:03d}.json"
-    if path.exists():
-        return index, "kept"
-    rows = S.load_rows()
-    case, ids = plan(rows)[index]
-    solver = "free" if rows[ids[0]]["family"] == "F7" else "wall"
-    record = dict(format=RECORD_FORMAT, model=MODEL, solver=solver, provenance=provenance(),
-                  rows=solve_part(case, ids, rows))
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(record, indent=1, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
-    return index, "written"
-
-
-def main(argv=None):
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("command", choices=("plan", "run"))
-    ap.add_argument("--out")
-    ap.add_argument("--jobs", type=int, default=MAX_JOBS)
-    ap.add_argument("--run-rows", action="store_true", help="required to solve benchmark rows")
-    args = ap.parse_args(argv)
-    rows = S.load_rows()
-    parts = plan(rows)
-    if args.command == "plan":
-        for i, (case, ids) in enumerate(parts):
-            print(f"{i:03d} {'cannot run' if case is None else case['flow']}: {' '.join(ids)}")
-        print(f"{len(parts)} parts, {sum(len(p[1]) for p in parts)} rows of {len(rows)}")
-        return 0
-    if not args.run_rows:
-        raise SystemExit("this command solves benchmark rows: give --run-rows")
-    if not args.out or not 1 <= args.jobs <= MAX_JOBS:
-        raise SystemExit("give --out, and --jobs 1 to 4")
-    (Path(args.out) / "records").mkdir(parents=True, exist_ok=True)
-    with Pool(args.jobs) as pool:
-        for index, what in pool.imap_unordered(run_part, [(i, args.out) for i in range(len(parts))]):
-            print(f"{index:03d}: {what}", flush=True)
-    print(V.FREE_SIDE)
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

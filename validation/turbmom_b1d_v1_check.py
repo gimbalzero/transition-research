@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Is the version 1 solver (src/turbmom/b1d_v1.py) right?  SPEC section 8, on cases that are not benchmark rows.
 
-  A. laminar (or prescribed-viscosity) exact solutions, within 0.01 %
+  A. laminar (or prescribed-viscosity) exact solutions, within 0.01 %; the mixing layer has no closed form and is
+     compared with a NUMERICAL reference, for the judge to accept or not
   B. manufactured solutions of the rule's equations, with the observed order of accuracy
   C. both starts, steps 2 and 3, and the records as the frozen scorer reads them
   D. the independent second code (validation/turbmom_b1d_v1_second.py, written without reading the first)
@@ -163,11 +164,40 @@ def part_a(name):
 def part_a_free(kind):
     N = 0.02
     exact = dict(plane_jet=4 * math.acosh(math.sqrt(2)) ** 2, round_jet=8 * (math.sqrt(2) - 1),
-                 plane_wake=2 * math.log(2))[kind] * N
+                 plane_wake=2 * math.log(2), round_wake=2 * math.log(2))[kind] * N
     got = V.jet_eigen(kind, 3.0, 800, 25.0, 1e-8, visc=N)
     err = abs(got / exact - 1)
     return [f"A {kind:22s} {'S, constant N':15s} exact {exact:.8g}  computed {got:.8g}  err {err:.1e}  "
             f"{'PASS' if err < 1e-4 else 'FAIL'}"]
+
+
+def part_a_mixing():
+    """constant viscosity, -F f' = N f'': no closed form.  Reference by another method: scipy DOP853 integrated
+    outwards from eta = 0 (the solver integrates with fixed-step RK4 from the lower end), at two tolerances."""
+    r, N, X = 0.3, 4e-4, 0.2
+    f0, f1 = r / (1 - r), 1 / (1 - r)
+
+    def reference(rtol):
+        def ends(z, side, dense=False):
+            return solve_ivp(lambda x, y: [y[1], -y[2] * y[1] / N, y[0]], (0, side * X), [z[0], z[1], 0.0],
+                             method="DOP853", rtol=rtol, atol=1e-30, dense_output=dense)
+
+        def res(z):
+            return [ends(z, -1).y[0, -1] - f0, ends(z, 1).y[0, -1] - f1]
+
+        um = 0.5 * (f0 + f1)
+        sol = root(res, [um, math.sqrt(um / (2 * math.pi * N))], method="hybr", options=dict(xtol=rtol))
+        low, up = ends(sol.x, -1, True), ends(sol.x, 1, True)
+        f = lambda x: (up if x >= 0 else low).sol(x)[0]
+        at = lambda v: brentq(lambda x: f(x) - f0 - v, -X, X, xtol=1e-15)
+        return (1 + r) / (2 * (1 - r)) * (at(0.9) - at(0.1)), max(map(abs, res(sol.x)))
+
+    (S1, e1), (S2, e2) = reference(1e-12), reference(3e-14)
+    got = V.mixing_laminar(r, N, X, 3200)
+    err = abs(got / S2 - 1)
+    good = err < 1e-4 and abs(S1 / S2 - 1) < 1e-8 and max(e1, e2) < 1e-8
+    return [f"A {'mixing_r03':22s} {'S, constant N':15s} numerical reference {S2:.8g} (two tolerances differ "
+            f"{abs(S1 / S2 - 1):.0e})  computed {got:.8g}  err {err:.1e}  {'PASS' if good else 'FAIL'}"]
 
 
 # ----------------------------------------------------------------------------------------------- B. manufactured
@@ -480,9 +510,9 @@ def part_b_free(kind):
             return 0.0
         f = (1 - k * xi**2) ** 2
         I = dict(plane_jet=xi - 2 * k * xi**3 / 3 + k * k * xi**5 / 5,
-                 round_jet=xi**2 / 2 - k * xi**4 / 2 + k * k * xi**6 / 6, plane_wake=0.0)[kind]
-        W = {"plane_jet": 0.5 * I, "round_jet": I / xi, "plane_wake": xi}[kind]
-        L = V.KAPPA * (xe * xe - xi * xi) / (2 * xe) * ((xi / xe) ** V.Q if kind == "round_jet" else 1.0)
+                 round_jet=xi**2 / 2 - k * xi**4 / 2 + k * k * xi**6 / 6, plane_wake=0.0, round_wake=0.0)[kind]
+        W = {"plane_jet": 0.5 * I, "round_jet": I / xi, "plane_wake": xi, "round_wake": xi}[kind]
+        L = V.KAPPA * (xe * xe - xi * xi) / (2 * xe) * ((xi / xe) ** V.Q if kind.startswith("round") else 1.0)
         del f
         return (2 * L * 2 * k * xi) ** 2 / (S * W) if W > 0 else 0.0
 
@@ -528,7 +558,7 @@ QUANTITIES = dict(channel=["Ub_plus"], pipe=["Ub_plus", "lambda"], pipe_high=["l
                   cp_flowrate=["Retau_fixed", "Retau_moving"], cp_cpqs=["Retau_fpg"], cp_cheng=["Retau_top"],
                   rotating_channel=["Retau_unstable"], rotating_pipe=["lambda"], compressible_channel=["Cf"],
                   compressible_pipe=["Cf"], sink=["Re_theta", "H"], plane_jet_src=["S"], round_jet_src=["S"],
-                  plane_wake_src=["S"], mixing_r03=["S"])
+                  plane_wake_src=["S"], round_wake_src=["S"], mixing_r03=["S"])
 
 
 def part_c(name):
@@ -586,6 +616,8 @@ def run(task):
     try:
         if part == "bs":
             return part_b_sink()
+        if part == "am":
+            return part_a_mixing()
         if part == "bm":
             return part_b_mixing()
         return fn[part](name)
@@ -599,8 +631,9 @@ def main():
     wall = ["channel", "pipe", "pipe_high", "open_channel", "couette", "annulus", "cp_kkh", "cp_flowrate", "cp_cpqs",
             "cp_cheng", "rotating_channel", "rotating_pipe", "curved_channel"]
     comp = ["compressible_channel", "compressible_pipe"]
-    jets = ["plane_jet", "round_jet", "plane_wake"]
+    jets = ["plane_jet", "round_jet", "plane_wake", "round_wake"]
     tasks = [("a", n) for n in wall + comp + ["sink"]] + [("af", n) for n in jets]
+    tasks += [("am", "")]
     tasks += [("b", n) for n in wall] + [("bc", n) for n in comp] + [("bs", ""), ("bm", "")]
     tasks += [("bf", n) for n in jets]
     tasks += [("c", n) for n in QUANTITIES]
@@ -611,7 +644,7 @@ def main():
     lines = [x for r in results for x in r]
     for x in lines:
         print(x)
-    print("not checked: mixing layer has no closed-form laminar solution (B and D cover it)")
+    print("note: the mixing layer's A line is against a numerical reference, not an exact solution")
     print(f"failed: {sum(x.endswith('FAIL') for x in lines)}")
 
 

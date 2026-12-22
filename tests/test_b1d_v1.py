@@ -73,8 +73,3 @@ def test_the_plan_leaves_out_exactly_the_held_back_rows():
     assert set(left) == {"injection_suction"} and len(left) == 2
     assert len(planned) == len(set(planned))
     assert sum(len(ids) for case, ids in parts if case is None) == 13
-
-
-def test_rows_are_solved_only_on_request(tmp_path):
-    with pytest.raises(SystemExit, match="--run-rows"):
-        R.main(["run", "--out", str(tmp_path)])

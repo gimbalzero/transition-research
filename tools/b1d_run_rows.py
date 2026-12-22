@@ -4,12 +4,14 @@
     python tools/b1d_run_rows.py plan
     python tools/b1d_run_rows.py start --out DIR --wall-root R1 --free-root R2 --run-rows     # 4 resumable processes
     python tools/b1d_run_rows.py shard --shard 1/4 --out DIR ... --run-rows                  # what `start` launches
+    python tools/b1d_run_rows.py plan --v1;  start --v1 --out DIR --run-rows                 # version 1 of our rule
 
 `--run-rows` is required by every command that solves rows.  One part is one case (or one free-shear row) with one
 model, both starts; its record is written whole or not at all, and a part with a record is not solved again, so a
 resumed run ends with the same files.  Nothing here compares a solution with a centre or a band: a row's centre and
-band enter only the starting friction velocity and the step-2 limit, as SPEC section 4 names.  S-A, k-omega 2006 and
-SST only; our own rule is not run.
+band enter only the starting friction velocity and the step-2 limit, as SPEC section 4 names.  By default S-A,
+k-omega 2006 and SST only.  `--v1` runs version 1 of our rule instead (turbmom.b1d_v1 of this checkout): rough walls
+are recorded as "cannot run"; injection/suction is held back and never solved.  Not before SPEC section 9 allows it.
 """
 from __future__ import annotations
 
@@ -25,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import b1d_score as S  # noqa: E402
-from b1d_adapter import RECORD_FORMAT, SOURCES  # noqa: E402
+from b1d_adapter import RECORD_FORMAT, SOURCES, V1, V1_SOURCES  # noqa: E402
 
 MODELS = ("sa", "kw", "sst")
 MAX_JOBS = 4
@@ -47,7 +49,8 @@ def provenance(root, solver):
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True,
                             check=True).stdout.strip()
     return dict(commit=commit, script="tools/b1d_run_rows.py",
-                source_sha256={f: hashlib.sha256((Path(root) / f).read_bytes()).hexdigest() for f in SOURCES[solver]})
+                source_sha256={f: hashlib.sha256((Path(root) / f).read_bytes()).hexdigest()
+                               for f in (V1_SOURCES if solver == V1 else SOURCES[solver])})
 
 
 def row_header(row):
@@ -196,19 +199,39 @@ def free_part(root, model, index, rows):
     return {rid: out}
 
 
+# ------------------------------------------------------------------------------------------------------- version 1 part
+
+def v1_parts(rows):
+    """[(solver, index, row ids)] of version 1; the held-back flow has no part."""
+    import b1d_v1_rows  # noqa: PLC0415  imports turbmom from this checkout: not at top, the reference parts differ
+    return [("free" if rows[ids[0]]["family"] == "F7" else "wall", i, ids)
+            for i, (_, ids) in enumerate(b1d_v1_rows.plan(rows))]
+
+
+def v1_part(index, rows):
+    import b1d_v1_rows  # noqa: PLC0415
+    case, ids = b1d_v1_rows.plan(rows)[index]
+    return b1d_v1_rows.solve_part(case, ids, rows)
+
+
 # ---------------------------------------------------------------------------------------------------------------- runs
 
 def run_part(args, solver, model, index):
-    root = args.wall_root if solver == "wall" else args.free_root
     rows = S.load_rows()
-    solve = wall_part if solver == "wall" else free_part
-    record = dict(format=RECORD_FORMAT, model=model, solver=solver, provenance=provenance(root, solver),
-                  rows=solve(root, model, index, rows))
+    if model == V1:
+        prov, solved = provenance(ROOT, V1), v1_part(index, rows)
+    else:
+        root = args.wall_root if solver == "wall" else args.free_root
+        solve = wall_part if solver == "wall" else free_part
+        prov, solved = provenance(root, solver), solve(root, model, index, rows)
+    record = dict(format=RECORD_FORMAT, model=model, solver=solver, provenance=prov, rows=solved)
     write(part_path(args.out, model, solver, index), record)
 
 
 def all_parts(args):
     rows = S.load_rows()
+    if args.v1:
+        return [(V1, solver, i) for solver, i, _ in v1_parts(rows)]
     return [(m, solver, i) for solver, i, _ in plan(rows, args.wall_root) for m in MODELS]
 
 
@@ -244,7 +267,7 @@ def start(args):
         cmd = [str(ROOT / "tools" / "run_resumable.sh"), str(out / f"shard{k}"), str(out / f"shard{k}.log"),
                str(out / "records" / "*.json"), "--", sys.executable, str(Path(__file__).resolve()), "shard",
                "--shard", f"{k}/{args.jobs}", "--out", str(out), "--wall-root", str(Path(args.wall_root).resolve()),
-               "--free-root", str(Path(args.free_root).resolve()), "--run-rows"]
+               "--free-root", str(Path(args.free_root).resolve()), "--run-rows"] + (["--v1"] if args.v1 else [])
         subprocess.run(cmd, cwd=ROOT, check=True)
     return 0
 
@@ -280,12 +303,19 @@ def main(argv=None):
     ap.add_argument("--run-rows", action="store_true", help="required to solve benchmark rows")
     ap.add_argument("--jobs", type=int, default=MAX_JOBS)
     ap.add_argument("--shard")
-    ap.add_argument("--model", choices=MODELS)
+    ap.add_argument("--model", choices=(*MODELS, V1))
+    ap.add_argument("--v1", action="store_true", help="version 1 of our rule, not the reference models")
     ap.add_argument("--solver", choices=("wall", "free"))
     ap.add_argument("--index", type=int)
     ap.add_argument("--case")
     ap.add_argument("--quantity", nargs="+")
     args = ap.parse_args(argv)
+    if args.command == "plan" and args.v1:
+        parts = v1_parts(S.load_rows())
+        for solver, i, ids in parts:
+            print(f"{solver} {i:03d}: {' '.join(ids)}")
+        print(f"{len(parts)} parts, {sum(len(p[2]) for p in parts)} rows")
+        return 0
     if args.command == "plan":
         parts = plan(S.load_rows(), args.wall_root)
         for solver, i, ids in parts:

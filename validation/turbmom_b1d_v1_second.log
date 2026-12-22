@@ -26,4 +26,5 @@ plane_jet_src          S               n=800 0.119512867  n=1600 0.119512867  di
 round_jet_src          S               n=800 0.0862653286  n=1600 0.0862653283  diff 2.75e-07%
 plane_wake_src         S               n=800 0.0441588878  n=1600 0.0441588876  diff 3.80e-07%
 mixing_r03             S               n=800 0.0595351012  n=1600 0.0595351012  diff 1.95e-09%
+round_wake_src         S               n=800 0.0243232883  n=1600 0.0243232882  diff 3.01e-07%
 curved_channel, tau = a r + b/r^2 as first printed (not exact), n=1600: {'Cf_convex': 0.00476371501, 'Cf_concave': 0.00600601222}

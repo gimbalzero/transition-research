@@ -346,7 +346,7 @@ def jet_march(n, flow, a, xe, S):
             w = xi * f
         W = w * (1.0 + a * np.exp(-0.5 * xi * xi))
         L = KAPPA * max(xe * xe - xi * xi, 1e-12) / (2 * xe)
-        if flow == "round_jet":
+        if flow in ("round_jet", "round_wake"):
             L *= (xi / xe) ** Q
         df = -np.copysign(np.sqrt(S * abs(W)), W) / L
         return df, f * xi ** k
@@ -659,7 +659,7 @@ def solve(name, case, n):
         return compressible(n, case["M"], case["Re_b"], case["Pr"], fl.endswith("pipe"))
     if fl == "sink":
         return sink(n, case["K"])
-    if fl in ("plane_jet", "round_jet", "plane_wake"):
+    if fl in ("plane_jet", "round_jet", "plane_wake", "round_wake"):
         if not case.get("source_amplitude"):
             raise ValueError("plain similarity cases are benchmark rows and are not run here")
         return jet(n, fl, case["source_amplitude"])

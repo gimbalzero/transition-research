@@ -91,6 +91,10 @@
   "mixing_r03": {
    "flow": "mixing_layer",
    "r": 0.3
+  },
+  "round_wake_src": {
+   "flow": "round_wake",
+   "source_amplitude": 1.0
   }
  }
 }

@@ -641,15 +641,18 @@ def jet(kind, n, start=1, tol=1e-8, domain=1.0, amp=0.0):
     return S, float(N.max()), xi, f, xe
 
 
-def mixing_shoot(r, lo, hi, a, b, Fa, n, visc=None, source=None):
+def mixing_shoot(r, lo, hi, a, b, Fa, n, visc=None, source=None, sig_a=0.0):
     """(n f')' = -F f' across the turbulent span [a, b] with sigma = L f' (the square root of the stress):
     sigma' = -F/(2 L), f' = sigma/L, F' = f, from sigma = 0, f = r/(1-r) at a.  Returns [sigma(b), f(b) - 1/(1-r),
-    F(0)] and the nodes."""
+    F(0)] and the nodes.  visc: a constant viscosity instead of the rule (laminar check only): sig is then the stress
+    visc f', sig_a its value at a, and lo, hi are unused."""
     out = []
-    y = np.array([0.0, r / (1 - r), Fa])
+    y = np.array([sig_a, r / (1 - r), Fa])
 
     def rhs(x, y):
         sig, f, F = y
+        if visc is not None:
+            return np.array([-F * sig / visc, sig / visc, f])
         L = KAPPA * max(x - lo, 0.0) * max(hi - x, 0.0) / (hi - lo)
         L = max(L, 1e-12)
         s1, s2 = (0.0, 0.0) if source is None else (source[0](x), source[1](x))
@@ -713,6 +716,26 @@ def mixing(r, n, start=1, tol=1e-8, source=None):
         raise NoSolution("the edges did not settle")
     L = KAPPA * np.maximum(eta - lo, 0) * np.maximum(hi - eta, 0) / (hi - lo)
     return S, float(np.max(L * np.maximum(sig, 0)) / width), eta, f, (lo, hi)
+
+
+def mixing_laminar(r, visc, X, n, tol=1e-12):
+    """S of the mixing layer with a constant viscosity on [-X, X], by this solver's own integrator and definition of
+    S (section 8 check 1; no part of the rule).  Unknowns: the stress and F at -X."""
+    f0, f1 = r / (1 - r), 1 / (1 - r)
+
+    def res(z):
+        y = mixing_shoot(r, None, None, -X, X, z[1], n, visc=visc, sig_a=math.exp(z[0]))[0]
+        return [y[1], y[2]]
+
+    low = max(f0, 0.05)
+    guess = [math.log(visc * math.sqrt((f0 + f1) / (4 * math.pi * visc))) - low * X * X / (2 * visc),
+             -X * f0 - 0.01]
+    sol = root(res, guess, method="hybr", options=dict(xtol=tol))
+    if np.max(np.abs(res(sol.x))) > 1e-8:
+        raise NoSolution("the laminar mixing layer did not converge")
+    y = mixing_shoot(r, None, None, -X, X, sol.x[1], n, visc=visc, sig_a=math.exp(sol.x[0]))[1]
+    eta, U = y[:, 0], y[:, 2] - f0
+    return (1 + r) / (2 * (1 - r)) * float(np.interp(0.9, U, eta) - np.interp(0.1, U, eta))
 
 
 # --------------------------------------------------------------------------------------------------------- one solution

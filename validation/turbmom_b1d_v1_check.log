@@ -26,6 +26,8 @@ A sink                   H               exact 2.0696938  computed 2.0696977  er
 A plane_jet              S, constant N   exact 0.062145552  computed 0.062145552  err 3.1e-13  PASS
 A round_jet              S, constant N   exact 0.06627417  computed 0.06627417  err 8.6e-13  PASS
 A plane_wake             S, constant N   exact 0.027725887  computed 0.027725887  err 3.1e-13  PASS
+A round_wake             S, constant N   exact 0.027725887  computed 0.027725887  err 3.1e-13  PASS
+A mixing_r03             S, constant N   numerical reference 0.050255434 (two tolerances differ 1e-13)  computed 0.050255477  err 8.6e-07  PASS
 B channel                Ub_plus         errors 4.0e-05 1.0e-05 2.5e-06  order  2.00  PASS
 B pipe                   Ub_plus         errors 3.3e-05 8.8e-06 2.2e-06  order  1.97  PASS
 B pipe                   lambda          errors 6.6e-05 1.8e-05 4.5e-06  order  1.97  PASS
@@ -54,6 +56,7 @@ B mixing_r03             end residuals   errors 1.5e-09 9.2e-11 5.6e-12  order  
 B plane_jet              S               errors 5.8e-08 3.8e-09 2.5e-10  order  3.92  PASS
 B round_jet              S               errors 4.6e-07 3.6e-08 2.7e-09  order  3.74  PASS
 B plane_wake             S               errors 6.7e-16 4.2e-15 3.3e-15  order round-off  PASS
+B round_wake             S               errors 1.0e-15 3.3e-15 3.2e-15  order round-off  PASS
 C channel                Ub_plus         turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  PASS
 C pipe                   Ub_plus         turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  PASS
 C pipe                   lambda          turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  PASS
@@ -77,6 +80,7 @@ C sink                   H               turbulent  grids [200, 400]  starts dif
 C plane_jet_src          S               turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 1.2e-07  PASS
 C round_jet_src          S               turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 8.2e-08  PASS
 C plane_wake_src         S               turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 8.9e-08  PASS
+C round_wake_src         S               turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 6.8e-08  PASS
 C mixing_r03             S               turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 5.1e-08  PASS
 D channel                Ub_plus         first 19.065621  second 19.065633  diff 6.3e-07  PASS
 D pipe                   Ub_plus         first 20.020702  second 20.020714  diff 6.2e-07  PASS
@@ -106,5 +110,6 @@ D plane_jet_src          S               first 0.11951288  second 0.11951287  di
 D round_jet_src          S               first 0.086265345  second 0.086265329  diff 1.9e-07  PASS
 D plane_wake_src         S               first 0.044158892  second 0.044158888  diff 9.1e-08  PASS
 D mixing_r03             S               first 0.059537907  second 0.059535101  diff 4.7e-05  PASS
-not checked: mixing layer has no closed-form laminar solution (B and D cover it)
+D round_wake_src         S               first 0.02432329  second 0.024323288  diff 6.4e-08  PASS
+note: the mixing layer's A line is against a numerical reference, not an exact solution
 failed: 0

@@ -1,7 +1,8 @@
 # The solver of version 1 (`principle-c1`) on B1D
 
 Code [`src/turbmom/b1d_v1.py`](../../../src/turbmom/b1d_v1.py), equations as in
-[version1_statement.md](version1_statement.md). Rows: `tools/b1d_v1_rows.py` (**not run**). Checks:
+[version1_statement.md](version1_statement.md). Rows: `python tools/b1d_run_rows.py start --v1` (**not run**;
+the rows as cases: `tools/b1d_v1_rows.py`). Checks:
 `validation/turbmom_b1d_v1_check.py` and its log; second code `validation/turbmom_b1d_v1_second.py`; off-row cases
 [`v1_cases.json`](v1_cases.json). No benchmark row was solved and nothing was compared with a target.
 
@@ -46,19 +47,45 @@ the start's stress each way), the stop tolerances.
 
 | Check | Result |
 |---|---|
-| A, exact solutions, rule off or constant N | all within 0.01%; **none for the mixing layer** (no closed form) |
+| A, exact solutions, rule off or constant N | all within 0.01%; the mixing layer against a **numerical reference**, below |
 | B, manufactured solutions | second order for wall flows, supersonic and sink; fourth order or round-off for free shear |
 | C, two starts, steps 2 and 3, records read by the scorer's `start_state` | pass |
 | D, second code | every quantity within 0.1%; largest difference 5e-5 (mixing layer) |
 
+**Mixing layer, SPEC section 8 item 1 (for the judge to accept or not).** With a constant viscosity the similarity
+equation −F f′ = ν f″ has no closed form. The reference is numerical: r = 0.3, ν = 4·10⁻⁴ on [−0.2, 0.2], shot
+outwards from η = 0 with scipy's DOP853 at relative tolerances 10⁻¹² and 3·10⁻¹⁴ (S differs by 1e-13 between them).
+The solver integrates with its own fixed-step RK4 from the lower end and differs by 8.6e-7. It tests the integrator,
+the F(0) condition and S; it does not test the search for the turbulent span's two ends.
+
 - In the manufactured wall cases the constants come from an adaptive quadrature of the rule, using the rule's own
   length and inversion functions. An error in those two formulas is caught by D, not by B.
 - The second code was written by a separate agent from the page, SPEC section 4 and the case file, without reading the
-  first. While searching SPEC it saw some reference values and reference-model errors; it used none.
+  first.
 - The second code found one fault in the first (a factor of two in the zero-friction Couette-Poiseuille condition,
   fixed before this log) and the curved-channel error above.
 - Not verified: the injection/suction flow (not coded), mixing r = 0 (a row; only r = 0.02 and 0.8 were seen to converge
   off-row), and any benchmark row.
+
+## What the second code's author saw
+
+A keyword search of SPEC.md for the supersonic settings returned single lines from outside section 4. As the author
+lists them from memory of that session (no new search):
+
+| Where | Flow | Seen |
+|---|---|---|
+| SPEC 12 | supersonic channel, 4 rows | old C_f 0.00608, 0.00499, 0.00418, 0.00982 and new centres 0.00779, 0.00640, 0.00535, 0.00700 |
+| SPEC 9 | open channel (the line was cut; Re_τ 994) | a model's error, −0.81% to −0.12% |
+| SPEC 9 | supersonic channel CH15B | S-A error "from +29.7% to" (cut) |
+| SPEC 5, 12 | supersonic | the Mach 3 band 2.3% (was 1%); Re_b up to 1.7% lower; Pr 0.72; S-A form sensitivity of C_f 0.6 to 1.3% |
+| statement 2.3 | mixing layer r = 0.6 | 0.066 and 0.058: two codes' values of **our rule**, not a target (the author took them for one against a target) |
+
+Its choices (author's account): supersonic method, grid, relaxation, tolerance and first guess rest on generic
+numerics, and the definitions on SPEC section 4; nothing was fitted to or compared with those C_f values, and its grid
+stop is n against 2n. No jet, wake, sink or curved-channel value was seen. For the mixing layer it cannot exclude that
+0.066 or 0.058 coloured its sense of a plausible size; three starting guesses give the same S to 1e-14. Its supersonic
+answer agrees with the first code's, written without those lines in that search, to 5e-7. **The first code's author
+(this session) had read more: Result files with this rule's errors, and SPEC in full.**
 
 ## For the start and the score
 
@@ -66,22 +93,29 @@ the start's stress each way), the stop tolerances.
   ν_t cannot change the answer (page, section 2.3).
 - Start friction velocities come from the rows' reference values, as SPEC section 4 says; they centre a search.
 
-## What the adapter needs for this model
+## Adapter and runner
 
-`tools/b1d_adapter.py` refuses these records today. It needs:
+`tools/b1d_adapter.py --model v1` and `tools/b1d_run_rows.py --v1` carry version 1. The reference models' records and
+answers are byte-identical to those of the tools before the change (`tests/test_b1d_v1_tools.py`); `b1d_score.py` is
+not touched.
 
-1. A `MODELS` entry `v1` with its column name, `cal_key` "principle-c1" and `reference` null.
-2. `SOURCES` for it: `src/turbmom/b1d_v1.py` and `src/turbmom/sigma.py` (the constants), from one checkout for both
-   "wall" and "free" records.
-3. Its section 8 results and second-code differences read from `turbmom_b1d_v1_check.log` (lines `A`, `B`, `D`), not
-   from the reference solvers' logs.
-4. Held-back rows allowed to be absent: injection/suction has no record, so it reads "not run". It now refuses a
-   missing scored row.
-5. Nothing for rough walls: their records declare "no defined form" in the frozen scorer's words.
+```
+python tools/b1d_run_rows.py start --v1 --out DIR --run-rows          # not before SPEC section 9 allows it
+python tools/b1d_adapter.py --records DIR/records --model v1 -o v1.json   # writes v1.json.beside.md too
+python tools/b1d_score.py v1.json --md tables.md --json tables.json
+```
 
-Two things the frozen scorer cannot carry, so they go in the register with each score: the other free-shear branches
-(`FREE_SIDE`, printed by the runner; `side` has no field for them), and the calibration rows (50, page section 4), of
-which the row files label only the free-shear ones for `principle-c1`.
+- **Rough walls (13):** recorded as "cannot run", in the frozen scorer's words.
+- **Injection/suction (2):** never planned or solved; a record for one is refused. The frozen scorer has no "held back"
+  status, so the rows have no answer and read **"not run"** (SPEC section 9's own word). F4 then drops out of that
+  document's headline, which is the headline of the 117. Scoring version 1 in one document with the reference models
+  drops F4 from their headline too (their 117 figure); their 119 figure needs their own document.
+- **Section 8 status** comes from `turbmom_b1d_v1_check.log`; second-code differences from its D lines.
+- **Beside the score:** `v1_beside_score.json` (free-shear branches, the 50 calibration rows, "of 117, final check not
+  run", the curved bulk and mixing reference notes). `b1d_adapter.beside_text(path, tables)` also splits the rows
+  passed by the calibration list.
+- **Calibration marks in the scorer's tables:** the row files carry a `principle-c1` label on the free-shear rows and
+  "not a calibration row (no roughness data)" on the transitional ones. Its other tables print "no label".
 
 Before injection/suction can be run, its code has to be written (page section 2.1) and checked away from the rows'
-parameters, and the meaning of Re_m and V/U_m read from that data directory.
+parameters, and the meaning of Re_m and V/U_m taken from the reference columns' definitions.

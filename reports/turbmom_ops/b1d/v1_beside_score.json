@@ -1,0 +1,79 @@
+{
+ "note": "Printed beside every score of version 1 (version1_statement.md sections 0 and 4; SPEC section 9). The frozen scorer has no field for these.",
+ "notes": [
+  "Of 117 rows, final check not run: the 2 injection/suction rows are held back (SPEC section 9), have no answer and read \"not run\"; family F4 is left out of this column's headline.",
+  "13 rows of F5 have no defined form (\"cannot run\"), so version 1 cannot pass all 117.",
+  "Free shear: Result 50 amendment 3 records other self-consistent solutions, reached from other starting edges: plane jet 0.181 or 0.111, round jet 0.124, 0.105 or 0.072, plane wake 0.069 or 0.049 (that code, its grids). Version 1 is the upper branch.",
+  "Curved channel: the mean velocity held at 1 is the gap mean (CURVED_BULK); the choice against the r-weighted mean is with the judge.",
+  "Mixing layer, SPEC section 8 item 1: the exact-solution check is against a high-accuracy numerical reference, not a closed form; for the judge to accept or not.",
+  "Calibration rows of principle-c1 (50) are listed here; the row files label only the free-shear ones."
+ ],
+ "calibration_rows": {
+  "smooth channel": [
+   "channel.Ub.Re186",
+   "channel.Ub.Re547",
+   "channel.Ub.Re934",
+   "channel.Ub.Re2004",
+   "channel.Ub.Re4179"
+  ],
+  "smooth pipe U_b": [
+   "pipe.Ub.Re496",
+   "pipe.Ub.Re1132",
+   "pipe.Ub.Re1972",
+   "pipe.Ub.Re3027",
+   "pipe.Ub.Re6008",
+   "pipe.Ub.Re12055"
+  ],
+  "open channel": [
+   "open_channel.Ub.Re181",
+   "open_channel.Ub.Re541",
+   "open_channel.Ub.Re994",
+   "open_channel.Ub.Re1996",
+   "open_channel.Ub.Re3009",
+   "open_channel.Ub.Re6010"
+  ],
+  "plane Couette": [
+   "couette.Cf.Re170",
+   "couette.Cf.Re258",
+   "couette.Cf.Re509",
+   "couette.Cf.Re989",
+   "couette.Cf.Re1033",
+   "couette.Cf.Re1975"
+  ],
+  "free shear": [
+   "free_shear.S.plane_jet",
+   "free_shear.S.round_jet",
+   "free_shear.S.plane_wake",
+   "free_shear.S.mixing_r0",
+   "free_shear.S.mixing_r06"
+  ],
+  "curved channel": [
+   "curved_channel.Cf_convex.R10.Re87000",
+   "curved_channel.Cf_convex.R20.Re87000",
+   "curved_channel.Cf_convex.R3.Re87000",
+   "curved_channel.Cf_convex.R40.5.Re87000",
+   "curved_channel.Cf_convex.R6.Re87000",
+   "curved_channel.Cf_concave.R10.Re87000",
+   "curved_channel.Cf_concave.R20.Re87000",
+   "curved_channel.Cf_concave.R3.Re87000",
+   "curved_channel.Cf_concave.R40.5.Re87000",
+   "curved_channel.Cf_concave.R6.Re87000"
+  ],
+  "supersonic": [
+   "compressible_channel.Cf.CH15A",
+   "compressible_channel.Cf.CH15B",
+   "compressible_channel.Cf.CH15C",
+   "compressible_channel.Cf.CH3",
+   "compressible_pipe.Cf.P15A",
+   "compressible_pipe.Cf.P15B",
+   "compressible_pipe.Cf.P15C"
+  ],
+  "Couette-Poiseuille CPQS": [
+   "cp_cpqs.Retau_fpg.C3000a",
+   "cp_cpqs.Retau_fpg.C6000a",
+   "cp_cpqs.Retau_fpg.C6000b",
+   "cp_cpqs.Retau_fpg.C12000a",
+   "cp_cpqs.Retau_fpg.C12000b"
+  ]
+ }
+}
