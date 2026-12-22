@@ -14,9 +14,9 @@ Last rewritten 2026-12-22.
   with its target). Branch `claude/b1d-solver-1d`.
 - **Free-shear solver:** not audited. Open: k-ω on all F7 flows and SST on the plane wake fail their manufactured check.
   Branch `claude/b1d-solver-free`.
-- **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is **not upheld yet**
-  ([report](judge/b1d_version1_solver_audit.md)): the root search for one Couette-Poiseuille form (5 rows) can miss a solution.
-  The adapter to the scoring script is upheld with limits. Branch `claude/b1d-version1-statement`.
+- **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
+  limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); two adapter faults are being fixed. Not merged: CI on
+  main comes first. Branch `claude/b1d-version1-statement`.
 - **CI on main is expected to fail** since dea8ba3 until a fix from `claude/b1d-stress-transport` is merged: in the stress-model screen,
   strong rotation and curvature points converge on one processor type and not on another. The mild points agree on both.
 - **Scoring script: FROZEN WITH LIMITS** (4979057, [b1d/scoring.md](b1d/scoring.md)). The adapter that writes its

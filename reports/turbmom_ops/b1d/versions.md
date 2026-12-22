@@ -37,7 +37,8 @@ already been touched by some version of our code (SPEC section 9).
 ## Owed before version 1
 
 - Done 2026-12-22: the [statement of the form](version1_statement.md) used on each flow, judged FROZEN WITH LIMITS. It has a form on
-  106 rows and none on the 13 rough-wall rows, so version 1 cannot pass all 117. Still owed: its solver and the SPEC section 8 checks.
+  106 rows and none on the 13 rough-wall rows, so version 1 cannot pass all 117. Its solver is upheld with limits
+  ([audit](../judge/b1d_version1_solver_audit.md), [difference check](../judge/b1d_version1_solver_diffcheck.md)): 104 rows can be solved, 13 cannot run, 2 are held back. Still owed: small adapter fixes, then the scores of the three reference models.
 - Calibration labels: the judged statement counts 50 rows as calibration and 54 not. In `rows.json`, 108 of 119 rows have none, and the frozen script accepts only the label sets it was frozen with. For a
   later version the calibration rows are listed here.
 
