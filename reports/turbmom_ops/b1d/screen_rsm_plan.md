@@ -28,3 +28,9 @@ Strong points are reported and decide nothing; they show which term must change.
 
 **Numerics.** Grids 200 and 400 (doubling on until wall friction changes by less than 0.5%), two starts, status words as in
 SPEC section 4. An unconverged or start-dependent point is reported as such, and counts as outside.
+
+**Corrections before the solves they touch (2026-12-22).** (1) Couette: the two cases are from Pirozzoli, Bernardini & Orlandi
+2014 (Re_τ 509.47 and 989.39 in the files), not Lee & Moser; both are also benchmark-row flows, so this point is not blind.
+(2) Curved channel: the simulation holds the r-weighted mean velocity at 1 (the plain gap mean is up to 0.17% lower), so that
+mean is the primary definition of Re_b here and the gap mean is printed beside it. (3) Rotating pipe: λ at N = 0 is column 17
+of the summary file, column 12 beside it. No line above changes.
