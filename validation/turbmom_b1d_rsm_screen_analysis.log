@@ -1,0 +1,65 @@
+1. homogeneous equilibrium of the published model, P/eps = (Ce2-1)/(Ce1-1) = 1.8864
+  rotation: equilibrium exists for -0.076 < Omega/S < +0.521; exact linear instability for 0 < Omega/S < 0.5
+     Omega/S      -uv/k  S k/eps
+      -0.050     0.1951    9.668
+      -0.020     0.2772    6.805
+       0.000     0.3165    5.960
+       0.020     0.3486    5.411
+       0.050     0.3870    4.875
+       0.100     0.4321    4.365
+       0.250     0.4715    4.001
+       0.400     0.3806    4.956
+       0.500     0.1743   10.821
+  curved: equilibrium exists for -0.521 < (U/r)/g < +0.076; exact linear instability for -0.5 < (U/r)/g < 0, g = dU/dr - U/r
+     (U/r)/g      -uv/k  S k/eps
+      -0.200     0.4723    3.994
+      -0.100     0.4321    4.365
+      -0.050     0.3870    4.875
+      -0.020     0.3486    5.411
+       0.000     0.3165    5.960
+       0.020     0.2772    6.805
+       0.050     0.1951    9.668
+
+2. local ratio and alpha in the screen's solutions (first start, n = 400); H = half gap
+   point                    wall         y/H     ratio  alpha
+   rotating Ro 0.15         unstable    0.03    +0.014  0.813
+   rotating Ro 0.15         unstable    0.10    +0.069  0.989
+   rotating Ro 0.15         unstable    0.30    +0.198  1.000
+   rotating Ro 0.15         stable      0.03    -0.011  0.585
+   rotating Ro 0.15         stable      0.10    -0.036  0.881
+   rotating Ro 0.15         stable      0.30    -0.074  0.990
+   rotating Ro 0.45         unstable    0.03    +0.061  0.778
+   rotating Ro 0.45         unstable    0.10    +0.327  0.981
+   rotating Ro 0.45         unstable    0.30    +0.448  0.999
+   rotating Ro 0.45         stable      0.03    -0.023  0.313
+   rotating Ro 0.45         stable      0.10    -0.043  0.606
+   rotating Ro 0.45         stable      0.30    -0.363  0.892
+   curved r_c/H 40.5        convex      0.03   +0.0014  0.781
+   curved r_c/H 40.5        convex      0.10   +0.0075  0.979
+   curved r_c/H 40.5        convex      0.30   +0.0215  0.999
+   curved r_c/H 40.5        concave     0.03   -0.0015  0.805
+   curved r_c/H 40.5        concave     0.10   -0.0079  0.985
+   curved r_c/H 40.5        concave     0.30   -0.0253  1.000
+   curved r_c/H 20          convex      0.03   +0.0028  0.767
+   curved r_c/H 20          convex      0.10   +0.0145  0.975
+   curved r_c/H 20          convex      0.30   +0.0389  0.999
+   curved r_c/H 20          concave     0.03   -0.0031  0.813
+   curved r_c/H 20          concave     0.10   -0.0165  0.987
+   curved r_c/H 20          concave     0.30   -0.0544  1.000
+
+3. friction over the plane channel's (model plane u_tau^2/U_b^2 2.503807e-03, simulation 2.500e-03)
+   point                    wall         model      sim model change / sim change
+   rotating Ro 0.15         unstable     1.148    1.225                   0.65
+   rotating Ro 0.15         stable       0.471    0.681                   1.66
+   rotating Ro 0.45         unstable     0.979    0.929                   0.30
+   rotating Ro 0.45         stable       0.207    0.353                   1.23
+   curved r_c/H 40.5        convex       0.914    0.846                   0.56
+   curved r_c/H 40.5        concave      1.079    1.176                   0.45
+   curved r_c/H 20          convex       0.837    0.811                   0.86
+   curved r_c/H 20          concave      1.137    1.234                   0.58
+   curved r_c/H 10          convex       0.728    0.763                   1.15
+   curved r_c/H 10          concave      1.201    1.272                   0.74
+   curved r_c/H 6           convex       0.630    0.706                   1.26
+   curved r_c/H 6           concave      1.237    1.281                   0.84
+   curved r_c/H 3           convex       0.438    0.575                   1.32
+   curved r_c/H 3           concave      1.246    1.241                   1.02

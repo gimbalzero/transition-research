@@ -16,6 +16,10 @@ treated as such only when it is labelled so in the log: it follows the word `ite
 it sits right-aligned under one of those words in the nearest table header above it. The line's layout must still
 match, and every other number on the line is compared as usual.
 
+The provenance line `source hash <16 hex digits>` of the R117 scripts hashes every file of src/turbmom, so it changes when any
+module is added. It says which code made the log and is not a result: a different hash is printed as NOTE and does not
+fail the replay. Everything else on that line, and every number of the log, is compared as usual.
+
 Machine-class references. Some logs depend on the machine class itself, not only on the last digit: a solve that is
 ill-conditioned, stops at an iteration cap or ends on a threshold gives a different printed value on an AVX2 machine
 (numpy X86_V3 kernels, OpenBLAS Haswell, like GitHub's AMD runners) than on an AVX-512 one (reports/turbmom_ops/
@@ -43,6 +47,20 @@ def norm(text):
 
 PATH_WORD = re.compile(r"\b(iters|dvel|dturb)\b")
 PATH_LABEL = re.compile(r"\b(?:iters|dvel|dturb)\s+$")
+
+
+SOURCE_HASH = re.compile(r"^source hash [0-9a-f]{16}(?=;|$)")
+
+
+def source_hash_note(a, b):
+    """(a, b, note): the lines with a source-hash prefix made equal where both have one at the same place."""
+    b, note = list(b), None
+    for i, (x, y) in enumerate(zip(a, b)):
+        hx, hy = SOURCE_HASH.match(x), SOURCE_HASH.match(y)
+        if hx and hy and hx.group() != hy.group():
+            note = f"log made with {hx.group()}, replayed with {hy.group()[12:]}"
+            b[i] = hx.group() + y[hy.end():]
+    return a, b, note
 
 
 def path_ends(header):
@@ -124,7 +142,9 @@ def verify(script, timeout):
     if r.returncode != 0:
         print(f"FAIL {script}: exit {r.returncode}\n{r.stderr[-2000:]}")
         return False
-    a, b = norm(ref), norm(new)
+    a, b, note = source_hash_note(norm(ref), norm(new))
+    if note:
+        print(f"NOTE {script}: {note}")
     bad = differing(a, b)
     if len(a) != len(b) or bad:
         print(f"DIFF {script}: {len(a)} vs {len(b)} lines, {len(bad)} differ beyond tolerance{tag}")

@@ -8,3 +8,4 @@ validation/turbmom_r115_rescore.py   # 270 jobs; R115 row (full replay byte-iden
 validation/turbmom_r116_rescore.py   # 542 jobs; R116 row (541/542 re-run identical, 2026-12-18)
 validation/turbmom_sep_hill_kw_192.py   # 2.6 h; R114 hill k-w 192 (replayed byte-identical, R114 row; its stop-test mark is machine-dependent, nightly_drift.md P9)
 validation/turbmom_sep_step_kw_l2.py   # over 5.5 h on the AVX2 runner (timed out in main CI run 50652303968, 2026-12-20); R114 step k-w level 2 (job A2 replay byte-identical, x_r/H 6.6981, R114 row)
+validation/turbmom_sep_step_sa_l2.py   # over 5.5 h on the CI runner (timed out in main CI runs 50808171231 and 50879002998, 2026-12-21); R114 step S-A level 2 (job A2 replay byte-identical, x_r/H 6.1099, R114 row)
