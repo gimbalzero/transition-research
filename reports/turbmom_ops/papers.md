@@ -653,6 +653,9 @@ Columns:
 | Spalart1986 | Spalart, P. R. (1986). Numerical study of sink-flow boundary layers. J. Fluid Mech. 172, 307–328. Also NASA TM-88220 (1986), Numerical simulation of boundary layers. Part 3: Turbulence and relaminarization in sink flows | https://ntrs.nasa.gov/citations/19880004901 | data/sink_flow_spalart1986; R80, R81, R86; B1D bands proposal | ? |
 | Spalart1992 | Spalart & Allmaras (1992), one-equation turbulence model. details? | doi? | src/turbmom/sa.py (baseline closure); rans2d.py, rans2d_curv.py (SA-noft2); tools/unfinished/scorecard_sep_unfinished.py (unfinished) | ? |
 | Spalart1994 | Spalart & Allmaras (1994), one-equation turbulence model. details? | doi? | src/turbmom/sa.py, sigma.py; R62, R78 | ? |
+| SpezialeMhuiris1989b | Speziale, C. G. & Mac Giolla Mhuiris, N. (1989). On the prediction of equilibrium states in homogeneous turbulence. J. Fluid Mech. 209, 591-615 (journal pages from memory, unverified); NASA CR-181659 / ICASE 88-27 (1988) | https://ntrs.nasa.gov/citations/19880013790 | b1d/what_a_rule_needs.md, section 3: published window of the simplified LRR model; pp. 14-18 read | open NTRS (upload) |
+| SpezialeYounisBerger2000 | Speziale, C. G., Younis, B. A. & Berger, S. A. (2000). J. Fluid Mech. 407 (axially rotating pipe; from the prior-art check). details? | doi? | b1d/what_a_rule_needs.md: may contain the pipe bound; not read | wanted |
+| SpezialeAbidBlaisdell1996 | Speziale, C. G., Abid, R. & Blaisdell, G. A. (1996). Phys. Fluids 8, 781 (from the prior-art check). details? | doi? | b1d/what_a_rule_needs.md; not read | wanted |
 | Speziale1991 | Speziale, Sarkar & Gatski (1991), SSG pressure-strain model. details? | doi? | R68; validation/turbmom_r68_phi.py | ? |
 | Sreenivasan1981 | Sreenivasan (1981). AIAA J. (plane wake). details? | doi? | R47 | ? |
 | Sreenivasan1982 | Sreenivasan & Narasimha (1982). J. Fluids Eng. (plane wake). details? | doi? | R47 | ? |

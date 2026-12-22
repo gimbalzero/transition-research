@@ -23,3 +23,7 @@
 
 6. |b12| needed for R = -1 over the largest a real velocity field allows, all three normal stresses inside their range:
    at least 1.27 times
+
+7. Against a published closed form: Speziale & Mac Giolla Mhuiris (ICASE 88-27, 1988), Omega/S = -R/2, equilibrium for -0.0904 to 0.3761
+   simplified LRR model, C1 1.8, C2 0.6 (here g1 3.6, g3 4 C2/3 = 0.8, g4 = g5 = 2 C2 = 1.2), Ce1 1.45, Ce2 1.90
+   this page's formula: -0.0904 to 0.3761

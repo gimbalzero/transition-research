@@ -54,3 +54,11 @@ for d, e in zip(D[ok][::53], E[ok][::53]):
     M = window(d, e, bs, line(d, e))[0]
     best = min(best, bs[np.argmax(M >= 1)] / np.sqrt(((d + e) / 2 + 1 / 3) * ((e - d) / 2 + 1 / 3)))
 print(f"   at least {best:.2f} times")
+from turbmom_v2_class_limit import ends
+
+print("\n7. Against a published closed form: Speziale & Mac Giolla Mhuiris (ICASE 88-27, 1988), Omega/S = -R/2, equilibrium for -0.0904 to 0.3761")
+print("   simplified LRR model, C1 1.8, C2 0.6 (here g1 3.6, g3 4 C2/3 = 0.8, g4 = g5 = 2 C2 = 1.2), Ce1 1.45, Ce2 1.90")
+p = 0.90 / 0.45
+l = (3.6 + 2 * (p - 1)) / p
+M, lo, hi = ends(1.2, (2 - 1.2) / (3 * l), 0.0, l)
+print(f"   this page's formula: {-hi / 2:.4f} to {-lo / 2:.4f}")
