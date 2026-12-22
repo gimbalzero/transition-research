@@ -287,8 +287,8 @@ sink flow; the judge audits them before the first score.
 - **Fitted rows.** Rows on data a rule's constants were fitted to are marked and counted apart, for every column.
 - **Blind test.** `vault/heldout1` stays sealed. It is opened once, for a frozen rule, on the owner's decision.
 - **Versions of our rule** (owner, 2026-12-22; tightened the same day after `../judge/b1d_versions_gate.md`). After the
-  three reference columns are in and judged, each new version of our rule is scored once, on every row, with its constants
-  frozen beforehand. The register is [`versions.md`](versions.md); no score of our rule is quoted without it.
+  three reference columns are in and judged, each new version of our rule is scored once, on every row except the two of the final check
+  below, with its constants frozen beforehand. The register is [`versions.md`](versions.md); no score of our rule is quoted without it.
   - **A version** is a named set of equations, constants, boundary, edge and start conditions, inputs and numerical
     options. Any change that can move a row is a new version.
   - **Version 1 is `principle-c1`**, scored as it stands once its free-shear edge and start statement is committed and
@@ -310,7 +310,7 @@ sink flow; the judge audits them before the first score.
   - **Every version stays** in the register with its rows passed, rows that passed in any earlier version and fail now,
     and rows whose error grew by more than w/5 since the last version. Passes on rows that at least one reference model
     fails are quoted too.
-  - **Stop.** The work goes back to the owner at a full pass, after three versions in a row that do not raise the best
+  - **Stop.** The work goes back to the owner at a full pass or a missed final check, after three versions in a row that do not raise the best
     number of rows passed, or when a target or limit looks wrong. A target or limit changes only on evidence from its
     sources, judged without our error being shown, and then every column is scored again.
   - **What a full pass says.** The rows have shaped every version, the first included. A full pass says that version N,
@@ -318,14 +318,17 @@ sink flow; the judge audits them before the first score.
     calibration list. It is not a prediction. The sealed set tests a few flows only: channel, radial jets, suction layer
     and sink flow; nothing on Couette flow, rotation, curvature, roughness or supersonic flow. It is opened once, on the
     owner's decision.
-  - **Held back for the owner:** the two injection/suction rows are the only ones our code has not touched. They stay "not
-    run" for our rule until the owner says whether to keep them as a last check or to score them with every version.
+  - **Final check (owner, 2026-12-22):** the two injection/suction rows (F4), the only ones our code has not touched, are
+    kept back. No candidate or version of our rule is solved on that flow or compared with its data, in any solver, until
+    a version passes the other 117 rows. That version, unchanged, is then scored on them once. Until then they read "not
+    run" for our rule and every quoted score says "of 117, final check not run". If the version misses, the miss is
+    reported, and the rows are ordinary rows from then on. The reference models are scored on them as usual.
 
 ## 10. When is 1-D checked off?
 "Checked off" has one meaning, and it needs every flow in section 3, free shear and transitional roughness included:
 - **The benchmark** is checked off when every flow has rows, every row has a verified status for the three reference
   models, and the judge has passed the result.
-- **Our rule** is checked off in 1-D when it passes every row of that full set. The rule meant is the frozen set
+- **Our rule** is checked off in 1-D when it passes every row of that full set, the final check of section 9 included. The rule meant is the frozen set
   `principle-c1`, or a later frozen set named before it is scored. Otherwise each failing row is listed with the
   assumption it points to, and that list starts the next 1-D derivation.
 - Reported rows need a value but do not count for checking off.
@@ -373,7 +376,7 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Sink flow at K 2.5e-6, 2 (band) (2026-12-22, after the freeze, before any row was scored; owner's approval) | Re_θ 3%, H 1% | Re_θ 17.9%, H 1.3% | part b had been left empty although the source's own figures 1 and 2 plot the independent experiment of Jones & Launder (1972) at the same K. At K 1.5e-6 it lies 1.5% and 0.7% from the DNS, inside the floors, which stay. How it was found, and what had been seen: `bands_notes.md`. No centre or input changed |
 | Sink flow, 4 (centre) (2026-12-22, after the freeze, before any row was scored; owner's approval) | Re_θ at K 2.75e-6: 393; H at K 1.5, 2.5, 2.75e-6: 1.435, 1.544, 1.553 | 385; 1.419, 1.530, 1.540 | our reading of the source's figures 1 and 2 was 1 to 2% high. The new values are the judge's (`../judge/b1d_sink_bands_gate.md`, item 6). The limits stay at 3%, 1%, 1.3% and 1%: at K 1.5e-6 the text's β = −0.58 is 0.7% from the new H once its rounding is allowed for, below the floor (2.7% if the digits were exact). The known results on these rows, S-A's published H of 1.35 and Result 86, fail before and after. In H the change moves S-A closer (−5.9% to −4.9%) and our own rules further away (by about 1 point); in Re_θ at K 2.75e-6 it moves our own rules closer (−14.2% to −12.5%). A second judge, reading the figures before seeing these values, confirms them within 0.001 in H (`../judge/b1d_sink_centres_gate.md`). Result 86 keeps the old values |
 | Section 9, how often our rule is scored, and section 10, when it is run (2026-12-22, after the freeze, before any row was scored; owner's approval) | our rule is scored once; run only when the owner says so | each version is scored once on every row, every version reported; run after the three reference columns | the owner's plan is to correct the 1-D derivation until the set is passed, which needs more than one scoring. No centre, band, input or status changed |
-| Section 9, the conditions for versions (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day) | one paragraph per version | what a version is, version 1, a fixed calibration list, a log of screens, scoring again, a stop rule, what a full pass says, two rows held back | the judge found the first wording NOT TESTABLE (`../judge/b1d_versions_gate.md`). Later versions need the judge, not a new approval by the owner. No centre, band, input or status changed |
+| Section 9, the conditions for versions (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day) | one paragraph per version | what a version is, version 1, a fixed calibration list, a log of screens, scoring again, a stop rule, what a full pass says, two rows kept as a final check (the owner's own decision) | the judge found the first wording NOT TESTABLE (`../judge/b1d_versions_gate.md`). Later versions need the judge, not a new approval by the owner. No centre, band, input or status changed |
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.

@@ -29,4 +29,8 @@ already been touched by some version of our code (SPEC section 9).
 
 - `goal.md` says the sealed set is read for each refitted version; the vault says it is opened once. The stricter one is
   followed here: once. `goal.md` was not edited.
-- The two injection/suction rows are held back: keep them as a last check, or score them with every version?
+
+## Final check
+
+Not run. The two injection/suction rows are kept for the first version that passes the other 117 rows (owner,
+2026-12-22; SPEC section 9).
