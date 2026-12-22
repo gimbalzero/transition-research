@@ -146,10 +146,13 @@ The line's words "falling stress is needed" say more than one flow can show; see
 they suggest about 1.3 to 1.4. Let f be such that the pipe's fall at Re_τ equals the channel's at Re_τ/f. f = 1: the stress line decides. f = 2: p⁺ does.
 
 **What the equations say first.** The balance is dP/dx = (1/r) d(rτ)/dr. In a plane parallel flow that is the slope of the stress, so no plane parallel flow with constant density can separate
-the two. In the pipe half of dP/dx is the slope and half is τ/r, which is geometry. So f measures how a converging wall counts, whatever name it gets.
+the two. In the pipe half of dP/dx is the slope and half is τ/r, which is geometry. That f measures how a converging wall counts is one
+reading; it may as well be curvature, confinement or the core.
 
-**Outcome: between. Neither the stress line alone nor p⁺ alone carries it** ([output](../b1d/screens/pipe_channel_factor_output.txt); script and ranges committed at 59269d1; two
-faults in reading files were then fixed before anything was printed). Not judged.
+**Judged UPHELD WITH LIMITS** (`judge/v2_low_re_audit.md`, last part). *The judge's MAY CLAIM sentence goes here word for word once it is on the coordinator's branch.*
+
+**Outcome by the line: between** ([output](../b1d/screens/pipe_channel_factor_output.txt); script and ranges committed at 59269d1; two faults in reading files were then fixed before
+anything was printed). After the judge: **p⁺ alone is out; the stress slope alone is disfavoured, not cleanly out.**
 
 | Pipe | Channel | f | interval, source error 4.7% in length | reads as |
 |---|---|---|---|---|
@@ -161,16 +164,14 @@ faults in reading files were then fixed before anything was printed). Not judged
 
 The table is against channel 5200. With the boundary layer at 1272 as reference f moves by at most 0.05 and the outcome is the same.
 
-- **p⁺ alone (f = 2) is clearly out** at Re_τ 181 and 361.
-- **The stress line alone (f = 1) is out at 181 only, and by a small margin** for one pipe (1.05). All three pairs there use one laboratory's channels, the only ones below Re_τ 180 I have, and
-  two of the three pipes are one group's.
+- **p⁺ alone (f = 2) is out** at Re_τ 181 and 361. The judge adds at 361: three other channels at 180 exceed that pipe's fall by 0.071 to 0.090, where 0.047 is allowed.
+- **The stress slope alone (f = 1) is disfavoured, not cleanly out.** Compared directly at 181, without f, eight of the judge's nine pairs differ by more than 0.047 (0.051 to 0.080);
+  Pirozzoli against Bernardini doesn't (0.038). So it isn't one laboratory's result, but it is not shown by every pair.
+- **No constant f of 1.3 may be claimed.** The values at 181 lean on Iwamoto's channels; with the other channels scaled by Re_τ^−1.6 f is 1.13 to 1.30 (judge).
 - **f does not name a cause.** Pipe and channel share more than the stress line, the zero-stress centre for one, and a converging wall changes more than p⁺.
-- f is about the same, 1.2 to 1.5, in all 15 pairs that could be formed. That is a description. No mixture and no third quantity is proposed to fit it.
+- A rule that uses slope **and** pressure gradient carries τ/r without saying so, and isn't excluded. None is proposed here.
+- *Pirozzoli 2021:* −uv is the file's own stress, and its Re_τ, 182.2, comes from a straight-line fit to the total stress. The file states 180.3, which gives f = 1.24.
 
-**Which flows could separate them later.** None that is plane and parallel (see above). Neither of these is a row or the final check; neither was looked for:
-1. *Sliding Couette flow between two cylinders,* one moving along the axis: no pressure gradient, and the stress falls as 1/r from the inner wall. If the length falls near
-   the inner wall, slope without p⁺ is enough.
-2. *A boundary layer without pressure gradient along a thin cylinder:* the same, at one wall.
-
-Both have a convex wall, where the pipe's is concave, so they test the slope against p⁺ and also bring in the opposite geometry. The failed thin-annulus case shows that this matters. A
-boundary layer with an adverse gradient has p⁺ and slope equal at the wall and different above it, but its stress rises, so it tests another regime.
+**Which flows could separate them later.** None that is plane and parallel (see above). I first named sliding Couette flow between cylinders and a boundary layer along a thin cylinder.
+*Withdrawn as a clean test:* without a pressure gradient d(rτ)/dr = 0 near the wall, so the slope there is itself −τ/r. They separate p⁺ from the rest, which is already
+settled, but not the slope from the geometry. **I know of no flow that isolates the slope.**
