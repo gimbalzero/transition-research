@@ -4,6 +4,8 @@
 audited: the Corenflos target (below). The accidental run agrees with this one exactly in all 24 finished parts (1080 numbers, 0 differences;
 [report](../../judge/b1d_accidental_comparison.md)); that is the same code, so no independent check. Quote [scores.md](scores.md) together with this page.
 
+**Second edition of the limits (2026-12-22):** the same answers scored again, side by side, in [scores_edition2.md](scores_edition2.md).
+
 ## State with the scores
 
 - **Count and what it means.** S-A 22 of 114, k-ω 20 of 114. Median error 6.2% and 9.4% (2.4% and 6.7% without rotation and curvature). 82 of the 114

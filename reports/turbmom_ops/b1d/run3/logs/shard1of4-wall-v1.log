@@ -1,0 +1,23 @@
+commit 19a3702; cmd: /home/user/transition-research/.venv/bin/python /tmp/claude-0/s/755704392552/scratchpad/wt_run3b/tools/b1d_launch3.py shard --shard 1/4 --out /tmp/claude-0/s/755704392552/scratchpad/b1d-run3b/m1 --run-rows --repeat-of fec9d1a02b96 --reason first attempt left eight rotating-channel rows without a record (tool fault, launch3.md); env: OMP_NUM_THREADS=1 
+v1 wall 000: written
+v1 wall 004: written
+v1 wall 008: written
+v1 wall 012: written
+v1 wall 016: written
+v1 wall 020: written
+v1 wall 024: written
+v1 wall 028: written
+v1 wall 032: written
+v1 wall 036: written
+v1 wall 040: written
+v1 wall 044: written
+v1 wall 048: written
+v1 wall 052: written
+v1 wall 056: written
+v1 wall 060: written
+v1 wall 064: written
+v1 wall 068: written
+v1 wall 072: written
+v1 wall 076: written
+v1 wall 080: written
+DONE exit 0

@@ -15,3 +15,5 @@ applied; the files are read by `src/turbmom/data.py`. Used by the scorecard chan
 - `hoyas_jimenez_Re{550,950,2000}.bal.{uu,vv,ww}`: component budgets of the normal stresses, same source and
   citation as the `uv` and `k` budgets (https://torroja.dmt.upm.es/channels/data/statistics/, downloaded 2026-12-13,
   unchanged). Used by `reports/turbmom_ops/first_principles/fp22_pressure_split.py` (owner sandbox).
+- `hoyas_jimenez_Re180.bal.{uu,vv,ww,kbal}`: the same at Re_tau 186, downloaded 2026-12-22 from the same archive
+  (`Re180/balances/`), unchanged. Used by `validation/turbmom_v2_requirements_channel.py`.

@@ -46,7 +46,18 @@ def without_record_hashes(answers):
     return (json.dumps(doc, indent=1, allow_nan=False) + "\n").encode()
 
 
-def test_reference_answers_are_byte_identical(tmp_path):
+@pytest.fixture
+def first_edition(monkeypatch):
+    """the golden bytes were taken on the first edition of the rows (119), kept in b1d/edition1."""
+    files = (S.B1D / "edition1" / "rows.json", S.B1D / "edition1" / "rows_f7_f5t.json")
+    rows = S.load_rows(files)
+    monkeypatch.setattr(S, "ROW_FILES", files)
+    monkeypatch.setattr(S.load_rows, "__defaults__", (files,))
+    monkeypatch.setattr(T, "ROWS", rows)
+    monkeypatch.setattr(T, "SCORED", [r for r, row in rows.items() if row["scored"]])
+
+
+def test_reference_answers_are_byte_identical(tmp_path, first_edition):
     root, out = T.make(tmp_path, models=("sa", "kw", "sst"))
     code, ans = T.run(tmp_path, root, out, ("sa", "kw", "sst"))
     assert code == 0
@@ -128,12 +139,12 @@ def test_version_1_reaches_the_frozen_scorer(tmp_path, capsys):
     by = lambda s: {ROWS[i]["family"] for i, x in status.items() if x == s}
     assert by("not run") == {"F4"} and by("cannot run") == {"F5"}
     assert sum(x == "not run" for x in status.values()) == 2 and sum(x == "cannot run" for x in status.values()) == 13
-    assert sum(x == "pass" for x in status.values()) == 119 - 15
+    assert sum(x == "pass" for x in status.values()) == 117 - 15             # second edition: 117 scored
     assert result["left_out"] == ["F4"]                       # the headline of the 117
     beside = (tmp_path / "answers.json.beside.md").read_text()
     assert "Calibration rows: 50" in beside and "final check not run" in beside and "upper branch" in beside
-    assert ("Version 1: 104 of 117, final check not run; 13 of the 117 cannot run; 50 are calibration rows, "
-            f"{104 - 50} passes outside them.") in beside
+    assert ("Version 1: 102 of 115, final check not run; 13 of the 115 cannot run; 50 are calibration rows, "
+            f"{102 - 50} passes outside them.") in beside
     assert "no reference column in this document" in beside
 
 
@@ -252,3 +263,34 @@ def test_reference_models_with_finer_grids_print_beside_and_need_no_version_1(tm
     assert "failed: 400 intervals: invented" in beside and "(not scored): 2.5" in beside
     assert "version 1" not in beside
     assert "LABEL" not in (tmp_path / "plain" / "answers.json.beside.md").read_text()
+
+
+# ---------------------------------------------------------------------------- every planned row gets a record (2026-12-22)
+
+def test_every_planned_row_gets_a_record_and_its_own_start(monkeypatch):
+    """rows that differ only in an input the rule does not hold (rotation) are one case: each still gets its record.  A
+    part whose rows ask for each quantity once is solved exactly as planned."""
+    import b1d_v1_rows as V1R
+    calls = []
+
+    def stand_in(case, quantities, limits, beside=None, **kw):
+        assert len(set(quantities)) == len(quantities)
+        calls.append(case)
+        for q in quantities:
+            beside[q] = dict(finer_grids=[], failed_checks=[], newton_correction=[], newton_shift=[])
+        return {q: "solved" for q in quantities}
+
+    monkeypatch.setattr(V1R.V, "records", stand_in)
+    several = 0
+    for case, ids in V1R.plan(ROWS):
+        calls.clear()
+        got = V1R.solve_part(case, ids, ROWS)
+        assert list(got) == ids and all(r["solves"] for r in got.values())
+        if case is None:
+            continue
+        assert calls[0] == case                                       # the planned start, as before
+        several += len(calls) > 1
+        assert all({k: v for k, v in c.items() if k != "utau"} == {k: v for k, v in case.items() if k != "utau"} for c in calls)
+        if len(calls) > 1:
+            assert ROWS[ids[0]]["flow"] == "rotating_channel" and len({c["utau"] for c in calls}) == len(calls) == 3
+    assert several == 2

@@ -1,0 +1,84 @@
+rows read 150; in the file 132; wrong in some column 16; missing 18
+  wrong   r/k  15.0 log Re 4.366: logRe -> 4.386 0.7720 1.841
+  wrong   r/k  15.0 log Re 4.466: log100lam -> 4.466 0.7850 1.924
+  wrong   r/k  15.0 log Re 4.540: log100lam logks+ -> 4.540 0.7780 1.998
+  wrong   r/k  15.0 log Re 4.590: log100lam -> 4.590 0.7810 2.049
+  wrong   r/k  15.0 log Re 4.685: log100lam -> 4.685 0.7810 2.144
+  wrong   r/k  15.0 log Re 4.725: logks+ -> 4.725 0.7800 2.184
+  wrong   r/k  15.0 log Re 5.000: log100lam logks+ -> 5.000 0.7810 2.458
+  wrong   r/k  15.0 log Re 5.155: log100lam -> 5.155 0.7780 2.608
+  wrong   r/k  15.0 log Re 5.265: logRe -> 5.285 0.7790 2.746
+  wrong   r/k  15.0 log Re 5.515: log100lam -> 5.515 0.7810 2.976
+  wrong   r/k  15.0 log Re 5.567: log100lam -> 5.567 0.7780 3.030
+  wrong   r/k  15.0 log Re 5.930: log100lam logks+ -> 5.930 0.7780 3.387
+  wrong   r/k  15.0 log Re 6.006: logRe -> 6.008 0.7800 3.475
+  wrong   r/k  60.0 log Re 5.549: logks+ -> 5.549 0.5500 2.286
+  wrong   r/k  60.0 log Re 5.945: logks+ -> 5.945 0.5510 2.686
+  wrong   r/k 126.0 log Re 5.525: logks+ -> 5.525 0.4470 1.943
+  missing r/k 126.0 log Re 5.987 log100lam 0.4470 logks+ 2.164
+  missing r/k 126.0 log Re 5.501 log100lam 0.4470 logks+ 1.878
+  missing r/k  60.0 log Re 5.130 log100lam 0.5450 logks+ 1.865
+  missing r/k  60.0 log Re 5.748 log100lam 0.5580 logks+ 2.488
+  missing r/k  60.0 log Re 5.865 log100lam 0.5550 logks+ 2.603
+  missing r/k  30.6 log Re 5.776 log100lam 0.6590 logks+ 2.814
+  missing r/k  15.0 log Re 4.410 log100lam 0.7720 logks+ 1.865
+  missing r/k  15.0 log Re 4.630 log100lam 0.7770 logks+ 2.087
+  missing r/k  15.0 log Re 4.811 log100lam 0.7810 logks+ 2.278
+  missing r/k  15.0 log Re 4.865 log100lam 0.7770 logks+ 2.322
+  missing r/k  15.0 log Re 5.098 log100lam 0.7810 logks+ 2.566
+  missing r/k  15.0 log Re 4.440 log100lam 0.7750 logks+ 1.899
+  missing r/k  15.0 log Re 4.845 log100lam 0.7750 logks+ 2.300
+  missing r/k  15.0 log Re 4.869 log100lam 0.7780 logks+ 2.327
+  missing r/k  15.0 log Re 5.310 log100lam 0.7780 logks+ 2.767
+  missing r/k  15.0 log Re 5.410 log100lam 0.7800 logks+ 2.870
+  missing r/k  15.0 log Re 5.834 log100lam 0.7810 logks+ 3.293
+  missing r/k  15.0 log Re 5.857 log100lam 0.7770 logks+ 3.314
+rows whose printed lambda is wrong in the file: 9
+mean change of the data lambda over the file's rows: +0.193%
+largest-Re fully rough row of each r/k (the benchmark's selection rule), file -> scan
+  r/k  15.0: log Re 6.006 -> 6.008  lambda 0.060256 -> 0.060256 (+0.00%)  k_s+ printed 2985 -> 2985
+  r/k  30.6: log Re 6.000 -> 6.000  lambda 0.045604 -> 0.045604 (+0.00%)  k_s+ printed 1259 -> 1259
+  r/k  60.0: log Re 5.962 -> 5.962  lambda 0.035892 -> 0.035892 (+0.00%)  k_s+ printed 500 -> 500
+  r/k 126.0: log Re 5.970 -> 5.987  lambda 0.028119 -> 0.027990 (-0.46%)  k_s+ printed 223 -> 146
+  r/k 252.0: log Re 5.991 -> 5.991  lambda 0.023529 -> 0.023529 (+0.00%)  k_s+ printed 100 -> 100
+rows whose printed columns disagree among themselves (|log k_s+| > 0.015 or |1/sqrt(lambda) - 2 log r/k| > 0.03)
+  r/k 252.0 log Re 5.787: log k_s+ 1.842 (from the others 1.816), c1 1.76 (1.76)
+  r/k 252.0 log Re 5.991: log k_s+ 2.000 (from the others 2.023), c1 1.72 (1.72)
+  r/k 126.0 log Re 5.987: log k_s+ 2.164 (from the others 2.358), c1 1.78 (1.78)
+  r/k 126.0 log Re 5.525: log k_s+ 1.943 (from the others 1.896), c1 1.78 (1.78)
+  r/k 126.0 log Re 5.560: log k_s+ 1.980 (from the others 1.932), c1 1.76 (1.76)
+  r/k  60.0 log Re 5.230: log k_s+ 1.965 (from the others 1.983), c1 1.64 (1.64)
+  r/k  60.0 log Re 5.497: log k_s+ 2.228 (from the others 2.238), c1 1.69 (1.80)
+  r/k  30.6 log Re 5.068: log k_s+ 2.158 (from the others 2.155), c1 1.70 (1.76)
+  r/k  30.6 log Re 5.776: log k_s+ 2.814 (from the others 2.867), c1 1.71 (1.71)
+  r/k  15.0 log Re 4.466: log k_s+ 1.924 (from the others 1.930), c1 1.74 (1.70)
+  r/k  15.0 log Re 4.722: log k_s+ 2.210 (from the others 2.182), c1 1.75 (1.74)
+rows with printed log k_s+ < 1.84 (one reading by eye against the file)
+rows read 212; in the file 192; wrong in some column 6; missing 20
+  wrong   r/k  15.0 log Re 4.314: u/U -> 4.314 0.7690 1.767 0.758
+  wrong   r/k  30.6 log Re 4.270: log100lam -> 4.270 0.6090 1.338 0.790
+  wrong   r/k  30.6 log Re 4.290: log100lam -> 4.290 0.6180 1.362 0.788
+  wrong   r/k  60.0 log Re 3.765: logRe -> 3.785 0.5600 0.526 0.798
+  wrong   r/k  60.0 log Re 4.540: log100lam -> 4.540 0.4870 1.248 0.811
+  wrong   r/k  60.0 log Re 4.580: logks+ -> 4.580 0.4930 1.288 0.810
+  missing r/k 507.0 log Re 4.114 log100lam 0.4560 logks+ 0.000
+  missing r/k 507.0 log Re 5.833 log100lam 0.2830 logks+ 1.525
+  missing r/k 507.0 log Re 5.940 log100lam 0.2860 logks+ 1.633
+  missing r/k 252.0 log Re 4.778 log100lam 0.3257 logks+ 0.798
+  missing r/k 252.0 log Re 5.580 log100lam 0.3551 logks+ 1.692
+  missing r/k 126.0 log Re 4.950 log100lam 0.4300 logks+ 1.377
+  missing r/k 126.0 log Re 5.130 log100lam 0.4220 logks+ 1.497
+  missing r/k 126.0 log Re 5.179 log100lam 0.4300 logks+ 1.549
+  missing r/k 126.0 log Re 5.196 log100lam 0.4300 logks+ 1.565
+  missing r/k 126.0 log Re 5.274 log100lam 0.4380 logks+ 1.647
+  missing r/k 126.0 log Re 5.290 log100lam 0.4380 logks+ 1.694
+  missing r/k 126.0 log Re 5.432 log100lam 0.4470 logks+ 1.817
+  missing r/k  60.0 log Re 3.869 log100lam 0.5310 logks+ 0.600
+  missing r/k  60.0 log Re 5.083 log100lam 0.5450 logks+ 1.818
+  missing r/k  60.0 log Re 4.924 log100lam 0.5340 logks+ 1.651
+  missing r/k  60.0 log Re 4.954 log100lam 0.5420 logks+ 1.685
+  missing r/k  60.0 log Re 5.052 log100lam 0.5350 logks+ 1.780
+  missing r/k  60.0 log Re 5.033 log100lam 0.5400 logks+ 1.763
+  missing r/k  15.0 log Re 4.000 log100lam 0.7300 logks+ 1.435
+  missing r/k  15.0 log Re 4.366 log100lam 0.7780 logks+ 1.822
+version 2: 362 rows; flagged misprints 29; marked 'two readings; u/U one reading' 212

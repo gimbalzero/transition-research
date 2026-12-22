@@ -1,0 +1,48 @@
+Screen S-A-PAIR, screen-grade. Plan: reports/turbmom_ops/b1d/screen_route_a_plan.md
+
+1. Homogeneous shear without rotation, St from 8 on: b11, b22, b12, P/eps
+   Tavoularis & Corrsin  +0.190 -0.144 -0.141  1.80
+   Tavoularis & Karnik A +0.200 -0.128 -0.165  1.39
+   Tavoularis & Karnik G +0.167 -0.118 -0.147  1.28
+   Rogers & Moin u       +0.212 -0.165 -0.163  1.73
+   Rogers & Moin w       +0.319 -0.225 -0.149  1.57
+   Rogers & Moin x       +0.195 -0.157 -0.160  1.72
+   HOM24                 +0.203 -0.162 -0.165  1.84
+   mean of the seven     +0.212 -0.157 -0.156  1.62
+   standard deviation     0.049  0.035  0.010
+
+2. Constants from the steady balance (G1 = g1 + g1* P/eps), window of R at the source's P/eps, pipe fraction at N = 1
+   mean of the seven     G1  2.58  g3*  0.00  g5  1.17  g4  1.92 | window -0.68 to +0.10 | pipe 0.44 | conditioning 0.174 | exact solution (1.65, -0.38, 1.34) not admissible: bounded fit
+   Tavoularis & Corrsin  G1  3.56  g3*  0.00  g5  1.10  g4  2.02 | window -0.72 to +0.10 | pipe 0.43 | conditioning 0.171 | exact solution (2.03, -0.50, 1.33) not admissible: bounded fit
+   Tavoularis & Karnik A G1  2.80  g3*  0.00  g5  1.21  g4  1.87 | window -0.70 to +0.12 | pipe 0.45 | conditioning 0.192 | exact solution (1.72, -0.50, 1.41) not admissible: bounded fit
+   Tavoularis & Karnik G G1  3.65  g3*  0.00  g5  1.13  g4  1.98 | window -0.76 to +0.14 | pipe 0.44 | conditioning 0.183 | exact solution (2.30, -0.59, 1.36) not admissible: bounded fit
+   Rogers & Moin u       G1  2.36  g3*  0.00  g5  1.20  g4  1.89 | window -0.66 to +0.10 | pipe 0.45 | conditioning 0.170 | exact solution (1.71, -0.25, 1.31) not admissible: bounded fit
+   Rogers & Moin w       G1  1.14  g3*  0.00  g5  1.23  g4  1.84 | window -0.64 to +0.08 | pipe 0.45 | conditioning 0.148 | exact solution (0.69, -0.25, 1.37) not admissible: bounded fit
+   Rogers & Moin x       G1  2.70  g3*  0.00  g5  1.18  g4  1.91 | window -0.68 to +0.10 | pipe 0.44 | conditioning 0.168 | exact solution (2.02, -0.25, 1.29) not admissible: bounded fit
+   HOM24                 G1  2.45  g3*  0.00  g5  1.20  g4  1.88 | window -0.66 to +0.10 | pipe 0.45 | conditioning 0.169 | exact solution (1.86, -0.21, 1.30) not admissible: bounded fit
+   check, split 1.8 instead of 0 at the same P/eps: window -0.68 to +0.10
+   published set, P/eps 1.886: -1.02 to +0.12; at 1.62: -1.02 to +0.14; judge's borrowed point (exact line g5 0.4): -1.02 to +0.14
+
+3. The split. Exact linear theory of plain shear, two grids differ by 3.3e-04: b11, b22, b12 at St 4: +0.285, -0.273, -0.141
+   rule L: g1* 0.00 (rms 0.082; at 0: 0.082; at 1.8: 0.105); St 1 to 8: 0.00
+   check: effect of HOM12's rotation on this form of equation: 0.0e+00
+
+4. Lines
+   published set: HOM14 rms 0.0661; HOM12 b, c, d 0.0550 0.0385 0.0516, together 0.0489
+   rule P: g1 -0.33, g1* 1.80, g3* 0.00, g4 1.92, g5 1.17
+      NO ADMISSIBLE VALUE: g1 not positive (plan section 4). Not run further
+   rule L: g1 2.58, g1* 0.00, g3* 0.00, g4 1.92, g5 1.17
+      line 1 shear state reached from isotropy +0.181 -0.171 -0.160 (residual 7e-16): pass
+      line 2 window -0.68 to +0.10 at P/eps 1.62: FAIL; -0.68 to +0.08 at 1.886: FAIL
+      line 3 pipe fraction 0.44: pass
+      line 4 HOM14 0.0837 (+27%); HOM12 b, c, d 0.0664 0.0286 0.0558, together 0.0527 (+8%): FAIL; halved step changes 2e-11
+      ALL FOUR: FAIL
+      apart, rotating shear (Brethouwer), rms, published in brackets: R -1.5: 0.061 (0.063); R -1.0: 0.122 (0.049); R -0.5: 0.090 (0.033); R +0.0: 0.093 (0.073); R +0.5: 0.094 (0.080)
+
+5. Single-source fits whose verdict differs from the mean's: line 2: 0 of 7; line 3: 0 of 7
+
+6. After the fact, not in the plan
+   window tool against the judge's numbers, exact line with the published pair, P/eps 1.886: g5 1.31: -1.00 to +0.50; g5 1.6: -1.02 to +0.68
+   unbounded exact solution for the mean state (g3* negative): window -0.58 to +0.08
+   every plain-shear state inside the seven sources' range, 3456 tried: 579 have admissible constants; of those keep R = -1: 0, keep R = +0.35: 0, both: 0
+   their constants: G1 1.24 to 4.72, g3* 0.00 to 0.94, g5 0.64 to 1.23; pipe fraction up to 0.45

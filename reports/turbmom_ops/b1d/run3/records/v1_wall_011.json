@@ -1,0 +1,66 @@
+{
+ "format": "b1d-record-1",
+ "model": "v1",
+ "provenance": {
+  "commit": "19a3702dd3abddfa2d72a301f8e77e73cf825bd4",
+  "script": "tools/b1d_run_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d_v1.py": "743708f953fcddcaa81045af22be5f8ff7ec4e97195058a883010b816ccf08e3",
+   "src/turbmom/sigma.py": "a71047f9ad9db997703691041d9eab6c791d169e76e8bae2ebb49f70cecfae38"
+  },
+  "tool_sha256": {
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "rough_channel.dU_trans.grit.Retau240.kplus40": {
+   "inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.145,
+    "k_s_plus": 34.8,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "solves": {
+    "rough": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2
+      }
+     ]
+    },
+    "smooth": {
+     "starts": [
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 1
+      },
+      {
+       "cannot_run": "no defined form",
+       "iteration_converged": false,
+       "start": 2
+      }
+     ]
+    }
+   },
+   "value_centre": 5.28,
+   "w": 0.3
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T18:39:41+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "5330a693f545",
+  "start": "2026-12-22T18:39:41+00:00"
+ },
+ "solver": "wall"
+}

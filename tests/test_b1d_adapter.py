@@ -217,7 +217,7 @@ def test_all_rows_of_three_models_reach_the_scorer(tmp_path):
     code, ans = run(tmp_path, root, out, ("sa", "kw", "sst"))
     assert code == 0
     doc = json.loads(ans.read_text())
-    assert len(doc["answers"]) == 3 * 119 and list(doc["columns"]) == ["S-A", "k-omega 2006", "SST"]
+    assert len(doc["answers"]) == 3 * 117 and list(doc["columns"]) == ["S-A", "k-omega 2006", "SST"]
     assert doc["columns"]["k-omega 2006"]["wilcox_rough_condition"] and not doc["columns"]["S-A"]["wilcox_rough_condition"]
     result = S.build(doc, ROWS)
     assert result["left_out"] == [] and result["reference_absent"] == []
@@ -784,7 +784,7 @@ def test_a_row_with_a_large_newton_correction_is_held(tmp_path, capsys):
     assert code == 0
     doc = json.loads(ans.read_text())
     ids = {a["row_id"] for a in doc["answers"]}
-    assert F4[0] not in ids and F4[1] in ids and len(ids) == 118 and "newton" not in ans.read_text()
+    assert F4[0] not in ids and F4[1] in ids and len(ids) == 116 and "newton" not in ans.read_text()
     beside = Path(f"{ans}.beside.md").read_text()
     assert f"- {F4[0]} [sa] held: main correction 2e-05" in beside and "HELD: 1 rows" in beside
     result = S.build(doc, ROWS)
@@ -1195,7 +1195,8 @@ def test_s_a_and_k_omega_are_published_together_and_every_call_is_listed(tmp_pat
 def test_the_accidental_run_shows_as_an_earlier_solve_with_one_sentence_at_the_top(tmp_path, capsys,
                                                                              one_model_may_be_published):
     listed = (ROOT / A.RUN_LIST).read_text().splitlines()
-    imported = [x for x in listed if A.ACCIDENT in x]
+    # The accidental run's own lines only: the official run of the same day also names it, as the run it repeats.
+    imported = [x for x in listed if json.loads(x)["out"] == A.ACCIDENT]
     assert len(imported) == 52
     root, out = make(tmp_path)
     mine = [dict(event="written", model=json.loads(p.read_text())["model"], rows=list(json.loads(p.read_text())["rows"]),

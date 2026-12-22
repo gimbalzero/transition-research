@@ -1,0 +1,7 @@
+commit be45a51; cmd: /home/user/transition-research/.venv/bin/python /tmp/claude-0/s/755704392552/scratchpad/wt_run2/tools/b1d_run_rows.py shard --shard 3/3 --out /tmp/claude-0/s/755704392552/scratchpad/b1d-run2/m1 --wall-root /tmp/claude-0/s/755704392552/scratchpad/b1d-wall --free-root /tmp/claude-0/s/755704392552/scratchpad/wt_run2 --machine 1/1 --ledger /tmp/claude-0/s/755704392552/scratchpad/wt_run2/reports/turbmom_ops/b1d/runs.jsonl --run-rows --model sst --wall-only; env: OMP_NUM_THREADS=1 
+sst wall 059: written
+sst wall 060: written
+sst wall 061: written
+sst wall 062: written
+sst wall 063: written
+DONE exit 0

@@ -1,0 +1,16 @@
+inertial waves in a rotating cylinder, 36 frequencies, 48 functions: largest error below 1e-6: PASS
+growth at Re 40, 160: -9.46 +18.36
+rotating laminar pipe, wall speed/U_max 10: critical Re 82.97
+growth at Re 40, 160: -9.46 +18.39
+rotating laminar pipe, wall speed/U_max 100: critical Re 82.93
+within 0.2% of 82.9: PASS
+K R 8   n 27  swirl r^1  difference (rr tt zz rz rt tz) +0.0034 -0.0020 -0.0015 -0.0072 -0.0057 -0.0169   rt x (K R)^2 -0.36  tz x (K R)^2 -1.08
+K R 8   n 27  swirl r^2  difference (rr tt zz rz rt tz) +0.0033 -0.0013 -0.0020 -0.0043 -0.0035 -0.0117   rt x (K R)^2 -0.23  tz x (K R)^2 -0.75
+K R 8   n 40  swirl r^1  difference (rr tt zz rz rt tz) +0.0031 -0.0025 -0.0006 -0.0078 -0.0055 -0.0171   rt x (K R)^2 -0.35  tz x (K R)^2 -1.09
+K R 8   n 40  swirl r^2  difference (rr tt zz rz rt tz) +0.0025 -0.0013 -0.0012 -0.0055 -0.0034 -0.0119   rt x (K R)^2 -0.22  tz x (K R)^2 -0.76
+K R 16  n 40  swirl r^1  difference (rr tt zz rz rt tz) +0.0032 +0.0021 -0.0053 +0.0015 -0.0017 -0.0024   rt x (K R)^2 -0.45  tz x (K R)^2 -0.62
+K R 16  n 40  swirl r^2  difference (rr tt zz rz rt tz) +0.0046 +0.0003 -0.0049 +0.0039 -0.0011 -0.0006   rt x (K R)^2 -0.27  tz x (K R)^2 -0.15
+K R 16  n 60  swirl r^1  difference (rr tt zz rz rt tz) +0.0015 +0.0006 -0.0021 -0.0022 -0.0018 -0.0047   rt x (K R)^2 -0.46  tz x (K R)^2 -1.20
+K R 16  n 60  swirl r^2  difference (rr tt zz rz rt tz) +0.0017 +0.0008 -0.0025 -0.0010 -0.0011 -0.0029   rt x (K R)^2 -0.28  tz x (K R)^2 -0.75
+K R 32  n 90  swirl r^1  difference (rr tt zz rz rt tz) +0.0018 +0.0014 -0.0031 +0.0018 -0.0006 -0.0001   rt x (K R)^2 -0.65  tz x (K R)^2 -0.12
+K R 32  n 120 swirl r^1  difference (rr tt zz rz rt tz) +0.0008 +0.0004 -0.0011 -0.0003 -0.0007 -0.0013   rt x (K R)^2 -0.71  tz x (K R)^2 -1.37

@@ -3,12 +3,30 @@
 Governed by [SPEC.md](SPEC.md) section 9. The scoring script is frozen and does not record how many versions were
 tried, their constants or a new calibration set, so this page does. It accompanies every quoted score of our rule.
 
+## The loop (owner, 2026-12-22)
+
+The aim is every row of 1-D, however many versions it takes, and a result fit for a leading fluid-mechanics journal. SPEC section 9 governs; in short:
+
+1. **Score** the frozen version once on every row but the two of the final check. The judge audits it. All of it is published.
+2. **Diagnose.** Group the misses by mechanism and name the assumption that broke. The failing rows' errors say *which physics* is missing; they
+   never set a number.
+3. **Derive** the missing physics from the equations. One change must explain a whole class of flows, not one row.
+4. **Constants.** A new one is allowed only if the derivation shows it is needed and cannot give its value. It is fitted once, on
+   declared calibration flows that are not the rows it repairs. Preferred order: no constant, a constant fixed by an exact limit, a fitted one.
+5. **Predict** a flow that could fail, off the benchmark, before solving. The judge rules on derivation and freeze.
+6. **Score again**, once. Rows lost are reported with rows gained; a version that gains by losing elsewhere is not an improvement by itself.
+
+**What the loop cannot prove.** Each round has seen the scores of the one before, so passing the rows in the end shows that the rule is
+consistent with them, not that it predicts. Prediction is shown only by data the loop never touched: the two final-check rows, the sealed set, new
+experiments, and 2-D and 3-D flows. They are kept for that. The number of versions and screens is printed with every score.
+
 ## Versions scored
 
-None. The three reference models come first.
+One, scored after the three reference models.
 
 | # | Name, commit | Broken assumption it repairs | Constants | Calibration rows | Judge reports (DERIVATION, GATE) | Rows passed; outside the calibration list; that a reference fails | Rows lost; rows worse by more than w/5 |
 |---|---|---|---|---|---|---|---|
+| 1, **incomplete** (free shear and the final check not run) | principle-c1, solved at 19a3702 ([run 3](run3/README.md)) | none: the first version | as frozen in [version1_statement.md](version1_statement.md) | 50 (45 of them wall rows) | [statement](version1_statement.md), [launch and repeat](../judge/b1d_launch3_gate.md), [held rows](../judge/b1d_v1_held_rows.md), [audit](../judge/b1d_run3_audit.md): upheld with limits | 29 of 110 wall rows; 11 of 65 outside the calibration list; 23 of 104 that at least one standard model misses | none: no earlier version |
 
 ## Screens on section 3 flows
 
@@ -16,7 +34,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 123.**
+**M so far: 176.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -42,19 +60,29 @@ already been touched by some version of our code (SPEC section 9).
 | 4 | 12-22 | published model's turning in the rotating pipe against simulated <u_θu_z>, S-PIPE-TZ; the inventor's line ([page](screen_pipe_turning.md)) | rotating pipe Re_b 5300, 19000 (not rows) | u_θu_z over u_ru_z | 0.04 to 0.08 of the model's: lead supported; after the fact, the chi remedy misses tz too |
 | 12 | 12-22 | which term fails in the rotating pipe, D-PIPE: dissipation from its exact identity, shear-stress coefficient, the published model's shear pair, ε equation ([report](../ideas/inventor/2026-12-22_stabilised_walls.md), [scripts](../ideas/inventor/2026-12-22_stabilised_scripts)); lines written first | rotating pipe simulations, Re_τ 500, 1140, 2000 (not row Reynolds numbers), N 0 to 4 | each against its value without rotation | the model's pressure-strain in the shear pair is named: 0.15 to 0.17 at N = 1 (allowed 0.67 to 1.5); ε equation marginal; u_θu_z is not in the data and is taken from the model |
 | 9 | 12-22 | the same, how much turning the data need (post hoc) | the same | factor on the turning terms | 0.47 to 0.66 at N 0.25, 0.34 to 0.39 at N 1, 0.02 to 0.06 at N 2 and 4: no constant factor |
-| 2 | 12-22 | linear rapid distortion as the cause, S-RDT; line first | the same | shear-stress coefficient | killed: 0.97 to 1.7 against 0.86 to 0.21 |
+| 2 | 12-22 | linear rapid distortion as the cause, S-RDT; line first | the same | shear-stress coefficient | failed for axial shear plus rotation, without the azimuthal shear, from an isotropic start with one rotation-blind lifetime: 0.97 to 1.7 against 0.86 to 0.21 (values not converged in the horizon; [ruling](../judge/v2_foundation_derivation.md)). The full linear operator is untested |
 | 2 | 12-22 | eddy elongation (structure dimensionality) as that factor, S-DIM; line first | linear sheared turbulence, against the pipe's factor | streamwise and spanwise factor | inside: 0.54 and 1.17. Covers the pipe only |
 | 1 | 12-22 | laminar limit (arithmetic; the whole rotating-channel table, row values included, was printed) | rotating channel Re_b 30000 | Re_τ | laminar only at Ro 2.4 and 2.7 |
 | 16 | 12-22 | rotating pipe with the simulated u_θu_z: what the pressure terms must do, and an extra loss rate equal to the Rayleigh frequency (post hoc) ([report](../ideas/inventor/2026-12-22_stabilised_walls_followup.md)) | rotating pipe, four Reynolds series | four quantities | the elongation factor is dead: it leaves u_θu_z 2 to 18 times too large; the rate fits u_zu_r up to N = 2 but not u_θu_z |
 | 4 | 12-22 | the same rate, unchanged; line first | curved channel Re_b 40000, convex side, r_c/H 40.5, 20, 10, 6 | required rate over predicted | killed: 0.82, 0.54, 0.32, 0.19 (allowed 0.5 to 1.5 at three of four) |
+| 6 | 12-22 | D90 rough-wall form, screen S1: does the outer part leave the input ΔU+ alone; line first ([page](../ideas/rough_wall.md)) | rough channel, six off-row (Re_τ, k_s+) cases; no flow data | ΔU+ over 0.2-0.3 against the input | failed by its line at (330, 22): -0.175 (allowed 0.10) |
+| 15 | 12-22 | full local linear operator with the azimuthal shear, isotropic start, one rotation-blind lifetime, S-V2-1; lines judged first ([result](screen_v2_1.md), [audit](../judge/v2_screen_result_audit.md)) | rotating pipe, Re_τ0 1140 series, N 0.25 to 4 (not row Reynolds numbers) | swirl exponent, stress ratio, u_θu_z | killed for this package: exponent 2.5 to 3.4 against 2.0 to 1.9, no root at N 2 and 4; stress ratio over data 0.84, 0.67, 0.36 |
+| 5 | 12-22 | the same without the azimuthal shear, converged (control) | the same | stress ratio | 0.99 to 4.43 against 0.86 to 0.21 |
+| 3 | 12-22 | second derivation, paper comparisons after seeing the numbers: dephasing over isotropic directions, swirl shear as the ordering number, aligned eddies ([page](https://github.com/gimbalzero/transition-research/blob/claude/b1d-v2-rival/reports/turbmom_ops/ideas/v2_rival.md)) | the same | extra loss rate, stress ratio | post hoc; none used to set anything |
+| 3 | 12-22 | two-point linear operator across the pipe, plain-pipe control of S-V2-3 only; the screen itself stays closed ([judge](../judge/v2_pipe_operator_audit.md)) | rotating pipe without rotation | stress coefficient | control only; no result for rotation |
+| 6 | 12-22 | renewed eddies, S-RENEW, frozen before the run ([judge](../judge/v2_renew_audit.md)) | rotating pipe, Re_τ0 500, 1140, 2000, simulated shears (not rows) | stress ratios L1 to L3, convex side L4 | failed by its frozen text at Re_τ0 500, N 1; no verdict at N 2; equal lives fail at N 1 |
+| 9 | 12-22 | exactly symmetric rapid term with a size-dependent pair, route A screen, lines first ([page](screen_route_a.md), [judge](../judge/v2_renew_audit.md)) | homogeneous shear, plain and rotating | plain shear, rotation range, pipe share, two laboratory sets | failed: range too narrow at both ends |
+| 1 | 12-22 | "the same rolls in both flows", paper estimate ([page](../ideas/v2_couette_bound.md)) | plane Couette against plane channel, Re_τ about 500, 950, 2000 | ww at equal y/h | can't be the whole explanation: Couette +0.8 u_τ² at y/h 0.1. |
+| 3 | 12-22 | gap with zero stress at one smooth wall: S-A, k-ω 2006, and a plain `1/l` equation (option, not a version); no line, a replay of the judge's solves ([script](../ideas/v2_rival_scripts/stressfree_gap.py), [page, sections 10 and 12](../ideas/v2_supply.md)) | no row; H = 10³ and 10⁶ in ν/u_p, `1/l` without viscosity; two grids | local velocity exponent | below a tenth of the gap: S-A 0.55 to 0.60 and `1/l` 0.51 to 0.66, near a square root; k-ω 0.75 to 0.99, not one |
+| 2 | 12-22 | version 1 unchanged, below its fitted range (diagnosis, no candidate); line first ([page](run3/diagnosis.md), [script](screens/low_re_channel.py)) | plane channel Re_τ 109, 150 (not rows) | friction at equal Re_b | +8.3%, +2.9%: the damping form is wrong at low Reynolds number |
 
 ## Owed before version 1
 
 - Done 2026-12-22: the [statement of the form](version1_statement.md) used on each flow, judged FROZEN WITH LIMITS. It has a form on
   106 rows and none on the 13 rough-wall rows, so version 1 cannot pass all 117. Its solver is upheld with limits
   ([audit](../judge/b1d_version1_solver_audit.md), [difference check](../judge/b1d_version1_solver_diffcheck.md)): 104 rows can be solved, 13 cannot run, 2 are held back. The later changes are upheld with limits too
-  ([difference check 2](../judge/b1d_version1_solver_diffcheck2.md)). Still owed: the scores of the three reference models, judged; and, at the
-  launch commit, the judge's confirmation of the hashes of `b1d_v1.py` and `sigma.py` and of the log's replay, because the adapter reads
+  ([difference check 2](../judge/b1d_version1_solver_diffcheck2.md)). The three reference models are scored on the wall rows and judged. Done before the launch, by [launch3.md](launch3.md):
+  the judge's confirmation of the hashes of `b1d_v1.py` and `sigma.py` and of the log's replay, because the adapter reads
   version 1's log without checking which solver file made it (the adapter stays as frozen until the reference models are scored).
 - Calibration labels: the judged statement counts 50 rows as calibration and 54 not. In `rows.json`, 108 of 119 rows have none, and the frozen script accepts only the label sets it was frozen with. For a
   later version the calibration rows are listed here.
@@ -63,6 +91,15 @@ already been touched by some version of our code (SPEC section 9).
 
 - `goal.md` says the sealed set is read for each refitted version; the vault says it is opened once. The stricter one is
   followed here: once. `goal.md` was not edited.
+
+## Exposures
+
+- 2026-12-22: the session that derives version 2 printed a listing of row parameters that also held target values: the wall-stress ratios of
+  the injection/suction rows, Re_τ of rotating-channel and rotating-pipe rows, Couette-Poiseuille wall values. It used none and reported it
+  at once. That session therefore writes, chooses and checks nothing specific to the injection/suction flow; a session that has not seen the
+  values states that flow's form in any later version.
+- 2026-12-22: the session on moving walls saw the friction Reynolds numbers of the KKH and CPQS Couette-Poiseuille rows in data READMEs. It
+  used none and reported it. No constant, form or test line of its may be argued from those values.
 
 ## Final check
 

@@ -1,0 +1,26 @@
+k-kL-MEAH2015: c1 without the shear-curvature term 1.2, with it in a log layer 0.23; c2 0.791; log-law balance -0.001 (0)
+   square-root layer, wall-distance limiter on : NONE, smallest source +0.409
+   square-root layer, wall-distance limiter off: NONE, smallest source +0.409
+   shear-free decay n: 0.21 (phi exponent +0.58), 3.78 (phi exponent -6.56)
+KSKL (no limiter): c1 without the shear-curvature term 0.8, with it in a log layer -0.67; c2 0.175; log-law balance -0.005 (0)
+   square-root layer, wall-distance limiter off: NONE, smallest source +0.625
+   shear-free decay n: 0.38 (phi exponent +0.62), 2.78 (phi exponent -1.78)
+Mellor-Yamada q2l: log-law balance +0.001 (0); without the wall term +1.331
+   wall term on : square-root layer NONE, smallest source +0.80; shear-free n 1.93
+   wall term off: square-root layer NONE, smallest source +0.80; shear-free n 1.43
+Kantha 2004 (any m, n): condition R needs 0.48 > 3.61
+
+Plain equation psi = k^p l^q, five flows at once (decay in time, homogeneous shear, log law, shear-free decay, square-root layer)
+   q > 0, p -5 to 5, q .25 to 4: solutions 0
+   q = -1, share of the 36 combinations (m 1-1.4, P/eps 1.4-1.8, n 1.05-1.5):
+      p = -1.00 1/(k l)   0/36
+      p = -0.50          24/36
+      p = -0.25          24/36
+      p =  0.00 1/l      36/36
+      p =  0.10           0/36
+      p =  0.25           0/36
+      p =  0.50 omega     0/36
+      p =  1.50 epsilon   0/36
+      p =  3.00           0/36
+   psi = 1/l at m 1.2, P/eps 1.6, n 1.35: c1 0.021 c2 0.333 s_k/Y_log 4.96 s_psi/Y_log 3.20; layer Y/Y_log 2.08, P/eps 0.37
+   psi = 1/l with c1 = 0 (shear does not act on l): P/eps in homogeneous shear = 2/m = 1.67 at m 1.2

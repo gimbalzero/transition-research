@@ -1,0 +1,262 @@
+Beside every score of principle-c1 (version 1):
+- Of 117 rows, final check not run: the 2 injection/suction rows are held back (SPEC section 9), have no answer and read "not run"; family F4 is left out of this column's headline.
+- 13 rows of F5 have no defined form ("cannot run"), so version 1 cannot pass all 117.
+- Free shear: Result 50 amendment 3 records other self-consistent solutions, reached from other starting edges: plane jet 0.181 or 0.111, round jet 0.124, 0.105 or 0.072, plane wake 0.069 or 0.049 (that code, its grids). Version 1 is the upper branch.
+- Curved channel: the mean velocity held at 1 is the r-weighted mean (SPEC section 4); the value with the plain gap mean is printed beside and never scored.
+- Mixing layer, SPEC section 8 item 1: the exact-solution check is against a high-accuracy numerical reference, not a closed form; the judge accepted it as a numerical reference. The frozen scorer's table prints a plain "pass" under "laminar exact solution".
+- Calibration rows of principle-c1 (50) are listed here; the row files label only the free-shear ones.
+- Columns are compared only over the joint document, labelled "without F4, 117 rows". Do not quote its "all" line, nor its fitted-row table for version 1 (it shows 45 of the 50 calibration rows as "no label"). The reference models' 119-row result comes from their own document only.
+- Second starts: free shear has none that can differ (identical by construction), so "starts agree" says nothing about uniqueness there.
+- Free shear: the doubled-domain value in the records is equal by construction. It is not a test of the domain.
+- Calibration rows: 50 (smooth channel 5, smooth pipe U_b 6, open channel 6, plane Couette 6, free shear 5, curved channel 10, supersonic 7, Couette-Poiseuille CPQS 5).
+  - smooth channel: channel.Ub.Re186, channel.Ub.Re547, channel.Ub.Re934, channel.Ub.Re2004, channel.Ub.Re4179
+  - smooth pipe U_b: pipe.Ub.Re496, pipe.Ub.Re1132, pipe.Ub.Re1972, pipe.Ub.Re3027, pipe.Ub.Re6008, pipe.Ub.Re12055
+  - open channel: open_channel.Ub.Re181, open_channel.Ub.Re541, open_channel.Ub.Re994, open_channel.Ub.Re1996, open_channel.Ub.Re3009, open_channel.Ub.Re6010
+  - plane Couette: couette.Cf.Re170, couette.Cf.Re258, couette.Cf.Re509, couette.Cf.Re989, couette.Cf.Re1033, couette.Cf.Re1975
+  - free shear: free_shear.S.plane_jet, free_shear.S.round_jet, free_shear.S.plane_wake, free_shear.S.mixing_r0, free_shear.S.mixing_r06
+  - curved channel: curved_channel.Cf_convex.R10.Re87000, curved_channel.Cf_convex.R20.Re87000, curved_channel.Cf_convex.R3.Re87000, curved_channel.Cf_convex.R40.5.Re87000, curved_channel.Cf_convex.R6.Re87000, curved_channel.Cf_concave.R10.Re87000, curved_channel.Cf_concave.R20.Re87000, curved_channel.Cf_concave.R3.Re87000, curved_channel.Cf_concave.R40.5.Re87000, curved_channel.Cf_concave.R6.Re87000
+  - supersonic: compressible_channel.Cf.CH15A, compressible_channel.Cf.CH15B, compressible_channel.Cf.CH15C, compressible_channel.Cf.CH3, compressible_pipe.Cf.P15A, compressible_pipe.Cf.P15B, compressible_pipe.Cf.P15C
+  - Couette-Poiseuille CPQS: cp_cpqs.Retau_fpg.C3000a, cp_cpqs.Retau_fpg.C6000a, cp_cpqs.Retau_fpg.C6000b, cp_cpqs.Retau_fpg.C12000a, cp_cpqs.Retau_fpg.C12000b
+- Version 1: 29 of 115, final check not run; 13 of the 115 cannot run; 50 are calibration rows, 11 passes outside them.
+- Passes on rows that a reference model fails: not available, no reference column in this document; adapt the models together.
+Grid values and labels (SPEC section 4):
+- annulus_axial.Cf_i.alpha0.0244 [v1] main start 1: 200 0.016704366, 400 0.016703058, 800 0.016702731, 1600 0.01670265, 3200 0.016702629
+- annulus_axial.Cf_i.alpha0.0244 [v1] main start 2: 200 0.016704366, 400 0.016703058, 800 0.016702731, 1600 0.01670265, 3200 0.016702629
+- annulus_axial.Cf_i.alpha0.0476 [v1] main start 1: 200 0.013690694, 400 0.013689441, 800 0.013689128, 1600 0.013689049, 3200 0.01368903
+- annulus_axial.Cf_i.alpha0.0476 [v1] main start 2: 200 0.013690694, 400 0.013689441, 800 0.013689128, 1600 0.013689049, 3200 0.01368903
+- annulus_axial.Cf_i.alpha0.111 [v1] main start 1: 200 0.01139212, 400 0.011390878, 800 0.011390567, 1600 0.01139049, 3200 0.01139047
+- annulus_axial.Cf_i.alpha0.111 [v1] main start 2: 200 0.01139212, 400 0.011390878, 800 0.011390567, 1600 0.01139049, 3200 0.01139047
+- annulus_axial.Cf_i.alpha0.2 [v1] main start 1: 200 0.010330452, 400 0.010329203, 800 0.010328891, 1600 0.010328813, 3200 0.010328793
+- annulus_axial.Cf_i.alpha0.2 [v1] main start 2: 200 0.010330452, 400 0.010329203, 800 0.010328891, 1600 0.010328813, 3200 0.010328793
+- annulus_axial.Cf_i.alpha0.5 [v1] main start 1: 200 0.0091917604, 400 0.0091905053, 800 0.0091901915, 1600 0.0091901131, 3200 0.0091900935
+- annulus_axial.Cf_i.alpha0.5 [v1] main start 2: 200 0.0091917604, 400 0.0091905053, 800 0.0091901915, 1600 0.0091901131, 3200 0.0091900935
+- annulus_axial.Cf_i.alpha0.99 [v1] main start 1: 200 0.0086398249, 400 0.0086385568, 800 0.0086382398, 1600 0.0086381606, 3200 0.0086381408
+- annulus_axial.Cf_i.alpha0.99 [v1] main start 2: 200 0.0086398249, 400 0.0086385568, 800 0.0086382398, 1600 0.0086381606, 3200 0.0086381408
+- annulus_axial.Cf_o.alpha0.0244 [v1] main start 1: 200 0.0077936503, 400 0.0077921419, 800 0.0077917649, 1600 0.0077916707, 3200 0.0077916471
+- annulus_axial.Cf_o.alpha0.0244 [v1] main start 2: 200 0.0077936503, 400 0.0077921419, 800 0.0077917649, 1600 0.0077916707, 3200 0.0077916471
+- annulus_axial.Cf_o.alpha0.0476 [v1] main start 1: 200 0.0078581197, 400 0.0078566083, 800 0.0078562305, 1600 0.0078561361, 3200 0.0078561125
+- annulus_axial.Cf_o.alpha0.0476 [v1] main start 2: 200 0.0078581197, 400 0.0078566083, 800 0.0078562305, 1600 0.0078561361, 3200 0.0078561125
+- annulus_axial.Cf_o.alpha0.111 [v1] main start 1: 200 0.0079435269, 400 0.0079420677, 800 0.007941703, 1600 0.0079416118, 3200 0.007941589
+- annulus_axial.Cf_o.alpha0.111 [v1] main start 2: 200 0.0079435269, 400 0.0079420677, 800 0.007941703, 1600 0.0079416118, 3200 0.007941589
+- annulus_axial.Cf_o.alpha0.2 [v1] main start 1: 200 0.0080288829, 400 0.0080274852, 800 0.0080271358, 1600 0.0080270485, 3200 0.0080270267
+- annulus_axial.Cf_o.alpha0.2 [v1] main start 2: 200 0.0080288829, 400 0.0080274852, 800 0.0080271358, 1600 0.0080270485, 3200 0.0080270267
+- annulus_axial.Cf_o.alpha0.5 [v1] main start 1: 200 0.0082812791, 400 0.0082799698, 800 0.0082796426, 1600 0.0082795608, 3200 0.0082795403
+- annulus_axial.Cf_o.alpha0.5 [v1] main start 2: 200 0.0082812791, 400 0.0082799698, 800 0.0082796426, 1600 0.0082795608, 3200 0.0082795403
+- annulus_axial.Cf_o.alpha0.99 [v1] main start 1: 200 0.0086268842, 400 0.0086256153, 800 0.0086252981, 1600 0.0086252189, 3200 0.008625199
+- annulus_axial.Cf_o.alpha0.99 [v1] main start 2: 200 0.0086268842, 400 0.0086256153, 800 0.0086252981, 1600 0.0086252189, 3200 0.008625199
+- channel.Ub.Re186 [v1] main start 1: 200 15.581553, 400 15.58191, 800 15.581999, 1600 15.582022, 3200 15.582027
+- channel.Ub.Re186 [v1] main start 2: 200 15.581553, 400 15.58191, 800 15.581999, 1600 15.582022, 3200 15.582027
+- channel.Ub.Re2004 [v1] main start 1: 200 21.732552, 400 21.733258, 800 21.733434, 1600 21.733478, 3200 21.733489
+- channel.Ub.Re2004 [v1] main start 2: 200 21.732552, 400 21.733258, 800 21.733434, 1600 21.733478, 3200 21.733489
+- channel.Ub.Re4179 [v1] main start 1: 200 23.577439, 400 23.578228, 800 23.578425, 1600 23.578475, 3200 23.578487
+- channel.Ub.Re4179 [v1] main start 2: 200 23.577439, 400 23.578228, 800 23.578425, 1600 23.578475, 3200 23.578487
+- channel.Ub.Re547 [v1] main start 1: 200 18.430035, 400 18.430576, 800 18.430711, 1600 18.430745, 3200 18.430753
+- channel.Ub.Re547 [v1] main start 2: 200 18.430035, 400 18.430576, 800 18.430711, 1600 18.430745, 3200 18.430753
+- channel.Ub.Re934 [v1] main start 1: 200 19.800866, 400 19.801479, 800 19.801632, 1600 19.80167, 3200 19.80168
+- channel.Ub.Re934 [v1] main start 2: 200 19.800866, 400 19.801479, 800 19.801632, 1600 19.80167, 3200 19.80168
+- compressible_channel.Cf.CH15A [v1] main start 1: 200 0.0084020365, 400 0.0084017515, 800 0.0084016803, 1600 0.0084016625, 3200 0.0084016581
+- compressible_channel.Cf.CH15A [v1] main start 2: 200 0.0084020365, 400 0.0084017515, 800 0.0084016803, 1600 0.0084016625, 3200 0.0084016581
+- compressible_channel.Cf.CH15B [v1] main start 1: 200 0.0064902397, 400 0.0064899959, 800 0.0064899349, 1600 0.0064899197, 3200 0.0064899159
+- compressible_channel.Cf.CH15B [v1] main start 2: 200 0.0064902397, 400 0.0064899959, 800 0.0064899349, 1600 0.0064899197, 3200 0.0064899159
+- compressible_channel.Cf.CH15C [v1] main start 1: 200 0.0053734825, 400 0.0053732738, 800 0.0053732217, 1600 0.0053732086, 3200 0.0053732054
+- compressible_channel.Cf.CH15C [v1] main start 2: 200 0.0053734825, 400 0.0053732738, 800 0.0053732217, 1600 0.0053732086, 3200 0.0053732054
+- compressible_channel.Cf.CH3 [v1] main start 1: 200 0.0077550241, 400 0.0077548757, 800 0.0077548386, 1600 0.0077548293, 3200 0.007754827
+- compressible_channel.Cf.CH3 [v1] main start 2: 200 0.0077550241, 400 0.0077548757, 800 0.0077548386, 1600 0.0077548293, 3200 0.007754827
+- compressible_pipe.Cf.P15A [v1] main start 1: 200 0.0098218368, 400 0.0098214604, 800 0.0098213663, 1600 0.0098213428, 3200 0.0098213369
+- compressible_pipe.Cf.P15A [v1] main start 2: 200 0.0098218368, 400 0.0098214604, 800 0.0098213663, 1600 0.0098213428, 3200 0.0098213369
+- compressible_pipe.Cf.P15B [v1] main start 1: 200 0.0073442943, 400 0.0073440005, 800 0.007343927, 1600 0.0073439086, 3200 0.007343904
+- compressible_pipe.Cf.P15B [v1] main start 2: 200 0.0073442943, 400 0.0073440005, 800 0.007343927, 1600 0.0073439086, 3200 0.007343904
+- compressible_pipe.Cf.P15C [v1] main start 1: 200 0.0060008702, 400 0.0060006282, 800 0.0060005677, 1600 0.0060005526, 3200 0.0060005488
+- compressible_pipe.Cf.P15C [v1] main start 2: 200 0.0060008702, 400 0.0060006282, 800 0.0060005677, 1600 0.0060005526, 3200 0.0060005488
+- couette.Cf.Re1033 [v1] main start 1: 200 0.0040200445, 400 0.0040198432, 800 0.0040197928, 1600 0.0040197803, 3200 0.0040197771
+- couette.Cf.Re1033 [v1] main start 2: 200 0.0040200445, 400 0.0040198432, 800 0.0040197928, 1600 0.0040197803, 3200 0.0040197771
+- couette.Cf.Re170 [v1] main start 1: 200 0.0062743117, 400 0.0062740658, 800 0.0062740043, 1600 0.0062739889, 3200 0.0062739851
+- couette.Cf.Re170 [v1] main start 2: 200 0.0062743117, 400 0.0062740658, 800 0.0062740043, 1600 0.0062739889, 3200 0.0062739851
+- couette.Cf.Re1975 [v1] main start 1: 200 0.0034861677, 400 0.0034859828, 800 0.0034859366, 1600 0.003485925, 3200 0.0034859222
+- couette.Cf.Re1975 [v1] main start 2: 200 0.0034861677, 400 0.0034859828, 800 0.0034859366, 1600 0.003485925, 3200 0.0034859222
+- couette.Cf.Re258 [v1] main start 1: 200 0.005610474, 400 0.005610234, 800 0.005610174, 1600 0.005610159, 3200 0.0056101553
+- couette.Cf.Re258 [v1] main start 2: 200 0.005610474, 400 0.005610234, 800 0.005610174, 1600 0.005610159, 3200 0.0056101553
+- couette.Cf.Re509 [v1] main start 1: 200 0.0047591746, 400 0.0047589527, 800 0.0047588973, 1600 0.0047588834, 3200 0.00475888
+- couette.Cf.Re509 [v1] main start 2: 200 0.0047591746, 400 0.0047589527, 800 0.0047588973, 1600 0.0047588834, 3200 0.00475888
+- couette.Cf.Re989 [v1] main start 1: 200 0.0040622826, 400 0.0040620805, 800 0.00406203, 1600 0.0040620174, 3200 0.0040620142
+- couette.Cf.Re989 [v1] main start 2: 200 0.0040622826, 400 0.0040620805, 800 0.00406203, 1600 0.0040620174, 3200 0.0040620142
+- cp_cheng.Retau_top.Re4000 [v1] main start 1: 200 299.43135, 400 299.42377, 800 299.42188, 1600 299.4214, 3200 299.42128
+- cp_cheng.Retau_top.Re4000 [v1] main start 2: 200 299.43135, 400 299.42377, 800 299.42188, 1600 299.4214, 3200 299.42128
+- cp_cheng.Retau_top.Re6000 [v1] main start 1: 200 428.62067, 400 428.60931, 800 428.60646, 1600 428.60575, 3200 428.60558
+- cp_cheng.Retau_top.Re6000 [v1] main start 2: 200 428.62067, 400 428.60931, 800 428.60646, 1600 428.60575, 3200 428.60558
+- cp_corenflos.Retau_fixed.couette_type.typcou4 [v1] main start 1: 200 137.14269, 400 137.13557, 800 137.13379, 1600 137.13335, 3200 137.13324
+- cp_corenflos.Retau_fixed.couette_type.typcou4 [v1] main start 2: 200 137.14269, 400 137.13557, 800 137.13379, 1600 137.13335, 3200 137.13324
+- cp_corenflos.Retau_fixed.intermediate_type [v1] main start 1: 200 failed, 400 failed, 800 failed, 1600 failed, 3200 failed, 6400 failed, 12800 failed, 25600 failed
+  - failed: 200 intervals: NoSolution: no root in the search range
+  - failed: 400 intervals: NoSolution: no root in the search range
+  - failed: 800 intervals: NoSolution: no root in the search range
+  - failed: 1600 intervals: NoSolution: no root in the search range
+  - failed: 3200 intervals: NoSolution: no root in the search range
+  - failed: 6400 intervals: NoSolution: no root in the search range
+  - failed: 12800 intervals: NoSolution: no root in the search range
+  - failed: 25600 intervals: NoSolution: no root in the search range
+- cp_corenflos.Retau_fixed.intermediate_type [v1] main start 2: 200 failed, 400 failed, 800 failed, 1600 failed, 3200 failed, 6400 failed, 12800 failed, 25600 failed
+  - failed: 200 intervals: NoSolution: no root in the search range
+  - failed: 400 intervals: NoSolution: no root in the search range
+  - failed: 800 intervals: NoSolution: no root in the search range
+  - failed: 1600 intervals: NoSolution: no root in the search range
+  - failed: 3200 intervals: NoSolution: no root in the search range
+  - failed: 6400 intervals: NoSolution: no root in the search range
+  - failed: 12800 intervals: NoSolution: no root in the search range
+  - failed: 25600 intervals: NoSolution: no root in the search range
+- cp_corenflos.Retau_fixed.poiseuille_type [v1] main start 1: 200 153.50139, 400 153.48875, 800 153.48559, 1600 153.4848, 3200 153.48461
+- cp_corenflos.Retau_fixed.poiseuille_type [v1] main start 2: 200 153.50139, 400 153.48875, 800 153.48559, 1600 153.4848, 3200 153.48461
+- cp_corenflos.Retau_moving.couette_type.typcou4 [v1] main start 1: 200 145.99686, 400 145.98881, 800 145.98679, 1600 145.98629, 3200 145.98616
+- cp_corenflos.Retau_moving.couette_type.typcou4 [v1] main start 2: 200 145.99686, 400 145.98881, 800 145.98679, 1600 145.98629, 3200 145.98616
+- cp_corenflos.Retau_moving.poiseuille_type [v1] main start 1: 200 78.243216, 400 78.239684, 800 78.238802, 1600 78.238581, 3200 78.238526
+- cp_corenflos.Retau_moving.poiseuille_type [v1] main start 2: 200 78.243216, 400 78.239684, 800 78.238802, 1600 78.238581, 3200 78.238526
+- cp_cpqs.Retau_fpg.C12000a [v1] main start 1: 200 failed, 400 failed, 800 failed, 1600 failed, 3200 failed, 6400 failed, 12800 failed, 25600 failed
+  - failed: 200 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 400 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 800 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 1600 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 3200 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 6400 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 12800 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 25600 intervals: NoSolution: the residual changes sign only at a jump
+- cp_cpqs.Retau_fpg.C12000a [v1] main start 2: 200 failed, 400 failed, 800 failed, 1600 failed, 3200 failed, 6400 failed, 12800 failed, 25600 failed
+  - failed: 200 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 400 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 800 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 1600 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 3200 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 6400 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 12800 intervals: NoSolution: the residual changes sign only at a jump
+  - failed: 25600 intervals: NoSolution: the residual changes sign only at a jump
+- cp_cpqs.Retau_fpg.C12000b [v1] main start 1: 200 988.79256, 400 988.74968, 800 988.73898, 1600 988.73631, 3200 988.73564
+- cp_cpqs.Retau_fpg.C12000b [v1] main start 2: 200 988.79256, 400 988.74968, 800 988.73898, 1600 988.73631, 3200 988.73564
+- cp_cpqs.Retau_fpg.C3000a [v1] main start 1: 200 280.48543, 400 280.4588, 800 280.45217, 1600 280.45051, 3200 280.4501
+- cp_cpqs.Retau_fpg.C3000a [v1] main start 2: 200 280.48543, 400 280.4588, 800 280.45217, 1600 280.45051, 3200 280.4501
+- cp_cpqs.Retau_fpg.C6000a [v1] main start 1: 200 523.01272, 400 522.96662, 800 522.95515, 1600 522.95229, 3200 522.95158
+- cp_cpqs.Retau_fpg.C6000a [v1] main start 2: 200 523.01272, 400 522.96662, 800 522.95515, 1600 522.95229, 3200 522.95158
+- cp_cpqs.Retau_fpg.C6000b [v1] main start 1: 200 527.59952, 400 527.57118, 800 527.56411, 1600 527.56234, 3200 527.5619
+- cp_cpqs.Retau_fpg.C6000b [v1] main start 2: 200 527.59952, 400 527.57118, 800 527.56411, 1600 527.56234, 3200 527.5619
+- cp_kkh.Retau_fixed.CP1 [v1] main start 1: 200 147.90129, 400 147.89816, 800 147.89738, 1600 147.89719, 3200 147.89714
+- cp_kkh.Retau_fixed.CP1 [v1] main start 2: 200 147.90129, 400 147.89816, 800 147.89738, 1600 147.89719, 3200 147.89714
+- cp_kkh.Retau_fixed.CP2 [v1] main start 1: 200 151.52443, 400 151.52152, 800 151.52079, 1600 151.5206, 3200 151.52056
+- cp_kkh.Retau_fixed.CP2 [v1] main start 2: 200 151.52443, 400 151.52152, 800 151.52079, 1600 151.5206, 3200 151.52056
+- cp_kkh.Retau_fixed.CP3 [v1] main start 1: 200 152.27437, 400 152.26832, 800 152.26681, 1600 152.26643, 3200 152.26634
+- cp_kkh.Retau_fixed.CP3 [v1] main start 2: 200 152.27437, 400 152.26832, 800 152.26681, 1600 152.26643, 3200 152.26634
+- cp_kkh.Retau_moving.CP1 [v1] main start 1: 200 79.046876, 400 79.052725, 800 79.054187, 1600 79.054553, 3200 79.054644
+- cp_kkh.Retau_moving.CP1 [v1] main start 2: 200 79.046876, 400 79.052725, 800 79.054187, 1600 79.054553, 3200 79.054644
+- cp_kkh.Retau_moving.CP2 [v1] main start 1: 200 54.472545, 400 54.480658, 800 54.482686, 1600 54.483193, 3200 54.483319
+- cp_kkh.Retau_moving.CP2 [v1] main start 2: 200 54.472545, 400 54.480658, 800 54.482686, 1600 54.483193, 3200 54.483319
+- cp_kkh.Retau_moving.CP3 [v1] main start 1: 200 27.432052, 400 27.465598, 800 27.473971, 1600 27.476063, 3200 27.476586
+- cp_kkh.Retau_moving.CP3 [v1] main start 2: 200 27.432052, 400 27.465598, 800 27.473971, 1600 27.476063, 3200 27.476586
+- curved_channel.Cf_concave.R10.Re87000 [v1] main start 1: 200 0.0044867102, 400 0.0044855446, 800 0.0044852533, 1600 0.0044851804, 3200 0.0044851622
+- curved_channel.Cf_concave.R10.Re87000 [v1] main start 2: 200 0.0044867102, 400 0.0044855446, 800 0.0044852533, 1600 0.0044851804, 3200 0.0044851622
+- curved_channel.Cf_concave.R10.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0044883568
+- curved_channel.Cf_concave.R20.Re87000 [v1] main start 1: 200 0.0043602342, 400 0.0043591637, 800 0.0043588961, 1600 0.0043588292, 3200 0.0043588125
+- curved_channel.Cf_concave.R20.Re87000 [v1] main start 2: 200 0.0043602342, 400 0.0043591637, 800 0.0043588961, 1600 0.0043588292, 3200 0.0043588125
+- curved_channel.Cf_concave.R20.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0043598423
+- curved_channel.Cf_concave.R3.Re87000 [v1] main start 1: 200 0.005115979, 400 0.0051142028, 800 0.005113759, 1600 0.0051136481, 3200 0.0051136203
+- curved_channel.Cf_concave.R3.Re87000 [v1] main start 2: 200 0.005115979, 400 0.0051142028, 800 0.005113759, 1600 0.0051136481, 3200 0.0051136203
+- curved_channel.Cf_concave.R3.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.005152627
+- curved_channel.Cf_concave.R40.5.Re87000 [v1] main start 1: 200 0.0042973583, 400 0.0042963303, 800 0.0042960734, 1600 0.0042960092, 3200 0.0042959931
+- curved_channel.Cf_concave.R40.5.Re87000 [v1] main start 2: 200 0.0042973583, 400 0.0042963303, 800 0.0042960734, 1600 0.0042960092, 3200 0.0042959931
+- curved_channel.Cf_concave.R40.5.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0042964931
+- curved_channel.Cf_concave.R6.Re87000 [v1] main start 1: 200 0.0046600728, 400 0.0046587579, 800 0.0046584292, 1600 0.0046583471, 3200 0.0046583266
+- curved_channel.Cf_concave.R6.Re87000 [v1] main start 2: 200 0.0046600728, 400 0.0046587579, 800 0.0046584292, 1600 0.0046583471, 3200 0.0046583266
+- curved_channel.Cf_concave.R6.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0046669925
+- curved_channel.Cf_convex.R10.Re87000 [v1] main start 1: 200 0.0039980556, 400 0.0039972172, 800 0.0039970077, 1600 0.0039969553, 3200 0.0039969422
+- curved_channel.Cf_convex.R10.Re87000 [v1] main start 2: 200 0.0039980556, 400 0.0039972172, 800 0.0039970077, 1600 0.0039969553, 3200 0.0039969422
+- curved_channel.Cf_convex.R10.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0039997145
+- curved_channel.Cf_convex.R20.Re87000 [v1] main start 1: 200 0.0041160699, 400 0.0041151627, 800 0.004114936, 1600 0.0041148793, 3200 0.0041148652
+- curved_channel.Cf_convex.R20.Re87000 [v1] main start 2: 200 0.0041160699, 400 0.0041151627, 800 0.004114936, 1600 0.0041148793, 3200 0.0041148652
+- curved_channel.Cf_convex.R20.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0041158023
+- curved_channel.Cf_convex.R3.Re87000 [v1] main start 1: 200 0.0034742051, 400 0.0034735727, 800 0.0034734146, 1600 0.0034733751, 3200 0.0034733652
+- curved_channel.Cf_convex.R3.Re87000 [v1] main start 2: 200 0.0034742051, 400 0.0034735727, 800 0.0034734146, 1600 0.0034733751, 3200 0.0034733652
+- curved_channel.Cf_convex.R3.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0034993642
+- curved_channel.Cf_convex.R40.5.Re87000 [v1] main start 1: 200 0.0041768036, 400 0.0041758565, 800 0.0041756197, 1600 0.0041755605, 3200 0.0041755457
+- curved_channel.Cf_convex.R40.5.Re87000 [v1] main start 2: 200 0.0041768036, 400 0.0041758565, 800 0.0041756197, 1600 0.0041755605, 3200 0.0041755457
+- curved_channel.Cf_convex.R40.5.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0041760145
+- curved_channel.Cf_convex.R6.Re87000 [v1] main start 1: 200 0.003844394, 400 0.00384363, 800 0.003843439, 1600 0.0038433913, 3200 0.0038433793
+- curved_channel.Cf_convex.R6.Re87000 [v1] main start 2: 200 0.003844394, 400 0.00384363, 800 0.003843439, 1600 0.0038433913, 3200 0.0038433793
+- curved_channel.Cf_convex.R6.Re87000 [v1] with the plain gap mean as u_b (not scored): 0.0038503842
+- open_channel.Ub.Re181 [v1] main start 1: 200 15.53786, 400 15.538162, 800 15.538237, 1600 15.538256, 3200 15.538261
+- open_channel.Ub.Re181 [v1] main start 2: 200 15.53786, 400 15.538162, 800 15.538237, 1600 15.538256, 3200 15.538261
+- open_channel.Ub.Re1996 [v1] main start 1: 200 21.737276, 400 21.737912, 800 21.738071, 1600 21.738111, 3200 21.73812
+- open_channel.Ub.Re1996 [v1] main start 2: 200 21.737276, 400 21.737912, 800 21.738071, 1600 21.738111, 3200 21.73812
+- open_channel.Ub.Re3009 [v1] main start 1: 200 22.758279, 400 22.758958, 800 22.759128, 1600 22.75917, 3200 22.759181
+- open_channel.Ub.Re3009 [v1] main start 2: 200 22.758279, 400 22.758958, 800 22.759128, 1600 22.75917, 3200 22.759181
+- open_channel.Ub.Re541 [v1] main start 1: 200 18.412828, 400 18.413304, 800 18.413422, 1600 18.413452, 3200 18.413459
+- open_channel.Ub.Re541 [v1] main start 2: 200 18.412828, 400 18.413304, 800 18.413422, 1600 18.413452, 3200 18.413459
+- open_channel.Ub.Re6010 [v1] main start 1: 200 24.499975, 400 24.500731, 800 24.50092, 1600 24.500967, 3200 24.500979
+- open_channel.Ub.Re6010 [v1] main start 2: 200 24.499975, 400 24.500731, 800 24.50092, 1600 24.500967, 3200 24.500979
+- open_channel.Ub.Re994 [v1] main start 1: 200 19.977404, 400 19.977959, 800 19.978097, 1600 19.978132, 3200 19.978141
+- open_channel.Ub.Re994 [v1] main start 2: 200 19.977404, 400 19.977959, 800 19.978097, 1600 19.978132, 3200 19.978141
+- pipe.Ub.Re1132 [v1] main start 1: 200 19.314423, 400 19.314984, 800 19.315124, 1600 19.315159, 3200 19.315168
+- pipe.Ub.Re1132 [v1] main start 2: 200 19.314423, 400 19.314984, 800 19.315124, 1600 19.315159, 3200 19.315168
+- pipe.Ub.Re12055 [v1] main start 1: 200 25.288229, 400 25.289053, 800 25.289259, 1600 25.289311, 3200 25.289324
+- pipe.Ub.Re12055 [v1] main start 2: 200 25.288229, 400 25.289053, 800 25.289259, 1600 25.289311, 3200 25.289324
+- pipe.Ub.Re1972 [v1] main start 1: 200 20.742427, 400 20.743057, 800 20.743214, 1600 20.743254, 3200 20.743264
+- pipe.Ub.Re1972 [v1] main start 2: 200 20.742427, 400 20.743057, 800 20.743214, 1600 20.743254, 3200 20.743264
+- pipe.Ub.Re3027 [v1] main start 1: 200 21.824311, 400 21.824988, 800 21.825158, 1600 21.8252, 3200 21.825211
+- pipe.Ub.Re3027 [v1] main start 2: 200 21.824311, 400 21.824988, 800 21.825158, 1600 21.8252, 3200 21.825211
+- pipe.Ub.Re496 [v1] main start 1: 200 17.126182, 400 17.126628, 800 17.126739, 1600 17.126767, 3200 17.126774
+- pipe.Ub.Re496 [v1] main start 2: 200 17.126182, 400 17.126628, 800 17.126739, 1600 17.126767, 3200 17.126774
+- pipe.Ub.Re6008 [v1] main start 1: 200 23.551491, 400 23.552244, 800 23.552432, 1600 23.552479, 3200 23.552491
+- pipe.Ub.Re6008 [v1] main start 2: 200 23.551491, 400 23.552244, 800 23.552432, 1600 23.552479, 3200 23.552491
+- rotating_channel.Retau_stable.Reb30000.Ro1.5 [v1] main start 1: 200 1436.077, 400 1435.971, 800 1435.9445, 1600 1435.9379, 3200 1435.9363
+- rotating_channel.Retau_stable.Reb30000.Ro1.5 [v1] main start 2: 200 1436.077, 400 1435.971, 800 1435.9445, 1600 1435.9379, 3200 1435.9363
+- rotating_channel.Retau_stable.Reb30000.Ro2.1 [v1] main start 1: 200 1436.1043, 400 1435.9778, 800 1435.9462, 1600 1435.9383, 3200 1435.9364
+- rotating_channel.Retau_stable.Reb30000.Ro2.1 [v1] main start 2: 200 1436.1043, 400 1435.9778, 800 1435.9462, 1600 1435.9383, 3200 1435.9364
+- rotating_channel.Retau_stable.Reb30000.Ro2.7 [v1] main start 1: 200 1436.1104, 400 1435.9794, 800 1435.9466, 1600 1435.9384, 3200 1435.9364
+- rotating_channel.Retau_stable.Reb30000.Ro2.7 [v1] main start 2: 200 1436.1104, 400 1435.9794, 800 1435.9466, 1600 1435.9384, 3200 1435.9364
+- rotating_channel.Retau_stable.Reb31600.Ro0.45 [v1] main start 1: 200 1504.1529, 400 1504.1017, 800 1504.0889, 1600 1504.0857, 3200 1504.0849
+- rotating_channel.Retau_stable.Reb31600.Ro0.45 [v1] main start 2: 200 1504.1529, 400 1504.1017, 800 1504.0889, 1600 1504.0857, 3200 1504.0849
+- rotating_channel.Retau_stable.Reb31600.Ro0.9 [v1] main start 1: 200 1504.1777, 400 1504.1079, 800 1504.0905, 1600 1504.0861, 3200 1504.085
+- rotating_channel.Retau_stable.Reb31600.Ro0.9 [v1] main start 2: 200 1504.1777, 400 1504.1079, 800 1504.0905, 1600 1504.0861, 3200 1504.085
+- rotating_channel.Retau_stable.Reb31600.Ro1.2 [v1] main start 1: 200 1504.2089, 400 1504.1157, 800 1504.0924, 1600 1504.0866, 3200 1504.0852
+- rotating_channel.Retau_stable.Reb31600.Ro1.2 [v1] main start 2: 200 1504.2089, 400 1504.1157, 800 1504.0924, 1600 1504.0866, 3200 1504.0852
+- rotating_channel.Retau_unstable.Reb30000.Ro1.5 [v1] main start 1: 200 1436.077, 400 1435.971, 800 1435.9445, 1600 1435.9379, 3200 1435.9363
+- rotating_channel.Retau_unstable.Reb30000.Ro1.5 [v1] main start 2: 200 1436.077, 400 1435.971, 800 1435.9445, 1600 1435.9379, 3200 1435.9363
+- rotating_channel.Retau_unstable.Reb30000.Ro2.1 [v1] main start 1: 200 1436.1043, 400 1435.9778, 800 1435.9462, 1600 1435.9383, 3200 1435.9364
+- rotating_channel.Retau_unstable.Reb30000.Ro2.1 [v1] main start 2: 200 1436.1043, 400 1435.9778, 800 1435.9462, 1600 1435.9383, 3200 1435.9364
+- rotating_channel.Retau_unstable.Reb30000.Ro2.7 [v1] main start 1: 200 1436.1104, 400 1435.9794, 800 1435.9466, 1600 1435.9384, 3200 1435.9364
+- rotating_channel.Retau_unstable.Reb30000.Ro2.7 [v1] main start 2: 200 1436.1104, 400 1435.9794, 800 1435.9466, 1600 1435.9384, 3200 1435.9364
+- rotating_channel.Retau_unstable.Reb31600.Ro0.45 [v1] main start 1: 200 1504.1529, 400 1504.1017, 800 1504.0889, 1600 1504.0857, 3200 1504.0849
+- rotating_channel.Retau_unstable.Reb31600.Ro0.45 [v1] main start 2: 200 1504.1529, 400 1504.1017, 800 1504.0889, 1600 1504.0857, 3200 1504.0849
+- rotating_channel.Retau_unstable.Reb31600.Ro0.9 [v1] main start 1: 200 1504.1777, 400 1504.1079, 800 1504.0905, 1600 1504.0861, 3200 1504.085
+- rotating_channel.Retau_unstable.Reb31600.Ro0.9 [v1] main start 2: 200 1504.1777, 400 1504.1079, 800 1504.0905, 1600 1504.0861, 3200 1504.085
+- rotating_channel.Retau_unstable.Reb31600.Ro1.2 [v1] main start 1: 200 1504.2089, 400 1504.1157, 800 1504.0924, 1600 1504.0866, 3200 1504.0852
+- rotating_channel.Retau_unstable.Reb31600.Ro1.2 [v1] main start 2: 200 1504.2089, 400 1504.1157, 800 1504.0924, 1600 1504.0866, 3200 1504.0852
+- rotating_pipe.lambda.Re0_3020.16.N0.25.case31 [v1] main start 1: 200 0.016796187, 400 0.01679508, 800 0.016794803, 1600 0.016794734, 3200 0.016794716
+- rotating_pipe.lambda.Re0_3020.16.N0.25.case31 [v1] main start 2: 200 0.016796187, 400 0.01679508, 800 0.016794803, 1600 0.016794734, 3200 0.016794716
+- rotating_pipe.lambda.Re0_3020.16.N0.5.case32 [v1] main start 1: 200 0.016796299, 400 0.016795107, 800 0.01679481, 1600 0.016794735, 3200 0.016794716
+- rotating_pipe.lambda.Re0_3020.16.N0.5.case32 [v1] main start 2: 200 0.016796299, 400 0.016795107, 800 0.01679481, 1600 0.016794735, 3200 0.016794716
+- rotating_pipe.lambda.Re0_3020.16.N1.case33 [v1] main start 1: 200 0.016796482, 400 0.016795156, 800 0.016794824, 1600 0.016794741, 3200 0.01679472
+- rotating_pipe.lambda.Re0_3020.16.N1.case33 [v1] main start 2: 200 0.016796482, 400 0.016795156, 800 0.016794824, 1600 0.016794741, 3200 0.01679472
+- rotating_pipe.lambda.Re0_3020.16.N2.case34 [v1] main start 1: 200 0.016796781, 400 0.016795228, 800 0.01679484, 1600 0.016794743, 3200 0.016794719
+- rotating_pipe.lambda.Re0_3020.16.N2.case34 [v1] main start 2: 200 0.016796781, 400 0.016795228, 800 0.01679484, 1600 0.016794743, 3200 0.016794719
+- rotating_pipe.lambda.Re0_3020.16.N4.case35 [v1] main start 1: 200 0.016796964, 400 0.016795274, 800 0.016794852, 1600 0.016794746, 3200 0.01679472
+- rotating_pipe.lambda.Re0_3020.16.N4.case35 [v1] main start 2: 200 0.016796964, 400 0.016795274, 800 0.016794852, 1600 0.016794746, 3200 0.01679472
+- sink_flow.H.K1.5e-06 [v1] main start 1: 200 1.5228375, 400 1.5226809, 800 1.5226417, 1600 1.5226319, 3200 1.5226295
+- sink_flow.H.K1.5e-06 [v1] main start 2: 200 1.5228375, 400 1.5226809, 800 1.5226417, 1600 1.5226319, 3200 1.5226295
+- sink_flow.H.K2.5e-06 [v1] main start 1: 200 1.6314028, 400 1.6312053, 800 1.6311559, 1600 1.6311435, 3200 1.6311405
+- sink_flow.H.K2.5e-06 [v1] main start 2: 200 1.6314028, 400 1.6312053, 800 1.6311559, 1600 1.6311435, 3200 1.6311405
+- sink_flow.H.K2.75e-06 [v1] main start 1: 200 1.6537344, 400 1.6535307, 800 1.6534798, 1600 1.6534671, 3200 1.6534639
+- sink_flow.H.K2.75e-06 [v1] main start 2: 200 1.6537344, 400 1.6535307, 800 1.6534798, 1600 1.6534671, 3200 1.6534639
+- sink_flow.Re_theta.K1.5e-06 [v1] main start 1: 200 626.08139, 400 626.19929, 800 626.22877, 1600 626.23614, 3200 626.23798
+- sink_flow.Re_theta.K1.5e-06 [v1] main start 2: 200 626.08139, 400 626.19929, 800 626.22877, 1600 626.23614, 3200 626.23798
+- sink_flow.Re_theta.K2.5e-06 [v1] main start 1: 200 399.14664, 400 399.21463, 800 399.23163, 1600 399.23588, 3200 399.23694
+- sink_flow.Re_theta.K2.5e-06 [v1] main start 2: 200 399.14664, 400 399.21463, 800 399.23163, 1600 399.23588, 3200 399.23694
+- sink_flow.Re_theta.K2.75e-06 [v1] main start 1: 200 367.70083, 400 367.76183, 800 367.77708, 1600 367.78089, 3200 367.78184
+- sink_flow.Re_theta.K2.75e-06 [v1] main start 2: 200 367.70083, 400 367.76183, 800 367.77708, 1600 367.78089, 3200 367.78184
+- superpipe.lambda.11f [v1] main start 1: 200 0.012809836, 400 0.012809017, 800 0.012808813, 1600 0.012808762, 3200 0.012808749
+- superpipe.lambda.11f [v1] main start 2: 200 0.012809836, 400 0.012809017, 800 0.012808813, 1600 0.012808762, 3200 0.012808749
+- superpipe.lambda.14f [v1] main start 1: 200 0.010903579, 400 0.010902869, 800 0.010902691, 1600 0.010902647, 3200 0.010902635
+- superpipe.lambda.14f [v1] main start 2: 200 0.010903579, 400 0.010902869, 800 0.010902691, 1600 0.010902647, 3200 0.010902635
+- superpipe.lambda.18f [v1] main start 1: 200 0.0089863604, 400 0.008985765, 800 0.0089856162, 1600 0.008985579, 3200 0.0089855697
+- superpipe.lambda.18f [v1] main start 2: 200 0.0089863604, 400 0.008985765, 800 0.0089856162, 1600 0.008985579, 3200 0.0089855697
+- superpipe.lambda.21f [v1] main start 1: 200 0.0079258613, 400 0.007925329, 800 0.0079251959, 1600 0.0079251627, 3200 0.0079251544
+- superpipe.lambda.21f [v1] main start 2: 200 0.0079258613, 400 0.007925329, 800 0.0079251959, 1600 0.0079251627, 3200 0.0079251544
+- superpipe.lambda.4af [v1] main start 1: 200 0.019024328, 400 0.019023194, 800 0.01902291, 1600 0.019022839, 3200 0.019022822
+- superpipe.lambda.4af [v1] main start 2: 200 0.019024328, 400 0.019023194, 800 0.01902291, 1600 0.019022839, 3200 0.019022822
+- superpipe.lambda.8f [v1] main start 1: 200 0.014986945, 400 0.014986006, 800 0.014985772, 1600 0.014985713, 3200 0.014985698
+- superpipe.lambda.8f [v1] main start 2: 200 0.014986945, 400 0.014986006, 800 0.014985772, 1600 0.014985713, 3200 0.014985698

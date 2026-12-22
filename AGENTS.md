@@ -70,8 +70,11 @@ These keep the results believable. They bind every session, and speed is never a
 
 - Finish the task. Where a detail is open, choose sensibly, go on, and record the choice. Fix what the task needs;
   report other improvements instead of making them.
-- **The owner decides:** changes to the goal, anything frozen or the benchmark; when 1-D is done; opening the
-  sealed held-out set; moving to 2-D or 3-D; anything hard to undo or visible outside the repository.
+- **The coordinator decides, with the owner's full authority** (owner, 2026-12-22), until the owner takes it back: changes to anything frozen or
+  the benchmark, when 1-D is done, moving on to 2-D or 3-D, models and sessions. Each such decision is judged where the research rules ask for it,
+  written down with its reason, and reported to the owner. The coordinator uses special care with what cannot be undone: the sealed held-out set
+  is opened once, for a frozen rule that has passed everything else. It still asks the owner before changing the goal, publishing or contacting
+  anyone outside in the owner's name, spending money, deleting work nobody else holds, or changing access.
 - Reports say what changed, what failed, what was assumed and what was not checked, and state as fact only what a tool
   result shows. Check before answering a question about status.
 - Commit finished units as you go, so that a restarted session repeats nothing. Runs over about 15 minutes go through
@@ -79,16 +82,15 @@ These keep the results believable. They bind every session, and speed is never a
 - Run `python tools/check_repo.py` before pushing, on its own and never through a pipe. A red CI gate is fixed before
   anything else is merged; a test is never skipped, disabled or loosened to get green.
 - Helpers push only to their own branch, or to a `claude/` branch the coordinator names for the task. The coordinator merges to main.
-- **The coordinator decides for helper sessions** (owner, 2026-12-22). A helper takes working decisions from the coordinator's messages: its
-  task, which branch to create or push, what to run, stop or hand over, and in what order. It does not ask the owner to repeat them in its own
-  session. This does not cover what the owner decides (list above), force-pushes, deleting work, access or permission settings, or a prompt
-  the app itself shows; those go to the coordinator, who asks the owner once.
+- **No session waits for the owner** (owner, 2026-12-22). A helper takes its decisions from the coordinator's messages: its task, which branch
+  to create or push, what to run, stop or hand over. It does not ask the owner to type or repeat anything in its own session. If it needs a decision,
+  it asks its parent, goes on with work that does not depend on the answer, and never works around a refusal or a prompt the app shows: it reports it.
 
 ## Sessions, agents and models (owner)
 
 - The coordinator, judge and referee run on the current Opus; all other subagents and all sessions on the current Sonnet. The coordinator
   may start a helper (layer 2) on the current Opus where it finds the problem hard enough, and records the reason with the task; layers 3
-  and 4 always run on the current Sonnet. Older versions are not used. Any other use of Opus needs the owner's yes for that task. The
+  and 4 always run on the current Sonnet. Older versions are not used. Any other use of Opus is the coordinator's decision, with its reason. The
   coordinator starts as many sessions as the work needs (owner, 2026-12-22) and archives those that are done.
 - **Every session has its own machine** (owner, 2026-12-22): its own cores (4), memory and disk. Sessions do not slow each other down, so
   independent jobs go to separate sessions, one job and one branch each, and start at once. Only what runs inside one session, its subagents

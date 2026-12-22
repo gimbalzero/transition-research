@@ -28,6 +28,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D87](D87.json) | partial: missing paper rows (E87.2 proof, E87.6, the candidate selections of sections 4 and 12) are checked only by the judge; R2, R2f and W1-W4 are witnesses on given profiles and prescribed fields, not solver states; no 3-D field evaluation; predictions P87a-P87d are added once frozen | 0 | 3 | 14 | 2 | 3 | 0 | 0 / 0 / 0 |
 | [D88](D88.json) | partial: missing T1 per-survey consistency, T2 region shares, T4' outer flatness and core share, R4 jumps and the c1-vs-DNS lambda are stated in the entry and the log but not each listed here; E88.1-E88.4 are paper rows checked by the judge only; the literature readings of §1.4 item 6 are not claims; T2 does not close (residual 0.015-0.050 in U_b+, D88 §2.3); c1 U_CL+ is unconverged and quoted nowhere | 0 | 0 | 0 | 2 | 7 | 6 | 0 / 0 / 0 |
 | [D89](D89.json) | partial: missing E89.5, E89.7 and E89.7r printed but not cited; the frozen predictions P89a''-P89e (frozen at f521ae8) have no numeric pass band until the duct solves exist (P89c'' is defined by three solves), so they are listed as rows only when evaluated | 0 | 6 | 0 | 0 | 4 | 2 | 0 / 0 / 0 |
+| [D90](D90.json) | partial: missing the S1 cases other than Re_tau 330, the other h/k_s of the prediction, the fully rough delta/ks table, the k_s conventions of the row sources (literature readings) and the Stokes-limit paragraph are stated in the entry or page and not listed here; paper rows are for the judge only; the judge report has no coverage line | 0 | 0 | 6 | 6 | 4 | 0 | 0 / 0 / 1 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -487,6 +488,28 @@ lemmas. Read the `paper` column and the coverage column first.
 | D89.A4 | assumption |  | no | A89.4: ownership, tau_hat and length in the duct cross-section are PT2's. |
 | D89.O1 | observation |  | yes | c_q central value: window 0.2-0.7 mean at Re_tau 550 (Hoyas-Jimenez). |
 | D89.O2 | observation |  | yes | c_q interval upper end: near-wall window 30 <= y+ <= 0.2h at Re_tau 550. |
+
+## D90
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D90.E1 | exact | paper | no | E90.1: above the highest element the double-averaged total stress in a channel is linear in y. |
+| D90.E2 | exact | paper | no | E90.2: at a rough wall l(0)/k_s depends on k_s+ and the shape, fully rough on the shape only; k_s absorbs the shape in the log intercept (for l(0) this needs A135). |
+| D90.A134 | assumption |  | no | A134: away from the elements the rule is unchanged (outer-layer similarity). |
+| D90.A135 | assumption |  | no | A135: the whole effect of roughness on the length is one shift delta of the wall distance, in the length and the damping. |
+| D90.A136 | assumption |  | no | A136: transition: dU+ = ln(1 + exp(-kappa (Bs - B0)) ks+)/kappa (Colebrook). Known not universal. Wrong at the smooth end (dU+ 1.40 at k_s+ 3). |
+| D90.ABS | assumption |  | no | Bs = 8.5 is the rough intercept that defines k_s (Nikuradse): measured, not fitted by us, not derivable. |
+| D90.1 | conditional | paper | no | D90.1: in a constant-stress layer U_r+(y+) = U0+(y+ + delta+) - U0+(delta+). |
+| D90.1w | conditional | numeric | no | Numeric witness of D90.1 at four shifts: the two sides printed agree (largest intercept at delta+ 0.5). |
+| D90.2 | conditional | paper | no | D90.2: fully rough, delta -> k_s exp(-kappa Bs), so l(0) -> kappa k_s exp(-kappa Bs). |
+| D90.2w | conditional | numeric | no | Numeric witness: delta+/ks+ at ks+ 30000 is within 0.2% of exp(-kappa Bs) = 0.03309. |
+| D90.3 | conditional | numeric | no | D90.3: k_s = 0 gives the smooth length bit for bit. |
+| D90.4 | conditional | paper | no | D90.4: no roughness effect is predicted from the surface; dU+(ks+) is an input. |
+| D90.5 | conditional | numeric | no | D90.5: screen S1 failed: at Re_tau 330, k_s/h 1/15, dU+ over 0.2-0.3 is 0.175 below the input (line 0.10). Refutes that a finite channel returns the input; does not refute the form. |
+| D90.6 | conditional | paper | no | D90.6: in a channel with one rough and one smooth wall each side of the zero-stress plane is a half channel with its own h_i and u_i; nothing is free. This places zero stress at the velocity maximum, which measurement contradicts (Meyer 1979). |
+| D90.P90 | prediction | untested | no | One fully rough wall (h/k_s 50) and one smooth wall at h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Not specific to this form: two textbook log laws give 1.768. |
+| D90.5i | conditional | numeric | no | D90.5: the shift identity alone gives -0.146 at (330, 22), most of the -0.175 miss. |
+| D90.P90w | conditional | numeric | no | Two textbook log laws with the same kappa and intercepts give 1.768 at h/k_s 50. |
 
 ## wake_proof
 
