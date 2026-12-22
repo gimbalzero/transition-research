@@ -110,7 +110,7 @@
    "evidence": [
     {
      "log": "validation/turbmom_rough_two_codes.log",
-     "match": "revision 2, fully rough law: 15 cases, 27 outputs.*relative difference (?P<v>\\S+)",
+     "match": "revision 2 form: 15 cases, 27 outputs.*relative difference (?P<v>\\S+)",
      "count": 1,
      "min": 0,
      "max": 2e-06

@@ -30,5 +30,5 @@ for which, law, form in (("sand", R.sand, "shift"), ("fully rough", R.fully_roug
         for q, v in second.items():
             count += 1
             worst = max(worst, abs(first[q] / v - 1))
-    print(f"{which + (', fully rough' if form == 'origin' else '')} law: {len(sets[which])} cases, {count} outputs, largest relative difference {worst:.1e} "
+    print(f"{which} " + ("form: " if form == "origin" else "law: ") + f"{len(sets[which])} cases, {count} outputs, largest relative difference {worst:.1e} "
           f"(limit 2e-4): {'agree' if count and worst < 2e-4 else 'NOT SHOWN'}")
