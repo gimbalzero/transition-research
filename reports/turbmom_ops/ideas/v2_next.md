@@ -5,7 +5,7 @@
 > **Update, same day.** Route B was worked out in [v2_rapid_pressure.md](v2_rapid_pressure.md). It stopped at its stop rule: the exact part gives no closed expression, and the honest name for B is the published structure model of Kassinos, Reynolds and Poroseva. That model keeps the pipe turbulent
 > at N = 1 with the fall of u_r u_z about right, and misses the swirl. A as well as Omega must be in every pipe statement. The rows and ranks for B below were written before that.
 
-> **Route A is written out in full in [v2_route_a.md](v2_route_a.md).** It finds no reason why A would beat the published elliptic-blending model on the stable wall or in Couette flow, and recommends not building it as version 2.
+> **Route A is written out in full in [v2_route_a.md](v2_route_a.md).** It finds no reason why A would beat the published elliptic-blending model on the stable wall or in Couette flow, and recommends not building it as version 2. **Closed on 2026-12-22** for the forms tried, after a refit with the size-dependent pair also failed ([screen](../b1d/screen_route_a.md)).
 
 > **Route C is written out as a test design in [v2_route_c.md](v2_route_c.md).** Three constants, under 1% for a full pass; published rotating Couette results speak against its last step.
 
