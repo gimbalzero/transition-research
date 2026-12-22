@@ -80,8 +80,23 @@ See section 4; the earlier verdict table (with "diverges" and "not settled" entr
 Grid pairs: 400 and 800 both solve but S moves 4.2e-4, above the run limit of 2e-4 (within the rows' 0.1 %; the band part
 of the limit is not read here). The solves at 1600, 6400, 12800 and 25600 are "failed", so no later pair exists. **Start 1
 at 1600, traced:** the test on the full system is reached; the scaled residual passes (2e-10 to 2e-9) and the Newton step
-does not (3e-6 to 3e-5, limit 1e-6), also when Newton starts from the 3200 solution. The step test alone refuses it; why
-Newton does not settle is not established. Nothing was changed.
+does not (3e-6 to 3e-5, limit 1e-6), also when Newton starts from the 3200 solution. 6400 to 25600 were not traced.
+
+**On neighbouring ratios (not rows; start 1, k-omega, same frozen procedure):** r = 0.5 and 0.55 fail at 1600 in the same
+way and solve at 800 and 3200; r = 0.65 and 0.7 solve at 800, 1600 and 3200. At 0.5 and 0.55:
+
+- The largest step is in `k` at one node, at the upper turbulent edge (k 27 and 6 times ambient), about 300 nodes from
+  the dividing streamline. The stress-limiter switch changes state at nodes beside it from one iterate to the next; the
+  cross-diffusion and upwind switches mostly do not.
+- **The iteration stalls.** Over 25 undamped full Newton steps from the best refused state the residual does not fall
+  (7e-10 up to 4e-6 at 0.5, 6e-4 at 0.55) and the step stays above 1e-6; no iterate passes. At 0.55 no fraction of the
+  first Newton step, down to 1e-6, lowers the scaled residual norm. It is not a clean two-cycle and not round-off.
+- One full step from there moves S by at most 1.4e-8 in the first 20 iterates, against a run limit of 2e-4.
+- **No converged state was shown to be refused:** no state meeting both tests was found. Whether a root of the discrete
+  equations exists at 1600 is not established. The likely mechanism, a root at or near a kink of the limiter that Newton
+  with a difference Jacobian cannot settle on, is a hypothesis that was not tested.
+
+So the row reads **unconverged** and no change to the stop test is proposed. Nothing was changed.
 
 ## 2. Faults found in the first code, all numerical (no equation, limiter, start or tolerance changed)
 
@@ -177,3 +192,6 @@ an earlier session printed S of row flows at n = 200 (its record is in `solver_v
 positions of the largest Newton updates or limiter flips, in stated or solver-set domains, for unconverged iterates (plane
 jet SST, round jet k-omega, mixing r = 0.6 k-omega), from which a layer's edge could be roughly estimated; the change of
 S between grids, levels and domains, which is logged by design.
+
+**Rows solved in development:** mixing r = 0.6 k-omega was solved again on 2026-12-22 to trace its failed grids (both the
+full sequence of start 1 up to 3200). No S was printed or compared with any target.
