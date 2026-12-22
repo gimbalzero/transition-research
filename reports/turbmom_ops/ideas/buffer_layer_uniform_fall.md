@@ -111,8 +111,11 @@ what the rolls can do. Deciding case: Avsarkisov et al. 2014, JFM 751, R1, Re_τ
 ([file](https://www.fdy.tu-darmstadt.de/media/fachgebiet_fdy/dns_daten/Couette_Retau125_data.txt), kept local). The planned check against the Kawamura laboratory's Re_τ 126 can't be made: the site
 resets the connection from here.
 
-**Outcome by the line: no fall, so falling stress is needed for it** ([output](../b1d/screens/couette_low_re_length_output.txt); script committed and pushed at 9a92cd2
-before the run). f is −ln(l/l_ref), negative where the length is longer. Not judged.
+**Judged UPHELD WITH LIMITS** (`judge/v2_low_re_audit.md`, last part). *The judge's MAY CLAIM sentence goes here word for word once it is on the coordinator's branch.*
+
+**Outcome by the line: no fall** (at most 0.05) ([output](../b1d/screens/couette_low_re_length_output.txt); script committed and pushed at 9a92cd2
+before the run). f is −ln(l/l_ref), negative where the length is longer. The file named 125 runs to y⁺ 263 across the gap, so its half-gap Re_τ is about 132.
+The line's words "falling stress is needed" say more than one flow can show; see below.
 
 | y⁺ | 5 | 10 | 15 | 20 | 30 | 40 | mean 5 to 15 | mean 5 to 40 |
 |---|---|---|---|---|---|---|---|---|
@@ -126,10 +129,12 @@ before the run). f is −ln(l/l_ref), negative where the length is longer. Not j
 - **No trend with Re_τ:** f(125) − f(250) is −0.01, where a fall by Re_τ alone would give about +0.10 to +0.15. A second code agrees, and so does the wider range.
 - **Rolls can't explain it away.** I put their effect over y⁺ 5 to 15 at up to about 0.03 before looking. Adding all of it gives 0.01, still inside 0.05. They may be why the
   length is slightly longer than in the channel. Above y⁺ 15 they could hide more, so the wider range carries less weight.
-- **What it does not decide:** falling stress and the pressure gradient that causes it come together in channel and pipe, and both are absent here. Couette flow separates
-  them from low Re_τ, not from each other. It also differs in having a moving wall.
-- **Scope:** one deciding simulation, Re_τ 125; three others from two groups at 171 to 260. It agrees with the boundary layer at 252 and above, and reaches lower.
-- This was a prediction in the plain sense: the line came first and could have failed. Version 1 predicts the same for Couette flow, so it favours no form.
+- **What differs besides low Re_τ.** Couette flow has no falling stress and no pressure gradient. It also has no zero-stress centre, it has shear and production at
+  mid-gap, it has large rolls, and a wall moves. **The reading does not say which of these removes the fall. In particular it doesn't show that the stress
+  gradient near the wall acts.**
+- **What it excludes:** a factor of y⁺ and Re_τ alone, or of y/h alone. Combined with something that differs between the flows, such a factor stays open.
+- **Scope:** the judge added Lee & Moser's Couette flow at Re_τ 93, 219 and 500, with the same result in both box sizes. So three groups, Re_τ 93 to 500.
+- The line came first and could have failed. Version 1 predicts the same for Couette flow, so this favours no form.
 
 ## Stress line or pressure gradient: reading S-FACTOR-1
 
@@ -155,6 +160,7 @@ The table is against channel 5200. With the boundary layer at 1272 as reference 
 - **p⁺ alone (f = 2) is clearly out** at Re_τ 181 and 361.
 - **The stress line alone (f = 1) is out at 181 only, and by a small margin** for one pipe (1.05). All three pairs there use one laboratory's channels, the only ones below Re_τ 180 I have, and
   two of the three pipes are one group's.
+- **f does not name a cause.** Pipe and channel share more than the stress line, the zero-stress centre for one, and a converging wall changes more than p⁺.
 - f is about the same, 1.2 to 1.5, in all 15 pairs that could be formed. That is a description. No mixture and no third quantity is proposed to fit it.
 
 **Which flows could separate them later.** None that is plane and parallel (see above). Neither of these is a row or the final check; neither was looked for:
