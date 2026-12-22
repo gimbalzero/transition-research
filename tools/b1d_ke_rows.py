@@ -44,21 +44,23 @@ NO_FORM = "no defined form"
 R_FLOWS = ("pipe", "annulus", "rotating_pipe", "curved_channel", "compressible_pipe")     # solved in r
 AMBIENT_FLOOR_TEST = 6                                            # reductions from which k outside is below the floor
 
-# off-row stand-ins: (family, flow as in the row files, case_inputs, {quantity: guessed value, only for the start})
-TRIAL = (("F1", "channel", {"Re_tau": 700}, {"Ub+": 20.0}),
-         ("F1", "annulus_axial", {"alpha": 0.3, "R_b": 8000}, {"Cf": 0.0070}),
-         ("F3", "curved_channel", {"Re_b": 15000, "r_c_over_H": 8.0}, {"Cf": 0.0060}),
-         ("F5", "rough_wall", {"r_over_k": 45, "Re_D": 500000}, {"lambda": 0.03}),
-         ("F8", "sink_flow", {"K": 2.0e-6}, {"Re_theta": 450.0, "H": 1.55}))
+# off-row stand-ins: (family, flow as in the row files, case_inputs, {quantity group: (quantity, guess for the start)})
+TRIAL = (("F1", "channel", {"Re_tau": 700}, {"channel.Ub": ("Ub+", 20.0)}),
+         ("F1", "annulus_axial", {"alpha": 0.3, "R_b": 8000},
+          {"annulus_axial.Cf_inner": ("Cf", 0.0070), "annulus_axial.Cf_outer": ("Cf", 0.0062)}),
+         ("F3", "curved_channel", {"Re_b": 15000, "r_c_over_H": 8.0},
+          {"curved_channel.Cf_convex": ("Cf", 0.0055), "curved_channel.Cf_concave": ("Cf", 0.0065)}),
+         ("F5", "rough_wall", {"r_over_k": 45, "Re_D": 500000}, {"rough_wall.lambda": ("lambda", 0.03)}),
+         ("F8", "sink_flow", {"K": 2.0e-6}, {"sink_flow.Re_theta": ("Re_theta", 450.0), "sink_flow.H": ("H", 1.55)}))
 
 
 def trial_rows():
     rows = {}
     for n, (family, flow, inputs, values) in enumerate(TRIAL):
-        for quantity, centre in values.items():
-            rid = f"trial{n}.{flow}.{quantity}"
+        for group, (quantity, centre) in values.items():
+            rid = f"trial{n}.{group}"
             rows[rid] = dict(row_id=rid, family=family, flow=flow, flow_kind="sink" if flow == "sink_flow" else "wall",
-                             quantity=quantity, quantity_group=f"{flow}.{quantity}",
+                             quantity=quantity, quantity_group=group,
                              value_unit="fraction of the centre", value_centre=centre, w=0.05,
                              case_inputs=dict(inputs), parameters={}, scored=False)
     rows["trialF.mixing_r03"] = dict(row_id="trialF.mixing_r03", family="F7", flow="mixing_r03", flow_kind="free",
