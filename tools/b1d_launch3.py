@@ -2,7 +2,7 @@
 """Version 1's one scored run on the WALL rows (reports/turbmom_ops/b1d/launch3.md).
 
     python tools/b1d_launch3.py list
-    python tools/b1d_launch3.py start --out DIR [--jobs 4] --run-rows
+    python tools/b1d_launch3.py start --out DIR [--jobs 4] --run-rows [--repeat-of ID --reason TEXT]
     python tools/b1d_launch3.py present RUN_DIR ANSWERS SCORES -o FILE
 
 tools/b1d_run_rows.py is frozen and its `start --v1` ignores --wall-only.  Here its functions run unchanged on the wall parts
@@ -31,9 +31,9 @@ def wall_parts(args):
     return [p for p in ALL_PARTS(args) if p[1] == "wall"]
 
 
-def runner_args(out, jobs, shard=None):
+def runner_args(out, jobs, shard=None, repeat_of=None, reason=None):
     return argparse.Namespace(v1=True, wall_only=True, model=None, machine="1/1", jobs=jobs, shard=shard, out=str(Path(out).resolve()),
-                              wall_root=str(ROOT), free_root=str(ROOT), ledger=str(ROOT / R.RUN_LIST), repeat_of=None, reason=None)
+                              wall_root=str(ROOT), free_root=str(ROOT), ledger=str(ROOT / R.RUN_LIST), repeat_of=repeat_of, reason=reason)
 
 
 def listing():
@@ -45,9 +45,9 @@ def listing():
     return parts, ids, rows
 
 
-def start(out, jobs):
+def start(out, jobs, repeat_of=None, reason=None):
     parts, ids, rows = listing()
-    args = runner_args(out, jobs)
+    args = runner_args(out, jobs, None, repeat_of, reason)
     for model, solver, index in parts:                            # nothing is launched that would be refused
         R.require_permission(args, [model], R.part_rows(args, solver, model, index, rows), rows)
     Path(args.out).mkdir(parents=True, exist_ok=True)
@@ -55,7 +55,8 @@ def start(out, jobs):
     for k in range(1, jobs + 1):
         name = Path(args.out) / f"shard{k}of{jobs}-wall-v1"
         cmd = [str(ROOT / "tools" / "run_resumable.sh"), str(name), f"{name}.log", str(Path(args.out) / "records" / "*.json"), "--",
-               sys.executable, str(Path(__file__).resolve()), "shard", "--shard", f"{k}/{jobs}", "--out", args.out, "--run-rows"]
+               sys.executable, str(Path(__file__).resolve()), "shard", "--shard", f"{k}/{jobs}", "--out", args.out, "--run-rows"] \
+            + R.repeat_args(args)
         subprocess.run(cmd, cwd=ROOT, check=True)
 
 
@@ -115,6 +116,8 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--shard")
     ap.add_argument("--run-rows", action="store_true")
+    ap.add_argument("--repeat-of")
+    ap.add_argument("--reason")
     a = ap.parse_args(argv)
     if a.command == "list":
         parts, ids, rows = listing()
@@ -129,11 +132,11 @@ def main(argv=None):
     if not a.run_rows or not a.out:
         raise SystemExit("this command solves benchmark rows: give --out and --run-rows")
     if a.command == "start":
-        start(a.out, a.jobs)
+        start(a.out, a.jobs, a.repeat_of, a.reason)
         return 0
     R.all_parts = wall_parts                                      # the one change: free shear is not in the list
     k, n = a.shard.split("/")
-    return R.run_shard(runner_args(a.out, int(n), a.shard))
+    return R.run_shard(runner_args(a.out, int(n), a.shard, a.repeat_of, a.reason))
 
 
 if __name__ == "__main__":

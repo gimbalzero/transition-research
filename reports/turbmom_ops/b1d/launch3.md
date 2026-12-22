@@ -44,3 +44,18 @@ misses, next to those of three standard models solved by the same procedure, sho
 - [ ] Before publishing: the page says "of 110"; if a row is held or a machine fault left one out, that is settled first.
 - [ ] Clean launch checkout; `python tools/b1d_launch3.py start --jobs 4 --out DIR --run-rows`; permission file written last, naming `v1`, the commit and the directory.
 - [ ] Permission removed at the end; `SHA256SUMS` of the run directory; held rows ruled; then `scores.md` once.
+
+## First attempt, 18:29 to 18:32 UTC: complete but not usable (written before any value was read)
+
+- Run fec9d1a02b96 at commit 95d9e7f: 83 of 83 parts written, no failure. The adapter then refused it: eight rotating-channel rows have no solve in
+  their record (Re_b 31600 at Ro 0.45 and 0.9, Re_b 30000 at Ro 1.5 and 2.1, both walls).
+- **Cause, shown from the code and the records' field names, no value displayed.** Version 1's equations hold no rotation, so rows that differ only in Ro are one
+  case. `tools/b1d_v1_rows.py` kept one row for each quantity, the last, and gave the others no record. A fault of the tool, not of the solver, the
+  rule or a number. The off-row trials have no such group of rows, so neither they nor the judge's checks could show it.
+- **Repair.** Each group of rows gets its record, solved from its own rows' start. Parts whose rows ask for each quantity once (81 of 83) are solved exactly as
+  before. A new test walks every planned row on a stand-in solver; it fails on the old file.
+- **What follows.** The whole run is repeated once, in a new directory, declared with `--repeat-of fec9d1a02b96`; the published file says so. The first
+  attempt stays sealed (`run3/first_attempt_fec9d1a02b96.sha256`), is never scored, and is compared once after publication: every row that both hold must be
+  bit-identical.
+- Also found: two tests in `tests/test_b1d_v1_tools.py` still expected the first edition's row count, and failed since edition 2, run 2's launch included. The
+  code was right: one now runs on the first edition's kept files with its bytes unchanged, the other expects 102 passes of 115 instead of 104 of 117.

@@ -62,3 +62,23 @@ VERDICT: FROZEN WITH LIMITS. All six approved flows may run in parts, values uno
  - Sink, supersonic: second code first. Their terms are untested by any second code, and I found no laminar check.
 
 NOT CHECKED: rotation log not rerun; row targets not opened. Worktree removed.
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D SSG/LRR-omega other wall flows  commit=7989db2b
+VERDICT: FROZEN WITH LIMITS. These rows may run now, values unopened.
+
+1. **Reader: as asked.** Laminar distance, transport mark, blind file, rulings and algebraic-model sentence are there. The six-flow runner and both model files are bit-identical to 52dfa9cf.
+
+2. **Other flows:**
+ - Count right: 38 rows in 26 cases, including the two set-aside Corenflos rows.
+ - Locked and hashed; same grids and stopping. 12 tests pass. I ran all seven trial cases through runner and reader: 11 answers, all turbulent, both starts equal.
+ - Laminar checks are there and passed, largest error 3.6e-5 (log read).
+ - Near-zero wall stress: same outputs, limits and scorer as the other models.
+ - **[limits] Starts differ from SPEC.** It wants each wall's own friction velocity; this code uses one rms value for both. That also holds for the curved channel now running, which I missed when I said the starts follow SPEC. It cannot matter where both starts agree. A two-wall row ending "unconverged", "not unique" or "laminar" may not be charged to the model until tried from SPEC's own starts.
+
+3. **Conditions:**
+ - Use a separate output directory. Record names repeat (ssglrr_000...), and an existing file is silently skipped as done.
+ - Each reader waits only for its own rows, and I saw no tool joining the two answer files. Open neither until both runs are complete.
+
+NOT CHECKED: laminar log not rerun; no run record opened. Worktree removed.
