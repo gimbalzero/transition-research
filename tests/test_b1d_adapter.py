@@ -77,9 +77,16 @@ def complete(rid, rec):
     return rec
 
 
+CONSTANTS = ("CB1, CB2, SIG, KAP = 0.1355, 0.622, 2.0 / 3.0, 0.41\nSW2, BE2, BSTAR = 0.856, 0.0828, 0.09\n"
+             "AL2 = BE2 / BSTAR - SW2 * KAP**2 / math.sqrt(BSTAR)\n")       # as b1d.py writes them
+
+
 def tag(root, *files):
-    return " [solver " + "; ".join(f"{f} sha256:{hashlib.sha256((root / f).read_bytes()).hexdigest()}"
-                                   for f in files) + "]"
+    parts = [f"{f} sha256:{hashlib.sha256((root / f).read_bytes()).hexdigest()}" for f in files]
+    if A.FREE_CODE in files:
+        now = A.constants_of(root / A.WALL_CODE)
+        parts.append("b1d.py constants " + " ".join(f"{n}={now[n]!r}" for n in A.FREE_CONSTANTS))
+    return " [solver " + "; ".join(parts) + "]"
 
 
 def add_tags(root):
@@ -135,7 +142,7 @@ def fake_root(path):
         p.write_text("\n".join(lines) + "\n")
     for rel in [f for files in A.SOURCES.values() for f in files] + [A.WALL_SECOND, A.FREE_SECOND]:
         (path / rel).parent.mkdir(parents=True, exist_ok=True)
-        (path / rel).write_text("# invented\n")
+        (path / rel).write_text("# invented\n" + (CONSTANTS if rel == A.WALL_CODE else ""))
     add_tags(path)
     return path
 
@@ -1156,6 +1163,22 @@ def test_only_the_ruled_fail_lines_bar_no_row(tmp_path, key, head, row, serr, co
     text = publish(tmp_path, ans)
     listed = f"- {flow} {(head or row).split()[1]} " in text[:text.index("\n# B1D scores")]
     assert listed == (key != "mms_limiters" and (not barred))
+
+
+def test_a_free_log_is_tied_to_the_constants_not_to_the_hash_of_b1d(tmp_path):
+    root = fake_root(tmp_path / "root")
+    code = root / A.WALL_CODE
+    assert set(A.constants_of(ROOT / A.WALL_CODE)) == set(A.FREE_CONSTANTS) if (ROOT / A.WALL_CODE).is_file() else True
+    code.write_text(code.read_text() + "# a change that touches no constant\n")
+    assert A.tagged(root, A.FREE_LOGS["exact"], *A.FREE_TAG)
+    code.write_text(code.read_text().replace("0.1355", "0.1356"))
+    with pytest.raises(A.AdapterError, match="made with CB1=0.1355"):
+        A.tagged(root, A.FREE_LOGS["exact"], *A.FREE_TAG)
+    lines = (root / A.FREE_LOGS["exact"]).read_text().split("\n")
+    lines[0] = lines[0].split("; b1d.py constants")[0] + "]"
+    (root / A.FREE_LOGS["exact"]).write_text("\n".join(lines))
+    with pytest.raises(A.AdapterError, match="does not give the constants"):
+        A.tagged(root, A.FREE_LOGS["exact"], *A.FREE_TAG)
 
 
 def test_a_missing_set_of_fields_is_not_done(tmp_path):

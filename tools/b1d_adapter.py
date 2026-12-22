@@ -11,6 +11,7 @@ is missing, malformed or unfinished stops the run; nothing is written then.
 from __future__ import annotations
 
 import argparse
+import ast
 import fcntl
 import hashlib
 import json
@@ -105,7 +106,10 @@ FREE_NEEDS_SERR = ("plane_jet", "round_jet", "plane_wake")
 WALL_CODE, WALL_SECOND = "src/turbmom/b1d.py", "src/turbmom/b1d_second.py"
 FREE_CODE, FREE_SECOND = "src/turbmom/b1d_free.py", "src/turbmom/b1d_second_free.py"
 WALL_TAG = (WALL_CODE, "src/turbmom/b1d_rows_map.py")          # every wall log names these
-FREE_TAG = (FREE_CODE, WALL_CODE)                              # b1d_free takes its constants from b1d.py
+# b1d_free takes these from b1d.py: a free-shear log names their values, not that file's hash, so that a wall-only change
+# of b1d.py leaves it standing and a changed constant does not.
+FREE_TAG = (FREE_CODE,)
+FREE_CONSTANTS = ("BSTAR", "CB1", "CB2", "SIG", "SW2", "BE2", "AL2")
 TURB = r"(sa|kw|sst)"
 
 
@@ -168,22 +172,51 @@ def read_log(root, rel):
     return path.read_text(encoding="utf-8").splitlines()
 
 
+def constants_of(path):
+    """{name: value} of FREE_CONSTANTS as b1d.py assigns them, from its source; nothing of the module is run."""
+    known = {"math": math}
+    wanted = {*FREE_CONSTANTS, "KAP"}                        # AL2 is worked out from KAP
+    for node in ast.parse(Path(path).read_text(encoding="utf-8")).body:
+        if not isinstance(node, ast.Assign):
+            continue
+        names = {n.id for t in node.targets for n in ast.walk(t) if isinstance(n, ast.Name)}
+        if names & wanted:
+            code = compile(ast.Module(body=[node], type_ignores=[]), str(path), "exec")
+            exec(code, {"__builtins__": {}}, known)          # noqa: S102  plain arithmetic of our own file
+    try:
+        return {n: float(known[n]) for n in FREE_CONSTANTS}
+    except KeyError as e:
+        raise AdapterError(f"{path}: no constant {e.args[0]}") from None
+
+
 def tagged(root, rel, *need):
     """the log's lines, if its first line names the solver files that made it and they are the checkout's:
-    "<title> [solver <path> sha256:<64 hex>; ...]".  A log made by other code, or one that does not say, is refused."""
+    "<title> [solver <path> sha256:<64 hex>; ...]".  A log made by other code, or one that does not say, is refused.
+    A free-shear log also has "b1d.py constants BSTAR=<repr> ... AL2=<repr>", equal to those of the checkout's b1d.py."""
     lines = read_log(root, rel)
     m = re.fullmatch(r".*\[solver ([^\]]*)\]\s*", lines[0]) if lines else None
     if not m:
         raise AdapterError(f"{rel}: line 1 does not name the solver files and their sha256; the log cannot be matched "
                            "to the code")
-    named = {}
+    named, constants = {}, None
     for part in m.group(1).split(";"):
+        c = re.fullmatch(r"\s*b1d\.py constants ((?:[A-Z0-9]+=\S+\s*)+)", part)
+        if c:
+            constants = dict(x.split("=", 1) for x in c.group(1).split())
+            continue
         f = re.fullmatch(r"\s*(src/turbmom/\w+\.py) sha256:([0-9a-f]{64})\s*", part)
         if not f:
             raise AdapterError(f"{rel}: solver tag not understood: {part.strip()!r}")
         named[f.group(1)] = f.group(2)
     if set(need) - set(named):
         raise AdapterError(f"{rel}: the solver tag does not name {', '.join(sorted(set(need) - set(named)))}")
+    if FREE_CODE in need:
+        now = constants_of(Path(root) / WALL_CODE)
+        if constants is None or set(constants) != set(now):
+            raise AdapterError(f"{rel}: the solver tag does not give the constants {', '.join(FREE_CONSTANTS)} of b1d.py")
+        for name, value in constants.items():
+            if value != repr(now[name]):
+                raise AdapterError(f"{rel}: made with {name}={value}, b1d.py has {now[name]!r}")
     for path, sha in named.items():
         src = Path(root) / path
         if not src.is_file() or hashlib.sha256(src.read_bytes()).hexdigest() != sha:

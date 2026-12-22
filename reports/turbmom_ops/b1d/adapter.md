@@ -223,6 +223,13 @@ so the runner writes no wall record until it does.
 | `wilcox_rough_condition` | k-omega and SST |
 | `side.inertial_frame` | rotating channel and pipe: a third solve, first start |
 
+## Free shear: the tag of a log
+
+Line 1 ends `[solver src/turbmom/b1d_free.py sha256:<hex>; b1d.py constants BSTAR=<repr> CB1=<repr> CB2=<repr>
+SIG=<repr> SW2=<repr> BE2=<repr> AL2=<repr>]` (the compare log also names `src/turbmom/b1d_second_free.py`). The values
+are Python's `repr` of the constants the solver imports from `b1d.py`; they must equal those of the `b1d.py` in the
+checkout read. The hash of `b1d.py` is not asked for. Records are still locked to both files.
+
 ## Free shear: which manufactured log counts
 
 The judge's table and list (`../judge/b1d_solver_free_diffcheck.md` section 7):
