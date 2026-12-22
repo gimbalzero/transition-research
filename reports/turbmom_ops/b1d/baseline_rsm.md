@@ -437,6 +437,11 @@ was removed then, so its shards can no longer start a part (the running ones are
 show 036 and 037 as not run there). The second machine uses the same commit 52dfa9cf, options, package versions and run
 list (`rsm_runs.jsonl`, copied as it stood), each part once. No record had been opened.
 
+**Per-wall run (c4559a0f), parts 017 to 023** moved the same way (coordinator): part 016 alone was running with the others
+waiting behind it in one process. The first machine's permission file for that run was removed at the time of this
+commit; a further machine takes parts 017 to 023 with the same commit, run list (`rsm_walls_runs.jsonl`, as it stood) and
+options, at most four at once, each once. Run 1's parts 031 and 035 were written on the first machine meanwhile.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
