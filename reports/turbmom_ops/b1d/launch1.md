@@ -22,10 +22,14 @@ off-row cases in place of the frozen rows crashed, the next command did not depe
 --wall-only --run-rows` ran on the frozen rows until the session stopped it.
 
 - Run id 110057307d49. Per model 12 parts written and 2 more started, by that session's list: channel Re186, 547, 934, 2004, 4179; pipe
-  Re496 to 12055; superpipe 4af, 8f, 11f, 14f, 21f; open channel Re541. File names and sha256: to be added.
+  Re496 to 12055; superpipe 4af, 8f, 11f, 14f, 21f; open channel Re541. File names and sha256:
+  `accidental_run_110057307d49.sha256` (comes with the row runner's branch).
+- Displayed afterwards, by that session's statement: the run id and four process ids; the record files' names; the last line of four
+  shard logs (three "... written", one source line of a numerical warning); later process command lines, counts, `git status`,
+  and times, models, row ids and field names from the run list. The judge cannot confirm the statement.
 - Access: that session only. It states that no value was displayed or opened. The coordinator read its commands: after the
   launch it listed the records and showed the last line of each shard log, which by the runner's code holds only "written" or
-  "FAILED". The outputs themselves were not checked.
+  "FAILED" (or a warning). The outputs themselves were not checked.
 - **Ruling** ([judge](../judge/b1d_solved_before_launch.md)): the scored run may go ahead with limits. Its lines go unedited into `runs.jsonl`, and the official run
   is declared as a repeat of it. The accidental run is kept unopened, never scored, merged or used to fill a gap. A judge compares
   it once with the official records after `scores.md` is committed; **the official run stands whatever that shows**. A difference
@@ -37,18 +41,33 @@ off-row cases in place of the frozen rows crashed, the next command did not depe
 
 ## Tick list at launch
 
-- [ ] `part` refuses frozen rows, recognised by content, without a permission given on the machine that names commit, models and
-      output directory and does not work in a clone; shown in a committed test whose diff the judge has read. Calling the
-      solver directly on a frozen row is forbidden: no code stops it.
-
+- [x] `part` refuses frozen rows, recognised by content, without a permission given on the machine that names commit, models and
+      output directory and does not work in a clone (3527e1b, [judge](../judge/b1d_row_runner_lastdiff.md)). Calling the solver directly on a frozen
+      row is forbidden: no code stops it.
 - [x] The judge has passed the final wall solver commit: 39a2ce0, `b1d.py` 1c3d2128… ([report](../judge/b1d_solver_wall_final.md)).
 - [ ] All 25 wall logs carry the hashes of the final `b1d.py` and `b1d_rows_map.py` (and `b1d_second.py` where used), `read_logs`
       accepts them unedited, and the judge has read them.
-- [ ] `start` takes a model choice; the runner file is final for free shear too; its diff from 8071405 has been read by the judge.
+- [x] `start` takes a model choice; the runner file is final for free shear too; its diff from 8071405 has been read by the judge
+      (frozen with limits at 3527e1b).
+- [ ] Launch commit fixed, its tool files identical to 3527e1b; nothing is committed in that checkout until the run has ended.
+- [ ] `publishes.jsonl` is empty; the official run is started with `--repeat-of 110057307d49` and the reason.
+- [ ] The permission file is written last and removed when the run has ended.
+- [ ] Before publishing: official records exist for the four parts the accident left unended (S-A Superpipe 8f and 11f, k-ω pipe
+      Re1972 and open channel Re541), and every sink record with failed checks has been read by hand.
 - [ ] Main's SPEC is merged; the scorer's sha256 is unchanged (64b34a73…).
 - [ ] `runs.jsonl` holds only the accidental run's lines; `held_rulings.json` is empty.
 - [ ] Clean checkout, pinned packages, one processor class, `OMP_NUM_THREADS=1`.
 - [ ] The exact commands are committed (`adapter.md`), wall only, S-A and k-ω only.
+
+## Limits accepted before launch (judge's last diff, findings 1 to 5)
+
+1. The lock compares inputs exactly: a row file re-saved with rounded numbers would get past it. The launch uses the committed
+   row files only, and test runs use `offrow_rows.json`.
+2. A permission file left behind stays valid for the same checkout, commit, models and directory, and `part` called on a finished
+   part solves it again. So the file is removed at the end, and `part` is not called by hand.
+3. The four unended accidental parts would count as machine faults if the official run never started them: ticked off above.
+4. The sink hold misses a record whose H is accepted and whose Re_θ never is: read by hand, above.
+5. The permission does not tell wall from free-shear rows: the commands say `--wall-only`.
 
 ## Kept for the audit
 

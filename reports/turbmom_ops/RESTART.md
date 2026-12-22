@@ -12,8 +12,9 @@ Last rewritten 2026-12-22.
   made on that file. A wall row with a correction above 1e-5 is "held" until the judge has read it (SPEC section 4 step 3). Branch `claude/b1d-solver-1d`.
 - **Free-shear solver: UPHELD WITH LIMITS, final file 2ffc6a8b** ([final check](judge/b1d_solver_free_final.md)); any edit to `src/turbmom/b1d_free.py` reopens it. S-A and
   SST may be scored once the row runner is shown on r = 0.3 and `compare` agrees; k-ω after conditions B to E there. Its long logs are running. Branch `claude/b1d-solver-free`.
-- **First scored run** (S-A and k-ω on the wall flows): rules and tick list in [launch1.md](b1d/launch1.md). The row runner works end to end; the judge's
-  [last points](judge/b1d_row_runner_final.md) are being put in. Branch `claude/b1d-row-runner`.
+- **First scored run** (S-A and k-ω on the wall flows): rules, tick list, accepted limits and the accident of 2026-12-22 (some of these rows
+  solved before launch, unseen) in [launch1.md](b1d/launch1.md). The row runner is frozen with limits at 3527e1b, branch `claude/b1d-row-runner`: its tool files must not
+  change before SST and free shear are scored. **Waiting for:** the last 9 of 25 wall logs, the judge's reading of them, the merge.
 - **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
   limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); two adapter faults are being fixed. Not merged: CI on
   main comes first. Branch `claude/b1d-version1-statement`.
