@@ -91,6 +91,8 @@ already been touched by some version of our code (SPEC section 9).
   the injection/suction rows, Re_τ of rotating-channel and rotating-pipe rows, Couette-Poiseuille wall values. It used none and reported it
   at once. That session therefore writes, chooses and checks nothing specific to the injection/suction flow; a session that has not seen the
   values states that flow's form in any later version.
+- 2026-12-22: the session on moving walls saw the friction Reynolds numbers of the KKH and CPQS Couette-Poiseuille rows in data READMEs. It
+  used none and reported it. No constant, form or test line of its may be argued from those values.
 
 ## Final check
 

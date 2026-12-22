@@ -50,6 +50,9 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
     model, but one form was passed over (exact symmetry with a size-dependent pair). An algebraic screen of that form decides.
   - **C, linear response across the layer: not run** ([judge](judge/v2_route_c_gate.md)): the mean flow gives nothing to the rolls' own
     motion, so it can't say why Couette has stronger rolls. What moving walls need is a source for the rolls; next page.
+  - **Moving walls (24 rows) are two problems.** Large rolls matter for about 8, 1 is undecided, 15 need supply of turbulence across the layer
+    (stress changes sign, or one wall near zero stress). Paper reading, not judged. No new roll idea now
+    ([judge](judge/v2_rolls_gate.md)); supply comes first (`ideas/v2_supply.md`, being written).
   - Fallback, not plan: a report on which rows this class of rule cannot reach.
 - The 13 rough rows have no form in any route; separate line D90 ([page](ideas/rough_wall.md)).
 - What is ruled out for good: [requirements.md](requirements.md) and the [ledger](discriminator/assumptions.md).
