@@ -75,25 +75,44 @@ K = 1.5e-6 (p. 14): C_f 0.00535, H 1.35, Re_theta 760. Clause (b) of `constants/
 the defining paper, so the two sink rows at that K would be "cal" under it. The labels in the frozen row files still say
 "source not read"; new labels wait for the one common standard (SPEC section 13).
 
-## Open: the sink-flow bands leave out an independent source (found 2026-12-22, after the freeze; nothing changed)
-`bands.md` has no part b for the six sink rows. That is a mistake: Spalart's report (NASA TM-88220, figures 1 and 2) plots
+## Sink-flow bands: Jones & Launder 1972 added (2026-12-22, after the freeze; owner's approval)
+`bands.md` had no part b for the six sink rows. That was a mistake: Spalart's report (NASA TM-88220, figures 1 and 2) plots
 Jones & Launder's (1972) measurements at exactly K = 1.5e-6 and 2.5e-6, and its text says the disagreement at 2.5e-6 "is
 difficult to explain". Another group, another facility, the same parameter: SPEC section 5, part b. The data directory's
 README already gave the difference.
 
-| Row | Frozen band | Jones & Launder against the centre (read off the figures at 300 dpi, relative to Spalart's own point) |
-|---|---|---|
-| Re_theta, K 1.5e-6 | 3% (floor) | about -1% (the symbols overlap) |
-| Re_theta, K 2.5e-6 | 3% (floor) | -17 to -18% |
-| H, K 1.5e-6 | 1% (floor) | about +0.6% (the symbols overlap) |
-| H, K 2.5e-6 | 1% (floor) | about +1.2% |
-| both, K 2.75e-6 | 3%, 1% (floor) | no measurement within 2% of this K |
+| Row | Band before | Jones & Launder against the DNS | Band now |
+|---|---|---|---|
+| Re_theta, K 1.5e-6 | 3% (floor) | -1.5% | 3% (floor) |
+| Re_theta, K 2.5e-6 | 3% (floor) | -17.9% | 17.9% (b) |
+| H, K 1.5e-6 | 1% (floor) | +0.7% | 1% (floor) |
+| H, K 2.5e-6 | 1% (floor) | +1.3% | 1.3% (b) |
+| both, K 2.75e-6 | 3%, 1% (floor) | no measurement within 2% of this K | unchanged |
 
-Spalart & Allmaras quote a wider measured range at K = 1.5e-6 without naming a source: Re_theta 700 to 800, H 1.35 to 1.42.
-The centres, 690 and 1.435, lie outside both. A quoted range with no source is not a reference under part b.
-**Declared:** this was found while reading a paper that prints S-A's result at K = 1.5e-6, which is outside both frozen
-bands there. Part b hardly touches that K; it widens K = 2.5e-6. No reference model has been scored on
-these rows; our own rules' older sink-flow results against the same DNS are in Result 86. The change needs the owner's approval, then the judge.
+- Read at 600 dpi by `data/sink_flow_spalart1986/digitize_jones_launder.py`, cross against dot in the same figure.
+- **A choice, for the judge:** read literally, part b switches the floor off, and the K 1.5e-6 bands would fall to 1.5% and
+  0.7%. The floor is kept there, because the experiment is known only from a small printed figure where its symbol overlaps
+  the other. The owner approved widening, not narrowing.
+- Spalart & Allmaras quote a wider measured range at K = 1.5e-6 without naming a source: Re_theta 700 to 800, H 1.35 to
+  1.42. A quoted range with no source is not a reference under part b.
+- **Declared:** this was found while reading a paper that prints S-A's result at K = 1.5e-6 (760 and 1.35), which is outside
+  both bands there, before and after. No reference model has been scored on these rows. Our own rules' older sink-flow
+  results against the same DNS are in Result 86.
+
+## Open: four sink-flow centres look 1 to 2% high (found 2026-12-22; nothing changed)
+The centres that are our own readings of the two figures were read again with references inside the plot: for Re_theta the two
+dots whose values are in the text, for H the laminar line 2.07 at the same x. The first reproduces 690 and 415 within 0.1%.
+Against the axis ticks alone H comes out about 0.004 higher than against the line.
+
+| Centre | Frozen | Re-read | Frozen is high by | Band |
+|---|---|---|---|---|
+| Re_theta, K 2.75e-6 | 393 | 385.4 | 2.0% | 3% |
+| H, K 1.5e-6 | 1.435 | 1.418 | 1.2% | 1% |
+| H, K 2.5e-6 | 1.544 | 1.529 | 1.0% | 1.3% |
+| H, K 2.75e-6 | 1.553 | 1.538 | 1.0% | 1% |
+
+The data README had warned of about 2% in Re_theta (its reading gave 700 and 422 for 690 and 415) and 0.01 in H. An H error as
+large as the band can decide a row. Changing a centre needs the owner's approval; the judge is asked to read the figures.
 
 ## Independent sources looked for in the second pass
 

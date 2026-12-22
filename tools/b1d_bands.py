@@ -275,6 +275,15 @@ def independents(row):
             if c["eta"] in (0.5, 1.0) and abs(c["eta"] / al - 1) <= TOL:
                 add(f"Wang, Zhang & Zhao 2026, case {c['case']} (eta = {c['eta']:g})", "data/annulus_wang2026/wang2026_cases.dat",
                     2 * c["ref"], p, cf(c), n * cf(c), f" (C_f ~ R_b^{n:.3f}, their eta = 0.1 pair)")
+    elif flow == "sink_flow":
+        # same K, so no correction; the difference is taken against Spalart's own symbol in the same figure
+        f = "sink_flow_spalart1986/digitized.csv"
+        for t in table(f):
+            if t["series"] == "JonesLaunder1972" and t["quantity"] == row["quantity"] and float(t["K"]) == row["parameters"]["K"]:
+                c, rel = row["value_centre"], float(t["rel"])
+                out.append(dict(source="Jones & Launder 1972 (read off figures 1 and 2 of Spalart 1986)", dataset="data/" + f,
+                                param=float(t["K"]), row_param=float(t["K"]), raw=float(t["value"]), corrected=c * (1 + rel),
+                                correction=f"centre x (1 {rel:+.4f}), cross against dot in the figure", from_figure=True))
     return out
 
 
@@ -296,8 +305,9 @@ def part_b_half(row, ind):
 
 
 # ---------------------------------------------------------------------------------------------------------
-def band(a, wb, wc, floor):
-    """SPEC section 5.  Returns (band, which part set it)."""
+def band(a, wb, wc, floor, keep_floor=False):
+    """SPEC section 5.  Returns (band, which part set it).  keep_floor: part b was read off a printed figure, so it may
+    widen a band but not take it below the floor."""
     cand = []
     if a["kind"] == "full":
         cand.append((a["value"], "a"))
@@ -307,7 +317,7 @@ def band(a, wb, wc, floor):
         cand.append((wb, "b"))
     if wc > 0:
         cand.append((wc, "c"))
-    if a["kind"] == "partial" or not (a["kind"] == "full" or wb is not None):
+    if keep_floor or a["kind"] == "partial" or not (a["kind"] == "full" or wb is not None):
         cand.append((floor, "floor"))
     # ties: the floor, then c, keep the label
     order = dict(floor=4, c=3, a=2, a_partial=1, b=0)
@@ -325,7 +335,7 @@ def build(rows):
         wb = part_b(row, ind)
         wc = float(row["w_c"])
         floor = float(row["w_iii"])
-        w, part = band(a, wb, wc, floor)
+        w, part = band(a, wb, wc, floor, any(i.get("from_figure") for i in ind))
         absolute = row["value_unit"].startswith("absolute")
         rel = w / abs(row["value_centre"]) if absolute else w
         flags = []

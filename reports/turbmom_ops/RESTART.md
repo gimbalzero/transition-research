@@ -18,7 +18,8 @@ Last rewritten 2026-12-22.
 
 ## Next, in order
 
-0. Owner's decision on the sink-flow bands (b1d/bands_notes.md, "Open"): add Jones & Launder 1972 as part b, then the judge.
+0. Sink-flow bands: Jones & Launder 1972 added on the owner's approval; the judge checks it. Open for the owner: four
+   sink-flow centres look 1 to 2% high (b1d/bands_notes.md).
 1. The solver fix and its sweep; the judge again, with the five solver details added to SPEC section 4 on 2026-12-22;
    then the adapter from solver to scoring script.
 2. S-A, k-ω 2006 and SST are scored on B1D.

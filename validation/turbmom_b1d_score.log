@@ -196,10 +196,10 @@ fitted rows counted apart: passed/rows
   compressible_pipe.Cf.P15B                           pass          +0.15      | not run                  | not run                 
   compressible_pipe.Cf.P15C                           pass          -0.35      | not run                  | pass          +0.00     
   sink_flow.Re_theta.K1.5e-06                         pass          +0.00      | fail          -7.50      | pass          +0.90     
-  sink_flow.Re_theta.K2.5e-06                         pass          +0.45      | pass          +1.20      | pass          -2.10     
+  sink_flow.Re_theta.K2.5e-06                         pass          +2.68      | pass          +7.15      | pass         -12.51     
   sink_flow.Re_theta.K2.75e-06                        pass          -1.05      | pass          +0.00      | pass          +2.70     
   sink_flow.H.K1.5e-06                                pass          +0.00      | pass          +0.30      | pass          -1.00     
-  sink_flow.H.K2.5e-06                                pass          +0.15      | pass          -0.70      | fail          +1.50 near
+  sink_flow.H.K2.5e-06                                pass          +0.20      | pass          -0.92      | fail          +1.98 near
   sink_flow.H.K2.75e-06                               pass          -0.35      | pass          +0.90      | fail          -2.50     
   free_shear.S.plane_jet                              pass          +0.00      | pass         -22.07      | pass          +8.83     
   free_shear.S.round_jet                              pass          +1.94      | fail         +19.42 near | pass          +0.00     
@@ -220,7 +220,7 @@ Markdown tables: 13 sections; notes on the full row set: 16
   - Not comparable with scores from SU2 or from benchmark v7.
   - Classes with no data here: heated, stratified, Ekman, oscillating, Taylor-Couette. Reported, never scored: round wake, mixing layer r = 0.9, homogeneous shear, strain and rotation, isotropic decay.
   - Band wider than 25% of its centre (flagged): free_shear.S.plane_wake, free_shear.S.round_wake.
-  - 80 of the 108 wall-bounded bands are the chosen floor, not a measured uncertainty.
+  - 78 of the 108 wall-bounded bands are the chosen floor, not a measured uncertainty.
   - Results may be called converged 1-D scores on the wall-bounded 1-D rows.
   - Bands set by the source against itself: cp_kkh.Retau_fixed.CP2 0.9%, cp_kkh.Retau_moving.CP2 8.4%, cp_kkh.Retau_moving.CP3 15.4%, compressible_channel.Cf.CH3 2.3%. The two moving-wall rows catch large errors only.
   - Couette-Poiseuille KKH CP2: its two walls are not independent tests. A rule that obeys the force balance passes both only if its fixed wall lands between 0 and +0.91%.

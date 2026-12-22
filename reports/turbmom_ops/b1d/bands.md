@@ -175,11 +175,11 @@ Columns: a = the primary source (kind: full, partial = sampling only, none, not 
 
 | row | a (kind) | b | half range (not used) | c | floor | band | set by | other readings (band) |
 |---|---|---|---|---|---|---|---|---|
-| sink_flow.Re_theta.K1.5e-06 | none | - | - | - | 3% | **3%** | floor | - |
-| sink_flow.Re_theta.K2.5e-06 | none | - | - | - | 3% | **3%** | floor | - |
+| sink_flow.Re_theta.K1.5e-06 | none | 1.46% | 0.73% | - | 3% | **3%** | floor | - |
+| sink_flow.Re_theta.K2.5e-06 | none | 17.9% | 8.94% | - | 3% | **17.9%** | b | - |
 | sink_flow.Re_theta.K2.75e-06 | none | - | - | - | 3% | **3%** | floor | - |
-| sink_flow.H.K1.5e-06 | none | - | - | - | 1% | **1%** | floor | - |
-| sink_flow.H.K2.5e-06 | none | - | - | - | 1% | **1%** | floor | - |
+| sink_flow.H.K1.5e-06 | none | 0.68% | 0.34% | - | 1% | **1%** | floor | - |
+| sink_flow.H.K2.5e-06 | none | 1.32% | 0.66% | - | 1% | **1.32%** | b | - |
 | sink_flow.H.K2.75e-06 | none | - | - | - | 1% | **1%** | floor | - |
 
 ## Independent values used (part b) and their corrections
@@ -207,6 +207,10 @@ Columns: a = the primary source (kind: full, partial = sampling only, none, not 
 | annulus_axial.Cf_o.alpha0.99 | Wang, Zhang & Zhao 2026, case 1 (eta = 1) | 4900 (4990) | 0.00821291 | -4.43285e-05 = slope -0.002436 x ln(4990/4900) (C_f ~ R_b^-0.297, their eta = 0.1 pair) | 0.00816858 | 0.00829 |
 | couette.Cf.Re509 | Lee & Moser 2018 (100 pi box) | 10000 (10000) | 0.0050274 | +2.48533e-10 = slope -0.001049 x ln(10000/10000) | 0.0050274 | 0.0050274 |
 | couette.Cf.Re509 | Pirozzoli, Bernardini & Orlandi 2014 | 10133.4 (10000) | 0.00505552 | +1.38896e-05 = slope -0.001049 x ln(10000/10133.4) | 0.00506941 | 0.0050274 |
+| sink_flow.Re_theta.K1.5e-06 | Jones & Launder 1972 (read off figures 1 and 2 of Spalart 1986) | 1.5e-06 (1.5e-06) | 679.2 | centre x (1 -0.0146), cross against dot in the figure | 679.926 | 690 |
+| sink_flow.Re_theta.K2.5e-06 | Jones & Launder 1972 (read off figures 1 and 2 of Spalart 1986) | 2.5e-06 (2.5e-06) | 341.2 | centre x (1 -0.1787), cross against dot in the figure | 340.839 | 415 |
+| sink_flow.H.K1.5e-06 | Jones & Launder 1972 (read off figures 1 and 2 of Spalart 1986) | 1.5e-06 (1.5e-06) | 1.4277 | centre x (1 +0.0068), cross against dot in the figure | 1.44476 | 1.435 |
+| sink_flow.H.K2.5e-06 | Jones & Launder 1972 (read off figures 1 and 2 of Spalart 1986) | 2.5e-06 (2.5e-06) | 1.549 | centre x (1 +0.0132), cross against dot in the figure | 1.56438 | 1.544 |
 
 ## Source wording
 

@@ -484,7 +484,7 @@ def test_tables_and_notes(tmp_path):
     assert S.sha256(p.read_bytes()) in text
     assert all(S.sha256(f.read_bytes()) in text for f in S.ROW_FILES + (Path(S.__file__),))
     assert text.count("SHA-256:") == sum(l.startswith("## ") and "not available" not in l for l in text.splitlines())
-    assert "106 of the 108" in text and "80 of the 108" in text and "25 centres have no second route and 13" in text
+    assert "106 of the 108" in text and "78 of the 108" in text and "25 centres have no second route and 13" in text
     assert json.loads(js.read_text())["label"] == "wall-bounded 1-D"
     p.write_text('{"format": "other"}')
     assert S.main([str(p)]) == 2
