@@ -6,9 +6,12 @@
 (`judge/b1d_limits_rulings.md` on `claude/upbeat-ptolemy-prz23u`) lets none of it into the limits; the coordinator
 accepted the three follow-ups (pipe law, scan check, scatter measure in words) as evidence.
 
+**Scan readings closed.** Two independent readings of the quadratic range agree (header of
+`data/rough_wall/nikuradse_friction_v2.dat` on `claude/b1d-rough-wall`). Below k_s+ 70, this session's reading
+(`data/rough_wall/nikuradse_scan_below70.dat`, committed before opening that file) matches all 214 rows of it in log Re,
+log(100 lambda) and log(v* k/nu); u/U was not read here.
+
 **Open.**
-- A second, independent reading of the Nikuradse scan (rough-wall helper) against
-  `data/rough_wall/nikuradse_scan_quadratic.dat`; if they differ, the rough-pipe figures here need another look.
 - Curved-channel imbalance at Re_b 87000: cause not established (averaging time of P26's profiles not printed).
 - The scatter measure is a proposal in words; nothing was computed with it.
 - Papers and files wanted: last section.
