@@ -9,14 +9,14 @@ curved_channel        1 sa   main   start 1: first turbulent   second turbulent 
 curved_channel        1 sa   main   start 2: first turbulent   second turbulent   diff    0.16 PASS
 curved_channel        1 kw   main   start 1: first turbulent   second turbulent   diff    0.33 PASS
 curved_channel        1 kw   main   start 2: first turbulent   second turbulent   diff    0.33 PASS
-curved_channel        1 sst  main   start 1: first turbulent   second turbulent   diff    0.31 PASS
-curved_channel        1 sst  main   start 2: first turbulent   second turbulent   diff    0.31 PASS
+curved_channel        1 sst  main   start 1: first turbulent   second not settled  NOREF
+curved_channel        1 sst  main   start 2: first turbulent   second not settled  NOREF
 curved_channel        2 sa   main   start 1: first turbulent   second turbulent   diff    0.16 PASS
 curved_channel        2 sa   main   start 2: first turbulent   second turbulent   diff    0.16 PASS
 curved_channel        2 kw   main   start 1: first turbulent   second turbulent   diff    0.10 PASS
 curved_channel        2 kw   main   start 2: first turbulent   second turbulent   diff    0.10 PASS
-curved_channel        2 sst  main   start 1: first turbulent   second not settled  NOREF
-curved_channel        2 sst  main   start 2: first turbulent   second not settled  NOREF
+curved_channel        2 sst  main   start 1: first turbulent   second turbulent   diff    0.60 PASS
+curved_channel        2 sst  main   start 2: first turbulent   second turbulent   diff    0.60 PASS
 curved_channel        3 sa   main   start 1: first turbulent   second turbulent   diff    0.14 PASS
 curved_channel        3 sa   main   start 2: first turbulent   second turbulent   diff    0.14 PASS
 curved_channel        3 kw   main   start 1: first turbulent   second turbulent   diff    0.32 PASS
