@@ -67,6 +67,14 @@ The sweep has r = 0.15, 0.3, 0.45, 0.75, none a row. The row ratios are not comp
 
 See section 4; the earlier verdict table (with "diverges" and "not settled" entries) is superseded.
 
+### 1c. k-omega mixing layers, second code from start 2 (current run; 1a is from the earlier rounds)
+
+At r = 0.05, 0.15, 0.45 (j = 3 and 4) and r = 0.55 (j = 3) the second code's start 2 **reaches its 3000-step limit in the
+first level-0 domain pass, on all four of its paths, while still moving**; it has not fallen to the laminar state. This
+was traced at r = 0.05 and 0.55 only. Start 1 is turbulent in both codes and they agree within 0.006 %; the first code's
+start 2 is turbulent and equal to its start 1. **For these cases the check of two starts rests on the first code
+alone.** They stay "not compared"; no tolerance or limit was changed.
+
 ## 2. Faults found in the first code, all numerical (no equation, limiter, start or tolerance changed)
 
 1. **A momentum source on the axis (round flows).** `f(0) = 1` stood in place of the momentum balance at the axis: the
