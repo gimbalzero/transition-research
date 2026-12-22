@@ -1,0 +1,10 @@
+Written before any number. Screen-grade. Data: Porpora curved channel Re_b 20000 and 40000, r_c/H 6,10,20,40.5 (rows are Re_b 87000).
+Background eddy viscosity: Cess form (kappa .426, A 25.4; del Alamo & Jimenez 2006), each half with its own wall u_tau, half width 0.5.
+Operator: axisymmetric, span-periodic linear perturbations about a mean, variable viscosity (planar viscous terms), exact curvature coupling.
+lambda* = factor on the curvature coupling that makes the least stable mode neutral, minimised over k (lambda* = 1: marginal; >1: stable).
+Check first: constant viscosity, constant coupling must give 1707.76 at k 3.117.
+S-A (saturated mean must be marginal, a consequence of a single-mode quasi-linear roll). Mean = DNS.
+  Prediction: lambda* in 0.5-2. KILL: lambda* >3 or <1/3 at two or more of r_c/H 6,10,20 at Re_b 40000.
+S-B (onset). Mean = straight-channel Cess profile at the same Re_b (no rolls, no curvature in the mean); lambda0 = lambda* for it.
+  E = median over 0.7<=y/H<=0.9 of nu_t,DNS/nu_Cess (DNS nu_t = -uv / (dU/dr - U/r)).
+  Prediction: E>=1.2 only where lambda0<1; E rises as lambda0 falls. KILL: any case with E>=1.2 and lambda0>1.5.

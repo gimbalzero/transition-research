@@ -16,7 +16,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 30.**
+**M so far: 61.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -30,6 +30,9 @@ already been touched by some version of our code (SPEC section 9).
 | 2 | 12-22 | EB-RSM as published (Manceau 2015), solver reproduction ([page](rsm_equations.md)) | plane channel at Re_τ 178, 392, 587; pipe at Re_τ 180, 360, 1000 | C_f and U_c+ against a published solution of the same model | reproduced within 1% (channel); no pipe comparison |
 | 4 | 12-22 | EB-RSM as published, screen S-RSM ([plan](screen_rsm_plan.md), [report](screen_rsm.md)) | rotating channel Re_b 20000; curved channel Re_b 40000; rotating pipe Re_b 44001; plane Couette Re_τ 700 | wall friction by wall | in between: 1 of 4 flows inside 5% at mild points (pipe), 1 above 15% (rotating channel) |
 | 4 | 12-22 | published pressure-strain and dissipation closure on simulated stresses, S-PHI ([plan](screen_phi_plan.md), [result](screen_phi.md)); the fourth is post hoc | plane channel, curved channel Re_b 40000, plane Couette Re_τ 986 and 1976 | shear and wall-normal stress balance | formally undecided (control line ambiguous); holds on the mild convex wall, misses on the concave wall and in Couette |
+| 11 | 12-22 | roll equation on the straight-channel eddy viscosity, test of neutrality, S-A ([report](../ideas/inventor/2026-12-22_roll_carried_stress.md)); 3 of the 11 are a defective first script, discarded | curved channel Re_b 20000 and 40000, r_c/H 6, 10, 20, 40.5 | how far the simulated mean is from neutral | killed by its line: 0.24-0.31 at r_c/H 6 and 10 (allowed 1/3 to 3) |
+| 8 | 12-22 | the same, onset test S-B | the same cases | predicted onset against extra eddy viscosity | not killed; no case is below onset, so weak |
+| 12 | 12-22 | forced roll with finite gain, S-C (8 of the 12 post hoc) | Couette and channel formulas, Re_τ 500 and 2000 | roll flux per unit energy | about 2 when compared fairly: only the roll height ratio |
 
 ## Owed before version 1
 
