@@ -5,13 +5,13 @@ solved and nothing was fitted.** Scripts and outputs: [v2_rival_scripts](v2_riva
 
 ## 0. Answer
 
-- **No complete rule survives here.** One statement about the nonlinear action is left standing, in local form only, and it is not new.
+- **No complete rule survives here.** The one statement about the nonlinear action I put forward (N, not new) is a **contradicted hypothesis**: blind tests already in this repository go against it (section 1).
 - **Two exact findings are worth having whatever foundation is chosen.**
   1. The earlier linear test of the rotating pipe left out the swirl's own shear. With it, the pipe's core is a *stabilised* shear
      flow; without it, a neutral one. Its verdict "linear theory can't explain the pipe" holds for the flow it solved, not for the pipe.
   2. If all eddies live equally long and are reborn isotropic, the shear stress can't exceed 0.281 k in plane shear without rotation
-     (0.226 k for the usual exponential lives). Calibration flows reach 0.28 to 0.33. The class is dead before any rotation.
-- **My bet:** the response to rotation and curvature is linear and exact, provided the closure knows the *direction* of the eddies. The nonlinear
+     (0.226 k for the usual exponential lives). Calibration flows reach 0.28 to 0.33. The class misses its data before any rotation. N does too, by less (section 3).
+- **My bet, as first written:** the response to rotation and curvature is linear and exact, provided the closure knows the *direction* of the eddies. The nonlinear
   part only has to end an eddy's life at the right rate, and that rate must depend on its direction.
 
 ## 1. What is exact, assumed, and a constant
@@ -19,14 +19,15 @@ solved and nothing was fitted.** Scripts and outputs: [v2_rival_scripts](v2_riva
 Notation: `r, θ, z` radial, azimuthal, axial; `U'` axial shear; `Ω = V/r` local turning rate; `s = r dΩ/dr` swirl shear; `k` an eddy's
 wavevector, `n = k/|k|`; `R` the Reynolds stress. A curved or rotating channel is the case `U' = 0`, with `s` the shear along the stream.
 
-### Exact (E3 to E5 checked in `checks.py`)
+### Exact (E4 and E5 checked in `checks.py`, where E5 is labelled "E3"; E3 itself is not tested by script)
 
 - **E1. What triads conserve.** The nonlinear term redistributes energy and helicity and creates neither. Rotation does no work and adds no term to the
-  energy equation at any separation (von Karman-Howarth form). It can change the loss only by changing third-order correlations.
+  energy equation at any separation (von Karman-Howarth form). Without mean shear it can therefore change the loss only through third-order correlations.
 - **E2. Only the velocity along `k` acts.** In wavevector form the nonlinear term is `i (k·u) u` plus pressure. Motion across `k` does not disturb the eddy.
+  This includes sweeping by large eddies, which moves an eddy without ending it, so E2 **does not give the rate** at which lives end.
 - **E3. Turning depends on direction.** Coriolis plus pressure turns an eddy's velocity at `2(Ω·n)n`. An eddy that doesn't vary along the rotation axis is not
   turned. The one-point source of `u_θu_z` is a set of fourth-rank moments, each with a factor `n_z`. Two states with the same `R` can have different sources.
-- **E4. Pipe eddies aligned with the axis** (`k_z = 0`). Coriolis drops out completely. The cross-plane motion is plane 2-D, and `u_z` is carried like a dye.
+- **E4. Pipe eddies aligned with the axis** (`k_z = 0`). Coriolis drops out completely. The formulas need linear evolution from an isotropic start and hold for these eddies only, not for the sum over all. The cross-plane motion is plane 2-D, and `u_z` is carried like a dye.
   From an isotropic start, at age `t` with `a = s t`:
 
       <u_r²> unchanged,   <u_r u_θ> = 0,   -<u_r u_z> = U' <u_r²> (2/s) arctan(a/2)
@@ -34,7 +35,7 @@ wavevector, `n = k/|k|`; `R` the Reynolds stress. A curved or rotating channel i
 
   Three things follow with no closure: the angular-momentum balance (`<u_r u_θ> = 0` at high Reynolds number) holds for any swirl;
   the axial flux falls with swirl *shear*; `u_θu_z` stays a fraction of `u_ru_z` for moderate `a`, where the published model makes it 1.6 to 4.3 times `u_ru_z`.
-- **E5. One stability number for three flows.** Take the plane of the total shear, `S_t = √(U'² + s²)`. Eddies aligned with it oscillate
+- **E5. One stability number for three flows.** Take the plane of the total shear, `S_t = √(U'² + s²)`. Eddies aligned with it and with `k_r = 0` oscillate
   at `ω² = 2Ω_n(2Ω_n + S_t)`, with `Ω_n = Ω s/S_t`. This is the rotating channel's number, the curved wall's (`U' = 0`) and the Leibovich-Stewartson
   vortex criterion. The pipe has `s > 0`, so `ω² > 0`: stable. With `s = 0`, as in `rdt.py`, `ω = 0`.
 - **E6. Rolls have no supply of their own.** In plane shear without rotation, production feeds only `u²`. All of `v² + w²` comes from `<p ∂u/∂x>`,
@@ -53,17 +54,24 @@ wavevector, `n = k/|k|`; `R` the Reynolds stress. A curved or rotating channel i
 |---|---|---|
 | LOOP12, S-bend, blind | pass | mild curvature of both signs |
 | LOOP11, curved shear, not blind | 5 of 6 cases within limits; frozen verdict FAIL on a grid check | the same |
-| LOOP11 case E, strongest stabilising curvature | **fails**: shear stress 51% too low | N over-suppresses where the layer is strongly stabilised; a threat to L4 and to the convex wall |
+| LOOP11 case E, strongest stabilising curvature; not blind, rate tied to the shear | **fails**: shear stress 51% too low | N over-suppresses where the layer is strongly stabilised; a threat to L4 and to the convex wall |
 | HOM12b/d, contraction with rotation, blind, rate tied to dissipation | **fails**: rotation effect three times too large | N's nonlinear part (A2, A3 or the direction law) is wrong there, and the test can't say which. The strongest evidence against N |
 
-In local form the ending rate is `(3 n·R·n / R_ii) / T`: E2 with one time `T`. Four assumptions, each able to fail:
+| The whole blind battery (lineC) | **4 of 17 scored rows pass.** Also failing: HOM05 (plane strain), HOM14 (rotation and strain), HOM20 (transverse shear), HOM24 and HOM25 (simulated shear from isotropy) | the failures are not confined to rotation. HOM25 keeps its energy in streaks, against isotropic rebirth |
+
+**N is a contradicted hypothesis, not one left standing.**
+
+In local form the ending rate is `(3 n·R·n / R_ii) / T`: E2 with one time `T`. E2 suggests this form; it doesn't derive it. Assumptions, each able to fail:
 
 | | Assumption | Supported by | Threatened by |
 |---|---|---|---|
 | A1 | random renewal in place of phase-coherent triads | - | coherent streak-roll cycle |
-| A2 | rebirth is isotropic | it is the statistical equilibrium of the truncated inviscid equations, which rotation leaves unchanged | strong rotation, which drives transfer towards axis-aligned eddies |
+| A2 | rebirth is isotropic | it is the statistical equilibrium of the truncated inviscid equations, which rotation leaves unchanged | strong rotation, which drives transfer towards axis-aligned eddies. **It breaks two of my own exact statements:** E7 (at equal `B` = 0.16, Ω/S of 0.1 and 0.4 give `<u_r²>` 0.82 and 1.78, the judge's run) and E6 (it turns streak energy into rolls) |
 | A3 | rotation does not change the life or the loss directly | - | E1: third-order correlations lose phase, so loss should fall |
 | A4 | the size of an eddy enters only through its turnover time | inertial range | near walls |
+| A5 | the rate is linear in `n·R·n` | it transfers energy, where pure sweeping gives a square root and transfers none | not derived |
+| A6 | the one-point stress `R` stands for the spectrum of straining eddies, all sizes and directions weighted equally | - | the Lagrangian closure has a geometric weight here, dropped in N ([Q1](../first_principles/lineD_theory/Q1_replacement_rate.md)) |
+| A7 | one scalar rate for both polarisations | - | the same closure gives a tensor |
 
 ### Form for a whole layer
 
@@ -107,15 +115,17 @@ one distribution of lives. Then `-uv/k` ≤ 0.281, whatever that distribution, i
 Proof: the density of ages never increases with age, so it is a mixture of flat densities on `[0, t]`. The ratio is therefore at most the largest ratio of the running integrals
 of `-uv` and `k`, which is 0.2806 at `S t` = 4.0 (0.2803 on the coarser grid). Exponential lives give 0.226.
 Homogeneous-shear data already committed end at 0.278 (Tavoularis & Corrsin), 0.29 to 0.33 (Tavoularis & Karnik) and 0.32 (Rogers & Moin, C128U). The limit is marginal
-for the first and exceeded by the others; exponential lives fail all. *Assumption that broke: one life for all eddies.*
+for the first and exceeded by the others; exponential lives fail all. *What broke:* one life for all eddies, isotropic rebirth, or inviscid linear evolution. The statement can't say which; I first named only the first. Of the data, 0.278 does not break the limit, 0.292 is marginal, and 0.31 to 0.33 do.
+
+**N misses the same data.** Its best plane-shear value is 0.290 with the corrected age step, and 0.272 when births grow with the turbulence (the judge's numbers), against 0.29 to 0.33. A direction-dependent life narrows the gap and does not close it.
 
 This explains a shortfall seen earlier in the first-principles notes (LOOP2, 5, 8 and 13), where the cause was left open. Letting life depend on size alone gives 0.249 at best: no rescue.
 
 **No-go 2 (from E3).** *No pressure closure that is a function of `R`, the mean gradient and scalar scales can be right for all states under rotation
-along the stream.* The pipe is where it shows: the pressure must cancel 92 to 108% of the Coriolis source of `u_θu_z` there. The published model fails for lack of
-the eddies' direction, not for lack of a constant. A scalar elongation factor is not enough, because the source is a set of different moments.
+along the stream.* It says that such states exist, not that a given flow visits them. In the pipe the pressure must cancel 92 to 108% of the Coriolis source of `u_θu_z`. That the published model fails for lack of
+the eddies' direction is an inference. A scalar elongation factor is not enough, because the source is a set of different moments.
 
-**No-go 3 (from E6).** No model whose rolls are stream-invariant only can sustain them in plane Couette flow (also in the inventor's report).
+**No-go 3 (from E6; for the exact equations only, since isotropic rebirth does feed rolls).** No model whose rolls are stream-invariant only can sustain them in plane Couette flow (also in the inventor's report).
 
 **Published already** (from memory, search summaries and the repository's reports; no new paper was read in full):
 
@@ -134,14 +144,46 @@ E4's closed forms for the rotating pipe were not found in one shallow search; th
 **Other starting points considered.** Extremum and marginal-stability principles stay hypotheses (ledger #105, #106); here marginality comes out as a limit, on unstable sides
 only. Transport of angular momentum gives one exact constraint (`<u_r u_θ> = 0` in the pipe) but, by E4, the aligned eddies satisfy it for every swirl, so it doesn't select one.
 
-## 4. The cheapest decisive screen: S-RENEW, committed and NOT run
+## 4. The screen S-RENEW: run once, undecided
+
+### Result (2026-12-22; run as frozen at b8ca828; [output, unedited](v2_rival_scripts/screen_renewal.out))
+
+**Statement N did not pass and was not killed.** It holds at every judged point that has a verdict (N 0.25, 0.5, 1 at both Reynolds numbers, and the convex wall). At N = 2 the two grids differ by more than 2%, so there is no verdict, and that
+means no pass. **The control fails**, on L1 at N = 1 and on L3 at N = 0.5 and 1.
+
+Fine grid, doubled age; Re_τ0 1140 / 2000. "?" marks no verdict.
+
+| Line (allowed) | Law | N 0.25 | N 0.5 | N 1 | N 2 |
+|---|---|---|---|---|---|
+| L1, model over data (0.74 to 1.35) | N | 1.01 / 1.09 | 0.98 / 1.09 | 0.90 / 0.92 | 0.82? / 0.71? |
+| | control | 0.92 / 1.00 | 0.82 / 0.92 | **0.66 / 0.68** | 0.46? / 0.40? |
+| L2, size of u_θu_z over u_ru_z (to 0.5) | N | 0.28 / 0.24 | 0.35 / 0.26 | 0.28 / 0.25 | 0.55? / 0.38? |
+| | control | 0.10 / 0.09 | 0.12 / 0.08 | 0.12 / 0.18 | 0.16? / 0.16? |
+| L3, size of u_ru_θ over u_ru_z (to 0.15) | N | 0.11 / 0.09 | 0.08 / 0.04 | 0.13 / 0.11 | 0.77? / 0.76? |
+| | control | 0.08 / 0.07 | **0.16 / 0.16** | **0.39 / 0.34** | 1.09? / 1.12? |
+
+L4, convex wall, r_c/H 40.5 / 20: N 1.14 / 1.14, control 1.10 / 1.09 (allowed 0.8 to 1.25): both hold.
+
+**Read with these four facts.**
+1. *N = 2 looks like a failure of L3.* Every value on both grids is 0.67 to 0.77 for N, more than four times the line, while the grids differ by about 14%. By the frozen rule it stays "no verdict".
+2. *N's better L1 comes largely from its lower start* (arithmetic after the run). Without rotation N is 17 to 20% below the simulated efficiency, and the control 4 to 5% above. In absolute terms N gives 0.72 and 0.76 of the simulated efficiency at N = 1,
+   the control 0.69 and 0.71. At N = 0.5 the control is the closer one (0.86 and 0.96 against 0.79 and 0.91).
+3. *Not judged, and against N:* at Re_τ0 500, N = 1, L3 fails (0.30).
+4. The control's L3 misses at N = 0.5 are narrow (0.16 against 0.15); at N = 1 they are clear.
+
+The run printed three divide-by-zero warnings from data points at the walls, outside the bands used. No input to the screen was affected.
+
+**Reading.** The row "control fails, N holds" of the table below can't be claimed, since N has no pass. What stands: with the simulated swirl shear and equal lives of 0.38 k/ε, linear theory fails the pipe at N = 1. Up to N = 1 the direction-dependent life
+keeps `u_ru_θ` small where equal lives do not. N remains a contradicted hypothesis (section 1). My odds before the run (4% for a full pass) are not scored: the test is undecided. A finer grid at N = 2 would be a new run with its own ruling.
+
+### Plan, as frozen
 
 **Question.** Is the response to rotation linear, once the mean flow is the right one and lives follow statement N?
 
 **Data** (no row Reynolds number): rotating pipe at Re_τ0 500, 1140, 2000 with N 0 to 4 (`rotating_pipe_dns`); curved channel at Re_b 40000,
 convex side, r_c/H 40.5 and 20; plane channel at Re_τ 950.
 
-**Computation.** [`screen_renewal.py`](v2_rival_scripts/screen_renewal.py) `--run`; expected to take some minutes. Medians of `U'`, `s` and `Ω` times `k/ε` from the simulation are the only
+**Computation.** [`screen_renewal.py`](v2_rival_scripts/screen_renewal.py) `--run`; expected to take some minutes (it took about an hour). Medians of `U'`, `s` and `Ω` times `k/ε` from the simulation are the only
 inputs (pipe r/R 0.3 to 0.7; convex wall 0.2 to 0.6 of its layer, with ε = production). `T/(k/ε)` is set once per series on the flow without rotation, by production = dissipation
 on the short-life branch, then kept. Efficiency = shear stress / (`<u_r²>` × shear × `k/ε`), divided by its value without rotation. Two grids.
 
@@ -187,5 +229,5 @@ L2 or L3 fails: N is dead for the pipe; which assumption broke is not known.
 - **Seen in pages I had to read:** errors of older versions and reference models on free-shear and several wall rows (SPEC section 9), and simulated friction values of
   curved, rotating, pipe and Couette points. No closed file was opened.
 - **Not checked:** E1, E2, E6 and E7 are standard and were not re-verified by script; the flow-class table is argument; the screen's data-reading part has never been executed,
-  only compiled; its model part ran on plane shear alone.
+  executed for the first time in the run of section 4.
 - **Local form.** The screen treats the turbulence as homogeneous and inviscid, with constant births. A pass would not make a version.
