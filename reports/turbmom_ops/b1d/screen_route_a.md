@@ -37,7 +37,7 @@ The judge's wide window (-0.99 to +0.48; here -1.00 to +0.50) is real, but it ex
 
 ## Limits
 - Plain shear is treated as steady. The stresses still drift a little in the sources, most in the run Rogers & Moin w (b_11 = 0.32).
-- **The scan's routine can miss equilibria with large |b|** (found later). A closed form replaces it and gives the same answer: [what_a_rule_needs.md](what_a_rule_needs.md), section 3, T1.
+- **The scan's routine can miss equilibria with large |b|** (found later). A closed form replaces it and gives the same answer: [what_a_rule_needs.md](what_a_rule_needs.md), section 3, T1. It holds within the sources' range only.
 - The scan takes states on a grid of 16 x 12 x 6 at three values of P/eps.
 - The spread of b_11 is inflated by one run (0.319, Rogers & Moin w).
 - **The published set fails line 2 as well:** its upper end is +0.12 to +0.15, not +0.35.

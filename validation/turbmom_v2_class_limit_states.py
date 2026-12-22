@@ -62,3 +62,32 @@ p = 0.90 / 0.45
 l = (3.6 + 2 * (p - 1)) / p
 M, lo, hi = ends(1.2, (2 - 1.2) / (3 * l), 0.0, l)
 print(f"   this page's formula: {-hi / 2:.4f} to {-lo / 2:.4f}")
+from scipy.optimize import brentq, minimize
+
+print("\n8. The judge's corrections, recomputed")
+Mof = lambda b11, b22, b12: float(window(b11 - b22, b11 + b22, -b12, line(b11 - b22, b11 + b22))[0])
+Bm = -src[:, 2].mean()
+for t in (0.0, -0.020):
+    f = lambda D: float(window(D, -t, Bm, line(D, -t))[0]) - 1
+    print(f"   mean |b12|, b33 {t:+.3f}: M >= 1 once b11 - b22 <= {brentq(f, 0.06, 0.4):.3f} (sources {(src[:, 0] - src[:, 1]).min():.3f} to {(src[:, 0] - src[:, 1]).max():.3f})")
+mu, sd = src[:, :3].mean(0), src[:, :3].std(0, ddof=1)
+sd4, mu4 = np.append(sd, b33.std(ddof=1)), np.append(mu, b33.mean())
+z = lambda s: (np.array([*s, -s[0] - s[1]]) - mu4) / sd4
+best = None
+for s0 in ((0.09, -0.08, -0.18), (0.12, -0.12, -0.17), (0.15, -0.2, -0.16)):
+    r = minimize(lambda v: v[3], [*s0, 5], constraints=[{"type": "ineq", "fun": lambda v: v[3] - z(v[:3])}, {"type": "ineq", "fun": lambda v: v[3] + z(v[:3])}, {"type": "ineq", "fun": lambda v: Mof(*v[:3]) - 1}], method="SLSQP")
+    if r.success and (best is None or r.x[3] < best[3]):
+        best = r.x
+print(f"   nearest state with M >= 1, largest distance in any of the four components: b11 {best[0]:+.3f} b22 {best[1]:+.3f} b12 {best[2]:+.3f} b33 {-best[0] - best[1]:+.3f}, {best[3]:.1f} sd (scatter between sources, three of the seven from one paper)")
+for name, ok in (("b33 in range", (E >= -b33.max()) & (E <= -b33.min())), ("b33 free", 9 * D + 21 * E > 0)):
+    d, e = D[ok], E[ok]
+    top = np.sqrt(((d + e) / 2 + 1 / 3) * ((e - d) / 2 + 1 / 3))
+    print(f"   |b12| at the realisable limit, {name}: largest M {np.nanmax(window(d, e, top, line(d, e))[0]):.2f}")
+L = np.concatenate([np.linspace(0.8, 60, 3000), [1e3, 1e6]])
+for name, ok in (("b33 in range", (E >= -b33.max()) & (E <= -b33.min())), ("b33 free", D > 0)):
+    pos, any_ = -9, -9
+    for d, e in zip(D[ok][::97], E[ok][::97]):
+        for bb in (B, -src[:, 2].max()):
+            h = window(d, e, bb, L)[2]
+            any_, pos = max(any_, h.max()), max(pos, h[2 - L * d >= 0].max())
+    print(f"   T2 over the range, {name}: upper end at most {pos:+.2f} with g5 >= 0, {any_:+.2f} for any g5")

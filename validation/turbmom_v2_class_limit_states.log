@@ -27,3 +27,12 @@
 7. Against a published closed form: Speziale & Mac Giolla Mhuiris (ICASE 88-27, 1988), Omega/S = -R/2, equilibrium for -0.0904 to 0.3761
    simplified LRR model, C1 1.8, C2 0.6 (here g1 3.6, g3 4 C2/3 = 0.8, g4 = g5 = 2 C2 = 1.2), Ce1 1.45, Ce2 1.90
    this page's formula: -0.0904 to 0.3761
+
+8. The judge's corrections, recomputed
+   mean |b12|, b33 +0.000: M >= 1 once b11 - b22 <= 0.155 (sources 0.285 to 0.544)
+   mean |b12|, b33 -0.020: M >= 1 once b11 - b22 <= 0.099 (sources 0.285 to 0.544)
+   nearest state with M >= 1, largest distance in any of the four components: b11 +0.087 b22 -0.083 b12 -0.181 b33 -0.004, 2.6 sd (scatter between sources, three of the seven from one paper)
+   |b12| at the realisable limit, b33 in range: largest M 0.81
+   |b12| at the realisable limit, b33 free: largest M 1.06
+   T2 over the range, b33 in range: upper end at most +0.26 with g5 >= 0, +0.53 for any g5
+   T2 over the range, b33 free: upper end at most +0.26 with g5 >= 0, +0.52 for any g5
