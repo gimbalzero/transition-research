@@ -1,8 +1,8 @@
 B1D free shear, constant eddy viscosity 0.003, n = 6400; err in units of 1e-4 (pass <= 1.000)
-plane_jet   err    0.005 PASS
-round_jet   err    0.295 PASS
-plane_wake  err    0.001 PASS
-round_wake  err    0.162 PASS
+plane_jet   err    0.000 PASS
+round_jet   err    0.027 PASS
+plane_wake  err    0.003 PASS
+round_wake  err    0.003 PASS
 mixing_r0   err    0.037 PASS
 mixing_r06  err    0.125 PASS
 mixing_r09  err    0.762 PASS
