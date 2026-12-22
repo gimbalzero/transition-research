@@ -1,64 +1,104 @@
 B1D free shear, SPEC section 4; limit 0.0002 relative; changes are |dS/S| (S is not printed)
 plane_jet   sa  turbulent   between starts 1.6e-15
     start 1 turbulent: ambient 1: 2.5e-05, domain x2: 2.2e-16, grid n=800: 3.2e-04, grid n=1600: 8.9e-05, tolerance /10: 5.6e-16
+        finer grids to 3200: no label  [n=3200: 2.5e-05]
     start 2 turbulent: ambient 1: 2.5e-05, domain x2: 4.4e-16, grid n=800: 3.2e-04, grid n=1600: 8.9e-05, tolerance /10: 1.1e-15
+        finer grids to 3200: no label  [n=3200: 2.5e-05]
 plane_jet   kw  turbulent   between starts 2.2e-16
     start 1 turbulent: ambient 1: 6.0e-03, ambient 2: 6.6e-04, ambient 3: 6.6e-05, domain x2: 8.6e-10, grid n=800: 6.3e-05, tolerance /10: 6.7e-15
+        finer grids to 3200: no label  [n=1600: 1.9e-05, n=3200: 2.1e-05]
     start 2 turbulent: ambient 1: 6.0e-03, ambient 2: 6.6e-04, ambient 3: 6.6e-05, domain x2: 8.6e-10, grid n=800: 6.3e-05, tolerance /10: 7.1e-15
+        finer grids to 3200: no label  [n=1600: 1.9e-05, n=3200: 2.1e-05]
 plane_jet   sst turbulent   between starts 2.2e-16
     start 1 turbulent: ambient 1: 7.3e-06, domain x2: 1.7e-09, grid n=800: 1.1e-04, tolerance /10: 1.1e-16
+        finer grids to 3200: no label  [n=1600: 3.1e-05, n=3200: 4.2e-05]
     start 2 turbulent: ambient 1: 7.3e-06, domain x2: 1.7e-09, grid n=800: 1.1e-04, tolerance /10: 2.2e-16
+        finer grids to 3200: no label  [n=1600: 3.1e-05, n=3200: 4.2e-05]
 round_jet   sa  turbulent   between starts 1.1e-15
     start 1 turbulent: ambient 1: 4.6e-05, domain x2: 2.2e-16, grid n=800: 3.5e-04, grid n=1600: 9.6e-05, tolerance /10: 2.0e-15
+        finer grids to 3200: no label  [n=3200: 2.6e-05]
     start 2 turbulent: ambient 1: 4.6e-05, domain x2: 1.1e-15, grid n=800: 3.5e-04, grid n=1600: 9.6e-05, tolerance /10: 1.3e-15
+        finer grids to 3200: no label  [n=3200: 2.6e-05]
 round_jet   kw  turbulent   between starts 1.1e-15
     start 1 turbulent: ambient 1: 1.3e-02, ambient 2: 2.3e-03, ambient 3: 2.1e-04, ambient 4: 2.5e-06, domain x2: 9.5e-05, grid n=800: 8.4e-04, grid n=1600: 4.1e-05, tolerance /10: 7.8e-16
+        finer grids to 3200: no label  [n=3200: 3.7e-05]
     start 2 turbulent: ambient 1: 1.3e-02, ambient 2: 2.3e-03, ambient 3: 2.1e-04, ambient 4: 2.5e-06, domain x2: 9.5e-05, grid n=800: 8.4e-04, grid n=1600: 4.1e-05, tolerance /10: 2.2e-16
+        finer grids to 3200: no label  [n=3200: 3.7e-05]
 round_jet   sst turbulent   between starts 4.4e-16
     start 1 turbulent: ambient 1: 4.5e-06, domain x2: 5.2e-09, grid n=800: 1.3e-04, tolerance /10: 8.9e-16
+        finer grids to 3200: no label  [n=1600: 3.3e-05, n=3200: 4.2e-05]
     start 2 turbulent: ambient 1: 4.5e-06, domain x2: 5.2e-09, grid n=800: 1.3e-04, tolerance /10: 6.7e-16
+        finer grids to 3200: no label  [n=1600: 3.3e-05, n=3200: 4.2e-05]
 plane_wake  sa  turbulent   between starts 1.8e-15
     start 1 turbulent: ambient 1: 5.7e-05, domain x2: 8.9e-16, grid n=800: 4.9e-04, grid n=1600: 1.5e-04, tolerance /10: 1.8e-15
+        finer grids to 3200: no label  [n=3200: 4.7e-05]
     start 2 turbulent: ambient 1: 5.7e-05, domain x2: 0.0e+00, grid n=800: 4.9e-04, grid n=1600: 1.5e-04, tolerance /10: 1.9e-15
+        finer grids to 3200: no label  [n=3200: 4.7e-05]
 plane_wake  kw  turbulent   between starts 1.4e-04
     start 1 turbulent: ambient 1: 8.0e-02, ambient 2: 9.3e-02, ambient 3: 1.1e-03, ambient 4: 5.6e-04, ambient 5: 5.5e-04, ambient 6: 1.5e-06, domain x2: 2.4e-08, grid n=800: 2.1e-04, grid n=1600: 6.4e-05, tolerance /10: 2.3e-12
+        finer grids to 3200: no label  [n=3200: 2.0e-05]
     start 2 turbulent: ambient 1: 1.5e-01, ambient 2: 5.7e-03, ambient 3: 1.5e-02, ambient 4: 9.4e-05, domain x2: 4.8e-05, grid n=800: 2.1e-04, grid n=1600: 6.7e-05, tolerance /10: 2.4e-08
+        finer grids to 3200: no label  [n=3200: 9.7e-05]
 plane_wake  sst turbulent   between starts 1.0e-15
     start 1 turbulent: ambient 1: 2.2e-04, ambient 2: 6.7e-06, domain x2: 1.4e-06, grid n=800: 2.8e-05, tolerance /10: 1.9e-15
+        finer grids to 3200: no label  [n=1600: 2.9e-05, n=3200: 6.1e-05]
     start 2 turbulent: ambient 1: 2.2e-04, ambient 2: 6.7e-06, domain x2: 1.4e-06, grid n=800: 2.8e-05, tolerance /10: 2.8e-15
+        finer grids to 3200: no label  [n=1600: 2.9e-05, n=3200: 6.1e-05]
 round_wake  sa  turbulent   between starts 1.8e-14
     start 1 turbulent: ambient 1: 1.6e-03, ambient 2: 1.4e-04, domain x2: 1.5e-05, grid n=800: 3.3e-03, grid n=1600: 1.1e-03, grid n=3200: 3.5e-04, grid n=6400: 1.1e-04, tolerance /10: 4.8e-11
+        finer grids to 6400: no label
     start 2 turbulent: ambient 1: 1.6e-03, ambient 2: 1.4e-04, domain x2: 1.5e-05, grid n=800: 3.3e-03, grid n=1600: 1.1e-03, grid n=3200: 3.5e-04, grid n=6400: 1.1e-04, tolerance /10: 4.8e-11
+        finer grids to 6400: no label
 round_wake  kw  unconverged
     start 1 unconverged (level 0 did not converge)
     start 2 unconverged (level 0 did not converge)
 round_wake  sst turbulent   between starts 3.7e-06
     start 1 turbulent: ambient 1: 1.6e-03, ambient 2: 3.5e-05, domain x2: 1.6e-05, grid n=800: 1.9e-04, tolerance /10: 1.2e-15
+        finer grids to 3200: no label  [n=1600: 3.4e-06, n=3200: 2.8e-05]
     start 2 turbulent: ambient 1: 1.7e-03, ambient 2: 3.7e-05, domain x2: 1.7e-05, grid n=800: 2.0e-04, grid n=1600: 4.6e-06, tolerance /10: 1.0e-15
+        finer grids to 3200: no label  [n=3200: 3.1e-05]
 mixing_r0   sa  turbulent   between starts 8.9e-16
     start 1 turbulent: ambient 1: 2.4e-05, domain x2: 2.6e-08, grid n=800: 3.4e-04, grid n=1600: 1.2e-04, tolerance /10: 2.2e-16
+        finer grids to 3200: no label  [n=3200: 3.4e-05]
     start 2 turbulent: ambient 1: 2.4e-05, domain x2: 2.6e-08, grid n=800: 3.4e-04, grid n=1600: 1.2e-04, tolerance /10: 5.6e-16
+        finer grids to 3200: no label  [n=3200: 3.4e-05]
 mixing_r0   kw  turbulent   between starts 2.4e-13
     start 1 turbulent: ambient 1: 1.4e-02, ambient 2: 1.2e-03, ambient 3: 2.9e-03, ambient 4: 1.1e-05, domain x2: 8.4e-07, grid n=800: 2.0e-03, grid n=1600: 6.0e-04, grid n=3200: 1.8e-04, tolerance /10: 2.6e-11
+        finer grids to 3200: no label
     start 2 turbulent: ambient 1: 1.4e-02, ambient 2: 1.2e-03, ambient 3: 2.9e-03, ambient 4: 1.1e-05, domain x2: 8.4e-07, grid n=800: 2.0e-03, grid n=1600: 6.0e-04, grid n=3200: 1.8e-04, tolerance /10: 2.6e-11
+        finer grids to 3200: no label
 mixing_r0   sst turbulent   between starts 7.8e-16
     start 1 turbulent: ambient 1: 4.3e-05, domain x2: 3.0e-06, grid n=800: 3.6e-04, grid n=1600: 1.2e-04, tolerance /10: 3.2e-15
+        finer grids to 3200: no label  [n=3200: 4.8e-05]
     start 2 turbulent: ambient 1: 4.3e-05, domain x2: 3.0e-06, grid n=800: 3.6e-04, grid n=1600: 1.2e-04, tolerance /10: 8.9e-16
+        finer grids to 3200: no label  [n=3200: 4.8e-05]
 mixing_r06  sa  turbulent   between starts 8.9e-16
     start 1 turbulent: ambient 1: 5.1e-06, domain x2: 2.7e-07, grid n=800: 2.1e-04, grid n=1600: 5.8e-05, tolerance /10: 2.1e-15
+        finer grids to 3200: no label  [n=3200: 1.9e-05]
     start 2 turbulent: ambient 1: 5.1e-06, domain x2: 2.7e-07, grid n=800: 2.1e-04, grid n=1600: 5.8e-05, tolerance /10: 0.0e+00
+        finer grids to 3200: no label  [n=3200: 1.9e-05]
 mixing_r06  kw  turbulent   between starts 6.1e-11
     start 1 turbulent: ambient 1: 1.2e-02, ambient 2: 5.5e-04, ambient 3: 6.7e-04, ambient 4: 6.8e-06, domain x2: 4.3e-07, grid n=800: 4.2e-04, grid n=1600: 1.3e-04, tolerance /10: 1.9e-11
+        finer grids to 3200: no label  [n=3200: 4.5e-05]
     start 2 turbulent: ambient 1: 1.2e-02, ambient 2: 5.5e-04, ambient 3: 6.1e-04, ambient 4: 6.7e-05, domain x2: 4.3e-07, grid n=800: 4.2e-04, grid n=1600: 1.3e-04, tolerance /10: 1.9e-11
+        finer grids to 3200: no label  [n=3200: 4.5e-05]
 mixing_r06  sst turbulent   between starts 6.7e-16
     start 1 turbulent: ambient 1: 2.8e-05, domain x2: 1.6e-06, grid n=800: 3.2e-04, grid n=1600: 1.0e-04, tolerance /10: 2.2e-16
+        finer grids to 3200: no label  [n=3200: 4.0e-05]
     start 2 turbulent: ambient 1: 2.8e-05, domain x2: 1.6e-06, grid n=800: 3.2e-04, grid n=1600: 1.0e-04, tolerance /10: 2.9e-15
+        finer grids to 3200: no label  [n=3200: 4.0e-05]
 mixing_r09  sa  turbulent   between starts 6.2e-15
     start 1 turbulent: ambient 1: 5.0e-06, domain x2: 2.7e-07, grid n=800: 1.7e-04, tolerance /10: 1.5e-14
+        finer grids to 3200: no label  [n=1600: 5.0e-05, n=3200: 6.6e-05]
     start 2 turbulent: ambient 1: 5.0e-06, domain x2: 2.7e-07, grid n=800: 1.7e-04, tolerance /10: 2.6e-14
+        finer grids to 3200: no label  [n=1600: 5.0e-05, n=3200: 6.6e-05]
 mixing_r09  kw  turbulent   between starts 5.8e-12
     start 1 turbulent: ambient 1: 1.2e-02, ambient 2: 4.8e-04, ambient 3: 5.9e-04, ambient 4: 6.4e-05, domain x2: 1.4e-07, grid n=800: 3.6e-04, grid n=1600: 1.1e-04, tolerance /10: 3.5e-11
+        finer grids to 3200: no label  [n=3200: 3.6e-05]
     start 2 turbulent: ambient 1: 1.2e-02, ambient 2: 4.8e-04, ambient 3: 5.9e-04, ambient 4: 6.5e-05, domain x2: 8.5e-07, grid n=800: 3.6e-04, grid n=1600: 1.1e-04, tolerance /10: 2.2e-11
+        finer grids to 3200: no label  [n=3200: 3.6e-05]
 mixing_r09  sst turbulent   between starts 3.4e-15
     start 1 turbulent: ambient 1: 2.6e-05, domain x2: 1.4e-06, grid n=800: 2.9e-04, grid n=1600: 9.4e-05, tolerance /10: 2.4e-15
+        finer grids to 3200: no label  [n=3200: 3.7e-05]
     start 2 turbulent: ambient 1: 2.6e-05, domain x2: 1.4e-06, grid n=800: 2.9e-04, grid n=1600: 9.4e-05, tolerance /10: 4.7e-15
+        finer grids to 3200: no label  [n=3200: 3.7e-05]

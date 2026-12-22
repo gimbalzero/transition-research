@@ -86,7 +86,7 @@ with both limiters are second order on all six forms).
 4. After an accepted pair every solve now goes on to at least 3200 intervals (SPEC section 4 on main). The value and the
    status stay those of the pair; `finer_grids` (per start: start, grids, values, `None` where a grid failed, labels
    "finer grid failed" / "finer grid moved more than the limit") is in `two_starts` and the run object. The limit used
-   here is 2e-4 (band not read). The labels are in the SPEC log.
+   here is 2e-4 (band not read). The labels are in the SPEC log: no converged solve of a row flow has one.
 
 **The warm-up did change statuses:** 8 of 21 flow-model pairs were unconverged with it and are turbulent now.
 
