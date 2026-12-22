@@ -34,7 +34,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 365.**
+**M so far: 392.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -86,6 +86,8 @@ already been touched by some version of our code (SPEC section 9).
 | 2 | 12-22 | energy carried outward from the production peak as the cause of a length above κy, S-SHAPE reading; line first ([page](https://github.com/gimbalzero/transition-research/blob/2a4bc468c092d56f077327c6a4014eace0d09e1e/reports/turbmom_ops/ideas/v2_wall_layer_shape.md)) | plane channel Re_τ 1000, 5200 (not rows) | (ε/P)^¼ against the excess length | undecided: share 0.38, and the outcome flips with κ |
 | 12 | 12-22 | fully rough wall as a shift, D90 revision 1, off-row prediction and its sensitivity ([page](https://github.com/gimbalzero/transition-research/blob/7ea3dd99/reports/turbmom_ops/ideas/rough_wall_v2.md)) | channel with one rough wall, k_s/h 0.02 and 0.04; no flow data | ratio of the wall stresses | prediction only: 1.745 and 2.015 |
 | 4 | 12-22 | drag balance of the roughness elements, pressure drag at a reference height z, three values of z/k_s, and one with all viscous drag kept ([page](https://github.com/gimbalzero/transition-research/blob/47a48178/reports/turbmom_ops/ideas/rough_drag_balance.md)); after the fact | sand's printed relation, no flow data | ΔU⁺ | z/k_s = 0.7 comes within 0.05 at three k_s⁺; nothing fixes that value yet |
+| 15 | 12-22 | reference height of the elements from geometry, seven surfaces and variations of k_s; argument and line first ([page](https://github.com/gimbalzero/transition-research/blob/3beaeeb9/reports/turbmom_ops/ideas/rough_reference_height.md)) | none, no flow data | end of the transition | closed by its line: 2.4 wall units at k_s⁺ 90, 30 needed |
+| 12 | 12-22 | rough wall as a shift in the length, against U = 0 up to the shift with the length unchanged; two forms, six cases ([D90 revision 1, section 11](https://github.com/gimbalzero/transition-research/blob/3beaeeb9/reports/turbmom_derivations.md)); found after the cubes' values | rough channel, off-row, no flow data | ΔU⁺ put in against ΔU⁺ got | the shift contradicts the definition of k_s: it loses 0.475 at Re_τ 187, the other form 0.087 |
 
 ## Owed before version 1
 
