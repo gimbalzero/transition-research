@@ -19,6 +19,9 @@ independent reading or judging. Use a helper session for long solves or a separa
 - Put the whole task in the prompt: the goal and why it matters, the files that govern it, what is frozen, what is out of
   scope, the CPU budget, what "done" looks like, and when to report. Say what is known, with numbers. Leave the method
   to the helper unless a method is frozen.
+- Say in the prompt that the coordinator decides for it (`AGENTS.md`, Working rules) and which `claude/` branches it may create and push to, so
+  that nobody has to approve them later. New work on a new branch goes to a new session with that `outcome_branch`: a running session may
+  accept no other branch than its own, and a relayed approval may not count there.
 - For long runs, tell it to use `tools/run_resumable.sh` and to keep a background watch: an idle session loses its
   processes.
 

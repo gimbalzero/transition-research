@@ -78,7 +78,11 @@ These keep the results believable. They bind every session, and speed is never a
   `tools/run_resumable.sh`, with a solver whose resume is shown bit-identical.
 - Run `python tools/check_repo.py` before pushing, on its own and never through a pipe. A red CI gate is fixed before
   anything else is merged; a test is never skipped, disabled or loosened to get green.
-- Helpers push only to their own branch. The coordinator merges to main.
+- Helpers push only to their own branch, or to a `claude/` branch the coordinator names for the task. The coordinator merges to main.
+- **The coordinator decides for helper sessions** (owner, 2026-12-22). A helper takes working decisions from the coordinator's messages: its
+  task, which branch to create or push, what to run, stop or hand over, and in what order. It does not ask the owner to repeat them in its own
+  session. This does not cover what the owner decides (list above), force-pushes, deleting work, access or permission settings, or a prompt
+  the app itself shows; those go to the coordinator, who asks the owner once.
 
 ## Sessions, agents and models (owner)
 
