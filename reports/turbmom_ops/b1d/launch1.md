@@ -45,19 +45,20 @@ off-row cases in place of the frozen rows crashed, the next command did not depe
       output directory and does not work in a clone (3527e1b, [judge](../judge/b1d_row_runner_lastdiff.md)). Calling the solver directly on a frozen
       row is forbidden: no code stops it.
 - [x] The judge has passed the final wall solver commit: 39a2ce0, `b1d.py` 1c3d2128… ([report](../judge/b1d_solver_wall_final.md)).
-- [ ] All 25 wall logs carry the hashes of the final `b1d.py` and `b1d_rows_map.py` (and `b1d_second.py` where used), `read_logs`
-      accepts them unedited, and the judge has read them.
+- [x] All 25 wall logs carry the hashes of the final `b1d.py` and `b1d_rows_map.py` (and `b1d_second.py` where used), `read_logs`
+      accepts them unedited, and the judge has read them (97c94d4, [final report](../judge/b1d_wall_logs_final.md)).
 - [x] `start` takes a model choice; the runner file is final for free shear too; its diff from 8071405 has been read by the judge
       (frozen with limits at 3527e1b).
-- [ ] Launch commit fixed, its tool files identical to 3527e1b; nothing is committed in that checkout until the run has ended.
-- [ ] `publishes.jsonl` is empty; the official run is started with `--repeat-of 110057307d49` and the reason.
+- [x] Launch commit fixed: the merge of main (with this page), 3527e1b and 97c94d4, pushed before the start; its tool files are identical to
+      3527e1b; nothing is committed in that checkout until the run has ended. `--wall-root` is a separate checkout of 97c94d4.
+- [x] `publishes.jsonl` is empty; the official run is started with `--repeat-of 110057307d49` and the reason.
 - [ ] The permission file is written last and removed when the run has ended.
 - [ ] Before publishing: official records exist for the four parts the accident left unended (S-A Superpipe 8f and 11f, k-ω pipe
       Re1972 and open channel Re541), and every sink record with failed checks has been read by hand.
-- [ ] Main's SPEC is merged; the scorer's sha256 is unchanged (64b34a73…).
-- [ ] `runs.jsonl` holds only the accidental run's lines; `held_rulings.json` is empty.
-- [ ] Clean checkout, pinned packages, one processor class, `OMP_NUM_THREADS=1`.
-- [ ] The exact commands are committed (`adapter.md`), wall only, S-A and k-ω only.
+- [x] Main's SPEC is merged; the scorer's sha256 is unchanged (64b34a73…).
+- [x] `runs.jsonl` holds only the accidental run's lines; `held_rulings.json` is empty.
+- [x] Clean checkout, pinned packages, one processor class, `OMP_NUM_THREADS=1`.
+- [x] The exact commands are committed (`adapter.md`), wall only, S-A and k-ω only; one machine, so without `--machine`.
 
 ## Limits accepted before launch (judge's last diff, findings 1 to 5)
 
@@ -69,12 +70,14 @@ off-row cases in place of the frozen rows crashed, the next command did not depe
 4. The sink hold misses a record whose H is accepted and whose Re_θ never is: read by hand, above.
 5. The permission does not tell wall from free-shear rows: the commands say `--wall-only`.
 
-## To state with the scores (judge on the first 22 of 25 wall logs)
+## To state with the scores (judge on the 25 wall logs)
 
-From [b1d_wall_logs_part1.md](../judge/b1d_wall_logs_part1.md); the last three logs (compare, f5t, curved channel) are still to be read.
+From the judge's reports, [part 1](../judge/b1d_wall_logs_part1.md) and [final](../judge/b1d_wall_logs_final.md):
 
 - Rough pipe, k-ω: the sweep did not compare 5 of its 11 cases, those around the r/k 15 row, because the second code had not settled
-  there. The judge's finer solves at r/k 14.6, 16.3 and 18 agree within 0.02%; a committed log is asked for.
+  there. `validation/turbmom_b1d_solver_rpfine.log` does, on finer grids: all agree within 0.02% (SST 0.031%). The adapter does not read it.
+- Later, for SST on the curved channel: the second code did not settle in 3 of 12 sweep cases, nor either code in the compare case, all at Re_b 20,000 to 30,000; the
+  adapter does not show this. A pair accepted at 200/400 intervals is not enough alone.
 - Annulus, radius ratio 0.99: just outside the sweep (it ends at 0.98). The judge's solves at 0.985 and 0.995 agree within 0.034%
   (S-A, k-ω; SST not tried).
 - Rotating flows: the sweep has one rotation rate per flow, and the scored frame gives identical answers at every rate tried.
