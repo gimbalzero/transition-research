@@ -593,7 +593,21 @@ def mix_solve(src, half, amb, n, P, mult, verbose, depth=0):
     return S, U, bool(ok)
 
 
-def solve_free(n=60, P=3, tol=1e-4, verbose=False, starts=(1.0, 10.0)):
+def enter(half, amb, n, P, mult, steps, verbose):
+    """continuation in the ambient from (nu_t,e = 0.1 nu_t of the start, omega_e = 10) to amb = (nu_t,e, omega_e),
+    in equal geometric steps; returns (last converged (system, U) or None, reached amb)"""
+    a = (0.1 * 0.02 * 0.1, 10.0)
+    src = None
+    for x in np.linspace(0, 1, steps):
+        here = (a[0] ** (1 - x) * amb[0] ** x, a[1] ** (1 - x) * amb[1] ** x)
+        S, U, ok = mix_solve(src, half, here, n, P, mult, verbose)
+        if not ok:
+            return src, False
+        src = (S, U)
+    return src, True
+
+
+def solve_free(n=120, P=3, tol=1e-4, verbose=False, starts=(1.0, 10.0)):
     """S of the mixing layer r = 0.3, SPEC section 4 'Free shear'; n = elements per half domain.
     Level 0 is entered from a larger ambient (nu_t,e = 0.1 nu_t, omega_e = 10) in five geometric steps."""
     results = []
@@ -665,27 +679,25 @@ def solve_free(n=60, P=3, tol=1e-4, verbose=False, starts=(1.0, 10.0)):
                 break
             half, src, prev, m = 2 * half, (S2, U2), q2["S"], 2 * m
         # refinement at the last level and domain
-        change, last, ok3 = np.inf, prev, False
-        for _ in range(2):
-            S3, U3, ok3 = mix_solve(src, half, amb, 2 * m, P, mult, verbose)
-            q = mix_measures(S3, U3)
-            trail.append((level, half, q["S"], ok3))
-            if verbose:
-                print("  refine", 2 * m, ok3, q, flush=True)
-            if not ok3:
-                break
-            m, src = 2 * m, (S3, U3)
-            change = abs(q["S"] / last - 1)
-            last = q["S"]
-            if change < 2e-4:
-                break
-        ok3 = np.isfinite(change)      # at least one refinement of the accepted solution converged
+        # refinement check: the mesh with half the elements, on its own path from the larger ambient (a solution
+        # interpolated between meshes is a poor start at the edge of the turbulent region). S does not depend on the
+        # ambient at this level, so the last converged step counts if it is at or below the level-0 ambient
+        coarse, reached = enter(half, amb, m // 2, P, mult, 11, verbose)
+        change, coarse_s, coarse_nte = np.inf, None, None
+        if coarse is not None:
+            coarse_nte = coarse[0].p.ke / coarse[0].p.om_e
+            if coarse_nte <= 1.05 * ambient(0, width, ntmax)[0]:
+                coarse_s = mix_measures(*coarse)["S"]
+                change = abs(coarse_s / prev - 1)
+        last = prev
+        ok3 = bool(np.isfinite(change))
         q = mix_measures(*src)
         laminar = q["nt_max"] / q["width"] < 1e-4
         good = bool(ok3 and level_change < tol and domain_change < tol and change < 2e-4 and not laminar)
         results.append(dict(S=last, settled=good, converged=bool(ok3), change=float(change), level=level,
                             level_change=float(level_change), domain_change=float(domain_change),
-                            half=float(half), elements=2 * m, degree=P, nt_max_over_width=q["nt_max"] / q["width"],
+                            half=float(half), elements=2 * m, degree=P, coarse_S=coarse_s, coarse_nte=coarse_nte,
+                            coarse_reached=bool(reached), nte=float(amb[0]), nt_max_over_width=q["nt_max"] / q["width"],
                             guard_points=src[0].guard_active(src[1]), start=mult, trail=trail))
     res = dict(results[0])
     res["starts"] = {t["start"]: (t["settled"], t["S"]) for t in results}
