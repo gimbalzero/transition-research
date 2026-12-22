@@ -767,6 +767,19 @@ def running_parts(directory):
     return out
 
 
+ELSEWHERE = "running_elsewhere.json"     # written by `merge`: models with a part running in a source directory
+
+
+def running_models(directory):
+    """the models with a part running now, here or (as `merge` found it) in a directory this one was put together
+    from."""
+    out = {x.split("_")[0] for x in running_parts(directory)}
+    path = Path(directory) / ELSEWHERE
+    if path.is_file():
+        out |= set(json.loads(path.read_text(encoding="utf-8")))
+    return out
+
+
 def start_word(start, row, siblings, where):
     """the status of one start as the frozen scorer works it out from its numbers."""
     error = None
@@ -911,7 +924,8 @@ def build(records, models, rows, logs, wall_only=False, rulings=None, events=())
     return doc
 
 
-def publish_notes(records, rows, args_models, wall_only, still, applied, events, ruled_fails=(), run_dir=None):
+def publish_notes(records, rows, args_models, wall_only, still, applied, events, ruled_fails=(), run_dir=None,
+                  still_running=()):
     """what the publish step puts above the scorer's tables (tools/b1d_publish.py)."""
     column = lambda m: (V1_META if m == V1 else MODELS[m])["column"]
     held = [dict(row=rid, column=column(m), model=m, record_sha256=records[rid, m][2],
@@ -936,7 +950,7 @@ def publish_notes(records, rows, args_models, wall_only, still, applied, events,
                                 runs=[{k: e.get(k) for k in ("out", "time", "record_sha256", "repeat_of", "reason")}
                                       for e in written]))
     return dict(wall_only=bool(wall_only), ruled_fails=list(ruled_fails), run_dir=run_dir and str(run_dir),
-                running=running_parts(run_dir) if run_dir else [], held=held, ruled=applied, labels=labels, repeats=repeats,
+                models=list(args_models), still_running=[column(m) for m in still_running], held=held, ruled=applied, labels=labels, repeats=repeats,
                 not_in_run_list=unlisted, failed_checks=checks, faults=faults, repeated_after_fault=repeated,
                 records={f"{rid} [{column(m)}]": entry[2] for (rid, m), entry in sorted(records.items())})
 
@@ -955,23 +969,28 @@ def main(argv=None):
     args = ap.parse_args(argv)
     try:
         rows = S.load_rows()
-        records = read_records(args.records, args.model, rows,
+        run_dir = Path(args.records).resolve().parent
+        busy = running_models(run_dir)        # a model with a part running is left out whole, never shown half done
+        models = [m for m in args.model if m not in busy]
+        running = [m for m in args.model if m in busy]
+        if not models:
+            raise AdapterError(f"every model named has a part still running: {', '.join(running)}")
+        records = read_records(args.records, models, rows,
                                {"wall": args.wall_root, "free": args.free_root, V1: args.v1_root})
         if args.wall_only and any(rows[rid]["family"] == "F7" for rid, _ in records):
             raise AdapterError("--wall-only, but there are free-shear records")
         free_root = None if args.wall_only else args.free_root
-        logs = read_logs(args.wall_root, free_root) if set(args.model) & set(MODELS) else {}
-        if V1 in args.model:
+        logs = read_logs(args.wall_root, free_root) if set(models) & set(MODELS) else {}
+        if V1 in models:
             logs[V1] = read_v1_log(args.v1_root)
         rulings = read_rulings(args.rulings)
-        run_dir = Path(args.records).resolve().parent
         events = read_runs([ledger_of(args.ledger), run_dir / "runs.jsonl"])
-        doc = build(records, args.model, rows, logs, args.wall_only, rulings, events)
+        doc = build(records, models, rows, logs, args.wall_only, rulings, events)
         _, still, applied = ruled(records, rows, rulings)
-        sidecar = publish_notes(records, rows, args.model, args.wall_only, still, applied, events,
-                                logs.get("ruled_fails", []), run_dir)
+        sidecar = publish_notes(records, rows, models, args.wall_only, still, applied, events,
+                                logs.get("ruled_fails", []), run_dir, running)
         notes = held_notes(still) + finer_notes(records, still)
-        if V1 in args.model:                                  # its column, split as SPEC section 9 asks
+        if V1 in models:                                      # its column, split as SPEC section 9 asks
             tables = S.build(json.loads(json.dumps(doc)), rows)
             beside = (held_notes(still) + beside_text(Path(args.v1_root) / V1_BESIDE, tables)
                       + finer_notes(records, still))

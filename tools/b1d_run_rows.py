@@ -38,8 +38,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import b1d_score as S  # noqa: E402
-from b1d_adapter import (RECORD_FORMAT, RUN_LIST, SOURCES, TOOLS, V1, V1_SOURCES, AdapterError, ledger_of,  # noqa: E402
-                         missing_labels, read_runs, running_parts, unfinished_starts)
+from b1d_adapter import (ELSEWHERE, RECORD_FORMAT, RUN_LIST, SOURCES, TOOLS, V1, V1_SOURCES, AdapterError, ledger_of,  # noqa: E402
+                         missing_labels, read_runs, running_models, unfinished_starts)
 
 MODELS = ("sa", "kw", "sst")
 MAX_JOBS = 4
@@ -535,9 +535,7 @@ def merge(args):
     """copy the records of several output directories into one.  Refused: two different files of one name, and records
     of one solver made with different solver sources.  Nothing is copied then."""
     ledger = ledger_of(args.ledger)
-    busy = [x for d in args.sources for x in running_parts(d)]
-    if busy:
-        raise SystemExit(f"refused: parts are still running: {', '.join(busy)}")
+    busy = sorted({m for d in args.sources for m in running_models(d)})   # these go in whole later, or not at all
     files, hashes = {}, {}
     for directory in [*args.sources, args.out]:
         for path in sorted((Path(directory) / "records").glob("*.json")):
@@ -557,6 +555,9 @@ def merge(args):
         for event in read_runs([Path(d) / "runs.jsonl" for d in args.sources]):
             if json.dumps(event, sort_keys=True) not in have:
                 append_run([listed], event)
+    (Path(args.out) / ELSEWHERE).write_text(json.dumps(busy) + "\n", encoding="utf-8")
+    if busy:
+        print(f"still running, left out by the adapter until merged again: {', '.join(busy)}")
     for name, data in files.items():
         tmp = (target / name).with_suffix(".tmp")
         tmp.write_bytes(data)

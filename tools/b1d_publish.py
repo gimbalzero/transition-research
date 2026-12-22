@@ -57,6 +57,8 @@ def front(result, notes, rows):
     lines = [f"# B1D published scores ({'; '.join(label)})", "",
              "Quote this file only. The tables further down come from the frozen scorer, which has no word for a held "
              "row or a machine fault: there both read \"not run: no answer given\".", ""]
+    lines[2:2] = [f"**{column}: still running, not shown.**" for column in notes["still_running"]] \
+        + ([""] if notes["still_running"] else [])
     if result["invented"]:
         lines += ["**THE ANSWERS ARE INVENTED.**", ""]
     lines += [f"Made with{notes.get('stamp', '').replace(';', '', 1)}.", ""]
@@ -120,10 +122,9 @@ def publish(answers_path, notes_path):
     notes = json.loads(Path(notes_path).read_text(encoding="utf-8"))
     if notes.get("answers_sha256") != S.sha256(data):
         raise S.Refused(f"{notes_path} is not about {answers_path}")
-    busy = notes["running"] + (A.running_parts(notes["run_dir"]) if notes["run_dir"] else [])
+    busy = A.running_models(notes["run_dir"]) & set(notes["models"]) if notes["run_dir"] else set()
     if busy:
-        raise S.Refused(f"parts were or are still running ({', '.join(sorted(set(busy)))}); wait, then run the adapter "
-                        "and this again")
+        raise S.Refused(f"parts of {', '.join(sorted(busy))} are running again; run the adapter again, then this")
     rows = S.load_rows()
     doc = S.read_answers(answers_path, data)
     stamp = same_tools(doc)

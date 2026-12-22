@@ -1015,27 +1015,38 @@ def test_an_empty_or_missing_run_list_is_refused(tmp_path, capsys):
     assert not ans.exists() and not (tmp_path / "o").exists() and not (tmp_path / "no.jsonl").exists()
 
 
-def test_nothing_is_published_or_merged_while_a_part_runs(tmp_path, capsys):
+def test_a_model_with_a_part_running_is_left_out_whole(tmp_path, capsys):
     import fcntl
 
     import b1d_publish as P
     (tmp_path / "d").mkdir()
-    root, out = make(tmp_path / "d")
-    code, ans = run(tmp_path, root, out)
-    lock = tmp_path / "d" / "running" / "sa_wall_000.lock"
+    root, out = make(tmp_path / "d", models=("sa", "sst"))
+    (tmp_path / "list").touch()
+    ans, text = tmp_path / "answers.json", tmp_path / "x.md"
+    lock = tmp_path / "d" / "running" / "sst_wall_000.lock"
     lock.parent.mkdir()
     lock.touch()
     assert A.running_parts(tmp_path / "d") == []                        # a file left by a finished or killed part
+    assert run(tmp_path, root, out, ("sa", "sst"))[0] == 0
+    assert set(json.loads(ans.read_text())["columns"]) == {"S-A", "SST"} and P.main([str(ans), "-o", str(text)]) == 0
     with open(lock, "ab") as held:
         fcntl.flock(held, fcntl.LOCK_EX)
-        assert A.running_parts(tmp_path / "d") == ["sa_wall_000"]
-        assert P.main([str(ans), "-o", str(tmp_path / "x.md")]) == 2 and "still running" in capsys.readouterr().err
-        (tmp_path / "list").touch()
-        with pytest.raises(SystemExit, match="still running"):
-            R.main(["merge", "--out", str(tmp_path / "all"), str(tmp_path / "d"), "--ledger", str(tmp_path / "list")])
-        assert run(tmp_path, root, out)[0] == 0                          # made while running: never published
-    assert P.main([str(ans), "-o", str(tmp_path / "x.md")]) == 2
-    assert run(tmp_path, root, out)[0] == 0 and P.main([str(ans), "-o", str(tmp_path / "x.md")]) == 0
+        assert A.running_models(tmp_path / "d") == {"sst"}
+        assert P.main([str(ans), "-o", str(text)]) == 2 and "are running again" in capsys.readouterr().err
+        assert run(tmp_path, root, out, ("sa", "sst"))[0] == 0
+        doc = json.loads(ans.read_text())
+        assert set(doc["columns"]) == {"S-A"} and {a["column"] for a in doc["answers"]} == {"S-A"}
+        assert P.main([str(ans), "-o", str(text)]) == 0
+        assert text.read_text().split("\n")[2] == "**SST: still running, not shown.**"
+        assert run(tmp_path, root, out, ("sst",))[0] == 2
+        assert "every model named has a part still running" in capsys.readouterr().err
+        merge = ["merge", "--out", str(tmp_path / "all"), str(tmp_path / "d"), "--ledger", str(tmp_path / "list")]
+        assert R.main(merge) == 0 and A.running_models(tmp_path / "all") == {"sst"}
+        assert run(tmp_path, root, tmp_path / "all" / "records", ("sa", "sst"))[0] == 0
+        assert set(json.loads(ans.read_text())["columns"]) == {"S-A"}
+    assert R.main(merge) == 0 and A.running_models(tmp_path / "all") == set()
+    assert run(tmp_path, root, out, ("sa", "sst"))[0] == 0 and P.main([str(ans), "-o", str(text)]) == 0
+    assert "still running" not in text.read_text()
 
 
 def test_the_blind_file_holds_no_text_of_the_solver(tmp_path):

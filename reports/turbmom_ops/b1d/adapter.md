@@ -48,9 +48,12 @@ with `MachineFault`: no record (a damaged saved file is removed). Fault and repe
 the adapter leaves the row out and the published file names it "not run: machine fault"; a start that never ended
 (a killed process) counts the same.
 
-**Running parts.** A part holds a lock on `DIR/running/<part>.lock` while it works (the system drops it when the process
-ends, killed or not). `merge` refuses a directory with a running part, and the publish step refuses answers made while one
-ran or while one runs now: nothing is published before the run has stopped. A part running on another machine is not seen.
+**Running parts, by model.** A part holds a lock on `DIR/running/<part>.lock` while it works (the system drops it when
+the process ends, killed or not). A model with a part running is **left out of the document whole**, whatever `--model`
+names, and the published file says "<column>: still running, not shown" at the top; the others are published if every one
+of their scored rows has a record or a named fault. The publish step refuses answers that show a model running again.
+`merge` notes the models running in its source directories (`running_elsewhere.json`) and the adapter leaves them out
+until a later merge finds them finished. A part running on another machine that was not merged from is not seen.
 
 **Failed check solves** are recorded with the row (`failed_checks`) and listed in the published file. A wall record
 without the list is refused.
@@ -131,8 +134,8 @@ python3 tools/b1d_publish.py ../b1d-run/answers.json -o ../b1d-run/scores.md
 Commit with the results: `reports/turbmom_ops/b1d/runs.jsonl`, the records, `answers.json`, its notes file and
 `scores.md`.
 
-The adapter wants every wall row of each model named. While the fourth shards still run nothing is published from their
-directory (above).
+The adapter wants every wall row of each model named. While the fourth shards still run, the SST column is left out
+and the other two can be published.
 
 ## Run time (estimate, not measured on any row)
 
