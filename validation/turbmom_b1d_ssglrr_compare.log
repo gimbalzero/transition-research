@@ -1,0 +1,10 @@
+channel Re_tau  178.1  C_f x1e3 first 9.00395  second 9.00391  difference 4.1e-06
+channel Re_tau  392.2  C_f x1e3 first 6.82904  second 6.82901  difference 4.6e-06
+channel Re_tau  587.2  C_f x1e3 first 6.04857  second 6.04854  difference 5.1e-06
+channel          first 18.64102  second 18.64106  difference 2.4e-06
+pipe             first 0.02081482  second 0.0208147  difference 5.9e-06
+couette          first 0.004252706  second 0.004252688  difference 4.1e-06
+rotating_channel first 399.0037 305.9701  second 399.0025 305.9699  difference 2.9e-06
+rotating_pipe    first 0.01316006  second 0.01315999  difference 5.6e-06
+curved_channel   first 0.00368069 0.006425954  second 0.003680599 0.006425774  difference 2.8e-05
+largest difference 2.8e-05: PASS
