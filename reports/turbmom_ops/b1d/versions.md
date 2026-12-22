@@ -26,7 +26,7 @@ One, scored after the three reference models.
 
 | # | Name, commit | Broken assumption it repairs | Constants | Calibration rows | Judge reports (DERIVATION, GATE) | Rows passed; outside the calibration list; that a reference fails | Rows lost; rows worse by more than w/5 |
 |---|---|---|---|---|---|---|---|
-| 1, **incomplete** (free shear and the final check not run) | principle-c1, solved at 19a3702 ([run 3](run3/README.md)) | none: the first version | as frozen in [version1_statement.md](version1_statement.md) | 50 (45 of them wall rows) | [statement](version1_statement.md), [launch and repeat](../judge/b1d_launch3_gate.md), [held rows](../judge/b1d_v1_held_rows.md); audit pending | 29 of 110 wall rows; 11 of 65 outside the calibration list; 23 of 104 that at least one standard model misses | none: no earlier version |
+| 1, **incomplete** (free shear and the final check not run) | principle-c1, solved at 19a3702 ([run 3](run3/README.md)) | none: the first version | as frozen in [version1_statement.md](version1_statement.md) | 50 (45 of them wall rows) | [statement](version1_statement.md), [launch and repeat](../judge/b1d_launch3_gate.md), [held rows](../judge/b1d_v1_held_rows.md), [audit](../judge/b1d_run3_audit.md): upheld with limits | 29 of 110 wall rows; 11 of 65 outside the calibration list; 23 of 104 that at least one standard model misses | none: no earlier version |
 
 ## Screens on section 3 flows
 
