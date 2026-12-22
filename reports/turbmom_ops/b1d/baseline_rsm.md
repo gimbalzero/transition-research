@@ -446,10 +446,13 @@ run there). The second machine uses the same commit 52dfa9cf, options, package v
 copied as it stood), each part once. The coordinator then put the move on hold; the second machine had already set up
 without a refusal and was solving, and was left running, as ordered for that case. No record was opened.
 
-**Per-wall run (c4559a0f).** A move of its waiting parts 017 to 023 was begun and then stopped: the further session had
-made no checkout, permission file or solve. The first machine's permission file for that run had been removed at
-22:00:22 UTC and was put back, with the same contents, at 22:01:53 UTC, with part 016 still running; 017 to 023 run
-there in their original order.
+**Per-wall run (c4559a0f): moved, halted before any start, moved back.** Parts 017 to 023 were given to a further
+session at 22:01:10 UTC; it was told to hold and had made no checkout, permission file or solve. The first machine's
+permission file for that run had been removed at 22:00:22 (a first removal had named a wrong path) and was put back with
+the same contents at 22:01:53, with part 016 still running. The run list showed no start of any part from 017 on. The
+parts run on the first machine in their order, each once, at most four processes in all: beside the one-process shard,
+`part` calls take the next index as a core gets free (017 from 22:03:10). The shard may log a refusal for a part that is
+already running beside it; the part lock and the run list keep any part from being solved twice.
 
 ## 11. Further disclosure
 
