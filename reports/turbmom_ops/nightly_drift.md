@@ -336,3 +336,6 @@ tokens identical everywhere) and `selfsimilar_r86` (about 67 min on 4 cores; run
 - Main diffs against its last green commit, so without a green run every main run replays the whole backlog since 12-15 (136 scripts), and newer
   pushes wait for hours behind it. A push to the session branch for the same commit skips its jobs, so its "success" says nothing.
 - In run 50941253889 (87eb22f) every other finished lane passed.
+- **`r117_mix`, `r117_supplement`** (run 50994907366 at f1912a1; `r117_identity` has the same line): only the provenance line `source hash` differs, because it hashes all of
+  `src/turbmom` and tonight's merge added two modules. Every number agrees. `tools/verify_logs.py` now prints a different
+  source hash as NOTE and compares the rest of the line and the log as before (test added).

@@ -71,6 +71,17 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
    limit.
    The solve then goes on to at least 3200 intervals whatever the pair says. Each grid's value is printed, and the row gets the
    label "finer grid failed" or "finer grid moved more than the limit" where that happens. The label does not change the status.
+   *Check solves* (the tighter tolerance, and the ambient levels and the doubled domain where a flow has them) follow step 2: one that
+   **fails to iterate** on a grid means that this grid gives no accepted pair, and the doubling goes on to the finest grid. The row is
+   "unconverged" for that reason only if no grid up to the finest passes. A check solve that converges and **moves the value** by more than its limit is
+   "unconverged", as written above and below.
+   *Machine faults* (disk, memory, a killed process, an unreadable saved file) are never a status of the model: the solve is
+   "not run" and is done again.
+   *Held.* Each converged solve reports its largest undamped, unclipped Newton correction over all nodes, relative to the local value
+   (free shear: its own committed residual test). A row with a wall solve above 1e-5 is **held**: neither passed nor failed, and named as held, with the
+   correction, above the published tables. The judge reads the solve, not the comparison with the target, and rules "accept" (the
+   recorded value is scored) or "unconverged". The ruling is written to a file with the hash of the record it is about. Nothing is solved again
+   with other settings.
 
 4. **Which solution.** Symmetric flows are solved on the half domain with symmetry. Every case is solved from two starts:
    ν_t = min(0.41 u_τ d, 0.09 u_τ L), and ten times that. Here d is the distance to the nearest wall, u_τ is that wall's
@@ -399,8 +410,11 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Section 9, how often our rule is scored, and section 10, when it is run (2026-12-22, after the freeze, before any row was scored; owner's approval) | our rule is scored once; run only when the owner says so | each version is scored once on every row, every version reported; run after the three reference columns | the owner's plan is to correct the 1-D derivation until the set is passed, which needs more than one scoring. No centre, band, input or status changed |
 | Section 9, the conditions for versions (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day) | one paragraph per version | what a version is, version 1, a fixed calibration list, a log of screens, scoring again, a stop rule, what a full pass says, two rows kept as a final check (the owner's own decision) | the judge found the first wording NOT TESTABLE (`../judge/b1d_versions_gate.md`). Its next reports (`../judge/b1d_versions_gate_rev1.md`, `../judge/b1d_versions_gate_rev1b.md`) gave the closing wordings now used. Later versions need the judge, not a new approval by the owner. No centre, band, input or status changed |
 | Section 4, rotating flows (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day; not yet judged) | the Coriolis force enters the mean momentum only | the same for models without stress equations; a rule that carries the stresses also has the exact Coriolis production | the term is exact, and without it the answer would depend on the frame. The three reference models are not affected |
-| Section 4, curved channel (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day; [judge](../judge/b1d_solver_wall_gate2.md): a correction of the solver, no centre, band or input moves) | U_b not defined; the solvers used the plain gap mean | the r-weighted mean, as in the reference's data; the plain mean printed beside | the two differ by up to 0.5% in C_f at the smallest r_c/H, against a 1% band |
+| Section 4, curved channel (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day; [judge](../judge/b1d_solver_wall_gate2.md): a correction of the solver, no centre, band or input moves) | U_b not defined; the solvers used the plain gap mean | the r-weighted mean, as in the reference's data; the plain mean printed beside | the two differ by 0.45% (S-A), 0.55% (k-ω) and 0.75% (SST) in C_f near the smallest r_c/H, against a 1% band |
 | Section 4, finer grids (same date and authority; the judge's finding 2 in the same report) | nothing after an accepted pair | solve on to at least 3200 and label a later failure or move; the status is unchanged | SST on an off-row curved channel passed the test on 200 and 400 intervals and failed from 800 on |
+- **2026-12-22, check solves that fail, machine faults, held rows** (section 4, step 3; coordinator, under the owner's mandate, after the
+  [runner audit](../judge/b1d_row_runner_audit.md)). The judge found the text on failing check solves open to two readings: step 2 lets a
+  failed iteration go on to finer grids, step 4 ends the row. The first reading is taken for all models. Written before any row was scored; no target, band or row changes.
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.

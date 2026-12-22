@@ -103,7 +103,7 @@ def ktable(s, q, B, side, stations, ut, half):
 
 def solve(kind, case_of, p, weight=None):
     r = S.one_solve(kind, case_of, p, 400, 1.0, 1e-9, weight)
-    assert r["ok"], (kind, p["name"])
+    assert r["ok"] and r["n"] == 400, (kind, p["name"])
     s, q = r["s"], r["q"]
     B = budgets(s, q)
     res = m.sym_tensor(s.residual(q)[:, 2:8])
@@ -121,12 +121,6 @@ if __name__ == "__main__":
         a = p["file"]
         y = a[:, 1] / 0.5
         cols = dict(uu=a[:, 5]**2, vv=a[:, 6]**2, ww=a[:, 7]**2, uv=a[:, 8])
-        for wall, side in (("convex", "lo"), ("concave", "hi")):
-            if p["rc"] == 3.0:
-                continue                          # area-mean second start unconverged: status of the point
-        if p["rc"] == 3.0:
-            print("\n-- %s: unconverged, no budget" % p["name"])
-            continue
         print("\n-- %s" % p["name"], flush=True)
         s, q, B = solve("curved", S.curved_case, p, "area")
         err = {w: s.wall_stress(q)[i][0] for i, w in enumerate(("convex", "concave"))}
@@ -153,7 +147,7 @@ if __name__ == "__main__":
 
     print("\n== rotating channel, Re_b 20000 (no simulation profiles in the committed data); H = half gap")
     for p in S.rotating_channel_points():
-        if p["Ro"] == 0.9:
+        if p["Ro"] in (0.9, 1.5):                                   # status: unconverged
             print("\n-- %s: unconverged, no budget" % p["name"])
             continue
         print("\n-- %s" % p["name"], flush=True)

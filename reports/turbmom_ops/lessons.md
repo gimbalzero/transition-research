@@ -39,6 +39,11 @@ Use this for every solver, and first when a number looks wrong or a flow will no
    between them: its start-up or iteration. Both fail over the same whole range: perhaps the model itself.
 5. **Find the cause** by printing the state after each stage of the solve, and fix that, not the symptom.
 6. **Keep the failing cases as permanent tests,** then repeat the sweep.
+7. **Test the equations, not only the change.** "Converged" needs the residual small at every node and the step measured before any
+   clipping. In the free-shear solver a clipped k-omega step looked small at one front node; two starts, grids, tolerance and
+   finer grids all agreed on a state that did not satisfy the equations, up to 0.47% off ([audit](judge/b1d_solver_free_gate.md)).
+8. **Run each log on both processor types** (`NPY_DISABLE_CPU_FEATURES`, `OPENBLAS_CORETYPE=Haswell`) before merging: "converged"
+   that changes with the processor was never converged. And merge only after the branch's own CI has finished.
 
 Agreement is strong evidence, not proof: both codes inherit a mistake in the shared equations. Exact laminar and
 manufactured solutions, and a check of the equations against the source paper, cover that.
