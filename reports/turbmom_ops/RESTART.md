@@ -11,9 +11,8 @@ Last rewritten 2026-12-22.
 - **Wall-flow solver: UPHELD WITH LIMITS** at e6c85f5 ([report](judge/b1d_solver_wall_diffcheck2.md)), branch `claude/b1d-solver-1d`. Answers identical to e624b66. Two changes come
   before the logs are made on the final file: sink ambient solves missing from the held test, and the correction measured with
   central differences. Rule: a wall row with a correction above 1e-5 is "held" until the judge has read it (SPEC section 4 step 3).
-- **Free-shear solver: UPHELD WITH LIMITS** at c6b4cb2 ([difference check](judge/b1d_solver_free_diffcheck.md)): the false k-ω convergence is fixed.
-  S-A and SST may be scored; k-ω after conditions A to E there (final file, `spec` and `compare` rerun, S-error log, fixed list of
-  21 judged manufactured lines). One more solver change follows SPEC section 4 step 3. Branch `claude/b1d-solver-free`.
+- **Free-shear solver: UPHELD WITH LIMITS, final file 2ffc6a8b** ([final check](judge/b1d_solver_free_final.md)); any edit to `src/turbmom/b1d_free.py` reopens it. S-A and
+  SST may be scored once the row runner is shown on r = 0.3 and `compare` agrees; k-ω after conditions B to E there. Its long logs are running. Branch `claude/b1d-solver-free`.
 - **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
   limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); two adapter faults are being fixed. Not merged: CI on
   main comes first. Branch `claude/b1d-version1-statement`.
