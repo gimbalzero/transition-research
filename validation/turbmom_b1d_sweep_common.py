@@ -48,6 +48,16 @@ def state_word(mr):
     return "laminar" if mr < 1 else "turbulent"
 
 
+def start_mark(res, key=None):
+    """"" for the second code's first start; else "@<factor>", followed by the value of any other start of its list that
+    settled elsewhere (no spaces: tools/b1d_adapter.py reads these lines)."""
+    if not isinstance(res, dict) or "start_mult" not in res:
+        return ""
+    also = "".join(f"[also@{m:g}" + "".join(f",{k}={v:.6g}" for k, v in o.items() if key in (None, k)) + "]"
+                   for m, o in res["other_states"])
+    return f"@{res['start_mult']:g}{also}"
+
+
 @contextlib.contextmanager
 def quiet():
     """BLAS prints to the process's stdout when the second code factorises a non-finite matrix in an attempt that
@@ -90,8 +100,8 @@ def job(flow, index, model):
                 tag, diff = "NOREF", ""
             else:
                 values, mr, _ = ref[solve]
-                other = state_word(mr)
-                if mine != other:
+                other = state_word(mr) + start_mark(values)
+                if mine != state_word(mr):
                     tag, diff = "FAIL", ""
                 else:
                     d = max(abs(g[1] / values[q] - 1) if g[1] is not None else np.inf for g, q in zip(got, quantities))
@@ -120,7 +130,7 @@ def job(flow, index, model):
 
 
 def main(title, flows, indices=range(12)):
-    print(f"B1D off-row sweep, {title}: per solve and start, first code against second code; diff in units of 0.1 %" + solver_tag("b1d_second"))
+    print(f"B1D off-row sweep, {title}: per solve and start, first code against second code; diff in units of 0.1 %; second code @f: start f of its list" + solver_tag("b1d_second"))
     total = dict(PASS=0, FAIL=0, NOREF=0)
     for flow in flows:
         for index in indices:

@@ -67,6 +67,7 @@ def lagrange(nodes, x):
     return val, der
 
 SINK_OMEGA_FLOOR = 1e-7          # units of U_e / L, SPEC section 4
+START_LIST = (1.0, 10.0, 0.1)    # factors on the starting k and nu~, tried in this order (see solve)
 
 
 class Mesh:
@@ -1143,12 +1144,20 @@ def solve(case, model, inertial=False, const_mu=False, P=None, levels=None, tol=
     else:
         # Where the models' limiters switch, a coarse mesh can hold more than one discrete state, and which one Newton
         # reaches from a start can turn on the last digit of the machine's arithmetic.  A start that does not settle
-        # (converged, and the last refinement changing less than 2e-4) is followed by the next of a fixed list.  The
-        # choice uses the second code's own settling only, never the first code's value.
-        for mult in (1.0, 10.0, 0.1):
-            out, ch, ok, mr, S, U, hist = refine(case, model, levels, P, tol, verbose, dict(pkw, start_mult=mult))
-            if (ok and ch < 2e-4) or model == "lam":
+        # (converged, and the last refinement changing less than 2e-4) is followed by the rest of a fixed list.  The
+        # first of the list that settles is taken: the choice uses the second code's own settling only, never the first
+        # code's value.  Any later one that settles on another value (more than 0.1 %) is reported with it.
+        tried = []
+        for mult in START_LIST:
+            got = refine(case, model, levels, P, tol, verbose, dict(pkw, start_mult=mult))
+            tried.append((mult, got, bool(got[2]) and got[1] < 2e-4))
+            if model == "lam" or (mult == START_LIST[0] and tried[0][2]):
                 break
+        used, (out, ch, ok, mr, S, U, hist), _ = next((t for t in tried if t[2]), tried[0])
+        others = [(m, g[0]) for m, g, settled in tried
+                  if settled and m != used and any(abs(g[0][k] / out[k] - 1) > 1e-3 for k in out if out[k])]
+        if used != START_LIST[0]:
+            info = dict(start_mult=used, other_states=others)
     res = dict(out)
     res.update(max_mut_ratio=mr, converged=bool(ok), change=float(ch),
                elements=int(hist[-1][0]))

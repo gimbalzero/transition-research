@@ -1023,7 +1023,7 @@ class CaseRun:
             if not numerical_failure(exc):
                 raise                                  # a machine fault or a programming error is never a status
             self.ok = False
-            self.note.append(f"{type(exc).__name__}: {exc}")
+            self.note.append(type(exc).__name__)   # no message: it may hold a value
             out = None
         if not self.ok:
             self.sol, self.smooth = keep
@@ -1166,7 +1166,7 @@ def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NM
         again.level(b["n"])
         c = dict(tight=again, wide=None, other=None, bad=[])
         if not again.ok:
-            c["bad"].append(("tighter tolerance", "; ".join(again.note), b["n"]))
+            c["bad"].append(("tighter tolerance", "; ".join(again.note)))
         if sink:                                                          # SPEC section 4: double the domain
             wide = CaseRun(case, model, mult, tol, inertial, 2 * stretch, lim_sink)
             wide.sol, wide.kinf, wide.settled = b["sol"], run.kinf, True
@@ -1174,7 +1174,7 @@ def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NM
             wide.measure = run.measure
             c["other"], c["wide"] = wide.level(2 * b["n"]), wide
             if not wide.ok:
-                c["bad"].append(("doubled domain", "; ".join(wide.note), 2 * b["n"]))
+                c["bad"].append(("doubled domain", "; ".join(wide.note)))
         return c
 
     while n <= nmax:
@@ -1184,7 +1184,7 @@ def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NM
                   coarse=True, rejected=False)
         levels.append(lv)
         if run.ambient_failed is not None:
-            failed.append(f"start {start}: ambient value {run.ambient_failed} failed to iterate at {n} intervals")
+            failed.append(f"start {start}: ambient step {run.ambient_failed} failed to iterate at {n} intervals")
         if not run.ok:
             attempts.append(f"{n} intervals: " + ("; ".join(run.note) or "iteration did not converge"))
             if not KEEP_DOUBLING_AFTER_FAILURE:
@@ -1201,10 +1201,11 @@ def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NM
                 if c["bad"]:
                     # no accepted pair on this grid; the whole procedure is repeated on the next one.  After a failed
                     # tighter solve alone, this grid's ordinary value may still be the coarse half of the next pair
-                    for what, why, at in c["bad"]:
-                        failed.append(f"start {start}: {what} failed to iterate at {at} intervals: {why}")
+                    for what, why in c["bad"]:                # named by the grid it checks, never a finer one
+                        failed.append(f"start {start}: {what} failed to iterate, check of the grid of {n} intervals"
+                                      + (f": {why}" if why else ""))
                     lv["rejected"] = True
-                    lv["coarse"] = all(what == "tighter tolerance" for what, _, _ in c["bad"])
+                    lv["coarse"] = all(what == "tighter tolerance" for what, _ in c["bad"])
                     if sink:
                         run.settled = False                  # from the first ambient value again
                 else:

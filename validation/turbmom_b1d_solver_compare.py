@@ -16,6 +16,7 @@ import numpy as np  # noqa: E402
 
 from turbmom import b1d_second as second  # noqa: E402
 from turbmom_b1d_solver_common import both_starts, solver_tag  # noqa: E402
+from turbmom_b1d_sweep_common import start_mark  # noqa: E402
 from turbmom import b1d  # noqa: E402
 
 CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_cases.json").read_text())["cases"]
@@ -37,16 +38,17 @@ def job(args):
     else:
         values = {q: st[0][1] for (_, q), st in states.items()} if a_ok else {}
     other = {k: float(b[k]) for k in values} if a_ok and b_ok else {}
-    return a_ok, b_ok, values, other
+    marks = {k: start_mark(b, k) for k in other}
+    return a_ok, b_ok, values, other, marks
 
 
 def main():
     jobs = [(n, m, False) for n in CASES for m in b1d.MODELS]
     jobs += [(n, m, True) for n in ("rotating_channel", "rotating_pipe") for m in b1d.MODELS]
-    print("B1D solver (first) against the second code; diff in units of 0.1 % (pass <= 1.000)" + solver_tag("b1d_second"))
+    print("B1D solver (first) against the second code; diff in units of 0.1 % (pass <= 1.000); second code @f: start f of its list" + solver_tag("b1d_second"))
     count = dict(PASS=0, FAIL=0, unsettled=0)
     with Pool(3) as pool:
-        for (name, model, inertial), (a_ok, b_ok, a, b) in zip(jobs, pool.imap(job, jobs, chunksize=1)):
+        for (name, model, inertial), (a_ok, b_ok, a, b, marks) in zip(jobs, pool.imap(job, jobs, chunksize=1)):
             key = f"{name}{'_inertial_side' if inertial else ''}"
             if not (a_ok and b_ok):
                 count["unsettled"] += 1
@@ -57,7 +59,7 @@ def main():
                 diff = abs(b[k] / a[k] - 1) / 1e-3
                 tag = "PASS" if diff <= 1 else "FAIL"
                 count[tag] += 1
-                print(f"{key:36s} {model:4s} {k:15s} first {a[k]:12.5g} second {b[k]:12.5g} diff {diff:8.2f} {tag}",
+                print(f"{key:36s} {model:4s} {k:15s} first {a[k]:12.5g} second {b[k]:12.5g}{marks[k]} diff {diff:8.2f} {tag}",
                       flush=True)
     print(f"failed: {count['FAIL']}")          # the closing line tools/b1d_adapter.py reads
 

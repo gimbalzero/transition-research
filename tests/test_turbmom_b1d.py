@@ -101,7 +101,7 @@ def test_an_exception_is_recorded_with_its_reason(monkeypatch):
     _Stub.plan = [None] * 8                                     # every grid up to 25600 fails
     rec = b1d.records(dict(flow="channel", Re_tau=500), "sa", 1.0, {"Ub_plus": lambda v: 1e-3 * v})["Ub_plus"]["main"]
     assert rec["iteration_converged"] is False and rec["grid"] == 25600
-    assert "Factor is exactly singular" in rec["attempts"][0]
+    assert rec["attempts"][0] == "200 intervals: RuntimeError"
 
 
 # ---- SPEC section 4, finer grids; SPEC section 6, the curved-channel bulk mean -----------------------------------
@@ -209,13 +209,13 @@ def _checked(monkeypatch, flow, fails):
 def test_a_failed_tight_solve_leaves_the_grid_as_coarse_half_only(monkeypatch):
     rec, failed = _checked(monkeypatch, "channel", lambda run, n: run.tol < 5e-8 and n == 400)
     assert rec["grids"] == [400, 800] and rec["iteration_converged"] and len(failed) == 1
-    assert "tighter tolerance failed to iterate at 400" in failed[0]
+    assert failed[0] == "start 1: tighter tolerance failed to iterate, check of the grid of 400 intervals"
 
 
 def test_a_failed_domain_solve_takes_the_grid_out_of_both_places(monkeypatch):
     rec, failed = _checked(monkeypatch, "sink", lambda run, n: run.stretch == 6.0 and n == 800)
     assert rec["grids"] == [800, 1600] and len(failed) == 1            # 400 fails its domain check at 2 x 400
-    assert "doubled domain failed to iterate at 800" in failed[0]
+    assert failed[0] == "start 1: doubled domain failed to iterate, check of the grid of 400 intervals"
 
 
 def test_checks_that_always_fail_end_unconverged_on_the_finest_grid(monkeypatch):
@@ -237,3 +237,14 @@ def test_held_fields_are_given_and_the_shift_is_in_limit_units(monkeypatch):
     newton = {}
     b1d.records(case, "sa", 1.0, lim, nmax=200, newton=newton)       # no pair possible: still given
     assert "main" in newton["Ub_plus"]
+
+
+def test_no_value_reaches_the_texts_of_a_record(monkeypatch):
+    class Loud(b1d.CaseRun):
+        def _level(self, n):
+            raise FloatingPointError("overflow at value 86.90 vs 79.0")
+
+    monkeypatch.setattr(b1d, "CaseRun", Loud)
+    rec = b1d.records(dict(flow="channel", Re_tau=500), "sa", 1.0, {"Ub_plus": lambda v: 1e-3 * v})["Ub_plus"]["main"]
+    assert rec["iteration_converged"] is False and not any("86.9" in x for x in rec["attempts"])
+    assert rec["attempts"][0] == "200 intervals: FloatingPointError"

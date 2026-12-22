@@ -168,9 +168,13 @@ def run_case(case, rows, model, beside=None, **kw):
                     worst[s] = max(v, worst.get(s, 0.0))
         note["failed_checks"] = failed[0] + failed[1]
         first = runs[0][q].get("main", {})
+        if case["flow"] == "curved_channel" and "grids" not in first:
+            note["gap_mean_failed"] = "no accepted pair"
         if case["flow"] == "curved_channel" and "grids" in first:
             side = b1d.CaseRun(dict(case, bulk="gap"), model, 1.0, kw.get("tol", 1e-7))
             value = side.level(first["grids"][1])
             if side.ok:
                 note["gap_mean"] = value[q]
+            else:
+                note["gap_mean_failed"] = "; ".join(side.note) or "iteration did not converge"
     return out

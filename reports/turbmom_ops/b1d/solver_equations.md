@@ -135,3 +135,12 @@ Each was made before any wall-bounded or transitional row was solved. Correction
 | 18 | The squared gradient in the omega^(-1/2) equation is the weighted mean of the two face values squared | the square of the central node gradient, which admits the spurious state | none in the grid limit |
 | 19 | Start on a rough wall: omega near the wall is `6 nu/(beta (d + y0)^2)` with y0 set by the wall value, in place of the smooth-wall `6 nu/(beta d^2)` | the smooth form (jump from 1e6 to the wall value) | path only |
 | 20 | Convergence of the iteration: each positive unknown (k, omega or omega^(-1/2), nu~) is measured against its local value, not the field's maximum, so that an unknown running to zero at one node is not "converged" For k and nu~ the local value carries a floor of 1e-6 of the field's maximum, and prescribed wall values are left out of the measure | the field's maximum (accepted the spurious state) | decides "unconverged" against a wrong value |
+
+## 9. The second code's starts
+The second code (which scores nothing) tries the factors 1, 10 and 0.1 on its starting k and nu~, in that order, and takes
+the first that settles (converged, last refinement below 2e-4), never one chosen by agreement with the first code. If the
+first settles it stops there. Otherwise it runs the whole list, and the logs mark the start used (`@10`) and print any
+other settled state more than 0.1 % away. Coarse meshes can hold several discrete states where a limiter switches: on the
+off-row case `curved_channel` 0 with SST, a 20-element mesh gave concave C_f of 0.00590, 0.00599, 0.00609 and 0.00614
+from starts differing in the last digits.
+
