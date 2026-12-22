@@ -67,6 +67,34 @@ Re_tau,t = sqrt(2 Re_c). At Re 300 the table is 0.2% high, which is its rounding
 13.774; rounding 0.4%). That is another mesh and another flow state, so it implies no value for the scored rows and part c
 does not apply as written. The paper also gives two domain lengths (18 pi h in table 1, 20 pi h in section 2.3).
 
+## Spalart & Allmaras 1992 (AIAA 92-0439), read 2026-12-22
+**What S-A was fitted to** (pp. 3 to 7, 15): peak shear stress of a 2-D mixing layer (0.01) and a wake (0.06, from
+Townsend 1976); the log law; flat-plate C_f 0.00262 at Re_theta 1e4. No axisymmetric flow ("we did not attempt to match any").
+So no wall-bounded row's data set is named as a calibration flow. The paper also shows the model's own sink-flow result at
+K = 1.5e-6 (p. 14): C_f 0.00535, H 1.35, Re_theta 760. Clause (b) of `constants/calibration/sa.json` counts data shown in
+the defining paper, so the two sink rows at that K would be "cal" under it. The labels in the frozen row files still say
+"source not read"; new labels wait for the one common standard (SPEC section 13).
+
+## Open: the sink-flow bands leave out an independent source (found 2026-12-22, after the freeze; nothing changed)
+`bands.md` has no part b for the six sink rows. That is a mistake: Spalart's report (NASA TM-88220, figures 1 and 2) plots
+Jones & Launder's (1972) measurements at exactly K = 1.5e-6 and 2.5e-6, and its text says the disagreement at 2.5e-6 "is
+difficult to explain". Another group, another facility, the same parameter: SPEC section 5, part b. The data directory's
+README already gave the difference.
+
+| Row | Frozen band | Jones & Launder against the centre (read off the figures at 300 dpi, relative to Spalart's own point) |
+|---|---|---|
+| Re_theta, K 1.5e-6 | 3% (floor) | about -1% (the symbols overlap) |
+| Re_theta, K 2.5e-6 | 3% (floor) | -17 to -18% |
+| H, K 1.5e-6 | 1% (floor) | about +0.6% (the symbols overlap) |
+| H, K 2.5e-6 | 1% (floor) | about +1.2% |
+| both, K 2.75e-6 | 3%, 1% (floor) | no measurement within 2% of this K |
+
+Spalart & Allmaras quote a wider measured range at K = 1.5e-6 without naming a source: Re_theta 700 to 800, H 1.35 to 1.42.
+The centres, 690 and 1.435, lie outside both. A quoted range with no source is not a reference under part b.
+**Declared:** this was found while reading a paper that prints S-A's result at K = 1.5e-6, which is outside both frozen
+bands there. Part b hardly touches that K; it widens K = 2.5e-6. No reference model has been scored on
+these rows; our own rules' older sink-flow results against the same DNS are in Result 86. The change needs the owner's approval, then the judge.
+
 ## Independent sources looked for in the second pass
 
 | Rows | Source | Outcome |
