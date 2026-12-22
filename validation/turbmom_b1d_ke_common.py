@@ -6,17 +6,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools"), str(ROOT / "validation")]
+import b1d_score as score  # noqa: E402
+from turbmom import b1d_rows_map  # noqa: E402
 
-CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_cases.json").read_text())["cases"]
+CASES = {}
+for name in ("solver_cases.json", "solver_cases_ke.json"):
+    CASES.update(json.loads((ROOT / "reports/turbmom_ops/b1d" / name).read_text())["cases"])
 WALL = [n for n in CASES if not n.startswith("rough")]      # rough walls: the model cannot run (baseline_ke.md 6)
-FROZEN = json.loads((ROOT / "reports/turbmom_ops/b1d/frozen_inputs.json").read_text())
 
 
 def not_a_row(case):
-    """refuse a case with the inputs of a frozen row (read from frozen_inputs.json, never a target)."""
-    same = lambda a, b: all(k in a and a[k] == v for k, v in b.items() if k != "note")
-    if any(f["flow"] == case["flow"] and same(case, f["inputs"]) for f in FROZEN["wall"]):
-        raise SystemExit(f"refused: {case} is a frozen row")
+    """refuse a case whose inputs are those of a frozen row.  The rows are turned into solver inputs by the frozen row
+    map, so names match; only inputs are compared, never a target."""
+    rows_map = b1d_rows_map
+    given = {k: v for k, v in case.items() if k not in ("utau", "delta")}
+    for path in score.ROW_FILES:
+        for row_case, _ in rows_map.cases(path):
+            if all(k in row_case and (row_case[k] == v or (k != "flow" and abs(row_case[k] - v) <= 1e-3 * abs(v)))
+                   for k, v in given.items()):
+                raise SystemExit(f"refused: {case} is a frozen row")
 
 
 def tag(*files):

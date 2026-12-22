@@ -1,4 +1,4 @@
-"""Launder-Sharma on every wall-bounded verification case (none is a row): SPEC section 4 as the frozen solver applies it
+"""Launder-Sharma on every wall-bounded verification case, normal and extreme (none is a row): SPEC section 4 as the frozen solver applies it
 (b1d.records: both starts, grid doubling until two levels agree within 0.02 %, tenfold tighter tolerance, sink ambient
 values and doubled domain, finer grids to 3200, the held-row correction).  Statuses by the scorer's own functions.
 
