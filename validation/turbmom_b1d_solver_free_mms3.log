@@ -1,0 +1,122 @@
+source over 4096 points per volume; grids 400 476 566 672 800 952 1132 1346 1600
+plane_jet kw low
+   f   err400 1.15e-05 err800 2.88e-06 err1600 7.19e-07  order  2.00  fitted  2.00  PASS
+   F   err400 5.17e-06 err800 1.29e-06 err1600 3.21e-07  order  2.01  fitted  2.01  PASS
+   k   err400 2.64e-06 err800 6.59e-07 err1600 1.65e-07  order  2.00  fitted  2.00  PASS
+   w   err400 3.06e-06 err800 7.65e-07 err1600 1.91e-07  order  2.00  fitted  2.00  PASS
+round_jet kw low
+   f   err400 1.13e-05 err800 2.84e-06 err1600 7.11e-07  order  2.00  fitted  2.00  PASS
+   F   err400 2.10e-05 err800 5.20e-06 err1600 1.29e-06  order  2.01  fitted  2.01  PASS
+   k   err400 1.95e-06 err800 7.33e-07 err1600 2.72e-07  order  1.41  fitted  1.65  FAIL
+   w   err400 4.67e-06 err800 1.05e-06 err1600 2.62e-07  order  2.15  fitted  1.90  PASS
+plane_wake kw low
+   f   err400 1.15e-05 err800 2.89e-06 err1600 7.22e-07  order  2.00  fitted  2.00  PASS
+   k   err400 9.01e-07 err800 2.26e-07 err1600 5.65e-08  order  2.00  fitted  2.00  PASS
+   w   err400 9.14e-07 err800 2.29e-07 err1600 5.74e-08  order  2.00  fitted  2.00  PASS
+   S   err400 1.85e-06 err800 4.76e-07 err1600 1.21e-07  order  1.96  fitted  1.97  PASS
+round_wake kw low
+   f   err400 1.15e-05 err800 2.89e-06 err1600 7.22e-07  order  2.00  fitted  2.00  PASS
+   k   err400 2.72e-06 err800 6.81e-07 err1600 1.71e-07  order  2.00  fitted  2.00  PASS
+   w   err400 2.61e-06 err800 6.53e-07 err1600 1.64e-07  order  2.00  fitted  2.00  PASS
+   S   err400 1.86e-06 err800 4.80e-07 err1600 1.22e-07  order  1.96  fitted  1.97  PASS
+mixing_r03 kw low
+   f   err400 1.02e-05 err800 2.57e-06 err1600 6.43e-07  order  2.00  fitted  2.00  PASS
+   F   err400 4.17e-06 err800 1.05e-06 err1600 2.62e-07  order  1.99  fitted  2.00  PASS
+   k   err400 1.51e-05 err800 3.79e-06 err1600 9.50e-07  order  1.99  fitted  1.99  PASS
+   w   err400 2.66e-05 err800 6.70e-06 err1600 1.68e-06  order  1.99  fitted  1.99  PASS
+mixing_r0 kw low
+   f   err400 1.61e-05 err800 4.04e-06 err1600 1.01e-06  order  1.99  fitted  2.00  PASS
+   F   err400 7.39e-06 err800 1.86e-06 err1600 4.65e-07  order  1.99  fitted  2.00  PASS
+   k   err400 1.11e-05 err800 2.78e-06 err1600 6.97e-07  order  1.99  fitted  1.99  PASS
+   w   err400 1.94e-05 err800 4.88e-06 err1600 1.22e-06  order  1.99  fitted  1.99  PASS
+plane_jet kw high
+   f   err400 2.34e-03 err800 8.65e-04 err1600 4.41e-04  order  1.43  fitted  1.24  FAIL
+   F   err400 4.27e-04 err800 5.94e-05 err1600 2.53e-05  order  2.85  fitted  2.18  PASS
+   k   err400 1.45e-03 err800 1.72e-04 err1600 7.47e-05  order  3.08  fitted  2.22  PASS
+   w   err400 1.43e-03 err800 1.67e-04 err1600 7.54e-05  order  3.09  fitted  2.23  PASS
+round_jet kw high
+   f   err400 1.46e-03 err800 7.06e-04 err1600 3.40e-04  order  1.05  fitted  1.06  FAIL
+   F   err400 7.13e-05 err800 1.94e-05 err1600 5.06e-06  order  1.88  fitted  1.94  PASS
+   k   err400 9.54e-05 err800 1.30e-05 err1600 6.29e-06  order  2.88  fitted  1.93  PASS
+   w   err400 2.42e-04 err800 2.69e-05 err1600 1.46e-05  order  3.17  fitted  1.99  PASS
+plane_wake kw high
+   f   err400 1.77e-03 err800 8.34e-04 err1600 3.79e-04  order  1.09  fitted  1.11  FAIL
+   k   err400 1.11e-04 err800 3.13e-05 err1600 1.52e-05  order  1.82  fitted  1.51  PASS
+   w   err400 1.60e-04 err800 3.59e-05 err1600 1.66e-05  order  2.16  fitted  1.75  PASS
+   S   err400 7.55e-05 err800 1.29e-05 err1600 8.47e-06  order  2.55  fitted  1.77  PASS
+round_wake kw high
+   f   err400 1.21e-03 err800 6.06e-04 err1600 2.90e-04  order  1.00  fitted  1.03  FAIL
+   k   err400 3.23e-04 err800 1.11e-04 err1600 3.77e-05  order  1.54  fitted  1.56  FAIL
+   w   err400 8.84e-04 err800 3.00e-04 err1600 1.01e-04  order  1.56  fitted  1.57  FAIL
+   S   err400 1.24e-04 err800 4.13e-05 err1600 1.39e-05  order  1.58  fitted  1.58  FAIL
+mixing_r03 kw high
+   f   err400 1.81e-04 err800 4.15e-05 err1600 7.43e-06  order  2.13  fitted  2.30  PASS
+   F   err400 5.13e-05 err800 1.24e-05 err1600 3.13e-06  order  2.05  fitted  2.08  PASS
+   k   err400 1.11e-03 err800 2.35e-04 err1600 3.94e-05  order  2.24  fitted  2.40  PASS
+   w   err400 1.98e-03 err800 4.23e-04 err1600 7.16e-05  order  2.23  fitted  2.39  PASS
+mixing_r0 kw high
+   f   err400 3.94e-05 err800 1.01e-05 err1600 3.16e-06  order  1.97  fitted  1.79  PASS
+   F   err400 3.03e-05 err800 8.63e-06 err1600 2.25e-06  order  1.81  fitted  1.69  PASS
+   k   err400 3.37e-05 err800 8.77e-06 err1600 5.64e-06  order  1.94  fitted  1.72  PASS
+   w   err400 8.39e-05 err800 1.04e-05 err1600 7.34e-06  order  3.01  fitted  2.19  PASS
+plane_jet kw partial
+   f   err400 8.22e-05 err800 2.58e-05 err1600 7.20e-06  order  1.67  fitted  1.75  FAIL
+   F   err400 8.48e-06 err800 2.27e-06 err1600 5.65e-07  order  1.90  fitted  1.94  PASS
+   k   err400 5.15e-05 err800 1.32e-05 err1600 3.53e-06  order  1.96  fitted  1.94  PASS
+   w   err400 1.64e-05 err800 7.06e-06 err1600 1.89e-06  order  1.21  fitted  1.61  FAIL
+round_jet kw partial
+   f   err400 2.99e-04 err800 2.23e-04 err1600 1.12e-04  order  0.42  fitted  1.02  FAIL
+   F   err400 1.79e-05 err800 1.57e-05 err1600 7.73e-06  order  0.18  fitted  0.77  FAIL
+   k   err400 3.96e-04 err800 2.90e-04 err1600 1.36e-04  order  0.45  fitted  1.00  FAIL
+   w   err400 4.53e-04 err800 2.70e-04 err1600 1.13e-04  order  0.75  fitted  1.57  FAIL
+plane_wake kw partial
+   f   err400 3.37e-05 err800 1.01e-05 err1600 2.89e-06  order  1.74  fitted  1.78  FAIL
+   k   err400 4.07e-05 err800 6.04e-06 err1600 1.83e-06  order  2.75  fitted  2.03  PASS
+   w   err400 2.59e-05 err800 7.04e-06 err1600 2.14e-06  order  1.88  fitted  1.91  PASS
+   S   err400 3.84e-08 err800 6.75e-07 err1600 1.13e-07  order -4.14  fitted  0.53  FAIL
+round_wake kw partial
+   f   err400 5.75e-05 err800 1.39e-05 err1600 4.03e-06  order  2.05  fitted  1.86  PASS
+   k   err400 8.12e-05 err800 1.33e-05 err1600 3.61e-06  order  2.62  fitted  2.03  PASS
+   w   err400 4.67e-05 err800 1.22e-05 err1600 3.21e-06  order  1.94  fitted  2.01  PASS
+   S   err400 2.70e-06 err800 1.24e-06 err1600 3.16e-07  order  1.13  fitted  1.85  FAIL
+mixing_r03 kw partial
+   f   err400 6.62e-05 err800 1.80e-05 err1600 4.69e-06  order  1.88  fitted  1.84  PASS
+   F   err400 1.63e-05 err800 3.96e-06 err1600 1.01e-06  order  2.04  fitted  1.99  PASS
+   k   err400 5.06e-04 err800 1.25e-04 err1600 2.92e-05  order  2.02  fitted  2.02  PASS
+   w   err400 1.21e-03 err800 2.96e-04 err1600 6.83e-05  order  2.03  fitted  2.02  PASS
+mixing_r0 kw partial
+   f   err400 8.05e-05 err800 1.72e-05 err1600 6.24e-06  order  2.23  fitted  1.81  PASS
+   F   err400 2.81e-05 err800 6.50e-06 err1600 1.69e-06  order  2.11  fitted  1.96  PASS
+   k   err400 1.99e-04 err800 4.82e-05 err1600 9.61e-06  order  2.05  fitted  2.07  PASS
+   w   err400 3.14e-04 err800 7.28e-05 err1600 1.58e-05  order  2.11  fitted  2.03  PASS
+plane_jet sst high
+   f   err400 2.28e-04 err800 2.29e-06 err1600 2.34e-05  order  6.63  fitted  2.23  PASS
+   F   err400 8.87e-05 err800 2.36e-06 err1600 8.00e-06  order  5.23  fitted  2.28  PASS
+   k   err400 4.24e-04 err800 2.65e-06 err1600 4.48e-05  order  7.32  fitted  2.21  PASS
+   w   err400 2.96e-04 err800 1.18e-06 err1600 3.19e-05  order  7.97  fitted  2.21  PASS
+round_jet sst high
+   f   err400 9.38e-06 err800 2.33e-06 err1600 5.77e-07  order  2.01  fitted  2.01  PASS
+   F   err400 2.05e-05 err800 5.08e-06 err1600 1.24e-06  order  2.01  fitted  2.01  PASS
+   k   err400 7.13e-06 err800 1.74e-06 err1600 5.00e-07  order  2.03  fitted  1.91  PASS
+   w   err400 6.37e-06 err800 1.60e-06 err1600 3.44e-07  order  2.00  fitted  2.09  PASS
+plane_wake sst high
+   f   err400 3.62e-06 err800 1.08e-06 err1600 1.30e-07  order  1.74  fitted  2.32  FAIL
+   k   err400 8.95e-06 err800 1.02e-06 err1600 5.70e-07  order  3.13  fitted  1.75  PASS
+   w   err400 7.49e-06 err800 1.47e-06 err1600 4.56e-07  order  2.35  fitted  1.98  PASS
+   S   err400 4.07e-05 err800 1.25e-05 err1600 2.61e-06  order  1.70  fitted  2.06  FAIL
+round_wake sst high
+   f   err400 3.36e-06 err800 7.00e-07 err1600 2.08e-07  order  2.26  fitted  1.94  PASS
+   k   err400 1.15e-05 err800 2.64e-06 err1600 8.55e-07  order  2.12  fitted  1.93  PASS
+   w   err400 8.14e-06 err800 1.86e-06 err1600 5.70e-07  order  2.13  fitted  1.94  PASS
+   S   err400 2.24e-05 err800 6.25e-06 err1600 1.25e-06  order  1.84  fitted  2.07  PASS
+mixing_r03 sst high
+   f   err400 1.67e-05 err800 4.49e-06 err1600 1.09e-06  order  1.89  fitted  1.99  PASS
+   F   err400 1.27e-05 err800 3.44e-06 err1600 8.36e-07  order  1.89  fitted  1.99  PASS
+   k   err400 8.16e-05 err800 2.05e-05 err1600 5.11e-06  order  1.99  fitted  2.00  PASS
+   w   err400 7.86e-05 err800 2.05e-05 err1600 5.06e-06  order  1.94  fitted  1.99  PASS
+mixing_r0 sst high
+   f   err400 2.53e-05 err800 6.94e-06 err1600 1.68e-06  order  1.87  fitted  1.98  PASS
+   F   err400 2.16e-05 err800 5.94e-06 err1600 1.44e-06  order  1.86  fitted  1.98  PASS
+   k   err400 8.70e-05 err800 2.22e-05 err1600 5.51e-06  order  1.97  fitted  2.00  PASS
+   w   err400 7.82e-05 err800 2.07e-05 err1600 5.09e-06  order  1.91  fitted  1.99  PASS
+failed: 19
