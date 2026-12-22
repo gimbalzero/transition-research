@@ -579,8 +579,20 @@ class FreeRun:
         self.n = n
         self.status, self.why = "turbulent", ""
         self.history = []                   # (stage, relative change of S): never S itself
+        self.record = []                    # one dict per solve, failed ones too (it holds S: do not print it)
+        self.stage = ""
 
     def solve(self, layer, U, g, edge, cold=False):
+        ok = self._solve(layer, U, g, edge, cold)
+        value = residual = None
+        if ok:
+            value = float(self.S(layer, U, g))
+            residual = float(np.max(np.abs(layer.residual(U, g, edge))))
+        self.record.append(dict(stage=self.stage, grid=layer.n - 1, status="converged" if ok else "failed",
+                                value=value, residual=residual, start=self.mult))
+        return ok
+
+    def _solve(self, layer, U, g, edge, cold=False):
         if self.path == "march":
             return self.solve_march(layer, U, g, edge, cold)
         if cold and self.model in ("kw", "sst"):
@@ -653,6 +665,7 @@ class FreeRun:
         U, g, edge = layer.start(self.mult)
         # level 0, with the domain at three times the 1 % distance
         for trip in range(20):
+            self.stage = "level 0"
             if not self.solve(layer, U, g, edge, cold=trip == 0):
                 return self.fail("unconverged", "level 0 did not converge")
             want = 3 * layer.one_percent(U)
@@ -667,6 +680,7 @@ class FreeRun:
         prev = None
         for j in range(9 if self.fixed is None else self.fixed + 1):
             edge = self.edge_values(layer, U, j)
+            self.stage = f"ambient {j}"
             if not self.solve(layer, U, g, edge):
                 return self.fail("unconverged", f"ambient level {j} did not converge")
             s = self.S(layer, U, g)
@@ -685,6 +699,7 @@ class FreeRun:
             s = self.S(layer, U, g)
             new = Layer(self.flow, self.model, 2 * width, 2 * (layer.n - 1) if layer.kind != "mixing" else 2 * (layer.n - 1))
             V, h = interpolate(layer, U, g, new, edge)
+            self.stage = f"domain x{2 ** (doubling + 1)}"
             if not self.solve(new, V, h, edge):
                 return self.fail("unconverged", "doubled domain did not converge")
             self.history.append((f"domain x{2 ** (doubling + 1)}", abs(self.S(new, V, h) / s - 1)))
@@ -709,20 +724,27 @@ class FreeRun:
         if self.status not in ("turbulent", "laminar"):
             return self
         layer, U, g, s = self.layer, self.U, self.g, self.value
-        while True:
-            if layer.n - 1 > nmax / 2:
+        self.stage = "grid"
+        while True:                                   # SPEC section 4 step 2: n and 2n, both solved, up to nmax
+            if 2 * (layer.n - 1) > nmax:
                 return self.fail("unconverged", "grid doubling to 25600 not met")
             new = Layer(self.flow, self.model, self.width, 2 * (layer.n - 1))
             V, h = interpolate(layer, U, g, new, self.edge)
             if not self.solve(new, V, h, self.edge):
-                return self.fail("unconverged", "iteration did not converge on a finer grid")
+                # a failed grid does not end the sequence: the next one starts from the last solution, interpolated,
+                # and needs its own pair
+                W, q = interpolate(layer, U, g, new, self.edge)
+                layer, U, g, s = new, W, q, None
+                continue
             t = self.S(new, V, h)
             layer, U, g = new, V, h
-            self.history.append((f"grid n={layer.n - 1}", abs(s / t - 1)))
-            if abs(t - s) <= self.limit(t):
-                break
+            if s is not None:
+                self.history.append((f"grid n={layer.n - 1}", abs(s / t - 1)))
+                if abs(t - s) <= self.limit(t):
+                    break
             s = t
         keep, self.tol = self.tol, self.tol / 10
+        self.stage = "tolerance / 10"
         V, h = {k: v.copy() for k, v in U.items()}, dict(g)
         ok = self.solve(layer, V, h, self.edge)
         self.tol = keep
@@ -748,4 +770,5 @@ def two_starts(flow, model, limit, n=400):
         status = "not unique"
     else:
         status = "turbulent"
-    return dict(status=status, value=a.value, starts=[dict(status=s.status, value=s.value, why=s.why) for s in (a, b)])
+    return dict(status=status, value=a.value,
+                starts=[dict(status=s.status, value=s.value, why=s.why, record=s.record) for s in (a, b)])

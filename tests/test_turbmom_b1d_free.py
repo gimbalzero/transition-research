@@ -27,3 +27,23 @@ def test_plane_wake_constant_eddy_viscosity():
 def test_sa_plane_jet_reaches_a_turbulent_solution():
     run = free.FreeRun("plane_jet", "sa", 1.0, lambda s: 1e-3 * abs(s)).run().refine()
     assert run.status == "turbulent"
+
+
+def test_a_failed_grid_does_not_end_the_refinement(monkeypatch):
+    """SPEC section 4 step 2: the iteration is made to fail on 800 intervals; the sequence goes on, the pair is the
+    next two grids, and the record keeps the failed one."""
+    run = free.FreeRun("plane_jet", "sa", 1.0, lambda s: 1e-3 * abs(s)).run()
+    real = free.Layer.newton
+
+    def newton(self, U, g, edge, **kw):
+        if self.n - 1 == 800 and not kw.get("freeze"):
+            return False, 0
+        return real(self, U, g, edge, **kw)
+
+    monkeypatch.setattr(free.Layer, "newton", newton)
+    monkeypatch.setattr(free.Layer, "march", lambda self, *a, **k: False)
+    run.refine()
+    grids = [(r["grid"], r["status"]) for r in run.record if r["stage"] == "grid"]
+    assert grids[:3] == [(800, "failed"), (1600, "converged"), (3200, "converged")]
+    assert run.status == "turbulent"
+    assert all(r["value"] is None for r in run.record if r["status"] == "failed")
