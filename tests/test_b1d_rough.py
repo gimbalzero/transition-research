@@ -65,21 +65,21 @@ def test_shift_tends_to_the_roughness_length():
 
 
 def test_grid_convergence_and_flow_symmetry():
-    a = R.solve(dict(flow="two_walls", Re_star=2000, ks=(0.05, 0.0), fully_rough=True), 1600)[0]
-    b = R.solve(dict(flow="two_walls", Re_star=2000, ks=(0.0, 0.05), fully_rough=True), 1600)[0]
+    a = R.solve(dict(flow="two_walls", Re_star=2000, ks=(0.05, 0.0), row_flow="rough_wall"), 1600)[0]
+    b = R.solve(dict(flow="two_walls", Re_star=2000, ks=(0.0, 0.05), row_flow="rough_wall"), 1600)[0]
     assert a["tau_ratio"] * b["tau_ratio"] == pytest.approx(1.0, rel=1e-6)
-    c = R.solve(dict(flow="two_walls", Re_star=2000, ks=(0.05, 0.0), fully_rough=True), 3200)[0]
+    c = R.solve(dict(flow="two_walls", Re_star=2000, ks=(0.05, 0.0), row_flow="rough_wall"), 3200)[0]
     assert a["Ub"] == pytest.approx(c["Ub"], rel=5e-5)
 
 
 def test_default_law_is_the_definition_of_ks():
     assert R.fully_rough(400.0, B0) == pytest.approx(R.sand(400.0, B0), abs=1e-12)
-    case = dict(flow="rough_pipe", Re_b=3e6, ks=0.03, fully_rough=True)
+    case = dict(flow="rough_pipe", Re_b=3e6, ks=0.03, row_flow="rough_wall")
     assert R.solve(case, 800) == R.solve(case, 800, law=R.fully_rough)
 
 
 @pytest.mark.parametrize("ks", [0.01, 0.3])
-@pytest.mark.parametrize("flag", [{}, {"fully_rough": False}])
+@pytest.mark.parametrize("flag", [{}, {"row_flow": "rough_wall_transitional"}])
 def test_a_rough_wall_not_declared_fully_rough_is_refused(ks, flag):
     with pytest.raises(R.NoForm):
         R.solve(dict(flow="rough_channel", Re_tau=500, ks=ks, **flag), 400)

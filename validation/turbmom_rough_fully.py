@@ -35,7 +35,7 @@ def ratio(ks, e_rough=0.0, e_smooth=0.0, Re=5000.0):
     """each side of the zero-stress plane is a half channel: h_i, u_i = sqrt(h_i), centre velocities equal."""
     def centre(h, k, e):
         u = math.sqrt(h)
-        case = dict(flow="rough_channel", Re_tau=h * u * Re, ks=k / h, fully_rough=True)
+        case = dict(flow="rough_channel", Re_tau=h * u * Re, ks=k / h, row_flow="rough_wall")
         return u * (R.solve(case, 1600)[0]["Uc_plus"] + e)
     h = brentq(lambda x: centre(x, ks, e_rough) - centre(2.0 - x, 0.0, e_smooth), 0.5, 1.9, xtol=1e-12)
     return h / (2.0 - h)

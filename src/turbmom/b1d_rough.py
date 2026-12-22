@@ -19,6 +19,7 @@ BS = 8.5                                               # fully rough intercept: 
 K_ROUGH = 90.0                                         # k_s+ from which sand is fully rough (Ligrani & Moffat's fit)
 LAYER_TOP, LAYER_N = 1e8, 400_000                      # the canonical layer's table (numerics only)
 MID_GAP = 0.5
+ROW_FLOW = "rough_wall"                                # the row class that declares a wall fully rough
 
 
 @lru_cache(maxsize=1)
@@ -116,9 +117,9 @@ class NoForm(RuntimeError):
 
 
 def check_declared(case, law):
-    """the fully rough law is a form only for a case declared fully rough (the benchmark's row class sets the key)."""
-    if law is fully_rough and np.any(np.asarray(case["ks"], float) > 0) and case.get("fully_rough") is not True:
-        raise NoForm(f"{V.NO_FORM}: the case has a rough wall and is not declared fully rough")
+    """the fully rough law is a form only for the benchmark's row class rough_wall (SPEC section 9)."""
+    if law is fully_rough and np.any(np.asarray(case["ks"], float) > 0) and case.get("row_flow") != ROW_FLOW:
+        raise NoForm(f"{V.NO_FORM}: a rough wall needs row_flow = '{ROW_FLOW}'")
 
 
 class Gap:
@@ -193,7 +194,7 @@ FLOWS = {"rough_channel": channel, "rough_pipe": pipe, "two_walls": two_walls, "
 
 def solve(case, n, start=1, tol=1e-8, law=fully_rough):
     """({quantity: value}, largest nu_t/nu).  A case without the key 'ks' is version 1's: b1d_v1.solve, unchanged.
-    With the default law a rough wall needs case["fully_rough"] = True, else NoForm is raised."""
+    With the default law a rough wall needs case["row_flow"] = "rough_wall", else NoForm is raised."""
     if "ks" not in case:
         return V.solve(case, n, start, tol)
     check_declared(case, law)

@@ -34,6 +34,6 @@ if __name__ == "__main__":
     print(f"largest grid change {worst:.1e} (limit 5e-5): {'ok' if worst < 5e-5 else 'NOT CONVERGED'}")
     print("the same cases with the fully rough law (k_s only through its definition), 6400 intervals")
     for i, case in enumerate(CASES[:-1], 1):
-        print(f"{i:3d} " + "  ".join(f"{q} {v:.8g}" for q, v in R.solve(dict(case, fully_rough=True), 6400)[0].items()))
+        print(f"{i:3d} " + "  ".join(f"{q} {v:.8g}" for q, v in R.solve(dict(case, row_flow="rough_wall"), 6400)[0].items()))
     same = R.solve(CASES[-1], 3200)[0]["Ub_plus"] == V.solve(dict(flow="channel", Re_tau=500), 3200)[0]["Ub_plus"]
     print(f"case 16, k_s = 0 equals version 1 bit for bit: {same}")

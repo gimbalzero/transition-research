@@ -17004,8 +17004,8 @@ screen-grade. No benchmark row was solved and nothing was compared with a row's 
 
 **May claim:** given k_s and a zero plane, a defined fully rough form with one imported constant, in channel, pipe, annulus, Couette flow and between two different
 walls, in two independent codes that agree. It is the simplest form, **not distinguished from its rivals**. **May not claim:** predicted roughness drag; support for the
-shift from any friction or outer-velocity result; any form for transitional walls; **R4, R9 or R10 met**; any of the 7 fully rough rows as a prediction (all are
-calibration); novelty.
+shift from any friction or outer-velocity result; any form for transitional walls; **R4, R9 or R10 met**; any roughness row as a prediction (all 13 are
+calibration, SPEC section 9); novelty.
 
 ### 1. Question and literature
 Version 1 has no form on rough walls. A displaced wall in a mixing length is old (Rotta 1962; Cebeci & Chang 1978, both through secondary sources). Here only the
@@ -17028,9 +17028,9 @@ among the elements is not resolved.
 | A134 | away from the elements the rule is unchanged | large k_s/h; ridges |
 | A135 | the whole effect on the length is one shift δ of the wall distance, in the length and the damping | among the elements |
 | Aκ | one κ on smooth and rough walls | tall ribs (Meyer 1979) |
-| B_s = 8.5 | imported from Nikuradse's sand pipes: one new constant, not fitted by us | all 7 fully rough rows count as calibration: 5 are its source, 2 take k_s from a fit to it. Registry: `constants/drafts/d90_rough_walls.json` |
+| B_s = 8.5 | imported from Nikuradse's sand pipes: one new constant, not fitted by us | all 13 roughness rows count as calibration (SPEC section 9); 5 are its source, 2 take k_s from a fit to it. Registry: `constants/drafts/d90_rough_walls.json` |
 
-Inputs per case: k_s, the zero plane, and the declaration that the wall is fully rough, made by the benchmark's row class (coordinator, 2026-12-22). k_s comes from
+Inputs per case: k_s, the zero plane, and the declaration that the wall is fully rough, made by the benchmark's row class `rough_wall` (SPEC section 9). k_s comes from
 measured drag, so **R9 is not met**. The third input is a **validity window: R4 and R10 are not met** until the transition has a form. The code refuses a rough wall that is
 not declared, and the row is "cannot run".
 
