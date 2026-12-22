@@ -34,7 +34,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 218.**
+**M so far: 273.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -80,6 +80,7 @@ already been touched by some version of our code (SPEC section 9).
 | 1 | 12-22 | a third form, stopped on paper (same page) | none | none | not run |
 | 4 | 12-22 | Kays's damping constant against the pressure gradient, on paper, no line ([page, section 13](https://github.com/gimbalzero/transition-research/blob/5022e976ff04cbb90115a23c7950589e541d24b8/reports/turbmom_ops/ideas/v2_low_re_damping.md)) | the same low-Re_τ channels and pipe | near-wall length | reading only: too strong, about twice the measured fall in the pipe at Re_b 5300 |
 | 20 | 12-22 | five ways to put roughness in (shift, slip, added length, changed damping, k-ω with Wilcox's condition) at the same ΔU⁺ ([page](https://github.com/gimbalzero/transition-research/blob/dd3d028/reports/turbmom_ops/b1d/screen_rough.md)) | models only, no flow data | friction, outer velocity | can't be told apart: largest gap 0.25, below the 0.3 floor; they differ near the wall only |
+| 55 | 12-22 | five transitional roughness laws, predictions for screen S-ROUGH-B, made and committed before its data ([plan](https://github.com/gimbalzero/transition-research/blob/123cde5/reports/turbmom_ops/b1d/screen_rough_plan.md)); 45 laws times cases, 10 variations of the inputs | rough channel, nine off-row cases; no flow data | ΔU⁺ | predictions only |
 
 ## Owed before version 1
 
