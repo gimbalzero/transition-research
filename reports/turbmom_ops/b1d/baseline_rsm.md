@@ -399,24 +399,35 @@ joined by Vinokur's two-sided tanh function, which is the old grid exactly when 
 on every grid to 25600. Nothing else changes (`src/turbmom/b1d_ssglrr_graded.py`). An "unconverged" on these rows means
 this iteration on this grid.
 
-**Off the rows** (CPQS definition, Re 4500, P 0.0041, lower wall 0.09). Judge: with the first start, the one-wall grid
-fails on all of 100 to 1600 cells at upper 0.003 and the two-wall grid converges from 200; at 0.007 it converges from
-400 against on none. Here (`turbmom_b1d_ssglrr_graded.log`, and `_residual.log` for the one-wall first start):
+**What existed when this was decided.** Results of these six rows from equal starts for the two walls were already in
+the run records (CPQS from the run at 7989db2b, Corenflos intermediate from the per-wall run), unopened. None had been
+solved from each wall's own start.
 
-| upper wall | grid, start | converged on |
-|---|---|---|
-| 0.003 | one-wall, first | none of 100 to 3200 |
-| 0.003 | two-wall, first and tenfold | all of 100 to 3200 |
-| 0.007 | two-wall, first | 800 to 3200 (none of 100 to 400) |
-| 0.007 | two-wall, tenfold | all |
+**Off the rows** (CPQS definition, Re 4500, P 0.0041, lower wall 0.09; `turbmom_b1d_ssglrr_graded.log`). Three grids:
+one-wall (graded by 0.09 at both walls), rms (by the rms of the two, as the 24-case run does; this is the "grid from both
+walls" of the judge's first finding, not the two-wall grid of this amendment) and two-wall. Grids of 100 to 3200 cells
+on which the first start converges (the tenfold start converges on all of them, on every grid tried):
 
-At every converged solve the largest scaled residual is at most 5.6e-9 and the held correction at most 1.2e-8 (a small
-shift alone cannot tell a false state; a large correction can). Where both grids converge they give the same Re_τ within
-7.7e-7 from 800 cells up (limit of step 2: 2e-4 and more).
+| upper wall | one-wall | rms | two-wall |
+|---|---|---|---|
+| 0.003 | none | 200 to 3200 | 100 to 3200 |
+| 0.007 | 400 to 3200 | 100 to 3200 | 800 to 3200 |
 
-**The 24-case run** grades both walls by the rms of the two starting values. Stronger over weaker wall: Couette-Poiseuille
-CP3 8.7 and CP2 3.1 (the stronger wall's first cell at y+ 0.56 and 0.54 in place of 0.4, the weaker wall far finer than
-needed); all other cases at most 1.9. Nothing is changed there.
+**The judge's case** (off the rows, Re 9000, wall ratio 0.08): the first start converges from 800 cells on the one-wall
+grid and fails on all of 100 to 3200 on the two-wall grid. So the two-wall grid is neutral, not a cure: it helps one case
+and hurts another. There is no second grid change, and an "unconverged" stands.
+
+At every converged solve of the log the largest scaled residual is at most 7.4e-9 and the held correction at most 1.2e-8
+(a small shift alone cannot tell a false state; a large correction can). From 800 cells up the one-wall and two-wall
+values agree within 7.7e-7 (limit of step 2: 2e-4 and more).
+
+**The weak wall.** In all six rows the weak wall's grid parameter sits at the floor of the rule (0.1, an almost uniform
+half), so that wall is finer than y+ 0.4: it is not graded exactly by its own value.
+
+**Two grid rules in one column.** The 24-case run grades both walls by the rms of the two starting values; these six rows
+grade each wall by its own. In the 24-case run stronger over weaker wall is 8.7 for Couette-Poiseuille CP3 and 3.1 for
+CP2 (the stronger wall's first cell at y+ 0.56 and 0.54 in place of 0.4, the weaker far finer than needed), at most 1.9
+elsewhere. The judge accepted it; it counts, and it is not rerun on a regraded grid later.
 
 ## 11. Further disclosure
 

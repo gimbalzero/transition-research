@@ -2,7 +2,7 @@
 
 Run:  python validation/turbmom_b1d_ssglrr_graded.py
 Couette-Poiseuille (CPQS definition), Re 4500, P 0.0041 (not a row); lower wall 0.09, upper 0.003 and 0.007; both
-starts; grids 100 to 3200 along the SPEC sequence. For each grid: status, Retau_fpg, the largest scaled residual
+starts; three grids: one-wall (graded by 0.09 at both walls), rms (by the rms of the two) and two-wall; grids 100 to 3200 along the SPEC sequence. For each grid: status, Retau_fpg, the largest scaled residual
 (turbmom_b1d_ssglrr_residual.terms), the held correction (b1d_ssglrr_rows.correction) and, at the end, the difference
 from the value on the one-wall grid (graded by 0.09 at both walls) from the tenfold start on the same number of cells.
 """
@@ -47,6 +47,10 @@ def main():
         for upper in (0.003, 0.007):
             case = dict(flow="cp_cpqs", Re=RE, P=P, utau=0.09, utau_walls=[0.09, upper])
             one = sequence(base, case, 10, "0.09/%g one-wall grid, start x10" % upper)
+            sequence(base, case, 1, "0.09/%g one-wall grid, start x1 " % upper)
+            rms = dict(case, utau=float(np.sqrt(0.5 * (0.09**2 + upper**2))))       # as the 24-case run grades
+            for factor in (1, 10):
+                sequence(base, rms, factor, "0.09/%g rms grid, start x%-2d" % (upper, factor))
             g = [m.stretch_for(0.09 * RE, n=200), m.stretch_for(upper * RE, n=200)]
             for factor in (1, 10):
                 two = sequence(base, dict(case, stretch_walls=g), factor,
