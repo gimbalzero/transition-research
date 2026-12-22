@@ -130,3 +130,13 @@ failing lines stay in the table. No S, width or length of a row case is printed,
 6. **Second code** (changed only by its own author agent): path used logged per k-omega case; a start seeded from SST is
    not one of SPEC's two starts and is reported apart; a step-count limit instead of the time limit; round-wake SST within
    25600 intervals, or why not.
+
+**Departure from item 1, found while building (stated before the second-round runs).** The extra local-value measure of
+Newton's change was tried and removed. At the fronts, nodes with `kap` about 4e-10 and `w` about 1e-5 of their maxima
+jitter as limiter switches flip, at local changes of 1e-5 to 1e-2; with the measure, the r = 0.6 and 0.9 k-omega cases
+could not converge although their residuals are small and the global change is below 1e-8. The stopping rule is now
+exactly the first round's. A guard against a turbulence field decaying to zero therefore rests on the laminar test, the
+two starts and the second code.
+
+Path as built: Newton from the present state; else a march (step capped or update under-relaxed in later stages, each
+going on from the one before) followed by Newton.
