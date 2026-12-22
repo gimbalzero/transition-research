@@ -166,3 +166,19 @@ With 64 points per control volume the source average is itself first order at a 
 `n = 400 * 2^(i/4)`, `i = 0..8` (four per octave, 400 to 1600). Pass limits as committed: error below 1e-3 at
 `n = 800` and order `log2(e400/e800) >= 1.8`. Printed beside, as information: the least-squares order over the nine
 grids. The earlier logs and their failing lines are kept.
+
+## Free shear, final solver change and final logs (committed before the change)
+SPEC section 4 step 3 on main (992d1e9): a check solve (level 0, ambient level, domain, tighter tolerance) that fails to
+iterate gives that grid no accepted pair; the whole procedure for that start repeats from level 0 on the next grid, up to
+a checked grid of 25600; a failed tighter solve leaves the grid's ordinary value as a possible coarse half. A start that
+fails step 3 by a moved value still gets its finer grids. Only named numerical failures (non-convergence, singular
+matrix, non-finite values) become a status; anything else ends the run. `newton_step`, `scaled_residual` are reset before
+every solve. Path only: a repeated pass (base grid above 400) uses a march budget scaled by `400/n` per stage, at least
+1000 steps; a first pass, and every solve of a case without a failed check, is unchanged bit for bit (checked against
+c6b4cb21). The 1e-6 step limit stays; "finer grid failed" may be a needless refusal (judge, finding 4).
+
+**Final logs**, each with the solver files' sha256 in line 1: spec (step and scaled residual of every accepted solve),
+compare (mixing layers at r = 0.05, 0.15, 0.3, 0.45, 0.55, 0.65, 0.75, 0.85, both sides of each scored r where the range
+allows), off-row, exact, the manufactured logs, and `serr`: the error in S on the manufactured k-omega jets, plane wake
+and mixing r = 0 (partial, high; SST high on the plane wake), source over 4096 points, `n = 400 * 2^(k/6)`, `k = 0..18`;
+printed: the worst error in each octave and the order of S.
