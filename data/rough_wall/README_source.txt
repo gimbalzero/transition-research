@@ -19,6 +19,10 @@ ROUGH-WALL DATA (Result 39, validation/turbmom_rough_wall.py)
    Known caveats: OCR (rows checked as above); Nikuradse's u_b/U_max gives (U_max-u_b)/v* = 3.75,
             below modern smooth-pipe DNS (4.4-4.8), already for his hydraulically smooth rows.
 
+1b. nikuradse_scan_quadratic.dat
+   Rows of tables 3-7 with log10(v*k/nu) > 1.83, read by eye from images of the same scan (2026-12-22, once), to check
+   file 1: validation/turbmom_b1d_nikuradse_scan.py lists the wrong recognised values. File 1 is unchanged.
+
 2. yang2022_G24_profiles.dat
    Source:  J. Yang, A. Stroh, D. Chung, P. Forooghi (2022) "Direct numerical simulation-based
             characterization of pseudo-random roughness in minimal channels", J. Fluid Mech. 941, A47,

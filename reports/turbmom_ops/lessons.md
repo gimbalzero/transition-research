@@ -68,4 +68,8 @@ comparison case per flow had passed; the judge's sweep against the second code f
   second code must start from the governing equations, never from the page it is meant to check.
 - A question whose inputs are already committed is answered in the main session, not by a helper.
 - Stop at the decisive answer, once it is converged.
+- Never put a score in a commit title: `git log` showed run 1's pass counts to a judge and a helper who were kept from the scores.
+- Values read by text recognition are checked against the scan by eye, twice and independently, before they become a target or a
+  scatter: 12 of 133 of Nikuradse's fully rough values were wrong, and 18 were missing.
+- After an edit to the derivations file, diff it against main: a rewrite once landed in another, already judged entry.
 - Take timestamps from `date -u`, never from memory.

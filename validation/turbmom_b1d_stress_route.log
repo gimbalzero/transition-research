@@ -1,0 +1,104 @@
+== channel: U_b+ ~ tau_w^-1/2 ==
+  channel.Ub.Re186                                    -0.21%  limit 0.85% (b) -> 0.85%        others  -0.32 to  -0.02%  points 31
+  channel.Ub.Re547                                    +0.05%  limit 0.95% (b) -> 0.95%        others  -0.03 to  +0.16%  points 83
+  channel.Ub.Re934                                    -0.00%  limit 0.50% (floor) -> 0.50%        others  -0.05 to  +0.21%  points 124
+  channel.Ub.Re2004                                   +0.04%  limit 1.00% (b) -> 1.00%        others  -0.00 to  +0.30%  points 224
+  channel.Ub.Re4179                                   -0.21%  limit 0.79% (b) -> 0.79%        others  -0.28 to  -0.14%  points 389
+  centres are integrals of these profiles (same file)
+
+== open channel: U_b+ ~ tau_w^-1/2 ==
+  open_channel.Ub.Re181                               -0.04%  limit 0.52% (b) -> 0.52%        others  -0.07 to  -0.02%  points 32
+      same run: open_channel.Ub.Re181: U_b+ of the profile 15.771, centre 15.774, flowprop 15.774
+  open_channel.Ub.Re541                               -0.02%  limit 1.17% (b) -> 1.17%        others  -0.05 to  -0.01%  points 65
+      same run: open_channel.Ub.Re541: U_b+ of the profile 18.498, centre 18.499, flowprop 18.499
+  open_channel.Ub.Re994                               -0.18%  limit 0.95% (b) -> 0.95%        others  -0.18 to  -0.17%  points 100
+      same run: open_channel.Ub.Re994: U_b+ of the profile 20.111, centre 20.111, flowprop 20.252
+  open_channel.Ub.Re1996                              +0.06%  limit 0.86% (b) -> 0.86%        others  +0.02 to  +0.23%  points 172
+      same run: open_channel.Ub.Re1996: U_b+ of the profile 21.838, centre 21.871, flowprop 21.871
+  open_channel.Ub.Re3009                              +0.08%  limit 0.30% (a) -> 0.30%        others  +0.08 to  +0.10%  points 237
+      same run: open_channel.Ub.Re3009: U_b+ of the profile 22.798, centre 22.799, flowprop 22.799
+  open_channel.Ub.Re6010                              -0.13%  limit 0.30% (a) -> 0.30%        others  -0.21 to  -0.08%  points 407
+      same run: open_channel.Ub.Re6010: U_b+ of the profile 24.625, centre 24.625, flowprop 24.625
+
+== plane Couette: C_f ~ tau_w ==
+  [coue171.dat]
+  couette.Cf.Re170                                    -0.02%  limit 1.00% (floor) -> 1.00%        others  -0.03 to  +0.01%  points 68
+  [coue260.dat]
+  couette.Cf.Re258                                    -0.13%  limit 1.00% (floor) -> 1.00%        others  -0.16 to  -0.09%  points 68
+  [coue986.dat]
+  couette.Cf.Re989                                    -0.19%  limit 1.00% (floor) -> 1.00%        others  -0.26 to  -0.16%  points 136
+  [Cou1000.16pi.avg.txt]
+  couette.Cf.Re1033                                   +0.11%  limit 1.00% (floor) -> 1.00%        others  +0.08 to  +0.21%  points 134
+  [Cou2000.16pi.avg.txt]
+  couette.Cf.Re1975                                   +0.20%  limit 1.00% (floor) -> 1.00%        others  +0.09 to  +0.40%  points 224
+  [Lee & Moser 100 pi box, the run of this row's centre]
+  couette.Cf.Re509                                    -0.00%  limit 1.00% (floor) -> 1.00%        others  -0.02 to  +0.00%  points 81
+  centres come from these profiles (same files)
+
+== Couette-Poiseuille CPQS: Re_tau of the friction wall ~ tau_w^1/2 ==
+  cp_cpqs.Retau_fpg.C3000a                            +0.06%  limit 0.50% (floor) -> 0.50%        others  +0.04 to  +0.07%  points 151
+      same run: cp_cpqs.Retau_fpg.C3000a: wall slope of this file gives Re_tau 281.38, centre 281.38
+  cp_cpqs.Retau_fpg.C6000a                            +0.06%  limit 0.50% (floor) -> 0.50%        others  +0.03 to  +0.13%  points 151
+      same run: cp_cpqs.Retau_fpg.C6000a: wall slope of this file gives Re_tau 525.70, centre 525.70
+  cp_cpqs.Retau_fpg.C6000b                            +0.12%  limit 0.50% (floor) -> 0.50%        others  +0.03 to  +0.27%  points 151
+      same run: cp_cpqs.Retau_fpg.C6000b: wall slope of this file gives Re_tau 532.10, centre 532.10
+  cp_cpqs.Retau_fpg.C12000a                           +0.08%  limit 0.50% (floor) -> 0.50%        others  +0.04 to  +0.13%  points 227
+      same run: cp_cpqs.Retau_fpg.C12000a: wall slope of this file gives Re_tau 979.33, centre 979.33
+  cp_cpqs.Retau_fpg.C12000b                           +0.11%  limit 0.50% (floor) -> 0.50%        others  +0.01 to  +0.27%  points 151
+      same run: cp_cpqs.Retau_fpg.C12000b: wall slope of this file gives Re_tau 997.61, centre 997.61
+
+== curved channel: tau = a + b / r^2, C_f = 2 tau_w / U_b^2 ==
+  curved_channel.Cf_convex.R3.Re87000                 +7.26%  limit 1.00% (floor) -> 7.26% WIDER  others  +3.83 to +13.67%  points 322
+  curved_channel.Cf_concave.R3.Re87000                -1.17%  limit 1.00% (floor) -> 1.17% WIDER  others  -3.93 to  -0.28%  points 322
+      same run: R3: bulk mean of this file's U 0.99875 (set 1); its wall slopes agree with the centres within 0.03% (turbmom_b1d_targets.log); no averaging time is printed for U or for the stress
+  curved_channel.Cf_convex.R6.Re87000                 +0.99%  limit 1.00% (floor) -> 1.00%        others  +0.46 to  +1.77%  points 322
+  curved_channel.Cf_concave.R6.Re87000                -0.30%  limit 1.00% (floor) -> 1.00%        others  -0.91 to  -0.14%  points 322
+      same run: R6: bulk mean of this file's U 0.99831 (set 1); its wall slopes agree with the centres within 0.03% (turbmom_b1d_targets.log); no averaging time is printed for U or for the stress
+  curved_channel.Cf_convex.R10.Re87000                +2.90%  limit 1.00% (floor) -> 2.90% WIDER  others  +1.39 to  +5.39%  points 322
+  curved_channel.Cf_concave.R10.Re87000               -1.02%  limit 1.00% (floor) -> 1.02% WIDER  others  -3.01 to  -0.45%  points 322
+      same run: R10: bulk mean of this file's U 0.99863 (set 1); its wall slopes agree with the centres within 0.03% (turbmom_b1d_targets.log); no averaging time is printed for U or for the stress
+  curved_channel.Cf_convex.R20.Re87000                +3.24%  limit 1.00% (floor) -> 3.24% WIDER  others  +1.44 to  +5.72%  points 322
+  curved_channel.Cf_concave.R20.Re87000               -0.35%  limit 1.00% (floor) -> 1.00%        others  -3.27 to  +0.55%  points 322
+      same run: R20: bulk mean of this file's U 0.99924 (set 1); its wall slopes agree with the centres within 0.03% (turbmom_b1d_targets.log); no averaging time is printed for U or for the stress
+  curved_channel.Cf_convex.R40.5.Re87000              +2.67%  limit 1.00% (floor) -> 2.67% WIDER  others  +0.85 to  +4.96%  points 322
+  curved_channel.Cf_concave.R40.5.Re87000             -0.08%  limit 1.00% (floor) -> 1.00%        others  -3.42 to  +0.78%  points 322
+      same run: R40.5: bulk mean of this file's U 0.99965 (set 1); its wall slopes agree with the centres within 0.03% (turbmom_b1d_targets.log); no averaging time is printed for U or for the stress
+
+== supersonic channel (tau = a + b y) and pipe (tau = a r): C_f ~ tau_w ==
+  compressible_channel.Cf.CH15A                       +1.63%  limit 1.00% (floor) -> 1.63% WIDER  others  +0.72 to  +2.06%  points 43
+  compressible_channel.Cf.CH15B                       +0.67%  limit 1.00% (floor) -> 1.00%        others  +0.58 to  +0.78%  points 92
+  compressible_channel.Cf.CH15C                       -0.39%  limit 1.00% (floor) -> 1.00%        others  -0.56 to  -0.27%  points 187
+  compressible_channel.Cf.CH3                         +3.81%  limit 2.34% (c) -> 3.81% WIDER  others  +2.99 to  +4.26%  points 92
+  compressible_pipe.Cf.P15A                           +0.64%  limit 1.00% (floor) -> 1.00%        others  +0.29 to  +0.68%  points 45
+      first version (a r + b / r): +0.68%
+  compressible_pipe.Cf.P15B                           -0.01%  limit 1.00% (floor) -> 1.00%        others  -0.19 to  +0.11%  points 87
+      first version (a r + b / r): +0.02%
+  compressible_pipe.Cf.P15C                           +0.01%  limit 1.00% (floor) -> 1.00%        others  +0.01 to  +0.08%  points 174
+      first version (a r + b / r): +0.01%
+  channel and pipe centres come from, or are reproduced by, these profiles (turbmom_b1d_targets.log)
+
+== rotating pipe: tau = a r, lambda ~ tau_w ==
+  rotating_pipe.lambda.Re0_3020.16.N0.25.case31       -0.12%  limit 1.00% (floor) -> 1.00%        others  -0.90 to  +0.02%  points 232
+      first version (a r + b / r): +0.02%
+      same run: rotating_pipe.lambda.Re0_3020.16.N0.25.case31: U_b+ of the profile 23.578, Re_b/(2 Re_tau) of the summary 23.578
+  rotating_pipe.lambda.Re0_3020.16.N0.5.case32        -0.10%  limit 1.00% (floor) -> 1.00%        others  -0.18 to  -0.06%  points 232
+      first version (a r + b / r): -0.05%
+      same run: rotating_pipe.lambda.Re0_3020.16.N0.5.case32: U_b+ of the profile 25.712, Re_b/(2 Re_tau) of the summary 25.713
+  rotating_pipe.lambda.Re0_3020.16.N1.case33          -1.23%  limit 1.08% (a_partial) -> 1.23% WIDER  others  -2.56 to  -1.00%  points 232
+      first version (a r + b / r): -1.01%
+      same run: rotating_pipe.lambda.Re0_3020.16.N1.case33: U_b+ of the profile 29.228, Re_b/(2 Re_tau) of the summary 29.228
+  rotating_pipe.lambda.Re0_3020.16.N2.case34          -1.15%  limit 1.00% (floor) -> 1.15% WIDER  others  -2.58 to  -0.91%  points 232
+      first version (a r + b / r): -0.90%
+      same run: rotating_pipe.lambda.Re0_3020.16.N2.case34: U_b+ of the profile 35.317, Re_b/(2 Re_tau) of the summary 35.318
+  rotating_pipe.lambda.Re0_3020.16.N4.case35          -4.05%  limit 1.46% (a_partial) -> 4.05% WIDER  others  -9.25 to  -3.17%  points 232
+      first version (a r + b / r): -3.31%
+      same run: rotating_pipe.lambda.Re0_3020.16.N4.case35: U_b+ of the profile 39.131, Re_b/(2 Re_tau) of the summary 39.132
+
+== rows with no committed profile: no route here, which is not a confirmation of their limit ==
+  annulus_axial: 12 rows
+  cp_cheng: 2 rows
+  rotating_channel: 12 rows
+  rough_channel: 2 rows
+  rough_pipe: 5 rows
+  sink_flow: 6 rows
+  superpipe: 6 rows
