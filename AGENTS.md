@@ -88,8 +88,8 @@ These keep the results believable. They bind every session, and speed is never a
 
 - The coordinator, judge and referee run on the current Opus; all other subagents and all sessions on the current Sonnet. The coordinator
   may start a helper (layer 2) on the current Opus where it finds the problem hard enough, and records the reason with the task; layers 3
-  and 4 always run on the current Sonnet. Older versions are not used. Any other use of Opus needs the owner's yes for that task. At most
-  three helper sessions (layer 2) at once, paused ones included.
+  and 4 always run on the current Sonnet. Older versions are not used. Any other use of Opus needs the owner's yes for that task. The
+  coordinator starts as many sessions as the work needs (owner, 2026-12-22) and archives those that are done.
 - **Every session has its own machine** (owner, 2026-12-22): its own cores (4), memory and disk. Sessions do not slow each other down, so
   independent jobs go to separate sessions, one job and one branch each, and start at once. Only what runs inside one session, its subagents
   included, shares that machine: plan cores there. Sessions share no files; they exchange work through pushed branches.
