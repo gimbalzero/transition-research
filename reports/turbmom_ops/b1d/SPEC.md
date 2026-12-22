@@ -2,7 +2,7 @@
 
 **Status: all 119 scored rows are FROZEN WITH LIMITS, 2026-12-21**: 108 wall-bounded rows
 (`../judge/b1d_spec_draft4_gate.md`), 5 free-shear rows and 6 transitional-roughness rows
-(`../judge/b1d_f7_f5t_gate.md`; one input corrected and four wordings and five solver details settled after the freeze, section 12). The limits are in section 13. No model has been scored.
+(`../judge/b1d_f7_f5t_gate.md`; one input corrected and four wordings and five solver details settled, and two sink-flow bands and four sink-flow centres amended, after the freeze, section 12). The limits are in section 13. No model has been scored.
 
 This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
 to run it, and no 2-D or 3-D result can change a score in it. It governs; `../benchmark_1d_design.md` keeps
@@ -161,8 +161,10 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
     With one independent reference that puts the reference outside the band by construction, so the judge ruled for the
     largest difference. Where the centre is the mid-range, as design section 4.1 sets for spreading rates, the two are
     the same.) A value that can only be read off a printed figure may widen a band but does not take it below the floor.
-  - **c. The source against itself, w_c**, below. A second route that rests on a number printed to few digits counts only
-    beyond that number's rounding (added 2026-12-22 for the sink flow; it touches no other row).
+  - **c. The source against itself, w_c**, below. For H of the sink flow at K 1.5e-6 only, the second route is the
+    text's β = −0.58, and it counts beyond the rounding of those two digits (owner, 2026-12-22). This is an exception, not
+    a rule: the Couette-Poiseuille KKH force balance also rests on rounded numbers and is taken at its printed digits. Those
+    numbers are inputs of the run, so their rounding makes the target less certain, not the source more consistent.
   - **Spreading rates.** The centre is the mid-range of all admitted realisations, several from one group included, and
     w_ii is half their range. Routes are those printed by `validation/turbmom_b1d_targets_f7f5t.py`. A file whose quantity
     or unit is not identified by its source, its database or a committed README is not a route. Jet routes are averaged
@@ -312,13 +314,13 @@ sink flow; the judge audits them before the first score.
 | identity between columns of one file | 5: rotating pipe (the judge also integrated the profiles: within 0.005%) |
 | wall slope only, which does not test the scored number | 11: channel 5, Couette 6 |
 | read against a different definition | 2: rough channel ΔU⁺ |
-| none; the source gives one number | 25: annulus 12, Corenflos 5, Cheng 2, sink flow 6 (for H at K 1.5e-6 and 2.5e-6 the judge found second routes in the source; the velocity figures agree with the corrected centres within 0.9%; `bands_notes.md`) |
+| none; the source gives one number | 25: annulus 12, Corenflos 5, Cheng 2, sink flow 6 (for H at K 1.5e-6 and 2.5e-6 the judge found second routes in the source; the velocity figures agree with the corrected centres within 1.0%; they stay in this count because no committed script computes them; `bands_notes.md`) |
 
    The last three lines stand on the transcription alone and are marked so in every table. The open channel row at Re_τ 994
    and the supersonic channel centres are themselves profile integrals; for the supersonic ones the second route is the total
    stress.
 
-## 12. Targets corrected on 2026-12-21
+## 12. Corrections and amendments (2026-12-21 and 2026-12-22)
 Found by the 1-D solver helper, the judge and the targets check, before any model was scored under this page.
 
 | Rows | Was | Now | Why |
@@ -336,7 +338,7 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Wording of section 4, 4 places (after the freeze, before any row was scored; owner's approval) | which start is scored, whether a status is per row or per case, what the ΔU⁺ limit covers, and what 25600 counts were open | first start, finest grid; per row; smooth, rough and difference, all eight rows; intervals, the finest grid | the scoring script's gate found that each could move a row (`../judge/b1d_scorer_gate1.md`, `b1d_scorer_gate2.md`). No centre, band or input changed. Two details came with it: the starting grid must reach 25600 by doubling, and the order of statuses when the smooth and rough solves fail differently (a label only: each counts as fail) |
 | Five solver details, section 4 (2026-12-22, after the freeze, before any row was scored; owner's approval) | not stated | original S-A form for supersonic flow; keep doubling after a failed coarse grid; no k diffusion or 2/3 ρk term in the supersonic mean-flow equations; ω floor 10⁻⁷ U_e/L in the sink flow; doubled sink domain started from the first | the judge's solver audit (`../judge/b1d_solver_wall_gate1.md`, finding 9). The density-weighted S-A form gives C_f 0.6 to 1.3% lower; the energy terms move it by 0.1% or less; a second code without the floor agrees within 0.01% in the cases tried (all off-row). No centre, band or input changed |
 | Sink flow at K 2.5e-6, 2 (band) (2026-12-22, after the freeze, before any row was scored; owner's approval) | Re_θ 3%, H 1% | Re_θ 17.9%, H 1.3% | part b had been left empty although the source's own figures 1 and 2 plot the independent experiment of Jones & Launder (1972) at the same K. At K 1.5e-6 it lies 1.5% and 0.7% from the DNS, inside the floors, which stay. How it was found, and what had been seen: `bands_notes.md`. No centre or input changed |
-| Sink flow, 4 (centre) (2026-12-22, after the freeze, before any row was scored; owner's approval) | Re_θ at K 2.75e-6: 393; H at K 1.5, 2.5, 2.75e-6: 1.435, 1.544, 1.553 | 385; 1.419, 1.530, 1.540 | our reading of the source's figures 1 and 2 was 1 to 2% high. The new values are the judge's (`../judge/b1d_sink_bands_gate.md`, item 6). The limits stay at 3%, 1%, 1.3% and 1%: at K 1.5e-6 the text's β = −0.58 is 0.7% from the new H once its rounding is allowed for, below the floor (2.7% if the digits were exact). The known results on these rows, S-A's published H of 1.35 and Result 86, fail before and after. Result 86 keeps the old values |
+| Sink flow, 4 (centre) (2026-12-22, after the freeze, before any row was scored; owner's approval) | Re_θ at K 2.75e-6: 393; H at K 1.5, 2.5, 2.75e-6: 1.435, 1.544, 1.553 | 385; 1.419, 1.530, 1.540 | our reading of the source's figures 1 and 2 was 1 to 2% high. The new values are the judge's (`../judge/b1d_sink_bands_gate.md`, item 6). The limits stay at 3%, 1%, 1.3% and 1%: at K 1.5e-6 the text's β = −0.58 is 0.7% from the new H once its rounding is allowed for, below the floor (2.7% if the digits were exact). The known results on these rows, S-A's published H of 1.35 and Result 86, fail before and after. In H the change moves S-A closer (−5.9% to −4.9%) and our own rules further away (by about 1 point); in Re_θ at K 2.75e-6 it moves our own rules closer (−14.2% to −12.5%). A second judge, reading the figures before seeing these values, confirms them within 0.001 in H (`../judge/b1d_sink_centres_gate.md`). Result 86 keeps the old values |
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.

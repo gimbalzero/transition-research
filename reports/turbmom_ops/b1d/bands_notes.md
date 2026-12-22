@@ -2,7 +2,7 @@
 
 ## Result of the rule
 108 rows: band set by the source (a) 6, by a partial figure 2, by independent sources (b) 16, by the source against
-itself (c) 4, by the present floor 80. 18 rows have an independent source.
+itself (c) 4, by the present floor 80. 18 rows have an independent source. (Since 2026-12-22: b 18, floor 78, 22 rows.)
 c is the row's own w_c, unrounded, computed in `tools/b1d_rows.py` for the four rows where it can set the band. For every
 other row `validation/turbmom_b1d_targets.py` checks that no second route differs by more than the band.
 The rough-channel window lines there are labelled "reading only" (another definition) and are not counted.
@@ -127,12 +127,24 @@ large as the band can decide a row.
 | H, K 2.75e-6 | 1.553 | 1.540 ± 0.005 | - | - |
 
 The text's beta = -0.58 at K 1.5e-6 gives H 1.381, anywhere from 1.353 to 1.410 once its rounding is allowed for. Part c would
-be 2.7% from the printed digits and 0.6% allowing for the rounding; SPEC did not say which.
+be 2.7% from the printed digits and 0.7% allowing for the rounding; SPEC did not say which.
 
 **Decision (owner, 2026-12-22):** the judge's readings are the centres, 385, 1.419, 1.530 and 1.540, and the rounding of beta is
 allowed for, so the 1% floor stands at K 1.5e-6. They are in `data/sink_flow_spalart1986/targets_b1d.csv`; `targets.csv` keeps the
 values Result 86 was run against. Known results on these rows fail before and after: S-A's published H of 1.35 at K 1.5e-6
 (-5.9%, now -4.9%) and Result 86.
+
+| Result 86 (principle / option set) | Old error | New error |
+|---|---|---|
+| H, K 1.5e-6 | +10.1 / +10.8% | +11.3 / +12.1% |
+| H, K 2.5e-6 | +9.9 / +11.7% | +10.9 / +12.7% |
+| H, K 2.75e-6 | +10.6 / +13.4% | +11.5 / +14.4% |
+| Re_theta, K 2.75e-6 | -14.2 / -17.0% | -12.5 / -15.3% |
+
+**Second judge (`../judge/b1d_sink_centres_gate.md`): FROZEN WITH LIMITS, the six sink rows may be scored.** Its blind reading: 385 ± 4,
+1.420, 1.531 and 1.540 (± 0.005). Figure 3 gives H 1.425 and 1.537, figure 4 1.408 and 1.514. It also found that the rounding
+sentence first written into SPEC section 5 would have changed three Couette-Poiseuille KKH bands (0.9%, 8.4%, 15.4%). The
+sentence is now limited to the one sink-flow row the owner approved; the KKH bands stand.
 
 ## Independent sources looked for in the second pass
 
