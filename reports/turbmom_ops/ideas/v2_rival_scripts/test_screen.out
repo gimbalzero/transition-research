@@ -1,0 +1,17 @@
+== part 1
+plane shear, equal: converged at age 21; largest change on doubling 1.9e-08 of the trace
+plane shear, along: converged at age 60; largest change on doubling 0.0e+00 of the trace
+agreement rule: True True True
+wording: L 1.000 1.000 1.000 1.000 holds | L 1.000 1.000 1.000 1.100 NO VERDICT (grids or ages differ)
+== part 2
+fast growth, equal: no verdict (average not converged with age)
+fast growth, along: no verdict (average not converged with age)
+== part 3
+equal: no rotation against itself, pipe and channel axes: (np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)) (np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)); |tz/rz| 1.5e-17 |rt/rz| 3.7e-17
+equal: made-up gradient, age 21: 0.8430 0.8430 0.8434 0.8434 | 0.3415 0.3415 0.3411 0.3411 | 0.1357 0.1357 0.1357 0.1357
+along: no rotation against itself, pipe and channel axes: (np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)) (np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)); |tz/rz| 1.2e-18 |rt/rz| 2.3e-17
+along: made-up gradient, age 60: 0.8139 0.8139 0.8136 0.8136 | 0.3689 0.3689 0.3689 0.3689 | 0.3085 0.3085 0.3085 0.3085
+== part 4
+along, plane shear S T 1, step 0.04: -rz/k 0.2571 rr/k 0.4788
+along, plane shear S T 1, step 0.02: -rz/k 0.2600 rr/k 0.4770
+along, plane shear S T 1, step 0.01: -rz/k 0.2614 rr/k 0.4762

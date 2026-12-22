@@ -1,5 +1,6 @@
 """Screen S-RENEW (../v2_rival.md, section 4). NOT RUN: it needs the coordinator's go and a line in the register.
 The lines are in the page. Only this file reads flow data; checks.py and ceiling.py do not.
+Averages over age run until converged and are then doubled; anything else is "no verdict".
 Usage: python screen_renewal.py --run"""
 import sys
 from pathlib import Path
@@ -11,16 +12,56 @@ ROOT = HERE.parents[3]
 CONTROL = 0.38                                     # equal lives, T / (k/eps) as in the earlier linear screen
 
 
-def model(St, T, law, res=(24, 32)):
-    """St = (U', s, Omega) times k/eps, T in units of k/eps. Returns the stress."""
-    f = life_along if law == "along" else life
-    R = f(T, *mean_flow(*St), *grid([0, St[1], St[0]], *res))
-    return R if law == "along" else R[0]
+GRIDS = ((24, 32), (40, 48))
+FIRST, STEPS, TOL = {"along": 40.0, "equal": 14.0}, {"along": 4, "equal": 9}, 1e-3
+MEMORY = 6e9                                       # bytes; a longer history than this counts as not converged
+
+
+class NoVerdict(Exception):
+    """A non-finite or unconverged average. Never a pass and never a fail."""
+
+
+def at_age(St, T, law, res, age):
+    """Stress with ages up to `age` (shear times for along, lives for equal)."""
+    G, Om = mean_flow(*St)
+    K, W = grid([0, St[1], St[0]], *res)
+    try:
+        with np.errstate(all="ignore"):
+            if law == "along":
+                S = np.sqrt((G**2).sum())
+                if age / S * max(S, 2 * abs(St[2])) / 0.04 * len(W) * 96 > MEMORY:
+                    raise NoVerdict("history too long")
+                R = life_along(T, G, Om, K, W, span=age)
+            else:
+                R = life(T, G, Om, K, W, lives=age)[0]
+    except RuntimeError as e:
+        raise NoVerdict(str(e))
+    if not np.isfinite(R).all():
+        raise NoVerdict("non-finite")
+    return R
+
+
+def model(St, T, law, res=GRIDS[0]):
+    """St = (U', s, Omega) times k/eps, T in units of k/eps. The oldest age grows by 1.5 until every stress changes by
+    less than TOL of its normal stresses. Returns the stress there, the stress at twice that age, and the age."""
+    age, old = FIRST[law], None
+    for _ in range(STEPS[law]):
+        R = at_age(St, T, law, res, age)
+        d = np.sqrt(np.diag(R))
+        if old is not None and (np.abs(R - old) < TOL * np.outer(d, d)).all():
+            return R, at_age(St, T, law, res, 2 * age), age
+        age, old = 1.5 * age, R
+    raise NoVerdict("average not converged with age")
+
+
+def same(v, line=0.0):
+    """Agreement within 2% of the larger of the value and its line, over grids and ages."""
+    return max(v) - min(v) <= 0.02 * max(max(v), line)
 
 
 def calibrate(S):
     """The one number of the along-k law, on the flow without rotation: the shortest life with P = eps."""
-    miss = lambda T: abs(model((S, 0.0, 0.0), T, "along")[0, 2]) * S - 1
+    miss = lambda T: abs(model((S, 0.0, 0.0), T, "along")[0][0, 2]) * S - 1
     lo, hi = 0.3 / S, 1.3 / S
     if not miss(lo) < 0 < miss(hi):
         return None
@@ -63,31 +104,63 @@ def plane():
     return (0.0, float(np.median(Stau[m])), 0.0), float(np.median((uv / (v * v * Stau))[m]))
 
 
+def ratios(St, S0, T, law, i):
+    """Efficiency over its value without rotation, |tz/rz| and |rt/rz|, for both grids at the converged and doubled age."""
+    out, ages = [], []
+    for res in GRIDS:
+        a, b = model(St, T, law, res), model(S0, T, law, res)
+        ages += [a[2], b[2]]
+        for R, R0 in zip(a[:2], b[:2]):
+            out.append((efficiency(R, i, St[2 - i]) / efficiency(R0, i, S0[2 - i]), abs(R[1, 2] / R[0, 2]) if i == 2 else 0,
+                        abs(R[0, 1] / R[0, 2]) if i == 2 else 0))
+    return list(zip(*out)), max(ages)
+
+
+def show(name, v, line, good):
+    """Verdict at one point. Values in the order: coarse, coarse doubled age, fine, fine doubled age."""
+    word = "NO VERDICT (grids or ages differ)" if not same(v, line) else "holds" if good(v[-1]) else "fails"
+    return f"{name} " + " ".join(f"{x:.3f}" for x in v) + f" {word}"
+
+
 def main():
     for law in ("along", "equal"):
         print(f"== lives: {law}")
         for Re in (500, 1140, 2000):
             S0, d0 = pipe(Re, "0")
-            T = calibrate(abs(S0[0])) if law == "along" else CONTROL
+            try:
+                T = calibrate(abs(S0[0])) if law == "along" else CONTROL
+            except NoVerdict as e:
+                print(f"pipe {Re}: NO VERDICT ({e}) at N 0")
+                continue
             print(f"pipe {Re}: S k/eps at N 0 {abs(S0[0]):.3f}, T/(k/eps) {T}")
             if T is None:
                 continue
             for N in ("0.25", "0.5", "1", "2", "4"):
                 St, d = pipe(Re, N)
-                f = []
-                for res in ((24, 32), (40, 48)):
-                    R = model(St, T, law, res)
-                    f.append(efficiency(R, 2, St[0]) / efficiency(model(S0, T, law, res), 2, S0[0]))
-                print(f"   N {N}: L1 model {f[0]:.3f} {f[1]:.3f} data {d/d0:.3f} ratio {f[1]*d0/d:.2f} | "
-                      f"L2 |tz/rz| {abs(R[1,2]/R[0,2]):.3f} | L3 |rt/rz| {abs(R[0,1]/R[0,2]):.3f}", flush=True)
+                try:
+                    (F, tz, rt), age = ratios(St, S0, T, law, 2)
+                except NoVerdict as e:
+                    print(f"   N {N}: NO VERDICT ({e})", flush=True)
+                    continue
+                q = [f * d0 / d for f in F]
+                print(f"   N {N}: data {d/d0:.3f}, age {age:.0f} | " + show("L1 model/data", q, 0, lambda x: 0.74 <= x <= 1.35) + " | "
+                      + show("L2", tz, 0.5, lambda x: x <= 0.5) + " | " + show("L3", rt, 0.15, lambda x: x <= 0.15), flush=True)
         S0, d0 = plane()
-        T = calibrate(S0[1]) if law == "along" else CONTROL
+        try:
+            T = calibrate(S0[1]) if law == "along" else CONTROL
+        except NoVerdict as e:
+            print(f"plane: NO VERDICT ({e})")
+            continue
         print(f"plane: S k/eps {S0[1]:.3f}, T/(k/eps) {T}")
         for name, Rc in (("R40", 40.5), ("R20", 20.0)) if T else ():
             St, d = convex(name, Rc)
-            f = [efficiency(model(St, T, law, r), 1, St[1]) / efficiency(model(S0, T, law, r), 1, S0[1])
-                 for r in ((24, 32), (40, 48))]
-            print(f"   convex {Rc}: L4 model {f[0]:.3f} {f[1]:.3f} data {d/d0:.3f} ratio {f[1]*d0/d:.2f}", flush=True)
+            try:
+                (F, _, _), age = ratios(St, S0, T, law, 1)
+            except NoVerdict as e:
+                print(f"   convex {Rc}: NO VERDICT ({e})", flush=True)
+                continue
+            print(f"   convex {Rc}: data {d/d0:.3f}, age {age:.0f} | "
+                  + show("L4 model/data", [f * d0 / d for f in F], 0, lambda x: 0.8 <= x <= 1.25), flush=True)
 
 
 if __name__ == "__main__":

@@ -47,6 +47,8 @@ test of that. S-V2-1 needed 27 to 137 lives without swirl shear and 12 to 18 at 
 
 ## 4. The one assumption I think is broken
 
+**Superseded the same day:** [v2_coherence.md](v2_coherence.md) finds that the triad closure does not support this section, and withdraws its two-time test. The text is kept as written.
+
 **That an eddy's coherence time is a fixed multiple of `k/ε` under rotation.** I wrote it as A3; both lines and both screens use it. It merges two clocks:
 
 - *coherence*: how long an eddy follows the linear equations before others scramble it;

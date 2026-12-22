@@ -47,6 +47,15 @@ wavevector, `n = k/|k|`; `R` the Reynolds stress. A curved or rotating channel i
 > **An eddy obeys the exact linear equations of the mean flow until its life ends. Its life is ended by the velocities along its own wavevector.
 > Its energy is then handed, isotropically, to eddies of its own size and smaller.**
 
+**Its record in this repository** (added 2026-12-22; the first version of this page cited only the passes). In local form N is the law of LOOP4, LOOP11 and LOOP12.
+
+| Test | Outcome | What it means for N |
+|---|---|---|
+| LOOP12, S-bend, blind | pass | mild curvature of both signs |
+| LOOP11, curved shear, not blind | 5 of 6 cases within limits; frozen verdict FAIL on a grid check | the same |
+| LOOP11 case E, strongest stabilising curvature | **fails**: shear stress 51% too low | N over-suppresses where the layer is strongly stabilised; a threat to L4 and to the convex wall |
+| HOM12b/d, contraction with rotation, blind, rate tied to dissipation | **fails**: rotation effect three times too large | N's nonlinear part (A2, A3 or the direction law) is wrong there, and the test can't say which. The strongest evidence against N |
+
 In local form the ending rate is `(3 n·R·n / R_ii) / T`: E2 with one time `T`. Four assumptions, each able to fail:
 
 | | Assumption | Supported by | Threatened by |
@@ -113,7 +122,7 @@ the eddies' direction, not for lack of a constant. A scalar elongation factor is
 | Part | Name in the literature |
 |---|---|
 | eddies as particles with a direction, randomised by the nonlinear part | particle representation and structure-based models (Kassinos & Reynolds) |
-| rate from `k·R·k` | direct-interaction and Lagrangian closures; used here as LOOP4 and LOOP11-12, where a blind S-bend test passed |
+| rate from `k·R·k` | direct-interaction and Lagrangian closures; used here as LOOP4, LOOP11 and LOOP12 (record in section 1) |
 | layer form | stochastic linear response, statistical state dynamics (Farrell & Ioannou; Zare et al. 2017; Hwang & Cossu) |
 | rotation dephasing triads | generalised EDQNM (Cambon & Jacquin 1989) |
 | E5's plane of total shear | Emanuel 1984, for the Leibovich-Stewartson criterion |
@@ -143,7 +152,13 @@ on the short-life branch, then kept. Efficiency = shear stress / (`<u_r²>` × s
 | L3 | `|u_ru_θ / u_ru_z|` > 0.15 at any N up to 2 (the exact mean balance requires nearly 0) |
 | L4 | model over simulated efficiency ratio is outside 0.8 to 1.25 on the convex wall at either curvature |
 
-No number may be changed afterwards. If there is no life with production = dissipation, that is also a kill. If the two grids differ by more than 2% there is no verdict.
+No number may be changed afterwards. If there is no life with production = dissipation, that is also a kill.
+
+**Averages over age (changed 2026-12-22, before any run; nothing else in the script's physics, inputs or lines changed).** The first version stopped at a fixed age and did not test it. Now the oldest age grows by 1.5 until every stress changes by
+less than 0.1% of its normal stresses, and is then doubled. Both grids and both ages must agree within 2% of the larger of the value and its line. A non-finite average, one that does not converge, or a disagreement is **no verdict at that point**: never a pass, never a fail.
+Statement N is dead if any judged point fails, and has passed only if every judged point holds. Tested on plane shear without rotation and on made-up gradients (`test_screen.py`).
+*Found while testing, not changed:* the age step of N's own law is a first-order rule and is the same on both grids, so the grid check can't see it. In plane shear at `S T` = 1 the stress ratio is 0.257 at the script's step, 0.260
+at half and 0.261 at a quarter: about 2% low. Giving the first age half weight would remove most of it. It needs a ruling, as it is a change of the script.
 N = 4, Re_τ0 500 and the control are printed, not judged. **Control:** equal lives, `T = 0.38 k/ε`, the earlier screen with only the swirl shear added.
 
 **What each outcome says.**
@@ -152,7 +167,7 @@ N = 4, Re_τ0 500 and the control are printed, not judged. **Control:** equal li
 - L2 or L3 fails: the direction of the eddies is wrong, and with it statement N.
 - L4 alone fails: the same number can't serve pipe and convex wall, as with the Rayleigh-frequency rate.
 
-**Expected:** L2 met (75%), L3 met (55%), L4 met (45%), L1 met (30%); all four about 15%. For aligned eddies alone E4 gives far too little suppression at N = 1
+**Expected, first version** (lowered after S-V2-1 to 35%, 25%, 35%, 20% and 4%; see [v2_two_foundations.md](v2_two_foundations.md)): L2 met (75%), L3 met (55%), L4 met (45%), L1 met (30%); all four about 15%. For aligned eddies alone E4 gives far too little suppression at N = 1
 (about 0.9 against 0.51), so L1 rests on the inclined eddies and E5.
 
 ## 5. Disclosures and limits
