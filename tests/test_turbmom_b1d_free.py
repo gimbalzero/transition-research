@@ -47,3 +47,21 @@ def test_a_failed_grid_does_not_end_the_refinement(monkeypatch):
     assert grids[:3] == [(800, "failed"), (1600, "converged"), (3200, "converged")]
     assert run.status == "turbulent"
     assert all(r["value"] is None for r in run.record if r["status"] == "failed")
+
+
+def test_finer_grids_go_to_3200_and_label_a_failure_without_changing_the_status(monkeypatch):
+    run = free.FreeRun("plane_jet", "sa", 1.0, lambda s: 1e-3 * abs(s)).run()
+    real = free.Layer.newton
+
+    def newton(self, U, g, edge, **kw):
+        if self.n - 1 == 3200 and not kw.get("freeze"):
+            return False, 0
+        return real(self, U, g, edge, **kw)
+
+    monkeypatch.setattr(free.Layer, "newton", newton)
+    monkeypatch.setattr(free.Layer, "march", lambda self, *a, **k: False)
+    run.refine()
+    f = run.finer_grids
+    assert run.status == "turbulent" and f["grids"][-1] >= free.FINE_N
+    assert f["values"][f["grids"].index(3200)] is None and f["labels"] == [free.FAILED]
+    assert run.value == f["values"][1]              # the accepted value of the pair 400, 800 stays the score

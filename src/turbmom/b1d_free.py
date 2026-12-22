@@ -20,6 +20,10 @@ from scipy.sparse.linalg import splu
 
 from .b1d import BSTAR, CB1, CB2, SIG, SW2, BE2, AL2
 
+FINE_N = 3200                        # SPEC section 4: after an accepted pair every solve goes on to at least this
+MOVED = "finer grid moved more than the limit"
+FAILED = "finer grid failed"
+
 FLOWS = {"plane_jet": ("jet", 0, None), "round_jet": ("jet", 1, None), "plane_wake": ("wake", 0, None),
          "round_wake": ("wake", 1, None), "mixing_r0": ("mixing", 0, 0.0), "mixing_r06": ("mixing", 0, 0.6),
          "mixing_r09": ("mixing", 0, 0.9), "mixing_r03": ("mixing", 0, 0.3)}       # r = 0.3: verification only
@@ -581,6 +585,7 @@ class FreeRun:
         self.history = []                   # (stage, relative change of S): never S itself
         self.record = []                    # one dict per solve, failed ones too (it holds S: do not print it)
         self.stage = ""
+        self.finer_grids = None             # after an accepted pair: {start, grids, values (None: failed), labels}
 
     def solve(self, layer, U, g, edge, cold=False):
         ok = self._solve(layer, U, g, edge, cold)
@@ -724,13 +729,18 @@ class FreeRun:
         if self.status not in ("turbulent", "laminar"):
             return self
         layer, U, g, s = self.layer, self.U, self.g, self.value
+        grids, values, failures = [layer.n - 1], [float(s)], []
         self.stage = "grid"
         while True:                                   # SPEC section 4 step 2: n and 2n, both solved, up to nmax
             if 2 * (layer.n - 1) > nmax:
                 return self.fail("unconverged", "grid doubling to 25600 not met")
             new = Layer(self.flow, self.model, self.width, 2 * (layer.n - 1))
             V, h = interpolate(layer, U, g, new, self.edge)
-            if not self.solve(new, V, h, self.edge):
+            solved = self.solve(new, V, h, self.edge)
+            grids.append(new.n - 1)
+            values.append(float(self.S(new, V, h)) if solved else None)
+            if not solved:
+                failures.append(f"{new.n - 1} intervals: iteration did not converge")
                 # a failed grid does not end the sequence: the next one starts from the last solution, interpolated,
                 # and needs its own pair
                 W, q = interpolate(layer, U, g, new, self.edge)
@@ -753,7 +763,34 @@ class FreeRun:
         if not ok or abs(self.S(layer, V, h) - t) > self.limit(t) / 10:
             return self.fail("unconverged", "iteration tolerance (step 3)")
         self.layer, self.U, self.g, self.value = layer, U, g, t
+        self.refine_finer(layer, U, g, t, grids, values, failures)
         return self
+
+    def refine_finer(self, layer, U, g, accepted, grids, values, failures):
+        """SPEC section 4: go on to at least FINE_N intervals whatever the pair said.  A label compares a later grid
+        with the accepted value, which stays the score; no status changes."""
+        labels = set()
+        self.stage = "finer grid"
+        while layer.n - 1 < FINE_N:
+            new = Layer(self.flow, self.model, self.width, 2 * (layer.n - 1))
+            V, h = interpolate(layer, U, g, new, self.edge)
+            solved = self.solve(new, V, h, self.edge)
+            grids.append(new.n - 1)
+            if solved:
+                t = float(self.S(new, V, h))
+                values.append(t)
+                if not abs(t - accepted) <= self.limit(t):
+                    labels.add(MOVED)
+            else:
+                values.append(None)
+                failures.append(f"{new.n - 1} intervals: iteration did not converge")
+                labels.add(FAILED)
+                V, h = interpolate(layer, U, g, new, self.edge)       # go on from the last solution
+            layer, U, g = new, V, h
+        self.finer_grids = dict(start=self.mult, grids=grids, values=values,
+                                labels=[x for x in (FAILED, MOVED) if x in labels])
+        if failures:
+            self.finer_grids["failures"] = failures
 
 
 def two_starts(flow, model, limit, n=400):
@@ -771,4 +808,5 @@ def two_starts(flow, model, limit, n=400):
     else:
         status = "turbulent"
     return dict(status=status, value=a.value,
-                starts=[dict(status=s.status, value=s.value, why=s.why, record=s.record) for s in (a, b)])
+                starts=[dict(status=s.status, value=s.value, why=s.why, record=s.record) for s in (a, b)],
+                finer_grids=[a.finer_grids, b.finer_grids])

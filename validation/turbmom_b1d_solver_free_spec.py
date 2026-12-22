@@ -1,6 +1,6 @@
 """B1D free-shear solver, check (d): the full SPEC section 4 procedure on every free-shear flow and model.
 
-Two starts, ambient sequence, domain doubling, grid doubling, tolerance check (solver_verification_plan.md).
+Two starts, ambient sequence, domain doubling, grid doubling, tolerance check, then finer grids to 3200 (labels) (solver_verification_plan.md).
 The row flows only.  Only
 statuses and RELATIVE changes are printed: no S, width, length or eddy viscosity of any flow.  The limit is 2e-4
 relative (the row's band is not read).  Finished cases are kept in validation/turbmom_b1d_solver_free_spec.cache.json;
@@ -40,7 +40,13 @@ def one_start(job):
     except Exception as exc:                                  # only the type: a message could carry a number
         status, why, run.value = "unconverged", f"the code raised {type(exc).__name__}", None
     value = run.value if status in ("turbulent", "laminar") else None
-    return job, dict(status=status, why=why, value=value, history=run.history, sec=time.time() - t0)
+    finer = None
+    if run.finer_grids:                                       # grids and labels; changes relative to the accepted value
+        f = run.finer_grids
+        later = [(n, v) for n, v in zip(f["grids"], f["values"]) if n > run.layer.n - 1]
+        finer = dict(finest=f["grids"][-1], labels=f["labels"],
+                     later=[(n, None if v is None else abs(v / run.value - 1)) for n, v in later])
+    return job, dict(status=status, why=why, value=value, history=run.history, finer=finer, sec=time.time() - t0)
 
 
 def combine(a, b):
@@ -81,6 +87,10 @@ def main(argv):
             for name, r in (("start 1", a), ("start 2", b)):
                 steps = ", ".join(f"{stage}: {change:.1e}" for stage, change in r["history"])
                 print(f"    {name} {r['status']}" + (f" ({r['why']})" if r["why"] else "") + (f": {steps}" if steps else ""))
+                if r.get("finer"):
+                    later = ", ".join(f"n={n}: " + ("failed" if c is None else f"{c:.1e}") for n, c in r["finer"]["later"])
+                    print(f"        finer grids to {r['finer']['finest']}: " + (", ".join(r["finer"]["labels"]) or "no label")
+                          + (f"  [{later}]" if later else ""))
 
 
 if __name__ == "__main__":
