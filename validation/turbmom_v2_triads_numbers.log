@@ -1,0 +1,39 @@
+1. Linear operator on one eddy, stream-invariant modes (k1 = 0): squared growth rate over S^2 against -R(1+R) (k3/k)^2
+   largest difference 1.1e-16
+   R +0.0: neither grows nor turns
+   R -0.5: grows at up to 0.50 S
+   R -1.0: neither grows nor turns
+   R -1.5: turns at up to 0.87 S
+   R +0.5: turns at up to 0.87 S
+
+2. How long a triad remembers, at the start of Brethouwer's runs: E ~ k^2 exp(-2kl), S l^2/nu = 108 (S k/eps = 18), Re_lambda = 32
+   check S k/eps = 18.00
+   constant 0.3600, three eddies at k l = 1: damping of the triad 0.15 S (viscous part 0.03); memory 6.7/S; build-up 1 - exp(-mu t) at St 2, 4, 6: 0.26, 0.45, 0.59
+   constant 0.3600, three eddies at k l = 2: damping of the triad 0.43 S (viscous part 0.11); memory 2.3/S; build-up 1 - exp(-mu t) at St 2, 4, 6: 0.58, 0.82, 0.92
+   constant 0.4918, three eddies at k l = 1: damping of the triad 0.19 S (viscous part 0.03); memory 5.2/S; build-up 1 - exp(-mu t) at St 2, 4, 6: 0.32, 0.54, 0.69
+   constant 0.4918, three eddies at k l = 2: damping of the triad 0.55 S (viscous part 0.11); memory 1.8/S; build-up 1 - exp(-mu t) at St 2, 4, 6: 0.67, 0.89, 0.96
+
+3. Growth rate d(ln k)/d(St) in plain shear
+   fp29, all directions kept, N32     : 0.119 over St 10 to 14; b12 -0.159
+   fp29, all directions kept, N48_kp6 : 0.111 over St 10 to 14; b12 -0.158
+   published, directions cut to second order (Briard et al. 2016): 0.33; b12 -0.215. To fourth order (2018): 0.28; -0.18. Data average quoted there: 0.114 +- 0.037; -0.139 +- 0.027
+
+4. The slow term of Brethouwer (2005) against the eddies' own turnover rate. Means of the two runs; sizes are tensor norms
+   St 4:   R    k/k0 | slow/(S k) 11 12 22 33, half the run difference | size/(S k): value, over R 0 | per |b|, over R 0 | per |b| and k^(1/2), over R 0 | per |b| and k, over R 0
+          +0.0   2.26 | -0.051 +0.049 +0.057 -0.005  0.003 | 0.103 1.00 | 1.00 | 1.00 | 1.00
+          -0.5   3.48 | -0.034 +0.071 +0.039 -0.005  0.003 | 0.113 1.09 | 1.09 | 0.88 | 0.71
+          -1.0   1.78 | +0.020 -0.006 +0.010 -0.031  0.002 | 0.039 0.38 | 0.44 | 0.50 | 0.56
+          -1.5   0.67 | +0.010 -0.026 +0.001 -0.011  0.002 | 0.040 0.38 | 0.89 | 1.64 | 3.00
+          +0.5   0.94 | -0.019 +0.005 +0.013 +0.006  0.002 | 0.025 0.24 | 0.34 | 0.53 | 0.82
+   St 6:   R    k/k0 | slow/(S k) 11 12 22 33, half the run difference | size/(S k): value, over R 0 | per |b|, over R 0 | per |b| and k^(1/2), over R 0 | per |b| and k, over R 0
+          +0.0   3.47 | -0.060 +0.073 +0.062 -0.002  0.005 | 0.134 1.00 | 1.00 | 1.00 | 1.00
+          -0.5  10.56 | -0.062 +0.144 +0.032 +0.030  0.009 | 0.217 1.62 | 1.68 | 0.96 | 0.55
+          -1.0   2.31 | +0.022 -0.006 -0.001 -0.020  0.002 | 0.031 0.23 | 0.28 | 0.34 | 0.42
+          -1.5   0.51 | +0.005 -0.013 -0.003 -0.002  0.002 | 0.020 0.15 | 0.32 | 0.83 | 2.18
+          +0.5   0.75 | -0.014 +0.009 +0.011 +0.003  0.001 | 0.022 0.17 | 0.24 | 0.50 | 1.08
+
+5. One leg's rotation inside the memory: int_0^t exp(-mu s) cos(w s) ds over its value at w = 0; rough size only, one eddy, one frequency
+   R -1.5, mu 0.3 S, St 6: +0.06
+   R -1.5, mu 0.6 S, St 6: +0.32
+   R +0.5, mu 0.3 S, St 6: +0.06
+   R +0.5, mu 0.6 S, St 6: +0.32
