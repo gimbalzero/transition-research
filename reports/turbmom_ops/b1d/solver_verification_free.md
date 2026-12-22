@@ -48,32 +48,40 @@ first code at 2e-4 (`..._spec.py`), rows only. Old = status with the first round
 | round wake | S-A | pass | pass | pass | | 4/4 | turbulent | same |
 | round wake | k-omega | pass | pass | **fail** (high) | pass | **0/4, both unconverged** | unconverged | same |
 | round wake | SST | pass | pass | pass | | 4/4 | turbulent | same |
-| mixing | S-A | pass | pass (r=0.3) | pass | | 16/16 | turbulent, r = 0, 0.6, 0.9 | same |
-| mixing | k-omega | pass | pass (r=0.3) | **fail** (high) | pass (r=0.3, 0) | 12/16 (second fails start 2 at r=0.15, 0.45) | turbulent, all r | unconverged, all r |
-| mixing | SST | pass | pass (r=0.3) | pass | | 16/16 | turbulent, all r | unconverged at r = 0 |
+| mixing | S-A | pass | pass (r=0.3) | pass | | 32/32 | turbulent, r = 0, 0.6, 0.9 | same |
+| mixing | k-omega | pass | pass (r=0.3) | **fail** (high) | pass (r=0.3, 0) | 16/32 (section 1a) | turbulent r = 0, 0.9; **unconverged r = 0.6** | unconverged, all r |
+| mixing | SST | pass | pass (r=0.3) | pass | | 32/32 | turbulent, all r | unconverged at r = 0 |
 
-The sweep has r = 0.15, 0.3, 0.45, 0.75, none a row. The row ratios are not compared.
+The sweep ratios are none of them a row. The row ratios are not compared.
 
-### 1a. The 8 combinations not compared
+### 1a. The 20 combinations not compared (all k-omega; 124 pass, none fails, worst 0.036 %)
 
-| flow, model | level, start | first code | second code |
-|---|---|---|---|
-| round wake, k-omega | j = 3 and 4, both starts (4) | unconverged at level 0 | unconverged: its level-0 domain iteration reaches the step limit |
-| mixing r = 0.15, k-omega | j = 3, start 2 | unconverged: tighter tolerance (step 3) | same level-0 step limit |
-| mixing r = 0.15, k-omega | j = 4, start 2 | turbulent | same level-0 step limit |
-| mixing r = 0.45, k-omega | j = 3 and 4, start 2 (2) | turbulent | same level-0 step limit |
+Sweep: r = 0.05, 0.15, 0.3, 0.45, 0.55, 0.65, 0.75, 0.85, levels j = 3 and 4, both starts.
+
+| k-omega | first code | second code |
+|---|---|---|
+| round wake, j = 3, 4, both starts (4) | unconverged at level 0 | unconverged: level-0 domain iteration at its step limit |
+| mixing r = 0.05, 0.15, 0.45, 0.55, start 2 (8) | turbulent | the same step limit |
+| mixing r = 0.65, both starts (4) | turbulent | the same step limit |
+| mixing r = 0.85, both starts (4) | turbulent | **laminar** (eddy viscosity below the laminar limit) |
+
+For r = 0.05, 0.15, 0.45 and 0.55, start 1 is turbulent in both codes and they agree; the first code's start 2 equals its
+start 1. **For these the check of two starts rests on the first code alone.** At r = 0.05 and 0.55 start 2 was traced:
+the second code reaches its 3000-step limit in the first level-0 domain pass, on all four paths, while still moving, and
+has not fallen to the laminar state. r = 0.65 was not traced. **At r = 0.85 the two codes disagree on the state itself,
+and r = 0.65 has no second-code value.** Neither ratio is a row. The cause is not established.
 
 ### 1b. Manufactured k-omega, solver or check
 
 See section 4; the earlier verdict table (with "diverges" and "not settled" entries) is superseded.
 
-### 1c. k-omega mixing layers, second code from start 2 (current run; 1a is from the earlier rounds)
+### 1c. SPEC run, mixing r = 0.6, k-omega: unconverged, both starts
 
-At r = 0.05, 0.15, 0.45 (j = 3 and 4) and r = 0.55 (j = 3) the second code's start 2 **reaches its 3000-step limit in the
-first level-0 domain pass, on all four of its paths, while still moving**; it has not fallen to the laminar state. This
-was traced at r = 0.05 and 0.55 only. Start 1 is turbulent in both codes and they agree within 0.006 %; the first code's
-start 2 is turbulent and equal to its start 1. **For these cases the check of two starts rests on the first code
-alone.** They stay "not compared"; no tolerance or limit was changed.
+Grid pairs: 400 and 800 both solve but S moves 4.2e-4, above the run limit of 2e-4 (within the rows' 0.1 %; the band part
+of the limit is not read here). The solves at 1600, 6400, 12800 and 25600 are "failed", so no later pair exists. **Start 1
+at 1600, traced:** the test on the full system is reached; the scaled residual passes (2e-10 to 2e-9) and the Newton step
+does not (3e-6 to 3e-5, limit 1e-6), also when Newton starts from the 3200 solution. The step test alone refuses it; why
+Newton does not settle is not established. Nothing was changed.
 
 ## 2. Faults found in the first code, all numerical (no equation, limiter, start or tolerance changed)
 
@@ -146,9 +154,8 @@ r = 0.6 or 0.9. The judge's sets and counts may differ from mine.
 
 ## 5. One code only, or none
 
-Round-wake k-omega: none. Mixing k-omega from start 2: r = 0.45 first code only; at r = 0.15 the first code failed too
-at j = 3 (tighter tolerance) and solved j = 4. All row mixing ratios:
-first code only, by design of the sweep.
+Round-wake k-omega: none. Mixing k-omega: section 1a says which ratios and starts have the first code only, and r = 0.85
+has a disagreement. All row mixing ratios: first code only, by design of the sweep.
 
 ## 6. Not done, and limits
 
