@@ -774,9 +774,8 @@ def sink(n=200, factor=1.0, K=2e-6, exact=True):
                 if abs(want / edge - 1) < 0.03:
                     break
                 edge = min(max(want, edge / 2), edge * 2)
-                s2 = make(edge, n, amb)
-                q = _sink_solve(s2, s2.interpolate(q, s))
-                s = s2
+                s = make(edge, n, amb)
+                q = _sink_solve(s, s.start(factor))        # from the start: a re-gridded state can wander
             out = s.sink_outputs(q)
             for red in range(1, 9):
                 s.amb = (s.amb[0] / 10, 10.0)
@@ -791,7 +790,10 @@ def sink(n=200, factor=1.0, K=2e-6, exact=True):
             beta2 = np.log(1 + 2 * np.expm1(5.0))
             n2 = int(round(n * beta2 / 5.0))
             s2 = make(2 * edge, n2, s.amb, beta2)
-            q2 = _sink_solve(s2, s2.interpolate(q, s))
+            try:
+                q2 = _sink_solve(s2, s2.interpolate(q, s))
+            except NoConvergence:
+                q2 = _sink_solve(s2, s2.start(factor))
             out2 = s2.sink_outputs(q2)
             info["domain change"] = max(abs(out2[k] / out[k] - 1) for k in out)
             if info["domain change"] >= LIMIT:
