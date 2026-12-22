@@ -23,6 +23,8 @@ import hashlib
 import json
 import math
 import os
+import pickle
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -86,10 +88,48 @@ def part_path(out, model, solver, index):
     return Path(out) / "records" / f"{model}_{solver}_{index:03d}.json"
 
 
+# ------------------------------------------------------------------------------------------------------- saved solves
+
+def save_solves(b1d, directory):
+    """keep every solve of the wall solver on disk as it finishes, so that a part cut off by a restart repeats none of
+    them.  A solve is found again by all it is given: the set-up, model, grid, start, tolerance and the fields of the
+    solution it continues from.  The solver is not changed; its `solve` is wrapped in this process."""
+    real = b1d.solve
+    directory = Path(directory)
+
+    def solve(su, model, n, mult=1.0, tol=1e-8, guess=None):
+        key = hashlib.sha256(repr((su, model, n, mult, tol, guess is None)).encode())
+        if guess is not None:
+            for name, a in [("x", guess.prob.x), *sorted(guess.F.items())]:
+                key.update(name.encode() + a.tobytes())
+            key.update(repr(sorted(guess.g.items())).encode())
+        path = directory / f"{key.hexdigest()}.pkl"
+        if path.exists():
+            kind, value = pickle.loads(path.read_bytes())            # our own file, written below
+        else:
+            try:
+                kind, value = "solution", real(su, model, n, mult, tol, guess)
+            except MemoryError:
+                raise
+            except Exception as exc:                                 # noqa: BLE001  the solver turns it into a status
+                kind, value = "raised", exc
+            directory.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(".tmp")
+            tmp.write_bytes(pickle.dumps((kind, value)))
+            os.replace(tmp, path)
+        if kind == "raised":
+            raise value
+        return value
+
+    b1d.solve = solve
+
+
 # ------------------------------------------------------------------------------------------------------------ wall part
 
-def wall_part(root, model, index, rows):
+def wall_part(root, model, index, rows, saved=None):
     b1d, rows_map = load(root, "b1d"), load(root, "b1d_rows_map")
+    if saved is not None and hasattr(b1d, "solve"):
+        save_solves(b1d, saved)
     case, group = [c for path in S.ROW_FILES for c in rows_map.cases(path)][index]
     beside = {}
     solved = rows_map.run_case(case, group, model, beside=beside)
@@ -98,7 +138,7 @@ def wall_part(root, model, index, rows):
         rid = row["row_id"]
         out[rid] = dict(row_header(rows[rid]), solves=solved[rid])
         note = beside.get(rid, {})
-        out[rid].update({k: note[k] for k in ("finer_grids", "gap_mean") if k in note})
+        out[rid].update({k: note[k] for k in ("finer_grids", "gap_mean", "newton_correction") if k in note})
         if row["flow"] == "curved_channel" and "gap_mean" not in note:       # the solver drops it silently
             out[rid]["gap_mean_failed"] = "the solver gave no value (no accepted grid, or that solve did not converge)"
         missing = missing_labels(row, out[rid])
@@ -126,9 +166,13 @@ def free_start(free, flow, model, mult, limit, **kw):
     raw = run.raw()
     converged = [e for e in raw["solves"] if e["status"] == "converged"]
     for e in converged:
-        if not all(isinstance(e.get(k), float) and math.isfinite(e[k]) for k in ("residual", "scaled_residual")):
+        if not all(isinstance(e.get(k), float) and math.isfinite(e[k])
+                   for k in ("residual", "scaled_residual", "newton_step", "tol")):
             raise RuntimeError(f"the free-shear solver gave no residual for a converged {e.get('stage')!r} solve; a "
                                "record without it is refused")
+        if not (e["scaled_residual"] < e["tol"] and e["newton_step"] < 100 * e["tol"]):   # the solver's own criterion
+            raise RuntimeError(f"a free-shear {e.get('stage')!r} solve is called converged and does not meet the "
+                               "solver's residual criterion")
     nut = None
     if getattr(run, "layer", None) is not None:          # the accepted grid; elsewhere the value decides nothing
         _, length, biggest = run.layer.measure(run.U)
@@ -239,10 +283,17 @@ def run_part(args, solver, model, index):
         prov, solved = provenance(ROOT, V1), v1_part(index, rows)
     else:
         root = args.wall_root if solver == "wall" else args.free_root
-        solve = wall_part if solver == "wall" else free_part
-        prov, solved = provenance(root, solver), solve(root, model, index, rows)
+        prov = provenance(root, solver)
+        if solver == "wall":
+            made = hashlib.sha256(json.dumps(prov["source_sha256"], sort_keys=True).encode()).hexdigest()[:12]
+            saved = Path(args.out) / "solves" / f"{model}_{index:03d}_{made}"      # other sources: other directory
+            solved = wall_part(root, model, index, rows, saved=saved)
+        else:
+            saved, solved = None, free_part(root, model, index, rows)
     record = dict(format=RECORD_FORMAT, model=model, solver=solver, provenance=prov, rows=solved)
     write(part_path(args.out, model, solver, index), record)
+    if model != V1 and saved is not None:                       # the record holds all of it now
+        shutil.rmtree(saved, ignore_errors=True)
 
 
 def all_parts(args):
@@ -259,6 +310,27 @@ def all_parts(args):
         parts.sort(key=lambda p: not (p[0] == "sst" and p[1:] in slow))          # stable: the rest keep their order
     m, of = machine_of(args.machine)
     return parts[m - 1::of]
+
+
+def slow_set(args):
+    """SST on the curved channel: no bound on their run time, so they have a shard of their own."""
+    if args.v1:
+        return set()
+    rows = S.load_rows()
+    return {("sst", solver, i) for solver, i, ids in plan(rows, args.wall_root) if rows[ids[0]]["flow"] == "curved_channel"}
+
+
+def shard_parts(args, k, n):
+    """the parts of shard k of n on this machine.  With slow parts and n > 1 the last shard takes them and no others;
+    with one process they come last."""
+    parts, slow = all_parts(args), slow_set(args)
+    mine = [p for p in parts if p in slow]
+    rest = [p for p in parts if p not in slow]
+    if not mine:
+        return rest[k - 1::n]
+    if n == 1:
+        return rest + mine
+    return mine if k == n else rest[k - 1::n - 1]
 
 
 def machine_of(text):
@@ -303,7 +375,7 @@ def run_shard(args):
     if not 1 <= k <= n <= MAX_JOBS:
         raise SystemExit(f"--shard k/n with n <= {MAX_JOBS}")
     failed = []
-    for model, solver, index in all_parts(args)[k - 1::n]:
+    for model, solver, index in shard_parts(args, k, n):
         if part_path(args.out, model, solver, index).exists():
             continue
         cmd = [sys.executable, str(Path(__file__).resolve()), "part", "--model", model, "--solver", solver,
@@ -338,6 +410,8 @@ def verification(args):
     """the same record path on a committed verification case of a solver (never a row); used by the tests."""
     if args.solver == "wall":
         b1d = load(args.wall_root, "b1d")
+        if args.saved:
+            save_solves(b1d, args.saved)
         cases = json.loads((Path(args.wall_root) / "reports/turbmom_ops/b1d/solver_cases.json").read_text())["cases"]
         lim = {q: (lambda v: 1e-3 * abs(v)) for q in args.quantity}
         runs = [b1d.records(cases[args.case], args.model, mult, lim) for mult in (1.0, 10.0)]
@@ -373,6 +447,7 @@ def main(argv=None):
     ap.add_argument("--solver", choices=("wall", "free"))
     ap.add_argument("--index", type=int)
     ap.add_argument("--case")
+    ap.add_argument("--saved", help="verification: keep and reuse the wall solver's solves here")
     ap.add_argument("--quantity", nargs="+")
     args = ap.parse_args(argv)
     if args.command == "plan" and args.v1:

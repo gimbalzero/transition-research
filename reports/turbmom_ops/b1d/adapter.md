@@ -28,6 +28,13 @@ that solves rows needs `--run-rows`.
 **Wall rows alone.** `start --wall-only`, then the adapter with `--wall-only`: free-shear rows read "not run", their logs
 are not read, and free-shear records in the directory are refused.
 
+**Saved solves.** Every solve of the wall solver is kept in `DIR/solves/` as it finishes (a wrapper round the solver's
+`solve`; the solver is unchanged), so a part cut off by a restart repeats none of them. They are deleted once the part's
+record is written. A changed solver source starts a new directory. Free-shear parts are saved whole only.
+
+**Curved-channel SST.** With `--jobs` above 1 the last shard takes SST on the curved channel and nothing else, so all
+other parts finish without it. With one process these parts come last.
+
 **Several machines.** `start --machine m/M` takes this machine's share; shares do not overlap. Afterwards
 `merge --out ALL DIR1 DIR2 ...` copies the records together and refuses two different files of one name or records of
 one solver made with different sources; the adapter refuses any record whose sources are not those in `R1`/`R2`. Use
@@ -52,8 +59,8 @@ channel did not finish in 50 minutes on its verification case** (known not to se
 long or much longer. Nothing bounds it here. Other limits of the estimate: rows lie at other Reynolds numbers, a case
 that does not settle runs to 25600 intervals, and the free-shear figure comes from one mixing layer.
 
-Split: 2 machines x 4 processes puts each curved-channel SST case on its own process. More machines do not shorten the
-longest single part.
+Split: on each machine the fourth process holds its share of the five curved-channel SST cases, one after another, so
+with 2 machines they are shared 3 and 2. More machines shorten that wait; nothing shortens the longest single part.
 
 ```
 python tools/b1d_run_rows.py start --machine 1/2 --out D1 --wall-root R1 --free-root R2 --run-rows    # machine 1
@@ -78,6 +85,14 @@ numbers; a missing, cut or unreadable log; answers the frozen scorer refuses. Fo
 a wall record without `finer_grids` for each solve (and for the difference on Delta U+ rows), unless a start cannot
 run; a curved record with neither `gap_mean` nor `gap_mean_failed`; a free-shear record without residuals, solver
 status, or finer grids for an accepted start.
+
+**Held rows.** A wall record gives `newton_correction`, per solve the largest unclipped Newton correction of its
+converged solves; a missing value is refused. A row above 1e-5 (reference models) is **held**: neither pass nor fail
+until the judge has read it. The frozen scorer has no such status, so the adapter leaves the row out of the answers (the
+tables show "not run" and withhold its family) and lists it as held in the `.beside.md`. For free shear the solver's own
+criterion applies: the runner refuses a "converged" solve whose scaled residual or Newton step does not meet it.
+**The wall solver does not give `newton_correction` yet** (`2064aae`), so the runner writes no wall record until it
+does.
 
 **Every solver log must say which code made it.** Line 1 ends
 `[solver src/turbmom/<file>.py sha256:<64 hex>; ...]` (sha256 of the file's bytes). Required: wall logs `b1d.py`, with

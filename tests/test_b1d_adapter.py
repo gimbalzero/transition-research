@@ -59,6 +59,7 @@ def complete(rid, rec):
     else:
         rec.setdefault("finer_grids", {n: [grid(1), grid(2)]
                                        for n in names + (["dU"] if row["quantity"] == "dU+" else [])})
+        rec.setdefault("newton_correction", {n: 1e-9 for n in names})
         if row["flow"] == "curved_channel":
             rec.setdefault("gap_mean", 1.0)
     return rec
@@ -361,6 +362,7 @@ def test_wall_only_has_no_free_shear_part(monkeypatch):
 def test_shards_cover_every_part_once_and_skip_what_is_written(tmp_path, monkeypatch):
     parts = [(m, "wall", i) for i in range(5) for m in R.MODELS]
     monkeypatch.setattr(R, "all_parts", lambda args: parts)
+    monkeypatch.setattr(R, "slow_set", lambda args: set())
     seen = []
 
     def fake(cmd):
@@ -381,7 +383,8 @@ def test_shards_cover_every_part_once_and_skip_what_is_written(tmp_path, monkeyp
 
 def solve_of(stage, grid, value=0.1, ok=True):
     return dict(stage=stage, grid=grid, status="converged" if ok else "failed", value=value if ok else None,
-                residual=1e-12 if ok else None, scaled_residual=1e-12 if ok else None)
+                residual=1e-12 if ok else None, scaled_residual=1e-12 if ok else None,
+                newton_step=1e-12 if ok else None, tol=1e-8)
 
 
 def raw_of(*grid, status="turbulent", why="", pair=True, tight=0.1, solves=None):
@@ -459,6 +462,11 @@ def test_runner_refuses_a_free_solve_without_residual_or_finer_grids():
     del bad["solves"][2]["scaled_residual"]
     with pytest.raises(RuntimeError, match="no residual"):
         R.free_start(FakeRun(bad), "plane_jet", "sa", 1.0, abs)
+    for key, value in (("scaled_residual", 1e-8), ("newton_step", 1e-6)):        # the solver's own criterion
+        loose = raw_of((400, 0.1), (800, 0.1))
+        loose["solves"][1][key] = value
+        with pytest.raises(RuntimeError, match="residual criterion"):
+            R.free_start(FakeRun(loose), "plane_jet", "sa", 1.0, abs)
     good = raw_of((800, 0.1), status="unconverged", why="doubled domain did not converge", pair=False,
                   solves=[solve_of("level 0", 400, 0.2), solve_of("domain x2", 800, ok=False)])
     rec, finer, why, worst = R.free_start(FakeRun(good), "plane_jet", "sa", 1.0, abs)
@@ -526,6 +534,10 @@ BARROS = "rough_channel.dU_trans.barros_p05.pt06"
     (ANNULUS, lambda r: r["finer_grids"]["main"].pop(), "no finer_grids of main"),
     (BARROS, lambda r: r["finer_grids"].pop("dU"), "no finer_grids of dU"),
     (CURVED, lambda r: r.pop("gap_mean"), "no gap_mean or gap_mean_failed"),
+    (ANNULUS, lambda r: r.pop("newton_correction"), "no newton_correction of main"),
+    (BARROS, lambda r: r["newton_correction"].pop("rough"), "no newton_correction of rough"),
+    (ANNULUS, lambda r: r["newton_correction"].update(main=None), "no newton_correction of main"),
+    (ANNULUS, lambda r: r["newton_correction"].update(main=-1.0), "no newton_correction of main"),
     (JET, lambda r: r.pop("residuals"), "no residual of start 1"),
     (JET, lambda r: r["residuals"]["main"][1].update(scaled_residual=None), "no residual of start 2"),
     (JET, lambda r: r["finer_grids"]["main"].pop(0), "no finer_grids of start 1"),
@@ -600,10 +612,17 @@ def test_machines_share_the_parts_without_overlap(monkeypatch):
     args = lambda m: type("A", (), dict(v1=False, wall_root="x", machine=m, wall_only=False))
     shares = [R.all_parts(args(f"{m}/3")) for m in (1, 2, 3)]
     assert sorted(sum(shares, [])) == sorted(R.all_parts(args("1/1"))) and sum(map(len, shares)) == 30
-    for of in (1, 2, 3):                                              # the five slow parts spread evenly
-        held = [sum(p[0] == "sst" and p[2] >= 5 for p in R.all_parts(args(f"{m}/{of}"))[k::4])
-                for m in range(1, of + 1) for k in range(4)]
-        assert sum(held) == 5 and max(held) == (2 if of == 1 else 1)
+    for of in (1, 2, 3):                        # the five slow parts: the last shard of each machine, and nothing else
+        seen = []
+        for m in range(1, of + 1):
+            shards = [R.shard_parts(args(f"{m}/{of}"), k, 4) for k in (1, 2, 3, 4)]
+            assert all(p[0] == "sst" and p[2] >= 5 for p in shards[3])
+            assert not any(p[0] == "sst" and p[2] >= 5 for shard in shards[:3] for p in shard)
+            assert sorted(sum(shards, [])) == sorted(R.all_parts(args(f"{m}/{of}")))
+            seen += shards[3]
+            one = R.shard_parts(args(f"{m}/{of}"), 1, 1)
+            assert one[-len(shards[3]):] == shards[3]                  # one process: the slow ones come last
+        assert len(seen) == 5
     for bad in ("0/3", "4/3", "2"):
         with pytest.raises(SystemExit, match="--machine"):
             R.all_parts(args(bad))
@@ -635,17 +654,70 @@ def test_one_document_refuses_records_of_two_solver_versions(tmp_path, capsys):
     refused(tmp_path, root, out, "solved with another src/turbmom/b1d.py", capsys)
 
 
+# ------------------------------------------------------------------------------------------ saved solves, held rows
+
+class Sol:
+    def __init__(self, n, x):
+        self.prob = type("P", (), {})()
+        self.prob.x, self.F, self.g = x, {"u": x * n}, {"G": 1.0}
+
+
+def fake_b1d(calls):
+    import numpy as np
+
+    def solve(su, model, n, mult=1.0, tol=1e-8, guess=None):
+        calls.append(n)
+        if n == 800:
+            raise ValueError("invented failure")
+        return dict(n=n, start=None if guess is None else float(guess.F["u"][-1]))
+
+    return type("M", (), dict(solve=staticmethod(solve))), np.linspace(0, 1, 5)
+
+
+def test_a_saved_solve_is_not_made_again(tmp_path):
+    calls = []
+
+    def play():
+        m, x = fake_b1d(calls)
+        R.save_solves(m, tmp_path)
+        out = [m.solve("su", "sa", 200), m.solve("su", "sa", 400, guess=Sol(200, x))]
+        with pytest.raises(ValueError, match="invented failure"):
+            m.solve("su", "sa", 800)
+        out.append(m.solve("su", "sa", 400, guess=Sol(300, x)))             # other fields to start from: another solve
+        return out
+
+    first = play()
+    assert calls == [200, 400, 800, 400]
+    assert play() == first and len(calls) == 4                              # a failed solve is not repeated either
+
+
+def test_a_row_with_a_large_newton_correction_is_held(tmp_path, capsys):
+    root, out = make(tmp_path, {F4[0]: record_row(F4[0], newton_correction={"main": 2e-5}),
+                                F4[1]: record_row(F4[1], newton_correction={"main": 1e-5})})   # at the limit: not held
+    code, ans = run(tmp_path, root, out)
+    assert code == 0
+    doc = json.loads(ans.read_text())
+    ids = {a["row_id"] for a in doc["answers"]}
+    assert F4[0] not in ids and F4[1] in ids and len(ids) == 118 and "newton" not in ans.read_text()
+    beside = Path(f"{ans}.beside.md").read_text()
+    assert f"- {F4[0]} [sa] held: main 2e-05" in beside and "HELD: 1 rows" in beside
+    result = S.build(doc, ROWS)
+    assert row_of(result, F4[0])["status"] == "not run"
+    assert result["families"]["F4"]["S-A"]["score"] is None                  # neither pass nor fail
+
+
 # ------------------------------------------------------------------------------- the real solvers, verification cases
 
 def has(root, name):
     return (root / "src" / "turbmom" / name).is_file()
 
 
-def verification(out, solver, case, model, *quantity):
+def verification(out, solver, case, model, *quantity, saved=None):
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
     subprocess.run([sys.executable, str(ROOT / "tools" / "b1d_run_rows.py"), "verification", "--solver", solver,
                     "--case", case, "--model", model, "--quantity", *(quantity or ["S"]), "--wall-root",
-                    str(WALL_ROOT), "--free-root", str(FREE_ROOT), "--out", str(out)], check=True, env=env,
+                    str(WALL_ROOT), "--free-root", str(FREE_ROOT), "--out", str(out),
+                    *(["--saved", str(saved)] if saved else [])], check=True, env=env,
                    capture_output=True, timeout=900)
     return json.loads(out.read_text())
 
@@ -672,8 +744,14 @@ def words(records, kind, quantity):
 def test_wall_solver_records_are_readable_and_repeat_bit_for_bit(tmp_path, case, model, quantity, kind):
     a = verification(tmp_path / "a.json", "wall", case, model, *quantity)
     assert words(a, kind, quantity) == {"turbulent"}
-    verification(tmp_path / "b.json", "wall", case, model, *quantity)
+    verification(tmp_path / "b.json", "wall", case, model, *quantity, saved=tmp_path / "s")     # saving them
     assert (tmp_path / "a.json").read_bytes() == (tmp_path / "b.json").read_bytes()
+    files = sorted((tmp_path / "s").glob("*.pkl"))
+    for f in files[::2]:                                             # as after a restart with half of them saved
+        f.unlink()
+    verification(tmp_path / "c.json", "wall", case, model, *quantity, saved=tmp_path / "s")
+    assert (tmp_path / "a.json").read_bytes() == (tmp_path / "c.json").read_bytes()
+    assert sorted((tmp_path / "s").glob("*.pkl")) == files
 
 
 @pytest.mark.skipif(not has(FREE_ROOT, "b1d_free.py"), reason="free-shear solver not checked out")
