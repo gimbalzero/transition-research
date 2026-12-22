@@ -25,7 +25,12 @@ Last rewritten 2026-12-22.
   grid) are remade, because CI would replay the old ones and fail.
 - **Can all targets be met at once? Not as frozen.** [Check](b1d/target_consistency.md), [judge: upheld with limits](judge/b1d_target_consistency_audit.md).
   The two Corenflos Couette-type rows contradict the Couette rows and the source's own near-wall profile; the other three Corenflos limits (1%) are
-  tighter than the source allows; Superpipe and the pipe simulations contradict narrowly. Any change is the owner's decision; none is made yet.
+  tighter than the source allows; Superpipe and the pipe simulations contradict narrowly. The owner gave this decision to the coordinator (2026-12-22, about
+  14:40 UTC). **Decided, not in force until the exact amendment is judged:** (1) the two Couette-type rows stay in the tables but are not scored: the
+  source's near-wall points need a friction velocity at least 9 to 12% above its own table; (2) the other affected limits follow SPEC section 5
+  plus a stress-balance check on the source's own data, no wall law and no model; (3) the pipe pair gets its cross-source difference. The
+  coordinator had seen the S-A and k-ω scores before deciding, so: the judge rules from the sources without scores, nobody works out which
+  verdicts change before that, the new limits apply to every model alike, and the counts under the old limits stay published beside the new.
 - **SST** (wall flows) waits for those supporting logs, the curved grid log above all; estimated at least 4.7 core-hours, most of it in the curved channel.
 - **Everything else is paused** by the owner.
 
