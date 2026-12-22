@@ -1,0 +1,200 @@
+# A full Reynolds-stress yardstick for B1D: SSG/LRR-ω (SSG/LRR-RSM-w2012)
+
+Reference model, published form and constants; nothing here is ours and nothing is tuned. Written and committed before
+the solver was run. No row of the benchmark is solved and no target is read for this page.
+
+## 1. Sources
+
+| Source | Read | Role |
+|---|---|---|
+| NASA Turbulence Modeling Resource (TMR), [SSG/LRR page](https://tmbwg.github.io/turbmodels/rsm-ssglrr.html) (last updated 2022-01-25) | whole page | **governs** the equations, constants, wall conditions |
+| Eisfeld, Rumsey & Togiti, AIAA 2015 conference version, [NTRS 20160006056](https://ntrs.nasa.gov/api/citations/20160006056/downloads/20160006056.pdf) (open) | model section, constant tables 1-2, verification section head | second statement; agrees with TMR |
+| Eisfeld, Rumsey & Togiti, AIAA J. 54 (2016) 1524, [10.2514/1.J054718](https://doi.org/10.2514/1.J054718), and erratum | **not read** (paywalled); cited by TMR | primary journal form |
+| Cécora et al., AIAA J. 53 (2015) 739, [10.2514/1.J053250](https://doi.org/10.2514/1.J053250); Launder, Reece & Rodi (1975); Speziale, Sarkar & Gatski (1991); Menter (1994); Daly & Harlow (1970) | **not read** here; as cited by TMR (SSG was read for [the other stress model](rsm_equations.md)) | primary parts |
+| Yin (2026), preprint, [arXiv:2612.09393](https://arxiv.org/abs/2612.09393), sections 2.4 and 4.1 (Table 1) | 1-D finite-volume channel results of this model | the published numbers reproduced (section 8) |
+| TMR flat-plate pages for this model | pages and data files | wall-law check (section 8) |
+
+## 2. Which stress model is the better yardstick
+
+SSG/LRR-ω, on published use and not on any result of ours: it is on TMR with verification data, it was implemented
+independently in three production codes (CFL3D, FUN3D, TAU) that agree (Eisfeld et al.), it is the stress model of
+DLR's aerodynamic code, and every constant and wall condition is stated. The elliptic-blending model of
+[rsm_equations.md](rsm_equations.md) (Manceau 2015) resolves the wall layer by construction, is used in Code_Saturne
+and OpenFOAM and in much heat-transfer work, but has no TMR entry, leaves five constants unstated in what was read, has
+many published variants, and set two constants on plane-channel DNS. Both have exact Coriolis and curvature production
+and both carry SSG's rapid terms, which were fitted partly to rotating homogeneous shear: neither is blind on rotation.
+Keep both columns if both can be run; SSG/LRR-ω is the one to quote as the standard.
+
+## 3. The model
+
+Density constant (compressible form: section 7). Stresses `R_ij = <u_i u_j>`, `k = R_ii/2`, `ω`, wall distance `d`.
+
+    D R_ij/Dt = P_ij + F_ij + Π_ij − (2/3) ε δ_ij + D_ij
+    P_ij = −(R_ik ∂U_j/∂x_k + R_jk ∂U_i/∂x_k),    P = P_ii/2,    ε = C_μ k ω
+    Π = −(C1 ε + C1* P) a + C2 ε (a a − tr(a a) I/3) + (C3 − C3* √(a:a)) k S + C4 k (a S + S a − (2/3) tr(a S) I)
+        + C5 k (a Wᵀ + W aᵀ),          a = R/k − (2/3) I,   S = sym ∇U,   W_ij = (∂U_i/∂x_j − ∂U_j/∂x_i)/2
+    D_ij = ∂/∂x_l [ (ν δ_lm + D k R_lm/ε) ∂R_ij/∂x_m ]                       (generalised gradient diffusion)
+    Dω/Dt = α ω P/k − β ω² + ∂/∂x_l [(ν + σ k/ω) ∂ω/∂x_l] + σ_d max(∇k·∇ω, 0)/ω
+
+`C1* P` is TMR's `(1/2) C1* P_kk`. No production limiter, no wall-reflection terms, no pressure diffusion.
+
+**Blending.** Every coefficient φ (α, β, σ, σ_d, C1 … C5, D) is `F1 φ^ω + (1 − F1) φ^ε`, with
+
+    F1 = tanh(ζ⁴),  ζ = min[ max(√k/(C_μ ω d), 500 ν/(ω d²)),  4 σ^ε k/(CD d²) ],  CD = σ_d^ε max(∇k·∇ω, 0)/ω
+
+Where `CD = 0` the second argument of the min is infinite (TMR gives no floor, unlike SST). Far from every wall
+(d → ∞) F1 → 0.
+
+**Constants** (`C_μ = 0.09`, `C2^LRR = 0.52`):
+
+| | α | β | σ | σ_d | C1 | C1* | C2 | C3 | C3* | C4 | C5 | D |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ω (near wall, LRR) | 0.5556 | 0.075 | 0.5 | 0 | 1.8 | 0 | 0 | 0.8 | 0 | (18·0.52+12)/22 | (20−14·0.52)/22 | 0.75 C_μ |
+| ε (outer, SSG) | 0.44 | 0.0828 | 0.856 | 1.712 | 1.7 | 0.9 | 1.05 | 0.8 | 0.65 | 0.625 | 0.2 | 0.22 |
+
+(These are SSG's 3.4, 1.8, 4.2, 0.8, 1.3, 1.25, 0.4 written for `a = 2b`.) `D k R/ε = (D/C_μ) R/ω`.
+
+**Walls.** `R_ij = 0`. TMR: `ω_w = 10 · 6ν/(β^ω Δd1²)`, Δd1 the first point's distance. That is a grid device whose
+limit is the near-wall solution `ω → 6ν/(β^ω d²)`; the codes here impose that limit exactly (section 5), as the
+benchmark's SST does (`solver_equations.md`, section 8, choice 4) and as Yin does at the first cell. Choice, recorded.
+**Free stream** (TMR): isotropic `R = (2/3) k I`, `ω = k/ν_t`. The 1-D wall flows have none; sink and free shear use it.
+**Eddy viscosity** appears only in the start, the laminar test and the energy equation (`ν_t = k/ω`).
+
+**Rotating frame** (rate Ω about the third axis of the flow). Add `F_ij = −2 Ω_k (e_ikm R_jm + e_jkm R_im)` and use the
+absolute `W_ij + e_mji Ω_m` in Π. The TMR page does not mention rotating frames; this is the exact Coriolis term plus
+objectivity of the model's W, and it is what SPEC section 4 requires of a stress model. The ω equation has no rotation
+term. No rotation or curvature correction exists in the published model and none is added.
+
+## 4. The 1-D forms (checked: `validation/turbmom_b1d_ssglrr_terms.py`, every difference zero)
+
+Steady, fully developed. Laplacian-type operator `(1/r^m)(r^m ·)'`, m = 0 plane, 1 cylindrical; `' = d/dy` or `d/dr`.
+
+### 4.1 Plane, `U(y)`, rotation Ω about z, constant transpiration V_n, drive G = −∂p/∂x
+
+    V_n U' = G + (ν U' − R_uv)'
+    σ = U'/2,   w = U'/2 − Ω (absolute W_xy),   a = R/k − (2/3)I,   II = a_uu² + a_vv² + a_ww² + 2 a_uv²
+    P = −R_uv U'
+
+| stress | production + Coriolis | pressure-strain, with A = C1 ε + C1* P |
+|---|---|---|
+| uu | −2 R_uv U' + 4Ω R_uv | −A a_uu + C2 ε (a_uu² + a_uv² − II/3) + (2/3) C4 k a_uv σ + 2 C5 k a_uv w |
+| vv | −4Ω R_uv | −A a_vv + C2 ε (a_vv² + a_uv² − II/3) + (2/3) C4 k a_uv σ − 2 C5 k a_uv w |
+| ww | 0 | −A a_ww + C2 ε (a_ww² − II/3) − (4/3) C4 k a_uv σ |
+| uv | −R_vv U' − 2Ω (R_uu − R_vv) | −A a_uv + C2 ε a_uv (a_uu + a_vv) + (C3 − C3*√II) k σ + C4 k (a_uu + a_vv) σ + C5 k (a_vv − a_uu) w |
+
+Each stress: `V_n R' = [(ν + (D/C_μ) R_vv/ω) R']' + production + Π − (2/3) ε δ`. `R_uw = R_vw = 0`. D/C_μ is the
+blended value. ω: `V_n ω' = α ω P/k − β ω² + [(ν + σ k/ω) ω']' + σ_d max(k'ω', 0)/ω`.
+
+### 4.2 Cylindrical, axial `U(r)`, swirl `V(r)` relative to a frame rotating at Ω about the axis
+
+    z:      0 = G + (1/r) [r (ν U' − R_rz)]'
+    θ:      0 = K/r + (1/r²) [r² (ν (V' − V/r) − R_rθ)]'                                  (K = −∂p/∂θ)
+    S_rθ = (V' − V/r)/2,  S_rz = U'/2;   W_rθ = −(V' + V/r)/2 − Ω,  W_rz = −U'/2;   other components of S, W zero
+    P = −R_rθ (V' − V/r) − R_rz U'
+
+Production + Coriolis − convection by the swirl (`(V/r) L(R)`; the curvature terms):
+
+| stress | value |
+|---|---|
+| rr | 4 (V/r + Ω) R_rθ |
+| θθ | −2 (V' + V/r + 2Ω) R_rθ |
+| zz | −2 U' R_rz |
+| rθ | 2 (V/r + Ω) R_θθ − (V' + V/r + 2Ω) R_rr |
+| rz | 2 (V/r + Ω) R_θz − U' R_rr |
+| θz | −(V' + V/r + 2Ω) R_rz − U' R_rθ |
+
+Pressure-strain: the tensor expression of section 3 with these S and W (it is algebraic: no further curvature term).
+Dissipation `−(2/3) ε I`. Diffusion, with `D = νI + (D/C_μ) R/ω` and `L(X) = Λ X + X Λᵀ`, `Λ_θr = 1`, `Λ_rθ = −1`
+(`L_rr = −2X_rθ`, `L_θθ = 2X_rθ`, `L_rθ = X_rr − X_θθ`, `L_rz = −X_θz`, `L_θz = X_rz`, `L_zz = 0`):
+
+    D_ij = (1/r) [r (D_rr R' + D_rθ L(R)/r)]' + L( D_θr R' + D_θθ L(R)/r ) / r
+
+(the blended D sits inside the two derivatives). `tr L = 0`, so k and ω have only the scalar operator
+`(1/r)(r D_rr-type q')'`; ω diffuses with `ν + σk/ω`, and `∇k·∇ω = k'ω'`.
+
+## 5. The unknown for ω and the boundary conditions
+
+The wall flows are solved in `s = ω^(-1/2)`, which is zero on a wall and linear there. Multiplying the ω equation by
+`−s³/2`, with `Γ = ν + σ k s²`:
+
+    V_n s' = (1/r^m)(r^m Γ s')' − 3 Γ s'²/s − α P s/(2k) + β/(2s) − σ_d s² max(−k' s', 0)        (+ time: ∂s/∂t = RHS − V_n s')
+
+(the ω-equation's cross term keeps its own max; `−k' s' > 0` exactly where `k'ω' > 0`). At a wall `s = 0`, `Γ = ν`, and
+the balance of the two singular terms gives `s' = √(β^ω/6ν)`, which is the near-wall solution of section 3, so no
+value of ω is prescribed anywhere.
+
+| end | U, V | R | s |
+|---|---|---|---|
+| wall (at rest or moving) | wall speed | 0 | 0 |
+| symmetry plane, free surface | zero gradient | R_uv = R_vw = 0, others zero gradient | zero gradient |
+| Couette centre (half domain) | U given | **all** zero gradient, R_uv included (the symmetry is a half turn about z, not a mirror); R_uw = R_vw = 0 | zero gradient |
+| axis | U even, V odd | rr, θθ, zz, rθ even; rz, θz odd; regularity gives R_rr = R_θθ, R_rθ = 0 there | even |
+| shear-free wall (Couette-Poiseuille, Cheng) | zero shear stress of U | 0 | 0 |
+
+**Starts** (SPEC section 4): `ν_t = min(0.41 u_τ d, 0.09 u_τ L)` and ten times it; `k = u_τ²/0.3` where that ν_t exceeds ν,
+falling as d² to the wall; `R = (2/3) k I` with the shear stresses `−ν_t` times twice the mean strain (limited to 0.6 k);
+`ω = max(k/ν_t, 6ν/(β^ω d²))`; U, V from a momentum solve with a damped mixing length. **Laminar:** the largest
+`ν_t = −R_shear·S/|S|²` over ν below 1. All other convergence rules are SPEC section 4's.
+
+## 6. Flow by flow
+
+| flow | domain, coordinate | unknowns | drive; scored output | defined by the publication? |
+|---|---|---|---|---|
+| 1 channel | 0..h, wall + symmetry | U, uu vv ww uv, s | G from Re_τ; U_b⁺ | yes |
+| 2 pipe | axis to wall | U, rr θθ zz rz, s (V = 0, R_rθ = R_θz = 0) | G from Re_b or Re_D; U_b⁺, λ | yes |
+| 3 plane Couette | wall to centre (point symmetry) | as channel | speed; C_f | yes |
+| 4 spanwise-rotating channel | 0..2h, two walls, frame at Ω | as channel | Re_b, Ro = 2Ωh/U_b; Re_τ each wall | yes, with the frame statement of section 3 |
+| 5 axially rotating pipe | axis to wall, frame of the wall | U, V, all six, s | Re_b, N = ΩR/U_b; λ | yes, same. V ≠ 0: a stress model does not keep solid-body rotation |
+| 6 curved channel | r_c ∓ H/2, two walls | V (= the streamwise flow), rr θθ zz rθ, s | K from Re_b (r-weighted mean); C_f each wall | yes. 1-D: no Dean cells |
+
+r increases from the convex (inner) to the concave wall in flow 6. In flow 4 with Ω > 0 and U > 0, the wall y = 0 is the
+anticyclonic (unstable) one.
+
+Other wall flows (same equations; only boundary conditions and drive differ):
+
+- **Annulus, open channel, Couette-Poiseuille:** plane or cylindrical forms above; defined.
+- **Injection/suction:** 4.1 with V_n. Defined. No mass-transfer condition on ω exists; smooth-wall values (SPEC).
+- **Sink flow:** similarity in `η = y/x`, `U = U_e f`, `R = U_e² r(η)`, `ω = (|U_e|/x) w(η)`. With shear-only
+  production, as SPEC section 4 fixes for the sink flow, every stress and k gain `−2 f r` (convective decay) and ω gains
+  `−2 f w`, exactly as for k-ω; zero ambient, the floor and the domain rules carry over. SPEC's rule was written for eddy
+  viscosities: for a stress model the exact production also has `∂U/∂x` terms in the normal stresses, outside the
+  thin-layer form. **Point for the judge**; taken here: SPEC's shear-only rule.
+- **Transitional and fully rough walls (13 rows): no defined form.** TMR gives no roughness condition for this model and
+  none was found by one search; the model's status on these rows is "cannot run". Borrowing Wilcox's rough ω value
+  would be our own model.
+- **Supersonic channel and pipe:** TMR's compressible form (ρ-weighted stresses, `S − (tr S) I/3` in Π, heat flux with
+  `ρk/ω` and Pr_t = 0.9, and the energy equation taking half the trace of D_ij). Defined. Two choices remain for the
+  judge: SPEC's uniform pressure drops `∂(p + ρR_nn)/∂n`, and SPEC's sentence "no diffusion of k in the energy
+  equation" is written for k-ω and SST while TMR includes it here.
+
+**Free shear** (last): `d = ∞`, so F1 = 0 and the model is SSG with the ω equation (σ_d = 1.712); TMR's free-stream
+condition and SPEC's ambient sequence apply to `k_e`, `ω_e` with isotropic `R_e`. The stresses take the thin-shear-layer
+similarity operators of `rows_f7_f5t.md` section 2, shear production only. Defined; not coded here.
+
+## 7. What the code does and does not cover
+
+`src/turbmom/b1d_ssglrr.py` covers the incompressible plane and cylindrical forms of 4.1 and 4.2 with the boundary
+conditions of section 5. Not coded: sink, compressible, free shear; rough walls cannot be run.
+
+## 8. Verification plan and pass lines (fixed before the first solve)
+
+Every case is checked against `frozen_inputs.json` before solving: a case whose inputs all lie within 2% of a row's is
+refused.
+
+| check | cases | pass line |
+|---|---|---|
+| terms, symbolic | section 4 | all differences zero |
+| laminar exact | channel, pipe, Couette, rotating channel, rotating pipe, curved channel, annulus, injection | 400 cells, every output within 1e-4 |
+| manufactured solutions | plane two walls (rotation), plane symmetry, transpiration, annulus, axis to wall with swirl and rotation | order ≥ 1.8 on the finest pair, error < 1e-3 |
+| grids and starts | the six flows of `solver_cases.json` (none a row) | SPEC section 4 steps 2-4, pair limit 0.1% |
+| second code | the same six, written separately from this page | 0.1% |
+| published 1-D channel (Yin, Table 1) | Re_τ 178.1, 392.2, 587.2: C_f ×10³ = 8.80, 6.69, 5.93; U_c⁺ = 17.55, 19.53, 20.52 | C_f within 1%, U_c⁺ within 0.5%. Re_τ 1994.8 is not solved (within 0.5% of a row) |
+| TMR flat plate, wall law | channel at Re_τ 3000 against TMR's u⁺(y⁺) at Re_θ 10000, y⁺ 1 to 200 | reported, no line: a boundary layer is not a channel |
+
+Realisability (normal stresses ≥ 0, `R_ij² ≤ R_ii R_jj`, and positivity of the whole tensor) and any laminar collapse
+are reported, never patched.
+
+**Disclosure.** While reading Yin's section 4.1 and searching the preprint for the model's frame convention, a few lines
+of its rotating-channel discussion at the benchmark's Re_b were on screen (a remark that this model tracks the
+stable-wall decay closely at low rotation and misses a feature at high rotation). No value was taken, and nothing here
+was chosen on it. Its Table 1 also prints DNS channel values at Reynolds numbers that are not rows.
