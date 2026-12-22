@@ -1,72 +1,82 @@
 
 curved channel  Re_b 40000  r_c/H 40.5  bulk velocity: area mean
-    n   200  start    1  tol 1e-09  convex 4.579750e-03  concave 5.410186e-03  max nu_t/nu   847.87  converged iters 12
-    n   400  start    1  tol 1e-09  convex 4.574805e-03  concave 5.404358e-03  max nu_t/nu   634.26  converged iters 12
-    n   400  start   10  tol 1e-09  convex 4.574805e-03  concave 5.404358e-03  max nu_t/nu   634.26  converged iters 12
-    n   400  start    1  tol 1e-10  convex 4.574805e-03  concave 5.404358e-03  max nu_t/nu   634.26  converged iters 12
+    n   200  start    1  tol 1e-09  convex 4.579750e-03  concave 5.410186e-03  max nu_t/nu   847.87  converged
+    n   400  start    1  tol 1e-09  convex 4.574805e-03  concave 5.404358e-03  max nu_t/nu   634.26  converged
+    n   200  start   10  tol 1e-09  convex 4.579750e-03  concave 5.410186e-03  max nu_t/nu   847.87  converged
+    n   400  start   10  tol 1e-09  convex 4.574805e-03  concave 5.404358e-03  max nu_t/nu   634.26  converged
+    n   400  start    1  tol 1e-10  convex 4.574805e-03  concave 5.404358e-03  max nu_t/nu   634.26  converged
   status: ok
 
 curved channel  Re_b 40000  r_c/H 40.5  bulk velocity: gap mean
-    n   200  start    1  tol 1e-09  convex 4.580974e-03  concave 5.411627e-03  max nu_t/nu   848.04  converged iters 12
-    n   400  start    1  tol 1e-09  convex 4.576030e-03  concave 5.405802e-03  max nu_t/nu   634.30  converged iters 12
-    n   400  start   10  tol 1e-09  convex 4.576030e-03  concave 5.405802e-03  max nu_t/nu   634.30  converged iters 12
-    n   400  start    1  tol 1e-10  convex 4.576030e-03  concave 5.405802e-03  max nu_t/nu   634.30  converged iters 12
+    n   200  start    1  tol 1e-09  convex 4.580974e-03  concave 5.411627e-03  max nu_t/nu   848.04  converged
+    n   400  start    1  tol 1e-09  convex 4.576030e-03  concave 5.405802e-03  max nu_t/nu   634.30  converged
+    n   200  start   10  tol 1e-09  convex 4.580974e-03  concave 5.411627e-03  max nu_t/nu   848.04  converged
+    n   400  start   10  tol 1e-09  convex 4.576030e-03  concave 5.405802e-03  max nu_t/nu   634.30  converged
+    n   400  start    1  tol 1e-10  convex 4.576030e-03  concave 5.405802e-03  max nu_t/nu   634.30  converged
   status: ok
 
 curved channel  Re_b 40000  r_c/H 20  bulk velocity: area mean
-    n   200  start    1  tol 1e-09  convex 4.197354e-03  concave 5.698460e-03  max nu_t/nu   801.00  converged iters 12
-    n   400  start    1  tol 1e-09  convex 4.192800e-03  concave 5.692462e-03  max nu_t/nu   937.07  converged iters 12
-    n   400  start   10  tol 1e-09  convex 4.192800e-03  concave 5.692462e-03  max nu_t/nu   937.07  converged iters 13
-    n   400  start    1  tol 1e-10  convex 4.192800e-03  concave 5.692462e-03  max nu_t/nu   937.07  converged iters 12
+    n   200  start    1  tol 1e-09  convex 4.197354e-03  concave 5.698460e-03  max nu_t/nu   801.00  converged
+    n   400  start    1  tol 1e-09  convex 4.192800e-03  concave 5.692462e-03  max nu_t/nu   937.07  converged
+    n   200  start   10  tol 1e-09  convex 4.197354e-03  concave 5.698460e-03  max nu_t/nu   801.00  converged
+    n   400  start   10  tol 1e-09  convex 4.192800e-03  concave 5.692462e-03  max nu_t/nu   937.07  converged
+    n   400  start    1  tol 1e-10  convex 4.192800e-03  concave 5.692462e-03  max nu_t/nu   937.07  converged
   status: ok
 
 curved channel  Re_b 40000  r_c/H 20  bulk velocity: gap mean
-    n   200  start    1  tol 1e-09  convex 4.201116e-03  concave 5.703547e-03  max nu_t/nu   801.32  converged iters 12
-    n   400  start    1  tol 1e-09  convex 4.196563e-03  concave 5.697546e-03  max nu_t/nu   937.40  converged iters 12
-    n   400  start   10  tol 1e-09  convex 4.196563e-03  concave 5.697546e-03  max nu_t/nu   937.40  converged iters 13
-    n   400  start    1  tol 1e-10  convex 4.196563e-03  concave 5.697546e-03  max nu_t/nu   937.40  converged iters 12
+    n   200  start    1  tol 1e-09  convex 4.201116e-03  concave 5.703547e-03  max nu_t/nu   801.32  converged
+    n   400  start    1  tol 1e-09  convex 4.196563e-03  concave 5.697546e-03  max nu_t/nu   937.40  converged
+    n   200  start   10  tol 1e-09  convex 4.201116e-03  concave 5.703547e-03  max nu_t/nu   801.32  converged
+    n   400  start   10  tol 1e-09  convex 4.196563e-03  concave 5.697546e-03  max nu_t/nu   937.40  converged
+    n   400  start    1  tol 1e-10  convex 4.196563e-03  concave 5.697546e-03  max nu_t/nu   937.40  converged
   status: ok
 
 curved channel  Re_b 40000  r_c/H 10  bulk velocity: area mean
-    n   200  start    1  tol 1e-09  convex 3.651571e-03  concave 6.019639e-03  max nu_t/nu   284.28  converged iters 12
-    n   400  start    1  tol 1e-09  convex 3.646866e-03  concave 6.012934e-03  max nu_t/nu   430.59  converged iters 12
-    n   400  start   10  tol 1e-09  convex 3.646866e-03  concave 6.012934e-03  max nu_t/nu   430.59  converged iters 13
-    n   400  start    1  tol 1e-10  convex 3.646866e-03  concave 6.012934e-03  max nu_t/nu   430.59  converged iters 12
+    n   200  start    1  tol 1e-09  convex 3.651571e-03  concave 6.019639e-03  max nu_t/nu   284.28  converged
+    n   400  start    1  tol 1e-09  convex 3.646866e-03  concave 6.012934e-03  max nu_t/nu   430.59  converged
+    n   200  start   10  tol 1e-09  convex 3.651571e-03  concave 6.019639e-03  max nu_t/nu   284.28  converged
+    n   400  start   10  tol 1e-09  convex 3.646866e-03  concave 6.012934e-03  max nu_t/nu   430.59  converged
+    n   400  start    1  tol 1e-10  convex 3.646866e-03  concave 6.012934e-03  max nu_t/nu   430.59  converged
   status: ok
 
 curved channel  Re_b 40000  r_c/H 10  bulk velocity: gap mean
-    n   200  start    1  tol 1e-09  convex 3.659730e-03  concave 6.032925e-03  max nu_t/nu   284.52  converged iters 12
-    n   400  start    1  tol 1e-09  convex 3.655041e-03  concave 6.026215e-03  max nu_t/nu   430.80  converged iters 12
-    n   400  start   10  tol 1e-09  convex 3.655041e-03  concave 6.026215e-03  max nu_t/nu   430.80  converged iters 13
-    n   400  start    1  tol 1e-10  convex 3.655041e-03  concave 6.026215e-03  max nu_t/nu   430.80  converged iters 12
+    n   200  start    1  tol 1e-09  convex 3.659730e-03  concave 6.032925e-03  max nu_t/nu   284.52  converged
+    n   400  start    1  tol 1e-09  convex 3.655041e-03  concave 6.026215e-03  max nu_t/nu   430.80  converged
+    n   200  start   10  tol 1e-09  convex 3.659730e-03  concave 6.032925e-03  max nu_t/nu   284.52  converged
+    n   400  start   10  tol 1e-09  convex 3.655041e-03  concave 6.026215e-03  max nu_t/nu   430.80  converged
+    n   400  start    1  tol 1e-10  convex 3.655041e-03  concave 6.026215e-03  max nu_t/nu   430.80  converged
   status: ok
 
 curved channel  Re_b 40000  r_c/H 6  bulk velocity: area mean
-    n   200  start    1  tol 1e-09  convex 3.158244e-03  concave 6.202254e-03  max nu_t/nu   155.57  converged iters 12
-    n   400  start    1  tol 1e-09  convex 3.153726e-03  concave 6.195107e-03  max nu_t/nu   364.20  converged iters 12
-    n   400  start   10  tol 1e-09  convex 3.153726e-03  concave 6.195107e-03  max nu_t/nu   364.20  converged iters 138
-    n   400  start    1  tol 1e-10  convex 3.153726e-03  concave 6.195107e-03  max nu_t/nu   364.20  converged iters 12
+    n   200  start    1  tol 1e-09  convex 3.158244e-03  concave 6.202254e-03  max nu_t/nu   155.57  converged
+    n   400  start    1  tol 1e-09  convex 3.153726e-03  concave 6.195107e-03  max nu_t/nu   364.20  converged
+    n   200  start   10  tol 1e-09  convex 3.158244e-03  concave 6.202254e-03  max nu_t/nu   155.57  converged
+    n   400  start   10  tol 1e-09  convex 3.153726e-03  concave 6.195107e-03  max nu_t/nu   364.20  converged
+    n   400  start    1  tol 1e-10  convex 3.153726e-03  concave 6.195107e-03  max nu_t/nu   364.20  converged
   status: ok
 
 curved channel  Re_b 40000  r_c/H 6  bulk velocity: gap mean
-    n   200  start    1  tol 1e-09  convex 3.167980e-03  concave 6.220647e-03  max nu_t/nu   155.78  converged iters 12
-    n   400  start    1  tol 1e-09  convex 3.163446e-03  concave 6.213491e-03  max nu_t/nu   365.90  converged iters 12
-    n   400  start   10  tol 1e-09  convex 3.163446e-03  concave 6.213491e-03  max nu_t/nu   365.90  converged iters 19
-    n   400  start    1  tol 1e-10  convex 3.163446e-03  concave 6.213491e-03  max nu_t/nu   365.90  converged iters 12
+    n   200  start    1  tol 1e-09  convex 3.167980e-03  concave 6.220647e-03  max nu_t/nu   155.78  converged
+    n   400  start    1  tol 1e-09  convex 3.163446e-03  concave 6.213491e-03  max nu_t/nu   365.90  converged
+    n   200  start   10  tol 1e-09  convex 3.167980e-03  concave 6.220647e-03  max nu_t/nu   155.78  converged
+    n   400  start   10  tol 1e-09  convex 3.163446e-03  concave 6.213491e-03  max nu_t/nu   365.90  converged
+    n   400  start    1  tol 1e-10  convex 3.163446e-03  concave 6.213491e-03  max nu_t/nu   365.90  converged
   status: ok
 
 curved channel  Re_b 40000  r_c/H 3  bulk velocity: area mean
-    n   200  start    1  tol 1e-09  convex 2.198389e-03  concave 6.248533e-03  max nu_t/nu   138.04  converged iters 14
-    n   400  start    1  tol 1e-09  convex 2.192098e-03  concave 6.240635e-03  max nu_t/nu   137.94  converged iters 14
-    n   400  start   10  tol 1e-09  convex 1.615837e-03  concave 1.521009e-03  max nu_t/nu   130.29  NOT CONVERGED iters 400
-    n   400  start    1  tol 1e-10  convex 2.192098e-03  concave 6.240635e-03  max nu_t/nu   137.94  converged iters 14
-  status: unconverged
+    n   200  start    1  tol 1e-09  convex 2.198389e-03  concave 6.248533e-03  max nu_t/nu   138.04  converged
+    n   400  start    1  tol 1e-09  convex 2.192098e-03  concave 6.240635e-03  max nu_t/nu   137.94  converged
+    n   200  start   10  tol 1e-09  convex 2.198389e-03  concave 6.248533e-03  max nu_t/nu   138.04  converged
+    n   400  start   10  tol 1e-09  convex 2.192098e-03  concave 6.240635e-03  max nu_t/nu   137.94  converged
+    n   400  start    1  tol 1e-10  convex 2.192098e-03  concave 6.240635e-03  max nu_t/nu   137.94  converged
+  status: ok
 
 curved channel  Re_b 40000  r_c/H 3  bulk velocity: gap mean
-    n   200  start    1  tol 1e-09  convex 2.190359e-03  concave 6.227357e-03  max nu_t/nu   249.83  converged iters 14
-    n   400  start    1  tol 1e-09  convex 2.184102e-03  concave 6.219503e-03  max nu_t/nu   137.73  converged iters 14
-    n   400  start   10  tol 1e-09  convex 2.184102e-03  concave 6.219503e-03  max nu_t/nu   137.73  converged iters 73
-    n   400  start    1  tol 1e-10  convex 2.184102e-03  concave 6.219503e-03  max nu_t/nu   137.73  converged iters 14
+    n   200  start    1  tol 1e-09  convex 2.190359e-03  concave 6.227357e-03  max nu_t/nu   249.83  converged
+    n   400  start    1  tol 1e-09  convex 2.184102e-03  concave 6.219503e-03  max nu_t/nu   137.73  converged
+    n   200  start   10  tol 1e-09  convex 2.190359e-03  concave 6.227357e-03  max nu_t/nu   249.83  converged
+    n   400  start   10  tol 1e-09  convex 2.184102e-03  concave 6.219503e-03  max nu_t/nu   137.73  converged
+    n   400  start    1  tol 1e-10  convex 2.184102e-03  concave 6.219503e-03  max nu_t/nu   137.73  converged
   status: ok
 
 C_f by wall (primary: area-weighted bulk velocity; gap mean beside)
@@ -79,7 +89,5 @@ r_c/H 10    convex   3.646866e-03 3.816329e-03     -4.4% ok             400     
 r_c/H 10    concave  6.012934e-03 6.360765e-03     -5.5% ok             400        -5.3% ok          
 r_c/H 6     convex   3.153726e-03 3.532208e-03    -10.7% ok             400       -10.4% ok          
 r_c/H 6     concave  6.195107e-03 6.404617e-03     -3.3% ok             400        -3.0% ok          
-r_c/H 3     convex   2.192098e-03 2.877417e-03    -23.8% unconverged    400       -24.1% ok          
-                     1.615837e-03  (second start)
-r_c/H 3     concave  6.240635e-03 6.202748e-03     +0.6% unconverged    400        +0.3% ok          
-                     1.521009e-03  (second start)
+r_c/H 3     convex   2.192098e-03 2.877417e-03    -23.8% ok             400       -24.1% ok          
+r_c/H 3     concave  6.240635e-03 6.202748e-03     +0.6% ok             400        +0.3% ok          

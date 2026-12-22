@@ -1,8 +1,9 @@
 plane Couette  Re_tau 700; simulation end points (Re_tau, C_f): 509.47 0.005056, 989.39 0.004302
-    n   200  start    1  tol 1e-09  lower 4.444269e-03  upper 4.444269e-03  max nu_t/nu   175.96  converged iters 10
-    n   400  start    1  tol 1e-09  lower 4.439186e-03  upper 4.439186e-03  max nu_t/nu   176.02  converged iters 10
-    n   400  start   10  tol 1e-09  lower 4.439186e-03  upper 4.439186e-03  max nu_t/nu   176.02  converged iters 75
-    n   400  start    1  tol 1e-10  lower 4.439186e-03  upper 4.439186e-03  max nu_t/nu   176.02  converged iters 11
+    n   200  start    1  tol 1e-09  lower 4.444269e-03  upper 4.444269e-03  max nu_t/nu   175.96  converged
+    n   400  start    1  tol 1e-09  lower 4.439186e-03  upper 4.439186e-03  max nu_t/nu   176.02  converged
+    n   200  start   10  tol 1e-09  lower 4.444269e-03  upper 4.444269e-03  max nu_t/nu   175.96  converged
+    n   400  start   10  tol 1e-09  lower 4.439186e-03  upper 4.439186e-03  max nu_t/nu   176.02  converged
+    n   400  start    1  tol 1e-10  lower 4.439186e-03  upper 4.439186e-03  max nu_t/nu   176.02  converged
   status: ok
 
 C_f by wall

@@ -1,50 +1,45 @@
 
 rotating pipe  Re_b 44001  N 0
-    n   200  start    1  tol 1e-09  wall 2.214662e-02  max nu_t/nu   113.21  converged iters 12
-    n   400  start    1  tol 1e-09  wall 2.213944e-02  max nu_t/nu   113.21  converged iters 13
-    n   400  start   10  tol 1e-09  wall 2.213944e-02  max nu_t/nu   113.21  converged iters 12
-    n   400  start    1  tol 1e-10  wall 2.213944e-02  max nu_t/nu   113.21  converged iters 13
+    n   200  start    1  tol 1e-09  wall 2.214662e-02  max nu_t/nu   113.21  converged
+    n   400  start    1  tol 1e-09  wall 2.213944e-02  max nu_t/nu   113.21  converged
+    n   200  start   10  tol 1e-09  wall 2.214662e-02  max nu_t/nu   113.21  converged
+    n   400  start   10  tol 1e-09  wall 2.213944e-02  max nu_t/nu   113.21  converged
+    n   400  start    1  tol 1e-10  wall 2.213944e-02  max nu_t/nu   113.21  converged
   status: ok
 
 rotating pipe  Re_b 44001  N 0.25
-    n   200  start    1  tol 1e-09  wall 2.108484e-02  max nu_t/nu    93.02  converged iters 12
-    n   400  start    1  tol 1e-09  wall 2.107903e-02  max nu_t/nu    93.15  converged iters 13
-    n   400  start   10  tol 1e-09  wall 2.107903e-02  max nu_t/nu    93.15  converged iters 12
-    n   400  start    1  tol 1e-10  wall 2.107903e-02  max nu_t/nu    93.15  converged iters 13
+    n   200  start    1  tol 1e-09  wall 2.108484e-02  max nu_t/nu    93.02  converged
+    n   400  start    1  tol 1e-09  wall 2.107903e-02  max nu_t/nu    93.15  converged
+    n   200  start   10  tol 1e-09  wall 2.108484e-02  max nu_t/nu    93.02  converged
+    n   400  start   10  tol 1e-09  wall 2.107903e-02  max nu_t/nu    93.15  converged
+    n   400  start    1  tol 1e-10  wall 2.107903e-02  max nu_t/nu    93.15  converged
   status: ok
 
 rotating pipe  Re_b 44001  N 0.5
-    n   200  start    1  tol 1e-09  wall 1.811916e-02  max nu_t/nu    60.72  converged iters 13
-    n   400  start    1  tol 1e-09  wall 1.811394e-02  max nu_t/nu    60.87  converged iters 17
-    n   400  start   10  tol 1e-09  wall 1.811394e-02  max nu_t/nu    60.87  converged iters 98
-    n   400  start    1  tol 1e-10  wall 1.811394e-02  max nu_t/nu    60.87  converged iters 17
+    n   200  start    1  tol 1e-09  wall 1.811916e-02  max nu_t/nu    60.72  converged
+    n   400  start    1  tol 1e-09  wall 1.811394e-02  max nu_t/nu    60.87  converged
+    n   200  start   10  tol 1e-09  wall 1.811916e-02  max nu_t/nu    60.72  converged
+    n   400  start   10  tol 1e-09  wall 1.811394e-02  max nu_t/nu    60.87  converged
+    n   400  start    1  tol 1e-10  wall 1.811394e-02  max nu_t/nu    60.87  converged
   status: ok
 
 rotating pipe  Re_b 44001  N 1
-    n   200  start    1  tol 1e-09  wall 5.574910e-03  max nu_t/nu     7.81  converged iters 69
-    n   400  start    1  tol 1e-09  wall 5.572144e-03  max nu_t/nu     7.82  converged iters 53
-    n   400  start   10  tol 1e-09  wall 5.572144e-03  max nu_t/nu     7.82  converged iters 128
-    n   400  start    1  tol 1e-10  wall 5.572144e-03  max nu_t/nu     7.82  converged iters 53
+    n   200  start    1  tol 1e-09  wall 5.574910e-03  max nu_t/nu     7.81  converged
+    n   400  start    1  tol 1e-09  wall 5.572144e-03  max nu_t/nu     7.82  converged
+    n   200  start   10  tol 1e-09  wall 5.574910e-03  max nu_t/nu     7.81  converged
+    n   400  start   10  tol 1e-09  wall 5.572144e-03  max nu_t/nu     7.82  converged
+    n   400  start    1  tol 1e-10  wall 5.572144e-03  max nu_t/nu     7.82  converged
   status: ok
 
 rotating pipe  Re_b 44001  N 2
-    n   200  start    1  tol 1e-09  wall 1.452616e-03  max nu_t/nu     0.00  NOT CONVERGED iters 400
-    n   400  start    1  tol 1e-09  wall 1.661854e-03  max nu_t/nu     0.00  NOT CONVERGED iters 400
-    n   800  start    1  tol 1e-09  wall 2.310813e-03  max nu_t/nu     0.00  NOT CONVERGED iters 400
-    n  1600  start    1  tol 1e-09  wall 1.696899e-03  max nu_t/nu     0.00  NOT CONVERGED iters 400
-    n  3200  start    1  tol 1e-09  wall 2.149388e-03  max nu_t/nu     1.16  NOT CONVERGED iters 400
-    n  3200  start   10  tol 1e-09  wall 1.588849e-03  max nu_t/nu     0.00  NOT CONVERGED iters 400
-    n  3200  start    1  tol 1e-10  wall 2.149388e-03  max nu_t/nu     1.16  NOT CONVERGED iters 400
+    start    1  tol 1e-09  NOT CONVERGED (on the 200 or a finer grid)
+    start   10  tol 1e-09  NOT CONVERGED (on the 200 or a finer grid)
   status: unconverged
 
 rotating pipe  Re_b 44001  N 4
-    n   200  start    1  tol 1e-09  wall 1.454492e-03  max nu_t/nu     0.00  NOT CONVERGED iters 400
-    n   400  start    1  tol 1e-09  wall 1.454512e-03  max nu_t/nu     0.00  NOT CONVERGED iters 400
-    n   800  start    1  tol 1e-09  wall 1.454517e-03  max nu_t/nu     0.00  NOT CONVERGED iters 400
-    n  1600  start    1  tol 1e-09  wall 1.454518e-03  max nu_t/nu     0.00  NOT CONVERGED iters 400
-    n  3200  start    1  tol 1e-09  wall 1.799722e-03  max nu_t/nu     0.00  NOT CONVERGED iters 400
-    n  3200  start   10  tol 1e-09  wall 1.454518e-03  max nu_t/nu     0.00  NOT CONVERGED iters 400
-    n  3200  start    1  tol 1e-10  wall 1.799722e-03  max nu_t/nu     0.00  NOT CONVERGED iters 400
+    n   200  start    1  tol 1e-09  wall 1.454492e-03  max nu_t/nu     0.00  converged
+    n   400  start    1  tol 1e-09  wall 1.454512e-03  max nu_t/nu     0.00  converged
+    start   10  tol 1e-09  NOT CONVERGED (on the 200 or a finer grid)
   status: unconverged
 
 lambda, relative to N = 0 (model's own; simulation over lambda_0 of the paper, column 17)
@@ -53,22 +48,20 @@ N 0       0.022139    0.021188    +4.5%   1.0000   0.9923        - ok           
 N 0.25    0.021079    0.019562    +7.8%   0.9521   0.9162    +3.9% ok             400
 N 0.5     0.018114    0.016982    +6.7%   0.8182   0.7953    +2.9% ok             400
 N 1       0.005572    0.013158   -57.7%   0.2517   0.6163   -59.2% ok             400
-N 2       0.002149    0.010806   -80.1%   0.0971   0.5061   -80.8% unconverged   3200
-          0.001589  (second start)
-N 4       0.001800    0.009441   -80.9%   0.0813   0.4422   -81.6% unconverged   3200
-          0.001455  (second start)
+N 2              -    0.010806        -        -   0.5061        - unconverged      -
+N 4       0.001455    0.009441   -84.6%   0.0657   0.4422   -85.1% unconverged    400
 
 same, with the simulation's N = 0 taken from its own file (lambda 2.1188e-02, column 12):
   N 0.25 error   +3.1%
   N 0.5  error   +2.1%
   N 1    error  -59.5%
-  N 2    error  -81.0%
-  N 4    error  -81.8%
+  N 2    error -
+  N 4    error  -85.3%
 
 exponent of the swirl profile over r/R 0.3-0.7
   point     model simulation
   N 0.25    2.023      2.022
   N 0.5     1.975      2.021
   N 1       1.731      1.868
-  N 2       1.005      1.607
+  N 2           -      1.607
   N 4       1.000      1.376
