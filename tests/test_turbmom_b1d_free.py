@@ -1,5 +1,7 @@
 """Short checks of the B1D free-shear solver (src/turbmom/b1d_free.py).  No turbulence-model S is shown."""
+import ast
 import math
+from pathlib import Path
 
 import pytest
 
@@ -180,3 +182,13 @@ def test_a_singular_matrix_is_a_status_of_the_second_code(monkeypatch):
 
     monkeypatch.setattr(second, "splu", splu)
     assert second.solve("mixing_r03", "sa")["status"] == "unconverged"
+
+
+def test_b1d_free_takes_only_these_constants_from_b1d():
+    """the log tag names them in place of b1d.py's hash: any other use of b1d.py would go unrecorded."""
+    tree = ast.parse(Path(free.__file__).read_text(encoding="utf-8"))
+    imports = [n for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom))]
+    names = [a.name for n in imports if isinstance(n, ast.ImportFrom) and n.module == "b1d" for a in n.names]
+    assert names == ["BSTAR", "CB1", "CB2", "SIG", "SW2", "BE2", "AL2"]
+    others = [a.name for n in imports for a in n.names if "b1d" in a.name or (getattr(n, "module", "") or "") == "turbmom"]
+    assert others == []
