@@ -161,3 +161,5 @@ One limit of the held test: if H and Re_theta of a sink record are accepted on d
 a grid after the first of them, the ambient sequence is solved again, and the earlier ambient solves are no longer in the
 test. The row's `failed_checks` line shows that this happened.
 
+The off-row sweep does not compare k-omega on the rough pipe at r/k 12 to 18 or SST at r/k 12 and 14 (the second code
+is not settled there); `turbmom_b1d_solver_rpfine.log` compares them with the second code refined to 1280 elements.
