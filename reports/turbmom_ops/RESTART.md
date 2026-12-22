@@ -42,7 +42,7 @@ curvature too weakly. Its failing term is not named. A roll equation on the stra
 ([report](ideas/inventor/2026-12-22_roll_carried_stress.md)); the inventor argues that rotation and curvature can drive rolls by a
 linear instability and plane Couette cannot, so one such mechanism does not cover both. The same roll equation on
 the stress model's own viscosity is killed too ([screen](b1d/screen_roll.md)): rolls grow and could repair the concave wall, but do nothing for the convex one. The published stress model's errors are its own: a second code agrees within 0.05% and 12 of 12 published values are reproduced (branch
-`claude/b1d-stress-transport`); near Ro 0.15 it has a fold and an oscillating state. In the rotating pipe its pressure-strain for the shear stress is
+[second code](b1d/rsm_second_code.md)); near Ro 0.15 it has a fold and an oscillating state. In the rotating pipe its pressure-strain for the shear stress is
 the failing term ([report](ideas/inventor/2026-12-22_stabilised_walls.md)): it turns the axial stress into the azimuthal one too strongly. The simulated u_θu_z is only 0.04 to 0.08 of the model's (Ashton et al. 2019), which confirms that; but the
 lead drawn from it, less turning of elongated eddies, is dead ([follow-up](ideas/inventor/2026-12-22_stabilised_walls_followup.md)). A new rapid-pressure model must first pass two
 numbers on the pipe: cancel nearly all of the Coriolis source of u_θu_z, and raise the loss of u_zu_r by about 2Ωk/ε. The stable and the convex wall err in opposite

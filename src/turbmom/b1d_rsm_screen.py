@@ -6,6 +6,8 @@ else. Definitions are written in reports/turbmom_ops/b1d/screen_rsm.md, committe
 from pathlib import Path
 
 import numpy as np
+from scipy.sparse import diags
+from scipy.sparse.linalg import splu
 
 from . import b1d_rsm as m
 
@@ -131,6 +133,14 @@ def couette_case(p, weight=None):
                   stretch=m.stretch_for(ret, 100), constraint=("wall_hi", 0, 1.0), drive="Uhi")
 
 
+def published_rotating_case(p, weight=None):
+    """Spanwise-rotating channel of Manceau (2015), figure 8: U_b = 1, half gap 1."""
+    reb = p["Re_b"]
+    ut = p["utau0"]
+    return m.Case("plane", 0.0, 2.0, "wall", "wall", nu=1.0 / reb, f=ut**2, omega=0.5 * p["Ro"], utau=ut, lref=1.0,
+                  stretch=m.stretch_for(ut * reb, 100), constraint=("area", 0, 1.0), drive="f")
+
+
 # ----- solving ------------------------------------------------------------------------------------------------------
 def friction(kind, s, q):
     """Friction by wall, in the simulation's definition."""
@@ -251,3 +261,113 @@ def run_point(kind, case_of, p, weight=None, log=print):
 def cell(r, wall, fmt="%12.6e"):
     """A friction value for a table; '-' when the solve did not converge."""
     return fmt % r["fr"][wall] if r["ok"] else "%12s" % "-"
+
+
+# ----- branches: continuation and time marching ----------------------------------------------------------------------
+ROT = [0.12, 0.14, 0.15, 0.151, 0.153, 0.156, 0.165, 0.18, 0.21, 0.25, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5]
+PIPE = [1.0, 1.25, 1.5, 2.0, 4.0]
+N_CELLS = 200
+
+
+def unsteady(s, q, dt, steps):
+    """Implicit Euler, one linearisation per step; returns the friction history and the last field."""
+    c, n = s.case, s.n
+    mass = np.ones((n, m.NV))
+    mass[:, 9] = 0.0
+    scale = s.scales(q)
+    hist = []
+    for _ in range(steps):
+        r = s.residual(q)
+        lu = splu((diags((mass / dt).ravel()) - s.jacobian(q, r, scale)).tocsc())
+        dq = lu.solve(r.ravel()).reshape(n, m.NV)
+        value, grad, direct = s.measure(q)
+        x2 = lu.solve(s.drive_column(q, r).ravel()).reshape(n, m.NV)
+        dc = (c.constraint[2] - value - np.sum(grad * dq)) / (np.sum(grad * x2) + direct)
+        new = q + dq + x2 * dc
+        s.set_drive(s.get_drive() + dc)
+        for j in (2, 3, 4, 8):
+            new[:, j] = np.maximum(new[:, j], 0.5 * q[:, j])
+        new[:, 9] = np.clip(new[:, 9], 0.0, 1.0)
+        q = new
+        hist.append(s.wall_stress(q))
+    return hist, q
+
+
+def branches(kind, values, case_at, walls, steps=600, down=True, log=print):
+    """walls(wall_stress) -> dict of friction by wall."""
+    state = {}
+    q = drive = None
+    for direction, seq in (("up", values), ("down", values[::-1]))[:2 if down else 1]:
+        log("\n%s, %s" % (kind, direction))
+        for v in seq:
+            s = m.Solver(case_at(v), N_CELLS)
+            if q is None:
+                for r in ladder(*first(kind, v), 1.0):
+                    break
+                assert r["ok"]
+                s, q_new, ok = r["s"], r["q"], True
+            else:
+                s.set_drive(drive)
+                q_new, ok = converge(s, q)
+            dies = "  %7.3f  turbulence dies (largest nu_t/nu below 1): the laminar solution" % v
+            if ok and s.max_nut_ratio(q_new) < 1:
+                log(dies)                              # the next value starts from the last turbulent solution
+                continue
+            if ok:
+                q, drive = q_new, s.get_drive()
+                fr = walls(s.wall_stress(q))
+                log("  %7.3f  steady     %s  max nu_t/nu %7.2f"
+                      % (v, "  ".join("%s %.5e" % kv for kv in fr.items()), s.max_nut_ratio(q)))
+                state[(direction, v)] = fr
+                continue
+            s.set_drive(drive)
+            T = s.case.lref / s.case.utau
+            try:
+                hist, last = unsteady(s, q.copy(), 0.05 * T, steps)
+            except RuntimeError:                                    # singular matrix: the march broke down
+                log("  %7.3f  no steady solution reached; the time march breaks down" % v)
+                continue
+            if s.max_nut_ratio(last) < 1:
+                log(dies)
+                continue
+            mid = [walls(t) for t in hist[steps // 3: 2 * steps // 3]]
+            tail = [walls(t) for t in hist[2 * steps // 3:]]
+            lo = {w: min(t[w] for t in tail) for w in tail[0]}
+            hi = {w: max(t[w] for t in tail) for w in tail[0]}
+            shape = []
+            for w in lo:
+                d = np.diff([t[w] for t in tail])
+                how = "falling" if np.all(d <= 0) else "rising" if np.all(d >= 0) else "going up and down"
+                shape.append("%s %.1e to %.1e (middle third %.1e to %.1e), %s"
+                             % (w, lo[w], hi[w], min(t[w] for t in mid), max(t[w] for t in mid), how))
+            log("  %7.3f  no steady solution reached; time march over %d turnovers, last third: %s"
+                % (v, round(0.05 * steps), "; ".join(shape)))
+    if not down:
+        return
+    log("\n%s: up against down, where both are steady (relative difference of each wall's friction)" % kind)
+    for v in values:
+        if ("up", v) in state and ("down", v) in state:
+            a, b = state[("up", v)], state[("down", v)]
+            log("  %7.3f  %s" % (v, "  ".join("%s %.1e" % (w, abs(a[w] / b[w] - 1)) for w in a)))
+        else:
+            log("  %7.3f  not steady in both directions" % v)
+
+
+def first(kind, v):
+    if kind == "rotating channel":
+        return "rotch", rotating_channel_case, rot_point(v)
+    return "pipe", rotating_pipe_case, pipe_point(v)
+
+
+def rot_point(ro):
+    pts = rotating_channel_points()
+    p = dict(min(pts, key=lambda x: abs(x["Ro"] - ro)))
+    p["Ro"] = ro
+    return p
+
+
+def pipe_point(n):
+    pts = rotating_pipe_points()
+    p = dict(min(pts, key=lambda x: abs(x["N"] - n)))
+    p["N"] = n
+    return p
