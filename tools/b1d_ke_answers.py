@@ -133,13 +133,13 @@ def word(function, choices, where):
     return good[0]
 
 
-def answer(rid, row, record, prov, diff):
+def answer(rid, row, record, prov, diff, siblings=None):
     solves = {}
     for name, solve in record["solves"].items():
         starts = []
         for s in solve["starts"]:
             def state(c, s=s):
-                S.start_state(dict(s, status=c), row, None, rid)
+                S.start_state(dict(s, status=c), row, siblings, rid)
             starts.append(dict(s, status=word(state, S.STATES, f"{rid} {name} start {s['start']}")))
         solves[name] = dict(starts=starts)
     out = dict(row_id=rid, column=T.COLUMN, inputs=S.inputs_of(row), single_code=False,
@@ -148,7 +148,7 @@ def answer(rid, row, record, prov, diff):
         out["second_code"] = dict(max_rel_difference=diff)
 
     def state(c):
-        got = S.row_state(dict(out, status=c), row, None, rid)[0]
+        got = S.row_state(dict(out, status=c), row, siblings, rid)[0]
         if got != c:
             raise S.Refused(f"the numbers give {got}")
 
@@ -276,7 +276,10 @@ def build(directory, trial, invented=False, rulings=None):
                 continue
             record = ruled(record, digest, rulings[rid], rid)
             said = [f"held, ruled {rulings[rid]['ruling']} ({rulings[rid]['report']})"]
-        a = answer(rid, row, record, prov, diffs[row["flow"]])
+        # a sink row is judged with its sibling (Re_theta and H of the same K), as the scorer does
+        siblings = {r["quantity"]: r for r in rows.values() if r["flow_kind"] == "sink"
+                    and r["case_inputs"]["K"] == row["case_inputs"]["K"]} if row["flow_kind"] == "sink" else None
+        a = answer(rid, row, record, prov, diffs[row["flow"]], siblings)
         answers.append(a)
         said += notes(record, diffs[row["flow"]])
         blocks += [f"## {rid}: {a['status']}"] + [f"- {x}" for x in said] + [""]
