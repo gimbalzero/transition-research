@@ -65,3 +65,24 @@ def test_finer_grids_go_to_3200_and_label_a_failure_without_changing_the_status(
     assert run.status == "turbulent" and f["grids"][-1] >= free.FINE_N
     assert f["values"][f["grids"].index(3200)] is None and f["labels"] == [free.FAILED]
     assert run.value == f["values"][1]              # the accepted value of the pair 400, 800 stays the score
+
+
+def test_raw_record_carries_the_pair_the_sequences_and_every_solve():
+    run = free.FreeRun("plane_jet", "sa", 1.0, lambda s: 1e-3 * abs(s)).run().refine()
+    raw = run.raw()
+    assert raw["pair"]["grids"][1] == 2 * raw["pair"]["grids"][0] and raw["pair"]["values"][1] == raw["value"]
+    assert raw["ambient_sequence"] and raw["domain_sequence"][0][0] == 1 and raw["value_tight"] is not None
+    assert all(x["scaled_residual"] < x["tol"] for x in raw["solves"] if x["status"] == "converged")
+
+
+def test_a_node_driven_to_zero_is_not_converged():
+    """the judge's fault: a state whose step test passes but whose equations do not hold at one node."""
+    layer = free.Layer("plane_jet", "sa", 0.6, 200)
+    U, g, edge = layer.start(1.0)
+    assert layer.newton(U, g, edge, tol=1e-8, cfl=0.3, maxit=2000)[0]
+    assert layer.newton(U, g, edge, check_only=True)[0]
+    bad = {k: v.copy() for k, v in U.items()}
+    i = int((bad["nt"] > 0.3 * bad["nt"].max()).nonzero()[0][-1])
+    bad["nt"][i] *= 1e-6
+    assert not layer.newton(bad, dict(g), edge, check_only=True)[0]
+    assert layer.last_check[1] > 1e-3

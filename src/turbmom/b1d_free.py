@@ -20,6 +20,7 @@ from scipy.sparse.linalg import splu
 
 from .b1d import BSTAR, CB1, CB2, SIG, SW2, BE2, AL2
 
+CLIM = 7.0 / 8.0                     # k-omega 2006 stress-limiter constant (the off-row check changes it)
 FINE_N = 3200                        # SPEC section 4: after an accepted pair every solve goes on to at least this
 MOVED = "finer grid moved more than the limit"
 FAILED = "finer grid failed"
@@ -125,7 +126,7 @@ class Layer:
             return U["nt"]
         k, w = U["k"], np.maximum(U["w"], 1e-30)
         if self.model == "kw":
-            return k / np.maximum(w, 0.875 * np.abs(df) / math.sqrt(BSTAR))
+            return k / np.maximum(w, CLIM * np.abs(df) / math.sqrt(BSTAR))
         return k / w
 
     # ---- residual -----------------------------------------------------------------------------------------------
@@ -181,7 +182,7 @@ class Layer:
             if self.model == "kw":
                 gk, gw = 0.6 * k / w, 0.5 * k / w
                 Pk = np.minimum(nut * df**2, 20 * BSTAR * w * k)
-                Pw = 13.0 / 25.0 * df**2 * w / np.maximum(w, 0.875 * np.abs(df) / math.sqrt(BSTAR))
+                Pw = 13.0 / 25.0 * df**2 * w / np.maximum(w, CLIM * np.abs(df) / math.sqrt(BSTAR))
                 beta = 0.0708 * np.ones(self.n)
                 if jet and m == 1:                  # vortex stretching, thin-layer form (section 2.4)
                     v_r = f - p * np.where(x != 0, F / np.where(x != 0, x, 1.0) ** 2, 0.5 * f)
@@ -219,13 +220,18 @@ class Layer:
         return float(wts @ U["f"][j - 1:j + 2] - 0.5), j, wts
 
     # ---- Newton ---------------------------------------------------------------------------------------------------
-    def newton(self, U, g, edge, tol=1e-8, maxit=1500, cfl=1.0, freeze=(), source=None, damp=False):
+    def newton(self, U, g, edge, tol=1e-8, maxit=1500, cfl=1.0, freeze=(), source=None, damp=False, check_only=False):
         n, nv = self.n, len(self.names)
         N = n * nv
         act = [i for i, v in enumerate(self.names) if v not in freeze]
         keep = np.concatenate([(np.arange(n)[:, None] * nv + np.array(act)).ravel(), N + np.arange(len(self.gnames))])
         idx = np.arange(n)
-        for it in range(maxit):
+        pending, refused = False, 0             # pending: the step test has passed, the equations are tested next
+        if check_only:                          # no step: only the test of the equations at the given state
+            pending, maxit = True, 0
+        for it in range(maxit + 1):
+            if it == maxit and not pending:
+                break
             R = self.residual(U, g, edge)
             rows, cols, vals = [], [], []
             for v in act:
@@ -264,6 +270,15 @@ class Layer:
                 vals.append(wts)
                 b = np.r_[b, c]
             J = sp.csc_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(M, M))
+            if pending:
+                pending = False
+                if self.accepts(J, b, keep, U, g, edge, tol):
+                    return True, it
+                if check_only:
+                    return False, it
+                refused += 1
+                if refused >= 5 or it == maxit:
+                    return False, it
             # pseudo-time = marching downstream in similarity variables: the mass of a transport equation is the local
             # streamwise velocity (uniform for a small-deficit wake); F' = eta^m f is a constraint and has none
             if self.kind == "jet":
@@ -315,7 +330,7 @@ class Layer:
             if not np.isfinite(change):
                 return False, it
             if change < tol and cfl >= 1e5 and theta == 1.0:
-                return True, it + 1
+                pending = True
             if change < 0.05:
                 cfl = min(cfl * 2, 1e12)
             elif change < 0.3:
@@ -381,7 +396,7 @@ class Layer:
             if self.model == "kw":
                 gk, gw = 0.6 * k / w, 0.5 * k / w
                 Pk = np.minimum(nut * df**2, 20 * BSTAR * w * k)
-                Pw = 13.0 / 25.0 * df**2 * w / np.maximum(w, 0.875 * np.abs(df) / math.sqrt(BSTAR))
+                Pw = 13.0 / 25.0 * df**2 * w / np.maximum(w, CLIM * np.abs(df) / math.sqrt(BSTAR))
                 beta = 0.0708 * np.ones(self.n)
                 if jet and m == 1:
                     v_r = f - p * np.where(x != 0, F / np.where(x != 0, x, 1.0) ** 2, 0.5 * f)
@@ -411,6 +426,27 @@ class Layer:
             if it > 100 and ch / dtau < tol:
                 return True
         return False
+
+    def accepts(self, J, b, keep, U, g, edge, tol):
+        """Do the discrete equations hold at EVERY node (solver_verification_plan.md, third round)?  The full Newton
+        step, unclipped and undamped, below 100 tol of each value's scale, and the scaled residual
+        |R_i| / sum_j |J_ij| scale_j below tol.  Scale: |value| + ambient value for k, omega, n~; |value| + 1 for f, F.
+        Without it a node whose k is driven to zero passes the step test, its step being clipped and then measured
+        against the field maximum."""
+        nv = len(self.names)
+        e = dict(f=1.0, F=1.0, nt=edge.nt, k=edge.k, w=edge.omega)
+        scale = np.stack([np.abs(U[v]) + e[v] for v in self.names], axis=1).ravel()
+        scale = np.r_[scale, [abs(g[v]) for v in self.gnames]]
+        Jk = J.tocsr()[keep]
+        total = abs(Jk) @ scale
+        resid = np.abs(b[keep]) / np.where(total > 0, total, 1.0)
+        try:
+            d = splu((-J.tocsr()[keep][:, keep]).tocsc()).solve(b[keep])
+            step = float(np.max(np.abs(d) / scale[keep]))
+        except RuntimeError:
+            step = float("inf")
+        self.last_check = (step, float(np.max(resid)))
+        return bool(step < 100 * tol and self.last_check[1] < tol)
 
     # ---- time march: the path to Newton's starting state ----------------------------------------------------------------
     def march(self, U, g, edge, steps=6000, stop=1e-3, relax=1.0, dtmax=100.0):
@@ -454,7 +490,7 @@ class Layer:
                 dk_, dw_ = self.central(k), self.central(w)
                 if self.model == "kw":
                     gk, gw = 0.6 * k / w, 0.5 * k / w
-                    Pw = 13.0 / 25.0 * df**2 * w / np.maximum(w, 0.875 * np.abs(df) / math.sqrt(BSTAR))
+                    Pw = 13.0 / 25.0 * df**2 * w / np.maximum(w, CLIM * np.abs(df) / math.sqrt(BSTAR))
                     beta = 0.0708 * np.ones(n)
                     if jet and m == 1:
                         v_r = f - p * np.where(x != 0, F / np.where(x != 0, x, 1.0) ** 2, 0.5 * f)
@@ -585,16 +621,25 @@ class FreeRun:
         self.history = []                   # (stage, relative change of S): never S itself
         self.record = []                    # one dict per solve, failed ones too (it holds S: do not print it)
         self.stage = ""
+        self.level_now = 0
+        # what SPEC section 4 is judged from, filled as the run goes (values of S: do not print them)
+        self.ambient_sequence = []          # [(level j, S)] on the base grid
+        self.domain_sequence = []           # [(domain factor, S)] at the last level
+        self.pair = None                    # dict(grids, values) of the accepted pair
+        self.value_tight = None             # S at the tenfold tighter tolerance
         self.finer_grids = None             # after an accepted pair: {start, grids, values (None: failed), labels}
 
     def solve(self, layer, U, g, edge, cold=False):
         ok = self._solve(layer, U, g, edge, cold)
         value = residual = None
+        step, scaled = getattr(layer, "last_check", (None, None))
         if ok:
             value = float(self.S(layer, U, g))
             residual = float(np.max(np.abs(layer.residual(U, g, edge))))
         self.record.append(dict(stage=self.stage, grid=layer.n - 1, status="converged" if ok else "failed",
-                                value=value, residual=residual, start=self.mult))
+                                value=value, residual=residual, start=self.mult, newton_step=step,
+                                scaled_residual=scaled, tol=self.tol, width=float(layer.x[-1]),
+                                ambient_level=self.level_now))
         return ok
 
     def _solve(self, layer, U, g, edge, cold=False):
@@ -685,12 +730,13 @@ class FreeRun:
         prev = None
         for j in range(9 if self.fixed is None else self.fixed + 1):
             edge = self.edge_values(layer, U, j)
-            self.stage = f"ambient {j}"
+            self.stage, self.level_now = f"ambient {j}", j
             if not self.solve(layer, U, g, edge):
                 return self.fail("unconverged", f"ambient level {j} did not converge")
             s = self.S(layer, U, g)
             if not np.isfinite(s):
                 return self.fail("unconverged", f"no S at ambient level {j}")
+            self.ambient_sequence.append((j, float(s)))
             if prev is not None:
                 self.history.append((f"ambient {j}", abs(s - prev) / abs(s)))
             if self.fixed is None and prev is not None and abs(s - prev) <= self.limit(s):
@@ -700,6 +746,7 @@ class FreeRun:
             if self.fixed is None:
                 return self.fail("cannot run", "S still changes at ambient level 8")
         self.level = j
+        self.domain_sequence = [(1, float(self.S(layer, U, g)))]
         for doubling in range(0 if self.fixed is not None else 4):
             s = self.S(layer, U, g)
             new = Layer(self.flow, self.model, 2 * width, 2 * (layer.n - 1) if layer.kind != "mixing" else 2 * (layer.n - 1))
@@ -707,6 +754,7 @@ class FreeRun:
             self.stage = f"domain x{2 ** (doubling + 1)}"
             if not self.solve(new, V, h, edge):
                 return self.fail("unconverged", "doubled domain did not converge")
+            self.domain_sequence.append((2 ** (doubling + 1), float(self.S(new, V, h))))
             self.history.append((f"domain x{2 ** (doubling + 1)}", abs(self.S(new, V, h) / s - 1)))
             if abs(self.S(new, V, h) - s) <= self.limit(s):
                 break
@@ -719,6 +767,12 @@ class FreeRun:
         if self.model != "lam" and nut / L < 1e-4:
             self.status = "laminar"
         return self
+
+    def raw(self):
+        """every quantity of this start as the solver had it (nothing to be matched against the history strings)."""
+        return dict(start=self.mult, status=self.status, why=self.why, value=getattr(self, "value", None),
+                    ambient_sequence=self.ambient_sequence, domain_sequence=self.domain_sequence, pair=self.pair,
+                    value_tight=self.value_tight, finer_grids=self.finer_grids, solves=self.record)
 
     def fail(self, status, why):
         self.status, self.why, self.value = status, why, None
@@ -751,6 +805,7 @@ class FreeRun:
             if s is not None:
                 self.history.append((f"grid n={layer.n - 1}", abs(s / t - 1)))
                 if abs(t - s) <= self.limit(t):
+                    self.pair = dict(grids=[(layer.n - 1) // 2, layer.n - 1], values=[float(s), float(t)])
                     break
             s = t
         keep, self.tol = self.tol, self.tol / 10
@@ -759,6 +814,7 @@ class FreeRun:
         ok = self.solve(layer, V, h, self.edge)
         self.tol = keep
         if ok:
+            self.value_tight = float(self.S(layer, V, h))
             self.history.append(("tolerance /10", abs(self.S(layer, V, h) / t - 1)))
         if not ok or abs(self.S(layer, V, h) - t) > self.limit(t) / 10:
             return self.fail("unconverged", "iteration tolerance (step 3)")
@@ -809,4 +865,4 @@ def two_starts(flow, model, limit, n=400):
         status = "turbulent"
     return dict(status=status, value=a.value,
                 starts=[dict(status=s.status, value=s.value, why=s.why, record=s.record) for s in (a, b)],
-                finer_grids=[a.finer_grids, b.finer_grids])
+                finer_grids=[a.finer_grids, b.finer_grids], raw=[a.raw(), b.raw()])
