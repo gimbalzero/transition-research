@@ -1,3 +1,20 @@
 {
- "rulings": []
+ "rulings": [
+  {
+   "row": "annulus_axial.Cf_i.alpha0.99",
+   "model": "v1",
+   "solve": "main",
+   "record_sha256": "3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d",
+   "ruling": "unconverged",
+   "report": "reports/turbmom_ops/judge/b1d_v1_held_rows.md"
+  },
+  {
+   "row": "annulus_axial.Cf_o.alpha0.99",
+   "model": "v1",
+   "solve": "main",
+   "record_sha256": "3c1c5ebed0957497aea4c02e5d836692ac77b25e12cce805f04d523b7968ce4d",
+   "ruling": "unconverged",
+   "report": "reports/turbmom_ops/judge/b1d_v1_held_rows.md"
+  }
+ ]
 }

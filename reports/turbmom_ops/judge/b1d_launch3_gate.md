@@ -60,3 +60,27 @@ JUDGE REPORT  mode=GATE  item=B1D launch 3, difference  commit=8ed06b8
 Launch from the commit holding exactly these changes; the permission names that commit.
 
 **NOT CHECKED:** `present` on the real run 1 and run 2 answers; a real `start`; any version 1 row.
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D launch 3, repeat  commit=c5f5328
+
+**VERDICT: FROZEN WITH LIMITS. The run may be repeated once, in full, then published.**
+
+1. **Cause: right.** With a stand-in solver, the old file leaves exactly those eight rows without a solve. It is a tool fault, shown without targets. My earlier checks missed it too.
+2. **Repair: right.**
+   - 88 of all 90 parts (81 of the 83 wall parts) are identical in case, start and limits.
+   - The two rotating-channel parts now make three calls each. They differ only in starting friction velocity; the old call is among them.
+   - One start per row from its own reference is what section 4 asks. All 119 planned rows get a record.
+   - The new test covers this. I found no other gap.
+3. **Tests: not loosened.** The golden hash is unchanged; 102 of 115 is right for edition 2. All 43 pass.
+4. **Repeat: yes**, with `--repeat-of fec9d1a02b96` and a non-empty `--reason`. The run list holds 83 starts and 83 written, without values. Solver, runner, adapter, publisher and scorer are unchanged.
+
+**Limits**
+- [limits] The page gives no consequence if the comparison fails. Add: "The repeat stands whatever it shows; a difference is reported, and those rows are pending until the cause is found without targets."
+- [limits] It covers 104 of 112 rows. The eight have no earlier value.
+- [minor] Records do not hash `b1d_v1_rows.py`; the commit identifies it.
+
+The launch commit may add only that sentence; the permission names that commit.
+
+**NOT CHECKED:** the sealed values (not opened); your statement that none was displayed.
