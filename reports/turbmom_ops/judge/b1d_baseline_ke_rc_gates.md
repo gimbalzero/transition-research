@@ -201,3 +201,25 @@ MAY NOT CLAIM: independence from errors in the model page (the second code was w
 
 NOT CHECKED: `status`, `compare`, `old_states`, `transpiration` and second-code logs were read, not replayed. My runs stopped at 1600 intervals. Planted states were not tried on sink, Couette or rotating flows. No row was solved.
 
+
+
+---
+
+JUDGE REPORT  mode=GATE  item=RC matrix guard, third part  commit=723cddba
+
+VERDICT: FROZEN WITH LIMITS. **008 may be repeated once at 723cddba, if its failed event meets the rule below.**
+
+- **limits:** I cannot confirm the event. The committed `rc_runs.jsonl` is empty on both branches.
+- **decides:** The text matters. "Factor is exactly singular" was already handled at 214ddad; only "failed to factorize matrix" escaped.
+- **Correction:** the guard makes no finite step. It turns the error into a failed iteration on that grid.
+
+**General rule, from now on.** Every part, past or future, must be repeated once if:
+- it ran at 214ddad and left no record;
+- its event is "failed", fault = false, with `RuntimeError: failed to factorize matrix`.
+
+Repeat it whole at 723cddba, keep the failed event, open no value first, and publish whatever results. For 008 that may be "unconverged", since 25600 is the last grid. A second breakdown stays "not finished". Any other error comes to the judge.
+
+Commit the run list before the repeat.
+
+NOT CHECKED: the run list, any record.
+
