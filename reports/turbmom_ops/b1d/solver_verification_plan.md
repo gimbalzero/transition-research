@@ -213,3 +213,10 @@ the sizes subtracted to make `R`.
   `max |correction| / (|value| + ambient value or 1)` as in the acceptance test. Above 1e-5 (the wall solver's held test)
   is a failure. Also printed, for information: how far that correction moves S, in units of the 2e-4 limit.
 - S-A and SST on all flows first (one log), k-omega after (a second log).
+
+## Free shear, the k-omega mixing layer beside r = 0.6 at the rows' limit (committed before the run)
+
+The stall at 1600 intervals was traced under the verification limit of 2e-4. A scored row uses 1e-3 (or a fifth of the
+band if that is smaller). Question: at 1e-3, does the frozen procedure end with an accepted pair on the neighbouring
+ratios that stall (r = 0.5 and 0.55, off the rows), and what does it say about the finer grid? Both starts, the whole
+procedure; printed: status, pair grids, finer-grid labels. No S. r = 0.6 is not solved.
