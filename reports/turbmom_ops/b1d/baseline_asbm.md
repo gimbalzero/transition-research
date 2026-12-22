@@ -125,7 +125,24 @@ The checks use only the report's own numbers: `validation/turbmom_b1d_asbm_readi
 | R5 | p. 79 writes `C_T = 2.56`, `C_P = 1.73` | pp. 65, 73, 77 give `C_T/Ce`, `C_P/Ce` | the **ratios** |
 | R6 | p. 57 calls `Of` the angular velocity in the momentum equation (4.12) | chapter 3 uses `Of` as frame vorticity (eq. 3.31, table 3.1) | each as written in its place: in 2.2-2.4 `Of` is twice the angular velocity |
 
-Readings R1-R3 were chosen by the report's own calibration numbers. None was chosen with a benchmark target.
+| R7 | eqs. 3.50-3.55 split at `eta_f <= sqrt(3)/4`, with `phi0, chi0` polynomials in `eta_f^2` | read with the sign of `eta_f`, `phi0 = 0.145 (z - z^9)` runs to -1e12 for negative `eta_f` | `phi0, beta0, chi0` are **even in `eta_f`** (`\|eta_f\|`), as the plane-strain solution is tabulated (table 3.2, `2\|eta_f\|`). Acts only where `eta_m < 1` and `\|eta_f\| > sqrt(3)/4` |
+
+Readings R1-R3 were chosen by the report's own calibration numbers; R7 was found while solving (code), by the
+formula itself. None was chosen with a benchmark target. The solved channel and rotating channel reproduce the
+report's figures (`validation/turbmom_b1d_asbm_published.log`), which tests R1-R4 together.
+
+**A property of the model, not a choice.** Where wall blocking is non-zero, the blocked `a22` differs from `a11` at zero
+shear, and `gamma ~ sqrt(|shear|)`. So `R_xy ~ sign(shear) sqrt(|shear|)` at a point where the mean shear changes sign:
+the effective viscosity is unbounded there (Couette-Poiseuille, rotating, curved flows). The stress stays continuous.
+
+### 3.1 Reduction to one strain plane (conventions for both codes)
+Axes: `x1` along the flow (`x`, or `theta` in the curved channel), `x2` across the layer (`y` or `r`), `x3 = x1 x x2`.
+Shear `s = 2 S12`, vorticity measure `o = du1/dx2 - du2/dx1` (`W12 = o/2`): `s = o = du/dy` in a parallel flow;
+`s = w' - w/r`, `o = w' + w/r` in the curved channel (`w` azimuthal). Flows of `solver_equations.md` section 6 give the
+domains, boundary velocities, driving terms and outputs. Frame vorticity `Of = (0, 0, F)`: in the rotating channel
+`F = Ro u_b/h` (`Ro = 2 Om h/u_b`), with the unstable wall at `y = 0` (where `du/dy > 0`); zero in every other flow.
+Then `eta_m = |o/s|` and `eta_f = sign(o) F/|s|`. No curvature term appears in the model; production is
+`-R_12 s` in `k` and `w2 f12 s` in `w2/2`; diffusion across the layer uses `r22` and `(1/r^m) d/dr (r^m ...)`.
 
 ## 4. Choices the report does not make
 
@@ -139,7 +156,7 @@ Readings R1-R3 were chosen by the report's own calibration numbers. None was cho
 | Which root of `r` | the non-zero one; `r = 0` also solves the implicit form | the trivial root gives no rotation, which is reading R1's failure |
 | Open channel | the channel on its half domain, `dk/dy = 0`, `dPhi/dy = 0` at the surface | SPEC's treatment for every model; 3.76 covers "open boundaries" |
 | Symmetry | zero normal gradient of `U`, `k`, `w2`, `Phi` | standard |
-| Starts (SPEC section 4, step 4) | `nu_t` and `k` as SPEC states; `w2 = k/l^2`, `l = Ce k^(3/2)/eps`, `eps = 0.09 k^2/nu_t`; at the wall from the discrete `dk/dn = 0` | the model has no `nu_t` of its own |
+| Starts (SPEC section 4, step 4) | `nu_t` and `k` as SPEC states; `w2 = max(k/l^2, 2 k/d^2)`, `l = Ce k^(3/2)/eps`, `eps = 0.09 k^2/nu_t`; at the wall from `dk/dn = 0` | the model has no `nu_t` of its own; `k/l^2` alone falls to zero at the wall, where `w2 = k''(0)` |
 | Laminar test | `nu_t = max(-R_xy/(dU/dy))` over the layer | as SPEC's "largest `nu_t/nu`" |
 
 ## 5. Which B1D rows it can run
@@ -155,7 +172,7 @@ to a flow the report does not compute, with the choices of section 4.
 | F2 Couette (6) | **extension**: boundary velocities only |
 | F2 Couette-Poiseuille KKH, CPQS, Corenflos, Cheng (16) | **extension**: unequal walls, `u_tau` rule of section 4 |
 | F3 spanwise-rotating channel (12) | **as published**; not blind (constants optimised for it) |
-| F3 rotating pipe (5) | **extension**: two strain planes, implicit `r` in full tensor form, frame turning with the wall (SPEC) |
+| F3 rotating pipe (5) | **extension, not built**: two strain planes, implicit `r` in full tensor form, frame turning with the wall (SPEC). Status "not run" until built |
 | F3 curved channel (10) | **extension**: cylindrical; `eta_m != 1`, so it uses 3.58-3.64 |
 | F4 injection/suction (2) | **extension**: convection `V d/dy` of `U`, `k`, `w2`; smooth-wall conditions |
 | F5 roughness (13) | **cannot run**: no rough-wall condition; `k = dk/dn = 0` and blocking are for smooth walls |
@@ -172,6 +189,11 @@ Laminar exact solutions; a manufactured solution with observed order (planar and
 SPEC section 4; the report's own channel figures at `Re_tau` 395 and 590 (figs. 5.2-5.4; neither is a row) with the
 reading error; a second code written from this page. Every solve is compared by inputs with `frozen_inputs.json` and
 refused if it is a row.
+
+Both codes use [`asbm_cases.json`](asbm_cases.json). Numerics of the first code, which move no converged value: a fine
+grid is reached by doubling from 100 intervals (it does not converge from the start itself); the velocity update is
+halved or quartered when the full step cycles; `w2` at a wall comes from extrapolating `ln(sqrt(k)/d)` to the wall.
+On the stable side of a strongly rotating channel the values converge at about first order in the grid.
 
 ## 7. Honesty
 

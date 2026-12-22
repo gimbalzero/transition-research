@@ -1,0 +1,17 @@
+{
+ "_comment": "Off-row verification cases of the ASBM column (baseline_asbm.md), for both codes. No entry is a row of rows.json. Inputs as in solver_equations.md section 6.",
+ "cases": [
+  {"name": "channel", "flow": "channel", "inputs": {"Re_tau": 700}, "outputs": ["Ub_plus"]},
+  {"name": "open_channel", "flow": "open_channel", "inputs": {"Re_b": 25000}, "outputs": ["Ub_plus"]},
+  {"name": "pipe", "flow": "pipe", "inputs": {"Re_b": 60000}, "outputs": ["lambda"]},
+  {"name": "annulus", "flow": "annulus_axial", "inputs": {"alpha": 0.3, "R_b": 8000}, "outputs": ["Cf_inner", "Cf_outer"]},
+  {"name": "couette", "flow": "couette", "inputs": {"Re_c": 15000}, "outputs": ["Cf"]},
+  {"name": "cp_kkh", "flow": "cp_kkh", "inputs": {"Uw_delta_over_nu": 2400, "minus_dP_dx_delta_over_rhoUw2": 0.0025}, "outputs": ["Retau_fixed", "Retau_moving"]},
+  {"name": "cp_cpqs", "flow": "cp_cpqs", "inputs": {"Re_Uw_h_over_nu": 9000, "P": 0.0035}, "outputs": ["Retau_fpg"]},
+  {"name": "cp_corenflos", "flow": "cp_corenflos", "inputs": {"Re_q": 5500, "Re_w": 5000}, "outputs": ["Retau_fixed", "Retau_moving"]},
+  {"name": "cp_cheng", "flow": "cp_cheng", "inputs": {"Re": 5000}, "outputs": ["Retau_top"]},
+  {"name": "rotating_channel", "flow": "rotating_channel", "inputs": {"Re_b": 20000, "Ro": 0.6}, "outputs": ["Retau_unstable", "Retau_stable"]},
+  {"name": "curved_channel", "flow": "curved_channel", "inputs": {"Re_b": 60000, "r_c_over_H": 8}, "outputs": ["Cf_convex", "Cf_concave"]},
+  {"name": "injection", "flow": "injection", "inputs": {"Re_m": 6000, "v0_over_Um": 0.005}, "outputs": ["Cf_blown", "Cf_suction"]}
+ ]
+}
