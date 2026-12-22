@@ -27,6 +27,8 @@ k_s = 0 is the smooth wall: the smooth code path, bit for bit. Otherwise, for po
   - k⁺ ≤ k₁: ΔU = 0, so δ = 0.   k⁺ ≥ k₂: ξ = 1.
   - between: ξ = sin[ (π/2) ln(k⁺/k₁) / ln(k₂/k₁) ].
 
+**The fully rough law, the one that goes to the judge:** ξ = 1 whenever b > 0. It is a form only for walls declared fully rough.
+
 ## 3. Flows
 
 | Flow | Inputs | Equations | Outputs |

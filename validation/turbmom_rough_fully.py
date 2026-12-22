@@ -26,3 +26,22 @@ print("one rough, one smooth wall, Re_* 5000: tau_rough/tau_smooth-wall, Bs 8.5 
 for ks in (0.02, 0.04):
     run = lambda bs, n: R.solve(dict(flow="two_walls", Re_star=5000, ks=(ks, 0.0)), n, law=line(bs))[0]["tau_ratio"]
     print(f"k_s/h {ks}: {run(8.5, 3200):.4f} ({run(8.7, 3200):.4f}, {run(8.3, 3200):.4f})  grid {run(8.5, 1600) - run(8.5, 3200):+.1e}")
+
+print("the same ratio if the rule's centre-line velocity is off by e (in u_tau) on both sides, or on the smooth side only")
+from scipy.optimize import brentq  # noqa: E402
+
+
+def ratio(ks, e_rough=0.0, e_smooth=0.0, Re=5000.0):
+    """each side of the zero-stress plane is a half channel: h_i, u_i = sqrt(h_i), centre velocities equal."""
+    def centre(h, k, e):
+        u = math.sqrt(h)
+        case = dict(flow="rough_channel", Re_tau=h * u * Re, ks=k / h)
+        return u * (R.solve(case, 1600)[0]["Uc_plus"] + e)
+    h = brentq(lambda x: centre(x, ks, e_rough) - centre(2.0 - x, 0.0, e_smooth), 0.5, 1.9, xtol=1e-12)
+    return h / (2.0 - h)
+
+
+for ks in (0.02, 0.04):
+    base = ratio(ks)
+    print(f"k_s/h {ks}: {base:.4f}  both +0.5: {ratio(ks, 0.5, 0.5):.4f}  both -0.5: {ratio(ks, -0.5, -0.5):.4f}  "
+          f"smooth side +0.5: {ratio(ks, 0.0, 0.5):.4f}  smooth side -0.5: {ratio(ks, 0.0, -0.5):.4f}")

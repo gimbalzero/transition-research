@@ -1,6 +1,7 @@
 # Rough walls for version 2: D90 reworked
 
-**Status: draft, not judged, not to be sent as it stands.** It follows [rough_wall.md](rough_wall.md) (D90, [judged](../judge/D90_derivation.md)
+**Status: the fully rough part goes to the judge as D90 revision 1 (`../../turbmom_derivations.md`), not judged yet; the transition is an open gap.**
+It follows [rough_wall.md](rough_wall.md) (D90, [judged](../judge/D90_derivation.md)
 SOUND WITH LIMITS). Screens: [plan](../b1d/screen_rough_plan.md), [results](../b1d/screen_rough.md). No benchmark row was solved and nothing was compared
 with a row's target. All numbers are screen-grade.
 
@@ -9,8 +10,8 @@ with a row's target. All numbers are screen-grade.
 | Part | State |
 |---|---|
 | Fully rough walls (7 rows) | a defined form with one imported number, B_s = 8.5. It is the simplest form, **not distinguished from its rivals** |
-| Transitional walls (6 rows) | **no form.** The one chosen (sand's law for every surface) failed the line written for it; four rival laws failed the same line |
-| Flows | channel, pipe, annulus, Couette flow, two different walls: one code; the second, independent code is not in yet |
+| Transitional walls (6 rows) | **no form**, printed as "cannot run", which counts as not passed: an open gap. The one chosen (sand's law for every surface) failed the line written for it; four rival laws failed the same line |
+| Flows | channel, pipe, annulus, Couette flow, two different walls: two independent codes agree within 10⁻⁶ on 31 cases ([log](../../../validation/turbmom_rough_two_codes.log)) |
 | Blind prediction | section 6: a fully rough one with no blind source found yet |
 
 ## 1. The judge's eight findings
@@ -22,7 +23,7 @@ with a row's target. All numbers are screen-grade.
 | 3 | No fully rough row is a blind test; no law in k_s alone is known to fit all surfaces | Accepted, and now shown for one pair: at k_s⁺ 14, sand's fit and one cube surface differ by about 1.0 in ΔU⁺ (S-ROUGH-B), given the source's k_s |
 | 4 | S1's miss is the form's own δ/(κy), not low Reynolds number | Accepted. It is a property of the form. S-ROUGH-A finds the same size in added length, changed damping and k-ω, to within 0.17 |
 | 5 | P90 doesn't test this form | Accepted, and wider than the judge said: at equal ΔU⁺ no friction or outer-velocity measurement does |
-| 6 | Entry conditions for a version not met | Pipe, annulus and Couette flow now have a form and a code. B_s is approved by the coordinator as an imported constant, provisionally, until judged. Still missing: a prediction for the rows |
+| 6 | Entry conditions for a version not met | Pipe, annulus and Couette flow now have a form and a code. B_s is approved by the coordinator as an imported constant, provisionally, until judged. **Owed:** the prediction for the 7 rows, made at the freeze gate of version 2 by the row runner, with no comparison shown |
 | 7 | What k_s means differs by source | Carried as an input uncertainty; nothing is converted |
 | 8 | Meyer 1979 is not blind | Not used |
 
@@ -82,12 +83,15 @@ stress is the true position. First code: [`b1d_rough.py`](../../../src/turbmom/b
 
 ## 6. Prediction for the fully rough part
 
-One fully rough and one smooth wall, h√(Gh)/ν = 5000: **τ_rough/τ_smooth = 1.745 (1.717 to 1.773) at k_s/h 0.02 and 2.015 (1.980 to 2.050) at 0.04**, for
-B_s 8.5 ± 0.2, a chosen range. Grid error below 10⁻⁵. This replaces D90's 1.757 and 2.022, which contained Colebrook's term.
+One fully rough and one smooth wall, h√(Gh)/ν = 5000: **τ_rough/τ_smooth = 1.745 (1.710 to 1.780) at k_s/h 0.02 and 2.015 (1.972 to 2.058) at 0.04**. The band is
+B_s ± 0.2 together with an error of 0.2 u_τ of the rule's own outer velocity on one side; both are chosen ranges. Grid error below 10⁻⁵. D90's 1.757 and 2.022 contained
+Colebrook's term.
 
+- **Version 1's own outer error matters here.** 0.5 u_τ in the centre-line velocity moves the ratio by 1.0 to 1.3% if both sides share it and by 3% if only the smooth
+  side has it, more than B_s does.
 - It tests A134, B_s and zero stress at the velocity maximum. **It does not test the shift**, and two textbook log laws gave D90 nearly the same number.
 - Meyer 1979 reports that zero stress and the velocity maximum differ in such channels. A miss may come from that.
-- No blind source is known. Needed: fully rough on one side, k_s found independently of the asymmetric run.
+- No blind source is known yet; the search is running. Needed: fully rough on one side, k_s found independently of the asymmetric run.
 
 ## 7. What is missing for the transition
 
@@ -101,5 +105,4 @@ The set-up of both simulated flows; ΔU⁺ of the collocated cubes, after the li
 transitional roughness; the row inputs of the 13 rough rows; D90's page and judge report. Not opened: Results 39 and 49, any score, `b1d/run3/diagnosis.md`, the
 injection/suction data, any result of Ma, Alamé & Mahesh.
 
-**Not checked:** the cube values against the paper by me; the sand relation, k_s sources and reviews at first hand (all through the prior-art report);
-the second code.
+**Not checked:** the cube values against the paper by me; the sand relation, k_s sources and reviews at first hand (all through the prior-art report).
