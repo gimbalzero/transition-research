@@ -1195,7 +1195,8 @@ def test_s_a_and_k_omega_are_published_together_and_every_call_is_listed(tmp_pat
 def test_the_accidental_run_shows_as_an_earlier_solve_with_one_sentence_at_the_top(tmp_path, capsys,
                                                                              one_model_may_be_published):
     listed = (ROOT / A.RUN_LIST).read_text().splitlines()
-    imported = [x for x in listed if A.ACCIDENT in x]
+    # The accidental run's own lines only: the official run of the same day also names it, as the run it repeats.
+    imported = [x for x in listed if json.loads(x)["out"] == A.ACCIDENT]
     assert len(imported) == 52
     root, out = make(tmp_path)
     mine = [dict(event="written", model=json.loads(p.read_text())["model"], rows=list(json.loads(p.read_text())["rows"]),
