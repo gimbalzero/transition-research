@@ -339,3 +339,9 @@ tokens identical everywhere) and `selfsimilar_r86` (about 67 min on 4 cores; run
 - **`r117_mix`, `r117_supplement`** (run 50994907366 at f1912a1; `r117_identity` has the same line): only the provenance line `source hash` differs, because it hashes all of
   `src/turbmom` and tonight's merge added two modules. Every number agrees. `tools/verify_logs.py` now prints a different
   source hash as NOTE and compares the rest of the line and the log as before (test added).
+- **Class references added (coordinator), for pool 2 of the same run.** Both emulated outputs reproduce every `+` line that CI printed.
+  - `d55_f1_ns`: one solve (plane jet, normal stresses as traced from the Stanley DNS, n 1001) reaches S = 0.2913 "converged" on AVX-512 and
+    S = 0.3942 "not converged" on AVX2; n 2001 gives 0.3942 on both. D55 already marks this case "grids disagree, not counted", so no
+    claim depends on it. All other lines agree.
+  - `rkein_conv`: only the position X of a largest difference moves (650 to 120, 0.189% to 0.187%; and for S-A where the difference is
+    0.0000%). The place of a maximum among near-equal small values is not a result; the three-level convergence reads the same.
