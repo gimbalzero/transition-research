@@ -1,7 +1,7 @@
 # turbmom: where the work stands
 
 One page, rewritten when the state changes. Dated history: [RESTART_history.md](RESTART_history.md).
-Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbeat-ptolemy-prz23u`; main is behind it (see "Merging").
+Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbeat-ptolemy-prz23u`; main is behind it (see "Merging").
 
 ## Who decides, and the aim
 
@@ -26,15 +26,16 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
 
 | Extra yardstick | Branch | State |
 |---|---|---|
-| SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | [wall rows judged](judge/b1d_baseline_rsm_wall_gate.md): six flows may run at 52dfa9cf, values unopened; permission given. The others wait. **First in the queue: its scores decide whether route A below is built** |
-| Launder-Sharma k-ε | `claude/b1d-baseline-ke` | checks running; not judged |
-| Algebraic structure-based model (Langer & Reynolds 2003) | `claude/b1d-baseline-asbm` | page being written; channel, Couette, rotating channel first. Its rotation constants were tuned on spanwise rotation |
-| S-A-RC, SST-VRC (side columns on F3, never scored) | `claude/b1d-baseline-rc` | [judged with limits](judge/b1d_baseline_rc_gate.md); permission given for one run at 214ddad |
+| SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | **First in the queue: decides version 2's direction.** Six flows (run 1) running at 52dfa9cf, run 2 complete, two-wall cases rerun from each wall's own start at c4559a0f, all unopened. Published in two parts: 99 wall rows first, sink and supersonic (13) after their method is committed ([rulings and decision](judge/b1d_baseline_rsm_wall_gate.md)). Owed: page fixes, part-two freeze, difference check |
+| Launder-Sharma k-ε | `claude/b1d-baseline-ke` | solver f2cdfdf1 with the judge (part 2), injection/suction left out as not verified; reader and page being written |
+| Algebraic structure-based model (Langer & Reynolds 2003) | `claude/b1d-baseline-asbm` | **dropped** 2026-12-22 (857bb5a7): can't be stated from public text. Two forms of its near-wall length pass the test committed first, so the form is not settled |
+| S-A-RC, SST-VRC (side columns on F3, never scored) | `claude/b1d-baseline-rc` | [judged with limits](judge/b1d_baseline_rc_gate.md); running at 214ddad since 18:06 UTC |
 
 ## Our rule
 
-- **Version 1 (`principle-c1`):** [statement](b1d/version1_statement.md) frozen, solver upheld with limits. Scored once, wall rows
-  first, by [launch3.md](b1d/launch3.md) (with the judge). It has no form on the 13 rough rows, so it cannot pass everything.
+- **Version 1 (`principle-c1`), wall rows: published once and [audited](judge/b1d_run3_audit.md), upheld with limits: 29 of 110**, 18 of them on its own 45 calibration rows; on the other
+  65 it passes 11 (S-A 20, k-ω 12, SST 14). Quote [run3/page.md](b1d/run3/page.md) with [its README](b1d/run3/README.md). Incomplete until free shear is run with the same files.
+  Which assumption broke, by group of rows: [diagnosis](b1d/run3/diagnosis.md) (not judged). New on the list: its damping is wrong at low Reynolds number.
 - **Version 2: no candidate stands.** What was learnt today, all screen-grade:
   - One rotation-blind life per eddy with isotropic return fails the rotating pipe ([audit](judge/v2_screen_result_audit.md)) and can't carry
     enough shear stress ([judge](judge/v2_rival_and_renew.md)). The direction-dependent law fails 13 of 17 checks on record; its last
@@ -68,11 +69,11 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
 
 ## Next, in order
 
-1. Version 1 on its wall rows (launch 3).
-2. Side columns S-A-RC and SST-VRC on F3; audit.
-3. Free shear for the three standard models, then for version 1.
-4. SSG/LRR-omega and the other yardsticks; then decide route A.
-5. The structure model's scores; then version 2's derivation is chosen, judged, frozen and scored once.
+1. SSG/LRR-omega part one: runs complete, page and part-two freeze checked, opened once, audited.
+2. Free shear: final logs and replays, the final wall commit, judge's gate; S-A, k-ω and SST on the five rows (k-ω may follow later), then version 1.
+3. Side columns S-A-RC and SST-VRC: audit. k-ε: runner and page checked, then run.
+4. Version 2's direction is chosen from the diagnosis and these scores; derived, judged, frozen, scored once. Separate pieces: a carrier of non-local effects
+   (rotation, curvature, two walls, history), low-Reynolds damping, rough walls (D90).
 
 ## Merging
 
