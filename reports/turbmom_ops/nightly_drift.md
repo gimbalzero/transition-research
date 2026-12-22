@@ -323,3 +323,8 @@ tokens identical everywhere) and `selfsimilar_r86` (about 67 min on 4 cores; run
   - an emulated replay matching the runner byte for byte;
   - R86 text saying that sink-flow pass membership is machine-dependent.
 
+  **Done 2026-12-22.** Native replay at 6eb3513: every result line equals the committed log. Emulated replay at the same
+  commit: all 10 `+` lines printed by CI job 156704059804 are reproduced exactly (the job reports 15 differing lines and
+  prints the first 10). So the DIFF is the machine class. The class log is added by coordinator approval under the judge's
+  conditions; the counts (principle 2, option set 1) and the overall FAIL are the same on both classes.
+

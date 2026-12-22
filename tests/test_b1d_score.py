@@ -15,7 +15,7 @@ OPEN = "open_channel.Ub.Re3009"                  # w = 0.003 relative: limit min
 BARROS = "rough_channel.dU_trans.barros_p05.pt06"  # centre 0.955, w = 0.15 U+: limit min(0.000955, 0.03) U+
 JET = "free_shear.S.plane_jet"
 SINK_RE = "sink_flow.Re_theta.K1.5e-06"          # centre 690, w = 0.03
-SINK_H = "sink_flow.H.K1.5e-06"                  # centre 1.435, w = 0.01
+SINK_H = "sink_flow.H.K1.5e-06"                  # centre 1.419, w = 0.01
 F4 = ["injection.Cf_blown", "injection.Cf_suction"]
 F7 = [JET, "free_shear.S.round_jet", "free_shear.S.plane_wake", "free_shear.S.mixing_r0",
       "free_shear.S.mixing_r06"]
@@ -484,7 +484,7 @@ def test_tables_and_notes(tmp_path):
     assert S.sha256(p.read_bytes()) in text
     assert all(S.sha256(f.read_bytes()) in text for f in S.ROW_FILES + (Path(S.__file__),))
     assert text.count("SHA-256:") == sum(l.startswith("## ") and "not available" not in l for l in text.splitlines())
-    assert "106 of the 108" in text and "80 of the 108" in text and "25 centres have no second route and 13" in text
+    assert "106 of the 108" in text and "78 of the 108" in text and "25 centres have no second route and 13" in text
     assert json.loads(js.read_text())["label"] == "wall-bounded 1-D"
     p.write_text('{"format": "other"}')
     assert S.main([str(p)]) == 2

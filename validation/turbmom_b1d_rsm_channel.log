@@ -1,0 +1,68 @@
+
+channel Re_tau 178.1  (stretch 1.7195)
+     n  start  tol      Ub+        Cf x 1e3   Uc+      max nu_t/nu   converged  iters
+   100      1  1e-09  15.843126  7.967980  18.42552      18.19     True       iters 10
+   200      1  1e-09  15.848334  7.962744  18.43138      18.19     True       iters 10
+   400      1  1e-09  15.849910  7.961160  18.43315      18.19     True       iters 12
+   200     10  1e-09  15.848334  7.962744  18.43138      18.19     True       iters 20
+   200      1  1e-10  15.848334  7.962744  18.43138      18.19     True       iters 10
+  grid 200 -> 400: Cf -0.0199%, Uc+ 0.0096%
+  second start against first (200): Cf 4.00e-13%; tighter tolerance: Cf 0.00e+00%
+  published Cf 7.98, Uc+ 18.41; ours 7.9612, 18.433; difference -0.24%, +0.13%  -> PASS
+
+channel Re_tau 392.2  (stretch 2.2515)
+     n  start  tol      Ub+        Cf x 1e3   Uc+      max nu_t/nu   converged  iters
+   100      1  1e-09  17.674884  6.402017  20.09928      36.30     True       iters 10
+   200      1  1e-09  17.682653  6.396393  20.10737      36.32     True       iters 10
+   400      1  1e-09  17.684929  6.394747  20.10976      36.32     True       iters 13
+   200     10  1e-09  17.682653  6.396393  20.10737      36.32     True       iters 12
+   200      1  1e-10  17.682653  6.396393  20.10737      36.32     True       iters 10
+  grid 200 -> 400: Cf -0.0257%, Uc+ 0.0119%
+  second start against first (200): Cf -9.99e-14%; tighter tolerance: Cf 0.00e+00%
+  published Cf 6.34, Uc+ 20.20; ours 6.3947, 20.110; difference +0.86%, -0.45%  -> PASS
+
+channel Re_tau 587.2  (stretch 2.5087)
+     n  start  tol      Ub+        Cf x 1e3   Uc+      max nu_t/nu   converged  iters
+   100      1  1e-09  18.644315  5.753566  21.09039      51.88     True       iters 12
+   200      1  1e-09  18.653720  5.747766  21.10011      51.89     True       iters 12
+   400      1  1e-09  18.656209  5.746233  21.10269      51.90     True       iters 13
+   200     10  1e-09  18.653720  5.747766  21.10011      51.89     True       iters 53
+   200      1  1e-10  18.653720  5.747766  21.10011      51.89     True       iters 12
+  grid 200 -> 400: Cf -0.0267%, Uc+ 0.0122%
+  second start against first (200): Cf 1.11e-13%; tighter tolerance: Cf 0.00e+00%
+  published Cf 5.70, Uc+ 21.19; ours 5.7462, 21.103; difference +0.81%, -0.41%  -> PASS
+
+channel points within the pass line: 3 of 3
+
+pipe Re_tau 180.0  (stretch 1.7270)
+     n  start  tol      Ub+        Cf x 1e3   Uc+      max nu_t/nu   converged  iters
+   100      1  1e-09  14.415219  9.624707  18.44513      22.55     True       iters 10
+   200      1  1e-09  14.419883  9.618481  18.45098      22.57     True       iters 10
+   400      1  1e-09  14.421368  9.616501  18.45285      22.57     True       iters 12
+   200     10  1e-09  14.419883  9.618481  18.45098      22.57     True       iters 20
+   200      1  1e-10  14.419883  9.618481  18.45098      22.57     True       iters 10
+  grid 200 -> 400: Cf -0.0206%, Uc+ 0.0101%
+  second start against first (200): Cf 8.88e-14%; tighter tolerance: Cf 0.00e+00%
+  pipe Re_tau 180: Ub+ 14.4214, lambda 0.038466, Re_b 5192
+
+pipe Re_tau 360.0  (stretch 2.1959)
+     n  start  tol      Ub+        Cf x 1e3   Uc+      max nu_t/nu   converged  iters
+   100      1  1e-09  16.126762  7.690164  19.83391      40.31     True       iters 10
+   200      1  1e-09  16.134235  7.683043  19.84208      40.34     True       iters 10
+   400      1  1e-09  16.136296  7.681080  19.84435      40.35     True       iters 13
+   200     10  1e-09  16.134235  7.683043  19.84208      40.34     True       iters 12
+   200      1  1e-10  16.134235  7.683043  19.84208      40.34     True       iters 10
+  grid 200 -> 400: Cf -0.0255%, Uc+ 0.0114%
+  second start against first (200): Cf 4.44e-14%; tighter tolerance: Cf 0.00e+00%
+  pipe Re_tau 360: Ub+ 16.1363, lambda 0.030724, Re_b 11618
+
+pipe Re_tau 1000.0  (stretch 2.8384)
+     n  start  tol      Ub+        Cf x 1e3   Uc+      max nu_t/nu   converged  iters
+   100      1  1e-09  18.624430  5.765859  22.41503      98.43     True       iters 12
+   200      1  1e-09  18.638634  5.757074  22.42989      98.47     True       iters 12
+   400      1  1e-09  18.641472  5.755322  22.43285      98.48     True       iters 13
+   200     10  1e-09  18.638634  5.757074  22.42989      98.47     True       iters 24
+   200      1  1e-10  18.638634  5.757074  22.42989      98.47     True       iters 12
+  grid 200 -> 400: Cf -0.0304%, Uc+ 0.0132%
+  second start against first (200): Cf 6.66e-14%; tighter tolerance: Cf 0.00e+00%
+  pipe Re_tau 1000: Ub+ 18.6415, lambda 0.023021, Re_b 37283

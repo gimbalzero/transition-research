@@ -1,0 +1,9 @@
+Written before running screen.py (screen-grade, data only, no solver).
+S1 rotating-pipe swirl exponent n=dlnV/dlnr, r/R 0.3-0.7, Re_tau0 500/1140/2000 (NOT rows; rows are lambda at 3020):
+  EVM: n=1. IP-on-P (frame invariant, C2=.6): n=3.5 w2/v2-2.5. IP-on-(P-C): n=2 w2/v2-1.
+  Predict: DNS n about 2; IP-on-P median |n_pred-n_DNS|<=0.3; kill the swirl part if both forms exceed 0.3.
+S2 pipe shear-stress factor T=[-uv/(v2 U')]_N/[..]_0 vs 1/(1+tau0^2 M), r/R 0.3-0.8.
+  Predict: right sign, within 15% for N<=1; kill if median error >15% at N 0.5-2.
+S3 curved channel Re_b 40000 (rows are 87000): DNS s=-uv/k over channel Re2000 s at same wall-distance fraction 0.2-0.6,
+  vs model s(W)/s(0) (LRR-IP C1=1.8 C2=0.6, P=eps). Predict: within 15% on convex side for r_c/H>=6; fails at 3. Kill if >15%.
+S4 Couette vs channel: -uv/v2 and nu_t/(v_rms y) at y/h 0.2-0.6. Kill "a v2 carrier separates Couette" if Couette/channel within 10%.
