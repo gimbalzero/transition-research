@@ -1,0 +1,37 @@
+JUDGE REPORT  mode=GATE  item=B1D launch 3 (version 1)  commit=b667362
+
+**VERDICT: NOT TESTABLE as written.** The launch command would also solve free shear. Do not launch.
+
+**1. Hashes and logs: closed.**
+- `b1d_v1.py` is 743708f953fc, `sigma.py` a71047f9ad9d.
+- I replayed both logs at b667362: 190 and 29 lines, all identical. I called the scripts directly, not `verify_logs.py`.
+
+**2. Wall only**
+- **[decides] `start --v1 --wall-only` ignores `--wall-only`.** In `tools/b1d_run_rows.py`, `all_parts` returns every version 1 part when `--v1` is set. I called it without solving: 90 parts either way, 83 wall and **7 free shear**. The permission file cannot tell them apart, and the adapter's `--wall-only` then refuses the records.
+- The row counts are right: 97 solvable, 13 cannot run, 2 left out. Two reported Corenflos rows are also solved; the page omits them.
+- Wall first is acceptable under section 9 if the register marks version 1 "incomplete" until free shear is run with the same files.
+- **[limits] Old text is still printed** (tested with invented records): "69 of the 108", "25 centres", "106 of the 108". The version 1 text says "of 117" and "50 calibration rows".
+- **[limits] `scores.md` omits the version 1 text.** It goes only to `.beside.md`.
+
+**Above the table:** SPEC section 13's fixed text; the version 1 text, corrected to the wall counts below; the register's version count and M.
+
+**3. Rules**
+- **[decides] Wrong denominator.** Rule 6 says "x of 115", which includes five unsolved free-shear rows. The scorer prints "of 110". Wall only is **x of 110**.
+- **45 calibration wall rows is right.** The other 65 are 52 solvable and 13 cannot run. The scorer labels none of the 45, so the split must be given by hand.
+- **[limits] Rule 4 is broken by the adapter.** For version 1 it prints pass counts and grid values to the screen. Send its output to a file, unread.
+- **[limits] Missing from the page:**
+  - the edition 1 count (section 13);
+  - passes on rows a standard model fails (section 9), which the tool cannot give when version 1 is published alone;
+  - the register and M.
+- Nothing favours our rule on purpose. "Of 115" would understate its pass rate.
+
+**4. Launch?** Not yet, even though the replay passes. First:
+1. A launch route shown, without solving, to list exactly the 83 wall parts. A changed runner needs a difference check.
+2. "x of 110", with the 45/65 split.
+3. The missing items and the text above the table.
+4. Adapter output unread.
+5. The two reported rows named.
+
+**NOT CHECKED:** run 1 and run 2 results; the SST audit's content; any version 1 row, target or injection data; the launch3.md edit made after b667362.
+
+My worktree is removed; no repository file was changed.

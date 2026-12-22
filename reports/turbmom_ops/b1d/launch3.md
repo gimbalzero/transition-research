@@ -14,18 +14,24 @@ misses, next to those of three standard models solved by the same procedure, sho
 2. **What.** Wall rows only. Free-shear rows wait until the three standard models are scored on them: our rule is never scored on a family before
    they are. All five free-shear rows are calibration flows of version 1. They are then solved once, with the same files.
    Rows: 112 wall rows of edition 2, of which 13 "cannot run: no defined form" and 2 (injection/suction) are the final check and are not run. 97 can be solved.
+   So 110 count: **x of 110**. Two more, the Corenflos Couette-type walls (`cp_corenflos.Retau_fixed`/`Retau_moving.couette_type.typcou4`), are solved and
+   reported, never counted. The runner's `start --v1` ignores `--wall-only`; the launch therefore goes through `tools/b1d_launch3.py`, which filters the frozen
+   runner's list to the 83 wall parts (`list` prints them) and changes nothing else. The register calls version 1 **incomplete** until free shear is run.
 3. **Files.** `src/turbmom/b1d_v1.py` 743708f953fc…, `src/turbmom/sigma.py` a71047f9ad9d…; runner, adapter, publisher and scorer as in runs 1 and 2.
    The adapter reads version 1's log without checking which solver made it; so both logs are replayed at the launch commit and the judge confirms the hashes.
-4. **Once.** One run, fresh directory, one machine. Repeats only for a named machine fault. No value is displayed before `scores.md` is made.
+4. **Once.** One run, fresh directory, one machine. Repeats only for a named machine fault. No value is displayed before `scores.md` is made:
+   the adapter prints pass counts for version 1, so its output goes to a file that nobody reads before publication.
 5. **Held rows** are ruled by the judge from the blind file before publication. A sink row with a correction above 1e-8 is recomputed with central
    differences first (audit finding 2). "Unconverged" and "no solution" count as fail.
-6. **Published once, alone,** as "version 1, x of 115; final check not run; 13 cannot run". Calibration rows (50 in all, 45 of them wall rows) and the rest are
-   counted apart. The headline is named wall-only; family F4 and F7 are not in it.
+6. **Published once, alone,** as "version 1, x of 110 wall rows; final check not run; 13 cannot run; free shear not run". The 45 calibration wall rows and the
+   other 65 are counted apart. `tools/b1d_launch3.py present` puts these above the unchanged tables, in one page, the only one quoted: both counts,
+   the first edition's count, the passes on rows that a standard model misses and on rows that all three miss, the number of versions and M, and SPEC
+   section 13's fixed text. The headline is named wall-only; family F4 and F7 are not in it.
 7. Nothing in version 1 is changed after this run, whatever it shows. A miss goes to the derivation of version 2.
 
 ## Beside the number
 
-- `v1_beside_score.json` in full, and SPEC section 13's fixed text for edition 2.
+- The notes of `v1_beside_score.json` that concern wall rows (its counts 117 and 50 include free shear), and SPEC section 13's fixed text.
 - S-A, k-ω 2006 and SST on the same rows ([run 1](run1/scores_edition2.md), [run 2](run2/scores.md)); no ranking on small differences.
 - Not blind: the rule was made by people and code that had seen most of these data, and 45 wall rows are its own calibration.
 - The solver's checks show that the frozen equations are solved, not that the solution is unique.
@@ -33,7 +39,7 @@ misses, next to those of three standard models solved by the same procedure, sho
 ## Tick list
 
 - [x] SST audited ([upheld with limits](../judge/b1d_run2_audit.md)).
-- [ ] Both version 1 logs replayed at the launch commit's files, hashes confirmed by the judge.
-- [ ] This page confirmed by the judge.
-- [ ] Clean launch checkout; `start --v1 --wall-only --jobs 4 --run-rows`; permission file written last, naming `v1`, the commit and the directory.
+- [x] Both version 1 logs replayed (`verify_logs.py`, OK) on the files above; hashes and replay [confirmed by the judge](../judge/b1d_launch3_gate.md).
+- [ ] This page and `tools/b1d_launch3.py` confirmed by the judge after the changes it asked for.
+- [ ] Clean launch checkout; `python tools/b1d_launch3.py start --jobs 4 --out DIR --run-rows`; permission file written last, naming `v1`, the commit and the directory.
 - [ ] Permission removed at the end; `SHA256SUMS` of the run directory; held rows ruled; then `scores.md` once.
