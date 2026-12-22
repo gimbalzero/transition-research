@@ -26,6 +26,7 @@ import b1d_score as S  # noqa: E402  (frozen; imported, never edited)
 
 RECORD_FORMAT = "b1d-record-1"
 HELD_ABOVE = 1e-5        # a wall solve with a larger Newton correction: neither pass nor fail until the judge reads it
+SHIFT_ACCEPTED = 0.1     # "accept": one full correction moves the quantity by less than this share of the step-2 limit
 TOOLS = ("tools/b1d_run_rows.py", "tools/b1d_adapter.py")          # hashed into every record with the solver
 RUN_LIST = "reports/turbmom_ops/b1d/runs.jsonl"                    # append-only; committed with the results
 RULINGS = ROOT / "reports" / "turbmom_ops" / "b1d" / "held_rulings.json"
@@ -36,7 +37,9 @@ BESIDE_KEYS = ("finer_grids",        # {solve: [per start {start, grids, values 
                "gap_mean_failed",    # ... or why that solve failed
                "residuals",          # free shear: {solve: [per start {start, residual, scaled_residual}]}
                "newton_correction",  # wall: {solve: largest unclipped Newton correction of its converged solves}
-               "inertial_failed")    # rotating flows: why the unscored inertial-frame value is missing
+               "inertial_failed",    # rotating flows: why the unscored inertial-frame value is missing
+               "newton_shift",       # wall: {solve: that correction's change of the quantity, in step-2 limits}
+               "failed_checks")      # check solves that failed to iterate, printed with the row
 SOURCES = {"wall": ("src/turbmom/b1d.py", "src/turbmom/b1d_rows_map.py"),          # hashed into every record
            "free": ("src/turbmom/b1d_free.py", "src/turbmom/b1d.py")}
 MODELS = {"sa": dict(column="S-A", key="S-A", wilcox=False),
@@ -392,11 +395,14 @@ def beside_text(path, result=None):
     return "\n".join(lines) + "\n"
 
 
-def finer_notes(records):
+def finer_notes(records, held=()):
     """the printed note of SPEC section 4: every grid's value and the label of a later failure or move, per row, solve
     and start; and the curved channel's value with the plain gap mean.  Empty if no record carries them."""
     lines = []
     for (rid, model), (r, *_) in sorted(records.items()):
+        lines += [f"- {rid} [{model}] failed check solve: {x}" for x in r.get("failed_checks", [])]
+        if (rid, model) in held:                     # no value of a held row is shown before the ruling
+            continue
         try:
             for name, starts in r.get("finer_grids", {}).items():
                 for f in starts:
@@ -484,7 +490,12 @@ def ruled(records, rulings):
         record, prov, digest = records[rid, model]
         record = json.loads(json.dumps(record))
         for name, r in verdicts.items():
-            applied.append(dict(r, correction=str(high[name])))
+            shift = record["newton_shift"][name]
+            accept = shift != "inf" and shift < SHIFT_ACCEPTED
+            if (r["ruling"] == "accept") != accept:            # SPEC section 4 leaves the judge no choice here
+                raise AdapterError(f"ruling on {rid} [{model}] {name}: {r['ruling']!r}, but the recorded shift is "
+                                   f"{shift} of the step-2 limit (accept below {SHIFT_ACCEPTED})")
+            applied.append(dict(r, correction=str(high[name]), shift=str(shift)))
             if r["ruling"] == "unconverged":
                 starts = record["solves"][name]["starts"]
                 for i, t in enumerate(starts):
@@ -523,8 +534,12 @@ def missing_labels(row, record):
             value = given.get(name)
             if value is None and not solved:
                 continue
-            if value != "inf" and not (isinstance(value, float) and 0 <= value < math.inf):   # "inf": not finite, held
-                lacks.append(f"newton_correction of {name}")
+            for key, got in (("newton_correction", value), ("newton_shift", (record.get("newton_shift") or {}).get(name))):
+                if got != "inf" and not (isinstance(got, float) and 0 <= got < math.inf):   # "inf": not finite
+                    lacks.append(f"{key} of {name}")
+        if not (isinstance(record.get("failed_checks"), list) and all(isinstance(x, str)
+                                                                    for x in record["failed_checks"])):
+            lacks.append("failed_checks")
         if row["flow"] == "curved_channel" and "gap_mean" not in record and "gap_mean_failed" not in record:
             lacks.append("gap_mean or gap_mean_failed")
         return ", ".join(lacks)
@@ -703,10 +718,41 @@ def answer_of(rid, model, record, prov, digest, rows, siblings):
     return answer
 
 
-def build(records, models, rows, logs, wall_only=False, rulings=None):
+def machine_faults(events, model):
+    """{row_id: what happened} of the rows whose last run ended in a machine fault, or never ended."""
+    last = {}
+    for e in events:
+        if e["model"] == model:
+            for rid in e["rows"]:
+                last[rid] = e
+    return {rid: e.get("error", "started and never ended (killed, or still running)") for rid, e in last.items()
+            if e["event"] == "start" or (e["event"] == "failed" and e.get("fault"))}
+
+
+def blind(records, rows, held):
+    """what the judge gets of a held row (SPEC section 4): the record without value, centre, band or error.  Only the
+    fields listed here are copied."""
+    start = lambda t: {k: t[k] for k in ("start", "iteration_converged", "grid", "grids", "attempts", "tol",
+                                         "tol_tight") if k in t}
+    out = []
+    for (rid, model), high in sorted(held.items()):
+        record, _, digest = records[rid, model]
+        out.append(dict(
+            row=rid, flow=rows[rid]["flow"], model=model, record_sha256=digest, held_solves=sorted(high),
+            solves={n: [start(t) for t in v["starts"]] for n, v in record["solves"].items()},
+            newton_correction=record["newton_correction"], newton_shift=record["newton_shift"],
+            failed_checks=record.get("failed_checks", []),
+            finer_grids={n: [dict(start=f["start"], grids=f.get("grids"), labels=f.get("labels")) for f in v]
+                         for n, v in (record.get("finer_grids") or {}).items()}))
+    return dict(held=out)
+
+
+def build(records, models, rows, logs, wall_only=False, rulings=None, events=()):
     """the answers document.  Every scored row of every wanted model must be there."""
+    faulted = {m: machine_faults(events, m) for m in models}        # "not run: machine fault" until repeated
     missing = [f"{rid} [{m}]" for m in models for rid, r in rows.items() if r["scored"] and (rid, m) not in records
-               and not (m == V1 and r["flow"] in V1_HELD_BACK) and not (wall_only and r["family"] == "F7")]
+               and not (m == V1 and r["flow"] in V1_HELD_BACK) and not (wall_only and r["family"] == "F7")
+               and rid not in faulted[m]]
     if missing:
         raise AdapterError(f"{len(missing)} scored rows have no record: {', '.join(missing[:6])}"
                            + (" ..." if len(missing) > 6 else ""))
@@ -752,8 +798,14 @@ def publish_notes(records, rows, args_models, wall_only, still, applied, events)
                  corrections={n: str(v) if not math.isfinite(v) else v for n, v in high.items()})
             for (rid, m), high in sorted(still.items())]
     labels = [f"{rid} [{column(m)}] {name} start {f['start']}: {'; '.join(f['labels'])}"
-              for (rid, m), (r, *_) in sorted(records.items())
+              for (rid, m), (r, *_) in sorted(records.items()) if (rid, m) not in still
               for name, starts in (r.get("finer_grids") or {}).items() for f in starts if f.get("labels")]
+    checks = [f"{rid} [{column(m)}] {x}" for (rid, m), (r, *_) in sorted(records.items())
+              for x in r.get("failed_checks", [])]
+    faults = [dict(row=rid, column=column(m), what=what) for m in args_models
+              for rid, what in sorted(machine_faults(events, m).items()) if (rid, m) not in records]
+    repeated = sorted({f"{rid} [{column(e['model'])}]" for e in events if e.get("repeat_after_fault")
+                       and e["model"] in args_models for rid in e["rows"]})
     repeats, unlisted = [], []
     for (rid, m), entry in sorted(records.items()):
         written = [e for e in events if e["event"] == "written" and e["model"] == m and rid in e["rows"]]
@@ -764,7 +816,7 @@ def publish_notes(records, rows, args_models, wall_only, still, applied, events)
                                 runs=[{k: e.get(k) for k in ("out", "time", "record_sha256", "repeat_of", "reason")}
                                       for e in written]))
     return dict(wall_only=bool(wall_only), held=held, ruled=applied, labels=labels, repeats=repeats,
-                not_in_run_list=unlisted,
+                not_in_run_list=unlisted, failed_checks=checks, faults=faults, repeated_after_fault=repeated,
                 records={f"{rid} [{column(m)}]": entry[2] for (rid, m), entry in sorted(records.items())})
 
 
@@ -791,11 +843,11 @@ def main(argv=None):
         if V1 in args.model:
             logs[V1] = read_v1_log(args.v1_root)
         rulings = read_rulings(args.rulings)
-        doc = build(records, args.model, rows, logs, args.wall_only, rulings)
-        _, still, applied = ruled(records, rulings)
         events = read_runs([args.ledger, Path(args.records).parent / "runs.jsonl"])
+        doc = build(records, args.model, rows, logs, args.wall_only, rulings, events)
+        _, still, applied = ruled(records, rulings)
         sidecar = publish_notes(records, rows, args.model, args.wall_only, still, applied, events)
-        notes = held_notes(still) + finer_notes(records)
+        notes = held_notes(still) + finer_notes(records, still)
         if V1 in args.model:                                  # its column, split as SPEC section 9 asks
             tables = S.build(json.loads(json.dumps(doc)), rows)
             beside = beside_text(Path(args.v1_root) / V1_BESIDE, tables) + notes
@@ -808,7 +860,12 @@ def main(argv=None):
     tmp.write_text(json.dumps(doc, indent=1, allow_nan=False) + "\n", encoding="utf-8")
     os.replace(tmp, args.out)
     sidecar["answers_sha256"] = sha256_of(args.out)
-    sidecar["labels_and_grids"] = finer_notes(records)
+    sidecar["labels_and_grids"] = finer_notes(records, still)
+    judge = Path(args.out + ".held_blind.json")
+    if still:
+        judge.write_text(json.dumps(blind(records, rows, still), indent=1, allow_nan=False) + "\n", encoding="utf-8")
+    else:
+        judge.unlink(missing_ok=True)
     Path(args.out + ".notes.json").write_text(json.dumps(sidecar, indent=1, allow_nan=False) + "\n", encoding="utf-8")
     print(f"wrote {args.out}: {len(doc['answers'])} answers, columns {', '.join(doc['columns'])}")
     if beside is not None:

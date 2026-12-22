@@ -70,6 +70,8 @@ def complete(rid, rec):
         rec.setdefault("finer_grids", {n: [grid(1), grid(2)]
                                        for n in names + (["dU"] if row["quantity"] == "dU+" else [])})
         rec.setdefault("newton_correction", {n: 1e-9 for n in names})
+        rec.setdefault("newton_shift", {n: 0.0 for n in names})
+        rec.setdefault("failed_checks", [])
         if row["flow"] == "curved_channel":
             rec.setdefault("gap_mean", 1.0)
     return rec
@@ -487,7 +489,8 @@ def test_runner_refuses_a_free_solve_without_residual_or_finer_grids():
     good = raw_of((800, 0.1), status="unconverged", why="doubled domain did not converge", pair=False,
                   solves=[solve_of("level 0", 400, 0.2), solve_of("domain x2", 800, ok=False)])
     rec, finer, why, worst = R.free_start(FakeRun(good), "plane_jet", "sa", 1.0, abs)
-    assert finer is None and worst == dict(residual=1e-12, scaled_residual=1e-12)
+    assert finer is None and worst == dict(residual=1e-12, scaled_residual=1e-12,
+                                           failed_checks=["domain x2 on 800 intervals failed to iterate"])
     lost = raw_of((400, 0.1), (800, 0.1))
     lost["solves"] = lost["solves"][:4]
     lost.update(status="turbulent", pair=None, why="grid doubling to 25600 not met")
@@ -555,6 +558,8 @@ BARROS = "rough_channel.dU_trans.barros_p05.pt06"
     (BARROS, lambda r: r["newton_correction"].pop("rough"), "no newton_correction of rough"),
     (ANNULUS, lambda r: r["newton_correction"].update(main=None), "no newton_correction of main"),
     (ANNULUS, lambda r: r["newton_correction"].update(main=-1.0), "no newton_correction of main"),
+    (ANNULUS, lambda r: r.pop("newton_shift"), "no newton_shift of main"),
+    (ANNULUS, lambda r: r.pop("failed_checks"), "no failed_checks"),
     (JET, lambda r: r.pop("residuals"), "no residual of start 1"),
     (JET, lambda r: r["residuals"]["main"][1].update(scaled_residual=None), "no residual of start 2"),
     (JET, lambda r: r["finer_grids"]["main"].pop(0), "no finer_grids of start 1"),
@@ -578,7 +583,7 @@ def test_gap_mean_failed_and_cannot_run_are_accepted(tmp_path):
     rec["gap_mean_failed"] = "invented"
     assert A.missing_labels(ROWS[CURVED], rec) == ""
     s = [dict(start=k, iteration_converged=True, ambient_sequence=[]) for k in (1, 2)]    # no grid: cannot run
-    assert A.missing_labels(ROWS[ANNULUS], record_row(ANNULUS, starts=s)) == ""
+    assert A.missing_labels(ROWS[ANNULUS], record_row(ANNULUS, starts=s, failed_checks=[])) == ""
 
 
 @pytest.mark.parametrize("change, why", [
@@ -732,7 +737,8 @@ def test_a_non_finite_correction_is_recorded_as_inf_and_held(tmp_path, monkeypat
         @staticmethod
         def run_case(case, group, model, beside=None):
             rec = complete(ANNULUS, record_row(ANNULUS))
-            beside[ANNULUS] = dict(finer_grids=rec["finer_grids"], newton_correction={"main": float("inf")})
+            beside[ANNULUS] = dict(finer_grids=rec["finer_grids"], newton_correction={"main": float("inf")},
+                                   newton_shift={"main": float("inf")}, failed_checks=[])
             return {ANNULUS: rec["solves"]}
 
     monkeypatch.setattr(R, "load", lambda root, module: Map)
@@ -847,7 +853,8 @@ def test_a_missing_correction_is_refused_whenever_something_converged(trace):
 
 def test_finer_grids_are_wanted_from_the_start_that_can_run():
     starts = [raw(1, ANNULUS, at(ANNULUS)), dict(start=2, iteration_converged=True, ambient_sequence=[1.0, 2.0])]
-    rec = record_row(ANNULUS, starts=starts, newton_correction={"main": 1e-9})
+    rec = record_row(ANNULUS, starts=starts, newton_correction={"main": 1e-9}, newton_shift={"main": 0.0},
+                     failed_checks=[])
     assert "finer_grids of main" in A.missing_labels(ROWS[ANNULUS], rec)
     rec["finer_grids"] = {"main": [dict(start=1, grids=[200, 400], values=[1.0, 1.0], labels=[])]}
     assert A.missing_labels(ROWS[ANNULUS], rec) == ""
@@ -896,7 +903,10 @@ def test_the_published_file_names_held_rows_above_the_tables(tmp_path):
     jets = [r for r in SCORED if ROWS[r]["family"] == "F7"]
     finer = dict(main=[dict(start=k, grids=[400, 3200], values=[1.0, None], labels=["finer grid failed"])
                        for k in (1, 2)])
-    root, out = make(tmp_path, {F4[0]: record_row(F4[0], newton_correction={"main": 2e-5}),
+    held_grids = dict(main=[dict(start=k, grids=[400, 3200], values=[0.00777123, None], labels=["finer grid failed"])
+                            for k in (1, 2)])
+    root, out = make(tmp_path, {F4[0]: record_row(F4[0], newton_correction={"main": 2e-5}, finer_grids=held_grids,
+                                                  failed_checks=["start 1: invented check on 400"]),
                                 ANNULUS: record_row(ANNULUS, finer_grids=finer)}, drop=jets)
     ans = tmp_path / "answers.json"
     assert A.main(["--records", str(out), "--model", "sa", "--wall-root", str(root), "--wall-only", "-o",
@@ -911,6 +921,16 @@ def test_the_published_file_names_held_rows_above_the_tables(tmp_path):
     assert "F7 free shear [S-A]: 5 rows free shear not solved (wall rows alone)" in above
     assert f"{ANNULUS} [S-A] main start 1: finer grid failed" in above and "NOT IN THE RUN LIST" in above
     assert "## Every grid's value" in text
+    assert "0.00777123" not in text and f"{F4[0]} [sa] main start" not in text          # nothing of a held row's values
+    assert f"{F4[0]} [S-A] start 1: invented check on 400" in above
+    blind = json.loads(Path(f"{ans}.held_blind.json").read_text())["held"]
+    assert [b["row"] for b in blind] == [F4[0]] and blind[0]["held_solves"] == ["main"]
+    assert blind[0]["record_sha256"] == sha(next(p for p in out.glob("*.json") if F4[0] in p.read_text()))
+    raw_text = Path(f"{ans}.held_blind.json").read_text()
+    row = ROWS[F4[0]]
+    for secret in ("values", "value_tight", "value_centre", '"w"', "nut_max", "0.00777123", repr(at(F4[0])),
+                   repr(row["value_centre"])):
+        assert secret not in raw_text, secret
     notes = Path(f"{ans}.notes.json")
     ans.write_text(ans.read_text() + " ")
     import b1d_publish as P
@@ -923,9 +943,11 @@ def rulings(tmp_path, *entries):
     return path
 
 
-@pytest.mark.parametrize("verdict, status", [("accept", "pass"), ("unconverged", "unconverged")])
-def test_a_held_row_is_released_by_a_ruling_about_its_record(tmp_path, verdict, status):
-    root, out = make(tmp_path, {F4[0]: record_row(F4[0], newton_correction={"main": 2e-5})})
+@pytest.mark.parametrize("verdict, status, shift", [("accept", "pass", 0.099), ("unconverged", "unconverged", 0.1),
+                                                    ("unconverged", "unconverged", "inf")])
+def test_a_held_row_is_released_by_a_ruling_about_its_record(tmp_path, verdict, status, shift):
+    root, out = make(tmp_path, {F4[0]: record_row(F4[0], newton_correction={"main": 2e-5},
+                                                  newton_shift={"main": shift})})
     record = next(p for p in out.glob("*.json") if F4[0] in p.read_text())
     entry = dict(row=F4[0], model="sa", solve="main", record_sha256=sha(record), ruling=verdict,
                  report="reports/turbmom_ops/judge/b1d_row_runner_audit.md")
@@ -939,6 +961,7 @@ def test_a_held_row_is_released_by_a_ruling_about_its_record(tmp_path, verdict, 
 
 
 @pytest.mark.parametrize("change, why", [
+    (dict(ruling="unconverged"), "but the recorded shift is 0.0"),
     (dict(record_sha256="0" * 64), "about another record"), (dict(solve="rough"), "not held"),
     (dict(ruling="maybe"), "accept or unconverged"), (dict(report="no/such.md"), "not in the repository")])
 def test_a_ruling_that_does_not_fit_is_refused(tmp_path, capsys, change, why):
@@ -959,6 +982,25 @@ def test_answers_carry_the_hash_of_each_record(tmp_path):
     answers = json.loads(ans.read_text())["answers"]
     assert code == 0 and {a["provenance"]["script"].split("record sha256:")[1] for a in answers} \
         == {sha(p) for p in out.glob("*.json")}
+
+
+# ------------------------------------------------------------------------------------------- not run: machine fault
+
+@pytest.mark.parametrize("last", [dict(event="failed", fault=True, error="MachineFault: invented"),
+                                  dict(event="start")])
+def test_a_row_lost_to_a_machine_fault_is_named_not_silently_missing(tmp_path, capsys, last):
+    root, out = make(tmp_path, drop=(F4[1],))
+    event = dict(model="sa", rows=[F4[1]], out="x", **last)
+    ans = tmp_path / "answers.json"
+    argv = ["--records", str(out), "--model", "sa", "--wall-root", str(root), "--free-root", str(root),
+            "--ledger", str(tmp_path / "list.jsonl"), "-o", str(ans)]
+    (tmp_path / "list.jsonl").write_text(json.dumps(event) + "\n")
+    assert A.main(argv) == 0
+    text = publish(tmp_path, ans)
+    assert "1 rows not run: machine fault" in text and f"- {F4[1]} [S-A]: " in text
+    assert "F4 transpiration [S-A]: 1 rows not run: machine fault" in text
+    (tmp_path / "list.jsonl").write_text(json.dumps(dict(event, event="failed", fault=False)) + "\n")
+    assert A.main(argv) == 2 and "no record" in capsys.readouterr().err          # any other failure: still refused
 
 
 # ------------------------------------------------------------------------------------------- the run list, one solve
@@ -1007,6 +1049,7 @@ def test_a_failed_part_is_listed_and_can_be_done_again_without_deleting_a_log(tm
     R.run_part(part_args(tmp_path, "a"), "wall", "sa", 0)
     events = A.read_runs([tmp_path / "runs.jsonl"])
     assert [(e["event"], e["attempt"]) for e in events] == [("start", 1), ("failed", 1), ("start", 2), ("written", 2)]
+    assert events[1]["fault"] and events[2]["repeat_after_fault"]
     monkeypatch.setattr(R, "shard_parts", lambda args, k, n: [("sa", "wall", 1)])
     args = type("A", (), dict(jobs=4, wall_only=True, v1=False))
     (tmp_path / "shard1of4-wall.log").write_text("x\nDONE exit 1\n")

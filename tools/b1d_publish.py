@@ -25,6 +25,7 @@ import b1d_score as S  # noqa: E402  (frozen; imported, never edited)
 def why_missing(result, notes, rows):
     """{family: {column: Counter of reasons}} for the families that are not in every headline."""
     held = {(h["row"], h["column"]) for h in notes["held"]}
+    faults = {(h["row"], h["column"]) for h in notes["faults"]}
     out = {}
     for family in result["headline"]["with F7"]["left_out"]:
         for column in result["columns"]:
@@ -34,6 +35,8 @@ def why_missing(result, notes, rows):
                     continue
                 if (r["row_id"], column) in held:
                     why["held"] += 1
+                elif (r["row_id"], column) in faults:
+                    why["not run: machine fault"] += 1
                 elif r["reasons"] != ["no answer given"]:
                     why[r["reasons"][0]] += 1
                 elif notes["wall_only"] and rows[r["row_id"]]["family"] == "F7":
@@ -49,16 +52,21 @@ def front(result, notes, rows):
     left = result["headline"]["with F7"]["left_out"]
     label = [result["label"]] + (["wall rows only"] if notes["wall_only"] else []) \
         + ([f"partial: {', '.join(left)} left out"] if left else []) \
-        + ([f"{len(notes['held'])} rows held"] if notes["held"] else [])
+        + ([f"{len(notes['held'])} rows held"] if notes["held"] else []) \
+        + ([f"{len(notes['faults'])} rows not run: machine fault"] if notes["faults"] else [])
     lines = [f"# B1D published scores ({'; '.join(label)})", "",
              "Quote this file only. The tables further down come from the frozen scorer, which has no word for a held "
-             "row: there a held row reads \"not run: no answer given\", although it was solved.", ""]
+             "row or a machine fault: there both read \"not run: no answer given\".", ""]
     if result["invented"]:
         lines += ["**THE ANSWERS ARE INVENTED.**", ""]
     lines += [f"## Held rows: {len(notes['held'])}", ""]
     lines += [f"- {h['row']} [{h['column']}]: **held**, neither passed nor failed; Newton correction "
               + ", ".join(f"{n} {v if isinstance(v, str) else format(v, '.3g')}" for n, v in h["corrections"].items())
               + f" (above {A.HELD_ABOVE:g}); record sha256 {h['record_sha256']}" for h in notes["held"]] or ["None."]
+    lines += ["", "## Not run: machine fault", ""]
+    lines += [f"- {h['row']} [{h['column']}]: {h['what']}" for h in notes["faults"]] or ["None."]
+    if notes["repeated_after_fault"]:
+        lines.append(f"- Faulted and then repeated: {', '.join(notes['repeated_after_fault'])}.")
     lines += ["", "## Why families are missing", ""]
     missing = why_missing(result, notes, rows)
     for family, per in missing.items():
@@ -81,7 +89,9 @@ def front(result, notes, rows):
     if notes["not_in_run_list"]:
         lines.append(f"- NOT IN THE RUN LIST ({len(notes['not_in_run_list'])} records): "
                      + ", ".join(notes["not_in_run_list"]))
-    lines += ["", "## Finer-grid labels (SPEC section 4; no status changes)", ""]
+    lines += ["", "## Failed check solves (SPEC section 4 step 3)", ""]
+    lines += [f"- {x}" for x in notes["failed_checks"]] or ["None."]
+    lines += ["", "## Finer-grid labels (SPEC section 4; no status changes; held rows' values are not shown)", ""]
     lines += [f"- {x}" for x in notes["labels"]] or ["None."]
     return "\n".join(lines) + "\n"
 

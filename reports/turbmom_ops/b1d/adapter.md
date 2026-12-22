@@ -41,7 +41,12 @@ again only with `--repeat-of <that run's id> --reason "..."`, and the published 
 each record's hash.
 
 **Machine faults (SPEC section 4).** A full disk, an I/O error, a memory error or a damaged saved solve ends the part
-with `MachineFault`: no record, so the solve is "not run" until the part is done again (a damaged saved file is removed).
+with `MachineFault`: no record (a damaged saved file is removed). Fault and repeat are in the run list. Until the repeat
+the adapter leaves the row out and the published file names it "not run: machine fault"; a start that never ended
+(a killed process) counts the same.
+
+**Failed check solves** are recorded with the row (`failed_checks`) and listed in the published file. A wall record
+without the list is refused.
 The runner also refuses a part in whose record a solver noted such an error as a failed solve. An `OSError` or
 `MemoryError` that a solver catches outside `solve` and records without naming it would not be seen: both solver
 sessions are changing their catch-all.
@@ -65,8 +70,8 @@ one processor class: some results here differ by machine class (`../nightly_drif
 ## Wall-only run: the commands
 
 **Do not start until** (a) the judge's difference check has passed the runner and adapter, and (b) one commit of
-`claude/b1d-solver-1d` gives `newton_correction`, tags its logs as above and goes on past a failed check solve (SPEC
-section 4 step 3). At `2064aae` it does none of these. Both checks below must print something; if either prints nothing,
+`claude/b1d-solver-1d` gives `newton_correction`, `newton_shift` and `failed_checks`, tags its logs as above and goes on
+past a failed check solve (SPEC section 4 step 3). At `2064aae` it does none of these. Both checks below must print something; if either prints nothing,
 stop.
 
 Two machines, each with at least 4 free cores. Choose the two commits once and use the same ones on both machines, and
@@ -167,10 +172,15 @@ numbers; a missing, cut or unreadable log; answers the frozen scorer refuses. Fo
 a wall record without `finer_grids` for each start that can run (and for the difference on Delta U+ rows); a curved record with neither `gap_mean` nor `gap_mean_failed`; a free-shear record without residuals, solver
 status, or finer grids for an accepted start.
 
-**Held rows.** A wall record gives `newton_correction`, per solve the largest undamped, unclipped Newton correction of
-its converged solves (form agreed with the wall-solver session; non-finite is written "inf"). Missing or null is refused
-whenever anything in the record shows a converged solve. A row above 1e-5 is **held**: neither passed nor failed. The
-frozen scorer has no such word, so the adapter leaves the row out of the answers and the published file names it.
+**Held rows (SPEC section 4 step 3).** A wall record gives `newton_correction` per solve (the "newton" measure of the
+solver's residual script) and `newton_shift`, the change of the row's quantity from one full correction in units of the
+step-2 limit (non-finite is written "inf"). Either one missing or null is refused whenever anything in the record shows a
+converged solve. A row above 1e-5 is **held**, whatever its status: no score for its family. The frozen scorer has no
+such word, so the adapter leaves the row out of the answers and the published file names it, with no value of it shown.
+
+**The judge's blind file.** While rows are held the adapter writes `answers.json.held_blind.json`: row, flow, model,
+record sha256, corrections, shifts, grids, iteration flags, failed checks and labels; no value, centre, band or error.
+Only listed fields are copied.
 
 **Release.** `reports/turbmom_ops/b1d/held_rulings.json` holds the judge's rulings, one per held solve:
 
@@ -179,7 +189,8 @@ frozen scorer has no such word, so the adapter leaves the row out of the answers
               "ruling": "accept", "report": "reports/turbmom_ops/judge/<report>.md"}]}
 ```
 
-"accept" scores the recorded value; "unconverged" makes the solve's starts unconverged. A ruling whose hash is not that
+"accept" scores the recorded value; "unconverged" makes the solve's starts unconverged. SPEC leaves no choice: "accept"
+for a shift below 0.1, else "unconverged"; a ruling that says otherwise is refused. A ruling whose hash is not that
 of the record, about a solve that is not held, or naming a report that is not in the repository is refused. A row stays
 held until every held solve of it has a ruling. No code is edited to release a row.
 
@@ -206,8 +217,8 @@ SST. Single-code: k-omega on the round wake (a reported row).
 
 ## Unfinished starts
 
-SPEC section 4 step 3 now says a check solve that fails to iterate gives no accepted pair and the doubling goes on. So no
-start may end "unconverged" for a failed iteration below 25600 intervals: the runner writes no record of one and the
+SPEC section 4 step 3 says a check solve that fails to iterate gives no accepted pair, and the start's whole procedure
+is repeated on the next grid. So no start may end "unconverged" for a failed iteration below 25600 intervals: the runner writes no record of one and the
 adapter refuses it. The solvers at `2064aae` and `83867c2` still end such a start at the coarse grid, in the level-0,
 ambient, domain and tighter-tolerance solves; those parts fail until the solvers change.
 

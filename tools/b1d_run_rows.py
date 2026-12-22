@@ -248,16 +248,17 @@ def wall_part(root, model, index, rows, saved=None):
         rid = row["row_id"]
         out[rid] = dict(row_header(rows[rid]), solves=solved[rid])
         note = beside.get(rid, {})
-        out[rid].update({k: note[k] for k in ("finer_grids", "gap_mean", "newton_correction") if k in note})
+        out[rid].update({k: note[k] for k in ("finer_grids", "gap_mean", "newton_correction",
+                                              "newton_shift", "failed_checks") if k in note})
         if "finer_grids" not in out[rid] and captured:
             q = rows_map.quantity_key(row)
             found = [captured[m][q] for m in sorted(captured) if q in captured[m]]
             if found:
                 out[rid]["finer_grids"] = {s: [f[s] for f in found] for s in found[0]}
-        if isinstance(out[rid].get("newton_correction"), dict):     # the solver gives a non-finite one as inf
-            out[rid]["newton_correction"] = {n: float(v) if v is not None and math.isfinite(v) else
-                                             None if v is None else "inf"
-                                             for n, v in out[rid]["newton_correction"].items()}
+        for key in ("newton_correction", "newton_shift"):           # the solver gives a non-finite one as inf
+            if isinstance(out[rid].get(key), dict):
+                out[rid][key] = {n: float(v) if v is not None and math.isfinite(v) else None if v is None else "inf"
+                                 for n, v in out[rid][key].items()}
         if row["flow"] == "curved_channel" and "gap_mean" not in note:       # the solver drops it silently
             out[rid]["gap_mean_failed"] = "the solver gave no value (no accepted grid, or that solve did not converge)"
         missing = missing_labels(row, out[rid])
@@ -306,6 +307,10 @@ def free_start(free, flow, model, mult, limit, **kw):
     if finer:
         finer = {k: finer[k] for k in ("grids", "values", "labels", "failures") if k in finer}
     worst = {k: max(e[k] for e in converged) for k in ("residual", "scaled_residual")} if converged else None
+    failed = [f"{e['stage']} on {e['grid']} intervals failed to iterate" for e in raw["solves"]
+              if e["status"] != "converged" and e["stage"] not in ("grid", "finer grid")]     # SPEC: check solves
+    if failed:
+        worst = dict(worst or {}, failed_checks=failed)
     return rec, finer, unfinished, worst
 
 
@@ -365,9 +370,10 @@ def free_part(root, model, index, rows):
     free = load(root, "b1d_free")
     rid = [r for r, row in rows.items() if row["family"] == "F7"][index]
     row, flow = rows[rid], rid.split(".")[-1]
-    starts, finer, unfinished, residuals = [], [], [], []
+    starts, finer, unfinished, residuals, failed = [], [], [], [], []
     for k, mult in ((1, 1.0), (2, 10.0)):
         rec, fine, why, worst = free_start(free, flow, model, mult, lambda s: S.step2_limit(row, s))
+        failed += [f"start {k}: {x}" for x in (worst or {}).pop("failed_checks", [])]
         residuals += [dict(worst, start=k)] if worst else []
         starts.append(dict(rec, start=k))
         finer += [dict(fine, start=k)] if fine else []
@@ -377,6 +383,8 @@ def free_part(root, model, index, rows):
         out["finer_grids"] = {"main": finer}
     if residuals:
         out["residuals"] = {"main": residuals}
+    if failed:
+        out["failed_checks"] = failed
     if unfinished:
         out["unfinished"] = "; ".join(unfinished)
     return {rid: out}
@@ -425,6 +433,9 @@ def run_part(args, solver, model, index):
     attempt = 1 + sum(e["event"] == "start" and e["model"] == model and e["rows"] == ids and e["out"] == mine
                       for e in events)
     event = dict(model=model, solver=solver, index=index, rows=ids, out=mine, machine=machine(), attempt=attempt)
+    last = [e for e in events if e["model"] == model and e["rows"] == ids]
+    if last and (last[-1].get("fault") or last[-1]["event"] == "start"):       # SPEC: fault and repeat are logged
+        event["repeat_after_fault"] = True
     if before:
         event.update(repeat_of=repeat_of, reason=reason)
     began = now()
@@ -451,7 +462,9 @@ def run_part(args, solver, model, index):
         path = part_path(args.out, model, solver, index)
         write(path, record)
     except BaseException as exc:
-        append_run(lists, dict(event, event="failed", time=now(), error=f"{type(exc).__name__}: {exc}"[:500]))
+        fault = isinstance(exc, (MachineFault, MemoryError, OSError, KeyboardInterrupt))
+        append_run(lists, dict(event, event="failed", fault=fault, time=now(),
+                               error=f"{type(exc).__name__}: {exc}"[:500]))
         raise
     append_run(lists, dict(event, event="written", time=now(),
                            record_sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
