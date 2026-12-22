@@ -1,0 +1,7 @@
+{
+ "_comment": "Verification cases for the transitional-roughness measures. None is a row. measure: 'centre' = smooth minus rough centre-line u+, 'bulk' = smooth minus rough bulk velocity u+, both at the same Re_tau. ks_over_delta: sand-grain height over the half height, both walls.",
+ "cases": {
+  "rough_centre": {"flow": "rough_channel", "Re_tau": 300, "ks_over_delta": 0.06, "measure": "centre", "utau": 1.0},
+  "rough_bulk": {"flow": "rough_channel", "Re_tau": 2000, "ks_over_delta": 0.004, "measure": "bulk", "utau": 1.0}
+ }
+}

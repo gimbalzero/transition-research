@@ -1,0 +1,128 @@
+B1D manufactured solutions: max error / max field, units of 1e-4, at n = 100 200 400 800; order 400->800 [solver src/turbmom/b1d.py sha256:9ff85780cf7c29dc862e92b0c1911e575482eabf65d502092e27a5e9ad1e2df9; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2]
+planar low                 sa   u       1.484     0.371     0.093     0.023  order  2.00 PASS
+planar low                 sa   nt      0.835     0.209     0.052     0.013  order  2.00 PASS
+planar low                 kw   u       0.026     0.006     0.002     0.000  order  2.00 PASS
+planar low                 kw   k       0.157     0.039     0.010     0.002  order  2.00 PASS
+planar low                 kw   p       0.138     0.034     0.009     0.002  order  2.00 PASS
+planar low                 sst  u       0.025     0.006     0.002     0.000  order  2.00 PASS
+planar low                 sst  k       0.152     0.038     0.009     0.002  order  2.01 PASS
+planar low                 sst  p       0.135     0.034     0.008     0.002  order  2.00 PASS
+planar high                sa   u       2.265     0.566     0.141     0.035  order  2.00 PASS
+planar high                sa   nt      3.139     0.788     0.197     0.049  order  2.00 PASS
+planar high                kw   u       0.167     0.042     0.011     0.003  order  2.00 PASS
+planar high                kw   k       2.423     0.605     0.151     0.038  order  2.00 PASS
+planar high                kw   p       0.635     0.159     0.040     0.010  order  2.00 PASS
+planar high                sst  u       0.117     0.029     0.007     0.002  order  2.00 PASS
+planar high                sst  k       4.839     1.187     0.295     0.074  order  2.00 PASS
+planar high                sst  p       0.754     0.187     0.047     0.012  order  2.00 PASS
+cylindrical low            sa   u       1.584     0.396     0.099     0.025  order  2.00 PASS
+cylindrical low            sa   nt      0.831     0.207     0.052     0.013  order  2.00 PASS
+cylindrical low            kw   u       0.048     0.012     0.003     0.001  order  2.00 PASS
+cylindrical low            kw   k       0.157     0.039     0.010     0.002  order  2.00 PASS
+cylindrical low            kw   p       0.130     0.033     0.008     0.002  order  2.00 PASS
+cylindrical low            sst  u       0.048     0.012     0.003     0.001  order  2.00 PASS
+cylindrical low            sst  k       0.153     0.038     0.010     0.002  order  2.01 PASS
+cylindrical low            sst  p       0.128     0.032     0.008     0.002  order  2.00 PASS
+cylindrical high           sa   u       2.252     0.562     0.140     0.035  order  2.00 PASS
+cylindrical high           sa   nt      3.202     0.805     0.201     0.050  order  2.00 PASS
+cylindrical high           kw   u       0.125     0.031     0.008     0.002  order  2.00 PASS
+cylindrical high           kw   k       2.537     0.633     0.158     0.040  order  2.00 PASS
+cylindrical high           kw   p       0.534     0.134     0.033     0.008  order  2.00 PASS
+cylindrical high           sst  u       0.086     0.020     0.005     0.001  order  2.01 PASS
+cylindrical high           sst  k       6.434     1.572     0.391     0.098  order  2.00 PASS
+cylindrical high           sst  p       0.832     0.205     0.051     0.013  order  2.00 PASS
+pipe axis low              sa   u       0.295     0.074     0.019     0.005  order  2.00 PASS
+pipe axis low              sa   nt      1.295     0.325     0.081     0.020  order  2.00 PASS
+pipe axis low              kw   u       0.110     0.028     0.007     0.002  order  2.00 PASS
+pipe axis low              kw   k       0.020     0.005     0.001     0.000  order  2.00 PASS
+pipe axis low              kw   p       0.049     0.012     0.003     0.001  order  2.00 PASS
+pipe axis low              sst  u       0.110     0.028     0.007     0.002  order  2.00 PASS
+pipe axis low              sst  k       0.034     0.008     0.002     0.001  order  2.00 PASS
+pipe axis low              sst  p       0.046     0.011     0.003     0.001  order  2.00 PASS
+azimuthal low              sa   w       0.932     0.233     0.058     0.015  order  2.00 PASS
+azimuthal low              sa   nt      0.804     0.201     0.050     0.013  order  2.00 PASS
+azimuthal low              kw   w       0.062     0.015     0.004     0.001  order  2.00 PASS
+azimuthal low              kw   k       0.156     0.039     0.010     0.002  order  2.00 PASS
+azimuthal low              kw   p       0.127     0.032     0.008     0.002  order  2.00 PASS
+azimuthal low              sst  w       0.062     0.016     0.004     0.001  order  2.00 PASS
+azimuthal low              sst  k       0.154     0.039     0.010     0.002  order  2.01 PASS
+azimuthal low              sst  p       0.128     0.032     0.008     0.002  order  2.00 PASS
+azimuthal high             sa   w       1.138     0.285     0.071     0.018  order  2.00 PASS
+azimuthal high             sa   nt      1.355     0.335     0.084     0.021  order  2.00 PASS
+azimuthal high             kw   w      15.017     4.728     0.221     0.053  order  2.07 PASS
+azimuthal high             kw   k     178.790    54.015     2.675     0.591  order  2.18 PASS
+azimuthal high             kw   p      27.166     8.581     0.602     0.087  order  2.80 PASS
+azimuthal high             sst  w       0.095     0.024     0.006     0.001  order  2.00 PASS
+azimuthal high             sst  k       1.969     0.510     0.129     0.032  order  2.00 PASS
+azimuthal high             sst  p       0.482     0.120     0.030     0.008  order  2.00 PASS
+transpiration low          sa   u       1.422     0.355     0.089     0.022  order  2.00 PASS
+transpiration low          sa   nt      0.837     0.209     0.052     0.013  order  2.00 PASS
+transpiration low          kw   u       0.106     0.026     0.007     0.002  order  2.00 PASS
+transpiration low          kw   k       0.127     0.032     0.008     0.002  order  2.00 PASS
+transpiration low          kw   p       0.198     0.049     0.012     0.003  order  2.00 PASS
+transpiration low          sst  u       0.106     0.027     0.007     0.002  order  2.00 PASS
+transpiration low          sst  k       0.117     0.029     0.007     0.002  order  1.99 PASS
+transpiration low          sst  p       0.195     0.049     0.012     0.003  order  2.00 PASS
+compressible planar        sa   u       1.397     0.349     0.087     0.022  order  2.00 PASS
+compressible planar        sa   th      0.448     0.112     0.028     0.007  order  2.00 PASS
+compressible planar        sa   nt      0.817     0.204     0.051     0.013  order  2.00 PASS
+compressible planar        kw   u       0.033     0.008     0.002     0.001  order  2.00 PASS
+compressible planar        kw   th      0.049     0.012     0.003     0.001  order  2.00 PASS
+compressible planar        kw   k       0.169     0.042     0.011     0.003  order  2.00 PASS
+compressible planar        kw   p       0.140     0.035     0.009     0.002  order  2.00 PASS
+compressible planar        sst  u       0.032     0.008     0.002     0.001  order  2.00 PASS
+compressible planar        sst  th      0.049     0.012     0.003     0.001  order  2.00 PASS
+compressible planar        sst  k       0.162     0.040     0.010     0.003  order  2.00 PASS
+compressible planar        sst  p       0.137     0.034     0.009     0.002  order  2.00 PASS
+compressible cylindrical   sa   u       1.555     0.389     0.097     0.024  order  2.00 PASS
+compressible cylindrical   sa   th      0.447     0.112     0.028     0.007  order  2.00 PASS
+compressible cylindrical   sa   nt      0.810     0.202     0.051     0.013  order  2.00 PASS
+compressible cylindrical   kw   u       0.063     0.016     0.004     0.001  order  2.00 PASS
+compressible cylindrical   kw   th      0.063     0.016     0.004     0.001  order  2.00 PASS
+compressible cylindrical   kw   k       0.175     0.044     0.011     0.003  order  2.00 PASS
+compressible cylindrical   kw   p       0.136     0.034     0.008     0.002  order  2.00 PASS
+compressible cylindrical   sst  u       0.063     0.016     0.004     0.001  order  2.00 PASS
+compressible cylindrical   sst  th      0.063     0.016     0.004     0.001  order  2.00 PASS
+compressible cylindrical   sst  k       0.169     0.042     0.011     0.003  order  2.00 PASS
+compressible cylindrical   sst  p       0.132     0.033     0.008     0.002  order  2.00 PASS
+similarity (sink)          sa   u       0.781     0.195     0.049     0.012  order  2.00 PASS
+similarity (sink)          sa   nt      0.828     0.207     0.052     0.013  order  2.00 PASS
+similarity (sink)          kw   u       0.010     0.002     0.001     0.000  order  2.02 PASS
+similarity (sink)          kw   k       0.330     0.082     0.020     0.005  order  2.05 PASS
+similarity (sink)          kw   p       0.292     0.073     0.018     0.004  order  2.07 PASS
+similarity (sink)          sst  u       0.010     0.002     0.001     0.000  order  2.03 PASS
+similarity (sink)          sst  k       0.336     0.084     0.021     0.005  order  2.07 PASS
+similarity (sink)          sst  p       0.308     0.077     0.019     0.004  order  2.09 PASS
+planar rough low           sa   u       0.388     0.096     0.024     0.006  order  2.01 PASS
+planar rough low           sa   nt      0.420     0.105     0.026     0.007  order  2.00 PASS
+planar rough low           kw   u       0.077     0.019     0.005     0.001  order  2.00 PASS
+planar rough low           kw   k       0.859     0.215     0.054     0.013  order  2.00 PASS
+planar rough low           kw   p       3.620     0.905     0.226     0.057  order  2.00 PASS
+planar rough low           sst  u       0.021     0.005     0.001     0.000  order  2.00 PASS
+planar rough low           sst  k       0.062     0.015     0.004     0.001  order  2.01 PASS
+planar rough low           sst  p       0.056     0.014     0.003     0.001  order  2.00 PASS
+planar rough high          sa   u       0.452     0.111     0.027     0.006  order  2.07 PASS
+planar rough high          sa   nt      1.251     0.314     0.079     0.020  order  1.94 PASS
+planar rough high          kw   u       0.125     0.031     0.008     0.002  order  2.00 PASS
+planar rough high          kw   k       2.611     0.651     0.163     0.041  order  2.00 PASS
+planar rough high          kw   p       2.650     0.663     0.166     0.041  order  2.00 PASS
+planar rough high          sst  u       0.124     0.031     0.008     0.002  order  2.00 PASS
+planar rough high          sst  k       2.112     0.530     0.132     0.033  order  2.00 PASS
+planar rough high          sst  p       6.960     1.743     0.436     0.109  order  2.00 PASS
+cylindrical rough low      sa   u       0.458     0.115     0.029     0.007  order  1.94 PASS
+cylindrical rough low      sa   nt      0.418     0.104     0.026     0.007  order  2.00 PASS
+cylindrical rough low      kw   u       0.110     0.027     0.007     0.002  order  2.00 PASS
+cylindrical rough low      kw   k       0.890     0.223     0.056     0.014  order  2.00 PASS
+cylindrical rough low      kw   p       3.682     0.920     0.230     0.058  order  2.00 PASS
+cylindrical rough low      sst  u       0.051     0.013     0.003     0.001  order  2.00 PASS
+cylindrical rough low      sst  k       0.071     0.018     0.004     0.001  order  2.00 PASS
+cylindrical rough low      sst  p       0.055     0.014     0.003     0.001  order  2.00 PASS
+cylindrical rough high     sa   u       0.536     0.132     0.033     0.008  order  2.01 PASS
+cylindrical rough high     sa   nt      1.354     0.340     0.085     0.022  order  1.95 PASS
+cylindrical rough high     kw   u       0.122     0.030     0.008     0.002  order  2.00 PASS
+cylindrical rough high     kw   k       2.555     0.637     0.159     0.040  order  2.00 PASS
+cylindrical rough high     kw   p       2.812     0.703     0.176     0.044  order  2.00 PASS
+cylindrical rough high     sst  u       0.142     0.035     0.009     0.002  order  2.00 PASS
+cylindrical rough high     sst  k       1.577     0.395     0.099     0.025  order  2.00 PASS
+cylindrical rough high     sst  p       5.926     1.481     0.370     0.093  order  2.00 PASS
+failed: 0

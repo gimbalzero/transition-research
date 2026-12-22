@@ -1,0 +1,74 @@
+B1D off-row sweep, rough_pipe: per solve and start, first code against second code; diff in units of 0.1 %
+rough_pipe            0 sa   main   start 1: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            0 sa   main   start 2: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            0 kw   main   start 1: first turbulent   second not settled  NOREF
+rough_pipe            0 kw   main   start 2: first turbulent   second not settled  NOREF
+rough_pipe            0 sst  main   start 1: first turbulent   second not settled  NOREF
+rough_pipe            0 sst  main   start 2: first turbulent   second not settled  NOREF
+rough_pipe            1 sa   main   start 1: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            1 sa   main   start 2: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            1 kw   main   start 1: first turbulent   second not settled  NOREF
+rough_pipe            1 kw   main   start 2: first turbulent   second not settled  NOREF
+rough_pipe            1 sst  main   start 1: first turbulent   second not settled  NOREF
+rough_pipe            1 sst  main   start 2: first turbulent   second not settled  NOREF
+rough_pipe            2 sa   main   start 1: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            2 sa   main   start 2: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            2 kw   main   start 1: first turbulent   second not settled  NOREF
+rough_pipe            2 kw   main   start 2: first turbulent   second not settled  NOREF
+rough_pipe            2 sst  main   start 1: first turbulent   second not settled  NOREF
+rough_pipe            2 sst  main   start 2: first turbulent   second not settled  NOREF
+rough_pipe            3 sa   main   start 1: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            3 sa   main   start 2: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            3 kw   main   start 1: first turbulent   second not settled  NOREF
+rough_pipe            3 kw   main   start 2: first turbulent   second not settled  NOREF
+rough_pipe            3 sst  main   start 1: first turbulent   second turbulent   diff    0.34 PASS
+rough_pipe            3 sst  main   start 2: first turbulent   second turbulent   diff    0.34 PASS
+rough_pipe            4 sa   main   start 1: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            4 sa   main   start 2: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            4 kw   main   start 1: first turbulent   second not settled  NOREF
+rough_pipe            4 kw   main   start 2: first turbulent   second not settled  NOREF
+rough_pipe            4 sst  main   start 1: first turbulent   second turbulent   diff    0.35 PASS
+rough_pipe            4 sst  main   start 2: first turbulent   second turbulent   diff    0.35 PASS
+rough_pipe            5 sa   main   start 1: first turbulent   second not settled  NOREF
+rough_pipe            5 sa   main   start 2: first turbulent   second not settled  NOREF
+rough_pipe            5 kw   main   start 1: first turbulent   second not settled  NOREF
+rough_pipe            5 kw   main   start 2: first turbulent   second not settled  NOREF
+rough_pipe            5 sst  main   start 1: first turbulent   second turbulent   diff    0.34 PASS
+rough_pipe            5 sst  main   start 2: first turbulent   second turbulent   diff    0.34 PASS
+rough_pipe            6 sa   main   start 1: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            6 sa   main   start 2: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            6 kw   main   start 1: first turbulent   second turbulent   diff    0.26 PASS
+rough_pipe            6 kw   main   start 2: first turbulent   second turbulent   diff    0.26 PASS
+rough_pipe            6 sst  main   start 1: first turbulent   second turbulent   diff    0.33 PASS
+rough_pipe            6 sst  main   start 2: first turbulent   second turbulent   diff    0.33 PASS
+rough_pipe            7 sa   main   start 1: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            7 sa   main   start 2: first turbulent   second turbulent   diff    0.15 PASS
+rough_pipe            7 kw   main   start 1: first turbulent   second turbulent   diff    0.04 PASS
+rough_pipe            7 kw   main   start 2: first turbulent   second turbulent   diff    0.04 PASS
+rough_pipe            7 sst  main   start 1: first turbulent   second turbulent   diff    0.33 PASS
+rough_pipe            7 sst  main   start 2: first turbulent   second turbulent   diff    0.33 PASS
+rough_pipe            8 sa   main   start 1: first turbulent   second turbulent   diff    0.16 PASS
+rough_pipe            8 sa   main   start 2: first turbulent   second turbulent   diff    0.16 PASS
+rough_pipe            8 kw   main   start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_pipe            8 kw   main   start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_pipe            8 sst  main   start 1: first turbulent   second turbulent   diff    0.09 PASS
+rough_pipe            8 sst  main   start 2: first turbulent   second turbulent   diff    0.09 PASS
+rough_pipe            9 sa   main   start 1: first turbulent   second turbulent   diff    0.19 PASS
+rough_pipe            9 sa   main   start 2: first turbulent   second turbulent   diff    0.19 PASS
+rough_pipe            9 kw   main   start 1: first turbulent   second turbulent   diff    0.06 PASS
+rough_pipe            9 kw   main   start 2: first turbulent   second turbulent   diff    0.06 PASS
+rough_pipe            9 sst  main   start 1: first turbulent   second turbulent   diff    0.09 PASS
+rough_pipe            9 sst  main   start 2: first turbulent   second turbulent   diff    0.09 PASS
+rough_pipe           10 sa   main   start 1: first turbulent   second turbulent   diff    0.19 PASS
+rough_pipe           10 sa   main   start 2: first turbulent   second turbulent   diff    0.19 PASS
+rough_pipe           10 kw   main   start 1: first turbulent   second turbulent   diff    0.09 PASS
+rough_pipe           10 kw   main   start 2: first turbulent   second turbulent   diff    0.09 PASS
+rough_pipe           10 sst  main   start 1: first turbulent   second turbulent   diff    0.09 PASS
+rough_pipe           10 sst  main   start 2: first turbulent   second turbulent   diff    0.09 PASS
+rough_pipe           11 sa   main   start 1: first turbulent   second turbulent   diff    0.22 PASS
+rough_pipe           11 sa   main   start 2: first turbulent   second turbulent   diff    0.22 PASS
+rough_pipe           11 kw   main   start 1: first turbulent   second turbulent   diff    0.09 PASS
+rough_pipe           11 kw   main   start 2: first turbulent   second turbulent   diff    0.09 PASS
+rough_pipe           11 sst  main   start 1: first turbulent   second turbulent   diff    0.09 PASS
+rough_pipe           11 sst  main   start 2: first turbulent   second turbulent   diff    0.09 PASS
+solves passed 52, failed 0, second code not settled 20
