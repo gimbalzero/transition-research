@@ -22,4 +22,4 @@ A solve where the second code is not settled is listed as "second code not settl
 neither dropped nor counted as a pass. A case where the two starts of the first code differ from each other by more than
 the limit is listed. No tolerance is changed after this commit.
 
-**Logs.** One script per flow group, `validation/turbmom_b1d_sweep_<group>.py` with its `.log`, single-threaded.
+**Logs.** One script per flow (the sink flow in three parts), `validation/turbmom_b1d_sweep_<flow>.py` with its `.log`, single-threaded.

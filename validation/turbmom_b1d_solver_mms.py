@@ -182,7 +182,7 @@ def run(name, model, su, f, n):
     wallfn = lambda y: np.min([np.abs(y - e) for e in walls], axis=0)
     if su.ks:       # two walls; the signed distance is smooth across them, so the stencils may step over a wall
         wallfn = lambda y: np.minimum(y - su.x0, su.x1 - y)
-    exact = {v: (f["om"](x) ** -0.5 if v == "p" else f[v](x)) for v in P.names}
+    exact = {v: (f["om"](x) ** (1.0 if su.ks else -0.5) if v == "p" else f[v](x)) for v in P.names}
     # the FD stencils must not step across a wall distance of zero
     xs = x.copy()
     for e, i in ((0, 0), (1, -1)):
@@ -191,7 +191,10 @@ def run(name, model, su, f, n):
     L = operator(model, su, f, xs, wallfn)
     Q = np.zeros((P.n, P.nv))
     for j, v in enumerate(P.names):
-        Q[:, j] = 0.5 * f["om"](xs) ** -1.5 * L["om"] if v == "p" else -L[v]
+        if v == "p":        # the solver's unknown: omega on rough walls, omega^(-1/2) otherwise
+            Q[:, j] = -L["om"] if su.ks else 0.5 * f["om"](xs) ** -1.5 * L["om"]
+        else:
+            Q[:, j] = -L[v]
     for e, i in ((0, 0), (1, -1)):
         for j, v in enumerate(P.names):
             if v == "nt" and su.ks:
@@ -207,7 +210,7 @@ def run(name, model, su, f, n):
                     else:                                   # F2 = 1 at the wall
                         nut = 0.31 * k_ / max(0.31 * om_, abs(du))
                     ut = math.sqrt(abs((su.nu + nut) * du))
-                    target = rough_omega(model, ut, su.nu, su.ks) ** -0.5
+                    target = rough_omega(model, ut, su.nu, su.ks)
                 Q[i, j] = exact[v][i] - target
     if "u" in P.names:
         inner = -operator(model, su, f, np.array([su.x0, su.x1]), wallfn)["u"] if su.ks else None

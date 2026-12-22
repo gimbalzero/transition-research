@@ -30,7 +30,7 @@ def test_every_row_maps_to_a_case_without_solving():
         su = b1d.setup(case)
         assert su.nu > 0 and all(u > 0 for u in su.utau) and math.isfinite(su.x1)
         limit = b1d_rows_map.limits(rows)
-        assert all(limit(b1d_rows_map.quantity_key(r), 1.0) > 0 for r in rows)
+        assert all(limit[b1d_rows_map.quantity_key(r)](1.0) > 0 for r in rows)
 
 
 def test_transitional_rows_map_to_cases_without_solving():
@@ -39,3 +39,65 @@ def test_transitional_rows_map_to_cases_without_solving():
     assert sorted(c["measure"] for c, _ in cases) == ["bulk"] * 2 + ["centre"] * 4
     for case, _ in cases:
         assert b1d.setup(case).ks == case["ks_over_delta"]
+
+
+# ---- regressions: the failures the judge found (b1d_solver_wall_gate1.md), all off-row ----------------------------
+def _turbulent(case, model, mult, n=200):
+    run = b1d.CaseRun(case, model, mult)
+    out = run.level(n)
+    assert run.ok, run.note
+    assert all(v >= 1 for v in run.nut.values()), run.nut
+    return out
+
+
+@pytest.mark.parametrize("mult", [1.0, 10.0])
+@pytest.mark.parametrize("re_tau, ub", [(120, 13.84), (160, 14.75), (200, 15.43)])
+def test_komega_channel_does_not_fall_to_laminar(re_tau, ub, mult):
+    out = _turbulent(dict(flow="channel", Re_tau=re_tau, utau=1.0), "kw", mult)
+    assert out["Ub_plus"] == pytest.approx(ub, rel=2e-3)
+
+
+def test_komega_couette_does_not_fall_to_laminar():
+    out = _turbulent(dict(flow="couette", Re_c=3060.0072, utau=0.058), "kw", 1.0)
+    assert out["Cf"] == pytest.approx(0.00589, rel=2e-3)
+
+
+@pytest.mark.parametrize("r_over_k, lam", [(14, 0.02276), (16, 0.02271), (18, 0.02266)])
+def test_sst_rough_pipe_converges(r_over_k, lam):
+    out = _turbulent(dict(flow="rough_pipe", r_over_k=r_over_k, Re_D=1e6, utau=0.053), "sst", 1.0)
+    assert out["lambda"] == pytest.approx(lam, rel=3e-3)
+
+
+def test_rough_channel_reports_the_smooth_and_the_rough_solve():
+    run = b1d.CaseRun(dict(flow="rough_channel", Re_tau=110, ks_over_delta=0.2, utau=1.0, measure="centre"), "kw", 1.0)
+    out = run.level(200)
+    assert run.ok and set(run.parts) == set(run.nut) == {"smooth", "rough"}
+    assert run.nut["smooth"] >= 1
+    assert out["dUplus"] == pytest.approx(run.parts["smooth"]["dUplus"] - run.parts["rough"]["dUplus"])
+
+
+class _Stub(b1d.CaseRun):
+    """level() fails on the first grid and succeeds after it (or raises): for the record logic only."""
+    plan = []
+
+    def _level(self, n):
+        value = self.plan.pop(0)
+        if value is None:
+            raise RuntimeError("Factor is exactly singular")
+        self.parts, self.nut, self.sol = {"main": {"Ub_plus": value}}, {"main": 50.0}, None
+        return {"Ub_plus": value}
+
+
+def test_a_failed_level_is_never_one_of_the_two_grids(monkeypatch):
+    monkeypatch.setattr(b1d, "CaseRun", _Stub)
+    _Stub.plan = [None, 15.0, 15.0001, 15.0001]                 # fail at 200, then two agreeing grids, then step 3
+    rec = b1d.records(dict(flow="channel", Re_tau=500), "sa", 1.0, {"Ub_plus": lambda v: 1e-3 * v})
+    assert rec["Ub_plus"]["main"]["grids"] == [400, 800]
+
+
+def test_an_exception_is_recorded_with_its_reason(monkeypatch):
+    monkeypatch.setattr(b1d, "CaseRun", _Stub)
+    _Stub.plan = [None] * 8                                     # every grid up to 25600 fails
+    rec = b1d.records(dict(flow="channel", Re_tau=500), "sa", 1.0, {"Ub_plus": lambda v: 1e-3 * v})["Ub_plus"]["main"]
+    assert rec["iteration_converged"] is False and rec["grid"] == 25600
+    assert "Factor is exactly singular" in rec["attempts"][0]

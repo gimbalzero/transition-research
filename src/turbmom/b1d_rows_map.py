@@ -126,26 +126,25 @@ def cases(path=ROWS):
 
 
 def limits(rows):
-    """limit(name, value) of the grid-doubling test: min(0.1 %, w/5) relative, min(0.1 % of |centre|, w/5) absolute."""
+    """{quantity: limit(value)} for the quantities that rows score, and only those (SPEC section 4 step 2):
+    min(0.1 %, w/5) of the value, or min(0.1 % of |centre|, w/5) for an absolute band."""
     table = {}
     for r in rows:
         w = r["w"]
         if r["value_unit"].startswith("fraction"):
-            table[quantity_key(r)] = ("rel", min(1e-3, w / 5))
+            table[quantity_key(r)] = (lambda v, lim=min(1e-3, w / 5): lim * abs(v))
         else:
-            table[quantity_key(r)] = ("abs", min(1e-3 * abs(r["value_centre"]), w / 5))
-
-    def limit(name, value):
-        kind, lim = table.get(name, ("rel", 1e-3))
-        return lim * abs(value) if kind == "rel" else lim
-
-    return limit
+            table[quantity_key(r)] = (lambda v, lim=min(1e-3 * abs(r["value_centre"]), w / 5): lim)
+    return table
 
 
 def run_case(case, rows, model, **kw):
-    """status and values of one row case (SPEC section 4).  Values are not compared with anything here."""
-    res = b1d.two_starts(case, model, limits(rows), **kw)
-    keys = [quantity_key(r) for r in rows]
-    return dict(status=res["status"],
-                rows={r["row_id"]: res["values"][k] for r, k in zip(rows, keys)} if res["values"] else {},
-                starts=[{k: s[k] for k in ("status", "values", "n", "why")} for s in res["starts"]])
+    """the raw records of one row case, per row and solve, both starts (reports/turbmom_ops/b1d/scoring.md).  Nothing
+    is compared with a centre or a band, and no status is decided here: the scorer does both."""
+    lim = limits(rows)
+    runs = [b1d.records(case, model, mult, lim, **kw) for mult in (1.0, 10.0)]
+    out = {}
+    for row in rows:
+        q = quantity_key(row)
+        out[row["row_id"]] = {s: {"starts": [runs[0][q][s], runs[1][q][s]]} for s in runs[0][q]}
+    return out

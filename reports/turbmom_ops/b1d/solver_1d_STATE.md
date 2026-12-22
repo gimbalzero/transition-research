@@ -21,10 +21,8 @@ a centre only for the starting friction velocity and the step-2 limit, as SPEC s
 free-shear row cases, unverified and unscored.
 
 ## Items for the coordinator
-1. **SST on the curved channel does not converge** on the verification case (R = 5), in either code. Likely cause
-   (analysis, not proven): where the limiter is active on the concave side, mu_t = rho a1 k / W and
-   S/W = (|dw/dr| + w/r)/(|dw/dr| - w/r), so the shear stress falls as |dw/dr| grows: the problem loses ellipticity.
-   The real curved rows may end "unconverged" for SST.
+1. **SST on the curved channel does not converge** on the verification case (R = 5), in either code. Cause not proven
+   (the loss-of-ellipticity explanation is withdrawn: `judge/b1d_solver_wall_gate1.md` finding 7).
 2. **Choices where SPEC is silent**, with alternatives: `solver_equations.md` section 8.
 
 ## Not done

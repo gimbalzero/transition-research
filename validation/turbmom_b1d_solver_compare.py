@@ -15,27 +15,27 @@ sys.path.insert(0, str(ROOT / "src"))
 import numpy as np  # noqa: E402
 
 from turbmom import b1d_second as second  # noqa: E402
+from turbmom_b1d_solver_common import both_starts  # noqa: E402
 from turbmom import b1d  # noqa: E402
 
 CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_cases.json").read_text())["cases"]
-
-
-def limit(name, value):
-    return 2e-4 * abs(value)
 
 
 def job(args):
     name, model, inertial = args
     np.seterr(all="ignore")
     case = CASES[name]
-    a = b1d.converge(case, model, 1.0, limit, inertial=inertial, tight=False)
+    states, _ = both_starts(case, model, inertial=inertial)
     try:
         b = second.solve(case, model, inertial=inertial)
     except Exception as exc:                                   # noqa: BLE001 (a failure of the second code is a result)
         b = dict(converged=False, error=type(exc).__name__)
-    a_ok = a["status"] == "turbulent"
+    a_ok = all(st[0][0] == "turbulent" for st in states.values())
     b_ok = bool(b.get("converged")) and b.get("change", 1.0) < 2e-4 and b.get("max_mut_ratio", 0.0) >= 1
-    values = {k: float(v) for k, v in a["values"].items()} if a_ok else {}
+    if case["flow"] == "rough_channel":
+        values = {"dUplus": states[("smooth", "dUplus")][0][1] - states[("rough", "dUplus")][0][1]} if a_ok else {}
+    else:
+        values = {q: st[0][1] for (_, q), st in states.items()} if a_ok else {}
     other = {k: float(b[k]) for k in values} if a_ok and b_ok else {}
     return a_ok, b_ok, values, other
 

@@ -1,0 +1,26 @@
+B1D off-row sweep, sink: per solve and start, first code against second code; diff in units of 0.1 %
+sink                  8 sa   main   start 1: first turbulent   second turbulent   diff    0.13 PASS
+sink                  8 sa   main   start 2: first turbulent   second turbulent   diff    0.13 PASS
+sink                  8 kw   main   start 1: first turbulent   second turbulent   diff    0.32 PASS
+sink                  8 kw   main   start 2: first turbulent   second turbulent   diff    0.32 PASS
+sink                  8 sst  main   start 1: first turbulent   second turbulent   diff    0.30 PASS
+sink                  8 sst  main   start 2: first turbulent   second turbulent   diff    0.30 PASS
+sink                  9 sa   main   start 1: first turbulent   second turbulent   diff    0.12 PASS
+sink                  9 sa   main   start 2: first turbulent   second turbulent   diff    0.12 PASS
+sink                  9 kw   main   start 1: first turbulent   second turbulent   diff    0.31 PASS
+sink                  9 kw   main   start 2: first turbulent   second turbulent   diff    0.31 PASS
+sink                  9 sst  main   start 1: first turbulent   second turbulent   diff    0.30 PASS
+sink                  9 sst  main   start 2: first turbulent   second turbulent   diff    0.30 PASS
+sink                 10 sa   main   start 1: first turbulent   second turbulent   diff    0.12 PASS
+sink                 10 sa   main   start 2: first turbulent   second turbulent   diff    0.12 PASS
+sink                 10 kw   main   start 1: first turbulent   second turbulent   diff    0.31 PASS
+sink                 10 kw   main   start 2: first turbulent   second turbulent   diff    0.31 PASS
+sink                 10 sst  main   start 1: first turbulent   second turbulent   diff    0.30 PASS
+sink                 10 sst  main   start 2: first turbulent   second turbulent   diff    0.30 PASS
+sink                 11 sa   main   start 1: first turbulent   second turbulent   diff    0.12 PASS
+sink                 11 sa   main   start 2: first turbulent   second turbulent   diff    0.12 PASS
+sink                 11 kw   main   start 1: first turbulent   second turbulent   diff    0.08 PASS
+sink                 11 kw   main   start 2: first turbulent   second turbulent   diff    0.30 PASS
+sink                 11 sst  main   start 1: first turbulent   second turbulent   diff    0.29 PASS
+sink                 11 sst  main   start 2: first turbulent   second turbulent   diff    0.29 PASS
+solves passed 24, failed 0, second code not settled 0

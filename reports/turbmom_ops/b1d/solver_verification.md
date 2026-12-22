@@ -83,12 +83,11 @@ All committed logs were produced after these changes, and are replayed at the cl
   k-omega 2.04 / 2.33 -> 0.03 / 0.03. SST: not settled in either code before or after.
 
 ## What failed or is open
-- **SST on the curved channel is unconverged in both codes** (verification case R = 5). No limiter was smoothed in
-  either code; the second code's author tried a smoothed maximum on a scratch copy as a diagnostic, not used anywhere.
-  Probable cause, an analysis
-  and not a proof: where the limiter is active on the concave side, mu_t = rho a1 k / W and the shear stress falls as
-  |dw/dr| grows, so the problem loses ellipticity. The second code found the max(a1 omega, W F2) kink responsible.
-  Real curved rows may end "unconverged" for SST.
+- **SST on the curved channel is unconverged in both codes** on the verification case (R = 5, Re_b 30000). No limiter
+  was smoothed in either code. The explanation given earlier here, a loss of ellipticity, is withdrawn: the judge found
+  that only 2 of 1601 nodes of the unconverged iterate meet that condition, and a converged case has 4. The judge's
+  reading is that the vorticity limiter of the specified model triggers it and both iterations cycle at its switch;
+  whether a solution exists there is open.
 
 ## Single-code
 - Curved channel with SST: no settled value in either code.

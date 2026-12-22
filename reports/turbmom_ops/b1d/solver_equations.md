@@ -5,6 +5,8 @@ the same statement and not from each other. Nothing here is a result. Parameters
 [`solver_cases.json`](solver_cases.json); none of them is a row.
 
 ## 1. Common
+Unknowns of the first code: between smooth walls `omega^(-1/2)`, on rough walls `omega` (section 8, row 17). The equations
+below do not depend on that choice.
 `mu` laminar viscosity, `mu_t` eddy viscosity, `rho` density, `nu = mu/rho`, `d` distance to the nearest solid wall,
 `m = 0` planar, `m = 1` cylindrical (operator `(1/r^m) d/dr (r^m ...)`). Incompressible: `rho = 1`, `mu = nu`.
 
@@ -113,7 +115,7 @@ Each was made before any wall-bounded or transitional row was solved (none has b
 | # | choice made | alternative | effect |
 |---|---|---|---|
 | 1 | Supersonic energy equation: no k diffusion, and no 2/3 rho k in the stress (as SU2) | heat flux with `(mu + sk mu_t) dk/dr` and the 2/3 rho k term (compressible TMR form) | yes, F6 with k-omega and SST; size not measured |
-| 2 | Supersonic S-A: the nu~ equation has no density, with local `nu` (as SU2) | the density-weighted form with density-gradient terms | yes, F6 S-A; not measured |
+| 2 | Supersonic S-A: the nu~ equation has no density, with local `nu`. This is the published standard form: NASA TMR, Spalart-Allmaras page, gives the original model "in which density does not appear" as "the standard form for compressible", and its Note 4 warns against putting the density inside the derivatives | the density-weighted form with density-gradient terms | yes: the judge found the density-weighted diffusion moves S-A C_f by -0.6 to -1.25 % |
 | 3 | SST cross-diffusion floor `CD >= 1e-20` (SU2 V1994) | `1e-10` (TMR's text for SST-V) | yes where F1 < 1; not measured |
 | 4 | SST smooth wall: the exact near-wall asymptote `om = 6 nu/(be1 d^2)` | SU2's `60 nu/(be1 d1^2)` at the wall node | no in the grid limit; differs from SU2 on a given mesh |
 | 5 | SST production of omega `al rho W^2`, unlimited (SU2 V1994) | `al rho P_k/mu_t` with the limited `P_k` (the 2003 form) | yes where the k-production limiter acts |
@@ -122,8 +124,13 @@ Each was made before any wall-bounded or transitional row was solved (none has b
 | 8 | Start of the rotating channel's half domain: rms of the two walls' friction velocities | mean, or one wall's value | as 7 |
 | 9 | Start of the sink flow: layer thickness `10 theta` from the reference Re_theta | the thickness of a first solution | as 7 |
 | 10 | Start where a Couette-Poiseuille wall has no reference value: the other wall's | half of it, or a force-balance estimate | as 7 |
-| 11 | A start is "unconverged" when the iteration fails on two grid levels in a row | keep doubling to 25600 whatever happened on coarser levels | could turn an "unconverged" into a value |
-| 12 | Sink flow: omega decays to a floor of `1e-7 U_e/L` in place of zero (numerical; `solver_verification.md`) | no floor (fails on the doubled domain), or a logarithmic variable | none found: see the measured table |
+| 11 | A grid on which the iteration fails does not end the doubling: it goes on to 25600 intervals, as SPEC step 2 says (the owner is asked to confirm); a failed grid is never one of the two that are compared. In one place: `KEEP_DOUBLING_AFTER_FAILURE` | stop at the first or second failure | yes: "unconverged" against a value |
+| 12 | Sink flow: omega decays to a floor of `1e-7 U_e/L` in place of zero (numerical; `solver_verification.md`) | no floor (fails on the doubled domain), or a logarithmic variable | it can decide the SST status at the 2e-4 limit of the checks (unconverged with a floor of 1e-8 or none, turbulent from 1e-7 to 1e-3 with the same values); see the measured table |
 | 13 | Sink flow: the doubled domain is solved starting from the converged solution | a fresh solve on the wide domain (fell to the laminar solution in one trial) | can decide "unconverged" |
 | 14 | Rough k-omega and SST: `u_tau` of a wall from the resultant wall stress of all momentum components | the axial component only | none in these rows (the swirl is zero in the wall frame) |
 | 15 | Transitional rows: rough channel with both walls rough, `bulk` = mean over the half height from the zero-plane | bulk over the physical height, which the data do not give | part of the measure's definition |
+| 16 | From the SPEC start the fields are marched in time (linearised implicit Euler with the real time derivative: momentum with the eddy viscosity held, then the turbulence unknowns; a positive source diagonal is left out of the implicit operator; step halved when the turbulence fields change by more than half, and never above 5 flow times), then Newton; where Newton does not converge (many nodes on a limiter switch, where a one-sided derivative is wrong) the same march is taken to the iteration tolerance. It replaces the segregated warm-up, which drove k-omega to the laminar solution | Newton straight from the start (fails on some flows); any other path | the path only, unless a case has two solutions; the warm-up it replaces did decide statuses |
+| 17 | Rough walls: the unknown is omega itself (smooth walls: omega^(-1/2)). On a rough wall omega is finite and can rise away from the wall; in omega^(-1/2) the iteration ran to a spurious state with omega about 1e24 at one node | omega^(-1/2) everywhere (failed for SST on the rough pipe at low r/k); ln omega | none on the converged solution; decides whether one is found |
+| 18 | The squared gradient in the omega^(-1/2) equation is the weighted mean of the two face values squared | the square of the central node gradient, which admits the spurious state | none in the grid limit |
+| 19 | Start on a rough wall: omega near the wall is `6 nu/(beta (d + y0)^2)` with y0 set by the wall value, in place of the smooth-wall `6 nu/(beta d^2)` | the smooth form (jump from 1e6 to the wall value) | path only |
+| 20 | Convergence of the iteration: each positive unknown (k, omega or omega^(-1/2), nu~) is measured against its local value, not the field's maximum, so that an unknown running to zero at one node is not "converged" | the field's maximum (accepted the spurious state) | decides "unconverged" against a wrong value |

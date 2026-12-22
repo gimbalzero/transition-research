@@ -5,7 +5,9 @@ Specification: reports/turbmom_ops/b1d/SPEC.md; equations: reports/turbmom_ops/b
 One code path.  A case is a `Setup` (interval, metric, boundary conditions, what drives the flow); the residual,
 Jacobian and iteration are the same for every flow and model.
   * vertex-centred second-order finite volumes on a smooth tanh-mapped grid, metric r^m;
-  * two-equation models solve phi = omega^(-1/2), which is linear (and zero) at a smooth wall;
+  * two-equation models solve phi = omega^(-1/2) between smooth walls (linear, and zero, at the wall: it removes the
+    singularity of omega) and omega itself on rough walls (finite there; omega can rise away from such a wall, and the
+    iteration on phi then runs to a spurious zero);
   * one coupled Newton iteration with pseudo-time damping; flow-rate constraints are bordered unknowns.
 Nothing here reads a row's centre or band.
 """
@@ -122,6 +124,16 @@ class Problem:
     def symflag(self, kinds):
         return (self.su.bc[0] in kinds, self.su.bc[1] in kinds)
 
+    def grad_sq(self, f, sym=(False, False)):
+        """(f')^2 at the nodes as the weighted mean of the two face values squared.  The square of the central node
+        gradient ignores f at the node itself, which lets phi run to zero at one node and still satisfy the discrete
+        equation (a spurious solution on rough walls); this form cannot."""
+        d = np.diff(f) / self.dx
+        g = self.grad(f, sym) ** 2
+        h1, h2 = self.dx[:-1], self.dx[1:]
+        g[1:-1] = (h2 * d[:-1] ** 2 + h1 * d[1:] ** 2) / (h1 + h2)
+        return g
+
     def diffuse(self, gam, f, fluxes=False):
         """net flux into each control volume, (r^m gam f')|faces."""
         F = self.af * 0.5 * (gam[1:] + gam[:-1]) * np.diff(f) / self.dx
@@ -187,8 +199,8 @@ class Problem:
             fv1 = chi**3 / (chi**3 + CV1**3)
             aux.update(d=dw, chi=chi, fv1=fv1, nu=nu)
             return rho * nt * fv1, aux
-        k, p = F["k"], np.maximum(F["p"], 1e-60)
-        om = p**-2
+        k, p = F["k"], np.maximum(F["p"], 1e-60)           # p is omega on rough walls, phi = omega^(-1/2) otherwise
+        om = p if su.ks else p**-2
         aux.update(om=om, p=p)
         if model == "kw":
             wh = np.maximum(om, 0.875 * S / math.sqrt(BSTAR))
@@ -198,7 +210,7 @@ class Problem:
         nu = mu / rho
         dk = self.grad(k, self.symflag(("sym", "fixed")))
         dp = self.grad(F["p"], self.symflag(("sym", "fixed")))
-        kdw = -2 * dk * dp / p**3                         # grad k . grad omega
+        kdw = dk * dp if su.ks else -2 * dk * dp / p**3   # grad k . grad omega
         CD = np.maximum(2 * rho * SW2 * kdw / om, 1e-20)
         sk = np.sqrt(np.maximum(k, 0.0)) / (BSTAR * om * d)
         vs = 500 * nu / (d**2 * om)
@@ -299,7 +311,7 @@ class Problem:
                 Pk = np.minimum(mut * S**2, 20 * BSTAR * rho * om * k)
                 Pw = 13.0 / 25.0 * rho * S**2 * om / aux["wh"]
                 beta = 0.0708
-                Xd = 0.125 * rho / om * np.maximum(-2 * dk * dp / p**3, 0.0)
+                Xd = 0.125 * rho / om * np.maximum(dk * dp if su.ks else -2 * dk * dp / p**3, 0.0)
             else:
                 F1 = aux["F1"]
                 gk = mu + (F1 * SK1 + (1 - F1) * SK2) * mut
@@ -313,8 +325,11 @@ class Problem:
             if V:
                 R["k"] -= self.convect(k) / self.vol
             pr = F["p"]
-            Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * dp**2 / p - 0.5 * p**3 * (Pw + Xd)
-                  + 0.5 * beta * rho / p)
+            if su.ks:
+                Rp = self.diffuse(gw, pr) / self.vol + Pw + Xd - beta * rho * om**2
+            else:
+                Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+                      + 0.5 * beta * rho / p)
             if su.sink:
                 Rp = Rp + F["u"] * pr * (1 - SINK_OMEGA_FLOOR * pr**2)
             if V:
@@ -350,7 +365,7 @@ class Problem:
                         if tau is None:
                             tau = [self.wall_stress(v, F, g, mue) for v in su.mom]
                         t = math.sqrt(sum(tt[end] ** 2 for tt in tau))
-                        pw = self.rough_omega(math.sqrt(t / rho[i]), mu[i] / rho[i]) ** -0.5
+                        pw = self.rough_omega(math.sqrt(t / rho[i]), mu[i] / rho[i])
                     R["p"][i] = pw - F["p"][i]
             elif kind == "far":
                 if self.model == "sa":
@@ -492,10 +507,18 @@ class Problem:
                 if name in ("nt", "k", "p", "th"):
                     new = np.where((f > 0) & (new < 0.2 * f), 0.2 * f, new)
                     new = np.where(new > 5 * f + 0.2 * np.max(f), 5 * f + 0.2 * np.max(f), new)
-                scale = np.max(np.abs(f)) + 1e-30
-                if name == "w":
-                    scale = max(scale, np.max(np.abs(F.get("u", f))))
-                change = max(change, float(np.max(np.abs(new - f)) / scale) / alpha)
+                top = np.max(np.abs(f)) + 1e-30
+                if name in ("p", "k", "nt"):
+                    # against the local value: an unknown running to zero at one node is not converged, however
+                    # small it is beside the field's maximum
+                    scale = np.abs(f) + (1e-300 if name == "p" else 1e-6 * top)
+                    free = J.diagonal()[v : n * nv : nv] != -1.0              # not a wall value
+                    step = float(np.max(np.abs(new - f)[free] / scale[free])) if free.any() else 0.0
+                else:
+                    if name == "w":
+                        top = max(top, np.max(np.abs(F.get("u", f))))
+                    step = float(np.max(np.abs(new - f)) / top)
+                change = max(change, step / alpha)
                 F[name] = new
             for q, gn in enumerate(self.gnames):
                 new = g[gn] + alpha * full[N + q]
@@ -506,8 +529,8 @@ class Problem:
             if change < tol and cfl >= 1e5:
                 return True, it + 1
             # the min/max switches of the models can make the undamped iteration cycle: damp the step then
-            if cfl >= 1e4 and len(past) >= 3:
-                alpha = max(alpha * 0.5, 0.05) if change > 0.5 * min(past[-3:]) else min(alpha * 1.3, 1.0)
+            if cfl >= 1e6 and len(past) >= 4:        # damp a cycle (no decrease at all), and recover when it breaks
+                alpha = max(alpha * 0.5, 0.05) if change >= min(past[-4:]) else min(alpha * 2.0, 1.0)
             past.append(change)
             if change < 0.05:
                 cfl = min(cfl * 4, 1e12)
@@ -527,93 +550,107 @@ class Problem:
         if self.su.sink:
             F["u"] = np.clip(F["u"], 0.0, 1.0)
 
-    # ---- warm-up for the two-equation models -----------------------------------------------------------------------
-    def _linear(self, gam, sink, src, left, right):
-        """solve diffuse(gam, f)/vol - sink f - convect(f)/vol + src = 0; left/right: Dirichlet value or None."""
-        n = self.n
-        c = self.af * 0.5 * (gam[1:] + gam[:-1]) / self.dx
-        V = self.su.V
-        lower = c / self.vol[1:] + (V / 2 / self.vol[1:] if V else 0.0)
-        upper = c / self.vol[:-1] - (V / 2 / self.vol[:-1] if V else 0.0)
-        diag = -sink.copy()
-        diag[:-1] -= c / self.vol[:-1]
-        diag[1:] -= c / self.vol[1:]
-        rhs = -src.copy()
-        for i, val in ((0, left), (n - 1, right)):
-            if val is not None:
-                diag[i], rhs[i] = 1.0, val
-                if i == 0:
-                    upper = upper.copy()
-                    upper[0] = 0.0
-                else:
-                    lower = lower.copy()
-                    lower[-1] = 0.0
-        A = sp.diags([lower, diag, upper], [-1, 0, 1], format="csc")
-        return splu(A).solve(rhs)
+    # ---- time marching from the start -----------------------------------------------------------------------------
+    def _substep(self, F, g, vars_, dt, picard):
+        """one linearised implicit-Euler step of the unknowns `vars_` with a real time derivative (mass rho)."""
+        n, nv = self.n, self.nv
+        N = n * nv
+        rho, mu = self.properties(F, g)
+        if picard:                      # momentum: eddy viscosity held (a stress limiter makes the coupled matrix singular)
+            self.frozen = self.eddy(F, rho, mu, *self.rates(F))[0]
+        R = self.residual(F, g)
+        J, cons = self.jacobian(F, g, R, vars_)
+        self.frozen = None
+        jd = J.diagonal()
+        diag = np.zeros(N + len(self.gnames))
+        algebraic = np.zeros((n, nv), bool)
+        for v in vars_:
+            algebraic[:, v] = jd[v:N:nv] == -1.0                  # a Dirichlet row: no time derivative
+            # a positive diagonal of the source terms is left out of the implicit operator (it would cap the step)
+            diag[v:N:nv] = np.where(algebraic[:, v], 0.0, rho / dt + 2 * np.maximum(jd[v:N:nv], 0.0))
+        glob = np.arange(len(self.gnames)) if picard else np.arange(0)
+        keep = np.concatenate([(np.arange(n)[:, None] * nv + np.array(vars_)).ravel(), N + glob])
+        delta = np.zeros(N + len(self.gnames))
+        try:
+            delta[keep] = splu((sp.diags(diag) - J).tocsc()[keep][:, keep]).solve(np.r_[R.ravel(), cons][keep])
+        except RuntimeError:                                       # singular matrix: the caller shortens the step
+            delta[keep] = np.nan
+        return delta[:N].reshape(n, nv), delta[N:], algebraic
 
-    def warm(self, F, g, iters=600, tol=2e-3):
-        """segregated iteration (destruction implicit, under-relaxed) to bring k and omega near the solution."""
+    def local_change(self, name, F, old):
+        """largest change of one unknown: k, omega (or omega^(-1/2)) and nu~ against their local value (an unknown
+        running to zero at one node is not converged, however small it is beside the field's maximum)."""
+        f, new = old[name], F[name]
+        top = np.max(np.abs(f)) + 1e-30
+        if name in ("p", "k", "nt"):
+            walls = [i for i, kind in ((0, self.su.bc[0]), (-1, self.su.bc[1])) if kind in ("wall", "free", "far")]
+            d = np.abs(new - f) / (np.abs(f) + (1e-300 if name == "p" else 1e-6 * top))
+            d[walls] = 0.0                                                   # wall values are prescribed
+            return float(d.max())
+        if name == "w":
+            top = max(top, np.max(np.abs(old.get("u", f))))
+        return float(np.max(np.abs(new - f)) / top)
+
+    def march(self, F, g, maxit=3000, tol=None):
+        """from the fields given towards the steady state, in time: momentum, then the turbulence unknowns.  The step
+        grows while the turbulence fields change little per step and is halved when they change much, so that the
+        trajectory is followed: the zero-k state is reached only if the turbulence does decay.  Without `tol` it
+        returns True when the fields have nearly stopped changing at a long step (the Newton iteration then
+        finishes).  With `tol` it is itself the iteration: True when one long step changes nothing beyond `tol`.
+        It does so where Newton cannot: momentum is solved with mu_t held, so no one-sided derivative is taken
+        across a limiter's switch."""
         su = self.su
-        walls = [k in ("wall", "free") for k in su.bc]
-        beta0 = 0.0708 if self.model == "kw" else BE1
-        d = np.where(self.d < 1e30, self.d, np.inf)
-        d1 = np.min(d[d > 0])
-        k = np.maximum(F["k"], 0.0)
-        om = np.where(F["p"] > 0, np.maximum(F["p"], 1e-60) ** -2.0, 6 * su.nu / (beta0 * d1**2) * 10)
-        for it in range(iters):
-            F["k"], F["p"] = k, np.where(self.d > 0, om**-0.5, 0.0)
-            rho, mu = self.properties(F, g)
-            self.momentum(F, g, 20 if su.sink else (2 if su.comp else 1))   # Picard: a limited mu_t makes Newton singular
-            rho, mu = self.properties(F, g)
-            S, W = self.rates(F)
-            mut, aux = self.eddy(F, rho, mu, S, W)
-            sym = self.symflag(("sym", "fixed"))
-            dk, dom = self.grad(k, sym), self.grad(np.minimum(om, 6 * su.nu / (beta0 * d1**2) * 10), sym)
-            if self.model == "kw":
-                gk, gw = mu + 0.6 * rho * k / om, mu + 0.5 * rho * k / om
-                Pk = np.minimum(mut * S**2, 20 * BSTAR * rho * om * k)
-                Pw = 13.0 / 25.0 * rho * S**2 * om / aux["wh"]
-                beta = np.full(self.n, 0.0708)
-                Xd = 0.125 * rho / om * np.maximum(dk * dom, 0.0)
-            else:
-                F1 = aux["F1"]
-                gk = mu + (F1 * SK1 + (1 - F1) * SK2) * mut
-                gw = mu + (F1 * SW1 + (1 - F1) * SW2) * mut
-                Pk = np.minimum(mut * W**2, 20 * BSTAR * rho * om * k)
-                Pw = (F1 * AL1 + (1 - F1) * AL2) * rho * W**2
-                beta = F1 * BE1 + (1 - F1) * BE2
-                Xd = 2 * (1 - F1) * rho * SW2 * dk * dom / om
-            decay = 2 * F["u"] if su.sink else 0.0
-            lo = 0.0 if walls[0] else (su.kinf if su.bc[0] == "far" else None)
-            hi = 0.0 if walls[1] else (su.kinf if su.bc[1] == "far" else None)
-            kn = self._linear(gk, BSTAR * rho * om + decay, Pk, lo, hi)
-            omw = [6 * su.nu / (beta0 * d1**2) * 10] * 2
-            y0 = 0.0
-            if su.ks:
-                tau = [self.wall_stress(v, F, g, mu + mut) for v in su.mom]
-                omw = [self.rough_omega(math.sqrt(sum(tt[e] ** 2 for tt in tau) / rho[i]), mu[i] / rho[i]) for e, i in ((0, 0), (1, -1))]
-                omw = [o if walls[e] else 0.0 for e, o in enumerate(omw)]
-                y0 = math.sqrt(6 * su.nu / (beta0 * max(omw)))
-            lo = omw[0] if walls[0] else None
-            hi = omw[1] if walls[1] else (su.winf if su.bc[1] == "far" else None)
-            wn = self._linear(gw, 2 * beta * rho * om + decay + np.maximum(-Xd, 0) / om,
-                              Pw + beta * rho * om**2 + np.maximum(Xd, 0) + decay * (SINK_OMEGA_FLOOR if su.sink else 0.0), lo, hi)
-            near = (self.d > 0) & (self.d < 30 * d1)
-            floor = 6 * su.nu / (beta0 * (np.maximum(self.d, 1e-30) + y0) ** 2)
-            kn = np.maximum(kn, 1e-3 * np.maximum(k, 0))
-            wn = np.where(near, np.maximum(wn, floor), np.maximum(wn, 0.2 * om))
-            a = 0.5
-            knew, wnew = (1 - a) * k + a * kn, (1 - a) * om + a * wn
-            ch = max(np.max(np.abs(knew - k)) / (np.max(k) + 1e-30), np.max(np.abs(knew**1 / wnew - k / om)[self.d > 30 * d1]) / (np.max((k / om)[self.d > 30 * d1]) + 1e-30))
-            k, om = knew, wnew
-            if ch < tol and it > 20:
-                break
-        F["k"], F["p"] = k, np.where(self.d > 0, om**-0.5, 0.0)
-        if su.ks:
-            for e, i in ((0, 0), (1, -1)):
-                if walls[e]:
-                    F["p"][i] = omw[e] ** -0.5
-        return it
+        T = su.L / max(max(su.utau), 1e-12)
+        dt = 1e-2 * T
+        mom = [self.names.index(v) for v in su.mom + (("th",) if su.comp else ())]
+        turb = [i for i in range(self.nv) if i not in mom]
+        for _ in range(maxit):
+            old, gold = {k: v.copy() for k, v in F.items()}, dict(g)
+            change = worst = 0.0
+            dF, dg, _a = self._substep(F, g, mom, dt, True)
+            ok = bool(np.all(np.isfinite(dF)) and np.all(np.isfinite(dg)))
+            if ok:
+                for v in mom:
+                    name = self.names[v]
+                    new = F[name] + dF[:, v]
+                    if name == "th":
+                        new = np.maximum(new, 0.2 * F[name])
+                    if su.sink:
+                        new = np.clip(new, 0.0, 1.0)
+                    change = max(change, float(np.abs(new - F[name]).max() / (np.abs(F[name]).max() + 1e-30)))
+                    F[name] = new
+                for q, gn in enumerate(self.gnames):
+                    g[gn] += dg[q]
+                if turb:
+                    dF, _g, algebraic = self._substep(F, g, turb, dt, False)
+                    ok = bool(np.all(np.isfinite(dF)))
+                    for v in turb if ok else ():
+                        name = self.names[v]
+                        f = F[name]
+                        rel = np.abs(dF[:, v]) / (np.abs(f) + 1e-2 * np.abs(f).max() + 1e-30)
+                        worst = max(worst, float(rel[~algebraic[:, v]].max()))
+                        new = np.where((f > 0) & (f + dF[:, v] < 0.2 * f), 0.2 * f, f + dF[:, v])
+                        change = max(change, float(np.abs(new - f).max() / (np.abs(f).max() + 1e-30)))
+                        F[name] = new
+            if (not ok or worst > 0.5) and dt > 1e-9 * T:
+                F.update(old)
+                g.update(gold)
+                dt *= 0.5
+                continue
+            if not ok:
+                return False
+            if tol is None:
+                if change < 2e-3 and dt > T:
+                    return True
+            elif dt > T and max(self.local_change(n, F, old) for n in self.names) < tol \
+                    and all(abs(g[q] - gold[q]) <= tol * (abs(gold[q]) + 1e-12) for q in self.gnames):
+                return True
+            if worst < 0.125:
+                dt *= 1.5
+            elif worst < 0.3:
+                dt *= 1.2
+            dt = min(dt, 5 * T)          # longer steps no longer follow any trajectory and cycle on the SST switches
+        return False
 
     # ---- starting guess -----------------------------------------------------------------------------------------
     def start(self, mult):
@@ -654,8 +691,16 @@ class Problem:
             beta = 0.0708 if self.model == "kw" else BE1
             with np.errstate(divide="ignore", invalid="ignore"):
                 om = np.where(nut > 0, k / np.where(nut > 0, nut, 1), np.inf)
-                om = np.where(d < d1, np.maximum(om, 6 * su.nu / (beta * np.maximum(d, 1e-30) ** 2)), om)
+                # near the wall omega is raised to the near-wall solution; a rough wall has a finite value there, so
+                # the distance is offset to meet it (y0 = 0 on a smooth wall)
+                y0 = 0.0
+                if su.ks:
+                    y0 = math.sqrt(6 * su.nu / (beta * self.rough_omega(max(su.utau), su.nu)))
+                    om = np.minimum(om, 6 * su.nu / (beta * (d + y0) ** 2))
+                om = np.where(d < d1, np.maximum(om, 6 * su.nu / (beta * np.maximum(d + y0, 1e-30) ** 2)), om)
                 p = np.where(d > 0, om**-0.5, 0.0)
+                if su.ks:
+                    p = np.where(d > 0, om, self.rough_omega(max(su.utau), su.nu))
             if su.sink:
                 out = x >= su.L
                 k = np.where(out, su.kinf, k)
@@ -693,33 +738,48 @@ class Solution:
         return self.prob.wall_stress(name, self.F, self.g, mu + mut)
 
 
+def _finish(P, F, g, tol, cfl):
+    """Newton from these fields; if it does not converge (limiter switches), the march taken to the tolerance."""
+    keep, gkeep = {k: v.copy() for k, v in F.items()}, dict(g)
+    ok, it = P.newton(F, g, tol=tol, cfl=cfl)
+    if ok:
+        return True, it
+    F.update(keep)
+    g.update(gkeep)
+    return P.march(F, g, maxit=1500, tol=tol), it
+
+
 def solve(su: Setup, model: str, n: int, mult: float = 1.0, tol: float = 1e-8, guess: Solution | None = None):
-    """one solve on n intervals from the start `mult` (1 or 10), or continued from `guess`."""
+    """one solve on n intervals: continued from `guess` (a coarser grid), else from the start `mult` (1 or 10) by
+    time marching and then Newton (or the march taken to the tolerance).  If a continued solve does not converge,
+    the start is marched on this grid: the same start, never another one, and never chosen by the answer."""
     P = Problem(su, model, n)
-    if guess is None:
-        F, g = P.start(mult)
-        if model != "lam":
-            P.momentum(F, g, iters=30)
-            if model in ("kw", "sst"):
-                P.warm(F, g)
-    else:
+    tried = []
+    if guess is not None:
         x0 = guess.prob.x
-
-        def interpolated():
-            return {k: np.interp(P.x, x0, v) for k, v in guess.F.items()}, dict(guess.g)
-
-        F, g = interpolated()
-    ok, it = P.newton(F, g, tol=tol, cfl=1e6 if guess is not None else (1e12 if model == "lam" else 1.0))
-    if not ok and guess is not None:
-        F, g = interpolated()
-        ok, it = P.newton(F, g, tol=tol, cfl=10.0)
-    if not ok and model in ("kw", "sst"):
-        F, g = interpolated() if guess is not None else P.start(mult)
-        if guess is None:
-            P.momentum(F, g, iters=30)
-        P.warm(F, g, iters=1500, tol=2e-5)
-        ok, it = P.newton(F, g, tol=tol, cfl=1.0)
-    return Solution(P, F, g, ok, it, tol)
+        F = {k: np.interp(P.x, x0, v) for k, v in guess.F.items()}
+        g = dict(guess.g)
+        ok, it = P.newton(F, g, tol=tol, cfl=1e6)
+        if ok:
+            return Solution(P, F, g, ok, it, tol)
+        tried.append("Newton from the coarser grid")
+        F = {k: np.interp(P.x, x0, v) for k, v in guess.F.items()}
+        g = dict(guess.g)
+        if model != "lam":
+            P.march(F, g)
+            ok, it = _finish(P, F, g, tol, 1e2)
+            if ok:
+                return Solution(P, F, g, ok, it, tol)
+            tried.append("time march, Newton and march to tolerance from the coarser grid")
+    F, g = P.start(mult)
+    if model == "lam":
+        ok, it = P.newton(F, g, tol=tol, cfl=1e12)
+    else:
+        P.momentum(F, g, iters=30)
+        P.march(F, g)
+        ok, it = _finish(P, F, g, tol, 1e2)
+    tried.append("time march, Newton and march to tolerance from the SPEC start")
+    return Solution(P, F, g, ok, it, tol, extra=dict(tried=tried))
 
 
 def refine(su, model, n_final, mult=1.0, tol=1e-8, n0=None):
@@ -864,6 +924,8 @@ class CaseRun:
         self.ok = True
         self.kinf, self.width, self.stretch = 2.25e-7, None, stretch
         self.note = []
+        self.parts, self.nut = {}, {}
+        self.ambient, self.settled, self.cannot_run = [], False, False
 
     def _solve(self, n, guess, **over):
         su = setup(self.case, self.inertial, **over)
@@ -875,15 +937,37 @@ class CaseRun:
         return sol
 
     def level(self, n):
+        """solve on n intervals.  Returns the outputs; `parts` holds them per solve ('main', or 'smooth' and 'rough'
+        for a roughness function), `ok` says whether every solve converged.  A level that fails is never continued
+        from: the next one starts from the last converged solution, or from the SPEC start."""
         self.ok = True
+        self.note = []
+        keep = self.sol, self.smooth
+        try:
+            out = self._level(n)
+        except Exception as exc:                   # noqa: BLE001  an exception becomes a status with its reason
+            self.ok = False
+            self.note.append(f"{type(exc).__name__}: {exc}")
+            out = None
+        if not self.ok:
+            self.sol, self.smooth = keep
+        return out
+
+    def _level(self, n):
         f = self.case["flow"]
         if f == "sink":
-            return self._sink(n)
+            out = self._sink(n)
+            self.parts, self.nut = {"main": out}, {"main": self.sol.nut_ratio}
+            return out
         self.sol = self._solve(n, self.sol)
-        out = None if f == "rough_channel" else outputs(self.case, self.sol, self.inertial)
         if f == "rough_channel":
             self.smooth = self._solve(n, self.smooth, ks=0.0)
-            out = {"dUplus": velocity_measure(self.case, self.smooth) - velocity_measure(self.case, self.sol)}
+            u = {"smooth": velocity_measure(self.case, self.smooth), "rough": velocity_measure(self.case, self.sol)}
+            self.parts = {k: {"dUplus": v} for k, v in u.items()}
+            self.nut = {"smooth": self.smooth.nut_ratio, "rough": self.sol.nut_ratio}
+            return {"dUplus": u["smooth"] - u["rough"]}
+        out = outputs(self.case, self.sol, self.inertial)
+        self.parts, self.nut = {"main": out}, {"main": self.sol.nut_ratio}
         return out
 
     def _sink_at(self, n, kinf):
@@ -905,72 +989,122 @@ class CaseRun:
         return outputs(self.case, self.sol)
 
     def _sink(self, n):
+        if not self.settled:
+            self.kinf = 2.25e-7                     # the ambient sequence starts from its first level
         out = self._sink_at(n, self.kinf)
-        if self.model == "sa" or self.model == "lam" or getattr(self, "settled", False):
+        if self.model in ("sa", "lam") or self.settled or not self.ok:
             return out
-        for red in range(8):
+        self.ambient = [dict(out)]
+        for _ in range(8):
             new = self._sink_at(n, self.kinf / 10)
             self.kinf /= 10
+            self.ambient.append(dict(new))
+            if not self.ok:
+                return new
             if all(abs(new[k] - out[k]) <= self.limit(k, new[k]) for k in new):
                 self.settled = True
                 return new
             out = new
-        self.ok = False
-        self.note.append("ambient k: Re_theta, H not settled after eight reductions")
+        self.cannot_run = True                      # SPEC section 4: not settled within eight reductions
         return out
 
     def nut_ratio(self):
         return self.sol.nut_ratio
 
 
-def converge(case, model, mult, limit, inertial=False, tol=1e-7, n0=200, nmax=25600, tight=True, stretch=3.0):
-    """SPEC section 4 steps 2-3 for one start.  `limit(name, value)` is the allowed absolute change.
-    Returns dict(status 'turbulent'|'laminar'|'unconverged', values, n, change, why)."""
-    run = CaseRun(case, model, mult, tol, inertial, stretch, limit)
-    n, prev, failed = n0, None, 0
+# -------------------------------------------------------------------------------------------------------------------
+# SPEC section 4, steps 2 to 4, as raw numbers.  The statuses are worked out from them by the scorer
+# (tools/b1d_score.py); there is no second set of status rules here.
+NMAX = 25600
+# SPEC section 4 step 2: "if they do not [agree], keep doubling".  A grid on which the iteration fails does not end the
+# doubling (owner to confirm this reading); it is kept in this one place.
+KEEP_DOUBLING_AFTER_FAILURE = True
+
+
+def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NMAX, stretch=3.0):
+    """one start of one case.  `limits`: {quantity: limit(value) -> largest change allowed}, for the quantities that
+    are wanted only (another output of the case never decides them).  Returns {quantity: {solve: start record}} in the
+    format of reports/turbmom_ops/b1d/scoring.md (without the status words)."""
+    sink = case["flow"] == "sink"
+    lim_sink = lambda name, value: limits.get(name, limits[next(iter(limits))])(value)
+    run = CaseRun(case, model, mult, tol, inertial, stretch, lim_sink if sink else None)
+    levels, done, attempts, n = [], {}, [], n0
     while n <= nmax:
         out = run.level(n)
-        failed = 0 if run.ok else failed + 1
-        if failed == 2:                     # "fails to converge" (SPEC section 4): two levels in a row
-            n *= 2
+        lv = dict(n=n, ok=run.ok and out is not None and not run.cannot_run, out=out, parts=dict(run.parts),
+                  nut=dict(run.nut), sol=run.sol, smooth=run.smooth)
+        levels.append(lv)
+        if not run.ok:
+            attempts.append(f"{n} intervals: " + ("; ".join(run.note) or "iteration did not converge"))
+            if not KEEP_DOUBLING_AFTER_FAILURE:
+                break
+        if run.cannot_run:
             break
-        if prev is not None and run.ok:
-            ch = {k: abs(out[k] - prev[k]) for k in out}
-            if all(ch[k] <= limit(k, out[k]) for k in out):
-                res = dict(values=out, n=n, change=ch, run=run, status="turbulent", why="")
-                if tight:
-                    run.tol = tol / 10
-                    again = run.level(n)
-                    if not run.ok or any(abs(again[k] - out[k]) > limit(k, out[k]) / 10 for k in out):
-                        res.update(status="unconverged", why="iteration tolerance (step 3)")
-                if res["status"] == "turbulent" and case["flow"] == "sink" and stretch == 3.0:
-                    wide = CaseRun(case, model, mult, tol, inertial, 6.0, limit)      # doubled domain (SPEC section 4)
-                    # continued from the converged solution, with its ambient level and the same spacing
-                    wide.sol, wide.kinf, wide.settled = run.sol, run.kinf, True
-                    wide.width = 2 * run.sol.prob.su.x1
-                    other = wide.level(2 * n)
-                    if not wide.ok or any(abs(other[k] - out[k]) > limit(k, out[k]) for k in out):
-                        res.update(status="unconverged", why="outer edge: doubling the domain changes the result")
-                if res["status"] == "turbulent" and model != "lam" and run.nut_ratio() < 1:
-                    res["status"] = "laminar"
-                return res
-        prev = out
+        if len(levels) > 1 and lv["ok"] and levels[-2]["ok"]:
+            a, b = levels[-2], lv
+            for q, lim in limits.items():
+                if q not in done and abs(b["out"][q] - a["out"][q]) <= lim(b["out"][q]) and all(
+                        abs(b["parts"][s][q] - a["parts"][s][q]) <= lim(b["parts"][s][q]) for s in b["parts"]):
+                    done[q] = (a, b)
+        if len(done) == len(limits):
+            break
         n *= 2
-    why = "; ".join(run.note) or ("iteration did not converge" if not run.ok else "grid doubling to 25600 not met")
-    return dict(status="unconverged", values=prev, n=n // 2, change=None, run=run, why=why)
 
-
-def two_starts(case, model, limit, **kw):
-    """SPEC section 4 step 4: the status of one case from the two starts."""
-    a = converge(case, model, 1.0, limit, **kw)
-    b = converge(case, model, 10.0, limit, **kw)
-    st = (a["status"], b["status"])
-    if "unconverged" in st:
-        status = "unconverged"
-    elif st == ("laminar", "laminar"):
-        status = "laminar"
-    elif "laminar" in st or any(abs(a["values"][k] - b["values"][k]) > limit(k, a["values"][k]) for k in a["values"]):
-        status = "not unique"
-    else:
-        status = "turbulent"
-    return dict(status=status, starts=(a, b), values=a["values"])
+    start = 1 if mult == 1.0 else 2
+    result, tight = {}, {}
+    names = list(levels[-1]["parts"]) or ["main"]
+    if case["flow"] == "rough_channel":
+        names = ["smooth", "rough"]
+    for q, lim in limits.items():
+        result[q] = {}
+        for s in names:
+            r = dict(start=start, iteration_converged=True, tol=tol, tol_tight=tol / 10)
+            if sink:
+                if model in ("sa", "lam"):
+                    r.update(ambient_sequence=None, ambient_null=dict(reason="S-A keeps nu~ = 3 nu, self-similar",
+                                                                     k=None, omega=None))
+                else:
+                    r["ambient_sequence"] = run.ambient
+            result[q][s] = r
+            if run.cannot_run:
+                continue
+            pair = done.get(q)
+            if pair is None:
+                last = levels[-1]
+                if last["ok"] and len(levels) > 1 and levels[-2]["ok"]:       # step 2 not met on the finest grid
+                    a, b = levels[-2], last
+                    r.update(grids=[a["n"], b["n"]], values=[a["parts"][s][q], b["parts"][s][q]],
+                             nut_max=b["nut"][s])
+                else:
+                    r.update(iteration_converged=False, grid=levels[-1]["n"],
+                             attempts=attempts or ["no two successive grids converged"])
+                continue
+            a, b = pair
+            r.update(grids=[a["n"], b["n"]], values=[a["parts"][s][q], b["parts"][s][q]], nut_max=b["nut"][s])
+            key = b["n"]
+            if key not in tight:                                             # step 3, on the finest grid of the pair
+                again = CaseRun(case, model, mult, tol / 10, inertial, stretch, lim_sink if sink else None)
+                again.sol, again.smooth, again.kinf, again.settled = b["sol"], b["smooth"], run.kinf, True
+                if sink:
+                    again.width = b["sol"].prob.su.x1
+                again.level(b["n"])
+                tight[key] = again
+            again = tight[key]
+            if not again.ok:
+                r.clear()
+                r.update(start=start, iteration_converged=False, grid=b["n"],
+                         attempts=["tighter tolerance (step 3) did not converge: " + "; ".join(again.note)])
+                continue
+            r["value_tight"] = again.parts[s][q]
+            if sink:                                                          # SPEC section 4: double the domain
+                wide = CaseRun(case, model, mult, tol, inertial, 2 * stretch, lim_sink)
+                wide.sol, wide.kinf, wide.settled = b["sol"], run.kinf, True
+                wide.width = 2 * b["sol"].prob.su.x1
+                other = wide.level(2 * b["n"])
+                if not wide.ok:
+                    r.clear()
+                    r.update(start=start, iteration_converged=False, grid=2 * b["n"],
+                             attempts=["doubled domain did not converge: " + "; ".join(wide.note)])
+                    continue
+                r["domain_sequence"] = [b["out"], other]
+    return result
