@@ -26,7 +26,7 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
 
 | Extra yardstick | Branch | State |
 |---|---|---|
-| SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | [wall rows judged](judge/b1d_baseline_rsm_wall_gate.md): four flows may run after small changes, rotating flows after the laminar test is amended. **First in the queue: its scores decide whether route A below is built** |
+| SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | [wall rows judged](judge/b1d_baseline_rsm_wall_gate.md): six flows may run at 52dfa9cf, values unopened; permission given. The others wait. **First in the queue: its scores decide whether route A below is built** |
 | Launder-Sharma k-ε | `claude/b1d-baseline-ke` | checks running; not judged |
 | Algebraic structure-based model (Langer & Reynolds 2003) | `claude/b1d-baseline-asbm` | page being written; channel, Couette, rotating channel first. Its rotation constants were tuned on spanwise rotation |
 | S-A-RC, SST-VRC (side columns on F3, never scored) | `claude/b1d-baseline-rc` | [judged with limits](judge/b1d_baseline_rc_gate.md); permission given for one run at 214ddad |

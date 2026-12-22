@@ -39,3 +39,26 @@ NOT CHECKED: extremes and comparison logs not reproduced (my rerun of the compar
 **Coordinator's decision on finding 1 (2026-12-22, before any row was solved with this model).** A model that transports the stresses is laminar if its
 largest k/(ω ν) is below 1. The test asks whether turbulence has died; strong rotation can suppress the shear stress while turbulence lives, and the
 row's error limit judges that. The shear ratio is printed beside. Eddy-viscosity models are unchanged. The amendment goes to the judge with the new hash.
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D SSG/LRR-omega wall rows, difference  commit=52dfa9c
+VERDICT: FROZEN WITH LIMITS. All six approved flows may run in parts, values unopened.
+
+1. **Decision: sound, not fully neutral.**
+ - k/omega is the model's own nu_t, and the choice predates any row.
+ - **[limits]** It can favour the model where the mean flow is almost laminar but k survives. Off-row at Ro 2.0, both walls' Re_tau lie 0.9% and 0.4% above laminar, yet the state counts as turbulent (k/(omega nu) 7.8). Such a row could pass where an eddy-viscosity model with the same friction reads "laminar".
+ - So any row with shear ratio below 1 must also print its distance from laminar friction; the reader prints that only for failed solves. Such a pass may not be cited as predicting turbulent transport.
+ - minor: algebraic stress models stay undefined here.
+
+2. **Findings: done.** SPEC 4, 7, 12, the page, failed-solve records and the three logged cases (largest 9.8e-5, as I found). Eddy-viscosity solver, runner and scorer are untouched, so their statuses cannot change.
+
+3. **Runner and reader: right.**
+ - I ran all six trial cases through both: 8 answers, accepted by the scorer. 17 tests pass.
+ - **[limits]** A held row you later accept has no way back into the answers.
+
+4. **Other flows: not yet.**
+ - Annulus, open channel, Couette-Poiseuille, injection/suction: "single-code" is acceptable, once they have a gated runner and reader. Open channel and Couette-Poiseuille also lack SPEC section 8's laminar check.
+ - Sink, supersonic: second code first. Their terms are untested by any second code, and I found no laminar check.
+
+NOT CHECKED: rotation log not rerun; row targets not opened. Worktree removed.
