@@ -5,9 +5,10 @@
 changes). Evidence: [target_consistency.md](target_consistency.md); numbers:
 `validation/turbmom_b1d_target_consistency.log`. No model result was looked up.
 
-Two parts: **1** is what the second gate says can be frozen now; **2** is the general rule's table, for one more gate.
+**One change, at one gate; nothing is frozen in between.** It has two parts: **1** the wording and the set-aside case,
+**2** the general part b and the one table of limits for all rows. Where they differ, the table (part 2) holds.
 
-## 1. Changes approved with the judge's wording
+## 1. Wording and the set-aside case
 
 **SPEC section 3, "Reported, never scored"**, add:
 
@@ -17,21 +18,21 @@ Two parts: **1** is what the second gate says can be frozen now; **2** is the ge
 >
 > Corenflos Couette-type flow, both walls: it contradicts the Couette rows by 24 to 26%, and no source-based limit covers
 > that; fixed-wall points at y⁺ 11 to 57 need u_τ 11 to 16% higher, and no single value fits the moving wall; equal wall
-> stresses need Re_q 4950, the table has 4800.
+> stresses need Re_q 4950, the table has 4800. At the fixed wall only, the two points nearest the wall also lie above
+> U⁺ = y⁺ (by 11.7 and 9.2%); that depends on the probe's position and is not a ground by itself.
 
 **Section 5, part b**, add: "For a flow fixed by two numbers, a reference is within 2% only if both are."
 
 **Section 5, part c**, add: "Corenflos: ν dU/dy − ⟨uv⟩, straight-line fit over 0.1 ≤ y/h ≤ 0.9, extrapolated to each
 wall." Other windows are variants of the route: their spread is printed as its uncertainty, not counted in w_c.
 
-**Limits**
+**Limits from the stress route** (all other limits come from the table in part 2)
 
-| row_id | field | now | new | set by |
-|---|---|---|---|---|
-| cp_corenflos.Retau_fixed.poiseuille_type | w_c | 1.0% (floor) | 3.9% | w_c |
-| cp_corenflos.Retau_fixed.intermediate_type | w_c | 1.0% (floor) | 1.0% (route 0.7%) | floor |
-| cp_corenflos.Retau_moving.poiseuille_type | w_c | 1.0% (floor) | 5.6% | w_c |
-| pipe.Ub.Re6008 | w_ii | 0.5% (floor) | 0.83% (Furuichi's fit, omitted under the present rule) | w_ii |
+| row_id | now | route | limit |
+|---|---|---|---|
+| cp_corenflos.Retau_fixed.poiseuille_type | 1.0% (floor) | 3.9% | 3.9% |
+| cp_corenflos.Retau_fixed.intermediate_type | 1.0% (floor) | 0.7% | 1.0% (floor) |
+| cp_corenflos.Retau_moving.poiseuille_type | 1.0% (floor) | 5.6% | 5.6% |
 
 Spread of the stress route over other windows about the centre (nominal included): fixed Poiseuille-type 2.5 to 4.2%,
 intermediate -4.6 to +0.1%, moving Poiseuille-type -7.2 to -5.6%.
@@ -45,19 +46,21 @@ intermediate -4.6 to +0.1%, moving Poiseuille-type -7.2 to -5.6%.
 | Distinct cases | 82 | 81 |
 | Couette-Poiseuille rows | 18 | 16 |
 | Rows before the final check | 117 | 115 |
-| Set by: a / partial / b / c / floor (wall-bounded) | 6 / 2 / 18 / 4 / 78 | 6 / 2 / 19 / 6 / 73 |
+| Set by: a / partial / b / c / floor (wall-bounded) | 6 / 2 / 18 / 4 / 78 | 4 / 2 / 31 / 6 / 63 |
 
 **Other SPEC text:** status line "all 117 scored rows ... 106 wall-bounded rows"; section 3 Couette-Poiseuille "16" and
-"106 rows, 81 distinct cases"; section 5 "On the 106 wall-bounded rows a sets 6 bands, a partial figure 2, b 19, c 6 and
-the floor 73", "this sets six bands", with rows "Corenflos Poiseuille-type fixed wall 3.9%" and "moving wall 5.6%, stress
+"106 rows, 81 distinct cases"; section 5 "On the 106 wall-bounded rows a sets 4 bands, a partial figure 2, b 31, c 6 and
+the floor 63", "this sets six bands", with rows "Corenflos Poiseuille-type fixed wall 3.9%" and "moving wall 5.6%, stress
 balance"; section 9 "117 rows" (before the final check) becomes "115" throughout, the historical "106 of the 108" stays;
-section 11 "closed for the 106 rows"; section 13 "73 of the 106 bands are the chosen floor".
+section 11 "closed for the 106 rows"; section 13 "63 of the 106 bands are the chosen floor".
 
-**Section 12**, new row: "Sections 3, 5, 9, 11, 13 | 119 rows | 117 rows; three limits widened | targets that could not
+**Section 12**, new row: "Sections 3, 5, 9, 11, 13 | 119 rows | 117 rows; 18 limits widened | targets that could not
 all be met; no centre changed. The author of the draft looked up no model's result; the coordinator had seen two models'
 scores."
 
-## 2. The general part b, for the next gate
+## 2. The general part b and the table of limits
+Added to section 5, part b, replacing any exception for a single pair:
+
 > An independent source of the same flow whose cases span the row in every input is also carried to the row by
 > interpolation, printed with its uncertainty, and the difference counts in part b. This applies to every row,
 > contradictory or not. No extrapolation. A source with a case set aside sets no part b for other sources.
@@ -96,7 +99,7 @@ interpolation counts only if its error, tested on the row source's own values at
 difference it reports.
 
 ## Contradictions left
-| Pair | After part 1 | After part 2 as tabled |
+| Pair | With part 1 alone (not proposed) | With the whole change |
 |---|---|---|
 | Corenflos intermediate fixed against KKH carried | yes (4.7) | yes (4.7) |
 | Corenflos Poiseuille-type fixed against KKH carried | yes (1.4) | yes (1.4) |
