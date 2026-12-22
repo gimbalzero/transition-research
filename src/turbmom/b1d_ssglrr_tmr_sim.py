@@ -978,6 +978,7 @@ class Comp(Case):
             Res[-1, self.comps.index((0, 1))] = -Ri[-1, 0, 1] / self.mu_w
         if not self.turbulent:
             Res[:, :nc] = -Ri[:, [c_[0] for c_ in self.comps], [c_[1] for c_ in self.comps]]
+            Res[:, nc] = -(L[i] - np.log(6 * self.mu_w / IN["be"]))     # om plays no part; hold ln W
         # u_b = 1 (mass weighted, rho_b = 1) and rho_b = 1
         r1 = 1.0 - np.sum(self.vol * rho * u)
         r2 = 1.0 - np.sum(self.vol * rho)
