@@ -34,4 +34,20 @@ case, output, value on 6400 intervals, change from 3200, change with the second 
  16 rough_channel  Uc_plus    21.139341  -1.0e-07  +0.0e+00
  16 rough_channel  Uband_plus 17.227208  -1.6e-07  +0.0e+00
 largest grid change 1.8e-06 (limit 5e-5): ok
+the same cases with the fully rough law (k_s only through its definition), 6400 intervals
+  1 Ub_plus 15.02968  Uc_plus 17.855556  Uband_plus 13.998299
+  2 Ub_plus 17.747915  Uc_plus 20.598504  Uband_plus 16.633149
+  3 Ub_plus 8.8689107  Uc_plus 11.463122  Uband_plus 7.7921815
+  4 lambda 0.028367169  Ub_plus 16.793337
+  5 lambda 0.048689674  Ub_plus 12.818186
+  6 lambda 0.035218262  Ub_plus 15.071658
+  7 tau_ratio 1.6291686  Ub 16.152183
+  8 tau_ratio 2.0148978  Ub 17.679721
+  9 tau_ratio 0.69117723  Ub 13.780227
+ 10 Cf 0.0078183121
+ 11 Cf 0.0059187937
+ 12 Cf 0.0060547822
+ 13 Cf_inner 0.010455538  Cf_outer 0.0052750533
+ 14 Cf_inner 0.017735208  Cf_outer 0.012519008
+ 15 Cf_inner 0.0065017288  Cf_outer 0.010991717
 case 16, k_s = 0 equals version 1 bit for bit: True

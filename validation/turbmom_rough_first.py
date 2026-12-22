@@ -26,11 +26,14 @@ if __name__ == "__main__":
     print("case, output, value on 6400 intervals, change from 3200, change with the second start (relative)")
     worst = 0.0
     for i, case in enumerate(CASES, 1):
-        fine, coarse = R.solve(case, 6400)[0], R.solve(case, 3200)[0]
-        other = R.solve(case, 6400, start=2)[0]
+        fine, coarse = R.solve(case, 6400, law=R.sand)[0], R.solve(case, 3200, law=R.sand)[0]
+        other = R.solve(case, 6400, start=2, law=R.sand)[0]
         for q, v in fine.items():
             worst = max(worst, abs(coarse[q] / v - 1))
             print(f"{i:3d} {case['flow']:14s} {q:10s} {v:.8g}  {coarse[q] / v - 1:+.1e}  {other[q] / v - 1:+.1e}")
     print(f"largest grid change {worst:.1e} (limit 5e-5): {'ok' if worst < 5e-5 else 'NOT CONVERGED'}")
+    print("the same cases with the fully rough law (k_s only through its definition), 6400 intervals")
+    for i, case in enumerate(CASES[:-1], 1):
+        print(f"{i:3d} " + "  ".join(f"{q} {v:.8g}" for q, v in R.solve(case, 6400)[0].items()))
     same = R.solve(CASES[-1], 3200)[0]["Ub_plus"] == V.solve(dict(flow="channel", Re_tau=500), 3200)[0]["Ub_plus"]
     print(f"case 16, k_s = 0 equals version 1 bit for bit: {same}")
