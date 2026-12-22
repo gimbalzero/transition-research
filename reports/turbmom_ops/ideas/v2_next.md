@@ -7,6 +7,8 @@
 
 > **Route A is written out in full in [v2_route_a.md](v2_route_a.md).** It finds no reason why A would beat the published elliptic-blending model on the stable wall or in Couette flow, and recommends not building it as version 2.
 
+> **Route C is written out as a test design in [v2_route_c.md](v2_route_c.md).** Three constants, about 1% for a full pass; published rotating Couette results speak against its last step.
+
 ## Answer
 1. **I find no route that I expect to reach a full pass.** Together: about 2%. The rows in question need several repairs at once, and no route covers rough walls (13 rows).
 2. **The practical route (A) is buildable but has no new physics.** Against SSG/LRR-omega it offers cleaner constants and perhaps a better wall layer.
