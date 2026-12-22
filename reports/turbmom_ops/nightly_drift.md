@@ -329,23 +329,23 @@ tokens identical everywhere) and `selfsimilar_r86` (about 67 min on 4 cores; run
   conditions; the counts (principle 2, option set 1) and the overall FAIL are the same on both classes.
 
 
-### B1D wall sweeps, cp_cheng and rough_pipe (class references, coordinator approval, 2026-12-22)
-`turbmom_b1d_sweep_cp_cheng.x86v3-haswell.log` and `turbmom_b1d_sweep_rough_pipe.x86v3-haswell.log` are the output of full
-replays on the AVX2 class (emulated: numpy AVX-512 kernels off, OpenBLAS Haswell). What differs is the `@f` mark, which
-start of the second code's list settled first, and one last printed digit of a code difference (rough_pipe case 10, S-A,
-both starts: diff 0.19 -> 0.20, limit 1). Every status, value and verdict is the same. The lines (AVX-512, then AVX2):
-
-```
-- cp_cheng             11 sst  main   start 1: first turbulent   second turbulent   diff    0.15 PASS
-+ cp_cheng             11 sst  main   start 1: first turbulent   second turbulent@0.1 diff    0.15 PASS
-- cp_cheng             11 sst  main   start 2: first turbulent   second turbulent   diff    0.15 PASS
-+ cp_cheng             11 sst  main   start 2: first turbulent   second turbulent@0.1 diff    0.15 PASS
-- rough_pipe            5 sa   main   start 1: first turbulent   second turbulent@10 diff    0.15 PASS
-+ rough_pipe            5 sa   main   start 1: first turbulent   second turbulent   diff    0.15 PASS
-- rough_pipe            5 sa   main   start 2: first turbulent   second turbulent@10 diff    0.15 PASS
-+ rough_pipe            5 sa   main   start 2: first turbulent   second turbulent   diff    0.15 PASS
-- rough_pipe           10 sa   main   start 1: first turbulent   second turbulent   diff    0.19 PASS
-+ rough_pipe           10 sa   main   start 1: first turbulent   second turbulent   diff    0.20 PASS
-- rough_pipe           10 sa   main   start 2: first turbulent   second turbulent   diff    0.19 PASS
-+ rough_pipe           10 sa   main   start 2: first turbulent   second turbulent   diff    0.20 PASS
-```
+## 2026-12-22: why main has had no green run since 2026-12-15
+- **`sep_step_sa_l2`** ran into the 340 minute limit of its lane in two full main runs (50808171231, 50879002998), and a third (50941253889)
+  is at the limit with this script unfinished. It is one long job, not a drift. It has a full byte-identical replay record (R114 row, job A2), so it is in
+  `validation/long_jobs.txt`, as `sep_step_kw_l2` was on 2026-12-20 (owner's rule on long jobs, 2026-12-18).
+- Main diffs against its last green commit, so without a green run every main run replays the whole backlog since 12-15 (136 scripts), and newer
+  pushes wait for hours behind it. A push to the session branch for the same commit skips its jobs, so its "success" says nothing.
+- In run 50941253889 (87eb22f) every other finished lane passed.
+- **`r117_mix`, `r117_supplement`** (run 50994907366 at f1912a1; `r117_identity` has the same line): only the provenance line `source hash` differs, because it hashes all of
+  `src/turbmom` and tonight's merge added two modules. Every number agrees. `tools/verify_logs.py` now prints a different
+  source hash as NOTE and compares the rest of the line and the log as before (test added).
+- **Class references added (coordinator), for pool 2 of the same run.** Both emulated outputs reproduce every `+` line that CI printed.
+  - `d55_f1_ns`: one solve (plane jet, normal stresses as traced from the Stanley DNS, n 1001) reaches S = 0.2913 "converged" on AVX-512 and
+    S = 0.3942 "not converged" on AVX2; n 2001 gives 0.3942 on both. D55 already marks this case "grids disagree, not counted", so no
+    claim depends on it. All other lines agree.
+  - `rkein_conv`: only the position X of a largest difference moves (650 to 120, 0.189% to 0.187%; and for S-A where the difference is
+    0.0000%). The place of a maximum among near-equal small values is not a result; the three-level convergence reads the same.
+- **`r62_wakes`** (nightly 51029227217, pool 4, at d0b96cd; AMD EPYC runner). Full emulated run (54 min; 4 processes): every `+` line CI printed is reproduced exactly. What
+  differs: Result 54's similarity cells and shape line, all starred "stop test not met" on both classes (1.2063* to 0.1651* and so on), last digits of
+  the starred Result 53 and S-A cells, and k-ω's iteration count (174 to 182, same values). The verdict table is identical: Result 54, k-ω and S-A are
+  judged by the march, whose numbers agree. Class reference added (coordinator).

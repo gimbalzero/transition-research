@@ -1,0 +1,8 @@
+no symmetry (rotating pipe)
+  numbers in the M tensor: 27; in R: 6; R and D: 11; R, D and Q*: 18
+  R, D, Q* and M together: 27, so M needs 9 numbers that R, D, Q* do not carry (the fourth-rank part)
+  the D equation also needs the fourth moment of n: 9 more
+mirror symmetry in the span (plane flows, spanwise rotation, curved channel)
+  numbers in the M tensor: 15; in R: 4; R and D: 7; R, D and Q*: 10
+  R, D, Q* and M together: 15, so M needs 5 numbers that R, D, Q* do not carry (the fourth-rank part)
+  the D equation also needs the fourth moment of n: 5 more

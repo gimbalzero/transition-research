@@ -1,0 +1,15 @@
+sources (sha256):
+  CH1221RT.WL1   60e7ed995eb2009c13d25b4519556a1a1a428bc138393e6dcf6875fd40cee661
+  CH122_RT.WL4   be15586b218030b2cf781b24efa6b35afcddc223fef8719bfa2a86ebdfd3cd37
+  CH122_RT.WL5   ef3e9b7638fe5bea492b05131a0ee011c5660d56d4fbdb3c71a0cc058a47dd90
+  CH12__PG.WL7   9e021ab153d0d646a054ff70c639cb72150a5077f26e9fff996e85e18969c626
+  CH12__PG.WL8   63abfe66118fd67335d43d028f79872f3cb9daeedcf5a22a52b559bddae5a69b
+CH122_RT.WL4 rejected: -uv+ identical in (e) and (f): True; 2|uv| dU/dy over the uu budget's production at y+ 10, 20, 30 from the pressure wall: 2.00 2.00 1.99
+checks over 0.08 < y/delta < 0.35:
+  WL1  pressure  y+ half  176.9 | sum of terms 0.006 of dissipation | production uu 0.007, uv 0.008 | Omega+ +0.00599 from uu (flow conditions +0.00599) | rotation vv 0.000, uv 0.000
+  WL1  suction   y+ half  116.3 | sum of terms 0.024 of dissipation | production uu 0.001, uv 0.002 | Omega+ -0.01385 from uu (flow conditions -0.01385) | rotation vv 0.000, uv 0.000 | uv budget sign reversed in the file
+  CH122_RT.WL5 budget tables / (-2uv dU/dy): median 0.5239, 10th to 90th percentile 0.5229 to 0.5244; budgets divided by the median
+  WL5  suction   y+ half  295.5 | sum of terms 0.053 of dissipation | production uu 0.000, uv 0.000 | Omega+ -0.00423 from uu (flow conditions -0.00423) | rotation vv 0.000, uv 0.000 | uv budget sign reversed in the file
+  WL5  pressure  y+ half  295.5 | sum of terms 0.036 of dissipation | production uu 0.003, uv 0.003 | Omega+ +0.00423 from uu (flow conditions +0.00423) | rotation vv 0.000, uv 0.000
+  WL7  wall      y+ half  150.5 | sum of terms 0.011 of dissipation | production uu 0.002, uv 0.003
+  WL8  wall      y+ half  297.9 | sum of terms 0.013 of dissipation | production uu 0.002, uv 0.002

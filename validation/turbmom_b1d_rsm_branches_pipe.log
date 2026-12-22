@@ -1,0 +1,7 @@
+
+rotating pipe, up
+    1.000  steady     lambda 5.57491e-03  max nu_t/nu    7.81
+    1.250  turbulence dies (largest nu_t/nu below 1): the laminar solution
+    1.500  turbulence dies (largest nu_t/nu below 1): the laminar solution
+    2.000  turbulence dies (largest nu_t/nu below 1): the laminar solution
+    4.000  turbulence dies (largest nu_t/nu below 1): the laminar solution

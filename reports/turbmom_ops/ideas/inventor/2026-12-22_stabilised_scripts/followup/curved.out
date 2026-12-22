@@ -1,0 +1,5 @@
+plane 950 A=5.10
+convex r_c/H 40.5: A=5.82 extra=+0.72 Ntau=0.87 extra/Ntau=+0.82 N/g=0.21 N2>0 frac=1.00
+convex r_c/H   20: A=5.81 extra=+0.72 Ntau=1.32 extra/Ntau=+0.54 N/g=0.28 N2>0 frac=1.00
+convex r_c/H   10: A=5.68 extra=+0.59 Ntau=1.85 extra/Ntau=+0.32 N/g=0.37 N2>0 frac=1.00
+convex r_c/H    6: A=5.53 extra=+0.43 Ntau=2.32 extra/Ntau=+0.19 N/g=0.45 N2>0 frac=1.00

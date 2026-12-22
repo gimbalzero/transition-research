@@ -1,0 +1,14 @@
+S1 supply against loss alone, l = b y: q = y^m needs sg = 6 m^2 b^2, for either sign of m
+   m -1.0 b 0.4 sg 0.960: residual 2.6e-06
+   m -1.35 b 0.4 sg 1.750: residual 3.8e-06
+   m 1.0 b 0.4 sg 0.960: residual 1.6e-07
+   m -1.0 b 0.2 sg 0.240: residual 2.6e-06
+S2 stress growing from a stress-free wall, tau = y: q = a y^(1/2), 1/a^4 = 1 - 1.5 k^2/sg; shear = y^(-1/2)/(k a)
+   sg 0.7: a 1.1107 residual 6.9e-09; shear exponent -0.5000
+   sg 1.0: a 1.0710 residual 4.9e-09; shear exponent -0.5000
+   sg 2.0: a 1.0325 residual 2.4e-09; shear exponent -0.5000
+S3 version 1 near the same wall: l set by the far wall and tau^p; shear = tau^(1/2)/l
+   p 0.639: shear exponent -0.139, velocity exponent 0.861 (square-root layer: -0.500, 0.500)
+   p 0.5: shear exponent +0.000, velocity exponent 1.000 (square-root layer: -0.500, 0.500)
+   p 0.0: shear exponent +0.500, velocity exponent 1.500 (square-root layer: -0.500, 0.500)
+S4 the same at an interior zero of the stress: viscosity = l tau^(1/2) goes as tau^(p+1/2), exponent 1.139

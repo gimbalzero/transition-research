@@ -1,0 +1,133 @@
+Two separate reports follow; one hand-back is all I can send.
+
+---------------- REPORT 1 ----------------
+
+JUDGE REPORT  mode=GATE  item=B1D Launder-Sharma part 1  commit=456ed33c
+
+**1. Equations: FROZEN WITH LIMITS**
+- Damping functions, D, E and wall conditions match NASA TM-110446 and Hunsaker et al. The sink, jet, wake and mixing decay terms match my derivation.
+- C1 = 1.44 is right. NASA's eq. 3.5 prints 1.45, but its own table on p. 84 gives 1.44 for this model. The page misses that.
+- E with the normal derivative is what both written sources give, and it was fixed (29ff402) before any solve.
+- **decides: "up to 0.30%" understates the choice.** My off-row annulus solves, first start, 800 intervals, tensor form against chosen form:
+
+| radius ratio, R_b | inner C_f | outer C_f |
+|---|---|---|
+| 0.05, 5000 | −4.95% | −0.10% |
+| 0.12, 8000 | −0.92% | −0.06% |
+
+The inner-wall limit is 1%, so the reading can decide thin-annulus rows. State this, and print the tensor value beside every r-coordinate row, never scored.
+
+**2. SPEC: FROZEN WITH LIMITS**
+- Consistent with k-ω and SST: mean Coriolis only, shear-only production, same supersonic energy equation.
+- **limits:** SPEC names k and ω only. The ε ambient, ε starts and this column need a recorded SPEC entry.
+
+**3. Sink floors and march: FROZEN WITH LIMITS**
+- Acceptable. Each floor moved a hundredfold in total changes results by at most 1.1·10⁻⁵%. The march changes only the path; both starts agree.
+- **limits:** shown at one K, 400 intervals and the first ambient level only. From the sixth reduction the ambient k falls below the k floor. Print the accepted level; if it is six or more, the floor test must be repeated there.
+
+**4. Owed before rows run**
+- **decides: second code, 0.1%, off-row:**
+  - every wall flow, sink and supersonic;
+  - extremes: channel Re_τ near 200 and 4000, pipe near 2·10⁴ and 8·10⁶, annulus ratio near 0.03, Couette near 3500, Mach 3, sink K near 1.6 and 2.65·10⁻⁶;
+  - free shear at r = 0.3, plus the jet and wake equations by manufactured solution.
+- **decides:** runner tests (none exist), a lock naming "ke", and an adapter/publisher path. Hashes are in place.
+- **limits:** calibration labels; the laminar check for this model, or a stated reason to inherit it.
+- Held correction is done: largest 4.4·10⁻⁸ against 10⁻⁵.
+- **minor:** the log shows 17 wall cases, not 19. The off-row guard tests exact equality, not 2%.
+
+NOT CHECKED: the 1974 paper (not held); rough-wall literature; logs read, not rerun. No scored row, no scores file.
+
+---------------- REPORT 2 ----------------
+
+JUDGE REPORT  mode=GATE  item=B1D rotation columns difference check  commit=0bfc56a
+
+VERDICT: FROZEN WITH LIMITS. The F3 rows may run once SST's run 2 is published and the launch permission names `sa_rc` and `sst_vrc`.
+
+- **Deciding question: no further case is owed.** N was derived independently, and the codes agree in turbulence up to Ro 1.0 and N 0.7. That is enough for columns never scored.
+- **limits:** every turbulent row above Ro 1.0 or N 0.7 must carry: "no turbulent two-code comparison at this rotation". An off-row case there would lift it. The turbulent/laminar status of such rows is likewise single-code.
+- Names, labels, cause statement and SPEC section 7 are as ruled. `b1d_rc.py` is unchanged, and the solver hashes equal the main branch's.
+- Extremes: 14 of 14, largest 0.0065%, laminar cases declared.
+- Runner: separate records and run list, own permission names, cap 3200 fixed in the hashed file. 13 tests pass (rerun).
+- **minor:** the cap was exercised only at 400, so the first capped record should be inspected before the rest are launched.
+
+NOT CHECKED: extremes log not rerun; no row solved, no scores opened. Worktrees removed.
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D k-epsilon part 2  commit=f2cdfdf1
+
+VERDICT: NOT TESTABLE at this commit; no launch ruling.
+The false convergence is not confined to injection/suction. I found it independently in Couette-Poiseuille flow, where it changes the answer.
+
+Against 9a4de317, only the F4 hold-back differs (runner, its test, one page line).
+
+FINDINGS
+
+1. **decides: false convergence in CPQS (near-zero-stress wall).** Off-row, Re 4500, P 0.0041, 800 intervals, start x1. "FPG" is the friction-carrying wall, "APG" the near-zero-stress wall.
+
+| Starting u_tau, FPG / APG | Re_tau | Newton correction | Largest eps residual |
+|---|---|---|---|
+| 0.09 / 0.09 | 397.772 | 4e-9 | 4e-14 |
+| 0.09 / 0.003 | 398.783 (+0.25%; limit 0.1%) | 2e-9 | 8e-3 |
+
+   - In the false state k is about 1e-12 near the APG wall, and the k difference step is up to 6 times k. The solver still reports "converged".
+   - Start x10 at 400 intervals is also false: eps residual 2e3, correction 2e-10.
+   - At Re 9000 the same start x10 failed to converge on 400 and 800.
+   - My own solver gives 397.755 from six starts.
+   - So neither "converged" nor the held-row check is evidence at this hash.
+
+2. **decides: starts.**
+   - Two walls with their own values: annulus, curved channel, KKH, and Corenflos where both walls are scored.
+   - Not so for 6 rows, where the scored wall's value is copied to the other wall although the source files give one:
+     - five CPQS rows: `data/couette_poiseuille_cpqs/README_source.txt`, tau_APG/tau_FPG;
+     - Corenflos intermediate: `corenflos_cases.dat`, 0.036 against 0.141 m/s.
+   - `solver_equations.md` choice 10 allows copying only where there is "no reference value". SPEC section 4 asks for that wall's value.
+   - The copying is in the shared `b1d_rows_map.start_guess`. It hid finding 1.
+   - The rotating channel uses the rms of both walls on a half domain (choice 8). This is `minor` here: the model has no rotation term, so both walls are equal.
+
+3. **limits: second code.**
+   - Numerics are independent: spectral elements, ln k and ln eps.
+   - Equations are not independent of the page. It was written from the page, so it repeats any page error.
+   - My own finite-volume solver, which imports nothing from the repository, agrees:
+
+| Off-row case | Mine | First code | Second code |
+|---|---|---|---|
+| Couette Cf | 0.0040934 (extrapolated) | 0.0040939 | 0.0040938 |
+| Annulus 0.3, inner / outer | 0.0072159 / 0.0062825 | 0.0072162 / 0.0062827 | 0.0072159 / 0.0062825 |
+| Annulus 0.03, inner / outer | 0.0111578 / 0.0062718 | 0.0111582 / 0.0062720 | 0.0111580 / 0.0062718 |
+
+   - **Free mixing remains evidence.** With no floors I get S 0.070763. The second code gives 0.070763. The first gives 0.070757, and 0.0707625 on 3200. The floors must be stated on the page.
+   - Jets and wakes are single-code.
+
+4. **limits: runner.**
+   - The plan covers every row once except the two F4 rows. Records are one per case, so two-wall cases hold two rows. The 13 rough rows get "cannot run" answers.
+   - An existing record is skipped without checking its source hash, so the new hash needs a fresh `--out`.
+   - `e_tensor` stores a bare value from one start, with no laminar or convergence label.
+   - F4 will read "not run", so F4 gets no family score.
+   - The six runner tests pass.
+
+**What the reader and page must do**
+- Everything on my 74e7983e list.
+- Show agreeing second-code evidence per flow in a form the scorer accepts; otherwise single-code rows read "not run".
+- Keep rough rows as "cannot run" answers, not absent ones.
+- Particular to this model:
+  - tensor-E value beside each row solved in r;
+  - ambient level, and floor test if reached, on sink rows;
+  - "no rotation term";
+  - calibration "unverified";
+  - primary paper not read;
+  - F4 reason.
+
+**What the new hash must show**
+1. The equation residual, evaluated directly and scaled locally, printed and limited for every accepted grid, check solve and finer grid. It must not use the Jacobian.
+2. The held check rejecting stored false states: the F4 one and the CPQS one above.
+3. The step limit covering k and eps on every flow, with an off-row check that it does not move good solutions.
+4. CPQS and Corenflos off-row from each wall's own value, both starts, going on to at least 3200 intervals.
+5. All comparison, status, manufactured-solution and sink logs rerun at that hash. F4 off-row settled in both codes, or still held.
+
+**Also check:** the frozen k-omega and SST solves use a similar step for k (scaled with the field's maximum) and the same held check. I did not test whether they are affected.
+
+MAY CLAIM: the page's equations are reproduced by three discretisations on the cases above.
+MAY NOT CLAIM: that any status or "converged" at f2cdfdf1 is verified.
+
+NOT CHECKED: no committed log was replayed; `test_b1d_ke.py` was not run. My own solver did not cover supersonic, sink, rotating pipe, curved channel, jets or wakes. My solver and outputs are not committed. No row was solved.

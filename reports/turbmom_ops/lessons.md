@@ -39,6 +39,11 @@ Use this for every solver, and first when a number looks wrong or a flow will no
    between them: its start-up or iteration. Both fail over the same whole range: perhaps the model itself.
 5. **Find the cause** by printing the state after each stage of the solve, and fix that, not the symptom.
 6. **Keep the failing cases as permanent tests,** then repeat the sweep.
+7. **Test the equations, not only the change.** "Converged" needs the residual small at every node and the step measured before any
+   clipping. In the free-shear solver a clipped k-omega step looked small at one front node; two starts, grids, tolerance and
+   finer grids all agreed on a state that did not satisfy the equations, up to 0.47% off ([audit](judge/b1d_solver_free_gate.md)).
+8. **Run each log on both processor types** (`NPY_DISABLE_CPU_FEATURES`, `OPENBLAS_CORETYPE=Haswell`) before merging: "converged"
+   that changes with the processor was never converged. And merge only after the branch's own CI has finished.
 
 Agreement is strong evidence, not proof: both codes inherit a mistake in the shared equations. Exact laminar and
 manufactured solutions, and a check of the equations against the source paper, cover that.
@@ -63,4 +68,11 @@ comparison case per flow had passed; the judge's sweep against the second code f
   second code must start from the governing equations, never from the page it is meant to check.
 - A question whose inputs are already committed is answered in the main session, not by a helper.
 - Stop at the decisive answer, once it is converged.
+- Never put a score in a commit title: `git log` showed run 1's pass counts to a judge and a helper who were kept from the scores.
+- Values read by text recognition are checked against the scan by eye, twice and independently, before they become a target or a
+  scatter: 12 of 133 of Nikuradse's fully rough values were wrong, and 18 were missing.
+- After an edit to the derivations file, diff it against main: a rewrite once landed in another, already judged entry.
 - Take timestamps from `date -u`, never from memory.
+- "The change is small" is not "the equation is solved": where k is smaller than the difference step, a solver stopped with an equation unsolved,
+  and the check that shared its Jacobian agreed. Every solver prints each equation's residual, evaluated directly, off the rows, before it is trusted.
+- A finding a helper must act on is sent with priority "next": ordinary messages wait for the end of its turn, once for 52 minutes.

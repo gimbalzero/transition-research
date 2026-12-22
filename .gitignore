@@ -34,3 +34,6 @@ runs/
 su2_env/
 validation/turbmom_d81_k2c.ckpt/
 validation/turbmom_d81_k2d.ckpt/
+
+# Rights reserved by the source: rebuild with make_data.py, never commit (README there)
+/data/rotating_channel_budgets_kasagi/*.csv

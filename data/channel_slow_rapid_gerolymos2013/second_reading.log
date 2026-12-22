@@ -1,0 +1,33 @@
+second reading (pixels) against the first (vector curves), y+ 28 to 119, wall units
+part        | component: largest difference (mean difference), slow and total also as a share of the value at y+ 28 to 55
+total       | 11: 0.00013 (+0.00008), 0% | 12: 0.00007 (-0.00004), 0% | 22: 0.00033 (-0.00004), 1% | 33: 0.00009 (-0.00004), 0%
+rapid       | 11: 0.00021 (-0.00005) | 12: 0.00031 (+0.00004) | 22: 0.00023 (+0.00004) | 33: 0.00028 (-0.00004)
+rapid_wall  | 11: 0.00032 (-0.00003) | 12: 0.00043 (+0.00007) | 22: 0.00020 (-0.00005) | 33: 0.00025 (+0.00008)
+slow        | 11: 0.00052 (+0.00014), 2% | 12: 0.00078 (-0.00010), 2% | 22: 0.00064 (-0.00009), 3% | 33: 0.00037 (-0.00010), 7%
+slow_wall   | 11: 0.00030 (-0.00007) | 12: 0.00039 (-0.00013) | 22: 0.00008 (+0.00001) | 33: 0.00024 (+0.00003)
+stokes      | 11: 0.00002 (-0.00001) | 12: 0.00007 (+0.00002) | 22: 0.00001 (+0.00001) | 33: 0.00011 (-0.00001)
+largest gap bridged between dashes, pixels: 25
+five parts minus total, 12 component, second reading, y+ 28 to 55: [-0.0043 -0.003  -0.0018 -0.0009 -0.0002  0.     -0.0002  0.0002]
+the same from the first reading:                                   [-0.0032 -0.0025 -0.0018 -0.0012 -0.0008 -0.0003 -0.      0.0002]
+
+Where the gap sits (first reading): total minus the five parts, 11, 12, 22, 33, and its trace
+  y+   0.2: +0.0002 +0.0063 -0.0009 +0.0009  trace +0.0001  total_12 +0.0475
+  y+   1.0: +0.0004 +0.0056 -0.0031 +0.0027  trace -0.0000  total_12 +0.0391
+  y+   3.0: +0.0002 +0.0027 -0.0052 +0.0050  trace +0.0000  total_12 +0.0149
+  y+   5.0: -0.0004 +0.0021 -0.0050 +0.0054  trace +0.0000  total_12 +0.0093
+  y+   8.0: -0.0015 +0.0059 -0.0034 +0.0049  trace +0.0000  total_12 +0.0291
+  y+  11.0: -0.0023 +0.0097 -0.0017 +0.0040  trace -0.0000  total_12 +0.0540
+  y+  14.0: -0.0027 +0.0108 -0.0004 +0.0031  trace -0.0000  total_12 +0.0694
+  y+  20.0: -0.0023 +0.0074 +0.0003 +0.0020  trace -0.0000  total_12 +0.0733
+  y+  28.0: -0.0014 +0.0032 +0.0003 +0.0011  trace +0.0000  total_12 +0.0606
+  y+  35.0: -0.0009 +0.0018 +0.0005 +0.0005  trace +0.0000  total_12 +0.0479
+  y+  42.0: -0.0008 +0.0008 +0.0006 +0.0003  trace +0.0000  total_12 +0.0380
+  y+  55.0: -0.0004 -0.0002 +0.0001 +0.0002  trace -0.0000  total_12 +0.0259
+  y+  79.0: +0.0001 -0.0004 +0.0001 -0.0001  trace +0.0000  total_12 +0.0143
+least-squares multiple of one part that best gives the gap (all components, y+ above 1) and what is left over:
+  total       x +0.08: 0.62 of the gap left
+  rapid       x +0.15: 0.90 of the gap left
+  rapid_wall  x +0.48: 0.93 of the gap left
+  slow        x +0.10: 0.81 of the gap left
+  slow_wall   x +0.90: 0.59 of the gap left
+  stokes      x +0.81: 0.77 of the gap left

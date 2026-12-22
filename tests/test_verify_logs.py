@@ -144,3 +144,18 @@ def test_records_are_listed_and_never_run(capsys, monkeypatch):
     out = capsys.readouterr().out
     assert "RECORD validation/turbmom_r113_f3_dev.py" in out and ran == []
     assert (V.ROOT / "validation/turbmom_r113_f3_dev.log").exists()     # the record itself stays committed
+
+
+def test_source_hash_is_provenance_and_the_rest_of_its_line_is_compared():
+    ref = ["title", "source hash c7dcb07c60988bb7; levels B = FULL (mix_n 801)", "value 1.00"]
+    new = ["title", "source hash 4f57153339bb0129; levels B = FULL (mix_n 801)", "value 1.00"]
+    a, b, note = V.source_hash_note(ref, new)
+    assert V.differing(a, b) == [] and "4f57153339bb0129" in note
+    assert V.source_hash_note(ref, ref)[2] is None
+    other = [new[0], new[1].replace("801", "1601"), new[2]]          # the settings after the hash still count
+    assert len(V.differing(*V.source_hash_note(ref, other)[:2])) == 1
+    wrong = new[:2] + ["value 2.00"]                                  # and so does every result
+    assert len(V.differing(*V.source_hash_note(ref, wrong)[:2])) == 1
+    # other hash lines (one solver file's hash, for example) stay strict
+    a, b, note = V.source_hash_note(["solver sha256 c7dcb07c60988bb7"], ["solver sha256 4f57153339bb0129"])
+    assert note is None and V.differing(a, b)

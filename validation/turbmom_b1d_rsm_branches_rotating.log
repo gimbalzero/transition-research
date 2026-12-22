@@ -1,0 +1,63 @@
+
+rotating channel, up
+    0.120  steady     unstable 2.93987e-03  stable 1.55927e-03  max nu_t/nu  449.38
+    0.140  steady     unstable 2.91658e-03  stable 1.35751e-03  max nu_t/nu  184.62
+    0.150  steady     unstable 2.87944e-03  stable 1.19161e-03  max nu_t/nu  158.27
+    0.151  steady     unstable 2.87245e-03  stable 1.16422e-03  max nu_t/nu  372.97
+    0.153  no steady solution reached; time march over 75 turnovers, last third: unstable 2.8e-03 to 2.9e-03 (middle third 2.8e-03 to 2.9e-03), going up and down; stable 5.1e-04 to 1.5e-03 (middle third 5.1e-04 to 1.4e-03), going up and down
+    0.156  steady     unstable 2.77177e-03  stable 7.50463e-04  max nu_t/nu  320.60
+    0.165  steady     unstable 2.76054e-03  stable 6.90885e-04  max nu_t/nu  449.39
+    0.180  steady     unstable 2.74923e-03  stable 6.39845e-04  max nu_t/nu  162.02
+    0.210  steady     unstable 2.72940e-03  stable 5.82744e-04  max nu_t/nu  375.66
+    0.250  steady     unstable 2.70093e-03  stable 5.50284e-04  max nu_t/nu  121.95
+    0.300  steady     unstable 2.65343e-03  stable 5.36911e-04  max nu_t/nu  168.67
+    0.450  steady     unstable 2.45272e-03  stable 5.18631e-04  max nu_t/nu  180.70
+    0.600  steady     unstable 2.22532e-03  stable 5.01898e-04  max nu_t/nu   60.73
+    0.750  steady     unstable 2.00572e-03  stable 4.84930e-04  max nu_t/nu   49.68
+    0.900  steady     unstable 1.74789e-03  stable 4.60200e-04  max nu_t/nu   41.25
+    1.050  steady     unstable 1.38434e-03  stable 4.15194e-04  max nu_t/nu   31.66
+    1.200  steady     unstable 9.60922e-04  stable 3.50441e-04  max nu_t/nu   21.30
+    1.350  steady     unstable 6.33290e-04  stable 2.88558e-04  max nu_t/nu  330.84
+    1.500  steady     unstable 4.44065e-04  stable 2.44884e-04  max nu_t/nu    8.43
+
+rotating channel, down
+    1.500  steady     unstable 4.44065e-04  stable 2.44884e-04  max nu_t/nu    8.43
+    1.350  steady     unstable 6.33290e-04  stable 2.88558e-04  max nu_t/nu  330.84
+    1.200  steady     unstable 9.60922e-04  stable 3.50441e-04  max nu_t/nu   21.30
+    1.050  steady     unstable 1.38434e-03  stable 4.15194e-04  max nu_t/nu   31.66
+    0.900  steady     unstable 1.74789e-03  stable 4.60200e-04  max nu_t/nu   41.25
+    0.750  steady     unstable 2.00572e-03  stable 4.84930e-04  max nu_t/nu   49.68
+    0.600  steady     unstable 2.22532e-03  stable 5.01898e-04  max nu_t/nu   60.73
+    0.450  steady     unstable 2.45272e-03  stable 5.18631e-04  max nu_t/nu  180.70
+    0.300  steady     unstable 2.65343e-03  stable 5.36911e-04  max nu_t/nu  168.67
+    0.250  steady     unstable 2.70093e-03  stable 5.50284e-04  max nu_t/nu  121.95
+    0.210  steady     unstable 2.72940e-03  stable 5.82744e-04  max nu_t/nu  375.66
+    0.180  steady     unstable 2.74923e-03  stable 6.39845e-04  max nu_t/nu  162.02
+    0.165  steady     unstable 2.76054e-03  stable 6.90885e-04  max nu_t/nu  449.39
+    0.156  steady     unstable 2.77177e-03  stable 7.50463e-04  max nu_t/nu  320.60
+    0.153  no steady solution reached; time march over 75 turnovers, last third: unstable 2.8e-03 to 2.9e-03 (middle third 2.8e-03 to 2.9e-03), going up and down; stable 5.4e-04 to 1.5e-03 (middle third 5.1e-04 to 1.5e-03), going up and down
+    0.151  no steady solution reached; time march over 75 turnovers, last third: unstable 2.8e-03 to 2.9e-03 (middle third 2.8e-03 to 2.9e-03), going up and down; stable 5.3e-04 to 1.6e-03 (middle third 5.2e-04 to 1.6e-03), going up and down
+    0.150  steady     unstable 2.87944e-03  stable 1.19161e-03  max nu_t/nu  158.27
+    0.140  steady     unstable 2.91658e-03  stable 1.35751e-03  max nu_t/nu  184.62
+    0.120  steady     unstable 2.93987e-03  stable 1.55927e-03  max nu_t/nu  449.38
+
+rotating channel: up against down, where both are steady (relative difference of each wall's friction)
+    0.120  unstable 4.4e-16  stable 2.2e-16
+    0.140  unstable 1.1e-16  stable 6.7e-16
+    0.150  unstable 4.4e-16  stable 1.3e-15
+    0.151  not steady in both directions
+    0.153  not steady in both directions
+    0.156  unstable 1.1e-15  stable 1.6e-15
+    0.165  unstable 8.9e-16  stable 7.8e-16
+    0.180  unstable 2.2e-16  stable 0.0e+00
+    0.210  unstable 4.4e-16  stable 0.0e+00
+    0.250  unstable 2.2e-16  stable 2.2e-16
+    0.300  unstable 2.2e-16  stable 2.2e-16
+    0.450  unstable 3.3e-16  stable 2.2e-16
+    0.600  unstable 7.8e-16  stable 0.0e+00
+    0.750  unstable 2.2e-16  stable 2.2e-16
+    0.900  unstable 6.7e-16  stable 2.2e-16
+    1.050  unstable 1.1e-15  stable 4.4e-16
+    1.200  unstable 5.0e-15  stable 3.3e-15
+    1.350  unstable 4.4e-16  stable 0.0e+00
+    1.500  unstable 1.1e-15  stable 4.4e-16
