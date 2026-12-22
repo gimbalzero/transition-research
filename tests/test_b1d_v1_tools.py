@@ -20,16 +20,25 @@ import test_b1d_adapter as T  # noqa: E402
 ROWS = S.load_rows()
 V1 = A.V1_META["column"]
 GOLDEN_ANSWERS = "88deade906d8d6acbe7cb79f3ff5b89ba29328a866d61ac81af08c7a208deb55"
+invented_checkouts = T.invented_checkouts                    # autouse: the invented roots are not git checkouts
 GOLDEN_RECORDS = "aa3599038aa1842414921df164a3b7e12b7aa670f5df89928f7ec3c564494b98"
 
 
 # ------------------------------------------------------------------------------------- the reference models are unchanged
 
+def without_record_hashes(answers):
+    """the answers file's bytes without the record hashes its provenance now carries."""
+    doc = json.loads(answers.read_text())
+    for a in doc["answers"]:
+        a["provenance"]["script"] = a["provenance"]["script"].split(" record sha256:")[0]
+    return (json.dumps(doc, indent=1, allow_nan=False) + "\n").encode()
+
+
 def test_reference_answers_are_byte_identical(tmp_path):
     root, out = T.make(tmp_path, models=("sa", "kw", "sst"))
     code, ans = T.run(tmp_path, root, out, ("sa", "kw", "sst"))
     assert code == 0
-    assert hashlib.sha256(ans.read_bytes()).hexdigest() == GOLDEN_ANSWERS
+    assert hashlib.sha256(without_record_hashes(ans)).hexdigest() == GOLDEN_ANSWERS
 
 
 def stub_records(runner, tmp_path, monkeypatch):
@@ -43,6 +52,12 @@ def stub_records(runner, tmp_path, monkeypatch):
                                run_case=lambda case, group, model, beside=None: {
                                    wall[0]["row_id"]: {"main": {"starts": [1, 2]}}})
     monkeypatch.setattr(runner, "missing_labels", lambda row, record: "")   # its own tests: test_b1d_adapter.py
+    monkeypatch.setattr(runner, "committed", lambda root, rel: hashlib.sha256((Path(root) / rel).read_bytes())
+                        .hexdigest())
+    monkeypatch.setattr(runner, "plan", lambda rows, root: [(s, 0, [wall[0]["row_id"]]) for s in ("wall",)])
+    monkeypatch.setattr(runner, "part_rows", lambda args, solver, *a: [solver])     # two parts, two sets of rows
+    monkeypatch.setattr(runner, "unfinished_starts", lambda record: [])
+    monkeypatch.setattr(runner, "refuse_faults", lambda record: None)
     monkeypatch.setattr(runner, "load", lambda root, name: fake_map)
     monkeypatch.setattr(runner, "free_start", lambda *a, **k: ({"x": 1.5}, None, None, None))
     monkeypatch.setattr(runner.subprocess, "run",
@@ -51,7 +66,9 @@ def stub_records(runner, tmp_path, monkeypatch):
     data = b""
     for solver in ("wall", "free"):
         runner.run_part(args, solver, "sa", 0)
-        data += runner.part_path(args.out, "sa", solver, 0).read_bytes()
+        record = json.loads(runner.part_path(args.out, "sa", solver, 0).read_text())
+        del record["run"], record["provenance"]["tool_sha256"]          # when and by what: added since the hash
+        data += (json.dumps(record, indent=1, sort_keys=True, allow_nan=False) + "\n").encode()
     return data
 
 
@@ -66,7 +83,8 @@ def v1_records(tmp_path, extra=None):
     out = tmp_path / "records"
     out.mkdir()
     prov = dict(commit="0" * 40, script="invented",
-                source_sha256={f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in A.V1_SOURCES})
+                source_sha256={f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in A.V1_SOURCES},
+                tool_sha256={f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in A.TOOLS})
     ids = [i for i, r in ROWS.items() if r["flow"] not in A.V1_HELD_BACK] + list(extra or [])
     for n, rid in enumerate(ids):
         row = ROWS[rid]
@@ -75,7 +93,7 @@ def v1_records(tmp_path, extra=None):
             rec["solves"] = {name: {"starts": [dict(start=k, iteration_converged=False, cannot_run=S.NO_FORM)
                                                for k in (1, 2)]} for name in S.solve_names(row)}
         doc = dict(format=A.RECORD_FORMAT, model=A.V1, solver="free" if row["family"] == "F7" else "wall",
-                   provenance=prov, rows={rid: rec})
+                   provenance=prov, rows={rid: rec}, run=T.RUN)
         (out / f"v1_{n:03d}.json").write_text(json.dumps(doc))
     return out
 
@@ -146,12 +164,14 @@ def test_version_1_runner(tmp_path):
     assert not list(tmp_path.iterdir())
 
 
-def test_version_1_record_of_a_flow_with_no_form(tmp_path):
+def test_version_1_record_of_a_flow_with_no_form(tmp_path, monkeypatch):
     """the one kind of version 1 part that solves nothing, through the real runner."""
     rows = S.load_rows()
     index = next(i for _, i, ids in RR.v1_parts(rows) if rows[ids[0]]["family"] == "F5")
-    subprocess.run([sys.executable, str(ROOT / "tools" / "b1d_run_rows.py"), "part", "--model", "v1", "--solver",
-                    "wall", "--index", str(index), "--out", str(tmp_path), "--run-rows"], check=True)
+    monkeypatch.setattr(RR, "committed", lambda root, rel: hashlib.sha256((Path(root) / rel).read_bytes())
+                        .hexdigest())                        # the test does not ask for a committed tree
+    assert RR.main(["part", "--model", "v1", "--solver", "wall", "--index", str(index), "--out", str(tmp_path),
+                    "--ledger", str(tmp_path / "runs.jsonl"), "--run-rows"]) == 0
     record = json.loads(RR.part_path(tmp_path, "v1", "wall", index).read_text())
     starts = next(iter(record["rows"].values()))["solves"]
     assert all(t["cannot_run"] == S.NO_FORM for s in starts.values() for t in s["starts"])
@@ -191,7 +211,7 @@ def test_reference_models_with_finer_grids_print_beside_and_need_no_version_1(tm
     path.write_text(json.dumps(doc))
     code, ans = T.run(tmp_path, root, out)
     assert code == 0
-    assert ans.read_bytes() == (tmp_path / "plain" / "answers.json").read_bytes()
+    assert without_record_hashes(ans) == without_record_hashes(tmp_path / "plain" / "answers.json")
     beside = (tmp_path / "answers.json.beside.md").read_text()
     assert f"{rid} [sa] main start 1: 200 1, 400 1.5  LABEL: moved" in beside
     assert "failed: 400 intervals: invented" in beside and "(not scored): 2.5" in beside

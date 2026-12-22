@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""The one score document of B1D that is quoted: what the frozen scorer cannot say, then its tables unchanged.
+
+    python tools/b1d_publish.py answers.json -o scores.md
+
+`answers.json` and `answers.json.notes.json` come from tools/b1d_adapter.py; the second must be about the first.  In
+front stand the held rows with their corrections, why each missing family is missing, the partial or wall-only label,
+the released rows, rows solved more than once and the finer-grid labels.  Behind stand the tables of
+tools/b1d_score.py, which is imported and not changed, and every grid's value.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import b1d_adapter as A  # noqa: E402
+import b1d_score as S  # noqa: E402  (frozen; imported, never edited)
+
+
+def why_missing(result, notes, rows):
+    """{family: {column: Counter of reasons}} for the families that are not in every headline."""
+    held = {(h["row"], h["column"]) for h in notes["held"]}
+    out = {}
+    for family in result["headline"]["with F7"]["left_out"]:
+        for column in result["columns"]:
+            why = Counter()
+            for r in result["rows"][column]["rows"]:
+                if r["family"] != family or r["status"] != "not run":
+                    continue
+                if (r["row_id"], column) in held:
+                    why["held"] += 1
+                elif r["reasons"] != ["no answer given"]:
+                    why[r["reasons"][0]] += 1
+                elif notes["wall_only"] and rows[r["row_id"]]["family"] == "F7":
+                    why["free shear not solved (wall rows alone)"] += 1
+                else:
+                    why["no answer given"] += 1
+            if why:
+                out.setdefault(family, {})[column] = why
+    return out
+
+
+def front(result, notes, rows):
+    left = result["headline"]["with F7"]["left_out"]
+    label = [result["label"]] + (["wall rows only"] if notes["wall_only"] else []) \
+        + ([f"partial: {', '.join(left)} left out"] if left else []) \
+        + ([f"{len(notes['held'])} rows held"] if notes["held"] else [])
+    lines = [f"# B1D published scores ({'; '.join(label)})", "",
+             "Quote this file only. The tables further down come from the frozen scorer, which has no word for a held "
+             "row: there a held row reads \"not run: no answer given\", although it was solved.", ""]
+    if result["invented"]:
+        lines += ["**THE ANSWERS ARE INVENTED.**", ""]
+    lines += [f"## Held rows: {len(notes['held'])}", ""]
+    lines += [f"- {h['row']} [{h['column']}]: **held**, neither passed nor failed; Newton correction "
+              + ", ".join(f"{n} {v if isinstance(v, str) else format(v, '.3g')}" for n, v in h["corrections"].items())
+              + f" (above {A.HELD_ABOVE:g}); record sha256 {h['record_sha256']}" for h in notes["held"]] or ["None."]
+    lines += ["", "## Why families are missing", ""]
+    missing = why_missing(result, notes, rows)
+    for family, per in missing.items():
+        for column, why in per.items():
+            lines.append(f"- {family} {S.FAMILY_NAMES[family]} [{column}]: "
+                         + "; ".join(f"{n} rows {reason}" for reason, n in sorted(why.items())))
+    if not missing:
+        lines.append("No family is missing.")
+    if notes["ruled"]:
+        lines += ["", "## Held solves released by the judge", ""]
+        lines += [f"- {r['row']} [{r['model']}] {r['solve']}: {r['ruling']} (correction {r['correction']}; {r['report']})"
+                  for r in notes["ruled"]]
+    lines += ["", "## Rows solved more than once", ""]
+    for r in notes["repeats"]:
+        lines.append(f"- {r['row']} [{r['column']}], record used {r['used']}:")
+        lines += [f"  - run {x['out']} at {x['time']}: record {x['record_sha256']}"
+                  + (f", repeat of {x['repeat_of']}: {x['reason']}" if x["repeat_of"] else "") for x in r["runs"]]
+    if not notes["repeats"]:
+        lines.append("None in the run list.")
+    if notes["not_in_run_list"]:
+        lines.append(f"- NOT IN THE RUN LIST ({len(notes['not_in_run_list'])} records): "
+                     + ", ".join(notes["not_in_run_list"]))
+    lines += ["", "## Finer-grid labels (SPEC section 4; no status changes)", ""]
+    lines += [f"- {x}" for x in notes["labels"]] or ["None."]
+    return "\n".join(lines) + "\n"
+
+
+def publish(answers_path, notes_path):
+    data = Path(answers_path).read_bytes()
+    notes = json.loads(Path(notes_path).read_text(encoding="utf-8"))
+    if notes.get("answers_sha256") != S.sha256(data):
+        raise S.Refused(f"{notes_path} is not about {answers_path}")
+    rows = S.load_rows()
+    result = S.build(S.read_answers(answers_path, data), rows, answers_sha=S.sha256(data))
+    return (front(result, notes, rows) + "\n---\n\n" + S.render(result, rows)
+            + "\n---\n\n## Every grid's value\n\n" + (notes.get("labels_and_grids") or "None recorded.\n"))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("answers")
+    ap.add_argument("--notes", help="default: <answers>.notes.json")
+    ap.add_argument("-o", "--out", required=True)
+    args = ap.parse_args(argv)
+    try:
+        text = publish(args.answers, args.notes or args.answers + ".notes.json")
+    except (S.Refused, OSError, KeyError, TypeError, ValueError) as e:
+        print(f"refused: {e}", file=sys.stderr)
+        return 2
+    Path(args.out).write_text(text, encoding="utf-8")
+    print(f"wrote {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

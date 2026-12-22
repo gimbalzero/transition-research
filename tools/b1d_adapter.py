@@ -16,6 +16,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -25,12 +26,17 @@ import b1d_score as S  # noqa: E402  (frozen; imported, never edited)
 
 RECORD_FORMAT = "b1d-record-1"
 HELD_ABOVE = 1e-5        # a wall solve with a larger Newton correction: neither pass nor fail until the judge reads it
+TOOLS = ("tools/b1d_run_rows.py", "tools/b1d_adapter.py")          # hashed into every record with the solver
+RUN_LIST = "reports/turbmom_ops/b1d/runs.jsonl"                    # append-only; committed with the results
+RULINGS = ROOT / "reports" / "turbmom_ops" / "b1d" / "held_rulings.json"
+N_MAX = 25600
 # Optional row-record fields the frozen scorer has no place for.  They are printed beside the answers, never put in them.
 BESIDE_KEYS = ("finer_grids",        # {solve: [per start {start, grids, values (None: failed), labels}]}
                "gap_mean",           # curved channel: the value with the plain gap mean as u_b
                "gap_mean_failed",    # ... or why that solve failed
                "residuals",          # free shear: {solve: [per start {start, residual, scaled_residual}]}
-               "newton_correction")  # wall: {solve: largest unclipped Newton correction of its converged solves}
+               "newton_correction",  # wall: {solve: largest unclipped Newton correction of its converged solves}
+               "inertial_failed")    # rotating flows: why the unscored inertial-frame value is missing
 SOURCES = {"wall": ("src/turbmom/b1d.py", "src/turbmom/b1d_rows_map.py"),          # hashed into every record
            "free": ("src/turbmom/b1d_free.py", "src/turbmom/b1d.py")}
 MODELS = {"sa": dict(column="S-A", key="S-A", wilcox=False),
@@ -75,6 +81,8 @@ FREE_LOGS = {k: f"validation/turbmom_b1d_solver_free_{k}.log"
              for k in ("exact", "mms", "mms_limiters", "mms2", "compare")}
 WALL_CODE, WALL_SECOND = "src/turbmom/b1d.py", "src/turbmom/b1d_second.py"
 FREE_CODE, FREE_SECOND = "src/turbmom/b1d_free.py", "src/turbmom/b1d_second_free.py"
+WALL_TAG = (WALL_CODE, "src/turbmom/b1d_rows_map.py")          # every wall log names these
+FREE_TAG = (FREE_CODE, WALL_CODE)                              # b1d_free takes its constants from b1d.py
 TURB = r"(sa|kw|sst)"
 
 
@@ -190,7 +198,7 @@ def read_logs(wall_root, free_root=None):
     ok = lambda word: word == "PASS"
 
     rel = WALL_LOGS["laminar"]
-    lines = tagged(wall_root, rel, WALL_CODE)
+    lines = tagged(wall_root, rel, *WALL_TAG)
     fails = 0
     for name, m in matched(lines[1:-1], rel, [
             ("row", r"(\S+)(?: \(inertial side\))?\s+\S+\s+exact\s+\S+\s+computed\s+\S+\s+err\s+\S+\s+(PASS|FAIL)")]):
@@ -199,7 +207,7 @@ def read_logs(wall_root, free_root=None):
     closed(lines, rel, r"failed: (\d+)", fails)
 
     rel = WALL_LOGS["f5t"]
-    lines = tagged(wall_root, rel, WALL_CODE, WALL_SECOND)
+    lines = tagged(wall_root, rel, *WALL_TAG, WALL_SECOND)
     fails = 0
     for name, m in matched(lines[1:-1], rel, [
             ("lam", r"(\S+)\s+lam\s+\|dU\|\s+\S+\s+(PASS|FAIL)"),
@@ -213,7 +221,7 @@ def read_logs(wall_root, free_root=None):
     closed(lines, rel, r"failed: (\d+)", fails)
 
     rel = WALL_LOGS["mms"]
-    lines = tagged(wall_root, rel, WALL_CODE)
+    lines = tagged(wall_root, rel, *WALL_TAG)
     fails = 0
     for name, m in matched(lines[1:-1], rel, [("row", rf".*?\s{{2,}}{TURB}\s+\S+\s+.*\s(PASS|FAIL)")]):
         mms.setdefault(("*", m.group(1)), []).append(ok(m.group(2)))
@@ -221,7 +229,7 @@ def read_logs(wall_root, free_root=None):
     closed(lines, rel, r"failed: (\d+)", fails)
 
     rel = WALL_LOGS["compare"]
-    lines = tagged(wall_root, rel, WALL_CODE, WALL_SECOND)
+    lines = tagged(wall_root, rel, *WALL_TAG, WALL_SECOND)
     summaries = (r"failed: (\d+)", r"outputs passed \d+, failed (\d+); case-model pairs not settled \d+")
     summary = next((p for p in summaries if lines and re.fullmatch(p, lines[-1].strip())), None)
     fails = 0
@@ -241,7 +249,7 @@ def read_logs(wall_root, free_root=None):
 
     for group in SWEEP_LOGS:
         rel = f"validation/turbmom_b1d_sweep_{group}.log"
-        lines = tagged(wall_root, rel, WALL_CODE, WALL_SECOND)
+        lines = tagged(wall_root, rel, *WALL_TAG, WALL_SECOND)
         fails = 0
         head = rf"(\S+)\s+\d+\s+{TURB}\s+(?:main|smooth|rough|dU)\s+start [12]:"
         for name, m in matched(lines[1:-1], rel, [
@@ -256,7 +264,7 @@ def read_logs(wall_root, free_root=None):
         return dict(laminar=lam, mms=mms, second=second)
 
     rel = FREE_LOGS["exact"]
-    lines = tagged(free_root, rel, FREE_CODE)
+    lines = tagged(free_root, rel, *FREE_TAG)
     fails = 0
     for name, m in matched(lines[1:-1], rel, [("row", r"(\S+)\s+err\s+\S+\s+(PASS|FAIL)")]):
         lam.setdefault(m.group(1), []).append(ok(m.group(2)))
@@ -266,7 +274,7 @@ def read_logs(wall_root, free_root=None):
     free_flow = lambda f: "mixing_layer" if f.startswith("mixing") else f
 
     rel = FREE_LOGS["mms"]
-    lines = tagged(free_root, rel, FREE_CODE)
+    lines = tagged(free_root, rel, *FREE_TAG)
     fails = 0
     for name, m in matched(lines[1:-1], rel, [("row", rf"(\S+)\s+{TURB}\s+\S+\s+.*\s(PASS|FAIL)")]):
         mms.setdefault((free_flow(m.group(1)), m.group(2)), []).append(ok(m.group(3)))
@@ -277,7 +285,7 @@ def read_logs(wall_root, free_root=None):
     for key, head, start in (("mms_limiters", rf"(\S+) {TURB} (?:low|high)\s+limiter fraction.*?(NOT CONVERGED.*)?",
                               None), ("mms2", r"(\S+)\s+limiter fraction of domain .*?(NOT CONVERGED.*)?", "B. ")):
         rel = FREE_LOGS[key]
-        lines = tagged(free_root, rel, FREE_CODE)
+        lines = tagged(free_root, rel, *FREE_TAG)
         first = next((i for i, x in enumerate(lines) if start and x.startswith(start)), None if start else 0)
         last = next((i for i, x in enumerate(lines) if x.startswith("failed:")), None)
         if first is None or last is None:
@@ -296,7 +304,7 @@ def read_logs(wall_root, free_root=None):
         closed(lines[: last + 1], rel, r"failed: (\d+)", fails)
 
     rel = FREE_LOGS["compare"]
-    lines = tagged(free_root, rel, FREE_CODE, FREE_SECOND)
+    lines = tagged(free_root, rel, *FREE_TAG, FREE_SECOND)
     fails = 0
     head = rf"(\S+)\s+{TURB}\s+j=\d+ start [12]"
     for name, m in matched(lines[1:-1], rel, [("diff", head + r" diff\s+(\S+)\s+(PASS|FAIL)(?:\s+\[second: [^\]]*\])?"),
@@ -388,7 +396,7 @@ def finer_notes(records):
     """the printed note of SPEC section 4: every grid's value and the label of a later failure or move, per row, solve
     and start; and the curved channel's value with the plain gap mean.  Empty if no record carries them."""
     lines = []
-    for (rid, model), (r, _) in sorted(records.items()):
+    for (rid, model), (r, *_) in sorted(records.items()):
         try:
             for name, starts in r.get("finer_grids", {}).items():
                 for f in starts:
@@ -400,6 +408,8 @@ def finer_notes(records):
                     lines += [f"  - failed: {why}" for why in f.get("failures", [])]
             if "gap_mean" in r:
                 lines.append(f"- {rid} [{model}] with the plain gap mean as u_b (not scored): {r['gap_mean']:.8g}")
+            if "inertial_failed" in r:
+                lines.append(f"- {rid} [{model}] no inertial-frame value (not scored): {r['inertial_failed']}")
             if "gap_mean_failed" in r:
                 lines.append(f"- {rid} [{model}] the solve with the plain gap mean as u_b FAILED: "
                              f"{r['gap_mean_failed']}")
@@ -411,9 +421,9 @@ def finer_notes(records):
 def held_rows(records):
     """{(row_id, model): {solve: correction}} of the reference models' wall rows above HELD_ABOVE."""
     out = {}
-    for (rid, model), (r, _) in records.items():
+    for (rid, model), entry in records.items():
         if model in MODELS:
-            given = {n: math.inf if v == "inf" else v for n, v in (r.get("newton_correction") or {}).items()}
+            given = {n: math.inf if v == "inf" else v for n, v in (entry[0].get("newton_correction") or {}).items()}
             high = {n: v for n, v in given.items() if v is not None and v > HELD_ABOVE}
             if high:
                 out[rid, model] = high
@@ -431,27 +441,85 @@ def held_notes(held):
     return "".join(x + "\n" for x in lines)
 
 
+def read_rulings(path):
+    """the judge's rulings on held solves (SPEC section 4 step 3)."""
+    if not Path(path).is_file():
+        raise AdapterError(f"missing: {path}")
+    try:
+        doc = S.read_answers(path)
+    except S.Refused as e:
+        raise AdapterError(f"{path}: {e}") from None
+    _keys(doc, "held_rulings", ("rulings",))
+    out = {}
+    for i, r in enumerate(doc["rulings"]):
+        _keys(r, f"rulings[{i}]", ("row", "model", "solve", "record_sha256", "ruling", "report"))
+        if r["ruling"] not in ("accept", "unconverged"):
+            raise AdapterError(f"rulings[{i}].ruling: accept or unconverged")
+        if not (isinstance(r["report"], str) and (ROOT / r["report"]).is_file()):
+            raise AdapterError(f"rulings[{i}].report: the judge's report is not in the repository: {r['report']}")
+        if (r["row"], r["model"], r["solve"]) in out:
+            raise AdapterError(f"rulings[{i}]: a second ruling on the same solve")
+        out[r["row"], r["model"], r["solve"]] = r
+    return out
+
+
+def ruled(records, rulings):
+    """(records with released rows as ruled, rows still held, rulings applied).  A ruling is about one record: its hash
+    must match.  "accept" takes the recorded numbers; "unconverged" makes the solve's starts unconverged."""
+    held, records, applied = held_rows(records), dict(records), []
+    for (rid, model, solve), r in rulings.items():
+        if (rid, model) not in records:
+            continue                                            # about a model that is not in this document
+        record, prov, digest = records[rid, model]
+        if r["record_sha256"] != digest:
+            raise AdapterError(f"ruling on {rid} [{model}] {solve}: it is about another record (hash {digest})")
+        if solve not in held.get((rid, model), {}):
+            raise AdapterError(f"ruling on {rid} [{model}] {solve}: that solve is not held")
+    still = {}
+    for (rid, model), high in held.items():
+        verdicts = {n: rulings.get((rid, model, n)) for n in high}
+        if not all(verdicts.values()):
+            still[rid, model] = high
+            continue
+        record, prov, digest = records[rid, model]
+        record = json.loads(json.dumps(record))
+        for name, r in verdicts.items():
+            applied.append(dict(r, correction=str(high[name])))
+            if r["ruling"] == "unconverged":
+                starts = record["solves"][name]["starts"]
+                for i, t in enumerate(starts):
+                    grid = (t.get("grids") or [t.get("grid") or N_MAX])[-1]
+                    starts[i] = dict(start=t["start"], iteration_converged=False, grid=grid,
+                                     attempts=[f"held solve ruled unconverged ({r['report']})"])
+        records[rid, model] = (record, prov, digest)
+    return records, still, applied
+
+
 # ------------------------------------------------------------------------------------------------------------- records
 
 def missing_labels(row, record):
-    """what a reference model's record lacks of the finer grids, their labels and, on the curved channel, the plain-mean
-    value (SPEC section 4); "" if nothing.  A start that cannot run has no grid to go on from."""
+    """what a reference model's record lacks of the finer grids, their labels, the Newton correction and, on the curved
+    channel, the plain-mean value (SPEC section 4); "" if nothing."""
     try:
         if set(record["solves"]) != set(S.solve_names(row)):
             return ""                                  # the answer's own structural check names what is wrong
-        starts = [t for v in record["solves"].values() for t in v["starts"]]
-        cannot = any(t.get("iteration_converged") is True and "grids" not in t for t in starts)
         if row["family"] == "F7":
             return free_missing(record)
         lacks = []
-        if not cannot:
-            finer = record.get("finer_grids") or {}
-            names = list(S.solve_names(row)) + (["dU"] if row["quantity"] == "dU+" else [])
-            lacks += [f"finer_grids of {n}" for n in names
-                      if not isinstance(finer.get(n), list) or [f["start"] for f in finer[n]] != [1, 2]]
+        finer = record.get("finer_grids") or {}
+        cannot = lambda t: t.get("cannot_run") is not None or (t.get("iteration_converged") is True and "grids" not in t)
+        wanted = {name: {t["start"] for t in v["starts"] if not cannot(t)} for name, v in record["solves"].items()}
+        if row["quantity"] == "dU+":
+            wanted["dU"] = wanted["smooth"] & wanted["rough"]
+        for name, starts in wanted.items():
+            have = {f["start"] for f in finer.get(name) or []}
+            if not starts <= have:
+                lacks.append(f"finer_grids of {name}")
         given = record.get("newton_correction") or {}
         for name, solve in record["solves"].items():
-            solved = any("grids" in t for t in solve["starts"])            # a converged solve stands behind it
+            # any trace of a converged solve: a grid pair, a finer grid with a value, an ambient member
+            solved = (any("grids" in t or t.get("ambient_sequence") for t in solve["starts"])
+                      or any(v is not None for f in finer.get(name) or [] for v in f.get("values", [])))
             value = given.get(name)
             if value is None and not solved:
                 continue
@@ -462,6 +530,20 @@ def missing_labels(row, record):
         return ", ".join(lacks)
     except (AttributeError, KeyError, TypeError) as e:
         return f"readable record ({type(e).__name__}: {e})"
+
+
+def unfinished_starts(record):
+    """SPEC section 4 step 3: no start ends "unconverged" for a failed iteration below the finest grid."""
+    out = []
+    for name, v in (record.get("solves") or {}).items():
+        for t in v.get("starts", []) if isinstance(v, dict) else []:
+            if (isinstance(t, dict) and t.get("iteration_converged") is False and t.get("cannot_run") is None
+                    and isinstance(t.get("grid"), int) and t["grid"] < N_MAX):
+                out.append(f"{name} start {t.get('start')} stops after a failed iteration on {t['grid']} intervals, "
+                           f"not on {N_MAX}")
+    if record.get("unfinished"):
+        out.append(str(record["unfinished"]))
+    return out
 
 
 def free_missing(record):
@@ -489,8 +571,34 @@ def _keys(obj, where, required, optional=()):
         raise AdapterError(f"{where}: missing {missing}, unknown {unknown}")
 
 
+def at_commit(root, commit, rel):
+    """sha256 of a file as the named commit has it; None if the checkout cannot say."""
+    got = subprocess.run(["git", "show", f"{commit}:{rel}"], cwd=root, capture_output=True)
+    return None if got.returncode else hashlib.sha256(got.stdout).hexdigest()
+
+
+def read_runs(paths):
+    """the events of the run lists, each once, in the order met."""
+    seen, out = set(), []
+    for path in paths:
+        if not Path(path).is_file():
+            continue
+        for i, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip() or line in seen:
+                continue
+            seen.add(line)
+            try:
+                event = json.loads(line)
+                event["event"], event["model"], event["rows"], event["out"]
+            except (json.JSONDecodeError, KeyError, TypeError):
+                raise AdapterError(f"{path}:{i}: not a line of the run list") from None
+            out.append(event)
+    return out
+
+
 def read_records(directory, models, rows, roots):
-    """{(row_id, model): (row record, provenance)} from every record file of the wanted models."""
+    """{(row_id, model): (row record, provenance, sha256 of the record file)} from every record file of the wanted
+    models."""
     files = sorted(Path(directory).glob("*.json"))
     if not files:
         raise AdapterError(f"no record files in {directory}")
@@ -500,20 +608,29 @@ def read_records(directory, models, rows, roots):
             rec = S.read_answers(path)
         except (S.Refused, OSError) as e:
             raise AdapterError(f"{path.name}: {e}") from None
-        _keys(rec, path.name, ("format", "model", "solver", "provenance", "rows"))
+        _keys(rec, path.name, ("format", "model", "solver", "provenance", "rows", "run"))
+        _keys(rec["run"], f"{path.name}.run", ("start", "end", "machine", "attempt", "out"))
         if (rec["format"] != RECORD_FORMAT or rec["model"] not in (*MODELS, V1)
                 or rec["solver"] not in ("wall", "free")):
             raise AdapterError(f"{path.name}: unknown format, model or solver")
         if rec["model"] not in models:
             continue
         prov = rec["provenance"]
-        _keys(prov, f"{path.name}.provenance", ("commit", "script", "source_sha256"))
+        _keys(prov, f"{path.name}.provenance", ("commit", "script", "source_sha256", "tool_sha256"))
         ours = rec["model"] == V1
         _keys(prov["source_sha256"], f"{path.name}.source_sha256", V1_SOURCES if ours else SOURCES[rec["solver"]])
         for rel, sha in prov["source_sha256"].items():
             src = Path(roots[V1 if ours else rec["solver"]]) / rel
             if not src.is_file() or hashlib.sha256(src.read_bytes()).hexdigest() != sha:
                 raise AdapterError(f"{path.name}: solved with another {rel} than the one whose logs are read")
+            if at_commit(src.parents[2], prov["commit"], rel) != sha:
+                raise AdapterError(f"{path.name}: {rel} differs from the commit the record names")
+        _keys(prov["tool_sha256"], f"{path.name}.tool_sha256", TOOLS)
+        for rel, sha in prov["tool_sha256"].items():
+            here = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+            if sha != here or at_commit(ROOT, "HEAD", rel) != here:
+                raise AdapterError(f"{path.name}: {rel} is not the committed file the record was made with")
+        digest = sha256_of(path)
         if not isinstance(rec["rows"], dict) or not rec["rows"]:
             raise AdapterError(f"{path.name}: no rows")
         for rid, r in rec["rows"].items():
@@ -528,15 +645,20 @@ def read_records(directory, models, rows, roots):
             row = rows[rid]
             if r["inputs"] != S.inputs_of(row) or r["w"] != row["w"] or r["value_centre"] != row["value_centre"]:
                 raise AdapterError(f"{where}: solved with another input, centre or band than the frozen row has now")
-            if r.get("unfinished"):
-                raise AdapterError(f"{where}: the solver did not finish SPEC's procedure: {r['unfinished']}")
+            if not ours and unfinished_starts(r):
+                raise AdapterError(f"{where}: the solver did not finish SPEC's procedure: "
+                                   f"{'; '.join(unfinished_starts(r))}")
             if (row["family"] == "F7") != (rec["solver"] == "free"):
                 raise AdapterError(f"{where}: solved by the wrong solver")
             missing = "" if ours else missing_labels(row, r)
             if missing:
                 raise AdapterError(f"{where}: the record has no {missing}")
-            out[rid, rec["model"]] = (r, prov)
+            out[rid, rec["model"]] = (r, prov, digest)
     return out
+
+
+def sha256_of(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def start_word(start, row, siblings, where):
@@ -551,7 +673,7 @@ def start_word(start, row, siblings, where):
     raise AdapterError(str(error))
 
 
-def answer_of(rid, model, record, prov, rows, siblings):
+def answer_of(rid, model, record, prov, digest, rows, siblings):
     row, where = rows[rid], f"{rid} [{model}]"
     names = S.solve_names(row)
     _keys(record["solves"], f"{where}.solves", names)
@@ -574,14 +696,14 @@ def answer_of(rid, model, record, prov, rows, siblings):
             out.append(dict(t, status=word))
         solves[name] = dict(starts=out)
     answer = dict(row_id=rid, column=(V1_META if model == V1 else MODELS[model])["column"], inputs=S.inputs_of(row), solves=solves,
-                  provenance=dict(commit=prov["commit"], script=prov["script"]))
+                  provenance=dict(commit=prov["commit"], script=f"{prov['script']} record sha256:{digest}"))
     answer["status"] = S.row_state(answer, row, siblings, where)[0]
     if record.get("side"):
         answer["side"] = record["side"]
     return answer
 
 
-def build(records, models, rows, logs, wall_only=False):
+def build(records, models, rows, logs, wall_only=False, rulings=None):
     """the answers document.  Every scored row of every wanted model must be there."""
     missing = [f"{rid} [{m}]" for m in models for rid, r in rows.items() if r["scored"] and (rid, m) not in records
                and not (m == V1 and r["flow"] in V1_HELD_BACK) and not (wall_only and r["family"] == "F7")]
@@ -594,7 +716,7 @@ def build(records, models, rows, logs, wall_only=False):
             sink.setdefault(r["case_inputs"]["K"], {})[r["quantity"]] = r
     flows = sorted({r["flow"] for r in rows.values()})
     columns, answers = {}, []
-    held = held_rows(records)
+    records, held, _ = ruled(records, rulings or {})
     for model in models:
         meta = V1_META if model == V1 else MODELS[model]
         columns[meta["column"]] = dict(
@@ -623,6 +745,29 @@ def build(records, models, rows, logs, wall_only=False):
     return doc
 
 
+def publish_notes(records, rows, args_models, wall_only, still, applied, events):
+    """what the publish step puts above the scorer's tables (tools/b1d_publish.py)."""
+    column = lambda m: (V1_META if m == V1 else MODELS[m])["column"]
+    held = [dict(row=rid, column=column(m), model=m, record_sha256=records[rid, m][2],
+                 corrections={n: str(v) if not math.isfinite(v) else v for n, v in high.items()})
+            for (rid, m), high in sorted(still.items())]
+    labels = [f"{rid} [{column(m)}] {name} start {f['start']}: {'; '.join(f['labels'])}"
+              for (rid, m), (r, *_) in sorted(records.items())
+              for name, starts in (r.get("finer_grids") or {}).items() for f in starts if f.get("labels")]
+    repeats, unlisted = [], []
+    for (rid, m), entry in sorted(records.items()):
+        written = [e for e in events if e["event"] == "written" and e["model"] == m and rid in e["rows"]]
+        if not any(e.get("record_sha256") == entry[2] for e in written):
+            unlisted.append(f"{rid} [{column(m)}]")
+        if len({e.get("record_sha256") for e in written}) > 1:
+            repeats.append(dict(row=rid, column=column(m), used=entry[2],
+                                runs=[{k: e.get(k) for k in ("out", "time", "record_sha256", "repeat_of", "reason")}
+                                      for e in written]))
+    return dict(wall_only=bool(wall_only), held=held, ruled=applied, labels=labels, repeats=repeats,
+                not_in_run_list=unlisted,
+                records={f"{rid} [{column(m)}]": entry[2] for (rid, m), entry in sorted(records.items())})
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--records", required=True)
@@ -631,6 +776,8 @@ def main(argv=None):
     ap.add_argument("--free-root", default=str(ROOT), help="checkout holding the free-shear solver and its logs")
     ap.add_argument("--v1-root", default=str(ROOT), help="checkout holding version 1's solver and its log")
     ap.add_argument("--wall-only", action="store_true", help="free-shear rows stay \"not run\"; their logs are not read")
+    ap.add_argument("--rulings", default=str(RULINGS), help="the judge's rulings on held solves")
+    ap.add_argument("--ledger", default=str(ROOT / RUN_LIST), help="the run list; DIR/runs.jsonl beside the records is read too")
     ap.add_argument("-o", "--out", required=True)
     args = ap.parse_args(argv)
     try:
@@ -643,8 +790,12 @@ def main(argv=None):
         logs = read_logs(args.wall_root, free_root) if set(args.model) & set(MODELS) else {}
         if V1 in args.model:
             logs[V1] = read_v1_log(args.v1_root)
-        doc = build(records, args.model, rows, logs, args.wall_only)
-        notes = held_notes(held_rows(records)) + finer_notes(records)
+        rulings = read_rulings(args.rulings)
+        doc = build(records, args.model, rows, logs, args.wall_only, rulings)
+        _, still, applied = ruled(records, rulings)
+        events = read_runs([args.ledger, Path(args.records).parent / "runs.jsonl"])
+        sidecar = publish_notes(records, rows, args.model, args.wall_only, still, applied, events)
+        notes = held_notes(still) + finer_notes(records)
         if V1 in args.model:                                  # its column, split as SPEC section 9 asks
             tables = S.build(json.loads(json.dumps(doc)), rows)
             beside = beside_text(Path(args.v1_root) / V1_BESIDE, tables) + notes
@@ -656,6 +807,9 @@ def main(argv=None):
     tmp = Path(args.out + ".tmp")
     tmp.write_text(json.dumps(doc, indent=1, allow_nan=False) + "\n", encoding="utf-8")
     os.replace(tmp, args.out)
+    sidecar["answers_sha256"] = sha256_of(args.out)
+    sidecar["labels_and_grids"] = finer_notes(records)
+    Path(args.out + ".notes.json").write_text(json.dumps(sidecar, indent=1, allow_nan=False) + "\n", encoding="utf-8")
     print(f"wrote {args.out}: {len(doc['answers'])} answers, columns {', '.join(doc['columns'])}")
     if beside is not None:
         Path(args.out + ".beside.md").write_text(beside, encoding="utf-8")

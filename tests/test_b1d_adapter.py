@@ -15,6 +15,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests")]
 import b1d_adapter as A  # noqa: E402
+
+AT_COMMIT = A.at_commit
 import b1d_run_rows as R  # noqa: E402
 import b1d_score as S  # noqa: E402
 from test_b1d_score import at, start  # noqa: E402
@@ -29,6 +31,14 @@ FREE_ROOT = Path(os.environ.get("B1D_FREE_ROOT", ROOT))
 
 
 # ------------------------------------------------------------------------------------------------------ invented input
+
+@pytest.fixture(autouse=True)
+def invented_checkouts(monkeypatch):
+    """the invented roots are not git checkouts: take "the file at the named commit" to be the file there.  The test of
+    that rule itself uses a real one."""
+    monkeypatch.setattr(A, "at_commit",
+                        lambda root, commit, rel: hashlib.sha256((Path(root) / rel).read_bytes()).hexdigest())
+
 
 def raw(k, rid, value, **kw):
     t = start(k, rid, value, **kw)
@@ -75,7 +85,7 @@ def add_tags(root):
     for rel in [*A.WALL_LOGS.values(), *A.FREE_LOGS.values(),
                 *(f"validation/turbmom_b1d_sweep_{g}.log" for g in A.SWEEP_LOGS)]:
         free = "solver_free" in rel
-        files = [A.FREE_CODE] if free else [A.WALL_CODE]
+        files = list(A.FREE_TAG if free else A.WALL_TAG)
         if "compare" in rel or "sweep" in rel or "f5t" in rel:
             files.append(A.FREE_SECOND if free else A.WALL_SECOND)
         lines = (root / rel).read_text().split("\n")
@@ -125,9 +135,16 @@ def fake_root(path):
     return path
 
 
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
 def provenance(root, solver):
-    return dict(commit="0" * 40, script="invented",
-                source_sha256={f: hashlib.sha256((root / f).read_bytes()).hexdigest() for f in A.SOURCES[solver]})
+    return dict(commit="0" * 40, script="invented", source_sha256={f: sha(root / f) for f in A.SOURCES[solver]},
+                tool_sha256={f: sha(ROOT / f) for f in A.TOOLS})
+
+
+RUN = dict(start="invented", end="invented", machine="invented", attempt=1, out="invented")
 
 
 def make(tmp_path, changes=None, models=("sa",), drop=(), bare=False):
@@ -140,7 +157,7 @@ def make(tmp_path, changes=None, models=("sa",), drop=(), bare=False):
             if rid in drop:
                 continue
             solver = "free" if ROWS[rid]["family"] == "F7" else "wall"
-            rec = dict(format=A.RECORD_FORMAT, model=model, solver=solver, provenance=provenance(root, solver),
+            rec = dict(format=A.RECORD_FORMAT, model=model, solver=solver, provenance=provenance(root, solver), run=RUN,
                        rows={rid: (changes or {}).get(rid) or record_row(rid)})
             if not bare:
                 complete(rid, rec["rows"][rid])
@@ -726,6 +743,278 @@ def test_a_non_finite_correction_is_recorded_as_inf_and_held(tmp_path, monkeypat
     assert A.held_rows({(ANNULUS, "sa"): (out[ANNULUS], {})}) == {(ANNULUS, "sa"): {"main": float("inf")}}
 
 
+# ------------------------------------------------------------------------------------- machine faults are not statuses
+
+class CatchAll:
+    """the shape of the wall solver: `level` turns any Exception into a failed grid."""
+    def __init__(self, directory, broken=None, grids=(200, 400, 800)):
+        import numpy as np
+        calls = self.calls = []
+
+        def solve(su, model, n, mult=1.0, tol=1e-8, guess=None):
+            calls.append(n)
+            if broken and n in broken:
+                raise broken[n]
+            return dict(n=n, x=np.zeros(2))
+
+        self.solve = solve
+        R.save_solves(self, directory)
+        self.grids = grids
+
+    def run(self):
+        out = []
+        for n in self.grids:
+            try:
+                out.append(self.solve("su", "sa", n)["n"])
+            except Exception as exc:                        # noqa: BLE001  what the solvers do today
+                out.append(f"{type(exc).__name__}: {exc}")
+        return out
+
+
+@pytest.mark.parametrize("bad", [(0, 1, 2), (1,)])                     # every save, or one grid's only
+def test_a_full_disk_is_not_a_status(tmp_path, monkeypatch, bad):
+    real, saves = Path.write_bytes, []
+
+    def full(self, data):
+        if self.suffix != ".tmp":
+            return real(self, data)
+        saves.append(self)
+        if len(saves) - 1 in bad:
+            raise OSError(28, "No space left on device")
+        return real(self, data)
+
+    monkeypatch.setattr(Path, "write_bytes", full)
+    with pytest.raises(R.MachineFault, match="could not be saved.*No space left"):
+        CatchAll(tmp_path).run()
+
+
+@pytest.mark.parametrize("damaged", [slice(None), slice(1, 2)])       # every saved file, or one only
+def test_a_truncated_saved_solve_is_not_a_status_and_is_done_again(tmp_path, damaged):
+    assert CatchAll(tmp_path).run() == [200, 400, 800]
+    for f in sorted(tmp_path.glob("*.pkl"))[damaged]:
+        f.write_bytes(f.read_bytes()[:-7])
+    for _ in range(3):                                     # each run meets one damaged file, removes it and stops
+        with pytest.raises(R.MachineFault, match="damaged|unreadable"):
+            CatchAll(tmp_path).run()
+        if damaged == slice(1, 2):
+            break
+    again = CatchAll(tmp_path)
+    assert again.run() == [200, 400, 800] and again.calls          # the removed one is solved again
+
+
+@pytest.mark.parametrize("broken", [{200: MemoryError(), 400: MemoryError(), 800: MemoryError()},
+                                    {800: MemoryError()}, {400: OSError(5, "Input/output error")},
+                                    {400: RuntimeError("Not enough memory to factorise")}])
+def test_memory_and_disk_errors_in_a_solve_are_not_statuses(tmp_path, broken):
+    with pytest.raises(R.MachineFault):
+        CatchAll(tmp_path, broken).run()
+    assert not any(f.suffix == ".pkl" and b"Error" in f.read_bytes() for f in tmp_path.iterdir())
+
+
+def test_a_numerical_failure_is_still_the_solver_business(tmp_path):
+    run = CatchAll(tmp_path, {400: RuntimeError("Factor is exactly singular")})
+    assert run.run()[1] == "RuntimeError: Factor is exactly singular"
+
+
+@pytest.mark.parametrize("text", ["200 intervals: MemoryError: ", "OSError: [Errno 28] No space left on device"])
+def test_a_fault_a_solver_recorded_itself_stops_the_part(text):
+    rec = dict(solves=dict(main=dict(starts=[dict(start=1, iteration_converged=False, grid=25600, attempts=[text])])))
+    with pytest.raises(R.MachineFault, match="machine fault"):
+        R.refuse_faults(rec)
+    R.refuse_faults(dict(attempts=["800 intervals: iteration did not converge"]))
+
+
+# ------------------------------------------------------------------------------------- unfinished, correction, commit
+
+def test_a_failed_iteration_below_the_finest_grid_is_unfinished(tmp_path, capsys):
+    v = at(ANNULUS)
+    coarse = dict(start=2, iteration_converged=False, grid=400, attempts=["invented"])
+    root, out = make(tmp_path, {ANNULUS: record_row(ANNULUS, starts=[raw(1, ANNULUS, v), coarse])})
+    refused(tmp_path, root, out, "stops after a failed iteration on 400 intervals", capsys)
+
+
+@pytest.mark.parametrize("trace", [
+    dict(finer_grids={"main": [dict(start=k, grids=[200, 400], values=[1.0, None], labels=[]) for k in (1, 2)]}),
+    dict(finer_grids={"main": []})])
+def test_a_missing_correction_is_refused_whenever_something_converged(trace):
+    failed = [dict(start=k, iteration_converged=False, grid=25600, attempts=["tight"]) for k in (1, 2)]
+    rec = record_row(ANNULUS, starts=failed, newton_correction={"main": None}, **trace)
+    lacks = A.missing_labels(ROWS[ANNULUS], rec)
+    assert ("newton_correction of main" in lacks) == bool(trace["finer_grids"]["main"])
+    swept = [dict(t, ambient_sequence=[690.0]) for t in failed]
+    assert "newton_correction of main" in A.missing_labels(ROWS[ANNULUS], record_row(ANNULUS, starts=swept))
+
+
+def test_finer_grids_are_wanted_from_the_start_that_can_run():
+    starts = [raw(1, ANNULUS, at(ANNULUS)), dict(start=2, iteration_converged=True, ambient_sequence=[1.0, 2.0])]
+    rec = record_row(ANNULUS, starts=starts, newton_correction={"main": 1e-9})
+    assert "finer_grids of main" in A.missing_labels(ROWS[ANNULUS], rec)
+    rec["finer_grids"] = {"main": [dict(start=1, grids=[200, 400], values=[1.0, 1.0], labels=[])]}
+    assert A.missing_labels(ROWS[ANNULUS], rec) == ""
+
+
+def git(root, *args):
+    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@invalid", *args], cwd=root, check=True,
+                   capture_output=True)
+
+
+def test_a_source_that_differs_from_its_commit_is_refused(tmp_path):
+    (tmp_path / "f.py").write_text("one\n")
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", "f.py")
+    git(tmp_path, "commit", "-qm", "x")
+    assert R.committed(tmp_path, "f.py") == sha(tmp_path / "f.py") == AT_COMMIT(tmp_path, "HEAD", "f.py")
+    assert AT_COMMIT(tmp_path, "0" * 40, "f.py") is None
+    (tmp_path / "f.py").write_text("two\n")
+    with pytest.raises(RuntimeError, match="differs from the checkout's HEAD"):
+        R.committed(tmp_path, "f.py")
+
+
+def test_record_of_an_edited_adapter_or_another_commit_is_refused(tmp_path, capsys, monkeypatch):
+    root, out = make(tmp_path)
+    path = out / "sa_000.json"
+    good = path.read_text()
+    rec = json.loads(good)
+    rec["provenance"]["tool_sha256"]["tools/b1d_adapter.py"] = "0" * 64
+    path.write_text(json.dumps(rec))
+    refused(tmp_path, root, out, "tools/b1d_adapter.py is not the committed file", capsys)
+    path.write_text(good)
+    monkeypatch.setattr(A, "at_commit", lambda root, commit, rel: "other")
+    refused(tmp_path, root, out, "differs from the commit the record names", capsys)
+
+
+# ------------------------------------------------------------------------------- held rows: published, and released
+
+def publish(tmp_path, ans):
+    import b1d_publish as P
+    out = tmp_path / "scores.md"
+    assert P.main([str(ans), "-o", str(out)]) == 0
+    return out.read_text()
+
+
+def test_the_published_file_names_held_rows_above_the_tables(tmp_path):
+    jets = [r for r in SCORED if ROWS[r]["family"] == "F7"]
+    finer = dict(main=[dict(start=k, grids=[400, 3200], values=[1.0, None], labels=["finer grid failed"])
+                       for k in (1, 2)])
+    root, out = make(tmp_path, {F4[0]: record_row(F4[0], newton_correction={"main": 2e-5}),
+                                ANNULUS: record_row(ANNULUS, finer_grids=finer)}, drop=jets)
+    ans = tmp_path / "answers.json"
+    assert A.main(["--records", str(out), "--model", "sa", "--wall-root", str(root), "--wall-only", "-o",
+                   str(ans)]) == 0
+    text = publish(tmp_path, ans)
+    above = text[:text.index("\n# B1D scores")]
+    assert above.startswith("# B1D published scores (wall-bounded 1-D; wall rows only; partial: F4, F7 left out; "
+                            "1 rows held)")
+    assert f"- {F4[0]} [S-A]: **held**" in above and "correction main 2e-05" in above
+    assert sha(next(p for p in out.glob("*.json") if F4[0] in p.read_text())) in above
+    assert "F4 transpiration [S-A]: 1 rows held" in above
+    assert "F7 free shear [S-A]: 5 rows free shear not solved (wall rows alone)" in above
+    assert f"{ANNULUS} [S-A] main start 1: finer grid failed" in above and "NOT IN THE RUN LIST" in above
+    assert "## Every grid's value" in text
+    notes = Path(f"{ans}.notes.json")
+    ans.write_text(ans.read_text() + " ")
+    import b1d_publish as P
+    assert P.main([str(ans), "-o", str(tmp_path / "x.md")]) == 2 and notes.exists()
+
+
+def rulings(tmp_path, *entries):
+    path = tmp_path / "rulings.json"
+    path.write_text(json.dumps(dict(rulings=list(entries))))
+    return path
+
+
+@pytest.mark.parametrize("verdict, status", [("accept", "pass"), ("unconverged", "unconverged")])
+def test_a_held_row_is_released_by_a_ruling_about_its_record(tmp_path, verdict, status):
+    root, out = make(tmp_path, {F4[0]: record_row(F4[0], newton_correction={"main": 2e-5})})
+    record = next(p for p in out.glob("*.json") if F4[0] in p.read_text())
+    entry = dict(row=F4[0], model="sa", solve="main", record_sha256=sha(record), ruling=verdict,
+                 report="reports/turbmom_ops/judge/b1d_row_runner_audit.md")
+    ans = tmp_path / "answers.json"
+    argv = ["--records", str(out), "--model", "sa", "--wall-root", str(root), "--free-root", str(root), "-o", str(ans)]
+    assert A.main(argv + ["--rulings", str(rulings(tmp_path, entry))]) == 0
+    result = S.build(S.read_answers(ans), ROWS)
+    assert row_of(result, F4[0])["status"] == status
+    text = publish(tmp_path, ans)
+    assert f"main: {verdict} (correction 2e-05" in text and "## Held rows: 0" in text
+
+
+@pytest.mark.parametrize("change, why", [
+    (dict(record_sha256="0" * 64), "about another record"), (dict(solve="rough"), "not held"),
+    (dict(ruling="maybe"), "accept or unconverged"), (dict(report="no/such.md"), "not in the repository")])
+def test_a_ruling_that_does_not_fit_is_refused(tmp_path, capsys, change, why):
+    root, out = make(tmp_path, {F4[0]: record_row(F4[0], newton_correction={"main": 2e-5})})
+    record = next(p for p in out.glob("*.json") if F4[0] in p.read_text())
+    entry = dict(row=F4[0], model="sa", solve="main", record_sha256=sha(record), ruling="accept",
+                 report="reports/turbmom_ops/judge/b1d_row_runner_audit.md")
+    entry.update(change)
+    ans = tmp_path / "answers.json"
+    assert A.main(["--records", str(out), "--model", "sa", "--wall-root", str(root), "--free-root", str(root),
+                   "--rulings", str(rulings(tmp_path, entry)), "-o", str(ans)]) == 2 and not ans.exists()
+    assert why in capsys.readouterr().err
+
+
+def test_answers_carry_the_hash_of_each_record(tmp_path):
+    root, out = make(tmp_path)
+    code, ans = run(tmp_path, root, out)
+    answers = json.loads(ans.read_text())["answers"]
+    assert code == 0 and {a["provenance"]["script"].split("record sha256:")[1] for a in answers} \
+        == {sha(p) for p in out.glob("*.json")}
+
+
+# ------------------------------------------------------------------------------------------- the run list, one solve
+
+def part_args(tmp_path, out, **kw):
+    return type("A", (), dict(v1=False, wall_root="x", free_root="x", out=str(tmp_path / out),
+                              ledger=str(tmp_path / "runs.jsonl"), **kw))
+
+
+def test_a_row_is_not_solved_twice_without_naming_the_first_run(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "part_rows", lambda *a: [ANNULUS])
+    monkeypatch.setattr(R, "provenance", lambda root, solver: dict(source_sha256={}))
+    monkeypatch.setattr(R, "wall_part", lambda *a, **k: {ANNULUS: record_row(ANNULUS)})
+    R.run_part(part_args(tmp_path, "a"), "wall", "sa", 0)
+    first = R.out_id(tmp_path / "a")
+    rec = json.loads(R.part_path(tmp_path / "a", "sa", "wall", 0).read_text())
+    assert rec["run"]["attempt"] == 1 and rec["run"]["out"] == first and rec["run"]["machine"]
+    for args in (part_args(tmp_path, "b"), part_args(tmp_path, "b", repeat_of="nope", reason="x"),
+                 part_args(tmp_path, "b", repeat_of=first, reason=" ")):
+        with pytest.raises(SystemExit, match="was solved before"):
+            R.run_part(args, "wall", "sa", 0)
+    R.part_path(tmp_path / "a", "sa", "wall", 0).unlink()                 # a deleted record counts as solved too
+    with pytest.raises(SystemExit, match="was solved before"):
+        R.run_part(part_args(tmp_path, "a"), "wall", "sa", 0)
+    R.run_part(part_args(tmp_path, "b", repeat_of=first, reason="invented reason"), "wall", "sa", 0)
+    events = A.read_runs([tmp_path / "runs.jsonl"])
+    assert [e["event"] for e in events] == ["start", "written", "start", "written"]
+    assert events[-1]["repeat_of"] == first and events[-1]["reason"] == "invented reason"
+    entry = (record_row(ANNULUS), {}, events[-1]["record_sha256"])
+    notes = A.publish_notes({(ANNULUS, "sa"): entry}, ROWS, ["sa"], False, {}, [], events)
+    assert len(notes["repeats"][0]["runs"]) == 2 and not notes["not_in_run_list"]
+
+
+def test_a_failed_part_is_listed_and_can_be_done_again_without_deleting_a_log(tmp_path, monkeypatch):
+    monkeypatch.setattr(R, "part_rows", lambda *a: [ANNULUS])
+    monkeypatch.setattr(R, "provenance", lambda root, solver: dict(source_sha256={}))
+
+    def broken(*a, **k):
+        raise R.MachineFault("invented fault")
+
+    monkeypatch.setattr(R, "wall_part", broken)
+    with pytest.raises(R.MachineFault):
+        R.run_part(part_args(tmp_path, "a"), "wall", "sa", 0)
+    assert not R.part_path(tmp_path / "a", "sa", "wall", 0).exists()
+    monkeypatch.setattr(R, "wall_part", lambda *a, **k: {ANNULUS: record_row(ANNULUS)})
+    R.run_part(part_args(tmp_path, "a"), "wall", "sa", 0)
+    events = A.read_runs([tmp_path / "runs.jsonl"])
+    assert [(e["event"], e["attempt"]) for e in events] == [("start", 1), ("failed", 1), ("start", 2), ("written", 2)]
+    monkeypatch.setattr(R, "shard_parts", lambda args, k, n: [("sa", "wall", 1)])
+    args = type("A", (), dict(jobs=4, wall_only=True, v1=False))
+    (tmp_path / "shard1of4-wall.log").write_text("x\nDONE exit 1\n")
+    assert R.shard_log(args, tmp_path, 1)[1].name == "shard1of4-wall.a2.log"
+    args.wall_only = False                                      # the free parts are not hidden behind a wall-only log
+    assert R.shard_log(args, tmp_path, 1)[1].name == "shard1of4.log"
+
+
 # ------------------------------------------------------------------------------- the real solvers, verification cases
 
 def has(root, name):
@@ -774,6 +1063,47 @@ def test_wall_solver_records_are_readable_and_repeat_bit_for_bit(tmp_path, case,
     assert sorted((tmp_path / "s").glob("*.pkl")) == files
 
 
+FAULTS = """
+import sys, json, pickle
+from pathlib import Path
+sys.path.insert(0, 'tools')
+import b1d_run_rows as R
+b1d = R.load(sys.argv[1], 'b1d')
+case = json.loads((Path(sys.argv[1]) / 'reports/turbmom_ops/b1d/solver_cases.json').read_text())['cases']['channel']
+fault, saved = sys.argv[2], Path(sys.argv[3])
+real, write = b1d.solve, Path.write_bytes
+if fault.startswith('memory'):
+    def solve(su, model, n, *a, **k):
+        if fault == 'memory' or n == 800:
+            raise MemoryError()
+        return real(su, model, n, *a, **k)
+    b1d.solve = solve
+if fault == 'disk':
+    def full(self, data):
+        raise OSError(28, 'No space left on device')
+    Path.write_bytes = full
+R.save_solves(b1d, saved)
+try:
+    r = b1d.records(case, 'sa', 1.0, {'Ub_plus': lambda v: 1e-3 * abs(v)}, finer={})
+    print('record', r['Ub_plus']['main']['iteration_converged'])
+except R.MachineFault as exc:
+    print('fault', str(exc)[:80])
+"""
+
+
+@pytest.mark.skipif(not has(WALL_ROOT, "b1d.py"), reason="wall solver not checked out")
+def test_the_real_wall_solver_lets_every_fault_through(tmp_path):
+    def play(fault):
+        return subprocess.run([sys.executable, "-c", FAULTS, str(WALL_ROOT), fault, str(tmp_path / "s")], cwd=ROOT,
+                              capture_output=True, text=True, check=True, timeout=600).stdout.split()[:2]
+
+    assert play("disk")[0] == "fault" and play("memory")[0] == "fault" and play("memory800")[0] == "fault"
+    assert play("none") == ["record", "True"]
+    for f in (tmp_path / "s").glob("*.pkl"):
+        f.write_bytes(f.read_bytes()[:-9])
+    assert play("none")[0] == "fault"
+
+
 @pytest.mark.skipif(not has(FREE_ROOT, "b1d_free.py"), reason="free-shear solver not checked out")
 def test_free_solver_record_agrees_with_the_solver_own_status(tmp_path):
     a = verification(tmp_path / "a.json", "free", "mixing_r03", "sa")
@@ -804,7 +1134,7 @@ def test_committed_logs_are_read_for_every_flow_and_model(tmp_path):
     for sub in ("wall", "free"):
         for rel in [*(A.WALL_LOGS.values() if sub == "wall" else A.FREE_LOGS.values()),
                     *(f"validation/turbmom_b1d_sweep_{g}.log" for g in A.SWEEP_LOGS if sub == "wall")]:
-            files = [A.WALL_CODE, A.WALL_SECOND] if sub == "wall" else [A.FREE_CODE, A.FREE_SECOND]
+            files = [*A.WALL_TAG, A.WALL_SECOND] if sub == "wall" else [*A.FREE_TAG, A.FREE_SECOND]
             lines = (tmp_path / sub / rel).read_text().split("\n")
             lines[0] = lines[0].split(" [solver ")[0] + tag(tmp_path / sub, *files)
             (tmp_path / sub / rel).write_text("\n".join(lines))

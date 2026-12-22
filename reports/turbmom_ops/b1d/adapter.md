@@ -5,8 +5,14 @@ No benchmark row has been solved with these tools. Not judged.
 ```
 python tools/b1d_run_rows.py start --out DIR --wall-root R1 --free-root R2 --run-rows     # solves the rows
 python tools/b1d_adapter.py --records DIR/records --model sa kw sst --wall-root R1 --free-root R2 -o answers.json
-python tools/b1d_score.py answers.json --md tables.md --json tables.json
+python tools/b1d_publish.py answers.json -o scores.md        # the only file that is ever quoted
 ```
+
+**Quote only `scores.md`.** `tools/b1d_publish.py` runs the frozen scorer unchanged and puts in front of its tables the
+held rows with their corrections, why each missing family is missing, the partial and wall-only labels, released rows,
+rows solved more than once and the finer-grid labels; every grid's value follows the tables. The scorer's own output, the
+`.beside.md` and the `.notes.json` are never quoted. The publish step refuses notes that are not about that
+`answers.json`.
 
 `R1`, `R2`: checkouts of the wall-flow and free-shear solver branches (the repository itself once both are merged). The
 row files are always this checkout's.
@@ -20,17 +26,33 @@ is unchanged byte for byte.
 
 `tools/b1d_run_rows.py`: S-A, k-omega 2006, SST; 95 cases (82 wall-bounded, 6 transitional, 7 free shear, the two
 reported rows included) by 3 models, 285 parts. `start` launches at most 4 processes through `tools/run_resumable.sh`,
-one thread each. A part's record is written whole or not at all and is not solved again, so a resumed run ends with the
-same files. A part that was interrupted starts again from nothing. A part that fails leaves no record and its shard ends
-"exit 1", which `run_resumable.sh` does not retry: read the shard's log, then delete it and `start` again. Every command
-that solves rows needs `--run-rows`.
+one thread each. A part's record is written whole or not at all and is not solved again. A part that fails leaves no
+record and its shard ends "exit 1": read the shard's log; the same `start` command then launches that shard again under a
+new log name (`....a2.log`). No log is deleted or overwritten. Every command that solves rows needs `--run-rows`.
+
+**Sources.** A part is solved only if the solver's files, the row map, the runner and the adapter are those of their
+checkout's HEAD commit; their hashes are in the record, and the adapter refuses a record whose files differ from the ones
+it reads or from the commit named.
+
+**Run list.** Every record carries start and end time, machine (processor and a hash of the host name) and attempt
+number. Each start, end and failure is appended to `DIR/runs.jsonl` and to `reports/turbmom_ops/b1d/runs.jsonl`, which is
+committed with the results. Rows the list shows as solved under another `--out` (or whose record was deleted) are solved
+again only with `--repeat-of <that run's id> --reason "..."`, and the published file then shows both. The answers carry
+each record's hash.
+
+**Machine faults (SPEC section 4).** A full disk, an I/O error, a memory error or a damaged saved solve ends the part
+with `MachineFault`: no record, so the solve is "not run" until the part is done again (a damaged saved file is removed).
+The runner also refuses a part in whose record a solver noted such an error as a failed solve. An `OSError` or
+`MemoryError` that a solver catches outside `solve` and records without naming it would not be seen: both solver
+sessions are changing their catch-all.
 
 **Wall rows alone.** `start --wall-only`, then the adapter with `--wall-only`: free-shear rows read "not run", their logs
 are not read, and free-shear records in the directory are refused.
 
 **Saved solves.** Every solve of the wall solver is kept in `DIR/solves/` as it finishes (a wrapper round the solver's
 `solve`; the solver is unchanged), so a part cut off by a restart repeats none of them. They are deleted once the part's
-record is written. A changed solver source starts a new directory. Free-shear parts are saved whole only.
+record is written. A changed solver source starts a new directory. Each saved file carries its own hash. Free-shear
+parts are saved whole only.
 
 **Curved-channel SST.** With `--jobs` above 1 the last shard takes SST on the curved channel and nothing else, so all
 other parts finish without it. With one process these parts come last.
@@ -42,18 +64,19 @@ one processor class: some results here differ by machine class (`../nightly_drif
 
 ## Wall-only run: the commands
 
-**Do not start until** (a) the judge has ruled on the runner and adapter, and (b) one commit of
-`claude/b1d-solver-1d` gives `newton_correction` and tags its logs. At `2064aae` it does neither. Both checks below must
-print something; if either prints nothing, stop.
+**Do not start until** (a) the judge's difference check has passed the runner and adapter, and (b) one commit of
+`claude/b1d-solver-1d` gives `newton_correction`, tags its logs as above and goes on past a failed check solve (SPEC
+section 4 step 3). At `2064aae` it does none of these. Both checks below must print something; if either prints nothing,
+stop.
 
 Two machines, each with at least 4 free cores. Choose the two commits once and use the same ones on both machines, and
-the same processor class. `RUNNER` is the commit the ruling names (at present `b714afd`); `SOLVER` is the solver commit
+the same processor class. `RUNNER` is the commit the judge's difference check names; `SOLVER` is the solver commit
 of (b).
 
 **On every machine** (from a clone of the repository; both values are filled in by whoever starts the first machine):
 
 ```
-RUNNER=b714afd                      # or the commit the judge's ruling names
+RUNNER=<full hash of the runner commit the judge passed>
 SOLVER=<full hash of the solver commit>   # git rev-parse origin/claude/b1d-solver-1d, once (a) and (b) hold
 git fetch origin claude/b1d-row-runner claude/b1d-solver-1d
 git checkout --detach $RUNNER
@@ -61,7 +84,7 @@ git worktree add --detach ../b1d-wall $SOLVER
 python3 -m pip install -q -r requirements-turbmom.txt
 
 grep -n "newton_correction" ../b1d-wall/src/turbmom/b1d_rows_map.py                  # check 1
-head -1 ../b1d-wall/validation/turbmom_b1d_solver_mms.log | grep "\[solver "           # check 2
+head -1 ../b1d-wall/validation/turbmom_b1d_solver_mms.log | grep "b1d_rows_map.py sha256:"   # check 2
 ```
 
 **Machine 1:**
@@ -78,21 +101,25 @@ python3 tools/b1d_run_rows.py start --wall-only --machine 2/2 --jobs 4 --out ../
 
 - **Progress:** `tail -n 3 ../b1d-run/m1/shard*.log` (on machine 2, `m2`). A shard is finished when its log ends
   `DONE exit 0`. `DONE exit 1`: a part failed; the lines above say which and why.
-- **After a restart or a stopped machine:** run the same `start` command again. It answers `alive`, `resume` or
-  `finished` for each shard and repeats no finished solve.
+- **After a restart, a stopped machine or a failed part:** run the same `start` command again. It answers `alive`,
+  `resume`, `fresh` or `finished` for each shard and repeats no finished solve.
+- **Note the run id** that `start` prints first.
 - **The fourth shard** holds the curved-channel SST cases, whose run time has no known bound. Shards 1 to 3 finish
   without it.
 
-**Put together, on one machine** (first copy `../b1d-run/m2/records` from machine 2 to the same path there):
+**Put together, on one machine** (first copy `../b1d-run/m2/records` and `../b1d-run/m2/runs.jsonl` from machine 2 to the
+same paths there):
 
 ```
 python3 tools/b1d_run_rows.py merge --out ../b1d-run/all ../b1d-run/m1 ../b1d-run/m2
 python3 tools/b1d_adapter.py --records ../b1d-run/all/records --model sa kw sst --wall-only --wall-root ../b1d-wall -o ../b1d-run/answers.json
-python3 tools/b1d_score.py ../b1d-run/answers.json --md ../b1d-run/tables.md --json ../b1d-run/tables.json
+python3 tools/b1d_publish.py ../b1d-run/answers.json -o ../b1d-run/scores.md
 ```
 
-The adapter wants every wall row of each model named. While the fourth shards still run, use `--model sa kw`. Held rows
-are listed in `answers.json.beside.md`.
+Commit with the results: `reports/turbmom_ops/b1d/runs.jsonl`, the records, `answers.json`, its notes file and
+`scores.md`.
+
+The adapter wants every wall row of each model named. While the fourth shards still run, use `--model sa kw`.
 
 ## Run time (estimate, not measured on any row)
 
@@ -134,26 +161,31 @@ stops there); it is "unconverged" anyway.
 
 `tools/b1d_adapter.py` stops, and writes nothing, on: a scored row without a record; two records for one row; an unknown
 or malformed record; a record solved with another input, centre or band than the frozen row has, or with other solver
-sources than those in `R1`/`R2`; an unfinished procedure; a solver status that differs from the scorer's reading of the
+sources than those in `R1`/`R2`; an unfinished procedure (any "iteration_converged: false" below 25600 intervals
+included: SPEC section 4 step 3); a solver status that differs from the scorer's reading of the
 numbers; a missing, cut or unreadable log; answers the frozen scorer refuses. For the reference models it also refuses:
-a wall record without `finer_grids` for each solve (and for the difference on Delta U+ rows), unless a start cannot
-run; a curved record with neither `gap_mean` nor `gap_mean_failed`; a free-shear record without residuals, solver
+a wall record without `finer_grids` for each start that can run (and for the difference on Delta U+ rows); a curved record with neither `gap_mean` nor `gap_mean_failed`; a free-shear record without residuals, solver
 status, or finer grids for an accepted start.
 
-**Held rows.** A wall record gives `newton_correction`, per solve the largest unclipped Newton correction of its
-converged solves (both starts, the accepted pair, tighter tolerance, doubled domain, sink ambient members, finer
-grids; non-finite is written "inf"; form agreed with the wall-solver session); a missing value is refused. A row above 1e-5 (reference models) is **held**: neither pass nor fail
-until the judge has read it. The frozen scorer has no such status, so the adapter leaves the row out of the answers (the
-tables show "not run" and withhold its family) and lists it as held in the `.beside.md`. For free shear the solver's own
-criterion applies: the runner refuses a "converged" solve whose scaled residual or Newton step does not meet it.
-**The wall solver does not give `newton_correction` yet** (`2064aae`), so the runner writes no wall record until it
-does.
+**Held rows.** A wall record gives `newton_correction`, per solve the largest undamped, unclipped Newton correction of
+its converged solves (form agreed with the wall-solver session; non-finite is written "inf"). Missing or null is refused
+whenever anything in the record shows a converged solve. A row above 1e-5 is **held**: neither passed nor failed. The
+frozen scorer has no such word, so the adapter leaves the row out of the answers and the published file names it.
 
-**Every solver log must say which code made it.** Line 1 ends
-`[solver src/turbmom/<file>.py sha256:<64 hex>; ...]` (sha256 of the file's bytes). Required: wall logs `b1d.py`, with
-`b1d_second.py` too for f5t, compare and sweeps; free-shear logs `b1d_free.py`, with `b1d_second_free.py` for compare.
-A missing tag or a file that differs from the checkout's is refused. **The committed logs carry no tag yet**, so the
-adapter refuses them until the solver sessions add it.
+**Release.** `reports/turbmom_ops/b1d/held_rulings.json` holds the judge's rulings, one per held solve:
+
+```
+{"rulings": [{"row": "...", "model": "sa", "solve": "main", "record_sha256": "...",
+              "ruling": "accept", "report": "reports/turbmom_ops/judge/<report>.md"}]}
+```
+
+"accept" scores the recorded value; "unconverged" makes the solve's starts unconverged. A ruling whose hash is not that
+of the record, about a solve that is not held, or naming a report that is not in the repository is refused. A row stays
+held until every held solve of it has a ruling. No code is edited to release a row.
+
+**Free shear** has no held state: the solver's own criterion applies and the runner refuses a "converged" solve whose
+scaled residual or Newton step does not meet it. **The wall solver does not give `newton_correction` yet** (`2064aae`),
+so the runner writes no wall record until it does.
 
 | Field of the answers | Where it comes from |
 |---|---|
@@ -172,17 +204,12 @@ only; its compare case is "not settled"). Free shear: S-A all pass; **manufactur
 and for SST on the plane wake**, so those rows will be "not run" and F7 does not enter a headline that shows k-omega or
 SST. Single-code: k-omega on the round wake (a reported row).
 
-## Where a record can still be short of SPEC section 4
+## Unfinished starts
 
-"An iteration that fails on a coarser grid does not end the sequence." The grid doubling now does this in both solvers,
-so a runner's record is no longer "unfinished" (the check stays, for a grid chain that stops below 25600). A failure
-**outside the grid doubling** still ends the start as "unconverged" with its coarse grid; whether SPEC's sentence covers
-these is for the judge:
-
-- free shear: the level-0 solve or domain (400 intervals), any ambient level (400), a doubled domain (800 to 6400), the
-  solve at the tighter tolerance (the accepted grid);
-- wall: the solve at the tighter tolerance and the sink flow's doubled domain (both on the accepted pair's grid or
-  twice it).
+SPEC section 4 step 3 now says a check solve that fails to iterate gives no accepted pair and the doubling goes on. So no
+start may end "unconverged" for a failed iteration below 25600 intervals: the runner writes no record of one and the
+adapter refuses it. The solvers at `2064aae` and `83867c2` still end such a start at the coarse grid, in the level-0,
+ambient, domain and tighter-tolerance solves; those parts fail until the solvers change.
 
 ## Assumptions about the solvers
 
@@ -214,7 +241,11 @@ Logs:
 - SPEC side columns the solvers do not produce: rotation/curvature correction (F3), Wilcox's transpiration condition
   (F4), ambient sensitivity, profile errors. The tables print "none given".
 - An inertial-frame solve that does not converge is left out, printed as "none given".
-- The answers carry only `commit` and `script` as provenance; source hashes are checked by the adapter and stay in the
-  records. The runner's own source is not hashed: run every machine from one commit.
+- The run list is as good as the clones that hold it: a machine whose list is not copied back, or an edited list, hides a
+  repeat. The published file names every record that is not in the list.
+- A free-shear start that fails a level-0, ambient or domain solve on its base grid, or whose tighter solve fails, is
+  refused as unfinished until the solver goes on as SPEC section 4 step 3 now says (`83867c2` does not yet).
+- The manufactured check of free shear is read from `mms`, `mms_limiters` and `mms2`, not from the newer `mms3` re-run
+  (`83867c2`), which also has failing lines; it passes the mixing layer for k-omega where the older logs fail it.
 - No row has gone through the runner. The solver tests use verification cases and are skipped in CI until the solvers
   are on the branch.
