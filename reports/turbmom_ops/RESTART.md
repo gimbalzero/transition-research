@@ -18,14 +18,13 @@ Last rewritten 2026-12-22.
   audit upheld with limits. The accidental run agrees exactly. Open: the Corenflos Couette-type target, which contradicts the
   Couette rows (changing a target or limit is the owner's decision). Next: SST on the wall flows, then free shear.
 - **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
-  limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); two adapter faults are being fixed. Not merged: CI on
-  main comes first. Branch `claude/b1d-version1-statement`.
-- **CI on main** has had no green run since 2026-12-15 (reports/turbmom_ops/nightly_drift.md, last section). Fixed on 2026-12-22: a script over the
-  time limit, a source-tree hash compared as a result, and stress-model points that depended on the processor. Solvers are merged after a green run.
-- **Scoring script: FROZEN WITH LIMITS** (4979057, [b1d/scoring.md](b1d/scoring.md)). **Row runner, adapter and publish step: UPHELD WITH LIMITS**
-  at cb1f605 ([difference check](judge/b1d_row_runner_diffcheck.md)), branch `claude/b1d-row-runner`. Before the first scored run, the
-  report's list "to show with the real solvers" (items 1 to 7 for the wall flows) is run off-row. Wall rows alone: at least 5.1
-  core-hours, of which SST in the curved channel 4.2 or more.
+  limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); its later changes (883c1cc8, Newton-correction measure) are being read
+  by the judge. Branch `claude/b1d-version1-statement`. Scored on 117 rows only after SST's scores are judged.
+- **CI on main** had its first full green run since 2026-12-15 on 2026-12-22 (51026929894). The run, the runner and the wall solver are on
+  `claude/upbeat-ptolemy-prz23u`, not on main: they are merged when the wall solver's last supporting logs (sinkfloor, status, residual, curved
+  grid) are remade, because CI would replay the old ones and fail.
+- **Can all targets be met at once?** A data-only check of the targets against each other is under way (`claude/b1d-target-consistency`).
+- **SST** (wall flows) waits for those supporting logs, the curved grid log above all; estimated at least 4.7 core-hours, most of it in the curved channel.
 - **Everything else is paused** by the owner.
 
 ## Mandate, 2026-12-22 about 04:05 UTC, for 24 hours (owner)
