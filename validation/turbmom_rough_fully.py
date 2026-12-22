@@ -24,7 +24,7 @@ print("sand law minus fully rough line at k_s+ 80, 100: "
       + ", ".join(f"{R.sand(k, B0) - line(8.5)(k, B0):+.4f}" for k in (80.0, 100.0)))
 print("one rough, one smooth wall, Re_* 5000: tau_rough/tau_smooth-wall, Bs 8.5 (8.7, 8.3); two grids")
 for ks in (0.02, 0.04):
-    run = lambda bs, n: R.solve(dict(flow="two_walls", Re_star=5000, ks=(ks, 0.0)), n, law=line(bs))[0]["tau_ratio"]
+    run = lambda bs, n: R.solve(dict(flow="two_walls", Re_star=5000, ks=(ks, 0.0)), n, law=line(bs), form="shift")[0]["tau_ratio"]
     print(f"k_s/h {ks}: {run(8.5, 3200):.4f} ({run(8.7, 3200):.4f}, {run(8.3, 3200):.4f})  grid {run(8.5, 1600) - run(8.5, 3200):+.1e}")
 
 print("the same ratio if the rule's centre-line velocity is off by e (in u_tau) on both sides, or on the smooth side only")
@@ -36,7 +36,7 @@ def ratio(ks, e_rough=0.0, e_smooth=0.0, Re=5000.0):
     def centre(h, k, e):
         u = math.sqrt(h)
         case = dict(flow="rough_channel", Re_tau=h * u * Re, ks=k / h, row_flow="rough_wall")
-        return u * (R.solve(case, 1600)[0]["Uc_plus"] + e)
+        return u * (R.solve(case, 1600, form="shift")[0]["Uc_plus"] + e)
     h = brentq(lambda x: centre(x, ks, e_rough) - centre(2.0 - x, 0.0, e_smooth), 0.5, 1.9, xtol=1e-12)
     return h / (2.0 - h)
 

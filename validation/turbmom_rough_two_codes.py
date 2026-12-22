@@ -21,7 +21,7 @@ for line in text.splitlines():
 for which, law in (("sand", R.sand), ("fully rough", R.fully_rough)):
     worst, count = 0.0, 0
     for i, second in sets[which].items():
-        first = R.solve(dict(CASES[i - 1], row_flow="rough_wall"), 6400, law=law)[0]
+        first = R.solve(dict(CASES[i - 1], row_flow="rough_wall"), 6400, law=law, form="shift")[0]
         for q, v in second.items():
             count += 1
             worst = max(worst, abs(first[q] / v - 1))

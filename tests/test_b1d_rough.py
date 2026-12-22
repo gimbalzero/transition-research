@@ -85,3 +85,31 @@ def test_a_rough_wall_not_declared_fully_rough_is_refused(ks, flag):
         R.solve(dict(flow="rough_channel", Re_tau=500, ks=ks, **flag), 400)
     with pytest.raises(R.NoForm):
         R.roughness_function(dict(flow="rough_channel", Re_tau=500, ks=ks, **flag), 400)
+
+
+@pytest.mark.parametrize("k_plus", [100.0, 1000.0])
+def test_origin_form_has_the_log_law_from_the_zero_plane(k_plus):
+    """constant stress: U_r = U0(y) - U0(delta) above delta, so the input is lost nowhere (D90 revision 2)."""
+    top = 1e5
+    g = V.Grid(6400, 60.0 / top)
+    d, S, _, span = R.layer(g, top, lambda y: np.ones_like(y), 1.0, 1.0, k_plus)
+    assert d[0] == pytest.approx(R.shift(k_plus)) and span == pytest.approx(top - d[0])
+    y = np.array([0.01, 0.1, 1.0]) * top
+    lost = np.interp(y, Y, U) - np.interp(y, d, g.cumulative(S, span))
+    assert lost == pytest.approx(np.full(3, R.fully_rough(k_plus, B0)), abs=2e-3)
+
+
+def test_zero_shift_gives_the_smooth_nodes_through_the_same_formula():
+    """a wall with k_s > 0 whose law gives delta = 0 goes through the rough branch and still is version 1, bit for bit."""
+    g = V.Grid(400, 0.1)
+    args = (g, 1.0, lambda d: 1 - d, 1.0, 1 / 700)
+    *mine, span = R.layer(*args, 1e-3, law=lambda k, B: 0.0)
+    assert span == 1.0
+    for a, b in zip(mine, V.region_shear(*args)):
+        assert np.array_equal(a, b)
+
+
+def test_origin_form_in_a_channel_is_the_smooth_profile_less_a_constant():
+    case = dict(flow="rough_channel", Re_tau=800, ks=0.15, row_flow="rough_wall")
+    d = [R.solve(dict(case, ks=0.0), 6400)[0][q] - R.solve(case, 6400)[0][q] for q in ("Uc_plus", "Uband_plus")]
+    assert d[0] == pytest.approx(d[1], abs=2e-5)

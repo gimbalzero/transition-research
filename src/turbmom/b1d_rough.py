@@ -1,7 +1,8 @@
 """Rough walls for our rule on the 1-D benchmark: an option beside version 1 (src/turbmom/b1d_v1.py, frozen, unchanged).
 
-Equations: reports/turbmom_ops/b1d/rough_equations.md.  The wall distance d of a rough wall becomes d + delta in the
-length and in the damping, with U0+(delta+) = Delta U+(k_s+), U0 the rule's own smooth constant-stress profile.
+Equations: reports/turbmom_ops/b1d/rough_equations.md.  Default form "origin" (D90 revision 2, section 5 there): the length is the
+smooth one and U equals the wall's speed from the zero plane up to d = delta, with U0+(delta+) = Delta U+(k_s+), U0 the rule's own
+smooth constant-stress profile.  Form "shift" (revision 1): d + delta in the length and in the damping.
 Only fully rough walls have a form; the transition between smooth and fully rough has none yet.
 A wall with k_s = 0 takes version 1's own function, and a case without roughness goes to b1d_v1.solve, so the smooth
 results are bit-identical.  Nothing here reads a row's centre or band.
@@ -19,6 +20,7 @@ BS = 8.5                                               # fully rough intercept: 
 K_ROUGH = 90.0                                         # k_s+ from which sand is fully rough (Ligrani & Moffat's fit)
 LAYER_TOP, LAYER_N = 1e8, 400_000                      # the canonical layer's table (numerics only)
 MID_GAP = 0.5
+FORMS = ("origin", "shift")
 ROW_FLOW = "rough_wall"                                # the row class that declares a wall fully rough
 
 
@@ -68,45 +70,57 @@ def shift(k_plus, law=fully_rough):
     return float(np.interp(dU, U, y)) if dU else 0.0
 
 
-def region(grid, depth, tau_of_d, tau_w, nu, ks=0.0, ratio_of_d=None, law=fully_rough):
-    """(d, S, nu_t) at the nodes of one wall region, as b1d_v1.region_shear; ks in the units of depth."""
+def layer(grid, depth, tau_of_d, tau_w, nu, ks=0.0, ratio_of_d=None, law=fully_rough, form="origin"):
+    """(d, S, nu_t, span) at the nodes of one wall region, as b1d_v1.region_shear; ks in the units of depth.  span is the depth
+    the nodes cover: integrals over the region take it in place of depth.
+    form "origin" (D90 revision 2): the smooth length, and U = the wall's speed from the zero plane up to d = delta.
+    form "shift" (D90 revision 1): d + delta in the length and in the damping."""
+    if form not in FORMS:
+        raise ValueError(form)
     if not ks:
-        return V.region_shear(grid, depth, tau_of_d, tau_w, nu, ratio_of_d)
-    d = grid.s * depth
-    tau = tau_of_d(d)
+        return *V.region_shear(grid, depth, tau_of_d, tau_w, nu, ratio_of_d), depth
     ut = math.sqrt(max(abs(tau_w), 1e-300))
     delta = shift(ks * ut / nu, law) * nu / ut
+    start, moved = (delta, 0.0) if form == "origin" else (0.0, delta)
+    span = max(depth - start, 0.0)
+    d = start + grid.s * span
+    tau = tau_of_d(d)
     ratio = 1.0 if ratio_of_d is None else ratio_of_d(d)
-    l = V.length(d + delta, (d + delta) * ut / nu, np.abs(tau) / max(abs(tau_w), 1e-300), ratio)
+    l = V.length(d + moved, (d + moved) * ut / nu, np.abs(tau) / max(abs(tau_w), 1e-300), ratio)
     S = V.shear(tau, nu, l * l)
-    return d, S, l * l * np.abs(S)
+    return d, S, l * l * np.abs(S), span
+
+
+def region(grid, depth, tau_of_d, tau_w, nu, ks=0.0, ratio_of_d=None, law=fully_rough):
+    """(d, S, nu_t) of the shift form, whose nodes cover the whole depth."""
+    return layer(grid, depth, tau_of_d, tau_w, nu, ks, ratio_of_d, law, "shift")[:3]
 
 
 def _pair(ks):
     return (float(ks[0]), float(ks[1])) if np.ndim(ks) else (float(ks), float(ks))
 
 
-def channel(case, n, law=fully_rough):
+def channel(case, n, law=fully_rough, form="origin"):
     """both walls alike, u_tau = h = 1.  Bulk, centre-line and 0.2-0.3 band velocities."""
     nu = 1.0 / case["Re_tau"]
     g = V._one_wall(n, nu, 1.0)
-    d, S, nt = region(g, 1.0, lambda y: 1 - y, 1.0, nu, case.get("ks", 0.0), law=law)
-    U = g.cumulative(S, 1.0)
+    d, S, nt, span = layer(g, 1.0, lambda y: 1 - y, 1.0, nu, case.get("ks", 0.0), law=law, form=form)
+    U = g.cumulative(S, span)                          # zero at the first node; np.interp keeps it there below
     y = np.linspace(0.2, 0.3, 2001)
-    return {"Ub_plus": g.integral(S * (1 - d), 1.0), "Uc_plus": g.integral(S, 1.0),
+    return {"Ub_plus": g.integral(S * (1 - d), span), "Uc_plus": g.integral(S, span),
             "Uband_plus": float(np.trapezoid(np.interp(y, d, U), y) / 0.1)}, float(nt.max() / nu)
 
 
-def pipe(case, n, start=1, tol=1e-8, law=fully_rough):
+def pipe(case, n, start=1, tol=1e-8, law=fully_rough, form="origin"):
     nu = 2.0 / case["Re_b"]
     g = V._one_wall(n, nu, case.get("utau", 0.05))
 
     def profile(tw):
-        return region(g, 1.0, lambda d: tw * (1 - d), tw, nu, case.get("ks", 0.0), lambda d: 1 - d, law)
+        return layer(g, 1.0, lambda d: tw * (1 - d), tw, nu, case.get("ks", 0.0), lambda d: 1 - d, law, form)
 
     def res(tw):
-        d, S, _ = profile(tw)
-        return g.integral(S * (1 - d) ** 2, 1.0) - 1.0
+        d, S, _, span = profile(tw)
+        return g.integral(S * (1 - d) ** 2, span) - 1.0
 
     tw = V.pick(res, start, tol=tol)
     return {"lambda": 8 * tw, "Ub_plus": 1 / math.sqrt(tw)}, float(profile(tw)[2].max() / nu)
@@ -125,9 +139,9 @@ def check_declared(case, law):
 class Gap:
     """plane flow between two walls that may differ, tau = t1 - G y, gap H, split at zero stress or at mid-gap."""
 
-    def __init__(self, n, H, nu, utau, ks, law=fully_rough):
+    def __init__(self, n, H, nu, utau, ks, law=fully_rough, form="origin"):
         self.g = V.Grid(n // 2, 60.0 * nu / (max(utau, 1e-12) * H / 2))
-        self.H, self.nu, self.ks, self.law = H, nu, _pair(ks), law
+        self.H, self.nu, self.ks, self.law, self.form = H, nu, _pair(ks), law, form
 
     def __call__(self, t1, G):
         """(U(H) - U(0), int (U - U(0)) dy, largest nu_t/nu, t2)"""
@@ -136,29 +150,30 @@ class Gap:
         z = t1 / G if t1 * t2 < 0 else MID_GAP * H
         rise = flow = peak = 0.0
         for depth, tw, to_y, ks in ((z, t1, lambda d: d, self.ks[0]), (H - z, t2, lambda d: H - d, self.ks[1])):
-            d, S, nt = region(self.g, depth, lambda d, to_y=to_y: t1 - G * to_y(d), tw, self.nu, ks, law=self.law)
-            rise += self.g.integral(S, depth)
-            flow += self.g.integral(S * (H - to_y(d)), depth)
+            d, S, nt, span = layer(self.g, depth, lambda d, to_y=to_y: t1 - G * to_y(d), tw, self.nu, ks, law=self.law,
+                                   form=self.form)
+            rise += self.g.integral(S, span)
+            flow += self.g.integral(S * (H - to_y(d)), span)
             peak = max(peak, float(nt.max() / self.nu))
         return rise, flow, peak, t2
 
 
-def two_walls(case, n, start=1, tol=1e-8, law=fully_rough):
+def two_walls(case, n, start=1, tol=1e-8, law=fully_rough, form="origin"):
     """channel whose walls may differ, h = G = 1 (gap 2), both walls at rest."""
-    gap = Gap(n, 2.0, 1.0 / case["Re_star"], 1.0, case["ks"], law)
+    gap = Gap(n, 2.0, 1.0 / case["Re_star"], 1.0, case["ks"], law, form)
     t1 = V.pick(lambda t: gap(t, 1.0)[0], start, tol=tol, lo=0.02, hi=1.98)
     _, flow, nt, t2 = gap(t1, 1.0)
     return {"tau_ratio": t1 / abs(t2), "Ub": flow / 2.0}, nt
 
 
-def couette(case, n, start=1, tol=1e-8, law=fully_rough):
+def couette(case, n, start=1, tol=1e-8, law=fully_rough, form="origin"):
     """walls at -1 and +1 (their speed is the unit), gap 2."""
-    gap = Gap(n, 2.0, 1.0 / case["Re_c"], case.get("utau", 0.05), case["ks"], law)
+    gap = Gap(n, 2.0, 1.0 / case["Re_c"], case.get("utau", 0.05), case["ks"], law, form)
     tw = V.pick(lambda t: gap(t, 0.0)[0] - 2.0, start, tol=tol)
     return {"Cf": 2 * tw}, gap(tw, 0.0)[2]
 
 
-def annulus(case, n, start=1, tol=1e-8, law=fully_rough):
+def annulus(case, n, start=1, tol=1e-8, law=fully_rough, form="origin"):
     """gap 1, bulk velocity 1; ks = (inner, outer) in units of the gap."""
     ri = case["alpha"] / (1 - case["alpha"])
     ro, nu, ks = ri + 1.0, 1.0 / case["R_b"], _pair(case["ks"])
@@ -173,9 +188,9 @@ def annulus(case, n, start=1, tol=1e-8, law=fully_rough):
         out = []
         for depth, tw, to_r, rw, k in ((r0 - ri, ti, lambda d: ri + d, ri, ks[0]),
                                        (ro - r0, to, lambda d: ro - d, ro, ks[1])):
-            d, S, nt = region(g, depth, lambda d, to_r=to_r: a * to_r(d) + b / to_r(d), tw, nu, k,
-                              lambda d, to_r=to_r, rw=rw: to_r(d) / rw, law)
-            out.append((depth, to_r(d), S, nt))
+            d, S, nt, span = layer(g, depth, lambda d, to_r=to_r: a * to_r(d) + b / to_r(d), tw, nu, k,
+                                   lambda d, to_r=to_r, rw=rw: to_r(d) / rw, law, form)
+            out.append((span, to_r(d), S, nt))
         return out
 
     def res(x):
@@ -192,17 +207,17 @@ FLOWS = {"rough_channel": channel, "rough_pipe": pipe, "two_walls": two_walls, "
          "rough_annulus": annulus}
 
 
-def solve(case, n, start=1, tol=1e-8, law=fully_rough):
+def solve(case, n, start=1, tol=1e-8, law=fully_rough, form="origin"):
     """({quantity: value}, largest nu_t/nu).  A case without the key 'ks' is version 1's: b1d_v1.solve, unchanged.
     With the default law a rough wall needs case["row_flow"] = "rough_wall", else NoForm is raised."""
     if "ks" not in case:
         return V.solve(case, n, start, tol)
     check_declared(case, law)
     f = FLOWS[case["flow"]]
-    return f(case, n, law=law) if f is channel else f(case, n, start, tol, law)
+    return f(case, n, law=law, form=form) if f is channel else f(case, n, start, tol, law, form)
 
 
-def roughness_function(case, n, measure="Uband_plus", law=fully_rough):
+def roughness_function(case, n, measure="Uband_plus", law=fully_rough, form="origin"):
     """Delta U+ of a channel: smooth minus rough at the same Re_tau, by Uband_plus, Uc_plus or Ub_plus."""
     smooth = solve(dict(case, ks=0.0), n)[0][measure]
-    return smooth - solve(case, n, law=law)[0][measure]
+    return smooth - solve(case, n, law=law, form=form)[0][measure]
