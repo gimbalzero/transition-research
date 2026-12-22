@@ -18,6 +18,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from b1d_free_tag import tag  # noqa: E402
 
 LIMIT = 2e-4                  # solver_verification_plan.md, the two plans reconciled
 CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_spec.cache.json"
@@ -43,7 +45,9 @@ def one_start(job):
         later = [(n, v) for n, v in zip(f["grids"], f["values"]) if n > run.layer.n - 1]
         finer = dict(finest=f["grids"][-1], labels=f["labels"],
                      later=[(n, None if v is None else abs(v / run.pair["values"][1] - 1)) for n, v in later])
-    return job, dict(status=status, why=why, value=value, history=run.history, finer=finer, sec=time.time() - t0)
+    solves = [(x["stage"], x["grid"], x["status"], x["newton_step"], x["scaled_residual"]) for x in run.record]
+    return job, dict(status=status, why=why, value=value, history=run.history, finer=finer, solves=solves,
+                     sec=time.time() - t0)
 
 
 def combine(a, b):
@@ -72,7 +76,7 @@ def main(argv):
             CACHE.write_text(json.dumps(done))
             print(f"# {job[0]} {job[1]} start x{job[2]:g}: {res['status']} ({res['sec']:.0f} s)",
                   file=sys.stderr, flush=True)
-    print(f"B1D free shear, SPEC section 4; limit {LIMIT:g} relative; changes are |dS/S| (S is not printed)")
+    print(f"B1D free shear, SPEC section 4; limit {LIMIT:g} relative; changes are |dS/S| (S is not printed)" + tag())
     for flow in rows:
         for model in MODELS:
             a, b = (done[f"{flow}|{model}|{mult}"] for mult in (1.0, 10.0))
@@ -84,6 +88,11 @@ def main(argv):
             for name, r in (("start 1", a), ("start 2", b)):
                 steps = ", ".join(f"{stage}: {change:.1e}" for stage, change in r["history"])
                 print(f"    {name} {r['status']}" + (f" ({r['why']})" if r["why"] else "") + (f": {steps}" if steps else ""))
+                for stage, grid, state, step, scaled in r["solves"]:
+                    if state == "converged":
+                        print(f"        accepted {stage:14s} n={grid:<6d} step {step:.0e} scaled residual {scaled:.0e}")
+                    else:
+                        print(f"        failed   {stage:14s} n={grid}")
                 if r.get("finer"):
                     later = ", ".join(f"n={n}: " + ("failed" if c is None else f"{c:.1e}") for n, c in r["finer"]["later"])
                     print(f"        finer grids to {r['finer']['finest']}: " + (", ".join(r["finer"]["labels"]) or "no label")

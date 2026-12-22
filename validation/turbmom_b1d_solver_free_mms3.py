@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "validation"))
 import turbmom_b1d_solver_free_mms_limiters as B  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from b1d_free_tag import tag  # noqa: E402
 import turbmom_b1d_solver_free_mms2 as C  # noqa: E402
 
 B.volume_average = bind(B.volume_average, sub=4096)
@@ -45,7 +47,7 @@ def one(case):
 
 
 def main():
-    print("source over 4096 points per volume; grids " + " ".join(map(str, NS)))
+    print("source over 4096 points per volume; grids " + " ".join(map(str, NS)) + tag())
     total = 0
     with Pool(int(os.environ.get("B1D_WORKERS", "1"))) as pool:
         for text, bad in pool.imap(one, CASES):

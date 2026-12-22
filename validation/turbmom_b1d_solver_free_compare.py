@@ -16,10 +16,12 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from b1d_free_tag import tag  # noqa: E402
 from turbmom import b1d_second_free as second  # noqa: E402
 
 CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_compare.cache.json"
-SWEEP_R = (0.15, 0.3, 0.45, 0.75)
+SWEEP_R = (0.05, 0.15, 0.3, 0.45, 0.55, 0.65, 0.75, 0.85)   # both sides of each scored r
 FLOWS = ["plane_jet", "round_jet", "plane_wake", "round_wake"] + [f"mixing_{r:g}" for r in SWEEP_R]
 for r_ in SWEEP_R:
     free.FLOWS[f"mixing_{r_:g}"] = ("mixing", 0, r_)
@@ -72,7 +74,7 @@ def main():
             CACHE.write_text(json.dumps(done))
             print(f"# {key(job)} {res['first']['status']} {res['second']['status']} "
                   f"({res['first']['sec']:.0f} + {res['second']['sec']:.0f} s)", file=sys.stderr, flush=True)
-    print("B1D free shear, first code against second code; diff = |S1/S2 - 1| in units of 1e-3 (pass <= 1.000)")
+    print("B1D free shear, first code against second code; diff = |S1/S2 - 1| in units of 1e-3 (pass <= 1.000)" + tag(second=True))
     count = dict(PASS=0, FAIL=0, NOT=0)
     for job in jobs:
         a, b = done[key(job)]["first"], done[key(job)]["second"]

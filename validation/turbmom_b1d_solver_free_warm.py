@@ -18,6 +18,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from b1d_free_tag import tag  # noqa: E402
 
 LIMIT = 2e-4                  # solver_verification_plan.md, the two plans reconciled
 CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_warm.cache.json"
@@ -66,7 +68,7 @@ def main(argv):
             CACHE.write_text(json.dumps(done))
             print(f"# {job[0]} {job[1]} start x{job[2]:g}: {res['status']} ({res['sec']:.0f} s)",
                   file=sys.stderr, flush=True)
-    print(f"B1D free shear, SPEC section 4 with the old warm-up; limit {LIMIT:g} relative, grids to 12800; changes are |dS/S| (S is not printed)")
+    print(f"B1D free shear, SPEC section 4 with the old warm-up; limit {LIMIT:g} relative, grids to 12800; changes are |dS/S| (S is not printed)" + tag())
     for flow in rows:
         for model in MODELS:
             a, b = (done[f"{flow}|{model}|{mult}"] for mult in (1.0, 10.0))

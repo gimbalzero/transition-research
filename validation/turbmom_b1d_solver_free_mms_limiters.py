@@ -17,6 +17,8 @@ import sympy as sp
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from b1d_free_tag import tag  # noqa: E402
 
 BS = 0.09
 GRIDS = (100, 200, 400, 800)
@@ -196,7 +198,7 @@ def shown(res, name):
 def main(argv):
     np.seterr(all="ignore")
     bad = 0
-    print("B1D free shear, manufactured solutions; err = max error / max of field, order = log2(e400/e800)")
+    print("B1D free shear, manufactured solutions; err = max error / max of field, order = log2(e400/e800)" + tag())
     for form in FORMS:
         for model, fieldset in CASES:
             ev = evaluator(fields(form, fieldset))

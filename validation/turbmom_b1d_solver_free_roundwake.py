@@ -15,6 +15,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from b1d_free_tag import tag  # noqa: E402
 from turbmom import b1d_second_free as second  # noqa: E402
 
 CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_roundwake.cache.json"
@@ -52,7 +54,7 @@ def main():
             done[key(job)] = res
             CACHE.write_text(json.dumps(done))
             print(f"# {key(job)} {res['status']} ({res['sec']:.0f} s)", file=sys.stderr, flush=True)
-    print("wakes, sweep of the geometry index m (0 plane, 1 round), first start; SST as the control")
+    print("wakes, sweep of the geometry index m (0 plane, 1 round), first start; SST as the control" + tag(second=True))
     print("first code: its cell integrals are exact for m = 0 and 1 only; its lines at other m are not probe results")
     for job in jobs:
         r = done[key(job)]

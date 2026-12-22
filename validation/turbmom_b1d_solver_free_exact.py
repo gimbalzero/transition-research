@@ -14,6 +14,8 @@ from scipy.integrate import solve_bvp
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from b1d_free_tag import tag  # noqa: E402
 
 G, N = 0.003, 6400                                  # eddy viscosity (similarity units), intervals
 # half width of the domain: the velocity excess or deficit there is below 1e-6 of its scale
@@ -81,7 +83,7 @@ def computed(flow):
 def main():
     np.seterr(all="ignore")
     bad = 0
-    print(f"B1D free shear, constant eddy viscosity {G}, n = {N}; err in units of 1e-4 (pass <= 1.000)")
+    print(f"B1D free shear, constant eddy viscosity {G}, n = {N}; err in units of 1e-4 (pass <= 1.000)" + tag())
     for flow in free.FLOWS:
         ex = exact(flow)
         out, ok = computed(flow)

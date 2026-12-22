@@ -15,6 +15,8 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "validation"))
 import turbmom_b1d_solver_free_mms as A  # noqa: E402
 import turbmom_b1d_solver_free_mms_limiters as B  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from b1d_free_tag import tag  # noqa: E402
 
 AMP = dict(jet=1.5, wake=1.0, mixing=1.0)
 
@@ -28,7 +30,7 @@ def partial(form):
 
 def main():
     np.seterr(all="ignore")
-    print("A. round jet k-omega, smooth fields, finer grids (information; the n = 800 limit 1e-3 is unchanged)")
+    print("A. round jet k-omega, smooth fields, finer grids (information; the n = 800 limit 1e-3 is unchanged)" + tag())
     ns = (800, 1600, 3200, 6400)
     res = [A.run("round_jet", "kw", n) for n in ns]
     print("   n = " + " ".join(map(str, ns)) + "  converged " + " ".join("y" if r[0] else "n" for r in res))

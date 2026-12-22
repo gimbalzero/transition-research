@@ -14,6 +14,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from b1d_free_tag import tag  # noqa: E402
 
 H = 1e-3
 XG, WG = np.polynomial.legendre.leggauss(40)
@@ -133,7 +135,7 @@ def run(flow, model, n):
 def main():
     np.seterr(all="ignore")
     ns = (100, 200, 400, 800)
-    print("B1D free-shear manufactured solutions: errors in units of 1e-4 at n = 100 200 400 800; order 400->800")
+    print("B1D free-shear manufactured solutions: errors in units of 1e-4 at n = 100 200 400 800; order 400->800" + tag())
     bad = 0
     for flow in ("plane_jet", "round_jet", "plane_wake", "round_wake", "mixing_r03"):
         for model in ("sa", "kw", "sst"):

@@ -14,6 +14,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from b1d_free_tag import tag  # noqa: E402
 
 LIMIT = 1e-3
 for r_ in (0.05, 0.55, 0.65):
@@ -48,7 +50,7 @@ def one(job):
 
 
 def main():
-    print(f"B1D free shear, k-omega off the rows; limit {LIMIT:g} relative")
+    print(f"B1D free shear, k-omega off the rows; limit {LIMIT:g} relative" + tag())
     with Pool(int(os.environ.get("B1D_WORKERS", "4")), initializer=quiet) as pool:
         for text in pool.imap(one, CASES):
             print(text, flush=True)
