@@ -86,20 +86,20 @@ These keep the results believable. They bind every session, and speed is never a
 
 ## Sessions, agents and models (owner)
 
-- The coordinator, judge and referee run on the current Opus; subagents on the current Sonnet; helper and nested
-  sessions on the Sonnet version the owner named (Nested sessions, below). Any other use of Opus needs the owner's yes for that task. At most three helper sessions at once, paused
-  ones included.
+- The coordinator, judge and referee run on the current Opus; subagents on the current Sonnet. Sessions the coordinator starts (layer 2)
+  run on the Sonnet version the owner named, or, where the coordinator finds the problem hard enough, on the Opus version the owner
+  named; the reason is recorded with the task. Layers 3 and 4 always run on that Sonnet. Any other use of Opus needs the owner's yes for
+  that task. At most three helper sessions (layer 2) at once, paused ones included.
 - **Every session has its own machine** (owner, 2026-12-22): its own cores (4), memory and disk. Sessions do not slow each other down, so
   independent jobs go to separate sessions, one job and one branch each, and start at once. Only what runs inside one session, its subagents
   included, shares that machine: plan cores there. Sessions share no files; they exchange work through pushed branches.
 - **Nested sessions, at most four layers** (owner, 2026-12-22). Layer 1 is the coordinator, layer 2 its helpers; a helper may start its own
   sessions (layer 3), and those theirs (layer 4), which start none. Only when a separate machine or a separate job is needed.
-  Each prompt states the session's layer, its one job, its parent's session ID, and its branch (`<parent's branch>-<job>`, set as
-  `outcome_branch`). Results go up one layer at a time: the parent checks and merges them into its own branch, answers for them, tells the
-  coordinator which sessions it started, and archives them when done. All nested
-  sessions (layers 2 to 4) started from 2026-12-22 on run on the Sonnet version the owner named for them, not simply the newest: the
-  coordinator gives the exact ID in the prompt, and each parent passes that same ID on. The limits of a task (closed files, frozen files, no scores) pass down
-  unchanged. Only the coordinator calls the judge and referee. The limit of three helpers counts layer 2.
+  - Each prompt states the session's layer, its one job, its parent's session ID, the exact model ID for sessions below it, and its branch
+    (`<parent's branch>-<job>`, set as `outcome_branch`).
+  - Results go up one layer at a time: the parent checks and merges them into its own branch, answers for them, tells the coordinator
+    which sessions it started, and archives them when done.
+  - The limits of a task (closed files, frozen files, no scores) pass down unchanged. Only the coordinator calls the judge and referee.
 - Pass `create_session` the exact model ID, not the family name, and confirm `last_served_model` after the first turn.
   The Agent tool takes only family names, which can lag; work that must run on one exact version then goes to a session.
 - Agents (`.claude/agents/`): `turbmom-judge`, `turbmom-referee`, `turbmom-discriminator` (designs the test that

@@ -15,7 +15,7 @@ independent reading or judging. Use a helper session for long solves or a separa
 
 ## Launch a helper
 - `create_session` with `source_url`, `source_revision` (a pushed commit), `outcome_branch`, `permission_mode: auto` and
-  the exact ID of the Sonnet version the owner named for nested sessions. After its first turn, check `last_served_model`.
+  the exact model ID (`AGENTS.md`: the named Sonnet, or the named Opus for a hard problem in layer 2). After its first turn, check `last_served_model`.
 - Put the whole task in the prompt: the goal and why it matters, the files that govern it, what is frozen, what is out of
   scope, the CPU budget, what "done" looks like, and when to report. Say what is known, with numbers. Leave the method
   to the helper unless a method is frozen.
