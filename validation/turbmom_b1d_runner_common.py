@@ -1,11 +1,11 @@
-"""What the judge asks to see with the real wall solver (judge/b1d_row_runner_diffcheck.md, "to show with the real
-solvers", items 1 to 5), on the solver's own verification cases.  None is a row.
+"""Shared by validation/turbmom_b1d_runner_*.py: what the judge asks to see with the real wall solver
+(judge/b1d_row_runner_diffcheck.md, "to show with the real solvers", items 1 to 5), on the solver's own verification
+cases.  None is a row.
 
 A line says PASS or FAIL and never a solved value.  Failures are forced by wrapping the solver in this process; the
-solver is not changed.  Items 6 and 7 (the committed logs, and the real commands through to the published file) wait
-for the regenerated logs and are not here.
-
-    B1D_WALL_ROOT=<checkout of the wall solver> python tools/b1d_rowrunner_offrow.py
+solver is not changed.  One script and one log per part, so that the parts run side by side and replay on their own.
+Items 6 and 7 (the committed logs, and the real commands through to the published file) wait for the regenerated logs.
+B1D_WALL_ROOT names another checkout of the wall solver; the default is this one.
 """
 import hashlib
 import json
@@ -87,34 +87,31 @@ FAILURES = (
     ("doubled domain of the sink flow", "sink", "sa", "doubled domain", lambda run, n, over: run.stretch > 4))
 
 
-def one_grid():
-    for name, case, model, words, when in FAILURES:
-        plain, _ = records(case, model)
-        with Forced(when, once=True):
-            one, lines = records(case, model)
-        ok = bool(lines) and all(words in x for x in lines)
-        for q, solves in one.items():
-            for s, t in solves.items():
-                ok &= t["iteration_converged"] and grid_of(t) > grid_of(plain[q][s])
-        report(2, f"{name}: forced on one grid, the next grid is taken and the failure is listed", ok)
-        if case == "rough_channel":
-            report(2, "roughness function: the smooth and rough solves move together",
-                   len({tuple(t["grids"]) for t in one["dUplus"].values()}) == 1)
+def one_grid(number):
+    name, case, model, words, when = FAILURES[number]
+    plain, _ = records(case, model)
+    with Forced(when, once=True):
+        one, lines = records(case, model)
+    ok = bool(lines) and all(words in x for x in lines)
+    for q, solves in one.items():
+        for s, t in solves.items():
+            ok &= t["iteration_converged"] and grid_of(t) > grid_of(plain[q][s])
+    report(2, f"{name}: forced on one grid, the next grid is taken and the failure is listed", ok)
+    if case == "rough_channel":
+        report(2, "roughness function: the smooth and rough solves move together",
+               len({tuple(t["grids"]) for t in one["dUplus"].values()}) == 1)
 
 
-def every_grid(sink):
-    """item 3; the sink-flow cases are slow and stand last."""
-    for name, case, model, words, when in FAILURES:
-        if (case == "sink") != sink:
-            continue
-        with Forced(when, once=False):
-            every, lines = records(case, model)
-        ok = bool(lines)
-        for q, solves in every.items():
-            for s, t in solves.items():
-                ok &= t["iteration_converged"] is False and t["grid"] == NMAX
-            ok &= not A.unfinished_starts(dict(solves=dict(main=dict(starts=[solves[s] for s in solves]))))
-        report(3, f"{name}: forced on every grid, unconverged on {NMAX} intervals and not refused as unfinished", ok)
+def every_grid(number):
+    name, case, model, words, when = FAILURES[number]
+    with Forced(when, once=False):
+        every, lines = records(case, model)
+    ok = bool(lines)
+    for q, solves in every.items():
+        for s, t in solves.items():
+            ok &= t["iteration_converged"] is False and t["grid"] == NMAX
+        ok &= not A.unfinished_starts(dict(solves=dict(main=dict(starts=[solves[s] for s in solves]))))
+    report(3, f"{name}: forced on every grid, unconverged on {NMAX} intervals and not refused as unfinished", ok)
 
 
 def held_fields():
@@ -181,18 +178,12 @@ def no_value_in_texts():
               f"({'some' if texts else 'no'} texts read)", bool(texts) and not bad)
 
 
-def main():
+def run(title, *checks):
+    """one part: its header, its checks, the texts they produced, its count of failures."""
     tag = "; ".join(f"{f} sha256:{hashlib.sha256((WALL / f).read_bytes()).hexdigest()}" for f in A.SOURCES["wall"])
-    print(f"B1D row runner with the real wall solver, off the rows [solver {tag}]")
-    held_fields()
-    shift_recomputed()
-    one_grid()
-    fault_outside_solve()
-    every_grid(sink=False)
-    every_grid(sink=True)
-    no_value_in_texts()
+    print(f"B1D row runner with the real wall solver, off the rows: {title} [solver {tag}]", flush=True)
+    for check in checks:
+        check()
+    if texts:
+        no_value_in_texts()
     print(f"failed: {len(failed)}")
-
-
-if __name__ == "__main__":
-    main()
