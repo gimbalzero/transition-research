@@ -15,3 +15,9 @@ Written before the start, 2026-12-22. Ruling: [judge](../judge/b1d_free_kw_gate.
   - the plane-jet value of S-A was seen in development before launch 4;
   - the criterion written beforehand for one of the three residual measures failed on some grids; the judge showed the effect on the spreading rate to be harmless.
 - **What may not be said:** a blind test; second-order fields at the limiter switches; "no solution" where a grid fails.
+
+## Outcome
+
+Run cff308ee9009, 22:33 to 22:50 UTC, 2026-12-22: five of five parts written, none failed, none repeated; permission file removed. Nothing opened or displayed.
+"Written" says nothing about the status of a row. The sealed directory's `SHA256SUMS` has the sha256
+4903b2475c4ced1ec0ff42f49ce7eb51b329a3b49756c86013cde15dbd11ac76. Next: the solver's full log replays, then S-A, k-omega and SST together, then the judge.

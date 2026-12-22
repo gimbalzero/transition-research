@@ -21,15 +21,15 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
   three standard models passes a rotation or curvature row; 65 of 112 rows are passed by none.
 - **Solver check of runs 1 and 2: done, scores stand** ([ruling](judge/b1d_solver_check_runs12.md)). 264 parts reproduced bit for bit; no accepted solve is a false
   state. Six rows had a copied start for the second wall (disclosed). Every further solver shows a direct equation residual off the rows before it is trusted.
-- **Free shear:** S-A and SST judged fit and run once on the five rows ([launch 4](b1d/launch4.md)); sealed until k-ω is in or ruled out, then all three are
-  published together. k-ω: residuals, order of accuracy and r = 0.6 being finished (`claude/b1d-solver-free`). Then version 1, after its own free-shear statement.
+- **Free shear:** S-A, SST ([launch 4](b1d/launch4.md)) and k-ω ([launch 5](b1d/launch5.md)) have each run once on the five rows; all sealed and unopened. After the solver's full log replays all three are
+  published together. The replays run in the helper's session (`claude/b1d-solver-free`). Then version 1, after its own free-shear statement.
 - Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
   `b1d_run_rows.py`, `b1d_adapter.py`, `b1d_publish.py`.
 
 | Extra yardstick | Branch | State |
 |---|---|---|
 | SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | **First in the queue: decides version 2's direction.** Six flows (run 1) running at 52dfa9cf, run 2 complete, two-wall cases rerun from each wall's own start at c4559a0f, all unopened. Published in two parts: 99 wall rows first, sink and supersonic (13) after their method is committed ([rulings and decision](judge/b1d_baseline_rsm_wall_gate.md)). Owed: page fixes, part-two freeze, difference check |
-| Launder-Sharma k-ε | `claude/b1d-baseline-ke` | f2cdfdf1 judged NOT TESTABLE (false convergence); repaired hash, residual test, reader and page being made |
+| Launder-Sharma k-ε | `claude/b1d-baseline-ke` | c75d57e3 judged launchable on 99 wall rows; running since 22:43 UTC, unopened. Injection/suction not verified, free shear not in this run |
 | Algebraic structure-based model (Langer & Reynolds 2003) | `claude/b1d-baseline-asbm` | **dropped** 2026-12-22 (857bb5a7): can't be stated from public text. Two forms of its near-wall length pass the test committed first, so the form is not settled |
 | S-A-RC, SST-VRC (side columns on F3, never scored) | `claude/b1d-baseline-rc` | [judged with limits](judge/b1d_baseline_rc_gate.md); running at 214ddad since 18:06 UTC |
 
