@@ -286,7 +286,18 @@ sink flow; the judge audits them before the first score.
 - **Not comparable** with scores from SU2 or from benchmark v7.
 - **Fitted rows.** Rows on data a rule's constants were fitted to are marked and counted apart, for every column.
 - **Blind test.** `vault/heldout1` stays sealed. It is opened once, for a frozen rule, on the owner's decision.
-- Our rule is scored once, with its constants frozen, after the three reference columns are in.
+- **Versions of our rule** (owner, 2026-12-22). After the three reference columns are in, each new version of our rule is
+  scored once, on every row, with its constants frozen beforehand.
+  - A version is a named set of equations and constants. Before it is scored it is committed with its derivation, its
+    calibration flows and its prediction for the rows it is meant to repair, and the judge has passed it.
+  - A miss is answered by naming the assumption that broke, not by an extra constant, a switch for one flow or a refit to
+    rows of this benchmark that are not declared calibration flows.
+  - Every version scored stays in the table, with its number of constants and its place in the count. A score is quoted
+    with the number of versions scored so far, and with the rows that got worse.
+  - From the second version on, the rows have shaped the rule. A full pass then says that the rule covers the set, not
+    that it predicts unseen flows; the sealed set tests that.
+  - The work stops and goes back to the owner at a full pass, when repairs keep breaking other rows, or when a
+    target or limit looks wrong. No target or limit is changed because our rule misses it.
 
 ## 10. When is 1-D checked off?
 "Checked off" has one meaning, and it needs every flow in section 3, free shear and transitional roughness included:
@@ -297,7 +308,7 @@ sink flow; the judge audits them before the first score.
   assumption it points to, and that list starts the next 1-D derivation.
 - Reported rows need a value but do not count for checking off.
 - Results on the 108 wall-bounded rows alone are interim, are labelled "wall-bounded 1-D", and check nothing off.
-- Our rule is run only when the owner says so. The owner also decides when to move to 2-D.
+- Our rule is run once the three reference columns are in and judged (owner's go, 2026-12-22). The owner also decides when to move to 2-D.
 
 ## 11. What was open before the freeze
 1. **Free-shear rows (F7): closed** (`../judge/b1d_f7_f5t_gate.md`).
@@ -339,6 +350,7 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Five solver details, section 4 (2026-12-22, after the freeze, before any row was scored; owner's approval) | not stated | original S-A form for supersonic flow; keep doubling after a failed coarse grid; no k diffusion or 2/3 ρk term in the supersonic mean-flow equations; ω floor 10⁻⁷ U_e/L in the sink flow; doubled sink domain started from the first | the judge's solver audit (`../judge/b1d_solver_wall_gate1.md`, finding 9). The density-weighted S-A form gives C_f 0.6 to 1.3% lower; the energy terms move it by 0.1% or less; a second code without the floor agrees within 0.01% in the cases tried (all off-row). No centre, band or input changed |
 | Sink flow at K 2.5e-6, 2 (band) (2026-12-22, after the freeze, before any row was scored; owner's approval) | Re_θ 3%, H 1% | Re_θ 17.9%, H 1.3% | part b had been left empty although the source's own figures 1 and 2 plot the independent experiment of Jones & Launder (1972) at the same K. At K 1.5e-6 it lies 1.5% and 0.7% from the DNS, inside the floors, which stay. How it was found, and what had been seen: `bands_notes.md`. No centre or input changed |
 | Sink flow, 4 (centre) (2026-12-22, after the freeze, before any row was scored; owner's approval) | Re_θ at K 2.75e-6: 393; H at K 1.5, 2.5, 2.75e-6: 1.435, 1.544, 1.553 | 385; 1.419, 1.530, 1.540 | our reading of the source's figures 1 and 2 was 1 to 2% high. The new values are the judge's (`../judge/b1d_sink_bands_gate.md`, item 6). The limits stay at 3%, 1%, 1.3% and 1%: at K 1.5e-6 the text's β = −0.58 is 0.7% from the new H once its rounding is allowed for, below the floor (2.7% if the digits were exact). The known results on these rows, S-A's published H of 1.35 and Result 86, fail before and after. In H the change moves S-A closer (−5.9% to −4.9%) and our own rules further away (by about 1 point); in Re_θ at K 2.75e-6 it moves our own rules closer (−14.2% to −12.5%). A second judge, reading the figures before seeing these values, confirms them within 0.001 in H (`../judge/b1d_sink_centres_gate.md`). Result 86 keeps the old values |
+| Section 9, how often our rule is scored, and section 10, when it is run (2026-12-22, after the freeze, before any row was scored; owner's approval) | our rule is scored once; run only when the owner says so | each version is scored once on every row, every version reported; run after the three reference columns | the owner's plan is to correct the 1-D derivation until the set is passed, which needs more than one scoring. No centre, band, input or status changed |
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.

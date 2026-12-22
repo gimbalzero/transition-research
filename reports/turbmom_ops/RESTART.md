@@ -23,9 +23,11 @@ Last rewritten 2026-12-22.
 1. The solver fix and its sweep; the judge again, with the five solver details added to SPEC section 4 on 2026-12-22;
    then the adapter from solver to scoring script.
 2. S-A, k-ω 2006 and SST are scored on B1D.
-3. **On the owner's go:** our frozen rule (`principle-c1`). First it needs its own edge and start statement for free
+3. **Then our frozen rule (`principle-c1`); the owner's go was given on 2026-12-22.** First it needs its own edge and start statement for free
    shear, and one calibration-label standard for all rows.
-4. Misses go back to the 1-D derivation. The owner decides when 1-D is done.
+4. Misses go back to the 1-D derivation. Each new version is judged, frozen and scored once on every row, and every
+   version is reported (b1d/SPEC.md section 9). Stop and report to the owner at a full pass, or when stuck. The owner
+   decides when 1-D is done.
 5. Then 2-D, 3-D and checks across dimensions. Each dimension first gets the same setup as 1-D (owner, 2026-12-21):
    the six steps in [parked_2d_3d/README.md](parked_2d_3d/README.md).
 

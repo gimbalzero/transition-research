@@ -11,7 +11,7 @@ Read `AGENTS.md`, `reports/turbmom_ops/lessons.md`, the reservation, and the res
 number, not a re-tuned one. An **assumption test** names one ledger assumption and claims nothing about a law.
 
 **Which benchmark?** 1-D rows: `reports/turbmom_ops/b1d/SPEC.md`, which fixes the solver, grids and bands. Our own rules
-are not run on it without the owner's go. The in-house scorecard below is the older v7 reading.
+are scored on it only after the three standard models, one judged and frozen version at a time (SPEC section 9). The in-house scorecard below is the older v7 reading.
 
 1. **Commit the rule before any held-out solve.** In `reports/turbmom_results/RNN.md`: the rule with every symbol
    defined; each constant and what fixed it; the one decisive criterion with its bands and their source; the expected

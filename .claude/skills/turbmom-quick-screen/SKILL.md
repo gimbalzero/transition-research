@@ -6,7 +6,7 @@ description: Screen a candidate turbmom unification rule in minutes (data-only a
 
 Every number here is screen-grade: it decides where to spend time and is never evidence. A
 negative found by a screen needs at least one solved confirmation before it is reported as a result. No held-out or sealed data, and
-no run of our rules on the 1-D benchmark without the owner's go.
+no run of our rules on the 1-D benchmark: only a judged, frozen version is scored there, once (SPEC section 9).
 
 Most negative results (Results 54, 56-59) could have been predicted by a cheap screen. Screen in this order and
 stop at the first decisive failure.
