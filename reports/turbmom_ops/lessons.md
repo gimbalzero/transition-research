@@ -58,6 +58,9 @@ comparison case per flow had passed; the judge's sweep against the second code f
 ## Working
 - The work that paid off was one physical suspicion, an exact property it must satisfy, and a check of a few minutes
   with its rule written first. Check every operator that way before a long run.
+- Re-derive every mean equation from the momentum equation before it is frozen or judged. Agreement with an older script is
+  not a check: the curved-channel stress was wrong from Result 17 on (τ = a r + b/r² for a + b/r²) and passed two reviews. A
+  second code must start from the governing equations, never from the page it is meant to check.
 - A question whose inputs are already committed is answered in the main session, not by a helper.
 - Stop at the decisive answer, once it is converged.
 - Take timestamps from `date -u`, never from memory.
