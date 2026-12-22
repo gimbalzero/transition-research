@@ -31,6 +31,7 @@ except ImportError:  # run from a path that holds the module itself
 
 CMU, C1, C2, SK, SE = 0.09, 1.44, 1.92, 1.0, 1.3
 W_INF = 10.0            # sink outer edge: eps = Cmu kap_inf w_inf
+SINK_K_FLOOR = 1e-12    # baseline_ke.md section 10
 STARTS = (1.0, 10.0, 0.1)
 
 
@@ -47,6 +48,7 @@ class KEProblem(sem.Problem):
         super().__init__(case, "lam", kap_inf=kap_inf, start_mult=start_mult)
         self.model = "ke"
         self.domain = domain  # sink: eta_e = 3 domain eta99
+        self.k_floor, self.w_floor = SINK_K_FLOOR, sem.SINK_OMEGA_FLOOR
         self.outer_from = 1 / (3 * domain)
         self.fields = ["u"] + (["th"] if self.comp else []) + ["lk", "le", "g"]
 
@@ -86,12 +88,9 @@ class KEProblem(sem.Problem):
         ksrc = mut * S2 - rho * eps - D
         esrc = C1 * CMU * rho * fmu * k * S2 - C2 * f2 * rho * np.exp(2 * le - lk) + E
         if self.sink:
-            # decay of k and eps, plus a source that holds the free stream at the stated ambient (kap_inf, w = 10).
-            # Without it k and eps decay without bound outside the layer (the page states no floor for this model);
-            # the added terms vanish as kap_inf is reduced
-            ki, ei = self.kap_inf, CMU * self.kap_inf * W_INF
-            ksrc = ksrc - 2 * u * k + u * (2 * ki + ei)
-            esrc = esrc - 4 * u * eps + u * (4 * ei + C2 * ei * ei / ki)
+            # decay, with the floors of baseline_ke.md section 10: k to 1e-12 U_e^2, eps/(Cmu k) to 1e-7 U_e/L
+            ksrc = ksrc - 2 * u * (k - self.k_floor)
+            esrc = esrc - 4 * u * eps + 2 * u * CMU * k * self.w_floor
         Dk, De = mu + mut / SK, mu + mut / SE
         V = self.V
         A, B, M = {}, {}, {}
@@ -144,6 +143,11 @@ class KESystem(sem.System):
     def field(self, U, f):
         i = self.F.index(f)
         return U[i * self.nn:(i + 1) * self.nn]
+
+    def linear_solve(self, J, R, active):
+        if not (np.isfinite(J.data).all() and np.isfinite(R).all()):
+            raise RuntimeError("non-finite system")
+        return super().linear_solve(J, R, active)
 
     def project_gradient(self, U):
         act = np.zeros(self.N, bool)
@@ -214,16 +218,17 @@ class KESystem(sem.System):
         return self.project_gradient(U)
 
     def bounds(self, U):
-        """lower bounds on lk and le in the free stream, a guard of the iteration only: without it a single node can
-        run to eps ~ 0, where the Jacobian is degenerate and nu_t spurious. Sink layer, outer part: a hundredth of the
-        ambient values. guard_active counts the nodes left on a bound"""
+        """sink layer, outer part: lower bounds on lk and le far below the floors of the equations (a hundredth of the
+        k floor and of the omega floor), a guard of the iteration only: without it a single node can run towards k = 0,
+        where the Jacobian is degenerate and nu_t spurious. guard_active counts the nodes left on a bound"""
         p = self.p
         if not p.sink:
             return None
         x = self.mesh.nodes
         outer = x > 1.001 * p.outer_from
         s, _ = p.sfun(x[outer], U[self.nf * self.nn + p.gnames.index("ee")])
-        return outer, {"lk": np.log(1e-2 * p.kap_inf / s ** 2), "le": np.log(1e-2 * CMU * p.kap_inf * W_INF / s)}
+        kl = 1e-2 * min(p.kap_inf, p.k_floor)
+        return outer, {"lk": np.log(kl / s ** 2), "le": np.log(CMU * kl * p.w_floor / s)}
 
     def guard_active(self, U):
         b = self.bounds(U)
@@ -322,6 +327,8 @@ def refine(case, levels, P, tol, verbose, pkw, warm=None):
         src = (S, U)
         out = sem.outputs(S, U)
         hist.append((n, out, bool(ok), int(it)))
+        if len(hist) > 1 and not ok and not hist[-2][2]:
+            break      # two meshes in a row without a converged iteration: unconverged
         if verbose:
             print(f"  n={n} ok={ok} it={it} mut/mu={mr:.3g} {out}", flush=True)
         if prev is not None:
@@ -333,12 +340,23 @@ def refine(case, levels, P, tol, verbose, pkw, warm=None):
 
 
 def solve_sink(case, levels, P, tol, verbose, mult):
-    """ambient sequence kap_inf = 2.25e-5, /10, ... at the second level, then refinement and the doubled domain.
-    The sequence is entered two decades above SPEC's 2.25e-7: started there from the SPEC fields, Newton did not
-    converge; the limit of the sequence is what is reported"""
-    kap = 2.25e-5
+    """SPEC's ambient sequence kap_inf = 2.25e-7, /10, ... at the second level, then refinement and the doubled
+    domain. The first solve is entered through larger floors, stepped down to the page's (solutions only at the
+    page's floors are used): from the SPEC fields Newton does not converge with the floors at their final size"""
+    kap = 2.25e-7
     pkw = dict(start_mult=mult, kap_inf=kap)
-    first = refine(case, levels[:2], P, 0.0, verbose, pkw)
+    src = None
+    for kf, wf in ((2.25e-7, 1.0), (1e-8, 0.1), (1e-9, 1e-2), (1e-10, 1e-3), (1e-11, 1e-5),
+                   (SINK_K_FLOOR, sem.SINK_OMEGA_FLOOR)):
+        prob = KEProblem(case, **pkw)
+        prob.k_floor, prob.w_floor = kf, wf
+        S = KESystem(prob, levels[0], P)
+        if src is None:
+            U, ok, mr, it = S.solve(S.initial(), verbose=verbose, maxit=1000)
+        else:
+            U, ok, mr, it = S.solve(sem.transfer(src[0], src[1], S), dt0=1.0, verbose=verbose, maxit=600)
+        src = (S, U)
+    first = refine(case, levels[1:2], P, tol, verbose, pkw, warm=src)
     src, prev = (first["S"], first["U"]), first["out"]
     trail = [(kap, prev, first["ok"])]
     kap_change = np.inf
@@ -349,7 +367,7 @@ def solve_sink(case, levels, P, tol, verbose, mult):
         trail.append((kap, r["out"], r["ok"]))
         kap_change = sem.change_between(r["out"], prev)
         prev = r["out"]
-        if r["ok"] and kap_change < 1e-4:
+        if r["ok"] and kap_change < 2e-5:
             break
     res = refine(case, levels, P, tol, verbose, dict(pkw, kap_inf=kap), warm=src)
     wide = refine(case, levels[1:3], P, tol, verbose, dict(pkw, kap_inf=kap, domain=2.0),
