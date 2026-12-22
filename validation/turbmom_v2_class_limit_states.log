@@ -1,0 +1,25 @@
+1. b33 in the seven sources: -0.046 -0.072 -0.048 -0.047 -0.094 -0.039 -0.041; mean -0.055, standard deviation 0.020
+
+2. The judge's states, exact symmetries kept
+   (0.154, -0.227, -0.156): b33 +0.073 (+6.4 sd); l 4.22 g1 5.59 g3* 1.18 g4 2.92 g5 0.39; balance 1e-17
+      formula: M 1.04, window -1.02 to +0.13, pipe 0.32; full equations marched at R = -1: |b12| settles at 0.067, at -1.04 below the end: 0.000
+   (0.089, -0.121, -0.167): b33 +0.032 (+4.3 sd); l 6.57 g1 9.39 g3* 1.66 g4 2.63 g5 0.62; balance 6e-17
+      formula: M 1.30, window -1.17 to +0.36, pipe 0.36; full equations marched at R = -1: |b12| settles at 0.125, at -1.04 below the end: 0.000
+   (0.088, -0.098, -0.172): b33 +0.010 (+3.2 sd); l 5.46 g1 7.60 g3* 1.09 g4 2.16 g5 0.98; balance 3e-17
+      formula: M 1.07, window -1.05 to +0.37, pipe 0.41; full equations marched at R = -1: |b12| settles at 0.069, at -1.04 below the end: 0.000
+
+3. T1 over the range of the sources, |b12| up to 0.165, for three readings of 'range'
+   b11, b22 and b33 each inside their range: largest M 0.51 at b11 +0.167 b22 -0.128 b33 -0.039; lowest end -0.63, highest end +0.13; admissible (g3* >= 0) share 0%
+   b11, b22 inside, b33 <= 0 (what the first version did, unsaid): largest M 0.63 at b11 +0.167 b22 -0.166 b33 -0.000; lowest end -0.74, highest end +0.13; admissible (g3* >= 0) share 10%
+   b11, b22 inside, b33 free: largest M 0.89 at b11 +0.167 b22 -0.225 b33 +0.059; lowest end -0.94, highest end +0.13; admissible (g3* >= 0) share 20%
+
+4. T3 for the same three readings, symmetries dropped: largest pipe share with R = -1 kept, any l
+   all three inside: 0.28; largest share for any constants 0.655; D/4 + 0.2325 E at least 0.082
+   b33 <= 0: 0.30; largest share for any constants 0.655; D/4 + 0.2325 E at least 0.082
+   b33 free: 0.32; largest share for any constants 0.655; D/4 + 0.2325 E at least 0.082
+
+5. How far from the seven sources must b33 go for M = 1? Fixed b11 - b22 and b12 at the mean:
+   b33 = +0.066, +6.0 sd of b33; largest measured -0.039
+
+6. |b12| needed for R = -1 over the largest a real velocity field allows, all three normal stresses inside their range:
+   at least 1.27 times

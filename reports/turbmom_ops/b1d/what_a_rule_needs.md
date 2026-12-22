@@ -7,7 +7,7 @@ Grades: **X** exact, **M** measured, **O** our reading.
 
 ## Answer
 1. **The window failure of route A is a proof for the class, not a scan** (section 3). It covers every pressure model that is linear in the stress with constant coefficients or a |b|-dependent S term: LRR, SSG and the elliptic-blending model.
-2. **In that class three measured facts can't be had together:** plain shear, turbulence at R = -1, and the pipe's pressure cancellation. With the first two, the pressure cancels at most **0.30** of the pipe's source. With plain shear alone, less than **0.655**. About 1 is needed.
+2. **In that class three measured facts can't be had together:** plain shear, turbulence at R = -1, and the pipe's pressure cancellation. With the first two, the pressure cancels at most **0.28** of the pipe's source. With plain shear alone, less than **0.655**. About 1 is needed.
 3. **So refitting LRR, SSG or elliptic blending can't repair the rotating pipe.** The size of what is missing no longer depends on whose constants are used.
 4. **Letting P/eps fall with rotation doesn't rescue the pipe** (section 4). Two routes stay open for rotation: terms quadratic in the stress, and carrying more than the stress. Neither gives rolls.
 5. **By rows, supply across the layer is the largest single ingredient that has a form:** it decides 15 rows and is needed in up to 37 more (section 5). It is what transport equations do already, so it separates us from version 1, not from the standard models.
@@ -73,9 +73,22 @@ P/eps has dropped out. Every constant left in the class acts through the single 
 
 **T1. With the exact symmetries** (g4 = 24/7 - 9/7 g5) even l is fixed: l = 8/(9D + 21E). The window then follows from plain shear alone.
 - Mean of the sources: M = 0.43, window **-0.57 to +0.08**.
-- Anywhere in the sources' range: **M ≤ 0.63,** so no end lies below -0.74 or above +0.13.
-- To reach R = -1 at the measured normal stresses, |b_12| would have to be 0.53. The most that real velocities allow there is 0.31. Over the whole range the need is at least 1.16 times what is possible.
+- **"The sources' range" means all three normal stresses,** b_33 included: -0.094 to -0.039. There **M ≤ 0.51,** so no end lies below -0.63 or above +0.13, and no state in it has admissible constants (g3\* ≥ 0).
+- *Corrected after the judge's question.* The first version gave M ≤ 0.63. It had kept only b_33 ≤ 0 and didn't say so. With b_11 and b_22 in range and b_33 left free, M reaches 0.89.
+- **What it takes to reach R = -1:** b_33 above zero. At the mean b_11 - b_22 and b_12 it would be +0.066, six standard deviations from the sources, which are all negative. The judge's states are of this kind: see the table below.
+- To reach R = -1 at the measured normal stresses, |b_12| would have to be 0.53. The most that real velocities allow there is 0.31. Over the range the need is at least 1.27 times what is possible.
 - *So with exact symmetry the two exclude each other for any realisable plain shear with normal stresses in the measured range* (checked on a grid of that range).
+
+**The judge's states** (exact symmetries, pair free; `validation/turbmom_v2_class_limit_states.py` / `.log`). Formula and full equations agree on all three:
+
+| b_11, b_22, b_12 | b_33 (sources -0.055 ± 0.020) | M | window | pipe share |
+|---|---|---|---|---|
+| 0.154, -0.227, -0.156 | **+0.073,** 6.4 sd off | 1.04 | -1.02 to +0.13 | 0.32 |
+| 0.089, -0.121, -0.167 | **+0.032,** 4.3 sd off | 1.30 | -1.17 to +0.36 | 0.36 |
+| 0.088, -0.098, -0.172 | **+0.010,** 3.2 sd off | 1.07 | -1.05 to +0.37 | 0.41 |
+
+*Same class, same equations.* In b_11, b_22, b_12 alone the first state looks close (0.27 sd). But b_33 = -(b_11 + b_22) is measured too and varies little between sources. l = 8/(9D + 21E) depends on it most of all.
+**So the limit rests on one measured fact: the spanwise stress in plain shear is below a third of the energy.**
 
 **T2. Without the symmetries** (SSG's form; g4, g5 free), l is free:
 
@@ -92,10 +105,10 @@ The published pair sits at l = 4.54. *It is not a bad fit: it is close to the on
     share = 0.655 - l (0.25 D + 0.23 E)
 
 - **Below 0.655 for every member of the class,** since l > 0.
-- **It falls as l grows, while the window needs l to grow.** With R = -1 kept it is at most 0.30 over the sources' range; 0.22 at the mean; 0.20 published.
+- **It falls as l grows, while the window needs l to grow.** With R = -1 kept it is at most 0.28 over the sources' range (0.32 with b_33 left free); 0.22 at the mean; 0.20 published.
 - *Conditions 1, 2 and 4 therefore exclude each other in this class.*
 
-**What is proven and what is not.** The formulas are algebra; the maxima over the sources' range are taken on a grid of 201 x 201 states. Checks: the plain-shear balance closes to 1e-16; 48 of 48 time marches of an independent script keep turbulence just inside the predicted ends and lose it just outside; the published
+**What is proven and what is not.** The formulas are algebra; the maxima over the sources' range are taken on grids of 201 x 201 and 401 x 401 states. Checks: the plain-shear balance closes to 1e-16; 48 of 48 time marches of an independent script keep turbulence just inside the predicted ends and lose it just outside; the published
 model's recorded window, -1.04 to +0.15, comes back exactly.
 **Correction to an earlier number.** The routine behind the "0 of 579" scan can miss equilibria with large |b|. T1 replaces that scan and gives the same answer.
 
@@ -105,7 +118,7 @@ model's recorded window, -1.04 to +0.15, comes back exactly.
 
 | Class | On paper today | Cheapest check | Cost | Odds: conditions 1 to 7 / full pass |
 |---|---|---|---|---|
-| **P/eps falling with rotation** | **no help for the pipe:** 0.655 comes from plain shear alone, whatever P/eps does under rotation. (The tighter 0.30 does assume one P/eps.) Window: on the symmetric line, at the mean, it *shrinks* as P/eps falls; for the published pair the upper end reaches +0.33 only at P/eps 0.25, where turbulence is dying | none needed for the pipe | - | 0 with the pipe in / 0 |
+| **P/eps falling with rotation** | **no help for the pipe:** 0.655 comes from plain shear alone, whatever P/eps does under rotation. (The tighter 0.28 does assume one P/eps.) Window: on the symmetric line, at the mean, it *shrinks* as P/eps falls; for the published pair the upper end reaches +0.33 only at P/eps 0.25, where turbulence is dying | none needed for the pipe | - | 0 with the pipe in / 0 |
 | **Terms quadratic in b** | the formulas above no longer hold; with symmetry and realisability kept, few numbers are free. Published forms come first: Fu, Launder & Tselepidakis; Craft & Launder; Ristorcelli, Lumley & Abid; Johansson & Hallbäck (*all from memory*) | the three numbers of T1 to T3 with their published constants | papers first; computing in minutes | 12% / under 1%. HOM12 (8) stays out of reach unless a coefficient depends on rotation |
 | **A second transported quantity** (structure tensors) | not touched by T1 to T3. Eddies long along the pipe cancel the source to within 4 to 16%. 9 of 27 numbers still have to be closed | the published structure model: conditions 1, 2, 3, 7 in homogeneous flow. Its pipe is on record: swirl 0.35 against 0.27, energy 20% high | a day, equations from the papers | 15% / under 2% |
 | **A solved roll amplitude** | rolls only; does nothing for the pipe or the stable wall | ROLL-W, on the rolls page (`ideas/v2_rolls.md`, branch `claude/b1d-v2-rival`) | minutes to an hour | its author: 8% for the check, 3% for the 24 rows |
@@ -160,6 +173,7 @@ Counts from the labels in `rows.json` and `rows_f7_f5t.json` (flow, quantity, ca
 - T3 depends on condition 4, which is our reading: transport is left out, and the 0.31 for A's share holds at N = 1.
 - Condition 2 rests on one low-Reynolds-number simulation. A longer run might show it decaying.
 - An upper end of +0.35 is not a measured need, so T2 alone doesn't explain the stable wall's -31%.
+- **T1 is sensitive to b_33 in plain shear.** A source with b_33 near +0.07 would undo it. The seven range from -0.094 to -0.039, without a stated uncertainty.
 - Plain shear is treated as steady; the stresses drift a little in some sources.
 - Strengths in section 1 come from the pages and the coordinator's messages; the judge's files are on another branch.
 - All data named here were seen before.
