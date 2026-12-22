@@ -69,6 +69,31 @@ def test_a_held_row_has_no_answer(tmp_path):
     assert rid not in {a["row_id"] for a in doc["answers"]} and "HELD" in text
 
 
+def test_a_low_shear_row_gets_its_distance_from_laminar(tmp_path):
+    rows = T.the_rows(False)
+    channel = next(i for i, r in rows.items() if r["flow"] == "channel")
+    doc, text = A.build(made_up(tmp_path, {channel: dict(shear_ratio=[0.4, 0.4])}), True)
+    assert A.NOT_TRANSPORT in text and "from laminar friction, start 1" in text and "start 2" in text
+
+
+def test_a_held_row_comes_back_only_as_the_shift_allows(tmp_path):
+    rows = T.the_rows(False)
+    rid = next(iter(rows))
+    for shift, right, wrong, status in ((0.01, "accept", "unconverged", "turbulent"),
+                                        (0.5, "unconverged", "accept", "unconverged")):
+        out = made_up(tmp_path / right, {rid: dict(newton_correction=dict(main=1e-3), newton_shift=dict(main=shift))})
+        held = A.blind(out, True)["held"]
+        assert [h["row_id"] for h in held] == [rid]
+        assert set(held[0]) == {"row_id", "record_sha256", "correction", "shift_in_step2_limits"}
+        ruling = dict(row_id=rid, record_sha256=held[0]["record_sha256"], ruling=right, report="made up")
+        doc, text = A.build(out, True, dict(rulings=[ruling]))
+        assert {a["row_id"]: a["status"] for a in doc["answers"]}[rid] == status and "held, ruled" in text
+        for bad, why in ((dict(ruling, ruling=wrong), "recorded shift"),
+                         (dict(ruling, record_sha256="0" * 64), "another record")):
+            with pytest.raises(A.Refused, match=why):
+                A.build(out, True, dict(rulings=[bad]))
+
+
 def test_nothing_is_read_until_every_part_is_in(tmp_path):
     with pytest.raises(A.Refused, match="until every part is in"):
         A.build(made_up(tmp_path, leave_out=2), True)

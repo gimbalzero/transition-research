@@ -107,7 +107,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
    for the sink flow. For two-equation models k = u_τ²/0.3 where that ν_t is above ν, falling as d² to the wall, and
    ω = k/ν_t.
    - Free shear layers use the starts and the laminar test given under "Free shear" below instead.
-   - A solution is **laminar** if its largest ν_t/ν anywhere is below 1. It is not the answer to a turbulent row. For a model that transports the Reynolds stresses ν_t is k/ω here (laminar if the largest k/(ων) is below 1 everywhere); the largest |shear stress|/(ν |mean strain|) is printed beside, and a turbulent row where that is below 1 is named "turbulent, shear stress below viscous".
+   - A solution is **laminar** if its largest ν_t/ν anywhere is below 1. It is not the answer to a turbulent row. For a model that transports the Reynolds stresses ν_t is k/ω here (laminar if the largest k/(ων) is below 1 everywhere); the largest |shear stress|/(ν |mean strain|) is printed beside, and a turbulent row where that is below 1 is named "turbulent, shear stress below viscous". Algebraic stress models are not covered by this sentence.
    - Both starts turbulent and equal within the limit of step 2: the finest-grid value of the first start, at the
      ordinary tolerance, is scored.
    - Both turbulent and different, or one turbulent and one laminar: "not unique". Both values are printed.

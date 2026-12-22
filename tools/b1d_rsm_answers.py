@@ -3,16 +3,27 @@
 
     python tools/b1d_rsm_answers.py DIR --answers A.json --notes N.md            # the rows
     python tools/b1d_rsm_answers.py DIR --answers A.json --notes N.md --trial    # the off-row stand-ins
+    python tools/b1d_rsm_answers.py DIR --blind B.json                           # the held rows, for the judge
+    python tools/b1d_rsm_answers.py DIR --answers A.json --notes N.md --rulings R.json
 
 Nothing is read into an answer until every row of the column is there, and every part was made by the same sources and
 tools. The status words are the frozen scorer's own (tools/b1d_score.py, imported): each word is offered to it and the
-one it accepts is kept, and the whole document must pass its evaluate() or nothing is written. A held row (correction
-above 1e-5) is left out and named in the notes. The notes hold what the answers format has no field for. Only counts are
-printed.
+one it accepts is kept, and the whole document must pass its evaluate() or nothing is written. The notes hold what the
+answers format has no field for. Only counts are printed.
+
+A held row (correction above 1e-5, SPEC section 4) is left out and named in the notes until it is ruled. --blind writes
+what the judge gets: the record's hash, the correction and the shift, with no value, centre, band or error. --rulings
+takes {"rulings": [{"row_id", "record_sha256", "ruling": "accept" or "unconverged", "report"}]}: as in the adapter, a
+ruling is about one record (the hash must match), "accept" is allowed only if the recorded shift is below a tenth of the
+step-2 limit and must then be given, and "unconverged" turns both starts into unconverged ones.
+
+Every row whose shear ratio is below 1 also gets its distance from laminar friction in the notes (the laminar solution on
+its own accepted grid, from the same model files, whose hashes must be the record's).
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -28,6 +39,9 @@ MMS_LOG = "validation/turbmom_b1d_ssglrr_mms.log"
 TWO_CODE_LOGS = ("validation/turbmom_b1d_ssglrr_compare.log", "validation/turbmom_b1d_ssglrr_extremes.log",
                  "validation/turbmom_b1d_ssglrr_rotation.log")
 HELD = 1e-5
+SHIFT_ACCEPTED = 0.1                               # SPEC section 4: a tenth of the step-2 limit (as in the adapter)
+MODEL_FILES = ("src/turbmom/b1d_ssglrr.py", "src/turbmom/b1d_ssglrr_rows.py")
+NOT_TRANSPORT = "a pass on this row is not a prediction of turbulent transport"
 # the strongest rotation with a committed two-code comparison (the rotation log); rows above it say so
 COVERED = {"rotating_channel": ("Ro", 2.0), "rotating_pipe": ("N", 1.4)}
 BELOW = "turbulent, shear stress below viscous"
@@ -69,7 +83,7 @@ def the_rows(trial):
 
 
 def read(directory, rows, trial):
-    """{row_id: (row record, provenance)}; refuses a missing row, a mixed set of sources, or a record of the other kind."""
+    """{row_id: (row record, provenance, sha256 of the record file)}; refuses a missing row, a mixed set of sources, or a record of the other kind."""
     got, stamps = {}, set()
     for path in sorted((Path(directory) / "rsm_records").glob("*.json")):
         rec = json.loads(path.read_text(encoding="utf-8"))
@@ -80,7 +94,7 @@ def read(directory, rows, trial):
         for rid, row in rec["rows"].items():
             if rid in got or rid not in rows:
                 raise Refused(f"{path.name}: row {rid} is {'there twice' if rid in got else 'not a row of this set'}")
-            got[rid] = (row, prov)
+            got[rid] = (row, prov, hashlib.sha256(path.read_bytes()).hexdigest())
     missing = [r for r in rows if r not in got]
     if missing:
         raise Refused(f"{len(missing)} rows have no record yet; nothing is read until every part is in")
@@ -128,8 +142,46 @@ def held(record):
     return any(v == "inf" or v > HELD for v in values)
 
 
-def notes(rid, row, record, status, diff):
+def ruled(record, digest, ruling, rid):
+    """the record as the judge's ruling leaves it."""
+    if ruling["record_sha256"] != digest:
+        raise Refused(f"ruling on {rid}: it is about another record")
+    shift = record["newton_shift"]["main"]
+    accept = shift != "inf" and shift < SHIFT_ACCEPTED
+    if ruling["ruling"] not in ("accept", "unconverged") or (ruling["ruling"] == "accept") != accept:
+        raise Refused(f"ruling on {rid}: {ruling['ruling']!r}, but the recorded shift is {shift} of the step-2 limit "
+                      f"(accept below {SHIFT_ACCEPTED})")
+    if accept:
+        return record
+    record = json.loads(json.dumps(record))
+    starts = record["solves"]["main"]["starts"]
+    for i, t in enumerate(starts):
+        grid = (t.get("grids") or [t.get("grid") or S.N_MAX])[-1]
+        starts[i] = dict(start=t["start"], iteration_converged=False, grid=grid,
+                         attempts=[f"held solve ruled unconverged ({ruling['report']})"])
+    return record
+
+
+def from_laminar(row, record, case, prov, trial):
+    """the row's quantity over its laminar value, minus 1, for each start that has a value."""
+    if not trial and any(prov["source_sha256"][f] != hashlib.sha256((ROOT / f).read_bytes()).hexdigest()
+                         for f in MODEL_FILES):
+        raise Refused("the model files here are not those that made the records; use a checkout of that commit")
+    mine, rows_map = T.R.load(ROOT, "b1d_ssglrr_rows"), T.R.load(ROOT, "b1d_rows_map")
+    key, out = rows_map.quantity_key(row), []
+    for start in record["solves"]["main"]["starts"]:
+        if "grids" in start:
+            lam = mine.laminar_values(case["flow"], mine.build(case), start["grids"][1])[key]
+            out.append(f"start {start['start']}: {start['values'][1] / lam - 1:+.4g} on {start['grids'][1]} intervals")
+    return out
+
+
+def notes(rid, row, record, status, diff, case, prov, trial):
     out = []
+    low = [x for x in record["shear_ratio"] if x is not None and x < 1]
+    if low:
+        out.append(f"shear stress below viscous on a start (ratio {min(low):.3g}): {NOT_TRANSPORT}")
+        out += [f"from laminar friction, {x}" for x in from_laminar(row, record, case, prov, trial)]
     shear = record["shear_ratio"][0]
     if status == "turbulent" and shear is not None and shear < 1:
         out.append(f"{BELOW} (largest |shear stress|/(nu |strain|) {shear:.3g})")
@@ -150,21 +202,39 @@ def notes(rid, row, record, status, diff):
     return out
 
 
-def build(directory, trial):
+def blind(directory, trial):
+    """what the judge gets of the held rows: no value, centre, band or error."""
     rows = the_rows(trial)
+    return dict(held=[dict(row_id=rid, record_sha256=digest, correction=record["newton_correction"]["main"],
+                           shift_in_step2_limits=record["newton_shift"]["main"])
+                      for rid, (record, _, digest) in read(directory, rows, trial).items() if held(record)])
+
+
+def build(directory, trial, rulings=None):
+    rows = the_rows(trial)
+    cases = {r["row_id"]: case for case, group in T.cases(rows) for r in group}
+    rulings = {r["row_id"]: r for r in (rulings or {}).get("rulings", [])}
     records = read(directory, rows, trial)
+    unknown = [r for r in rulings if r not in records or not held(records[r][0])]
+    if unknown:
+        raise Refused(f"rulings on rows that are not held: {', '.join(unknown)}")
     diffs = two_code()
     answers, lines = [], ["# Notes beside the SSG/LRR-omega answers", "",
                           "The rough-wall rows are \"cannot run\": the published model has no roughness condition. They "
                           "are not solved and are not in these answers.", ""]
     for rid, row in rows.items():
-        record, prov = records[rid]
+        record, prov, digest = records[rid]
+        said = []
         if held(record):
-            lines += [f"## {rid}", f"- HELD (SPEC section 4): correction {record['newton_correction']}; no answer", ""]
-            continue
+            if rid not in rulings:
+                lines += [f"## {rid}", f"- HELD (SPEC section 4): correction {record['newton_correction']}; no answer",
+                          ""]
+                continue
+            record = ruled(record, digest, rulings[rid], rid)
+            said = [f"held, ruled {rulings[rid]['ruling']} ({rulings[rid]['report']})"]
         a = answer(rid, row, record, prov, diffs.get(row["flow"]))
         answers.append(a)
-        said = notes(rid, row, record, a["status"], diffs.get(row["flow"]))
+        said += notes(rid, row, record, a["status"], diffs.get(row["flow"]), cases[rid], prov, trial)
         if said:
             lines += [f"## {rid}"] + [f"- {x}" for x in said] + [""]
     doc = dict(format=S.FORMAT, columns={T.COLUMN: dict(cal_key=None, reference=None, section8=section8())},
@@ -179,12 +249,22 @@ def build(directory, trial):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("directory")
-    ap.add_argument("--answers", required=True)
-    ap.add_argument("--notes", required=True)
+    ap.add_argument("--answers")
+    ap.add_argument("--notes")
+    ap.add_argument("--blind")
+    ap.add_argument("--rulings")
     ap.add_argument("--trial", action="store_true")
     args = ap.parse_args(argv)
     try:
-        doc, text = build(args.directory, args.trial)
+        if args.blind:
+            found = blind(args.directory, args.trial)
+            Path(args.blind).write_text(json.dumps(found, indent=1) + "\n", encoding="utf-8")
+            print(f"{len(found['held'])} held rows written")
+            return 0
+        if not (args.answers and args.notes):
+            raise SystemExit("give --answers and --notes, or --blind")
+        rulings = json.loads(Path(args.rulings).read_text(encoding="utf-8")) if args.rulings else None
+        doc, text = build(args.directory, args.trial, rulings)
     except Refused as e:
         raise SystemExit(f"refused: {e}") from None
     Path(args.answers).write_text(json.dumps(doc, indent=1, allow_nan=False) + "\n", encoding="utf-8")

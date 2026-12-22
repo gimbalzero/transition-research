@@ -141,7 +141,10 @@ falling as d² to the wall; `R = (2/3) k I` with the shear stresses `−ν_t` ti
 `ω = max(k/ν_t, 6ν/(β^ω d²))`; U, V from a momentum solve with a damped mixing length. **Laminar** (changed after the
 judge's finding, before any row): the largest `k/(ων)` below 1 everywhere. The largest `|R_shear·S|/(ν |S|²)`, which this
 page's code used before, is printed beside; a turbulent row where it is below 1 is named "turbulent, shear stress below
-viscous". All other convergence rules are SPEC section 4's.
+viscous". This is for models that transport the stresses; algebraic stress models are not covered. All other convergence
+rules are SPEC section 4's.
+In the notes beside the answers every row with a shear ratio below 1 prints its distance from laminar friction, and a pass
+there is not a prediction of turbulent transport. A held row comes back through the reader's `--blind` and `--rulings`.
 
 ## 6. Flow by flow
 
