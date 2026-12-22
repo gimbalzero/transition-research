@@ -34,7 +34,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 176.**
+**M so far: 214.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -75,6 +75,10 @@ already been touched by some version of our code (SPEC section 9).
 | 1 | 12-22 | "the same rolls in both flows", paper estimate ([page](../ideas/v2_couette_bound.md)) | plane Couette against plane channel, Re_τ about 500, 950, 2000 | ww at equal y/h | can't be the whole explanation: Couette +0.8 u_τ² at y/h 0.1. |
 | 3 | 12-22 | gap with zero stress at one smooth wall: S-A, k-ω 2006, and a plain `1/l` equation (option, not a version); no line, a replay of the judge's solves ([script](../ideas/v2_rival_scripts/stressfree_gap.py), [page, sections 10 and 12](../ideas/v2_supply.md)) | no row; H = 10³ and 10⁶ in ν/u_p, `1/l` without viscosity; two grids | local velocity exponent | below a tenth of the gap: S-A 0.55 to 0.60 and `1/l` 0.51 to 0.66, near a square root; k-ω 0.75 to 0.99, not one |
 | 2 | 12-22 | version 1 unchanged, below its fitted range (diagnosis, no candidate); line first ([page](run3/diagnosis.md), [script](screens/low_re_channel.py)) | plane channel Re_τ 109, 150 (not rows) | friction at equal Re_b | +8.3%, +2.9%: the damping form is wrong at low Reynolds number |
+| 6 | 12-22 | damping by the local eddy size, l₀√τ/ν, no new constant, S-DAMP-1; line first ([page](https://github.com/gimbalzero/transition-research/blob/99e69ce602811436c0c712b6c78014c35068dc54/reports/turbmom_ops/ideas/v2_low_re_damping.md)); 1 of the 6 is version 1 as control | plane channel Re_τ 109, 150; pipe Re_b 5300 (not rows); two flows without data | friction, near-wall length | failed: friction -4.5% (channel 150), -3.5% (pipe), core too peaked |
+| 11 | 12-22 | damping and length below the viscous layer's edge follow the stress at that edge, S-DAMP-3; line first, the edge value 1 chosen after seeing the data; 3 of the 11 are version 1 as control (same page) | the same with pipes Re_τ 361, 550, 1000 and others (not rows) | friction, near-wall length | failed 2 of 5 lines: friction -2.8% (channel 150), -3.2% (pipe 361); spread over six flows 9.6 to 2.1 points |
+| 1 | 12-22 | a third form, stopped on paper (same page) | none | none | not run |
+| 20 | 12-22 | five ways to put roughness in (shift, slip, added length, changed damping, k-ω with Wilcox's condition) at the same ΔU⁺ ([page](https://github.com/gimbalzero/transition-research/blob/dd3d028/reports/turbmom_ops/b1d/screen_rough.md)) | models only, no flow data | friction, outer velocity | can't be told apart: largest gap 0.25, below the 0.3 floor; they differ near the wall only |
 
 ## Owed before version 1
 
