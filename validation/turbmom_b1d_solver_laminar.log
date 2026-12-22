@@ -1,4 +1,4 @@
-B1D laminar exact solutions, n = 400; err in units of 1e-4 (pass <= 1.000)
+B1D laminar exact solutions, n = 400; err in units of 1e-4 (pass <= 1.000) [solver src/turbmom/b1d.py sha256:4bf5294b6d4571f31c2890c3fa036314c7820fc77233aaa08b48ca07c325f8f3]
 channel                            Ub_plus         exact       233.333 computed       233.332 err    0.049 PASS
 pipe                               Ub_plus         exact       86.6025 computed       86.6022 err    0.043 PASS
 pipe                               lambda          exact    0.00106667 computed    0.00106668 err    0.085 PASS

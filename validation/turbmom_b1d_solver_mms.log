@@ -1,4 +1,4 @@
-B1D manufactured solutions: max error / max field, units of 1e-4, at n = 100 200 400 800; order 400->800
+B1D manufactured solutions: max error / max field, units of 1e-4, at n = 100 200 400 800; order 400->800 [solver src/turbmom/b1d.py sha256:4bf5294b6d4571f31c2890c3fa036314c7820fc77233aaa08b48ca07c325f8f3]
 planar low                 sa   u       1.484     0.371     0.093     0.023  order  2.00 PASS
 planar low                 sa   nt      0.835     0.209     0.052     0.013  order  2.00 PASS
 planar low                 kw   u       0.026     0.006     0.002     0.000  order  2.00 PASS
