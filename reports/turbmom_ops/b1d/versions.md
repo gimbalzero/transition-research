@@ -33,7 +33,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 171.**
+**M so far: 174.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -72,6 +72,7 @@ already been touched by some version of our code (SPEC section 9).
 | 6 | 12-22 | renewed eddies, S-RENEW, frozen before the run ([judge](../judge/v2_renew_audit.md)) | rotating pipe, Re_τ0 500, 1140, 2000, simulated shears (not rows) | stress ratios L1 to L3, convex side L4 | failed by its frozen text at Re_τ0 500, N 1; no verdict at N 2; equal lives fail at N 1 |
 | 9 | 12-22 | exactly symmetric rapid term with a size-dependent pair, route A screen, lines first ([page](screen_route_a.md), [judge](../judge/v2_renew_audit.md)) | homogeneous shear, plain and rotating | plain shear, rotation range, pipe share, two laboratory sets | failed: range too narrow at both ends |
 | 1 | 12-22 | "the same rolls in both flows", paper estimate ([page](../ideas/v2_couette_bound.md)) | plane Couette against plane channel, Re_τ about 500, 950, 2000 | ww at equal y/h | can't be the whole explanation: Couette +0.8 u_τ² at y/h 0.1. |
+| 3 | 12-22 | gap with zero stress at one smooth wall: S-A, k-ω 2006, and a plain `1/l` equation (option, not a version); no line, a replay of the judge's solves ([script](../ideas/v2_rival_scripts/stressfree_gap.py), [page, sections 10 and 12](../ideas/v2_supply.md)) | no row; H = 10³ and 10⁶ in ν/u_p, `1/l` without viscosity; two grids | local velocity exponent | below a tenth of the gap: S-A 0.55 to 0.60 and `1/l` 0.51 to 0.66, near a square root; k-ω 0.75 to 0.99, not one |
 
 ## Owed before version 1
 

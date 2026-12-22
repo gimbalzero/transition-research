@@ -35,7 +35,7 @@ for name, sw, ss, be in (("k-omega 2006", .5, .6, .0708), ("SSG/LRR-omega, wall 
     k, w = d**a, np.sqrt(W2) * d**(a / 2 - 1)
     print(f"     residuals {abs(g(ss*k/w*g(k))/(bs*k*w)-1)[9:-9].max():.1e} {abs(g(sw*k/w*g(w))/(be*w*w)-1)[9:-9].max():.1e}")
 
-print("Q4 S-A: viscosity N d^1.5 needs cb1 (x + 1/kap^2) - cw1 fw(r) + (3 + 2.25 cb2)/sig = 0 with x = S d^.5/N > 0")
+print("Q4 S-A (corrected 2026-12-22: far from viscosity fv2 -> 0, so its modified shear is S itself)")
 cb1, cb2, sig, kap, cw2, cw3 = .1355, .622, 2 / 3, .41, .3, 2.
 cw1 = cb1 / kap**2 + (1 + cb2) / sig
 
@@ -45,6 +45,27 @@ def fw(r):
     return g * ((1 + cw3**6) / (g**6 + cw3**6))**(1 / 6)
 
 
-x = np.geomspace(1e-6, 1e6, 100001)
-f = cb1 * (x + 1 / kap**2) - cw1 * fw(1 / (1 + kap**2 * x)) + (3 + 2.25 * cb2) / sig
-print(f"  smallest value over all x > 0: {f.min():.3f} -> {'NONE' if f.min() > 0 else 'exists'}; supply alone: viscosity ~ d^1, velocity ~ d^1")
+print(f"  log law, viscosity kap d: residual {cb1/kap**2 - cw1*fw(1.) + (1+cb2)/sig:+.1e} (with the withdrawn form S + v/(kap d)^2: {2*cb1/kap**2 - cw1*fw(.5) + (1+cb2)/sig:+.3f})")
+x = np.geomspace(1e-6, 1e6, 100001)                 # viscosity N d^1.5, x = S d^.5/N > 0, r = 1/(kap^2 x), capped at 10
+f = cb1 * x - cw1 * fw(np.minimum(1 / (kap**2 * x), 10)) + (3 + 2.25 * cb2) / sig
+print(f"  square-root layer: largest destruction {cw1*fw(10.):.3f}, diffusion {(3+2.25*cb2)/sig:.3f}, smallest source {f.min():+.3f} -> {'NONE, narrowly' if f.min() > 0 else 'exists'}")
+m = brentq(lambda m: (m * (2 * m - 1) + cb2 * m * m) / sig - cw1 * fw(10.), 1, 2)
+print(f"  supply alone, r at its cap of 10: viscosity ~ d^{m:.3f}, velocity ~ d^{2-m:.3f}")
+
+print("Q5 is the k-l layer of Q2 approached from its ends? Perturb k by a d^s and psi by b d^s (relative)")
+c1, c2, s0 = .9, .9 + Ylog / 2.44, 2.44
+Y = (c2 - c1) / (5 / s0 - 1.5 * c1 / s0)
+X = 1 - 1.5 * Y / s0
+
+
+def det(s):                                         # nu_t ~ psi/k^.5, eps ~ k^2.5/psi, P ~ 1/nu_t at given stress
+    M = []
+    for a, b in ((1., 0.), (0., 1.)):
+        n = b - a / 2
+        M.append((-X * n - (2.5 * a - b) + Y / s0 * (s + 1.5) * (n + (1 + s) * a),
+                  (b - a) * (c1 * X - c2) - c1 * X * n - c2 * (2.5 * a - b) + Y / s0 * (s + 2.5) * (2 * n + (2 + s) * b)))
+    return M[0][0] * M[1][1] - M[0][1] * M[1][0]
+
+
+s = np.linspace(-9, 9, 5)
+print("  exponents s:", " ".join("%+.2f" % v for v in sorted(np.roots(np.polyfit(s, [det(v) for v in s], 4)).real)[::-1]), "(two conditions at each end need two of each sign)")

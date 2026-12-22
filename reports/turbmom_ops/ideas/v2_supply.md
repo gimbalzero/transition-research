@@ -1,11 +1,13 @@
 # Supply across the layer: what is exact, who has it, and the smallest law
 
-2026-12-22. Paper only: no flow solved, no profile read, nothing fitted. Exponents checked in [supply_check.py](v2_rival_scripts/supply_check.py) (S1 to S4). By an instruction of the same day, nothing here is argued from the KKH or CPQS rows' values.
+2026-12-22. Paper only, except one gap that is no row (section 10): no profile read, nothing fitted. Exponents checked in [supply_check.py](v2_rival_scripts/supply_check.py) (S1 to S4). By an instruction of the same day, nothing here is argued from the KKH or CPQS rows' values.
 
 ## 0. Answer
 
+> **Judged 2026-12-22: unsound as written at 9b1e740; corrected since.** S-A was wrong (section 10). No direction for a new rule comes out of this page, except stress memory at the 8 sign-change rows (section 11).
+
 - **What would ours do that plain gradient diffusion doesn't? Nothing.** Law L below *is* plain gradient diffusion. The coordinator has told me that S-A, k-ω and SST all miss the 15 target rows. They all have such diffusion. So by the test I set in section 6, **L is pointless and is dropped.** SUP-1 needn't run.
-- **Necessary condition with a number** (section 8): in a steady layer without mean shear, the velocity scale must fall as distance^-n with n between 1 and 1.5. k-ω 2006 meets it (1.34); standard k-ε, SST and S-A don't. Meeting it isn't enough, since k-ω misses the rows too.
+- **A number to watch, not a criterion** (section 8): in a steady layer without mean shear, the velocity scale should fall as distance^-n with n between 1 and 1.5. k-ω 2006 gives 1.34; standard k-ε and SST fall outside. The range rests on abstracts and quotations.
 
 - **Version 1 fails by form where the stress vanishes.** Its viscosity goes to zero there. Next to a stress-free wall its velocity rises as distance^0.86, where Stratford's argument, supported by a published simulation, gives distance^0.5. No constant repairs that while the
   length is tied to the far wall's stress.
@@ -46,7 +48,7 @@ So in supply the eddy-viscosity yardsticks fall short by *constant* only, if at 
 
 **Version 1 in detail (S3, S4).** `ν_t = l√τ` with `l` proportional to `τ̂^p`, p = 0.639, so `ν_t` goes as `τ^1.14`.
 - *At an interior zero:* viscosity zero, and shear grows as `τ^-0.14`. Both are wrong: smooth averages need a finite viscosity (D77 found this for the centre).
-- *At a stress-free wall:* that wall "owns nothing", so `l` doesn't know it is there. The velocity exponent is 1.5 - p = 0.86. Taking p to 1 would give 0.5 there but spoil the channel.
+- *At a stress-free wall:* that wall "owns nothing", so `l` doesn't know it is there. The velocity exponent is 1.5 - p = 0.86. Taking p to 1 would give 0.5 there. That it would spoil the channel is my assertion, not shown.
 
 ## 3. The smallest law
 
@@ -141,11 +143,10 @@ Don't build L as version 2 on its own. It trades Couette rows for Couette-Poiseu
 | k-ω 2006 | **1.34** |
 | standard k-ε | 2.49 |
 | SST away from walls | about 16: it hardly spreads at all |
-| S-A | 0.62, with a length set to `y` by hand: without a wall it only diffuses and loses nothing |
 | Law L | not predicted: its length isn't defined without walls |
 | Version 1 | no turbulence at all |
 
-**Condition S:** *1 ≤ n ≤ 1.5, from the rule's own equations, with no length put in by hand.* It uses no row and no wall. It is necessary, not sufficient. Of the models in the table only k-ω 2006 meets it.
+**Condition S:** *1 ≤ n ≤ 1.5, from the rule's own equations, with no length put in by hand.* It uses no row and no wall. It is necessary, not sufficient. Of the models in the table only k-ω 2006 meets it. SST's 16 comes from a near-cancellation and is very sensitive to its constants. *Not usable as a criterion yet:* the range rests on abstracts and quotations. (An S-A value stood here; it wasn't a decay exponent and is removed.)
 
 **What plain diffusion of one scalar can't do, by form**
 
@@ -163,9 +164,9 @@ the coordinator's to do. Odds that a one-scalar supply law passes most of the 15
 
 ## 10. Stress models: Stratford's square root and the log law from one set of constants
 
-> **Added 2026-12-22, text below unchanged; see section 12.** (a) The no-go for ω and ε is **already published**. (b) Condition R also needs `P > 0` in the layer, not stated below. (c) The `k·l` "yes" is **withdrawn** for a plain equation: it can't also give decay in time and growing homogeneous shear.
+> **Corrected 2026-12-22 on the judge's report.** S-A was wrong: I used its near-wall shear correction where it has died out. The `k·l` "yes" was existence only. Condition R is probably known already.
 
-(There is no section 9; the number was given by the coordinator.) Algebra in [squareroot.py](v2_rival_scripts/squareroot.py) (Q1 to Q4). No flow solved; the SSG/LRR-ω score isn't needed.
+(There is no section 9; the number was given by the coordinator.) Algebra in [squareroot.py](v2_rival_scripts/squareroot.py) (Q1 to Q5). No row solved; the SSG/LRR-ω score isn't needed.
 
 **What decides is the length equation, not the stresses.** Next to a stress-free wall, with `τ = p'd` and viscosity left out, Stratford's layer has stresses and `k` proportional to `d`, length to `d`, shear to `d^-1/2`. Any model with constant ratios `uv/k`, `vv/k` allows that *scaling*.
 Whether a *solution* exists is another matter, and depends on two balances:
@@ -177,32 +178,42 @@ Both can hold only if, with `r = p + q`, `Y = ν_t k/(ε d²)` and diffusion num
     c₂ - c₁ = Y [ r(r + ½)/s_ψ - 1.5 c₁/s_k ],   Y > 0
     log law:  c₂ - c₁ = q² Y_log/s_ψ,            Y_log > 0      (so c₂ > c₁)
 
-**Condition R:** `r(r + ½)/s_ψ > 1.5 c₁/s_k`. With it, one set of constants gives both laws.
+**Condition R:** `r(r + ½)/s_ψ > 1.5 c₁/s_k`, and `P > 0` in the layer. It is necessary for a solution to exist. It doesn't say that a flow would approach it.
 
 | Scale variable | r | Square-root layer? |
 |---|---|---|
 | ω: k-ω 2006, SSG/LRR-ω near walls | -½ | **no:** its diffusion is exactly zero there |
 | ε: k-ε, elliptic stress model | ½ | **no:** diffusion about five times too weak or more |
-| S-A (own equation) | - | **no:** its source is positive for every shear |
-| `k·l` type | 2 | **yes** by form, if `c₂` is set by the log law |
+| S-A (own equation) | - | **not exactly, but only just:** destruction reaches 6.495, diffusion is 6.599 |
+| `k·l` type | 2 | **exists on paper only:** not approached from its ends (Q5) |
 | Law L, prescribed length | - | yes |
 
-**So the published stress models don't have it, by this argument.** Separating zero stress from zero shear doesn't help: that is another fault. Where no such layer exists, supply from the strong side takes over near the wall. The velocity then goes as `d^0.75` for k-ω 2006, `d^0.74` for SSG/LRR-ω and `d^1` for S-A, against `d^0.5`.
+**So ω and ε equations of this form have no exact square-root layer.** Where none exists, supply from the strong side takes over near the wall in a long layer. The velocity then goes as `d^0.75` for k-ω 2006, `d^0.74` for SSG/LRR-ω and `d^0.51` for S-A.
 
-**This conflicts with a published sentence.** Coleman et al. 2017 write that "models of the classical type will naturally satisfy Stratford scaling and produce square-root layers", S-A with inaccurate constants. They show no derivation in the text I searched. Either they mean the scaling, or a finite range at their Reynolds numbers, or I am wrong.
-**I can't settle it on paper; the judge should check Q1 to Q4 first.** My result is for the limit of a long layer, far from viscosity and from the other wall.
+**In a full gap, with viscosity** ([stressfree_gap.py](v2_rival_scripts/stressfree_gap.py); my own solver, terms as in `src/turbmom/b1d.py`; it reproduces the judge's table). Zero stress at one smooth wall, gap `H` in `ν/u_p`. Local exponent, 0.5 for a square root; 400 and 800 cells agree to 0.007:
+
+| y/H | 0.001 | 0.01 | 0.1 | 0.2 |
+|---|---|---|---|---|
+| S-A, H = 10⁶ | 0.546 | 0.555 | 0.602 | 0.891 |
+| k-ω 2006, H = 10⁶ | 0.747 | 0.771 | 0.993 | 1.234 |
+| S-A, H = 10³ | 2.00 (viscous) | 0.37 | 0.61 | 0.89 |
+| k-ω 2006, H = 10³ | 1.82 (viscous) | 0.46 | 0.96 | 1.22 |
+
+- **S-A looks like a square root** with a slowly drifting slope. **k-ω never does.** Its 0.75 shows only close to the wall of a long gap.
+- **Coleman et al. 2017 stand for S-A.** They write that "models of the classical type will naturally satisfy Stratford scaling and produce square-root layers". For k-ω a conflict is left only if they mean solutions and not scaling.
+- **S-A comes close and still misses these rows** (told by the coordinator). So a missing square-root layer isn't shown to be the standard models' fault.
+
+**The `k·l` layer isn't approached (Q5).** Small departures from it go as `d^s` with s = +4.39, -1.96, -3.44, -7.49. Two conditions at each end need two of each sign. The judge also solved it over four decades: it leaves the square root, and a 2% change at the outer end removes it (that solve isn't committed). Also, a wall term folded into a constant `c₂` would differ between the two layers. Tested for this one set of constants.
 
 **What the near-wall limit adds.** With no wall stress the units are `u_p = (ν p')^{1/3}` and `ν/u_p`, and the velocity starts as `½(y⁻)²`.
 - It gives the additive constant, not the exponent, and one condition on form: near-wall damping mustn't use the wall's `u_τ`, which is zero there. Damping on the local stress gives a finite answer. The elliptic model's length and the ω wall value contain no `u_τ` either.
 - So `u⁺ = f(y⁺)` can't hold as the wall stress goes to zero. A rule built on it fails there.
 
-**Could it be built?** Stresses from a published pressure model with a `k·l`-type length equation. Such length equations exist (Rotta; Mellor & Yamada), but the ones I remember need a wall-distance term for the log law. Constants: `c₂` from the log law, `c₁` and `s_ψ` free, to be fitted on homogeneous shear, the shear-free layer (condition S) and channel. *Whether conditions R and S can
-hold together isn't checked.*
+**Withdrawn as a direction:** stresses with a `k·l`-type length equation.
 
-**What it could reach:** the 7 rows with a stress-free wall by form; the 8 sign-change rows only through the stress equations. Rotation, rolls and roughness get nothing. **Odds:** that both conditions can be met with one set, 50%; that this passes most of the 15 rows at our limits, about 5%. The rows score the *driven* wall in the 7 cases, and the weak side may matter
-little there. That last point is a reason not to choose this class for these rows alone.
+**Prior art.** Huang & Bradshaw 1995 and Catris & Aupoix 1999/2000 put conditions of this kind on length equations (the judge read abstracts only). The no-go for ω and ε is also in Rao & Hassan 1996 and, as cited by Knopp et al. 2023, Durbin & Reif 2001, problem 6.14.
 
-*From memory:* the constants of all models except the elliptic one, and the form of the `k·l` equation.
+*From memory:* the constants of k-ε and `k·l` (the judge found the others in the repository), and the form of the `k·l` equation.
 
 ## 11. Stress carried by arriving turbulence: derived, and my guess in section 8 was wrong
 
@@ -219,13 +230,13 @@ little there. That last point is a reason not to choose this class for these row
 
 (C1 = 1.8, C2 = 0.6, from memory; `a₁ = 0.34` at P = ε.)
 
-- **Withdrawn:** that the standard models give arriving turbulence the same stress per energy as home-made. They don't. A viscosity `k²/ε` or `k/ω` lowers it as `√(P/ε)`, within 6% of the stress equations when the arrivals carry no stress. (S-A has no energy to compare.)
-- **What the stress equations add is memory of the stress:** where there is no shear, `a = a_s/C1`, about 0.56 of what arrives, with its sign. This is the offset between zero stress and zero shear. An eddy viscosity gives zero there.
+- **Withdrawn:** that the standard models give arriving turbulence the same stress per energy as home-made. They don't. A viscosity `k²/ε` or `k/ω` lowers it as `√(P/ε)`, within 6% of the stress equations when the arrivals carry no stress **and have the home-made `vv/k` of 0.52**. If they arrive with `vv/k` = 1 it is 18 to 21% too low at P/ε of 0.25 and below, and up to 32% with C1 = 1.5, C2 = 0.4. (S-A has no energy to compare.)
+- **What the stress equations add is memory of the stress:** where there is no shear, `a = a_s/C1`, 0.56 of what arrives, with its sign (0.67 at C1 = 1.5, 0.33 at C1 = 3). This is the offset between zero stress and zero shear. An eddy viscosity gives zero there.
 - **Size:** it matters where production is under about half of the dissipation, so near the zeros only.
 - `vv/k` hardly changes (0.52 to 0.58): no new effect.
 - *Assumed:* the two pressure constants, local homogeneous pressure, and that supply of `uv` has a definite ratio to supply of `k`. In Stratford's layer that ratio is `a` itself, by similarity, so section 10 is unchanged.
 
-**So supply has two derived faults in the standard models, not three:** no stress memory (eddy viscosities; 8 rows), and no true square-root layer (all by section 10, if it survives the judge; 7 rows). I know of no form that cures both except stress transport with a `k·l`-type length.
+**What is left of supply: stress memory only,** at the 8 sign-change rows. Eddy viscosities lack it, stress models have it. *Judged sound with limits, as a statement about form.* The square-root fault is withdrawn: S-A has the layer in practice, and k-ω doesn't (section 10).
 
 **The decay number, sources now opened.**
 - *Briggs et al. 1996, abstract read at the journal:* a forced simulation gives 1.35; two-equation models 1.25 to 2.5; grid experiments 1 (Hannoun et al. 1989) to 1.5 (Nokes 1988). My 1.34 for k-ω 2006 and 2.49 for k-ε fall inside their range for models.
@@ -233,37 +244,14 @@ little there. That last point is a reason not to choose this class for these row
 - *Matinpour et al. 2020, passages read:* the same law, with a warning that circulation in the box changes the decay.
 - **Status:** 1.35 is a *simulated* value at low Reynolds number (58 on the Taylor scale). 1 to 1.5 is *measured* by others and quoted by Briggs; I haven't opened those papers. The spread is real, so the condition should stay a range.
 
-## 12. Published k-times-length models in my own conditions
+## 12. Published k-times-length models
 
-Constants from the sources, algebra in [kl_models.py](v2_rival_scripts/kl_models.py). No flow solved.
-
-**No published model I checked has both cures in my conditions. One claims both: Knopp et al. 2023, a modified SSG/LRR-ω.** It is the next comparison, and the idea of combining the two is theirs, not ours.
-
-| Model | Stress memory | Square-root layer | Shear-free decay (1 to 1.5) | Rotation, rolls, roughness |
-|---|---|---|---|---|
-| k-kL-MEAH2015 (NASA page) | no | **no** | 3.8, fails | nothing |
-| KSKL, `√k·L` (Menter & Egorov; constants from our prior-art report) | no | **no** | 2.8, fails | nothing |
-| Mellor-Yamada `q²l` (constants in Kantha 2004) | depends on level | **no** | 1.9 with wall term, 1.4 without | not checked |
-| Kantha 2004, general `q^m l^n` | algebraic | **no:** it is the ε equation rewritten | 1, by calibration | nothing in the parts read |
-| RSM-kL (Abdol-Hamid 2018) | yes | **no**, if its kL equation is as above | as k-kL, not computed | rotation through exact production; rolls and roughness nothing |
-| SSG/LRR-ω with Knopp's term | yes | **claimed**, see below | not checked | as RSM-kL |
-
-- **Why the first three fail.** They pass the diffusion half of condition R, but not `c₂ > c₁`: 0.79 against 1.2, 0.18 against 0.8, 1.0 against 1.8. Their log law comes from an extra term (von Kármán length or wall distance). In the square-root layer that term is too weak, and the source is positive for every length. The limiter changes nothing.
-- **Knopp's term** multiplies ω production by `1 + C`. It is on only between blending functions, needs the boundary-layer edge, and is **switched off where the wall stress isn't positive**, so as published it does nothing at our stress-free wall. By my energy balance `C` must exceed 0.5; they derive 0.5 without supply of energy and use 0.335 after calibration.
-- **Not evaluated:** Rotta's own constants (not found); Maduta & Jakirlić (search summary: ω of the homogeneous dissipation plus a von Kármán length, no square-root claim seen); Eisfeld & Rumsey's length correction (no square-root claim seen).
-
-**Section 10's no-go is not new.** Rao & Hassan 1996 state it for k-ω and k-ε, and Knopp et al. cite Durbin & Reif 2001, problem 6.14. That supports section 10 against the sentence in Coleman et al. 2017. The judge should know.
-
-**A correction to section 10, from reading Kantha.** Two more flows bind the same constants: decay in time (`k ~ t^-m`) and homogeneous shear, where production exceeds dissipation. For `ψ = k^p l^q` they give `c₂ = p + q/2 - q/m`, and `c₁` between `c₂` and `p + q/2`. With `q > 0` this means `c₂ < c₁`, so **no plain `k·l` equation has a log law**. That is why the published ones all carry an extra term.
-
-**What is left is `q < 0` with little `k` in it.** I asked five flows at once: decay in time, homogeneous shear, log law, shear-free decay, square-root layer. With `q = -1`, over 36 textbook combinations of the measured numbers:
-
-| ψ | 1/(k·l) | k^-½/l | k^-¼/l | **1/l** | k^0.1/l | ω | ε |
-|---|---|---|---|---|---|---|---|
-| combinations that work | 0 | 24 | 24 | **36** | 0 | 0 | 0 |
-
-An equation for `1/l` with plain gradient diffusion passes all five with its four ordinary constants. Its `c₁` comes out near zero: shear doesn't act on the length, which is Tennekes' argument (quoted by Kantha).
-- **This is form, not evidence:** the constants are set by four of the flows, and the fifth only had to exist.
-- `1/l` sits at the edge of the window, and production vanishes in the layer at decay exponent 1.
-- *From memory:* `m` = 1 to 1.4 and production over dissipation = 1.4 to 1.8. *Not checked:* near-wall behaviour, turbulent edges, stability, other `q < 0`.
-- **It may well be published.** Catris & Aupoix 2000 calibrate length equations on this kind of condition; I couldn't get the paper. It should be read before anybody calls `1/l` ours.
+Stopped on the coordinator's word; the longer version is in commit df7028d, algebra in [kl_models.py](v2_rival_scripts/kl_models.py).
+- **Read:** k-kL-MEAH2015, KSKL and Mellor-Yamada `q²l` have no square-root layer with their published constants. A stress model on kL exists (Abdol-Hamid 2018). Knopp et al. 2023 add a half-power term to SSG/LRR-ω, switched off where the wall stress isn't positive. So stress transport with a repaired length equation is published, not ours.
+- **An option, not built** (coordinator's decision): a plain equation for `1/l`, to be used only if a route needs a length equation. It can satisfy decay in time, homogeneous shear, log law, shear-free decay and the square-root layer at once.
+  - *The test is thin.* Given the other four, its layer exists exactly when `2n² > 1 + n`, so for any shear-free exponent n above 1. My scan started at 1.05. At n = 1, a measured value quoted in section 11, 0 of 9 sets pass. This is a consistency check, not a prediction.
+  - *A family, not a point.* All 36 sets pass for `k^p l^q` with q = -½, p -0.66 to -0.26; q = -1, p -0.83 to -0.51 and -0.21 to 0.01; q = -2, p -1.16 to -1.01 and -0.42 to 0.27. `1/l` sits near an edge and nothing selects it. Its `c₁` runs from -0.10 to 0.21.
+  - *In its favour:* the layer is approached from both ends in all 36 sets, though slowly (slowest exponent 0.05 to 0.55).
+  - *In a full gap without viscosity* the local exponent is 0.51, 0.54, 0.66, 0.83 at y/H = 0.001, 0.01, 0.1, 0.2 (one set of constants). S-A gives 0.55, 0.56, 0.60, 0.89. Over the outer 1 to 10% it is no closer to a square root than S-A.
+  - *Prior art:* a member (m = 0, n = -1) of the family `k^m l^n` of Umlauf & Burchard 2003, by the prior-art check; that paper wasn't read.
+  - Script: the second part of [stressfree_gap.py](v2_rival_scripts/stressfree_gap.py).

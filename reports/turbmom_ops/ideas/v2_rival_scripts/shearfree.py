@@ -20,12 +20,8 @@ def k_eps(sk, se, c2):
 print("k-omega 2006 (sk .6, sw .5, sd 1/8, beta .0708, beta* .09): n", np.round(k_omega(.6, .5, .125, .0708, .09), 3))
 print("SST away from walls (1, .856, 2 x .856, .0828, .09): n", np.round(k_omega(1, .856, 1.712, .0828, .09), 2))
 print("standard k-eps (1, 1.3, 1.92): n", np.round(k_eps(1, 1.3, 1.92), 3), "(the repository's search summary gives models a range up to 2.5)")
-m = 1 / (2 + .622)                                  # v v'' + (1 + cb2) v'^2 = 0
-print(f"S-A, no wall: only diffusion is left, viscosity as y^{m:.3f}; with a length as y this is n {1-m:.3f}, and nothing is lost")
 y = np.geomspace(1, 1.5, 4001)
 d = lambda f: np.gradient(f, y, edge_order=2)
-v = y**m
-print(f"   residual S-A {abs(d(v*d(v)) + .622*d(v)**2)[9:-9].max():.1e}")
 for name, (sk, sw, sd, be, bs) in {"k-omega": (.6, .5, .125, .0708, .09), "SST": (1, .856, 1.712, .0828, .09)}.items():
     n = k_omega(sk, sw, sd, be, bs)[0]
     k, w = y**(-2 * n), np.sqrt(6 * n * n * sk / bs) * y**(-n - 1)

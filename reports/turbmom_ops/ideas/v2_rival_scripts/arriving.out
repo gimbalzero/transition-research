@@ -5,3 +5,12 @@ x = P/eps | supply without stress | same stress as at P = eps | opposite stress 
   0.25    | 0.178 | 0.262 | 0.120 | 0.170     residual 6e-17   vv/k 0.568
   0.05    | 0.080 | 0.210 | 0.031 | 0.076     residual 6e-17   vv/k 0.581
 no shear at all: a = a_s/C1 = 0.189, that is 1/C1 = 0.56 of what arrives
+What the eddy viscosity's deficit depends on: arrivals without stress, a1 sqrt(x) over the stress equations, minus 1, x = .75 .5 .25 .05
+  C1 1.8 C2 0.6, home-made vv/k (0.52): -2% -3% -4% -6%   memory 1/C1 0.56
+  C1 1.8 C2 0.6, vv/k 1         (1.00): -7% -13% -18% -21%   memory 1/C1 0.56
+  C1 1.5 C2 0.4, home-made vv/k (0.40): -3% -5% -7% -9%   memory 1/C1 0.67
+  C1 1.5 C2 0.4, vv/k 1         (1.00): -12% -21% -28% -32%   memory 1/C1 0.67
+  C1 1.5 C2 0.6, home-made vv/k (0.49): -1% -3% -4% -5%   memory 1/C1 0.67
+  C1 1.5 C2 0.6, vv/k 1         (1.00): -9% -16% -21% -25%   memory 1/C1 0.67
+  C1 3.0 C2 0.6, home-made vv/k (0.58): -1% -2% -4% -5%   memory 1/C1 0.33
+  C1 3.0 C2 0.6, vv/k 1         (1.00): -4% -8% -11% -13%   memory 1/C1 0.33

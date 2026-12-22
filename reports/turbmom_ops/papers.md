@@ -1234,6 +1234,7 @@ each is quoted from a compilation that was read.
 | AbdolHamid2018 | Abdol-Hamid, K. S. (2018). Development and documentation of kL-based linear, nonlinear, and full Reynolds stress turbulence models. NASA/TM-2018-219820 | https://ntrs.nasa.gov/citations/20180003199 | ideas/v2_supply section 12; parts read | open |
 | Kantha2004 | Kantha, L. H. (2004). The length scale equation in turbulence models. Nonlin. Processes Geophys. 11, 83-97 | https://npg.copernicus.org/articles/11/83/2004/npg-11-83-2004.pdf | ideas/v2_supply section 12 (q2l constants, calibration on grid decay); sections 5 to 9 read | open |
 | CatrisAupoix2000 | Catris, S. & Aupoix, B. (2000). Towards a calibration of the length-scale equation. Int. J. Heat Fluid Flow 21, 606-613 | doi? | ideas/v2_supply section 12 (possible prior art for the 1/l equation); not read | wanted |
+| UmlaufBurchard2003 | Umlauf, L. & Burchard, H. (2003). A generic length-scale equation for geophysical turbulence models. J. Mar. Res. 61, 235-265 (details from memory, unverified) | doi? | ideas/v2_supply section 12 (family k^m l^n that contains 1/l); not read | wanted |
 
 ## Rough-wall derivation (added 2026-12-22, branch claude/b1d-rough-wall)
 
@@ -1252,4 +1253,3 @@ each is quoted from a compilation that was read.
 | SSG1991 | Speziale, C. G., Sarkar, S. & Gatski, T. B. (1991). Modelling the pressure-strain correlation of turbulence. J. Fluid Mech. 227, 245 (journal pages unverified) | NTRS 19900008687 | b1d/what_a_rule_needs.md: range of rotation; partly read | open |
 | ReifOoiDurbin2000 | Pettersson Reif, B. A., Ooi, A. & Durbin, P. A. (2000). On stably stratified homogeneous shear flows subjected to rotation. CTR Summer Program, 241 | https://web.stanford.edu/group/ctr/ctrsp00/reif.pdf | same; read | open |
 | Laar2026 | Laar, Y., Chedevergne, Bézard & Er-Raiy (2026; other initials not recorded). Modelling strong adverse pressure gradient flows using a two-layer RSM. TSFP14 | https://www.tsfp-conference.org/proceedings/2026/226.pdf | prior_art_reports/length_scale_equation_before.md; read | open |
-| UmlaufBurchard2003 | Umlauf, L. & Burchard, H. (2003). A generic length-scale equation for geophysical turbulence models. J. Mar. Res. 61, 235 (title from memory) | doi? | same; not read | wanted |
