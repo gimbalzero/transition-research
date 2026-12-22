@@ -514,7 +514,9 @@ def march(pb, u, level, budget, tol=1e-6, maxit=3000, verbose=False, dt0=None, d
             J = J - sp.diags(d, format="csc")
         try:
             du = -splu(J.tocsc()).solve(R)
-        except RuntimeError:
+        except RuntimeError as exc:
+            if "singular" not in str(exc).lower():      # SPEC section 4: only a named numerical failure is a status
+                raise
             du = np.full(pb.N, np.nan)
         ok = np.all(np.isfinite(du))
         dth = dmom = conv = np.inf

@@ -4,9 +4,16 @@ import math
 import pytest
 
 from turbmom import b1d_free as free
+from turbmom import b1d_second_free as second
 
 G = 0.003
 TRY = dict(tol=1e-10, cfl=1.0, maxit=600)
+
+
+@pytest.fixture(autouse=True)
+def off_row(monkeypatch):
+    """no test solves a scored row with an unmodified model: S-A's production constant is changed."""
+    monkeypatch.setattr(free, "CB1", 0.12)
 
 
 def test_plane_jet_constant_eddy_viscosity():
@@ -155,3 +162,21 @@ def test_a_singular_matrix_is_a_status(monkeypatch):
     monkeypatch.setattr(free, "splu", splu)
     run = sa_run()
     assert run.status == "unconverged"
+
+
+@pytest.mark.parametrize("fault", [MemoryError("x"), OSError("x"), RuntimeError("something unexpected")])
+def test_a_machine_fault_is_never_a_status_of_the_second_code(monkeypatch, fault):
+    def splu(*a, **k):
+        raise fault
+
+    monkeypatch.setattr(second, "splu", splu)
+    with pytest.raises(type(fault)):
+        second.solve("mixing_r03", "sa")
+
+
+def test_a_singular_matrix_is_a_status_of_the_second_code(monkeypatch):
+    def splu(*a, **k):
+        raise RuntimeError("Factor is exactly singular")
+
+    monkeypatch.setattr(second, "splu", splu)
+    assert second.solve("mixing_r03", "sa")["status"] == "unconverged"

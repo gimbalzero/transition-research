@@ -24,6 +24,9 @@ that the fronts' residuals were "small" was wrong: they were not roots.
 tighter-tolerance value, the finer grids and every solve with its Newton step and scaled residual, so that a caller does
 not have to match history strings.
 
+**What "unconverged" means after the repeats.** A start is "unconverged" only after every grid up to 25600 was tried,
+and passes repeated on finer grids use a smaller march budget (path only). It does not show that no solution exists.
+
 ## 1. Table
 
 exact = constant-eddy-viscosity solution (momentum only, 1e-4). MMS A = smooth fields (`..._mms.py`). MMS B = limiters

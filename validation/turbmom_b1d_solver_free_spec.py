@@ -23,7 +23,8 @@ from b1d_free_tag import tag  # noqa: E402
 
 LIMIT = 2e-4                  # solver_verification_plan.md, the two plans reconciled
 CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_spec.cache.json"
-MODELS = ("sa", "kw", "sst")
+# B1D_MODELS=sa,sst: a first pass over the models already cleared; the committed log is the run with all three
+MODELS = tuple(m for m in ("sa", "kw", "sst") if m in os.environ.get("B1D_MODELS", "sa,kw,sst").split(","))
 
 
 def quiet():
@@ -69,7 +70,8 @@ def main(argv):
     fresh = os.environ.get("UNIFY_FRESH") == "1"
     done = {} if fresh or not CACHE.exists() else json.loads(CACHE.read_text())
     jobs = [(f, m, mult) for f in rows for m in MODELS for mult in (1.0, 10.0)]
-    todo = [j for j in jobs if "|".join(map(str, j)) not in done]
+    todo = sorted((j for j in jobs if "|".join(map(str, j)) not in done),
+                  key=lambda j: (j[1] == "kw", j[1] == "kw" and j[0] == "round_wake"))     # round-wake k-omega last
     with Pool(workers, initializer=quiet) as pool:
         for job, res in pool.imap_unordered(one_start, todo):
             done["|".join(map(str, job))] = res

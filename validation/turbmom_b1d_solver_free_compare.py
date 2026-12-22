@@ -66,10 +66,13 @@ def main():
     workers = int(os.environ.get("B1D_WORKERS", "3"))
     fresh = os.environ.get("UNIFY_FRESH") == "1"
     done = {} if fresh or not CACHE.exists() else json.loads(CACHE.read_text())
-    jobs = [(f, m, j, s) for f in FLOWS for m in ("sa", "kw", "sst") for j in (3, 4) for s in (1, 2)]
+    models = [m for m in ("sa", "kw", "sst") if m in os.environ.get("B1D_MODELS", "sa,kw,sst").split(",")]
+    jobs = [(f, m, j, s) for f in FLOWS for m in models for j in (3, 4) for s in (1, 2)]
     key = lambda j: "|".join(map(str, j))
     with Pool(workers, initializer=quiet) as pool:
-        for job, res in pool.imap_unordered(one, [j for j in jobs if key(j) not in done]):
+        todo = sorted((j for j in jobs if key(j) not in done),
+                      key=lambda j: (j[1] == "kw", j[1] == "kw" and j[0] == "round_wake"))   # round-wake k-omega last
+        for job, res in pool.imap_unordered(one, todo):
             done[key(job)] = res
             CACHE.write_text(json.dumps(done))
             print(f"# {key(job)} {res['first']['status']} {res['second']['status']} "
