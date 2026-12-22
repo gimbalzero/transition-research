@@ -64,26 +64,34 @@
   curved_channel.Cf_concave.R40.5.Re87000             -0.08%  limit 1.00% (floor) -> 1.00%        others  -3.42 to  +0.78%  points 322
       same run: R40.5: bulk mean of this file's U 0.99965 (set 1); its wall slopes agree with the centres within 0.03% (turbmom_b1d_targets.log); no averaging time is printed for U or for the stress
 
-== supersonic channel: C_f ~ tau_w ==
+== supersonic channel (tau = a + b y) and pipe (tau = a r): C_f ~ tau_w ==
   compressible_channel.Cf.CH15A                       +1.63%  limit 1.00% (floor) -> 1.63% WIDER  others  +0.72 to  +2.06%  points 43
   compressible_channel.Cf.CH15B                       +0.67%  limit 1.00% (floor) -> 1.00%        others  +0.58 to  +0.78%  points 92
   compressible_channel.Cf.CH15C                       -0.39%  limit 1.00% (floor) -> 1.00%        others  -0.56 to  -0.27%  points 187
   compressible_channel.Cf.CH3                         +3.81%  limit 2.34% (c) -> 3.81% WIDER  others  +2.99 to  +4.26%  points 92
-  compressible_pipe.Cf.P15A                           +0.68%  limit 1.00% (floor) -> 1.00%        others  +0.37 to  +0.82%  points 45
-  compressible_pipe.Cf.P15B                           +0.02%  limit 1.00% (floor) -> 1.00%        others  -0.13 to  +0.13%  points 87
-  compressible_pipe.Cf.P15C                           +0.01%  limit 1.00% (floor) -> 1.00%        others  -0.01 to  +0.13%  points 174
+  compressible_pipe.Cf.P15A                           +0.64%  limit 1.00% (floor) -> 1.00%        others  +0.29 to  +0.68%  points 45
+      first version (a r + b / r): +0.68%
+  compressible_pipe.Cf.P15B                           -0.01%  limit 1.00% (floor) -> 1.00%        others  -0.19 to  +0.11%  points 87
+      first version (a r + b / r): +0.02%
+  compressible_pipe.Cf.P15C                           +0.01%  limit 1.00% (floor) -> 1.00%        others  +0.01 to  +0.08%  points 174
+      first version (a r + b / r): +0.01%
   channel and pipe centres come from, or are reproduced by, these profiles (turbmom_b1d_targets.log)
 
-== rotating pipe: tau = a r + b / r, lambda ~ tau_w ==
-  rotating_pipe.lambda.Re0_3020.16.N0.25.case31       +0.02%  limit 1.00% (floor) -> 1.00%        others  -0.61 to  +0.35%  points 232
+== rotating pipe: tau = a r, lambda ~ tau_w ==
+  rotating_pipe.lambda.Re0_3020.16.N0.25.case31       -0.12%  limit 1.00% (floor) -> 1.00%        others  -0.90 to  +0.02%  points 232
+      first version (a r + b / r): +0.02%
       same run: rotating_pipe.lambda.Re0_3020.16.N0.25.case31: U_b+ of the profile 23.578, Re_b/(2 Re_tau) of the summary 23.578
-  rotating_pipe.lambda.Re0_3020.16.N0.5.case32        -0.05%  limit 1.00% (floor) -> 1.00%        others  -0.11 to  +0.08%  points 232
+  rotating_pipe.lambda.Re0_3020.16.N0.5.case32        -0.10%  limit 1.00% (floor) -> 1.00%        others  -0.18 to  -0.06%  points 232
+      first version (a r + b / r): -0.05%
       same run: rotating_pipe.lambda.Re0_3020.16.N0.5.case32: U_b+ of the profile 25.712, Re_b/(2 Re_tau) of the summary 25.713
-  rotating_pipe.lambda.Re0_3020.16.N1.case33          -1.01%  limit 1.08% (a_partial) -> 1.08%        others  -2.17 to  -0.43%  points 232
+  rotating_pipe.lambda.Re0_3020.16.N1.case33          -1.23%  limit 1.08% (a_partial) -> 1.23% WIDER  others  -2.56 to  -1.00%  points 232
+      first version (a r + b / r): -1.01%
       same run: rotating_pipe.lambda.Re0_3020.16.N1.case33: U_b+ of the profile 29.228, Re_b/(2 Re_tau) of the summary 29.228
-  rotating_pipe.lambda.Re0_3020.16.N2.case34          -0.90%  limit 1.00% (floor) -> 1.00%        others  -2.06 to  -0.36%  points 232
+  rotating_pipe.lambda.Re0_3020.16.N2.case34          -1.15%  limit 1.00% (floor) -> 1.15% WIDER  others  -2.58 to  -0.91%  points 232
+      first version (a r + b / r): -0.90%
       same run: rotating_pipe.lambda.Re0_3020.16.N2.case34: U_b+ of the profile 35.317, Re_b/(2 Re_tau) of the summary 35.318
-  rotating_pipe.lambda.Re0_3020.16.N4.case35          -3.31%  limit 1.46% (a_partial) -> 3.31% WIDER  others  -8.69 to  -0.33%  points 232
+  rotating_pipe.lambda.Re0_3020.16.N4.case35          -4.05%  limit 1.46% (a_partial) -> 4.05% WIDER  others  -9.25 to  -3.17%  points 232
+      first version (a r + b / r): -3.31%
       same run: rotating_pipe.lambda.Re0_3020.16.N4.case35: U_b+ of the profile 39.131, Re_b/(2 Re_tau) of the summary 39.132
 
 == rows with no committed profile: no route here, which is not a confirmation of their limit ==

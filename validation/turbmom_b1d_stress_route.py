@@ -38,7 +38,8 @@ def fit(d, tau, basis, window, by_spacing=False):
 
 
 PLANE = (np.ones_like, lambda d: d)
-PIPE = (lambda d: 1.0 - d, lambda d: 1.0 / (1.0 - d))
+PIPE = (lambda d: 1.0 - d,)                                     # tau = a r: regular at the axis
+PIPE_OLD = (lambda d: 1.0 - d, lambda d: 1.0 / (1.0 - d))      # first version, printed beside
 
 
 def rows_from(d, tau, basis, targets):
@@ -126,7 +127,7 @@ for name, rc, stem in (("R3", 3.0, "R3"), ("R6", 6.0, "R6"), ("R10", 10.0, "R10"
     check(name, f"bulk mean of this file's U {ub:.5f} (set 1); its wall slopes agree with the centres within 0.03% "
                 "(turbmom_b1d_targets.log); no averaging time is printed for U or for the stress")
 
-print("\n== supersonic channel: C_f ~ tau_w ==")
+print("\n== supersonic channel (tau = a + b y) and pipe (tau = a r): C_f ~ tau_w ==")
 
 
 def closed(y, f, f0):
@@ -146,16 +147,21 @@ for r in [r for i, r in ROWS.items() if i.startswith("compressible_")]:
     tau = a[:, 12] * np.gradient(a[:, 3], a[:, 1]) + turb
     k = d < 1.0
     rows_from(d[k], tau[k], PLANE if ch else PIPE,
-              [(r["row_id"], lambda c, r=r, ch=ch: r["value_centre"] * (c[0] if ch else c[0] + c[1]))])
+              [(r["row_id"], lambda c, r=r: r["value_centre"] * c[0])])
+    if not ch:
+        old = fit(d[k], tau[k], PIPE_OLD, (0.1, 0.9))
+        print(f"      first version (a r + b / r): {100 * (old[0] + old[1] - 1.0):+.2f}%")
 print("  channel and pipe centres come from, or are reproduced by, these profiles (turbmom_b1d_targets.log)")
 
-print("\n== rotating pipe: tau = a r + b / r, lambda ~ tau_w ==")
+print("\n== rotating pipe: tau = a r, lambda ~ tau_w ==")
 for n, case in (("0.25", "31"), ("0.5", "32"), ("1", "33"), ("2", "34"), ("4", "35")):
     a = num(DATA / f"rotating_pipe_dns/stats_inn_Retau3000_N{n}.dat")
     row = next(i for i in ROWS if i.startswith("rotating_pipe.") and i.endswith("case" + case))
     p = ROWS[row]["parameters"]
     d = a[:, 1] / p["Re_tau"]
-    rows_from(d, a[:, 8] - a[:, 9], PIPE, [(row, lambda c, row=row: ROWS[row]["value_centre"] * (c[0] + c[1]))])
+    rows_from(d, a[:, 8] - a[:, 9], PIPE, [(row, lambda c, row=row: ROWS[row]["value_centre"] * c[0])])
+    old = fit(d, a[:, 8] - a[:, 9], PIPE_OLD, (0.1, 0.9))
+    print(f"      first version (a r + b / r): {100 * (old[0] + old[1] - 1.0):+.2f}%")
     ut = 2 * np.trapezoid(np.r_[0.0, a[:, 4] * (1.0 - d), 0.0], np.r_[0.0, d, 1.0])
     check(row, f"U_b+ of the profile {ut:.3f}, Re_b/(2 Re_tau) of the summary {p['Re_b'] / (2 * p['Re_tau']):.3f}")
 
