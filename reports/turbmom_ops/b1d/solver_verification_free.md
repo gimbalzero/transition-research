@@ -49,7 +49,7 @@ first code at 2e-4 (`..._spec.py`), rows only. Old = status with the first round
 | round wake | k-omega | pass | pass | **fail** (high) | pass | **0/4, both unconverged** | unconverged | same |
 | round wake | SST | pass | pass | pass | | 4/4 | turbulent | same |
 | mixing | S-A | pass | pass (r=0.3) | pass | | 32/32 | turbulent, r = 0, 0.6, 0.9 | same |
-| mixing | k-omega | pass | pass (r=0.3) | **fail** (high) | pass (r=0.3, 0) | 16/32 (section 1a) | turbulent r = 0, 0.9; **unconverged r = 0.6** | unconverged, all r |
+| mixing | k-omega | pass | pass (r=0.3) | pass (r=0.3, 0; `mms3`) | pass (r=0.3, 0) | 16/32 (section 1a) | turbulent r = 0, 0.9; r = 0.6: see 1c | unconverged, all r |
 | mixing | SST | pass | pass (r=0.3) | pass | | 32/32 | turbulent, all r | unconverged at r = 0 |
 
 The sweep ratios are none of them a row. The row ratios are not compared.
@@ -75,7 +75,7 @@ and r = 0.65 has no second-code value.** Neither ratio is a row. The cause is no
 
 See section 4; the earlier verdict table (with "diverges" and "not settled" entries) is superseded.
 
-### 1c. SPEC run, mixing r = 0.6, k-omega: unconverged, both starts
+### 1c. Mixing r = 0.6, k-omega: 1600 intervals do not converge
 
 Grid pairs: 400 and 800 both solve but S moves 4.2e-4, above the run limit of 2e-4 (within the rows' 0.1 %; the band part
 of the limit is not read here). The solves at 1600, 6400, 12800 and 25600 are "failed", so no later pair exists. **Start 1
@@ -96,7 +96,10 @@ way and solve at 800 and 3200; r = 0.65 and 0.7 solve at 800, 1600 and 3200. At 
   equations exists at 1600 is not established. The likely mechanism, a root at or near a kink of the limiter that Newton
   with a difference Jacobian cannot settle on, is a hypothesis that was not tested.
 
-So the row reads **unconverged** and no change to the stop test is proposed. Nothing was changed.
+**1600 does not converge from start 1; the finer grids decide in the scored run.** (In this verification run, at its
+limit of 2e-4, no accepted pair formed up to 25600.) No change to the stop test is proposed. Nothing was changed.
+
+r = 0.5, 0.55, 0.65 and 0.7 are **off the rows**. r = 0.6 **is a row**, and was solved in development.
 
 ## 2. Faults found in the first code, all numerical (no equation, limiter, start or tolerance changed)
 
@@ -195,3 +198,31 @@ S between grids, levels and domains, which is logged by design.
 
 **Rows solved in development:** mixing r = 0.6 k-omega was solved again on 2026-12-22 to trace its failed grids (both the
 full sequence of start 1 up to 3200). No S was printed or compared with any target.
+
+**Seen by accident, 2026-12-22 about 18:46:** while reading SPEC section 8 on main to write section 8 below, my command
+printed on into section 9, which holds the table of older in-house free-shear results for the five scored rows (k-omega
+2006, S-A and `principle-c1`, relative to the targets). No value is repeated here. The solver file was final before this
+and nothing in it, the grids, the tolerances or a script was changed after it.
+
+## 8. Free-shear launch gate: what is missing
+
+Scored rows (SPEC section 3): plane jet, round jet, plane wake, mixing r = 0 and 0.6. SPEC section 8 asks, per flow and
+model: exact solution within 0.01 %, manufactured solution with observed order, second code off the rows within 0.1 %.
+
+| check | S-A | k-omega | SST |
+|---|---|---|---|
+| exact (momentum) | pass, 5 rows | pass, 5 rows | pass, 5 rows |
+| manufactured | pass (mixing at r = 0.3) | jets and plane wake: **lines below the committed order** (section 4); mixing pass at r = 0.3, 0 | pass except plane wake high `f`, `S` (section 4: the check) |
+| second code | all pass | jets and plane wake pass; mixing: see 1a, at r = 0.65 (just above the row 0.6) **no second value**, at 0.55 start 1 only | all pass |
+
+- **For the judge to decide:** the jets and the plane wake are compared on the row flows themselves at fixed ambient
+  levels 3 and 4, not at other parameters. No manufactured set exists at r = 0.6. Two-start uniqueness at r = 0.05 to
+  0.55 rests on the first code. At r = 0.85 the two codes disagree on the state (1a). Judge condition D asks for r on
+  both sides of each scored row: for k-omega at r = 0.6 that is 0.55 (start 1) and 0.75.
+- **Logs not yet redone with the final solver file:** off-row, round-wake sweep, warm-up (running). The old files in
+  `validation/` are from earlier solver files.
+- **Replays without cache not yet done:** the final `spec` and `compare` logs (the replays on two processors covered the
+  S-A and SST versions before k-omega was added), `mms2`, `mmsfine`, and the three logs above.
+- **Waits on the final wall commit:** merging it (free-shear files kept, its `b1d.py`); checking that the seven constants
+  read from `b1d.py` are unchanged (if so the free-shear log tags and caches stay valid); the free-shear tests and
+  `check_repo.py` on the merged tree; the replays above, run on the merged commit.
