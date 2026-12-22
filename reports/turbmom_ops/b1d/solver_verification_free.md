@@ -294,3 +294,21 @@ free value; "terms" is the size of the momentum terms at the worst node over the
   tolerance-level stop causes it is a reading of the second point, not tested.
 - **Round wake** (unscored): no accepted k-omega solve, so nothing to evaluate.
 
+## 10. Disclosures on rows seen in development
+
+**The r = 0.6 k-omega change of 4.2e-4 (400 to 800 intervals).**
+- Source: this branch's SPEC verification run (`..._spec.py`), launched 2026-12-22 14:21 UTC at commit `4d49a150`, solver
+  file `f6d1676b...`; log committed 18:20 UTC at `2c586d6a`. Both starts print the same change.
+- No spreading rate of r = 0.6 k-omega was printed or seen: the log holds relative changes, and the cache entry of an
+  unconverged start holds no value. The row was also solved by the trace of section 1c (start 1, to 3200; no S printed).
+  To answer this I printed the r = 0.6 block of the committed log again (changes, steps and residuals only).
+- The rows' limit is SPEC section 4's (`min(0.1 %, a fifth of the band)`), not chosen from this number; the run limit
+  2e-4 was in the plan before the run. **But** the r = 0.5 and 0.55 check at 1e-3 was set up knowing that 4.2e-4 lies
+  inside it. It used 1e-3; I have not read the band file, so whether the row's own limit is smaller was not checked. The
+  second code's raised march limit (r = 0.65 and 0.85) has no connection with it.
+
+**Seen by accident, 2026-12-22 about 16:25 UTC, noticed only now:** while looking at the format of the compare cache, my
+command printed its first entry: the **S-A spreading rate of the plane jet (a scored row)** at fixed ambient level j = 3,
+start 2, from both codes. It is not repeated here. The solver file was final before it; no solver, start, limit or stop
+test was changed after it.
+
