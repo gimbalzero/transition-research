@@ -35,7 +35,7 @@ def one_start(job):
     t0 = time.time()
     run = free.FreeRun(flow, model, mult, lambda s: LIMIT * abs(s), path="warm")
     try:
-        run.run().refine()
+        run.run().refine(nmax=12800)          # a failing case would cost hours on grids beyond this
         status, why = run.status, run.why
     except Exception as exc:                                  # only the type: a message could carry a number
         status, why, run.value = "unconverged", f"the code raised {type(exc).__name__}", None
@@ -69,7 +69,7 @@ def main(argv):
             CACHE.write_text(json.dumps(done))
             print(f"# {job[0]} {job[1]} start x{job[2]:g}: {res['status']} ({res['sec']:.0f} s)",
                   file=sys.stderr, flush=True)
-    print(f"B1D free shear, SPEC section 4 with the old warm-up; limit {LIMIT:g} relative; changes are |dS/S| (S is not printed)")
+    print(f"B1D free shear, SPEC section 4 with the old warm-up; limit {LIMIT:g} relative, grids to 12800; changes are |dS/S| (S is not printed)")
     for flow in rows:
         for model in MODELS:
             a, b = (done[f"{flow}|{model}|{mult}"] for mult in (1.0, 10.0))
