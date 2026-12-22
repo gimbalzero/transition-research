@@ -17145,7 +17145,8 @@ Form: for a point owned by a rough wall, U = the wall's speed for d ≤ δ; for 
   is τ(δ) + G δ = τ_w. **The wall stress on the zero plane is thus the whole force of the elements**, and no force is missing. In a pipe and an annulus the same balance holds with the radii in it.
 - **D90s.5 Smooth limit.** δ = 0 goes through the same formula and is version 1 bit for bit (test); k_s = 0 takes version 1's own function. This limit is not physics: the law is a form only for the declared class.
 - **D90s.6 Size of δ.** At the largest k_s/h of the fully rough channel rows, 0.105, δ/h = 0.0095; at the roughest pipe row δ/R = 0.0022. Small against the flow.
-- **D90s.7 Flows.** Channel, pipe, annulus, Couette flow and two different walls, by the equations of `turbmom_ops/b1d/rough_equations.md` section 5. In Couette flow the layer moves with its wall. Second code: see section 9.
+- **D90s.7 Flows.** Channel, pipe, annulus, Couette flow and two different walls, by the equations of `turbmom_ops/b1d/rough_equations.md` section 5. In Couette flow the layer moves with its wall.
+- **D90s.8 Two codes** agree within 10⁻⁶ on 15 cases, 27 outputs. The second was written from the equations page alone; its author derived D90s.4 independently, for the pipe and the annulus as well.
 
 ### 6. Prediction, both revisions side by side
 One fully rough and one smooth wall, h√(Gh)/ν = 5000, h the half gap; τ_rough/τ_smooth:

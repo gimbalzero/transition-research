@@ -127,7 +127,7 @@
    "evidence": [
     {
      "log": "validation/turbmom_rough_two_codes.log",
-     "match": "fully rough law: .*relative difference (?P<v>\\S+)",
+     "match": "^fully rough law: .*relative difference (?P<v>\\S+)",
      "count": 1,
      "min": 0,
      "max": 2e-06

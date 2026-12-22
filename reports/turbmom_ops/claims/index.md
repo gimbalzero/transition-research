@@ -30,7 +30,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D89](D89.json) | partial: missing E89.5, E89.7 and E89.7r printed but not cited; the frozen predictions P89a''-P89e (frozen at f521ae8) have no numeric pass band until the duct solves exist (P89c'' is defined by three solves), so they are listed as rows only when evaluated | 0 | 6 | 0 | 0 | 4 | 2 | 0 / 0 / 0 |
 | [D90](D90.json) | partial: missing the S1 cases other than Re_tau 330, the other h/k_s of the prediction, the fully rough delta/ks table, the k_s conventions of the row sources (literature readings) and the Stokes-limit paragraph are stated in the entry or page and not listed here; paper rows are for the judge only; the judge report has no coverage line | 0 | 0 | 6 | 6 | 4 | 0 | 0 / 0 / 1 |
 | [D90r1](D90r1.json) | partial: missing the bands of the two prediction rows are chosen ranges; the failed transition law A137 is in b1d/screen_rough.md; paper rows are for the judge only | 0 | 0 | 6 | 4 | 4 | 0 | 0 / 0 / 2 |
-| [D90r2](D90r2.json) | partial: missing D90s.2, s.5 and s.7 (tests and equations page); paper rows are for the judge only | 0 | 0 | 2 | 3 | 4 | 0 | 0 / 0 / 2 |
+| [D90r2](D90r2.json) | partial: missing D90s.2, s.5 and s.7 (tests and equations page); paper rows are for the judge only | 0 | 0 | 3 | 3 | 4 | 0 | 0 / 0 / 2 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -547,6 +547,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | D90r2.3 | conditional | numeric | no | D90s.3: at Re_tau 187, k_s+ 57 the channel returns 0.087 less than the input over 0.2-0.3 h (revision 1: 0.475). |
 | D90r2.4 | conditional | paper | no | D90s.4: the elements take tau(delta) at y = delta and G delta below it; the sum is tau_w. |
 | D90r2.6 | conditional | numeric | no | D90s.6: delta/h is 0.0095 at k_s/h 0.105, k_s+ 105. |
+| D90r2.8 | conditional | numeric | no | D90s.8: the two codes agree on revision 2, 27 outputs. |
 | D90r2.P90sa | prediction | untested | no | One fully rough (k_s/h 0.02) and one smooth wall, h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Does not separate revision 2 from revision 1. |
 | D90r2.P90sb | prediction | untested | no | One fully rough (k_s/h 0.04) and one smooth wall, h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Does not separate revision 2 from revision 1. |
 

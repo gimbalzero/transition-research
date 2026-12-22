@@ -1,7 +1,7 @@
 # Rough walls for version 2: D90 reworked
 
 **Status: the fully rough part is D90 revision 1 (`../../turbmom_derivations.md`), judged SOUND WITH LIMITS. That entry governs where this page differs: R4, R9 and R10 are not met, all 13 roughness rows are
-calibration (SPEC section 9, which also bars the sand relation and any other number from rough-wall data), and the shift puts the log law's origin at y = −δ (its section 11). The transition is an open gap.**
+calibration (SPEC section 9, which also bars the sand relation and any other number from rough-wall data), and the shift puts the log law's origin at y = −δ (its section 11). **D90 revision 2** replaces the form for that reason and is before the judge. The transition is an open gap.**
 It follows [rough_wall.md](rough_wall.md) (D90, [judged](../judge/D90_derivation.md)
 SOUND WITH LIMITS). Screens: [plan](../b1d/screen_rough_plan.md), [results](../b1d/screen_rough.md). No benchmark row was solved and nothing was compared
 with a row's target. All numbers are screen-grade.

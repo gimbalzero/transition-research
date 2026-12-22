@@ -97,6 +97,27 @@
    ]
   },
   {
+   "id": "D90r2.8",
+   "kind": "conditional",
+   "statement": "D90s.8: the two codes agree on revision 2, 27 outputs.",
+   "proof": "numeric",
+   "under": [
+    "D90r2.A134",
+    "D90r2.AK",
+    "D90r2.A135p",
+    "D90r2.ABS"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_rough_two_codes.log",
+     "match": "revision 2, fully rough law: 15 cases, 27 outputs.*relative difference (?P<v>\\S+)",
+     "count": 1,
+     "min": 0,
+     "max": 2e-06
+    }
+   ]
+  },
+  {
    "id": "D90r2.P90sa",
    "kind": "prediction",
    "statement": "One fully rough (k_s/h 0.02) and one smooth wall, h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Does not separate revision 2 from revision 1.",
