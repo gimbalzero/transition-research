@@ -15,6 +15,10 @@ Script and log: `validation/turbmom_b1d_target_consistency.py` / `.log` (a few s
 published stress model on rotating-channel, curved-channel, rotating-pipe and Couette flows at Reynolds numbers that are
 not the rows'.
 
+**Seen later (disclosure):** while putting the amendment into force, after the limits had been fixed by ruling, a commit
+title in the git log showed me run 1's wall-bounded pass counts for S-A and k-omega. No limit, row or choice was changed
+afterwards on account of them. The coordinator's record: this changes nothing.
+
 **Since then:** the limits and the two set-aside rows are in force as the second edition (SPEC section 12). The verdicts
 below are against the first edition's limits (`edition1/`).
 
