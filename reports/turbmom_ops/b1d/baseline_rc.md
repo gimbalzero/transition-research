@@ -246,8 +246,10 @@ from 12800) is repeated once.
 
 **Machine fault.** The container restarted at 2026-12-22 23:34:53 UTC and killed the running repeats of `sst_vrc 008`
 and `013` (no record, no `failed` event). This is not a breakdown and does not use up the one repeat. Both were resumed
-with the same command at 723cddba from their saved solves; the run list shows a further `start`, attempt 3. No
-committed log shows that a part resumed from saved solves equals an uninterrupted one bit for bit.
+with the same command at 723cddba from their saved solves; the run list shows a further `start`, attempt 3. At that time no
+committed log showed that a part resumed from saved solves equals an uninterrupted one bit for bit;
+`validation/turbmom_b1d_rc_resume.log` (made afterwards, off the rows, one SST-VRC curved-channel part) shows it, killed
+between solves and in the middle of one. The run list names the saved solves of 008 and 013 made before the restart.
 
 ## 11. Equation residual of converged solves, off the rows
 
