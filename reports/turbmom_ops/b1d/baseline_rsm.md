@@ -438,8 +438,8 @@ show 036 and 037 as not run there). The second machine uses the same commit 52df
 list (`rsm_runs.jsonl`, copied as it stood), each part once. No record had been opened.
 
 **Per-wall run (c4559a0f), parts 017 to 023** moved the same way (coordinator): part 016 alone was running with the others
-waiting behind it in one process. The first machine's permission file for that run was removed at the time of this
-commit; a further machine takes parts 017 to 023 with the same commit, run list (`rsm_walls_runs.jsonl`, as it stood) and
+waiting behind it in one process. The first machine's permission file for that run was removed at 22:00:22 UTC (just after
+the commit that first recorded the move: a first removal had named the wrong path), with no part above 016 started; a further machine takes parts 017 to 023 with the same commit, run list (`rsm_walls_runs.jsonl`, as it stood) and
 options, at most four at once, each once. Run 1's parts 031 and 035 were written on the first machine meanwhile.
 
 ## 11. Further disclosure
