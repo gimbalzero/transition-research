@@ -22,7 +22,7 @@ CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_cases_f5t.json").read
 def main():
     np.seterr(all="ignore")
     bad = 0
-    print("B1D transitional-roughness measures; laminar |dU| in units of 1e-4, second-code diff in units of 0.1 %" + solver_tag("b1d", "b1d_second"))
+    print("B1D transitional-roughness measures; laminar |dU| in units of 1e-4, second-code diff in units of 0.1 %" + solver_tag("b1d_second"))
     for name, case in CASES.items():
         run = b1d.CaseRun(case, "lam", tol=1e-9)
         lam = abs(run.level(400)["dUplus"])

@@ -120,7 +120,7 @@ def job(flow, index, model):
 
 
 def main(title, flows, indices=range(12)):
-    print(f"B1D off-row sweep, {title}: per solve and start, first code against second code; diff in units of 0.1 %" + solver_tag("b1d", "b1d_second"))
+    print(f"B1D off-row sweep, {title}: per solve and start, first code against second code; diff in units of 0.1 %" + solver_tag("b1d_second"))
     total = dict(PASS=0, FAIL=0, NOREF=0)
     for flow in flows:
         for index in indices:

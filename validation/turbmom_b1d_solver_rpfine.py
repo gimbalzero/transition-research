@@ -24,7 +24,7 @@ def refined(c, model, warm=None):
 
 def main():
     np.seterr(all="ignore")
-    print("B1D rough pipe: first code against the second code refined to 1280 elements; diff in units of 0.1 %" + solver_tag("b1d", "b1d_second"))
+    print("B1D rough pipe: first code against the second code refined to 1280 elements; diff in units of 0.1 %" + solver_tag("b1d_second"))
     bad = 0
     for rk, model in [(13.3, "kw"), (13.3, "sst"), (14.4, "kw"), (14.4, "sst"), (18, "sa")]:
         states, _ = both_starts(case(rk), model, limit=1e-3)

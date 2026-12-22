@@ -43,7 +43,7 @@ def job(args):
 def main():
     jobs = [(n, m, False) for n in CASES for m in b1d.MODELS]
     jobs += [(n, m, True) for n in ("rotating_channel", "rotating_pipe") for m in b1d.MODELS]
-    print("B1D solver (first) against the second code; diff in units of 0.1 % (pass <= 1.000)" + solver_tag("b1d", "b1d_second"))
+    print("B1D solver (first) against the second code; diff in units of 0.1 % (pass <= 1.000)" + solver_tag("b1d_second"))
     count = dict(PASS=0, FAIL=0, unsettled=0)
     with Pool(3) as pool:
         for (name, model, inertial), (a_ok, b_ok, a, b) in zip(jobs, pool.imap(job, jobs, chunksize=1)):

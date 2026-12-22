@@ -171,3 +171,69 @@ def test_newton_correction_sees_a_state_that_is_off():
     assert b1d.newton_correction(sol) < 1e-6
     sol.F["nt"][100] *= 1.01
     assert b1d.newton_correction(sol) > 1e-3
+
+
+# ---- SPEC section 4 step 3: check solves that fail, machine faults; the runner's held-row fields -----------------
+@pytest.mark.parametrize("fault", [MemoryError(), OSError(28, "No space left on device"),
+                                   json.JSONDecodeError("Expecting value", "", 0), RuntimeError("unexpected"),
+                                   KeyError("x")])
+def test_a_machine_fault_ends_the_run_and_gives_no_status(monkeypatch, fault):
+    class Faulty(b1d.CaseRun):
+        def _level(self, n):
+            raise fault
+
+    monkeypatch.setattr(b1d, "CaseRun", Faulty)
+    with pytest.raises(type(fault)):
+        b1d.records(dict(flow="channel", Re_tau=500), "sa", 1.0, {"Ub_plus": lambda v: 1e-3 * v})
+
+
+class _Checked(b1d.CaseRun):
+    """values agree on every grid; `fails(run, n)` forces a solve not to converge.  For the record logic only."""
+    fails = staticmethod(lambda run, n: False)
+
+    def _level(self, n):
+        self.parts, self.nut = {"main": {"Ub_plus": 15.0}}, {"main": 50.0}
+        self.sol = type("S", (), {"prob": type("P", (), {"su": type("U", (), {"x1": 1.0})()})()})()
+        self.ok = not self.fails(self, n)
+        return {"Ub_plus": 15.0}
+
+
+def _checked(monkeypatch, flow, fails):
+    monkeypatch.setattr(b1d, "CaseRun", _Checked)
+    monkeypatch.setattr(_Checked, "fails", staticmethod(fails))
+    failed = []
+    rec = b1d.records(dict(flow=flow, Re_tau=500), "sa", 1.0, {"Ub_plus": lambda v: 1e-3 * v}, failed=failed)
+    return rec["Ub_plus"]["main"], failed
+
+
+def test_a_failed_tight_solve_leaves_the_grid_as_coarse_half_only(monkeypatch):
+    rec, failed = _checked(monkeypatch, "channel", lambda run, n: run.tol < 5e-8 and n == 400)
+    assert rec["grids"] == [400, 800] and rec["iteration_converged"] and len(failed) == 1
+    assert "tighter tolerance failed to iterate at 400" in failed[0]
+
+
+def test_a_failed_domain_solve_takes_the_grid_out_of_both_places(monkeypatch):
+    rec, failed = _checked(monkeypatch, "sink", lambda run, n: run.stretch == 6.0 and n == 800)
+    assert rec["grids"] == [800, 1600] and len(failed) == 1            # 400 fails its domain check at 2 x 400
+    assert "doubled domain failed to iterate at 800" in failed[0]
+
+
+def test_checks_that_always_fail_end_unconverged_on_the_finest_grid(monkeypatch):
+    rec, failed = _checked(monkeypatch, "channel", lambda run, n: run.tol < 5e-8)
+    assert rec["iteration_converged"] is False and rec["grid"] == 25600 and len(failed) == 7
+
+
+def test_held_fields_are_given_and_the_shift_is_in_limit_units(monkeypatch):
+    case = dict(flow="channel", Re_tau=500, utau=1.0)
+    lim = {"Ub_plus": lambda v: 1e-3 * v}
+    newton, shift = {}, {}
+    plain = b1d.records(case, "sa", 1.0, lim, newton=newton, shift=shift)
+    assert shift == {"Ub_plus": {"main": 0.0}} and newton["Ub_plus"]["main"] < b1d.HELD
+    monkeypatch.setattr(b1d, "HELD", 0.0)                      # flag every solve, to exercise the shift
+    newton, shift = {}, {}
+    assert b1d.records(case, "sa", 1.0, lim, newton=newton, shift=shift) == plain
+    assert 0 <= shift["Ub_plus"]["main"] < 1e-3
+    monkeypatch.setattr(b1d, "NMAX", 200)
+    newton = {}
+    b1d.records(case, "sa", 1.0, lim, nmax=200, newton=newton)       # no pair possible: still given
+    assert "main" in newton["Ub_plus"]

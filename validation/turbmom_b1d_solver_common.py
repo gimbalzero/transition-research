@@ -10,9 +10,9 @@ import b1d_score as score  # noqa: E402
 from turbmom import b1d  # noqa: E402
 
 
-def solver_tag(*names):
+def solver_tag(*extra):
     """ " [solver <path> sha256:<64 hex>; ...]" for a log's first line: the solver files that made it, hashed."""
-    files = [f"src/turbmom/{n}.py" for n in names or ("b1d",)]
+    files = [f"src/turbmom/{n}.py" for n in ("b1d", "b1d_rows_map") + extra]
     return " [solver " + "; ".join(f"{f} sha256:{hashlib.sha256((ROOT / f).read_bytes()).hexdigest()}"
                                    for f in files) + "]"
 
