@@ -1,4 +1,4 @@
-B1D transitional-roughness measures; laminar |dU| in units of 1e-4, second-code diff in units of 0.1 %
+B1D transitional-roughness measures; laminar |dU| in units of 1e-4, second-code diff in units of 0.1 % [solver src/turbmom/b1d.py sha256:4f429646fa9eff23a093a32fc33d6767c8e31ec85d03b92d8fde70715b024a79; src/turbmom/b1d_rows_map.py sha256:a5bf259443b6f40ae47252361f6a78614025a6d715de8abb82ad2e39c2f30476; src/turbmom/b1d_second.py sha256:e0b380134a5d6797550a17d00034a8f373da0edaffacf9d172b8b3588d439566]
 rough_centre   lam  |dU|    0.000 PASS
 rough_centre   sa   first    2.6006 second    2.6006 diff   0.02 PASS
 rough_centre   kw   first    3.7587 second    3.7588 diff   0.03 PASS
