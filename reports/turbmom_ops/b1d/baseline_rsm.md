@@ -313,6 +313,19 @@ rotations or finer grids. Such a row runs up every grid to 25600 and can take ho
 **Still single-code or not run:** annulus, open channel, Couette-Poiseuille, injection/suction (no second code yet);
 sink and supersonic (coded here, second code being written).
 
+## 14. A limit of both runs: one starting friction velocity for both walls (stated after the judge's ruling on 7989db2b)
+
+SPEC section 4 takes u_τ of the starting guess from each wall's own reference value. The runs at 52dfa9cf (rotating and
+curved channel) and 7989db2b (annulus, Couette-Poiseuille, injection/suction) start **both walls from one rms value**.
+Where both starts agree the answer does not depend on it. A two-wall row that ends "unconverged", "not unique" or
+"laminar" is not charged to the model before it has been tried from SPEC's own starts. That is prepared as an option,
+for the judge: `tools/b1d_rsm_walls.py` with `src/turbmom/b1d_ssglrr_walls.py` changes the starting fields only (without
+the option the start is bit for bit the old one, `tests/test_b1d_rsm_walls.py`); no row has been solved with it.
+
+The two runs' answers are joined by `tools/b1d_rsm_join.py`, which reads nothing until both are complete and also writes
+the quoted page from the frozen scorer's tables (`tools/b1d_publish.py` reads another record layout and cannot take
+these).
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
