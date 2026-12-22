@@ -29,7 +29,7 @@ LIMIT = 2e-4
 
 def job(name):
     saved = CKPT / f"{name}.json"
-    key = tag()
+    key = tag() + json.dumps(CASES[name], sort_keys=True)
     if saved.exists():
         got = json.loads(saved.read_text())
         if got["tag"] == key:
@@ -52,7 +52,8 @@ def job(name):
             states = [start_state(r[q][s], rows[q], rows) for r in runs]
             f = extra[0][0].get(q, {}).get(s, {})
             last = [v for v in f.get("values", []) if v is not None]
-            lines.append(dict(quantity=q, solve=s, state=state_of(states), starts=[x[0] for x in states],
+            amb = [len(r[q][s].get("ambient_sequence") or []) - 1 for r in runs]
+            lines.append(dict(ambient=amb if case["flow"] == "sink" else None, quantity=q, solve=s, state=state_of(states), starts=[x[0] for x in states],
                               value=states[0][1], why=next((x[2] for x in states if x[2]), ""),
                               grids=runs[0][q][s].get("grids"), finest=f.get("grids", [None])[-1],
                               finest_value=last[-1] if last else None, labels=f.get("labels", []),
@@ -81,6 +82,8 @@ def main():
             else:
                 text += f" starts {x['starts']} {x['why'][:120]}"
             print(text)
+            if x["ambient"]:
+                print(f"    accepted ambient level (tenfold reductions of k outside), start 1 and 2: {x['ambient']}")
             for y in x["failed"]:
                 print(f"    failed check solve: {y}")
     for name in names:

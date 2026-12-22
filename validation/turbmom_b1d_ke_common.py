@@ -16,13 +16,13 @@ WALL = [n for n in CASES if not n.startswith("rough")]      # rough walls: the m
 
 
 def not_a_row(case):
-    """refuse a case whose inputs are those of a frozen row.  The rows are turned into solver inputs by the frozen row
+    """refuse a case whose inputs are all within 2 % of those of one frozen row.  The rows are turned into solver inputs by the frozen row
     map, so names match; only inputs are compared, never a target."""
     rows_map = b1d_rows_map
     given = {k: v for k, v in case.items() if k not in ("utau", "delta")}
     for path in score.ROW_FILES:
         for row_case, _ in rows_map.cases(path):
-            if all(k in row_case and (row_case[k] == v or (k != "flow" and abs(row_case[k] - v) <= 1e-3 * abs(v)))
+            if all(k in row_case and (row_case[k] == v or (k != "flow" and abs(row_case[k] - v) <= 0.02 * abs(row_case[k])))
                    for k, v in given.items()):
                 raise SystemExit(f"refused: {case} is a frozen row")
 
