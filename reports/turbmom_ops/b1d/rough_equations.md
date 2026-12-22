@@ -52,3 +52,16 @@ Two codes agree if every output is within 0.02%, each code grid-converged to 0.0
 | 10-12 | Couette | Re_c 12000, k_s/h (0.05, 0.05) ; Re_c 20000, (0.1, 0) ; Re_c 5000, (0.03, 0) |
 | 13-15 | annulus | α 0.5, R_b 40000, (0.03, 0) ; α 0.2, R_b 10⁵, (0.05, 0.05) ; α 0.8, R_b 25000, (0, 0.04) |
 | 16 | channel, k_s = 0 | Re_τ 500: the smooth code, bit for bit |
+
+## 5. Revision 2 of the form: the length is left alone, the velocity starts at y = δ
+
+Same flows, inputs, outputs and cases as sections 3 and 4. δ is found exactly as in section 2, with the fully rough law: ΔU(k⁺) = max(b, 0). What changes is where δ is used, for the
+points of a rough wall only:
+
+    d < δ:   U = the wall's own speed, S = 0
+    d > δ:   (ν + l²|S|) S = τ with the smooth-wall l of section 1, d and d⁺ not shifted
+
+- τ, τ̂, r, the split and the wall stress τ_w (the total stress carried to d = 0) are those of the true position, as before.
+- U is continuous, so at d = δ it equals the wall's speed.
+- Mean velocities are still taken over the whole channel, pipe, gap or annulus. The layer d < δ carries only the wall's own speed (zero for a wall at rest).
+- δ = 0 gives the smooth wall through the same formula.
