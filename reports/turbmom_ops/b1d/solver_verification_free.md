@@ -71,6 +71,13 @@ the second code reaches its 3000-step limit in the first level-0 domain pass, on
 has not fallen to the laminar state. r = 0.65 was not traced. **At r = 0.85 the two codes disagree on the state itself,
 and r = 0.65 has no second-code value.** Neither ratio is a row. The cause is not established.
 
+**One more attempt, second code only** (level-0 march limit 3000 to 60000; `..._second_high_r.py`, its committed log still running; off the rows): at
+r = 0.65 it then converges from both starts at j = 3 and 4 and agrees with the first code within 0.005 %. At r = 0.85 it
+again leaves by its laminar threshold after a few steps (j = 3, both starts) on a state that does not satisfy its own
+equations (max residual about 0.1, Newton step above 1), while the first code's turbulent state passes its test. So the
+second code's "laminar" at 0.85 is not a solution; it gives no second value there. The table above is the committed
+`compare` run, without this change.
+
 ### 1b. Manufactured k-omega, solver or check
 
 See section 4; the earlier verdict table (with "diverges" and "not settled" entries) is superseded.
@@ -213,7 +220,7 @@ model: exact solution within 0.01 %, manufactured solution with observed order, 
 |---|---|---|---|
 | exact (momentum) | pass, 5 rows | pass, 5 rows | pass, 5 rows |
 | manufactured | pass (mixing at r = 0.3) | jets and plane wake: **lines below the committed order** (section 4); mixing pass at r = 0.3, 0 | pass except plane wake high `f`, `S` (section 4: the check) |
-| second code | all pass | jets and plane wake pass; mixing: see 1a, at r = 0.65 (just above the row 0.6) **no second value**, at 0.55 start 1 only | all pass |
+| second code | all pass | jets and plane wake pass; mixing: see 1a, r = 0.65 agrees only with a raised march limit (1a), 0.55 start 1 only | all pass |
 
 - **For the judge to decide:** the jets and the plane wake are compared on the row flows themselves at fixed ambient
   levels 3 and 4, not at other parameters. No manufactured set exists at r = 0.6. Two-start uniqueness at r = 0.05 to
