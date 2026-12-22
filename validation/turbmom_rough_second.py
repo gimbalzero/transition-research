@@ -6,8 +6,8 @@ Gauss-Legendre panels graded geometrically towards each wall and towards the zer
 The fine level is then checked by integrating the velocity profiles as ODEs (DOP853), which also checks the
 integration-by-parts formulas used for the means. Only numpy and scipy are used. No benchmark row, no measured data.
 
-Order of a k_s pair (the page does not state it): (wall at y = 0, wall at 2h) in plane flows, (inner, outer) in the
-annulus.
+Order of a k_s pair (section 4 of the page): (wall at y = 0, wall at y = 2h) in plane flows, the first moving at -U_w
+in Couette flow, and (inner, outer) in the annulus.
 """
 import numpy as np
 from scipy.integrate import quad, solve_ivp
