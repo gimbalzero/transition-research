@@ -86,8 +86,8 @@ These keep the results believable. They bind every session, and speed is never a
 
 ## Sessions, agents and models (owner)
 
-- The coordinator, judge and referee run on the current Opus; helper sessions and all other subagents on the current
-  Sonnet. Any other use of Opus needs the owner's yes for that task. At most three helper sessions at once, paused
+- The coordinator, judge and referee run on the current Opus; subagents on the current Sonnet; helper and nested
+  sessions on the Sonnet version the owner named (Nested sessions, below). Any other use of Opus needs the owner's yes for that task. At most three helper sessions at once, paused
   ones included.
 - **Every session has its own machine** (owner, 2026-12-22): its own cores (4), memory and disk. Sessions do not slow each other down, so
   independent jobs go to separate sessions, one job and one branch each, and start at once. Only what runs inside one session, its subagents
@@ -96,10 +96,12 @@ These keep the results believable. They bind every session, and speed is never a
   sessions (layer 3), and those theirs (layer 4), which start none. Only when a separate machine or a separate job is needed.
   Each prompt states the session's layer, its one job, its parent's session ID, and its branch (`<parent's branch>-<job>`, set as
   `outcome_branch`). Results go up one layer at a time: the parent checks and merges them into its own branch, answers for them, tells the
-  coordinator which sessions it started, and archives them when done. The limits of a task (closed files, frozen files, no scores) pass down
+  coordinator which sessions it started, and archives them when done. All nested
+  sessions (layers 2 to 4) started from 2026-12-22 on run on the Sonnet version the owner named for them, not simply the newest: the
+  coordinator gives the exact ID in the prompt, and each parent passes that same ID on. The limits of a task (closed files, frozen files, no scores) pass down
   unchanged. Only the coordinator calls the judge and referee. The limit of three helpers counts layer 2.
 - Pass `create_session` the exact model ID, not the family name, and confirm `last_served_model` after the first turn.
-  The Agent tool takes only family names, which can lag; work that must run on the current Sonnet then goes to a session.
+  The Agent tool takes only family names, which can lag; work that must run on one exact version then goes to a session.
 - Agents (`.claude/agents/`): `turbmom-judge`, `turbmom-referee`, `turbmom-discriminator` (designs the test that
   separates rival explanations), `turbmom-prior-art` (what is published; novelty rating), `turbmom-inventor` (one named
   blocker), `turbmom-scout` (new foundations), `turbmom-verifier` (independent replay). When to call each:
