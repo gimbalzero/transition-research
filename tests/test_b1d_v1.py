@@ -1,0 +1,66 @@
+"""Version 1 of our rule on B1D (src/turbmom/b1d_v1.py): constants, formula, records, and what it must not solve.
+No benchmark row is solved here."""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from turbmom import b1d_v1 as V
+from turbmom import sigma
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import b1d_score as S  # noqa: E402
+import b1d_v1_rows as R  # noqa: E402
+
+CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/v1_cases.json").read_text())["cases"]
+
+
+def test_constants_are_the_frozen_six():
+    values = json.loads((ROOT / "reports/turbmom_ops/constants/calibration/principle-c1.json").read_text())["values"]
+    assert (V.KAPPA, V.A, V.P, V.Q, V.C, V.DAMP_EXP) == tuple(values[k] for k in ("kappa", "A", "p", "q", "c", "s"))
+
+
+def test_length_is_the_registered_formula():
+    d = np.linspace(0.01, 1.0, 40)
+    for that, ratio in ((1 - 0.9 * d, 1 - 0.5 * d), (1 + 2 * d, 1 + d)):
+        theirs = sigma.length(d, that, 500 * d, d, np.inf, ratio, ratio)
+        assert np.allclose(V.length(d, 500 * d, that, ratio), theirs, rtol=1e-13)
+
+
+def test_record_of_an_off_row_case_is_read_by_the_scorer():
+    case = dict(CASES["channel"], utau=0.05)
+    got = V.records(case, ["Ub_plus"], {"Ub_plus": lambda v: 1e-3 * abs(v)})
+    row = dict(flow_kind="wall", w=0.01, value_unit="fraction of the centre", value_centre=1.0, quantity="Ub+")
+    for start in got["Ub_plus"]["starts"]:
+        assert S.start_state(dict(start, status="turbulent"), row, None, "test")[0] == "turbulent"
+
+
+def test_no_defined_form_is_recorded_as_cannot_run():
+    row = dict(flow_kind="wall", w=0.01, value_unit="fraction of the centre", value_centre=1.0, quantity="lambda")
+    for start in V.cannot_run()["starts"]:
+        assert S.start_state(dict(start, status="cannot run"), row, None, "test")[0] == "cannot run"
+
+
+def test_held_back_and_pending_flows_are_not_solved():
+    with pytest.raises(V.NotRun):
+        V.solve(dict(flow="injection"), 200)
+    with pytest.raises(V.NotRun):
+        V.records(dict(flow="curved_channel"), ["Cf_convex"], {})
+
+
+def test_the_plan_leaves_out_exactly_the_held_back_and_pending_rows():
+    rows = S.load_rows()
+    parts = R.plan(rows)
+    planned = [i for _, ids in parts for i in ids]
+    left = [rows[i]["flow"] for i in rows if i not in planned]
+    assert sorted(set(left)) == ["curved_channel", "injection_suction"] and len(left) == 12
+    assert len(planned) == len(set(planned))
+    assert sum(len(ids) for case, ids in parts if case is None) == 13
+
+
+def test_rows_are_solved_only_on_request(tmp_path):
+    with pytest.raises(SystemExit, match="--run-rows"):
+        R.main(["run", "--out", str(tmp_path)])

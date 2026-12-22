@@ -1,0 +1,822 @@
+"""Version 1 of our rule (`principle-c1`) on the 1-D benchmark, B1D.
+
+The equations are those of reports/turbmom_ops/b1d/version1_statement.md (judged); section numbers below are its.
+No option of any module is used and no default is touched.  The rule is algebraic (no transported quantity), so this
+solver is small: each wall flow is a quadrature of the mean shear over the wall regions, plus a root search for the
+unknown wall stresses; the sink flow is a two-point problem; the free-shear flows are shooting problems.
+
+    nu_t = l^2 |S|,   l = D kappa d (r/r_w)^q min(that^p, 1),   D = 1 - exp(-d+ that^(1/2) / A)
+
+Nothing here compares a solution with a row's centre or band.  Injection/suction is not coded: that flow is held back
+for the final check (SPEC section 9).  Rough walls have no defined form and are recorded as "cannot run".
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import scipy.sparse as sp
+from scipy.optimize import brentq, root
+from scipy.sparse.linalg import splu
+
+from .sigma import CONST
+
+KAPPA, A, P, Q, C = CONST["kappa"], CONST["A"], CONST["p"], CONST["q"], CONST["c"]
+DAMP_EXP = 0.5
+GAMMA, SUTH, PR_T = 1.4, 0.41, 0.9                     # SPEC section 4, supersonic flows
+NO_FORM = "no defined form"
+PENDING = {"curved_channel": "the judged page prints tau = a r + b/r^2; azimuthal momentum gives a + b/r^2"}
+END_POWER = 4                                          # grading toward the far end of a wall region (numerics only)
+N0, N_MAX = 200, 25600
+FREE_SIDE = ("Result 50 amendment 3 records other self-consistent solutions, reached from other starting edges: "
+             "plane jet 0.181 or 0.111, round jet 0.124, 0.105 or 0.072, plane wake 0.069 or 0.049 (that code, "
+             "its grids). Version 1 is the upper branch.")
+
+
+class NoSolution(RuntimeError):
+    """the inputs have no solution on this grid (recorded as "unconverged" with the reason)."""
+
+
+class NotRun(RuntimeError):
+    """the flow is held back."""
+
+
+# ------------------------------------------------------------------------------------------------ the rule (section 1)
+
+def length(d, dplus, that, ratio=1.0, damp_that=None):
+    """l in the units of d.  that = |tau|/tau_w of the owning wall; ratio = r/r_w; dplus in wall units of that wall.
+    damp_that: the stress ratio in the damping (default that; unlimited there, limited in the stress factor)."""
+    t = np.asarray(that, float)
+    td = t if damp_that is None else damp_that
+    D = -np.expm1(-dplus * td**DAMP_EXP / A)
+    return D * KAPPA * d * ratio**Q * np.minimum(t**P, 1.0)
+
+
+def shear(tau, mu, rho_l2):
+    """S from (mu + rho l^2 |S|) S = tau."""
+    return 2.0 * tau / (mu + np.sqrt(mu**2 + 4.0 * rho_l2 * np.abs(tau)))
+
+
+# ---------------------------------------------------------------------------------------------------- wall-region grid
+
+class Grid:
+    """fraction s of a region's depth (0 at the wall, 1 at its far end) and ds/dxi, xi uniform on [0, 1].
+    first: wanted ds/dxi at the wall."""
+
+    def __init__(self, n, first):
+        a = min(first / END_POWER, 0.999)
+        b = brentq(lambda b: 2 * b / math.sinh(2 * b) - a, 1e-4, 300)
+        xi = np.linspace(0.0, 1.0, n + 1)
+        rest = np.tanh(b * (1 - xi)) / math.tanh(b)                    # 1 - w
+        dw = b / math.tanh(b) / np.cosh(b * (1 - xi)) ** 2
+        self.s = 1.0 - rest**END_POWER
+        self.ds = END_POWER * rest ** (END_POWER - 1) * dw
+        self.h = 1.0 / n
+
+    def integral(self, f, depth):
+        g = f * self.ds
+        return float(depth * self.h * (g.sum() - 0.5 * (g[0] + g[-1])))
+
+    def cumulative(self, f, depth):
+        g = f * self.ds
+        return depth * self.h * np.r_[0.0, np.cumsum(0.5 * (g[1:] + g[:-1]))]
+
+
+def region_shear(grid, depth, tau_of_d, tau_w, nu, ratio_of_d=None, nut=None, source=None):
+    """nodes' distance d, strain S (sign of tau) and nu_t of one wall region.  nut: frozen eddy viscosity(d, utau) for
+    the starting guess; source: added stress (manufactured solutions only)."""
+    d = grid.s * depth
+    tau = tau_of_d(d)
+    ut = math.sqrt(max(abs(tau_w), 1e-300))
+    total = tau if source is None else tau + source(d)
+    if nut is not None:
+        nt = nut(d, ut)
+        return d, total / (nu + nt), nt
+    that = np.abs(tau) / max(abs(tau_w), 1e-300)
+    ratio = 1.0 if ratio_of_d is None else ratio_of_d(d)
+    l = length(d, d * ut / nu, that, ratio)
+    S = shear(total, nu, l * l)
+    return d, S, l * l * np.abs(S)
+
+
+# ------------------------------------------------------------------------------------------------------ root searching
+
+def all_roots(res, guess, signed=False, tol=1e-12, span=300.0, npts=161):
+    """every root of the scalar residual between guess/span and guess*span (signed: also the negatives and zero).
+    A bracket that closes on a jump of the residual is not a solution."""
+    pos = guess * np.geomspace(1.0 / span, span, npts)
+    xs = np.r_[-pos[::-1], 0.0, pos] if signed else pos
+    fs = np.array([res(x) for x in xs])
+    roots, jumps = [], []
+    for i in range(len(xs) - 1):
+        if not (math.isfinite(fs[i]) and math.isfinite(fs[i + 1])):
+            continue
+        if fs[i] == 0.0:
+            roots.append(float(xs[i]))
+        elif fs[i] * fs[i + 1] < 0:
+            try:
+                x = brentq(res, xs[i], xs[i + 1], xtol=tol * guess, rtol=max(tol / 10, 9e-16), maxiter=200)
+            except (ValueError, RuntimeError):              # the residual is undefined inside the bracket
+                continue
+            (roots if abs(res(x)) <= 1e-6 else jumps).append(float(x))
+    return roots, jumps
+
+
+def pick(res, guess, start, signed=False, tol=1e-8):
+    """start 1 takes the lowest root and start 2 the highest, so two roots come out as "not unique"."""
+    roots, jumps = all_roots(res, guess, signed, tol=tol * 1e-3)
+    if not roots:
+        raise NoSolution("the residual changes sign only at a jump" if jumps else "no root in the search range")
+    return roots[0] if start == 1 else roots[-1]
+
+
+def solve_system(res, x0, tol):
+    """two unknowns: Newton-like (MINPACK hybr) from the start's linear solve."""
+    sol = root(res, x0, method="hybr", options=dict(xtol=tol * 1e-2, maxfev=400))
+    if np.max(np.abs(res(sol.x))) > max(tol, 1e-10) * 10:
+        raise NoSolution(f"the root search did not converge: {sol.message}")
+    return sol.x
+
+
+def start_nut(mult, L):
+    """SPEC section 4 step 4."""
+    return lambda d, ut: mult * np.minimum(0.41 * ut * d, 0.09 * ut * L)
+
+
+# ------------------------------------------------------------------------------------------------- wall flows (2.1)
+
+def _one_wall(n, nu, utau, L=1.0):
+    return Grid(n, 60.0 * nu / (max(utau, 1e-12) * L))
+
+
+def _channel(case, n, start, tol, source):
+    nu = 1.0 / case["Re_tau"]
+    g = _one_wall(n, nu, 1.0)
+    d, S, nt = region_shear(g, 1.0, lambda y: 1 - y, 1.0, nu, source=source)
+    return {"Ub_plus": g.integral(S * (1 - d), 1.0)}, float(nt.max() / nu)
+
+
+def _driven(case, n, start, tol, source, utau):
+    """pipe, open channel, rotating channel and pipe: one wall, the bulk velocity (= 1) fixes the wall stress."""
+    f = case["flow"]
+    pipe = f in ("pipe", "rotating_pipe")
+    nu = (2.0 if pipe else 1.0) / case["Re_b"]
+    g = _one_wall(n, nu, utau)
+    weight = (lambda d: (1 - d) ** 2) if pipe else (lambda d: 1 - d)
+    ratio = (lambda d: 1 - d) if pipe else None
+
+    def profile(tw):
+        return region_shear(g, 1.0, lambda d: tw * (1 - d), tw, nu, ratio, source=source)
+
+    def res(tw):
+        d, S, _ = profile(tw)
+        return g.integral(S * weight(d), 1.0) - 1.0
+
+    tw = pick(res, utau**2, start, tol=tol)
+    nt = float(profile(tw)[2].max() / nu)
+    ut = math.sqrt(tw)
+    if f == "pipe":
+        out = {"Ub_plus": 1.0 / ut, "lambda": 8 * tw}
+    elif f == "rotating_pipe":
+        out = {"lambda": 8 * tw}
+    elif f == "rotating_channel":
+        out = {"Retau_unstable": ut / nu, "Retau_stable": ut / nu}
+    else:
+        out = {"Ub_plus": 1.0 / ut}
+    return out, nt
+
+
+def _couette(case, n, start, tol, source, utau):
+    nu = 1.0 / case["Re_c"]
+    g = _one_wall(n, nu, utau)
+
+    def profile(tw):
+        return region_shear(g, 1.0, lambda d: np.full_like(d, tw), tw, nu, source=source)
+
+    tw = pick(lambda t: g.integral(profile(t)[1], 1.0) - 1.0, utau**2, start, tol=tol)
+    return {"Cf": 2 * tw}, float(profile(tw)[2].max() / nu)
+
+
+class Gap:
+    """plane flow between two walls with tau = t1 - G y, split at the zero stress or, one-signed, at mid-gap."""
+
+    def __init__(self, n, H, nu, utau, source=None, nut=None):
+        self.g = Grid(n // 2, 60.0 * nu / (max(utau, 1e-12) * H / 2))
+        self.H, self.nu, self.source, self.nut = H, nu, source, nut
+
+    def __call__(self, t1, G):
+        H, nu = self.H, self.nu
+        t2 = t1 - G * H
+        z = t1 / G if t1 * t2 < 0 else 0.5 * H
+        tau = lambda y: t1 - G * y
+        src = self.source
+        nut = self.nut
+        dU = moment = peak = 0.0
+        for depth, tw, to_y in ((z, t1, lambda d: d), (H - z, t2, lambda d: H - d)):
+            d, S, nt = region_shear(self.g, depth, lambda d, to_y=to_y: tau(to_y(d)), tw, nu,
+                                    nut=nut, source=None if src is None else (lambda d, to_y=to_y: src(to_y(d))))
+            dU += self.g.integral(S, depth)
+            moment += self.g.integral(S * (H - to_y(d)), depth)       # int U dy = U(0) H + int S (H - y) dy
+            peak = max(peak, float(nt.max() / nu))
+        return dU, moment, peak, t2
+
+
+def _cp_given_G(case, n, start, tol, source, utau):
+    """KKH (walls 0 and U_w, gap 2) and CPQS (walls -U_w and +U_w, gap 2): G given, t1 unknown."""
+    kkh = case["flow"] == "cp_kkh"
+    nu = 1.0 / case["Re_w" if kkh else "Re"]
+    G, rise = case["P"], 1.0 if kkh else 2.0
+    gap = Gap(n, 2.0, nu, utau, source)
+    t1 = pick(lambda t: gap(t, G)[0] - rise, utau**2, start, signed=True, tol=tol)
+    _, _, nt, t2 = gap(t1, G)
+    if kkh:
+        return {"Retau_fixed": math.sqrt(abs(t1)) / nu, "Retau_moving": math.sqrt(abs(t2)) / nu}, nt
+    return {"Retau_fpg": math.sqrt(abs(t1)) / nu}, nt
+
+
+def _cp_flowrate(case, n, start, tol, source, utau):
+    """Corenflos: full gap 1, lower wall moving at U_w, upper at rest, bulk velocity 1; G and t1 unknown.
+    For each G the wall stress is found on its own (the velocity rise increases with t1), then the flow rate fixes G."""
+    nu = 1.0 / case["Re_q"]
+    U0 = case["Re_w"] / case["Re_q"]
+    gap = Gap(n, 1.0, nu, utau, source)
+    scale = utau**2
+
+    def inner(G):
+        return pick(lambda t: U0 + gap(t, G)[0], scale, start, signed=True, tol=tol)
+
+    def outer(G):
+        try:
+            return U0 + gap(inner(G), G)[1] - 1.0
+        except NoSolution:                              # no wall stress at this G: no solution can lie here
+            return math.nan
+
+    G = pick(outer, 2 * scale, start, signed=True, tol=tol)
+    t1 = inner(G)
+    _, _, nt, t2 = gap(t1, G)
+    return {"Retau_moving": math.sqrt(abs(t1)) * 0.5 / nu, "Retau_fixed": math.sqrt(abs(t2)) * 0.5 / nu}, nt
+
+
+def _cp_cheng(case, n, start, tol, source, utau):
+    """the frictionless wall owns nothing: the stressed wall (at rest, y = 0) owns the whole gap 2 (R43)."""
+    nu = 1.0 / case["Re"]
+    g = _one_wall(n, nu, utau, 2.0)
+
+    def profile(tw):
+        d, S, nt = region_shear(g, 2.0, lambda d: tw * (1 - d / 2.0), tw, nu, source=source)
+        U = g.cumulative(S, 2.0)
+        Re_c = 0.5 * U[-1] / nu
+        Re_M = 0.5 * (g.integral(S * (2.0 - d), 2.0) - U[-1]) / nu            # M / (2 nu), M = int (U - U(2)/2)
+        return Re_c, Re_M, nt
+
+    tw = pick(lambda t: math.hypot(*profile(t)[:2]) / case["Re"] - 1.0, utau**2, start, tol=tol)
+    return {"Retau_top": math.sqrt(tw) / nu}, float(profile(tw)[2].max() / nu)
+
+
+def _annular(case, n, start, tol, source, utau):
+    """annulus: tau = -G r/2 + C/r, strain dU/dr, (r/r_w)^q.  curved channel: strain dU/dr - U/r, no radius factor,
+    and tau = a r + b/r^2 AS THE JUDGED PAGE PRINTS IT.  Azimuthal momentum gives tau = a + b/r^2: put to the judge;
+    until ruled, no curved-channel record is made (PENDING).  Unknowns: the two wall stresses."""
+    curved = case["flow"] == "curved_channel"
+    if curved:
+        ri, ro, nu = case["R"] - 0.5, case["R"] + 0.5, 1.0 / case["Re_b"]
+    else:
+        ri = case["alpha"] / (1 - case["alpha"])
+        ro, nu = ri + 1.0, 1.0 / case["R_b"]
+    g = Grid(n // 2, 60.0 * nu / (utau * 0.5))
+    basis = (lambda r: (r, r**-2.0)) if curved else (lambda r: (r, 1.0 / r))
+    M = np.array([basis(ri), basis(ro)])
+
+    def profile(x, nut=None):
+        ti, to = np.exp(x)
+        a, b = np.linalg.solve(M, [ti, -to])
+        r0 = (-b / a) ** (1.0 / 3.0) if curved else math.sqrt(-b / a)
+        tau = lambda r: a * r + b * (r**-2.0 if curved else 1.0 / r)
+        out = []
+        for depth, tw, to_r, rw in ((r0 - ri, ti, lambda d: ri + d, ri), (ro - r0, to, lambda d: ro - d, ro)):
+            d, S, nt = region_shear(g, depth, lambda d, to_r=to_r: tau(to_r(d)), tw, nu,
+                                    None if curved else (lambda d, to_r=to_r, rw=rw: to_r(d) / rw), nut=nut,
+                                    source=None if source is None else (lambda d, to_r=to_r: source(to_r(d))))
+            out.append((depth, to_r(d), S, nt))
+        return out
+
+    def res(x, nut=None):
+        parts = profile(x, nut)
+        if curved:
+            noslip = sum(g.integral(S / r, depth) for depth, r, S, _ in parts)
+            mean = -0.5 * sum(g.integral(S * r, depth) for depth, r, S, _ in parts) / (ro - ri)
+        else:
+            noslip = sum(g.integral(S, depth) for depth, r, S, _ in parts)
+            mean = -sum(g.integral(S * r**2, depth) for depth, r, S, _ in parts) / (ro**2 - ri**2)
+        return [noslip, mean - 1.0]
+
+    mult = 1.0 if start == 1 else 10.0
+    x0 = np.log([utau**2, utau**2])
+    x0 = root(res, x0, args=(start_nut(mult, 0.5 * (ro - ri)),), method="hybr").x
+    x = solve_system(res, x0, tol)
+    ti, to = np.exp(x)
+    nt = float(max(p[3].max() for p in profile(x)) / nu)
+    key = ("Cf_convex", "Cf_concave") if curved else ("Cf_inner", "Cf_outer")
+    return {key[0]: 2 * ti, key[1]: 2 * to}, nt
+
+
+# ------------------------------------------------------------------------------------- supersonic channel, pipe (2.2)
+
+def _compressible(case, n, start, tol, source, utau):
+    """wall units (rho_w, mu_w, u_tau); unknowns Re_tau and the temperature profile."""
+    pipe = case["flow"] == "compressible_pipe"
+    M, Re_b, Pr = case["M"], case["Re_b"], case["Pr"]
+    guess = 0.5 * Re_b * utau
+    g = Grid(n, 60.0 / guess)
+    eta = g.s
+    w = 1.0 - eta if pipe else np.ones_like(eta)                        # (r/R)^m
+    const_mu = case.get("const_mu", False)                              # laminar exact-solution check only
+    mult = 1.0 if start == 1 else 10.0
+    memory = {"T": np.ones_like(eta), "mix": mult}
+
+    def profile(D):
+        d = eta * D
+        tau = 1.0 - eta
+        T = memory["T"]
+        ratio = w if pipe else 1.0
+        area = g.integral(w, D)
+        for it in range(400):
+            mu = np.ones_like(T) if const_mu else T**1.5 * (1 + SUTH) / (T + SUTH)
+            rho = 1.0 / T
+            l = length(d, d * np.sqrt(rho) / mu, tau, ratio)             # damping in y* = y+ sqrt(rho)/mu
+            total = tau if source is None else tau + source(d)
+            S = shear(total, mu, rho * l * l)
+            mut = rho * l * l * np.abs(S)
+            U = g.cumulative(S, D)
+            flux = g.integral(rho * U * w, D) / area
+            rb = g.integral(rho * w, D) / area
+            ub = flux / rb
+            cp = 1.0 / ((GAMMA - 1.0) * (M / ub) ** 2)                   # c_p T_w / u_tau^2
+            work = g.cumulative(U * w, D)
+            beyond = work[-1] - work                                    # int_y^h U (r/R)^m
+            with np.errstate(divide="ignore", invalid="ignore"):
+                q = np.where(w > 0, beyond / np.where(w > 0, w, 1.0), 0.0) * (2.0 if pipe else 1.0) / D
+            dT = (q - (mu + mut) * U * S) / (cp * (mu / Pr + mut / PR_T))
+            new = 1.0 + g.cumulative(dT, D)
+            change = float(np.max(np.abs(new - T)))
+            T = 0.5 * (T + new)
+            if change < tol * 1e-2:
+                break
+        else:
+            raise NoSolution("the temperature iteration did not converge")
+        memory["T"] = T
+        return flux, rb, ub, float(np.max(mut / mu))
+
+    def res(D):
+        return 2 * D * profile(D)[0] / Re_b - 1.0
+
+    lo, hi = guess / 1.1, guess * 1.1
+    for _ in range(40):
+        memory["T"] = np.ones_like(eta)
+        if res(lo) < 0:
+            break
+        lo /= 1.2
+    for _ in range(40):
+        if res(hi) > 0:
+            break
+        hi *= 1.2
+    D = brentq(res, lo, hi, xtol=tol * guess * 1e-2, rtol=max(tol * 1e-2, 9e-16))
+    _, rb, ub, nt = profile(D)
+    return {"Cf": 2.0 / (rb * ub**2), "Re_tau": D}, nt
+
+
+# ------------------------------------------------------------------------------------------------------ sink flow (2.4)
+
+def sink(K, utau, delta_eta, X, n, start=1, tol=1e-8, laminar=False, source=None):
+    """((1+n) f')' = -K (1 - f^2) on [0, X], f(0) = 0, f(X) = 1, written as f' = F(T), T' = -K (1 - f^2), where T is
+    the total stress (1+n) f'.  Returns (eta, f, T, n_t).  utau, delta_eta: the start's friction velocity (units of
+    U_e) and layer thickness (in eta).  source: (s_f, s_T) added to the two equations (manufactured solutions)."""
+    a = min(60.0 / (utau * X), 0.999)
+    b = brentq(lambda b: 2 * b / math.sinh(2 * b) - a, 1e-4, 300)
+    xi = np.linspace(0.0, 1.0, n + 1)
+    eta = X * (1 - np.tanh(b * (1 - xi)) / math.tanh(b))
+    h = np.diff(eta)
+    m = n + 1
+    sf, sT = (np.zeros(m), np.zeros(m)) if source is None else (source[0](eta), source[1](eta))
+
+    def eta99(f):
+        j = int(np.argmax(f >= 0.99))
+        if j == 0:
+            return X, None
+        w = (0.99 - f[j - 1]) / (f[j] - f[j - 1])
+        e = eta[j - 1] + w * (eta[j] - eta[j - 1])
+        slope = (eta[j] - eta[j - 1]) / (f[j] - f[j - 1])
+        return float(e), {j - 1: -(1 - w) * slope, j: -w * slope}
+
+    def F(T, T0, etae, frozen):
+        if frozen is not None:
+            return T / (1.0 + frozen), frozen
+        if laminar:
+            return T.copy(), np.zeros(m)
+        that = np.abs(T) / T0
+        D = -np.expm1(-eta * math.sqrt(T0) * that**DAMP_EXP / A)
+        L = D * KAPPA * eta * np.minimum(that**P, np.maximum(1.0 - eta / etae, 0.0))
+        slope = 2.0 * T / (1.0 + np.sqrt(1.0 + 4.0 * L * L * np.abs(T)))
+        return slope + sf, L * L * np.abs(slope)
+
+    def residual(f, T, frozen):
+        e99, de = eta99(f)
+        Fv, nt = F(T, max(T[0], 1e-300), C * e99, frozen)
+        r1 = np.diff(f) - 0.5 * h * (Fv[1:] + Fv[:-1])
+        g = K * (1 - f * f) - sT
+        r2 = np.diff(T) + 0.5 * h * (g[1:] + g[:-1])
+        return np.r_[f[0], r1, r2, f[-1] - 1.0], nt, e99, de
+
+    def jacobian(f, T, frozen, e99, de):
+        T0, etae = max(T[0], 1e-300), C * e99
+        Fv = F(T, T0, etae, frozen)[0]
+        dT = 1e-7 * np.maximum(np.abs(T), 1e-3 * T0)
+        dFdT = (F(T + dT, T0, etae, frozen)[0] - Fv) / dT
+        dFdT0 = (F(T, T0 * (1 + 1e-7), etae, frozen)[0] - Fv) / (T0 * 1e-7)
+        dFde = (F(T, T0, etae * (1 + 1e-7), frozen)[0] - Fv) / (etae * 1e-7)
+        i = np.arange(n)
+        rows, cols, vals = [[0]], [[0]], [[1.0]]
+
+        def add(r, c, v):
+            rows.append(r); cols.append(c); vals.append(v)
+
+        r1, r2 = 1 + i, 1 + n + i
+        add(r1, i, -np.ones(n)); add(r1, i + 1, np.ones(n))
+        add(r1, m + i, -0.5 * h * dFdT[:-1]); add(r1, m + i + 1, -0.5 * h * dFdT[1:])
+        add(r1, np.full(n, m), -0.5 * h * (dFdT0[:-1] + dFdT0[1:]))
+        if de is not None:
+            total = -0.5 * h * (dFde[:-1] + dFde[1:]) * C
+            for j, v in de.items():
+                add(r1, np.full(n, j), total * v)
+        add(r2, m + i, -np.ones(n)); add(r2, m + i + 1, np.ones(n))
+        add(r2, i, -h * K * f[:-1]); add(r2, i + 1, -h * K * f[1:])
+        add([2 * n + 1], [n], [1.0])
+        cat = lambda v: np.concatenate([np.atleast_1d(x) for x in v])
+        return sp.csc_matrix((cat(vals), (cat(rows), cat(cols))), shape=(2 * m, 2 * m))
+
+    def newton(f, T, frozen, tol_, maxit=200):
+        r, nt, e99, de = residual(f, T, frozen)
+        norm = float(np.linalg.norm(r))
+        for _ in range(maxit):
+            step = splu(jacobian(f, T, frozen, e99, de)).solve(-r)
+            lam = 1.0
+            while True:
+                f1, T1 = f + lam * step[:m], T + lam * step[m:]
+                r1, nt1, e1, de1 = residual(f1, T1, frozen)
+                new = float(np.linalg.norm(r1))
+                if (np.isfinite(new) and new < norm * (1 - 1e-4 * lam)) or lam < 1.0 / 256:
+                    break
+                lam *= 0.5
+            small = np.max(np.abs(lam * step[:m])) < tol_ and \
+                np.max(np.abs(lam * step[m:])) < tol_ * max(abs(T1[0]), 1e-300)
+            f, T, r, nt, e99, de, norm = f1, T1, r1, nt1, e1, de1, new
+            if small and lam == 1.0:
+                return f, T, nt, True
+        return f, T, nt, False
+
+    mult = 1.0 if start == 1 else 10.0
+    f = -np.expm1(-eta / (0.2 * delta_eta))
+    f[-1] = 1.0
+    T = utau**2 * np.maximum(1 - eta / delta_eta, 0.0)
+    if not laminar:
+        frozen = mult * np.minimum(0.41 * utau * eta, 0.09 * utau * delta_eta)
+        frozen = np.where(eta < delta_eta, frozen, 0.0)
+        # Picard passes on the eddy viscosity bring either start into Newton's reach on the rule itself
+        for _ in range(200):
+            f, T, _, _ = newton(f, T, frozen, 1e-8)
+            nt = residual(f, T, None)[1]
+            change = float(np.max(np.abs(nt - frozen))) / max(float(np.max(nt)), 1.0)
+            frozen = 0.5 * (frozen + nt)
+            if change < 1e-3:
+                break
+    f, T, nt, ok = newton(f, T, None, tol)
+    if not ok:
+        raise NoSolution("Newton did not converge for the sink flow")
+    return eta, f, T, nt
+
+
+def _sink(case, n, start, tol, source, utau, domain=1.0):
+    K = case["K"]
+    delta_eta = case.get("delta", 0.02) / K                             # layer thickness in eta, for the start only
+    X = case.get("X") or 3.0 * delta_eta
+    for _ in range(30):
+        eta, f, T, nt = sink(K, utau, delta_eta, X, n, start, tol, case.get("laminar", False), source)
+        want = 3.0 * float(np.interp(0.99, f, eta))
+        if case.get("X") or abs(want / X - 1) < 1e-3:
+            break
+        X = want
+    else:
+        raise NoSolution("the outer edge did not settle")
+    if domain != 1.0:
+        eta, f, T, nt = sink(K, utau, delta_eta, domain * X, n, start, tol, case.get("laminar", False), source)
+    th = float(np.trapezoid(f * (1 - f), eta))
+    return {"Re_theta": th, "H": float(np.trapezoid(1 - f, eta)) / th}, float(np.max(nt))
+
+
+# ------------------------------------------------------------------------------------------------- free shear (2.3)
+
+def jet_shoot(kind, S, xe, n, xmax, visc=None, amp=0.0):
+    """jets and wakes from the axis: xi = t^2, RK4.  Rule: the variable is g = f^(1/2), which is smooth where f reaches
+    zero: g' = -(S W (1 + a e^(-xi^2/2)))^(1/2) / (2 L), W = w/f.  visc: a constant N instead (exact-solution check).
+    amp: the source factor 1 + amp e^(-xi^2/2) of the off-row cases (0 in the benchmark), or a function of xi that
+    replaces the factor (manufactured solutions).  Returns (xi, f, N)."""
+    t1 = np.linspace(0.0, 1.0, n + 1)
+    t2 = np.linspace(1.0, math.sqrt(xmax if visc is not None else min(xmax, xe)), n + 1)     # f = 0 beyond the edge
+    t = np.r_[t1, t2[1:]]
+    y = np.zeros(len(t))
+    N = np.zeros(len(t))
+    dy = np.zeros(len(t))
+    y[0] = 1.0
+    I = 0.0
+
+    def rhs(tt, v, I):
+        xi = tt * tt
+        f = max(v if visc is not None else v * v, 0.0)
+        dI = 2 * tt * (f * xi if kind == "round_jet" else f)
+        if tt == 0.0 or (visc is None and v <= 0.0):
+            return 0.0, dI, 0.0
+        W = 0.5 * I if kind == "plane_jet" else I / xi if kind == "round_jet" else xi       # the wakes: S eta f
+        src = amp(xi) if callable(amp) else 1.0 + amp * math.exp(-0.5 * xi * xi)
+        if visc is not None:
+            return -2 * tt * S * W * f * src / visc, dI, visc
+        L = KAPPA * max(xe * xe - xi * xi, 0.0) / (2 * xe)
+        if kind.startswith("round"):                                 # axisymmetric: (r/r_b)^q, r_b the edge radius
+            L *= min(xi / xe, 1.0) ** Q
+        if L <= 0.0:
+            return -1e30, dI, 0.0
+        root_ = math.sqrt(max(S * W * src, 0.0))
+        return -2 * tt * root_ / (2 * L), dI, L * root_ * v
+
+    v = 1.0
+    for i in range(len(t) - 1):
+        h = t[i + 1] - t[i]
+        a1, b1, n1 = rhs(t[i], v, I)
+        a2, b2, _ = rhs(t[i] + h / 2, v + h / 2 * a1, I + h / 2 * b1)
+        a3, b3, _ = rhs(t[i] + h / 2, v + h / 2 * a2, I + h / 2 * b2)
+        a4, b4, _ = rhs(t[i] + h, v + h * a3, I + h * b3)
+        N[i] = n1
+        dy[i] = a1
+        v = v + h / 6 * (a1 + 2 * a2 + 2 * a3 + a4)
+        I = I + h / 6 * (b1 + 2 * b2 + 2 * b3 + b4)
+        if visc is None and not v > 0.0:
+            v = 0.0
+        y[i + 1] = v
+        if v == 0.0:
+            break
+    return t * t, (y if visc is not None else y * y), N, (t, y, dy)
+
+
+def one_percent(nodes):
+    """xi where f = 0.01 (g = 0.1), from the cubic Hermite interpolant of g in t."""
+    t, g, dg = nodes
+    j = int(np.argmax(g < 0.1))
+    h = t[j] - t[j - 1]
+    slope = dg[j] if dg[j] < 0 and g[j] > 0 else (g[j] - g[j - 1]) / h
+
+    def cubic(u):
+        u2, u3 = u * u, u * u * u
+        return (g[j - 1] * (2 * u3 - 3 * u2 + 1) + h * dg[j - 1] * (u3 - 2 * u2 + u)
+                + g[j] * (-2 * u3 + 3 * u2) + h * slope * (u3 - u2) - 0.1)
+
+    u = brentq(cubic, 0.0, 1.0, xtol=1e-15)
+    return float((t[j - 1] + u * h) ** 2)
+
+
+def jet_eigen(kind, xe, n, xmax, tol, visc=None, amp=0.0):
+    """S such that f(1) = 1/2 (f(1) falls as S grows)."""
+    at1 = lambda S: jet_shoot(kind, S, xe, n, xmax, visc, amp)[1][n] - 0.5
+    lo, hi = 1e-4, 1.0
+    while at1(hi) > 0:
+        hi *= 4
+        if hi > 1e6:
+            raise NoSolution("no spreading rate gives f(1) = 1/2")
+    while at1(lo) < 0:
+        lo /= 4
+    return brentq(at1, lo, hi, xtol=1e-15, rtol=max(tol * 1e-3, 9e-16), maxiter=200)
+
+
+def jet(kind, n, start=1, tol=1e-8, domain=1.0, amp=0.0):
+    """page section 2.3: xi_e = 3 first, N = 0.3 kappa H(3+xi, 3-xi); then xi_e <- (xi_e + c xi_01)/2.  The first
+    iterate solves the momentum equation with that N (ten times it for start 2); later ones with the rule."""
+    xe, xmax = 3.0, 9.0 * domain
+    n1 = n // 2
+    mult = 1.0 if start == 1 else 10.0
+
+    def first():
+        def shoot(S):
+            xi = np.linspace(0.0, 4.0, 2001)
+            N = np.maximum(mult * 0.3 * KAPPA * np.maximum(9.0 - xi**2, 0.0) / 6.0, 1e-6)
+            f, I = 1.0, 0.0
+            h = xi[1] - xi[0]
+            F = [1.0]
+            for i in range(len(xi) - 1):
+                x = xi[i]
+                W = 0.5 * I if kind == "plane_jet" else (I / x if x > 0 else 0.0) if kind == "round_jet" else x
+                f *= math.exp(-h * S * W / (0.5 * (N[i] + N[i + 1])))
+                I += h * (f * x if kind == "round_jet" else f)
+                F.append(f)
+            return xi, np.array(F)
+        S = brentq(lambda S: np.interp(1.0, *shoot(S)) - 0.5, 1e-6, 1e4)
+        xi, f = shoot(S)
+        return S, float(np.interp(0.01, f[::-1], xi[::-1]))
+
+    _, x01 = first()
+    xe = 0.5 * xe + 0.5 * C * x01
+    for it in range(200):
+        S = jet_eigen(kind, xe, n1, xmax, tol, amp=amp)
+        xi, f, N, nodes = jet_shoot(kind, S, xe, n1, xmax, amp=amp)
+        x01 = one_percent(nodes)
+        step = 0.5 * (C * x01 - xe)
+        if abs(step) < tol * xe:
+            break
+        xe += step
+    else:
+        raise NoSolution("the edge did not settle")
+    return S, float(N.max()), xi, f, xe
+
+
+def mixing_shoot(r, lo, hi, a, b, Fa, n, visc=None, source=None):
+    """(n f')' = -F f' across the turbulent span [a, b] with sigma = L f' (the square root of the stress):
+    sigma' = -F/(2 L), f' = sigma/L, F' = f, from sigma = 0, f = r/(1-r) at a.  Returns [sigma(b), f(b) - 1/(1-r),
+    F(0)] and the nodes."""
+    out = []
+    y = np.array([0.0, r / (1 - r), Fa])
+
+    def rhs(x, y):
+        sig, f, F = y
+        L = KAPPA * max(x - lo, 0.0) * max(hi - x, 0.0) / (hi - lo)
+        L = max(L, 1e-12)
+        s1, s2 = (0.0, 0.0) if source is None else (source[0](x), source[1](x))
+        return np.array([-F / (2 * L) + s1, sig / L + s2, f])
+
+    F0 = None
+    for x0, x1 in ((a, 0.0), (0.0, b)):
+        xs = np.linspace(x0, x1, n // 2 + 1)
+        h = xs[1] - xs[0]
+        for x in xs[:-1]:
+            out.append((x, *y))
+            k1 = rhs(x, y)
+            k2 = rhs(x + h / 2, y + h / 2 * k1)
+            k3 = rhs(x + h / 2, y + h / 2 * k2)
+            k4 = rhs(x + h, y + h * k3)
+            y = y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+        if F0 is None:
+            F0 = y[2]
+    out.append((b, *y))
+    return np.array([y[0], y[1] - 1 / (1 - r), F0]), np.array(out)
+
+
+def mixing(r, n, start=1, tol=1e-8, source=None):
+    """page section 2.3: first iterate U* = (1 + tanh(eta/(0.08 L)))/2, L = 1.5 (1-r)/(1+r); the edges are then those
+    of the current solution.  The second start's ten times nu_t does not enter an edge, so both starts give one
+    iteration."""
+    scale = 0.08 * 1.5 * (1 - r) / (1 + r)
+    half = scale * math.atanh(0.98)
+    lo, hi = -C * half, C * half
+    a, b = 0.8 * lo, 0.8 * hi
+    z = np.array([a, b, a * (r / (1 - r) + 0.25)])
+    for it in range(400):
+        def res(z):
+            if not (lo < z[0] < 0 < z[1] < hi):
+                return np.full(3, 1e3)
+            return mixing_shoot(r, lo, hi, z[0], z[1], z[2], n, source=source)[0]
+        sol = root(res, z, method="hybr", options=dict(xtol=tol * 1e-2))
+        if np.max(np.abs(res(sol.x))) > 1e-7:
+            trial = [np.array([u * lo, v * hi, u * lo * (r / (1 - r) + w)]) for u in (0.9, 0.6, 0.35)
+                     for v in (0.9, 0.6, 0.35) for w in (0.05, 0.25, 0.5)]
+            for guess in trial:
+                sol = root(res, guess, method="hybr", options=dict(xtol=tol * 1e-2))
+                if np.max(np.abs(res(sol.x))) <= 1e-7:
+                    break
+            else:
+                raise NoSolution("the two-point problem of the mixing layer did not converge")
+        z = sol.x
+        y = mixing_shoot(r, lo, hi, z[0], z[1], z[2], n, source=source)[1]
+        eta, sig, f = y[:, 0], y[:, 1], y[:, 2]
+        U = f - r / (1 - r)
+        at = lambda v: float(np.interp(v, U, eta))
+        mid, p1, p99 = at(0.5), at(0.01), at(0.99)
+        lo1, hi1 = mid + C * (p1 - mid), mid + C * (p99 - mid)
+        width = at(0.9) - at(0.1)
+        S = (1 + r) / (2 * (1 - r)) * width
+        if abs(lo1 - lo) + abs(hi1 - hi) < tol * (hi - lo):
+            break
+        lo, hi = 0.5 * (lo + lo1), 0.5 * (hi + hi1)
+        z = np.array([max(min(z[0], -1e-6), 0.98 * lo), min(max(z[1], 1e-6), 0.98 * hi), z[2]])
+    else:
+        raise NoSolution("the edges did not settle")
+    L = KAPPA * np.maximum(eta - lo, 0) * np.maximum(hi - eta, 0) / (hi - lo)
+    return S, float(np.max(L * np.maximum(sig, 0)) / width), eta, f, (lo, hi)
+
+
+# --------------------------------------------------------------------------------------------------------- one solution
+
+def solve(case, n, start=1, tol=1e-8, source=None, domain=1.0):
+    """({quantity: value}, largest nu_t/nu, or nu_t/(U_s L) in free shear) on n intervals.  `case`: the flow's inputs
+    (names as in v1_cases.json), with 'utau' as the start's friction velocity."""
+    f = case["flow"]
+    ut = case.get("utau", 0.05)
+    ut = math.sqrt(float(np.mean(np.square(ut))))
+    if f == "channel":
+        return _channel(case, n, start, tol, source)
+    if f in ("pipe", "open_channel", "rotating_channel", "rotating_pipe"):
+        return _driven(case, n, start, tol, source, ut)
+    if f == "couette":
+        return _couette(case, n, start, tol, source, ut)
+    if f in ("cp_kkh", "cp_cpqs"):
+        return _cp_given_G(case, n, start, tol, source, ut)
+    if f == "cp_flowrate":
+        return _cp_flowrate(case, n, start, tol, source, ut)
+    if f == "cp_cheng":
+        return _cp_cheng(case, n, start, tol, source, ut)
+    if f in ("annulus", "curved_channel"):
+        return _annular(case, n, start, tol, source, ut)
+    if f in ("compressible_channel", "compressible_pipe"):
+        return _compressible(case, n, start, tol, source, ut)
+    if f == "sink":
+        return _sink(case, n, start, tol, source, ut, domain)
+    if f in ("plane_jet", "round_jet", "plane_wake", "round_wake"):
+        S, nt, *_ = jet(f, n, start, tol, domain, case.get("source_amplitude", 0.0))
+        return {"S": S}, nt
+    if f == "mixing_layer":
+        S, nt, *_ = mixing(case["r"], n, start, tol)
+        return {"S": S}, nt
+    if f == "injection":
+        raise NotRun("injection/suction is held back for the final check (SPEC section 9)")
+    raise ValueError(f)
+
+
+# ------------------------------------------------------------------------------- records for tools/b1d_adapter.py
+
+FREE = ("plane_jet", "round_jet", "plane_wake", "round_wake", "mixing_layer")
+
+
+def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0):
+    """one start by SPEC section 4 steps 2 and 3, for every wanted quantity: {quantity: start record}."""
+    f = case["flow"]
+    free, is_sink = f in FREE, f == "sink"
+    base = dict(start=start, iteration_converged=True, tol=tol, tol_tight=tol / 10)
+    levels, done, notes, n = [], {}, [], n0
+    while n <= nmax:
+        try:
+            levels.append((n, *solve(case, n, start, tol)))
+        except NoSolution as e:
+            levels.append((n, None, None))
+            notes.append(f"{n} intervals: {e}")
+        if len(levels) > 1 and levels[-1][1] and levels[-2][1]:
+            a, b = levels[-2], levels[-1]
+            for q in quantities:
+                if q not in done and abs(b[1][q] - a[1][q]) <= limits[q](b[1][q]):
+                    done[q] = (a, b)
+        if len(done) == len(quantities):
+            break
+        n *= 2
+    out, tight = {}, {}
+    for q in quantities:
+        r = dict(base)
+        pair = done.get(q)
+        if pair is None and len(levels) > 1 and levels[-1][1] and levels[-2][1]:
+            pair, finished = (levels[-2], levels[-1]), False
+        else:
+            finished = True
+        if pair is None:
+            r = dict(start=start, iteration_converged=False, grid=levels[-1][0],
+                     attempts=notes or ["no two successive grids solved"])
+        else:
+            a, b = pair
+            r.update(grids=[a[0], b[0]], values=[a[1][q], b[1][q]], nut_max=b[2])
+        if free and r["iteration_converged"]:
+            v = r["values"][1]
+            wide = solve(case, b[0], start, tol, domain=2.0)[0][q] if f != "mixing_layer" else v
+            r.update(ambient_sequence=[v, v], domain_sequence=[v, wide])
+        if free and not r["iteration_converged"]:
+            r.pop("tol", None)
+        if r.get("grids") and finished:
+            key = r["grids"][1]
+            if key not in tight:
+                tight[key] = solve(case, key, start, tol / 10)[0]
+            r["value_tight"] = tight[key][q]
+        if is_sink:
+            r.update(ambient_sequence=None,
+                     ambient_null=dict(reason="version 1 carries no transported quantity", k=None, omega=None))
+            if r["iteration_converged"] and "value_tight" in r:
+                m = r["grids"][1]
+                wide = solve(case, 2 * m, start, tol, domain=2.0)[0]
+                here = levels[[lv[0] for lv in levels].index(m)][1]
+                r["domain_sequence"] = [dict(Re_theta=here["Re_theta"], H=here["H"]), wide]
+        out[q] = r
+    return out
+
+
+def records(case, quantities, limits, **kw):
+    """{quantity: {"starts": [start 1, start 2]}} for one case."""
+    if case["flow"] in PENDING:
+        raise NotRun(f"waiting for the judge: {PENDING[case['flow']]}")
+    a = _start_record(case, 1, quantities, limits, **kw)
+    b = _start_record(case, 2, quantities, limits, **kw)
+    return {q: {"starts": [a[q], b[q]]} for q in quantities}
+
+
+def cannot_run():
+    """the two starts of a flow with no defined form."""
+    return {"starts": [dict(start=k, iteration_converged=False, cannot_run=NO_FORM) for k in (1, 2)]}

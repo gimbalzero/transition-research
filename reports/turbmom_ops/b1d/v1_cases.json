@@ -1,0 +1,96 @@
+{
+ "note": "Off-row cases for checking version 1 (principle-c1): none is a B1D row. Injection/suction and rough walls are left out on purpose. The wall cases are those of the reference solvers' solver_cases.json.",
+ "cases": {
+  "channel": {
+   "flow": "channel",
+   "Re_tau": 700
+  },
+  "pipe": {
+   "flow": "pipe",
+   "Re_b": 60000
+  },
+  "pipe_high": {
+   "flow": "pipe",
+   "Re_b": 2000000
+  },
+  "open_channel": {
+   "flow": "open_channel",
+   "Re_b": 30000
+  },
+  "couette": {
+   "flow": "couette",
+   "Re_c": 15000
+  },
+  "annulus": {
+   "flow": "annulus",
+   "alpha": 0.3,
+   "R_b": 8000
+  },
+  "cp_kkh": {
+   "flow": "cp_kkh",
+   "Re_w": 2200,
+   "P": 0.0025
+  },
+  "cp_flowrate": {
+   "flow": "cp_flowrate",
+   "Re_q": 6000,
+   "Re_w": 5000
+  },
+  "cp_cpqs": {
+   "flow": "cp_cpqs",
+   "Re": 8000,
+   "P": 0.0036
+  },
+  "cp_cheng": {
+   "flow": "cp_cheng",
+   "Re": 5000
+  },
+  "rotating_channel": {
+   "flow": "rotating_channel",
+   "Re_b": 20000,
+   "Ro": 1.0
+  },
+  "rotating_pipe": {
+   "flow": "rotating_pipe",
+   "Re_b": 50000,
+   "N": 0.7
+  },
+  "curved_channel": {
+   "flow": "curved_channel",
+   "Re_b": 30000,
+   "R": 5.0
+  },
+  "compressible_channel": {
+   "flow": "compressible_channel",
+   "M": 2.0,
+   "Re_b": 10000,
+   "Pr": 0.72
+  },
+  "compressible_pipe": {
+   "flow": "compressible_pipe",
+   "M": 2.2,
+   "Re_b": 8000,
+   "Pr": 0.71
+  },
+  "sink": {
+   "flow": "sink",
+   "K": 2e-06
+  },
+  "plane_jet_src": {
+   "flow": "plane_jet",
+   "source_amplitude": 1.0
+  },
+  "round_jet_src": {
+   "flow": "round_jet",
+   "source_amplitude": 1.0
+  },
+  "plane_wake_src": {
+   "flow": "plane_wake",
+   "source_amplitude": 1.0
+  },
+  "mixing_r03": {
+   "flow": "mixing_layer",
+   "r": 0.3
+  }
+ }
+}
