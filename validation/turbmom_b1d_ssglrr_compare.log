@@ -7,4 +7,11 @@ couette          first 0.004252706  second 0.004252688  difference 4.1e-06
 rotating_channel first 399.0037 305.9701  second 399.0025 305.9699  difference 2.9e-06
 rotating_pipe    first 0.01316006  second 0.01315999  difference 5.6e-06
 curved_channel   first 0.00368069 0.006425954  second 0.003680599 0.006425774  difference 2.8e-05
+against the second code written from the TMR text (extrapolated values)
+channel          first 18.64102  TMR code 18.64106  difference 2.4e-06
+pipe             first 0.02081482  TMR code 0.0208147  difference 5.9e-06
+couette          first 0.004252706  TMR code 0.004252688  difference 4.1e-06
+rotating_pipe    first 0.01316006  TMR code 0.01315999  difference 5.6e-06
+rotating_channel first 399.0037 305.9701  TMR code 399.0025 305.9699  difference 2.9e-06
+curved_channel   first 0.00368069 0.006425954  TMR code 0.003680599 0.006425774  difference 2.8e-05
 largest difference 2.8e-05: PASS

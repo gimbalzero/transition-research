@@ -228,20 +228,13 @@ the azimuthal part `(D/C_μ)(r_33/w) L(L(r))/η²`: rr gets `−2(r_rr − r_θ�
 momentum is the thin-layer one already fixed (shear stress only). Sink flow: zero ambient, floor and domain rules as for
 k-ω; `K` replaces ν in η.
 
-### Proposed amendment to SPEC section 4 (not in force; for the judge before any row is run)
+Exact production puts η explicitly into the mixing layer's equations (through e1 = −ηf'), so F(0) = 0, the dividing
+streamline, is a choice of axis: the layer can no longer be shifted freely. The normal-stress term of mean momentum and
+the streamwise parts of diffusion are dropped too, although they are of the same order as the terms kept (SPEC section 2:
+about 12% of S in the round jet and 17% in the plane jet).
 
-In "Sink flow", replace "Solved in similarity variables with boundary-layer (shear-only) production" by:
-
-> Solved in similarity variables. A model with no equations for the stresses uses boundary-layer (shear-only)
-> production. A rule that carries the Reynolds stresses (SSG/LRR-ω, the elliptic-blending model, and ours if a version
-> becomes one) is scored with its own exact production, every term of P_ij that the similarity form keeps
-> (baseline_rsm.md section 9), and the value with shear-only production is printed beside it and never scored.
-
-and add to "Free shear":
-
-> For jets and mixing layers a rule that carries the Reynolds stresses is scored with exact production from the
-> similarity velocity field, dropping only ∂V/∂x, and the value with shear-only production is printed beside it and never
-> scored. Small-deficit wakes are unchanged.
+**Amendment to SPEC section 4**: accepted by the coordinator with the judge's wording (judge at commit d8d5b78) and in
+SPEC.md on this branch (sink flow and free shear).
 
 ## 10. Results of the verification (`validation/turbmom_b1d_ssglrr_*.log`)
 

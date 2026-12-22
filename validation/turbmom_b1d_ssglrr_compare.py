@@ -41,6 +41,20 @@ def second_channel(re_tau):
     return 2 / second.outputs(prob, x)[0]["Ub_plus"]**2
 
 
+def extrapolated():
+    """{flow: {name: value}} from the second code written from the TMR text (its committed log)."""
+    with open(os.path.join(HERE, "turbmom_b1d_ssglrr_tmr.log")) as fh:
+        text = fh.read()
+    out = {}
+    for block in text.split("\n== ")[1:]:
+        flow = block.split(":")[0]
+        for line in block.splitlines():
+            if line.strip().startswith("extrapolated"):
+                out[flow] = {k: float(v) for k, v in re.findall(r"(Cf_convex|Cf_concave|Retau_unstable|Retau_stable|"
+                                                                r"Ub_plus|lambda|Cf) ([0-9.eE+-]+)", line)}
+    return out
+
+
 def converged_values(log):
     """{flow: [values]} from the 'Converged values' block of the second code's log."""
     with open(os.path.join(HERE, log)) as fh:
@@ -69,4 +83,15 @@ if __name__ == "__main__":
         worst = max(worst, d)
         print("%-16s first %s  second %s  difference %.1e" % (
             name, " ".join("%.7g" % v for v in mine), " ".join("%.7g" % v for v in vals), d))
+    print("against the second code written from the TMR text (extrapolated values)")
+    keys = {"channel": ("Ub_plus",), "pipe": ("lambda",), "couette": ("Cf",), "rotating_pipe": ("lambda",),
+            "rotating_channel": ("Retau_unstable", "Retau_stable"), "curved_channel": ("Cf_convex", "Cf_concave")}
+    theirs = extrapolated()
+    for name, want in keys.items():
+        n, sol, q, info, _ = m.grid_sequence(six.build(name), 1, (200, 400, 800, 1600))[-1]
+        mine = m.output(sol, q, name)
+        d = max(abs(a / theirs[name][k] - 1) for a, k in zip(mine, want))
+        worst = max(worst, d)
+        print("%-16s first %s  TMR code %s  difference %.1e" % (
+            name, " ".join("%.7g" % v for v in mine), " ".join("%.7g" % theirs[name][k] for k in want), d))
     print("largest difference %.1e: %s" % (worst, "PASS" if worst <= 1e-3 else "FAIL"))

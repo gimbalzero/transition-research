@@ -128,7 +128,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   the missing cells as well as from the rule. This is printed with the row. U_b in Re_b and C_f is the r-weighted mean,
   ∫U r dr/(r_c H), which the reference's own data hold at 1; the plain gap mean is up to 0.2% lower. The result with the plain
   mean is printed beside the score and never scored.
-- **Sink flow.** Solved in similarity variables with boundary-layer (shear-only) production. A non-zero free-stream k or
+- **Sink flow.** Solved in similarity variables. A model whose stress is an eddy viscosity times the strain rate uses shear-only production. Every model that gives the normal stresses separately, by transport or algebraically, is scored with all production terms of baseline_rsm.md section 9. This is not optional. The shear-only value is printed beside and never scored. A non-zero free-stream k or
   ω cannot be self-similar there, because the model makes both decay while similarity needs them to grow. For k-ω and SST
   the ambient values are therefore taken to zero, not to the values of design section 6: the solve is repeated with
   k outside the layer reduced tenfold each time and ω outside held at 10 U_e/L (L is the distance to the sink), so
@@ -137,7 +137,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   U = 0.99 U_e, and doubling it must change nothing beyond the same limit; the doubled domain is
   started from the solution on the first one. S-A keeps ν̃ = 3ν, which is self-similar.
 - **Free shear.** The similarity equations and the definition of S for each flow are in `rows_f7_f5t.md`, sections 2 and 4.
-  There is no molecular viscosity and no ambient turbulence.
+  There is no molecular viscosity and no ambient turbulence. For jets and mixing layers the same division applies. Production drops only ∂V/∂x; the normal-stress term in momentum and streamwise diffusion stay dropped for every model. In mixing layers η is measured from the dividing streamline, F(0) = 0. Small-deficit wakes are unchanged.
   1. *Scales,* from the current solution. U_s: axis excess (jets), centre deficit (wakes), U1 − U2 (mixing). L: the
      half-width y_1/2 (jets, wakes); the width between U* = 0.1 and 0.9 (mixing layers).
   2. *Ambient sequence,* levels j = 0, 1, 2, ...: at every free edge ω_e = 10^-(2+j) U_s/L, ν_t,e = 10^-(3+j) max ν_t and
