@@ -1,7 +1,9 @@
 # A full Reynolds-stress yardstick for B1D: SSG/LRR-ω (SSG/LRR-RSM-w2012)
 
-Reference model, published form and constants; nothing here is ours and nothing is tuned. Written and committed before
-the solver was run. No row of the benchmark is solved and no target is read for this page.
+Reference model, published form and constants; nothing here is ours and nothing is tuned. Sections 1-8 were written and
+committed before the solver was run (commit 82eaaae); the judge then ruled
+([report](../judge/b1d_baseline_rsm_derivation.md)), and the corrections it asked for are marked "after the ruling".
+Sections 9-11 came later. No row of the benchmark is solved and no target is read.
 
 ## 1. Sources
 
@@ -43,7 +45,10 @@ Density constant (compressible form: section 7). Stresses `R_ij = <u_i u_j>`, `k
     F1 = tanh(ζ⁴),  ζ = min[ max(√k/(C_μ ω d), 500 ν/(ω d²)),  4 σ^ε k/(CD d²) ],  CD = σ_d^ε max(∇k·∇ω, 0)/ω
 
 Where `CD = 0` the second argument of the min is infinite (TMR gives no floor, unlike SST). Far from every wall
-(d → ∞) F1 → 0.
+(d → ∞) F1 → 0. **At a channel or pipe centre** (after the ruling) ∇k = 0, so CD = 0 and F1 returns towards 1: the core
+takes the near-wall constants. This is what TMR's text gives and it is run as published. A floor on CD exists only as a
+separately named variant, "SSG/LRR-ω, CD floored" (option `cd_floor`, SST's 1e-10 in solver units), shown beside a row
+that does not settle, never in its place.
 
 **Constants** (`C_μ = 0.09`, `C2^LRR = 0.52`):
 
@@ -62,8 +67,8 @@ benchmark's SST does (`solver_equations.md`, section 8, choice 4) and as Yin doe
 
 **Rotating frame** (rate Ω about the third axis of the flow). Add `F_ij = −2 Ω_k (e_ikm R_jm + e_jkm R_im)` and use the
 absolute `W_ij + e_mji Ω_m` in Π. The TMR page does not mention rotating frames; this is the exact Coriolis term plus
-objectivity of the model's W, and it is what SPEC section 4 requires of a stress model. The ω equation has no rotation
-term. No rotation or curvature correction exists in the published model and none is added.
+objectivity of the model's W, and it is what SPEC section 4 requires of a stress model; Yin (section 2 of the
+preprint) states the same term and absolute W for this model. The ω equation has no rotation term. No rotation or curvature correction exists in the published model and none is added.
 
 ## 4. The 1-D forms (checked: `validation/turbmom_b1d_ssglrr_terms.py`, every difference zero)
 
@@ -138,6 +143,9 @@ falling as d² to the wall; `R = (2/3) k I` with the shear stresses `−ν_t` ti
 
 ## 6. Flow by flow
 
+`d` is the distance to the nearest solid wall (channels, annulus, curved channel: the nearer of two). The shear-free
+upper wall of Cheng's Couette-Poiseuille flow counts as a wall; a free surface does not.
+
 | flow | domain, coordinate | unknowns | drive; scored output | defined by the publication? |
 |---|---|---|---|---|
 | 1 channel | 0..h, wall + symmetry | U, uu vv ww uv, s | G from Re_τ; U_b⁺ | yes |
@@ -154,26 +162,26 @@ Other wall flows (same equations; only boundary conditions and drive differ):
 
 - **Annulus, open channel, Couette-Poiseuille:** plane or cylindrical forms above; defined.
 - **Injection/suction:** 4.1 with V_n. Defined. No mass-transfer condition on ω exists; smooth-wall values (SPEC).
-- **Sink flow:** similarity in `η = y/x`, `U = U_e f`, `R = U_e² r(η)`, `ω = (|U_e|/x) w(η)`. With shear-only
-  production, as SPEC section 4 fixes for the sink flow, every stress and k gain `−2 f r` (convective decay) and ω gains
-  `−2 f w`, exactly as for k-ω; zero ambient, the floor and the domain rules carry over. SPEC's rule was written for eddy
-  viscosities: for a stress model the exact production also has `∂U/∂x` terms in the normal stresses, outside the
-  thin-layer form. **Point for the judge**; taken here: SPEC's shear-only rule.
+- **Sink flow** (corrected after the ruling): similarity forms with the model's exact production, section 9.
 - **Transitional and fully rough walls (13 rows): no defined form.** TMR gives no roughness condition for this model and
-  none was found by one search; the model's status on these rows is "cannot run". Borrowing Wilcox's rough ω value
-  would be our own model.
+  none was found by one search; a NATO AVT-349 review
+  ([10.1080/14685248.2024.2360186](https://doi.org/10.1080/14685248.2024.2360186), cited by the judge; not read here)
+  says none is proposed for Reynolds-stress models in the open literature, and reports this model run with Wilcox's rough
+  ω (close to SST up to k_s⁺ about 80, worse above). Such a run would be a labelled variant, never this model's score:
+  the model's status on these rows is "cannot run".
 - **Supersonic channel and pipe:** TMR's compressible form (ρ-weighted stresses, `S − (tr S) I/3` in Π, heat flux with
-  `ρk/ω` and Pr_t = 0.9, and the energy equation taking half the trace of D_ij). Defined. Two choices remain for the
-  judge: SPEC's uniform pressure drops `∂(p + ρR_nn)/∂n`, and SPEC's sentence "no diffusion of k in the energy
-  equation" is written for k-ω and SST while TMR includes it here.
+  `ρk/ω` and Pr_t = 0.9, and the energy equation taking half the trace of D_ij). Defined. Judge's ruling: the energy
+  diffusion is kept (TMR is explicit; SPEC's exclusion names k-ω and SST only). SPEC's uniform pressure governs and is a
+  **departure**: the model implies `p + ρR_nn` uniform in the channel, and `d(p + ρR_rr)/dr + ρ(R_rr − R_θθ)/r = 0` in
+  the pipe. Its effect is printed beside each score.
 
 **Free shear** (last): `d = ∞`, so F1 = 0 and the model is SSG with the ω equation (σ_d = 1.712); TMR's free-stream
-condition and SPEC's ambient sequence apply to `k_e`, `ω_e` with isotropic `R_e`. The stresses take the thin-shear-layer
-similarity operators of `rows_f7_f5t.md` section 2, shear production only. Defined; not coded here.
+condition and SPEC's ambient sequence apply to `k_e`, `ω_e` with isotropic `R_e`. Similarity forms: section 9. Defined;
+not coded here.
 
 ## 7. What the code does and does not cover
 
-`src/turbmom/b1d_ssglrr.py` covers the incompressible plane and cylindrical forms of 4.1 and 4.2 with the boundary
+`src/turbmom/b1d_ssglrr.py` (added after this page's first commit) covers the incompressible plane and cylindrical forms of 4.1 and 4.2 with the boundary
 conditions of section 5. Not coded: sink, compressible, free shear; rough walls cannot be run.
 
 ## 8. Verification plan and pass lines (fixed before the first solve)
@@ -188,7 +196,7 @@ refused.
 | manufactured solutions | plane two walls (rotation), plane symmetry, transpiration, annulus, axis to wall with swirl and rotation | order ≥ 1.8 on the finest pair, error < 1e-3 |
 | grids and starts | the six flows of `solver_cases.json` (none a row) | SPEC section 4 steps 2-4, pair limit 0.1% |
 | second code | the same six, written separately from this page | 0.1% |
-| published 1-D channel (Yin, Table 1) | Re_τ 178.1, 392.2, 587.2: C_f ×10³ = 8.80, 6.69, 5.93; U_c⁺ = 17.55, 19.53, 20.52 | C_f within 1%, U_c⁺ within 0.5%. Re_τ 1994.8 is not solved (within 0.5% of a row) |
+| published 1-D channel (Yin, Table 1) | Re_τ 178.1, 392.2, 587.2: C_f ×10³ = 8.80, 6.69, 5.93; U_c⁺ = 17.55, 19.53, 20.52 | C_f within 1%, U_c⁺ within 0.5%, **with his wall cell and y1⁺ = 0.12** (after the ruling: his numbers are not the grid limit; the fine-grid limit is checked against the second code). Re_τ 1994.8 is not solved (within 0.5% of a row) |
 | TMR flat plate, wall law | channel at Re_τ 3000 against TMR's u⁺(y⁺) at Re_θ 10000, y⁺ 1 to 200 | reported, no line: a boundary layer is not a channel |
 
 Realisability (normal stresses ≥ 0, `R_ij² ≤ R_ii R_jj`, and positivity of the whole tensor) and any laminar collapse
@@ -198,3 +206,66 @@ are reported, never patched.
 of its rotating-channel discussion at the benchmark's Re_b were on screen (a remark that this model tracks the
 stable-wall decay closely at low rotation and misses a feature at high rotation). No value was taken, and nothing here
 was chosen on it. Its Table 1 also prints DNS channel values at Reynolds numbers that are not rows.
+
+## 9. Self-similar flows with exact production (after the ruling; checked: `turbmom_b1d_ssglrr_similarity_terms.py`)
+
+TMR: the production term is exact. For an eddy viscosity the terms that "shear-only production" drops are small; for a
+stress model they enter at first order. Components 1 streamwise, 2 across, 3 spanwise or azimuthal; `r_ij(η)` scaled
+stresses; rates below in the unit stated. Only `∂V/∂x` is dropped (higher order in η). `P_11 = −2(r_11 e1 + r_12 f')`,
+`P_22 = −2 r_22 e2`, `P_33 = −2 r_33 e3`, `P_12 = −(r_22 f' + r_12 (e1 + e2))`, `P = tr/2`, `S = diag(e1, e2, e3)` plus
+`S_12 = f'/2`, `W_12 = f'/2`.
+
+| flow | e1 | e2 | e3 | unit of rate | convection (enters the right-hand side with a minus sign) |
+|---|---|---|---|---|---|
+| plane jet (m = 0), round jet (m = 1), `p = (m+1)/2`, `F = ∫ f η^m dη` | −p f − η f' | f + η f' − p f + p m F/η^(m+1) | 0 (plane); f − p F/η² (round) | U_s/x | −2p f r − p F r'/η^m |
+| mixing layer, `F' = f` | −η f' | η f' | 0 | ΔU/x | −F r' |
+| sink flow, `η = y/x`, x to the sink, s downstream | f + η f' | −e1 | 0 | U_e/x | 2 f r |
+| small-deficit wake | 0 | 0 | 0 | | as `rows_f7_f5t.md`: the dropped terms vanish with the deficit, so shear-only is exact |
+
+The ω equation takes the same P, `α ω P/k`, and keeps its own convection (`rows_f7_f5t.md` section 2; sink `−2 f w`).
+Diffusion is across the layer only, `[(D/C_μ) r_22/w r']'` (round: `(1/η)(η (D/C_μ) r_22/w r')'`), plus in the round jet
+the azimuthal part `(D/C_μ)(r_33/w) L(L(r))/η²`: rr gets `−2(r_rr − r_θθ)`, θθ `+2(r_rr − r_θθ)`, rx `−r_rx`. Mean
+momentum is the thin-layer one already fixed (shear stress only). Sink flow: zero ambient, floor and domain rules as for
+k-ω; `K` replaces ν in η.
+
+### Proposed amendment to SPEC section 4 (not in force; for the judge before any row is run)
+
+In "Sink flow", replace "Solved in similarity variables with boundary-layer (shear-only) production" by:
+
+> Solved in similarity variables. A model with no equations for the stresses uses boundary-layer (shear-only)
+> production. A rule that carries the Reynolds stresses (SSG/LRR-ω, the elliptic-blending model, and ours if a version
+> becomes one) is scored with its own exact production, every term of P_ij that the similarity form keeps
+> (baseline_rsm.md section 9), and the value with shear-only production is printed beside it and never scored.
+
+and add to "Free shear":
+
+> For jets and mixing layers a rule that carries the Reynolds stresses is scored with exact production from the
+> similarity velocity field, dropping only ∂V/∂x, and the value with shear-only production is printed beside it and never
+> scored. Small-deficit wakes are unchanged.
+
+## 10. Results of the verification (`validation/turbmom_b1d_ssglrr_*.log`)
+
+| check | result |
+|---|---|
+| terms, symbolic (1-D wall forms; similarity forms) | all differences zero |
+| laminar exact, 8 geometries, 400 cells | largest error 6·10⁻⁵ |
+| manufactured solutions, 22 cases (all terms, F1 from 0.001 to 1) | order ≥ 1.99, errors below 1.3·10⁻⁴ |
+| six flows, two starts, 100-800 cells | all pass: 400/800 within 0.034%, starts identical; settles with the published CD |
+| realisability, same solves | normal stresses and the smallest eigenvalue ≥ 0; largest R_ij²/(R_ii R_jj) 0.31 |
+| laminar collapse | none at the verification cases (rotating channel Ro 1: stable side Re_τ 306 against 399, turbulent) |
+| Yin's three channel points, his wall cell | C_f +0.40, +0.24, +0.22%; U_c⁺ −0.04, −0.05, −0.04%; peak R11⁺, R22⁺ to the printed digit (R22⁺ 1.214 against 1.22) |
+| Yin's Re_τ at Re_b 31600 without rotation | 1520.7 with his wall cell (published 1523); 1531.9 in the wall limit |
+| TMR flat-plate u⁺, y⁺ 1-200 | within 0.4% of a channel at Re_τ 3000 |
+| fine-grid limit of the three Yin points | C_f ×10³ 9.0040, 6.8290, 6.0486: about 2% above his coarse wall cell |
+
+The one stiff point: the rotating-pipe verification case from the ten-times start needs the march on the 100-cell grid.
+**Not done:** Yin's rotating points at Re_b 20000 (only in a figure whose other panels show benchmark conditions); any
+published pipe or curved-channel value (none found); the AIAA J. 2016 paper and erratum; sink, supersonic and free shear
+are not coded. SPEC's procedure takes every row to at least 3200 cells: one start of the channel, rotating pipe or curved
+channel to 3200 took 4-5 s on one core, and a tenfold tighter solve there 4-9 s.
+
+## 11. Further disclosure
+
+While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
+friction-velocity ratio on the unstable wall at Ro 0.45 (a benchmark input) for two other models and for the DNS. It was
+not used: no choice on this page or in the code depends on it, and the code was already solved and checked.
