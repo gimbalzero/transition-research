@@ -272,6 +272,35 @@ supersonic channel and pipe (6 cases) second order; plane jet second order. **Fr
 No S was printed or stored. One development command that would have printed jet and wake profiles (from which S can be
 read) was refused by the session's safety check before it ran.
 
+## 13. Before the wall rows: runner, held correction, extremes (added after the coordinator's order; no row solved)
+
+**Runner.** `tools/b1d_rsm_rows.py` (column "SSG/LRR-omega (SSGLRR-RSM-w2012)", permission name `ssglrr`, off-row unless
+`--run-rows`, own run list `rsm_runs.jsonl`, one record per case as it finishes, sha256 of every source and tool in the
+record). 45 cases on the six wall flows. Refusal tests: `tests/test_b1d_rsm_rows.py`. The SPEC section 4 procedure is
+`src/turbmom/b1d_ssglrr_rows.py`: grids from 100, the accepted pair, the tenfold tighter tolerance, finer grids to 3200,
+both starts. An off-row trial of all six flows ran in under a minute on four processes.
+
+**Held correction** (`b1d_ssglrr_rows.correction`): J by central differences, the drive and its constraint bordered in;
+s against its local value, every stress against the local k with a floor of 1e-6 of its maximum, velocities against the
+field's maximum. The stress scale is a choice for the judge (SPEC's text names k, ω and ν̃ only). Off-row: about 1e-10
+against the line of 1e-5.
+
+**Extremes** (`turbmom_b1d_ssglrr_extremes.log`; second code written from the TMR text):
+
+| off-row case | difference |
+|---|---|
+| pipe Re_b 8e6 | 6·10⁻⁶ |
+| curved channel r_c/H 3.5 and 35, Re_b 90000 | 2.4·10⁻⁵ |
+| rotating channel Re_b 40000, Ro 2.5 | **no turbulent answer**: k falls towards zero in both codes; neither meets its stop test |
+| rotating pipe Re_b 150000, N 3 | **no turbulent answer**, the same; the first code's λ reaches 64/Re_b on 200 cells |
+
+So the two-code line is **not shown** for a flow whose turbulence dies, and where that happens on a row this solver
+reports "unconverged", not "laminar": as k → 0 the s equation is singular and the stop test is not met. Either way the
+row does not pass. Such a case also runs up every grid to 25600 and can take hours.
+
+**Still single-code or not run:** annulus, open channel, Couette-Poiseuille, injection/suction (no second code yet);
+sink and supersonic (coded here, second code being written).
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
