@@ -40,6 +40,60 @@ other parts finish without it. With one process these parts come last.
 one solver made with different sources; the adapter refuses any record whose sources are not those in `R1`/`R2`. Use
 one processor class: some results here differ by machine class (`../nightly_drift.md`).
 
+## Wall-only run: the commands
+
+**Do not start until** (a) the judge has ruled on the runner and adapter, and (b) one commit of
+`claude/b1d-solver-1d` gives `newton_correction` and tags its logs. At `2064aae` it does neither. Both checks below must
+print something; if either prints nothing, stop.
+
+Two machines, each with at least 4 free cores. Choose the two commits once and use the same ones on both machines, and
+the same processor class. `RUNNER` is the commit the ruling names (at present `b714afd`); `SOLVER` is the solver commit
+of (b).
+
+**On every machine** (from a clone of the repository; both values are filled in by whoever starts the first machine):
+
+```
+RUNNER=b714afd                      # or the commit the judge's ruling names
+SOLVER=<full hash of the solver commit>   # git rev-parse origin/claude/b1d-solver-1d, once (a) and (b) hold
+git fetch origin claude/b1d-row-runner claude/b1d-solver-1d
+git checkout --detach $RUNNER
+git worktree add --detach ../b1d-wall $SOLVER
+python3 -m pip install -q -r requirements-turbmom.txt
+
+grep -n "newton_correction" ../b1d-wall/src/turbmom/b1d_rows_map.py                  # check 1
+head -1 ../b1d-wall/validation/turbmom_b1d_solver_mms.log | grep "\[solver "           # check 2
+```
+
+**Machine 1:**
+
+```
+python3 tools/b1d_run_rows.py start --wall-only --machine 1/2 --jobs 4 --out ../b1d-run/m1 --wall-root ../b1d-wall --run-rows
+```
+
+**Machine 2:**
+
+```
+python3 tools/b1d_run_rows.py start --wall-only --machine 2/2 --jobs 4 --out ../b1d-run/m2 --wall-root ../b1d-wall --run-rows
+```
+
+- **Progress:** `tail -n 3 ../b1d-run/m1/shard*.log` (on machine 2, `m2`). A shard is finished when its log ends
+  `DONE exit 0`. `DONE exit 1`: a part failed; the lines above say which and why.
+- **After a restart or a stopped machine:** run the same `start` command again. It answers `alive`, `resume` or
+  `finished` for each shard and repeats no finished solve.
+- **The fourth shard** holds the curved-channel SST cases, whose run time has no known bound. Shards 1 to 3 finish
+  without it.
+
+**Put together, on one machine** (first copy `../b1d-run/m2/records` from machine 2 to the same path there):
+
+```
+python3 tools/b1d_run_rows.py merge --out ../b1d-run/all ../b1d-run/m1 ../b1d-run/m2
+python3 tools/b1d_adapter.py --records ../b1d-run/all/records --model sa kw sst --wall-only --wall-root ../b1d-wall -o ../b1d-run/answers.json
+python3 tools/b1d_score.py ../b1d-run/answers.json --md ../b1d-run/tables.md --json ../b1d-run/tables.json
+```
+
+The adapter wants every wall row of each model named. While the fourth shards still run, use `--model sa kw`. Held rows
+are listed in `answers.json.beside.md`.
+
 ## Run time (estimate, not measured on any row)
 
 The runner's work (both starts, grids to 3200, the inertial solve) was timed on each flow's verification case, one
