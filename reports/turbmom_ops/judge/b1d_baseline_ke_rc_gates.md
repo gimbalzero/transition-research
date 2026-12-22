@@ -51,3 +51,83 @@ VERDICT: FROZEN WITH LIMITS. The F3 rows may run once SST's run 2 is published a
 - **minor:** the cap was exercised only at 400, so the first capped record should be inspected before the rest are launched.
 
 NOT CHECKED: extremes log not rerun; no row solved, no scores opened. Worktrees removed.
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D k-epsilon part 2  commit=f2cdfdf1
+
+VERDICT: NOT TESTABLE at this commit; no launch ruling.
+The false convergence is not confined to injection/suction. I found it independently in Couette-Poiseuille flow, where it changes the answer.
+
+Against 9a4de317, only the F4 hold-back differs (runner, its test, one page line).
+
+FINDINGS
+
+1. **decides: false convergence in CPQS (near-zero-stress wall).** Off-row, Re 4500, P 0.0041, 800 intervals, start x1. "FPG" is the friction-carrying wall, "APG" the near-zero-stress wall.
+
+| Starting u_tau, FPG / APG | Re_tau | Newton correction | Largest eps residual |
+|---|---|---|---|
+| 0.09 / 0.09 | 397.772 | 4e-9 | 4e-14 |
+| 0.09 / 0.003 | 398.783 (+0.25%; limit 0.1%) | 2e-9 | 8e-3 |
+
+   - In the false state k is about 1e-12 near the APG wall, and the k difference step is up to 6 times k. The solver still reports "converged".
+   - Start x10 at 400 intervals is also false: eps residual 2e3, correction 2e-10.
+   - At Re 9000 the same start x10 failed to converge on 400 and 800.
+   - My own solver gives 397.755 from six starts.
+   - So neither "converged" nor the held-row check is evidence at this hash.
+
+2. **decides: starts.**
+   - Two walls with their own values: annulus, curved channel, KKH, and Corenflos where both walls are scored.
+   - Not so for 6 rows, where the scored wall's value is copied to the other wall although the source files give one:
+     - five CPQS rows: `data/couette_poiseuille_cpqs/README_source.txt`, tau_APG/tau_FPG;
+     - Corenflos intermediate: `corenflos_cases.dat`, 0.036 against 0.141 m/s.
+   - `solver_equations.md` choice 10 allows copying only where there is "no reference value". SPEC section 4 asks for that wall's value.
+   - The copying is in the shared `b1d_rows_map.start_guess`. It hid finding 1.
+   - The rotating channel uses the rms of both walls on a half domain (choice 8). This is `minor` here: the model has no rotation term, so both walls are equal.
+
+3. **limits: second code.**
+   - Numerics are independent: spectral elements, ln k and ln eps.
+   - Equations are not independent of the page. It was written from the page, so it repeats any page error.
+   - My own finite-volume solver, which imports nothing from the repository, agrees:
+
+| Off-row case | Mine | First code | Second code |
+|---|---|---|---|
+| Couette Cf | 0.0040934 (extrapolated) | 0.0040939 | 0.0040938 |
+| Annulus 0.3, inner / outer | 0.0072159 / 0.0062825 | 0.0072162 / 0.0062827 | 0.0072159 / 0.0062825 |
+| Annulus 0.03, inner / outer | 0.0111578 / 0.0062718 | 0.0111582 / 0.0062720 | 0.0111580 / 0.0062718 |
+
+   - **Free mixing remains evidence.** With no floors I get S 0.070763. The second code gives 0.070763. The first gives 0.070757, and 0.0707625 on 3200. The floors must be stated on the page.
+   - Jets and wakes are single-code.
+
+4. **limits: runner.**
+   - The plan covers every row once except the two F4 rows. Records are one per case, so two-wall cases hold two rows. The 13 rough rows get "cannot run" answers.
+   - An existing record is skipped without checking its source hash, so the new hash needs a fresh `--out`.
+   - `e_tensor` stores a bare value from one start, with no laminar or convergence label.
+   - F4 will read "not run", so F4 gets no family score.
+   - The six runner tests pass.
+
+**What the reader and page must do**
+- Everything on my 74e7983e list.
+- Show agreeing second-code evidence per flow in a form the scorer accepts; otherwise single-code rows read "not run".
+- Keep rough rows as "cannot run" answers, not absent ones.
+- Particular to this model:
+  - tensor-E value beside each row solved in r;
+  - ambient level, and floor test if reached, on sink rows;
+  - "no rotation term";
+  - calibration "unverified";
+  - primary paper not read;
+  - F4 reason.
+
+**What the new hash must show**
+1. The equation residual, evaluated directly and scaled locally, printed and limited for every accepted grid, check solve and finer grid. It must not use the Jacobian.
+2. The held check rejecting stored false states: the F4 one and the CPQS one above.
+3. The step limit covering k and eps on every flow, with an off-row check that it does not move good solutions.
+4. CPQS and Corenflos off-row from each wall's own value, both starts, going on to at least 3200 intervals.
+5. All comparison, status, manufactured-solution and sink logs rerun at that hash. F4 off-row settled in both codes, or still held.
+
+**Also check:** the frozen k-omega and SST solves use a similar step for k (scaled with the field's maximum) and the same held check. I did not test whether they are affected.
+
+MAY CLAIM: the page's equations are reproduced by three discretisations on the cases above.
+MAY NOT CLAIM: that any status or "converged" at f2cdfdf1 is verified.
+
+NOT CHECKED: no committed log was replayed; `test_b1d_ke.py` was not run. My own solver did not cover supersonic, sink, rotating pipe, curved channel, jets or wakes. My solver and outputs are not committed. No row was solved.

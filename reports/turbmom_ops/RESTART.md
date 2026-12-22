@@ -19,6 +19,10 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
 - **Run 2, SST on the wall flows: published once and [audited](judge/b1d_run2_audit.md), upheld with limits:** 18 of 112. Read
   [run2/README.md](b1d/run2/README.md) with the [scores](b1d/run2/scores.md): the rough-wall misses belong to the form used (no F3 term). None of the
   three standard models passes a rotation or curvature row; 65 of 112 rows are passed by none.
+- **Open check on runs 1 and 2 (2026-12-22, 19:50 UTC).** A judge found false convergence in the k-ε solver near a low-stress wall ("change is small" passes, an equation
+  is unsolved; [report](judge/b1d_baseline_ke_rc_gates.md), part 2) and that six rows start from a copied wall value. Whether the frozen k-ω, SST and S-A solves are
+  touched is being tested by the wall-flow helper (`claude/b1d-solver-1d`). Until then quote runs 1 and 2 with "solver check pending". Version 1 is another solver,
+  confirmed by the judge's own on ten rows.
 - **Free shear:** the solver is upheld with limits (branch `claude/b1d-solver-free`); its last check log is being finished. Then S-A, k-ω
   and SST are scored on the five rows.
 - Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
@@ -27,7 +31,7 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
 | Extra yardstick | Branch | State |
 |---|---|---|
 | SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | **First in the queue: decides version 2's direction.** Six flows (run 1) running at 52dfa9cf, run 2 complete, two-wall cases rerun from each wall's own start at c4559a0f, all unopened. Published in two parts: 99 wall rows first, sink and supersonic (13) after their method is committed ([rulings and decision](judge/b1d_baseline_rsm_wall_gate.md)). Owed: page fixes, part-two freeze, difference check |
-| Launder-Sharma k-ε | `claude/b1d-baseline-ke` | solver f2cdfdf1 with the judge (part 2), injection/suction left out as not verified; reader and page being written |
+| Launder-Sharma k-ε | `claude/b1d-baseline-ke` | f2cdfdf1 judged NOT TESTABLE (false convergence); repaired hash, residual test, reader and page being made |
 | Algebraic structure-based model (Langer & Reynolds 2003) | `claude/b1d-baseline-asbm` | **dropped** 2026-12-22 (857bb5a7): can't be stated from public text. Two forms of its near-wall length pass the test committed first, so the form is not settled |
 | S-A-RC, SST-VRC (side columns on F3, never scored) | `claude/b1d-baseline-rc` | [judged with limits](judge/b1d_baseline_rc_gate.md); running at 214ddad since 18:06 UTC |
 
