@@ -1,7 +1,8 @@
 """Can the 1-D benchmark's targets all be met at once? (reports/turbmom_ops/b1d/target_consistency.md)
 
 Run:  python validation/turbmom_b1d_target_consistency.py
-Data only: no model is run or read, no target or frozen file is changed. Criteria committed beforehand in
+Data only: no model is run or read, no target or frozen file is changed. Parts marked "after the audit" answer
+reports/turbmom_ops/judge/b1d_target_consistency_audit.md and were not in the criteria. Criteria committed beforehand in
 reports/turbmom_ops/b1d/target_consistency_criteria.md. F4 (injection/suction) rows are never touched.
 """
 import json
@@ -435,8 +436,236 @@ def row_table(summary):
               % (wall, case, 100 * sb[0], 100 * min(law), 100 * max(law), 100 * max(map(abs, sb + law))))
 
 
+# ------------------------------------------------------------------ after the audit
+KKH = {"CP1": (148.0, 79.0), "CP2": (152.0, 49.0), "CP3": (154.0, 17.7)}
+
+
+def kkh_case(n):
+    """(Re_w, Re_q) on the full gap, and the file."""
+    a = np.array(numbers(os.path.join(DATA, "couette_poiseuille_kkh", "kkh_%s.dat" % n.lower()), 7))
+    y, U = a[:, 0], a[:, 1]
+    uf = KKH[n][0]
+    re_q = float(np.sum(0.5 * (U[1:] + U[:-1]) * np.diff(y))) * uf      # U+ integrated over y/delta in 0..2
+    return 2 * R["cp_kkh.Retau_fixed." + n]["case_inputs"]["Uw_delta_over_nu"], re_q, a
+
+
+def point_by_point(case="couette_type", fn="typcou4"):
+    print("\n  after the audit: u_tau over tabulated at each near-wall point of %s, inverted against Couette DNS (y+ with "
+          "the tabulated value)" % fn)
+    Re_q, Re_w, _, um, uf = CASES[case]
+    yp_d, Up_d = dns_profile("couette")
+    p = profile(fn)
+    for wall, ut in (("fixed", uf), ("moving", um)):
+        dist, vel = wall_points(p, case, wall, ut)
+        out = []
+        for d, v in zip(dist, vel):
+            res = minimize_scalar(lambda u: (u * np.interp(d * u / NU, yp_d, Up_d) - v)**2, bounds=(0.02, 0.4),
+                                  method="bounded", options={"xatol": 1e-8})
+            out.append("y+ %.0f %+.0f%%" % (d * ut / NU, 100 * (res.x / ut - 1)))
+        have = np.isfinite(p["U"])
+        y, U = p["y"][have], p["U"][have] * Re_q * NU / H
+        d_all, v_all = ((1 - y) * H, U) if wall == "fixed" else (y * H, np.abs(Re_w * NU / H - U))
+        near = np.argsort(d_all)[:2]
+        print("    %-6s wall: %s" % (wall, ", ".join(out)))
+        print("    %-6s wall, U+ cannot exceed y+: the two points nearest the wall need u_tau at least %s from tabulated"
+              % (wall, " and ".join("%+.1f%%" % (100 * (np.sqrt(v_all[i] * NU / d_all[i]) / ut - 1)) for i in near)))
+
+
+def fit_windows():
+    print("\n  after the audit: the stress-balance route with other fit windows, value / tabulated - 1")
+    windows = ((0.0, 1.0), (0.1, 0.9), (0.2, 0.8), (0.3, 0.7), (0.1, 0.5), (0.5, 0.9))
+    for case, fn in (("poiseuille_type", "typpoi5"), ("intermediate_type", "typint5"), ("couette_type", "typcou4")):
+        Re_q, _, _, um, uf = CASES[case]
+        p = profile(fn)
+        Uq = Re_q * NU / H
+        have = np.isfinite(p["U"])
+        dU = np.gradient(p["U"][have], p["y"][have])
+        vals = {"fixed": [], "moving": []}
+        for lo, hi in windows:
+            sel = np.isfinite(p["uv"]) & (p["y"] >= lo) & (p["y"] <= hi)
+            S = p["uv"][sel] - NU * Uq / (H * uf**2) * np.interp(p["y"][sel], p["y"][have], dU)
+            c = np.polyfit(p["y"][sel], S, 1)
+            vals["fixed"].append(np.sqrt(abs(np.polyval(c, 1.0))) - 1)
+            vals["moving"].append(np.sqrt(abs(np.polyval(c, 0.0))) * uf / um - 1)
+        for wall in ("fixed", "moving"):
+            if wall == "fixed" or um >= 0.07:
+                print("    %-18s %-6s wall: %+.1f%% to %+.1f%% over windows about the centre, %+.1f%% to %+.1f%% with "
+                      "the half-gap windows too" % (case, wall, 100 * min(vals[wall][:4]), 100 * max(vals[wall][:4]),
+                                                     100 * min(vals[wall]), 100 * max(vals[wall])))
+
+
+def kkh_control():
+    print("\n  after the audit: the wall-law route with the KKH case of matching stress profile as control, y+ > 5, "
+          "constants (0.41, 5)")
+    law = LAWS[0]
+    for case, fn, wall, kk in (("poiseuille_type", "typpoi5", "moving", "CP1"), ("poiseuille_type", "typpoi5", "fixed", "CP1"),
+                               ("intermediate_type", "typint5", "fixed", "CP1"),
+                               ("intermediate_type", "typint5", "fixed", "CP3")):
+        _, _, a = kkh_case(kk)
+        y, U = a[:, 0], a[:, 1]                                    # y/delta from KKH's fixed wall
+        uf, um = KKH[kk]
+        if wall == "fixed":
+            yp, Up = y * uf, U
+        else:
+            o = np.argsort(2 - y)
+            yp, Up = (2 - y[o]) * um, np.abs(U[-1] - U[o]) * uf / um
+        ut = CASES[case][3] if wall == "moving" else CASES[case][4]
+        dist, vel = wall_points(profile(fn), case, wall, ut)
+        u = fit_ut(dist, vel, law, 5.0, nominal=ut)[0]
+        true_vel = ut * np.interp(dist * ut / NU, yp, Up)
+        bias = fit_ut(dist, true_vel, law, 5.0, nominal=ut)[0] / ut
+        print("    %-18s %-6s wall, control KKH %s (bias %+.1f%%): %+.1f%%"
+              % (case, wall, kk, 100 * (bias - 1), 100 * (u / bias / ut - 1)))
+
+
+def carried(re_w, re_q):
+    """KKH carried to a case (Re_w, Re_q): Re_tau / Re_q^n as a function of r = Re_q / Re_w, several bridges."""
+    cases = {n: kkh_case(n)[:2] for n in KKH}
+    r = np.array([cases[n][1] / cases[n][0] for n in ("CP3", "CP2", "CP1")])
+    out = {"fixed": [], "moving": []}
+    for n_exp in (0.875, 0.92):
+        for wall, i, pw in (("fixed", 0, 1.0), ("moving", 1, 2.0)):
+            F = np.array([(KKH[n][i] / cases[n][1]**n_exp)**pw for n in ("CP3", "CP2", "CP1")])   # stress for moving
+            x = re_q / re_w
+            j = 0 if x < r[1] else 1
+            line = F[j] + (F[j + 1] - F[j]) * (x - r[j]) / (r[j + 1] - r[j])
+            quad = np.polyval(np.polyfit(r, F, 2), x)
+            for v in (line, quad):
+                out[wall].append(max(v, 0.0)**(1 / pw) * re_q**n_exp)
+    return out
+
+
+def kkh_comparison():
+    print("\n  after the audit (replaces 'can't tell'): KKH carried to Corenflos' flow rate and wall speed")
+    for n in KKH:
+        rw, rq, _ = kkh_case(n)
+        print("    KKH %s: Re_w %.0f, Re_q %.0f (full gap)" % (n, rw, rq))
+    res = {}
+    for case, walls in (("intermediate_type", ("fixed",)), ("poiseuille_type", ("fixed", "moving"))):
+        Re_q, Re_w = CASES[case][:2]
+        c = carried(Re_w, Re_q)
+        for wall in walls:
+            r = R["cp_corenflos.Retau_%s.%s" % (wall, case)]
+            v = np.array(c[wall])
+            d = v / r["value_centre"] - 1
+            other = 0.005 if (wall == "fixed" and case == "poiseuille_type") or case == "intermediate_type" else 0.084
+            tol = (0.01 + other) * r["value_centre"]
+            g, u = abs(np.mean(v) - r["value_centre"]) / tol, 0.5 * (v.max() - v.min()) / tol
+            print("    %-18s %-6s: row %.1f, KKH carried %.1f to %.1f (%+.1f%% to %+.1f%%) | gap %.1f, bridge %.1f | %s"
+                  % (case, wall, r["value_centre"], v.min(), v.max(), 100 * d.min(), 100 * d.max(), g, u, verdict(g, u)))
+            res[(case, wall)] = d
+    return res
+
+
+def amendment(res):
+    """Limits under the two one-parameter readings of SPEC 5 b's "within 2%", and what they do to each pair."""
+    print("\n  after the audit: SPEC 5 b with a reference within 2%% in ONE parameter; difference after removing that "
+          "parameter's difference with a Re^n trend (n 0.875 shown; n 0.92 differs by under 0.2 points)")
+    name = {"poiseuille_type": "poiseuille_type", "intermediate_type": "intermediate_type"}
+    lim = {}
+    for reading, idx, kk, case in (("wall speed", 1, "CP3", "intermediate_type"), ("flow rate", 0, "CP2", "poiseuille_type")):
+        rw, rq, _ = kkh_case(kk)
+        kv, cv = (rw, CASES[case][1]) if reading == "wall speed" else (rq, CASES[case][0])
+        print("    %s reading: KKH %s against Corenflos %s, parameter %.1f%% apart" % (reading, kk, name[case],
+                                                                                    100 * abs(kv / cv - 1)))
+        for wall, i, um in (("fixed", 0, CASES[case][4]), ("moving", 1, CASES[case][3])):
+            k = R["cp_kkh.Retau_%s.%s" % (wall, kk)]
+            c = um * (H / 2) / NU
+            d_cor = abs(k["value_centre"] * (cv / kv)**0.875 / c - 1)
+            d_kkh = abs(c * (kv / cv)**0.875 / k["value_centre"] - 1)
+            scored = "cp_corenflos.Retau_%s.%s" % (wall, case) in R
+            lim[(reading, case, wall)] = (max(d_cor, 0.01), max(d_kkh, k["w"]))
+            print("      %-6s wall: Corenflos row %s; KKH row %.2f%% -> %.2f%%"
+                  % (wall, "1%% -> %.1f%%" % (100 * max(d_cor, 0.01)) if scored else "(not scored; value %.1f)" % c,
+                     100 * k["w"], 100 * max(d_kkh, k["w"])))
+    print("    does a pair still miss? gap of the KKH-carried comparison in the new limits (above 1: still contradictory)")
+    stress = {("intermediate_type", "fixed"): 0.01, ("poiseuille_type", "fixed"): 0.039}
+    for case in ("intermediate_type", "poiseuille_type"):
+        d = float(np.mean(res[(case, "fixed")]))
+        kw = 0.005 if case == "intermediate_type" else 0.009
+        sets = {"SPEC as written (both)": (0.01, kw), "with the stress route": (stress[(case, "fixed")], kw),
+                "wall-speed reading": lim.get(("wall speed", case, "fixed"), (stress[(case, "fixed")], kw)),
+                "flow-rate reading": lim.get(("flow rate", case, "fixed"), (stress[(case, "fixed")], kw))}
+        print("      %-18s fixed wall, difference %+.1f%%: %s" % (case, 100 * d, ", ".join(
+            "%s %.2f" % (k, abs(d) / (a + b)) for k, (a, b) in sets.items())))
+    rec = 5.0 / 2 * (H / 2) / NU
+    co = rows("couette.Cf")
+    ret = np.array([r["parameters"]["Re_tau"] for r in co])
+    up = np.array([np.sqrt(2 / r["value_centre"]) for r in co])
+    pred = [at_reb((0, minimax(X(ret), up, np.array([r["w"] / 2 for r in co]) * up)[1], X), rec) for X in FORMS.values()]
+    for wall, w in (("fixed", 0.011), ("moving", 0.024)):
+        c = R["cp_corenflos.Retau_%s.couette_type.typcou4" % wall]["value_centre"]
+        print("      couette_type %-6s wall with the stress route (%.1f%%) against the Couette rows: gap %.1f"
+              % (wall, 100 * w, abs(np.mean(pred) / c - 1) / (w + 0.005)))
+
+
+def superpipe_local():
+    print("\n  after the audit: Superpipe against the pipe simulations by local interpolation in ln Re_D (the input of "
+          "both); quadratic through three neighbours as the check")
+    pi = sorted(rows("pipe.Ub"), key=lambda r: r["parameters"]["Re_b"])
+    sp = sorted(rows("superpipe"), key=lambda r: r["parameters"]["Re_D"])
+    lx = np.log([r["parameters"]["Re_b"] for r in pi])
+    ux = np.array([r["value_centre"] for r in pi])
+    ls = np.log([r["parameters"]["Re_D"] for r in sp])
+    us = np.array([np.sqrt(8 / r["value_centre"]) for r in sp])
+
+    def interp(x, xs, vs):
+        line = float(np.interp(x, xs, vs))
+        i = int(np.clip(np.argmin(np.abs(xs - x)), 1, len(xs) - 2))
+        quad = float(np.polyval(np.polyfit(xs[i - 1:i + 2], vs[i - 1:i + 2], 2), x))
+        return line, quad
+
+    new = {}
+    for side, rs, xs, vs, ox, ov, lam in (("Superpipe", sp, ls, us, lx, ux, True), ("pipe DNS", pi, lx, ux, ls, us, False)):
+        for r, x, v in zip(rs, xs, vs):
+            if not ox[0] <= x <= ox[-1]:
+                print("    %-9s %-24s not reached by the other side: limit unchanged %.2f%%"
+                      % (side, r["row_id"].split(".", 1)[1], 100 * r["w"]))
+                new[r["row_id"]] = r["w"]
+                continue
+            line, quad = interp(x, ox, ov)
+            d = [(v / o)**2 - 1 if lam else o / v - 1 for o in (line, quad)]    # lambda = 8 / U+^2
+            w = max(r["w"], abs(d[0]))
+            new[r["row_id"]] = w
+            print("    %-9s %-24s other side / row - 1 = %+.2f%% (quadratic %+.2f%%) in %s; limit %.2f%% -> %.2f%%"
+                  % (side, r["row_id"].split(".", 1)[1], 100 * d[0], 100 * d[1], "lambda" if lam else "U_b+",
+                     100 * r["w"], 100 * w))
+    for label, lim in (("present limits", {r["row_id"]: r["w"] for r in pi + sp}), ("with the cross-source part", new)):
+        ret = np.array([r["parameters"]["Re_tau"] for r in pi + sp])
+        up = np.r_[ux, us]
+        wr = np.array([lim[r["row_id"]] for r in pi] + [lim[r["row_id"]] / 2 for r in sp])
+        print("    one law through all 12, %-26s: %s" % (label, ", ".join(
+            "%.2f" % minimax(X(ret), up, wr * up)[0] for X in FORMS.values())))
+
+
+def other_after_audit():
+    co = rows("couette.Cf")
+    ret = np.array([r["parameters"]["Re_tau"] for r in co])
+    up = np.array([np.sqrt(2 / r["value_centre"]) for r in co])
+    tol = np.array([r["w"] / 2 for r in co]) * up
+    g = minimax(np.c_[np.ones_like(ret), np.log(ret), np.log(ret)**2], up, tol)[0]
+    print("\n  after the audit: Couette rows, quadratic in ln Re_tau (not a listed form): %.2f" % g)
+    ch = rows("channel.Ub")
+    x = np.array([r["parameters"]["Re_tau_grid"] for r in ch])
+    y = np.array([r["value_centre"] for r in ch])
+    mean = 0.5 * sum(R["curved_channel.Cf_%s.R40.5.Re87000" % w]["value_centre"] for w in ("convex", "concave"))
+    pred = []
+    for X in FORMS.values():
+        _, c = minimax(X(x), y, np.array([r["w"] for r in ch]) * y)
+        fit = (0, c, X)
+        pred.append(2 / law_value(fit, at_reb(fit, 87000 / 2))**2)
+    print("  after the audit (bridge replaced: the least curved case, not a straight one): R 40.5 mean of the two walls' "
+          "C_f %.5f against the channel rows' law %s" % (mean, " / ".join("%.5f" % v for v in pred)))
+
+
 if __name__ == "__main__":
     summ_a = part_a()
     part_b()
     extra()
     row_table(summ_a)
+    point_by_point()
+    fit_windows()
+    kkh_control()
+    amendment(kkh_comparison())
+    superpipe_local()
+    other_after_audit()
