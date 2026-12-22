@@ -114,6 +114,15 @@ is +-0.3 kap whatever the size of `f'`), with the other it diverges. **Whether a
 established.** Failure of two codes over the same range is consistent with the model having none near m = 1; it is not
 proof.
 
+**The first code's SPEC run at m = 1 (both starts, grids 400 to 25600; solved on a second machine with the same solver
+file).** Every grid fails at its first level-0 solve, so no domain resize is reached: the step limit and the two-step
+cycle above are the second code's. The cached records of these failures carry a Newton step and scaled residual at
+round-off. **Those two numbers do not belong to the failed state.** Traced on the 400 grid from start 1: all 348 calls
+of the acceptance test inside that solve come from the march's momentum sub-step with the turbulence variables held
+(it tests momentum alone), and the test on the full system is never reached; `FreeRun.record` keeps the last call's
+numbers. No full solution is refused. The other six grids and start 2 were not traced. The SPEC log prints no numbers
+for a failed solve.
+
 ## 4. Manufactured-solution failures: solver or check?
 
 The judge found that the check was partly at fault: with 64 points per control volume the source average is itself
