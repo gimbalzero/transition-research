@@ -52,7 +52,9 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
     motion, so it can't say why Couette has stronger rolls. What moving walls need is a source for the rolls; next page.
   - **Moving walls (24 rows) are two problems.** Large rolls matter for about 8, 1 is undecided, 15 need supply of turbulence across the layer
     (stress changes sign, or one wall near zero stress). Paper reading, not judged. No new roll idea now
-    ([judge](judge/v2_rolls_gate.md)); supply comes first (`ideas/v2_supply.md`, being written).
+    ([judge](judge/v2_rolls_gate.md)); supply was
+    worked out ([page](ideas/v2_supply.md), [judge](judge/v2_supply.md)): no law of ours came out of it; S-A nearly has the square-root layer and
+    still misses these rows. Left over, not judged: memory of the stress where it changes sign (8 rows), which stress-transport models have.
   - **Class limit for rotation** ([map](b1d/what_a_rule_needs.md), [judge](judge/v2_class_limit.md)): the algebra is right, the page claimed too much and
     is being corrected. What may be claimed is one sentence on homogeneous shear, not on our rows. The range formula is known since 1989.
   - Fallback, not plan: a report on which rows this class of rule cannot reach.
