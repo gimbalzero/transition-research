@@ -24,7 +24,8 @@ Average along the stream (and over time, if steady): `U(y) + u(y,z)`, rolls `v, 
 - **Required sign: `W > 0`,** equal to the viscous loss. Only the part of the stresses that varies across the span counts: `vv` must exceed `ww` where the roll stretches in `y`.
 - An eddy viscosity gives `W = -ν_t <(w_y - v_z)²>`, always negative.
 
-**What simulations say.** I found **no published value of W** for either flow. What I found points two ways:
+**What simulations say.** *Corrected the same day:* the first version said no value of `W` was published. One is, for Couette flow (Kawata & Tsukahara 2021, section 8): positive, about 5% of the energy the mean flow gives the uniform streaks. None found for the channel.
+The other sources, as first read:
 
 | Source | Finding | Bears on |
 |---|---|---|
@@ -35,7 +36,7 @@ Average along the stream (and over time, if steady): `U(y) + u(y,z)`, rolls `v, 
 
 Pressure can't feed a motion that is exactly uniform along the stream (`<p u_x> = 0`). So the pressure route means finite length: wavy streaks breaking down into rolls (Waleffe's cycle).
 
-**Consequence.** `W > 0` is exact, but who supplies it is unsettled. If Rawat's reading holds, a law for *small-scale* stresses imitates the wrong donor. It could still give the right number, without being the right physics.
+**Consequence** (taken further in section 8). `W > 0` is exact. If Rawat's reading holds, a law for *small-scale* stresses imitates the wrong donor. It could still give the right number, without being the right physics.
 
 ## 2. D81: numerics or physics?
 
@@ -121,15 +122,54 @@ Not found in the earlier reports or two searches now: the window argument, or a 
 - **Cost:** minutes of computing, perhaps an hour if the eigenvalue solves are slow; not timed. Screens to register: 8 (two forms, four flows).
 - **My odds:** R1 holds 80%, R2 50%, R3 15%. All: about 8%.
 
-**What it can't show:** the drag, or that small scales are the true donor. A direct test of the donor needs `W` split by streamwise wavelength from a Couette simulation, and I found no such data.
+**What it can't show:** the drag, or that small scales are the true donor. For the donor see section 8.
 
 ## 6. If it fails
 
-The remaining source is the wavy-streak cycle: rolls fed by motions with a finite streamwise length. It needs at least one wavy mode besides streak and roll, so the 1-D form grows to about three coupled modes with two chosen wavenumbers. I would then ask
-whether these 24 rows belong in a 1-D rule at all.
+The remaining source is the wavy-streak cycle: rolls fed by motions with a finite streamwise length. It needs at least one wavy mode besides streak and roll, so the 1-D form grows to about three coupled modes with two chosen wavenumbers. If that can't
+be solved in 1-D either, the 24 rows are reported as misses, or as a limit of the class. The benchmark doesn't change.
 
 ## 7. Disclosures
 
 - Row names (flow, quantity, nominal Reynolds number) were listed to keep the test off the rows; no row value was read.
 - Values seen: D81's Couette and channel drag errors, in the derivation log I was asked to read. No row was opened. The papers were searched for rolls; their friction values were not looked for.
 - Not checked: the window's edges for the quadratic form; the no-go near walls and in the wake region; the feedback of streaks on `ν_t`.
+
+## 8. The donor: do Chiarini 2021 and Rawat 2015 contradict each other?
+
+**Hardly.** They answer different questions, and "small" means different things. The paper that connects them is Kawata & Tsukahara 2021 (arXiv:2102.05233), read in the parts on this budget. `h` is the half gap here; that paper uses the full gap.
+
+| | Chiarini 2021 | Rawat 2015 | Kawata & Tsukahara 2021 |
+|---|---|---|---|
+| Kind | full simulation | filtered simulation, Smagorinsky constant raised from 0.05 to 0.18 | full simulation, streamwise box cut to its minimum |
+| Re_τ | 101; one check at 500 | 128 at the reference constant, 117 to 119 when over-damped | 126 |
+| Box, length × span | 12π h × 4π h | 132 h × 19 h, and 11 h × 5.5 h | 192 h × 26 h; minimal length 3.2 h (400 wall units) |
+| "Small" | near-wall eddies, by spanwise and wall-normal separation | what the raised constant removes: the near-wall cycle. The model can't return energy to larger scales | anything shorter than 3.2 h along the stream |
+| Finds | part of the near-wall `w²` goes to the rolls | large motions survive without the near-wall cycle (up to a constant of 0.18; gone at 0.25) | the uniform mode gets its `w²` from motions shorter than 3.2 h; pressure passes about 35% of that on to `v²` |
+
+- **Rawat shows the near-wall donor isn't *necessary*. Chiarini shows it *contributes*.** Both can be true.
+- **Rawat doesn't show that small eddies in general aren't needed.** His filter still resolves waves of a few `h`. Those are the ones Kawata & Tsukahara find feeding the uniform mode.
+- **All three fit one picture:** the roll's own streak goes unstable, breaks into waves one to three `h` long, and these feed the roll. Near-wall eddies add to it. *This is my synthesis; none of the papers shows it for the roll alone.*
+
+**What it means for a stress law**
+- The sign is confirmed: `W > 0`, from motions that vary along the stream.
+- **The likely donors are about as large as the roll, and get their energy from its streak.** There is no separation of scales. A local algebraic law is then not excluded, but nothing justifies it, and its coefficient need not be the one read from the stresses of plain shear.
+- Kawata & Tsukahara find the feed strongest near the wall, with turbulent transport carrying it to the centre. The law of section 3 feeds the roll where it is. That counts against it.
+- They also find that `w²` is fed and `v²` slightly drained. Once a law states its isotropic part too, that is a sharp test of it.
+- My odds that a local small-scale law is right *for the right reason*: about 10%. My odds for the rows stay at 3%.
+
+**Still open**
+1. Their budget sums over all spanwise wavelengths, near-wall streaks included. The roll's own share isn't separated.
+2. At Re_τ 126, 400 wall units and 3.2 h are the same length. Whether the donor scales with the wall or with the gap can't be told.
+
+**What would settle it:** `W` for the uniform mode *at the roll's spanwise wavelength*, split by the donor's streamwise wavelength and height, at two Reynolds numbers, one of them about 500.
+- *Donor length fixed in wall units:* near-wall eddies; a wall-based source is right.
+- *Donor length fixed in `h`:* the roll's own waves; a small-scale law imitates the wrong thing.
+
+| Source | Has it? | Open to us? |
+|---|---|---|
+| Kawata & Tsukahara 2021 | the budget, at one Reynolds number, over all spans | figures only; no data link found in the text |
+| Lee & Moser 2018, Re_τ 93, 220, 500 | the fields contain it | the statistics files are open (some are in `data/couette_dns_lee_moser2018`); those here are not split by wavelength. The site offers raw data **on request**, per a search summary. I couldn't open it: its certificate fails here. Asking is an outside contact, for the owner |
+| Our own run, `src/turbmom/flow3d.py` | yes, in a 3.2 h box | yes. Re_τ 126 would only add point 1; point 2 needs about 500 as well. Cost not estimated |
+
+Cheapest useful step: our own short-box run at Re_τ 126, for the roll's share and its donor's height. It needs its own plan and ruling.
