@@ -338,6 +338,12 @@ other mixing. It also answers the rough-wall rows "cannot run", puts each flow's
 the run lists, notes by row, then the frozen scorer's tables (`tools/b1d_publish.py` reads another record layout). Tried
 on invented records for all rows; nothing of a run has been read.
 
+**Six more starts (coordinator, after the launch at c4559a0f).** The five CPQS rows and Corenflos intermediate have
+a source value for the wall without a row (τ_APG/τ_FPG in CPQS, u_τm in the Corenflos case file), so SPEC's starts
+apply to them too. `tools/b1d_rsm_walls_add.py` solves these six rows from them (run list `rsm_walls_add_runs.jsonl`),
+`b1d_rsm_join.py --add` joins them, and their results count; earlier ones are printed beside. No row has been solved
+with it.
+
 ## 15. Second code on the other wall flows (after the run at 7989db2b was launched)
 
 `turbmom_b1d_ssglrr_more_compare.log`: annulus (thin core too), open channel (to Re_b 5e5), the four Couette-Poiseuille

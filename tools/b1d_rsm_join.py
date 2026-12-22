@@ -5,7 +5,8 @@
                                  [--trial] [--six-rulings R.json] [--other-rulings R.json] [--walls-rulings R.json]
 
 DIR: the run directory of tools/b1d_rsm_rows.py (--six), tools/b1d_rsm_other.py (--other) and tools/b1d_rsm_walls.py
-(--walls); --layers, when given, is tools/b1d_rsm_layers.py's (sink and supersonic). Each is read by its own reader, in its own process, so nothing is written unless all three are complete; all
+(--walls); --add, when given, is tools/b1d_rsm_walls_add.py's (the five CPQS cases and
+Corenflos intermediate from their own wall values), whose answers count for their rows. --layers, when given, is tools/b1d_rsm_layers.py's (sink and supersonic). Each is read by its own reader, in its own process, so nothing is written unless all three are complete; all
 must have been solved with identical model files. For the rows of the two-wall cases the answers of --walls (SPEC's own
 starts) count and those of the rms-start runs are printed beside; no other mixing. The rough-wall rows are answered
 "cannot run": the published model has no roughness condition. The free-shear rows are not answered, and the sink and supersonic rows only with --layers.
@@ -30,8 +31,9 @@ import b1d_rsm_rows as T  # noqa: E402
 import b1d_score as S  # noqa: E402
 
 READERS = (("six", ["tools/b1d_rsm_answers.py"]), ("other", ["tools/b1d_rsm_other.py", "answers"]),
-           ("walls", ["tools/b1d_rsm_walls.py", "answers"]), ("layers", ["tools/b1d_rsm_layers.py", "answers"]))
-OPTIONAL = ("layers",)
+           ("walls", ["tools/b1d_rsm_walls.py", "answers"]), ("layers", ["tools/b1d_rsm_layers.py", "answers"]),
+           ("add", ["tools/b1d_rsm_walls_add.py", "answers"]))
+OPTIONAL = ("layers", "add")
 ROUGH = ("rough_wall", "rough_wall_transitional")
 FRONT = (
     "Column: SSG/LRR-omega (SSGLRR-RSM-w2012, NASA TMR), a further yardstick with transport equations for the stresses. "
@@ -59,16 +61,28 @@ ALWAYS = (
     "Couette-Poiseuille near zero stress: the per-wall runner reaches its answer by carrying up the 100-cell field. "
     "Started directly on 200 cells both starts fail there, and on 400 the tenfold one (judge, off the rows), so "
     "agreement of the two starts is weak evidence of a unique solution there.",
-    "Corenflos intermediate: the wall without a reference value starts from the other wall's. The five CPQS rows (one "
-    "reference wall) stay in the rms-start run.",
 )
+NOT_ADDED = ("Corenflos intermediate: the wall without a row starts from the other wall's value. The five CPQS rows (one "
+             "row wall) are from the rms-start run.")
+ADDED = ("The five CPQS rows and Corenflos intermediate are started from each wall's own reference value (the wall "
+         "without a row from the source's value); those results count and the earlier ones are printed beside.")
 LAYERS = ("Sink flow and supersonic channel and pipe: second code turbmom_b1d_ssglrr_layers_compare.log; checks of SPEC "
           "section 8 from turbmom_b1d_ssglrr_laminar_layers.log and the flow's own lines of "
           "turbmom_b1d_ssglrr_layers_mms.log.")
 
 
-def front(layers):
-    return FRONT + ALWAYS + (LAYERS if layers else ABSENT,)
+def front(layers, added=False):
+    return FRONT + ALWAYS + (ADDED if added else NOT_ADDED, LAYERS if layers else ABSENT)
+
+
+def take_added(parts, added, held):
+    """(parts without the rows of the added run, then it; {row_id: the answer it replaces})."""
+    ids = {a["row_id"] for a in added["answers"]} | set(held)
+    beside, out = {}, []
+    for doc in parts:
+        beside.update({a["row_id"]: a for a in doc["answers"] if a["row_id"] in ids})
+        out.append(dict(doc, answers=[a for a in doc["answers"] if a["row_id"] not in ids]))
+    return out + [added], beside
 
 
 def wall_rows(rows):
@@ -269,11 +283,18 @@ def main(argv=None):
         for rid in set(beside) | {a["row_id"] for a in docs["walls"]["answers"]} | unanswered:
             old = [x.replace("- ", "- rms start run: ", 1) for x in per_row.get(rid, [])]
             per_row[rid] = notes["walls"].get(rid, []) + ([said(beside[rid])] if rid in beside else []) + old
+        if "add" in docs:
+            held = {r for r, block in notes["add"].items() if any("HELD (SPEC" in x for x in block)}
+            parts, replaced = take_added(parts, docs["add"], held)
+            for rid in set(replaced) | {a["row_id"] for a in docs["add"]["answers"]} | held:
+                old = [x.replace("- ", "- earlier run: ", 1) for x in per_row.get(rid, [])]
+                line = [said(replaced[rid]).replace("rms start", "earlier start")] if rid in replaced else []
+                per_row[rid] = notes["add"].get(rid, []) + line + old
         doc = join(parts + ([docs["layers"]] if "layers" in docs else []))
         if not args.trial:
             column = next(iter(doc["columns"]))
             doc["answers"] += cannot_run(rows, column, docs["six"]["answers"][0]["provenance"]["commit"])
-        head = front("layers" in docs)
+        head = front("layers" in docs, "add" in docs)
         if not args.trial:
             head = (count_line(doc, rows, "Second edition", "layers" in docs),
                     count_line(doc, first_edition(), "First edition", "layers" in docs)) + head

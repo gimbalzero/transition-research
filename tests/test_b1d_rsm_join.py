@@ -72,3 +72,11 @@ def test_rough_rows_cannot_run_and_the_scorer_says_so():
     column = dict(cal_key=None, reference=None, section8={})
     _, results = S.evaluate(dict(format=S.FORMAT, invented=True, columns=dict(c=column), answers=answers), rows)
     assert {r["status"] for r in results.values()} == {"cannot run"}
+
+
+def test_the_added_run_replaces_its_rows_and_keeps_the_earlier_ones_beside():
+    a = lambda rid, v: dict(row_id=rid, v=v)
+    parts = [dict(answers=[a("one", 1), a("two", 1)]), dict(answers=[a("three", 2)])]
+    out, beside = J.take_added(parts, dict(answers=[a("two", 3)]), {"three"})
+    assert [(x["row_id"], x["v"]) for d in out for x in d["answers"]] == [("one", 1), ("two", 3)]
+    assert set(beside) == {"two", "three"}
