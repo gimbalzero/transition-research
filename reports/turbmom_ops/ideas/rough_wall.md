@@ -17,6 +17,7 @@ and the form was compared with no benchmark target. Check script:
 - **Rows:** all 13 become defined. None of the 7 fully rough rows is a blind test of roughness. The 6 transitional rows
   cannot be passed by design.
 - **Screen S1 failed** on one low-Reynolds-number case (section 5).
+- The derivation entry for the judge is **D90**.
 
 ## 1. What was already tried
 
@@ -101,9 +102,19 @@ not defined here (no row needs them).
 | δ⁺(k_s⁺) | inversion of that profile | derived |
 | the form of A136 | Colebrook | assumed, no number |
 
-k_s can be defined by the rough intercept (B_s) or by an offset in ΔU⁺ against some smooth law. This page uses the
-intercept, because it is a property of the rough profile alone. A source that fitted k_s with another smooth intercept
-(5.2 is common) differs from B0 by about 0.14 in ΔU⁺. Which convention each row's source used was not checked.
+**The sources' conventions** (read 2026-12-22 from the sources; no friction or ΔU⁺ value was compared):
+
+| Source (rows) | How its k_s is defined | Same as B_s = 8.5? |
+|---|---|---|
+| Nikuradse (5 pipe) | the grain size; fully rough intercept 8.5 with κ 0.4 | yes, it is the definition |
+| Yang et al. 2022 (2 channel) | their eq. (2.9): ΔU⁺ = B − 8.48 + ln(k_s⁺)/κ, B ≈ 5.2, κ 0.4: a rough-profile intercept of 8.48 | **yes** (0.02) |
+| Thakkar et al. 2018 (grit) | matched to the fully rough asymptote ΔU⁺ = ln(0.3 k_s⁺)/0.4: an offset convention; their smooth intercept is not stated in the lines read | unknown; 0.3 in intercept would be 13% in k_s |
+| Busse et al. 2017 (graphite) | ΔU⁺ matched to "the expected fully rough behaviour" (their figure 3b; same group); constant not stated in the text | unknown, as above |
+| Barros et al. 2018 (2 rows) | a fully rough asymptote (their figure 3); constant not found in the text | unknown |
+
+So the fully rough rows are not biased by the k_s convention. In the two ΔU⁺ rows the rule's input is smooth minus rough
+with its own smooth intercept (B0 = 5.058, against the 5.2 in Yang's formula), which makes its input 0.14 lower than that
+formula. That is a property of the rule's smooth profile, not of k_s. The transitional sources' convention stays open.
 
 ## 3. The transitional regime
 
@@ -119,6 +130,15 @@ more than 1 in ΔU⁺ at about the same k_s⁺.
   So they are **not attainable by derivation**. Version 1 with this form defines them and should be expected to fail some:
   Result 49 already records Colebrook's errors at these points.
 - A second input (a height statistic, Result 49) needs a mechanism we do not have and was not derived here.
+
+**Is there a mechanism from the geometry, with no fitted constant?** Not for the transition: **none found.** One exact
+limit exists at the smooth end. As k⁺ → 0 the flow around the elements is Stokes flow, and ΔU⁺ is the difference between
+the origins seen by the mean shear and by the cross-flow of the eddies (protrusion heights; Luchini, Manzo & Pozzi 1991,
+recalled, not read). Both follow from a Stokes solve on the surface, with no constant. But the result stops at small k⁺,
+says nothing about where form drag takes over, and for a statistically isotropic surface the two origins coincide, so the
+linear term vanishes. That last point cuts against A136, whose ΔU⁺ rises linearly from zero. A protrusion switch was
+tried (Result 49) and needed a fitted c_v. Bridging the two ends needs the drag on the elements, which is a flow solve
+around them.
 
 ## 4. Rows and prediction
 
@@ -151,6 +171,13 @@ With Re\* = h √(G h)/ν = 5000 (h the half gap), computed by quadrature (log, 
 - **Measurement spread:** unknown until a source is chosen.
 - **Fails** if the measured ratio is outside the prediction range by more than the source's uncertainty. A source
   qualifies only if its k_s comes from symmetric runs of the same surface and its rough side is fully rough.
+- **Intended source** (not opened): Wilkie, Cowin, Burnett & Burgoyne (1967), Int. J. Heat Mass Transfer 10, 611-622,
+  doi 10.1016/0017-9310(67)90108-1, a rectangular channel with identical and non-identical rough walls (paywalled; not
+  obtained). The evaluation is frozen at commit `c974e0c`
+  ([script](../../../validation/turbmom_d90_asymmetric_eval.py)). Not yet known from the title: whether one wall pair is
+  smooth with rough, whether per-wall stresses are reported (the script needs only the pressure drop), the aspect ratio,
+  and whether its ribs are fully rough. Seen: a search summary of its abstract, which says its results differ from a
+  "transformation" method by under 10%.
 - **Already suspect:** the rule puts zero stress exactly at the velocity maximum. Hanjalić & Launder (1972; cited from
   memory) report that the two differ in this flow. No eddy viscosity can give that, so a miss would not be specific to
   the roughness form.
@@ -200,6 +227,6 @@ surface that is not a row, with its own measured constant-stress ΔU⁺. None is
 - **Seen before writing:** Results 39 and 49 in full (their tables include Colebrook and displaced-origin errors at points
   that are now rows); the row inputs of the 13 rows; `rows_f7_f5t.md` section 6. No row target was printed or compared.
   No b1d score, no vault file and no injection/suction data were opened.
-- **Not checked:** the judge; a claims file (needed if this becomes a DNN entry); the form in pipe, annulus or Couette
-  flow; a second code; any source for the asymmetric channel; which smooth intercept each row's source used.
+- **Not checked:** the judge (entry: D90 in `reports/turbmom_derivations.md`, claims `claims/D90.json`); a the form in pipe, annulus or Couette
+  flow; a second code; any source for the asymmetric channel; the transitional sources' k_s convention.
 - **Weakest assumption:** A136.

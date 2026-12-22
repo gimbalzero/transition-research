@@ -16881,3 +16881,84 @@ with these changes and limits:
   committed log at this commit; the files on `claude/3d-baselines` are input data only (referee finding 8). The DNS
   quadrant file `duct_Retau227.npz` holds one 72×72 quadrant (referee); its values were not printed.
 
+
+
+## D90 (2026-12-22). What must `principle-c1` do at a rough wall? Status: OPEN (for the judge); no code in `src/`, not frozen as a rule
+
+Helper session, branch `claude/b1d-rough-wall`. Full page with the literature table: `turbmom_ops/ideas/rough_wall.md`.
+Check script `validation/turbmom_d90_rough_wall.py` (`.log`), claims `claims/D90.json`. All numbers are screen-grade.
+No benchmark row was solved and no benchmark target was compared.
+
+**May claim:** the fully rough and smooth limits of the form; the exact shift in a constant-stress layer; the friction
+ratio of a channel with one rough and one smooth wall. **May not claim:** any roughness effect predicted from a surface;
+a transition law; a blind test on any of the 7 fully rough rows; that a finite channel returns the input ΔU⁺.
+
+### 1. Question and literature
+Version 1 has no form on rough walls (13 of 119 rows). A displaced wall in a mixing length is old (Rotta 1962;
+Cebeci & Chang 1978, Δy⁺ fitted to sand); S-A (Aupoix & Spalart 2003) and k-ω (Wilcox; Knopp et al. 2009) use roughness
+constants or functions. Results 39 and 49 (provisional, unjudged) tried a shift proportional to k_s (−20% in λ, fully
+rough), a split shift with a chosen coefficient (+12% smooth sand) and a protrusion switch with a fitted constant (missed
+its declared line). **The form here is not new**; only the way Δy⁺ is obtained differs.
+
+### 2. Governing equations
+Double-averaged momentum. Above the highest element the total (viscous + Reynolds + dispersive) stress is linear in y in a
+channel. y is measured from a zero plane that the case supplies; τ_w is the linear stress extrapolated there. The layer of
+form drag is not resolved.
+
+### 3. Exact consequences
+- **E90.1** (momentum): the linear total stress above the elements.
+- **E90.2** (dimensions): at the wall l(0)/k_s = f(k_s⁺, shape); in the fully rough limit f depends on shape only, and the
+  definition of k_s (rough intercept B_s) absorbs it there and nowhere else.
+
+### 4. Closure assumptions
+| # | Statement | Should fail |
+|---|---|---|
+| A134 | away from the elements the rule is unchanged (outer similarity) | large k_s/h; ridges |
+| A135 | the whole effect on the length is one shift δ of the wall distance, in the length and the damping | inside the roughness layer |
+| A136 | transition: ΔU⁺ = ln(1 + e^(−κ(B_s − B0)) k_s⁺)/κ (Colebrook) | every surface with another transition, Nikuradse's sand among them |
+| B_s = 8.5 | the number that defines k_s (Nikuradse). Measured, not fitted by us, not derivable | the 5 pipe rows are the data it was read from: calibration rows |
+
+No new fitted constant.
+
+### 5. Derived results
+Form, for a point owned by a rough wall, d_s = d + δ:
+l = D κ min(d_s τ̂^p (r/r_w)^q, H(b−, b+) (r/r_b)^q), D = 1 − exp(−d_s⁺ τ̂^s / A), with U₀⁺(δ⁺) = ΔU⁺(k_s⁺), U₀ the
+rule's smooth constant-stress profile, B0 = 5.058 its intercept.
+- **D90.1** (under A135): in a constant-stress layer U_r⁺(y⁺) = U₀⁺(y⁺ + δ⁺) − U₀⁺(δ⁺); the intercept drops by U₀⁺(δ⁺).
+  Proof: the length with d + δ is the smooth length at y + δ, and the equation contains no other y.
+- **D90.2** (under A135, B_s): fully rough, δ → k_s e^(−κB_s) = k_s/30.2, l(0) → 0.0133 k_s; approached slowly
+  (δ/k_s = 0.116 at k_s⁺ 70, 0.033 at 3000).
+- **D90.3** (under A135): ΔU⁺ = 0 gives δ = 0 and the smooth length bit for bit.
+- **D90.4** (under A135, A136): no roughness effect is predicted from the surface. ΔU⁺(k_s⁺) is an input; the rule only
+  carries it to the outer flow. The fully rough end of that input is the definition of k_s; the transition is A136.
+- **D90.5** (screen S1, fail line committed first, **failed**): in the rule's own channel the outer ΔU⁺ equals the input
+  within 0.05 at Re_τ ≥ 1500 but is 0.175 low at Re_τ 330, k_s/h = 1/15 (line 0.10). Cause not established. On low-Re rows
+  the output is the input plus a finite-Reynolds-number term of the rule's own.
+- **D90.6** (under A134-A136, B_s): in a channel with one rough and one smooth wall each side of the zero-stress plane is a
+  half channel with its own h_i, u_i, joined by continuity of U and u_i² = G h_i. Nothing is free.
+
+### 6. Prediction
+P90: one fully rough wall (h/k_s = 50) and one smooth wall, h √(G h)/ν = 5000: **τ_rough/τ_smooth = 1.757, pass band 1.730 to 1.784**.
+- Prediction uncertainty: the band, from B_s = 8.5 ± 0.2 (chosen range).
+- Numerical error: below 0.01% (two grids).
+- Measurement spread: unknown; no data in the repository.
+- Falsified if a measured ratio lies outside the band by more than the source's uncertainty plus numerical error.
+For a source with other parameters the frozen script `validation/turbmom_d90_asymmetric_eval.py` (commit c974e0c) applies:
+k_s/h from the source's symmetric runs through the rule itself, then C_f of the asymmetric channel from its Re_b alone;
+fail line max(source uncertainty, 5%). Intended source: Wilkie, Cowin, Burnett & Burgoyne (1967),
+doi 10.1016/0017-9310(67)90108-1, not opened. A miss would not single out the roughness form: the rule also puts zero
+stress at the velocity maximum, which Hanjalić & Launder (1972, from memory) found false in this flow.
+
+### 7. Seen
+Results 39 and 49 (their tables include errors of Colebrook and displaced-origin forms at points that are now rows); the
+row inputs of the 13 rows; `rows_f7_f5t.md` §6; a search summary of the intended source's abstract. No row target printed
+or compared; no score, vault or injection/suction data opened.
+
+### 8. Unresolved
+The transition (no mechanism without a fitted constant was found; the Stokes-flow limit at k⁺ → 0 gives no bridge and, for
+isotropic roughness, no linear term, against A136). The k_s convention of the three transitional sources (offset
+conventions, smooth intercept not stated); the fully rough sources agree with B_s within 0.02. Pipe, annulus, Couette and
+compressible rough walls unchecked; no second code.
+
+### 10. After the test
+Not tested.
