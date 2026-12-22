@@ -1,13 +1,13 @@
 # B1D free-shear solver verification: state (branch claude/b1d-solver-free)
 
-No model is scored; no model S of a row case is printed or logged. This session owns all free-shear files.
+This session owns all free-shear files. **The solver file is final at 2ffc6a8b** (the judge is checking the difference).
+Do not edit `b1d_free.py`: every log names its sha256 in line 1.
 
-Done: both rounds; `solver_verification_free.md` rewritten for the second; logs from the final solver committed.
-Replayed by `verify_logs.py`: exact, mms, mms_limiters, mms2, mmsfine (all OK).
+Done: acceptance criterion (judge's fault), SPEC step 3 check solves, adapter tags; logs exact, mms, mms_limiters, mms2,
+mms3, mmsfine, serr regenerated and accepted by the adapter's parser.
 
-Not finished: replay of spec, compare, roundwake, warm
-(`python3 tools/verify_logs.py --jobs 4 validation/turbmom_b1d_solver_free_{spec,compare,roundwake,warm}.py`,
-B1D_WORKERS=1, about 2 h).
+Running (detached, `scratchpad/chain.sh`; logs go to the scratchpad, copy into validation/ when done):
+chain A spec, offrow, warm; chain B compare, roundwake. Caches `validation/*.cache.json` resume finished cases.
 
-Open for the coordinator / judge: round-wake k-omega (no solution in either code from m = 0.75 up); the manufactured
-k-omega failures with the limiter switching; what a failed level-0 or ambient solve on the base grid should do.
+Next: copy logs; check compare with the adapter's parser; `verify_logs.py --jobs` on both processor types
+(NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR" OPENBLAS_CORETYPE=Haswell); page; report (under 150 words).
