@@ -328,3 +328,11 @@ tokens identical everywhere) and `selfsimilar_r86` (about 67 min on 4 cores; run
   prints the first 10). So the DIFF is the machine class. The class log is added by coordinator approval under the judge's
   conditions; the counts (principle 2, option set 1) and the overall FAIL are the same on both classes.
 
+
+## 2026-12-22: why main has had no green run since 2026-12-15
+- **`sep_step_sa_l2`** ran into the 340 minute limit of its lane in two full main runs (50808171231, 50879002998), and a third (50941253889)
+  is at the limit with this script unfinished. It is one long job, not a drift. It has a full byte-identical replay record (R114 row, job A2), so it is in
+  `validation/long_jobs.txt`, as `sep_step_kw_l2` was on 2026-12-20 (owner's rule on long jobs, 2026-12-18).
+- Main diffs against its last green commit, so without a green run every main run replays the whole backlog since 12-15 (136 scripts), and newer
+  pushes wait for hours behind it. A push to the session branch for the same commit skips its jobs, so its "success" says nothing.
+- In run 50941253889 (87eb22f) every other finished lane passed.

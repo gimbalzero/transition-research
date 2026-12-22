@@ -8,12 +8,18 @@ Last rewritten 2026-12-22.
 - **Benchmark definition: complete.** 119 scored rows are FROZEN WITH LIMITS (108 wall-bounded, 5 free shear, 6
   transitional roughness): [b1d/SPEC.md](b1d/SPEC.md), judge reports `judge/b1d_spec_draft4_gate.md` and
   `judge/b1d_f7_f5t_gate.md`. No model has been scored on it.
-- **1-D solver: sent back by the judge at d9f8042** ([report](judge/b1d_solver_wall_gate1.md)): the equations are right,
-  but k-ω can fall to a false laminar answer in the solver's warm-up, the rough-channel status looks at one of two solves,
-  and SST fails on the roughest pipes. Being fixed on `claude/b1d-solver-1d`, with a sweep committed first. Free shear:
-  `claude/b1d-solver-free`, not verified, same shared code.
-- **Scoring script: FROZEN WITH LIMITS** (4979057, [b1d/scoring.md](b1d/scoring.md)). The solver does not yet write its
-  answers format; that adapter comes after the audit.
+- **Wall-flow solver: UPHELD WITH LIMITS** at e624b66 ([difference check](judge/b1d_solver_wall_diffcheck.md)). Ready for every wall flow; the curved
+  channel waits for its reruns. Before any row is run: the row runner must keep the finer-grid labels (`claude/b1d-row-runner`), and
+  the `compare`, `status` and curved logs must be committed. Branch `claude/b1d-solver-1d`.
+- **Free-shear solver:** at the judge (d1855ca). Open: k-ω misses the manufactured order where its stress limiter switches.
+  Branch `claude/b1d-solver-free`.
+- **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
+  limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); two adapter faults are being fixed. Not merged: CI on
+  main comes first. Branch `claude/b1d-version1-statement`.
+- **CI on main is expected to fail** since dea8ba3 until a fix from `claude/b1d-stress-transport` is merged: in the stress-model screen,
+  strong rotation and curvature points converge on one processor type and not on another. The mild points agree on both.
+- **Scoring script: FROZEN WITH LIMITS** (4979057, [b1d/scoring.md](b1d/scoring.md)). The adapter that writes its
+  answers format is on the version 1 branch.
 - **Everything else is paused** by the owner.
 
 ## Mandate, 2026-12-22 about 04:05 UTC, for 24 hours (owner)
@@ -27,19 +33,21 @@ The owner then gave full authority over the decisions in between. Used so far: t
 Register of versions and screens: [b1d/versions.md](b1d/versions.md).
 Physics so far (screen-grade): no single ingredient was found that repairs rotation, curvature and the moving wall. Factors on
 the principle's length (C1, C2) are killed: on the destabilised side the simulated stress is carried at a small mean
-gradient, which no factor tested on a mixing length gives. Work now: a transported-stress foundation (C3), first
-reproduced as published on the channel and pipe, then reduced to fewer constants by derivation. Prior art says it also
-misses the jets' ratio, strong rotation and Couette rolls, so a full pass is not expected from it alone.
+gradient, which no factor tested on a mixing length gives. The published stress-transport model
+(EB-RSM, C3) is not adopted ([screen](b1d/screen_rsm.md)): at mild rotation it responds too strongly on the calmed wall, and at mild
+curvature too weakly. Its failing term is not named. A roll equation on the straight-channel eddy viscosity is killed
+([report](ideas/inventor/2026-12-22_roll_carried_stress.md)); the inventor argues that rotation and curvature can drive rolls by a
+linear instability and plane Couette cannot, so one such mechanism does not cover both. The same roll equation on
+the stress model's own viscosity is killed too ([screen](b1d/screen_roll.md)): rolls grow and could repair the concave wall, but do nothing for the convex one. No candidate at hand is expected to pass every row.
 
 ## Next, in order
 
 0. Sink flow: Jones & Launder added to the bands (judge: FROZEN WITH LIMITS); then four centres corrected on the owner's
    approval (b1d/SPEC.md section 12). Two judges: the six sink rows may be scored.
-1. The solver fix and its sweep; the judge again, with the five solver details added to SPEC section 4 on 2026-12-22;
-   then the adapter from solver to scoring script.
-2. S-A, k-ω 2006 and SST are scored on B1D.
-3. **Then our frozen rule (`principle-c1`); the owner's go was given on 2026-12-22.** First it needs its own edge and start statement for free
-   shear, and one calibration-label standard for all rows.
+1. The owed solver fixes above, a difference check by the judge, and the audit of the free-shear solver; then merge both, with the
+   adapter and the row runner.
+2. S-A, k-ω 2006 and SST are scored on B1D in their own document (119 rows), and the judge reads the result.
+3. **Then version 1**, on 117 rows (owner's go, 2026-12-22). It has no form on 13 rough-wall rows, so it cannot pass them all.
 4. Misses go back to the 1-D derivation. Each new version is judged, frozen and scored once on every row, and every
    version is reported (b1d/SPEC.md section 9). Stop and report to the owner at a full pass, or when stuck. The owner
    decides when 1-D is done.
