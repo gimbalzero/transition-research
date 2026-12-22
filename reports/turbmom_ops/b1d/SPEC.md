@@ -3,7 +3,8 @@
 **Status: all 117 scored rows are FROZEN WITH LIMITS** (second edition, 2026-12-22, section 12; the first edition, 119 rows,
 is kept in [`edition1/`](edition1/)): 106 wall-bounded rows
 (`../judge/b1d_spec_draft4_gate.md`), 5 free-shear rows and 6 transitional-roughness rows
-(`../judge/b1d_f7_f5t_gate.md`; one input corrected and four wordings and five solver details settled, and two sink-flow bands and four sink-flow centres amended, after the freeze, section 12). The limits are in section 13. No model has been scored.
+(`../judge/b1d_f7_f5t_gate.md`; one input corrected and four wordings and five solver details settled, and two sink-flow bands and four sink-flow centres amended, after the freeze, section 12). The limits are in section 13. Run 1 (S-A and k-ω 2006) was scored under the first
+edition.
 
 This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
 to run it, and no 2-D or 3-D result can change a score in it. It governs; `../benchmark_1d_design.md` keeps
@@ -449,7 +450,7 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Section 4, rotating flows (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day; not yet judged) | the Coriolis force enters the mean momentum only | the same for models without stress equations; a rule that carries the stresses also has the exact Coriolis production | the term is exact, and without it the answer would depend on the frame. The three reference models are not affected |
 | Section 4, curved channel (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day; [judge](../judge/b1d_solver_wall_gate2.md): a correction of the solver, no centre, band or input moves) | U_b not defined; the solvers used the plain gap mean | the r-weighted mean, as in the reference's data; the plain mean printed beside | the two differ by 0.45% (S-A), 0.55% (k-ω) and 0.75% (SST) in C_f near the smallest r_c/H, against a 1% band |
 | Section 4, finer grids (same date and authority; the judge's finding 2 in the same report) | nothing after an accepted pair | solve on to at least 3200 and label a later failure or move; the status is unchanged | SST on an off-row curved channel passed the test on 200 and 400 intervals and failed from 800 on |
-| Sections 3, 5, 9, 11, 13: second edition (2026-12-22, after run 1; coordinator, under the owner's written delegation; [gate](../judge/b1d_target_amendment_gate_final.md), [ruling](../judge/b1d_limits_rulings.md)) | 119 scored rows | 117: two Corenflos rows set aside; 14 limits widened | the targets could not all be met (`target_consistency.md`). No centre or input changed. The author of the amendment looked up no model's result; the coordinator had seen two models' scores. The first edition is kept in `edition1/` |
+| Sections 3, 5, 9, 11, 13: second edition (2026-12-22, after run 1; coordinator, under the owner's written delegation; [gate](../judge/b1d_target_amendment_gate_final.md), [ruling](../judge/b1d_limits_rulings.md)) | 119 scored rows | 117: two Corenflos rows set aside; 14 limits widened | the targets could not all be met (`target_consistency.md`). No centre or input changed. Open channel at Re_τ 994 also moves, by 5e-8 (0.95% stays): its one source is now also interpolated. The author of the amendment looked up no model's result; the coordinator had seen two models' scores. The first edition is kept in `edition1/` |
 - **2026-12-22, check solves that fail, machine faults, held rows** (section 4, step 3; coordinator, under the owner's mandate, after the
   [runner audit](../judge/b1d_row_runner_audit.md)). The judge found the text on failing check solves open to two readings: step 2 lets a
   failed iteration go on to finer grids, step 4 ends the row. The first reading is taken for all models. The first wording (3346e16) was ruled NOT TESTABLE
@@ -474,10 +475,20 @@ Every table of results on these rows repeats the ones that apply.
   momentum balance; cause not established); supersonic CH15A (an independent simulation differs by 3.1%); rough pipe r/k
   30.6 and 60 (scatter of the source's own points). Rough pipe r/k 15 is not on this list: its scatter was mostly misread
   values in our file (the farthest point is -1.8% on the scan, not -4.3%; two readings agree, `nikuradse_second_reading.md`).
-- Known data errors, rows unchanged (coordinator, 2026-12-22): (a) rough pipe r/k 15: the scan prints log Re 6.008 where
-  the row uses 6.006 (Re 0.46% low, lambda unchanged). (b) Rough pipe r/k 126: by the largest-Re rule the point would be
-  log Re 5.987, missing from our file, with lambda 0.46% lower; the row keeps 5.970, a correct reading whose columns
-  agree, while the printed k_s+ of the 5.987 line contradicts its other columns. Both are far inside the 2% limit.
+- Known data errors, rows unchanged (coordinator, 2026-12-22). (a) Rough pipe r/k 15: the scan prints log Re 6.008 where
+  the row uses 6.006 (Re 0.46% low, lambda unchanged). (b) Rough pipe r/k 126, **a declared exception to the selection
+  rule** (the largest-Re fully rough point of each r/k): the rule picks log Re 5.987, a point missing from our file, with
+  lambda 0.46% lower. The row keeps 5.970, a correct reading whose columns agree; the printed k_s+ of the 5.987 line
+  contradicts its other columns. A verdict on r/k 126 that a 0.46% lower centre would flip is reported as undecided.
+- Every count of passed rows published for the second edition stands beside the same count under the first edition.
+- **Text at the top of every table of results on these rows** (second edition). The scorer's file is unchanged, and where
+  it prints 69 of 108 floor limits and 25 centres with no second route, this text holds instead and stands directly above
+  the tables:
+
+  > Second edition. 67 of the 106 scored wall-bounded limits are the chosen floor, not a measured uncertainty; 20 of the
+  > 106 scored centres have no second route. These replace the figures 69 of 108 and 25 printed below. Limits not
+  > confirmed: curved channel convex R 3, 10, 20 and 40.5; rotating pipe N 4; supersonic CH15A; rough pipe r/k 30.6 and
+  > 60; all six transitional rows. A verdict on rough pipe r/k 126 that a 0.46% lower centre would flip is undecided.
 - Neither the rows nor the bands were set blind (section 9).
 - Couette-Poiseuille KKH CP2: its two walls are not independent tests. A rule that obeys the force balance passes both
   only if its fixed wall lands between 0 and +0.91%.
@@ -488,7 +499,8 @@ Every table of results on these rows repeats the ones that apply.
 - Superpipe 18f and 21f (±5.5%) separate models poorly, and their independent evidence lies on the low side only.
 - Open channel at Re_τ 3009 and 6010: 0.3% is probably too tight, because independent simulations of this flow at lower
   Re_τ differ from this source by 0.5 to 1.2%.
-- 22 centres have no second route and 13 more are checked only indirectly (section 11 item 5).
+- 20 of the 106 scored centres have no second route and 13 more are checked only indirectly (section 11 item 5, which
+  counts all 108 rows of `rows.json`).
 - Results may be called "converged 1-D scores on the wall-bounded 1-D rows". They are not
   comparable with SU2 or v7 scores.
 - **Free shear.** A pass means "inside the scatter of measured spreading rates", not accuracy and not prediction: these are
