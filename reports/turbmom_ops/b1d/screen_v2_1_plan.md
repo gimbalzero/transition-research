@@ -37,6 +37,10 @@ in `ideas/v2_foundation.md` section 6 and the additions made at e467932. Screen-
 | L3 fails | the reading of why u_theta u_z is small (section 3) is wrong. L2 stands by itself |
 | any line undecided | reported as undecided. Not a pass |
 
+**If L2 fails from too much stress, the published weakening of the loss under rotation is not a rescue** (fixed before the run). It makes every eddy live longer. That adds
+stress from the amplified eddies and takes stress per unit energy from the long-lived, oscillating ones (`ideas/v2_nonlinear_part.md`, section 2b). The net sign is not known, so it may not be
+cited as the cure. It could only return as a derivation of its own, judged before any comparison.
+
 **Expected, written before the run:** L3 more likely than not to hold. L1 about one in three. L2 about one in four, failing first at N = 2 and 4. All three about one in eight.
 
 **Count for M:** 15 (three quantities, five N). The A = 0 control adds S-RDT's flow again with converged numbers: 5.
