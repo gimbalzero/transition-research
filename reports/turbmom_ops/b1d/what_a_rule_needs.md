@@ -10,9 +10,9 @@ Grades: **X** exact, **M** measured, **O** our reading.
 2. **In that class two measured facts and one reading of ours can't be had together:** plain shear, turbulence at R = -1, and (the reading) how much of its source the pressure cancels in the pipe. With the first two, the pressure cancels at most **0.28** of the pipe's source. With plain shear alone, less than **0.655**. About 1 is needed.
 3. **So refitting LRR, SSG or elliptic blending can't repair the rotating pipe.** The size of what is missing no longer depends on whose constants are used.
 4. **Letting P/eps fall with rotation doesn't rescue the pipe** (section 4). Two routes stay open for rotation: terms quadratic in the stress, and carrying more than the stress. Neither gives rolls.
-5. **What is known and what isn't:** that such models have a closed-form window is published (1989, 1991), and our formula returns the published ends to four digits. Eliminating the constants with measured plain shear, and the pipe bound, were not found. Two likely sources are unread.
+5. **What is known and what isn't:** that such models have a closed-form window is published (1989, 1991), and our formula returns the published ends to four digits. Eliminating the constants with measured plain shear, and the pipe bound, were not found. The likeliest source for the pipe is unread: no open copy.
 6. **By rows, supply across the layer is the largest single ingredient that has a form:** it decides 15 rows and is needed in up to 37 more (section 5). It is what transport equations do already, so it separates us from version 1, not from the standard models.
-7. **Recommendation: none of the rotation ideas as version 2; report the class limit,** after the two unread papers.
+7. **Recommendation: none of the rotation ideas as version 2; report the class limit.** The pipe part must not be called new before Speziale, Younis & Berger 2000 has been read.
 
 ## 1. What each idea broke
 
@@ -116,9 +116,16 @@ model's recorded window, -1.04 to +0.15, comes back exactly.
 | Statement | Status (prior-art check, 2026-12-22) |
 |---|---|
 | closed-form window for given constants | **known:** the same paper; Speziale, Sarkar & Gatski 1991, with SSG at -0.09 to 0.53 and LRR at -0.09 to 0.37 (*reported by the prior-art check, not read by me*) |
+| M for arbitrary constants of this class | **known:** Speziale, Abid & Blaisdell 1996 (ICASE report, read), eq. 23, for strain with rotation. Its numerator squared is our 4M² (checked by hand). The term quadratic in b is dropped there too, "since it is small" |
 | plain shear fixes the window: constants eliminated for the measured state, one number left | not found |
-| T1 and T2 as limits on every refit | not found as stated |
-| T3, the pipe bound | not found, but **the likeliest source is unread:** Speziale, Younis & Berger 2000; also Speziale, Abid & Blaisdell 1996 |
+| T1: with exact symmetries no refit reaches R = -1 | **known for LRR's own constants** (the same report, p. 4: "premature restabilization" at Omega/S 0.38). As a limit on every refit: not found |
+| T2: limits without the symmetries | not found. The same page says that SSG chose C5 = 0.40, which puts the end at 0.53 |
+| T3, the pipe bound | **undecided.** Not in the 1996 report, which has no pipe. Speziale, Younis & Berger 2000 is **not read:** no open copy. Its abstract says that second-order closures describe the axial and the swirl velocity "fairly well", quadratic pressure models best. It gives no number for u_theta u_z. That sits uneasily with T3 and must be read |
+
+**What the 1996 report adds:**
+- *HOM14 (rotation twice the strain) is a known failure of all such models:* they lose the turbulence before that ratio, whereas exact linear theory is unstable at every finite ratio (p. 6). So condition 7 compares models that all fail in kind.
+- *Shear with rotation:* linear theory is unstable for R between -1 and 0 (p. 8). The nonlinear range should be "somewhat broader" (p. 4). That supports condition 2 at the edge, and gives no support for +0.35.
+- *A warning for structure tensors:* the authors doubt that any one-point closure can agree with linear theory in all flows (p. 10).
 
 **Scope.** T1 to T3 hold for constant g's, with only two dependences: g1\* on P/eps and g3\* on |b|. The published SSG passes R = -1 *inside* this class: it is in T2, not T1. SSG's extra return term quadratic in b is left out here, as in the elliptic model. Coefficients that depend on anything else are not covered.
 **Correction to an earlier number.** The routine behind the "0 of 579" scan can miss equilibria with large |b|. T1 replaces that scan and gives the same answer.
@@ -176,7 +183,7 @@ model's recorded window, -1.04 to +0.15, comes back exactly.
 ## 6. Recommendation
 **For rotation: none as version 2. Report the class limit.** For the 25 rows with unequal walls, wait for the supply page and the reference scores (section 5): that is where one ingredient carries the most rows.
 - T1 to T3 say what no refit can do, for a class in wide use, from plain-shear data alone. That is worth more than another failed candidate, and it costs no further screen.
-- **Before that:** read Speziale, Younis & Berger 2000 and Speziale, Abid & Blaisdell 1996. The window formula itself is known (section 3) and must be cited as such.
+- **Before T3 is called new:** Speziale, Younis & Berger 2000 must be read; it is on the wanted list. The window formula is known (section 3) and must be cited as such.
 - **If one route has to be kept alive:** the second transported quantity, as the published model and as a yardstick, not as ours. It is the only class that is both open and has a mechanism for the pipe.
 
 ## Limits
