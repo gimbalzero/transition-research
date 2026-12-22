@@ -17178,6 +17178,9 @@ All of revision 1's list, and C36 as said above. The row inputs k_s/h 0.105 and 
 ### 8. Unresolved
 The transition: six rows "cannot run", the first gap to work on next. The validity window. **The zero plane as an input:** δ is 0.03 to 0.13 k_s, 0.09 at k_s⁺ 100, so an error of 0.1 k_s in the plane equals the whole difference between the revisions.
 Data can't choose between them unless the plane is known better than that.
+**What the sources of the seven rows use** (`ideas/rough_zero_planes.md`, reading only): in Yang's channel the plane of τ_w and the origin of the log law are stated and lie 0.30 k_s apart, **so Ap is false
+there**; using one plane costs up to 0.18 in ΔU⁺. Nikuradse's diameter comes from the weight of water in the pipe, probably after coating (inferred), and his log-law origin isn't stated: up to about 5% in λ at R/k_s 15,
+0.5% at 252. Both are part of this entry's input uncertainty.
 
 ### 9. Check scripts
 `validation/turbmom_rough_origin.py`, `turbmom_rough_shortfall.py`, `turbmom_rough_two_codes.py`, `turbmom_rough_second.py`; tests `tests/test_b1d_rough.py`.
