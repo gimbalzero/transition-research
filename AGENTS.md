@@ -89,6 +89,9 @@ These keep the results believable. They bind every session, and speed is never a
 - The coordinator, judge and referee run on the current Opus; helper sessions and all other subagents on the current
   Sonnet. Any other use of Opus needs the owner's yes for that task. At most three helper sessions at once, paused
   ones included.
+- **Every session has its own machine** (owner, 2026-12-22): its own cores (4), memory and disk. Sessions do not slow each other down, so
+  independent jobs go to separate sessions, one job and one branch each, and start at once. Only what runs inside one session, its subagents
+  included, shares that machine: plan cores there. Sessions share no files; they exchange work through pushed branches.
 - Pass `create_session` the exact model ID, not the family name, and confirm `last_served_model` after the first turn.
   The Agent tool takes only family names, which can lag; work that must run on the current Sonnet then goes to a session.
 - Agents (`.claude/agents/`): `turbmom-judge`, `turbmom-referee`, `turbmom-discriminator` (designs the test that
