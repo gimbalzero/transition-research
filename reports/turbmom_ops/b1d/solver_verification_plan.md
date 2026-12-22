@@ -159,3 +159,10 @@ The two numbers are chosen before any run. The row's limit, the equations, limit
 `r = 0.05, 0.55, 0.65`; plane jet, round jet, plane wake with the k-omega limiter constant 7/8 replaced by 0.92 and by
 0.80 (a probe, never a result). Printed: statuses, grid changes, scaled residual and step, and whether a second march
 from the accepted state moves the answer (relative change only). S-A and SST on the rows must keep their values.
+
+### Manufactured sets with a better source (judge's finding; committed before it is run)
+With 64 points per control volume the source average is itself first order at a limiter switch. Re-run, k-omega "low",
+"high" and "partial" on all six forms, and SST "high": source averaged over 4096 points per volume;
+`n = 400 * 2^(i/4)`, `i = 0..8` (four per octave, 400 to 1600). Pass limits as committed: error below 1e-3 at
+`n = 800` and order `log2(e400/e800) >= 1.8`. Printed beside, as information: the least-squares order over the nine
+grids. The earlier logs and their failing lines are kept.
