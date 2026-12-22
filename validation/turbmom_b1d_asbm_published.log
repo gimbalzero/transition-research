@@ -1,0 +1,51 @@
+fig. 5.3, Re_tau 590, intensities (reading error 0.02)
+   u'   y+    100: report   1.710  code   1.703
+   w'   y+    100: report   1.290  code   1.288
+   v'   y+    100: report   1.075  code   1.075
+   -uv  y+    100: report   0.810  code   0.804
+   u'   y+    200: report   1.500  code   1.493
+   w'   y+    200: report   1.110  code   1.122
+   v'   y+    200: report   0.935  code   0.934
+   -uv  y+    200: report   0.630  code   0.647
+   u'   y+    300: report   1.300  code   1.295
+   w'   y+    300: report   0.995  code   0.989
+   v'   y+    300: report   0.828  code   0.824
+   -uv  y+    300: report   0.475  code   0.483
+   u'   y+    400: report   1.090  code   1.085
+   w'   y+    400: report   0.892  code   0.886
+   v'   y+    400: report   0.758  code   0.748
+   -uv  y+    400: report   0.310  code   0.317
+   largest difference 0.017
+   peaks: u' 2.831 (report 2.82)  v' 1.123 (report 1.13)  w' 1.355 (report 1.38)  -uv 0.860 (report 0.86)
+fig. 5.4(a), Re_tau 385, normalised stresses (reading error 0.01)
+   r11  y+    100: report   0.504  code   0.507
+   r22  y+    100: report   0.205  code   0.202
+   r33  y+    100: report   0.292  code   0.290
+   r12  y+    100: report  -0.142  code  -0.141
+   r11  y+    200: report   0.496  code   0.497
+   r22  y+    200: report   0.208  code   0.206
+   r33  y+    200: report   0.298  code   0.296
+   r12  y+    200: report  -0.140  code  -0.142
+   r11  y+    306: report   0.429  code   0.420
+   r22  y+    306: report   0.244  code   0.251
+   r33  y+    306: report   0.326  code   0.330
+   r12  y+    306: report  -0.100  code  -0.094
+   largest difference 0.009
+fig. 5.2, mean velocity, ASBM curve (reading error 0.25)
+   y+    30: report  13.20  code  13.06
+   y+   100: report  16.50  code  16.46
+   y+  1000: report  23.20  code  22.67
+   y+  2990: report  25.40  code  24.90
+figs. 5.11, 5.12, spanwise rotation (Ro = 2 Om h/U_b): u_tau/u_tau0 of the two walls, Re_b = U_b h/nu
+   reading errors 0.015 and 100
+   Re_tau 180 Ro 0.11: unstable report 1.110 code 1.115; stable report 0.870 code 0.870; Re_b report 2900 code 2896
+   Re_tau 180 Ro 0.22: unstable report 1.185 code 1.188; stable report 0.770 code 0.768; Re_b report 3250 code 3234
+   Re_tau 180 Ro 0.43: unstable report 1.215 code 1.217; stable report 0.720 code 0.720; Re_b report 3540 code 3535
+   Re_tau 180 Ro 0.77: unstable report 1.190 code 1.200; stable report 0.750 code 0.749; Re_b report 3950 code 3984
+   Re_tau 360 Ro 0.22: unstable report 1.150 code 1.154; stable report 0.820 code 0.817; Re_b report 7000 code 6941
+   largest difference: u_tau 0.010, Re_b 59
+the readings of the page, one at a time replaced by the literal text (channel 590; u' peak, U+ at y+ 100,
+U+ centre); report: 2.82, 16.5, about 20.6
+   page                                 2.832   16.45   20.48
+   alpha_k without the factor 2 (R3)    2.916   15.13   18.13
+   F = Ce (3 fd) (R4)                   2.792   16.58   20.17

@@ -1,0 +1,62 @@
+1. laminar: largest |u - exact| / max|exact| (limit 1e-4)
+   channel             n 50: 1.78e-16  n 100: 1.78e-16  n 200: 1.78e-16  G 1
+   open_channel        n 50: 1.48e-16  n 100: 1.48e-16  n 200: 1.48e-16  G 0.0150002
+   pipe                n 50: 2.22e-16  n 100: 1.11e-16  n 200: 1.11e-16  G 0.0800012
+   annulus_axial       n 50: 5.27e-05  n 100: 1.32e-05  n 200: 3.30e-06  G 0.039104
+   couette             n 50: 1.59e-30  n 100: 7.73e-29  n 200: 2.17e-19  G 0
+   cp_kkh              n 50: 1.42e-16  n 100: 1.42e-16  n 200: 1.42e-16  G 0.01
+   cp_cpqs             n 50: 1.90e-16  n 100: 1.90e-16  n 200: 1.90e-16  G 0.012
+   cp_corenflos        n 50: 1.64e-16  n 100: 1.64e-16  n 200: 3.29e-16  G 0.0375019
+   cp_cheng            n 50: 1.64e-14  n 100: 8.48e-14  n 200: 8.21e-14  G 0.00424055
+   rotating_channel    n 50: 1.48e-16  n 100: 2.96e-16  n 200: 1.48e-16  G 0.0150008
+   curved_channel      n 50: 2.34e-05  n 100: 5.84e-06  n 200: 1.46e-06  G 0.160679
+   injection           n 50: 5.60e-04  n 100: 1.41e-04  n 200: 3.51e-05  G 0.0372229
+   curved_lo  eta_m from 0.030 to 0.842
+   curved_hi  eta_m from 3.678 to 4.905
+   curved     eta_m from 1.096 to 2.745
+2. manufactured solutions of the whole system (errors relative to the field's largest value, w2 local)
+   planar, no rotation    n   50 converged True  err u 6.387e-04  k 3.121e-03  w2 1.861e-03
+   planar, no rotation    n  100 converged True  err u 1.594e-04  k 7.877e-04  w2 4.751e-04
+   planar, no rotation    n  200 converged True  err u 3.982e-05  k 1.971e-04  w2 1.189e-04
+   planar, no rotation    n  400 converged True  err u 9.955e-06  k 4.932e-05  w2 2.966e-05
+   planar, no rotation    observed order (last pair): u 2.00  k 2.00  w2 2.00
+   planar, 0<eta_f<1      n   50 converged True  err u 6.571e-04  k 3.617e-03  w2 8.155e-03
+   planar, 0<eta_f<1      n  100 converged True  err u 1.644e-04  k 9.112e-04  w2 2.062e-03
+   planar, 0<eta_f<1      n  200 converged True  err u 4.107e-05  k 2.280e-04  w2 5.164e-04
+   planar, 0<eta_f<1      n  400 converged True  err u 1.027e-05  k 5.706e-05  w2 1.291e-04
+   planar, 0<eta_f<1      observed order (last pair): u 2.00  k 2.00  w2 2.00
+   planar, eta_f<0        n   50 converged True  err u 7.643e-04  k 2.107e-03  w2 1.015e-02
+   planar, eta_f<0        n  100 converged True  err u 1.907e-04  k 5.357e-04  w2 2.538e-03
+   planar, eta_f<0        n  200 converged True  err u 4.766e-05  k 1.341e-04  w2 6.348e-04
+   planar, eta_f<0        n  400 converged True  err u 1.191e-05  k 3.352e-05  w2 1.588e-04
+   planar, eta_f<0        observed order (last pair): u 2.00  k 2.00  w2 2.00
+   planar, eta_f>1        n   50 converged True  err u 9.871e-04  k 1.463e-03  w2 1.190e-02
+   planar, eta_f>1        n  100 converged True  err u 2.470e-04  k 3.699e-04  w2 2.977e-03
+   planar, eta_f>1        n  200 converged True  err u 6.169e-05  k 9.261e-05  w2 7.448e-04
+   planar, eta_f>1        n  400 converged True  err u 1.542e-05  k 2.317e-05  w2 1.863e-04
+   planar, eta_f>1        observed order (last pair): u 2.00  k 2.00  w2 2.00
+   annulus (r)            n   50 converged True  err u 8.314e-04  k 3.201e-03  w2 2.513e-03
+   annulus (r)            n  100 converged True  err u 2.071e-04  k 8.063e-04  w2 6.331e-04
+   annulus (r)            n  200 converged True  err u 5.172e-05  k 2.018e-04  w2 1.581e-04
+   annulus (r)            n  400 converged True  err u 1.293e-05  k 5.047e-05  w2 3.941e-05
+   annulus (r)            observed order (last pair): u 2.00  k 2.00  w2 2.00
+   curved, eta_m<1        n   50 converged True  err u 9.676e-04  k 4.694e-03  w2 1.733e-02
+   curved, eta_m<1        n  100 converged True  err u 2.430e-04  k 1.182e-03  w2 4.379e-03
+   curved, eta_m<1        n  200 converged True  err u 6.078e-05  k 2.958e-04  w2 1.098e-03
+   curved, eta_m<1        n  400 converged True  err u 1.520e-05  k 7.402e-05  w2 2.746e-04
+   curved, eta_m<1        observed order (last pair): u 2.00  k 2.00  w2 2.00
+   curved, eta_m>1, r>1   n   50 converged True  err u 1.512e-04  k 2.121e-03  w2 4.861e-02
+   curved, eta_m>1, r>1   n  100 converged True  err u 3.776e-05  k 5.283e-04  w2 1.226e-02
+   curved, eta_m>1, r>1   n  200 converged True  err u 9.439e-06  k 1.321e-04  w2 3.074e-03
+   curved, eta_m>1, r>1   n  400 converged True  err u 2.360e-06  k 3.303e-05  w2 7.689e-04
+   curved, eta_m>1, r>1   observed order (last pair): u 2.00  k 2.00  w2 2.00
+   curved, r crosses 1    n   50 converged True  err u 7.352e-04  k 4.815e-03  w2 1.156e-01
+   curved, r crosses 1    n  100 converged True  err u 1.243e-03  k 1.543e-03  w2 2.553e-02
+   curved, r crosses 1    n  200 converged True  err u 1.622e-03  k 1.368e-03  w2 2.450e-02
+   curved, r crosses 1    n  400 converged True  err u 1.266e-03  k 9.975e-04  w2 1.907e-02
+   curved, r crosses 1    observed order (last pair): u 0.36  k 0.46  w2 0.36
+   pipe (r)               n   50 converged True  err u 1.394e-02  k 7.660e-03  w2 2.096e-02
+   pipe (r)               n  100 converged True  err u 3.497e-03  k 1.815e-03  w2 4.946e-03
+   pipe (r)               n  200 converged True  err u 8.462e-04  k 4.248e-04  w2 1.152e-03
+   pipe (r)               n  400 converged True  err u 1.958e-04  k 9.647e-05  w2 2.586e-04
+   pipe (r)               observed order (last pair): u 2.11  k 2.14  w2 2.16

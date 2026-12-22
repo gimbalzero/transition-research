@@ -134,6 +134,9 @@ report's figures (`validation/turbmom_b1d_asbm_published.log`), which tests R1-R
 **A property of the model, not a choice.** Where wall blocking is non-zero, the blocked `a22` differs from `a11` at zero
 shear, and `gamma ~ sqrt(|shear|)`. So `R_xy ~ sign(shear) sqrt(|shear|)` at a point where the mean shear changes sign:
 the effective viscosity is unbounded there (Couette-Poiseuille, rotating, curved flows). The stress stays continuous.
+A second such point is `r = 1` (eq. 3.22, `sqrt|1 - r|`): parallel flows have `r <= 1`, but in curved flow `r` can cross 1
+inside the layer, and the solution has a kink there. A manufactured solution that crosses it converges at order below
+one; those that don't converge at order 2.
 
 ### 3.1 Reduction to one strain plane (conventions for both codes)
 Axes: `x1` along the flow (`x`, or `theta` in the curved channel), `x2` across the layer (`y` or `r`), `x3 = x1 x x2`.
@@ -194,6 +197,21 @@ Both codes use [`asbm_cases.json`](asbm_cases.json). Numerics of the first code,
 grid is reached by doubling from 100 intervals (it does not converge from the start itself); the velocity update is
 halved or quartered when the full step cycles; `w2` at a wall comes from extrapolating `ln(sqrt(k)/d)` to the wall.
 On the stable side of a strongly rotating channel the values converge at about first order in the grid.
+
+### 6.1 State of the checks (first code, `src/turbmom/b1d_asbm.py`)
+
+| Check | Result | Log |
+|---|---|---|
+| Laminar exact solutions, 12 flow types | within 1e-4 at 200 intervals, all | `validation/turbmom_b1d_asbm_checks.log` |
+| Manufactured solutions: planar (4 regimes of `eta_f`), annulus, curved (both sides of `eta_m = 1`), pipe | observed order 2.00 (pipe 2.1) | same |
+| Report's figs. 5.3, 5.4(a) (channel 590, 385) | within 0.017 (intensities) and 0.009 (`r_ij`): the reading error | `validation/turbmom_b1d_asbm_published.log` |
+| Report's figs. 5.11, 5.12 (spanwise rotation, five cases) | `u_tau` within 0.010, `Re_b` within 59: the reading error | same |
+| Report's fig. 5.2 | `Re_tau` 590: agrees. **`Re_tau` 3000: not reproduced**, `U+` 0.5 low (two reading errors) at `y+` 1000 and at the centre; grid and stretching don't move it (22.765 bulk); cause not found | same |
+| Two starts, 12 off-row cases at 200 intervals | converge, equal | by the second code's job |
+| Grid pairs by SPEC section 4; second code | **not done yet** | |
+
+The rotating channel's stable wall converges at about first order (off-row `Re_b` 20000, `Ro` 0.6: `Re_tau` 487.3,
+484.8, 483.4, 482.5 on 200 to 1600 intervals), so SPEC's 0.1% pair test may need 6400 intervals or more on such rows.
 
 ## 7. Honesty
 
