@@ -1,4 +1,4 @@
-B1D solver (first) against the second code; diff in units of 0.1 % (pass <= 1.000)
+B1D solver (first) against the second code; diff in units of 0.1 % (pass <= 1.000); second code @f: start f of its list [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_second.py sha256:3458d9c868e80f053cc07416afd8e942acab2c8363b6ae57958f53cc9db0b823]
 channel                              sa   Ub_plus         first       18.993 second       18.994 diff     0.03 PASS
 channel                              kw   Ub_plus         first       18.989 second       18.989 diff     0.02 PASS
 channel                              sst  Ub_plus         first       18.677 second       18.678 diff     0.02 PASS
@@ -53,10 +53,10 @@ rotating_channel                     sst  Retau_stable    first       1018.8 sec
 rotating_pipe                        sa   lambda          first     0.021395 second     0.021394 diff     0.06 PASS
 rotating_pipe                        kw   lambda          first     0.020998 second     0.020997 diff     0.04 PASS
 rotating_pipe                        sst  lambda          first     0.021665 second     0.021664 diff     0.03 PASS
-curved_channel                       sa   Cf_convex       first    0.0055765 second    0.0055762 diff     0.04 PASS
-curved_channel                       sa   Cf_concave      first    0.0053631 second    0.0053629 diff     0.04 PASS
-curved_channel                       kw   Cf_convex       first    0.0049413 second    0.0049412 diff     0.02 PASS
-curved_channel                       kw   Cf_concave      first    0.0059018 second    0.0059017 diff     0.02 PASS
+curved_channel                       sa   Cf_convex       first    0.0055715 second    0.0055713 diff     0.04 PASS
+curved_channel                       sa   Cf_concave      first    0.0053582 second    0.0053581 diff     0.04 PASS
+curved_channel                       kw   Cf_convex       first    0.0049314 second    0.0049313 diff     0.02 PASS
+curved_channel                       kw   Cf_concave      first    0.0058899 second    0.0058898 diff     0.02 PASS
 curved_channel                       sst  not settled (first and second code)
 injection                            sa   Cf_blown        first    0.0058893 second    0.0058892 diff     0.02 PASS
 injection                            sa   Cf_suction      first     0.010487 second     0.010486 diff     0.06 PASS
@@ -82,13 +82,13 @@ sink                                 kw   Re_theta        first       605.57 sec
 sink                                 kw   H               first       1.4052 second       1.4052 diff     0.01 PASS
 sink                                 sst  Re_theta        first       574.62 second       574.61 diff     0.02 PASS
 sink                                 sst  H               first       1.4376 second       1.4376 diff     0.02 PASS
-rotating_channel (inertial side)     sa   Retau_unstable  first       1117.4 second       1117.4 diff     0.02 PASS
-rotating_channel (inertial side)     sa   Retau_stable    first       1214.5 second       1214.5 diff     0.02 PASS
-rotating_channel (inertial side)     kw   Retau_unstable  first       1002.4 second       1002.4 diff     0.05 PASS
-rotating_channel (inertial side)     kw   Retau_stable    first       1002.4 second       1002.4 diff     0.05 PASS
-rotating_channel (inertial side)     sst  Retau_unstable  first       1504.2 second       1504.2 diff     0.02 PASS
-rotating_channel (inertial side)     sst  Retau_stable    first       1568.5 second       1568.4 diff     0.03 PASS
-rotating_pipe (inertial side)        sa   lambda          first     0.027932 second     0.027931 diff     0.02 PASS
-rotating_pipe (inertial side)        kw   lambda          first     0.020998 second     0.020997 diff     0.04 PASS
-rotating_pipe (inertial side)        sst  lambda          first     0.042705 second     0.042703 diff     0.04 PASS
-outputs passed 91, failed 0; case-model pairs not settled 1
+rotating_channel_inertial_side       sa   Retau_unstable  first       1117.4 second       1117.4 diff     0.02 PASS
+rotating_channel_inertial_side       sa   Retau_stable    first       1214.5 second       1214.5 diff     0.02 PASS
+rotating_channel_inertial_side       kw   Retau_unstable  first       1002.4 second       1002.4 diff     0.05 PASS
+rotating_channel_inertial_side       kw   Retau_stable    first       1002.4 second       1002.4 diff     0.05 PASS
+rotating_channel_inertial_side       sst  Retau_unstable  first       1504.2 second       1504.2 diff     0.02 PASS
+rotating_channel_inertial_side       sst  Retau_stable    first       1568.5 second       1568.4 diff     0.03 PASS
+rotating_pipe_inertial_side          sa   lambda          first     0.027932 second     0.027931 diff     0.02 PASS
+rotating_pipe_inertial_side          kw   lambda          first     0.020998 second     0.020997 diff     0.04 PASS
+rotating_pipe_inertial_side          sst  lambda          first     0.042705 second     0.042703 diff     0.04 PASS
+failed: 0
