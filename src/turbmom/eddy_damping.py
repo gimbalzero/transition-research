@@ -15,34 +15,52 @@ eddy=False returns turbmom.b1d_v1.length itself.  Nothing that is scored imports
 """
 from __future__ import annotations
 
+import contextlib
 import math
 
 import numpy as np
 
 from . import b1d_v1 as V
 
+_V1_LENGTH = V.length
+EDGE = 1.0                                  # the damping exponent at which an eddy lives on its own (chosen, section 8)
+
 
 def driver_height(d, dplus, that):
     """y_e in the units of d.  d rises from the wall."""
     x = dplus * np.sqrt(that)
+    want = EDGE * V.A
     top = int(np.argmax(x))
-    if x[top] <= V.A:
+    if x[top] <= want:
         return float(d[top])
-    i = int(np.argmax(x > V.A))
-    return float(d[i - 1] + (V.A - x[i - 1]) / (x[i] - x[i - 1]) * (d[i] - d[i - 1]))
+    i = int(np.argmax(x > want))
+    return float(d[i - 1] + (want - x[i - 1]) / (x[i] - x[i - 1]) * (d[i] - d[i - 1]))
 
 
 def length(d, dplus, that, ratio=1.0, eddy=False):
     """eddy: False (version 1), True or "eddy", or "driver"."""
     if not eddy:
-        return V.length(d, dplus, that, ratio)
+        return _V1_LENGTH(d, dplus, that, ratio)
     if eddy == "driver":
         at = np.maximum(d, driver_height(d, dplus, that))
         ratio = ratio if np.isscalar(ratio) else np.interp(at, d, ratio)
-        return V.length(d, dplus, np.interp(at, d, that), ratio)
+        return _V1_LENGTH(d, dplus, np.interp(at, d, that), ratio)
     t = np.asarray(that, float)
     size = ratio**V.Q * np.minimum(t**V.P, 1.0)                     # l0 / (kappa d)
     return -np.expm1(-dplus * size * t**V.DAMP_EXP / V.A) * V.KAPPA * d * size
+
+
+@contextlib.contextmanager
+def rule(form, A=None, edge=1.0):
+    """run version 1's own wall solvers with this length and this A, for screens only.  Everything is put back at the end."""
+    global EDGE
+    kept = V.length, V.A, EDGE
+    V.length = lambda d, dplus, that, ratio=1.0, damp_that=None: length(d, dplus, that, ratio, form)
+    V.A, EDGE = kept[1] if A is None else A, edge
+    try:
+        yield
+    finally:
+        V.length, V.A, EDGE = kept
 
 
 def linear_stress(Re_tau, n, pipe=False, eddy=False):

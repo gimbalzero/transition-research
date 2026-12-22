@@ -40,3 +40,18 @@ def test_wall_law():
     y = np.r_[0.0, d, np.linspace(0.001, 1, 2000)]
     l = E.length(y, 150 * y, 1 - y, 1.0, "driver")
     assert abs(l[2] / l[1] - 4) < 0.01
+
+
+def test_rule_changes_the_solvers_and_puts_everything_back():
+    kept = V.length, V.A
+    case = dict(flow="annulus_axial", alpha=0.3, R_b=20000.0)
+    before = V._annular(case, 400, 1, 1e-8, None, 0.06)[0]
+    with E.rule(False):
+        same = V._annular(case, 400, 1, 1e-8, None, 0.06)[0]
+    with E.rule("driver"):
+        moved = V._annular(case, 400, 1, 1e-8, None, 0.06)[0]
+        channel = V._channel(dict(Re_tau=150.0), 400, 1, 1e-9, None)[0]["Ub_plus"]
+    assert (V.length, V.A, E.EDGE) == (*kept, 1.0)
+    assert same == before
+    assert all(moved[k] < before[k] for k in before)
+    assert channel == E.linear_stress(150.0, 400, eddy="driver")[3]

@@ -256,3 +256,17 @@ read its sources myself. It covers the form of section 3, not that of section 8.
 | Wall with zero stress | the foot takes the stress at y_e, so the length there stays defined; not solved |
 
 A refit of A (section 10, option a) would be **a new fit**, not version 1's constants.
+
+## 15. S-DAMP-4: one refit of A, then untouched flows (written before the fit)
+
+Coordinator's decision 2026-12-22: option a, once. [Script](../b1d/screens/low_re_refit.py): objective, all limits and the untouched flows are in its
+header, committed before the fit. **If any line misses, the driving-eddy form is finished: no fourth variant, no second fit.**
+
+- **Why a fit.** A was fitted inside another damping, so its value has no meaning in this form. The refit is forced by the change of form.
+  It also removes an offset I had already seen; that is a reason to distrust a good result on the seen flows.
+- **The value 1 for the edge was chosen after the data were seen.** The script shows 0.8 and 1.25 beside it, to show sensitivity and never to pick.
+- **Order:** this commit, fit, commit A, predict, commit predictions, open the data.
+- **Seen flows** (channel 109, 150, pipe 181, 361): a check, third attempt.
+- **Untouched by this work:** annuli with radius ratio 0.5 and 0.1 and a plane channel at half-gap Re_b 2450 and 3062 (Wang, Zhang & Zhao 2026), and a
+  plane channel at Re_τ 100 (Kuroda, Kasagi & Hirata). Only set-up was read. Results 40 and 87 ran version 1 on the annuli; I have not
+  opened them. The channel at 100 comes from the same laboratory as 109 and 150, so it is not an independent source.
