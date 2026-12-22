@@ -208,27 +208,33 @@ every turbulent SST-VRC row there carries it (stricter than the report's Ro 1.0)
 capped SST-VRC record is inspected before the rest start: `part --model sst_vrc --index 0 --run-rows --out DIR`, then
 `start` with the same `--out` (a written part is not solved again).
 
-## 10. A breakdown in the F3 run, and the matrix guard (for the judge; not yet used on a row)
+## 10. Two breakdowns in the F3 run, and the matrix guard
 
-**What happened** (launch at 214ddad). Part `sst_vrc 005` (rotating channel, Ro 2.7, both sides) ended with SuperLU's
-`failed to factorize matrix`, after overflow and invalid-value warnings while the matrix was built. No record was
-written and the run list holds the `failed` event. From its saved solves: start 1 finished all grids, start 10 broke
-off on 1600 intervals. SPEC section 4 step 3 says a grid whose solve fails gives no accepted pair and the next grid is
-tried; the uncaught error stopped that. The two rows read "not finished: singular matrix on 1600 intervals, start 10;
-finer grids not tried" and count neither as passed nor as the model's failure.
+**What happened** (launch at 214ddad). Two parts ended with SuperLU's `failed to factorize matrix`, after overflow and
+invalid-value warnings. Neither wrote a record; the run list keeps both `failed` events. From their saved solves:
+
+| part | rows (both sides) | broke off at | not tried |
+|---|---|---|---|
+| `sst_vrc 005` | rotating channel, Ro 2.7 | start 10, 1600 intervals | finer grids |
+| `sst_vrc 013` | curved channel, R3 | start 1, 6400 intervals | finer grids, and start 10 |
+
+SPEC section 4 step 3 says a grid whose solve fails gives no accepted pair and the next grid is tried; the uncaught
+error stopped that.
 
 **The guard** (`b1d_rc.guarded_splu`, in place only inside `corrected()`; `b1d.py` is unchanged). A matrix with a
 non-finite entry is not handed to SuperLU, and SuperLU's factorisation error is caught; both are raised as a singular
 matrix, which the frozen solver already treats as a failed iteration (Newton: not converged; march: shorter step;
-Newton correction: inf). Any other error is passed on.
+Newton correction: inf). Any other error is passed on. Tests: `tests/test_turbmom_b1d_rc.py`; off-row identity against
+the launch commit: `validation/turbmom_b1d_rc_guard.py` and its log (six stand-in runs identical; the guard fired in
+none of them, so its firing path is tested by the unit tests only).
 
-**What it can change.** Nothing where no matrix has a non-finite entry and SuperLU raises no factorisation error. Where
-a matrix has a non-finite entry, the earlier code left the outcome to SuperLU; other parts of the same run may have
-passed through such a matrix (they too printed overflow warnings) and their records were made without the guard.
-Tests: `tests/test_turbmom_b1d_rc.py`. Off-row identity against the launch commit:
-`validation/turbmom_b1d_rc_guard.py` and its log (six stand-in runs identical; the guard fired in none of them, so its
-firing path is tested by the unit tests only). The single part may be repeated only at a new hash the judge has
-cleared, with the first event kept in the run list.
+**Every other part was solved without the guard** and is labelled so. Results with and without it are bit-identical
+only where no matrix has a non-finite entry. The judge's test: SuperLU raised on a matrix with a NaN but returned a
+finite answer for one with an infinite entry, so a solve at 214ddad could have stepped through such a matrix, and its
+Newton-correction check could look small.
+
+**The repeat** (judge: frozen with limits, at 723cddba): `sst_vrc 005` and `013` once each, whole, the failed events
+kept, the outcome printed whatever it is.
 
 ## 11. Equation residual of converged solves, off the rows
 

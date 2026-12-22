@@ -26,6 +26,22 @@ COLUMNS = ("sa_rc", "sst_vrc")
 CAPPED = "not converged to 3200 intervals; SPEC's 25600 not tried"
 
 
+LAUNCH = "214ddad"
+SECOND = ("off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the "
+          "correction")
+
+
+def guard_labels(run):
+    """{(row_id, model): label}: whether the record was solved with the matrix guard (baseline_rc.md section 10)."""
+    out = {}
+    for path in sorted((Path(run) / "side_records").glob("*.json")):
+        d = json.loads(path.read_text(encoding="utf-8"))
+        old = d["provenance"]["commit"].startswith(LAUNCH)
+        for rid in d["rows"]:
+            out[rid, d["model"]] = "solved without the guard" if old else "solved with the matrix guard"
+    return out
+
+
 def records(run):
     """{(row_id, model): (row record, grid cap)}."""
     out = {}
@@ -85,7 +101,7 @@ def cell(x):
 
 def main(run, sa_file, sst_file):
     rows = {i: r for i, r in S.load_rows().items() if r["family"] == "F3"}
-    got, off = records(run), broken(run)
+    got, off, guard = records(run), broken(run), guard_labels(run)
     missing = [(i, m) for i in rows for m in COLUMNS if (i, m) not in got and (i, m) not in off]
     base = {"sa_rc": ("S-A", published(sa_file, "S-A")), "sst_vrc": ("SST", published(sst_file, "SST"))}
     counts = {m: {} for m in COLUMNS}
@@ -113,11 +129,14 @@ def main(run, sa_file, sst_file):
             status, value, error, shown = judged(rid, row, rec, cap)
             counts[model][status] = counts[model].get(status, 0) + 1
             labels = list(rec["notes"])
+            labels.append(guard[rid, model])
             if (rid, model) in off:
                 labels.append(f"repeat; first attempt {off[rid, model]}")
             if status == CAPPED:
                 labels = [x for x in labels if x != CAPPED]
                 status_text = "**" + CAPPED + "**"
+                if row["flow"] == "rotating_channel":
+                    labels.append(SECOND)
             else:
                 status_text = status
             labels += [f"finer grids: {x}" for x in sorted({y for s in rec.get("finer_grids", {}).values()
