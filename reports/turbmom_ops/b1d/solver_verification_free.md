@@ -107,6 +107,9 @@ way and solve at 800 and 3200; r = 0.65 and 0.7 solve at 800, 1600 and 3200. At 
 **1600 does not converge from start 1; the finer grids decide in the scored run.** (In this verification run, at its
 limit of 2e-4, no accepted pair formed up to 25600.) No change to the stop test is proposed. Nothing was changed.
 
+**At the rows' limit of 1e-3** (`..._rowlimit.py` and log), r = 0.5 and 0.55 end turbulent from both starts with the
+pair 400/800; 1600 fails and is labelled "finer grid failed", 3200 solves; the status is unchanged by the label.
+
 r = 0.5, 0.55, 0.65 and 0.7 are **off the rows**. r = 0.6 **is a row**, and was solved in development.
 
 ## 2. Faults found in the first code, all numerical (no equation, limiter, start or tolerance changed)
