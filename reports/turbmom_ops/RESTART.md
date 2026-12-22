@@ -48,8 +48,8 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
     published structure-based model. The complete public version is built as a yardstick instead (yardstick table above).
   - **A, own stress transport: not built** ([page](ideas/v2_route_a.md), [judge](judge/v2_route_a.md)): no reason found why it would beat the published elliptic
     model, but one form was passed over (exact symmetry with a size-dependent pair). An algebraic screen of that form decides.
-  - **C, two points across the layer: next derivation.** The forcing is solved once from the plain channel's momentum balance, then frozen and
-    used unchanged on Couette and rotation. Paper first (`ideas/v2_route_c.md`), then the judge.
+  - **C, linear response across the layer: not run** ([judge](judge/v2_route_c_gate.md)): the mean flow gives nothing to the rolls' own
+    motion, so it can't say why Couette has stronger rolls. What moving walls need is a source for the rolls; next page.
   - Fallback, not plan: a report on which rows this class of rule cannot reach.
 - The 13 rough rows have no form in any route; separate line D90 ([page](ideas/rough_wall.md)).
 - What is ruled out for good: [requirements.md](requirements.md) and the [ledger](discriminator/assumptions.md).
