@@ -85,7 +85,7 @@ def tag(root, *files):
     parts = [f"{f} sha256:{hashlib.sha256((root / f).read_bytes()).hexdigest()}" for f in files]
     if A.FREE_CODE in files:
         now = A.constants_of(root / A.WALL_CODE)
-        parts.append("b1d.py constants " + " ".join(f"{n}={now[n]!r}" for n in A.FREE_CONSTANTS))
+        parts.append("b1d constants " + " ".join(f"{n}={now[n]!r}" for n in A.FREE_CONSTANTS))
     return " [solver " + "; ".join(parts) + "]"
 
 
@@ -1175,7 +1175,7 @@ def test_a_free_log_is_tied_to_the_constants_not_to_the_hash_of_b1d(tmp_path):
     with pytest.raises(A.AdapterError, match="made with CB1=0.1355"):
         A.tagged(root, A.FREE_LOGS["exact"], *A.FREE_TAG)
     lines = (root / A.FREE_LOGS["exact"]).read_text().split("\n")
-    lines[0] = lines[0].split("; b1d.py constants")[0] + "]"
+    lines[0] = lines[0].split("; b1d constants")[0] + "]"
     (root / A.FREE_LOGS["exact"]).write_text("\n".join(lines))
     with pytest.raises(A.AdapterError, match="does not give the constants"):
         A.tagged(root, A.FREE_LOGS["exact"], *A.FREE_TAG)
