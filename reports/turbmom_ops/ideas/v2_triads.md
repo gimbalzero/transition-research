@@ -149,7 +149,7 @@ These are judgement, not calculation. The lower V1 values at R = -3/2 and 1/2 co
 ## 5. What a pass would and would not buy
 - **Would:** slow term, dissipation tensor and their split by direction and size in uniform shear at S k/eps 3 to 6 without a wall. That is the missing evidence for R6 and R7 in our range, and today it hangs on a closed paper. It would be model output, so a guide for thought, not data.
 - **Would not:** a rule for channels, pipes or curved walls. T2 has no form next to a wall, the cost there is that of LRA-T, and the A2' failure stays open.
-- **Recommendation:** run stage A if the judge finds the lines fair, because a failure closes a whole family for about 2 hours of computing. Do not start stage B or any walled version on the strength of stage A alone.
+- **Recommendation, changed the same day** (`v2_next.md`): do not run stage A now. Neither outcome would change what version 2 does at walls. It is worth its 2 hours only if the slow term in uniform shear becomes the question again. (First version: run it if the judge finds the lines fair.)
 
 ## 6. Not checked
 - EDQNM2 (Cambon & Jacquin 1989), Weinstock 2013, Bertoglio & Jeandel 1987 and Parpais & Bertoglio 1996 have not been read.
