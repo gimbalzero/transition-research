@@ -5,7 +5,8 @@
 Source: Ashton, N., Davis, J. & Brehm, C. (2019). *Assessment of the elliptic blending Reynolds stress model for a
 rotating turbulent pipe flow using new DNS data.* AIAA Paper 2019-2966, doi:10.2514/6.2019-2966. Read from the free
 copy at <https://par.nsf.gov/servlets/purl/10317510> (NSF Public Access Repository), 2026-12-22. The PDF is copyrighted
-and is not committed. The simulations are described in the paper's reference 21 (Davis et al.), not read.
+and is not committed ("Copyright (c) 2019 by the authors, published by AIAA with permission"; the copy states neither a
+reuse licence nor a prohibition). Only values read from its figures are here. The simulations are described in the paper's reference 21 (Davis et al.), not read.
 
 Simulations: fully developed rotating pipe, length 12.5 D, Re = U_b D / nu = 5300, 11700, 19000, N = 0, 0.5, 1, 3.
 Stated statistical or numerical uncertainty: none found.
