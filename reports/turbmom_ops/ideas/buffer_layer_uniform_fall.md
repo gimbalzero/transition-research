@@ -149,7 +149,9 @@ they suggest about 1.3 to 1.4. Let f be such that the pipe's fall at Re_τ equal
 the two. In the pipe half of dP/dx is the slope and half is τ/r, which is geometry. That f measures how a converging wall counts is one
 reading; it may as well be curvature, confinement or the core.
 
-**Judged UPHELD WITH LIMITS** (`judge/v2_low_re_audit.md`, last part). *The judge's MAY CLAIM sentence goes here word for word once it is on the coordinator's branch.*
+**Judged UPHELD WITH LIMITS** (`judge/v2_low_re_audit.md`, last part). What may be claimed, in the judge's words:
+
+> Near Re_tau 181 the near-wall mixing length falls more in a pipe than in a channel at equal stress, but less than if the pressure gradient alone set it; the fall matches a channel's at a Re_tau about 1.1 to 1.35 times lower, so the cross-section's geometry matters.
 
 **Outcome by the line: between** ([output](../b1d/screens/pipe_channel_factor_output.txt); script and ranges committed at 59269d1; two faults in reading files were then fixed before
 anything was printed). After the judge: **p⁺ alone is out; the stress slope alone is disfavoured, not cleanly out.**
@@ -168,6 +170,7 @@ The table is against channel 5200. With the boundary layer at 1272 as reference 
 - **The stress slope alone (f = 1) is disfavoured, not cleanly out.** Compared directly at 181, without f, eight of the judge's nine pairs differ by more than 0.047 (0.051 to 0.080);
   Pirozzoli against Bernardini doesn't (0.038). So it isn't one laboratory's result, but it is not shown by every pair.
 - **No constant f of 1.3 may be claimed.** The values at 181 lean on Iwamoto's channels; with the other channels scaled by Re_τ^−1.6 f is 1.13 to 1.30 (judge).
+- Nothing is claimed about f = 1 at Re_τ 361 and above.
 - **f does not name a cause.** Pipe and channel share more than the stress line, the zero-stress centre for one, and a converging wall changes more than p⁺.
 - A rule that uses slope **and** pressure gradient carries τ/r without saying so, and isn't excluded. None is proposed here.
 - *Pirozzoli 2021:* −uv is the file's own stress, and its Re_τ, 182.2, comes from a straight-line fit to the total stress. The file states 180.3, which gives f = 1.24.
