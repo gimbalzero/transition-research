@@ -9,13 +9,15 @@ Written before any row was solved for a score. Source: the judge's
 2. SST follows with the same solver and runner files. If the solver file changes in between, all three columns are solved
    again and the first run stays in the record as such.
 3. Held rows (SPEC section 4, step 3) are ruled by the judge from the blind file before `scores.md` is made.
+   A sink record with a failed check whose H and Re_θ are accepted on different grids is held too: there the solver can
+   lose an earlier ambient solve from the correction test (same report, finding 1).
 4. The headline of the two models is provisional: which families count may change when SST joins. It is labelled "wall flows
    only, two models".
 5. Nobody quotes a number from a record or a log before the published file exists.
 
 ## Tick list at launch
 
-- [ ] The judge has passed the final wall solver commit.
+- [x] The judge has passed the final wall solver commit: 39a2ce0, `b1d.py` 1c3d2128… ([report](../judge/b1d_solver_wall_final.md)).
 - [ ] All 25 wall logs carry the hashes of the final `b1d.py` and `b1d_rows_map.py` (and `b1d_second.py` where used), `read_logs`
       accepts them unedited, and the judge has read them.
 - [ ] `start` takes a model choice; the runner file is final for free shear too; its diff from 8071405 has been read by the judge.

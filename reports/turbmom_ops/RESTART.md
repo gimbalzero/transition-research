@@ -8,9 +8,8 @@ Last rewritten 2026-12-22.
 - **Benchmark definition: complete.** 119 scored rows are FROZEN WITH LIMITS (108 wall-bounded, 5 free shear, 6
   transitional roughness): [b1d/SPEC.md](b1d/SPEC.md), judge reports `judge/b1d_spec_draft4_gate.md` and
   `judge/b1d_f7_f5t_gate.md`. No model has been scored on it.
-- **Wall-flow solver: UPHELD WITH LIMITS** at e6c85f5 ([report](judge/b1d_solver_wall_diffcheck2.md)), branch `claude/b1d-solver-1d`. Answers identical to e624b66. Two changes come
-  before the logs are made on the final file: sink ambient solves missing from the held test, and the correction measured with
-  central differences. Rule: a wall row with a correction above 1e-5 is "held" until the judge has read it (SPEC section 4 step 3).
+- **Wall-flow solver: UPHELD WITH LIMITS, final file 39a2ce0** ([final check](judge/b1d_solver_wall_final.md)); any edit to `src/turbmom/b1d.py` reopens it. Its logs are being
+  made on that file. A wall row with a correction above 1e-5 is "held" until the judge has read it (SPEC section 4 step 3). Branch `claude/b1d-solver-1d`.
 - **Free-shear solver: UPHELD WITH LIMITS, final file 2ffc6a8b** ([final check](judge/b1d_solver_free_final.md)); any edit to `src/turbmom/b1d_free.py` reopens it. S-A and
   SST may be scored once the row runner is shown on r = 0.3 and `compare` agrees; k-ω after conditions B to E there. Its long logs are running. Branch `claude/b1d-solver-free`.
 - **First scored run** (S-A and k-ω on the wall flows): rules and tick list in [launch1.md](b1d/launch1.md). The row runner works end to end; the judge's
