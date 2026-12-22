@@ -139,6 +139,10 @@ def wall_part(root, model, index, rows, saved=None):
         out[rid] = dict(row_header(rows[rid]), solves=solved[rid])
         note = beside.get(rid, {})
         out[rid].update({k: note[k] for k in ("finer_grids", "gap_mean", "newton_correction") if k in note})
+        if isinstance(out[rid].get("newton_correction"), dict):     # the solver gives a non-finite one as inf
+            out[rid]["newton_correction"] = {n: float(v) if v is not None and math.isfinite(v) else
+                                             None if v is None else "inf"
+                                             for n, v in out[rid]["newton_correction"].items()}
         if row["flow"] == "curved_channel" and "gap_mean" not in note:       # the solver drops it silently
             out[rid]["gap_mean_failed"] = "the solver gave no value (no accepted grid, or that solve did not converge)"
         missing = missing_labels(row, out[rid])

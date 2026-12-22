@@ -706,6 +706,26 @@ def test_a_row_with_a_large_newton_correction_is_held(tmp_path, capsys):
     assert result["families"]["F4"]["S-A"]["score"] is None                  # neither pass nor fail
 
 
+def test_a_non_finite_correction_is_recorded_as_inf_and_held(tmp_path, monkeypatch):
+    row = ROWS[ANNULUS]
+
+    class Map:
+        cases = staticmethod(lambda path: [({}, [row])] if path == S.ROW_FILES[0] else [])
+
+        @staticmethod
+        def run_case(case, group, model, beside=None):
+            rec = complete(ANNULUS, record_row(ANNULUS))
+            beside[ANNULUS] = dict(finer_grids=rec["finer_grids"], newton_correction={"main": float("inf")})
+            return {ANNULUS: rec["solves"]}
+
+    monkeypatch.setattr(R, "load", lambda root, module: Map)
+    out = R.wall_part("x", "sa", 0, ROWS)
+    assert out[ANNULUS]["newton_correction"] == {"main": "inf"}
+    R.write(tmp_path / "r.json", out)                                               # a record can hold it
+    assert A.missing_labels(row, out[ANNULUS]) == ""
+    assert A.held_rows({(ANNULUS, "sa"): (out[ANNULUS], {})}) == {(ANNULUS, "sa"): {"main": float("inf")}}
+
+
 # ------------------------------------------------------------------------------- the real solvers, verification cases
 
 def has(root, name):

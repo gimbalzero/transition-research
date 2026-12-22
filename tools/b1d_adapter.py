@@ -413,7 +413,8 @@ def held_rows(records):
     out = {}
     for (rid, model), (r, _) in records.items():
         if model in MODELS:
-            high = {n: v for n, v in (r.get("newton_correction") or {}).items() if v > HELD_ABOVE}
+            given = {n: math.inf if v == "inf" else v for n, v in (r.get("newton_correction") or {}).items()}
+            high = {n: v for n, v in given.items() if v is not None and v > HELD_ABOVE}
             if high:
                 out[rid, model] = high
     return out
@@ -454,7 +455,7 @@ def missing_labels(row, record):
             value = given.get(name)
             if value is None and not solved:
                 continue
-            if not (isinstance(value, float) and 0 <= value < math.inf):
+            if value != "inf" and not (isinstance(value, float) and 0 <= value < math.inf):   # "inf": not finite, held
                 lacks.append(f"newton_correction of {name}")
         if row["flow"] == "curved_channel" and "gap_mean" not in record and "gap_mean_failed" not in record:
             lacks.append("gap_mean or gap_mean_failed")

@@ -87,7 +87,8 @@ run; a curved record with neither `gap_mean` nor `gap_mean_failed`; a free-shear
 status, or finer grids for an accepted start.
 
 **Held rows.** A wall record gives `newton_correction`, per solve the largest unclipped Newton correction of its
-converged solves; a missing value is refused. A row above 1e-5 (reference models) is **held**: neither pass nor fail
+converged solves (both starts, the accepted pair, tighter tolerance, doubled domain, sink ambient members, finer
+grids; non-finite is written "inf"; form agreed with the wall-solver session); a missing value is refused. A row above 1e-5 (reference models) is **held**: neither pass nor fail
 until the judge has read it. The frozen scorer has no such status, so the adapter leaves the row out of the answers (the
 tables show "not run" and withhold its family) and lists it as held in the `.beside.md`. For free shear the solver's own
 criterion applies: the runner refuses a "converged" solve whose scaled residual or Newton step does not meet it.
