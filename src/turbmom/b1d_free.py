@@ -5,7 +5,9 @@ section 4 ("Free shear").  No molecular viscosity.  Reads no reference value.
 
 Discretisation: uniform grid in eta, central diffusion, second-order upwind advection (the entrainment flow carries
 information towards the layer and the diffusivity is tiny at the edges), Newton with pseudo-time damping.
-Unknowns: f, F (F' = eta^m f; jets and mixing layers), ln k and ln w, or ln n for S-A; the wake eigenvalue S.
+Unknowns: f, F (F' = eta^m f; jets and mixing layers), k and w, or n for S-A; the wake eigenvalue S.
+Momentum of jets and wakes (Layer.balance): control-volume balances of (eta^m g f')' + (A f)' = 0 with the axis cell
+included, f(0) = 1, no condition at eta_e.
 """
 from __future__ import annotations
 
@@ -86,6 +88,29 @@ class Layer:
             out[0] = (m + 1) * 0.5 * (gam[0] + gam[1]) * 2 * (f[1] - f[0]) / h**2
         return out
 
+    def balance(self, f, F, S, nut):
+        """jets and wakes: (eta^m g f')' + (A f)' = 0, A = p F (jet) or S eta^(m+1) (wake), as control-volume balances
+        of nodes 0 .. N-1, the axis cell included (no flux through the axis).  A point value f(0) = 1 cannot replace
+        the axis balance: in r it leaves a momentum source on the axis free.  No condition is set on f at eta_e."""
+        x, h, m = self.x, self.h, self.m
+        xf = 0.5 * (x[1:] + x[:-1])
+        ff = np.empty_like(xf)
+        ff[:-1] = 1.5 * f[1:-1] - 0.5 * f[2:]                        # second order, taken from the outer side
+        ff[-1] = 0.5 * (f[-1] + f[-2])
+        if self.kind == "jet":                                        # F at the face, exact for f linear in the cell
+            x0, df = x[:-1], np.diff(f)
+            if m:
+                half = f[:-1] * (x0 * h / 2 + h * h / 8) + df / h * (x0 * h * h / 8 + h**3 / 24)
+            else:
+                half = f[:-1] * h / 2 + df * h / 8
+            A = self.p * (F[:-1] + half)
+        else:
+            A = S * xf ** (m + 1)
+        flux = (xf**m) * 0.5 * (nut[1:] + nut[:-1]) * np.diff(f) / h + A * ff
+        volume = x[:-1] ** m * h
+        volume[0] = (h / 2) ** (m + 1) / (m + 1)
+        return np.diff(np.r_[0.0, flux]) / volume
+
     # ---- eddy viscosity ---------------------------------------------------------------------------------------------
     def eddy(self, U, df):
         if self.frozen is not None:
@@ -120,8 +145,12 @@ class Layer:
         R = {}
         R["f"] = self.diffusion(nut, f) + a * self.upwind(f, a) + src_m
         lo, hi = self.edge_f
-        R["f"][-1] = hi - f[-1]
-        R["f"][0] = (lo - f[0]) if self.kind == "mixing" else (1.0 - f[0])
+        if self.kind == "mixing":
+            R["f"][-1] = hi - f[-1]
+            R["f"][0] = lo - f[0]
+        else:
+            # row 0: the normalisation; row i: the balance of node i - 1 (see balance)
+            R["f"] = np.r_[1.0 - f[0], self.balance(f, F, S, nut)]
         if F is not None:
             integrand = (np.abs(x) ** m if m else 1.0) * f
             cell = 0.5 * (integrand[1:] + integrand[:-1]) * h
@@ -199,14 +228,14 @@ class Layer:
                 name = self.names[v]
                 f0 = U[name]
                 step = 1e-7 * (np.abs(f0) + (1.0 if name in ("f", "F") else 1e-6 * np.max(np.abs(f0))) + 1e-30)
-                for c in range(5):
-                    sel = idx[c::5]
+                for c in range(7):
+                    sel = idx[c::7]
                     f1 = f0.copy()
                     f1[sel] += step[sel]
                     U1 = dict(U)
                     U1[name] = f1
                     dR = self.residual(U1, g, edge) - R
-                    for off in (-2, -1, 0, 1, 2):
+                    for off in (-3, -2, -1, 0, 1, 2, 3):
                         i = sel + off
                         ok = (i >= 0) & (i < n)
                         i, j = i[ok], sel[ok]
@@ -241,7 +270,7 @@ class Layer:
                 mass = np.ones(n)
             diag = np.zeros(M)
             for i, v in enumerate(self.names):
-                if v != "F":
+                if v != "F" and not (v == "f" and self.kind != "mixing"):   # momentum of jets and wakes: no pseudo-time
                     diag[i:N:nv] = mass / cfl
             A = (sp.diags(diag) - J).tocsc()[keep][:, keep]
             try:
@@ -444,7 +473,8 @@ def interpolate(layer_from, U, g, layer_to, edge):
 class FreeRun:
     """one flow, one model, one start, on one grid level: ambient sequence and domain of SPEC section 4."""
 
-    def __init__(self, flow, model, mult, limit, n=400, tol=1e-8):
+    def __init__(self, flow, model, mult, limit, n=400, tol=1e-8, level=None):
+        self.fixed = level                  # code comparison: stop at this ambient level, no domain doubling
         self.flow, self.model, self.mult, self.limit, self.tol = flow, model, mult, limit, tol
         self.n = n
         self.status, self.why = "turbulent", ""
@@ -490,20 +520,23 @@ class FreeRun:
         else:
             return self.fail("unconverged", "the domain did not settle at level 0")
         prev = None
-        for j in range(9):
+        for j in range(9 if self.fixed is None else self.fixed + 1):
             edge = self.edge_values(layer, U, j)
             if not self.solve(layer, U, g, edge):
                 return self.fail("unconverged", f"ambient level {j} did not converge")
             s = self.S(layer, U, g)
+            if not np.isfinite(s):
+                return self.fail("unconverged", f"no S at ambient level {j}")
             if prev is not None:
                 self.history.append((f"ambient {j}", abs(s - prev) / abs(s)))
-            if prev is not None and abs(s - prev) <= self.limit(s):
+            if self.fixed is None and prev is not None and abs(s - prev) <= self.limit(s):
                 break
             prev = s
         else:
-            return self.fail("cannot run", "S still changes at ambient level 8")
+            if self.fixed is None:
+                return self.fail("cannot run", "S still changes at ambient level 8")
         self.level = j
-        for doubling in range(4):
+        for doubling in range(0 if self.fixed is not None else 4):
             s = self.S(layer, U, g)
             new = Layer(self.flow, self.model, 2 * width, 2 * (layer.n - 1) if layer.kind != "mixing" else 2 * (layer.n - 1))
             V, h = interpolate(layer, U, g, new, edge)

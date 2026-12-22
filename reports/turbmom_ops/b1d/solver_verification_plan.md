@@ -95,3 +95,15 @@ The two sections above were committed separately by two sessions. Where they dif
 | manufactured solutions | **both sets**, with one criterion | `turbmom_b1d_solver_free_mms.py`: smooth fields, `r = 0.3`. `..._mms_limiters.py`: limiters switched on and off, `r = 0.3` and 0. A failure in either stays a failure |
 
 The first SPEC run of this branch used 1e-3 and is replaced.
+
+### Disclosure: a numerics change after the first runs (criteria unchanged)
+The first version of `b1d_free.py` set `f(0) = 1` in place of the momentum balance at the axis and `f(eta_e) = 0`. In
+`r` that leaves a momentum source on the axis free: the round wake carried a first-integral constant of 29 % of the peak
+flux and the round jet 3 % (plane flows: none). Constant eddy viscosity and both manufactured sets could not show it,
+their exact solutions having no such source. Now: control-volume balances including the axis cell, `f(0) = 1`, no
+condition at `eta_e`. Model equations and pass criteria are unchanged; all checks were re-run.
+
+### The comparison of the two codes is a sweep (added before its first run)
+Flows: the four jets and wakes; mixing layers at `r = 0.15, 0.3, 0.45, 0.75` (none is a row). Each with S-A, k-omega and
+SST, ambient levels `j = 3` and `j = 4`, both starts. Pass per combination: both codes turbulent, each with grid change
+below `2e-4` on at most 25600 intervals, `|S1/S2 - 1| <= 1e-3`. Logged: statuses and relative differences only.

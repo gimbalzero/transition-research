@@ -157,9 +157,12 @@ class Manufactured(free.Layer):
                 continue
             q = -self.q[name]
             q = q.copy()
-            q[-1] = 0.0                                   # Dirichlet rows
-            if self.kind == "mixing" or name == "f":
-                q[0] = 0.0
+            if name == "f" and self.kind != "mixing":     # row i holds the balance of node i - 1; row 0: f(0) = 1
+                q = np.r_[0.0, q[:-1]]
+            else:
+                q[-1] = 0.0                               # Dirichlet rows
+                if self.kind == "mixing":
+                    q[0] = 0.0
             R[:, i] += q
         return R
 

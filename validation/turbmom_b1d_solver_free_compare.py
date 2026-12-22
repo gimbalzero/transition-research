@@ -1,0 +1,90 @@
+"""B1D free-shear solver, check (c): the first code against the independent second code (SPEC section 8).
+
+b1d_free.py (first) and b1d_second_free.py (second, written from the equation sheets alone) on the sweep of
+solver_verification_plan.md: fixed ambient level, domain of SPEC section 4 at level 0, grid refined until S changes by
+less than 2e-4.  Printed: statuses and RELATIVE differences only, never S, a width or an eddy viscosity.
+"""
+import json
+import os
+import sys
+import time
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from turbmom import b1d_free as free  # noqa: E402
+from turbmom import b1d_second_free as second  # noqa: E402
+
+CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_compare.cache.json"
+SWEEP_R = (0.15, 0.3, 0.45, 0.75)
+FLOWS = ["plane_jet", "round_jet", "plane_wake", "round_wake"] + [f"mixing_{r:g}" for r in SWEEP_R]
+for r_ in SWEEP_R:
+    free.FLOWS[f"mixing_{r_:g}"] = ("mixing", 0, r_)
+    second.FLOWS[f"mixing_{r_:g}"] = ("mix", 0, r_)
+
+def first(flow, model, level, start):
+    run = free.FreeRun(flow, model, 10.0 if start == 2 else 1.0, lambda s: 2e-4 * abs(s), level=level)
+    run.run().refine()
+    return dict(status=run.status, why=run.why, S=run.value if run.status == "turbulent" else None,
+                n=run.layer.n - 1 if run.status == "turbulent" else None)
+
+
+def other(flow, model, level, start):
+    res = second.solve(flow, model, ambient_level=level, start=start)
+    n = res["resolution"].get("intervals_per_half")
+    n = None if n is None else n * (2 if flow.startswith("mixing") else 1)
+    status, why = res["status"], res["why"]
+    if status == "turbulent" and (res["grid_change"] is None or res["grid_change"] > 2e-4 or n > 25600):
+        status, why = "unconverged", "grid change not below 2e-4 within 25600 intervals"
+    return dict(status=status, why=why, S=res["S"] if status == "turbulent" else None, n=n)
+
+
+def one(job):
+    flow, model, level, start = job
+    np.seterr(all="ignore")
+    out = {}
+    for name, code in (("first", first), ("second", other)):
+        t0 = time.time()
+        try:
+            out[name] = code(flow, model, level, start)
+        except Exception as exc:                      # only the type: a message could carry a number
+            out[name] = dict(status="unconverged", why=f"the code raised {type(exc).__name__}", S=None, n=None)
+        out[name]["sec"] = time.time() - t0
+    return job, out
+
+
+def main():
+    workers = int(os.environ.get("B1D_WORKERS", "3"))
+    fresh = os.environ.get("UNIFY_FRESH") == "1"
+    done = {} if fresh or not CACHE.exists() else json.loads(CACHE.read_text())
+    jobs = [(f, m, j, s) for f in FLOWS for m in ("sa", "kw", "sst") for j in (3, 4) for s in (1, 2)]
+    key = lambda j: "|".join(map(str, j))
+    with Pool(workers) as pool:
+        for job, res in pool.imap_unordered(one, [j for j in jobs if key(j) not in done]):
+            done[key(job)] = res
+            CACHE.write_text(json.dumps(done))
+            print(f"# {key(job)} {res['first']['status']} {res['second']['status']} "
+                  f"({res['first']['sec']:.0f} + {res['second']['sec']:.0f} s)", file=sys.stderr, flush=True)
+    print("B1D free shear, first code against second code; diff = |S1/S2 - 1| in units of 1e-3 (pass <= 1.000)")
+    count = dict(PASS=0, FAIL=0, NOT=0)
+    for job in jobs:
+        a, b = done[key(job)]["first"], done[key(job)]["second"]
+        flow, model, level, start = job
+        head = f"{flow:11s} {model:3s} j={level} start {start}"
+        if a["S"] is not None and b["S"] is not None:
+            diff = abs(a["S"] / b["S"] - 1) / 1e-3
+            verdict = "PASS" if diff <= 1 else "FAIL"
+            count[verdict] += 1
+            print(f"{head} diff {diff:9.3f} {verdict}")
+        else:
+            count["NOT"] += 1
+            print(f"{head} not compared: first {a['status']}" + (f" ({a['why']})" if a["why"] else "")
+                  + f"; second {b['status']}" + (f" ({b['why']})" if b["why"] else ""))
+    print(f"compared and passed {count['PASS']}, compared and failed {count['FAIL']}, not compared {count['NOT']}")
+
+
+if __name__ == "__main__":
+    main()

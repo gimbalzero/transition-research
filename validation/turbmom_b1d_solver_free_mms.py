@@ -111,6 +111,9 @@ def run(flow, model, n):
         if v == "F":
             continue                                        # the integral of f: left to the scheme
         src[:, j] = -L[v]
+        if v == "f" and kind != "mixing":                   # row i holds the balance of node i - 1; row 0: f(0) = 1
+            src[:, j] = np.r_[exact[v][0] - 1.0, -L[v][:-1]]
+            continue
         ends = [-1] + ([0] if kind == "mixing" or v == "f" else [])
         for i in ends:
             if v == "f":

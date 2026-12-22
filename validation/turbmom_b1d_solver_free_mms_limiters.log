@@ -1,100 +1,100 @@
 B1D free shear, manufactured solutions; err = max error / max of field, order = log2(e400/e800)
 plane_jet sa low  limiter fraction of domain []
-   f   err 1.49e-04 3.75e-05 9.38e-06 2.35e-06  order  2.00  PASS
-   F   err 1.82e-04 4.57e-05 1.14e-05 2.86e-06  order  2.00  PASS
-   nt  err 5.60e-05 1.39e-05 3.47e-06 8.66e-07  order  2.00  PASS
+   f   err 9.35e-05 2.38e-05 6.01e-06 1.51e-06  order  1.99  PASS
+   F   err 8.79e-05 2.21e-05 5.54e-06 1.39e-06  order  2.00  PASS
+   nt  err 1.21e-04 3.01e-05 7.52e-06 1.88e-06  order  2.00  PASS
 plane_jet kw low  limiter fraction of domain [stress:0.00 production:0.00 cross:1.00]
-   f   err 7.63e-04 1.92e-04 4.82e-05 1.21e-05  order  2.00  PASS
-   F   err 3.27e-04 8.23e-05 2.07e-05 5.17e-06  order  2.00  PASS
-   k   err 1.55e-04 3.89e-05 9.75e-06 2.44e-06  order  2.00  PASS
-   w   err 3.59e-04 9.04e-05 2.27e-05 5.68e-06  order  2.00  PASS
+   f   err 1.82e-04 4.58e-05 1.15e-05 2.88e-06  order  2.00  PASS
+   F   err 8.40e-05 2.08e-05 5.17e-06 1.29e-06  order  2.01  PASS
+   k   err 4.22e-05 1.06e-05 2.64e-06 6.59e-07  order  2.00  PASS
+   w   err 4.84e-05 1.22e-05 3.06e-06 7.65e-07  order  2.00  PASS
 plane_jet kw high  limiter fraction of domain [stress:0.97 production:0.56 cross:0.00]
-   f   err 4.91e-03 2.23e-03 2.00e-03 7.67e-04  order  1.38  FAIL
-   F   err 2.14e-03 2.67e-04 3.22e-04 5.12e-05  order  2.66  PASS
-   k   err 4.69e-03 6.31e-04 1.90e-03 2.62e-04  order  2.86  PASS
-   w   err 5.47e-03 2.51e-04 1.66e-03 2.12e-04  order  2.97  PASS
+   f   err 6.05e-03 2.50e-03 2.10e-03 5.60e-04  order  1.91  PASS
+   F   err 1.69e-03 2.71e-04 3.54e-04 3.43e-05  order  3.37  PASS
+   k   err 2.18e-02 7.94e-04 1.78e-03 4.74e-04  order  1.91  PASS
+   w   err 1.69e-02 8.18e-04 1.60e-03 3.22e-04  order  2.31  PASS
 plane_jet sst low  limiter fraction of domain [production:0.00]
-   f   err 7.66e-04 1.93e-04 4.84e-05 1.21e-05  order  2.00  PASS
-   F   err 3.28e-04 8.26e-05 2.07e-05 5.19e-06  order  2.00  PASS
-   k   err 9.39e-05 2.37e-05 5.95e-06 1.49e-06  order  2.00  PASS
-   w   err 2.81e-04 7.08e-05 1.78e-05 4.44e-06  order  2.00  PASS
+   f   err 1.82e-04 4.58e-05 1.15e-05 2.88e-06  order  2.00  PASS
+   F   err 8.38e-05 2.08e-05 5.15e-06 1.28e-06  order  2.01  PASS
+   k   err 4.32e-05 1.08e-05 2.70e-06 6.76e-07  order  2.00  PASS
+   w   err 3.96e-05 9.97e-06 2.50e-06 6.26e-07  order  2.00  PASS
 plane_jet sst high  limiter fraction of domain [production:0.89]
-   f   err 2.33e-04 9.34e-05 7.51e-06 1.76e-06  order  2.09  PASS
-   F   err 1.86e-04 6.12e-05 7.34e-06 2.01e-06  order  1.87  PASS
-   k   err 4.23e-04 1.91e-04 2.22e-05 1.03e-06  order  4.43  PASS
-   w   err 2.06e-04 1.03e-04 1.45e-05 1.64e-06  order  3.14  PASS
+   f   err 4.22e-03 2.55e-03 2.28e-04 2.30e-06  order  6.63  PASS
+   F   err 1.44e-03 9.01e-04 8.87e-05 2.37e-06  order  5.23  PASS
+   k   err 8.20e-03 4.89e-03 4.24e-04 2.66e-06  order  7.32  PASS
+   w   err 5.82e-03 3.45e-03 2.96e-04 1.18e-06  order  7.96  PASS
 round_jet sa low  limiter fraction of domain []
-   f   err 2.69e-04 7.38e-05 2.01e-05 5.41e-06  order  1.89  PASS
-   F   err 4.43e-04 1.18e-04 3.11e-05 8.17e-06  order  1.93  PASS
-   nt  err 8.79e-05 2.19e-05 5.44e-06 1.36e-06  order  2.01  PASS
+   f   err 8.37e-05 2.11e-05 5.29e-06 1.32e-06  order  2.00  PASS
+   F   err 1.23e-04 3.11e-05 7.82e-06 1.96e-06  order  2.00  PASS
+   nt  err 1.20e-04 2.99e-05 7.46e-06 1.86e-06  order  2.00  PASS
 round_jet kw low  limiter fraction of domain [stress:0.00 production:0.00 cross:1.00]
-   f   err 1.52e-02 4.58e-03 1.35e-03 3.88e-04  order  1.80  FAIL
-   F   err 6.50e-04 1.81e-04 5.04e-05 1.39e-05  order  1.86  PASS
-   k   err 6.46e-03 2.35e-03 7.24e-04 2.09e-04  order  1.79  FAIL
-   w   err 1.37e-02 4.31e-03 1.28e-03 3.70e-04  order  1.79  FAIL
-round_jet kw high  limiter fraction of domain [stress:0.97 production:0.56 cross:0.00]  (NOT CONVERGED on some grid)
-   f   err diverged diverged 9.67e-03 5.30e-03  order  0.87  FAIL
-   F   err diverged diverged 1.64e-04 5.31e-05  order  1.63  FAIL
-   k   err diverged diverged 1.21e-03 3.64e-04  order  1.73  FAIL
-   w   err diverged diverged 2.21e-03 5.92e-04  order  1.90  FAIL
+   f   err 1.79e-04 4.52e-05 1.13e-05 2.84e-06  order  2.00  PASS
+   F   err 3.35e-04 8.31e-05 2.10e-05 5.20e-06  order  2.01  PASS
+   k   err 3.89e-05 1.70e-05 1.95e-06 7.33e-07  order  1.41  FAIL
+   w   err 6.68e-05 1.67e-05 4.67e-06 1.05e-06  order  2.15  PASS
+round_jet kw high  limiter fraction of domain [stress:0.97 production:0.56 cross:0.00]
+   f   err 6.97e-03 2.77e-03 1.39e-03 5.77e-04  order  1.27  FAIL
+   F   err 9.85e-04 2.64e-04 6.94e-05 1.76e-05  order  1.98  PASS
+   k   err 3.86e-04 1.08e-04 8.65e-05 5.57e-06  order  3.96  PASS
+   w   err 6.26e-04 1.71e-04 2.27e-04 1.66e-05  order  3.77  PASS
 round_jet sst low  limiter fraction of domain [production:0.00]
-   f   err 1.55e-02 4.62e-03 1.35e-03 3.89e-04  order  1.80  FAIL
-   F   err 6.75e-04 1.89e-04 5.27e-05 1.46e-05  order  1.86  PASS
-   k   err 6.34e-03 1.99e-03 5.91e-04 1.71e-04  order  1.79  FAIL
-   w   err 7.60e-03 2.31e-03 6.80e-04 1.95e-04  order  1.80  FAIL
+   f   err 1.79e-04 4.52e-05 1.13e-05 2.84e-06  order  2.00  PASS
+   F   err 3.33e-04 8.31e-05 2.07e-05 5.17e-06  order  2.00  PASS
+   k   err 6.64e-05 1.66e-05 4.17e-06 1.04e-06  order  2.00  PASS
+   w   err 4.42e-05 1.11e-05 2.80e-06 7.00e-07  order  2.00  PASS
 round_jet sst high  limiter fraction of domain [production:0.89]
-   f   err 1.06e-04 2.30e-05 5.95e-06 1.46e-06  order  2.02  PASS
-   F   err 1.55e-04 3.22e-05 8.39e-06 2.06e-06  order  2.03  PASS
-   k   err 1.56e-04 3.08e-05 9.56e-06 2.23e-06  order  2.10  PASS
-   w   err 2.27e-04 4.98e-05 1.33e-05 3.21e-06  order  2.06  PASS
+   f   err 1.49e-04 3.67e-05 9.38e-06 2.33e-06  order  2.01  PASS
+   F   err 3.24e-04 7.91e-05 2.05e-05 5.09e-06  order  2.01  PASS
+   k   err 1.08e-04 3.16e-05 7.13e-06 1.74e-06  order  2.03  PASS
+   w   err 1.04e-04 2.20e-05 6.37e-06 1.59e-06  order  2.00  PASS
 plane_wake sa low  limiter fraction of domain []
-   f   err 7.14e-05 1.79e-05 4.47e-06 1.12e-06  order  2.00  PASS
-   nt  err 6.98e-05 1.80e-05 4.57e-06 1.15e-06  order  1.99  PASS
-   S   err 1.05e-03 2.63e-04 6.56e-05 1.64e-05  order  2.00  PASS
+   f   err 1.50e-04 3.79e-05 9.50e-06 2.38e-06  order  2.00  PASS
+   nt  err 2.24e-04 5.59e-05 1.39e-05 3.48e-06  order  2.00  PASS
+   S   err 6.41e-04 1.61e-04 4.02e-05 1.00e-05  order  2.00  PASS
 plane_wake kw low  limiter fraction of domain [stress:0.00 production:0.00 cross:1.00]
-   f   err 9.77e-04 2.46e-04 6.18e-05 1.55e-05  order  2.00  PASS
-   k   err 4.76e-05 1.20e-05 3.02e-06 7.56e-07  order  2.00  PASS
-   w   err 4.80e-05 1.21e-05 3.04e-06 7.62e-07  order  2.00  PASS
-   S   err 5.89e-04 1.49e-04 3.74e-05 9.36e-06  order  2.00  PASS
+   f   err 1.83e-04 4.60e-05 1.15e-05 2.89e-06  order  2.00  PASS
+   k   err 1.43e-05 3.59e-06 9.01e-07 2.26e-07  order  2.00  PASS
+   w   err 1.44e-05 3.63e-06 9.14e-07 2.29e-07  order  2.00  PASS
+   S   err 2.43e-05 6.95e-06 1.85e-06 4.76e-07  order  1.96  PASS
 plane_wake kw high  limiter fraction of domain [stress:0.94 production:0.00 cross:0.00]
-   f   err 6.51e-03 3.71e-03 1.70e-03 8.19e-04  order  1.05  FAIL
-   k   err 1.20e-03 3.06e-04 8.15e-05 2.40e-05  order  1.77  FAIL
-   w   err 8.82e-04 1.28e-04 4.20e-05 2.20e-05  order  0.93  FAIL
-   S   err 8.61e-04 1.15e-04 2.41e-05 1.72e-06  order  3.81  PASS
+   f   err 6.97e-03 3.98e-03 1.98e-03 1.17e-03  order  0.76  FAIL
+   k   err 1.06e-03 6.37e-04 4.43e-04 3.82e-04  order  0.21  FAIL
+   w   err 2.23e-03 1.06e-03 6.86e-04 5.90e-04  order  0.22  FAIL
+   S   err 1.22e-03 6.36e-04 4.60e-04 4.16e-04  order  0.15  FAIL
 plane_wake sst low  limiter fraction of domain [production:0.00]
-   f   err 9.77e-04 2.46e-04 6.18e-05 1.55e-05  order  2.00  PASS
-   k   err 5.49e-05 1.39e-05 3.49e-06 8.73e-07  order  2.00  PASS
-   w   err 4.06e-05 1.02e-05 2.57e-06 6.43e-07  order  2.00  PASS
-   S   err 5.90e-04 1.49e-04 3.74e-05 9.38e-06  order  2.00  PASS
+   f   err 1.83e-04 4.60e-05 1.15e-05 2.89e-06  order  2.00  PASS
+   k   err 1.42e-05 3.59e-06 9.02e-07 2.26e-07  order  2.00  PASS
+   w   err 1.43e-05 3.60e-06 9.05e-07 2.27e-07  order  2.00  PASS
+   S   err 2.47e-05 7.07e-06 1.88e-06 4.83e-07  order  1.96  PASS
 plane_wake sst high  limiter fraction of domain [production:0.78]
-   f   err 5.48e-05 3.71e-05 3.84e-06 6.29e-07  order  2.61  PASS
-   k   err 1.08e-04 8.64e-05 9.69e-06 1.13e-06  order  3.10  PASS
-   w   err 1.82e-04 5.27e-05 7.70e-06 2.47e-06  order  1.64  FAIL
-   S   err 6.30e-04 1.79e-04 4.20e-05 1.01e-05  order  2.06  PASS
+   f   err 7.82e-05 3.22e-05 3.62e-06 1.09e-06  order  1.74  FAIL
+   k   err 6.29e-05 5.34e-05 8.95e-06 1.02e-06  order  3.13  PASS
+   w   err 1.04e-04 3.96e-05 7.50e-06 1.47e-06  order  2.35  PASS
+   S   err 8.16e-04 1.35e-04 4.07e-05 1.25e-05  order  1.70  FAIL
 round_wake sa low  limiter fraction of domain []
-   f   err 2.98e-04 7.65e-05 1.93e-05 4.87e-06  order  1.99  PASS
-   nt  err 7.40e-03 1.96e-03 5.00e-04 1.26e-04  order  1.99  PASS
-   S   err 1.56e-02 4.13e-03 1.05e-03 2.66e-04  order  1.99  PASS
+   f   err 2.46e-04 6.08e-05 1.52e-05 3.79e-06  order  2.00  PASS
+   nt  err 6.18e-03 1.55e-03 3.89e-04 9.73e-05  order  2.00  PASS
+   S   err 1.29e-02 3.25e-03 8.14e-04 2.04e-04  order  2.00  PASS
 round_wake kw low  limiter fraction of domain [stress:0.00 production:0.00 cross:1.00]
-   f   err 2.85e-02 8.45e-03 2.45e-03 7.00e-04  order  1.81  PASS
-   k   err 1.12e-03 2.00e-04 5.69e-05 1.58e-05  order  1.85  PASS
-   w   err 5.62e-04 1.07e-04 3.00e-05 8.27e-06  order  1.86  PASS
-   S   err 9.07e-04 2.29e-04 5.76e-05 1.45e-05  order  2.00  PASS
+   f   err 1.83e-04 4.60e-05 1.15e-05 2.89e-06  order  2.00  PASS
+   k   err 4.26e-05 1.08e-05 2.72e-06 6.81e-07  order  2.00  PASS
+   w   err 4.10e-05 1.04e-05 2.61e-06 6.53e-07  order  2.00  PASS
+   S   err 2.44e-05 7.00e-06 1.86e-06 4.79e-07  order  1.96  PASS
 round_wake kw high  limiter fraction of domain [stress:0.94 production:0.00 cross:0.00]
-   f   err 5.35e-03 1.41e-03 4.40e-04 1.44e-04  order  1.61  FAIL
-   k   err 5.38e-03 1.10e-03 2.80e-04 4.52e-05  order  2.63  PASS
-   w   err 1.02e-02 2.01e-03 5.32e-04 5.93e-05  order  3.17  PASS
-   S   err 1.34e-03 2.56e-04 6.68e-05 7.04e-06  order  3.25  PASS
+   f   err 4.45e-03 2.68e-03 1.39e-03 9.19e-04  order  0.60  FAIL
+   k   err 2.36e-03 1.02e-03 3.72e-04 1.76e-04  order  1.08  FAIL
+   w   err 6.83e-03 2.88e-03 1.05e-03 5.10e-04  order  1.04  FAIL
+   S   err 9.85e-04 3.99e-04 1.45e-04 6.92e-05  order  1.07  FAIL
 round_wake sst low  limiter fraction of domain [production:0.00]
-   f   err 2.85e-02 8.45e-03 2.45e-03 7.00e-04  order  1.81  PASS
-   k   err 8.93e-04 2.23e-04 6.36e-05 1.77e-05  order  1.85  PASS
-   w   err 3.15e-04 8.06e-05 2.25e-05 6.17e-06  order  1.87  PASS
-   S   err 9.10e-04 2.30e-04 5.78e-05 1.45e-05  order  2.00  PASS
+   f   err 1.83e-04 4.60e-05 1.15e-05 2.89e-06  order  2.00  PASS
+   k   err 4.24e-05 1.08e-05 2.71e-06 6.79e-07  order  2.00  PASS
+   w   err 4.10e-05 1.03e-05 2.60e-06 6.51e-07  order  2.00  PASS
+   S   err 2.49e-05 7.12e-06 1.89e-06 4.87e-07  order  1.96  PASS
 round_wake sst high  limiter fraction of domain [production:0.78]
-   f   err 4.70e-05 1.46e-05 3.28e-06 7.03e-07  order  2.22  PASS
-   k   err 1.24e-04 3.20e-05 7.55e-06 1.74e-06  order  2.12  PASS
-   w   err 7.13e-05 3.19e-05 5.73e-06 1.06e-06  order  2.43  PASS
-   S   err 2.61e-04 1.98e-05 9.78e-06 4.10e-06  order  1.25  FAIL
+   f   err 4.43e-05 1.52e-05 3.37e-06 7.01e-07  order  2.26  PASS
+   k   err 1.79e-04 4.35e-05 1.15e-05 2.64e-06  order  2.12  PASS
+   w   err 1.24e-04 3.22e-05 8.14e-06 1.87e-06  order  2.13  PASS
+   S   err 3.93e-04 8.79e-05 2.24e-05 6.25e-06  order  1.84  PASS
 mixing_r03 sa low  limiter fraction of domain []
    f   err 9.39e-05 2.37e-05 5.96e-06 1.49e-06  order  2.00  PASS
    F   err 4.50e-05 1.14e-05 2.88e-06 7.23e-07  order  1.99  PASS
@@ -143,7 +143,7 @@ mixing_r0 sst high  limiter fraction of domain [production:0.71]
    F   err 3.58e-04 8.96e-05 2.16e-05 5.94e-06  order  1.86  PASS
    k   err 1.41e-03 3.51e-04 8.70e-05 2.22e-05  order  1.97  PASS
    w   err 1.28e-03 3.20e-04 7.82e-05 2.07e-05  order  1.91  PASS
-failed: 22
+failed: 17
 
 SUPPLEMENT (added after the first run; not part of the pass criterion)
 A. k-omega 'high' with f, F held exact: the turbulence equations and both limiters alone
@@ -167,12 +167,12 @@ mixing_r0 kw high n = 100 200 400 800 converged y y y y
    w   err 2.20e-03 5.54e-04 1.40e-04 3.45e-05  last order  2.02
 B. round jet 'low' on finer grids
 round_jet kw low n = 800 1600 3200 converged y y y
-   f   err 3.88e-04 1.10e-04 3.07e-05  last order  1.84
-   F   err 1.39e-05 3.81e-06 1.04e-06  last order  1.88
-   k   err 2.09e-04 5.90e-05 1.64e-05  last order  1.85
-   w   err 3.70e-04 1.04e-04 2.91e-05  last order  1.84
+   f   err 2.84e-06 7.11e-07 1.78e-07  last order  2.00
+   F   err 5.20e-06 1.29e-06 3.29e-07  last order  1.97
+   k   err 7.33e-07 2.71e-07 3.09e-08  last order  3.14
+   w   err 1.05e-06 2.62e-07 1.31e-07  last order  1.00
 round_jet sst low n = 800 1600 3200 converged y y y
-   f   err 3.89e-04 1.10e-04 3.08e-05  last order  1.84
-   F   err 1.46e-05 3.99e-06 1.08e-06  last order  1.88
-   k   err 1.71e-04 4.83e-05 1.35e-05  last order  1.84
-   w   err 1.95e-04 5.51e-05 1.53e-05  last order  1.84
+   f   err 2.84e-06 7.10e-07 1.78e-07  last order  2.00
+   F   err 5.17e-06 1.29e-06 3.23e-07  last order  2.00
+   k   err 1.04e-06 2.61e-07 6.51e-08  last order  2.00
+   w   err 7.00e-07 1.75e-07 4.38e-08  last order  2.00
