@@ -4,14 +4,15 @@ T2 resonant x is parallel to the coefficients: residual [0, 0, 0]
 T3 Re 1/(m + iD) - m/(m^2 + D^2) = 0
 T3 single frequency: h^2 - h0^2 + 4 D^2/9 = 0
 T4 weak limit: mean of n3^2 = 0.333333 (exact 1/3)
+T4 strong limit, exact: 3 pi/16 = 0.589049
 T4 Omega/h0 0.05  loss/h0 0.9970   times Omega/h0 0.0499   weak form 0.9970
 T4 Omega/h0 0.1   loss/h0 0.9883   times Omega/h0 0.0988   weak form 0.9881
 T4 Omega/h0 0.2   loss/h0 0.9550   times Omega/h0 0.1910   weak form 0.9526
 T4 Omega/h0 0.5   loss/h0 0.7808   times Omega/h0 0.3904   weak form 0.7037
 T4 Omega/h0 1     loss/h0 0.5172   times Omega/h0 0.5172   weak form -0.1852
 T4 Omega/h0 2     loss/h0 0.2845   times Omega/h0 0.5691   weak form -3.7407
-T4 Omega/h0 5     loss/h0 0.1171   times Omega/h0 0.5857   weak form -28.6296
-T4 Omega/h0 20    loss/h0 0.0291   times Omega/h0 0.5821   weak form -473.0741
+T4 Omega/h0 5     loss/h0 0.1172   times Omega/h0 0.5858   weak form -28.6296
+T4 Omega/h0 20    loss/h0 0.0294   times Omega/h0 0.5888   weak form -473.0741
 T5 change of C beyond an overall decay, minus -h f (C - I): 0
 T6 total loss positive for this state: True ; eigenvalues of H all positive: True
 T6 H = sum (P sqrt(s) P)^2: smallest eigenvalue positive: True
@@ -19,3 +20,6 @@ T7 <u_r u_e> + G I/(h^2 + 4 w^2) = 0
 T7 (<u_r^2> + <u_e^2>) - (2 I/h)(1 + G^2/(h^2 + 4 w^2)) = 0
 T7 at Omega = 0: <u_r u_e> + G I/h^2 = 0
 T8 2 Om k_z B/k^2 - w0^2 k_p^2/k^2 = 0
+T9 <u_r u_e>/<u_r^2> + G h/(h^2 + 2 a G + 4 a^2) = 0
+T9 its magnitude falls as h falls only if h^2 < 2aG + 4a^2: derivative numerator: G*(2*G*a + 4*a**2 - h**2)
+T9 inferred loss rate G <u_r^2>/|<u_r u_e>| - h - 2a(G + 2a)/h = 0

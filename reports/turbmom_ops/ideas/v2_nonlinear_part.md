@@ -1,19 +1,19 @@
 # Version 2: loss and return under rotation, and candidate Y's local rate
 
 **Status:** paper work of 2026-12-22, second part of [v2_foundation.md](v2_foundation.md) (that page is under review and is not changed). No comparison with
-data. Algebra: `validation/turbmom_v2_nonlinear_identities.py` / `.log` (T1 to T8). Not judged.
+data. Algebra: `validation/turbmom_v2_nonlinear_identities.py` / `.log` (T1 to T9). Judge on 576fbc1: **UNSOUND as written** (`judge/v2_screen_and_nonlinear.md`, coordinator's branch); this
+is the corrected text, not judged again. Section 6 lists the changes.
 
 ## 0. Answer
 
 1. **Rotation weakens the loss and the return together.** In the triad equations it enters as one factor on the whole transfer. The effect starts at
    second order for weak rotation and leaves a rate proportional to 1/Omega for strong rotation.
-2. **A form without a new constant exists** (section 2), given three closure choices. So A3 ("the rate does not contain rotation") is not
+2. **For pure rotation a form without a new constant exists** (section 2), given five closure choices. With shear it is only sketched. So A3 ("the rate does not contain rotation") is not
    forced and can be replaced.
-3. **It makes loss smaller, not larger, in the rotating pipe.** But for the long-lived eddies there, less loss means **less stress per unit energy**, because they
-   oscillate (section 2b). The stress is lost by oscillation, a linear effect, and the weaker loss strengthens it. My first version of this page missed that.
-4. **A2 (isotropic return) also breaks** at strong rotation: exact resonance forbids any return to eddies uniform along the axis.
-5. **The factor of three in N3 can't tell A2 from A3** (section 3).
-6. **Y's local rate can be defined in any geometry, but not uniquely.** It needs one chosen resolution in size (section 4).
+3. **What weaker loss does to the pipe is not known.** For the one eddy family worked out, less loss can raise or lower the stress ratio, depending on the rates and on how the ratio is formed (section 2b).
+4. **A2 (isotropic return)** contradicts an exact limit only as Omega/h goes to infinity, where the return itself vanishes. That is no reason to drop A2 at moderate rotation.
+5. **The factor of three in N3 keeps its strength,** as evidence against D's nonlinear part as a whole (A2, A2b or A3). It doesn't say which (section 3).
+6. **Y's local rate has a definition with gaps, not a derivation** (section 4).
 
 ## 1. The exact triad equations with rotation
 
@@ -42,6 +42,7 @@ the size ratios. So not exactly; one assumption on sizes (B3) is enough.
 
 **Assumptions.** B1: fourth moments are taken as Gaussian and their remainder as a decay m of the third moment (EDQNM). B2: m is the sum of the
 three modes' own loss rates, m = (h_k + h_p + h_q)/2, not a separate rate. B3: the three eddies have equal size.
+B4: directions are weighted isotropically. B5: one mean rate serves all directions.
 B1 is standard. B2 is the direct-interaction or test-field type of choice and removes the constant. B3 is a simplification.
 
 The transfer in each triad is multiplied by **m/(m^2 + D^2)** instead of 1/m (T3). It multiplies the whole triad, so loss and return change by the same factor and energy stays conserved.
@@ -52,13 +53,13 @@ With one mean loss rate h, and h0 its value without rotation:
 
 | Omega/h0 | 0.05 | 0.1 | 0.2 | 0.5 | 1 | 2 | 5 | 20 |
 |---|---|---|---|---|---|---|---|---|
-| h/h0 | 0.997 | 0.988 | 0.955 | 0.781 | 0.517 | 0.285 | 0.117 | 0.029 |
+| h/h0 | 0.997 | 0.988 | 0.955 | 0.781 | 0.517 | 0.285 | 0.117 | 0.0294 |
 
-- **Weak:** h/h0 = 1 - (32/27) (Omega/h0)^2. **Strong:** h/h0 = about 0.58 h0/Omega, carried by near-resonant triads. The powers follow
-  from B1 and B2; the numbers 32/27 and 0.58 depend on B3.
+- **Weak:** h/h0 = 1 - (32/27) (Omega/h0)^2. **Strong:** h/h0 = (3 pi/16) h0/Omega = 0.589 h0/Omega, carried by near-resonant triads. The powers follow
+  from B1 and B2; the numbers depend on B3 to B5. All of this is for pure rotation.
 - **Constants:** none beyond h0, which is candidate D's c_s eps/k. *Caution:* the scale equation still has none of this rotation effect.
 - **Return.** It goes to the other two eddies of the triad, with the same factor, so it is not isotropic: at strong rotation little reaches n_z = 0 from elsewhere.
-  An isotropic return therefore contradicts an exact limit.
+  An isotropic return is therefore wrong in the limit, where little returns at all. At moderate rotation this is no argument against it.
 
 **With shear or curvature** a single Omega is not enough, and "which rotation" would be a choice (frame or absolute). The form that avoids it uses the
 exact linear operator of each of the three eddies:
@@ -67,8 +68,8 @@ exact linear operator of each of the three eddies:
 
 It is frame independent, reduces to the factor above in pure rotation, and adds no constant. It also changes **plain shear**, so c_s would have
 to be fitted with it in place.
-- *Does it converge?* The mode equation (E8) is w'' = -Q w/k^2 with k^2 growing as t^2 for any mode that turns, so its growth is in the end a power of t and the
-  integral converges for every m > 0. In plain shear Q = 0 and it always converges. Only never-turning modes can grow exponentially (Q < 0: rolls on a destabilised wall); there it needs m larger than the
+- *Does it converge?* For single modes only; the average over triads is not shown. The mode equation (E8) is w'' = -Q w/k^2 with k^2 growing as t^2 for any mode that turns, so its growth is in the end a power of t and the
+  integral over time converges for every m > 0. In plain shear Q = 0 and it always does. Only never-turning modes can grow exponentially (Q < 0: rolls on a destabilised wall); there it needs m larger than the
   sum of the growth rates.
 
 ## 2b. The pipe's long-lived eddies
@@ -76,27 +77,25 @@ to be fitted with it in place.
 Eddies along the total mean shear are never turned (E4). Their wave vectors fill the plane of r and the third direction, and triads among them stay in it.
 - **Frequency:** w0 k_p/k, with w0^2 = 2 Omega A [1 + 2 Omega A/(S^2 + A^2)] and k_p the wave number along the third direction (T8). This has the form of an inertial wave, with w0 in place of 2 Omega.
 - **Resonance factor:** m/(m^2 + D^2) with D the sum of three such frequencies. Loss and return among these eddies fall once w0 exceeds m, as in pure rotation. The average over their triads is not computed.
-- **Stress of the elongated ones (k_r = 0), loss h, isotropic feed I (T7), G^2 = S^2 + A^2:**
+- **Stress of the elongated ones (k_r = 0), loss h, isotropic feed I (T7, T9), G^2 = S^2 + A^2, a = 2 Omega A/G:**
 
-      <u_r u_e> = -G I/(h^2 + 4 w0^2)          stress over energy = (h G/2)/(h^2 + 4 w0^2 + G^2)
+      <u_r u_e> = -G I/(h^2 + 4 w0^2)          <u_r u_e>/<u_r^2> = -G h/(h^2 + 2 a G + 4 a^2)
 
-  Without rotation the first is -G I/h^2. So rotation cuts the stress at given feed and loss by 1 + 4 (w0/h)^2, with no constant beyond h.
-- **Lower h then lowers the stress per unit energy** when h^2 < G^2 + 4 w0^2. A one-point model would record this as an extra loss of u_r u_z of 4 w0^2/h, although nothing is lost faster.
+- **Effect of a smaller h on the second ratio** (the measure used in S-V2-1): it falls if h^2 < 2 a G + 4 a^2 and rises otherwise. Per unit energy the ratio also falls for h < G with no
+  rotation at all, so this is not an effect of the oscillation. My earlier reading, "less stress because they oscillate", is withdrawn.
+- **The extra loss a one-point model would infer** from the second ratio is 2 a (G + 2 a)/h, not 4 w0^2/h as I first wrote.
 
-*Limits.* One family of eddies; the others, amplified or sheared, are not in this formula. h is taken equal for all. The pipe data were known when it was written, and no number is compared.
+*Limits.* One family of eddies, h equal for all. No net effect in the pipe is claimed. S-V2-1, which sums all eddies with a fixed h, failed.
 
 ## 3. What N3 can and can't tell
 
-Let each eddy lose energy at rate h; a fraction f comes back isotropic, a fraction e goes to small scales, the rest comes back in the eddy's own shape.
-Then, apart from an overall decay that cancels in stress ratios, the state changes by **-h f (C - C_isotropic)** (T5).
-- Stress ratios see the **product h f** only. A lower rate (A3) and a less isotropic return (A2) are the same thing to them.
-- The contraction data give one stress ratio. **They can't separate A2 from A3.**
-- *Direction:* in the linear limit the contraction drives u_axial^2/q^2 towards zero, with rotation too, because the wave vectors turn towards n_z = 0, where
-  rotation stops acting. So a smaller h f moves the rotating case towards more anisotropy. The model was too isotropic, so the sign is right. The size is not computed.
-- *A third suspect:* the measured entry state differs between the rotating and non-rotating runs (0.366 and 0.420 in one duct), and the
-  model started both from the same state. The factor of three is taken at the exit without correcting for this. **N3 is weaker evidence than I wrote.**
-- *What would separate them:* data by direction, or the energy decay beside the stress ratios. In decaying rotating turbulence there is
-  no production, so the decay gives h e alone while the ratios give h f: if both fall alike under rotation, A3 is at fault; if only h f falls, A2 is.
+- **N3 stands.** I had argued that it is weaker because the rotating and non-rotating runs enter with different measured states. The judge reran the committed model with the measured entry
+  anisotropies: exit rotation effect 0.120 and 0.128, against 0.121 and 0.128 with a common start and 0.037 and 0.039 measured. The model forgets its start. **My argument was wrong.**
+- **It is evidence against the nonlinear part as a whole:** isotropic return (A2), the direction dependence of the loss (A2b) or its blindness to rotation (A3).
+- *Why it can't name one.* If the loss rate h were equal in all directions, with a share f returned isotropically, stress ratios would change by -h f (C - C_isotropic) and see only the product h f (T5). D's rate depends on
+  direction, so this holds for D only roughly; one stress ratio per duct still can't separate three assumptions.
+- *What would:* data by direction, or the energy decay beside the stress ratios. In decaying rotating turbulence there is
+  no production, so the decay gives the net loss alone, while the ratios give the loss times the isotropic share.
 
 ## 4. Candidate Y's local rate
 
@@ -108,25 +107,30 @@ size, walls included, and in open space K is |k|. Let P_b be the projection on t
 
     s_b(x)^2 = strain variance at x of all motions of size K up to octave b                    (from P C P and its gradients at y' = y)
     loss:    dC/dt = -(H C + C H),    H = c_d sum_b (P_b sqrt(s_b) P_b)^2
-    return:  F = sum_b P_b g_b(x) P_b,    g_b(x) >= 0 set by the energy removed at x: a share r stays in octave b, 1 - r goes to b + 1
+    return:  F = sum_b P_b g_b(x) P_b,    g_b(x) >= 0; formula below
 
 | Property | Holds? |
 |---|---|
 | C stays positive | yes: the loss is a congruence, and each term of F is positive |
-| energy conserved, except what viscosity takes | yes, by the choice of g_b |
+| energy conserved, except what viscosity takes | in total, yes. **Locally, no:** the energy removed at a point can be negative (the judge: in 354 of 500 random states) |
 | no slip and no divergence kept | yes, both are built into P_b |
 | no wall distance, no preferred axis, no flow label | yes |
 | log layer: rate of order u_tau/y | by scaling, if s_b converges at small K (not shown) |
-| open space: a loss with isotropic return, at the turnover rate of the size class | yes, so its one-point form is candidate D without rotation |
+| open space: a loss with isotropic return, at the turnover rate of the size class | yes. It is **not** candidate D: it has no factor 3 n.R.n/q^2 |
 
 (H is positive: random finite example, T6, and by construction.)
 
-**What is not unique.** The octave. With infinitely narrow bands P_b g(x) P_b no longer knows where it is; with one wide band it no longer
+**A formula for g_b.** Since the local removal can be negative, g_b can't be set by it. One choice that stays positive: let L_b = 2 tr[(P_b sqrt(s_b) P_b)^2 C] >= 0 be the energy lost by octave b in the
+whole layer, and E_b = r L_b + (1 - r) L_(b-1) what it receives. Then g_b(x) = E_b w_b(x) / integral of w_b(x) P_b(x,x), with w_b = s_b times the local energy of octave b. It conserves energy in total, but moves
+some of it across the layer at once. That is a new assumption, not judged.
+
+**What is not unique.** The octave, to begin with. With infinitely narrow bands P_b g(x) P_b no longer knows where it is; with one wide band it no longer
 knows size. No limit removes the choice. It is one **chosen** number, and results must be shown for half and double.
 
-**Count:** c_d and r fitted; the octave chosen. **3 in all.** r and c_d would be set on decay and homogeneous shear.
+**Count:** c_d and r fitted; chosen: the width of the octaves, where they start, transfer to the next octave only, and the weight w_b. **3 numbers is a lower bound.** r and c_d would be set on decay and homogeneous shear.
 
 **Not solved.**
+- Whether s_b converges; the value of kappa.
 - Rotation: the factor of section 2 needs the direction of each eddy, which has no meaning near a wall. The operator form (three propagators) does, at a much higher cost.
 - It inherits the known fault of isotropic return: too much streamwise and too little wall-normal energy (I24's prior art).
 - Cost: all sizes down to the viscous ones are carried. High Reynolds numbers need a cut-off, which is one more closure.
@@ -138,14 +142,22 @@ knows size. No limit removes the choice. It is one **chosen** number, and result
 
 | Item | Before | Now |
 |---|---|---|
-| A3 | rotation-blind, unavoidable | replaceable without a constant; in shear only through the three-propagator form |
-| A2 | suspected | contradicts an exact limit at strong rotation |
-| N3 | the main practical threat | weaker: entry states differ, and it can't name the assumption |
-| Y | a direction | defined, with 3 numbers; kappa is still the test (S-V2-2) |
-| Pipe | nonlinear part opposes the observed trend | nonlinear part and oscillation work together for the long-lived eddies; net effect unknown |
-| Odds on the foundation page | - | unchanged |
+| A3 | rotation-blind, unavoidable | replaceable without a constant in pure rotation, under B1 to B5; with shear only sketched |
+| A2 | suspected | still only suspected |
+| N3 | the main practical threat | unchanged: still the main practical threat |
+| Y | a direction | a definition with gaps, at least 3 numbers; kappa is still the test (S-V2-2) |
+| Pipe | - | no net effect claimed; the linear screen with a fixed rate failed (`b1d/screen_v2_1.md`) |
+| Odds on the foundation page | - | lowered there after S-V2-1 |
 
-**Next, if S-V2-1 is not killed:** the triad average for the long-lived eddies and for plain shear, by mathematics alone.
+## 6. Changes after the ruling
+
+| Finding | Change |
+|---|---|
+| 1 | B4 and B5 listed; strong limit exact (3 pi/16), quadrature replaced by the exact average |
+| 2 | A2 not called contradicted at moderate rotation |
+| 3 | the reading of the long-lived eddies withdrawn; ratio and inferred loss corrected and checked (T9); convergence limited to single modes |
+| 4 | N3 restored; the statement on ratios limited to a rate equal in all directions |
+| 5 | Y: local removal, a formula for g_b, the hidden choices, not D's limit |
 
 **Limits.** Waleffe (1992, 1993), Greenspan (1969) and Cambon & Jacquin (1989) are used from memory. Rubinstein & Zhou (2004), a reduced eddy viscosity for this pipe from two-point closure, is closed; no open copy was found and it is not read.
 Zhu et al. (2019, abstract) needed a return-to-isotropy hybrid for growth in plain shear, so A2 is under pressure without rotation as well.

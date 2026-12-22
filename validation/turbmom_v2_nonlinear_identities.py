@@ -34,12 +34,14 @@ def rate(r):
     for _ in range(80):
         y = 0.5 * (lo + hi)
         mm = 1.5 * y
-        g = (0.5 * wm * (1.5 * mm / (mm**2 + (4 * r * n3)**2)).mean(1)).sum()
+        # n3 is uniform on (-1, 1) when k is isotropic, so the average is an arctangent
+        g = 1.5 * np.arctan(4 * r / mm) / (4 * r)
         lo, hi = (y, hi) if g > y else (lo, y)
     return y
 
 
 print("T4 weak limit: mean of n3^2 =", round(float((0.5 * wm * (n3**2).mean(1)).sum()), 6), "(exact 1/3)")
+print('T4 strong limit, exact: 3 pi/16 =', round(3 * np.pi / 16, 6))
 for r in (0.05, 0.1, 0.2, 0.5, 1, 2, 5, 20):
     y = rate(r)
     print(f"T4 Omega/h0 {r:<5} loss/h0 {y:.4f}   times Omega/h0 {y * r:.4f}   weak form {1 - 32 * r**2 / 27:.4f}")
@@ -83,3 +85,12 @@ kt_, kz_ = kp_ * S_ / g, -kp_ * A / g
 Bq = (A + 2 * Om) * kz_ - S_ * kt_
 print("T8 2 Om k_z B/k^2 - w0^2 k_p^2/k^2 =",
       sp.simplify((2 * Om * kz_ * Bq - w2.subs(G, g) * kp_**2) / (kr_**2 + kp_**2)))
+
+# T9. the same eddies per <u_r^2>, and the extra loss a one-point model would infer. a = 2 Om A/G
+aa = sp.Symbol("a", positive=True)
+ratio = sp.simplify(sol[re] / sol[rr]).subs(Om, aa * G / (2 * A))
+print("T9 <u_r u_e>/<u_r^2> + G h/(h^2 + 2 a G + 4 a^2) =", sp.simplify(ratio + G * h / (h**2 + 2 * aa * G + 4 * aa**2)))
+print("T9 its magnitude falls as h falls only if h^2 < 2aG + 4a^2: derivative numerator:",
+      sp.factor(sp.numer(sp.together(sp.diff(G * h / (h**2 + 2 * aa * G + 4 * aa**2), h)))))
+print("T9 inferred loss rate G <u_r^2>/|<u_r u_e>| - h - 2a(G + 2a)/h =",
+      sp.simplify(-G / ratio - h - 2 * aa * (G + 2 * aa) / h))

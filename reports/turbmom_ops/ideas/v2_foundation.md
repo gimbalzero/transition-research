@@ -14,6 +14,7 @@ no candidate was compared with data for this page. Algebra: `validation/turbmom_
    shear and rotation but **left out the azimuthal mean shear**, which in the simulations is as large as the local
    rotation up to N = 1. With it, the eddies that are never sheared away become stable oscillators (section 3). The test stands as a failure of
    axial shear plus rotation without that shear, isotropic start, one rotation-blind lifetime; the full linear operator is untested.
+   **Screened since: S-V2-1 failed on all three lines** ([result](../b1d/screen_v2_1.md)). With that shear solved for, linear theory with a fixed lifetime gives too little stress and the wrong swirl.
 4. **Two candidates, one foundation.** D: the stress as a function of eddy direction, at a point. Y: the same exact linear dynamics
    kept across the layer. D is the local limit of Y. Both are known frameworks; neither is called new.
 5. **Neither is shown to work.** D has already failed blind tests in this repository when rotation is present (section 5). I do not
@@ -114,6 +115,9 @@ A solid-body core would have A = 0; the simulations do not have one.
   balance but has no tilt, so nothing ties its u_theta u_z to it.
 - "The pressure cancels the Coriolis source of u_theta u_z" and "u_theta u_z is small" are the same fact in a steady balance if the slow pressure term is proportional to u_theta u_z, as in the models used here.
 
+**After the screen (2026-12-22).** Two of these readings failed S-V2-1 and are withdrawn: that zero <u_r u_theta> sets A in local linear theory (it asks for p of 2.5 to 3.4, or has no root, against 2.0 to 1.4), and
+that this makes <u_theta u_z> small (at N = 1 the ratio is 2.4, simulated 0.12 to 0.35). The equations above are not affected.
+
 **What this does not show.** It was written knowing the pipe data. These are statements about single modes with k_r = 0, not about the
 stress. Whether the sum over modes gives the right size is the screen in section 6.
 
@@ -187,9 +191,9 @@ small scales. **At least 3 numbers** (two fitted, one chosen; see [v2_nonlinear_
 | Sink flow | streamwise strain exact in the operator | same, similarity form needed |
 | Free shear | defined; round against plane jet: strain differs exactly, size unknown | needs similarity form |
 
-## 6. Screens. None has been run
+## 6. Screens
 
-**S-V2-1 (first; minutes).** The linear theory of S-RDT with the missing shear A, solved from <u_r u_theta> = 0. The plan, the lines and what each failure means are in
+**S-V2-1 (run 2026-12-22: all three lines fail; [result](../b1d/screen_v2_1.md)).** The linear theory of S-RDT with the missing shear A, solved from <u_r u_theta> = 0. The plan, the lines and what each failure means are in
 [screen_v2_1_plan.md](../b1d/screen_v2_1_plan.md), rewritten after the ruling and before any run with A.
 
 **S-V2-2 (for Y; only after its rate is written down and judged).** Log layer alone, constants set on homogeneous shear and decay, no channel data.
@@ -198,13 +202,13 @@ small scales. **At least 3 numbers** (two fitted, one chosen; see [v2_nonlinear_
 
 ## 7. What I would bet on
 
-| Statement | How sure |
-|---|---|
-| Direction must be in the state for one rule to cover the pipe and the curved and rotating channels | 80% |
-| The missing azimuthal shear is a main part of the pipe's explanation | 60% |
-| D, as written, passes every 1-D row | under 3% |
-| Y, or D with rolls supplied by Y's operator, passes every row | about 5% |
-| D does better on F3 than the published stress model | about 40% |
+| Statement | Before S-V2-1 | After |
+|---|---|---|
+| Direction must be in the state for one rule to cover the pipe and the curved and rotating channels | 80% | 70% |
+| The missing azimuthal shear is a main part of the pipe's explanation | 60% | 15% |
+| D, as written, passes every 1-D row | under 3% | under 1% |
+| Y, or D with rolls supplied by Y's operator, passes every row | about 5% | about 3% |
+| D does better on F3 than the published stress model | about 40% | about 20% |
 
 The bet is the shared exact operator. The weak point of both is the nonlinear part under rotation (A2, A3), and it should be derived
 before any solver is written.
@@ -234,4 +238,4 @@ before any solver is written.
 | 10 | constants given as lower bounds; A2b listed |
 | 11 | N1's scope |
 
-N3's strength is also corrected in v2_nonlinear_part.md, section 3: the two contraction runs enter with different measured states.
+N3 stands at full strength. I had called it weaker because of the entry states; the judge's rerun shows that this makes no difference (v2_nonlinear_part.md, section 3).
