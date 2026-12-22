@@ -96,8 +96,12 @@ README already gave the difference.
 - Spalart & Allmaras quote a wider measured range at K = 1.5e-6 without naming a source: Re_theta 700 to 800, H 1.35 to
   1.42. A quoted range with no source is not a reference under part b.
 - **Declared:** this was found while reading a paper that prints S-A's result at K = 1.5e-6 (760 and 1.35), which is outside
-  both bands there, before and after. No reference model has been scored on these rows. Our own rules' older sink-flow
-  results against the same DNS are in Result 86.
+  both bands there, before and after. No reference model has been scored on these rows.
+- **Declared, and missed at first (the judge's finding 1):** the change favours our own rules. In Result 86, Re_theta at K
+  2.5e-6 was 369 (principle, -11.1%) and 359 (option set, -13.5%). Both fail at 3% and pass at 17.9%. H there (+10%, +12%)
+  and the rows at the other two K fail before and after.
+- Judge: FROZEN WITH LIMITS (`../judge/b1d_sink_bands_gate.md`). Its own readings of the four differences are -1.4%, -18.0%,
+  +0.69% and +1.33%. The clause that keeps the floor is upheld. Jones & Launder's own paper has not been read.
 
 ## Open: four sink-flow centres look 1 to 2% high (found 2026-12-22; nothing changed)
 The centres that are our own readings of the two figures were read again with references inside the plot: for Re_theta the two
@@ -112,7 +116,20 @@ Against the axis ticks alone H comes out about 0.004 higher than against the lin
 | H, K 2.75e-6 | 1.553 | 1.538 | 1.0% | 1% |
 
 The data README had warned of about 2% in Re_theta (its reading gave 700 and 422 for 690 and 415) and 0.01 in H. An H error as
-large as the band can decide a row. Changing a centre needs the owner's approval; the judge is asked to read the figures.
+large as the band can decide a row. Changing a centre needs the owner's approval.
+
+**The judge's reading (2026-12-22) agrees**, and the paper has other routes to H:
+
+| Centre | Frozen | Judge's reading of the dot | Figure 4 edge velocity with Re_theta | Figure 3 profile integrated |
+|---|---|---|---|---|
+| Re_theta, K 2.75e-6 | 393 | 385 ± 4 | - | - |
+| H, K 1.5e-6 | 1.435 | 1.419 ± 0.005 | 1.413 ± 0.008 | about 1.425 ± 0.01 |
+| H, K 2.5e-6 | 1.544 | 1.530 ± 0.005 | 1.517 ± 0.008 | about 1.520 ± 0.01 |
+| H, K 2.75e-6 | 1.553 | 1.540 ± 0.005 | - | - |
+
+The text's beta = -0.58 at K 1.5e-6 gives H 1.381, anywhere from 1.353 to 1.410 once its rounding is allowed for. Part c would
+be 2.7% from the printed digits and 0.6% allowing for the rounding; SPEC does not say which, so that is part of the decision.
+The three H rows are not scored until it is made.
 
 ## Independent sources looked for in the second pass
 

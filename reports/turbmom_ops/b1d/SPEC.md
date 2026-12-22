@@ -275,6 +275,9 @@ sink flow; the judge audits them before the first score.
     1996. It pushes none out.
   - Doubling the Superpipe figure matters for four known values: 4af S-A +2.01%, k-ω −1.95% and SST +1.34%, and 8f S-A
     +1.97%, pass at 2.2% and would fail had the 1.1% been a 95% figure (bands 1.1% and 1.4%).
+  - The sink-flow change of section 12 moves two known results of our own rules. In Result 86 Re_θ at K 2.5e-6 was 369
+    (principle, −11.1%) and 359 (option set, −13.5%): outside the old 3%, inside the new 17.9%. Their H there fails before
+    and after, and so do their K 1.5e-6 and 2.75e-6 rows. Those runs are not B1D scores.
 - **Effect of scoring in 1-D, stated in advance.** It turns k-ω rows from fail (unsettled mesh) to a real verdict. The
   spectral values put at least 7 of them inside the band. This helps a reference model, not our rule.
 - **Not comparable** with scores from SU2 or from benchmark v7.
@@ -308,7 +311,7 @@ sink flow; the judge audits them before the first score.
 | identity between columns of one file | 5: rotating pipe (the judge also integrated the profiles: within 0.005%) |
 | wall slope only, which does not test the scored number | 11: channel 5, Couette 6 |
 | read against a different definition | 2: rough channel ΔU⁺ |
-| none; the source gives one number | 25: annulus 12, Corenflos 5, Cheng 2, sink flow 6 |
+| none; the source gives one number | 25: annulus 12, Corenflos 5, Cheng 2, sink flow 6 (corrected 2026-12-22: the sink-flow source does give second routes to H at K 1.5e-6 and 2.5e-6, and they lie below the centres; `bands_notes.md`) |
 
    The last three lines stand on the transcription alone and are marked so in every table. The open channel row at Re_τ 994
    and the supersonic channel centres are themselves profile integrals; for the supersonic ones the second route is the total
@@ -339,7 +342,9 @@ Every table of results on these rows repeats the ones that apply.
 - Neither the rows nor the bands were set blind (section 9).
 - Couette-Poiseuille KKH CP2: its two walls are not independent tests. A rule that obeys the force balance passes both
   only if its fixed wall lands between 0 and +0.91%.
-- Sink flow, Re_θ at K 2.5e-6 (±17.9%): catches large errors only.
+- Sink flow, Re_θ at K 2.5e-6 (±17.9%): catches large errors only, and the evidence for the width lies on the low side
+  only. A pass there does not show accuracy.
+- Sink flow, the three H rows: the centres look about 1% high, as much as the band. Not to be scored until that is settled.
 - Superpipe 18f and 21f (±5.5%) separate models poorly, and their independent evidence lies on the low side only.
 - Open channel at Re_τ 3009 and 6010: 0.3% is probably too tight, because independent simulations of this flow at lower
   Re_τ differ from this source by 0.5 to 1.2%.
