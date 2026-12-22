@@ -429,6 +429,14 @@ grade each wall by its own. In the 24-case run stronger over weaker wall is 8.7 
 CP2 (the stronger wall's first cell at y+ 0.56 and 0.54 in place of 0.4, the weaker far finer than needed), at most 1.9
 elsewhere. The judge accepted it; it counts, and it is not rerun on a regraded grid later.
 
+## 19. Run 1 (52dfa9cf): parts moved to a second machine
+
+Ordered by the coordinator (five parts, 031 032 035 036 037) to use a free machine. At 2026-12-22 21:58:46 UTC parts 031,
+032 and 035 had already started on the first machine, so only **036 and 037** move. The first machine's permission file
+was removed then, so its shards can no longer start a part (the running ones are past the check; their shard logs will
+show 036 and 037 as not run there). The second machine uses the same commit 52dfa9cf, options, package versions and run
+list (`rsm_runs.jsonl`, copied as it stood), each part once. No record had been opened.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
