@@ -47,6 +47,7 @@ already been touched by some version of our code (SPEC section 9).
 | 1 | 12-22 | laminar limit (arithmetic; the whole rotating-channel table, row values included, was printed) | rotating channel Re_b 30000 | Re_τ | laminar only at Ro 2.4 and 2.7 |
 | 16 | 12-22 | rotating pipe with the simulated u_θu_z: what the pressure terms must do, and an extra loss rate equal to the Rayleigh frequency (post hoc) ([report](../ideas/inventor/2026-12-22_stabilised_walls_followup.md)) | rotating pipe, four Reynolds series | four quantities | the elongation factor is dead: it leaves u_θu_z 2 to 18 times too large; the rate fits u_zu_r up to N = 2 but not u_θu_z |
 | 4 | 12-22 | the same rate, unchanged; line first | curved channel Re_b 40000, convex side, r_c/H 40.5, 20, 10, 6 | required rate over predicted | killed: 0.82, 0.54, 0.32, 0.19 (allowed 0.5 to 1.5 at three of four) |
+| 1 | 12-22 | "the same rolls in both flows", paper estimate ([page](../ideas/v2_couette_bound.md)) | plane Couette against plane channel, Re_τ about 500, 950, 2000 | ww at equal y/h | can't be the whole explanation: Couette +0.8 u_τ² at y/h 0.1. Not added to M above; the total is kept on the coordinator's branch |
 
 ## Owed before version 1
 

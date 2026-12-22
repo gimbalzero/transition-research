@@ -35,6 +35,7 @@ The judge's wide window (-0.99 to +0.48; here -1.00 to +0.50) is real, but it ex
 
 ## Limits
 - Plain shear is treated as steady. The stresses still drift a little in the sources, most in the run Rogers & Moin w (b_11 = 0.32).
+- **The scan's routine can miss equilibria with large |b|** (found later). A closed form replaces it and gives the same answer: [what_a_rule_needs.md](what_a_rule_needs.md), section 3, T1.
 - The scan takes states on a grid of 16 x 12 x 6 at three values of P/eps.
 - HOM14 is the only laboratory flow in the verdict that can feel rotation, and its files state no uncertainty. **Lines 2 and 4 fail separately, so the verdict doesn't rest on it.**
 - **HOM12's rotation can't act on any model of this kind** (shown in the plan, and zero in the run). The measured effect of about +0.04 is missed by all of them, the published one included.
