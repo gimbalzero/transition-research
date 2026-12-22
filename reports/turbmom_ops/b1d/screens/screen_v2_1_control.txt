@@ -1,0 +1,16 @@
+self-test: mode equation against its matrix form, worst difference below 1e-12: True
+self-test: two shears equal one turned shear, within 0.1%: True
+self-test: A alone equals S alone, relabelled, within 0.1%: True
+control: A = 0 against S-RDT's printed values (F, uv0/vv0, uv ratio, vv ratio)
+  N 0.25 0.969/0.969 0.669/0.67 1.011/1.01 1.043/1.04 same
+  N 0.5  0.974/0.974 0.740/0.74 1.101/1.1 1.130/1.13 same
+  N 1    1.147/1.147 0.878/0.88 1.804/1.8 1.573/1.57 same
+  N 2    1.655/1.655 1.203/1.2 27.256/27.26 16.471/16.47 same
+  N 4    1.217/1.217 1.386/1.39 851.777/851.78 699.944/699.94 same
+control: PASS
+numerics at A = 0: change of F against base
+  N 0.25 fine -0.00%  long +2.11%
+  N 0.5  fine -0.00%  long +6.55%
+  N 1    fine -0.01%  long +29.80%
+  N 2    fine -0.03%  long +61.59%
+  N 4    fine -0.03%  long +54.24%
