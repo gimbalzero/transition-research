@@ -387,8 +387,9 @@ In short, upper values that work from both starts: 0.09, 0.06, 0.04, 0.02; upper
 
 ## 18. Amendment: the grid of the six added cases is graded at each wall by its own value
 
-**The six cases have NOT started:** the permission check of the session that was to run them refused its setup step, and
-the coordinator is asking the owner.
+**The six cases:** the permission check of the session first given them refused its setup step; that session made no
+checkout, permission file or solve. They were started 2026-12-22 22:25 UTC on the coordinator's machine, after the
+owner's approval.
 
 Decided by the coordinator after the judge's off-row finding, when none of these six cases had been solved from own-wall
 starts (the 24-case run from own-wall starts was under way, its values unopened).
