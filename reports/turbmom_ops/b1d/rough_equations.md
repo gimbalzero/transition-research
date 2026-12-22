@@ -1,6 +1,7 @@
 # Rough walls: the equations of the option, for two independent codes
 
-Status: draft for version 2, not judged. Derivation: [rough_wall.md](../ideas/rough_wall.md). This page is complete by itself, so that a
+Status: draft, not judged. **The transition law of section 2 (between k₁ and k₂) failed its screen** ([S-ROUGH-B](screen_rough.md)); it stays here so that
+the two codes solve the same equations. Derivation: [rough_wall_v2.md](../ideas/rough_wall_v2.md). This page is complete by itself, so that a
 second code can be written from it alone. Nothing here is a benchmark row.
 
 ## 1. The rule on a smooth wall (version 1, parallel flows)
@@ -38,6 +39,7 @@ k_s = 0 is the smooth wall: the smooth code path, bit for bit. Otherwise, for po
 
 ## 4. Agreement test (none of these is a benchmark row)
 
+A pair of k_s values is (inner, outer) for the annulus and (wall at y = 0, wall at y = 2h) for plane flow; in Couette flow the first moves at −U_w.
 Two codes agree if every output is within 0.02%, each code grid-converged to 0.005%.
 
 | # | Flow | Inputs |

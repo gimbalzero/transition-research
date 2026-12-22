@@ -1,0 +1,28 @@
+"""Numbers of ideas/rough_wall_v2.md for the fully rough part: size of the shift, and one rough and one smooth wall.
+Models only; no benchmark row, no data.  Code: src/turbmom/b1d_rough.py."""
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from turbmom import b1d_rough as R  # noqa: E402
+from turbmom import b1d_v1 as V  # noqa: E402
+
+_, _, B0 = R.canonical()
+
+
+def line(bs):
+    return lambda k, B: math.log(k) / V.KAPPA + B - bs if k > 0 else 0.0
+
+
+print(f"limit exp(-kappa Bs) = {math.exp(-V.KAPPA * R.BS):.5f}")
+for k in (90.0, 300.0, 1000.0, 1e4, 1e5):
+    d = R.shift(k)
+    l0 = float(V.length(d, d, 1.0))
+    print(f"k_s+ {k:8.0f}: delta/k_s {d / k:.5f}  l(0)/k_s {l0 / k:.5f}")
+print("sand law minus fully rough line at k_s+ 80, 100: "
+      + ", ".join(f"{R.sand(k, B0) - line(8.5)(k, B0):+.4f}" for k in (80.0, 100.0)))
+print("one rough, one smooth wall, Re_* 5000: tau_rough/tau_smooth-wall, Bs 8.5 (8.7, 8.3); two grids")
+for ks in (0.02, 0.04):
+    run = lambda bs, n: R.solve(dict(flow="two_walls", Re_star=5000, ks=(ks, 0.0)), n, law=line(bs))[0]["tau_ratio"]
+    print(f"k_s/h {ks}: {run(8.5, 3200):.4f} ({run(8.7, 3200):.4f}, {run(8.3, 3200):.4f})  grid {run(8.5, 1600) - run(8.5, 3200):+.1e}")

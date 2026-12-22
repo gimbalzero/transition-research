@@ -1240,6 +1240,10 @@ each is quoted from a compilation that was read.
 
 | Key | Full citation | DOI or URL | Used for | PDF |
 |---|---|---|---|---|
+| AbderrahamanElena2019 | Abderrahaman-Elena, N., Fairhall, C. T. & García-Mayoral, R. (2019). Modulation of near-wall turbulence in the transitionally rough regime. J. Fluid Mech. 865 | arXiv:1808.10825 | data/rough_wall_cubes_abderrahaman2019, screen S-ROUGH-B; Table 1 read by a helper | open |
+| Afzal2007 | Afzal, N. (2007). Transitional roughness friction law, J. Fluids Eng. 129, 1255 (title not verified) | doi? | b1d/screen_rough.md, rival law, through Genic & Jacimovic 2019 (ITM Web Conf. 29, 02001); not read | wanted |
+| Ligrani1986 | Ligrani, P. M. & Moffat, R. J. (1986). J. Fluid Mech. 162, 69 (title not verified) | doi? | src/turbmom/b1d_rough.py, sand's transition, through Durbin & Yin 2026 (arXiv:2603.22737) eq. 2; not read | wanted |
+| Ma2021 | Ma, R., Alamé, K. & Mahesh, K. Direct numerical simulation of channel flow over a random rough surface (title not verified) | arXiv:1907.10716 | b1d/screen_rough_plan.md: set-up only, results kept closed | open |
 | Rotta1962 | Rotta, J. C. (1962). Turbulent boundary layers in incompressible flow. Prog. Aerospace Sci. 2 (details unverified) | none found | ideas/rough_wall.md (displaced wall); not read | wanted |
 | AupoixSpalart2003 | Aupoix, B. & Spalart, P. R. (2003). Extensions of the Spalart-Allmaras turbulence model to account for wall roughness. Int. J. Heat Fluid Flow 24, 454-462 | 10.1016/S0142-727X(03)00043-2 | ideas/rough_wall.md, through the NASA TMR page (https://tmbwg.github.io/turbmodels/spalart.html); paper not read | wanted |
 | Knopp2009 | Knopp, T., Eisfeld, B. & Calvo, J. B. (2009). A new extension for k-ω turbulence models to account for wall roughness. Int. J. Heat Fluid Flow (details unverified) | doi? | ideas/rough_wall.md; search summary only | wanted |
