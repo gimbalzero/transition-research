@@ -76,3 +76,24 @@ Neither paper has anything split by wave vector for the slow term. Neither gives
 | Isaza & Collins 2009, J. Fluid Mech. 637: homogeneous shear at S k/eps-type numbers 3, 15, 27 | slow term over our range of shear, **not** by wave vector (as far as seen). Would settle R6 and R7 in our range | closed, not read; the definition of their shear number not checked |
 
 **The cheapest next evidence** is Isaza & Collins (range), then the Re_tau 5200 split (wave vector). Asking authors is the owner's decision; nobody was contacted.
+
+**Corrections after the judge's audit of the requirements page.** "2 to 7" above mixes two bases; the angles are for the slow term without dissipation anisotropy, which this paper does not give and which halves the angle in HOM25. "Stress carriers against
+streaks" is a picture, not a finding.
+
+---
+
+# Part 3: plane channels. Criteria, written before opening the papers
+
+**Sources to open** (lawful free copies): Gerolymos, Senechal & Vallet 2013 (arXiv 1101.1876): slow and rapid redistribution, wall echo apart, low Reynolds number; Kim 1989 as NASA TM 101084. Not found free so far: Chang, Piomelli & Blake 1999.
+Seen: their abstracts only.
+
+**Where:** stations with S k/eps between 3 and 6 and production within 20% of dissipation; with Re_tau about 180 that is the short range from about y+ 40 to y/h 0.6. Stresses, eps and its anisotropy at the same Reynolds number come from the paper, else from a simulation we hold.
+
+**Two definitions, both tested:** (a) the slow term; (b) the slow term minus 2 eps times dissipation anisotropy. Each with and without the slow wall echo. Axes: 1 stream, 2 wall-normal.
+
+| | Confirms the effect in our range | Removes it |
+|---|---|---|
+| angle between -(term) and b, median over the stations | at least 8 degrees in the sense of HOM25 (negative), for **both** (a) and (b) | below 4 degrees in size for both |
+| rate of b_12 over rate of b_11 (HOM25's definition, slow plus dissipation) | at least 2 | between 0.7 and 1.5 |
+
+Anything else, or the two measures disagreeing, or reading errors larger than the margins: **undecided**. The wall echo is a separate mechanism: if the answer changes with it, that is reported as such. No candidate is compared.
