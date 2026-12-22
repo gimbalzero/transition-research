@@ -4,7 +4,9 @@ One page, paper only, not judged. Asked by the coordinator after A137 failed ([S
 [`turbmom_rough_drag_balance.py`](../../../validation/turbmom_rough_drag_balance.py) (`.log`). **Nothing was compared with the cubes** or any row. The only
 comparison is with the printed fit to sand.
 
-**Answer: not yet.** It gives a mechanism for the width and needs no fitted drag coefficient, but it leaves open one height and how fast the viscous drag
+**Closed 2026-12-22:** z could not be had from geometry ([rough_reference_height.md](rough_reference_height.md)). The bound of section 2 stands.
+
+**Answer when written: not yet.** It gives a mechanism for the width and needs no fitted drag coefficient, but it leaves open one height and how fast the viscous drag
 is sheltered. No candidate is proposed.
 
 ## 1. The balance
