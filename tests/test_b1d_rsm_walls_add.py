@@ -16,6 +16,8 @@ assert not any(X.R.is_frozen(i, r) for i, r in stand.items())
 for case, group in X.T.cases(rows) + X.T.cases(stand):
     lo, hi = case["utau_walls"]
     assert 0 < lo < 0.2 and 0 < hi < 0.2 and lo != hi, case
+    g0, g1 = case["stretch_walls"]
+    assert (g0 > g1) == (lo > hi), case
 """
 
 
@@ -34,3 +36,15 @@ def test_no_row_without_the_permission(tmp_path):
     done = run(["tools/b1d_rsm_walls_add.py", "start", "--out", str(tmp_path / "o"), "--ledger",
                 str(tmp_path / "list"), "--run-rows"], tmp_path)
     assert done.returncode != 0 and "without the permission" in done.stderr, done.stderr
+
+
+def test_equal_walls_give_the_one_wall_grid():
+    sys.path.insert(0, str(ROOT / "src"))
+    import numpy as np
+    from turbmom import b1d_rsm, b1d_ssglrr as m, b1d_ssglrr_graded as G
+    case = m.rotating_channel(20000, 1.0, 0.05)
+    case.stretch_walls = [case.stretch, case.stretch]
+    np.testing.assert_allclose(G.faces(case, 100), b1d_rsm.faces(case, 100), rtol=0, atol=1e-12)
+    case.stretch_walls = [case.stretch, 0.5 * case.stretch]
+    y = G.faces(case, 100)
+    assert np.all(np.diff(y) > 0) and y[1] - y[0] < y[-1] - y[-2]

@@ -64,7 +64,8 @@ NOT_ADDED = ("Corenflos intermediate and the five CPQS rows: the source gives a 
              "row, but the runs joined here did not start that wall from it (Corenflos started it from the other wall's "
              "value; the CPQS rows are from the rms-start run).")
 ADDED = ("The five CPQS rows and Corenflos intermediate are started from each wall's own reference value (the wall "
-         "without a row from the source's value); those results count and the earlier ones are printed beside.")
+         "without a row from the source's value), on a grid graded at each wall by that wall's value; those results count "
+         "and the earlier ones are printed beside. \"unconverged\" on these six means this iteration on this grid.")
 LAYERS = ("Sink flow and supersonic channel and pipe: second code turbmom_b1d_ssglrr_layers_compare.log; checks of SPEC "
           "section 8 from turbmom_b1d_ssglrr_laminar_layers.log and the flow's own lines of "
           "turbmom_b1d_ssglrr_layers_mms.log. That second code covers one condition per flow; the judge's own solver adds "

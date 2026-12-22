@@ -385,6 +385,39 @@ So the solution the model has here is reached from other starts; the failure of 
 In short, upper values that work from both starts: 0.09, 0.06, 0.04, 0.02; upper values that do not from the first start:
 0.01 (only the coarse-grid state, on 400 cells) and 0.003 (nothing); from the tenfold start all of them work.
 
+## 18. Amendment: the grid of the six added cases is graded at each wall by its own value
+
+Decided by the coordinator after the judge's off-row finding, when none of these six cases had been solved from own-wall
+starts (the 24-case run from own-wall starts was under way, its values unopened).
+
+**Reason.** The six cases of `tools/b1d_rsm_walls_add.py` (five CPQS rows, Corenflos intermediate) have walls of very
+different friction. A grid graded at both walls by one wall's friction velocity is a poor grid for them, and a failure
+caused by it would say nothing about the model.
+
+**Change.** Each wall's grid parameter is g = stretch_for(u_τ,wall Re, n = 200), the same rule as before; the two are
+joined by Vinokur's two-sided tanh function, which is the old grid exactly when the walls are equal. The same rule holds
+on every grid to 25600. Nothing else changes (`src/turbmom/b1d_ssglrr_graded.py`). An "unconverged" on these rows means
+this iteration on this grid.
+
+**Off the rows** (CPQS definition, Re 4500, P 0.0041, lower wall 0.09). Judge: with the first start, the one-wall grid
+fails on all of 100 to 1600 cells at upper 0.003 and the two-wall grid converges from 200; at 0.007 it converges from
+400 against on none. Here (`turbmom_b1d_ssglrr_graded.log`, and `_residual.log` for the one-wall first start):
+
+| upper wall | grid, start | converged on |
+|---|---|---|
+| 0.003 | one-wall, first | none of 100 to 3200 |
+| 0.003 | two-wall, first and tenfold | all of 100 to 3200 |
+| 0.007 | two-wall, first | 800 to 3200 (none of 100 to 400) |
+| 0.007 | two-wall, tenfold | all |
+
+At every converged solve the largest scaled residual is at most 5.6e-9 and the held correction at most 1.2e-8 (a small
+shift alone cannot tell a false state; a large correction can). Where both grids converge they give the same Re_τ within
+7.7e-7 from 800 cells up (limit of step 2: 2e-4 and more).
+
+**The 24-case run** grades both walls by the rms of the two starting values. Stronger over weaker wall: Couette-Poiseuille
+CP3 8.7 and CP2 3.1 (the stronger wall's first cell at y+ 0.56 and 0.54 in place of 0.4, the weaker wall far finer than
+needed); all other cases at most 1.9. Nothing is changed there.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the

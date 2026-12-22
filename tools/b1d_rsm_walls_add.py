@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The six cases added to the per-wall list: the five CPQS rows and Corenflos intermediate, each wall's own start.
+"""The six cases added to the per-wall list: the five CPQS rows and Corenflos intermediate, each wall's own start and a
+grid graded at each wall by that wall's own value (baseline_rsm.md section 18).
 
     python tools/b1d_rsm_walls_add.py plan | start --out DIR [--run-rows] | part --index N --out DIR [--run-rows]
     python tools/b1d_rsm_walls_add.py answers DIR --answers A.json --notes N.md [--trial]   (also --blind, --rulings)
@@ -23,6 +24,7 @@ import b1d_rsm_walls as W  # noqa: E402
 
 A, O, R, T = W.A, W.O, W.R, W.T
 OWN_TOOL = "tools/b1d_rsm_walls_add.py"
+GRADED = "src/turbmom/b1d_ssglrr_graded.py"
 CPQS = "data/couette_poiseuille_cpqs/README_source.txt"
 CORENFLOS = "data/couette_poiseuille_corenflos/corenflos_cases.dat"
 NU, GAP = 1.5e-5, 0.0297                     # Corenflos: air, m^2/s; the full gap h, m (the data file's header)
@@ -44,6 +46,13 @@ def corenflos_moving():
     raise ValueError("no intermediate case in the Corenflos file")
 
 
+def stretches(case, walls):
+    """each wall's own grid parameter, by the rule the case's one-wall grid uses (b1d_ssglrr_more.build)."""
+    model = R.load(ROOT, "b1d_ssglrr")
+    scale = {"cp_cpqs": lambda: case["Re"], "cp_flowrate": lambda: case["Re_q"] / 2}[case["flow"]]()
+    return [model.stretch_for(ut * scale, n=200) for ut in walls]
+
+
 def cases(rows):
     rows_map = R.load(ROOT, "b1d_rows_map")
     out = []
@@ -62,7 +71,7 @@ def cases(rows):
             walls = [0.25 * fixed if trial else corenflos_moving(), fixed]     # the moving wall is at y = 0
         else:
             continue
-        out.append((dict(case, utau_walls=walls), group))
+        out.append((dict(case, utau_walls=walls, stretch_walls=stretches(case, walls)), group))
     return out
 
 
@@ -71,11 +80,19 @@ def trial_rows():
             if "Re_Uw_h_over_nu" in r["case_inputs"] or "Re_q" in r["case_inputs"]}
 
 
+def solve_case(case, group, log=None):
+    graded = R.load(ROOT, "b1d_ssglrr_graded")
+    with graded.installed():
+        return W._solve_case(case, group, log=log)
+
+
 def install():
     W.install()
     T.__file__ = str(Path(__file__).resolve())
     T.LEDGER = "reports/turbmom_ops/b1d/rsm_walls_add_runs.jsonl"
-    T.SOURCES = tuple(T.SOURCES) + tuple(f for f in (CPQS, CORENFLOS) if f not in T.SOURCES)
+    T.SOURCES = tuple(T.SOURCES) + tuple(f for f in (GRADED, CPQS, CORENFLOS) if f not in T.SOURCES)
+    A.MODEL_FILES = tuple(dict.fromkeys(tuple(A.MODEL_FILES) + (GRADED,)))
+    T.solve_case = solve_case
     T.OWN_TOOL = O.OWN_TOOL = OWN_TOOL
     T.flows, T.trial_rows, T.cases = lambda: ("couette_poiseuille",), trial_rows, cases
     before = T.provenance
@@ -93,8 +110,8 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     install()
     if argv[:1] == ["answers"]:
-        walls = R.load(ROOT, "b1d_ssglrr_walls")
-        with walls.installed():
+        graded = R.load(ROOT, "b1d_ssglrr_graded")
+        with graded.installed():
             return A.main(argv[1:])
     return T.main(argv)
 
