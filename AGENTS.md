@@ -85,6 +85,8 @@ These keep the results believable. They bind every session, and speed is never a
 - **No session waits for the owner** (owner, 2026-12-22). A helper takes its decisions from the coordinator's messages: its task, which branch
   to create or push, what to run, stop or hand over. It does not ask the owner to type or repeat anything in its own session. If it needs a decision,
   it asks its parent, goes on with work that does not depend on the answer, and never works around a refusal or a prompt the app shows: it reports it.
+- **Scored runs need no further yes from the owner** (owner, 2026-12-22): once the judge has allowed a run, the coordinator writes its local
+  permission file, starts it, and reports it. The file names one checkout, commit, model list and output directory, and is deleted when the run ends.
 
 ## Sessions, agents and models (owner)
 
