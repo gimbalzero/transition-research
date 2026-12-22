@@ -37,7 +37,7 @@ B_s = 8.5 is not fitted from this file; D90 does not load it.
 One reading by eye (mine), committed (`a70792bf`) before it was compared with the file. Of 192 rows the file has there,
 6 are wrong in some column (3 in λ, 1 in log Re, 1 in log k_s⁺, 1 in u/U); 20 rows are missing. Each difference was
 settled on an enlarged image of the scan, and the reading held in all of them. The 20 missing rows rest on this one
-reading.
+reading. All rows below 70 are marked "single reading" in the new file until a second reading of them is compared.
 
 [`nikuradse_friction_v2.dat`](../../../data/rough_wall/nikuradse_friction_v2.dat) holds all 362 rows, with the provenance
 of both readings and each misprint in the source flagged. The old file is unchanged. Results 39 and 49 are to be re-run on

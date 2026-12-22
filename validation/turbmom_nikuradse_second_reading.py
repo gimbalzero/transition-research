@@ -76,5 +76,6 @@ for i in range(len(low)):
         print(f"  missing r/k {low[i, 0]:5.1f} log Re {low[i, 1]:.3f} log100lam {low[i, 2]:.4f} logks+ {low[i, 4]:.3f}")
 
 v2 = np.loadtxt(D / "nikuradse_friction_v2.dat")
-print(f"version 2: {len(v2)} rows; flagged misprints "
-      f"{sum('# misprint' in l for l in (D / 'nikuradse_friction_v2.dat').read_text().split(chr(10))[10:])}")
+data = [l for l in (D / "nikuradse_friction_v2.dat").read_text().split("\n") if l and not l.startswith("#")]
+print(f"version 2: {len(v2)} rows; flagged misprints {sum('misprint' in l for l in data)}; "
+      f"marked single reading {sum('single reading' in l for l in data)}")

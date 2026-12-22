@@ -81,4 +81,4 @@ rows read 212; in the file 192; wrong in some column 6; missing 20
   missing r/k  60.0 log Re 5.033 log100lam 0.5400 logks+ 1.763
   missing r/k  15.0 log Re 4.000 log100lam 0.7300 logks+ 1.435
   missing r/k  15.0 log Re 4.366 log100lam 0.7780 logks+ 1.822
-version 2: 362 rows; flagged misprints 29
+version 2: 362 rows; flagged misprints 29; marked single reading 212
