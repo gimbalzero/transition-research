@@ -176,3 +176,30 @@ would_change: a published van Driest mixing-length residual against DNS with the
 
 For the previous item (one stress at the viscous edge) the rating stays N1, but its difference line should read: "Nickels 2004 already uses the stress at an implicit sublayer edge; yours uses damping exponent 1 with A, and τ̂^p in the length".
 
+
+
+---
+
+PRIOR-ART REPORT  stage=BEFORE  item=plane Couette data at Re_tau 100 to 150
+
+h = half-gap. "Opened" = header read by web fetch; nothing was saved to the repository.
+
+**1. Avsarkisov, Hoyas, Oberlack et al. 2014** (best). Box 20πh x 6πh. U+, u'v'+, y+ and dU+/dy+ columns, so total stress follows. No licence stated; citation asked; files corrected in 2015. Base: https://www.fdy.tu-darmstadt.de/media/fachgebiet_fdy/dns_daten/
+- `Couette_Retau125_data.txt`: opened
+- `Couette_Retau180_data.txt`: opened
+- `Couette_Retau250_data.txt`: listed, not opened
+
+**2. Lee & Moser 2018**, Re_tau 93 and 220; cite the paper. **Not opened**: https://turbulence.oden.utexas.edu/couette2018/ returned 503, the Houston mirror 404, and turbulence.lab.ua.edu did not resolve (it would need allowing in the network settings). Likely file, pattern inferred from the held R0500: `data/LM_Couette_R0093_100PI_mean_prof.txt` (also R0220); box unverified.
+
+**Kawamura** (terms not readable), base https://www.rs.tus.ac.jp/~t2lab/db/cou/text/
+- `Cou8600_C_ver2.dat`: opened, Re_tau 126, box 44.8 x 12.8 in full gaps
+- `Cou12800_A.dat`: opened, Re_tau 181, box only 3.2 x 1.6 full gaps
+
+**Pirozzoli**: 171 upward only; CC BY 4.0.
+
+**Held**: Pirozzoli 171, 260, 507, 986 and Hoyas-Oberlack (about 1000, 2000) in `data/couette_dns/`; Lee-Moser 500 in `data/couette_dns_lee_moser2018/`. Nothing at 90-150.
+
+**Benchmark rows** (F2, C_f): `couette.Cf` at Re170, 258, 509, 989, 1033, 1975. So Darmstadt 180/250 sit close to rows Re170/258.
+
+Not checked: Komminaho, Bech, Hu, Andreolli, Orlandi 2015.
+
