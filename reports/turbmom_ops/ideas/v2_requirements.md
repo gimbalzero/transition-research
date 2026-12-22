@@ -42,7 +42,7 @@
 | R22 | rough wall: nothing about the nonlinear part is held. Only: zero stress is not at the velocity maximum | - | published | Meyer 1979, through the D90 report |
 
 **R17 to R20 are not measurements of the nonlinear part alone:** rapid pressure and transport are in them. Only R6 to R8 isolate it.
-**Limits of R6 to R8:** one simulation, low Reynolds number, shear 3 to 5 times stronger than in a log layer. The rates in our own flows may differ in size.
+**Limits of R6 to R8:** one simulation, low Reynolds number, shear 3 to 5 times stronger than in a log layer. In a channel at Re_tau 180, R6 and R7 hold in the buffer layer only (section 4, item 6).
 
 ## 2. Measured pressure-strain and dissipation tensors
 
@@ -57,7 +57,7 @@
 |---|---|---|
 | Brethouwer 2005, J. Fluid Mech. 542: homogeneous shear with spanwise rotation, pressure-strain and correlations | R6, R7 with Om | open copy seen at kth.se, not read |
 | Okamoto 2014, J. Fluid Sci. Technol.: homogeneous shear with **streamwise** rotation, pressure-strain | the pipe without its walls | journal is open; not read |
-| Mansour, Kim & Moin 1988: channel budgets, slow and rapid split | R6, R7 at S k/eps 3 to 4 | from memory |
+| Mansour, Kim & Moin 1988: channel budgets, slow and rapid split | R6, R7 at S k/eps 3 to 4 | from memory; not opened. The split was read in Gerolymos et al. 2013 instead |
 | Rogers, Moin & Reynolds 1986 report (TF-25): split in moderate shear | the same | open, not read |
 | Jacquin et al. 1990; Morinishi et al. 2001; Yang & Domaradzki 2004: decay under rotation | R2, R13 | from memory |
 | Le Penven, Gence & Comte-Bellot 1985; Choi & Lumley 2001: return to isotropy | R13 | from memory |
@@ -95,4 +95,4 @@ R12: only the direction-dependent rate was tested (S-bend pass, overshoot missed
 3. **Earned:** there, the net nonlinear effect removes shear stress faster than the anisotropy held in streaks.
 4. **Not earned, and withdrawn:** that direction, size or a non-isotropic return is the missing structure. An age-dependent rate with isotropic return gives part of the effect. The direction law 3 n.R.n/q^2 gives almost none.
 5. **Rotation:** no form has a loss that responds to rotation and shear together, and the second simulation shows directly that it must.
-6. **The deciding question** is whether the effect exists at S k/eps 3 to 6, where our flows are. It is tested next in plane channels, where slow and rapid pressure-strain have been published apart.
+6. **In a plane channel at Re_tau 180 the test came out undecided** by the criteria fixed beforehand (`v2_requirements_papers.md`, Part 4). The effect is strong in the buffer layer (ratio 5 at y+ 28), gone by about y+ 60 and reversed in the core. From y+ 55 outward S k/eps hardly changes while the ratio halves. So R6 is not a general demand on our flows, and R7 is shown only near the wall. High Reynolds number is untested.

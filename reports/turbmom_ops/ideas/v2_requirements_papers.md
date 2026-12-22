@@ -97,3 +97,55 @@ Seen: their abstracts only.
 | rate of b_12 over rate of b_11 (HOM25's definition, slow plus dissipation) | at least 2 | between 0.7 and 1.5 |
 
 Anything else, or the two measures disagreeing, or reading errors larger than the margins: **undecided**. The wall echo is a separate mechanism: if the answer changes with it, that is reported as such. No candidate is compared.
+
+---
+
+# Part 4: plane channel, result
+
+**Read:** Gerolymos, Senechal & Vallet 2013, the part on pressure-strain and figure 12. Data: `data/channel_slow_rapid_gerolymos2013`; stresses, dissipation tensor and shear from the held Re_tau 186 simulation (`data/channel_dns`).
+Numbers: `validation/turbmom_v2_requirements_channel.py` / `.log`. The criteria of Part 3 were not changed.
+
+## Verdict by the fixed criteria: undecided
+
+Eight stations qualify: y+ 28 to 55, S k/eps 5.4 falling to 3.0.
+
+| Measure | Median (range) | To confirm | To remove |
+|---|---|---|---|
+| angle (a), slow term | **-11.4** (-19.5 to -4.9) | -8 or beyond: met | |
+| angle (b), with dissipation anisotropy | **-4.2** (-7.9 to -0.8) | -8 or beyond: **not met** | below 4 in size: just not met |
+| rate of b_12 over rate of b_11 | **2.1** (1.2 to 5.1) | at least 2: just met | |
+
+- **Wall echo does not matter here:** with it, -10.9, -3.8 and 2.0.
+- **Neither do the known errors:** pressure-strain raised 9% to match the second simulation, or the 4% difference in Reynolds number taken either way, moves the medians by at most 0.6 degrees and 0.2. Always undecided.
+
+## What the medians hide (seen after the reading; description, not a test)
+
+| y+ | S k/eps | angle (a) | angle (b) | rate ratio, b_12 over b_11 |
+|---|---|---|---|---|
+| 28 | 5.4 | -19.5 | -7.9 | 5.1 |
+| 35 | 4.1 | -14.8 | -5.8 | 3.0 |
+| 42 | 3.5 | -10.3 | -3.6 | 1.9 |
+| 55 | 3.0 | -4.9 | -0.8 | 1.2 |
+| 73, outside the window | 2.9 | -0.1 | +1.7 | 0.85 |
+| 98, outside the window | 2.8 | +4.4 | +4.0 | 0.6 |
+
+1. **The effect is strong in the buffer layer and gone by about y+ 60.** There the slow term is along the stress, and all of b_11, b_12 and b_22 go at about the same rate (1.04, 1.27, 1.26 at y+ 55).
+2. **Farther out it changes sign:** shear stress then goes *more slowly* than streamwise anisotropy.
+3. **S k/eps does not set it.** From y+ 55 to 98 that number stays at 2.8 to 3.0 while the ratio halves. Distance from the wall, turbulent transport and age are all candidates; these data can't tell them apart.
+
+## What this means for R6 and R7
+
+- **R7 near the wall:** the slow term is not along the stress at y+ 28 to 42. A slow term that depends on the stress alone misses that. In the short stretch near y+ 55 to 80, nothing here contradicts it.
+- **R6 as a general demand on our flows is not supported.** "Shear stress goes faster" holds in strongly sheared streaky turbulence and in the buffer layer, not in the core of this channel. It should not be used to reject a form for the core or the log layer.
+- **What is left for a rule to answer** is a ratio that runs from about 5 to below 1 across one channel.
+
+## Limits
+- One simulation, at a Reynolds number with no real log layer; the buffer layer and the core meet. **Nothing here speaks for high Reynolds number.**
+- Slow pressure comes from the whole depth of the channel, so a value at one height is not a local property.
+- Stresses and pressure-strain come from two different simulations. The parts of the 12 component miss their total by 5% at y+ 28.
+- The window is narrow: outside y+ 28 to 55, production falls more than 20% below dissipation or S k/eps leaves 3 to 6.
+
+## Other sources
+- **Kim 1989:** no slow and rapid pressure-strain profiles taken from it. **Chang, Piomelli & Blake 1999:** no free copy found; not read.
+- **Higher Reynolds number:** no published slow and rapid profiles found in two searches. The Re_tau 5200 split (Part 2) remains the lead; its data would test whether point 1 is a buffer-layer effect or a low-Reynolds-number one.
+- The other open question, S k/eps 3 to 6 without a wall, still needs Isaza & Collins 2009.
