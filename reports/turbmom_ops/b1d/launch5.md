@@ -1,0 +1,17 @@
+# B1D launch 5: k-omega on the five free-shear rows
+
+Written before the start, 2026-12-22. Ruling: [judge](../judge/b1d_free_kw_gate.md) (launchable with labels).
+
+- **What:** k-omega 2006; plane jet, round jet, plane wake, mixing r = 0 and r = 0.6; both starts; once. Parts `free` 0, 1, 2, 4, 5 of
+  `tools/b1d_run_rows.py` through `part`, as in [launch 4](launch4.md).
+- **Commit:** 6b64fb3e (`claude/b1d-solver-free`), a checkout of its own. Solver, runner, SPEC, rows and data are identical to 0ab6ea42, the commit of launch 4
+  (`git diff` empty). Fresh output directory; a permission file of its own, removed at the end.
+- **A failed part** is repeated only for a machine fault, and logged.
+- **Nothing is opened** until all five parts are written. Then the free-shear rows of S-A, k-omega and SST are published together, after the solver's full log
+  replays have passed.
+- **Labels that go with the scores:**
+  - r = 0.6 with k-omega was solved in development, from 2026-12-21 23:29 UTC on, and its 400 to 800 change (4.2e-4) was known beforehand; its second start is
+    checked by one code only near this ratio; "finer grid failed" is said if it occurs. "Unconverged" is possible and would stand.
+  - the plane-jet value of S-A was seen in development before launch 4;
+  - the criterion written beforehand for one of the three residual measures failed on some grids; the judge showed the effect on the spreading rate to be harmless.
+- **What may not be said:** a blind test; second-order fields at the limiter switches; "no solution" where a grid fails.

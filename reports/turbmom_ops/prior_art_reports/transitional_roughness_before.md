@@ -255,3 +255,53 @@ Not found online: Wilkie 1967, Lawn & Hamlin, TRG 539(W). Maubach and Dalle Donn
 - | Cowin1963 | Cowin, M., Wilkie, D. et al. (1963). Friction factor measurements in a rectangular channel with artificially roughened walls. TRG 539(W) | no URL | search | wanted |
 - Kjellstrom1966: add the OSTI link, status open.
 
+
+
+---
+
+PRIOR-ART REPORT  stage=BEFORE  item=rough wall at the zero plane, and balance inside the element layer
+
+**(1) The wall is Rotta's length shift with the origin relabelled** (my algebra, not a quoted statement). With Y = distance from the zero plane, U(δ)=0 and unchanged l_s(Y), set Y = y+δ. This is a no-slip wall at y with length l_s(y+δ), apart from O(δ/h) in total stress. Hence ΔU+ = U+_smooth(δ+), with δ+ = k_s+/30 (κ=0.41: δ=k_s/32.6). Rotta, and Cebeci & Chang (1978), differ only in choosing δ+(k_s+) from rough data (unverified: Δy+ = 0.9[√k+ − k+ exp(−k+/6)]). The fully rough form is the classical z0 = k_s/30.
+
+Failure, from my rough arithmetic rather than a source or solver: B_s=8.5 returns only asymptotically. ΔU+ is about 2 against Nikuradse's 7 at k_s+=70, about 8.5 against 10.5 at 300, and they meet near 1000.
+
+Nearest read (pp.1-6): Jia, Andreotti & Claudin 2023, l = κ(z+d/30){1−exp[−u*(z+d/3)/(25ν)]}. Their damping shift d/3, unlike d/30, was calibrated on rough-wall profiles.
+
+**(2) This is the discrete element method** (Finson; Christoph & Pletcher; Taylor, Coleman & Hodge 1985: unread).
+- Altland et al. 2023 (pp.1-5 read), rough channels: C0=1, sheltering a0=0.4, damped mixing length tapered inside the layer, k-ε above 1.3k_max, dispersive stress from a network trained on DNS. They say curve-fitted C_D limits earlier models to similar morphologies, and mixing length breaks down deep in the layer.
+- Kuwata, Suga & Kawaguchi 2018 (pp.2-6 read), second-moment: drag constants 71 and 0.79, calibrated on rough cases, including transitional hemispheres.
+- Sand, grit or cubes through the whole transitional range with nothing fitted to roughness data: **not found**.
+
+```
+NOVELTY (1) zero-plane wall
+stage: before
+rating: N1
+confidence: medium
+depth: shallow
+read_in_full: 0
+nearest: Rotta 1962 length shift (unread); Jia et al. 2023
+difference: constant shift k_s/30 with damping shifted equally
+would_change: that exact shift printed for this use -> N0
+```
+```
+NOVELTY (2) balance inside the layer
+stage: before
+rating: N1
+confidence: medium
+depth: shallow
+read_in_full: 0
+nearest: discrete element method (Taylor et al. 1985; Altland et al. 2023)
+difference: none in form; a no-roughness-fit version is at most N2, nearest work not excluded
+would_change: a transitional-range sand or cube prediction with no rough-data constant -> that version N0
+```
+
+**Also read** (pp.1-6): Aupoix, ETMM10, on k-ω SST roughness corrections, https://torroja.dmt.upm.es/congresos/ETMM10/1-Aupoix.pdf
+
+**papers.md lines** (first three URLs):
+- Jia, Andreotti, Claudin 2023, arXiv:2311.01746, https://arxiv.org/pdf/2311.01746
+- Altland et al. 2023, J. Turbomach. 145:101004, https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/92759/files/2023/11/Altland-S.-2023-Applications-of-a-Distribution-Element-Roughness-Model-to-Additively-Manufactured-Internal-Cooling-Channels-Journal-of-Turbomachinery-vol.14510-pp.-101004.pdf
+- Kuwata, Suga, Kawaguchi 2018, THMT-9, https://omu.repo.nii.ac.jp/record/12010/files/2020000236.pdf
+- Taylor, Coleman, Hodge 1985, J. Fluids Eng. 107:251 (not read)
+
+No repository files changed.
+
