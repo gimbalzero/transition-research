@@ -87,7 +87,7 @@ FAILURES = (
     ("doubled domain of the sink flow", "sink", "sa", "doubled domain", lambda run, n, over: run.stretch > 4))
 
 
-def forced_failures():
+def one_grid():
     for name, case, model, words, when in FAILURES:
         plain, _ = records(case, model)
         with Forced(when, once=True):
@@ -100,6 +100,13 @@ def forced_failures():
         if case == "rough_channel":
             report(2, "roughness function: the smooth and rough solves move together",
                    len({tuple(t["grids"]) for t in one["dUplus"].values()}) == 1)
+
+
+def every_grid(sink):
+    """item 3; the sink-flow cases are slow and stand last."""
+    for name, case, model, words, when in FAILURES:
+        if (case == "sink") != sink:
+            continue
         with Forced(when, once=False):
             every, lines = records(case, model)
         ok = bool(lines)
@@ -179,8 +186,10 @@ def main():
     print(f"B1D row runner with the real wall solver, off the rows [solver {tag}]")
     held_fields()
     shift_recomputed()
-    forced_failures()
+    one_grid()
     fault_outside_solve()
+    every_grid(sink=False)
+    every_grid(sink=True)
     no_value_in_texts()
     print(f"failed: {len(failed)}")
 
