@@ -1,0 +1,63 @@
+S-A-RC / SST-RC grids and starts [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_rc.py sha256:656c74d21a8ddb9cdb21dee3638cdb5f02c7a0fec56f3a0175a596a309646afe]
+rotating_channel       sa   Retau_unstable   start 1 turbulent    525.825 grids [200, 400]
+rotating_channel       sa   Retau_unstable   start 2 turbulent    525.825 grids [200, 400]
+rotating_channel       sa   Retau_stable     start 1 turbulent    334.527 grids [200, 400]
+rotating_channel       sa   Retau_stable     start 2 turbulent    334.527 grids [200, 400]
+rotating_channel       sa   both starts, run time 31 s
+rotating_channel       sst  Retau_unstable   start 1 unconverged  - grids 800
+rotating_channel       sst  Retau_unstable   start 2 unconverged  - grids 800
+rotating_channel       sst  Retau_stable     start 1 unconverged  - grids 800
+rotating_channel       sst  Retau_stable     start 2 unconverged  - grids 800
+rotating_channel       sst  both starts, run time 1093 s (stopped at 800 intervals)
+rotating_channel_low   sa   Retau_unstable   start 1 turbulent    542.374 grids [200, 400]
+rotating_channel_low   sa   Retau_unstable   start 2 turbulent    542.374 grids [200, 400]
+rotating_channel_low   sa   Retau_stable     start 1 turbulent    281.466 grids [400, 800]
+rotating_channel_low   sa   Retau_stable     start 2 turbulent    281.466 grids [400, 800]
+rotating_channel_low   sa   both starts, run time 34 s
+rotating_channel_low   sst  Retau_unstable   start 1 unconverged  - grids 800
+rotating_channel_low   sst  Retau_unstable   start 2 unconverged  - grids 800
+rotating_channel_low   sst  Retau_stable     start 1 unconverged  - grids 800
+rotating_channel_low   sst  Retau_stable     start 2 unconverged  - grids 800
+rotating_channel_low   sst  both starts, run time 1088 s (stopped at 800 intervals)
+rotating_pipe          sa   lambda           start 1 turbulent    0.00533469 grids [200, 400]
+rotating_pipe          sa   lambda           start 2 turbulent    0.00533469 grids [200, 400]
+rotating_pipe          sa   both starts, run time 52 s
+rotating_pipe          sst  lambda           start 1 turbulent    0.00965191 grids [200, 400]
+rotating_pipe          sst  lambda           start 2 turbulent    0.0096509 grids [400, 800]
+rotating_pipe          sst  both starts, run time 238 s
+rotating_pipe_high     sa   lambda           start 1 laminar      0.00320002 grids [200, 400]
+rotating_pipe_high     sa   lambda           start 2 laminar      0.00320002 grids [200, 400]
+rotating_pipe_high     sa   both starts, run time 4 s
+rotating_pipe_high     sst  lambda           start 1 laminar      0.00320002 grids [200, 400]
+rotating_pipe_high     sst  lambda           start 2 laminar      0.00320002 grids [200, 400]
+rotating_pipe_high     sst  both starts, run time 13 s
+curved_channel         sa   Cf_convex        start 1 turbulent    0.00263029 grids [400, 800]
+curved_channel         sa   Cf_convex        start 2 turbulent    0.00263029 grids [400, 800]
+curved_channel         sa   Cf_concave       start 1 turbulent    0.00565276 grids [400, 800]
+curved_channel         sa   Cf_concave       start 2 turbulent    0.00565276 grids [400, 800]
+curved_channel         sa   both starts, run time 8 s
+curved_channel         sst  Cf_convex        start 1 turbulent    0.00308801 grids [400, 800]
+curved_channel         sst  Cf_convex        start 2 turbulent    0.00308801 grids [400, 800]
+curved_channel         sst  Cf_concave       start 1 turbulent    0.00554408 grids [200, 400]
+curved_channel         sst  Cf_concave       start 2 turbulent    0.00554408 grids [200, 400]
+curved_channel         sst  both starts, run time 2 s
+curved_channel_weak    sa   Cf_convex        start 1 turbulent    0.00405256 grids [400, 800]
+curved_channel_weak    sa   Cf_convex        start 2 turbulent    0.00405256 grids [400, 800]
+curved_channel_weak    sa   Cf_concave       start 1 turbulent    0.00684337 grids [400, 800]
+curved_channel_weak    sa   Cf_concave       start 2 turbulent    0.00684337 grids [400, 800]
+curved_channel_weak    sa   both starts, run time 7 s
+curved_channel_weak    sst  Cf_convex        start 1 turbulent    0.00440204 grids [200, 400]
+curved_channel_weak    sst  Cf_convex        start 2 turbulent    0.00440204 grids [200, 400]
+curved_channel_weak    sst  Cf_concave       start 1 turbulent    0.00677739 grids [200, 400]
+curved_channel_weak    sst  Cf_concave       start 2 turbulent    0.00677739 grids [200, 400]
+curved_channel_weak    sst  both starts, run time 2 s
+published              sa   Retau_unstable   start 1 turbulent    177.013 grids [200, 400]
+published              sa   Retau_unstable   start 2 turbulent    177.013 grids [200, 400]
+published              sa   Retau_stable     start 1 turbulent    115.578 grids [200, 400]
+published              sa   Retau_stable     start 2 turbulent    115.578 grids [200, 400]
+published              sa   both starts, run time 36 s
+published              sst  Retau_unstable   start 1 unconverged  - grids 800
+published              sst  Retau_unstable   start 2 unconverged  - grids 800
+published              sst  Retau_stable     start 1 unconverged  - grids 800
+published              sst  Retau_stable     start 2 unconverged  - grids 800
+published              sst  both starts, run time 1089 s (stopped at 800 intervals)

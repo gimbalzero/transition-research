@@ -1,0 +1,36 @@
+S-A-RC / SST-RC manufactured solutions: max error / max field, units of 1e-4, at n = 100 200 400 800; order 400->800 [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_rc.py sha256:656c74d21a8ddb9cdb21dee3638cdb5f02c7a0fec56f3a0175a596a309646afe]
+rotating channel low     sa   u       1.495     0.374     0.093     0.023  order  2.00 PASS
+rotating channel low     sa   nt      0.770     0.193     0.048     0.012  order  2.00 PASS
+rotating channel low     sst  u       0.025     0.006     0.002     0.000  order  2.00 PASS
+rotating channel low     sst  k       0.151     0.038     0.009     0.002  order  2.01 PASS
+rotating channel low     sst  p       0.138     0.034     0.009     0.002  order  2.00 PASS
+curved channel low       sa   w       0.932     0.233     0.058     0.015  order  2.00 PASS
+curved channel low       sa   nt      0.809     0.202     0.051     0.013  order  2.00 PASS
+curved channel low       sst  w       0.062     0.015     0.004     0.001  order  2.00 PASS
+curved channel low       sst  k       0.150     0.037     0.009     0.002  order  2.01 PASS
+curved channel low       sst  p       0.124     0.031     0.008     0.002  order  2.00 PASS
+rotating pipe low        sa   u       0.297     0.075     0.019     0.005  order  2.00 PASS
+rotating pipe low        sa   w       1.178     0.295     0.074     0.018  order  2.00 PASS
+rotating pipe low        sa   nt      1.289     0.323     0.081     0.020  order  2.00 PASS
+rotating pipe low        sst  u       0.111     0.028     0.007     0.002  order  2.00 PASS
+rotating pipe low        sst  w       0.518     0.130     0.032     0.008  order  2.00 PASS
+rotating pipe low        sst  k       0.036     0.009     0.002     0.001  order  2.00 PASS
+rotating pipe low        sst  p       0.038     0.009     0.002     0.001  order  2.00 PASS
+rotating channel high    sa   u       1.932     0.483     0.121     0.030  order  2.00 PASS
+rotating channel high    sa   nt      4.889     1.225     0.306     0.077  order  2.00 PASS
+rotating channel high    sst  u       0.243     0.061     0.015     0.004  order  2.00 PASS
+rotating channel high    sst  k       3.520     0.894     0.224     0.056  order  2.00 PASS
+rotating channel high    sst  p       1.167     0.295     0.074     0.018  order  2.00 PASS
+curved channel high      sa   w       1.139     0.285     0.071     0.018  order  2.00 PASS
+curved channel high      sa   nt      1.272     0.311     0.077     0.019  order  1.99 PASS
+curved channel high      sst  w       0.097     0.024     0.006     0.002  order  2.00 PASS
+curved channel high      sst  k       0.135     0.034     0.008     0.002  order  2.00 PASS
+curved channel high      sst  p       0.174     0.043     0.011     0.003  order  2.00 PASS
+rotating pipe high       sa   u       2.130     0.533     0.133     0.033  order  2.00 PASS
+rotating pipe high       sa   w       0.710     0.178     0.044     0.011  order  2.00 PASS
+rotating pipe high       sa   nt      1.775     0.445     0.111     0.028  order  2.00 PASS
+rotating pipe high       sst  u       0.507     0.125     0.031     0.008  order  2.00 PASS
+rotating pipe high       sst  w       0.511     0.128     0.032     0.008  order  2.00 PASS
+rotating pipe high       sst  k       3.939     0.966     0.242     0.060  order  2.00 PASS
+rotating pipe high       sst  p       1.117     0.315     0.075     0.019  order  1.96 PASS
+failed: 0

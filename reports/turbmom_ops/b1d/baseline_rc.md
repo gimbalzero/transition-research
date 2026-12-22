@@ -117,3 +117,48 @@ route from the tensor formula to the number.
 Rotating channel, Re 5800 (full width), Ro 0.5: `U/Um` and `nu_t/nu` of S-A-RC against the curves of Shur et al. 2000
 as reprinted by Alletto, and Alletto's own (OpenFOAM's S-A has no ft2). Read off raster figures, so screen-grade; no
 tolerance is set and no choice above is changed because of it. No published 1-D SST-RC number was obtained.
+
+## 8. Results of the checks (none of them a row)
+
+Scripts `validation/turbmom_b1d_rc_*.py`, logs beside them; `tests/test_turbmom_b1d_rc.py`.
+
+| check | result |
+|---|---|
+| formula (`_formula`) | closed form and matrix form both match the finite-difference tensor formula below 1e-6: PASS |
+| option off, straight flows | outside the block the frozen solver is restored; channel, pipe, annulus bit-identical for both models. Pipe at rest: SST-RC bit-identical, **S-A-RC not (FAIL)**: round-off swirl of about 1e-35 makes `2S/(S+w)` noise on the axis and the fields move by 2e-9. No row has N = 0 |
+| (a) laminar (`_laminar`) | all outputs within 0.31e-4: PASS |
+| (b) manufactured (`_mms`) | all 34 unknowns, both strengths, order 1.96 to 2.01, largest error at 800 7.7e-6: PASS |
+| (c) second code (`_compare`) | 18 outputs agree within 0.007 %: PASS. SST-RC on the rotating channel: **not compared** |
+| grids, starts (`_grids`) | accepted pairs and equal turbulent starts in every case but those below |
+| `run_case` (`_runcase`) | finer grids to 3200 and check solves on off-row stand-ins: no labels, no failed checks, none held |
+| published (`_published`) | see below |
+
+**Not verified / failures**
+
+- **SST-RC on the spanwise-rotating channel is unconverged** in all three off-row cases (Re_b 20000 Ro 1.0, 10000
+  Ro 0.3, 2900 Ro 0.5), both starts, on 200, 400 and 800 intervals (not run beyond). The source is discontinuous where
+  dU/dy = 2 Om with the core neutral there (section 5): the factor jumps between 0 and 1.25 from node to node. This
+  follows from the published form; no smoothing was added. There is therefore **no verified SST-RC on this flow**.
+  Whether other readings of choices 3 and 4 behave better was not tried.
+- S-A-RC and SST-RC both return the **laminar** solution on the off-row pipe at Re_b 20000, N 2.5 (both codes).
+- No published 1-D SST-RC solution was reproduced. Neither primary paper was read.
+
+**Published comparison** (rotating channel Re 5800, Ro 0.5; raster figure, screen-grade): S-A-RC against the curves of
+Shur et al. 2000: `U/Um` rms 0.026, max 0.045; peak `nu_t/nu` 15.6 against about 14.9; `nu_t/nu` rms 2.0, max 2.7.
+Against Alletto's reimplementation: `U/Um` rms 0.017; its peak `nu_t/nu` is 22. With and without `ft2` the results
+are the same to the printed figures. Without the correction the profile is symmetric and `U/Um` misses by up to 0.30.
+
+## 9. Cost per F3 row, and how to run
+
+Run time on one core of this machine, one case, one model, both starts, `run_case` or the grid sequence, at
+**off-row** Reynolds numbers (rows are higher, so expect somewhat more):
+
+| flow (cases, rows) | S-A-RC | SST-RC |
+|---|---|---|
+| rotating channel (6 cases, 2 rows each) | about 40 s | 18 min to 800 intervals, unconverged; the full SPEC sequence to 25600 was not run (of order 10 h per case, extrapolated) |
+| rotating pipe (5 cases, 1 row each) | 1 min or less | about 4 min |
+| curved channel (5 cases, 2 rows each) | about 40 s | under 10 s |
+
+`turbmom.b1d_rc.run_case(case, rows, model)` returns what `b1d_rows_map.run_case` does, for F3 rows and models `sa`
+and `sst` (`with b1d_rc.corrected():` around `b1d.records` also works). There is no k-omega column. This page's author
+ran no row; `tools/b1d_run_rows.py` does not know these columns.
