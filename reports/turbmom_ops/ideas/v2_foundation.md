@@ -30,7 +30,7 @@ R_ij = integral of C_ij over directions. Everything else (nonlinear transfer, sl
 | Candidate state | What the exact equations force | Can answer | Can't answer, and why |
 |---|---|---|---|
 | Length only (version 1) | nothing; it is an assumption | plain channel, pipe, annulus, open channel | rotation: Omega is absent. Rotating pipe: the stress can't turn from the strain |
-| Eddy viscosity plus rotation factor | same | mild effects in one plane | swirl; one local factor does not serve curved channel and pipe (R21) |
+| Eddy viscosity plus rotation factor | same | mild effects in one plane | zero stress away from the velocity maximum (N4); swirl; one local factor does not serve curved channel and pipe (R21) |
 | Stresses R_ij, scale, wall blending (Reynolds-stress models) | production and Coriolis exact; rapid pressure is **not** a function of R (N1) | trends of every F3 flow; both shears in the pipe | the size of the response: S-RSM (-31% on the stable wall, -59% in the pipe at N = 1); rolls |
 | R plus dimensionality D and circulicity F (R + D + F = q^2 I) | exact definitions; their own rapid terms need higher moments (N1) | eddies long in one direction | not closed; one factor from D missed tz (S-PIPE-TZ, follow-up) |
 | R, D, F plus stropholysis | needed under rotation: it carries the sense of the turning | more of the same | still not closed (N1) |
@@ -68,7 +68,20 @@ R_ij = integral of C_ij over directions. Everything else (nonlinear transfer, sl
 (LOOP12, no constant changed) was blind-tested on a contraction with rotation: its rotation effect was about **three times too
 large** (lineC, HOM12b and d). It also fails on the strongest stabilising curvature (LOOP11 case E, shear stress -51%).
 
-**Strongest of the three:** N1 as mathematics; N3 as a practical threat, because it hits the candidate I would otherwise prefer.
+**N4. Stress and strain must be free to vanish at different places** (added 2026-12-22 on the coordinator's note; source: Meyer 1979, KfK 2764,
+as reported in finding 8 of the judge's D90 report on the coordinator's branch; not read by me, friction values not opened). In channels with one rough and one smooth wall the zero of the
+shear stress is not at the velocity maximum.
+- *Any* eddy viscosity puts them together, whatever sets it, non-local or not, as long as it is finite. Version 1 is out for this reason alone.
+- With no rotation, where dU/dy = 0 the uv balance has no production. A closure local in the stresses, the mean gradient and the scale, with an isotropic
+  return, then gives uv = 0 there. The offset needs **transport or non-local pressure**. In a rotating channel -2 Omega (uu - vv) also shifts it.
+- *Direction alone does not help:* D has the offset only through its transport term A5, which is therefore needed and not optional. Y has it
+  from the operator, because eddies formed on both sides reach the point.
+- *What A5 implies* (gradient transport with diffusivity K(y), stress loss rate c/T, high Reynolds number). The total stress is linear, so uv'' = 0 and the transport is K' uv'. At the
+  velocity maximum uv = (T/c) K' uv', so **y(velocity maximum) - y(zero stress) = (T/c) dK/dy**: the maximum lies on the side where K rises, the rough side.
+  A constant K gives no offset. The sign has no free constant; the size depends on A5's.
+- *Not evidence:* I recall from memory that Hanjalic & Launder (1972) report this sign; not checked, and so not a blind prediction. The annulus should show an offset by the same argument.
+
+**Strongest of the four:** N1 as mathematics; N3 as a practical threat, because it hits the candidate I would otherwise prefer.
 
 ## 3. The rotating pipe, from the exact operator
 
@@ -134,7 +147,7 @@ State C_ij(n; x), one scale equation (eps), one blending field for walls. Loss r
 | Further assumption | Constants |
 |---|---|
 | A4 eps equation of standard form | 3 (C_e1, C_e2, sigma_e) |
-| A5 gradient transport of C | 1 |
+| A5 gradient transport of C (required by N4) | 1 |
 | A6 wall blocking by elliptic blending, applied to each direction | 2 (length, viscous limit) |
 | A1 | 1 (c_s) |
 
@@ -156,7 +169,7 @@ small scales. **2 to 3 constants** (c_d, c_f, perhaps a transport weight), fitte
 
 | Flow | D | Y |
 |---|---|---|
-| Plain channel, pipe, annulus, open channel | as a stress model: possible after calibration; free surface needs blocking | possible; log-layer kappa is an output and the main risk |
+| Plain channel, pipe, annulus, open channel | as a stress model: possible after calibration; free surface needs blocking; annulus offset (N4) through A5 only | possible; log-layer kappa is an output and the main risk |
 | Plane Couette, Couette-Poiseuille | same local answer as the channel plus transport: **expected to miss** (N2) | rolls exist if the returned energy feeds v, w at kx = 0; size unknown |
 | Rotating channel, unstable wall | right sign; no layer-wide rolls | rolls included, saturated by A1 |
 | Rotating channel, stable wall | not decided: LOOP11 case E says too much suppression | same, plus supply from the other wall |
