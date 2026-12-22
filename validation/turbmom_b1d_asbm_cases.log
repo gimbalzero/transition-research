@@ -1,0 +1,72 @@
+channel Re_tau 700
+   two starts at 200: converged True True, largest difference 0.0e+00
+   n   200 converged True  Ub_plus 18.7976
+   n   400 converged True  Ub_plus 18.80159  change +2.1e-04
+   n   800 converged True  Ub_plus 18.80259  change +5.3e-05
+   n  1600 converged True  Ub_plus 18.80284  change +1.3e-05
+open_channel Re_b 25000
+   two starts at 200: converged True True, largest difference 1.7e-15
+   n   200 converged True  Ub_plus 20.32846
+   n   400 converged True  Ub_plus 20.33284  change +2.2e-04
+   n   800 converged True  Ub_plus 20.33394  change +5.4e-05
+   n  1600 converged True  Ub_plus 20.33421  change +1.3e-05
+pipe Re_b 60000
+   two starts at 200: converged True True, largest difference 3.5e-15
+   n   200 converged True  lambda 0.02062167
+   n   400 converged True  lambda 0.02061247  change -4.5e-04
+   n   800 converged True  lambda 0.02061017  change -1.1e-04
+   n  1600 converged True  lambda 0.0206096  change -2.8e-05
+annulus alpha 0.3 R_b 8000
+   two starts at 200: converged True True, largest difference 2.0e-15
+   n   200 converged True  Cf_inner 0.008877199  Cf_outer 0.00740957
+   n   400 converged True  Cf_inner 0.008866349  Cf_outer 0.007401982  change -1.2e-03 -1.0e-03
+   n   800 converged True  Cf_inner 0.008863646  Cf_outer 0.007400084  change -3.1e-04 -2.6e-04
+   n  1600 converged True  Cf_inner 0.00886297  Cf_outer 0.00739961  change -7.6e-05 -6.4e-05
+couette Re_c 15000
+   two starts at 200: converged True True, largest difference 0.0e+00
+   n   200 converged True  Cf 0.004169973
+   n   400 converged True  Cf 0.004169208  change -1.8e-04
+   n   800 converged True  Cf 0.00416902  change -4.5e-05
+   n  1600 converged True  Cf 0.004168973  change -1.1e-05
+cp_kkh Uw_delta_over_nu 2400 minus_dP_dx_delta_over_rhoUw2 0.0025
+   two starts at 200: converged True True, largest difference 1.8e-16
+   n   200 converged True  Retau_fixed 154.1413  Retau_moving 70.99618
+   n   400 converged True  Retau_fixed 154.1281  Retau_moving 71.02488  change -8.6e-05 +4.0e-04
+   n   800 converged True  Retau_fixed 154.1248  Retau_moving 71.03207  change -2.1e-05 +1.0e-04
+   n  1600 converged True  Retau_fixed 154.1239  Retau_moving 71.03386  change -5.4e-06 +2.5e-05
+cp_cpqs Re_Uw_h_over_nu 9000 P 0.0035
+   two starts at 200: converged True True, largest difference 0.0e+00
+   n   200 converged True  Retau_fpg 656.2684
+   n   400 converged True  Retau_fpg 656.2222  change -7.0e-05
+   n   800 converged True  Retau_fpg 656.2108  change -1.7e-05
+   n  1600 converged True  Retau_fpg 656.2079  change -4.3e-06
+cp_corenflos Re_q 5500 Re_w 5000
+   two starts at 200: converged True True, largest difference 1.1e-15
+   n   200 converged True  Retau_fixed 160.6984  Retau_moving 74.1298
+   n   400 converged True  Retau_fixed 160.6278  Retau_moving 74.10632  change -4.4e-04 -3.2e-04
+   n   800 converged True  Retau_fixed 160.6102  Retau_moving 74.1004  change -1.1e-04 -8.0e-05
+   n  1600 converged True  Retau_fixed 160.6058  Retau_moving 74.09893  change -2.7e-05 -2.0e-05
+cp_cheng Re 5000
+   two starts at 200: converged True True, largest difference 6.5e-16
+   n   200 converged True  Retau_top 350.8596
+   n   400 converged True  Retau_top 350.6989  change -4.6e-04
+   n   800 converged True  Retau_top 350.6588  change -1.1e-04
+   n  1600 converged True  Retau_top 350.6487  change -2.9e-05
+rotating_channel Re_b 20000 Ro 0.6
+   two starts at 200: converged True True, largest difference 5.4e-14
+   n   200 converged True  Retau_unstable 905.7415  Retau_stable 487.2682
+   n   400 converged True  Retau_unstable 904.9159  Retau_stable 484.7575  change -9.1e-04 -5.2e-03
+   n   800 converged True  Retau_unstable 904.7159  Retau_stable 483.5135  change -2.2e-04 -2.6e-03
+   n  1600 converged True  Retau_unstable 904.6276  Retau_stable 482.525  change -9.8e-05 -2.0e-03
+curved_channel Re_b 60000 r_c_over_H 8
+   two starts at 200: converged True True, largest difference 1.2e-15
+   n   200 converged True  Cf_convex 0.003946762  Cf_concave 0.005019394
+   n   400 converged True  Cf_convex 0.003940116  Cf_concave 0.005010577  change -1.7e-03 -1.8e-03
+   n   800 converged True  Cf_convex 0.003938667  Cf_concave 0.005008308  change -3.7e-04 -4.5e-04
+   n  1600 converged True  Cf_convex 0.003939316  Cf_concave 0.005007092  change +1.6e-04 -2.4e-04
+injection Re_m 6000 v0_over_Um 0.005
+   two starts at 200: converged True True, largest difference 2.1e-16
+   n   200 converged True  Cf_blown 0.004844024  Cf_suction 0.01624517
+   n   400 converged True  Cf_blown 0.004838716  Cf_suction 0.01623617  change -1.1e-03 -5.5e-04
+   n   800 converged True  Cf_blown 0.004837393  Cf_suction 0.0162339  change -2.7e-04 -1.4e-04
+   n  1600 converged True  Cf_blown 0.004837062  Cf_suction 0.01623334  change -6.8e-05 -3.5e-05
