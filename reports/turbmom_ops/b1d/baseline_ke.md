@@ -193,6 +193,8 @@ adapter and publisher know the three reference models.
 | first code, start x10 | 0.003602/0.011867 | 0.003534/0.011847 | 0.003430/0.011834 | 0.003373/0.011829 |
 | second code, both starts | 0.0034449/0.011834, settled | | | |
 
+Both F4 rows are taken out of the launch until the cause is known (coordinator, 2026-12-22; `HELD_BACK` in the runner).
+
 The first code does not converge with the grid there, and from start x1 it fails on 400 intervals, although its discrete
 equations are solved (held-row correction 1e-10 to 1e-8). The case on 1600 intervals is 2 % from the second code. The
 cause is not known; neither code has been changed for it. The manufactured transpiration case passes and the off-row case

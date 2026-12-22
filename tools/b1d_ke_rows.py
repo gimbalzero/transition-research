@@ -15,7 +15,7 @@ run list: nothing here is a record the frozen adapter or publisher reads.
 Beside every row solved in r (pipe, annulus, rotating pipe, curved channel, supersonic pipe) the value with the tensor
 form of E is solved and stored ("e_tensor"): printed, never scored.  Sink rows store the accepted ambient level and, from
 six reductions on, the floor test at that level.  Rough walls are recorded as "cannot run".  Nothing here compares a
-solution with a centre or a band.
+solution with a centre or a band.  Injection/suction (F4) is held back (HELD_BACK) and never solved here.
 """
 from __future__ import annotations
 
@@ -42,6 +42,9 @@ LEDGER = "reports/turbmom_ops/b1d/ke_runs.jsonl"                  # append-only;
 OWN_WALL, OWN_FREE, OWN_TOOL = "src/turbmom/b1d_ke.py", "src/turbmom/b1d_ke_free.py", "tools/b1d_ke_rows.py"
 NO_FORM = "no defined form"
 R_FLOWS = ("pipe", "annulus", "rotating_pipe", "curved_channel", "compressible_pipe")     # solved in r
+# Taken out of the launch (coordinator, 2026-12-22) until the cause of the first code's grid drift with transpiration is
+# known (baseline_ke.md section 12): these rows are not solved and read "not run".
+HELD_BACK = ("F4",)
 AMBIENT_FLOOR_TEST = 6                                            # reductions from which k outside is below the floor
 
 # off-row stand-ins: (family, flow as in the row files, case_inputs, {quantity group: (quantity, guess for the start)})
@@ -84,7 +87,7 @@ def cases(rows):
     rows_map = R.load(ROOT, "b1d_rows_map")
     groups = {}
     for row in rows.values():
-        if row["family"] != "F7":
+        if row["family"] != "F7" and row["family"] not in HELD_BACK:
             case = rows_map.case_inputs(row)
             groups.setdefault(json.dumps(case, sort_keys=True), (case, []))[1].append(row)
     return [(dict(case, **rows_map.start_guess(case, {rows_map.quantity_key(r): r["value_centre"] for r in group})),

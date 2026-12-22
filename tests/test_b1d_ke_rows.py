@@ -23,10 +23,12 @@ def test_trial_stand_ins_are_off_row():
     assert not [i for i, r in rows.items() if R.is_frozen(i, r)]
 
 
-def test_plan_covers_every_row_once():
+def test_plan_covers_every_row_once_but_the_held_back_flow():
     every = K.S.load_rows()
     got = [r["row_id"] for _, group in K.cases(every) for r in group] + K.free_ids(every)
-    assert sorted(got) == sorted(every)
+    held = [i for i, r in every.items() if r["family"] in K.HELD_BACK]
+    assert len(held) == 2 and not set(held) & set(got)
+    assert sorted(got + held) == sorted(every)
 
 
 def permit(tmp_path, monkeypatch, models, out):
