@@ -113,3 +113,66 @@ would_change: a published damping or length using the stress at a self-consisten
 
 
 *Coordinator's note: the channel table above uses the exponent p + 1/2. The form asked about puts its edge at y+ sqrt(tau) = A, exponent 1/2; there the limit is near Re_tau 65, not 110.*
+
+
+**BEFORE: the buffer-layer misfit of van Driest damping**
+
+**Correction to my last report.** Nickels 2004 (seen only as summarised by Zarei et al. 2026) takes the velocity scale at an implicit sublayer edge. It uses z_c·√(τ(z_c)/ρ)/ν = R_c ≈ 12, hence p+·z_c+³ + z_c+² = R_c², and scales the inner profile by z_c. So the implicit height is **published**. Your version differs by using damping with exponent 1, A, and τ̂^p.
+
+**1. Known? Yes, as the buffer-layer overshoot.**
+- Zarei et al.: "a velocity overshoot relative to the overlap-region scaling… observed in both experimental and numerical studies (Monkewitz et al. 2007)".
+- Their term, added to Musker after Monkewitz 2007 and Chauhan 2009: f·exp(−ln²(y+/38)/0.835), with f ≈ 0.2 (zero pressure gradient), over y+ 9–150.
+- Bi 2026: in channel DNS at Re_τ 1k–16k, the indicator function has a minimum at y+ ≈ 70, independent of Re.
+- Your 4% and 15% against van Driest: not found.
+
+**2. Published forms**
+
+| Form | Constants; fitted to | −uv near wall | Bump? |
+|---|---|---|---|
+| Musker + Gaussian (Chauhan, Monkewitz) | κ 0.384, a −10.31, plus 3 for the bump; boundary layers | y³ (memory) | yes |
+| She et al. 2017 (SED), mixing length | κ 0.45, y+ 9.7 and 41, sharpness 4, outer terms; fit data not checked | y³ | Bi: sublayer and buffer captured well; mesolayer missed |
+| Cantwell 2019, damped mixing length | k 0.409, a 20.1, m 1.62 (inner); Superpipe | y^5.2 (my arithmetic) | not checked |
+| Reichardt 1951 | κ 0.4, 7.8, 11, 0.33; pipe data | y³ | not checked |
+| Spalding 1961 | κ 0.4, 0.1108 | y⁴ (my arithmetic) | not checked |
+
+I tested none against your numbers.
+
+**3. Derived shape?** Only SED claims one, from Lie-group dilation symmetry. Its layer thicknesses and κ are still set from data. Bi calls the crossover ansatz "more a mathematical convenience than a physical assumption". Criticisms: high κ, and it underpredicts length in the log and bulk regions. I found no attached-eddy or viscous-diffusion derivation of the bump (short search).
+
+**4. Low Re**
+- **Channel** (Tsukahara et al., Re_τ 64–180): no evident log region at ≤110, and strong Re dependence above y+ ≈ 10 in wall units.
+- **Pipe** (El Khoury et al., Re_τ 181): U+ departs substantially from the log law above y+ 30, more than in channels or boundary layers.
+- Neither separates a bump from the wake.
+- Cantwell's low-Re pipe fits need different constants (k ≈ 0.455, a ≈ 25.7, m ≈ 1.25).
+
+**papers.md rows** (also the source table; check for duplicates)
+
+| Key | Full citation | Link | Status |
+|---|---|---|---|
+| Zarei2026 | Zarei, Lozier, Deshpande, Marusic. High-Reynolds-number turbulent boundary layers under adverse pressure gradients. Part 2. A composite mean velocity profile | arxiv.org/abs/2603.23912 | part read |
+| Nickels2004 | Nickels. Inner scaling for wall-bounded flows subject to large pressure gradients. JFM 521, 217 | — | cited only |
+| Bi2026 | Bi. A mixing-length perspective on the logarithmic law of mean velocity in canonical wall-bounded turbulence | arxiv.org/abs/2612.06983 | part read |
+| Cantwell2019 | Cantwell. A universal velocity profile for smooth wall pipe flow. JFM 878, 834 | doi.org/10.1017/jfm.2019.669 | part read |
+| She2017 | She, Chen, Hussain. Quantifying wall turbulence via a symmetry approach: a Lie group theory. JFM 827, 322 | doi.org/10.1017/jfm.2017.464 | cited only |
+| ElKhoury2013 | El Khoury et al. Direct numerical simulation of turbulent pipe flow at moderately high Reynolds numbers. Flow Turbul. Combust. 91, 475 | mech.kth.se/~geert/papers/FTC_pipe.pdf | part read |
+| Tsukahara2014 | Tsukahara, Seki, Kawamura, Tochio. DNS of turbulent channel flow at very low Reynolds numbers | arxiv.org/abs/1406.0248 | part read |
+| KumarMahesh2021 | Kumar, Mahesh. A method to determine wall shear stress from mean profiles in turbulent boundary layers (source of the Musker, Spalding, Reichardt formulas) | arxiv.org/abs/2106.03981 | part read |
+| Kays1971 | Kays. Heat transfer to the transpired turbulent boundary layer | NTRS 19710026871 | part read |
+| HerringMellor1968 | Herring, Mellor. A method of calculating compressible turbulent boundary layers. NASA CR-1144 | NTRS 19680025624 | part read |
+| AndersonLewis1971 | Anderson, Lewis. Laminar or turbulent boundary-layer flows of perfect gases or reacting gas mixtures in chemical equilibrium. NASA CR-1893 | NTRS 19720003639 | part read |
+| BaldwinRose | Baldwin, Rose. Calculation of shock-separated turbulent boundary layers | NTRS 19760002932 | part read |
+| GriffinFu2020 | Griffin, Fu. A new ODE-based turbulence wall model accounting for pressure gradient and Reynolds number effects | arxiv.org/abs/2010.04097 | read |
+| Freitag2026 | Freitag. A unified algebraic turbulence closure for channel, pipe and boundary-layer flows (unreviewed) | doi.org/10.21203/rs.3.rs-10727561/v1 | read |
+
+NOVELTY (this finding)
+stage: before
+rating: N1
+confidence: medium
+depth: shallow
+read_in_full: 2
+nearest: Monkewitz et al. 2007 and Chauhan et al. 2009, buffer-layer overshoot term on Musker
+difference: stated as a mixing-length error of van Driest damping with its size at y+ 20 and 40–80; those numbers not found
+would_change: a published van Driest mixing-length residual against DNS with these values would give N0
+
+For the previous item (one stress at the viscous edge) the rating stays N1, but its difference line should read: "Nickels 2004 already uses the stress at an implicit sublayer edge; yours uses damping exponent 1 with A, and τ̂^p in the length".
+

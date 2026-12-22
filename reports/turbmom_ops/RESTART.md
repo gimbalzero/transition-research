@@ -46,6 +46,9 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
     ([1](judge/v2_requirements_audit.md), [2](judge/v2_slow_term_audit.md)).
   - Computing the loss from triads is sound on paper but changes nothing for wall flows now: not run ([gate](judge/v2_triads_gate.md)).
   - The two-point pipe route is closed as S-V2-3; the new pipe operator is correct ([audit](judge/v2_pipe_operator_audit.md)).
+  - Low-Reynolds damping (`claude/v2-low-re-damping`): two forms failed and are closed. The length overshoots κy at y⁺ 60 to 100, which no damping factor can give; at Re_τ about 180 and below the near-wall length falls by one share from y⁺ 5 to 40, more in the pipe than in the channel ([audit](judge/v2_low_re_audit.md)). Now a paper derivation of the length at constant stress.
+  - Rough walls (`claude/v2-rough-walls`): "every surface follows sand" failed on cubes, and so did four rival laws: k_s⁺ alone doesn't fix the width of the transition. The fully rough part (shift, 8.5) goes to the judge alone; the six transitional rows have no form yet.
+- **Waiting for the owner:** the six added two-wall cases of SSG/LRR-omega. A permission check of the app refused the setup step in a helper's session (22:00 UTC); nobody works around it.
 - **Open routes:** [ideas/v2_next.md](ideas/v2_next.md) (its author's odds: about 2% for a full pass by all of them together). **Decided 2026-12-22:**
   - **B, rapid pressure from the eddies' structure: stopped as a new expression** ([judge](judge/v2_rapid_pressure.md)); its honest name is the
     published structure-based model. The complete public version is built as a yardstick instead (yardstick table above).

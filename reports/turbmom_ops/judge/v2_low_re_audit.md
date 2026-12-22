@@ -1,0 +1,32 @@
+JUDGE REPORT  mode=AUDIT  item=V2 low-Reynolds damping diagnosis  commit=c7bb923a
+VERDICT: UPHELD WITH LIMITS. The numbers and the closing are right. Claims 1 and 2 are worded too widely to steer a derivation unchanged.
+
+CLAIM 1: numbers upheld, cause overclaimed
+1. **limits. No damping factor <= 1 can close the gap.** I divided the simulated length by kappa·y and version 1's stress factors. The factor needed at y+ 60 / 80 / 100 is:
+
+   | Flow | 60 | 80 | 100 |
+   |---|---|---|---|
+   | channel 5200 | 1.05 | 1.06 | 1.05 |
+   | channel 1000 | 1.06 | 1.07 | 1.05 |
+   | pipe 361 | 1.08 | 1.07 | 1.04 |
+
+   Version 1 gives 0.91 / 0.96 / 0.98. "Reaches 1 too slowly" is thus only part of the length error: the simulated length overshoots kappa·y. For friction, D = 1 above y+ 30 does remove it (30 to 100 band: +1.5 to +2.4% becomes -0.1 to -0.3%).
+2. **limits. "Fixed y+" below Re_tau 1000 leans on the fitted p and q.** Without them the factor needed at y+ 60 is 0.90 (pipe 361), 0.97 (pipe 550), 1.02 (channel 1000), 1.04 (channel 5200). At 5200 p hardly matters, so the shape error itself is real.
+3. **Kappa:** can't produce the picture. 15% needs about 0.47 against 0.401, and would spoil y+ 150 and beyond. The local value is 0.42 to 0.43 at y+ 60 to 200 and 0.39 from 300, so the size of the gap depends on the fitted kappa.
+4. **limits. The cancellation is incomplete.** Below y+ 30 offsets 59 to 68% at Re_tau 1000 and above; the rest comes from beyond y+ 100 (-0.75% channel 1000, -0.58% channel 5200). The outer length isn't negligible there.
+5. **minor.** For 361 to 5200 the range is 1.55 to 2.44%. The 2.6 is channel 109, where the page says the parts can't be separated.
+
+CLAIM 2: upheld at Re_tau of about 180 and below, not above
+6. **Independent support.** Lee & Moser's channel at 182, not used by the page: fall (-ln) 0.18, 0.17, 0.15, 0.15, 0.17 at y+ 5, 10, 20, 30, 40. Version 1's own local factors give 0.04 to 0.30 in the pipe at 181, so uniformity isn't built into the definition. A layer-wide change of A plus local stress fits six times worse.
+7. **limits. It isn't uniform at higher Re_tau.** From y+ 5 to 40: channel 1000, 0.033 to 0.009; pipe 550, 0.071 to 0.039. The page says so for the pipe only.
+8. **limits. "30/Re_tau in channel and pipe" hides a difference.** At matched Re_tau the pipe falls more: 22.1 against 15.3% (181), 5.8 against 4.2% (550), 3.0 against 2.4% (1000), or 1.25 to 1.45 times. The stress gradient is equal in both, so it isn't the only variable; p+ alone would give 2.
+9. **limits. Boundary layer:** none over y+ 5 to 15 (0.4% at 252, where 30/Re_tau gives 12%), but 6% at y+ 40. None below 252 was tested. "Falling stress is the cause" is a correlation across flow types.
+
+CLAIM 3: upheld
+10. **The line was applied as written.** Limits, A and predictions were committed in that order, and the script is unchanged since. I reproduce A = 24.944, the annulus errors (-32.7, -18.5%) and the pipe errors. H1 misses clearly: 2.52 against 1.15, 2.25 against 1.82. C1's miss at channel 150 (2.03 against 2) is not distinguishable, but isn't needed.
+11. **limits. Scope:** this closes this form, with one fit of A and version 1's kappa, p, q. Edge 0.8 also misses. It doesn't close a layer-wide factor. Without the two thin-cylinder walls the form's mean error is 1.0% against 4.7%. The r_w/r explanation is untested, as the page says.
+
+MAY CLAIM: a shape error near y+ 40 to 80 at high Re_tau; a nearly height-independent fall at Re_tau of about 180 and below.
+MAY NOT CLAIM: that a faster-saturating damping alone repairs the length; one common coefficient for channel and pipe; a proven cause.
+
+NOT CHECKED: channels 100, 109 and 150 (data not committed; not downloaded), so C1 and C2 there and B2 at 100; the S-DAMP-1 and S-DAMP-3 solves; prior art. No scores file and nothing on injection/suction opened. Worktree removed.

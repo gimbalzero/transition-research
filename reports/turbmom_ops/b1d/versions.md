@@ -34,7 +34,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 317.**
+**M so far: 347.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -82,6 +82,7 @@ already been touched by some version of our code (SPEC section 9).
 | 44 | 12-22 | the driving-eddy form with A refitted once (25.2 to 24.9), S-DAMP-4, limits, constant and predictions committed step by step; 22 of the 44 are the edge value at 0.8 and 1.25; version 1 as control included ([page, sections 15 to 17](https://github.com/gimbalzero/transition-research/blob/c7bb923a5c95c3ebf8945a3e463b1c0d8a276b45/reports/turbmom_ops/ideas/v2_low_re_damping.md)) | plane channels, pipes, two annuli, boundary layer (not rows) | friction, length by height | failed and closed: pipe 361 and 550 worse than version 1, thin inner cylinder -33% and -19% |
 | 20 | 12-22 | five ways to put roughness in (shift, slip, added length, changed damping, k-ω with Wilcox's condition) at the same ΔU⁺ ([page](https://github.com/gimbalzero/transition-research/blob/dd3d028/reports/turbmom_ops/b1d/screen_rough.md)) | models only, no flow data | friction, outer velocity | can't be told apart: largest gap 0.25, below the 0.3 floor; they differ near the wall only |
 | 55 | 12-22 | five transitional roughness laws, predictions for screen S-ROUGH-B, made and committed before its data ([plan](https://github.com/gimbalzero/transition-research/blob/123cde5/reports/turbmom_ops/b1d/screen_rough_plan.md)); 45 laws times cases, 10 variations of the inputs | rough channel, nine off-row cases; no flow data | ΔU⁺ | predictions only |
+| 30 | 12-22 | the same five laws, one free factor on k_s each, S-ROUGH-B; line first ([result](https://github.com/gimbalzero/transition-research/blob/025eccd/reports/turbmom_ops/b1d/screen_rough.md)) | channel with cube posts, Re_τ about 180, six cases (not rows) | ΔU⁺ | all five failed: largest residual 0.71 to 1.44, limit 0.3; "every surface follows sand" is broken |
 
 ## Owed before version 1
 
