@@ -1,0 +1,126 @@
+# Supply across the layer: what is exact, who has it, and the smallest law
+
+2026-12-22. Paper only: no flow solved, no profile read, nothing fitted. Exponents checked in [supply_check.py](v2_rival_scripts/supply_check.py) (S1 to S4). By an instruction of the same day, nothing here is argued from the KKH or CPQS rows' values.
+
+## 0. Answer
+
+- **Version 1 fails by form where the stress vanishes.** Its viscosity goes to zero there. Next to a stress-free wall its velocity rises as distance^0.86, where Stratford's argument, supported by a published simulation, gives distance^0.5. No constant repairs that while the
+  length is tied to the far wall's stress.
+- **The smallest repair is an old model:** Prandtl's one-equation closure with a length set by geometry. It gives the square-root law and a finite viscosity by itself.
+- **It can't leave the channel unchanged.** Version 1's factor `τ̂^p` already stands in for supply. Add supply and `τ̂^p` must go, and channel and pipe must be refitted.
+- **It should make plane Couette flow worse,** unless rolls are added.
+- **The standard models already have supply by form.** I know no reason why this should beat them. Odds that it brings more rows than it loses: about 10%.
+
+## 1. The exact terms
+
+    energy:        0 = -uv U' - ε - d/dy( <vk> + <pv> - ν k' )
+    shear stress:  0 = -<vv> U' + Π - d/dy( <uvv> + <pu> ) + viscous
+
+- **Where `U' = 0` or `uv = 0`, production is zero, so all dissipation is supplied.** This is exact at the channel's centre, at every interior zero of stress or shear, and in the annulus. The *size* question is only how wide the starved region is.
+- Between a zero of stress and a zero of shear, production is *negative*: energy goes to the mean flow.
+- Where `U' = 0` but `uv` is not zero, pressure and transport of shear stress must balance alone.
+
+| Place | Published on the size of transport | How I know it |
+|---|---|---|
+| Channel centre, interior zeros | equals the dissipation | exact, no data needed |
+| Channel with one rough wall | "strong diffusional transport of turbulent shear stress and kinetic energy from the rough towards the smooth wall region" | abstract of a paper I take to be Hanjalić & Launder 1972; search summary, authors not shown |
+| Stress-free wall | budgets exist (Choi, Lee & Hwang 2021); values not found | search summary |
+| Stress changing sign; annulus | nothing found in these searches | - |
+
+Budgets by component for the channel are committed (`wall_budget_dns`); I didn't read them for this page.
+
+## 2. Who has it already
+
+| Model | Supply of energy | Finite viscosity at zero stress | Zero stress apart from zero shear | Short by form |
+|---|---|---|---|---|
+| S-A | diffusion of its viscosity | yes | no | the offset |
+| k-ω | gradient diffusion of `k` | yes | no | the offset |
+| SST | the same, with a wall-side blend | yes | no | the offset |
+| Stress models | triple correlations modelled as gradients | yes | **yes** | nothing here; their faults are elsewhere |
+| **Version 1** | **none** | **no** | no | all three |
+
+So in supply the eddy-viscosity yardsticks fall short by *constant* only, if at all.
+
+**Version 1 in detail (S3, S4).** `ν_t = l√τ` with `l` proportional to `τ̂^p`, p = 0.639, so `ν_t` goes as `τ^1.14`.
+- *At an interior zero:* viscosity zero, and shear grows as `τ^-0.14`. Both are wrong: smooth averages need a finite viscosity (D77 found this for the centre).
+- *At a stress-free wall:* that wall "owns nothing", so `l` doesn't know it is there. The velocity exponent is 1.5 - p = 0.86. Taking p to 1 would give 0.5 there but spoil the channel.
+
+## 3. The smallest law
+
+**Law L.** Keep version 1's damping, but replace its local stress by a transported velocity `q`:
+
+    ν_t = l q
+    0 = ν_t U'² - q³/l + d/dy[ (ν + ν_t/σ) d(q²)/dy ]        (with r in pipe and annulus)
+    l = κ D (d₁^-m + d₂^-m)^(-1/m)                            (d₁, d₂: distances to the two walls)
+
+- **No wall-side switch:** both walls enter alike. Owner, stress split and mid-gap jump disappear.
+- **Unchanged where supply vanishes:** at constant stress `q² = τ` solves it exactly, so the log law and κ stay.
+- **Constants:** κ, A, σ, m. Out: p, and q (the pipe's radius exponent) as a *prediction*. The damping exponent and the free-edge constant stay.
+
+**It must change the channel (short argument).** Near a zero of stress the channel's centre looks to a local law like any other zero. A law that keeps version 1 bit for bit in the channel keeps zero viscosity at that zero too. The way out used before, transporting only the departure from version 1
+(candidate C2), has "no departure" as an exact solution in every straight flow, so it does nothing here.
+So supply with version 1 untouched is impossible in this form.
+
+**Exact limits, as constraints**
+
+| Limit | What L gives | Known | Use |
+|---|---|---|---|
+| Steady shear-free layer, `l = βy` | `q` as `y^-n` with `σ = 6n²β²` (S1) | n between 1 and 1.5 in grid experiments, 1.35 in a simulation (Briggs et al. 1996, search summary) | ties σ to β. With β = κ = 0.4: σ 0.96 to 2.2. β isn't known, so this gives the **order of σ, not its value** |
+| Stress-free wall | square-root law for any `σ > 1.5κ²`; `q = a√τ`, `a^-4 = 1 - 1.5κ²/σ` (S2) | Stratford's law | form satisfied; its slope is left unused, since the measured one comes from rows |
+| Shear-free wall with no shear anywhere | dies away toward the wall as `y^+n`, same relation | - | consistency |
+
+**Can the calibration list fix σ?** Perhaps not. In channel and pipe, σ and m both act in the core and can trade off. Earlier work here found drag almost blind to core mixing. The profile near the centre is the only strong handle. If σ stays loose, L has a constant that nothing allowed can set.
+
+**What L doesn't do**
+- *The offset* between zero stress and zero shear. It needs transport of the shear stress itself: one more equation or term.
+- *Rolls.*
+- *Couette flow (argument):* there `q² = τ` exactly, so supply does nothing, while the new `l` is shorter at the centre than version 1's (at most half for m = 1). Drag falls, the wrong way by ledger L9.
+
+## 4. Rows it would reach
+
+| Rows | Effect |
+|---|---|
+| Couette-Poiseuille, stress-free wall 7, sign change 8 | **the target:** 15. The offset is missing in the 8 |
+| Annulus | 12: reached. Stress split replaced |
+| Channel 5, pipe 12 | changed; to be refitted. **Must not get worse** |
+| Open channel 6 | changed; the free surface needs a rule for `d₂` |
+| Plane Couette 6, Corenflos one-signed 2 or 3 | **likely worse** |
+| Supersonic 7, sink flow 6 | changed through the channel's refit |
+| Rotation, curvature | the channel's change only; no new response |
+| Free shear 5 | should stay as they are, but `q` transport would change them: open |
+| Rough | no form |
+
+**No row can be guaranteed unchanged.** Only the log layer is.
+
+## 5. Published work, and one test
+
+**Closest:** Prandtl 1945; Wolfshtein 1969 (energy equation with a prescribed length). **In this repository:** D52 is nearly the same law and closed negative: in the Couette core it can't give the measured balance of production and dissipation. L uses another
+dissipation, so D52's proof doesn't carry over word for word, but at constant stress L has the same single-minded answer. **Novelty: none (N0)** for the law. Not found, one search: the exponent argument against version 1.
+
+**Test SUP-1 (not written, not run).** Fit κ, A, m, σ once on two committed smooth-channel profiles, Re_τ 550 and 2000. The channel is on the calibration list, but both lie at Reynolds numbers of rows, so all channel rows then count as calibration. Then predict, with nothing changed:
+
+| Line | Fails if |
+|---|---|
+| U1 fit | the fitted channel's bulk velocity is off by more than 0.5% at either |
+| U2 σ is determined | σ can move by ±50%, others refitted, with the fit error rising by less than half |
+| U3 pipe, no radius exponent | bulk velocity off by more than 1% at two pipe Reynolds numbers that aren't rows |
+| U4 annulus | ratio of the two walls' friction velocities off by more than 3% at either radius ratio of Wang et al. 2026 (not rows) |
+
+- **Killed** if U1, U3 or U4 fails. If only U2 fails, σ is declared *chosen* or L stops; that is the judge's call.
+- *Beside it, no line:* version 1 on the same cases, and plane Couette at a Reynolds number that isn't a row, to see how much is lost.
+- **Weakness:** none of these has a stress-free wall. U4 is the nearest off-row case with unequal walls that I know in the repository.
+- **Cost:** a small boundary-value solver and minutes of computing; not timed. Screens: about 6 for L, 6 for version 1.
+- **Odds:** U1 60%, U2 35%, U3 40%, U4 45%. U1, U3 and U4 together: about 15%.
+
+## 6. My advice
+
+Don't build L as version 2 on its own. It trades Couette rows for Couette-Poiseuille rows and lands on a model class the yardsticks already represent. Two cheaper steps come first:
+1. **Look at the yardsticks' published scores on these 15 rows, once the coordinator may.** They have supply by form. If they pass where version 1 fails, supply is the missing piece. If they fail too, it isn't, and L is pointless. *This costs nothing and decides more than SUP-1.*
+2. Only then SUP-1.
+
+## 7. Disclosures
+
+- Not checked: that version 1 misses the 15 rows; every flow effect in section 4 is argument.
+- Seen: old Couette drag errors of version 1's rule and k-ω, in D52's text. Not used for a line or a constant; the direction for Couette uses ledger L9 and the form alone.
+- Coleman et al. 2017 supports the square-root law and is also the source of the CPQS rows. I use its published conclusion about the form, not its values. The judge should rule whether that respects the instruction.
+- The other helper's new pages were not read.
