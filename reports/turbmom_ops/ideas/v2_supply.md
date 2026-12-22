@@ -4,12 +4,15 @@
 
 ## 0. Answer
 
+- **What would ours do that plain gradient diffusion doesn't? Nothing.** Law L below *is* plain gradient diffusion. The coordinator has told me that S-A, k-ω and SST all miss the 15 target rows. They all have such diffusion. So by the test I set in section 6, **L is pointless and is dropped.** SUP-1 needn't run.
+- **Necessary condition with a number** (section 8): in a steady layer without mean shear, the velocity scale must fall as distance^-n with n between 1 and 1.5. k-ω 2006 meets it (1.34); standard k-ε, SST and S-A don't. Meeting it isn't enough, since k-ω misses the rows too.
+
 - **Version 1 fails by form where the stress vanishes.** Its viscosity goes to zero there. Next to a stress-free wall its velocity rises as distance^0.86, where Stratford's argument, supported by a published simulation, gives distance^0.5. No constant repairs that while the
   length is tied to the far wall's stress.
 - **The smallest repair is an old model:** Prandtl's one-equation closure with a length set by geometry. It gives the square-root law and a finite viscosity by itself.
 - **It can't leave the channel unchanged.** Version 1's factor `τ̂^p` already stands in for supply. Add supply and `τ̂^p` must go, and channel and pipe must be refitted.
 - **It should make plane Couette flow worse,** unless rolls are added.
-- **The standard models already have supply by form.** I know no reason why this should beat them. Odds that it brings more rows than it loses: about 10%.
+- The standard models already have supply by form.
 
 ## 1. The exact terms
 
@@ -23,7 +26,7 @@
 | Place | Published on the size of transport | How I know it |
 |---|---|---|
 | Channel centre, interior zeros | equals the dissipation | exact, no data needed |
-| Channel with one rough wall | "strong diffusional transport of turbulent shear stress and kinetic energy from the rough towards the smooth wall region" | abstract of a paper I take to be Hanjalić & Launder 1972; search summary, authors not shown |
+| Channel with one rough wall (no scored row is labelled so; kept as physics only) | "strong diffusional transport of turbulent shear stress and kinetic energy from the rough towards the smooth wall region" | abstract of a paper I take to be Hanjalić & Launder 1972; search summary, authors not shown |
 | Stress-free wall | budgets exist (Choi, Lee & Hwang 2021); values not found | search summary |
 | Stress changing sign; annulus | nothing found in these searches | - |
 
@@ -114,13 +117,46 @@ dissipation, so D52's proof doesn't carry over word for word, but at constant st
 
 ## 6. My advice
 
+*Settled since: the yardsticks fail too (told by the coordinator, scores not seen by me). So point 1 below says stop.*
+
 Don't build L as version 2 on its own. It trades Couette rows for Couette-Poiseuille rows and lands on a model class the yardsticks already represent. Two cheaper steps come first:
 1. **Look at the yardsticks' published scores on these 15 rows, once the coordinator may.** They have supply by form. If they pass where version 1 fails, supply is the missing piece. If they fail too, it isn't, and L is pointless. *This costs nothing and decides more than SUP-1.*
 2. Only then SUP-1.
 
 ## 7. Disclosures
 
+- **Exposure:** I now know that the three yardsticks miss the 15 rows. No size or value was given.
 - Not checked: that version 1 misses the 15 rows; every flow effect in section 4 is argument.
 - Seen: old Couette drag errors of version 1's rule and k-ω, in D52's text. Not used for a line or a constant; the direction for Couette uses ledger L9 and the form alone.
 - Coleman et al. 2017 supports the square-root law and is also the source of the CPQS rows. I use its published conclusion about the form, not its values. The judge should rule whether that respects the instruction.
 - The other helper's new pages were not read.
+
+## 8. What supply needs beyond gradient diffusion
+
+**The number.** Turbulence made in a plane and spreading without mean shear. Velocity scale `y^-n`, length `y`; no production, no wall. Exponents from each model's own equations, with published constants from memory ([shearfree.py](v2_rival_scripts/shearfree.py)):
+
+| | n |
+|---|---|
+| Grid experiments; simulation (Briggs et al. 1996, search summary) | 1 to 1.5; 1.35 |
+| k-ω 2006 | **1.34** |
+| standard k-ε | 2.49 |
+| SST away from walls | about 16: it hardly spreads at all |
+| S-A | 0.62, with a length set to `y` by hand: without a wall it only diffuses and loses nothing |
+| Law L | not predicted: its length isn't defined without walls |
+| Version 1 | no turbulence at all |
+
+**Condition S:** *1 ≤ n ≤ 1.5, from the rule's own equations, with no length put in by hand.* It uses no row and no wall. It is necessary, not sufficient. Of the models in the table only k-ω 2006 meets it.
+
+**What plain diffusion of one scalar can't do, by form**
+
+| Missing | Exact reason | Who has it |
+|---|---|---|
+| Stress where the shear is zero, and the reverse | `uv = -ν_t U'` ties the zeros together. The stress equation has its own transport | stress models |
+| Negative production | the energy is returned to the mean flow only between those two zeros | stress models |
+| Supply by pressure | the pressure term isn't a gradient of anything local. Its size here: not found | none as a non-local term; models merge it with turbulent transport |
+| Two populations | arriving eddies are large and carry little stress; local ones are small and carry it. One energy and one length can't tell them apart | multi-scale models; one such form failed in this repository on the Couette core (backlog I19) |
+
+The first two matter only in the 8 sign-change rows, not at a stress-free wall. The last is my best guess for what all four rules share: they give arriving turbulence the same stress per energy as home-made turbulence. **It is a guess, not derived.**
+
+**Where that leaves supply.** I have no law to offer that does more than the yardsticks. The next honest step isn't a law but a diagnosis: *which way* do the yardsticks miss, too much or too little friction on the driven wall and on the weak wall? That separates "too much supply" from "too little", and "wrong stress per energy" from both. It needs the scores, so it is
+the coordinator's to do. Odds that a one-scalar supply law passes most of the 15 rows: under 5%.
