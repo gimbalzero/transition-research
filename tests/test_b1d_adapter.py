@@ -5,6 +5,7 @@ import copy
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -46,6 +47,41 @@ def record_row(rid, value=None, starts=None, **extra):
     return dict(inputs=S.inputs_of(row), w=row["w"], value_centre=row["value_centre"], solves=solves, **extra)
 
 
+def complete(rid, rec):
+    """add what a runner's record carries beside the numbers, unless the test set it."""
+    row, names = ROWS[rid], list(rec["solves"])
+    grid = lambda k: dict(start=k, grids=[200, 400], values=[1.0, 1.0], labels=[])
+    if row["family"] == "F7":
+        for t in rec["solves"]["main"]["starts"]:
+            t.setdefault("solver_status", "turbulent")
+        rec.setdefault("finer_grids", {"main": [grid(1), grid(2)]})
+        rec.setdefault("residuals", {"main": [dict(start=k, residual=1e-12, scaled_residual=1e-12) for k in (1, 2)]})
+    else:
+        rec.setdefault("finer_grids", {n: [grid(1), grid(2)]
+                                       for n in names + (["dU"] if row["quantity"] == "dU+" else [])})
+        if row["flow"] == "curved_channel":
+            rec.setdefault("gap_mean", 1.0)
+    return rec
+
+
+def tag(root, *files):
+    return " [solver " + "; ".join(f"{f} sha256:{hashlib.sha256((root / f).read_bytes()).hexdigest()}"
+                                   for f in files) + "]"
+
+
+def add_tags(root):
+    """line 1 of every log the adapter reads names the checkout's solver files."""
+    for rel in [*A.WALL_LOGS.values(), *A.FREE_LOGS.values(),
+                *(f"validation/turbmom_b1d_sweep_{g}.log" for g in A.SWEEP_LOGS)]:
+        free = "solver_free" in rel
+        files = [A.FREE_CODE] if free else [A.WALL_CODE]
+        if "compare" in rel or "sweep" in rel or "f5t" in rel:
+            files.append(A.FREE_SECOND if free else A.WALL_SECOND)
+        lines = (root / rel).read_text().split("\n")
+        lines[0] = lines[0].split(" [solver ")[0] + tag(root, *files)
+        (root / rel).write_text("\n".join(lines))
+
+
 def fake_root(path):
     """a checkout with invented sources and logs in the solvers' formats: every check passes."""
     models = ("sa", "kw", "sst")
@@ -81,10 +117,10 @@ def fake_root(path):
         p = path / rel
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("\n".join(lines) + "\n")
-    for files in A.SOURCES.values():
-        for rel in files:
-            (path / rel).parent.mkdir(parents=True, exist_ok=True)
-            (path / rel).write_text("# invented\n")
+    for rel in [f for files in A.SOURCES.values() for f in files] + [A.WALL_SECOND, A.FREE_SECOND]:
+        (path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (path / rel).write_text("# invented\n")
+    add_tags(path)
     return path
 
 
@@ -93,7 +129,7 @@ def provenance(root, solver):
                 source_sha256={f: hashlib.sha256((root / f).read_bytes()).hexdigest() for f in A.SOURCES[solver]})
 
 
-def make(tmp_path, changes=None, models=("sa",), drop=()):
+def make(tmp_path, changes=None, models=("sa",), drop=(), bare=False):
     """records for every scored row; `changes`: {row_id: record row}."""
     root = fake_root(tmp_path / "root")
     out = tmp_path / "records"
@@ -105,6 +141,8 @@ def make(tmp_path, changes=None, models=("sa",), drop=()):
             solver = "free" if ROWS[rid]["family"] == "F7" else "wall"
             rec = dict(format=A.RECORD_FORMAT, model=model, solver=solver, provenance=provenance(root, solver),
                        rows={rid: (changes or {}).get(rid) or record_row(rid)})
+            if not bare:
+                complete(rid, rec["rows"][rid])
             (out / f"{model}_{i:03d}.json").write_text(json.dumps(rec))
     return root, out
 
@@ -158,7 +196,8 @@ def test_every_solver_status_is_carried(tmp_path):
         ANNULUS: record_row(ANNULUS, starts=[raw(k, ANNULUS, v, **fine) for k in (1, 2)]),
         F4[0]: record_row(F4[0], starts=[raw(1, F4[0], at(F4[0])), failed]),
         F4[1]: record_row(F4[1], starts=[raw(1, F4[1], at(F4[1])), raw(2, F4[1], 1.01 * at(F4[1]))]),
-        JET: record_row(JET, starts=[raw(k, JET, j, ambient_sequence=moving) for k in (1, 2)]),
+        JET: record_row(JET, starts=[raw(k, JET, j, ambient_sequence=moving, solver_status="cannot run")
+                                     for k in (1, 2)]),
         "channel.Ub.Re186": record_row("channel.Ub.Re186", starts=[
             raw(k, "channel.Ub.Re186", at("channel.Ub.Re186"), nut=0.5) for k in (1, 2)])}
     result = adapted(tmp_path, changes)
@@ -175,6 +214,7 @@ def test_single_code_and_a_disagreeing_second_code_come_from_the_logs(tmp_path):
     other = root / "validation" / "turbmom_b1d_sweep_curved_channel.log"
     other.write_text("x\ncurved_channel  0 sa  main  start 1: first turbulent  second turbulent  diff  1.50 FAIL\n"
                      "solves passed 0, failed 1, second code not settled 0\n")
+    add_tags(root)
     code, ans = run(tmp_path, root, out)
     assert code == 0
     doc = json.loads(ans.read_text())
@@ -285,7 +325,7 @@ def test_bad_record_files(tmp_path, capsys):
 @pytest.mark.parametrize("rel, change, why", [
     (A.WALL_LOGS["mms"], lambda s: s.rsplit("failed", 1)[0], "no summary line"),
     (A.WALL_LOGS["laminar"], lambda s: s.replace("failed: 0", "failed: 2"), "counts 2 failures"),
-    (A.WALL_LOGS["laminar"], lambda s: s.replace("invented\n", "invented\nTraceback\n", 1), "line not understood"),
+    (A.WALL_LOGS["laminar"], lambda s: s.replace("\n", "\nTraceback\n", 1), "line not understood"),
     ("validation/turbmom_b1d_sweep_pipe.log", lambda s: None, "log missing"),
     ("validation/turbmom_b1d_sweep_channel.log", lambda s: s.replace("diff  0.20 PASS", "diff  0.20 FAIL", 1)
      .replace("failed 0", "failed 1"), "FAIL with a difference within"),
@@ -311,6 +351,13 @@ def test_rows_are_not_solved_without_the_flag(tmp_path):
         R.main(["shard", "--shard", "1/5", "--out", str(tmp_path), "--run-rows"])
 
 
+def test_wall_only_has_no_free_shear_part(monkeypatch):
+    plan = [("wall", 0, ["channel.Ub.Re186"]), ("free", 0, ["free_shear.S.plane_jet"])]
+    monkeypatch.setattr(R, "plan", lambda rows, root: plan)
+    args = lambda only: type("A", (), dict(v1=False, wall_root="x", machine="1/1", wall_only=only))
+    assert {p[1] for p in R.all_parts(args(True))} == {"wall"} and len(R.all_parts(args(False))) == 6
+
+
 def test_shards_cover_every_part_once_and_skip_what_is_written(tmp_path, monkeypatch):
     parts = [(m, "wall", i) for i in range(5) for m in R.MODELS]
     monkeypatch.setattr(R, "all_parts", lambda args: parts)
@@ -334,81 +381,93 @@ def test_shards_cover_every_part_once_and_skip_what_is_written(tmp_path, monkeyp
 
 def solve_of(stage, grid, value=0.1, ok=True):
     return dict(stage=stage, grid=grid, status="converged" if ok else "failed", value=value if ok else None,
-                ratio=0.02)
+                residual=1e-12 if ok else None, scaled_residual=1e-12 if ok else None)
 
 
-def record(*grid, tight=0.1, tight_ok=True):
-    """level 0, two ambient levels, one doubling, the grids given as (intervals, value), the tighter tolerance."""
-    solves = [solve_of("level 0", 400, 0.2), solve_of("ambient 0", 400, 0.1001), solve_of("ambient 1", 400),
-              solve_of("domain x2", 800)]
-    solves += [solve_of("grid", n, v, v is not None) for n, v in grid]
-    if tight is not None:
-        solves.append(solve_of("tolerance / 10", grid[-1][0], tight, tight_ok))
-    return solves
+def raw_of(*grid, status="turbulent", why="", pair=True, tight=0.1, solves=None):
+    """FreeRun.raw() of an invented run: level 0, two ambient levels, one doubling, the grids, the tighter solve."""
+    head = [solve_of("level 0", 400, 0.2), solve_of("ambient 0", 400, 0.1001), solve_of("ambient 1", 400),
+            solve_of("domain x2", 800)]
+    head += [solve_of("grid", n, v, v is not None) for n, v in grid]
+    if pair and tight is not False:
+        head.append(solve_of("tolerance / 10", grid[-1][0], tight, tight is not None))
+    return dict(status=status, why=why, ambient_sequence=[(0, 0.1001), (1, 0.1)],
+                domain_sequence=[(1, 0.1), (2, 0.1)], value_tight=tight if pair else None,
+                pair=dict(grids=[grid[-2][0], grid[-1][0]], values=[grid[-2][1], grid[-1][1]]) if pair else None,
+                finer_grids=None, solves=solves or head)
 
 
-def test_free_shear_record_is_put_together_from_the_solver_own_record():
-    rec, chain, why = R.assemble(record((800, 0.1)), "turbulent", "", 1e-8)
-    assert why is None and [e["grid"] for e in chain] == [400, 800]
-    assert rec["ambient_sequence"] == [0.1001, 0.1] and rec["domain_sequence"] == [0.1, 0.1]
+def test_free_shear_record_is_put_together_from_the_solver_raw_record():
+    rec, why = R.start_of(raw_of((400, 0.1), (800, 0.1)), 1e-8, 0.02)
+    assert why is None and rec["ambient_sequence"] == [0.1001, 0.1] and rec["domain_sequence"] == [0.1, 0.1]
     assert (rec["grids"], rec["values"], rec["value_tight"], rec["nut_max"]) == ([400, 800], [0.1, 0.1], 0.1, 0.02)
-    with pytest.raises(RuntimeError, match="does not know"):
-        R.assemble(record((800, 0.1)) + [solve_of("new stage", 800)], "turbulent", "", 1e-8)
 
 
-def test_a_failed_grid_does_not_end_the_sequence():
-    # 800 fails, so 1600 needs its own pair with 3200
-    rec, chain, why = R.assemble(record((800, None), (1600, 0.1), (3200, 0.1)), "turbulent", "", 1e-8)
-    assert why is None and rec["grids"] == [1600, 3200]
+def test_free_shear_grids_not_met():
     name = "grid doubling to 25600 not met"
-    rec, chain, why = R.assemble(record((800, 0.1), (1600, 0.1), (25600, None), tight=None), "unconverged", name, 1e-8)
-    assert chain is None and why is None and rec["iteration_converged"] is False and rec["grid"] == 25600
-    assert rec["attempts"] == ["the iteration did not converge on 25600 intervals"] and "grids" not in rec
-    rec, chain, why = R.assemble(record((12800, 0.2), (25600, 0.1), tight=None), "unconverged", name, 1e-8)
+    kw = dict(status="unconverged", why=name, pair=False)
+    rec, why = R.start_of(raw_of((12800, 0.2), (25600, 0.1), **kw), 1e-8, 0.02)
     assert why is None and rec["grids"] == [12800, 25600]                       # step 2 not met on the finest grid
-    assert R.assemble(record((6400, None), tight=None), "unconverged", name, 1e-8)[2] is not None
+    rec, why = R.start_of(raw_of((12800, 0.1), (25600, None), **kw), 1e-8, 0.02)
+    assert why is None and rec["iteration_converged"] is False and rec["grid"] == 25600 and "grids" not in rec
+    assert rec["attempts"] == ["the iteration did not converge on 25600 intervals"]
+    assert R.start_of(raw_of((3200, 0.2), (6400, 0.1), **kw), 1e-8, 0.02)[1] is not None
+    with pytest.raises(RuntimeError, match="without an accepted pair"):
+        R.start_of(raw_of((800, 0.1), status="unconverged", why="something new", pair=False), 1e-8, 0.02)
 
 
 def test_free_shear_failures_before_the_grids_and_at_step_3():
-    solves = record((800, 0.1))[:2] + [solve_of("ambient 1", 400, ok=False)]
-    rec, chain, why = R.assemble(solves, "unconverged", "ambient level 1 did not converge", 1e-8)
-    assert chain is None and why is None and (rec["grid"], rec["iteration_converged"]) == (400, False)
-    rec, chain, why = R.assemble(record((800, 0.1), tight_ok=False), "unconverged", "iteration tolerance (step 3)",
-                                 1e-8)
-    assert rec["iteration_converged"] is False and chain[-1]["grid"] == 800          # the finer grids still follow
-    nine = [solve_of(f"ambient {j}", 400, 0.1 * 1.01 ** j) for j in range(9)]
-    rec, chain, why = R.assemble(nine, "cannot run", "S still changes at ambient level 8", 1e-8)
+    bad = raw_of((800, 0.1), status="unconverged", why="ambient level 1 did not converge", pair=False,
+                 solves=[solve_of("level 0", 400, 0.2), solve_of("ambient 1", 400, ok=False)])
+    rec, why = R.start_of(bad, 1e-8, None)
+    assert why is None and (rec["grid"], rec["iteration_converged"]) == (400, False)
+    rec, why = R.start_of(raw_of((400, 0.1), (800, 0.1), status="unconverged", why="iteration tolerance (step 3)",
+                                 tight=None), 1e-8, 0.02)
+    assert rec["iteration_converged"] is False and rec["grid"] == 800
+    nine = raw_of((800, 0.1), status="cannot run", why="S still changes at ambient level 8", pair=False,
+                  solves=[solve_of("ambient 8", 400)])
+    nine["ambient_sequence"] = [(j, 0.1 * 1.01 ** j) for j in range(9)]
+    rec, why = R.start_of(nine, 1e-8, None)
     assert why is None and len(rec["ambient_sequence"]) == 9 and "grids" not in rec
 
 
-class FakeFree:
-    """a layer that only counts; the solve gives the value listed for its grid."""
-    def __init__(self, values):
-        self.values, self.record, self.stage = values, [], ""
+class FakeRun:
+    """a free-shear module whose one run returns the raw record given."""
+    def __init__(self, raw):
+        outer = self
 
-    class Layer:
-        def __init__(self, flow, model, width, n):
-            self.n, self.x = n + 1, [width]
+        class Run:
+            tol, layer = 1e-8, None
 
-    @staticmethod
-    def interpolate(old, U, g, new, edge):
-        return dict(U), dict(g)
+            def __init__(self, *a, **k):
+                pass
 
-    def solve(self, layer, U, g, edge):
-        v = self.values[layer.n - 1]
-        self.record.append(solve_of(self.stage, layer.n - 1, v, v is not None))
-        return v is not None
+            def run(self):
+                return self
+
+            def refine(self):
+                return self
+
+            def raw(self):
+                return outer.value
+
+        self.FreeRun, self.value = Run, raw
 
 
-@pytest.mark.parametrize("values, labels", [
-    ({1600: 0.1, 3200: 0.1}, []), ({1600: None, 3200: 0.1}, [R.FINER_FAILED]),
-    ({1600: 0.2, 3200: None}, [R.FINER_FAILED, R.FINER_MOVED])])
-def test_free_shear_goes_on_to_3200_and_labels(values, labels):
-    free = FakeFree(values)
-    pair = [solve_of("domain x2", 400), dict(solve_of("grid", 800), state=(FakeFree.Layer("", "", 1.0, 800), {}, {}, 0))]
-    out = R.finer_grids(free, free, "plane_jet", "sa", pair, lambda v: 1e-4)
-    assert out["grids"] == [400, 800, 1600, 3200] and out["values"][2:] == [values[1600], values[3200]]
-    assert out["labels"] == labels
+def test_runner_refuses_a_free_solve_without_residual_or_finer_grids():
+    bad = raw_of((400, 0.1), (800, 0.1))
+    del bad["solves"][2]["scaled_residual"]
+    with pytest.raises(RuntimeError, match="no residual"):
+        R.free_start(FakeRun(bad), "plane_jet", "sa", 1.0, abs)
+    good = raw_of((800, 0.1), status="unconverged", why="doubled domain did not converge", pair=False,
+                  solves=[solve_of("level 0", 400, 0.2), solve_of("domain x2", 800, ok=False)])
+    rec, finer, why, worst = R.free_start(FakeRun(good), "plane_jet", "sa", 1.0, abs)
+    assert finer is None and worst == dict(residual=1e-12, scaled_residual=1e-12)
+    lost = raw_of((400, 0.1), (800, 0.1))
+    lost["solves"] = lost["solves"][:4]
+    lost.update(status="turbulent", pair=None, why="grid doubling to 25600 not met")
+    with pytest.raises(RuntimeError):
+        R.free_start(FakeRun(lost), "plane_jet", "sa", 1.0, abs)
 
 
 # ------------------------------------------------------------------------------------------ labels beside the answers
@@ -441,8 +500,95 @@ def test_reference_document_prints_the_labels_beside_and_not_in_the_answers(tmp_
     beside = Path(str(ans) + ".beside.md")
     assert code == 0 and "LABEL: finer grid failed" in beside.read_text() and "gap mean" in beside.read_text()
     assert "finer" not in ans.read_text() and "gap_mean" not in ans.read_text()
-    root, out = make(tmp_path)                                                    # no labels: no stale file
-    assert run(tmp_path, root, out)[0] == 0 and not beside.exists()
+    beside.write_text("stale")
+    root, out = make(tmp_path)
+    assert run(tmp_path, root, out)[0] == 0 and "stale" not in beside.read_text()
+
+
+def test_delta_u_label_of_the_difference_is_printed(tmp_path):
+    entry = lambda k, labels: dict(start=k, grids=[200, 400], values=[1.0, 1.1], labels=labels)
+    finer = {n: [entry(k, ["finer grid moved more than the limit"] if n == "dU" else []) for k in (1, 2)]
+             for n in ("smooth", "rough", "dU")}
+    root, out = make(tmp_path, {BARROS: record_row(BARROS, finer_grids=finer)})
+    code, ans = run(tmp_path, root, out)
+    assert code == 0
+    assert f"{BARROS} [sa] dU start 1: 200 1, 400 1.1  LABEL: finer grid moved" in Path(f"{ans}.beside.md").read_text()
+
+
+# ------------------------------------------------------------------------------- records that may not pass silently
+
+CURVED = next(r for r, row in ROWS.items() if row["flow"] == "curved_channel")
+BARROS = "rough_channel.dU_trans.barros_p05.pt06"
+
+
+@pytest.mark.parametrize("rid, change, why", [
+    (ANNULUS, lambda r: r.pop("finer_grids"), "no finer_grids of main"),
+    (ANNULUS, lambda r: r["finer_grids"]["main"].pop(), "no finer_grids of main"),
+    (BARROS, lambda r: r["finer_grids"].pop("dU"), "no finer_grids of dU"),
+    (CURVED, lambda r: r.pop("gap_mean"), "no gap_mean or gap_mean_failed"),
+    (JET, lambda r: r.pop("residuals"), "no residual of start 1"),
+    (JET, lambda r: r["residuals"]["main"][1].update(scaled_residual=None), "no residual of start 2"),
+    (JET, lambda r: r["finer_grids"]["main"].pop(0), "no finer_grids of start 1"),
+    (JET, lambda r: r["solves"]["main"]["starts"][0].pop("solver_status"), "no solver status")])
+def test_a_record_without_its_labels_or_residuals_is_refused(tmp_path, capsys, rid, change, why):
+    rec = complete(rid, record_row(rid))
+    change(rec)
+    as_changed = copy.deepcopy(rec)
+    root, out = make(tmp_path, {rid: rec})
+    for path in out.glob("*.json"):                       # make() would complete it again: write it as changed
+        data = json.loads(path.read_text())
+        if rid in data["rows"]:
+            data["rows"][rid] = as_changed
+            path.write_text(json.dumps(data))
+    refused(tmp_path, root, out, why, capsys)
+
+
+def test_gap_mean_failed_and_cannot_run_are_accepted(tmp_path):
+    rec = complete(CURVED, record_row(CURVED))
+    del rec["gap_mean"]
+    rec["gap_mean_failed"] = "invented"
+    assert A.missing_labels(ROWS[CURVED], rec) == ""
+    s = [dict(start=k, iteration_converged=True, ambient_sequence=[]) for k in (1, 2)]    # no grid: cannot run
+    assert A.missing_labels(ROWS[ANNULUS], record_row(ANNULUS, starts=s)) == ""
+
+
+@pytest.mark.parametrize("change, why", [
+    (lambda s: s.split(" [solver ")[0] + "\n" + s.split("\n", 1)[1], "does not name the solver files"),
+    (lambda s: s.replace("sha256:", "sha256:0", 1), "solver tag not understood"),
+    (lambda s: s.replace("; src/turbmom/b1d_second.py sha256:", "; src/turbmom/b1d_free.py sha256:", 1),
+     "does not name src/turbmom/b1d_second.py")])
+def test_a_log_must_name_the_solver_that_made_it(tmp_path, capsys, change, why):
+    root, out = make(tmp_path)
+    log = root / A.WALL_LOGS["compare"]
+    log.write_text(change(log.read_text()))
+    refused(tmp_path, root, out, why, capsys)
+
+
+def test_a_log_made_by_older_code_is_refused(tmp_path, capsys):
+    root, out = make(tmp_path)
+    (root / A.WALL_SECOND).write_text("# the second code changed after the sweep\n")
+    refused(tmp_path, root, out, "made with another src/turbmom/b1d_second.py", capsys)
+
+
+# ------------------------------------------------------------------------------------------------- wall rows alone
+
+def test_wall_rows_alone_leave_free_shear_not_run(tmp_path, capsys):
+    jets = [r for r in SCORED if ROWS[r]["family"] == "F7"]
+    root, out = make(tmp_path, drop=jets)
+    ans = tmp_path / "answers.json"
+    argv = ["--records", str(out), "--model", "sa", "--wall-root", str(root), "--free-root", str(root), "-o", str(ans)]
+    assert A.main(argv) == 2 and "no record" in capsys.readouterr().err
+    for rel in A.FREE_LOGS.values():
+        (root / rel).unlink()                                                     # not needed, not read
+    assert A.main(argv + ["--wall-only"]) == 0
+    result = S.build(S.read_answers(ans), ROWS)
+    assert all(row_of(result, r)["status"] == "not run" for r in jets)
+    assert result["headline"]["without F7"]["columns"]["S-A"]["score"] == 1.0 and result["left_out"] == ["F7"]
+    full_root, full = make(tmp_path / "full")
+    assert A.main(["--records", str(full), "--model", "sa", "--wall-root", str(full_root), "--free-root", str(full_root),
+                   "-o", str(ans),
+                   "--wall-only"]) == 2
+    assert "there are free-shear records" in capsys.readouterr().err
 
 
 # ---------------------------------------------------------------------------------------------------- several machines
@@ -451,7 +597,7 @@ def test_machines_share_the_parts_without_overlap(monkeypatch):
     plain, bent = "channel.Ub.Re186", next(r for r, row in ROWS.items() if row["flow"] == "curved_channel")
     fake = [("wall", i, [bent if i >= 5 else plain]) for i in range(10)]
     monkeypatch.setattr(R, "plan", lambda rows, root: fake)
-    args = lambda m: type("A", (), dict(v1=False, wall_root="x", machine=m))
+    args = lambda m: type("A", (), dict(v1=False, wall_root="x", machine=m, wall_only=False))
     shares = [R.all_parts(args(f"{m}/3")) for m in (1, 2, 3)]
     assert sorted(sum(shares, [])) == sorted(R.all_parts(args("1/1"))) and sum(map(len, shares)) == 30
     for of in (1, 2, 3):                                              # the five slow parts spread evenly
@@ -536,7 +682,7 @@ def test_free_solver_record_agrees_with_the_solver_own_status(tmp_path):
     assert words(a, "free", ("S",)) == {"turbulent"}
     code = (f"import sys; sys.path.insert(0, 'tools'); import b1d_run_rows as R; "
             f"free = R.load({str(FREE_ROOT)!r}, 'b1d_free'); "
-            "rec, finer, why = R.free_start(free, 'mixing_r03', 'sa', 1.0, lambda s: 1e-3 * abs(s)); "
+            "rec, finer, why, worst = R.free_start(free, 'mixing_r03', 'sa', 1.0, lambda s: 1e-3 * abs(s)); "
             "print(finer['grids'][-1] >= 3200, finer['labels'], why)")
     out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     assert out.split() == ["True", "[]", "None"]
@@ -552,8 +698,19 @@ def test_plan_covers_the_119_scored_rows():
 
 
 @pytest.mark.skipif(not (has(WALL_ROOT, "b1d.py") and has(FREE_ROOT, "b1d_free.py")), reason="solvers not checked out")
-def test_committed_logs_are_read_for_every_flow_and_model():
-    logs = A.read_logs(WALL_ROOT, FREE_ROOT)
+def test_committed_logs_are_read_for_every_flow_and_model(tmp_path):
+    """their formats, on tagged copies: whether each log is up to date with its solver is the adapter's own check."""
+    for root, sub in ((WALL_ROOT, "wall"), (FREE_ROOT, "free")):
+        shutil.copytree(root / "validation", tmp_path / sub / "validation")
+        shutil.copytree(root / "src", tmp_path / sub / "src")
+    for sub in ("wall", "free"):
+        for rel in [*(A.WALL_LOGS.values() if sub == "wall" else A.FREE_LOGS.values()),
+                    *(f"validation/turbmom_b1d_sweep_{g}.log" for g in A.SWEEP_LOGS if sub == "wall")]:
+            files = [A.WALL_CODE, A.WALL_SECOND] if sub == "wall" else [A.FREE_CODE, A.FREE_SECOND]
+            lines = (tmp_path / sub / rel).read_text().split("\n")
+            lines[0] = lines[0].split(" [solver ")[0] + tag(tmp_path / sub, *files)
+            (tmp_path / sub / rel).write_text("\n".join(lines))
+    logs = A.read_logs(tmp_path / "wall", tmp_path / "free")
     for flow in sorted({r["flow"] for r in ROWS.values()}):
         for model in A.MODELS:
             sec = A.section8(logs, flow, model)

@@ -26,7 +26,8 @@ RECORD_FORMAT = "b1d-record-1"
 # Optional row-record fields the frozen scorer has no place for.  They are printed beside the answers, never put in them.
 BESIDE_KEYS = ("finer_grids",        # {solve: [per start {start, grids, values (None: failed), labels}]}
                "gap_mean",           # curved channel: the value with the plain gap mean as u_b
-               "gap_mean_failed")    # ... or why that solve failed
+               "gap_mean_failed",    # ... or why that solve failed
+               "residuals")          # free shear: {solve: [per start {start, residual, scaled_residual}]}
 SOURCES = {"wall": ("src/turbmom/b1d.py", "src/turbmom/b1d_rows_map.py"),          # hashed into every record
            "free": ("src/turbmom/b1d_free.py", "src/turbmom/b1d.py")}
 MODELS = {"sa": dict(column="S-A", key="S-A", wilcox=False),
@@ -69,6 +70,8 @@ SWEEP_LOGS = ("annulus channel compressible_channel compressible_pipe couette cp
 WALL_LOGS = {k: f"validation/turbmom_b1d_solver_{k}.log" for k in ("laminar", "mms", "compare", "f5t")}
 FREE_LOGS = {k: f"validation/turbmom_b1d_solver_free_{k}.log"
              for k in ("exact", "mms", "mms_limiters", "mms2", "compare")}
+WALL_CODE, WALL_SECOND = "src/turbmom/b1d.py", "src/turbmom/b1d_second.py"
+FREE_CODE, FREE_SECOND = "src/turbmom/b1d_free.py", "src/turbmom/b1d_second_free.py"
 TURB = r"(sa|kw|sst)"
 
 
@@ -131,6 +134,29 @@ def read_log(root, rel):
     return path.read_text(encoding="utf-8").splitlines()
 
 
+def tagged(root, rel, *need):
+    """the log's lines, if its first line names the solver files that made it and they are the checkout's:
+    "<title> [solver <path> sha256:<64 hex>; ...]".  A log made by other code, or one that does not say, is refused."""
+    lines = read_log(root, rel)
+    m = re.fullmatch(r".*\[solver ([^\]]*)\]\s*", lines[0]) if lines else None
+    if not m:
+        raise AdapterError(f"{rel}: line 1 does not name the solver files and their sha256; the log cannot be matched "
+                           "to the code")
+    named = {}
+    for part in m.group(1).split(";"):
+        f = re.fullmatch(r"\s*(src/turbmom/\w+\.py) sha256:([0-9a-f]{64})\s*", part)
+        if not f:
+            raise AdapterError(f"{rel}: solver tag not understood: {part.strip()!r}")
+        named[f.group(1)] = f.group(2)
+    if set(need) - set(named):
+        raise AdapterError(f"{rel}: the solver tag does not name {', '.join(sorted(set(need) - set(named)))}")
+    for path, sha in named.items():
+        src = Path(root) / path
+        if not src.is_file() or hashlib.sha256(src.read_bytes()).hexdigest() != sha:
+            raise AdapterError(f"{rel}: made with another {path} than the checkout has")
+    return lines
+
+
 def closed(lines, rel, pattern, fails):
     """the log's last line is its summary and counts the FAIL lines read: a cut or edited log is refused."""
     m = re.fullmatch(pattern, lines[-1].strip()) if lines else None
@@ -154,14 +180,14 @@ def matched(lines, rel, rules):
             raise AdapterError(f"{rel}:{i}: line not understood: {line!r}")
 
 
-def read_logs(wall_root, free_root):
+def read_logs(wall_root, free_root=None):
     """{'laminar': {case: [ok]}, 'mms': {(flow or '*', model): [ok]}, 'second': {(case, model): [diff or None]},
     'paths': {...}} from the committed logs of the two solvers."""
     lam, mms, second = {}, {}, {}
     ok = lambda word: word == "PASS"
 
     rel = WALL_LOGS["laminar"]
-    lines = read_log(wall_root, rel)
+    lines = tagged(wall_root, rel, WALL_CODE)
     fails = 0
     for name, m in matched(lines[1:-1], rel, [
             ("row", r"(\S+)(?: \(inertial side\))?\s+\S+\s+exact\s+\S+\s+computed\s+\S+\s+err\s+\S+\s+(PASS|FAIL)")]):
@@ -170,7 +196,7 @@ def read_logs(wall_root, free_root):
     closed(lines, rel, r"failed: (\d+)", fails)
 
     rel = WALL_LOGS["f5t"]
-    lines = read_log(wall_root, rel)
+    lines = tagged(wall_root, rel, WALL_CODE, WALL_SECOND)
     fails = 0
     for name, m in matched(lines[1:-1], rel, [
             ("lam", r"(\S+)\s+lam\s+\|dU\|\s+\S+\s+(PASS|FAIL)"),
@@ -184,7 +210,7 @@ def read_logs(wall_root, free_root):
     closed(lines, rel, r"failed: (\d+)", fails)
 
     rel = WALL_LOGS["mms"]
-    lines = read_log(wall_root, rel)
+    lines = tagged(wall_root, rel, WALL_CODE)
     fails = 0
     for name, m in matched(lines[1:-1], rel, [("row", rf".*?\s{{2,}}{TURB}\s+\S+\s+.*\s(PASS|FAIL)")]):
         mms.setdefault(("*", m.group(1)), []).append(ok(m.group(2)))
@@ -192,7 +218,7 @@ def read_logs(wall_root, free_root):
     closed(lines, rel, r"failed: (\d+)", fails)
 
     rel = WALL_LOGS["compare"]
-    lines = read_log(wall_root, rel)
+    lines = tagged(wall_root, rel, WALL_CODE, WALL_SECOND)
     summaries = (r"failed: (\d+)", r"outputs passed \d+, failed (\d+); case-model pairs not settled \d+")
     summary = next((p for p in summaries if lines and re.fullmatch(p, lines[-1].strip())), None)
     fails = 0
@@ -212,7 +238,7 @@ def read_logs(wall_root, free_root):
 
     for group in SWEEP_LOGS:
         rel = f"validation/turbmom_b1d_sweep_{group}.log"
-        lines = read_log(wall_root, rel)
+        lines = tagged(wall_root, rel, WALL_CODE, WALL_SECOND)
         fails = 0
         head = rf"(\S+)\s+\d+\s+{TURB}\s+(?:main|smooth|rough|dU)\s+start [12]:"
         for name, m in matched(lines[1:-1], rel, [
@@ -223,8 +249,11 @@ def read_logs(wall_root, free_root):
                 fails += not ok(m.group(4))
         closed(lines, rel, r"solves passed \d+, failed (\d+), second code not settled \d+", fails)
 
+    if free_root is None:                                   # wall rows alone: no free-shear log is read
+        return dict(laminar=lam, mms=mms, second=second)
+
     rel = FREE_LOGS["exact"]
-    lines = read_log(free_root, rel)
+    lines = tagged(free_root, rel, FREE_CODE)
     fails = 0
     for name, m in matched(lines[1:-1], rel, [("row", r"(\S+)\s+err\s+\S+\s+(PASS|FAIL)")]):
         lam.setdefault(m.group(1), []).append(ok(m.group(2)))
@@ -234,7 +263,7 @@ def read_logs(wall_root, free_root):
     free_flow = lambda f: "mixing_layer" if f.startswith("mixing") else f
 
     rel = FREE_LOGS["mms"]
-    lines = read_log(free_root, rel)
+    lines = tagged(free_root, rel, FREE_CODE)
     fails = 0
     for name, m in matched(lines[1:-1], rel, [("row", rf"(\S+)\s+{TURB}\s+\S+\s+.*\s(PASS|FAIL)")]):
         mms.setdefault((free_flow(m.group(1)), m.group(2)), []).append(ok(m.group(3)))
@@ -245,7 +274,7 @@ def read_logs(wall_root, free_root):
     for key, head, start in (("mms_limiters", rf"(\S+) {TURB} (?:low|high)\s+limiter fraction.*?(NOT CONVERGED.*)?",
                               None), ("mms2", r"(\S+)\s+limiter fraction of domain .*?(NOT CONVERGED.*)?", "B. ")):
         rel = FREE_LOGS[key]
-        lines = read_log(free_root, rel)
+        lines = tagged(free_root, rel, FREE_CODE)
         first = next((i for i, x in enumerate(lines) if start and x.startswith(start)), None if start else 0)
         last = next((i for i, x in enumerate(lines) if x.startswith("failed:")), None)
         if first is None or last is None:
@@ -264,7 +293,7 @@ def read_logs(wall_root, free_root):
         closed(lines[: last + 1], rel, r"failed: (\d+)", fails)
 
     rel = FREE_LOGS["compare"]
-    lines = read_log(free_root, rel)
+    lines = tagged(free_root, rel, FREE_CODE, FREE_SECOND)
     fails = 0
     head = rf"(\S+)\s+{TURB}\s+j=\d+ start [12]"
     for name, m in matched(lines[1:-1], rel, [("diff", head + r" diff\s+(\S+)\s+(PASS|FAIL)(?:\s+\[second: [^\]]*\])?"),
@@ -378,6 +407,45 @@ def finer_notes(records):
 
 # ------------------------------------------------------------------------------------------------------------- records
 
+def missing_labels(row, record):
+    """what a reference model's record lacks of the finer grids, their labels and, on the curved channel, the plain-mean
+    value (SPEC section 4); "" if nothing.  A start that cannot run has no grid to go on from."""
+    try:
+        if set(record["solves"]) != set(S.solve_names(row)):
+            return ""                                  # the answer's own structural check names what is wrong
+        starts = [t for v in record["solves"].values() for t in v["starts"]]
+        cannot = any(t.get("iteration_converged") is True and "grids" not in t for t in starts)
+        if row["family"] == "F7":
+            return free_missing(record)
+        lacks = []
+        if not cannot:
+            finer = record.get("finer_grids") or {}
+            names = list(S.solve_names(row)) + (["dU"] if row["quantity"] == "dU+" else [])
+            lacks += [f"finer_grids of {n}" for n in names
+                      if not isinstance(finer.get(n), list) or [f["start"] for f in finer[n]] != [1, 2]]
+        if row["flow"] == "curved_channel" and "gap_mean" not in record and "gap_mean_failed" not in record:
+            lacks.append("gap_mean or gap_mean_failed")
+        return ", ".join(lacks)
+    except (AttributeError, KeyError, TypeError) as e:
+        return f"readable record ({type(e).__name__}: {e})"
+
+
+def free_missing(record):
+    """free shear: residuals of every start that solved anything, finer grids of every start with an accepted pair."""
+    starts = record["solves"]["main"]["starts"]
+    finer = {f["start"] for f in (record.get("finer_grids") or {}).get("main", [])}
+    residuals = {r["start"] for r in (record.get("residuals") or {}).get("main", [])
+                 if all(isinstance(r.get(k), float) for k in ("residual", "scaled_residual"))}
+    lacks = []
+    for t in starts:
+        if "solver_status" not in t:
+            lacks.append(f"solver status of start {t.get('start')}")
+        elif t["solver_status"] in ("turbulent", "laminar") and t["start"] not in finer:
+            lacks.append(f"finer_grids of start {t['start']}")
+        if t.get("iteration_converged") is not False and t["start"] not in residuals:
+            lacks.append(f"residual of start {t['start']}")
+    return ", ".join(lacks)
+
 def _keys(obj, where, required, optional=()):
     if not isinstance(obj, dict):
         raise AdapterError(f"{where}: an object is expected")
@@ -430,6 +498,9 @@ def read_records(directory, models, rows, roots):
                 raise AdapterError(f"{where}: the solver did not finish SPEC's procedure: {r['unfinished']}")
             if (row["family"] == "F7") != (rec["solver"] == "free"):
                 raise AdapterError(f"{where}: solved by the wrong solver")
+            missing = "" if ours else missing_labels(row, r)
+            if missing:
+                raise AdapterError(f"{where}: the record has no {missing}")
             out[rid, rec["model"]] = (r, prov)
     return out
 
@@ -476,10 +547,10 @@ def answer_of(rid, model, record, prov, rows, siblings):
     return answer
 
 
-def build(records, models, rows, logs):
+def build(records, models, rows, logs, wall_only=False):
     """the answers document.  Every scored row of every wanted model must be there."""
     missing = [f"{rid} [{m}]" for m in models for rid, r in rows.items() if r["scored"] and (rid, m) not in records
-               and not (m == V1 and r["flow"] in V1_HELD_BACK)]
+               and not (m == V1 and r["flow"] in V1_HELD_BACK) and not (wall_only and r["family"] == "F7")]
     if missing:
         raise AdapterError(f"{len(missing)} scored rows have no record: {', '.join(missing[:6])}"
                            + (" ..." if len(missing) > 6 else ""))
@@ -524,16 +595,20 @@ def main(argv=None):
     ap.add_argument("--wall-root", default=str(ROOT), help="checkout holding the wall solver and its logs")
     ap.add_argument("--free-root", default=str(ROOT), help="checkout holding the free-shear solver and its logs")
     ap.add_argument("--v1-root", default=str(ROOT), help="checkout holding version 1's solver and its log")
+    ap.add_argument("--wall-only", action="store_true", help="free-shear rows stay \"not run\"; their logs are not read")
     ap.add_argument("-o", "--out", required=True)
     args = ap.parse_args(argv)
     try:
         rows = S.load_rows()
         records = read_records(args.records, args.model, rows,
                                {"wall": args.wall_root, "free": args.free_root, V1: args.v1_root})
-        logs = read_logs(args.wall_root, args.free_root) if set(args.model) & set(MODELS) else {}
+        if args.wall_only and any(rows[rid]["family"] == "F7" for rid, _ in records):
+            raise AdapterError("--wall-only, but there are free-shear records")
+        free_root = None if args.wall_only else args.free_root
+        logs = read_logs(args.wall_root, free_root) if set(args.model) & set(MODELS) else {}
         if V1 in args.model:
             logs[V1] = read_v1_log(args.v1_root)
-        doc = build(records, args.model, rows, logs)
+        doc = build(records, args.model, rows, logs, args.wall_only)
         if V1 in args.model:                                  # its column, split as SPEC section 9 asks
             tables = S.build(json.loads(json.dumps(doc)), rows)
             beside = beside_text(Path(args.v1_root) / V1_BESIDE, tables) + finer_notes(records)

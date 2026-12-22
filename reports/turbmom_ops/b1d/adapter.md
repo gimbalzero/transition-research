@@ -25,6 +25,9 @@ same files. A part that was interrupted starts again from nothing. A part that f
 "exit 1", which `run_resumable.sh` does not retry: read the shard's log, then delete it and `start` again. Every command
 that solves rows needs `--run-rows`.
 
+**Wall rows alone.** `start --wall-only`, then the adapter with `--wall-only`: free-shear rows read "not run", their logs
+are not read, and free-shear records in the directory are refused.
+
 **Several machines.** `start --machine m/M` takes this machine's share; shares do not overlap. Afterwards
 `merge --out ALL DIR1 DIR2 ...` copies the records together and refuses two different files of one name or records of
 one solver made with different sources; the adapter refuses any record whose sources are not those in `R1`/`R2`. Use
@@ -62,15 +65,25 @@ python tools/b1d_run_rows.py merge --out ALL D1 D2
 
 SPEC section 4's grids to 3200 and their labels (`finer_grids`), and the curved channel's value with the plain gap mean
 (`gap_mean`, or `gap_mean_failed`), are kept in the row records. The adapter prints them to `answers.json.beside.md`,
-never into the answers. Wall: from `run_case(..., beside=)`. **The free-shear solver stops at the accepted pair**, so
-the runner goes on to 3200 with the solver's own layer, interpolation and solve.
+never into the answers. Wall: from `run_case(..., beside=)`; Delta U+ rows also carry and print the label of the
+difference. Free shear: from the solver's own record. A free-shear start that fails step 3 has no finer grids (the solver
+stops there); it is "unconverged" anyway.
 
 ## Adapter
 
 `tools/b1d_adapter.py` stops, and writes nothing, on: a scored row without a record; two records for one row; an unknown
 or malformed record; a record solved with another input, centre or band than the frozen row has, or with other solver
 sources than those in `R1`/`R2`; an unfinished procedure; a solver status that differs from the scorer's reading of the
-numbers; a missing, cut or unreadable log; answers the frozen scorer refuses.
+numbers; a missing, cut or unreadable log; answers the frozen scorer refuses. For the reference models it also refuses:
+a wall record without `finer_grids` for each solve (and for the difference on Delta U+ rows), unless a start cannot
+run; a curved record with neither `gap_mean` nor `gap_mean_failed`; a free-shear record without residuals, solver
+status, or finer grids for an accepted start.
+
+**Every solver log must say which code made it.** Line 1 ends
+`[solver src/turbmom/<file>.py sha256:<64 hex>; ...]` (sha256 of the file's bytes). Required: wall logs `b1d.py`, with
+`b1d_second.py` too for f5t, compare and sweeps; free-shear logs `b1d_free.py`, with `b1d_second_free.py` for compare.
+A missing tag or a file that differs from the checkout's is refused. **The committed logs carry no tag yet**, so the
+adapter refuses them until the solver sessions add it.
 
 | Field of the answers | Where it comes from |
 |---|---|
@@ -82,7 +95,7 @@ numbers; a missing, cut or unreadable log; answers the frozen scorer refuses.
 | `wilcox_rough_condition` | k-omega and SST |
 | `side.inertial_frame` | rotating channel and pipe: a third solve, first start |
 
-## What the committed logs give today (wall `e624b66`, free `f5bc6f0`)
+## What the committed logs give today (formats read from wall `e624b66`, free `f5bc6f0`; tags not yet in them)
 
 Every wall flow: checks pass and a second code is present for all three models (SST curved channel: from the sweep
 only; its compare case is "not settled"). Free shear: S-A all pass; **manufactured "fail" for k-omega on all five flows,
@@ -103,23 +116,26 @@ these is for the judge:
 
 ## Assumptions about the solvers
 
-Wall (`b1d.py`, `b1d_rows_map.py`, `e624b66`):
+Wall (`b1d.py`, `b1d_rows_map.py`, `f6be728`):
 1. `cases(path)`, `run_case(case, rows, model, beside=)`, `records(..., inertial=True)`, `limits`, `quantity_key`. Its
    records are the scorer's start format without status words, so the scorer's cross-check of status words is empty
    there. It leaves out `gap_mean` silently when that solve fails; the runner records `gap_mean_failed`.
 
-Free shear (`b1d_free.py`, `f5bc6f0`):
-2. `FreeRun.record` lists every solve with `stage` ("level 0", "ambient j", "domain xK", "grid", "tolerance / 10"),
-   `grid`, `status`, `value`; an unknown stage stops. A subclass adds the laminar measure and the fields to each entry
-   and calls `solve` for the finer grids; `Layer`, `interpolate`.
-3. Its failure texts "grid doubling to 25600 not met", "S still changes with the domain" and "the domain did not settle
+Free shear (`b1d_free.py`, `c6b4cb2`):
+2. `FreeRun(...).run()`, `refine()`, `raw()`: `status`, `why`, `ambient_sequence`, `domain_sequence`, `pair`,
+   `value_tight`, `finer_grids`, `solves` (each with `stage`, `grid`, `status`, `value`, `residual`,
+   `scaled_residual`). The runner refuses a converged solve without both residuals.
+3. `raw()` has no laminar measure: it is taken from the run's last layer (`layer.measure(U)`), which is the accepted
+   grid whenever the start is accepted and decides nothing otherwise.
+4. Its failure texts "grid doubling to 25600 not met", "S still changes with the domain" and "the domain did not settle
    at level 0" are read.
-4. It accepts an ambient change equal to the limit; the scorer requires less. An exact tie would be refused.
+5. It accepts an ambient change equal to the limit; the scorer requires less. An exact tie would be refused.
+6. k-omega on free shear is not upheld by its audit until its convergence test is fixed; nothing here checks that.
 
 Logs:
-5. The formats as committed, each ending in its summary line. A rephrased line stops the adapter. Inertial-side lines of
+7. The formats as committed, each ending in its summary line. A rephrased line stops the adapter. Inertial-side lines of
    the compare log are not part of a pair's number; "not settled" lines add neither a number nor a pass.
-6. A check that covers equation types (manufactured, wall) stands for every wall flow of the model; the two transitional
+8. A check that covers equation types (manufactured, wall) stands for every wall flow of the model; the two transitional
    measures stand for the transitional rows; free-shear mixing checks at other r stand for the mixing rows.
 
 ## Not carried, not checked

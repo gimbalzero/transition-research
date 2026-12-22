@@ -42,8 +42,9 @@ def stub_records(runner, tmp_path, monkeypatch):
     fake_map = SimpleNamespace(cases=lambda path: [({"flow": "channel"}, wall)] if path == S.ROW_FILES[0] else [],
                                run_case=lambda case, group, model, beside=None: {
                                    wall[0]["row_id"]: {"main": {"starts": [1, 2]}}})
+    monkeypatch.setattr(runner, "missing_labels", lambda row, record: "")   # its own tests: test_b1d_adapter.py
     monkeypatch.setattr(runner, "load", lambda root, name: fake_map)
-    monkeypatch.setattr(runner, "free_start", lambda *a, **k: ({"x": 1.5}, None, None))
+    monkeypatch.setattr(runner, "free_start", lambda *a, **k: ({"x": 1.5}, None, None, None))
     monkeypatch.setattr(runner.subprocess, "run",
                         lambda *a, **k: SimpleNamespace(stdout="0" * 40 + "\n", returncode=0))
     args = SimpleNamespace(wall_root=str(tmp_path), free_root=str(tmp_path), out=str(tmp_path / "o"))
@@ -184,7 +185,8 @@ def test_reference_models_with_finer_grids_print_beside_and_need_no_version_1(tm
     doc = json.loads(path.read_text())
     rid, row = next(iter(doc["rows"].items()))
     row["finer_grids"] = {"main": [dict(start=1, grids=[200, 400], values=[1.0, 1.5], labels=["moved"],
-                                        failures=["400 intervals: invented"])]}
+                                        failures=["400 intervals: invented"]),
+                                   dict(start=2, grids=[200, 400], values=[1.0, 1.0], labels=[])]}
     row["gap_mean"] = 2.5
     path.write_text(json.dumps(doc))
     code, ans = T.run(tmp_path, root, out)
@@ -194,4 +196,4 @@ def test_reference_models_with_finer_grids_print_beside_and_need_no_version_1(tm
     assert f"{rid} [sa] main start 1: 200 1, 400 1.5  LABEL: moved" in beside
     assert "failed: 400 intervals: invented" in beside and "(not scored): 2.5" in beside
     assert "version 1" not in beside
-    assert not (tmp_path / "plain" / "answers.json.beside.md").exists()
+    assert "LABEL" not in (tmp_path / "plain" / "answers.json.beside.md").read_text()
