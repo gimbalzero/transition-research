@@ -3,7 +3,8 @@
 **Status: judged.** Required by [SPEC.md](SPEC.md) section 9 before version 1 is scored.
 [Gate report](../judge/b1d_version1_statement_gate.md): NOT TESTABLE as first written (`b427351f`), FROZEN WITH LIMITS once
 its closing wordings are in verbatim. They are in (`0a4de96f`), and the [difference check](../judge/b1d_version1_statement_gate_rev1.md)
-rules **FROZEN WITH LIMITS**. The page comes from
+rules **FROZEN WITH LIMITS**. The curved-channel stress was then corrected before any scoring
+([ruling](../judge/b1d_version1_statement_gate_rev2.md)). The page comes from
 reading code, Result files, data READMEs and git history. No benchmark row was solved to choose a form.
 
 ## 0. Result
@@ -77,7 +78,7 @@ All wall flows: constant ν, fully developed, U' = dU/dy, G = −(1/ρ) dP/dx. "
 | Couette-Poiseuille (18) | (ν+ν_t)U' = τ₁ − G y | walls and inputs below; split as section 1 | defined |
 | rotating channel (12) | (ν+ν_t)U' = τ₁ − G y in the wall frame; Coriolis only in the y pressure balance | U=0 both walls; Re_b = u_b h/ν | defined: no Ω in the rule |
 | rotating pipe (5) | the pipe's axial equation; swirl zero in the wall frame | as pipe; Re_b (N has no effect) | defined: no Ω in the rule |
-| curved channel (10) | τ = a r + b/r²; (ν+ν_t)(dU/dr − U/r) = τ; no (r/r_w)^q | U(r_i)=U(r_o)=0; split at τ=0; Re_b = u_b (r_o−r_i)/ν | defined |
+| curved channel (10) | τ = a + b/r²; (ν+ν_t)(dU/dr − U/r) = τ; no (r/r_w)^q | U(r_i)=U(r_o)=0; split at τ=0; Re_b = u_b (r_o−r_i)/ν | defined |
 | injection/suction (2) | V U' = G + d/dy[(ν+ν_t)U'], so τ = (ν+ν_t)U' = τ₁ + V U − G y | U=0 both walls, V uniform from wall 1; split at τ=0; Re_m, V/U_m | defined, never implemented |
 | supersonic channel, pipe (7) | section 2.2 | isothermal wall; Re_b, M_b | defined |
 | fully rough (7), transitional (6) | no roughness in the six numbers | | **cannot run** |
@@ -104,7 +105,9 @@ All wall flows: constant ν, fully developed, U' = dU/dy, G = −(1/ρ) dP/dx. "
   SPEC section 9 bars added options. Result 39's "Smooth principle" column is a comparison, not a rough-wall form.
 - **Rotation.** The rule applied unchanged (Result 28, "Model, frozen", factor off; Result 20, no curvature term). The
   Ri factor and `rotcurv.py` (Result 38) add constants and are off.
-- **Curved channel.** No (r/r_w)^q: Result 17 declares none, and q is a transverse-curvature factor (Result 25).
+- **Curved channel.** The stress is exact from d(r²τ)/dr = r ∂p/∂θ, with ∂p/∂θ constant across the gap (a = ½ ∂p/∂θ).
+  Corrected after the freeze and before any scoring: the page first printed τ = a r + b/r², copied from Result 17's script,
+  which is not the balance of this flow. The rule is unchanged. No (r/r_w)^q: Result 17 declares none, and q is a transverse-curvature factor (Result 25).
   `sigma.parallel` would apply it and also has the wrong strain, so it is not used for this flow.
 - **Reported rows, not scored.** Round wake and mixing r = 0.9: same forms as 2.3. Homogeneous shear, strain and
   rotation, and isotropic decay: no wall and no edge, so l is unbounded: **cannot run**.
@@ -193,7 +196,7 @@ blindness: many of these sets were public, and SPEC section 9 says the rows are 
 | CPQS | CPQS: `87fd8e2d`, with the data and outcome. Mid-gap: `2da6de7c`, then R50. | `87fd8e2d` | **with the data and outcome** |
 | rotating channel | `a0da5baa`, R28 | `7ef92e11` | before |
 | rotating pipe | `a0da5baa`, R20 | `df94e511` | before |
-| curved channel | `0bca3219`, R17 (split and momentum form first fixed there) | same commit | **with the data and outcome** |
+| curved channel | `0bca3219`, R17 (split, strain and no q first fixed there; its stress formula was wrong and is corrected here) | same commit | **with the data and outcome** |
 | supersonic | `c877685a`, R22 (semi-local damping) | same commit | **with the data and outcome** |
 | injection/suction | R50's definition of τ; `sigma.py`:817-819 | `633fdde2` (not read) | never run |
 | sink flow | balance-stress wall layer, R14-R18, R50; first run R86 | `b67d111b` (12-10) | before |
@@ -243,6 +246,8 @@ cannot run. "Not calibration" does not mean never seen: our code has touched all
   solvers SPEC section 8 requires. Not checked by the judge either: whether a CPQS or Corenflos row falls in the
   no-solution band; uniqueness for the sink flow and the mixing layer. The band comes from the judge's paper arithmetic
   on the rule (a jump of about 1.37 u_τ in ΔU); whether the register counts that as a screen is the coordinator's call.
+- **Result 17's printed numbers** use the wrong stress and are pending a re-run. On one off-row case the author finds that the
+  two forms differ by about 1% (convex) and 0.5% (concave) in C_f.
 - **Seen while writing** (screen-relevant, none used to choose a form): Result files that state this rule's errors
   against targets on most flows. Also, while listing the input fields of `rows.json`, its first injection/suction row was
   printed, including that row's target C_f and wall-stress ratio. No solve or comparison was made on that flow, and
