@@ -53,6 +53,8 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
   - **Moving walls (24 rows) are two problems.** Large rolls matter for about 8, 1 is undecided, 15 need supply of turbulence across the layer
     (stress changes sign, or one wall near zero stress). Paper reading, not judged. No new roll idea now
     ([judge](judge/v2_rolls_gate.md)); supply comes first (`ideas/v2_supply.md`, being written).
+  - **Class limit for rotation** ([map](b1d/what_a_rule_needs.md), [judge](judge/v2_class_limit.md)): the algebra is right, the page claimed too much and
+    is being corrected. What may be claimed is one sentence on homogeneous shear, not on our rows. The range formula is known since 1989.
   - Fallback, not plan: a report on which rows this class of rule cannot reach.
 - The 13 rough rows have no form in any route; separate line D90 ([page](ideas/rough_wall.md)).
 - What is ruled out for good: [requirements.md](requirements.md) and the [ledger](discriminator/assumptions.md).
