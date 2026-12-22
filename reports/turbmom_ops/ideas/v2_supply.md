@@ -163,6 +163,8 @@ the coordinator's to do. Odds that a one-scalar supply law passes most of the 15
 
 ## 10. Stress models: Stratford's square root and the log law from one set of constants
 
+> **Added 2026-12-22, text below unchanged; see section 12.** (a) The no-go for ω and ε is **already published**. (b) Condition R also needs `P > 0` in the layer, not stated below. (c) The `k·l` "yes" is **withdrawn** for a plain equation: it can't also give decay in time and growing homogeneous shear.
+
 (There is no section 9; the number was given by the coordinator.) Algebra in [squareroot.py](v2_rival_scripts/squareroot.py) (Q1 to Q4). No flow solved; the SSG/LRR-ω score isn't needed.
 
 **What decides is the length equation, not the stresses.** Next to a stress-free wall, with `τ = p'd` and viscosity left out, Stratford's layer has stresses and `k` proportional to `d`, length to `d`, shear to `d^-1/2`. Any model with constant ratios `uv/k`, `vv/k` allows that *scaling*.
@@ -230,3 +232,38 @@ little there. That last point is a reason not to choose this class for these row
 - *Eidelman et al. 2002, passage read:* they cite Hopfinger & Toly 1976 for energy falling as distance^-2 (n = 1), and give a length of about 0.12 times the distance.
 - *Matinpour et al. 2020, passages read:* the same law, with a warning that circulation in the box changes the decay.
 - **Status:** 1.35 is a *simulated* value at low Reynolds number (58 on the Taylor scale). 1 to 1.5 is *measured* by others and quoted by Briggs; I haven't opened those papers. The spread is real, so the condition should stay a range.
+
+## 12. Published k-times-length models in my own conditions
+
+Constants from the sources, algebra in [kl_models.py](v2_rival_scripts/kl_models.py). No flow solved.
+
+**No published model I checked has both cures in my conditions. One claims both: Knopp et al. 2023, a modified SSG/LRR-ω.** It is the next comparison, and the idea of combining the two is theirs, not ours.
+
+| Model | Stress memory | Square-root layer | Shear-free decay (1 to 1.5) | Rotation, rolls, roughness |
+|---|---|---|---|---|
+| k-kL-MEAH2015 (NASA page) | no | **no** | 3.8, fails | nothing |
+| KSKL, `√k·L` (Menter & Egorov; constants from our prior-art report) | no | **no** | 2.8, fails | nothing |
+| Mellor-Yamada `q²l` (constants in Kantha 2004) | depends on level | **no** | 1.9 with wall term, 1.4 without | not checked |
+| Kantha 2004, general `q^m l^n` | algebraic | **no:** it is the ε equation rewritten | 1, by calibration | nothing in the parts read |
+| RSM-kL (Abdol-Hamid 2018) | yes | **no**, if its kL equation is as above | as k-kL, not computed | rotation through exact production; rolls and roughness nothing |
+| SSG/LRR-ω with Knopp's term | yes | **claimed**, see below | not checked | as RSM-kL |
+
+- **Why the first three fail.** They pass the diffusion half of condition R, but not `c₂ > c₁`: 0.79 against 1.2, 0.18 against 0.8, 1.0 against 1.8. Their log law comes from an extra term (von Kármán length or wall distance). In the square-root layer that term is too weak, and the source is positive for every length. The limiter changes nothing.
+- **Knopp's term** multiplies ω production by `1 + C`. It is on only between blending functions, needs the boundary-layer edge, and is **switched off where the wall stress isn't positive**, so as published it does nothing at our stress-free wall. By my energy balance `C` must exceed 0.5; they derive 0.5 without supply of energy and use 0.335 after calibration.
+- **Not evaluated:** Rotta's own constants (not found); Maduta & Jakirlić (search summary: ω of the homogeneous dissipation plus a von Kármán length, no square-root claim seen); Eisfeld & Rumsey's length correction (no square-root claim seen).
+
+**Section 10's no-go is not new.** Rao & Hassan 1996 state it for k-ω and k-ε, and Knopp et al. cite Durbin & Reif 2001, problem 6.14. That supports section 10 against the sentence in Coleman et al. 2017. The judge should know.
+
+**A correction to section 10, from reading Kantha.** Two more flows bind the same constants: decay in time (`k ~ t^-m`) and homogeneous shear, where production exceeds dissipation. For `ψ = k^p l^q` they give `c₂ = p + q/2 - q/m`, and `c₁` between `c₂` and `p + q/2`. With `q > 0` this means `c₂ < c₁`, so **no plain `k·l` equation has a log law**. That is why the published ones all carry an extra term.
+
+**What is left is `q < 0` with little `k` in it.** I asked five flows at once: decay in time, homogeneous shear, log law, shear-free decay, square-root layer. With `q = -1`, over 36 textbook combinations of the measured numbers:
+
+| ψ | 1/(k·l) | k^-½/l | k^-¼/l | **1/l** | k^0.1/l | ω | ε |
+|---|---|---|---|---|---|---|---|
+| combinations that work | 0 | 24 | 24 | **36** | 0 | 0 | 0 |
+
+An equation for `1/l` with plain gradient diffusion passes all five with its four ordinary constants. Its `c₁` comes out near zero: shear doesn't act on the length, which is Tennekes' argument (quoted by Kantha).
+- **This is form, not evidence:** the constants are set by four of the flows, and the fifth only had to exist.
+- `1/l` sits at the edge of the window, and production vanishes in the layer at decay exponent 1.
+- *From memory:* `m` = 1 to 1.4 and production over dissipation = 1.4 to 1.8. *Not checked:* near-wall behaviour, turbulent edges, stability, other `q < 0`.
+- **It may well be published.** Catris & Aupoix 2000 calibrate length equations on this kind of condition; I couldn't get the paper. It should be read before anybody calls `1/l` ours.
