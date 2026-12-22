@@ -1,4 +1,4 @@
-B1D rough pipe: first code against the second code refined to 1280 elements; diff in units of 0.1 %
+B1D rough pipe: first code against the second code refined to 1280 elements; diff in units of 0.1 % [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_second.py sha256:3458d9c868e80f053cc07416afd8e942acab2c8363b6ae57958f53cc9db0b823]
 r/k 13.3  kw   first code: start 1 turbulent 0.027037501582939338, start 2 turbulent 0.027037501582939383
 r/k 13.3  kw   second code, own start:    20 elements lambda 0.025941052
 r/k 13.3  kw   second code, own start:    40 elements lambda 0.026849762
