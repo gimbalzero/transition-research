@@ -2,7 +2,7 @@
 
 > **Standing check:** every statement about the rotating pipe is tested with the azimuthal shear A = r d(V/r)/dr in it before it is written.
 
-**Status:** paper design, 2026-12-22, for the judge. Nothing was run. The injection and suction flow is left out on purpose (exposure rule).
+**Status:** paper design, 2026-12-22, for the judge; second version, after the prior-art check. Nothing was run. The injection and suction flow is left out on purpose (exposure rule).
 
 ## Answer
 1. **The design is well defined and scale-free with three constants,** if the forcing law is tied to local dissipation and size and not to wall distance.
@@ -37,24 +37,39 @@
 | its spectrum in size | one peak at K L(y) = m, L = k^(3/2)/eps; isotropic; white in time | m |
 | large sizes, spectrum's falling side | -5/3 | none |
 
-**Three constants.** c_d from isotropic decay or homogeneous shear, a and m from the plain channel. A viscous cut-off below y+ of about 50 needs more; it is left out, and nothing is claimed there.
+**Three constants.** c_d from homogeneous shear, a and m from the plain channel. A viscous cut-off below y+ of about 50 needs more; it is left out, and nothing is claimed there.
 
-**What "solved from the momentum balance" then does.** The stress is linear in the forcing. So the strength a_s(y) that makes the eddies carry exactly the required stress can be solved for, in the plain channel. **The law is right only if a_s(y)/eps(y) comes out as one number.** The solve is then a test, not a fit.
+### Three questions this design must answer (prior-art check, 2026-12-22)
 
-**A second test for free:** the net nonlinear term must take energy out in total, by the amount of the dissipation not resolved. Published models of this kind do not conserve energy.
+**1. Which law transfers in Reynolds number without being solved again, and why?**
+- The one in the table: strength a eps, size k^(3/2)/eps, damping c_d eps^(1/3) K^(2/3). It contains no viscosity, no wall distance and no outer length. In a log layer all three are the only forms that dimensions allow, up to the three numbers. So there it transfers in Reynolds number *by construction*.
+- **Outside the log layer it is an assumption:** that the nonlinear term at a point knows only the local eps and k. The two Reynolds numbers of step 1 test it in the core.
+- The published law did *not* transfer. Holford, Lee & Hwang fit the shape once, but solve the amplitude again, a whole function of spanwise wave number, from the known mean at every Reynolds number.
+
+**2. What replaces the smoothing that makes the published solution unique?**
+- One stress profile can't fix a function of wave number. **So nothing is solved for.** The law has no free function: its spectrum is given, and its strength is one number times eps. Uniqueness then means that three numbers are determined by the data, not that an inverse problem is well posed.
+- *Changed from the first version of this page,* which solved for a_s(y) and checked it against eps. That is itself an inverse problem and could amplify errors. Now the stress is computed forward with one number a and compared with the required one.
+- **There is no extra physical condition from energy.** In a steady state the net drain by the nonlinear term equals production. Where production equals dissipation, "right energy drain" and "right stress" are the *same* condition. The first version called energy a second test "for free"; that was wrong.
+- *Which data fix which number:* c_d from homogeneous shear; a from the level of the stress in the channel; m from its variation with height. a and c_d are partly interchangeable, which is why c_d must come from another flow.
+
+**3. How does the damping follow from what the model carries, not from a known mean?**
+- k(y) = half the trace of the model's own C. eps(y) = the model's own local net drain. The strength a eps is part of that drain, so eps = d/(1 + a s), with d the local damping loss and s the local power of the forcing at unit strength; both positive. No eddy viscosity appears.
+- The mean flow then follows from the momentum balance with the model's own stress. **The log slope is an output of c_d, a and m.** One of the three would be set by it, on the channel.
+- *Open:* whether this loop has one steady state and whether it converges. Published authors did not attempt it ("too many possible choices"). The benched LRA-T is the only solve of this kind here, with 1.43 to 1.93.
+- Steps 1 to 3 below use measured k, eps and mean, so **they do not test this loop.** Step 4 does.
 
 ## b. Closest published work
 
 | Work | What it does | Result that matters here |
 |---|---|---|
-| Hwang & Eckhardt 2020; Holford, Lee & Hwang 2024 (arXiv 2305.15043; sections 1 to 2 read, results in part) | forced linear equations, eddy viscosity in D, **mean flow prescribed,** forcing solved from the channel's momentum; the later one takes its spectrum from a simulation | peak u/v ratio 13.9 and 3.5 against 2.7. For the best-fitting spectrum the shear stress is **only 0.4 of the simulation's** at equal energy. Channel only |
-| Farrell, Ioannou and co-workers (restricted nonlinear, statistical state dynamics) | long waves nonlinear, the rest linear, own mean flow | channel: log slope 0.71 to 0.77. Couette: mean profile with a log layer reported (search summary, not read) |
-| **Tobias & Marston 2017 (JFM 810; read in part)** | quasi-linear and generalised, **rotating plane Couette,** own mean flow, no eddy damping, low Reynolds number | quasi-linear dissipation 16.0, 29.4, 26.9 against 11.6, 17.7, 22.7: **+38, +66, +19%.** In a steady state that is the friction. Cause given: too much mixing in the core. Better only when large spanwise *and* streamwise scales interact nonlinearly |
+| Hwang & Eckhardt 2020; Holford, Lee & Hwang 2024 (arXiv 2305.15043; sections 1 to 2 read, results in part) | forced linear equations, eddy viscosity in D, **mean flow prescribed,** forcing solved from the channel's momentum. The later one fits its shape once at Re_tau 5200 and **solves the amplitude again at each Reynolds number.** The forward solve was not attempted | peak u/v ratio 13.9 and 3.5 against 2.7. For the best-fitting spectrum the shear stress is **only 0.4 of the simulation's** at equal energy. Channel only |
+| Farrell, Ioannou and co-workers (restricted nonlinear, statistical state dynamics) | long waves nonlinear, the rest linear, own mean flow | own mean, no fitted forcing, but chosen streamwise modes. Couette at Re_tau 65: good (Thomas et al. 2014). Channel: slope 0.77 (Farrell et al. 2016); a log law only by choosing the modes (Bretheim et al. 2015) |
+| **Tobias & Marston 2017 (JFM 810; read in part)** | quasi-linear and generalised, **rotating plane Couette,** own mean flow, no eddy damping, low Reynolds number | quasi-linear dissipation 16.0, 29.4, 26.9 against 11.6, 17.7, 22.7: **+38, +66, +19%.** In a steady state that is the friction. Cause given: too much mixing in the core at weak rotation. At stronger rotation (the middle case) the core's mean flow is good, yet the wall gradient, and so the +66%, is not. Much better when large scales interact nonlinearly in both directions |
 | Nakashima, Luhar & Fukagata 2019 | resolvent of the spanwise-rotating channel, mean given | effect of rotation on given eddy types predicted at Re_tau 180 (abstract). No stresses |
 | Illingworth 2020 | streamwise-constant response, molecular viscosity | Couette turns v into streaks 2 to 3 times as efficiently as the channel |
 | Zare et al. 2017 | - | no white-in-time forcing can give the channel's stresses, with molecular viscosity |
 
-**What would be ours:** a forcing law without wall distance or simulation spectra, fixed on one flow and moved unchanged to others. I found no such transfer. That is a test protocol and one closure choice (N1 to N2), not new dynamics.
+**What would be ours:** a forcing law without wall distance or simulation spectra, fixed on one flow and moved unchanged to others, later with its own mean flow. Neither was found by the prior-art check (N2, low confidence). That is a protocol and one closure choice, not new dynamics.
 
 ## c. Does S-V2-1 already kill it?
 
@@ -68,7 +83,7 @@
 
 - **Not killed:** two of its five assumptions change, and the screen could not say which one broke.
 - **No reason to expect a repair in the pipe:** for small eddies C is a sum of S-V2-1 cases with different lifetimes. Whether such a sum gets the swirl right is not known.
-- **In favour:** the plain-pipe control of S-V2-3 used nearly this law (strength eps, size k^(3/2)/eps). The stress coefficient came within 12% of the simulation and u_r u_z/r varied by a factor 1.28 to 1.42 over r/R 0.3 to 0.7. So the strength needed there is one number to about 20%.
+- **In favour:** the plain-pipe control of S-V2-3 used nearly this law (strength eps, size k^(3/2)/eps). The stress coefficient came within 12% of the simulation and u_r u_z/r varied by a factor 1.28 to 1.42 over r/R 0.3 to 0.7. So one number times eps gives the right stress there to about 20%. That is just outside step 1's line.
 - **For channel, Couette and spanwise rotation S-V2-1 says nothing.**
 
 **Also on record:** `LINSHAPE` (white forcing at all sizes, eddy viscosity): 0 of 10 planes. Its broken assumption, forcing equal at all sizes, is the one changed here. The benched LRA-T is a derived version of the same object; its log slope was 1.43 to 1.93.
@@ -86,13 +101,14 @@ Mean flow, k and eps from held simulations; no friction is predicted. **So a pas
 
 | Step | Flow, held data | Holds if | Killed if | Odds |
 |---|---|---|---|---|
-| **1. Law exists** | plain channel, Re_tau 950 and 2000, y+ > 100 to y/h 0.8 | (i) a_s/eps varies by at most 1.5 times from smallest to largest, a_s >= 0, one m for both; (ii) medians of the two agree within 10%; (iii) u/v and u/w rms ratios within 25%, not fitted; (iv) net nonlinear drain is positive | (i) more than 2 times, or no a_s >= 0; or (iii) off by more than 50%; or (iv) fails | 20% |
+| **1. Law exists** | plain channel, Re_tau 950 and 2000, y+ > 100 to y/h 0.8 | (i) with one a and one m for both Reynolds numbers, model stress over required stress stays within 0.85 to 1.15 at every height; (ii) a and m fitted on each alone agree within 10%; (iii) not fitted: the model's own k within 25% of the measured k it was given, and u/v, u/w rms ratios within 25% | (i) outside 0.7 to 1.4 anywhere; or (ii) more than 25% apart; or (iii) off by more than 50% | 20% |
 | **2. Moving walls** | plane Couette, Re_tau 501 (Lee & Moser), nothing changed | (i) model stress over required stress 0.9 to 1.1, median over y/h 0.3 to 1; (ii) share of the stress carried by k_x = 0 at least twice the channel's | (i) outside 0.75 to 1.33; or (ii) not larger than in the channel | 30% |
 | **3. Rotation** | Kasagi, Re_tau 150 and 300, both walls, y+ > 30 | (i) all eddies decay; (ii) stress ratio 0.8 to 1.25 at both walls | (ii) outside 0.6 to 1.67 at either wall. If (i) fails: no verdict, and step 4 is the only way on | 15% |
 | 4. Own mean flow | steps 2 and 3 again, friction as output | new page, new lines | - | - |
 
 - Between "holds" and "killed": undecided, and it stops there.
 - **All three hold: about 1%.** Odds are conditional on the step before. A full pass is not more likely than that.
+- *Why k in (iii):* the law is fed the measured k. If the model returns another one, it contradicts itself, and the loop of question 3 would drift away.
 - **Not blind:** I have seen these profiles. The Couette and channel data are flows of benchmark rows; the friction values are not used. Each step counts as a screen in the register.
 - *Step 3 is weak:* there is no log layer at these Reynolds numbers, and y+ > 30 lies partly where the law makes no claim.
 
@@ -107,7 +123,7 @@ Mean flow, k and eps from held simulations; no friction is predicted. **So a pas
 The operator is a plane version of the judged spectral pipe operator. It needs its own checks (a published stability limit, homogeneous limit) before step 1. **Before any result rests on it, a second code.**
 
 ## What I recommend
-- **Steps 1 and 2, then stop and report.** If step 2 fails, linear dynamics with a universal forcing can't give Couette's extra stress, and N2's hopeful half ("across the layer the rolls come in") is refuted for this class.
+- **Steps 1 and 2, then stop and report.** If step 2 fails, linear dynamics with *this* forcing can't give Couette's extra stress, and N2's hopeful half ("across the layer the rolls come in") is refuted for this law.
 - **Not steps 3 and 4** without a new decision: the published rotating-Couette result says the friction comes out 19 to 66% too high once the mean flow is free.
 - **If the aim is a rule and not an answer to that question, don't run it at all.**
 
