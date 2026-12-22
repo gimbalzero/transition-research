@@ -40,3 +40,19 @@ WHAT IT MAY NOT CLAIM: R4, R9 or R10 met; any of the seven rows as prediction; s
 STILL OWED BEFORE SCORING: the prediction for the seven rows (SPEC, Entry) and a GATE.
 NOT CHECKED: any scored row or score; the cube table against the paper; Ligrani & Moffat, Afzal and Rotta at first hand; the 47a48178 drag-balance script; the second code line by line.
 
+
+
+---
+
+JUDGE REPORT  mode=GATE  item=SPEC section 9, imported rough-wall constant  commit=92614f8
+VERDICT: NOT TESTABLE as worded; FROZEN WITH LIMITS with the text below verbatim.
+
+1. **decides.** "Today these are the seven" contradicts its own test: the six transitional rows' k_s rests on the same line, and `rows_f7_f5t.json` already marks them "cal" for k-ω.
+2. **limits.** "No other number" leaves functions and choices open.
+3. **limits.** Off-row walls have no row class.
+4. Version 1 and the reference models: unchanged, now stated.
+
+> One exception, from version 2 on (coordinator, under the owner's authority, 2026-12-22): a version may import B_s = 8.5, which defines k_s: one value for every wall, labelled imported and counted. No other number, function or choice may come from rough-wall data. All 13 roughness rows are then calibration rows of that version. A fully rough form applies to rows with flow `rough_wall` only; `rough_wall_transitional` rows without their own form are "cannot run". A version needing this declaration has a validity window and is never a full pass. Version 1 and the reference models are unaffected.
+
+NOT CHECKED: scores.
+

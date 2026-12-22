@@ -365,6 +365,12 @@ sink flow; the judge audits them before the first score.
     the list are always quoted beside the total. A version that keeps a number or choice of an earlier version keeps its
     calibration rows too, and they are left out of that count. "Outside the list" does not mean "never seen". A boundary
     layer used here is a calibration flow in the later 2-D set as well.
+    One exception, from version 2 on (coordinator, under the owner's authority, 2026-12-22): a version may import B_s
+    = 8.5, which defines k_s: one value for every wall, labelled imported and counted. No other number, function or
+    choice may come from rough-wall data. All 13 roughness rows are then calibration rows of that version. A fully
+    rough form applies to rows with flow `rough_wall` only; `rough_wall_transitional` rows without their own form are
+    "cannot run". A version needing this declaration has a validity window and is never a full pass. Version 1 and the
+    reference models are unaffected.
   - **Constants.** A new constant needs a judged derivation and is counted. No constant is added only to repair a row.
   - **Screens.** A candidate is any formula, term, assumption or constant that may enter a version. Solving a candidate on a
     flow of section 3, or reading that flow's data to choose or check one, is a screen: in any solver, on paper too, and
@@ -458,6 +464,7 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Section 4, curved channel (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day; [judge](../judge/b1d_solver_wall_gate2.md): a correction of the solver, no centre, band or input moves) | U_b not defined; the solvers used the plain gap mean | the r-weighted mean, as in the reference's data; the plain mean printed beside | the two differ by 0.45% (S-A), 0.55% (k-ω) and 0.75% (SST) in C_f near the smallest r_c/H, against a 1% band |
 | Section 4, finer grids (same date and authority; the judge's finding 2 in the same report) | nothing after an accepted pair | solve on to at least 3200 and label a later failure or move; the status is unchanged | SST on an off-row curved channel passed the test on 200 and 400 intervals and failed from 800 on |
 | Sections 3, 5, 9, 11, 13: second edition (2026-12-22, after run 1; coordinator, under the owner's written delegation; [gate](../judge/b1d_target_amendment_gate_final.md), [ruling](../judge/b1d_limits_rulings.md)) | 119 scored rows | 117: two Corenflos rows set aside; 14 limits widened | the targets could not all be met (`target_consistency.md`). No centre or input changed. Open channel at Re_τ 994 also moves, by 5e-8 (0.95% stays): its one source is now also interpolated. The author of the amendment looked up no model's result; the coordinator had seen two models' scores. The first edition is kept in `edition1/` |
+| Section 9, calibration list: one imported rough-wall constant (2026-12-22, before any version 2; coordinator, under the owner's authority) | one paragraph | B_s = 8.5 may be imported from version 2 on; all 13 roughness rows are then calibration rows | the list allowed no constant from a rough wall, and k_s is defined by this one; wording by the judge (`../judge/D90r1_derivation.md`). No row, target, limit or score changes |
 - **2026-12-22, check solves that fail, machine faults, held rows** (section 4, step 3; coordinator, under the owner's mandate, after the
   [runner audit](../judge/b1d_row_runner_audit.md)). The judge found the text on failing check solves open to two readings: step 2 lets a
   failed iteration go on to finer grids, step 4 ends the row. The first reading is taken for all models. The first wording (3346e16) was ruled NOT TESTABLE
