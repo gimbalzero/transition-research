@@ -823,7 +823,7 @@ def machine_faults(events, model):
 GRIDS = tuple(25 * 2 ** k for k in range(1, 12))        # 50 ... 51200
 LABELS = ("finer grid failed", "finer grid moved more than the limit")
 # the first pattern that fits names the kind; "other" if none does
-FAILURE_KINDS = (("tighter tolerance", r"tighter tolerance|tolerance / 10|step 3"),
+FAILURE_KINDS = (("tighter tolerance", r"tighter tolerance|tolerance / 10|\(step 3\)"),
                  ("doubled domain", r"doubled domain|domain x\d"), ("level 0", r"level 0"), ("ambient", r"ambient"),
                  ("ruled unconverged", r"held solve ruled"), ("grid", r"intervals|grid"))
 

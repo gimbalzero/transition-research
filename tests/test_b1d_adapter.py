@@ -1046,7 +1046,9 @@ def test_the_blind_file_holds_no_text_of_the_solver(tmp_path):
                             f"start 2: ambient value 3 failed to iterate at 400 intervals {secret}", secret])]
     checks = [f"start 1: tighter tolerance failed to iterate at 400 intervals: {secret}",
               f"start 2, 800 intervals, doubled domain on 1600: {secret}", "start 1: level 0 on 100 intervals",
-              f"start 9: {secret} on 8690 intervals"]
+              f"start 9: {secret} on 8690 intervals",
+              "start 1: ambient step 3 failed to iterate at 400 intervals",          # the wall solver's texts
+              f"start 2: doubled domain failed to iterate, check of the grid of 800 intervals: {secret}"]
     root, out = make(tmp_path, {F4[0]: record_row(F4[0], starts=stuck, newton_correction={"main": 2e-5},
                                                   failed_checks=checks)})
     code, ans = run(tmp_path, root, out)
@@ -1057,7 +1059,9 @@ def test_the_blind_file_holds_no_text_of_the_solver(tmp_path):
     assert row["failed_checks"] == [dict(solve=None, start=1, grid=400, kind="tighter tolerance"),
                                     dict(solve=None, start=2, grid=800, kind="doubled domain"),
                                     dict(solve=None, start=1, grid=100, kind="level 0"),
-                                    dict(solve=None, start=None, grid=None, kind="grid")]
+                                    dict(solve=None, start=None, grid=None, kind="grid"),
+                                    dict(solve=None, start=1, grid=400, kind="ambient"),
+                                    dict(solve=None, start=2, grid=800, kind="doubled domain")]
     assert row["solves"]["main"][1]["attempts"] == [dict(solve="main", start=None, grid=200, kind="grid"),
                                                     dict(solve="main", start=2, grid=400, kind="ambient"),
                                                     dict(solve="main", start=None, grid=None, kind="other")]
