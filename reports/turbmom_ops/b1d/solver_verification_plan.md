@@ -107,3 +107,26 @@ condition at `eta_e`. Model equations and pass criteria are unchanged; all check
 Flows: the four jets and wakes; mixing layers at `r = 0.15, 0.3, 0.45, 0.75` (none is a row). Each with S-A, k-omega and
 SST, ambient levels `j = 3` and `j = 4`, both starts. Pass per combination: both codes turbulent, each with grid change
 below `2e-4` on at most 25600 intervals, `|S1/S2 - 1| <= 1e-3`. Logged: statuses and relative differences only.
+
+## Free shear, second round (coordinator's six points; committed before any further solver change)
+
+Unchanged: equations, limiters, SPEC section 4 starts, procedure, tolerances and stopping rules; every limit above; the
+failing lines stay in the table. No S, width or length of a row case is printed, nor any ratio from which one follows
+(the starting S is known, so no `S(t)/S(start)` either).
+
+1. **First code's path to the solution** (only this may change): a time march (linearised implicit Euler, real time
+   derivative, momentum with the eddy viscosity held, then the turbulence unknowns; positive source diagonal left out;
+   step halved when a turbulence field changes by more than half), then the existing Newton. The change of each positive
+   unknown is also measured against its local value (stricter than the present measure, never looser).
+   **Goal:** every row flow and model that the second code solves, the first solves from both SPEC starts.
+2. **Warm-up test:** the same jobs with the old warm-up and with the new path; report every status that differs.
+3. **MMS A, round jet k-omega:** `n = 1600, 3200, 6400` as information; the limit at `n = 800` stays failed.
+4. **MMS B, a "partial" set for k-omega** (stress limiter on over part of the domain): the fields of the "low" set with
+   `w = a (2 - c)`, `c` the cosine shape of the set, `a = 1.5` (jets), `1.0` (wakes and mixing layers); limiter on over
+   57 %, 41 % and 43 % of the domain (a property of the fields, computed before any solve). Pass as before: every unknown,
+   error below `1e-3` at `n = 800` and order at least 1.8 from 400 to 800.
+5. **Round-wake k-omega:** both codes over a sweep of the geometry index `m` from 0 to 1 (and of the ambient level);
+   logged: which solves converge, and why the others stop. `m` between 0 and 1 is a numerical probe, never a result.
+6. **Second code** (changed only by its own author agent): path used logged per k-omega case; a start seeded from SST is
+   not one of SPEC's two starts and is reported apart; a step-count limit instead of the time limit; round-wake SST within
+   25600 intervals, or why not.
