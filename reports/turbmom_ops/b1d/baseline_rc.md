@@ -244,6 +244,11 @@ to the judge first. A second breakdown stays "not finished".
 Under this rule `sst_vrc 008` (rotating pipe N1; broke off at start 10 on 25600 intervals, the last grid, continued
 from 12800) is repeated once.
 
+**Machine fault.** The container restarted at 2026-12-22 23:34:53 UTC and killed the running repeats of `sst_vrc 008`
+and `013` (no record, no `failed` event). This is not a breakdown and does not use up the one repeat. Both were resumed
+with the same command at 723cddba from their saved solves; the run list shows a further `start`, attempt 3. No
+committed log shows that a part resumed from saved solves equals an uninterrupted one bit for bit.
+
 ## 11. Equation residual of converged solves, off the rows
 
 `validation/turbmom_b1d_rc_residual.py`, criterion committed before the run. **Verdict: FAIL** (42 solved, 2 harmless,
