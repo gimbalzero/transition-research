@@ -1,6 +1,6 @@
 # The mixing length in a constant-stress wall layer (version 2, paper only)
 
-Status: **the derivation does not stand: no shape is derived.** What stands is a necessary condition that rules out every damping function.
+Status: **the derivation does not stand: no shape is derived; the one reading that could have settled the cause is undecided (section 8).** What stands is a necessary condition that rules out every damping function.
 Not judged. No solve, no new comparison with data. Algebra: [script](../../../validation/turbmom_v2_wall_layer_shape.py), `.log` beside it.
 κ = 0.401, A = 25.2 as in version 1; wall units; S = dU⁺/dy⁺.
 
@@ -124,8 +124,8 @@ They were seen first, so they are requirements. Worded after the judge ([page](b
 | None in the boundary layer (Re_τ 252 and above) | yes | yes: the stress hardly falls near the wall |
 | A fall by geometry alone does not count (thin cylinder; untested reading) | no | not shown |
 
-The second fact is the sharpest. The mean pressure gradient can't explain it, since it enters no fluctuation equation. For any rule of the local mean flow and the stress on a plane
-wall it is a contradiction: the rule must contain the radius, or something carried across the layer. Version 1's (r/r_w)^q contains
+The second fact is the sharpest. The mean pressure gradient can't explain it, since it enters no fluctuation equation. For any rule of the local mean flow and the stress alone
+it is a contradiction ([conditions and data](buffer_layer_uniform_fall.md)): the rule must contain the radius, or something carried across the layer. Version 1's (r/r_w)^q contains
 it, with q fitted.
 
 ## 7. Assumed, not checked
@@ -136,7 +136,37 @@ it, with q fitted.
   profile; Bi 2026 (arXiv:2612.06983) finds the minimum of y dU/dy at y⁺ about 70, whatever the Re_τ. No derivation of its shape was found.
 - The boundary layer and pipe were not used for section 2; the ratios there are close (0.82 to 0.86 at y⁺ 60, Re_τ 361 to 5200).
 
-## 8. Recommendation
+## 8. Reading S-SHAPE-1: undecided
 
-Run the reading of section 4 once: it needs no solve. If transport is not the cause, do not build a new damping; the length itself, κy, is then the
-assumption to question between y⁺ 50 and 150.
+[Script](../b1d/screens/wall_layer_energy.py), committed at 3208e99 before the budgets were opened; [output](../b1d/screens/wall_layer_energy_output.txt). Means over
+y⁺ 60 to 100; Re_τ 1000 / 5200:
+
+| κ | Excess X | From energy balance E | E over X | Outcome |
+|---|---|---|---|---|
+| 0.401 | 6.7 / 5.8% | 2.5 / 2.2% | 0.38 / 0.38 | undecided |
+| 0.384 | 11.4 / 10.5% | the same | 0.22 / 0.21 | dead |
+| 0.41 | 4.3 / 3.5% | the same | 0.58 / 0.64 | lives |
+
+**The outcome is undecided, by the main line and because it changes with κ.** Nothing is claimed for or against transport as the main cause.
+
+- *Dissipation:* the pseudo-dissipation (its partner, viscous transport, is d²k/dy² within 4%). With the true dissipation E is 2.4 / 2.1%: same outcome. P is −uv dU/dy from
+  the same tables, within 0.1% of the budget's.
+- *Residual:* −0.09% and +0.03% of P, far too small to matter. The first run printed 220% because my script had the sign of the dissipation wrong. Corrected;
+  the outcome was undecided before and after.
+- *Description only:* dissipation exceeds production by 12 to 13% at y⁺ 60. The energy comes by turbulent transport (+9.9 / +7.4% of P), then pressure
+  transport (−0.3 / +1.2%) and viscous diffusion (+0.7 / +0.6%).
+- *Seen after the run, no line:* ε/P passes 1 near y⁺ 150, where the excess also ends.
+- My memory in section 4 that ε/P is "near 1" was wrong by more than 10% here, and the estimate of route 2 in section 3 (about 1.00) was too low
+  for the energy part, which is 1.03.
+
+**Could transport also explain the shorter length in a pipe?** A paper argument, not judged: energy leaves the production peak in both directions.
+Towards the wall the area grows, so it is diluted: a shorter length below y⁺ 12, the right sign. Towards the axis the area shrinks, so it is
+concentrated: a **longer** length above, the wrong sign, since the pipe's is shorter up to y⁺ 40 at least. So on this argument transport alone
+is not one cause for both facts. A change of the peak's own strength could overrule it; that needs a solve.
+
+## 9. Where this ends
+
+- No shape, no factor, no candidate. Count: route 2 on two flows, 2 entries.
+- The reading was to be made once and has been made. It can't be decided by choosing κ, so it isn't repeated.
+- What a next idea has to give, together: a length 4 to 11% above κy near y⁺ 70 (depending on κ) that returns to it by about 150, and one 6 to 7% shorter in a pipe than in
+  a channel at Re_τ 181, about equally from y⁺ 5 to 40. I have no single cause for both.

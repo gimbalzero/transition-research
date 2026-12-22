@@ -41,6 +41,34 @@ What may be claimed, in the judge's words:
 **Withdrawn.** "Fades with height above Re_τ 180": that comes largely from the reference. Divided by the boundary layer at 1272 the fall is about uniform
 at every Re_τ. Neither "uniform" nor "fading" above 180 is established. "32 to 47 over Re_τ at y⁺ 5 in every channel and pipe": other channels give 24 to 30.
 
+## Pipe and channel (for the judge; this section is new and not judged)
+
+> **At Re_τ about 181 and constant density, a pipe and a plane channel have the same total stress at every wall distance, yet the mixing length over y⁺ 5 to 40 is 6
+> to 7% shorter in the pipe. A rule that sets the length from the wall distance, the viscosity, the half-width, the stress and the mean shear with
+> their wall-normal derivatives, and nothing else, gives both flows the same length, so it can't be right in both.**
+
+*Conditions.* Constant density, smooth wall, fully developed, equal Re_τ (180 to 183), so equal τ̂ = 1 − y⁺/Re_τ. The rule must have one solution. It isn't touched if
+it contains the radius, the pressure gradient (twice as large in the pipe), or transport across the layer, whose divergence has the radius in it.
+
+*Why it follows.* With the same τ̂(y⁺) and the same l(y⁺; …), S + l²S² = τ̂ is the same equation in both flows.
+
+*Data* ([script](../b1d/screens/pipe_against_channel.py), [output](../b1d/screens/pipe_against_channel_output.txt)): four codes, no reference flow needed. 1 − l_pipe/l_channel, %:
+
+| Pipe / channel | y⁺ 5 | 10 | 20 | 30 | 40 | mean |
+|---|---|---|---|---|---|---|
+| El Khoury et al. 2013 / Lee & Moser 2015 | 7.7 | 7.9 | 7.9 | 6.9 | 5.8 | 7.3 |
+| El Khoury / Bernardini et al. 2014 | 5.0 | 5.1 | 6.0 | 6.8 | 7.7 | 6.2 |
+| Xiao et al. 2024, no rotation / Lee & Moser | 10.0 | 10.4 | 8.0 | 4.5 | 5.2 | 7.2 |
+| Xiao / Bernardini | 7.3 | 7.7 | 6.1 | 4.4 | 7.1 | 6.1 |
+| *scatter:* the two pipes | −2.5 | −2.8 | −0.1 | 2.5 | 0.7 | 0.1 |
+| *scatter:* the two channels | 2.9 | 2.9 | 2.0 | 0.1 | −2.1 | 1.1 |
+
+- The difference is about six times the scatter of the mean, and at least 1.5 times the scatter at any one height.
+- At Re_τ about 550 it is 1.4% and at 1000 0.4%, one pair each. That is no larger than the scatter seen at 181, so **nothing is claimed there.**
+- Averaged over y⁺ 5 to 40 the pipe falls 1.4 to 1.5 times as much as the channel, by this script.
+- I first read two columns of the Xiao file the wrong way round; the output was plainly impossible and was corrected before this table was made.
+- Version 1 is not contradicted by this: it has (r/r_w)^q. But that factor grows with height (about 1% at y⁺ 5 and 4% at 20), and the measured difference doesn't.
+
 ## Uncertainty
 
 - Reference: against the channel at Re_τ 1000 the spreads are 0.16, 0.20, 0.09, 0.20, 0.33 and 0.55 for the first six rows. The sizes at Re_τ 361

@@ -7,6 +7,8 @@ Committed before the budgets were opened by this session.  Channel Re_tau 1000 a
 Outcome, at kappa 0.401, both flows:  E >= X/2: transport makes the excess, route 2 lives;  E <= X/4: it does not, route 2 is
 dead as its cause;  otherwise undecided;  X < 0.02 in either: the necessary condition N1 falls.
 If the outcome differs at kappa 0.384 or 0.41, or between the two dissipations, or if the budget's residual could change it: undecided.
+Corrected after the first run: the residual added eps in place of taking it off (it printed 220% of P).  The outcome was
+"undecided" before and after.
 Description only: which term carries the energy over y+ 60 to 100, in % of P."""
 from pathlib import Path
 
@@ -40,7 +42,7 @@ for n in (1000, 5200):
     d2 = lambda q: np.gradient(np.gradient(q, y), y)  # noqa: E731
     wall = (y > 5) & (y < 30)
     visc = np.max(np.abs(d2(k) - b[:, 4])[wall]) / np.max(np.abs(b[:, 4])[wall])
-    residual = b[:, 2:8].sum(axis=1)
+    residual = b[:, 2:7].sum(axis=1) - eps          # corrected after the first run: the file gives eps as positive
     true = eps + d2(vv)
     with np.errstate(all="ignore"):
         l = np.sqrt(np.maximum(uv, 0)) / S
