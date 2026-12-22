@@ -2,7 +2,7 @@
 
 Status: **paper entry with screen-grade numbers. Not judged, not frozen, no code in `src/`.** No benchmark row was solved
 and the form was compared with no benchmark target. Check script:
-[`turbmom_rough_wall_derivation.py`](../../../validation/turbmom_rough_wall_derivation.py) (`.log` beside it).
+[`turbmom_d90_rough_wall.py`](../../../validation/turbmom_d90_rough_wall.py) (`.log` beside it).
 
 ## 0. Result
 
