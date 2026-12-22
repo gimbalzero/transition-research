@@ -9008,9 +9008,7 @@ and the three assumptions.
   - τ̂ is the Principle's own balance stress over τ_w, as now. y_s = 0.15·Y/c is the point where y = 0.15 δ₉₉, with
     Y = c δ₉₉ the Principle's edge.
   - F is frozen above y_s at its y_s value, so l is continuous.
-  - **No new fitted constant, which means only this: one added measured number (8.5), one imported empirical law (Colebrook),
-and two inputs per case (k_s and the zero plane). k_s is obtained from measured drag, not from geometry; R9 (inputs from
-geometry, fluid properties and driving forces) is therefore **not met** by a rough-wall row as it stands.** The 1/2 follows from E2 and A72.1. The 0.15 is published.
+  - **No new fitted constant.** The 1/2 follows from E2 and A72.1. The 0.15 is published.
   - **Where τ̂ ≤ 1:** F = 1 exactly, so the rule is bit-identical to the Principle (E3).
 
 **How it differs from D70 family A.**
@@ -16922,7 +16920,9 @@ form drag is not resolved.
 | A136 | transition: ΔU⁺ = ln(1 + e^(−κ(B_s − B0)) k_s⁺)/κ (Colebrook) | every surface with another transition, Nikuradse's sand among them; **wrong at the smooth end** (ΔU⁺ 1.40 at k_s⁺ 3, where Result 39 has 0.18 for sand); it also adds 0.14 at k_s⁺ 70 and 0.10 at 100 |
 | B_s = 8.5 | the number that defines k_s (Nikuradse). Measured, not fitted by us, not derivable | the 5 pipe rows are the data it was read from: calibration rows |
 
-No new fitted constant.
+No new fitted constant, which means only this: one added measured number (8.5), one imported empirical law (Colebrook),
+and two inputs per case (k_s and the zero plane). k_s is obtained from measured drag, not from geometry; R9 (inputs from
+geometry, fluid properties and driving forces) is therefore **not met** by a rough-wall row as it stands.
 
 ### 5. Derived results
 Form, for a point owned by a rough wall, d_s = d + δ:
