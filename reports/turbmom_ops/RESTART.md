@@ -21,7 +21,10 @@ Last rewritten 2026-12-22.
 The coordinator directs the 1-D research, with the aim that our rule, in whatever form the derivation takes, passes all of
 B1D. Included: the choice of foundation, derivations, screens, freezes, helper tasks, and scoring judged versions.
 The coordinator reads it as not including: a changed target, limit or row; the sealed set; 2-D or 3-D; our rule scored
-before the three standard models; more helpers or other models than the standing rules allow. The research rules hold.
+before the three standard models; other models than the standing rules allow. The research rules hold. The limit of three
+helper sessions is lifted for these 24 hours (owner).
+The owner then gave full authority over the decisions in between. Used so far: the conditions for versions in SPEC section 9.
+Register of versions and screens: [b1d/versions.md](b1d/versions.md).
 Work now: paper derivation for rotation, curvature and the moving wall, looking for one shared missing ingredient.
 
 ## Next, in order

@@ -22,7 +22,8 @@ are scored on it only after the three standard models, one judged and frozen ver
 3. **Solve** in `validation/turbmom_<topic>.py`, which writes everything it reports to a `.log`. Show two resolutions
    within 2% for every number (1-D rows: the tighter limit in SPEC.md), and log the range of the last iterates of a solve that does not converge. Mixing layers:
    n 2401/4801 with Richardson. Adverse-gradient march: dx 0.0025. Commit logs as they appear.
-4. **Stop at the decisive answer**, once that number is converged. After a failure, start no further runs: write it up. After a pass,
+4. **Stop at the decisive answer**, once that number is converged. After a failure, start no further runs: write it up
+   (a version scored on B1D still gets every row). After a pass,
    run the full score and the held-out checks:
    - `src/turbmom/heldout.py`: `heldout.run(model, row_cache=False)`; print `out["lines"]` into the log.
    - `src/turbmom/scorecard.py`: `score(model, "full")`, plus `mode="full_mlconv"` and `SC.unconverged(res)`. Usage:
