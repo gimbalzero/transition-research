@@ -82,7 +82,7 @@ def test_an_accepted_pair_is_followed_to_the_finer_grids_and_only_labelled(monke
     """SPEC section 4: the accepted value stays the score; later grids are printed and label the row."""
     grids = {200: 1.0, 400: 1.0, 800: 1.0, **later}
 
-    def fake(case, n, start=1, tol=1e-8, source=None, domain=1.0):
+    def fake(case, n, start=1, tol=1e-8, source=None, domain=1.0, probe=None):
         if grids[n] is None:
             raise V.NoSolution("invented")
         return {"Ub_plus": grids[n]}, 50.0
@@ -120,7 +120,7 @@ def test_a_programming_error_stops_the_run_and_a_numerical_failure_does_not(monk
 
 @pytest.mark.parametrize("failure", [V.BracketFailure, V.IterationFailure, V.SingularSystem, np.linalg.LinAlgError])
 def test_named_numerical_failures_are_recorded_with_their_reason(monkeypatch, failure):
-    def fake(case, n, start=1, tol=1e-8, source=None, domain=1.0):
+    def fake(case, n, start=1, tol=1e-8, source=None, domain=1.0, probe=None):
         if n in (200, 1600):                                   # one grid of steps 2 and 3, one finer one
             raise failure(f"invented at {n}")
         return {"Ub_plus": 1.0}, 50.0
@@ -135,7 +135,7 @@ def test_named_numerical_failures_are_recorded_with_their_reason(monkeypatch, fa
 
 
 def test_a_failed_gap_mean_solve_is_said(monkeypatch):
-    def fake(case, n, start=1, tol=1e-8, source=None, domain=1.0):
+    def fake(case, n, start=1, tol=1e-8, source=None, domain=1.0, probe=None):
         if case.get("bulk") == "gap":
             raise V.NoSolution("invented")
         return {"Cf_convex": 1.0}, 50.0
@@ -144,3 +144,90 @@ def test_a_failed_gap_mean_solve_is_said(monkeypatch):
     beside = {}
     V.records({"flow": "curved_channel"}, ["Cf_convex"], {"Cf_convex": lambda v: 1e-3}, beside=beside)
     assert "invented" in beside["Cf_convex"]["gap_mean_failed"] and "gap_mean" not in beside["Cf_convex"]
+
+
+LIM = {"Ub_plus": lambda v: 1e-3 * abs(v)}
+
+
+def fail_at(monkeypatch, when):
+    """every solve runs as usual except those `when(n, tol, domain)` names, which fail to iterate."""
+    real = V.solve
+
+    def solve(case, n, start=1, tol=1e-8, source=None, domain=1.0, probe=None):
+        if when(n, tol, domain):
+            raise V.IterationFailure("put in by the test")
+        return real(case, n, start, tol, source, domain, probe)
+
+    monkeypatch.setattr(V, "solve", solve)
+
+
+def test_a_failed_tighter_solve_moves_on_and_its_grid_stays_the_coarse_half(monkeypatch):
+    case = dict(CASES["channel"], utau=0.05)
+    first, _ = V._start_record(case, 1, ["Ub_plus"], LIM, fine=0)
+    a, b = first["Ub_plus"]["grids"]
+    fail_at(monkeypatch, lambda n, tol, domain: n == b and tol < 1e-8)
+    got, finer = V._start_record(case, 1, ["Ub_plus"], LIM, fine=0)
+    assert got["Ub_plus"]["grids"] == [b, 2 * b] and got["Ub_plus"]["iteration_converged"]
+    assert "value_tight" in got["Ub_plus"]
+    assert finer["Ub_plus"]["failures"] == [f"{b} intervals, tighter tolerance (step 3): "
+                                            "IterationFailure: put in by the test"]
+
+
+def test_tighter_solves_that_fail_on_every_grid_leave_the_start_unconverged(monkeypatch):
+    fail_at(monkeypatch, lambda n, tol, domain: tol < 1e-8)
+    case = dict(CASES["channel"], utau=0.05)
+    got, _ = V._start_record(case, 1, ["Ub_plus"], LIM, nmax=1600, fine=0)
+    r = got["Ub_plus"]
+    assert not r["iteration_converged"] and r["grid"] == 1600 and "values" not in r
+    assert sum("tighter tolerance" in x for x in r["attempts"]) >= 2
+
+
+def test_a_failed_domain_solve_takes_the_grid_out_of_the_next_pair(monkeypatch):
+    case = dict(CASES["sink"], utau=0.05)
+    lim = {q: (lambda v: 1e-3 * abs(v)) for q in ("Re_theta", "H")}
+    first, _ = V._start_record(case, 1, list(lim), lim, fine=0)
+    b = first["H"]["grids"][1]
+    fail_at(monkeypatch, lambda n, tol, domain: domain == 2.0 and n == 2 * b)
+    got, finer = V._start_record(case, 1, list(lim), lim, fine=0)
+    assert got["H"]["grids"] == [2 * b, 4 * b] and len(got["H"]["domain_sequence"]) == 2
+    assert f"{b} intervals, doubled domain on {2 * b}" in finer["H"]["failures"][0]
+
+
+def test_a_doubled_domain_may_exceed_the_finest_grid():
+    case = dict(CASES["sink"], utau=0.05)
+    lim = {q: (lambda v: 1e-3 * abs(v)) for q in ("Re_theta", "H")}
+    first, _ = V._start_record(case, 1, list(lim), lim, fine=0)
+    b = first["H"]["grids"][1]
+    got, _ = V._start_record(case, 1, list(lim), lim, nmax=b, fine=0)
+    assert got["H"]["grids"][1] == b and len(got["H"]["domain_sequence"]) == 2
+
+
+@pytest.mark.parametrize("error", [MemoryError(), OSError("disk"), RuntimeError("not enough memory")])
+def test_a_machine_fault_is_no_status(monkeypatch, error):
+    def bad(*a, **k):
+        raise error
+
+    monkeypatch.setattr(V, "splu", bad)
+    lim = {q: (lambda v: 1e-3 * abs(v)) for q in ("Re_theta", "H")}
+    with pytest.raises(type(error)):
+        V.records(dict(CASES["sink"], utau=0.05), list(lim), lim)
+
+
+@pytest.mark.parametrize("name", ["channel", "annulus", "compressible_pipe"])
+def test_the_correction_test_finds_an_error_in_a_state(name):
+    probe = []
+    V.solve(dict(CASES[name], utau=0.05), 400, probe=probe)
+    p = probe[0]
+    assert p.measure()[0] < 1e-8
+    p.x = p.x * (1 + 1e-3 * np.sin(np.linspace(3.0, 23.0, len(p.x))))
+    assert p.measure()[0] > 1e-4
+
+
+def test_a_wall_record_carries_its_correction_and_the_shift_only_when_large(monkeypatch):
+    case = dict(CASES["channel"], utau=0.05)
+    beside = {}
+    V.records(case, ["Ub_plus"], LIM, beside=beside)
+    assert 0 <= beside["Ub_plus"]["newton_correction"] < V.HELD_ABOVE and "newton_shift" not in beside["Ub_plus"]
+    monkeypatch.setattr(V.Probe, "measure", lambda self: (3e-4, {"Ub_plus": 0.02}))
+    V.records(case, ["Ub_plus"], LIM, beside=beside)
+    assert beside["Ub_plus"]["newton_correction"] == 3e-4 and beside["Ub_plus"]["newton_shift"] == 0.02

@@ -14,7 +14,8 @@ row files are always this checkout's.
 ## Version 1 of our rule
 
 `--v1` (runner) and `--model v1` (adapter): see [v1_solver.md](v1_solver.md). What is written for the reference models
-is unchanged byte for byte.
+is unchanged byte for byte. A version 1 wall row whose `newton_correction` is above 1e-5 is held: left out of the answers
+and listed in `.beside.md`; a converged wall solve without the field is refused.
 
 ## Runner
 

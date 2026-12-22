@@ -17,7 +17,7 @@ import math
 import numpy as np
 import scipy.sparse as sp
 from scipy.optimize import brentq, root
-from scipy.sparse.linalg import splu
+from scipy.sparse.linalg import LinearOperator, gmres, splu
 
 from .sigma import CONST
 
@@ -90,6 +90,96 @@ def length(d, dplus, that, ratio=1.0, damp_that=None):
 def shear(tau, mu, rho_l2):
     """S from (mu + rho l^2 |S|) S = tau."""
     return 2.0 * tau / (mu + np.sqrt(mu**2 + 4.0 * rho_l2 * np.abs(tau)))
+
+
+# ------------------------------------------------------------------------- what a solve is still off by (SPEC "Held")
+
+HELD_ABOVE = 1e-5
+
+
+class Probe:
+    """one converged wall solve as a state x of its discrete equations, for the "newton" measure of
+    validation/turbmom_b1d_solver_residual.py: the full Newton correction, no damping and no clipping.
+    res(x): every equation, the node ones divided by their own derivative; scale: the size each unknown is measured
+    against (a field's largest value); quantities(x): the outputs.  velocity: (slice of x, running integral) pairs, so
+    that the correction of the velocity is measured too.  Nothing here changes the solution."""
+
+    def __init__(self, x, res, scale, quantities, velocity=()):
+        self.x, self.res, self.scale = np.asarray(x, float), res, np.asarray(scale, float)
+        self.quantities, self.velocity = quantities, velocity
+
+    def step(self):
+        """the Newton correction, by GMRES on directional differences of res (the equations are solved, not the
+        solver's own steps repeated)."""
+        r = self.res(self.x)
+
+        def times(v):
+            big = float(np.max(np.abs(v)))
+            if big == 0.0:
+                return np.zeros_like(v)
+            h = 1e-6 / big
+            d = h * self.scale * v
+            return (self.res(self.x + d) - self.res(self.x - d)) / (2 * h)
+
+        A = LinearOperator((len(r), len(self.x)), matvec=times, dtype=float)
+        y, info = gmres(A, -r, rtol=1e-6, atol=0.0, restart=200, maxiter=5)
+        if info != 0:
+            raise IterationFailure("the linear solve of the correction test did not converge")
+        return self.scale * y
+
+    def measure(self):
+        """(largest relative correction, {quantity: its change when the full correction is added once});
+        (inf, {}) if the correction cannot be had."""
+        try:
+            with np.errstate(all="ignore"):
+                delta = self.step()
+                worst = float(np.max(np.abs(delta) / self.scale))
+                for part, integral in self.velocity:
+                    u = integral(self.x[part])
+                    du = integral((self.x + delta)[part]) - u
+                    worst = max(worst, float(np.max(np.abs(du)) / max(float(np.max(np.abs(u))), 1e-300)))
+                before, after = self.quantities(self.x), self.quantities(self.x + delta)
+        except (NoSolution, np.linalg.LinAlgError):
+            return math.inf, {}
+        shift = {q: abs(after[q] - before[q]) for q in before}
+        if not (math.isfinite(worst) and all(math.isfinite(v) for v in shift.values())):
+            return math.inf, {}
+        return worst, shift
+
+
+class Direct:
+    """a probe whose correction is already worked out (the sink flow, which has its own Jacobian)."""
+
+    def __init__(self, worst, shift):
+        self.value = (worst, shift) if math.isfinite(worst) else (math.inf, {})
+
+    def measure(self):
+        return self.value
+
+
+def shear_equation(S, tau, mu, rho_l2):
+    """the node equation (mu + rho l^2 |S|) S = tau, divided by its derivative in S."""
+    return ((mu + rho_l2 * np.abs(S)) * S - tau) / (mu + 2.0 * rho_l2 * np.abs(S))
+
+
+def top(a):
+    return max(float(np.max(np.abs(a))), 1e-300)
+
+
+def one_wall_probe(g, depth, S, z, nu, state, closure, quantities):
+    """one wall region.  z: the wall stresses solved for (none in the channel).  state(z): (tau, l^2, tau_w)."""
+    n = len(S)
+
+    def res(x):
+        S, z = x[:n], x[n:]
+        tau, l2 = state(z)
+        r = shear_equation(S, tau, nu, l2) / top(x0[:n])
+        return np.r_[r, closure(S, z)] if len(z) else r
+
+    x0 = np.r_[S, z]
+    scale = np.r_[np.full(n, top(S)), [abs(v) for v in z]]
+    return Probe(x0, res, scale, lambda x: quantities(x[:n], x[n:]),
+                 [(slice(0, n), lambda S: g.cumulative(S, depth))])
 
 
 # ---------------------------------------------------------------------------------------------------- wall-region grid
@@ -242,14 +332,24 @@ def _one_wall(n, nu, utau, L=1.0):
     return Grid(n, 60.0 * nu / (max(utau, 1e-12) * L))
 
 
-def _channel(case, n, start, tol, source):
+def _wall_l2(d, tau, tau_w, nu, ratio=1.0):
+    """l^2 of the rule at the nodes of one region, as in region_shear."""
+    ut = math.sqrt(max(abs(tau_w), 1e-300))
+    return length(d, d * ut / nu, np.abs(tau) / max(abs(tau_w), 1e-300), ratio) ** 2
+
+
+def _channel(case, n, start, tol, source, probe=None):
     nu = 1.0 / case["Re_tau"]
     g = _one_wall(n, nu, 1.0)
     d, S, nt = region_shear(g, 1.0, lambda y: 1 - y, 1.0, nu, source=source)
+    if probe is not None:
+        total = 1 - d if source is None else 1 - d + source(d)
+        probe.append(one_wall_probe(g, 1.0, S, [], nu, lambda z: (total, _wall_l2(d, 1 - d, 1.0, nu)), None,
+                                    lambda S, z: {"Ub_plus": g.integral(S * (1 - d), 1.0)}))
     return {"Ub_plus": g.integral(S * (1 - d), 1.0)}, float(nt.max() / nu)
 
 
-def _driven(case, n, start, tol, source, utau):
+def _driven(case, n, start, tol, source, utau, probe=None):
     """pipe, open channel, rotating channel and pipe: one wall, the bulk velocity (= 1) fixes the wall stress."""
     f = case["flow"]
     pipe = f in ("pipe", "rotating_pipe")
@@ -267,19 +367,31 @@ def _driven(case, n, start, tol, source, utau):
 
     tw = pick(res, start, tol=tol)
     nt = float(profile(tw)[2].max() / nu)
-    ut = math.sqrt(tw)
-    if f == "pipe":
-        out = {"Ub_plus": 1.0 / ut, "lambda": 8 * tw}
-    elif f == "rotating_pipe":
-        out = {"lambda": 8 * tw}
-    elif f == "rotating_channel":
-        out = {"Retau_unstable": ut / nu, "Retau_stable": ut / nu}
-    else:
-        out = {"Ub_plus": 1.0 / ut}
-    return out, nt
+
+    def outputs(tw):
+        ut = math.sqrt(tw)
+        if f == "pipe":
+            return {"Ub_plus": 1.0 / ut, "lambda": 8 * tw}
+        if f == "rotating_pipe":
+            return {"lambda": 8 * tw}
+        if f == "rotating_channel":
+            return {"Retau_unstable": ut / nu, "Retau_stable": ut / nu}
+        return {"Ub_plus": 1.0 / ut}
+
+    if probe is not None:
+        d, S, _ = profile(tw)
+        r = 1.0 if ratio is None else ratio(d)
+
+        def state(z):
+            tau = z[0] * (1 - d)
+            return tau if source is None else tau + source(d), _wall_l2(d, tau, z[0], nu, r)
+
+        probe.append(one_wall_probe(g, 1.0, S, [tw], nu, state,
+                                    lambda S, z: g.integral(S * weight(d), 1.0) - 1.0, lambda S, z: outputs(z[0])))
+    return outputs(tw), nt
 
 
-def _couette(case, n, start, tol, source, utau):
+def _couette(case, n, start, tol, source, utau, probe=None):
     nu = 1.0 / case["Re_c"]
     g = _one_wall(n, nu, utau)
 
@@ -287,6 +399,15 @@ def _couette(case, n, start, tol, source, utau):
         return region_shear(g, 1.0, lambda d: np.full_like(d, tw), tw, nu, source=source)
 
     tw = pick(lambda t: g.integral(profile(t)[1], 1.0) - 1.0, start, tol=tol)
+    if probe is not None:
+        d, S, _ = profile(tw)
+
+        def state(z):
+            tau = np.full_like(d, z[0])
+            return tau if source is None else tau + source(d), _wall_l2(d, tau, z[0], nu)
+
+        probe.append(one_wall_probe(g, 1.0, S, [tw], nu, state, lambda S, z: g.integral(S, 1.0) - 1.0,
+                                    lambda S, z: {"Cf": 2 * z[0]}))
     return {"Cf": 2 * tw}, float(profile(tw)[2].max() / nu)
 
 
@@ -313,8 +434,50 @@ class Gap:
             peak = max(peak, float(nt.max() / nu))
         return dU, moment, peak, t2
 
+    def regions(self, t1, G):
+        """[(depth, tau_w, y of d)] of the two walls, as __call__ takes them."""
+        t2 = t1 - G * self.H
+        z = t1 / G if t1 * t2 < 0 else 0.5 * self.H
+        return [(z, t1, lambda d: d), (self.H - z, t2, lambda d: self.H - d)]
 
-def _cp_given_G(case, n, start, tol, source, utau):
+    def nodes(self, t1, G):
+        """[S of region 1, S of region 2]."""
+        nut, src = self.nut, self.source
+        return [region_shear(self.g, depth, lambda d, to_y=to_y: t1 - G * to_y(d), tw, self.nu, nut=nut,
+                             source=None if src is None else (lambda d, to_y=to_y: src(to_y(d))))[1]
+                for depth, tw, to_y in self.regions(t1, G)]
+
+    def probe(self, z, pressure, closure, quantities):
+        """z: the scalars solved for.  pressure(z): (t1, G).  closure(dU, moment, z): their equations."""
+        t1, G = pressure(z)
+        S = self.nodes(t1, G)
+        m = len(S[0])
+        big = max(abs(t1), abs(t1 - G * self.H), 1e-300)
+        x0 = np.r_[S[0], S[1], z]
+        scale = np.r_[np.full(2 * m, max(top(S[0]), top(S[1]))),
+                      [big if i == 0 else big / self.H for i in range(len(z))]]
+
+        def res(x):
+            t1, G = pressure(x[2 * m:])
+            r, dU, moment = [], 0.0, 0.0
+            for k, (depth, tw, to_y) in enumerate(self.regions(t1, G)):
+                Sk = x[k * m:(k + 1) * m]
+                d = self.g.s * depth
+                tau = t1 - G * to_y(d)
+                total = tau if self.source is None else tau + self.source(to_y(d))
+                r.append(shear_equation(Sk, total, self.nu, _wall_l2(d, tau, tw, self.nu)) / scale[0])
+                dU += self.g.integral(Sk, depth)
+                moment += self.g.integral(Sk * (self.H - to_y(d)), depth)
+            return np.r_[r[0], r[1], closure(dU, moment, x[2 * m:])]
+
+        def velocity(k):
+            return lambda Sk: self.g.cumulative(Sk, self.regions(t1, G)[k][0])
+
+        return Probe(x0, res, scale, lambda x: quantities(x[2 * m:]),
+                     [(slice(0, m), velocity(0)), (slice(m, 2 * m), velocity(1))])
+
+
+def _cp_given_G(case, n, start, tol, source, utau, probe=None):
     """KKH (walls 0 and U_w, gap 2) and CPQS (walls -U_w and +U_w, gap 2): G given, t1 unknown."""
     kkh = case["flow"] == "cp_kkh"
     nu = 1.0 / case["Re_w" if kkh else "Re"]
@@ -322,12 +485,19 @@ def _cp_given_G(case, n, start, tol, source, utau):
     gap = Gap(n, 2.0, nu, GAP_GRID_UTAU, source)
     t1 = pick(lambda t: gap(t, G)[0] - rise, start, signed=True, tol=tol)
     _, _, nt, t2 = gap(t1, G)
-    if kkh:
-        return {"Retau_fixed": math.sqrt(abs(t1)) / nu, "Retau_moving": math.sqrt(abs(t2)) / nu}, nt
-    return {"Retau_fpg": math.sqrt(abs(t1)) / nu}, nt
+
+    def outputs(t1, t2):
+        if kkh:
+            return {"Retau_fixed": math.sqrt(abs(t1)) / nu, "Retau_moving": math.sqrt(abs(t2)) / nu}
+        return {"Retau_fpg": math.sqrt(abs(t1)) / nu}
+
+    if probe is not None:
+        probe.append(gap.probe([t1], lambda z: (z[0], G), lambda dU, moment, z: [dU - rise],
+                               lambda z: outputs(z[0], z[0] - G * 2.0)))
+    return outputs(t1, t2), nt
 
 
-def _cp_flowrate(case, n, start, tol, source, utau):
+def _cp_flowrate(case, n, start, tol, source, utau, probe=None):
     """Corenflos: full gap 1, lower wall moving at U_w, upper at rest, bulk velocity 1; G and t1 unknown.
     For each G the wall stress is found on its own, then the flow rate fixes G.  The velocity rise increases with t1
     and jumps upward at the mid-gap switch, so one bracket holds its only crossing; where the crossing is a jump there
@@ -354,10 +524,18 @@ def _cp_flowrate(case, n, start, tol, source, utau):
     G = pick(outer, start, signed=True, tol=tol, npts=121)
     t1 = inner(G)
     _, _, nt, t2 = gap(t1, G)
-    return {"Retau_moving": math.sqrt(abs(t1)) * 0.5 / nu, "Retau_fixed": math.sqrt(abs(t2)) * 0.5 / nu}, nt
+
+    def outputs(t1, t2):
+        return {"Retau_moving": math.sqrt(abs(t1)) * 0.5 / nu, "Retau_fixed": math.sqrt(abs(t2)) * 0.5 / nu}
+
+    if probe is not None:
+        probe.append(gap.probe([t1, G], lambda z: (z[0], z[1]),
+                               lambda dU, moment, z: [U0 + dU, U0 + moment - 1.0],
+                               lambda z: outputs(z[0], z[0] - z[1] * 1.0)))
+    return outputs(t1, t2), nt
 
 
-def _cp_cheng(case, n, start, tol, source, utau):
+def _cp_cheng(case, n, start, tol, source, utau, probe=None):
     """the frictionless wall owns nothing: the stressed wall (at rest, y = 0) owns the whole gap 2 (R43)."""
     nu = 1.0 / case["Re"]
     g = _one_wall(n, nu, utau, 2.0)
@@ -370,10 +548,23 @@ def _cp_cheng(case, n, start, tol, source, utau):
         return Re_c, Re_M, nt
 
     tw = pick(lambda t: math.hypot(*profile(t)[:2]) / case["Re"] - 1.0, start, tol=tol)
+    if probe is not None:
+        d, S, _ = region_shear(g, 2.0, lambda d: tw * (1 - d / 2.0), tw, nu, source=source)
+
+        def state(z):
+            tau = z[0] * (1 - d / 2.0)
+            return tau if source is None else tau + source(d), _wall_l2(d, tau, z[0], nu)
+
+        def closure(S, z):
+            U = g.cumulative(S, 2.0)
+            return math.hypot(0.5 * U[-1] / nu, 0.5 * (g.integral(S * (2.0 - d), 2.0) - U[-1]) / nu) / case["Re"] - 1.0
+
+        probe.append(one_wall_probe(g, 2.0, S, [tw], nu, state, closure,
+                                    lambda S, z: {"Retau_top": math.sqrt(z[0]) / nu}))
     return {"Retau_top": math.sqrt(tw) / nu}, float(profile(tw)[2].max() / nu)
 
 
-def _annular(case, n, start, tol, source, utau):
+def _annular(case, n, start, tol, source, utau, probe=None):
     """annulus: tau = -G r/2 + C/r, strain dU/dr, (r/r_w)^q.  curved channel: tau = a + b/r^2 (azimuthal momentum
     with dp/dtheta constant across the gap), strain dU/dr - U/r, no radius factor.  Unknowns: the two wall stresses."""
     curved = case["flow"] == "curved_channel"
@@ -400,7 +591,9 @@ def _annular(case, n, start, tol, source, utau):
         return out
 
     def res(x, nut=None):
-        parts = profile(x, nut)
+        return closure(profile(x, nut))
+
+    def closure(parts):
         if curved:
             noslip = sum(g.integral(S / r, depth) for depth, r, S, _ in parts)
             bulk = case.get("bulk", CURVED_BULK)
@@ -422,12 +615,44 @@ def _annular(case, n, start, tol, source, utau):
     ti, to = np.exp(x)
     nt = float(max(p[3].max() for p in profile(x)) / nu)
     key = ("Cf_convex", "Cf_concave") if curved else ("Cf_inner", "Cf_outer")
+    if probe is not None:
+        probe.append(_annular_probe(g, x, nu, ri, ro, M, curved, profile, closure, source, key))
     return {key[0]: 2 * ti, key[1]: 2 * to}, nt
+
+
+def _annular_probe(g, x, nu, ri, ro, M, curved, profile, closure, source, key):
+    """unknowns: S of the two regions and the logarithms of the two wall stresses (already relative)."""
+    parts = profile(x)
+    m = len(parts[0][2])
+    big = max(top(parts[0][2]), top(parts[1][2]))
+
+    def res(y):
+        ti, to = np.exp(y[2 * m:])
+        a, b = np.linalg.solve(M, [ti, -to])
+        r0 = math.sqrt(-b / a)
+        out, done = [], []
+        for k, (depth, tw, to_r, rw) in enumerate(((r0 - ri, ti, lambda d: ri + d, ri),
+                                                   (ro - r0, to, lambda d: ro - d, ro))):
+            S = y[k * m:(k + 1) * m]
+            d = g.s * depth
+            r = to_r(d)
+            tau = a + b / r**2 if curved else a * r + b / r
+            total = tau if source is None else tau + source(r)
+            out.append(shear_equation(S, total, nu, _wall_l2(d, tau, tw, nu, 1.0 if curved else r / rw)) / big)
+            done.append((depth, r, S, None))
+        return np.r_[out[0], out[1], closure(done)]
+
+    def velocity(k):
+        return lambda S: g.cumulative(S, parts[k][0])
+
+    return Probe(np.r_[parts[0][2], parts[1][2], x], res, np.r_[np.full(2 * m, big), 1.0, 1.0],
+                 lambda y: {key[0]: 2 * math.exp(y[2 * m]), key[1]: 2 * math.exp(y[2 * m + 1])},
+                 [(slice(0, m), velocity(0)), (slice(m, 2 * m), velocity(1))])
 
 
 # ------------------------------------------------------------------------------------- supersonic channel, pipe (2.2)
 
-def _compressible(case, n, start, tol, source, utau):
+def _compressible(case, n, start, tol, source, utau, probe=None):
     """wall units (rho_w, mu_w, u_tau); unknowns Re_tau and the temperature profile.  Every root Re_tau between
     Re_b / 400 and Re_b / 4 is looked for (COMPRESSIBLE_RANGE), whatever the start: start 1 takes the lowest, start 2
     the highest."""
@@ -468,7 +693,11 @@ def _compressible(case, n, start, tol, source, utau):
                 break
         else:
             raise NoSolution("the temperature iteration did not converge")
+        if keep is not None:
+            keep.update(S=S, T=T)
         return flux, rb, ub, float(np.max(mut / mu))
+
+    keep = None
 
     def res(D):
         try:
@@ -479,13 +708,56 @@ def _compressible(case, n, start, tol, source, utau):
 
     lo, hi = (x * Re_b for x in COMPRESSIBLE_RANGE)
     D = pick(res, start, tol=tol, lo=lo, hi=hi, npts=25)
+    keep = {} if probe is not None else None
     _, rb, ub, nt = profile(D)
+    if probe is not None:
+        probe.append(_compressible_probe(g, w, keep["S"], keep["T"], D, M, Re_b, Pr, pipe, const_mu, source))
     return {"Cf": 2.0 / (rb * ub**2), "Re_tau": D}, nt
+
+
+def _compressible_probe(g, w, S, T, D, M, Re_b, Pr, pipe, const_mu, source):
+    """unknowns: S and T at every node and Re_tau.  S and T satisfy the momentum and energy equations of profile()
+    above, each written here as a residual."""
+    m = len(S)
+    tau = 1.0 - g.s
+    ratio = w if pipe else 1.0
+
+    def bulk(S, T, D):
+        rho = 1.0 / T
+        U = g.cumulative(S, D)
+        area = g.integral(w, D)
+        flux = g.integral(rho * U * w, D) / area
+        rb = g.integral(rho * w, D) / area
+        return U, rho, flux, rb
+
+    def res(x):
+        S, T, D = x[:m], x[m:2 * m], x[2 * m]
+        d = g.s * D
+        mu = np.ones_like(T) if const_mu else T**1.5 * (1 + SUTH) / (T + SUTH)
+        U, rho, flux, rb = bulk(S, T, D)
+        l2 = length(d, d * np.sqrt(rho) / mu, tau, ratio) ** 2
+        total = tau if source is None else tau + source(d)
+        mut = rho * l2 * np.abs(S)
+        cp = 1.0 / ((GAMMA - 1.0) * (M / (flux / rb)) ** 2)
+        work = g.cumulative(U * w, D)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            q = np.where(w > 0, (work[-1] - work) / np.where(w > 0, w, 1.0), 0.0) * (2.0 if pipe else 1.0) / D
+        dT = (q - (mu + mut) * U * S) / (cp * (mu / Pr + mut / PR_T))
+        return np.r_[shear_equation(S, total, mu, rho * l2) / top(x0[:m]),
+                     (T - 1.0 - g.cumulative(dT, D)) / top(x0[m:2 * m]), 2 * D * flux / Re_b - 1.0]
+
+    def quantities(x):
+        _, _, flux, rb = bulk(x[:m], x[m:2 * m], x[2 * m])
+        return {"Cf": 2.0 / (rb * (flux / rb) ** 2), "Re_tau": float(x[2 * m])}
+
+    x0 = np.r_[S, T, D]
+    scale = np.r_[np.full(m, top(S)), np.full(m, top(T)), D]
+    return Probe(x0, res, scale, quantities, [(slice(0, m), lambda S: g.cumulative(S, D))])
 
 
 # ------------------------------------------------------------------------------------------------------ sink flow (2.4)
 
-def sink(K, utau, delta_eta, X, n, start=1, tol=1e-8, laminar=False, source=None):
+def sink(K, utau, delta_eta, X, n, start=1, tol=1e-8, laminar=False, source=None, probe=None):
     """((1+n) f')' = -K (1 - f^2) on [0, X], f(0) = 0, f(X) = 1, written as f' = F(T), T' = -K (1 - f^2), where T is
     the total stress (1+n) f'.  Returns (eta, f, T, n_t).  utau, delta_eta: the start's friction velocity (units of
     U_e) and layer thickness (in eta).  source: (s_f, s_T) added to the two equations (manufactured solutions)."""
@@ -552,16 +824,20 @@ def sink(K, utau, delta_eta, X, n, start=1, tol=1e-8, laminar=False, source=None
         cat = lambda v: np.concatenate([np.atleast_1d(x) for x in v])
         return sp.csc_matrix((cat(vals), (cat(rows), cat(cols))), shape=(2 * m, 2 * m))
 
+    def factor(matrix):
+        try:
+            return splu(matrix)
+        except RuntimeError as e:
+            if "singular" not in str(e).lower():          # anything else (memory) is no status of the flow
+                raise
+            raise SingularSystem(str(e)) from None
+
     def newton(f, T, frozen, tol_, maxit=200):
         r, nt, e99, de = residual(f, T, frozen)
         norm = float(np.linalg.norm(r))
         for _ in range(maxit):
             matrix = jacobian(f, T, frozen, e99, de)
-            try:
-                lu = splu(matrix)
-            except RuntimeError as e:                     # SuperLU: "Factor is exactly singular"
-                raise SingularSystem(str(e)) from None
-            step = lu.solve(-r)
+            step = factor(matrix).solve(-r)
             lam = 1.0
             while True:
                 f1, T1 = f + lam * step[:m], T + lam * step[m:]
@@ -595,15 +871,29 @@ def sink(K, utau, delta_eta, X, n, start=1, tol=1e-8, laminar=False, source=None
     f, T, nt, ok = newton(f, T, None, tol)
     if not ok:
         raise NoSolution("Newton did not converge for the sink flow")
+    if probe is not None:
+        def integral(f):
+            th = float(np.trapezoid(f * (1 - f), eta))
+            return {"Re_theta": th, "H": float(np.trapezoid(1 - f, eta)) / th}
+
+        try:
+            r, _, e99, de = residual(f, T, None)
+            step = factor(jacobian(f, T, None, e99, de)).solve(-r)
+            worst = max(float(np.max(np.abs(step[:m]))) / top(f), float(np.max(np.abs(step[m:]))) / top(T))
+            before, after = integral(f), integral(f + step[:m])
+            probe.append(Direct(worst, {q: abs(after[q] - before[q]) for q in before}))
+        except NoSolution:
+            probe.append(Direct(math.inf, {}))
     return eta, f, T, nt
 
 
-def _sink(case, n, start, tol, source, utau, domain=1.0):
+def _sink(case, n, start, tol, source, utau, domain=1.0, probe=None):
     K = case["K"]
     delta_eta = case.get("delta", 0.02) / K                             # layer thickness in eta, for the start only
     X = case.get("X") or 3.0 * delta_eta
     for _ in range(30):
-        eta, f, T, nt = sink(K, utau, delta_eta, X, n, start, tol, case.get("laminar", False), source)
+        trial = None if probe is None else []
+        eta, f, T, nt = sink(K, utau, delta_eta, X, n, start, tol, case.get("laminar", False), source, trial)
         want = 3.0 * float(np.interp(0.99, f, eta))
         if case.get("X") or abs(want / X - 1) < 1e-3:
             break
@@ -611,7 +901,10 @@ def _sink(case, n, start, tol, source, utau, domain=1.0):
     else:
         raise NoSolution("the outer edge did not settle")
     if domain != 1.0:
-        eta, f, T, nt = sink(K, utau, delta_eta, domain * X, n, start, tol, case.get("laminar", False), source)
+        trial = None if probe is None else []
+        eta, f, T, nt = sink(K, utau, delta_eta, domain * X, n, start, tol, case.get("laminar", False), source, trial)
+    if probe is not None:
+        probe.extend(trial)
     th = float(np.trapezoid(f * (1 - f), eta))
     return {"Re_theta": th, "H": float(np.trapezoid(1 - f, eta)) / th}, float(np.max(nt))
 
@@ -838,30 +1131,31 @@ def mixing_laminar(r, visc, X, n, tol=1e-12):
 
 # --------------------------------------------------------------------------------------------------------- one solution
 
-def solve(case, n, start=1, tol=1e-8, source=None, domain=1.0):
+def solve(case, n, start=1, tol=1e-8, source=None, domain=1.0, probe=None):
     """({quantity: value}, largest nu_t/nu, or nu_t/(U_s L) in free shear) on n intervals.  `case`: the flow's inputs
-    (names as in v1_cases.json), with 'utau' as the start's friction velocity."""
+    (names as in v1_cases.json), with 'utau' as the start's friction velocity.  probe: a list that receives, for a wall
+    flow, the state for the correction test (Probe)."""
     f = case["flow"]
     ut = case.get("utau", 0.05)
     ut = math.sqrt(float(np.mean(np.square(ut))))
     if f == "channel":
-        return _channel(case, n, start, tol, source)
+        return _channel(case, n, start, tol, source, probe)
     if f in ("pipe", "open_channel", "rotating_channel", "rotating_pipe"):
-        return _driven(case, n, start, tol, source, ut)
+        return _driven(case, n, start, tol, source, ut, probe)
     if f == "couette":
-        return _couette(case, n, start, tol, source, ut)
+        return _couette(case, n, start, tol, source, ut, probe)
     if f in ("cp_kkh", "cp_cpqs"):
-        return _cp_given_G(case, n, start, tol, source, ut)
+        return _cp_given_G(case, n, start, tol, source, ut, probe)
     if f == "cp_flowrate":
-        return _cp_flowrate(case, n, start, tol, source, ut)
+        return _cp_flowrate(case, n, start, tol, source, ut, probe)
     if f == "cp_cheng":
-        return _cp_cheng(case, n, start, tol, source, ut)
+        return _cp_cheng(case, n, start, tol, source, ut, probe)
     if f in ("annulus", "curved_channel"):
-        return _annular(case, n, start, tol, source, ut)
+        return _annular(case, n, start, tol, source, ut, probe)
     if f in ("compressible_channel", "compressible_pipe"):
-        return _compressible(case, n, start, tol, source, ut)
+        return _compressible(case, n, start, tol, source, ut, probe)
     if f == "sink":
-        return _sink(case, n, start, tol, source, ut, domain)
+        return _sink(case, n, start, tol, source, ut, domain, probe)
     if f in ("plane_jet", "round_jet", "plane_wake", "round_wake"):
         S, nt, *_ = jet(f, n, start, tol, domain, case.get("source_amplitude", 0.0))
         return {"S": S}, nt
@@ -878,16 +1172,16 @@ def solve(case, n, start=1, tol=1e-8, source=None, domain=1.0):
 FREE = ("plane_jet", "round_jet", "plane_wake", "round_wake", "mixing_layer")
 
 
-def attempt(case, n, start, tol, domain=1.0):
+def attempt(case, n, start, tol, domain=1.0, probe=None):
     """(outputs, nu_t ratio, None), or (None, None, why) after a named numerical failure on this grid.  Anything else
-    (a programming error, a held-back flow) is raised."""
+    (a programming error, a held-back flow, a fault of the machine) is raised and is no status."""
     try:
-        return (*solve(case, n, start, tol, domain=domain), None)
+        return (*solve(case, n, start, tol, domain=domain, probe=probe), None)
     except (NoSolution, np.linalg.LinAlgError) as e:
         return None, None, f"{type(e).__name__}: {e}"
 
 
-def finer_grids(levels, done, quantities, limits, case, start, tol, fine, failures):
+def finer_grids(levels, done, quantities, limits, case, start, tol, fine, failures, probes=None):
     """SPEC section 4: after an accepted pair solve on to at least `fine` intervals, whatever the pair says.  Returns
     {quantity: dict(start, grids, values (None: that grid failed), labels)}.  A label compares a later grid with the
     accepted (scored) value and never changes a status.  failures: {n: why} of every grid that failed, kept in the
@@ -896,7 +1190,7 @@ def finer_grids(levels, done, quantities, limits, case, start, tol, fine, failur
         n = levels[-1][0]
         while n < fine:
             n *= 2
-            out_n, nt, why = attempt(case, n, start, tol)
+            out_n, nt, why = attempt(case, n, start, tol, probe=_keep(probes, n))
             levels.append((n, out_n, nt))
             if why:
                 failures[n] = why
@@ -917,87 +1211,148 @@ def finer_grids(levels, done, quantities, limits, case, start, tol, fine, failur
     return out
 
 
-def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0, fine=FINE_N):
+def _keep(probes, key):
+    """the list that receives the state of the solve `key`, or None when no correction is wanted."""
+    if probes is None:
+        return None
+    probes[key] = []
+    return probes[key]
+
+
+def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0, fine=FINE_N, newton=None):
     """one start by SPEC section 4 steps 2 and 3, for every wanted quantity: ({quantity: start record},
-    {quantity: its finer grids})."""
+    {quantity: its finer grids}).  newton: a dict that receives {quantity: [(correction, change of the quantity) of
+    every converged solve of the accepted grids, their check solves and the finer grids]}."""
     f = case["flow"]
     free, is_sink = f in FREE, f == "sink"
     base = dict(start=start, iteration_converged=True, tol=tol, tol_tight=tol / 10)
+    probes = None if newton is None or free else {}       # held rows are wall rows
     levels, done, failures, n = [], {}, {}, n0
+    checks = []                                           # every failed check solve, printed with the row
+    tight, wide, no_coarse = {}, {}, set()
+
+    def check(m, v_n):
+        """the check solves of grid m, each run once: (why the domain solve failed, why the tighter one did)."""
+        if free and m not in wide:
+            wide[m] = (attempt(case, m, start, tol, domain=2.0) if f != "mixing_layer" else (v_n, None, None))
+            if wide[m][2]:
+                checks.append(f"{m} intervals, doubled domain: {wide[m][2]}")
+        if m not in tight:
+            tight[m] = attempt(case, m, start, tol / 10, probe=_keep(probes, (m, "tight")))
+            if tight[m][2]:
+                checks.append(f"{m} intervals, tighter tolerance (step 3): {tight[m][2]}")
+        if is_sink and m not in wide:
+            wide[m] = attempt(case, 2 * m, start, tol, domain=2.0, probe=_keep(probes, (m, "domain")))
+            if wide[m][2]:
+                checks.append(f"{m} intervals, doubled domain on {2 * m}: {wide[m][2]}")
+        return (wide[m][2] if m in wide else None), tight[m][2]
+
+    refused = None                                        # the last grid met step 2 but a check solve failed
     while n <= nmax:
-        out_n, nt, why = attempt(case, n, start, tol)
+        out_n, nt, why = attempt(case, n, start, tol, probe=_keep(probes, n))
         levels.append((n, out_n, nt))
+        refused = None
         if why:
             failures[n] = why
-        if len(levels) > 1 and levels[-1][1] and levels[-2][1]:
+        if len(levels) > 1 and levels[-1][1] and levels[-2][1] and levels[-2][0] not in no_coarse:
             a, b = levels[-2], levels[-1]
-            for q in quantities:
-                if q not in done and abs(b[1][q] - a[1][q]) <= limits[q](b[1][q]):
-                    done[q] = (a, b)
+            met = [q for q in quantities if q not in done and abs(b[1][q] - a[1][q]) <= limits[q](b[1][q])]
+            if met:
+                no_domain, no_tight = check(b[0], b[1])
+                if no_domain:                             # not even the coarse half of the next pair
+                    no_coarse.add(b[0])
+                if no_domain or no_tight:
+                    refused = no_domain or no_tight
+                else:
+                    for q in met:
+                        done[q] = (a, b)
         if len(done) == len(quantities):
             break
         n *= 2
     pairs_levels = list(levels)                                  # the levels of steps 2 and 3; finer ones only print
     notes = [f"{k} intervals: {v}" for k, v in failures.items()]        # of steps 2 and 3 only
-    finer = finer_grids(levels, done, quantities, limits, case, start, tol, fine, failures)
+    finer = finer_grids(levels, done, quantities, limits, case, start, tol, fine, failures, probes)
+    later = levels[len(pairs_levels):]
     levels = pairs_levels
-    out, tight = {}, {}
+    for q in quantities:
+        if checks:
+            finer[q]["failures"] = finer[q].get("failures", []) + checks
+    out = {}
     for q in quantities:
         r = dict(base)
         pair = done.get(q)
-        if pair is None and len(levels) > 1 and levels[-1][1] and levels[-2][1]:
-            pair, finished = (levels[-2], levels[-1]), False
-        else:
-            finished = True
+        finished = pair is not None
+        if pair is None and not refused and len(levels) > 1 and levels[-1][1] and levels[-2][1]:
+            pair = (levels[-2], levels[-1])                      # step 2 (or 3) not met: recorded as it stands
         if pair is None:
             r = dict(start=start, iteration_converged=False, grid=levels[-1][0],
-                     attempts=notes or ["no two successive grids solved"])
+                     attempts=(notes + checks) or ["no two successive grids solved"])
         else:
             a, b = pair
             r.update(grids=[a[0], b[0]], values=[a[1][q], b[1][q]], nut_max=b[2])
         failed = None
         if free and r["iteration_converged"]:
             v = r["values"][1]
-            wide, _, failed = (attempt(case, b[0], start, tol, domain=2.0) if f != "mixing_layer"
-                               else ({q: v}, None, None))
+            m = r["grids"][1]
+            if m not in wide:                                    # an unaccepted pair still has its domain solve
+                wide[m] = (attempt(case, m, start, tol, domain=2.0) if f != "mixing_layer" else ({q: v}, None, None))
+            failed = wide[m][2]
             if not failed:
-                r.update(ambient_sequence=[v, v], domain_sequence=[v, wide[q]])
+                r.update(ambient_sequence=[v, v], domain_sequence=[v, wide[m][0][q]])
         if free and not r["iteration_converged"]:
             r.pop("tol", None)
-        if r.get("grids") and finished:
-            key = r["grids"][1]
-            if key not in tight:
-                tight[key] = attempt(case, key, start, tol / 10)
-            if tight[key][2]:
-                failed = failed or f"tighter tolerance (step 3): {tight[key][2]}"
-            else:
-                r["value_tight"] = tight[key][0][q]
+        if finished:
+            m = r["grids"][1]
+            r["value_tight"] = tight[m][0][q]
         if is_sink:
             r.update(ambient_sequence=None,
                      ambient_null=dict(reason="version 1 carries no transported quantity", k=None, omega=None))
-            if r["iteration_converged"] and "value_tight" in r:
-                m = r["grids"][1]
-                wide, _, why = attempt(case, 2 * m, start, tol, domain=2.0)
-                here = levels[[lv[0] for lv in levels].index(m)][1]
-                if why:
-                    failed = f"doubled domain: {why}"
-                else:
-                    r["domain_sequence"] = [dict(Re_theta=here["Re_theta"], H=here["H"]), wide]
+            if finished:
+                here = pair[1][1]
+                r["domain_sequence"] = [dict(Re_theta=here["Re_theta"], H=here["H"]), wide[r["grids"][1]][0]]
         if failed:                                   # a solve the procedure needs failed: the start is unconverged
             kept = {k: r[k] for k in ("ambient_sequence", "ambient_null") if k in r}
             r = dict(start=start, iteration_converged=False, grid=r["grids"][1], attempts=[failed], **kept)
         out[q] = r
+        if probes is not None:
+            keys = []
+            if "grids" in r:                             # the accepted pair (or the recorded one) and its checks
+                keys = [r["grids"][0], r["grids"][1], (r["grids"][1], "tight"), (r["grids"][1], "domain")]
+                keys += [lv[0] for lv in later]
+                keys += [lv[0] for lv in levels if lv[0] > r["grids"][1]]
+            found = []
+            for key in dict.fromkeys(keys):
+                if probes.get(key):                      # empty: that solve did not converge or was not run
+                    if not isinstance(probes[key][-1], tuple):
+                        probes[key].append(probes[key][-1].measure())
+                    worst, shift = probes[key][-1]
+                    found.append((worst, shift.get(q, math.inf)))
+            newton[q] = found
     return out, finer
+
+
+def _held_fields(found):
+    """{"newton_correction": ..., "newton_shift": ...} of one quantity from both starts' solves; inf is written "inf"."""
+    if not found:
+        return {}
+    text = lambda v: float(v) if math.isfinite(v) else "inf"
+    out = dict(newton_correction=text(max(w for w, _ in found)))
+    high = [s for w, s in found if w > HELD_ABOVE]
+    if high:
+        out["newton_shift"] = text(max(high))
+    return out
 
 
 def records(case, quantities, limits, beside=None, **kw):
     """{quantity: {"starts": [start 1, start 2]}} for one case, in the scorer's format.  beside: a dict that receives
-    what the scorer has no field for, {quantity: {"finer_grids": [start 1, start 2], "gap_mean": value}}."""
-    a, fa = _start_record(case, 1, quantities, limits, **kw)
-    b, fb = _start_record(case, 2, quantities, limits, **kw)
+    what the scorer has no field for, {quantity: {"finer_grids": [start 1, start 2], "gap_mean": value,
+    "newton_correction": largest, "newton_shift": largest change of the quantity, above HELD_ABOVE only}}."""
+    one, two = ({}, {}) if beside is not None else (None, None)
+    a, fa = _start_record(case, 1, quantities, limits, newton=one, **kw)
+    b, fb = _start_record(case, 2, quantities, limits, newton=two, **kw)
     if beside is not None:
         for q in quantities:
-            beside[q] = dict(finer_grids=[fa[q], fb[q]])
+            beside[q] = dict(finer_grids=[fa[q], fb[q]], **_held_fields(one.get(q, []) + two.get(q, [])))
             if case["flow"] == "curved_channel":
                 if "grids" not in a[q]:
                     beside[q]["gap_mean_failed"] = "start 1 has no grid to solve it on"

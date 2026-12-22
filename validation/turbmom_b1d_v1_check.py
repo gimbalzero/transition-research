@@ -35,6 +35,8 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools"), str(ROOT / "validation")
 from turbmom import b1d_v1 as V                                                                       # noqa: E402
 
 CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/v1_cases.json").read_text())["cases"]
+# every off-row record of the solver at commit 6da42297, before the check-solve and correction changes
+BEFORE = ROOT / "reports/turbmom_ops/b1d/v1_records_before_check_solves.json"
 Q_ = lambda f, a, b: quad(f, a, b, epsabs=1e-14, epsrel=1e-13, limit=400)[0]
 
 
@@ -575,6 +577,9 @@ def part_c(name):
     limits = {q: (lambda v: 1e-3 * abs(v)) for q in qs}
     beside = {}
     out = V.records(c, qs, limits, beside=beside)
+    before = json.loads(BEFORE.read_text())[name]
+    plain = {q: {k: v for k, v in beside[q].items() if k not in ("newton_correction", "newton_shift")} for q in qs}
+    same = json.loads(json.dumps(out)) == before["solves"] and json.loads(json.dumps(plain)) == before["beside"]
     kind = "sink" if c["flow"] == "sink" else "free" if c["flow"] in V.FREE else "wall"
     lines = []
     for q in qs:
@@ -604,7 +609,32 @@ def part_c(name):
         lines.append(f"C {name:22s} {q:15s} {words[0]:10s} grids {t['grids']}  starts differ {diff:.1e}  "
                      f"tighter tolerance {abs(t['value_tight'] / t['values'][1] - 1):.1e}  to {finer[0]['grids'][-1]} "
                      f"{'; '.join(labels) or 'no label'}  {'PASS' if good else 'FAIL'}")
+        if kind != "free":
+            worst = beside[q].get("newton_correction", math.inf)
+            ok = worst != "inf" and worst <= V.HELD_ABOVE
+            lines.append(f"C {name:22s} {q:15s} largest Newton correction of its solves {float(worst):.1e}  "
+                         f"{'PASS' if ok else 'FAIL'}")
+    lines.append(f"C {name:22s} records, without the two correction fields, equal to those of the solver before the "
+                 f"check-solve change: {same}  {'PASS' if same else 'FAIL'}")
     return lines
+
+
+def part_f(name):
+    """the correction test finds an error put into a solved state: every unknown is moved by about 1e-3 of its value."""
+    probe = []
+    c = guess(name)
+    V.solve(c, 1600 if c["flow"] == "sink" else 800, probe=probe)
+    p = probe[-1]
+    if c["flow"] == "sink":
+        return []                                       # its own Jacobian: tests/test_b1d_v1.py
+    exact = p.x + p.step()
+    with np.errstate(all="ignore"):
+        move = 1e-3 * p.x * np.sin(np.linspace(3.0, 23.0, len(p.x)))           # of each value
+        p.x = exact + move
+        found = p.step()
+    left = float(np.max(np.abs(p.x + found - exact) / p.scale))
+    return [f"F {name:22s} each value moved by 1e-3: one correction returns it to {left:.1e}  "
+            f"{'PASS' if left < 1e-5 else 'FAIL'}"]
 
 
 def part_d(name):
@@ -670,7 +700,8 @@ def part_e_mixing(r):
 def run(task):
     part, name = task
     V.ROOT_LO, V.ROOT_HI = SEARCH                                    # a worker may have narrowed it (part B)
-    fn = dict(a=part_a, af=part_a_free, b=part_b, bc=part_b_compressible, bf=part_b_free, c=part_c, d=part_d)
+    fn = dict(a=part_a, af=part_a_free, b=part_b, bc=part_b_compressible, bf=part_b_free, c=part_c, d=part_d,
+              f=part_f)
     try:
         if part == "bs":
             return part_b_sink()
@@ -700,6 +731,7 @@ def main():
     tasks += [("bf", n) for n in jets]
     tasks += [("c", n) for n in QUANTITIES]
     tasks += [("d", n) for n in list(CASES)]
+    tasks += [("f", n) for n in wall + comp]
     tasks += [("eb", r) for r in BAND] + [("em", r) for r in (0.02, 0.8)]
     print("version 1 (principle-c1) solver checks; no benchmark row, no target")
     with Pool(4) as pool:

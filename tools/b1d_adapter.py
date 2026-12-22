@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -23,10 +24,13 @@ sys.path.insert(0, str(ROOT / "tools"))
 import b1d_score as S  # noqa: E402  (frozen; imported, never edited)
 
 RECORD_FORMAT = "b1d-record-1"
+HELD_ABOVE = 1e-5        # a wall solve with a larger Newton correction: neither pass nor fail until the judge reads it
 # Optional row-record fields the frozen scorer has no place for.  They are printed beside the answers, never put in them.
 BESIDE_KEYS = ("finer_grids",        # {solve: [per start {start, grids, values (None: failed), labels}]}
                "gap_mean",           # curved channel: the value with the plain gap mean as u_b
-               "gap_mean_failed")    # ... or why that solve failed
+               "gap_mean_failed",    # ... or why that solve failed
+               "newton_correction",  # wall: {solve: largest unclipped Newton correction of its converged solves}
+               "newton_shift")       # ... above HELD_ABOVE: {solve: largest change of the quantity with it added}
 SOURCES = {"wall": ("src/turbmom/b1d.py", "src/turbmom/b1d_rows_map.py"),          # hashed into every record
            "free": ("src/turbmom/b1d_free.py", "src/turbmom/b1d.py")}
 MODELS = {"sa": dict(column="S-A", key="S-A", wilcox=False),
@@ -86,7 +90,7 @@ def read_v1_log(root):
     for name, m in matched(lines[1:-1], V1_LOG, [
             ("A", r"A (\S+)\s+.*\s(PASS|FAIL)"), ("B", r"B (\S+)\s+.*\s(PASS|FAIL)"), ("C", r"C \S+\s+.*\s(PASS|FAIL)"),
             ("D", r"D (\S+)\s+\S+\s+first \S+\s+second \S+\s+diff (\S+)\s+(PASS|FAIL)"), ("note", r"note: .*"),
-            ("E", r"E .*\s(PASS|FAIL)")]):
+            ("E", r"E .*\s(PASS|FAIL)"), ("F", r"F .*\s(PASS|FAIL)")]):
         if name == "note":
             continue
         word = m.group(m.lastindex)
@@ -97,7 +101,7 @@ def read_v1_log(root):
             mms.setdefault(m.group(1), []).append(word == "PASS")
         elif name == "D":
             second.setdefault(m.group(1), []).append((float(m.group(2)), word == "PASS"))
-        elif word == "FAIL":                                   # C (starts, records) and E (root search)
+        elif word == "FAIL":                                   # C (starts, records), E (root search), F (correction)
             raise AdapterError(f"{V1_LOG}: a check of the starts, records or root search failed: {m.group(0)}")
     closed(lines, V1_LOG, r"failed: (\d+)", fails)
     return dict(laminar=lam, mms=mms, second=second)
@@ -368,6 +372,40 @@ def finer_notes(records):
     return "".join(x + "\n" for x in ["Grid values and labels (SPEC section 4):", *lines]) if lines else ""
 
 
+def held_rows(records, rows):
+    """{(row_id, model): {solve: (correction, change of the quantity or None)}} of version 1's wall rows above
+    HELD_ABOVE (SPEC section 4, "Held").  A converged wall solve without a correction is refused."""
+    out = {}
+    for (rid, model), (r, _) in records.items():
+        if model != V1 or rows[rid]["family"] == "F7":
+            continue
+        try:
+            given = r.get("newton_correction") or {}
+            shift = r.get("newton_shift") or {}
+            lacks = [n for n, v in r["solves"].items() if n not in given and any("grids" in t for t in v["starts"])]
+            high = {n: (math.inf if v == "inf" else v, shift.get(n)) for n, v in given.items()
+                    if v == "inf" or v > HELD_ABOVE}
+        except (AttributeError, KeyError, TypeError) as e:
+            raise AdapterError(f"{rid} [{model}]: malformed record ({type(e).__name__}: {e})") from None
+        if lacks:
+            raise AdapterError(f"{rid} [{model}]: no newton_correction of {', '.join(lacks)}")
+        if high:
+            out[rid, model] = high
+    return out
+
+
+def held_notes(held):
+    if not held:
+        return ""
+    lines = [f"HELD: {len(held)} rows with a wall solve whose Newton correction is above {HELD_ABOVE:g}. They are neither "
+             "pass nor fail until the judge has read them; the answers leave them out, so the tables show \"not run\" "
+             "and withhold their families."]
+    lines += [f"- {rid} [{model}] held: " + ", ".join(
+        f"{n} correction {v:.3g}" + ("" if d is None else f", quantity moves by {d}") for n, (v, d) in high.items())
+        for (rid, model), high in sorted(held.items())]
+    return "".join(x + "\n" for x in lines)
+
+
 # ------------------------------------------------------------------------------------------------------------- records
 
 def _keys(obj, where, required, optional=()):
@@ -481,13 +519,14 @@ def build(records, models, rows, logs):
             sink.setdefault(r["case_inputs"]["K"], {})[r["quantity"]] = r
     flows = sorted({r["flow"] for r in rows.values()})
     columns, answers = {}, []
+    held = held_rows(records, rows)
     for model in models:
         meta = V1_META if model == V1 else MODELS[model]
         columns[meta["column"]] = dict(
             cal_key=meta.get("cal_key", meta["key"]), reference=meta["key"], wilcox_rough_condition=meta["wilcox"],
             section8={f: v1_section8(logs[V1], f) if model == V1 else section8(logs, f, model) for f in flows})
         for rid, row in rows.items():
-            if (rid, model) not in records:
+            if (rid, model) not in records or (rid, model) in held:
                 continue
             siblings = sink.get(row["case_inputs"]["K"]) if row["flow_kind"] == "sink" else None
             try:
@@ -528,7 +567,8 @@ def main(argv=None):
         doc = build(records, args.model, rows, logs)
         if V1 in args.model:                                  # its column, split as SPEC section 9 asks
             tables = S.build(json.loads(json.dumps(doc)), rows)
-            beside = beside_text(Path(args.v1_root) / V1_BESIDE, tables) + finer_notes(records)
+            beside = (held_notes(held_rows(records, rows)) + beside_text(Path(args.v1_root) / V1_BESIDE, tables)
+                      + finer_notes(records))
         else:                                                 # reference models only: what their records carry
             beside = finer_notes(records) or None
     except AdapterError as e:

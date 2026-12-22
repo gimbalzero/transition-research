@@ -72,6 +72,8 @@ def v1_records(tmp_path, extra=None):
         if row["family"] == "F5":
             rec["solves"] = {name: {"starts": [dict(start=k, iteration_converged=False, cannot_run=S.NO_FORM)
                                                for k in (1, 2)]} for name in S.solve_names(row)}
+        elif row["family"] != "F7":
+            rec["newton_correction"] = {name: 1e-12 for name in rec["solves"]}
         doc = dict(format=A.RECORD_FORMAT, model=A.V1, solver="free" if row["family"] == "F7" else "wall",
                    provenance=prov, rows={rid: rec})
         (out / f"v1_{n:03d}.json").write_text(json.dumps(doc))
@@ -115,6 +117,24 @@ def test_a_record_for_a_held_back_row_is_refused(tmp_path, capsys):
     out = v1_records(tmp_path, extra=["injection.Cf_blown"])
     code, ans = adapt(tmp_path, out)
     assert code == 2 and not ans.exists() and "held back" in capsys.readouterr().err
+
+
+def test_a_version_1_wall_row_above_the_correction_limit_is_held(tmp_path, capsys):
+    out = v1_records(tmp_path)
+    rid = "channel.Ub.Re186"
+    path = next(p for p in out.glob("*.json") if rid in json.loads(p.read_text())["rows"])
+    doc = json.loads(path.read_text())
+    doc["rows"][rid].update(newton_correction={"main": "inf"}, newton_shift={"main": "inf"})
+    path.write_text(json.dumps(doc))
+    code, ans = adapt(tmp_path, out)
+    assert code == 0 and rid not in [a["row_id"] for a in json.loads(ans.read_text())["answers"]]
+    beside = (tmp_path / "answers.json.beside.md").read_text()
+    assert beside.startswith("HELD: 1 rows") and f"- {rid} [v1] held: main correction inf" in beside
+
+    del doc["rows"][rid]["newton_correction"], doc["rows"][rid]["newton_shift"]
+    path.write_text(json.dumps(doc))
+    ans.unlink()
+    assert adapt(tmp_path, out)[0] == 2 and "no newton_correction" in capsys.readouterr().err
 
 
 def test_the_calibration_list_is_the_judged_one():

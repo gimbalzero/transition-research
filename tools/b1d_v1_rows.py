@@ -132,4 +132,7 @@ def solve_part(case, ids, rows):
         for key in ("gap_mean", "gap_mean_failed"):
             if key in beside[q]:
                 out[rid][key] = beside[q][key]
+        for key in ("newton_correction", "newton_shift"):              # {solve: value}; wall rows
+            if key in beside[q]:
+                out[rid][key] = dict(main=beside[q][key])
     return out
