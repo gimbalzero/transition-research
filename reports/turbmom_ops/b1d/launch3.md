@@ -59,3 +59,7 @@ misses, next to those of three standard models solved by the same procedure, sho
   bit-identical. The repeat stands whatever it shows; a difference is reported, and those rows are pending until the cause is found without targets.
 - Also found: two tests in `tests/test_b1d_v1_tools.py` still expected the first edition's row count, and failed since edition 2, run 2's launch included. The
   code was right: one now runs on the first edition's kept files with its bytes unchanged, the other expects 102 passes of 115 instead of 104 of 117.
+
+## Outcome
+
+Repeat 5330a693f545 complete; 104 shared rows bit-identical, eight without an earlier value; two rows ruled blind; published once: [run3](run3/README.md).

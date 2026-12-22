@@ -22,10 +22,11 @@ experiments, and 2-D and 3-D flows. They are kept for that. The number of versio
 
 ## Versions scored
 
-None. The three reference models come first.
+One, scored after the three reference models.
 
 | # | Name, commit | Broken assumption it repairs | Constants | Calibration rows | Judge reports (DERIVATION, GATE) | Rows passed; outside the calibration list; that a reference fails | Rows lost; rows worse by more than w/5 |
 |---|---|---|---|---|---|---|---|
+| 1, **incomplete** (free shear and the final check not run) | principle-c1, solved at 19a3702 ([run 3](run3/README.md)) | none: the first version | as frozen in [version1_statement.md](version1_statement.md) | 50 (45 of them wall rows) | [statement](version1_statement.md), [launch and repeat](../judge/b1d_launch3_gate.md), [held rows](../judge/b1d_v1_held_rows.md); audit pending | 29 of 110 wall rows; 11 of 65 outside the calibration list; 23 of 104 that at least one standard model misses | none: no earlier version |
 
 ## Screens on section 3 flows
 
@@ -79,8 +80,8 @@ already been touched by some version of our code (SPEC section 9).
 - Done 2026-12-22: the [statement of the form](version1_statement.md) used on each flow, judged FROZEN WITH LIMITS. It has a form on
   106 rows and none on the 13 rough-wall rows, so version 1 cannot pass all 117. Its solver is upheld with limits
   ([audit](../judge/b1d_version1_solver_audit.md), [difference check](../judge/b1d_version1_solver_diffcheck.md)): 104 rows can be solved, 13 cannot run, 2 are held back. The later changes are upheld with limits too
-  ([difference check 2](../judge/b1d_version1_solver_diffcheck2.md)). The three reference models are scored on the wall rows and judged. Still owed, by [launch3.md](launch3.md): at the
-  launch commit, the judge's confirmation of the hashes of `b1d_v1.py` and `sigma.py` and of the log's replay, because the adapter reads
+  ([difference check 2](../judge/b1d_version1_solver_diffcheck2.md)). The three reference models are scored on the wall rows and judged. Done before the launch, by [launch3.md](launch3.md):
+  the judge's confirmation of the hashes of `b1d_v1.py` and `sigma.py` and of the log's replay, because the adapter reads
   version 1's log without checking which solver file made it (the adapter stays as frozen until the reference models are scored).
 - Calibration labels: the judged statement counts 50 rows as calibration and 54 not. In `rows.json`, 108 of 119 rows have none, and the frozen script accepts only the label sets it was frozen with. For a
   later version the calibration rows are listed here.
