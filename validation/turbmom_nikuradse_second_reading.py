@@ -77,4 +77,5 @@ for i in range(len(low)):
 
 v2 = np.loadtxt(D / "nikuradse_friction_v2.dat")
 data = [l for l in (D / "nikuradse_friction_v2.dat").read_text().split("\n") if l and not l.startswith("#")]
-print(f"version 2: {len(v2)} rows; flagged misprints {sum('misprint' in l for l in data)}")
+print(f"version 2: {len(v2)} rows; flagged misprints {sum('misprint' in l for l in data)}; "
+      f"marked 'two readings; u/U one reading' {sum('two readings; u/U one reading' in l for l in data)}")
