@@ -28,6 +28,7 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
 |---|---|---|
 | SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | equations judged; checks and locked runner owed. **First in the queue: its scores decide whether route A below is built** |
 | Launder-Sharma k-ε | `claude/b1d-baseline-ke` | checks running; not judged |
+| Algebraic structure-based model (Langer & Reynolds 2003) | `claude/b1d-baseline-asbm` | page being written; channel, Couette, rotating channel first. Its rotation constants were tuned on spanwise rotation |
 | S-A-RC, SST-VRC (side columns on F3, never scored) | `claude/b1d-baseline-rc` | [judged with limits](judge/b1d_baseline_rc_gate.md); extreme-case checks owed |
 
 ## Our rule
@@ -43,8 +44,8 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
   - Computing the loss from triads is sound on paper but changes nothing for wall flows now: not run ([gate](judge/v2_triads_gate.md)).
   - The two-point pipe route is closed as S-V2-3; the new pipe operator is correct ([audit](judge/v2_pipe_operator_audit.md)).
 - **Open routes:** [ideas/v2_next.md](ideas/v2_next.md) (its author's odds: about 2% for a full pass by all of them together). **Decided 2026-12-22:**
-  - **B, now:** rapid pressure from the eddies' structure, a derivation on `claude/b1d-v2-derivation`. First step: two numbers of the rotating
-    pipe from one expression.
+  - **B, rapid pressure from the eddies' structure: stopped as a new expression** ([judge](judge/v2_rapid_pressure.md)); its honest name is the
+    published structure-based model. The complete public version is built as a yardstick instead (yardstick table above).
   - **A, own stress transport:** decided when SSG/LRR-omega is scored.
   - **C, two points across the layer:** waits for a derivation of the forcing in a plain pipe.
   - Fallback, not plan: a report on which rows this class of rule cannot reach.
@@ -58,7 +59,7 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
 2. Free shear for the three standard models.
 3. Version 1 on its rows.
 4. SSG/LRR-omega and the other yardsticks; then decide route A.
-5. Derivation B through the judge; a version is frozen and scored once only after that.
+5. The structure model's scores; then version 2's derivation is chosen, judged, frozen and scored once.
 
 ## Merging
 
