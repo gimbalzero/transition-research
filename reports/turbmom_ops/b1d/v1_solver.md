@@ -5,13 +5,27 @@ Code [`src/turbmom/b1d_v1.py`](../../../src/turbmom/b1d_v1.py), equations as in
 `validation/turbmom_b1d_v1_check.py` and its log; second code `validation/turbmom_b1d_v1_second.py`; off-row cases
 [`v1_cases.json`](v1_cases.json). No benchmark row was solved and nothing was compared with a target.
 
-## Open: the curved channel's stress (10 rows)
+## The curved channel (10 rows)
 
-The judged page prints τ = a r + b/r². Azimuthal momentum, d(r²τ)/dr = r ∂p/∂θ with ∂p/∂θ independent of r, gives
-τ = a + b/r². The page took the printed form from `validation/turbmom_curved_channel.py` (Result 17) without checking
-it; the reference solver of the three models has the correct form. On the off-row case the printed form differs from
-the correct one by −0.98% (convex C_f) and +0.49% (concave). The code keeps the printed form and `records()` refuses
-this flow until the judge rules (`PENDING`).
+The judged page first printed τ = a r + b/r², copied from `validation/turbmom_curved_channel.py` (Result 17) without
+being derived. Azimuthal momentum gives τ = a + b/r². The judge ruled it a correction of the mean equation, not of the
+rule ([report](../judge/b1d_version1_statement_gate_rev2.md)); the code uses it. On the off-row case the printed form
+had differed by −0.98% (convex C_f) and +0.49% (concave).
+
+**Open:** which mean velocity Re_b is built on. The code holds the gap mean ∫u dr/(r_o − r_i) at 1, the named setting
+`CURVED_BULK`; `"r-weighted"` is ∫u r dr/∫r dr. The page writes u_b without saying which. With the judge.
+
+## Where the mean equations come from
+
+- The first code takes them from the judged page. They were re-derived from the momentum equation afterwards.
+- The second code **took its forms from the page**. It questioned only the curved channel's. It is therefore an
+  independent check of the numerics and of the rule's formulas, not of the mean equations.
+- The mean equations are checked by the judge's re-derivation (every flow of section 2), and by a separate derivation
+  done without the repository (see below).
+- That separate derivation (a fresh agent that read no file) gives the same mean equations as the corrected page for
+  every flow of section 2, injection/suction included: no mismatch. It reads the curved channel's "constant pressure
+  gradient" as constant ∂p/∂θ, and lists the gap mean and the r-weighted mean as possible bulk velocities without
+  choosing.
 
 ## Method
 
@@ -37,7 +51,6 @@ the start's stress each way), the stop tolerances.
 | C, two starts, steps 2 and 3, records read by the scorer's `start_state` | pass |
 | D, second code | every quantity within 0.1%; largest difference 5e-5 (mixing layer) |
 
-- The curved channel is in D only.
 - In the manufactured wall cases the constants come from an adaptive quadrature of the rule, using the rule's own
   length and inversion functions. An error in those two formulas is caught by D, not by B.
 - The second code was written by a separate agent from the page, SPEC section 4 and the case file, without reading the

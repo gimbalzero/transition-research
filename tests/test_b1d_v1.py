@@ -44,19 +44,33 @@ def test_no_defined_form_is_recorded_as_cannot_run():
         assert S.start_state(dict(start, status="cannot run"), row, None, "test")[0] == "cannot run"
 
 
-def test_held_back_and_pending_flows_are_not_solved():
+def test_the_held_back_flow_is_not_solved():
     with pytest.raises(V.NotRun):
         V.solve(dict(flow="injection"), 200)
-    with pytest.raises(V.NotRun):
-        V.records(dict(flow="curved_channel"), ["Cf_convex"], {})
 
 
-def test_the_plan_leaves_out_exactly_the_held_back_and_pending_rows():
+@pytest.mark.parametrize("bulk, power", [("gap", 0), ("r-weighted", 1)])
+def test_curved_channel_stress_balance_and_bulk_setting(monkeypatch, bulk, power):
+    """with the rule off the flow is laminar: u = (a/nu) r ln r + B r - b/(2 nu r) solves tau = a + b/r^2."""
+    monkeypatch.setattr(V, "CURVED_BULK", bulk)
+    monkeypatch.setattr(V, "length", lambda d, *a, **k: np.zeros_like(d))
+    case = dict(CASES["curved_channel"], utau=0.02)
+    nu, ri, ro = 1 / case["Re_b"], case["R"] - 0.5, case["R"] + 0.5
+    r = np.linspace(ri, ro, 200001)
+    shapes = [r * np.log(r) / nu, -1 / (2 * nu * r), r]                # coefficients a, b, B
+    mean = [np.trapezoid(u * r**power, r) / np.trapezoid(r**power, r) for u in shapes]
+    a, b, _ = np.linalg.solve([[u[0] for u in shapes], [u[-1] for u in shapes], mean], [0, 0, 1])
+    got = V.solve(case, 800)[0]
+    assert got["Cf_convex"] == pytest.approx(2 * abs(a + b / ri**2), rel=1e-4)
+    assert got["Cf_concave"] == pytest.approx(2 * abs(a + b / ro**2), rel=1e-4)
+
+
+def test_the_plan_leaves_out_exactly_the_held_back_rows():
     rows = S.load_rows()
     parts = R.plan(rows)
     planned = [i for _, ids in parts for i in ids]
     left = [rows[i]["flow"] for i in rows if i not in planned]
-    assert sorted(set(left)) == ["curved_channel", "injection_suction"] and len(left) == 12
+    assert set(left) == {"injection_suction"} and len(left) == 2
     assert len(planned) == len(set(planned))
     assert sum(len(ids) for case, ids in parts if case is None) == 13
 

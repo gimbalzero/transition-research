@@ -17,6 +17,8 @@ A cp_cheng               Retau_top       exact 97.400375  computed 97.400377  er
 A rotating_channel       Retau_unstable  exact 244.94897  computed 244.94898  err 1.9e-08  PASS
 A rotating_channel       Retau_stable    exact 244.94897  computed 244.94898  err 1.9e-08  PASS
 A rotating_pipe          lambda          exact 0.00128  computed 0.0012800001  err 4.3e-08  PASS
+A curved_channel         Cf_convex       exact 0.00042868905  computed 0.00042868925  err 4.5e-07  PASS
+A curved_channel         Cf_concave      exact 0.00037506925  computed 0.00037506942  err 4.3e-07  PASS
 A compressible_channel   Cf              exact 0.0013047275  computed 0.0013047276  err 5.5e-08  PASS
 A compressible_pipe      Cf              exact 0.0024236257  computed 0.0024236254  err 1.5e-07  PASS
 A sink                   Re_theta        exact 265.98632  computed 265.98553  err 3.0e-06  PASS
@@ -41,6 +43,8 @@ B cp_cpqs                Retau_fpg       errors 2.2e-04 5.5e-05 1.4e-05  order  
 B cp_cheng               Retau_top       errors 3.5e-05 8.7e-06 2.2e-06  order  2.00  PASS
 B rotating_channel       Retau_unstable  errors 3.3e-05 8.3e-06 2.1e-06  order  1.99  PASS
 B rotating_pipe          lambda          errors 7.2e-05 1.8e-05 4.5e-06  order  2.00  PASS
+B curved_channel         Cf_convex       errors 2.5e-04 6.2e-05 1.6e-05  order  2.00  PASS
+B curved_channel         Cf_concave      errors 3.6e-04 9.0e-05 2.3e-05  order  2.00  PASS
 B compressible_channel   Cf              errors 6.6e-05 1.6e-05 4.1e-06  order  2.00  PASS
 B compressible_channel   Re_tau          errors 5.3e-05 1.3e-05 3.3e-06  order  2.00  PASS
 B compressible_pipe      Cf              errors 1.5e-04 3.8e-05 9.6e-06  order  2.00  PASS
@@ -56,8 +60,8 @@ C pipe                   lambda          turbulent  grids [200, 400]  starts dif
 C pipe_high              lambda          turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  PASS
 C open_channel           Ub_plus         turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  PASS
 C couette                Cf              turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  PASS
-C annulus                Cf_inner        turbulent  grids [200, 400]  starts differ 1.5e-13  tighter tolerance 1.1e-14  PASS
-C annulus                Cf_outer        turbulent  grids [200, 400]  starts differ 9.9e-14  tighter tolerance 8.0e-15  PASS
+C annulus                Cf_inner        turbulent  grids [200, 400]  starts differ 1.5e-13  tighter tolerance 9.7e-15  PASS
+C annulus                Cf_outer        turbulent  grids [200, 400]  starts differ 1.0e-13  tighter tolerance 7.3e-15  PASS
 C cp_kkh                 Retau_fixed     turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  PASS
 C cp_kkh                 Retau_moving    turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  PASS
 C cp_flowrate            Retau_fixed     turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 7.8e-13  PASS
@@ -92,10 +96,8 @@ D cp_cheng               Retau_top       first 364.66754  second 364.66728  diff
 D rotating_channel       Retau_unstable  first 1001.0918  second 1001.0912  diff 5.8e-07  PASS
 D rotating_channel       Retau_stable    first 1001.0918  second 1001.0912  diff 5.8e-07  PASS
 D rotating_pipe          lambda          first 0.020811403  second 0.020811378  diff 1.2e-06  PASS
-D curved_channel         Cf_convex       first 0.0047637337  second 0.0047637163  diff 3.6e-06  PASS
-D curved_channel         Cf_convex       with a + b/r^2 the second code gives 0.0048107143 (printed form minus this: -0.98%); put to the judge
-D curved_channel         Cf_concave      first 0.0060060454  second 0.0060060112  diff 5.7e-06  PASS
-D curved_channel         Cf_concave      with a + b/r^2 the second code gives 0.0059766275 (printed form minus this: +0.49%); put to the judge
+D curved_channel         Cf_convex       first 0.0048107324  second 0.0048107143  diff 3.8e-06  PASS
+D curved_channel         Cf_concave      first 0.0059766617  second 0.0059766275  diff 5.7e-06  PASS
 D compressible_channel   Cf              first 0.0073551166  second 0.0073551127  diff 5.2e-07  PASS
 D compressible_pipe      Cf              first 0.0091848124  second 0.0091848086  diff 4.1e-07  PASS
 D sink                   Re_theta        first 485.34273  second 485.34318  diff 9.4e-07  PASS
@@ -104,5 +106,5 @@ D plane_jet_src          S               first 0.11951288  second 0.11951287  di
 D round_jet_src          S               first 0.086265345  second 0.086265329  diff 1.9e-07  PASS
 D plane_wake_src         S               first 0.044158892  second 0.044158888  diff 9.1e-08  PASS
 D mixing_r03             S               first 0.059537907  second 0.059535101  diff 4.7e-05  PASS
-not checked: mixing layer has no closed-form laminar solution (B and D cover it); curved channel in A, B, C
+not checked: mixing layer has no closed-form laminar solution (B and D cover it)
 failed: 0

@@ -7,8 +7,8 @@
   D. the independent second code (validation/turbmom_b1d_v1_second.py, written without reading the first)
 
 Agreement between solutions is printed; no distance from data.  Injection/suction is not solved (held back), rough
-walls have no form.  The curved channel is solved only in D, in the form the judged page prints, and counts in no
-other part: the page's stress formula is with the judge.
+walls have no form.  The curved channel uses tau = a + b/r^2 (judge, b1d_version1_statement_gate_rev2.md) and holds
+the gap mean of the velocity at 1 (V.CURVED_BULK).
     python validation/turbmom_b1d_v1_check.py            all parts, 4 processes -> stdout
 """
 from __future__ import annotations
@@ -80,6 +80,13 @@ def exact_laminar(name):
         return {"Retau_moving": math.sqrt(abs(t1)) * 0.5 / nu, "Retau_fixed": math.sqrt(abs(t1 - G)) * 0.5 / nu}
     if f == "cp_cheng":
         return {"Retau_top": math.sqrt(6 * c["Re"] / math.sqrt(10.0))}
+    if f == "curved_channel":
+        ri, ro, nu = c["R"] - 0.5, c["R"] + 0.5, 1 / c["Re_b"]
+        lr = lambda r: r * math.log(r)
+        mean = [quad(u, ri, ro)[0] for u in (lambda r: lr(r) / nu, lambda r: -1 / (2 * nu * r), lambda r: r)]
+        rows = [[lr(r) / nu, -1 / (2 * nu * r), r] for r in (ri, ro)] + [mean]
+        a, b, _ = np.linalg.solve(np.array(rows), [0, 0, ro - ri])
+        return {"Cf_convex": 2 * abs(a + b / ri**2), "Cf_concave": 2 * abs(a + b / ro**2)}
     if f == "annulus":
         ri = c["alpha"] / (1 - c["alpha"])
         ro, nu = ri + 1, 1 / c["R_b"]
@@ -139,6 +146,8 @@ def part_a(name):
             c.update(laminar=True, utau=math.sqrt(slope), delta=2000 * K)
         else:
             exact = exact_laminar(name)
+            if name == "curved_channel":
+                c["utau"] = math.sqrt(exact["Cf_convex"] / 2)
             if name == "pipe_high":
                 c["utau"] = math.sqrt(8.0 / c["Re_b"])
         got = V.solve(c, 3200 if c["flow"] == "sink" else 1600)[0]
@@ -306,6 +315,42 @@ def manufactured(name):
         exact = ({"Retau_fixed": ret(t1), "Retau_moving": ret(t2)} if f == "cp_kkh" else {"Retau_fpg": ret(t1)}
                  if f == "cp_cpqs" else {"Retau_moving": ret(t1, 0.5), "Retau_fixed": ret(t2, 0.5)})
         return c, exact, source
+    if f == "curved_channel":
+        ri, ro, nu = c["R"] - 0.5, c["R"] + 0.5, 1 / c["Re_b"]
+        M = np.array([[1.0, ri**-2], [1.0, ro**-2]])
+
+        def parts(x):
+            a, b = np.linalg.solve(M, [x[0], -x[1]])
+            r0 = math.sqrt(-b / a)
+            tau = lambda r: a + b / r**2
+            return tau, r0, ((r0 - ri, x[0], lambda d: ri + d), (ro - r0, x[1], lambda d: ro - d))
+
+        def res(x):
+            tau, _, regs = parts(x)
+            noslip = mean = 0.0
+            for depth, tw, to_r in regs:
+                s = lambda d: rule_shear(d, tau(to_r(d)), tw, nu)
+                noslip += region_integral(lambda d: s(d) / to_r(d), depth)
+                mean -= 0.5 * region_integral(lambda d: s(d) * to_r(d), depth) / (ro - ri)
+            return [noslip, mean - 1]
+
+        got = V.solve(c, 400)[0]
+        sol = root(res, [got["Cf_convex"] / 2, got["Cf_concave"] / 2], tol=1e-13).x
+        tau, r0, _ = parts(sol)
+        # p orthogonal to 1/r (no slip) and to r (gap mean) on [ri, ro]
+        basis = [lambda r, k=k: np.cos(math.pi * k * (r - ri)) for k in (1, 2, 3)]
+        A2 = np.array([[Q_(lambda r: q(r) / r, ri, ro) for q in basis], [Q_(lambda r: q(r) * r, ri, ro) for q in basis]])
+        k = np.linalg.svd(A2)[2][-1]
+        p = lambda r: sum(kk * q(r) for kk, q in zip(k, basis))
+
+        def source(r):
+            r = np.asarray(r, float)
+            low = r <= r0
+            tw, d = np.where(low, sol[0], sol[1]), np.where(low, r - ri, ro - r)
+            S = rule_shear(d, tau(r), tw, nu) + eps * p(r)
+            return stress_of(S, nu, d, np.sqrt(tw), np.abs(tau(r)) / tw) - tau(r)
+
+        return c, {"Cf_convex": 2 * sol[0], "Cf_concave": 2 * sol[1]}, source
     if f == "annulus":
         ri = c["alpha"] / (1 - c["alpha"])
         ro, nu = ri + 1, 1 / c["R_b"]
@@ -523,24 +568,15 @@ def part_c(name):
 def part_d(name):
     import turbmom_b1d_v1_second as second
     n_free = 800
-    if name == "curved_channel":
-        c = guess(name)
-        mine = V.solve(c, 1600)[0]
-        other = second.solve_curved(800, c["Re_b"], c["R"], literal=True)
-        exact_form = second.solve_curved(800, c["Re_b"], c["R"], literal=False)
-    else:
-        c = guess(name)
-        n = n_free if c["flow"] in V.FREE else 3200 if c["flow"] == "sink" else 1600
-        mine = V.solve(c, n)[0]
-        other = second.solve(name, dict(CASES[name]), 800)
+    c = guess(name)
+    n = n_free if c["flow"] in V.FREE else 3200 if c["flow"] == "sink" else 1600
+    mine = V.solve(c, n)[0]
+    other = second.solve(name, dict(CASES[name]), 800)
     lines = []
     for q, v in other.items():
         diff = abs(mine[q] / v - 1)
         lines.append(f"D {name:22s} {q:15s} first {mine[q]:.8g}  second {v:.8g}  diff {diff:.1e}  "
                      f"{'PASS' if diff < 1e-3 else 'FAIL'}")
-        if name == "curved_channel":
-            lines.append(f"D {name:22s} {q:15s} with a + b/r^2 the second code gives {exact_form[q]:.8g} "
-                         f"(printed form minus this: {mine[q] / exact_form[q] - 1:+.2%}); put to the judge")
     return lines
 
 
@@ -561,7 +597,7 @@ def main():
     import warnings
     warnings.filterwarnings("ignore", category=RuntimeWarning)          # trial stresses outside the domain
     wall = ["channel", "pipe", "pipe_high", "open_channel", "couette", "annulus", "cp_kkh", "cp_flowrate", "cp_cpqs",
-            "cp_cheng", "rotating_channel", "rotating_pipe"]
+            "cp_cheng", "rotating_channel", "rotating_pipe", "curved_channel"]
     comp = ["compressible_channel", "compressible_pipe"]
     jets = ["plane_jet", "round_jet", "plane_wake"]
     tasks = [("a", n) for n in wall + comp + ["sink"]] + [("af", n) for n in jets]
@@ -575,7 +611,7 @@ def main():
     lines = [x for r in results for x in r]
     for x in lines:
         print(x)
-    print("not checked: mixing layer has no closed-form laminar solution (B and D cover it); curved channel in A, B, C")
+    print("not checked: mixing layer has no closed-form laminar solution (B and D cover it)")
     print(f"failed: {sum(x.endswith('FAIL') for x in lines)}")
 
 

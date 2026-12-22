@@ -25,7 +25,9 @@ KAPPA, A, P, Q, C = CONST["kappa"], CONST["A"], CONST["p"], CONST["q"], CONST["c
 DAMP_EXP = 0.5
 GAMMA, SUTH, PR_T = 1.4, 0.41, 0.9                     # SPEC section 4, supersonic flows
 NO_FORM = "no defined form"
-PENDING = {"curved_channel": "the judged page prints tau = a r + b/r^2; azimuthal momentum gives a + b/r^2"}
+# Which mean velocity of the curved channel is held at 1 (the u_b of Re_b): "gap", int u dr / (r_o - r_i), the page's
+# definition as it stands; or "r-weighted", int u r dr / int r dr.  With the judge; a change of this line is all.
+CURVED_BULK = "gap"
 END_POWER = 4                                          # grading toward the far end of a wall region (numerics only)
 N0, N_MAX = 200, 25600
 FREE_SIDE = ("Result 50 amendment 3 records other self-consistent solutions, reached from other starting edges: "
@@ -274,9 +276,8 @@ def _cp_cheng(case, n, start, tol, source, utau):
 
 
 def _annular(case, n, start, tol, source, utau):
-    """annulus: tau = -G r/2 + C/r, strain dU/dr, (r/r_w)^q.  curved channel: strain dU/dr - U/r, no radius factor,
-    and tau = a r + b/r^2 AS THE JUDGED PAGE PRINTS IT.  Azimuthal momentum gives tau = a + b/r^2: put to the judge;
-    until ruled, no curved-channel record is made (PENDING).  Unknowns: the two wall stresses."""
+    """annulus: tau = -G r/2 + C/r, strain dU/dr, (r/r_w)^q.  curved channel: tau = a + b/r^2 (azimuthal momentum
+    with dp/dtheta constant across the gap), strain dU/dr - U/r, no radius factor.  Unknowns: the two wall stresses."""
     curved = case["flow"] == "curved_channel"
     if curved:
         ri, ro, nu = case["R"] - 0.5, case["R"] + 0.5, 1.0 / case["Re_b"]
@@ -284,14 +285,14 @@ def _annular(case, n, start, tol, source, utau):
         ri = case["alpha"] / (1 - case["alpha"])
         ro, nu = ri + 1.0, 1.0 / case["R_b"]
     g = Grid(n // 2, 60.0 * nu / (utau * 0.5))
-    basis = (lambda r: (r, r**-2.0)) if curved else (lambda r: (r, 1.0 / r))
+    basis = (lambda r: (1.0, r**-2.0)) if curved else (lambda r: (r, 1.0 / r))
     M = np.array([basis(ri), basis(ro)])
 
     def profile(x, nut=None):
         ti, to = np.exp(x)
         a, b = np.linalg.solve(M, [ti, -to])
-        r0 = (-b / a) ** (1.0 / 3.0) if curved else math.sqrt(-b / a)
-        tau = lambda r: a * r + b * (r**-2.0 if curved else 1.0 / r)
+        r0 = math.sqrt(-b / a)                                       # the zero of either form
+        tau = (lambda r: a + b / r**2) if curved else (lambda r: a * r + b / r)
         out = []
         for depth, tw, to_r, rw in ((r0 - ri, ti, lambda d: ri + d, ri), (ro - r0, to, lambda d: ro - d, ro)):
             d, S, nt = region_shear(g, depth, lambda d, to_r=to_r: tau(to_r(d)), tw, nu,
@@ -304,7 +305,12 @@ def _annular(case, n, start, tol, source, utau):
         parts = profile(x, nut)
         if curved:
             noslip = sum(g.integral(S / r, depth) for depth, r, S, _ in parts)
-            mean = -0.5 * sum(g.integral(S * r, depth) for depth, r, S, _ in parts) / (ro - ri)
+            if CURVED_BULK == "gap":                                  # by parts: u = r int S/r, u = 0 at both walls
+                mean = -0.5 * sum(g.integral(S * r, depth) for depth, r, S, _ in parts) / (ro - ri)
+            elif CURVED_BULK == "r-weighted":
+                mean = -sum(g.integral(S * r**2, depth) for depth, r, S, _ in parts) / 3.0 / (0.5 * (ro**2 - ri**2))
+            else:
+                raise ValueError(CURVED_BULK)
         else:
             noslip = sum(g.integral(S, depth) for depth, r, S, _ in parts)
             mean = -sum(g.integral(S * r**2, depth) for depth, r, S, _ in parts) / (ro**2 - ri**2)
@@ -810,8 +816,6 @@ def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0):
 
 def records(case, quantities, limits, **kw):
     """{quantity: {"starts": [start 1, start 2]}} for one case."""
-    if case["flow"] in PENDING:
-        raise NotRun(f"waiting for the judge: {PENDING[case['flow']]}")
     a = _start_record(case, 1, quantities, limits, **kw)
     b = _start_record(case, 2, quantities, limits, **kw)
     return {q: {"starts": [a[q], b[q]]} for q in quantities}

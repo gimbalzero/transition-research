@@ -6,8 +6,8 @@
 
 Not to be run before the three reference columns are in and judged (SPEC section 9).  `run` solves benchmark rows and
 needs --run-rows.  One part is one case; its record is written whole, and a part with a record is not solved again.
-Rough walls are recorded as "cannot run".  Not written at all: injection/suction (held back for the final check) and
-the curved channel while the page's stress formula is with the judge (turbmom.b1d_v1.PENDING).  Nothing is compared
+Rough walls are recorded as "cannot run".  Not written at all: injection/suction (held back for the final check).
+The curved channel's bulk velocity is the setting turbmom.b1d_v1.CURVED_BULK, which is with the judge.  Nothing is compared
 with a centre or a band: a row's centre enters the starting friction velocity and the step-2 limit, its band the limit.
 """
 from __future__ import annotations
@@ -112,7 +112,7 @@ def plan(rows):
     for rid, row in rows.items():
         if row["family"] == "F5":
             out.append((None, [rid]))
-        elif row["flow"] == "injection_suction" or row["flow"] in V.PENDING:
+        elif row["flow"] == "injection_suction":
             continue
         else:
             case = case_of(row)

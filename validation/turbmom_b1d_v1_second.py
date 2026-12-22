@@ -13,8 +13,8 @@ Methods
 - Sink flow and mixing layer: Gauss collocation (order 4) with sparse Newton.
 
 `solve(name, case, n)`: n is the number of intervals. The curved channel uses the exact total stress
-tau = a + b/r^2 (the statement prints a r + b/r^2, which does not satisfy the azimuthal momentum
-equation); solve_curved(..., literal=True) gives the printed form for comparison.
+tau = a + b/r^2 (the statement first printed a r + b/r^2, which does not satisfy the azimuthal momentum
+equation, and has been corrected); solve_curved(..., literal=True) gives that first form for comparison.
 """
 import json
 import os
@@ -677,5 +677,5 @@ if __name__ == "__main__":
             print(f"{name:22s} {key:15s} n=800 {a[key]:.9g}  n=1600 {b[key]:.9g}  "
                   f"diff {100 * abs(a[key] / b[key] - 1):.2e}%", flush=True)
     lit = solve_curved(1600, cases["curved_channel"]["Re_b"], cases["curved_channel"]["R"], literal=True)
-    print("curved_channel, tau = a r + b/r^2 as printed (not exact), n=1600:",
+    print("curved_channel, tau = a r + b/r^2 as first printed (not exact), n=1600:",
           {k: float(f"{v:.9g}") for k, v in lit.items()})
