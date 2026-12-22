@@ -35,3 +35,7 @@ R600 k_s -15%                        -0.316 -0.163
 R600 k_s+ in the rough wall's u_tau  -0.034 -0.018
 R600 smooth intercept in the law -0.3-0.212 -0.109
 R600 smooth intercept in the law +0.3+0.228 +0.119
+
+Blind prediction P90r: Delta U+ on the random surface, sand law
+R400: 0.28 +- 0.24, band 0.03 to 0.52  (k_s +-15% 0.19, smooth intercept +-0.3 0.14, zero plane +-2 wall units 0.07, height read (y+ 30-60, 0.2-0.5 h) 0.01, k_s+ by the rough wall's u_tau 0.01)
+R600: 0.95 +- 0.40, band 0.55 to 1.35  (k_s +-15% 0.32, smooth intercept +-0.3 0.23, zero plane +-2 wall units 0.05, height read (y+ 30-60, 0.2-0.5 h) 0.05, k_s+ by the rough wall's u_tau 0.03)

@@ -39,9 +39,10 @@ def cube(name, law, factor=1.0):
     return R.roughness_function(dict(flow="rough_channel", Re_tau=Re, ks=factor * k / Re), N, law=law)
 
 
-def one_rough_wall(name, law, factor=1.0, n=N, ks_unit="average", B=None):
+def one_rough_wall(name, law, factor=1.0, n=N, ks_unit="average", heights=(50.0, 0.3), plane=0.0):
     """(Delta U+ by the rough wall's u_tau, bulk deficit by the average u_tau, tau_rough/tau_smooth-wall).
-    Delta U+: smooth channel at Re_tau (average) minus the rough side at equal y+, mean over y+ 50 to 0.3 Re_tau."""
+    Delta U+: smooth channel at Re_tau (average) minus the rough side at equal y+, mean over
+    heights = (y+, fraction of Re_tau).  plane: error of the rough wall's zero plane in wall units."""
     Re, k = RANDOM[name]
     ks = factor * k / Re
     for _ in range(1 if ks_unit == "average" else 12):
@@ -54,8 +55,8 @@ def one_rough_wall(name, law, factor=1.0, n=N, ks_unit="average", B=None):
     rough = g.cumulative(S, t1) / ut
     ds, Ss, _ = V.region_shear(g, 1.0, lambda d: 1 - d, 1.0, nu)
     smooth = g.cumulative(Ss, 1.0)
-    yp = np.linspace(50.0, 0.3 * Re, 400)
-    dU = float(np.mean(np.interp(yp, ds / nu, smooth) - np.interp(yp, d * ut / nu, rough)))
+    yp = np.linspace(heights[0], heights[1] * Re, 400)
+    dU = float(np.mean(np.interp(yp, ds / nu, smooth) - np.interp(yp + plane, d * ut / nu, rough)))
     return dU, g.integral(Ss * (1 - ds), 1.0) - r["Ub"], r["tau_ratio"]
 
 
@@ -80,3 +81,17 @@ if __name__ == "__main__":
         for dB in (-0.3, 0.3):                          # the smooth intercept in the law's onset
             v = one_rough_wall(c, lambda k, B, dB=dB: R.sand(k, B + dB))
             print(f"{c} {'smooth intercept in the law %+.1f' % dB:32s}{v[0] - base[0]:+.3f} {v[1] - base[1]:+.3f}")
+    print("\nBlind prediction P90r: Delta U+ on the random surface, sand law")
+    for c in RANDOM:
+        base = one_rough_wall(c, R.sand)[0]
+        half = lambda *runs: max(abs(r[0] - base) for r in runs)
+        parts = {
+            "k_s +-15%": half(*(one_rough_wall(c, R.sand, factor=f) for f in (0.85, 1.15))),
+            "smooth intercept +-0.3": half(*(one_rough_wall(c, lambda k, B, dB=dB: R.sand(k, B + dB)) for dB in (-0.3, 0.3))),
+            "zero plane +-2 wall units": half(*(one_rough_wall(c, R.sand, plane=p) for p in (-2.0, 2.0))),
+            "height read (y+ 30-60, 0.2-0.5 h)": half(one_rough_wall(c, R.sand, heights=(30.0, 60.0 / RANDOM[c][0])),
+                                                      one_rough_wall(c, R.sand, heights=(0.2 * RANDOM[c][0], 0.5))),
+            "k_s+ by the rough wall's u_tau": half(one_rough_wall(c, R.sand, ks_unit="rough"))}
+        total = math.sqrt(sum(v * v for v in parts.values()))
+        print(f"{c}: {base:.2f} +- {total:.2f}, band {base - total:.2f} to {base + total:.2f}  ("
+              + ", ".join(f"{k} {v:.2f}" for k, v in parts.items()) + ")")
