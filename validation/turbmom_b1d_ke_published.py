@@ -5,7 +5,7 @@
    (full width, mean velocity) is 10009, 10653, 10832, 10878 on 26, 51, 101, 201 nodes and 10889 on 401 nodes.  Their grid
    is not ours, so only the limit is compared.  Re_b = 2 Re_tau U_b+.
 2. On the verification cases in r: E with the normal second derivative (the model, baseline_ke.md section 3) against all
-   second derivatives, 800 intervals.
+   second derivatives, 1600 intervals.
 """
 import numpy as np
 
@@ -36,13 +36,16 @@ def main():
     limit = u[-1] + (u[-1] - u[-2]) / 3
     print(f"channel Re_tau 300  limit (second order) Ub+ {limit:.6f}  Re_b {600 * limit:.1f}")
     print(f"Hunsaker et al. 401 nodes Re_b 10889: difference of ours at the limit {100 * (600 * limit / 10889 - 1):+.3f} %")
-    for name in ("pipe", "pipe_high", "annulus", "rotating_pipe", "curved_channel", "compressible_pipe"):
-        case = CASES[name]
+    small = {"annulus 0.05": dict(flow="annulus", alpha=0.05, R_b=5000, utau=0.06),
+             "annulus 0.12": dict(flow="annulus", alpha=0.12, R_b=8000, utau=0.06)}       # the judge's off-row cases
+    for name in ("pipe", "pipe_high", "annulus", "annulus 0.05", "annulus 0.12", "rotating_pipe", "curved_channel",
+                 "compressible_pipe"):
+        case = small.get(name) or CASES[name]
         not_a_row(case)
-        a = sequence(case, (200, 400, 800))[-1]
+        a = sequence(case, (200, 400, 800, 1600))[-1]
         b1d_ke.KEProblem.e_form = "tensor"
         try:
-            b = sequence(case, (200, 400, 800))[-1]
+            b = sequence(case, (200, 400, 800, 1600))[-1]
         finally:
             b1d_ke.KEProblem.e_form = "normal"
         for q in a:

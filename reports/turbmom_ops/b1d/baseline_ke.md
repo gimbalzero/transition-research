@@ -39,8 +39,8 @@ No limiter on `P`, no floor on `mu_t`, no realisability bound: none is part of t
 
 | Item | Variants | Chosen, and why |
 |---|---|---|
-| `C1` | 1.44 (HPS, attributed to Launder & Sharma; OF) · 1.45 (NASA eq. 3.5) · 1.55 is Jones & Launder 1972, another model | **1.44**: two of three, one of them quoting the paper itself |
-| `E` | normal second derivative of the wall-parallel velocity (NASA eq. 3.7, HPS eq. 56) · all second derivatives, `|grad grad U|^2` (OF) | **normal derivative**: what both written sources give. In planar flow the two are identical. In `r` they differ by terms like `(u'/r)^2`; `b1d_ke.py` carries the second as an option (`e_form="tensor"`), used for no result here but the off-row size in section 7 |
+| `C1` | 1.44 (HPS, attributed to Launder & Sharma; OF; NASA's own table of free-shear constants, p. 84) · 1.45 (NASA eq. 3.5, p. 10) · 1.55 is Jones & Launder 1972, another model | **1.44**: every source but that one equation, and one of them quotes the paper itself |
+| `E` | normal second derivative of the wall-parallel velocity (NASA eq. 3.7, HPS eq. 56) · all second derivatives, `|grad grad U|^2` (OF) | **normal derivative**: what both written sources give, fixed at commit 29ff402 before any solve. In planar flow the two are identical. In `r` they differ by terms like `(u'/r)^2`, and **the difference is not small on thin inner cylinders** (section 7). The judge ruled (2026-12-22, at 456ed33c) that the chosen form stays and that the tensor form's value is printed beside every row solved in `r`, never scored: `b1d_ke.py` `e_form="tensor"`, `tools/b1d_ke_rows.py` field `e_tensor` |
 | `E` for swirl or curved flow | the sources say "velocity parallel to the wall" and no more | `(u'')^2 + (w'')^2`, `u` axial and `w` azimuthal, `w` relative to the walls. It vanishes for solid-body rotation |
 | `D` | written as `2 nu (d sqrt(k)/dy)^2` or in expanded forms (HPS): equal | as above |
 | wall condition | `k = eps = 0` (NASA, HPS eq. 59, the original) · `k = dk/dn = 0` with no condition on `eps` (HPS's proposal) | **`k = eps = 0`**: the model as published. HPS show the two have the same continuous solution |
@@ -110,7 +110,10 @@ rough, 6 transitional) are **"cannot run"**, which SPEC section 5 counts as a fa
 
 Starts as SPEC section 4 step 4 (`nu_t = min(0.41 u_tau d, 0.09 u_tau L)` and ten times that; `k = u_tau^2/0.3` where
 that `nu_t` exceeds `nu`, falling as `d^2` to the wall), with `eps = Cmu k^2/nu_t` in place of `omega = k/nu_t`.
-The size of the `E` form in `r` is measured off-row and printed in `validation/turbmom_b1d_ke_published.log`.
+**Size of the choice of `E` in `r`** (off-row, `validation/turbmom_b1d_ke_published.log`, tensor against normal-derivative
+form): inner-wall C_f of an annulus -5.5 % at radius ratio 0.05 (R_b 5000) and -0.92 % at 0.12 (R_b 8000), outer wall
+-0.1 % and -0.06 %; at ratio 0.3 -0.15 %; supersonic pipe C_f -0.30 %; pipe, rotating pipe and curved channel 0.03 % or
+less. These exceed some row bands, so a row near its limit can depend on it.
 
 ## 8. Known failures reported in the literature
 
@@ -148,3 +151,24 @@ None was chosen by distance from a target; no scored row has been solved. Code: 
 | sink flow: `k` decays to 1e-12 U_e^2: `k` equation `- 2 f (k - 1e-12)` | without it `k` and `eps` run to zero together and no relative change settles. **New for this model** | changes the equations; size in the same log |
 
 Free shear: no change of equations. `eps` is held in the slot the frozen code uses for `omega`.
+
+## 11. Laminar check, calibration labels, the runner
+
+**Laminar exact solutions (SPEC section 8 check 1) are inherited.** The subclass adds no term to momentum or energy:
+their residual, wall stresses, constraints and outputs are the frozen methods, and the model enters only through `mu_t`.
+With `mu_t = 0` the discrete momentum equations are those of the frozen laminar solve, node for node
+(`tests/test_b1d_ke.py`), so `validation/turbmom_b1d_solver_laminar.log` applies. The free-shear extension likewise keeps
+the frozen momentum and continuity.
+
+**Calibration labels.** No constant or function of this model was fitted here. What its authors fitted it on was **not
+read** (the primary paper was not obtained), so every label is *unverified*. From general knowledge of the family: `C2`
+from decaying grid turbulence; `Cmu`, `C1`, `se` from the log layer and free shear flows; `fmu`, `f2` and `E` from
+low-Reynolds-number pipe and boundary-layer data, with relaminarising accelerated layers (sink flow among them) as the
+application the family was built for (Jones & Launder 1972, 1973). So F7, F8 and the low-Reynolds-number rows of F1 may
+not be unseen tests of this column, and it says so wherever it is printed.
+
+**Runner.** `tools/b1d_ke_rows.py`, with its own record folder (`ke_records/`) and run list (`ke_runs.jsonl`). A scored
+row is solved only with the launch permission of the reference runner naming the model `ke`. It stores, beside each value:
+the tensor-`E` value for rows in `r`; for sink rows the accepted ambient level and, from six tenfold reductions on (where
+`k` outside is below the k floor of section 10), the floor test there. No script publishes these records yet: the frozen
+adapter and publisher know the three reference models.

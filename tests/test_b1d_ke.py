@@ -37,3 +37,17 @@ def test_manufactured_solution_is_second_order():
     assert coarse[0] and fine[0]
     for v in fine[1]:
         assert np.log2(coarse[1][v] / fine[1][v]) > 1.8, (name, v)
+
+
+def test_momentum_without_eddy_viscosity_is_the_frozen_laminar_one():
+    """baseline_ke.md section 11: why the frozen laminar check is inherited."""
+    for case in (dict(flow="channel", Re_tau=300), dict(flow="annulus", alpha=0.3, R_b=8000),
+                 dict(flow="curved_channel", Re_b=30000, R=5.0)):
+        su = b1d.setup(case)
+        lam, ke = b1d.Problem(su, "lam", 40), b1d.Problem(su, "ke", 40)
+        fields, g = ke.start(1.0)
+        ke.eddy = lambda F, rho, mu, S, W: (np.zeros(ke.n), {})
+        mean = {name: fields[name] for name in lam.names}
+        a, b = lam.residual(mean, dict(g)), ke.residual(fields, dict(g))
+        for j, name in enumerate(lam.names):
+            assert np.array_equal(a[:, j], b[:, ke.names.index(name)]), (case["flow"], name)
