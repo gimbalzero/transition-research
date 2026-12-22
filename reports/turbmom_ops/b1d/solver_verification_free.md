@@ -270,3 +270,24 @@ this is the cause is not tested.
 Jets and wakes were **not evaluated**: the script's own check that its terms add up to the solver's residual stopped on
 the momentum balance (1.5e-7 against 1e-9; its scale leaves out the face fluxes). Nothing was changed.
 
+### 9c. k-omega, all four flows with an accepted solve: **measure (1) fails** (`..._residual_detail.py` and its log)
+
+(2) is at most 2.9e-6 and (3) at most 2.1e-6 on every accepted solve: those two pass. (1), limit 1e-4, fails as follows
+(both starts run; momentum equation in every case). "Edge" is the distance at which the velocity is within 1 % of its
+free value; "terms" is the size of the momentum terms at the worst node over their largest value in the layer.
+
+| flow | failing solves per start | where the worst node sits | terms there | worst (1) on 400 / 800 / 1600 / 3200 |
+|---|---|---|---|---|
+| mixing r = 0.3 | 4 of 12 | 0.9 to 1.6 edges | 6e-6 to 8e-5 | pass / 2e-3 / 4.7e-2 / 2.9e-3 |
+| plane jet | 4 of 11 | 2.0 to 2.9 edges | 5e-24 to 7e-7 | 1.7e-2 / 6e-4 / 2e-3 / 2.3e-4 |
+| round jet | 1 of 12 (start 1), 0 (start 2) | 5.3 edges, one node | 8e-29 | pass / 1.1e-4 / pass / pass |
+| plane wake | 7 and 8 of 12 | 1.5 to 2.7 edges | 2e-23 to 3e-6 | 7.9e-3 / 6.6e-3 / 5.7e-3 / 7.4e-3 |
+
+- **It does not fall steadily with the grid.** In the plane wake it stays near 6e-3 to 7e-3 and the number of nodes
+  above the limit grows from 38 (800) to 99 (3200). In the mixing layer and plane jet it goes up and down.
+- A tighter tolerance on the same grid lowers it, not always below the limit (mixing 4.7e-2 to 1.3e-3, plane wake 5.7e-3
+  to 1.1e-3, plane jet at 800 6e-4 to 9e-6).
+- The failing solves include grids of accepted pairs. Why the momentum balance is left there is not established; that the
+  tolerance-level stop causes it is a reading of the second point, not tested.
+- **Round wake** (unscored): no accepted k-omega solve, so nothing to evaluate.
+
