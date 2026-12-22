@@ -15,7 +15,7 @@ Last rewritten 2026-12-22.
 - **First scored run** (S-A and k-ω on the wall flows): rules, tick list, accepted limits and the accident of 2026-12-22 (some of these rows
   solved before launch, unseen) in [launch1.md](b1d/launch1.md). The row runner is frozen with limits at 3527e1b, branch `claude/b1d-row-runner`: its tool files must not
   change before SST and free shear are scored. **Done 2026-12-22** ([run1](b1d/run1/README.md), run 34559957053a): S-A 22 of 114, k-ω 20 of 114;
-  audit upheld with limits. Open: the comparison with the accidental run (judge), and the Corenflos Couette-type target, which contradicts the
+  audit upheld with limits. The accidental run agrees exactly. Open: the Corenflos Couette-type target, which contradicts the
   Couette rows (changing a target or limit is the owner's decision). Next: SST on the wall flows, then free shear.
 - **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
   limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); two adapter faults are being fixed. Not merged: CI on

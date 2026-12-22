@@ -1,7 +1,8 @@
 # Scored run 1: S-A and k-ω 2006 on the wall flows (2026-12-22)
 
 **Judge's audit: upheld with limits** ([report](../../judge/b1d_run1_audit.md)); 22 rows re-solved, identical. Still open before it counts as
-audited: the Corenflos target (below) and the comparison with the accidental run. Quote [scores.md](scores.md) together with this page.
+audited: the Corenflos target (below). The accidental run agrees with this one exactly in all 24 finished parts (1080 numbers, 0 differences;
+[report](../../judge/b1d_accidental_comparison.md)); that is the same code, so no independent check. Quote [scores.md](scores.md) together with this page.
 
 ## State with the scores
 
