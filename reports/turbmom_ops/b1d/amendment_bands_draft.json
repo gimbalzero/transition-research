@@ -10,12 +10,14 @@
    {
     "source": "Bernardini, Pirozzoli & Orlandi 2014",
     "difference": 0.008227735359291445,
-    "uncertainty": 0.00030369460826204113
+    "error": 0.00030369460826204113,
+    "counts": true
    },
    {
     "source": "Lee & Moser 2015",
     "difference": 0.0023132195406303387,
-    "uncertainty": 8.884864020333132e-05
+    "error": 0.00011899998392214363,
+    "counts": true
    }
   ],
   "largest": "Bernardini, Pirozzoli & Orlandi 2014",
@@ -32,12 +34,14 @@
    {
     "source": "Bernardini, Pirozzoli & Orlandi 2014",
     "difference": 0.009394999720842921,
-    "uncertainty": 8.6269193820019e-05
+    "error": 8.6269193820019e-05,
+    "counts": true
    },
    {
     "source": "Lee & Moser 2015",
-    "difference": 0.0007563498657111366,
-    "uncertainty": 2.3657689582040135e-05
+    "difference": 0.0007543059172126947,
+    "error": 0.000709923566396086,
+    "counts": true
    }
   ],
   "largest": "Bernardini, Pirozzoli & Orlandi 2014",
@@ -46,23 +50,25 @@
  {
   "row_id": "channel.Ub.Re934",
   "old": 0.005,
-  "new": 0.009400512821377199,
-  "set_by": "b",
-  "below_floor_if_allowed": 0.009400512821377199,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
   "stress_route": null,
   "interpolated": [
    {
     "source": "Bernardini, Pirozzoli & Orlandi 2014",
     "difference": 0.009400512821377199,
-    "uncertainty": 0.0002518124197682759
+    "error": 0.0052794625700482625,
+    "counts": false
    },
    {
     "source": "Lee & Moser 2015",
-    "difference": 0.0006770879768788319,
-    "uncertainty": 0.0011714739536605638
+    "difference": 0.0008497183175791412,
+    "error": 0.0055056694994067715,
+    "counts": false
    }
   ],
-  "largest": "Bernardini, Pirozzoli & Orlandi 2014",
+  "largest": null,
   "absolute": false
  },
  {
@@ -76,7 +82,14 @@
    {
     "source": "Bernardini, Pirozzoli & Orlandi 2014",
     "difference": 0.009964705936289299,
-    "uncertainty": 3.2604066295113615e-07
+    "error": 3.2604066295113615e-07,
+    "counts": true
+   },
+   {
+    "source": "Lee & Moser 2015",
+    "difference": 0.0027375004658995693,
+    "error": 2.573960190494162e-05,
+    "counts": true
    }
   ],
   "largest": "Bernardini, Pirozzoli & Orlandi 2014",
@@ -89,42 +102,57 @@
   "set_by": "b",
   "below_floor_if_allowed": 0.007922880523712929,
   "stress_route": null,
-  "interpolated": [],
-  "largest": null,
+  "interpolated": [
+   {
+    "source": "Lee & Moser 2015",
+    "difference": 0.002505819459540357,
+    "error": 0.0008369946052537523,
+    "counts": true
+   }
+  ],
+  "largest": "Lee & Moser 2015",
   "absolute": false
  },
  {
   "row_id": "pipe.Ub.Re496",
   "old": 0.005,
-  "new": 0.005,
-  "set_by": "floor",
-  "below_floor_if_allowed": 0.004622950035272671,
+  "new": 0.0073907723922603625,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.0073907723922603625,
   "stress_route": null,
   "interpolated": [
    {
+    "source": "El Khoury et al. 2013",
+    "difference": 0.0073907723922603625,
+    "error": 0.00023434452481644995,
+    "counts": true
+   },
+   {
     "source": "Yao et al. 2023",
     "difference": 0.004622950035272671,
-    "uncertainty": 0.0008518881183410569
+    "error": 0.0008518881183410569,
+    "counts": true
    }
   ],
-  "largest": "Yao et al. 2023",
+  "largest": "El Khoury et al. 2013",
   "absolute": false
  },
  {
   "row_id": "pipe.Ub.Re1132",
   "old": 0.00858143607705768,
-  "new": 0.009519854380270502,
+  "new": 0.00858143607705768,
   "set_by": "b",
-  "below_floor_if_allowed": 0.009519854380270502,
+  "below_floor_if_allowed": 0.00858143607705768,
   "stress_route": null,
   "interpolated": [
    {
     "source": "Yao et al. 2023",
     "difference": 0.009519854380270502,
-    "uncertainty": 0.00019799709489496653
+    "error": 0.012859193333307702,
+    "counts": false
    }
   ],
-  "largest": "Yao et al. 2023",
+  "largest": null,
   "absolute": false
  },
  {
@@ -138,12 +166,14 @@
    {
     "source": "Yao et al. 2023",
     "difference": 0.008963852511905289,
-    "uncertainty": 1.6352723613071398e-05
+    "error": 0.0005741951932914114,
+    "counts": true
    },
    {
     "source": "McKeon et al. 2004 Superpipe",
     "difference": 0.01598887666821607,
-    "uncertainty": 0.000989760620358174
+    "error": 0.006743006529646781,
+    "counts": true
    }
   ],
   "largest": "McKeon et al. 2004 Superpipe",
@@ -152,23 +182,25 @@
  {
   "row_id": "pipe.Ub.Re3027",
   "old": 0.005,
-  "new": 0.01873867981977998,
-  "set_by": "b",
-  "below_floor_if_allowed": 0.01873867981977998,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
   "stress_route": null,
   "interpolated": [
    {
     "source": "Yao et al. 2023",
     "difference": 0.007831181765286214,
-    "uncertainty": 0.00091591262121198
+    "error": 0.014340505415419615,
+    "counts": false
    },
    {
     "source": "McKeon et al. 2004 Superpipe",
     "difference": 0.01873867981977998,
-    "uncertainty": 0.00078373195060201
+    "error": 0.0051619638995221125,
+    "counts": false
    }
   ],
-  "largest": "McKeon et al. 2004 Superpipe",
+  "largest": null,
   "absolute": false
  },
  {
@@ -182,12 +214,14 @@
    {
     "source": "McKeon et al. 2004 Superpipe",
     "difference": 0.019809829530893924,
-    "uncertainty": 0.0007340286206110185
+    "error": 0.004505064109287681,
+    "counts": true
    },
    {
     "source": "Furuichi et al. 2015 fit",
     "difference": 0.008330794952537829,
-    "uncertainty": 0.0
+    "error": 0.0,
+    "counts": true
    }
   ],
   "largest": "McKeon et al. 2004 Superpipe",
@@ -204,12 +238,14 @@
    {
     "source": "McKeon et al. 2004 Superpipe",
     "difference": 0.01920205805515354,
-    "uncertainty": 0.0005417253269662138
+    "error": 0.0005417253269662138,
+    "counts": true
    },
    {
     "source": "Furuichi et al. 2015 fit",
     "difference": 0.0031743264705419937,
-    "uncertainty": 0.0
+    "error": 0.0,
+    "counts": true
    }
   ],
   "largest": "McKeon et al. 2004 Superpipe",
@@ -226,12 +262,14 @@
    {
     "source": "Yao et al. 2023",
     "difference": 0.011002651983758951,
-    "uncertainty": 0.0005217704192412043
+    "error": 0.0005217704192412043,
+    "counts": true
    },
    {
     "source": "Pirozzoli 2024",
     "difference": 0.028823263196737805,
-    "uncertainty": 0.0007811008799537785
+    "error": 0.0007811008799537785,
+    "counts": true
    }
   ],
   "largest": "Pirozzoli 2024",
@@ -248,17 +286,20 @@
    {
     "source": "Yao et al. 2023",
     "difference": 0.013192787108959957,
-    "uncertainty": 0.00016318431829029088
+    "error": 0.0045917213913506125,
+    "counts": true
    },
    {
     "source": "Pirozzoli 2024",
     "difference": 0.03113520087814463,
-    "uncertainty": 0.0007245006026470712
+    "error": 0.021275533309970358,
+    "counts": true
    },
    {
     "source": "Furuichi et al. 2015 fit",
     "difference": 0.014177182642168901,
-    "uncertainty": 0.0
+    "error": 0.0,
+    "counts": true
    }
   ],
   "largest": "Pirozzoli 2024",
@@ -275,12 +316,14 @@
    {
     "source": "Pirozzoli 2024",
     "difference": 0.03963176017107728,
-    "uncertainty": 0.0004951916976143511
+    "error": 0.008504412153096243,
+    "counts": true
    },
    {
     "source": "Furuichi et al. 2015 fit",
     "difference": 0.03178377417803353,
-    "uncertainty": 0.0
+    "error": 0.0,
+    "counts": true
    }
   ],
   "largest": "Pirozzoli 2024",
@@ -297,7 +340,8 @@
    {
     "source": "Furuichi et al. 2015 fit",
     "difference": 0.038848399237555065,
-    "uncertainty": 0.0
+    "error": 0.0,
+    "counts": true
    }
   ],
   "largest": "Furuichi et al. 2015 fit",
@@ -314,7 +358,8 @@
    {
     "source": "Furuichi et al. 2015 fit",
     "difference": 0.05491615417998148,
-    "uncertainty": 0.0
+    "error": 0.0,
+    "counts": true
    }
   ],
   "largest": "Furuichi et al. 2015 fit",
@@ -331,7 +376,8 @@
    {
     "source": "Furuichi et al. 2015 fit",
     "difference": 0.054957332424817006,
-    "uncertainty": 0.0
+    "error": 0.0,
+    "counts": true
    }
   ],
   "largest": "Furuichi et al. 2015 fit",
@@ -359,7 +405,8 @@
    {
     "source": "Yao, Chen & Hussain 2022",
     "difference": 0.011744631821907603,
-    "uncertainty": 3.238082863416907e-08
+    "error": 6.619143901418011e-07,
+    "counts": true
    }
   ],
   "largest": "Yao, Chen & Hussain 2022",
@@ -376,7 +423,8 @@
    {
     "source": "Yao, Chen & Hussain 2022",
     "difference": 0.009504841060766302,
-    "uncertainty": 6.136549364305089e-08
+    "error": 2.134157554029439e-06,
+    "counts": true
    }
   ],
   "largest": "Yao, Chen & Hussain 2022",
@@ -440,52 +488,55 @@
  {
   "row_id": "annulus_axial.Cf_i.alpha0.111",
   "old": 0.01,
-  "new": 0.09174754685016968,
-  "set_by": "b",
-  "below_floor_if_allowed": 0.09174754685016968,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
   "stress_route": null,
   "interpolated": [
    {
-    "source": "Wang, Zhang & Zhao 2026 (in alpha, ln R_b)",
+    "source": "Wang, Zhang & Zhao 2026",
     "difference": 0.09174754685016968,
-    "uncertainty": 0.011931299463243292
+    "error": 0.04035009968793351,
+    "counts": false
    }
   ],
-  "largest": "Wang, Zhang & Zhao 2026 (in alpha, ln R_b)",
+  "largest": null,
   "absolute": false
  },
  {
   "row_id": "annulus_axial.Cf_i.alpha0.2",
   "old": 0.01,
-  "new": 0.16212361793405441,
-  "set_by": "b",
-  "below_floor_if_allowed": 0.16212361793405441,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
   "stress_route": null,
   "interpolated": [
    {
-    "source": "Wang, Zhang & Zhao 2026 (in alpha, ln R_b)",
+    "source": "Wang, Zhang & Zhao 2026",
     "difference": 0.16212361793405441,
-    "uncertainty": 0.06544055475226232
+    "error": 0.11214427498919073,
+    "counts": false
    }
   ],
-  "largest": "Wang, Zhang & Zhao 2026 (in alpha, ln R_b)",
+  "largest": null,
   "absolute": false
  },
  {
   "row_id": "annulus_axial.Cf_i.alpha0.5",
   "old": 0.01,
-  "new": 0.04716843429331382,
-  "set_by": "b",
-  "below_floor_if_allowed": 0.04716843429331382,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
   "stress_route": null,
   "interpolated": [
    {
-    "source": "Wang, Zhang & Zhao 2026 (in alpha, ln R_b)",
+    "source": "Wang, Zhang & Zhao 2026",
     "difference": 0.04716843429331382,
-    "uncertainty": 0.012965444240321016
+    "error": 0.029857468661198337,
+    "counts": false
    }
   ],
-  "largest": "Wang, Zhang & Zhao 2026 (in alpha, ln R_b)",
+  "largest": null,
   "absolute": false
  },
  {
@@ -530,29 +581,31 @@
   "stress_route": null,
   "interpolated": [
    {
-    "source": "Wang, Zhang & Zhao 2026 (in alpha, ln R_b)",
+    "source": "Wang, Zhang & Zhao 2026",
     "difference": 0.04966143274541214,
-    "uncertainty": 0.0010456304574299102
+    "error": 0.002541507172280317,
+    "counts": true
    }
   ],
-  "largest": "Wang, Zhang & Zhao 2026 (in alpha, ln R_b)",
+  "largest": "Wang, Zhang & Zhao 2026",
   "absolute": false
  },
  {
   "row_id": "annulus_axial.Cf_o.alpha0.2",
   "old": 0.01,
-  "new": 0.028598029782418034,
-  "set_by": "b",
-  "below_floor_if_allowed": 0.028598029782418034,
+  "new": 0.01,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.01,
   "stress_route": null,
   "interpolated": [
    {
-    "source": "Wang, Zhang & Zhao 2026 (in alpha, ln R_b)",
+    "source": "Wang, Zhang & Zhao 2026",
     "difference": 0.028598029782418034,
-    "uncertainty": 0.004911717679364715
+    "error": 0.014375040185173315,
+    "counts": false
    }
   ],
-  "largest": "Wang, Zhang & Zhao 2026 (in alpha, ln R_b)",
+  "largest": null,
   "absolute": false
  },
  {
@@ -564,12 +617,13 @@
   "stress_route": null,
   "interpolated": [
    {
-    "source": "Wang, Zhang & Zhao 2026 (in alpha, ln R_b)",
+    "source": "Wang, Zhang & Zhao 2026",
     "difference": 0.009065178100703512,
-    "uncertainty": 0.0039980733223629675
+    "error": 0.0047096240260390545,
+    "counts": true
    }
   ],
-  "largest": "Wang, Zhang & Zhao 2026 (in alpha, ln R_b)",
+  "largest": "Wang, Zhang & Zhao 2026",
   "absolute": false
  },
  {
@@ -616,7 +670,8 @@
    {
     "source": "Pirozzoli et al. 2014",
     "difference": 0.007957101986260115,
-    "uncertainty": 0.0003210487515774319
+    "error": 0.0003210487515774319,
+    "counts": true
    }
   ],
   "largest": "Pirozzoli et al. 2014",
@@ -779,18 +834,12 @@
  {
   "row_id": "cp_cpqs.Retau_fpg.C3000a",
   "old": 0.005,
-  "new": 0.009246534877139629,
-  "set_by": "b",
-  "below_floor_if_allowed": 0.009246534877139629,
+  "new": 0.005,
+  "set_by": "floor",
+  "below_floor_if_allowed": 0.005,
   "stress_route": null,
-  "interpolated": [
-   {
-    "source": "Cheng et al. 2023 (DNS cases)",
-    "difference": 0.009246534877139629,
-    "uncertainty": 0.00039899987971648654
-   }
-  ],
-  "largest": "Cheng et al. 2023 (DNS cases)",
+  "interpolated": [],
+  "largest": null,
   "absolute": false
  },
  {
@@ -848,7 +897,8 @@
    {
     "source": "Coleman et al. 2017 at zero residual stress",
     "difference": 0.008071959961591315,
-    "uncertainty": 0.00023847488506888973
+    "error": 0.00023847488506888973,
+    "counts": true
    }
   ],
   "largest": "Coleman et al. 2017 at zero residual stress",
@@ -865,7 +915,8 @@
    {
     "source": "Coleman et al. 2017 at zero residual stress",
     "difference": 0.00048154575427510255,
-    "uncertainty": 0.000536658259668341
+    "error": 0.000536658259668341,
+    "counts": true
    }
   ],
   "largest": "Coleman et al. 2017 at zero residual stress",

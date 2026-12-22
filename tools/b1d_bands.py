@@ -444,7 +444,11 @@ def write_md(E):
 # DRAFT, NOT IN FORCE (option --general-b): the judge's general part b.  "An independent source of the same flow whose
 # cases span the row in every input is also carried to the row by interpolation, printed with its uncertainty ... No
 # extrapolation.  A source with a case set aside sets no part b for other sources."  With the option off nothing here
-# runs.  "Span in every input" is taken as: the row's input point lies inside the convex hull of the source's cases.
+# runs.  Frozen wording (judge/b1d_target_amendment_gate_final.md): span means inside the convex hull of the source's
+# cases; an interpolated reference does not take a limit below the floor; and "an interpolated difference counts only if
+# the interpolation's error is smaller than the limit it would replace.  The error is the largest of its printed
+# uncertainty and, where the row source spans the same points, the error of the same interpolation on the row source's
+# own values, in the parameter and in its logarithm."
 SET_ASIDE = ("cp_corenflos.Retau_fixed.couette_type.typcou4", "cp_corenflos.Retau_moving.couette_type.typcou4")
 STRESS_C = {"cp_corenflos.Retau_fixed.poiseuille_type": ("typpoi5", "fixed"),        # part c route of the draft
             "cp_corenflos.Retau_fixed.intermediate_type": ("typint5", "fixed"),
@@ -468,7 +472,7 @@ def interp1(p, ps, vs):
     return v, abs(float(np.polyval(np.polyfit(lx[i - 1:i + 2], vs[i - 1:i + 2], 2), x)) - v)
 
 
-def interp2(pt, pts, vs):
+def interp2(pt, pts, vs, weights=False):
     """Barycentric over the Delaunay triangles of the source's cases; None outside their convex hull."""
     from scipy.spatial import Delaunay
     pts = np.asarray(pts, float)
@@ -481,7 +485,27 @@ def interp2(pt, pts, vs):
     t = tri.transform[i]
     b = t[:2] @ (z - t[2])
     w = np.r_[b, 1 - b.sum()]
+    if weights:
+        return w, tri.simplices[i]
     return float(w @ np.asarray(vs, float)[tri.simplices[i]])
+
+
+def own_error(p, ref_ps, own, row_value):
+    """The same interpolation on the row source's own values: its values at the source's two bracketing cases,
+    interpolated back to the row, in the parameter and in its logarithm.  None where the row source does not span
+    those cases."""
+    ref_ps = np.unique(np.asarray(ref_ps, float))
+    i = int(np.clip(np.searchsorted(ref_ps, p) - 1, 0, len(ref_ps) - 2))
+    pair = ref_ps[i:i + 2]
+    o = sorted(own)
+    op, ov = np.array([a for a, _ in o], float), np.array([b for _, b in o], float)
+    if len(op) < 2 or pair[0] < op[0] * (1 - 1e-9) or pair[1] > op[-1] * (1 + 1e-9):
+        return None
+    worst = 0.0
+    for f in (lambda x: x, np.log):
+        at_pair = np.interp(f(pair), f(op), ov)
+        worst = max(worst, abs(float(np.interp(f(p), f(pair), at_pair)) - row_value))
+    return worst
 
 
 def mean_profile(f, skip="%"):
@@ -496,8 +520,9 @@ def channel_sources():
         eta, yp, u = a[:, 0], a[:, 1], a[:, 2]
         bpo.append((float(np.median(yp[eta > 0.2] / eta[eta > 0.2])),
                     float(np.trapezoid(np.r_[0.0, u, u[-1]], np.r_[0.0, eta, 1.0]))))
-    for n in ("0180", "0550", "2000"):
-        a = mean_profile(f"channel_dns_lm2015/LM_Channel_{n}_mean_prof.txt")
+    for f in ([f"channel_dns_lm2015/LM_Channel_{n}_mean_prof.txt" for n in ("0180", "0550", "2000")]
+              + [f"wall_budget_dns/channel_lee_moser/LM_Channel_{n}_mean_prof.dat" for n in ("1000", "5200")]):
+        a = mean_profile(f)
         eta, yp, u = a[:, 0], a[:, 1], a[:, 2]
         lm.append((float(np.median(yp[eta > 0.2] / eta[eta > 0.2])),
                    float(np.trapezoid(np.r_[u, u[-1]], np.r_[eta, 1.0]))))
@@ -509,40 +534,57 @@ def pipe_sources():
     yao = [(float(t["Re_b"]), math.sqrt(8 / float(t["lambda"]))) for t in table("pipe_dns_yao2023/yao2023_table.csv")]
     sp = sorted({(float(t["Re_D"]), math.sqrt(8 / float(t["lambda"]))) for t in table("superpipe_mckeon2004/friction.csv")})
     dns = [(r["parameters"]["Re_b"], r["value_centre"]) for r in ROWS if r["flow"] == "pipe" and r["quantity"] == "Ub+"]
-    return {"Yao et al. 2023": yao, "McKeon et al. 2004 Superpipe": sp, "Pirozzoli 2024": dns}
+    khoury = []
+    for n in (180, 360, 550, 1000):
+        a = numeric(f"wall_budget_dns/pipe_el_khoury/pipe_{n}.dat", 7)
+        y_r, yp, shear = a[:, 0], a[:, 1], -a[:, 6]                  # y+ from the wall, dU+/dy+
+        u = np.r_[0.0, np.cumsum(0.5 * (shear[1:] + shear[:-1]) * np.diff(yp))]
+        ret = float(np.median(yp[y_r > 0.2] / y_r[y_r > 0.2]))
+        ub = 2.0 * float(np.trapezoid(u * (1.0 - y_r), y_r))
+        khoury.append((2.0 * ret * ub, ub))
+    return {"El Khoury et al. 2013": khoury, "Yao et al. 2023": yao, "McKeon et al. 2004 Superpipe": sp, "Pirozzoli 2024": dns}
 
 
 def general_refs(row):
-    """[(source, value at the row in the row's quantity, interpolation uncertainty)]"""
+    """[(source, value at the row in the row's quantity, interpolation uncertainty, error on the row source's own
+    values or None)]"""
     flow, rid, q_ = row["flow"], row["row_id"], row["quantity"]
     ref = row["primary_reference"]["ref"]
     out = []
 
-    def one(name, p, cases, to_row=lambda v: v):
+    def one(name, p, cases, own, to_row=lambda v: v, own_p=None):
+        """own: the row source's (parameter, value in the interpolated variable); own_p: the row's own value there."""
         got = interp1(p, [c[0] for c in cases], [c[1] for c in cases])
         if got:
             v, u = got
-            out.append((name, to_row(v), abs(to_row(v + u) - to_row(v))))
+            err = None if own is None else own_error(p, [c[0] for c in cases], own, own_p)
+            out.append((name, to_row(v), abs(to_row(v + u) - to_row(v)),
+                        None if err is None else abs(to_row(own_p + err) - to_row(own_p))))
 
     if flow == "channel":
+        own = [(r["parameters"]["Re_tau_grid"], r["value_centre"]) for r in ROWS if r["flow"] == "channel"
+               and r["primary_reference"]["ref"] == ref]
         for name, cases in channel_sources().items():
-            one(name, row["parameters"]["Re_tau_grid"], cases)
+            one(name, row["parameters"]["Re_tau_grid"], cases, own, own_p=row["value_centre"])
     elif flow == "pipe" and q_ == "Ub+" or ref == "McK2004":
         lam = q_ == "lambda"
         p = row["parameters"]["Re_D" if lam else "Re_b"]
         to_row = (lambda u: 8 / u ** 2) if lam else (lambda u: u)
         own = "McKeon et al. 2004 Superpipe" if lam else "Pirozzoli 2024"
-        for name, cases in pipe_sources().items():
+        sources = pipe_sources()
+        mine = math.sqrt(8 / row["value_centre"]) if lam else row["value_centre"]
+        for name, cases in sources.items():
             if name != own:
-                one(name, p, cases, to_row)
+                one(name, p, cases, sources[own], to_row, mine)
         c = {k: float(v) for k, v in table("pipe_exp_furuichi2015/furuichi2015_fit.csv")[0].items()}
         if c["Re_D_min"] <= p <= c["Re_D_max"]:
             v = furuichi(c, p)
-            out.append(("Furuichi et al. 2015 fit", v if lam else math.sqrt(8 / v), 0.0))
+            out.append(("Furuichi et al. 2015 fit", v if lam else math.sqrt(8 / v), 0.0, None))
     elif flow == "open_channel":
         cases = [(float(t["Re_b"]), float(t["Re_b"]) / float(t["Re_tau"]))
                  for t in table("open_channel_dns_yao2022/yao2022_table1.csv")]
-        one("Yao, Chen & Hussain 2022", row["parameters"]["Re_b"], cases)
+        own = [(r["parameters"]["Re_b"], r["value_centre"]) for r in ROWS if r["flow"] == "open_channel"]
+        one("Yao, Chen & Hussain 2022", row["parameters"]["Re_b"], cases, own, own_p=row["value_centre"])
     elif flow == "couette":
         groups = {}
         for r in ROWS:
@@ -555,7 +597,8 @@ def general_refs(row):
         for name, cases in groups.items():
             if name != own:
                 one(dict(P2014="Pirozzoli et al. 2014", HO2024="Hoyas & Oberlack 2024").get(name, name),
-                    row["case_inputs"]["Re_c"], cases, lambda u: 2 / u ** 2)
+                    row["case_inputs"]["Re_c"], cases, groups.get(own), lambda u: 2 / u ** 2,
+                    math.sqrt(2 / row["value_centre"]))
     elif flow == "annulus_axial":
         cases = [ln.split() for ln in (DATA / "annulus_wang2026" / "wang2026_cases.dat").read_text().splitlines()
                  if ln.strip() and not ln.startswith("#")]
@@ -565,7 +608,19 @@ def general_refs(row):
         v = interp2((al, math.log(rb)), [(float(c[1]), math.log(2 * float(c[3]))) for c in cases], vs)
         if v is not None:
             alt = interp2((math.log(al), math.log(rb)), [(math.log(float(c[1])), math.log(2 * float(c[3]))) for c in cases], vs)
-            out.append(("Wang, Zhang & Zhao 2026 (in alpha, ln R_b)", v, float("nan") if alt is None else abs(alt - v)))
+            orl = numeric("annulus_dns/orlandi2025_axial.dat", 5)     # the row source: r_i, alpha, R_b, Cf_i, Cf_o
+            ov = orl[:, 3 if ".Cf_i." in rid else 4]
+            errs = []
+            for f in (lambda x: x, np.log):
+                got = interp2((float(f(al)), math.log(rb)),
+                              [(float(f(float(c[1]))), math.log(2 * float(c[3]))) for c in cases], vs, weights=True)
+                if got is None:
+                    continue
+                w, idx = got
+                at = np.interp([float(f(float(cases[i][1]))) for i in idx], f(orl[:, 1]), ov)
+                errs.append(abs(float(w @ at) - row["value_centre"]))
+            out.append(("Wang, Zhang & Zhao 2026", v, float("nan") if alt is None else abs(alt - v),
+                        max(errs, default=None)))
     elif ref == "Cheng2023":
         cp = {r["row_id"].split(".")[-1]: r for r in ROWS if r["primary_reference"]["ref"] == "CPQS2017"}
         tau = {k: r["parameters"]["tau_APG_over_tau_FPG"] for k, r in cp.items()}
@@ -577,14 +632,17 @@ def general_refs(row):
         cases = [(3000.0, cp["C3000a"]["value_centre"]), (6000.0, zeroed("C6000a", "C6000b")),
                  (12000.0, zeroed("C12000a", "C12000b"))]
         rec = row["parameters"]["Re"] * math.cos(math.radians(row["parameters"]["theta_c_deg"]))
-        one("Coleman et al. 2017 at zero residual stress", rec, [(p, math.log(v)) for p, v in cases], math.exp)
+        own = [(r["parameters"]["Re"] * math.cos(math.radians(r["parameters"]["theta_c_deg"])), math.log(r["value_centre"]))
+               for r in ROWS if r["primary_reference"]["ref"] == "Cheng2023"]
+        one("Coleman et al. 2017 at zero residual stress", rec, [(p, math.log(v)) for p, v in cases], own, math.exp,
+            math.log(row["value_centre"]))
     elif ref == "CPQS2017":
         cases = []
         for ln in (DATA / "couette_poiseuille_cheng2023" / "cheng2023_table1.dat").read_text().splitlines():
             s = ln.split()
-            if s and not ln.startswith("#") and s[1] == "DNS" and float(s[0]) >= 1000:   # no laminar, no model (LES)
+            if s and not ln.startswith("#") and s[1] == "DNS" and float(s[0]) >= 4000:   # turbulent DNS only
                 cases.append((float(s[0]) * math.cos(math.radians(float(s[3]))), math.log(float(s[2]))))
-        one("Cheng et al. 2023 (DNS cases)", row["parameters"]["Re"], cases, math.exp)
+        one("Cheng et al. 2023 (DNS cases)", row["parameters"]["Re"], cases, None, math.exp)
     elif ref == "Cor1993":
         kk = []
         for n, uf, um in (("cp1", 148.0, 79.0), ("cp2", 152.0, 49.0), ("cp3", 154.0, 17.7)):
@@ -596,7 +654,7 @@ def general_refs(row):
         pt = (math.log(row["case_inputs"]["Re_w"]), math.log(row["case_inputs"]["Re_q"]))
         v = interp2(pt, [(a, b) for a, b, _ in kk], [c for *_, c in kk])
         if v is not None:
-            out.append(("Kuroda, Kasagi & Hirata", v, float("nan")))
+            out.append(("Kuroda, Kasagi & Hirata", v, float("nan"), None))
     return out
 
 
@@ -635,11 +693,17 @@ def general_table(rows, out_path):
         old_ind = independents(row)
         refs = general_refs(row)
         scale = 1.0 if absolute else abs(row["value_centre"])
-        diffs = [(n, abs(v - row["value_centre"]) / scale, u / scale) for n, v, u in refs]
         old_b = part_b(row, old_ind)
-        wb = max([d for _, d, _ in diffs] + ([old_b] if old_b is not None else []), default=None)
         wc = stress_route(rid) if rid in STRESS_C else float(row["w_c"])
         floor = float(row["w_iii"])
+        # "the limit it would replace": the row's limit without any interpolated reference
+        without, _ = band(a, old_b, wc, floor, any(i.get("from_figure") for i in old_ind))
+        diffs, rejected = [], []
+        for n, v, u, own in refs:
+            err = max([x / scale for x in (u, own) if x is not None and x == x], default=0.0)
+            entry = (n, abs(v - row["value_centre"]) / scale, err)
+            (diffs if err < without else rejected).append(entry)
+        wb = max([d for _, d, _ in diffs] + ([old_b] if old_b is not None else []), default=None)
         # an interpolated reference may widen a limit but not take it below the floor, as a figure reading may not
         keep = any(i.get("from_figure") for i in old_ind) or bool(diffs)
         new, part = band(a, wb, wc, floor, keep)
@@ -649,23 +713,29 @@ def general_table(rows, out_path):
         top = max(diffs, key=lambda d: d[1], default=None)
         table_.append(dict(row_id=rid, old=float(row["w"]), new=new, set_by=part, below_floor_if_allowed=spec_floor,
                            stress_route=wc if rid in STRESS_C else None,
-                           interpolated=[dict(source=n, difference=d, uncertainty=None if u != u else u)
-                                         for n, d, u in diffs],
+                           interpolated=[dict(source=n, difference=d, error=u, counts=True) for n, d, u in diffs]
+                           + [dict(source=n, difference=d, error=u, counts=False) for n, d, u in rejected],
                            largest=None if top is None else top[0], absolute=absolute))
     f = lambda x, ab: "-" if x is None else (f"{x:.3f}" if ab else f"{100 * x:.2f}%")
     L = ["# DRAFT, NOT IN FORCE: limits under the general part b, every wall-bounded row (F4 left out)", "",
          "Generated by `python tools/b1d_bands.py --general-b <this file>`; do not edit. Proposal only: rows.json, "
          "bands.json and bands.md are unchanged. Differences and limits are fractions of the centre, except dU+ "
-         "(absolute). `span` = inside the convex hull of the source's cases; no extrapolation. Interpolated references "
+         "(absolute). `span` = inside the convex hull of the source's cases; no extrapolation. An interpolated difference "
+         "counts only if the interpolation's error is smaller than the limit it would replace. Interpolated references "
          "widen a limit but do not take it below the floor; the last column shows what SPEC's floor rule would give "
-         "where that differs. Free-shear and transitional rows are built by another tool, which already takes every "
+         "where that differs. Admitted sources: channel, Bernardini, Pirozzoli & Orlandi 2014 and Lee & Moser 2015; pipe, "
+         "El Khoury et al. 2013, Yao et al. 2023, McKeon et al. 2004 (Superpipe), Pirozzoli 2024 and Furuichi et al. 2015 "
+         "(fit); open channel, Yao, Chen & Hussain 2022; plane Couette, Pirozzoli et al. 2014, Hoyas & Oberlack 2024 and "
+         "Lee & Moser 2018; annulus, Wang, Zhang & Zhao 2026; Couette-Poiseuille, Coleman et al. 2017, Cheng et al. 2023 "
+         "(DNS from Re 4000) and Kuroda, Kasagi & Hirata; already within 2% and counted as before, Wu & Moin 2008 and "
+         "Jones & Launder 1972. Free-shear and transitional rows are built by another tool, which already takes every "
          "admitted realisation; they are not listed.", "",
-         "| row | limit now | interpolated sources: difference (uncertainty) | part c (stress) | new limit | set by | "
+         "| row | limit now | interpolated sources: difference (interpolation error) | part c (stress) | new limit | set by | "
          "if it could go below the floor |", "|---|---|---|---|---|---|---|"]
     for e in table_:
         ab = e["absolute"]
-        src = "; ".join(f"{i['source']} {f(i['difference'], ab)} ({f(i['uncertainty'], ab) if i['uncertainty'] is not None else 'not estimated'})"
-                        for i in e["interpolated"]) or "-"
+        src = "; ".join(f"{i['source']} {f(i['difference'], ab)} (error {f(i['error'], ab)}"
+                        f"{'' if i['counts'] else ', DOES NOT COUNT'})" for i in e["interpolated"]) or "-"
         low = e["below_floor_if_allowed"]
         L.append(f"| {e['row_id']} | {f(e['old'], ab)} | {src} | {f(e['stress_route'], ab)} | "
                  f"{'not scored' if e['new'] is None else '**' + f(e['new'], ab) + '**'} | {e['set_by']} | "

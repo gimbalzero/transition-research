@@ -1,5 +1,15 @@
 # DRAFT, NOT IN FORCE: amendment of the rows that cannot all be met
 
+**STOPPED on the final ruling** ([gate](../judge/b1d_target_amendment_gate_final.md), frozen with changes). Nothing has
+been put into force. The table now generated, with the condition read literally, widens **11** rows, not the ruling's
+14. Sections below still describe the table before that ruling (18 rows).
+
+Read literally, "in the parameter and in its logarithm" tests the row source's own values with linear-in-Re as well as
+linear-in-ln Re for one-input flows. Then three of the 14 are not widened: channel 934 (error 0.53% against its 0.50%),
+pipe 1132 (1.29% against 0.86%) and pipe 3027 (0.52% against 0.50% for the Superpipe reference). A scratch run that
+tests one-input flows in ln Re only (the variable the interpolation uses), and keeps both for the annulus radius ratio,
+gives exactly the ruling's 14 rows and limits. Which reading is meant is the judge's to say.
+
 **DRAFT, NOT IN FORCE.** No frozen file, centre, limit or status is changed. Rulings:
 [first gate](../judge/b1d_target_amendment_gate.md), [second gate](../judge/b1d_target_amendment_gate2.md) (approved with
 changes). Evidence: [target_consistency.md](target_consistency.md); numbers:

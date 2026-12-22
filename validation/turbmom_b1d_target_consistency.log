@@ -194,10 +194,10 @@ source against itself, scored Corenflos rows (largest |route / tabulated - 1|; l
 ========== every pair again with the proposed limits (amendment_bands_draft.json); set aside: cp_corenflos.Retau_fixed.couette_type.typcou4, cp_corenflos.Retau_moving.couette_type.typcou4 ==========
 
 B. groups of rows, one law per group
-  channel                             5 rows | largest miss/limit by form: 0.21, 0.20 | consistent
-  pipe (DNS)                          6 rows | largest miss/limit by form: 0.40, 0.07 | consistent
+  channel                             5 rows | largest miss/limit by form: 0.28, 0.26 | consistent
+  pipe (DNS)                          6 rows | largest miss/limit by form: 0.38, 0.08 | consistent
   Superpipe                           6 rows | largest miss/limit by form: 0.13, 0.11 | consistent
-  pipe DNS and Superpipe together    12 rows | largest miss/limit by form: 0.80, 0.57 | consistent
+  pipe DNS and Superpipe together    12 rows | largest miss/limit by form: 1.09, 0.81 | marginal
   open channel                        6 rows | largest miss/limit by form: 0.55, 0.46 | consistent
   plane Couette                       6 rows | largest miss/limit by form: 1.81, 1.11 | CONTRADICTORY
       a + b ln Re          row minus law over limit, by Re_tau: 170 +1.81, 258 +1.21, 509 -1.81, 989 -1.77, 1033 -1.00, 1975 +1.81
@@ -206,16 +206,16 @@ B. groups of rows, one law per group
       a form not listed beforehand, a + b ln Re + c/Re + d/Re^2: 0.30
 
   comparisons through a bridge
-  control: Corenflos pure Poiseuille tabulated Re_tau 160.4; channel law at U_b h/nu 2550: 165.3 / 165.8 (-3.1%)
-  annulus 0.99, C_f i wall / channel law (Re_tau 162)     0.0083 against 0.0084586 / 0.008507 | gap 0.65, bridge 0.09 (limit units) | consistent
-  annulus 0.99, C_f o wall / channel law (Re_tau 162)    0.00829 against 0.0084586 / 0.008507 | gap 0.73, bridge 0.09 (limit units) | consistent
-  rotating channel source at Ro 0, Re_b 31600: Re_tau       1505 against 1505.4 / 1505.3 | gap 0.02, bridge 0.00 (limit units) | consistent
-  rotating channel source at Ro 0, Re_b 20000: Re_tau       1000 against 1001.8 / 1001.7 | gap 0.12, bridge 0.00 (limit units) | consistent
-  rotating-pipe source N 0 / pipe row, Re_b 17000: lambda    0.02716 against 0.027197 | gap 0.07, bridge 0.00 (limit units) | consistent
+  control: Corenflos pure Poiseuille tabulated Re_tau 160.4; channel law at U_b h/nu 2550: 165.2 / 165.9 (-3.1%)
+  annulus 0.99, C_f i wall / channel law (Re_tau 162)     0.0083 against 0.0084479 / 0.008518 | gap 0.65, bridge 0.12 (limit units) | consistent
+  annulus 0.99, C_f o wall / channel law (Re_tau 162)    0.00829 against 0.0084479 / 0.008518 | gap 0.73, bridge 0.13 (limit units) | consistent
+  rotating channel source at Ro 0, Re_b 31600: Re_tau       1505 against 1504.7 / 1504.5 | gap 0.03, bridge 0.01 (limit units) | consistent
+  rotating channel source at Ro 0, Re_b 20000: Re_tau       1000 against 1001.3 / 1001.1 | gap 0.12, bridge 0.01 (limit units) | consistent
+  rotating-pipe source N 0 / pipe row, Re_b 17000: lambda    0.02716 against 0.027197 | gap 0.05, bridge 0.00 (limit units) | consistent
   rotating-pipe source N 0 / pipe row, Re_b 44000: lambda   0.021188 against 0.021188 | gap 0.00, bridge 0.00 (limit units) | consistent
   rotating-pipe source N 0 / pipe row, Re_b 82500: lambda    0.01842 against 0.018283 | gap 0.18, bridge 0.00 (limit units) | consistent
-  rotating-pipe source N 0 / pipe row, Re_b 133000: lambda   0.016501 against 0.016579 | gap 0.10, bridge 0.00 (limit units) | consistent
-  rotating-pipe source N 0 / pipe and Superpipe law, Re_b 133000   0.016501 against 0.016891 / 0.016822 | gap 1.08, bridge 0.10 (limit units) | marginal
+  rotating-pipe source N 0 / pipe row, Re_b 133000: lambda   0.016501 against 0.016579 | gap 0.24, bridge 0.00 (limit units) | consistent
+  rotating-pipe source N 0 / pipe and Superpipe law, Re_b 133000   0.016501 against 0.016742 / 0.0167 | gap 0.67, bridge 0.06 (limit units) | consistent
   CPQS at zero residual stress: Re_tau [ 281.4  530.1 1003.7] at Re [ 3000  6000 12000]
   Cheng Re4000 (U_c h/nu 3236) / CPQS                     304 against 301.39 / 301.45 / 301.55 | gap 0.83, bridge 0.03 (limit units) | consistent
   Cheng Re6000 (U_c h/nu 4811) / CPQS                     433 against 433.14 / 432.94 / 433.21 | gap 0.02, bridge 0.03 (limit units) | consistent
@@ -227,13 +227,13 @@ B. groups of rows, one law per group
 
   supersonic against incompressible: Delta C_f = -2 Delta U_b+ of the transformed profile from the law of the incompressible rows
   bridges: van Driest (law at Re_tau) and Trettel-Larsson (law at the semi-local Re_tau at the centre)
-  CH15A  M 1.5 Re_tau  216: Delta C_f van Driest -11.9%, Trettel-Larsson -7.4% | gap 4.82, bridge 1.12 | the rule applied mechanically says CONTRADICTORY
-  CH15B  M 1.5 Re_tau  500: Delta C_f van Driest -6.0%, Trettel-Larsson -1.6% | gap 1.90, bridge 1.09 | the rule applied mechanically says can't tell
-  CH15C  M 1.5 Re_tau 1011: Delta C_f van Driest -5.2%, Trettel-Larsson -1.0% | gap 1.56, bridge 1.04 | the rule applied mechanically says can't tell
-  CH3    M 3.0 Re_tau  448: Delta C_f van Driest -22.7%, Trettel-Larsson -10.7% | gap 5.00, bridge 1.80 | the rule applied mechanically says CONTRADICTORY
-  P15A   M 1.5 Re_tau  229: Delta C_f van Driest -18.5%, Trettel-Larsson -21.9% | gap 10.09, bridge 0.84 | the rule applied mechanically says CONTRADICTORY
-  P15B   M 1.5 Re_tau  522: Delta C_f van Driest -3.3%, Trettel-Larsson -2.0% | gap 1.32, bridge 0.32 | the rule applied mechanically says marginal
-  P15C   M 1.5 Re_tau 1036: Delta C_f van Driest +0.5%, Trettel-Larsson +2.8% | gap 0.80, bridge 0.58 | the rule applied mechanically says marginal
+  CH15A  M 1.5 Re_tau  216: Delta C_f van Driest -11.8%, Trettel-Larsson -7.4% | gap 4.82, bridge 1.10 | the rule applied mechanically says CONTRADICTORY
+  CH15B  M 1.5 Re_tau  500: Delta C_f van Driest -5.9%, Trettel-Larsson -1.5% | gap 1.85, bridge 1.08 | the rule applied mechanically says can't tell
+  CH15C  M 1.5 Re_tau 1011: Delta C_f van Driest -5.1%, Trettel-Larsson -0.9% | gap 1.50, bridge 1.04 | the rule applied mechanically says can't tell
+  CH3    M 3.0 Re_tau  448: Delta C_f van Driest -22.6%, Trettel-Larsson -10.7% | gap 4.98, bridge 1.78 | the rule applied mechanically says CONTRADICTORY
+  P15A   M 1.5 Re_tau  229: Delta C_f van Driest -18.6%, Trettel-Larsson -22.3% | gap 10.23, bridge 0.94 | the rule applied mechanically says CONTRADICTORY
+  P15B   M 1.5 Re_tau  522: Delta C_f van Driest -3.2%, Trettel-Larsson -2.0% | gap 1.30, bridge 0.31 | the rule applied mechanically says marginal
+  P15C   M 1.5 Re_tau 1036: Delta C_f van Driest +0.5%, Trettel-Larsson +2.8% | gap 0.83, bridge 0.58 | the rule applied mechanically says marginal
   reported as can't tell: these rows are not a limit of the incompressible ones (M 1.5 and 3, not M to 0), so any smooth dependence on M fits them; the transforms are models of that dependence, not bridges
 
   KKH carried against Corenflos with the proposed limits (gap; above 1: still contradictory)
