@@ -35,7 +35,7 @@ If the slow term is not given separately, or errors are larger than these margin
 
 | Claim | Outcome |
 |---|---|
-| **R7,** slow term not along the stress's axes | **Confirmed at high shear by a second simulation, at five rotation rates.** Smaller than in HOM25. **Not tested in our range** (S k/eps 3 to 8): neither paper has it |
+| **R7,** slow term not along the stress's axes | **Confirmed at high shear by a second simulation** in plain shear and at R = -1. *Corrected after the audit:* "at five rotation rates" was too strong; at R = 1/2 the slow term is close to the reading error, and dissipation anisotropy is not given at any rate. Smaller than in HOM25. **Not tested in our range** (S k/eps 3 to 8): neither paper has it |
 | **R6,** shear stress goes faster | **Weakened, and not general.** 1.9 to 3.1 times in plain shear, not 4 to 7. Under rotation it can reverse |
 
 Neither paper has anything split by wave vector for the slow term. Neither gives the dissipation tensor, so the rates below are for the slow term alone, HOM25's included.
@@ -62,7 +62,7 @@ Neither paper has anything split by wave vector for the slow term. Neither gives
 - **Streamwise rotation** (Okamoto, the pipe without walls, S k/eps from about 1 upward): -b12 falls from 0.14 to 0.10 and 0.08 at N = 0, 4, 16, and b11 rises from 0.22 to 0.29 and 0.59. Shear stress is lost and energy collects in the stream. Slow and rapid are not separated, so R6 and R7 are untouched.
 
 ## The structural answer, restated
-1. A slow term that is a function of the stress alone: **still excluded** at S k/eps of about 9 and above, now by two simulations and five rotation rates. Not shown at 3 to 8.
+1. A slow term that is a function of the stress alone: **still excluded** at S k/eps of about 9 and above, now by two simulations. Not shown at 3 to 8.
 2. One loss rate with isotropic return: excluded where streaks dominate. The size of the effect is 2 to 7, not 4 to 6.
 3. **"End the stress carriers sooner" is not a general rule.** It holds with streaks and fails at R = -1. What is general is that the loss depends on what kind of eddies the mean flow makes, and on rotation.
 4. Direction alone or direction and size: **still open.**
@@ -117,6 +117,9 @@ Eight stations qualify: y+ 28 to 55, S k/eps 5.4 falling to 3.0.
 
 - **Wall echo does not matter here:** with it, -10.9, -3.8 and 2.0.
 - **Neither do the known errors:** pressure-strain raised 9% to match the second simulation, or the 4% difference in Reynolds number taken either way, moves the medians by at most 0.6 degrees and 0.2. Always undecided.
+
+**From the audit:** the window matters far more than the reading errors. With a floor of 2.7 instead of 3 for S k/eps there are 18 stations, with medians -3.0 and +0.2 degrees and 1.05, which would meet "removes". The medians summarise a trend; they are not a property of the channel.
+By definition (b) the angle is only 4 to 8 degrees even close to the wall.
 
 ## What the medians hide (seen after the reading; description, not a test)
 
@@ -188,7 +191,7 @@ C = part of the slow term along b, per unit of b.
 | on S k/eps, R fixed | **No.** It moves by 15 to 25% only, and time and b change with it. At R = 0, C nearly doubles (0.29 to 0.51) from St 8 to 12 while S k/eps falls from 13.7 to 11.8 |
 | on R at the same S k/eps (R = 0 and -1, St 4: 13.3 and 13.1) | the slow term is 2.7 times smaller at R = -1, and C 9 times. **But b differs** (size 0.41 and 0.35, and det b has the other sign), so b alone could explain the size |
 | on R at the same b | **Two cases only.** R = 0 and -1/2: at **St 6**, C is 1.6 to 1.8 times larger with rotation; but k has grown three times more and S k/eps differs. At **St 4** the sizes of b also agree (0.41; det b less closely) and C is **equal** within the scatter of the runs (0.23 to 0.26). R = -1 and 1/2: the slow term differs 1.5 to 2.6 times; time and S k/eps differ |
-| a function of b alone, any size | **excluded by direction** at every rotation rate at St 6: 9 to 29 degrees off. This needs no matched pair |
+| a function of b alone, any size | **excluded by direction** in plain shear and at R = -1 (St 6: 12 and 22 degrees off). At the other rates the angles are 9 to 29 degrees, but the slow term is small or, at R = 1/2, near the reading error. This needs no matched pair |
 
 **Is this a direct measurement that the nonlinear part is not blind to rotation? No.**
 1. *Exact:* the slow pressure follows from the velocity field alone; Omega is not in its equation. Rotation can change it only through the eddies it makes.
@@ -199,3 +202,8 @@ C = part of the slow term along b, per unit of b.
 **What would separate them:** runs at different R started from the *same* sheared state, or forced to the same b. This paper has neither.
 
 **Correction to the earlier reading:** the triangle markers (R = -1 and 1/2) were read 0.65 page units off-centre. Values move by at most 0.004; the sum b_11 + b_22 + b_33 now closes to 0.0003 (before: 0.008). The ratios and angles above and in Part 2 are the corrected ones.
+
+**From the audit of Part 2, and one step further:**
+- Use ratios inside this paper only: the plain-shear level (size of the slow term per unit b, in S k) is about 0.3 here (St 6) and 0.11 to 0.15 in HOM25.
+- The slow term is weaker or stronger *per unit of shear time*. S k/eps is 13 to 18 at R = 0, -1/2 and -1, so neither it nor the amount of anisotropy explains the factor at R = -1.
+- **The energy level explains part of the rest.** Divided also by k^(1/2), the factors at St 6 become 0.96, 0.34, 0.83, 0.50 for R = -1/2, -1, -3/2, 1/2 (eddy size taken as equal, not checked; `v2_triads.md`, section 3).
