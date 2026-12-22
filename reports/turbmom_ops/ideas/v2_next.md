@@ -5,6 +5,8 @@
 > **Update, same day.** Route B was worked out in [v2_rapid_pressure.md](v2_rapid_pressure.md). It stopped at its stop rule: the exact part gives no closed expression, and the honest name for B is the published structure model of Kassinos, Reynolds and Poroseva. That model keeps the pipe turbulent
 > at N = 1 with the fall of u_r u_z about right, and misses the swirl. A as well as Omega must be in every pipe statement. The rows and ranks for B below were written before that.
 
+> **Route A is written out in full in [v2_route_a.md](v2_route_a.md).** It finds no reason why A would beat the published elliptic-blending model on the stable wall or in Couette flow, and recommends not building it as version 2.
+
 ## Answer
 1. **I find no route that I expect to reach a full pass.** Together: about 2%. The rows in question need several repairs at once, and no route covers rough walls (13 rows).
 2. **The practical route (A) is buildable but has no new physics.** Against SSG/LRR-omega it offers cleaner constants and perhaps a better wall layer.
