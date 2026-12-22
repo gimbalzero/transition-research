@@ -1,0 +1,25 @@
+case                               n = 100     n = 200     n = 400  status at 400
+plane channel                     8.02e-05    2.00e-05    5.01e-06  ok
+plane Couette                     1.06e-13    1.94e-13    9.17e-14  ok
+Couette-Poiseuille                1.64e-04    4.09e-05    1.02e-05  ok
+transpiration                     9.78e-04    2.44e-04    6.10e-05  ok
+transpiration + rotation          1.07e-03    2.69e-04    6.71e-05  ok
+pipe                              8.02e-05    2.00e-05    5.01e-06  ok
+annulus, axial                    3.17e-04    7.92e-05    1.98e-05  ok
+curved channel                    3.21e-04    8.02e-05    2.00e-05  ok
+rotating pipe, inertial frame     8.02e-05    2.00e-05    5.01e-06  ok
+rotating pipe, wall frame         8.02e-05    2.00e-05    5.01e-06  ok
+all within 0.01%: True
+
+driving value, error               n = 100     n = 200     n = 400  status at 400
+rotating channel, flow rate       1.73e-04    4.34e-05    1.08e-05  ok
+curved channel, flow rate         1.74e-04    4.36e-05    1.09e-05  ok
+rotating pipe, flow rate          5.51e-05    1.38e-05    3.44e-06  ok
+Couette, lower-wall stress        1.63e-13    7.11e-13    2.56e-12  ok
+Couette, moving-wall stress       1.19e-12    3.69e-12    3.02e-11  ok
+all within 0.01%: True
+
+frame invariance: largest difference of the residuals, each unknown over its own largest residual
+  rotating frame against inertial, from the axis   2.01e-16
+  rotating frame against inertial, from the wall   2.11e-16
+  plane channel, Omega reversed and mirrored       2.43e-13

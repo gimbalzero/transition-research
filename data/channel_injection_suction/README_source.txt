@@ -6,7 +6,8 @@ Source (downloaded 2026-12-08): http://thtlab.jp/DNS/CH122_BS.WL1 (index: http:/
 References (as listed in the database file): Y. Sumitani & N. Kasagi, "Direct numerical simulation of turbulent
 transport with uniform wall injection and suction", AIAA J. 33 (12), 1995; and "A direct numerical simulation of
 turbulent channel flow with injection and suction", AIAA Paper 93-3101 (1993). Both paywalled; the numbers here come
-from the database file only. The database header asks that any use cite the database and the paper.
+from the database file only. (Paper read 2026-12-22: it is AIAA J. 33 (7), 1220-1228, doi 10.2514/3.12363, not no. 12; it
+prints C_f = 6.29e-3 on the injection and 1.27e-2 on the suction wall, as these data give.) The database header asks that any use cite the database and the paper.
 
 Configuration: Fourier-Chebyshev DNS, 5 pi delta x 2 delta x 2 pi delta, 128 x 128 Fourier modes and Chebyshev order 96 (output on 145 points). Mean
 wall-normal velocity V = v0 everywhere, v0/u_tau = 0.05 (v0/Um = 0.0034): fluid is blown in at the injection wall

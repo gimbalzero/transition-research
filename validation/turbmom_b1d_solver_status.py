@@ -1,8 +1,8 @@
 """B1D 1-D solver: the grid-doubling and two-start logic (SPEC section 4) on the verification cases (none is a row).
 
 Each case and model is solved from both starts on n = 200, 400, ... until two levels agree within 0.02 % (the plan's
-refinement tolerance), then with a tenfold tighter iteration tolerance.  Prints the status of each pair; the values
-are what check (c) compares with the second code.  Also writes them to turbmom_b1d_solver_status.cache.json.
+refinement tolerance), then with a tenfold tighter iteration tolerance.  The status of each solve is worked out by the
+scorer's own functions from the raw records (turbmom_b1d_solver_common.py).
 """
 import json
 import sys
@@ -14,36 +14,32 @@ sys.path.insert(0, str(ROOT / "src"))
 import numpy as np  # noqa: E402
 
 from turbmom import b1d  # noqa: E402
+from turbmom_b1d_solver_common import both_starts, solver_tag, state_of  # noqa: E402
 
 CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_cases.json").read_text())["cases"]
-
-
-def limit(name, value):
-    return 2e-4 * abs(value)
 
 
 def job(args):
     name, model, inertial = args
     np.seterr(all="ignore")
-    r = b1d.two_starts(CASES[name], model, limit, inertial=inertial)
-    return dict(status=r["status"], values={k: float(v) for k, v in (r["values"] or {}).items()},
-                starts=[dict(status=s["status"], n=s["n"], why=s["why"],
-                             values={k: float(v) for k, v in (s["values"] or {}).items()}) for s in r["starts"]])
+    states, _ = both_starts(CASES[name], model, inertial=inertial)
+    out = []
+    for (solve, q), st in states.items():
+        out.append((solve, q, state_of(st), [s[0] for s in st], st[0][1], next((s[2] for s in st if s[2]), "")))
+    return out
 
 
 def main():
     jobs = [(n, m, False) for n in CASES for m in b1d.MODELS]
     jobs += [(n, m, True) for n in ("rotating_channel", "rotating_pipe") for m in b1d.MODELS]
-    out = {}
-    pool = Pool(3)
-    for (name, model, inertial), r in zip(jobs, pool.imap(job, jobs, chunksize=1)):
-        key = f"{name}{' (inertial side)' if inertial else ''}/{model}"
-        out[key] = r
-        why = "; ".join(sorted({s["why"] for s in r["starts"] if s["why"]}))
-        # n of an unsettled solve depends on the processor; it is not printed
-        print(f"{key:38s} {r['status']:12s} " + " ".join(f"{k}={v:.5g}" for k, v in r["values"].items())
-              if r["status"] == "turbulent" else f"{key:38s} {r['status']:12s} {why}", flush=True)
-    Path(__file__).with_suffix(".cache.json").write_text(json.dumps(out, indent=1))
+    print("B1D statuses on the verification cases" + solver_tag())
+    with Pool(3) as pool:
+        for (name, model, inertial), res in zip(jobs, pool.imap(job, jobs, chunksize=1)):
+            key = f"{name}{' (inertial side)' if inertial else ''}/{model}"
+            for solve, q, status, starts, value, why in res:
+                label = f"{key:38s} {solve:6s} {q:15s} {status:12s}"
+                print(f"{label} {value:.5g}" if status == "turbulent" else f"{label} starts {starts} {why[:100]}",
+                      flush=True)
 
 
 if __name__ == "__main__":

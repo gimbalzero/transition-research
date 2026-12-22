@@ -1343,6 +1343,22 @@
    "read_in_full": 5,
    "report": "reports/turbmom_ops/prior_art_reports/d88_superpipe_before.md",
    "second_check": null
+  },
+  {
+   "item": "stress-closure-1d",
+   "title": "Carried or algebraic Reynolds stresses, one constant set, for the whole 1-D benchmark",
+   "rating": "N0",
+   "confidence": "high",
+   "nearest": "Wallin & Johansson 2000; Manceau & Hanjalic 2002",
+   "difference": "none for adopting it; a pass on every B1D flow with one frozen set has not been shown. A derived form with fewer constants would be N2 as an aim",
+   "kind": "idea",
+   "stage": "before",
+   "date": "2026-12-22",
+   "commit": "89920fb",
+   "depth": "standard",
+   "read_in_full": 3,
+   "report": "reports/turbmom_ops/prior_art_reports/stress_closure_1d.md",
+   "second_check": null
   }
  ],
  "owed": [

@@ -66,6 +66,9 @@ def lagrange(nodes, x):
     der = leg.legvander(x, n - 2) @ dC
     return val, der
 
+SINK_OMEGA_FLOOR = 1e-7          # units of U_e / L, SPEC section 4
+START_LIST = (1.0, 10.0, 0.1)    # factors on the starting k and nu~, tried in this order (see solve)
+
 
 class Mesh:
     def __init__(self, edges, P):
@@ -119,7 +122,7 @@ def graded(length, y0, n):
 
 # --------------------------------------------------------------------------- problem definition
 class Problem:
-    def __init__(self, case, model, inertial=False, const_mu=False, rough=True, kap_inf=2.25e-7):
+    def __init__(self, case, model, inertial=False, const_mu=False, rough=True, kap_inf=2.25e-7, start_mult=1.0):
         c = dict(case)
         self.c, self.model = c, model
         fl = self.flow = c["flow"]
@@ -139,6 +142,7 @@ class Problem:
         self.ubc = {0: 0.0}  # end index 0/1 -> velocity
         self.glob = {}
         self.kap_inf = kap_inf
+        self.start_mult = start_mult            # factor on the starting turbulence (k, nu~)
         ut = c["utau"]
         self.ut0 = ut
         self.L = 1.0
@@ -452,7 +456,8 @@ class Problem:
             # d/dx of s^4 is 4 s^3 ds/dx; physical derivative for the sink is taken with s'(eta)
             src_s4 = s4 * wsrc_reg - beta * rho * eq ** 2 - rho * V * dom_s4
             if self.sink:
-                src_s4 = src_s4 - 2 * u * om_s4
+                # SPEC section 4: inside the domain omega does not fall below 1e-7 U_e/L (a numerical floor)
+                src_s4 = src_s4 - 2 * u * (om_s4 - SINK_OMEGA_FLOOR * s4)
             A["q"] = -rm * Dw * dom_s4
             B["q"] = -rm * Dw * dom_s3 * 4 * dsdx + rm * src_s4
             M["q"] = rm * rho * om_s4
@@ -488,7 +493,9 @@ class Problem:
     # ---------------- constraints: list of (integrands, point functionals, function(I, P, g))
     def constraints(self, mesh):
         fl, out = self.flow, []
-        cyl = self.m == 1 and not self.azim  # curved channel: u_b is the plain mean of w over r
+        # u_b is the area mean in r; on the curved channel int w r dr / (r_c H) (SPEC section 4).  c["bulk"] = "gap"
+        # gives the plain mean, a side value only
+        cyl = self.m == 1 and not (self.azim and self.c.get("bulk") == "gap")
         r = (lambda y: y) if cyl else (lambda y: np.ones_like(y))
         area = (self.b ** 2 - self.a ** 2) / 2 if cyl else self.b - self.a
         nn = mesh.nn
@@ -758,7 +765,7 @@ class System:
         if "th" in v:
             v["th"][:] = 1.0
         if "nt" in v:
-            v["nt"][:] = nut * np.clip(d * ut / nu / 5, 0, 1)
+            v["nt"][:] = p.start_mult * nut * np.clip(d * ut / nu / 5, 0, 1)
         if "k" in v:
             k = ut ** 2 / 0.3 * np.minimum(1, (d * ut / nu / 15) ** 2)
             om = np.sqrt((6 * nu / (p.beta_w * dd ** 2)) ** 2 + (ut / (0.3 * np.minimum(0.41 * dd, 0.09 * L))) ** 2)
@@ -766,7 +773,7 @@ class System:
                 blend = np.clip((1.5 * p.c["delta"] - d) / (0.7 * p.c["delta"]), 0, 1)
                 k = np.maximum(k * blend, p.kap_inf)
                 om = om * blend + 10 * (1 - blend)
-            v["k"][:] = k
+            v["k"][:] = k if p.sink else p.start_mult * k
             s, _ = p.sfun(y, g.get("ee"))
             s = np.maximum(s, 1e-3 * nu / ut)
             v["q"][:] = np.log(om * s ** 2)
@@ -977,7 +984,10 @@ def outputs(system, U):
         ub = np.sum(m.w * m.x * u) / 0.5
         return {"lambda": float(8 * tau[1] / ub ** 2)}
     if fl == "curved_channel":
-        ub = np.sum(m.w * u)
+        if p.c.get("bulk") == "gap":
+            ub = np.sum(m.w * u) / (p.b - p.a)
+        else:
+            ub = np.sum(m.w * m.x * u) / ((p.b ** 2 - p.a ** 2) / 2)
         return {"Cf_convex": float(2 * tau[0] / ub ** 2), "Cf_concave": float(2 * tau[1] / ub ** 2)}
     if fl == "injection":
         return {"Cf_blown": float(2 * tau[0]), "Cf_suction": float(2 * tau[1])}
@@ -1132,7 +1142,22 @@ def solve(case, model, inertial=False, const_mu=False, P=None, levels=None, tol=
         mr = max(rs[3], rr[3])
         hist = rr[6]
     else:
-        out, ch, ok, mr, S, U, hist = refine(case, model, levels, P, tol, verbose, pkw)
+        # Where the models' limiters switch, a coarse mesh can hold more than one discrete state, and which one Newton
+        # reaches from a start can turn on the last digit of the machine's arithmetic.  A start that does not settle
+        # (converged, and the last refinement changing less than 2e-4) is followed by the rest of a fixed list.  The
+        # first of the list that settles is taken: the choice uses the second code's own settling only, never the first
+        # code's value.  Any later one that settles on another value (more than 0.1 %) is reported with it.
+        tried = []
+        for mult in START_LIST:
+            got = refine(case, model, levels, P, tol, verbose, dict(pkw, start_mult=mult))
+            tried.append((mult, got, bool(got[2]) and got[1] < 2e-4))
+            if model == "lam" or (mult == START_LIST[0] and tried[0][2]):
+                break
+        used, (out, ch, ok, mr, S, U, hist), _ = next((t for t in tried if t[2]), tried[0])
+        others = [(m, g[0]) for m, g, settled in tried
+                  if settled and m != used and any(abs(g[0][k] / out[k] - 1) > 1e-3 for k in out if out[k])]
+        if used != START_LIST[0]:
+            info = dict(start_mult=used, other_states=others)
     res = dict(out)
     res.update(max_mut_ratio=mr, converged=bool(ok), change=float(ch),
                elements=int(hist[-1][0]))

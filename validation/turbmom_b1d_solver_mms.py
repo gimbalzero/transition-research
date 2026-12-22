@@ -14,6 +14,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d  # noqa: E402
+from turbmom_b1d_solver_common import solver_tag  # noqa: E402
 
 H = 1e-3
 
@@ -81,6 +82,8 @@ def operator(model, su, f, r, wallfn):
         if model == "sa":
             nt = f["nt"](y)
             chi = nt / (mu(y) / rho(y))
+            if su.ks:
+                chi = chi + 0.5 * su.ks / (wallfn(y) + 0.03 * su.ks)
             return rho(y) * nt * chi**3 / (chi**3 + 7.1**3)
         k, om = f["k"](y), f["om"](y)
         S, W = strain(y)
@@ -105,8 +108,11 @@ def operator(model, su, f, r, wallfn):
     if model == "sa":
         nt, d, nu = f["nt"](rr), wallfn(rr), mu(rr) / rho(rr)
         chi = nt / nu
+        if su.ks:
+            d = d + 0.03 * su.ks
+            chi = chi + 0.5 * su.ks / d
         fv1 = chi**3 / (chi**3 + 7.1**3)
-        fv2 = 1 - chi / (1 + chi * fv1)
+        fv2 = 1 - (nt / (nu + nt * fv1) if su.ks else chi / (1 + chi * fv1))
         ft2 = 1.2 * np.exp(-0.5 * chi**2)
         Sb = nt * fv2 / (0.41**2 * d**2)
         St = np.where(Sb >= -0.7 * W, W + Sb, W + W * (0.49 * W + 0.9 * Sb) / ((0.9 - 1.4) * W - Sb))
@@ -147,26 +153,71 @@ def operator(model, su, f, r, wallfn):
     return L
 
 
+class Sourced(b1d.Problem):
+    """the solver, told the manufactured momentum source where its wall stress integrates the momentum balance over
+    the half cell at a wall (the rough-wall omega condition uses that stress)."""
+    q_u = None
+
+    def wall_stress(self, name, F, g, mue):
+        out = super().wall_stress(name, F, g, mue)
+        if name == "u" and self.q_u is not None:
+            for k, (i, s) in enumerate(((0, 1), (-1, -1))):
+                out[k] += s * self.q_u[i] * self.vol[i] / (self.x[i] if self.su.m else 1.0)
+        return out
+
+
+def rough_omega(model, ut, nu, ks):
+    """solver_equations.md sections 3 and 4, written again here."""
+    kp = ut * ks / nu
+    if model == "kw":
+        sr = (200 / kp) ** 2 if kp <= 5 else 100 / kp + ((200 / kp) ** 2 - 100 / kp) * math.exp(5 - kp)
+    else:
+        sr = (50 / kp) ** 2 if kp <= 25 else 100 / kp
+    return ut**2 * sr / nu
+
+
 def run(name, model, su, f, n):
-    P = b1d.Problem(su, model, n)
+    P = Sourced(su, model, n)
     x = P.x
     walls = [e for e, kind in zip((su.x0, su.x1), su.bc) if kind == "wall"]
     wallfn = lambda y: np.min([np.abs(y - e) for e in walls], axis=0)
-    exact = {v: (f["om"](x) ** -0.5 if v == "p" else f[v](x)) for v in P.names}
+    if su.ks:       # two walls; the signed distance is smooth across them, so the stencils may step over a wall
+        wallfn = lambda y: np.minimum(y - su.x0, su.x1 - y)
+    exact = {v: (f["om"](x) ** (1.0 if su.ks else -0.5) if v == "p" else f[v](x)) for v in P.names}
     # the FD stencils must not step across a wall distance of zero
     xs = x.copy()
     for e, i in ((0, 0), (1, -1)):
-        if su.bc[e] == "wall":
+        if su.bc[e] == "wall" and not su.ks:
             xs[i] = x[i] + (0.01 if e == 0 else -0.01)
     L = operator(model, su, f, xs, wallfn)
     Q = np.zeros((P.n, P.nv))
     for j, v in enumerate(P.names):
-        Q[:, j] = 0.5 * f["om"](xs) ** -1.5 * L["om"] if v == "p" else -L[v]
+        if v == "p":        # the solver's unknown: omega on rough walls, omega^(-1/2) otherwise
+            Q[:, j] = -L["om"] if su.ks else 0.5 * f["om"](xs) ** -1.5 * L["om"]
+        else:
+            Q[:, j] = -L[v]
     for e, i in ((0, 0), (1, -1)):
         for j, v in enumerate(P.names):
+            if v == "nt" and su.ks:
+                continue                # Robin: the field satisfies it; the half-cell row takes the interior source
             if su.bc[e] == "wall" or (v == "w" and x[i] == 0):
                 target = su.ubc[e] if v == "u" else (1.0 if v == "th" else 0.0)
+                if v == "p" and su.ks:
+                    y = x[i : i + 1] if i == 0 else x[-1:]
+                    k_, om_ = f["k"](y)[0], f["om"](y)[0]
+                    du = D(f["u"], y)[0]
+                    if model == "kw":
+                        nut = k_ / max(om_, 0.875 * abs(du) / 0.3)
+                    else:                                   # F2 = 1 at the wall
+                        nut = 0.31 * k_ / max(0.31 * om_, abs(du))
+                    ut = math.sqrt(abs((su.nu + nut) * du))
+                    target = rough_omega(model, ut, su.nu, su.ks)
                 Q[i, j] = exact[v][i] - target
+    if "u" in P.names:
+        inner = -operator(model, su, f, np.array([su.x0, su.x1]), wallfn)["u"] if su.ks else None
+        if su.ks:
+            P.q_u = np.zeros(P.n)
+            P.q_u[0], P.q_u[-1] = inner[0], inner[1]
     F = {v: exact[v].copy() for v in P.names}
     g = {}
     ok, _ = P.newton(F, g, tol=1e-10, cfl=1e8, source=Q, maxit=60)
@@ -197,12 +248,24 @@ def cases():
     yield "similarity (sink)", S(0, 1, ("wall", "wall"), nu, ut, 1.0, G=0.0, sink=True), "wall", "low"
 
 
+def rough_cases():
+    """rough walls: S-A Robin condition and the k-omega / SST omega condition on a rough wall."""
+    S = b1d.Setup
+    nu, ut, ks = 0.01, (3.0, 3.0), 1.0
+    for geo, mk in (("planar", lambda: S(0, 1, ("wall", "wall"), nu, ut, 1.0, ubc=(0.3, 0.9), G=1.0, ks=ks)),
+                    ("cylindrical", lambda: S(1, 2, ("wall", "wall"), nu, ut, 0.5, m=1, G=1.0, ks=ks))):
+        for level in ("low", "high"):
+            yield f"{geo} rough {level}", mk(), "wall", level
+
+
 def main():
     ns = (100, 200, 400, 800)
-    print("B1D manufactured solutions: max error / max field, units of 1e-4, at n = 100 200 400 800; order 400->800")
+    print("B1D manufactured solutions: max error / max field, units of 1e-4, at n = 100 200 400 800; order 400->800" + solver_tag())
     bad = 0
-    for name, su, kind, level in cases():
+    for name, su, kind, level in list(cases()) + list(rough_cases()):
         f = fields(kind, su.x0, su.x1, level)
+        if su.ks:           # nu~ that satisfies d(nu~)/dn = nu~ / (0.03 ks) at both walls
+            f["nt"] = lambda r, a=su.x0, h=0.03 * su.ks: 0.15 * (h + (r - a) * (1 - (r - a)))
         for model in b1d.MODELS:
             res = [run(name, model, su, f, n) for n in ns]
             conv = all(r[0] for r in res)

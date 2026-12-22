@@ -1,0 +1,234 @@
+THE ANSWERS ARE INVENTED. No solver ran; no model is scored. * = single-code.
+rows: 121 (119 scored)
+
+== made-up A and B: every row run (label: 1-D, partial: F6 left out)
+headline with F7    [1-D] families F1,F2,F3,F4,F5,F7,F8, partial: F6 left out: made-up A: 100.0%  made-up B:  67.2%
+headline without F7 [wall-bounded 1-D] families F1,F2,F3,F4,F5,F8, partial: F6 left out: made-up A: 100.0%  made-up B:  70.1%
+family score (%) and rows passed at w/2, w, 2w of rows
+  F1   made-up A: 100.0  35/35/35 of 35 (35 run) | made-up B:  70.0  13/25/28 of 35 (35 run)
+  F2   made-up A: 100.0  24/24/24 of 24 (24 run) | made-up B:  69.4  8/17/20 of 24 (24 run)
+  F3   made-up A: 100.0  27/27/27 of 27 (27 run) | made-up B:  78.9  9/20/24 of 27 (27 run)
+  F4   made-up A: 100.0  2/2/2 of 2 (2 run) | made-up B:  50.0  1/1/1 of 2 (2 run)
+  F5   made-up A: 100.0  13/13/13 of 13 (13 run) | made-up B:  69.0  4/9/11 of 13 (13 run)
+  F6   made-up A: 100.0  7/7/7 of 7 (7 run) | made-up B:    --  3/4/4 of 7 (4 run)
+  F7   made-up A: 100.0  5/5/5 of 5 (5 run) | made-up B:  50.0  2/3/4 of 5 (5 run)
+  F8   made-up A: 100.0  6/6/6 of 6 (6 run) | made-up B:  83.3  3/5/5 of 6 (6 run)
+  all  made-up A: 119/119/119 of 119 (119 run) | made-up B: 43/84/97 of 119 (116 run)
+flow score (%)
+  F1 channel                 100.0  80.0 
+  F1 pipe                    100.0  66.7 
+  F1 open_channel            100.0  50.0 
+  F1 annulus_axial           100.0  83.3 
+  F2 couette                 100.0  66.7 
+  F2 couette_poiseuille      100.0  72.2 
+  F3 rotating_channel        100.0  66.7 
+  F3 rotating_pipe           100.0 100.0 
+  F3 curved_channel          100.0  70.0*
+  F4 injection_suction       100.0  50.0 
+  F5 rough_wall              100.0  71.4 
+  F5 rough_wall_transitional 100.0  66.7 
+  F6 compressible_channel    100.0 100.0 
+  F6 compressible_pipe       100.0    -- 
+  F7 plane_jet               100.0 100.0 
+  F7 round_jet               100.0   0.0 
+  F7 plane_wake              100.0   0.0 
+  F7 mixing_layer            100.0 100.0 
+  F8 sink_flow               100.0  83.3*
+fitted rows counted apart: passed/rows
+  F1 made-up A: not known 35/35 | made-up B: no label 25/35
+  F2 made-up A: not known 24/24 | made-up B: no label 17/24
+  F3 made-up A: not known 27/27 | made-up B: no label 20/27
+  F4 made-up A: not known 2/2 | made-up B: no label 1/2
+  F5 made-up A: fitted 13/13 | made-up B: no label 5/7, not fitted 4/6
+  F6 made-up A: not known 7/7 | made-up B: no label 4/7
+  F7 made-up A: fitted 5/5 | made-up B: fitted 3/5
+  F8 made-up A: not known 6/6 | made-up B: no label 5/6
+
+== made-up A, B and C: C leaves rows out (label: wall-bounded 1-D, partial: F1, F2, F3, F5, F6, F7 left out)
+headline with F7    [wall-bounded 1-D] families none, partial: F1, F2, F3, F5, F6, F7 left out: made-up A:    --%  made-up B:    --%  made-up C:    --%
+headline without F7 [wall-bounded 1-D] families F4,F8, partial: F1, F2, F3, F5, F6 left out: made-up A: 100.0%  made-up B:  66.7%  made-up C:  83.3%
+family score (%) and rows passed at w/2, w, 2w of rows
+  F1   made-up A: 100.0  35/35/35 of 35 (35 run) | made-up B:  70.0  13/25/28 of 35 (35 run) | made-up C:    --  10/23/27 of 35 (31 run)
+  F2   made-up A: 100.0  24/24/24 of 24 (24 run) | made-up B:  69.4  8/17/20 of 24 (24 run) | made-up C:    --  9/17/19 of 24 (22 run)
+  F3   made-up A: 100.0  27/27/27 of 27 (27 run) | made-up B:  78.9  9/20/24 of 27 (27 run) | made-up C:    --  9/14/16 of 27 (19 run)
+  F4   made-up A: 100.0  2/2/2 of 2 (2 run) | made-up B:  50.0  1/1/1 of 2 (2 run) | made-up C: 100.0  1/2/2 of 2 (2 run)
+  F5   made-up A: 100.0  13/13/13 of 13 (13 run) | made-up B:  69.0  4/9/11 of 13 (13 run) | made-up C:    --  3/5/5 of 13 (6 run)
+  F6   made-up A: 100.0  7/7/7 of 7 (7 run) | made-up B:    --  3/4/4 of 7 (4 run) | made-up C:    --  1/4/5 of 7 (6 run)
+  F7   made-up A: 100.0  5/5/5 of 5 (5 run) | made-up B:  50.0  2/3/4 of 5 (5 run) | made-up C:    --  2/4/4 of 5 (4 run)
+  F8   made-up A: 100.0  6/6/6 of 6 (6 run) | made-up B:  83.3  3/5/5 of 6 (6 run) | made-up C:  66.7  1/4/5 of 6 (6 run)
+  all  made-up A: 119/119/119 of 119 (119 run) | made-up B: 43/84/97 of 119 (116 run) | made-up C: 36/73/83 of 119 (96 run)
+flow score (%)
+  F1 channel                 100.0  80.0    -- 
+  F1 pipe                    100.0  66.7    -- 
+  F1 open_channel            100.0  50.0    -- 
+  F1 annulus_axial           100.0  83.3    -- 
+  F2 couette                 100.0  66.7    -- 
+  F2 couette_poiseuille      100.0  72.2    -- 
+  F3 rotating_channel        100.0  66.7    -- 
+  F3 rotating_pipe           100.0 100.0    -- 
+  F3 curved_channel          100.0  70.0*   -- 
+  F4 injection_suction       100.0  50.0 100.0 
+  F5 rough_wall              100.0  71.4    -- 
+  F5 rough_wall_transitional 100.0  66.7    -- 
+  F6 compressible_channel    100.0 100.0  75.0 
+  F6 compressible_pipe       100.0    --    -- 
+  F7 plane_jet               100.0 100.0 100.0 
+  F7 round_jet               100.0   0.0 100.0 
+  F7 plane_wake              100.0   0.0    -- 
+  F7 mixing_layer            100.0 100.0 100.0 
+  F8 sink_flow               100.0  83.3* 66.7 
+fitted rows counted apart: passed/rows
+  F1 made-up A: not known 35/35 | made-up B: no label 25/35 | made-up C: no label 23/35
+  F2 made-up A: not known 24/24 | made-up B: no label 17/24 | made-up C: no label 17/24
+  F3 made-up A: not known 27/27 | made-up B: no label 20/27 | made-up C: no label 14/27
+  F4 made-up A: not known 2/2 | made-up B: no label 1/2 | made-up C: no label 2/2
+  F5 made-up A: fitted 13/13 | made-up B: no label 5/7, not fitted 4/6 | made-up C: no label 5/13
+  F6 made-up A: not known 7/7 | made-up B: no label 4/7 | made-up C: no label 4/7
+  F7 made-up A: fitted 5/5 | made-up B: fitted 3/5 | made-up C: no label 4/5
+  F8 made-up A: not known 6/6 | made-up B: no label 5/6 | made-up C: no label 4/6
+
+== status counts over all rows
+  made-up A: pass 119, reported 2
+  made-up B: cannot run 1, fail 28, laminar 1, not run 3, not unique 1, pass 84, reported 2, unconverged 1
+  made-up C: fail 23, not run 23, pass 73, reported 2
+
+== every row: status and signed error (% of the centre; U+ for absolute bands), made-up A | B | C
+  channel.Ub.Re186                                    pass          +0.00      | pass          +0.00      | not run                 
+  channel.Ub.Re547                                    pass          +0.14      | pass          +0.28      | pass          -0.95     
+  channel.Ub.Re934                                    pass          -0.18      | pass          -0.35      | fail          +0.75 near
+  channel.Ub.Re2004                                   pass          +0.00      | unconverged              | fail          -2.50     
+  channel.Ub.Re4179                                   pass          +0.12      | pass          -0.79      | pass          +0.32     
+  pipe.Ub.Re496                                       pass          -0.18      | fail          +0.75 near | pass          +0.00     
+  pipe.Ub.Re1132                                      pass          +0.00      | fail          -2.15      | pass          +0.26     
+  pipe.Ub.Re1972                                      pass          +0.13      | pass          +0.36      | pass          -0.63     
+  pipe.Ub.Re3027                                      pass          -0.18      | pass          +0.00      | pass          +0.45     
+  pipe.Ub.Re6008                                      pass          +0.00      | pass          +0.15      | pass          -0.50     
+  pipe.Ub.Re12055                                     pass          +0.08      | pass          -0.35      | not run                 
+  superpipe.lambda.4af                                pass          -0.77      | pass          +1.98      | fail          -5.50     
+  superpipe.lambda.8f                                 pass          +0.00      | pass          -2.20      | pass          +0.88     
+  superpipe.lambda.11f                                pass          +0.48      | fail          +4.77 near | pass          +0.00     
+  superpipe.lambda.14f                                pass          -1.36      | fail          -9.71      | pass          +1.17     
+  superpipe.lambda.18f                                pass          +0.00      | pass          +2.20      | pass          -3.84     
+  superpipe.lambda.21f                                pass          +0.82      | pass          +0.00      | pass          +4.95     
+  open_channel.Ub.Re181                               pass          -0.18      | laminar                  | pass          -0.52     
+  open_channel.Ub.Re541                               pass          +0.00      | pass          -0.82      | fail          +1.76 near
+  open_channel.Ub.Re994                               pass          +0.14      | pass          +0.86      | fail          -2.38     
+  open_channel.Ub.Re1996                              pass          -0.30      | pass          -0.86      | not run                 
+  open_channel.Ub.Re3009                              pass          +0.00      | fail          +0.45 near | pass          +0.00     
+  open_channel.Ub.Re6010                              pass          +0.05      | fail          -0.75      | pass          +0.09     
+  annulus_axial.Cf_i.alpha0.0244                      pass          -0.35      | pass          +0.40      | pass          -0.70     
+  annulus_axial.Cf_i.alpha0.0476                      pass          +0.00      | pass          +0.00      | pass          +0.90     
+  annulus_axial.Cf_i.alpha0.111                       pass          +0.15      | pass          +0.30      | pass          -1.00     
+  annulus_axial.Cf_i.alpha0.2                         pass          -0.35      | pass          -0.70      | fail          +1.50 near
+  annulus_axial.Cf_i.alpha0.5                         pass          +0.00      | pass          +0.90      | fail          -2.50     
+  annulus_axial.Cf_i.alpha0.99                        pass          +0.25      | pass          -1.69      | pass          +0.68     
+  annulus_axial.Cf_o.alpha0.0244                      pass          -0.35      | not unique               | pass          +0.00     
+  annulus_axial.Cf_o.alpha0.0476                      pass          +0.00      | fail          -2.50      | not run                 
+  annulus_axial.Cf_o.alpha0.111                       pass          +0.15      | pass          +0.40      | pass          -0.70     
+  annulus_axial.Cf_o.alpha0.2                         pass          -0.35      | pass          +0.00      | pass          +0.90     
+  annulus_axial.Cf_o.alpha0.5                         pass          +0.00      | pass          +0.30      | pass          -1.00     
+  annulus_axial.Cf_o.alpha0.99                        pass          +0.22      | pass          -1.03      | fail          +2.20 near
+  couette.Cf.Re170                                    pass          -0.35      | pass          +0.90      | fail          -2.50     
+  couette.Cf.Re258                                    pass          +0.00      | pass          -1.00      | pass          +0.40     
+  couette.Cf.Re509                                    pass          +0.15      | fail          +1.50 near | pass          +0.00     
+  couette.Cf.Re989                                    pass          -0.35      | fail          -2.50      | pass          +0.30     
+  couette.Cf.Re1033                                   pass          +0.00      | pass          +0.40      | pass          -0.70     
+  couette.Cf.Re1975                                   pass          +0.15      | pass          +0.00      | not run                 
+  cp_kkh.Retau_fixed.CP1                              pass          -0.18      | cannot run               | pass          -0.50     
+  cp_kkh.Retau_fixed.CP2                              pass          +0.00      | pass          -0.64      | fail          +1.36 near
+  cp_kkh.Retau_fixed.CP3                              pass          +0.07      | pass          +0.45      | fail          -1.25     
+  cp_kkh.Retau_moving.CP1                             pass          -0.17      | pass          -0.50      | pass          +0.20     
+  cp_kkh.Retau_moving.CP2                             pass          +0.00      | fail         +12.65 near | pass          +0.00     
+  cp_kkh.Retau_moving.CP3                             pass          +2.32      | fail         -38.61      | pass          +4.63     
+  cp_corenflos.Retau_fixed.poiseuille_type            pass          -0.35      | pass          +0.40      | pass          -0.70     
+  cp_corenflos.Retau_fixed.intermediate_type          pass          +0.00      | pass          +0.00      | pass          +0.90     
+  cp_corenflos.Retau_fixed.couette_type.typcou4       pass          +0.15      | pass          +0.30      | pass          -1.00     
+  cp_corenflos.Retau_moving.poiseuille_type           pass          -0.35      | pass          -0.70      | not run                 
+  cp_corenflos.Retau_moving.couette_type.typcou4      pass          +0.00      | pass          +0.90      | fail          -2.50     
+  cp_cpqs.Retau_fpg.C3000a                            pass          +0.07      | pass          -0.50      | pass          +0.20     
+  cp_cpqs.Retau_fpg.C6000a                            pass          -0.17      | fail          +0.75 near | pass          +0.00     
+  cp_cpqs.Retau_fpg.C6000b                            pass          +0.00      | fail          -1.25      | pass          +0.15     
+  cp_cpqs.Retau_fpg.C12000a                           pass          +0.07      | pass          +0.20      | pass          -0.35     
+  cp_cpqs.Retau_fpg.C12000b                           pass          -0.18      | pass          +0.00      | pass          +0.45     
+  cp_cheng.Retau_top.Re4000                           pass          +0.00      | pass          +0.15      | pass          -0.50     
+  cp_cheng.Retau_top.Re6000                           pass          +0.07      | pass          -0.35      | fail          +0.75 near
+  rotating_channel.Retau_unstable.Reb31600.Ro0.45     pass          -0.17      | pass          +0.45      | fail          -1.25     
+  rotating_channel.Retau_unstable.Reb31600.Ro0.9      pass          +0.00      | pass          -0.50      | not run                 
+  rotating_channel.Retau_unstable.Reb31600.Ro1.2      pass          +0.08      | fail          +0.75 near | pass          +0.00     
+  rotating_channel.Retau_unstable.Reb30000.Ro1.5      pass          -0.18      | fail          -1.25      | pass          +0.15     
+  rotating_channel.Retau_unstable.Reb30000.Ro2.1      pass          +0.00      | pass          +0.20      | pass          -0.35     
+  rotating_channel.Retau_unstable.Reb30000.Ro2.7      pass          +0.07      | pass          +0.00      | pass          +0.45     
+  rotating_channel.Retau_stable.Reb31600.Ro0.45       pass          -0.17      | pass          +0.15      | pass          -0.50     
+  rotating_channel.Retau_stable.Reb31600.Ro0.9        pass          +0.00      | pass          -0.35      | fail          +0.75 near
+  rotating_channel.Retau_stable.Reb31600.Ro1.2        pass          +0.08      | pass          +0.45      | fail          -1.25     
+  rotating_channel.Retau_stable.Reb30000.Ro1.5        pass          -0.17      | pass          -0.50      | pass          +0.20     
+  rotating_channel.Retau_stable.Reb30000.Ro2.1        pass          +0.00      | fail          +0.75 near | pass          +0.00     
+  rotating_channel.Retau_stable.Reb30000.Ro2.7        pass          +0.08      | fail          -1.25      | not run                 
+  rotating_pipe.lambda.Re0_3020.16.N0.25.case31       pass          -0.35      | pass          +0.40      | not run                 
+  rotating_pipe.lambda.Re0_3020.16.N0.5.case32        pass          +0.00      | pass          +0.00      | not run                 
+  rotating_pipe.lambda.Re0_3020.16.N1.case33          pass          +0.16      | pass          +0.32      | not run                 
+  rotating_pipe.lambda.Re0_3020.16.N2.case34          pass          -0.35      | pass          -0.70      | not run                 
+  rotating_pipe.lambda.Re0_3020.16.N4.case35          pass          +0.00      | pass          +1.31      | not run                 
+  curved_channel.Cf_convex.R10.Re87000                pass          +0.15      | pass          -1.00      | pass          +0.40     
+  curved_channel.Cf_convex.R20.Re87000                pass          -0.35      | fail          +1.50 near | pass          +0.00     
+  curved_channel.Cf_convex.R3.Re87000                 pass          +0.00      | fail          -2.50      | pass          +0.30     
+  curved_channel.Cf_convex.R40.5.Re87000              pass          +0.15      | pass          +0.40      | pass          -0.70     
+  curved_channel.Cf_convex.R6.Re87000                 pass          -0.35      | pass          +0.00      | not run                 
+  curved_channel.Cf_concave.R10.Re87000               pass          +0.00      | pass          +0.30      | pass          -1.00     
+  curved_channel.Cf_concave.R20.Re87000               pass          +0.15      | pass          -0.70      | fail          +1.50 near
+  curved_channel.Cf_concave.R3.Re87000                pass          -0.35      | pass          +0.90      | fail          -2.50     
+  curved_channel.Cf_concave.R40.5.Re87000             pass          +0.00      | pass          -1.00      | pass          +0.40     
+  curved_channel.Cf_concave.R6.Re87000                pass          +0.15      | fail          +1.50 near | pass          +0.00     
+  injection.Cf_blown                                  pass          -0.35      | fail          -2.50      | pass          +0.30     
+  injection.Cf_suction                                pass          +0.00      | pass          +0.40      | pass          -0.70     
+  rough_pipe.lambda.rk15.logRe6.006                   pass          +0.30      | pass          +0.00      | pass          +1.80     
+  rough_pipe.lambda.rk30.6.logRe6.000                 pass          -0.70      | pass          +0.60      | pass          -2.00     
+  rough_pipe.lambda.rk60.logRe5.962                   pass          +0.00      | pass          -1.40      | not run                 
+  rough_pipe.lambda.rk126.logRe5.970                  pass          +0.30      | pass          +1.80      | fail          -5.00     
+  rough_pipe.lambda.rk252.logRe5.991                  pass          -0.70      | pass          -2.00      | pass          +0.80     
+  rough_channel.dU.Retau750.kplus75                   pass          +0.00      | fail          +1.20 near | pass          +0.00     
+  rough_channel.dU.Retau1000.kplus100                 pass          +0.13      | fail          -2.22      | pass          +0.27     
+  compressible_channel.Cf.CH15A                       pass          -0.35      | pass          +0.40      | pass          -0.70     
+  compressible_channel.Cf.CH15B                       pass          +0.00      | pass          +0.00      | pass          +0.90     
+  compressible_channel.Cf.CH15C                       pass          +0.15      | pass          +0.30      | pass          -1.00     
+  compressible_channel.Cf.CH3                         pass          -0.82      | pass          -1.64      | fail          +3.51 near
+  compressible_pipe.Cf.P15A                           pass          +0.00      | not run                  | fail          -2.50     
+  compressible_pipe.Cf.P15B                           pass          +0.15      | not run                  | not run                 
+  compressible_pipe.Cf.P15C                           pass          -0.35      | not run                  | pass          +0.00     
+  sink_flow.Re_theta.K1.5e-06                         pass          +0.00      | fail          -7.50      | pass          +0.90     
+  sink_flow.Re_theta.K2.5e-06                         pass          +2.68      | pass          +7.15      | pass         -12.51     
+  sink_flow.Re_theta.K2.75e-06                        pass          -1.05      | pass          +0.00      | pass          +2.70     
+  sink_flow.H.K1.5e-06                                pass          +0.00      | pass          +0.30      | pass          -1.00     
+  sink_flow.H.K2.5e-06                                pass          +0.20      | pass          -0.92      | fail          +1.98 near
+  sink_flow.H.K2.75e-06                               pass          -0.35      | pass          +0.90      | fail          -2.50     
+  free_shear.S.plane_jet                              pass          +0.00      | pass         -22.07      | pass          +8.83     
+  free_shear.S.round_jet                              pass          +1.94      | fail         +19.42 near | pass          +0.00     
+  free_shear.S.plane_wake                             pass         -10.61      | fail         -75.79      | not run                 
+  free_shear.S.mixing_r0                              pass          +3.00      | pass          +0.00      | pass         +18.00     
+  free_shear.S.mixing_r06                             pass          -7.03      | pass          +6.02      | pass         -20.08     
+  rough_channel.dU_trans.barros_p05.pt06              pass          +0.02      | pass          +0.13      | not run                 
+  rough_channel.dU_trans.barros_p15.pt26              pass          -0.05      | pass          -0.15      | not run                 
+  rough_channel.dU_trans.grit.Retau180.kplus15        pass          +0.00      | fail          +0.45 near | not run                 
+  rough_channel.dU_trans.graphite.Retau90.kplus15     pass          +0.05      | fail          -0.75      | not run                 
+  rough_channel.dU_trans.grit.Retau240.kplus40        pass          -0.10      | pass          +0.12      | not run                 
+  rough_channel.dU_trans.graphite.Retau240.kplus40    pass          +0.00      | pass          +0.00      | not run                 
+  free_shear.S.round_wake                             reported      +0.00      | reported     +17.42      | reported     -30.49     
+  free_shear.S.mixing_r09                             reported      +0.00      | reported      -7.00      | reported     +15.00     
+
+Markdown tables: 13 sections; notes on the full row set: 16
+  - Not blind: our code had touched the data of 106 of the 108 wall-bounded rows before the benchmark existed, and every F7 and transitional row was seen. Neither the rows nor the bands were set blind, and the band rule moved known results, mostly in favour of the reference models.
+  - Not comparable with scores from SU2 or from benchmark v7.
+  - Classes with no data here: heated, stratified, Ekman, oscillating, Taylor-Couette. Reported, never scored: round wake, mixing layer r = 0.9, homogeneous shear, strain and rotation, isotropic decay.
+  - Band wider than 25% of its centre (flagged): free_shear.S.plane_wake, free_shear.S.round_wake.
+  - 78 of the 108 wall-bounded bands are the chosen floor, not a measured uncertainty.
+  - Results may be called converged 1-D scores on the wall-bounded 1-D rows.
+  - Bands set by the source against itself: cp_kkh.Retau_fixed.CP2 0.9%, cp_kkh.Retau_moving.CP2 8.4%, cp_kkh.Retau_moving.CP3 15.4%, compressible_channel.Cf.CH3 2.3%. The two moving-wall rows catch large errors only.
+  - Couette-Poiseuille KKH CP2: its two walls are not independent tests. A rule that obeys the force balance passes both only if its fixed wall lands between 0 and +0.91%.
+  - Superpipe: the source states ± with no level, so the figure is doubled (2.2% on lambda). Rows 18f and 21f (±5.5%) separate models poorly, and their independent evidence lies on the low side only.
+  - Open channel at Re_tau 3009 and 6010: 0.3% is probably too tight, because independent simulations at lower Re_tau differ from this source by 0.5 to 1.2%.
+  - 25 centres have no second route and 13 more are checked only indirectly; they stand on the transcription alone and are marked so. The open channel centre at Re_tau 994 and the supersonic channel centres are themselves profile integrals.
+  - Curved channel: one-dimensional in r, with no Dean cells. The reference averages over them, so a miss may come from the missing cells as well as from the rule.
+  - Wilcox's roughness condition is stated up to k_s+ of about 400; the Nikuradse rows go to about 3000. A result of that condition there is an extrapolation.
+  - F7: calibration flows for S-A (unverified), k-ω 2006 and principle-c1; SST not known. A pass means inside the scatter of measured spreading rates, not accuracy and not prediction. Mixing r = 0 separates none of the reference models, and r = 0.6 cannot order them. The bands and the jet averaging window were not set blind. The similarity forms drop terms that the measured flows keep.
+  - Transitional roughness: the rows test the shape of the transition for a given k_s, not drag from geometry. The two Barros bands (0.15) equal our own digitisation error, and their half-height comes from the facility's description. The graphite row at Re_tau 90 also tests the smooth channel near relaminarisation. k_s/delta is 0.145 to 0.222 on three rows.
+  - Calibration labels of the 108 wall-bounded rows and of F7 follow different standards; they are to be reconciled before any count is compared across families.

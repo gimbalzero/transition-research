@@ -25,8 +25,8 @@ no turbulence model has been run on any row; F7 and F5-transitional are not read
   Couette Re 509: centre 0.0050274 from LM2018 run R0500_100PI, the paper's main case (100 pi box) (row source 0.00505552); w 0.01 (w_iii)
   rows flagged non-discriminating (w > 25% of the centre, w a fraction): 0 of 108
   wi_source counts: {'none': 61, 'full': 14, 'partial': 8, 'not obtained': 25}
-  digitisation flags (not w_i): [('sink_flow.Re_theta.K2.75e-06', 'our digitisation of Fig. 1 (lo'), ('sink_flow.H.K1.5e-06', 'our digitisation of Fig. 2: ab'), ('sink_flow.H.K2.5e-06', 'our digitisation of Fig. 2: ab'), ('sink_flow.H.K2.75e-06', 'our digitisation of Fig. 2: ab')]
-  sink flow w: [('5e-06', 'Re_theta', 0.03), ('5e-06', 'Re_theta', 0.03), ('75e-06', 'Re_theta', 0.03), ('5e-06', 'H', 0.01), ('5e-06', 'H', 0.01), ('75e-06', 'H', 0.01)]
+  digitisation flags (not w_i): [('sink_flow.Re_theta.K2.75e-06', 'our digitisation of Fig. 1 (lo'), ('sink_flow.H.K1.5e-06', 'our digitisation of Fig. 2: +-'), ('sink_flow.H.K2.5e-06', 'our digitisation of Fig. 2: +-'), ('sink_flow.H.K2.75e-06', 'our digitisation of Fig. 2: +-')]
+  sink flow w: [('5e-06', 'Re_theta', 0.03), ('5e-06', 'Re_theta', 0.1787), ('75e-06', 'Re_theta', 0.03), ('5e-06', 'H', 0.01), ('5e-06', 'H', 0.0132), ('75e-06', 'H', 0.01)]
   seen rows: 106 of 108 ; not seen: ['injection_suction']
 
 == 2. Alternative variables the judge said give the same result ==
@@ -281,18 +281,18 @@ compressible_pipe.Cf  [C_f (pipe)]  3 rows
 
 sink_flow.Re_theta  [R_theta]  3 rows
   sink_flow.Re_theta.K1.5e-06                                     690 w=0.03 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
-  sink_flow.Re_theta.K2.5e-06                                     415 w=0.03 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
-  sink_flow.Re_theta.K2.75e-06                                    393 w=0.03 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
+  sink_flow.Re_theta.K2.5e-06                                     415 w=0.1787 (w_ii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
+  sink_flow.Re_theta.K2.75e-06                                    385 w=0.03 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
 
 sink_flow.H  [shape factor H]  3 rows
-  sink_flow.H.K1.5e-06                                          1.435 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
-  sink_flow.H.K2.5e-06                                          1.544 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
-  sink_flow.H.K2.75e-06                                         1.553 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
+  sink_flow.H.K1.5e-06                                          1.419 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
+  sink_flow.H.K2.5e-06                                           1.53 w=0.0132 (w_ii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
+  sink_flow.H.K2.75e-06                                          1.54 w=0.01 (w_iii)  T2 n/a  cal snr/nn/snr  w_i none  seen True
 
 == 5. Band summary ==
-w set: {'w_ii': 16, 'w_iii': 80, 'w_i': 6, 'w_c': 4, 'w_i_partial': 2}
+w set: {'w_ii': 18, 'w_iii': 78, 'w_i': 6, 'w_c': 4, 'w_i_partial': 2}
 non-discriminating rows (w > 25% of centre): none
-rows with w_ii > 0: [('channel.Ub.Re186', 0.00854), ('channel.Ub.Re547', 0.00948), ('channel.Ub.Re2004', 0.00999), ('channel.Ub.Re4179', 0.00792), ('pipe.Ub.Re1132', 0.00858), ('pipe.Ub.Re1972', 0.00897), ('superpipe.lambda.8f', 0.01418), ('superpipe.lambda.11f', 0.03178), ('superpipe.lambda.14f', 0.03885), ('superpipe.lambda.18f', 0.05492), ('superpipe.lambda.21f', 0.05496), ('open_channel.Ub.Re181', 0.00516), ('open_channel.Ub.Re541', 0.01174), ('open_channel.Ub.Re994', 0.0095), ('open_channel.Ub.Re1996', 0.00861), ('annulus_axial.Cf_i.alpha0.99', 0.01692), ('annulus_axial.Cf_o.alpha0.99', 0.01465), ('couette.Cf.Re509', 0.00836)]
+rows with w_ii > 0: [('channel.Ub.Re186', 0.00854), ('channel.Ub.Re547', 0.00948), ('channel.Ub.Re2004', 0.00999), ('channel.Ub.Re4179', 0.00792), ('pipe.Ub.Re1132', 0.00858), ('pipe.Ub.Re1972', 0.00897), ('superpipe.lambda.8f', 0.01418), ('superpipe.lambda.11f', 0.03178), ('superpipe.lambda.14f', 0.03885), ('superpipe.lambda.18f', 0.05492), ('superpipe.lambda.21f', 0.05496), ('open_channel.Ub.Re181', 0.00516), ('open_channel.Ub.Re541', 0.01174), ('open_channel.Ub.Re994', 0.0095), ('open_channel.Ub.Re1996', 0.00861), ('annulus_axial.Cf_i.alpha0.99', 0.01692), ('annulus_axial.Cf_o.alpha0.99', 0.01465), ('couette.Cf.Re509', 0.00836), ('sink_flow.Re_theta.K1.5e-06', 0.0146), ('sink_flow.Re_theta.K2.5e-06', 0.1787), ('sink_flow.H.K1.5e-06', 0.0068), ('sink_flow.H.K2.5e-06', 0.0132)]
 rows with w_i > 0: [('superpipe.lambda.4af', 0.022), ('superpipe.lambda.8f', 0.022), ('superpipe.lambda.11f', 0.022), ('superpipe.lambda.14f', 0.022), ('superpipe.lambda.18f', 0.022), ('superpipe.lambda.21f', 0.022), ('open_channel.Ub.Re181', 0.003), ('open_channel.Ub.Re541', 0.003), ('open_channel.Ub.Re994', 0.003), ('open_channel.Ub.Re1996', 0.003), ('open_channel.Ub.Re3009', 0.003), ('open_channel.Ub.Re6010', 0.003), ('couette.Cf.Re509', 0.00903), ('couette.Cf.Re1033', 0.004), ('couette.Cf.Re1975', 0.004), ('rotating_pipe.lambda.Re0_3020.16.N0.25.case31', 0.0074), ('rotating_pipe.lambda.Re0_3020.16.N0.5.case32', 0.0054), ('rotating_pipe.lambda.Re0_3020.16.N1.case33', 0.0108), ('rotating_pipe.lambda.Re0_3020.16.N2.case34', 0.006), ('rotating_pipe.lambda.Re0_3020.16.N4.case35', 0.0146), ('rough_channel.dU.Retau750.kplus75', 0.79861), ('rough_channel.dU.Retau1000.kplus100', 0.88954)]
 near-miss matches (independent reference within 2.5% of the row parameter but not within 2%):
    annulus_axial.Cf_i.alpha0.5: W2026 at (0.5, 2450.0) is 2.20% away

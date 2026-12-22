@@ -14,8 +14,12 @@ One dimension at a time. **1-D is finished first**, then 2-D, then 3-D, then che
 
 - The 1-D benchmark is [b1d/SPEC.md](reports/turbmom_ops/b1d/SPEC.md). It governs everything 1-D and is scored with a
   verified 1-D solver. A 1-D miss goes back to the 1-D derivation; a 2-D or 3-D result never blocks or fails a 1-D row.
-- The standard models (S-A, k-ω 2006, SST) are scored on it first. **Our own rules are not run on it until the owner
-  says so.**
+- The standard models (S-A, k-ω 2006, SST) are scored on it first. **Our own rules are not run on it until those
+  scores are in and judged** (owner's go, 2026-12-22). Then each new version is judged, frozen and scored once on every row,
+  and every version is reported; two rows are kept as a final check (SPEC section 9).
+- **Before any 2-D or 3-D work, that dimension gets the same setup as 1-D**, all six steps of
+  [parked_2d_3d](reports/turbmom_ops/parked_2d_3d/README.md): own page, checked targets, source-based limits, judged
+  freeze, verified solver with a frozen scoring script, standard models first.
 - 2-D and 3-D work is parked in [parked_2d_3d](reports/turbmom_ops/parked_2d_3d/README.md). From the 2-D stage on, SU2 is
   the solver of record, CFL3D the second checker, and one tensor form of the rule must reproduce its 1-D answers (R11).
 - The README bar is the older in-house reading (benchmark v7) until rows are re-scored, and says so.
@@ -66,7 +70,7 @@ These keep the results believable. They bind every session, and speed is never a
 
 - Finish the task. Where a detail is open, choose sensibly, go on, and record the choice. Fix what the task needs;
   report other improvements instead of making them.
-- **The owner decides:** changes to the goal, anything frozen or the benchmark; running our rules on B1D; opening the
+- **The owner decides:** changes to the goal, anything frozen or the benchmark; when 1-D is done; opening the
   sealed held-out set; moving to 2-D or 3-D; anything hard to undo or visible outside the repository.
 - Reports say what changed, what failed, what was assumed and what was not checked, and state as fact only what a tool
   result shows. Check before answering a question about status.

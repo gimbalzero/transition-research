@@ -126,26 +126,55 @@ def cases(path=ROWS):
 
 
 def limits(rows):
-    """limit(name, value) of the grid-doubling test: min(0.1 %, w/5) relative, min(0.1 % of |centre|, w/5) absolute."""
+    """{quantity: limit(value)} for the quantities that rows score, and only those (SPEC section 4 step 2):
+    min(0.1 %, w/5) of the value, or min(0.1 % of |centre|, w/5) for an absolute band."""
     table = {}
     for r in rows:
         w = r["w"]
         if r["value_unit"].startswith("fraction"):
-            table[quantity_key(r)] = ("rel", min(1e-3, w / 5))
+            table[quantity_key(r)] = (lambda v, lim=min(1e-3, w / 5): lim * abs(v))
         else:
-            table[quantity_key(r)] = ("abs", min(1e-3 * abs(r["value_centre"]), w / 5))
-
-    def limit(name, value):
-        kind, lim = table.get(name, ("rel", 1e-3))
-        return lim * abs(value) if kind == "rel" else lim
-
-    return limit
+            table[quantity_key(r)] = (lambda v, lim=min(1e-3 * abs(r["value_centre"]), w / 5): lim)
+    return table
 
 
-def run_case(case, rows, model, **kw):
-    """status and values of one row case (SPEC section 4).  Values are not compared with anything here."""
-    res = b1d.two_starts(case, model, limits(rows), **kw)
-    keys = [quantity_key(r) for r in rows]
-    return dict(status=res["status"],
-                rows={r["row_id"]: res["values"][k] for r, k in zip(rows, keys)} if res["values"] else {},
-                starts=[{k: s[k] for k in ("status", "values", "n", "why")} for s in res["starts"]])
+def run_case(case, rows, model, beside=None, **kw):
+    """the raw records of one row case, per row and solve, both starts (reports/turbmom_ops/b1d/scoring.md).  Nothing
+    is compared with a centre or a band, and no status is decided here: the scorer does both.
+
+    beside: a dict that receives what the scorer has no field for, {row_id: {"finer_grids": {solve: [start 1,
+    start 2]}, "newton_correction": {solve: value}, "newton_shift": {solve: value}, "failed_checks": [line],
+    "gap_mean": value (curved channel only)}} (SPEC section 4; tools/b1d_adapter.py).  newton_correction: the largest
+    b1d.newton_correction over both starts (accepted grids, their check solves, finer grids); above 1e-5 the row is held.
+    newton_shift: the change of the quantity on adding one such correction, in units of the step-2 limit, over the
+    flagged solves (0.0 if none).  failed_checks: the check solves of either start that failed to iterate."""
+    lim = limits(rows)
+    finer, newton, shift, failed = [{}, {}], [{}, {}], [{}, {}], [[], []]
+    runs = [b1d.records(case, model, mult, lim, finer=finer[i], newton=newton[i], shift=shift[i], failed=failed[i],
+                        **kw) for i, mult in enumerate((1.0, 10.0))]
+    out = {}
+    for row in rows:
+        q = quantity_key(row)
+        out[row["row_id"]] = {s: {"starts": [runs[0][q][s], runs[1][q][s]]} for s in runs[0][q]}
+        if beside is None:
+            continue
+        note = beside[row["row_id"]] = {}
+        if q in finer[0] and q in finer[1]:
+            note["finer_grids"] = {s: [finer[0][q][s], finer[1][q][s]] for s in finer[0][q]}
+        for name, both in (("newton_correction", newton), ("newton_shift", shift)):
+            worst = note[name] = {}
+            for c in both:
+                for s, v in c.get(q, {}).items():
+                    worst[s] = max(v, worst.get(s, 0.0))
+        note["failed_checks"] = failed[0] + failed[1]
+        first = runs[0][q].get("main", {})
+        if case["flow"] == "curved_channel" and "grids" not in first:
+            note["gap_mean_failed"] = "no accepted pair"
+        if case["flow"] == "curved_channel" and "grids" in first:
+            side = b1d.CaseRun(dict(case, bulk="gap"), model, 1.0, kw.get("tol", 1e-7))
+            value = side.level(first["grids"][1])
+            if side.ok:
+                note["gap_mean"] = value[q]
+            else:
+                note["gap_mean_failed"] = "; ".join(side.note) or "iteration did not converge"
+    return out

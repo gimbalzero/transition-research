@@ -3,6 +3,23 @@
 Parked on 2026-12-21 by the owner's decision: 1-D first, then 2-D, then 3-D, then cross-validation across dimensions.
 Nothing here can change a 1-D score.
 
+## Before anything starts: the same setup as 1-D (owner, 2026-12-21)
+No 2-D work starts, and later no 3-D work, until that dimension has the same setup as 1-D, built in this order. No model
+is scored in it before step 6. The 1-D version of each step is the pattern to copy.
+
+| Step | What must exist | The 1-D pattern |
+|---|---|---|
+| 1. One governing page | flows, scored number, statuses, pass rule, score, reference models, what "checked off" means; it stands alone, so no other dimension can change a score in it | [`b1d/SPEC.md`](../b1d/SPEC.md) |
+| 2. Rows with checked targets | every target traced to its primary source and checked by a second route where the data allow; row files rebuilt by a script | `b1d/rows.json`, `tools/b1d_rows.py`, `validation/turbmom_b1d_targets.py` |
+| 3. Error limits from the sources | the largest of the source's own uncertainty, independent sources, and the source against itself; a floor only when neither of the first two exists | `tools/b1d_bands.py`, [`b1d/bands.md`](../b1d/bands.md) |
+| 4. Judged and frozen | the judge passes page, rows and limits; later changes need the owner, are listed on the page and are judged again | SPEC sections 11 to 13, `judge/b1d_*` |
+| 5. Verified solver and frozen scoring script | solver tolerances committed before the first run; exact and manufactured solutions; an independent second code, compared over a sweep of conditions ([`lessons.md`](../lessons.md), "Finding solver bugs"); the judge's audit. The scoring script is tested on made-up answers and frozen before real ones exist | SPEC section 8, `b1d/solver_verification_plan.md`, [`b1d/scoring.md`](../b1d/scoring.md) |
+| 6. Standard models first | S-A, k-ω 2006 and SST are scored; our rule only on the owner's go, with its constants frozen | SPEC sections 7 and 9 |
+
+What differs by dimension: SU2 is the solver of record and CFL3D the second code, convergence is shown on meshes, and the
+rule's tensor form must reproduce its 1-D answers (R11). The parked results below were made before this setup existed: they
+are starting material, not scores.
+
 ## Order when it resumes
 1. **2-D set.** (a) The 1-D flows as 2-D slabs, to show the 2-D codes reproduce the 1-D answers. (b) NASA TMR cases.
    (c) Marched layers: zero- and adverse-pressure-gradient boundary layers, wall jet, jet in co-flow. (d) Separated flows.

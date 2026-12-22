@@ -1,0 +1,53 @@
+# Register: versions of our rule on B1D
+
+Governed by [SPEC.md](SPEC.md) section 9. The scoring script is frozen and does not record how many versions were
+tried, their constants or a new calibration set, so this page does. It accompanies every quoted score of our rule.
+
+## Versions scored
+
+None. The three reference models come first.
+
+| # | Name, commit | Broken assumption it repairs | Constants | Calibration rows | Judge reports (DERIVATION, GATE) | Rows passed; outside the calibration list; that a reference fails | Rows lost; rows worse by more than w/5 |
+|---|---|---|---|---|---|---|---|
+
+## Screens on section 3 flows
+
+Counted as SPEC section 9 says (formulas or values times flows, paper work included), from 2026-12-22 on. Work
+before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
+already been touched by some version of our code (SPEC section 9).
+
+**M so far: 61.**
+
+| Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
+|---|---|---|---|---|---|
+| 3 | 12-22 | C3 swirl ingredient: eddy viscosity and two pressure-strain forms, <v_r v_theta> = 0 | rotating pipe, 15 simulation cases | exponent of the swirl profile | killed: holds only at weak rotation; [report](../ideas/inventor/2026-12-22_rotation_curvature_wall_motion.md) |
+| 2 | 12-22 | C3, shear-stress suppression with a frozen time scale, two forms | rotating pipe | stress factor | killed for N ≥ 0.5 to 1 |
+| 1 | 12-22 | C3, same with production = dissipation (after the fact) | rotating pipe | stress factor | killed: zero at N ≥ 1 |
+| 4 | 12-22 | C1, local stress balance, LRR-IP: s(W) and v2/k | curved channel at Re_b 40000, plane channel at Re_τ 2000 | structure ratio | convex side within 6% for r_c/H ≥ 10; concave side killed for r_c/H ≤ 20 |
+| 2 | 12-22 | C1 with SSG (after the fact; constants from memory, unverified) | the same two | structure ratio | 3-15% at r_c/H 40.5 and 20; killed for r_c/H ≤ 10 |
+| 6 | 12-22 | v2 as the carrier: uv/v2, ν_t/(v′y), v′+ | plane Couette at Re_τ 507 and 986, plane channel | constancy between the flows | not supported: the difference is in the structure ratio and the length |
+| 2 | 12-22 | C2, transported ratio r = k/k_principle, two diffusion forms ([script](../ideas/inventor/2026-12-22_scripts/screen_c2.py), [output](../ideas/inventor/2026-12-22_scripts/screen_c2_output.txt)); fail line written first | curved channel at Re_b 40000, r_c/H 6, 10, 20 | eddy viscosity against the simulation's, normalised by the plane channel | killed: concave side 0.08-0.13 (allowed 0.75-1.25); convex side 1.10-1.27 at r_c/H 10 and 20, 0.15-0.17 at 6 |
+| 2 | 12-22 | EB-RSM as published (Manceau 2015), solver reproduction ([page](rsm_equations.md)) | plane channel at Re_τ 178, 392, 587; pipe at Re_τ 180, 360, 1000 | C_f and U_c+ against a published solution of the same model | reproduced within 1% (channel); no pipe comparison |
+| 4 | 12-22 | EB-RSM as published, screen S-RSM ([plan](screen_rsm_plan.md), [report](screen_rsm.md)) | rotating channel Re_b 20000; curved channel Re_b 40000; rotating pipe Re_b 44001; plane Couette Re_τ 700 | wall friction by wall | in between: 1 of 4 flows inside 5% at mild points (pipe), 1 above 15% (rotating channel) |
+| 4 | 12-22 | published pressure-strain and dissipation closure on simulated stresses, S-PHI ([plan](screen_phi_plan.md), [result](screen_phi.md)); the fourth is post hoc | plane channel, curved channel Re_b 40000, plane Couette Re_τ 986 and 1976 | shear and wall-normal stress balance | formally undecided (control line ambiguous); holds on the mild convex wall, misses on the concave wall and in Couette |
+| 11 | 12-22 | roll equation on the straight-channel eddy viscosity, test of neutrality, S-A ([report](../ideas/inventor/2026-12-22_roll_carried_stress.md)); 3 of the 11 are a defective first script, discarded | curved channel Re_b 20000 and 40000, r_c/H 6, 10, 20, 40.5 | how far the simulated mean is from neutral | killed by its line: 0.24-0.31 at r_c/H 6 and 10 (allowed 1/3 to 3) |
+| 8 | 12-22 | the same, onset test S-B | the same cases | predicted onset against extra eddy viscosity | not killed; no case is below onset, so weak |
+| 12 | 12-22 | forced roll with finite gain, S-C (8 of the 12 post hoc) | Couette and channel formulas, Re_τ 500 and 2000 | roll flux per unit energy | about 2 when compared fairly: only the roll height ratio |
+
+## Owed before version 1
+
+- Done 2026-12-22: the [statement of the form](version1_statement.md) used on each flow, judged FROZEN WITH LIMITS. It has a form on
+  106 rows and none on the 13 rough-wall rows, so version 1 cannot pass all 117. Its solver is upheld with limits
+  ([audit](../judge/b1d_version1_solver_audit.md), [difference check](../judge/b1d_version1_solver_diffcheck.md)): 104 rows can be solved, 13 cannot run, 2 are held back. Still owed: small adapter fixes, then the scores of the three reference models.
+- Calibration labels: the judged statement counts 50 rows as calibration and 54 not. In `rows.json`, 108 of 119 rows have none, and the frozen script accepts only the label sets it was frozen with. For a
+  later version the calibration rows are listed here.
+
+## For the owner
+
+- `goal.md` says the sealed set is read for each refitted version; the vault says it is opened once. The stricter one is
+  followed here: once. `goal.md` was not edited.
+
+## Final check
+
+Not run. The two injection/suction rows are kept for the first version that passes the other 117 rows (owner,
+2026-12-22; SPEC section 9).

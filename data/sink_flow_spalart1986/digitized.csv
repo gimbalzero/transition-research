@@ -1,0 +1,11 @@
+quantity,K,series,value,rel
+Re_theta,1.5e-6,Spalart1986,689.3,
+Re_theta,1.5e-6,JonesLaunder1972,679.2,-0.0146
+Re_theta,2.5e-6,Spalart1986,415.4,
+Re_theta,2.5e-6,JonesLaunder1972,341.2,-0.1787
+Re_theta,2.75e-6,Spalart1986,385.4,
+H,1.5e-6,Spalart1986,1.4181,
+H,1.5e-6,JonesLaunder1972,1.4277,+0.0068
+H,2.5e-6,Spalart1986,1.5288,
+H,2.5e-6,JonesLaunder1972,1.5490,+0.0132
+H,2.75e-6,Spalart1986,1.5378,

@@ -118,8 +118,9 @@ Rules enforced by this tool:
 | CS-A22 | negative | Inner scaling of the total stress fails at fixed y+ by exactly y+/Re_tau (clean-slate ledger row A22) | after | **N0** published as stated | high | shallow (0) | Exact channel balance tau+ = 1 - y+/Re_tau; first inner correction in Afzal and Yajnik 1973 and Monkewitz and Nagib 2023 | none | [report](prior_art_reports/cleanslate_A18_A22.md) |  |
 | Scout 2026-12-16 charter 3 (dynamic-SGS LES with dynamic slip wall) | idea | Charter 3 dynamic-SGS LES with dynamic slip wall (kill test) | before | **N0** published as stated | high | shallow (1) | Bae, Lozano-Duran, Bose & Moin 2019 JFM 859 dynamic slip wall model with dynamic Smagorinsky | none; it is the published method itself | [report](prior_art_reports/d79_before_and_charter3_kill_test.md) |  |
 | neg-initial-conditions | negative | Free-shear spreading rates depend on initial conditions and a single self-similar state may not exist | after | **N0** published as stated | medium | stored (0) | George 1989, self-preservation of turbulent flows and its relation to initial conditions (Advances in Turbulence); Bell and Mehta 1990 AIAA J. 28 | none | [report](prior_art_reports/neg_initial_conditions.md) |  |
+| stress-closure-1d | idea | Carried or algebraic Reynolds stresses, one constant set, for the whole 1-D benchmark | before | **N0** published as stated | high | standard (3) | Wallin & Johansson 2000; Manceau & Hanjalic 2002 | none for adopting it; a pass on every B1D flow with one frozen set has not been shown. A derived form with fewer constants would be N2 as an aim | [report](prior_art_reports/stress_closure_1d.md) |  |
 
-Items rated: 83. N0 3, N1 25, N2 55, N3 0, N4 0.
+Items rated: 84. N0 4, N1 25, N2 55, N3 0, N4 0.
 
 ## Open obligations
 
@@ -223,3 +224,4 @@ Items rated: 83. N0 3, N1 25, N2 55, N3 0, N4 0.
 | 2026-12-19 | separated-growth-young-layer | after | N2 | shallow | `03f1ab3` |
 | 2026-12-19 | I27-self-excited-young-layer | before | N2 | shallow | `969ba0a` |
 | 2026-12-20 | D88 | before | N1 | standard | `8db6639` |
+| 2026-12-22 | stress-closure-1d | before | N0 | standard | `89920fb` |

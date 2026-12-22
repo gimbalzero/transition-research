@@ -1,7 +1,7 @@
 rows 108
-set by: a 6, a_partial 2, b 16, c 4, floor 80
-rows with an independent source: 18
-bands wider than the floor: 26; narrower: 2
+set by: a 6, a_partial 2, b 18, c 4, floor 78
+rows with an independent source: 22
+bands wider than the floor: 28; narrower: 2
 channel.Ub.Re186                                           a=0(none) b=0.00854227 half=0.00427113 c=0 band=0.00854227 b 
 channel.Ub.Re547                                           a=0(none) b=0.00948338 half=0.00510148 c=0 band=0.00948338 b 
 channel.Ub.Re934                                           a=0(none) b=- half=- c=0 band=0.005 floor 
@@ -104,9 +104,9 @@ compressible_channel.Cf.CH3                                a=0(none) b=- half=- 
 compressible_pipe.Cf.P15A                                  a=0(none) b=- half=- c=0.000173163 band=0.01 floor 
 compressible_pipe.Cf.P15B                                  a=0(none) b=- half=- c=0.00161605 band=0.01 floor 
 compressible_pipe.Cf.P15C                                  a=0(none) b=- half=- c=0.000507889 band=0.01 floor 
-sink_flow.Re_theta.K1.5e-06                                a=0(none) b=- half=- c=0 band=0.03 floor 
-sink_flow.Re_theta.K2.5e-06                                a=0(none) b=- half=- c=0 band=0.03 floor 
+sink_flow.Re_theta.K1.5e-06                                a=0(none) b=0.0146 half=0.0073 c=0 band=0.03 floor 
+sink_flow.Re_theta.K2.5e-06                                a=0(none) b=0.1787 half=0.08935 c=0 band=0.1787 b 
 sink_flow.Re_theta.K2.75e-06                               a=0(none) b=- half=- c=0 band=0.03 floor 
-sink_flow.H.K1.5e-06                                       a=0(none) b=- half=- c=0 band=0.01 floor 
-sink_flow.H.K2.5e-06                                       a=0(none) b=- half=- c=0 band=0.01 floor 
+sink_flow.H.K1.5e-06                                       a=0(none) b=0.0068 half=0.0034 c=0.00659721 band=0.01 floor 
+sink_flow.H.K2.5e-06                                       a=0(none) b=0.0132 half=0.0066 c=0 band=0.0132 b 
 sink_flow.H.K2.75e-06                                      a=0(none) b=- half=- c=0 band=0.01 floor 
