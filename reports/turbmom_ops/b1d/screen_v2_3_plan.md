@@ -89,3 +89,30 @@ S-RENEW keeps local homogeneity, uses the simulated shear, and lets an eddy's li
 | Forced linear theory of the turbulent *rotating* pipe | Müller et al. (JFM, online December 2024): resolvent analysis of a turbulent *swirling* pipe flow, inertial-wave-driven swirl fluctuations; abstract-level, from one search. No forced linear study of the stresses in the axially rotating turbulent pipe was found |
 
 The method is published for other flows; nothing here is claimed as new.
+
+---
+
+## Control result (N = 0), run once after the lines were committed at 12f8cac
+
+Output, unedited: `screens/screen_v2_3_control.txt`. Nothing at N > 0 has been run. No line, shape or number was changed.
+
+**C fails, so by the plan the screen is undecided and stops here unless the judge rules otherwise.**
+
+| Shape | (a) coefficient over simulated (0.67 to 1.5) | (b) its spread (max 1.35) | (c) spread of u_r u_z / r (max 1.5) | C |
+|---|---|---|---|---|
+| uniform | 0.89 to 0.92 | 1.08 to 1.09 | **3.3 to 3.7** | fails clearly |
+| local k-eps | 0.89 to 0.91 | 1.09 | 1.28 to 1.42 | holds |
+| wall distance | 0.88 to 0.89 | 1.03 to 1.05 | **1.39 to 1.56** over the four settings | fails in three settings of four |
+
+(Ranges are over the four numerical settings. The most unstable eddy decays: growth rate -2.2.)
+
+**What it shows.** The local stress coefficient, which is what F uses, comes out within 12% of the simulation, nearly flat across the band and nearly the same for all three
+forcings. The *distribution* of the stress over the radius follows the forcing's strength g(r), which nobody has tied to the momentum balance. Line (c) tests that.
+
+**A choice for the judge, seen after the numbers and therefore not mine to make:**
+1. Keep the plan: undecided, stop.
+2. Rule that (c) is not needed, because F is a local ratio that hardly depends on g(r) at N = 0. *Against:* it drops a line after it failed, and at N > 0 F's independence of g(r) is not known, though the three shapes would test it.
+3. Require the momentum balance: for each spectrum, solve for the g(r) >= 0 that makes u_r u_z proportional to r at N = 0, and keep it at every N. No number is chosen, but "uniform" and "wall distance" then differ in eddy size only,
+   and a non-negative solution may not exist.
+
+I lean to 3, and to doing none of them before S-RENEW is in, since three of its outcomes make this screen pointless.
