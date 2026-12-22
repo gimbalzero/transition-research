@@ -100,3 +100,48 @@ MAY CLAIM: "Near Re_tau 181 the mixing length over y+ 5 to 40 is about 4 to 8% s
 
 NOT CHECKED: domain-length effects; the sources' own statistical errors; the "could transport explain the pipe" paragraph. No scores file or injection/suction data opened. Worktree removed.
 
+
+
+---
+
+JUDGE REPORT  mode=AUDIT  item=V2 near-wall length in plane Couette flow  commit=a3f62520
+VERDICT: UPHELD WITH LIMITS. The measurement is firm, and stronger than the page claims. "Needed" fits; which part of the stress acts is not shown.
+
+1. LINE AND DEFINITION: applied as written
+- The line reads the same at 1634edf, 9a92cd2 and in the result. The script is unchanged between 9a92cd2 and a3f62520; only output and text were added.
+- I fetched the Avsarkisov files and get -0.022 at 125, -0.013 at 180 and -0.012 at 250. The limit is 0.05.
+- **minor.** The two commits are 34 seconds apart, and the files' format was already known. That no number had been read is the author's word.
+- **minor.** The "125" file runs to y+ 263 across the gap, so its half-gap Re_tau is about 132.
+
+2. COULD A FALL OF 0.10 BE HIDDEN? No, on any plausible estimate
+- **Box:** Lee & Moser's Couette flow, not used by the page, gives:
+
+  | Re_tau | 20 pi box | 100 pi box |
+  |---|---|---|
+  | 93 | -0.024 | -0.028 |
+  | 219 | -0.010 | -0.009 |
+  | 500 | -0.010 | -0.009 |
+
+- **Averaging:** the opposite wall at 125 gives -0.018. Total stress is within 0.0002 of 1.
+- **Viscous subtraction:** not an issue for the deciding case, which uses tabulated stress and shear.
+- **Reference:** the boundary layer at 1272 gives the same (-0.022).
+- **Rolls, direct stress:** hiding 0.10 needs them to carry about 4% of the wall stress at y+ 10, some 9% of the local turbulent stress. The script's y³ scaling gives far less. Only an extreme profile (streamwise part flat to the wall, 0.5 of the stress at mid-gap) comes near.
+- **Rolls, uneven wall stress:** the script says it can't estimate this. In a quasi-steady estimate it only lengthens l: by 0.02 for 10% rms in friction velocity, 0.04 to 0.10 for 20%. So it could explain the small negative values, but hiding 0.10 needs more than 20%.
+- **limits.** Both roll figures are estimates, not measured roll stresses. A fall of about 0.05 can't be excluded as firmly.
+
+3. CONCLUSION: right as a statement of need, with limits
+- **Reach:** wider than the page says. Three groups, Re_tau 93 to 500, none with a fall. At 93 a channel-type fall would exceed 0.3.
+- **limits.** It shows low Re_tau alone isn't enough. It doesn't show that falling stress *near the wall* acts. Couette flow also differs in having no zero-stress centre, shear and production at mid-gap, rolls and a moving wall. The page names only the last two and the pressure gradient.
+- "Needed" is not "sufficient", and the size is not a function of the stress alone (pipe against channel).
+
+4. WHAT IS EXCLUDED: yes, for near-wall length at Re_tau of about 93 to 180
+- A rule l+ = F(y+, Re_tau) gives Couette flow and channel the same length. They differ by about 0.18 to 0.35 in f, far beyond scatter. F(y+, y/h) is the same rule, since y/h = y+/Re_tau.
+- Taking the full gap as the outer length doesn't rescue it. Couette 93 has a full gap of 186 and f = -0.024; the channel at 182 has 0.167.
+- **limits.** This excludes such a factor only when used *alone*. Combined with stress, its gradient or the pressure gradient, it stays open. Version 1 already passes this test, as the page says.
+
+MAY CLAIM: "In plane Couette flow at Re_tau 93 to 260 the near-wall mixing length over y+ 5 to 15 shows no low-Reynolds-number fall, unlike channels and pipes. Low Re_tau alone, or y/h alone, therefore can't be its cause; a stress that falls across the layer, or what comes with it, is needed."
+
+MAY NOT CLAIM: that the near-wall stress gradient is the cause; that stress and pressure gradient are separated; support for any one form.
+
+NOT CHECKED: Pirozzoli 171 and 260 (values taken from the committed output); measured roll stresses; the Kawamura case; channels 109 and 150. No scores file or injection/suction data opened. Downloads and worktree removed, nothing committed.
+

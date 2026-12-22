@@ -50,6 +50,7 @@ Each can be checked in minutes with the numbers given. Passing them all is not s
 | 13 | **Equal lives and isotropic rebirth** can't be used | -uv/k at most 0.281; needed 0.28 to 0.33 | X for that class |
 | 14 | **Pipe against channel at equal stress:** mixing length over y⁺ 5 to 40 near Re_τ 181 | 4 to 8% shorter in the pipe. A rule with one solution that uses only wall distance, viscosity, half-width, stress and wall-normal derivatives of U can't be exact in both | M, X for the consequence ([audit](../judge/v2_low_re_audit.md)); shown at that Re_τ only, and such a rule may still pass a row |
 | 15 | **Constant-stress layer:** mixing length above κy at y⁺ 60 to 100 | by 5 to 8% with κ 0.401; the size depends on κ. No damping factor of at most 1 gives it | M (same audit) |
+| 16 | **No low-Reynolds-number fall in plane Couette flow:** mixing length over y⁺ 5 to 15, Re_τ 93 to 260 | none (0.01 to 0.03 longer than the reference); about 0.2 to 0.35 shorter in ln for the channel at Re_τ 109 to 150. A factor of y⁺ and Re_τ, or y/h, used alone is excluded. A stress that falls across the layer, or what comes with it, is needed | M, three groups (same audit). Which part acts is not shown |
 
 ## 3. What plain shear fixes in models linear in the stress
 **Class.** phi = -(g1 eps + g1\* P) b + k [(0.8 - g3\*|b|) S + g4 (bS + Sb - 2/3 tr) + g5 (bW^T + Wb^T)], constants the same in every flow, homogeneous turbulence, production over dissipation P/eps the same in every equilibrium. **Fixed: g3 = 0.8. Assumed: l > 0** (l defined below). S = 1 below.
