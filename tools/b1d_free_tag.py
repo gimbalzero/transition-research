@@ -26,5 +26,5 @@ def tag(second=False):
     def sha(name):
         return f"{name} sha256:{hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}"
 
-    parts = [sha(FREE), "b1d constants " + " ".join(f"{n}={getattr(b1d_free, n)!r}" for n in from_b1d())]
+    parts = [sha(FREE), "b1d.py constants " + " ".join(f"{n}={getattr(b1d_free, n)!r}" for n in from_b1d())]
     return " [solver " + "; ".join(parts + ([sha(SECOND)] if second else [])) + "]"

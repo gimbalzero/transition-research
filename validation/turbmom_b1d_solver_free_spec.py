@@ -21,6 +21,8 @@ from turbmom import b1d_free as free  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from b1d_free_tag import tag  # noqa: E402
 
+MADE = tag()          # the hashes of the files this process loaded; every cache entry carries them
+
 LIMIT = 2e-4                  # solver_verification_plan.md, the two plans reconciled
 CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_spec.cache.json"
 # B1D_MODELS=sa,sst: a first pass over the models already cleared; the committed log is the run with all three
@@ -69,16 +71,21 @@ def main(argv):
     workers = int(os.environ.get("B1D_WORKERS", "3"))
     fresh = os.environ.get("UNIFY_FRESH") == "1"
     done = {} if fresh or not CACHE.exists() else json.loads(CACHE.read_text())
+    stale = [k for k, v in done.items() if v.get("made") != MADE]
+    for k in stale:                                     # solved by other code: refused, solved again
+        del done[k]
+    if stale:
+        print(f"# {len(stale)} cached entries made by other code, solved again", file=sys.stderr)
     jobs = [(f, m, mult) for f in rows for m in MODELS for mult in (1.0, 10.0)]
     todo = sorted((j for j in jobs if "|".join(map(str, j)) not in done),
                   key=lambda j: (j[1] == "kw", j[1] == "kw" and j[0] == "round_wake"))     # round-wake k-omega last
     with Pool(workers, initializer=quiet) as pool:
         for job, res in pool.imap_unordered(one_start, todo):
-            done["|".join(map(str, job))] = res
+            done["|".join(map(str, job))] = dict(res, made=MADE)
             CACHE.write_text(json.dumps(done))
             print(f"# {job[0]} {job[1]} start x{job[2]:g}: {res['status']} ({res['sec']:.0f} s)",
                   file=sys.stderr, flush=True)
-    print(f"B1D free shear, SPEC section 4; limit {LIMIT:g} relative; changes are |dS/S| (S is not printed)" + tag())
+    print(f"B1D free shear, SPEC section 4; limit {LIMIT:g} relative; changes are |dS/S| (S is not printed)" + MADE)
     for flow in rows:
         for model in MODELS:
             a, b = (done[f"{flow}|{model}|{mult}"] for mult in (1.0, 10.0))

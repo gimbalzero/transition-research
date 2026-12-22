@@ -17,6 +17,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from b1d_free_tag import tag  # noqa: E402
+
+MADE = tag(second=True)          # the hashes of the files this process loaded; every cache entry carries them
 from turbmom import b1d_second_free as second  # noqa: E402
 
 CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_roundwake.cache.json"
@@ -47,14 +49,19 @@ def main():
     workers = int(os.environ.get("B1D_WORKERS", "3"))
     fresh = os.environ.get("UNIFY_FRESH") == "1"
     done = {} if fresh or not CACHE.exists() else json.loads(CACHE.read_text())
+    stale = [k for k, v in done.items() if v.get("made") != MADE]
+    for k in stale:                                     # solved by other code: refused, solved again
+        del done[k]
+    if stale:
+        print(f"# {len(stale)} cached entries made by other code, solved again", file=sys.stderr)
     jobs = [(c, model, m) for model in ("kw", "sst") for m in M for c in ("first", "second")]
     key = lambda j: "|".join(map(str, j))
     with Pool(workers, initializer=quiet) as pool:
         for job, res in pool.imap_unordered(one, [j for j in jobs if key(j) not in done]):
-            done[key(job)] = res
+            done[key(job)] = dict(res, made=MADE)
             CACHE.write_text(json.dumps(done))
             print(f"# {key(job)} {res['status']} ({res['sec']:.0f} s)", file=sys.stderr, flush=True)
-    print("wakes, sweep of the geometry index m (0 plane, 1 round), first start; SST as the control" + tag(second=True))
+    print("wakes, sweep of the geometry index m (0 plane, 1 round), first start; SST as the control" + MADE)
     print("first code: its cell integrals are exact for m = 0 and 1 only; its lines at other m are not probe results")
     for job in jobs:
         r = done[key(job)]

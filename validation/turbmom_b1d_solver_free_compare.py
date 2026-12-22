@@ -18,6 +18,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from b1d_free_tag import tag  # noqa: E402
+
+MADE = tag(second=True)          # the hashes of the files this process loaded; every cache entry carries them
 from turbmom import b1d_second_free as second  # noqa: E402
 
 CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_compare.cache.json"
@@ -66,6 +68,11 @@ def main():
     workers = int(os.environ.get("B1D_WORKERS", "3"))
     fresh = os.environ.get("UNIFY_FRESH") == "1"
     done = {} if fresh or not CACHE.exists() else json.loads(CACHE.read_text())
+    stale = [k for k, v in done.items() if v.get("made") != MADE]
+    for k in stale:                                     # solved by other code: refused, solved again
+        del done[k]
+    if stale:
+        print(f"# {len(stale)} cached entries made by other code, solved again", file=sys.stderr)
     models = [m for m in ("sa", "kw", "sst") if m in os.environ.get("B1D_MODELS", "sa,kw,sst").split(",")]
     jobs = [(f, m, j, s) for f in FLOWS for m in models for j in (3, 4) for s in (1, 2)]
     key = lambda j: "|".join(map(str, j))
@@ -73,11 +80,11 @@ def main():
         todo = sorted((j for j in jobs if key(j) not in done),
                       key=lambda j: (j[1] == "kw", j[1] == "kw" and j[0] == "round_wake"))   # round-wake k-omega last
         for job, res in pool.imap_unordered(one, todo):
-            done[key(job)] = res
+            done[key(job)] = dict(res, made=MADE)
             CACHE.write_text(json.dumps(done))
             print(f"# {key(job)} {res['first']['status']} {res['second']['status']} "
                   f"({res['first']['sec']:.0f} + {res['second']['sec']:.0f} s)", file=sys.stderr, flush=True)
-    print("B1D free shear, first code against second code; diff = |S1/S2 - 1| in units of 1e-3 (pass <= 1.000)" + tag(second=True))
+    print("B1D free shear, first code against second code; diff = |S1/S2 - 1| in units of 1e-3 (pass <= 1.000)" + MADE)
     count = dict(PASS=0, FAIL=0, NOT=0)
     for job in jobs:
         a, b = done[key(job)]["first"], done[key(job)]["second"]
