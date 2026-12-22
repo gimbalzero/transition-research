@@ -58,7 +58,9 @@ def why_missing(result, notes, rows):
 
 def front(result, notes, rows):
     left = result["headline"]["with F7"]["left_out"]
-    label = [result["label"]] + (["wall rows only"] if notes["wall_only"] else []) \
+    two = notes["wall_only"] and set(notes["models"]) == {"sa", "kw"}        # launch1.md rule 4
+    label = [result["label"]] + (["wall flows only, two models"] if two else
+                                 ["wall rows only"] if notes["wall_only"] else []) \
         + ([f"partial: {', '.join(left)} left out"] if left else []) \
         + ([f"{len(notes['held'])} rows held"] if notes["held"] else []) \
         + ([f"{len(notes['faults'])} rows not run: machine fault"] if notes["faults"] else [])
