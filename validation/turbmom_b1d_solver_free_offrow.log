@@ -1,4 +1,4 @@
-B1D free shear, k-omega off the rows; limit 0.001 relative
+B1D free shear, k-omega off the rows; limit 0.001 relative [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
 mixing_r03  limiter 0.875 start x1: turbulent
     worst scaled residual 1e-09, worst step 6e-07, refused solves 0; n=800: 6.3e-04
     march again: |dS/S| 1.9e-13; finer grids: no label
