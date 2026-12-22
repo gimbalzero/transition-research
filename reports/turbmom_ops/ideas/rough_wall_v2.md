@@ -91,17 +91,21 @@ Colebrook's term.
   side has it, more than B_s does.
 - It tests A134, B_s and zero stress at the velocity maximum. **It does not test the shift**, and two textbook log laws gave D90 nearly the same number.
 - Meyer 1979 reports that zero stress and the velocity maximum differ in such channels. A miss may come from that.
-- No blind source is known yet; the search is running. Needed: fully rough on one side, k_s found independently of the asymmetric run.
+- **Ribbed channel of Meyer & Vogel 1979 (KfK 2885): considered on paper and rejected**, results not opened. One could take k_s from one wall spacing and predict the stress
+  ratio at the others. But the ribs are 0.04 to 0.14 of the wall spacing, so 0.08 to 0.28 of the half gap, where A134 is stated to fail. As I recall, ribs of this pitch have k_s
+  about 8 times their height, so k_s/h of 0.6 and more, against at most 0.105 in the fully rough rows and 0.02 to 0.04 in the prediction. They are also two-dimensional. A miss would
+  say nothing about the rows, and a pass would be luck or a different claim.
+- **No source to test the prediction is known yet** (two searches). Needed: fully rough on one side, k_s found independently of the asymmetric run.
 
 ## 7. What is missing for the transition
 
 A second surface property that sets the **width** of the transition, not its place: a free factor on k_s did not save any of the five laws. I have no
 mechanism for it. A spread of element heights is the obvious candidate, but Nikuradse's sand was, as I recall, sieved to nearly one size and has the
-broader transition.
+broader transition. A drag balance was looked at on paper: [rough_drag_balance.md](rough_drag_balance.md).
 
 ## 8. Seen
 
-The set-up of both simulated flows; ΔU⁺ of the collocated cubes, after the line; the prior-art report on
+The set-up of both simulated flows; ΔU⁺ of the collocated cubes, after the line; geometry statistics of the grit, graphite and Barros surfaces; the prior-art report on
 transitional roughness; the row inputs of the 13 rough rows; D90's page and judge report. Not opened: Results 39 and 49, any score, `b1d/run3/diagnosis.md`, the
 injection/suction data, any result of Ma, Alamé & Mahesh.
 

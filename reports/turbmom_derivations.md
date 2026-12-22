@@ -17054,7 +17054,8 @@ One fully rough wall and one smooth wall, h√(Gh)/ν = 5000, h the half gap:
 - *It is not specific to the shift* (D90r.5), and a standard model would probably pass too.
 - *Zero stress at the velocity maximum* is built in. Meyer 1979 reports that the two differ in such channels; a miss may come from that.
 - *Numerical error:* below 10⁻⁵. *Measurement spread:* unknown, no source chosen.
-- **Falsified** if a measured ratio lies outside the band by more than the source's own uncertainty plus the numerical error. A source must have its rough side fully rough
+- **Falsified** if a measured ratio lies outside the band by more than the source's own uncertainty plus the numerical error. **No source to test it is known yet** (two searches; a ribbed
+  channel was rejected as far outside A134, page section 6). A source must have its rough side fully rough
   and k_s known independently of that run. Other parameters are evaluated with the same code before the source's friction is opened.
 
 **Owed at the freeze of version 2, not here:** the prediction for the 7 rows that SPEC section 9 (Entry) asks for. It is made at the freeze gate by the row runner from
