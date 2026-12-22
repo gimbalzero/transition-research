@@ -2,7 +2,7 @@
 """Solve the B1D rows for the reference models and write the records tools/b1d_adapter.py reads.
 
     python tools/b1d_run_rows.py plan
-    python tools/b1d_run_rows.py start --out DIR --wall-root R1 --free-root R2 --run-rows     # 4 resumable processes
+    python tools/b1d_run_rows.py start --model sa kw --out DIR --wall-root R1 --free-root R2 --run-rows   # 4 processes
     python tools/b1d_run_rows.py shard --shard 1/4 --out DIR ... --run-rows                  # what `start` launches
     python tools/b1d_run_rows.py start ... --machine 2/3                                     # one of three machines
     python tools/b1d_run_rows.py start ... --wall-only                                       # without free shear
@@ -32,13 +32,12 @@ import shutil
 import socket
 import subprocess
 import sys
-import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import b1d_score as S  # noqa: E402
-from b1d_adapter import (ELSEWHERE, RECORD_FORMAT, RUN_LIST, SOURCES, TOOLS, V1, V1_SOURCES, AdapterError, ledger_of,  # noqa: E402
+from b1d_adapter import (ELSEWHERE, RECORD_FORMAT, RUN_LIST, global_lock, out_id, scrub, SOURCES, TOOLS, V1, V1_SOURCES, AdapterError, ledger_of,  # noqa: E402
                          missing_labels, read_runs, running_models, unfinished_starts)
 
 MODELS = ("sa", "kw", "sst")
@@ -109,19 +108,6 @@ def machine():
     except (OSError, StopIteration):
         pass
     return f"{cpu}; host {hashlib.sha256(socket.gethostname().encode()).hexdigest()[:8]}"
-
-
-def out_id(out):
-    """the name of an output directory, made once."""
-    path = Path(out) / "out_id"
-    if not path.exists():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            with open(path, "x", encoding="utf-8") as f:
-                f.write(uuid.uuid4().hex[:12] + "\n")
-        except FileExistsError:
-            pass
-    return path.read_text(encoding="utf-8").strip()
 
 
 def append_run(paths, event):
@@ -454,7 +440,9 @@ def run_part(args, solver, model, index):
             fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise SystemExit(f"refused: {model} {solver} {index:03d} is running in another process") from None
-        solve_and_record(args, solver, model, index, lists)
+        with open(global_lock(out_id(args.out), model), "ab") as everywhere:    # seen if the directory is moved
+            fcntl.flock(everywhere, fcntl.LOCK_SH)
+            solve_and_record(args, solver, model, index, lists)
 
 
 def solve_and_record(args, solver, model, index, lists):
@@ -503,7 +491,7 @@ def solve_and_record(args, solver, model, index, lists):
     except BaseException as exc:
         fault = isinstance(exc, (MachineFault, MemoryError, OSError, KeyboardInterrupt))
         append_run(lists, dict(event, event="failed", fault=fault, time=now(),
-                               error=f"{type(exc).__name__}: {exc}"[:500]))
+                               error=scrub(f"{type(exc).__name__}: {exc}")[:500]))
         raise
     append_run(lists, dict(event, event="written", time=now(),
                            record_sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
@@ -521,7 +509,7 @@ def all_parts(args):
     else:
         cases = [c for c in plan(rows, args.wall_root) if not (args.wall_only and c[0] == "free")]
         slow = {(solver, i) for solver, i, ids in cases if rows[ids[0]]["flow"] == "curved_channel"}
-        parts = [(m, solver, i) for solver, i, _ in cases for m in MODELS]
+        parts = [(m, solver, i) for solver, i, _ in cases for m in MODELS if m in args.model]
         parts.sort(key=lambda p: not (p[0] == "sst" and p[1:] in slow))          # stable: the rest keep their order
     m, of = machine_of(args.machine)
     return parts[m - 1::of]
@@ -530,6 +518,8 @@ def all_parts(args):
 def slow_set(args):
     """SST on the curved channel: no bound on their run time, so they have a shard of their own."""
     if args.v1:
+        return set()
+    if "sst" not in args.model:
         return set()
     rows = S.load_rows()
     return {("sst", solver, i) for solver, i, ids in plan(rows, args.wall_root) if rows[ids[0]]["flow"] == "curved_channel"}
@@ -623,7 +613,8 @@ def repeat_args(args):
 def shard_log(args, out, k):
     """the log of shard k: its own name for every way of sharing out, and a new one after a finished run that left
     parts unwritten.  No log is ever deleted or overwritten."""
-    base = f"shard{k}of{args.jobs}" + ("-wall" if args.wall_only else "") + ("-v1" if args.v1 else "")
+    base = f"shard{k}of{args.jobs}" + ("-wall" if args.wall_only else "") + ("-v1" if args.v1 else
+                                                                            "-" + "-".join(sorted(args.model)))
     left = [p for p in shard_parts(args, k, args.jobs) if not part_path(out, *p).exists()]
     attempt = 1
     while True:
@@ -648,7 +639,7 @@ def start(args):
                str(out / "records" / "*.json"), "--", sys.executable, str(Path(__file__).resolve()), "shard",
                "--shard", f"{k}/{args.jobs}", "--out", str(out), "--wall-root", str(Path(args.wall_root).resolve()),
                "--free-root", str(Path(args.free_root).resolve()), "--machine", args.machine, "--ledger", str(ledger),
-               "--run-rows"] + (["--v1"] if args.v1 else []) + (["--wall-only"] if args.wall_only else []) \
+               "--run-rows"] + (["--v1"] if args.v1 else ["--model", *args.model]) + (["--wall-only"] if args.wall_only else []) \
             + repeat_args(args)
         subprocess.run(cmd, cwd=ROOT, check=True)
     return 0
@@ -693,7 +684,8 @@ def main(argv=None):
     ap.add_argument("--run-rows", action="store_true", help="required to solve benchmark rows")
     ap.add_argument("--jobs", type=int, default=MAX_JOBS)
     ap.add_argument("--shard")
-    ap.add_argument("--model", choices=(*MODELS, V1))
+    ap.add_argument("--model", nargs="+", choices=(*MODELS, V1),
+                    help="start, shard: the reference models to solve, named (no default); part: one model")
     ap.add_argument("--v1", action="store_true", help="version 1 of our rule, not the reference models")
     ap.add_argument("--solver", choices=("wall", "free"))
     ap.add_argument("--index", type=int)
@@ -722,10 +714,16 @@ def main(argv=None):
         return merge(args)
     if args.sources:
         raise SystemExit("only merge takes directories")
+    if args.command in ("part", "verification"):
+        if not args.model or len(args.model) != 1:
+            raise SystemExit(f"{args.command} takes one --model")
+        args.model = args.model[0]
     if args.command == "verification":
         return verification(args)
     if not args.run_rows:
         raise SystemExit("this command solves benchmark rows: give --run-rows")
+    if args.command in ("start", "shard") and not args.v1 and (not args.model or V1 in args.model):
+        raise SystemExit("give --model with the reference models to solve, for example --model sa kw (no default)")
     if args.command == "start":
         return start(args)
     if args.command == "shard":

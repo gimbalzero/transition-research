@@ -370,21 +370,23 @@ def test_bad_log_stops_the_run(tmp_path, capsys, rel, change, why):
 # -------------------------------------------------------------------------------------------------------------- runner
 
 def test_rows_are_not_solved_without_the_flag(tmp_path):
-    for argv in (["start", "--out", str(tmp_path)], ["shard", "--shard", "1/4", "--out", str(tmp_path)],
+    for argv in (["start", "--model", "sa", "--out", str(tmp_path)], ["shard", "--model", "sa", "--shard", "1/4", "--out",
+                                                          str(tmp_path)],
                  ["part", "--model", "sa", "--solver", "free", "--index", "0", "--out", str(tmp_path)]):
         with pytest.raises(SystemExit, match="--run-rows"):
             R.main(argv)
     assert not list(tmp_path.iterdir())
     with pytest.raises(SystemExit, match="1 to 4"):
-        R.main(["start", "--out", str(tmp_path), "--jobs", "5", "--run-rows"])
+        R.main(["start", "--model", "sa", "--out", str(tmp_path), "--jobs", "5", "--run-rows"])
     with pytest.raises(SystemExit, match="n <= 4"):
-        R.main(["shard", "--shard", "1/5", "--out", str(tmp_path), "--run-rows"])
+        R.main(["shard", "--model", "sa", "--shard", "1/5", "--out", str(tmp_path), "--run-rows"])
 
 
 def test_wall_only_has_no_free_shear_part(monkeypatch):
     plan = [("wall", 0, ["channel.Ub.Re186"]), ("free", 0, ["free_shear.S.plane_jet"])]
     monkeypatch.setattr(R, "plan", lambda rows, root: plan)
-    args = lambda only: type("A", (), dict(v1=False, wall_root="x", machine="1/1", wall_only=only))
+    args = lambda only: type("A", (), dict(v1=False, wall_root="x", machine="1/1", wall_only=only,
+                                      model=R.MODELS))
     assert {p[1] for p in R.all_parts(args(True))} == {"wall"} and len(R.all_parts(args(False))) == 6
 
 
@@ -402,11 +404,11 @@ def test_shards_cover_every_part_once_and_skip_what_is_written(tmp_path, monkeyp
         return subprocess.CompletedProcess(cmd, 1 if index == 4 else 0)
 
     monkeypatch.setattr(R.subprocess, "run", fake)
-    codes = [R.main(["shard", "--shard", f"{k}/4", "--out", str(tmp_path), "--run-rows"]) for k in (1, 2, 3, 4)]
+    codes = [R.main(["shard", "--model", "sa", "kw", "sst", "--shard", f"{k}/4", "--out", str(tmp_path), "--run-rows"]) for k in (1, 2, 3, 4)]
     assert sorted(seen) == sorted(parts) and max(codes) == 1
     seen.clear()
     for k in (1, 2, 3, 4):
-        R.main(["shard", "--shard", f"{k}/4", "--out", str(tmp_path), "--run-rows"])
+        R.main(["shard", "--model", "sa", "kw", "sst", "--shard", f"{k}/4", "--out", str(tmp_path), "--run-rows"])
     assert sorted(seen) == sorted(p for p in parts if p[2] == 4)                  # only the failed ones again
 
 
@@ -683,7 +685,8 @@ def test_machines_share_the_parts_without_overlap(monkeypatch):
     plain, bent = "channel.Ub.Re186", next(r for r, row in ROWS.items() if row["flow"] == "curved_channel")
     fake = [("wall", i, [bent if i >= 5 else plain]) for i in range(10)]
     monkeypatch.setattr(R, "plan", lambda rows, root: fake)
-    args = lambda m: type("A", (), dict(v1=False, wall_root="x", machine=m, wall_only=False))
+    args = lambda m: type("A", (), dict(v1=False, wall_root="x", machine=m, wall_only=False,
+                                   model=R.MODELS))
     shares = [R.all_parts(args(f"{m}/3")) for m in (1, 2, 3)]
     assert sorted(sum(shares, [])) == sorted(R.all_parts(args("1/1"))) and sum(map(len, shares)) == 30
     for of in (1, 2, 3):                        # the five slow parts: the last shard of each machine, and nothing else
@@ -944,14 +947,26 @@ def test_record_of_an_edited_runner_or_another_commit_is_refused(tmp_path, capsy
 
 # ------------------------------------------------------------------------------- held rows: published, and released
 
-def publish(tmp_path, ans):
+def publish_call(tmp_path, ans, run_dir=None, out="scores.md"):
     import b1d_publish as P
-    out = tmp_path / "scores.md"
-    assert P.main([str(ans), "-o", str(out)]) == 0
-    return out.read_text()
+    (tmp_path / "publishes.jsonl").touch()
+    return P.main([str(ans), "--run", str(run_dir or tmp_path), "--publish-log", str(tmp_path / "publishes.jsonl"),
+                   "-o", str(tmp_path / out)])
 
 
-def test_the_published_file_names_held_rows_above_the_tables(tmp_path):
+@pytest.fixture
+def one_model_may_be_published(monkeypatch):
+    """most tests publish S-A alone; that S-A and k-omega go together has its own test."""
+    import b1d_publish as P
+    monkeypatch.setattr(P, "TOGETHER", ())
+
+
+def publish(tmp_path, ans):
+    assert publish_call(tmp_path, ans) == 0
+    return (tmp_path / "scores.md").read_text()
+
+
+def test_the_published_file_names_held_rows_above_the_tables(tmp_path, one_model_may_be_published):
     jets = [r for r in SCORED if ROWS[r]["family"] == "F7"]
     finer = dict(main=[dict(start=k, grids=[400, 3200], values=[1.0, None], labels=["finer grid failed"])
                        for k in (1, 2)])
@@ -986,7 +1001,7 @@ def test_the_published_file_names_held_rows_above_the_tables(tmp_path):
     notes = Path(f"{ans}.notes.json")
     ans.write_text(ans.read_text() + " ")
     import b1d_publish as P
-    assert P.main([str(ans), "-o", str(tmp_path / "x.md")]) == 2 and notes.exists()
+    assert publish_call(tmp_path, ans, out="x.md") == 2 and notes.exists()
 
 
 def rulings(tmp_path, *entries):
@@ -997,7 +1012,7 @@ def rulings(tmp_path, *entries):
 
 @pytest.mark.parametrize("verdict, status, shift", [("accept", "pass", 0.099), ("unconverged", "unconverged", 0.1),
                                                     ("unconverged", "unconverged", "inf")])
-def test_a_held_row_is_released_by_a_ruling_about_its_record(tmp_path, verdict, status, shift):
+def test_a_held_row_is_released_by_a_ruling_about_its_record(tmp_path, verdict, status, shift, one_model_may_be_published):
     root, out = make(tmp_path, {F4[0]: record_row(F4[0], newton_correction={"main": 2e-5},
                                                   newton_shift={"main": shift})})
     record = next(p for p in out.glob("*.json") if F4[0] in p.read_text())
@@ -1036,17 +1051,17 @@ def test_answers_carry_the_hash_of_each_record(tmp_path):
         == {sha(p) for p in out.glob("*.json")}
 
 
-def test_a_changed_adapter_needs_new_answers_and_no_new_solve(tmp_path, monkeypatch, capsys):
-    import b1d_publish as P
+def test_a_changed_adapter_needs_new_answers_and_no_new_solve(tmp_path, monkeypatch, capsys,
+                                                              one_model_may_be_published):
     root, out = make(tmp_path)
     code, ans = run(tmp_path, root, out)
     assert json.loads(ans.read_text())["answers"][0]["provenance"]["script"].endswith(A.tool_stamp())
     records = {p.name: p.read_bytes() for p in out.glob("*.json")}
     changed = A.tool_stamp().replace("sha256:", "sha256:0", 1)
     monkeypatch.setattr(A, "tool_stamp", lambda: changed)
-    assert P.main([str(ans), "-o", str(tmp_path / "x.md")]) == 2
+    assert publish_call(tmp_path, ans) == 2
     assert "no row is solved again" in capsys.readouterr().err
-    assert run(tmp_path, root, out)[0] == 0 and P.main([str(ans), "-o", str(tmp_path / "x.md")]) == 0
+    assert run(tmp_path, root, out)[0] == 0 and publish_call(tmp_path, ans) == 0
     assert records == {p.name: p.read_bytes() for p in out.glob("*.json")}
 
 
@@ -1064,38 +1079,131 @@ def test_an_empty_or_missing_run_list_is_refused(tmp_path, capsys):
     assert not ans.exists() and not (tmp_path / "o").exists() and not (tmp_path / "no.jsonl").exists()
 
 
-def test_a_model_with_a_part_running_is_left_out_whole(tmp_path, capsys):
+def hold(path):
+    """take the lock a running part holds."""
     import fcntl
+    path.parent.mkdir(exist_ok=True)
+    held = open(path, "ab")                                                 # noqa: SIM115  closed by the caller
+    fcntl.flock(held, fcntl.LOCK_EX)
+    return held
 
-    import b1d_publish as P
-    (tmp_path / "d").mkdir()
-    root, out = make(tmp_path / "d", models=("sa", "sst"))
+
+def test_a_model_with_a_part_running_is_left_out_whole(tmp_path, capsys, one_model_may_be_published):
+    d = tmp_path / "d"
+    d.mkdir()
+    root, out = make(d, models=("sa", "sst"))
     (tmp_path / "list").touch()
-    ans, text = tmp_path / "answers.json", tmp_path / "x.md"
-    lock = tmp_path / "d" / "running" / "sst_wall_000.lock"
+    ans, text = tmp_path / "answers.json", tmp_path / "scores.md"
+    lock = d / "running" / "sst_wall_000.lock"
     lock.parent.mkdir()
     lock.touch()
-    assert A.running_parts(tmp_path / "d") == []                        # a file left by a finished or killed part
+    assert A.running_parts(d) == []                                     # a file left by a finished or killed part
     assert run(tmp_path, root, out, ("sa", "sst"))[0] == 0
-    assert set(json.loads(ans.read_text())["columns"]) == {"S-A", "SST"} and P.main([str(ans), "-o", str(text)]) == 0
-    with open(lock, "ab") as held:
-        fcntl.flock(held, fcntl.LOCK_EX)
-        assert A.running_models(tmp_path / "d") == {"sst"}
-        assert P.main([str(ans), "-o", str(text)]) == 2 and "are running again" in capsys.readouterr().err
-        assert run(tmp_path, root, out, ("sa", "sst"))[0] == 0
-        doc = json.loads(ans.read_text())
-        assert set(doc["columns"]) == {"S-A"} and {a["column"] for a in doc["answers"]} == {"S-A"}
-        assert P.main([str(ans), "-o", str(text)]) == 0
-        assert text.read_text().split("\n")[2] == "**SST: still running, not shown.**"
-        assert run(tmp_path, root, out, ("sst",))[0] == 2
-        assert "every model named has a part still running" in capsys.readouterr().err
-        merge = ["merge", "--out", str(tmp_path / "all"), str(tmp_path / "d"), "--ledger", str(tmp_path / "list")]
-        assert R.main(merge) == 0 and A.running_models(tmp_path / "all") == {"sst"}
-        assert run(tmp_path, root, tmp_path / "all" / "records", ("sa", "sst"))[0] == 0
-        assert set(json.loads(ans.read_text())["columns"]) == {"S-A"}
+    assert set(json.loads(ans.read_text())["columns"]) == {"S-A", "SST"} and publish_call(tmp_path, ans, d) == 0
+    held = hold(lock)
+    assert A.running_models(d) == {"sst"}
+    assert publish_call(tmp_path, ans, d) == 2 and "are running" in capsys.readouterr().err
+    assert run(tmp_path, root, out, ("sa", "sst"))[0] == 0
+    doc = json.loads(ans.read_text())
+    assert set(doc["columns"]) == {"S-A"} and {a["column"] for a in doc["answers"]} == {"S-A"}
+    assert publish_call(tmp_path, ans, d) == 0
+    lines = text.read_text().split("\n")
+    assert "**SST: still running, not shown.**" in lines[:8] and "**k-omega 2006: not finished, not shown.**" in lines[:8]
+    assert run(tmp_path, root, out, ("sst",))[0] == 2
+    assert "every model named has a part still running" in capsys.readouterr().err
+    merge = ["merge", "--out", str(tmp_path / "all"), str(d), "--ledger", str(tmp_path / "list")]
+    assert R.main(merge) == 0 and A.running_models(tmp_path / "all") == {"sst"}
+    assert run(tmp_path, root, tmp_path / "all" / "records", ("sa", "sst"))[0] == 0
+    assert set(json.loads(ans.read_text())["columns"]) == {"S-A"}
+    held.close()
     assert R.main(merge) == 0 and A.running_models(tmp_path / "all") == set()
-    assert run(tmp_path, root, out, ("sa", "sst"))[0] == 0 and P.main([str(ans), "-o", str(text)]) == 0
-    assert "still running" not in text.read_text()
+    assert run(tmp_path, root, out, ("sa",))[0] == 0 and publish_call(tmp_path, ans, d) == 0
+    assert "**SST: left out by choice, not shown.**" in text.read_text()
+    assert str(tmp_path) not in Path(f"{ans}.notes.json").read_text()       # no local path in what is committed
+
+
+def test_a_moved_run_directory_does_not_hide_a_running_part(tmp_path, capsys, one_model_may_be_published):
+    d = tmp_path / "d"
+    d.mkdir()
+    root, out = make(d)
+    assert run(tmp_path, root, out)[0] == 0
+    ans = tmp_path / "answers.json"
+    assert publish_call(tmp_path, ans, d) == 0
+    d.rename(tmp_path / "moved")
+    moved = tmp_path / "moved"
+    assert publish_call(tmp_path, ans, d) == 2 and "not the directory" in capsys.readouterr().err
+    held = hold(moved / "running" / "sa_wall_000.lock")                    # a lock in the directory, where it now is
+    assert publish_call(tmp_path, ans, moved) == 2 and "are running" in capsys.readouterr().err
+    held.close()
+    (moved / "running" / "sa_wall_000.lock").unlink()
+    run_id = (moved / "out_id").read_text().strip()
+    everywhere = A.global_lock(run_id, "sa")                                # and the one a part holds outside it
+    everywhere.touch()
+    with open(everywhere, "rb") as held:
+        import fcntl
+        fcntl.flock(held, fcntl.LOCK_SH)
+        assert publish_call(tmp_path, ans, moved) == 2 and "are running" in capsys.readouterr().err
+    assert publish_call(tmp_path, ans, moved) == 0
+    everywhere.unlink()
+
+
+def test_a_part_holds_both_locks_while_it_solves(tmp_path, monkeypatch):
+    seen = []
+    monkeypatch.setattr(R, "part_rows", lambda *a: [ANNULUS])
+    monkeypatch.setattr(R, "provenance", lambda root, solver: dict(source_sha256={}))
+
+    def solve(*a, **k):
+        seen.append(A.running_models(tmp_path / "a"))
+        seen.append(A.running_models(tmp_path / "nowhere", [R.out_id(tmp_path / "a")]))
+        return {ANNULUS: record_row(ANNULUS)}
+
+    monkeypatch.setattr(R, "wall_part", solve)
+    R.run_part(part_args(tmp_path, "a"), "wall", "sa", 0)
+    assert seen == [{"sa"}, {"sa"}] and A.running_models(tmp_path / "a", [R.out_id(tmp_path / "a")]) == set()
+    A.global_lock(R.out_id(tmp_path / "a"), "sa").unlink()
+
+
+def test_s_a_and_k_omega_are_published_together_and_every_call_is_listed(tmp_path, capsys):
+    root, out = make(tmp_path, models=("sa", "kw"))
+    ans = tmp_path / "answers.json"
+    for alone in ("sa", "kw"):
+        assert run(tmp_path, root, out, (alone,))[0] == 0
+        assert publish_call(tmp_path, ans) == 2 and "published together" in capsys.readouterr().err
+        assert not (tmp_path / "scores.md").exists()
+    assert run(tmp_path, root, out, ("sa", "kw"))[0] == 0 and publish_call(tmp_path, ans) == 0
+    calls = [json.loads(x) for x in (tmp_path / "publishes.jsonl").read_text().splitlines()]
+    assert [(c["models"], c["result"]) for c in calls] == [(["sa"], "refused"), (["kw"], "refused"),
+                                                           (["sa", "kw"], "done")]
+    assert all(c["time"] and c["commit"] for c in calls)
+    text = (tmp_path / "scores.md").read_text()
+    tail = text[text.index("## Every publish call"):]
+    assert tail.count(": refused (") == 2 and tail.count(": done") == 1 and str(tmp_path) not in text
+    import b1d_publish as P
+    assert P.main([str(ans), "--run", str(tmp_path), "--publish-log", str(tmp_path / "no"), "-o",
+                   str(tmp_path / "y.md")]) == 2 and not (tmp_path / "no").exists()
+
+
+def test_start_takes_the_models_to_solve_and_has_no_default(tmp_path, monkeypatch):
+    for argv in (["start"], ["shard", "--shard", "1/4"]):
+        with pytest.raises(SystemExit, match="no default"):
+            R.main([*argv, "--out", str(tmp_path), "--run-rows", "--wall-only"])
+    assert not list(tmp_path.iterdir())
+    plan = [("wall", 0, ["channel.Ub.Re186"]), ("wall", 1, ["curved_channel.x"])]
+    monkeypatch.setattr(R, "plan", lambda rows, root: plan)
+    monkeypatch.setattr(R.S, "load_rows", lambda: {"channel.Ub.Re186": {"flow": "channel"},
+                                                  "curved_channel.x": {"flow": "curved_channel"}})
+    args = type("A", (), dict(v1=False, wall_root="x", machine="1/1", wall_only=True, model=["sa", "kw"]))
+    assert {p[0] for p in R.all_parts(args)} == {"sa", "kw"} and len(R.all_parts(args)) == 4
+    assert R.slow_set(args) == set()                                      # no SST, no shard kept for it
+    launched = []
+    monkeypatch.setattr(R.subprocess, "run", lambda cmd, **k: launched.append(cmd))
+    (tmp_path / "list").touch()
+    R.main(["start", "--model", "sa", "kw", "--wall-only", "--out", str(tmp_path / "o"), "--ledger",
+            str(tmp_path / "list"), "--run-rows"])
+    assert len(launched) == 4
+    for cmd in launched:
+        i = cmd.index("--model")
+        assert cmd[i:i + 3] == ["--model", "sa", "kw"] and "sst" not in cmd
 
 
 def test_the_blind_file_holds_no_text_of_the_solver(tmp_path):
@@ -1153,7 +1261,7 @@ BAD3 = "   f   err400 1 err800 1 err1600 1  order  1.00  fitted  1.00  FAIL"
     ("mms", None, "plane_jet  kw  k  1 1 1 1  order  2.00 FAIL", True, "k-omega 2006", True),
     ("mms_limiters", "plane_jet kw high  limiter fraction of domain []",
      "   f   err 1 1 1 1  order  0.50  FAIL", True, "k-omega 2006", False)])   # superseded by mms3
-def test_only_the_ruled_fail_lines_bar_no_row(tmp_path, key, head, row, serr, column, barred):
+def test_only_the_ruled_fail_lines_bar_no_row(tmp_path, key, head, row, serr, column, barred, one_model_may_be_published):
     root, out = with_free_lines(tmp_path, key, head, row, serr)
     code, ans = run(tmp_path, root, out, ("kw", "sst"))
     assert code == 0
@@ -1194,7 +1302,7 @@ def test_a_missing_set_of_fields_is_not_done(tmp_path):
 
 @pytest.mark.parametrize("last", [dict(event="failed", fault=True, error="MachineFault: invented"),
                                   dict(event="start")])
-def test_a_row_lost_to_a_machine_fault_is_named_not_silently_missing(tmp_path, capsys, last):
+def test_a_row_lost_to_a_machine_fault_is_named_not_silently_missing(tmp_path, capsys, last, one_model_may_be_published):
     root, out = make(tmp_path, drop=(F4[1],))
     event = dict(model="sa", rows=[F4[1]], out="x", **last)
     ans = tmp_path / "answers.json"
@@ -1258,11 +1366,11 @@ def test_a_failed_part_is_listed_and_can_be_done_again_without_deleting_a_log(tm
     assert [(e["event"], e["attempt"]) for e in events] == [("start", 1), ("failed", 1), ("start", 2), ("written", 2)]
     assert events[1]["fault"] and events[2]["repeat_after_fault"]
     monkeypatch.setattr(R, "shard_parts", lambda args, k, n: [("sa", "wall", 1)])
-    args = type("A", (), dict(jobs=4, wall_only=True, v1=False))
-    (tmp_path / "shard1of4-wall.log").write_text("x\nDONE exit 1\n")
-    assert R.shard_log(args, tmp_path, 1)[1].name == "shard1of4-wall.a2.log"
+    args = type("A", (), dict(jobs=4, wall_only=True, v1=False, model=["sa"]))
+    (tmp_path / "shard1of4-wall-sa.log").write_text("x\nDONE exit 1\n")
+    assert R.shard_log(args, tmp_path, 1)[1].name == "shard1of4-wall-sa.a2.log"
     args.wall_only = False                                      # the free parts are not hidden behind a wall-only log
-    assert R.shard_log(args, tmp_path, 1)[1].name == "shard1of4.log"
+    assert R.shard_log(args, tmp_path, 1)[1].name == "shard1of4-sa.log"
 
 
 # ------------------------------------------------------------------------------- the real solvers, verification cases

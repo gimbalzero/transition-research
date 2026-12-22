@@ -20,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -473,12 +474,13 @@ def beside_text(path, result=None):
     return "\n".join(lines) + "\n"
 
 
-def finer_notes(records, held=()):
+def finer_notes(records, held=(), checks=True):
     """the printed note of SPEC section 4: every grid's value and the label of a later failure or move, per row, solve
     and start; and the curved channel's value with the plain gap mean.  Empty if no record carries them."""
     lines = []
     for (rid, model), (r, *_) in sorted(records.items()):
-        lines += [f"- {rid} [{model}] failed check solve: {x}" for x in r.get("failed_checks", [])]
+        if checks:                  # once per row, held or not (the published file lists them in their own section)
+            lines += [f"- {rid} [{model}] failed check solve: {x}" for x in r.get("failed_checks", [])]
         if (rid, model) in held:                     # no value of a held row is shown before the ruling
             continue
         try:
@@ -490,7 +492,6 @@ def finer_notes(records, held=()):
                     lines.append(f"- {rid} [{model}] {name} start {f['start']}: {values}"
                                  + (f"  LABEL: {labels}" if labels else ""))
                     lines += [f"  - failed: {why}" for why in f.get("failures", [])]
-            lines += [f"- {rid} [{model}] failed check solve: {why}" for why in r.get("failed_checks", [])]
             if "gap_mean" in r:
                 lines.append(f"- {rid} [{model}] with the plain gap mean as u_b (not scored): {r['gap_mean']:.8g}")
             if "inertial_failed" in r:
@@ -803,10 +804,47 @@ def running_parts(directory):
 ELSEWHERE = "running_elsewhere.json"     # written by `merge`: models with a part running in a source directory
 
 
-def running_models(directory):
-    """the models with a part running now, here or (as `merge` found it) in a directory this one was put together
-    from."""
+def out_id(out):
+    """the name of an output directory, made once."""
+    path = Path(out) / "out_id"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with open(path, "x", encoding="utf-8") as f:
+                f.write(uuid.uuid4().hex[:12] + "\n")
+        except FileExistsError:
+            pass
+    return path.read_text(encoding="utf-8").strip()
+
+
+def global_lock(run, model):
+    """a lock every part of the run `run` also holds, outside its directory: moving or copying the directory on this
+    machine does not hide a running part."""
+    return Path("/tmp") / f"b1d-running-{run}-{model}.lock"
+
+
+def held_everywhere(path):
+    """is the shared lock of global_lock held by someone?"""
+    if not path.is_file():
+        return False
+    with open(path, "rb") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+    return False
+
+
+def scrub(text):
+    """a message without the directories of any absolute path: the run's files are public."""
+    return re.sub(r"(?<![\w.])/(?:[^\s/:'\"]+/)+", "", str(text))
+
+
+def running_models(directory, runs=()):
+    """the models with a part running now: in this directory, in a directory `merge` put it together from, or in any of
+    the runs `runs` on this machine, wherever its directory is now."""
     out = {x.split("_")[0] for x in running_parts(directory)}
+    out |= {m for run in runs for m in (*MODELS, V1) if held_everywhere(global_lock(run, m))}
     path = Path(directory) / ELSEWHERE
     if path.is_file():
         out |= set(json.loads(path.read_text(encoding="utf-8")))
@@ -862,7 +900,7 @@ def machine_faults(events, model):
         if e["model"] == model:
             for rid in e["rows"]:
                 last[rid] = e
-    return {rid: e.get("error", "started and never ended (killed, or still running)") for rid, e in last.items()
+    return {rid: scrub(e.get("error", "started and never ended (killed, or still running)")) for rid, e in last.items()
             if e["event"] == "start" or (e["event"] == "failed" and e.get("fault"))}
 
 
@@ -957,8 +995,28 @@ def build(records, models, rows, logs, wall_only=False, rulings=None, events=())
     return doc
 
 
-def publish_notes(records, rows, args_models, wall_only, still, applied, events, ruled_fails=(), run_dir=None,
-                  still_running=()):
+def left_out(directory, models, rows, wall_only, running, events):
+    """{column: why} of the reference models that are not in the document: "still running", "not finished" (some wanted
+    row has neither a record nor a named fault) or "left out by choice"."""
+    have = {m: set() for m in MODELS}
+    for path in Path(directory, "records").glob("*.json"):
+        try:
+            rec = json.loads(path.read_text(encoding="utf-8"))
+            have.setdefault(rec["model"], set()).update(rec["rows"])
+        except (json.JSONDecodeError, KeyError, TypeError):
+            raise AdapterError(f"{path.name}: not a record") from None
+    wanted = {rid for rid, r in rows.items() if r["scored"] and not (wall_only and r["family"] == "F7")}
+    out = {}
+    for m, meta in MODELS.items():
+        if m not in models:
+            complete = wanted <= have[m] | set(machine_faults(events, m))
+            out[meta["column"]] = "still running" if m in running else \
+                "left out by choice" if complete else "not finished"
+    return out
+
+
+def publish_notes(records, rows, args_models, wall_only, still, applied, events, ruled_fails=(), run_id=None,
+                  absent=None):
     """what the publish step puts above the scorer's tables (tools/b1d_publish.py)."""
     column = lambda m: (V1_META if m == V1 else MODELS[m])["column"]
     held = [dict(row=rid, column=column(m), model=m, record_sha256=records[rid, m][2],
@@ -982,8 +1040,9 @@ def publish_notes(records, rows, args_models, wall_only, still, applied, events,
             repeats.append(dict(row=rid, column=column(m), used=entry[2],
                                 runs=[{k: e.get(k) for k in ("out", "time", "record_sha256", "repeat_of", "reason")}
                                       for e in written]))
-    return dict(wall_only=bool(wall_only), ruled_fails=list(ruled_fails), run_dir=run_dir and str(run_dir),
-                models=list(args_models), still_running=[column(m) for m in still_running], held=held, ruled=applied, labels=labels, repeats=repeats,
+    return dict(wall_only=bool(wall_only), ruled_fails=list(ruled_fails), run_id=run_id,
+                runs=sorted({e["out"] for e in events} | ({run_id} if run_id else set())), models=list(args_models),
+                left_out=absent or {}, held=held, ruled=applied, labels=labels, repeats=repeats,
                 not_in_run_list=unlisted, failed_checks=checks, faults=faults, repeated_after_fault=repeated,
                 records={f"{rid} [{column(m)}]": entry[2] for (rid, m), entry in sorted(records.items())})
 
@@ -1003,7 +1062,10 @@ def main(argv=None):
     try:
         rows = S.load_rows()
         run_dir = Path(args.records).resolve().parent
-        busy = running_models(run_dir)        # a model with a part running is left out whole, never shown half done
+        events = read_runs([ledger_of(args.ledger), run_dir / "runs.jsonl"])
+        run_id = out_id(run_dir)
+        busy = running_models(run_dir, {run_id} | {e["out"] for e in events})
+        # a model with a part running is left out whole, never shown half done
         models = [m for m in args.model if m not in busy]
         running = [m for m in args.model if m in busy]
         if not models:
@@ -1017,11 +1079,11 @@ def main(argv=None):
         if V1 in models:
             logs[V1] = read_v1_log(args.v1_root)
         rulings = read_rulings(args.rulings)
-        events = read_runs([ledger_of(args.ledger), run_dir / "runs.jsonl"])
         doc = build(records, models, rows, logs, args.wall_only, rulings, events)
         _, still, applied = ruled(records, rows, rulings)
         sidecar = publish_notes(records, rows, models, args.wall_only, still, applied, events,
-                                logs.get("ruled_fails", []), run_dir, running)
+                                logs.get("ruled_fails", []), run_id,
+                                left_out(run_dir, models, rows, args.wall_only, running, events))
         notes = held_notes(still) + finer_notes(records, still)
         if V1 in models:                                      # its column, split as SPEC section 9 asks
             tables = S.build(json.loads(json.dumps(doc)), rows)
@@ -1036,7 +1098,7 @@ def main(argv=None):
     tmp.write_text(json.dumps(doc, indent=1, allow_nan=False) + "\n", encoding="utf-8")
     os.replace(tmp, args.out)
     sidecar["answers_sha256"] = sha256_of(args.out)
-    sidecar["labels_and_grids"] = finer_notes(records, still)
+    sidecar["labels_and_grids"] = finer_notes(records, still, checks=False)
     judge = Path(args.out + ".held_blind.json")
     if still:
         judge.write_text(json.dumps(blind(records, rows, still), indent=1, allow_nan=False) + "\n", encoding="utf-8")
