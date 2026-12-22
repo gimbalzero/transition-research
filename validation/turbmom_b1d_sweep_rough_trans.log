@@ -1,0 +1,218 @@
+B1D off-row sweep, rough_trans: per solve and start, first code against second code; diff in units of 0.1 %
+rough_trans           0 sa   smooth start 1: first turbulent   second turbulent   diff    0.02 PASS
+rough_trans           0 sa   smooth start 2: first turbulent   second turbulent   diff    0.02 PASS
+rough_trans           0 sa   rough  start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           0 sa   rough  start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           0 sa   dU     start 1: diff    0.23 PASS
+rough_trans           0 sa   dU     start 2: diff    0.23 PASS
+rough_trans           0 kw   smooth start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           0 kw   smooth start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           0 kw   rough  start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           0 kw   rough  start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           0 kw   dU     start 1: diff    0.15 PASS
+rough_trans           0 kw   dU     start 2: diff    0.15 PASS
+rough_trans           0 sst  smooth start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           0 sst  smooth start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           0 sst  rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           0 sst  rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           0 sst  dU     start 1: diff    0.09 PASS
+rough_trans           0 sst  dU     start 2: diff    0.09 PASS
+rough_trans           1 sa   smooth start 1: first turbulent   second turbulent   diff    0.04 PASS
+rough_trans           1 sa   smooth start 2: first turbulent   second turbulent   diff    0.04 PASS
+rough_trans           1 sa   rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           1 sa   rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           1 sa   dU     start 1: diff    0.18 PASS
+rough_trans           1 sa   dU     start 2: diff    0.18 PASS
+rough_trans           1 kw   smooth start 1: first turbulent   second turbulent   diff    0.04 PASS
+rough_trans           1 kw   smooth start 2: first turbulent   second turbulent   diff    0.04 PASS
+rough_trans           1 kw   rough  start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           1 kw   rough  start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           1 kw   dU     start 1: diff    0.27 PASS
+rough_trans           1 kw   dU     start 2: diff    0.27 PASS
+rough_trans           1 sst  smooth start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           1 sst  smooth start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           1 sst  rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           1 sst  rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           1 sst  dU     start 1: diff    0.08 PASS
+rough_trans           1 sst  dU     start 2: diff    0.08 PASS
+rough_trans           2 sa   smooth start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           2 sa   smooth start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           2 sa   rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           2 sa   rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           2 sa   dU     start 1: diff    0.17 PASS
+rough_trans           2 sa   dU     start 2: diff    0.17 PASS
+rough_trans           2 kw   smooth start 1: first turbulent   second turbulent   diff    0.04 PASS
+rough_trans           2 kw   smooth start 2: first turbulent   second turbulent   diff    0.04 PASS
+rough_trans           2 kw   rough  start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           2 kw   rough  start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           2 kw   dU     start 1: diff    0.27 PASS
+rough_trans           2 kw   dU     start 2: diff    0.27 PASS
+rough_trans           2 sst  smooth start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           2 sst  smooth start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           2 sst  rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           2 sst  rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           2 sst  dU     start 1: diff    0.08 PASS
+rough_trans           2 sst  dU     start 2: diff    0.08 PASS
+rough_trans           3 sa   smooth start 1: first turbulent   second turbulent   diff    0.04 PASS
+rough_trans           3 sa   smooth start 2: first turbulent   second turbulent   diff    0.04 PASS
+rough_trans           3 sa   rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           3 sa   rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           3 sa   dU     start 1: diff    0.21 PASS
+rough_trans           3 sa   dU     start 2: diff    0.21 PASS
+rough_trans           3 kw   smooth start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           3 kw   smooth start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           3 kw   rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           3 kw   rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           3 kw   dU     start 1: diff    0.09 PASS
+rough_trans           3 kw   dU     start 2: diff    0.09 PASS
+rough_trans           3 sst  smooth start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           3 sst  smooth start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           3 sst  rough  start 1: first turbulent   second turbulent   diff    0.02 PASS
+rough_trans           3 sst  rough  start 2: first turbulent   second turbulent   diff    0.02 PASS
+rough_trans           3 sst  dU     start 1: diff    0.14 PASS
+rough_trans           3 sst  dU     start 2: diff    0.14 PASS
+rough_trans           4 sa   smooth start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           4 sa   smooth start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           4 sa   rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           4 sa   rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           4 sa   dU     start 1: diff    0.08 PASS
+rough_trans           4 sa   dU     start 2: diff    0.08 PASS
+rough_trans           4 kw   smooth start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           4 kw   smooth start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           4 kw   rough  start 1: first turbulent   second turbulent   diff    0.02 PASS
+rough_trans           4 kw   rough  start 2: first turbulent   second turbulent   diff    0.02 PASS
+rough_trans           4 kw   dU     start 1: diff    0.19 PASS
+rough_trans           4 kw   dU     start 2: diff    0.19 PASS
+rough_trans           4 sst  smooth start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           4 sst  smooth start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           4 sst  rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           4 sst  rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           4 sst  dU     start 1: diff    0.12 PASS
+rough_trans           4 sst  dU     start 2: diff    0.12 PASS
+rough_trans           5 sa   smooth start 1: first turbulent   second turbulent   diff    0.07 PASS
+rough_trans           5 sa   smooth start 2: first turbulent   second turbulent   diff    0.07 PASS
+rough_trans           5 sa   rough  start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           5 sa   rough  start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           5 sa   dU     start 1: diff    0.20 PASS
+rough_trans           5 sa   dU     start 2: diff    0.20 PASS
+rough_trans           5 kw   smooth start 1: first turbulent   second turbulent   diff    0.05 PASS
+rough_trans           5 kw   smooth start 2: first turbulent   second turbulent   diff    0.05 PASS
+rough_trans           5 kw   rough  start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           5 kw   rough  start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           5 kw   dU     start 1: diff    0.12 PASS
+rough_trans           5 kw   dU     start 2: diff    0.12 PASS
+rough_trans           5 sst  smooth start 1: first turbulent   second turbulent   diff    0.05 PASS
+rough_trans           5 sst  smooth start 2: first turbulent   second turbulent   diff    0.05 PASS
+rough_trans           5 sst  rough  start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           5 sst  rough  start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           5 sst  dU     start 1: diff    0.12 PASS
+rough_trans           5 sst  dU     start 2: diff    0.12 PASS
+rough_trans           6 sa   smooth start 1: first turbulent   second turbulent   diff    0.07 PASS
+rough_trans           6 sa   smooth start 2: first turbulent   second turbulent   diff    0.07 PASS
+rough_trans           6 sa   rough  start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           6 sa   rough  start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           6 sa   dU     start 1: diff    0.23 PASS
+rough_trans           6 sa   dU     start 2: diff    0.23 PASS
+rough_trans           6 kw   smooth start 1: first turbulent   second turbulent   diff    0.06 PASS
+rough_trans           6 kw   smooth start 2: first turbulent   second turbulent   diff    0.06 PASS
+rough_trans           6 kw   rough  start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           6 kw   rough  start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           6 kw   dU     start 1: diff    0.14 PASS
+rough_trans           6 kw   dU     start 2: diff    0.14 PASS
+rough_trans           6 sst  smooth start 1: first turbulent   second turbulent   diff    0.06 PASS
+rough_trans           6 sst  smooth start 2: first turbulent   second turbulent   diff    0.06 PASS
+rough_trans           6 sst  rough  start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           6 sst  rough  start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           6 sst  dU     start 1: diff    0.13 PASS
+rough_trans           6 sst  dU     start 2: diff    0.13 PASS
+rough_trans           7 sa   smooth start 1: first turbulent   second turbulent   diff    0.06 PASS
+rough_trans           7 sa   smooth start 2: first turbulent   second turbulent   diff    0.06 PASS
+rough_trans           7 sa   rough  start 1: first turbulent   second turbulent   diff    0.02 PASS
+rough_trans           7 sa   rough  start 2: first turbulent   second turbulent   diff    0.02 PASS
+rough_trans           7 sa   dU     start 1: diff    0.15 PASS
+rough_trans           7 sa   dU     start 2: diff    0.15 PASS
+rough_trans           7 kw   smooth start 1: first turbulent   second turbulent   diff    0.05 PASS
+rough_trans           7 kw   smooth start 2: first turbulent   second turbulent   diff    0.05 PASS
+rough_trans           7 kw   rough  start 1: first turbulent   second turbulent   diff    0.08 PASS
+rough_trans           7 kw   rough  start 2: first turbulent   second turbulent   diff    0.08 PASS
+rough_trans           7 kw   dU     start 1: diff    0.01 PASS
+rough_trans           7 kw   dU     start 2: diff    0.01 PASS
+rough_trans           7 sst  smooth start 1: first turbulent   second turbulent   diff    0.06 PASS
+rough_trans           7 sst  smooth start 2: first turbulent   second turbulent   diff    0.06 PASS
+rough_trans           7 sst  rough  start 1: first turbulent   second turbulent   diff    0.07 PASS
+rough_trans           7 sst  rough  start 2: first turbulent   second turbulent   diff    0.07 PASS
+rough_trans           7 sst  dU     start 1: diff    0.01 PASS
+rough_trans           7 sst  dU     start 2: diff    0.01 PASS
+rough_trans           8 sa   smooth start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           8 sa   smooth start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           8 sa   rough  start 1: first turbulent   second turbulent   diff    0.02 PASS
+rough_trans           8 sa   rough  start 2: first turbulent   second turbulent   diff    0.02 PASS
+rough_trans           8 sa   dU     start 1: diff    0.28 PASS
+rough_trans           8 sa   dU     start 2: diff    0.28 PASS
+rough_trans           8 kw   smooth start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           8 kw   smooth start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           8 kw   rough  start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           8 kw   rough  start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           8 kw   dU     start 1: diff    0.33 PASS
+rough_trans           8 kw   dU     start 2: diff    0.33 PASS
+rough_trans           8 sst  smooth start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           8 sst  smooth start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           8 sst  rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           8 sst  rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           8 sst  dU     start 1: diff    0.33 PASS
+rough_trans           8 sst  dU     start 2: diff    0.33 PASS
+rough_trans           9 sa   smooth start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           9 sa   smooth start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans           9 sa   rough  start 1: first turbulent   second turbulent   diff    0.02 PASS
+rough_trans           9 sa   rough  start 2: first turbulent   second turbulent   diff    0.02 PASS
+rough_trans           9 sa   dU     start 1: diff    0.25 PASS
+rough_trans           9 sa   dU     start 2: diff    0.25 PASS
+rough_trans           9 kw   smooth start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           9 kw   smooth start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           9 kw   rough  start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           9 kw   rough  start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           9 kw   dU     start 1: diff    0.19 PASS
+rough_trans           9 kw   dU     start 2: diff    0.19 PASS
+rough_trans           9 sst  smooth start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           9 sst  smooth start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans           9 sst  rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           9 sst  rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans           9 sst  dU     start 1: diff    0.24 PASS
+rough_trans           9 sst  dU     start 2: diff    0.24 PASS
+rough_trans          10 sa   smooth start 1: first turbulent   second turbulent   diff    0.04 PASS
+rough_trans          10 sa   smooth start 2: first turbulent   second turbulent   diff    0.04 PASS
+rough_trans          10 sa   rough  start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans          10 sa   rough  start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans          10 sa   dU     start 1: diff    0.20 PASS
+rough_trans          10 sa   dU     start 2: diff    0.20 PASS
+rough_trans          10 kw   smooth start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans          10 kw   smooth start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans          10 kw   rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans          10 kw   rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans          10 kw   dU     start 1: diff    0.17 PASS
+rough_trans          10 kw   dU     start 2: diff    0.17 PASS
+rough_trans          10 sst  smooth start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans          10 sst  smooth start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans          10 sst  rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans          10 sst  rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans          10 sst  dU     start 1: diff    0.11 PASS
+rough_trans          10 sst  dU     start 2: diff    0.11 PASS
+rough_trans          11 sa   smooth start 1: first turbulent   second turbulent   diff    0.04 PASS
+rough_trans          11 sa   smooth start 2: first turbulent   second turbulent   diff    0.04 PASS
+rough_trans          11 sa   rough  start 1: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans          11 sa   rough  start 2: first turbulent   second turbulent   diff    0.03 PASS
+rough_trans          11 sa   dU     start 1: diff    0.20 PASS
+rough_trans          11 sa   dU     start 2: diff    0.20 PASS
+rough_trans          11 kw   smooth start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans          11 kw   smooth start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans          11 kw   rough  start 1: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans          11 kw   rough  start 2: first turbulent   second turbulent   diff    0.01 PASS
+rough_trans          11 kw   dU     start 1: diff    0.30 PASS
+rough_trans          11 kw   dU     start 2: diff    0.30 PASS
+rough_trans          11 sst  smooth start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans          11 sst  smooth start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans          11 sst  rough  start 1: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans          11 sst  rough  start 2: first turbulent   second turbulent   diff    0.00 PASS
+rough_trans          11 sst  dU     start 1: diff    0.08 PASS
+rough_trans          11 sst  dU     start 2: diff    0.08 PASS
+solves passed 216, failed 0, second code not settled 0

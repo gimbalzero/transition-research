@@ -1,0 +1,47 @@
+B1D rough pipe: first code against the second code refined to 1280 elements; diff in units of 0.1 %
+r/k 13.3  kw   first code: start 1 turbulent 0.027037501582939338, start 2 turbulent 0.027037501582939383
+r/k 13.3  kw   second code, own start:    20 elements lambda 0.025941052
+r/k 13.3  kw   second code, own start:    40 elements lambda 0.026849762
+r/k 13.3  kw   second code, own start:    80 elements lambda 0.026954376
+r/k 13.3  kw   second code, own start:   160 elements lambda 0.027013988
+r/k 13.3  kw   second code, own start:   320 elements lambda 0.027028596
+r/k 13.3  kw   second code, own start:   640 elements lambda 0.027032064
+r/k 13.3  kw   second code, own start:  1280 elements lambda 0.027032796
+r/k 13.3  kw   second code, own start: diff 0.174 PASS
+r/k 13.3  sst  first code: start 1 turbulent 0.02278612448712009, start 2 turbulent 0.022786124487120106
+r/k 13.3  sst  second code, own start:    20 elements lambda 0.022256806
+r/k 13.3  sst  second code, own start:    40 elements lambda 0.022780247
+r/k 13.3  sst  second code, own start:    80 elements lambda 0.022768967
+r/k 13.3  sst  second code, own start:   160 elements lambda 0.022776719
+r/k 13.3  sst  second code, own start:   320 elements lambda 0.022779153
+r/k 13.3  sst  second code, own start:   640 elements lambda 0.022778865
+r/k 13.3  sst  second code, own start:  1280 elements lambda 0.022778985
+r/k 13.3  sst  second code, own start: diff 0.313 PASS
+r/k 14.4  kw   first code: start 1 turbulent 0.027156567774355957, start 2 turbulent 0.027156567774355978
+r/k 14.4  kw   second code, own start:    20 elements lambda 0.026200819
+r/k 14.4  kw   second code, own start:    40 elements lambda 0.027031479
+r/k 14.4  kw   second code, own start:    80 elements lambda 0.027087964
+r/k 14.4  kw   second code, own start:   160 elements lambda 0.027138351
+r/k 14.4  kw   second code, own start:   320 elements lambda 0.027148853
+r/k 14.4  kw   second code, own start:   640 elements lambda 0.027151489
+r/k 14.4  kw   second code, own start:  1280 elements lambda 0.027152172
+r/k 14.4  kw   second code, own start: diff 0.162 PASS
+r/k 14.4  sst  first code: start 1 turbulent 0.022758163715108023, start 2 turbulent 0.022758163715108026
+r/k 14.4  sst  second code, own start:    20 elements lambda 0.022410495
+r/k 14.4  sst  second code, own start:    40 elements lambda 0.022767905
+r/k 14.4  sst  second code, own start:    80 elements lambda 0.022743377
+r/k 14.4  sst  second code, own start:   160 elements lambda 0.022749541
+r/k 14.4  sst  second code, own start:   320 elements lambda 0.022751295
+r/k 14.4  sst  second code, own start:   640 elements lambda 0.022751004
+r/k 14.4  sst  second code, own start:  1280 elements lambda 0.022751084
+r/k 14.4  sst  second code, own start: diff 0.311 PASS
+r/k 18    sa   first code: start 1 turbulent 0.051929873671715907, start 2 turbulent 0.05192987367171594
+r/k 18    sa   second code, own start:    20 elements lambda 0.051922043
+r/k 18    sa   second code, own start:    40 elements lambda 0.051922036
+r/k 18    sa   second code, own start:    80 elements lambda 0.051921928
+r/k 18    sa   second code, own start:   160 elements lambda 0.051921928
+r/k 18    sa   second code, own start:   320 elements lambda 0.051921928
+r/k 18    sa   second code, own start:   640 elements lambda 0.051921928
+r/k 18    sa   second code, own start:  1280 elements lambda 0.051921928
+r/k 18    sa   second code, own start: diff 0.153 PASS
+failed: 0

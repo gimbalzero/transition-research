@@ -1,0 +1,190 @@
+version 1 (principle-c1) solver checks; no benchmark row, no target
+A channel                Ub_plus         exact 233.33333  computed 233.33332  err 5.1e-08  PASS
+A pipe                   Ub_plus         exact 86.60254  computed 86.602539  err 1.9e-08  PASS
+A pipe                   lambda          exact 0.0010666667  computed 0.0010666667  err 3.7e-08  PASS
+A pipe_high              Ub_plus         exact 500  computed 499.99999  err 1.5e-08  PASS
+A pipe_high              lambda          exact 3.2e-05  computed 3.2000001e-05  err 2.9e-08  PASS
+A open_channel           Ub_plus         exact 100  computed 99.999999  err 1.4e-08  PASS
+A couette                Cf              exact 0.00013333333  computed 0.00013333334  err 1.7e-08  PASS
+A annulus                Cf_inner        exact 0.0020103688  computed 0.0020103698  err 5.0e-07  PASS
+A annulus                Cf_outer        exact 0.0013031106  computed 0.0013031112  err 4.6e-07  PASS
+A cp_kkh                 Retau_fixed     exact 114.89125  computed 114.89125  err 1.3e-08  PASS
+A cp_kkh                 Retau_moving    exact 104.88088  computed 104.88088  err 1.6e-08  PASS
+A cp_flowrate            Retau_moving    exact 63.245553  computed 63.245567  err 2.2e-07  PASS
+A cp_flowrate            Retau_fixed     exact 80.622577  computed 80.622592  err 1.8e-07  PASS
+A cp_cpqs                Retau_fpg       exact 488.26222  computed 488.26223  err 2.1e-09  PASS
+A cp_cheng               Retau_top       exact 97.400375  computed 97.400377  err 2.7e-08  PASS
+A rotating_channel       Retau_unstable  exact 244.94897  computed 244.94898  err 1.9e-08  PASS
+A rotating_channel       Retau_stable    exact 244.94897  computed 244.94898  err 1.9e-08  PASS
+A rotating_pipe          lambda          exact 0.00128  computed 0.0012800001  err 4.3e-08  PASS
+A curved_channel         Cf_convex       exact 0.00042926175  computed 0.00042926195  err 4.6e-07  PASS
+A curved_channel         Cf_concave      exact 0.00037557032  computed 0.00037557049  err 4.3e-07  PASS
+A compressible_channel   Cf              exact 0.0013047275  computed 0.0013047276  err 1.7e-08  PASS
+A compressible_pipe      Cf              exact 0.0024236257  computed 0.002423625  err 3.3e-07  PASS
+A sink                   Re_theta        exact 265.98632  computed 265.98553  err 3.0e-06  PASS
+A sink                   H               exact 2.0696938  computed 2.0696977  err 1.9e-06  PASS
+A plane_jet              S, constant N   exact 0.062145552  computed 0.062145552  err 3.1e-13  PASS
+A round_jet              S, constant N   exact 0.06627417  computed 0.06627417  err 8.6e-13  PASS
+A plane_wake             S, constant N   exact 0.027725887  computed 0.027725887  err 3.1e-13  PASS
+A round_wake             S, constant N   exact 0.027725887  computed 0.027725887  err 3.1e-13  PASS
+A mixing_r03             S, constant N   numerical reference 0.050255434 (two tolerances differ 1e-13)  computed 0.050255477  err 8.6e-07  PASS
+B channel                Ub_plus         errors 4.0e-05 1.0e-05 2.5e-06  order  2.00  PASS
+B pipe                   Ub_plus         errors 3.3e-05 8.8e-06 2.2e-06  order  1.97  PASS
+B pipe                   lambda          errors 6.6e-05 1.8e-05 4.5e-06  order  1.97  PASS
+B pipe_high              Ub_plus         errors 4.1e-05 1.0e-05 2.6e-06  order  2.00  PASS
+B pipe_high              lambda          errors 8.2e-05 2.1e-05 5.2e-06  order  2.00  PASS
+B open_channel           Ub_plus         errors 3.5e-05 8.8e-06 2.1e-06  order  2.05  PASS
+B couette                Cf              errors 6.3e-05 1.6e-05 3.9e-06  order  2.00  PASS
+B annulus                Cf_inner        errors 2.3e-04 5.7e-05 1.4e-05  order  2.00  PASS
+B annulus                Cf_outer        errors 2.9e-04 7.2e-05 1.8e-05  order  2.00  PASS
+B cp_kkh                 Retau_fixed     errors 2.4e-05 5.9e-06 1.5e-06  order  2.00  PASS
+B cp_kkh                 Retau_moving    errors 1.3e-04 3.2e-05 7.9e-06  order  2.00  PASS
+B cp_flowrate            Retau_moving    errors 6.7e-05 1.7e-05 4.2e-06  order  2.00  PASS
+B cp_flowrate            Retau_fixed     errors 1.2e-04 2.9e-05 7.3e-06  order  2.00  PASS
+B cp_cpqs                Retau_fpg       errors 1.3e-04 3.2e-05 8.1e-06  order  2.00  PASS
+B cp_cheng               Retau_top       errors 3.5e-05 8.7e-06 2.2e-06  order  2.00  PASS
+B rotating_channel       Retau_unstable  errors 3.3e-05 8.3e-06 2.1e-06  order  1.99  PASS
+B rotating_pipe          lambda          errors 7.2e-05 1.8e-05 4.5e-06  order  2.00  PASS
+B curved_channel         Cf_convex       errors 2.5e-04 6.3e-05 1.6e-05  order  2.00  PASS
+B curved_channel         Cf_concave      errors 3.6e-04 9.1e-05 2.3e-05  order  2.00  PASS
+B compressible_channel   Cf              errors 1.5e-04 3.7e-05 9.2e-06  order  2.00  PASS
+B compressible_channel   Re_tau          errors 1.5e-04 3.7e-05 9.2e-06  order  2.00  PASS
+B compressible_pipe      Cf              errors 7.3e-04 1.8e-04 4.6e-05  order  2.00  PASS
+B compressible_pipe      Re_tau          errors 6.9e-04 1.7e-04 4.3e-05  order  2.00  PASS
+B sink                   Re_theta        errors 4.3e-05 1.0e-05 2.7e-06  order  1.88  PASS
+B mixing_r03             end residuals   errors 1.5e-09 9.2e-11 5.6e-12  order  4.02  PASS
+B plane_jet              S               errors 5.8e-08 3.8e-09 2.5e-10  order  3.92  PASS
+B round_jet              S               errors 4.6e-07 3.6e-08 2.7e-09  order  3.74  PASS
+B plane_wake             S               errors 6.7e-16 4.2e-15 3.3e-15  order round-off  PASS
+B round_wake             S               errors 1.0e-15 3.3e-15 3.2e-15  order round-off  PASS
+C channel                Ub_plus         turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C channel                Ub_plus         largest Newton correction of its solves 3.2e-16  PASS
+C channel                records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C pipe                   Ub_plus         turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C pipe                   Ub_plus         largest Newton correction of its solves 7.5e-16  PASS
+C pipe                   lambda          turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C pipe                   lambda          largest Newton correction of its solves 7.5e-16  PASS
+C pipe                   records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C pipe_high              lambda          turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C pipe_high              lambda          largest Newton correction of its solves 1.0e-14  PASS
+C pipe_high              records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C open_channel           Ub_plus         turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C open_channel           Ub_plus         largest Newton correction of its solves 1.2e-15  PASS
+C open_channel           records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C couette                Cf              turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C couette                Cf              largest Newton correction of its solves 1.1e-14  PASS
+C couette                records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C annulus                Cf_inner        turbulent  grids [200, 400]  starts differ 1.5e-13  tighter tolerance 9.7e-15  to 3200 no label  PASS
+C annulus                Cf_inner        largest Newton correction of its solves 4.4e-13  PASS
+C annulus                Cf_outer        turbulent  grids [200, 400]  starts differ 1.0e-13  tighter tolerance 7.3e-15  to 3200 no label  PASS
+C annulus                Cf_outer        largest Newton correction of its solves 4.4e-13  PASS
+C annulus                records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C cp_kkh                 Retau_fixed     turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C cp_kkh                 Retau_fixed     largest Newton correction of its solves 6.5e-16  PASS
+C cp_kkh                 Retau_moving    turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C cp_kkh                 Retau_moving    largest Newton correction of its solves 6.5e-16  PASS
+C cp_kkh                 records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C cp_flowrate            Retau_fixed     turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C cp_flowrate            Retau_fixed     largest Newton correction of its solves 1.8e-15  PASS
+C cp_flowrate            Retau_moving    turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C cp_flowrate            Retau_moving    largest Newton correction of its solves 1.8e-15  PASS
+C cp_flowrate            records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C cp_cpqs                Retau_fpg       turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C cp_cpqs                Retau_fpg       largest Newton correction of its solves 3.5e-11  PASS
+C cp_cpqs                records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C cp_cheng               Retau_top       turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C cp_cheng               Retau_top       largest Newton correction of its solves 1.3e-15  PASS
+C cp_cheng               records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C rotating_channel       Retau_unstable  turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C rotating_channel       Retau_unstable  largest Newton correction of its solves 5.5e-16  PASS
+C rotating_channel       records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C rotating_pipe          lambda          turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C rotating_pipe          lambda          largest Newton correction of its solves 2.2e-13  PASS
+C rotating_pipe          records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C compressible_channel   Cf              turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 9.1e-12  to 3200 no label  PASS
+C compressible_channel   Cf              largest Newton correction of its solves 2.2e-11  PASS
+C compressible_channel   records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C compressible_pipe      Cf              turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 1.3e-11  to 3200 no label  PASS
+C compressible_pipe      Cf              largest Newton correction of its solves 3.2e-11  PASS
+C compressible_pipe      records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C sink                   Re_theta        turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C sink                   Re_theta        largest Newton correction of its solves 1.3e-16  PASS
+C sink                   H               turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 0.0e+00  to 3200 no label  PASS
+C sink                   H               largest Newton correction of its solves 1.3e-16  PASS
+C sink                   records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C plane_jet_src          S               turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 1.2e-07  to 3200 no label  PASS
+C plane_jet_src          records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C round_jet_src          S               turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 8.2e-08  to 3200 no label  PASS
+C round_jet_src          records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C plane_wake_src         S               turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 8.9e-08  to 3200 no label  PASS
+C plane_wake_src         records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C round_wake_src         S               turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 6.8e-08  to 3200 no label  PASS
+C round_wake_src         records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+C mixing_r03             S               turbulent  grids [200, 400]  starts differ 0.0e+00  tighter tolerance 5.1e-08  to 3200 no label  PASS
+C mixing_r03             records, without the fields added since, equal to those of the solver before the check-solve change: True  PASS
+D channel                Ub_plus         first 19.065621  second 19.065633  diff 6.3e-07  PASS
+D pipe                   Ub_plus         first 20.020702  second 20.020714  diff 6.2e-07  PASS
+D pipe                   lambda          first 0.019958661  second 0.019958636  diff 1.2e-06  PASS
+D pipe_high              Ub_plus         first 27.994492  second 27.994506  diff 5.1e-07  PASS
+D pipe_high              lambda          first 0.010208097  second 0.010208087  diff 1.0e-06  PASS
+D open_channel           Ub_plus         first 20.892288  second 20.8923  diff 5.7e-07  PASS
+D couette                Cf              first 0.0043662811  second 0.0043662769  diff 9.8e-07  PASS
+D annulus                Cf_inner        first 0.0084775255  second 0.0084774954  diff 3.6e-06  PASS
+D annulus                Cf_outer        first 0.0070892849  second 0.0070892528  diff 4.5e-06  PASS
+D cp_kkh                 Retau_fixed     first 142.75846  second 142.75841  diff 3.7e-07  PASS
+D cp_kkh                 Retau_moving    first 61.806317  second 61.806439  diff 2.0e-06  PASS
+D cp_flowrate            Retau_fixed     first 176.36905  second 176.36873  diff 1.8e-06  PASS
+D cp_flowrate            Retau_moving    first 82.091095  second 82.09101  diff 1.0e-06  PASS
+D cp_cpqs                Retau_fpg       first 677.4644  second 677.4633  diff 1.6e-06  PASS
+D cp_cheng               Retau_top       first 364.66754  second 364.66728  diff 7.3e-07  PASS
+D rotating_channel       Retau_unstable  first 1001.0918  second 1001.0912  diff 5.8e-07  PASS
+D rotating_channel       Retau_stable    first 1001.0918  second 1001.0912  diff 5.8e-07  PASS
+D rotating_pipe          lambda          first 0.020811403  second 0.020811378  diff 1.2e-06  PASS
+D curved_channel         Cf_convex       first 0.0047999434  second 0.0047999253  diff 3.8e-06  PASS
+D curved_channel         Cf_concave      first 0.0059631596  second 0.0059631254  diff 5.7e-06  PASS
+D compressible_channel   Cf              first 0.0073551178  second 0.0073551127  diff 6.8e-07  PASS
+D compressible_pipe      Cf              first 0.0091848147  second 0.0091848086  diff 6.7e-07  PASS
+D sink                   Re_theta        first 485.34273  second 485.34318  diff 9.4e-07  PASS
+D sink                   H               first 1.580797  second 1.5807961  diff 6.0e-07  PASS
+D plane_jet_src          S               first 0.11951288  second 0.11951287  diff 1.2e-07  PASS
+D round_jet_src          S               first 0.086265345  second 0.086265329  diff 1.9e-07  PASS
+D plane_wake_src         S               first 0.044158892  second 0.044158888  diff 9.1e-08  PASS
+D mixing_r03             S               first 0.059537907  second 0.059535101  diff 4.7e-05  PASS
+D round_wake_src         S               first 0.02432329  second 0.024323288  diff 6.4e-08  PASS
+F channel                each value moved by 1e-3: one correction returns it to 1.6e-07  PASS
+F pipe                   each value moved by 1e-3: one correction returns it to 2.2e-07  PASS
+F pipe_high              each value moved by 1e-3: one correction returns it to 2.8e-07  PASS
+F open_channel           each value moved by 1e-3: one correction returns it to 2.2e-07  PASS
+F couette                each value moved by 1e-3: one correction returns it to 2.3e-07  PASS
+F annulus                each value moved by 1e-3: one correction returns it to 8.8e-06  PASS
+F cp_kkh                 each value moved by 1e-3: one correction returns it to 2.1e-06  PASS
+F cp_flowrate            each value moved by 1e-3: one correction returns it to 2.9e-07  PASS
+F cp_cpqs                each value moved by 1e-3: one correction returns it to 1.2e-06  PASS
+F cp_cheng               each value moved by 1e-3: one correction returns it to 2.2e-07  PASS
+F rotating_channel       each value moved by 1e-3: one correction returns it to 2.2e-07  PASS
+F rotating_pipe          each value moved by 1e-3: one correction returns it to 2.1e-07  PASS
+F curved_channel         each value moved by 1e-3: one correction returns it to 9.7e-06  PASS
+F compressible_channel   each value moved by 1e-3: one correction returns it to 2.6e-06  PASS
+F compressible_pipe      each value moved by 1e-3: one correction returns it to 1.9e-06  PASS
+E cp_flowrate ratio 1.1586  n 400   Retau_moving 31.1319  four starts differ 0e+00  second code diff 9.6e-05  PASS
+E cp_flowrate ratio 1.1586  n 800   Retau_moving 31.1297  four starts differ 0e+00  second code diff 2.4e-05  PASS
+E cp_flowrate ratio 1.1586  n 1600  Retau_moving 31.1291  four starts differ 0e+00  second code diff 6.0e-06  PASS
+E cp_flowrate ratio 1.17    n 400   Retau_moving 19.5157  four starts differ 0e+00  second code diff 4.0e-04  PASS
+E cp_flowrate ratio 1.17    n 800   Retau_moving 19.5099  four starts differ 0e+00  second code diff 9.9e-05  PASS
+E cp_flowrate ratio 1.17    n 1600  Retau_moving 19.5085  four starts differ 0e+00  second code diff 2.5e-05  PASS
+E cp_flowrate ratio 1.19    n 400   no solution: all four starts and the second code  PASS
+E cp_flowrate ratio 1.19    n 800   no solution: all four starts and the second code  PASS
+E cp_flowrate ratio 1.19    n 1600  no solution: all four starts and the second code  PASS
+E cp_flowrate ratio 1.23    n 400   no solution: all four starts and the second code  PASS
+E cp_flowrate ratio 1.23    n 800   no solution: all four starts and the second code  PASS
+E cp_flowrate ratio 1.23    n 1600  no solution: all four starts and the second code  PASS
+E cp_flowrate ratio 1.275   n 400   Retau_moving 13.2897  four starts differ 0e+00  second code diff 2.1e-04  PASS
+E cp_flowrate ratio 1.275   n 800   Retau_moving 13.2917  four starts differ 0e+00  second code diff 5.2e-05  PASS
+E cp_flowrate ratio 1.275   n 1600  Retau_moving 13.2922  four starts differ 0e+00  second code diff 1.3e-05  PASS
+E cp_flowrate ratio 1.29    n 400   Retau_moving 22.1864  four starts differ 0e+00  second code diff 6.9e-05  PASS
+E cp_flowrate ratio 1.29    n 800   Retau_moving 22.1875  four starts differ 0e+00  second code diff 1.7e-05  PASS
+E cp_flowrate ratio 1.29    n 1600  Retau_moving 22.1878  four starts differ 0e+00  second code diff 4.3e-06  PASS
+E mixing r 0.02  converges: S on 200 and 400 intervals differ 1.8e-04  PASS
+E mixing r 0.8   converges: S on 200 and 400 intervals differ 4.8e-04  PASS
+note: the mixing layer's A line is against a numerical reference, not an exact solution
+failed: 0
