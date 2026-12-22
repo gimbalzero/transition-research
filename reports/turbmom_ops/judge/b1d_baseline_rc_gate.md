@@ -29,3 +29,23 @@ JUDGE REPORT  mode=GATE  item=B1D S-A-RC and SST-RC  commit=a31a0c8
 - **minor:** the S-A-RC pipe-at-rest check stays a reported FAIL (2·10⁻⁹); no row has N = 0.
 
 NOT CHECKED: Shur 2000, Smirnov & Menter 2009, Alletto's figure; second code's source; logs read, not rerun. No scored row or scores file; worktree removed.
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D RC side columns, addendum  commit=52e7038
+VERDICT: FROZEN WITH LIMITS stands.
+
+1. **Diff:** one commit, three files: extremes script, its log, page section 8. Runner, model files, row map and earlier 14 results untouched.
+
+2. **Label lifted**, for turbulent rows only:
+ - S-A-RC rotating channel: up to Ro 1.90
+ - S-A-RC rotating pipe: up to N 0.97
+ - SST-VRC rotating pipe: up to N 1.84
+
+ It stays on any turbulent row above these, including S-A-RC at Ro 2.1 or N 1.0 and SST-VRC at N 2.0, should they come out turbulent. SST-VRC rotating channel gains nothing.
+
+3. **limits:** the switches were found at Re_b 25000 and 1e5; the rows are at 30000-31600 and 133000. The page's "up to the highest N and Ro at which there is one" holds only at the tested Re_b.
+
+4. **minor:** the new turbulent cases are marginal (max mu_t/mu 1.01-1.07). Largest difference is 0.0068%, as claimed.
+
+NOT CHECKED: log read, not rerun; no solve.
