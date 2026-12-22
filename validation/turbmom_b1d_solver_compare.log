@@ -57,3 +57,38 @@ curved_channel                       sa   Cf_convex       first    0.0055765 sec
 curved_channel                       sa   Cf_concave      first    0.0053631 second    0.0053629 diff     0.04 PASS
 curved_channel                       kw   Cf_convex       first    0.0049413 second    0.0049412 diff     0.02 PASS
 curved_channel                       kw   Cf_concave      first    0.0059018 second    0.0059017 diff     0.02 PASS
+curved_channel                       sst  not settled (first and second code)
+injection                            sa   Cf_blown        first    0.0058893 second    0.0058892 diff     0.02 PASS
+injection                            sa   Cf_suction      first     0.010487 second     0.010486 diff     0.06 PASS
+injection                            kw   Cf_blown        first    0.0061991 second     0.006199 diff     0.02 PASS
+injection                            kw   Cf_suction      first     0.011445 second     0.011444 diff     0.05 PASS
+injection                            sst  Cf_blown        first    0.0062233 second    0.0062232 diff     0.02 PASS
+injection                            sst  Cf_suction      first     0.011403 second     0.011403 diff     0.05 PASS
+rough_pipe                           sa   lambda          first     0.038594 second     0.038593 diff     0.04 PASS
+rough_pipe                           kw   lambda          first     0.029781 second     0.029782 diff     0.01 PASS
+rough_pipe                           sst  lambda          first     0.025036 second     0.025035 diff     0.02 PASS
+rough_channel                        sa   dUplus          first       5.9151 second       5.9154 diff     0.06 PASS
+rough_channel                        kw   dUplus          first       5.9802 second       5.9803 diff     0.01 PASS
+rough_channel                        sst  dUplus          first        5.155 second        5.155 diff     0.00 PASS
+compressible_channel                 sa   Cf              first    0.0071067 second    0.0071065 diff     0.02 PASS
+compressible_channel                 kw   Cf              first    0.0085279 second    0.0085277 diff     0.03 PASS
+compressible_channel                 sst  Cf              first    0.0086234 second    0.0086231 diff     0.04 PASS
+compressible_pipe                    sa   Cf              first    0.0087615 second    0.0087613 diff     0.02 PASS
+compressible_pipe                    kw   Cf              first     0.010949 second     0.010949 diff     0.01 PASS
+compressible_pipe                    sst  Cf              first     0.011074 second     0.011073 diff     0.01 PASS
+sink                                 sa   Re_theta        first       589.38 second       589.36 diff     0.03 PASS
+sink                                 sa   H               first       1.3927 second       1.3927 diff     0.02 PASS
+sink                                 kw   Re_theta        first       605.57 second       605.56 diff     0.02 PASS
+sink                                 kw   H               first       1.4052 second       1.4052 diff     0.01 PASS
+sink                                 sst  Re_theta        first       574.62 second       574.61 diff     0.02 PASS
+sink                                 sst  H               first       1.4376 second       1.4376 diff     0.02 PASS
+rotating_channel (inertial side)     sa   Retau_unstable  first       1117.4 second       1117.4 diff     0.02 PASS
+rotating_channel (inertial side)     sa   Retau_stable    first       1214.5 second       1214.5 diff     0.02 PASS
+rotating_channel (inertial side)     kw   Retau_unstable  first       1002.4 second       1002.4 diff     0.05 PASS
+rotating_channel (inertial side)     kw   Retau_stable    first       1002.4 second       1002.4 diff     0.05 PASS
+rotating_channel (inertial side)     sst  Retau_unstable  first       1504.2 second       1504.2 diff     0.02 PASS
+rotating_channel (inertial side)     sst  Retau_stable    first       1568.5 second       1568.4 diff     0.03 PASS
+rotating_pipe (inertial side)        sa   lambda          first     0.027932 second     0.027931 diff     0.02 PASS
+rotating_pipe (inertial side)        kw   lambda          first     0.020998 second     0.020997 diff     0.04 PASS
+rotating_pipe (inertial side)        sst  lambda          first     0.042705 second     0.042703 diff     0.04 PASS
+outputs passed 91, failed 0; case-model pairs not settled 1

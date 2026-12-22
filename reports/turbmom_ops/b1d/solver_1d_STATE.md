@@ -1,6 +1,9 @@
 # B1D 1-D solver: state
 
-## HANDOVER (2026-12-21)
+## HANDOVER (2026-12-22): judge's findings fixed; see `solver_verification.md`
+
+Solver 6b620d6: off-row sweep 1626 passed, 0 failed, 30 without a second-code value; section 8 checks rerun. Owner to
+confirm: a failed grid does not end the doubling. The paragraphs below are the earlier state.
 
 **Built (wall-bounded).** `src/turbmom/b1d.py` (one finite-volume Newton solver, every wall flow, S-A, k-omega, SST),
 `src/turbmom/b1d_rows_map.py` (rows to cases; no row has been solved), `tests/test_turbmom_b1d.py`.
@@ -21,8 +24,9 @@ a centre only for the starting friction velocity and the step-2 limit, as SPEC s
 free-shear row cases, unverified and unscored.
 
 ## Items for the coordinator
-1. **SST on the curved channel does not converge** on the verification case (R = 5), in either code. Cause not proven
-   (the loss-of-ellipticity explanation is withdrawn: `judge/b1d_solver_wall_gate1.md` finding 7).
+1. **SST on the curved channel (R = 5) is not fixed**: it converges on 200 and 400 intervals, which agree within 0.1 %,
+   and not on 800 and finer (concave C_f moves about 2 %). SPEC's two-grid test therefore passes a case that finer
+   grids do not support. Details: `solver_verification.md`.
 2. **Choices where SPEC is silent**, with alternatives: `solver_equations.md` section 8.
 
 ## Not done

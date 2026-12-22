@@ -14,12 +14,9 @@ import numpy as np  # noqa: E402
 
 from turbmom import b1d  # noqa: E402
 from turbmom import b1d_second as second  # noqa: E402
+from turbmom_b1d_solver_common import both_starts, state_of  # noqa: E402
 
 CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/solver_cases_f5t.json").read_text())["cases"]
-
-
-def limit(name, value):
-    return 2e-4 * abs(value)
 
 
 def main():
@@ -33,16 +30,18 @@ def main():
         bad += not passed
         print(f"{name:14s} lam  |dU| {lam / 1e-4:8.3f} {'PASS' if passed else 'FAIL'}")
         for model in b1d.MODELS:
-            a = b1d.two_starts(case, model, limit)
+            states, _ = both_starts(case, model)
             b = second.solve(case, model)
             settled = bool(b.get("converged")) and b.get("change", 1.0) < 2e-4
-            if a["status"] != "turbulent" or not settled:
+            words = sorted({state_of(st) for st in states.values()})
+            if words != ["turbulent"] or not settled:
                 bad += 1
-                print(f"{name:14s} {model:4s} {a['status']}; second code {'settled' if settled else 'not settled'} FAIL")
+                print(f"{name:14s} {model:4s} {'/'.join(words)}; second code {'settled' if settled else 'not settled'} FAIL")
                 continue
-            diff = abs(b["dUplus"] / a["values"]["dUplus"] - 1) / 1e-3
+            du = states[("smooth", "dUplus")][0][1] - states[("rough", "dUplus")][0][1]
+            diff = abs(b["dUplus"] / du - 1) / 1e-3
             bad += diff > 1
-            print(f"{name:14s} {model:4s} first {a['values']['dUplus']:9.4f} second {b['dUplus']:9.4f} diff {diff:6.2f} "
+            print(f"{name:14s} {model:4s} first {du:9.4f} second {b['dUplus']:9.4f} diff {diff:6.2f} "
                   f"{'PASS' if diff <= 1 else 'FAIL'}", flush=True)
     print(f"failed: {bad}")
 
