@@ -117,3 +117,40 @@ for n, case in (("0.25", "31"), ("0.5", "32"), ("1", "33"), ("2", "34"), ("4", "
     t = wall_stress(y[k], total[k], 1 - y[k])
     report(row, ROWS[row]["value_centre"] * t,
            f"   largest departure from 1 - y/R: {np.abs(total[k] - (1 - y[k])).max():.4f}")
+
+
+def ckm(name):
+    """y, rho, u of the "Group I" block of a Coleman, Kim & Moser file."""
+    lines = (DATA / "compressible_dns_ckm1995" / name).read_text().splitlines()
+    start = next(k for k, s in enumerate(lines) if "<rho>" in s and "<mu>" in s)
+    out = []
+    for s in lines[start + 1:]:
+        try:
+            v = [float(x) for x in s.split()]
+        except ValueError:
+            v = []
+        if len(v) == 8:
+            out.append(v)
+        elif out:
+            break
+    a = np.array(out)
+    return a[:, 0], a[:, 1], a[:, 4]
+
+
+print("\n== supersonic channel: Coleman, Kim & Moser 1995 (another group and code; Pr 0.7, mu ~ T^0.7) ==")
+print("  C_f = 2 tau_w/(rho_b u_b^2) from the wall slope and bulk integrals; moved to the row's Re_b with C_f ~ Re_b^n")
+n = (np.log(ROWS["compressible_channel.Cf.CH15B"]["value_centre"] / ROWS["compressible_channel.Cf.CH15A"]["value_centre"])
+     / np.log(ROWS["compressible_channel.Cf.CH15B"]["case_inputs"]["Re_b"]
+              / ROWS["compressible_channel.Cf.CH15A"]["case_inputs"]["Re_b"]))
+for row, name, utau, retau in (("compressible_channel.Cf.CH15A", "ckm1995_M1.5.dist", 0.0545, 221.6),
+                               ("compressible_channel.Cf.CH3", "ckm1995_M3.dist", 0.0387, 451.2)):
+    y, rho, u = ckm(name)                                    # utau, Re_tau: as printed in the file's header
+    re0 = retau / (rho[0] * utau)                            # rho_b u_b h / mu_w in the file's units, mu_w = 1
+    rb = np.trapezoid(rho, y) / 2.0
+    ub = np.trapezoid(rho * u, y) / 2.0 / rb
+    slope = 0.5 * (u[1] / (y[1] - y[0]) + u[-2] / (y[-1] - y[-2]))
+    reb = 2.0 * re0 * rb * ub
+    target = ROWS[row]["case_inputs"]["Re_b"]
+    for route, tau in (("wall slope", slope / re0), ("header utau", rho[0] * utau ** 2)):
+        cf = 2.0 * tau / (rb * ub ** 2)
+        report(row, cf * (target / reb) ** n, f"   [{route}] its Re_b {reb:.0f} against {target:.0f}, n {n:.3f}")

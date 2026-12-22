@@ -41,3 +41,10 @@
   rotating_pipe.lambda.Re0_3020.16.N1.case33           centre 0.0093645  implied 0.0092141  diff -1.61%  limit 1.1%   largest departure from 1 - y/R: 0.0100
   rotating_pipe.lambda.Re0_3020.16.N2.case34           centre 0.0064135  implied 0.0063133  diff -1.56%  limit 1.0%   largest departure from 1 - y/R: 0.0098
   rotating_pipe.lambda.Re0_3020.16.N4.case35           centre 0.0052243  implied 0.0049275  diff -5.68%  limit 1.5%   largest departure from 1 - y/R: 0.0393
+
+== supersonic channel: Coleman, Kim & Moser 1995 (another group and code; Pr 0.7, mu ~ T^0.7) ==
+  C_f = 2 tau_w/(rho_b u_b^2) from the wall slope and bulk integrals; moved to the row's Re_b with C_f ~ Re_b^n
+  compressible_channel.Cf.CH15A                        centre 0.0077865  implied 0.0080255  diff +3.07%  limit 1.0%   [wall slope] its Re_b 6010 against 5958, n -0.209
+  compressible_channel.Cf.CH15A                        centre 0.0077865  implied 0.0080414  diff +3.27%  limit 1.0%   [header utau] its Re_b 6010 against 5958, n -0.209
+  compressible_channel.Cf.CH3                          centre 0.0070014  implied 0.0071978  diff +2.80%  limit 2.3%   [wall slope] its Re_b 9696 against 9657, n -0.209
+  compressible_channel.Cf.CH3                          centre 0.0070014  implied 0.007262   diff +3.72%  limit 2.3%   [header utau] its Re_b 9696 against 9657, n -0.209
