@@ -63,7 +63,7 @@ that does not settle, never in its place.
 limit is the near-wall solution `ω → 6ν/(β^ω d²)`; the codes here impose that limit exactly (section 5), as the
 benchmark's SST does (`solver_equations.md`, section 8, choice 4) and as Yin does at the first cell. Choice, recorded.
 **Free stream** (TMR): isotropic `R = (2/3) k I`, `ω = k/ν_t`. The 1-D wall flows have none; sink and free shear use it.
-**Eddy viscosity** appears only in the start, the laminar test and the energy equation (`ν_t = k/ω`).
+**Eddy viscosity** `ν_t = k/ω` appears only in the start, the laminar test and the energy equation.
 
 **Rotating frame** (rate Ω about the third axis of the flow). Add `F_ij = −2 Ω_k (e_ikm R_jm + e_jkm R_im)` and use the
 absolute `W_ij + e_mji Ω_m` in Π. The TMR page does not mention rotating frames; this is the exact Coriolis term plus
@@ -138,8 +138,10 @@ value of ω is prescribed anywhere.
 
 **Starts** (SPEC section 4): `ν_t = min(0.41 u_τ d, 0.09 u_τ L)` and ten times it; `k = u_τ²/0.3` where that ν_t exceeds ν,
 falling as d² to the wall; `R = (2/3) k I` with the shear stresses `−ν_t` times twice the mean strain (limited to 0.6 k);
-`ω = max(k/ν_t, 6ν/(β^ω d²))`; U, V from a momentum solve with a damped mixing length. **Laminar:** the largest
-`ν_t = −R_shear·S/|S|²` over ν below 1. All other convergence rules are SPEC section 4's.
+`ω = max(k/ν_t, 6ν/(β^ω d²))`; U, V from a momentum solve with a damped mixing length. **Laminar** (changed after the
+judge's finding, before any row): the largest `k/(ων)` below 1 everywhere. The largest `|R_shear·S|/(ν |S|²)`, which this
+page's code used before, is printed beside; a turbulent row where it is below 1 is named "turbulent, shear stress below
+viscous". All other convergence rules are SPEC section 4's.
 
 ## 6. Flow by flow
 
@@ -276,7 +278,11 @@ read) was refused by the session's safety check before it ran.
 
 **Runner.** `tools/b1d_rsm_rows.py` (column "SSG/LRR-omega (SSGLRR-RSM-w2012)", permission name `ssglrr`, off-row unless
 `--run-rows`, own run list `rsm_runs.jsonl`, one record per case as it finishes, sha256 of every source and tool in the
-record). 45 cases on the six wall flows. Refusal tests: `tests/test_b1d_rsm_rows.py`. The SPEC section 4 procedure is
+record). 39 row cases on the six wall flows. Refusal tests: `tests/test_b1d_rsm_rows.py`. The records
+are turned into the scorer's answers by `tools/b1d_rsm_answers.py` (tests `tests/test_b1d_rsm_answers.py`, made-up
+records on the trial cases only), which reads nothing until every part is in and all parts carry identical source hashes.
+A failed solve records, for its start and grid: the largest k, both viscosity ratios, each quantity's distance from the
+laminar solution and the last residual. The SPEC section 4 procedure is
 `src/turbmom/b1d_ssglrr_rows.py`: grids from 100, the accepted pair, the tenfold tighter tolerance, finer grids to 3200,
 both starts. An off-row trial of all six flows ran in under a minute on four processes.
 
@@ -291,12 +297,15 @@ against the line of 1e-5.
 |---|---|
 | pipe Re_b 8e6 | 6·10⁻⁶ |
 | curved channel r_c/H 3.5 and 35, Re_b 90000 | 2.4·10⁻⁵ |
-| rotating channel Re_b 40000, Ro 2.5 | **no turbulent answer**: k falls towards zero in both codes; neither meets its stop test |
-| rotating pipe Re_b 150000, N 3 | **no turbulent answer**, the same; the first code's λ reaches 64/Re_b on 200 cells |
+| rotating channel Re_b 40000, Ro 1.6 and 2.0 (`turbmom_b1d_ssglrr_rotation.log`, added after the judge's finding) | 9·10⁻⁵, 6·10⁻⁵; turbulent by k/(ων) (49, 7.8), shear ratio 0.69, 0.11 |
+| rotating pipe Re_b 150000, N 1.4 (same log) | 1·10⁻⁴; k/(ων) 59, shear ratio 0.33 |
+| rotating channel Re_b 40000, Ro 2.5 | **unconverged** in both codes as tried: k falls towards zero on 100 and 200 cells (first), 200 nodes (second), and neither meets its stop test |
+| rotating pipe Re_b 150000, N 3 | **unconverged**, the same; the first code's λ reaches 64/Re_b on 200 cells |
 
-So the two-code line is **not shown** for a flow whose turbulence dies, and where that happens on a row this solver
-reports "unconverged", not "laminar": as k → 0 the s equation is singular and the stop test is not met. Either way the
-row does not pass. Such a case also runs up every grid to 25600 and can take hours.
+The two-code comparison therefore reaches Ro 2.0 and N 1.4; rows above carry "no two-code comparison at this rotation".
+At the two unconverged cases this solver reports "unconverged", not "laminar": as k → 0 the s equation is singular and
+the stop test is not met. That is stated for these two cases and these grids only; nothing is claimed about other
+rotations or finer grids. Such a row runs up every grid to 25600 and can take hours.
 
 **Still single-code or not run:** annulus, open channel, Couette-Poiseuille, injection/suction (no second code yet);
 sink and supersonic (coded here, second code being written).

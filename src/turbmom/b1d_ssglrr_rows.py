@@ -57,6 +57,44 @@ def outputs(flow, sol, q):
     return {"Cf_convex": v[0], "Cf_concave": v[1]}
 
 
+def laminar_values(flow, case, n):
+    """The laminar solution of the case on the same grid: momentum alone (linear), two solves where the drive is an
+    unknown."""
+    sol = m.Solver(case, n)
+    zero = np.zeros((n, m.NV))
+    zero[:, m.S] = 1e-3
+    if case.constraint is None:
+        return outputs(flow, sol, sol.momentum(zero, nu_t=np.zeros(n)))
+    got = []
+    for v in (0.0, 1.0):
+        sol.set_drive(v)
+        u = sol.momentum(zero, nu_t=np.zeros(n))
+        got.append((sol.measure(u)[0], u))
+    w = (case.constraint[2] - got[0][0]) / (got[1][0] - got[0][0])
+    sol.set_drive(w)
+    return outputs(flow, sol, (1 - w) * got[0][1] + w * got[1][1])
+
+
+def _number(x):
+    x = float(x)
+    return x if math.isfinite(x) else None
+
+
+def failed_record(flow, sol, q, new_case, start, n, stage):
+    """What a failed solve leaves behind (none of it is a result): the largest k, both viscosity ratios, the distance of
+    each quantity from the laminar solution and the last residual. A failed solve is never described without these."""
+    sc = sol.scales()
+    with np.errstate(all="ignore"):
+        r = sol.residual(q)
+        res = np.abs(r) / (np.abs(q) + np.where(np.arange(m.NV) == m.S, m.TINY, sc))
+        value = outputs(flow, sol, q)
+        lam = laminar_values(flow, new_case(), n)
+        return dict(start=start, grid=n, stage=stage, k_max=_number(0.5 * q[:, 2:5].sum(1).max()),
+                    ratio_k_omega=_number(sol.k_omega_ratio(q)), ratio_shear=_number(sol.max_nut_ratio(q)),
+                    from_laminar={k: _number(value[k] / lam[k] - 1) for k in value},
+                    last_residual=_number(res.max()))
+
+
 def solve_on(case, n, factor, q=None, n_from=None, tol=TOL):
     """One grid of one start: Newton from the coarser field (else the SPEC start), then the march and Newton."""
     sol = m.Solver(case, n)
@@ -141,6 +179,7 @@ def start_run(flow, case_dict, factor, limits, gap=False, n0=N0, nmax=NMAX, fine
         return c
 
     levels, done, attempts, failed = [], {}, [], []
+    broken = []                       # one failed_record per failed solve
     q_last, n_last, n = None, None, n0
     worst, moved = 0.0, {k: 0.0 for k in limits}
 
@@ -161,10 +200,13 @@ def start_run(flow, case_dict, factor, limits, gap=False, n0=N0, nmax=NMAX, fine
         nonlocal q_last, n_last
         sol, q, ok = solve_on(new_case(), n, factor, q_last, n_last, tol)
         value = outputs(flow, sol, q) if ok else None
-        nut = sol.max_nut_ratio(q) if ok else None
+        nut = sol.k_omega_ratio(q) if ok else None              # the laminar test's measure (SPEC section 4)
         if ok:
             q_last, n_last = q, n
-        levels.append(dict(n=n, ok=ok, out=value, sol=sol, q=q, nut=nut))
+        else:
+            broken.append(failed_record(flow, sol, q, new_case, start, n, "grid"))
+        levels.append(dict(n=n, ok=ok, out=value, sol=sol, q=q, nut=nut,
+                           shear=sol.max_nut_ratio(q) if ok else None))
         say("start %d n %5d %s" % (start, n, "ok" if ok else "FAILED"))
         return levels[-1]
 
@@ -190,6 +232,7 @@ def start_run(flow, case_dict, factor, limits, gap=False, n0=N0, nmax=NMAX, fine
                             x["measured"] = True
                     measure(tsol, tq, tight)
                 else:
+                    broken.append(failed_record(flow, tsol, tq, new_case, start, n, "tighter tolerance"))
                     failed.append("start %d: tighter tolerance failed to iterate, check of the grid of %d intervals"
                                   % (start, n))
         n *= 2
@@ -207,12 +250,13 @@ def start_run(flow, case_dict, factor, limits, gap=False, n0=N0, nmax=NMAX, fine
         for lv in levels:
             if lv["ok"]:
                 measure(lv["sol"], lv["q"], lv["out"])
-    records = {}
+    records, shear = {}, {}
     for k, lim in limits.items():
         r = dict(start=start, iteration_converged=True, tol=tol, tol_tight=tol / 10)
         if k in done:
             a, b, tight = done[k]
             r.update(grids=[a["n"], b["n"]], values=[a["out"][k], b["out"][k]], nut_max=b["nut"], value_tight=tight)
+            shear[k] = _number(b["shear"])
             later = [lv["out"][k] if lv["ok"] else None for lv in levels if lv["n"] > b["n"]]
             labels = ([FINER_FAILED] if any(v is None for v in later) else []) + (
                 [FINER_MOVED] if any(v is not None and abs(v - b["out"][k]) > lim(v) for v in later) else [])
@@ -221,15 +265,17 @@ def start_run(flow, case_dict, factor, limits, gap=False, n0=N0, nmax=NMAX, fine
         elif len(levels) > 1 and levels[-1]["ok"] and levels[-2]["ok"]:         # step 2 not met on the finest grid
             a, b = levels[-2], levels[-1]
             r.update(grids=[a["n"], b["n"]], values=[a["out"][k], b["out"][k]], nut_max=b["nut"])
+            shear[k] = _number(b["shear"])
         else:
             r.update(iteration_converged=False, grid=levels[-1]["n"],
                      attempts=attempts + failed or ["no two successive grids converged"])
         records[k] = r
-    return records, finer, {k: worst for k in limits}, moved, failed
+    return records, finer, {k: worst for k in limits}, moved, failed, dict(shear=shear, broken=broken)
 
 
 def run_case(case_dict, rows, limits, quantity_key, log=None, **kw):
-    """{row_id: {"solves", "finer_grids", "newton_correction", "newton_shift", "failed_checks"[, "gap_mean"]}}."""
+    """{row_id: {"solves", "finer_grids", "newton_correction", "newton_shift", "failed_checks", "shear_ratio",
+    "failed_solves"[, "gap_mean"]}}."""
     flow = case_dict["flow"]
     runs = [start_run(flow, case_dict, factor, limits, log=log, **kw) for factor in (1, 10)]
     out = {}
@@ -238,7 +284,9 @@ def run_case(case_dict, rows, limits, quantity_key, log=None, **kw):
         rec = dict(solves=dict(main=dict(starts=[r[0][k] for r in runs])),
                    newton_correction=dict(main=max(r[2][k] for r in runs)),
                    newton_shift=dict(main=max(r[3][k] for r in runs)),
-                   failed_checks=runs[0][4] + runs[1][4])
+                   failed_checks=runs[0][4] + runs[1][4],
+                   shear_ratio=[r[5]["shear"].get(k) for r in runs],          # per start, None without a value
+                   failed_solves=runs[0][5]["broken"] + runs[1][5]["broken"])
         if all(k in r[1] for r in runs):
             rec["finer_grids"] = dict(main=[r[1][k] for r in runs])
         for key in ("newton_correction", "newton_shift"):

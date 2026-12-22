@@ -628,6 +628,12 @@ class Solver:
         w = self.rbar * self.dy
         return float(np.sum(w * q[:, comp]) / np.sum(w))
 
+    def k_omega_ratio(self, q):
+        """Largest k/(omega nu) anywhere: the laminar test of a model that transports stresses (SPEC section 4):
+        laminar below 1. max_nut_ratio, shear stress over strain rate, is printed beside."""
+        k = 0.5 * (q[:, 2] + q[:, 3] + q[:, 4])
+        return float(np.max(k * q[:, S]**2) / self.case.nu)
+
     def max_nut_ratio(self, q):
         x, _, _ = self.extended(q)
         gc = self.cell_grad(x)
