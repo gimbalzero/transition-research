@@ -75,6 +75,24 @@ for q in ("3000a", "6000a", "12000a"):
     for wall, d in (("loaded", 1 + c[:, 0]), ("zero-friction", 1 - c[:, 0])):
         show(f"Couette-Poiseuille, Coleman C{q}, {wall} wall", d, None, k, c[:, 5])
 
+# pipe with the whole mean shear, axial and azimuthal, and the error of the "P = eps" estimate
+print("\nRotating pipe with S = sqrt(axial^2 + A^2), A = r d(V/r)/dr")
+for N in ("0.25", "0.5", "1", "2", "4"):
+    ns["load"] = lambda Re, _n, N=N: load(Re, N)
+    c = ns["case"](1140, float(N))
+    show(f"rotating pipe, Re_tau0 1140, N {N} (whole shear)", c["y"], np.hypot(c["dU"], c["dV"] - c["Vr"]), c["k"], c["rz"], c["eps"])
+
+if "--kasagi" in sys.argv:
+    print("\nControl: S k/eps at equal y+ in each wall's own units, medians of y+ bins; Kasagi, rotating against not rotating")
+    bins = ((12, 20), (20, 30), (30, 45), (45, 70), (70, 110))
+    print(f"{'':<34}" + "".join(f"  y+ {a}-{b}".rjust(12) for a, b in bins) + "   wall's own Re_tau (y+ at the half gap)")
+    for case, wall in (("WL7", "wall"), ("WL1", "suction"), ("WL1", "pressure"), ("WL8", "wall"), ("WL5", "suction"), ("WL5", "pressure")):
+        c = np.genfromtxt(D / f"rotating_channel_budgets_kasagi/{case}_{wall}.csv", delimiter=",", names=True)
+        u = np.sqrt((c["U"][1] - c["U"][0]) / (c["yp"][1] - c["yp"][0]))                  # this wall's u_tau in the file's velocity unit
+        y, k = c["yp"] * u, 0.5 * (c["uu"] + c["vv"] + c["ww"])
+        x = np.gradient(c["U"], c["yp"]) * k / (-0.5 * (c["uu_D"] + c["vv_D"] + c["ww_D"]))
+        med = [np.median(x[(y >= a) & (y < b)]) if ((y >= a) & (y < b)).any() else np.nan for a, b in bins]
+        print(f"{case + ' ' + {'wall': 'not rotating', 'suction': 'stable', 'pressure': 'unstable'}[wall]:<34}" + "".join(f"{m:12.1f}" for m in med) + f"   {y.max() / c['y_d'].max():.0f}")
 if "--kasagi" in sys.argv:
     for case, h in (("WL1", None), ("WL5", None)):
         for wall in ("pressure", "suction"):

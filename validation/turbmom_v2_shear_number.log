@@ -32,3 +32,10 @@ Couette-Poiseuille, Coleman C6000a, loaded wall      |    -      -      4.1 |   
 Couette-Poiseuille, Coleman C6000a, zero-friction wall |    -      -     10.2 |    -      -      5.3
 Couette-Poiseuille, Coleman C12000a, loaded wall     |    -      -      4.3 |    -      -      4.1
 Couette-Poiseuille, Coleman C12000a, zero-friction wall |    -      -      9.8 |    -      -      5.3
+
+Rotating pipe with S = sqrt(axial^2 + A^2), A = r d(V/r)/dr
+rotating pipe, Re_tau0 1140, N 0.25 (whole shear)    |   4.8   1.23    3.9 |   4.6   1.13    4.0
+rotating pipe, Re_tau0 1140, N 0.5 (whole shear)     |   5.2   1.25    4.2 |   5.3   1.20    4.4
+rotating pipe, Re_tau0 1140, N 1 (whole shear)       |   6.4   1.25    5.1 |   6.7   1.23    5.5
+rotating pipe, Re_tau0 1140, N 2 (whole shear)       |   9.1   1.30    7.0 |  10.1   1.31    7.8
+rotating pipe, Re_tau0 1140, N 4 (whole shear)       |  11.7   1.46    8.0 |  12.9   1.44    9.1

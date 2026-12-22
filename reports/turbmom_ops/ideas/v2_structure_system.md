@@ -2,11 +2,11 @@
 
 > **Standing check:** every statement about the rotating pipe is tested with the azimuthal shear A = r d(V/r)/dr in it before it is written.
 
-**Status:** one page, 2026-12-22, for the judge. No model, nothing solved. Counts: `validation/turbmom_v2_structure_system.py` / `.log`; pipe numbers: `validation/turbmom_v2_rapid_pressure.log`.
+**Status:** one page, 2026-12-22. **Judge on 5aa32308: SOUND WITH LIMITS;** its corrections are in. No model, nothing solved. Counts: `validation/turbmom_v2_structure_system.py` / `.log`; pipe numbers: `validation/turbmom_v2_rapid_pressure.log`.
 
 ## Answer
-1. **There is no small exact system.** The smallest closed one is the whole distribution over directions. With tensors, each equation needs the next higher tensor.
-2. **What would ours have that the published model lacks? For the swirl, nothing. For the energy, nothing. For the constant that changes with Reynolds number, nothing.** All three sit in parts for which the exact equations give no form.
+1. **I find no small exact system.** A closed one is the whole distribution over directions. With tensors, each equation needs the next higher tensor. (For the rotating pipe N1 supports this; for plain shear it is plausible, not shown.)
+2. **What would ours have that the published model lacks? I found nothing: not for the swirl, not for the energy, not for the constant that changes with Reynolds number.** That is not a proof. For the swirl the exact equations do give the form of the rapid part; it just doesn't close in tensors. For the other two they give no form.
 3. **One thing is ours to use:** the energy miss is mostly the paper's experiment. Against our held simulation it is 20%, not 80%.
 
 ## 1. The state
@@ -44,15 +44,15 @@ That is 21 profiles in the pipe and 12 in plane flows (2 and 1 velocities, 18 an
 - It is set by one balance: 0 = 2 Omega <u_theta^2> - (2 Omega + A) <u_r^2> + pressure and the rest.
 - **The first two terms nearly cancel.** In the simulation the rest is +17, +11, -1, -13, -26% of 2 Omega <u_theta^2> at N = 0.25 to 4. An error of 10 points moves the swirl exponent by about 0.3.
 - **Long eddies can't settle it:** with n_z = 0 and an isotropic start they carry no <u_r u_theta> at *any* A. So the swirl depends on eddies that do vary along the pipe, on transport and on the nonlinear part: the least known pieces.
-- *Ours:* nothing. A sharper target only: the five percentages above.
+- *Ours:* nothing found. A sharper target only: the five percentages above.
 
-**Energy level** (20% high at N = 1).
+**Energy level** (20% high at N = 1; from N = 0 to 1 it grows 1.56 times in the model, 1.18 times in the simulation).
 - Momentum fixes <u_r u_z>, so production is known from the shear. The energy follows from <u_r u_z>/k and the scale equation.
-- *Ours:* nothing.
+- *Ours:* nothing found.
 
 **The constant that changes** (1.65, 1.58, 1.5 for the production of dissipation).
 - No exact equation gives it. A changing value says that the scale equation, or the wall treatment, lacks something at low Reynolds number.
-- *Ours:* nothing. Our rule would have to hold one value, and would then show that error openly.
+- *Ours:* nothing found. Our rule would have to hold one value, and would then show that error openly.
 
 ## 4. What follows
 - **Building our own structure model would be renaming.** The published one, as a yardstick, is the right step.

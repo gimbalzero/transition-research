@@ -25,7 +25,7 @@
 **These are one expression with two components.** The rapid terms from S and A have the same form. All need < n_i n_j u_k u_l >, the M tensor.
 
 - **First number, the cancellation.** The source is (2 Omega + A) u_r u_z: 9.9 per k/eps at N = 1, not 6.8. With A in it, the simulations need about 95 to 105% (was 92 to 108% with 2 Omega only), and the published stress model's rapid term cancels 20% (was 10%).
-  For eddies with n_z = 0 the Omega part cancels exactly. The A part does not: pressure gives 1.16, 1.14, 1.11 of the whole source at N = 0.25, 0.5, 1 (lives 0.38 k/eps, isotropic start; the judge has about 0.9 at N = 1, the same size with the other sign, not reconciled).
+  For eddies with n_z = 0 the Omega part cancels exactly. The A part does not: pressure gives 1.16, 1.14, 1.11 of the whole source at N = 0.25, 0.5, 1 (lives 0.38 k/eps, isotropic start; confirmed by the judge).
   **Long eddies are sufficient, not shown to be the cause:** the simulated plain pipe is far from that limit (section 3).
 - **Second number, the loss** (13.5 against 6.9 at N = 1). Two exact sources: A, already in long eddies (above: 1.06, 1.14, 1.31, 1.68, 2.03 times at N = 0.25 to 4, against 1.17, 1.40, 1.96, 3.78, 4.67); and Omega, only through eddies with n_z not zero, by X3.
   A and S also act through the rapid pressure of such eddies. That a one-signed tilt is *needed* is not shown.
@@ -52,8 +52,8 @@ Curves of their figure 7 (Re 20000), now read from the vector drawing, at r/R = 
 | azimuthal velocity over wall speed | 0.35 | 0.19 | **0.27** |
 | u_r u_z, N = 1 over N = 0 | 0.59 | 0.29 | **0.65** |
 
-- **The experiment and the simulation disagree,** and the last line shows it best: by the momentum balance it is the ratio of the two wall stresses. The experiment's stresses would mean that rotation removes 71% of the friction. Its own friction was not looked up.
-- **Against the simulation the model does better than the paper suggests:** energy 20% high, not 80%; fall of u_r u_z about right; share of u_r u_z in the energy 27% low; swirl too close to solid rotation.
+- **The experiment and the simulation disagree,** and the last line shows it best: by the momentum balance it is close to the ratio of the two wall stresses. With the viscous part (judge) that ratio is 0.69 in the simulation and about 0.34 in the experiment, so rotation would remove about 66% of the friction there. Its own friction was not looked up.
+- **Against the simulation the model does better than the paper suggests in energy** (20% high, not 80%) **and in the fall of u_r u_z.** Not in the rest: its share of u_r u_z in the energy is 27% low and nearer the experiment's, and in swirl model and experiment miss the simulation by the same amount, on opposite sides.
 - **u_theta u_z:** small at r/R = 0.5, as measured. At 0.7 to 0.8 the experiment is 2 to 3 times the model.
 - The paper gives no loss coefficient, so the second pipe number itself can't be read from it.
 - **Not one frozen rule.** The production constant of the dissipation equation is 1.65, 1.58 or 1.5 with Reynolds number and flow. A swirl term needed near the entrance **kills the turbulence** in the developed pipe and was removed there. The wall length is on below y+ 60 and off above.
