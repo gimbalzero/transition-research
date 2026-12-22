@@ -10,7 +10,7 @@
 3. **Published evidence is against it where it matters.** The same equations without a cascade, solved with their own mean flow, overshoot the friction of *rotating plane Couette flow* by 19 to 66%.
 4. **S-V2-1 does not kill it,** and does not help it in the pipe either.
 5. **Our own record adds one more warning:** on the measured mean of the curved channel, long rolls are *unstable* with ordinary eddy damping. A forced steady state then doesn't exist.
-6. **Odds of a full pass: about 1%.** I would run the first two steps only (channel, then Couette), because they are cheap and answer one real question: can linear dynamics alone give Couette's extra stress?
+6. **Odds of a full pass: under 1%.** I would run the first two steps only (channel, then Couette), because they are cheap and answer one real question: can linear dynamics alone give Couette's extra stress?
 
 ## a. The design
 
@@ -101,13 +101,13 @@ Mean flow, k and eps from held simulations; no friction is predicted. **So a pas
 
 | Step | Flow, held data | Holds if | Killed if | Odds |
 |---|---|---|---|---|
-| **1. Law exists** | plain channel, Re_tau 950 and 2000, y+ > 100 to y/h 0.8 | (i) with one a and one m for both Reynolds numbers, model stress over required stress stays within 0.85 to 1.15 at every height; (ii) a and m fitted on each alone agree within 10%; (iii) not fitted: the model's own k within 25% of the measured k it was given, and u/v, u/w rms ratios within 25% | (i) outside 0.7 to 1.4 anywhere; or (ii) more than 25% apart; or (iii) off by more than 50% | 20% |
+| **1. Law exists** | plain channel, Re_tau 950 and 2000, y+ > 100 to y/h 0.8 | (i) with one a and one m for both Reynolds numbers, model stress over required stress stays within 0.85 to 1.15 at every height; (ii) a and m fitted on each alone agree within 10%; (iii) not fitted: the model's own k within 25% of the measured k it was given, and u/v, u/w rms ratios within 25% | (i) outside 0.7 to 1.4 anywhere; or (ii) more than 25% apart; or (iii) off by more than 50% | 15% |
 | **2. Moving walls** | plane Couette, Re_tau 501 (Lee & Moser), nothing changed | (i) model stress over required stress 0.9 to 1.1, median over y/h 0.3 to 1; (ii) share of the stress carried by k_x = 0 at least twice the channel's | (i) outside 0.75 to 1.33; or (ii) not larger than in the channel | 30% |
 | **3. Rotation** | Kasagi, Re_tau 150 and 300, both walls, y+ > 30 | (i) all eddies decay; (ii) stress ratio 0.8 to 1.25 at both walls | (ii) outside 0.6 to 1.67 at either wall. If (i) fails: no verdict, and step 4 is the only way on | 15% |
 | 4. Own mean flow | steps 2 and 3 again, friction as output | new page, new lines | - | - |
 
 - Between "holds" and "killed": undecided, and it stops there.
-- **All three hold: about 1%.** Odds are conditional on the step before. A full pass is not more likely than that.
+- **All three hold: under 1%.** Odds are conditional on the step before. A full pass is not more likely than that.
 - *Why k in (iii):* the law is fed the measured k. If the model returns another one, it contradicts itself, and the loop of question 3 would drift away.
 - **Not blind:** I have seen these profiles. The Couette and channel data are flows of benchmark rows; the friction values are not used. Each step counts as a screen in the register.
 - *Step 3 is weak:* there is no log layer at these Reynolds numbers, and y+ > 30 lies partly where the law makes no claim.
