@@ -13,18 +13,18 @@ Last rewritten 2026-12-22.
   the `compare`, `status` and curved logs must be committed. Branch `claude/b1d-solver-1d`. Node test of 740 off-row states (2064aae): the undamped
   Newton correction is at most 1.1e-7 in 736; four, one SST rough-wall case at 3200 intervals, are at 1.4e-5 to 3.8e-5, cause not established.
   Rule set before any row is solved: a row with a solve above 1e-5 is "held" until the judge has read it. All logs are being rerun once.
-- **Free-shear solver** at d1855ca ([report](judge/b1d_solver_free_gate.md)): UPHELD WITH LIMITS for S-A and SST; **not upheld for k-ω**, whose
-  iteration accepts states that do not satisfy the equations at a front node (off-row, up to 0.47% in the spreading rate, unseen by starts,
-  grids and labels). Fixed by the helper at c6b4cb2 (residual and unclipped step tested at every node); the judge is checking it. Branch
-  `claude/b1d-solver-free`.
+- **Free-shear solver: UPHELD WITH LIMITS** at c6b4cb2 ([difference check](judge/b1d_solver_free_diffcheck.md)): the false k-ω convergence is fixed.
+  S-A and SST may be scored; k-ω after conditions A to E there (final file, `spec` and `compare` rerun, S-error log, fixed list of
+  21 judged manufactured lines). One more solver change follows SPEC section 4 step 3. Branch `claude/b1d-solver-free`.
 - **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
   limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); two adapter faults are being fixed. Not merged: CI on
   main comes first. Branch `claude/b1d-version1-statement`.
 - **CI on main** has had no green run since 2026-12-15 (reports/turbmom_ops/nightly_drift.md, last section). Fixed on 2026-12-22: a script over the
   time limit, a source-tree hash compared as a result, and stress-model points that depended on the processor. Solvers are merged after a green run.
-- **Scoring script: FROZEN WITH LIMITS** (4979057, [b1d/scoring.md](b1d/scoring.md)). The adapter that writes its
-  answers format and the row runner are on `claude/b1d-row-runner` (b40d9cb), with the judge. They refuse a verification log that does not
-  name the solver file it was made with. Wall rows alone: at least 5.1 core-hours, of which SST in the curved channel 4.2 or more.
+- **Scoring script: FROZEN WITH LIMITS** (4979057, [b1d/scoring.md](b1d/scoring.md)). **Row runner, adapter and publish step: UPHELD WITH LIMITS**
+  at cb1f605 ([difference check](judge/b1d_row_runner_diffcheck.md)), branch `claude/b1d-row-runner`. Before the first scored run, the
+  report's list "to show with the real solvers" (items 1 to 7 for the wall flows) is run off-row. Wall rows alone: at least 5.1
+  core-hours, of which SST in the curved channel 4.2 or more.
 - **Everything else is paused** by the owner.
 
 ## Mandate, 2026-12-22 about 04:05 UTC, for 24 hours (owner)
