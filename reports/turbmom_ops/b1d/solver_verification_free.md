@@ -38,6 +38,37 @@ first code at 2e-4 (`..._spec.py`), rows only. Old = status with the first round
 
 The sweep has r = 0.15, 0.3, 0.45, 0.75, none a row. The row ratios are not compared.
 
+### 1a. The 8 combinations not compared
+
+| flow, model | level, start | first code | second code |
+|---|---|---|---|
+| round wake, k-omega | j = 3 and 4, both starts (4) | unconverged at level 0 | unconverged: its level-0 domain iteration reaches the step limit |
+| mixing r = 0.15, k-omega | j = 3, start 2 | unconverged: tighter tolerance (step 3) | same level-0 step limit |
+| mixing r = 0.15, k-omega | j = 4, start 2 | turbulent | same level-0 step limit |
+| mixing r = 0.45, k-omega | j = 3 and 4, start 2 (2) | turbulent | same level-0 step limit |
+
+### 1b. Manufactured k-omega on each F7 flow, and SST on the plane wake: solver or check?
+
+Finer grids are in `..._mmsfine.py` (to n = 12800) and `..._mms2.py` (A). "Solver" means the discretisation does not
+deliver the committed order; no case points to a wrongly coded equation (with `f` held exact, both turbulence equations
+with both limiters are second order on all six forms).
+
+| flow | failing sets | verdict | evidence, n = 800 to the finest grid solved |
+|---|---|---|---|
+| plane jet | partial (f, F, w) | **solver**: order lost at the limiter switch | errors 1.5e-5 to 3.5e-5 falling to 1e-7 to 7e-7 at 12800; mean order 1.1 to 1.6 |
+| round jet | A (kap, w) | **check**: grid too coarse for the limit | order 2.01; passes 1e-3 from n = 3200 |
+| round jet | partial (all four) | **solver**: as plane jet | errors 1e-5 to 2.5e-4 falling to 3e-7 to 5e-6; mean order 1.4 |
+| round jet | high (f, kap order) | **not settled** | f 6e-4 to 6e-5 at 6400, irregular; Newton diverges at 12800 |
+| plane wake | partial (S) | **solver**, at error 1e-7 to 2e-6 | S mean order 1.1 |
+| plane wake | high (all) | **not settled** | errors 1.2e-3 to 2e-5 at 6400, irregular; diverges at 12800 |
+| round wake | high (all) | **solver**: converges, not at the order | errors 9e-4 falling to 8e-5 (f) at 12800, irregular, mean order 0.9 to 1.2; no divergence |
+| mixing r = 0.3 | high (all) | **not settled** | second order between 800 and 1600, then diverges from 3200 |
+| mixing r = 0 | high (F order 1.80) | **not settled** | errors 1e-5 falling to 5e-7 to 5e-6 at 3200; diverges from 6400 |
+| mixing r = 0.6, 0.9 | no manufactured set | not tested | |
+| SST, plane wake | high (f, S order) | **check**: a two-grid order at these errors is noise | errors 1e-6 (S 1e-5) falling to 1e-8; mean order 1.6 to 2.1, single pairs 0.3 to 3 |
+
+**The 8 failing partial-limiter lines:** plane jet `f`, `F`, `w`; round jet `f`, `F`, `kap`, `w`; plane wake `S`.
+
 ## 2. Faults found in the first code, all numerical (no equation, limiter, start or tolerance changed)
 
 1. **A momentum source on the axis (round flows).** `f(0) = 1` stood in place of the momentum balance at the axis: the
@@ -51,6 +82,11 @@ The sweep has r = 0.15, 0.3, 0.45, 0.75, none a row. The row ratios are not comp
    solved grids, and every solve (failed ones too) is in `FreeRun.record`: stage, grid, status, value, residual, start.
    Test: `tests/test_turbmom_b1d_free.py`. Failures of the level-0, ambient or domain solves on the base grid still end
    the run: SPEC says the ambient sequence is on one grid and does not say what a failure there does.
+
+4. After an accepted pair every solve now goes on to at least 3200 intervals (SPEC section 4 on main). The value and the
+   status stay those of the pair; `finer_grids` (per start: start, grids, values, `None` where a grid failed, labels
+   "finer grid failed" / "finer grid moved more than the limit") is in `two_starts` and the run object. The limit used
+   here is 2e-4 (band not read). The labels are in the SPEC log.
 
 **The warm-up did change statuses:** 8 of 21 flow-model pairs were unconverged with it and are turbulent now.
 
