@@ -9,12 +9,14 @@ model was run or looked at.
 
 - **No source gives a full uncertainty for any of them.** 6 have a sampling-only (partial) figure, all already known and
   all inside the floor. 58 have nothing for the scored quantity. No row's primary source was unobtainable.
-- **9 rows would widen** if the evidence below were admitted; **none would tighten**; 55 stay on the floor.
-  Curved channel convex R 3, 10, 20, 40.5; rough pipe r/k 15, 30.6, 60; rotating pipe N 2; supersonic channel CH15A.
-- Outside the floor rows, the same routes would also widen `compressible_channel.Cf.CH3` (2.3% to 2.8%, b) and rotating
-  pipe N 1 (1.08% to 1.6%, c) and N 4 (1.46% to 5.7%, c).
-- Eight of the nine come from **the source against itself** (part c), not from a stated uncertainty. Whether a route that
-  `validation/turbmom_b1d_targets.py` does not print may set a limit is for the judge.
+- **10 rows would widen** if the evidence below were admitted; **none would tighten**; 54 stay on the floor.
+  Curved channel convex R 3, 10, 20, 40.5 and concave R 3, 10; rough pipe r/k 15, 30.6, 60; supersonic channel CH15A.
+- Outside the floor rows, the stress balance also widens `compressible_channel.Cf.CH3` (2.34% to 3.81%) and rotating
+  pipe N 4 (1.46% to 3.31%).
+- All but CH15A's independent reference are **the source against itself** (part c), not a stated uncertainty.
+- The target amendment on `claude/upbeat-ptolemy-prz23u` (judge: frozen with changes; not on main) widens three of
+  the 64 by part b: channel 934 to 0.94%, annulus outer 0.111 to 4.97%, Cheng Re4000 to 0.81%. With both, 51 of the 64
+  would stay on the floor. The table below is against `bands.json` on main.
 
 ## Scope
 
@@ -28,13 +30,14 @@ means a search of the text layer for uncertainty, error, sampling, convergence, 
 passages found, not a full reading. A quote marked "not reread" comes from `bands.md`.
 
 **"§5 would give"** is the limit under SPEC section 5 if the evidence in the line is admitted. Differences "implied" are
-relative to the row's centre. Computed routes are in `validation/turbmom_b1d_source_routes.py` (log beside it).
+relative to the row's centre. The stress balance follows one rule, fixed in [stress_route.md](stress_route.md), in
+`validation/turbmom_b1d_stress_route.py`; other routes are in `validation/turbmom_b1d_source_routes.py` (logs beside).
 
 ## Table
 
 | Row | Present | What the source says (page) | Outcome | §5 would give |
 |---|---|---|---|---|
-| channel.Ub.Re934 | 0.5% | HJ06/HJ08 (quotes in bands.md, not reread): nothing on U_b. Total stress implies +0.1%. Nearest other DNS are at Re_tau 1000 (7% away) | none stated | 0.5% |
+| channel.Ub.Re934 | 0.5% | HJ06/HJ08 (quotes in bands.md, not reread): nothing on U_b. Total stress implies -0.0%. Nearest other DNS are at Re_tau 1000 (7% away). Widened by the target amendment (not on main) | none stated | 0.5% |
 | annulus_axial.Cf_i.alpha0.0244 | 1% | O25 (A29-6 table 1, A29-8): no number for C_f; no profiles or pressure gradient, so no second route | none stated | 1% |
 | annulus_axial.Cf_i.alpha0.0476 | 1% | O25 (A29-6 table 1, A29-8): no number for C_f; no profiles or pressure gradient, so no second route | none stated | 1% |
 | annulus_axial.Cf_i.alpha0.111 | 1% | O25 (A29-6 table 1, A29-8): no number for C_f; no profiles or pressure gradient, so no second route | none stated | 1% |
@@ -42,21 +45,21 @@ relative to the row's centre. Computed routes are in `validation/turbmom_b1d_sou
 | annulus_axial.Cf_i.alpha0.5 | 1% | O25 (A29-6 table 1, A29-8): no number for C_f; no profiles or pressure gradient, so no second route. Nearest other DNS (W26, R_b 4900) is 2.2% away | none stated | 1% |
 | annulus_axial.Cf_o.alpha0.0244 | 1% | O25 (A29-6 table 1, A29-8): no number for C_f; no profiles or pressure gradient, so no second route | none stated | 1% |
 | annulus_axial.Cf_o.alpha0.0476 | 1% | O25 (A29-6 table 1, A29-8): no number for C_f; no profiles or pressure gradient, so no second route | none stated | 1% |
-| annulus_axial.Cf_o.alpha0.111 | 1% | O25 (A29-6 table 1, A29-8): no number for C_f; no profiles or pressure gradient, so no second route | none stated | 1% |
+| annulus_axial.Cf_o.alpha0.111 | 1% | O25 (A29-6 table 1, A29-8): no number for C_f; no profiles or pressure gradient, so no second route. Widened by the target amendment (not on main) | none stated | 1% |
 | annulus_axial.Cf_o.alpha0.2 | 1% | O25 (A29-6 table 1, A29-8): no number for C_f; no profiles or pressure gradient, so no second route | none stated | 1% |
 | annulus_axial.Cf_o.alpha0.5 | 1% | O25 (A29-6 table 1, A29-8): no number for C_f; no profiles or pressure gradient, so no second route. Nearest other DNS (W26, R_b 4900) is 2.2% away | none stated | 1% |
-| couette.Cf.Re170 | 1% | PBO14 (PDF p. 3): "running average of the streamwise velocity variance" within 1%; nothing on C_f or U. Total stress implies +0.0% | none stated | 1% |
+| couette.Cf.Re170 | 1% | PBO14 (PDF p. 3): "running average of the streamwise velocity variance" within 1%; nothing on C_f or U. Total stress implies -0.0% | none stated | 1% |
 | couette.Cf.Re258 | 1% | PBO14 (PDF p. 3): "running average of the streamwise velocity variance" within 1%; nothing on C_f or U. Total stress implies -0.1% | none stated | 1% |
-| couette.Cf.Re509 | 1% | LM18 (PDF p. 4): total stress within 0.2%, "less than the estimated sampling uncertainty"; C_f sampling 0.9% read from its figure 10a (already in bands, partial). Total stress implies +0.2% | stated, partial | 1% |
-| couette.Cf.Re989 | 1% | PBO14 (PDF p. 3): "running average of the streamwise velocity variance" within 1%; nothing on C_f or U. Total stress implies -0.1% | none stated | 1% |
-| couette.Cf.Re1033 | 1% | HO24 (R9-4, quote in bands.md, not reread): standard error below 0.1% in U (sampling only). Total stress implies +0.2% | stated, partial | 1% |
-| couette.Cf.Re1975 | 1% | HO24 (R9-4, quote in bands.md, not reread): standard error below 0.1% in U (sampling only). Total stress implies +0.6% | stated, partial | 1% |
-| cp_cpqs.Retau_fpg.C3000a | 0.5% | C17 (PDF p. 6): no number for u_tau; wall-to-wall momentum balance 0.998 to 1.006 over all cases. Force balance within 0.3% | none stated | 0.5% |
-| cp_cpqs.Retau_fpg.C6000a | 0.5% | C17 (PDF p. 6): no number for u_tau; wall-to-wall momentum balance 0.998 to 1.006 over all cases. Force balance within 0.3% | none stated | 0.5% |
-| cp_cpqs.Retau_fpg.C6000b | 0.5% | C17 (PDF p. 6): no number for u_tau; wall-to-wall momentum balance 0.998 to 1.006 over all cases. Force balance within 0.3% | none stated | 0.5% |
-| cp_cpqs.Retau_fpg.C12000a | 0.5% | C17 (PDF p. 6): no number for u_tau; wall-to-wall momentum balance 0.998 to 1.006 over all cases. Force balance within 0.3% | none stated | 0.5% |
-| cp_cpqs.Retau_fpg.C12000b | 0.5% | C17 (PDF p. 6): no number for u_tau; wall-to-wall momentum balance 0.998 to 1.006 over all cases. Force balance within 0.3% | none stated | 0.5% |
-| cp_cheng.Retau_top.Re4000 | 0.5% | Ch23 (A4-6, A4-26): averaging about 20 h/u_tau; bottom-wall zero stress held to order 1e-3; nothing on Re_tau,t | none stated | 0.5% |
+| couette.Cf.Re509 | 1% | LM18 (PDF p. 4): total stress within 0.2%, "less than the estimated sampling uncertainty"; C_f sampling 0.9% read from its figure 10a (already in bands, partial). Total stress implies -0.0% | stated, partial | 1% |
+| couette.Cf.Re989 | 1% | PBO14 (PDF p. 3): "running average of the streamwise velocity variance" within 1%; nothing on C_f or U. Total stress implies -0.2% | none stated | 1% |
+| couette.Cf.Re1033 | 1% | HO24 (R9-4, quote in bands.md, not reread): standard error below 0.1% in U (sampling only). Total stress implies +0.1% | stated, partial | 1% |
+| couette.Cf.Re1975 | 1% | HO24 (R9-4, quote in bands.md, not reread): standard error below 0.1% in U (sampling only). Total stress implies +0.2% | stated, partial | 1% |
+| cp_cpqs.Retau_fpg.C3000a | 0.5% | C17 (PDF p. 6): no number for u_tau; wall-to-wall momentum balance 0.998 to 1.006 over all cases. Force balance within 0.3%; total stress within 0.12% | none stated | 0.5% |
+| cp_cpqs.Retau_fpg.C6000a | 0.5% | C17 (PDF p. 6): no number for u_tau; wall-to-wall momentum balance 0.998 to 1.006 over all cases. Force balance within 0.3%; total stress within 0.12% | none stated | 0.5% |
+| cp_cpqs.Retau_fpg.C6000b | 0.5% | C17 (PDF p. 6): no number for u_tau; wall-to-wall momentum balance 0.998 to 1.006 over all cases. Force balance within 0.3%; total stress within 0.12% | none stated | 0.5% |
+| cp_cpqs.Retau_fpg.C12000a | 0.5% | C17 (PDF p. 6): no number for u_tau; wall-to-wall momentum balance 0.998 to 1.006 over all cases. Force balance within 0.3%; total stress within 0.12% | none stated | 0.5% |
+| cp_cpqs.Retau_fpg.C12000b | 0.5% | C17 (PDF p. 6): no number for u_tau; wall-to-wall momentum balance 0.998 to 1.006 over all cases. Force balance within 0.3%; total stress within 0.12% | none stated | 0.5% |
+| cp_cheng.Retau_top.Re4000 | 0.5% | Ch23 (A4-6, A4-26): averaging about 20 h/u_tau; bottom-wall zero stress held to order 1e-3; nothing on Re_tau,t. Widened by the target amendment (not on main) | none stated | 0.5% |
 | cp_cheng.Retau_top.Re6000 | 0.5% | Ch23 (A4-6, A4-26): averaging about 20 h/u_tau; bottom-wall zero stress held to order 1e-3; nothing on Re_tau,t | none stated | 0.5% |
 | rotating_channel.Retau_unstable.Reb31600.Ro0.45 | 0.5% | B17 (PDF pp. 6, 12; table I p. 7): nothing on u_tau. Walls agree with the tabulated mean within 0.31% | none stated | 0.5% |
 | rotating_channel.Retau_unstable.Reb31600.Ro0.9 | 0.5% | B17 (PDF pp. 6, 12; table I p. 7): nothing on u_tau. Walls agree with the tabulated mean within 0.31% | none stated | 0.5% |
@@ -70,30 +73,30 @@ relative to the row's centre. Computed routes are in `validation/turbmom_b1d_sou
 | rotating_channel.Retau_stable.Reb30000.Ro1.5 | 0.5% | B17 (PDF pp. 6, 12; table I p. 7): nothing on u_tau. Walls agree with the tabulated mean within 0.31% | none stated | 0.5% |
 | rotating_channel.Retau_stable.Reb30000.Ro2.1 | 0.5% | B17 (PDF pp. 6, 12; table I p. 7): nothing on u_tau. Walls agree with the tabulated mean within 0.31% | none stated | 0.5% |
 | rotating_channel.Retau_stable.Reb30000.Ro2.7 | 0.5% | B17 (PDF pp. 6, 12; table I p. 7): nothing on u_tau. Walls agree with the tabulated mean within 0.31% | none stated | 0.5% |
-| rotating_pipe.lambda.Re0_3020.16.N0.25.case31 | 1% | X24 (PDF p. 4): standard uncertainty of lambda by batch means (sampling only), 0.74% as used. Total stress implies -0.3% | stated, partial | 1% |
+| rotating_pipe.lambda.Re0_3020.16.N0.25.case31 | 1% | X24 (PDF p. 4): standard uncertainty of lambda by batch means (sampling only), 0.74% as used. Total stress implies +0.0% | stated, partial | 1% |
 | rotating_pipe.lambda.Re0_3020.16.N0.5.case32 | 1% | X24 (PDF p. 4): standard uncertainty of lambda by batch means (sampling only), 0.54% as used. Total stress implies -0.1% | stated, partial | 1% |
-| rotating_pipe.lambda.Re0_3020.16.N2.case34 | 1% | X24 (PDF p. 4): standard uncertainty of lambda by batch means (sampling only), 0.6% as used. Total stress implies -1.6% | stated, partial | 1.6% (c) |
-| curved_channel.Cf_convex.R10.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f +2.4% | none stated | 2.4% (c) |
-| curved_channel.Cf_convex.R20.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f +2.4% | none stated | 2.4% (c) |
-| curved_channel.Cf_convex.R3.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f +6.5% | none stated | 6.5% (c) |
-| curved_channel.Cf_convex.R40.5.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f +1.9%; S25 (A28-7) gives +1.2% | none stated | 1.9% (c) |
-| curved_channel.Cf_convex.R6.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f +0.8% | none stated | 1% |
-| curved_channel.Cf_concave.R10.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f -0.9% | none stated | 1% |
-| curved_channel.Cf_concave.R20.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f -0.5% | none stated | 1% |
-| curved_channel.Cf_concave.R3.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f -1.0% | none stated | 1% |
-| curved_channel.Cf_concave.R40.5.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f -0.3%; S25 (A28-7) gives +0.3% | none stated | 1% |
+| rotating_pipe.lambda.Re0_3020.16.N2.case34 | 1% | X24 (PDF p. 4): standard uncertainty of lambda by batch means (sampling only), 0.6% as used. Total stress implies -0.9% | stated, partial | 1% |
+| curved_channel.Cf_convex.R10.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f +2.9% | none stated | 2.9% (c) |
+| curved_channel.Cf_convex.R20.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f +3.2% | none stated | 3.2% (c) |
+| curved_channel.Cf_convex.R3.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f +7.3% | none stated | 7.3% (c) |
+| curved_channel.Cf_convex.R40.5.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f +2.7%; S25 (A28-7, same group, not counted) gives +1.2% | none stated | 2.7% (c) |
+| curved_channel.Cf_convex.R6.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f +1.0% | none stated | 1% |
+| curved_channel.Cf_concave.R10.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f -1.0% | none stated | 1.02% (c) |
+| curved_channel.Cf_concave.R20.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f -0.4% | none stated | 1% |
+| curved_channel.Cf_concave.R3.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f -1.2% | none stated | 1.17% (c) |
+| curved_channel.Cf_concave.R40.5.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f -0.1%; S25 (A28-7, same group, not counted) gives +0.3% | none stated | 1% |
 | curved_channel.Cf_concave.R6.Re87000 | 1% | P26 (PDF p. 16): domain test on wall pressure only. Total stress of the row's profile implies C_f -0.3% | none stated | 1% |
 | rough_pipe.lambda.rk15.logRe6.006 | 2% | N33 (PDF text layer searched): no accuracy of lambda. Its other fully rough points (range: PDF p. 21) reach -4.3% from the row | none stated | 4.3% (c) |
 | rough_pipe.lambda.rk30.6.logRe6.000 | 2% | N33 (PDF text layer searched): no accuracy of lambda. Its other fully rough points (range: PDF p. 21) reach -2.7% from the row | none stated | 2.7% (c) |
 | rough_pipe.lambda.rk60.logRe5.962 | 2% | N33 (PDF text layer searched): no accuracy of lambda. Its other fully rough points (range: PDF p. 21) reach -4.1% from the row | none stated | 4.1% (c) |
 | rough_pipe.lambda.rk126.logRe5.970 | 2% | N33 (PDF text layer searched): no accuracy of lambda. Its other fully rough points (range: PDF p. 21) reach -1.1% from the row | none stated | 2% |
 | rough_pipe.lambda.rk252.logRe5.991 | 2% | N33 (PDF text layer searched): no accuracy of lambda. Its other fully rough points (range: PDF p. 21) reach -1.3% from the row | none stated | 2% |
-| compressible_channel.Cf.CH15A | 1% | MP16 (PDF text searched): nothing on C_f. Total stress implies +0.7%. **Independent DNS CKM95 (Re_b within 0.9%, Pr and viscosity law differ): +3.1%** | none stated | 3.1% (b) |
-| compressible_channel.Cf.CH15B | 1% | MP16 (PDF text searched): nothing on C_f. Total stress implies +0.6% | none stated | 1% |
+| compressible_channel.Cf.CH15A | 1% | MP16 (PDF text searched): nothing on C_f. Total stress implies +1.6%. **Independent DNS CKM95 (Re_b within 0.9%, Pr and viscosity law differ): +3.1%** | none stated | 3.1% (b; 1.6% by c alone) |
+| compressible_channel.Cf.CH15B | 1% | MP16 (PDF text searched): nothing on C_f. Total stress implies +0.7% | none stated | 1% |
 | compressible_channel.Cf.CH15C | 1% | MP16 (PDF text searched): nothing on C_f. Total stress implies -0.4% | none stated | 1% |
-| compressible_pipe.Cf.P15A | 1% | MP19 (PDF text searched): nothing on C_f. Total stress within 0.12%. No independent case within 2% found | none stated | 1% |
-| compressible_pipe.Cf.P15B | 1% | MP19 (PDF text searched): nothing on C_f. Total stress within 0.12%. No independent case within 2% found | none stated | 1% |
-| compressible_pipe.Cf.P15C | 1% | MP19 (PDF text searched): nothing on C_f. Total stress within 0.12%. No independent case within 2% found | none stated | 1% |
+| compressible_pipe.Cf.P15A | 1% | MP19 (PDF text searched): nothing on C_f. Total stress within 0.7%. No independent case within 2% found | none stated | 1% |
+| compressible_pipe.Cf.P15B | 1% | MP19 (PDF text searched): nothing on C_f. Total stress within 0.7%. No independent case within 2% found | none stated | 1% |
+| compressible_pipe.Cf.P15C | 1% | MP19 (PDF text searched): nothing on C_f. Total stress within 0.7%. No independent case within 2% found | none stated | 1% |
 | sink_flow.Re_theta.K1.5e-06 | 3% | Sp86 (text searched earlier, not reread): nothing on R_theta or H. No other source within 2% of K obtained | none stated | 3% |
 | sink_flow.Re_theta.K2.75e-06 | 3% | Sp86 (text searched earlier, not reread): nothing on R_theta or H. No other source within 2% of K obtained | none stated | 3% |
 | sink_flow.H.K1.5e-06 | 1% | Sp86 (not reread): nothing stated; its beta route (0.66%) and J&L (0.7%) are already in bands | none stated | 1% |
@@ -122,19 +125,44 @@ relative to the row's centre. Computed routes are in `validation/turbmom_b1d_sou
 
 ## Notes for the judge, by finding
 
-### Curved channel: the rows' profiles close their momentum balance poorly at Re_b 87000
-- The largest difference between a profile's total stress and the line fixed by its own two wall values, in % of the
-  mean wall stress, is 1.3 to 1.5 at Re_b 5000, falling to 0.4 to 0.6 at 40000, then 4.3 (R 3), 0.8 (R 6), 2.3 (R 10),
-  2.5 (R 20) and 2.2 (R 40.5) at 87000. The cause is not established (short averaging is one possibility, not checked).
-- The wall stress implied by a fit depends on its weighting: with one weight per cell instead of the integral in y the
-  convex figures are 5.2, 2.0, 1.9 and 1.5% (R 3, 10, 20, 40.5). An amendment would have to fix the weighting.
-- S25 (same group, earlier paper, same grid) prints Re_tau 1824 and 2177 at R 40.5; the rows' archive has 1813 and 2173.
-  Same group, so not part b. S25 A28-9 calls 2% "an amount higher than the uncertainty of time-averaged measurements"
-  (no number, no level).
+### Stress balance: one rule for every flow with profiles
+- [stress_route.md](stress_route.md) was fixed after the figures of an earlier definition had been seen; the window is
+  the judge's (`b1d_target_amendment_gate2.md`). Script and log give every row, with the other windows.
+- Channel, open channel, Couette and Couette-Poiseuille CPQS: all within 0.21%, nothing changes.
+- **No route (no committed profile), so their limits are not confirmed:** annulus (12 rows), rotating channel (12),
+  Cheng (2), rough pipe (5), rough channel (2), sink flow (6, and no exact stress law), Superpipe (6).
 
-### Rotating pipe
-- The archive README says the balance holds "within 1 % (3.8 % for Retau3000_N4)". The fitted wall stress differs from
-  the row by -1.6% (N 1, N 2) and -5.7% (N 4).
+| Widened by the rule | Now | Implied | Other windows (not counted) |
+|---|---|---|---|
+| curved convex R 3 | 1.0% | +7.26% | +3.8 to +13.7% |
+| curved concave R 3 | 1.0% | -1.17% | -3.9 to -0.3% |
+| curved convex R 10 | 1.0% | +2.90% | +1.4 to +5.4% |
+| curved concave R 10 | 1.0% | -1.02% | -3.0 to -0.5% |
+| curved convex R 20 | 1.0% | +3.24% | +1.4 to +5.7% |
+| curved convex R 40.5 | 1.0% | +2.67% | +0.9 to +5.0% |
+| supersonic channel CH15A | 1.0% | +1.63% | +0.7 to +2.1% |
+| supersonic channel CH3 | 2.34% | +3.81% | +3.0 to +4.3% |
+| rotating pipe N 4 | 1.46% | -3.31% | -8.7 to -0.3% |
+
+- The curved and N 4 figures depend strongly on the window: the balance is not a sharp measure there.
+
+### Same run and averaging time
+- Channel, Couette, CPQS, supersonic: the centre comes from, or is reproduced by, the profile file used.
+- Open channel: the profile's U_b+ matches the centre within 0.02%, except Re_tau 1996 (0.15%). At 994 the flow-property
+  file disagrees with the profile, as SPEC section 12 already records.
+- Rotating pipe: the profile's U_b+ matches the summary file's Re_b and Re_tau (to 0.001 in U_b+). Averaging times of
+  the profile files are not stated separately.
+- Curved channel: wall slopes of the profile files match the centres within 0.03%, and the bulk mean of U is 0.998 to
+  1.000 of the set value. **No averaging time is printed for U or for the Reynolds stress**, so that they share it is
+  not verified.
+
+### Curved channel: closure at lower Re_b, and the second paper
+- The largest difference between a profile's total stress and the line fixed by its two wall values, in % of the mean
+  wall stress, is 1.3 to 1.5 at Re_b 5000, falling to 0.4 to 0.6 at 40000, then 4.3 (R 3), 0.8 (R 6), 2.3 (R 10),
+  2.5 (R 20) and 2.2 (R 40.5) at 87000. The cause is not established (short averaging is one possibility, not checked).
+- S25 (same group, earlier paper, same grid) prints Re_tau 1824 and 2177 at R 40.5; the rows' archive has 1813 and 2173.
+  **Listed, not counted:** the same group is not independent. S25 A28-9 calls 2% "an amount higher than the uncertainty
+  of time-averaged measurements" (no number, no level).
 
 ### Rough pipe
 - Route: every printed point of the same r/k with log10(v* k/nu) > 1.83, where the source says friction no longer
@@ -144,8 +172,8 @@ relative to the row's centre. Computed routes are in `validation/turbmom_b1d_sou
 ### Supersonic channel: an independent source exists
 - CKM95 files: case A has Re_b 6010 against 5958, case B 9696 against 9657, at the same Mach numbers. C_f from the
   wall slope and bulk integrals, moved to the row's Re_b with the slope of CH15A to CH15B: +3.1% (CH15A) and +2.8%
-  (CH3). With the wall stress from the header's rounded u_tau instead: +3.3% and +3.7%. The CH3 total-stress route
-  already in the bands gives +2.3%, the same sign.
+  (CH3). With the wall stress from the header's rounded u_tau instead: +3.3% and +3.7%. The CH3 stress balance gives
+  +3.8%, the same sign.
 - It is another group and code, but uses Pr 0.7 and mu ~ T^0.7 where MP16 uses Pr 0.72 and Sutherland's law. "Within
   2% of the row's parameter" holds for Re_b and M_b, not Pr. The judge must say whether it counts.
 - The paper was not read; Mach numbers and case names are the files' and the hosting page's.

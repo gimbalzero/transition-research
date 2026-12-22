@@ -1,15 +1,3 @@
-== curved channel: r^2 tau = a r^2 + b fitted to the interior cells; the wall stresses it implies ==
-  weights: the integral in y (first figure, as in the other routes) and one per cell (in brackets)
-  curved_channel.Cf_convex.R3.Re87000                  centre 0.0024633  implied 0.0026232  diff +6.49%  limit 1.0%   (+5.21%)
-  curved_channel.Cf_concave.R3.Re87000                 centre 0.0053248  implied 0.0052741  diff -0.95%  limit 1.0%   (-0.84%)
-  curved_channel.Cf_convex.R6.Re87000                  centre 0.0029179  implied 0.0029423  diff +0.84%  limit 1.0%   (+0.68%)
-  curved_channel.Cf_concave.R6.Re87000                 centre 0.0054221  implied 0.0054061  diff -0.30%  limit 1.0%   (-0.27%)
-  curved_channel.Cf_convex.R10.Re87000                 centre 0.0030905  implied 0.0031658  diff +2.43%  limit 1.0%   (+1.97%)
-  curved_channel.Cf_concave.R10.Re87000                centre 0.0054066  implied 0.0053562  diff -0.93%  limit 1.0%   (-0.82%)
-  curved_channel.Cf_convex.R20.Re87000                 centre 0.0032779  implied 0.0033578  diff +2.44%  limit 1.0%   (+1.88%)
-  curved_channel.Cf_concave.R20.Re87000                centre 0.0052316  implied 0.0052031  diff -0.54%  limit 1.0%   (-0.55%)
-  curved_channel.Cf_convex.R40.5.Re87000               centre 0.0034755  implied 0.0035432  diff +1.95%  limit 1.0%   (+1.47%)
-  curved_channel.Cf_concave.R40.5.Re87000              centre 0.0049931  implied 0.0049763  diff -0.34%  limit 1.0%   (-0.38%)
 
 == curved channel: largest closure error of the profile against its own wall values, % of the mean wall stress ==
   R3     Re_b 5000: 1.52   Re_b 10000: 1.22   Re_b 20000: 0.97   Re_b 40000: 0.60   Re_b 87000: 4.27
@@ -21,26 +9,6 @@
 == curved channel: Soldati, Orlandi & Pirozzoli 2025, table 1 (r_c/delta 40.5, Re_b 87000), same group ==
   curved_channel.Cf_convex.R40.5.Re87000               centre 0.0034755  implied 0.0035164  diff +1.18%  limit 1.0%   Re_tau 1824 as printed
   curved_channel.Cf_concave.R40.5.Re87000              centre 0.0049931  implied 0.0050092  diff +0.32%  limit 1.0%   Re_tau 2177 as printed
-
-== plane Couette: mean total stress dU+/dy+ - <uv>+ over y/h > 0.2 (the rest holds the gradient error) ==
-  couette.Cf.Re170                                     centre 0.0064559  implied 0.0064573  diff +0.02%  limit 1.0%   total stress 0.9999 to 1.0004
-  couette.Cf.Re258                                     centre 0.005797   implied 0.0057897  diff -0.13%  limit 1.0%   total stress 0.9986 to 0.9989
-  couette.Cf.Re509                                     centre 0.0050274  implied 0.0050382  diff +0.22%  limit 1.0%   total stress 1.0005 to 1.0035
-  couette.Cf.Re989                                     centre 0.0043018  implied 0.0042991  diff -0.06%  limit 1.0%   total stress 0.9984 to 1.0004
-  couette.Cf.Re1033                                    centre 0.004228   implied 0.0042371  diff +0.21%  limit 1.0%   total stress 1.0014 to 1.0024
-  couette.Cf.Re1975                                    centre 0.0035725  implied 0.0035935  diff +0.59%  limit 1.0%   total stress 1.0031 to 1.0071
-  Lee & Moser 2018 100PI box: total stress 0.9994 to 0.9998, mean 0.9995
-  Lee & Moser 2018 020PI box: total stress 1.0002 to 1.0014, mean 1.0009
-
-== channel Re_tau 934: wall stress fitted to the total stress; U_b+ scales as its inverse square root ==
-  channel.Ub.Re934                                     centre 19.827     implied 19.846     diff +0.10%  limit 0.5%   largest departure from 1 - y/h: 0.0022
-
-== rotating pipe: wall stress fitted to <uz ur> - dUz/dr = 1 - y/R ==
-  rotating_pipe.lambda.Re0_3020.16.N0.25.case31        centre 0.01439    implied 0.014343   diff -0.33%  limit 1.0%   largest departure from 1 - y/R: 0.0035
-  rotating_pipe.lambda.Re0_3020.16.N0.5.case32         centre 0.0121     implied 0.012087   diff -0.11%  limit 1.0%   largest departure from 1 - y/R: 0.0022
-  rotating_pipe.lambda.Re0_3020.16.N1.case33           centre 0.0093645  implied 0.0092141  diff -1.61%  limit 1.1%   largest departure from 1 - y/R: 0.0100
-  rotating_pipe.lambda.Re0_3020.16.N2.case34           centre 0.0064135  implied 0.0063133  diff -1.56%  limit 1.0%   largest departure from 1 - y/R: 0.0098
-  rotating_pipe.lambda.Re0_3020.16.N4.case35           centre 0.0052243  implied 0.0049275  diff -5.68%  limit 1.5%   largest departure from 1 - y/R: 0.0393
 
 == supersonic channel: Coleman, Kim & Moser 1995 (another group and code; Pr 0.7, mu ~ T^0.7) ==
   C_f = 2 tau_w/(rho_b u_b^2) from the wall slope and bulk integrals; moved to the row's Re_b with C_f ~ Re_b^n
