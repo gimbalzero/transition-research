@@ -1,4 +1,4 @@
-B1D free shear, SPEC section 4; limit 0.0002 relative; changes are |dS/S| (S is not printed) [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
+B1D free shear, SPEC section 4; limit 0.0002 relative; changes are |dS/S| (S is not printed) [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
 plane_jet   sa  turbulent   between starts 1.6e-15
     start 1 turbulent: ambient 1: 2.5e-05, domain x2: 2.2e-16, grid n=800: 3.2e-04, grid n=1600: 8.9e-05, tolerance /10: 5.6e-16
         accepted level 0        n=400    step 4e-14 scaled residual 8e-17

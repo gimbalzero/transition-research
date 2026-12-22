@@ -1,4 +1,4 @@
-B1D free shear, first code against second code; diff = |S1/S2 - 1| in units of 1e-3 (pass <= 1.000) [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667; src/turbmom/b1d_second_free.py sha256:0a9c84c5837c78bf39416e21830d4e148dd21b3e208ec3413426ccaccade7271]
+B1D free shear, first code against second code; diff = |S1/S2 - 1| in units of 1e-3 (pass <= 1.000) [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667; src/turbmom/b1d_second_free.py sha256:0a9c84c5837c78bf39416e21830d4e148dd21b3e208ec3413426ccaccade7271]
 plane_jet   sa  j=3 start 1 diff     0.020 PASS
 plane_jet   sa  j=3 start 2 diff     0.020 PASS
 plane_jet   sa  j=4 start 1 diff     0.020 PASS
