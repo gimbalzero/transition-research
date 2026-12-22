@@ -36,7 +36,8 @@ DIFF = 2.0  # reading R3 of the page
 S3 = np.sqrt(3.0)
 
 # readings of the page that a test may switch: not options of any result
-DEFAULTS = dict(diff=DIFF, fexp=1.0 / 6.0)
+# diff: reading R3; fexp: the power of (3 fd) in F (R4); ct_with_f: C_T, C_P proportional to F instead of constant
+DEFAULTS = dict(diff=DIFF, fexp=1.0 / 6.0, ct_with_f=False)
 
 
 # ------------------------------------------------------------------ structure model
@@ -441,6 +442,8 @@ class Problem:
         Pk = -2 * kk * node["r12"] * sig
         rk = Pk - node["eps"] + diffuse(k, SIGK)[idx] - conv_k[idx]
         C0 = CT - 9 * node["rdf"] * CP
+        if self.o["ct_with_f"]:
+            C0 = C0 * node["F"] / CEPS
         rw = (ww * node["f12"] * sig - C0 * ww * np.sqrt(kk) / node["l"] - CNU * nu * ww / node["l"] ** 2
               + diffuse(0.5 * w2, SIGW)[idx] - conv_w[idx])
         if src is not None:

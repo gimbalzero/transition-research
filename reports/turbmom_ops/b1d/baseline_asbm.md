@@ -1,6 +1,10 @@
 # B1D further yardstick: the algebraic structure-based model (ASBM) of Langer & Reynolds (2003)
 
-**Status: statement of the model, written before any solve.** A comparison column with the published constants and no
+**Status, 2026-12-22: DROPPED. The model can't be stated from public text** ([the test](asbm_r4_test.md)): reading R4
+below (form C) fails the report's fig. 5.1, and two other forms of F pass both fig. 5.1 and the channel figures. The rest
+of this page is kept as written, as a record; no row of this column is to be solved.
+
+*As first written:* **statement of the model, written before any solve.** A comparison column with the published constants and no
 tuning. It is **not** one of SPEC section 7's three reference models, and no scored row has been solved or compared with
 its target. It asks one question: does carrying the eddies' structure, not only the stress, help on rotation and moving
 walls? [`SPEC.md`](SPEC.md) governs. Code (next step): `src/turbmom/b1d_asbm.py`.

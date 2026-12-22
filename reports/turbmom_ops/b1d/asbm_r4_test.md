@@ -31,3 +31,20 @@ reported as not stateable from public text.
 - The judge's values for Fig. 5.1: A 3.11 and 4.16 at `eta_f` 0.3 and 1.0; C 3.40 and 5.81; D 6.3 at 0.3.
 - My own channel solves of C (within the tolerances above at most stations) and of D (`U+` at `y+` 100: 16.58; centre
   20.17). A, B1 and B2 have not been solved on any flow.
+
+## Result (run after the commit above; `validation/turbmom_b1d_asbm_r4.log`)
+
+| Form | Fig. 5.1 | Fixed channel |
+|---|---|---|
+| A, `F = Ce` | passes (3.11, 3.26, 3.59, 4.16) | 30 of 30 |
+| B1, `(3 fd)^(1/6)`, `C_T, C_P` with F | passes (same values: F cancels) | 30 of 30 |
+| B2, `3 fd`, `C_T, C_P` with F | passes | 28 of 30 (`U+` 16.0 at `y+` 100) |
+| C, the page's form | **fails** (5.81 at `eta_f` = 1) | not run here |
+| D, literal | **fails** | not run here |
+
+**Two forms pass both, so R4 is not settled. By the stop rule the model can't be stated from public text, and it is
+dropped as a yardstick.** A and B1 differ by 0.08 in `U+` at `y+` 100 of the channel, inside the reading error.
+
+What this overturns: reading R4 as the page states it (form C) is contradicted by the report's own fig. 5.1. The
+channel and rotating-channel reproductions in the other logs were made with form C; they did not separate the forms.
+No score of this column exists, and none is to be made.
