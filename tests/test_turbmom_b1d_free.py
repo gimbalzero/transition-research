@@ -1,6 +1,8 @@
 """Short checks of the B1D free-shear solver (src/turbmom/b1d_free.py).  No turbulence-model S is shown."""
 import math
 
+import pytest
+
 from turbmom import b1d_free as free
 
 G = 0.003
@@ -86,3 +88,70 @@ def test_a_node_driven_to_zero_is_not_converged():
     bad["nt"][i] *= 1e-6
     assert not layer.newton(bad, dict(g), edge, check_only=True)[0]
     assert layer.last_check[1] > 1e-3
+
+
+# ---- SPEC section 4 step 3: check solves, and machine faults ---------------------------------------------------------
+def fail_on(monkeypatch, stage, grids):
+    """the solve of `stage` fails to iterate on the base grids named."""
+    real = free.FreeRun._solve
+
+    def _solve(self, layer, U, g, edge, cold=False):
+        if self.stage == stage and self.base in grids:
+            return False
+        return real(self, layer, U, g, edge, cold)
+
+    monkeypatch.setattr(free.FreeRun, "_solve", _solve)
+
+
+def sa_run():
+    return free.FreeRun("plane_jet", "sa", 1.0, lambda s: 1e-3 * abs(s)).run().refine()
+
+
+@pytest.mark.parametrize("stage", ["level 0", "ambient 1", "domain x2"])
+def test_a_failed_check_solve_repeats_the_procedure_on_the_next_grid(monkeypatch, stage):
+    fail_on(monkeypatch, stage, {400})
+    run = sa_run()
+    failed = [(r["stage"], r["grid"]) for r in run.record if r["status"] == "failed"]
+    assert failed == [(stage, 400)]                       # recorded at the grid checked, also for the doubled domain
+    assert run.status == "turbulent" and run.pair["grids"] == [800, 1600]
+    assert [r["grid"] for r in run.record if r["stage"] == "level 0"][-1] == 800
+
+
+def test_unconverged_only_when_no_grid_up_to_25600_passes(monkeypatch):
+    fail_on(monkeypatch, "level 0", {400 * 2**k for k in range(7)})
+    run = sa_run()
+    assert run.status == "unconverged" and run.record[-1]["grid"] == 25600
+
+
+def test_a_failed_tighter_solve_keeps_the_ordinary_value_as_coarse_half(monkeypatch):
+    fail_on(monkeypatch, "tolerance / 10", {400})
+    run = sa_run()
+    assert run.status == "turbulent" and run.pair["grids"] == [800, 1600]
+    assert run.value_tight is not None
+
+
+def test_a_moved_tighter_value_is_unconverged_and_still_has_finer_grids():
+    run = free.FreeRun("plane_jet", "sa", 1.0, lambda s: 1e-3 * abs(s)).run()
+    run.limit = lambda s: 1e-3 * abs(s) if run.stage != "tolerance / 10" else -1.0
+    run.refine()
+    assert run.status == "unconverged" and run.why.startswith("iteration tolerance")
+    assert run.finer_grids["grids"][-1] >= free.FINE_N and run.pair is not None
+
+
+@pytest.mark.parametrize("fault", [MemoryError("x"), OSError("x"), RuntimeError("something unexpected")])
+def test_a_machine_fault_is_never_a_status(monkeypatch, fault):
+    def splu(*a, **k):
+        raise fault
+
+    monkeypatch.setattr(free, "splu", splu)
+    with pytest.raises(type(fault)):
+        sa_run()
+
+
+def test_a_singular_matrix_is_a_status(monkeypatch):
+    def splu(*a, **k):
+        raise RuntimeError("Factor is exactly singular")
+
+    monkeypatch.setattr(free, "splu", splu)
+    run = sa_run()
+    assert run.status == "unconverged"

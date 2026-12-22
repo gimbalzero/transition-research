@@ -32,15 +32,12 @@ def one(job):
     code, model, m = job
     np.seterr(all="ignore")
     t0 = time.time()
-    try:
-        if code == "first":
-            run = free.FreeRun(f"wake_m{m:g}", model, 1.0, lambda s: 2e-4 * abs(s)).run().refine()
-            status, why = run.status, run.why
-        else:
-            res = second.solve(f"wake_m{m:g}", model, ambient_level=3, start=1)
-            status, why = res["status"], res["why"]
-    except Exception as exc:                                  # only the type: a message could carry a number
-        status, why = "unconverged", f"the code raised {type(exc).__name__}"
+    if code == "first":
+        run = free.FreeRun(f"wake_m{m:g}", model, 1.0, lambda s: 2e-4 * abs(s)).run().refine()
+        status, why = run.status, run.why
+    else:
+        res = second.solve(f"wake_m{m:g}", model, ambient_level=3, start=1)
+        status, why = res["status"], res["why"]
     return job, dict(status=status, why=why, sec=time.time() - t0)
 
 

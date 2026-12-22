@@ -55,10 +55,7 @@ def one(job):
     out = {}
     for name, code in (("first", first), ("second", other)):
         t0 = time.time()
-        try:
-            out[name] = code(flow, model, level, start)
-        except Exception as exc:                      # only the type: a message could carry a number
-            out[name] = dict(status="unconverged", why=f"the code raised {type(exc).__name__}", S=None, n=None)
+        out[name] = code(flow, model, level, start)
         out[name]["sec"] = time.time() - t0
     return job, out
 

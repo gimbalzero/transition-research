@@ -37,6 +37,13 @@ class Edge:
     nt: float
 
 
+def singular(exc):
+    """SPEC section 4: only a named numerical failure may become a status.  splu reports a singular matrix as a
+    RuntimeError; anything else it or the machine raises (memory, disk) goes up and ends the run."""
+    if "singular" not in str(exc).lower():
+        raise exc
+
+
 class Layer:
     """one flow, one model, one grid: eta in [lo, hi] with n intervals (mixing layers: n over the whole domain)."""
 
@@ -294,7 +301,8 @@ class Layer:
             A = (sp.diags(diag) - J).tocsc()[keep][:, keep]
             try:
                 d = splu(A.tocsc()).solve(b[keep])
-            except RuntimeError:
+            except RuntimeError as exc:
+                singular(exc)
                 return False, it
             if not np.all(np.isfinite(d)):
                 cfl *= 0.1
@@ -443,7 +451,8 @@ class Layer:
         try:
             d = splu((-J.tocsr()[keep][:, keep]).tocsc()).solve(b[keep])
             step = float(np.max(np.abs(d) / scale[keep]))
-        except RuntimeError:
+        except RuntimeError as exc:
+            singular(exc)
             step = float("inf")
         self.last_check = (step, float(np.max(resid)))
         return bool(step < 100 * tol and self.last_check[1] < tol)
@@ -630,13 +639,17 @@ class FreeRun:
         self.finer_grids = None             # after an accepted pair: {start, grids, values (None: failed), labels}
 
     def solve(self, layer, U, g, edge, cold=False):
+        layer.last_check = (None, None)                       # never that of an earlier solve
         ok = self._solve(layer, U, g, edge, cold)
         value = residual = None
-        step, scaled = getattr(layer, "last_check", (None, None))
+        step, scaled = layer.last_check
         if ok:
             value = float(self.S(layer, U, g))
+            ok = bool(np.isfinite(value))                     # a non-finite value is a failed solve
+        if ok:
             residual = float(np.max(np.abs(layer.residual(U, g, edge))))
-        self.record.append(dict(stage=self.stage, grid=layer.n - 1, status="converged" if ok else "failed",
+        grid = self.checked if self.stage.startswith("domain") else layer.n - 1      # a domain solve: the grid checked
+        self.record.append(dict(stage=self.stage, grid=grid, status="converged" if ok else "failed",
                                 value=value, residual=residual, start=self.mult, newton_step=step,
                                 scaled_residual=scaled, tol=self.tol, width=float(layer.x[-1]),
                                 ambient_level=self.level_now))
@@ -674,10 +687,13 @@ class FreeRun:
         # further and more cautiously each time it is not enough (under-relaxation and a step cap stop the chatter of
         # the limiter switches; neither moves the fixed point)
         def march(**how):
+            if self.base > self.n:                # a repeated pass (path only): smaller budgets on the finer grids
+                how = dict(how, steps=max(1000, how.get("steps", 6000) * self.n // self.base))
             before = {k: v.copy() for k, v in U.items()}, dict(g)
             try:
                 layer.march(U, g, edge, **how)
-            except RuntimeError:                  # a singular step: the stage is dropped
+            except RuntimeError as exc:           # a singular step: the stage is dropped
+                singular(exc)
                 layer.frozen = None
                 for name, v in before[0].items():
                     U[name] = v
@@ -708,34 +724,49 @@ class FreeRun:
         ne = 10.0 ** -(3 + j) * nut
         return Edge(omega=we, k=ne * we, nt=ne)
 
-    def run(self):
+    def run(self, base=None):
+        """level 0, ambient sequence and domain on the base grid.  A check solve that fails to iterate gives that grid
+        no accepted pair: the whole procedure repeats from level 0 on the next grid (SPEC section 4 step 3)."""
+        n = base or self.n
+        while True:
+            why = self.procedure(n)
+            if why is None:
+                return self
+            if 2 * n > 25600:
+                return self.fail("unconverged", f"no grid up to 25600 passes its check solves; last: {why}")
+            n *= 2
+
+    def procedure(self, n):
+        """None when it ran to an end (self.status says which); else why a check solve gives this grid no pair."""
+        self.base = self.checked = n
+        self.status, self.why = "turbulent", ""
+        self.ambient_sequence, self.domain_sequence, self.pair, self.value_tight = [], [], None, None
+        self.finer_grids = None
         L0 = 1.0 if FLOWS[self.flow][0] == "wake" else 0.1
         width = 6 * L0
-        layer = Layer(self.flow, self.model, width, self.n)
+        layer = Layer(self.flow, self.model, width, n)
         U, g, edge = layer.start(self.mult)
         # level 0, with the domain at three times the 1 % distance
         for trip in range(20):
             self.stage = "level 0"
             if not self.solve(layer, U, g, edge, cold=trip == 0):
-                return self.fail("unconverged", "level 0 did not converge")
+                return "level 0 did not converge"
             want = 3 * layer.one_percent(U)
             edge = self.edge_values(layer, U, 0)
             if abs(want / width - 1) < 0.02:
                 break
             width = want
-            new = Layer(self.flow, self.model, width, self.n)
+            new = Layer(self.flow, self.model, width, n)
             (U, g), layer = interpolate(layer, U, g, new, edge), new
         else:
-            return self.fail("unconverged", "the domain did not settle at level 0")
+            return "the domain did not settle at level 0"
         prev = None
         for j in range(9 if self.fixed is None else self.fixed + 1):
             edge = self.edge_values(layer, U, j)
             self.stage, self.level_now = f"ambient {j}", j
             if not self.solve(layer, U, g, edge):
-                return self.fail("unconverged", f"ambient level {j} did not converge")
+                return f"ambient level {j} did not converge"
             s = self.S(layer, U, g)
-            if not np.isfinite(s):
-                return self.fail("unconverged", f"no S at ambient level {j}")
             self.ambient_sequence.append((j, float(s)))
             if prev is not None:
                 self.history.append((f"ambient {j}", abs(s - prev) / abs(s)))
@@ -744,7 +775,8 @@ class FreeRun:
             prev = s
         else:
             if self.fixed is None:
-                return self.fail("cannot run", "S still changes at ambient level 8")
+                self.fail("cannot run", "S still changes at ambient level 8")
+                return None
         self.level = j
         self.domain_sequence = [(1, float(self.S(layer, U, g)))]
         for doubling in range(0 if self.fixed is not None else 4):
@@ -753,20 +785,21 @@ class FreeRun:
             V, h = interpolate(layer, U, g, new, edge)
             self.stage = f"domain x{2 ** (doubling + 1)}"
             if not self.solve(new, V, h, edge):
-                return self.fail("unconverged", "doubled domain did not converge")
+                return "doubled domain did not converge"
             self.domain_sequence.append((2 ** (doubling + 1), float(self.S(new, V, h))))
             self.history.append((f"domain x{2 ** (doubling + 1)}", abs(self.S(new, V, h) / s - 1)))
             if abs(self.S(new, V, h) - s) <= self.limit(s):
                 break
             if doubling == 3:
-                return self.fail("unconverged", "S still changes with the domain")
+                self.fail("unconverged", "S still changes with the domain")
+                return None
             width, layer, U, g = 2 * width, new, V, h
         self.layer, self.U, self.g, self.edge, self.width = layer, U, g, edge, width
         _, L, nut = layer.measure(U)
         self.value = self.S(layer, U, g)
         if self.model != "lam" and nut / L < 1e-4:
             self.status = "laminar"
-        return self
+        return None
 
     def raw(self):
         """every quantity of this start as the solver had it (nothing to be matched against the history strings)."""
@@ -779,15 +812,32 @@ class FreeRun:
         return self
 
     def refine(self, nmax=25600):
-        """SPEC section 4 steps 2 and 3 at the last ambient level and domain."""
-        if self.status not in ("turbulent", "laminar"):
-            return self
+        """SPEC section 4 steps 2 and 3 at the last ambient level and domain.  If the tighter solve fails to iterate,
+        the procedure repeats from level 0 on the next grid, whose value may pair with the failed grid's ordinary one."""
+        coarse = None
+        while self.status in ("turbulent", "laminar"):
+            failed = self.refine_pass(nmax, coarse)
+            if failed is None:
+                break
+            if 2 * failed[0] > nmax:
+                return self.fail("unconverged", "no grid up to 25600 passes its check solves; last: tighter tolerance")
+            coarse = failed
+            self.run(base=2 * failed[0])
+        return self
+
+    def refine_pass(self, nmax, coarse):
+        """None when done; (grid, value) when the tighter solve of the accepted pair failed to iterate."""
         layer, U, g, s = self.layer, self.U, self.g, self.value
         grids, values, failures = [layer.n - 1], [float(s)], []
         self.stage = "grid"
-        while True:                                   # SPEC section 4 step 2: n and 2n, both solved, up to nmax
+        t = None
+        if coarse is not None and layer.n - 1 == 2 * coarse[0] and abs(s - coarse[1]) <= self.limit(s):
+            self.pair = dict(grids=[coarse[0], layer.n - 1], values=[float(coarse[1]), float(s)])
+            t = float(s)
+        while t is None:                              # SPEC section 4 step 2: n and 2n, both solved, up to nmax
             if 2 * (layer.n - 1) > nmax:
-                return self.fail("unconverged", "grid doubling to 25600 not met")
+                self.fail("unconverged", "grid doubling to 25600 not met")
+                return None
             new = Layer(self.flow, self.model, self.width, 2 * (layer.n - 1))
             V, h = interpolate(layer, U, g, new, self.edge)
             solved = self.solve(new, V, h, self.edge)
@@ -800,27 +850,29 @@ class FreeRun:
                 W, q = interpolate(layer, U, g, new, self.edge)
                 layer, U, g, s = new, W, q, None
                 continue
-            t = self.S(new, V, h)
+            u = self.S(new, V, h)
             layer, U, g = new, V, h
             if s is not None:
-                self.history.append((f"grid n={layer.n - 1}", abs(s / t - 1)))
-                if abs(t - s) <= self.limit(t):
-                    self.pair = dict(grids=[(layer.n - 1) // 2, layer.n - 1], values=[float(s), float(t)])
-                    break
-            s = t
+                self.history.append((f"grid n={layer.n - 1}", abs(s / u - 1)))
+                if abs(u - s) <= self.limit(u):
+                    self.pair = dict(grids=[(layer.n - 1) // 2, layer.n - 1], values=[float(s), float(u)])
+                    t = u
+            s = u
         keep, self.tol = self.tol, self.tol / 10
         self.stage = "tolerance / 10"
         V, h = {k: v.copy() for k, v in U.items()}, dict(g)
         ok = self.solve(layer, V, h, self.edge)
         self.tol = keep
-        if ok:
-            self.value_tight = float(self.S(layer, V, h))
-            self.history.append(("tolerance /10", abs(self.S(layer, V, h) / t - 1)))
-        if not ok or abs(self.S(layer, V, h) - t) > self.limit(t) / 10:
-            return self.fail("unconverged", "iteration tolerance (step 3)")
+        if not ok:
+            return layer.n - 1, float(t)
+        self.value_tight = float(self.S(layer, V, h))
+        self.history.append(("tolerance /10", abs(self.value_tight / t - 1)))
+        moved = abs(self.value_tight - t) > self.limit(t) / 10
         self.layer, self.U, self.g, self.value = layer, U, g, t
-        self.refine_finer(layer, U, g, t, grids, values, failures)
-        return self
+        self.refine_finer(layer, U, g, t, grids, values, failures)          # also when step 3 fails
+        if moved:
+            self.fail("unconverged", "iteration tolerance (step 3)")
+        return None
 
     def refine_finer(self, layer, U, g, accepted, grids, values, failures):
         """SPEC section 4: go on to at least FINE_N intervals whatever the pair said.  A label compares a later grid

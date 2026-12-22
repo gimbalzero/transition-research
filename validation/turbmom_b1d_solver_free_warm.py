@@ -34,11 +34,8 @@ def one_start(job):
     np.seterr(all="ignore")
     t0 = time.time()
     run = free.FreeRun(flow, model, mult, lambda s: LIMIT * abs(s), path="warm")
-    try:
-        run.run().refine(nmax=12800)          # a failing case would cost hours on grids beyond this
-        status, why = run.status, run.why
-    except Exception as exc:                                  # only the type: a message could carry a number
-        status, why, run.value = "unconverged", f"the code raised {type(exc).__name__}", None
+    run.run().refine(nmax=12800)                                  # a machine fault ends the run: nothing is caught
+    status, why = run.status, run.why
     value = run.value if status in ("turbulent", "laminar") else None
     return job, dict(status=status, why=why, value=value, history=run.history, sec=time.time() - t0)
 

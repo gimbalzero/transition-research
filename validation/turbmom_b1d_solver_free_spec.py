@@ -34,18 +34,15 @@ def one_start(job):
     np.seterr(all="ignore")
     t0 = time.time()
     run = free.FreeRun(flow, model, mult, lambda s: LIMIT * abs(s))
-    try:
-        run.run().refine()
-        status, why = run.status, run.why
-    except Exception as exc:                                  # only the type: a message could carry a number
-        status, why, run.value = "unconverged", f"the code raised {type(exc).__name__}", None
+    run.run().refine()                                  # a machine fault ends the run: nothing is caught
+    status, why = run.status, run.why
     value = run.value if status in ("turbulent", "laminar") else None
     finer = None
     if run.finer_grids:                                       # grids and labels; changes relative to the accepted value
         f = run.finer_grids
         later = [(n, v) for n, v in zip(f["grids"], f["values"]) if n > run.layer.n - 1]
         finer = dict(finest=f["grids"][-1], labels=f["labels"],
-                     later=[(n, None if v is None else abs(v / run.value - 1)) for n, v in later])
+                     later=[(n, None if v is None else abs(v / run.pair["values"][1] - 1)) for n, v in later])
     return job, dict(status=status, why=why, value=value, history=run.history, finer=finer, sec=time.time() - t0)
 
 
