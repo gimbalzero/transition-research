@@ -264,6 +264,21 @@ published pipe or curved-channel value (none found); the AIAA J. 2016 paper and 
 are not coded. SPEC's procedure takes every row to at least 3200 cells: one start of the channel, rotating pipe or curved
 channel to 3200 took 4-5 s on one core, and a tenfold tighter solve there 4-9 s.
 
+## 12. Sink, supersonic and free shear (added after the coordinator's second task; NOT ready for rows)
+
+Code `src/turbmom/b1d_ssglrr_layers.py`. Manufactured solutions (`turbmom_b1d_ssglrr_layers_mms.log`): sink (4 cases) and
+supersonic channel and pipe (6 cases) second order; plane jet second order. **Free shear is unfinished and parked:**
+
+| flow | state |
+|---|---|
+| plane, round jet (`turbmom_b1d_ssglrr_free.log`) | two starts agree; 400/800 cells differ by 4.9e-4 and 3.6e-4, above the plan's 2e-4. Round-jet manufactured solution: FAILED (no convergence, 50-400 cells), truncation error second order |
+| mixing layer r = 0.3 | two starts agree; grid differences 1.4e-3, 4.4e-4, 1.1e-3, no clear order. Manufactured solution: FAILED (error stays at 6e-2 while the truncation error falls at second order): the discrete layer is not convergent as it stands, so its values are not to be used |
+| plane wake | solved on 100 cells; **FAILED** on refinement to 200 cells (development runs: after 80-150 s), and on 128 cells from 64 (about 60 s); stronger start failed on some attempts. Manufactured solution FAILED (no convergence) |
+| round wake | **FAILED**: no solve on 100 cells (development runs: about 55 s without the viscosity continuation, over 10 min with it). Manufactured solution converges on 400 cells only |
+
+No S was printed or stored. One development command that would have printed jet and wake profiles (from which S can be
+read) was refused by the session's safety check before it ran.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
