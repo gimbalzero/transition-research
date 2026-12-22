@@ -1,0 +1,144 @@
+{
+ "column": "Launder-Sharma k-epsilon",
+ "format": "b1d-ke-1",
+ "model": "ke",
+ "provenance": {
+  "commit": "c75d57e371b7b2033e6b0a42253b1a25d4d8a5b4",
+  "script": "tools/b1d_ke_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_ke.py": "35d4c7e3be909a8ea3ab8bc4f080a6178e2eebbddaeba9f6116a0d1b390de142",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2"
+  },
+  "tool_sha256": {
+   "tools/b1d_ke_rows.py": "505f682e1d5fc1ff80fba83036877bbe01a2411bb9713c663fde2af247d1eacd",
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "superpipe.lambda.21f": {
+   "column": "Launder-Sharma k-epsilon",
+   "e_tensor": {
+    "label": "E from all second derivatives (tensor form): never scored",
+    "starts": [
+     {
+      "value": 0.008019264785146042
+     },
+     {
+      "value": 0.008019264785179519
+     }
+    ]
+   },
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       0.008090412718664718,
+       0.008036469648233185,
+       0.00802272880946402,
+       0.008019274893993894,
+       0.00801840999378212
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       0.008090412718664721,
+       0.008036469648233182,
+       0.008022728809464016,
+       0.008019274894411158,
+       0.008018409993796518
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "Re_D": 10314000.0
+   },
+   "newton_correction": {
+    "main": 1.8201734785636033e-08
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "scaled_residual": {
+    "largest_accepted_by_grid": {
+     "1600": 9.008546246368704e-10,
+     "200": 5.169600951557331e-13,
+     "3200": 2.5815134258426775e-10,
+     "400": 2.6303226462238324e-12,
+     "800": 2.291500835749503e-12
+    },
+    "limit": 0.0001,
+    "refused": 0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 18603.239443603397,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008019274893996045,
+       "values": [
+        0.00802272880946402,
+        0.008019274893993894
+       ]
+      },
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 18603.239444088726,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.008019274894070285,
+       "values": [
+        0.008022728809464016,
+        0.008019274894411158
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.0082588,
+   "w": 0.054957332424817006
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T22:43:47+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz; host 5bce98f7",
+  "out": "d8ae3b63de5f",
+  "start": "2026-12-22T22:43:42+00:00"
+ },
+ "solver": "wall",
+ "trial": false
+}
