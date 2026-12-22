@@ -123,13 +123,14 @@ def newton_correction(c, q):
     dq = splu(c.jacobian(q).tocsc()).solve(c.residual(q))
     Y = np.abs(dq[:c.m * c.nv].reshape(c.m, c.nv))
     R = c.fields(q)[0]
-    return max(Y[:, -1].max(), Y[:, :-1].max() / (0.5 * np.trace(R, axis1=1, axis2=2)).max())
+    return max(Y[:, c.lcol:].max(), Y[:, :c.lcol].max() / (0.5 * np.trace(R, axis1=1, axis2=2)).max())
 
 
 def case(name, flow, p, mean="weighted"):
     say(f"\n== {name}: " + " ".join(f"{k} {v}" for k, v in p.items() if k != "utau"))
     values = []
-    for n in GRIDS:
+    grids = list(GRIDS)
+    for n in grids:                              # doubled further while the last pair differs by more than the limit
         res = []
         for factor in (1.0, 10.0):
             c, q = solve(flow, n, p, factor, mean=mean)
@@ -142,9 +143,11 @@ def case(name, flow, p, mean="weighted"):
             f"  min normal stress > 0: {mn > 0}  max correlation {cs:.3f}  Newton correction < 1e-6: "
             f"{bool(corr < 1e-6)}")
         values.append(o)
-    a, b, d = values
+        if n == grids[-1] and n < 6400 and max(abs(o[k] / values[-2][k] - 1) for k in o) >= 2e-4:
+            grids.append(2 * n)
+    a, b, d = values[-3:]
     change = max(abs(d[k] / b[k] - 1) for k in d)
-    say(f"       400 -> 800 change {change:.1e} (limit 2e-4): {'ok' if change < 2e-4 else 'NOT CONVERGED'};"
+    say(f"       {grids[-2]} -> {grids[-1]} change {change:.1e} (limit 2e-4): {'ok' if change < 2e-4 else 'NOT CONVERGED'};"
         f" order {', '.join(f'{np.log2(abs((b[k] - a[k]) / (d[k] - b[k]))):.2f}' for k in d)}")
     say("  extrapolated  " + fmt({k: d[k] + (d[k] - b[k]) / 3 for k in d}))
 
