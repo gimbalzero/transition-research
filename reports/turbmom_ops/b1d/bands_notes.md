@@ -49,7 +49,23 @@ quote table in bands.md. "Text searched" there means the statement of absence re
 numerics section, not on a full reading.
 
 Not obtained (primary): Kuroda et al. 1993; Corenflos 1993 (both ERCOFTAC case pages are now read and state no
-uncertainty); Cheng et al. 2023; Porpora et al. 2026; Sumitani & Kasagi 1995. These cover 25 rows.
+uncertainty). These cover 11 rows. Cheng et al. 2023, Porpora et al. 2026 and Sumitani & Kasagi 1995 (14 rows) were
+supplied by the owner on 2026-12-22, after the freeze; next section.
+
+## Three papers read after the freeze (2026-12-22)
+No centre or band is changed. None of the three states an uncertainty for the scored friction, so part a stays empty and
+the floors stand. `rows.json` and `bands.md` still say "not obtained" for them, because they are frozen.
+
+| Paper | Rows | Centres against the paper | What it says about accuracy |
+|---|---|---|---|
+| Porpora et al. 2026, table 1 | 10 curved channel | C_f from its Re_tau,i and Re_tau,o agrees within 0.08%; its rounding is 0.04 to 0.07% | domain-size test at Re_b 20000, R 6: wall-pressure rms within 1%. Nothing on friction |
+| Sumitani & Kasagi 1995, p. 1221 | 2 injection | prints C_f 6.29e-3 and 1.27e-2; the rows are 6.292e-3 and 1.2693e-2 | no grid test ("extremely heavy computational load") |
+| Cheng et al. 2023, table 1 | 2 Couette-Poiseuille | 304 and 433, as in the rows; rounding 0.16% and 0.12% | zero friction held to Re_tau,b/Re_tau,t of order 1e-3; averages over about 20 h/u_tau for DNS |
+
+**Open point on Cheng, 0.5% floor.** Two of its table's cases are laminar and have an exact answer,
+Re_tau,t = sqrt(2 Re_c). At Re 300 the table is 0.2% high, which is its rounding. At Re 100 it is 0.9% high (13.9 against
+13.774; rounding 0.4%). That is another mesh and another flow state, so it implies no value for the scored rows and part c
+does not apply as written. The paper also gives two domain lengths (18 pi h in table 1, 20 pi h in section 2.3).
 
 ## Independent sources looked for in the second pass
 
