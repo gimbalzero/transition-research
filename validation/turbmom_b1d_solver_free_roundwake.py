@@ -56,6 +56,7 @@ def main():
             CACHE.write_text(json.dumps(done))
             print(f"# {key(job)} {res['status']} ({res['sec']:.0f} s)", file=sys.stderr, flush=True)
     print("wakes, sweep of the geometry index m (0 plane, 1 round), first start; SST as the control")
+    print("first code: its cell integrals are exact for m = 0 and 1 only; its lines at other m are not probe results")
     for job in jobs:
         r = done[key(job)]
         print(f"{job[1]:3s} m = {job[2]:<4g} {job[0]:6s} {r['status']}" + (f" ({r['why']})" if r["why"] else ""))
