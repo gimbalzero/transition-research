@@ -1,0 +1,20 @@
+Screen S-PHI. Q = modelled / exact shear balance; D = wall-normal residual / eps. d/delta = 0.2-0.6
+
+plane channel  950 eps=P    Q 0.925 (0.867-0.937)  D +0.024 (-0.042..+0.066)  alpha(0.2) 0.996
+plane channel  950 true eps Q 0.918 (0.907-0.928)  D +0.029 (-0.068..+0.075)  alpha(0.2) 0.996
+plane channel 2000 eps=P    Q 0.873 (0.822-0.882)  D +0.072 (-0.016..+0.147)  alpha(0.2) 0.998
+plane channel 2000 true eps Q 0.876 (0.869-0.882)  D +0.065 (-0.052..+0.158)  alpha(0.2) 0.998
+control 2000 against 950: Q ratio 0.944, D difference +0.048
+
+place                   Q ratio   D diff   verdicts
+curved 40.5  convex      0.984   +0.016   shear holds, wall-normal holds
+curved 40.5  concave     0.824   +0.477   shear open, wall-normal fails
+curved 20    convex      1.034   +0.026   shear holds, wall-normal holds
+curved 20    concave     0.778   +0.980   shear fails, wall-normal fails
+curved 10    convex      1.151   -0.053   shear open, wall-normal holds (not judged)
+curved 10    concave     0.984   +0.950   shear holds, wall-normal fails (not judged)
+curved 6     convex      1.266   -0.155   shear fails, wall-normal fails (not judged)
+curved 6     concave     1.177   +0.583   shear open, wall-normal fails (not judged)
+curved 3     convex      1.715   -0.214   shear fails, wall-normal fails (not judged)
+curved 3     concave     1.263   +0.280   shear fails, wall-normal fails (not judged)
+Couette 986              0.789   +0.327   shear fails, wall-normal fails
