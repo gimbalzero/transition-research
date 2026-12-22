@@ -143,10 +143,13 @@ def run_case(case, rows, model, beside=None, **kw):
     is compared with a centre or a band, and no status is decided here: the scorer does both.
 
     beside: a dict that receives what the scorer has no field for, {row_id: {"finer_grids": {solve: [start 1,
-    start 2]}, "gap_mean": value (curved channel only)}} (SPEC section 4 and section 6; tools/b1d_adapter.py)."""
+    start 2]}, "newton_correction": {solve: value}, "gap_mean": value (curved channel only)}} (SPEC section 4;
+    tools/b1d_adapter.py).  newton_correction: the largest b1d.newton_correction over both starts and every converged
+    solve the row's records rest on, finer grids included; above 1e-5 the row is held for the judge."""
     lim = limits(rows)
-    finer = [{}, {}]
-    runs = [b1d.records(case, model, mult, lim, finer=f, **kw) for mult, f in zip((1.0, 10.0), finer)]
+    finer, newton = [{}, {}], [{}, {}]
+    runs = [b1d.records(case, model, mult, lim, finer=f, newton=c, **kw)
+            for mult, f, c in zip((1.0, 10.0), finer, newton)]
     out = {}
     for row in rows:
         q = quantity_key(row)
@@ -156,6 +159,12 @@ def run_case(case, rows, model, beside=None, **kw):
         note = beside[row["row_id"]] = {}
         if q in finer[0] and q in finer[1]:
             note["finer_grids"] = {s: [finer[0][q][s], finer[1][q][s]] for s in finer[0][q]}
+        worst = {}
+        for c in newton:
+            for s, v in c.get(q, {}).items():
+                worst[s] = max(v, worst.get(s, 0.0))
+        if worst:
+            note["newton_correction"] = worst
         first = runs[0][q].get("main", {})
         if case["flow"] == "curved_channel" and "grids" in first:
             side = b1d.CaseRun(dict(case, bulk="gap"), model, 1.0, kw.get("tol", 1e-7))

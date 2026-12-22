@@ -153,3 +153,21 @@ def test_finer_grids_label_the_roughness_difference(monkeypatch):
     assert set(finer["dUplus"]) == {"smooth", "rough", "dU"}
     assert finer["dUplus"]["smooth"]["labels"] == []
     assert finer["dUplus"]["dU"]["labels"] == ["finer grid moved more than the limit"]
+
+
+def test_newton_correction_is_a_diagnostic_that_changes_nothing():
+    case = dict(flow="rough_channel", Re_tau=110, ks_over_delta=0.2, utau=1.0, measure="centre")
+    lim = {"dUplus": lambda v: 1e-2 * abs(v)}
+    plain_finer, finer, newton = {}, {}, {}
+    plain = b1d.records(case, "kw", 1.0, lim, finer=plain_finer)
+    assert b1d.records(case, "kw", 1.0, lim, finer=finer, newton=newton) == plain
+    assert finer == plain_finer
+    assert set(newton["dUplus"]) == {"smooth", "rough"}
+    assert all(0 <= v < 1e-5 for v in newton["dUplus"].values())
+
+
+def test_newton_correction_sees_a_state_that_is_off():
+    sol = b1d.refine(b1d.setup(dict(flow="channel", Re_tau=500, utau=1.0)), "sa", 200)
+    assert b1d.newton_correction(sol) < 1e-6
+    sol.F["nt"][100] *= 1.01
+    assert b1d.newton_correction(sol) > 1e-3

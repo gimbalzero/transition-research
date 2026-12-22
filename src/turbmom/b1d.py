@@ -794,6 +794,43 @@ def refine(su, model, n_final, mult=1.0, tol=1e-8, n0=None):
     return sol
 
 
+def newton_correction(sol: Solution) -> float:
+    """a diagnostic of a converged solve, which changes nothing: the full Newton correction J^-1 R from its fields (no
+    damping, clipping or pseudo-time term), the largest over all nodes and unknowns.  Relative to the local value (k and
+    nu~ with a floor of 1e-6 of the field's maximum, omega^(-1/2) or omega with none) and, for u, w and theta, to the
+    field's maximum; prescribed wall values are left out.  inf if it cannot be formed."""
+    P = sol.prob
+    n, nv = P.n, P.nv
+    F, g = {k: v.copy() for k, v in sol.F.items()}, dict(sol.g)
+    with np.errstate(all="ignore"):
+        R = P.residual(F, g)
+        J, cons = P.jacobian(F, g, R, list(range(nv)))
+        try:
+            delta = splu((-J).tocsc()).solve(np.r_[R.ravel(), cons])
+        except RuntimeError:
+            return math.inf
+        diag, worst = J.diagonal(), 0.0
+        for v, name in enumerate(P.names):
+            f = F[name]
+            top = np.max(np.abs(f)) + 1e-30
+            if name == "w":
+                top = max(top, np.max(np.abs(F.get("u", f))))
+            if name in ("k", "nt"):
+                scale = np.abs(f) + 1e-6 * top
+            elif name == "p":
+                scale = np.abs(f) + 1e-300
+            else:
+                scale = np.full(n, top)
+            value = np.where(diag[v: n * nv: nv] != -1.0, np.abs(delta[v: n * nv: nv]) / scale, 0.0)
+            worst = max(worst, float(np.max(value)))
+    return worst if math.isfinite(worst) else math.inf
+
+
+def _largest(into, new):
+    for k, v in new.items():
+        into[k] = max(v, into.get(k, 0.0))
+
+
 # -------------------------------------------------------------------------------------------------------------------
 # cases: the flows of solver_equations.md section 6
 def setup(case: dict, inertial: bool = False, **over) -> Setup:
@@ -927,6 +964,7 @@ class CaseRun:
         self.kinf, self.width, self.stretch = 2.25e-7, None, stretch
         self.note = []
         self.parts, self.nut = {}, {}
+        self.newton, self.measure = {}, False   # newton_correction per solve of the last level
         self.ambient, self.settled, self.cannot_run = [], False, False
 
     def _solve(self, n, guess, **over):
@@ -944,6 +982,7 @@ class CaseRun:
         from: the next one starts from the last converged solution, or from the SPEC start."""
         self.ok = True
         self.note = []
+        self.newton = {}
         keep = self.sol, self.smooth
         try:
             out = self._level(n)
@@ -962,8 +1001,10 @@ class CaseRun:
             self.parts, self.nut = {"main": out}, {"main": self.sol.nut_ratio}
             return out
         self.sol = self._solve(n, self.sol)
+        self._measure("rough" if f == "rough_channel" else "main", self.sol)
         if f == "rough_channel":
             self.smooth = self._solve(n, self.smooth, ks=0.0)
+            self._measure("smooth", self.smooth)
             u = {"smooth": velocity_measure(self.case, self.smooth), "rough": velocity_measure(self.case, self.sol)}
             self.parts = {k: {"dUplus": v} for k, v in u.items()}
             self.nut = {"smooth": self.smooth.nut_ratio, "rough": self.sol.nut_ratio}
@@ -971,6 +1012,10 @@ class CaseRun:
         out = outputs(self.case, self.sol, self.inertial)
         self.parts, self.nut = {"main": out}, {"main": self.sol.nut_ratio}
         return out
+
+    def _measure(self, solve, sol):
+        if self.measure and sol.converged:
+            _largest(self.newton, {solve: newton_correction(sol)})
 
     def _sink_at(self, n, kinf):
         """solve with the outer edge at `stretch` times eta99."""
@@ -984,6 +1029,7 @@ class CaseRun:
             want = self.stretch * eta99(self.sol)
             have = self.sol.prob.su.x1
             if abs(want / have - 1) < 1e-3:
+                self._measure("main", self.sol)          # every ambient member and grid the record rests on
                 return outputs(self.case, self.sol)
             self.width = want
         self.ok = False
@@ -1028,21 +1074,26 @@ FINER_FAILED, FINER_MOVED = "finer grid failed", "finer grid moved more than the
 
 
 def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NMAX, stretch=3.0,
-            finer=None):
+            finer=None, newton=None):
     """one start of one case.  `limits`: {quantity: limit(value) -> largest change allowed}, for the quantities that
     are wanted only (another output of the case never decides them).  Returns {quantity: {solve: start record}} in the
     format of reports/turbmom_ops/b1d/scoring.md (without the status words).
 
     finer: a dict, if the finer grids of SPEC section 4 are wanted.  It receives {quantity: {solve: {start, grids,
-    values (None: that grid failed), labels}}}; the records returned are the same with or without it."""
+    values (None: that grid failed), labels}}}; the records returned are the same with or without it.
+
+    newton: a dict that receives {quantity: {solve: the largest newton_correction}} over the converged solves this
+    start's record rests on: the two grids compared, the tighter tolerance, the doubled domain, the sink's ambient
+    members and, with `finer`, the finer grids.  A diagnostic; the records are the same with or without it."""
     sink = case["flow"] == "sink"
     lim_sink = lambda name, value: limits.get(name, limits[next(iter(limits))])(value)
     run = CaseRun(case, model, mult, tol, inertial, stretch, lim_sink if sink else None)
+    run.measure = newton is not None
     levels, done, attempts, n = [], {}, [], n0
     while n <= nmax:
         out = run.level(n)
         lv = dict(n=n, ok=run.ok and out is not None and not run.cannot_run, out=out, parts=dict(run.parts),
-                  nut=dict(run.nut), sol=run.sol, smooth=run.smooth)
+                  nut=dict(run.nut), sol=run.sol, smooth=run.smooth, newton=dict(run.newton))
         levels.append(lv)
         if not run.ok:
             attempts.append(f"{n} intervals: " + ("; ".join(run.note) or "iteration did not converge"))
@@ -1095,6 +1146,7 @@ def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NM
             if key not in tight:                                             # step 3, on the finest grid of the pair
                 again = CaseRun(case, model, mult, tol / 10, inertial, stretch, lim_sink if sink else None)
                 again.sol, again.smooth, again.kinf, again.settled = b["sol"], b["smooth"], run.kinf, True
+                again.measure = run.measure
                 if sink:
                     again.width = b["sol"].prob.su.x1
                 again.level(b["n"])
@@ -1110,7 +1162,10 @@ def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NM
                 wide = CaseRun(case, model, mult, tol, inertial, 2 * stretch, lim_sink)
                 wide.sol, wide.kinf, wide.settled = b["sol"], run.kinf, True
                 wide.width = 2 * b["sol"].prob.su.x1
+                wide.measure = run.measure
                 other = wide.level(2 * b["n"])
+                if wide.ok and newton is not None:
+                    _largest(newton.setdefault(q, {}), wide.newton)
                 if not wide.ok:
                     r.clear()
                     r.update(start=start, iteration_converged=False, grid=2 * b["n"],
@@ -1119,6 +1174,19 @@ def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NM
                 r["domain_sequence"] = [b["out"], other]
     if finer is not None and not run.cannot_run:
         _finer_grids(run, levels, done, limits, names, start, min(FINE_N, nmax), finer)
+    if newton is not None:
+        for q in limits:
+            if q in done:
+                first = done[q][0]["n"]
+                basis = [lv for lv in levels if lv["n"] >= first]
+                if done[q][1]["n"] in tight and tight[done[q][1]["n"]].ok:
+                    basis.append(dict(newton=tight[done[q][1]["n"]].newton))
+            else:
+                basis = [lv for lv in levels if lv["ok"]][-2:]
+            for lv in basis:
+                _largest(newton.setdefault(q, {}), lv["newton"])
+            if not newton.get(q):
+                newton.pop(q, None)
     return result
 
 
@@ -1131,7 +1199,7 @@ def _finer_grids(run, levels, done, limits, names, start, fine, out):
             n *= 2
             got = run.level(n)
             levels.append(dict(n=n, ok=run.ok and got is not None and not run.cannot_run, out=got,
-                               parts=dict(run.parts), nut=dict(run.nut)))
+                               parts=dict(run.parts), nut=dict(run.nut), newton=dict(run.newton)))
     for q, lim in limits.items():
         out[q] = {}
         for s in names:
