@@ -1,6 +1,6 @@
 {
  "id": "D90r1",
- "source": "reports/turbmom_derivations.md#D90",
+ "source": "reports/turbmom_derivations.md#D90 revision 1",
  "coverage": {
   "status": "partial",
   "missing": "the bands of the two prediction rows are chosen ranges; the failed transition law A137 is in b1d/screen_rough.md; paper rows are for the judge only"
@@ -14,9 +14,18 @@
   },
   {
    "id": "D90r1.E2",
-   "kind": "exact",
-   "statement": "E90r.2: for a fully rough surface dU+ = ln(ks+)/kappa + B0 - Bs by the definition of k_s, whatever its shape or transition.",
-   "proof": "paper"
+   "kind": "conditional",
+   "statement": "E90r.2: with one kappa on smooth and rough walls, a fully rough surface has dU+ = ln(ks+)/kappa + B0 - Bs by the definition of k_s.",
+   "proof": "paper",
+   "under": [
+    "D90r1.AK",
+    "D90r1.ABS"
+   ]
+  },
+  {
+   "id": "D90r1.AK",
+   "kind": "assumption",
+   "statement": "One kappa on smooth and rough walls."
   },
   {
    "id": "D90r1.A134",
@@ -170,6 +179,26 @@
     "max": 2.058
    },
    "outcome": "untested"
+  },
+  {
+   "id": "D90r1.11",
+   "kind": "conditional",
+   "statement": "Section 11: at Re_tau 187, k_s+ 57 the channel returns 0.475 less than the input over 0.2-0.3 h, 0.408 of it from the log-law origin at y = -delta.",
+   "proof": "numeric",
+   "under": [
+    "D90r1.A134",
+    "D90r1.A135",
+    "D90r1.ABS"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_rough_shortfall.log",
+     "match": "187\\s+57\\s+7\\.15\\s+6\\.64 \\|\\s+(?P<v>-\\S+)",
+     "count": 1,
+     "equals": -0.475,
+     "tol": 0.001
+    }
+   ]
   }
  ]
 }

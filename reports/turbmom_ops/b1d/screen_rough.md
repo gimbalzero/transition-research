@@ -55,7 +55,9 @@ largest residual would still be 0.68).
 - Post hoc: at C36 the source lies on the line of intercept 8.5 (1.01), as it would if k_s had been set from that case. Not confirmed.
 
 **What this doesn't show**
-- Nothing about the fully rough end, or about the shift itself: only the input law was tested.
+- Nothing about the definition of k_s at the fully rough end. *Corrected after the judge:* it is not true that only the input law was tested. The channel solution holds the form's own
+  shortfall (−0.08 at C06 to −0.46 at C36). Without it sand still fails (0.64, judge) and so do the rivals. At C36 the formula gives 6.65, the channel about 6.2, the source 6.7: a warning
+  about the form ([D90 revision 1, section 11](../../turbmom_derivations.md)).
 - Nothing about irregular surfaces, which the six transitional rows are. Limiting A137 to them now would be narrowing it after a failure.
 - One flow, one layout, Re_τ about 180, no stated uncertainty, k_s of unknown origin. The values were copied by a helper, not checked by me.
 

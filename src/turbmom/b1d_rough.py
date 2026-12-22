@@ -111,6 +111,16 @@ def pipe(case, n, start=1, tol=1e-8, law=fully_rough):
     return {"lambda": 8 * tw, "Ub_plus": 1 / math.sqrt(tw)}, float(profile(tw)[2].max() / nu)
 
 
+class NoForm(RuntimeError):
+    """a rough wall that is not declared fully rough: the rule has no form for it ("cannot run")."""
+
+
+def check_declared(case, law):
+    """the fully rough law is a form only for a case declared fully rough (the benchmark's row class sets the key)."""
+    if law is fully_rough and np.any(np.asarray(case["ks"], float) > 0) and case.get("fully_rough") is not True:
+        raise NoForm(f"{V.NO_FORM}: the case has a rough wall and is not declared fully rough")
+
+
 class Gap:
     """plane flow between two walls that may differ, tau = t1 - G y, gap H, split at zero stress or at mid-gap."""
 
@@ -182,9 +192,11 @@ FLOWS = {"rough_channel": channel, "rough_pipe": pipe, "two_walls": two_walls, "
 
 
 def solve(case, n, start=1, tol=1e-8, law=fully_rough):
-    """({quantity: value}, largest nu_t/nu).  A case without the key 'ks' is version 1's: b1d_v1.solve, unchanged."""
+    """({quantity: value}, largest nu_t/nu).  A case without the key 'ks' is version 1's: b1d_v1.solve, unchanged.
+    With the default law a rough wall needs case["fully_rough"] = True, else NoForm is raised."""
     if "ks" not in case:
         return V.solve(case, n, start, tol)
+    check_declared(case, law)
     f = FLOWS[case["flow"]]
     return f(case, n, law=law) if f is channel else f(case, n, start, tol, law)
 
