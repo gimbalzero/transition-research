@@ -1,0 +1,215 @@
+Laminar exact solutions (momentum rows, stresses zero), relative error, pass line 1e-4
+  channel            Ub_plus: 5.6e-16  pass=True
+  pipe               lambda: 2.0e-15  pass=True
+  couette            Cf: 1.0e-15  pass=True
+  rotating_channel   Retau_unstable: 3.3e-16  Retau_stable: 2.2e-16  pass=True
+  rotating_pipe      lambda: 4.4e-16  pass=True
+  curved_channel     Cf_convex: 3.3e-14  Cf_concave: 3.3e-14  pass=True
+
+channel  {"flow": "channel", "Re_tau": 700, "utau": 1.0}
+  start x1, 20 el. p=4               converged=True  Ub_plus=18.64102
+    wall derivative instead of reaction: Ub_plus=18.64088
+    max k/(omega nu)=69.54  realisability: min normal/k=0.4296 min eigenvalue/k=0.2798 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/100
+  start x10, 20 el. p=4              converged=True  Ub_plus=18.64102
+    wall derivative instead of reaction: Ub_plus=18.64088
+    max k/(omega nu)=69.54  realisability: min normal/k=0.4296 min eigenvalue/k=0.2798 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/100
+  start x0.1, 20 el. p=4             converged=True  Ub_plus=18.64102
+    wall derivative instead of reaction: Ub_plus=18.64088
+    max k/(omega nu)=69.54  realisability: min normal/k=0.4296 min eigenvalue/k=0.2798 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/100
+  start x10 against start x1: converged=True, largest relative difference 2.2e-16
+  start x0.1 against start x1: converged=True, largest relative difference 0.0e+00
+  continued, 40 el. p=4              converged=True  Ub_plus=18.64107
+    wall derivative instead of reaction: Ub_plus=18.64106
+    max k/(omega nu)=69.62  realisability: min normal/k=0.4296 min eigenvalue/k=0.2798 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/200
+    largest relative change from the previous level: 2.7e-06
+  continued, 80 el. p=4              converged=True  Ub_plus=18.64107
+    wall derivative instead of reaction: Ub_plus=18.64107
+    max k/(omega nu)=69.63  realisability: min normal/k=0.4296 min eigenvalue/k=0.2798 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/400
+    largest relative change from the previous level: 3.3e-07
+  continued, 160 el. p=4             converged=True  Ub_plus=18.64106
+    wall derivative instead of reaction: Ub_plus=18.64106
+    max k/(omega nu)=69.64  realisability: min normal/k=0.4296 min eigenvalue/k=0.2798 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/800
+    largest relative change from the previous level: 9.8e-08
+  start x1, 60 el. p=6, b=6          converged=True  Ub_plus=18.64106
+    wall derivative instead of reaction: Ub_plus=18.64106
+    max k/(omega nu)=69.64  realisability: min normal/k=0.4296 min eigenvalue/k=0.2798 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/420
+    largest relative difference from 160 el. p=4: 8.2e-09
+  start x10, 60 el. p=6, b=6         converged=True  Ub_plus=18.64106
+    wall derivative instead of reaction: Ub_plus=18.64106
+    max k/(omega nu)=69.64  realisability: min normal/k=0.4296 min eigenvalue/k=0.2798 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/420
+    largest relative difference from 160 el. p=4: 8.2e-09
+
+pipe  {"flow": "pipe", "Re_b": 60000, "utau": 0.05}
+  start x1, 20 el. p=4               converged=True  lambda=0.02081505
+    wall derivative instead of reaction: lambda=0.02081676
+    max k/(omega nu)=143.13  realisability: min normal/k=0.4298 min eigenvalue/k=0.2333 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/100
+  start x10, 20 el. p=4              converged=True  lambda=0.02081505
+    wall derivative instead of reaction: lambda=0.02081676
+    max k/(omega nu)=143.13  realisability: min normal/k=0.4298 min eigenvalue/k=0.2333 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/100
+  start x0.1, 20 el. p=4             converged=True  lambda=0.02081505
+    wall derivative instead of reaction: lambda=0.02081676
+    max k/(omega nu)=143.13  realisability: min normal/k=0.4298 min eigenvalue/k=0.2333 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/100
+  start x10 against start x1: converged=True, largest relative difference 1.6e-15
+  start x0.1 against start x1: converged=True, largest relative difference 2.2e-16
+  continued, 40 el. p=4              converged=True  lambda=0.0208147
+    wall derivative instead of reaction: lambda=0.02081505
+    max k/(omega nu)=143.13  realisability: min normal/k=0.4298 min eigenvalue/k=0.2800 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/200
+    largest relative change from the previous level: 1.7e-05
+  continued, 80 el. p=4              converged=True  lambda=0.0208147
+    wall derivative instead of reaction: lambda=0.02081472
+    max k/(omega nu)=143.14  realisability: min normal/k=0.4297 min eigenvalue/k=0.2800 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/400
+    largest relative change from the previous level: 2.0e-07
+  continued, 160 el. p=4             converged=True  lambda=0.0208147
+    wall derivative instead of reaction: lambda=0.0208147
+    max k/(omega nu)=143.14  realisability: min normal/k=0.4297 min eigenvalue/k=0.2800 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/800
+    largest relative change from the previous level: 1.1e-08
+  start x1, 60 el. p=6, b=6          converged=True  lambda=0.0208147
+    wall derivative instead of reaction: lambda=0.0208147
+    max k/(omega nu)=143.14  realisability: min normal/k=0.4297 min eigenvalue/k=0.2800 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/420
+    largest relative difference from 160 el. p=4: 7.9e-09
+  start x10, 60 el. p=6, b=6         converged=True  lambda=0.0208147
+    wall derivative instead of reaction: lambda=0.0208147
+    max k/(omega nu)=143.14  realisability: min normal/k=0.4297 min eigenvalue/k=0.2800 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/420
+    largest relative difference from 160 el. p=4: 7.9e-09
+
+couette  {"flow": "couette", "Re_c": 15000, "utau": 0.045}
+  start x1, 20 el. p=4               converged=True  Cf=0.004252689
+    wall derivative instead of reaction: Cf=0.004252753
+    max k/(omega nu)=173.33  realisability: min normal/k=0.4300 min eigenvalue/k=0.2801 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/100
+  start x10, 20 el. p=4              converged=True  Cf=0.004252689
+    wall derivative instead of reaction: Cf=0.004252753
+    max k/(omega nu)=173.33  realisability: min normal/k=0.4300 min eigenvalue/k=0.2801 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/100
+  start x0.1, 20 el. p=4             converged=True  Cf=0.004252689
+    wall derivative instead of reaction: Cf=0.004252753
+    max k/(omega nu)=173.33  realisability: min normal/k=0.4300 min eigenvalue/k=0.2801 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/100
+  start x10 against start x1: converged=True, largest relative difference 2.2e-16
+  start x0.1 against start x1: converged=True, largest relative difference 7.8e-16
+  continued, 40 el. p=4              converged=True  Cf=0.004252688
+    wall derivative instead of reaction: Cf=0.004252692
+    max k/(omega nu)=173.35  realisability: min normal/k=0.4300 min eigenvalue/k=0.2801 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/200
+    largest relative change from the previous level: 2.3e-07
+  continued, 80 el. p=4              converged=True  Cf=0.004252688
+    wall derivative instead of reaction: Cf=0.004252688
+    max k/(omega nu)=173.36  realisability: min normal/k=0.4300 min eigenvalue/k=0.2801 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/400
+    largest relative change from the previous level: 2.0e-09
+  continued, 160 el. p=4             converged=True  Cf=0.004252688
+    wall derivative instead of reaction: Cf=0.004252688
+    max k/(omega nu)=173.36  realisability: min normal/k=0.4300 min eigenvalue/k=0.2801 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/800
+    largest relative change from the previous level: 1.4e-10
+  start x1, 60 el. p=6, b=6          converged=True  Cf=0.004252688
+    wall derivative instead of reaction: Cf=0.004252688
+    max k/(omega nu)=173.36  realisability: min normal/k=0.4300 min eigenvalue/k=0.2801 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/420
+    largest relative difference from 160 el. p=4: 1.4e-11
+  start x10, 60 el. p=6, b=6         converged=True  Cf=0.004252688
+    wall derivative instead of reaction: Cf=0.004252688
+    max k/(omega nu)=173.36  realisability: min normal/k=0.4300 min eigenvalue/k=0.2801 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/420
+    largest relative difference from 160 el. p=4: 1.4e-11
+
+rotating_channel  {"flow": "rotating_channel", "Re_b": 20000, "Ro": 1.0, "utau": 0.05}
+  start x1, 20 el. p=4               converged=True  Retau_unstable=399.0031  Retau_stable=305.9707
+    wall derivative instead of reaction: Retau_unstable=399.0038  Retau_stable=305.9707
+    max k/(omega nu)=146.97  realisability: min normal/k=0.2769 min eigenvalue/k=0.2728 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/200
+  start x10, 20 el. p=4              converged=True  Retau_unstable=399.0031  Retau_stable=305.9707
+    wall derivative instead of reaction: Retau_unstable=399.0038  Retau_stable=305.9707
+    max k/(omega nu)=146.97  realisability: min normal/k=0.2769 min eigenvalue/k=0.2728 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/200
+  start x0.1, 20 el. p=4             converged=True  Retau_unstable=399.0031  Retau_stable=305.9707
+    wall derivative instead of reaction: Retau_unstable=399.0038  Retau_stable=305.9707
+    max k/(omega nu)=146.97  realisability: min normal/k=0.2769 min eigenvalue/k=0.2728 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/200
+  start x10 against start x1: converged=True, largest relative difference 2.9e-15
+  start x0.1 against start x1: converged=True, largest relative difference 2.9e-15
+  continued, 40 el. p=4              converged=True  Retau_unstable=399.0025  Retau_stable=305.9699
+    wall derivative instead of reaction: Retau_unstable=399.0025  Retau_stable=305.9699
+    max k/(omega nu)=146.99  realisability: min normal/k=0.2769 min eigenvalue/k=0.2728 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/400
+    largest relative change from the previous level: 2.6e-06
+  continued, 80 el. p=4              converged=True  Retau_unstable=399.0025  Retau_stable=305.9699
+    wall derivative instead of reaction: Retau_unstable=399.0025  Retau_stable=305.9699
+    max k/(omega nu)=147.00  realisability: min normal/k=0.2769 min eigenvalue/k=0.2728 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/800
+    largest relative change from the previous level: 2.3e-08
+  continued, 160 el. p=4             converged=True  Retau_unstable=399.0025  Retau_stable=305.9699
+    wall derivative instead of reaction: Retau_unstable=399.0025  Retau_stable=305.9699
+    max k/(omega nu)=147.00  realisability: min normal/k=0.2769 min eigenvalue/k=0.2728 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/1600
+    largest relative change from the previous level: 1.4e-09
+  start x1, 60 el. p=6, b=6          converged=True  Retau_unstable=399.0025  Retau_stable=305.9699
+    wall derivative instead of reaction: Retau_unstable=399.0025  Retau_stable=305.9699
+    max k/(omega nu)=147.00  realisability: min normal/k=0.2769 min eigenvalue/k=0.2728 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/840
+    largest relative difference from 160 el. p=4: 2.8e-10
+  start x10, 60 el. p=6, b=6         converged=True  Retau_unstable=399.0025  Retau_stable=305.9699
+    wall derivative instead of reaction: Retau_unstable=399.0025  Retau_stable=305.9699
+    max k/(omega nu)=147.00  realisability: min normal/k=0.2769 min eigenvalue/k=0.2728 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/840
+    largest relative difference from 160 el. p=4: 2.8e-10
+
+rotating_pipe  {"flow": "rotating_pipe", "Re_b": 50000, "N": 0.7, "utau": 0.05}
+  start x1, 20 el. p=4               converged=True  lambda=0.01316002
+    wall derivative instead of reaction: lambda=0.01316064
+    max k/(omega nu)=141.24  realisability: min normal/k=0.4355 min eigenvalue/k=0.2840 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/100
+  start x10, 20 el. p=4              converged=True  lambda=0.01316002
+    wall derivative instead of reaction: lambda=0.01316064
+    max k/(omega nu)=141.24  realisability: min normal/k=0.4355 min eigenvalue/k=0.2840 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/100
+  start x0.1, 20 el. p=4             converged=True  lambda=0.01316002
+    wall derivative instead of reaction: lambda=0.01316064
+    max k/(omega nu)=141.24  realisability: min normal/k=0.4355 min eigenvalue/k=0.2840 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/100
+  start x10 against start x1: converged=True, largest relative difference 1.1e-15
+  start x0.1 against start x1: converged=True, largest relative difference 1.3e-15
+  continued, 40 el. p=4              converged=True  lambda=0.01315999
+    wall derivative instead of reaction: lambda=0.01316004
+    max k/(omega nu)=141.24  realisability: min normal/k=0.4355 min eigenvalue/k=0.2840 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/200
+    largest relative change from the previous level: 2.0e-06
+  continued, 80 el. p=4              converged=True  lambda=0.01315999
+    wall derivative instead of reaction: lambda=0.01315999
+    max k/(omega nu)=141.25  realisability: min normal/k=0.4355 min eigenvalue/k=0.2839 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/400
+    largest relative change from the previous level: 5.9e-08
+  continued, 160 el. p=4             converged=True  lambda=0.01315999
+    wall derivative instead of reaction: lambda=0.01315999
+    max k/(omega nu)=141.25  realisability: min normal/k=0.4355 min eigenvalue/k=0.2839 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/800
+    largest relative change from the previous level: 5.6e-08
+  start x1, 60 el. p=6, b=6          converged=True  lambda=0.01315999
+    wall derivative instead of reaction: lambda=0.01315999
+    max k/(omega nu)=141.25  realisability: min normal/k=0.4355 min eigenvalue/k=0.2839 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/420
+    largest relative difference from 160 el. p=4: 5.7e-08
+  start x10, 60 el. p=6, b=6         converged=True  lambda=0.01315999
+    wall derivative instead of reaction: lambda=0.01315999
+    max k/(omega nu)=141.25  realisability: min normal/k=0.4355 min eigenvalue/k=0.2839 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/420
+    largest relative difference from 160 el. p=4: 5.7e-08
+
+curved_channel  {"flow": "curved_channel", "Re_b": 30000, "R": 5.0, "utau": 0.055}
+  start x1, 20 el. p=4               converged=True  Cf_convex=0.003680569  Cf_concave=0.006425791
+    wall derivative instead of reaction: Cf_convex=0.00368061  Cf_concave=0.006425973
+    max k/(omega nu)=155.56  realisability: min normal/k=0.3023 min eigenvalue/k=0.2795 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/200
+  start x10, 20 el. p=4              converged=True  Cf_convex=0.003680569  Cf_concave=0.006425791
+    wall derivative instead of reaction: Cf_convex=0.00368061  Cf_concave=0.006425973
+    max k/(omega nu)=155.56  realisability: min normal/k=0.3023 min eigenvalue/k=0.2795 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/200
+  start x0.1, 20 el. p=4             converged=True  Cf_convex=0.003680569  Cf_concave=0.006425791
+    wall derivative instead of reaction: Cf_convex=0.00368061  Cf_concave=0.006425973
+    max k/(omega nu)=155.56  realisability: min normal/k=0.3023 min eigenvalue/k=0.2795 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/200
+  start x10 against start x1: converged=True, largest relative difference 3.7e-15
+  start x0.1 against start x1: converged=True, largest relative difference 2.2e-15
+  continued, 40 el. p=4              converged=True  Cf_convex=0.003680599  Cf_concave=0.006425773
+    wall derivative instead of reaction: Cf_convex=0.003680602  Cf_concave=0.006425786
+    max k/(omega nu)=155.63  realisability: min normal/k=0.3022 min eigenvalue/k=0.2795 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/400
+    largest relative change from the previous level: 8.1e-06
+  continued, 80 el. p=4              converged=True  Cf_convex=0.003680599  Cf_concave=0.006425774
+    wall derivative instead of reaction: Cf_convex=0.003680599  Cf_concave=0.006425774
+    max k/(omega nu)=155.67  realisability: min normal/k=0.3021 min eigenvalue/k=0.2795 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/800
+    largest relative change from the previous level: 1.5e-07
+  continued, 160 el. p=4             converged=True  Cf_convex=0.003680599  Cf_concave=0.006425774
+    wall derivative instead of reaction: Cf_convex=0.003680599  Cf_concave=0.006425774
+    max k/(omega nu)=155.67  realisability: min normal/k=0.3021 min eigenvalue/k=0.2795 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/1600
+    largest relative change from the previous level: 1.7e-08
+  start x1, 60 el. p=6, b=6          converged=True  Cf_convex=0.003680599  Cf_concave=0.006425774
+    wall derivative instead of reaction: Cf_convex=0.003680599  Cf_concave=0.006425774
+    max k/(omega nu)=155.66  realisability: min normal/k=0.3021 min eigenvalue/k=0.2795 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/840
+    largest relative difference from 160 el. p=4: 8.8e-10
+  start x10, 60 el. p=6, b=6         converged=True  Cf_convex=0.003680599  Cf_concave=0.006425774
+    wall derivative instead of reaction: Cf_convex=0.003680599  Cf_concave=0.006425774
+    max k/(omega nu)=155.66  realisability: min normal/k=0.3021 min eigenvalue/k=0.2795 max (R_ij^2-R_ii R_jj)/k^2=0.00e+00 violating points=0/840
+    largest relative difference from 160 el. p=4: 8.8e-10
+
+Converged values
+  channel            Ub_plus=18.64106
+  pipe               lambda=0.0208147
+  couette            Cf=0.004252688
+  rotating_channel   Retau_unstable=399.0025  Retau_stable=305.9699
+  rotating_pipe      lambda=0.01315999
+  curved_channel     Cf_convex=0.003680599  Cf_concave=0.006425774
+
+all checks passed: True
