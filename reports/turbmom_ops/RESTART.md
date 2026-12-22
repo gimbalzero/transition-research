@@ -8,11 +8,10 @@ Last rewritten 2026-12-22.
 - **Benchmark definition: complete.** 119 scored rows are FROZEN WITH LIMITS (108 wall-bounded, 5 free shear, 6
   transitional roughness): [b1d/SPEC.md](b1d/SPEC.md), judge reports `judge/b1d_spec_draft4_gate.md` and
   `judge/b1d_f7_f5t_gate.md`. No model has been scored on it.
-- **Wall-flow solver: UPHELD WITH LIMITS** at 6b620d6 ([report](judge/b1d_solver_wall_gate2.md)). S-A, k-ω and SST may be scored
-  on every wall flow except the curved channel, once the code there uses the r-weighted bulk mean (SPEC section 12). Also owed:
-  finer grids printed, four older logs rerun, the record corrected (one rough-pipe row was solved in the sweep; not compared
-  with its target). Branch `claude/b1d-solver-1d`.
-- **Free-shear solver:** not audited. Open: k-ω on all F7 flows and SST on the plane wake fail their manufactured check.
+- **Wall-flow solver: UPHELD WITH LIMITS** at e624b66 ([difference check](judge/b1d_solver_wall_diffcheck.md)). Ready for every wall flow; the curved
+  channel waits for its reruns. Before any row is run: the row runner must keep the finer-grid labels (`claude/b1d-row-runner`), and
+  the `compare`, `status` and curved logs must be committed. Branch `claude/b1d-solver-1d`.
+- **Free-shear solver:** at the judge (d1855ca). Open: k-ω misses the manufactured order where its stress limiter switches.
   Branch `claude/b1d-solver-free`.
 - **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
   limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); two adapter faults are being fixed. Not merged: CI on
