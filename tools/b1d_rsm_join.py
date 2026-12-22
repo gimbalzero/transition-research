@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Join the answers of the SSG/LRR-omega runs into one document for the frozen scorer.
+"""Join the SSG/LRR-omega runs into one answers document for the frozen scorer, and write the column's quoted page.
 
-    python tools/b1d_rsm_join.py --six DIR --other DIR --answers A.json --notes N.md [--document D.md] [--trial]
-                                 [--six-rulings R.json] [--other-rulings R.json]
+    python tools/b1d_rsm_join.py --six DIR --other DIR --walls DIR --answers A.json --notes N.md [--document D.md]
+                                 [--trial] [--six-rulings R.json] [--other-rulings R.json] [--walls-rulings R.json]
 
-DIR: the run directory of tools/b1d_rsm_rows.py (--six) and of tools/b1d_rsm_other.py (--other). Each is read by its own
-reader, in its own process, so nothing is written unless both runs are complete. The two must have been solved with
-identical model files. The joined answers are one column, checked with the frozen scorer (tools/b1d_score.py); --document
-writes the notes followed by the scorer's own tables. tools/b1d_publish.py cannot take these records (it reads the
-reference adapter's notes and record layout), so this document is the column's quoted page. Only counts are printed.
+DIR: the run directory of tools/b1d_rsm_rows.py (--six), tools/b1d_rsm_other.py (--other) and tools/b1d_rsm_walls.py
+(--walls). Each is read by its own reader, in its own process, so nothing is written unless all three are complete; all
+must have been solved with identical model files. For the rows of the two-wall cases the answers of --walls (SPEC's own
+starts) count and those of the rms-start runs are printed beside; no other mixing. The rough-wall rows are answered
+"cannot run": the published model has no roughness condition. The sink, supersonic and free-shear rows are not answered.
+The joined answers must pass the frozen scorer (tools/b1d_score.py). --document writes the front matter and notes
+followed by the scorer's own tables; tools/b1d_publish.py cannot take these records (it reads the reference adapter's
+notes and record layout), so this document is the column's quoted page. Only counts are printed.
 """
 from __future__ import annotations
 
@@ -26,7 +29,22 @@ import b1d_rsm_other as O  # noqa: E402
 import b1d_rsm_rows as T  # noqa: E402
 import b1d_score as S  # noqa: E402
 
-READERS = (("six", ["tools/b1d_rsm_answers.py"]), ("other", ["tools/b1d_rsm_other.py", "answers"]))
+READERS = (("six", ["tools/b1d_rsm_answers.py"]), ("other", ["tools/b1d_rsm_other.py", "answers"]),
+           ("walls", ["tools/b1d_rsm_walls.py", "answers"]))
+ROUGH = ("rough_wall", "rough_wall_transitional")
+FRONT = (
+    "Column: SSG/LRR-omega (SSGLRR-RSM-w2012, NASA TMR), a further yardstick with transport equations for the stresses. "
+    "Page: reports/turbmom_ops/b1d/baseline_rsm.md.",
+    "Rows of two-wall cases are started from each wall's own friction velocity (SPEC section 4) and only those results "
+    "are scored. The earlier runs of the same cases from one rms value for both walls are printed beside, never scored.",
+    "Laminar test for this column: the largest k/(omega nu) below 1. Algebraic stress models are not covered by that "
+    "sentence of SPEC section 4.",
+    "Rough-wall rows read \"cannot run\", a fail: no roughness condition is published for this model.",
+    "Sink flow, supersonic channel and pipe, and free shear are absent: they are not solved for this column (no gated "
+    "second code and runner yet; free shear unfinished). Their rows read \"not run\".",
+    "Second code: this model's own, written from the TMR text; no other model's comparison is used. Logs: "
+    "validation/turbmom_b1d_ssglrr_compare.log, _extremes.log, _rotation.log, _more_compare.log.",
+)
 
 
 def same_model(dirs):
@@ -60,8 +78,79 @@ def join(docs):
     return dict(format=S.FORMAT, columns=columns, answers=answers)
 
 
+def blocks(text):
+    """{row_id: [lines]} of a reader's notes."""
+    out, row = {}, None
+    for line in text.splitlines():
+        if line.startswith("## "):
+            row = line[3:]
+            out[row] = []
+        elif row and line.startswith("- "):
+            out[row].append(line)
+    return out
+
+
+def take_walls(six, other, walls, walls_notes):
+    """(documents to join, {row_id: rms answer}) with the two-wall rows of the rms runs set aside. `walls_notes` holds
+    the rows of the walls run that have no answer (held)."""
+    two = {a["row_id"] for a in walls["answers"]} | set(walls_notes)
+    beside, docs = {}, []
+    for doc in (six, other):
+        beside.update({a["row_id"]: a for a in doc["answers"] if a["row_id"] in two})
+        docs.append(dict(doc, answers=[a for a in doc["answers"] if a["row_id"] not in two]))
+    return docs + [walls], beside
+
+
+def said(answer):
+    """one line on an rms-start answer: its status and each start's values."""
+    values = "; ".join(f"start {s['start']}: " + (" ".join(format(v, '.6g') for v in s["values"])
+                                                   if "values" in s else "no value")
+                       for s in answer["solves"]["main"]["starts"])
+    return f"- rms start, printed beside and never scored: {answer['status']}; {values}"
+
+
+def cannot_run(rows, column, commit):
+    """the answers of the rough-wall rows."""
+    out = []
+    for rid, row in rows.items():
+        if row["flow"] not in ROUGH:
+            continue
+        starts = [dict(start=i, status="cannot run", iteration_converged=False, cannot_run=S.NO_FORM) for i in (1, 2)]
+        out.append(dict(row_id=rid, column=column, inputs=S.inputs_of(row), status="cannot run", single_code=False,
+                        provenance=dict(commit=commit, script="tools/b1d_rsm_join.py"),
+                        solves={name: dict(starts=starts) for name in S.solve_names(row)}))
+    return out
+
+
+def run_lists(dirs):
+    """faults, further attempts and repeats from the runs' own lists."""
+    out = []
+    for name, directory in dirs:
+        path = Path(directory) / "rsm_runs.jsonl"
+        events = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()] \
+            if path.is_file() else []
+        out.append(f"- {name}: {sum(e['event'] == 'written' for e in events)} records written, "
+                   f"{sum(e['event'] == 'failed' for e in events)} failed parts")
+        for e in events:
+            if e["event"] == "failed":
+                out.append(f"  - {name} part {e['index']}: {'machine fault' if e.get('fault') else 'failed'}: "
+                           f"{e.get('error', '')}")
+            elif e["event"] == "start" and (e["attempt"] > 1 or e.get("repeat_of")):
+                out.append(f"  - {name} part {e['index']}: attempt {e['attempt']}"
+                           + (f", repeat of {e['repeat_of']}: {e.get('reason')}" if e.get("repeat_of") else ""))
+    return out
+
+
+def page(front, per_row, lists):
+    lines = ["# B1D: the SSG/LRR-omega column", ""] + [f"{x}" + "\n" for x in front]
+    lines += ["## Runs: faults and repeats", ""] + lists + ["", "## Notes by row", ""]
+    for rid, block in per_row.items():
+        lines += [f"### {rid}"] + block + [""]
+    return "\n".join(lines) + "\n"
+
+
 def document(doc, notes, rows, answers_sha=None):
-    """the notes, then the frozen scorer's tables."""
+    """the front matter and notes, then the frozen scorer's tables."""
     return notes + "\n---\n\n" + S.render(S.build(doc, rows, answers_sha=answers_sha), rows)
 
 
@@ -84,8 +173,9 @@ def main(argv=None):
     if args.document and args.trial:
         raise SystemExit("refused: the scorer's tables need the rows' own fields; no --document with --trial")
     try:
-        same_model([getattr(args, name) for name, _ in READERS])
-        docs, notes = [], []
+        dirs = [(name, getattr(args, name)) for name, _ in READERS]
+        same_model([d for _, d in dirs])
+        docs, notes = {}, {}
         with tempfile.TemporaryDirectory() as tmp:
             for name, reader in READERS:
                 a, n = Path(tmp) / f"{name}.json", Path(tmp) / f"{name}.md"
@@ -96,15 +186,26 @@ def main(argv=None):
                 done = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
                 if done.returncode:
                     raise A.Refused(f"the {name} run: {done.stderr.strip().splitlines()[-1]}")
-                docs.append(json.loads(a.read_text(encoding="utf-8")))
-                notes.append(n.read_text(encoding="utf-8"))
-        doc = join(docs)
+                docs[name] = json.loads(a.read_text(encoding="utf-8"))
+                notes[name] = blocks(n.read_text(encoding="utf-8"))
         rows = rows_of(args.trial)
-        text = "\n".join([notes[0]] + [n.split("\n", 2)[2] for n in notes[1:]])
+        unanswered = {r for r, block in notes["walls"].items() if any("HELD (SPEC" in x for x in block)}
+        parts, beside = take_walls(docs["six"], docs["other"], docs["walls"], unanswered)
+        per_row = {}
+        for name in ("six", "other"):
+            per_row.update(notes[name])
+        for rid in set(beside) | {a["row_id"] for a in docs["walls"]["answers"]} | unanswered:
+            old = [x.replace("- ", "- rms start run: ", 1) for x in per_row.get(rid, [])]
+            per_row[rid] = notes["walls"].get(rid, []) + ([said(beside[rid])] if rid in beside else []) + old
+        doc = join(parts)
+        if not args.trial:
+            column = next(iter(doc["columns"]))
+            doc["answers"] += cannot_run(rows, column, docs["six"]["answers"][0]["provenance"]["commit"])
+        text = page(FRONT, {r: per_row[r] for r in rows if r in per_row}, run_lists(dirs))
         data = (json.dumps(doc, indent=1, allow_nan=False) + "\n").encode()
         try:
             S.evaluate(json.loads(data), rows)
-            page = document(json.loads(data), text, rows, S.sha256(data)) if args.document else None
+            out = document(json.loads(data), text, rows, S.sha256(data)) if args.document else None
         except S.Refused as e:
             raise A.Refused(f"the scorer refuses the joined answers: {e}") from None
     except A.Refused as e:
@@ -112,7 +213,7 @@ def main(argv=None):
     Path(args.answers).write_bytes(data)
     Path(args.notes).write_text(text, encoding="utf-8")
     if args.document:
-        Path(args.document).write_text(page, encoding="utf-8")
+        Path(args.document).write_text(out, encoding="utf-8")
     print(f"{len(doc['answers'])} answers joined")
     return 0
 

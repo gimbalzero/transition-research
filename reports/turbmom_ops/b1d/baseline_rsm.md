@@ -313,18 +313,30 @@ rotations or finer grids. Such a row runs up every grid to 25600 and can take ho
 **Still single-code or not run:** annulus, open channel, Couette-Poiseuille, injection/suction (no second code yet);
 sink and supersonic (coded here, second code being written).
 
-## 14. A limit of both runs: one starting friction velocity for both walls (stated after the judge's ruling on 7989db2b)
+## 14. Starts of the two-wall cases (corrected after the judge's ruling on 74e7983e)
 
 SPEC section 4 takes u_τ of the starting guess from each wall's own reference value. The runs at 52dfa9cf (rotating and
 curved channel) and 7989db2b (annulus, Couette-Poiseuille, injection/suction) start **both walls from one rms value**.
-Where both starts agree the answer does not depend on it. A two-wall row that ends "unconverged", "not unique" or
-"laminar" is not charged to the model before it has been tried from SPEC's own starts. That is prepared as an option,
-for the judge: `tools/b1d_rsm_walls.py` with `src/turbmom/b1d_ssglrr_walls.py` changes the starting fields only (without
-the option the start is bit for bit the old one, `tests/test_b1d_rsm_walls.py`); no row has been solved with it.
+The start can matter even where both starts agree (judge, off-row: annulus of radius ratio 0.05 on 200 cells, inner C_f
+0.00977 from per-wall values and 0.01305 from the rms value; from 400 cells on both give 0.0130). So **all 24 two-wall
+cases** (47 rows) are run once from SPEC's starts, before anything is opened, with the same grids, stopping and limits.
+**Those results count**; the rms-start ones are printed beside and never scored. Retrying only failed rows would have
+been one-sided. Runner: `tools/b1d_rsm_walls.py` with `src/turbmom/b1d_ssglrr_walls.py`, which changes the starting
+fields only (without the option the start is bit for bit the old one, `tests/test_b1d_rsm_walls.py`).
 
-The two runs' answers are joined by `tools/b1d_rsm_join.py`, which reads nothing until both are complete and also writes
-the quoted page from the frozen scorer's tables (`tools/b1d_publish.py` reads another record layout and cannot take
-these).
+**Couette-Poiseuille near zero stress, off-row** (`turbmom_b1d_ssglrr_walls_near_zero.log`; cp_kkh, Re_w 2200, P 0.0012):
+here both starts converge on every grid from 100 to 6400 cells and give the same values. The judge found the tenfold
+own-wall start not converged at 200 and 400 cells; that was not reproduced with the two starting friction velocities of
+this log. The wall near zero stress is slow to settle with the grid (Re_τ there 16.752, 16.661, 16.635, 16.629, 16.627
+on 200 to 3200 cells), so the accepted pair lies finer than on the other walls. On 100 cells it is another state
+(Re_τ about 50). No setting is changed.
+
+**Reading.** `tools/b1d_rsm_join.py --six --other --walls` reads each run with its own reader and writes nothing unless
+all three are complete. Two-wall rows take the answers of the own-wall run; rms answers stand beside in the notes; no
+other mixing. It also answers the rough-wall rows "cannot run", puts each flow's own second-code difference and section
+8 logs in the answers (every flow solved has one), and writes the quoted page: front statements, faults and repeats from
+the run lists, notes by row, then the frozen scorer's tables (`tools/b1d_publish.py` reads another record layout). Tried
+on invented records for all rows; nothing of a run has been read.
 
 ## 15. Second code on the other wall flows (after the run at 7989db2b was launched)
 

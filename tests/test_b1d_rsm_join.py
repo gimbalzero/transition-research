@@ -53,3 +53,22 @@ def test_different_model_files_are_refused(tmp_path):
         (d / "ssglrr_000.json").write_text('{"provenance": {"source_sha256": {"m.py": "%s"}}}' % digest)
     with pytest.raises(J.A.Refused, match="identical model files"):
         J.same_model([tmp_path / "a", tmp_path / "b"])
+
+
+def test_two_wall_rows_take_the_own_wall_answers_and_keep_the_rms_ones_beside():
+    a = lambda rid, v: dict(row_id=rid, status="turbulent", v=v, solves=dict(main=dict(starts=[])))
+    six = dict(columns={}, answers=[a("one", 1), a("two", 1), a("held", 1)])
+    other = dict(columns={}, answers=[a("three", 1)])
+    walls = dict(columns={}, answers=[a("two", 2)])
+    docs, beside = J.take_walls(six, other, walls, {"held"})
+    assert [(x["row_id"], x["v"]) for d in docs for x in d["answers"]] == [("one", 1), ("three", 1), ("two", 2)]
+    assert set(beside) == {"two", "held"}
+
+
+def test_rough_rows_cannot_run_and_the_scorer_says_so():
+    rows = S.load_rows()
+    answers = J.cannot_run(rows, "c", "a" * 40)
+    assert answers and {rows[a["row_id"]]["flow"] for a in answers} == set(J.ROUGH)
+    column = dict(cal_key=None, reference=None, section8={})
+    _, results = S.evaluate(dict(format=S.FORMAT, invented=True, columns=dict(c=column), answers=answers), rows)
+    assert {r["status"] for r in results.values()} == {"cannot run"}

@@ -39,6 +39,7 @@ T.install()
 rows, stand = T.T.the_rows(True), T.T.the_rows(False)
 assert all(T.R.is_frozen(i, r) for i, r in rows.items())
 assert not any(T.R.is_frozen(i, r) for i, r in stand.items())
+assert len(rows) == 47 and len(T.T.cases(rows)) == 24
 for case, group in T.T.cases(rows) + T.T.cases(stand):
     lo, hi = case["utau_walls"]
     assert 0 < lo < 1 and 0 < hi < 1, (case["flow"], lo, hi)

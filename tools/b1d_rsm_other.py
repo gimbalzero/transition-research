@@ -82,10 +82,7 @@ def install():
     T.SOURCES = tuple(T.SOURCES) + tuple(f for f in EXTRA_SOURCES if f not in T.SOURCES)
     T.OWN_TOOL = OWN_TOOL
     T.flows, T.trial_rows, T.provenance, T.solve_case = lambda: FLOWS, trial_rows, provenance, solve_case
-    A.LAMINAR_LOG = "validation/turbmom_b1d_ssglrr_laminar_other.log"
     A.MODEL_FILES = tuple(A.MODEL_FILES) + EXTRA_SOURCES
-    A.TWO_CODE_LOGS = ("validation/turbmom_b1d_ssglrr_more_compare.log",)
-    A.COVERED = {}
 
 
 def main(argv=None):

@@ -35,9 +35,12 @@ import b1d_rsm_rows as T  # noqa: E402
 import b1d_score as S  # noqa: E402
 
 LAMINAR_LOG = "validation/turbmom_b1d_ssglrr_laminar.log"
+LAMINAR_OTHER = "validation/turbmom_b1d_ssglrr_laminar_other.log"
+OTHER_FLOWS = ("annulus_axial", "open_channel", "couette_poiseuille", "injection_suction")
+SIX_FLOWS = ("channel", "pipe", "couette", "rotating_channel", "rotating_pipe", "curved_channel")
 MMS_LOG = "validation/turbmom_b1d_ssglrr_mms.log"
 TWO_CODE_LOGS = ("validation/turbmom_b1d_ssglrr_compare.log", "validation/turbmom_b1d_ssglrr_extremes.log",
-                 "validation/turbmom_b1d_ssglrr_rotation.log")
+                 "validation/turbmom_b1d_ssglrr_rotation.log", "validation/turbmom_b1d_ssglrr_more_compare.log")
 HELD = 1e-5
 SHIFT_ACCEPTED = 0.1                               # SPEC section 4: a tenth of the step-2 limit (as in the adapter)
 MODEL_FILES = ("src/turbmom/b1d_ssglrr.py", "src/turbmom/b1d_ssglrr_rows.py")
@@ -52,8 +55,8 @@ class Refused(Exception):
 
 
 def two_code():
-    """{flow: largest relative difference in the committed comparison logs}."""
-    out, flows = {}, T.flows()
+    """{flow: largest relative difference in the committed comparison logs}: this column's own second code."""
+    out, flows = {}, SIX_FLOWS + OTHER_FLOWS
     for log in TWO_CODE_LOGS:
         current = None
         for line in (ROOT / log).read_text(encoding="utf-8").splitlines():
@@ -63,16 +66,19 @@ def two_code():
             found = re.search(r"difference (\d\.\d+e[-+]\d+)", line)
             if found and current and not line.startswith(("largest", "extremes", "all three")):
                 out[current] = max(out.get(current, 0.0), float(found.group(1)))
-    return out
+    return {flow: d for flow, d in out.items() if flow in T.flows()}
 
 
 def section8():
-    laminar = "failed: 0" in (ROOT / LAMINAR_LOG).read_text(encoding="utf-8")
     found = re.search(r"passed (\d+) of (\d+)", (ROOT / MMS_LOG).read_text(encoding="utf-8"))
     mms = bool(found) and found.group(1) == found.group(2)
-    one = dict(laminar=dict(result="pass" if laminar else "fail", log=LAMINAR_LOG),
-               manufactured=dict(result="pass" if mms else "fail", log=MMS_LOG))
-    return {flow: one for flow in T.flows()}
+    out = {}
+    for flow in T.flows():
+        log = LAMINAR_OTHER if flow in OTHER_FLOWS else LAMINAR_LOG
+        laminar = "failed: 0" in (ROOT / log).read_text(encoding="utf-8")
+        out[flow] = dict(laminar=dict(result="pass" if laminar else "fail", log=log),
+                         manufactured=dict(result="pass" if mms else "fail", log=MMS_LOG))
+    return out
 
 
 def the_rows(trial):
@@ -195,6 +201,12 @@ def notes(rid, row, record, status, diff, case, prov, trial):
         out.append("single-code")
     if "gap_mean" in record:
         out.append(f"plain gap mean, printed beside and never scored: {record['gap_mean']:.6g}")
+    if "gap_mean_failed" in record:
+        out.append(f"plain gap mean not obtained: {record['gap_mean_failed']}")
+    for f in record.get("finer_grids", {}).get("main", []):
+        values = ", ".join(f"{n}: {'failed' if v is None else format(v, '.6g')}" for n, v in zip(f["grids"], f["values"]))
+        out.append(f"finer grids, start {f['start']}: {values}" + (f"; LABEL {'; '.join(f['labels'])}"
+                                                                if f["labels"] else ""))
     for f in record["failed_solves"]:
         out.append("failed solve: start {start}, {grid} intervals ({stage}): largest k {k_max}, k/(omega nu) "
                    "{ratio_k_omega}, shear ratio {ratio_shear}, from laminar {from_laminar}, last residual "
@@ -227,8 +239,8 @@ def build(directory, trial, rulings=None):
         said = []
         if held(record):
             if rid not in rulings:
-                lines += [f"## {rid}", f"- HELD (SPEC section 4): correction {record['newton_correction']}; no answer",
-                          ""]
+                lines += [f"## {rid}", f"- HELD (SPEC section 4): correction {record['newton_correction']}; no answer; "
+                          f"record sha256 {digest}", ""]
                 continue
             record = ruled(record, digest, rulings[rid], rid)
             said = [f"held, ruled {rulings[rid]['ruling']} ({rulings[rid]['report']})"]
