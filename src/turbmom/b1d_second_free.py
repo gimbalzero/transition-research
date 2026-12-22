@@ -14,6 +14,9 @@ Method
 
 Note on the jet and wake conditions: the once-integrated form carries the symmetry condition and f(0) = 1, so
 f(eta_e) = 0 is not imposed separately (the second-order problem would be over-determined by one condition).
+
+The geometry index m of a FLOWS entry may be any number in [0, 1] (jets and wakes; extend FLOWS at run time).
+The round-jet f_beta of k-omega is applied to the flow named "round_jet" only, as the sheet says.
 """
 
 import os
@@ -76,6 +79,16 @@ class Mesh:
         self.h = np.diff(eta)
         mid = 0.5 * (eta[1:] + eta[:-1])
         self.area = np.abs(mid) ** m
+        # weights of int |eta|^m f over each interval: F[i+1] - F[i] = wl f[i] + wr f[i+1]
+        a, b = np.abs(eta[:-1]), np.abs(eta[1:])
+        if m in (0, 1):  # trapezoidal rule on eta^m f
+            self.wl, self.wr = 0.5 * self.h * a ** m, 0.5 * self.h * b ** m
+        else:  # eta^m integrated exactly against piecewise-linear f (eta^m is not smooth at the axis)
+            lo, hi = np.minimum(a, b), np.maximum(a, b)
+            i0 = (hi ** (m + 1) - lo ** (m + 1)) / (m + 1)
+            i1 = (hi ** (m + 2) - lo ** (m + 2)) / (m + 2)
+            at_lo, at_hi = (hi * i0 - i1) / (hi - lo), (i1 - lo * i0) / (hi - lo)
+            self.wl, self.wr = np.where(a <= b, at_lo, at_hi), np.where(a <= b, at_hi, at_lo)
         faces = np.concatenate(([eta[0]], mid, [eta[-1]]))
         prim = faces * np.abs(faces) ** m / (m + 1)
         self.vol = np.diff(prim)
@@ -200,6 +213,7 @@ class Problem:
         self.kind, self.m, self.r = FLOWS[flow]
         self.flow, self.model, self.mesh, self.g_const = flow, model, mesh, constant_g
         self.p_ = 0.5 * (self.m + 1)
+        self.secant = False  # Jacobian option for the k-omega stress limiter, see residual()
         self.nt = NTURB[model]
         self.i_f, self.i_F = self.nt, self.nt + 1
         self.i_q = self.nt + 2 if self.kind == "mix" else None
@@ -260,7 +274,7 @@ class Problem:
         f, F = U[:, self.i_f], U[:, self.i_F]
         eta = mesh.eta
         ae = np.abs(eta)
-        Fm = np.where(ae > 0, F / np.where(ae > 0, eta ** m, 1.0), 0)
+        Fm = np.where(ae > 0, F / np.where(ae > 0, ae ** m, 1.0), 0)
 
         if self.model == "lam":
             g = self.g_const * np.ones(nn, u.dtype)
@@ -274,16 +288,20 @@ class Problem:
 
         # ---- momentum (from the centre outwards) and F = int_0 eta^m f (trapezoidal)
         c = self.centre
-        em = ae ** m
-        dF = (F[1:] - F[:-1]) / mesh.h - 0.5 * (em[1:] * f[1:] + em[:-1] * f[:-1])
+        dF = (F[1:] - F[:-1] - mesh.wl * f[:-1] - mesh.wr * f[1:]) / mesh.h
         R[c + 1:, self.i_F] = dF[c:]
         R[:c, self.i_F] = dF[:c]
         R[c, self.i_F] = F[c]
         df = mesh.inward(f)
+        gm = g
+        if self.secant and self.model == "kw":
+            # same value, but the complex step does not see |f'| inside the limiter. Where the limiter is active the
+            # shear stress g f' = +-0.3 k is flat in f', so the true Jacobian lets Newton jump between the two signs.
+            gm = kap / _max(w, (0.875 / 0.3) * np.real(sm))
         if self.kind == "jet":
-            R[:, self.i_f] = g * df + p_ * Fm * f
+            R[:, self.i_f] = gm * df + p_ * Fm * f
         elif self.kind == "wake":
-            R[:, self.i_f] = g * df + S * eta * f
+            R[:, self.i_f] = gm * df + S * eta * f
         else:
             q = U[:, self.i_q]
             df_q = mesh.inward(q)
@@ -445,8 +463,7 @@ def initial_state(pb, start):
         f = np.exp(-np.log(2) * (eta / L0) ** 2)
     U[:, pb.i_f] = f
     # F = int_0^eta s^m f
-    fe = np.abs(eta) ** pb.m * f
-    cum = np.concatenate(([0.0], np.cumsum(0.5 * (fe[1:] + fe[:-1]) * mesh.h)))
+    cum = np.concatenate(([0.0], np.cumsum(mesh.wl * f[:-1] + mesh.wr * f[1:])))
     U[:, pb.i_F] = cum - cum[pb.centre]
     g_in = 0.02 * L0 * (10.0 if start == 2 else 1.0)
     if pb.model != "lam":
@@ -468,10 +485,11 @@ def initial_state(pb, start):
     return u
 
 
-def march(pb, u, level, tol=1e-6, maxit=3000, verbose=False, deadline=None, dt0=None, dt_scale=1e-4):
+def march(pb, u, level, budget, tol=1e-6, maxit=3000, verbose=False, dt0=None, dt_scale=1e-4):
     """Pseudo-time / Newton iteration. Returns (u, status, dt).
 
     Step control measures changes relative to phi + ambient + dt_scale * max(phi).
+    At most ``maxit`` pseudo-time steps; ``budget`` = [steps left on this path] is counted down.
     """
     nn, nv, nt = pb.mesh.nn, pb.nv, pb.nt
     dt = dt0 if dt0 else (0.05 if nt else 1e30)
@@ -479,8 +497,9 @@ def march(pb, u, level, tol=1e-6, maxit=3000, verbose=False, deadline=None, dt0=
         dt = 0.5
     fails = 0
     for it in range(maxit):
-        if deadline and time.time() > deadline:
-            return u, "time", dt
+        if budget[0] <= 0:
+            return u, "step limit", dt
+        budget[0] -= 1
         edge = pb.edge_values(u, level)
         R = pb.residual(u, edge)
         J = pb.jacobian(u, edge)
@@ -566,50 +585,62 @@ def transfer(old, u, new):
     return v
 
 
-def solve(flow, model, ambient_level=3, start=1, constant_g=None, n0=60, max_elements=102400,
-          grid_tol=2e-4, iter_tol=1e-6, domain_factor=1.0, time_limit=600.0, verbose=False):
-    """Solve one free-shear flow. ``n0`` intervals per half domain at first, doubled until S changes by < grid_tol.
+def solve(flow, model, ambient_level=3, start=1, constant_g=None, n0=60, max_intervals=25600,
+          grid_tol=2e-4, iter_tol=1e-6, domain_factor=1.0, max_steps=100000, allow_seed=False, verbose=False):
+    """Solve one free-shear flow.
 
-    The numerical path to the solution is tried in a fixed order until one ends in something other than
-    "unconverged": the sheet's start with two pseudo-time step controls, then (k-omega only) the same march
-    started from the SST solution of level 0 (itself reached from the same start). The equations and stopping
-    rules are the same on every path. resolution["path"] records which was used.
+    ``n0`` intervals per half domain at first, doubled until S changes by < grid_tol; no grid has more than
+    ``max_intervals`` intervals in total (for mixing layers both halves count). If the next doubling would pass
+    that, the last pair is (max_intervals / 2, max_intervals). ``max_steps`` limits the pseudo-time steps of one
+    path; no wall-clock limit enters.
+
+    The start is always the sheet's (``start`` = 1 or 2), tried with two pseudo-time step controls in a fixed
+    order; k-omega then repeats both with the "secant" momentum Jacobian (same residual and stopping rule, see
+    Problem.residual). ``allow_seed=True`` (k-omega only; not one of the sheet's starts) adds marches begun from the SST
+    level-0 solution. resolution["path"] is the path of the returned result (the first one if all are
+    unconverged) and resolution["tried"] lists every path attempted with its outcome.
     """
-    paths = [(1e-4, None), (1e-7, None)]
+    paths = [(1e-4, None, False), (1e-7, None, False)]
     if model == "kw":
-        paths += [(1e-4, "sst"), (1e-7, "sst")]
+        paths += [(1e-4, None, True), (1e-7, None, True)]
+        if allow_seed:
+            paths += [(1e-4, "sst", False), (1e-7, "sst", False)]
     if model == "lam":
-        paths = [(1e-4, None)]
+        paths = [(1e-4, None, False)]
     t0 = time.time()
-    first = None
-    for dt_scale, seed in paths:
-        left = time_limit - (time.time() - t0)
-        if left <= 0:
-            break
-        res = _solve(flow, model, ambient_level, start, constant_g, n0, max_elements, grid_tol, iter_tol,
-                     domain_factor, left, verbose, dt_scale, seed)
-        res["resolution"]["path"] = {"dt_scale": dt_scale, "seed": seed or "sheet start"}
-        res["resolution"]["seconds"] = round(time.time() - t0, 1)
+    first, tried = None, []
+    for dt_scale, seed, secant in paths:
+        budget = [max_steps]
+        res = _solve(flow, model, ambient_level, start, constant_g, n0, max_intervals, grid_tol, iter_tol,
+                     domain_factor, budget, verbose, dt_scale, seed, secant=secant)
+        path = {"dt_scale": dt_scale, "seed": seed or "sheet start",
+                "momentum_jacobian": "secant" if secant else "tangent"}
+        tried.append(dict(path, status=res["status"], why=res["why"], steps=max_steps - budget[0]))
+        res["resolution"].update(path=path, tried=tried, seconds=round(time.time() - t0, 1))
         if res["status"] != "unconverged":
             return res
         first = first or res
+    first["resolution"]["seconds"] = round(time.time() - t0, 1)
     return first
 
 
-def _solve(flow, model, ambient_level, start, constant_g, n0, max_elements, grid_tol, iter_tol, domain_factor,
-           time_limit, verbose, dt_scale, seed, level0=False):
+def _solve(flow, model, ambient_level, start, constant_g, n0, max_intervals, grid_tol, iter_tol, domain_factor,
+           budget, verbose, dt_scale, seed, level0=False, secant=False):
     kind, m, r = FLOWS[flow]
     if model == "lam" and constant_g is None:
         raise ValueError("model 'lam' needs constant_g")
-    t0 = time.time()
-    deadline = t0 + time_limit
+    halves = 2 if kind == "mix" else 1
+    n_cap = max_intervals // halves
 
     def out(status, why, S=None, grid_change=None, n=None):
         return {"status": status, "why": why, "S": S, "grid_change": grid_change,
-                "resolution": {"intervals_per_half": n, "ambient_level": ambient_level}}
+                "resolution": {"intervals_per_half": n, "intervals_total": None if n is None else halves * n,
+                               "ambient_level": ambient_level}}
 
     def build(eta_e, n):
-        return Problem(flow, model, Mesh(make_nodes(kind, eta_e, n), m), constant_g)
+        pb = Problem(flow, model, Mesh(make_nodes(kind, eta_e, n), m), constant_g)
+        pb.secant = secant
+        return pb
 
     eta_e = {"jet": 1.2, "wake": 8.0, "mix": 0.6}[kind]
     if model == "lam":
@@ -620,16 +651,15 @@ def _solve(flow, model, ambient_level, start, constant_g, n0, max_elements, grid
     u = initial_state(pb, start)
     turb = model != "lam"
     if seed:
-        got = _solve(flow, seed, 0, start, None, n0, max_elements, grid_tol, iter_tol, domain_factor,
-                     0.5 * time_limit, verbose, 1e-4, None, level0=True)
+        got = _solve(flow, seed, 0, start, None, n0, max_intervals, grid_tol, iter_tol, domain_factor,
+                     budget, verbose, 1e-4, None, level0=True)
         if "state" not in got:
             return out("unconverged", "the seeding SST run did not reach its level-0 solution", n=n)
         eta_e, u = got["state"]
         pb = build(eta_e, n)
 
     def converge(pb, u, level, dt0=None):
-        u2, st, _ = march(pb, u, level, tol=iter_tol, verbose=verbose, deadline=deadline, dt0=dt0,
-                          dt_scale=dt_scale)
+        u2, st, _ = march(pb, u, level, budget, tol=iter_tol, verbose=verbose, dt0=dt0, dt_scale=dt_scale)
         return u2, st
 
     def laminar(pb, u):
@@ -684,22 +714,33 @@ def _solve(flow, model, ambient_level, start, constant_g, n0, max_elements, grid
     # grid refinement
     S = pb.S_value(u)
     change = None
-    while True:
-        if 2 * n > max_elements:
-            return out("unconverged", "grid change still above the limit on the finest grid", S, change, n)
-        new = build(eta_e, 2 * n)
-        v = transfer(pb, u, new)
-        v, st = converge(new, v, ambient_level, dt0=10.0)
+    def regrid(pb, u, n_new):
+        new = build(eta_e, n_new)
+        v, st = converge(new, transfer(pb, u, new), ambient_level, dt0=10.0)
         if st != "ok":
             v, st = converge(new, transfer(pb, u, new), ambient_level, dt0=0.01)
+        return new, v, st
+
+    while True:
+        if 2 * n > n_cap:
+            if n >= n_cap:
+                return out("unconverged", "grid change still above the limit on the finest grid", S, change, n)
+            if n != n_cap // 2:  # so that the last comparison is a true doubling ending on the finest grid
+                new, v, st = regrid(pb, u, n_cap // 2)
+                if st != "ok":
+                    return out("unconverged", f"refinement: {st}", None, change, n)
+                pb, u, n = new, v, n_cap // 2
+                S = pb.S_value(u)
+                continue
+        new, v, st = regrid(pb, u, 2 * n)
         if st != "ok":
-            return out("unconverged", f"refinement: {st}", S if change is not None else None, change, n)
+            return out("unconverged", f"refinement: {st}", None, change, n)
         pb, u, n = new, v, 2 * n
         S_new = pb.S_value(u)
         change = abs(S_new / S - 1)
         S = S_new
         if verbose:
-            print(f"  intervals {n}: relative change {change:.1e}", flush=True)
+            print(f"  intervals {halves * n}: relative change {change:.1e}", flush=True)
         if change < grid_tol:
             break
     if laminar(pb, u):
@@ -712,13 +753,35 @@ def _solve(flow, model, ambient_level, start, constant_g, n0, max_elements, grid
 # ---------------------------------------------------------------- exact checks (constant eddy viscosity)
 def exact_S(flow, g):
     kind, m, r = FLOWS[flow]
-    if flow == "plane_jet":
-        return 2 * np.sqrt(g) * np.arccosh(np.sqrt(2))
-    if flow == "round_jet":
-        return np.sqrt(8 * g * (np.sqrt(2) - 1))
     if kind == "wake":
         return 2 * g * np.log(2)
-    return mixing_reference(r, g)
+    if kind == "mix":
+        return mixing_reference(r, g)
+    if m == 0:
+        return 2 * np.sqrt(g) * np.arccosh(np.sqrt(2))
+    if m == 1:
+        return np.sqrt(8 * g * (np.sqrt(2) - 1))
+    return jet_reference(m, g)
+
+
+def jet_reference(m, g):
+    """Constant-viscosity jet of any geometry index, by scipy solve_ivp from a series start at the axis."""
+    from scipy.integrate import solve_ivp
+
+    p = 0.5 * (m + 1)
+    e0 = 1e-5 * np.sqrt(g)
+
+    def fun(e, y):
+        f, F = y
+        return [-p * F * f / (g * e ** m), e ** m * f]
+
+    def half(e, y):
+        return y[0] - 0.5
+
+    half.terminal = True
+    y0 = [1 - p * e0 ** 2 / (2 * g * (m + 1)), e0 ** (m + 1) / (m + 1)]
+    sol = solve_ivp(fun, (e0, 100 * np.sqrt(g)), y0, method="DOP853", rtol=1e-12, atol=1e-14, events=half)
+    return float(sol.t_events[0][0])
 
 
 def mixing_reference(r, g):
