@@ -45,6 +45,6 @@ Two codes agree if every output is within 0.02%, each code grid-converged to 0.0
 | 1-3 | channel | Re_τ 500, k_s/h 0.03 ; Re_τ 2500, k_s/h 0.01 ; Re_τ 300, k_s/h 0.4 |
 | 4-6 | pipe | Re_b 50000, k_s/R 0.01 ; Re_b 3×10⁵, k_s/R 0.05 ; Re_b 2×10⁶, k_s/R 0.02 |
 | 7-9 | two walls | Re_* 1000, k_s/h (0.05, 0) ; Re_* 5000, (0.04, 0) ; Re_* 600, (0.02, 0.1) |
-| 10-12 | Couette | Re_c 10000, k_s/h (0.05, 0.05) ; Re_c 20000, (0.1, 0) ; Re_c 5000, (0.03, 0) |
+| 10-12 | Couette | Re_c 12000, k_s/h (0.05, 0.05) ; Re_c 20000, (0.1, 0) ; Re_c 5000, (0.03, 0) |
 | 13-15 | annulus | α 0.5, R_b 40000, (0.03, 0) ; α 0.2, R_b 10⁵, (0.05, 0.05) ; α 0.8, R_b 25000, (0, 0.04) |
 | 16 | channel, k_s = 0 | Re_τ 500: the smooth code, bit for bit |
