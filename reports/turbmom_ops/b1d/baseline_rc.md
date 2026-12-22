@@ -244,3 +244,11 @@ cleared, with the first event kept in the run list.
 - Curved channel: every solve is solved.
 
 Not looked at: grids above 3200, the tighter-tolerance check solves, and any row.
+
+**Does the second code converge there?** No (`validation/turbmom_b1d_rc_second_channel.py`, off the rows, Ro 1.0 and
+2.2). Without the correction it converges at both (the control); with SST-VRC it converges at neither: at Ro 1.0 it runs
+away, at Ro 2.2 its last refinement still changes the outputs by 20 %. So two different discretisations, each with its
+own Newton-type iteration, fail on the same discontinuous source. That does not decide between the model (no steady
+solution) and both iterations (a solution neither reaches); nothing here shows that no solution exists. The criterion
+was committed before the run; the control was corrected to two walls before the run too, but that edit was committed
+only afterwards.

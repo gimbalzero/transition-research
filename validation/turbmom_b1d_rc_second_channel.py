@@ -18,13 +18,15 @@ MINE = dict(ro_1_0=CASES["rotating_channel"], ro_2_2=dict(CASES["rotating_channe
 for _c in MINE.values():
     assert_not_a_row(_c)
 
+Plain = type("Plain", (Second,), dict(point=Base.point))       # two walls, no frame in production, no factor
+
 
 def job(args):
     name, corrected = args
     np.seterr(all="ignore")
-    second.Problem = Second if corrected else Base
+    second.Problem = Second if corrected else Plain
     try:
-        r = second.solve(MINE[name], "sst", **({} if corrected else dict(inertial=True)))
+        r = second.solve(MINE[name], "sst")
     except Exception as exc:                                   # noqa: BLE001 (a failure of the second code is a result)
         return f"raised {type(exc).__name__}"
     ok = r["converged"] and r["change"] < 2e-4
