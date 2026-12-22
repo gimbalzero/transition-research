@@ -226,5 +226,6 @@ Newton correction: inf). Any other error is passed on.
 a matrix has a non-finite entry, the earlier code left the outcome to SuperLU; other parts of the same run may have
 passed through such a matrix (they too printed overflow warnings) and their records were made without the guard.
 Tests: `tests/test_turbmom_b1d_rc.py`. Off-row identity against the launch commit:
-`validation/turbmom_b1d_rc_guard.py` and its log. The single part may be repeated only at a new hash the judge has
+`validation/turbmom_b1d_rc_guard.py` and its log (six stand-in runs identical; the guard fired in none of them, so its
+firing path is tested by the unit tests only). The single part may be repeated only at a new hash the judge has
 cleared, with the first event kept in the run list.
