@@ -131,3 +131,33 @@ MAY CLAIM: the page's equations are reproduced by three discretisations on the c
 MAY NOT CLAIM: that any status or "converged" at f2cdfdf1 is verified.
 
 NOT CHECKED: no committed log was replayed; `test_b1d_ke.py` was not run. My own solver did not cover supersonic, sink, rotating pipe, curved channel, jets or wakes. My solver and outputs are not committed. No row was solved.
+
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D side columns, matrix guard and residuals  commit=723cddba
+
+VERDICT: FROZEN WITH LIMITS. **Both parts may be repeated once at 723cddba. The other parts stay at 214ddad.**
+
+**1. Guard**
+- **decides:** It does what SPEC section 4 asks. A numerical breakdown is a failed iteration on that grid, and the doubling goes on. Memory and other errors still end the run.
+- **limits:** "Bit-identical" holds only where no matrix has a non-finite entry.
+  - In my test SuperLU raised "exactly singular" on a NaN, but returned a finite answer on an infinite entry. So 214ddad could step through such a matrix, and its Newton-correction check could look small.
+  - The guard did not fire in the six logged runs or in my off-row SST-VRC solves. Only the unit tests (9 pass) exercise it.
+  - Label the other parts "solved without the guard".
+- **limits:** Section 10 covers part 005 only and speaks of "the single part". Part 013 must be added before its repeat.
+- Repeat each part whole, keep the failed events, and print the outcome whatever it is.
+
+**2. Residuals**
+- **decides:** No sign of false convergence. The 15 are round-off swirl: |w| is at most 2e-21 of |u|, and the other unknowns are solved to 2.3e-9. The logged FAIL rightly stays.
+- For SST-VRC on the rotating channel nothing was checked, because nothing converged.
+
+**What the table may say of such rows**
+- "Not converged to 3200 intervals; SPEC's 25600 not tried", with no value or error.
+- It may add: "off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction".
+- Not "fail", not SPEC's "unconverged", and not "no solution exists".
+
+**Late commit (540d7061):** `minor`. It changes only the control, not the criterion or the SST-VRC solves. The page discloses it, but the order rests on the helper's word.
+
+NOT CHECKED: the two failed parts, any record, and replays of the logs. Neither off-row case I tried reproduced the breakdown.
+
