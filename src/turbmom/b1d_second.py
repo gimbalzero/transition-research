@@ -121,7 +121,7 @@ def graded(length, y0, n):
 
 # --------------------------------------------------------------------------- problem definition
 class Problem:
-    def __init__(self, case, model, inertial=False, const_mu=False, rough=True, kap_inf=2.25e-7):
+    def __init__(self, case, model, inertial=False, const_mu=False, rough=True, kap_inf=2.25e-7, start_mult=1.0):
         c = dict(case)
         self.c, self.model = c, model
         fl = self.flow = c["flow"]
@@ -141,6 +141,7 @@ class Problem:
         self.ubc = {0: 0.0}  # end index 0/1 -> velocity
         self.glob = {}
         self.kap_inf = kap_inf
+        self.start_mult = start_mult            # factor on the starting turbulence (k, nu~)
         ut = c["utau"]
         self.ut0 = ut
         self.L = 1.0
@@ -763,7 +764,7 @@ class System:
         if "th" in v:
             v["th"][:] = 1.0
         if "nt" in v:
-            v["nt"][:] = nut * np.clip(d * ut / nu / 5, 0, 1)
+            v["nt"][:] = p.start_mult * nut * np.clip(d * ut / nu / 5, 0, 1)
         if "k" in v:
             k = ut ** 2 / 0.3 * np.minimum(1, (d * ut / nu / 15) ** 2)
             om = np.sqrt((6 * nu / (p.beta_w * dd ** 2)) ** 2 + (ut / (0.3 * np.minimum(0.41 * dd, 0.09 * L))) ** 2)
@@ -771,7 +772,7 @@ class System:
                 blend = np.clip((1.5 * p.c["delta"] - d) / (0.7 * p.c["delta"]), 0, 1)
                 k = np.maximum(k * blend, p.kap_inf)
                 om = om * blend + 10 * (1 - blend)
-            v["k"][:] = k
+            v["k"][:] = k if p.sink else p.start_mult * k
             s, _ = p.sfun(y, g.get("ee"))
             s = np.maximum(s, 1e-3 * nu / ut)
             v["q"][:] = np.log(om * s ** 2)
@@ -1140,7 +1141,14 @@ def solve(case, model, inertial=False, const_mu=False, P=None, levels=None, tol=
         mr = max(rs[3], rr[3])
         hist = rr[6]
     else:
-        out, ch, ok, mr, S, U, hist = refine(case, model, levels, P, tol, verbose, pkw)
+        # Where the models' limiters switch, a coarse mesh can hold more than one discrete state, and which one Newton
+        # reaches from a start can turn on the last digit of the machine's arithmetic.  A start that does not settle
+        # (converged, and the last refinement changing less than 2e-4) is followed by the next of a fixed list.  The
+        # choice uses the second code's own settling only, never the first code's value.
+        for mult in (1.0, 10.0, 0.1):
+            out, ch, ok, mr, S, U, hist = refine(case, model, levels, P, tol, verbose, dict(pkw, start_mult=mult))
+            if (ok and ch < 2e-4) or model == "lam":
+                break
     res = dict(out)
     res.update(max_mut_ratio=mr, converged=bool(ok), change=float(ch),
                elements=int(hist[-1][0]))
