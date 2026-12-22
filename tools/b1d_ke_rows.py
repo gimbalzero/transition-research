@@ -46,6 +46,20 @@ OWN_WALL, OWN_TOOL = "src/turbmom/b1d_ke.py", "tools/b1d_ke_rows.py"
 R_FLOWS = ("pipe", "annulus", "rotating_pipe", "curved_channel", "compressible_pipe")     # solved in r
 # families not solved, and why (printed by the reader).  F4: coordinator, 2026-12-22, until verification is judged
 NOT_SOLVED = {"F4": "not run: not verified", "F5": "cannot run", "F7": "not run: not part of this launch"}
+# Friction velocity of EACH wall for the start (SPEC section 4 step 4), in the case's units, where the frozen row map
+# copies the scored wall's value to the other.  Order: the walls in the solver's order (first at x0).
+#  cp_cpqs (Uw = 1; FPG wall at x0): u_tau/Uw and tau_APG/tau_FPG, data/couette_poiseuille_cpqs/README_source.txt
+#  cp_flowrate, Corenflos intermediate (Uq = 1; moving wall at x0): u_tau in m/s of corenflos_cases.dat over
+#  Uq = Re_q nu / h = 5020 x 1.5e-5 / 0.0297 m/s
+UQ = 5020 * 1.5e-5 / 0.0297
+WALL_UTAU = {
+    ("cp_cpqs", 3000.0, 0.0044): [0.09379, 0.09379 * 1.23e-3**0.5],
+    ("cp_cpqs", 6000.0, 0.003824): [0.08762, 0.08762 * 3.37e-3**0.5],
+    ("cp_cpqs", 6000.0, 0.003944): [0.08868, 0.08868 * 1.51e-3**0.5],
+    ("cp_cpqs", 12000.0, 0.0032894): [0.08161, 0.08161 * 6.49e-3**0.5],
+    ("cp_cpqs", 12000.0, 0.0034514): [0.08313, 0.08313 * 1.62e-3**0.5],
+    ("cp_flowrate", 5020.0, 5940.0): [0.036 / UQ, 0.141 / UQ],
+}
 AMBIENT_FLOOR_TEST = 6                                            # reductions from which k outside is below the floor
 
 # off-row stand-ins: (family, flow as in the row files, case_inputs, {quantity group: (quantity, guess for the start)})
@@ -79,6 +93,11 @@ def the_rows(run_rows):
     return rows
 
 
+def wall_key(case):
+    second = {"cp_cpqs": ("Re", "P"), "cp_flowrate": ("Re_q", "Re_w")}.get(case["flow"])
+    return (case["flow"], *(float(case[k]) for k in second)) if second else None
+
+
 def cases(rows):
     """[(case with its starting guess, [rows])], grouped as the solver's row map groups them.  One record per row: a
     case holds every row with its inputs, and each gets its own."""
@@ -88,8 +107,12 @@ def cases(rows):
         if row["family"] not in NOT_SOLVED:
             case = rows_map.case_inputs(row)
             groups.setdefault(json.dumps(case, sort_keys=True), (case, []))[1].append(row)
-    return [(dict(case, **rows_map.start_guess(case, {rows_map.quantity_key(r): r["value_centre"] for r in group})),
-             group) for case, group in groups.values()]
+    out = []
+    for case, group in groups.values():
+        guess = rows_map.start_guess(case, {rows_map.quantity_key(r): r["value_centre"] for r in group})
+        own = WALL_UTAU.get(wall_key(case))
+        out.append((dict(case, **(dict(guess, utau=own) if own else guess)), group))
+    return out
 
 
 def parts(args):
@@ -132,18 +155,22 @@ def provenance():
 
 
 def tensor_values(b1d, ke, rows_map, case, group):
-    """{row_id: value or why not} with the tensor form of E: first start, SPEC's grid doubling.  Printed, never scored."""
+    """{row_id: {"label", "starts": [value or why not, for each start]}} with the tensor form of E.  Printed, never
+    scored."""
     ke.KEProblem.e_form = "tensor"
     try:
-        side = b1d.records(case, MODEL, 1.0, rows_map.limits(group))
+        sides = [b1d.records(case, MODEL, mult, rows_map.limits(group)) for mult in (1.0, 10.0)]
     finally:
         ke.KEProblem.e_form = "normal"
     out = {}
     for row in group:
-        start = side[rows_map.quantity_key(row)]["main"]
-        ok = start.get("iteration_converged") and "value_tight" in start
-        out[row["row_id"]] = dict(value=start["values"][1]) if ok else \
-            dict(failed="; ".join(start.get("attempts", [])) or "no accepted grid pair")
+        starts = []
+        for side in sides:
+            start = side[rows_map.quantity_key(row)]["main"]
+            ok = start.get("iteration_converged") and "value_tight" in start
+            starts.append(dict(value=start["values"][1]) if ok else
+                          dict(failed="; ".join(start.get("attempts", [])) or "no accepted grid pair"))
+        out[row["row_id"]] = dict(label="E from all second derivatives (tensor form): never scored", starts=starts)
     return out
 
 
@@ -164,6 +191,7 @@ def floor_test(b1d, ke, case, level, n):
 
 def solve_wall(case, group, saved=None):
     b1d, rows_map, ke = R.load(ROOT, "b1d"), R.load(ROOT, "b1d_rows_map"), R.load(ROOT, "b1d_ke")
+    ke.RESIDUALS.clear()
     plain = b1d.solve                    # the saved solves are keyed without the form of E or the floor: not for those
     if saved is not None:
         R.save_solves(b1d, saved)
@@ -192,6 +220,13 @@ def solve_wall(case, group, saved=None):
         if missing:
             raise RuntimeError(f"{rid}: the solver gave no {missing}; no record is written")
     b1d.solve = plain
+    residual = {}
+    for n, value in ke.RESIDUALS:                                   # accepted grids, check solves and finer grids
+        if value <= ke.RES_LIMIT:
+            residual[str(n)] = max(value, residual.get(str(n), 0.0))
+    for rec in out.values():
+        rec["scaled_residual"] = dict(limit=ke.RES_LIMIT, largest_accepted_by_grid=residual,
+                                      refused=sum(value > ke.RES_LIMIT for _, value in ke.RESIDUALS))
     if case["flow"] in R_FLOWS:
         for rid, value in tensor_values(b1d, ke, rows_map, case, group).items():
             out[rid]["e_tensor"] = value
@@ -226,6 +261,7 @@ def _solve_and_record(args, index, rows, ids, lists):
     events = read_runs(lists)
     mine, path = out_id(args.out), part_path(args.out, index)
     if path.exists():
+        check_sources(path)
         return
     before = [e for e in events if e["event"] == "written" and set(e["rows"]) & set(ids)]
     if before and not (args.repeat_of in {e["out"] for e in before} and args.reason and args.reason.strip()):
@@ -260,6 +296,14 @@ def _solve_and_record(args, index, rows, ids, lists):
     R.append_run(lists, dict(event, event="written", time=R.now(),
                              record_sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
     R.shutil.rmtree(saved, ignore_errors=True)
+
+
+def check_sources(path):
+    """a record is skipped only if it was made by the sources and tool of this checkout."""
+    made = json.loads(path.read_text(encoding="utf-8"))["provenance"]
+    now = provenance()
+    if made["source_sha256"] != now["source_sha256"] or made["tool_sha256"] != now["tool_sha256"]:
+        raise SystemExit(f"refused: {path} was made by other sources; use a new --out")
 
 
 def left(args):
@@ -300,6 +344,7 @@ def run_shard(args):
     failed = 0
     for index in todo:
         if part_path(args.out, index).exists():
+            check_sources(part_path(args.out, index))
             continue
         cmd = [sys.executable, str(Path(__file__).resolve()), "part", *common_args(args), "--index", str(index)]
         code = subprocess.run(cmd).returncode

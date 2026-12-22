@@ -60,8 +60,12 @@ FRONT = (
     "The E term of rows solved in r is read with the normal derivative (scored). The value with the tensor form of E is "
     "printed beside such rows and never scored; it lowers an annulus's inner C_f by up to 5.5 % (off-row).",
     "Strain alone enters this model, so the rotating flows do not depend on the frame: no inertial-frame value differs.",
-    "Calibration: what the model's authors fitted it on was not read; F8 and the low-Reynolds-number rows of F1 may not "
-    "be unseen tests of this column.",
+    "No rotation term: the model's equations hold none, so a rotating channel's two walls come out equal.",
+    "Calibration: unverified on every row. What the model's authors fitted it on was not read, and the 1974 paper "
+    "itself was not obtained; F8 and the low-Reynolds-number rows of F1 may not be unseen tests of this column.",
+    "Why F4 is held: the first code once called a state converged that was not a solution (baseline_ke.md section 13).",
+    "The second code's free mixing layer uses floors on k and eps that the model page does not state (235 quadrature "
+    "points); free shear is not part of this run.",
 )
 
 
@@ -200,8 +204,13 @@ def notes(record, diff):
     out += [f"failed solve: {x}" for x in record.get("failed_checks", [])]
     if "e_tensor" in record:
         e = record["e_tensor"]
-        out.append(f"tensor form of E, printed beside and never scored: {e['value']:.7g}" if "value" in e else
-                   f"tensor form of E: no value ({e['failed']})")
+        values = ", ".join(format(t["value"], ".7g") if "value" in t else f"no value ({t['failed']})"
+                           for t in e["starts"])
+        out.append(f"{e['label']}; starts 1 and 2: {values}")
+    if "scaled_residual" in record:
+        r = record["scaled_residual"]
+        grids = ", ".join(f"{n}: {v:.1e}" for n, v in sorted(r["largest_accepted_by_grid"].items(), key=lambda x: int(x[0])))
+        out.append(f"largest scaled residual by grid (limit {r['limit']:g}; {r['refused']} solves refused): {grids}")
     if "gap_mean" in record:
         out.append(f"plain gap mean, printed beside and never scored: {record['gap_mean']:.7g}")
     if "gap_mean_failed" in record:

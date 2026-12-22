@@ -26,7 +26,7 @@ NAMES = dict(channel=["Ub_plus"], pipe=["Ub_plus", "lambda"], open_channel=["Ub_
              compressible_channel=["Cf"], compressible_pipe=["Cf"], sink=["Re_theta", "H"])
 CKPT = ROOT / "out" / "b1d_ke_status"
 LIMIT = 2e-4
-SECONDS = 1200                     # per case; one that does not finish is printed as such, never dropped
+SECONDS = 600                     # per case; one that does not finish is printed as such, never dropped
 
 
 def job(name):

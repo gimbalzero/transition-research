@@ -1,4 +1,4 @@
-Launder-Sharma, two codes on the verification cases [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:784bd6d980ac70d6; src/turbmom/b1d_ke_second.py sha256:c4aec41db0ce1c6c; src/turbmom/b1d_second.py sha256:3458d9c868e80f05]
+Launder-Sharma, two codes on the verification cases [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:35d4c7e3be909a8e; src/turbmom/b1d_ke_second.py sha256:c4aec41db0ce1c6c; src/turbmom/b1d_second.py sha256:3458d9c868e80f05]
 channel                  Ub_plus         first 20.15441  second 20.15463  difference +0.0011 %  PASS
 pipe                     Ub_plus         first 20.609  second 20.60923  difference +0.0011 %  PASS
 pipe                     lambda          first 0.01883546  second 0.01883503  difference -0.0023 %  PASS

@@ -139,14 +139,17 @@ access to them. Nothing above was chosen by a result: no solve of this model had
 ## 10. Numerical choices made while solving (added after sections 1-9 were committed)
 
 None was chosen by distance from a target; no scored row has been solved. Code: `src/turbmom/b1d_ke.py`,
-`b1d_ke_free.py`. The frozen solver files are not edited.
+`b1d_ke_free.py`. The frozen solver files are not edited. The wall code's choices as of the second correction (section 13):
 
 | Choice | Why | Effect |
 |---|---|---|
-| `mu_t = 0` imposed at wall nodes | it is exactly zero there; without it a difference quotient in the wall's `k` (at `eps = 0`) enters the Jacobian as an enormous `mu_t` | none on a solution |
-| Jacobian by central differences (frozen iteration: one-sided) | `E` goes as `u''^2` and the system is ill-conditioned: with one-sided quotients Newton left a good state and diverged on 400 intervals | path only |
-| sink flow: steps of `k`, `eps` in that Jacobian relative to each node's value | both fall by many decades in the free stream | path only |
-| sink flow: own time march (all unknowns together, real time derivative) | the frozen march, which splits momentum from turbulence and leaves positive sources explicit, did not reach a solution | path only |
+| **Stop test: a residual condition as well as a small change.** Each equation at each node: `abs(residual) / (sum of the sizes of its own terms)`, a diffusion term counting with its two face fluxes; floor 1e-6 of the equation's largest scale; a boundary row against its field's maximum; no Jacobian. **Limit 1e-4**, on every solve: accepted grids, check solves, finer grids | a small change passed with a residual of order one (section 13). Genuine solutions measure 1e-12 to 1e-7, the two stored false states 0.99 | a solve over the limit is a failed solve |
+| Jacobian by central differences with the steps of `k` and `eps` 1e-7 of the node's own value (all flows); a value below 1e-40 of the field's scale (a wall `eps` can be 1e-317) takes 1e-9 of that scale | next to a wall they run far below the field's maximum; a step scaled with the maximum straddles zero in `eps^2/k` | path only |
+| **Held-row correction**: its own central-difference Jacobian, steps 1e-5 of the node's value (1e-6 for the mean fields), not the solver's | SPEC section 12; the solver's Jacobian cannot check itself | rejects both stored false states (1.9 and 4e11 against 1e-5) |
+| time march on all unknowns together, real time derivative, in place of the frozen split march (all flows); where it fails, the state is restored and the frozen split march runs, with the same residual condition | the split march did not reach a solution on the sink and transpired flows and passed through states that are not solutions; the coupled march stalls on some starts (channel Re_tau 200 and 4000, start x10) where the split one arrives | path only |
+| a solution carried to a finer grid: cubic spline for `u`, `w`, temperature; `sqrt(k)` and `eps` linear | linear `u` gives a sawtooth `u''`, which `E` turns into a residual of order one | path only |
+| `mu_t = 0` imposed at wall nodes | it is exactly zero there | none on a solution |
+| start of two-wall flows from each wall's own friction velocity; where the frozen row map copies the scored wall's value (CPQS, Corenflos intermediate) the runner takes the source's value for the other wall | SPEC section 4 step 4 | path only |
 | sink flow: `omega = eps/(Cmu k)` decays to `b1d.SINK_OMEGA_FLOOR` (1e-7 U_e/L), not to zero: `eps` equation `- 4 f eps + 2 f Cmu k floor` | SPEC section 4's floor, written for `eps` | changes the equations; size in `validation/turbmom_b1d_ke_sinkfloor.log` |
 | sink flow: `k` decays to 1e-12 U_e^2: `k` equation `- 2 f (k - 1e-12)` | without it `k` and `eps` run to zero together and no relative change settles. **New for this model** | changes the equations; size in the same log |
 
@@ -180,7 +183,7 @@ reference models only; `tools/b1d_ke_answers.py` reads these records (section 14
 | manufactured solutions, wall equations | 49 entries at order 2.00 | `turbmom_b1d_ke_mms.log` |
 | manufactured solutions, free shear (jets, wakes, mixing) | 20 entries at order 2.0 | `turbmom_b1d_ke_free_mms.log` |
 | published channel, Re_tau 300 | +0.04 % | `turbmom_b1d_ke_published.log` |
-| SPEC section 4 on 36 off-row wall cases | 35 turbulent from both starts; `injection_x` (V/U_m 0.008) not finished in 1200 s | `turbmom_b1d_ke_status.log` |
+| SPEC section 4 on 36 off-row wall cases | 35 turbulent from both starts; `injection_x` (V/U_m 0.008) not finished in 600 s (no solution in either code) | `turbmom_b1d_ke_status.log` |
 | second code (spectral elements, another session, from the pages) | 34 cases within 0.006 %; `injection_x` not compared (not finished) | `turbmom_b1d_ke_compare.log`, `turbmom_b1d_ke_second.log` |
 | sink: accepted ambient level | 1 on all three sink cases, so the floor test at six or more reductions does not arise | `turbmom_b1d_ke_sinkfloor.log` |
 | free mixing layer r = 0.3 | both codes settle from both starts: S 0.070757 and 0.070763 (+0.008 %). The second code holds floors on k and eps in the free stream that the pages do not state | `turbmom_b1d_ke_free_status.log`, `turbmom_b1d_ke_second_free.log` |
@@ -188,29 +191,26 @@ reference models only; `tools/b1d_ke_answers.py` reads these records (section 14
 **F4 (injection and suction): held back** (coordinator, 2026-12-22; `NOT_SOLVED` in the runner) until the judge has
 seen the cause and the fix below. The rows read "not run: not verified".
 
-## 13. The transpiration failure: cause and fix (2026-12-22)
+## 13. False convergence: cause and fix (2026-12-22)
 
-At 9a4de317 the first code did not converge with the grid off-row at Re_m 5000, V/U_m 0.0035 (C_f blown 0.003602,
-0.003534, 0.003430, 0.003373 on 200 to 1600 intervals from one start; the other failed). Laminar injection flow was
-exact in both codes, so momentum convection, wall stress and the flow-rate constraint were not the cause.
+Found on transpired flow (off-row Re_m 5000, V/U_m 0.0035: the first code drifted with the grid) and, independently by
+the judge, on Couette-Poiseuille (off-row Re 4500, P 0.0041: 398.783 from one start, 397.755 the right value, both
+called converged). **Cause:** next to a wall `k` runs far below the finite-difference step of the Jacobian, which was
+scaled with the field's maximum; the quotient straddled `k = 0` in `eps^2/k`, Newton and the march could not move that
+node, "the change is small" passed, and the held-row correction, built on the same Jacobian, agreed (2e-9 to 9e-9).
+A first repair for transpired flows only (commit e26933ff) left the other flows exposed and is replaced by section 10:
+the residual condition, node-relative steps and an independent held correction, on every flow.
 
-**Cause: false convergence, not the scheme.** Next to the blown wall `k` is as small as 6e-13, smaller than the step of
-the finite-difference Jacobian (about 1e-12, scaled with the field's maximum). The quotient then straddled `k = 0` in
-`eps^2/k`, so the first node's Jacobian entries were meaningless, Newton and the march could not move that node, and "the
-change is small" passed with a residual of 5e-2 in the `eps` equation there. The held-row correction uses the same
-Jacobian and did not see it (9e-9).
+**What moved: no value.** For every flow of the comparison table (all verification cases of section 12 that finished),
+the finest-grid and scored values agree with those of f2cdfdf1 to all printed digits (status logs of the two commits).
 
-**Fix, for transpired flows only** (`V != 0`): the step of `k` and `eps` is at most 1e-4 of the node's value, and the
-march takes all unknowns together (as for the sink flow; the split march then no longer reached a solution). Capping
-the step in every flow was tried and lost the quotient in round-off (the smooth channel no longer finished). Every other
-flow runs the code it ran before: the status and comparison tables are unchanged.
+**The old solutions under the new measure** (`validation/turbmom_b1d_ke_old_states.log`: the f2cdfdf1 code, both starts,
+200 to 3200 intervals). On every flow the largest scaled residual is at most 1.7e-7, except two off-row extremes:
+`cp_cpqs_x` had one false state (1.0, at 400 intervals, start x10) and `injection_x` two states at 200 intervals, both
+false (0.57). So the old code also accepted false states off-row on Couette-Poiseuille; none reached a printed value.
 
-After the fix both starts give 0.003737, 0.003534, 0.003469, 0.003451 on 200 to 1600 intervals (second order; the
-second code gives 0.0034449), with residuals below 1e-9 (`turbmom_b1d_ke_transpiration.log`). `injection_x`
-(V/U_m 0.008) still does not finish.
-
-**What this shows about the diagnostic.** The held-row correction is blind to an error of the Jacobian itself. On every
-other off-row case the two codes agree, which is the check that would show it.
+The two stored false states are in `tests/b1d_ke_false_states/` and both guards reject them (`tests/test_b1d_ke.py`).
+Couette-Poiseuille off-row from each wall's own value, both starts, to 3200 intervals: `turbmom_b1d_ke_walls.log`.
 
 ## 14. Launch tools
 

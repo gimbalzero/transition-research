@@ -51,3 +51,21 @@ def test_momentum_without_eddy_viscosity_is_the_frozen_laminar_one():
         a, b = lam.residual(mean, dict(g)), ke.residual(fields, dict(g))
         for j, name in enumerate(lam.names):
             assert np.array_equal(a[:, j], b[:, ke.names.index(name)]), (case["flow"], name)
+
+
+# Two states that the code at f2cdfdf1 called converged and that are not solutions (baseline_ke.md section 13): the
+# transpired channel and a Couette-Poiseuille flow, both off the rows, on 800 intervals.
+FALSE_STATES = dict(
+    transpiration=dict(flow="injection", Re_m=5000, v_over_Um=0.0035, utau=0.06),
+    cpqs=dict(flow="cp_cpqs", Re=4500, P=0.0041, utau=[0.09, 0.003]))
+
+
+@pytest.mark.parametrize("name", sorted(FALSE_STATES))
+def test_stored_false_state_is_rejected_by_both_guards(name):
+    stored = np.load(Path(__file__).parent / "b1d_ke_false_states" / f"{name}.npz")
+    P = b1d.Problem(b1d.setup(FALSE_STATES[name]), "ke", int(stored["n"]))
+    F = {v: stored[v] for v in P.names}
+    g = {} if np.isnan(stored["G"][0]) else {"G": float(stored["G"][0])}
+    with np.errstate(all="ignore"):
+        assert P.scaled_residual(F, g) > b1d_ke.RES_LIMIT                       # the stop test
+        assert b1d.newton_correction(b1d.Solution(P, F, g, True, 0, 1e-7)) > b1d.HELD     # the held-row check
