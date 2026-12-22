@@ -69,6 +69,16 @@ off-row cases in place of the frozen rows crashed, the next command did not depe
 4. The sink hold misses a record whose H is accepted and whose Re_θ never is: read by hand, above.
 5. The permission does not tell wall from free-shear rows: the commands say `--wall-only`.
 
+## To state with the scores (judge on the first 22 of 25 wall logs)
+
+From [b1d_wall_logs_part1.md](../judge/b1d_wall_logs_part1.md); the last three logs (compare, f5t, curved channel) are still to be read.
+
+- Rough pipe, k-ω: the sweep did not compare 5 of its 11 cases, those around the r/k 15 row, because the second code had not settled
+  there. The judge's finer solves at r/k 14.6, 16.3 and 18 agree within 0.02%; a committed log is asked for.
+- Annulus, radius ratio 0.99: just outside the sweep (it ends at 0.98). The judge's solves at 0.985 and 0.995 agree within 0.034%
+  (S-A, k-ω; SST not tried).
+- Rotating flows: the sweep has one rotation rate per flow, and the scored frame gives identical answers at every rate tried.
+
 ## Kept for the audit
 
 All records, both run lists, the shard logs, `answers.json` with its notes and blind file, `scores.md`, the rulings, the two
