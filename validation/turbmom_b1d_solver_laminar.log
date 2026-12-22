@@ -1,4 +1,4 @@
-B1D laminar exact solutions, n = 400; err in units of 1e-4 (pass <= 1.000) [solver src/turbmom/b1d.py sha256:4f429646fa9eff23a093a32fc33d6767c8e31ec85d03b92d8fde70715b024a79; src/turbmom/b1d_rows_map.py sha256:a5bf259443b6f40ae47252361f6a78614025a6d715de8abb82ad2e39c2f30476]
+B1D laminar exact solutions, n = 400; err in units of 1e-4 (pass <= 1.000) [solver src/turbmom/b1d.py sha256:9ff85780cf7c29dc862e92b0c1911e575482eabf65d502092e27a5e9ad1e2df9; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2]
 channel                            Ub_plus         exact       233.333 computed       233.332 err    0.049 PASS
 pipe                               Ub_plus         exact       86.6025 computed       86.6022 err    0.043 PASS
 pipe                               lambda          exact    0.00106667 computed    0.00106668 err    0.085 PASS
