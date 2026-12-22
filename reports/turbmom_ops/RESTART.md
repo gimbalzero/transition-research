@@ -1,23 +1,25 @@
 # turbmom: where the work stands
 
 One page, rewritten when the state changes. Dated history: [RESTART_history.md](RESTART_history.md).
-Last rewritten 2026-12-21.
+Last rewritten 2026-12-22.
 
 ## Now: finish 1-D
 
 - **Benchmark definition: complete.** 119 scored rows are FROZEN WITH LIMITS (108 wall-bounded, 5 free shear, 6
   transitional roughness): [b1d/SPEC.md](b1d/SPEC.md), judge reports `judge/b1d_spec_draft4_gate.md` and
   `judge/b1d_f7_f5t_gate.md`. No model has been scored on it.
-- **1-D solver: being built and verified** on `claude/b1d-solver-1d` (S-A, k-ω 2006, SST; SPEC section 8). Its
-  tolerances were committed before its first run. Wall-bounded flows and transitional roughness: at the judge's audit
-  (d9f8042). Free shear: `claude/b1d-solver-free`, not verified.
+- **1-D solver: sent back by the judge at d9f8042** ([report](judge/b1d_solver_wall_gate1.md)): the equations are right,
+  but k-ω can fall to a false laminar answer in the solver's warm-up, the rough-channel status looks at one of two solves,
+  and SST fails on the roughest pipes. Being fixed on `claude/b1d-solver-1d`, with a sweep committed first. Free shear:
+  `claude/b1d-solver-free`, not verified, same shared code.
 - **Scoring script: FROZEN WITH LIMITS** (4979057, [b1d/scoring.md](b1d/scoring.md)). The solver does not yet write its
   answers format; that adapter comes after the audit.
 - **Everything else is paused** by the owner.
 
 ## Next, in order
 
-1. The judge audits the solver; then the adapter from solver to scoring script.
+1. The solver fix and its sweep; the judge again, with the five solver details added to SPEC section 4 on 2026-12-22;
+   then the adapter from solver to scoring script.
 2. S-A, k-ω 2006 and SST are scored on B1D.
 3. **On the owner's go:** our frozen rule (`principle-c1`). First it needs its own edge and start statement for free
    shear, and one calibration-label standard for all rows.

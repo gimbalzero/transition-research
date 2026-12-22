@@ -2,7 +2,7 @@
 
 **Status: all 119 scored rows are FROZEN WITH LIMITS, 2026-12-21**: 108 wall-bounded rows
 (`../judge/b1d_spec_draft4_gate.md`), 5 free-shear rows and 6 transitional-roughness rows
-(`../judge/b1d_f7_f5t_gate.md`; one input corrected and four wordings settled after the freeze, section 12). The limits are in section 13. No model has been scored.
+(`../judge/b1d_f7_f5t_gate.md`; one input corrected and four wordings and five solver details settled after the freeze, section 12). The limits are in section 13. No model has been scored.
 
 This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
 to run it, and no 2-D or 3-D result can change a score in it. It governs; `../benchmark_1d_design.md` keeps
@@ -66,6 +66,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
    speed).
 2. Solve on n and 2n intervals. They must agree within min(0.1%, w/5), or min(0.1% of |centre|, w/5) for absolute bands.
    If they do not, keep doubling. The finest grid is 25600 intervals, and the starting grid must reach it by doubling.
+   An iteration that fails on a coarser grid does not end the sequence: keep doubling up to the finest grid.
 3. The finest value is the score. A tenfold tighter iteration tolerance must change it by less than a tenth of that
    limit.
 
@@ -95,9 +96,10 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   ω cannot be self-similar there, because the model makes both decay while similarity needs them to grow. For k-ω and SST
   the ambient values are therefore taken to zero, not to the values of design section 6: the solve is repeated with
   k outside the layer reduced tenfold each time and ω outside held at 10 U_e/L (L is the distance to the sink), so
-  that μ_t/μ outside falls with k. This is repeated until Re_θ and H stop changing within the limit of step 2. If they do
+  that μ_t/μ outside falls with k. Inside the domain ω does not fall below 10⁻⁷ U_e/L, a numerical floor. This is repeated until Re_θ and H stop changing within the limit of step 2. If they do
   not settle within eight reductions, the row is "cannot run". The domain ends at three times the thickness at which
-  U = 0.99 U_e, and doubling it must change nothing beyond the same limit. S-A keeps ν̃ = 3ν, which is self-similar.
+  U = 0.99 U_e, and doubling it must change nothing beyond the same limit; the doubled domain is
+  started from the solution on the first one. S-A keeps ν̃ = 3ν, which is self-similar.
 - **Free shear.** The similarity equations and the definition of S for each flow are in `rows_f7_f5t.md`, sections 2 and 4.
   There is no molecular viscosity and no ambient turbulence.
   1. *Scales,* from the current solution. U_s: axis excess (jets), centre deficit (wakes), U1 − U2 (mixing). L: the
@@ -137,7 +139,9 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   uniform force per unit volume (the source's total stress is linear in y). For both flows, with h the half-height or the
   pipe radius: Re_b = 2ρ_b u_b h/μ_w, C_f = 2τ_w/(ρ_b u_b²), M_b = u_b/c_w, ρ_b and u_b being the bulk density and the
   mass-weighted bulk velocity. Models: Pr_t = 0.90; k and ω (or ε) equations in conservative
-  variable-density form; S-A with the local ν = μ/ρ; no compressibility corrections.
+  variable-density form; S-A with the local ν = μ/ρ; no compressibility corrections. The S-A equation is the original one,
+  with no density in it, which the [NASA TMR](https://tmbwg.github.io/turbmodels/spalart.html) calls the standard form for
+  compressible flow. For k-ω and SST the energy equation has no diffusion of k, and the stress no 2/3 ρk term.
 - **Injection and suction.** Constant wall-normal velocity V, with V/U_m from the row's input (0.05 u_τ/U_m = 0.003443; the
   source's 0.0034 is the same number rounded). Turbulence wall values are the smooth-wall ones; Wilcox's
   mass-transfer ω condition is printed beside k-ω, not scored.
@@ -326,6 +330,7 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Injection and suction, 2 (input) | V/U_m 0.0034 | 0.003443 | the source's rounded number replaced by its own V/u_τ, Re_τ and Re_m |
 | Transitional roughness, grit at Re_τ 180, k⁺ 15 (input, after the freeze; owner's approval) | k_s/δ 0.145 | 0.0725 | the generator assumed k = δ/6 for every case; k⁺/Re_τ gives k = δ/12 here, and the old value contradicted the row's own k_s⁺ 13.05. Target and band unchanged. Judge: FROZEN WITH LIMITS (`../judge/b1d_f5t_grit180_amendment_gate.md`) |
 | Wording of section 4, 4 places (after the freeze, before any row was scored; owner's approval) | which start is scored, whether a status is per row or per case, what the ΔU⁺ limit covers, and what 25600 counts were open | first start, finest grid; per row; smooth, rough and difference, all eight rows; intervals, the finest grid | the scoring script's gate found that each could move a row (`../judge/b1d_scorer_gate1.md`, `b1d_scorer_gate2.md`). No centre, band or input changed. Two details came with it: the starting grid must reach 25600 by doubling, and the order of statuses when the smooth and rough solves fail differently (a label only: each counts as fail) |
+| Five solver details, section 4 (2026-12-22, after the freeze, before any row was scored; owner's approval) | not stated | original S-A form for supersonic flow; keep doubling after a failed coarse grid; no k diffusion or 2/3 ρk term in the supersonic mean-flow equations; ω floor 10⁻⁷ U_e/L in the sink flow; doubled sink domain started from the first | the judge's solver audit (`../judge/b1d_solver_wall_gate1.md`, finding 9). The density-weighted S-A form gives C_f 0.6 to 1.3% lower; the energy terms move it by 0.1% or less; a second code without the floor agrees within 0.01% in the cases tried (all off-row). No centre, band or input changed |
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.
