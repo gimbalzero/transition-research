@@ -42,6 +42,11 @@ def other(flow, model, level, start):
     return dict(status=status, why=why, S=res["S"] if status == "turbulent" else None, n=n)
 
 
+def quiet():
+    """LAPACK writes to file descriptor 1 when an attempt diverges; a worker prints nothing of its own."""
+    os.dup2(os.open(os.devnull, os.O_WRONLY), 1)
+
+
 def one(job):
     flow, model, level, start = job
     np.seterr(all="ignore")
@@ -62,7 +67,7 @@ def main():
     done = {} if fresh or not CACHE.exists() else json.loads(CACHE.read_text())
     jobs = [(f, m, j, s) for f in FLOWS for m in ("sa", "kw", "sst") for j in (3, 4) for s in (1, 2)]
     key = lambda j: "|".join(map(str, j))
-    with Pool(workers) as pool:
+    with Pool(workers, initializer=quiet) as pool:
         for job, res in pool.imap_unordered(one, [j for j in jobs if key(j) not in done]):
             done[key(job)] = res
             CACHE.write_text(json.dumps(done))

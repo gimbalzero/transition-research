@@ -24,6 +24,11 @@ CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_spec.cache.json"
 MODELS = ("sa", "kw", "sst")
 
 
+def quiet():
+    """LAPACK writes to file descriptor 1 when an attempt diverges; a worker prints nothing of its own."""
+    os.dup2(os.open(os.devnull, os.O_WRONLY), 1)
+
+
 def one_start(job):
     flow, model, mult = job
     np.seterr(all="ignore")
@@ -58,7 +63,7 @@ def main(argv):
     done = {} if fresh or not CACHE.exists() else json.loads(CACHE.read_text())
     jobs = [(f, m, mult) for f in rows for m in MODELS for mult in (1.0, 10.0)]
     todo = [j for j in jobs if "|".join(map(str, j)) not in done]
-    with Pool(workers) as pool:
+    with Pool(workers, initializer=quiet) as pool:
         for job, res in pool.imap_unordered(one_start, todo):
             done["|".join(map(str, job))] = res
             CACHE.write_text(json.dumps(done))

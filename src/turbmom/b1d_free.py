@@ -215,7 +215,7 @@ class Layer:
         return float(wts @ U["f"][j - 1:j + 2] - 0.5), j, wts
 
     # ---- Newton ---------------------------------------------------------------------------------------------------
-    def newton(self, U, g, edge, tol=1e-8, maxit=1500, cfl=1.0, freeze=(), source=None):
+    def newton(self, U, g, edge, tol=1e-8, maxit=1500, cfl=1.0, freeze=(), source=None, damp=False):
         n, nv = self.n, len(self.names)
         N = n * nv
         act = [i for i, v in enumerate(self.names) if v not in freeze]
@@ -285,6 +285,16 @@ class Layer:
             full = np.zeros(M)
             full[keep] = d
             dU = full[:N].reshape(n, nv)
+            theta = 1.0
+            if damp:        # no k, w or n~ changes by more than itself (plus 1 % of its maximum), f by no more than 0.05
+                for v in act:
+                    name = self.names[v]
+                    if name in ("k", "w", "nt"):
+                        size = U[name] + 0.01 * np.max(U[name])
+                        theta = min(theta, 1.0 / max(float(np.max(np.abs(dU[:, v]) / size)), 1e-30))
+                    elif name == "f":
+                        theta = min(theta, 0.05 / max(float(np.max(np.abs(dU[:, v]))), 1e-30))
+                dU, full = theta * dU, theta * full
             change = 0.0
             for v in act:
                 name = self.names[v]
@@ -300,7 +310,7 @@ class Layer:
                 change = max(change, abs(full[N]) / (abs(g["S"]) + 1e-12))
             if not np.isfinite(change):
                 return False, it
-            if change < tol and cfl >= 1e5:
+            if change < tol and cfl >= 1e5 and theta == 1.0:
                 return True, it + 1
             if change < 0.05:
                 cfl = min(cfl * 2, 1e12)
@@ -484,13 +494,15 @@ class FreeRun:
         if cold and self.model in ("kw", "sst"):
             layer.warm(U, g, edge)
         keep = {k: v.copy() for k, v in U.items()}, dict(g)
-        ok, _ = layer.newton(U, g, edge, tol=self.tol, cfl=1e3)
-        if not ok:
-            for k, v in keep[0].items():                  # the failed attempt may have left nonsense behind
-                U[k] = v.copy()
-            g.update(keep[1])
-            ok, _ = layer.newton(U, g, edge, tol=self.tol, cfl=0.3, maxit=4000)
-        return ok
+        for k, opts in enumerate((dict(cfl=1e3), dict(cfl=0.3, maxit=4000), dict(cfl=0.3, maxit=4000, damp=True))):
+            if k:                                         # a failed attempt may have left nonsense behind
+                for name, v in keep[0].items():
+                    U[name] = v.copy()
+                g.update(keep[1])
+            ok, _ = layer.newton(U, g, edge, tol=self.tol, **opts)
+            if ok:
+                return True
+        return False
 
     def S(self, layer, U, g):
         return g["S"] if layer.kind == "wake" else layer.measure(U)[0]
