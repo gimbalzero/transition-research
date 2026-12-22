@@ -137,7 +137,7 @@ Don't build L as version 2 on its own. It trades Couette rows for Couette-Poiseu
 
 | | n |
 |---|---|
-| Grid experiments; simulation (Briggs et al. 1996, search summary) | 1 to 1.5; 1.35 |
+| Grid experiments; simulation (Briggs et al. 1996, abstract; section 11) | 1 to 1.5; 1.35 |
 | k-ω 2006 | **1.34** |
 | standard k-ε | 2.49 |
 | SST away from walls | about 16: it hardly spreads at all |
@@ -156,7 +156,7 @@ Don't build L as version 2 on its own. It trades Couette rows for Couette-Poiseu
 | Supply by pressure | the pressure term isn't a gradient of anything local. Its size here: not found | none as a non-local term; models merge it with turbulent transport |
 | Two populations | arriving eddies are large and carry little stress; local ones are small and carry it. One energy and one length can't tell them apart | multi-scale models; one such form failed in this repository on the Couette core (backlog I19) |
 
-The first two matter only in the 8 sign-change rows, not at a stress-free wall. The last is my best guess for what all four rules share: they give arriving turbulence the same stress per energy as home-made turbulence. **It is a guess, not derived.**
+The first two matter only in the 8 sign-change rows, not at a stress-free wall. The last is my best guess for what all four rules share: they give arriving turbulence the same stress per energy as home-made turbulence. **It is a guess, not derived.** *(Tested in section 11 and withdrawn.)*
 
 **Where that leaves supply.** I have no law to offer that does more than the yardsticks. The next honest step isn't a law but a diagnosis: *which way* do the yardsticks miss, too much or too little friction on the driven wall and on the weak wall? That separates "too much supply" from "too little", and "wrong stress per energy" from both. It needs the scores, so it is
 the coordinator's to do. Odds that a one-scalar supply law passes most of the 15 rows: under 5%.
@@ -201,3 +201,32 @@ hold together isn't checked.*
 little there. That last point is a reason not to choose this class for these rows alone.
 
 *From memory:* the constants of all models except the elliptic one, and the form of the `k·l` equation.
+
+## 11. Stress carried by arriving turbulence: derived, and my guess in section 8 was wrong
+
+**From the stress equations with transport kept.** Pressure terms in the simplest form (return `C1`, rapid `C2`), `x = P/ε`, `a = -uv/k`, `b = vv/k`. Arriving turbulence makes up the share `1 - x` and carries `a_s`, `b_s`. The balances of `uv` and `vv` give ([arriving.py](v2_rival_scripts/arriving.py)):
+
+    C1 a² - a_s (1 - x) a - (1 - C2) b x = 0          C1 b = (2/3)(C1 - 1 + C2 x) + b_s (1 - x)
+
+| P/ε | arrives without stress | with home-made stress | with opposite stress | eddy viscosity, `a₁√x` |
+|---|---|---|---|---|
+| 0.75 | 0.30 | 0.32 | 0.28 | 0.29 |
+| 0.5 | 0.25 | 0.30 | 0.21 | 0.24 |
+| 0.25 | 0.18 | 0.26 | 0.12 | 0.17 |
+| 0.05 | 0.08 | 0.21 | 0.03 | 0.08 |
+
+(C1 = 1.8, C2 = 0.6, from memory; `a₁ = 0.34` at P = ε.)
+
+- **Withdrawn:** that the standard models give arriving turbulence the same stress per energy as home-made. They don't. A viscosity `k²/ε` or `k/ω` lowers it as `√(P/ε)`, within 6% of the stress equations when the arrivals carry no stress. (S-A has no energy to compare.)
+- **What the stress equations add is memory of the stress:** where there is no shear, `a = a_s/C1`, about 0.56 of what arrives, with its sign. This is the offset between zero stress and zero shear. An eddy viscosity gives zero there.
+- **Size:** it matters where production is under about half of the dissipation, so near the zeros only.
+- `vv/k` hardly changes (0.52 to 0.58): no new effect.
+- *Assumed:* the two pressure constants, local homogeneous pressure, and that supply of `uv` has a definite ratio to supply of `k`. In Stratford's layer that ratio is `a` itself, by similarity, so section 10 is unchanged.
+
+**So supply has two derived faults in the standard models, not three:** no stress memory (eddy viscosities; 8 rows), and no true square-root layer (all by section 10, if it survives the judge; 7 rows). I know of no form that cures both except stress transport with a `k·l`-type length.
+
+**The decay number, sources now opened.**
+- *Briggs et al. 1996, abstract read at the journal:* a forced simulation gives 1.35; two-equation models 1.25 to 2.5; grid experiments 1 (Hannoun et al. 1989) to 1.5 (Nokes 1988). My 1.34 for k-ω 2006 and 2.49 for k-ε fall inside their range for models.
+- *Eidelman et al. 2002, passage read:* they cite Hopfinger & Toly 1976 for energy falling as distance^-2 (n = 1), and give a length of about 0.12 times the distance.
+- *Matinpour et al. 2020, passages read:* the same law, with a warning that circulation in the box changes the decay.
+- **Status:** 1.35 is a *simulated* value at low Reynolds number (58 on the Taylor scale). 1 to 1.5 is *measured* by others and quoted by Briggs; I haven't opened those papers. The spread is real, so the condition should stay a range.
