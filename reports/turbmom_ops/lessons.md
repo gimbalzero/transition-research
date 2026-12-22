@@ -78,3 +78,5 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - A finding a helper must act on is sent with priority "next": ordinary messages wait for the end of its turn, once for 52 minutes.
 - `check_repo.py` doesn't run the tests, and each push cancels the CI run before it: four tests stayed broken on the session branch for hours, found by a helper.
   After a change to a file a test reads, records included, run that part of the tests before pushing.
+- An agent's clean-up with a wildcard deleted a folder of the coordinator (two public files, restored). Scratch space is shared: work in a directory made with
+  `mktemp -d`, delete that exact path only, never a pattern.
