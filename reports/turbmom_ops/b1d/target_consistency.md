@@ -1,8 +1,8 @@
 # Can the 1-D targets all be met at once?
 
 **No.** One scored case, the Corenflos Couette-type flow (2 rows), cannot be met together with the Couette rows.
-Corenflos' friction velocities also disagree with KKH and, for three rows, with their own source by more than the 1%
-limit. Superpipe and the pipe simulations miss narrowly. No target, limit or row was changed: that is the owner's
+Corenflos' friction velocities also disagree with KKH and, for four rows, with their own source by more than the 1%
+limit (stress balance: 3.9, 1.1, 5.6 and 2.4%). Superpipe and the pipe simulations miss narrowly. No target, limit or row was changed: that is the owner's
 decision. A draft of what could change: [amendment_draft_targets.md](amendment_draft_targets.md).
 
 Corrected after the [judge's audit](../judge/b1d_target_consistency_audit.md) (upheld with limits). Everything marked
@@ -24,7 +24,7 @@ g is the gap in units of the limits (above 1: the limits do not overlap).
 | Superpipe 6 with pipe DNS 6 (Re_tau 500 to 166 000) | one law, U_b+ | 1.13 to 1.24 | **contradictory, narrowly** |
 | Couette, 6 rows alone | one law, two listed forms | 1.11 to 1.81 | **contradictory by the rule; I read it as marginal**, see below |
 | Corenflos intermediate, fixed wall (139.6) | KKH carried to its flow rate and wall speed (149.4 to 149.6) | 4.7 | **contradictory** (after the audit; was "can't tell") |
-| Corenflos Poiseuille-type, fixed wall (143.55) | the same (153.2 to 153.6) | 4.6 | **contradictory** (after the audit) |
+| Corenflos Poiseuille-type, fixed wall (143.55) | the same (153.2 to 153.6) | 3.6 (KKH's limit there is CP2's 0.91%) | **contradictory** (after the audit) |
 | Corenflos Poiseuille-type, moving wall (82.17) | the same (77.2 to 79.9) | 0.5 | consistent, but KKH CP2's own limit there is 8.4% (after the audit) |
 | channel 5; pipe DNS 6; Superpipe 6; open channel 6, each alone | one law | 0.14 to 0.70 | consistent |
 | annulus ratio 0.99, both walls | channel rows' law | 0.65, 0.73 | consistent |
@@ -35,6 +35,13 @@ g is the gap in units of the limits (above 1: the limits do not overlap).
 | supersonic channel and pipe, 7 rows | incompressible rows through two transforms | 0.8 to 10 | can't tell, see below |
 | curvature to 0 | committed bridge (a straight case) does not exist; after the audit, least curved case (R 40.5), mean of walls, 0.00423 against channel law 0.00424 | - | can't tell by the criteria; the replaced bridge agrees |
 | KKH and Corenflos Poiseuille-type to Couette or channel; sink flow; transitional roughness; other free shear; rotation or annulus series among themselves | no bridge sharper than the difference | - | can't tell |
+
+## Second gate: a pair the check missed
+**Annulus, radius ratio 0.1.** Wang, Zhang & Zhao (2026) lie 5.6% (inner wall) and 5.2% (outer) above the row source
+(Orlandi et al. 2025) interpolated to that ratio and carried to its Reynolds number, against 1% limits: **contradictory**.
+The judge found it; it was not among the groups here. Checked: the quantity is C_f = 2 (Re_tau / Re_f)^2 with Re_f on the
+half gap, so R_b = 2 Re_f; the group and solver differ from the row source's. Wang gives Re_tau to three digits
+(about 0.5% on C_f) and has two Reynolds numbers at that ratio.
 
 ## Part A: Corenflos, the source against itself
 Value of each route over the tabulated u_tau, minus 1. Rows' limit: 1%. The stress balance is shown with its range over

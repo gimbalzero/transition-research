@@ -553,7 +553,8 @@ def kkh_comparison():
             r = R["cp_corenflos.Retau_%s.%s" % (wall, case)]
             v = np.array(c[wall])
             d = v / r["value_centre"] - 1
-            other = 0.005 if (wall == "fixed" and case == "poiseuille_type") or case == "intermediate_type" else 0.084
+            other = {("intermediate_type", "fixed"): 0.005, ("poiseuille_type", "fixed"): 0.0090894,
+                     ("poiseuille_type", "moving"): 0.0843078}[(case, wall)]
             tol = (0.01 + other) * r["value_centre"]
             g, u = abs(np.mean(v) - r["value_centre"]) / tol, 0.5 * (v.max() - v.min()) / tol
             print("    %-18s %-6s: row %.1f, KKH carried %.1f to %.1f (%+.1f%% to %+.1f%%) | gap %.1f, bridge %.1f | %s"
@@ -696,6 +697,78 @@ def other_after_audit():
           "C_f %.5f against the channel rows' law %s" % (mean, " / ".join("%.5f" % v for v in pred)))
 
 
+# ------------------------------------------------------------------ the general part b (second gate of the amendment)
+def span_test():
+    print("\n  span in every input, KKH against Corenflos: inputs (Re_w, Re_q) on the full gap")
+    pts = np.array([kkh_case(n)[:2] for n in KKH])
+    lo, hi = pts.min(0), pts.max(0)
+    print("    KKH cases %s; range Re_w %.0f-%.0f, Re_q %.0f-%.0f"
+          % (", ".join("(%.0f, %.0f)" % tuple(v) for v in pts), lo[0], hi[0], lo[1], hi[1]))
+    A = np.c_[np.ones(3), np.log(pts)]
+    for case in ("poiseuille_type", "intermediate_type", "couette_type"):
+        q_ = np.array(CASES[case][1::-1])                                   # (Re_w, Re_q)
+        box = bool(np.all((q_ >= lo) & (q_ <= hi)))
+        bary = np.linalg.solve(np.c_[np.ones(3), np.log(pts)].T, np.r_[1.0, np.log(q_)])
+        line = "    %-18s (%.0f, %.0f): inside each range separately %s; inside the hull %s (weights %s)" % (
+            case, q_[0], q_[1], box, bool(np.all(bary >= -1e-9)), ", ".join("%+.1f" % b for b in bary))
+        if box:
+            for wall, i in (("fixed", 0), ("moving", 1)):
+                c = np.linalg.solve(A, np.log([KKH[n][i] for n in KKH]))
+                v = float(c @ np.r_[1.0, np.log(q_)])
+                line += "; plane through the three, %s %s" % (wall, "%.1f" % np.exp(v) if v < 9 else "above 8000 (no sense)")
+        print(line)
+
+
+def annulus_pair():
+    print("\n  the annulus pair at radius ratio 0.1: Wang et al. against the row source")
+    w = {}
+    for line in open(os.path.join(DATA, "annulus_wang2026", "wang2026_cases.dat")):
+        s = line.split()
+        if s and not line.startswith("#"):
+            w[s[0]] = [float(x) for x in s[1:6]]
+    a = np.array(numbers(os.path.join(DATA, "annulus_dns", "orlandi2025_axial.dat"), 5))
+    lx = np.log(a[:, 1])
+    rb = float(np.interp(np.log(0.1), lx, a[:, 2]))
+    for col, wcol, name in ((3, 3, "inner"), (4, 4, "outer")):
+        lo_, hi_ = w["3-6"], w["7"]
+        cf = lambda c: 2 * (c[wcol] / c[2])**2
+        n = np.log(cf(hi_) / cf(lo_)) / np.log(hi_[2] / lo_[2])
+        carried_w = cf(lo_) * (rb / (2 * lo_[2]))**n
+        line = float(np.interp(np.log(0.1), lx, a[:, col]))
+        near = np.argsort(np.abs(lx - np.log(0.1)))[:3]
+        quad = float(np.polyval(np.polyfit(lx[near], a[near, col], 2), np.log(0.1)))
+        print("    %-5s wall, R_b %.0f: Wang %.5f (C_f ~ R_b^%.3f) against row source %.5f / %.5f: %+.1f%% / %+.1f%%"
+              % (name, rb, carried_w, n, line, quad, 100 * (carried_w / line - 1), 100 * (carried_w / quad - 1)))
+    print("    how good is an interpolation across Wang's spacing? The row source's own C_f at its alpha 0.111 and 0.5, "
+          "interpolated to 0.2:")
+    for col, name in ((3, "inner"), (4, "outer")):
+        i, j = [int(np.argmin(np.abs(a[:, 1] - v))) for v in (0.111, 0.5)]
+        k = int(np.argmin(np.abs(a[:, 1] - 0.2)))
+        for label, x in (("in alpha", a[:, 1]), ("in ln alpha", lx)):
+            v = a[i, col] + (a[j, col] - a[i, col]) * (x[k] - x[i]) / (x[j] - x[i])
+            print("      %-5s wall, %-11s: %+.1f%% from the source's own value" % (name, label, 100 * (v / a[k, col] - 1)))
+
+
+def with_proposed_limits(res):
+    table_ = json.load(open(os.path.join(ROOT, "reports", "turbmom_ops", "b1d", "amendment_bands_draft.json")))
+    set_aside = []
+    for e in table_:
+        if e["new"] is None:
+            set_aside.append(e["row_id"])
+        else:
+            R[e["row_id"]]["w"] = e["new"]
+    print("\n========== every pair again with the proposed limits (amendment_bands_draft.json); set aside: %s ==========" %
+          ", ".join(set_aside))
+    part_b()
+    print("\n  KKH carried against Corenflos with the proposed limits (gap; above 1: still contradictory)")
+    for case, wall in (("intermediate_type", "fixed"), ("poiseuille_type", "fixed"), ("poiseuille_type", "moving")):
+        c = R["cp_corenflos.Retau_%s.%s" % (wall, case)]
+        k = R["cp_kkh.Retau_%s.%s" % (wall, "CP3" if case == "intermediate_type" else "CP2")]
+        d = abs(float(np.mean(res[(case, wall)])))
+        print("    %-18s %-6s: difference %.1f%%, limits %.2f%% and %.2f%%: gap %.2f"
+              % (case, wall, 100 * d, 100 * c["w"], 100 * k["w"], d / (c["w"] + k["w"])))
+
+
 if __name__ == "__main__":
     summ_a = part_a()
     part_b()
@@ -709,3 +782,6 @@ if __name__ == "__main__":
     superpipe_local()
     proposal(carried_res)
     other_after_audit()
+    span_test()
+    annulus_pair()
+    with_proposed_limits(carried_res)

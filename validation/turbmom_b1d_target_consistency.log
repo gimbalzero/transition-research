@@ -124,7 +124,7 @@ source against itself, scored Corenflos rows (largest |route / tabulated - 1|; l
     KKH CP2: Re_w 5280, Re_q 5103 (full gap)
     KKH CP3: Re_w 6000, Re_q 5187 (full gap)
     intermediate_type  fixed : row 139.6, KKH carried 149.4 to 149.6 (+7.0% to +7.2%) | gap 4.7, bridge 0.1 | CONTRADICTORY
-    poiseuille_type    fixed : row 143.5, KKH carried 153.2 to 153.6 (+6.7% to +7.0%) | gap 4.6, bridge 0.1 | CONTRADICTORY
+    poiseuille_type    fixed : row 143.5, KKH carried 153.2 to 153.6 (+6.7% to +7.0%) | gap 3.6, bridge 0.1 | CONTRADICTORY
     poiseuille_type    moving: row 82.2, KKH carried 77.2 to 79.9 (-6.0% to -2.7%) | gap 0.5, bridge 0.2 | consistent
 
   after the audit: SPEC 5 b with a reference within 2%% in ONE parameter; difference after removing that parameter's difference with a Re^n trend (n 0.875 shown; n 0.92 differs by under 0.2 points)
@@ -175,3 +175,68 @@ source against itself, scored Corenflos rows (largest |route / tabulated - 1|; l
 
   after the audit: Couette rows, quadratic in ln Re_tau (not a listed form): 0.82
   after the audit (bridge replaced: the least curved case, not a straight one): R 40.5 mean of the two walls' C_f 0.00423 against the channel rows' law 0.00424 / 0.00424
+
+  span in every input, KKH against Corenflos: inputs (Re_w, Re_q) on the full gap
+    KKH cases (3600, 4863), (5280, 5103), (6000, 5187); range Re_w 3600-6000, Re_q 4863-5187
+    poiseuille_type    (3960, 5080): inside each range separately True; inside the hull False (weights +36.5, -142.8, +107.2); plane through the three, fixed 233.0; plane through the three, moving 0.0
+    intermediate_type  (5940, 5020): inside each range separately True; inside the hull False (weights -35.5, +142.0, -105.5); plane through the three, fixed 98.7; plane through the three, moving above 8000 (no sense)
+    couette_type       (9900, 4800): inside each range separately False; inside the hull False (weights -160.0, +635.5, -474.5)
+
+  the annulus pair at radius ratio 0.1: Wang et al. against the row source
+    inner wall, R_b 5166: Wang 0.01231 (C_f ~ R_b^-0.357) against row source 0.01165 / 0.01158: +5.6% / +6.3%
+    outer wall, R_b 5166: Wang 0.00768 (C_f ~ R_b^-0.297) against row source 0.00730 / 0.00730: +5.2% / +5.2%
+    how good is an interpolation across Wang's spacing? The row source's own C_f at its alpha 0.111 and 0.5, interpolated to 0.2:
+      inner wall, in alpha   : +7.7% from the source's own value
+      inner wall, in ln alpha: +3.7% from the source's own value
+      outer wall, in alpha   : -1.2% from the source's own value
+      outer wall, in ln alpha: -0.1% from the source's own value
+
+========== every pair again with the proposed limits (amendment_bands_draft.json); set aside: cp_corenflos.Retau_fixed.couette_type.typcou4, cp_corenflos.Retau_moving.couette_type.typcou4 ==========
+
+B. groups of rows, one law per group
+  channel                             5 rows | largest miss/limit by form: 0.21, 0.20 | consistent
+  pipe (DNS)                          6 rows | largest miss/limit by form: 0.40, 0.07 | consistent
+  Superpipe                           6 rows | largest miss/limit by form: 0.13, 0.11 | consistent
+  pipe DNS and Superpipe together    12 rows | largest miss/limit by form: 0.80, 0.57 | consistent
+  open channel                        6 rows | largest miss/limit by form: 0.55, 0.46 | consistent
+  plane Couette                       6 rows | largest miss/limit by form: 1.81, 1.11 | CONTRADICTORY
+      a + b ln Re          row minus law over limit, by Re_tau: 170 +1.81, 258 +1.21, 509 -1.81, 989 -1.77, 1033 -1.00, 1975 +1.81
+      a + b ln Re + c/Re   row minus law over limit, by Re_tau: 170 -1.11, 258 +1.11, 509 -0.57, 989 -1.11, 1033 -0.42, 1975 +1.11
+      without the row at Re_tau 1975 every form fits: 0.92, 0.70
+      a form not listed beforehand, a + b ln Re + c/Re + d/Re^2: 0.30
+
+  comparisons through a bridge
+  control: Corenflos pure Poiseuille tabulated Re_tau 160.4; channel law at U_b h/nu 2550: 165.3 / 165.8 (-3.1%)
+  annulus 0.99, C_f i wall / channel law (Re_tau 162)     0.0083 against 0.0084586 / 0.008507 | gap 0.65, bridge 0.09 (limit units) | consistent
+  annulus 0.99, C_f o wall / channel law (Re_tau 162)    0.00829 against 0.0084586 / 0.008507 | gap 0.73, bridge 0.09 (limit units) | consistent
+  rotating channel source at Ro 0, Re_b 31600: Re_tau       1505 against 1505.4 / 1505.3 | gap 0.02, bridge 0.00 (limit units) | consistent
+  rotating channel source at Ro 0, Re_b 20000: Re_tau       1000 against 1001.8 / 1001.7 | gap 0.12, bridge 0.00 (limit units) | consistent
+  rotating-pipe source N 0 / pipe row, Re_b 17000: lambda    0.02716 against 0.027197 | gap 0.07, bridge 0.00 (limit units) | consistent
+  rotating-pipe source N 0 / pipe row, Re_b 44000: lambda   0.021188 against 0.021188 | gap 0.00, bridge 0.00 (limit units) | consistent
+  rotating-pipe source N 0 / pipe row, Re_b 82500: lambda    0.01842 against 0.018283 | gap 0.18, bridge 0.00 (limit units) | consistent
+  rotating-pipe source N 0 / pipe row, Re_b 133000: lambda   0.016501 against 0.016579 | gap 0.10, bridge 0.00 (limit units) | consistent
+  rotating-pipe source N 0 / pipe and Superpipe law, Re_b 133000   0.016501 against 0.016891 / 0.016822 | gap 1.08, bridge 0.10 (limit units) | marginal
+  CPQS at zero residual stress: Re_tau [ 281.4  530.1 1003.7] at Re [ 3000  6000 12000]
+  Cheng Re4000 (U_c h/nu 3236) / CPQS                     304 against 301.39 / 301.45 / 301.55 | gap 0.83, bridge 0.03 (limit units) | consistent
+  Cheng Re6000 (U_c h/nu 4811) / CPQS                     433 against 433.14 / 432.94 / 433.21 | gap 0.02, bridge 0.03 (limit units) | consistent
+  Corenflos Couette-type, fixed wall / Couette law at U_c h/nu 2475     114.84 against 145.17 / 142.07 | gap 16.71, bridge 0.90 (limit units) | CONTRADICTORY
+  Corenflos Couette-type, moving wall / Couette law at U_c h/nu 2475     114.84 against 145.17 / 142.07 | gap 16.71, bridge 0.90 (limit units) | CONTRADICTORY
+  rough pipe, 1/sqrt(lambda) = a + b log10(r/k): b free 2.014 -> miss/limit 0.40; b = 2 (a 1.734) -> 0.48 | consistent
+  rough channel dU+(k+ 100) - dU+(k+ 75) / log law slope     0.9093 against 0.75706 / 0.68496 | gap 0.11, bridge 0.02 (limit units) | consistent
+  mixing layers, S at r = 0 / r = 0.6                0.083907 against 0.083851 | gap 0.00, bridge 0.00 (limit units) | consistent
+
+  supersonic against incompressible: Delta C_f = -2 Delta U_b+ of the transformed profile from the law of the incompressible rows
+  bridges: van Driest (law at Re_tau) and Trettel-Larsson (law at the semi-local Re_tau at the centre)
+  CH15A  M 1.5 Re_tau  216: Delta C_f van Driest -11.9%, Trettel-Larsson -7.4% | gap 4.82, bridge 1.12 | the rule applied mechanically says CONTRADICTORY
+  CH15B  M 1.5 Re_tau  500: Delta C_f van Driest -6.0%, Trettel-Larsson -1.6% | gap 1.90, bridge 1.09 | the rule applied mechanically says can't tell
+  CH15C  M 1.5 Re_tau 1011: Delta C_f van Driest -5.2%, Trettel-Larsson -1.0% | gap 1.56, bridge 1.04 | the rule applied mechanically says can't tell
+  CH3    M 3.0 Re_tau  448: Delta C_f van Driest -22.7%, Trettel-Larsson -10.7% | gap 5.00, bridge 1.80 | the rule applied mechanically says CONTRADICTORY
+  P15A   M 1.5 Re_tau  229: Delta C_f van Driest -18.5%, Trettel-Larsson -21.9% | gap 10.09, bridge 0.84 | the rule applied mechanically says CONTRADICTORY
+  P15B   M 1.5 Re_tau  522: Delta C_f van Driest -3.3%, Trettel-Larsson -2.0% | gap 1.32, bridge 0.32 | the rule applied mechanically says marginal
+  P15C   M 1.5 Re_tau 1036: Delta C_f van Driest +0.5%, Trettel-Larsson +2.8% | gap 0.80, bridge 0.58 | the rule applied mechanically says marginal
+  reported as can't tell: these rows are not a limit of the incompressible ones (M 1.5 and 3, not M to 0), so any smooth dependence on M fits them; the transforms are models of that dependence, not bridges
+
+  KKH carried against Corenflos with the proposed limits (gap; above 1: still contradictory)
+    intermediate_type  fixed : difference 7.1%, limits 1.00% and 0.50%: gap 4.74
+    poiseuille_type    fixed : difference 6.8%, limits 3.92% and 0.91%: gap 1.42
+    poiseuille_type    moving: difference 4.4%, limits 5.63% and 8.43%: gap 0.31
