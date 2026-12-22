@@ -219,6 +219,40 @@ No quantitative friction prediction is frozen: with the present constants it wou
 - One source for the channel at 109 and 150, from one database. Tsukahara's tables were not reachable. Its friction lies 4.7% and 2.9% below Dean's
   1978 correlation (0.073 Re^−0.25, from memory), so the last percent or two at 109 can't be judged.
 - The pipe data (El Khoury) are also used for bands of the benchmark as an independent source; the cases read here are not rows.
-- Prior art: not yet checked. "Stress at the sublayer edge" is known (Cebeci and Smith, y⁺ 11.8, from memory). The form of section 8
-  may be a variant of it.
+- Prior art: section 13. The driving-eddy form itself has not been searched for.
 - The two-dimensional form of y_e (R11) is not written: "the wall region above a point" needs a definition there.
+
+## 13. Prior art and what it changes
+
+The report (`prior_art_reports/low_re_damping_before.md`, on the coordinator's branch) reached me after both screens had run. I have not
+read its sources myself. It covers the form of section 3, not that of section 8.
+
+- **Section 3 is not a new principle** (rated N1). Kays 1971 (HMT-14, eqs 19-20) already reads A⁺ as a critical mixing-length Reynolds number;
+  Herring & Mellor 1968 use the same group. On a plane wall section 3 is version 1's damping with s = p + ½ = 1.139 in place of ½, for τ̂ ≤ 1.
+- **Section 8 is close to Cebeci's idea** of taking the stress at the edge of the viscous layer. It differs in where the edge is (the damping's own exponent
+  reaches 1, not y⁺ 11.8) and in that the eddy size follows that stress too.
+- **Kays's fitted A⁺(p⁺) (eq. 21) is a serious rival:** it also acts on the whole layer at once. A reading on paper, no line, against the fall
+  left over after version 1's own stress factors (S-DAMP-2, y⁺ 5 to 15); −ln of each, Kays's taken at y⁺ 10:
+
+  | | A⁺ over its value at p⁺ = 0 | extra fall from it | left over, measured |
+  |---|---|---|---|
+  | channel 109 | 1.38 | 0.27 | 0.23 |
+  | channel 150 | 1.25 | 0.18 | 0.13 |
+  | pipe 181 | 1.50 | 0.33 | 0.17 |
+  | pipe 361 | 1.20 | 0.15 | 0.06 |
+
+  It is too strong everywhere, and most in the pipe, where p⁺ is twice the channel's. That is what E3 leads one to expect. Its coefficient has a stated
+  uncertainty of 10% and comes from accelerating boundary layers. This adds one form and four flows to the count of section 12: **forms 4, total 22.**
+
+## 14. What the driving-eddy form does where it must not hurt (constants of version 1)
+
+| Place | Effect relative to version 1 |
+|---|---|
+| Channel, high Re_τ | friction −0.57% at 1000, −0.04% at 10000 (solved, S-DAMP-3) |
+| Pipe, high Re_τ | friction −0.8 points at 1000 (solved). Above that it falls as 1/Re_τ by the first-order estimate; not solved |
+| Pipe, Re_τ 361 and 550 | friction −2.5 and −1.5 points: **this hurts** with the present constants |
+| Sink flow | τ̂ falls from the wall, so the length near the wall is shorter and friction lower. Not solved: size unknown |
+| Zero-stress point away from a wall | version 1's behaviour, unchanged, as long as y_e lies nearer the wall |
+| Wall with zero stress | the foot takes the stress at y_e, so the length there stays defined; not solved |
+
+A refit of A (section 10, option a) would be **a new fit**, not version 1's constants.
