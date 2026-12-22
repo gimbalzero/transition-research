@@ -3,9 +3,8 @@ text, at off-row inputs. Pass line 0.1% (SPEC section 8).
 
 Run:  python validation/turbmom_b1d_ssglrr_layers_compare.py
 The first code goes through its row procedure (b1d_ssglrr_layer_rows.start_run, start 1; the finest grid's value, 3200
-cells). The second code's supersonic values are the extrapolated ones of its committed log
-(turbmom_b1d_ssglrr_tmr_supersonic.log); its sink flow is solved here on 200 and 400 cells and extrapolated at second
-order (on 800 cells it did not converge). Each result line starts with the flow's name in the row files.
+cells). The second code's values are the extrapolated ones of its committed logs (turbmom_b1d_ssglrr_tmr_supersonic.log
+and _sink.log, exact production). Each result line starts with the flow's name in the row files.
 """
 import math
 import os
@@ -17,7 +16,6 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
 from turbmom import b1d_ssglrr_layer_rows as R  # noqa: E402
-from turbmom.b1d_ssglrr_tmr_sim import sink  # noqa: E402
 
 LIM = lambda v: 2e-4 * abs(v)  # noqa: E731
 K = 2e-6
@@ -44,20 +42,13 @@ def main():
         print("%s Cf first %.7g second %.7g difference %.1e" % (flow, mine, other, diff), flush=True)
     case = dict(flow="sink", K=K, utau=math.sqrt(K * 500 * 2.45), delta=10 * K * 500)
     mine = first(case, ("Re_theta", "H"))
-    two = [sink(n=n, K=K) for n in (200, 400)]
-    for n, (status, out, info) in zip((200, 400), two):
-        print("second code sink, %d cells: %s, %s; reductions %d, domain change %s" % (
-            n, status, "no value" if out is None else " ".join("%s %.7g" % kv for kv in out.items()),
-            info["reductions"], "-" if info["domain change"] is None else "%.1e" % info["domain change"]), flush=True)
-    if all(s == "ok" for s, _, _ in two):
-        for k in ("Re_theta", "H"):
-            a, b = two[0][1][k], two[1][1][k]
-            other = b + (b - a) / 3
-            diff = abs(mine[k] / other - 1)
-            worst = max(worst, diff)
-            print("sink_flow %s first %.7g second %.7g difference %.1e" % (k, mine[k], other, diff))
-    else:
-        print("sink_flow not compared")
+    with open(os.path.join(HERE, "turbmom_b1d_ssglrr_tmr_sink.log")) as fh:
+        block = fh.read().split("== exact production")[1].split("== shear-only")[0]
+    found = re.search(r"extrapolated  Re_theta ([0-9.]+)  H ([0-9.]+)", block)
+    for k, other in (("Re_theta", float(found.group(1))), ("H", float(found.group(2)))):
+        diff = abs(mine[k] / other - 1)
+        worst = max(worst, diff)
+        print("sink_flow %s first %.7g second %.7g difference %.1e" % (k, mine[k], other, diff))
     print("largest difference %.1e (pass line 1.0e-03)" % worst)
 
 

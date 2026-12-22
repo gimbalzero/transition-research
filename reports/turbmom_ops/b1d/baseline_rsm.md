@@ -359,8 +359,7 @@ solution there (held correction 1.3e-3). The limiter now keeps the stresses posi
 values unchanged to six figures, laminar and manufactured-solution logs identical.
 
 Second code (`turbmom_b1d_ssglrr_layers_compare.log`, off-row): supersonic channel and pipe 3.2e-7 and 1.1e-7, sink
-flow Re_θ 4e-9 and H 3.4e-7. The second code's sink solve on 800 cells does not converge; its value is extrapolated from
-200 and 400.
+flow Re_θ 1.6e-6 and H 3.5e-7.
 
 ## 11. Further disclosure
 
