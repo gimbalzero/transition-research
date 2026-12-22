@@ -328,3 +328,24 @@ tokens identical everywhere) and `selfsimilar_r86` (about 67 min on 4 cores; run
   prints the first 10). So the DIFF is the machine class. The class log is added by coordinator approval under the judge's
   conditions; the counts (principle 2, option set 1) and the overall FAIL are the same on both classes.
 
+
+### B1D wall sweeps, cp_cheng and rough_pipe (class references, coordinator approval, 2026-12-22)
+`turbmom_b1d_sweep_cp_cheng.x86v3-haswell.log` and `turbmom_b1d_sweep_rough_pipe.x86v3-haswell.log` are the output of full
+replays on the AVX2 class (emulated: numpy AVX-512 kernels off, OpenBLAS Haswell). What differs is the `@f` mark, which
+start of the second code's list settled first, and one last printed digit of a code difference (rough_pipe case 10, S-A,
+both starts: diff 0.19 -> 0.20, limit 1). Every status, value and verdict is the same. The lines (AVX-512, then AVX2):
+
+```
+- cp_cheng             11 sst  main   start 1: first turbulent   second turbulent   diff    0.15 PASS
++ cp_cheng             11 sst  main   start 1: first turbulent   second turbulent@0.1 diff    0.15 PASS
+- cp_cheng             11 sst  main   start 2: first turbulent   second turbulent   diff    0.15 PASS
++ cp_cheng             11 sst  main   start 2: first turbulent   second turbulent@0.1 diff    0.15 PASS
+- rough_pipe            5 sa   main   start 1: first turbulent   second turbulent@10 diff    0.15 PASS
++ rough_pipe            5 sa   main   start 1: first turbulent   second turbulent   diff    0.15 PASS
+- rough_pipe            5 sa   main   start 2: first turbulent   second turbulent@10 diff    0.15 PASS
++ rough_pipe            5 sa   main   start 2: first turbulent   second turbulent   diff    0.15 PASS
+- rough_pipe           10 sa   main   start 1: first turbulent   second turbulent   diff    0.19 PASS
++ rough_pipe           10 sa   main   start 1: first turbulent   second turbulent   diff    0.20 PASS
+- rough_pipe           10 sa   main   start 2: first turbulent   second turbulent   diff    0.19 PASS
++ rough_pipe           10 sa   main   start 2: first turbulent   second turbulent   diff    0.20 PASS
+```
