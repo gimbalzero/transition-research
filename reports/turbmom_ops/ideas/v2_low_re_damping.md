@@ -107,3 +107,53 @@ constant stress near the wall at every Re_τ, so it separates "stress falls" fro
   over the whole Re range; that fit varied s with the length unchanged.
 - The pipe at Re_b 5300: its Re_τ (about 181) is known from the literature. The model was not solved there before the lines.
 - `RESTART.md` (pass counts). No run, score or diagnosis file was opened.
+
+## 8. Second form: one driving eddy sets the buffer layer (written after sections 5 and 6 were read)
+
+**Result of S-DAMP-2** ([output](../b1d/screens/low_re_length_cause_output.txt), line committed at 9993307 before the run). Fall of the
+measured length over y⁺ 5 to 15 against channel Re_τ 5200:
+
+| | about 109 | 150 | 181 | 252 | 360 | 550 (layer 492) | 1000 |
+|---|---|---|---|---|---|---|---|
+| channel | 28% | 18% | | | | | 2.4% |
+| pipe | | | 22% | | 9.1% | 5.8% | 3.0% |
+| boundary layer, no pressure gradient | | | | 0.4% | −0.9% | −0.9% | −0.4% |
+
+- **The falling stress is the cause, not Re_τ and not the end of the layer** (ratio −0.10 at Re_τ 360; line 0.5).
+- The fall is about 24 to 31 over Re_τ in the channel and 30 to 40 in the pipe. p⁺ would make the pipe twice the channel: it is not
+  the variable.
+- From the same profiles (read after the run, by hand, channel 109): ln of the fall is 0.30, 0.31, 0.32, 0.34, 0.35 at y⁺ 5, 8, 10, 20, 30. **It is
+  nearly the same at every height**, although τ̂ goes from 0.95 to 0.73. So the length there does not follow the local stress.
+
+**The assumption that broke is locality** (C2, and C3 with it): the motion at y⁺ 10 is not an eddy of its own.
+
+**Closure.** Van Driest's argument already contains this. The viscous layer is shaken by eddies above it, with one time scale for the whole
+layer. Version 1 gave each height its own.
+
+| # | Assumption | Where it should fail |
+|---|---|---|
+| C5 | An eddy lives on its own only where the damping exponent d(\|τ\|/ρ)^½/(νA) reaches 1. Call that height y_e | the edge is a layer, not a height |
+| C6 | Below y_e the motion is the foot of the eddy at y_e: its stress and its radius factor set the length there, through version 1's formula | where the driving eddy itself is not in balance with the local stress |
+
+    y* = max(d, y_e),   y_e: smallest d with d (|τ(d)|/ρ)^½ / ν = min(A, its maximum over the wall region)
+    l  = κ d (r*/r_w)^q min(τ̂*^p, 1) [1 − exp(−d (|τ*|/ρ)^½/(νA))],   starred: taken at y*
+
+**Constants.** None is fitted. The value 1 in C5 is **chosen** (the e-folding point). I had seen that the data ask for a stress taken near
+y⁺ 27 before I chose it; A is 25.2. That agreement is a reading, not a prediction.
+
+**Consequences, on paper.**
+- Constant stress and plane Couette: version 1, unchanged. Log layer and κ unchanged. −uv ∝ y⁴ at the wall.
+- First order in 1/Re_τ, over the buffer layer: fall of l about (p + ½)A = 29 over Re_τ in the channel (less where the damping is near its end), and qA = 9 more in the pipe.
+- τ̂ rising from the wall (adverse gradient, stress-free wall): the foot takes the larger stress above it, so the length near the wall grows
+  and stays defined where τ_w = 0.
+- **Onset.** In channel and pipe d⁺τ̂^½ has the maximum 0.385 Re_τ. Below Re_τ = 2.598 A = **65.5** no height lets an eddy live on its own.
+  Read as the end of sustained turbulence, that is a prediction with no fitted number. The formula stays continuous there, no switch.
+- Weak point: in the boundary layer the stress at y⁺ 25 has fallen 2 to 3% at Re_τ 252, and the measured length has not. L5 tests this.
+- Not repaired: the core (outer length at zero stress), and the exponential's shape error at y⁺ 5 to 60 that A cancels at high Re_τ.
+
+**A third form was stopped on paper:** the driver's stress in the damping only, not in the size. It gives 12.6 over Re_τ from the damping plus 6.4 from
+the local size at y⁺ 10, against 24 to 31 measured.
+
+## 9. Screen S-DAMP-3 (lines fixed before the run)
+
+[Script](../b1d/screens/low_re_driver_damping.py), five lines in its header. Its core line is relative to version 1, because this form does not act on the core.

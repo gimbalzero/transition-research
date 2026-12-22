@@ -1,11 +1,17 @@
-"""Option for version 2: wall damping by the eddy's own Reynolds number (reports/turbmom_ops/ideas/v2_low_re_damping.md).
+"""Options for version 2: wall damping at low Reynolds number (reports/turbmom_ops/ideas/v2_low_re_damping.md).
+
+"driver" (section 8 of the page): below the height y_e where d (|tau|/rho)^(1/2)/nu first reaches A, the stress and the radius
+that set the eddy are those at y_e; above it the local ones, as in version 1.  If the group never reaches A, y_e is where
+it is largest.  No new constant.
+
+"eddy" (section 3 of the page, failed its screen):
 
 Version 1 damps with the wall distance, D = 1 - exp(-d+ that^(1/2) / A), and shortens the eddy with the stress,
 l0 = kappa d (r/r_w)^q min(that^p, 1).  The option uses that same l0 in the damping:
 
     D = 1 - exp(-(l0/kappa) sqrt(|tau|/rho) / (nu A)),    l = D l0
 
-No new constant.  eddy=False returns turbmom.b1d_v1.length itself.  Nothing that is scored imports this module.
+eddy=False returns turbmom.b1d_v1.length itself.  Nothing that is scored imports this module.
 """
 from __future__ import annotations
 
@@ -16,9 +22,24 @@ import numpy as np
 from . import b1d_v1 as V
 
 
+def driver_height(d, dplus, that):
+    """y_e in the units of d.  d rises from the wall."""
+    x = dplus * np.sqrt(that)
+    top = int(np.argmax(x))
+    if x[top] <= V.A:
+        return float(d[top])
+    i = int(np.argmax(x > V.A))
+    return float(d[i - 1] + (V.A - x[i - 1]) / (x[i] - x[i - 1]) * (d[i] - d[i - 1]))
+
+
 def length(d, dplus, that, ratio=1.0, eddy=False):
+    """eddy: False (version 1), True or "eddy", or "driver"."""
     if not eddy:
         return V.length(d, dplus, that, ratio)
+    if eddy == "driver":
+        at = np.maximum(d, driver_height(d, dplus, that))
+        ratio = ratio if np.isscalar(ratio) else np.interp(at, d, ratio)
+        return V.length(d, dplus, np.interp(at, d, that), ratio)
     t = np.asarray(that, float)
     size = ratio**V.Q * np.minimum(t**V.P, 1.0)                     # l0 / (kappa d)
     return -np.expm1(-dplus * size * t**V.DAMP_EXP / V.A) * V.KAPPA * d * size
