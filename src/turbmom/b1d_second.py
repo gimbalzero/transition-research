@@ -66,6 +66,8 @@ def lagrange(nodes, x):
     der = leg.legvander(x, n - 2) @ dC
     return val, der
 
+SINK_OMEGA_FLOOR = 1e-7          # units of U_e / L, SPEC section 4
+
 
 class Mesh:
     def __init__(self, edges, P):
@@ -452,7 +454,8 @@ class Problem:
             # d/dx of s^4 is 4 s^3 ds/dx; physical derivative for the sink is taken with s'(eta)
             src_s4 = s4 * wsrc_reg - beta * rho * eq ** 2 - rho * V * dom_s4
             if self.sink:
-                src_s4 = src_s4 - 2 * u * om_s4
+                # SPEC section 4: inside the domain omega does not fall below 1e-7 U_e/L (a numerical floor)
+                src_s4 = src_s4 - 2 * u * (om_s4 - SINK_OMEGA_FLOOR * s4)
             A["q"] = -rm * Dw * dom_s4
             B["q"] = -rm * Dw * dom_s3 * 4 * dsdx + rm * src_s4
             M["q"] = rm * rho * om_s4

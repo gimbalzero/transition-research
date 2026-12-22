@@ -101,7 +101,8 @@ Wall = no slip plus the model's wall condition; "sym" = zero gradient of u and o
 convective term except the decay of k and omega:
 `d/deta [(K + n_t) df/deta] + 1 - f^2 = 0`, `f(0) = 0`;
 k and omega equations as sections 3 and 4 with `nu = K`, `rho = 1`, `y = eta`, `S = W = |df/deta|` (boundary-layer
-production) and an added `-2 f kap` and `-2 f w` respectively; S-A as section 2 with `nu = K` and no added term.
+production) and an added `-2 f kap` and `-2 f (w - 1e-7)` respectively (the floor of SPEC section 4: omega does not fall below
+`1e-7 U_e/L`); S-A as section 2 with `nu = K` and no added term.
 Outer edge `eta_e = 3 eta99` (`f(eta99) = 0.99`): `f = 1`; `nt = 3 K`; `kap = kap_inf`, `w = 10`. k-omega and SST:
 solve with `kap_inf = 2.25e-7`, then tenfold smaller each time, until Re_theta and H stop changing (SPEC section 4;
 at most eight reductions). `Re_theta = int f(1-f) deta / K`, `H = int(1-f) / int f(1-f)`.
