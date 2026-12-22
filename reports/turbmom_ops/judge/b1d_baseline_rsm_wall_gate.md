@@ -149,3 +149,52 @@ NOT CHECKED: any run record, answer or score of this model; other trial cases; r
 
 The wall flows of this model are published first (99 rows), sink and supersonic (13 rows) as a named part two, on the judge's condition in point 5. Reason: the choice of
 version 2 waits on the rotating and curved rows, and their verdicts do not depend on the other 13. Part two is published whatever it shows.
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D SSG/LRR-omega, sink and supersonic  commit=84acbddc, page and part-two freeze db48a0eb
+VERDICT: the 13 rows are FROZEN WITH LIMITS and may run at 84acbddc or db48a0eb, values unopened. Open nothing until finding 1 is settled.
+
+**1. Equations: defined and consistent.** The uniform-pressure departure and the start's bulk density are labelled.
+- [minor] Sections 7, 10 and 12 still say "not coded" or "NOT ready".
+
+**2. Runner: right.** All three off-row cases ran through runner and reader: 4 answers, corrections under 1e-5.
+
+**3. Limiter fix: shown.** Sink, 1600 cells:
+
+| Limiter | Held correction | Largest local residual |
+|---|---|---|
+| old | 1.7e-3 | 4.5e-2 |
+| new | 1e-11 | 2e-7 |
+
+Re_θ is unchanged to 1e-9.
+
+**4. Second code: independent numerics, but one condition per flow.** The rows reach Mach 3, Re_b 33,500 and K 2.75e-6. I covered part of that gap:
+- **My own solver** (different ω unknown and grid):
+  - sink K 2e-6: within 2e-5
+  - channel Mach 2 and 3.3: within 2e-5, extrapolated
+- **Their code** at K 1.3e-6 and 3e-6: both starts turbulent and equal.
+- Laminar and manufactured checks are enough.
+
+**5. Join and one publication.** Join works: 114 answers. I see nothing against publishing all 112 together; it's cleaner than two parts. But see finding 2.
+
+**6. Page: findings 1 to 4 closed.** The edition text stands above all eight tables. Part-two freeze is sufficient: all 11 hashes match.
+- [minor] It omits the hash of `rows.json`, which feeds starts and limits.
+
+**7. False convergence: not found.** I evaluated residuals directly, scaled by local k and ω.
+- Near-zero-stress KKH and CPQS, off-row, 100 to 3200 cells, both starts, equal and unequal wall values: every accepted solve I printed was below 1e-9. Unsolved states were reported as failed.
+- The stop test alone can pass an unsolved wall cell, as the old limiter shows. The held check caught that, and all eight false states I built (corrections 0.7 or more).
+- [limits] The records hold no direct residual, so this is off-row evidence, not proof for each row.
+
+FINDINGS
+1. [decides, for opening] Five CPQS rows and Corenflos intermediate start both walls from one value. The page calls the other wall "without a reference value". The CPQS source file gives its stress; the k-epsilon judge reports the same for Corenflos. SPEC asks for that wall's own value. I called this minor before; that was wrong. Off-row, CPQS gave the same answer to 4e-6 either way. Still, settle it before opening, by running them or by a recorded exception, because a later retry could only help the model. The standard models share this copying.
+2. [decides, for a joint page] With `--layers` the page still says "x of 99", calls the 13 "counted apart", and gives no count for them. A joint page needs its count of 112.
+
+NOT CHECKED: any record, answer or score; TMR's page itself; own solves of the pipe or of K other than 2e-6; Corenflos source file; residuals on rotating, curved and annular flows. Worktrees removed.
+
+---
+
+## Coordinator's decision, 2026-12-22, about 20:10 UTC, before any value is opened
+
+All 112 rows are published together; this replaces the two-part plan. The five CPQS rows and Corenflos intermediate are settled first, by one ruling for this model and the
+three standard ones.
