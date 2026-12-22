@@ -1,6 +1,9 @@
 # Which routes to a 1-D rule are still open?
 
-**Status:** survey of what is on record, 2026-12-22. No candidate is proposed, nothing was run, no score was opened. S-RENEW is added when it arrives. "Our shear" is S k/eps 3 to 6. Odds are judgement.
+**Status:** survey of what is on record, 2026-12-22. No candidate is proposed, nothing was run, no score was opened. S-RENEW is added when it arrives. "Our shear" was taken as S k/eps 3 to 6; that holds for some of our flows only (see the table below). Odds are judgement.
+
+> **Update, same day.** Route B was worked out in [v2_rapid_pressure.md](v2_rapid_pressure.md). It stopped at its stop rule: the exact part gives no closed expression, and the honest name for B is the published structure model of Kassinos, Reynolds and Poroseva. That model keeps the pipe turbulent
+> at N = 1 with the fall of u_r u_z about right, and misses the swirl. A as well as Omega must be in every pipe statement. The rows and ranks for B below were written before that.
 
 ## Answer
 1. **I find no route that I expect to reach a full pass.** Together: about 2%. The rows in question need several repairs at once, and no route covers rough walls (13 rows).
@@ -13,13 +16,18 @@
 | | (a) Assumption it changes | (b) Support **at our shear** | (c) What it must reproduce first; cost | (d) Odds |
 |---|---|---|---|---|
 | **A. Stress transport, constants from the calibration list only** | an eddy viscosity is enough. Production and Coriolis terms become exact | *For:* production is exact. In the channel at Re_tau 180 the slow term lies within 5 degrees of the stress over y+ 55 to 98, so a simple return term is not contradicted there. *Against:* at y+ 28 to 42 it is 10 to 20 degrees off | homogeneous shear without rotation, decay, then smooth channel and pipe, all with one set. Solver exists (`b1d_rsm.py`); a new fit needs a judged derivation. **Days of work, not of computing** | calibration flows met: 60%. More rows outside the list than SSG/LRR-omega: 35%. Full pass: under 1% |
-| **B. Rapid pressure from the eddies' structure, not from the stress alone** | the rapid term is a function of the stress | *Exact:* it is not (N1). *Pipe, simulated:* pressure must cancel 92 to 108% of the Coriolis source of u_theta u_z; the published term cancels 10%. (S k/eps there was not checked.) | two numbers from one expression at N 0.5 and 1: that cancellation, and the higher loss of u_r u_z (13.5 against 6.9 per k/eps at N = 1). Data are held: **hours**, once an expression exists. None does | first step: 15%. Full pass: under 1% |
+| **B. Rapid pressure from the eddies' structure, not from the stress alone** | the rapid term is a function of the stress | *Exact:* it is not (N1). *Pipe, simulated:* pressure must cancel about 95 to 105% of the source of u_theta u_z, azimuthal shear included; the published term cancels 20%. S k/eps there is 4.9 and 5.6 at N = 0.5 and 1. | two numbers from one expression at N 0.5 and 1: that cancellation, and the higher loss of u_r u_z (13.5 against 6.9 per k/eps at N = 1). Data are held: **hours**, once an expression exists. None does | first step: 15%. Full pass: under 1% |
 | **C. Two points across the layer, so rolls exist** | the stress is set at a point | *Exact:* the mean flow cannot feed Couette rolls. *Simulated:* at equal S k/eps and P/eps, Couette carries 1.84 to 1.92 times the channel's normal-stress anisotropy (screen-grade) | first a plain pipe whose stress follows the momentum balance: **S-V2-3 failed that at N = 0.** Then a log slope of 0.36 to 0.44. Cost not estimated: the forcing across the layer has no derivation yet | log slope: 20%. Full pass: about 1% |
 | **C'. Rolls as an added mean-field on A** | the same, by a smaller step | the same for Couette. For curved walls the first such form left the convex wall's error in place (S-ROLL) | growth in Couette but not in the channel. An earlier check suggests the channel grows too (D81). Needs a ruling whether it counts as 1-D. **Hours to days** | 10% for that step |
 | **D. Slow term from history or triads** | the slow term is a function of the present stress | *Exact:* it depends on history. *At our shear, weak:* from y+ 55 to 98 the rate ratio halves while S k/eps stays at 2.8 to 3.0, but transport and b change too | slow-term components in rotating shear (`v2_triads.md`): **about 2 hours of computing** plus code | that step: 35%. A usable wall rule from it: under 1% |
 
 **Inside A, one choice matters more than the pressure terms.** The equation for the length or dissipation scale can reverse the drag trend of the rotating pipe: the same algebraic stress model gives falling friction on k-omega and the opposite on k-epsilon (published; read in part, prior-art report
 `stress_closure_1d.md`). Our own data check found no clear fault in the dissipation equation on the stable wall (S-TERM2). So the evidence says "test it", not "change it".
+
+## Could the calibration list include rotation?
+- **Lawful?** Only with the owner's yes: SPEC section 9 fixes the list and says an addition needs the owner. Nothing in it forbids an elementary rotating flow: homogeneous shear, strain and rotation are "reported, never scored". It would have to be decided before the version is fitted.
+- **Cost in blindness:** no row's data would touch a constant. But the rotation response would no longer be a prediction from flows without rotation, and the homogeneous rotating cases would stop being an independent check. The rotating rows' flows have been seen by us already.
+- **Held data that qualify:** HOM12 b to d (contraction with rotation) and HOM14 (strain with rotation), experiments; Brethouwer 2005 (rotating shear, simulation, read from figures, Re_lambda 32 at the start, S k/eps 8.9 to 18, so mostly above our range). **Rotating decay: none held.** Published sets are listed in `v2_requirements.md`.
 
 ## The practical route against SSG/LRR-omega
 
@@ -56,7 +64,7 @@
 | **Curved channel** (10) | concave: -3 to -8%, rolls suspected. Convex: +8% when mild, -11 to -24% when strong, so one stronger or weaker factor can't repair it | concave: C, C'. Convex: B, as a guess |
 | **Rotating pipe** (5) | pressure must cancel the Coriolis source of u_theta u_z *and* raise the loss of u_r u_z | **B** |
 
-(Errors are of the published elliptic-blending model in our solver, off the rows, screen-grade. S k/eps was not checked flow by flow.)
+(Errors are of the published elliptic-blending model in our solver, off the rows, screen-grade. S k/eps by flow: next section.)
 
 | Rank | Route | Reach | Why here |
 |---|---|---|---|
@@ -66,6 +74,32 @@
 | **4** | **D** | none of these flows named | nothing on record ties their misses to the slow term's history |
 
 **No route covers all four. B and C' together would be needed, in A's frame,** and each has odds of 10 to 15% for its first step. That is why the total is about 2%.
+
+## Where our flows really sit in S k/eps
+
+`validation/turbmom_v2_shear_number.py` / `.log`: simulation profiles only, no scored friction value read, injection and suction flow not used. Medians; d is the distance from the wall over the half gap or radius.
+
+| Flow | d 0.1 to 0.3 | d 0.3 to 0.7 | In 3 to 6? |
+|---|---|---|---|
+| Plane channel, Re_tau 950 and 2000 | 3.8, 4.2 | 3.5, 3.7 | yes |
+| Plane Couette, Re_tau 500 and 2000 | 5.2, 6.1 | 5.2, 5.1 | yes, upper end |
+| Rotating pipe, N 0.25, 0.5, 1 | 4.7, 4.9, 5.6 | 4.4, 4.9, 5.9 | yes |
+| Rotating pipe, N 2, 4 | 7.3, 8.9 | 8.4, 9.9 | **above** |
+| Rotating channel, stable wall (two low-Reynolds simulations) | 12.5, 6.7 | 2.8, 2.8 | **above near the wall,** below in the core |
+| Rotating channel, unstable wall (the same) | 3.0, 2.3 | 1.6, 1.7 | **at or below** |
+| Curved channel, convex, r_c/H 40 to 6 | *4.1 to 4.8* | *4.5 to 12.7* | mild: yes. Strong: above in the core |
+| Curved channel, convex, r_c/H 3 | *7.0* | *18.5* | above |
+| Curved channel, concave, r_c/H 40 to 3 | *3.7 to 2.9* | *2.4 to 3.4* | at or below |
+| Couette-Poiseuille, main wall | *4.1 to 5.0* | *3.4 to 4.1* | yes |
+| Couette-Poiseuille, the other wall | *7 to 19* | *5 to 10* | can't say, see below |
+
+*Italics:* the source gives no dissipation; the value is k/|uv|, which equals S k/eps where production equals dissipation. Where dissipation is known this is off by at most 14% in channel, pipe and Couette flow, but in the rotating channel it is too high by up to 1.6 times on the unstable side and by 3.6 to 4.9 times in the core of the stable side. So the concave wall may lie lower than shown. **It means little near a point of zero shear stress,**
+which is where the other wall of Couette-Poiseuille flow and the strongly curved convex core lie. The rotating channel is Kasagi's, whose numbers may not be stored here; only these medians are quoted.
+
+**What it says**
+1. "Our shear is 3 to 6" holds for the plain channel, Couette flow, the pipe up to N = 1, mild curvature and the main wall of Couette-Poiseuille flow.
+2. **It fails on both sides of the rotating channel.** The stable side near the wall is at 7 to 12, the unstable side at 3 and below. So evidence at high shear is not irrelevant to the stable wall, and evidence at 3 to 6 does not cover either side. This rests on two simulations at Re_tau 150 and 300, far below the benchmark's.
+3. **B's pressure gap sits in the right range:** the pipe at N = 0.5 and 1 is at 4.9 to 5.9.
 
 ## What I would do next, in order
 1. **Wait for the yardstick and S-RENEW.** If the yardstick misses the same rows with the same sign, A alone is not worth building.
