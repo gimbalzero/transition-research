@@ -1,0 +1,175 @@
+{
+ "id": "D90r1",
+ "source": "reports/turbmom_derivations.md#D90",
+ "coverage": {
+  "status": "partial",
+  "missing": "the bands of the two prediction rows are chosen ranges; the failed transition law A137 is in b1d/screen_rough.md; paper rows are for the judge only"
+ },
+ "claims": [
+  {
+   "id": "D90r1.E1",
+   "kind": "exact",
+   "statement": "E90r.1: above the elements the total stress is linear in y (channel), tau_w r/R (pipe), a r + b/r (annulus), constant (Couette).",
+   "proof": "paper"
+  },
+  {
+   "id": "D90r1.E2",
+   "kind": "exact",
+   "statement": "E90r.2: for a fully rough surface dU+ = ln(ks+)/kappa + B0 - Bs by the definition of k_s, whatever its shape or transition.",
+   "proof": "paper"
+  },
+  {
+   "id": "D90r1.A134",
+   "kind": "assumption",
+   "statement": "A134: away from the elements the rule is unchanged."
+  },
+  {
+   "id": "D90r1.A135",
+   "kind": "assumption",
+   "statement": "A135: the whole effect on the length is one shift delta of the wall distance, in the length and the damping."
+  },
+  {
+   "id": "D90r1.ABS",
+   "kind": "assumption",
+   "statement": "Bs = 8.5, imported from Nikuradse's sand pipes: one new constant, not fitted by us."
+  },
+  {
+   "id": "D90r1.1",
+   "kind": "conditional",
+   "statement": "D90r.1: constant stress, U_r+(y+) = U0+(y+ + delta+) - U0+(delta+).",
+   "proof": "paper",
+   "under": [
+    "D90r1.A135"
+   ]
+  },
+  {
+   "id": "D90r1.2",
+   "kind": "conditional",
+   "statement": "D90r.2: delta/k_s tends to exp(-kappa Bs) = 0.0331.",
+   "proof": "numeric",
+   "under": [
+    "D90r1.A135",
+    "D90r1.ABS"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_rough_fully.log",
+     "match": "k_s\\+\\s+100000: delta/k_s (?P<v>\\S+)",
+     "count": 1,
+     "equals": 0.03308,
+     "tol": 0.0001
+    }
+   ]
+  },
+  {
+   "id": "D90r1.3",
+   "kind": "conditional",
+   "statement": "D90r.3: k_s = 0 equals version 1 bit for bit (agreement case 16; the code path is shared).",
+   "proof": "numeric",
+   "under": [
+    "D90r1.A135"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_rough_first.log",
+     "match": "equals version 1 bit for bit: (?P<v>\\S+)",
+     "count": 1,
+     "text": "True"
+    }
+   ]
+  },
+  {
+   "id": "D90r1.4",
+   "kind": "conditional",
+   "statement": "D90r.4: at finite height dU+ falls short of the input by about delta/(kappa y).",
+   "proof": "paper",
+   "under": [
+    "D90r1.A135"
+   ]
+  },
+  {
+   "id": "D90r1.5",
+   "kind": "conditional",
+   "statement": "D90r.5: largest outer difference from a rival at equal dU+ is 0.25 (slip, bulk, Re_tau 395, dU+ 5).",
+   "proof": "numeric",
+   "under": [
+    "D90r1.A135"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_rough_forms.log",
+     "match": "Re_tau\\s+395 dU\\+ 5\\.0 R1: .*M2 bulk (?P<v>\\S+)",
+     "count": 1,
+     "equals": 0.246,
+     "tol": 0.002
+    }
+   ]
+  },
+  {
+   "id": "D90r1.6",
+   "kind": "conditional",
+   "statement": "D90r.6: the two codes agree on the fully rough law, 27 outputs.",
+   "proof": "numeric",
+   "under": [
+    "D90r1.A134",
+    "D90r1.A135",
+    "D90r1.ABS"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_rough_two_codes.log",
+     "match": "fully rough law: .*relative difference (?P<v>\\S+)",
+     "count": 1,
+     "min": 0,
+     "max": 2e-06
+    }
+   ]
+  },
+  {
+   "id": "D90r1.7",
+   "kind": "conditional",
+   "statement": "An outer error of 0.5 u_tau on the smooth side alone moves the ratio at k_s/h 0.02 from 1.745 to 1.798.",
+   "proof": "numeric",
+   "under": [
+    "D90r1.A134",
+    "D90r1.A135",
+    "D90r1.ABS"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_rough_fully.log",
+     "match": "k_s/h 0\\.02: 1\\.7445  both.*smooth side \\+0\\.5: (?P<v>\\S+)",
+     "count": 1,
+     "equals": 1.7979,
+     "tol": 0.0005
+    }
+   ]
+  },
+  {
+   "id": "D90r1.P90ra",
+   "kind": "prediction",
+   "statement": "One fully rough wall (k_s/h 0.02) and one smooth wall at h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Not specific to the shift.",
+   "frozen_at": "29af2dd5374e549c3441b1632f757a7999b0c4a1",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "1.745, pass band 1.710 to 1.780",
+   "pass": {
+    "min": 1.71,
+    "max": 1.78
+   },
+   "outcome": "untested"
+  },
+  {
+   "id": "D90r1.P90rb",
+   "kind": "prediction",
+   "statement": "One fully rough wall (k_s/h 0.04) and one smooth wall at h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Not specific to the shift.",
+   "frozen_at": "29af2dd5374e549c3441b1632f757a7999b0c4a1",
+   "frozen_file": "reports/turbmom_derivations.md",
+   "frozen_contains": "2.015, pass band 1.972 to 2.058",
+   "pass": {
+    "min": 1.972,
+    "max": 2.058
+   },
+   "outcome": "untested"
+  }
+ ]
+}

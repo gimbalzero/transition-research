@@ -29,6 +29,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D88](D88.json) | partial: missing T1 per-survey consistency, T2 region shares, T4' outer flatness and core share, R4 jumps and the c1-vs-DNS lambda are stated in the entry and the log but not each listed here; E88.1-E88.4 are paper rows checked by the judge only; the literature readings of §1.4 item 6 are not claims; T2 does not close (residual 0.015-0.050 in U_b+, D88 §2.3); c1 U_CL+ is unconverged and quoted nowhere | 0 | 0 | 0 | 2 | 7 | 6 | 0 / 0 / 0 |
 | [D89](D89.json) | partial: missing E89.5, E89.7 and E89.7r printed but not cited; the frozen predictions P89a''-P89e (frozen at f521ae8) have no numeric pass band until the duct solves exist (P89c'' is defined by three solves), so they are listed as rows only when evaluated | 0 | 6 | 0 | 0 | 4 | 2 | 0 / 0 / 0 |
 | [D90](D90.json) | partial: missing the S1 cases other than Re_tau 330, the other h/k_s of the prediction, the fully rough delta/ks table, the k_s conventions of the row sources (literature readings) and the Stokes-limit paragraph are stated in the entry or page and not listed here; paper rows are for the judge only; the judge report has no coverage line | 0 | 0 | 6 | 6 | 4 | 0 | 0 / 0 / 1 |
+| [D90r1](D90r1.json) | partial: missing the bands of the two prediction rows are chosen ranges; the failed transition law A137 is in b1d/screen_rough.md; paper rows are for the judge only | 0 | 0 | 5 | 4 | 3 | 0 | 0 / 0 / 2 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -510,6 +511,25 @@ lemmas. Read the `paper` column and the coverage column first.
 | D90.P90 | prediction | untested | no | One fully rough wall (h/k_s 50) and one smooth wall at h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Not specific to this form: two textbook log laws give 1.768. |
 | D90.5i | conditional | numeric | no | D90.5: the shift identity alone gives -0.146 at (330, 22), most of the -0.175 miss. |
 | D90.P90w | conditional | numeric | no | Two textbook log laws with the same kappa and intercepts give 1.768 at h/k_s 50. |
+
+## D90r1
+
+| Claim | Kind | How | Evidence checked by the tool | Statement |
+|---|---|---|---|---|
+| D90r1.E1 | exact | paper | no | E90r.1: above the elements the total stress is linear in y (channel), tau_w r/R (pipe), a r + b/r (annulus), constant (Couette). |
+| D90r1.E2 | exact | paper | no | E90r.2: for a fully rough surface dU+ = ln(ks+)/kappa + B0 - Bs by the definition of k_s, whatever its shape or transition. |
+| D90r1.A134 | assumption |  | no | A134: away from the elements the rule is unchanged. |
+| D90r1.A135 | assumption |  | no | A135: the whole effect on the length is one shift delta of the wall distance, in the length and the damping. |
+| D90r1.ABS | assumption |  | no | Bs = 8.5, imported from Nikuradse's sand pipes: one new constant, not fitted by us. |
+| D90r1.1 | conditional | paper | no | D90r.1: constant stress, U_r+(y+) = U0+(y+ + delta+) - U0+(delta+). |
+| D90r1.2 | conditional | numeric | no | D90r.2: delta/k_s tends to exp(-kappa Bs) = 0.0331. |
+| D90r1.3 | conditional | numeric | no | D90r.3: k_s = 0 equals version 1 bit for bit (agreement case 16; the code path is shared). |
+| D90r1.4 | conditional | paper | no | D90r.4: at finite height dU+ falls short of the input by about delta/(kappa y). |
+| D90r1.5 | conditional | numeric | no | D90r.5: largest outer difference from a rival at equal dU+ is 0.25 (slip, bulk, Re_tau 395, dU+ 5). |
+| D90r1.6 | conditional | numeric | no | D90r.6: the two codes agree on the fully rough law, 27 outputs. |
+| D90r1.7 | conditional | numeric | no | An outer error of 0.5 u_tau on the smooth side alone moves the ratio at k_s/h 0.02 from 1.745 to 1.798. |
+| D90r1.P90ra | prediction | untested | no | One fully rough wall (k_s/h 0.02) and one smooth wall at h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Not specific to the shift. |
+| D90r1.P90rb | prediction | untested | no | One fully rough wall (k_s/h 0.04) and one smooth wall at h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Not specific to the shift. |
 
 ## wake_proof
 
