@@ -45,7 +45,7 @@ Value of each route over the tabulated u_tau, minus 1. Rows' limit: 1%.
   the constants; that bias is divided out, and then the three sets of constants agree within 0.1 point. With points
   above y+ 30 only (2 to 4 points): Couette-type fixed +15%, moving +24%.
 - **Control on the pure Poiseuille inflow** (not a row): the table's Re_tau 160.4 is 3% below the channel rows' law at its
-  flow rate; its own stress balance gives +4 to +7% and its wall law +2 to +5%. So the source's friction velocities can
+  flow rate; its own stress balance gives u_tau +2 to +3% and its wall law +2 to +5%. So the source's friction velocities can
   be low by about that much even without a moving wall.
 - **Why the stress balance agrees at the fixed wall:** the page says u_tau_f was taken from the <uv> profile, so that
   route is nearly the same measurement, not an independent one. How u_tau_m was obtained is not stated.
