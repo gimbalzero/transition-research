@@ -11,6 +11,9 @@ in Couette flow, and (inner, outer) in the annulus.
 
 After the 16 cases, cases 1-15 are solved again with the fully rough law: xi = 1 whenever b > 0, Delta U = 0
 otherwise (no transition function).
+
+Then cases 1-15 in revision 2 (section 5 of the page), fully rough law: the length is the smooth-wall one, not
+shifted, and U is the wall's speed up to d = delta. S is integrated over d > delta only, so delta is a panel end.
 """
 import numpy as np
 from scipy.integrate import quad, solve_ivp
@@ -30,6 +33,7 @@ class Code:
     """One accuracy level: Gauss order, grading ratio, deepest panel and subdivisions of each graded panel."""
 
     full = False          # True: xi = 1 whenever b > 0
+    rev2 = False          # True: section 5, l not shifted and S = 0 for d < delta
 
     def __init__(self, order, ratio, depth, split):
         self.x, self.w = np.polynomial.legendre.leggauss(order)
@@ -104,11 +108,13 @@ class Wall:
         self.rr = rr
         self.delta, self.dp, self.kp = code.shift(ks, tau_w, nu)
         self.code = code
+        self.start = min(self.delta, span) if code.rev2 else 0.0          # S = 0 below
+        self.offset = 0.0 if code.rev2 else self.delta                   # shift of d inside l
 
     def s(self, d):
         tau = self.tau(d)
         that = np.abs(tau) / self.tau_w
-        dd = d + self.delta
+        dd = d + self.offset
         damp = -np.expm1(-dd * np.sqrt(self.tau_w) / self.nu * np.sqrt(that) / A_D)
         length = damp * KAPPA * dd * np.minimum(that ** P, 1.0)
         if self.rr is not None:
@@ -116,19 +122,21 @@ class Wall:
         return shear(self.nu, length, tau)
 
     def quad(self, extra=()):
-        d, w = self.code.nodes(0.0, self.span, extra)
+        if self.start >= self.span:          # reached only inside a root search
+            return np.zeros(1), np.zeros(1)
+        d, w = self.code.nodes(self.start, self.span, extra)
         return d, w * self.s(d)          # nodes and S dd
 
     def profile(self, extra=()):
-        """DOP853 in t = ln(d + d0): returns a dense function d -> (U, int U dd, int U d dd), U(0) = 0."""
+        """DOP853 in t = ln(d + d0): returns a dense function d -> (U, int U dd, int U d dd), zero up to `start`."""
         d0 = 0.1 * self.nu / np.sqrt(self.tau_w)
 
         def rhs(t, v):
             e = np.exp(t)
-            d = min(max(e - d0, 0.0), self.span)
+            d = min(max(e - d0, self.start), self.span)
             return [float(self.s(d)) * e, v[0] * e, v[0] * d * e]
 
-        stops = [0.0] + sorted(x for x in extra if 0.0 < x < self.span) + [self.span]
+        stops = [self.start] + sorted(x for x in extra if self.start < x < self.span) + [self.span]
         v, sols = np.zeros(3), []
         for a, b in zip(stops[:-1], stops[1:]):
             sol = solve_ivp(rhs, (np.log(a + d0), np.log(b + d0)), v, method="DOP853", rtol=1e-12, atol=1e-14,
@@ -138,6 +146,8 @@ class Wall:
             sols.append((b, sol.sol))
 
         def at(d):
+            if d <= self.start:
+                return np.zeros(3)
             for b, f in sols:
                 if d <= b:
                     return f(np.log(d + d0))
@@ -313,6 +323,10 @@ def main():
     print()
     print("Fully rough law (xi = 1 whenever b > 0), cases 1-15")
     coarse.full = fine.full = True
+    report(coarse, fine, CASES[:15])
+    print()
+    print("Revision 2 (U = 0 up to delta), cases 1-15")
+    coarse.rev2 = fine.rev2 = True
     report(coarse, fine, CASES[:15])
 
 
