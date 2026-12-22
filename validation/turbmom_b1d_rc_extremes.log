@@ -14,3 +14,19 @@ curved_R35     sa   turbulent    Cf_concave       first 0.00467968 second 0.0046
 curved_R35     sst  turbulent    Cf_convex        first 0.0041025 second 0.00410236 diff   0.033 PASS
 curved_R35     sst  turbulent    Cf_concave       first 0.00454786 second 0.00454776 diff   0.023 PASS
 {'PASS': 14, 'FAIL': 0, 'unsettled': 0}
+laminar switch: first code state and max mu_t/mu per start; second code max mu_t/mu; diff in units of 0.1 %
+channel_Ro1.90 sa   first mu_t/mu 1.015 1.015  second mu_t/mu 1.014
+channel_Ro1.90 sa   Retau_unstable   turbulent first 312.583 second 312.568 diff   0.045 PASS
+channel_Ro1.90 sa   Retau_stable     turbulent first 290.283 second 290.274 diff   0.031 PASS
+channel_Ro1.91 sa   first mu_t/mu 0.991 0.991  second mu_t/mu 0.991
+channel_Ro1.91 sa   Retau_unstable   laminar   first 311.565 second 311.551 diff   0.045 PASS
+channel_Ro1.91 sa   Retau_stable     laminar   first 289.884 second 289.875 diff   0.030 PASS
+pipe_N0.97     sa   first mu_t/mu 1.069 1.069  second mu_t/mu 1.069
+pipe_N0.97     sa   lambda           turbulent first 0.00101254 second 0.00101247 diff   0.068 PASS
+pipe_N0.98     sa   first mu_t/mu 0.930 0.930  second mu_t/mu 0.930
+pipe_N0.98     sa   lambda           laminar   first 0.000953506 second 0.000953494 diff   0.013 PASS
+pipe_N1.84     sst  first mu_t/mu 1.027 1.027  second mu_t/mu 1.027
+pipe_N1.84     sst  lambda           turbulent first 0.00103165 second 0.00103163 diff   0.014 PASS
+pipe_N1.86     sst  first mu_t/mu 0.955 0.955  second mu_t/mu 0.955
+pipe_N1.86     sst  lambda           laminar   first 0.000999028 second 0.000998982 diff   0.046 PASS
+{'PASS': 8, 'FAIL': 0, 'unsettled': 0}

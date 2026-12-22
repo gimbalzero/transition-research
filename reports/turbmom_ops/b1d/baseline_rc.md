@@ -143,7 +143,19 @@ Scripts `validation/turbmom_b1d_rc_*.py`, logs beside them; `tests/test_turbmom_
 **Off-row extremes** (`_extremes`, added at the judge's gate; no row, checked against the frozen inputs): 14 outputs
 agree within 0.007 %: PASS. Turbulent: pipe Re_b 1e5, N 0.3; curved Re_b 80000, r_c/H 3.5 and 35. **Laminar in both
 codes, so they do not test the correction in turbulence:** S-A-RC rotating channel Re_b 30000, Ro 2.5; both models,
-pipe Re_b 1e5, N 3. The two codes have not been compared in a turbulent state at high N or high Ro.
+pipe Re_b 1e5, N 3. 
+**At the laminar switch** (max mu_t/mu = 1, SPEC section 4; same script and log), located with the first code off-row
+and then computed by both codes just below and above it:
+
+| column, flow | last turbulent / first laminar tried | max mu_t/mu, both codes |
+|---|---|---|
+| S-A-RC, rotating channel, Re_b 25000 | Ro 1.90 / 1.91 | 1.015, 1.014 / 0.991, 0.991 |
+| S-A-RC, rotating pipe, Re_b 1e5 | N 0.97 / 0.98 | 1.069, 1.069 / 0.930, 0.930 |
+| SST-VRC, rotating pipe, Re_b 1e5 | N 1.84 / 1.86 | 1.027, 1.027 / 0.955, 0.955 |
+
+Both codes put each switch in the same interval, and the 8 outputs on both sides agree within 0.007 %: PASS. So the
+codes are compared in the turbulent state up to the highest N and Ro at which there is one. "Laminar" here is the
+threshold: the eddy viscosity has not vanished just above it.
 
 **Not verified / failures**
 
