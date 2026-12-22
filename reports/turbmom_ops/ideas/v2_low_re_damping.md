@@ -1,7 +1,8 @@
 # Near-wall damping at low Reynolds number (version 2)
 
 Status: **negative. Both forms are finished; no candidate stands** (section 15). What remains are two findings from simulation data: at low Re_τ
-the whole near-wall layer follows the falling stress, not the local stress (section 8), and version 1's error above y⁺ 30 is the
+the near-wall length falls with the stress but does not follow the local stress ([own page](buffer_layer_uniform_fall.md), which
+limits the wording of section 8: the fall is uniform over height only up to Re_τ about 180), and version 1's error above y⁺ 30 is the
 damping function's shape, not the outer length (section 16). Screen-grade, not judged. Author: a helper session. No benchmark row was
 solved or compared for this page.
 
@@ -324,10 +325,23 @@ A = 24.9 (from 25.2). The fit hardly moves, so the offset of section 9 stays: my
   makes the centre velocity too high.
 - At channel 109 and 150 and pipe 181, y⁺ 30 to 100 reaches into the core, so the two can't be separated there.
 
-**For whoever takes this up:** a damping needs a shape that is right at constant stress first, and then one factor for the whole layer that
-falls about as 30/Re_τ in channel and pipe, not at all in the boundary layer, and does not count a fall of stress due to geometry alone.
+**For whoever takes this up:** a damping needs a shape that is right at constant stress first, and then a fall with Re_τ that is
+uniform over the layer at low Re_τ, stays near the wall at high Re_τ, does not appear at all in the boundary layer, and does not count a fall of stress due to geometry alone.
 
 ## 17. Count after S-DAMP-4
 
 Forms: 4 (unchanged). S-DAMP-4 adds 15 for the form (2 fitted, 6 seen, 2 without data, 5 untouched cases), 22 for the two other edge values on 11 of them, and 7 for
 version 1 on flows not solved before: 44. **Total 66.** One one-parameter fit, not counted as a scan. S-DAMP-5 has no candidate.
+
+## 18. Points that crossed with section 15
+
+- **Sink flow.** The coordinator asked for an off-row sink-flow line. The message reached me after the test had been run and lost, so the
+  sink flow was not solved: the outcome could not change.
+- **Nearest work:** Cebeci 1970 (through NASA CR-1893): the stress at y⁺ 11.8, in the damping only. The driving-eddy form is rated N1, its implicit
+  edge with the length below it at most N2.
+- **Existence.** The edge needs d⁺τ̂^½ = A. In a channel or pipe the largest value is 0.385 Re_τ, so there is none below Re_τ 65.5 (A = 25.2) or 64.7 (24.9). The
+  search's 110 is right for the exponent p + ½, not for this form. Below that the code takes the height of the largest value. That is
+  continuous, but the rule does not follow from the argument there: "no eddy lives on its own" should mean laminar, and the form does
+  not give it. The same holds for a sink flow at high K.
+- **More than one edge** is possible when the stress changes along the way. The code takes the one nearest the wall, because the foot of an eddy
+  reaches down from the first eddy that can live. For a stress that only rises from the wall there is exactly one.
