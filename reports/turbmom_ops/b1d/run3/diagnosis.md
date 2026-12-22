@@ -22,7 +22,8 @@ below say which physics is missing; they never set a constant. 81 of the 110 row
    That agrees with the class limit already on file, and is no proof that a transport equation passes.
 2. **Low Reynolds number is a miss of its own, new on this list.** The nearly plane annuli and the slowest supersonic case are too high by amounts that shrink
    as Re grows. The channel row at Re_τ 186 passes, but only just: bulk velocity 0.8% low, which is friction 1.6% high; at Re_τ 160 the friction is 4% high. The damping form was fitted to
-   rows above 186. Test, off the rows and before any new form: the rule against published channel data at Re_τ 80 to 180. If it isn't high there, this reading is wrong.
+   rows above 186. **Tested the same evening, off the rows** (line first: more than 2% high at Re_τ 150, more at 109; [script](../screens/low_re_channel.py), simulations of Iwamoto, Suzuki & Kasagi 2002): friction +2.9% at 150 and
+   +8.3% at 109. The reading stands for the plane channel. It explains only part of the annulus at 0.99 (4% high at Re_τ about 160), and nothing is shown for the supersonic rows.
 3. **No single repair can reach every row.** At least roughness, the low-Re damping and a carrier of non-local effects are separate pieces. They are derived separately and join in
    one version.
 
