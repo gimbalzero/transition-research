@@ -1,0 +1,10 @@
+c=0.38 Om*tau=1.0 S*tau=4.4 F=0.969 data=0.86 F/data=1.13  uv0/vv0=0.67 uv ratio=1.01 vv ratio=1.04
+c=0.38 Om*tau=1.7 S*tau=4.9 F=0.974 data=0.71 F/data=1.37  uv0/vv0=0.74 uv ratio=1.10 vv ratio=1.13
+c=0.38 Om*tau=3.4 S*tau=5.9 F=1.147 data=0.51 F/data=2.25  uv0/vv0=0.88 uv ratio=1.80 vv ratio=1.57
+c=0.38 Om*tau=9.5 S*tau=8.4 F=1.655 data=0.26 F/data=6.36  uv0/vv0=1.20 uv ratio=27.26 vv ratio=16.47
+c=0.38 Om*tau=22.1 S*tau=9.9 F=1.217 data=0.21 F/data=5.79  uv0/vv0=1.39 uv ratio=851.78 vv ratio=699.94
+c=1.0 Om*tau=1.0 S*tau=4.4 F=1.576 data=0.86 F/data=1.83  uv0/vv0=1.58 uv ratio=2.52 vv ratio=1.60
+c=1.0 Om*tau=1.7 S*tau=4.9 F=2.175 data=0.71 F/data=3.06  uv0/vv0=1.73 uv ratio=8.43 vv ratio=3.88
+c=1.0 Om*tau=3.4 S*tau=5.9 F=2.357 data=0.51 F/data=4.62  uv0/vv0=2.01 uv ratio=170.14 vv ratio=72.20
+c=1.0 Om*tau=9.5 S*tau=8.4 F=1.664 data=0.26 F/data=6.40  uv0/vv0=2.67 uv ratio=875237.12 vv ratio=525932.73
+c=1.0 Om*tau=22.1 S*tau=9.9 F=1.080 data=0.21 F/data=5.14  uv0/vv0=3.03 uv ratio=29433611217.97 vv ratio=27245557110.85

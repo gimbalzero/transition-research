@@ -1,0 +1,37 @@
+EB-RSM (Manceau 2015 Appendix C, g2 = 0), second solver: degree-4 finite elements, Newton
+Derivation check (cylindrical forms against Cartesian operators, sympy): all differences zero
+Laminar exact solutions (turbulence off, same assembly)
+  plane channel, fixed flow rate     converged=True  max profile error < 1e-12  wall stress error < 1e-12
+  rotating pipe (axial + solid body) converged=True  max profile error < 1e-12  wall stress error < 1e-12
+  curved channel, fixed flow rate    converged=True  max profile error < 1e-9  wall stress error < 1e-12
+Resolutions: 32 and 48 elements per wall-to-centre (channels) or axis-to-wall (pipe), 5 nodes per element
+Converged: largest relative Newton update < 1e-9 with a pseudo-time step above 1e7 (h/U units)
+'momentum balance': global force balance of the wall stresses; 'pointwise wall stress': relative
+difference of nu dU/dn at the wall node from the variationally consistent flux that is reported
+A  plane channel Re_tau=392.2
+  n=32  converged, update < 1e-12  C_f=0.0063944 | momentum balance < 1e-12 | pointwise wall stress < 1e-6
+  n=48  converged, update < 1e-12  C_f=0.0063942 | momentum balance < 1e-12 | pointwise wall stress < 1e-7
+  largest friction difference between resolutions < 1e-4: OK (< 0.3%)
+B  rotating channel Ro=0.15 (reached from Ro = 0.12, 0.13, 0.14, 0.145)
+  n=32  converged, update < 1e-11  unstable=0.0028716  stable=0.0011767 | momentum balance < 1e-12 | pointwise wall stress < 1e-5
+  n=48  converged, update < 1e-12  unstable=0.0028716  stable=0.0011771 | momentum balance < 1e-12 | pointwise wall stress < 1e-5
+  largest friction difference between resolutions < 1e-3: OK (< 0.3%)
+B  rotating channel Ro=0.45
+  n=32  converged, update < 1e-12  unstable=0.0024493  stable=0.00051823 | momentum balance < 1e-12 | pointwise wall stress < 1e-5
+  n=48  converged, update < 1e-12  unstable=0.0024493  stable=0.00051823 | momentum balance < 1e-12 | pointwise wall stress < 1e-5
+  largest friction difference between resolutions < 1e-5: OK (< 0.3%)
+C  rotating pipe N=0.5
+  n=32  converged, update < 1e-12  lambda=0.018113 | momentum balance < 1e-12 | pointwise wall stress < 1e-5
+  n=48  converged, update < 1e-12  lambda=0.018112 | momentum balance < 1e-12 | pointwise wall stress < 1e-5
+  largest friction difference between resolutions < 1e-4: OK (< 0.3%)
+C  rotating pipe N=1
+  n=32  converged, update < 1e-12  lambda=0.0055719 | momentum balance < 1e-12 | pointwise wall stress < 1e-5
+  n=48  converged, update < 1e-12  lambda=0.0055708 | momentum balance < 1e-12 | pointwise wall stress < 1e-6
+  largest friction difference between resolutions < 1e-3: OK (< 0.3%)
+D  curved channel r_c/H=20
+  n=32  converged, update < 1e-12  Cf_inner=0.0041912  Cf_outer=0.0056901 | momentum balance < 1e-12 | pointwise wall stress < 1e-5
+  n=48  converged, update < 1e-12  Cf_inner=0.0041912  Cf_outer=0.0056902 | momentum balance < 1e-12 | pointwise wall stress < 1e-5
+  largest friction difference between resolutions < 1e-4: OK (< 0.3%)
+Frame check: N=1 pipe solved in the wall frame (Coriolis) against the inertial frame, n=32
+  converged=True/True  lambda 0.0055719 / 0.0055719  relative difference < 1e-12
+All points converged and grid-independent

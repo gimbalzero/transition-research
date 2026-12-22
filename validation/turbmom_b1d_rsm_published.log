@@ -1,0 +1,81 @@
+
+Re_b 2500 Ro 0.0000
+    n   200  start    1  tol 1e-09  unstable 4.112747e-03  stable 4.112747e-03  max nu_t/nu    16.35  converged
+    n   400  start    1  tol 1e-09  unstable 4.109896e-03  stable 4.109896e-03  max nu_t/nu    16.34  converged
+    n   200  start   10  tol 1e-09  unstable 4.112747e-03  stable 4.112747e-03  max nu_t/nu    16.35  converged
+    n   400  start   10  tol 1e-09  unstable 4.109896e-03  stable 4.109896e-03  max nu_t/nu    16.34  converged
+    n   400  start    1  tol 1e-10  unstable 4.109896e-03  stable 4.109896e-03  max nu_t/nu    16.34  converged
+  status: ok
+
+Re_b 7000 Ro 0.0000
+    n   200  start    1  tol 1e-09  unstable 3.193591e-03  stable 3.193591e-03  max nu_t/nu    36.57  converged
+    n   400  start    1  tol 1e-09  unstable 3.191085e-03  stable 3.191085e-03  max nu_t/nu    36.57  converged
+    n   200  start   10  tol 1e-09  unstable 3.193591e-03  stable 3.193591e-03  max nu_t/nu    36.57  converged
+    n   400  start   10  tol 1e-09  unstable 3.191085e-03  stable 3.191085e-03  max nu_t/nu    36.57  converged
+    n   400  start    1  tol 1e-10  unstable 3.191085e-03  stable 3.191085e-03  max nu_t/nu    36.57  converged
+  status: ok
+
+Re_b 2500 Ro 0.1667
+    n   200  start    1  tol 1e-09  unstable 5.651910e-03  stable 1.958807e-03  max nu_t/nu    77.63  converged
+    n   400  start    1  tol 1e-09  unstable 5.647478e-03  stable 1.958166e-03  max nu_t/nu   302.36  converged
+    n   200  start   10  tol 1e-09  unstable 5.651910e-03  stable 1.958807e-03  max nu_t/nu    77.63  converged
+    n   400  start   10  tol 1e-09  unstable 5.647478e-03  stable 1.958166e-03  max nu_t/nu   302.36  converged
+    n   400  start    1  tol 1e-10  unstable 5.647478e-03  stable 1.958166e-03  max nu_t/nu   302.36  converged
+  status: ok
+
+Re_b 2500 Ro 0.5000
+    n   200  start    1  tol 1e-09  unstable 6.043134e-03  stable 2.155168e-03  max nu_t/nu    82.76  converged
+    n   400  start    1  tol 1e-09  unstable 6.038042e-03  stable 2.154376e-03  max nu_t/nu    31.40  converged
+    n   200  start   10  tol 1e-09  unstable 6.043134e-03  stable 2.155168e-03  max nu_t/nu    82.76  converged
+    n   400  start   10  tol 1e-09  unstable 6.038042e-03  stable 2.154376e-03  max nu_t/nu    31.40  converged
+    n   400  start    1  tol 1e-10  unstable 6.038042e-03  stable 2.154376e-03  max nu_t/nu    31.40  converged
+  status: ok
+
+Re_b 2500 Ro 1.5000
+    n   200  start    1  tol 1e-09  unstable 2.966359e-03  stable 1.752105e-03  max nu_t/nu     5.32  converged
+    n   400  start    1  tol 1e-09  unstable 2.964695e-03  stable 1.751661e-03  max nu_t/nu     5.32  converged
+    n   200  start   10  tol 1e-09  unstable 2.966359e-03  stable 1.752105e-03  max nu_t/nu     5.32  converged
+    n   400  start   10  tol 1e-09  unstable 2.964695e-03  stable 1.751661e-03  max nu_t/nu     5.32  converged
+    n   400  start    1  tol 1e-10  unstable 2.964695e-03  stable 1.751661e-03  max nu_t/nu     5.32  converged
+  status: ok
+
+Re_b 7000 Ro 0.1667
+    n   200  start    1  tol 1e-09  unstable 3.839539e-03  stable 1.131049e-03  max nu_t/nu   307.96  converged
+    n   400  start    1  tol 1e-09  unstable 3.836030e-03  stable 1.129700e-03  max nu_t/nu   204.72  converged
+    n   200  start   10  tol 1e-09  unstable 3.839539e-03  stable 1.131049e-03  max nu_t/nu   307.96  converged
+    n   400  start   10  tol 1e-09  unstable 3.836030e-03  stable 1.129700e-03  max nu_t/nu   204.72  converged
+    n   400  start    1  tol 1e-10  unstable 3.836030e-03  stable 1.129700e-03  max nu_t/nu   204.72  converged
+  status: ok
+
+Re_b 7000 Ro 0.5000
+    n   200  start    1  tol 1e-09  unstable 3.711816e-03  stable 1.048057e-03  max nu_t/nu   101.76  converged
+    n   400  start    1  tol 1e-09  unstable 3.709180e-03  stable 1.047721e-03  max nu_t/nu    51.70  converged
+    n   200  start   10  tol 1e-09  unstable 3.711816e-03  stable 1.048057e-03  max nu_t/nu   101.76  converged
+    n   400  start   10  tol 1e-09  unstable 3.709180e-03  stable 1.047721e-03  max nu_t/nu    51.70  converged
+    n   400  start    1  tol 1e-10  unstable 3.709180e-03  stable 1.047721e-03  max nu_t/nu    51.70  converged
+  status: ok
+
+Re_b 7000 Ro 1.5000
+    n   200  start    1  tol 1e-09  unstable 1.159338e-03  stable 6.655875e-04  max nu_t/nu    46.68  converged
+    n   400  start    1  tol 1e-09  unstable 1.159028e-03  stable 6.655280e-04  max nu_t/nu     6.79  converged
+    n   200  start   10  tol 1e-09  unstable 1.159338e-03  stable 6.655875e-04  max nu_t/nu    46.68  converged
+    n   400  start   10  tol 1e-09  unstable 1.159028e-03  stable 6.655280e-04  max nu_t/nu     6.79  converged
+    n   400  start    1  tol 1e-10  unstable 1.159028e-03  stable 6.655280e-04  max nu_t/nu     6.79  converged
+  status: ok
+
+u_tau over the non-rotating u_tau0 (model u_tau0/U_b: Re_b 2500: 0.064108, Re_b 7000: 0.056490)
+ Re_b      Ro wall          ours    paper     diff status       verdict
+ 2500  0.1667 unstable     1.172    1.172   +0.000 ok           pass
+ 2500  0.1667 stable       0.690    0.690   +0.000 ok           pass
+ 2500  0.5000 unstable     1.212    1.212   +0.000 ok           pass
+ 2500  0.5000 stable       0.724    0.724   +0.000 ok           pass
+ 2500  1.5000 unstable     0.849    0.850   -0.001 ok           pass
+ 2500  1.5000 stable       0.653    0.653   -0.000 ok           pass
+ 7000  0.1667 unstable     1.096    1.097   -0.001 ok           pass
+ 7000  0.1667 stable       0.595    0.595   -0.000 ok           pass
+ 7000  0.5000 unstable     1.078    1.078   +0.000 ok           pass
+ 7000  0.5000 stable       0.573    0.573   -0.000 ok           pass
+ 7000  1.5000 unstable     0.603    0.603   -0.000 ok           pass
+ 7000  1.5000 stable       0.457    0.457   -0.000 ok           pass
+
+within the pass line: 12 of 12
