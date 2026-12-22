@@ -1,6 +1,7 @@
 # At low Reynolds number the near-wall length does not follow the local stress
 
-Status: an observation from published simulations, screen-grade, not judged. No model, no fit. It was found while looking for something else
+Status: an observation from published simulations, **judged UPHELD WITH LIMITS** (`judge/v2_low_re_audit.md`, second part; this page is corrected
+to it). Screen-grade. No model, no fit. It was found while looking for something else
 ([page](v2_low_re_damping.md)), so it is a reading and not the outcome of a test.
 [Script](../b1d/screens/buffer_uniform_fall.py), [output](../b1d/screens/buffer_uniform_fall_output.txt).
 
@@ -26,18 +27,24 @@ and pipe, with f growing eightfold from y⁺ 5 to 40.
 
 ## What it shows
 
-1. **No power of the local stress describes it.** f never grows with height the way the stress does. It is flat at low Re_τ and falls with height at high Re_τ.
-2. **Up to Re_τ about 180 the fall is the same from y⁺ 5 to 40**, within 10 to 17% of itself.
-3. **Above that it is not uniform.** It is largest near the wall and fades upwards. At y⁺ 5 it stays near 32 to 47 over Re_τ in every channel and pipe,
-   about seven times the fall of the stress there. At y⁺ 40 it drops from 39 to 9 over Re_τ between Re_τ 109 and 1000.
-4. **It is not low Re_τ as such.** The boundary layer without pressure gradient has no fall above its scatter, about 0.03 (0.06 at one height).
+What may be claimed, in the judge's words:
 
-"One stress for the whole buffer layer" is therefore a fair summary only up to Re_τ about 180. My earlier messages said it without that limit.
+> In channels and pipes at Re_τ of about 180 and below, the mixing length at fixed y⁺ is shorter than at high Re_τ by nearly the same factor from
+> y⁺ 5 to 40. No power of the local stress gives this, and the zero-pressure-gradient layer at Re_τ 252 and above doesn't show it.
+
+- The spread over height is 10 to 19%, with two more channels the judge added (Lee & Moser at 182: 0.18, 0.17, 0.15, 0.15, 0.17 at y⁺ 5, 10, 20, 30, 40).
+- **A pipe and a channel at equal stress differ.** At Re_τ about 181 the stress is the same at every height, yet the pipe falls 1.35 to 1.7 times as much. So one
+  stress for the buffer layer is not the full description, not even below 180.
+- The mean pressure gradient is twice as large in the pipe, but it can't act by itself: at constant density it appears in no equation for the
+  fluctuations, only through the mean velocity. What is left is geometry, the converging wall.
+
+**Withdrawn.** "Fades with height above Re_τ 180": that comes largely from the reference. Divided by the boundary layer at 1272 the fall is about uniform
+at every Re_τ. Neither "uniform" nor "fading" above 180 is established. "32 to 47 over Re_τ at y⁺ 5 in every channel and pipe": other channels give 24 to 30.
 
 ## Uncertainty
 
-- Reference: against the channel at Re_τ 1000 the spreads are 0.16, 0.20, 0.09, 0.20, 0.33 and 0.55 for the first six rows. The order stays, the
-  sizes at Re_τ 361 and above don't.
+- Reference: against the channel at Re_τ 1000 the spreads are 0.16, 0.20, 0.09, 0.20, 0.33 and 0.55 for the first six rows. The sizes at Re_τ 361
+  and above depend on the reference.
 - Taking −uv from the total-stress balance instead of the table moves the mean by at most 0.002.
 - The boundary layer's scatter, 0.03, is as large as f itself at Re_τ 1000. Those two rows carry little weight.
 - No error bars from the sources were used. The channels at 109 and 150 are one laboratory's, the pipes one group's.
@@ -46,10 +53,12 @@ and pipe, with f growing eightfold from y⁺ 5 to 40.
 ## What would refute it
 
 - A second simulation of a channel or pipe at Re_τ 80 to 180 where f grows by more than half from y⁺ 5 to 40.
-- A plane Couette flow at Re_τ 100 to 150 whose length falls by more than 10% over y⁺ 5 to 15: its stress doesn't fall, so point 4 says it shouldn't.
+- **Plane Couette flow, line written before anyone looks.** One simulation at Re_τ 100 to 150 that is not a row; mean f over y⁺ 5 to 15 against channel Re_τ 5200.
+  At most 0.05: falling stress is needed for the fall. At least 0.10: it is not, and "no power of the local stress" stops being about stress at all.
+  Between: undecided. Channels at 109 and 150 have 0.33 and 0.20.
 - A boundary layer without pressure gradient at Re_τ below 250 with a fall as large as a channel's.
 
 ## Known before
 
 The coordinator's prior-art search (short) found no published test of a common stress against the local one. Kays 1971 says that damping by local stress has
-the right trend and too weak an effect, which agrees with point 1. Cebeci 1970 takes the stress at y⁺ 11.8 in the damping; that is a model, not such a test.
+the right trend and too weak an effect, which agrees with this page. Cebeci 1970 takes the stress at y⁺ 11.8 in the damping; that is a model, not such a test.

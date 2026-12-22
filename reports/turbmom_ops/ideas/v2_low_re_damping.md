@@ -1,10 +1,9 @@
 # Near-wall damping at low Reynolds number (version 2)
 
-Status: **negative. Both forms are finished; no candidate stands** (section 15). What remains are two findings from simulation data: at low Re_τ
-the near-wall length falls with the stress but does not follow the local stress ([own page](buffer_layer_uniform_fall.md), which
-limits the wording of section 8: the fall is uniform over height only up to Re_τ about 180), and version 1's error above y⁺ 30 is the
-damping function's shape, not the outer length (section 16). Screen-grade, not judged. Author: a helper session. No benchmark row was
-solved or compared for this page.
+Status: **negative, judged UPHELD WITH LIMITS** (`judge/v2_low_re_audit.md`). Both forms are finished; no candidate stands (section 15). A factor for the whole
+layer is not refuted, only this form of it. Two findings remain: the near-wall length falls at low Re_τ without following the local
+stress ([own page](buffer_layer_uniform_fall.md), which limits the wording of section 8), and version 1's length has the wrong shape at y⁺ 40 to 80
+(section 16). Screen-grade. Author: a helper session. No benchmark row was solved or compared for this page.
 
 ## 1. Question
 
@@ -317,16 +316,20 @@ A = 24.9 (from 25.2). The fit hardly moves, so the offset of section 9 stays: my
 | channel 5200 | 1.04 | 0.93 | 0.87 | 0.86 | 0.90 | 0.94 | 0.99 |
 
 - **The error stays at fixed y⁺** from Re_τ 361 to 5200: the length is about 15% short at y⁺ 40 to 80 and right from about 150. At fixed y/h it
-  does not stay. So it is the damping function (C4: the exponential reaches 1 too slowly), **not the outer length.**
+  does not stay. So the error at y⁺ 40 to 80 belongs to the wall layer's shape, not to the outer length. *Corrected after the judge:* below Re_τ 1000 this
+  leans on the fitted p and q, so the shape should be read at 1000 and above; and a faster damping alone does not repair the length, because
+  the simulated length passes κy ([next page](v2_wall_layer_shape.md)).
 - It gives +1.6 to +2.6% of U_b between y⁺ 30 and 100 in every flow, nearly all of the error above 30. The opposite error below 30
   cancels it at high Re_τ.
-- **The outer length is a separate, smaller matter for friction.** Between y/h 0.2 and 0.5 it gives −0.8 to +0.1% of U_b. From y/h 0.8 outwards the length is far too
+- **The outer length matters too** (*corrected*: this first said "smaller matter"). At Re_τ 1000 and above the error below y⁺ 30 cancels only 59 to 68% of the one at
+  30 to 100; the rest comes from beyond y⁺ 100 (−0.75% of U_b at channel 1000, −0.58% at 5200). Between y/h 0.2 and 0.5 it gives −0.8 to +0.1% of U_b. From y/h 0.8 outwards the length is far too
   short (0.5 to 0.8 of the simulation's at 0.8, about 0.1 to 0.2 at 0.95), because it vanishes with the stress. That costs at most 0.3% of U_b but
   makes the centre velocity too high.
 - At channel 109 and 150 and pipe 181, y⁺ 30 to 100 reaches into the core, so the two can't be separated there.
 
 **For whoever takes this up:** a damping needs a shape that is right at constant stress first, and then a fall with Re_τ that is
-uniform over the layer at low Re_τ, stays near the wall at high Re_τ, does not appear at all in the boundary layer, and does not count a fall of stress due to geometry alone.
+nearly uniform over the layer up to Re_τ about 180 (above that nothing is established), is 1.35 to 1.7 times larger in a pipe than in a
+channel at equal stress, does not appear at all in the boundary layer, and does not count a fall of stress due to geometry alone.
 
 ## 17. Count after S-DAMP-4
 
@@ -337,7 +340,8 @@ version 1 on flows not solved before: 44. **Total 66.** One one-parameter fit, n
 
 - **Sink flow.** The coordinator asked for an off-row sink-flow line. The message reached me after the test had been run and lost, so the
   sink flow was not solved: the outcome could not change.
-- **Nearest work:** Cebeci 1970 (through NASA CR-1893): the stress at y⁺ 11.8, in the damping only. The driving-eddy form is rated N1, its implicit
+- **Nearest work:** Nickels 2004 (JFM 521, 217; through Zarei et al. 2026, arXiv:2603.23912) already takes the stress at an implicit edge,
+  z_c τ(z_c)^½/ν = 12, for the inner scaling. This form differs by its edge at A and by putting that stress into the length as well. Then Cebeci 1970 (through NASA CR-1893): the stress at y⁺ 11.8, in the damping only. The driving-eddy form is rated N1, its implicit
   edge with the length below it at most N2.
 - **Existence.** The edge needs d⁺τ̂^½ = A. In a channel or pipe the largest value is 0.385 Re_τ, so there is none below Re_τ 65.5 (A = 25.2) or 64.7 (24.9). The
   search's 110 is right for the exponent p + ½, not for this form. Below that the code takes the height of the largest value. That is

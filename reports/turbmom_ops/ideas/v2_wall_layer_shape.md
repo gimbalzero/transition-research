@@ -37,7 +37,8 @@ Version 1's factor divided by its known error at channel Re_τ 5200, that is l_s
 | **needed** | 0.75 | 0.91 | **1.06** | **1.07** | **1.04** | 1.01 |
 
 - At y⁺ 60, about 9 points of the 15 come from the slow approach and 6 from passing κy.
-- It depends on κ. With 0.384 the excess is larger, about 11%. It vanishes only for κ near 0.43, which then misses the layer above y⁺ 150.
+- The judge finds the same independently: 1.05, 1.06, 1.05 at y⁺ 60, 80, 100 (channel 5200) and 1.06, 1.07, 1.05 (channel 1000).
+- It depends on κ: the local value is 0.42 to 0.43 at y⁺ 60 to 200 and 0.39 from 300 (judge). With 0.384 the excess is larger, about 11%. It vanishes only for κ near 0.43, which then misses the layer above y⁺ 150.
 
 **N1, necessary condition.** With κ at or below 0.401, a shape with D ≤ 1 everywhere is wrong between y⁺ 60 and 100. This covers van Driest, any power or
 other argument in the exponential, and the two forms already lost.
@@ -114,20 +115,25 @@ flow with nearly constant stress near the wall, because it belongs to the wall l
 
 ## 6. The low-Re facts, kept apart
 
-They were seen first, so they are requirements. The first is worded with its limit ([page](buffer_layer_uniform_fall.md)).
+They were seen first, so they are requirements. Worded after the judge ([page](buffer_layer_uniform_fall.md)).
 
 | Fact | Route 1 | Route 2 |
 |---|---|---|
-| Fall of about 30 to 47 over Re_τ near the wall; uniform to y⁺ 40 only below Re_τ about 180 | no: it is local | right kind: below the peak the energy is imported, so one amplitude sets the whole layer. **Size not derived** |
-| None in the boundary layer | yes | yes: the stress hardly falls near the wall |
-| A fall by geometry alone does not count | no | **not shown**: production still falls with the stress near a thin cylinder |
+| Up to Re_τ about 180: nearly the same fall from y⁺ 5 to 40 | no: it is local | right kind: below the peak the energy is imported, so one amplitude sets the layer. **Size not derived** |
+| Equal stress, yet 1.35 to 1.7 times more fall in a pipe than in a channel | no: same local stress, same length | possible, not shown: transport is the only term that sees the converging wall, (1/r) d/dr(r …) |
+| None in the boundary layer (Re_τ 252 and above) | yes | yes: the stress hardly falls near the wall |
+| A fall by geometry alone does not count (thin cylinder; untested reading) | no | not shown |
+
+The second fact is the sharpest. The mean pressure gradient can't explain it, since it enters no fluctuation equation. For any rule of the local mean flow and the stress on a plane
+wall it is a contradiction: the rule must contain the radius, or something carried across the layer. Version 1's (r/r_w)^q contains
+it, with q fitted.
 
 ## 7. Assumed, not checked
 
 - Total stress taken as constant; at Re_τ 5200 it is 2% down at y⁺ 100.
 - a₁ from memory; k contains motion that carries no stress, which grows with Re_τ, so a₁ is not a constant in the buffer layer.
-- Prior art on the shape was still being searched when this was written. That l passes κy near y⁺ 60 to 80 is, in terms of X3, the known dip of y dU/dy
-  below 1/κ (from memory), so it is probably not new.
+- Prior art (coordinator's search, N1): the excess is the known buffer-layer overshoot. Monkewitz et al. 2007 and Chauhan et al. 2009 add a fitted bump to the
+  profile; Bi 2026 (arXiv:2612.06983) finds the minimum of y dU/dy at y⁺ about 70, whatever the Re_τ. No derivation of its shape was found.
 - The boundary layer and pipe were not used for section 2; the ratios there are close (0.82 to 0.86 at y⁺ 60, Re_τ 361 to 5200).
 
 ## 8. Recommendation
