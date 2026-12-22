@@ -2,17 +2,18 @@
 are untouched, and the factor has its limits."""
 import numpy as np
 import pytest
+import scipy.sparse as sp
 
 from turbmom import b1d, b1d_rc
 
 
 def test_frozen_solver_is_restored():
-    before = b1d.Problem, b1d.setup, b1d.outputs
+    before = b1d.Problem, b1d.setup, b1d.outputs, b1d.splu
     with pytest.raises(RuntimeError):
         with b1d_rc.corrected():
             assert b1d.Problem is b1d_rc.RCProblem
             raise RuntimeError
-    assert (b1d.Problem, b1d.setup, b1d.outputs) == before
+    assert (b1d.Problem, b1d.setup, b1d.outputs, b1d.splu) == before
 
 
 @pytest.mark.parametrize("model", b1d_rc.MODELS)
@@ -38,3 +39,39 @@ def test_no_column_for_k_omega_or_other_families():
         b1d.Problem(b1d.setup(dict(flow="channel", Re_tau=395, utau=1.0)), "kw", 50)
     with pytest.raises(ValueError):
         b1d_rc.run_case({}, [dict(family="F1")], "sa")
+
+
+def breakdown(text):
+    def raises(*args, **kw):
+        raise RuntimeError(text)
+    return raises
+
+
+def test_non_finite_matrix_is_singular_and_not_factorised(monkeypatch):
+    monkeypatch.setattr(b1d_rc, "_splu", breakdown("SuperLU must not be called"))
+    with pytest.raises(RuntimeError, match="singular: non-finite") as seen:
+        b1d_rc.guarded_splu(sp.csc_matrix(np.diag([1.0, np.nan])))
+    assert b1d.numerical_failure(seen.value)
+
+
+def test_factorisation_error_is_singular_and_others_pass(monkeypatch):
+    A = sp.csc_matrix(np.eye(2))
+    monkeypatch.setattr(b1d_rc, "_splu", breakdown("failed to factorize matrix at line 413 in file dpanel_bmod.c"))
+    with pytest.raises(RuntimeError) as seen:
+        b1d_rc.guarded_splu(A)
+    assert b1d.numerical_failure(seen.value)
+    monkeypatch.setattr(b1d_rc, "_splu", breakdown("something else"))
+    with pytest.raises(RuntimeError, match="something else") as seen:
+        b1d_rc.guarded_splu(A)
+    assert not b1d.numerical_failure(seen.value)
+
+
+@pytest.mark.parametrize("model", b1d_rc.MODELS)
+def test_breakdown_is_a_failed_iteration(model, monkeypatch):
+    """Newton reports no convergence, the march shortens its step and gives up, and nothing is raised."""
+    monkeypatch.setattr(b1d_rc, "_splu", breakdown("failed to factorize matrix at line 413 in file dpanel_bmod.c"))
+    with b1d_rc.corrected():
+        P = b1d.Problem(b1d.setup(dict(flow="channel", Re_tau=395, utau=1.0)), model, 50)
+        F, g = P.start(1.0)
+        assert P.newton(F, g) == (False, 0)
+        assert P.march(F, g, maxit=50) is False

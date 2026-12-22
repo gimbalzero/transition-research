@@ -18,7 +18,7 @@ from . import b1d, b1d_rows_map
 CONSTANTS = {"sa": (1.0, 12.0, 1.0), "sst": (1.0, 2.0, 1.0)}      # c_r1, c_r2, c_r3
 MODELS = ("sa", "sst")
 FLOWS_FULL_WIDTH = ("rotating_channel",)
-_Problem, _setup, _outputs = b1d.Problem, b1d.setup, b1d.outputs
+_Problem, _setup, _outputs, _splu = b1d.Problem, b1d.setup, b1d.outputs, b1d.splu
 
 
 def invariants(planar, a, s, q, om, Om):
@@ -115,6 +115,20 @@ class RCProblem(_Problem):
         return R
 
 
+def guarded_splu(A, *args, **kw):
+    """SuperLU, with the two breakdowns it met on a side column (baseline_rc.md section 10) reported as a singular
+    matrix, which the frozen solver already handles as a failed iteration: a matrix with a non-finite entry (not
+    handed to SuperLU at all) and SuperLU's "failed to factorize matrix".  Any other error is passed on."""
+    if not np.isfinite(A.data).all():
+        raise RuntimeError("matrix treated as singular: non-finite entries")
+    try:
+        return _splu(A, *args, **kw)
+    except RuntimeError as exc:
+        if "failed to factorize matrix" in str(exc):
+            raise RuntimeError(f"matrix treated as singular: {exc}") from exc
+        raise
+
+
 def rc_setup(case, inertial=False, **over):
     if inertial:
         raise ValueError("no inertial-frame side value for the rotation/curvature columns")
@@ -132,12 +146,12 @@ def rc_outputs(case, sol, inertial=False):
 @contextmanager
 def corrected():
     """the frozen solver with the correction, for the length of the block."""
-    before = b1d.Problem, b1d.setup, b1d.outputs
-    b1d.Problem, b1d.setup, b1d.outputs = RCProblem, rc_setup, rc_outputs
+    before = b1d.Problem, b1d.setup, b1d.outputs, b1d.splu
+    b1d.Problem, b1d.setup, b1d.outputs, b1d.splu = RCProblem, rc_setup, rc_outputs, guarded_splu
     try:
         yield
     finally:
-        b1d.Problem, b1d.setup, b1d.outputs = before
+        b1d.Problem, b1d.setup, b1d.outputs, b1d.splu = before
 
 
 def run_case(case, rows, model, **kw):

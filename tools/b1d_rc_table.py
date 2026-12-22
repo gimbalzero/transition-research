@@ -4,6 +4,10 @@ S-A and SST results beside.  Side values: never added to a headline or a score.
 
     python tools/b1d_rc_table.py RUN_DIR SA_SCORES.md SST_SCORES.md > table.md
 
+A part that broke off leaves no record.  RUN_DIR/breakdowns.json, written by hand from the part's log and saved
+solves ({"<model>_<index>": {"rows": [...], "grid": intervals, "start": 1 or 10}}), gives its rows the words "not
+finished: ..."; they are neither passed nor the model's failure.
+
 The status words are the frozen scorer's, worked out from the records' raw numbers (tools/b1d_score.py, imported).
 A row with a Newton correction above the held limit is printed as held, without a value.  The capped column prints its
 own words where no pair was accepted by 3200 intervals.  S-A and SST are copied from the published score files.
@@ -30,6 +34,17 @@ def records(run):
         assert d["format"] == "b1d-rc-side-1" and not d["trial"], path.name
         for rid, rec in d["rows"].items():
             out[rid, d["model"]] = (rec, d["grid_cap"])
+    return out
+
+
+def broken(run):
+    """{(row_id, model): words} of the parts that broke off."""
+    path = Path(run) / "breakdowns.json"
+    out = {}
+    for part, d in (json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}).items():
+        words = (f"not finished: singular matrix on {d['grid']} intervals, start {d['start']}; finer grids not tried")
+        for rid in d["rows"]:
+            out[rid, part.rsplit("_", 1)[0]] = words
     return out
 
 
@@ -70,8 +85,8 @@ def cell(x):
 
 def main(run, sa_file, sst_file):
     rows = {i: r for i, r in S.load_rows().items() if r["family"] == "F3"}
-    got = records(run)
-    missing = [(i, m) for i in rows for m in COLUMNS if (i, m) not in got]
+    got, off = records(run), broken(run)
+    missing = [(i, m) for i in rows for m in COLUMNS if (i, m) not in got and (i, m) not in off]
     base = {"sa_rc": ("S-A", published(sa_file, "S-A")), "sst_vrc": ("SST", published(sst_file, "SST"))}
     counts = {m: {} for m in COLUMNS}
     print("# F3 side columns: S-A-RC and SST-VRC (side values; never in a headline; no ranking on small differences)\n")
@@ -90,12 +105,16 @@ def main(run, sa_file, sst_file):
         for rid, row in rows.items():
             b = table[rid]                                        # published: (status, value, error)
             if (rid, model) not in got:
-                print(f"| {rid} | {100 * row['w']:.2f}% | | | not run | | {b[1]} | {b[2]} | {b[0]} | |")
+                words = off.get((rid, model), "not run")
+                counts[model][words.split(":")[0]] = counts[model].get(words.split(":")[0], 0) + 1
+                print(f"| {rid} | {100 * row['w']:.2f}% | | | {words} | | {b[1]} | {b[2]} | {b[0]} | |")
                 continue
             rec, cap = got[rid, model]
             status, value, error, shown = judged(rid, row, rec, cap)
             counts[model][status] = counts[model].get(status, 0) + 1
             labels = list(rec["notes"])
+            if (rid, model) in off:
+                labels.append(f"repeat; first attempt {off[rid, model]}")
             if status == CAPPED:
                 labels = [x for x in labels if x != CAPPED]
                 status_text = "**" + CAPPED + "**"
