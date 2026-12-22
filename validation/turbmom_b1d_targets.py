@@ -21,6 +21,9 @@ ROWS = DOC["rows"]
 lines, flagged, none = [], [], []
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import b1d_bands  # noqa: E402
+
 def emit(s):
     print(s, flush=True)
     lines.append(s)
@@ -178,6 +181,11 @@ for r in by("compressible"):
     tau = np.trapezoid(t * (1 - yy), yy) / np.trapezoid((1 - yy) ** 2, yy)
     report(r, r["value_centre"] * tau, "wall stress from the total stress of the profile")
     emit(f"      Re_b from the profile {2 * m * ret:.0f}, row input {r['case_inputs']['Re_b']:.0f}")
+
+emit("\n== Couette-Poiseuille, Corenflos: the wall stress from the total stress of the source's own profile (edition 2) ==")
+for r in by("cp_corenflos"):
+    if r["row_id"] in b1d_bands.STRESS_C:
+        report(r, r["value_centre"] * (1 + b1d_bands.stress_route(r["row_id"])), "stress balance, 0.1 <= y/h <= 0.9")
 
 emit("\n== fully rough pipe: Nikuradse's own law 1/sqrt(lambda) = 2 log10(r/k) + 1.74 ==")
 for r in by("rough_pipe"):
