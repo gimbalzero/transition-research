@@ -141,3 +141,83 @@ channel with neither rotation nor curvature, at the screen's bulk Reynolds numbe
 is also Re_b = 40000 on the full gap, so one flow serves both), flow rate fixed, against `brethouwer2017_table1.dat` at
 Ro = 0 (Re_tau 1000). Same grids, starts and status rules. It is not a benchmark row (the channel rows are given by
 Re_tau: 186, 547, 934, 2004, 4179).
+
+## Analysis asked after the results
+
+Logs `turbmom_b1d_rsm_screen_control.log` and `..._analysis.log`. No constant changed, no altered model solved.
+
+**Control (does not enter the verdict):** plane channel at Re_b 20000 (half gap): u_tau^2/U_b^2 2.5038e-3 against
+2.5000e-3, **+0.2%**, both starts, ok. So the screen's errors are errors in the **response** to rotation and curvature.
+
+**Response:** (model friction / model plane) against (simulation / simulation plane). "Share" is model change over
+simulation change; 1 is right.
+
+| Point | wall | model | simulation | share |
+|---|---|---|---|---|
+| rotating Ro 0.15 | unstable | 1.148 | 1.225 | 0.65 |
+| | stable | 0.471 | 0.681 | 1.66 |
+| rotating Ro 0.45 | unstable | 0.979 | 0.929 | 0.30 |
+| | stable | 0.207 | 0.353 | 1.23 |
+| rotating Ro 1.5 | unstable | 0.177 | 0.137 | 0.95 |
+| | stable | 0.098 | 0.085 | 0.99 |
+| curved 40.5 | convex | 0.914 | 0.846 | 0.56 |
+| | concave | 1.079 | 1.176 | 0.45 |
+| curved 20 | convex | 0.837 | 0.811 | 0.86 |
+| | concave | 1.137 | 1.234 | 0.58 |
+| curved 10 | convex, concave | 0.728, 1.201 | 0.763, 1.272 | 1.15, 0.74 |
+| curved 6 | convex, concave | 0.630, 1.237 | 0.706, 1.281 | 1.26, 0.84 |
+
+**Homogeneous limits.** The model's own routine, homogeneous shear at P/eps = (Ce2-1)/(Ce1-1) = 1.886:
+
+| | turbulent equilibrium exists for | exact linear instability |
+|---|---|---|
+| rotating shear | -0.076 < Om/S < 0.521 | 0 < Om/S < 0.5 |
+| curved shear, g = dU/dr - U/r | -0.521 < (U/r)/g < 0.076 | -0.5 < (U/r)/g < 0 |
+
+The two are mirror images. -<uv>/k is 0.32 at zero, 0.28 and 0.20 at Om/S = -0.02 and -0.05, and 0.39 at +0.05.
+
+**Local ratios in the solutions** (y/H 0.03, 0.1, 0.3): rotating Ro 0.15 stable wall -0.011, -0.036, -0.074; Ro 0.45
+stable -0.02, -0.04, -0.36; Ro 1.5 unstable 0.81, 0.62, 0.53; curved 40.5 and 20 between 0.0014 and 0.055 in size.
+
+### The three questions
+
+**1. Rotating channel, stable wall at Ro 0.15, and the other sign at Ro 1.5.**
+- *Shown:* at Ro 0.15 the stable side sits at Om/S -0.04 to -0.07, at the edge of the model's own equilibrium (-0.076),
+  and its friction falls 1.66 times too far.
+- *Shown:* at Ro 1.5 the model makes 95-99% of the simulation's change. The +30% and +15% are large in ratio because the
+  friction left is small (the gap is 4% of the plane channel's friction on the unstable wall). It is not the same
+  fault as at Ro 0.15.
+- *Shown, rapid pressure-strain against linear theory:* linear theory fixes neutrality at Om/S = 0 and 0.5. The model
+  restabilises at 0.521, close to 0.5 (SSG's constants were chosen for that). Below zero linear theory says stable and
+  says nothing about how far nonlinear turbulence survives, so **it does not convict the rapid term**.
+- *Shown, scale equation:* the eps equation has no rotation term; Ce1 and Ce2 set the P/eps at which the equilibrium
+  must sit, so they set -0.076 **together with** the pressure-strain constants. There is no simulation eps at these
+  points: whether eps is too high or too low for its k cannot be told.
+- *Shown, wall blending:* phi_w and the wall eps tensor contain no rotation. At Ro 0.15 alpha is 0.88-0.99 beyond
+  y/H 0.1 on the stable side and phi_w is negligible in the uv balance there. At Ro 0.45 and 1.5 alpha is only 0.3-0.6
+  at y/H 0.03-0.1 on the stable side, so there the wall form does cover part of the region.
+- *Suspected:* the stable-side over-suppression is the edge of existence, set jointly by the slow and rapid
+  pressure-strain and Ce1, Ce2. **One term is not identified.**
+
+**2. Curved channel at 40.5.** *Shown:* the two walls are one fault, not opposite ones: the model makes 56% of the
+convex change and 45% of the concave one; a friction too high on one side and too low on the other follows. *Shown:* the
+local ratios (0.0015 to 0.025) are far inside the equilibrium range. *Differs from 1:* the rotating stable wall
+over-responds near the edge, the convex wall under-responds far from it. *Suspected:* one cause with two faces, a
+response that is too weak near zero and then ends too abruptly; this would be the pressure-strain with the eps equation.
+Rolls could add to the concave shortfall but cannot explain the convex one by the same argument. Not tested.
+
+**3. The control** is above: the plane channel is right to 0.2%.
+
+So the condition of the "in between" line, **the failing term named from the budgets, is not met**: what is shown is
+where the model fails (its response, not its baseline) and that no single term can be singled out from these solves.
+
+### What the two starts did
+
+| Point | start 1 | start 10 |
+|---|---|---|
+| rotating Ro 0.9 | converged (1.749e-3, 4.604e-4) | stalls with residual 49, unchanged from 400 to 3000 iterations: **not a solution**, so no second solution is shown |
+| rotating pipe N 2 | not converged; largest k/U_b^2 5.4e-6 to 1.8e-6, lambda to 1.587e-3, residual still falling | not converged; 2.2e-5 to 7.9e-6, lambda to 2.080e-3, residual still falling |
+
+At N 2 both starts are losing their turbulence (normal k is about 1e-3 to 1e-2) and lambda moves towards the laminar
+1.455e-3: **suspected** laminar from both, not two turbulent answers. Whether other starts would find a second solution
+was not tried.

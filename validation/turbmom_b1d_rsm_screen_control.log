@@ -1,0 +1,7 @@
+    n   200  start    1  tol 1e-09  wall 2.504472e-03  max nu_t/nu    85.67  converged iters 12
+    n   400  start    1  tol 1e-09  wall 2.503807e-03  max nu_t/nu    85.66  converged iters 13
+    n   400  start   10  tol 1e-09  wall 2.503807e-03  max nu_t/nu    85.66  converged iters 12
+    n   400  start    1  tol 1e-10  wall 2.503807e-03  max nu_t/nu    85.66  converged iters 14
+  status: ok
+
+plane channel Re_b 20000: u_tau^2/U_b^2 model 2.503807e-03, simulation 2.500000e-03 (Re_tau 1000), error +0.2%, n 400
