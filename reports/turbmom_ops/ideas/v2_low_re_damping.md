@@ -1,9 +1,9 @@
 # Near-wall damping at low Reynolds number (version 2)
 
-Status: **no form passes yet; stopped after two failed forms, decision with the coordinator.** The cause is found (section 8): the falling
-stress, felt by the whole buffer layer at once. The second form removes most of the Reynolds dependence but misses two of its five lines
-(section 9). Screen-grade, not judged. Author: a helper session. No benchmark row was solved
-or compared for this page.
+Status: **negative. Both forms are finished; no candidate stands** (section 15). What remains are two findings from simulation data: at low Re_τ
+the whole near-wall layer follows the falling stress, not the local stress (section 8), and version 1's error above y⁺ 30 is the
+damping function's shape, not the outer length (section 16). Screen-grade, not judged. Author: a helper session. No benchmark row was
+solved or compared for this page.
 
 ## 1. Question
 
@@ -190,7 +190,7 @@ the local size at y⁺ 10, against 24 to 31 measured.
 
 **Not shown:** that a refit of A would bring all flows inside 2%. That is a guess from the constant offset. It has not been tried.
 
-## 10. Open decision
+## 10. Decision asked for (taken: a, then b as a diagnosis; sections 15 and 16)
 
 | Option | For | Against |
 |---|---|---|
@@ -201,6 +201,8 @@ the local size at y⁺ 10, against 24 to 31 measured.
 My recommendation is a, with b as the next step if a misses.
 
 ## 11. Predictions that could fail (from the form's structure, not its constants' fit)
+
+**Superseded by section 15:** 3 falls with the form. 1 and 2 still stand as statements about the cause, untested.
 
 1. **Plane Couette flow has no low-Re fall of the near-wall length**: over y⁺ 5 to 15, at Re_τ 100 to 150, within 3 points of its high-Re value, where the channel
    loses 18 to 28%. It fails if Couette loses more than 10%. Version 1 says the same, so this tests the cause, not the driver.
@@ -270,3 +272,62 @@ header, committed before the fit. **If any line misses, the driving-eddy form is
 - **Untouched by this work:** annuli with radius ratio 0.5 and 0.1 and a plane channel at half-gap Re_b 2450 and 3062 (Wang, Zhang & Zhao 2026), and a
   plane channel at Re_τ 100 (Kuroda, Kasagi & Hirata). Only set-up was read. Results 40 and 87 ran version 1 on the annuli; I have not
   opened them. The channel at 100 comes from the same laboratory as 109 and 150, so it is not an independent source.
+
+**Result: failed; the form is finished** ([fit](../b1d/screens/low_re_refit_fit.txt), [predictions](../b1d/screens/low_re_refit_predict.txt),
+[check](../b1d/screens/low_re_refit_check.txt); limits committed at a127f48, A at 4a55109, predictions at 5f71d1a, then the data opened).
+
+A = 24.9 (from 25.2). The fit hardly moves, so the offset of section 9 stays: my guess that a refit would remove it was wrong.
+
+| Line | Outcome |
+|---|---|
+| F1, F2 fitted flows | held (friction −0.5% and +0.1%) |
+| H1 pipe 361, 550, 1000 not worse | **missed** at 361 (−2.5%) and 550 (−2.3%), held at 1000 |
+| H2, H3 high Re_τ, boundary layer | held |
+| C1 low-Re friction | held at channel 109 (−0.2%) and pipe 181 (−0.6%); **missed** at channel 150 (−2.03%, limit 2) and pipe 361 |
+| C2 near-wall share | **missed** at channel 109 and pipe 181 |
+| B1 annuli | four of six walls held; **missed** at both inner walls of radius ratio 0.1 |
+| B2 plane channels | held |
+| B3 mean of eight | **missed**: 7.2% against 5.0% for version 1 |
+
+| Untouched flow | Version 1 | Form | Edge at 0.8 / 1.25 |
+|---|---|---|---|
+| annulus 0.5, Re_b 2450, inner / outer | +3.3 / +4.2% | −2.7 / +0.2% | +0.2 / +2.1; −7.8 / −2.7 |
+| annulus 0.1, Re_b 2450, inner / outer | −5.5 / +3.3% | **−32.7** / +0.2% | −13.9 / +1.7; −33.1 / −1.9 |
+| annulus 0.1, Re_b 3062, inner / outer | −5.8 / +3.2% | **−18.5** / +0.8% | −12.0 / +2.0; −36.4 / −0.9 |
+| plane channel, Re_b 2450 | +5.7% | +1.0% | +3.3 / −2.7 |
+| plane channel, Re_τ 100 | +8.7% | −1.3% | +3.6 / −12.2 |
+
+- **Six of the eight untouched values are inside their limits and closer than version 1.** Both misses are the thin inner cylinder.
+- **What broke there (my reading, not tested):** C6. On a thin cylinder the stress falls as r_w/r by geometry alone, close to the wall. The form
+  reads that as loss of the driving stress, and the simulation does not. So "the stress at one height above the wall" is not the right
+  measure of what feeds the layer.
+- **The chosen edge value decides the answer.** Between 0.8 and 1.25 friction moves by about 12 points at channel 109 and 16 at Re_τ 100. A form that
+  sensitive to a chosen number would need that number derived.
+
+## 16. S-DAMP-5: which part of the length above y⁺ 30 is wrong (diagnosis, no form)
+
+[Script](../b1d/screens/low_re_above30.py), [output](../b1d/screens/low_re_above30_output.txt). Version 1's length over the simulation's:
+
+| y⁺ | 20 | 30 | 40 | 60 | 80 | 100 | 150 |
+|---|---|---|---|---|---|---|---|
+| pipe 361 | 1.05 | 0.90 | 0.83 | 0.82 | 0.88 | 0.93 | 0.99 |
+| pipe 1000 | 1.04 | 0.91 | 0.85 | 0.84 | 0.88 | 0.92 | 1.00 |
+| channel 1000 | 1.04 | 0.92 | 0.86 | 0.85 | 0.89 | 0.93 | 1.00 |
+| channel 5200 | 1.04 | 0.93 | 0.87 | 0.86 | 0.90 | 0.94 | 0.99 |
+
+- **The error stays at fixed y⁺** from Re_τ 361 to 5200: the length is about 15% short at y⁺ 40 to 80 and right from about 150. At fixed y/h it
+  does not stay. So it is the damping function (C4: the exponential reaches 1 too slowly), **not the outer length.**
+- It gives +1.6 to +2.6% of U_b between y⁺ 30 and 100 in every flow, nearly all of the error above 30. The opposite error below 30
+  cancels it at high Re_τ.
+- **The outer length is a separate, smaller matter for friction.** Between y/h 0.2 and 0.5 it gives −0.8 to +0.1% of U_b. From y/h 0.8 outwards the length is far too
+  short (0.5 to 0.8 of the simulation's at 0.8, about 0.1 to 0.2 at 0.95), because it vanishes with the stress. That costs at most 0.3% of U_b but
+  makes the centre velocity too high.
+- At channel 109 and 150 and pipe 181, y⁺ 30 to 100 reaches into the core, so the two can't be separated there.
+
+**For whoever takes this up:** a damping needs a shape that is right at constant stress first, and then one factor for the whole layer that
+falls about as 30/Re_τ in channel and pipe, not at all in the boundary layer, and does not count a fall of stress due to geometry alone.
+
+## 17. Count after S-DAMP-4
+
+Forms: 4 (unchanged). S-DAMP-4 adds 15 for the form (2 fitted, 6 seen, 2 without data, 5 untouched cases), 22 for the two other edge values on 11 of them, and 7 for
+version 1 on flows not solved before: 44. **Total 66.** One one-parameter fit, not counted as a scan. S-DAMP-5 has no candidate.
