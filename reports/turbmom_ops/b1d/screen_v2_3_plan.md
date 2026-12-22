@@ -1,0 +1,91 @@
+# Screen S-V2-3: the same linear dynamics in the real pipe. Plan
+
+Written 2026-12-22, before any run on the pipe, N = 0 included. Script: `screens/screen_v2_3.py`. Screen-grade; diagnosis only.
+**Nothing at N > 0 is run before the judge's yes.** The control (N = 0) is run after this page is committed.
+
+**Question.** S-V2-1 failed with a homogeneous, point-by-point linear theory. Was *local homogeneity* the broken part? Everything else is kept; only the geometry changes.
+
+**No rule or constant is tested, and nothing is adjusted.**
+
+## What is computed
+- The linearised Navier-Stokes equations about the simulated mean (U_z, V), for every (m, k_z), with walls, axis, viscosity and curvature exact.
+- *Loss:* every eddy loses energy at the rate 1/T(r), T = 0.38 k/eps at that radius and that N. The value 0.38 is S-V2-1's.
+- *Forcing:* white in time, isotropic and divergence-free. Steady covariance by one Lyapunov equation for each (m, k_z).
+- *Its size cancels:* the covariance is linear in the forcing covariance and the mean is given, so every ratio below is free of the forcing's overall strength.
+- *Taken from the simulations* (Re_tau0 1140 series, not a row): U_z, V, k, eps at each N; k and eps at N = 0 for one forcing shape. **So this is a consistency test, not a prediction,** and all these data had been seen.
+
+**Forcing shapes, fixed from N = 0 or geometry, the same at every N.** Each has a strength g(r) and a von Karman spectrum with peak wavenumber K_e = 1.74/L.
+
+| Shape | g(r) | L(r) |
+|---|---|---|
+| uniform | constant | 0.5 R |
+| local k-eps | eps(r) at N = 0 | k^1.5/eps at N = 0 |
+| wall distance | 1/y | 2.86 y (log layer, ledger #2) |
+
+1.74 = 0.747/0.43: integral scale over peak scale in the von Karman spectrum, and integral scale over k^1.5/eps at high Reynolds number. Both are textbook values, from memory. They are chosen.
+
+## Quantities (medians over r/R 0.3 to 0.7)
+- **F** = coefficient |u_r u_z|/(u_r u_r |U'| k/eps) at N over the same at N = 0. This is the data's own definition: 0.86, 0.71, 0.51, 0.26, 0.21.
+- **Net torque** <u_r u_theta> - nu r (V/r)' over |u_r u_z|. The mean momentum needs zero. It is computed at the simulated swirl and at V multiplied by r^(-0.15) and r^(+0.15), S-V2-1's tolerance on the exponent.
+- |u_theta u_z/u_r u_z|: printed, no line, because its simulated values are from other Reynolds numbers.
+
+## Lines
+
+| Line | Holds if |
+|---|---|
+| **C control, N = 0,** for every shape | (a) coefficient over the simulated one, median 0.67 to 1.5; (b) its largest over smallest value in the band at most 1.35; (c) u_r u_z over r, which the momentum balance makes constant, largest over smallest at most 1.5 |
+| **G1 stress** | F over data within 0.74 to 1.35 at all five N |
+| **G2 swirl balance** | the torque is positive at exponent -0.15 and negative at +0.15, at all five N: the balanced swirl lies within 0.15 of the simulated one |
+
+- *Numerics:* four settings: base; twice the radial cells; twice the k_z points with a finer set of m; twice the largest wavenumber. F must agree within 2%, and the torque signs must be the same. Otherwise that N is undecided.
+- *An unstable mode* (growth rate above zero) means no steady state. G1 and G2 then fail at that N, reported as "no steady state".
+- *Forcing:* a line counts as holding or failing only if **all three shapes** say so. Otherwise: undecided, set by the forcing.
+- *If C fails for any shape,* the screen is undecided, whatever G1 and G2 would give, and N > 0 is not run without a new ruling.
+
+## What each outcome means
+
+| C | G1 | G2 | Reading |
+|---|---|---|---|
+| fails | - | - | undecided. The package can't describe the plain pipe well enough |
+| holds | holds | holds | local homogeneity was the broken part, for this package. Point-by-point closures of this kind are out for the pipe; the layer form lives. The nonlinear part is not thereby shown right |
+| holds | holds | fails | the stress comes right with a swirl that would not last: no support for either side |
+| holds | fails | holds | geometry repairs the swirl, not the stress: A0 was part of it, something else is too |
+| holds | fails | fails | geometry alone does not repair the package. **This does not prove the nonlinear part guilty:** the lifetime (0.38, local, rotation-blind), isotropic forcing and white-in-time forcing remain, and the screen can't separate them |
+| any | undecided | or undecided | undecided |
+
+In no case is a constant, shape or lifetime changed afterwards.
+
+## What this adds after S-RENEW (`ideas/v2_rival.md`, branch `claude/b1d-v2-rival`, not run when this was written)
+S-RENEW keeps local homogeneity, uses the simulated shear, and lets an eddy's life depend on its direction. Its printed control is equal lives at the simulated shear: S-V2-3 without the geometry. S-V2-3 minus that control is the effect of geometry alone.
+
+| S-RENEW gives | Then S-V2-3 |
+|---|---|
+| all lines met | **is pointless:** the pipe is explained with local homogeneity, so A0 is not what broke. Not run |
+| L4 alone fails (convex wall) | **is pointless** for the same reason: the pipe lines were met. Not run |
+| its *control* inside the band at every N | **is pointless:** equal lives work at the simulated shear, so there is nothing for geometry to explain. Not run |
+| L1, L2 or L3 fails, control outside | worth running: both local versions then fail, and A0 is the assumption they share |
+| no verdict (grids, no root) | worth running: it uses neither the renewal law nor a root |
+
+**So S-RENEW should run first.**
+
+## Checks made before this page (`--test`, `--time`; made-up mean flows only)
+- *Against homogeneous theory.* With small eddies and a uniform lifetime the middle of the pipe must give S-V2-1's theory at the local gradients. Largest difference in any stress, over the energy: 0.004 (axial shear),
+  0.012 (with rotation), 0.005 (with rotation and swirl shear). The line was 0.02: PASS. No published forced-pipe number was available to me.
+- *First version failed this test* (0.023): the forcing reached beyond the largest wavenumbers kept, which biased directions. Corrected; the line was not changed.
+- *Weak spot:* the differences sit in the azimuthal stresses, about 5 to 10% of u_r u_z. A torque closer to zero than that is not significant.
+- *Run time,* from a timed small case: 0.16 s for a mode pair with 4 mean flows. About 2 minutes for the base setting with all 16 mean flows, 10 to 15 minutes for all four settings.
+
+**Expected, written now:** C holds for all shapes: 35%. If it does: G1 25%, G2 30%, both about 10%.
+
+**Count for M:** control 3 (three shapes); the screen 30 (three shapes, five N, F and torque).
+
+## Prior art
+| Work | Status |
+|---|---|
+| Stochastically forced linear shear flow: Farrell & Ioannou 1993; Bamieh & Dahleh 2001; Jovanovic & Bamieh 2005 | from memory |
+| Resolvent of turbulent pipe flow, no rotation: McKeon & Sharma 2010 | from memory |
+| Eddy-viscosity linear models of channels: del Alamo & Jimenez 2006; Hwang & Cossu 2010; Zare et al. 2017 | in this repository's prior-art reports |
+| Stability of rotating laminar pipe flow: Pedley 1969; Mackrodt 1976 | from memory |
+| Forced linear theory of the turbulent *rotating* pipe | Müller et al. (JFM, online December 2024): resolvent analysis of a turbulent *swirling* pipe flow, inertial-wave-driven swirl fluctuations; abstract-level, from one search. No forced linear study of the stresses in the axially rotating turbulent pipe was found |
+
+The method is published for other flows; nothing here is claimed as new.

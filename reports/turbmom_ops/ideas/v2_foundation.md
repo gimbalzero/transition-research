@@ -14,7 +14,7 @@ no candidate was compared with data for this page. Algebra: `validation/turbmom_
    shear and rotation but **left out the azimuthal mean shear**, which in the simulations is as large as the local
    rotation up to N = 1. With it, the eddies that are never sheared away become stable oscillators (section 3). The test stands as a failure of
    axial shear plus rotation without that shear, isotropic start, one rotation-blind lifetime; the full linear operator is untested.
-   **Screened since: S-V2-1 failed on all three lines** ([result](../b1d/screen_v2_1.md)). With that shear solved for, linear theory with a fixed lifetime gives too little stress and the wrong swirl.
+   **Screened since: S-V2-1 failed on all three lines** ([result](../b1d/screen_v2_1.md)). With that shear solved for, local linear theory with a fixed lifetime gives too little stress and the wrong swirl.
 4. **Two candidates, one foundation.** D: the stress as a function of eddy direction, at a point. Y: the same exact linear dynamics
    kept across the layer. D is the local limit of Y. Both are known frameworks; neither is called new.
 5. **Neither is shown to work.** D has already failed blind tests in this repository when rotation is present (section 5). I do not
@@ -116,7 +116,7 @@ A solid-body core would have A = 0; the simulations do not have one.
 - "The pressure cancels the Coriolis source of u_theta u_z" and "u_theta u_z is small" are the same fact in a steady balance if the slow pressure term is proportional to u_theta u_z, as in the models used here.
 
 **After the screen (2026-12-22).** Two of these readings failed S-V2-1 and are withdrawn: that zero <u_r u_theta> sets A in local linear theory (it asks for p of 2.5 to 3.4, or has no root, against 2.0 to 1.4), and
-that this makes <u_theta u_z> small (at N = 1 the ratio is 2.4, simulated 0.12 to 0.35). The equations above are not affected.
+that this makes <u_theta u_z> small (at N = 1, at the solved shear, the ratio is 2.4, simulated 0.12 to 0.35; at the simulated shear it is untested). The equations above are not affected.
 
 **What this does not show.** It was written knowing the pipe data. These are statements about single modes with k_r = 0, not about the
 stress. Whether the sum over modes gives the right size is the screen in section 6.
@@ -182,7 +182,7 @@ small scales. **At least 3 numbers** (two fitted, one chosen; see [v2_nonlinear_
 | Plane Couette, Couette-Poiseuille | same local answer as the channel plus transport: **expected to miss** (N2) | rolls exist if the returned energy feeds v, w at kx = 0; size unknown |
 | Rotating channel, unstable wall | right sign; no layer-wide rolls | rolls included, saturated by A1 |
 | Rotating channel, stable wall | not decided: LOOP11 case E says too much suppression | same, plus supply from the other wall |
-| Rotating pipe | section 3; decided by the screen | same, with real radial structure |
+| Rotating pipe | without A2b and A5: failed S-V2-1; as written: untested | untested; real radial structure |
 | Curved channel, convex | mild: supported by curved-shear data; strong: too much suppression | same |
 | Curved channel, concave | amplified; rolls missing | rolls included |
 | Injection and suction | paper only: convection of C exact | same |
@@ -198,7 +198,10 @@ small scales. **At least 3 numbers** (two fitted, one chosen; see [v2_nonlinear_
 
 **S-V2-2 (for Y; only after its rate is written down and judged).** Log layer alone, constants set on homogeneous shear and decay, no channel data.
 - *Line:* a steady state exists and kappa lies in 0.36 to 0.44. Outside: killed in that form.
-- *Expected:* fails (about four in five), since the relatives in the record gave 0.6 to 1.9.
+
+**S-V2-3 (planned, not run).** The same linear dynamics in the real pipe geometry: [plan](../b1d/screen_v2_3_plan.md). It asks whether local homogeneity (A0) is what broke.
+
+S-V2-2, *expected:* fails (about four in five), since the relatives in the record gave 0.6 to 1.9.
 
 ## 7. What I would bet on
 
