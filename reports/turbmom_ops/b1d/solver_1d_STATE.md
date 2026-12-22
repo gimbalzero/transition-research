@@ -1,9 +1,9 @@
 # B1D 1-D solver: state
 
-## HANDOVER (2026-12-22): judge's findings fixed; see `solver_verification.md`
+## HANDOVER (2026-12-22): see `solver_verification.md`
 
-Solver 6b620d6: off-row sweep 1626 passed, 0 failed, 30 without a second-code value; section 8 checks rerun. Owner to
-confirm: a failed grid does not end the doubling. The paragraphs below are the earlier state.
+Solver files as of 39a2ce0, upheld by the judge: off-row sweep 1630 passed, 0 failed, 20 without a second-code value. The
+paragraphs below are older state; where they differ, `solver_verification.md` holds.
 
 **Built (wall-bounded).** `src/turbmom/b1d.py` (one finite-volume Newton solver, every wall flow, S-A, k-omega, SST),
 `src/turbmom/b1d_rows_map.py` (rows to cases; one row was solved by the sweep, see the correction below), `tests/test_turbmom_b1d.py`.
