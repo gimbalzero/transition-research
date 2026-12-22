@@ -10,12 +10,8 @@ Done
   as a third Newton attempt.
 - Logs replayed: exact (8 flows pass), MMS (2 lines fail), MMS with limiters (17 fail).
 
-Running: `turbmom_b1d_solver_free_spec.py`, then `turbmom_b1d_solver_free_compare.py` (caches `validation/*.cache.json`).
+- `solver_verification_free.md` written; SPEC and compare logs committed (62 agree, 0 disagree, 34 not compared).
 
-Next: `solver_verification_free.md` (table, failures, single coverage, not done), then report to the coordinator.
+Running: replay of those two logs by `verify_logs.py`. Then: report to the coordinator, stop.
 
-To note in the page
-- Second code allows up to 102400 intervals (SPEC: 25600); the compare script counts those "not settled".
-- Sheet: f(eta_e) = 0 is redundant with symmetry; neither code imposes it now.
-- The coordinator's warm-up warning (zero-k solution in `b1d.py`): `b1d_free.py` has its own segregated warm-up and does
-  not call `b1d.py`'s; no free-shear status is "laminar".
+Open, not this session's to decide: whether round-wake k-omega is a model property; the first code's k-omega iteration.
