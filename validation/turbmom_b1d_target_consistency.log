@@ -156,5 +156,22 @@ source against itself, scored Corenflos rows (largest |route / tabulated - 1|; l
     one law through all 12, present limits            : 1.24, 1.13
     one law through all 12, with the cross-source part: 0.84, 0.61
 
+  draft amendment: proposed limits, full precision, and what they do
+    cp_corenflos.Retau_fixed.poiseuille_type             w_c 0.042452 (with the half-gap windows 0.0523), w 0.0100 -> 0.0425
+    cp_corenflos.Retau_fixed.intermediate_type           w_c 0.045847 (with the half-gap windows 0.0458), w 0.0100 -> 0.0458
+    cp_corenflos.Retau_moving.poiseuille_type            w_c 0.072068 (with the half-gap windows 0.0872), w 0.0100 -> 0.0721
+    superpipe.lambda.4af                                 w_ii 0.028823, w 0.0220 -> 0.0288
+    superpipe.lambda.8f                                  w_ii 0.031135, w 0.0220 -> 0.0311
+    superpipe.lambda.11f                                 w_ii 0.039632, w 0.0318 -> 0.0396
+    pipe.Ub.Re1972                                       w_ii 0.015140, w 0.0090 -> 0.0151
+    pipe.Ub.Re3027                                       w_ii 0.014220, w 0.0050 -> 0.0142
+    pipe.Ub.Re6008                                       w_ii 0.017522, w 0.0050 -> 0.0175
+    pipe.Ub.Re12055                                      w_ii 0.019638, w 0.0050 -> 0.0196
+    gap to KKH carried, intermediate_type  fixed : 1.40
+    gap to KKH carried, poiseuille_type    fixed : 1.33
+    gap to KKH carried, poiseuille_type    moving: 0.28
+    what sets the limit, present, 106 rows        w_c 4, w_i 6, w_i_partial 2, w_ii 18, w_iii 76
+    what sets the limit, proposed, 104 rows       w_c 7, w_i 4, w_i_partial 2, w_ii 23, w_iii 68
+
   after the audit: Couette rows, quadratic in ln Re_tau (not a listed form): 0.82
   after the audit (bridge replaced: the least curved case, not a straight one): R 40.5 mean of the two walls' C_f 0.00423 against the channel rows' law 0.00424 / 0.00424

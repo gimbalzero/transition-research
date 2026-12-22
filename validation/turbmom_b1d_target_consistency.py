@@ -471,6 +471,10 @@ def point_by_point(case="couette_type", fn="typcou4"):
               % (wall, " and ".join("%+.1f%%" % (100 * (np.sqrt(v_all[i] * NU / d_all[i]) / ut - 1)) for i in near)))
 
 
+STRESS = {}
+NEW = {}
+
+
 def fit_windows():
     print("\n  after the audit: the stress-balance route with other fit windows, value / tabulated - 1")
     windows = ((0.0, 1.0), (0.1, 0.9), (0.2, 0.8), (0.3, 0.7), (0.1, 0.5), (0.5, 0.9))
@@ -492,6 +496,7 @@ def fit_windows():
                 print("    %-18s %-6s wall: %+.1f%% to %+.1f%% over windows about the centre, %+.1f%% to %+.1f%% with "
                       "the half-gap windows too" % (case, wall, 100 * min(vals[wall][:4]), 100 * max(vals[wall][:4]),
                                                      100 * min(vals[wall]), 100 * max(vals[wall])))
+                STRESS[(case, wall)] = (max(map(abs, vals[wall][:4])), max(map(abs, vals[wall])))
 
 
 def kkh_control():
@@ -630,12 +635,45 @@ def superpipe_local():
             print("    %-9s %-24s other side / row - 1 = %+.2f%% (quadratic %+.2f%%) in %s; limit %.2f%% -> %.2f%%"
                   % (side, r["row_id"].split(".", 1)[1], 100 * d[0], 100 * d[1], "lambda" if lam else "U_b+",
                      100 * r["w"], 100 * w))
+    NEW.update(new)
     for label, lim in (("present limits", {r["row_id"]: r["w"] for r in pi + sp}), ("with the cross-source part", new)):
         ret = np.array([r["parameters"]["Re_tau"] for r in pi + sp])
         up = np.r_[ux, us]
         wr = np.array([lim[r["row_id"]] for r in pi] + [lim[r["row_id"]] / 2 for r in sp])
         print("    one law through all 12, %-26s: %s" % (label, ", ".join(
             "%.2f" % minimax(X(ret), up, wr * up)[0] for X in FORMS.values())))
+
+
+def proposal(res):
+    """The amendment draft's numbers (the coordinator's three directions)."""
+    print("\n  draft amendment: proposed limits, full precision, and what they do")
+    lim = {}
+    for case, wall in (("poiseuille_type", "fixed"), ("intermediate_type", "fixed"), ("poiseuille_type", "moving")):
+        rid = "cp_corenflos.Retau_%s.%s" % (wall, case)
+        w_c, half = STRESS[(case, wall)]
+        lim[(case, wall)] = max(R[rid]["w"], w_c)
+        print("    %-52s w_c %.6f (with the half-gap windows %.4f), w %.4f -> %.4f"
+              % (rid, w_c, half, R[rid]["w"], lim[(case, wall)]))
+    for k, v in NEW.items():
+        if v > R[k]["w"]:
+            print("    %-52s w_ii %.6f, w %.4f -> %.4f" % (k, v, R[k]["w"], v))
+    for (case, wall), kw in ((("intermediate_type", "fixed"), 0.005), (("poiseuille_type", "fixed"), 0.0090894),
+                             (("poiseuille_type", "moving"), 0.0843078)):
+        d = float(np.mean(res[(case, wall)]))
+        print("    gap to KKH carried, %-18s %-6s: %.2f" % (case, wall, abs(d) / (lim[(case, wall)] + kw)))
+    ids = [r["row_id"] for r in json.load(open(os.path.join(ROOT, "reports", "turbmom_ops", "b1d", "rows.json")))["rows"]]
+    base = {k: (R[k]["w_set"], R[k]["w"]) for k in ids if k in R}         # the wall-bounded rows without F4
+    drop = [k for k in base if "couette_type" in k]
+    new_set = {k: v[0] for k, v in base.items() if k not in drop}
+    for k, v in NEW.items():
+        if v > R[k]["w"]:
+            new_set[k] = "w_ii"
+    for case, wall in lim:
+        if lim[(case, wall)] > 0.01:
+            new_set["cp_corenflos.Retau_%s.%s" % (wall, case)] = "w_c"
+    for label, sets in (("present, %d rows" % len(base), {k: v[0] for k, v in base.items()}), ("proposed, %d rows" % len(new_set), new_set)):
+        print("    what sets the limit, %-24s %s" % (label, ", ".join(
+            "%s %d" % (k, sum(1 for v in sets.values() if v == k)) for k in sorted(set(sets.values())))))
 
 
 def other_after_audit():
@@ -666,6 +704,8 @@ if __name__ == "__main__":
     point_by_point()
     fit_windows()
     kkh_control()
-    amendment(kkh_comparison())
+    carried_res = kkh_comparison()
+    amendment(carried_res)
     superpipe_local()
+    proposal(carried_res)
     other_after_audit()
