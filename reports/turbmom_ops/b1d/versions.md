@@ -3,6 +3,23 @@
 Governed by [SPEC.md](SPEC.md) section 9. The scoring script is frozen and does not record how many versions were
 tried, their constants or a new calibration set, so this page does. It accompanies every quoted score of our rule.
 
+## The loop (owner, 2026-12-22)
+
+The aim is every row of 1-D, however many versions it takes, and a result fit for a leading fluid-mechanics journal. SPEC section 9 governs; in short:
+
+1. **Score** the frozen version once on every row but the two of the final check. The judge audits it. All of it is published.
+2. **Diagnose.** Group the misses by mechanism and name the assumption that broke. The failing rows' errors say *which physics* is missing; they
+   never set a number.
+3. **Derive** the missing physics from the equations. One change must explain a whole class of flows, not one row.
+4. **Constants.** A new one is allowed only if the derivation shows it is needed and cannot give its value. It is fitted once, on
+   declared calibration flows that are not the rows it repairs. Preferred order: no constant, a constant fixed by an exact limit, a fitted one.
+5. **Predict** a flow that could fail, off the benchmark, before solving. The judge rules on derivation and freeze.
+6. **Score again**, once. Rows lost are reported with rows gained; a version that gains by losing elsewhere is not an improvement by itself.
+
+**What the loop cannot prove.** Each round has seen the scores of the one before, so passing the rows in the end shows that the rule is
+consistent with them, not that it predicts. Prediction is shown only by data the loop never touched: the two final-check rows, the sealed set, new
+experiments, and 2-D and 3-D flows. They are kept for that. The number of versions and screens is printed with every score.
+
 ## Versions scored
 
 None. The three reference models come first.
