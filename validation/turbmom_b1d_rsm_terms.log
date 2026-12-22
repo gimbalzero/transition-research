@@ -1,0 +1,14 @@
+velocity gradient, components differing: 0
+production, components differing: 0
+mean convection by swirl, components differing: 0
+gradient diffusion of the stresses, components differing: 0
+gradient diffusion of epsilon, differing: 0
+trace of L(X) for symmetric X (no curvature term in k): 0
+theta momentum (1/r^2) d(r^2 tau)/dr, differing: 0
+z momentum (1/r) d(r tau)/dr, differing: 0
+Coriolis term F = -2 (Ot R + R Ot^T), components differing: 0
+absolute rotation of fluid at rest seen from a rotating frame, nonzero components: 0
+plane P+F uu = 4*Omega*R01 - 2*R01*S
+plane P+F vv = -4*Omega*R01
+plane P+F ww = 0
+plane P+F uv = -2*Omega*R00 + 2*Omega*R11 - R11*S

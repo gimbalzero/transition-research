@@ -16,7 +16,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 20.**
+**M so far: 26.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -27,6 +27,8 @@ already been touched by some version of our code (SPEC section 9).
 | 2 | 12-22 | C1 with SSG (after the fact; constants from memory, unverified) | the same two | structure ratio | 3-15% at r_c/H 40.5 and 20; killed for r_c/H ≤ 10 |
 | 6 | 12-22 | v2 as the carrier: uv/v2, ν_t/(v′y), v′+ | plane Couette at Re_τ 507 and 986, plane channel | constancy between the flows | not supported: the difference is in the structure ratio and the length |
 | 2 | 12-22 | C2, transported ratio r = k/k_principle, two diffusion forms ([script](../ideas/inventor/2026-12-22_scripts/screen_c2.py), [output](../ideas/inventor/2026-12-22_scripts/screen_c2_output.txt)); fail line written first | curved channel at Re_b 40000, r_c/H 6, 10, 20 | eddy viscosity against the simulation's, normalised by the plane channel | killed: concave side 0.08-0.13 (allowed 0.75-1.25); convex side 1.10-1.27 at r_c/H 10 and 20, 0.15-0.17 at 6 |
+| 2 | 12-22 | EB-RSM as published (Manceau 2015), solver reproduction ([page](rsm_equations.md)) | plane channel at Re_τ 178, 392, 587; pipe at Re_τ 180, 360, 1000 | C_f and U_c+ against a published solution of the same model | reproduced within 1% (channel); no pipe comparison |
+| 4 | 12-22 | EB-RSM as published, screen S-RSM ([plan](screen_rsm_plan.md), [report](screen_rsm.md)) | rotating channel Re_b 20000; curved channel Re_b 40000; rotating pipe Re_b 44001; plane Couette Re_τ 700 | wall friction by wall | in between: 1 of 4 flows inside 5% at mild points (pipe), 1 above 15% (rotating channel) |
 
 ## Owed before version 1
 
