@@ -11,6 +11,11 @@ python tools/b1d_score.py answers.json --md tables.md --json tables.json
 `R1`, `R2`: checkouts of the wall-flow and free-shear solver branches (the repository itself once both are merged). The
 row files are always this checkout's.
 
+## Version 1 of our rule
+
+`--v1` (runner) and `--model v1` (adapter): see [v1_solver.md](v1_solver.md). What is written for the reference models
+is unchanged byte for byte.
+
 ## Runner
 
 `tools/b1d_run_rows.py`: S-A, k-omega 2006, SST; 95 cases (82 wall-bounded, 6 transitional, 7 free shear, the two
