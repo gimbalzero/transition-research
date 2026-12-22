@@ -182,3 +182,20 @@ compare (mixing layers at r = 0.05, 0.15, 0.3, 0.45, 0.55, 0.65, 0.75, 0.85, bot
 allows), off-row, exact, the manufactured logs, and `serr`: the error in S on the manufactured k-omega jets, plane wake
 and mixing r = 0 (partial, high; SST high on the plane wake), source over 4096 points, `n = 400 * 2^(k/6)`, `k = 0..18`;
 printed: the worst error in each octave and the order of S.
+
+## Free shear, direct residual of converged solves (coordinator's request; committed before the run)
+
+The acceptance test uses a difference Jacobian, so it can pass while an equation is unsolved where a variable is smaller
+than the difference step. Check without a Jacobian, on every accepted solve (all stages and grids) of a SPEC run at
+2e-4, both starts, S-A, k-omega, SST, **off the rows**: mixing layer r = 0.3; plane and round jet and plane wake with one
+constant changed (S-A `CB1` = 0.12, k-omega `CLIM` = 0.92, SST `BE2` = 0.09); round wake (not a row) unchanged.
+
+At each node and differential equation, with `R` the solver's residual and `T_k` its terms (written out again in the
+script, which stops unless their sum equals the solver's residual): `big = max_k |T_k|` (momentum also the flux through
+either face over the volume, `F` the two sides of its difference), `excess = max(|R| - 100 eps gross, 0)` with `gross`
+the sizes subtracted to make `R`.
+
+- (1) `excess / big` at the node; (2) `excess` over the largest `big` of that equation anywhere. Prescribed rows:
+  `|R|` over the prescribed value (or 1).
+- **Solved means (1) and (2) at most 1e-4 at every node of every equation.** Anything else is reported as it is, with its
+  place; (2) above 1e-4 is a falsely converged state. In either case nothing is changed and the work stops at the report.
