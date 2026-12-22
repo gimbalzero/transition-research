@@ -1,6 +1,6 @@
 # Near-wall damping at low Reynolds number (version 2)
 
-Status: **derivation written, screen S-DAMP-1 not yet run.** Not judged. Author: a helper session. No benchmark row was solved
+Status: **the form of section 3 failed its screen (section 5); the cause is being narrowed down.** Not judged. Author: a helper session. No benchmark row was solved
 or compared for this page.
 
 ## 1. Question
@@ -65,10 +65,40 @@ channel at Re_τ 109 and 150 (Iwamoto, Suzuki & Kasagi 2002), pipe at Re_b 5300 
 solves without data.
 Tsukahara's channel tables were not reachable from here (connection reset), so there is no independent second channel source.
 
+**Result: failed** ([output](../b1d/screens/low_re_eddy_damping_output.txt), lines committed at fb57688 before the run).
+
+| | L1 friction, version 1 | L1 friction, new form | L2 length ratio, version 1 / new | L3 core, version 1 / new |
+|---|---|---|---|---|
+| channel 109 | +8.3% | −1.2% (limit 3) | 1.113 / 1.008 | +5.8% / +12.3% (limit 1.5) |
+| channel 150 | +2.9% | **−4.5%** (limit 2) | 1.030 / **0.961** | +4.4% / +10.0% |
+| pipe, Re_b 5300 | +4.6% | **−3.5%** (limit 2) | 1.043 / **0.956** | +8.6% / +19.9% |
+
+L4 holds (−0.73% at 1000, −0.05% at 10000). L1 fails in two of three flows. L2 fails in two: inside 10%, but not nearer to 1. L3 fails
+in all three. The pass at 109 is not evidence, because the core is wrong there. **C3 is dropped as the repair.**
+
+**Where the miss is (read after the run, version 1, exact split of U_b⁺ at equal Re_τ, % of U_b).**
+
+| y⁺ | channel 109 | channel 150 | pipe 180 | pipe 360 | pipe 550 | pipe 1000 |
+|---|---|---|---|---|---|---|
+| 5 to 15 | −5.1 | −3.5 | −4.2 | −2.2 | −1.8 | −1.4 |
+| 15 to 30 | −2.3 | −1.1 | −1.4 | −0.4 | −0.3 | −0.2 |
+| 30 to 60 | +1.4 | +1.5 | +1.6 | +1.7 | +1.6 | +1.5 |
+| above 60 | +1.3 | +1.3 | +1.2 | +1.1 | +1.0 | +0.5 |
+
+- The part that depends on Reynolds number is below y⁺ 30, most of it at 5 to 15. Above 30 the error is nearly constant.
+- At high Re_τ the exponential's error at y⁺ 5 to 30 is cancelled by the opposite error above 30. A was fitted to that sum.
+- C3 acts more strongly the larger y is. The data need the reverse. A local power of τ̂ can't do that: τ̂ is still 0.91 at y⁺ 10, Re_τ 109.
+- The core is already too peaked in version 1. That is an error of the outer length at zero stress, not of the damping.
+
 **Rivals.** (a) Stress taken at the sublayer edge (Cebeci type). (b) A stress-gradient term with a fitted constant. (c) The miss is in
 the outer length, not in the damping: L2 and L3 show this.
 
-## 6. SEEN before writing
+## 6. Reading S-DAMP-2: falling stress, or the end of the layer? (line fixed before the run)
+
+[Script](../b1d/screens/low_re_length_cause.py), line in its header. No model is solved. The zero-pressure-gradient boundary layer has nearly
+constant stress near the wall at every Re_τ, so it separates "stress falls" from "outer eddies end".
+
+## 7. SEEN before writing
 
 - The two friction misses of section 1.
 - `validation/turbmom_local_damping.log` (Result 16): friction errors on channel, open-channel and Couette cases that are now rows, for
