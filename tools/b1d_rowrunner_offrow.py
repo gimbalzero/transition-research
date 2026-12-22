@@ -5,7 +5,7 @@ A line says PASS or FAIL and never a solved value.  Failures are forced by wrapp
 solver is not changed.  Items 6 and 7 (the committed logs, and the real commands through to the published file) wait
 for the regenerated logs and are not here.
 
-    B1D_WALL_ROOT=<checkout of the wall solver> python validation/turbmom_b1d_rowrunner_offrow.py
+    B1D_WALL_ROOT=<checkout of the wall solver> python tools/b1d_rowrunner_offrow.py
 """
 import hashlib
 import json
