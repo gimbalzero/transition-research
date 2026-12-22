@@ -41,3 +41,33 @@ that all have the same k_s.
 **Go on** only if both pairs stay within 0.3 at both k_s/k. Numbers count if two tolerances agree within 0.01.
 
 **Expected:** stop.
+
+---
+
+## 5. Outcome (after 3793c2bf): **stop**
+
+[Script](../../../validation/turbmom_rough_element_layer.py), `.log` beside it. Largest difference in ΔU⁺ at k_s⁺ 5, 10, 20, 40 and 90; tolerances agree within 10⁻⁶.
+
+| Pair, same k_s and same two ends | k_s/k = 1 | k_s/k = 3 | Line |
+|---|---|---|---|
+| two drag laws C(Re_e) | 0.84 | 0.57 | 0.3 |
+| two lengths inside the layer | 1.93 | 1.40 | 0.3 |
+
+**The two ends don't fix the transition.** Two functions stay open, and each decides the answer:
+1. **C(Re_e)**, how an element's drag passes from viscous to pressure drag;
+2. **l inside the layer**, the turbulent mixing among the elements. This is the larger one.
+
+**Where they could come from, under SPEC section 9**
+- *C(Re_e):* the drag of an isolated sphere or cube in a uniform stream is not rough-wall data, since no wall, shear or neighbour enters it. That is my argument; the ruling is the coordinator's and I used none. It
+  would still leave out sheltering by neighbours and the shear of the oncoming flow, which only rough walls show.
+- *l among the elements:* no source found. The smooth-wall length is one choice and the undamped one another, and nothing in smooth-wall quantities picks between them. So a ruling on C alone would not reopen this route.
+
+**Geometry of the four row surfaces.** The repository holds k_rms, skewness and streamwise slope. With a Gaussian or gamma height distribution they give φ(y) and a(y), and k_rms over slope gives a width s. They
+don't give the elements' shape or spacing, which sheltering needs. Not decisive here, because the route stops before it.
+
+**Limits of this page.** One generic layer with λ = 0.1 and constant stress, five values of k_s⁺, two alternatives per function. It shows that the freedom is large, not how large it can get. It doesn't show that no
+derivation of l among the elements exists, only that this balance doesn't contain one.
+
+**So the six transitional rows stay "cannot run". The missing piece has a name: the turbulent length among the elements, and after it their drag against Reynolds number.**
+
+**Count:** 30 (three variants, two k_s/k, five k_s⁺), no data.

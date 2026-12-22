@@ -103,7 +103,8 @@ Colebrook's term.
 A second surface property that sets the **width** of the transition, not its place: a free factor on k_s did not save any of the five laws. I have no
 mechanism for it. A spread of element heights is the obvious candidate, but Nikuradse's sand was, as I recall, sieved to nearly one size and has the
 broader transition. A drag balance was looked at on paper: [rough_drag_balance.md](rough_drag_balance.md); it closed
-because its reference height can't be had from geometry ([rough_reference_height.md](rough_reference_height.md)). No route is open here.
+because its reference height can't be had from geometry ([rough_reference_height.md](rough_reference_height.md)). A momentum balance inside the element
+layer stopped too, because it leaves two functions without a source ([rough_element_layer.md](rough_element_layer.md)). No route is open here.
 
 ## 8. Seen
 
