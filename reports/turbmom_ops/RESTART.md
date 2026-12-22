@@ -23,7 +23,9 @@ Last rewritten 2026-12-22.
 - **CI on main** had its first full green run since 2026-12-15 on 2026-12-22 (51026929894). The run, the runner and the wall solver are on
   `claude/upbeat-ptolemy-prz23u`, not on main: they are merged when the wall solver's last supporting logs (sinkfloor, status, residual, curved
   grid) are remade, because CI would replay the old ones and fail.
-- **Can all targets be met at once?** A data-only check of the targets against each other is under way (`claude/b1d-target-consistency`).
+- **Can all targets be met at once? Not as frozen.** [Check](b1d/target_consistency.md), [judge: upheld with limits](judge/b1d_target_consistency_audit.md).
+  The two Corenflos Couette-type rows contradict the Couette rows and the source's own near-wall profile; the other three Corenflos limits (1%) are
+  tighter than the source allows; Superpipe and the pipe simulations contradict narrowly. Any change is the owner's decision; none is made yet.
 - **SST** (wall flows) waits for those supporting logs, the curved grid log above all; estimated at least 4.7 core-hours, most of it in the curved channel.
 - **Everything else is paused** by the owner.
 
