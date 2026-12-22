@@ -40,6 +40,7 @@ misses, next to those of three standard models solved by the same procedure, sho
 
 - [x] SST audited ([upheld with limits](../judge/b1d_run2_audit.md)).
 - [x] Both version 1 logs replayed (`verify_logs.py`, OK) on the files above; hashes and replay [confirmed by the judge](../judge/b1d_launch3_gate.md).
-- [ ] This page and `tools/b1d_launch3.py` confirmed by the judge after the changes it asked for.
+- [x] This page and `tools/b1d_launch3.py` confirmed by the judge ([difference check](../judge/b1d_launch3_gate.md), two wordings changed as told).
+- [ ] Before publishing: the page says "of 110"; if a row is held or a machine fault left one out, that is settled first.
 - [ ] Clean launch checkout; `python tools/b1d_launch3.py start --jobs 4 --out DIR --run-rows`; permission file written last, naming `v1`, the commit and the directory.
 - [ ] Permission removed at the end; `SHA256SUMS` of the run directory; held rows ruled; then `scores.md` once.

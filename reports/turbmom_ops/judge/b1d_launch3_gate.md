@@ -35,3 +35,28 @@ JUDGE REPORT  mode=GATE  item=B1D launch 3 (version 1)  commit=b667362
 **NOT CHECKED:** run 1 and run 2 results; the SST audit's content; any version 1 row, target or injection data; the launch3.md edit made after b667362.
 
 My worktree is removed; no repository file was changed.
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D launch 3, difference  commit=8ed06b8
+
+**VERDICT: FROZEN WITH LIMITS. It may launch after the two wording changes below, without another round.**
+
+**Confirmed**
+- Runner, adapter, publisher, scorer, solver files and both logs are unchanged since b667362.
+- **Route:** `list` gives 83 parts, 112 rows, 110 scored. The four shards cover each part once, all wall. No command of this tool reaches free shear or injection/suction.
+- **Lock:** without a permission file all 83 parts are refused.
+- **Counts:** on invented answers `present` gives 110, split 45 and 65. "Cannot run" counts as a miss.
+- Points 2, 4 and 5 are closed.
+
+**Limits**
+1. A held row leaves the count, as SPEC wants, but the denominator then shrinks (109 in my test). A machine fault does the same, and `present` does not name it. **Publish only if it says "of 110".**
+2. In the comparison rows, a standard-model row without a verdict counts as a miss. Check that all three have 110 verdicts.
+
+**Words to change in `present`**
+- "and the calibration rows set the constants" is wrong: only channel and pipe did. Write: "the constants were fitted to, or the form was chosen with sight of, the 45 calibration rows".
+- After "logged screens" add: "(counted from 2026-12-22 only)".
+
+Launch from the commit holding exactly these changes; the permission names that commit.
+
+**NOT CHECKED:** `present` on the real run 1 and run 2 answers; a real `start`; any version 1 row.

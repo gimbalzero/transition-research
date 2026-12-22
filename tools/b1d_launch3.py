@@ -99,8 +99,8 @@ def present(run, answers, scores):
     none = {r for r in every if all(v.get(r) != "pass" for v in others.values())}
     lines += [f"| Rows that at least one standard model misses | {n(some)} |", f"| Rows that all three standard models miss | {n(none)} |", "",
               "Rows passed that all three miss: " + (", ".join(sorted(good & none)) or "none") + ".", "",
-              f"Held rows: {len(held)}. One version scored; M = {logged} logged screens, all for later versions ([versions.md](../versions.md)). Not blind: the data of 106 of the 108 "
-              "first-edition wall rows had been touched by our code, and the calibration rows set the constants. No ranking on small differences.", "", fixed, "",
+              f"Held rows: {len(held)}. One version scored; M = {logged} logged screens (counted from 2026-12-22 only), all for later versions ([versions.md](../versions.md)). Not blind: the data of 106 of the 108 "
+              "first-edition wall rows had been touched by our code, and the constants were fitted to, or the form was chosen with sight of, the 45 calibration rows. No ranking on small differences.", "", fixed, "",
               "Version 1's own notes, wall rows (the file says 117 and 50, free shear and the final check included; here 110 and 45):", ""]
     lines += [f"- {t}" for t in beside["notes"] if "ree shear" not in t and "ixing" not in t and "Of 117" not in t and "50" not in t
               and "joint document" not in t]
