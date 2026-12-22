@@ -11,5 +11,9 @@ Q3 what is left when supply wins (production negligible near the wall): k ~ d^a,
      residuals 7.2e-08 9.2e-08
   SSG/LRR-omega, wall constants: a 0.528, velocity exponent 0.736
      residuals 8.2e-08 9.7e-08
-Q4 S-A: viscosity N d^1.5 needs cb1 (x + 1/kap^2) - cw1 fw(r) + (3 + 2.25 cb2)/sig = 0 with x = S d^.5/N > 0
-  smallest value over all x > 0: 4.166 -> NONE; supply alone: viscosity ~ d^1, velocity ~ d^1
+Q4 S-A (corrected 2026-12-22: far from viscosity fv2 -> 0, so its modified shear is S itself)
+  log law, viscosity kap d: residual +0.0e+00 (with the withdrawn form S + v/(kap d)^2: +2.893)
+  square-root layer: largest destruction 6.495, diffusion 6.599, smallest source +0.104 -> NONE, narrowly
+  supply alone, r at its cap of 10: viscosity ~ d^1.490, velocity ~ d^0.510
+Q5 is the k-l layer of Q2 approached from its ends? Perturb k by a d^s and psi by b d^s (relative)
+  exponents s: +4.39 -1.96 -3.44 -7.49 (two conditions at each end need two of each sign)

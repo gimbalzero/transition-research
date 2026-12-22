@@ -1,0 +1,9 @@
+gap H in nu/u_p; columns y/H = 0.001 0.01 0.1 0.2
+  S-A          H 1e+03 cells 400: local exponent 1.997 0.368 0.605 0.892   d ln U/d ln y 1.999 0.474 0.542 0.600   dU/d sqrt(y) 2.00 3.72 4.30 4.98   (41 steps)
+  S-A          H 1e+03 cells 800: local exponent 1.997 0.374 0.605 0.893   d ln U/d ln y 1.999 0.474 0.542 0.600   dU/d sqrt(y) 2.00 3.72 4.30 4.98   (42 steps)
+  S-A          H 1e+06 cells 400: local exponent 0.544 0.554 0.601 0.890   d ln U/d ln y 0.537 0.548 0.564 0.616   dU/d sqrt(y) 3.29 3.70 4.32 4.98   (45 steps)
+  S-A          H 1e+06 cells 800: local exponent 0.546 0.555 0.602 0.891   d ln U/d ln y 0.537 0.547 0.564 0.615   dU/d sqrt(y) 3.29 3.70 4.31 4.98   (47 steps)
+  k-omega 2006 H 1e+03 cells 400: local exponent 1.817 0.462 0.963 1.219   d ln U/d ln y 1.951 0.428 0.683 0.851   dU/d sqrt(y) 1.94 1.12 1.90 2.84   (27 steps)
+  k-omega 2006 H 1e+03 cells 800: local exponent 1.824 0.464 0.964 1.219   d ln U/d ln y 1.952 0.428 0.683 0.851   dU/d sqrt(y) 1.93 1.12 1.90 2.84   (28 steps)
+  k-omega 2006 H 1e+06 cells 400: local exponent 0.746 0.770 0.992 1.233   d ln U/d ln y 0.729 0.753 0.856 0.977   dU/d sqrt(y) 0.47 0.84 1.86 2.81   (41 steps)
+  k-omega 2006 H 1e+06 cells 800: local exponent 0.747 0.771 0.993 1.234   d ln U/d ln y 0.729 0.753 0.857 0.978   dU/d sqrt(y) 0.47 0.84 1.85 2.81   (41 steps)
