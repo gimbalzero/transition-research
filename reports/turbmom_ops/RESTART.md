@@ -18,8 +18,8 @@ Last rewritten 2026-12-22.
   audit upheld with limits. The accidental run agrees exactly. Open: the Corenflos Couette-type target, which contradicts the
   Couette rows (changing a target or limit is the owner's decision). Next: SST on the wall flows, then free shear.
 - **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
-  limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); its later changes (883c1cc8, Newton-correction measure) are being read
-  by the judge. Branch `claude/b1d-version1-statement`. Scored on 117 rows only after SST's scores are judged.
+  limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); its later changes (883c1cc8, Newton-correction measure) also
+  ([difference check 2](judge/b1d_version1_solver_diffcheck2.md), with what is still owed before scoring). Branch `claude/b1d-version1-statement`. Scored on 117 rows only after SST's scores are judged.
 - **CI on main** had its first full green run since 2026-12-15 on 2026-12-22 (51026929894). The run, the runner and the wall solver are on
   `claude/upbeat-ptolemy-prz23u`, not on main: they are merged when the wall solver's last supporting logs (sinkfloor, status, residual, curved
   grid) are remade, because CI would replay the old ones and fail.

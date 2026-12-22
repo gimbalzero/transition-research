@@ -58,8 +58,11 @@ correction, by GMRES, with each field against its largest value and each scalar 
 stress. The velocity's correction is measured too. The sink flow uses its own Jacobian. The adapter leaves a held row
 out of the answers and names it in `.beside.md`.
 
-The records are otherwise the same as before this change: check C compares every off-row record with
-`v1_records_before_check_solves.json` (the solver at 6da42297), and all are equal.
+The records are otherwise the same as before this change: check C compares the off-row records with
+`v1_records_before_check_solves.json` (the solver at 6da42297), and all are equal. The curved channel is left out of that check; the
+judge compared three curved cases with the solver at 210b34f, and they are equal too
+([difference check 2](../judge/b1d_version1_solver_diffcheck2.md)). The sink flow's correction uses one-sided differences, not the central ones SPEC
+asks for: accepted for version 1 while its corrections stay below 1e-8.
 
 ## Finer grids (SPEC section 4)
 
