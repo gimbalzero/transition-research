@@ -1,4 +1,4 @@
-error in S, manufactured sets [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
+error in S, manufactured sets [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
 plane_jet  kw  partial worst |dS/S| by octave  400-800: 1.3e-05  800-1600: 3.1e-06  1600-3200: 9.0e-07  order 2.00
 plane_jet  kw  high    worst |dS/S| by octave  400-800: 2.2e-04  800-1600: 2.0e-05  1600-3200: 1.1e-05  order 1.92
 round_jet  kw  partial worst |dS/S| by octave  400-800: 1.1e-04  800-1600: 3.5e-05  1600-3200: 1.7e-05  order 1.99

@@ -1,4 +1,4 @@
-A. round jet k-omega, smooth fields, finer grids (information; the n = 800 limit 1e-3 is unchanged) [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
+A. round jet k-omega, smooth fields, finer grids (information; the n = 800 limit 1e-3 is unchanged) [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
    n = 800 1600 3200 6400  converged y y y y
    f   err 1.13e-04 2.75e-05 6.78e-06 1.68e-06  last order  2.01
    F   err 6.29e-06 1.59e-06 3.98e-07 9.98e-08  last order  2.00

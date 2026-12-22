@@ -1,4 +1,4 @@
-errors at n = 800 1600 3200 6400 12800; mean order = over the converged grids from 800 to the last one [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
+errors at n = 800 1600 3200 6400 12800; mean order = over the converged grids from 800 to the last one [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
 plane_wake kw high
    f   err 1.17e-03 1.92e-04 3.55e-04 2.38e-05 diverged  mean order  1.87 to n=6400
    k   err 3.82e-04 1.34e-04 1.08e-04 1.93e-05 diverged  mean order  1.44 to n=6400
