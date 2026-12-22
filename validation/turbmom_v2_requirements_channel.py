@@ -16,6 +16,8 @@ P, bal = load("prof"), {q: load("bal." + f) for q, f in {"11": "uu", "12": "uv",
 yp, h = P[:, 1], P[-1, 1] / P[-1, 0]
 PAIRS = {"11": (0, 0), "12": (0, 1), "22": (1, 1), "33": (2, 2)}
 
+G = {q: C["total_" + q] - sum(C[f"{n}_{q}"] for n in ("rapid", "rapid_wall", "slow", "slow_wall", "stokes")) for q in PAIRS}   # what the parts miss
+
 
 def tensor(v):
     M = np.zeros((3, 3))
@@ -34,7 +36,7 @@ def station(y, parts, scale=1.0, shift=1.0):
     at = lambda a: np.interp(y, yp, a)
     R = tensor({q: at(a) for q, a in stress.items()})
     E = tensor({q: -at(bal[q][:, 2]) for q in PAIRS})
-    s = tensor({q: sum(np.interp(y * shift, C["yplus"], C[f"{n}_{q}"]) for n in parts) for q in PAIRS}) * scale
+    s = tensor({q: sum(np.interp(y * shift, C["yplus"], G[q] if n == "gap" else C[f"{n}_{q}"]) for n in parts) for q in PAIRS}) * scale
     k, e, S, I = np.trace(R) / 2, np.trace(E) / 2, at(P[:, 6]), np.eye(3)
     b, d, q = R / (2 * k) - I / 3, E / (2 * e) - I / 3, s / e
     lam = -(q / 2 - d + b) / np.where(abs(b) > 1e-9, b, np.nan)
@@ -58,7 +60,7 @@ def medians(ys, *a, **kw):
 
 print("\nMedians over the stations (lowest, highest)")
 CASES = {"slow": (["slow"], {}), "slow + slow wall echo": (["slow", "slow_wall"], {}), "slow, pressure-strain x 1.09": (["slow"], {"scale": 1.09}),
-         "slow + echo, x 1.09": (["slow", "slow_wall"], {"scale": 1.09}), "slow, matched at y/h": (["slow"], {"shift": 179 / 186}), "slow, y+ shifted up 4%": (["slow"], {"shift": 186 / 179})}
+         "slow + echo, x 1.09": (["slow", "slow_wall"], {"scale": 1.09}), "slow + all that the parts miss": (["slow", "gap"], {}), "slow, matched at y/h": (["slow"], {"shift": 179 / 186}), "slow, y+ shifted up 4%": (["slow"], {"shift": 186 / 179})}
 for name, (parts, kw) in CASES.items():
     m, lo, hi = medians(chosen, parts, **kw)
     print(f"  {name:<30} " + "  ".join(f"{t} {m[i]:+.1f} ({lo[i]:+.1f}, {hi[i]:+.1f})" for i, t in enumerate(("angle a", "angle b", "l12/l11", "l12/l22"))))

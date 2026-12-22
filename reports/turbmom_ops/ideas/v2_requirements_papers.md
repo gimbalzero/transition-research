@@ -45,7 +45,7 @@ Neither paper has anything split by wave vector for the slow term. Neither gives
 | HOM25, plain (8 to 16) | 16 to 18 | 0.76 to 0.83 | 4.6 to 6.9 | 19 to 24 |
 | Brethouwer, plain (8, 10, 12) | 13 falling to 12 | 0.69, 0.70, 0.67 | 3.1, 2.7, 1.9 | 15, 13, **8.5** |
 | R = -1/2, most unstable (4, 6) | at least 13 | 0.33, 0.36 | no meaning: 11 and 22 parts near zero | 14, 9 (other sense) |
-| R = -1, zero absolute vorticity (8 to 14) | at least 13 to St 8 | 0.05 | **-0.8 to -0.9: the slow term slightly *feeds* the shear stress** | 13 to 15 |
+| R = -1, zero absolute vorticity (8 to 14) | at least 13 to St 8 | 0.05 | **-0.9 to -1.0: the slow term slightly *feeds* the shear stress** | 14 to 16 |
 | R = -3/2 and 1/2, stabilised (6, 8) | at least 9 | 0.20 to 0.23; 0.54 | no meaning: shear stress near zero | 16 to 29; 18 to 19 |
 
 ## Against the criteria fixed beforehand
@@ -56,9 +56,9 @@ Neither paper has anything split by wave vector for the slow term. Neither gives
 - *"The ratio grows while the streaks weaken":* no. Where the streaks are gone (R = -1) the shear stress is not lost faster at all. That fits the picture of stress carriers against streaks, but does not prove it.
 
 ## What is new, measured directly
-- **Rotation strongly changes the slow term.** Per unit anisotropy and in units of S k, at St 6, against plain shear: 1.7 times at R = -1/2; **0.28 at R = -1; 0.35 and 0.24 at R = -3/2 and 1/2.** The author: the nonlinear effects "seem to be strongly damped by the rotation".
-  This is the direct evidence that was missing for a loss that depends on rotation *with* shear (page 1, section 4, item 5).
-- **It is not a function of 2 Omega(S - 2 Omega) alone.** That number is zero both at R = 0 and at R = -1, where the slow term differs by a factor 3.6. (Requirement R3 concerns stream-invariant motion only, so it is not broken.)
+- **Rotation strongly changes the slow term.** Per unit anisotropy and in units of S k, at St 6, against plain shear: 1.7 times at R = -1/2; **0.26 at R = -1; 0.35 and 0.24 at R = -3/2 and 1/2.** The author: the nonlinear effects "seem to be strongly damped by the rotation".
+  *Corrected:* this was called direct evidence for a loss that depends on rotation with shear. It is not; b differs too (Part 5).
+- **It is not a function of 2 Omega(S - 2 Omega) alone.** That number is zero both at R = 0 and at R = -1, where the slow term per unit anisotropy differs by a factor 3.8 (b differs too). (Requirement R3 concerns stream-invariant motion only, so it is not broken.)
 - **Streamwise rotation** (Okamoto, the pipe without walls, S k/eps from about 1 upward): -b12 falls from 0.14 to 0.10 and 0.08 at N = 0, 4, 16, and b11 rises from 0.22 to 0.29 and 0.59. Shear stress is lost and energy collects in the stream. Slow and rapid are not separated, so R6 and R7 are untouched.
 
 ## The structural answer, restated
@@ -142,10 +142,60 @@ Eight stations qualify: y+ 28 to 55, S k/eps 5.4 falling to 3.0.
 ## Limits
 - One simulation, at a Reynolds number with no real log layer; the buffer layer and the core meet. **Nothing here speaks for high Reynolds number.**
 - Slow pressure comes from the whole depth of the channel, so a value at one height is not a local property.
-- Stresses and pressure-strain come from two different simulations. The parts of the 12 component miss their total by 5% at y+ 28.
+- Stresses and pressure-strain come from two different simulations. The parts of the 12 component miss their total by 5% at y+ 28; giving all of it to the slow term changes no verdict (medians -11.5, -4.3, 2.2).
 - The window is narrow: outside y+ 28 to 55, production falls more than 20% below dissipation or S k/eps leaves 3 to 6.
 
 ## Other sources
 - **Kim 1989:** no slow and rapid pressure-strain profiles taken from it. **Chang, Piomelli & Blake 1999:** no free copy found; not read.
 - **Higher Reynolds number:** no published slow and rapid profiles found in two searches. The Re_tau 5200 split (Part 2) remains the lead; its data would test whether point 1 is a buffer-layer effect or a low-Reynolds-number one.
 - The other open question, S k/eps 3 to 6 without a wall, still needs Isaza & Collins 2009.
+
+---
+
+# Part 5: two follow-ups asked for by the coordinator
+
+## 5.1 The channel figure, read a second time
+
+Script and log: `data/channel_slow_rapid_gerolymos2013/second_reading.py` / `.log`. The second reading uses the pixels of the page with its own calibration; the first used the vector curves. The same person wrote both.
+
+- **The readings agree.** Slow term, y+ 28 to 55: within 2% (11, 12), 3% (22) and 7% (33, which is small). Total: within 1%.
+- **The gap is in the published figure, not in the reading.** It is smooth in height, appears in every component and has no trace. In the 12 component it is largest at y+ 13, where the parts miss 0.011 of 0.069 (about 16%), and gone by y+ 50.
+- **Cause: not settled.** The total is computed with the pressure of the compressible flow solver; the parts come from the incompressible equation solved again from stored fields. So the two need not agree. The paper calls the pressure fluctuations of the two in good agreement and does not mention
+  the gap in this figure. No single part scaled up explains it (at best 59% is left).
+- **It does not matter for the verdict.** With the whole gap given to the slow term the medians are -11.5 and -4.3 degrees and 2.2: undecided, as before.
+
+## 5.2 Brethouwer 2005: every state, and what can be told apart
+
+Table of all 42 states (R, run, St, k, S k/eps, b, slow, rapid): `validation/turbmom_v2_requirements_rotation_table.py` / `.log`; data in `data/rotating_homogeneous_shear_brethouwer2005`.
+
+**Dissipation is published for R = 0 and -1 only** (figure 13; it gives the text's 11.8 at the end of R = 0). Elsewhere S k/eps follows from the energy balance as a range. Tried where the answer is known it is off by up to 30% early and 20% late. For R = -3/2 and 1/2 its late values fall
+below the text's minimum of 8.9, so it is too low there. The dissipation *tensor* is not given for any state.
+
+C = part of the slow term along b, per unit of b.
+
+| St 6, run B | S k/eps | size of b | C, in S k | C, in eps | angle |
+|---|---|---|---|---|---|
+| R = 0 | 13.6 | 0.46 | 0.28 | 3.8 | -12 |
+| R = -1/2 | 16 to 30 | 0.44 | 0.50 | 8 to 15 | +9 |
+| R = -1 | 14.5 | 0.38 | 0.05 | 0.7 | -22 |
+| R = -3/2 | about 9 | 0.20 | 0.04 | 0.4 | -29 |
+| R = 1/2 | about 9 | 0.33 | 0.06 | 0.5 | -19 |
+
+**Can dependence on R, S k/eps and b be told apart?** Only in part.
+
+| Question | Answer |
+|---|---|
+| on S k/eps, R fixed | **No.** It moves by 15 to 25% only, and time and b change with it. At R = 0, C nearly doubles (0.29 to 0.51) from St 8 to 12 while S k/eps falls from 13.7 to 11.8 |
+| on R at the same S k/eps (R = 0 and -1, St 4: 13.3 and 13.1) | the slow term is 2.7 times smaller at R = -1, and C 9 times. **But b differs** (size 0.41 and 0.35, and det b has the other sign), so b alone could explain the size |
+| on R at the same b | **Two cases only.** R = 0 and -1/2: at **St 6**, C is 1.6 to 1.8 times larger with rotation; but k has grown three times more and S k/eps differs. At **St 4** the sizes of b also agree (0.41; det b less closely) and C is **equal** within the scatter of the runs (0.23 to 0.26). R = -1 and 1/2: the slow term differs 1.5 to 2.6 times; time and S k/eps differ |
+| a function of b alone, any size | **excluded by direction** at every rotation rate at St 6: 9 to 29 degrees off. This needs no matched pair |
+
+**Is this a direct measurement that the nonlinear part is not blind to rotation? No.**
+1. *Exact:* the slow pressure follows from the velocity field alone; Omega is not in its equation. Rotation can change it only through the eddies it makes.
+2. *Shown:* at one time or another the slow term differs widely between rotation rates, and b and S k/eps alone do not obviously account for it.
+3. *Not shown:* that a rule needs Omega in its loss. A rule that carries the right eddy structure could give these numbers without it. A rule that has only b, k and eps, with a slow term along b, can't give the directions.
+4. All runs start isotropic and the slow term builds up from zero, so age is mixed into every comparison.
+
+**What would separate them:** runs at different R started from the *same* sheared state, or forced to the same b. This paper has neither.
+
+**Correction to the earlier reading:** the triangle markers (R = -1 and 1/2) were read 0.65 page units off-centre. Values move by at most 0.004; the sum b_11 + b_22 + b_33 now closes to 0.0003 (before: 0.008). The ratios and angles above and in Part 2 are the corrected ones.

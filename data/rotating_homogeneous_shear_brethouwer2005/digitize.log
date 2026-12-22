@@ -1,7 +1,20 @@
-497 markers; largest distance of an abscissa from a whole St: 0.005
-values at St 0 that must be zero: largest 0.0071
-rapid13 at St 0 (exact 0.4 for isotropic turbulence): 0.396, 0.397, 0.399, 0.400, 0.402, 0.404
-b11 + b22 + b33 (exact 0), 29 points: largest 0.0081
+555 markers; largest distance of an abscissa from a whole St: 0.005
+R +0.0 St  2: k marker 1.34, line 1.35; S k/eps from figure 13 13.9; the balance would give 15.2 to 16.5
+R +0.0 St  4: k marker 2.25, line 2.25; S k/eps from figure 13 13.3; the balance would give 13.7 to 15.3
+R +0.0 St  6: k marker 3.46, line 3.46; S k/eps from figure 13 13.6; the balance would give 13.0 to 14.2
+R +0.0 St  8: k marker 5.05, line 5.05; S k/eps from figure 13 13.7; the balance would give 12.7 to 13.3
+R +0.0 St 10: k marker 7.20, line 7.21; S k/eps from figure 13 13.1; the balance would give 12.4 to 12.9
+R +0.0 St 12: k marker 10.29, line 10.30; S k/eps from figure 13 11.8; the balance would give 11.6 to 13.7
+R -1.0 St  2: k marker 1.27, line 1.27; S k/eps from figure 13 13.4; the balance would give 15.8 to 17.5
+R -1.0 St  4: k marker 1.77, line 1.77; S k/eps from figure 13 13.1; the balance would give 14.6 to 16.9
+R -1.0 St  6: k marker 2.29, line 2.29; S k/eps from figure 13 14.5; the balance would give 14.2 to 16.5
+R -1.0 St  8: k marker 2.80, line 2.80; S k/eps from figure 13 15.8; the balance would give 14.3 to 16.0
+R -1.0 St 10: k marker 3.30, line 3.30; S k/eps from figure 13 16.4; the balance would give 15.1 to 15.6
+R -1.0 St 12: k marker 3.82, line 3.82; S k/eps from figure 13 16.5; the balance would give 15.1 to 16.7
+R -1.0 St 14: k marker 4.40, line 4.40; S k/eps from figure 13 16.4; the balance would give 14.7 to 19.8
+values at St 0 that must be zero: largest 0.0052
+rapid13 at St 0 (exact 0.4 for isotropic turbulence): 0.396, 0.397, 0.399, 0.400, 0.401, 0.403
+b11 + b22 + b33 (exact 0), 29 points: largest 0.0003
 b11 {-1.5: 9, -1.0: 14, -0.5: 8, 0.0: 12, 0.5: 9}
 b13 {-1.5: 9, -1.0: 14, -0.5: 8, 0.0: 12, 0.5: 9}
 b33 {-1.5: 5, -1.0: 8, -0.5: 4, 0.0: 7, 0.5: 5}

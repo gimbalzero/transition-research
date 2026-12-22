@@ -4,7 +4,7 @@
 `validation/turbmom_v2_requirements_hom25.py` / `.log`. "Nonlinear part" = slow pressure-strain, transfer between sizes and directions, and dissipation.
 
 > **Judge on a1a2b3e: UPHELD WITH LIMITS** (`judge/v2_requirements_audit.md`, coordinator's branch). The reading is right; it excludes two classes *in that flow*. **The "missing structure" was not earned** and is withdrawn. This is the
-> corrected text. A second simulation, with rotation, is in [v2_requirements_papers.md](v2_requirements_papers.md): it confirms R7 at high shear, weakens R6 and shows that rotation changes the slow term.
+> corrected text. A second simulation, with rotation, is in [v2_requirements_papers.md](v2_requirements_papers.md): it confirms R7 at high shear, weakens R6 and shows that the slow term differs widely between rotation rates, without separating rotation from the stress state.
 
 **Notation.** b = stress anisotropy, S k/eps shear, Om k/eps rotation. **Grade:** X exact. M measured directly. D derived through a model, so model-dependent.
 **Use:** C = on the calibration list; S = seen, not on it. Paths are under `data/` or `first_principles/` (`fp/`) unless given in full.
@@ -94,5 +94,5 @@ R12: only the direction-dependent rate was tested (S-bend pass, overshoot missed
 2. **What escapes the first:** dependence on dissipation anisotropy, on the mean gradient, or on history. **What escapes the second:** a common distribution of lives whose rate changes with age.
 3. **Earned:** there, the net nonlinear effect removes shear stress faster than the anisotropy held in streaks.
 4. **Not earned, and withdrawn:** that direction, size or a non-isotropic return is the missing structure. An age-dependent rate with isotropic return gives part of the effect. The direction law 3 n.R.n/q^2 gives almost none.
-5. **Rotation:** no form has a loss that responds to rotation and shear together, and the second simulation shows directly that it must.
+5. **Rotation:** no form has a loss that responds to rotation and shear together. The second simulation does not prove that one is needed: the slow term differs widely with rotation, but so do the stresses (`v2_requirements_papers.md`, Part 5).
 6. **In a plane channel at Re_tau 180 the test came out undecided** by the criteria fixed beforehand (`v2_requirements_papers.md`, Part 4). The effect is strong in the buffer layer (ratio 5 at y+ 28), gone by about y+ 60 and reversed in the core. From y+ 55 outward S k/eps hardly changes while the ratio halves. So R6 is not a general demand on our flows, and R7 is shown only near the wall. High Reynolds number is untested.

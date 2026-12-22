@@ -11,9 +11,12 @@ at most 1.5%, and stops the runs when two-point correlations no longer decay in 
 
 **Axes of the paper, kept in the file: 1 stream, 2 span, 3 gradient.**
 
-`shear.csv`: `quantity, R, series, St, value`. b11, b13, b22, b33 (figures 5 to 8); rapid and slow pressure-strain over S k, components 11, 33, 13 (figures 10 to 12). The 22 component is minus the sum of the other two.
+`shear.csv`: `quantity, R, series, St, value`. b11, b13, b22, b33 (figures 5 to 8); rapid and slow pressure-strain over S k, components 11, 33, 13 (figures 10 to 12), all in units of S k. The 22 component is minus the sum of the other two.
 
-Checks (`digitize.log`): every abscissa within 0.005 of a whole St; trace of b zero within 0.008; values at St 0 zero within 0.007; rapid 13 at St 0 is 0.396 to 0.404 (exact 0.4). So the reading error is below 0.01, usually about 0.002.
+`K` in the same file: k over its start value (figure 3). `energy.csv`: k and S k/eps. For R = 0 and -1, series B, from the lines of figure 13; for all other runs a **range** from the energy balance, because the paper gives no dissipation for them.
+
+Checks (`digitize.log`): every abscissa within 0.005 of a whole St; trace of b zero within 0.0003; values at St 0 zero within 0.005; rapid 13 at St 0 is 0.396 to 0.403 (exact 0.4); S k/eps at the end of R = 0 is 11.8, as in the text.
+Corrected 2026-12-22: triangles (R = -1, 1/2) are now read at their centroid; values moved by at most 0.004. So the reading error is below 0.01, usually about 0.002.
 Second reading, by eye from the printed page before the script was run, at R = 0 and St 12: slow 11, 33, 13 = -0.142, 0.107, 0.116; the script gives -0.143, 0.107, 0.117.
 
 **Not in the paper:** the dissipation tensor; anything split by wave vector or direction (it has two-point correlations and an elongation parameter only).
