@@ -112,3 +112,42 @@ for h_ks in (25.0, 50.0, 100.0):
     lo, hi = asymmetric(5000.0, h_ks, BS + 0.2), asymmetric(5000.0, h_ks, BS - 0.2)
     print(f"  h/k_s {h_ks:5.0f}: ratio {mid:.4f}  (Bs +0.2: {lo:.4f}, Bs -0.2: {hi:.4f}; "
           f"coarse grid {asymmetric(5000.0, h_ks, n=100001):.4f})")
+
+
+# Judge report D90 (judge/D90_derivation.md): its findings' numbers, computed here too.
+print("J1 length at the wall, l(0)/k_s (finding 1)")
+for ks in (70.0, 300.0, 1000.0, 3000.0):
+    d = delta_plus(ks)
+    l0 = sigma.length(np.array([d]), np.ones(1), np.array([d]), np.array([d]), np.inf)[0]
+    print(f"  k_s+ {ks:6.0f}: l(0)/k_s {l0 / ks:.4f}")
+print(f"J2 transition law at k_s+ 3: dU+ {dU_law(3.0):.2f} (finding 2)")
+
+print("J4 S1 split (finding 4): e from the constant-stress identity alone, e = -[U0(y+delta) - U0(y)]")
+for Re, ks in ((330, 22), (1500, 45), (750, 150)):
+    y = grid(Re, 200001)
+    d = delta_plus(ks)
+    print(f"  Re_tau {Re:5d} k_s+ {ks:4d}: identity {window_mean(y, np.interp(y, Y0, U0) - np.interp(y + d, Y0, U0), Re):+.4f}")
+ys, Us = channel(330, 0.0)
+yr, Ur = channel(330, 22)
+bulk = (np.trapezoid(Us, ys) - np.trapezoid(Ur, yr)) / 330.0
+print(f"J4 Re_tau 330 k_s+ 22, other measures: centre line e {Us[-1] - Ur[-1] - dU_law(22):+.4f}  bulk e {bulk - dU_law(22):+.4f}")
+
+
+def two_log_laws(Restar, h_ks, bs=BS):
+    """Finding 5: the two log laws with no wake, same kappa and intercepts, equal velocity where they meet."""
+    def u_max(hi, ks):
+        u = np.sqrt(hi)
+        return u * (np.log(hi / ks) / KAPPA + bs) if ks else u * (np.log(hi * u * Restar) / KAPPA + B0)
+    hr = brentq(lambda x: u_max(x, 1.0 / h_ks) - u_max(2.0 - x, 0.0), 0.5, 1.9, xtol=1e-12)
+    return hr / (2.0 - hr)
+
+
+for h_ks in (50.0, 25.0):
+    print(f"J5 two textbook log laws, h/k_s {h_ks:.0f}: ratio {two_log_laws(5000.0, h_ks):.4f}")
+
+# Finding 5, second part: in the frozen script's made-up case, how close is the plain mean of the two symmetric C_f?
+import turbmom_d90_asymmetric_eval as frozen  # noqa: E402
+
+re_b, cf, _ = frozen.channel(5000.0, 0.02, 0.0)
+mean = 0.5 * (frozen.predict(re_b, 0.02, 0.02)[0] + frozen.predict(re_b, 0.0, 0.0)[0])
+print(f"J5 frozen script's made-up case: mean of the two symmetric C_f over D90's C_f - 1 = {mean / cf - 1:+.4f}")

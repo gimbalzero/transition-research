@@ -3,7 +3,7 @@
  "source": "reports/turbmom_derivations.md#D90",
  "coverage": {
   "status": "partial",
-  "missing": "the S1 cases other than Re_tau 330, the other h/k_s of the prediction, the fully rough delta/ks table, the k_s conventions of the row sources (literature readings) and the Stokes-limit paragraph are stated in the entry or page and not listed here; paper rows are for the judge only"
+  "missing": "the S1 cases other than Re_tau 330, the other h/k_s of the prediction, the fully rough delta/ks table, the k_s conventions of the row sources (literature readings) and the Stokes-limit paragraph are stated in the entry or page and not listed here; paper rows are for the judge only; the judge report has no coverage line"
  },
  "claims": [
   {
@@ -15,7 +15,7 @@
   {
    "id": "D90.E2",
    "kind": "exact",
-   "statement": "E90.2: at a rough wall l(0)/k_s depends on k_s+ and the shape; fully rough, on the shape only, absorbed in that limit by the rough intercept that defines k_s.",
+   "statement": "E90.2: at a rough wall l(0)/k_s depends on k_s+ and the shape, fully rough on the shape only; k_s absorbs the shape in the log intercept (for l(0) this needs A135).",
    "proof": "paper"
   },
   {
@@ -31,7 +31,7 @@
   {
    "id": "D90.A136",
    "kind": "assumption",
-   "statement": "A136: transition: dU+ = ln(1 + exp(-kappa (Bs - B0)) ks+)/kappa (Colebrook). Known not universal."
+   "statement": "A136: transition: dU+ = ln(1 + exp(-kappa (Bs - B0)) ks+)/kappa (Colebrook). Known not universal. Wrong at the smooth end (dU+ 1.40 at k_s+ 3)."
   },
   {
    "id": "D90.ABS",
@@ -134,7 +134,7 @@
   {
    "id": "D90.5",
    "kind": "conditional",
-   "statement": "D90.5: screen S1 failed: at Re_tau 330, k_s/h 1/15, the channel returns dU+ 0.175 below the input (line 0.10).",
+   "statement": "D90.5: screen S1 failed: at Re_tau 330, k_s/h 1/15, dU+ over 0.2-0.3 is 0.175 below the input (line 0.10). Refutes that a finite channel returns the input; does not refute the form.",
    "proof": "numeric",
    "under": [
     "D90.A135",
@@ -154,7 +154,7 @@
   {
    "id": "D90.6",
    "kind": "conditional",
-   "statement": "D90.6: in a channel with one rough and one smooth wall each side of the zero-stress plane is a half channel with its own h_i and u_i; nothing is free.",
+   "statement": "D90.6: in a channel with one rough and one smooth wall each side of the zero-stress plane is a half channel with its own h_i and u_i; nothing is free. This places zero stress at the velocity maximum, which measurement contradicts (Meyer 1979).",
    "proof": "paper",
    "under": [
     "D90.A134",
@@ -165,7 +165,7 @@
   {
    "id": "D90.P90",
    "kind": "prediction",
-   "statement": "One fully rough wall (h/k_s 50) and one smooth wall at h sqrt(G h)/nu 5000: tau_rough/tau_smooth.",
+   "statement": "One fully rough wall (h/k_s 50) and one smooth wall at h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Not specific to this form: two textbook log laws give 1.768.",
    "frozen_at": "be6d398ec002fbddb03203f95540a5d25bf26ec5",
    "frozen_file": "reports/turbmom_derivations.md",
    "frozen_contains": "**τ_rough/τ_smooth = 1.757, pass band 1.730 to 1.784**",
@@ -174,6 +174,46 @@
     "max": 1.784
    },
    "outcome": "untested"
+  },
+  {
+   "id": "D90.5i",
+   "kind": "conditional",
+   "statement": "D90.5 cause: the shift identity alone gives -0.146 at (330, 22).",
+   "proof": "numeric",
+   "under": [
+    "D90.A135",
+    "D90.A136",
+    "D90.ABS"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d90_rough_wall.log",
+     "match": "Re_tau\\s+330 k_s\\+\\s+22: identity (?P<v>\\S+)",
+     "equals": -0.1456,
+     "tol": 0.0001,
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "D90.P90w",
+   "kind": "conditional",
+   "statement": "Two textbook log laws with the same kappa and intercepts give 1.768 at h/k_s 50.",
+   "proof": "numeric",
+   "under": [
+    "D90.A135",
+    "D90.A136",
+    "D90.ABS"
+   ],
+   "evidence": [
+    {
+     "log": "validation/turbmom_d90_rough_wall.log",
+     "match": "two textbook log laws, h/k_s 50: ratio (?P<v>\\S+)",
+     "equals": 1.7676,
+     "tol": 0.0001,
+     "count": 1
+    }
+   ]
   }
  ]
 }

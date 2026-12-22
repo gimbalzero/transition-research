@@ -25,3 +25,17 @@ P1 friction ratio tau_rough/tau_smooth, one rough wall, Re* = h sqrt(G h)/nu = 5
   h/k_s    25: ratio 2.0223  (Bs +0.2: 1.9883, Bs -0.2: 2.0573; coarse grid 2.0223)
   h/k_s    50: ratio 1.7566  (Bs +0.2: 1.7297, Bs -0.2: 1.7843; coarse grid 1.7566)
   h/k_s   100: ratio 1.5459  (Bs +0.2: 1.5245, Bs -0.2: 1.5679; coarse grid 1.5459)
+J1 length at the wall, l(0)/k_s (finding 1)
+  k_s+     70: l(0)/k_s 0.0127
+  k_s+    300: l(0)/k_s 0.0104
+  k_s+   1000: l(0)/k_s 0.0111
+  k_s+   3000: l(0)/k_s 0.0129
+J2 transition law at k_s+ 3: dU+ 1.40 (finding 2)
+J4 S1 split (finding 4): e from the constant-stress identity alone, e = -[U0(y+delta) - U0(y)]
+  Re_tau   330 k_s+   22: identity -0.1456
+  Re_tau  1500 k_s+   45: identity -0.0443
+  Re_tau   750 k_s+  150: identity -0.1490
+J4 Re_tau 330 k_s+ 22, other measures: centre line e -0.0502  bulk e -0.2734
+J5 two textbook log laws, h/k_s 50: ratio 1.7676
+J5 two textbook log laws, h/k_s 25: ratio 2.0500
+J5 frozen script's made-up case: mean of the two symmetric C_f over D90's C_f - 1 = +0.0318

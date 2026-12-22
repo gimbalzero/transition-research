@@ -1,0 +1,8 @@
+spread grit 0.149  propagated Barros 0.062
+barros_p05 k_s+   5.09: slope  1.24 (5 points)  k_s spread 0.062  Delta U+ 0.07
+barros_p15 k_s+   8.02: slope  1.56 (13 points)  k_s spread 0.062  Delta U+ 0.09
+grit       k_s+  13.05: slope  2.58 (2 points)  k_s spread 0.149  Delta U+ 0.36
+graphite   k_s+  20.00: slope  1.60 (2 points)  k_s spread 0.149  Delta U+ 0.22
+grit       k_s+  34.80: slope  3.12 (2 points)  k_s spread 0.149  Delta U+ 0.43
+graphite   k_s+  53.33: slope  3.48 (2 points)  k_s spread 0.149  Delta U+ 0.48
+fully rough line, slope 1/0.4: grit spread gives Delta U+ 0.35
