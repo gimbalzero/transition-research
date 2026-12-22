@@ -50,7 +50,7 @@ class Setup:
     ubc: tuple = (0.0, 0.0)                # u at each end where prescribed
     G: float | None = 0.0                  # driving force; None: unknown, fixed by `constraint`
     Gw: float = 0.0                        # azimuthal: G is for w when mom == ("w",)
-    constraint: str | None = None          # 'bulk' (mean u = 1), 'gapmean' (mean w = 1), 'cheng'
+    constraint: str | None = None          # 'bulk' (mean u = 1), 'wbulk' (r-weighted mean w = 1), 'gapmean', 'cheng'
     Re_norm: float = 0.0                   # 'cheng' target
     V: float = 0.0                         # transpiration
     ks: float = 0.0                        # sand-grain height, both walls
@@ -398,8 +398,10 @@ class Problem:
                                  "P": float(np.sum(w * F["u"] / F["th"]))}))
                 else:
                     out.append((float(np.sum(w * F["u"]) - 1), {"u": w}))
-            elif su.constraint == "gapmean":
-                w = self.len / self.len.sum()
+            elif su.constraint in ("wbulk", "gapmean"):
+                # 'wbulk': u_b = int w r dr / (r_c H), SPEC section 6; 'gapmean': the plain mean, a side value only
+                w = self.vol if su.constraint == "wbulk" else self.len
+                w = w / w.sum()
                 out.append((float(np.sum(w * F["w"]) - 1), {"w": w}))
             elif su.constraint == "cheng":
                 w = self.len / self.len.sum()
@@ -832,7 +834,7 @@ def setup(case: dict, inertial: bool = False, **over) -> Setup:
                    Om=c["N"] if inertial else 0.0)
     elif f == "curved_channel":
         su = Setup(c["R"] - 0.5, c["R"] + 0.5, ("wall", "wall"), 1.0 / c["Re_b"], ut, 0.5, m=1, mom=("w",), G=None,
-                   constraint="gapmean")
+                   constraint="gapmean" if c.get("bulk") == "gap" else "wbulk")
     elif f == "injection":
         su = Setup(0, 2, ("wall", "wall"), 2.0 / c["Re_m"], ut, 1.0, G=None, constraint="bulk", V=c["v_over_Um"])
     elif f == "rough_channel":
@@ -1016,15 +1018,23 @@ class CaseRun:
 # SPEC section 4, steps 2 to 4, as raw numbers.  The statuses are worked out from them by the scorer
 # (tools/b1d_score.py); there is no second set of status rules here.
 NMAX = 25600
-# SPEC section 4 step 2: "if they do not [agree], keep doubling".  A grid on which the iteration fails does not end the
-# doubling (owner to confirm this reading); it is kept in this one place.
+# SPEC section 4 step 2: "An iteration that fails on a coarser grid does not end the sequence: keep doubling up to the
+# finest grid."
 KEEP_DOUBLING_AFTER_FAILURE = True
+# SPEC section 4, finer grids: after an accepted pair the solve goes on to at least this many intervals.  A later
+# failure or move is a label beside the record and never changes a status.
+FINE_N = 3200
+FINER_FAILED, FINER_MOVED = "finer grid failed", "finer grid moved more than the limit"
 
 
-def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NMAX, stretch=3.0):
+def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NMAX, stretch=3.0,
+            finer=None):
     """one start of one case.  `limits`: {quantity: limit(value) -> largest change allowed}, for the quantities that
     are wanted only (another output of the case never decides them).  Returns {quantity: {solve: start record}} in the
-    format of reports/turbmom_ops/b1d/scoring.md (without the status words)."""
+    format of reports/turbmom_ops/b1d/scoring.md (without the status words).
+
+    finer: a dict, if the finer grids of SPEC section 4 are wanted.  It receives {quantity: {solve: {start, grids,
+    values (None: that grid failed), labels}}}; the records returned are the same with or without it."""
     sink = case["flow"] == "sink"
     lim_sink = lambda name, value: limits.get(name, limits[next(iter(limits))])(value)
     run = CaseRun(case, model, mult, tol, inertial, stretch, lim_sink if sink else None)
@@ -1107,4 +1117,32 @@ def records(case, model, mult, limits, inertial=False, tol=1e-7, n0=200, nmax=NM
                              attempts=["doubled domain did not converge: " + "; ".join(wide.note)])
                     continue
                 r["domain_sequence"] = [b["out"], other]
+    if finer is not None and not run.cannot_run:
+        _finer_grids(run, levels, done, limits, names, start, min(FINE_N, nmax), finer)
     return result
+
+
+def _finer_grids(run, levels, done, limits, names, start, fine, out):
+    """solve on to `fine` intervals if a pair was accepted, and fill `out` (see records).  Called after every status
+    number is in hand."""
+    if done:
+        n = levels[-1]["n"]
+        while n < fine:
+            n *= 2
+            got = run.level(n)
+            levels.append(dict(n=n, ok=run.ok and got is not None and not run.cannot_run, out=got,
+                               parts=dict(run.parts), nut=dict(run.nut)))
+    for q, lim in limits.items():
+        out[q] = {}
+        for s in names:
+            values = [lv["parts"][s][q] if lv["ok"] else None for lv in levels]
+            labels = []
+            if q in done:
+                accepted = done[q][1]
+                base = accepted["parts"][s][q]                    # the scored value
+                later = [v for lv, v in zip(levels, values) if lv["n"] > accepted["n"]]
+                if any(v is None for v in later):
+                    labels.append(FINER_FAILED)
+                if any(v is not None and abs(v - base) > lim(v) for v in later):
+                    labels.append(FINER_MOVED)
+            out[q][s] = dict(start=start, grids=[lv["n"] for lv in levels], values=values, labels=labels)

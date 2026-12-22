@@ -23,11 +23,31 @@ sys.path.insert(0, str(ROOT / "tools"))
 import b1d_score as S  # noqa: E402  (frozen; imported, never edited)
 
 RECORD_FORMAT = "b1d-record-1"
+# Optional row-record fields the frozen scorer has no place for.  They are printed beside the answers, never put in them.
+BESIDE_KEYS = ("finer_grids",        # {solve: [per start {start, grids, values (None: failed), labels}]}
+               "gap_mean")           # curved channel: the value with the plain gap mean as u_b
 SOURCES = {"wall": ("src/turbmom/b1d.py", "src/turbmom/b1d_rows_map.py"),          # hashed into every record
            "free": ("src/turbmom/b1d_free.py", "src/turbmom/b1d.py")}
 MODELS = {"sa": dict(column="S-A", key="S-A", wilcox=False),
           "kw": dict(column="k-omega 2006", key="k-omega-2006", wilcox=True),
           "sst": dict(column="SST", key="SST", wilcox=True)}
+# Version 1 of our rule (reports/turbmom_ops/b1d/v1_solver.md).  Its records and checks come from one solver in this
+# checkout; the reference models' entries above are untouched.
+V1 = "v1"
+V1_META = dict(column="principle-c1 (version 1)", key=None, wilcox=False, cal_key="principle-c1")
+V1_SOURCES = ("src/turbmom/b1d_v1.py", "src/turbmom/sigma.py")
+V1_LOG = "validation/turbmom_b1d_v1_check.log"
+V1_BESIDE = "reports/turbmom_ops/b1d/v1_beside_score.json"
+V1_HELD_BACK = ("injection_suction",)                        # SPEC section 9: the final check; reads "not run"
+V1_CASES = {"channel": ["channel"], "pipe": ["pipe", "pipe_high"], "open_channel": ["open_channel"],
+            "annulus_axial": ["annulus"], "couette": ["couette"],
+            "couette_poiseuille": ["cp_kkh", "cp_flowrate", "cp_cpqs", "cp_cheng"],
+            "rotating_channel": ["rotating_channel"], "rotating_pipe": ["rotating_pipe"],
+            "curved_channel": ["curved_channel"], "compressible_channel": ["compressible_channel"],
+            "compressible_pipe": ["compressible_pipe"], "sink_flow": ["sink"], "plane_jet": ["plane_jet"],
+            "round_jet": ["round_jet"], "plane_wake": ["plane_wake"], "round_wake": ["round_wake"],
+            "mixing_layer": ["mixing_r03"], "injection_suction": [], "rough_wall": [], "rough_wall_transitional": []}
+V1_SECOND = {f: f"{f}_src" for f in ("plane_jet", "round_jet", "plane_wake", "round_wake")}  # off-row case names
 FREE_FLOWS = ("plane_jet", "round_jet", "plane_wake", "round_wake", "mixing_layer")
 
 # flow of the row files -> the solver's verification cases or sweep groups that stand for it
@@ -56,6 +76,52 @@ class AdapterError(ValueError):
 
 
 # ---------------------------------------------------------------------------------------------------------------- logs
+
+def read_v1_log(root):
+    """{'laminar': {case: [ok]}, 'mms': {case: [ok]}, 'second': {case: [(difference, ok)]}} from version 1's log."""
+    lines = read_log(root, V1_LOG)
+    lam, mms, second = {}, {}, {}
+    fails = 0
+    for name, m in matched(lines[1:-1], V1_LOG, [
+            ("A", r"A (\S+)\s+.*\s(PASS|FAIL)"), ("B", r"B (\S+)\s+.*\s(PASS|FAIL)"), ("C", r"C \S+\s+.*\s(PASS|FAIL)"),
+            ("D", r"D (\S+)\s+\S+\s+first \S+\s+second \S+\s+diff (\S+)\s+(PASS|FAIL)"), ("note", r"note: .*"),
+            ("E", r"E .*\s(PASS|FAIL)")]):
+        if name == "note":
+            continue
+        word = m.group(m.lastindex)
+        fails += word == "FAIL"
+        if name == "A":
+            lam.setdefault(m.group(1), []).append(word == "PASS")
+        elif name == "B":
+            mms.setdefault(m.group(1), []).append(word == "PASS")
+        elif name == "D":
+            second.setdefault(m.group(1), []).append((float(m.group(2)), word == "PASS"))
+        elif word == "FAIL":                                   # C (starts, records) and E (root search)
+            raise AdapterError(f"{V1_LOG}: a check of the starts, records or root search failed: {m.group(0)}")
+    closed(lines, V1_LOG, r"failed: (\d+)", fails)
+    return dict(laminar=lam, mms=mms, second=second)
+
+
+def v1_section8(logs, flow):
+    def check(table):
+        groups = [table.get(c, []) for c in V1_CASES[flow]]
+        if not groups or any(not g for g in groups):
+            return dict(result="not done", log=None)
+        return dict(result="pass" if all(all(g) for g in groups) else "fail", log=V1_LOG)
+
+    return dict(laminar=check(logs["laminar"]), manufactured=check(logs["mms"]))
+
+
+def v1_second_code(logs, flow):
+    found = [logs["second"].get(V1_SECOND.get(c, c), []) for c in V1_CASES[flow]]
+    if not found or any(not f for f in found):
+        return None
+    values = [v for f in found for v in f]
+    worst = max(d for d, _ in values)
+    if not all(passed for _, passed in values) and worst <= 1e-3:
+        raise AdapterError(f"{flow} {V1}: a second-code line says FAIL with a difference within 0.1 %")
+    return worst
+
 
 def read_log(root, rel):
     path = Path(root) / rel
@@ -129,7 +195,10 @@ def read_logs(wall_root, free_root):
     body = lines[1:-1] if lines and lines[-1].startswith("failed") else lines[1:]
     fails = 0
     for name, m in matched(body, rel, [
-            ("row", rf"(\S+)\s+{TURB}\s+\S+\s+first\s+\S+\s+second\s+\S+\s+diff\s+(\S+)\s+(PASS|FAIL)")]):
+            ("row", rf"(\S+)\s+{TURB}\s+\S+\s+first\s+\S+\s+second\s+\S+\s+diff\s+(\S+)\s+(PASS|FAIL)"),
+            ("none", rf"\S+\s+{TURB}\s+not settled \((?:first|second|first and second) code\)")]):
+        if name == "none":                                    # not compared: it adds no difference and no pass
+            continue
         second.setdefault((m.group(1), m.group(2)), []).append((float(m.group(3)) * 1e-3, ok(m.group(4))))
         fails += not ok(m.group(4))
     if lines and lines[-1].startswith("failed"):
@@ -237,6 +306,66 @@ def second_code(logs, flow, model):
     return worst
 
 
+# ------------------------------------------------------------------------------------------------- beside the score
+
+def beside_text(path, result=None):
+    """what goes beside every score of version 1 and the frozen scorer has no field for (from `path`).  result: the
+    frozen scorer's tables (its build(), or --json); then the passes are split by the calibration list and by whether
+    a reference model of the same document fails the row (SPEC section 9)."""
+    if not Path(path).is_file():
+        raise AdapterError(f"missing: {path}")
+    b = json.loads(Path(path).read_text(encoding="utf-8"))
+    cal = [i for ids in b["calibration_rows"].values() for i in ids]
+    lines = [f"Beside every score of {V1_META['column']}:"]
+    lines += [f"- {x}" for x in b["notes"]]
+    lines.append(f"- Calibration rows: {len(cal)} (" + ", ".join(f"{k} {len(v)}" for k, v in
+                                                                  b["calibration_rows"].items()) + ").")
+    lines += [f"  - {k}: {', '.join(v)}" for k, v in b["calibration_rows"].items()]
+    if result is not None:
+        held = lambda r: r["flow"] in V1_HELD_BACK
+        ours = [r for r in result["rows"][V1_META["column"]]["rows"] if not held(r)]
+        passed = [r["row_id"] for r in ours if r["status"] == "pass"]
+        no_form = sum(r["status"] == "cannot run" for r in ours)
+        lines.append(f"- Version 1: {len(passed)} of {len(ours)}, final check not run; {no_form} of the {len(ours)} "
+                     f"cannot run; {len(cal)} are calibration rows, {sum(i not in cal for i in passed)} passes outside "
+                     f"them.")
+        fails = ("fail", "unconverged", "not unique", "laminar", "cannot run")          # SPEC section 5: a fail
+        theirs = [c for c, meta in result["columns"].items() if meta["reference"] is not None]
+        if theirs:
+            failed = {r["row_id"] for c in theirs for r in result["rows"][c]["rows"] if r["status"] in fails}
+            hard = [i for i in passed if i in failed]
+            lines.append(f"- Passes on rows that at least one reference model fails ({', '.join(theirs)}): {len(hard)}"
+                         + (f": {', '.join(hard)}" if hard else "") + ".")
+            missing = [c for c in theirs if any(r["status"] == "not run" and not held(r)
+                                                for r in result["rows"][c]["rows"])]
+            if missing:
+                lines.append(f"  - Some rows read \"not run\" for {', '.join(missing)}: not counted as failed.")
+        else:
+            lines.append("- Passes on rows that a reference model fails: not available, no reference column in this "
+                         "document; adapt the models together.")
+    return "\n".join(lines) + "\n"
+
+
+def finer_notes(records):
+    """the printed note of SPEC section 4: every grid's value and the label of a later failure or move, per row, solve
+    and start; and the curved channel's value with the plain gap mean.  Empty if no record carries them."""
+    lines = []
+    for (rid, model), (r, _) in sorted(records.items()):
+        try:
+            for name, starts in r.get("finer_grids", {}).items():
+                for f in starts:
+                    values = ", ".join(f"{n} {'failed' if v is None else format(v, '.8g')}"
+                                       for n, v in zip(f["grids"], f["values"], strict=True))
+                    labels = "; ".join(f["labels"])
+                    lines.append(f"- {rid} [{model}] {name} start {f['start']}: {values}"
+                                 + (f"  LABEL: {labels}" if labels else ""))
+            if "gap_mean" in r:
+                lines.append(f"- {rid} [{model}] with the plain gap mean as u_b (not scored): {r['gap_mean']:.8g}")
+        except (AttributeError, KeyError, TypeError, ValueError) as e:
+            raise AdapterError(f"{rid} [{model}]: malformed beside-score field ({type(e).__name__}: {e})") from None
+    return "".join(x + "\n" for x in ["Grid values and labels (SPEC section 4):", *lines]) if lines else ""
+
+
 # ------------------------------------------------------------------------------------------------------------- records
 
 def _keys(obj, where, required, optional=()):
@@ -260,15 +389,17 @@ def read_records(directory, models, rows, roots):
         except (S.Refused, OSError) as e:
             raise AdapterError(f"{path.name}: {e}") from None
         _keys(rec, path.name, ("format", "model", "solver", "provenance", "rows"))
-        if rec["format"] != RECORD_FORMAT or rec["model"] not in MODELS or rec["solver"] not in roots:
+        if (rec["format"] != RECORD_FORMAT or rec["model"] not in (*MODELS, V1)
+                or rec["solver"] not in ("wall", "free")):
             raise AdapterError(f"{path.name}: unknown format, model or solver")
         if rec["model"] not in models:
             continue
         prov = rec["provenance"]
         _keys(prov, f"{path.name}.provenance", ("commit", "script", "source_sha256"))
-        _keys(prov["source_sha256"], f"{path.name}.source_sha256", SOURCES[rec["solver"]])
+        ours = rec["model"] == V1
+        _keys(prov["source_sha256"], f"{path.name}.source_sha256", V1_SOURCES if ours else SOURCES[rec["solver"]])
         for rel, sha in prov["source_sha256"].items():
-            src = Path(roots[rec["solver"]]) / rel
+            src = Path(roots[V1 if ours else rec["solver"]]) / rel
             if not src.is_file() or hashlib.sha256(src.read_bytes()).hexdigest() != sha:
                 raise AdapterError(f"{path.name}: solved with another {rel} than the one whose logs are read")
         if not isinstance(rec["rows"], dict) or not rec["rows"]:
@@ -277,9 +408,11 @@ def read_records(directory, models, rows, roots):
             where = f"{path.name} {rid}"
             if rid not in rows:
                 raise AdapterError(f"{where}: unknown row")
+            if ours and rows[rid]["flow"] in V1_HELD_BACK:
+                raise AdapterError(f"{where}: this flow is held back for the final check; it must have no record")
             if (rid, rec["model"]) in out:
                 raise AdapterError(f"{where}: solved twice for {rec['model']}")
-            _keys(r, where, ("inputs", "w", "value_centre", "solves"), ("side", "unfinished"))
+            _keys(r, where, ("inputs", "w", "value_centre", "solves"), ("side", "unfinished", *BESIDE_KEYS))
             row = rows[rid]
             if r["inputs"] != S.inputs_of(row) or r["w"] != row["w"] or r["value_centre"] != row["value_centre"]:
                 raise AdapterError(f"{where}: solved with another input, centre or band than the frozen row has now")
@@ -325,7 +458,7 @@ def answer_of(rid, model, record, prov, rows, siblings):
                                    f"its numbers is {word!r}")
             out.append(dict(t, status=word))
         solves[name] = dict(starts=out)
-    answer = dict(row_id=rid, column=MODELS[model]["column"], inputs=S.inputs_of(row), solves=solves,
+    answer = dict(row_id=rid, column=(V1_META if model == V1 else MODELS[model])["column"], inputs=S.inputs_of(row), solves=solves,
                   provenance=dict(commit=prov["commit"], script=prov["script"]))
     answer["status"] = S.row_state(answer, row, siblings, where)[0]
     if record.get("side"):
@@ -335,7 +468,8 @@ def answer_of(rid, model, record, prov, rows, siblings):
 
 def build(records, models, rows, logs):
     """the answers document.  Every scored row of every wanted model must be there."""
-    missing = [f"{rid} [{m}]" for m in models for rid, r in rows.items() if r["scored"] and (rid, m) not in records]
+    missing = [f"{rid} [{m}]" for m in models for rid, r in rows.items() if r["scored"] and (rid, m) not in records
+               and not (m == V1 and r["flow"] in V1_HELD_BACK)]
     if missing:
         raise AdapterError(f"{len(missing)} scored rows have no record: {', '.join(missing[:6])}"
                            + (" ..." if len(missing) > 6 else ""))
@@ -346,9 +480,10 @@ def build(records, models, rows, logs):
     flows = sorted({r["flow"] for r in rows.values()})
     columns, answers = {}, []
     for model in models:
-        meta = MODELS[model]
-        columns[meta["column"]] = dict(cal_key=meta["key"], reference=meta["key"], wilcox_rough_condition=meta["wilcox"],
-                                       section8={f: section8(logs, f, model) for f in flows})
+        meta = V1_META if model == V1 else MODELS[model]
+        columns[meta["column"]] = dict(
+            cal_key=meta.get("cal_key", meta["key"]), reference=meta["key"], wilcox_rough_condition=meta["wilcox"],
+            section8={f: v1_section8(logs[V1], f) if model == V1 else section8(logs, f, model) for f in flows})
         for rid, row in rows.items():
             if (rid, model) not in records:
                 continue
@@ -359,7 +494,7 @@ def build(records, models, rows, logs):
                 raise
             except Exception as e:                       # noqa: BLE001  a malformed record is an error with its row
                 raise AdapterError(f"{rid} [{model}]: {type(e).__name__}: {e}") from None
-            diff = second_code(logs, row["flow"], model)
+            diff = v1_second_code(logs[V1], row["flow"]) if model == V1 else second_code(logs, row["flow"], model)
             a["single_code"] = diff is None
             if diff is not None:
                 a["second_code"] = dict(max_rel_difference=diff)
@@ -375,15 +510,28 @@ def build(records, models, rows, logs):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--records", required=True)
-    ap.add_argument("--model", nargs="+", required=True, choices=list(MODELS))
+    ap.add_argument("--model", nargs="+", required=True, choices=[*MODELS, V1])
     ap.add_argument("--wall-root", default=str(ROOT), help="checkout holding the wall solver and its logs")
     ap.add_argument("--free-root", default=str(ROOT), help="checkout holding the free-shear solver and its logs")
+    ap.add_argument("--v1-root", default=str(ROOT), help="checkout holding version 1's solver and its log")
     ap.add_argument("-o", "--out", required=True)
     args = ap.parse_args(argv)
     try:
         rows = S.load_rows()
-        records = read_records(args.records, args.model, rows, dict(wall=args.wall_root, free=args.free_root))
-        doc = build(records, args.model, rows, read_logs(args.wall_root, args.free_root))
+        records = read_records(args.records, args.model, rows,
+                               {"wall": args.wall_root, "free": args.free_root, V1: args.v1_root})
+        logs = read_logs(args.wall_root, args.free_root) if set(args.model) & set(MODELS) else {}
+        beside = None
+        if V1 in args.model:
+            logs[V1] = read_v1_log(args.v1_root)
+            beside = beside_text(Path(args.v1_root) / V1_BESIDE)
+        notes = finer_notes(records)
+        if notes:
+            beside = (beside or "") + notes
+        doc = build(records, args.model, rows, logs)
+        if beside is not None:
+            tables = S.build(json.loads(json.dumps(doc)), rows)
+            beside = beside_text(Path(args.v1_root) / V1_BESIDE, tables) + finer_notes(records)
     except AdapterError as e:
         print(f"refused: {e}", file=sys.stderr)
         return 2
@@ -391,6 +539,9 @@ def main(argv=None):
     tmp.write_text(json.dumps(doc, indent=1, allow_nan=False) + "\n", encoding="utf-8")
     os.replace(tmp, args.out)
     print(f"wrote {args.out}: {len(doc['answers'])} answers, columns {', '.join(doc['columns'])}")
+    if beside is not None:
+        Path(args.out + ".beside.md").write_text(beside, encoding="utf-8")
+        print(beside)
     return 0
 
 

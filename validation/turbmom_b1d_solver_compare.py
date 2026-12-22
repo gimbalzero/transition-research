@@ -47,7 +47,7 @@ def main():
     count = dict(PASS=0, FAIL=0, unsettled=0)
     with Pool(3) as pool:
         for (name, model, inertial), (a_ok, b_ok, a, b) in zip(jobs, pool.imap(job, jobs, chunksize=1)):
-            key = f"{name}{' (inertial side)' if inertial else ''}"
+            key = f"{name}{'_inertial_side' if inertial else ''}"
             if not (a_ok and b_ok):
                 count["unsettled"] += 1
                 who = " and ".join(w for w, ok in (("first", a_ok), ("second", b_ok)) if not ok)
@@ -59,7 +59,7 @@ def main():
                 count[tag] += 1
                 print(f"{key:36s} {model:4s} {k:15s} first {a[k]:12.5g} second {b[k]:12.5g} diff {diff:8.2f} {tag}",
                       flush=True)
-    print(f"outputs passed {count['PASS']}, failed {count['FAIL']}; case-model pairs not settled {count['unsettled']}")
+    print(f"failed: {count['FAIL']}")          # the closing line tools/b1d_adapter.py reads
 
 
 if __name__ == "__main__":

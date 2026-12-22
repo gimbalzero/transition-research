@@ -185,6 +185,19 @@ def test_single_code_and_a_disagreeing_second_code_come_from_the_logs(tmp_path):
     assert all(r["status"] == "not run" and "codes disagree" in r["reasons"][0] for r in curved)
 
 
+def test_a_not_settled_compare_line_is_not_compared_and_never_a_pass(tmp_path):
+    root = fake_root(tmp_path / "root")
+    log = root / A.WALL_LOGS["compare"]
+    line = "curved_channel                       sst  not settled (first and second code)"
+    log.write_text(log.read_text() + line + "\n")
+    logs = A.read_logs(root, root)
+    assert ("curved_channel", "sst") not in {k for k, v in logs["second"].items() if any(d == 0 for d, _ in v)}
+    assert logs["second"][("curved_channel", "sst")] == [(pytest.approx(2e-4), True)]      # the sweep line only
+    log.write_text(log.read_text().replace("(first and second code)", "(third code)"))
+    with pytest.raises(A.AdapterError, match="line not understood"):
+        A.read_logs(root, root)
+
+
 def test_a_failed_check_in_a_log_makes_the_pair_not_run(tmp_path):
     root, out = make(tmp_path)
     log = root / A.FREE_LOGS["mms"]

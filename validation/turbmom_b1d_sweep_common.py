@@ -1,5 +1,6 @@
 """The off-row sweep of the B1D 1-D solver against the second code (reports/turbmom_ops/b1d/solver_sweep_plan.md).
-Shared by the turbmom_b1d_sweep_<group>.py scripts.  No case is a benchmark row."""
+Shared by the turbmom_b1d_sweep_<group>.py scripts.  Correction of 2026-12-22: rough_pipe case 2 is the benchmark row
+rough_pipe.lambda.rk15.logRe6.006; no other case is a row.  Only states and code differences are printed."""
 import contextlib
 import json
 import os

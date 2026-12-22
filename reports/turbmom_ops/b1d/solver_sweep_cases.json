@@ -1,5 +1,5 @@
 {
-"_comment": "Off-row sweep of the B1D 1-D solver against the second code (solver_sweep_plan.md). None is a row. 'utau' is only the starting guess.",
+"_comment": "Off-row sweep of the B1D 1-D solver against the second code (solver_sweep_plan.md). Correction 2026-12-22: rough_pipe case 2 (r/k 15, Re_D 1013911) IS the row rough_pipe.lambda.rk15.logRe6.006; no other case is a row. 'utau' is only the starting guess.",
 "flows": {
 "channel": [
 {

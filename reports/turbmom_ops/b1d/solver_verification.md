@@ -3,7 +3,7 @@
 Solver at commit 6b620d6, after the judge's findings (`../judge/b1d_solver_wall_gate1.md`). Logs:
 `validation/turbmom_b1d_solver_{laminar,mms,compare,status,f5t,sinkfloor}.log` and `turbmom_b1d_sweep_*.log`. Plans,
 committed before the runs they govern: [`solver_verification_plan.md`](solver_verification_plan.md) and
-[`solver_sweep_plan.md`](solver_sweep_plan.md). No wall-bounded or transitional row has been solved. Draft code did
+[`solver_sweep_plan.md`](solver_sweep_plan.md). **Correction (2026-12-22):** sweep case `rough_pipe` 2 (r/k 15, Re_D 1013911) is the row `rough_pipe.lambda.rk15.logRe6.006`. It was solved with all three models, both starts and both codes; only states and code differences were printed, and nothing was compared with the target. No other wall-bounded or transitional row has been solved. Draft code did
 solve free-shear row cases, unverified and unscored (see "Exposure"). No model has been scored.
 
 ## Off-row sweep against the second code

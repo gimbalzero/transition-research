@@ -38,8 +38,8 @@ def curved(c):
     """Dean: w / r = -(G / 2 nu) ln r - A / (2 nu r^2) + B,  tau = -G / 2 + A / r^2."""
     ri, ro, nu = c["R"] - 0.5, c["R"] + 0.5, 1.0 / c["Re_b"]
     base = [lambda r: -r * np.log(r) / (2 * nu), lambda r: -1 / (2 * nu * r), lambda r: r]
-    M = [[f(ri) for f in base], [f(ro) for f in base], [quad(f, ri, ro) for f in base]]
-    G, A, _ = np.linalg.solve(M, [0.0, 0.0, 1.0])
+    M = [[f(ri) for f in base], [f(ro) for f in base], [quad(lambda r: f(r) * r, ri, ro) for f in base]]
+    G, A, _ = np.linalg.solve(M, [0.0, 0.0, c["R"]])      # int w r dr = r_c H (SPEC section 6)
     return {"Cf_convex": 2 * abs(-G / 2 + A / ri**2), "Cf_concave": 2 * abs(-G / 2 + A / ro**2)}
 
 

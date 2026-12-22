@@ -488,7 +488,9 @@ class Problem:
     # ---------------- constraints: list of (integrands, point functionals, function(I, P, g))
     def constraints(self, mesh):
         fl, out = self.flow, []
-        cyl = self.m == 1 and not self.azim  # curved channel: u_b is the plain mean of w over r
+        # u_b is the area mean in r; on the curved channel int w r dr / (r_c H) (SPEC section 6).  c["bulk"] = "gap"
+        # gives the plain mean, a side value only
+        cyl = self.m == 1 and not (self.azim and self.c.get("bulk") == "gap")
         r = (lambda y: y) if cyl else (lambda y: np.ones_like(y))
         area = (self.b ** 2 - self.a ** 2) / 2 if cyl else self.b - self.a
         nn = mesh.nn
@@ -977,7 +979,10 @@ def outputs(system, U):
         ub = np.sum(m.w * m.x * u) / 0.5
         return {"lambda": float(8 * tau[1] / ub ** 2)}
     if fl == "curved_channel":
-        ub = np.sum(m.w * u)
+        if p.c.get("bulk") == "gap":
+            ub = np.sum(m.w * u) / (p.b - p.a)
+        else:
+            ub = np.sum(m.w * m.x * u) / ((p.b ** 2 - p.a ** 2) / 2)
         return {"Cf_convex": float(2 * tau[0] / ub ** 2), "Cf_concave": float(2 * tau[1] / ub ** 2)}
     if fl == "injection":
         return {"Cf_blown": float(2 * tau[0]), "Cf_suction": float(2 * tau[1])}

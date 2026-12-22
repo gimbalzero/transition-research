@@ -138,13 +138,28 @@ def limits(rows):
     return table
 
 
-def run_case(case, rows, model, **kw):
+def run_case(case, rows, model, beside=None, **kw):
     """the raw records of one row case, per row and solve, both starts (reports/turbmom_ops/b1d/scoring.md).  Nothing
-    is compared with a centre or a band, and no status is decided here: the scorer does both."""
+    is compared with a centre or a band, and no status is decided here: the scorer does both.
+
+    beside: a dict that receives what the scorer has no field for, {row_id: {"finer_grids": {solve: [start 1,
+    start 2]}, "gap_mean": value (curved channel only)}} (SPEC section 4 and section 6; tools/b1d_adapter.py)."""
     lim = limits(rows)
-    runs = [b1d.records(case, model, mult, lim, **kw) for mult in (1.0, 10.0)]
+    finer = [{}, {}]
+    runs = [b1d.records(case, model, mult, lim, finer=f, **kw) for mult, f in zip((1.0, 10.0), finer)]
     out = {}
     for row in rows:
         q = quantity_key(row)
         out[row["row_id"]] = {s: {"starts": [runs[0][q][s], runs[1][q][s]]} for s in runs[0][q]}
+        if beside is None:
+            continue
+        note = beside[row["row_id"]] = {}
+        if q in finer[0] and q in finer[1]:
+            note["finer_grids"] = {s: [finer[0][q][s], finer[1][q][s]] for s in finer[0][q]}
+        first = runs[0][q].get("main", {})
+        if case["flow"] == "curved_channel" and "grids" in first:
+            side = b1d.CaseRun(dict(case, bulk="gap"), model, 1.0, kw.get("tol", 1e-7))
+            value = side.level(first["grids"][1])
+            if side.ok:
+                note["gap_mean"] = value[q]
     return out

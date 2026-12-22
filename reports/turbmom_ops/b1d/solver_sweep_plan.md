@@ -4,7 +4,7 @@ Answers `../judge/b1d_solver_wall_gate1.md` findings 1 to 4 (lessons.md, "Findin
 [`solver_sweep_cases.json`](solver_sweep_cases.json): 19 flow groups, 12 cases each, across and somewhat beyond each
 flow's row range, including every failing case the judge lists (channel Re_tau 120, 160, 200; Couette Re_c 3060.0072;
 rough pipe r/k 14, 16, 18 at Re_D 1e6; rough channel Re_tau 70 and 110 with k_s/delta 0.2) and the curved case that
-does not converge (R = 5, Re_b 30000). None is a row. No row is solved. The starting friction velocity of a case is a
+does not converge (R = 5, Re_b 30000). **Correction (2026-12-22):** sweep case `rough_pipe` 2 (r/k 15, Re_D 1013911) is the row `rough_pipe.lambda.rk15.logRe6.006`. It was solved with all three models, both starts and both codes; only states and code differences were printed, and nothing was compared with the target. No other sweep case is a row. The starting friction velocity of a case is a
 correlation estimate fixed in the file.
 
 **Solves.** Every case with S-A, k-omega and SST. First code: each of SPEC's two starts, run through section 4 steps 2

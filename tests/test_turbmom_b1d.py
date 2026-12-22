@@ -3,6 +3,7 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from turbmom import b1d, b1d_rows_map
@@ -101,3 +102,32 @@ def test_an_exception_is_recorded_with_its_reason(monkeypatch):
     rec = b1d.records(dict(flow="channel", Re_tau=500), "sa", 1.0, {"Ub_plus": lambda v: 1e-3 * v})["Ub_plus"]["main"]
     assert rec["iteration_converged"] is False and rec["grid"] == 25600
     assert "Factor is exactly singular" in rec["attempts"][0]
+
+
+# ---- SPEC section 4, finer grids; SPEC section 6, the curved-channel bulk mean -----------------------------------
+@pytest.mark.parametrize("finer_values, labels", [
+    ([15.0001, 15.0001, 15.0001], []),
+    ([15.0001, None, 15.0001], ["finer grid failed"]),
+    ([15.0001, 15.5, 15.0001], ["finer grid moved more than the limit"]),
+])
+def test_finer_grids_label_and_never_change_the_record(monkeypatch, finer_values, labels):
+    monkeypatch.setattr(b1d, "CaseRun", _Stub)
+    lim = {"Ub_plus": lambda v: 1e-3 * v}
+    case = dict(flow="channel", Re_tau=500)
+    _Stub.plan = [15.0, 15.0001, 15.0001]                       # 200, 400, then step 3
+    plain = b1d.records(case, "sa", 1.0, lim)
+    _Stub.plan = [15.0, 15.0001, 15.0001] + finer_values        # then 800, 1600, 3200
+    finer = {}
+    assert b1d.records(case, "sa", 1.0, lim, finer=finer) == plain
+    got = finer["Ub_plus"]["main"]
+    assert got["grids"] == [200, 400, 800, 1600, 3200] and got["labels"] == labels
+    assert got["values"][2:] == finer_values and got["start"] == 1
+
+
+def test_curved_channel_holds_the_r_weighted_mean():
+    case = dict(flow="curved_channel", Re_b=30000, R=5.0, utau=0.055)
+    for bulk, weight in (("", "vol"), ("gap", "len")):
+        su = b1d.setup(dict(case, bulk=bulk))
+        sol = b1d.refine(su, "lam", 200)
+        w = getattr(sol.prob, weight)
+        assert float(np.sum(w * sol.F["w"]) / w.sum()) == pytest.approx(1.0, abs=1e-9)
