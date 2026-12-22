@@ -71,17 +71,23 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
    limit.
    The solve then goes on to at least 3200 intervals whatever the pair says. Each grid's value is printed, and the row gets the
    label "finer grid failed" or "finer grid moved more than the limit" where that happens. The label does not change the status.
-   *Check solves* (the tighter tolerance, and the ambient levels and the doubled domain where a flow has them) follow step 2: one that
-   **fails to iterate** on a grid means that this grid gives no accepted pair, and the doubling goes on to the finest grid. The row is
-   "unconverged" for that reason only if no grid up to the finest passes. A check solve that converges and **moves the value** by more than its limit is
-   "unconverged", as written above and below.
-   *Machine faults* (disk, memory, a killed process, an unreadable saved file) are never a status of the model: the solve is
-   "not run" and is done again.
-   *Held.* Each converged solve reports its largest undamped, unclipped Newton correction over all nodes, relative to the local value
-   (free shear: its own committed residual test). A row with a wall solve above 1e-5 is **held**: neither passed nor failed, and named as held, with the
-   correction, above the published tables. The judge reads the solve, not the comparison with the target, and rules "accept" (the
-   recorded value is scored) or "unconverged". The ruling is written to a file with the hash of the record it is about. Nothing is solved again
-   with other settings.
+   *Check solves* are the tighter tolerance and, where a flow has them, level 0, the ambient levels and the domain solves. If
+   one **fails to iterate**, that grid gives no accepted pair, and the whole procedure for that start, from level 0 or the
+   first ambient value, is repeated on the next grid. If only the tighter solve failed, the grid's ordinary value may still
+   be the coarse half of the next pair. For ΔU⁺ the smooth and rough solves move on together. A doubled domain has twice the
+   intervals and may exceed 25600; the grid it checks may not. The start is "unconverged" only if no grid up to 25600 passes.
+   Every failed check solve is printed with the row. If a check solve converges and moves the value: tighter tolerance or
+   sink domain, "unconverged"; ambient level or free-shear domain, the rules of that flow below.
+   *Machine faults* (disk, memory, a killed process, an unreadable saved file) are never a status of the model. The solve is
+   repeated with the same source and settings, and the fault and the repeat are logged. Until then the row is "not run:
+   machine fault".
+   *Held.* The correction is the "newton" measure of `validation/turbmom_b1d_solver_residual.py`, with its scales. It is
+   taken over every converged solve of the accepted grids, their check solves and the finer grids; side solves do not count.
+   A wall row above 1e-5 is **held**, whatever its status: no score is reported for its family, and it is named, with the
+   correction, above the published tables. The judge gets the record without value, centre, band or error. "Accept" if, for
+   every flagged solve, adding the full correction once changes the row's quantity by less than a tenth of the step-2 limit;
+   the status worked out from the record then stands. Otherwise "unconverged". The ruling is filed with the record's hash
+   before any comparison is shown. Nothing is solved again.
 
 4. **Which solution.** Symmetric flows are solved on the half domain with symmetry. Every case is solved from two starts:
    ν_t = min(0.41 u_τ d, 0.09 u_τ L), and ten times that. Here d is the distance to the nearest wall, u_τ is that wall's
@@ -94,7 +100,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
      ordinary tolerance, is scored.
    - Both turbulent and different, or one turbulent and one laminar: "not unique". Both values are printed.
    - Both laminar: "laminar".
-   - Either start fails step 2 or 3, or fails to converge: "unconverged", whatever the other start gives.
+   - Either start fails step 2 or 3, or has no accepted grid up to 25600: "unconverged", whatever the other start gives.
    - Each row is judged on its own quantity with its own limit, so two rows of one case (two walls, or Re_θ and H) may have
      different statuses. The sink flow's ambient and domain tests still use both Re_θ and H.
 
@@ -221,6 +227,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 | laminar | step 4 of section 4: no turbulent solution from either start | fail |
 | cannot run | the rule has no defined form for this flow, or its ambient sequence does not settle (sink flow, free shear) | fail |
 | not run | nobody has run it yet | no score is reported for its family |
+| held | section 4 step 3, awaiting the judge | no score is reported for its family |
 
 - **Printed beside every score:** rows passed at w/2, w and 2w; signed error per row; and the profile errors of design
   section 4.2, which are not scored.
@@ -414,7 +421,8 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Section 4, finer grids (same date and authority; the judge's finding 2 in the same report) | nothing after an accepted pair | solve on to at least 3200 and label a later failure or move; the status is unchanged | SST on an off-row curved channel passed the test on 200 and 400 intervals and failed from 800 on |
 - **2026-12-22, check solves that fail, machine faults, held rows** (section 4, step 3; coordinator, under the owner's mandate, after the
   [runner audit](../judge/b1d_row_runner_audit.md)). The judge found the text on failing check solves open to two readings: step 2 lets a
-  failed iteration go on to finer grids, step 4 ends the row. The first reading is taken for all models. Written before any row was scored; no target, band or row changes.
+  failed iteration go on to finer grids, step 4 ends the row. The first reading is taken for all models. The first wording (3346e16) was ruled NOT TESTABLE
+  ([gate](../judge/b1d_check_solves_gate.md)); the text is now the judge's own, word for word, with "held" added to section 5. Written before any row was scored; no target, band or row changes.
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.
