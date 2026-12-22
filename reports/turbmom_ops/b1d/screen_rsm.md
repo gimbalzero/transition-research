@@ -133,3 +133,11 @@ No injection/suction data. Frame invariance and the driving-value unknown were c
 target: with the Couette wall speed as the unknown, fixing the stress on the other wall made every step fail; the stress is
 now fixed on the moving wall (same converged solution by the momentum balance). The unconverged points may be limits of
 my Newton iteration rather than of the model. There is no second code.
+
+## Control added after the plan (does not enter the verdict)
+
+Asked by the coordinator after the results above were seen; written here before it was solved. The model on the plane
+channel with neither rotation nor curvature, at the screen's bulk Reynolds number: Re_b = 20000 on the half gap (which
+is also Re_b = 40000 on the full gap, so one flow serves both), flow rate fixed, against `brethouwer2017_table1.dat` at
+Ro = 0 (Re_tau 1000). Same grids, starts and status rules. It is not a benchmark row (the channel rows are given by
+Re_tau: 186, 547, 934, 2004, 4179).
