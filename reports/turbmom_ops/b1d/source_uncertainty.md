@@ -184,6 +184,14 @@ Commit 0187211e did **not** use the judge's window or law. Rotating pipe N 4: -5
 - **Missing roll or dispersive stress: not testable** from plane-averaged profiles. The same files close to 0.6% at
   40000, so a fixed omission in the processing is unlikely.
 
+**What the sources' text adds.** S25 (same group, earlier runs) states averaging over T = 600 delta/u_b after a 600
+transient (A28-6) and verifies convergence by this same total-stress comparison, shown as a figure with no number
+(appendix C, A28-35). It splits off a coherent part due to streamwise vortices (A28, section 3.4), which depends on
+domain length. P26 states only a "sufficiently long time interval"; its one duration, T U_b/H of about 150, is given for
+the wall-pressure spectra (PDF text). If the profiles use that window it is a quarter of S25's, which would fit the hump;
+the text does not say so. **The cause is not established.** It would take P26's averaging time for the profiles, or the
+statistics from two halves of the run.
+
 ### Rough pipe
 - Route: every printed point of the same r/k with log10(v* k/nu) > 1.83, where the source says friction no longer
   depends on Re. The points are OCR rows that pass the data file's consistency check. The rows sit above the mean of
