@@ -1,0 +1,12 @@
+1. log layer, Gamma*tau = 1/0.3 (TF-85: r12 = -0.15 with P/eps = -2 r12 Gamma tau = 1)
+   Kim values eq. 4.69: r11 .53 r22 .19 r33 .28 r12 -.15 ; d11 .19 d22 .35 d33 .46 d12 -.07
+   r from final    a, phi_1 mapped : a11 0.617 a22 0.192 a12 0.202 phi 0.392 chi 0.151 beta 1.000 | r11 0.507 r22 0.202 r33 0.291 r12 -0.1468 P/eps 0.979 | d11 0.186 d22 0.360 d33 0.454 d12 -0.083
+   r from final    a, phi_1 literal: a11 0.617 a22 0.192 a12 0.202 phi 0.196 chi 0.037 beta 0.243 | r11 0.304 r22 0.343 r33 0.353 r12 -0.0744 P/eps 0.496 | d11 0.190 d22 0.394 d33 0.416 d12 -0.096
+   r from strained a, phi_1 mapped : a11 0.404 a22 0.404 a12 0.293 phi 0.392 chi 0.151 beta 1.000 | r11 0.566 r22 0.143 r33 0.291 r12 0.0097 P/eps -0.065 | d11 0.273 d22 0.273 d33 0.454 d12 -0.120
+   r from strained a, phi_1 literal: a11 0.404 a22 0.404 a12 0.293 phi 0.196 chi 0.037 beta 0.243 | r11 0.364 r22 0.283 r33 0.353 r12 -0.0655 P/eps 0.437 | d11 0.292 d22 0.292 d33 0.416 d12 -0.140
+2. weak shear: r12 against eq. 4.57, r12 = -Gamma*tau/(6 a0)
+   Gamma*tau 1e-02: r12/(-Gamma*tau/(6 a0)) = 0.98733
+   Gamma*tau 1e-04: r12/(-Gamma*tau/(6 a0)) = 0.99986
+3. eq. 4.74 with eq. 4.69-4.70, kappa = 0.38, F_eps = 0.3 (3 fd)^(1/6), 3 fd = 0.90
+   alpha_k/sigma_k = 0.25: sigma_omega = 0.698 (TF-85: 1.45); kappa at sigma_omega 1.45 = 0.548
+   alpha_k/sigma_k = 0.50: sigma_omega = 1.397 (TF-85: 1.45); kappa at sigma_omega 1.45 = 0.387
