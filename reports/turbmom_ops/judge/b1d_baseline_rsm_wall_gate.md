@@ -198,3 +198,33 @@ NOT CHECKED: any record, answer or score; TMR's page itself; own solves of the p
 
 All 112 rows are published together; this replaces the two-part plan. The five CPQS rows and Corenflos intermediate are settled first, by one ruling for this model and the
 three standard ones.
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D SSG/LRR-omega, two-wall grid for six rows  commit=3aac98e3
+VERDICT: FROZEN WITH LIMITS. The six may run at 3aac98e3. Correct the page text (1, 3) before anything is opened.
+
+1. **Freeze** (limits): no run list for the six is committed, and the reason is stated. Section 18 does not say that unopened equal-start results of these rows exist.
+
+2. **Neutral: yes.** Off-row values agree to about 1e-6 from 800 cells. Convergence moves both ways (x1, CPQS type):
+
+| Re, wall ratio | One-wall grid | Graded grid |
+|---|---|---|
+| 4500, 0.033 (your logs) | fails on all to 3200 | converges on all |
+| 9000, 0.08 (mine) | converges from 800 | **fails on 100 to 3200** |
+
+   (limits) So grading does not cure the x1 failure. C12000a has ratio 0.081. An "unconverged" there stands; no second grid change. S-A, k-omega and SST need no change: both their starts converged, and SPEC fixes no grading.
+
+3. **Grid: right.**
+   - Equal walls give the old grid, and doubling is nested exactly. A Corenflos-type case agrees at 1600 cells.
+   - (minor) `interpolate` still uses one-wall nodes; the effect on the transferred field is negligible.
+   - (limits) The weak wall's parameter hits the 0.1 floor in all six rows, so it is not graded "by its own value". It is finer than y+ 0.4.
+   - (limits) The 0.007 difference: my "grid from both walls" was the **rms** grid, equal at both walls, with solver scales changed too. It was not this one. Section 18 wrongly calls it "two-wall", and its 0.007 sentence is garbled.
+
+4. **24-case run: acceptable as it is; it counts.** y+ 0.56 is a resolution matter that step 2 and the finer grids test. (limits) Section 18's reason applies equally to CP3, so disclose the two grid rules. No regraded rerun after opening.
+
+SPEC "Held.": accepted, it is at line 95 here. My search at 182b11b did not find it.
+
+NOT CHECKED: CP3 and CP2 on either grid; graded grids beyond 3200 cells. A diff command wrote record text to a tool-output file; I saw only its file list. No record, answer or score was read. Temporary directory removed.
+
+**Coordinator, about 21:25 UTC:** permission given for the six at 3aac98e3, once. They count whatever they show; no second grid change.
