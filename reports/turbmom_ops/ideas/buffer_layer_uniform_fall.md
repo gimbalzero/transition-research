@@ -103,3 +103,10 @@ group, and its two pipes share a solver. 1 − l_pipe/l_channel, %:
 
 The coordinator's prior-art search (short) found no published test of a common stress against the local one. Kays 1971 says that damping by local stress has
 the right trend and too weak an effect, which agrees with this page. Cebeci 1970 takes the stress at y⁺ 11.8 in the damping; that is a model, not such a test.
+
+## Plane Couette flow: reading S-COUETTE-1
+
+[Script](../b1d/screens/couette_low_re_length.py), pushed before any number of the files was read. It holds the exact definition, the line as first written, and
+what the rolls can do. Deciding case: Avsarkisov et al. 2014, JFM 751, R1, Re_τ 125
+([file](https://www.fdy.tu-darmstadt.de/media/fachgebiet_fdy/dns_daten/Couette_Retau125_data.txt), kept local). The planned check against the Kawamura laboratory's Re_τ 126 can't be made: the site
+resets the connection from here.
