@@ -15,6 +15,9 @@ Script and log: `validation/turbmom_b1d_target_consistency.py` / `.log` (a few s
 published stress model on rotating-channel, curved-channel, rotating-pipe and Couette flows at Reynolds numbers that are
 not the rows'.
 
+**Since then:** the limits and the two set-aside rows are in force as the second edition (SPEC section 12). The verdicts
+below are against the first edition's limits (`edition1/`).
+
 ## Verdicts
 g is the gap in units of the limits (above 1: the limits do not overlap).
 

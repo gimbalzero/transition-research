@@ -1,7 +1,7 @@
 """Can the 1-D benchmark's targets all be met at once? (reports/turbmom_ops/b1d/target_consistency.md)
 
 Run:  python validation/turbmom_b1d_target_consistency.py
-Data only: no model is run or read, no target or frozen file is changed. Parts marked "after the audit" answer
+Data only: no model is run or read.  "Present" limits are those of the first edition (b1d/edition1/). Parts marked "after the audit" answer
 reports/turbmom_ops/judge/b1d_target_consistency_audit.md and were not in the criteria. Criteria committed beforehand in
 reports/turbmom_ops/b1d/target_consistency_criteria.md. F4 (injection/suction) rows are never touched.
 """
@@ -19,7 +19,7 @@ DATA = os.path.join(ROOT, "data")
 def load_rows():
     out = {}
     for f in ("rows.json", "rows_f7_f5t.json"):
-        for r in json.load(open(os.path.join(ROOT, "reports", "turbmom_ops", "b1d", f)))["rows"]:
+        for r in json.load(open(os.path.join(ROOT, "reports", "turbmom_ops", "b1d", "edition1", f)))["rows"]:
             if r["family"] != "F4":
                 out[r["row_id"]] = r
     return out
@@ -662,7 +662,7 @@ def proposal(res):
                              (("poiseuille_type", "moving"), 0.0843078)):
         d = float(np.mean(res[(case, wall)]))
         print("    gap to KKH carried, %-18s %-6s: %.2f" % (case, wall, abs(d) / (lim[(case, wall)] + kw)))
-    ids = [r["row_id"] for r in json.load(open(os.path.join(ROOT, "reports", "turbmom_ops", "b1d", "rows.json")))["rows"]]
+    ids = [r["row_id"] for r in json.load(open(os.path.join(ROOT, "reports", "turbmom_ops", "b1d", "edition1", "rows.json")))["rows"]]
     base = {k: (R[k]["w_set"], R[k]["w"]) for k in ids if k in R}         # the wall-bounded rows without F4
     drop = [k for k in base if "couette_type" in k]
     new_set = {k: v[0] for k, v in base.items() if k not in drop}
@@ -751,7 +751,9 @@ def annulus_pair():
 
 def step2_check():
     """SPEC section 4 step 2: min(0.1 %, w/5).  Does any row's grid limit move between the two editions?"""
-    doc = json.load(open(os.path.join(ROOT, "reports", "turbmom_ops", "b1d", "rows.json")))["rows"]
+    b1d_dir = os.path.join(ROOT, "reports", "turbmom_ops", "b1d")
+    doc = json.load(open(os.path.join(b1d_dir, "edition1", "rows.json")))["rows"]
+    second = {r["row_id"]: r for r in json.load(open(os.path.join(b1d_dir, "rows.json")))["rows"]}
     table_ = {e["row_id"]: e for e in
               json.load(open(os.path.join(ROOT, "reports", "turbmom_ops", "b1d", "amendment_bands_draft.json")))}
     moved, seen, narrow = [], 0, []
@@ -760,7 +762,8 @@ def step2_check():
             continue
         seen += 1
         e = table_[r["row_id"]]
-        new = r["w"] if e["new"] is None else e["new"]                # a set-aside row keeps its first-edition limit
+        new = second[r["row_id"]]["w"]                                # the second edition as frozen
+        assert e["new"] is None or abs(e["new"] - new) <= 1e-9 * new
         unit = abs(r["value_centre"]) if r["value_unit"].startswith("absolute") else 1.0
         if min(1e-3, r["w"] / unit / 5) != min(1e-3, new / unit / 5):
             moved.append(r["row_id"])

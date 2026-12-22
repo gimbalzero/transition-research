@@ -40,7 +40,7 @@
    {
     "source": "Lee & Moser 2015",
     "difference": 0.0007543059172126947,
-    "error": 0.000709923566396086,
+    "error": 4.737506484772773e-05,
     "counts": true
    }
   ],
@@ -50,25 +50,25 @@
  {
   "row_id": "channel.Ub.Re934",
   "old": 0.005,
-  "new": 0.005,
-  "set_by": "floor",
-  "below_floor_if_allowed": 0.005,
+  "new": 0.009400512821377199,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.009400512821377199,
   "stress_route": null,
   "interpolated": [
    {
     "source": "Bernardini, Pirozzoli & Orlandi 2014",
     "difference": 0.009400512821377199,
-    "error": 0.0052794625700482625,
-    "counts": false
+    "error": 0.00044382890387780475,
+    "counts": true
    },
    {
     "source": "Lee & Moser 2015",
     "difference": 0.0008497183175791412,
-    "error": 0.0055056694994067715,
-    "counts": false
+    "error": 0.0004497649224069825,
+    "counts": true
    }
   ],
-  "largest": null,
+  "largest": "Bernardini, Pirozzoli & Orlandi 2014",
   "absolute": false
  },
  {
@@ -140,19 +140,19 @@
  {
   "row_id": "pipe.Ub.Re1132",
   "old": 0.00858143607705768,
-  "new": 0.00858143607705768,
+  "new": 0.009519854380270502,
   "set_by": "b",
-  "below_floor_if_allowed": 0.00858143607705768,
+  "below_floor_if_allowed": 0.009519854380270502,
   "stress_route": null,
   "interpolated": [
    {
     "source": "Yao et al. 2023",
     "difference": 0.009519854380270502,
-    "error": 0.012859193333307702,
-    "counts": false
+    "error": 0.00022020114978283094,
+    "counts": true
    }
   ],
-  "largest": null,
+  "largest": "Yao et al. 2023",
   "absolute": false
  },
  {
@@ -166,13 +166,13 @@
    {
     "source": "Yao et al. 2023",
     "difference": 0.008963852511905289,
-    "error": 0.0005741951932914114,
+    "error": 5.016708323999782e-05,
     "counts": true
    },
    {
     "source": "McKeon et al. 2004 Superpipe",
     "difference": 0.01598887666821607,
-    "error": 0.006743006529646781,
+    "error": 0.000989760620358174,
     "counts": true
    }
   ],
@@ -182,25 +182,25 @@
  {
   "row_id": "pipe.Ub.Re3027",
   "old": 0.005,
-  "new": 0.005,
-  "set_by": "floor",
-  "below_floor_if_allowed": 0.005,
+  "new": 0.01873867981977998,
+  "set_by": "b",
+  "below_floor_if_allowed": 0.01873867981977998,
   "stress_route": null,
   "interpolated": [
    {
     "source": "Yao et al. 2023",
     "difference": 0.007831181765286214,
-    "error": 0.014340505415419615,
-    "counts": false
+    "error": 0.0012211689128219473,
+    "counts": true
    },
    {
     "source": "McKeon et al. 2004 Superpipe",
     "difference": 0.01873867981977998,
-    "error": 0.0051619638995221125,
-    "counts": false
+    "error": 0.00078373195060201,
+    "counts": true
    }
   ],
-  "largest": null,
+  "largest": "McKeon et al. 2004 Superpipe",
   "absolute": false
  },
  {
@@ -214,7 +214,7 @@
    {
     "source": "McKeon et al. 2004 Superpipe",
     "difference": 0.019809829530893924,
-    "error": 0.004505064109287681,
+    "error": 0.0007340286206110185,
     "counts": true
    },
    {
@@ -286,13 +286,13 @@
    {
     "source": "Yao et al. 2023",
     "difference": 0.013192787108959957,
-    "error": 0.0045917213913506125,
+    "error": 0.0009886470556307357,
     "counts": true
    },
    {
     "source": "Pirozzoli 2024",
     "difference": 0.03113520087814463,
-    "error": 0.021275533309970358,
+    "error": 0.007791777803172329,
     "counts": true
    },
    {
@@ -316,7 +316,7 @@
    {
     "source": "Pirozzoli 2024",
     "difference": 0.03963176017107728,
-    "error": 0.008504412153096243,
+    "error": 0.0014592396173278635,
     "counts": true
    },
    {
@@ -405,7 +405,7 @@
    {
     "source": "Yao, Chen & Hussain 2022",
     "difference": 0.011744631821907603,
-    "error": 6.619143901418011e-07,
+    "error": 4.691438341790386e-08,
     "counts": true
    }
   ],
@@ -423,7 +423,7 @@
    {
     "source": "Yao, Chen & Hussain 2022",
     "difference": 0.009504841060766302,
-    "error": 2.134157554029439e-06,
+    "error": 8.843288032383554e-08,
     "counts": true
    }
   ],
