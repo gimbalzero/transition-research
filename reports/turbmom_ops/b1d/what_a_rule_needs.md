@@ -10,7 +10,8 @@ Grades: **X** exact, **M** measured, **O** our reading.
 2. **In that class three measured facts can't be had together:** plain shear, turbulence at R = -1, and the pipe's pressure cancellation. With the first two, the pressure cancels at most **0.30** of the pipe's source. With plain shear alone, less than **0.655**. About 1 is needed.
 3. **So refitting LRR, SSG or elliptic blending can't repair the rotating pipe.** The size of what is missing no longer depends on whose constants are used.
 4. **Letting P/eps fall with rotation doesn't rescue the pipe** (section 4). Two routes stay open for rotation: terms quadratic in the stress, and carrying more than the stress. Neither gives rolls.
-5. **Recommendation: none as version 2; report the class limit.** First check whether it is already published.
+5. **By rows, supply across the layer is the largest single ingredient that has a form:** it decides 15 rows and is needed in up to 37 more (section 5). It is what transport equations do already, so it separates us from version 1, not from the standard models.
+6. **Recommendation: none of the rotation ideas as version 2; report the class limit.** First check whether it is already published.
 
 ## 1. What each idea broke
 
@@ -111,8 +112,45 @@ model's recorded window, -1.04 to +0.15, comes back exactly.
 
 **No class covers all groups.** Rotation needs one of the middle two, moving walls the last, rough walls (13 rows) none of them. A full pass needs at least two new parts at once.
 
-## 5. Recommendation
-**None as version 2. Report the class limit.**
+## 5. Coverage: which ingredient does each group of rows need?
+Counts from the labels in `rows.json` and `rows_f7_f5t.json` (flow, quantity, case name). No target or score was looked at. **"Needs" is what the flow contains, not what our rule misses.** Each row stands once, under its deciding ingredient.
+
+| Group | Rows | Deciding ingredient | Condition (section 2) | Also needs | Could an open class meet it? |
+|---|---|---|---|---|---|
+| channel 5, pipe 12 | 17 | plain wall flow | 1, 9, 10 | - | all, after calibration; none improves it |
+| annulus | 12 | wall curvature | none on the map yet | **supply** in 10: unequal walls (radius ratio 0.024 to 0.5). The 2 at 0.99 are nearly a plane channel | not by T1-type changes. Exact in the geometry; the near-wall length is open |
+| Couette-Poiseuille, stress falls to zero or changes sign | 15 | **supply across the layer** | none on the map yet | far wall without its own friction scale (7); weak moving wall (8) | **any class that transports energy or stress** (below) |
+| plane Couette 6; Couette-Poiseuille, one sign 2, undecided 1 | 9 | rolls | 11, 12 | - | roll amplitude only |
+| rotating plane channel | 12 | rotation response | 2, 3, 7 | supply: zero stress is off centre | linear class: as far as T2 allows. Quadratic; structure |
+| rotating pipe | 5 | swirl with azimuthal shear | 4, 5, 6 | - | linear class: **no** (T3). Structure: perhaps. Quadratic: unknown |
+| curved channel | 10 | streamline curvature | 2, 3 by analogy only | supply; rolls on the concave wall | as for rotation, but one local factor served neither both walls nor the pipe |
+| injection and suction | 2 | stated elsewhere | - | - | - |
+| rough walls: pipe 5, channel 8 | 13 | roughness | none on the map | - | **none** |
+| supersonic channel 4, pipe 3 | 7 | mean density, heat flux | none on the map | - | none adds anything; carried over from the plain flow |
+| open channel | 6 | free surface | none on the map | - | none. Stress models need a blocking term; eddy viscosity needs nothing if a symmetry plane is good enough |
+| sink flow | 6 | acceleration | none on the map | laminar-like layer at the strongest acceleration | stress transport has the normal strain exactly |
+| jets, wake, mixing layer | 5 | free shear | 1 | supply at the edges | none is aimed at it |
+| **Sum** | **119** | | | | |
+
+**Which one ingredient carries the most rows?**
+
+| Ingredient | Deciding | Also needed in | Is there a form today? |
+|---|---|---|---|
+| **supply across the layer** | 15 | 10 annulus, 12 rotating, 10 curved, 5 free shear: **37 more** | **yes, published:** a transport equation for energy or stress carries it by diffusion |
+| response to rotation and curvature, as one ingredient | 27 | - | **no.** Three mechanisms on the record (12, 5, 10), no single form has served two of them |
+| roughness | 13 | - | separate line |
+| rolls | 8 or 9 | 10 curved, in part | no |
+
+- **Supply across the layer.** It is the only ingredient that is needed in more than one family *and* has a form. 25 rows have unequal walls without rotation or curvature of the stream (15 + 10).
+- **It is not a new idea.** S-A, k-omega and SST transport something already, and so do all stress models. A rule with a length alone, like version 1, is the one without it. **So supply separates version 1 from the standard models, not a new rule from them.** Whether plain diffusion is *enough* in these rows, their scores will say; I haven't looked.
+- **T1 to T3 don't touch it.** They speak of homogeneous turbulence, where diffusion vanishes. A model of that class can still carry these 25 rows.
+- **It doesn't replace anything else:** no rolls, no swirl, no roughness.
+- *A gap in this map:* supply has no necessary condition with a number yet. That is for `ideas/v2_supply.md`. A fair one would come from a layer without mean shear, or from one-sided stress, not from these rows.
+
+*Not verified:* whether any rough-channel row has one smooth wall. No row is labelled so, and the files I searched don't say. The split of the 18 Couette-Poiseuille rows is the other helper's (`ideas/v2_rolls.md`, section 9). "Supply" for rotating, curved and free-shear rows is my reading from where the stress vanishes, not a measured need.
+
+## 6. Recommendation
+**For rotation: none as version 2. Report the class limit.** For the 25 rows with unequal walls, wait for the supply page and the reference scores (section 5): that is where one ingredient carries the most rows.
 - T1 to T3 say what no refit can do, for a class in wide use, from plain-shear data alone. That is worth more than another failed candidate, and it costs no further screen.
 - **Before that:** a prior-art check. Speziale & Mac Giolla Mhuiris (1989) solved the equilibrium states of such models in rotating shear, so the window formula may well be known. The link to measured plain shear and to the pipe is what I haven't seen. *From memory; not searched.*
 - **If one route has to be kept alive:** the second transported quantity, as the published model and as a yardstick, not as ours. It is the only class that is both open and has a mechanism for the pipe.
