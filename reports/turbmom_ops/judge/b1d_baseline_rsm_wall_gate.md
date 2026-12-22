@@ -82,3 +82,26 @@ VERDICT: FROZEN WITH LIMITS. These rows may run now, values unopened.
  - Each reader waits only for its own rows, and I saw no tool joining the two answer files. Open neither until both runs are complete.
 
 NOT CHECKED: laminar log not rerun; no run record opened. Worktree removed.
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D SSG/LRR-omega joined reader  commit=74e7983e
+VERDICT: joining FROZEN; page NOT TESTABLE as the quoted page; own-wall starts right, their use must change; laminar checks accepted. Open nothing yet.
+
+1. **Join: right.** On my 13 off-row trial cases, 19 answers joined with every number unchanged. A missing part is refused and nothing is written. Double rows and differing model files are refused (tests pass).
+
+**Page: not yet.** I built it from invented records for all 88 rows:
+ - **[decides]** All 36 scored single-code rows read "not run". The scorer wants some column with an agreeing second code on that flow, and this document holds only yours. F1, F2 and F4 get no score.
+ - **[decides]** Rough-wall rows read "not run" in the tables; the notes say "cannot run", which SPEC counts as fail.
+ - **[decides]** Finer-grid values and labels are missing, though SPEC requires them. My invented "finer grid failed" vanished.
+ - **[limits]** Also missing: failed gap-mean solves, faults and repeats from the run lists, the starts limit, the algebraic-model sentence, and why sink and supersonic are absent. Held rows lack the record hash.
+ - Present: held rows, failed solves, laminar distance, transport mark, edition 2 tables.
+
+2. **Own-wall starts:** as SPEC asks; bit-identical when off (tests pass).
+ - **I correct myself.** I said the start cannot matter where both starts agree. It can. Off-row annulus (alpha 0.05, 200 cells): starting from walls 0.09/0.06, inner C_f converged to 0.00977; the rms starts gave 0.01305. From 400 cells both gave 0.0130.
+ - Retrying only failed rows can therefore only help the model. Run all 24 two-wall cases from SPEC's starts before anything is opened. Those results count; the rms ones are printed beside. Page section 14 needs the same correction.
+ - No reader takes these records yet.
+
+3. **Sink and supersonic laminar checks:** good enough; rerun, largest error 3.6e-5. They use constant viscosity and no turbulence. A launch still needs the second code and a gated runner and reader.
+
+NOT CHECKED: Couette-Poiseuille near zero stress from the tenfold own-wall start did not converge on 200 or 400 cells; finer grids not tried. No run record opened. Worktrees removed.
