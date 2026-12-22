@@ -1,0 +1,134 @@
+# B1D further yardstick: k-epsilon, Launder-Sharma (1974) low-Reynolds-number form
+
+**Status: statement of the model, committed before any solve.** It is a comparison model: published constants, no Yap or
+other correction, no tuning, and no scored row has been solved or compared with its target. [`SPEC.md`](SPEC.md) governs;
+this page adds what SPEC and [`solver_equations.md`](solver_equations.md) say for the other two-equation models. The
+column is **not** one of SPEC section 7's three reference models. Code: `src/turbmom/b1d_ke.py`.
+
+## 1. Sources
+
+The primary paper (B. E. Launder and B. I. Sharma, "Application of the energy-dissipation model of turbulence to the
+calculation of flow near a spinning disc", Letters in Heat and Mass Transfer 1 (1974) 131-137) was **not obtained and
+not read**. The model is taken from three texts that quote it:
+
+| Key | Source | Where |
+|---|---|---|
+| NASA | Bardina, Huang & Coakley, "Turbulence Modeling Validation, Testing, and Development", NASA TM-110446 (1997), section 3, eqs. 3.1-3.8 | pp. 9-10; https://ntrs.nasa.gov/citations/19970017828 |
+| HPS | Hunsaker, Phillips & Spall, "Smooth-wall boundary conditions for energy-dissipation turbulence models", arXiv:1907.13045, eqs. 56, 59 | https://arxiv.org/abs/1907.13045 |
+| OF | OpenFOAM `LaunderSharmaKE.C` (an implementation, not a publication) | https://github.com/OpenFOAM/OpenFOAM-dev, `src/MomentumTransportModels/.../RAS/LaunderSharmaKE` |
+
+## 2. Equations
+
+`eps` below is the source's "effective" (isotropic) dissipation, zero at a wall; the total dissipation is `eps + D`.
+Incompressible: `rho = 1`, `mu = nu`.
+
+```
+mu_t = rho Cmu fmu k^2/eps,           Re_t = rho k^2/(mu eps)
+fmu  = exp(-3.4/(1 + Re_t/50)^2),     f1 = 1,     f2 = 1 - 0.3 exp(-Re_t^2)
+k:    div[(mu + mu_t/sk) grad k]   + P - rho eps - D = convection
+eps:  div[(mu + mu_t/se) grad eps] + C1 f1 P eps/k - C2 f2 rho eps^2/k + E = convection
+P    = mu_t S^2,    S^2 = 2 S_ij S_ij
+D    = 2 mu (d sqrt(k)/dn)^2
+E    = 2 (mu mu_t/rho) (d^2 u_s/dn^2)^2          u_s: velocity parallel to the wall, n: wall normal
+Cmu = 0.09, C1 = 1.44, C2 = 1.92, sk = 1.0, se = 1.3
+wall: k = 0, eps = 0.       symmetry: zero normal gradient of u, k, eps.
+```
+No limiter on `P`, no floor on `mu_t`, no realisability bound: none is part of the model.
+
+## 3. Variants between sources, and the choice
+
+| Item | Variants | Chosen, and why |
+|---|---|---|
+| `C1` | 1.44 (HPS, attributed to Launder & Sharma; OF) · 1.45 (NASA eq. 3.5) · 1.55 is Jones & Launder 1972, another model | **1.44**: two of three, one of them quoting the paper itself |
+| `E` | normal second derivative of the wall-parallel velocity (NASA eq. 3.7, HPS eq. 56) · all second derivatives, `|grad grad U|^2` (OF) | **normal derivative**: what both written sources give. In planar flow the two are identical. In `r` they differ by terms like `(u'/r)^2`; `b1d_ke.py` carries the second as an option (`e_form="tensor"`), used for no result here but the off-row size in section 7 |
+| `E` for swirl or curved flow | the sources say "velocity parallel to the wall" and no more | `(u'')^2 + (w'')^2`, `u` axial and `w` azimuthal, `w` relative to the walls. It vanishes for solid-body rotation |
+| `D` | written as `2 nu (d sqrt(k)/dy)^2` or in expanded forms (HPS): equal | as above |
+| wall condition | `k = eps = 0` (NASA, HPS eq. 59, the original) · `k = dk/dn = 0` with no condition on `eps` (HPS's proposal) | **`k = eps = 0`**: the model as published. HPS show the two have the same continuous solution |
+| damping | `exp(-3.4/(1+Re_t/50)^2)` in all; `exp(-2.5/(1+Re_t/50))` is Jones & Launder 1972 | as above |
+| corrections | Yap (1987) length-scale term; a swirl / Richardson-number factor on `C2` used with this model for rotating flows; Pope (1978) round-jet term | **none** (task: no correction). Whether the 1974 note itself prints a swirl factor was not checked |
+
+## 4. Compressible flow (F6)
+
+As `solver_equations.md` section 5 and SPEC section 4 for the two-equation reference models: conservative
+variable-density `k` and `eps` equations as written above with `div(rho u phi)` form, `mu_t`, `Re_t`, `D`, `E` with local
+`rho`, `mu`; `Pr_t = 0.9` (also NASA eq. 3.5); no compressibility correction; no `2/3 rho k` in the stress and no `k`
+diffusion in the energy equation.
+
+## 5. Reduction to each flow of SPEC section 3
+
+Domains, driving terms and outputs are those of `solver_equations.md` section 6, unchanged. `m = 0` planar, `m = 1` in
+`r`, operator `(1/r^m) d/dr (r^m ...)` for both turbulence equations; `'` is d/dy or d/dr.
+
+| Flow (rows) | `S^2` | `E/(2 mu mu_t/rho)` | Turbulence boundary conditions | Note |
+|---|---|---|---|---|
+| channel, open channel (F1) | `u'^2` | `u''^2` | wall; symmetry at the centre or free surface | |
+| pipe (F1) | `u'^2` | `u''^2` | symmetry at the axis; wall | |
+| annulus (F1) | `u'^2` | `u''^2` | two walls | |
+| Couette (F2) | `u'^2` | `u''^2` | wall; symmetry at the centre, where `u` is fixed and `u'' = 0` | |
+| Couette-Poiseuille, KKH, CPQS, flow rate (F2) | `u'^2` | `u''^2` | two walls | |
+| Couette-Poiseuille, Cheng (F2) | `u'^2` | `u''^2` | wall; `k = eps = 0` at the zero-shear wall too | |
+| rotating channel (F3) | `u'^2` | `u''^2` | as channel | **The model has no rotation term.** In the wall frame the two walls are equal: `Re_tau` unstable = stable |
+| rotating pipe (F3) | `u'^2 + (r (w/r)')^2` | `u''^2 + w''^2` | axis; wall | momentum: `solver_equations.md` section 1 |
+| curved channel (F3) | `(r (w/r)')^2` | `w''^2` | two walls | no curvature term |
+| injection/suction (F4) | `u'^2` | `u''^2` | two walls, smooth-wall values | convection `V k'`, `V eps'`; no transpiration correction |
+| rough pipe and channel, transitional (F5) | - | - | - | **cannot run**, section 6 |
+| supersonic channel, pipe (F6) | `u'^2` | `u''^2` | as incompressible | section 4 |
+| sink flow (F8) | `f'^2` | `f''^2` | wall; outer edge Dirichlet | below |
+| free shear (F7) | - | - | - | below |
+
+**Sink flow.** `eta = y/L`, `u = U_e f`, `K = nu/(U_e L)`, `k = U_e^2 kap`, `eps = U_e^3 e/L`, `nu_t = U_e L Cmu fmu
+kap^2/e`, `Re_t = kap^2/(K e)`. As `solver_equations.md` section 7, the only convective terms left are the decay of the
+turbulence quantities: `k` equation `- 2 f kap`, `eps` equation `- 4 f e` (`k ~ 1/L^2`, `eps ~ 1/L^4`).
+`D = 2 K (d sqrt(kap)/deta)^2`, `E = 2 K n_t (f'')^2`. Outer edge `eta_e = 3 eta99`: `f = 1`, `kap = kap_inf`,
+`e = Cmu kap_inf w_inf` with `w_inf = 10` (the translation of SPEC's "omega outside held at 10 U_e/L" through
+`nu_t = k/omega`), `kap_inf` from 2.25e-7 reduced tenfold as SPEC section 4.
+
+**Free shear.** No walls: `fmu = f2 = 1`, `D = E = 0`, `mu = 0`, so the model is the standard high-Reynolds-number
+k-epsilon with `C1 = 1.44, C2 = 1.92, sk = 1, se = 1.3`. Similarity forms as `rows_f7_f5t.md` section 2 with
+`eps = U_s^3 e/x` (jets), `u_s^3 e/delta` (wakes), `dU^3 e/x` (mixing). Convection terms, in the place where that page
+gives them for `k`:
+
+| | `k` | `eps` |
+|---|---|---|
+| jets | `-2p f kap - p F kap'/eta^m` | `-(3p+1) f e - p F e'/eta^m` |
+| wakes | `-S (2(m+1) kap + eta kap')` | `-S ((3m+4) e + eta e')` |
+| mixing | `-F kap'` | `-f e - F e'` |
+
+with `D_k = g/sk`, `D_e = g/se`, `g = Cmu kap^2/e`, sources `g f'^2 - e` and `C1 g f'^2 e/kap - C2 e^2/kap`.
+**Own statement for ambient, starts and laminar test** (SPEC section 4 "Free shear" gives it for `k` and `omega`): the
+same levels `j`, with `nu_t,e` and `omega_e` as there, `k_e = nu_t,e omega_e` and `eps_e = Cmu k_e omega_e`
+(that is, `Cmu k_e^2/nu_t,e`). Starts: the same `nu_t` and `k`, `eps = Cmu k^2/nu_t`. Laminar test unchanged.
+
+## 6. Rough walls: cannot run
+
+Neither NASA, HPS nor OF gives a rough-wall condition, and a web search (2026-12-22, not exhaustive) found none that is
+part of this model. Rough-wall low-Reynolds-number k-epsilon models that exist (for example Zhang, Faghri & White,
+J. Fluids Eng. 118 (1996) 66) change the damping functions and are other models; they were not read. So all F5 rows (7 fully
+rough, 6 transitional) are **"cannot run"**, which SPEC section 5 counts as a fail.
+
+## 7. Wall-bounded solves: starts, size of the `E` choice
+
+Starts as SPEC section 4 step 4 (`nu_t = min(0.41 u_tau d, 0.09 u_tau L)` and ten times that; `k = u_tau^2/0.3` where
+that `nu_t` exceeds `nu`, falling as `d^2` to the wall), with `eps = Cmu k^2/nu_t` in place of `omega = k/nu_t`.
+The size of the `E` form in `r` is measured off-row and printed in `validation/turbmom_b1d_ke_published.log`.
+
+## 8. Known failures reported in the literature
+
+Recorded from general knowledge of the literature; **none of these papers was read for this page** except NASA TM-110446,
+so they are pointers, not findings.
+- Round jet: the standard k-epsilon constants overpredict the spreading rate by roughly a third to a half while the
+  plane jet is close (the "round-jet / plane-jet anomaly"; Pope, AIAA J. 16 (1978) 279).
+- Plane wake: spreading underpredicted.
+- Adverse pressure gradient and separated flow: near-wall length scale too large, wall shear too high, separation late
+  (Rodi & Scheuerer 1986; Yap 1987; NASA TM-110446 ranks this model worst of its four on separation).
+- Rotation and curvature: no sensitivity (rotating channel symmetric, curved walls nearly equal), a property of the
+  equations in section 5.
+- Low Reynolds number and near the wall: peak `k` underpredicted (Patel, Rodi & Scheuerer, AIAA J. 23 (1985) 1308).
+- Supersonic cold walls: epsilon-based models do not reproduce the compressible log law (Huang, Bradshaw & Coakley,
+  AIAA J. 32 (1994) 735).
+- Numerics: stiff near the wall through `D` and `E`; solutions can depend on the start, including a laminar one (HPS).
+
+## 9. Honesty
+
+The wall-bounded and free-shear rows and their targets are printed in this repository, and this page was written with
+access to them. Nothing above was chosen by a result: no solve of this model had been made when it was committed.
