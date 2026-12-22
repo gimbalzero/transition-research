@@ -34,7 +34,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 406.**
+**M so far: 436.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -89,6 +89,7 @@ already been touched by some version of our code (SPEC section 9).
 | 15 | 12-22 | reference height of the elements from geometry, seven surfaces and variations of k_s; argument and line first ([page](https://github.com/gimbalzero/transition-research/blob/3beaeeb9/reports/turbmom_ops/ideas/rough_reference_height.md)) | none, no flow data | end of the transition | closed by its line: 2.4 wall units at k_s⁺ 90, 30 needed |
 | 12 | 12-22 | rough wall as a shift in the length, against U = 0 up to the shift with the length unchanged; two forms, six cases ([D90 revision 1, section 11](https://github.com/gimbalzero/transition-research/blob/3beaeeb9/reports/turbmom_derivations.md)); found after the cubes' values | rough channel, off-row, no flow data | ΔU⁺ put in against ΔU⁺ got | the shift contradicts the definition of k_s: it loses 0.475 at Re_τ 187, the other form 0.087 |
 | 14 | 12-22 | rough wall with U = 0 up to the shift: finite-channel losses (two forms, four cases, repeats of the line above included) and the off-row prediction at two k_s/h, each with B_s at three values ([D90 revision 2](https://github.com/gimbalzero/transition-research/blob/87bbeda0/reports/turbmom_derivations.md)) | rough channel, off-row, no flow data | ΔU⁺ and friction | two codes within 6e-7; the prediction can't tell it from revision 1 |
+| 30 | 12-22 | momentum balance inside the element layer: three variants of drag law and length, two k_s/k, five k_s⁺; line first ([page](https://github.com/gimbalzero/transition-research/blob/2da180bb/reports/turbmom_ops/ideas/rough_element_layer.md)) | generic layer, no flow data | ΔU⁺ between the two ends | stopped by its line (0.3): 0.57 to 0.84 between drag laws, 1.40 to 1.93 between lengths; the length among the elements has no source |
 
 ## Owed before version 1
 
