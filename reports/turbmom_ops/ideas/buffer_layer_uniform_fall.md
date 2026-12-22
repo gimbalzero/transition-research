@@ -138,3 +138,29 @@ they suggest about 1.3 to 1.4. Let f be such that the pipe's fall at Re_τ equal
 
 **What the equations say first.** The balance is dP/dx = (1/r) d(rτ)/dr. In a plane parallel flow that is the slope of the stress, so no plane parallel flow with constant density can separate
 the two. In the pipe half of dP/dx is the slope and half is τ/r, which is geometry. So f measures how a converging wall counts, whatever name it gets.
+
+**Outcome: between. Neither the stress line alone nor p⁺ alone carries it** ([output](../b1d/screens/pipe_channel_factor_output.txt); script and ranges committed at 59269d1; two
+faults in reading files were then fixed before anything was printed). Not judged.
+
+| Pipe | Channel | f | interval, source error 4.7% in length | reads as |
+|---|---|---|---|---|
+| El Khoury 181 | Iwamoto 109 to 150 | 1.33 | 1.15 to 1.48 | between |
+| Xiao, no rotation, 180 | Iwamoto | 1.32 | 1.14 to 1.47 | between |
+| Pirozzoli 2021, 182 | Iwamoto | 1.25 | 1.05 to 1.41 | between |
+| El Khoury 361 | three groups | 1.26 to 1.34 | 0.68 to 1.80 | 2 excluded, 1 not |
+| three pipes, 495 to 550 | three groups | 1.22 to 1.50 | below 1 to about 2.2 | mostly can't tell |
+
+The table is against channel 5200. With the boundary layer at 1272 as reference f moves by at most 0.05 and the outcome is the same.
+
+- **p⁺ alone (f = 2) is clearly out** at Re_τ 181 and 361.
+- **The stress line alone (f = 1) is out at 181 only, and by a small margin** for one pipe (1.05). All three pairs there use one laboratory's channels, the only ones below Re_τ 180 I have, and
+  two of the three pipes are one group's.
+- f is about the same, 1.2 to 1.5, in all 15 pairs that could be formed. That is a description. No mixture and no third quantity is proposed to fit it.
+
+**Which flows could separate them later.** None that is plane and parallel (see above). Neither of these is a row or the final check; neither was looked for:
+1. *Sliding Couette flow between two cylinders,* one moving along the axis: no pressure gradient, and the stress falls as 1/r from the inner wall. If the length falls near
+   the inner wall, slope without p⁺ is enough.
+2. *A boundary layer without pressure gradient along a thin cylinder:* the same, at one wall.
+
+Both have a convex wall, where the pipe's is concave, so they test the slope against p⁺ and also bring in the opposite geometry. The failed thin-annulus case shows that this matters. A
+boundary layer with an adverse gradient has p⁺ and slope equal at the wall and different above it, but its stress rises, so it tests another regime.

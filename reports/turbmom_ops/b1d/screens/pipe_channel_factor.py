@@ -22,12 +22,11 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.argv = ["", "none"]
+KASAGI = HERE.parents[3] / "data/sources/kasagi"
+sys.argv = ["", str(KASAGI)]
 with contextlib.redirect_stdout(io.StringIO()), np.errstate(all="ignore"):
     import low_re_eddy_damping as first
     import pipe_against_channel as P
-KASAGI = P.D / "sources/kasagi"
-first.where = KASAGI
 ERR = 0.047
 
 
@@ -50,15 +49,23 @@ def from_velocity(path):
     return Rt, P.length(t[:, 1], S, 1 - t[:, 0] - S)
 
 
+def pirozzoli21(n):
+    """columns y+, U+, ..., the seventh is u_z u_r; Re_tau from the slope of the total stress."""
+    t = np.loadtxt(P.D / f"wall_budget_dns/pipe_pirozzoli2021/Pipe_profiles_Retau{n}.dat", comments="%")
+    y, uv = t[:, 0], np.abs(t[:, 6])
+    S = P.CubicSpline(np.r_[0.0, y], np.r_[0.0, t[:, 1]])(y, 1)
+    mid = (y > 5) & (y < 0.8 * n)
+    return float(-1 / np.polyfit(y[mid], (S + uv)[mid], 1)[0]), P.length(y, S, uv)
+
+
 LM15 = P.D / "channel_dns_lm2015"
 channels = {"Iwamoto": [iwamoto(n) for n in (6, 7, 8, 9, 10)],
             "Lee & Moser": [P.mean_file(LM15 / "LM_Channel_0180_mean_prof.txt"), P.mean_file(LM15 / "LM_Channel_0550_mean_prof.txt"),
                             P.mean_file(P.LM / "LM_Channel_1000_mean_prof.dat")],
             "Bernardini": [from_velocity(P.D / f"channel_dns_bpo2014/bpo_chann{n}.dat") for n in (180, 550, 1000)]}
-rome21 = P.D / "wall_budget_dns/pipe_pirozzoli2021"
-pipes = [("El Khoury", *P.khoury(180)), ("Xiao N 0", *P.rome(180)), ("Pirozzoli 2021", *from_velocity(rome21 / "Pipe_profiles_Retau180.dat")),
+pipes = [("El Khoury", *P.khoury(180)), ("Xiao N 0", *P.rome(180)), ("Pirozzoli 2021", *pirozzoli21(180)),
          ("El Khoury", *P.khoury(360)), ("El Khoury", *P.khoury(550)), ("Xiao N 0", *P.rome(500)),
-         ("Pirozzoli 2021", *from_velocity(rome21 / "Pipe_profiles_Retau500.dat"))]
+         ("Pirozzoli 2021", *pirozzoli21(500))]
 
 
 def matching(F, R, target):
