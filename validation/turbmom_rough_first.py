@@ -26,8 +26,9 @@ if __name__ == "__main__":
     print("case, output, value on 6400 intervals, change from 3200, change with the second start (relative)")
     worst = 0.0
     for i, case in enumerate(CASES, 1):
-        fine, coarse = R.solve(case, 6400, law=R.sand, form="shift")[0], R.solve(case, 3200, law=R.sand, form="shift")[0]
-        other = R.solve(case, 6400, start=2, law=R.sand, form="shift")[0]
+        screen = dict(case, row_flow="screen")
+        fine, coarse = R.solve(screen, 6400, law=R.sand, form="shift")[0], R.solve(screen, 3200, law=R.sand, form="shift")[0]
+        other = R.solve(screen, 6400, start=2, law=R.sand, form="shift")[0]
         for q, v in fine.items():
             worst = max(worst, abs(coarse[q] / v - 1))
             print(f"{i:3d} {case['flow']:14s} {q:10s} {v:.8g}  {coarse[q] / v - 1:+.1e}  {other[q] / v - 1:+.1e}")

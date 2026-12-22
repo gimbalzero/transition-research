@@ -113,3 +113,12 @@ def test_origin_form_in_a_channel_is_the_smooth_profile_less_a_constant():
     case = dict(flow="rough_channel", Re_tau=800, ks=0.15, row_flow="rough_wall")
     d = [R.solve(dict(case, ks=0.0), 6400)[0][q] - R.solve(case, 6400)[0][q] for q in ("Uc_plus", "Uband_plus")]
     assert d[0] == pytest.approx(d[1], abs=2e-5)
+
+
+@pytest.mark.parametrize("flow", [None, "rough_wall", "rough_wall_transitional"])
+def test_another_law_is_refused_on_every_benchmark_row_class(flow):
+    case = dict(flow="rough_channel", Re_tau=500, ks=0.03, row_flow=flow)
+    with pytest.raises(R.NoForm):
+        R.solve(case, 400, law=R.sand)
+    with pytest.raises(R.NoForm):
+        R.roughness_function(case, 400, law=lambda k, B: 1.0)

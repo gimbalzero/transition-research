@@ -36,7 +36,7 @@ N = 1600
 
 def cube(name, law, factor=1.0):
     Re, k = CUBES[name]
-    return R.roughness_function(dict(flow="rough_channel", Re_tau=Re, ks=factor * k / Re), N, law=law, form="shift")
+    return R.roughness_function(dict(flow="rough_channel", Re_tau=Re, ks=factor * k / Re, row_flow="screen"), N, law=law, form="shift")
 
 
 def one_rough_wall(name, law, factor=1.0, n=N, ks_unit="average", heights=(50.0, 0.3), plane=0.0):
@@ -46,7 +46,7 @@ def one_rough_wall(name, law, factor=1.0, n=N, ks_unit="average", heights=(50.0,
     Re, k = RANDOM[name]
     ks = factor * k / Re
     for _ in range(1 if ks_unit == "average" else 12):
-        t1 = 2.0 * (r := R.solve(dict(flow="two_walls", Re_star=Re, ks=(ks, 0.0)), n, law=law, form="shift")[0])["tau_ratio"] / (1 + r["tau_ratio"])
+        t1 = 2.0 * (r := R.solve(dict(flow="two_walls", Re_star=Re, ks=(ks, 0.0), row_flow="screen"), n, law=law, form="shift")[0])["tau_ratio"] / (1 + r["tau_ratio"])
         if ks_unit != "average":
             ks = factor * k / (Re * math.sqrt(t1))
     ut, nu = math.sqrt(t1), 1.0 / Re

@@ -24,7 +24,7 @@ print("sand law minus fully rough line at k_s+ 80, 100: "
       + ", ".join(f"{R.sand(k, B0) - line(8.5)(k, B0):+.4f}" for k in (80.0, 100.0)))
 print("one rough, one smooth wall, Re_* 5000: tau_rough/tau_smooth-wall, Bs 8.5 (8.7, 8.3); two grids")
 for ks in (0.02, 0.04):
-    run = lambda bs, n: R.solve(dict(flow="two_walls", Re_star=5000, ks=(ks, 0.0)), n, law=line(bs), form="shift")[0]["tau_ratio"]
+    run = lambda bs, n: R.solve(dict(flow="two_walls", Re_star=5000, ks=(ks, 0.0), row_flow="screen"), n, law=line(bs), form="shift")[0]["tau_ratio"]
     print(f"k_s/h {ks}: {run(8.5, 3200):.4f} ({run(8.7, 3200):.4f}, {run(8.3, 3200):.4f})  grid {run(8.5, 1600) - run(8.5, 3200):+.1e}")
 
 print("the same ratio if the rule's centre-line velocity is off by e (in u_tau) on both sides, or on the smooth side only")

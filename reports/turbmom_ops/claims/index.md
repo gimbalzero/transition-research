@@ -30,7 +30,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | [D89](D89.json) | partial: missing E89.5, E89.7 and E89.7r printed but not cited; the frozen predictions P89a''-P89e (frozen at f521ae8) have no numeric pass band until the duct solves exist (P89c'' is defined by three solves), so they are listed as rows only when evaluated | 0 | 6 | 0 | 0 | 4 | 2 | 0 / 0 / 0 |
 | [D90](D90.json) | partial: missing the S1 cases other than Re_tau 330, the other h/k_s of the prediction, the fully rough delta/ks table, the k_s conventions of the row sources (literature readings) and the Stokes-limit paragraph are stated in the entry or page and not listed here; paper rows are for the judge only; the judge report has no coverage line | 0 | 0 | 6 | 6 | 4 | 0 | 0 / 0 / 1 |
 | [D90r1](D90r1.json) | partial: missing the bands of the two prediction rows are chosen ranges; the failed transition law A137 is in b1d/screen_rough.md; paper rows are for the judge only | 0 | 0 | 6 | 4 | 4 | 0 | 0 / 0 / 2 |
-| [D90r2](D90r2.json) | partial: missing D90s.2, s.5 and s.7 (tests and equations page); paper rows are for the judge only | 0 | 0 | 3 | 3 | 4 | 0 | 0 / 0 / 2 |
+| [D90r2](D90r2.json) | partial: missing D90s.2, s.5 and s.7 (tests and equations page); paper rows are for the judge only | 0 | 0 | 3 | 3 | 5 | 0 | 0 / 0 / 2 |
 | [wake_proof](wake_proof.json) | partial: missing every analytic step of the six notes (one paper row stands for all of them) and the Python checks they cite; the Lean rows are arithmetic lemmas only, and their statements have not been matched to the notes row by row | 46 | 0 | 0 | 1 | 0 | 0 | 0 / 0 / 0 |
 
 ## D48
@@ -542,7 +542,8 @@ lemmas. Read the `paper` column and the coverage column first.
 | D90r2.AK | assumption |  | no | One kappa on smooth and rough walls. |
 | D90r2.A135p | assumption |  | no | A135': the smooth length at the true distance from the zero plane; the fluid is held at the wall's speed up to y = delta and not above. |
 | D90r2.ABS | assumption |  | no | Bs = 8.5, imported, one value for every wall; its source is among our rows. |
-| D90r2.S1 | conditional | paper | no | E90s.1: by the definition of k_s, dU+ = ln(ks+)/kappa + B0 - Bs at every height of the log layer, measured from the zero plane. |
+| D90r2.AP | assumption |  | no | Ap: the supplied zero plane is both the plane where the stress is tau_w and the origin of the log law. |
+| D90r2.S1 | conditional | paper | no | E90s.1: by the definition of k_s, with its origin at the supplied zero plane, dU+ = ln(ks+)/kappa + B0 - Bs at every height of the log layer, measured from the zero plane. |
 | D90r2.1 | conditional | paper | no | D90s.1: constant stress, U_r+ = U0+(y+) - U0+(delta+) for y > delta. |
 | D90r2.3 | conditional | numeric | no | D90s.3: at Re_tau 187, k_s+ 57 the channel returns 0.087 less than the input over 0.2-0.3 h (revision 1: 0.475). |
 | D90r2.4 | conditional | paper | no | D90s.4: the elements take tau(delta) at y = delta and G delta below it; the sum is tau_w. |

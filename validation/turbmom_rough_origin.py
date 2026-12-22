@@ -43,7 +43,7 @@ def ratio(ks, form, law=R.fully_rough, e_rough=0.0, e_smooth=0.0):
     """tau_rough/tau_smooth, one rough and one smooth wall, Re_* 5000: half channels with equal centre velocities."""
     def centre(h, k, e):
         u = math.sqrt(h)
-        case = dict(flow="rough_channel", Re_tau=5000 * h * u, ks=k / h, row_flow="rough_wall")
+        case = dict(flow="rough_channel", Re_tau=5000 * h * u, ks=k / h, row_flow="rough_wall" if law is R.fully_rough else "screen")
         return u * (R.solve(case, 1600, law=law, form=form)[0]["Uc_plus"] + e)
     h = brentq(lambda x: centre(x, ks, e_rough) - centre(2.0 - x, 0.0, e_smooth), 0.5, 1.9, xtol=1e-12)
     return h / (2.0 - h)

@@ -27,13 +27,19 @@
    "statement": "Bs = 8.5, imported, one value for every wall; its source is among our rows."
   },
   {
+   "id": "D90r2.AP",
+   "kind": "assumption",
+   "statement": "Ap: the supplied zero plane is both the plane where the stress is tau_w and the origin of the log law."
+  },
+  {
    "id": "D90r2.S1",
    "kind": "conditional",
-   "statement": "E90s.1: by the definition of k_s, dU+ = ln(ks+)/kappa + B0 - Bs at every height of the log layer, measured from the zero plane.",
+   "statement": "E90s.1: by the definition of k_s, with its origin at the supplied zero plane, dU+ = ln(ks+)/kappa + B0 - Bs at every height of the log layer, measured from the zero plane.",
    "proof": "paper",
    "under": [
     "D90r2.AK",
-    "D90r2.ABS"
+    "D90r2.ABS",
+    "D90r2.AP"
    ]
   },
   {

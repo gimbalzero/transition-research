@@ -26,7 +26,7 @@ for which, law, form in (("sand", R.sand, "shift"), ("fully rough", R.fully_roug
                          ("revision 2", R.fully_rough, "origin")):
     worst, count = 0.0, 0
     for i, second in sets[which].items():
-        first = R.solve(dict(CASES[i - 1], row_flow="rough_wall"), 6400, law=law, form=form)[0]
+        first = R.solve(dict(CASES[i - 1], row_flow="screen" if law is R.sand else "rough_wall"), 6400, law=law, form=form)[0]
         for q, v in second.items():
             count += 1
             worst = max(worst, abs(first[q] / v - 1))
