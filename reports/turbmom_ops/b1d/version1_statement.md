@@ -1,8 +1,9 @@
 # Version 1 of our rule on B1D: the form of `principle-c1` on each flow
 
-**Status: statement for the judge, not yet judged.** Required by [SPEC.md](SPEC.md) section 9 before version 1 is scored.
-It comes from reading code, Result files and git history. No benchmark row was solved and no data set was read to choose
-a form.
+**Status: judged.** Required by [SPEC.md](SPEC.md) section 9 before version 1 is scored.
+[Gate report](../judge/b1d_version1_statement_gate.md): NOT TESTABLE as first written (`b427351f`), FROZEN WITH LIMITS once
+its closing wordings are in verbatim. This revision puts them in; the judge checks the difference. The page comes from
+reading code, Result files, data READMEs and git history. No benchmark row was solved to choose a form.
 
 ## 0. Result
 
@@ -11,13 +12,20 @@ a form.
 | Defined | 106 of 119 | F1, F2, F3, F4, F6, F7 and F8 |
 | Cannot run | 13 | all of F5: fully rough 7, transitionally rough 6 |
 
-Of the 117 rows outside the final check: 104 defined, 13 cannot run. **As it stands, version 1 cannot pass all 117.**
-Weakest "defined" calls, for the judge: injection/suction (Q1), sink flow (Q2), free-shear start (Q3).
+Version 1 has a stated form on 106 rows and none on 13. It therefore cannot pass all 117.
+
+It may not claim: blindness on any row; that "before" in section 3 means the data were unknown; a unique free-shear
+solution; any response to rotation; "six numbers" as the whole ingredient count; that injection was a form declared in
+advance.
 
 ## 1. The rule
 
-Six numbers ([`principle-c1.json`](../constants/calibration/principle-c1.json)): κ 0.401, A 25.2, p 0.639, q 0.352,
-c 1.118, and s = ½, the damping exponent on τ̂. No option of any module is on.
+Six fitted numbers, plus the choices the registry lists as 'chosen'.
+
+The numbers ([`principle-c1.json`](../constants/calibration/principle-c1.json)): κ 0.401, A 25.2, p 0.639, q 0.352,
+c 1.118, and s = ½, the damping exponent on τ̂. The chosen items (`constants/principle.json`): the 1% edge level, the
+edge reference point, the ownership and mid-gap split, the carry of q to the round jet, and the start edge 3.0. The
+semi-local damping form and Pr_t = 0.90 come on top. No option of any module is on.
 
     ν_t = l² |S|
     l   = D κ min( d τ̂^p (r/r_w)^q ,  H(b−, b+) (r/r_b)^q )
@@ -30,21 +38,27 @@ c 1.118, and s = ½, the damping exponent on τ̂. No option of any module is on
 | d, d⁺ | distance to the owning wall; d⁺ = d u_τ/ν with that wall's u_τ |
 | τ, τ̂ | total (viscous + turbulent) shear stress; τ̂ = \|τ\|/τ_w of the owning wall |
 | b−, b+ | distances to the bounds below and above: the owning wall and the turbulent edges, nothing else |
-| r/r_w, r/r_b | radius over that of the owning wall, or of the outer bound; 1 in plane flows |
+| r/r_w, r/r_b | radius over that of the owning wall (r_w), or over r_b (below); 1 in plane flows |
 | edge | Y = y_ref + c (y₁% − y_ref): y₁% is where \|U − U_stream\| has fallen to 1% of its maximum |
+
+In parallel flows r_b = r_w. In the round jet r_b is the edge radius, and q = 0.352 must be passed.
 
 No owning wall: the first argument of min is absent and D = 1. In a parallel wall flow H = d, so
 l = D κ d (r/r_w)^q min(τ̂^p, 1). Walls: U = wall speed; ν_t = 0 there because l = 0. Symmetry plane or free surface:
 dU/dy = 0, not a bound, owns nothing.
 
-**Two walls (declared reading).** The gap is split at the zero-stress point; if the stress keeps one sign, at mid-gap; a
-wall with exactly zero stress owns nothing (Result 32; Result 50, "The length").
+**Two walls.** The gap is split at the zero-stress point; a wall with no friction owns nothing (Result 32; Result 50,
+"The length"). One-signed stress: mid-gap. 'Exactly zero' applies only where zero stress is an input. If no τ₁ meets the
+row's inputs because ΔU jumps at τ₂ = 0, the row is 'unconverged'; a bracket that closes on the jump is not a solution.
+Two roots are 'not unique'. (τ₁, τ₂: the two walls' stresses.) Result 50's remark that Couette-Poiseuille gives
+l = Dκdτ̂^p is false for one-signed unequal stresses; its formula governs.
 
 **Code.** `src/turbmom/sigma.py`: `CONST` :46, `H` :107, `length` :117, `edges` :193, `parallel` :526 (closure
 "principle" :617), `march` :774 (geometry :806, closure :1003), `similarity` :1237 (closure :1318). This is the path the
 constants registry names as the scored rule (`constants/principle.json`). `src/turbmom/principle.py` :31-84 is the same
 rule for wall flows with two traps: `CONST` has **q = None** (pipe runs must pass q = 0.352), and `length` has no
-min(τ̂^p, 1), so it differs from `sigma.length` wherever τ̂ > 1 (Q4).
+min(τ̂^p, 1), so it differs from `sigma.length` wherever τ̂ > 1. Version 1 uses `sigma.length` (min(τ̂^p, 1),
+unlimited τ̂ in the damping). `freeshear.symmetric` defaults to q = 0, a trap for the round jet.
 
 ## 2. Flow by flow
 
@@ -54,32 +68,43 @@ All wall flows: constant ν, fully developed, U' = dU/dy, G = −(1/ρ) dP/dx. "
 
 | Flow (rows) | Mean equations with the rule | Walls, centre, driven by | Status |
 |---|---|---|---|
-| channel (5) | (ν+ν_t)U' = τ_w (1 − y/h); τ̂ = 1 − y/h | U(0)=0, symmetry at h; Re_τ or flow rate | defined |
-| pipe (12) | (ν+ν_t)U' = τ_w (1 − y/R); r/r_w = 1 − y/R | U(0)=0, symmetry at axis; Re_b | defined |
-| open channel (6) | as channel, h = depth | free-slip top; Re_b | defined |
-| annulus (12) | (ν+ν_t)dU/dr = τ = −G r/2 + C/r; r_w = own wall radius | U(r_i)=U(r_o)=0; split at τ=0; R_b | defined |
-| plane Couette (6) | (ν+ν_t)U' = τ_w; τ̂ = 1 | mid-gap split (or half domain); Re_c | defined |
-| Couette-Poiseuille (18) | (ν+ν_t)U' = τ₁ − G y | U(0)=0, U(2h)=U_w; split as section 1; inputs below | defined |
-| rotating channel (12) | (ν+ν_t)U' = τ₁ − G y in the wall frame; Coriolis only in the y pressure balance | U=0 both walls; Re_b | defined: no Ω in the rule |
+| channel (5) | (ν+ν_t)U' = τ_w (1 − y/h); τ̂ = 1 − y/h | U(0)=0, symmetry at h; Re_τ | defined |
+| pipe (12) | (ν+ν_t)U' = τ_w (1 − y/R); r/r_w = 1 − y/R | U(0)=0, symmetry at axis; Re_b = 2 u_b R/ν (Superpipe Re_D) | defined |
+| open channel (6) | as channel, h = depth | free-slip top; Re_b = u_b h/ν | defined |
+| annulus (12) | (ν+ν_t)dU/dr = τ = −G r/2 + C/r; r_w = own wall radius | U(r_i)=U(r_o)=0; split at τ=0; R_b = u_b (r_o−r_i)/ν | defined |
+| plane Couette (6) | (ν+ν_t)U' = τ_w; τ̂ = 1 | walls at ∓u_c; mid-gap split (or half domain); Re_c = h u_c/ν | defined |
+| Couette-Poiseuille (18) | (ν+ν_t)U' = τ₁ − G y | walls and inputs below; split as section 1 | defined |
+| rotating channel (12) | (ν+ν_t)U' = τ₁ − G y in the wall frame; Coriolis only in the y pressure balance | U=0 both walls; Re_b = u_b h/ν | defined: no Ω in the rule |
 | rotating pipe (5) | the pipe's axial equation; swirl zero in the wall frame | as pipe; Re_b (N has no effect) | defined: no Ω in the rule |
-| curved channel (10) | τ = a r + b/r²; (ν+ν_t)(dU/dr − U/r) = τ; no (r/r_w)^q | U(r_i)=U(r_o)=0; split at τ=0; Re_b | defined (Q5) |
-| injection/suction (2) | V U' = G + d/dy[(ν+ν_t)U'], so τ = (ν+ν_t)U' = τ₁ + V U − G y | U=0 both walls, V uniform from wall 1; split at τ=0; Re_m, V/U_m | defined, never implemented (Q1) |
+| curved channel (10) | τ = a r + b/r²; (ν+ν_t)(dU/dr − U/r) = τ; no (r/r_w)^q | U(r_i)=U(r_o)=0; split at τ=0; Re_b = u_b (r_o−r_i)/ν | defined |
+| injection/suction (2) | V U' = G + d/dy[(ν+ν_t)U'], so τ = (ν+ν_t)U' = τ₁ + V U − G y | U=0 both walls, V uniform from wall 1; split at τ=0; Re_m, V/U_m | defined, never implemented |
 | supersonic channel, pipe (7) | section 2.2 | isothermal wall; Re_b, M_b | defined |
 | fully rough (7), transitional (6) | no roughness in the six numbers | | **cannot run** |
-| plane jet, round jet, plane wake (3) | section 2.3 | symmetry, free edge | defined (Q3) |
-| mixing layer r = 0, 0.6 (2) | section 2.3 | two free edges | defined (Q3, Q6) |
-| sink flow (6) | section 2.4 | wall, free stream; K | defined (Q2) |
+| plane jet, round jet, plane wake (3) | section 2.3 | symmetry, free edge | defined |
+| mixing layer r = 0, 0.6 (2) | section 2.3 | two free edges | defined |
+| sink flow (6) | section 2.4 | wall, free stream; K | defined |
 
-- **Couette-Poiseuille inputs.** KKH: U_w h/ν and the pressure gradient. CPQS: U_w h/ν and P. Corenflos: flow-rate and
-  wall-speed Reynolds numbers (G is solved for). Cheng: Re, bottom wall frictionless (it owns nothing).
-- **Injection.** Each wall's own τ_w sets its u_τ, τ̂ and d⁺. No blowing correction to D exists in the rule. The blown
-  wall has τ̂ > 1 by construction, so Q4 matters here. Stated from the equations alone.
-- **Rough walls.** The only forms on record are `principle.length(roughness=...)` with d0 = 0.0396 k_s (Result 39,
-  rule 2) and, for transition, c_v = 0.26 as well (Result 49). Both are added fitted constants and added options, which
-  version 1 excludes. A smooth-wall solve ignores the row's input k_s and is not a form for a rough wall. Note also that
-  d0 was fitted on Nikuradse r/k = 60, which is a B1D row.
-- **Rotation.** A form exists because the rule's equations close without Ω: it is the rule applied unchanged (Result 28,
-  "Model, frozen", factor off). The Ri factor (Results 17, 20) and `rotcurv.py` (Result 38) add constants and are off.
+- **Couette-Poiseuille.** KKH: U(0)=0, U(2h)=U_w. CPQS: walls at −U_w and +U_w, difference 2U_w. Cheng: walls at ±U_c,
+  Re_c = U_c h/ν, Re_M as in R43, Re = √(Re_c²+Re_M²), bottom-wall stress set to zero. Corenflos: h is the full gap;
+  speeds as defined in the data README.
+  - KKH inputs: U_w h/ν and −(dP/dx)h/(ρU_w²), 2h the gap. CPQS: Re = U_w h/ν and P = −(dP/dx)h/(ρU_w²), 2h the gap;
+    the friction wall is at −U_w.
+  - Cheng, in R43's frame (stressed wall at rest, y measured from it): Re_c = Re_τ ΔU⁺/2 and
+    Re_M = −Re_c + ½∫U⁺dy⁺ over the gap.
+  - Corenflos (README): lower wall moving at U_w, upper at rest; U/U_q with U_q the bulk velocity; Re_q = U_q h/ν,
+    Re_w = U_w h/ν; G is solved for. Re_τ = u_τ (h/2)/ν.
+- **Injection.** τ is the momentum-balance stress (R50; `sigma.py`:817-819). First application to this flow. Each wall's
+  own τ_w sets its u_τ, τ̂ and d⁺. No blowing correction to D exists in the rule. The blown wall has τ̂ > 1 if
+  Vτ₁/ν > G. Stated from the equations alone: where τ = 0, U' = 0, so τ' = −G < 0 and the split is unique. Re_m and
+  V/U_m are as the row inputs name them; their definitions were not checked (that data directory stays closed).
+- **Rough walls.** A flow is defined if the rule, the exact mean equations and the row's wall conditions close with
+  nothing missing. Rotation does. A rough wall does not: neither the origin of d nor the wall condition is given. The
+  forms on record are options with added fitted constants (d0 in Result 39, fitted on a B1D row; c_v in Result 49), and
+  SPEC section 9 bars added options. Result 39's "Smooth principle" column is a comparison, not a rough-wall form.
+- **Rotation.** The rule applied unchanged (Result 28, "Model, frozen", factor off; Result 20, no curvature term). The
+  Ri factor and `rotcurv.py` (Result 38) add constants and are off.
+- **Curved channel.** No (r/r_w)^q: Result 17 declares none, and q is a transverse-curvature factor (Result 25).
+  `sigma.parallel` would apply it and also has the wrong strain, so it is not used for this flow.
 - **Reported rows, not scored.** Round wake and mixing r = 0.9: same forms as 2.3. Homogeneous shear, strain and
   rotation, and isotropic decay: no wall and no edge, so l is unbounded: **cannot run**.
 
@@ -120,11 +145,21 @@ No wall, no damping, no stress factor, no molecular viscosity, no transported qu
 | Ambient sequence (SPEC step 3) | there is no k, ω or ν̃, so every level is identical |
 | Domain | any domain containing both edges; doubling it cannot move S |
 | Laminar test | SPEC's, max ν_t/(U_s L) < 10⁻⁴ |
-| Start | wide edge ξ_e = 3 (Result 50 amendment 3; `similarity(xe0=3.0)`); mixing: a smooth step (Q3) |
+
+**Starts, jets and wake.** First iterate ξ_e = 3, N = 0.3 κ H(3+ξ, 3−ξ); then ξ_e ← ½ξ_e + ½cξ₀₁. The solution is
+R50's upper branch. The second start is ten times N and cannot detect other branches; R50 amendment 3 records them, and
+this is printed with every score.
+
+**Starts, mixing layer.** First iterate U* = ½[1 + tanh(η/(0.08L))], L = 1.5(1−r)/(1+r) (R18); second start: ten times
+its ν_t. Uniqueness is not known. (Here L is Result 18's length scale, not l/y½.)
+
+**Mixing rows, numerics.** Both rows are 'not run' until two codes agree within 0.1%. R18's 0.066 is from n = 1201 only,
+and R60 found a sibling solver 10–20% high at that grid. (That is a candidate cause of the recorded 0.066 against
+0.058 at r = 0.6, not a proof. At r = 0, SPEC section 9 records "not converged".)
 
 **Code.** Jets, wake: `sigma.similarity` with closure "principle" (:1237) and `freeshear.symmetric` :67 (same
-equations). Mixing: `freeshear.mixing_layer` :85 solves exactly the similarity layer above (with a 10⁻⁶ numerical floor
-on ν_t); the old scorecard instead marched it with `sigma.march`, same edge definition (Q6).
+equations; pass q). Mixing: `freeshear.mixing_layer` :85 solves the similarity layer above (with a 10⁻⁶ numerical floor
+on ν_t); the old scorecard instead marched it with `sigma.march`, same edge definition.
 
 ### 2.4 Sink flow
 
@@ -136,12 +171,14 @@ U_e = U₀/(1 − K U₀ x/ν). With η = y U_e/ν, f = u/U_e, the thin-layer eq
     L = D κ η min(τ̂^p, 1 − η/η_e) for η < η_e, else 0;   η_e = c η₉₉,  f(η₉₉) = 0.99
     Re_θ = ∫ f (1−f) dη,   H = ∫ (1−f) dη / Re_θ
 
-This is the wall-layer form of the scored path (stress from the momentum balance, `sigma.py` :806-850) written in
+Version 1 uses this momentum-balance stress (Result 86, "momentum-balance flux / tau_w"); (τ_w + y dP/dx) belongs to
+the "region" closures (Results 56, 59). This is the wall-layer form of the scored path (`sigma.py` :806-850) written in
 similarity variables. **No similarity solver exists**; Result 86 marched it. No free-stream turbulence values arise.
 SPEC's two starts set only the first iterate.
 
 ## 3. Where each form comes from
 
+Mid-gap (`2da6de7c`, 12-08 16:54, eight minutes before the KKH, CPQS and Corenflos files) precedes R50 (12-09).
 "Before" means the form was committed before the row's data entered the repository. That is a record of order, not
 blindness: many of these sets were public, and SPEC section 9 says the rows are not blind.
 
@@ -150,13 +187,14 @@ blindness: many of these sets were public, and SPEC section 9 says the rows are 
 | channel, pipe, Couette | `a0da5baa` (12-08), R02-R16 | `77eadcdd` | **after**: calibration data |
 | open channel | `a0da5baa` | `2a1edece` | **after** |
 | Superpipe λ (6 pipe rows) | `a0da5baa` | `ebcca70c` | before |
-| annulus | `9a4c0558`, R25: (r/r_w)^q, chosen on Zhao's annuli after two variants failed | `4fee5852` (Orlandi) | before these rows |
-| Couette-Poiseuille split | `0bca3219`, `87fd8e2d` (R32); mid-gap R35, R50 | `633fdde2`, `b072196f` | before |
+| annulus | `9a4c0558`, R25: (r/r_w)^q, chosen on Zhao's annuli after two variants failed | `4fee5852` (Orlandi) | before these rows, by two minutes (07:09, 07:11) |
+| KKH, Corenflos, Cheng | split `0bca3219`, `87fd8e2d` (R32) | `633fdde2`, `b072196f` | before |
+| CPQS | CPQS: `87fd8e2d`, with the data and outcome. Mid-gap: `2da6de7c`, then R50. | `87fd8e2d` | **with the data and outcome** |
 | rotating channel | `a0da5baa`, R28 | `7ef92e11` | before |
 | rotating pipe | `a0da5baa`, R20 | `df94e511` | before |
 | curved channel | `0bca3219`, R17 (split and momentum form first fixed there) | same commit | **with the data and outcome** |
 | supersonic | `c877685a`, R22 (semi-local damping) | same commit | **with the data and outcome** |
-| injection/suction | the rule's general definition of τ (`principle.py` docstring) | `633fdde2` (not read) | never run |
+| injection/suction | R50's definition of τ; `sigma.py`:817-819 | `633fdde2` (not read) | never run |
 | sink flow | balance-stress wall layer, R14-R18, R50; first run R86 | `b67d111b` (12-10) | before |
 | free shear | edges `ee9d060b` R18; q on the round jet and the branch R50 `6d424961` | values seen at `ee9d060b` | **with outcomes in view** (record A5) |
 
@@ -171,51 +209,39 @@ set, (b) the governing choice was first fixed in a commit that showed the outcom
 | pipe U_b | 6 | (a) q |
 | open channel, plane Couette | 12 | (b), record A2 |
 | F7 free shear | 5 | (b), record A5; SPEC section 9 says the same |
-| **On the committed record** | **28** | |
-| curved channel | 10 | (b) as read here: `0bca3219` committed the two-wall split with its log |
-| supersonic | 7 | (b) as read here: `c877685a` committed the semi-local form with its log |
-| **With these two** | **45** | proposed; the record never assessed these flows (they were not v6 rows) |
+| curved channel | 10 | (b): `0bca3219` committed form, data and outcome together |
+| supersonic | 7 | (b): `c877685a` committed form, data and outcome together |
+| CPQS | 5 | (b): its Table 1 entered at `87fd8e2d` with R32's outcome; same simulation set |
+| **All** | **50** | CPQS 5, clause (b). Total 50; not calibration 54. |
 
-Not calibration: Superpipe 6, annulus 12, Couette-Poiseuille 18 (the 3 KKH fixed-wall rows are the record's never-seen
-rows; the KKH moving-wall rows share the data set and no choice was made on them), rotating channel 12, rotating pipe 5,
-sink flow 6, injection/suction 2. F5 cannot run. "Not calibration" does not mean never seen: our code has touched all of
-these except injection/suction.
+28 of these are on the committed record (the first four lines); the record never assessed the other three groups.
 
-## 5. Open questions for the judge
+Not calibration (54): Superpipe 6, annulus 12, Couette-Poiseuille 13, rotating channel 12, rotating pipe 5, sink flow 6.
+The 3 KKH fixed-wall rows are the record's never-seen rows. Injection/suction 2 are untouched by our code; F5 (13)
+cannot run. "Not calibration" does not mean never seen: our code has touched all of these except injection/suction.
 
-1. **Injection/suction.** No Result or code has applied the rule with wall-normal flow. Reading A (recommended): τ is the
-   exact total shear stress of the solved flow, τ₁ + V U − G y, as the rule's definition says for parallel flows and as
-   every marched wall layer does. Reading B: the stress of the laminar flow with the same G and V ("forcing-set", Result
-   19, used where the balance is not known in advance). Reading C: neither was ever declared for this case, so "cannot
-   run". Note that A makes τ depend on the solution (compare Result 14).
-2. **Sink flow τ̂.** The same choice. Recommended: the momentum-balance stress above, the form the registered path uses in
-   boundary layers. The other reading is τ̂ = (τ_w + y dP/dx)/τ_w capped at 1 (Results 56, 60; other rules' code).
-3. **Free-shear start and uniqueness.** Result 50 records several self-consistent solutions, depending on the starting
-   edge, and takes the wide-edge branch (registered as "chosen"). SPEC's second start multiplies ν_t by ten, which in
-   similarity variables only rescales S, so for this rule it need not reach another branch. Must a narrow-edge start be
-   the second start (likely "not unique"), or is the wide edge part of version 1 (recommended)? Is SPEC's starting
-   profile, whose 1% point gives ξ_e = 2.88, an acceptable way to say "wide"?
-4. **τ̂ > 1** (blown wall; a two-wall flow with one-signed, unequal stresses). `sigma.length` limits min(τ̂^p, 1);
-   `principle.length` does not. Recommended: `sigma.length`, the formula of Result 50 and the registered path. The damping
-   uses the unlimited τ̂ in both.
-5. **Curved channel.** Recommended: no (r/r_w)^q (Result 17, the form declared for this flow; q is a transverse-curvature
-   factor). `sigma.parallel` given a radius would apply it, so it must not be used for this flow as it stands.
-6. **Mixing layer numerics.** On record at r = 0.6, the similarity code gave 0.066 and the march 0.058 (Result 50,
-   amendment 4), although both use the same edges. The cause is not known. It must be found before this row is scored.
-7. **One-signed Couette-Poiseuille.** Mid-gap (declared, R50) is discontinuous: an infinitesimal change of sign of one
-   wall's stress moves the split from mid-gap to next to that wall. The curved-channel script gives the whole gap to the
-   larger stress instead. Recommended: the declared mid-gap. Is the jump acceptable in version 1?
-8. **Rotation and roughness.** Is "defined, ignores Ω" against "cannot run, ignores k_s" the right line? It rests on
-   whether the input enters the rule's mean equations (rotation does; a roughness height does not).
-9. **Calibration under clause (b)** for curved channel and supersonic rows (section 4).
+## 5. Rulings (gate report)
+
+| Q | Point | Ruling for version 1 |
+|---|---|---|
+| 1 | injection/suction stress | τ is the momentum-balance stress (R50; `sigma.py`:817-819). First application to this flow. |
+| 2 | sink flow τ̂ | version 1 uses the momentum-balance stress |
+| 3 | free-shear start | the wide edge is part of version 1: ξ_e = 3 exactly; mixing layer: R18's tanh start (section 2.3) |
+| 4 | τ̂ > 1 | version 1 uses `sigma.length`: min(τ̂^p, 1), unlimited τ̂ in the damping |
+| 5 | curved channel | version 1 uses no (r/r_w)^q |
+| 6 | mixing numerics | the form is defined; "not run" until two codes agree within 0.1% |
+| 7 | one-signed Couette-Poiseuille | declared mid-gap; the jump stays, with the no-solution clause (section 1) |
+| 8 | rotation against roughness | line upheld; reason as in section 2.1 |
+| 9 | calibration, clause (b) | curved channel 10, supersonic 7 and CPQS 5 are calibration |
 
 ## 6. Assumed, not checked, and seen
 
 - **Assumed:** SPEC's row settings are flow inputs, not part of the version; a form may be "defined" with no ready
   solver.
 - **Not checked:** that any code reproduces these equations on a benchmark case; discretisation and convergence; the
-  solvers SPEC section 8 requires. Missing or incomplete: curved channel (script only,
-  `validation/turbmom_curved_channel.py` :27), sink similarity, injection, Sutherland law.
+  solvers SPEC section 8 requires. Not checked by the judge either: whether a CPQS or Corenflos row falls in the
+  no-solution band; uniqueness for the sink flow and the mixing layer. The band comes from the judge's paper arithmetic
+  on the rule (a jump of about 1.37 u_τ in ΔU); whether the register counts that as a screen is the coordinator's call.
 - **Seen while writing** (screen-relevant, none used to choose a form): Result files that state this rule's errors
   against targets on most flows. Also, while listing the input fields of `rows.json`, its first injection/suction row was
   printed, including that row's target C_f and wall-stress ratio. No solve or comparison was made on that flow, and
