@@ -34,7 +34,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 176.**
+**M so far: 196.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -75,6 +75,7 @@ already been touched by some version of our code (SPEC section 9).
 | 1 | 12-22 | "the same rolls in both flows", paper estimate ([page](../ideas/v2_couette_bound.md)) | plane Couette against plane channel, Re_τ about 500, 950, 2000 | ww at equal y/h | can't be the whole explanation: Couette +0.8 u_τ² at y/h 0.1. |
 | 3 | 12-22 | gap with zero stress at one smooth wall: S-A, k-ω 2006, and a plain `1/l` equation (option, not a version); no line, a replay of the judge's solves ([script](../ideas/v2_rival_scripts/stressfree_gap.py), [page, sections 10 and 12](../ideas/v2_supply.md)) | no row; H = 10³ and 10⁶ in ν/u_p, `1/l` without viscosity; two grids | local velocity exponent | below a tenth of the gap: S-A 0.55 to 0.60 and `1/l` 0.51 to 0.66, near a square root; k-ω 0.75 to 0.99, not one |
 | 2 | 12-22 | version 1 unchanged, below its fitted range (diagnosis, no candidate); line first ([page](run3/diagnosis.md), [script](screens/low_re_channel.py)) | plane channel Re_τ 109, 150 (not rows) | friction at equal Re_b | +8.3%, +2.9%: the damping form is wrong at low Reynolds number |
+| 20 | 12-22 | rough-wall forms at the same ΔU⁺, S-ROUGH-A: shift, slip, added length, damping only, k-ω with Wilcox's ω; reading written first ([plan](screen_rough_plan.md), [result](screen_rough.md)) | rough channel, four off-row (Re_τ, ΔU⁺) cases; no flow data | centre line, bulk, 0.2-0.3 band, near-wall profile | friction and outer velocity can't tell the forms apart (at most 0.25); only the profile near or among the elements can |
 
 ## Owed before version 1
 
