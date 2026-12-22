@@ -701,3 +701,12 @@ Full report: `prior_art_reports/detachment_origin_bound_before.md`.
 - **Untried, as far as found (shallow search, nothing read in full, constants from memory):** a length-based rule with a stress-direction term tied to the same length that also fixes free shear.
 - **Ratings:** N2, low confidence. Moves to N1 if one frozen EARSM set already gives duct and jets/wakes with the channel unchanged (Wallin & Johansson 2000, Pettersson Reif 1999 to be read in full).
 Full report: `prior_art_reports/2026-12-20_3d_misalignment_freeshear_BEFORE.md`.
+
+## Carried or algebraic Reynolds stresses for the whole 1-D set (BEFORE, 2026-12-22) — [full report](prior_art_reports/stress_closure_1d.md)
+
+- Adopting such a closure is N0 (Launder, Reece & Rodi 1975; Wallin & Johansson 2000; Manceau & Hanjalic 2002). Deriving one
+  with fewer constants that covers the set is N2 as an aim; no form exists yet.
+- No single frozen published closure was found tested on most of these flows together.
+- Published misses: Reynolds-stress models relaminarise the rotating channel and pipe too early; one set does not give both
+  jets; plane Couette drag is attributed (as a conjecture) to large streamwise rolls that a 1-D mean closure cannot contain.
+- Rotating pipe: the swirl profile needs a v'w' that is not proportional to d(W/r)/dr, which a linear eddy viscosity cannot give.

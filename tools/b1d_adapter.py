@@ -1,0 +1,398 @@
+#!/usr/bin/env python3
+"""From the 1-D solvers' records to the answers file of tools/b1d_score.py (reports/turbmom_ops/b1d/adapter.md).
+
+    python tools/b1d_adapter.py --records DIR --model sa [kw sst] --wall-root R1 --free-root R2 -o answers.json
+
+Records are written by tools/b1d_run_rows.py.  The single-code mark, the second code's difference and the checks 1 and
+2 of SPEC section 8 are read from the solvers' committed logs under R1 and R2.  Nothing is typed by hand and nothing is
+compared here: the status words are the frozen scorer's own, worked out from the raw numbers.  A record or a log that
+is missing, malformed or unfinished stops the run; nothing is written then.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import b1d_score as S  # noqa: E402  (frozen; imported, never edited)
+
+RECORD_FORMAT = "b1d-record-1"
+SOURCES = {"wall": ("src/turbmom/b1d.py", "src/turbmom/b1d_rows_map.py"),          # hashed into every record
+           "free": ("src/turbmom/b1d_free.py", "src/turbmom/b1d.py")}
+MODELS = {"sa": dict(column="S-A", key="S-A", wilcox=False),
+          "kw": dict(column="k-omega 2006", key="k-omega-2006", wilcox=True),
+          "sst": dict(column="SST", key="SST", wilcox=True)}
+FREE_FLOWS = ("plane_jet", "round_jet", "plane_wake", "round_wake", "mixing_layer")
+
+# flow of the row files -> the solver's verification cases or sweep groups that stand for it
+LAMINAR_CASES = {
+    "channel": ["channel"], "pipe": ["pipe", "pipe_high"], "open_channel": ["open_channel"],
+    "annulus_axial": ["annulus"], "couette": ["couette"],
+    "couette_poiseuille": ["cp_kkh", "cp_flowrate", "cp_cpqs", "cp_cheng"],
+    "rotating_channel": ["rotating_channel"], "rotating_pipe": ["rotating_pipe"],
+    "curved_channel": ["curved_channel"], "injection_suction": ["injection"],
+    "rough_wall": ["rough_pipe", "rough_channel"], "rough_wall_transitional": ["rough_centre", "rough_bulk"],
+    "compressible_channel": ["compressible_channel"], "compressible_pipe": ["compressible_pipe"],
+    "sink_flow": ["sink"], "plane_jet": ["plane_jet"], "round_jet": ["round_jet"], "plane_wake": ["plane_wake"],
+    "round_wake": ["round_wake"], "mixing_layer": ["mixing_r0", "mixing_r06", "mixing_r09"]}
+SWEEP_GROUPS = dict(LAMINAR_CASES, pipe=["pipe"], rough_wall_transitional=["rough_trans"], sink_flow=["sink"])
+SWEEP_LOGS = ("annulus channel compressible_channel compressible_pipe couette cp_cheng cp_cpqs cp_flowrate cp_kkh "
+              "curved_channel injection open_channel pipe rotating_channel rotating_pipe rough_channel rough_pipe "
+              "rough_trans sink_1 sink_2 sink_3").split()
+WALL_LOGS = {k: f"validation/turbmom_b1d_solver_{k}.log" for k in ("laminar", "mms", "compare", "f5t")}
+FREE_LOGS = {k: f"validation/turbmom_b1d_solver_free_{k}.log"
+             for k in ("exact", "mms", "mms_limiters", "mms2", "compare")}
+TURB = r"(sa|kw|sst)"
+
+
+class AdapterError(ValueError):
+    """the records or the logs cannot be turned into answers."""
+
+
+# ---------------------------------------------------------------------------------------------------------------- logs
+
+def read_log(root, rel):
+    path = Path(root) / rel
+    if not path.is_file():
+        raise AdapterError(f"log missing: {path}")
+    return path.read_text(encoding="utf-8").splitlines()
+
+
+def closed(lines, rel, pattern, fails):
+    """the log's last line is its summary and counts the FAIL lines read: a cut or edited log is refused."""
+    m = re.fullmatch(pattern, lines[-1].strip()) if lines else None
+    if not m:
+        raise AdapterError(f"{rel}: no summary line at the end; the log is unfinished")
+    if int(m.group(1)) != fails:
+        raise AdapterError(f"{rel}: the summary counts {m.group(1)} failures, {fails} FAIL lines were read")
+
+
+def matched(lines, rel, rules):
+    """(rule name, match) for every line; a line no rule knows stops the run."""
+    for i, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        for name, rx in rules:
+            m = re.fullmatch(rx, line.rstrip())
+            if m:
+                yield name, m
+                break
+        else:
+            raise AdapterError(f"{rel}:{i}: line not understood: {line!r}")
+
+
+def read_logs(wall_root, free_root):
+    """{'laminar': {case: [ok]}, 'mms': {(flow or '*', model): [ok]}, 'second': {(case, model): [diff or None]},
+    'paths': {...}} from the committed logs of the two solvers."""
+    lam, mms, second = {}, {}, {}
+    ok = lambda word: word == "PASS"
+
+    rel = WALL_LOGS["laminar"]
+    lines = read_log(wall_root, rel)
+    fails = 0
+    for name, m in matched(lines[1:-1], rel, [
+            ("row", r"(\S+)(?: \(inertial side\))?\s+\S+\s+exact\s+\S+\s+computed\s+\S+\s+err\s+\S+\s+(PASS|FAIL)")]):
+        lam.setdefault(m.group(1), []).append(ok(m.group(2)))
+        fails += not ok(m.group(2))
+    closed(lines, rel, r"failed: (\d+)", fails)
+
+    rel = WALL_LOGS["f5t"]
+    lines = read_log(wall_root, rel)
+    fails = 0
+    for name, m in matched(lines[1:-1], rel, [
+            ("lam", r"(\S+)\s+lam\s+\|dU\|\s+\S+\s+(PASS|FAIL)"),
+            ("code", rf"(\S+)\s+{TURB}\s+first\s+\S+\s+second\s+\S+\s+diff\s+(\S+)\s+(PASS|FAIL)")]):
+        word = m.group(2) if name == "lam" else m.group(4)
+        fails += not ok(word)
+        if name == "lam":
+            lam.setdefault(m.group(1), []).append(ok(word))
+        else:                                   # both transitional measures stand for the transitional rows
+            second.setdefault(("rough_trans", m.group(2)), []).append((float(m.group(3)) * 1e-3, ok(word)))
+    closed(lines, rel, r"failed: (\d+)", fails)
+
+    rel = WALL_LOGS["mms"]
+    lines = read_log(wall_root, rel)
+    fails = 0
+    for name, m in matched(lines[1:-1], rel, [("row", rf".*?\s{{2,}}{TURB}\s+\S+\s+.*\s(PASS|FAIL)")]):
+        mms.setdefault(("*", m.group(1)), []).append(ok(m.group(2)))
+        fails += not ok(m.group(2))
+    closed(lines, rel, r"failed: (\d+)", fails)
+
+    rel = WALL_LOGS["compare"]
+    lines = read_log(wall_root, rel)
+    body = lines[1:-1] if lines and lines[-1].startswith("failed") else lines[1:]
+    fails = 0
+    for name, m in matched(body, rel, [
+            ("row", rf"(\S+)\s+{TURB}\s+\S+\s+first\s+\S+\s+second\s+\S+\s+diff\s+(\S+)\s+(PASS|FAIL)")]):
+        second.setdefault((m.group(1), m.group(2)), []).append((float(m.group(3)) * 1e-3, ok(m.group(4))))
+        fails += not ok(m.group(4))
+    if lines and lines[-1].startswith("failed"):
+        closed(lines, rel, r"failed: (\d+)", fails)
+
+    for group in SWEEP_LOGS:
+        rel = f"validation/turbmom_b1d_sweep_{group}.log"
+        lines = read_log(wall_root, rel)
+        fails = 0
+        head = rf"(\S+)\s+\d+\s+{TURB}\s+(?:main|smooth|rough|dU)\s+start [12]:"
+        for name, m in matched(lines[1:-1], rel, [
+                ("diff", head + r"(?: first .*?second .*?)?\s+diff\s+(\S+)\s+(PASS|FAIL)"),
+                ("noref", head + r" first .*?second .*?\s+NOREF")]):
+            if name == "diff":
+                second.setdefault((m.group(1), m.group(2)), []).append((float(m.group(3)) * 1e-3, ok(m.group(4))))
+                fails += not ok(m.group(4))
+        closed(lines, rel, r"solves passed \d+, failed (\d+), second code not settled \d+", fails)
+
+    rel = FREE_LOGS["exact"]
+    lines = read_log(free_root, rel)
+    fails = 0
+    for name, m in matched(lines[1:-1], rel, [("row", r"(\S+)\s+err\s+\S+\s+(PASS|FAIL)")]):
+        lam.setdefault(m.group(1), []).append(ok(m.group(2)))
+        fails += not ok(m.group(2))
+    closed(lines, rel, r"failed: (\d+)", fails)
+
+    free_flow = lambda f: "mixing_layer" if f.startswith("mixing") else f
+
+    rel = FREE_LOGS["mms"]
+    lines = read_log(free_root, rel)
+    fails = 0
+    for name, m in matched(lines[1:-1], rel, [("row", rf"(\S+)\s+{TURB}\s+\S+\s+.*\s(PASS|FAIL)")]):
+        mms.setdefault((free_flow(m.group(1)), m.group(2)), []).append(ok(m.group(3)))
+        fails += not ok(m.group(3))
+    closed(lines, rel, r"failed: (\d+)", fails)
+
+    var = r"\s+(?:f|F|k|w|nt|S)\s+err .*?order\s+\S+\s+(PASS|FAIL)"
+    for key, head, start in (("mms_limiters", rf"(\S+) {TURB} (?:low|high)\s+limiter fraction.*?(NOT CONVERGED.*)?",
+                              None), ("mms2", r"(\S+)\s+limiter fraction of domain .*?(NOT CONVERGED.*)?", "B. ")):
+        rel = FREE_LOGS[key]
+        lines = read_log(free_root, rel)
+        first = next((i for i, x in enumerate(lines) if start and x.startswith(start)), None if start else 0)
+        last = next((i for i, x in enumerate(lines) if x.startswith("failed:")), None)
+        if first is None or last is None:
+            raise AdapterError(f"{rel}: the section of the pass criterion or its summary is missing")
+        fails, cur = 0, None
+        for name, m in matched(lines[first + 1:last], rel, [("head", head), ("row", var)]):
+            if name == "head":
+                cur = (free_flow(m.group(1)), m.group(2) if key == "mms_limiters" else "kw")
+                if m.group(m.lastindex or 1) and "NOT CONVERGED" in m.group(0):
+                    mms.setdefault(cur, []).append(False)
+            elif cur is None:
+                raise AdapterError(f"{rel}: a result line before its heading")
+            else:
+                mms.setdefault(cur, []).append(ok(m.group(1)))
+                fails += not ok(m.group(1))
+        closed(lines[: last + 1], rel, r"failed: (\d+)", fails)
+
+    rel = FREE_LOGS["compare"]
+    lines = read_log(free_root, rel)
+    fails = 0
+    head = rf"(\S+)\s+{TURB}\s+j=\d+ start [12]"
+    for name, m in matched(lines[1:-1], rel, [("diff", head + r" diff\s+(\S+)\s+(PASS|FAIL)"),
+                                              ("none", head + r" not compared: .*")]):
+        if name == "diff":
+            second.setdefault((free_flow(m.group(1)), m.group(2)), []).append((float(m.group(3)) * 1e-3,
+                                                                              ok(m.group(4))))
+            fails += not ok(m.group(4))
+    closed(lines, rel, r"compared and passed \d+, compared and failed (\d+), not compared \d+", fails)
+    return dict(laminar=lam, mms=mms, second=second)
+
+
+def section8(logs, flow, model):
+    """checks 1 and 2 of one flow and model."""
+    free = flow in FREE_FLOWS
+    paths = FREE_LOGS if free else WALL_LOGS
+
+    def check(groups, rel):
+        if any(not g for g in groups) or not groups:
+            return dict(result="not done", log=None)
+        return dict(result="pass" if all(all(g) for g in groups) else "fail", log=rel)
+
+    lam_logs = paths["exact"] if free else paths["f5t" if flow == "rough_wall_transitional" else "laminar"]
+    laminar = check([logs["laminar"].get(c, []) for c in LAMINAR_CASES[flow]], lam_logs)
+    if free:
+        mms = check([logs["mms"].get((flow, model), [])],
+                    ", ".join(FREE_LOGS[k] for k in ("mms", "mms_limiters", "mms2")))
+    else:
+        mms = check([logs["mms"].get(("*", model), [])], WALL_LOGS["mms"])
+    return dict(laminar=laminar, manufactured=mms)
+
+
+def second_code(logs, flow, model):
+    """None: single-code.  Else the largest relative difference the logs hold for the pair; a FAIL line is always
+    above the 0.1 % of SPEC section 8."""
+    groups = [flow] if flow in FREE_FLOWS else SWEEP_GROUPS[flow]
+    extra = {"pipe": ["pipe_high"]}.get(flow, []) if flow not in FREE_FLOWS else []
+    found = [logs["second"].get((g, model), []) for g in groups]
+    if any(not f for f in found):
+        return None
+    values = [v for f in found for v in f] + [v for g in extra for v in logs["second"].get((g, model), [])]
+    worst = max(d for d, _ in values)
+    if not all(passed for _, passed in values) and worst <= 1e-3:
+        raise AdapterError(f"{flow} {model}: a second-code line says FAIL with a difference within 0.1 %")
+    return worst
+
+
+# ------------------------------------------------------------------------------------------------------------- records
+
+def _keys(obj, where, required, optional=()):
+    if not isinstance(obj, dict):
+        raise AdapterError(f"{where}: an object is expected")
+    missing = [k for k in required if k not in obj]
+    unknown = [k for k in obj if k not in required and k not in optional]
+    if missing or unknown:
+        raise AdapterError(f"{where}: missing {missing}, unknown {unknown}")
+
+
+def read_records(directory, models, rows, roots):
+    """{(row_id, model): (row record, provenance)} from every record file of the wanted models."""
+    files = sorted(Path(directory).glob("*.json"))
+    if not files:
+        raise AdapterError(f"no record files in {directory}")
+    out = {}
+    for path in files:
+        try:
+            rec = S.read_answers(path)
+        except (S.Refused, OSError) as e:
+            raise AdapterError(f"{path.name}: {e}") from None
+        _keys(rec, path.name, ("format", "model", "solver", "provenance", "rows"))
+        if rec["format"] != RECORD_FORMAT or rec["model"] not in MODELS or rec["solver"] not in roots:
+            raise AdapterError(f"{path.name}: unknown format, model or solver")
+        if rec["model"] not in models:
+            continue
+        prov = rec["provenance"]
+        _keys(prov, f"{path.name}.provenance", ("commit", "script", "source_sha256"))
+        _keys(prov["source_sha256"], f"{path.name}.source_sha256", SOURCES[rec["solver"]])
+        for rel, sha in prov["source_sha256"].items():
+            src = Path(roots[rec["solver"]]) / rel
+            if not src.is_file() or hashlib.sha256(src.read_bytes()).hexdigest() != sha:
+                raise AdapterError(f"{path.name}: solved with another {rel} than the one whose logs are read")
+        if not isinstance(rec["rows"], dict) or not rec["rows"]:
+            raise AdapterError(f"{path.name}: no rows")
+        for rid, r in rec["rows"].items():
+            where = f"{path.name} {rid}"
+            if rid not in rows:
+                raise AdapterError(f"{where}: unknown row")
+            if (rid, rec["model"]) in out:
+                raise AdapterError(f"{where}: solved twice for {rec['model']}")
+            _keys(r, where, ("inputs", "w", "value_centre", "solves"), ("side", "unfinished"))
+            row = rows[rid]
+            if r["inputs"] != S.inputs_of(row) or r["w"] != row["w"] or r["value_centre"] != row["value_centre"]:
+                raise AdapterError(f"{where}: solved with another input, centre or band than the frozen row has now")
+            if r.get("unfinished"):
+                raise AdapterError(f"{where}: the solver did not finish SPEC's procedure: {r['unfinished']}")
+            if (row["family"] == "F7") != (rec["solver"] == "free"):
+                raise AdapterError(f"{where}: solved by the wrong solver")
+            out[rid, rec["model"]] = (r, prov)
+    return out
+
+
+def start_word(start, row, siblings, where):
+    """the status of one start as the frozen scorer works it out from its numbers."""
+    error = None
+    for state in S.STATES:
+        try:
+            S.start_state(dict(start, status=state), row, siblings, where)
+            return state
+        except S.Refused as e:
+            error = e
+    raise AdapterError(str(error))
+
+
+def answer_of(rid, model, record, prov, rows, siblings):
+    row, where = rows[rid], f"{rid} [{model}]"
+    names = S.solve_names(row)
+    _keys(record["solves"], f"{where}.solves", names)
+    solves = {}
+    for name in names:
+        _keys(record["solves"][name], f"{where}.{name}", ("starts",))
+        starts = record["solves"][name]["starts"]
+        if not isinstance(starts, list) or len(starts) != 2 or not all(isinstance(t, dict) for t in starts):
+            raise AdapterError(f"{where}.{name}: two start records are expected")
+        out = []
+        for i, t in enumerate(starts):
+            t = dict(t)
+            said = t.pop("solver_status", None)              # the free-shear solver states one; the wall solver none
+            if "status" in t or t.get("start") != i + 1:
+                raise AdapterError(f"{where}.{name}: start {i + 1} expected, without a status word")
+            word = start_word(t, row, siblings, f"{where}.{name}.start{i + 1}")
+            if said is not None and said != word:
+                raise AdapterError(f"{where}.{name}.start{i + 1}: the solver says {said!r}, the scorer's reading of "
+                                   f"its numbers is {word!r}")
+            out.append(dict(t, status=word))
+        solves[name] = dict(starts=out)
+    answer = dict(row_id=rid, column=MODELS[model]["column"], inputs=S.inputs_of(row), solves=solves,
+                  provenance=dict(commit=prov["commit"], script=prov["script"]))
+    answer["status"] = S.row_state(answer, row, siblings, where)[0]
+    if record.get("side"):
+        answer["side"] = record["side"]
+    return answer
+
+
+def build(records, models, rows, logs):
+    """the answers document.  Every scored row of every wanted model must be there."""
+    missing = [f"{rid} [{m}]" for m in models for rid, r in rows.items() if r["scored"] and (rid, m) not in records]
+    if missing:
+        raise AdapterError(f"{len(missing)} scored rows have no record: {', '.join(missing[:6])}"
+                           + (" ..." if len(missing) > 6 else ""))
+    sink = {}
+    for r in rows.values():
+        if r["flow_kind"] == "sink":
+            sink.setdefault(r["case_inputs"]["K"], {})[r["quantity"]] = r
+    flows = sorted({r["flow"] for r in rows.values()})
+    columns, answers = {}, []
+    for model in models:
+        meta = MODELS[model]
+        columns[meta["column"]] = dict(cal_key=meta["key"], reference=meta["key"], wilcox_rough_condition=meta["wilcox"],
+                                       section8={f: section8(logs, f, model) for f in flows})
+        for rid, row in rows.items():
+            if (rid, model) not in records:
+                continue
+            siblings = sink.get(row["case_inputs"]["K"]) if row["flow_kind"] == "sink" else None
+            try:
+                a = answer_of(rid, model, *records[rid, model], rows, siblings)
+            except AdapterError:
+                raise
+            except Exception as e:                       # noqa: BLE001  a malformed record is an error with its row
+                raise AdapterError(f"{rid} [{model}]: {type(e).__name__}: {e}") from None
+            diff = second_code(logs, row["flow"], model)
+            a["single_code"] = diff is None
+            if diff is not None:
+                a["second_code"] = dict(max_rel_difference=diff)
+            answers.append(a)
+    doc = dict(format=S.FORMAT, columns=columns, answers=answers)
+    try:
+        S.evaluate(json.loads(json.dumps(doc)), rows)     # the scorer accepts it, or nothing is written
+    except S.Refused as e:
+        raise AdapterError(f"the scorer refuses the answers: {e}") from None
+    return doc
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--records", required=True)
+    ap.add_argument("--model", nargs="+", required=True, choices=list(MODELS))
+    ap.add_argument("--wall-root", default=str(ROOT), help="checkout holding the wall solver and its logs")
+    ap.add_argument("--free-root", default=str(ROOT), help="checkout holding the free-shear solver and its logs")
+    ap.add_argument("-o", "--out", required=True)
+    args = ap.parse_args(argv)
+    try:
+        rows = S.load_rows()
+        records = read_records(args.records, args.model, rows, dict(wall=args.wall_root, free=args.free_root))
+        doc = build(records, args.model, rows, read_logs(args.wall_root, args.free_root))
+    except AdapterError as e:
+        print(f"refused: {e}", file=sys.stderr)
+        return 2
+    tmp = Path(args.out + ".tmp")
+    tmp.write_text(json.dumps(doc, indent=1, allow_nan=False) + "\n", encoding="utf-8")
+    os.replace(tmp, args.out)
+    print(f"wrote {args.out}: {len(doc['answers'])} answers, columns {', '.join(doc['columns'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

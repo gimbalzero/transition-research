@@ -25,7 +25,11 @@ before the three standard models; other models than the standing rules allow. Th
 helper sessions is lifted for these 24 hours (owner).
 The owner then gave full authority over the decisions in between. Used so far: the conditions for versions in SPEC section 9.
 Register of versions and screens: [b1d/versions.md](b1d/versions.md).
-Work now: paper derivation for rotation, curvature and the moving wall, looking for one shared missing ingredient.
+Physics so far (screen-grade): no single ingredient was found that repairs rotation, curvature and the moving wall. Factors on
+the principle's length (C1, C2) are killed: on the destabilised side the simulated stress is carried at a small mean
+gradient, which no factor tested on a mixing length gives. Work now: a transported-stress foundation (C3), first
+reproduced as published on the channel and pipe, then reduced to fewer constants by derivation. Prior art says it also
+misses the jets' ratio, strong rotation and Couette rolls, so a full pass is not expected from it alone.
 
 ## Next, in order
 
