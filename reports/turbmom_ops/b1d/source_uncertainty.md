@@ -164,6 +164,26 @@ relative to the row's centre. The stress balance follows one rule, fixed in [str
   **Listed, not counted:** the same group is not independent. S25 A28-9 calls 2% "an amount higher than the uncertainty
   of time-averaged measurements" (no number, no level).
 
+### Which weighting gave which figure (convex wall; rows R 3, 10, 20, 40.5)
+| Order | Definition | R 3 | R 10 | R 20 | R 40.5 |
+|---|---|---|---|---|---|
+| 1st | r²τ fit, whole gap, one weight per cell (not the judge's rule) | +5.2 | +2.0 | +1.9 | +1.5 |
+| 2nd | r²τ fit, whole gap, integral in y; quoted at commit 0187211e (not the judge's rule) | +6.5 | +2.4 | +2.4 | +1.9 |
+| 3rd | **The fixed rule** (window 0.1 to 0.9, one weight per point), committed before computing it | **+7.3** | **+2.9** | **+3.2** | **+2.7** |
+| with 3rd | same window, weights by point spacing; printed, not counted | +7.4 | +3.0 | +3.4 | +2.8 |
+
+Commit 0187211e did **not** use the judge's window or law. Rotating pipe N 4: -5.7% there (y/R > 0.2), -3.3% now.
+
+### Curved channel: possible causes of the imbalance, by data only
+- **Friction definition or radius: ruled out as the cause.** The wall values used agree with the row centres within
+  0.03%, and R 40.5, where the two radii differ by 2.5%, shows the same hump.
+- **Scaling of the stress column: ruled out.** The best single factor (0.9995 to 1.014) still leaves 2.2 to 4.0%.
+- **Shape:** at 87000 (not R 6) the excess is one broad hump, largest near y/H 0.35; at 40000 it is flat, 0.3 to 0.6%.
+- **Averaging time or a slowly changing mean: fits that shape, not shown.** P26 gives no averaging time for the profiles
+  (its T U_b/H of about 150 is for the wall-pressure spectra).
+- **Missing roll or dispersive stress: not testable** from plane-averaged profiles. The same files close to 0.6% at
+  40000, so a fixed omission in the processing is unlikely.
+
 ### Rough pipe
 - Route: every printed point of the same r/k with log10(v* k/nu) > 1.83, where the source says friction no longer
   depends on Re. The points are OCR rows that pass the data file's consistency check. The rows sit above the mean of

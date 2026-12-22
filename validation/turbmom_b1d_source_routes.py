@@ -56,6 +56,21 @@ for name, rc, stem in FILES:
         out.append(f"Re_b {re}: {100 * np.abs(res).max():.2f}")
     print(f"  {name:<6s} " + "   ".join(out))
 
+print("\n== curved channel: the same error across the gap, and the best single factor on the Reynolds-stress column ==")
+for name, rc, stem in FILES:
+    for re in (40000, 87000):
+        y, r, tau, (wi, wo) = curved(stem, rc, re)
+        a = num(DATA / f"curved_channel_dns/{stem}_Re{re}_stats_out.dat")[1:-1]
+        ri, ro = rc - 0.5, rc + 0.5
+        p = (ri ** 2 * wi + ro ** 2 * wo) / (ri ** 2 - ro ** 2)
+        exact = (p * r ** 2 + ri ** 2 * (wi - p)) / r ** 2
+        mean = (wi + wo) / 2
+        res = " ".join(f"{100 * np.interp(t, y, (tau - exact) / mean):+.2f}" for t in (.05, .2, .35, .5, .65, .8, .95))
+        visc, uv = a[:, 9] / re, a[:, 8]
+        f = np.sum((exact - visc) * uv) / np.sum(uv ** 2)
+        print(f"  {name:<6s} {re:5d}  at y/H .05 to .95: {res}   factor {f:.4f} leaves max "
+              f"{100 * np.abs((visc + f * uv - exact) / mean).max():.2f}")
+
 print("\n== curved channel: Soldati, Orlandi & Pirozzoli 2025, table 1 (r_c/delta 40.5, Re_b 87000), same group ==")
 for side, ret in (("convex", 1824.0), ("concave", 2177.0)):
     report(f"curved_channel.Cf_{side}.R40.5.Re87000", 8.0 * (ret / 87000.0) ** 2, f"   Re_tau {ret:.0f} as printed")

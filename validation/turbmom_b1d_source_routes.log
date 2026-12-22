@@ -6,6 +6,18 @@
   R20    Re_b 5000: 1.32   Re_b 10000: 1.09   Re_b 20000: 0.88   Re_b 40000: 0.43   Re_b 87000: 2.48
   R40.5  Re_b 5000: 1.46   Re_b 10000: 1.06   Re_b 20000: 0.84   Re_b 40000: 0.53   Re_b 87000: 2.17
 
+== curved channel: the same error across the gap, and the best single factor on the Reynolds-stress column ==
+  R3     40000  at y/H .05 to .95: +0.39 +0.49 +0.52 +0.55 +0.39 +0.35 +0.32   factor 1.0033 leaves max 0.60
+  R3     87000  at y/H .05 to .95: +0.93 +3.55 +4.27 +3.28 +2.39 +1.41 +0.46   factor 1.0137 leaves max 4.00
+  R6     40000  at y/H .05 to .95: +0.32 +0.47 +0.49 +0.56 +0.53 +0.46 +0.34   factor 1.0032 leaves max 0.55
+  R6     87000  at y/H .05 to .95: +0.22 +0.56 +0.69 +0.57 +0.48 +0.43 +0.32   factor 1.0029 leaves max 0.73
+  R10    40000  at y/H .05 to .95: +0.27 +0.43 +0.46 +0.44 +0.41 +0.38 +0.34   factor 1.0025 leaves max 0.53
+  R10    87000  at y/H .05 to .95: +0.45 +1.73 +2.29 +2.05 +1.67 +1.22 +0.47   factor 1.0073 leaves max 2.32
+  R20    40000  at y/H .05 to .95: +0.23 +0.41 +0.42 +0.38 +0.37 +0.34 +0.31   factor 1.0020 leaves max 0.49
+  R20    87000  at y/H .05 to .95: +0.44 +1.82 +2.47 +1.87 +0.93 +0.53 +0.43   factor 1.0023 leaves max 2.49
+  R40.5  40000  at y/H .05 to .95: +0.19 +0.37 +0.42 +0.47 +0.52 +0.50 +0.33   factor 1.0024 leaves max 0.49
+  R40.5  87000  at y/H .05 to .95: +0.36 +1.42 +2.14 +1.79 +0.59 +0.07 +0.27   factor 0.9995 leaves max 2.17
+
 == curved channel: Soldati, Orlandi & Pirozzoli 2025, table 1 (r_c/delta 40.5, Re_b 87000), same group ==
   curved_channel.Cf_convex.R40.5.Re87000               centre 0.0034755  implied 0.0035164  diff +1.18%  limit 1.0%   Re_tau 1824 as printed
   curved_channel.Cf_concave.R40.5.Re87000              centre 0.0049931  implied 0.0050092  diff +0.32%  limit 1.0%   Re_tau 2177 as printed
