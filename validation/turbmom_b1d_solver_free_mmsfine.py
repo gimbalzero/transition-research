@@ -14,6 +14,8 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "validation"))
 import turbmom_b1d_solver_free_mms_limiters as B  # noqa: E402
 import turbmom_b1d_solver_free_mms2 as C  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from b1d_free_tag import tag  # noqa: E402
 
 NS = (800, 1600, 3200, 6400, 12800)
 CASES = ([("kw", "high", f) for f in ("plane_wake", "round_wake", "round_jet", "mixing_r03", "mixing_r0")]
@@ -22,7 +24,7 @@ CASES = ([("kw", "high", f) for f in ("plane_wake", "round_wake", "round_jet", "
 
 def main():
     np.seterr(all="ignore")
-    print("errors at n = " + " ".join(map(str, NS)) + "; mean order = over the converged grids from 800 to the last one")
+    print("errors at n = " + " ".join(map(str, NS)) + "; mean order = over the converged grids from 800 to the last one" + tag())
     for model, fieldset, form in CASES:
         ev = B.evaluator(C.partial(form) if fieldset == "partial" else B.fields(form, fieldset))
         res = [B.solve(form, model, fieldset, n, ev) for n in NS]
