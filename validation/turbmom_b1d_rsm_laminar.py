@@ -56,8 +56,10 @@ def driven():
                                              constraint=("gap", 0, 1.0), drive="K"), 1.0 / M1),
         ("rotating pipe, flow rate", m.Case("cyl", 0, 1, "axis", "wall", nu=NU, omega=2.0, f=1,
                                             constraint=("area", 1, 1.0), drive="f"), 8 * NU),
-        ("Couette, wall stress", m.Case("plane", 0, 2, "wall", "wall", nu=NU, Uhi=(1.0, 0),
-                                        constraint=("wall_lo", 0, 1.0), drive="Uhi"), 2.0 / NU),
+        ("Couette, lower-wall stress", m.Case("plane", 0, 2, "wall", "wall", nu=NU, Uhi=(1.0, 0),
+                                              constraint=("wall_lo", 0, 1.0), drive="Uhi"), 2.0 / NU),
+        ("Couette, moving-wall stress", m.Case("plane", 0, 2, "wall", "wall", nu=NU, Uhi=(1.0, 0),
+                                               constraint=("wall_hi", 0, 1.0), drive="Uhi"), 2.0 / NU),
     ]
     print("\n%-30s %11s %11s %11s  %s" % ("driving value, error", "n = 100", "n = 200", "n = 400", "status at 400"))
     ok_all = True

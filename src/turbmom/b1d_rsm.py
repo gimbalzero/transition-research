@@ -48,7 +48,8 @@ class Case:
     constraint: tuple = None        # None, or (kind, component, target): the value of `drive` becomes an unknown
     drive: str = "f"                # "f", "K" or "Uhi" (speed of the upper wall, component 1)
                                     # kind "area": mean velocity over the cross-section (r-weighted in cyl);
-                                    # "gap": plain mean across the gap; "wall_lo": wall stress on the lower wall
+                                    # "gap": plain mean across the gap; "wall_lo", "wall_hi": wall stress there
+                                    # (to drive a wall's speed, fix the stress on that wall)
 
 
 def faces(case, n):
@@ -480,9 +481,9 @@ class Solver:
             dq = lu.solve(r.ravel()).reshape(n, NV)
             dc, drive_old = 0.0, None
             if con:                                             # bordered system for the driving value
-                value, grad = self.measure(q)
+                value, grad, direct = self.measure(q)
                 x2 = lu.solve(self.drive_column(q, r).ravel()).reshape(n, NV)
-                dc = (c.constraint[2] - value - np.sum(grad * dq)) / np.sum(grad * x2)
+                dc = (c.constraint[2] - value - np.sum(grad * dq)) / (np.sum(grad * x2) + direct)
                 dq = dq + x2 * dc
                 drive_old = self.get_drive()
                 self.set_drive(drive_old + dc)
@@ -539,20 +540,25 @@ class Solver:
         return col
 
     def measure(self, q):
-        """The quantity the constraint fixes, and its gradient with respect to q."""
+        """The quantity the constraint fixes, its gradient with respect to q and its derivative in the drive."""
         kind, comp, _ = self.case.constraint
         grad = np.zeros((self.n, NV))
         if kind in ("area", "gap"):
             w = self.dy * (self.rbar if kind == "area" else 1.0)
             grad[:, comp] = w / w.sum()
-            return float(np.sum(grad[:, comp] * q[:, comp])), grad
-        if kind != "wall_lo" or self.cyl:
+            return float(np.sum(grad[:, comp] * q[:, comp])), grad, 0.0
+        if kind not in ("wall_lo", "wall_hi") or self.cyl:
             raise ValueError(kind)
-        value = self.wall_stress(q)[0][comp]
-        h0, h1 = self.yc[0] - self.yf[0], self.yc[1] - self.yf[0]
-        grad[0, comp] = self.case.nu * h1 / (h0 * (h1 - h0))
-        grad[1, comp] = -self.case.nu * h0 / (h1 * (h1 - h0))
-        return float(value), grad
+        lo = kind == "wall_lo"
+        i0, i1, yw, sign = (0, 1, self.yf[0], 1.0) if lo else (-1, -2, self.yf[-1], -1.0)
+        value = self.wall_stress(q)[0 if lo else 1][comp]
+        h0, h1 = abs(self.yc[i0] - yw), abs(self.yc[i1] - yw)
+        grad[i0, comp] = sign * self.case.nu * h1 / (h0 * (h1 - h0))
+        grad[i1, comp] = -sign * self.case.nu * h0 / (h1 * (h1 - h0))
+        direct = 0.0
+        if not lo and self.case.drive == "Uhi" and comp == 0:          # the upper wall's own speed
+            direct = self.case.nu * (h0 + h1) / (h0 * h1)
+        return float(value), grad, direct
 
     def wall_stress(self, q):
         """nu dU/dn (towards the fluid's positive coordinate) at the two ends, per velocity component: the wall flux

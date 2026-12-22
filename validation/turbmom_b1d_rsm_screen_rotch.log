@@ -1,0 +1,42 @@
+
+rotating channel  Re_b 20000  Ro 0.15
+    n   200  start    1  tol 1e-09  unstable 2.879444e-03  stable 1.191608e-03  max nu_t/nu   158.27  converged iters 14
+    n   400  start    1  tol 1e-09  unstable 2.873450e-03  stable 1.180299e-03  max nu_t/nu   350.87  converged iters 14
+    n   800  start    1  tol 1e-09  unstable 2.872028e-03  stable 1.177727e-03  max nu_t/nu   466.91  converged iters 23
+    n   800  start   10  tol 1e-09  unstable 2.872028e-03  stable 1.177727e-03  max nu_t/nu   466.91  converged iters 13
+    n   800  start    1  tol 1e-10  unstable 2.872028e-03  stable 1.177727e-03  max nu_t/nu   466.91  converged iters 23
+  status: ok
+
+rotating channel  Re_b 20000  Ro 0.45
+    n   200  start    1  tol 1e-09  unstable 2.452725e-03  stable 5.186306e-04  max nu_t/nu   180.70  converged iters 28
+    n   400  start    1  tol 1e-09  unstable 2.450066e-03  stable 5.183203e-04  max nu_t/nu   317.12  converged iters 27
+    n   400  start   10  tol 1e-09  unstable 2.450066e-03  stable 5.183203e-04  max nu_t/nu   317.12  converged iters 109
+    n   400  start    1  tol 1e-10  unstable 2.450066e-03  stable 5.183203e-04  max nu_t/nu   317.12  converged iters 27
+  status: ok
+
+rotating channel  Re_b 20000  Ro 0.9
+    n   200  start    1  tol 1e-09  unstable 1.747894e-03  stable 4.602004e-04  max nu_t/nu    41.25  converged iters 339
+    n   400  start    1  tol 1e-09  unstable 1.748750e-03  stable 4.603503e-04  max nu_t/nu    41.29  converged iters 56
+    n   400  start   10  tol 1e-09  unstable 2.185770e-03  stable 1.170470e-03  max nu_t/nu    17.99  NOT CONVERGED iters 400
+    n   400  start    1  tol 1e-10  unstable 1.748750e-03  stable 4.603503e-04  max nu_t/nu    41.29  converged iters 56
+  status: unconverged
+
+rotating channel  Re_b 20000  Ro 1.5
+    n   200  start    1  tol 1e-09  unstable 4.440647e-04  stable 2.448839e-04  max nu_t/nu     8.43  converged iters 74
+    n   400  start    1  tol 1e-09  unstable 4.438384e-04  stable 2.448333e-04  max nu_t/nu     8.41  converged iters 198
+    n   400  start   10  tol 1e-09  unstable 4.438384e-04  stable 2.448333e-04  max nu_t/nu     8.41  converged iters 83
+    n   400  start    1  tol 1e-10  unstable 4.438384e-04  stable 2.448333e-04  max nu_t/nu     8.41  converged iters 198
+  status: ok
+
+friction u_tau^2/U_b^2 by wall (U_tau/U_b from the model in brackets)
+point    wall             model   simulation     error status           n
+Ro 0.15  unstable  2.872028e-03 3.063623e-03     -6.3% ok             800
+Ro 0.15  stable    1.177727e-03 1.701563e-03    -30.8% ok             800
+Ro 0.45  unstable  2.450066e-03 2.323240e-03     +5.5% ok             400
+Ro 0.45  stable    5.183203e-04 8.820900e-04    -41.2% ok             400
+Ro 0.9   unstable  1.748750e-03 1.145822e-03    +52.6% unconverged    400
+                   2.185770e-03  (second start)
+Ro 0.9   stable    4.603503e-04 3.330625e-04    +38.2% unconverged    400
+                   1.170470e-03  (second start)
+Ro 1.5   unstable  4.438384e-04 3.422500e-04    +29.7% ok             400
+Ro 1.5   stable    2.448333e-04 2.131600e-04    +14.9% ok             400

@@ -128,7 +128,7 @@ def couette_case(p, weight=None):
     """Half gap 1, u_tau = 1: y in (0, 2), lower wall at rest, upper wall speed 2 u_c solved for."""
     ret = p["Re_tau"]
     return m.Case("plane", 0.0, 2.0, "wall", "wall", nu=1.0 / ret, Uhi=(40.0, 0.0), utau=1.0, lref=1.0,
-                  stretch=m.stretch_for(ret, 100), constraint=("wall_lo", 0, 1.0), drive="Uhi")
+                  stretch=m.stretch_for(ret, 100), constraint=("wall_hi", 0, 1.0), drive="Uhi")
 
 
 # ----- solving ------------------------------------------------------------------------------------------------------

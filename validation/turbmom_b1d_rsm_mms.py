@@ -199,8 +199,9 @@ def run(kind, branch, grids, constants, nu=0.05, constraint=None, drive="f"):
         case.drive = drive
         exact_drive = float(case.Uhi[0] if drive == "Uhi" else getattr(case, drive))
         u = sp.lambdify(y, F[comp], "numpy")
-        if ckind == "wall_lo":
-            target = nu * float(sp.diff(F[comp], y).subs(y, case.a).evalf())
+        if ckind.startswith("wall"):
+            yw = case.a if ckind == "wall_lo" else case.b
+            target = nu * float(sp.diff(F[comp], y).subs(y, yw).evalf())
         else:
             x, w = np.polynomial.legendre.leggauss(60)
             yy = case.a + (case.b - case.a) * (x + 1) / 2
@@ -255,7 +256,8 @@ if __name__ == "__main__":
             low.append((min(run(kind, branch, grids, const)), kind, branch))
     print("\nflow-rate driving and wall-stress driving (the driving value is an unknown):")
     for kind, con, drive in ((KINDS[0], ("area", 0), "f"), (KINDS[2], ("gap", 0), "K"), (KINDS[3], ("area", 1), "f"),
-                             (KINDS[0], ("wall_lo", 0), "Uhi"), (KINDS[2], ("area", 0), "K")):
+                             (KINDS[0], ("wall_lo", 0), "Uhi"), (KINDS[0], ("wall_hi", 0), "Uhi"),
+                             (KINDS[2], ("area", 0), "K")):
         low.append((min(run(kind, "published", grids, {}, constraint=con, drive=drive)), kind,
                     "drive %s by %s" % (drive, con[0])))
     print("\nlowest observed order on the finest pair, per case:")

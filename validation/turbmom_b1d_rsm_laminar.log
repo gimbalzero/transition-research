@@ -15,7 +15,8 @@ driving value, error               n = 100     n = 200     n = 400  status at 40
 rotating channel, flow rate       1.73e-04    4.34e-05    1.08e-05  ok
 curved channel, flow rate         1.74e-04    4.36e-05    1.09e-05  ok
 rotating pipe, flow rate          5.51e-05    1.38e-05    3.44e-06  ok
-Couette, wall stress              1.63e-13    7.11e-13    2.56e-12  ok
+Couette, lower-wall stress        1.63e-13    7.11e-13    2.56e-12  ok
+Couette, moving-wall stress       1.19e-12    3.69e-12    3.02e-11  ok
 all within 0.01%: True
 
 frame invariance: largest difference of the residuals, each unknown over its own largest residual
