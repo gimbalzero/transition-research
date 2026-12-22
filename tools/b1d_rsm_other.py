@@ -6,7 +6,7 @@
 
 The runner is tools/b1d_rsm_rows.py and the reader tools/b1d_rsm_answers.py, both imported and unchanged: the same
 permission, locks, hashes and SPEC section 4 procedure, with this file's flows, stand-ins, run list and source list.
-These flows have no second code yet: the reader marks them "single-code".
+The second code's comparison on these flows is validation/turbmom_b1d_ssglrr_more_compare.log (off-row inputs).
 """
 from __future__ import annotations
 
@@ -84,7 +84,7 @@ def install():
     T.flows, T.trial_rows, T.provenance, T.solve_case = lambda: FLOWS, trial_rows, provenance, solve_case
     A.LAMINAR_LOG = "validation/turbmom_b1d_ssglrr_laminar_other.log"
     A.MODEL_FILES = tuple(A.MODEL_FILES) + EXTRA_SOURCES
-    A.TWO_CODE_LOGS = ()                                # no second code yet: every flow reads "single-code"
+    A.TWO_CODE_LOGS = ("validation/turbmom_b1d_ssglrr_more_compare.log",)
     A.COVERED = {}
 
 

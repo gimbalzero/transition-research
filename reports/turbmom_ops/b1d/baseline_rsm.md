@@ -326,6 +326,13 @@ The two runs' answers are joined by `tools/b1d_rsm_join.py`, which reads nothing
 the quoted page from the frozen scorer's tables (`tools/b1d_publish.py` reads another record layout and cannot take
 these).
 
+## 15. Second code on the other wall flows (after the run at 7989db2b was launched)
+
+`turbmom_b1d_ssglrr_more_compare.log`: annulus (thin core too), open channel (to Re_b 5e5), the four Couette-Poiseuille
+forms (one wall near zero stress) and injection/suction, ten off-row cases, first code against the code written from the
+TMR text: largest difference 8.1e-05. The reader entry `tools/b1d_rsm_other.py` now reads that log instead of marking
+these flows "single-code". No record and no solver setting is changed by this.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
