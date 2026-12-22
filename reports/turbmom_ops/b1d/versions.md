@@ -79,7 +79,7 @@ already been touched by some version of our code (SPEC section 9).
 - Done 2026-12-22: the [statement of the form](version1_statement.md) used on each flow, judged FROZEN WITH LIMITS. It has a form on
   106 rows and none on the 13 rough-wall rows, so version 1 cannot pass all 117. Its solver is upheld with limits
   ([audit](../judge/b1d_version1_solver_audit.md), [difference check](../judge/b1d_version1_solver_diffcheck.md)): 104 rows can be solved, 13 cannot run, 2 are held back. The later changes are upheld with limits too
-  ([difference check 2](../judge/b1d_version1_solver_diffcheck2.md)). Still owed: the scores of the three reference models, judged; and, at the
+  ([difference check 2](../judge/b1d_version1_solver_diffcheck2.md)). The three reference models are scored on the wall rows and judged. Still owed, by [launch3.md](launch3.md): at the
   launch commit, the judge's confirmation of the hashes of `b1d_v1.py` and `sigma.py` and of the log's replay, because the adapter reads
   version 1's log without checking which solver file made it (the adapter stays as frozen until the reference models are scored).
 - Calibration labels: the judged statement counts 50 rows as calibration and 54 not. In `rows.json`, 108 of 119 rows have none, and the frozen script accepts only the label sets it was frozen with. For a

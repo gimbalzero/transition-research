@@ -16,25 +16,25 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
   SPEC's change table with its reason and judge report.
 - **Run 1** (wall flows, 112 rows that run; edition 1 in brackets): S-A 26 (22 of 114), k-ω 25 (20 of 114).
   [Scores](b1d/run1/scores_edition2.md). Edition 2 was not blind to run 1; that is stated there.
-- **Run 2, SST on the wall flows: solved and sealed** ([run2](b1d/run2/README.md)). It is published once, by the rules of
-  [launch2.md](b1d/launch2.md), after the judge has read the sink-flow floor log (branch `claude/b1d-solver-1d`; last pieces running).
-  **Nobody opens its records before that.**
+- **Run 2, SST on the wall flows: published once and [audited](judge/b1d_run2_audit.md), upheld with limits:** 18 of 112. Read
+  [run2/README.md](b1d/run2/README.md) with the [scores](b1d/run2/scores.md): the rough-wall misses belong to the form used (no F3 term). None of the
+  three standard models passes a rotation or curvature row; 65 of 112 rows are passed by none.
 - **Free shear:** the solver is upheld with limits (branch `claude/b1d-solver-free`); its last check log is being finished. Then S-A, k-ω
   and SST are scored on the five rows.
-- Until SST and free shear are scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
+- Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
   `b1d_run_rows.py`, `b1d_adapter.py`, `b1d_publish.py`.
 
 | Extra yardstick | Branch | State |
 |---|---|---|
-| SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | equations judged; checks and locked runner owed. **First in the queue: its scores decide whether route A below is built** |
+| SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | [wall rows judged](judge/b1d_baseline_rsm_wall_gate.md): four flows may run after small changes, rotating flows after the laminar test is amended. **First in the queue: its scores decide whether route A below is built** |
 | Launder-Sharma k-ε | `claude/b1d-baseline-ke` | checks running; not judged |
 | Algebraic structure-based model (Langer & Reynolds 2003) | `claude/b1d-baseline-asbm` | page being written; channel, Couette, rotating channel first. Its rotation constants were tuned on spanwise rotation |
-| S-A-RC, SST-VRC (side columns on F3, never scored) | `claude/b1d-baseline-rc` | [judged with limits](judge/b1d_baseline_rc_gate.md); extreme-case checks owed |
+| S-A-RC, SST-VRC (side columns on F3, never scored) | `claude/b1d-baseline-rc` | [judged with limits](judge/b1d_baseline_rc_gate.md); permission given for one run at 214ddad |
 
 ## Our rule
 
-- **Version 1 (`principle-c1`):** [statement](b1d/version1_statement.md) frozen, solver upheld with limits. Scored once after SST is published
-  and judged. It has no form on the 13 rough rows, so it cannot pass everything.
+- **Version 1 (`principle-c1`):** [statement](b1d/version1_statement.md) frozen, solver upheld with limits. Scored once, wall rows
+  first, by [launch3.md](b1d/launch3.md) (with the judge). It has no form on the 13 rough rows, so it cannot pass everything.
 - **Version 2: no candidate stands.** What was learnt today, all screen-grade:
   - One rotation-blind life per eddy with isotropic return fails the rotating pipe ([audit](judge/v2_screen_result_audit.md)) and can't carry
     enough shear stress ([judge](judge/v2_rival_and_renew.md)). The direction-dependent law fails 13 of 17 checks on record; its last
@@ -68,16 +68,16 @@ Last rewritten 2026-12-22, about 16:35 UTC. Everything below is on `claude/upbea
 
 ## Next, in order
 
-1. Sink-floor log, judge, publish SST once, audit, commit run 2.
-2. Free shear for the three standard models.
-3. Version 1 on its rows.
+1. Version 1 on its wall rows (launch 3).
+2. Side columns S-A-RC and SST-VRC on F3; audit.
+3. Free shear for the three standard models, then for version 1.
 4. SSG/LRR-omega and the other yardsticks; then decide route A.
 5. The structure model's scores; then version 2's derivation is chosen, judged, frozen and scored once.
 
 ## Merging
 
-Main gets this branch in this order: wall solver, version 1 and row runner, runs 1 and 2 with edition 2, then the free-shear solver. Not before the
-sink-floor log is remade: CI would replay the old one and fail.
+Main gets this branch in this order: wall solver, version 1 and row runner, runs 1 and 2 with edition 2, then the free-shear solver. The
+sink-floor log is remade (ab3ef15); the check of the 25 wall logs on the other processor class is running.
 
 ## Owed
 

@@ -32,7 +32,7 @@ misses, next to those of three standard models solved by the same procedure, sho
 
 ## Tick list
 
-- [ ] SST audited.
+- [x] SST audited ([upheld with limits](../judge/b1d_run2_audit.md)).
 - [ ] Both version 1 logs replayed at the launch commit's files, hashes confirmed by the judge.
 - [ ] This page confirmed by the judge.
 - [ ] Clean launch checkout; `start --v1 --wall-only --jobs 4 --run-rows`; permission file written last, naming `v1`, the commit and the directory.
