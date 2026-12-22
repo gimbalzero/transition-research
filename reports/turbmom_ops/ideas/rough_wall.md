@@ -212,7 +212,8 @@ With Re\* = h √(G h)/ν = 5000 (h the half gap), computed by quadrature (log, 
   check only. It also reports that zero stress does not lie at the velocity maximum in any one-side rough channel, and that
   the rough log slope varies (it is below 1/0.4 on tall ribs).
 - **Contradicted by measurement, recorded as missing physics for a version 2:** the rule puts zero stress exactly at the
-  velocity maximum. Meyer 1979 and Hanjalić & Launder 1972 report that they differ in this flow. No eddy viscosity of the
+  velocity maximum. Meyer 1979 reports that they differ in this flow, and so do Hanjalić & Launder 1972
+  (cited from memory). No eddy viscosity of the
   form ν_t |S| can give that, so a miss here would not be specific to the roughness form.
 
 ## 5. Screen S1 and its result
@@ -246,7 +247,7 @@ the rule at the same Re_τ.
 | 750, 150 (reported) | 0.2 | −0.144 |
 
 (4000, 270) has k_s/h = 0.0675, just over 1/15, so strictly it was also outside the line's scope; it passes either way.
-**Why** (judge's finding, reproduced in the log, J4; it replaces the cause I first suggested, a stress that is not
+**Why, for most of the miss** (judge's finding, reproduced in the log, J4; it replaces the cause I first suggested, a stress that is not
 constant). E-shift itself gives, at a finite height, U_s − U_r = ΔU⁺ − [U₀(y + δ) − U₀(y)]: short by about δ/(κy). The
 identity alone gives −0.146, −0.044, −0.149 at (330, 22), (1500, 45), (750, 150). The miss scales with δ/h, not with low
 Reynolds number as such. It does not refute the form. It **refutes "a finite channel returns the input ΔU⁺"**. It depends

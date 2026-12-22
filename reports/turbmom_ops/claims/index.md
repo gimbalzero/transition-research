@@ -508,7 +508,7 @@ lemmas. Read the `paper` column and the coverage column first.
 | D90.5 | conditional | numeric | no | D90.5: screen S1 failed: at Re_tau 330, k_s/h 1/15, dU+ over 0.2-0.3 is 0.175 below the input (line 0.10). Refutes that a finite channel returns the input; does not refute the form. |
 | D90.6 | conditional | paper | no | D90.6: in a channel with one rough and one smooth wall each side of the zero-stress plane is a half channel with its own h_i and u_i; nothing is free. This places zero stress at the velocity maximum, which measurement contradicts (Meyer 1979). |
 | D90.P90 | prediction | untested | no | One fully rough wall (h/k_s 50) and one smooth wall at h sqrt(G h)/nu 5000: tau_rough/tau_smooth. Not specific to this form: two textbook log laws give 1.768. |
-| D90.5i | conditional | numeric | no | D90.5 cause: the shift identity alone gives -0.146 at (330, 22). |
+| D90.5i | conditional | numeric | no | D90.5: the shift identity alone gives -0.146 at (330, 22), most of the -0.175 miss. |
 | D90.P90w | conditional | numeric | no | Two textbook log laws with the same kappa and intercepts give 1.768 at h/k_s 50. |
 
 ## wake_proof

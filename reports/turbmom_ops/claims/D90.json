@@ -178,7 +178,7 @@
   {
    "id": "D90.5i",
    "kind": "conditional",
-   "statement": "D90.5 cause: the shift identity alone gives -0.146 at (330, 22).",
+   "statement": "D90.5: the shift identity alone gives -0.146 at (330, 22), most of the -0.175 miss.",
    "proof": "numeric",
    "under": [
     "D90.A135",
@@ -201,8 +201,6 @@
    "statement": "Two textbook log laws with the same kappa and intercepts give 1.768 at h/k_s 50.",
    "proof": "numeric",
    "under": [
-    "D90.A135",
-    "D90.A136",
     "D90.ABS"
    ],
    "evidence": [

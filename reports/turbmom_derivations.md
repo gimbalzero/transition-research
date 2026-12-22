@@ -16936,8 +16936,8 @@ rule's smooth constant-stress profile, B0 = 5.058 its intercept.
 - **D90.3** (under A135): ΔU⁺ = 0 gives δ = 0 and the smooth length bit for bit.
 - **D90.4** (under A135, A136): no roughness effect is predicted from the surface. ΔU⁺(k_s⁺) is an input; the rule only
   carries it to the outer flow. The fully rough end of that input is the definition of k_s; the transition is A136.
-- **D90.5** (screen S1, fail line committed first, **failed**): −0.175 at (Re_τ 330, k_s⁺ 22), line 0.10. **The cause is
-  the form's own shift identity**: at a finite height U_s − U_r = U₀(y) − U₀(y + δ) + U₀(δ), so the outer ΔU⁺ falls short
+- **D90.5** (screen S1, fail line committed first, **failed**): −0.175 at (Re_τ 330, k_s⁺ 22), line 0.10. **Most of the
+  miss is the form's own shift identity**: at a finite height U_s − U_r = U₀(y) − U₀(y + δ) + U₀(δ), so the outer ΔU⁺ falls short
   by U₀(y + δ) − U₀(y), about δ/(κy). The identity alone gives −0.146, −0.044, −0.149 at (330, 22), (1500, 45),
   (750, 150), against S1's −0.175, −0.047, −0.144. The miss scales with δ/h, not with low Reynolds number as such. It
   does not refute the form; **it refutes "a channel returns the input ΔU⁺".** It depends on the measure: at (330, 22),
