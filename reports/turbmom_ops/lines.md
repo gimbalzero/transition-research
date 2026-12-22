@@ -9,7 +9,7 @@ Goal and tiers: [goal.md](goal.md). Requirements for a rule: [requirements.md](r
 | Role | Does | Never does |
 |---|---|---|
 | **Coordinator** (one session) | owns `main`, CI, the benchmark, the sealed sets, verification and the scoreboard; chooses the work; may propose physics | judge its own or a helper's work |
-| **Helper session** (at most three) | one bounded task on its own branch, reported once with a commit | merge to `main`; edit the benchmark, the scorer, a vault, the goal or the rules |
+| **Helper session** | one bounded task on its own branch, reported once with a commit | merge to `main`; edit the benchmark, the scorer, a vault, the goal or the rules |
 | **Judge** | rules on derivations, reservations and results | propose physics or fixes |
 | **Referee** | checks the judge on big calls, from its own reading first | overrule the judge |
 | **Discriminator** | designs the runs that separate rival explanations; hunts for anomalies | run the decisive test; judge |
