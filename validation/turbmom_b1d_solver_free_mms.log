@@ -1,4 +1,4 @@
-B1D free-shear manufactured solutions: errors in units of 1e-4 at n = 100 200 400 800; order 400->800 [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; src/turbmom/b1d.py sha256:04284ceb7f98ceabcc3cff50dc94fdc8c0ebb8bf9f6e0a063cbf554e3ab0700d]
+B1D free-shear manufactured solutions: errors in units of 1e-4 at n = 100 200 400 800; order 400->800 [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
 plane_jet   sa   f       1.272     0.325     0.082     0.021  order  1.99 PASS
 plane_jet   sa   F       1.064     0.270     0.068     0.017  order  1.99 PASS
 plane_jet   sa   nt      2.558     0.639     0.160     0.040  order  2.00 PASS

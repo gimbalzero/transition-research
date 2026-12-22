@@ -1,4 +1,4 @@
-source over 4096 points per volume; grids 400 476 566 672 800 952 1132 1346 1600 [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; src/turbmom/b1d.py sha256:04284ceb7f98ceabcc3cff50dc94fdc8c0ebb8bf9f6e0a063cbf554e3ab0700d]
+source over 4096 points per volume; grids 400 476 566 672 800 952 1132 1346 1600 [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
 plane_jet kw low
    f   err400 1.15e-05 err800 2.88e-06 err1600 7.19e-07  order  2.00  fitted  2.00  PASS
    F   err400 5.17e-06 err800 1.29e-06 err1600 3.21e-07  order  2.01  fitted  2.01  PASS
