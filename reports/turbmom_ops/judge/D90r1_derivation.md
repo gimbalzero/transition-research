@@ -56,3 +56,56 @@ VERDICT: NOT TESTABLE as worded; FROZEN WITH LIMITS with the text below verbatim
 
 NOT CHECKED: scores.
 
+
+
+---
+
+JUDGE REPORT  mode=DERIVATION  item=D90 revision 2, fully rough walls  commit=87bbeda0
+VERDICT: SOUND WITH LIMITS
+The algebra, the force balance and the two codes hold. The stated reason for the change is incomplete: it needs a second assumption about the zero plane, which the entry does not list. Findings 1 and 2 must be corrected in the text before a freeze.
+
+All 12 `turbmom_rough_*` check scripts I ran reproduce. "Own check" is mine, on off-row cases only.
+
+**FINDINGS**
+
+1. **decides. Is the change earned by the definition of k_s alone (points 1 and 4)? No.**
+   - k_s is defined far above the elements. There revision 1's error δ/(κy) vanishes, so revision 1 does not contradict that definition.
+   - In a constant-stress layer, revision 1 *is* revision 2 with the zero plane moved down by δ. The two differ in where the log law starts, not in k_s.
+   - Revision 2 follows only if the supplied zero plane **is the log law's origin**.
+   - The entry does use one plane for both jobs: section 2 makes it the plane where the stress is τ_w, and E90s.1 makes it the log origin. It is **not listed as an assumption**. Section 8 mentions only an error in the plane.
+   - The helper's later page (2da180bb) says the force balance fixes the mean height for τ_w and does not show it to be the log origin. So this is a real closure assumption.
+
+2. **limits. "Agrees with the definition of k_s at every height above δ" is false.** Own check, constant stress, U⁺ minus the defining law:
+
+   | k_s⁺ | at y = δ | at 3δ | at y = k_s | revision 1 at y = k_s |
+   |---|---|---|---|---|
+   | 100 | −2.58 | −0.43 | +0.02 | +0.24 |
+   | 300 | −1.22 | −0.08 | +0.01 | +0.14 |
+
+   Just above δ the smooth wall's viscous and damped layer remains. The agreement starts at about y = k_s. E90s.2, "in the log layer", is right.
+
+3. **limits. C36.** The exposure is disclosed fairly, and C36 may not be quoted as support. The choice rests on finding 1's assumption plus simplicity, not on proof.
+
+4. **limits. Withdraw revision 1 (point 2)?** Supersede it; do not call it refuted. Its judged record stays. Only one form may enter a version, and it must be fixed before any prediction for the seven rows is made. "Contradicts the definition of k_s" should not stand.
+
+5. **Momentum (point 3): correct.** I re-derived the balance for channel, pipe, annulus and Couette flow; the pipe and annulus residuals are zero to rounding. My own quadrature of a rough pipe returns the bulk velocity to 10⁻⁸. The slope jump at δ means a concentrated force τ(δ) there. That is an idealisation, not a missing force, and A135′ says so.
+
+6. **limits. Sensitivity to the zero plane (point 4).** The formula, error/(κy), is right. The size is understated.
+   - δ is only 0.05 to 0.13 k_s in the cases I checked. A plane error of 0.1 k_s has about the same effect as the whole change between revisions: 0.10 against 0.12 at Re_τ 600, k_s⁺ 57.
+   - So data cannot choose between them unless the plane is known better than that.
+
+7. **limits. Not said:** above δ, revision 2 is the smooth profile minus a constant. That is nearly the "slip" rival of S-ROUGH-A. Roughness no longer changes the length at all.
+
+8. **Your seven-findings question (point 5).** Six are met: validity window, 13 calibration rows and registry draft, Aκ, band wording, the S-ROUGH-B statement, and the claims source. **Not met: the register.** `versions.md` on this branch has no line for S-ROUGH-A or B, nor for the new channel solves of two forms.
+
+9. **SPEC exception (point 6): respected.** One constant, all 13 rows calibration, declaration by row class.
+   - Limit: "no choice may come from rough-wall data" holds only while the reason is finding 1's assumption and not C36.
+   - Minor: the code's guard is skipped when any other law function is passed in.
+
+10. **limits. Prediction.** It is unchanged in substance. It differs by 0.0003 from revision 1, so it tests neither. The entry says this.
+
+WHAT IT MAY CLAIM: given k_s, a wall of class `rough_wall`, and a zero plane that is both the τ_w plane and the log origin, a defined form with one imported constant, matching the k_s law from about y = k_s upward.
+WHAT IT MAY NOT CLAIM: that the definition of k_s alone requires it; that revision 1 is refuted; support from C36; R4, R9 or R10 met; any roughness row as a prediction.
+STILL OWED: the seven-row prediction and a GATE.
+NOT CHECKED: any row or score; which plane each row's source uses, for the pipes and for Yang's d = 0.092 H; the rest of 2da180bb; the second code line by line.
+
