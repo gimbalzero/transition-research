@@ -85,6 +85,13 @@ already been touched by some version of our code (SPEC section 9).
 - `goal.md` says the sealed set is read for each refitted version; the vault says it is opened once. The stricter one is
   followed here: once. `goal.md` was not edited.
 
+## Exposures
+
+- 2026-12-22: the session that derives version 2 printed a listing of row parameters that also held target values: the wall-stress ratios of
+  the injection/suction rows, Re_τ of rotating-channel and rotating-pipe rows, Couette-Poiseuille wall values. It used none and reported it
+  at once. That session therefore writes, chooses and checks nothing specific to the injection/suction flow; a session that has not seen the
+  values states that flow's form in any later version.
+
 ## Final check
 
 Not run. The two injection/suction rows are kept for the first version that passes the other 117 rows (owner,
