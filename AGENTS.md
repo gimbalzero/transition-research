@@ -92,6 +92,12 @@ These keep the results believable. They bind every session, and speed is never a
 - **Every session has its own machine** (owner, 2026-12-22): its own cores (4), memory and disk. Sessions do not slow each other down, so
   independent jobs go to separate sessions, one job and one branch each, and start at once. Only what runs inside one session, its subagents
   included, shares that machine: plan cores there. Sessions share no files; they exchange work through pushed branches.
+- **Nested sessions, at most four layers** (owner, 2026-12-22). Layer 1 is the coordinator, layer 2 its helpers; a helper may start its own
+  sessions (layer 3), and those theirs (layer 4), which start none. Only when a separate machine or a separate job is needed.
+  Each prompt states the session's layer, its one job, its parent's session ID, and its branch (`<parent's branch>-<job>`, set as
+  `outcome_branch`). Results go up one layer at a time: the parent checks and merges them into its own branch, answers for them, tells the
+  coordinator which sessions it started, and archives them when done. The limits of a task (closed files, frozen files, no scores) pass down
+  unchanged. Only the coordinator calls the judge and referee. The limit of three helpers counts layer 2.
 - Pass `create_session` the exact model ID, not the family name, and confirm `last_served_model` after the first turn.
   The Agent tool takes only family names, which can lag; work that must run on the current Sonnet then goes to a session.
 - Agents (`.claude/agents/`): `turbmom-judge`, `turbmom-referee`, `turbmom-discriminator` (designs the test that
