@@ -29,7 +29,7 @@ Last rewritten 2026-12-22.
   14:40 UTC). **Decided, not in force until the exact amendment is judged:** (1) the two Couette-type rows stay in the tables but are not scored: the
   source's near-wall points need a friction velocity at least 9 to 12% above its own table; (2) the other affected limits follow SPEC section 5
   plus a stress-balance check on the source's own data, no wall law and no model; (3) the pipe pair gets its cross-source difference. The
-  [Gate](judge/b1d_target_amendment_gate.md): (1) and (2) approved with the judge's wording; (3) must be one rule for every row, computed for all rows
+  [Gate](judge/b1d_target_amendment_gate.md), [second](judge/b1d_target_amendment_gate2.md): (1) and (2) approved with the judge's wording; (3) must be one rule for every row, computed for all rows
   and judged again. All three then come into force together, before SST is scored if possible. A contradictory annulus pair was found too. The
   coordinator had seen the S-A and k-ω scores before deciding, so: the judge rules from the sources without scores, nobody works out which
   verdicts change before that, the new limits apply to every model alike, and the counts under the old limits stay published beside the new.
