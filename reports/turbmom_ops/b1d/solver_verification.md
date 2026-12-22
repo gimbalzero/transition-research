@@ -93,8 +93,17 @@ limiter switch reports up to 2.7e-4 where the central one reports 1.6e-7.
 
 ## Sink floor
 **Sink omega floor** (`SINK_OMEGA_FLOOR = 1e-7 U_e/L`, sink flow only; numerical; in both codes). `_sinkfloor` log,
-verification case: k-omega is turbulent for every floor from none to 1e-3. **For SST the floor decides the status**:
-unconverged with none, mixed (one quantity or start) at 1e-9 and 1e-8, turbulent from 1e-7 to 1e-3 with the same values.
+verification case: k-omega is turbulent for every floor from none to 1e-3. **For SST the floor decides the status**,
+turbulent from 1e-7 to 1e-3 with the same values, and not below that:
+- no floor: unconverged. Start 1 has no accepted pair for H or Re_theta (the doubled domain fails to iterate, up to 25600
+  intervals); start 2 is accepted on 800 and 1600 intervals.
+- floors 1e-9 and 1e-8: mixed. **Re_theta is not converged from either start** (the doubled domain fails to iterate at
+  1600, 6400 and 25600 intervals); H is accepted on 200 and 400 intervals from both. The log line reads
+  `turbulent/unconverged` and prints no values.
+
+The log was printed by the script's own `main()` from parts run separately on two machines (the slow SST floors one start
+per process, `tools/b1d_sinkfloor_halves.py` and a local copy of it). It was not replayed in one piece. Its status and
+values lines are those of the earlier log.
 
 ## Exposure (free shear)
 The draft `b1d_free.py`, uncommitted on top of cc83a68 and first committed at 972977a, printed S to the session's screen:
