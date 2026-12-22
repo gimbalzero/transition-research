@@ -71,9 +71,9 @@ the second code reaches its 3000-step limit in the first level-0 domain pass, on
 has not fallen to the laminar state. r = 0.65 was not traced. **At r = 0.85 the two codes disagree on the state itself,
 and r = 0.65 has no second-code value.** Neither ratio is a row. The cause is not established.
 
-**One more attempt, second code only** (level-0 march limit 3000 to 60000; `..._second_high_r.py`, its committed log still running; off the rows): at
+**One more attempt, second code only** (level-0 march limit 3000 to 60000; `..._second_high_r.py` and its log; off the rows): at
 r = 0.65 it then converges from both starts at j = 3 and 4 and agrees with the first code within 0.005 %. At r = 0.85 it
-again leaves by its laminar threshold after a few steps (j = 3, both starts) on a state that does not satisfy its own
+again leaves by its laminar threshold after a few steps (j = 3 and 4, both starts) on a state that does not satisfy its own
 equations (max residual about 0.1, Newton step above 1), while the first code's turbulent state passes its test. So the
 second code's "laminar" at 0.85 is not a solution; it gives no second value there. The table above is the committed
 `compare` run, without this change.
