@@ -1265,3 +1265,4 @@ each is quoted from a compilation that was read.
 | AbderrahamanElena2019 | Abderrahaman-Elena et al. (2019; title not recorded) | arXiv:1808.10825 | same: channel with cube posts, set-up only; partly read | open |
 | Ma2020 | Ma, Alamé & Mahesh (initials and title not recorded) | arXiv:1907.10716 | same: channel with random roughness, set-up only; partly read | open |
 | AndersonLewis1971 | Anderson & Lewis (1971; initials and title not recorded). NASA CR-1893 | https://ntrs.nasa.gov/citations/19720003639 | prior_art_reports/low_re_damping_before.md: Cebeci's damping with the stress at y+ 11.8, eqs 57-63; part read | open |
+| Cebeci1970b | Cebeci, T. (1970; title not recorded). AIAA J. 8, 2152 (from a search summary; porous walls) | doi? | prior_art_reports/low_re_damping_before.md; cited elsewhere only | wanted |
