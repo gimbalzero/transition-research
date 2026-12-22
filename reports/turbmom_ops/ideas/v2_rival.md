@@ -228,6 +228,5 @@ L2 or L3 fails: N is dead for the pipe; which assumption broke is not known.
   lives, on a calibration flow; it follows from E2 and adds no constant.
 - **Seen in pages I had to read:** errors of older versions and reference models on free-shear and several wall rows (SPEC section 9), and simulated friction values of
   curved, rotating, pipe and Couette points. No closed file was opened.
-- **Not checked:** E1, E2, E6 and E7 are standard and were not re-verified by script; the flow-class table is argument; the screen's data-reading part has never been executed,
-  executed for the first time in the run of section 4.
+- **Not checked:** E1, E2, E6 and E7 are standard and were not re-verified by script; the flow-class table is argument; the screen has no second code and no finer grid than the two it uses.
 - **Local form.** The screen treats the turbulence as homogeneous and inviscid, with constant births. A pass would not make a version.
