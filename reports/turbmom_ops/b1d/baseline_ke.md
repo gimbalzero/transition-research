@@ -183,7 +183,7 @@ adapter and publisher know the three reference models.
 | SPEC section 4 on 36 off-row wall cases | 35 turbulent from both starts; `injection_x` (V/U_m 0.008) not finished in 1200 s | `turbmom_b1d_ke_status.log` |
 | second code (spectral elements, another session, from the pages) | 34 cases within 0.006 %; `injection_x` not compared | `turbmom_b1d_ke_compare.log`, `turbmom_b1d_ke_second.log` |
 | sink: accepted ambient level | 1 on all three sink cases, so the floor test at six or more reductions does not arise | `turbmom_b1d_ke_sinkfloor.log` |
-| free mixing layer r = 0.3 | first code settles from both starts; **second code unfinished: single-code** | `turbmom_b1d_ke_free_status.log` |
+| free mixing layer r = 0.3 | both codes settle from both starts: S 0.070757 and 0.070763 (+0.008 %). The second code holds floors on k and eps in the free stream that the pages do not state | `turbmom_b1d_ke_free_status.log`, `turbmom_b1d_ke_second_free.log` |
 
 **F4 (injection and suction) is not verified.** Off-row at Re_m 5000, V/U_m 0.0035 (the rows are at Re_m 4357, V/U_m
 0.003443, and were not solved), C_f blown/suction:
