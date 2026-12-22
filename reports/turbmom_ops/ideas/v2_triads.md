@@ -1,6 +1,7 @@
 # The nonlinear term from the eddies' own state: the triad route
 
-**Status:** derivation only, 2026-12-22. No closure evaluated, no solver run. For the judge.
+**Status: kept as a record. No test will be run** (coordinator, 2026-12-22). Derivation only; no closure evaluated, no solver run.
+**Judge on ab39ab5:** exact part SOUND WITH LIMITS; the test NOT TESTABLE as written; not to be run now, because neither outcome changes what version 2 does for the wall flows. Corrections are in the text; section 7 lists them.
 **Numbers:** `validation/turbmom_v2_triads_numbers.py` / `.log` (arithmetic on inputs, committed logs and data already read).
 **R** = 2 Omega/S. **Slow term** = slow pressure-strain. Axes: 1 stream, 2 gradient, 3 span.
 
@@ -8,8 +9,8 @@
 1. **The route is not dead on paper for uniform shear.** It is the first one in this line whose slow term is not tied to the stress, needs no new constant and responds to rotation.
 2. **It is not a version-2 rule for the 1-D flows.** With walls it becomes the benched LRA-T problem. A pass would give a tool for making slow-term data, not a rule.
 3. **The pattern 1.7, 0.26, 0.35, 0.24 is a poor test.** Allowing for the energy of each run removes much of it. The test must use the components, above all their signs at R = -1.
-4. **The published one-constant models, unchanged, are not a fair test:** they keep too few directions and leave rotation out of the triad's memory. This repository already has a code that keeps all directions (`fp29`).
-5. **Cheapest decisive test:** one history integral per state, about 2 hours on 4 cores. My odds that it passes: 35%.
+4. **The published one-constant models, unchanged, are not a fair test:** they leave rotation out of the triad's memory. This repository already has a code that keeps all directions (`fp29`).
+5. **The test proposed in section 4 is withdrawn.** Its deciding line can be met by a simple return term, and its gate has two faults (end of section 4).
 
 ## 1. What is exact
 
@@ -21,8 +22,8 @@
 | X2 | The sum over k of T + T^H **is** the slow term. (The sum of the advection part is zero in homogeneous turbulence) | no separate model of the slow term is possible or needed |
 | X3 | Each triad conserves energy; the slow term has no trace | no constant to set |
 | X4 | dS/dt = [L(k) + L(p) + L(q) - nu(k^2 + p^2 + q^2)] S + (products Q Q) + K, with K the fourth cumulant | **shear and rotation act on all three legs of the triad by the same known operator.** Only K is unknown |
-| X5 | S = 0 for a Gaussian field, whatever its stress | the slow term is **not** a function of the stress, nor of Q at one instant. It is a functional of the **history** of Q |
-| X6 | Omega is in L only | rotation reaches the slow term in two ways: through Q, and through the memory of S |
+| X5 | S = 0 for a Gaussian field, whatever its stress | the slow term is **not** a function of the stress, nor of Q at one instant. That it is a functional of the **history of Q** holds only once T1 is assumed; exactly, the fourth cumulant is unknown too |
+| X6 | Omega is in L only | given T1, rotation reaches the slow term in two ways: through Q, and through the memory of S. Exactly, also through K |
 | X7 | For stream-invariant eddies the squared growth rate is -R(1 + R) S^2 (k_3/k)^2 | R = -1/2 grows at up to 0.50 S; R = -3/2 and 1/2 turn at 0.87 S; R = 0 and -1 do neither |
 
 **With K dropped or replaced by damping, S follows without further choice:**
@@ -38,6 +39,11 @@ where G is the exact linear propagator of one leg, times its damping. **This ans
 | T1 | K is replaced by a damping, one rate per leg (quasi-normal with eddy damping) | strongly non-Gaussian streaks |
 | T2 | the rate is nu k^2 + A (integral of p^2 E from 0 to k)^(1/2), blind to direction, shear and rotation | any strong anisotropy |
 | T3 | the start field is Gaussian, or has the triple products of decaying isotropic turbulence | the first few shear times |
+| T4 | correlation and response share one propagator (Q(t,s) = G(t,s) Q(s)) | the A2' failure of LRA-T |
+| T5 | the damping is one number per leg, added over the three legs | anisotropic memory; about 30% in LRA-T |
+| T6 | the constant, set at high Reynolds number, holds at Re_lambda 32 | the runs compared here |
+| T7 | *stage A only:* the stresses follow linear theory | R = 0 |
+| T8 | *stage A only:* the start spectrum is the paper's fitted form | the size of the slow term |
 
 **Constant:** A alone, from the Kolmogorov constant of isotropic turbulence. Published choice 0.36; `fp28` gives 0.49 for the Lagrangian value.
 
@@ -57,10 +63,10 @@ where G is the exact linear propagator of one leg, times its damping. **This ans
 
 Page-level reading of the first five: `first_principles/lineD_theory/agent_report_prior_art_B_cambon_edqnm.md`. EDQNM2 is known only through later papers. HAL refused automated download today, so nothing was re-read. Novelty N0 for homogeneous flow (prior-art check).
 
-**What the published growth miss says.** b12 and growth fall towards the data as more directions are kept: 0.215, 0.18, 0.158. This points at the cut in directions, not at the triad sum. So Weinstock's extra term may be repairing the cut. *Suggestive only:* `fp29` ran at S k/eps near 5, not 10,
-with A = 0.49, was scored FAIL as frozen (its self-check on 32 points failed), and its b33 error with the larger box is still +76%.
+**What the published growth miss says.** b12 and growth fall towards the data as more directions are kept: 0.215, 0.18, 0.158. **This does not show that the cut is at fault:** `fp29` also differs in shear number (near 5, not 10), constant (0.49), Reynolds number
+and box, was scored FAIL as frozen, and its b33 is still 76% off.
 
-**Is a published model, unchanged, a fair test at the five rotation rates? No.** If it failed, the cut in directions or the missing memory would explain it, and nothing would be learned about triads.
+**Is a published model, unchanged, a fair test at the five rotation rates? No.** If it failed, the missing memory could explain it, and nothing would be learned about triads.
 
 ### Our own closed attempts: what carries over
 
@@ -90,7 +96,7 @@ Slow term in units of S k, over its value at R = 0, means of both runs, St 6:
 
 A model without rotation in its memory would thus give part of the pattern through Q alone. **The pattern cannot be the pass line.**
 
-## 4. The cheapest decisive test (proposed; nothing run)
+## 4. The test that was proposed (withdrawn; nothing run)
 
 **Question:** does the triad sum, with a constant from isotropic turbulence only, give the slow term's **components** in rotating shear?
 
@@ -117,13 +123,13 @@ A model without rotation in its memory would thus give part of the pattern throu
 **Pass lines** (St 4 decides; St 6 is reported for the states that pass the gate)
 - **P1, size:** at R = 0 and -1/2 the error, as a tensor norm, is at most 35% of the measured slow term.
 - **P2, weakness:** at R = -1, -3/2 and 1/2 the slow term's norm is at most 0.6 of the model's own value at R = 0.
-- **P3, direction at R = -1:** the 11 part is positive, the 33 part negative, and the 12 part at most 0.02 in size. No rescaling by energy or by a rate can produce this.
+- **P3, direction at R = -1:** the 11 part is positive, the 33 part negative, and the 12 part at most 0.02 in size. *(False, see below: first version said that no rescaling by a rate could produce this.)*
 
 **What each outcome means**
 
 | Outcome | Meaning |
 |---|---|
-| V1 fails P1 or P3 for both values of A | T1 with T2 cannot give the slow term even where nonlinearity is weak. **The triad route is closed,** in this form and with it LRA-T's hope of a simple damping |
+| V1 fails P1 or P3 for both values of A | T1 with T2 cannot give the slow term even where nonlinearity is weak. The first version said "the triad route is closed". Too strong: any of T3 to T8 could be the cause |
 | V1 passes, V0 fails | the memory must carry shear and rotation; every rule with a scalar memory lacks this |
 | both pass | triads suffice; rotation in the memory is not shown to be needed |
 | V1 fails P2 only | undecided: damping blind to rotation (T2) is the suspect |
@@ -146,6 +152,11 @@ These are judgement, not calculation. The lower V1 values at R = -3/2 and 1/2 co
 
 **Stage B, only after a pass:** the closed run, stresses and slow term together, to St 6. About 2 to 3 hours per case on 48^3, so 10 cases on five machines take 4 to 7 hours. Gate there: energy never negative (the A2' failure).
 
+**Why it could not decide (judge; the first point checked by hand):**
+1. **P3 is not decisive.** A plain return term, -b at half the plain-shear rate, gives +0.03, +0.014, -0.02, -0.007 for 11, 12, 22, 33 at R = -1, St 4. That meets all of P3, and P2 there.
+2. **The start spectrum sets the size of the slow term, and the gate can't see it.** The gate looks at b only.
+3. **The gate itself is likely to fail at R = 0,** which it needs.
+
 ## 5. What a pass would and would not buy
 - **Would:** slow term, dissipation tensor and their split by direction and size in uniform shear at S k/eps 3 to 6 without a wall. That is the missing evidence for R6 and R7 in our range, and today it hangs on a closed paper. It would be model output, so a guide for thought, not data.
 - **Would not:** a rule for channels, pipes or curved walls. T2 has no form next to a wall, the cost there is that of LRA-T, and the A2' failure stays open.
@@ -155,3 +166,6 @@ These are judgement, not calculation. The lower V1 values at R = -3/2 and 1/2 co
 - EDQNM2 (Cambon & Jacquin 1989), Weinstock 2013, Bertoglio & Jeandel 1987 and Parpais & Bertoglio 1996 have not been read.
 - T3: Brethouwer's start field comes from decaying turbulence, so it has triple products. Stage A should be run with both start options. If P1 or P3 depends on that choice: undecided.
 - How well linear theory gives the stresses is the paper's statement; the gate tests it.
+
+## 7. Changes after the ruling
+"Functional of the history of Q" and X6 made conditional on T1; T4 to T8 added; the reading of the published growth miss withdrawn; the fair-test conclusion rests on the memory alone; P3's claim corrected; "route closed" withdrawn; the three deciding faults recorded.

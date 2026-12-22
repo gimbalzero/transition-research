@@ -47,10 +47,30 @@
 - **Supersonic walls, 7 rows:** each route needs an extra assumption on density and pressure.
 - **All free-shear rows with one set:** published stress models miss at least one jet.
 
+## Ranked by what our own flows need
+
+| Flow (rows) | What is known to be missing | Route that addresses it |
+|---|---|---|
+| **Moving walls:** Couette (6), Couette-Poiseuille (18) | Couette: stress carried by rolls, or something that acts like it; published stress model -5%, all of it built in the core. Couette-Poiseuille: nothing examined on record | **C, C'** |
+| **Rotating channel** (12) | stable wall: friction -31% and -41%. Near that wall production and Coriolis nearly cancel, so a small error in the pressure term decides. Which term is wrong: **the data can't say** (S-TERM2). Unstable wall: -6%, +5% | stable: **B, as a guess.** Unstable: C |
+| **Curved channel** (10) | concave: -3 to -8%, rolls suspected. Convex: +8% when mild, -11 to -24% when strong, so one stronger or weaker factor can't repair it | concave: C, C'. Convex: B, as a guess |
+| **Rotating pipe** (5) | pressure must cancel the Coriolis source of u_theta u_z *and* raise the loss of u_r u_z | **B** |
+
+(Errors are of the published elliptic-blending model in our solver, off the rows, screen-grade. S k/eps was not checked flow by flow.)
+
+| Rank | Route | Reach | Why here |
+|---|---|---|---|
+| **1** | **B** | pipe shown; stable and convex walls guessed: 5 rows, at most 16 | the only gap with an exact reason, a measured size and held data. Missing: an expression |
+| **2** | **C or C'** | 24 moving-wall rows, plus the concave and unstable sides: at most 35 | the widest reach, but blocked: the full form fails in a plain pipe, the cheap form has no source of rolls that spares the channel |
+| **3** | **A** | the frame that B or C' would be built into | repairs none of these flows alone. Needed only once B or C' has something to put in |
+| **4** | **D** | none of these flows named | nothing on record ties their misses to the slow term's history |
+
+**No route covers all four. B and C' together would be needed, in A's frame,** and each has odds of 10 to 15% for its first step. That is why the total is about 2%.
+
 ## What I would do next, in order
-1. **Wait for the yardstick and S-RENEW.** They decide whether A is worth building and whether a loss rate can still matter.
-2. **If a derivation is wanted now: B.** It has the clearest gap, held data and an exact starting point, and a failure costs hours. The missing thing is an expression, not a run.
-3. **C only after** someone can say on paper what sets the forcing across the layer in a plain pipe.
-4. **If 1 to 3 yield nothing,** report the class limit: which 1-D rows a one-point rule with constants from smooth flows cannot reach, and why. That would be a result, and today I think it the likeliest one.
+1. **Wait for the yardstick and S-RENEW.** If the yardstick misses the same rows with the same sign, A alone is not worth building.
+2. **Derive for B:** one rapid-pressure expression that gives both pipe numbers. Test it first on the held pipe data, then on the convex wall, before any solver.
+3. **C' only after** a source of rolls is found on paper that is large in Couette flow and small in the channel.
+4. **If these yield nothing,** report the class limit: which 1-D rows a one-point rule with constants from smooth flows cannot reach, and why. Today I think this the likeliest result.
 
 **Seen while writing:** screen results named above; published model errors in the prior-art report, the rotating channel at Re_b 31600 included (a benchmark flow). Used only to describe published models.
