@@ -160,5 +160,11 @@ Run time on one core of this machine, one case, one model, both starts, `run_cas
 | curved channel (5 cases, 2 rows each) | about 40 s | under 10 s |
 
 `turbmom.b1d_rc.run_case(case, rows, model)` returns what `b1d_rows_map.run_case` does, for F3 rows and models `sa`
-and `sst` (`with b1d_rc.corrected():` around `b1d.records` also works). There is no k-omega column. This page's author
-ran no row; `tools/b1d_run_rows.py` does not know these columns.
+and `sst` (`with b1d_rc.corrected():` around `b1d.records` also works). There is no k-omega column. No row has been solved.
+
+The runner for the columns is `tools/b1d_rc_rows.py` (`plan`, `start`, `shard`, `part`; models `sa_rc`, `sst_rc`).
+Without `--run-rows` it solves off-row stand-ins. With it, the F3 rows, and only with the permission of the launch: the
+lock and the frozen-row recognition are imported from `tools/b1d_run_rows.py`, and the permission must name `sa_rc` /
+`sst_rc`, so one given for the scored run does not open these. Records go to `side_records/` in their own format with
+their own run list (`rc_runs.jsonl`); the adapter refuses them. `--flows` leaves a flow out ("not run"); no grid or
+tolerance can be changed. Tests: `tests/test_b1d_rc_rows.py`.
