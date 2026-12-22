@@ -25,7 +25,8 @@ import b1d_score as S  # noqa: E402  (frozen; imported, never edited)
 RECORD_FORMAT = "b1d-record-1"
 # Optional row-record fields the frozen scorer has no place for.  They are printed beside the answers, never put in them.
 BESIDE_KEYS = ("finer_grids",        # {solve: [per start {start, grids, values (None: failed), labels}]}
-               "gap_mean")           # curved channel: the value with the plain gap mean as u_b
+               "gap_mean",           # curved channel: the value with the plain gap mean as u_b
+               "gap_mean_failed")    # ... or why that solve failed
 SOURCES = {"wall": ("src/turbmom/b1d.py", "src/turbmom/b1d_rows_map.py"),          # hashed into every record
            "free": ("src/turbmom/b1d_free.py", "src/turbmom/b1d.py")}
 MODELS = {"sa": dict(column="S-A", key="S-A", wilcox=False),
@@ -356,8 +357,12 @@ def finer_notes(records):
                     labels = "; ".join(f["labels"])
                     lines.append(f"- {rid} [{model}] {name} start {f['start']}: {values}"
                                  + (f"  LABEL: {labels}" if labels else ""))
+                    lines += [f"  - failed: {why}" for why in f.get("failures", [])]
             if "gap_mean" in r:
                 lines.append(f"- {rid} [{model}] with the plain gap mean as u_b (not scored): {r['gap_mean']:.8g}")
+            if "gap_mean_failed" in r:
+                lines.append(f"- {rid} [{model}] the solve with the plain gap mean as u_b FAILED: "
+                             f"{r['gap_mean_failed']}")
         except (AttributeError, KeyError, TypeError, ValueError) as e:
             raise AdapterError(f"{rid} [{model}]: malformed beside-score field ({type(e).__name__}: {e})") from None
     return "".join(x + "\n" for x in ["Grid values and labels (SPEC section 4):", *lines]) if lines else ""
@@ -518,17 +523,14 @@ def main(argv=None):
         records = read_records(args.records, args.model, rows,
                                {"wall": args.wall_root, "free": args.free_root, V1: args.v1_root})
         logs = read_logs(args.wall_root, args.free_root) if set(args.model) & set(MODELS) else {}
-        beside = None
         if V1 in args.model:
             logs[V1] = read_v1_log(args.v1_root)
-            beside = beside_text(Path(args.v1_root) / V1_BESIDE)
-        notes = finer_notes(records)
-        if notes:
-            beside = (beside or "") + notes
         doc = build(records, args.model, rows, logs)
-        if beside is not None:
+        if V1 in args.model:                                  # its column, split as SPEC section 9 asks
             tables = S.build(json.loads(json.dumps(doc)), rows)
             beside = beside_text(Path(args.v1_root) / V1_BESIDE, tables) + finer_notes(records)
+        else:                                                 # reference models only: what their records carry
+            beside = finer_notes(records) or None
     except AdapterError as e:
         print(f"refused: {e}", file=sys.stderr)
         return 2

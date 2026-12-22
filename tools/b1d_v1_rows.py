@@ -129,6 +129,7 @@ def solve_part(case, ids, rows):
     for q, rid in wanted.items():
         out[rid]["solves"] = dict(main=got[q])
         out[rid]["finer_grids"] = dict(main=beside[q]["finer_grids"])
-        if "gap_mean" in beside[q]:
-            out[rid]["gap_mean"] = beside[q]["gap_mean"]
+        for key in ("gap_mean", "gap_mean_failed"):
+            if key in beside[q]:
+                out[rid][key] = beside[q][key]
     return out

@@ -2,7 +2,7 @@
 """Is the version 1 solver (src/turbmom/b1d_v1.py) right?  SPEC section 8, on cases that are not benchmark rows.
 
   A. laminar (or prescribed-viscosity) exact solutions, within 0.01 %; the mixing layer has no closed form and is
-     compared with a NUMERICAL reference, for the judge to accept or not
+     compared with a NUMERICAL reference (accepted by the judge as such)
   B. manufactured solutions of the rule's equations, with the observed order of accuracy
   C. both starts, steps 2 and 3, and the records as the frozen scorer reads them
   D. the independent second code (validation/turbmom_b1d_v1_second.py, written without reading the first)

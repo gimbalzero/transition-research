@@ -41,11 +41,39 @@ FREE_SIDE = ("Result 50 amendment 3 records other self-consistent solutions, rea
 
 
 class NoSolution(RuntimeError):
-    """the inputs have no solution on this grid (recorded as "unconverged" with the reason)."""
+    """a named numerical failure on one grid: the inputs have no solution there, or the search for it failed.  These
+    (and numpy's LinAlgError) are recorded as "unconverged" with the reason; any other error stops the run."""
+
+
+class BracketFailure(NoSolution):
+    """a bracket does not hold a sign change."""
+
+
+class IterationFailure(NoSolution):
+    """an iteration ended without converging."""
+
+
+class SingularSystem(NoSolution):
+    """the linear system of a Newton step cannot be factorised."""
 
 
 class NotRun(RuntimeError):
     """the flow is held back."""
+
+
+def bracket_root(f, a, b, **kw):
+    """scipy's brentq with its two failures raised as ours.  An error inside f is not caught."""
+    fa, fb = f(a), f(b)
+    if fa == 0:
+        return float(a)
+    if fb == 0:
+        return float(b)
+    if not fa * fb < 0:
+        raise BracketFailure(f"no sign change between {a:.6g} and {b:.6g}")
+    x, result = brentq(f, a, b, full_output=True, disp=False, **kw)
+    if not result.converged:
+        raise IterationFailure(f"the bracketed search did not converge between {a:.6g} and {b:.6g}")
+    return x
 
 
 # ------------------------------------------------------------------------------------------------ the rule (section 1)
@@ -72,7 +100,7 @@ class Grid:
 
     def __init__(self, n, first):
         a = min(first / END_POWER, 0.999)
-        b = brentq(lambda b: 2 * b / math.sinh(2 * b) - a, 1e-4, 300)
+        b = bracket_root(lambda b: 2 * b / math.sinh(2 * b) - a, 1e-4, 300)
         xi = np.linspace(0.0, 1.0, n + 1)
         rest = np.tanh(b * (1 - xi)) / math.tanh(b)                    # 1 - w
         dw = b / math.tanh(b) / np.cosh(b * (1 - xi)) ** 2
@@ -145,7 +173,7 @@ def _bracket(res, a, fa, b, fb, tol, roots, jumps, depth=0):
                 raise _Undefined(x)
             return f
         try:
-            x = brentq(guarded, a, b, xtol=1e-16, rtol=max(tol, 9e-16), maxiter=200)
+            x = bracket_root(guarded, a, b, xtol=1e-16, rtol=max(tol, 9e-16), maxiter=200)
         except _Undefined as gap:
             hole = gap.args[0]
         else:
@@ -316,7 +344,7 @@ def _cp_flowrate(case, n, start, tol, source, utau):
         f_lo, f_hi = rise(lo), rise(hi)
         if not f_lo < 0 < f_hi:
             return None
-        t1 = brentq(rise, lo, hi, xtol=1e-16, rtol=max(tol * 1e-3, 9e-16), maxiter=200)
+        t1 = bracket_root(rise, lo, hi, xtol=1e-16, rtol=max(tol * 1e-3, 9e-16), maxiter=200)
         return t1 if abs(rise(t1)) <= 1e-6 else None
 
     def outer(G):
@@ -462,7 +490,7 @@ def sink(K, utau, delta_eta, X, n, start=1, tol=1e-8, laminar=False, source=None
     the total stress (1+n) f'.  Returns (eta, f, T, n_t).  utau, delta_eta: the start's friction velocity (units of
     U_e) and layer thickness (in eta).  source: (s_f, s_T) added to the two equations (manufactured solutions)."""
     a = min(60.0 / (utau * X), 0.999)
-    b = brentq(lambda b: 2 * b / math.sinh(2 * b) - a, 1e-4, 300)
+    b = bracket_root(lambda b: 2 * b / math.sinh(2 * b) - a, 1e-4, 300)
     xi = np.linspace(0.0, 1.0, n + 1)
     eta = X * (1 - np.tanh(b * (1 - xi)) / math.tanh(b))
     h = np.diff(eta)
@@ -528,7 +556,12 @@ def sink(K, utau, delta_eta, X, n, start=1, tol=1e-8, laminar=False, source=None
         r, nt, e99, de = residual(f, T, frozen)
         norm = float(np.linalg.norm(r))
         for _ in range(maxit):
-            step = splu(jacobian(f, T, frozen, e99, de)).solve(-r)
+            matrix = jacobian(f, T, frozen, e99, de)
+            try:
+                lu = splu(matrix)
+            except RuntimeError as e:                     # SuperLU: "Factor is exactly singular"
+                raise SingularSystem(str(e)) from None
+            step = lu.solve(-r)
             lam = 1.0
             while True:
                 f1, T1 = f + lam * step[:m], T + lam * step[m:]
@@ -648,7 +681,7 @@ def one_percent(nodes):
         return (g[j - 1] * (2 * u3 - 3 * u2 + 1) + h * dg[j - 1] * (u3 - 2 * u2 + u)
                 + g[j] * (-2 * u3 + 3 * u2) + h * slope * (u3 - u2) - 0.1)
 
-    u = brentq(cubic, 0.0, 1.0, xtol=1e-15)
+    u = bracket_root(cubic, 0.0, 1.0, xtol=1e-15)
     return float((t[j - 1] + u * h) ** 2)
 
 
@@ -662,7 +695,7 @@ def jet_eigen(kind, xe, n, xmax, tol, visc=None, amp=0.0):
             raise NoSolution("no spreading rate gives f(1) = 1/2")
     while at1(lo) < 0:
         lo /= 4
-    return brentq(at1, lo, hi, xtol=1e-15, rtol=max(tol * 1e-3, 9e-16), maxiter=200)
+    return bracket_root(at1, lo, hi, xtol=1e-15, rtol=max(tol * 1e-3, 9e-16), maxiter=200)
 
 
 def jet(kind, n, start=1, tol=1e-8, domain=1.0, amp=0.0):
@@ -686,7 +719,7 @@ def jet(kind, n, start=1, tol=1e-8, domain=1.0, amp=0.0):
                 I += h * (f * x if kind == "round_jet" else f)
                 F.append(f)
             return xi, np.array(F)
-        S = brentq(lambda S: np.interp(1.0, *shoot(S)) - 0.5, 1e-6, 1e4)
+        S = bracket_root(lambda S: np.interp(1.0, *shoot(S)) - 0.5, 1e-6, 1e4)
         xi, f = shoot(S)
         return S, float(np.interp(0.01, f[::-1], xi[::-1]))
 
@@ -846,25 +879,27 @@ FREE = ("plane_jet", "round_jet", "plane_wake", "round_wake", "mixing_layer")
 
 
 def attempt(case, n, start, tol, domain=1.0):
-    """(outputs, nu_t ratio, None), or (None, None, why) if the solve on this grid failed for any reason.  A held-back
-    flow is not a failure: it is refused."""
+    """(outputs, nu_t ratio, None), or (None, None, why) after a named numerical failure on this grid.  Anything else
+    (a programming error, a held-back flow) is raised."""
     try:
         return (*solve(case, n, start, tol, domain=domain), None)
-    except NotRun:
-        raise
-    except (ArithmeticError, ValueError, RuntimeError, np.linalg.LinAlgError) as e:
+    except (NoSolution, np.linalg.LinAlgError) as e:
         return None, None, f"{type(e).__name__}: {e}"
 
 
-def finer_grids(levels, done, quantities, limits, case, start, tol, fine):
+def finer_grids(levels, done, quantities, limits, case, start, tol, fine, failures):
     """SPEC section 4: after an accepted pair solve on to at least `fine` intervals, whatever the pair says.  Returns
     {quantity: dict(start, grids, values (None: that grid failed), labels)}.  A label compares a later grid with the
-    accepted (scored) value and never changes a status."""
+    accepted (scored) value and never changes a status.  failures: {n: why} of every grid that failed, kept in the
+    record."""
     if done:
         n = levels[-1][0]
         while n < fine:
             n *= 2
-            levels.append((n, *attempt(case, n, start, tol)[:2]))
+            out_n, nt, why = attempt(case, n, start, tol)
+            levels.append((n, out_n, nt))
+            if why:
+                failures[n] = why
     out = {}
     for q in quantities:
         labels = []
@@ -877,6 +912,8 @@ def finer_grids(levels, done, quantities, limits, case, start, tol, fine):
                 labels.append(MOVED)
         out[q] = dict(start=start, grids=[lv[0] for lv in levels],
                       values=[None if lv[1] is None else lv[1][q] for lv in levels], labels=labels)
+        if failures:
+            out[q]["failures"] = [f"{k} intervals: {v}" for k, v in sorted(failures.items())]
     return out
 
 
@@ -886,12 +923,12 @@ def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0, 
     f = case["flow"]
     free, is_sink = f in FREE, f == "sink"
     base = dict(start=start, iteration_converged=True, tol=tol, tol_tight=tol / 10)
-    levels, done, notes, n = [], {}, [], n0
+    levels, done, failures, n = [], {}, {}, n0
     while n <= nmax:
         out_n, nt, why = attempt(case, n, start, tol)
         levels.append((n, out_n, nt))
         if why:
-            notes.append(f"{n} intervals: {why}")
+            failures[n] = why
         if len(levels) > 1 and levels[-1][1] and levels[-2][1]:
             a, b = levels[-2], levels[-1]
             for q in quantities:
@@ -901,7 +938,8 @@ def _start_record(case, start, quantities, limits, nmax=N_MAX, tol=1e-8, n0=N0, 
             break
         n *= 2
     pairs_levels = list(levels)                                  # the levels of steps 2 and 3; finer ones only print
-    finer = finer_grids(levels, done, quantities, limits, case, start, tol, fine)
+    notes = [f"{k} intervals: {v}" for k, v in failures.items()]        # of steps 2 and 3 only
+    finer = finer_grids(levels, done, quantities, limits, case, start, tol, fine, failures)
     levels = pairs_levels
     out, tight = {}, {}
     for q in quantities:
@@ -960,9 +998,14 @@ def records(case, quantities, limits, beside=None, **kw):
     if beside is not None:
         for q in quantities:
             beside[q] = dict(finer_grids=[fa[q], fb[q]])
-            if case["flow"] == "curved_channel" and "grids" in a[q]:
+            if case["flow"] == "curved_channel":
+                if "grids" not in a[q]:
+                    beside[q]["gap_mean_failed"] = "start 1 has no grid to solve it on"
+                    continue
                 out, _, why = attempt(dict(case, bulk="gap"), a[q]["grids"][1], 1, kw.get("tol", 1e-8))
-                if not why:
+                if why:
+                    beside[q]["gap_mean_failed"] = why
+                else:
                     beside[q]["gap_mean"] = out[q]
     return {q: {"starts": [a[q], b[q]]} for q in quantities}
 

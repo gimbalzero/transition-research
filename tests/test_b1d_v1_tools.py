@@ -171,3 +171,26 @@ def test_finer_grid_labels_are_printed_beside_and_never_reach_the_answers(tmp_pa
     beside = (tmp_path / "answers.json.beside.md").read_text()
     assert f"{rid} [v1] main start 1: 200 1, 400 1, 800 failed  LABEL: finer grid failed" in beside
     assert "plain gap mean as u_b (not scored): 2.5" in beside
+
+
+def test_reference_models_with_finer_grids_print_beside_and_need_no_version_1(tmp_path, capsys):
+    """N1 of the difference check: a reference-only document must be written when its records carry these fields."""
+    (tmp_path / "plain").mkdir()
+    plain_root, plain = T.make(tmp_path / "plain", models=("sa",))
+    assert T.run(tmp_path / "plain", plain_root, plain)[0] == 0
+    root, out = T.make(tmp_path, models=("sa",))
+    path = sorted(out.glob("*.json"))[0]
+    doc = json.loads(path.read_text())
+    rid, row = next(iter(doc["rows"].items()))
+    row["finer_grids"] = {"main": [dict(start=1, grids=[200, 400], values=[1.0, 1.5], labels=["moved"],
+                                        failures=["400 intervals: invented"])]}
+    row["gap_mean"] = 2.5
+    path.write_text(json.dumps(doc))
+    code, ans = T.run(tmp_path, root, out)
+    assert code == 0
+    assert ans.read_bytes() == (tmp_path / "plain" / "answers.json").read_bytes()
+    beside = (tmp_path / "answers.json.beside.md").read_text()
+    assert f"{rid} [sa] main start 1: 200 1, 400 1.5  LABEL: moved" in beside
+    assert "failed: 400 intervals: invented" in beside and "(not scored): 2.5" in beside
+    assert "version 1" not in beside
+    assert not (tmp_path / "plain" / "answers.json.beside.md").exists()

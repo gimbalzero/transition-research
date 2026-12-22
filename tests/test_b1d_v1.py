@@ -107,3 +107,40 @@ def test_the_curved_channel_scores_the_r_weighted_mean_and_prints_the_gap_mean()
     gap = V.solve(dict(case, bulk="gap"), got["Cf_convex"]["starts"][0]["grids"][1])[0]["Cf_convex"]
     assert beside["Cf_convex"]["gap_mean"] == pytest.approx(gap, rel=1e-12)
     assert abs(gap / scored - 1) > 1e-3
+
+
+def test_a_programming_error_stops_the_run_and_a_numerical_failure_does_not(monkeypatch):
+    case = dict(CASES["channel"], utau=0.05)
+    monkeypatch.setattr(V, "shear", lambda tau, mu, rho_l2: np.zeros(3) + np.zeros(4))      # a shape mismatch
+    with pytest.raises(ValueError, match="broadcast"):
+        V.records(case, ["Ub_plus"], {"Ub_plus": lambda v: 1e-3 * v})
+    with pytest.raises(ValueError):
+        V.records(dict(case, flow="chanel"), ["Ub_plus"], {"Ub_plus": lambda v: 1e-3 * v})
+
+
+@pytest.mark.parametrize("failure", [V.BracketFailure, V.IterationFailure, V.SingularSystem, np.linalg.LinAlgError])
+def test_named_numerical_failures_are_recorded_with_their_reason(monkeypatch, failure):
+    def fake(case, n, start=1, tol=1e-8, source=None, domain=1.0):
+        if n in (200, 1600):                                   # one grid of steps 2 and 3, one finer one
+            raise failure(f"invented at {n}")
+        return {"Ub_plus": 1.0}, 50.0
+
+    monkeypatch.setattr(V, "solve", fake)
+    beside = {}
+    got = V.records({"flow": "channel"}, ["Ub_plus"], {"Ub_plus": lambda v: 1e-3}, beside=beside)
+    assert got["Ub_plus"]["starts"][0]["grids"] == [400, 800]
+    finer = beside["Ub_plus"]["finer_grids"][0]
+    assert finer["labels"] == [V.FAILED]
+    assert [x.split(":")[0] for x in finer["failures"]] == ["200 intervals", "1600 intervals"]
+
+
+def test_a_failed_gap_mean_solve_is_said(monkeypatch):
+    def fake(case, n, start=1, tol=1e-8, source=None, domain=1.0):
+        if case.get("bulk") == "gap":
+            raise V.NoSolution("invented")
+        return {"Cf_convex": 1.0}, 50.0
+
+    monkeypatch.setattr(V, "solve", fake)
+    beside = {}
+    V.records({"flow": "curved_channel"}, ["Cf_convex"], {"Cf_convex": lambda v: 1e-3}, beside=beside)
+    assert "invented" in beside["Cf_convex"]["gap_mean_failed"] and "gap_mean" not in beside["Cf_convex"]

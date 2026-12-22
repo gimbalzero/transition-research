@@ -64,7 +64,7 @@ names when these were chosen.
 | D, second code | every quantity within 0.1%; largest difference 5e-5 (mixing layer) |
 | E, root search next to the no-solution band; mixing at r = 0.02, 0.8 | pass |
 
-**Mixing layer, SPEC section 8 item 1 (for the judge to accept or not).** With a constant viscosity the similarity
+**Mixing layer, SPEC section 8 item 1 (accepted by the judge as a numerical reference).** With a constant viscosity the similarity
 equation −F f′ = ν f″ has no closed form. The reference is numerical: r = 0.3, ν = 4·10⁻⁴ on [−0.2, 0.2], shot
 outwards from η = 0 with scipy's DOP853 at relative tolerances 10⁻¹² and 3·10⁻¹⁴ (S differs by 1e-13 between them).
 The solver integrates with its own fixed-step RK4 from the lower end and differs by 8.6e-7. It tests the integrator,
@@ -114,8 +114,10 @@ answer agrees with the first code's, written without those lines in that search,
   bisection, the points are fixed, and check E covers both sides of the band with four starts and three grids.
 - **Free-shear domain:** the record's doubled-domain value is equal by construction (l = 0 and U = the stream value
   beyond the edges). It is **not a test** and is not claimed as one.
-- A solve that fails for any reason goes on to the next grid; a failed tighter-tolerance or doubled-domain solve makes
-  that start "unconverged".
+- A **named numerical failure** (`NoSolution` and its kinds: bracket, iteration, singular system; or numpy's
+  `LinAlgError`) goes on to the next grid, and its reason is kept in the record (`finer_grids ... failures`); a failed
+  tighter-tolerance or doubled-domain solve makes that start "unconverged". Every other error stops the run. A failed
+  gap-mean solve is recorded and printed (`gap_mean_failed`).
 - In the manufactured one-wall cases the added stress creates further roots; check B searches only around its own.
 
 ## Adapter and runner
