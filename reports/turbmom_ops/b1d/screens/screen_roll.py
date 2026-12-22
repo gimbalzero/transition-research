@@ -11,6 +11,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_rsm_screen as scr  # noqa: E402
 
 
+POINTS = (130, 200, 280)      # first run: 100, 130 with the expanded operator (screen_roll_output_first.txt)
+
+
 def cheb(n):
     x = np.cos(np.pi * np.arange(n + 1) / n)
     c = np.r_[2, np.ones(n - 1), 2] * (-1.0) ** np.arange(n + 1)
@@ -20,13 +23,13 @@ def cheb(n):
     return (x[::-1] + 1) / 2, 2 * D[::-1, ::-1]
 
 
-def mode(D, nu, d1, d2, turn, shear, k):
+def mode(D, nu, turn, shear, k):
     """Least stable roll: lambda, v, u. turn = 2U/r, shear = dU/dr + U/r."""
     n = len(nu)
     eye = np.eye(n)
     D2 = D @ D
-    op = np.diag(nu) @ (D2 - k * k * eye) @ (D2 - k * k * eye)
-    op = op + np.diag(2 * d1) @ (D2 @ D - k * k * D) + np.diag(d2) @ (D2 + k * k * eye)
+    # the plan's operator, regrouped so that nu is never differentiated on its own (its slope has a kink)
+    op = (D2 + k * k * eye) @ np.diag(nu) @ (D2 + k * k * eye) - 4 * k * k * D @ np.diag(nu) @ D
     au = D @ np.diag(nu) @ D - k * k * np.diag(nu)
     au[0], au[-1] = eye[0], eye[-1]
     rhs = np.diag(shear).astype(float)
@@ -76,12 +79,12 @@ def wall_change(D, r, nub, s):
     return a + b / r[0] ** 2, a + b / r[-1] ** 2
 
 
-for n in (100, 130):
+for n in POINTS:
     y, D = cheb(n)
     one = np.ones(n + 1)
-    lam, k, *_ = least(D, one, 0 * one, 0 * one, one, -one)
+    lam, k, *_ = least(D, one, one, -one)
     print("control: constant viscosity, points %d: %.1f at k %.2f (exact 1707.8 at 3.12)" % (n, lam, k))
-    print("control: no coupling, points %d: %s" % (n, least(D, one, 0 * one, 0 * one, 0 * one, -one)[0]))
+    print("control: no coupling, points %d: %s" % (n, least(D, one, 0 * one, -one)[0]))
 print("r_c/H  points  lambda0     k   change convex  change concave   error before (convex, concave)   convex error, concave repaired")
 for p in scr.curved_points()[:3]:
     res = scr.one_solve("curved", scr.curved_case, p, 400, 1.0, 1e-9, "area")
@@ -93,10 +96,10 @@ for p in scr.curved_points()[:3]:
     U = CubicSpline(rr, np.r_[0, q[:, 0], 0])
     V = CubicSpline(rr, np.r_[nu, nu + 0.21 * f["T"] * f["R"][:, 0, 0], nu])
     before = [res["fr"][w] / p["dns"][w] - 1 for w in ("convex", "concave")]
-    for n in (100, 130):
+    for n in POINTS:
         y, D = cheb(n)
         r = lo + y
-        lam, k, v, u = least(D, V(r), V(r, 1), V(r, 2), 2 * U(r) / r, U(r, 1) + U(r) / r)
+        lam, k, v, u = least(D, V(r), 2 * U(r) / r, U(r, 1) + U(r) / r)
         if v is None:
             print("%5g  %6d  no growing roll" % (p["rc"], n))
             continue

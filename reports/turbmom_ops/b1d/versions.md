@@ -16,7 +16,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 61.**
+**M so far: 64.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -33,6 +33,7 @@ already been touched by some version of our code (SPEC section 9).
 | 11 | 12-22 | roll equation on the straight-channel eddy viscosity, test of neutrality, S-A ([report](../ideas/inventor/2026-12-22_roll_carried_stress.md)); 3 of the 11 are a defective first script, discarded | curved channel Re_b 20000 and 40000, r_c/H 6, 10, 20, 40.5 | how far the simulated mean is from neutral | killed by its line: 0.24-0.31 at r_c/H 6 and 10 (allowed 1/3 to 3) |
 | 8 | 12-22 | the same, onset test S-B | the same cases | predicted onset against extra eddy viscosity | not killed; no case is below onset, so weak |
 | 12 | 12-22 | forced roll with finite gain, S-C (8 of the 12 post hoc) | Couette and channel formulas, Re_τ 500 and 2000 | roll flux per unit energy | about 2 when compared fairly: only the roll height ratio |
+| 3 | 12-22 | roll equation on the published stress model's own viscosity, S-ROLL ([plan](screen_roll_plan.md), [result](screen_roll.md)) | curved channel Re_b 40000, r_c/H 40.5, 20, 10 | growth; convex error once the concave wall is repaired | killed, narrowly: rolls grow but leave the convex error unchanged |
 
 ## Owed before version 1
 

@@ -38,8 +38,8 @@ gradient, which no factor tested on a mixing length gives. The published stress-
 (EB-RSM, C3) is not adopted ([screen](b1d/screen_rsm.md)): at mild rotation it responds too strongly on the calmed wall, and at mild
 curvature too weakly. Its failing term is not named. A roll equation on the straight-channel eddy viscosity is killed
 ([report](ideas/inventor/2026-12-22_roll_carried_stress.md)); the inventor argues that rotation and curvature can drive rolls by a
-linear instability and plane Couette cannot, so one such mechanism does not cover both. Untested: the same roll equation on
-the background model's own viscosity. No candidate at hand is expected to pass every row.
+linear instability and plane Couette cannot, so one such mechanism does not cover both. The same roll equation on
+the stress model's own viscosity is killed too ([screen](b1d/screen_roll.md)): rolls grow and could repair the concave wall, but do nothing for the convex one. No candidate at hand is expected to pass every row.
 
 ## Next, in order
 

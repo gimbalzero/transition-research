@@ -1,0 +1,16 @@
+control: constant viscosity, points 130: 1708.9 at k 3.05 (exact 1707.8 at 3.12)
+control: no coupling, points 130: inf
+control: constant viscosity, points 200: 1708.5 at k 3.05 (exact 1707.8 at 3.12)
+control: no coupling, points 200: inf
+control: constant viscosity, points 280: 1710.1 at k 3.22 (exact 1707.8 at 3.12)
+control: no coupling, points 280: inf
+r_c/H  points  lambda0     k   change convex  change concave   error before (convex, concave)   convex error, concave repaired
+ 40.5     130   0.3144   3.39   +0.0112 (per concave change)   amplitude sign +1   +0.081 -0.081   +0.082
+ 40.5     200   0.3144   3.39   +0.0114 (per concave change)   amplitude sign +1   +0.081 -0.081   +0.082
+ 40.5     280   0.3144   3.39   +0.0114 (per concave change)   amplitude sign +1   +0.081 -0.081   +0.082
+   20     130   0.2238   3.56   +0.0542 (per concave change)   amplitude sign +1   +0.033 -0.077   +0.038
+   20     200   0.2238   3.56   +0.0544 (per concave change)   amplitude sign +1   +0.033 -0.077   +0.038
+   20     280   0.2238   3.56   +0.0544 (per concave change)   amplitude sign +1   +0.033 -0.077   +0.038
+   10     130   0.2054   3.56   +0.0865 (per concave change)   amplitude sign +1   -0.044 -0.055   -0.040
+   10     200   0.2054   3.56   +0.0867 (per concave change)   amplitude sign +1   -0.044 -0.055   -0.040
+   10     280   0.2054   3.56   +0.0867 (per concave change)   amplitude sign +1   -0.044 -0.055   -0.040
