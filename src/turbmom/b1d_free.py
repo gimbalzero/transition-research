@@ -419,6 +419,9 @@ class Layer:
         turb = [v for v in self.names if v not in ("f", "F")]
         floor = dict(nt=edge.nt, k=edge.k, w=edge.omega)
         ends = [n - 1] + ([0] if mix else [])
+        for name in turb:                       # a new ambient level first: the jump at the edges is not a step's change
+            U[name] = U[name].copy()
+            U[name][ends] = floor[name]
         dt = 0.05
         for it in range(steps):
             old = {k: v.copy() for k, v in U.items()}, dict(g)
@@ -484,7 +487,7 @@ class Layer:
                     U[name] = v
                 g.update(old[1])
                 dt *= 0.5
-                if dt < 1e-9:
+                if dt < 1e-14:
                     return False
                 continue
             for name, v in new.items():
@@ -602,15 +605,25 @@ class FreeRun:
                 U[name] = v.copy()
             g.update(keep[1])
 
-        if not (cold and self.model in ("kw", "sst")):
+        if not cold:                          # from a start profile Newton can fall onto zero turbulence: march first
             if layer.newton(U, g, edge, tol=self.tol, cfl=1e3, maxit=200)[0]:
                 return True
             back()
         # further and more cautiously each time it is not enough (under-relaxation and a step cap stop the chatter of
         # the limiter switches; neither moves the fixed point)
+        def march(**how):
+            before = {k: v.copy() for k, v in U.items()}, dict(g)
+            try:
+                layer.march(U, g, edge, **how)
+            except RuntimeError:                  # a singular step: the stage is dropped
+                layer.frozen = None
+                for name, v in before[0].items():
+                    U[name] = v
+                g.update(before[1])
+
         for how in (dict(stop=1e-2), dict(stop=1e-7, relax=0.3), dict(stop=1e-7, dtmax=0.01),
                     dict(stop=1e-8, relax=0.5, dtmax=0.1, steps=20000)):
-            layer.march(U, g, edge, **how)                          # each stage goes on from the last march
+            march(**how)                                              # each stage goes on from the last march
             marched = {k: v.copy() for k, v in U.items()}, dict(g)
             for opts in (dict(cfl=1e3, maxit=300), dict(cfl=0.3, maxit=1500, damp=True)):
                 for name, v in marched[0].items():
@@ -634,7 +647,7 @@ class FreeRun:
         return Edge(omega=we, k=ne * we, nt=ne)
 
     def run(self):
-        L0 = 1.0 if self.flow.endswith("wake") else 0.1
+        L0 = 1.0 if FLOWS[self.flow][0] == "wake" else 0.1
         width = 6 * L0
         layer = Layer(self.flow, self.model, width, self.n)
         U, g, edge = layer.start(self.mult)
