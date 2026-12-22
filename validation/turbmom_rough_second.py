@@ -6,8 +6,11 @@ Gauss-Legendre panels graded geometrically towards each wall and towards the zer
 The fine level is then checked by integrating the velocity profiles as ODEs (DOP853), which also checks the
 integration-by-parts formulas used for the means. Only numpy and scipy are used. No benchmark row, no measured data.
 
-Order of a k_s pair (the page does not state it): (wall at y = 0, wall at 2h) in plane flows, (inner, outer) in the
-annulus.
+Order of a k_s pair (section 4 of the page): (wall at y = 0, wall at y = 2h) in plane flows, the first moving at -U_w
+in Couette flow, and (inner, outer) in the annulus.
+
+After the 16 cases, cases 1-15 are solved again with the fully rough law: xi = 1 whenever b > 0, Delta U = 0
+otherwise (no transition function).
 """
 import numpy as np
 from scipy.integrate import quad, solve_ivp
@@ -25,6 +28,8 @@ def shear(nu, length, tau):
 
 class Code:
     """One accuracy level: Gauss order, grading ratio, deepest panel and subdivisions of each graded panel."""
+
+    full = False          # True: xi = 1 whenever b > 0
 
     def __init__(self, order, ratio, depth, split):
         self.x, self.w = np.polynomial.legendre.leggauss(order)
@@ -70,6 +75,8 @@ class Code:
         if kp <= self.kp1:
             return 0.0
         b = np.log(kp) / KAPPA + self.b0 - B_S
+        if self.full:
+            return max(b, 0.0)
         xi = 1.0 if kp >= KP2 else np.sin(0.5 * np.pi * np.log(kp / self.kp1) / np.log(KP2 / self.kp1))
         return xi * b
 
@@ -302,8 +309,16 @@ def main():
     b0q = u0q - np.log(1.0e6) / KAPPA - 1.0 / (2.0 * KAPPA ** 2 * 1.0e6) + 1.0 / (16.0 * KAPPA ** 3 * 1.0e12)
     print("B0      scipy.integrate.quad %.12f" % b0q)
     print("k1+     coarse %.12f  fine %.12f" % (coarse.kp1, fine.kp1))
+    report(coarse, fine, CASES)
+    print()
+    print("Fully rough law (xi = 1 whenever b > 0), cases 1-15")
+    coarse.full = fine.full = True
+    report(coarse, fine, CASES[:15])
+
+
+def report(coarse, fine, cases):
     worst_grid = worst_ode = 0.0
-    for num, flow, args in CASES:
+    for num, flow, args in cases:
         out_c, _, _ = flow(coarse, *args)
         out_f, walls, check = flow(fine, *args)
         print("case %2d  %s %s" % (num, flow.__name__, ", ".join("%g" % a for a in args)))
