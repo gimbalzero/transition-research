@@ -74,6 +74,9 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
 1. SSG/LRR-omega part one: runs complete, page and part-two freeze checked, opened once, audited.
 2. Free shear: final logs and replays, the final wall commit, judge's gate; S-A, k-ω and SST on the five rows (k-ω may follow later), then version 1.
 3. Side columns S-A-RC and SST-VRC: audit. k-ε: runner and page checked, then run.
+   *Started early, 2026-12-22 (about 21:50 UTC), because no yardstick score can change them:* low-Reynolds damping (`claude/v2-low-re-damping`) and rough walls
+   (`claude/v2-rough-walls`), one session each, on the current Opus: both are derivations that failed or stalled before. The non-local carrier waits for the SSG/LRR-omega scores;
+   then its candidates go to separate sessions in parallel.
 4. Version 2's direction is chosen from the diagnosis and these scores; derived, judged, frozen, scored once. Separate pieces: a carrier of non-local effects
    (rotation, curvature, two walls, history), low-Reynolds damping, rough walls (D90).
 
