@@ -81,7 +81,8 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
    *Machine faults* (disk, memory, a killed process, an unreadable saved file) are never a status of the model. The solve is
    repeated with the same source and settings, and the fault and the repeat are logged. Until then the row is "not run:
    machine fault".
-   *Held.* The correction is the "newton" measure of `validation/turbmom_b1d_solver_residual.py`, with its scales. It is
+   *Held.* The correction is the "newton" measure of `validation/turbmom_b1d_solver_residual.py`, with its scales,
+   taken with central differences. It is
    taken over every converged solve of the accepted grids, their check solves and the finer grids; side solves do not count.
    A wall row above 1e-5 is **held**, whatever its status: no score is reported for its family, and it is named, with the
    correction, above the published tables. The judge gets the record without value, centre, band or error. "Accept" if, for
@@ -423,6 +424,10 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
   [runner audit](../judge/b1d_row_runner_audit.md)). The judge found the text on failing check solves open to two readings: step 2 lets a
   failed iteration go on to finer grids, step 4 ends the row. The first reading is taken for all models. The first wording (3346e16) was ruled NOT TESTABLE
   ([gate](../judge/b1d_check_solves_gate.md)); the text is now the judge's own, word for word, with "held" added to section 5. Written before any row was scored; no target, band or row changes.
+- **2026-12-22, how the correction of a held row is measured** (section 4, step 3; coordinator, same authority; before any row was scored). The judge
+  found that at an SST limiter switch the solver's one-sided differences give 1.4e-5 to 3.8e-5 where central differences give about 1.5e-7, so that a
+  correct state could be ruled "unconverged" ([report](../judge/b1d_solver_wall_diffcheck2.md), Q6). The correction is measured with central differences. The threshold, the acceptance line and
+  the solve itself do not change. A small correction alone does not prove a right answer: SST has spurious exact solutions on coarse grids, which the finer grids expose.
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.

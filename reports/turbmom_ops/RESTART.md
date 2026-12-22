@@ -8,11 +8,9 @@ Last rewritten 2026-12-22.
 - **Benchmark definition: complete.** 119 scored rows are FROZEN WITH LIMITS (108 wall-bounded, 5 free shear, 6
   transitional roughness): [b1d/SPEC.md](b1d/SPEC.md), judge reports `judge/b1d_spec_draft4_gate.md` and
   `judge/b1d_f7_f5t_gate.md`. No model has been scored on it.
-- **Wall-flow solver: UPHELD WITH LIMITS** at e624b66 ([difference check](judge/b1d_solver_wall_diffcheck.md)). Ready for every wall flow; the curved
-  channel waits for its reruns. Before any row is run: the row runner must keep the finer-grid labels (`claude/b1d-row-runner`), and
-  the `compare`, `status` and curved logs must be committed. Branch `claude/b1d-solver-1d`. Node test of 740 off-row states (2064aae): the undamped
-  Newton correction is at most 1.1e-7 in 736; four, one SST rough-wall case at 3200 intervals, are at 1.4e-5 to 3.8e-5, cause not established.
-  Rule set before any row is solved: a row with a solve above 1e-5 is "held" until the judge has read it. All logs are being rerun once.
+- **Wall-flow solver: UPHELD WITH LIMITS** at e6c85f5 ([report](judge/b1d_solver_wall_diffcheck2.md)), branch `claude/b1d-solver-1d`. Answers identical to e624b66. Two changes come
+  before the logs are made on the final file: sink ambient solves missing from the held test, and the correction measured with
+  central differences. Rule: a wall row with a correction above 1e-5 is "held" until the judge has read it (SPEC section 4 step 3).
 - **Free-shear solver: UPHELD WITH LIMITS** at c6b4cb2 ([difference check](judge/b1d_solver_free_diffcheck.md)): the false k-ω convergence is fixed.
   S-A and SST may be scored; k-ω after conditions A to E there (final file, `spec` and `compare` rerun, S-error log, fixed list of
   21 judged manufactured lines). One more solver change follows SPEC section 4 step 3. Branch `claude/b1d-solver-free`.
