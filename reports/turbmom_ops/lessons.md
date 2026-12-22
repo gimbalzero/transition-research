@@ -26,6 +26,26 @@ elsewhere, are in [lessons_history.md](lessons_history.md).
 - Scope a negative to the forms tested. Blame an assumption only in a rule whose equations contain it.
 - Data READMEs are the source of truth for targets.
 
+## Finding solver bugs: two independent codes and a sweep (owner, 2026-12-22)
+Use this for every solver, and first when a number looks wrong or a flow will not converge.
+
+1. **Two codes.** The second is written from the written equations only, by someone who has not read the first, with a
+   different numerical method and no shared solver code.
+2. **Compare the state before the numbers:** laminar or turbulent, converged or not, for each solve separately, a
+   difference such as Delta U+ included. A wrong state can sit behind a plausible label.
+3. **Sweep.** Run both over many conditions around the cases of interest (about 12 per flow and model), not only one
+   chosen case. The held-out rows themselves are not run.
+4. **Read the pattern.** Codes disagree: a bug or an unclear equation. One code fails at scattered conditions and works
+   between them: its start-up or iteration. Both fail over the same whole range: perhaps the model itself.
+5. **Find the cause** by printing the state after each stage of the solve, and fix that, not the symptom.
+6. **Keep the failing cases as permanent tests,** then repeat the sweep.
+
+Agreement is strong evidence, not proof: both codes inherit a mistake in the shared equations. Exact laminar and
+manufactured solutions, and a check of the equations against the source paper, cover that.
+
+Why: in the 1-D solver, k-omega fell to the laminar solution at scattered conditions, from both starts. The one
+comparison case per flow had passed; the judge's sweep against the second code found it.
+
 ## Logs and CI
 - Send only stdout to a log. Keep timings, dates and progress lines from parallel jobs out of it: they change on replay.
 - Compare floating-point references across machines with a relative 1e-12; use `==` only within one process.
