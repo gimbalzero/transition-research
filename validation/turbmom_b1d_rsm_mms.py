@@ -174,7 +174,7 @@ def fields(kind, nu):
     return U + R + [eps, al], args
 
 
-def run(kind, branch, grids, constants, nu=0.05):
+def run(kind, branch, grids, constants, nu=0.05, constraint=None, drive="f"):
     K_c = dict(m.C)
     K_c.update(constants)
     F, args = fields(kind, nu)
@@ -194,14 +194,34 @@ def run(kind, branch, grids, constants, nu=0.05):
         for end, kind_, yw in (("lo", case.lo, case.a), ("hi", case.hi, case.b)):
             if kind_ == "wall":
                 case.wall_values[end] = ev(f_ex, np.array([yw]))[0]
-    errs = []
+    if constraint is not None:
+        ckind, comp = constraint
+        case.drive = drive
+        exact_drive = float(case.Uhi[0] if drive == "Uhi" else getattr(case, drive))
+        u = sp.lambdify(y, F[comp], "numpy")
+        if ckind == "wall_lo":
+            target = nu * float(sp.diff(F[comp], y).subs(y, case.a).evalf())
+        else:
+            x, w = np.polynomial.legendre.leggauss(60)
+            yy = case.a + (case.b - case.a) * (x + 1) / 2
+            wt = w * (yy if ckind == "area" and case.geom == "cyl" else 1.0)
+            target = float(np.sum(wt * u(yy)) / np.sum(wt))
+        case.constraint = (ckind, comp, target)
+    errs, drives = [], []
     for n in grids:
+        if constraint is not None:                    # start the driving value 30% off
+            if drive == "Uhi":
+                case.Uhi = (1.3 * exact_drive, case.Uhi[1])
+            else:
+                setattr(case, drive, 1.3 * exact_drive)
         s = m.Solver(case, n)
         ex = ev(f_ex, s.yc)
         q, info = s.solve(ex.copy(), dt0=1.0, tol=1e-9, max_iter=60)
         scale = np.array([max(np.abs(ex[:, g]).max(), 1e-12) for _, g in GROUPS])
         e = [np.abs(q[:, g] - ex[:, g]).max() / sc for (_, g), sc in zip(GROUPS, scale)]
         errs.append((n, e, info["converged"]))
+        if constraint is not None:
+            drives.append(abs(s.get_drive() / exact_drive - 1))
     print("\n%s | branch %s" % (kind, branch))
     print("   n  " + "".join("%12s order" % g for g, _ in GROUPS))
     prev = None
@@ -215,6 +235,11 @@ def run(kind, branch, grids, constants, nu=0.05):
         if prev is not None:
             worst = [np.log2(prev[j] / max(e[j], 1e-30)) for j in range(len(e))]
         prev = e
+    if constraint is not None:
+        o = np.log2(drives[-2] / drives[-1])
+        print("   driving value %s solved for: relative error on the grids %s, order %.2f"
+              % (drive, " ".join("%.3e" % v for v in drives), o))
+        worst = list(worst) + [o]
     return worst
 
 
@@ -228,6 +253,11 @@ if __name__ == "__main__":
     for kind in KINDS:
         for branch, const in BRANCHES.items():
             low.append((min(run(kind, branch, grids, const)), kind, branch))
+    print("\nflow-rate driving and wall-stress driving (the driving value is an unknown):")
+    for kind, con, drive in ((KINDS[0], ("area", 0), "f"), (KINDS[2], ("gap", 0), "K"), (KINDS[3], ("area", 1), "f"),
+                             (KINDS[0], ("wall_lo", 0), "Uhi"), (KINDS[2], ("area", 0), "K")):
+        low.append((min(run(kind, "published", grids, {}, constraint=con, drive=drive)), kind,
+                    "drive %s by %s" % (drive, con[0])))
     print("\nlowest observed order on the finest pair, per case:")
     for o, kind, branch in low:
         print("  %5.2f  %s | %s" % (o, kind, branch))

@@ -45,6 +45,10 @@ class Case:
     source: object = None           # callable(yc) -> (n, NV) added to the residual (manufactured solutions)
     wall_values: dict = field(default_factory=dict)   # manufactured: {"lo": (NV,), "hi": (NV,)}
     constants: dict = field(default_factory=lambda: dict(C))
+    constraint: tuple = None        # None, or (kind, component, target): the value of `drive` becomes an unknown
+    drive: str = "f"                # "f", "K" or "Uhi" (speed of the upper wall, component 1)
+                                    # kind "area": mean velocity over the cross-section (r-weighted in cyl);
+                                    # "gap": plain mean across the gap; "wall_lo": wall stress on the lower wall
 
 
 def faces(case, n):
@@ -464,10 +468,24 @@ class Solver:
 
         r = self.residual(q)
         rn = norm(r, q)
+        con = c.constraint is not None
+
+        def miss(x):
+            return (c.constraint[2] - self.measure(x)[0]) / max(abs(c.constraint[2]), 1e-30) if con else 0.0
+
         for it in range(1, max_iter + 1):
             J = self.jacobian(q, r, scale)
             A = (diags((mass / dt).ravel()) - J).tocsc()
-            dq = splu(A).solve(r.ravel()).reshape(n, NV)
+            lu = splu(A)
+            dq = lu.solve(r.ravel()).reshape(n, NV)
+            dc, drive_old = 0.0, None
+            if con:                                             # bordered system for the driving value
+                value, grad = self.measure(q)
+                x2 = lu.solve(self.drive_column(q, r).ravel()).reshape(n, NV)
+                dc = (c.constraint[2] - value - np.sum(grad * dq)) / np.sum(grad * x2)
+                dq = dq + x2 * dc
+                drive_old = self.get_drive()
+                self.set_drive(drive_old + dc)
             # limits on the trial state only: epsilon and the normal stresses fall by at most a factor 5 in one step,
             # shear stresses stay realisable, 0 <= alpha <= 1. The stop test below uses the unlimited Newton step, so a
             # limit that is still acting can never pass as convergence.
@@ -481,6 +499,8 @@ class Solver:
             r_new = self.residual(new)
             rn_new = norm(r_new, new)
             if not np.isfinite(rn_new) or rn_new > 3 * rn + 1e-6:
+                if con:
+                    self.set_drive(drive_old)
                 dt *= 0.3
                 if dt < 1e-12:
                     break
@@ -489,11 +509,65 @@ class Solver:
             q, r = new, r_new
             if verbose:
                 print("  it %3d dt %.2e res %.3e change %.3e" % (it, dt, rn_new, change))
+            if con:
+                change = max(change, abs(dc) / max(abs(self.get_drive()), 1e-30), abs(miss(q)))
             if change < tol and dt > 1e4 * c.lref / c.utau:
                 return q, dict(converged=True, iters=it, change=change)
             dt = min(dt * min(max((rn / max(rn_new, 1e-300)), 1.0) * 1.7, 20.0), 1e12)
             rn = rn_new
         return q, dict(converged=False, iters=max_iter, change=np.nan)
+
+    # ----- driving as an unknown ----------------------------------------------------------------------------------
+    def get_drive(self):
+        c = self.case
+        return float(c.Uhi[0] if c.drive == "Uhi" else getattr(c, c.drive))
+
+    def set_drive(self, v):
+        c = self.case
+        if c.drive == "Uhi":
+            c.Uhi = (float(v), c.Uhi[1])
+        else:
+            setattr(c, c.drive, float(v))
+
+    def drive_column(self, q, r):
+        """d residual / d drive (the residual is affine in f, K and the wall speed up to the wall-face gradient)."""
+        v = self.get_drive()
+        h = max(abs(v), 1.0) * 1e-6
+        self.set_drive(v + h)
+        col = (self.residual(q) - r) / h
+        self.set_drive(v)
+        return col
+
+    def measure(self, q):
+        """The quantity the constraint fixes, and its gradient with respect to q."""
+        kind, comp, _ = self.case.constraint
+        grad = np.zeros((self.n, NV))
+        if kind in ("area", "gap"):
+            w = self.dy * (self.rbar if kind == "area" else 1.0)
+            grad[:, comp] = w / w.sum()
+            return float(np.sum(grad[:, comp] * q[:, comp])), grad
+        if kind != "wall_lo" or self.cyl:
+            raise ValueError(kind)
+        value = self.wall_stress(q)[0][comp]
+        h0, h1 = self.yc[0] - self.yf[0], self.yc[1] - self.yf[0]
+        grad[0, comp] = self.case.nu * h1 / (h0 * (h1 - h0))
+        grad[1, comp] = -self.case.nu * h0 / (h1 * (h1 - h0))
+        return float(value), grad
+
+    def wall_stress(self, q):
+        """nu dU/dn (towards the fluid's positive coordinate) at the two ends, per velocity component: the wall flux
+        of the discrete momentum equations (Reynolds stresses vanish there)."""
+        x, gf, walls = self.extended(q)
+        out = []
+        for end, face, kind in (("lo", 0, self.case.lo), ("hi", -1, self.case.hi)):
+            if kind != "wall":
+                out.append(None)
+                continue
+            tau = self.case.nu * gf[face, 0:2].copy()
+            if self.cyl:
+                tau[0] -= self.case.nu * walls[end][0] / self.yf[face]
+            out.append(tau)
+        return out
 
     # ----- outputs -----------------------------------------------------------------------------------------------
     def bulk(self, q, comp=0):

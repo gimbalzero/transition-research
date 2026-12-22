@@ -10,3 +10,15 @@ curved channel                    3.21e-04    8.02e-05    2.00e-05  ok
 rotating pipe, inertial frame     8.02e-05    2.00e-05    5.01e-06  ok
 rotating pipe, wall frame         8.02e-05    2.00e-05    5.01e-06  ok
 all within 0.01%: True
+
+driving value, error               n = 100     n = 200     n = 400  status at 400
+rotating channel, flow rate       1.73e-04    4.34e-05    1.08e-05  ok
+curved channel, flow rate         1.74e-04    4.36e-05    1.09e-05  ok
+rotating pipe, flow rate          5.51e-05    1.38e-05    3.44e-06  ok
+Couette, wall stress              1.63e-13    7.11e-13    2.56e-12  ok
+all within 0.01%: True
+
+frame invariance: largest difference of the residuals, each unknown over its own largest residual
+  rotating frame against inertial, from the axis   2.01e-16
+  rotating frame against inertial, from the wall   2.11e-16
+  plane channel, Omega reversed and mirrored       2.43e-13
