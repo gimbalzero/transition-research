@@ -308,11 +308,31 @@ def free_start(free, flow, model, mult, limit, **kw):
     if finer:
         finer = {k: finer[k] for k in ("grids", "values", "labels", "failures") if k in finer}
     worst = {k: max(e[k] for e in converged) for k in ("residual", "scaled_residual")} if converged else None
-    failed = [f"{e['stage']} on {e['grid']} intervals failed to iterate" for e in raw["solves"]
-              if e["status"] != "converged" and e["stage"] not in ("grid", "finer grid")]     # SPEC: check solves
+    failed = failed_checks(raw["solves"])                            # SPEC: check solves
     if failed:
         worst = dict(worst or {}, failed_checks=failed)
     return rec, finer, unfinished, worst
+
+
+def failed_checks(solves):
+    """every grid a check rejected, from FreeRun.raw()["solves"]: a failed solve other than those of the grid
+    sequence, and a level 0 whose domain did not settle (every solve converged there, the next grid starts over).  A
+    doubled domain is named by the grid it checks: after one was kept, the solver records the later ones at the grid it
+    started from, and domain xF checks F/2 times that."""
+    out = []
+    for i, e in enumerate(solves):
+        stage = e["stage"]
+        if e["status"] != "converged":
+            if stage in ("grid", "finer grid"):
+                continue
+            domain = re.fullmatch(r"domain x(\d+)", stage)
+            grid = e["grid"] * int(domain.group(1)) // 2 if domain else e["grid"]
+            out.append(f"{stage} on {grid} intervals failed to iterate")
+        elif stage == "level 0":
+            after = solves[i + 1] if i + 1 < len(solves) else None
+            if after is None or (after["stage"] == "level 0" and after["grid"] != e["grid"]):
+                out.append(f"the domain did not settle at level 0 on {e['grid']} intervals")
+    return out
 
 
 def _good(e):
@@ -336,7 +356,7 @@ def start_of(raw, tol, nut):
         out.update(iteration_converged=False, grid=intervals, attempts=attempts)
 
     before_grid = last["stage"] not in ("grid", "tolerance / 10")
-    if status == "unconverged" and before_grid and (not _good(last) or why == "the domain did not settle at level 0"):
+    if status == "unconverged" and before_grid and (not _good(last) or why.endswith("the domain did not settle at level 0")):
         stopped(last["grid"], [why])
         return out, None
     out["ambient_sequence"] = [s for _, s in raw["ambient_sequence"]]
@@ -358,8 +378,10 @@ def start_of(raw, tol, nut):
     if why != "grid doubling to 25600 not met":
         raise RuntimeError(f"a free-shear run ended {status!r} without an accepted pair: {why}")
     grid = [e for e in this_pass if e["stage"] == "grid"]
-    if not grid:
-        raise RuntimeError("no grid solve recorded")
+    if not grid:                                  # only the finest grid passed its checks: it has no coarser partner
+        stopped(max(e["grid"] for e in this_pass), [why])
+        short = out["grid"] < 25600
+        return out, (f"the grids stop at {out['grid']} intervals" if short else None)
     if len(grid) > 1 and _good(grid[-2]) and _good(grid[-1]):        # both solved, more than the limit apart
         if nut is None:
             raise RuntimeError("no layer to take the laminar measure from")

@@ -469,6 +469,35 @@ def test_free_shear_finer_grids_after_a_failed_step_3_and_repeated_passes():
     assert why is None and rec["iteration_converged"] is False and rec["grid"] == 25600 and "grids" not in rec
 
 
+def test_free_shear_only_the_finest_grid_passes_its_checks():
+    why = "grid doubling to 25600 not met"
+    raw = raw_of((25600, 0.1), status="unconverged", why=why, pair=False,
+                 solves=[solve_of("level 0", 12800, ok=False), solve_of("level 0", 25600), solve_of("ambient 1", 25600),
+                         solve_of("domain x2", 25600)])
+    rec, unfinished = R.start_of(raw, 1e-8, None)
+    assert unfinished is None and (rec["iteration_converged"], rec["grid"], rec["attempts"]) == (False, 25600, [why])
+    last = "no grid up to 25600 passes its check solves; last: the domain did not settle at level 0"
+    raw = raw_of((25600, 0.1), status="unconverged", why=last, pair=False, solves=[solve_of("level 0", 25600)])
+    rec, unfinished = R.start_of(raw, 1e-8, None)
+    assert unfinished is None and (rec["grid"], rec["attempts"]) == (25600, [last])
+
+
+def test_free_shear_failed_checks_name_the_grid_checked_and_hold_no_value():
+    bad = solve_of("ambient 2", 400, ok=False)
+    bad["value"] = float("nan")                                          # a non-finite S is a failed solve
+    solves = [solve_of("level 0", 200), solve_of("level 0", 200),        # no solve failed: the domain did not settle
+              solve_of("level 0", 400), bad,
+              solve_of("level 0", 800), solve_of("domain x2", 800), solve_of("domain x4", 800, ok=False),
+              solve_of("level 0", 1600), solve_of("grid", 3200, ok=False), solve_of("tolerance / 10", 3200, ok=False),
+              solve_of("level 0", 6400)]
+    assert R.failed_checks(solves) == [
+        "the domain did not settle at level 0 on 200 intervals", "ambient 2 on 400 intervals failed to iterate",
+        "domain x4 on 1600 intervals failed to iterate", "tolerance / 10 on 3200 intervals failed to iterate",
+        "the domain did not settle at level 0 on 6400 intervals"]
+    assert [A.failure_fields(x)["kind"] for x in R.failed_checks(solves)] == [
+        "level 0", "ambient", "doubled domain", "tighter tolerance", "level 0"]
+
+
 class FakeRun:
     """a free-shear module whose one run returns the raw record given."""
     def __init__(self, raw):
