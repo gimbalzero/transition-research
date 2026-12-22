@@ -2,6 +2,9 @@
 
 **Status:** survey of what is on record, 2026-12-22. No candidate is proposed, nothing was run, no score was opened. S-RENEW is added when it arrives. "Our shear" is S k/eps 3 to 6. Odds are judgement.
 
+> **Update, same day.** Route B was worked out in [v2_rapid_pressure.md](v2_rapid_pressure.md). It stopped at its stop rule: the exact part gives no closed expression, and the honest name for B is the published structure model of Kassinos, Reynolds and Poroseva. That model already comes near both pipe numbers
+> at N = 1, and misses the swirl and the energy. The rows and ranks for B below were written before that.
+
 ## Answer
 1. **I find no route that I expect to reach a full pass.** Together: about 2%. The rows in question need several repairs at once, and no route covers rough walls (13 rows).
 2. **The practical route (A) is buildable but has no new physics.** Against SSG/LRR-omega it offers cleaner constants and perhaps a better wall layer.
@@ -20,6 +23,11 @@
 
 **Inside A, one choice matters more than the pressure terms.** The equation for the length or dissipation scale can reverse the drag trend of the rotating pipe: the same algebraic stress model gives falling friction on k-omega and the opposite on k-epsilon (published; read in part, prior-art report
 `stress_closure_1d.md`). Our own data check found no clear fault in the dissipation equation on the stable wall (S-TERM2). So the evidence says "test it", not "change it".
+
+## Could the calibration list include rotation?
+- **Lawful?** Only with the owner's yes: SPEC section 9 fixes the list and says an addition needs the owner. Nothing in it forbids an elementary rotating flow: homogeneous shear, strain and rotation are "reported, never scored". It would have to be decided before the version is fitted.
+- **Cost in blindness:** no row's data would touch a constant. But the rotation response would no longer be a prediction from flows without rotation, and the homogeneous rotating cases would stop being an independent check. The rotating rows' flows have been seen by us already.
+- **Held data that qualify:** HOM12 b to d (contraction with rotation) and HOM14 (strain with rotation), experiments; Brethouwer 2005 (rotating shear, simulation, read from figures, Re_lambda 32 at the start, S k/eps 8.9 to 18, so mostly above our range). **Rotating decay: none held.** Published sets are listed in `v2_requirements.md`.
 
 ## The practical route against SSG/LRR-omega
 
