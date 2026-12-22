@@ -195,7 +195,7 @@ def constants_of(path):
 def tagged(root, rel, *need):
     """the log's lines, if its first line names the solver files that made it and they are the checkout's:
     "<title> [solver <path> sha256:<64 hex>; ...]".  A log made by other code, or one that does not say, is refused.
-    A free-shear log also has "b1d constants BSTAR=<repr> ... AL2=<repr>", equal to those of the checkout's b1d.py."""
+    A free-shear log also has "b1d.py constants BSTAR=<repr> ... AL2=<repr>" (or "b1d constants"), equal to those of the checkout's b1d.py."""
     lines = read_log(root, rel)
     m = re.fullmatch(r".*\[solver ([^\]]*)\]\s*", lines[0]) if lines else None
     if not m:
@@ -203,7 +203,7 @@ def tagged(root, rel, *need):
                            "to the code")
     named, constants = {}, None
     for part in m.group(1).split(";"):
-        c = re.fullmatch(r"\s*b1d constants ((?:[A-Z0-9]+=\S+\s*)+)", part)
+        c = re.fullmatch(r"\s*b1d(?:\.py)? constants ((?:[A-Z0-9]+=\S+\s*)+)", part)
         if c:
             constants = dict(x.split("=", 1) for x in c.group(1).split())
             continue

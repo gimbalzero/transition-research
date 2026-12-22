@@ -1333,6 +1333,11 @@ def test_a_free_log_is_tied_to_the_constants_not_to_the_hash_of_b1d(tmp_path):
     assert set(A.constants_of(ROOT / A.WALL_CODE)) == set(A.FREE_CONSTANTS) if (ROOT / A.WALL_CODE).is_file() else True
     code.write_text(code.read_text() + "# a change that touches no constant\n")
     assert A.tagged(root, A.FREE_LOGS["exact"], *A.FREE_TAG)
+    log = root / A.FREE_LOGS["exact"]
+    text = log.read_text()
+    log.write_text(text.replace("; b1d constants ", "; b1d.py constants "))       # the wording the solver writes
+    assert A.tagged(root, A.FREE_LOGS["exact"], *A.FREE_TAG)
+    log.write_text(text)
     code.write_text(code.read_text().replace("0.1355", "0.1356"))
     with pytest.raises(A.AdapterError, match="made with CB1=0.1355"):
         A.tagged(root, A.FREE_LOGS["exact"], *A.FREE_TAG)

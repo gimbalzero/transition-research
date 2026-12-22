@@ -239,9 +239,9 @@ scaled residual or Newton step does not meet it.
 
 ## Free shear: the tag of a log
 
-Line 1 ends `[solver src/turbmom/b1d_free.py sha256:<hex>; b1d constants BSTAR=<repr> CB1=<repr> CB2=<repr>
+Line 1 ends `[solver src/turbmom/b1d_free.py sha256:<hex>; b1d.py constants BSTAR=<repr> CB1=<repr> CB2=<repr>
 SIG=<repr> SW2=<repr> BE2=<repr> AL2=<repr>]` (the compare log also names `src/turbmom/b1d_second_free.py`). The values
-are Python's `repr` of the constants the solver imports from `b1d.py`; they must equal those of the `b1d.py` in the
+are Python's `repr` ("b1d constants" is read too) of the constants the solver imports from `b1d.py`; they must equal those of the `b1d.py` in the
 checkout read. The hash of `b1d.py` is not asked for. Records are still locked to both files.
 
 ## Free shear: which manufactured log counts
