@@ -1,5 +1,7 @@
 # Version 2: what must a description of the turbulent stress carry?
 
+> **Standing check:** every statement about the rotating pipe is tested with the azimuthal shear A = r d(V/r)/dr in it before it is written.
+
 **Status:** foundation page, 2026-12-22. Judge on 7bed445: **UNSOUND as written, the screen may run after changes**
 (`judge/v2_foundation_derivation.md`, coordinator's branch). This is the corrected text; section 9 lists each change. Not a DNN entry yet. Nothing was solved and
 no candidate was compared with data for this page. Algebra: `validation/turbmom_v2_foundation_identities.py` / `.log`

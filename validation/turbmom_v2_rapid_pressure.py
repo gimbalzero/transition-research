@@ -80,3 +80,49 @@ print("\nExact local theory as already run in S-V2-1 (committed output; isotropi
 print("cancellation = 1 - |tz/rz| / [0.38 (2 Omega + A) k/eps]; steady balance, <u_r u_theta> = 0, so only the solved-shear rows are exact")
 for N, Om, x, tz in ((0.5, 1.7, 1.676, 0.553), (1, 3.4, 2.412, 2.390)):
     print(f"  N {N:<4} A/Omega solved {x:.2f}: {1 - tz / (0.38 * Om * (2 + x)):.2f}")
+
+# ---- Added after the judge's ruling on 8d95f9de: the azimuthal shear A put in everywhere ----
+print("\nEddies with no variation along the axis, azimuthal shear included. Exact: in-plane vorticity is conserved, k_r = k_r0 - A k_theta t, du_z/dt = -S u_r.")
+print("Lives 0.38 k/eps, start isotropic in the plane. A diagnostic, not a model. Rotation Omega does not enter the motion at all")
+Tl, n0 = 0.38, None
+for N in ("0.25", "0.5", "1", "2", "4"):
+    c = case(N)
+    t = np.linspace(0, 40, 20001)
+    w, dt = np.exp(-t), t[1]
+    ph = (np.arange(360) + 0.5) * 2 * np.pi / 360
+    s = np.zeros(4)
+    for kt, k0 in zip(np.sin(ph), np.cos(ph)):
+        kr = k0 - c["A"] * Tl * kt * t
+        ur, ut = kt / (kt**2 + kr**2), -kr / (kt**2 + kr**2)
+        uz = -c["S"] * Tl * np.r_[0, np.cumsum(0.5 * (ur[1:] + ur[:-1]) * dt)]
+        s += [np.trapezoid(w * a, t) for a in (ur * ur, ur * uz, ut * uz, ur * ut)]
+    loss = c["S"] * Tl * s[0] / abs(s[1])
+    src = -(2 * c["Om"] + c["A"]) * s[1] - c["S"] * s[3]
+    print(f"  N {N:<4}: loss of rz over its value at A = 0: {loss:.2f} (data {c['loss'] / base['loss']:.2f}); pressure over the whole tz source: {1 - s[2] / Tl / src:.2f}")
+
+print("\nHow finely the u_r u_theta balance sets the swirl: 0 = 2 Omega tt - (2 Omega + A) rr + pressure and the rest")
+for N in ("0.25", "0.5", "1", "2", "4"):
+    c = case(N)
+    need = (2 * c["Om"] + c["A"]) * c["rr"] - 2 * c["Om"] * c["tt"]
+    print(f"  N {N:<4}: the rest must be {need / (2 * c['Om'] * c['tt']):+.2f} of 2 Omega tt; an error of 0.1 of 2 Omega tt moves A/Omega, and the swirl exponent, by {0.2 * c['tt'] / c['rr']:.2f}")
+
+print("\nShare of the tz source (2 Omega + A) rz that the published stress model's rapid term cancels (g4 = 1.25, g5 = 0.4): " + ", ".join(
+    f"N {N}: {0.1 + 0.3125 * case(N)['A'] / (2 * case(N)['Om'] + case(N)['A']):.2f}" for N in ("0.5", "1")))
+
+print("\nHeld simulation at Re_b 17000 (Re_tau0 500), r/R 0.5, beside the curves of Poroseva et al. 2000, figure 7 (Re 20000), read from the vector drawing")
+print("            rz/q^2   q^2/U_b^2   rz/U_b^2   V/V_wall")
+sim = {}
+for N in ("0", "0.5", "1"):
+    ns["load"] = lambda Re, _n, N=N: load(Re, N)
+    c = ns["case"](500, float(N))
+    x, o = c["r"] / c["ReT"], np.argsort(c["r"])
+    at = lambda q: float(np.interp(0.5, x[o], q[o]))
+    q2 = 2 * at(c["k"]) / c["Ub"]**2
+    rzq = abs(at(c["rz"])) / (2 * at(c["k"]))
+    sim[N] = rzq * q2
+    print(f"  sim N {N:<4} {rzq:.3f}    {q2:.4f}      {rzq * q2:.5f}    {at(c['Va']) / (float(N) * c['Ub']) if N != '0' else 0:.2f}")
+paper = {"model N 0": (0.147, 0.0106, None), "model N 1": (0.056, 0.0165, 0.35), "exp.  N 0": (0.126, 0.0122, None), "exp.  N 1": (0.048, 0.0092, 0.19)}
+for n, (a, b, v) in paper.items():
+    print(f"  {n:<9}  {a:.3f}    {b:.4f}      {a * b:.5f}    {v if v else '-'}")
+print(f"rz at N = 1 over N = 0 (by the momentum balance, the ratio of the wall stresses): simulation {sim['1'] / sim['0']:.2f}, model {0.056 * 0.0165 / (0.147 * 0.0106):.2f},"
+      f" experiment {0.048 * 0.0092 / (0.126 * 0.0122):.2f}")

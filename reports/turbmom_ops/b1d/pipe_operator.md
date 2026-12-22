@@ -1,5 +1,7 @@
 # A pipe operator for non-local work, and why the first one biased the azimuthal stress
 
+> **Standing check:** every statement about the rotating pipe is tested with the azimuthal shear A = r d(V/r)/dr in it before it is written.
+
 2026-12-22. Made-up flows only: no pipe data, no N > 0 run, no candidate. Code: `screens/pipe_operator.py`; output: `screens/pipe_operator_output.txt`.
 It is a tool, not a result. **Judge on d25ef3a: UPHELD WITH LIMITS** (a separately written operator agrees). Corrections are in the text.
 

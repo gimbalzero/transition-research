@@ -19,3 +19,31 @@ Exact local theory as already run in S-V2-1 (committed output; isotropic start, 
 cancellation = 1 - |tz/rz| / [0.38 (2 Omega + A) k/eps]; steady balance, <u_r u_theta> = 0, so only the solved-shear rows are exact
   N 0.5  A/Omega solved 1.68: 0.77
   N 1    A/Omega solved 2.41: 0.58
+
+Eddies with no variation along the axis, azimuthal shear included. Exact: in-plane vorticity is conserved, k_r = k_r0 - A k_theta t, du_z/dt = -S u_r.
+Lives 0.38 k/eps, start isotropic in the plane. A diagnostic, not a model. Rotation Omega does not enter the motion at all
+  N 0.25: loss of rz over its value at A = 0: 1.06 (data 1.17); pressure over the whole tz source: 1.16
+  N 0.5 : loss of rz over its value at A = 0: 1.14 (data 1.40); pressure over the whole tz source: 1.14
+  N 1   : loss of rz over its value at A = 0: 1.31 (data 1.96); pressure over the whole tz source: 1.11
+  N 2   : loss of rz over its value at A = 0: 1.68 (data 3.78); pressure over the whole tz source: 1.06
+  N 4   : loss of rz over its value at A = 0: 2.03 (data 4.67); pressure over the whole tz source: 1.04
+
+How finely the u_r u_theta balance sets the swirl: 0 = 2 Omega tt - (2 Omega + A) rr + pressure and the rest
+  N 0.25: the rest must be +0.17 of 2 Omega tt; an error of 0.1 of 2 Omega tt moves A/Omega, and the swirl exponent, by 0.26
+  N 0.5 : the rest must be +0.11 of 2 Omega tt; an error of 0.1 of 2 Omega tt moves A/Omega, and the swirl exponent, by 0.27
+  N 1   : the rest must be -0.01 of 2 Omega tt; an error of 0.1 of 2 Omega tt moves A/Omega, and the swirl exponent, by 0.29
+  N 2   : the rest must be -0.13 of 2 Omega tt; an error of 0.1 of 2 Omega tt moves A/Omega, and the swirl exponent, by 0.30
+  N 4   : the rest must be -0.26 of 2 Omega tt; an error of 0.1 of 2 Omega tt moves A/Omega, and the swirl exponent, by 0.32
+
+Share of the tz source (2 Omega + A) rz that the published stress model's rapid term cancels (g4 = 1.25, g5 = 0.4): N 0.5: 0.21, N 1: 0.20
+
+Held simulation at Re_b 17000 (Re_tau0 500), r/R 0.5, beside the curves of Poroseva et al. 2000, figure 7 (Re 20000), read from the vector drawing
+            rz/q^2   q^2/U_b^2   rz/U_b^2   V/V_wall
+  sim N 0    0.140    0.0116      0.00162    0.00
+  sim N 0.5  0.113    0.0117      0.00132    0.24
+  sim N 1    0.077    0.0137      0.00105    0.27
+  model N 0  0.147    0.0106      0.00156    -
+  model N 1  0.056    0.0165      0.00092    0.35
+  exp.  N 0  0.126    0.0122      0.00154    -
+  exp.  N 1  0.048    0.0092      0.00044    0.19
+rz at N = 1 over N = 0 (by the momentum balance, the ratio of the wall stresses): simulation 0.65, model 0.59, experiment 0.29

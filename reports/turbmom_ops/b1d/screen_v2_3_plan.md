@@ -1,5 +1,7 @@
 # Screen S-V2-3: the same linear dynamics in the real pipe. Plan
 
+> **Standing check:** every statement about the rotating pipe is tested with the azimuthal shear A = r d(V/r)/dr in it before it is written.
+
 > **CLOSED 2026-12-22: undecided.** The N = 0 control failed line (c). Judge's ruling: this version is closed; it may only come back as a new, judged version, with nothing run at N > 0 before that. The corrections
 > the ruling asks for are at the end of this page. The text above that section is kept as committed, including statements the ruling found wrong.
 
