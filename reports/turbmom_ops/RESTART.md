@@ -17,8 +17,8 @@ Last rewritten 2026-12-22.
 - **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
   limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); two adapter faults are being fixed. Not merged: CI on
   main comes first. Branch `claude/b1d-version1-statement`.
-- **CI on main is expected to fail** since dea8ba3 until a fix from `claude/b1d-stress-transport` is merged: in the stress-model screen,
-  strong rotation and curvature points converge on one processor type and not on another. The mild points agree on both.
+- **CI on main** has had no green run since 2026-12-15 (reports/turbmom_ops/nightly_drift.md, last section). Fixed on 2026-12-22: a script over the
+  time limit, a source-tree hash compared as a result, and stress-model points that depended on the processor. Solvers are merged after a green run.
 - **Scoring script: FROZEN WITH LIMITS** (4979057, [b1d/scoring.md](b1d/scoring.md)). The adapter that writes its
   answers format is on the version 1 branch.
 - **Everything else is paused** by the owner.
