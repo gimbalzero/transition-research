@@ -30,3 +30,39 @@ MAY CLAIM: a shape error near y+ 40 to 80 at high Re_tau; a nearly height-indepe
 MAY NOT CLAIM: that a faster-saturating damping alone repairs the length; one common coefficient for channel and pipe; a proven cause.
 
 NOT CHECKED: channels 100, 109 and 150 (data not committed; not downloaded), so C1 and C2 there and B2 at 100; the S-DAMP-1 and S-DAMP-3 solves; prior art. No scores file and nothing on injection/suction opened. Worktree removed.
+
+
+---
+
+JUDGE REPORT  mode=AUDIT  item=V2 low-Reynolds damping diagnosis  commit=229640ce
+(Replaces claim 2 of my report on c7bb923a. Claims 1 and 3 stand as I ruled there; their scripts are unchanged.)
+VERDICT on the corrected claim 2: UPHELD WITH LIMITS. The low-Re half holds; "fading above Re_tau 180" isn't established.
+
+I recomputed the pipe, channel-1000 and layer rows and they match. I then added channels the page doesn't use (Lee & Moser 182, 543, 1995; Hoyas & Jimenez 186, 547, 934, 2004; 4179) and changed the reference.
+
+FINDINGS
+1. **limits, the main one. The fading comes largely from the reference.** The page divides by the channel at Re_tau 5200. Against that, even the boundary layers at 671 and 1272, which have no fall, show the same tilt from y+ 5 to 40 (0.029, 0.020) as the pipes (0.025 to 0.032). Spread over height by reference:
+
+   | Flow | channel 5200 | channel 1000 | layer 1272 |
+   |---|---|---|---|
+   | pipe 361 | 0.41 | 0.21 | 0.19 |
+   | pipe 550 | 0.62 | 0.33 | 0.25 |
+   | pipe 1000 | 1.00 | 0.55 | 0.21 |
+   | channel 1000 | 1.17 | - | 0.14 |
+
+   Against a nearly constant-stress layer the fall is about uniform at every Re_tau. The page admits the sizes move, but still states "above that it is not uniform" as shown. The tilt is no larger than its own scatter of 0.03. So neither "uniform above 180" nor "fading above 180" is settled.
+2. **limits. The coefficients aren't firm.**
+   - "32 to 47 over Re_tau at y+ 5 in every channel and pipe" fails in other channels: 30 (543), 24 to 28 (Hoyas & Jimenez).
+   - At Re_tau 1000 the y+ 40 value goes from 9 to 14 up to 23 to 28 with the layer as reference.
+   - Your message's "9 to 14 above 180" is the Re_tau 1000 value only; at 361 and 550 it is 29 and 21. The page has this right.
+3. **limits, omitted by the page. Channel and pipe differ at equal stress.** At Re_tau about 181 both have the same stress at every height, yet the pipe falls 0.22 to 0.26 and the channels 0.15 to 0.18: 1.35 to 1.7 times. This strengthens "not the local stress". It also means one stress for the whole buffer layer can't be the full description, even below 180, contrary to the page's "fair summary".
+4. **Upheld: uniform up to about 180.** The two independent channels give spreads of 0.19 (182) and 0.13 (186), so "10 to 17%" should read 10 to 19%. For the pipe it survives most references (0.09 to 0.20; 0.26 with channel 4179).
+5. **Upheld: no power of the local stress.** That would give a spread of about 2; the largest seen in a low-Re flow is 0.26. This holds for each reference I tried up to Re_tau 550. At 1000 the signal is too small to say.
+6. **Upheld with its range: no fall in the zero-pressure-gradient layer,** for Re_tau 252 and above. The exception is 0.058 at 252, y+ 40. A 30/Re_tau fall would be 0.12. Nothing below 252 was tested.
+
+MAY CLAIM: "In channels and pipes at Re_tau of about 180 and below, the mixing length at fixed y+ is shorter than at high Re_tau by nearly the same factor from y+ 5 to 40. No power of the local stress gives this, and the zero-pressure-gradient layer at Re_tau 252 and above doesn't show it."
+
+MAY NOT CLAIM: a fading fall above 180 as a design target ("stays near the wall at high Re_tau", v2_low_re_damping.md section 16); a common coefficient for channel and pipe; one stress for the layer as the cause.
+
+NOT CHECKED: channels 109 and 150 (data not committed); plane Couette flow, left unopened because it is the page's own untested refutation; source error bars. For Hoyas & Jimenez and channel 4179 I differentiated U myself, so their y+ 5 values are less certain. No scores file or injection/suction data opened. Worktree removed.
+
