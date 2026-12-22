@@ -456,6 +456,19 @@ def test_free_shear_failures_before_the_grids_and_at_step_3():
     assert why is None and len(rec["ambient_sequence"]) == 9 and "grids" not in rec
 
 
+def test_free_shear_finer_grids_after_a_failed_step_3_and_repeated_passes():
+    moved = raw_of((400, 0.1), (800, 0.1), status="unconverged", why="iteration tolerance (step 3)", tight=0.2)
+    moved["solves"].append(solve_of("finer grid", 1600, ok=False))       # printed only; it decides nothing
+    rec, why = R.start_of(moved, 1e-8, 0.02)
+    assert why is None and rec["grids"] == [400, 800] and rec["value_tight"] == 0.2
+    # a check failed on the first pass after its grid solve: the second pass has one grid solve, on 25600
+    two = raw_of((25600, 0.1), status="unconverged", why="grid doubling to 25600 not met", pair=False)
+    two["solves"] = [solve_of("level 0", 6400), solve_of("grid", 12800, 0.1), solve_of("ambient 1", 12800, ok=False),
+                     solve_of("level 0", 12800), *two["solves"][-4:]]
+    rec, why = R.start_of(two, 1e-8, 0.02)
+    assert why is None and rec["iteration_converged"] is False and rec["grid"] == 25600 and "grids" not in rec
+
+
 class FakeRun:
     """a free-shear module whose one run returns the raw record given."""
     def __init__(self, raw):

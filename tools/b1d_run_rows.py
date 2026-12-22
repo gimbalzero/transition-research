@@ -323,7 +323,12 @@ def start_of(raw, tol, nut):
     """(start record without its number, unfinished reason or None) from FreeRun.raw()."""
     status, why, solves = raw["status"], raw["why"], raw["solves"]
     out = dict(iteration_converged=True, tol=tol, tol_tight=tol / 10, solver_status=status)
-    last = solves[-1]
+    # the finer grids only print (SPEC section 4) and follow even a failed step 3; after a failed check solve the
+    # solver repeats the procedure from level 0, so only the last pass's grid solves may form a pair here
+    last = next(e for e in reversed(solves) if e["stage"] != "finer grid")
+    starts = [i for i, e in enumerate(solves) if e["stage"] == "level 0"
+              and (i == 0 or solves[i - 1]["stage"] != "level 0")]
+    this_pass = solves[starts[-1] if starts else 0:]
 
     def stopped(intervals, attempts):
         for k in ("ambient_sequence", "domain_sequence", "grids", "values", "value_tight", "nut_max"):
@@ -352,7 +357,7 @@ def start_of(raw, tol, nut):
         return out, None
     if why != "grid doubling to 25600 not met":
         raise RuntimeError(f"a free-shear run ended {status!r} without an accepted pair: {why}")
-    grid = [e for e in solves if e["stage"] == "grid"]
+    grid = [e for e in this_pass if e["stage"] == "grid"]
     if not grid:
         raise RuntimeError("no grid solve recorded")
     if len(grid) > 1 and _good(grid[-2]) and _good(grid[-1]):        # both solved, more than the limit apart
