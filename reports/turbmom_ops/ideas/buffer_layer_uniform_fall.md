@@ -130,3 +130,11 @@ before the run). f is −ln(l/l_ref), negative where the length is longer. Not j
   them from low Re_τ, not from each other. It also differs in having a moving wall.
 - **Scope:** one deciding simulation, Re_τ 125; three others from two groups at 171 to 260. It agrees with the boundary layer at 252 and above, and reaches lower.
 - This was a prediction in the plain sense: the line came first and could have failed. Version 1 predicts the same for Couette flow, so it favours no form.
+
+## Stress line or pressure gradient: reading S-FACTOR-1
+
+[Script](../b1d/screens/pipe_channel_factor.py), with what counts as which, pushed before it was run. **After the fact:** the falls near Re_τ 181 and the ratio 1.35 to 1.7 were already seen;
+they suggest about 1.3 to 1.4. Let f be such that the pipe's fall at Re_τ equals the channel's at Re_τ/f. f = 1: the stress line decides. f = 2: p⁺ does.
+
+**What the equations say first.** The balance is dP/dx = (1/r) d(rτ)/dr. In a plane parallel flow that is the slope of the stress, so no plane parallel flow with constant density can separate
+the two. In the pipe half of dP/dx is the slope and half is τ/r, which is geometry. So f measures how a converging wall counts, whatever name it gets.
