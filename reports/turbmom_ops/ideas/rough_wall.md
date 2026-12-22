@@ -259,5 +259,5 @@ rows, which use one or the other. The form is left as it is.
   that are now rows, and ΔU⁺ data at grit k_s⁺ 13 and graphite 20, which are rows); the row inputs of the 13 rows; `rows_f7_f5t.md` section 6. The form was compared with no row target.
   No b1d score, no vault file and no injection/suction data were opened.
 - **Not checked:** the form in pipe, annulus or Couette
-  flow; a second code; any source for the asymmetric channel; the transitional sources' k_s convention.
+  flow; a second code; any friction value of a source for the asymmetric channel; Barros's k_s convention.
 - **Weakest assumption:** A136.
