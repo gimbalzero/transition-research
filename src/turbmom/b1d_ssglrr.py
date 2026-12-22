@@ -602,10 +602,10 @@ class Solver:
 
     def measure(self, q):
         kind, comp, _ = self.case.constraint
-        if kind != "area":
+        if kind not in ("area", "gap"):
             raise ValueError(kind)
         grad = np.zeros((self.n, NV))
-        w = self.dy * self.rbar
+        w = self.dy * (self.rbar if kind == "area" else 1.0)         # "gap": the plain mean, printed beside only
         grad[:, comp] = w / w.sum()
         return float(np.sum(grad[:, comp] * q[:, comp])), grad
 
