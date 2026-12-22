@@ -52,7 +52,9 @@ OUT = dict(al=0.44, be=0.0828, sig=0.856, sd=1.712, C1=1.7, C1s=0.9, C2=1.05, C3
            C4=0.625, C5=0.2, D=0.22)
 I3 = np.eye(3)
 J = np.array([[0., 0, 0], [0, 0, -1], [0, 1, 0]])
-CYL = ("pipe", "rotating_pipe", "curved_channel")
+CYL = ("pipe", "rotating_pipe", "curved_channel", "annulus")
+TWO_WALLS = {"rotating_channel": 2.0, "curved_channel": 1.0, "annulus": 1.0, "cp_kkh": 2.0, "cp_flowrate": 1.0,
+             "cp_cpqs": 2.0, "cp_cheng": 2.0, "injection": 2.0}      # gap
 
 
 def comm(T):
@@ -69,7 +71,8 @@ class Case:
         self.A = np.zeros((3, 3))
         self.Gp = 0.0          # fixed part of the pressure gradient
         ut = p.get("utau", 0.05)
-        two = flow in ("rotating_channel", "curved_channel")
+        two = flow in TWO_WALLS
+        self.V = 0.0           # transpiration velocity (injection)
         if beta is None:
             beta = 3.5
         t = np.tanh(beta)
@@ -92,6 +95,20 @@ class Case:
             self.A = np.array([[0., -1, 0], [1, 0, 0], [0, 0, 0]]) * self.Om
         elif flow == "curved_channel":
             self.nu, self.R = 1.0 / p["Re_b"], p["R"]
+        elif flow == "annulus":
+            self.nu, self.ri = 1.0 / p["R_b"], p["alpha"] / (1 - p["alpha"])
+        elif flow == "open_channel":
+            self.nu = 1.0 / p["Re_b"]
+        elif flow == "cp_kkh":
+            self.nu, self.Gp = 1.0 / p["Re_w"], p["P"]
+        elif flow == "cp_flowrate":
+            self.nu = 1.0 / p["Re_q"]
+        elif flow == "cp_cpqs":
+            self.nu, self.Gp = 1.0 / p["Re"], p["P"]
+        elif flow == "cp_cheng":
+            self.nu = 1.0 / p["Re"]
+        elif flow == "injection":
+            self.nu, self.V = 2.0 / p["Re_m"], p["v_over_Um"]
         else:
             raise ValueError(flow)
 
@@ -100,12 +117,12 @@ class Case:
             eta = 2.0 * np.arange(n + 1) / n
             x = dist(eta)
             x[-1] = 2.0
-            x *= 0.5
+            x *= 0.5 * TWO_WALLS[flow]
             self.bot, self.top = "wall", "wall"
             if flow == "curved_channel":
                 x = x + self.R - 0.5
-            else:
-                x = 2.0 * x
+            elif flow == "annulus":
+                x = x + self.ri
             d = np.minimum(x - x[0], x[-1] - x)
             H = x[-1] - x[0]
             g = (x - x[0]) * (x[-1] - x) / H
@@ -142,7 +159,9 @@ class Case:
             for i, j in odd.get(kind, []):
                 sg[i, j] = sg[j, i] = -1
             self.parity[side] = sg
-        self.nv = len(self.comps) + 1
+        self.field_u = flow == "injection"          # U is then an unknown (the momentum integral contains it)
+        self.nv = len(self.comps) + 1 + self.field_u
+        self.lcol = len(self.comps)
         self.Lw = np.log(6 * self.nu / IN["be"])
 
         # extended coordinates (one ghost past an axis or plane end)
@@ -190,18 +209,64 @@ class Case:
             self.glob_names = ["C", "Gp"]
             Gp0 = 2 * ut ** 2 / 1.0 * self.R
             glob0 = [Gp0 * self.R ** 2 / 2, Gp0]
+        elif flow == "annulus":
+            # nu U' = R_xr + C/x - Gp x/2; U = 0 at both walls; area mean 1
+            a = w / nu
+            rows.append(((0, 1), a, [np.sum(a / x), -0.5 * np.sum(a * x)], 0.0, 0.0))
+            b = -a * x ** 2 / (x[-1] ** 2 - x[0] ** 2)
+            rows.append(((0, 1), b, [np.sum(b / x), -0.5 * np.sum(b * x)], 0.0, 1.0))
+            self.glob_names, glob0 = ["C", "Gp"], [ut ** 2 * x.mean() ** 2, 2 * ut ** 2 / 0.5]
+        elif flow == "open_channel":
+            a = w * (1 - x) / nu                    # int U = int (1 - y) U'
+            rows.append(((0, 1), a, [np.sum(a * (1 - x))], 0.0, 1.0))
+            self.glob_names, glob0 = ["Gp"], [ut ** 2]
+        elif flow in ("cp_kkh", "cp_cpqs"):
+            a = w / nu                              # nu U' = tau0 - Gp y + R_xy, int U' = wall speed difference
+            du = 1.0 if flow == "cp_kkh" else 2.0
+            rows.append(((0, 1), a, [np.sum(a)], -self.Gp * np.sum(a * x), du))
+            self.glob_names, glob0 = ["tau0"], [ut ** 2]
+        elif flow == "cp_flowrate":
+            Uw = p["Re_w"] / p["Re_q"]
+            a = w / nu
+            rows.append(((0, 1), a, [np.sum(a), -np.sum(a * x)], 0.0, -Uw))
+            b = -a * x                              # int U = -int y U'
+            rows.append(((0, 1), b, [np.sum(b), -np.sum(b * x)], 0.0, 1.0))
+            self.glob_names, glob0 = ["tau0", "Gp"], [ut ** 2, 0.0]
+        elif flow == "cp_cheng":
+            # nu U' = Gp (2 - y) + R_xy (no shear on the far wall); c = U2/2, M = mean U - U2/2, c^2 + M^2 = 1
+            c = w / nu / 2
+            mm = w * (2 - x) / nu / 2 - c
+            self.cheng = (c, np.sum(c * (2 - x)), mm, np.sum(mm * (2 - x)))
+            self.glob_names, glob0 = ["Gp"], [ut ** 2]
+            rows.append(((0, 1), None, None, 0.0, 1.0))
+        elif flow == "injection":
+            # nu U' = tau0 - Gp y + V U + R_xy; U = 0 at both walls, mean 1 (rows written in residual/jacobian)
+            self.glob_names, glob0 = ["tau0", "Gp"], [ut ** 2, ut ** 2]
+            rows += [("u_end",), ("u_mean",)]
         else:
             self.glob_names, glob0 = [], []
         self.rows, self.glob0 = rows, np.array(glob0, float)
         self.ng = len(glob0)
 
     # -------------------------------------------------------------- mean flow
-    def shear(self, R, glob):
+    def shear(self, R, glob, U=None):
         """Velocity gradients at all nodes: (dU/dx-normal, f' = (w/r)' or None)."""
         x, nu = self.x, self.nu
         f = None
         U1 = np.zeros_like(x)
-        if self.flow == "channel":
+        if self.flow == "annulus":
+            U1 = (R[:, 0, 1] + glob[0] / x - glob[1] * x / 2) / nu
+        elif self.flow == "open_channel":
+            U1 = (glob[0] * (1 - x) + R[:, 0, 1]) / nu
+        elif self.flow in ("cp_kkh", "cp_cpqs"):
+            U1 = (glob[0] - self.Gp * x + R[:, 0, 1]) / nu
+        elif self.flow == "cp_flowrate":
+            U1 = (glob[0] - glob[1] * x + R[:, 0, 1]) / nu
+        elif self.flow == "cp_cheng":
+            U1 = (glob[0] * (2 - x) + R[:, 0, 1]) / nu
+        elif self.flow == "injection":
+            U1 = (glob[0] - glob[1] * x + self.V * U + R[:, 0, 1]) / nu
+        elif self.flow == "channel":
             U1 = (self.Gp * (1 - x) + R[:, 0, 1]) / nu
         elif self.flow == "couette":
             U1 = (glob[0] + R[:, 0, 1]) / nu
@@ -232,8 +297,16 @@ class Case:
         for c, (i, j) in enumerate(self.comps):
             R[self.i0:self.i1, i, j] = Y[:, c]
             R[self.i0:self.i1, j, i] = Y[:, c]
-        L[self.i0:self.i1] = Y[:, -1]
+        L[self.i0:self.i1] = Y[:, self.lcol]
         return R, L, q[m * nv:]
+
+    def velocity(self, q):
+        """The nodal U of a flow that carries it as an unknown (zero on the walls), else None."""
+        if not self.field_u:
+            return None
+        U = np.zeros(len(self.x))
+        U[self.i0:self.i1] = q[:self.m * self.nv].reshape(self.m, self.nv)[:, -1]
+        return U
 
     def ext(self, F, parity=None):
         """Add ghost values of a nodal field."""
@@ -324,7 +397,8 @@ class Case:
         i = slice(self.i0, self.i1)
         k, dk, dL, W, F1, c, cross = self.blend(R, L)
         g, g1, g2 = self.g, self.g1, self.g2
-        U1, f = self.shear(R, glob)
+        U = self.velocity(q)
+        U1, f = self.shear(R, glob, U)
         G = np.zeros((N, 3, 3))
         if self.flow != "curved_channel":
             G[:, 0, 1] = U1
@@ -383,14 +457,32 @@ class Case:
               - 2 * (dmu * g1i * gi + mui * (g2i * gi - g1i ** 2 + curv))
               + mui * (gi * dLi - 2 * g1i) ** 2
               + c["sd"][i] * cross[i] * gi ** 2 / W[i]) / gi ** 2
+        if self.V:                                   # mean convection by the transpiration velocity
+            FR = FR - self.V * self.der(self.ext(R, True))[i]
+            Fw = Fw - self.V * (dLi - 2 * g1i / gi)
         F = np.empty((self.m, self.nv))
         for n_, (a_, b_) in enumerate(self.comps):
             F[:, n_] = FR[:, a_, b_]
-        F[:, -1] = Fw
+        F[:, self.lcol] = Fw
+        if self.field_u:                             # U_i - U_(i-1) = trapezoid of U', from the wall y = 0
+            F[:, -1] = -(U[i] - U[self.i0 - 1:self.i1 - 1] - np.diff(x)[self.i0 - 1:self.i1 - 1]
+                         * 0.5 * (U1[i] + U1[self.i0 - 1:self.i1 - 1]))
         if self.top == "sym":
             F[-1, self.comps.index((0, 1))] = -Ri[-1, 0, 1] / nu
         con = []
-        for (a_, b_), wt, cg, fixed, target in self.rows:
+        for row in self.rows:
+            if row[0] == "u_end":                    # the last trapezoid reaches U = 0 on the far wall
+                con.append(-(U[-2] + (x[-1] - x[-2]) * 0.5 * (U1[-1] + U1[-2])))
+                continue
+            if row[0] == "u_mean":
+                con.append(1.0 - np.sum(self.w * U) / (x[-1] - x[0]))
+                continue
+            (a_, b_), wt, cg, fixed, target = row
+            if wt is None:
+                c_, cg_, mm, mg = self.cheng
+                con.append(target - np.hypot(np.sum(c_ * R[:, a_, b_]) + cg_ * glob[0],
+                                             np.sum(mm * R[:, a_, b_]) + mg * glob[0]))
+                continue
             con.append(target - (np.sum(wt * R[:, a_, b_]) + np.dot(cg, glob) + fixed))
         return np.concatenate([F.ravel(), con])
 
@@ -402,12 +494,12 @@ class Case:
         k = 0.5 * np.trace(R, axis1=1, axis2=2)[self.i0:self.i1]
         Y = q[:nloc].reshape(m, nv)
         h = np.empty((m, nv))
-        h[:, :-1] = 1e-7 * (k[:, None] + 1e-6 * np.max(k))
-        h[:, -1] = 1e-7
+        h[:] = 1e-7 * (k[:, None] + 1e-6 * np.max(k))
+        h[:, self.lcol:] = 1e-7
         rows, cols, vals = [], [], []
         # flows with swirl are non-local through w/r: w/r is held at q in the Jacobian only, so the iteration
         # still converges to the root of the full residual
-        U1, f = self.shear(R, glob)
+        U1, f = self.shear(R, glob, self.velocity(q))
         wr = None if f is None else self.swirl(f) + (self.Om if self.inertial else 0.0)
         F0 = self.residual(q, wr)
         # a residual reaches two nodes each side (coefficients at a neighbour use derivatives there)
@@ -434,8 +526,26 @@ class Case:
             rows.append(nzr)
             cols.append(np.full(len(nzr), nloc + j))
             vals.append(dF[nzr])
-        for n_, (comp, wt, cg, fixed, target) in enumerate(self.rows):
+        for n_, row in enumerate(self.rows):
+            if row[0] == "u_end":                    # derivatives by the last node's U and shear stress
+                h_ = self.x[-1] - self.x[-2]
+                v = self.comps.index((0, 1))
+                rows.append(np.full(2, nloc + n_))
+                cols.append(np.array([(m - 1) * nv + nv - 1, (m - 1) * nv + v]))
+                vals.append(np.array([-(1 + 0.5 * h_ * self.V / self.nu), -0.5 * h_ / self.nu]))
+                continue
+            if row[0] == "u_mean":
+                rows.append(np.full(m, nloc + n_))
+                cols.append(np.arange(m) * nv + nv - 1)
+                vals.append(-self.w[self.i0:self.i1] / (self.x[-1] - self.x[0]))
+                continue
+            comp, wt, cg, fixed, target = row
             v = self.comps.index(comp)
+            if wt is None:
+                c_, cg_, mm, mg = self.cheng
+                S = R[:, comp[0], comp[1]]
+                cv, mv = np.sum(c_ * S) + cg_ * glob[0], np.sum(mm * S) + mg * glob[0]
+                wt = (cv * c_ + mv * mm) / np.hypot(cv, mv)
             rows.append(np.full(m, nloc + n_))
             cols.append(np.arange(m) * nv + v)
             vals.append(-wt[self.i0:self.i1])
@@ -447,7 +557,7 @@ class Case:
     def start(self, factor=1.0):
         x, nu, d = self.x, self.nu, self.d
         ut = self.p.get("utau", 0.05)
-        half = 0.5 * (x[-1] - x[0]) if self.flow in ("rotating_channel", "curved_channel") else 1.0
+        half = 0.5 * (x[-1] - x[0]) if self.flow in TWO_WALLS else 1.0
         nt = factor * np.minimum(0.41 * ut * d, 0.09 * ut * half)
         above = d[nt > nu]
         d0 = above.min() if above.size else half
@@ -459,7 +569,13 @@ class Case:
             if i == j:
                 Y[:, n_] = 2.0 / 3 * k
         sh = None
-        if self.flow == "channel":
+        if self.flow == "open_channel":
+            sh, tau = (0, 1), -ut ** 2 * (1 - x)
+        elif self.flow == "annulus" or (self.flow in TWO_WALLS and self.flow not in ("rotating_channel",
+                                                                                    "curved_channel")):
+            mid = 0.5 * (x[0] + x[-1])
+            sh, tau = (0, 1), ut ** 2 * (x - mid) / (mid - x[0])
+        elif self.flow == "channel":
             sh, tau = (0, 1), -self.Gp * (1 - x)
         elif self.flow == "couette":
             sh, tau = (0, 1), -ut ** 2 * np.ones_like(x)
@@ -470,7 +586,9 @@ class Case:
         else:
             sh, tau = (1, 2), ut ** 2 * np.clip(x - self.R, -0.5, 0.5) * 2
         Y[:, self.comps.index(sh)] = tau * damp * np.minimum(1.0, k / (ut ** 2 / 0.3))
-        Y[:, -1] = np.log(om * np.where(self.g > 0, self.g, 1.0) ** 2)
+        Y[:, self.lcol] = np.log(om * np.where(self.g > 0, self.g, 1.0) ** 2)
+        if self.field_u:
+            Y[:, -1] = 1.2 * np.minimum(1.0, d) ** (1.0 / 7)
         return np.concatenate([Y[self.i0:self.i1].ravel(), self.glob0])
 
     # -------------------------------------------------------------- solve
@@ -482,6 +600,8 @@ class Case:
         m, nv, ng = self.m, self.nv, self.ng
         nloc = m * nv
         M = np.concatenate([np.ones(nloc), np.zeros(ng)])
+        if self.field_u:
+            M[nv - 1:nloc:nv] = 0.0              # U is a quadrature, not a state: no pseudo-time term
         F = self.residual(q)
         # pseudo-time step: bounded by cap/u_tau, beyond which the iteration does not contract
         unit = 1.0 / self.p.get("utau", 0.05)
@@ -497,7 +617,7 @@ class Case:
                 R, L, _ = self.fields(qn)
                 k = 0.5 * np.trace(R, axis1=1, axis2=2)[self.i0:self.i1]
                 k0 = 0.5 * np.trace(self.fields(q)[0], axis1=1, axis2=2)[self.i0:self.i1]
-                dL = np.abs(dq[:nloc].reshape(m, nv)[:, -1]).max()
+                dL = np.abs(dq[:nloc].reshape(m, nv)[:, self.lcol]).max()
                 ok = np.all(np.isfinite(qn)) and np.all(k > 0.2 * k0) and dL < 1.0
                 if ok:
                     ok = np.max(k) < 3 * np.max(k0) + 1e-12
@@ -514,7 +634,7 @@ class Case:
             change = np.inf if out_old is None else np.max(np.abs(out - out_old) / np.abs(out))
             out_old = out
             rel = np.abs(dq[:nloc].reshape(m, nv))
-            rel = max(rel[:, -1].max(), rel[:, :-1].max() / np.max(k))
+            rel = max(rel[:, self.lcol:].max(), rel[:, :self.lcol].max() / np.max(k))
             if verbose:
                 print(it, f"dt={dt:.2e} dq={rel:.2e} out={out}")
             hist = hist + 1 if (change < tol and rel < 1e-7 and dt >= 0.99 * dtmax) else 0
@@ -527,17 +647,52 @@ class Case:
     def laminar(self):
         """Laminar solution of the same mean-flow discretisation (all stresses zero)."""
         q = np.zeros(self.m * self.nv + self.ng)
+        if self.flow in ("cp_cheng", "injection"):    # Newton on the discrete mean flow (stresses zero)
+            nloc = self.m * self.nv
+            free = np.r_[np.arange(self.m) * self.nv + self.nv - 1 if self.field_u else np.arange(0),
+                         np.arange(nloc, nloc + self.ng)].astype(int)
+            rows = np.r_[free[:-self.ng], np.arange(nloc, nloc + self.ng)].astype(int)
+            q[-self.ng:] = 1e-3
+            for _ in range(20):
+                J = self.jacobian_mean(q, free, rows)
+                q[free] -= np.linalg.solve(J, self.residual(q)[rows])
+            return q
         if self.ng:
             Mg = np.array([r[2] for r in self.rows])
             q[-self.ng:] = np.linalg.solve(Mg, [r[4] - r[3] for r in self.rows])
         return q
 
+    def jacobian_mean(self, q, free, rows):
+        """Dense finite-difference Jacobian of the mean-flow unknowns (laminar check only)."""
+        F0 = self.residual(q)
+        J = np.empty((len(rows), len(free)))
+        for k, i in enumerate(free):
+            qp = q.copy()
+            qp[i] += 1e-7
+            J[:, k] = (self.residual(qp) - F0)[rows] / 1e-7
+        return J
+
     # -------------------------------------------------------------- outputs
     def outputs(self, q):
         R, L, glob = self.fields(q)
         x, nu, w = self.x, self.nu, self.w
-        U1, f = self.shear(R, glob)
+        U1, f = self.shear(R, glob, self.velocity(q))
         flow = self.flow
+        tau = nu * U1                                   # wall shear stress where y = wall
+        if flow == "open_channel":
+            return {"Ub_plus": 1 / np.sqrt(tau[0])}
+        if flow == "annulus":
+            return {"Cf_inner": 2 * abs(tau[0]), "Cf_outer": 2 * abs(tau[-1])}
+        if flow in ("cp_kkh", "cp_flowrate"):
+            half = 0.5 if flow == "cp_flowrate" else 1.0
+            fixed, moving = (tau[0], tau[-1]) if flow == "cp_kkh" else (tau[-1], tau[0])
+            return {"Retau_fixed": np.sqrt(abs(fixed)) * half / nu, "Retau_moving": np.sqrt(abs(moving)) * half / nu}
+        if flow == "cp_cpqs":
+            return {"Retau_fpg": np.sqrt(abs(tau[0])) / nu}
+        if flow == "cp_cheng":
+            return {"Retau_top": np.sqrt(abs(tau[0])) / nu}
+        if flow == "injection":
+            return {"Cf_blown": 2 * abs(tau[0]), "Cf_suction": 2 * abs(tau[-1])}
         if flow == "channel":
             ut = np.sqrt(nu * U1[0])
             Ub = np.sum(w * (1 - x) * U1)
