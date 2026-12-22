@@ -29,3 +29,8 @@ audited: the Corenflos target (below). The accidental run agrees with this one e
 - Disclosed: a summary of the adapter's output printed grid values of annulus records (inner wall, radius ratios 0.0244 to 0.5, both models) to the coordinator just before the one publish call. The
   answers were already written and nothing was changed after it.
 - Files: `records/`, `runs.jsonl`, `logs/` (shard logs), `answers.json` with its notes, `scores.md`; the publish call is in `../publishes.jsonl`.
+
+**Solver check, 2026-12-22** ([ruling](../../judge/b1d_solver_check_runs12.md)): every part was solved again and matched its record bit for bit, and no accepted solve is
+falsely converged; no status or score changes. Two things to say with the scores: six rows (five CPQS, Corenflos intermediate) were started with the scored wall's
+friction velocity on both walls, where SPEC section 4 asks for each wall's own (own-wall starts: same statuses, at most 0.029 of the grid limit apart); and the eight
+accepted sink-flow solves at K 1.5e-6 (k-ω, SST) exceeded the residual criterion set beforehand, at free-stream nodes, without effect on the value.

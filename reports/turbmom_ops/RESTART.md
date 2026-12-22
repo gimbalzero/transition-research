@@ -19,12 +19,10 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
 - **Run 2, SST on the wall flows: published once and [audited](judge/b1d_run2_audit.md), upheld with limits:** 18 of 112. Read
   [run2/README.md](b1d/run2/README.md) with the [scores](b1d/run2/scores.md): the rough-wall misses belong to the form used (no F3 term). None of the
   three standard models passes a rotation or curvature row; 65 of 112 rows are passed by none.
-- **Open check on runs 1 and 2 (2026-12-22, 19:50 UTC).** A judge found false convergence in the k-ε solver near a low-stress wall ("change is small" passes, an equation
-  is unsolved; [report](judge/b1d_baseline_ke_rc_gates.md), part 2) and that six rows start from a copied wall value. Whether the frozen k-ω, SST and S-A solves are
-  touched is being tested by the wall-flow helper (`claude/b1d-solver-1d`). Until then quote runs 1 and 2 with "solver check pending". Version 1 is another solver,
-  confirmed by the judge's own on ten rows.
-- **Free shear:** the solver is upheld with limits (branch `claude/b1d-solver-free`); its last check log is being finished. Then S-A, k-ω
-  and SST are scored on the five rows.
+- **Solver check of runs 1 and 2: done, scores stand** ([ruling](judge/b1d_solver_check_runs12.md)). 264 parts reproduced bit for bit; no accepted solve is a false
+  state. Six rows had a copied start for the second wall (disclosed). Every further solver shows a direct equation residual off the rows before it is trusted.
+- **Free shear:** S-A and SST judged fit and run once on the five rows ([launch 4](b1d/launch4.md)); sealed until k-ω is in or ruled out, then all three are
+  published together. k-ω: residuals, order of accuracy and r = 0.6 being finished (`claude/b1d-solver-free`). Then version 1, after its own free-shear statement.
 - Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
   `b1d_run_rows.py`, `b1d_adapter.py`, `b1d_publish.py`.
 
@@ -76,6 +74,9 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
 1. SSG/LRR-omega part one: runs complete, page and part-two freeze checked, opened once, audited.
 2. Free shear: final logs and replays, the final wall commit, judge's gate; S-A, k-ω and SST on the five rows (k-ω may follow later), then version 1.
 3. Side columns S-A-RC and SST-VRC: audit. k-ε: runner and page checked, then run.
+   *Started early, 2026-12-22 (about 21:50 UTC), because no yardstick score can change them:* low-Reynolds damping (`claude/v2-low-re-damping`) and rough walls
+   (`claude/v2-rough-walls`), one session each, on the current Opus: both are derivations that failed or stalled before. The non-local carrier waits for the SSG/LRR-omega scores;
+   then its candidates go to separate sessions in parallel.
 4. Version 2's direction is chosen from the diagnosis and these scores; derived, judged, frozen, scored once. Separate pieces: a carrier of non-local effects
    (rotation, curvature, two walls, history), low-Reynolds damping, rough walls (D90).
 

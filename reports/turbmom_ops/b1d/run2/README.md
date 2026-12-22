@@ -32,3 +32,8 @@
   non-transitional limits are chosen floors." None of the three standard models passes a rotation or curvature row; 65 rows are passed by none, 6 by all.
 - **May not be said:** an overall ranking (SST passes fewest, yet its median error of 8.3% is below k-omega's 9.0%; S-A 5.8%); "SST fails on rough walls"
   without naming the form; any final headline.
+
+**Solver check, 2026-12-22** ([ruling](../../judge/b1d_solver_check_runs12.md)): every part was solved again and matched its record bit for bit, and no accepted solve is
+falsely converged; no status or score changes. Two things to say with the scores: six rows (five CPQS, Corenflos intermediate) were started with the scored wall's
+friction velocity on both walls, where SPEC section 4 asks for each wall's own (own-wall starts: same statuses, at most 0.029 of the grid limit apart); and the eight
+accepted sink-flow solves at K 1.5e-6 (k-ω, SST) exceeded the residual criterion set beforehand, at free-stream nodes, without effect on the value.

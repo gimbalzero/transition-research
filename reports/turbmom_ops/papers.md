@@ -280,7 +280,7 @@ Columns:
 | Hoyas2024 | Hoyas, S. & Oberlack, M. (2024). Turbulent Couette flow up to Re_τ = 2000. J. Fluid Mech. 987, R9. Data: TU Darmstadt FDY DNS database | 10.1017/jfm.2024.369 | data/couette_budget_hoyas2024; data/couette_dns (Cou1000, Cou2000); R12, R51, R67, R80, R92, R100; D37; HUNT #1; B1D bands proposal | Drive |
 | Hu2025APS | Hu, X., Nair, S. S., Wadhai, V. A., Kunz, R. F., Park, G. I. & Yang, X. I. A. (2025). Turbulence characteristics of separated flows. APS DFD 78, K32.4 | https://meetings-archive.aps.org/dfd/2025/k32/4 | prior_art (F27-lmL): abstract only | none (abstract) |
 | HuangBradshaw1995 | Huang, P. G. & Bradshaw, P. (1995). Law of the wall for turbulent flows in pressure gradients. AIAA J. 33(4), 624-632 | 10.2514/3.12624 | prior_art (R61 wall): abstract only | wanted |
-| Huffman1972 | Huffman & Bradshaw (1972). details? | doi? | wanted (R81) | ? |
+| Huffman1972 | Huffman, G. D. & Bradshaw, P. (1972). J. Fluid Mech. 53, 45-60 (from a citing paper) | doi? | wanted (R81) | ? |
 | Hunt1978 | Hunt, J. C. R. & Graham, J. M. R. (1978). J. Fluid Mech. 84, 209 (shear-free blocking). details? | doi? | D27 literature check; not obtained | ? |
 | Hunt1984 | Hunt (1984). details? | doi? | D27 literature check; not obtained | ? |
 | Hunt1987 | Hunt, J. C. R., Spalart, P. R. & Mansour, N. N. (1987). CTR Summer Program 1987 (NASA NTRS 19880013720), wall-blocking dissipation length. details? | https://ntrs.nasa.gov/citations/19880013720 | D27, D28; RESTART | ? |
@@ -1253,3 +1253,15 @@ each is quoted from a compilation that was read.
 | SSG1991 | Speziale, C. G., Sarkar, S. & Gatski, T. B. (1991). Modelling the pressure-strain correlation of turbulence. J. Fluid Mech. 227, 245 (journal pages unverified) | NTRS 19900008687 | b1d/what_a_rule_needs.md: range of rotation; partly read | open |
 | ReifOoiDurbin2000 | Pettersson Reif, B. A., Ooi, A. & Durbin, P. A. (2000). On stably stratified homogeneous shear flows subjected to rotation. CTR Summer Program, 241 | https://web.stanford.edu/group/ctr/ctrsp00/reif.pdf | same; read | open |
 | Laar2026 | Laar, Y., Chedevergne, Bézard & Er-Raiy (2026; other initials not recorded). Modelling strong adverse pressure gradient flows using a two-layer RSM. TSFP14 | https://www.tsfp-conference.org/proceedings/2026/226.pdf | prior_art_reports/length_scale_equation_before.md; read | open |
+| Kays1971 | Kays, W. M. (1971). Heat transfer to the transpired turbulent boundary layer. Stanford report HMT-14 | https://ntrs.nasa.gov/citations/19710026871 | prior_art_reports/low_re_damping_before.md: eqs 19-21, 25; part read (its text holds blowing and suction) | open |
+| Freitag2026 | Freitag (2026; initials and title not recorded). Preprint, Research Square, not reviewed | https://doi.org/10.21203/rs.3.rs-10727561/v1 | same; read | open |
+| Jimenez2004 | Jiménez, J. (2004). Turbulent flows over rough walls. Annu. Rev. Fluid Mech. 36, 173 | https://torroja.dmt.upm.es/pubs/2004/Jimenez_ARFM04.pdf | prior_art_reports/transitional_roughness_before.md: k_s and transitional behaviour; partly read | open |
+| Chung2021 | Chung, D., Hutchins, N., Schultz, M. P. & Flack, K. A. (2021). Annu. Rev. Fluid Mech. 53, 439 | https://www.usna.edu/NAOE/_files/documents/Faculty/schultz/papers_updated2025/Chung,_Hutchins,_Schultz___Flack_ARFM_2021.pdf | same; partly read | open |
+| Genic2019 | Genic & Jacimovic (2019; initials not recorded). ITM Web Conf. 29, 02001 | 10.1051/itmconf/20192902001 | same: transcribes Afzal's friction formula (its eq. 17); partly read | open |
+| Afzal2007 | Afzal, N. (2007). J. Fluids Eng. 129, 1255 (title not recorded) | doi? | same: transitional roughness relation, exponent to be checked in the original; cited elsewhere only | wanted |
+| Ligrani1986 | Ligrani, P. M. & Moffat, R. J. (1986). J. Fluid Mech. 162, 69 (title not recorded) | doi? | same: sand-grain interpolation; cited elsewhere only | wanted |
+| Bradshaw2000 | Bradshaw, P. (2000). Phys. Fluids 12, 1611 (title not recorded) | doi? | same: small-roughness limit; cited elsewhere only | wanted |
+| Ibrahim2021 | Ibrahim et al. (2021; names and title not recorded) | arXiv:2006.16118 | same: virtual origins; partly read | open |
+| AbderrahamanElena2019 | Abderrahaman-Elena et al. (2019; title not recorded) | arXiv:1808.10825 | same: channel with cube posts, set-up only; partly read | open |
+| Ma2020 | Ma, Alamé & Mahesh (initials and title not recorded) | arXiv:1907.10716 | same: channel with random roughness, set-up only; partly read | open |
+| AndersonLewis1971 | Anderson & Lewis (1971; initials and title not recorded). NASA CR-1893 | https://ntrs.nasa.gov/citations/19720003639 | prior_art_reports/low_re_damping_before.md: Cebeci's damping with the stress at y+ 11.8, eqs 57-63; part read | open |
