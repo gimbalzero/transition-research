@@ -1,0 +1,806 @@
+{
+ "format": "b1d-answers-1",
+ "answers": [
+  {
+   "row_id": "rough_pipe.lambda.rk15.logRe6.006",
+   "column": "principle-c1r",
+   "inputs": {
+    "r_over_k": 15.0,
+    "Re_D": 1013911.3857366799
+   },
+   "single_code": false,
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 3148.137289194603,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.05502554339512669,
+       "values": [
+        0.05502577555688967,
+        0.05502554339522195
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 3148.137289194603,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.05502554339512669,
+       "values": [
+        0.05502577555688967,
+        0.05502554339522195
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "8596740bec3df725af9aaf486748f1ed2a4b7dbb",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "second_code": {
+    "max_rel_difference": 3.2e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk30.6.logRe6.000",
+   "column": "principle-c1r",
+   "inputs": {
+    "r_over_k": 30.6,
+    "Re_D": 1000000.0
+   },
+   "single_code": false,
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 2706.718790153221,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.04181640671391171,
+       "values": [
+        0.0418167591721543,
+        0.04181640671391171
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 2706.718790153221,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.04181640671391171,
+       "values": [
+        0.0418167591721543,
+        0.04181640671391171
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "8596740bec3df725af9aaf486748f1ed2a4b7dbb",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "second_code": {
+    "max_rel_difference": 3.2e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk60.logRe5.962",
+   "column": "principle-c1r",
+   "inputs": {
+    "r_over_k": 60.0,
+    "Re_D": 916220.4901219992
+   },
+   "single_code": false,
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 2211.7112908102463,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.03326142904193977,
+       "values": [
+        0.033261899413044034,
+        0.03326142904193977
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 2211.7112908102463,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.03326142904193977,
+       "values": [
+        0.033261899413044034,
+        0.03326142904193977
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "8596740bec3df725af9aaf486748f1ed2a4b7dbb",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "second_code": {
+    "max_rel_difference": 3.2e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk126.logRe5.970",
+   "column": "principle-c1r",
+   "inputs": {
+    "r_over_k": 126.0,
+    "Re_D": 933254.3007969905
+   },
+   "single_code": false,
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 2012.8678047227982,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.026554065774774434,
+       "values": [
+        0.026554526497331046,
+        0.026554065774774434
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 2012.8678047227982,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.026554065774774434,
+       "values": [
+        0.026554526497331046,
+        0.026554065774774434
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "8596740bec3df725af9aaf486748f1ed2a4b7dbb",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "second_code": {
+    "max_rel_difference": 3.2e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rough_pipe.lambda.rk252.logRe5.991",
+   "column": "principle-c1r",
+   "inputs": {
+    "r_over_k": 252.0,
+    "Re_D": 979489.9854086981
+   },
+   "single_code": false,
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 1921.2483021332869,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.02196508355577241,
+       "values": [
+        0.02196551530530194,
+        0.021965083555788932
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 1921.2483021332869,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.02196508355577241,
+       "values": [
+        0.02196551530530194,
+        0.021965083555788932
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "8596740bec3df725af9aaf486748f1ed2a4b7dbb",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "second_code": {
+    "max_rel_difference": 3.2e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rough_channel.dU.Retau750.kplus75",
+   "column": "principle-c1r",
+   "inputs": {
+    "Re_tau": 750.0,
+    "k_over_H": 0.1,
+    "k_s_over_k": 1.05
+   },
+   "single_code": false,
+   "solves": {
+    "rough": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 68.08984666749353,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 10.799061653512391,
+       "values": [
+        10.798953116160407,
+        10.799061653512391
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 68.08984666749353,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 10.799061653512391,
+       "values": [
+        10.798953116160407,
+        10.799061653512391
+       ],
+       "status": "turbulent"
+      }
+     ]
+    },
+    "smooth": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 68.08984620185225,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 18.221596778373062,
+       "values": [
+        18.220847939440727,
+        18.221596778373062
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 68.08984620185225,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 18.221596778373062,
+       "values": [
+        18.220847939440727,
+        18.221596778373062
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "8596740bec3df725af9aaf486748f1ed2a4b7dbb",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "second_code": {
+    "max_rel_difference": 3.2e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rough_channel.dU.Retau1000.kplus100",
+   "column": "principle-c1r",
+   "inputs": {
+    "Re_tau": 1000.0,
+    "k_over_H": 0.1,
+    "k_s_over_k": 1.05
+   },
+   "single_code": false,
+   "solves": {
+    "rough": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 90.95321684704803,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 10.783553839206684,
+       "values": [
+        10.783416005521444,
+        10.783553839206684
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 90.95321684704803,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 10.783553839206684,
+       "values": [
+        10.783416005521444,
+        10.783553839206684
+       ],
+       "status": "turbulent"
+      }
+     ]
+    },
+    "smooth": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 90.95270060151668,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 18.92872616526891,
+       "values": [
+        18.927935103810736,
+        18.92872616526891
+       ],
+       "status": "turbulent"
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 90.95270060151668,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 18.92872616526891,
+       "values": [
+        18.927935103810736,
+        18.92872616526891
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "8596740bec3df725af9aaf486748f1ed2a4b7dbb",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "second_code": {
+    "max_rel_difference": 3.2e-07
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "rough_channel.dU_trans.barros_p05.pt06",
+   "column": "principle-c1r",
+   "inputs": {
+    "Re_tau": 1199.5283018867926,
+    "k_s_over_delta": 0.00424,
+    "k_s_plus": 5.086,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)"
+   },
+   "single_code": false,
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "none",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "status": "cannot run"
+  },
+  {
+   "row_id": "rough_channel.dU_trans.barros_p15.pt26",
+   "column": "principle-c1r",
+   "inputs": {
+    "Re_tau": 4776.190476190476,
+    "k_s_over_delta": 0.0016799999999999999,
+    "k_s_plus": 8.024,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)"
+   },
+   "single_code": false,
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "none",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "status": "cannot run"
+  },
+  {
+   "row_id": "rough_channel.dU_trans.grit.Retau180.kplus15",
+   "column": "principle-c1r",
+   "inputs": {
+    "Re_tau": 180.0,
+    "k_s_over_delta": 0.0725,
+    "k_s_plus": 13.05,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "single_code": false,
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "none",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "status": "cannot run"
+  },
+  {
+   "row_id": "rough_channel.dU_trans.graphite.Retau90.kplus15",
+   "column": "principle-c1r",
+   "inputs": {
+    "Re_tau": 90.0,
+    "k_s_over_delta": 0.2222222222222222,
+    "k_s_plus": 20.0,
+    "k_s_source": "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "single_code": false,
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "none",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "status": "cannot run"
+  },
+  {
+   "row_id": "rough_channel.dU_trans.grit.Retau240.kplus40",
+   "column": "principle-c1r",
+   "inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.145,
+    "k_s_plus": 34.8,
+    "k_s_source": "k_s = 0.87 S_z5x5 (Thakkar, Busse and Sandham 2018), matched to the fully rough law at their high k+",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "single_code": false,
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "none",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "status": "cannot run"
+  },
+  {
+   "row_id": "rough_channel.dU_trans.graphite.Retau240.kplus40",
+   "column": "principle-c1r",
+   "inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.2222222222222222,
+    "k_s_plus": 53.33,
+    "k_s_source": "k_s about (4/3) S_z5x5 (Busse, Thakkar and Sandham 2017), from their fully rough runs",
+    "measure": "smooth minus rough centre-line U+ at the same Re_tau (the source's definition; apply it to the model)"
+   },
+   "single_code": false,
+   "solves": {
+    "smooth": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      }
+     ]
+    },
+    "rough": {
+     "starts": [
+      {
+       "start": 1,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      },
+      {
+       "start": 2,
+       "iteration_converged": false,
+       "cannot_run": "no defined form",
+       "status": "cannot run"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "none",
+    "script": "tools/b1d_v1r_rows.py"
+   },
+   "status": "cannot run"
+  }
+ ],
+ "columns": {
+  "principle-c1r": {
+   "cal_key": null,
+   "reference": null,
+   "section8": {
+    "rough_wall": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1r_check.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_v1r_check.log"
+     }
+    }
+   }
+  }
+ }
+}

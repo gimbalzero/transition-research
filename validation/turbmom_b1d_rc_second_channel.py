@@ -4,7 +4,9 @@ The first code converges on no grid to 3200 intervals at Ro 1.0 and 2.2 (turbmom
 `b1d_second.solve` as it stands (its own list of starts and meshes of 20 to 160 elements), with the factor added from the
 tensor formula as in turbmom_b1d_rc_compare.py.  Control on the same cases: SST without the correction.
 "Converges", fixed before the run and as in the comparison: the code reports converged and its last refinement changes
-the outputs by less than 2e-4.  It says nothing about whether a solution exists."""
+the outputs by less than 2e-4.  It says nothing about whether a solution exists.  Of a solve that does not converge
+nothing else is printed: its numbers are no result and differ between processor classes."""
+import os
 from multiprocessing import Pool
 
 import numpy as np
@@ -25,12 +27,19 @@ def job(args):
     name, corrected = args
     np.seterr(all="ignore")
     second.Problem = Second if corrected else Plain
+    screen, null = os.dup(1), os.open(os.devnull, os.O_WRONLY)      # BLAS complains on stdout when a solve runs away
+    os.dup2(null, 1)
     try:
         r = second.solve(MINE[name], "sst")
     except Exception as exc:                                   # noqa: BLE001 (a failure of the second code is a result)
-        return f"raised {type(exc).__name__}"
-    ok = r["converged"] and r["change"] < 2e-4
-    return (f"{'converges' if ok else 'does NOT converge':17s} flag {r['converged']} change {r['change']:8.1e} "
+        return f"does NOT converge (raised {type(exc).__name__})"
+    finally:
+        os.dup2(screen, 1)
+        os.close(screen)
+        os.close(null)
+    if not (r["converged"] and r["change"] < 2e-4):
+        return "does NOT converge"
+    return (f"{'converges':17s} flag {r['converged']} change {r['change']:8.1e} "
             f"elements {r['elements']} mu_t/mu {r['max_mut_ratio']:.3g} "
             + " ".join(f"{k} {r[k]:.6g}" for k in ("Retau_unstable", "Retau_stable"))
             + (f" other settled states {len(r['other_states'])}" if r.get("other_states") else ""))

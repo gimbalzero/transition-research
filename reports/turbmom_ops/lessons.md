@@ -106,3 +106,4 @@ comparison case per flow had passed; the judge's sweep against the second code f
   curvature, thin ring), and never interpolate around a row. The guard itself is to be widened with the next solver version.
   The same day the judge found one more that the hand check had missed: for a law without a surface term, an open channel is half a plain channel, so a plain or unrotated channel at Re_b 20000 is the open-channel row.
   Compare the equations and the viscosity, not the names.
+- **A shell with `PYTHONUNBUFFERED=1` hides lost output.** A child that ends with `os._exit` drops what it has not flushed; that passed here and failed on the CI runner. Flush before `os._exit`, and try such a script with the variable unset.

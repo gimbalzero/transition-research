@@ -16994,6 +16994,202 @@ The transitional rows' k_s uncertainty is in `turbmom_ops/b1d/ks_uncertainty.md`
 ### 10. After the test
 Not tested.
 
+
+
+## D90 revision 1 (2026-12-22). What must the rule do at a **fully rough** wall? Status: SOUND WITH LIMITS (`turbmom_ops/judge/D90r1_derivation.md`, at 7ea3dd99); corrected to its findings; superseded, not refuted, by revision 2 (section 11)
+
+Branch `claude/v2-rough-walls`. Scope: fully rough walls only. The transition is outside it and has no form (section 8). Longer page, with the judge's eight
+findings on D90 answered one by one: `turbmom_ops/ideas/rough_wall_v2.md`. Code: `src/turbmom/b1d_rough.py`, an option in a new file. All numbers are
+screen-grade. No benchmark row was solved and nothing was compared with a row's target.
+
+**May claim:** given k_s and a zero plane, a defined fully rough form with one imported constant, in channel, pipe, annulus, Couette flow and between two different
+walls, in two independent codes that agree. It is the simplest form, **not distinguished from its rivals**. **May not claim:** predicted roughness drag; support for the
+shift from any friction or outer-velocity result; any form for transitional walls; **R4, R9 or R10 met**; any roughness row as a prediction (all 13 are
+calibration, SPEC section 9); novelty.
+
+### 1. Question and literature
+Version 1 has no form on rough walls. A displaced wall in a mixing length is old (Rotta 1962; Cebeci & Chang 1978, both through secondary sources). Here only the
+way the shift is obtained differs: from the rule's own smooth profile and the definition of k_s.
+
+### 2. Governing equations
+Mean momentum averaged in time and along the wall, above the highest element: the total stress is linear in y (channel), τ_w r/R (pipe), a r + b/r (annulus),
+constant (Couette). Derived independently by the author of the second code, who agrees. y starts at a zero plane that the case supplies. The layer
+among the elements is not resolved.
+
+### 3. Consequences
+- **E90r.1** the stress laws of section 2.
+- **E90r.2** (dimensions) near the wall U⁺ = F(y⁺, k⁺, shape). *Fully rough* means that ν has dropped out of the drag: far above the elements and far below the
+  outer layer U⁺ = ln(y/k)/κ + a number of the shape. k_s is the length that turns that number into B_s. **This is the definition of k_s**. With one κ on smooth and rough walls (assumption Aκ, not exact: Meyer reports a varying rough slope),
+  ΔU⁺ = ln(k_s⁺)/κ + B₀ − B_s holds for every fully rough surface, whatever its shape and its transition.
+
+### 4. Assumptions and constants
+| # | Statement | Should fail |
+|---|---|---|
+| A134 | away from the elements the rule is unchanged | large k_s/h; ridges |
+| A135 | the whole effect on the length is one shift δ of the wall distance, in the length and the damping | among the elements |
+| Aκ | one κ on smooth and rough walls | tall ribs (Meyer 1979) |
+| B_s = 8.5 | imported from Nikuradse's sand pipes: one new constant, not fitted by us | all 13 roughness rows count as calibration (SPEC section 9); 5 are its source, 2 take k_s from a fit to it. Registry: `constants/drafts/d90_rough_walls.json` |
+
+Inputs per case: k_s, the zero plane, and the declaration that the wall is fully rough, made by the benchmark's row class `rough_wall` (SPEC section 9). k_s comes from
+measured drag, so **R9 is not met**. The third input is a **validity window: R4 and R10 are not met** until the transition has a form. The code refuses a rough wall that is
+not declared, and the row is "cannot run".
+
+### 5. Derived results (under A134, A135, B_s)
+Form: d → d + δ in l and in D; U = the wall's speed at y = 0; U₀⁺(δ⁺) = ln(k_s⁺)/κ + B₀ − B_s, with U₀ the rule's smooth constant-stress profile and B₀ its
+intercept (5.0579 for version 1; both are computed, so they move with a refit).
+- **D90r.1** constant stress: U_r⁺(y⁺) = U₀⁺(y⁺ + δ⁺) − U₀⁺(δ⁺). The equation contains y only as y + δ.
+- **D90r.2** δ/k_s → e^(−κB_s) = 0.0331, l(0)/k_s → 0.0133, slowly: δ/k_s is 0.099, 0.054, 0.036 at k_s⁺ 90, 300, 1000.
+- **D90r.3** a wall with k_s = 0 takes version 1's own function: bit-identical.
+- **D90r.4** at a finite height ΔU⁺ falls short of the input by about δ/(κy). A finite channel does not return the input (D90's screen S1).
+- **D90r.5** at the same ΔU⁺, slip, added length, changed damping and k-ω with Wilcox's ω differ from the shift by at most 0.25 in centre-line, bulk and
+  0.2-0.3 h velocity (S-ROUGH-A: Re_τ 395 and 1000, ΔU⁺ 2.5 to 8). A135 can't be tested there.
+- **D90r.6** the two codes agree within 10⁻⁶ on 15 cases with this law (27 outputs) and 16 with the failed transition law (30 outputs).
+
+### 6. Prediction
+One fully rough wall and one smooth wall, h√(Gh)/ν = 5000, h the half gap:
+
+**P90r: τ_rough/τ_smooth = 1.745, pass band 1.710 to 1.780, at k_s/h = 0.02; and 2.015, pass band 1.972 to 2.058, at k_s/h = 0.04.**
+
+- *Prediction uncertainty* (the band): B_s ± 0.2 gives 0.028 and 0.035; an error of 0.2 u_τ of the rule's own outer velocity on one side only gives about 0.021 and
+  0.025; added in quadrature. Both ranges are chosen; the 0.2 has no basis in
+  data. **Left out of the band:** zero stress at the velocity maximum, and A134.
+- *What version 1's outer error does.* The ratio tests mostly the outer flow and B_s. An error of 0.5 u_τ in the centre-line velocity moves it by 1.0 to 1.3% if both sides
+  share it and by 3% if only the smooth side has it. **Only the one-sided error is larger than the B_s band** (1.6 to 1.7%). A miss of that size would not be specific to the rough-wall form.
+- *It is not specific to the shift* (D90r.5), and a standard model would probably pass too.
+- *Zero stress at the velocity maximum* is built in. Meyer 1979 reports that the two differ in such channels; a miss may come from that.
+- *Numerical error:* below 10⁻⁵. *Measurement spread:* unknown, no source chosen.
+- **Falsified** if a measured ratio lies outside the band by more than the source's own uncertainty plus the numerical error. **No source to test it is known yet** (two searches; a ribbed
+  channel was rejected as far outside A134, page section 6). A source must have its rough side fully rough
+  and k_s known independently of that run. Other parameters are evaluated with the same code before the source's friction is opened.
+
+**Owed at the freeze of version 2, not here:** the prediction for the 7 rows that SPEC section 9 (Entry) asks for. It is made at the freeze gate by the row runner from
+the frozen version, with no comparison shown (coordinator, 2026-12-22).
+
+### 7. Seen
+D90 with its judge report; the inputs of the 13 rough rows; ΔU⁺ of the collocated cubes, after the line of S-ROUGH-B was pushed; the set-up only of Ma, Alamé & Mahesh; the
+heading of D88 above, which states version 1's friction error on pipe rows. That heading was not used to choose the form; the 0.2 u_τ above is a chosen number written with it in
+view. Not opened: Results 39 and 49, any score, the injection/suction data.
+
+### 8. What failed, and what it does not touch
+**A137, "every surface follows sand's transition", failed** its line on cubes (S-ROUGH-B, `turbmom_ops/b1d/screen_rough.md`): largest residual 0.73 against 0.3 with a free factor on
+k_s, and four rival laws failed too. Two doubts belong beside that: the origin of the cubes' k_s is unknown, and the values were read twice by a helper, not by the author.
+
+Why the fully rough part stands without A137:
+- E90r.2 uses no transition law. It is the definition of k_s in the limit where ν has dropped out, and a transition law says only how a surface gets there.
+- **The screen did not leave the form untested.** It compared the channel solution, which holds the form's own shortfall (−0.08 at C06 to −0.46 at C36). Without the channel sand
+  still fails (0.64, judge), and so do the rivals, so A137 stays the broken assumption. The shortfall is section 11.
+- How a surface gets there still decides *whether* a given wall is fully rough. For the five pipe rows k_s⁺ is of order 100 to 3000. For the two channel rows it is 79 and 105. At k_s⁺ 80 the failed
+  sand law differs from this one by 0.013; a surface with Colebrook's slow approach would differ by about 0.12. **That the two channel rows are fully rough is the source's statement, not
+  shown here.**
+
+**Open gap:** the six transitional rows have no form, are printed as "cannot run" and count as not passed. What is missing is a surface property that sets the width of the transition.
+
+### 9. Check scripts
+`validation/turbmom_rough_fully.py`, `turbmom_rough_two_codes.py`, `turbmom_rough_first.py`, `turbmom_rough_second.py`, `turbmom_rough_forms.py`, each with its `.log`; tests
+`tests/test_b1d_rough.py`.
+
+### 10. After the test
+Not tested.
+
+### 11. Found after the judgment: the shift puts the log law's origin below the zero plane
+`validation/turbmom_rough_shortfall.py`; models only. At Re_τ 187 and k_s⁺ 57 the channel returns 0.475 less than the input 6.64 over 0.2 to 0.3 h.
+- 0.408 of it is the shift identity: with d + δ the log law is ln(y + δ), so **its origin lies at y = −δ**, not at the supplied zero plane, y = 0. Both agree far above the elements, where k_s is
+  defined, so **this is not a contradiction of that definition** (judge, revision 2): it is another choice of plane. The other 0.067 comes from the falling stress.
+- The error is about δ/(κy): 0.13 at Re_τ 600, 0.09 at Re_τ 1000 (k_s⁺ 100), 0.03 to 0.05 at Re_τ 3000. In bulk velocity it is larger: 0.60, 0.22, 0.17, 0.06 to 0.09.
+- A form without it: length unchanged, U = 0 from the zero plane up to y = δ, so that U_r = U₀(y) − U₀(δ) above. It has the origin at y = 0, the same constant and the same smooth limit. The
+  shortfall at Re_τ 187 falls to 0.087 (bulk 0.21). **Not adopted:** it is another form and needs its own ruling, and it was found with the cubes' C36 value in view.
+
+
+
+## D90 revision 2 (2026-12-22). A fully rough wall whose log law starts at the zero plane. Status: SOUND WITH LIMITS (`turbmom_ops/judge/D90r1_derivation.md`, last part, at 87bbeda0); corrected to its findings. **The one rough form for version 2** (coordinator, 2026-12-22)
+
+Branch `claude/v2-rough-walls`. It replaces the form of revision 1; everything of revision 1 not named here stands (constant, inputs, scope, limits). Screen-grade; no
+benchmark row was solved.
+
+**How it was found.** The judge of revision 1 warned that at the cubes' case C36 its channel returned about 6.2 where the formula gives 6.65 and the source 6.7. Looking for the cause, off the rows, showed
+that revision 1 puts the origin of the log law at y = −δ, below the supplied zero plane. So this form was written **after C36 was seen, and it moves toward that value. C36 is not support for it.** The reason for the choice, recorded before any prediction for the rows: one plane
+serves the wall stress and the log law, and roughness doesn't change the length. The definition of k_s doesn't decide it: that holds far above the elements, where both revisions agree. **Revision 1 is
+revision 2 with the plane moved down by δ**; it is superseded, not refuted.
+
+**May claim:** given k_s, a zero plane and a wall of the row class `rough_wall`, a defined form with one imported constant that follows the rough log law from about y = k_s upward in a constant-stress
+layer. **May not claim:** R4, R9 or R10 met; any roughness row as a prediction (all 13 are calibration); predicted drag; support from friction data; that the prediction separates it from revision 1;
+novelty.
+
+### 1. Question and literature
+What must a rough wall do so that the log law starts at the plane where the wall stress is taken? This is the classical roughness-length wall, U = (u_τ/κ) ln(y/y₀) with U = 0 at y₀ = k_s/30, known from Nikuradse's
+law and used throughout meteorology (from memory, no source read for this entry). **Nothing here is new** except that y₀ is computed at finite k_s⁺ from the rule's own viscous and damped layer.
+
+### 2. Governing equations
+Revision 1, section 2: the total stress τ(y) above the elements follows from the pressure gradient and is carried linearly (or as the geometry asks) down to the zero plane, where it is τ_w.
+
+### 3. Consequences of the definition of k_s and of Ap
+- **E90s.1** Fully rough, U_r⁺ = ln(y/k_s)/κ + B_s, with y from the zero plane (Aκ: one κ; Ap: the origin). Subtracted from the smooth law ln(y⁺)/κ + B₀ **at the same y** it gives ΔU⁺ = ln(k_s⁺)/κ + B₀ − B_s at every height of the
+  log layer.
+- **E90s.2** In a constant-stress layer a form that keeps this has U_r⁺(y⁺) = U₀⁺(y⁺) − ΔU⁺ in the log layer. Revision 1 has ln(y⁺ + δ⁺) there, which differs by δ/(κy) and meets it only for y ≫ δ.
+
+### 4. Assumptions and constants
+| # | Statement | Should fail |
+|---|---|---|
+| A134, Aκ | as in revision 1 | large k_s/h; ridges; tall ribs |
+| **Ap**, new | the supplied zero plane is both the plane where the stress is τ_w and the origin of the log law | whenever the drag acts at another height than the source's plane. For τ_w the mean height of the surface is exact (`ideas/rough_element_layer.md`); for the log law nothing shows it |
+| **A135′**, replaces A135 | the length is the smooth one, at the true distance from the zero plane; the elements hold the fluid at the wall's speed up to y = δ, and not above | among the elements, where the real velocity rises gradually and has no jump in slope |
+| B_s = 8.5 | **imported**, one value for every wall (SPEC section 9); its source is among our rows | |
+
+No constant is added to revision 1.
+
+### 5. Derived results (under A134, Aκ, A135′, B_s)
+Form: for a point owned by a rough wall, U = the wall's speed for d ≤ δ; for d > δ the smooth rule unchanged, with U₀⁺(δ⁺) = ln(k_s⁺)/κ + B₀ − B_s. δ is the same number as in revision 1.
+- **D90s.1** Constant stress: U_r⁺ = U₀⁺(y⁺) − U₀⁺(δ⁺) for every y > δ. The profile is the smooth one less a constant (test: within 0.002). It is nearly the slip form of
+  S-ROUGH-A, which differs only below δ. Against the rough log law itself, at k_s⁺ 100, it is −2.58 at y = δ, −0.43 at 3δ and +0.02 at y = k_s: **it follows that law from about y = k_s upward, not lower**. For large k_s⁺, δ → k_s/30.2, the classical y₀.
+- **D90s.2** Any channel: the rough profile is the smooth one at the same Re_τ less the constant U_s⁺(δ⁺), so centre line and 0.2-0.3 h lose the same amount.
+- **D90s.3 What is still lost, and why it should be.** At Re_τ 187, k_s⁺ 57 the channel returns 0.087 less than the input. That is U₀⁺(δ⁺) − U_s⁺(δ⁺): the smooth *channel* at height δ lies below the constant-stress
+  profile, because its stress already falls. The definition of k_s holds for y ≪ h, so it doesn't fix a term of order δ/h; the loss goes to zero with it (0.027 at Re_τ 600, 0.005 at 3000). In bulk
+  0.206 is lost: the same 0.087 and 0.119 because the layer below δ carries no flow. Both are properties of the form, not consequences of the definition.
+- **D90s.4 Momentum.** Below δ the fluid does not shear, so the fluid stress is zero there and the elements take the load: τ(δ) at y = δ, and the pressure force on the layer below, G δ in a channel. The sum
+  is τ(δ) + G δ = τ_w. **The wall stress on the zero plane is thus the whole force of the elements**, and no force is missing. That the force τ(δ) acts in one plane is an idealisation; real elements spread it over their height. In a pipe and an annulus the same balance holds with the radii in it.
+- **D90s.5 Smooth limit.** δ = 0 goes through the same formula and is version 1 bit for bit (test); k_s = 0 takes version 1's own function. This limit is not physics: the law is a form only for the declared class.
+- **D90s.6 Size of δ.** At the largest k_s/h of the fully rough channel rows, 0.105, δ/h = 0.0095; at the roughest pipe row δ/R = 0.0022. Small against the flow.
+- **D90s.7 Flows.** Channel, pipe, annulus, Couette flow and two different walls, by the equations of `turbmom_ops/b1d/rough_equations.md` section 5. In Couette flow the layer moves with its wall.
+- **D90s.8 Two codes** agree within 10⁻⁶ on 15 cases, 27 outputs. The second was written from the equations page alone; its author derived D90s.4 independently, for the pipe and the annulus as well.
+
+### 6. Prediction, both revisions side by side
+One fully rough and one smooth wall, h√(Gh)/ν = 5000, h the half gap; τ_rough/τ_smooth:
+
+| k_s/h | revision 1 | **revision 2** | pass band of revision 2 |
+|---|---|---|---|
+| 0.02 | 1.7445 | **1.744** | 1.709 to 1.780 |
+| 0.04 | 2.0149 | **2.015** | 1.971 to 2.058 |
+
+**P90s: 1.744, pass band 1.709 to 1.780, at k_s/h = 0.02; and 2.015, pass band 1.971 to 2.058, at k_s/h = 0.04.**
+
+- **It can't choose between the revisions**: they differ by 0.0003. It tests A134, B_s and zero stress at the velocity maximum.
+- The revisions do differ, by 0.39 over 0.2-0.3 h and 0.40 in bulk, at Re_τ 187 and k_s⁺ 57, and by 0.10 and 0.15 at Re_τ 600. A test between them needs a small channel, fully rough, with a
+  zero plane fixed independently of the velocity profile. None is known.
+- The band is B_s ± 0.2 and an error of 0.2 u_τ of the rule's own outer velocity on the smooth side, in quadrature; both chosen, the second without a basis in data. An outer error of 0.5 on that side alone moves the
+  ratio by 0.053 and 0.062, outside the band. Zero stress at the velocity maximum and A134 are not in the band. No source to test it is known.
+- **Falsified** as in revision 1.
+
+**Nothing scored changes.** Version 1 has no rough-wall form; its 13 rough rows stay "cannot run" as published. Neither revision has been in a scored version.
+**Owed:** the prediction for the 7 fully rough rows, at the freeze gate of version 2, by the row runner.
+
+### 7. Seen
+All of revision 1's list, and C36 as said above. The row inputs k_s/h 0.105 and r/k 15 were used for D90s.6; no target was.
+
+### 8. Unresolved
+The transition: six rows "cannot run", the first gap to work on next. The validity window. **The zero plane as an input:** δ is 0.03 to 0.13 k_s, 0.09 at k_s⁺ 100, so an error of 0.1 k_s in the plane equals the whole difference between the revisions.
+Data can't choose between them unless the plane is known better than that.
+**What the sources of the seven rows use** (`ideas/rough_zero_planes.md`, reading only): in Yang's channel the plane of τ_w and the origin of the log law are stated and lie 0.30 k_s apart, **so Ap is false
+there**; using one plane costs up to 0.18 in ΔU⁺. Nikuradse's diameter comes from the weight of water in the pipe, probably after coating (inferred), and his log-law origin isn't stated: up to about 5% in λ at R/k_s 15,
+0.5% at 252. Both are part of this entry's input uncertainty.
+
+### 9. Check scripts
+`validation/turbmom_rough_origin.py`, `turbmom_rough_shortfall.py`, `turbmom_rough_two_codes.py`, `turbmom_rough_second.py`; tests `tests/test_b1d_rough.py`.
+
+### 10. After the test
+Not tested.
+
+
+
 ## D91 (2026-12-23). A fully rough wall for a stress law on the ω frame. Status: PARKED, not judged (coordinator, 2026-12-23); nothing solved
 
 Branch `claude/v2-rough-frame`. **Parked** because it adds no predicted row (13 calibration rows at most, six of which can't run). It is to be judged with the version

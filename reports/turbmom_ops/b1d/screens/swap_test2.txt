@@ -1,0 +1,22 @@
+   HOM25              S t    2  X   0.28  Y   2.19  b33 +0.033
+   HOM25              S t    4  X   0.28  Y   1.30  b33 -0.024
+   HOM25              S t    6  X   0.20  Y   0.87  b33 -0.092
+   HOM25              S t    8  X   0.15  Y   0.68  b33 -0.140
+   HOM25              S t   10  X   0.14  Y   0.57  b33 -0.176
+   HOM25              S t   12  X   0.13  Y   0.52  b33 -0.199
+   HOM25              S t   14  X   0.15  Y   0.51  b33 -0.212
+   HOM25              S t   16  X   0.19  Y   0.57  b33 -0.217
+HOM25              Y(2)/Y(8) = 3.24, range 3.24 to 3.24: at least 1.5
+   Brethouwer +0.0 A  S t    2  X   0.33  Y   2.20  b33 +0.031
+   Brethouwer +0.0 A  S t    4  X   0.29  Y   1.50  b33 -0.019
+   Brethouwer +0.0 A  S t    6  X   0.23  Y   1.02  b33 -0.080
+   Brethouwer +0.0 A  S t    8  X   0.21  Y   0.92  b33 -0.120
+Brethouwer +0.0 A  Y(2)/Y(8) = 2.38, range 1.97 to 2.90: at least 1.5
+   Brethouwer +0.0 B  S t    2  X   0.36  Y   2.21  b33 +0.032
+   Brethouwer +0.0 B  S t    4  X   0.29  Y   1.46  b33 -0.019
+   Brethouwer +0.0 B  S t    6  X   0.24  Y   1.09  b33 -0.080
+   Brethouwer +0.0 B  S t    8  X   0.22  Y   0.96  b33 -0.117
+   Brethouwer +0.0 B  S t   10  X   0.24  Y   0.94  b33 -0.130
+   Brethouwer +0.0 B  S t   12  X   0.34  Y   1.13  b33 -0.122
+Brethouwer +0.0 B  Y(2)/Y(8) = 2.31, range 1.92 to 2.79: at least 1.5
+TEST 2 OUTCOME: holds
