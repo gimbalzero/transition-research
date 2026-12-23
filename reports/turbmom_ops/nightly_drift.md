@@ -491,3 +491,9 @@ the emulated AVX2 class (Intel Xeon), not yet compared with GitHub's own runner.
 which state, depends on the class: the returned values agree within SPEC's step-2 limit, the values on 3200 cells to 2e-4
 (`turbmom_b1d_ssglrr_accept_classes.log`); what differs is the list of converged solves that are not the accepted value,
 which coarse pair is accepted, and on the stored cases which false states are met.
+
+**`turbmom_b1d_v1_check`: class reference from the runner (coordinator, 2026-12-23).** `turbmom_b1d_v1_check.x86v3-haswell.log`
+is the output of GitHub's runner (artifact `replay-diffs-pool7`, run 51300672876). The script compares with stored records of
+the other class, for equality on that class and within 0.1 of the step-2 limit elsewhere, and says which; so 20 of its lines
+are worded differently by design. No line fails on either class, all statuses are equal, and the largest difference from the
+stored records is 3.0e-11 of the step-2 limit. The other differences are rounding (Newton corrections and start differences of about 1e-13).

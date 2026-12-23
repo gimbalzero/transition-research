@@ -45,7 +45,7 @@ which derivation follows from each outcome is written down before any run ([thir
   grids don't move the value) comes before opening. The same check on the published columns is clean (`validation/turbmom_b1d_published_grids.log`).
   Version 1 on free shear: [frozen with limits](judge/b1d_v1_free_gate_diffcheck.md); starts after the three standard models are published and judged there. S-A-RC and SST-VRC:
   sign counts by replay, running. Free shear: argued by construction on `solver_verification_free.md` section 9d; the judge decides in the audit whether that is enough.
-- **The gate for main is RED, 12:05 UTC, 2026-12-23** (full run 51300672876 on ca142264: all pools but 7 done, each with at least one difference; every cause is known). Repaired since and merged here: the restart
+- **The gate for main is RED, 12:05 UTC, 2026-12-23** (full run 51300672876 on ca142264: all pools done, each with at least one difference; every cause is known). Repaired since and merged here: the restart
   failure (`ssglrr_saved`), stale RC logs, `solver_residual` (class log). Being repaired: `ke_second_floors`, `rc_residual`, `rsm_free_second`.
   When they are in: a full run on this branch; green means that exact commit goes to main. Failed jobs are never rerun in the hope of a pass.
   Standard models, all published once and audited: S-A, k-ω, SST, k-ε, SSG/LRR-ω ([quote from its page](b1d/rsm_column/README.md)); S-A-RC and SST-VRC are side columns, never scored.
