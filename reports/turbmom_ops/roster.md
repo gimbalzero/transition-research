@@ -54,5 +54,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Greta** | tries the skills for pushing and merging | release engineering | does exactly what is written and notices where it stops being true | done: both skills repaired |
 | **Pavel** | tries the skills for red CI and for storing a judge's report | test infrastructure | wants to see the line that proves it | done: both skills repaired |
 | **Yusuf** | tries the second-code skill | numerical analysis | trusts a derivation over a page | done: skill and agent repaired |
-| **Bruno** | attacks the repaired row guard | software testing | what a tired, honest colleague would do wrong | running |
+| **Bruno** | attacks the repaired row guard | software testing | what a tired, honest colleague would do wrong | done: three likely holes and two smaller ones found, rerun held; one new fault for Theo |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
