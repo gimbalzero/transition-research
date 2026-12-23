@@ -74,7 +74,7 @@ The momentum balance is exact: −⟨uv⟩⁺ = (total stress)⁺ − S⁺. So p
 | pipe, 181 against 1000 | 0.215 | 0.075 | **rises** by 0.110 | falls by 0.063 |
 
 - **The exact part is about the same in channel and pipe. What differs is the rise of S⁺.** So the thing to explain is why the shear near the wall rises while the stress falls, and about twice as much in the pipe.
-- *Idea, mine, so not for me to rule on:* the pressure gradient in wall units changes by 0.0049 (channel) and 0.0090 (pipe) in these pairs, a ratio of 1.9, against 2.1 for the rise of S⁺. It is zero in Couette flow and the flat plate.
+- *Idea, noticed here and in substance published (Luchini 2017, a term of the velocity law proportional to the pressure gradient: twice as large in the pipe as in the channel, none in Couette flow); not for me to rule on:* the pressure gradient in wall units changes by 0.0049 (channel) and 0.0090 (pipe) in these pairs, a ratio of 1.9, against 2.1 for the rise of S⁺. It is zero in Couette flow and the flat plate.
   Two points and different high-Re references can't show it. The earlier finding that the pressure gradient alone overshoots was about the length, exact part included. Kays's A⁺(p⁺) is a published relative and was too strong on the length.
 
 - **What this comparison can't do** (coordinator's point): the pressure gradient in wall units is twice as large in the pipe at equal Re_τ by construction, so it fits any factor of two. On the calibration list channel and pipe are the only flows that part it from the stress slope;
@@ -107,12 +107,30 @@ The momentum balance is exact: −⟨uv⟩⁺ = (total stress)⁺ − S⁺. So p
   The kill is fragile: with errors in both flows and an uncertain zero the gradient still fits (Nadia's own check, after the fact). Nor can the data tell a pipe-to-channel ratio of 2 from 1.5: it is 1.9, but 1.2 to 3.0 if both flows are off by the scatter.
   *What stands:* near Re_τ 182 the shear rises clearly more in the pipe than in the channel (0.110 against 0.057), three simulations each against one reference. **The size of the ratio isn't known.** None rises in Couette flow or the flat plate. The channels at Re_τ 109 and 150 can test the kill.
 - **E5, an independent source** (Iris; [Boersma & Breugem 2011](https://repository.tudelft.nl/file/File_d093ba90-b794-42b5-8904-0638887a5ef2), read by Iris, not by me). At radius ratio 0.1 their inner-to-outer stress ratio is 1.65 and 1.58, at bulk Reynolds numbers of about 4200 and 6300 (inferred: the paper doesn't define its own). Wang et al. have 1.61 and 1.59.
-  **So the split between the walls agrees between two independent groups within about 3%, although the friction level doesn't.** Version 1 gives 1.47 and 1.45 for Wang's cases (Result 40), 8 to 9% low. The thin inner cylinder stays a real fault, best judged by this ratio. No uncertainty is stated; two grids agree to about 1%.
+  A third group, [Bagheri's thesis](https://mspace.lib.umanitoba.ca/handle/1993/35719) (Table 3.2, read by me), gives 1.53 from its printed values, 1.56 from its zero of stress, rounding about 2%, at a bulk Reynolds number of 4470 with 64 radial points.
+  **So three groups give 1.53 to 1.65, a spread of 8%** *(corrected the same day: I first wrote "within about 3%", from two of them)*. Version 1 gives 1.47 and 1.45 for Wang's cases (Result 40): below all of them, by 4 to 11%. The thin inner cylinder stays a real fault in sign; its size is loose. No uncertainty is stated; two grids agree to about 1%.
+
+## What the missing shear costs in friction, and what follows (asked by the coordinator)
+Exact split of version 1's miss in the plain channel at Re_τ 150 ([script](screens/low_re_shear_to_friction.py), [output](screens/low_re_shear_to_friction_output.txt); Iwamoto's channel). "Standing" is the error version 1 has at the same y⁺ at Re_τ 5186 too.
+
+| | y⁺ 0 to 40, standing | y⁺ 0 to 40, low Reynolds number | beyond y⁺ 40 | whole |
+|---|---|---|---|---|
+| friction, % | +1.7 | **+5.0** | −3.8 | **+2.9** |
+
+- **The fault is not small, it is hidden.** The missing rise of the shear costs 5% in friction, and an opposite error further out, where version 1's length is too short, gives most of it back. So the agreement in size with version 1's whole excess (2.5 to 2.9%) is not the explanation.
+- The average over y⁺ 10 to 40 understates it: at Re_τ 150 the shear rises by 0.074 and version 1's by 0.043, but most of the cost comes from y⁺ 5 to 15.
+- **A repair of the low-Reynolds-number part alone must make this channel about 2% too low.** That is what happened to the driving-eddy form (−2.0% at Re_τ 150, S-DAMP-4). *So the wall layer needs two repairs together:* its shape at constant stress (the simulated length passes κy at y⁺ 60 to 100, condition 15) and its response to a falling stress. No form has both.
+- Wang's 5.7%: about half is the source, since version 1 is 2.9% high against Iwamoto at nearly the same Reynolds number.
+
+**Damping on a carried quantity: published, no new physics** (prior-art report by Tomas, N0; Jones & Launder's is a function of k²/(νε)). The one such model read here, k-ε, overdoes the fall. Not pursued as our form unless someone brings a new argument for it.
+**Luchini's velocity law** also allows a near-wall term in 1/Re_τ alone. With both terms the pipe-to-channel factor lies between 1 and 2, which fits what Nadia found. It describes the velocity, not a cause, and his channel data start at Re_τ 550.
+
+**The thin inner cylinder is a second line of its own.** Question: what is the viscous layer on a cylinder whose radius is 20 wall units? Its form must come from an exact limit (the sublayer on a cylinder is logarithmic in r) or the calibration list, never from an annulus. Owner: Felix, after the note on form B.
 
 ## What would change my mind
 A plain channel at Re_b near 2500 on which version 1 is right while it misses the wide annulus of the same source; or annulus profiles showing the needed length off mainly away from the walls.
 
 ## Counted, seen, not checked
-- **Count: 12 by me; Felix 28, Nadia 36 and at most 18 more from a stopped run, then 4.** Mine: Two for "S⁺ unchanged" (channel, pipe). Five for version 1 as control (plain channel at three Reynolds numbers, frictionless-wall gap at two), five for the share (data only: k²/ε and v'²k/ε in the channel, v'²/S in channel and pipe, the floored k/ε in the channel). All solves through the row guard, none near a row.
+- **Count: 14 by me (two for version 1 as control at Re_τ 150 and 5186); Felix 28, Nadia 36 and at most 18 more from a stopped run, then 4.** Mine: Two for "S⁺ unchanged" (channel, pipe). Five for version 1 as control (plain channel at three Reynolds numbers, frictionless-wall gap at two), five for the share (data only: k²/ε and v'²k/ε in the channel, v'²/S in channel and pipe, the floored k/ε in the channel). All solves through the row guard, none near a row.
 - **Seen:** Results 25, 32, 40, 43, 50, 87, 89, 92, 93 and their logs, which print version 1's errors on the annulus and Couette-Poiseuille rows. So this page is not blind. Its reasons come from parts A to C and the pages cited, not from those errors.
 - **Not checked:** why four rows have no answer; annulus profiles (none held); Iwamoto's friction was recovered through version 1 from a committed percentage, not read at source; a full prior-art search.

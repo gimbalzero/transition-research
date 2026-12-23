@@ -1,0 +1,18 @@
+row guard, shear to friction: before plane Re_tau 150.479: clear; nearest channel row 0, 19.2% off
+row guard, shear to friction: after plane Re_b 2253.68, Re_tau 150.479: clear; nearest annulus_axial row 28, 9.7% off
+row guard, shear to friction: before plane Re_tau 5185.9: clear; nearest channel row 4, 24.1% off
+row guard, shear to friction: after plane Re_b 125080, Re_tau 5185.9: clear; nearest open_channel row 22, 15.5% off
+row guard, shear to friction: before plane Re_tau 158.003: clear; nearest channel row 0, 15.2% off
+row guard, shear to friction: after plane Re_b 2388.56, Re_tau 158.003: clear; nearest annulus_axial row 28, 4.3% off
+channel about 150, share of U_b in % (friction at equal Re_b in %, factor -1.679)
+   y+ band      miss   standing   low-Re
+    0 to  5    +0.02    +0.34    -0.31
+    5 to 10    -1.53    -0.37    -1.16
+   10 to 15    -1.96    -1.04    -0.92
+   15 to 30    -1.10    -0.40    -0.70
+   30 to 40    +0.57    +0.47    +0.10
+   0 to 40     -4.00    -1.00    -3.00
+   in friction +6.72    +1.69    +5.03
+   whole channel, version 1: U_b -1.72%, friction +2.89%
+mean ln rise of S+ at y+ 10, 15, 20, 30, 40, against Re_tau 5186: simulations +0.074, version 1 +0.043
+row guard, shear to friction: 3 solves compared, 0 of them without a result; declared twins met: none
