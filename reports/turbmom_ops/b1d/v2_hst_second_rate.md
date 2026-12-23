@@ -1,59 +1,47 @@
-# After R = -1: is there a second rate worth running? (paper study)
+# After R = -1: is there a second rate worth running? (paper study, revision 2)
 
-**Status:** 2026-12-23, for the coordinator and the judge. Nothing run, no sealed file read. Numbers: `validation/turbmom_v2_hst_second_rate.py` and `turbmom_v2_hst_pilot_causes.py`, each with its log. Finding it follows: [pilots](v2_hst_pilots.md).
+**Status:** 2026-12-23, for the coordinator and the judge. Nothing run, no sealed file read. Frame: conditions 1 to 8 of the [fifth check](../judge/v2_hst_pilot_rm1.md). Numbers: `validation/turbmom_v2_hst_second_rate.py`, `turbmom_v2_hst_pilot_causes.py`, each with its log.
 
-## 1. Can another rate replace R = -1? In the balances, yes
-- **R = -1 isn't special for either reading.** With constant coefficients b_33 and |b| are the same at *every* rate, so reading 1 has its two checks for any pair. The rapid part gives six numbers for four coefficients, two checks, at each of the rates below; L has five checks. At R = -1 one coefficient separates by itself, which is convenient, not needed.
-- **Smallest change found in about 80% of campaigns** (S t 3000, all rules, no mode; interpolated from the table):
+## 1. Rates between 0 and -1: no
+**No box and no Reynolds number I can find damps the runaway while the turbulence lives.** It dies only below S Lz²/ν = 79 at R = -0.5 (91 at -0.25). At R = 0 the lowest value with steady turbulence in a sheared box is about 500 (Sekimoto et al. 2016). Below 79 every wave uniform along the stream is damped too, so the instability that would feed turbulence at these rates is gone as well. *That isn't a proof* that nothing could live there; no source shows it.
 
-| Second rate | Rapid part 0.5 / 1 gap named | L: g1 by 30 / 45 / 60% named | Smallest found: rapid; L |
-|---|---|---|---|
-| -1 | 48 / 78% | 41 / 69 / 81% | about 1 gap; 60% |
-| -0.75 | 57 / 92% | 61 / 86 / 95% | 0.8 gap; 40% |
-| **-0.5** | 62 / 90% | 70 / 93 / 96% | **0.8 gap; 35%** |
-| -0.25 | 57 / 70% | 67 / 90 / 95% | 1.4 gaps; 40% |
+**Nor is it one mode that could be left out.** *Every* single wave uniform along the stream is an exact growing solution: its velocity is at right angles to its wave vector, so it can't act on itself, and the shear doesn't tilt it. The next one, with one period across the gradient, still grows at 0.40 S at our size. One trick leaves the eddies' equations untouched: requiring symmetry under a half turn about the span. It removes the uniform mode only, leaves the others, and ties every eddy to a mirrored partner. I found no published way out; convection in a periodic box has the same trouble ([Calzavarini et al. 2006](https://arxiv.org/abs/nlin/0602040), read in part). **In the balances R = -0.5 would do** (same checks, slightly better power), so the obstacle is the box alone. I stop here.
 
-**But every rate between 0 and -1 has the runaway mode,** and that hasn't changed: exact, no pressure strain, growing at 0.46 S (R = -0.5) or 0.39 S (-0.25, -0.75) at our size, and faster at higher Reynolds number.
-- *If it holds at most 20% of k,* the rapid and L readings survive by the recipe: a full gap is still named in 74 to 77%, false "varies" 0%. Reading 1 is lost above 5 points; just at the edge it reads a false "varies" in up to 19% (-0.75).
-- *What the recipe doesn't cover:* the mode's own gradients strain the eddies. That goes into the slow part, so **L would be read in a flow the mode has changed.** My made-up mode does no such thing.
-- *Whether 20% holds can't be found on paper.* Its closest relative, convection in a periodic box, has the same kind of exact runaway solution; there its growth is limited by numerical noise and resolution ([Calzavarini et al. 2006](https://arxiv.org/abs/nlin/0602040), read in part). My odds that R = -0.5 stays under 20%: 25%.
+## 2. R = -1 at a higher Reynolds number
+**This overrides the plan's "no second try", openly.** No coefficient was seen.
 
-## 2. Reynolds number, from sources first
+**Source:** [Lesur & Longaretti 2005](https://arxiv.org/abs/astro-ph/0509541); sections 3, 4.3 to 4.5 read in full, the rest in part. Sheared periodic box, **a cube of side d,** Fourier code with remeshing like ours.
+- *Threshold* S d²/ν: about **4600 at R = -1** (their printed fits, taken from R = -1.004 to -1), 1500 at R = 0 (figure 4, by eye). Rincon et al. 2007 quote 1500 at R = -1 from the same work; that contradicts the figure.
+- *Direct evidence at R = -1 itself:* one run at 12000, 200 shear times, then 1200 more at slightly stronger rotation (figure 6).
+- *Start:* the ten largest modes, velocity of order S d, **roughly 10 to 30 times the energy of ours.** They report that lifetimes depend strongly on amplitude, and that other shapes of start made no difference after 20 shear times.
+- *Lifetime test:* 200 shear times. Our pilots' 400 covers it.
 
-| R | Source, box | Sustained above | Margin at S Lz²/ν = 1000 / 2000 / 3000 |
-|---|---|---|---|
-| 0 | Sekimoto et al. 2016, sheared box, S Lz²/ν (text) | about 500 | 2 / 4 / 6 |
-| 0 | Lesur & Longaretti 2005, cube, S d²/ν (figure 4, by eye) | about 1500 | - |
-| -1 | the same (figure 7: printed fits, taken from R = -1.004 to -1) | about 4600 | - |
-| **-1** | **my estimate:** 500 × 4600/1500 | **about 1500** | **0.7 / 1.3 / 2** |
-| -0.25, -0.5, -0.75 | the mode's own threshold, 91, 79, 91 (exact) | not measured; unstable to small disturbances from there on | 11 to 13 / 22 to 25 / 33 to 38 |
+**Choice on paper:**
+- *Box:* the cube, at both rates. It is the only one with evidence at R = -1. **Against it:** at R = 0 a cube lies outside the region Sekimoto et al. call acceptable (length over span between 2 and 5), so there the box holds the flow more.
+- *Reynolds number:* S d²/ν = 9200, twice the threshold, or 12000, where it was seen. 6000 is too close.
+- *Two starts* at each rate, seeds and the source's amplitude fixed beforehand; all must pass.
 
-- The estimate for R = -1 assumes that the ratio between the two rates is the same in both boxes. Nobody has shown that. **It agrees with our pilot dying at 1000.**
-- Rincon et al. 2007 quote 1500 at R = -1 for the cube; that contradicts the figure. A walled flow at R = -1 lost its turbulence up to about 1300 (Bech & Andersson 1997, quoted there; Reynolds number defined otherwise).
-- R = +0.1 is worse: figure 4 gives roughly 5000 in the cube.
+| S d²/ν | Over threshold | Grid | Campaign, machine-days | Wall time, runs in four pieces on separate machines | My odds that all four pilots pass |
+|---|---|---|---|---|---|
+| 6000 | 1.3 | 136³ | 14 | 2 days | 45% |
+| **9200** | 2.0 | 188³ | **51** | 7 days | 65% |
+| 12000 | 2.6 | 228³ | **109** | 14 days | 75% |
 
-## 3. Cost (4 cores; steps from the R = 0 pilot so far, seconds from the code page)
+Rough: k and dissipation by eye from their figure 6, the rest scaled from our speeds, perhaps right within a factor of two. **All exceed the cap of 10.** That reads "too costly", not "not stationary". *Reuse of the R = 0 pilot or runs: none,* since box and Reynolds number change.
 
-| S Lz²/ν | Whole campaign, second rate as dear as R = 0 / twice as dear | R = 0 part alone |
-|---|---|---|
-| 1000 | **4.4 / 5.6 machine-days** | 3.0 |
-| 2000 | 35 / 45 | 24 |
-| 3000 | 118 / 151 | 82 |
+**First, before any pilot:** check 5; then a developed rotating run against Brethouwer (R = -1, up to S t 14 from a fast start; roughly 1 to 2 hours if his 512 × 320 × 256 fits in memory). *His flow is a short transient, so a long-lived rotating state would still be unchecked.*
 
-- **R = -1 therefore needs at least 35 machine-days,** at a margin of only 1.3.
-- *Reuse:* the R = 0 pilot counts for nothing but length and cost (plan). R = 0 production runs serve any second rate, **only at the same Reynolds number.**
+## 3. What the answer would buy
+Rehearsed at R = -1: a rapid part changed by the full LRR to SSG gap is named in 78% of campaigns, by half of it in 48%; g1 changed by 60% in 81%, by 30% in 41%.
+- It would choose which term is derived first. By the coordinator's order that is the rapid part, unless only L is seen to vary (my odds before the pilots: 8%) or both read constant (3%). **So about one chance in ten of changing the next step,** times 65% that the pilots pass.
+- It sets no constant and moves no benchmark row.
 
-## 4. The missing check: nonlinear flow with rotation
-- Brethouwer's runs cover **R = 0, -0.5 and -1,** not -0.25 or -0.75, up to S t 6 to 14 from a fast start. They test the split and the Coriolis terms in a real nonlinear flow. They don't test a long run or a grown mode.
-- Series A used 576 × 448 × 288 points at R = 0 and -0.5. By scaling, about 20 s per step and 200 to 400 steps to S t 8: **1 to 2 hours per rate,** if 15 GB of memory suffice (not checked). His start field isn't published as data, so ours can only match its statistics.
-- **It should be run before any further rotating production,** whatever is decided here.
+## 4. Recommendation: (c), derive now; no simulation campaign
+1. **Derive the rapid coefficients as functions of the state,** on what was known before this pilot, and name their change with rotation as **untested.**
+2. **Later, and only with a new judged plan:** R = 0 runs at the present size (about 3 machine-days) as a blind test of that law's three rapid numbers. The judge calls such runs not worth it now. I agree: they need a frozen prediction first.
+3. **Let the R = 0 pilot and check 5 finish.** The code stays useful.
 
-## 5. Recommendation: no second rate now
-1. **Stop the two-rate campaign.** R = -1 costs 35 machine-days or more at a thin margin. R = -0.5 is affordable, but most likely shows the box.
-2. **Open the derivation of the rapid coefficients now.** By the coordinator's order it comes first if the rapid part varies or both do, and theory (ledger 140, 141) already says it can't stay constant. By my odds before the pilots, the campaign would have led elsewhere in about one case in ten (only L varies 8%, both constant 3%).
-3. **Then use R = 0 production as its blind test:** the derived law predicts three numbers of the rapid part in a slow, balanced state, frozen before the runs. The stresses there are roughly known, the split isn't. A1, A2 and A1c cost about 3 machine-days. That gives R = 0 a purpose it doesn't have as "data only".
+**The strongest argument against:** without a second rate, a law of the state can be tested in slow, balanced shear at one point only, and three numbers there can't tell a right law from a lucky one. If a derivation comes out whose prediction differs clearly between R = 0 and R = -1, the 51 machine-days buy a test of *that law,* no longer a choice between terms. **That would be the moment to ask for them.**
 
-**The strongest argument against:** this drops the only planned measurement of how the rapid part changes with rotation. A law derived without it can be tested at one slow state only, and three numbers at R = 0 can't tell a right law from one that is right there by luck. A pilot at R = -0.5 costs 0.3 to 0.5 machine-days and would settle the mode's share, the very thing I can only guess. *If the judge weighs that higher,* the order would be: Brethouwer's check at R = -0.5, one pilot with the 20% limit fixed beforehand, one try.
-
-## 6. Not checked
-Whether the mode stays below 20%; how it changes L; the carry-over between box shapes; memory for Brethouwer's grid; other sources for the range between 0 and -1 in periodic boxes (two searches found none).
+## 5. Not checked
+Whether thresholds carry over between boxes; the figure readings against data; the memory for Brethouwer's grid; Lesur & Longaretti's sections 2, 4.1 and 4.2 beyond excerpts; other sources at R = -1.

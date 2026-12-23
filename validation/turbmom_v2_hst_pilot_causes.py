@@ -29,3 +29,21 @@ for Re in (1000, 2000, 3000):
     g = (Re / 1000)**.75
     day = .26 * 97 * g**4 / 86400
     print(f"   S Lz^2/nu {Re}: E as dear as A1 {day*(3100*4.57+800):.1f} machine-days, E twice as dear {day*(3100*(4.57+1.21)+1200):.1f}; R = 0 part alone (A1, A2, A1c) {day*3100*3.36:.1f}")
+print("8. Waves uniform along the stream (kx = 0) at R = -0.5: growth rate / S = sqrt(-R (1+R)) kz/k - k^2/(S/nu), box 3:2:1, one wave across the span")
+for Re in (79, 500, 1000):
+    print(f"   S Lz^2/nu {Re}: " + ", ".join(f"{n} across the gradient {.5/np.sqrt(1 + (n/2)**2) - 4*np.pi**2*(1 + (n/2)**2)/Re:+.2f}" for n in (0, 1, 2)))
+print("9. R = -1 in the source's own box, a cube of side d. k 0.012 and dissipation 0.004 (S d)^2, S^3 d^2 read by eye from the source's figure 6 (S d^2/nu 12000) and kept for the others")
+print("   grid for k_max eta 1.65; seconds per step from the code page; steps per shear time from the R = 0 pilot, scaled by spacing and velocity; units: A1 + E 2, A2 2.15, coarse 0.42; four pilots of 400")
+for Re in (6000, 9200, 12000):
+    eta = (Re**-3. / .004)**.25
+    N = int(np.ceil(1.65 / eta * 3 / (2 * np.pi) / 4) * 4)
+    s, st = .39 * N**3 / (144 * 144 * 72), 97 * (N / 56) * np.sqrt(.012 / .05)
+    run = 3100 * st * s / 86400
+    pil = 400 * st * s / 86400
+    print(f"   S d^2/nu {Re} ({Re/4600:.1f} x threshold): {N}^3, {st:.0f} steps per shear time, {s:.1f} s per step; one pilot {pil:.1f}, one run {run:.1f}, campaign {4.57*run + 4*pil:.0f} machine-days; "
+          f"wall time with every run in four pieces on separate machines {pil + 2.15*run/4:.0f} days; Re_lambda {np.sqrt(20/3)*.012*np.sqrt(Re/.004):.0f}")
+print("10. R = -1 pilot: if the dissipation falls as exp(-t/T) over the 300 recorded shear times, mean 3.6e-5 and fluctuation 1.03e-4 give")
+from scipy.optimize import brentq
+r = lambda T: np.sqrt((T / 2 * (1 - np.exp(-600 / T))) / 300 - (T / 300 * (1 - np.exp(-300 / T)))**2) / (T / 300 * (1 - np.exp(-300 / T))) - 1.03e-4 / eps
+T = brentq(r, 3, 200)
+print(f"   T = {T:.0f} shear times; dissipation at S t 100 {eps/(T/300*(1-np.exp(-300/T))):.1e}, {100*eps/(T/300*(1-np.exp(-300/T)))/e0:.0f}% of the start's")
