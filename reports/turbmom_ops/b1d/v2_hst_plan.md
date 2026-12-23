@@ -12,7 +12,7 @@
 | E | -1 | 3:2:1 | 160 × 112 × 56 | reading |
 | A1c, Ec | 0, -1 | 3:2:1 | 108 × 76 × 38 | resolution only |
 
-All the same length (section 5). S Lz²/ν = 1000, Re_λ about 35. **Size and grids are frozen** and don't follow the speed table. Expected k_max η: about 1.9, and 1.3 on the coarse grid.
+All the same length (section 5). S Lz²/ν = 1000, Re_λ about 35. **Size and grids are frozen** and don't follow the speed table. Expected k_max η, scaled from the code session's table: about 2.0, and 1.35 on the coarse grid.
 - **Dropped: R = -0.25, -0.5, -0.75.** The box admits an exact runaway mode there, uniform along x and y, with no pressure strain and a large b_12.
 - **Dropped: R = +0.1.** It may decay, and with R = 0 it hardly separates the coefficients.
 - **Dropped: "which quantity do the coefficients follow".** Two rates can't tell.
@@ -58,7 +58,7 @@ Each is made with A1 and E and with A2 and E; **if they disagree it is open.** R
 4. **Finite blocks:** p-values from the F form of Hotelling's test, k checks and N - 1 degrees of freedom, N the smallest number of blocks of any state read.
 5. **Length fixed from the pilots.** No extension, no second try.
 6. **Outcomes** as in section 7. The word "only" isn't used.
-7. **Second grid** (no exception to the project's rule on convergence): A1c against A1 and Ec against E, **same length.** Allowed difference, for b and the rapid part together: the statistical errors of both runs plus a numerical part of **0.003** per number, joint test p > 0.01. **A miss at either rate makes every reading open,** and the numbers are published as "not converged". *Honest limit:* the statistics alone allow about 0.006, so this can't show the 2% the rule asks for. Every number is quoted with the difference found.
+7. **Second grid** (no exception to the project's rule on convergence): A1c against A1 and Ec against E, **same length.** Allowed difference, for b and the rapid part together: the statistical errors of both runs plus a numerical part of **0.003** per number, joint test p > 0.01. *Why a coarser one is fair:* at k_max η of 1.35 it is mildly under-resolved, so the difference should overstate the error of the grid that is read. A pass is safe; a miss may be the coarse grid's own fault, and counts as a miss all the same. **A miss at either rate makes every reading open,** and the numbers are published as "not converged". *Honest limit:* the statistics alone allow about 0.006, so this can't show the 2% the rule asks for. Every number is quoted with the difference found.
 
 Re_λ of each state is printed: it may differ between the rates, and that could be part of a difference.
 
@@ -70,9 +70,9 @@ Re_λ of each state is printed: it may differ between the rates, and that could 
 - *Drift test at R = -1:* ln k in the two halves, five blocks of 30 shear times each, two-sample t test, p > 0.01.
 
 **Length:** for each state (time per independent sample, at least 20) × (1.25 × fluctuation/target)², the largest over the numbers; targets 0.006, 0.005, 0.003 for b_11, b_22, b_12; 0.005 S k per pressure number, 0.007 for φ_11 - φ_22. All runs take the largest of these, **and at least 3000.** Above 4000: not run.
-*Raised from 1500 now,* because all rules together need it (section 6). The pilots can only lengthen it.
+*Raised from 1500 now,* because all rules together need it (section 6). The reason is power, not the low cost. The pilots can only lengthen it. **This minimum awaits the coordinator's confirmation.**
 
-**Cost.** In shear times of a small run: 4.6 × (length + 100) + 800, with A2 and both coarse runs in it: **15 000 at 3000, 19 500 at 4000.** Ten machine-days then allow 58 or 44 for steps per shear time × seconds per step. The code session's table suggests about 20 (interpolated: 0.26 s, 77 steps), so **about 3.5 days at 3000.** The pilots measure it.
+**Cost.** In shear times of a small run: 4.6 × (length + 100) + 800, with A2 and both coarse runs in it: **15 000 at 3000, 19 500 at 4000.** Ten machine-days then allow 58 or 44 for steps per shear time × seconds per step. From the code session's measured speeds (55f7811e; my grids interpolated, about 0.6 machine-hours per 100 shear times for A1): **about 2.1 days at 1500, 3.8 at 3000, 5.0 at 4000,** everything included. The pilots measure it.
 
 ## 6. Rehearsal of all rules together
 Errors estimated from the blocks, stresses from the full budget, 300 sets per line. Shares in %: constant / varies / open.
