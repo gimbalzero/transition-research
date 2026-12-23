@@ -26,6 +26,12 @@ turbmom_b1d_residual_d), with the criterion and every number above unchanged:
             (ratio below 1e-12) the relative measure of the w equation is 0/0 and undefined; the old word and count stay.
 Also asked (a count, no word): interior nodes with nu~ < 0 on every converged S-A solve.  For an S-A solve above the
 criterion in nt: how large nu~ is at that node against its largest value, and its distance from the wall.
+
+THE TEXT OF A 0/0 LINE (judge/b1d_rc_residual.md, C1 to C5; no criterion, limit, word or count changes).  Only where
+max|w| / max|u| < 1e-12 and w is the worst equation: its rel and glob are not printed, the same line gives rel, glob and
+the word for the OTHER equations under the same limits, and corr, shift, the ratio and the old word stay.  The largest
+values of the summary cover defined measures only and say how many w measures were left out.  The raw rel and glob left
+out are written to turbmom_b1d_rc_residual_raw.<class>.txt beside this script, one file per processor class.
 """
 import math
 import sys
@@ -43,6 +49,11 @@ from turbmom import b1d, b1d_rc, b1d_rows_map as rows_map  # noqa: E402
 from turbmom_b1d_rc_common import CASES, assert_not_a_row  # noqa: E402
 from turbmom_b1d_rc_runcase import stand_ins  # noqa: E402
 from turbmom_b1d_solver_common import solver_tag  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "tools"))
+from verify_logs import machine_class  # noqa: E402
+
+RAW = "validation/turbmom_b1d_rc_residual_raw.{}.txt"
 
 MINE = dict(channel_moderate=CASES["rotating_channel"], channel_strong=dict(CASES["rotating_channel"], Ro=2.2),
             pipe=CASES["rotating_pipe"], curved=CASES["curved_channel"])
@@ -158,6 +169,13 @@ def negative_nt(sol):
     return int(np.sum(sol.F["nt"][1:-1] < 0)) if "nt" in sol.F else None
 
 
+def word_for(rel, glob, shift):
+    """the word of the frozen criterion."""
+    if rel <= 1e-4 and shift <= 0.01:
+        return "solved"
+    return "harmless" if glob <= 1e-4 and shift <= 0.01 else "NOT HARMLESS"
+
+
 def word_of(bad, old):
     return f"INVALID STATE (old measures: {old})" if bad else old
 
@@ -170,7 +188,7 @@ def job(args):
     lim = rows_map.limits(group)
     quantities = [rows_map.quantity_key(r) for r in group]
     head = f"{name:16s} {model:3s} x{mult:<4g}"
-    lines, judged, seen = [], [], []
+    lines, judged, seen, raw = [], [], [], []
     with b1d_rc.corrected():
         run = b1d.CaseRun(case, model, mult, 1e-7)
         for n in GRIDS:
@@ -188,24 +206,35 @@ def job(args):
             else:
                 a, b = b1d.outputs(case, run.sol, False), b1d.outputs(case, moved, False)
                 shift = max(abs(a[q] - b[q]) / lim[q](a[q]) for q in quantities)
-            word = ("solved" if rel <= 1e-4 and shift <= 0.01 else
-                    "harmless" if glob <= 1e-4 and shift <= 0.01 else "NOT HARMLESS")
-            judged.append((word, rel, glob, shift))
+            word = word_for(rel, glob, shift)
+            F = run.sol.F
+            ratio = (float(np.max(np.abs(F["w"])) / np.max(np.abs(F["u"]))) if "w" in F and "u" in F else None)
+            zero_w = ratio is not None and ratio < W_IS_ZERO and worst[0] == "w"
+            if zero_w:                                   # the w measure is 0/0: what is defined is the other equations'
+                others = [v for k, v in res.items() if k not in ("constraint", "w")]
+                rel_o = max(max(v[0] for v in others), res["constraint"])
+                glob_o = max(v[4] for v in others)
+                judged.append((word, rel_o, glob_o, shift, 1))
+                raw.append(f"{head} n {n:5d} w rel {rel:8.1e} glob {glob:8.1e}")
+            else:
+                judged.append((word, rel, glob, shift, 0))
             bad, neg = invalid_nodes(run.sol), negative_nt(run.sol)
             seen.append((model, bad, neg, word))
             where = f" in {worst[0]}" if rel > 1e-4 else ""     # below that, which unknown is worst is round-off
-            lines.append(f"{head} n {n:5d} rel {rel:8.1e}{where} glob {glob:8.1e} corr {big:8.1e} "
-                         f"shift/limit {shift:8.1e} {word_of(bad, word)}")
-            F = run.sol.F
-            if rel > 1e-4 and "w" in F and "u" in F:
-                ratio = float(np.max(np.abs(F["w"])) / np.max(np.abs(F["u"])))
-                lines.append(f"      max|w|/max|u| {ratio:.1e}"
-                             + (": w is zero to rounding, the w measure is undefined" if ratio < W_IS_ZERO else ""))
+            if zero_w:
+                lines.append(f"{head} n {n:5d} w zero to rounding (max|w|/max|u| {ratio:.1e}), its measure undefined; "
+                             f"other equations rel {rel_o:8.1e} glob {glob_o:8.1e} {word_for(rel_o, glob_o, shift)}; "
+                             f"corr {big:8.1e} shift/limit {shift:8.1e}; old word {word_of(bad, word)}")
+            else:
+                lines.append(f"{head} n {n:5d} rel {rel:8.1e}{where} glob {glob:8.1e} corr {big:8.1e} "
+                             f"shift/limit {shift:8.1e} {word_of(bad, word)}")
+                if rel > 1e-4 and ratio is not None:
+                    lines.append(f"      max|w|/max|u| {ratio:.1e}")
             if rel > 1e-4 and worst[0] == "nt":
                 i = worst[3]
                 lines.append(f"      nu~ at the node / max|nu~| {F['nt'][i] / np.max(np.abs(F['nt'])):.1e}, wall distance "
                              f"{run.sol.prob.d[i]:.2f}, interior nodes with nu~ < 0: {neg}")
-    return lines, judged, seen
+    return lines, judged, seen, raw
 
 
 def main():
@@ -213,16 +242,22 @@ def main():
     print("S-A-RC / SST-VRC off the rows: equation residual of converged solves" + solver_tag("b1d_rc"))
     for name, case in MINE.items():
         print(f"{name:16s} {case}")
-    every, seen = [], []
+    every, seen, raw = [], [], []
     with Pool(int(sys.argv[1]) if len(sys.argv) > 1 else 3) as pool:
-        for lines, judged, checked in pool.imap(job, jobs, chunksize=1):
+        for lines, judged, checked, left in pool.imap(job, jobs, chunksize=1):
             seen += checked
+            raw += left
             print("\n".join(lines), flush=True)
             every += judged
     for word in ("solved", "harmless", "NOT HARMLESS"):
         some = [x for x in every if x[0] == word]
         print(f"{word:13s} {len(some):3d}" + (f"  largest rel {max(x[1] for x in some):8.1e}  glob "
-              f"{max(x[2] for x in some):8.1e}  shift/limit {max(x[3] for x in some):8.1e}" if some else ""))
+              f"{max(x[2] for x in some):8.1e}  shift/limit {max(x[3] for x in some):8.1e}  w measures left out "
+              f"{sum(x[4] for x in some)}" if some else ""))
+    Path(ROOT / RAW.format(machine_class() or "unknown")).write_text(
+        "raw rel and glob of the 0/0 w measures of turbmom_b1d_rc_residual.py, this processor class\n"
+        + "".join(x + "\n" for x in raw))
+    print("raw values of the measures left out: " + RAW.format("<class>"))
     print("added after the ruling: converged solves with k <= 0 or the omega variable <= 0 at an interior node")
     for model in b1d_rc.MODELS:
         some = [x for x in seen if x[0] == model]
