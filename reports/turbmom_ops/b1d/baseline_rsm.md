@@ -581,6 +581,20 @@ being solved, has run longer than two hours as well and is named with them when 
 **What the residual figure leaves out:** nodes whose terms |J||q| are below 1e-12 of the column's largest (the size
 filter). The "check" solves of the diagnosis include the tenfold tighter one, whose value the record stores.
 
+**Two parts fail the ruled reading** (found when the parts above the line under the earlier, stricter figure were
+measured again with the wording; `rsm_residual_replay.jsonl`, a later line for a part supersedes an earlier one). Both
+on 100 cells, one node residual above 1e-6, |R| below 1e-9 of the column, but the Newton correction above 1e-6 in
+components that symmetry does not make zero:
+
+| part | rows | solve | residual | largest dq/q, not symmetry zero | quantity moves |
+|---|---|---|---|---|---|
+| run 1 029 | `rotating_pipe.lambda.Re0_3020.16.N0.25.case31` | a check (start 2; the accepted pair is 200, 400) | 1.2e-6 (R13, node 88) | 4.2e-4 (R23; also U, R12, R13 at the last nodes) | 4.6e-13 % |
+| per-wall 008 | `cp_kkh.Retau_fixed.CP3`, `cp_kkh.Retau_moving.CP3` | **in the accepted grids** (start 1) | 2.6e-6 (R33, node 56) | 3.9e-6 (R12, node 56) | 8e-13 % |
+
+(The listed dq/q of per-wall 008 also shows 1.0 in U_z, R_xz, R_yz: those are its symmetry-zero components, which have
+their own test, passed.) **By the rule fixed before: these three rows are "pending the judge", neither part is solved
+again, and family and total counts are withdrawn until the ruling.**
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
