@@ -68,7 +68,7 @@ def with_comparison(answers, verdicts, rows):
         flow = rows[a["row_id"]]["flow"]
         found = flows.get(flow)
         if found and None in found.values():
-            if a["row_id"] in found:
+            if verdicts.get(a["row_id"], {}).get("follows_flow") is True:
                 said.append(f"{a['row_id']}: not run: not verified (the second code does not agree on the {flow}); no "
                             "family score")
                 continue

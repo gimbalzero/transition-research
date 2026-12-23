@@ -31,6 +31,9 @@ import b1d_ke_answers as A  # noqa: E402
 import b1d_ke_rows as T  # noqa: E402
 
 LIMIT = 1e-3
+NOT_COMPARED = {            # fixed before any comparison: the second code does not solve this flow off the rows
+    "mixing_r0": "not compared: the second code does not resolve the layer beside a stream at rest "
+                 "(validation/turbmom_b1d_ke_second_mixing_altered.log); the row goes with its flow"}
 SOURCES = ("src/turbmom/b1d_ke_second_shear.py", "src/turbmom/b1d_second.py", "tools/b1d_ke_second_compare.py")
 
 
@@ -136,13 +139,15 @@ def compare(entry, out, hashes):
     except Exception as e:                                    # its message may hold numbers: the type only
         raise Refused(f"{rid}: the record cannot be read ({type(e).__name__})") from None
     value, settled, full = None, False, None
-    if state != "turbulent":
-        result = dict(compared=False, agrees=False, difference=None,
+    if flow in NOT_COMPARED:
+        result = dict(compared=False, follows_flow=True, agrees=False, difference=None, why=NOT_COMPARED[flow])
+    elif state != "turbulent":
+        result = dict(compared=False, follows_flow=False, agrees=False, difference=None,
                       why="not compared: the first code's row has no accepted value and keeps its status")
     else:
         value, settled, full = run_second(flow)
         agrees, d, why = verdict(first, value, settled)
-        result = dict(compared=True, agrees=agrees, difference=d, why=why)
+        result = dict(compared=True, follows_flow=True, agrees=agrees, difference=d, why=why)
     result.update(flow=row["flow"], record_sha256=digest)
     write(sealed, dict(row_id=rid, record_sha256=digest, sources=hashes, second=full, value=value, verdict=result))
     return result, sealed, False

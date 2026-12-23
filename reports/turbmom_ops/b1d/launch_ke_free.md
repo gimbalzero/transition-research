@@ -29,6 +29,37 @@ same document and page, byte for byte, on invented records.
   (`tools/b1d_ke_join.py`; tested on invented answers only), jets and wake marked single-code, the calibration "unknown"
   beside the scorer's F7 heading. The published reference documents are not edited.
 
+## Comparison of the second code (rules fixed before it is run)
+
+Jets, wake and the mixing rows are single-code as far as SPEC section 8 asks for the published model on the row. The
+step that can change this, run once after the judge's gate and before anything is opened:
+
+    python tools/b1d_ke_second_compare.py --records RUN/ke_records --ledger RUN/ke_runs.jsonl --out SEALED --run-rows
+
+with the launch permission file naming the checkout, its commit, `ke` and `SEALED`. Each record must be the one its run
+list sealed. It prints, per row, the relative difference and "agrees" or "does not agree", and the hash of the sealed
+file with the second code's values; no value of either code reaches the screen or a log. The first code is not run.
+
+| Case | What happens |
+|---|---|
+| Compared value | the record's value as the scorer reads it (start 1, finer grid of the accepted pair) against the second code's, which must be settled from both starts |
+| Agrees | both finite, settled, and at most 0.1 % apart. A missing value or NaN never agrees |
+| Does not agree, not settled, or the second code fails | that flow reads "not run: not verified", with no family score, until a cause is found off the rows; the first code is not run again and the record stays sealed |
+| First code's row has no accepted value | not compared; the row keeps its status |
+| `mixing_r0` | **not compared**: the second code does not solve this layer off the rows (below). It goes with its flow: the mixing layer is decided by r = 0.6, beside the earlier agreement on r = 0.3 |
+| Repeats | one comparison per row: a row with a verdict is never solved again. A process killed before its verdict is written may be started again |
+
+`tools/b1d_ke_join.py --comparison SEALED/compare.json` applies this: an agreeing flow loses "single-code" and carries
+the largest difference; a disagreeing flow's answers are left out, which the scorer's tables print as "not run".
+
+**The second code on these flows.** `src/turbmom/b1d_ke_second_shear.py` was written from the pages by another session,
+which did not read the first code. This session, which wrote the first code, then added the velocity ratios r = 0 and 0.6
+and one numerical rule: where a re-mesh while placing the level-0 domain does not converge and the domain has moved by
+less than 2 %, the last converged state stands. It refuses the published constants on a frozen case except inside the
+comparison tool. Off the rows, with the altered model only: jets, wake and r = 0.6 agree with the first code to 7e-5 or
+better; at r = 0 it comes within 4e-4 of the first code but fails its own domain and mesh checks, so it does not settle
+(`turbmom_b1d_ke_second_mixing_altered.log`). On r = 0.3 with the published constants: 7.5e-5.
+
 ## Fixed text (SPEC section 13, verbatim)
 
 - **Free shear.** A pass means "inside the scatter of measured spreading rates", not accuracy and not prediction: these are

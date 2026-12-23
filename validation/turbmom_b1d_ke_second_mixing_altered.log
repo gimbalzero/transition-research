@@ -1,6 +1,5 @@
-Mixing layers r = 0 and 0.6, ALTERED model (CMU 0.072, C2 2.3; not Launder-Sharma) [src/turbmom/b1d_ke_second_shear.py sha256:dbb8e7abb6130449; src/turbmom/b1d_ke_free.py sha256:4e14ab9ceb92ec48; src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff; validation/turbmom_b1d_ke_free_altered.json sha256:112665645621c82b]
+Mixing layers r = 0 and 0.6, ALTERED model (CMU 0.072, C2 2.3; not Launder-Sharma) [src/turbmom/b1d_ke_second_shear.py sha256:191ed7332bea5cab; src/turbmom/b1d_ke_free.py sha256:4e14ab9ceb92ec48; src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff; validation/turbmom_b1d_ke_free_altered.json sha256:112665645621c82b]
 mixing_r0 (altered): first code turbulent; second code settled False
-  second code start x1: FAILED RuntimeError('level 0 failed')
-  second/first - 1: +nan (accepted grid), +nan (finest grid); agrees False
+  second/first - 1: +4.1e-04 (accepted grid), +3.2e-04 (finest grid); agrees False
 mixing_r06 (altered): first code turbulent; second code settled True
   second/first - 1: +4.8e-05 (accepted grid), +2.6e-06 (finest grid); agrees True
