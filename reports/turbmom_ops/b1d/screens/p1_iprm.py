@@ -109,6 +109,18 @@ def rhs(n, R, G, W, epsk, c):
     return dn, dR
 
 
+def fastest(n, R, G, W, epsk, c):
+    """Largest rate in the equations; the step is dt x 4/rate where that is below dt. The nonlinear rate goes as 1/(r d r) and becomes large when eddies align."""
+    v = np.linalg.norm(G) + np.linalg.norm(W)
+    if epsk > 0:
+        _, r, d, _ = tensors(n, R)
+        rd = r @ d
+        iT = epsk / 2 / np.trace(rd @ r)
+        om = np.einsum("ipq,qp->i", LEVI, rd)
+        v += iT * ((1 + c["rho"]) * np.linalg.norm(rd) + 2 * c["kap"] * np.sqrt(om @ om))
+    return v
+
+
 def production(R, G):
     return -np.sum(G * R.sum(0))
 
@@ -146,10 +158,11 @@ def march(n, R, times, G, W, c, epsk0=None, epsk=None, dt=0.02, keep=False):
 
     store()
     for t0, t1 in zip(times, times[1:]):
-        m = max(1, int(np.ceil((t1 - t0) / dt)))
-        h = (t1 - t0) / m
-        for i in range(m):
-            t = t0 + i * h
+        t = t0
+        while t1 - t > 1e-12 * max(1, abs(t1)):
+            h = min(dt, 4 * dt / fastest(n, R, fG(t), fW(t), epsk(t) if le is None else np.exp(le), c))
+            left = (t1 - t) / h
+            h = (t1 - t) / np.ceil(left) if left < 20 else h                         # land on the station with equal last steps
             k1 = rate(t, n, R, le)
             add = lambda k, s: (n + s * k[0], R + s * k[1], None if le is None else le + s * k[2])
             k2 = rate(t + h / 2, *add(k1, h / 2))
@@ -167,5 +180,6 @@ def march(n, R, times, G, W, c, epsk0=None, epsk=None, dt=0.02, keep=False):
             q2 = np.trace(R.sum(0))
             lk += np.log(q2 / q0)
             R *= q0 / q2
+            t += h
         store()
     return out
