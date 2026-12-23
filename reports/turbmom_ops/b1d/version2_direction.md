@@ -192,3 +192,19 @@ Two things reopen a refit, in the judge's words: "a judged derivation that names
 7. **Stops:** no host meets the bar; or the scoring doesn't raise the best count (32 of 115), which then counts as the first version in a row that doesn't.
 
 </details>
+
+## Sixth decision, 2026-12-23, 14:51 UTC: PROPOSED, at the judge; no work starts before the ruling
+
+**The test of what broke in fast shear is not run.** [Design](../discriminator/tid_misfit_design.md): 20 to 30 machine-hours, odds of 0.15 that it names a cause firmly enough to reopen a refit, and no outcome fixes the response to rotation. It stays on file.
+
+**What today's stops have in common.** The calibration list holds no rotating flow, so nothing on it fixes how the pressure term answers rotation. Our two fits differ there by 0.35 because the list leaves it to unrelated data. This is a rule of ours, not physics. Homogeneous shear with rotation has no walls and is **not a scored flow**; published stress models were calibrated on it.
+
+**Proposal.**
+1. **SPEC, calibration list (dated change, my authority under the owner's mandate):** homogeneous shear with spanwise rotation, `data/rotating_homogeneous_shear_brethouwer2005` only, becomes a calibration flow for versions that carry the Reynolds stresses, without the condition of the second exception that a test first shows a constant undetermined. All its other limits stay: no constant that vanishes without rotation, HOM12, HOM14 and HOM27 kept as tests, rows counted apart.
+2. **Version 2:** stress transport with **one pressure set everywhere,** wall included. Broken assumption: in the published model the pressure constants change with wall distance, a blend with no derivation. (*Seen:* screen S-ROT, off the rows, moved the unstable-wall error from -34 to -6 points when the wall used the outer set.)
+3. **All shear runs are fitted, slow, fast and rotating; none is dropped.** The law is not claimed to be exact. Its misfit is estimated as a model error common to all runs, by a rule written before the fit, and carried into a prediction interval for the rows.
+4. **What it tests:** whether a response to rotation measured without walls carries over to the rotating channel and pipe and to curved walls, 27 rows on which the constants have seen nothing.
+5. **Reason to lift stops S1 and S3 of the fit plan:** they protected the claim that one constant law is right, and that claim is given up. The question is now how far the best one carries.
+
+**Against it, said openly:** it comes after five decisions and several stops, with the outcomes of T-ID known; it changes a frozen rule in the direction that lets us go on; the misfit's cause stays unnamed; it is hardly new physics; at rapid counter-rotation (R = -1) linear pressure forms are known to be in trouble; the published model passes 0 of the 17 rotating rows.
+**If the judge refuses it,** no admissible version 2 is in sight, and I report that to the owner as "stuck", with the choices that are the owner's to make.
