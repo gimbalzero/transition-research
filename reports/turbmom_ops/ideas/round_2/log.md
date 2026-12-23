@@ -8,3 +8,7 @@ invented from nothing and the assumption breaker; first model for carpentry join
 **Held for the growers' packet (Clara, 2026-12-23):** a measured fact on thin cylinders without a second wall came in after the seeders had started. It goes to all growers at once, after her word that it has been checked; it may refute, it may not shape. Not given to seeders.
 Closed to seeders and growers: `wall_layer_lines_draft.md`, `wall_layer_exam/`, `b1d/direction_two_walls.md`.
 **Chooser:** Elif.
+
+**Chosen six** (of 24; shared by two sources: 7 strictly, 14 loosely): lent from above (Mateo), passengers and residents (Leila), the book (Viktor), the deductible (Noemi), the layer with rest places (Kwame), the power ration (Astrid). Growers run in sessions of their own, layer 3, first model.
+*Common pull,* in the chooser's words: "something above the near-wall layer, or passing through it, takes one share from all heights 5 to 40 alike". *Hardly touched:* how the turbulence spends its energy.
+Seeders' sessions are archived. The kill lines for this round were written by Clara and signed by an examiner before any card existed; growers and Maya haven't read them.
