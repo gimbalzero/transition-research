@@ -1,0 +1,335 @@
+PROVING GROUND: mixing length with van Driest damping  (file mixing_length.py, 6e1e099a)
+constants: kappa = 0.41 (textbook value of the log law); A = 26.0 (van Driest 1956, flat plate)
+
+EXACT (limits every law must meet)
+  wall: dimensions                                     met             largest change under new units of length and time 1.2e-16
+  wall: uniform motion of the whole frame              met             largest change when U and U_wall are shifted together 0.0e+00
+  wall: flow reversal and mirror                       met             largest change when the flow is reversed 0.0e+00
+  wall: order at the wall                              met             nu_t ~ y^4.00 (needs at least 3)
+  wall: zero total stress                              met             at tau = 0 nu_t = 0.00336, 0.0303, 0.084 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero mean shear                                met             at dUdy = 0 nu_t = 0, 0, 0 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: vanishing viscosity                            met             (y/u_tau) dUdy = 2.461, 2.439, 2.439 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
+  wall: realisability                                  not applicable  the law gives an eddy viscosity or a length, no normal stresses
+
+CALIBRATION flows (no scored row, no twin of one)
+  channel Re_tau 5186 (Lee & Moser): a-priori -uv      reported        error over u_tau^2: rms 0.355, largest 1.107 at y+ 3038; no source states a spread
+  channel Re_tau 5186 (Lee & Moser): C_f, solved       MISSED          C_f +9.56%, largest U+ error -1.94; no second source, line 1.0%; beyond the line by 8.56%
+  pipe Re_b 5300 (El Khoury): a-priori -uv             reported        error over u_tau^2: rms 0.432, largest 1.132 at y+ 114; no source states a spread
+  pipe Re_b 5300 (El Khoury): C_f, solved              MISSED          C_f +27.57%, largest U+ error -2.97; data spread 0.1% (Yao et al. 2023), line 1.0%; beyond the line by 26.57%
+  pipe Re_b 11700 (El Khoury): a-priori -uv            reported        error over u_tau^2: rms 0.554, largest 1.671 at y+ 231; no source states a spread
+  pipe Re_b 11700 (El Khoury): C_f, solved             MISSED          C_f +15.41%, largest U+ error -2.61; no second source, line 1.0%; beyond the line by 14.41%
+  pipe Re_b 19000 (El Khoury): a-priori -uv            reported        error over u_tau^2: rms 0.650, largest 1.969 at y+ 342; no source states a spread
+  pipe Re_b 19000 (El Khoury): C_f, solved             MISSED          C_f +12.81%, largest U+ error -2.72; data spread 0.4% (Yao et al. 2023), line 1.0%; beyond the line by 11.81%
+  pipe Re_b 37700 (El Khoury): a-priori -uv            reported        error over u_tau^2: rms 0.679, largest 2.036 at y+ 648; no source states a spread
+  pipe Re_b 37700 (El Khoury): C_f, solved             MISSED          C_f +11.65%, largest U+ error -2.86; data spread 0.1% (Yao et al. 2023), line 1.0%; beyond the line by 10.65%
+  boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported        error over u_tau^2: rms 1.148, largest 3.615 at y+ 337; no source states a spread
+  boundary layer Re_theta 1421 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED          C_f +33.86%, largest U+ error -3.04; no second source, line 1.0%; beyond the line by 32.86%
+  boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported        error over u_tau^2: rms 1.377, largest 4.468 at y+ 886; no source states a spread
+  boundary layer Re_theta 4061 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED          C_f +39.26%, largest U+ error -3.90; no second source, line 1.0%; beyond the line by 38.26%
+  boundary layer Re_theta 6500 (Sillero): a-priori -uv reported        error over u_tau^2: rms 1.358, largest 4.531 at y+ 1362; no source states a spread
+  boundary layer Re_theta 6500 (Sillero): C_f, solved with the measured total stress MISSED          C_f +37.70%, largest U+ error -3.98; no second source, line 1.0%; beyond the line by 36.70%
+  round wake                                           not applicable  missing: an algebraic wall-layer law has no form for a free flow here
+  plane channel at low Reynolds number                 not applicable  missing: every such profile held is a scored row or a twin of one
+
+Not tried: homogeneous shear, decay and the rotation hint (no shear_rate()).
+
+proving ground: mixing length with van Driest damping [6e1e099a] x channel 5186, pipe x4, boundary layer x3: M = 8
+
+====================================================================================================
+PROVING GROUND: principle-c1 (version 1)  (file principle_c1.py, c0a890eb)
+constants: kappa = 0.401 (channels, reports/turbmom_ops/constants/calibration/principle-c1.json); A = 25.2 (channels, reports/turbmom_ops/constants/calibration/principle-c1.json); p = 0.639 (channels, reports/turbmom_ops/constants/calibration/principle-c1.json); q = 0.352 (one pipe case, reports/turbmom_ops/constants/calibration/principle-c1.json); c = 1.118 (one boundary-layer station, reports/turbmom_ops/constants/calibration/principle-c1.json)
+
+EXACT (limits every law must meet)
+  wall: dimensions                                     met             largest change under new units of length and time 2.2e-16
+  wall: uniform motion of the whole frame              met             largest change when U and U_wall are shifted together 0.0e+00
+  wall: flow reversal and mirror                       met             largest change when the flow is reversed 0.0e+00
+  wall: order at the wall                              met             nu_t ~ y^4.00 (needs at least 3)
+  wall: zero total stress                              met             at tau = 0 nu_t = 9.34e-29, 7.57e-27, 5.84e-26 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero mean shear                                met             at dUdy = 0 nu_t = 0, 0, 0 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: vanishing viscosity                            met             (y/u_tau) dUdy = 2.510, 2.493, 2.494 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
+  wall: realisability                                  not applicable  the law gives an eddy viscosity or a length, no normal stresses
+
+CALIBRATION flows (no scored row, no twin of one)
+  channel Re_tau 5186 (Lee & Moser): a-priori -uv      reported        error over u_tau^2: rms 0.098, largest 0.250 at y+ 53; no source states a spread
+  channel Re_tau 5186 (Lee & Moser): C_f, solved       met             C_f -0.39%, largest U+ error +0.34; no second source, line 1.0%
+  pipe Re_b 5300 (El Khoury): a-priori -uv             reported        error over u_tau^2: rms 0.159, largest 0.311 at y+ 14; no source states a spread
+  pipe Re_b 5300 (El Khoury): C_f, solved              MISSED          C_f +5.68%, largest U+ error +1.37; data spread 0.1% (Yao et al. 2023), line 1.0%; beyond the line by 4.68%
+  pipe Re_b 11700 (El Khoury): a-priori -uv            reported        error over u_tau^2: rms 0.124, largest 0.279 at y+ 48; no source states a spread
+  pipe Re_b 11700 (El Khoury): C_f, solved             met             C_f -0.77%, largest U+ error +1.58; no second source, line 1.0%
+  pipe Re_b 19000 (El Khoury): a-priori -uv            reported        error over u_tau^2: rms 0.121, largest 0.287 at y+ 51; no source states a spread
+  pipe Re_b 19000 (El Khoury): C_f, solved             MISSED          C_f -1.54%, largest U+ error +1.48; data spread 0.4% (Yao et al. 2023), line 1.0%; beyond the line by 0.54%
+  pipe Re_b 37700 (El Khoury): a-priori -uv            reported        error over u_tau^2: rms 0.121, largest 0.279 at y+ 52; no source states a spread
+  pipe Re_b 37700 (El Khoury): C_f, solved             MISSED          C_f -1.15%, largest U+ error +1.39; data spread 0.1% (Yao et al. 2023), line 1.0%; beyond the line by 0.15%
+  boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported        error over u_tau^2: rms 0.171, largest 0.354 at y+ 48; no source states a spread
+  boundary layer Re_theta 1421 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED          C_f -3.13%, largest U+ error +0.69; no second source, line 1.0%; beyond the line by 2.13%
+  boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported        error over u_tau^2: rms 0.208, largest 0.514 at y+ 570; no source states a spread
+  boundary layer Re_theta 4061 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED          C_f +2.92%, largest U+ error -0.61; no second source, line 1.0%; beyond the line by 1.92%
+  boundary layer Re_theta 6500 (Sillero): a-priori -uv reported        error over u_tau^2: rms 0.196, largest 0.534 at y+ 1025; no source states a spread
+  boundary layer Re_theta 6500 (Sillero): C_f, solved with the measured total stress MISSED          C_f +2.90%, largest U+ error -0.62; no second source, line 1.0%; beyond the line by 1.90%
+  round wake                                           not applicable  missing: an algebraic wall-layer law has no form for a free flow here
+  plane channel at low Reynolds number                 not applicable  missing: every such profile held is a scored row or a twin of one
+
+Not tried: homogeneous shear, decay and the rotation hint (no shear_rate()).
+
+proving ground: principle-c1 (version 1) [c0a890eb] x channel 5186, pipe x4, boundary layer x3: M = 8
+
+row guard, proving ground: before plane Re_tau 5185.9: clear; nearest channel row 4, 24.1% off
+row guard, proving ground: after plane Re_b 125192, Re_tau 5185.9: clear; nearest open_channel row 22, 15.4% off
+row guard, proving ground: before plane Re_tau 5185.9: clear; nearest channel row 4, 24.1% off
+row guard, proving ground: after plane Re_b 125107, Re_tau 5185.9: clear; nearest open_channel row 22, 15.5% off
+row guard, proving ground: before pipe Re_b 5300.12: clear; nearest pipe row 5, 68.8% off
+row guard, proving ground: after pipe Re_b 5156.27: clear; nearest pipe row 5, 69.7% off
+row guard, proving ground: before pipe Re_b 5300.12: clear; nearest pipe row 5, 68.8% off
+row guard, proving ground: after pipe Re_b 5155.74: clear; nearest pipe row 5, 69.7% off
+row guard, proving ground: before pipe Re_b 11700.2: clear; nearest pipe row 5, 31.2% off
+row guard, proving ground: after pipe Re_b 11748.1: clear; nearest pipe row 5, 30.9% off
+row guard, proving ground: before pipe Re_b 11700.2: clear; nearest pipe row 5, 31.2% off
+row guard, proving ground: after pipe Re_b 11745.3: clear; nearest pipe row 5, 30.9% off
+row guard, proving ground: before pipe Re_b 19000.2: clear; nearest pipe row 5, 11.8% off
+row guard, proving ground: after pipe Re_b 19153.9: clear; nearest pipe row 5, 12.7% off
+row guard, proving ground: before pipe Re_b 19000.2: clear; nearest pipe row 5, 11.8% off
+row guard, proving ground: after pipe Re_b 19148: clear; nearest pipe row 5, 12.6% off
+row guard, proving ground: before pipe Re_b 37700.2: clear; nearest pipe row 6, 14.3% off
+row guard, proving ground: after pipe Re_b 37934.7: clear; nearest pipe row 6, 13.8% off
+row guard, proving ground: before pipe Re_b 37700.2: clear; nearest pipe row 6, 14.3% off
+row guard, proving ground: after pipe Re_b 37919.5: clear; nearest pipe row 6, 13.8% off
+row guard, proving ground: before sink K 0: clear; nearest sink_flow row 79, 100.0% off
+row guard, proving ground: after sink K 0: clear; nearest sink_flow row 79, 100.0% off
+row guard, proving ground: before sink K 0: clear; nearest sink_flow row 79, 100.0% off
+row guard, proving ground: after sink K 0: clear; nearest sink_flow row 79, 100.0% off
+row guard, proving ground: before sink K 0: clear; nearest sink_flow row 79, 100.0% off
+row guard, proving ground: after sink K 0: clear; nearest sink_flow row 79, 100.0% off
+row guard, proving ground: before sink K 0: clear; nearest sink_flow row 79, 100.0% off
+row guard, proving ground: after sink K 0: clear; nearest sink_flow row 79, 100.0% off
+row guard, proving ground: before sink K 0: clear; nearest sink_flow row 79, 100.0% off
+row guard, proving ground: after sink K 0: clear; nearest sink_flow row 79, 100.0% off
+row guard, proving ground: before sink K 0: clear; nearest sink_flow row 79, 100.0% off
+row guard, proving ground: after sink K 0: clear; nearest sink_flow row 79, 100.0% off
+row guard, proving ground: 16 solves compared, 0 of them without a result; declared twins met: none
+
+====================================================================================================
+PROVING GROUND: k-epsilon eddy viscosity (blind to rotation)  (file ke_eddy_viscosity.py, 3ba27c70)
+constants: cmu = 0.09 (Launder & Spalding 1974); ce1 = 1.44 (as cmu); ce2 = 1.92 (as cmu, decay)
+
+EXACT (limits every law must meet)
+  shear: dimensions                                    met             largest change under new units of length and time 1.2e-16
+  shear: turned and mirrored axes                      met             largest mismatch under turned and mirrored axes 5.1e-16
+  shear: change of rotating frame                      met             same flow seen from a rotating frame: largest mismatch 1.7e-11
+  shear: isotropic decay                               met             anisotropy 0.0e+00; k goes 1 -> 0.187 by t = 4 k0/eps0
+  shear: zero shear in a rotating frame                met             isotropic turbulence in a rotating frame: anisotropy 0.0e+00
+  shear: realisability                                 MISSED          21 histories; smallest eigenvalue over k -8.333, smallest dissipation (share of P) 0.0e+00; fails in 15: shear, Sk/eps 18, R -1.5, shear, Sk/eps 18, R -1.0, shear, Sk/eps 18, R -0.5
+  shear: vanishing viscosity                           not applicable  the homogeneous interface has no viscosity
+
+CALIBRATION flows (no scored row, no twin of one)
+  plain shear, long-time b11                           MISSED          +0.000; seven sources +0.212, spread 0.049; outside by 0.16
+  plain shear, long-time b22                           MISSED          +0.000; seven sources -0.157, spread 0.035; outside by 0.12
+  plain shear, long-time b12                           MISSED          -0.217; seven sources -0.156, spread 0.010; outside by 0.051
+  plain shear, long-time P/eps                         MISSED          +2.091; seven sources +1.617, range 1.28 to 1.84; outside by 0.25
+  plain shear, Rogers & Moin u, St 4-16                reported        rms error b11 0.206, b22 0.165, b12 0.042; k at the end 1.60 of the simulation's
+  plain shear, Rogers & Moin w, St 4-16                reported        rms error b11 0.307, b22 0.222, b12 0.055; k at the end 2.36 of the simulation's
+  plain shear, Rogers & Moin x, St 4-14                reported        rms error b11 0.189, b22 0.155, b12 0.040; k at the end 1.17 of the simulation's
+  decay exponent n                                     MISSED          1.087; measured 1.15 to 1.45 (data/decay_exponent_review); outside by 0.063
+
+HINT, never a pass: may kill a form, never sets a constant
+  rotating shear, -b12 at R = -0.5 over R = 0          reported        law 1.00 to 1.00; simulation 1.86 to 2.37: outside
+  rotating shear, -b12 at R = -1 over R = 0            reported        law 1.00 to 1.00; simulation 0.49 to 0.71: outside
+  equilibrium stresses held at P/eps                   not applicable  needs the state {R, eps}
+
+Not tried: every wall flow and the wall limits (no wall()).
+
+proving ground: k-epsilon eddy viscosity (blind to rotation) [3ba27c70] x homogeneous shear, decay, rotating shear (hint): M = 3
+
+====================================================================================================
+PROVING GROUND: LRR, isotropisation of production  (file lrr_ip.py, 65823b50)
+constants: g1 = 3.6 (published model); g1s = 0.0 (published model); g2 = 0.0 (published model); g3 = 0.8 (published model); g3s = 0.0 (published model); g4 = 1.2 (published model); g5 = 1.2 (published model); ce1 = 1.44 (published model); ce2 = 1.92 (published model)
+
+EXACT (limits every law must meet)
+  shear: dimensions                                    met             largest change under new units of length and time 1.4e-15
+  shear: turned and mirrored axes                      met             largest mismatch under turned and mirrored axes 2.7e-16
+  shear: change of rotating frame                      met             same flow seen from a rotating frame: largest mismatch 5.9e-11
+  shear: isotropic decay                               met             anisotropy 5.6e-17; k goes 1 -> 0.187 by t = 4 k0/eps0
+  shear: zero shear in a rotating frame                met             isotropic turbulence in a rotating frame: anisotropy 5.6e-17
+  shear: realisability                                 met             21 histories; smallest eigenvalue over k 0.000, smallest dissipation (share of P) 0.0e+00
+  shear: vanishing viscosity                           not applicable  the homogeneous interface has no viscosity
+
+CALIBRATION flows (no scored row, no twin of one)
+  plain shear, long-time b11                           met             +0.193; seven sources +0.212, spread 0.049
+  plain shear, long-time b22                           MISSED          -0.096; seven sources -0.157, spread 0.035; outside by 0.026
+  plain shear, long-time b12                           MISSED          -0.185; seven sources -0.156, spread 0.010; outside by 0.019
+  plain shear, long-time P/eps                         MISSED          +2.091; seven sources +1.617, range 1.28 to 1.84; outside by 0.25
+  plain shear, Rogers & Moin u, St 4-16                reported        rms error b11 0.038, b22 0.075, b12 0.018; k at the end 1.18 of the simulation's
+  plain shear, Rogers & Moin w, St 4-16                reported        rms error b11 0.131, b22 0.128, b12 0.030; k at the end 1.63 of the simulation's
+  plain shear, Rogers & Moin x, St 4-14                reported        rms error b11 0.029, b22 0.071, b12 0.019; k at the end 1.01 of the simulation's
+  decay exponent n                                     MISSED          1.087; measured 1.15 to 1.45 (data/decay_exponent_review); outside by 0.063
+
+HINT, never a pass: may kill a form, never sets a constant
+  rotating shear, -b12 at R = -0.5 over R = 0          reported        law 1.09 to 1.13; simulation 1.86 to 2.37: outside
+  rotating shear, -b12 at R = -1 over R = 0            reported        law -0.33 to 0.31; simulation 0.49 to 0.71: outside
+  equilibrium stresses held at P/eps 1                 reported        length slope beta 2.25; a stress for R from -0.81 to +0.24
+  equilibrium stresses held at P/eps 1.6               reported        length slope beta 2.87; a stress for R from -0.77 to +0.19
+
+Not tried: every wall flow and the wall limits (no wall()).
+
+proving ground: LRR, isotropisation of production [65823b50] x homogeneous shear, decay, rotating shear (hint): M = 3
+
+====================================================================================================
+PROVING GROUND: LRR, quasi-isotropic form  (file lrr_qi.py, a836f0c0)
+constants: g1 = 3.0 (published model); g1s = 0.0 (published model); g2 = 0.0 (published model); g3 = 0.8 (published model); g3s = 0.0 (published model); g4 = 1.7454545454545454 (published model); g5 = 1.3090909090909089 (published model); ce1 = 1.44 (published model); ce2 = 1.92 (published model)
+
+EXACT (limits every law must meet)
+  shear: dimensions                                    met             largest change under new units of length and time 4.7e-16
+  shear: turned and mirrored axes                      met             largest mismatch under turned and mirrored axes 3.0e-16
+  shear: change of rotating frame                      met             same flow seen from a rotating frame: largest mismatch 5.9e-11
+  shear: isotropic decay                               met             anisotropy 0.0e+00; k goes 1 -> 0.187 by t = 4 k0/eps0
+  shear: zero shear in a rotating frame                met             isotropic turbulence in a rotating frame: anisotropy 0.0e+00
+  shear: realisability                                 met             21 histories; smallest eigenvalue over k 0.000, smallest dissipation (share of P) 0.0e+00
+  shear: vanishing viscosity                           not applicable  the homogeneous interface has no viscosity
+
+CALIBRATION flows (no scored row, no twin of one)
+  plain shear, long-time b11                           MISSED          +0.157; seven sources +0.212, spread 0.049; outside by 0.0067
+  plain shear, long-time b22                           MISSED          -0.122; seven sources -0.157, spread 0.035; outside by 0.00028
+  plain shear, long-time b12                           MISSED          -0.188; seven sources -0.156, spread 0.010; outside by 0.022
+  plain shear, long-time P/eps                         MISSED          +2.091; seven sources +1.617, range 1.28 to 1.84; outside by 0.25
+  plain shear, Rogers & Moin u, St 4-16                reported        rms error b11 0.063, b22 0.051, b12 0.022; k at the end 1.30 of the simulation's
+  plain shear, Rogers & Moin w, St 4-16                reported        rms error b11 0.158, b22 0.102, b12 0.033; k at the end 1.80 of the simulation's
+  plain shear, Rogers & Moin x, St 4-14                reported        rms error b11 0.051, b22 0.047, b12 0.025; k at the end 1.11 of the simulation's
+  decay exponent n                                     MISSED          1.087; measured 1.15 to 1.45 (data/decay_exponent_review); outside by 0.063
+
+HINT, never a pass: may kill a form, never sets a constant
+  rotating shear, -b12 at R = -0.5 over R = 0          reported        law 1.02 to 1.02; simulation 1.86 to 2.37: outside
+  rotating shear, -b12 at R = -1 over R = 0            reported        law -0.41 to 0.31; simulation 0.49 to 0.71: outside
+  equilibrium stresses held at P/eps 1                 reported        length slope beta 2.44; a stress for R from -0.73 to +0.22
+  equilibrium stresses held at P/eps 1.6               reported        length slope beta 2.96; a stress for R from -0.70 to +0.19
+
+Not tried: every wall flow and the wall limits (no wall()).
+
+proving ground: LRR, quasi-isotropic form [a836f0c0] x homogeneous shear, decay, rotating shear (hint): M = 3
+
+====================================================================================================
+PROVING GROUND: Speziale, Sarkar & Gatski (1991)  (file ssg.py, 7f0514f1)
+constants: g1 = 3.4 (published model); g1s = 1.8 (published model); g2 = 4.2 (published model); g3 = 0.8 (published model); g3s = 1.3 (published model); g4 = 1.25 (published model); g5 = 0.4 (published model); ce1 = 1.44 (published model); ce2 = 1.83 (published model)
+
+EXACT (limits every law must meet)
+  shear: dimensions                                    met             largest change under new units of length and time 4.0e-16
+  shear: turned and mirrored axes                      met             largest mismatch under turned and mirrored axes 4.3e-16
+  shear: change of rotating frame                      met             same flow seen from a rotating frame: largest mismatch 7.5e-11
+  shear: isotropic decay                               met             anisotropy 5.6e-17; k goes 1 -> 0.172 by t = 4 k0/eps0
+  shear: zero shear in a rotating frame                met             isotropic turbulence in a rotating frame: anisotropy 5.6e-17
+  shear: realisability                                 met             21 histories; smallest eigenvalue over k 0.000, smallest dissipation (share of P) 0.0e+00
+  shear: vanishing viscosity                           not applicable  the homogeneous interface has no viscosity
+
+CALIBRATION flows (no scored row, no twin of one)
+  plain shear, long-time b11                           met             +0.219; seven sources +0.212, spread 0.049
+  plain shear, long-time b22                           met             -0.146; seven sources -0.157, spread 0.035
+  plain shear, long-time b12                           met             -0.164; seven sources -0.156, spread 0.010
+  plain shear, long-time P/eps                         MISSED          +1.886; seven sources +1.617, range 1.28 to 1.84; outside by 0.049
+  plain shear, Rogers & Moin u, St 4-16                reported        rms error b11 0.016, b22 0.032, b12 0.004; k at the end 0.76 of the simulation's
+  plain shear, Rogers & Moin w, St 4-16                reported        rms error b11 0.100, b22 0.084, b12 0.014; k at the end 1.07 of the simulation's
+  plain shear, Rogers & Moin x, St 4-14                reported        rms error b11 0.018, b22 0.027, b12 0.004; k at the end 0.70 of the simulation's
+  decay exponent n                                     met             1.205; measured 1.15 to 1.45 (data/decay_exponent_review)
+
+HINT, never a pass: may kill a form, never sets a constant
+  rotating shear, -b12 at R = -0.5 over R = 0          reported        law 1.45 to 1.53; simulation 1.86 to 2.37: outside
+  rotating shear, -b12 at R = -1 over R = 0            reported        law 0.53 to 0.71; simulation 0.49 to 0.71: inside
+  equilibrium stresses held at P/eps 1                 reported        length slope beta 3.52; a stress for R from -1.07 to +0.18
+  equilibrium stresses held at P/eps 1.6               reported        length slope beta 4.05; a stress for R from -1.05 to +0.16
+
+Not tried: every wall flow and the wall limits (no wall()).
+
+proving ground: Speziale, Sarkar & Gatski (1991) [7f0514f1] x homogeneous shear, decay, rotating shear (hint): M = 3
+
+====================================================================================================
+PROVING GROUND: control: wrong dimension  (file bad_dimension.py, 5830aa20)
+constants: a = 0.41 (made up)
+
+EXACT (limits every law must meet)
+  wall: dimensions                                     MISSED          largest change under new units of length and time 7.3e-01 (channel, y/delta 0.02)
+  wall: uniform motion of the whole frame              met             largest change when U and U_wall are shifted together 0.0e+00
+  wall: flow reversal and mirror                       met             largest change when the flow is reversed 0.0e+00
+  wall: order at the wall                              MISSED          nu_t ~ y^-0.00 (needs at least 3)
+  wall: zero total stress                              met             at tau = 0 nu_t = 0.00917, 0.00917, 0.00917 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero mean shear                                met             at dUdy = 0 nu_t = 0, 0, 0 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: vanishing viscosity                            MISSED          (y/u_tau) dUdy = 0.389, 1.812, 8.410 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
+  wall: realisability                                  not applicable  the law gives an eddy viscosity or a length, no normal stresses
+
+CALIBRATION flows (no scored row, no twin of one)
+  channel Re_tau 5186 (Lee & Moser): a-priori -uv      reported        error over u_tau^2: rms 0.700, largest 0.955 at y+ 111; no source states a spread
+  channel Re_tau 5186 (Lee & Moser): C_f, solved       MISSED          C_f -99.97%, largest U+ error +1990.16; no second source, line 1.0%; beyond the line by 98.97%
+  pipe Re_b 5300 (El Khoury): a-priori -uv             reported        error over u_tau^2: rms 0.445, largest 0.703 at y+ 35; no source states a spread
+  pipe Re_b 5300 (El Khoury): C_f, solved              MISSED          C_f -81.88%, largest U+ error +51.29; data spread 0.1% (Yao et al. 2023), line 1.0%; beyond the line by 80.88%
+  pipe Re_b 11700 (El Khoury): a-priori -uv            reported        error over u_tau^2: rms 0.525, largest 0.812 at y+ 42; no source states a spread
+  pipe Re_b 11700 (El Khoury): C_f, solved             MISSED          C_f -94.42%, largest U+ error +119.89; no second source, line 1.0%; beyond the line by 93.42%
+  pipe Re_b 19000 (El Khoury): a-priori -uv            reported        error over u_tau^2: rms 0.564, largest 0.855 at y+ 47; no source states a spread
+  pipe Re_b 19000 (El Khoury): C_f, solved             MISSED          C_f -97.27%, largest U+ error +192.14; data spread 0.4% (Yao et al. 2023), line 1.0%; beyond the line by 96.27%
+  pipe Re_b 37700 (El Khoury): a-priori -uv            reported        error over u_tau^2: rms 0.606, largest 0.895 at y+ 52; no source states a spread
+  pipe Re_b 37700 (El Khoury): C_f, solved             MISSED          C_f -99.01%, largest U+ error +365.12; data spread 0.1% (Yao et al. 2023), line 1.0%; beyond the line by 98.01%
+  boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported        error over u_tau^2: rms 0.627, largest 0.918 at y+ 56; no source states a spread
+  boundary layer Re_theta 1421 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED          C_f -99.02%, largest U+ error +204.67; no second source, line 1.0%; beyond the line by 98.02%
+  boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported        error over u_tau^2: rms 0.684, largest 0.952 at y+ 89; no source states a spread
+  boundary layer Re_theta 4061 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED          C_f -99.82%, largest U+ error +570.90; no second source, line 1.0%; beyond the line by 98.82%
+  boundary layer Re_theta 6500 (Sillero): a-priori -uv reported        error over u_tau^2: rms 0.713, largest 0.972 at y+ 128; no source states a spread
+  boundary layer Re_theta 6500 (Sillero): C_f, solved with the measured total stress MISSED          C_f -99.92%, largest U+ error +920.38; no second source, line 1.0%; beyond the line by 98.92%
+  round wake                                           not applicable  missing: an algebraic wall-layer law has no form for a free flow here
+  plane channel at low Reynolds number                 not applicable  missing: every such profile held is a scored row or a twin of one
+
+Not tried: homogeneous shear, decay and the rotation hint (no shear_rate()).
+
+proving ground: control: wrong dimension [5830aa20] x channel 5186, pipe x4, boundary layer x3: M = 8
+
+====================================================================================================
+PROVING GROUND: control: frame dependent  (file frame_dependent.py, d3688155)
+constants: kappa = 0.41 (made up)
+
+EXACT (limits every law must meet)
+  wall: dimensions                                     met             largest change under new units of length and time 5.7e-16
+  wall: uniform motion of the whole frame              MISSED          largest change when U and U_wall are shifted together 2.6e+00
+  wall: flow reversal and mirror                       met             largest change when the flow is reversed 0.0e+00
+  wall: order at the wall                              MISSED          nu_t ~ y^2.00 (needs at least 3)
+  wall: zero total stress                              met             at tau = 0 nu_t = 0.041, 0.123, 0.205 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero mean shear                                met             at dUdy = 0 nu_t = 0.041, 0.123, 0.205 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: vanishing viscosity                            met             (y/u_tau) dUdy = 2.497, 2.560, 2.561 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
+  wall: realisability                                  not applicable  the law gives an eddy viscosity or a length, no normal stresses
+  shear: dimensions                                    met             largest change under new units of length and time 8.6e-16
+  shear: turned and mirrored axes                      met             largest mismatch under turned and mirrored axes 4.7e-16
+  shear: change of rotating frame                      MISSED          same flow seen from a rotating frame: largest mismatch 4.7e-01 (frame rate R = 0.8)
+  shear: isotropic decay                               met             anisotropy 0.0e+00; k goes 1 -> 0.187 by t = 4 k0/eps0
+  shear: zero shear in a rotating frame                met             isotropic turbulence in a rotating frame: anisotropy 0.0e+00
+  shear: realisability                                 MISSED          21 histories; smallest eigenvalue over k -1.133, smallest dissipation (share of P) 0.0e+00; fails in 3: plane strain, axisymmetric contraction, expansion
+  shear: vanishing viscosity                           not applicable  the homogeneous interface has no viscosity
+
+CALIBRATION flows (no scored row, no twin of one)
+  channel Re_tau 5186 (Lee & Moser): a-priori -uv      reported        error over u_tau^2: rms 0.723, largest 1.654 at y+ 9; no source states a spread
+  channel Re_tau 5186 (Lee & Moser): C_f, solved       MISSED          C_f +105.15%, largest U+ error -8.47; no second source, line 1.0%; beyond the line by 104.15%
+  pipe Re_b 5300 (El Khoury): a-priori -uv             reported        error over u_tau^2: rms 1.070, largest 1.943 at y+ 9; no source states a spread
+  pipe Re_b 5300 (El Khoury): C_f, solved              MISSED          C_f +287.25%, largest U+ error -9.64; data spread 0.1% (Yao et al. 2023), line 1.0%; beyond the line by 286.25%
+  pipe Re_b 11700 (El Khoury): a-priori -uv            reported        error over u_tau^2: rms 0.937, largest 1.762 at y+ 9; no source states a spread
+  pipe Re_b 11700 (El Khoury): C_f, solved             MISSED          C_f +214.23%, largest U+ error -9.35; no second source, line 1.0%; beyond the line by 213.23%
+  pipe Re_b 19000 (El Khoury): a-priori -uv            reported        error over u_tau^2: rms 0.905, largest 1.721 at y+ 8; no source states a spread
+  pipe Re_b 19000 (El Khoury): C_f, solved             MISSED          C_f +187.00%, largest U+ error -9.47; data spread 0.4% (Yao et al. 2023), line 1.0%; beyond the line by 186.00%
+  pipe Re_b 37700 (El Khoury): a-priori -uv            reported        error over u_tau^2: rms 0.862, largest 1.690 at y+ 8; no source states a spread
+  pipe Re_b 37700 (El Khoury): C_f, solved             MISSED          C_f +159.42%, largest U+ error -9.56; data spread 0.1% (Yao et al. 2023), line 1.0%; beyond the line by 158.42%
+  boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported        error over u_tau^2: rms 0.955, largest 1.652 at y+ 8; no source states a spread
+  boundary layer Re_theta 1421 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED          C_f +202.94%, largest U+ error -9.55; no second source, line 1.0%; beyond the line by 201.94%
+  boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported        error over u_tau^2: rms 0.931, largest 1.770 at y+ 968; no source states a spread
+  boundary layer Re_theta 4061 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED          C_f +178.23%, largest U+ error -10.27; no second source, line 1.0%; beyond the line by 177.23%
+  boundary layer Re_theta 6500 (Sillero): a-priori -uv reported        error over u_tau^2: rms 0.904, largest 1.766 at y+ 1646; no source states a spread
+  boundary layer Re_theta 6500 (Sillero): C_f, solved with the measured total stress MISSED          C_f +160.43%, largest U+ error -10.24; no second source, line 1.0%; beyond the line by 159.43%
+  round wake                                           not applicable  missing: an algebraic wall-layer law has no form for a free flow here
+  plane channel at low Reynolds number                 not applicable  missing: every such profile held is a scored row or a twin of one
+  plain shear, long-time b11                           cannot tell     +0.000; seven sources +0.212, spread 0.049; still moving (0.042)
+  plain shear, long-time b22                           cannot tell     +0.000; seven sources -0.157, spread 0.035; still moving (0.042)
+  plain shear, long-time b12                           cannot tell     -0.035; seven sources -0.156, spread 0.010; still moving (0.042)
+  plain shear, long-time P/eps                         cannot tell     +1.745; seven sources +1.617, range 1.28 to 1.84; still moving (0.042)
+  plain shear, Rogers & Moin u, St 4-16                reported        rms error b11 0.206, b22 0.165, b12 0.070; k at the end 0.26 of the simulation's
+  plain shear, Rogers & Moin w, St 4-16                reported        rms error b11 0.307, b22 0.222, b12 0.059; k at the end 0.37 of the simulation's
+  plain shear, Rogers & Moin x, St 4-14                reported        rms error b11 0.189, b22 0.155, b12 0.066; k at the end 0.30 of the simulation's
+  decay exponent n                                     MISSED          1.087; measured 1.15 to 1.45 (data/decay_exponent_review); outside by 0.063
+
+HINT, never a pass: may kill a form, never sets a constant
+  rotating shear, -b12 at R = -0.5 over R = 0          reported        law 1.00 to 1.00; simulation 1.86 to 2.37: outside
+  rotating shear, -b12 at R = -1 over R = 0            reported        law 1.00 to 1.00; simulation 0.49 to 0.71: outside
+  equilibrium stresses held at P/eps                   not applicable  needs the state {R, eps}
+
+proving ground: control: frame dependent [d3688155] x channel 5186, pipe x4, boundary layer x3, homogeneous shear, decay, rotating shear (hint): M = 11
+
+====================================================================================================
