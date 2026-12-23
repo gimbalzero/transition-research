@@ -155,7 +155,15 @@ jobs:
           cache-dependency-path: requirements-turbmom.txt
       - run: python -m pip install -r requirements-turbmom.txt
       - name: Re-run changed validation scripts
-        run: python tools/verify_logs.py --changed "${{ needs.plan.outputs.base }}" --lane "${{ matrix.lane }}" --timeout 19800 --jobs 3
+        run: python tools/verify_logs.py --changed "${{ needs.plan.outputs.base }}" --lane "${{ matrix.lane }}" --timeout 19800 --jobs 3 --save-diffs "$RUNNER_TEMP/replay-diffs"
+      - name: Keep the fresh output of logs that differ
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: replay-diffs-${{ matrix.lane }}
+          path: ${{ runner.temp }}/replay-diffs
+          retention-days: 7
+          if-no-files-found: ignore
 
   lean:
     needs: plan
