@@ -7,7 +7,8 @@ In sections 2 and 3, "SST-RC" means NASA's correction as published, which this c
 
 SPEC section 7: rotation and curvature corrections of the standard models are side columns on F3 (spanwise-rotating
 channel, axially rotating pipe, curved channel). They are never scored. This page fixes equations, constants and every
-choice **before any solve**. Code: `src/turbmom/b1d_rc.py`. No scored row has been solved by this work.
+choice **before any solve**. Code: `src/turbmom/b1d_rc.py`. No scored row had been solved when those were fixed; the run and
+its table came later (sections 10 to 15, and [rc_table_README.md](rc_table_README.md)).
 
 ## 1. Sources
 
@@ -42,7 +43,7 @@ is multiplied by `fr1` and its `ft2` part is not). Nothing else changes.
 |---|---|---|---|
 | 1 | S-A-RC keeps `ft2` | the baseline is S-A with f_t2; TMR names the form without it SA-noft2-RC | noft2 (built only for the published comparison, as an option) |
 | 2 | In `St` (the S-A vorticity) the baseline's vorticity of the velocity in the equations is kept; `Om'` enters only `r*`, `rt` | TMR: the model is the standard one except the factor; same convention as SPEC section 4 | `St` built on the absolute vorticity |
-| 3 | SST base is the baseline's SST-V (`P = mu_t W_rel^2`), so the column is, in TMR's naming, SST-VRC. It can change the curved channel, where `S != W_rel` | the side column then differs from the scored column by the correction only | Smirnov & Menter's own base model, production from the strain rate; differs where `S != W_rel` (curved channel, rotating pipe) |
+| 3 | SST base is the baseline's SST-V (`P = mu_t W_rel^2`), so the column is, in TMR's naming, SST-VRC. It can change the curved channel, where `S != W_rel` | the side column then differs from the scored column by the correction only | Smirnov & Menter's own base model, production from the strain rate; differs where `S != W_rel` (curved channel) |
 | 4 | `Pk = fr1 min(mu_t W_rel^2, 20 b* rho om k)`; `Pw = fr1 al rho W_rel^2` | TMR: `P` "gets multiplied"; the limiter replaces `P` in the k equation by `min(P, 20 b* rho om k)` and is then part of the base term | `min(fr1 P, 20 b* rho om k)` |
 | 5 | Limiter constant stays 20 | the base model's | 10 (SST-2003) |
 | 6 | `0/0`: `2 r*/(1+r*) = 2S/(S+w)`, taken as 1 where `S = w = 0`; `rt, rh = 0` where `N = 0` | limit of a straight flow; a single node at a symmetry point | none |
@@ -189,7 +190,8 @@ Run time on one core of this machine, one case, one model, both starts, `run_cas
 | curved channel (5 cases, 2 rows each) | about 40 s | under 10 s |
 
 `turbmom.b1d_rc.run_case(case, rows, model)` returns what `b1d_rows_map.run_case` does, for F3 rows and models `sa`
-and `sst` (`with b1d_rc.corrected():` around `b1d.records` also works). There is no k-omega column. No row has been solved.
+and `sst` (`with b1d_rc.corrected():` around `b1d.records` also works). There is no k-omega column. (Written before the launch; the rows
+were solved afterwards, section 13.)
 
 The runner for the columns is `tools/b1d_rc_rows.py` (`plan`, `start`, `shard`, `part`; models `sa_rc`, `sst_vrc`).
 Without `--run-rows` it solves off-row stand-ins. With it, the F3 rows, and only with the permission of the launch: the
@@ -337,9 +339,14 @@ of `validation/turbmom_b1d_rc_residual.py`:
 Built once, the script refused on `curved_channel.Cf_concave.R3.Re87000` (SST-VRC) and printed nothing: the judge's
 label for curved R3 says one start has an accepted pair, and this row has none. `tools/b1d_rc_pairs.py` then listed all
 54 rows without values (`rc_pairs.txt`): that row is the only one no label fits. The convex partner row, solved by the
-same part, has a pair in one start. The table script is unchanged.
+same part, has a pair in one start. The list (`rc_pairs.txt`) belongs to bc50a66: the table script was changed after it
+for the concave row, and with that script the list shows no misfit.
 
 The table (`rc_table.md`) was then built once, at b86c16a7c (the concave row added as the judge ruled,
 `../judge/b1d_rc_r3_label.md`), from `rc_run/` and the published score files of the session branch at 47161a18d (sha256
 `a0ff6411b29f9b34874342e2f1f038248ecbab81adc8d21beeef59d5c745086b` for `run1/scores_edition2.md`, `e8b72c483ee334bb8916fe08d2f314ed4158415892e98d2bb0c67db376c758a5` for `run2/scores.md`). No script changed after a value was seen. The audit is
 still to come: nothing in it is quoted before that.
+
+**Audit** (judge, at e00f653): upheld with limits, `../judge/b1d_rc_audit.md`; read the table with
+[rc_table_README.md](rc_table_README.md). The equation-residual reading of the rows (section 14) has not been done by
+anyone.
