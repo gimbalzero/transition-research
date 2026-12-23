@@ -394,3 +394,12 @@ satisfy the k equation; on AVX-512 none does. Its
 start x10: two differences of 1e-11 % and less). The other is a status: floor 1e-14, start x1, reads "no converged
 solution" on AVX-512 and converges on this runner (`b1d/baseline_ke.md`, "One floor-log line depends on the processor";
 no claim rests on it).
+
+### B1D false-convergence check, part B (class reference, coordinator approval, 2026-12-23)
+`turbmom_b1d_residual_b.x86v3-haswell.log` is the output of a full replay on the emulated AVX2 class (Intel Xeon), not yet
+compared with a log from GitHub's own runner. No part is reproduced bit for bit there: the records were made on AVX-512.
+Scored values differ by at most 2.0 % of the step-2 limit and no step-2, -3, -4 or held verdict changes. The counts above
+the criterion differ: accepted 11 of 1229 against 8 of 1231 and check 1 of 593 against 0, all four in the k-omega sink part
+`kw 81` (a finding, `b1d/sink_kw_free_stream.md`, ruled on by the judge); finer solves 112 of 1577 against 112 of 1575, and
+in part `sst 1` the largest is a finer solve below the criterion (2.4e-5) where AVX-512 has one above it (4.4e-4). The
+earlier 2487-line output on the runner held the differing paths, which the script now prints to stderr.
