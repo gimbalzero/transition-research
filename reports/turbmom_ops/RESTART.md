@@ -23,8 +23,14 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
   state. Six rows had a copied start for the second wall (disclosed). Every further solver shows a direct equation residual off the rows before it is trusted.
 - **Free shear:** S-A, SST ([launch 4](b1d/launch4.md)) and k-ω ([launch 5](b1d/launch5.md)) have each run once on the five rows; all sealed and unopened. After the solver's full log replays all three are
   published together. The replays run in the helper's session (`claude/b1d-solver-free`). Then version 1, after its own free-shear statement.
-  The other yardsticks on these five rows (started 2026-12-23 01:00 UTC): k-ε is being prepared for a sealed run (`claude/b1d-ke-free`, judge's gate first); S-A-RC and SST-RC/VRC are identical to their
-  parents there by derivation (`baseline_rc_free.md` on `claude/b1d-baseline-rc`), so no run; SSG/LRR-ω's round-jet test doesn't converge, being diagnosed (`claude/b1d-rsm-free`).
+  The other yardsticks on these five rows: k-ε has [run once, sealed](b1d/ke_free_run/README.md) (7d320420, [gate](judge/b1d_ke_free_gate.md)), scored later in one new document with the three
+  above; S-A-RC and SST-RC/VRC are identical to their parents there by derivation (`baseline_rc_free.md` on `claude/b1d-baseline-rc`), so no run; SSG/LRR-ω: the
+  march now solves the off-row cases, grid convergence and a second code are open (`claude/b1d-rsm-free`), else "not run: not verified".
+- **Before anything sealed is opened** (SPEC section 12, 2026-12-23): the signs of k and ω. SSG/LRR-ω wall: shown by construction, may open. S-A-RC and SST-VRC:
+  sign counts by replay, running. Free shear: argued by construction on `solver_verification_free.md` section 9d; the judge decides in the audit whether that is enough.
+- **State at 02:45 UTC, 2026-12-23:** SSG/LRR-ω run 1 part 032 lost once to a restart, second attempt since 01:23 (no saves; a repeat would use
+  `tools/b1d_rsm_saved.py`); everything else of that column is written; a replay with node residuals runs beside it. SST-VRC part 008 is the last of its column.
+  The nightly failure on main (issue 10, `r62_wakes`) is a processor difference in rows that never converged; its class log is on main since 2026-12-22, after that nightly started, so the next nightly should pass and close the issue.
 - Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
   `b1d_run_rows.py`, `b1d_adapter.py`, `b1d_publish.py`.
 

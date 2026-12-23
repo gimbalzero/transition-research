@@ -108,7 +108,8 @@ A low rating is no reason to drop an idea, and a high one is no evidence that it
 
 ## Heartbeat
 
-A scheduled task wakes the coordinator every two hours. It checks CI first ([ci.md](ci.md)): the latest gate on `main`,
+A scheduled task wakes the coordinator every hour. It checks that every working session has pushed in the last 30 minutes (owner, 2026-12-23)
+and asks the ones that have not. It checks CI first ([ci.md](ci.md)): the latest gate on `main`,
 the date of the last green run, and any open `ci-nightly` issue. Then it reads notifications and helper reports, merges
 finished branches, and restarts what stalled. It starts nothing the owner has not approved. If nothing changed, it ends
 without a message or a commit.

@@ -77,8 +77,11 @@ These keep the results believable. They bind every session, and speed is never a
   anyone outside in the owner's name, spending money, deleting work nobody else holds, or changing access.
 - Reports say what changed, what failed, what was assumed and what was not checked, and state as fact only what a tool
   result shows. Check before answering a question about status.
-- Commit finished units as you go, so that a restarted session repeats nothing. Runs over about 15 minutes go through
-  `tools/run_resumable.sh`, with a solver whose resume is shown bit-identical.
+- **Push at least every 30 minutes while you work** (owner, 2026-12-23), unfinished work included, to your own branch, with `[skip ci]` in the title
+  while it is unfinished; the last push before a merge or a gate goes without it and gets the full CI run. Main still takes only work that passed.
+- Runs over about 15 minutes save their progress at least every 30 minutes or after every finished solve, whichever comes first, through
+  `tools/run_resumable.sh` or the row runner's saved solves, with a resume shown bit-identical. No long run starts without this. Sealed
+  progress is saved and pushed unopened (over about 5 MB: its hash and count only).
 - Run `python tools/check_repo.py` before pushing, on its own and never through a pipe. A red CI gate is fixed before
   anything else is merged; a test is never skipped, disabled or loosened to get green.
 - Helpers push only to their own branch, or to a `claude/` branch the coordinator names for the task. The coordinator merges to main.
