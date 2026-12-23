@@ -1,0 +1,24 @@
+{
+ "label": "Rough walls, D90 revision 1 (DRAFT, option of src/turbmom/b1d_rough.py, not part of a scored rule)",
+ "note": "One number added to principle-c1 (constants/principle.json). Classed fitted and not measured, because the pipes it was read from are 5 of the rows. The transition number 90 of the failed sand law is not part of the form.",
+ "entries": [
+  {
+   "name": "B_s",
+   "value": 8.5,
+   "class": "fitted",
+   "source": "labelled imported (SPEC section 9), not fitted by us; its source is among our rows, hence class fitted: the fully rough log-law intercept of Nikuradse's sand pipes, which defines k_s; allowed by SPEC section 9 (2026-12-22), one value for every wall. All 13 roughness rows count as calibration: 5 are its source, 2 take k_s from a fit to it"
+  },
+  {
+   "name": "smooth length, velocity zero up to delta (A135prime, revision 2; revision 1: one shift of the wall distance)",
+   "value": null,
+   "class": "chosen",
+   "source": "D90 revision 2, section 4"
+  },
+  {
+   "name": "fully rough is declared by the benchmark's row class",
+   "value": null,
+   "class": "chosen",
+   "source": "coordinator, 2026-12-22, after judge/D90r1_derivation.md finding 1"
+  }
+ ]
+}
