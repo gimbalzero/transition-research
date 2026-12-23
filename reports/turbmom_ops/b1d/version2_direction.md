@@ -49,6 +49,9 @@ then it is called by its published name, and what is ours is one frozen set acro
 **Outcomes, 06:40 UTC, both with the judge, not yet usable:**
 - **P2 failed** its lines 14a, 14b and 15a and is closed in this form by its own stop rule (67b9579c, `claude/v2-p2-frame`). The published constants miss 14b and 15a too. So a joined version would need another wall layer.
 - **D (screen-grade): the channel half of point 2 does not hold** (a09e14f, `claude/v2-d-rotation-test`). With the outer constant set used at the wall too, most of the published model's deficit in the rotating channel goes, although the pressure then cancels less. The pipe half is undecided.
+  **Audited:** [UPHELD WITH LIMITS](../judge/v2_rotation_response_audit.md). Neither blending nor the cancelled share is the lever: in these flows the published model runs almost wholly on its near-wall constants, and changing the term that multiplies production,
+  or the one that depends on the size of the anisotropy, moves the friction most. The pipe stays undecided; terms quadratic in the stress are untested there. The screen also solved a scored open-channel row under another name (the unrotated channel at Re_b 20000),
+  with the published model and five altered constant sets: **a later law that picks SSG's constants or a mix can't call that row unseen.**
 - P1's reason is therefore down to the rotating pipe (undecided) and the contraction with rotation (condition 8). P1 still makes its one run, since the lines are written and cheap; then the direction is decided again.
 
 Joined, the parts are one derivation: judged, frozen, scored once. Rolls, the six transitional rough rows and free shear have no form in any package. **So version 2 can't be a full pass as things stand;** it is meant to reach the

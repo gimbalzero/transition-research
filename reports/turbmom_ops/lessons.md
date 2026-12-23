@@ -104,3 +104,5 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **A limit of one flow can be a row of another (2026-12-23).** A rotating pipe or channel at zero rotation is the plain pipe or channel. The guard `check_not_a_row` compares only
   cases with the same flow name and let two such cases through; a helper found them by hand. Compare every planned case with all rows, also as the limit it is (no rotation, very mild
   curvature, thin ring), and never interpolate around a row. The guard itself is to be widened with the next solver version.
+  The same day the judge found one more that the hand check had missed: for a law without a surface term, an open channel is half a plain channel, so a plain or unrotated channel at Re_b 20000 is the open-channel row.
+  Compare the equations and the viscosity, not the names.
