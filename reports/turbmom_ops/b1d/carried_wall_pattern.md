@@ -19,3 +19,6 @@
 
 **Not blind.** I had read f_omega_result.md: at y⁺ 5 to 15 the channel's fall is 0.20/0.14 (SSG/LRR-ω), 0.41/0.30 (S-A), 0.21/0.15 (k-ω), 0.28/0.21 (SST), 0.45/0.33 (k-ε), 0.22/0.15 (version 1), and all six hold the Couette line at 250 and the pipe-channel lines. So A and D are half known, and C can be guessed. **B, and everything above y⁺ 15, is new to me.**
 *My guess:* none shows all four; SST comes nearest; version 1 fails on B.
+
+**Changed before any profile was seen (16:20 UTC).** The row guard stopped the first run: at Re_τ 150 one model came within 1.2% of the thin-annulus row (row 28); 181 lies next to the open-channel row at Re_b 2850. No profile had been printed.
+So the channel is solved at **140** instead of 150, its f brought to 150 with the simulations' own trend, Re_τ^-1.6; and pipe and channel are compared at **200** instead of 181. Couette flow is driven at Re_c 2000. The limits stay. *Weakness:* the simulated ratio of C belongs to 181, not to 200.
