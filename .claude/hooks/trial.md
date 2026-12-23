@@ -25,4 +25,5 @@ The first four were found by feeding `closed_files.py` made-up calls (it answers
 
 ## After the trial (tools lead, same day)
 Points 1 to 3 are changed as proposed; 4: the vault's README is off the list, its data files stay on; 5: written in the guide; 8: the next session start says
-that the hooks are off. 6: the map is the coordinator's page and theirs to decide. 7 stays. Each change has a test; the changed scripts were not yet tried in a session.
+that the hooks are off. 6: the map is the coordinator's page and theirs to decide. 7 stays. Each change has a test.
+Real calls at 8adb082 (Leopold): grep for the closed path, a heredoc printing it, `wc -l` and `find` on `b1d/run3` passed; Read of `b1d/distance.md` still refused.
