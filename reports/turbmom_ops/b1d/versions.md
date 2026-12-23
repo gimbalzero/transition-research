@@ -141,5 +141,5 @@ already been touched by some version of our code (SPEC section 9).
 
 ## Final check
 
-Not run. The two injection/suction rows are kept for the first version that passes the other 117 rows (owner,
+Not run. The two injection/suction rows are kept for the first version that passes the other 115 rows (owner,
 2026-12-22; SPEC section 9).

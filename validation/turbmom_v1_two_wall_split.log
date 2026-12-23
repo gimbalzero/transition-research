@@ -1,0 +1,64 @@
+1. PAPER, checked by algebra
+  equal signs, linear stress: tau at A's split less 2 t1 t2/(t1 + t2): 0
+  opposite signs, linear stress: tau at A's split: 0
+  pure axial Couette annulus (tau r constant): B's split less the mid-gap radius: 0 ; A's split less it: (r_i - r_o)**2/(2*(r_i + r_o))
+
+2. PLANE GAP: velocity difference/sqrt(G H) on the two sides of tau_2 = 0, and A's slope there (difference over the step, below | above)
+   Re_G      V1: just below  just above     A: just below  just above     A's slope, step 1e-3        1e-5              1e-7
+      320        20.0520     21.8482        20.0520     20.0520        13.8 |    13.4      13.6 |    13.6      13.6 |    13.6
+     1500        23.8943     25.4970        23.8943     23.8943        16.5 |    15.2      15.7 |    15.7      15.7 |    15.7
+    10000        28.6519     30.1303        28.6519     28.6519        23.1 |    24.8      18.1 |    18.0      18.1 |    18.1
+   100000        34.4028     35.8188        34.4028     34.4028        70.9 |   155.7      21.4 |    20.5      20.9 |    20.9
+  1000000        40.1466     41.5364        40.1466     40.1466       423.8 |   478.8      28.8 |    26.8      23.9 |    23.8
+
+3. PLANE GAP: is the velocity difference single-valued in tau_2 at fixed pressure gradient?  tau_2/(G H) from -0.5 (no difference) to 1000
+  Re_G      320:  V1 rises throughout;  A rises throughout
+  Re_G     1500:  V1 rises throughout;  A rises throughout
+  Re_G    10000:  V1 rises throughout;  A rises throughout
+  Re_G   100000:  V1 rises throughout;  A rises throughout
+  Re_G  1000000:  V1 rises throughout;  A rises throughout
+
+4. PLANE GAP, flow rate and wall speed given: sign of the Jacobian d(dU, Q)/d(tau_1, tau_2) for A on a grid of tau_2/tau_1 and Re_1 = H sqrt(tau_1)/nu
+  56 points: determinant negative at 56, not negative at 0; smallest |sine| between the two columns 0.491
+
+5. THE PRICE: jump of the length at the split for equal signs, l(from wall 1)/l(from wall 2) without damping, and the change of velocity difference A against V1
+   tau_1/tau_2   V1     A      share of the gap owned by wall 2 (A)     dU(A)/dU(V1) - 1 at Re_G 1500, 1e4, 1e5
+           1    1.00    1.00       50.0%                              0 (same split)
+           2    0.83    1.54       33.3%                              -0.25%  -0.21%  -0.17%
+           5    0.72    2.48       16.7%                              -1.25%  -1.04%  -0.86%
+          20    0.66    4.45        4.8%                              -3.73%  -2.52%  -2.09%
+         100    0.65    8.16        1.0%                              -7.27%  -4.25%  -3.02%
+        1000    0.64   18.84        0.1%                              -6.45%  -5.17%  -4.10%
+
+6. STRESS THAT ISN'T LINEAR: split as a share of the gap from the inner wall, opposite wall stresses, no velocity difference implied
+   annulus tau = -G r/2 + C/r; the zero of stress against A.  tau_i/|tau_o| = 1.2 taken for each radius ratio, for the geometry only
+   radius ratio 0.05: zero at 0.203, A at 0.545: stress there -0.494 (inner wall +1.2)
+   radius ratio 0.10: zero at 0.267, A at 0.545: stress there -0.446 (inner wall +1.2)
+   radius ratio 0.35: zero at 0.412, A at 0.545: stress there -0.263 (inner wall +1.2)
+   radius ratio 0.80: zero at 0.518, A at 0.545: stress there -0.061 (inner wall +1.2)
+   curved channel tau = a + b/r^2, tau_i/|tau_o| = 0.8
+   r_c/H 3: zero at 0.327, A at 0.444
+   r_c/H 8: zero at 0.399, A at 0.444
+
+7. ANNULUS AND CURVED CHANNEL through tau_o = 0 at FIXED pressure gradient, walls moving relative to each other (no such row);  Re = H sqrt(tau_i)/nu at tau_o = 0
+   velocity difference between the walls (curved: difference of rotation rate), in units of sqrt(tau_i) at tau_o = 0
+   case                     V1: below     above      A: below     above      B: below     above     rises with tau_o from -0.3 to 50:  V1  A  B
+   annulus 0.1  Re    1000     20.6651    21.2370    20.6651    20.6651    20.6651    20.6651      yes  yes  yes
+   annulus 0.1  Re   20000     28.1559    28.5807    28.1559    28.1560    28.1559    28.1560      yes  yes  yes
+   annulus 0.5  Re    1000     22.2857    23.7209    22.2857    22.2857    22.2857    22.2857      yes  yes  yes
+   annulus 0.5  Re   20000     29.7915    31.0513    29.7915    29.7915    29.7915    29.7915      yes  yes  yes
+   curved 3    Re    1000      8.8314     9.0605     8.8314     8.8314     8.8314     8.8314      yes  yes  yes
+   curved 3    Re   20000     11.8456    12.0132    11.8456    11.8456    11.8456    11.8456      yes  yes  yes
+   curved 8    Re    1000      3.0105     3.1673     3.0105     3.0105     3.0105     3.0105      yes  yes  yes
+   curved 8    Re   20000      4.0130     4.1463     4.0130     4.0130     4.0130     4.0130      yes  yes  yes
+
+   PRESSURE-DRIVEN annulus, both walls at rest, off the rows: friction C_f = 2 tau/U_b^2 with A against version 1 (opposite signs, so B = V1)
+   radius ratio 0.15, H sqrt(GH)/nu 400: R_b 4248 and 4230;  inner -1.0%, outer +1.2% at the same pressure gradient
+   radius ratio 0.35, H sqrt(GH)/nu 400: R_b 4209 and 4205;  inner -0.4%, outer +0.4% at the same pressure gradient
+   radius ratio 0.35, H sqrt(GH)/nu 3000: R_b 42902 and 42874;  inner -0.4%, outer +0.4% at the same pressure gradient
+
+8. WHERE B BREAKS: annulus with a pressure gradient against the wall motion, both walls' stresses equal: the stress has its smallest size inside, B's level is met only at the walls
+   tau_o/tau_i 0.999: B's split at 0.001 of the gap, A's at 0.500
+   tau_o/tau_i 1.001: B's split at 0.997 of the gap, A's at 0.500
+
+Points: 5935; within 2% of a row and dropped unseen: 0

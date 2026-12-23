@@ -3,6 +3,9 @@
 One page, rewritten when the state changes. Dated history: [RESTART_history.md](RESTART_history.md).
 Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and the main gate brought up to date 2026-12-23, 12:05 UTC. Where an older paragraph disagrees with "Now", "Now" holds. Everything below is on `claude/upbeat-ptolemy-prz23u`; main is behind it (see "Merging").
 
+**Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
+[map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
+
 ## Now (2026-12-23, 12:05 UTC)
 
 | Work | Where | State |
