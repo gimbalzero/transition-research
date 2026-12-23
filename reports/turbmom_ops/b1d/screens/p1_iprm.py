@@ -50,16 +50,22 @@ def even(n):
     return (I - n[:, :, None] * n[:, None, :]) / 2
 
 
-def solve(nt, times, G, W, c, start=even, passes=2, spacing=3.0, **kw):
-    """march() with direction sets placed by the maps of the pass before. spacing: time between maps. The maps only place points; they carry no physics."""
+def solve(nt, times, G, W, c, start=even, spacing=3.0, reach=4, **kw):
+    """march() with joined direction sets. The horizon grows by `reach` map times per pass, each pass using the maps found so far (one even set thins out after
+    about 15 shear times), and the last pass repeats the full time with all maps. spacing: time between maps. The maps only place points; they carry no physics."""
+    times = np.asarray(times, float)
     tj = np.arange(spacing, times[-1] + 1e-9, spacing)
-    grid = np.unique(np.concatenate([np.asarray(times, float), tj]))
-    maps = []
-    for _ in range(passes):
+    grid = np.unique(np.concatenate([times, tj]))
+    maps, last = [], False
+    while True:
+        end = min(len(tj), len(maps) + reach)
+        last = len(maps) == len(tj)
+        stop = grid if last else grid[grid <= tj[end - 1] + 1e-9]
         n, w = adapted(nt, maps)
-        out = march(n, w[:, None, None] * start(n), grid, G, W, c, **kw)
-        maps = [np.linalg.inv(out[i]["map"]) for i in np.searchsorted(grid, tj)]
-    return [out[i] for i in np.searchsorted(grid, np.asarray(times, float))]
+        out = march(n, w[:, None, None] * start(n), stop, G, W, c, **kw)
+        if last:
+            return [out[i] for i in np.searchsorted(grid, times)]
+        maps = [np.linalg.inv(out[i]["map"]) for i in np.searchsorted(grid, tj[:end])]
 
 
 def tensors(n, R):
@@ -160,8 +166,11 @@ def march(n, R, times, G, W, c, epsk0=None, epsk=None, dt=0.02, keep=False):
     for t0, t1 in zip(times, times[1:]):
         t = t0
         while t1 - t > 1e-12 * max(1, abs(t1)):
-            h = min(dt, 4 * dt / fastest(n, R, fG(t), fW(t), epsk(t) if le is None else np.exp(le), c))
-            left = (t1 - t) / h
+            v = fastest(n, R, fG(t), fW(t), epsk(t) if le is None else np.exp(le), c)
+            if not v < 1e4:
+                raise FloatingPointError(f"rate {v:.1e} at time {t:.2f}")
+            h = min(dt, 4 * dt / v)
+            left = max((t1 - t) / h, 1e-9)
             h = (t1 - t) / np.ceil(left) if left < 20 else h                         # land on the station with equal last steps
             k1 = rate(t, n, R, le)
             add = lambda k, s: (n + s * k[0], R + s * k[1], None if le is None else le + s * k[2])

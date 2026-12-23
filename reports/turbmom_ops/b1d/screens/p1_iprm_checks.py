@@ -1,5 +1,6 @@
 """Checks of p1_iprm.py on exact limits only (../p1_carrier.md, section 2, X1 to X5, and identities). No turbulence data, no published model result.
 Exits non-zero if one fails."""
+import math
 import os
 import sys
 
@@ -73,6 +74,21 @@ ref = [rapid_shear(t) for t in (1, 2, 4, 6, 8)]
 for nt in (24, 48):
     got = m.march(*m.isotropic(nt), [0, 1, 2, 4, 6, 8], shear, Z, TEST, epsk=lambda t: 0.0, dt=0.02)
     check(f"X1 rapid shear to S t 8 against the closed form, {nt} x {2 * nt} directions: b", max(abs(g["b"] - r).max() for g, r in zip(got[1:], ref)), 2e-2 if nt == 24 else 3e-3)
+
+# rotation: axes G_12 = S, Omega_3 = -R S/2, so that R = -1 is zero absolute vorticity
+frame = lambda R: m.coriolis([0, 0, -R / 2])
+check("R = -1 has zero absolute vorticity: skew part of G + W/2", abs((shear + frame(-1) / 2) - (shear + frame(-1) / 2).T).max(), 1e-15)
+nz, e = np.array([[0, 0, 1.0]]), []
+for R in (-1.5, -1.0, -0.5, 0.5):                                                      # n along the span: no pressure; u' = -(1 + R) v, v' = R u, by hand
+    L = np.array([[0, -(1 + R)], [R, 0]])
+    U = np.eye(2) + sum(np.linalg.matrix_power(L * 3, j) / math.factorial(j) for j in range(1, 40))
+    o = m.march(nz, np.diag([0.5, 0.5, 0])[None], [0, 3], shear, frame(R), TEST, epsk=lambda t: 0.0, dt=0.01)[-1]
+    X = U @ U.T / 2
+    e.append(max(abs(np.exp(o["lnk"]) - np.trace(X)), abs(o["b"][:2, :2] + np.eye(2) / 3 - X / np.trace(X)).max()))
+check("eddies with n along the span at R = -3/2, -1, -1/2, +1/2 against the hand solution", max(e), 1e-7)
+for R, k in ((-1.0, 7.1), (0.5, 0.82), (-1.5, 0.56)):                                  # the judge's separate computation, two digits
+    o = m.solve(26, [0, 14], shear, frame(R), TEST, epsk=lambda t: 0.0, dt=0.05)[-1]
+    check(f"linear theory, isotropic start, R {R:+.1f}: k(14)/k(0) = {np.exp(o['lnk']):.3f} against the judge's {k}", abs(np.exp(o["lnk"]) / k - 1), 0.012)
 
 n, R = random_state()
 W = m.coriolis([0.3, -0.8, 0.5])
