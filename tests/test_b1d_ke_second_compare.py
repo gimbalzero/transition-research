@@ -90,3 +90,11 @@ def test_the_coarse_grid_check_reads_this_columns_records_without_a_value(tmp_pa
     H.main([str(path)])
     text = capsys.readouterr().out
     assert f"ke {rid} | a yes | b yes | finest below 3200 no | stands" in text and "7.25" not in text
+
+
+def test_the_fallback_replay_is_refused_on_rows_without_permission(tmp_path, monkeypatch):
+    import b1d_ke_second_fallback as F
+    assert F.load().USED == [] and "if it > 0 and moved" not in F.SOURCE.read_text().replace(F.GOES, "")
+    monkeypatch.setenv("B1D_SCORED_RUN", str(tmp_path / "none.json"))
+    with pytest.raises(SystemExit, match="refused"):
+        F.main(["--sealed", str(tmp_path), "--run-rows"])

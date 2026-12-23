@@ -11,7 +11,7 @@ With --comparison (the verdicts of tools/b1d_ke_second_compare.py) each of its f
 record file and of the run list, and the column's answers must hold those records' numbers.
 
 The inputs are read, never edited.  Every reference answer stands in the new document byte for byte as in its own file.
-Jets and wake of the added column stay "single-code".  The scorer's tables are its own; beside every place that carries
+Jets and wake of the added column stay "single-code" unless --comparison says they agree.  The scorer's tables are its own; beside every place that carries
 its F7 calibration heading a line says that the added column's calibration is unknown.
 """
 from __future__ import annotations

@@ -19,8 +19,11 @@ and output: [second_code/](second_code/). The records and the second code's valu
 ## Opened and published (05:30 UTC, 2026-12-23)
 
 At 32b5d11, after two value-free checks on the five records: no non-positive node (`tools/b1d_ke_free_nodes.py`, the run's own counts) and no coarse-grid false state
-(`tools/b1d_free_holes.py`). The page and answers, made once: [joint/](joint/page.md); the three standard columns' 15 answers are unchanged in it. **Not audited yet:** quote
-nothing from it before the judge's report.
+(`tools/b1d_free_holes.py`). The page and answers, made once: [joint/](joint/page.md); the three standard columns' 15 answers are unchanged in it. [Audit](../../judge/b1d_ke_free_audit.md): upheld
+with limits, 4 of 5. Quote it only with [joint/README.md](joint/README.md).
 
 The second code holds one rule of its own that matters here: when a re-mesh while placing its first domain fails and the domain has moved by less than 2%, the last converged
-state stands. Off the rows it was seen to act only at r = 0. Whether it acted on the four compared rows wasn't recorded.
+state stands. The judge marked the code and solved the four compared rows again: it never acted, no solve failed, and the
+numbers are bit-identical, with the rule removed too. The second code's values: [second_code/values/](second_code/values/).
+
+A narrower scope without r = 0.6 (13adeb6) was committed after the judged one; the run used the judged, stricter scope.

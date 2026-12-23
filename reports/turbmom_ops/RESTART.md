@@ -32,7 +32,7 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
   Version 1 on free shear: [frozen with limits](judge/b1d_v1_free_gate_diffcheck.md); starts after the three standard models are published and judged there. S-A-RC and SST-VRC:
   sign counts by replay, running. Free shear: argued by construction on `solver_verification_free.md` section 9d; the judge decides in the audit whether that is enough.
 - **State at 04:45 UTC, 2026-12-23:** SSG/LRR-ω: false-state check done, 143 record rows stand, 10 keep the SPEC status, none for the judge; only run 1 part 032 is still solving, then its session
-  publishes the 112 rows once. S-A-RC/SST-VRC: all 32 records and counts in (5c837632); the held row is [ruled](judge/b1d_rc_held_row.md), five script changes first, then opened once. k-ε free shear: [joined page](b1d/ke_free_run/README.md) published once at 2a25adc6, with the judge; quote nothing from it before the audit.
+  publishes the 112 rows once. S-A-RC/SST-VRC: all 32 records and counts in (5c837632); the held row is [ruled](judge/b1d_rc_held_row.md), five script changes first, then opened once. k-ε free shear: 4 of 5, published once and [audited](judge/b1d_ke_free_audit.md), upheld with limits; quote it with [its page](b1d/ke_free_run/joint/README.md). k-ε now stands at 16 + 4 of 115.
   The nightly failure on main (issue 10, `r62_wakes`) is a processor difference in rows that never converged; its class log is on main since 2026-12-22, after that nightly started, so the next nightly should pass and close the issue.
 - Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
   `b1d_run_rows.py`, `b1d_adapter.py`, `b1d_publish.py`.
