@@ -4,7 +4,8 @@
     y, S, U, Ub = solve("channel", 5186, shear)          # shear(y, tau, h) -> S+ in wall units, vectorised
     solve("pipe", 181, shear)
 
-solve() refuses the conditions that are "data only", asks the row guard before and after every solve, and counts.  Don't write another solver for channel or
+solve() refuses the conditions that are "data only", asks the row guard before and after every solve, and counts.  A law that needs the wall's pressure gradient or the area
+of a pipe takes them from its own closure: write shear() inside a function that knows the flow.  Don't write another solver for channel or
 pipe; root searches for a constant call solve() too.  control() is a law with no idea in it (fixed damping, fixed length): give its numbers beside yours.
 """
 import atexit
@@ -36,6 +37,19 @@ def solve(flow, Re, shear, n=4000):
         g.result(**(dict(Re_tau=float(Re), Re_b=float(Re * Ub)) if flow == "channel" else dict(Re_b=float(2 * Re * Ub))))
     COUNT[flow, Re] = COUNT.get((flow, Re), 0) + 1
     return y, S, U, float(Ub)
+
+
+def forced(which, shear, n=4000):
+    """thought experiments, the same for all six ideas; no benchmark flow and no data.  Returns y, tau, S.
+    E1: channel h+ = 140, driven by a uniform body force beyond h/2 only (tau = 1 up to h/2, then linear to 0).
+    E2: the same channel, force only within h/2 of the wall (tau linear to 0 at h/2, 0 beyond).
+    E3: channel h+ = 1400 with a dip: tau is lower by 0.30 at y+ 70, linearly back to 1 - y/h at y+ 30 and 110, wall stress unchanged."""
+    h = 1400.0 if which == "E3" else 140.0
+    y = h * (np.expm1(6 * np.linspace(0, 1, n)) / np.expm1(6))
+    tau = {"E1": np.minimum(1, 2 * (1 - y / h)), "E2": np.maximum(0, 1 - 2 * y / h),
+           "E3": 1 - y / h - 0.30 * np.maximum(0, 1 - abs(y - 70) / 40)}[which]
+    COUNT["forced", which] = COUNT.get(("forced", which), 0) + 1
+    return y, tau, np.asarray(shear(y, tau, h), float)
 
 
 def control(A=26.0, kappa=0.40, outer=0.12):
