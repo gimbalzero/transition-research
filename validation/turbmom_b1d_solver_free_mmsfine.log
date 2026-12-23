@@ -1,0 +1,46 @@
+errors at n = 800 1600 3200 6400 12800; mean order = over the converged grids from 800 to the last one [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
+plane_wake kw high
+   f   err 1.17e-03 1.92e-04 3.55e-04 2.38e-05 diverged  mean order  1.87 to n=6400
+   k   err 3.82e-04 1.34e-04 1.08e-04 1.93e-05 diverged  mean order  1.44 to n=6400
+   w   err 5.90e-04 2.15e-04 1.66e-04 3.08e-05 diverged  mean order  1.42 to n=6400
+   S   err 4.16e-04 1.58e-04 1.19e-04 2.24e-05 diverged  mean order  1.40 to n=6400
+round_wake kw high
+   f   err 9.19e-04 8.03e-05 3.72e-04 2.12e-05 8.43e-05  mean order  0.86 to n=12800
+   k   err 1.76e-04 9.54e-06 4.06e-05 3.57e-06 6.43e-06  mean order  1.19 to n=12800
+   w   err 5.10e-04 4.89e-06 1.19e-04 9.37e-06 1.90e-05  mean order  1.19 to n=12800
+   S   err 6.92e-05 1.16e-07 1.58e-05 1.21e-06 2.54e-06  mean order  1.19 to n=12800
+round_jet kw high
+   f   err 5.77e-04 1.30e-04 3.40e-04 6.32e-05 diverged  mean order  1.06 to n=6400
+   F   err 1.76e-05 3.30e-06 2.20e-06 1.83e-07 diverged  mean order  2.20 to n=6400
+   k   err 5.57e-06 4.92e-06 7.50e-06 2.09e-06 diverged  mean order  0.47 to n=6400
+   w   err 1.66e-05 1.24e-06 1.35e-05 3.09e-06 diverged  mean order  0.81 to n=6400
+mixing_r03 kw high
+   f   err 4.43e-05 4.00e-06 diverged diverged diverged  mean order  3.47 to n=1600
+   F   err 1.23e-05 2.45e-06 diverged diverged diverged  mean order  2.34 to n=1600
+   k   err 2.52e-04 1.59e-05 diverged diverged diverged  mean order  3.98 to n=1600
+   w   err 4.52e-04 3.02e-05 diverged diverged diverged  mean order  3.90 to n=1600
+mixing_r0 kw high
+   f   err 1.06e-05 4.69e-06 1.30e-06 diverged diverged  mean order  1.51 to n=3200
+   F   err 8.76e-06 2.98e-06 4.99e-07 diverged diverged  mean order  2.07 to n=3200
+   k   err 8.78e-06 9.44e-06 3.43e-06 diverged diverged  mean order  0.68 to n=3200
+   w   err 1.50e-05 1.27e-05 5.19e-06 diverged diverged  mean order  0.77 to n=3200
+plane_jet kw partial
+   f   err 3.47e-05 2.17e-05 1.10e-05 1.41e-06 4.25e-07  mean order  1.59 to n=12800
+   F   err 6.14e-06 6.46e-06 5.33e-06 3.33e-07 1.34e-07  mean order  1.38 to n=12800
+   k   err 1.54e-05 1.16e-05 7.41e-06 7.53e-07 3.17e-07  mean order  1.40 to n=12800
+   w   err 1.48e-05 1.57e-05 1.65e-05 3.18e-07 6.62e-07  mean order  1.12 to n=12800
+round_jet kw partial
+   f   err 2.03e-04 1.75e-04 7.27e-05 7.66e-06 3.60e-06  mean order  1.45 to n=12800
+   F   err 1.32e-05 1.00e-05 3.69e-06 3.38e-07 2.61e-07  mean order  1.42 to n=12800
+   k   err 2.45e-04 2.01e-04 7.03e-05 7.46e-06 4.65e-06  mean order  1.43 to n=12800
+   w   err 2.21e-04 1.70e-04 5.24e-05 9.09e-06 4.27e-06  mean order  1.42 to n=12800
+plane_wake kw partial
+   f   err 7.60e-06 3.95e-06 1.49e-06 1.05e-06 3.62e-07  mean order  1.10 to n=12800
+   k   err 1.34e-05 1.41e-05 3.23e-06 3.05e-06 1.46e-06  mean order  0.80 to n=12800
+   w   err 6.12e-06 1.09e-05 3.07e-06 2.75e-06 1.19e-06  mean order  0.59 to n=12800
+   S   err 2.06e-06 1.58e-06 3.06e-07 3.37e-07 9.92e-08  mean order  1.09 to n=12800
+plane_wake sst high
+   f   err 1.09e-06 1.30e-07 8.28e-08 3.82e-08 6.04e-09  mean order  1.87 to n=12800
+   k   err 1.02e-06 5.70e-07 7.10e-08 5.94e-08 1.16e-08  mean order  1.62 to n=12800
+   w   err 1.47e-06 4.57e-07 1.04e-07 4.24e-08 9.15e-09  mean order  1.83 to n=12800
+   S   err 1.25e-05 2.61e-06 7.85e-07 1.22e-07 3.47e-08  mean order  2.12 to n=12800
