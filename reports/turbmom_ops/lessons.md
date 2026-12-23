@@ -16,6 +16,11 @@ elsewhere, are in [lessons_history.md](lessons_history.md).
 - Before normalising by a maximum, check where in the data that maximum sits.
 - Two failed designs in a row: stop and close the question or re-derive. Do not adjust the tolerance.
 - An idea that looks good on data alone may be circular. Check that the screened quantity is not defined by the target.
+- **On a published flow, "blind" means that nobody looked at the numbers, never that nobody knew the result.** Three of three people asked about one paper remembered something of it, one from the
+  flow's conditions alone; a "no" shows only that nothing came to mind. Such a flow counts as seen: it can refute, a pass earns nothing. A pass needs a condition nobody published, or numbers
+  committed before the reading. Say "not blind" beside the verdict (2026-12-23).
+- **In-between points are runs too.** Search points, bracket ends and laws that lose their geometry term reached conditions near the rows on five occasions in one day. Give people a starter whose
+  only solving function asks the guard first, instead of telling them to remember it (2026-12-23).
 
 ## Numbers
 - A shared harness is not a convergence guarantee. Check two resolutions of every number you quote. The
