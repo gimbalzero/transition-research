@@ -310,7 +310,7 @@ Columns:
 | Kamke1932 | Kamke, E. (1932). Zur Theorie der Systeme gewöhnlicher Differentialgleichungen II. Acta Math. 58. details? (comparison theorem for cooperative systems) | doi? | prior_art (wildcard audition 4); not opened | wanted |
 | KangProtasBustamante2021 | Kang, D., Protas, B. & Bustamante, M. D. (2021). Alignments of triad phases in 1D Burgers and 3D Navier-Stokes flows (venue not confirmed) | https://arxiv.org/abs/2105.09425 | prior_art (phase import, claim A); abstract only | open copy located |
 | Karlsson1993 | Karlsson et al. (1993), wall jet y_max/z_T = 0.17. details? | doi? | data/wall_jet_gupta2020 README (assumed ratio) | ? |
-| KassinosReynolds1996 | Kassinos, S. C. & Reynolds, W. C. (1996). A particle representation model for the deformation of homogeneous turbulence. CTR Annu. Res. Briefs, 31-51 | https://ntrs.nasa.gov/citations/19970011284 | prior_art first_principles (not seen) | wanted |
+| KassinosReynolds1996 | Kassinos, S. C. & Reynolds, W. C. (1996). A particle representation model for the deformation of homogeneous turbulence. CTR Annu. Res. Briefs, 31-51 | https://web.stanford.edu/group/ctr/ResBriefs96/kassinos.pdf | b1d/p1_carrier.md: the model of package P1 (pp. 33-43 read); prior_art first_principles | open (upload) |
 | Kays1975 | Kays & Moffat (1975), pressure-gradient lag length (4000 viscous lengths). details? | doi? | R81; src/turbmom/sigma.py (lag option) | ? |
 | Kays1980 | Kays & Crawford (1980), pressure-gradient van Driest modification (B = 7.1 × 4.25; adverse 7.1 × 2.9). details? | doi? | R73, R81; src/turbmom/principle.py, sigma.py | ? |
 | Kim1989 | Kim, J. (1989). On the structure of pressure fluctuations in simulated turbulent channel flow. J. Fluid Mech. 205, 421-451 (pages unverified); NASA TM-101084 | https://ntrs.nasa.gov/citations/19890013489 | prior_art; abstract and introduction | open NTRS (upload) |
@@ -1302,3 +1302,8 @@ each is quoted from a compilation that was read.
 | SjogrenJohansson2000 | Phys. Fluids 12, 1554-1572 | doi? | prior_art: snippet | wanted |
 | Girimaji2000 | J. Fluid Mech. 422, 91-123 | doi? | prior_art: snippet | wanted |
 | CraftLaunder2001 | Craft & Launder, Flow Turbul. Combust. 66 (pages unverified) | doi? | prior_art: snippet | wanted |
+| Schlatter2026dip | Schlatter, P., Yao, J., Massaro, D., Hussain, F. & Örlü, R. (2026). The dip and the hump of the log-law indicator function: a universal inner structure of wall turbulence. arXiv:2612.35970 (preprint) | https://arxiv.org/abs/2612.35970 | prior_art (log-layer dip before): read in full, supplement not seen | open |
+| Spalart2019AMS | Spalart, P. R. (2019). How does knowledge from DNS enter RANS models? NASA Ames AMS seminar, slides | https://www.nas.nasa.gov/assets/nas/pdf/ams/2019/AMS_20190912_Spalart_part1.pdf | prior_art (log-layer dip before): pp. 1-20 read | open |
+| NTRS19920014106 | NASA Lewis CMOTT compilation (authors and title of the k-epsilon paper on p. 94 not checked) | https://ntrs.nasa.gov/citations/19920014106 | prior_art (log-layer dip before): pp. 94-104 read | open |
+| Wosnik2000 | Wosnik, M., Castillo, L. & George, W. K. (2000). A theory for turbulent pipe and channel flows. J. Fluid Mech. 421, 115-145 | https://doi.org/10.1017/S0022112000001385 (DOI from memory, unverified) | prior_art (log-layer dip before): snippet only | wanted |
+| Monkewitz2021 | Monkewitz, P. A. (2021). The late start of the mean velocity overlap log law at y+ = O(10^3). J. Fluid Mech. 910, A45 | doi? | prior_art (log-layer dip before): via Schlatter 2026; not read | wanted |
