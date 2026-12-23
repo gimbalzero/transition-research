@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
-from turbmom_v2_tid import (GAP, HALF, LRR, NAMES, NOISE, SP, SR, SSG, TAU, WANDER, Problem, equilibrium, rate, rotation_rule, verdict)
+from turbmom_v2_tid_common import (GAP, HALF, LRR, NAMES, NOISE, SP, SR, SSG, TAU, WANDER, Problem, equilibrium, rate, rotation_rule, verdict)
 
 A = np.arange
 #        name, group, times, start S k/eps, start Re_lambda, R, noise, start b
@@ -57,7 +57,7 @@ def make(law, seed, f=1., g2=0., rates=(), other=None, fast=None):
 
 def scaled(src, f, **k):
     """the fit is told the size of the errors it gets"""
-    import turbmom_v2_tid as T
+    import turbmom_v2_tid_common as T
     T.SP, T.SR = SP * f, SR * f
     for s in src:
         s["noise"] = s["noise"] * f

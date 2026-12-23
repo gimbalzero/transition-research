@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
-from turbmom_v2_tid import GAP, LRR, MEASURES, NAMES, SSG, along, rate, rotation, shear_stress
+from turbmom_v2_tid_common import GAP, LRR, MEASURES, NAMES, SSG, along, rate, rotation, shear_stress
 from turbmom_v2_tid_madeup import MID, make, scaled
 
 
