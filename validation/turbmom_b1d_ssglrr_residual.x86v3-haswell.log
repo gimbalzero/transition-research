@@ -1,0 +1,37 @@
+cp_cpqs walls 0.09/0.09, start x1, n  100, converged: largest scaled residual 1.1e-12 in U at cell 99 of 100 from the lower wall
+cp_cpqs walls 0.09/0.09, start x1, n  200, converged: largest scaled residual 4.0e-12 in s at cell 149 of 200 from the lower wall
+cp_cpqs walls 0.09/0.09, start x1, n  400, converged: largest scaled residual 1.3e-11 in U at cell 399 of 400 from the lower wall
+cp_cpqs walls 0.09/0.09, start x1, n  800, converged: largest scaled residual 6.0e-11 in U at cell 798 of 800 from the lower wall
+cp_cpqs walls 0.09/0.09, start x1, n 1600, converged: largest scaled residual 1.5e-09 in s at cell 1155 of 1600 from the lower wall
+cp_cpqs walls 0.09/0.09, start x1, n 3200, converged: largest scaled residual 5.6e-09 in s at cell 2271 of 3200 from the lower wall
+cp_cpqs walls 0.09/0.09, start x10, n  100, converged: largest scaled residual 5.9e-13 in U at cell 99 of 100 from the lower wall
+cp_cpqs walls 0.09/0.09, start x10, n  200, converged: largest scaled residual 3.9e-12 in s at cell 150 of 200 from the lower wall
+cp_cpqs walls 0.09/0.09, start x10, n  400, converged: largest scaled residual 1.3e-11 in U at cell 399 of 400 from the lower wall
+cp_cpqs walls 0.09/0.09, start x10, n  800, converged: largest scaled residual 6.0e-11 in U at cell 798 of 800 from the lower wall
+cp_cpqs walls 0.09/0.09, start x10, n 1600, converged: largest scaled residual 1.5e-09 in s at cell 1155 of 1600 from the lower wall
+cp_cpqs walls 0.09/0.09, start x10, n 3200, converged: largest scaled residual 5.6e-09 in s at cell 2275 of 3200 from the lower wall
+cp_cpqs walls 0.09/0.003, start x1, n  100, FAILED: no solution
+cp_cpqs walls 0.09/0.003, start x1, n  200, FAILED: no solution
+cp_cpqs walls 0.09/0.003, start x1, n  400, FAILED: no solution
+cp_cpqs walls 0.09/0.003, start x1, n  800, FAILED: no solution
+cp_cpqs walls 0.09/0.003, start x1, n 1600, FAILED: no solution
+cp_cpqs walls 0.09/0.003, start x1, n 3200, converged: largest scaled residual 3.1e-09 in s at cell 2145 of 3200 from the lower wall
+cp_cpqs walls 0.09/0.003, start x10, n  100, converged: largest scaled residual 9.9e-13 in U at cell 99 of 100 from the lower wall
+cp_cpqs walls 0.09/0.003, start x10, n  200, converged: largest scaled residual 3.8e-12 in s at cell 146 of 200 from the lower wall
+cp_cpqs walls 0.09/0.003, start x10, n  400, converged: largest scaled residual 1.3e-11 in U at cell 399 of 400 from the lower wall
+cp_cpqs walls 0.09/0.003, start x10, n  800, converged: largest scaled residual 1.0e-10 in U at cell 799 of 800 from the lower wall
+cp_cpqs walls 0.09/0.003, start x10, n 1600, converged: largest scaled residual 1.5e-09 in s at cell 1167 of 1600 from the lower wall
+cp_cpqs walls 0.09/0.003, start x10, n 3200, converged: largest scaled residual 5.6e-09 in s at cell 2261 of 3200 from the lower wall
+rotating channel Ro 1.5, start x1, n  100, converged: largest scaled residual 3.4e-13 in U at cell 0 of 100 from the lower wall
+rotating channel Ro 1.5, start x1, n  200, converged: largest scaled residual 7.8e-11 in R33 at cell 110 of 200 from the lower wall
+rotating channel Ro 1.5, start x1, n  400, converged: largest scaled residual 9.0e-12 in R33 at cell 220 of 400 from the lower wall
+rotating channel Ro 1.5, start x1, n  800, converged: largest scaled residual 2.5e-11 in U at cell 778 of 800 from the lower wall
+rotating channel Ro 1.5, start x1, n 1600, converged: largest scaled residual 2.9e-10 in R33 at cell 883 of 1600 from the lower wall
+rotating channel Ro 1.5, start x1, n 3200, converged: largest scaled residual 1.1e-08 in R33 at cell 1760 of 3200 from the lower wall
+rotating channel Ro 1.5, start x10, n  100, converged: largest scaled residual 4.9e-08 in s at cell 90 of 100 from the lower wall
+rotating channel Ro 1.5, start x10, n  200, converged: largest scaled residual 1.4e-11 in R33 at cell 110 of 200 from the lower wall
+rotating channel Ro 1.5, start x10, n  400, converged: largest scaled residual 8.9e-12 in R33 at cell 220 of 400 from the lower wall
+rotating channel Ro 1.5, start x10, n  800, converged: largest scaled residual 2.9e-11 in U at cell 728 of 800 from the lower wall
+rotating channel Ro 1.5, start x10, n 1600, converged: largest scaled residual 2.9e-10 in R33 at cell 883 of 1600 from the lower wall
+rotating channel Ro 1.5, start x10, n 3200, converged: largest scaled residual 1.1e-08 in R33 at cell 1760 of 3200 from the lower wall
+largest over all converged solves 4.9e-08

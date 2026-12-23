@@ -1,67 +1,67 @@
-channel          start x1  n  100 ok     newton 18.6287  nu_t/nu    594  real 5.4e-06 5.1e-06 2.4e-01
-channel          start x1  n  200 ok     newton 18.63797  nu_t/nu    702  real 5.7e-07 5.5e-07 2.4e-01
-channel          start x1  n  400 ok     newton 18.64029  nu_t/nu   1434  real 6.0e-08 5.9e-08 2.4e-01
-channel          start x1  n  800 ok     newton 18.64087  nu_t/nu   1377  real 6.3e-09 6.3e-09 2.4e-01
+channel          start x1  n  100 ok     18.6287  nu_t/nu    594  real 5.4e-06 5.1e-06 2.4e-01
+channel          start x1  n  200 ok     18.63797  nu_t/nu    702  real 5.7e-07 5.5e-07 2.4e-01
+channel          start x1  n  400 ok     18.64029  nu_t/nu   1434  real 6.0e-08 5.9e-08 2.4e-01
+channel          start x1  n  800 ok     18.64087  nu_t/nu   1377  real 6.3e-09 6.3e-09 2.4e-01
 channel          start x1  tighter tolerance ok, value moved 8.9e-14
-channel          start x10 n  100 ok     newton 18.6287  nu_t/nu    594  real 5.4e-06 5.1e-06 2.4e-01
-channel          start x10 n  200 ok     newton 18.63797  nu_t/nu    702  real 5.7e-07 5.5e-07 2.4e-01
-channel          start x10 n  400 ok     newton 18.64029  nu_t/nu   1434  real 6.0e-08 5.9e-08 2.4e-01
-channel          start x10 n  800 ok     newton 18.64087  nu_t/nu   1377  real 6.3e-09 6.3e-09 2.4e-01
+channel          start x10 n  100 ok     18.6287  nu_t/nu    594  real 5.4e-06 5.1e-06 2.4e-01
+channel          start x10 n  200 ok     18.63797  nu_t/nu    702  real 5.7e-07 5.5e-07 2.4e-01
+channel          start x10 n  400 ok     18.64029  nu_t/nu   1434  real 6.0e-08 5.9e-08 2.4e-01
+channel          start x10 n  800 ok     18.64087  nu_t/nu   1377  real 6.3e-09 6.3e-09 2.4e-01
 channel          start x10 tighter tolerance ok, value moved 8.8e-14
 channel          PASS  400/800 3.12e-05  starts 9.99e-16  verified-grid value 18.6409
-pipe             start x1  n  100 ok     newton 0.02084668  nu_t/nu    155  real 5.6e-06 5.3e-06 2.4e-01
-pipe             start x1  n  200 ok     newton 0.0208227  nu_t/nu    155  real 5.8e-07 5.6e-07 2.4e-01
-pipe             start x1  n  400 ok     newton 0.0208167  nu_t/nu    156  real 6.1e-08 6.0e-08 2.4e-01
-pipe             start x1  n  800 ok     newton 0.0208152  nu_t/nu    156  real 6.4e-09 6.4e-09 2.4e-01
+pipe             start x1  n  100 ok     0.02084668  nu_t/nu    155  real 5.6e-06 5.3e-06 2.4e-01
+pipe             start x1  n  200 ok     0.0208227  nu_t/nu    155  real 5.8e-07 5.6e-07 2.4e-01
+pipe             start x1  n  400 ok     0.0208167  nu_t/nu    156  real 6.1e-08 6.0e-08 2.4e-01
+pipe             start x1  n  800 ok     0.0208152  nu_t/nu    156  real 6.4e-09 6.4e-09 2.4e-01
 pipe             start x1  tighter tolerance ok, value moved 1.1e-15
-pipe             start x10 n  100 ok     newton 0.02084668  nu_t/nu    155  real 5.6e-06 5.3e-06 2.4e-01
-pipe             start x10 n  200 ok     newton 0.0208227  nu_t/nu    155  real 5.8e-07 5.6e-07 2.4e-01
-pipe             start x10 n  400 ok     newton 0.0208167  nu_t/nu    156  real 6.1e-08 6.0e-08 2.4e-01
-pipe             start x10 n  800 ok     newton 0.0208152  nu_t/nu    156  real 6.4e-09 6.4e-09 2.4e-01
+pipe             start x10 n  100 ok     0.02084668  nu_t/nu    155  real 5.6e-06 5.3e-06 2.4e-01
+pipe             start x10 n  200 ok     0.0208227  nu_t/nu    155  real 5.8e-07 5.6e-07 2.4e-01
+pipe             start x10 n  400 ok     0.0208167  nu_t/nu    156  real 6.1e-08 6.0e-08 2.4e-01
+pipe             start x10 n  800 ok     0.0208152  nu_t/nu    156  real 6.4e-09 6.4e-09 2.4e-01
 pipe             start x10 tighter tolerance ok, value moved 2.7e-15
 pipe             PASS  400/800 7.21e-05  starts 1.11e-15  verified-grid value 0.0208152
-couette          start x1  n  100 ok     newton 0.00425713  nu_t/nu    180  real 5.3e-06 5.0e-06 2.4e-01
-couette          start x1  n  200 ok     newton 0.004253801  nu_t/nu    180  real 5.6e-07 5.4e-07 2.4e-01
-couette          start x1  n  400 ok     newton 0.004252966  nu_t/nu    180  real 5.9e-08 5.8e-08 2.4e-01
-couette          start x1  n  800 ok     newton 0.004252758  nu_t/nu    180  real 6.2e-09 6.2e-09 2.4e-01
+couette          start x1  n  100 ok     0.00425713  nu_t/nu    180  real 5.3e-06 5.0e-06 2.4e-01
+couette          start x1  n  200 ok     0.004253801  nu_t/nu    180  real 5.6e-07 5.4e-07 2.4e-01
+couette          start x1  n  400 ok     0.004252966  nu_t/nu    180  real 5.9e-08 5.8e-08 2.4e-01
+couette          start x1  n  800 ok     0.004252758  nu_t/nu    180  real 6.2e-09 6.2e-09 2.4e-01
 couette          start x1  tighter tolerance ok, value moved 2.9e-13
-couette          start x10 n  100 ok     newton 0.00425713  nu_t/nu    180  real 5.3e-06 5.0e-06 2.4e-01
-couette          start x10 n  200 ok     newton 0.004253801  nu_t/nu    180  real 5.6e-07 5.4e-07 2.4e-01
-couette          start x10 n  400 ok     newton 0.004252966  nu_t/nu    180  real 5.9e-08 5.8e-08 2.4e-01
-couette          start x10 n  800 ok     newton 0.004252758  nu_t/nu    180  real 6.2e-09 6.2e-09 2.4e-01
+couette          start x10 n  100 ok     0.00425713  nu_t/nu    180  real 5.3e-06 5.0e-06 2.4e-01
+couette          start x10 n  200 ok     0.004253801  nu_t/nu    180  real 5.6e-07 5.4e-07 2.4e-01
+couette          start x10 n  400 ok     0.004252966  nu_t/nu    180  real 5.9e-08 5.8e-08 2.4e-01
+couette          start x10 n  800 ok     0.004252758  nu_t/nu    180  real 6.2e-09 6.2e-09 2.4e-01
 couette          start x10 tighter tolerance ok, value moved 2.9e-13
 couette          PASS  400/800 4.91e-05  starts 2.00e-15  verified-grid value 0.00425276
-rotating_channel start x1  n  100 ok     newton 399.2939 306.0276  nu_t/nu      5  real 8.0e-08 7.8e-08 2.9e-01
-rotating_channel start x1  n  200 ok     newton 399.0758 305.9845  nu_t/nu     13  real 8.2e-09 8.1e-09 2.9e-01
-rotating_channel start x1  n  400 ok     newton 399.0209 305.9735  nu_t/nu    167  real 8.5e-10 8.5e-10 2.9e-01
-rotating_channel start x1  n  800 ok     newton 399.0071 305.9708  nu_t/nu     27  real 9.0e-11 8.9e-11 2.9e-01
+rotating_channel start x1  n  100 ok     399.2939 306.0276  nu_t/nu      5  real 8.0e-08 7.8e-08 2.9e-01
+rotating_channel start x1  n  200 ok     399.0758 305.9845  nu_t/nu     13  real 8.2e-09 8.1e-09 2.9e-01
+rotating_channel start x1  n  400 ok     399.0209 305.9735  nu_t/nu    167  real 8.5e-10 8.5e-10 2.9e-01
+rotating_channel start x1  n  800 ok     399.0071 305.9708  nu_t/nu     27  real 9.0e-11 8.9e-11 2.9e-01
 rotating_channel start x1  tighter tolerance ok, value moved 2.8e-15
-rotating_channel start x10 n  100 ok     newton 399.2939 306.0276  nu_t/nu      5  real 8.0e-08 7.8e-08 2.9e-01
-rotating_channel start x10 n  200 ok     newton 399.0758 305.9845  nu_t/nu     13  real 8.2e-09 8.1e-09 2.9e-01
-rotating_channel start x10 n  400 ok     newton 399.0209 305.9735  nu_t/nu    167  real 8.5e-10 8.5e-10 2.9e-01
-rotating_channel start x10 n  800 ok     newton 399.0071 305.9708  nu_t/nu     27  real 9.0e-11 8.9e-11 2.9e-01
+rotating_channel start x10 n  100 ok     399.2939 306.0276  nu_t/nu      5  real 8.0e-08 7.8e-08 2.9e-01
+rotating_channel start x10 n  200 ok     399.0758 305.9845  nu_t/nu     13  real 8.2e-09 8.1e-09 2.9e-01
+rotating_channel start x10 n  400 ok     399.0209 305.9735  nu_t/nu    167  real 8.5e-10 8.5e-10 2.9e-01
+rotating_channel start x10 n  800 ok     399.0071 305.9708  nu_t/nu     27  real 9.0e-11 8.9e-11 2.9e-01
 rotating_channel start x10 tighter tolerance ok, value moved 3.0e-15
 rotating_channel PASS  400/800 3.45e-05  starts 3.33e-16  verified-grid value 399.007 305.971
-rotating_pipe    start x1  n  100 ok     newton 0.01317845  nu_t/nu     61  real 1.5e-06 1.4e-06 2.4e-01
-rotating_pipe    start x1  n  200 ok     newton 0.01316461  nu_t/nu     61  real 1.5e-07 1.5e-07 2.4e-01
-rotating_pipe    start x1  n  400 ok     newton 0.01316115  nu_t/nu     61  real 1.6e-08 1.6e-08 2.4e-01
-rotating_pipe    start x1  n  800 ok     newton 0.01316028  nu_t/nu     61  real 1.7e-09 1.7e-09 2.4e-01
+rotating_pipe    start x1  n  100 ok     0.01317845  nu_t/nu     61  real 1.5e-06 1.4e-06 2.4e-01
+rotating_pipe    start x1  n  200 ok     0.01316461  nu_t/nu     61  real 1.5e-07 1.5e-07 2.4e-01
+rotating_pipe    start x1  n  400 ok     0.01316115  nu_t/nu     61  real 1.6e-08 1.6e-08 2.4e-01
+rotating_pipe    start x1  n  800 ok     0.01316028  nu_t/nu     61  real 1.7e-09 1.7e-09 2.4e-01
 rotating_pipe    start x1  tighter tolerance ok, value moved 1.6e-15
-rotating_pipe    start x10 n  100 ok     march  0.01317845  nu_t/nu     61  real 1.5e-06 1.4e-06 2.4e-01
-rotating_pipe    start x10 n  200 ok     newton 0.01316461  nu_t/nu     61  real 1.5e-07 1.5e-07 2.4e-01
-rotating_pipe    start x10 n  400 ok     newton 0.01316115  nu_t/nu     61  real 1.6e-08 1.6e-08 2.4e-01
-rotating_pipe    start x10 n  800 ok     newton 0.01316028  nu_t/nu     61  real 1.7e-09 1.7e-09 2.4e-01
+rotating_pipe    start x10 n  100 ok     0.01317845  nu_t/nu     61  real 1.5e-06 1.4e-06 2.4e-01
+rotating_pipe    start x10 n  200 ok     0.01316461  nu_t/nu     61  real 1.5e-07 1.5e-07 2.4e-01
+rotating_pipe    start x10 n  400 ok     0.01316115  nu_t/nu     61  real 1.6e-08 1.6e-08 2.4e-01
+rotating_pipe    start x10 n  800 ok     0.01316028  nu_t/nu     61  real 1.7e-09 1.7e-09 2.4e-01
 rotating_pipe    start x10 tighter tolerance ok, value moved 4.1e-15
 rotating_pipe    PASS  400/800 6.58e-05  starts 1.33e-15  verified-grid value 0.0131603
-curved_channel   start x1  n  100 ok     newton 0.003702253 0.006466903  nu_t/nu    108  real 1.2e-04 1.1e-04 3.1e-01
-curved_channel   start x1  n  200 ok     newton 0.003686383 0.006437145  nu_t/nu    108  real 1.3e-05 1.2e-05 3.1e-01
-curved_channel   start x1  n  400 ok     newton 0.003682058 0.006428653  nu_t/nu    108  real 1.4e-06 1.4e-06 3.1e-01
-curved_channel   start x1  n  800 ok     newton 0.003680964 0.006426496  nu_t/nu    108  real 1.5e-07 1.5e-07 3.1e-01
+curved_channel   start x1  n  100 ok     0.003702253 0.006466903  nu_t/nu    108  real 1.2e-04 1.1e-04 3.1e-01
+curved_channel   start x1  n  200 ok     0.003686383 0.006437145  nu_t/nu    108  real 1.3e-05 1.2e-05 3.1e-01
+curved_channel   start x1  n  400 ok     0.003682058 0.006428653  nu_t/nu    108  real 1.4e-06 1.4e-06 3.1e-01
+curved_channel   start x1  n  800 ok     0.003680964 0.006426496  nu_t/nu    108  real 1.5e-07 1.5e-07 3.1e-01
 curved_channel   start x1  tighter tolerance ok, value moved 2.0e-15
-curved_channel   start x10 n  100 ok     newton 0.003702253 0.006466903  nu_t/nu    108  real 1.2e-04 1.1e-04 3.1e-01
-curved_channel   start x10 n  200 ok     newton 0.003686383 0.006437145  nu_t/nu    108  real 1.3e-05 1.2e-05 3.1e-01
-curved_channel   start x10 n  400 ok     newton 0.003682058 0.006428653  nu_t/nu    108  real 1.4e-06 1.4e-06 3.1e-01
-curved_channel   start x10 n  800 ok     newton 0.003680964 0.006426496  nu_t/nu    108  real 1.5e-07 1.5e-07 3.1e-01
+curved_channel   start x10 n  100 ok     0.003702253 0.006466903  nu_t/nu    108  real 1.2e-04 1.1e-04 3.1e-01
+curved_channel   start x10 n  200 ok     0.003686383 0.006437145  nu_t/nu    108  real 1.3e-05 1.2e-05 3.1e-01
+curved_channel   start x10 n  400 ok     0.003682058 0.006428653  nu_t/nu    108  real 1.4e-06 1.4e-06 3.1e-01
+curved_channel   start x10 n  800 ok     0.003680964 0.006426496  nu_t/nu    108  real 1.5e-07 1.5e-07 3.1e-01
 curved_channel   start x10 tighter tolerance ok, value moved 4.4e-16
 curved_channel   PASS  400/800 3.36e-04  starts 1.33e-15  verified-grid value 0.00368096 0.0064265
 all six pass: True

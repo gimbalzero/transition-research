@@ -172,7 +172,7 @@ def compressible(pipe, F1):
 
 
 # ----- free shear -------------------------------------------------------------------------------------------------------
-def free(flow, shear_only=False):
+def free(flow, shear_only=False, grids=(50, 100, 200, 400)):
     kind, m, r = L.FREE[flow]
     p_ = sp.Rational(m + 1, 2)
     ln2 = sp.log(2)
@@ -230,8 +230,8 @@ def free(flow, shear_only=False):
     mom = -d(r12) + F * d(f) if kind == "mixing" else -r12 + a * f
     ex = numeric(fields)
     op_nodes, op_shear, op_mom = numeric(stress + [eq_w]), numeric([shear]), numeric([mom])
-    errs = []
-    for n in (50, 100, 200, 400):
+    errs, unsolved = [], False
+    for n in grids:
         def source(xc, xf):
             out = np.zeros((xc.size, 7))
             nodes = op_nodes(xc)
@@ -256,8 +256,12 @@ def free(flow, shear_only=False):
             exact[:, 1] = 0.0
         q, info = prob.solve(exact, tol=1e-10, max_iter=200)
         if not info["converged"]:
+            unsolved = True
             print("   %s n=%d did not converge" % (flow, n))
         errs.append(relative(q, exact) + ([abs(prob.g[0] / S0 - 1)] if kind == "wake" else []))
+    if unsolved:                    # no figures from unsettled states: they depend on the processor
+        print("%-28s  no solution" % ("%s%s" % (flow, " shear only" if shear_only else "")), flush=True)
+        return False
     names = ["f"] + ([] if kind == "wake" else ["F"]) + ["r11", "r22", "r33", "r12", "om"]
     return report("%s%s" % (flow, " shear only" if shear_only else ""), errs,
                   names + (["eig"] if kind == "wake" else []))

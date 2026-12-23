@@ -1,12 +1,13 @@
 """SSG/LRR-omega: are omega^(-1/2) and every normal stress (so k) positive at every node of every solve? Off the rows.
 
-Run:  python validation/turbmom_b1d_ssglrr_positivity.py wall|layers
+Run:  python validation/turbmom_b1d_ssglrr_positivity.py [wall|layers]   (no argument: both, as in the .log)
 Each runner's stand-in cases (none has the inputs of a frozen row) go through the row procedure up to 200 cells, both
 starts. Every path that makes or moves a state is wrapped from outside: the starting fields, the move to a finer grid,
 the step limiter of Newton and of the march, and what solve and march return. Printed per case: how many states, how
 many non-positive node values among them, and over the converged solves the smallest S / max S, k and normal stress.
 No solver file is changed.
 """
+import subprocess
 import sys
 from pathlib import Path
 
@@ -74,9 +75,11 @@ def wrap_function(module, name, normal, s):
 
 def report(label, problem):
     t = tally
-    print("%-58s %s states %5d  non-positive %d  solves %3d (%3d converged)  min S/Smax %.1e  min k %.1e  min normal "
-          "%.1e" % (label, problem, t["states"], t["bad"], t["solves"], t["converged"], t["s"], t["k"], t["rr"]),
-          flush=True)
+    # the log holds what every processor class reproduces; how many states and solves the path took, and the smallest
+    # values met on it, go to stderr
+    print("%-58s %s non-positive %d" % (label, problem, t["bad"]), flush=True)
+    print("%-58s states %5d  solves %3d (%3d converged)  min S/Smax %.1e  min k %.1e  min normal %.1e" % (
+        label, t["states"], t["solves"], t["converged"], t["s"], t["k"], t["rr"]), file=sys.stderr, flush=True)
 
 
 def checked(rows):
@@ -153,4 +156,9 @@ def layers():
 
 if __name__ == "__main__":
     np.seterr(all="ignore")
-    {"wall": wall, "layers": layers}[sys.argv[1]]()
+    if len(sys.argv) > 1:
+        {"wall": wall, "layers": layers}[sys.argv[1]]()
+    else:                               # one process each: the wrapping of one part must not reach the other
+        for part in ("wall", "layers"):
+            print("== " + part, flush=True)
+            subprocess.run([sys.executable, __file__, part], check=True)

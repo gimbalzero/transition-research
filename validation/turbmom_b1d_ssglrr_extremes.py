@@ -74,11 +74,13 @@ def dying(flow, inputs, ut, beta, laminar):
         sol, qn, ok = rows.solve_on(rows.build(case), n, 1, q, n_from)
         k = 0.5 * qn[:, 2:5].sum(1).max()
         v = rows.outputs(flow, sol, qn)
-        print("    first  %4d cells: converged %s  %s  largest k %.1e  nu_t/nu %.2f  (laminar %.6g)" % (
-            n, ok, " ".join("%s %.6g" % (key, v[key]) for key in KEYS[flow]), k, sol.max_nut_ratio(qn), laminar),
-            flush=True)
         if ok:
+            print("    first  %4d cells: converged True  %s  largest k %.1e  nu_t/nu %.2f  (laminar %.6g)" % (
+                n, " ".join("%s %.6g" % (key, v[key]) for key in KEYS[flow]), k, sol.max_nut_ratio(qn), laminar),
+                flush=True)
             q, n_from = qn, n
+        else:                       # an unsettled state's numbers depend on the processor and mean nothing
+            print("    first  %4d cells: converged False  (laminar %.6g)" % (n, laminar), flush=True)
     try:
         c = Case(flow, 200, beta=beta, utau=ut, **inputs)
         out = c.outputs(c.solve(maxit=3000))
