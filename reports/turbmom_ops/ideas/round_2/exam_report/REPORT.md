@@ -9,8 +9,8 @@ Verdict rule used: a card is not excluded if no condition is dead. ALIVE means n
 | 1 | **ALIVE** | none | W6 channel 298, 396; W4 plate 252, 359 |
 | 2 | **FORM DEAD** | W2 channel 109, 150; W6 channel 298 | W1 pipe 1000; W2 pipe 181 |
 | 3 | **FORM DEAD** | W2 pipe 181, channel 109 | W2 channel 150; W4 plate 359 |
-| 4 | **FORM DEAD** | W1 pipe 361, 550, 1000; W2 pipe 181 | W3; W6 channel 298; W4 plate 252, 359 |
-| 5 | **FORM DEAD** | W1 pipe 361, 550; W2 channel 109, 150; W6 channel 298, 396 | W3; W4 plate 359 |
+| 4 | **FORM DEAD** | W1 pipe 361, 550, 1000; W2 pipe 181 | W6 channel 298; W4 plate 252, 359 |
+| 5 | **FORM DEAD** | W1 pipe 361, 550; W2 channel 109, 150; W6 channel 298, 396 | W4 plate 359 |
 | 6 | **FORM DEAD** | W2 channel 109, 150 | W1 pipe 1000; W4 plate 252, 359 |
 | 7 | **FORM DEAD** | W1 pipe 361; W2 channel 109, 150; W6 channel 298, 396 | W1 pipe 550; W6 channel 643 |
 | 8 | **FORM DEAD** | W1 pipe 361, 550 | W6 channel 298; W4 plate 252, 359 |
@@ -23,7 +23,7 @@ No core is judged dead. No exact result contradicts one, and each card is one fo
 2. **Close calls** (within 0.1 point of friction of a band edge): card 2 channel 396 (held by 0.006), card 2 pipe 181 (undecided, 0.024 past held), card 7 pipe 550 (undecided, 0.063), card 1 channel 396 (undecided, 0.077), card 5 channel 643 (held by 0.095). In W4: card 3 plate 252 is held by 0.0014 in ln S (0.0008 with 301 heights).
 3. **W6:** channel 298 has one source. By the line's own note, the 5186 target's ±0.25% moves each W6 error by about 0.6 points (I did not recompute that). "Held" in W6 means "not killed".
 4. **Card 1, channel 109:** the card's script stops with "bulk number doesn't rise with Re_tau". The cause is its own quadrature noise (a staircase from the grid it finds the lowest birth on). With its birth quadrature ten times finer it gives +0.459% held, as my code does.
-5. **W3** is held for cards 1, 2, 3, 6, 7, 8 and **undecided for cards 4 and 5**; no card is dead on it. A coordinator's note on how W3 is read reached me **after** my first report (commit d9bd5f7): held only if a finite limit is shown; dead only if the stress diverges; no solution in the limit is undecided. My first report held all eight on boundedness alone (0 <= -uv <= total stress). That is not enough under the note, so the entries are redone (section "W3 limits"). No verdict changes.
+5. **W3** holds for all eight by one exact bound: each law has 0 <= S <= tau, so -uv = tau - S is never larger than the total stress, which stays finite at a fixed height. Checked numerically on the unbounded layer with a rising stress. Card 5 has no turbulent solution there: I read that as "no divergence, held". Read as "no solution", it would be "not run"; nothing else changes.
 
 ## Method
 
@@ -48,7 +48,7 @@ No core is judged dead. No exact result contradicts one, and each card is one fo
 | W6 | channel 298 | -2.197% | 2% | 0.103 to nearest edge | 0.0000 | **undecided** | -2.226% undecided |
 | W6 | channel 396 | -1.777% | 2% | 0.077 to nearest edge | 0.0000 | **undecided** | -1.805% undecided |
 | W6 | channel 643 | -0.814% | 2% | 0.886 inside held | 0.0000 | **held** | -0.841% held |
-| W3 | unbounded layer, wall stress to zero | -uv/u_p^2 -> Y = y u_p/nu (whole stress) | finite | — | — | **held** | same |
+| W3 | unbounded layer, wall stress to zero | bounded by the total stress | finite | — | — | **held** | same |
 | W4 | plate 252 | +0.0415 | 0.034, band 0.017 | 0.0095 to nearest edge | grid 0.0002; 301 heights +0.0421 | **undecided** | +0.0415 undecided |
 | W4 | plate 359 | +0.0392 | 0.034, band 0.017 | 0.0118 to nearest edge | grid 0.0001; 301 heights +0.0396 | **undecided** | +0.0392 undecided |
 
@@ -65,7 +65,7 @@ No core is judged dead. No exact result contradicts one, and each card is one fo
 | W6 | channel 298 | beyond -2.3% | 2% | no size | verdict same at 2n | **dead** | dead beyond -2.3% |
 | W6 | channel 396 | -1.694% | 2% | 0.006 inside held | 0.0000 | **held** | -1.943% undecided |
 | W6 | channel 643 | -0.283% | 2% | 1.417 inside held | 0.0000 | **held** | -0.529% held |
-| W3 | unbounded layer, wall stress to zero | -> Y (whole stress) | finite | — | — | **held** | same |
+| W3 | unbounded layer, wall stress to zero | bounded by the total stress | finite | — | — | **held** | same |
 | W4 | plate 252 | -0.0062 | 0.034, band 0.017 | 0.0108 inside held | grid 0.0002; 301 heights -0.0055 | **held** | -0.0062 held |
 | W4 | plate 359 | +0.0126 | 0.034, band 0.017 | 0.0044 inside held | grid 0.0002; 301 heights +0.0131 | **held** | +0.0126 held |
 
@@ -82,7 +82,7 @@ No core is judged dead. No exact result contradicts one, and each card is one fo
 | W6 | channel 298 | +0.014% | 2% | 1.686 inside held | 0.0000 | **held** | no constant |
 | W6 | channel 396 | -0.009% | 2% | 1.692 inside held | 0.0000 | **held** | no constant |
 | W6 | channel 643 | +0.386% | 2% | 1.314 inside held | 0.0000 | **held** | no constant |
-| W3 | unbounded layer, wall stress to zero | -> finite closed form | finite | — | — | **held** | same |
+| W3 | unbounded layer, wall stress to zero | bounded by the total stress | finite | — | — | **held** | same |
 | W4 | plate 252 | +0.0156 | 0.034, band 0.017 | 0.0014 inside held | grid 0.0002; 301 heights +0.0162 | **held** | no constant |
 | W4 | plate 359 | +0.0247 | 0.034, band 0.017 | 0.0077 to nearest edge | grid 0.0002; 301 heights +0.0251 | **undecided** | no constant |
 
@@ -99,7 +99,7 @@ No core is judged dead. No exact result contradicts one, and each card is one fo
 | W6 | channel 298 | -2.059% | 2% | 0.241 to nearest edge | 0.0000 | **undecided** | -1.995% undecided |
 | W6 | channel 396 | -1.459% | 2% | 0.241 inside held | 0.0001 | **held** | -1.396% held |
 | W6 | channel 643 | -0.372% | 2% | 1.328 inside held | 0.0001 | **held** | -0.311% held |
-| W3 | unbounded layer, wall stress to zero | bounded; no limit shown (u_s not stated for this layer) | finite | — | — | **undecided** | same |
+| W3 | unbounded layer, wall stress to zero | bounded by the total stress | finite | — | — | **held** | same |
 | W4 | plate 252 | +0.0313 | 0.034, band 0.017 | 0.0143 to nearest edge | grid 0.0002; 301 heights +0.0319 | **undecided** | +0.0313 undecided |
 | W4 | plate 359 | +0.0319 | 0.034, band 0.017 | 0.0149 to nearest edge | grid 0.0002; 301 heights +0.0324 | **undecided** | +0.0319 undecided |
 
@@ -116,7 +116,7 @@ No core is judged dead. No exact result contradicts one, and each card is one fo
 | W6 | channel 298 | beyond -2.3% | 2% | no size | verdict same at 2n | **dead** | dead beyond -2.3% |
 | W6 | channel 396 | beyond -2.3% | 2% | no size | verdict same at 2n | **dead** | dead beyond -2.3% |
 | W6 | channel 643 | -1.605% | 2% | 0.095 inside held | 0.0001 | **held** | -1.853% undecided |
-| W3 | unbounded layer, wall stress to zero | no solution below a wall stress (shown on paper) | finite | — | — | **undecided** | same |
+| W3 | unbounded layer, wall stress to zero | bounded by the total stress | finite | — | — | **held** (no turbulent solution there; see below) | same |
 | W4 | plate 252 | +0.0141 | 0.034, band 0.017 | 0.0029 inside held | grid 0.0002; 301 heights +0.0149 | **held** | +0.0142 held |
 | W4 | plate 359 | +0.0235 | 0.034, band 0.017 | 0.0065 to nearest edge | grid 0.0002; 301 heights +0.0240 | **undecided** | +0.0235 undecided |
 
@@ -133,7 +133,7 @@ No core is judged dead. No exact result contradicts one, and each card is one fo
 | W6 | channel 298 | +1.279% | 2% | 0.421 inside held | 0.0000 | **held** | same |
 | W6 | channel 396 | +1.002% | 2% | 0.698 inside held | 0.0000 | **held** | same |
 | W6 | channel 643 | +0.929% | 2% | 0.771 inside held | 0.0000 | **held** | same |
-| W3 | unbounded layer, wall stress to zero | -> 0 | finite | — | — | **held** | same |
+| W3 | unbounded layer, wall stress to zero | bounded by the total stress | finite | — | — | **held** | same |
 | W4 | plate 252 | +0.0286 | 0.034, band 0.017 | 0.0116 to nearest edge | grid 0.0002; 301 heights +0.0295 | **undecided** | same |
 | W4 | plate 359 | +0.0314 | 0.034, band 0.017 | 0.0144 to nearest edge | grid 0.0002; 301 heights +0.0320 | **undecided** | same |
 
@@ -150,7 +150,7 @@ No core is judged dead. No exact result contradicts one, and each card is one fo
 | W6 | channel 298 | beyond -2.3% | 2% | no size | verdict same at 2n | **dead** | dead beyond -2.3% |
 | W6 | channel 396 | beyond -2.3% | 2% | no size | verdict same at 2n | **dead** | dead beyond -2.3% |
 | W6 | channel 643 | -2.108% | 2% | 0.192 to nearest edge | 0.0000 | **undecided** | -2.128% undecided |
-| W3 | unbounded layer, wall stress to zero | -> 0 | finite | — | — | **held** | same |
+| W3 | unbounded layer, wall stress to zero | bounded by the total stress | finite | — | — | **held** | same |
 | W4 | plate 252 | -0.0130 | 0.034, band 0.017 | 0.0040 inside held | grid 0.0002; 301 heights -0.0123 | **held** | -0.0130 held |
 | W4 | plate 359 | +0.0069 | 0.034, band 0.017 | 0.0101 inside held | grid 0.0001; 301 heights +0.0073 | **held** | +0.0069 held |
 
@@ -167,7 +167,7 @@ No core is judged dead. No exact result contradicts one, and each card is one fo
 | W6 | channel 298 | -2.050% | 2% | 0.250 to nearest edge | 0.0000 | **undecided** | same |
 | W6 | channel 396 | -1.401% | 2% | 0.299 inside held | 0.0000 | **held** | same |
 | W6 | channel 643 | -0.300% | 2% | 1.400 inside held | 0.0000 | **held** | same |
-| W3 | unbounded layer, wall stress to zero | -> finite closed form | finite | — | — | **held** | same |
+| W3 | unbounded layer, wall stress to zero | bounded by the total stress | finite | — | — | **held** | same |
 | W4 | plate 252 | +0.0208 | 0.034, band 0.017 | 0.0038 to nearest edge | grid 0.0002; 301 heights +0.0214 | **undecided** | same |
 | W4 | plate 359 | +0.0276 | 0.034, band 0.017 | 0.0106 to nearest edge | grid 0.0002; 301 heights +0.0280 | **undecided** | same |
 ## The laws, deaths and checks of step 2
@@ -216,31 +216,6 @@ Common to all: wall units, S + (-uv) = tau, and where a length l is named, S + l
 - Codable: yes. Script against mine: identical.
 - **Death:** friction too low (shear rises too much) at pipes 361, 550; the three W2 flows and channels 396, 643 hold. Broke: stress and area read at the holding height, with these borrowed powers, in pipes at moderate Reynolds number. I can't say which part. Reaches this form only.
 - Worth another look if: the area part is derived and gives less shortening in pipes at 361 to 550 with channels unchanged.
-
-## W3 limits
-
-Layer: total stress u_tau^2 + P y, unbounded. u_p = (P nu)^(1/3), Y = y u_p/nu, eps = u_tau/u_p -> 0. Each limit is derived on paper and checked with my code at eps = 1e-1 to 1e-5 (`w3_limit.py`).
-
-| card | why | limit of -uv/u_p^2 | state |
-|---|---|---|---|
-| 1 | birth average v^2 = 1 + 2 p+ M in closed form; Theta -> 0 like eps, but l^2 tau grows like eps^-1/2 | Y (slowly: 9.63 to 9.97 at Y = 10) | held |
-| 2 | p = -p+, so the length grows like eps^2 exp(11.25/eps^3) | Y | held |
-| 3 | l^2 tau -> m = 0.160801 Y^3 (1-e^{-sqrt(Y^3/635.04)})^2 | Y (sqrt(1+4m)-1)/(sqrt(1+4m)+1) | held |
-| 6 | g = 1, K - 1 -> (kappa y+ y+/26)^2 -> 0 | 0 | held |
-| 7 | rising stress: no idle patches; l^2 tau ~ eps^2 -> 0 | 0 | held |
-| 8 | holding height Z = R1^(2/3) in units nu/u_p; b = max(Y, Z); m = (0.401 Y (1-e^{-Y sqrt(b)/R1}))^2 Y | Y (sqrt(1+4m)-1)/(sqrt(1+4m)+1) | held |
-| 4 | see below | not shown | undecided |
-| 5 | see below | no solution | undecided |
-
-**Card 6** has a second reading: its section 7 takes y+ with the velocity of the largest stress up to the height, which section 3 does not write into the damping. That gives a finite, non-zero limit instead of 0. Held either way.
-
-**Card 4.** The law uses u_s, the largest sqrt|stress| on the wall normal, which has no finite value on the unbounded layer; the card does not say what replaces it, or in which unit L = 25 is then measured (section 7 says u_s). -uv stays between 0 and the total stress, so nothing diverges. On a column cut off at a chosen height my numbers stay finite but depend on that height (at Y = 10, eps = 0.01: 9.85 for a column of 200 nu/u_p; 9.92, still moving, for 800). That is not the unbounded layer, so no limit is shown. Read with a finite column allowed, it could be called held.
-
-**Card 5.** Facts beside the state, as the note asks:
-- The absence of a solution is **shown on paper** for the law as handed, lambda in [0.05, 2.5], for eps <= 0.464 (p+ >= 10): on the whole band S(2.5) > 1/4 >= g and tau - S(0.05) > 1/4, so S(tau - S) > tau g for every lambda in the interval and the income condition has no root.
-- A solution exists, by a scan and bisection with my code and the script's (not a proof), down to eps = 2.115, where lambda reaches 2.5. Between eps = 2.115 and 0.464 the scan found none.
-- -uv stayed between 0 and the total stress up to there.
-- The absence comes from the upper end of the card's interval. Without that end a larger root would exist.
 
 ## Step 3: the pipe term switched off
 
@@ -415,7 +390,7 @@ Examiner's code only, same search and bands. "dead -/+" is outside the bracket (
 - The data themselves: not checked against a second source. Data uncertainty is not propagated.
 - Step 6 rests on one code.
 - The plate laws are evaluated directly on the station's stress (no channel or pipe solve, and the row guard has no plate problem).
-- Readings chosen: ALIVE = no dead condition; W4's "same for data" as above; card 2's J in forced flows; card 1's plate upper limit (both given); card 4 on W3 (see above). Card 5's W3 state follows the coordinator's note.
+- Readings chosen: ALIVE = no dead condition; W4's "same for data" as above; card 2's J in forced flows; card 1's plate upper limit (both given); card 5 on W3 (see summary).
 
 ## Solves and files
 
@@ -427,4 +402,49 @@ Examiner's code only, same search and bands. "dead -/+" is outside the bracket (
 
 ## Code
 
-`laws.py` (my laws), `common.py` (step 4a, data), `compare.py` (step 2), `calib.py`, `lines.py`, `w4.py`, `w3.py`, `w3_limit.py`, `pipeterm.py`, `moved.py`, `forced.py`, `quadcheck_card1.py`, `quadcheck_card1_c109.py`. Scripts that solve need `EXAM_LOCAL` set to a JSON file `{"ch": {"109": [Re_tau, U_b+, Re_b], ...}}` for channels 109, 150, 298, 396, 643.
+`laws.py` (my laws), `common.py` (step 4a, data), `compare.py` (step 2), `calib.py`, `lines.py`, `w4.py`, `w3.py`, `pipeterm.py`, `moved.py`, `forced.py`, `quadcheck_card1.py`, `quadcheck_card1_c109.py`. Scripts that solve need `EXAM_LOCAL` set to a JSON file `{"ch": {"109": [Re_tau, U_b+, Re_b], ...}}` for channels 109, 150, 298, 396, 643.
+
+---
+
+## Addition, 2026-12-23: W3 redone on the coordinator's reading
+
+The text above is the first report (commit d9bd5f7) and is left as written. This addition replaces its W3 states only. (A later commit, d4ab081, had edited that text in place; this file restores it.)
+
+The note on how W3 is read, sent 17:52 UTC, reached me after my numbers were reported: held only if a finite limit is shown (zero counts); dead only if the stress diverges; no solution in the limit is undecided; a solver that found none is "not run: no solution found". My first report held all eight on boundedness alone (0 <= -uv <= total stress), which is not enough under it.
+
+| card | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| W3, first report | held | held | held | held | held | held | held | held |
+| W3, now | held | held | held | **undecided** | **undecided** | held | held | held |
+
+No card's verdict changes and no other line's number or state changes. In the summary table, W3 now belongs among the undecided conditions of cards 4 and 5.
+
+### The limits
+
+Layer: total stress u_tau^2 + P y, unbounded. u_p = (P nu)^(1/3), Y = y u_p/nu, eps = u_tau/u_p -> 0. Each limit is derived on paper and checked with my code at eps = 1e-1 to 1e-5 (`w3_limit.py`).
+
+| card | why | limit of -uv/u_p^2 | state |
+|---|---|---|---|
+| 1 | birth average v^2 = 1 + 2 p+ M in closed form; Theta -> 0 like eps, but l^2 tau grows like eps^-1/2 | Y (slowly: 9.63 to 9.97 at Y = 10) | held |
+| 2 | p = -p+, so the length grows like eps^2 exp(11.25/eps^3) | Y | held |
+| 3 | l^2 tau -> m = 0.160801 Y^3 (1-e^{-sqrt(Y^3/635.04)})^2 | Y (sqrt(1+4m)-1)/(sqrt(1+4m)+1) | held |
+| 6 | g = 1, K - 1 -> (kappa y+ y+/26)^2 -> 0 | 0 | held |
+| 7 | rising stress: no idle patches; l^2 tau ~ eps^2 -> 0 | 0 | held |
+| 8 | holding height Z = R1^(2/3) in units nu/u_p; b = max(Y, Z); m = (0.401 Y (1-e^{-Y sqrt(b)/R1}))^2 Y | Y (sqrt(1+4m)-1)/(sqrt(1+4m)+1) | held |
+| 4 | see below | not shown | undecided |
+| 5 | see below | no solution | undecided |
+
+**Card 6** has a second reading: its section 7 takes y+ with the velocity of the largest stress up to the height, which section 3 does not write into the damping. That gives a finite, non-zero limit instead of 0. Held either way.
+
+**Card 4.** The law uses u_s, the largest sqrt|stress| on the wall normal, which has no finite value on the unbounded layer; the card does not say what replaces it, or in which unit L = 25 is then measured (section 7 says u_s). -uv stays between 0 and the total stress, so nothing diverges. On a column cut off at a chosen height my numbers stay finite but depend on that height (at Y = 10, eps = 0.01: 9.85 for a column of 200 nu/u_p; 9.92, still moving, for 800). That is not the unbounded layer, so no limit is shown. Read with a finite column allowed, it could be called held.
+
+### Card 5: which case it is
+
+**No solution at all**, for the law as handed, and **shown on paper**, not only found by a solver.
+
+- On paper, for eps <= 0.464 (p+ >= 10): on the whole band S(2.5) > 1/4 >= g and tau - S(0.05) > 1/4, so S(tau - S) > tau g for every lambda in the card's [0.05, 2.5], and the income condition has no root there.
+- **No profile with zero turbulent stress satisfies it either.** With S = tau (lambda = 0) the production is zero and the integral is minus the integral of tau g, which is not zero. The card says "no turbulent solution" and writes no profile in its place; its section 7 calls zero wall stress "Undefined". (If "no turbulent solution" were meant as "the flow is laminar, -uv = 0", the limit would be zero and W3 held. I don't find that in the card's words.)
+- Roots do exist outside the card's interval, one below 0.05 and one above 2.5 (the integral changes sign on both sides). The law excludes them. Had it no upper end, the larger one would be taken.
+- A solution inside the interval exists, by scan and bisection with my code and the script's (not a proof), down to eps = 2.115, where lambda reaches 2.5; the scan found none between 2.115 and 0.464. -uv stayed between 0 and the total stress.
+
+Code for this addition: `w3_limit.py`.
