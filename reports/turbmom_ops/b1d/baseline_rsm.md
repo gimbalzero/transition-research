@@ -535,6 +535,16 @@ variable everywhere. **If (2) fails, the state is not solved at that node**, wha
 such a solve the change of the row's quantity on continuing with full Newton steps to 1e-10 is given in percent, no
 value.
 
+**Outcome for the three** (`rsm_residual_replay_why.jsonl`). **By the reading fixed above, none of the three is an
+artefact of the measure**: in U, R12 and R23 the full Newton correction is 1.0 of the node's own value, so condition (2)
+fails on every solve above the line (start 2 only), accepted-pair solves included. Seen in addition, and not part of the
+reading: those three components, which symmetry makes zero in these non-rotating flows, are at most 1e-27 (down to
+1e-76) of the velocity or the largest normal stress, that is, round-off below any arithmetic meaning, and each failing
+equation is one of them. In the other variables the correction is at most 7.8e-13 (superpipe), and at most 2.8e-10 on
+every solve the records rest on; above 1e-6 it is only on two checks of per-wall part 1 (R13: 1.9e-4 on 100 cells,
+1.5e-6 on 3200). The rows' quantities move by at most 4e-9 percent on continuing with full Newton steps to 1e-10. The
+coordinator reads this before anything is opened.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
