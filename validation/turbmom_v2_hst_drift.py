@@ -1,7 +1,8 @@
 """Drift test in ln k for the R = -1 pilot (reports/turbmom_ops/b1d/v2_hst_plan.md, line 11), on made-up records. Nothing is simulated.
 Rule: the 300 recorded shear times after the discard, S t 100 to 400; halves 100 to 250 and 250 to 400; five blocks of 30 in each; a block's value is
 the mean of ln k over the block; two-sample t test with pooled variance, 8 degrees of freedom; pass if p > 0.01.
-For the production records (3000 or more) the joint test of section 4 is used instead: whole record, two halves, blocks of 40, seven numbers, p > 0.01."""
+Production records (3000 or more) have the joint test of section 4 with line 13's blocks: turbmom_v2_hst_blocks.py. Parts 2 to 4 here are the way to it:
+blocks of 40, and a block length taken from the pilot; both were dropped."""
 import os
 import sys
 
