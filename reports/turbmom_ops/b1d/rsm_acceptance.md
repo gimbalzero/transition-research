@@ -62,4 +62,17 @@ should agree far better than two grids do). A difference is reported before any 
 
 ## 5. Results
 
-(to be added after the runs)
+**Stored cases** (`validation/turbmom_b1d_ssglrr_accept_cases.log`): 4 of 4 pass on both classes. For the plan's case the
+direct 200-cell solve from the first start gives U_b+ 55.64 on AVX-512 and passes every test of section 1; the procedure
+returns 20.692. On AVX2 the direct solve itself finds 20.69.
+
+**Off-row set** (`turbmom_b1d_ssglrr_accept_set.log`): 38 quantities, all return a value on both classes; no "to the
+judge", no "no value". **One difference above 2e-4:** annulus stand-in, C_f outer, one-rms starts: 0.0074662 (AVX-512,
+accepted on 200 and 400 cells) against 0.0074645 (AVX2, first start accepted on 400 and 800), 2.3e-4. It is the choice of
+the accepted pair: on AVX2 a coarser solve of that start is another state, so the pair moves up one grid, and the two
+values differ by grid error within the pair limit. Reported here as section 4 requires; it is within SPEC's limit.
+
+**The script's "false coarse-grid state" lines**, worded as the ruling asks (any converged solve further than the pair
+limit from the returned value), also catch ordinary discretisation error on 100 and 200 cells. Each line now gives the
+size: the ones a few per cent off or more are states of another kind, the ones a few tenths off are grid error. The
+wording should be narrowed before it is used as evidence of a false state.
