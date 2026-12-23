@@ -9,10 +9,11 @@ that was asked for "ten ideas": it hands in cards, and an examiner tests them.
 
 ## Steps (each stage is committed before the next starts)
 1. **Seed.** Any field counts, and inventing is wanted. Draw the wild fields with `shuf` from a committed list of at least 60, no redraw. One `turbmom-seeder` per source (ten, on the design page), all at once, in the background. Paste the brief below; the seeder can't read files. Split the sources between the two
-   current models and record which had which, without model names in files. Store reports verbatim in `ideas/round_<n>/seeds/`.
+   current models and record which had which, without model names in files. Send each seeder back once for a second reading of its sources: the first pass is shallow.
+   A seeder inside this repository sees the project instructions; from round two, run seeders in a session started without the repository. Store reports verbatim in `ideas/round_<n>/seeds/`.
 2. **Choose.** A fresh general agent gets the seeds only. It merges duplicates, reports how many seeds two sources share, and picks eight for **difference, not
    plausibility**: at least one invented, one from the draw, one place for the strangest, one for the owner's choice if there is one. The rest go to `ideas/round_<n>/bank.md`.
-3. **Grow.** One `turbmom-grower` per seed, with section 2 of `b1d/what_a_rule_needs.md` pasted in. An improved form is added beside the old one, never in its place. Send the questions they return to `turbmom-librarian`, and the answers back to the grower (same agent, continued). Then
+3. **Grow.** One `turbmom-grower` per seed, with a packet: calibration list, hard requirements, section 2 of `b1d/what_a_rule_needs.md`, and the files it may open. An improved form is added beside the old one, never in its place. Send the questions they return to `turbmom-librarian`, and the answers back to the grower (same agent, continued). Then
    show every grower the other cards' cores; each may borrow one element. Store the final cards.
 4. **Controls.** Whoever runs the round doesn't write them: ask the coordinator, or a fresh agent if the coordinator runs it, for two extra cards in the same form: a published model that works for rotating shear, and one that can't feel rotation. Same length, no names. Keep
    the key out of the repository until the verdicts are in; commit its sha256 with the lines.
