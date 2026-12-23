@@ -10,7 +10,7 @@ Task: [fifth decision](version2_direction.md). Base: [fit plan](version2_fit_pla
 3. **It isn't a matter of noise.** On made-up data with one true law and T-ID's error size the check passes: a constant is open *and* matters in at most 1 of 8 sets. With errors twice as large, which the audit doesn't exclude, it is 4 to 8 of 8 without the fast runs.
 4. **Fewer constants don't cure it.** They fit acceptably and answer rotation wrongly.
 5. **Friction constants can be fixed** (κ and σ near the wall, as before), **diffusion perhaps,** the outer scale equation not.
-6. So a refit would carry a number of its own only where the list is already calibration. On rotation and curvature, 27 of the rows outside, it would pass on my choice of table.
+6. So a refit would carry a number of its own only where the list is already calibration. On rotation and curvature, 27 of the rows outside, its answer would rest on my choice of table.
 
 ## 1. Every constant, and what fixes it
 
