@@ -55,3 +55,9 @@ had been opened. The first run stopped at **S t 10.9** (1519 steps); its checkpo
 | 16:52 | 137.5 | 20055 |
 | 17:23 | 158.8 | 23166 |
 | 17:54 | 172.8 | 25388 |
+| 20:46 | 229.8 | 33925 |
+
+The account's usage limit stopped this session from 17:58 to 20:40 UTC. The segment that was running ended cleanly at 19:34
+(pause at S t 229.78) and nothing ran until 20:46, when the run was resumed from that checkpoint (read back whole: step
+33925, all values finite; same code copy and packages). From here the notes get a row only when a segment ends.
+
