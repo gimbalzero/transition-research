@@ -109,12 +109,13 @@ def start(out, jobs, after, repeat_of=None, reason=None):
 
 def jet_nodes(kind, S_, xe, n1, amp=0.0):
     """the equations N f' = -S w on the stored nodes of one jet or wake state, written again here with no max, no floor
-    and no cut at zero.  Returns node residual, closure errors, signs and what the solver's cut at the front does:
-    beside the front a step with a stage below zero has that stage's slope set to zero by the solver, so its node does
-    not satisfy the unclipped step.  Those steps are counted apart, with the largest f at which one starts."""
+    and no cut at zero.  Returns node residual, closure errors, signs and what the solver's two cuts at the front do:
+    (1) beside the front a step with a stage below zero has that stage's slope set to zero, so its node does not satisfy
+    the unclipped step: counted apart, with the largest f at which one starts; (2) the first value that is not positive
+    is set to zero, so the last step does not either: the f at which it starts and what is removed (in f^1/2)."""
     xi, f, N, (t, g, _) = V.jet_shoot(kind, S_, xe, n1, 9.0, amp=amp)
     last = int(np.nonzero(g)[0].max())
-    signs = dict(min_f_root=float(g.min()), min_nu_t=float(N.min()), min_length=math.inf, min_Sw=math.inf)
+    signs = dict(min_length=math.inf, min_Sw=math.inf)   # f^1/2 and nu_t are not negative by construction: no test
 
     def rhs(tt, I, v):
         x = tt * tt
@@ -130,11 +131,12 @@ def jet_nodes(kind, S_, xe, n1, amp=0.0):
         return -2 * tt * math.sqrt(SW) / (2 * L), dI
 
     node, front, I = 0.0, -math.inf, 0.0
-    cut = dict(steps=0, residual=0.0, at_f=0.0)
+    cut = dict(steps=0, residual=0.0, at_f=0.0, last_steps=0, last_at_f=0.0, last_removed=0.0)
     for i in range(min(last + 1, len(t) - 1)):
         h = t[i + 1] - t[i]
         if i == last and t[i + 1] ** 2 >= xe * (1 - 1e-12):          # the front is the edge node: l = 0 there
             front = max(front, 0.0)
+            cut.update(last_steps=1, last_at_f=float(f[i]))           # its end is not computed: l = 0 there
             break
         a1, b1 = rhs(t[i], I, g[i])
         a2, b2 = rhs(t[i] + h / 2, I + h / 2 * b1, g[i] + h / 2 * a1)
@@ -144,12 +146,13 @@ def jet_nodes(kind, S_, xe, n1, amp=0.0):
         I += h / 6 * (b1 + 2 * b2 + 2 * b3 + b4)
         if i < last:
             if min(g[i] + h / 2 * a1, g[i] + h / 2 * a2, g[i] + h * a3) <= 0:          # the solver cut a stage here
-                cut = dict(steps=cut["steps"] + 1, residual=max(cut["residual"], float(abs(g[i + 1] - new))),
+                cut.update(steps=cut["steps"] + 1, residual=max(cut["residual"], float(abs(g[i + 1] - new))),
                            at_f=max(cut["at_f"], float(f[i])))
             else:
                 node = max(node, abs(g[i + 1] - new))
         else:
             front = new                                            # the solver puts 0 here: f = 0 solves 0 = 0
+            cut.update(last_steps=1, last_at_f=float(f[i]), last_removed=float(max(-new, 0.0)))
     at1 = int(np.argmin(np.abs(t - 1.0)))
     x01 = V.one_percent((t, g, V.jet_shoot(kind, S_, xe, n1, 9.0, amp=amp)[3][2]))
     closure = dict(half=abs(float(f[at1]) - 0.5), edge=abs(xe - V.C * x01) / xe)
@@ -241,6 +244,8 @@ def passes(res, tol):
             bad.append("the front removes a positive f")
         if res["cut"]["at_f"] >= 0.01:                       # f = 0.01 fixes the edge; a cut must lie beyond it
             bad.append("a cut step before the 1 % point")
+        if res["cut"]["last_at_f"] >= 0.01:
+            bad.append("the last step, set to zero, starts before the 1 % point")
         for key, limit in (("half", CLOSURE), ("edge", 2 * tol)):
             if res[key] > limit:
                 bad.append(key)
@@ -395,6 +400,20 @@ def joined(wall_text, free_doc):
     return doc, text
 
 
+def sign_line(report):
+    """what the checked states show about l and nu_t: written from the check's numbers, not assumed."""
+    signs = [x["signs"] for e in report.values() for s in e["starts"] for x in s["states"]]
+    if not signs:
+        return "No state was checked."
+    low = lambda key: min((s[key] for s in signs if key in s), default=None)
+    length, stress, sw = low("min_length"), low("min_stress_root"), low("min_Sw")
+    good = length is not None and length > 0 and all(v is None or v >= -NODE for v in (stress, sw))
+    text = ", ".join(f"{name} {v:.1e}" for name, v in (("smallest l", length), ("smallest S w (jets and wakes)", sw),
+                     ("smallest stress^1/2 (mixing)", stress)) if v is not None)
+    return (f"On the {len(signs)} checked states l is positive where it is used and nu_t is not negative ({text})."
+            if good else f"A SIGN TEST FAILS on a checked state ({text}).")
+
+
 def page(doc, others, rows, report, not_run, records):
     beside = json.loads((B1D / "v1_beside_score.json").read_text(encoding="utf-8"))
     fitted = {r for ids in beside["calibration_rows"].values() for r in ids}
@@ -449,7 +468,7 @@ def page(doc, others, rows, report, not_run, records):
               "- The solution is the upper branch, set by the start. Others are on record (Result 50 amendment 3).",
               "- The two starts are the same iteration, so their agreement says nothing about uniqueness.",
               "- The doubled-domain value is equal by construction; it is no test.",
-              "- The rule carries no k, omega or transported quantity; l and nu_t are not negative on any checked state.",
+              "- The rule carries no k, omega or transported quantity. " + sign_line(report),
               ""]
     spec = (B1D / "SPEC.md").read_text(encoding="utf-8")
     a = spec.index("> Second edition. 67 of the 106")
@@ -462,8 +481,9 @@ def page(doc, others, rows, report, not_run, records):
               "Version 1's notes:", ""]
     lines += [f"- {t}" for t in beside["notes"] if "Of 117" not in t and "joint document" not in t]
     lines += ["", "## The free-shear states on the unclipped equations", "",
-              "| Row | node equations | steps cut at the front: number, largest residual, largest f | equation from f "
-              "alone, coarse and fine grid | second code |", "|---|---|---|---|---|"]
+              "| Row | node equations | stage cuts: steps, largest residual, largest f at start | last step set to zero: "
+              "largest f at start, largest removed in f^1/2 | equation from f alone, coarse and fine grid | second code |",
+              "|---|---|---|---|---|---|"]
     for rid, e in report.items():
         states = e["starts"][0]["states"]
         s = e.get("second_code") or {}
@@ -471,8 +491,10 @@ def page(doc, others, rows, report, not_run, records):
         cuts = [x["cut"] for x in states if "cut" in x]
         cut = (f"{max(c['steps'] for c in cuts)}, {max(c['residual'] for c in cuts):.1e}, "
                f"{max(c['at_f'] for c in cuts):.1e}") if cuts else "none"
-        lines.append(f"| {rid} | " + (f"{max(x['node'] for x in states):.1e} | {cut} | {states[0]['continuous']:.1e}, "
-                     f"{states[1]['continuous']:.1e}" if states else "no accepted state | | ")
+        last = (f"{max(c['last_at_f'] for c in cuts):.1e}, {max(c['last_removed'] for c in cuts):.1e}"
+                if any(c["last_steps"] for c in cuts) else "none")
+        lines.append(f"| {rid} | " + (f"{max(x['node'] for x in states):.1e} | {cut} | {last} | {states[0]['continuous']:.1e}, "
+                     f"{states[1]['continuous']:.1e}" if states else "no accepted state | | | ")
                      + f" | {'-' if diff is None else format(diff, '.1e')} |")
     render = S.render(result, rows)
     grids = A.finer_notes(records, {})

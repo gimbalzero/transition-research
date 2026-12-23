@@ -69,7 +69,8 @@ def run_dir(tmp_path, diff=1e-5, failed=(), extra=None):
                    provenance=prov, rows={rid: T.record_row(rid)}, run=T.RUN)
         path = run / "records" / f"v1_free_{n:03d}.json"
         path.write_text(json.dumps(doc))
-        states = [dict(node=0.0, continuous=1e-5, cut=dict(steps=0, residual=0.0, at_f=0.0))] * 3
+        states = [dict(node=0.0, continuous=1e-5, signs=dict(min_length=1e-3, min_Sw=0.0),
+                       cut=dict(steps=0, residual=0.0, at_f=0.0, last_steps=1, last_at_f=1e-4, last_removed=1e-2))] * 3
         report[rid] = dict(record_sha256=A.sha256_of(path), second_code=dict(rel_difference=diff, failed=None),
                            starts=[dict(start=k, states=states, failed=list(failed)) for k in (1, 2)])
     (run / "free_check.json").write_text(json.dumps(report))
@@ -243,8 +244,8 @@ def test_check_prints_residuals_and_no_value(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(L.R, "require_permission", lambda *a: None)
     monkeypatch.setattr(L.R, "part_path", lambda out, m, s, i: run / "records" / list(parts)[i - 83])
     value = {rid: T.record_row(rid)["solves"]["main"]["starts"][0]["values"] for rid in FREE}
-    good = dict(node=0.0, front=-1.0, continuous=1e-6, half=0.0, edge=0.0, cut=dict(steps=0, residual=0.0, at_f=0.0),
-                signs=dict(min_length=1.0))
+    good = dict(node=0.0, front=-1.0, continuous=1e-6, half=0.0, edge=0.0, signs=dict(min_length=1.0),
+                cut=dict(steps=0, residual=0.0, at_f=0.0, last_steps=0, last_at_f=0.0, last_removed=0.0))
     state = []
 
     def stub(flow, r, n, start, tol, amp=0.0):
@@ -275,3 +276,22 @@ def test_start_launches_only_the_free_launcher(monkeypatch, tmp_path):
     for k, cmd in enumerate(calls, 1):
         rest = cmd[cmd.index("--") + 1:]
         assert rest[1].endswith("b1d_launch_v1_free.py") and rest[2:5] == ["shard", "--shard", f"{k}/4"]
+
+
+@pytest.mark.parametrize("name", ["plane_jet_src", "round_jet_src", "plane_wake_src", "round_wake_src"])
+def test_the_last_step_of_a_jet_is_counted_and_must_start_beyond_the_1_percent_point(name):
+    case = CASES[name]
+    _, res = L.solve_state(case["flow"], None, 200, 1, 1e-8, case["source_amplitude"])
+    cut = res["cut"]
+    assert cut["last_steps"] == 1 and 0 < cut["last_at_f"] < 0.01 and cut["last_removed"] >= 0
+    assert set(res["signs"]) == {"min_length", "min_Sw"}
+    bad = L.passes(dict(res, cut=dict(cut, last_at_f=0.02)), 1e-8)
+    assert bad == ["the last step, set to zero, starts before the 1 % point"]
+
+
+def test_the_sign_sentence_follows_the_checked_numbers():
+    state = lambda **signs: {"r": dict(starts=[dict(states=[dict(signs=signs)])])}
+    assert "not negative" in L.sign_line(state(min_length=1e-3, min_stress_root=0.0))
+    assert "FAILS" in L.sign_line(state(min_length=1e-3, min_stress_root=-1e-3))
+    assert "FAILS" in L.sign_line(state(min_length=0.0, min_Sw=0.0))
+    assert L.sign_line({"r": dict(starts=[dict(states=[])])}) == "No state was checked."
