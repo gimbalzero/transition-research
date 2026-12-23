@@ -351,6 +351,9 @@ tokens identical everywhere) and `selfsimilar_r86` (about 67 min on 4 cores; run
   judged by the march, whose numbers agree. Class reference added (coordinator).
 
 ### B1D wall sweeps, cp_cheng and rough_pipe (class references, coordinator approval, 2026-12-22)
+Removed 2026-12-23: the sweep logs no longer print which start settled (`b1d/second_code_starts.md`), and both pass on the
+emulated AVX2 class against the committed log. What follows is the record of why they were added.
+
 `turbmom_b1d_sweep_cp_cheng.x86v3-haswell.log` and `turbmom_b1d_sweep_rough_pipe.x86v3-haswell.log` are the output of full
 replays on the AVX2 class (emulated: numpy AVX-512 kernels off, OpenBLAS Haswell). What differs is the `@f` mark, which
 start of the second code's list settled first, and one last printed digit of a code difference (rough_pipe case 10, S-A,

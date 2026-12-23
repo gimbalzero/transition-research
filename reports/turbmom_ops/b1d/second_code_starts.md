@@ -40,16 +40,17 @@ start's outcome is what a machine's rounding happens to give, so the two class l
 this same fragility. couette 11 SST is not fragile: x1 and x10 fail and x0.1 settles in every attempt on both classes,
 so its mark replays.
 
-## Proposal (not applied)
+## Applied (2026-12-23, coordinator's decision)
 
-Name the start only when it matters. `start_mark` in `validation/turbmom_b1d_sweep_common.py` would return nothing when
-every settled start of the list gives the same value, and keep "@f[also@g,...]" when one settles elsewhere (more than
-0.1 %). The second code is not changed and verify_logs compares as before. The sweep logs with a mark (couette,
-rough_pipe, and any other that replays differently) would be remade, and the class logs of cp_cheng and rough_pipe would
-then be unneeded (their other difference, 0.19 against 0.20, is within the tolerance).
+The start is named only when it matters. `start_mark` in `validation/turbmom_b1d_sweep_common.py` returns nothing unless a
+start that was run settled on another value (more than 0.1 %) than the one used; then "@used[also@other,...]". When the
+first start settles the others are not run, so nothing is said about them. The second code, `tools/b1d_adapter.py` and
+`verify_logs.py` are unchanged. All 21 sweep logs were remade; the only changes are the header text and four removed marks
+(couette 11 and rough_pipe 5, both starts; cp_cheng's mark was only in its class log). The class logs of cp_cheng and rough_pipe are removed: emulated AVX2 replays of both pass
+against the remade logs. Test: `tests/test_b1d_second_marks.py`.
 
-Reordering the list is not proposed: no one order is robust for all four (x10 never settles for couette 11 and
-cp_cheng 11; x0.1 settles only about half the time for curved_channel 0), an order per case would be a per-case switch,
-and the list is in the frozen `b1d_second.py`.
+Reordering the list was rejected: no one order is robust for all four (x10 never settles for couette 11 and cp_cheng 11;
+x0.1 settles only about half the time for curved_channel 0), an order per case would be a per-case switch, and the list is
+in the frozen `b1d_second.py`.
 
-Not checked: the sweep solves without a mark (any of them may be as fragile), and no AMD machine.
+Not checked: unmarked solves not screened (any of them may be as fragile), and no AMD machine.
