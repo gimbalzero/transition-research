@@ -57,6 +57,8 @@ These keep the results believable. They bind every session, and speed is never a
 5. **Exploration is free but never evidence.** Quick sketches need one decisive test written down first, may not touch
    held-out data, and their numbers are marked screen-grade. They never reach a result, the README or the scoreboard.
 6. **After a failure, name the assumption that broke** before proposing anything new. No rescue by an extra constant.
+   **Whoever makes or grows an idea never declares it dead** (owner, 2026-12-23): a different agent tests it, and a failed test kills the
+   equation, not the physical claim behind it. New ideas go through an [idea round](reports/turbmom_ops/idea_rounds.md).
 7. **Every reported number is converged** (two resolutions within 2%; 1-D rows use the tighter limit in `b1d/SPEC.md`), comes from a fresh run, and is in a committed
    `.log` that `tools/verify_logs.py` reproduces. "Not run", "cannot run" and "unconverged" are different statuses.
 8. **Error limits come from the sources.** The band is the largest of the source's own stated uncertainty, the
@@ -77,14 +79,19 @@ These keep the results believable. They bind every session, and speed is never a
   anyone outside in the owner's name, spending money, deleting work nobody else holds, or changing access.
 - Reports say what changed, what failed, what was assumed and what was not checked, and state as fact only what a tool
   result shows. Check before answering a question about status.
-- Commit finished units as you go, so that a restarted session repeats nothing. Runs over about 15 minutes go through
-  `tools/run_resumable.sh`, with a solver whose resume is shown bit-identical.
+- **Push at least every 30 minutes while you work** (owner, 2026-12-23), unfinished work included, to your own branch, with `[skip ci]` in the title
+  while it is unfinished; the last push before a merge or a gate goes without it and gets the full CI run. Main still takes only work that passed.
+- Runs over about 15 minutes save their progress at least every 30 minutes or after every finished solve, whichever comes first, through
+  `tools/run_resumable.sh` or the row runner's saved solves, with a resume shown bit-identical. No long run starts without this. Sealed
+  progress is saved and pushed unopened (over about 5 MB: its hash and count only).
 - Run `python tools/check_repo.py` before pushing, on its own and never through a pipe. A red CI gate is fixed before
   anything else is merged; a test is never skipped, disabled or loosened to get green.
 - Helpers push only to their own branch, or to a `claude/` branch the coordinator names for the task. The coordinator merges to main.
 - **No session waits for the owner** (owner, 2026-12-22). A helper takes its decisions from the coordinator's messages: its task, which branch
   to create or push, what to run, stop or hand over. It does not ask the owner to type or repeat anything in its own session. If it needs a decision,
   it asks its parent, goes on with work that does not depend on the answer, and never works around a refusal or a prompt the app shows: it reports it.
+- **Scored runs need no further yes from the owner** (owner, 2026-12-22): once the judge has allowed a run, the coordinator writes its local
+  permission file, starts it, and reports it. The file names one checkout, commit, model list and output directory, and is deleted when the run ends.
 
 ## Sessions, agents and models (owner)
 
@@ -106,7 +113,7 @@ These keep the results believable. They bind every session, and speed is never a
   The Agent tool takes only family names, which can lag; work that must run on the current Sonnet then goes to a session.
 - Agents (`.claude/agents/`): `turbmom-judge`, `turbmom-referee`, `turbmom-discriminator` (designs the test that
   separates rival explanations), `turbmom-prior-art` (what is published; novelty rating), `turbmom-inventor` (one named
-  blocker), `turbmom-scout` (new foundations), `turbmom-verifier` (independent replay). When to call each:
+  blocker), `turbmom-scout` (anomalies, single charters), `turbmom-seeder`, `turbmom-grower`, `turbmom-librarian`, `turbmom-examiner` (idea rounds), `turbmom-verifier` (independent replay). When to call each:
   `orchestration.md`.
 
 | Skill | Use when |
@@ -114,6 +121,7 @@ These keep the results believable. They bind every session, and speed is never a
 | `turbmom-parent-orchestrate` | You are the coordinator |
 | `turbmom-run-result` | You are testing a rule or an assumption and writing Result NN |
 | `turbmom-quick-screen` | Testing a candidate rule in minutes before committing to it |
+| `turbmom-idea-round` | New ideas are wanted, or a session is asked for several ideas |
 | `turbmom-find-target` | You need a measured target and its uncertainty |
 | `turbmom-digitize-paper` | Turning a paper's tables or figures into a data directory |
 | `turbmom-get-papers` | Obtaining or filing PDFs |

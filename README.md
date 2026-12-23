@@ -218,7 +218,11 @@ branch. Specialised agents, each with its own isolated context, check the work a
 | `turbmom-judge` | DERIVATION: is the derivation sound and its prediction blind? GATE: is the reservation frozen and testable? AUDIT: is the result wrong or overclaimed? | propose physics or fixes |
 | `turbmom-verifier` | independent replay of logs and tests at a pinned commit | edit results |
 | `turbmom-scout` | proposes new foundations as one-page charters for the backlog | run a solver on a proposal; judge |
-| `turbmom-inventor` | attacks one named blocker in the current work: candidate mechanisms, each with its cheapest kill screen | run a solver on a proposal; judge |
+| `turbmom-inventor` | attacks one named blocker in the current work: candidate mechanisms, each as a physical claim with several equations | run a solver on a proposal; judge; kill its own candidates |
+| `turbmom-seeder` | brings new physical pictures from another field, without access to our files | rate or doubt a seed |
+| `turbmom-grower` | builds the strongest testable versions of one idea it didn't write | declare it dead |
+| `turbmom-librarian` | tells growers what was tried before, as facts | give a verdict on an idea |
+| `turbmom-examiner` | sets the test lines, and (another one) computes against them | propose physics; change a line |
 | `turbmom-referee` | checks the judge on big calls (bar moves, derivation passes, PASS rows, a foundation closed): own reading first, then concur or dissent | propose physics; overrule the judge |
 | `turbmom-prior-art` | reports what the literature already says about an idea or a failure, and rates its novelty N0–N4 | propose physics; judge correctness |
 

@@ -14,7 +14,8 @@ Goal and tiers: [goal.md](goal.md). Requirements for a rule: [requirements.md](r
 | **Referee** | checks the judge on big calls, from its own reading first | overrule the judge |
 | **Discriminator** | designs the runs that separate rival explanations; hunts for anomalies | run the decisive test; judge |
 | **Prior-art checker** | says what is already published and rates novelty | judge correctness |
-| **Inventor**, **scout** | propose ways past one named blocker; propose new foundations | run a solver on a proposal; judge |
+| **Inventor**, **scout** | propose ways past one named blocker; find anomalies and single new foundations | run a solver on a proposal; judge; kill their own ideas |
+| **Seeder**, **grower**, **librarian**, **examiner** | the four roles of an [idea round](idea_rounds.md): bring, build up, look up, test | each other's part |
 | **Verifier** | replays logs and tests at a pinned commit | edit results |
 
 A **foundation** (or "line") is a kind of rule: algebraic length, marginal stability, non-local stress and so on. All
@@ -99,6 +100,8 @@ Steps 2-4 are `validation/turbmom_ladder.py`. They are screens in the sketch lan
 claim lane's reservation, gate, audit and replay are done; only then does a number reach the scoreboard.
 
 ## Scout and backlog
+
+For several new foundations at once, use an [idea round](idea_rounds.md) (skill `turbmom-idea-round`): growing and killing are done by different agents.
 
 Run the scout when a new foundation is wanted. Charters go to [ideas/backlog.md](ideas/backlog.md), with ideas from the
 owner and the coordinator marked by source. An idea is admitted by a prior-art check, then a sketch with one decisive

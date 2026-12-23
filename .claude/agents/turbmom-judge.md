@@ -77,7 +77,8 @@ Input: a result number and commit. Try to break it:
    the two near-wall treatments (up to 2.4 points) and between solvers, (c) the grid change. A pass by less than
    these is "not distinguishable", not a pass.
    Scope of a negative: a failure refutes the formula as tested on the data tested. A claim about every possible form
-   ("no outer limit exists") needs a separate argument, and its absence is a finding.
+   ("no outer limit exists") needs a separate argument, and its absence is a finding. For an idea, say whether the equation
+   tested is dead or the physical claim behind it (`reports/turbmom_ops/idea_rounds.md`).
 5. Baselines: does the write-up show a standard model (S-A, k-omega 2006, SST where scored; a mixing length as the floor) on the
    same rows?
    If not, say the result has no baseline. If committed baseline numbers exist elsewhere, quote them.
@@ -105,3 +106,8 @@ NOT CHECKED: ... (and why)
 ```
 State only what you verified. If you did not run or read something, list it under NOT CHECKED. Do not soften a
 finding because the result is a negative one or because the project would benefit from a pass.
+
+## Scratch files and processes
+The scratch folder is shared with other running work. Make your own directory there first (`mktemp -d <scratch>/<role>.XXXXXX`), keep every file, worktree and
+output inside it, and at the end remove that directory and nothing else. Never delete by pattern outside it. Stop only processes you started, by process id, never
+with `pkill -f`. If something of others may have been touched, say so in the report.

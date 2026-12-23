@@ -91,6 +91,10 @@ Containers restart and idle sessions lose their processes; files survive. For an
 5. Blind targets live in the [vault](vault/README.md). Only the coordinator seals or reveals, a reveal needs the owner's
    word, and a revealed set is never blind again.
 
+**Every decision on direction cites [b1d/distance.md](b1d/distance.md)** (2026-12-23): which family it aims at and how far off we are there. The table chooses a family, never a constant or a form.
+
+**At most two gate rounds per plan** (2026-12-23): then run it, shrink it or drop it. One plan went through four and never ran.
+
 ## Novelty loop
 
 An agent that did not have the idea says how much of it is already published, on the fixed N0-N4 scale in
@@ -108,9 +112,10 @@ A low rating is no reason to drop an idea, and a high one is no evidence that it
 
 ## Heartbeat
 
-A scheduled task wakes the coordinator every two hours. It checks CI first ([ci.md](ci.md)): the latest gate on `main`,
+A scheduled task wakes the coordinator every hour. It checks that every working session has pushed in the last 30 minutes (owner, 2026-12-23)
+and asks the ones that have not. It checks CI first ([ci.md](ci.md)): the latest gate on `main`,
 the date of the last green run, and any open `ci-nightly` issue. Then it reads notifications and helper reports, merges
-finished branches, and restarts what stalled. It starts nothing the owner has not approved. If nothing changed, it ends
+finished branches, and restarts what stalled. If nothing changed, it ends
 without a message or a commit.
 
 ## When the architecture changes

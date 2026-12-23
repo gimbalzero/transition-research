@@ -3,6 +3,10 @@
 One page, rewritten when the state changes. Dated history: [RESTART_history.md](RESTART_history.md).
 Last rewritten 2026-12-22.
 
+> **Read this first (2026-12-23).** The working method on this branch is current: agents, skills, rules, [idea rounds](idea_rounds.md). The research state below is **not**:
+> six models have since been scored. The solvers, `tools/b1d_row_guard.py`, the current page, the scores and the tools behind [b1d/distance.md](b1d/distance.md) are on branch
+> `claude/upbeat-ptolemy-prz23u` until its full test run is green. Start sessions that work on the 1-D rule from that branch.
+
 ## Now: finish 1-D
 
 - **Benchmark definition: complete.** 119 scored rows are FROZEN WITH LIMITS (108 wall-bounded, 5 free shear, 6
