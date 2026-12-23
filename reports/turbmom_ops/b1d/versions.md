@@ -39,6 +39,7 @@ already been touched by some version of our code (SPEC section 9).
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
+| 1 | 12-23 | a local length from shear and distance alone, l/y a rising function of y²S/ν ([seed](../ideas/seed_shear_and_boundaries_2026-12-23.md)); by direction only, no number | channel and pipe at low Re_τ, facts of the brief | does the length fall when the shear rises? | fails: the shear at fixed height rises and the length falls |
 | 10 | 12-23 | thin cylinder without a second wall, second reader ([page](thin_cylinder_check.md)): version 1, the flat wall's length, streaks mapped to a flat strip; no candidate for a version | radius 43 and 21 wall units; no benchmark flow, not on the calibration list | mixing length and velocity gain, y⁺ 15 to 60 | version 1 shortens the eddies 2 to 4 times too much at radius 21; the mapping fails there too |
 | 0 | 12-23 | none; replay of the unguarded friction search of p2_lines.py (F-omega's six models, P2's two sets) on stored answers ([note](screens/p2_lines_search_points.md)) | channel and pipe, eight targets | which rows the search points came near | rows 5, 6, 17, 19, 22 within 2%; nothing at those points was printed or used |
 | 12 | 12-23 | second test of the lines for round two: each simulation's own shear changed by ±0.017 in ln ([report](../ideas/round_2/edda_2/report.md)); control, no law, no solve | channel at Re_τ 109, 150, pipe 181 to 1000 | friction | 0.9 to 1.2%, held everywhere; lines signed |

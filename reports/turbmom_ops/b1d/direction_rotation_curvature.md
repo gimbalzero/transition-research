@@ -1,7 +1,8 @@
 # Rotation and curvature (27 rows): which line comes next?
 
 > **Outcome, 2026-12-23: the comparison is STOPPED before any number was compared** ([Nadia](direction_rotation_curvature_visible.md), not judged). With the data held here a factor of 2 between weak rotation and weak curvature could not be seen. There is no weakly rotating case: rates of ±1/2 and −3/2 are far outside the range where the response is a slope, and −1 says nothing about it.
-> The curved flow alone would give its slope to about ±0.15 to ±0.4. *What would answer the question:* uniform shear with rotation numbers of about ±0.05 to ±0.15. No such data are held or known to us; a simulation of our own would need a judged plan and is not proposed here.
+> The curved flow alone would give its slope to about ±0.15 to ±0.4. *What would answer the question:* uniform shear with rotation numbers of about ±0.05 to ±0.15. No such data are held or known to us.
+> **What would reopen this** (coordinator): once our own simulation code has passed its checks, uniform shear at weak rotation is what it can run, with a judged freeze first. For later, not now.
 > **So this block has no cheap first test.** It goes to an idea round as it stands. The algebra by Rosa isn't needed.
 
 Clara, 2026-12-23, half a page asked for by the coordinator. From our record; no new reading of data, no score opened.

@@ -43,7 +43,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Rosa** | Reynolds-stress model, SSG/LRR-omega | Reynolds-stress modelling | patient, exact, distrusts a number seen once | final run going |
 | **Simon** | our own turbulence simulation code | direct numerical simulation | steady; would rather report a miss than explain it away | run going |
 | **Walter** | benchmark row runner | benchmarking and reproducible computing | wants every result repeatable by a stranger | waiting for the full test run |
-| **Nadia** | turbulence supplied across the layer | non-local transport, atmospheric boundary layers | looks for where the energy came from | standby |
+| **Nadia** | turbulence supplied across the layer | non-local transport, atmospheric boundary layers | looks for where the energy came from | with Clara, free; since 2026-12-23 knows version 1's errors on some two-wall flows off the rows, and has seen the stresses of three stations of the curved shear flow HOM27B |
 | **Felix** | derivation of version 2 | theoretical fluid mechanics, rapid distortion | works from the equations down, uneasy with any fitted number | reserve |
 | **Judith** | audit of the test bench | judge | neutral | done: not upheld yet |
 | **Edith** | wording of the rule on test versions | judge | neutral | done: frozen with limits, second reading |
@@ -53,6 +53,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Agnes** | limits on a thin cylinder | judge | neutral | done: unsound as written |
 | **Hanna** (called Ruth in files of 2026-12-23) | archive search on far-set strength (Clara) | archivist | places and numbers, no opinions | done |
 | **Nora** (called Vera in files of 2026-12-23) | test lines for the wall-layer cards (Clara) | examiner | neutral | done |
+| **Hilde** | blind reading of an old figure (Clara) | reading printed plots | trusts a value only when two readings agree | working |
 | **Edda** | rules on the test lines of round two (Clara) | examiner | neutral | done: first draft refused, second signed with changes |
 | **Otto** | examination of the wall-layer cards (Clara) | examiner | neutral | done |
 | **Alva** (called Marta in files of 2026-12-23) | one mechanism for the wall layer (Clara) | hydrodynamic stability, near-wall streaks | thinks in life cycles; likes a mechanism one could film | done: form dead, idea parked |
