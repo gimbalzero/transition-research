@@ -1,0 +1,3 @@
+{"sst_vrc_005": {"rows": ["rotating_channel.Retau_unstable.Reb30000.Ro2.7", "rotating_channel.Retau_stable.Reb30000.Ro2.7"], "grid": 1600, "start": 10},
+ "sst_vrc_013": {"rows": ["curved_channel.Cf_convex.R3.Re87000", "curved_channel.Cf_concave.R3.Re87000"], "grid": 6400, "start": 1},
+ "sst_vrc_008": {"rows": ["rotating_pipe.lambda.Re0_3020.16.N1.case33"], "grid": 25600, "start": 10}}

@@ -294,3 +294,16 @@ A converged state with a small residual can still be a false coarse-grid state (
 state", never "the model has two solutions". **(a) yes, (b) no:** to the judge. A part whose sign replay is not identical,
 not complete or has a bad node also goes to the judge. An accepted pair ending at 3200 or finer is said to be one that no
 finer grid tests. The check cannot exclude a false state shared by both starts on every grid to 3200.
+
+## 13. The run as sealed (no value or status read)
+
+- **Records:** all 32 parts written, in `rc_run/` with their logs and `SHA256SUMS`; hashes in `rc_record_hashes.txt`, run
+  list in `rc_runs.jsonl`. A third container restart (2026-12-23 01:00:59 UTC) cut `sst_vrc 008` once more; it was
+  resumed the same way (attempt 5) and written at about 04:10 UTC.
+- **Signs** (`rc_signs.txt`, `validation/turbmom_b1d_rc_signs.py`): 25 parts replayed identical to their records with no
+  interior node of `phi <= 0`, `k <= 0` or `nu~ < 0` in any accepted or check solve; 7 have no accepted or check solve
+  (none to check).
+- **Check of section 12** (`rc_holes_check.txt`, 54 record rows): S-A-RC 27 stand; SST-VRC 11 stand, 15 have SPEC's
+  status (possibly a coarse-grid state), 1 goes to the judge (`sst_vrc 010`, rotating pipe N4). No accepted pair ends at
+  3200 or finer.
+- The launch's permission files were removed after the last replay.
