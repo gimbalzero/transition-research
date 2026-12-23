@@ -4,6 +4,28 @@ Model page: [baseline_ke.md](baseline_ke.md), section 5. Not launched: the judge
 free-shear row has been solved with this model, and none is opened until the coordinator says so; these rows are published
 after those of S-A, k-omega and SST.
 
+## Corrections after the judge's gate (2026-12-23; sources of the run untouched)
+
+The judge cleared the launch ("frozen with limits") and the coordinator started the five rows at 7d320420 at about 02:52
+UTC, sealed. The full ruling is `judge/b1d_ke_free_gate.md` on the session branch.
+
+- **The new residual condition is weak alone in the free stream.** Its floor, 1e-6 of the equation's largest term,
+  exceeds the node's own terms at most nodes: the judge gives 65 to 70 %; measured here on r = 0.3 and the altered flows,
+  82 to 85 % for momentum, `k` and `eps` (0 for continuity). Without the floor the judge measured at most 2.2e-8 on those
+  states. With this code's own term sizes and no floor, `k` and `eps` read at most 8.2e-11, but the mixing layer's
+  momentum equation reads 1 at free-stream nodes where its one non-zero term is a rounding residue (the residual there
+  is below 2e-14 of the equation's largest term). The frozen solver's own tests also hold on every accepted solve.
+- **The result may not be called blind or a prediction:** [baseline_ke.md](baseline_ke.md) section 8 states the expected
+  outcome for the jets and the wake.
+- **A killed part must be stated by hand.** A part killed by the machine leaves a `start` in the run list with no end;
+  the reader lists failed attempts and declared repeats only.
+- **The run at 7d320420 saves no intermediate solve:** a stopped part is solved again from its start (the slowest off-row
+  stand-in, the altered wake, takes under 3 minutes from start to record; altered jets 15 s). The resume described below
+  is in later commits.
+- **Scoring** (coordinator): one new document with the published reference columns and this one
+  (`tools/b1d_ke_join.py`; tested on invented answers only), jets and wake marked single-code, the calibration "unknown"
+  beside the scorer's F7 heading. The published reference documents are not edited.
+
 ## Fixed text (SPEC section 13, verbatim)
 
 - **Free shear.** A pass means "inside the scatter of measured spreading rates", not accuracy and not prediction: these are
@@ -61,7 +83,7 @@ solutions for them are inherited (`claude/b1d-solver-free`).
   non-positive (`turbmom_b1d_ke_free_altered.log`). The published model on these three flows has not been solved.
 - **What is not checked.** There is no second code for the jets or the wake.
 
-## Valid states only (SPEC section 11, 2026-12-23)
+## Valid states only (SPEC section 12, 2026-12-23)
 
 Every full solve a record rests on goes through `KELayer.newton`. It is accepted only if `k > 1e-300` and `eps > 1e-300`
 at every interior node (the count is taken on the unknowns themselves; boundary values are prescribed and positive) and
