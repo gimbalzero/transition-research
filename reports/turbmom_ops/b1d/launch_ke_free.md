@@ -61,11 +61,14 @@ the largest difference; a disagreeing flow's answers are left out, which the sco
 
 **The second code on these flows.** `src/turbmom/b1d_ke_second_shear.py` was written from the pages by another session,
 which did not read the first code. This session, which wrote the first code, then added the velocity ratios r = 0 and 0.6
-and one numerical rule: where a re-mesh while placing the level-0 domain does not converge and the domain has moved by
-less than 2 %, the last converged state stands. It refuses the published constants on a frozen case except inside the
-comparison tool. Off the rows, with the altered model only: jets, wake and r = 0.6 agree with the first code to 7e-5 or
-better; at r = 0 it comes within 4e-4 of the first code but fails its own domain and mesh checks, so it does not settle
-(`turbmom_b1d_ke_second_mixing_altered.log`). On r = 0.3 with the published constants: 7.5e-5.
+and changed nothing else in its numerics. It refuses the published constants on a frozen case except inside the comparison
+tool. Off the rows, with the altered model only: jets, wake and r = 0.6 agree with the first code to 7e-5 or better. On
+r = 0.3 with the published constants: 7.5e-5.
+
+**Open: r = 0.** The second code does not solve it (`turbmom_b1d_ke_second_mixing_altered.log`): a re-mesh while the
+level-0 domain is being placed does not converge. Seen in quick runs that are not in a log (screen-grade): carried past
+that point, the doubled domain and the refined mesh fail too; a smaller first pseudo-time step converges one failed
+refinement but not the others, which stall with one node's update at the step limit, or diverge. No tolerance was changed.
 
 ## Fixed text (SPEC section 13, verbatim)
 
