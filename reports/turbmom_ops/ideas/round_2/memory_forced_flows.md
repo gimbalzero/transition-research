@@ -8,3 +8,4 @@
 | Noemi | vaguely | "It did not knowingly enter either card: no form, constant or number was set or chosen with it, and my E1 to E3 values are only what the forms gave on the starter's cases." |
 | Astrid | vaguely | "It did not enter either card as far as I know: no form, constant, number or prediction cites it or was set or chosen on it." |
 | Kwame | yes | "I did not knowingly use it anywhere: no constant, form or number on either card was taken from it, and I did not have it in mind as a source when writing the forced-channel predictions. Those predictions are in that territory (first card section 8; second card section 7 table 1 and section 9), so I can't vouch that they are blind to it." |
+| Viktor | vaguely | "It did not enter either card as a finding: the dipped-stress prediction came from my own forms. A librarian report I read between the two rounds also names work of this kind, and I used nothing from it." |
