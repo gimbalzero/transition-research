@@ -412,4 +412,7 @@ of the plane-jet k-omega case that had crashed agree exactly with each other. Co
   by what comes after it. No other log came from an old solver file. The new log was **assembled** from one process per
   case on two machines of the same class (`--case`; m = 0.75 from the second machine's reported lines), not written by
   one run of the plain command and not replayed by it.
+- **Second machine class** (AVX2, emulated; `solver_free_avx2.md`): k-omega measure (1), which had already failed on
+  AVX-512 (section 9c), changes its verdict in **4 of 94** accepted solves between the classes (1 fail to pass, 3 pass to
+  fail; altered-constant jets and plane wake). No run or solve status changes and no limit is changed.
 

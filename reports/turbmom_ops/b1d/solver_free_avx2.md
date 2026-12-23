@@ -12,3 +12,6 @@ In progress.
 |---|---|
 | exact, serr, mms, mms_limiters, mms2, mms3, mmsfine, rowlimit | identical (within the comparison's tolerance) |
 | residual | 27 lines differ, all "largest value and where" lines of round-off size; counts and statuses the same; class log committed |
+| offrow, positivity | identical |
+| residual_detail, residual_kw | k-omega measure (1) verdict flips in 4 of 94 accepted solves (1 fail to pass, 3 pass to fail), with node counts and largest values; run and solve statuses the same; class logs committed |
+
