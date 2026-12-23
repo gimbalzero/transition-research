@@ -1,9 +1,10 @@
-# Brief: one mechanism for the layer next to a smooth wall
+# Brief: a mechanism for the layer next to a smooth wall
 
 *For inventors and seeders. Measured facts and exact limits only. Nothing here says what has been tried, by whom or how it went. Numbers: [script](../b1d/screens/wall_layer_facts.py), [output](../b1d/screens/wall_layer_facts_output.txt), and the sources named.*
 
 ## The question
-Give **one physical mechanism** that explains both sets of facts below: the shape of the layer where the shear stress is constant (A), and how the same layer changes when the stress falls away from the wall (B). Two separate corrections aren't an answer.
+*Changed 2026-12-23 after the first two inventors had answered:* explaining (B) alone is a full answer; one mechanism for both is wished for, not known to exist.
+Give **a physical mechanism** for the facts below, for both sets if you can: the shape of the layer where the shear stress is constant (A), and how the same layer changes when the stress falls away from the wall (B).
 
 ## Notation and exact statements
 Wall units (friction velocity, viscosity); y⁺ distance from the wall; S⁺ = dU⁺/dy⁺; −⟨uv⟩⁺ turbulent shear stress; Re_τ = half height or radius in wall units.
@@ -46,7 +47,7 @@ Rise of S⁺ at fixed y⁺: mean of ln(S⁺/S⁺ at Re_τ 5186) over y⁺ 10 to 
 ## What a proposal must say
 1. The mechanism in plain words, then in an equation, and **which common assumption about wall layers it replaces**.
 2. At least two forms of the same idea, built differently.
-3. How it gives A and B from **one** cause; which number is exact, which is assumed, which constant is left. Constants may be set only on the plane channel, the smooth pipe, the flat plate without pressure gradient, decaying or uniformly sheared turbulence.
+3. How it gives B, or A and B from one cause; which number is exact, which is assumed, which constant is left. Constants may be set only on the plane channel, the smooth pipe, the flat plate without pressure gradient, decaying or uniformly sheared turbulence.
 4. What it says for a channel and a pipe at equal stress, and why nothing happens in the flat plate.
 5. No test that asks which flow it is. It must have a value where the wall stress is zero, on a curved wall, and far from any wall.
 6. One surprising prediction that a simulation could contradict.

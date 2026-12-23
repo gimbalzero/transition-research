@@ -117,20 +117,18 @@ The momentum balance is exact: −⟨uv⟩⁺ = (total stress)⁺ − S⁺. So p
   A third group, [Bagheri's thesis](https://mspace.lib.umanitoba.ca/handle/1993/35719) (Table 3.2, read by me), gives 1.53 from its printed values, 1.56 from its zero of stress, rounding about 2%, at a bulk Reynolds number of 4470 with 64 radial points.
   **So three groups give 1.53 to 1.65, a spread of 8%** *(corrected the same day: I first wrote "within about 3%", from two of them)*. Version 1 gives 1.47 and 1.45 for Wang's cases (Result 40): below all of them, by 4 to 11%. The thin inner cylinder stays a real fault in sign; its size is loose. No uncertainty is stated; two grids agree to about 1%.
 
-## What the missing shear costs in friction, and what follows (asked by the coordinator)
-Exact split of version 1's miss in the plain channel at Re_τ 150 ([script](screens/low_re_shear_to_friction.py), [output](screens/low_re_shear_to_friction_output.txt); Iwamoto's channel). "Standing" is the error version 1 has at the same y⁺ at Re_τ 5186 too.
+## What the missing shear costs in friction (asked by the coordinator)
+**Judged: UPHELD WITH LIMITS for the near-wall deficit; "−2 whatever the cut" and "two repairs are needed together" NOT UPHELD** ([report](../judge/friction_split_audit.md)). This section is rewritten to it. The split diagnoses version 1. It is **never a target:** nothing may be aimed at or compensated with these numbers.
+Scripts: [mine](screens/low_re_shear_to_friction.py) ([output](screens/low_re_shear_to_friction_output.txt)), [Nadia's, separate code](friction_split_second.md). The channels at Re_τ 109 and 150 are Iwamoto's; the database's terms keep the files out of the repository, so **these channel numbers can't be replayed from it alone** (download: `https://thtlab.jp/DNS/CH12__PG.WL6` and `.WL7`, into `data/sources/kasagi/`).
 
-| | y⁺ 0 to 40, standing | y⁺ 0 to 40, low Reynolds number | beyond y⁺ 40 | whole |
-|---|---|---|---|---|
-| friction, % | +1.7 | **+5.0** | −3.8 | **+2.9** |
+What may be claimed, in the judge's words:
+> (a) With the cut at y+ 30 to 60, version 1's near-wall shear deficit beyond its high-Re error costs about +5 (+-1, source shift only) in C_f at channel 150, more than the whole +3; about +10 at channel 109 and +6 to +7 at pipe 181. At pipe 361 it is not resolved.
+> (b) For those cuts the remainder is -1.4 to -2.6. It depends on the cut and on how the outer flow is matched.
+> (c) Removing only this near-wall part, with all else unchanged, would leave friction roughly 1 to 2.5% low. Whether the remainder is a constant-stress shape error or a low-Re effect is open.
 
-- **Repeated by Nadia with separate code** ([page](friction_split_second.md)): the 5% stands, the split of the rest doesn't. *Quote it only as: low Reynolds number +5, everything else −2, whole +3, not judged* (±1 on the first; with a judge since 16:36 UTC, 2026-12-23). The −3.8 and +1.7 depend on where the cut is made (−4.9 to −2.3 for cuts at y⁺ 30 to 60); their sum doesn't (−2.0 to −2.6).
-  By Nadia's line my numbers are not confirmed, by 0.02: I carry the standing error as a ratio of shears, Nadia as a difference; with my definition Nadia's code returns my numbers within 0.03.
-  The low-Reynolds-number part is +10.6 in the channel at 109, +6.6 in the pipe at 181, +1.4 in the pipe at 361 (barely above its error); everything else is −1.9 to −2.4 in all four flows.
-- **The fault is not small, it is hidden.** The missing rise of the shear costs 5% in friction, and errors of the opposite sign give about two points back. So the agreement in size with version 1's whole excess (2.5 to 2.9%) is not the explanation.
-- The average over y⁺ 10 to 40 understates it: at Re_τ 150 the shear rises by 0.074 and version 1's by 0.043, but most of the cost comes from y⁺ 5 to 15.
-- **A repair of the low-Reynolds-number part alone must make this channel about 2% too low.** That is what happened to the driving-eddy form (−2.0% at Re_τ 150, S-DAMP-4). *So the wall layer needs two repairs together:* its shape at constant stress (the simulated length passes κy at y⁺ 60 to 100, condition 15) and its response to a falling stress. No form has both.
-- Wang's 5.7%: about half is the source, since version 1 is 2.9% high against Iwamoto at nearly the same Reynolds number.
+- **My errors:** I wrote that a repair of one part alone "must" fail and that two repairs belong together, and took the driving-eddy form as proof. It left −2.0% at channel 150, but −0.2% at 109 and −0.6% at pipe 181. Version 1's whole error at high Reynolds number is only −0.1% (channel) and −1.0% (pipe), so much of the remainder appears only at low Reynolds number.
+- **So a form that mends only the low-Reynolds-number wall layer is a legitimate candidate.** One mechanism for both facts is a wish, not a finding.
+- The second script's root search evaluated a bracket end at Re_τ 188.1, 0.95% from channel row 0, without showing it to the row guard. No value was printed or used. It is being repaired and rerun.
 
 **Damping on a carried quantity: published, no new physics** (prior-art report by Tomas, N0; Jones & Launder's is a function of k²/(νε)). The one such model read here, k-ε, overdoes the fall. Not pursued as our form unless someone brings a new argument for it.
 **Luchini's velocity law** also allows a near-wall term in 1/Re_τ alone. With both terms the pipe-to-channel factor lies between 1 and 2, which fits what Nadia found. It describes the velocity, not a cause, and his channel data start at Re_τ 550.
@@ -146,7 +144,7 @@ The line rests; version 1 isn't changed for it.
 **First ideas** ([Marta](../ideas/wall_layer_marta.md), [Idris](../ideas/wall_layer_idris.md), separately, from the brief alone; not tested). Both arrive at carriers whose strength was set by the stress near y⁺ 51 to 53 and not where they act, which gives an even shortening of the length; and at an average of the shear over a reach for the shape at constant stress.
 Two cautions. The agreement is weak evidence: an even shortening of that size asks for a common factor of about 1 − 26/Re_τ, whatever the picture. And both say themselves that the two parts are one idea and not yet one equation. They resemble the driving-eddy form stopped in S-DAMP-4, so the archive is searched before anything is tested.
 
-**Against one mechanism for both** (Nadia's opinion, 3 to 1): the shape error stays in Couette flow and hardly changes from Re_τ 1000 to 5186, while the low-Reynolds-number response is absent in one and gone in the other. Even so, the two belong in one version, since each hides the other. The inventors work from [the neutral brief](../ideas/brief_wall_layer.md) and don't know this.
+**Against one mechanism for both** (Nadia's opinion, 3 to 1): the shape error stays in Couette flow and hardly changes from Re_τ 1000 to 5186, while the low-Reynolds-number response is absent in one and gone in the other. The inventors work from [the neutral brief](../ideas/brief_wall_layer.md) and don't know this.
 
 ## What would change my mind
 A plain channel at Re_b near 2500 on which version 1 is right while it misses the wide annulus of the same source; or annulus profiles showing the needed length off mainly away from the walls.
