@@ -35,7 +35,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 995.** (2026-12-23: 974, plus 5 solves of version 1 as control on a plain channel and a gap with one frictionless wall, `direction_two_walls.md` on `claude/lead-direction`, plus 16 for two deliberate cheats run on the test bench. The idea round's forms are added when it ends.)
+**M so far: 997.** (2026-12-23: 974, plus 2 forms of a local stress balance on one plane channel (both failed) and 5 solves of version 1 as control on a plain channel and a gap with one frictionless wall, `direction_two_walls.md` on `claude/lead-direction`, plus 16 for two deliberate cheats run on the test bench. The idea round's forms are added when it ends.)
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
