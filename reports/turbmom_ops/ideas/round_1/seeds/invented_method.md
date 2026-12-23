@@ -121,3 +121,105 @@ Nothing was read or searched. There are no links. Anything said to resemble earl
 **Resemblance.** It is related to the false-neighbour method for embedding time series and to information-based selection of variables. The difference is that each collision is kept as an individual, traceable certificate with a place and a flow, nothing is fitted until the arguments stop colliding, and the reach is itself scanned as an unknown.
 
 **Limits.** No collision is not evidence of sufficiency when twins are scarce. Flows differ in many things at once, so a candidate can resolve collisions merely by telling flows apart; a smooth, continuous dependence within one flow family has to be seen as well. Normalizing the stress is already a choice and changes which pairs collide.
+
+
+---
+
+ADDENDUM  source=invented method
+
+Worked by hand. No papers or searches. Where a mend conflicts with the report, the mend replaces it.
+
+---
+
+## Seed 1, the round-trip test
+
+**Worked case A: cycles on a two-cell flow.** Shear states are A=(2,1), B=(1,2), C=(3,3).
+- With stress T=|S|S in each cell, which has a potential, both A-B-C-A and the reverse tour give -24. Both pass.
+- With T=(S1+S2, S2-S1), which has no potential, every pair passes, and the two tours give -3 and -9. Both cycles pass too.
+
+So the pair and cycle tests can say "yes" to a law with no potential. They test convexity much more sharply than existence.
+
+**Mend: add circulation.** Take half the difference between the forward and reverse sums, W. This is the trapezoidal loop integral of T dS. A potential requires W=0. Here W=0 for the first law and 3 for the second. Shrink the loop: W divided by the loop area must go to zero, because trapezoid error falls faster than the area.
+
+**A simplification found on the way.** For parallel flow the total stress is linear, so integration by parts gives, for any pair:
+
+integral(dT dS) = dG dq + d(tau_top) dU_w - nu integral(dS^2)
+
+Here G is the pressure gradient, q the flow rate, U_w the wall speed and tau_top the total stress at the moving wall. The viscous part drops out of W altogether. So W = sum over the loop of (mean G times dq + mean tau_top times dU_w). The existence test needs no profiles and no <uv>, only drag, flow rate and wall speed: the pressure gradient must change with wall speed exactly as the wall stress changes with flow rate. This is a necessary condition only.
+
+**Symmetry trap.** Let p = q - U_w h/2. In the (p, U_w) plane, mirror symmetry makes this reciprocity hold identically on both axes, that is at pure pressure flow and at pure wall-driven flow, whatever the law. A loop centred on either axis says "yes" for nothing. Loops must have both p and U_w away from zero.
+
+**Worked case B: the global form.** Take G=p(12+aU^2) and mid-gap stress tau=U(1+bp^2). Both respect the symmetries, and a potential exists only if a=b. Go round the square p from 1 to 2, U from 1 to 2.
+- With a=2, b=1 the corner sums give 21 + 7.5 - 30 - 3 = -4.5, which equals the exact area integral.
+- With a=b=2 they give 21 + 13.5 - 30 - 4.5 = 0.
+
+**Smallest data.** Three or four flows round one mixed loop, with four global numbers each. The profile and cycle tests need the same flows with their mean profiles.
+
+**Wrong "yes".** A loop on a symmetry axis. Only pairs tested. Global reciprocity holding while the profiles admit no potential.
+**Wrong "no".** Flows that differ in h, viscosity or wall finish. Wall-stress error larger than W. A loop too large for the trapezoid rule. Two states coexisting at one setting near laminar-turbulent change.
+
+---
+
+## Seed 2, the balance
+
+**Worked case: laminar, two drivings** (nu=h=1). Bottom wall stress is U + G/2 and flow rate is U/2 + G/12. Their contour slopes dG/dU are -2 and -6. The contours cross, so step 4 as written would report two agents in a linear superposition.
+
+**Mend 1.** Compare only shape observables, free of overall size. With P=G/U, the wall stress ratio is (1+P/2)/(1-P/2) and q/U is 1/2 + P/12. The contours now coincide.
+
+**But that "yes" is forced.** Only one dimensionless group exists here, so nothing else could happen.
+**Mend 2.** The two axes must be two independent dimensionless groups.
+**Mend 3.** Two observables tied by an exact balance share contours automatically. Check for such identities first and count the pair once.
+
+**Worked additivity check.** For O=(1+a)(1+b), start at a=0, b=0 and step to a=1. The matched b is 1. Then b=3 matches a=3. The closing pair gives 4 and 4: it passes, as it should. For O=a(a+b), with a from 1 to 2 the matched b is 3. Then b=6 matches a=2.772. The closing pair gives 7.00 and 7.68: it fails, with a 10% gap. Measurement noise must be well under that gap.
+
+**Smallest data.** Three flows not on one line in the plane, with two observables. This gives two local contour directions and already says whether they cross. Additivity needs about a three by three patch.
+
+**Wrong "yes".** Observables linked by a balance, or a plane that holds only one real group.
+**Wrong "no".** A third number drifting across the set (often the Reynolds number as the other control is changed), size left in an observable, or interpolation across sparse points.
+
+---
+
+## Seed 3, the customs post
+
+**Worked case: two streams of carriers.** They move right and left and scatter into each other. The left source is f+=1, the right sink is f-=0, the length is 4 and the mean free path 1. The flux is f+ - f- = 0.2. At the cut x=2, f+=0.6, f-=0.4, density n=1.0 and J/c=0.2. The kept side is 0 to 2 and needs only the incoming f-.
+- A forger told n alone, assuming the two streams are equal, sends 0.5. The kept side then has flux 1/6 instead of 0.2.
+- A forger told n and J sends (n - J/c)/2 = 0.4, which is exact.
+
+The known list (n, J) comes out.
+
+**Unclear step, mended.** If the forger is instead adjusted until the density at the cut matches, n alone gives flux 0.2 exactly. Feedback hides the missing item. The forger must take its list from the reference run and never be corrected by the kept side.
+
+**Second trap.** In a channel with a fixed pressure gradient, the force balance fixes the wall stress and total stress whatever the forger does. Score only what the balance leaves free: the velocity difference across the kept side and the normal stresses.
+
+**Third trap.** No statistical list can know the instantaneous connection between the two sides.
+**Mend: bracket every run.** Feed the true planes recorded from the same instants, which should show no damage. Then feed true planes from an independent run, which have every statistic right and no connection. The second is the best any list can do, and each item is measured against it, not against perfection.
+
+**Smallest data.** One flow, one plane, and four runs: reference, same-instant planes, independent planes, and one list.
+
+**Wrong "yes"** (an item looks unneeded). The score is fixed by balance, feedback repairs it, or the score is taken too far from the cut.
+**Wrong "no"** (an item looks needed). The forger's invented motion takes some distance to become real turbulence, and an added item only shortens that adjustment.
+
+---
+
+## Seed 4, the collision ledger
+
+**Worked case.** Make up T=l^2 S^2 with l = min(0.4y, 0.1).
+- Described by S alone, the points (y=0.1, S=10) and (y=0.5, S=10) give T=0.16 and 1.00. This is a collision.
+- Pairs at S=10 and y=0.25, 0.5 or 0.6 all give 1.00, so the dependence on y saturates.
+- At y=0.1, doubling S takes T from 0.16 to 0.64, exponent 2. At S=10, doubling y does the same, exponent 2.
+
+**A flaw that gave the answer whatever the data said.** Adding any variable, even random numbers, reduces collisions, because fewer pairs still count as twins.
+**Mend.** Fix the list of twin pairs using the old description and never delete one. A candidate z is credited only if the stress difference in those pairs is a single smooth function of the difference in z. It must also do better than the same z shuffled among the points.
+
+**Tolerance.** With T proportional to S^2, a 5% twin tolerance on S alone makes a 10% spread in T. Each pair's allowed difference must include its mismatch times the local sensitivity.
+
+**A stranger replacement for step 4, with no candidate list.** For each colliding pair, walk outward from both points together and record the distance at which their two neighbourhoods stop looking alike. Let the data mark how far the stress can see. A test case shows what to compare. Let T be the average of S over a window of half-width r0. Take S=1, S=1+x and S=1+x^2, with x measured from the point. All three have S=1 there. The second differs from the first at once but gives the same T. The third differs in T by r0^2/3. So compare the sum of the two sides, (S(x)+S(-x))/2, for this kind of reach, and keep the difference of the sides as a separate column, since a law with direction would use it.
+
+**Smallest data.** Two points with the same description and clearly different stress are already a certificate. Two profiles can supply it.
+
+**Wrong "yes"** (set looks sufficient). There are no twins, or the only twins lie where all flows agree anyway, such as next to the wall.
+**Wrong "no"** (set looks insufficient). Uncertainties are too small, one experiment has a systematic offset, or the twin tolerance ignores a steep dependence.
+
+---
+
+On the third request: the two changes in kind are the drag-gauge reciprocity test inside Seed 1 and the walk-outward comparison inside Seed 4. The four cores stand.

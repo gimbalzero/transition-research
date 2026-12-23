@@ -177,3 +177,129 @@ The four seeds differ in kind:
 ## Set aside while working
 - *Order of stirring* (large eddy then small, against small then large). For a mean tag that varies only with height, the difference in flux vanished at second order by my hand calculation. What remained was a third-order effect without a clear picture.
 - *Wall names* (each parcel carries the name of the last wall it touched). It overlapped with the ledger in Seed 1.
+
+
+---
+
+SEEDER REPORT  source=invented from nothing  ADDENDUM
+
+Nothing was read, and nothing was run: all of this is hand derivation. "Exact", "claim" and "from memory" mean what they did in the report.
+
+**What changed against the report**
+
+| Seed | Holds | Corrected |
+|---|---|---|
+| 1 | Toll identity; spin cancels over each trip | The 1/h law for reach is wrong near a wall |
+| 2 | Speed-sheet balance, after time averaging | The bound K >= 1 needs a covering sheet; a channel counts two walls; the fast-fluid direction holds only summed over speeds |
+| 3 | Surviving share; uniform-gradient result | The contrast C was not frame-free; the turning number X acted on the wrong loops |
+| 4 | Twin's opening rate = 2E | The log-law argument works for the stress, not for the energy |
+
+---
+
+## 1. Derivations by a second route
+
+### Seed 1: the toll identity
+
+*Conditions:* statistically steady, constant density, no mean flow through the level, finite volume so that almost every parcel returns.
+
+- Let `a = Du/Dt`. For each upward trip, `u_out - u_ret = -(integral of a over the trip)`.
+- In a steady volume-preserving flow, time spent on trips fills the region above y0 evenly. So for any quantity f: `<v+> * mean(integral of f dt over an upward trip) = integral from y0 to H of <f> dy`. (T)
+- With f = a: `<v+> * mean(u_out - u_ret) = -(integral from y0 to H of <a> dy)`.
+- Separately, the mean momentum balance is `d<uv>/dy = <a>`, with `<uv> = 0` at the wall H. Its integral gives the same right side with `<uv>(y0)` on the left. **The identity holds.**
+- Trips below the level give the same stress by the same steps from the other wall. With varying density, use mass flux and require `<rho v> = 0`.
+
+**Spin.** *Conditions:* constant spin about the spanwise axis, `Du/Dt = ... + 2*Omega*v`.
+- The quantity `m = u - 2*Omega*y` changes only by pressure and viscosity. At departure and return y is the same, so the toll in m equals the toll in u. **This holds for every single trip, not only on average.**
+- It doesn't follow that the toll at given reach and duration is equal on both sides, because spin can change the pressure met on the way. That sentence in the report is a claim.
+
+**Correction to the 1/h claim.** Put f = 1 in (T): `mean duration of upward trips = (H - y0)/<v+>`, and of downward trips `y0/<v+>`. If reach beyond h fell like y0/h and duration grew like h, the mean upward duration would be about y0*log(H/y0)/<v+>, which is too short. The 1/h law belongs to steps of constant size, not to steps that grow with distance from the wall. Section 2 has the replacement.
+
+### Seed 2: the speed sheet
+
+**Flux.** *Conditions:* constant density, periodic or homogeneous along the stream, c above every wall speed, **averaged over time**. The report omitted the averaging; at a single instant there is also a storage term.
+- Follow `max(u - c, 0)`. Its rate is Du/Dt where u > c and zero elsewhere. The steady average over the volume gives `0 = < integral over u>c of [G - (dp'/dx)/rho + nu*Lap(u) + 2*Omega*v] >`.
+- Integrating the viscous term by parts gives `-nu * integral of delta(u-c)*|grad u|^2 dV`, which is `-nu * integral over the sheet of |grad u| dA`. The wall term is absent because u < c there. **The balance holds.**
+- The leak is `integral over the sheet of p' n_x dA / rho`, with n pointing out of the fast region. It is the form drag on the folds.
+
+**Lower bound.**
+- `dY/dc = (1/A) <integral over the sheet of dA/|grad u|>`. By Cauchy-Schwarz, `K >= (<sheet area>/A)^2`. This always holds.
+- `K >= 1` needs a sheet that covers the wall. **Near the top speed the sheet is only islands and K can be below 1**, so "K can't go below 1" was too strong.
+- K = 1 needs a flat sheet *and* one constant gradient over it, in space and time.
+- A channel has two walls. Counting both gives K = 4 for smooth symmetric flow. Use the covered area, 2A, or treat each wall separately. Around a cylinder, use the area of the smooth sheet at that radius.
+
+**Which way fast fluid moves.**
+- Let `q(c,y) = <v where u > c, else 0>`. Summed over c, it gives exactly `<u'v'>(y)`.
+- Where turbulent stress has its usual sign, `<u'v'>` is negative by the lower wall and positive by the upper. Fast fluid then moves toward the nearer wall at both. **This is true summed over speeds. It is not proved for each c, and it fails where the stress runs against the gradient.**
+- Total check: using the linear total stress, the spin term summed over c is `2*Omega*(integral of <u'v'> dy) = -Omega*H*(tau_low - tau_up)`, with tau the wall stresses divided by density. It vanishes when both walls pull equally.
+
+### Seed 3: loops
+
+**Surviving share.** *Conditions:* flat absorbing wall, loops from `dG/ds = Lap G`.
+- Route A, wall modes: `(2/pi) * integral of sin^2(ky) exp(-k^2 s) dk = [1/(2 sqrt(pi s))] * (1 - exp(-y^2/s))`. Dividing by the free value leaves `1 - exp(-y^2/s)`.
+- Route B, bridge maximum: a closed walk with variance 2s reaches distance y with probability `exp(-2y^2/(2s)) = exp(-y^2/s)`. **It holds.** The half-survival size is `s* = y^2/ln 2`.
+
+**Uniform gradient.**
+- With `U_i = const + (d_l U_i) x_l`, the constant drops out around a closed loop, and `C_ik = (d_l U_i) A_lk` with `A_lk = closed integral of x_l dx_k`. **It holds.** Reversing a loop flips both C and A, so their product doesn't care about direction.
+- **Correction:** C contains solid rotation, so near a wall a merely turning fluid would show a stress, and a turning observer would get another answer. Subtract the loop average of the antisymmetric gradient before forming C. In a uniform gradient this leaves `C_ik = S_il A_lk`, with S the strain rate. The rate `|C|/|A|` is then frame-free too.
+- Plain shear at a flat wall still gives a flux proportional to `y^2 * (dU/dy)^2`, because the surviving population at s* scales with y alone.
+
+### Seed 4: the twin
+
+*Conditions:* U held fixed by a force with no fluctuating part, `<u'> = 0` at the start, averages over many snapshots.
+- Write the fluctuation equation as `du'/dt = L u' + Q(u',u')`. L holds mean shear, spin, viscosity and the pressure answering the mean flow. Q holds self-advection and the rest of the pressure.
+- Let the twin's fluctuation be `-w`. Then `dw/dt = L w - Q(w,w)`, with `w = u'` at the start. **The twin is the same flow with its self-interaction reversed.**
+- Stress is quadratic, so it is the same for w and -w. Its rate is E + O in the real flow and E - O in the twin. Steadiness gives O = -E, so the twin opens at 2E. **It holds**, and so it does for each component of stress and for energy.
+
+**Correction: energy and stress behave differently.**
+- Q conserves total energy, so the volume total of the odd part of the energy rate is zero. The twin's *total* energy doesn't open at first order.
+- In the logarithmic region production and dissipation nearly balance (from memory), and both are even. The energy therefore says little there. **The log-law argument must use the stress:** `<v'^2>` times shear is even, and the scrambling of stress by the self-made pressure is odd and of order speed cubed over size.
+- At zero stress there is no production in plain shear, so the twin's local energy opens at -2 times (dissipation minus viscous diffusion). Exactly there, turbulence lives only on what the odd part delivers.
+
+---
+
+## 2. Each seed one step further
+
+### Seed 1: what sets reach and duration
+
+**Sharpened core:** a level isn't the unit; a *pair* of levels is.
+- Let `N(y0,y1)` be the volume per wall area and time that goes from y0 to y1 before coming back. *Exact:* `N(y0,y1) = N(y1,y0)`, because each parcel alternates between the two levels.
+- *Exact:* the mean time for a full cycle between them is `H/N(y0,y1)`. In a pipe or annulus, H becomes the volume per unit area of the reference surface. **Duration is not free: volume and N set it.** Around a thin cylinder the outside volume is huge, so outward trips must be long.
+- *What replaces 1/h (claim):* near a wall N depends on the levels only through their ratio. If successive steps forget one another, resistances to passage add up, and N falls like 1/log(y1/y0) for large ratios.
+- *What sets reach (claim):* a parcel continues while its wall-normal push outlasts the return pull. Spin and curvature enter there and nowhere else, so the open function is N alone.
+
+### Seed 2: what sets the leak
+
+**The leak is the wage of the cross motions.**
+- *Exact:* summed over all c, the leak equals `-(integral of <p' du'/dx>)/rho`, the energy that streamwise motion hands to the other two directions. Summed over all c, the rubbing equals the viscous loss of the streamwise component.
+- The budget of the cross motions gives `total leak = (loss of v') + (loss of w') + 2*Omega*(integral of <u'v'> dy)`.
+- *Claim:* if the finest folds have no preferred direction, the three losses are equal. Leak to rubbing is then **2 to 1 without a fitted number**, for the part of the flow where fine folds do the rubbing. Smooth flow has no leak, and small flows lie between.
+- On the stirred side the spin term is negative: spin pays part of the wage and less leak is needed. On the calm side it is positive: the leak must also pay the spin. When it can't, cross motions starve and the folds go.
+- *Still open:* the sum over c is exact; the share at each c is a claim.
+
+### Seed 3: pressure and turning, answered together
+
+**Sharpened core:** a loop is a closed chain of fluid, and pressure is the tension that makes all its links move together.
+- *Exact, constant density:* pressure adds up to zero around a closed loop. It redistributes momentum between links but adds none to the loop.
+- **Correction to X.** The report tied X to the loop's area along the spin axis. Rolls lie in the plane across the stream, where that area is zero, so they would have felt nothing.
+- *Replacement:* in the frame turning with the mean strain axes at absolute rate W, a parcel's relative velocity obeys `du'/dt = -M u'`, where M is the velocity gradient seen in that frame plus the turning term 2W. For a loop of length L with unit tangent t, `X_loop = -(1/L) * closed integral of t.(M^2).t dl`.
+- *Checks:* plain shear gives M^2 = 0. A channel with spin Omega and shear S gives `2*Omega*(2*Omega - S)` times the share of the loop that runs wall-normal. A curved stream gives `2(U/r)` times the absolute vorticity, times the same share.
+- *Partly derived:* for a thin tube in the cross-plane with fixed shape, averaging the force around it gives `d2(speed)/dt2 = -X_loop * speed`. Tall loops feel the turning fully; flat, wide ones hardly at all, because the sideways links are dead weight.
+- *Life rule (still a choice, now without a new constant):* `rate^2 = (|C|/|A|)^2 - X_loop`, and a loop with no positive rate carries nothing. It is one smooth expression for both sides of the channel. On the runaway side tall cross-stream loops gain most, which favours rolls.
+- *Still open:* M^2 also feeds loops in pure strain without vorticity; I don't know whether that is wanted.
+
+### Seed 4: the eddy size in the ceiling
+
+**Let the odd part measure its own size.**
+- The odd stress rate at x contains a pressure term, which is a sum over all space: how the self-interaction at x' pushes the fluid at x.
+- *Definition:* `ell(x)` is the radius of the ball around x that holds half of that sum, counted in absolute value. The walls are inside it, because the pressure response is computed for the true geometry.
+- By a flat wall, far from other lengths, ell must be proportional to y. Around a thin cylinder the ball reaches past the body, so ell isn't the distance to the surface. At zero stress ell stays finite.
+- *To predict it rather than measure it (claim):* eddies grow until their turnover rate has fallen to the rate of the mean strain or until geometry stops them, whichever comes first. Where strain vanishes, size is carried in with the lopsidedness from the neighbours.
+- *Still open:* this names the limit but not how the two limits blend.
+
+---
+
+## 3. A fifth thing, for the record only
+
+**Drag has rivers.** Mark a patch of wall and trace backward, along the lines of the full momentum flux, where the momentum it drains came from.
+Each patch then has a catchment, and catchments merge with height like tributaries; the unnamed quantity is how many wall patches one patch of flow at height y feeds.
+At zero stress stands a watershed: momentum on its two sides drains to different walls, while the watershed itself wanders and mixes the fluid.

@@ -16,6 +16,8 @@ matter, assumption breaker, invented from nothing, gaits with volcanology. Repor
 ## Exposures
 - The assumption breaker read published papers on the rotating channel, the annulus and a channel with one rough wall, and quotes numbers from them. Those are families with scored rows. Nothing of ours was seen. Told in its second pass
   not to lean on spinning or curved channels.
+- The gaits and volcanology seeder, in its second pass, read a review of transition near walls, a simulation paper on the rotating channel and one on inactive motions, and corrected two seeds with them. It hadn't been told to stay away; the
+  brief should say so next time (no published results of rotating, curved or unequal-wall flows).
 - No channel profile is in the data pack: each committed set is a scored row or lies within 2% of one (`datapack_guard.txt`). Coordinator's ruling, 2026-12-23: growers and examiners may read measured *smooth plane channel*
   profiles as a declared calibration flow, a priori only, no friction target compared, each reading counted and named.
 

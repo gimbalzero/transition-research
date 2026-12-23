@@ -102,3 +102,63 @@ How I read: web pages came to me as digests made by the fetch tool, not as full 
 ---
 
 Also read, not used as the basis of a seed: [Barnhart and Goldinger 2014, Blinded by magic](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2014.01461/full).
+
+
+---
+
+SEEDER REPORT  source=stage magic  (ADDENDUM, second pass)
+
+Access: I still have not read the riffle mathematics in the original. The Bayer and Diaconis paper, an arXiv paper and a human-shuffler study came back as unreadable PDF files, and one practitioners' blog refused the request (403). What is new comes from web pages, read as fetch-tool digests. The cores are sharpened, not swapped. The fluid conditions below are my own translation, not found in the sources.
+
+## Seed 1. The riffle
+
+**From the field.**
+- In the standard riffle model the next card falls from either packet in proportion to what that packet still holds, so both run out together.
+- Run backwards, a riffle is one coin toss per card saying which pile it came from. After several riffles a card's origin is a string of yes-or-no answers, one per riffle.
+- Information about the starting order drains by a steady amount per shuffle for a long stretch and only then collapses.
+- Real shufflers differ in neatness (size of clumps), and one added number has been used to describe it.
+
+**Sharpened core.** Each turnover adds at most one yes-or-no to every parcel's address: which side it came from at that level. The speed at a point is read from the length and content of the address. Blending is not gradual: origin stays legible through many turnovers and is then lost quickly.
+
+**What must hold in a fluid.**
+- Leaf thickness is set by a race. Each turnover stretches the leaves thinner, while viscosity heals the cut between neighbours. Thinning stops where healing across a leaf is as quick as the next turnover. A slab so thin that it heals before it can turn over never riffles, and that sets the bottom of the ladder.
+- The two sides must be taken in proportion to what each still has, so neither is left over.
+- Neatness would have to be the same in every flow, or it becomes a forbidden per-flow number.
+
+**Seen in a flow.** Tracers keep a readable origin through several turnovers and then lose it within about one.
+
+**Read.** [Gilbert-Shannon-Reeds model](https://en.wikipedia.org/wiki/Gilbert%E2%80%93Shannon%E2%80%93Reeds_model), [Moler on shuffling](https://blogs.mathworks.com/cleve/?p=1336). The neatness number is from a search digest of a student report ([link](https://prod.lsa.umich.edu/content/dam/math-assets/math-document/reu-documents/Lee_Lewandoski_Refior%20REU%202014.pdf)).
+
+## Seed 2. The palm
+
+No new reading; the fluid condition only.
+
+**What turns the load.** Three things act on the orientation of the hidden store. Mean shear tilts it steadily, as if the performer kept walking round. Neighbouring eddies, through pressure, keep knocking it back toward no preferred direction. Spin and curvature add their own turning or undo the shear's. What shows as stress is set by how far the load gets round before it is knocked back.
+
+**What must hold.** The tilting and knocking-back times must be comparable. If knocking back is far faster, nothing is ever presented. If it is far slower, the load swings through the showing angle and out again, giving flux that rises and then falls, even reverses. The angle must be measured from the mean flow's own stretching directions, with turning counted against a non-rotating frame, so that a moving observer agrees.
+
+## Seed 3. The magician's choice
+
+**From the field.** In traditional handling the spectator may change their mind only until the performer says what the choice means. A newer style offers a second chance even afterwards, and works because the two possible meanings are not mirror images of each other. Practitioners report that long chains of such choices eventually get noticed. The "keep or eliminate" procedure narrows a set round by round.
+
+**Sharpened core.** A throw stays reversible until its arrival is read, and reading is a definite moment. The acceptance of throws going up and of throws going down need not be complements of each other, and the net flux lives in that lopsidedness, not in any difference of launching.
+
+**What makes a destination accept.** A race between two times. The surroundings need a certain time to take the parcel in, by wrapping it thin enough for viscosity or by pressing its excess speed out of it. The return (the swirl of the eddy that carries it, or the turning due to spin and curvature) takes another. Accepted means taken in before being brought back.
+
+**The logarithm, without changing the core.** Delivery need not be all at once. A parcel heading toward the wall can be read in successive rounds, as in "keep or eliminate". Each round either sends it back or commits one instalment of its momentum and admits it to the next round, at about half the distance to the wall. The number of rounds between a height and the viscous size is then the logarithm of that height, and equal instalments give the logarithmic speed. This needs two added statements that the trick does not supply: each round halves the remaining room, and each instalment is the same. It also counts in the same way as seed 1.
+
+**Read.** [Forcing](https://en.wikipedia.org/wiki/Forcing_(magic)), [equivoque method, free preview only](https://www.oneahead.com/p/equivoque-method), [an example of equivoque with second chances](https://thejerx.squarespace.com/blog/2015/11/16/an-example-of-3rd-wave-equivoque) (first part of the page only).
+
+## Seed 4. One ahead
+
+**From the field.** The performer announces the previous envelope while appearing to read the present one, then opens the present one "to check". Checking the last delivery and loading the next are one action. The chain starts with a secretly known item, and at the far end one envelope is left that carries nothing new (empty, or the confederate's).
+
+**Sharpened core.** A parcel gives up the old note and takes the new one in a single act, so delivery and reading cannot be separated in place or time. Every chain also has a far end where a note is left with no one to hand it to.
+
+**What sets the step back.** The note is carried only as long as the eddy carrying it survives. The step is the speed of that eddy times its life. Its life is ended by whatever tears it first: eddies of its own size, the mean shear, or imposed turning, with their rates added so that no switch is needed. Its size is limited by the room to all nearby walls. Near one wall the step then grows in proportion to distance, which keeps the logarithm; a thin rod offers less limitation than a flat wall, so steps near it are longer.
+
+**The leftover note.** In a channel two chains arrive at the middle from opposite walls, each with a spare. The spares cancel in momentum but still stir. At the edge of a jet or wake the last envelope is empty: still fluid, which takes a note and returns nothing.
+
+**Seen in a flow.** Where a parcel sheds its old excess speed it picks up the local one within the same short event, and both happen about one eddy-lifetime after the previous such event.
+
+**Read.** [Billet reading](https://en.wikipedia.org/wiki/Billet_reading).
