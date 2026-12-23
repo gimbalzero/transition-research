@@ -1,0 +1,76 @@
+1. Recovery without noise: largest error over ten numbers, eddies alone from samples that hold a mode
+   no mode: 2.2e-16;  mode of 20% taken out by the recipe: 1.7e-16;  left in: 0.18
+
+2. Whole campaigns through the tool, mean errors 0.7 of the targets
+   all constant mode shares  0/ 0: 200 campaigns, met  86%; constant/varies/open  reading 1  98/  0/  2  rapid  99/  0/  1  L  99/  0/  1; any 'varies' 0.0%; most often: neither: both read constant (99%)
+   all constant mode shares 10/ 5: 1000 campaigns, met  87%; constant/varies/open  reading 1  15/  0/ 85  rapid  97/  0/  3  L  16/  4/ 80; any 'varies' 3.8%; most often: no conclusion (80%)
+   all constant mode shares  5/10: 200 campaigns, met  86%; constant/varies/open  reading 1   8/  0/ 92  rapid  59/  0/ 41  L  58/  1/ 42; any 'varies' 0.6%; most often: no conclusion (65%)
+   all constant mode shares 10/20: 200 campaigns, met  86%; constant/varies/open  reading 1   0/  0/100  rapid   7/  0/ 93  L   9/  0/ 91; any 'varies' 0.0%; most often: no conclusion (97%)
+   all constant mode shares 20/10: 200 campaigns, met  86%; constant/varies/open  reading 1   0/  0/100  rapid  93/  0/  7  L   1/  0/ 99; any 'varies' 0.0%; most often: no conclusion (99%)
+   rapid        mode shares  0/ 0: 200 campaigns, met  86%; constant/varies/open  reading 1   2/ 40/ 58  rapid   0/ 81/ 19  L  96/  0/  4; any 'varies' 81.3%; most often: rapid part varies (81%)
+   L            mode shares  0/ 0: 200 campaigns, met  88%; constant/varies/open  reading 1   0/ 90/ 10  rapid  99/  0/  1  L   1/ 88/ 11; any 'varies' 88.0%; most often: L varies (88%)
+   both         mode shares  0/ 0: 200 campaigns, met  89%; constant/varies/open  reading 1   0/ 82/ 18  rapid   0/ 85/ 15  L   0/ 91/  9; any 'varies' 98.3%; most often: both vary (78%)
+   rapid        mode shares 10/20: 200 campaigns, met  86%; constant/varies/open  reading 1   0/  0/100  rapid   0/ 78/ 22  L   5/  0/ 95; any 'varies' 77.8%; most often: rapid part varies (78%)
+   L            mode shares 20/10: 200 campaigns, met  88%; constant/varies/open  reading 1   0/  0/100  rapid  91/  0/  9  L   0/ 88/ 12; any 'varies' 88.0%; most often: L varies (88%)
+
+3. Errors of the means: root mean square of (found - true) over the stated error, first run of each campaign, 200 records
+   b11 b22 b12, rapid 11-22 33 12, L 11-22 33 12, eps/(S k): 1.14 1.13 1.13 1.14 1.14 1.12 1.09 1.15 1.11 1.10
+
+4. End to end from files: A1 and E in two pieces each, a drifting run, and the order of the readings (temporary repository)
+   -- steady
+A1   time 25, block 51, blocks 58, drift p 0.962; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+A2   time 24, block 48, blocks 62, drift p 0.335; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+E    time 29, block 59, blocks 50, drift p 0.235; k_max eta 1.76; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+A1c  time 36, block 72, blocks 41, drift p 0.403; k_max eta 1.15; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+Ec   time 40, block 81, blocks 37, drift p 0.602; k_max eta 1.16; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+all states met
+A1   time 25, block 51, blocks 58, drift p 0.962; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+A2   time 24, block 48, blocks 62, drift p 0.335; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+E    time 29, block 59, blocks 50, drift p 0.235; k_max eta 1.76; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+A1c  time 36, block 72, blocks 41, drift p 0.403; k_max eta 1.15; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+Ec   time 40, block 81, blocks 37, drift p 0.602; k_max eta 1.16; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+   before reading 1: reading 1 isn't committed: the split stays closed
+A1   time 25, block 51, blocks 58, drift p 0.962; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+A2   time 24, block 48, blocks 62, drift p 0.335; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+E    time 29, block 59, blocks 50, drift p 0.235; k_max eta 1.76; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+A1c  time 36, block 72, blocks 41, drift p 0.403; k_max eta 1.15; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+Ec   time 40, block 81, blocks 37, drift p 0.602; k_max eta 1.16; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+reading 1: open
+A1: b_33 -0.0430, |b| 0.3147
+A2: b_33 -0.0215, |b| 0.3146
+E: b_33 -0.0611, |b| 0.3355
+A1c: b_33 -0.0381, |b| 0.3072
+Ec: b_33 -0.0587, |b| 0.3365
+blocks - 1: 36
+A1   time 25, block 51, blocks 58, drift p 0.962; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+A2   time 24, block 48, blocks 62, drift p 0.335; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+E    time 29, block 59, blocks 50, drift p 0.235; k_max eta 1.76; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+A1c  time 36, block 72, blocks 41, drift p 0.403; k_max eta 1.15; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+Ec   time 40, block 81, blocks 37, drift p 0.602; k_max eta 1.16; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+   written, not committed: reading 1 isn't committed: the split stays closed
+A1   time 25, block 51, blocks 58, drift p 0.962; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+A2   time 24, block 48, blocks 62, drift p 0.335; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+E    time 29, block 59, blocks 50, drift p 0.235; k_max eta 1.76; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+A1c  time 36, block 72, blocks 41, drift p 0.403; k_max eta 1.15; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+Ec   time 40, block 81, blocks 37, drift p 0.602; k_max eta 1.16; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+rapid part: open
+L: constant
+outcome (section 7): no conclusion
+box error times 1.00
+A1: b11 b22 b12, rapid 11-22 33 12, L 11-22 33 12, eps/(S k): +0.1695 -0.1265 -0.1620 -0.3400 +0.1878 +0.2357 -0.3099 +0.0356 +0.1643 +0.3281
+    errors: 0.0036 0.0032 0.0021 0.0054 0.0027 0.0029 0.0033 0.0030 0.0036 0.0028; without the mode: +0.1695 -0.1265 -0.1620 -0.3400 +0.1878 +0.2357 -0.3099 +0.0356 +0.1643 +0.3281
+A2: b11 b22 b12, rapid 11-22 33 12, L 11-22 33 12, eps/(S k): +0.1603 -0.1389 -0.1636 -0.3468 +0.1801 +0.2366 -0.2938 +0.0378 +0.1679 +0.3264
+    errors: 0.0039 0.0033 0.0018 0.0044 0.0028 0.0031 0.0055 0.0032 0.0031 0.0032; without the mode: +0.1603 -0.1389 -0.1636 -0.3468 +0.1801 +0.2366 -0.2938 +0.0378 +0.1679 +0.3264
+E: b11 b22 b12, rapid 11-22 33 12, L 11-22 33 12, eps/(S k): -0.1418 +0.2028 -0.1543 +0.2714 +0.1435 +0.2187 +0.3511 +0.0658 +0.1596 +0.3133
+   errors: 0.0041 0.0031 0.0020 0.0048 0.0036 0.0039 0.0052 0.0034 0.0032 0.0034; without the mode: -0.1418 +0.2028 -0.1543 +0.2714 +0.1435 +0.2187 +0.3511 +0.0658 +0.1596 +0.3133
+A1c: b11 b22 b12, rapid 11-22 33 12, L 11-22 33 12, eps/(S k): +0.1607 -0.1226 -0.1613 -0.3508 +0.1845 +0.2422 -0.3025 +0.0331 +0.1690 +0.3249
+     errors: 0.0037 0.0027 0.0016 0.0049 0.0038 0.0034 0.0051 0.0035 0.0027 0.0029; without the mode: +0.1607 -0.1226 -0.1613 -0.3508 +0.1845 +0.2422 -0.3025 +0.0331 +0.1690 +0.3249
+Ec: b11 b22 b12, rapid 11-22 33 12, L 11-22 33 12, eps/(S k): -0.1452 +0.2038 -0.1536 +0.2715 +0.1458 +0.2247 +0.3544 +0.0645 +0.1549 +0.3120
+    errors: 0.0037 0.0029 0.0022 0.0043 0.0029 0.0042 0.0055 0.0029 0.0038 0.0038; without the mode: -0.1452 +0.2038 -0.1536 +0.2715 +0.1458 +0.2247 +0.3544 +0.0645 +0.1549 +0.3120
+   -- Ec drifts by 3 fluctuations of ln k
+A1   time 24, block 48, blocks 62, drift p 0.0739; k_max eta 1.73; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+A2   time 23, block 46, blocks 65, drift p 0.85; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+E    time 26, block 52, blocks 56, drift p 0.226; k_max eta 1.77; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+A1c  time 31, block 62, blocks 48, drift p 0.223; k_max eta 1.15; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
+Ec   time 363, block 726, blocks 4, drift p not decided; k_max eta 1.04; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: NOT MET (steady)
+a state isn't met: nothing is read
