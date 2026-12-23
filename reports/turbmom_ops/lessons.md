@@ -80,3 +80,8 @@ comparison case per flow had passed; the judge's sweep against the second code f
   After a change to a file a test reads, records included, run that part of the tests before pushing.
 - An agent's clean-up with a wildcard deleted a folder of the coordinator (two public files, restored). Scratch space is shared: work in a directory made with
   `mktemp -d`, delete that exact path only, never a pattern.
+- **"The final commit" needs its own green CI run before it is called final (2026-12-22).** The wall solver's last commit was reported with a clean
+  cross-machine rerun and merged; its CI run then failed in four log lanes. Two logs were stale on that branch (newer ones existed elsewhere), three scripts differ
+  on the other machine class. A helper's rerun covers only the scripts it names: ask which, and read the CI run of the exact commit.
+- **After a merge, run `tests/test_validation_imports.py` too (2026-12-23).** The k-epsilon merge brought scripts that import a solver from an unmerged branch; only
+  the b1d tests were run before the push, and CI went red on the import test. A script that needs another branch waits for that branch.

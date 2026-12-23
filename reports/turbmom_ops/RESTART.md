@@ -29,7 +29,7 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
 | Extra yardstick | Branch | State |
 |---|---|---|
 | SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | **First in the queue: decides version 2's direction.** Six flows (run 1) running at 52dfa9cf, run 2 complete, two-wall cases rerun from each wall's own start at c4559a0f, all unopened. Published in two parts: 99 wall rows first, sink and supersonic (13) after their method is committed ([rulings and decision](judge/b1d_baseline_rsm_wall_gate.md)). Owed: page fixes, part-two freeze, difference check |
-| Launder-Sharma k-ε | `claude/b1d-baseline-ke` | scored once at c75d57e3: 16 of 110 wall rows, [audit](judge/b1d_ke_run1_audit.md) upheld with limits (its one rotation pass is a coincidence; rough walls cannot run; injection/suction not verified; free shear not run). To merge |
+| Launder-Sharma k-ε | `claude/b1d-baseline-ke` | scored once at c75d57e3: 16 of 110 wall rows, [audit](judge/b1d_ke_run1_audit.md) upheld with limits (its one rotation pass is a coincidence; rough walls cannot run; injection/suction not verified; free shear not run). Merged; its free-shear files (`*ke_free*`, `*ke_second_free*`) wait for the free-shear solver: when that is merged, `git checkout 57c6276 --` those eight files |
 | Algebraic structure-based model (Langer & Reynolds 2003) | `claude/b1d-baseline-asbm` | **dropped** 2026-12-22 (857bb5a7): can't be stated from public text. Two forms of its near-wall length pass the test committed first, so the form is not settled |
 | S-A-RC, SST-VRC (side columns on F3, never scored) | `claude/b1d-baseline-rc` | [judged with limits](judge/b1d_baseline_rc_gate.md); running at 214ddad since 18:06 UTC |
 
