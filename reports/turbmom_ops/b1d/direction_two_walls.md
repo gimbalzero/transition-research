@@ -121,7 +121,7 @@ Exact split of version 1's miss in the plain channel at Re_τ 150 ([script](scre
 |---|---|---|---|---|
 | friction, % | +1.7 | **+5.0** | −3.8 | **+2.9** |
 
-- **Repeated by Nadia with separate code** ([page](friction_split_second.md)): the 5% stands, the split of the rest doesn't. *Quote it as: low Reynolds number +5 ± 1, everything else about −2, whole +3.* The −3.8 and +1.7 depend on where the cut is made (−4.9 to −2.3 for cuts at y⁺ 30 to 60); their sum doesn't (−2.0 to −2.6).
+- **Repeated by Nadia with separate code** ([page](friction_split_second.md)): the 5% stands, the split of the rest doesn't. *Quote it only as: low Reynolds number +5, everything else −2, whole +3, not judged* (±1 on the first; with a judge since 16:36 UTC, 2026-12-23). The −3.8 and +1.7 depend on where the cut is made (−4.9 to −2.3 for cuts at y⁺ 30 to 60); their sum doesn't (−2.0 to −2.6).
   By Nadia's line my numbers are not confirmed, by 0.02: I carry the standing error as a ratio of shears, Nadia as a difference; with my definition Nadia's code returns my numbers within 0.03.
   The low-Reynolds-number part is +10.6 in the channel at 109, +6.6 in the pipe at 181, +1.4 in the pipe at 361 (barely above its error); everything else is −1.9 to −2.4 in all four flows.
 - **The fault is not small, it is hidden.** The missing rise of the shear costs 5% in friction, and errors of the opposite sign give about two points back. So the agreement in size with version 1's whole excess (2.5 to 2.9%) is not the explanation.

@@ -49,7 +49,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Edith** | wording of the rule on test versions | judge | neutral | done: frozen with limits, second reading |
 | **Iris** | data sources for two-wall flows (Clara) | literature of simulated wall flows | the exact source before the summary | done: Couette-Poiseuille and annulus sources |
 | **Tomas** | prior art on near-wall damping (Clara) | history of near-wall models | equations over reputations | done |
-| **Lena** | second code for the split between unequal walls (Clara) | numerical analysis | trusts nothing that only one code has shown | done: form B fails as written |
+| **Lena** | second code for the split between unequal walls (Clara) | numerical analysis | trusts nothing that only one code has shown | done: form B fails as written; the coordinator calls the second code good work |
 | **Agnes** | limits on a thin cylinder | judge | neutral | done: unsound as written |
 | **Ruth** | archive search on far-set strength (Clara) | archivist | places and numbers, no opinions | working |
 | **Marta** | one mechanism for the wall layer (Clara) | hydrodynamic stability, near-wall streaks | thinks in life cycles; likes a mechanism one could film | report in, to be examined |
