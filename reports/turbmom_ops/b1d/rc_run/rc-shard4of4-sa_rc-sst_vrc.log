@@ -1,0 +1,161 @@
+sst_vrc 001: written
+ ** On entry to DTRSV  parameter number  6 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DTRSV  parameter number  6 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DTRSV  parameter number  6 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in multiply
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:226: RuntimeWarning: overflow encountered in divide
+  kdw = dk * dp if su.ks else -2 * dk * dp / p**3   # grad k . grad omega
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:463: RuntimeWarning: invalid value encountered in subtract
+  dR = self.residual(F1, g) - R0
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:152: RuntimeWarning: overflow encountered in multiply
+  F = self.af * 0.5 * (gam[1:] + gam[:-1]) * np.diff(f) / self.dx
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:344: RuntimeWarning: invalid value encountered in subtract
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:483: RuntimeWarning: invalid value encountered in subtract
+  col = (self.residual(F, g1) - R0).ravel() / hg
+sst_vrc 003: written
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d_rc.py:29: RuntimeWarning: overflow encountered in multiply
+  return np.abs(a), np.abs(Q), Om * Q * a**2
+Traceback (most recent call last):
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_rc_rows.py", line 344, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_rc_rows.py", line 339, in main
+    run_part(args, args.model[0], args.index)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_rc_rows.py", line 208, in run_part
+    _solve_and_record(args, model, index, case, group, ids, lists)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_rc_rows.py", line 232, in _solve_and_record
+    solved = solve_case(case, group, model, saved=saved)
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_rc_rows.py", line 168, in solve_case
+    solved = rc.run_case(case, group, MODELS[model], beside=beside, **({"nmax": cap} if cap else {}))
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d_rc.py", line 148, in run_case
+    return b1d_rows_map.run_case(case, rows, model, **kw)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d_rows_map.py", line 153, in run_case
+    runs = [b1d.records(case, model, mult, lim, finer=finer[i], newton=newton[i], shift=shift[i], failed=failed[i],
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        **kw) for i, mult in enumerate((1.0, 10.0))]
+                        ^^^^^
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_run_rows.py", line 264, in records
+    out = real(case, model, mult, limits, *args, **kw)
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 1213, in records
+    out = run.level(n)
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 1049, in level
+    out = self._level(n)
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 1066, in _level
+    self.sol = self._solve(n, self.sol)
+               ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 1034, in _solve
+    sol = refine(su, self.model, n, self.mult, self.tol, n0=min(n, su.nstart))
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 825, in refine
+    sol = solve(su, model, n, mult, tol, guess=sol)
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_run_rows.py", line 252, in solve
+    raise value
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_run_rows.py", line 235, in solve
+    kind, value = "solution", real(su, model, n, mult, tol, guess)
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 804, in solve
+    ok, it = _finish(P, F, g, tol, 1e2)
+             ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 778, in _finish
+    ok, it = P.newton(F, g, tol=tol, cfl=cfl)
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 521, in newton
+    delta = splu(A.tocsc()).solve(b)
+            ~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py", line 444, in splu
+    return _superlu.gstrf(N, A.nnz, A.data, indices, indptr,
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          csc_construct_func=csc_construct_func,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          ilu=False, options=_options)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: failed to factorize matrix at line 413 in file ../scipy/sparse/linalg/_dsolve/SuperLU/SRC/dpanel_bmod.c
+
+sst_vrc 005: FAILED (1)
+sst_vrc 007: written
+sst_vrc 009: written
+sst_vrc 011: written
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:226: RuntimeWarning: overflow encountered in power
+  kdw = dk * dp if su.ks else -2 * dk * dp / p**3   # grad k . grad omega
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in power
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:344: RuntimeWarning: overflow encountered in multiply
+  Rp = (self.diffuse(gw, pr) / self.vol - 3 * gw * self.grad_sq(pr, sym) / p - 0.5 * p**3 * (Pw + Xd)
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:463: RuntimeWarning: invalid value encountered in subtract
+  dR = self.residual(F1, g) - R0
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:483: RuntimeWarning: invalid value encountered in subtract
+  col = (self.residual(F, g1) - R0).ravel() / hg
+/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py:226: RuntimeWarning: overflow encountered in divide
+  kdw = dk * dp if su.ks else -2 * dk * dp / p**3   # grad k . grad omega
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+ ** On entry to DTRSV  parameter number  6 had an illegal value
+ ** On entry to DGEMV  parameter number  2 had an illegal value
+Traceback (most recent call last):
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_rc_rows.py", line 344, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_rc_rows.py", line 339, in main
+    run_part(args, args.model[0], args.index)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_rc_rows.py", line 208, in run_part
+    _solve_and_record(args, model, index, case, group, ids, lists)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_rc_rows.py", line 232, in _solve_and_record
+    solved = solve_case(case, group, model, saved=saved)
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_rc_rows.py", line 168, in solve_case
+    solved = rc.run_case(case, group, MODELS[model], beside=beside, **({"nmax": cap} if cap else {}))
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d_rc.py", line 148, in run_case
+    return b1d_rows_map.run_case(case, rows, model, **kw)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d_rows_map.py", line 153, in run_case
+    runs = [b1d.records(case, model, mult, lim, finer=finer[i], newton=newton[i], shift=shift[i], failed=failed[i],
+            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        **kw) for i, mult in enumerate((1.0, 10.0))]
+                        ^^^^^
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_run_rows.py", line 264, in records
+    out = real(case, model, mult, limits, *args, **kw)
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 1213, in records
+    out = run.level(n)
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 1049, in level
+    out = self._level(n)
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 1066, in _level
+    self.sol = self._solve(n, self.sol)
+               ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 1036, in _solve
+    sol = solve(su, self.model, n, self.mult, self.tol, guess=guess)
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_run_rows.py", line 252, in solve
+    raise value
+  File "/home/user/b1d_rc_launch/checkout/tools/b1d_run_rows.py", line 235, in solve
+    kind, value = "solution", real(su, model, n, mult, tol, guess)
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 796, in solve
+    ok, it = P.newton(F, g, tol=tol, cfl=1e6)
+             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/b1d_rc_launch/checkout/src/turbmom/b1d.py", line 521, in newton
+    delta = splu(A.tocsc()).solve(b)
+            ~~~~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py", line 444, in splu
+    return _superlu.gstrf(N, A.nnz, A.data, indices, indptr,
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          csc_construct_func=csc_construct_func,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          ilu=False, options=_options)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: failed to factorize matrix at line 413 in file ../scipy/sparse/linalg/_dsolve/SuperLU/SRC/dpanel_bmod.c
+
+sst_vrc 013: FAILED (1)
+sst_vrc 015: written
+DONE exit 1
