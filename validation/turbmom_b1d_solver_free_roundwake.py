@@ -2,6 +2,10 @@
 (solver_verification_plan.md, item 5).  m between 0 and 1 is a numerical probe, never a result.
 
 Printed: statuses and the stage at which a solve stops.  No S, width or length.
+
+The plain command runs the cases one after another (B1D_WORKERS at a time) and prints them.  Each case is a fresh solve
+that takes nothing from another, so they can also run as separate processes: `--case I DIR` solves case I of the list
+and writes it to DIR/case_I.json; `--join DIR` prints the same output from those files.
 """
 import json
 import os
@@ -45,6 +49,49 @@ def one(job):
     return job, dict(status=status, why=why, sec=time.time() - t0)
 
 
+JOBS = [(c, model, m) for model in ("kw", "sst") for m in M for c in ("first", "second")]
+
+
+def key(job):
+    return "|".join(map(str, job))
+
+
+def report(done):
+    print("wakes, sweep of the geometry index m (0 plane, 1 round), first start; SST as the control" + MADE)
+    print("first code: its cell integrals are exact for m = 0 and 1 only; its lines at other m are not probe results")
+    for job in JOBS:
+        r = done[key(job)]
+        print(line(job, r))
+
+
+def line(job, r):
+    return f"{job[1]:3s} m = {job[2]:<4g} {job[0]:6s} {r['status']}" + (f" ({r['why']})" if r["why"] else "")
+
+
+def case(index, out):
+    """one case in its own process (the split)."""
+    job = JOBS[index]
+    saved = os.dup(1)
+    quiet()
+    res = dict(one(job)[1], made=MADE)
+    sys.stdout.flush()
+    os.dup2(saved, 1)
+    Path(out).mkdir(parents=True, exist_ok=True)
+    part = Path(out) / f"case_{index}.part"
+    part.write_text(json.dumps(dict(res, key=key(job), line=line(job, res))))
+    part.rename(part.with_suffix(".json"))
+
+
+def join(out):
+    done = {}
+    for i, job in enumerate(JOBS):
+        r = json.loads((Path(out) / f"case_{i}.json").read_text())
+        if r["made"] != MADE or r["key"] != key(job):
+            raise SystemExit(f"case {i}: made by other code or another list")
+        done[key(job)] = r
+    report(done)
+
+
 def main():
     workers = int(os.environ.get("B1D_WORKERS", "3"))
     fresh = os.environ.get("UNIFY_FRESH") == "1"
@@ -54,19 +101,18 @@ def main():
         del done[k]
     if stale:
         print(f"# {len(stale)} cached entries made by other code, solved again", file=sys.stderr)
-    jobs = [(c, model, m) for model in ("kw", "sst") for m in M for c in ("first", "second")]
-    key = lambda j: "|".join(map(str, j))
     with Pool(workers, initializer=quiet) as pool:
-        for job, res in pool.imap_unordered(one, [j for j in jobs if key(j) not in done]):
+        for job, res in pool.imap_unordered(one, [j for j in JOBS if key(j) not in done]):
             done[key(job)] = dict(res, made=MADE)
             CACHE.write_text(json.dumps(done))
             print(f"# {key(job)} {res['status']} ({res['sec']:.0f} s)", file=sys.stderr, flush=True)
-    print("wakes, sweep of the geometry index m (0 plane, 1 round), first start; SST as the control" + MADE)
-    print("first code: its cell integrals are exact for m = 0 and 1 only; its lines at other m are not probe results")
-    for job in jobs:
-        r = done[key(job)]
-        print(f"{job[1]:3s} m = {job[2]:<4g} {job[0]:6s} {r['status']}" + (f" ({r['why']})" if r["why"] else ""))
+    report(done)
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["--case"]:
+        case(int(sys.argv[2]), sys.argv[3])
+    elif sys.argv[1:2] == ["--join"]:
+        join(sys.argv[2])
+    else:
+        main()
