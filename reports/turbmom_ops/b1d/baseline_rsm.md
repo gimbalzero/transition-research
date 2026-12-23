@@ -595,6 +595,12 @@ components that symmetry does not make zero:
 their own test, passed.) **By the rule fixed before: these three rows are "pending the judge", neither part is solved
 again, and family and total counts are withdrawn until the ruling.**
 
+**A third part fails it: sink and supersonic run, part 007** (`sink_flow.H.K1.5e-06`, `sink_flow.Re_theta.K1.5e-06`;
+identical to its record). One solve above the line, **in the accepted grids** (200 cells, start 2): one node (178),
+residual up to 1.7e-5 (R33; also R11, R12, R22), |R| at most 1.4e-16 of the column, dq/q up to 4.5e-5 (R33). The
+quantities move by at most 4.4e-14 %. Same consequence: both rows "pending the judge", not solved again. The diagnosis
+tool was extended to this solver after the part was seen above the line (same reading, central differences).
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
