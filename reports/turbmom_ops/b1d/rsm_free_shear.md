@@ -36,6 +36,6 @@ discrete solution. Largest node residuals at the solutions are 3e-11 or less.
 
 - **The flows themselves.** Plane jet, round jet and plane wake have no parameter, so any solve of them is a row's. Their
   earlier grid differences (400/800: 4.9e-4, 3.6e-4 for the jets) are unexplained and the plane wake did not solve.
-- **A globalisation for the cold starts of the wakes.** The round wake and the mixing layers r = 0.3 and 0.9 are not
-  scored rows and could serve to develop it.
-- **A second code** for free shear (to be asked for). Off the rows it can cover only those three cases.
+- **A globalisation for the cold starts of the wakes.** The round wake (not scored) and the mixing layer r = 0.3 (not a
+  row) are outside `frozen_inputs.json` and could serve to develop it. Mixing r = 0.9 is listed there and is not solved.
+- **A second code** for free shear (to be asked for). Off the rows it can cover only those two cases.
