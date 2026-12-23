@@ -48,7 +48,7 @@ Compared by equations and viscosity, across flow names (`frozen_inputs.json`, wa
 - Not touched: Couette-Poiseuille, annulus, rotating, curved, rough, injection and suction.
 
 ## 5. Convergence
-- 200 and 400 cells from wall to centre, first cell face near y+ 0.4 where the solver lets it be set. The tolerances are P2's. A number that moves by more gets 800 cells; if 400 to 800 still moves by more, "not settled": no verdict on that line.
+- 200 and 400 cells from wall to centre, on each verified solver's own wall grid (it refines at the wall too, unlike P2's). The tolerances are P2's. A number that moves by more gets 800 cells; if 400 to 800 still moves by more, "not settled": no verdict on that line.
 - A second start, ten times the eddy viscosity: change in ln l and U_b+ below 1e-3.
 - **15a in both codes:** they must agree within 0.8 points (P2's grid tolerance for it) at both Reynolds numbers. If not: no verdict for that model.
 
@@ -83,5 +83,12 @@ Compared by equations and viscosity, across flow names (`frozen_inputs.json`, wa
 - **Every model misses 15a: 70%.**
 - If the stress model misses, I expect it by *level* at 5186 (too short by 3 to 8 points) and by *change* too (a fall of 2 to 8 points towards 1000, where the simulation has -0.9).
 - 15c, for the omega models: holds, 50%. 16a: holds for all, 70%.
+
+## 9. Fixed while the runner was written, before the run
+- `screens/f_omega.py` replaces only the function `solve` of `p2_lines.py`; `report`, `passes`, `friction`, `starts`, `GRID` and `data` are P2's own code.
+- Mechanics were tried at Re_tau 7000, and Couette 400 and 3000, printing changes only. There the second codes agree with the first to 1e-4 in dU/dy at y+ 60 to 100 (k-epsilon 5e-4), and version 1's functions agree with its own solver to 5e-6.
+- The profile is cut at y/h 0.6 (the lines read up to 0.37). In SSG/LRR-omega the velocity gradient changes sign near y/h 0.85 to 0.89 at Re_tau 7000, where its blending switches back towards the near-wall set.
+- **Asked for by the coordinator:** line 15a uses a fixed kappa of 0.401. The output also takes 15a apart into the level of the model's own log layer and the excess over it (15c), so a miss by kappa alone can be seen. The verdict stays with the line as written.
+- The Kasagi file for channel 109 was fetched from its laboratory; its checksum is the one in `p2_lines.py`; it is not committed.
 
 **For the register:** six models on 11 flows of three kinds. Published models as a diagnosis; entered before the run.
