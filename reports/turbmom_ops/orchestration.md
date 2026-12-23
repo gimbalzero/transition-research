@@ -91,6 +91,8 @@ Containers restart and idle sessions lose their processes; files survive. For an
 5. Blind targets live in the [vault](vault/README.md). Only the coordinator seals or reveals, a reveal needs the owner's
    word, and a revealed set is never blind again.
 
+**Every decision on direction cites [b1d/distance.md](b1d/distance.md)** (2026-12-23): which family it aims at and how far off we are there. The table chooses a family, never a constant or a form.
+
 **At most two gate rounds per plan** (2026-12-23): then run it, shrink it or drop it. One plan went through four and never ran.
 
 ## Novelty loop

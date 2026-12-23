@@ -47,39 +47,24 @@ channel_strong   sst x10   n  1600 not converged
 channel_strong   sst x10   n  3200 not converged
 pipe             sa  x1    n   200 rel  4.8e-18 glob  0.0e+00 corr  1.0e-12 shift/limit  1.9e-11 solved
 pipe             sa  x1    n   400 rel  1.7e-20 glob  0.0e+00 corr  2.1e-14 shift/limit  4.9e-13 solved
-pipe             sa  x1    n   800 rel  1.0e+00 in w glob  1.2e-03 corr  3.4e-14 shift/limit  1.8e-12 NOT HARMLESS
-      max|w|/max|u| 1.1e-25: w is zero to rounding, the w measure is undefined
-pipe             sa  x1    n  1600 rel  1.0e+00 in w glob  4.0e-04 corr  2.9e-13 shift/limit  2.0e-10 NOT HARMLESS
-      max|w|/max|u| 1.9e-24: w is zero to rounding, the w measure is undefined
-pipe             sa  x1    n  3200 rel  1.0e+00 in w glob  2.5e-04 corr  2.4e-11 shift/limit  8.2e-09 NOT HARMLESS
-      max|w|/max|u| 6.1e-23: w is zero to rounding, the w measure is undefined
+pipe             sa  x1    n   800 w zero to rounding (max|w|/max|u| 1.1e-25), its measure undefined; other equations rel  1.1e-16 glob  0.0e+00 solved; corr  3.4e-14 shift/limit  1.8e-12; old word NOT HARMLESS
+pipe             sa  x1    n  1600 w zero to rounding (max|w|/max|u| 1.9e-24), its measure undefined; other equations rel  1.3e-21 glob  0.0e+00 solved; corr  2.9e-13 shift/limit  2.0e-10; old word NOT HARMLESS
+pipe             sa  x1    n  3200 w zero to rounding (max|w|/max|u| 6.1e-23), its measure undefined; other equations rel  1.4e-18 glob  0.0e+00 solved; corr  2.4e-11 shift/limit  8.2e-09; old word NOT HARMLESS
 pipe             sa  x10   n   200 rel  3.2e-20 glob  0.0e+00 corr  6.9e-15 shift/limit  4.7e-12 solved
 pipe             sa  x10   n   400 rel  6.2e-19 glob  0.0e+00 corr  1.9e-14 shift/limit  1.3e-12 solved
-pipe             sa  x10   n   800 rel  1.0e+00 in w glob  2.7e-03 corr  8.3e-15 shift/limit  8.1e-13 NOT HARMLESS
-      max|w|/max|u| 5.5e-26: w is zero to rounding, the w measure is undefined
-pipe             sa  x10   n  1600 rel  1.0e+00 in w glob  1.4e-02 corr  2.9e-13 shift/limit  2.1e-10 NOT HARMLESS
-      max|w|/max|u| 1.9e-25: w is zero to rounding, the w measure is undefined
-pipe             sa  x10   n  3200 rel  1.0e+00 in w glob  1.8e-04 corr  2.4e-11 shift/limit  8.2e-09 NOT HARMLESS
-      max|w|/max|u| 9.7e-23: w is zero to rounding, the w measure is undefined
-pipe             sst x1    n   200 rel  1.0e+00 in w glob  3.2e-02 corr  9.0e-11 shift/limit  2.7e-10 NOT HARMLESS
-      max|w|/max|u| 2.3e-21: w is zero to rounding, the w measure is undefined
-pipe             sst x1    n   400 rel  1.0e+00 in w glob  1.4e-03 corr  2.5e-13 shift/limit  1.2e-10 NOT HARMLESS
-      max|w|/max|u| 5.9e-24: w is zero to rounding, the w measure is undefined
-pipe             sst x1    n   800 rel  1.0e+00 in w glob  4.1e-03 corr  2.2e-12 shift/limit  9.2e-10 NOT HARMLESS
-      max|w|/max|u| 3.8e-24: w is zero to rounding, the w measure is undefined
-pipe             sst x1    n  1600 rel  1.0e+00 in w glob  3.1e-03 corr  7.3e-11 shift/limit  3.1e-08 NOT HARMLESS
-      max|w|/max|u| 7.0e-23: w is zero to rounding, the w measure is undefined
-pipe             sst x1    n  3200 rel  1.0e+00 in w glob  1.8e-04 corr  5.3e-10 shift/limit  2.0e-07 NOT HARMLESS
-      max|w|/max|u| 1.9e-25: w is zero to rounding, the w measure is undefined
+pipe             sa  x10   n   800 w zero to rounding (max|w|/max|u| 5.5e-26), its measure undefined; other equations rel  4.7e-19 glob  0.0e+00 solved; corr  8.3e-15 shift/limit  8.1e-13; old word NOT HARMLESS
+pipe             sa  x10   n  1600 w zero to rounding (max|w|/max|u| 1.9e-25), its measure undefined; other equations rel  7.6e-22 glob  0.0e+00 solved; corr  2.9e-13 shift/limit  2.1e-10; old word NOT HARMLESS
+pipe             sa  x10   n  3200 w zero to rounding (max|w|/max|u| 9.7e-23), its measure undefined; other equations rel  4.2e-18 glob  0.0e+00 solved; corr  2.4e-11 shift/limit  8.2e-09; old word NOT HARMLESS
+pipe             sst x1    n   200 w zero to rounding (max|w|/max|u| 2.3e-21), its measure undefined; other equations rel  7.2e-12 glob  2.5e-14 solved; corr  9.0e-11 shift/limit  2.7e-10; old word NOT HARMLESS
+pipe             sst x1    n   400 w zero to rounding (max|w|/max|u| 5.9e-24), its measure undefined; other equations rel  2.6e-20 glob  0.0e+00 solved; corr  2.5e-13 shift/limit  1.2e-10; old word NOT HARMLESS
+pipe             sst x1    n   800 w zero to rounding (max|w|/max|u| 3.8e-24), its measure undefined; other equations rel  1.2e-21 glob  0.0e+00 solved; corr  2.2e-12 shift/limit  9.2e-10; old word NOT HARMLESS
+pipe             sst x1    n  1600 w zero to rounding (max|w|/max|u| 7.0e-23), its measure undefined; other equations rel  1.7e-10 glob  5.0e-14 solved; corr  7.3e-11 shift/limit  3.1e-08; old word NOT HARMLESS
+pipe             sst x1    n  3200 w zero to rounding (max|w|/max|u| 1.9e-25), its measure undefined; other equations rel  2.3e-09 glob  6.6e-13 solved; corr  5.3e-10 shift/limit  2.0e-07; old word NOT HARMLESS
 pipe             sst x10   n   200 not converged
-pipe             sst x10   n   400 rel  1.0e+00 in w glob  2.1e-03 corr  6.0e-11 shift/limit  3.9e-08 NOT HARMLESS
-      max|w|/max|u| 5.8e-22: w is zero to rounding, the w measure is undefined
-pipe             sst x10   n   800 rel  1.0e+00 in w glob  3.6e-03 corr  2.2e-12 shift/limit  9.2e-10 NOT HARMLESS
-      max|w|/max|u| 4.6e-24: w is zero to rounding, the w measure is undefined
-pipe             sst x10   n  1600 rel  1.0e+00 in w glob  3.9e-02 corr  7.3e-11 shift/limit  3.1e-08 NOT HARMLESS
-      max|w|/max|u| 9.1e-24: w is zero to rounding, the w measure is undefined
-pipe             sst x10   n  3200 rel  1.0e+00 in w glob  1.8e-04 corr  5.3e-10 shift/limit  2.0e-07 NOT HARMLESS
-      max|w|/max|u| 1.2e-26: w is zero to rounding, the w measure is undefined
+pipe             sst x10   n   400 w zero to rounding (max|w|/max|u| 5.8e-22), its measure undefined; other equations rel  2.0e-11 glob  3.5e-14 solved; corr  6.0e-11 shift/limit  3.9e-08; old word NOT HARMLESS
+pipe             sst x10   n   800 w zero to rounding (max|w|/max|u| 4.6e-24), its measure undefined; other equations rel  1.8e-13 glob  4.3e-16 solved; corr  2.2e-12 shift/limit  9.2e-10; old word NOT HARMLESS
+pipe             sst x10   n  1600 w zero to rounding (max|w|/max|u| 9.1e-24), its measure undefined; other equations rel  1.7e-10 glob  4.9e-14 solved; corr  7.3e-11 shift/limit  3.1e-08; old word NOT HARMLESS
+pipe             sst x10   n  3200 w zero to rounding (max|w|/max|u| 1.2e-26), its measure undefined; other equations rel  2.3e-09 glob  6.6e-13 solved; corr  5.3e-10 shift/limit  2.0e-07; old word NOT HARMLESS
 curved           sa  x1    n   200 rel  5.4e-11 glob  5.4e-12 corr  2.0e-12 shift/limit  1.6e-09 solved
 curved           sa  x1    n   400 rel  6.1e-09 glob  4.2e-10 corr  4.5e-11 shift/limit  3.1e-08 solved
 curved           sa  x1    n   800 rel  2.7e-22 glob  0.0e+00 corr  2.0e-12 shift/limit  5.5e-10 solved
@@ -100,9 +85,10 @@ curved           sst x10   n   400 rel  2.2e-16 glob  0.0e+00 corr  2.0e-13 shif
 curved           sst x10   n   800 rel  5.2e-13 glob  2.0e-15 corr  7.4e-12 shift/limit  1.6e-09 solved
 curved           sst x10   n  1600 rel  1.8e-08 glob  1.4e-11 corr  1.1e-10 shift/limit  2.4e-08 solved
 curved           sst x10   n  3200 rel  4.8e-07 glob  3.6e-10 corr  3.3e-10 shift/limit  1.4e-07 solved
-solved         42  largest rel  2.5e-05  glob  3.8e-08  shift/limit  1.2e-06
-harmless        2  largest rel  1.0e+00  glob  4.3e-15  shift/limit  8.8e-13
-NOT HARMLESS   15  largest rel  1.0e+00  glob  3.9e-02  shift/limit  2.0e-07
+solved         42  largest rel  2.5e-05  glob  3.8e-08  shift/limit  1.2e-06  w measures left out 0
+harmless        2  largest rel  1.0e+00  glob  4.3e-15  shift/limit  8.8e-13  w measures left out 0
+NOT HARMLESS   15  largest rel  2.3e-09  glob  6.6e-13  shift/limit  2.0e-07  w measures left out 15
+raw values of the measures left out: validation/turbmom_b1d_rc_residual_raw.<class>.txt
 added after the ruling: converged solves with k <= 0 or the omega variable <= 0 at an interior node
   sa     0 of 40
   sst    0 of 19

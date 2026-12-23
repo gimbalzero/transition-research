@@ -12,10 +12,9 @@ The **core** is the physical claim, in words. A **form** is one equation for it.
 2. Build at least three forms in **different ways** (for example a local algebraic law, a carried quantity, an integral over a neighbourhood). A changed
    coefficient is not a new form.
 3. When a form fails in your hands, find which assumption of the form failed, and repair it inside the core, without a new constant if you can. Log every form tried: they are counted.
-4. Use these files: `reports/turbmom_ops/goal.md`, `requirements.md`, `b1d/SPEC.md` section 9 (what may be used), and calibration data. The
-   conditions a rule must meet (`b1d/what_a_rule_needs.md`, section 2 only) are pasted into your prompt: that page also lists old failures.
-   **Don't read** the ledger, results, judge reports or older idea pages. Put questions about earlier work at the end of your report under
-   QUESTIONS FOR THE LIBRARIAN, or use the answers in your prompt.
+4. Open only the files named in the packet in your prompt: calibration data, hard requirements and the conditions a rule must meet. **Don't open**
+   `goal.md`, `requirements.md`, `b1d/SPEC.md`, the ledger, results, judge reports or older idea pages: each names old failures or known errors. Put
+   questions about earlier work at the end of your report under QUESTIONS FOR THE LIBRARIAN, or use the answers in your prompt.
 5. Work the arithmetic with a script. Any wall-flow solve goes through `tools/b1d_row_guard.py`, on calibration flows only.
 
 ## The card
