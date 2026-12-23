@@ -1,4 +1,4 @@
-# SuperLU's "failed to factorize matrix" in the free-shear solves: cause and a proposed guard
+# SuperLU's "failed to factorize matrix" in the free-shear solves: cause and the guard
 
 **Status: ruled GO WITH CONDITIONS** ([`judge/b1d_splu_guard_gate.md`](../judge/b1d_splu_guard_gate.md)). No frozen solver
 file is edited.
@@ -60,13 +60,28 @@ infinite entry, or a NaN beside other entries, is handed over as before. So a ru
 
 **Replays with the guard installed** (`tools/verify_logs.py`, development container, AVX-512):
 
-REPLAYS
+| script | result |
+|---|---|
+| `offrow`, `positivity`, `residual`, `rowlimit` | identical (at `92a113a3`) |
+| `exact`, `serr`, `mms`, `mms_limiters` | identical |
+| `mms2`, `mms3`, `mmsfine`, `residual_detail`, `residual_kw` (get the guard through an imported script) | identical |
+| `second_high_r` | run with the guard; its print changed (below); every other line as before |
+| `spec`, `compare`, `roundwake` | **not replayed** with the guard (hours each). They are in `long_jobs.txt`, so CI does not replay them either |
+
+`second_high_r` also stops printing the residual and step of the r = 0.85 solves, which leave by the laminar threshold and
+are not solutions: unsettled values are one machine's.
 
 **What it touches.** No hash in any log tag changes (tags name `b1d_free.py`, the constants and the second code), so no
 log, saved solve, scored-run guard or published record changes; `tools/b1d_run_rows.py` does not install the guard, and
 the published runs stand as recorded. The alternative, widening `singular()` in `b1d_free.py` itself, would change its
 sha256: every free-shear log's first line, the adapter's source check and the tie to the published records; it would also
 not prevent the segfault. Not recommended.
+
+**The scripts that install it** (directly or by importing one that does): `offrow`, `positivity`, `residual`,
+`rowlimit`, `exact`, `serr`, `mms`, `mms_limiters`, `mms2`, `mms3`, `mmsfine`, `residual_detail`, `residual_kw`,
+`second_high_r`. The log tag does not name it. The logs are identical with and without it wherever SuperLU did not abort
+or crash. `spec`, `compare` and `roundwake` install it too and have not been replayed with it, so that is not shown for
+their logs.
 
 **Rule for later free-shear scored runs (C5):** the reservation names the guard, the runner installs it for every model
 alike, and each record carries the guard's sha256 and the number of times each step fired. It is not added to a run

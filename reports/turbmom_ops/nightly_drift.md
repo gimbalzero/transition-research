@@ -418,3 +418,10 @@ state is within the limit (the row's largest is 2.4e-10).
 `x86v4-skylakex`: "failed to factorize matrix". Not a rounding difference in a printed number: a matrix with a column that
 has no pivot puts SuperLU into memory-dependent behaviour. Cause, evidence and the proposed guard:
 `b1d/splu_breakdown.md`. A class log cannot help, and a rerun is not a repair.
+
+### B1D curved channels, SST on grids of 800 and finer (class reference from the runner, coordinator approval, 2026-12-23)
+`turbmom_b1d_solver_curved.x86v3-haswell.log` is the output of GitHub's own AVX2 runner (AMD EPYC 7763, CI run
+51263130921, artifact `replay-diffs-pool6`); a replay on the emulated AVX2 class (Intel Xeon) agrees with it line for
+line, 234 of 234. Against the committed log three lines differ, all SST, start 1: at Re_b 26798.8, R 3.5 (two walls) the
+1600 and 3200 solves fail on AVX-512 and settle here; at Re_b 30000, R 5 the 800 value is 0.00573456 against 0.00573155
+and the line gains "finer grid moved more than the limit". The accepted pairs (200, 400) are the same on both.
