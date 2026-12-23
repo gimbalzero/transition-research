@@ -123,3 +123,6 @@ Its dated addition on W3 (aa50981b, 17:58 UTC; original text restored above it) 
 
 **Second examiner's report in:** Ferris, 89ef1d45, 20:57 UTC. Both searched for the reserved numbers: none. Both are stored in `exam_report/`, side by side in `exam_result.md`. The lists were applied; the key was still closed when this was committed.
 
+**Key opened by the coordinator** (21:00 UTC), after c02e38f5. Card 3 was version 1 as it stands, card 8 the driving-eddy form; both were judged as expected by both examiners, so all verdicts stand. Key and order match the logged hashes (the coordinator's check; both go to the coordinator's branch with `key_opened.md`).
+*Next, by the coordinator:* the deductible goes to prior art and a fresh judge; no reply round unless the judge's points need one. The five dead forms are in `bank.md` with the assumption that broke. Odile, Ferris, Henrik and Selma are done. **Round two rests here.**
+
