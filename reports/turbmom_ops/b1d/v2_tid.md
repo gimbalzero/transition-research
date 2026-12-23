@@ -113,15 +113,17 @@ The complete rule, six sets per case. Times, start shear numbers and Reynolds nu
 1. χ²/dof of the joint fit above 1.3;
 2. the joint set makes the stage-one misfit worse by more than 11.07 (95% for five constants; scaled as above). So rotation may only choose among sets that plain shear allows;
 3. the rms error at any one rate, **after the fitted Reynolds-number trend is taken out**, above 0.043, twice the scatter between papers;
-4. All five are refitted together. The constants not named must stay inside their stage-one 95% intervals; if one leaves, no single set fits.
+4. All five are refitted together. Of g1\*, g3\*, g4 and g5, those not named must stay inside their stage-one 95% intervals; if one leaves, no single set fits. g1 has no yardstick and is not bound by this line; rule 2 limits it with the others. If it leaves its interval, that is reported. *(This loosens the earlier rule, which bound g1 too; ruled before any real number of T-ROT.)*
+
+"Named" means the constants that count in stage one, with both forms of the trend. If no constant counts with both, stage two is not run. An open constant that does not count is bound by rule 4 like the others.
 
 - **It fits** only if none holds with the middle **and** with both ends of ε/k. If they disagree, the answer is "undecided", and the exception may not be used.
 - **It must also have fixed what was open:** the named constants' intervals in the joint fit must be narrower than the yardstick. If not, the exception has bought nothing and is not used.
 - If no single set fits: the coordinator's stop, the class-limit report. No constant is added.
 - **Beside it, as tests, never fitted:** HOM12 (b, c, d), HOM14, HOM27, for this set, SSG's linear part and LRR. A linear law can't feel HOM12's rotation at all (exact).
-- *Made-up check, with the final verdict* (`turbmom_v2_trot_madeup.log`): one law everywhere fits in 22 of 24 and is UNDECIDED in 2, with and without the trend. Different laws with and without rotation: "no single set" in 24 of 24.
-- *Both undecided cases come from g1.* It has no yardstick, so it is never named, and rule 4 always binds it. **Open for the judge.**
-- **Also open:** "named" is read as every constant stage one leaves open, not only those that count.
+- *Made-up check with the final verdict and the final ruling's changes C and D* (`turbmom_v2_trot_madeup.log`): one law everywhere fits in 24 of 24, with and without the trend. Different laws with and without rotation: "no single set" in 24 of 24. g1 left its stage-one interval in 6 of the 48 sets and is reported there.
+- *In that check,* where no constant counts the widest one stands in as "named"; the real runner stops instead.
+- **T-ROT is closed for now:** stage one ended in MISFIT (section 10). The code is kept ready, not run.
 
 ## 7. My predictions, written before either run
 | | Odds | Why |

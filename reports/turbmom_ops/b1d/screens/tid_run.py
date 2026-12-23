@@ -64,11 +64,13 @@ if __name__ == "__main__":
         show("quadratic slow term free", Problem(S, extra=True))
         print("\nT-ID OUTCOME: " + word)
     else:
-        named = one["named"]
+        named = [n for n in one["counts"] if n in two["counts"]]
+        if not named:
+            raise SystemExit("closed: no constant counts with both forms of the trend")
         read = {k: brethouwer(ROT, k) for k in ("mid", "low", "high")}
-        word, bad, (both, c, p) = stage_two(S, read, one, named)
+        word, bad, (both, c, p), notes = stage_two(S, read, one, named)
         for k, b in bad.items():
-            print(f"S k/eps {k}: " + ("; ".join(b) or "no failure"))
+            print(f"S k/eps {k}: " + ("; ".join(b) or "no failure") + (f" (reported: {notes[k]})" if notes[k] else ""))
         print("fitted trend " + " ".join(f"{v:+.3f}" for v in both.trend(p)) + f"; chi2/dof {c/both.dof:.2f}; constants {np.round(p, 3)}")
         for n, q in (("this set", p), ("published SSG, linear part", SSG), ("published LRR", LRR)):
             print(f"   tests, {n}: " + ", ".join(f"{k} {v:.3f}" for k, v in beside(q).items()))

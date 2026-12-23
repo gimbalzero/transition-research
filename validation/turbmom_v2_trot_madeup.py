@@ -1,4 +1,4 @@
-"""Made-up data for T-ROT (reports/turbmom_ops/b1d/v2_tid.md, section 6) with the gate's changes 8 to 10.
+"""Made-up data for T-ROT (reports/turbmom_ops/b1d/v2_tid.md, section 6) with the gate's changes 8 and 10 and the final ruling's C and D.
 From the rotating files only times and the ranges of S k/eps are used; no measured stress enters."""
 import os
 import sys
@@ -18,9 +18,9 @@ def two(job):
     plain, rot = [s for s in src if s.get("R", 0) == 0], [s for s in src if s.get("R", 0) != 0]
     read = {k: [dict(s, x=s["x"] * q["x"] / m["x"]) for s, q, m in zip(rot, files[k], files["mid"])] for k in files}
     one = outcome(Problem(plain))
-    named = one["named"] or [NAMES[max((1, 2, 3, 4), key=lambda i: (one["iv"][i, 1] - one["iv"][i, 0]) / GAP[i])]]   # the widest, where none is open
-    word, bad, _ = stage_two(plain, read, one, named)
-    return word, bad
+    named = one["counts"] or [NAMES[max((1, 2, 3, 4), key=lambda i: (one["iv"][i, 1] - one["iv"][i, 0]) / GAP[i])]]   # the widest, where none counts
+    word, bad, _, notes = stage_two(plain, read, one, named)
+    return word, bad, any(notes.values())
 
 
 if __name__ == "__main__":
@@ -33,7 +33,7 @@ if __name__ == "__main__":
     for i, (nm, *_) in enumerate(jobs):
         r = res[i * n:i * n + n]
         w = [q[0] for q in r]
-        print(f"   {nm:32s} " + ", ".join(f"{k} {w.count(k)}" for k in sorted(set(w))))
+        print(f"   {nm:32s} " + ", ".join(f"{k} {w.count(k)}" for k in sorted(set(w))) + f"; g1 outside its stage-one interval in {sum(q[2] for q in r)}")
         for k in ("mid", "low", "high"):
             first = [b for q in r for b in q[1][k]]
             print(f"      {k:4s}: no failure in {sum(not q[1][k] for q in r)}/{n}" + (f"; e.g. {first[0]}" if first else ""))

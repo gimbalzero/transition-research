@@ -407,15 +407,17 @@ def show(name, pb, o=None):
 
 
 def stage_two(plain, readings, one, named):
-    """T-ROT with the gate's changes 8 to 10. plain: stage-one sources; readings: rotating sources for S k/eps mid, low, high;
-    one: outcome() of stage one; named: the constants it left open."""
+    """T-ROT with the gate's changes 8 and 10 and the final ruling's C and D. plain: stage-one sources; readings: rotating sources for S k/eps mid, low, high;
+    one: outcome() of stage one; named: the constants that count in stage one with both forms of the trend.
+    Of g1s, g3s, g4, g5 those not named must stay inside their stage-one intervals. g1 is not bound; if it leaves, that is reported."""
     base = Problem(plain)
-    bad, first = {}, None
+    bad, first, notes = {}, None, {}
     for k, rot in readings.items():
         both = Problem(plain + rot)
         c, p, b = rotation_rule(base, both, one["cost"])
-        b += [f"{n} leaves its stage-one interval" for i, n in enumerate(NAMES) if n not in named and not one["iv"][i, 0] - 1e-3 <= p[i] <= one["iv"][i, 1] + 1e-3]
+        b += [f"{n} leaves its stage-one interval" for i, n in enumerate(NAMES) if i and n not in named and not one["iv"][i, 0] - 1e-3 <= p[i] <= one["iv"][i, 1] + 1e-3]
         bad[k] = b
+        notes[k] = "" if one["iv"][0, 0] - 1e-3 <= p[0] <= one["iv"][0, 1] + 1e-3 else "g1 leaves its stage-one interval"
         first = first or (both, c, p)
     fits = [not b for b in bad.values()]
     wide = []
@@ -423,7 +425,7 @@ def stage_two(plain, readings, one, named):
         iv = first[0].intervals((first[1], first[2]))[2]
         wide = [n for i, n in enumerate(NAMES) if n in named and iv[i, 1] - iv[i, 0] >= GAP[i]]
     word = "NO SINGLE SET FITS" if not any(fits) else "UNDECIDED" if not all(fits) else "FITS BUT DOES NOT FIX " + " ".join(wide) if wide else "ONE SET FITS"
-    return word, bad, first
+    return word, bad, first, notes
 
 
 def rotation_rule(plain, both, best_plain):
