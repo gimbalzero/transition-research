@@ -217,3 +217,5 @@ Two things reopen a refit, in the judge's words: "a judged derivation that names
 
 **State:** no refit of the linear stress-transport form is admissible, and no version 2 of another kind is ready. Two things reopen a refit: a judged derivation that names the broken assumption, or a new source of data. The test designed today is the only planned route to the first.
 
+**15:03 UTC: the test of fast shear is not run.** Its [author's answer](v2_fast_shear_plan.md): no outcome leads to a scored version (odds 2 to 3%, 30 to 60 machine-hours). The other route, a new source of shear data, is being searched, values unopened.
+**In parallel, by the owner's suggestion:** three searches for a local repair of version 1 ([rotation](../ideas/inventor_rotation_2026-12-23.md): none; [low Reynolds number and density](../ideas/inventor_low_re_density_2026-12-23.md): none; [unequal walls](../ideas/inventor_unequal_walls_2026-12-23.md): one form, at its own judge) and one session with ten foundations (`claude/v2-ten-ideas`).
