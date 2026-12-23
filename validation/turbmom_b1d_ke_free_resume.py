@@ -30,6 +30,8 @@ def child(out, index, altered, stop):
         if str(b).endswith(".npz"):
             saves[0] += 1
             if saves[0] == stop:
+                sys.stdout.flush()                          # os._exit drops what is still buffered
+                sys.stderr.flush()
                 os._exit(9)
 
     os.replace = replace

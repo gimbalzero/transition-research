@@ -79,11 +79,15 @@ class Dying(K.Checkpoint):
     def tick(self, s, it, Xh, Fh):
         super().tick(s, it, Xh, Fh)
         if self.die[0] == "tick" and (self.stage, it) == self.die[1:]:
+            sys.stdout.flush()                          # os._exit drops what is still buffered
+            sys.stderr.flush()
             os._exit(9)
 
     def boundary(self, s):
         super().boundary(s)
         if self.die[0] == "boundary" and self.stage == self.die[1]:
+            sys.stdout.flush()                          # os._exit drops what is still buffered
+            sys.stderr.flush()
             os._exit(9)
 
 

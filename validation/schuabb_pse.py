@@ -104,8 +104,8 @@ def run(f_khz):
             log.append(f"  {key:<16} peak N(p_w) = {Np:.2f} at {xp:.3f} m; N(energy) = {NE:.2f} at "
                        f"{xE:.3f} m; N from amplitude min = {Nmin:.2f}")
     d = res["full"]["peakN"] - REF[f_khz][0]
-    log.append(f"  Fig. 4: Rn=0.05 {REF[f_khz][0]}, Rn=0.5 {REF[f_khz][1]};  full - Rn0.05 = {d:+.2f}"
-               f"   [{time.time() - t0:.0f}s]")
+    log.append(f"  Fig. 4: Rn=0.05 {REF[f_khz][0]}, Rn=0.5 {REF[f_khz][1]};  full - Rn0.05 = {d:+.2f}")
+    print(f"{f_khz} kHz took {time.time() - t0:.0f} s", file=sys.stderr, flush=True)
     return f_khz, res, "\n".join(log)
 
 

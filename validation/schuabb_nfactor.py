@@ -50,7 +50,8 @@ for f_khz, (ref005, ref05) in REF.items():
     Np, xp = tr.peak
     print(f"{f_khz} kHz: start alpha {a0:.5f} at x={xs0}", flush=True)
     print(f"{f_khz} kHz: peak N = {Np:.2f} at x = {xp:.3f} m   (Fig.4 Rn=0.05: {ref005}, Rn=0.5: {ref05})"
-          f"  diff = {Np - ref005:+.2f}   [{time.time()-t0:.0f}s]", flush=True)
+          f"  diff = {Np - ref005:+.2f}", flush=True)
+    print(f"{f_khz} kHz took {time.time()-t0:.0f} s", file=sys.stderr, flush=True)
     out[f_khz] = dict(peakN=Np, x_peak=xp, ref_Rn005=ref005, ref_Rn05=ref05,
                       x=tr.x.tolist(), N=[None if np.isnan(v) else v for v in tr.N],
                       sigma=[None if np.isnan(v) else v for v in tr.sigma])
