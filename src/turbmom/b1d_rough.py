@@ -71,15 +71,16 @@ def shift(k_plus, law=fully_rough):
     return float(np.interp(dU, U, y)) if dU else 0.0
 
 
-def layer(grid, depth, tau_of_d, tau_w, nu, ks=0.0, ratio_of_d=None, law=fully_rough, form="origin"):
+def layer(grid, depth, tau_of_d, tau_w, nu, ks=0.0, ratio_of_d=None, law=fully_rough, form="origin", source=None):
     """(d, S, nu_t, span) at the nodes of one wall region, as b1d_v1.region_shear; ks in the units of depth.  span is the depth
     the nodes cover: integrals over the region take it in place of depth.
     form "origin" (D90 revision 2): the smooth length, and U = the wall's speed from the zero plane up to d = delta.
-    form "shift" (D90 revision 1): d + delta in the length and in the damping."""
+    form "shift" (D90 revision 1): d + delta in the length and in the damping.
+    source: added stress (manufactured solutions only), as in b1d_v1."""
     if form not in FORMS:
         raise ValueError(form)
     if not ks:
-        return *V.region_shear(grid, depth, tau_of_d, tau_w, nu, ratio_of_d), depth
+        return *V.region_shear(grid, depth, tau_of_d, tau_w, nu, ratio_of_d, source=source), depth
     ut = math.sqrt(max(abs(tau_w), 1e-300))
     delta = shift(ks * ut / nu, law) * nu / ut
     start, moved = (delta, 0.0) if form == "origin" else (0.0, delta)
@@ -88,7 +89,7 @@ def layer(grid, depth, tau_of_d, tau_w, nu, ks=0.0, ratio_of_d=None, law=fully_r
     tau = tau_of_d(d)
     ratio = 1.0 if ratio_of_d is None else ratio_of_d(d)
     l = V.length(d + moved, (d + moved) * ut / nu, np.abs(tau) / max(abs(tau_w), 1e-300), ratio)
-    S = V.shear(tau, nu, l * l)
+    S = V.shear(tau if source is None else tau + source(d), nu, l * l)
     return d, S, l * l * np.abs(S), span
 
 
@@ -101,23 +102,23 @@ def _pair(ks):
     return (float(ks[0]), float(ks[1])) if np.ndim(ks) else (float(ks), float(ks))
 
 
-def channel(case, n, law=fully_rough, form="origin"):
+def channel(case, n, law=fully_rough, form="origin", source=None):
     """both walls alike, u_tau = h = 1.  Bulk, centre-line and 0.2-0.3 band velocities."""
     nu = 1.0 / case["Re_tau"]
     g = V._one_wall(n, nu, 1.0)
-    d, S, nt, span = layer(g, 1.0, lambda y: 1 - y, 1.0, nu, case.get("ks", 0.0), law=law, form=form)
+    d, S, nt, span = layer(g, 1.0, lambda y: 1 - y, 1.0, nu, case.get("ks", 0.0), law=law, form=form, source=source)
     U = g.cumulative(S, span)                          # zero at the first node; np.interp keeps it there below
     y = np.linspace(0.2, 0.3, 2001)
     return {"Ub_plus": g.integral(S * (1 - d), span), "Uc_plus": g.integral(S, span),
             "Uband_plus": float(np.trapezoid(np.interp(y, d, U), y) / 0.1)}, float(nt.max() / nu)
 
 
-def pipe(case, n, start=1, tol=1e-8, law=fully_rough, form="origin"):
+def pipe(case, n, start=1, tol=1e-8, law=fully_rough, form="origin", source=None):
     nu = 2.0 / case["Re_b"]
     g = V._one_wall(n, nu, case.get("utau", 0.05))
 
     def profile(tw):
-        return layer(g, 1.0, lambda d: tw * (1 - d), tw, nu, case.get("ks", 0.0), lambda d: 1 - d, law, form)
+        return layer(g, 1.0, lambda d: tw * (1 - d), tw, nu, case.get("ks", 0.0), lambda d: 1 - d, law, form, source)
 
     def res(tw):
         d, S, _, span = profile(tw)
