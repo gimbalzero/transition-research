@@ -17,13 +17,13 @@ r=0.65 level 4 start 2
     relative difference 4.5e-05 (limit 1e-3)
 r=0.85 level 3 start 1
     first  turbulent: Newton step 7e-07, scaled residual 2e-11
-    second laminar (max eddy viscosity over length below the laminar limit): max residual 1e-01, Newton step 2e+00 (its stop 1e-6)
+    second laminar (max eddy viscosity over length below the laminar limit): not a solution; no residual or step printed
 r=0.85 level 3 start 2
     first  turbulent: Newton step 5e-07, scaled residual 6e-09
-    second laminar (max eddy viscosity over length below the laminar limit): max residual 1e-01, Newton step 3e+00 (its stop 1e-6)
+    second laminar (max eddy viscosity over length below the laminar limit): not a solution; no residual or step printed
 r=0.85 level 4 start 1
     first  turbulent: Newton step 8e-07, scaled residual 2e-09
-    second laminar (max eddy viscosity over length below the laminar limit): max residual 1e-01, Newton step 2e+00 (its stop 1e-6)
+    second laminar (max eddy viscosity over length below the laminar limit): not a solution; no residual or step printed
 r=0.85 level 4 start 2
     first  turbulent: Newton step 9e-07, scaled residual 5e-10
-    second laminar (max eddy viscosity over length below the laminar limit): max residual 1e-01, Newton step 3e+00 (its stop 1e-6)
+    second laminar (max eddy viscosity over length below the laminar limit): not a solution; no residual or step printed

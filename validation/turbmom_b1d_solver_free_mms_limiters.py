@@ -17,6 +17,8 @@ import sympy as sp
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
+from turbmom import b1d_splu_guard  # noqa: E402
+b1d_splu_guard.install(free)       # SuperLU's breakdowns are a singular matrix (judge/b1d_splu_guard_gate.md)
 sys.path.insert(0, str(ROOT / "tools"))
 from b1d_free_tag import tag  # noqa: E402
 

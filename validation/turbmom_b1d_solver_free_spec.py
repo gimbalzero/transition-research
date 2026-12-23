@@ -20,7 +20,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from b1d_free_tag import tag  # noqa: E402
+from turbmom import b1d_splu_guard  # noqa: E402
 
+b1d_splu_guard.install(free)       # SuperLU's breakdowns are a singular matrix (judge/b1d_splu_guard_gate.md)
 MADE = tag()          # the hashes of the files this process loaded; every cache entry carries them
 
 LIMIT = 2e-4                  # solver_verification_plan.md, the two plans reconciled

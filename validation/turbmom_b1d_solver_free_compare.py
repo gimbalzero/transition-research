@@ -18,9 +18,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from b1d_free_tag import tag  # noqa: E402
+from turbmom import b1d_splu_guard  # noqa: E402
 
 MADE = tag(second=True)          # the hashes of the files this process loaded; every cache entry carries them
 from turbmom import b1d_second_free as second  # noqa: E402
+b1d_splu_guard.install(free, second)       # SuperLU's breakdowns are a singular matrix (judge/b1d_splu_guard_gate.md)
 
 CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_compare.cache.json"
 SWEEP_R = (0.05, 0.15, 0.3, 0.45, 0.55, 0.65, 0.75, 0.85)   # both sides of each scored r

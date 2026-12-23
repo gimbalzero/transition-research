@@ -14,6 +14,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 from b1d_free_tag import tag  # noqa: E402
 from turbmom import b1d_free as free  # noqa: E402
 from turbmom import b1d_second_free as second  # noqa: E402
+from turbmom import b1d_splu_guard  # noqa: E402
+b1d_splu_guard.install(free, second)       # SuperLU's breakdowns are a singular matrix (judge/b1d_splu_guard_gate.md)
 
 MADE = tag(second=True)
 LIMIT = 60000
@@ -42,14 +44,18 @@ def one(job):
     second.march = orig
     pb, u = last["pb"], last["u"]
     edge = pb.edge_values(u, last["level"])
-    R = pb.residual(u, edge)
-    D = (-splu(pb.jacobian(u, edge).tocsc()).solve(R))[: pb.mesh.nn * pb.nv].reshape(pb.mesh.nn, pb.nv)
-    step = np.max(np.abs(D[:, : pb.nt]) / (pb.fields(u)[:, : pb.nt] + np.asarray(edge)))
     lines = [f"r={r:g} level {level} start {start}",
              f"    first  {run.status}: Newton step {accepted['newton_step']:.0e}, scaled residual "
              f"{accepted['scaled_residual']:.0e}",
-             f"    second {res['status']} ({res['why']}): max residual {np.max(np.abs(R)):.0e}, Newton step "
-             f"{step:.0e} (its stop 1e-6)"]
+             f"    second {res['status']} ({res['why']}): "]
+    # a march that left by the laminar threshold has not settled: its residual and step are one machine's values
+    if res["status"] == "turbulent":
+        R = pb.residual(u, edge)
+        D = (-splu(pb.jacobian(u, edge).tocsc()).solve(R))[: pb.mesh.nn * pb.nv].reshape(pb.mesh.nn, pb.nv)
+        step = np.max(np.abs(D[:, : pb.nt]) / (pb.fields(u)[:, : pb.nt] + np.asarray(edge)))
+        lines[-1] += f"max residual {np.max(np.abs(R)):.0e}, Newton step {step:.0e} (its stop 1e-6)"
+    else:
+        lines[-1] += "not a solution; no residual or step printed"
     if res["status"] == "turbulent" and run.status == "turbulent":
         lines.append(f"    relative difference {abs(res['S'] / run.value - 1):.1e} (limit 1e-3)")
     return "\n".join(lines)
