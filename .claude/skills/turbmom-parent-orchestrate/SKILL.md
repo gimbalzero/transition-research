@@ -14,6 +14,8 @@ independent reading or judging. For new ideas run an idea round (`turbmom-idea-r
 (`turbmom-quick-screen`) before giving it a session.
 
 ## Launch a helper
+- Introduce a colleague, don't issue an order: name, field, character, why the problem matters, whom to work with (`reports/turbmom_ops/roster.md`). Choose a field
+  that fits the problem, and for a hard one add a second colleague from a different field. Ask what they think, answer objections, and name them when you use their work.
 - `create_session` with `source_url`, `source_revision` (a pushed commit), `outcome_branch`, `permission_mode: auto` and
   the exact model ID (current Sonnet, or current Opus for a hard problem in layer 2). After its first turn, check `last_served_model`.
 - Put the whole task in the prompt: the goal and why it matters, the files that govern it, what is frozen, what is out of
