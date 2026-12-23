@@ -21,6 +21,7 @@ TOL = 1e-4
 TOL_CORRECTION = 1e-5
 LIMIT = 2e-4
 CHANGED = {"sa": ("CB1", 0.12), "kw": ("CLIM", 0.92), "sst": ("BE2", 0.09)}
+ROUNDOFF = 1e-7                      # printed floor of the largest values: 100 times under the tightest limit
 FLOWS = ("mixing_r03", "plane_jet", "round_jet", "plane_wake", "round_wake")
 
 
@@ -199,6 +200,12 @@ def correction(L, U, g, edge):
     return size, where, float(abs(after / before - 1) / LIMIT)
 
 
+def shown(value, where):
+    """a largest value and where it sits.  Below ROUNDOFF the place is rounding noise (it moves between processors), so
+    neither it nor the digits are printed.  Printing only: the limits and the counts above them are as before."""
+    return f"below {ROUNDOFF:.0e}" if value < ROUNDOFF else f"{value:.1e} {where}"
+
+
 def one(job):
     flow, model, mult = job
     if flow not in ("mixing_r03", "round_wake"):
@@ -235,9 +242,9 @@ def one(job):
     if not count[0]:
         return head + ", nothing to evaluate", True
     good = not any(above)
-    return (head + f"; above the limit: (1) {above[0]}, (2) {above[1]}, (3) {above[2]}\n"
-                   f"    (1) max {worst[1][0]:.1e} {worst[1][1]}\n    (2) max {worst[2][0]:.1e} {worst[2][1]}\n"
-                   f"    (3) max {worst[3][0]:.1e} {worst[3][1]}\n    S moved by at most {worst[4][0]:.1e} of the limit"), good
+    maxima = "".join(f"    ({k}) max {shown(*worst[k])}\n" for k in (1, 2, 3))
+    return (head + f"; above the limit: (1) {above[0]}, (2) {above[1]}, (3) {above[2]}\n" + maxima +
+            f"    S moved by at most {worst[4][0]:.1e} of the limit"), good
 
 
 def main(models):

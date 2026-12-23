@@ -1,102 +1,102 @@
 B1D free shear, residual and correction of accepted solves; (1), (2) <= 0.0001, (3) <= 1e-05 [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
 mixing_r03  sa  start x1 : run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 2.4e-29 F at node 1600/3200 (eta +0), finer grid
-    (2) max 0.0e+00 f at node 1/400 (eta -0.597), level 0
-    (3) max 5.8e-12 nt at node 481/1600 grid 1600, grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 3.8e-11 of the limit
 mixing_r03  sa  start x10: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 4.9e-29 F at node 1600/3200 (eta +0), finer grid
-    (2) max 0.0e+00 f at node 1/400 (eta -0.597), level 0
-    (3) max 1.1e-11 nt at node 962/3200 grid 3200, finer grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 4.4e-11 of the limit
 mixing_r03  sst start x1 : run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 2.5e-26 F at node 1600/3200 (eta +0), finer grid
-    (2) max 0.0e+00 f at node 1/400 (eta -0.597), level 0
-    (3) max 1.2e-11 k at node 521/1600 grid 1600, grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 2.4e-11 of the limit
 mixing_r03  sst start x10: run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 4.7e-26 F at node 1600/3200 (eta +0), finer grid
-    (2) max 0.0e+00 f at node 1/400 (eta -0.597), level 0
-    (3) max 9.8e-12 k at node 521/1600 grid 1600, tolerance / 10
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 1.9e-11 of the limit
 plane_jet   sa  start x1  CB1=0.12: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 2.1e-09 f at node 399/400 (eta +0.943), ambient 1
-    (2) max 2.8e-38 f at node 3199/3200 (eta +0.945), finer grid
-    (3) max 4.5e-12 nt at node 1230/3200 grid 3200, finer grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 6.7e-12 of the limit
 plane_jet   sa  start x10 CB1=0.12: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 1.3e-09 f at node 799/800 (eta +1.89), domain x2
-    (2) max 1.3e-37 f at node 3199/3200 (eta +0.945), finer grid
-    (3) max 1.3e-12 nt at node 615/1600 grid 1600, tolerance / 10
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 6.7e-12 of the limit
 plane_jet   sst start x1  BE2=0.09: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 3.1e-09 f at node 799/800 (eta +0.737), tolerance / 10
-    (2) max 1.7e-36 f at node 3199/3200 (eta +0.738), finer grid
-    (3) max 5.1e-12 k at node 1089/3200 grid 3200, finer grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 7.8e-12 of the limit
 plane_jet   sst start x10 BE2=0.09: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 1.7e-08 f at node 1599/1600 (eta +0.742), finer grid
-    (2) max 4.6e-36 f at node 3199/3200 (eta +0.742), finer grid
-    (3) max 6.1e-12 k at node 1083/3200 grid 3200, finer grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 6.7e-12 of the limit
 round_jet   sa  start x1  CB1=0.12: run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
     (1) max 2.0e-06 f at node 399/400 (eta +1.7), level 0
-    (2) max 1.6e-31 f at node 399/400 (eta +1.7), level 0
-    (3) max 2.5e-12 nt at node 659/1600 grid 1600, grid
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 1.3e-11 of the limit
 round_jet   sa  start x10 CB1=0.12: run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 9.8e-09 f at node 399/400 (eta +1.7), level 0
-    (2) max 7.3e-35 f at node 399/400 (eta +1.7), level 0
-    (3) max 1.4e-12 nt at node 659/1600 grid 1600, tolerance / 10
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 7.8e-12 of the limit
 round_jet   sst start x1  BE2=0.09: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 1.2e-08 f at node 399/400 (eta +0.599), level 0
-    (2) max 3.2e-37 f at node 1599/1600 (eta +0.872), finer grid
-    (3) max 2.9e-12 k at node 546/1600 grid 1600, finer grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 7.8e-12 of the limit
 round_jet   sst start x10 BE2=0.09: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 4.9e-09 f at node 1599/1600 (eta +0.872), finer grid
-    (2) max 2.7e-36 f at node 3199/3200 (eta +0.873), finer grid
-    (3) max 2.5e-12 k at node 1090/3200 grid 3200, finer grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 2.8e-12 of the limit
 plane_wake  sa  start x1  CB1=0.12: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 0.0e+00 f at node 0/400 (eta +0), level 0
-    (2) max 0.0e+00 f at node 0/400 (eta +0), level 0
-    (3) max 8.2e-13 nt at node 1162/3200 grid 3200, finer grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 1.6e-11 of the limit
 plane_wake  sa  start x10 CB1=0.12: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 0.0e+00 f at node 0/400 (eta +0), level 0
-    (2) max 0.0e+00 f at node 0/400 (eta +0), level 0
-    (3) max 1.1e-12 nt at node 1162/3200 grid 3200, finer grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 8.9e-12 of the limit
 plane_wake  sst start x1  BE2=0.09: run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 7.1e-14 f at node 596/800 (eta +3.39), grid
-    (2) max 4.2e-42 f at node 596/800 (eta +3.39), grid
-    (3) max 3.8e-12 k at node 1083/3200 grid 3200, finer grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 2.2e-11 of the limit
 plane_wake  sst start x10 BE2=0.09: run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 1.8e-12 f at node 565/800 (eta +3.21), grid
-    (2) max 3.7e-41 f at node 565/800 (eta +3.21), grid
-    (3) max 7.8e-13 k at node 543/1600 grid 1600, finer grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 8.9e-12 of the limit
 round_wake  sa  start x1 : run turbulent; 11 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 7.3e-14 f at node 5102/6400 (eta +4.41), grid
-    (2) max 1.5e-38 f at node 2701/6400 (eta +2.34), grid
-    (3) max 1.8e-09 nt at node 2315/6400 grid 6400, grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 2.4e-07 of the limit
 round_wake  sa  start x10: run turbulent; 11 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 9.8e-16 nt at node 6400/6400 (eta +5.54), grid
-    (2) max 0.0e+00 f at node 0/400 (eta +0), level 0
-    (3) max 1.8e-09 nt at node 2315/6400 grid 6400, grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 2.4e-07 of the limit
 round_wake  sst start x1 : run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 0.0e+00 f at node 0/400 (eta +0), level 0
-    (2) max 0.0e+00 f at node 0/400 (eta +0), level 0
-    (3) max 2.0e-12 k at node 1079/3200 grid 3200, finer grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 1.6e-11 of the limit
 round_wake  sst start x10: run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
-    (1) max 0.0e+00 f at node 0/400 (eta +0), level 0
-    (2) max 0.0e+00 f at node 0/400 (eta +0), level 0
-    (3) max 1.2e-12 k at node 536/1600 grid 1600, grid
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
     S moved by at most 1.0e-11 of the limit
 all accepted solves solved

@@ -59,4 +59,9 @@ NOT CHECKED: ... (and why)
 ```
 State only what you verified. Do not soften a dissent because the judge is usually right, and do not invent one to
 look useful: `CONCUR` after an honest attempt is a valid and useful result.
+
+## Scratch files and processes
+The scratch folder is shared with other running work. Make your own directory there first (`mktemp -d <scratch>/<role>.XXXXXX`), keep every file, worktree and
+output inside it, and at the end remove that directory and nothing else. Never delete by pattern outside it. Stop only processes you started, by process id, never
+with `pkill -f`. If something of others may have been touched, say so in the report.
 '''
