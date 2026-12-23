@@ -442,10 +442,13 @@ Replayed with `NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR" OPENBLAS_
 **`turbmom_b1d_ke_status`: not rounding only; no class log.** The emulated replay equals the runner's output line for
 line. Every status, value, grid pair, finer value and label is the committed one; the held-row corrections differ in
 their rounding (all 1e-8 or less). The difference: on AVX-512 the case `sink_hi`, start 1, lists "ambient step 0 failed
-to iterate at 200 intervals" (under each of its two quantities), on AVX2 it does not. Cause: the first solve on 200
-intervals goes march, Newton, fallback march. On both classes the march arrives and the Newton iteration with the
-residual condition gives up after 48 steps; the fallback march from the same state converges on AVX2 (largest residual
-4e-13) and runs away on AVX-512 (4e228). It is the path that fails, and which way it goes depends on rounding. Here no
+to iterate at 200 intervals" (under each of its two quantities), on AVX2 it does not. Cause (corrected on the
+judge's word and checked): the first solve on 200 intervals goes march, Newton, fallback march. On both classes the
+march arrives and the Newton iteration with the residual condition gives up after 48 steps. In the fallback the coupled
+march gets to the state on both classes. On AVX2 it passes its change test after 55 steps (scaled residual 5.5e-12). On
+AVX-512 the change of `eps` in the free stream stays at rounding's mercy (last relative change 3, scaled residual 3.6e-5,
+u and k settled to 2e-15 and 1e-5), so it is refused after 1500 steps; the split march then tried from the same fields is
+the one that runs away. It is the path that fails, and which way it goes depends on rounding. Here no
 status moves: the accepted pairs are at 400/800 and 800/1600 on both. In general a status could: a failed solve removes
 the pairs that use its grid, so on a row whose first agreeing pair used it the value would come from a finer pair, or the
 row would end "unconverged". The published k-epsilon run (`b1d/ke_run1`, 99 records, AVX-512) has no unconverged start,

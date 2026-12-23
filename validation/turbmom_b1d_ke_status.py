@@ -5,6 +5,7 @@ values and doubled domain, finer grids to 3200, the held-row correction).  Statu
 Each case is saved as it finishes (--ckpt DIR, default out/b1d_ke_status), so an interrupted run repeats nothing.
 """
 import json
+import os
 import signal
 import sys
 import time
@@ -15,6 +16,7 @@ import numpy as np
 
 from turbmom_b1d_ke_common import CASES, ROOT, WALL, not_a_row, tag
 from turbmom_b1d_solver_common import check_row, start_state, state_of
+from verify_logs import machine_class
 from turbmom import b1d_ke  # noqa: F401  registers model "ke"
 from turbmom import b1d
 
@@ -30,9 +32,12 @@ SECONDS = 600                     # per case; one that does not finish is printe
 
 
 def job(name):
-    saved = CKPT / f"{name}.json"
-    key = tag() + json.dumps(CASES[name], sort_keys=True)
-    if saved.exists():
+    # which solve converges can depend on the processor class, so a checkpoint serves its own class only; a replay
+    # (UNIFY_FRESH=1) solves everything anew
+    kind = machine_class() or "unknown"
+    saved = CKPT / f"{name}.{kind}.json"
+    key = tag() + kind + json.dumps(CASES[name], sort_keys=True)
+    if saved.exists() and os.environ.get("UNIFY_FRESH") != "1":
         got = json.loads(saved.read_text())
         if got["tag"] == key:
             return got
