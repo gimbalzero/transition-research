@@ -63,6 +63,8 @@ The steady state leaves a gap; the *approach* to it may close it.
 | rolls | no source for them found ([gate](../judge/v2_rolls_gate.md)) |
 
 ## C. Eddy directions, changed scrambling term
+*Coordinator, 2026-12-23, after [P1's audit](../judge/v2_p1_audit.md):* **closed as stated here.** Scrambling by mean rotation moves the contraction away from the data at every strength tried; "one rate can't mend both" is not a finding.
+
 1. *Rests on:* mean rotation scrambles eddies' velocities even when stress and directions are aligned. *Must survive:* P1's L8 **and** L2.
 2. *Constants:* P1's four, set by decay and plain shear. **The new term's size: nothing on the list can fix it.** Without rotation it vanishes or can't be told from the present term.
 3. *Form:* homogeneous turbulence only. **No wall layer, so it can't run any wall row today.**
