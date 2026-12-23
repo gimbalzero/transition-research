@@ -1,6 +1,6 @@
 # Which assumption broke in T-ID? What is proven, what is not, and how to tell
 
-**Status:** paper, 2026-12-23. **[Judged](../judge/v2_broken_assumption.md) at d1032a5b: SOUND WITH LIMITS;** the corrections are in the text. **Test 1 is rewritten and must pass its rehearsal and a new gate;** Test 2 is a reading, after Test 1's text; Test 4 is a record; Tests 3 and 5 are dropped. No test below is run. Algebra and linear theory: `validation/turbmom_v2_broken_assumption.py` / `.log`. T-ID's MISFIT ([page](v2_tid.md), section 10) is upheld with limits.
+**Status:** paper, 2026-12-23. **[Judged](../judge/v2_broken_assumption.md) at d1032a5b: SOUND WITH LIMITS;** the corrections are in the text. **Test 1 is rewritten; its second rehearsal is accepted, with limits; it waits for a new gate;** Test 2 is a reading, after Test 1's text; Test 4 is a record; Tests 3 and 5 are dropped. No test below is run. Algebra and linear theory: `validation/turbmom_v2_broken_assumption.py` / `.log`. T-ID's MISFIT ([page](v2_tid.md), section 10) is upheld with limits.
 Axes 1 stream, 2 gradient, 3 span; x = ε/(S k); time in S t.
 
 ## Answer
@@ -122,6 +122,23 @@ L is measured the same way in both papers, from the exact b equation: L = 2 db/d
 - **If it isn't met, this test can't decide,** and that is the report. The rule may be changed once after the rehearsal, not more.
 - **First rehearsal: NOT ACCEPTED** ([output](screens/swap_rehearsal_first.txt)). Rapid fault named in 93% (HOM25-like) and 83% (Brethouwer-like); wrong names at most 2% in the other worlds, **but 25% and 28% where the papers differ.** One paper's own drift can look like a fault of either lump.
 - **The one change:** agreement of both papers, above. The second rehearsal uses new random numbers and 140 sets per world; the acceptance line is the same, now for the common name.
+- **Second rehearsal: ACCEPTED** (`turbmom_v2_swap_rehearsal.log`). Both papers give the name:
+
+| World | rapid | lump | not decided (of 140) | Wrong name |
+|---|---|---|---|---|
+| none | 0 | 0 | 140 | 0 |
+| **rapid** | **112 (80%)** | 0 | 28 | 0 |
+| lump, fast runs only | 0 | 0 | 140 | 0 |
+| lump, all runs | 0 | 0 | 140 | 0 |
+| papers differ | 1 | 3 | 136 | 2.9% |
+
+- **What a pass doesn't cover:**
+  1. *The test can name the rapid part or nothing.* It named a lump fault in 0 of 280 sets: faults of that size stay under the floor in fast runs. So "not decided" doesn't clear the rapid part's rivals, and says little.
+  2. *2.9% is 4 of 140 sets;* the true rate could be about 7%.
+  3. *It rests on the two papers' own drifts being independent.* For one paper alone the wrong-name rate is still 21 and 31%. If both papers share a cause that no source carries (both start from isotropic, low-Re_λ fields in a box), agreement protects less. Not rehearsed.
+  4. *"Rapid" would mean this set's rapid part in these two fast papers.* T-ID's constants are a compromise between slow and fast runs, so it can also mean that the compromise is bad there, not that every constant set is.
+  5. The rapid fault rehearsed is E2's full drift, in the fast runs only. Smaller ones are not covered.
+- *SSG's part and LRR name "rapid" far more often than they should in the worlds without a rapid fault,* which is why they have no vote.
 
 ### Test 2: does the rapid part drift within a run? A reading, after Test 1's text is committed
     X = (φ_11 - φ_22)/(2 b_12) = g5 + g1* (b_11 - b_22),      Y = -1.5 φ_33/b_12 = g4 - 3 g1* b_33      (φ: rapid part over S k)
