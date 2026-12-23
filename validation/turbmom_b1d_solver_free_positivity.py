@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from b1d_free_tag import tag  # noqa: E402
 from turbmom import b1d_splu_guard  # noqa: E402
 
-b1d_splu_guard.install(free)       # proposed: SuperLU's breakdowns are a singular matrix
+b1d_splu_guard.install(free)       # SuperLU's breakdowns are a singular matrix (judge/b1d_splu_guard_gate.md)
 MADE = tag()
 CHANGED = {"sa": ("CB1", 0.12), "kw": ("CLIM", 0.92), "sst": ("BE2", 0.09)}
 FLOWS = ("mixing_r03", "plane_jet", "round_jet", "plane_wake")          # round wake left out: it is a row unchanged

@@ -21,6 +21,8 @@ import turbmom_b1d_solver_free_mms_limiters as B  # noqa: E402
 import turbmom_b1d_solver_free_mms2 as C  # noqa: E402
 from b1d_free_tag import tag  # noqa: E402
 from turbmom import b1d_free as free  # noqa: E402
+from turbmom import b1d_splu_guard  # noqa: E402
+b1d_splu_guard.install(free)       # SuperLU's breakdowns are a singular matrix (judge/b1d_splu_guard_gate.md)
 
 B.volume_average = bind(B.volume_average, sub=4096)
 NS = [2 * int(round(200 * 2 ** (k / 6))) for k in range(19)]

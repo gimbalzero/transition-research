@@ -1,6 +1,7 @@
 """SuperLU's two breakdowns on the free-shear solves, reported as the singular matrix the frozen solvers already handle.
 
-PROPOSED, not yet ruled on by the judge (reports/turbmom_ops/b1d/splu_breakdown.md).
+Ruled on: reports/turbmom_ops/judge/b1d_splu_guard_gate.md (go with conditions); reports/turbmom_ops/b1d/splu_breakdown.md.
+It does not remove every segfault: a pivot that vanishes during elimination still reaches SuperLU.
 
 A column with no pivot (every entry zero or NaN) makes SuperLU record "singular" and factorize on with a broken
 structure: it then raises "Factor is exactly singular", or "failed to factorize matrix" (its guard before a triangular
@@ -8,7 +9,8 @@ solve), or segfaults, depending on what lies in memory.  `guard(splu)`:
   - does not hand such a matrix to SuperLU (raised as singular);
   - turns "failed to factorize matrix" from any other matrix into the same.
 Every other exception (memory, disk, unknown) goes through unchanged, and a solve that returns is SuperLU's own.
-b1d.py and b1d_free.py are not edited: `install(module)` replaces the module's `splu`, as b1d_rc does for b1d."""
+b1d.py and b1d_free.py are not edited: `install(module)` replaces the module's `splu`, as b1d_rc does for b1d
+(that one refuses every non-finite entry; this one hands infinities over, on which SuperLU returns)."""
 import numpy as np
 
 BREAKDOWN = "failed to factorize matrix"

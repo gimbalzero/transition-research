@@ -393,7 +393,9 @@ earlier runs from the same source files on 2026-12-22 (same machine class), 35 o
 of the plane-jet k-omega case that had crashed agree exactly with each other. Counted by script, no value displayed.
 
 **Later (2026-12-23):** a matrix with a column that has no pivot reproduces both the abort and segfaults in SuperLU,
-and the solves do produce such matrices: `splu_breakdown.md` (proposed guard, not yet ruled on).
+and the solves do produce such matrices: `splu_breakdown.md` (guard ruled go with conditions,
+`judge/b1d_splu_guard_gate.md`; C5 there binds any later scored run).
+GUARDSENTENCE
 
 ## 12. Full replays at `6b64fb3e` (2026-12-22/23)
 

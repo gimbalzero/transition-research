@@ -1,6 +1,7 @@
 # SuperLU's "failed to factorize matrix" in the free-shear solves: cause and a proposed guard
 
-**Status: proposed, not accepted. The judge rules before it is merged.** No frozen solver file is edited.
+**Status: ruled GO WITH CONDITIONS** ([`judge/b1d_splu_guard_gate.md`](../judge/b1d_splu_guard_gate.md)). No frozen solver
+file is edited.
 
 ## What happened
 
@@ -11,8 +12,8 @@ same script runs through.
 
 ## Cause (scipy 1.18.1 source, `_dsolve/SuperLU/SRC`)
 
-- The message is SCIPY_FIX's guard `if (nsupr < segsze)` before `dtrsv` (`dpanel_bmod.c` 225 and 410, the same in
-  `dsnode_bmod.c`): the factor's structure is inconsistent. It is not a memory-allocation message (those say Malloc or
+- The message is SCIPY_FIX's guard `if (nsupr < segsze)` before `dtrsv` (`dpanel_bmod.c` 228 and 413,
+  `dsnode_bmod.c` 110): the factor's structure is inconsistent. It is not a memory-allocation message (those say Malloc or
   SUPERLU_MALLOC).
 - How it gets there: `dpivotL` finds no pivot in a column (all zero, or all NaN since no NaN compares greater than 0),
   returns "singular" and, with SCIPY_FIX, takes `diagind` as the pivot row if the column has no rows left. `dgstrf` only
@@ -28,6 +29,12 @@ same script runs through.
 - The three segfaults of the replays of 2026-12-23 (page section 11; all in `dcolumn_bmod`) fit the same path. Not
   shown: their matrices were not captured.
 
+The matrices come from Newton attempts that have run away (|f| of 1e58 to 1e118 in the plane jet, limiter 0.8, and both
+round-jet cases); the differenced Jacobian then has columns that are zero or NaN. The attempt is dropped and the state
+restored, as for any singular matrix. The guard does not remove every segfault: a pivot that vanishes during elimination
+still reaches SuperLU. A segfault stays a machine fault and is never a status. (The runaway finding is the judge's;
+broken factorizations also make BLAS print "On entry to DTRSV/DGEMV" on stdout, which could enter a log.)
+
 ## The same message check elsewhere
 
 Only "singular" is accepted in: `b1d_free.py` (`singular`), `b1d.py` (`numerical_failure`), `b1d_second_free.py`,
@@ -36,19 +43,24 @@ Only "singular" is accepted in: `b1d_free.py` (`singular`), `b1d.py` (`numerical
 handling at all: `b1d_rsm.py`, `b1d_ssglrr.py`, `b1d_ssglrr_second.py`, `b1d_second.py`. Only the free-shear solves are
 changed here.
 
-## Proposal: `b1d_splu_guard.py`, installed by the free-shear scripts
+## The guard: `b1d_splu_guard.py`, installed by the free-shear scripts
 
-As `b1d_rc.guarded_splu` does for `b1d.py`: the module's `splu` is wrapped; no solver file is edited.
+Like `b1d_rc.guarded_splu` for `b1d.py`, the module's `splu` is wrapped and no solver file is edited. It differs on
+infinities: that guard refuses every non-finite entry; this one hands infinities over, on which SuperLU returns.
 1. A matrix with a column that has no entry both nonzero and not NaN is not handed to SuperLU; it is raised as singular.
 2. "failed to factorize matrix" from any other matrix is raised as singular (a pivot can also vanish by cancellation).
 3. Every other exception (MemoryError, disk, Malloc texts, unknown) goes through. Tests:
    `tests/test_turbmom_b1d_splu_guard.py`.
 
 **Bit-identity.** Step 2 is reached only after an exception. Step 1 replaces a call that could only raise or crash (no
-such matrix factorized in the trials; `dpivotL` sets info > 0, which scipy raises). A matrix with an infinite entry, or
-a NaN beside other entries, is handed over as before. So a run that did not raise is unchanged. Checked by replay here:
-residual and rowlimit identical; offrow and positivity (see below). **Not checked:** on the two runner CPUs; CI is that
-test.
+such matrix factorized in the trials, here or the judge's; `dpivotL` sets info > 0, which scipy raises). A matrix with an
+infinite entry, or a NaN beside other entries, is handed over as before. So a run that did not raise is unchanged.
+**Not checked:** on the two runner CPUs; CI is that test, and an `offrow` log that differs there goes back to the judge
+(no class log for it).
+
+**Replays with the guard installed** (`tools/verify_logs.py`, development container, AVX-512):
+
+REPLAYS
 
 **What it touches.** No hash in any log tag changes (tags name `b1d_free.py`, the constants and the second code), so no
 log, saved solve, scored-run guard or published record changes; `tools/b1d_run_rows.py` does not install the guard, and
@@ -56,6 +68,7 @@ the published runs stand as recorded. The alternative, widening `singular()` in 
 sha256: every free-shear log's first line, the adapter's source check and the tie to the published records; it would also
 not prevent the segfault. Not recommended.
 
-**For the judge:** (a) may a matrix with a dead column be refused before SuperLU, and the abort be read as singular, in
-the free-shear verification scripts; (b) is a wrapper installed from outside an acceptable way to do it beside frozen
-files; (c) whether a later scored run of any free-shear flow must install it (the published ones did not raise).
+**Rule for later free-shear scored runs (C5):** the reservation names the guard, the runner installs it for every model
+alike, and each record carries the guard's sha256 and the number of times each step fired. It is not added to a run
+already started, and no published part is repeated because of it. The wall solvers are not covered; a wall guard needs
+its own gate.

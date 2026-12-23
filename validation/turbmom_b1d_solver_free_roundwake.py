@@ -25,7 +25,7 @@ from turbmom import b1d_splu_guard  # noqa: E402
 
 MADE = tag(second=True)          # the hashes of the files this process loaded; every cache entry carries them
 from turbmom import b1d_second_free as second  # noqa: E402
-b1d_splu_guard.install(free, second)       # proposed: SuperLU's breakdowns are a singular matrix
+b1d_splu_guard.install(free, second)       # SuperLU's breakdowns are a singular matrix (judge/b1d_splu_guard_gate.md)
 
 CACHE = ROOT / "validation" / "turbmom_b1d_solver_free_roundwake.cache.json"
 M = (0.0, 0.25, 0.5, 0.75, 0.9, 1.0)
