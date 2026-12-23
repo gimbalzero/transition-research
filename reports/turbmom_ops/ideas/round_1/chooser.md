@@ -158,3 +158,12 @@ AB2 and SM2 are not listed as separate entries with a reason to drop them: they 
 - SM2: A hidden oriented store shows as stress only when turned to the right angle. Folded into pick 6.
 - SM3: A throw stays reversible until its arrival is read, and net flux lies in the difference between upward and downward acceptance. Not picked because the source already has one (SM2, inside pick 6).
 - SM4: A parcel gives up the old note and takes the new one in a single act, with a step set by the eddy's speed and life. Not picked because the source already has one (SM2, inside pick 6).
+
+
+---
+
+*Asked afterwards for the common pull behind the looser count:*
+
+The common pull is that the stress at a point is not set by the local mean shear there, but by something the eddies bring with them from another place or an earlier moment (a lean, a tag, a spin, a count or a state).
+
+Hardly any seed put density variation and compressibility at the centre of its picture: no core among the 40 is built on it, and it appears only in side remarks.

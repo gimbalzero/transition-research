@@ -5,7 +5,7 @@ Everything a grower needs from the project is on this page or in the files named
 ## What you may open (nothing else in the repository)
 - This page; the seed file named in your prompt.
 - `reports/turbmom_ops/ideas/round_1/datapack.txt`: pipe, boundary layer, homogeneous shear without rotation, decay, round wake.
-- The data behind it: `data/superpipe_mckeon2004` (only the conditions printed in the data pack), `data/bl_dns`, `data/bl_zpg_sillero2013`, `data/wall_budget_dns/zpg`, `data/wall_budget_dns/zpg_sillero`,
+- The data behind it: `data/superpipe_mckeon2004` (**only the 12 conditions printed in the data pack**; the other surveys are kept for tests), `data/bl_dns`, `data/bl_zpg_sillero2013`, `data/wall_budget_dns/zpg`, `data/wall_budget_dns/zpg_sillero`,
   `data/homogeneous_shear_rogers_moin1987`, `data/homogeneous_shear_tavoularis_corrsin1981`, `data/homogeneous_shear_agard_hom21_hom22`, `data/agard_ar345_homogeneous/HOM24` and `HOM25`,
   `data/decay_exponent_review`, `data/round_wake_johansson2003`.
 - Smooth plane channel, **as a declared calibration flow**: `data/channel_dns`, `data/channel_dns_lm2015`, `data/channel_dns_bpo2014`, the `LM_Channel_1000_*` files of `data/wall_budget_dns/channel_lee_moser` (not the 5200 ones),

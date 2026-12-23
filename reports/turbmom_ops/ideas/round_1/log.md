@@ -11,7 +11,8 @@ matter, assumption breaker, invented from nothing, gaits with volcanology. Repor
 
 3. *Leaks in the reading list of the growers.* `requirements.md` (section on the negatives), `goal.md` and SPEC section 9 (known results of the reference models and of our own rule) all name old failures or errors. Growers get one page
    instead, `grower_packet.md`: the calibration list, the hard requirements, section 2 of the conditions page, and a list of files they may open.
-4. The chooser is a fresh agent on the first model; its count of shared seeds: 12 of 40 strictly, 23 of 40 loosely (measure of the design page: under half on the strict line, over half on the loose one).
+4. The chooser is a fresh agent on the first model; its count of shared seeds: 12 of 40 strictly, 23 of 40 loosely (measure of the design page: under half on the strict line, over half on the loose one). The strict number is the measure (coordinator).
+   *Common pull,* in the chooser's words: "the stress at a point is not set by the local mean shear there, but by something the eddies bring with them from another place or an earlier moment". *Hardly touched:* density variation and compressibility.
 
 **Growers.** Two groups of four. Second model for three seeds: *negative twin* (an unusual object: odd and even parts of the stress equations have to be worked out exactly), *lock or tumble* (solutions of the linear equations with pressure,
 frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow and eddies). First model for the other five.
@@ -19,6 +20,8 @@ frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow
 ## Slips
 - *Data pack:* two of the three boundary-layer tables pasted to the measurements seeder stopped at y+ 100. The missing rows were sent with its second-pass questions; its first report was written without them.
 - *Order:* the first five seeders started some minutes before the measurements seeder, which had to wait for its pack.
+- *All-round room, first card:* its grower used all 17 single-probe Superpipe profiles above R+ 3300; the packet allows the 12 of the data pack. The other five (Re_D 233970, 536930, 1346200, 4462200, 10314000) are scored conditions. Mean profiles only, compared inside the pipe
+  through a local fit; no friction figure. Sent back: the pipe numbers are to be redone with the 12. It also read about 175 lines of the row guard instead of 25 (flow names, no targets).
 
 ## Exposures
 - The assumption breaker read published papers on the rotating channel, the annulus and a channel with one rough wall, and quotes numbers from them. Those are families with scored rows. Nothing of ours was seen. Told in its second pass
