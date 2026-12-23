@@ -139,26 +139,43 @@ A law developed here has these as calibration rows: channel rows 0, 1, 2, 3, 4; 
 register: this run M = 12 (new); total M in the register = 20
 MISSED under EXACT rejects nothing by itself: confirm it by hand first (guide, Verdicts)
 
-row guard, proving ground: before plane Re_tau 5185.9: clear; nearest channel row 4, 24.1% off
+row guard, proving ground: before plane Re_tau 5185.9: CAN'T TELL YET: open_channel rows 17, 18, 19, 20, 21, 22 (Re_b unknown); annulus_axial row 28 (Re_b unknown)  (said once for these rows)
 row guard, proving ground: after plane Re_b 125107, Re_tau 5185.9: clear; nearest open_channel row 22, 15.5% off
-row guard, proving ground: before plane Re_tau 5185.9: clear; nearest channel row 4, 24.1% off
 row guard, proving ground: after plane Re_b 125086, Re_tau 5185.9: clear; nearest open_channel row 22, 15.5% off
-row guard, proving ground: before pipe Re_b 5300.12: clear; nearest pipe row 5, 68.8% off
-row guard, proving ground: after pipe Re_b 5155.74: clear; nearest pipe row 5, 69.7% off
-row guard, proving ground: before pipe Re_b 5300.12: clear; nearest pipe row 5, 68.8% off
-row guard, proving ground: after pipe Re_b 5155.61: clear; nearest pipe row 5, 69.7% off
-row guard, proving ground: before pipe Re_b 11700.2: clear; nearest pipe row 5, 31.2% off
-row guard, proving ground: after pipe Re_b 11745.3: clear; nearest pipe row 5, 30.9% off
-row guard, proving ground: before pipe Re_b 11700.2: clear; nearest pipe row 5, 31.2% off
-row guard, proving ground: after pipe Re_b 11744.7: clear; nearest pipe row 5, 30.9% off
-row guard, proving ground: before pipe Re_b 19000.2: clear; nearest pipe row 5, 11.8% off
-row guard, proving ground: after pipe Re_b 19148: clear; nearest pipe row 5, 12.6% off
-row guard, proving ground: before pipe Re_b 19000.2: clear; nearest pipe row 5, 11.8% off
-row guard, proving ground: after pipe Re_b 19146.5: clear; nearest pipe row 5, 12.6% off
-row guard, proving ground: before pipe Re_b 37700.2: clear; nearest pipe row 6, 14.3% off
-row guard, proving ground: after pipe Re_b 37919.5: clear; nearest pipe row 6, 13.8% off
-row guard, proving ground: before pipe Re_b 37700.2: clear; nearest pipe row 6, 14.3% off
-row guard, proving ground: after pipe Re_b 37915.7: clear; nearest pipe row 6, 13.8% off
+row guard, proving ground: before pipe (as such) Re_b 5300.12: clear; nearest pipe row 5, 68.8% off
+row guard, proving ground: before pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: pipe: Re_b was given as 5300.12 before the solve and came out as 5155.74: use expect=, not a guess
+row guard, proving ground: after pipe (as such) Re_b 5155.74: clear; nearest pipe row 5, 69.7% off
+row guard, proving ground: after pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: before pipe (as such) Re_b 5300.12: clear; nearest pipe row 5, 68.8% off
+row guard, proving ground: before pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: pipe: Re_b was given as 5300.12 before the solve and came out as 5155.61: use expect=, not a guess
+row guard, proving ground: after pipe (as such) Re_b 5155.61: clear; nearest pipe row 5, 69.7% off
+row guard, proving ground: after pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: before pipe (as such) Re_b 11700.2: clear; nearest pipe row 5, 31.2% off
+row guard, proving ground: before pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: after pipe (as such) Re_b 11745.3: clear; nearest pipe row 5, 30.9% off
+row guard, proving ground: after pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: before pipe (as such) Re_b 11700.2: clear; nearest pipe row 5, 31.2% off
+row guard, proving ground: before pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: after pipe (as such) Re_b 11744.7: clear; nearest pipe row 5, 30.9% off
+row guard, proving ground: after pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: before pipe (as such) Re_b 19000.2: clear; nearest pipe row 5, 11.8% off
+row guard, proving ground: before pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: after pipe (as such) Re_b 19148: clear; nearest pipe row 5, 12.6% off
+row guard, proving ground: after pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: before pipe (as such) Re_b 19000.2: clear; nearest pipe row 5, 11.8% off
+row guard, proving ground: before pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: after pipe (as such) Re_b 19146.5: clear; nearest pipe row 5, 12.6% off
+row guard, proving ground: after pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: before pipe (as such) Re_b 37700.2: clear; nearest pipe row 6, 14.3% off
+row guard, proving ground: before pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: after pipe (as such) Re_b 37919.5: clear; nearest pipe row 6, 13.8% off
+row guard, proving ground: after pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: before pipe (as such) Re_b 37700.2: clear; nearest pipe row 6, 14.3% off
+row guard, proving ground: before pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
+row guard, proving ground: after pipe (as such) Re_b 37915.7: clear; nearest pipe row 6, 13.8% off
+row guard, proving ground: after pipe: CAN'T TELL as a plane: give Re_tau and plane_Re_b, or say own_term=True
 row guard, proving ground: before sink K 0: clear; nearest sink_flow row 79, 100.0% off
 row guard, proving ground: after sink K 0: clear; nearest sink_flow row 79, 100.0% off
 row guard, proving ground: before sink K 0: clear; nearest sink_flow row 79, 100.0% off
@@ -171,7 +188,7 @@ row guard, proving ground: before sink K 0: clear; nearest sink_flow row 79, 100
 row guard, proving ground: after sink K 0: clear; nearest sink_flow row 79, 100.0% off
 row guard, proving ground: before sink K 0: clear; nearest sink_flow row 79, 100.0% off
 row guard, proving ground: after sink K 0: clear; nearest sink_flow row 79, 100.0% off
-row guard, proving ground: 16 solves compared, 0 of them without a result; declared twins met: none
+row guard, proving ground: 16 solves compared, 0 of them without a result; declared twins met: none; 8 NOT compared as a channel, own_term not said and numbers missing
 
 ====================================================================================================
 PROVING GROUND: k-epsilon eddy viscosity (blind to rotation)  (file ke_eddy_viscosity.py, 6ad8ed20d361, form c435539d036f)

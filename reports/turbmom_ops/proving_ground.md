@@ -49,7 +49,7 @@ def shear_rate(G, Om, s, c):                # same keys as the state
 ## Verdicts
 **MISSED** only for a theorem or a calibration line (a failure while marching in time only if a quarter of the step repeats it). **as expected / differs**: an expectation, not a theorem (finite values at zero stress or zero shear,
 a viscosity-free limit, no anisotropy from rotation alone); never a reason to drop a law. **finite (reported)**: at zero stress or zero shear the law gives a number; that is all it says. **not testable here**: the tool can't run it. **cannot tell**: not
-converged, two roots, the law failed, or a solve came near a row; numbers are then withheld. **reported**: a number without a line, or against a line at solver accuracy (never a miss). **WARNING**: rotation.
+converged, two roots, the law failed, or a solve came near a row; numbers are then withheld (a solve that ends on a bulk velocity no flow has reads "unconverged", since 2026-12-23: the row guard refuses such a number). **reported**: a number without a line, or against a line at solver accuracy (never a miss). **WARNING**: rotation.
 
 **The judge's wording** (second audit, Question 5):
 
