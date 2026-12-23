@@ -35,7 +35,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 962.**
+**M so far: 974.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -111,7 +111,7 @@ already been touched by some version of our code (SPEC section 9).
 | 40 | 12-23 | unequal walls: every wall limits the eddy (minimum over the walls, frictionless ones too), stress averaged over the eddy, two populations, a viscosity floor across the zero ([inventor](../ideas/inventor_unequal_walls_2026-12-23.md)) | Couette-Poiseuille and annulus, off the rows, all through the row guard; no flow data | change against version 1; consistency | the first goes to a judge; the others are dead on paper or move the annulus too little |
 | 35 | 12-23 | the judge's own solves of "every wall limits the eddy" and variants ([report](../judge/v2_every_wall_limits.md)) | Couette-Poiseuille, channel, Couette, open channel, off the rows; Cheng's table at two off-row Re | wall friction and angle of zero friction | failed. *Slip, reported by the judge:* one open-channel solve 0.52% from a row was repeated without the row guard, and some scans didn't go through it; no target was compared |
 | 22 | 12-23 | ten foundations, paper algebra only ([page](../ideas/v2_ten_ideas.md)) | homogeneous shear with and without rotation, mild curvature, plain layers, on paper; no flow data of rows | each idea's first condition, written before the check | none survives in the form tested ([judge](../judge/v2_ten_ideas.md)); the common reason not upheld |
-| 142 | 12-23 | ideas 11 to 20, on paper and with near-wall solves at given stress ([page](../ideas/v2_ten_ideas_b.md)) | homogeneous shear, channel and pipe calibration flows, off the rows | each idea's first condition, written before the check | by the author's own reading none survives; not judged. *Notes:* the brief said "no solve"; the coordinator accepts these, since they went through the row guard and read no target. Three off-row channel cases (Re_τ 181, 150, 138) came within 2% of a row in bulk Reynolds number and were dropped. The channel at 1000 is a row's twin: printed, set nothing |
+| 154 | 12-23 | ideas 11 to 20, on paper and with near-wall solves at given stress ([page](../ideas/v2_ten_ideas_b.md)) | homogeneous shear, channel and pipe calibration flows, off the rows | each idea's first condition, written before the check | by the author's own reading none survives; not judged. *Notes:* the brief said "no solve"; the coordinator accepts these, since they went through the row guard and read no target. Three off-row channel cases (Re_τ 181, 150, 138) came within 2% of a row in bulk Reynolds number and were dropped. The channels at 1000 and 547 are twins of rows: printed, set nothing |
 | 18 | 12-22 | paper estimates of what the zero plane does to the fully rough form ([page](../ideas/rough_zero_planes.md)): 15 for the pipes, partly at the rows' own R/k_s, and 3 for the channel; entered after the fact | rough pipe, rough channel; formulas, no solve | effect on λ and ΔU⁺ | up to about 5% in λ at R/k_s 15, 0.18 in ΔU⁺ |
 
 ## Owed before version 1

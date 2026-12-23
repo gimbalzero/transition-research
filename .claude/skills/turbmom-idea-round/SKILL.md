@@ -8,10 +8,10 @@ Design and reasons: `reports/turbmom_ops/idea_rounds.md`. **Whoever makes or gro
 that was asked for "ten ideas": it hands in cards, and an examiner tests them.
 
 ## Steps (each stage is committed before the next starts)
-1. **Seed.** One `turbmom-seeder` per source, all at once, in the background. Paste the brief below; the seeder can't read files. Split the sources between the two
+1. **Seed.** Any field counts, and inventing is wanted. Draw the wild fields with `shuf` from a committed list of at least 60, no redraw. One `turbmom-seeder` per source (ten, on the design page), all at once, in the background. Paste the brief below; the seeder can't read files. Split the sources between the two
    current models and record which had which, without model names in files. Store reports verbatim in `ideas/round_<n>/seeds/`.
-2. **Choose.** A fresh general agent gets the seeds only. It merges duplicates, reports how many seeds two sources share, and picks six for **difference, not
-   plausibility**: one per source where possible, one place for the strangest, one for the owner's choice if there is one. The rest go to `ideas/round_<n>/bank.md`.
+2. **Choose.** A fresh general agent gets the seeds only. It merges duplicates, reports how many seeds two sources share, and picks eight for **difference, not
+   plausibility**: at least one invented, one from the draw, one place for the strangest, one for the owner's choice if there is one. The rest go to `ideas/round_<n>/bank.md`.
 3. **Grow.** One `turbmom-grower` per seed. Send the questions they return to `turbmom-librarian`, and the answers back to the grower (same agent, continued). Then
    show every grower the other cards' cores; each may borrow one element. Store the final cards.
 4. **Controls.** You write two extra cards in the same form: a published model that works for rotating shear, and one that can't feel rotation. Same length, no names. Keep

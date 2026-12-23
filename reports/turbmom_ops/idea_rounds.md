@@ -29,24 +29,32 @@ Every idea is written in two parts. The **core** is the physical claim, in words
 **The librarian** reads the ledger and Results for the advocates and answers with facts ("measured: X at Y"), never with verdicts. So nobody repeats old
 work, and nobody is frightened off by it.
 
-### 1. Seeds: six sources, four seeds each
+### 1. Seeds: ten sources, four seeds each
+**Any field from anywhere counts, and inventing is wanted** (owner, 2026-12-23): new quantities, new mathematics, new methods. Nobody is limited to what people
+have done so far. The list below is a start, not a fence; later rounds change it.
+
 1. **Granular flow and dense suspensions:** grains that jam, cooperate over a distance, and remember the direction of contact.
 2. **Magnetised plasma:** turbulence that feeds a mean flow, which then tears it apart; thresholds; steps.
 3. **Discs, stars, oceans, atmosphere:** transport of angular momentum, which is our rotation and curvature problem at another size.
 4. **Polymers, liquid crystals, active matter:** a fluid that carries a direction as part of its state.
 5. **Measurements only:** no theory; it looks for regularities in calibration flows. No scored flow.
 6. **The assumption breaker:** lists what every turbulence model takes for granted, and removes one item at a time.
+7. **Invented from nothing:** a quantity, picture or piece of mathematics that has no name yet, defined clearly enough that someone else could compute it.
+8. **Invented method:** a new way to find or test a law. Its form is the procedure; its test is whether it recovers a known law where the answer is known.
+9. **Wild draw:** one field drawn by lot from a list of at least 60, as far apart as possible. No redraw, however odd. A lot has no habits; we do.
+10. **Wild pair:** two more drawn fields, used together.
 
 In reserve: ecology and epidemics, traffic and queues, glasses, control theory.
 
 - *Fields must not be costumes.* All agents share much the same training. So sources 1 to 4 each read at least two real papers of their field, cite them, and say what
-  that field **measures or carries** that we don't. Sources are split between the two models we use.
+  that field **measures or carries** that we don't. Sources are split between the two models we use. Sources 7 and 8 read nothing.
 - *The puzzles:* rotation calms one side of a channel and stirs the other; a curved wall does the same; momentum still mixes where the stress is zero; a thin inner
   cylinder isn't a flat wall; slow and dense or light flows leave the common law.
 - A seed: the core, the everyday picture, the quantity carried, where the analogy breaks. Half a page. Strange is welcome.
 
-### Choosing six to grow (a hidden kill, so it has rules)
-A fresh agent merges duplicates and picks for **difference, not plausibility:** one per source where possible, one place for the strangest, one for the owner if they name one.
+### Choosing eight to grow (a hidden kill, so it has rules)
+A fresh agent merges duplicates and picks for **difference, not plausibility:** at least one invented (7 or 8), one drawn (9 or 10), one place for the
+strangest, one for the owner if they name one.
 The others go to a bank, not to the ledger.
 
 ### 2. Growing
@@ -69,6 +77,7 @@ At most three alive go on, each to its own judge, then the usual path.
 ## Guards that stay
 - More ideas mean more lucky ones: the count M grows with every form, and is quoted with any later pass.
 - **No scored flow chooses an idea,** the rotating channel included: it is 12 of our rows. The injection rows stay closed.
+- A wild idea meets the same tests as any other, no more and no less.
 - An advocate has no vote. No constant or form comes from the sizes of our errors.
 
 ## Is it any better? Decided beforehand
@@ -81,4 +90,4 @@ At most three alive go on, each to its own judge, then the usual path.
 
 **Stop:** two rounds without a card that passes its judge. Then the owner gets the options: write up the benchmark with the standard models, change the calibration list, or buy data.
 
-**Size:** round one is 6 seeders, 1 chooser, 6 advocates, 1 librarian, 1 test writer, 1 examiner, up to 3 judges.
+**Size:** round one is 10 seeders, 1 chooser, 8 advocates, 1 librarian, 1 test writer, 1 examiner, up to 3 judges.
