@@ -1,0 +1,7 @@
+P1, fit of the IPRM's two constants on homogeneous shear without rotation; objective and data: ../p1_carrier.md, section 3
+   from 2.2, 8.5: rho 2.8636, kap 14.0294, objective 0.0989, residuals [-0.11  0.18 -0.17 -0.16], 5 steps, `xtol` termination condition is satisfied.
+   from 1, 2: rho 2.8636, kap 14.0293, objective 0.0989, residuals [-0.11  0.18 -0.17 -0.16], 7 steps, `xtol` termination condition is satisfied.
+   from 5, 20: rho 8.8400, kap 49.9984, objective 107.2326, residuals [-5.96  5.88  0.9  -6.02], 6 steps, `xtol` termination condition is satisfied.
+   curvature: singular values of the scaled residuals in ln rho, ln kap: 15.286, 2.903; right vectors [[0.98, -0.22], [-0.22, -0.98]]
+   published set: objective 11.7564; kap = 0 with the best rho: objective 113.4933
+   fitted: rho 2.8636, kap 14.0293, C0 3.6667, Cs 3.0035; b11, b22, b33, b12 [ 0.2019 -0.1486 -0.0533 -0.1568]; P/eps over S t 15 to 25 1.622; S k/eps 5.17

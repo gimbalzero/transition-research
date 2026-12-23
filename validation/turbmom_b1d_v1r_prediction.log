@@ -1,0 +1,12 @@
+pipe: U_b+ at R/k_s 7% either side and Re 2.2e6; line in ln(R/k_s) to the middle; law 1/sqrt(lambda) = 2 log10(R/k_s) + 1.74
+  R/k_s   15.0: U_b+ 11.8895 12.2258, middle 12.0576; defect 8.5 + ln(R/k_s)/kappa - U_b+ = 3.196; law 11.5744; lambda over the law's -7.85%
+  R/k_s   30.6: U_b+ 13.6629 13.9998, middle 13.8314; defect 8.5 + ln(R/k_s)/kappa - U_b+ = 3.200; law 13.3260; lambda over the law's -7.17%
+  R/k_s   60.0: U_b+ 15.3400 15.6772, middle 15.5086; defect 8.5 + ln(R/k_s)/kappa - U_b+ = 3.202; law 14.9802; lambda over the law's -6.70%
+  R/k_s  126.0: U_b+ 17.1891 17.5264, middle 17.3577; defect 8.5 + ln(R/k_s)/kappa - U_b+ = 3.203; law 16.8030; lambda over the law's -6.29%
+  R/k_s  252.0: U_b+ 18.9169 19.2542, middle 19.0855; defect 8.5 + ln(R/k_s)/kappa - U_b+ = 3.204; law 18.5058; lambda over the law's -5.98%
+Reynolds number, R/k_s 40 and 230: change of lambda from Re 1.05e6 to 2.2e6
+  -0.00%
+  +0.01%
+channel: Delta U+ over 0.2-0.3 h, k_s/h 0.105, Re_tau 8% either side of 750 and 1000
+  Re_tau 750: rule 7.415 (input 7.446); source's eq. 2.9 7.636; smooth DNS log fit (kappa 0.384, B 4.27) below the law the source subtracts from: 0.41 to 0.37
+  Re_tau 1000: rule 8.137 (input 8.164); source's eq. 2.9 8.355; smooth DNS log fit (kappa 0.384, B 4.27) below the law the source subtracts from: 0.38 to 0.34

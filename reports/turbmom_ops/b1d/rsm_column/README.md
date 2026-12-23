@@ -76,7 +76,8 @@ counts from this page.**
 7. **If a pending replay differs**, its row goes to the judge as "pending the judge" and family and total counts are
    withdrawn until it is ruled; the 15 passes are not touched. Pending at publication: the rows of run 1 parts 027, 028,
    032, 033 and per-wall parts 016, 017, all unconverged. Only Ro 2.1 has a converged solve whose nodes a replay can test.
-   Since: the replay of per-wall 017 is in (identical, no converged solve).
+   Since: the replay of per-wall 017 is in (identical, no converged solve), and of per-wall 016, the Ro 2.1 rows
+   (identical, one converged solve, node residual 1.9e-15, no non-positive node): 101 of 105 parts replayed.
 
 Also stale in the published files: the scorer's "69 of the 108" and "25 centres" stand in the tables (the note above them
 corrects the count); "Results may be called converged 1-D scores" stands although seven rows are unconverged; and

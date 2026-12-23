@@ -3,6 +3,17 @@
 **Status:** paper, 2026-12-23, for the judge. No solver run, no fit. Read at eca9b1f0; P1's result at 0e0773fc is its author's report, audit running. Of the data only the first lines of the uniform-shear files were opened, to see where they start.
 **Seen, not used:** direction and size of misses on scored rows. No form, constant or test line below is argued from them, nor from KKH or CPQS values.
 
+> **Judged 2026-12-23** ([gate](../judge/v2_options_gate.md)): page mostly correct, "no option is worth building" is *argued, not shown*; **T-ID NO GO as written**, replaced by [v2_tid.md](v2_tid.md). The direction has been decided since ([second decision](version2_direction.md)). Dated corrections below; the old text is kept.
+>
+> **Corrections, 2026-12-23**
+> 1. *"Only one paper holds the approach" is false.* HOM24 starts from isotropy at S t = 0; HOM25 and Brethouwer's R = 0 runs do too, and HOM20 holds a short approach. I missed them.
+> 2. *"The list hardly sets" the constants, "nothing on the list is known to fix it":* true for steady states only. On made-up data the approach and the fast runs remove most of the weak direction with the errors chosen in v2_tid.md (section 5).
+> 3. *A frame was missed:* stress equations on the published ω equation, as in SSG/LRR-ω, for which we have a verified solver. "A has no wall frame now" holds for elliptic blending as built in P2 only.
+> 4. *"Rotation is the blocker"* is my reading. The map calls supply across the layer the largest ingredient that has a form. A version must repair one broken assumption, not cover rotation.
+> 5. *Options missed:* a declared rotating calibration flow (now SPEC section 9, second exception) and a published cubic model as a named yardstick.
+> 6. *The reply to the counter-argument is one-sided:* SSG's constants were partly tuned to rotating shear, so a set fitted without rotation would have shown how much of its response was fitted.
+> 7. *Smaller:* five constants are SSG without its quadratic slow term. The two cubic models failed in the pipe with the wall treatment and dissipation model used there. "One rate can't mend both" (C) is its author's reading. E dies with A only for the same pressure term.
+
 ## Answer
 **No option is worth building as new physics today.** Rotation is the blocker: each law has no form for it, or needs a number that nothing on our calibration list can set (smooth channel and pipe, flat-plate layer, isotropic decay, uniform shear without rotation, round wake; SPEC section 9).
 **I recommend D, the class-limit report, after one cheap test, T-ID.** If a version must be frozen now, only **B1** is close, and it teaches little.
@@ -31,6 +42,7 @@
 7. *Build:* a wall frame and its derivation, a fit, solver parts for four families, a second code, gate.
 
 ### T-ID: can shear without rotation fix the response to rotation?
+*Withdrawn 2026-12-23: NO GO. The 1.5-times rule returns "dead" even for made-up data from an exactly right law, and both measures miss a trade of g1 against g1\*. See [v2_tid.md](v2_tid.md).*
 The steady state leaves a gap; the *approach* to it may close it.
 - **Do:** integrate the stress equations with measured ε/k along the three Rogers & Moin runs, isotropic at S t = 0. Fit the five constants to all b_ij there, and to the steady states of the other papers. Each paper has weight one; the scatter is that between papers or runs. Keep **every** set with misfit up to 1.5 times the smallest.
 - **Compute by algebra for each kept set:** the lower end of the rotation window (R = 2Ω/S), and the share of the pipe's source cancelled at N = 1.
@@ -63,6 +75,8 @@ The steady state leaves a gap; the *approach* to it may close it.
 | rolls | no source for them found ([gate](../judge/v2_rolls_gate.md)) |
 
 ## C. Eddy directions, changed scrambling term
+*Coordinator, 2026-12-23, after [P1's audit](../judge/v2_p1_audit.md):* **closed as stated here.** Scrambling by mean rotation moves the contraction away from the data at every strength tried; "one rate can't mend both" is not a finding.
+
 1. *Rests on:* mean rotation scrambles eddies' velocities even when stress and directions are aligned. *Must survive:* P1's L8 **and** L2.
 2. *Constants:* P1's four, set by decay and plain shear. **The new term's size: nothing on the list can fix it.** Without rotation it vanishes or can't be told from the present term.
 3. *Form:* homogeneous turbulence only. **No wall layer, so it can't run any wall row today.**

@@ -75,7 +75,7 @@ and r = 0.65 has no second-code value.** Neither ratio is a row. The cause is no
 **One more attempt, second code only** (level-0 march limit 3000 to 60000; `..._second_high_r.py` and its log; off the rows): at
 r = 0.65 it then converges from both starts at j = 3 and 4 and agrees with the first code within 0.005 %. At r = 0.85 it
 again leaves by its laminar threshold after a few steps (j = 3 and 4, both starts) on a state that does not satisfy its own
-equations (max residual about 0.1, Newton step above 1), while the first code's turbulent state passes its test. So the
+equations (max residual about 0.1, Newton step above 1 on one machine; the log no longer prints them), while the first code's turbulent state passes its test. So the
 second code's "laminar" at 0.85 is not a solution; it gives no second value there. The table above is the committed
 `compare` run, without this change.
 
@@ -392,6 +392,17 @@ earlier runs from the same source files on 2026-12-22 (same machine class), 35 o
 4 of 4 (round-wake sweep) are exactly equal, values, histories and step and residual numbers included; two further runs
 of the plane-jet k-omega case that had crashed agree exactly with each other. Counted by script, no value displayed.
 
+**Later (2026-12-23):** a matrix with a column that has no pivot reproduces both the abort and segfaults in SuperLU,
+and the solves do produce such matrices: `splu_breakdown.md` (guard ruled go with conditions,
+`judge/b1d_splu_guard_gate.md`; C5 there binds any later scored run).
+**The scripts that install it** (directly or by importing one that does): `offrow`, `positivity`, `residual`,
+`rowlimit`, `exact`, `serr`, `mms`, `mms_limiters`, `mms2`, `mms3`, `mmsfine`, `residual_detail`, `residual_kw`,
+`second_high_r`. The log tag does not name it. The logs are identical with and without it wherever SuperLU did not abort
+or crash. `spec`, `compare` and `roundwake` install it too and have not been replayed with it, so that is not shown for
+their logs.
+C5 as a rule: a later free-shear scored run names the guard in its reservation, installs it for every model alike, and
+records its sha256 and how often each step fired.
+
 ## 12. Full replays at `6b64fb3e` (2026-12-22/23)
 
 - Replayed OK by `tools/verify_logs.py`: exact, serr, mms, mms_limiters, mms2, mms3, mmsfine, offrow, second_high_r,
@@ -433,3 +444,6 @@ of the plane-jet k-omega case that had crashed agree exactly with each other. Co
   of the node's own largest term; S is not affected. Section 9c reports failures of measure (1) in momentum only: it
   covers the cases off the rows, and this is not one of them.
 
+
+**Curved channels (wall solver).** SST's finer-grid solves and label there depend on the processor class (800 intervals
+and finer); the accepted pair does not. See `nightly_drift.md` and the class log of `turbmom_b1d_solver_curved`.
