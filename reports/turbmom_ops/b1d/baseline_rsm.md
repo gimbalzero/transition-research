@@ -8,7 +8,14 @@ Sections 9-11 came later.
 **Status:** the wall, sink and supersonic rows have since been solved, opened once and audited: results and what may be
 said of them in [rsm_column/README.md](rsm_column/README.md), audit in
 [judge](../judge/b1d_rsm_run_audit.md). Sections 1 to 21 are kept as written at their time; where they say that no row is
-solved, that was true then. Free shear is not run.
+solved, that was true then.
+
+**Free shear, the five rows: "not run: solver not verified on these flows"** (coordinator): the second code does not
+converge for the mixing layer and the plane wake at 25600 cells ([rsm_free_shear.md](rsm_free_shear.md),
+`validation/turbmom_b1d_rsm_free_second_note.md`). Disclosed by the second code's session: debugging output in its
+transcript (no file of the repository) showed velocity profiles of unaccepted or partly accepted mixing r = 0.3 and
+round-jet states, from which a width could be worked out; and a broad search displayed version-1 rule values including
+free-shear S. No scheme choice used either.
 
 ## 1. Sources
 
@@ -649,6 +656,11 @@ which no finer grid tests. Run 1 part 032 goes through the same check when it is
 `rsm_run1/`). The frozen check: (a) no, (b) yes, so **SPEC status applies (possibly a coarse-grid state)**. Its replay is
 a long one and starts after the opening. All parts of two hours or less are replayed; the six long ones (run 1 027, 028,
 032, 033; per-wall 016, 017) are pending.
+
+**The status of a solve on a given grid can depend on the processor** (CI and replays on the AVX2 class,
+`nightly_drift.md`): in the off-row CPQS studies of sections 17 and 18 a start and grid that fail on AVX-512 converge on
+AVX2 and the reverse, for instance `cp_cpqs` walls 0.09/0.003, first start, 3200 cells. The logs named there are the
+AVX-512 ones; class references stand beside them. The row records were made on AVX-512 machines.
 
 ## 11. Further disclosure
 

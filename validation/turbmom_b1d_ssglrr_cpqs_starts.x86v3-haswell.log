@@ -1,0 +1,39 @@
+0.09/0.09  start x1  n 100 converged  Retau_fpg 406.793  difference from 0.09/0.09 0.0e+00
+0.09/0.09  start x1  n 200 converged  Retau_fpg 406.667  difference from 0.09/0.09 0.0e+00
+0.09/0.09  start x1  n 400 converged  Retau_fpg 406.63  difference from 0.09/0.09 0.0e+00
+0.09/0.09  start x10 n 100 converged  Retau_fpg 406.793  difference from 0.09/0.09 4.5e-14
+0.09/0.09  start x10 n 200 converged  Retau_fpg 406.667  difference from 0.09/0.09 5.5e-16
+0.09/0.09  start x10 n 400 converged  Retau_fpg 406.63  difference from 0.09/0.09 5.5e-16
+0.09/0.06  start x1  n 100 converged  Retau_fpg 406.793  difference from 0.09/0.09 3.1e-14
+0.09/0.06  start x1  n 200 converged  Retau_fpg 406.667  difference from 0.09/0.09 4.4e-16
+0.09/0.06  start x1  n 400 converged  Retau_fpg 406.63  difference from 0.09/0.09 1.2e-15
+0.09/0.06  start x10 n 100 converged  Retau_fpg 406.793  difference from 0.09/0.09 5.1e-14
+0.09/0.06  start x10 n 200 converged  Retau_fpg 406.667  difference from 0.09/0.09 5.5e-16
+0.09/0.06  start x10 n 400 converged  Retau_fpg 406.63  difference from 0.09/0.09 1.2e-15
+0.09/0.04  start x1  n 100 converged  Retau_fpg 406.793  difference from 0.09/0.09 5.1e-14
+0.09/0.04  start x1  n 200 converged  Retau_fpg 406.667  difference from 0.09/0.09 3.5e-16
+0.09/0.04  start x1  n 400 converged  Retau_fpg 406.63  difference from 0.09/0.09 1.7e-15
+0.09/0.04  start x10 n 100 no solution
+0.09/0.04  start x10 n 200 converged  Retau_fpg 406.667  difference from 0.09/0.09 1.2e-12
+0.09/0.04  start x10 n 400 converged  Retau_fpg 406.63  difference from 0.09/0.09 1.0e-15
+0.09/0.02  start x1  n 100 converged  Retau_fpg 406.793  difference from 0.09/0.09 5.1e-14
+0.09/0.02  start x1  n 200 converged  Retau_fpg 406.667  difference from 0.09/0.09 3.5e-16
+0.09/0.02  start x1  n 400 converged  Retau_fpg 406.63  difference from 0.09/0.09 5.5e-16
+0.09/0.02  start x10 n 100 converged  Retau_fpg 406.793  difference from 0.09/0.09 4.9e-14
+0.09/0.02  start x10 n 200 converged  Retau_fpg 406.667  difference from 0.09/0.09 6.9e-16
+0.09/0.02  start x10 n 400 converged  Retau_fpg 406.63  difference from 0.09/0.09 1.0e-15
+0.09/0.01  start x1  n 100 no solution
+0.09/0.01  start x1  n 200 no solution
+0.09/0.01  start x1  n 400 no solution
+0.09/0.01  start x10 n 100 converged  Retau_fpg 406.793  difference from 0.09/0.09 1.6e-12
+0.09/0.01  start x10 n 200 converged  Retau_fpg 406.667  difference from 0.09/0.09 4.4e-16
+0.09/0.01  start x10 n 400 converged  Retau_fpg 406.63  difference from 0.09/0.09 1.4e-15
+0.09/0.003 start x1  n 100 no solution
+0.09/0.003 start x1  n 200 no solution
+0.09/0.003 start x1  n 400 no solution
+0.09/0.003 start x10 n 100 converged  Retau_fpg 406.793  difference from 0.09/0.09 2.9e-14
+0.09/0.003 start x10 n 200 converged  Retau_fpg 406.667  difference from 0.09/0.09 3.3e-16
+0.09/0.003 start x10 n 400 converged  Retau_fpg 406.63  difference from 0.09/0.09 6.1e-16
+carried n  400 no solution
+carried n  800 no solution
+carried n 1600 no solution
