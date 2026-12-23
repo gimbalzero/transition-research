@@ -25,7 +25,7 @@ In a stationary state P = ε, and the budget of a model linear in b with constan
 
     b_33 = (g4 - 2)/(3 l)        |b|² = [4/15 + g3* |b|/2]/l + (4/3) [(g4/2 - 1)/l]²        and at R = -1:  b_11 - b_22 = -2/l
 
-**Blind prediction of "every part is constant": b_33 and |b| are the same at R = 0 and R = -1.** Nothing is fitted.
+**Prediction of "every part is constant": b_33 and |b| are the same at R = 0 and R = -1.** Nothing is fitted. *Blind at R = -1; b_12 at R = 0 is roughly known.*
 
 *Already known* ([what_a_rule_needs.md](what_a_rule_needs.md)): with the exact symmetries, no constant set within the range of the plain-shear sources has a state at R = -1 at all. Without the symmetries it needs l of at least 3.2 to 4.9. So a stationary E already speaks against the first kind, in that range.
 
@@ -59,12 +59,13 @@ Each is made with A1 and E and with A2 and E; **if they disagree it is open.** R
 4. **Finite blocks:** p-values from the F form of Hotelling's test, k checks and N - 1 degrees of freedom, N the smallest number of blocks of any state read. The errors come from the same blocks as the drift test.
 5. **Length fixed from the pilots.** No extension, no second try.
 6. **Outcomes** as in section 7. The word "only" isn't used.
-7. **Second grid** (no exception to the project's rule on convergence): A1c against A1 and Ec against E, **same length.** Allowed difference, for b and the rapid part together: the statistical errors of both runs plus a numerical part of **0.003** per number, joint test p > 0.01. *Why a coarser one is fair:* at k_max η of 1.35 it is mildly under-resolved, so the difference should overstate the error of the grid that is read. A pass is safe; a miss may be the coarse grid's own fault, and counts as a miss all the same. **A miss at either rate makes every reading open,** and the numbers are published as "not converged". *Honest limit:* the statistics alone allow about 0.006, so this can't show the 2% the rule asks for. Every number is quoted with the difference found.
+7. **Second grid:** A1c against A1 and Ec against E, **same length.** Allowed difference, for b and the rapid part together: the statistical errors of both runs plus a numerical part of **0.003** per number, joint test p > 0.01. *Why a coarser one is fair:* at k_max η of 1.35 it is mildly under-resolved, so the difference should overstate the error of the grid that is read. A pass is safe; a miss may be the coarse grid's own fault, and counts as a miss all the same. **A miss at either rate makes every reading open,** and the numbers are published as "not converged". **This doesn't meet the project's 2% rule,** and no exception is recorded: the statistics alone allow about 0.006. Numbers are quoted only as "two grids agree within X", never as converged.
 
 Re_λ of each state is printed: it may differ between the rates, and that could be part of a difference.
 
 ## 5. Pilots and length
 **Two pilots,** grids of A1 and E, R = 0 and -1: S t 100 discarded, then 300 recorded. They don't count towards the runs.
+- *Start (the page had left it open; fixed here before the start):* random isotropic field, k = 0.05 (S Lz)², spectrum peak at wavenumber 12/Lz, seed 1 at R = 0 and 2 at R = -1; CFL 0.8, a sample every 0.25. The energy is my own estimate for the stationary state from before any run; the discard is there to forget it. Runs use the same start with seeds from 11 on.
 - **P1:** code checks 1 to 4 passed with committed logs (reported at 55f7811e; the code session's to show).
 - **P2, not printed until reading 1 is committed:** P/(S k), ε/(S k), S k/ε, k and -uv together, any mean of b or of a pressure part, or anything else that gives b. Budgets appear as relative residuals, fluctuation levels as absolute deviations without means. *I apply this at R = 0 too.*
 - **P3, printed:** the mode's share of k and of -uv, k_max η, steps per shear time, seconds per step; also decorrelation times and remeshing loss.
@@ -152,4 +153,4 @@ Any line not met: no production. Lines 8 to 11 then end the campaign as "not mea
 - Diagnosis only: SPEC's exception stays shut. Our own data, named so everywhere.
 - **Code check on Brethouwer's runs** (R = 0 and -1, series B) as the first gate allows: limits first, axes and sign mapped, no model compared, entered in the SEEN lists.
 - **PROVISIONAL until** a second, independently written code repeats A1 and E, split included, by one joint test, and `verification.md` says PASS.
-- **Seen before:** as in revision 1, plus the two gate reports and the code page. The code session's earlier speed runs printed mean k and ε of short R = 0 spin-ups on coarse grids, which give b_12 there; I haven't seen those lines. I did see its page's range of Re_λ (31 to 36) beside k_max η for such runs, which gives b_12 roughly; I didn't work it out. Nothing of R = -1 was seen. The stationary-shear CSVs and their log were not opened.
+- **Seen before:** as in revision 1, plus the two gate reports and the code page. The code session's earlier speed runs printed mean k and ε of short R = 0 spin-ups on coarse grids, which give b_12 there; I haven't seen those lines. I did see its page's range of Re_λ (31 to 36) beside k_max η for such runs, which gives b_12 roughly; I didn't work it out. On the code page's note on check 5 I also read the dissipation of the published R = 0 run and of a coarse spin-up, and that check's starting k; both came after my own estimate, which stays as it was. Nothing of R = -1 was seen. The stationary-shear CSVs and their log were not opened.
