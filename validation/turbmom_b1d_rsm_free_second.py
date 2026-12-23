@@ -15,6 +15,11 @@ Discretisation (staggered finite differences on a uniform grid; NOT a cell finit
   * normal stresses and omega are Newton unknowns through their logarithms, so every iterate has them positive;
     pseudo-transient Newton with a complex-step Jacobian; a start-up added viscosity is taken down to exactly zero.
 
+A grid solve whose three stages all fail is tried again from the transferred state with each unknown times 1 + 1e-13
+N(0,1), fixed seeds 1, 2, 3 (every case, start and grid; the first attempt is always unperturbed).  Seeds 1 to 3 were
+known to work, on mixing_r03 start 1 at 25600 cells, when this rule was written.  Which solves were retried is not
+printed: each values file (one per processor class) records it for the run that wrote it.
+
 Cases: mixing_r03 (published constants); plane_jet, round_jet, plane_wake (ALTERED constants only).  The round wake is
 listed in frozen_inputs.json and is not solved (parent's answer, 2026-12-23).
 Nothing from which a spreading rate, width or scale could be read is printed; values go to a JSON file only.
@@ -24,7 +29,6 @@ Usage: python validation/turbmom_b1d_rsm_free_second.py CASE [CASE ...]
 import json
 import os
 import sys
-import time
 import warnings
 
 import numpy as np
@@ -33,7 +37,11 @@ from scipy.sparse.linalg import splu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FROZEN = os.path.join(HERE, "..", "reports", "turbmom_ops", "b1d", "frozen_inputs.json")
-OUT = os.path.join(HERE, "turbmom_b1d_rsm_free_second_values_{}.json")
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+from verify_logs import machine_class  # noqa: E402
+
+# one values file per processor class (rounding decides which first attempts fail)
+OUT = os.path.join(HERE, "turbmom_b1d_rsm_free_second_values_{}." + (machine_class() or "unknown") + ".json")
 
 CMU = 0.09
 PUBLISHED = dict(alpha=0.44, beta=0.0828, sigma=0.856, sigma_d=1.712, C1=1.7, C1s=0.9, C2=1.05, C3=0.8, C3s=0.65,
@@ -811,7 +819,29 @@ def levels_and_domain(name, start, pb, x, c, n0):
     return None, "unconverged (domain)"
 
 
-def grid_sequence(name, level, pb, x, c, start, nmax=25600):
+RETRY_SEEDS = (1, 2, 3)
+STARTS_LIMIT = 1e-8     # two starts: largest node difference and S; the solver's own step test (10 tol)
+
+
+def resolve_grid(pb, x, start):
+    """A grid solve from the transferred state.  If every stage of resolve() fails, again from that state with each
+    unknown times 1 + 1e-13 N(0,1), for the fixed seeds in turn; the first that converges is taken.  Returns resolve()'s
+    result and a record of what happened (seed None: the first, unperturbed attempt, or none converged)."""
+    say(f"  start {start}: cells {pb.n}: a first attempt may fail from round-off, seeds 1 to 3 are then used; "
+        "the committed values files record what happened in the committed runs")
+    out = resolve(pb, x)
+    record = {"cells": pb.n, "first_attempt_failed": not out[1], "seed": None, "converged": bool(out[1])}
+    if out[1]:
+        return out, record
+    for seed in RETRY_SEEDS:
+        out = resolve(pb, x * (1 + 1e-13 * np.random.default_rng(seed).standard_normal(x.size)))
+        if out[1]:
+            record.update(seed=seed, converged=True)
+            break
+    return out, record
+
+
+def grid_sequence(name, level, pb, x, c, start, records, nmax=25600):
     """Refine at fixed level and domain.  Returns list of (cells, S) and status."""
     hist = []
     n = pb.n
@@ -823,8 +853,8 @@ def grid_sequence(name, level, pb, x, c, start, nmax=25600):
         _, width, nut, _ = quantities(hist[-1][2], hist[-1][3])
         pbn = Problem(name, n, hist[-1][2].dom, ambient_for(level, width, nut), c)
         xn = transfer(hist[-1][2], hist[-1][3], pbn)
-        t = time.time()
-        xn, ok, it, res = resolve(pbn, xn)
+        (xn, ok, it, res), record = resolve_grid(pbn, xn, start)
+        records.append(record)
         if ok:
             xn, pbn, ok = converge_ambient(name, n, pbn.dom, level, xn, pbn, c, f"start {start}")
         if not ok:
@@ -839,7 +869,7 @@ def grid_sequence(name, level, pb, x, c, start, nmax=25600):
             if now != 0 and prev != 0:
                 order = f"; observed order {np.log2(abs(prev / now)):.2f}{'' if prev * now > 0 else ' (sign change)'}"
         hist.append((n, S, pbn, xn))
-        say(f"  start {start}: cells {n // 2} -> {n}: relative change of S {rel:+.3e}{order} ({time.time() - t:.0f} s)")
+        say(f"  start {start}: cells {n // 2} -> {n}: relative change of S {rel:+.3e}{order}")
         state_line(pbn, xn, f"start {start}")
         # stricter than one pair, because the changes need not be monotone: two successive changes inside the limit,
         # and at least 3200 cells
@@ -858,19 +888,27 @@ def tight_check(pb, x, start):
 
 
 def node_table(pb, x, label):
+    """Per equation, over all nodes: the largest scaled residual and the number of nodes above the solver's own
+    residual test (1e3 times its default tol)."""
     Rn = pb.scaled_residual(x)
     cols = [j for j in range(NV) if not (pb.wake and j == IG)]
-    say(f"  node-by-node scaled residual, {label}, {pb.n} cells: node " + " ".join(NAMES[j] for j in cols))
-    for i in range(pb.n + 1):
-        say(f"    {i:4d} " + " ".join(f"{Rn[i, j]:.0e}" for j in cols))
+    say(f"  node residuals, {label}, {pb.n} cells, largest scaled residual (nodes above 1e-6) by equation: "
+        + " ".join(f"{NAMES[j]}={Rn[:, j].max():.1e} ({int(np.sum(Rn[:, j] > 1e-6))})" for j in cols))
+
+
+def starts_agree(finals, same):
+    if same is None or not (same[0] and same[1] <= STARTS_LIMIT) or 1 not in finals or 2 not in finals:
+        return False
+    s1, s2 = ({h[0]: h[1] for h in finals[k][0]} for k in (1, 2))
+    return max(s1) == max(s2) and all(abs(s2[n] / s1[n] - 1) <= STARTS_LIMIT for n in set(s1) & set(s2))
 
 
 def run_case(name, n0=400):
     check_frozen(name)
     c = ALTERED if CASES[name][3] == "altered" else PUBLISHED
-    t0 = time.time()
     result = {"case": name, "constants": CASES[name][3], "starts": {}}
     finals = {}
+    same = None   # (solved, largest node difference) of the two starts on one discrete problem
     for start in (1, 2):
         say(f"[{name}] cold start {start}")
         got = run_start(name, start, n0, c)
@@ -886,7 +924,8 @@ def run_case(name, n0=400):
             continue
         level, pb, x = out
         node_table(pb, x, f"start {start}, ambient level {level}")
-        hist, gstatus = grid_sequence(name, level, pb, x, c, start)
+        solves = []
+        hist, gstatus = grid_sequence(name, level, pb, x, c, start, solves)
         tight = tight_check(hist[-1][2], hist[-1][3], start)
         Ss = [h[1] for h in hist]
         nut = quantities(hist[-1][2], hist[-1][3])[2]
@@ -895,7 +934,7 @@ def run_case(name, n0=400):
         say(f"[{name}] start {start}: status {gstatus}; laminar: {'yes' if laminar else 'no'}")
         result["starts"][start] = {"status": gstatus, "level": level, "laminar": laminar, "tight_change": tight,
                                    "cells": [h[0] for h in hist], "S": Ss, "S_final": Ss[-1],
-                                   "cells_final": hist[-1][0], "domain_half": hist[-1][2].dom}
+                                   "cells_final": hist[-1][0], "domain_half": hist[-1][2].dom, "grid_solves": solves}
         finals[start] = (hist, level)
         json.dump(result, open(OUT.format(name), "w"), indent=1)
     # the two cold starts on the same discrete problem
@@ -918,12 +957,15 @@ def run_case(name, n0=400):
             say(f"[{name}] two starts on the same discrete problem ({common} cells): solved {'yes' if ok else 'NO'};"
                 f" largest node difference (velocity, ln R_nn, ln omega) {dmax:.1e}; relative difference of S {dS:.1e};"
                 f" positive: {'yes' if positive(pbx, y) else 'NO'}")
+            same = (ok, dmax)
             result["starts_max_node_difference"] = dmax
             result["starts_S_difference"] = dS
         own = abs(h2[-1][1] / h1[-1][1] - 1)
         say(f"[{name}] final S of the two starts, each through its own sequences: relative difference {own:.1e}"
             f" (cells {h1[-1][0]} and {h2[-1][0]}, levels {l1} and {l2})")
         result["starts_final_S_difference"] = own
+    say(f"[{name}] the two starts agree within {STARTS_LIMIT:.0e} (same finest grid, largest node difference, S on every "
+        f"common grid): {'yes' if starts_agree(finals, same) else 'NO'}")
     json.dump(result, open(OUT.format(name), "w"), indent=1)
     say(f"[{name}] done")          # no run time: the log is replayed by tools/verify_logs.py
 

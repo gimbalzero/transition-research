@@ -21,7 +21,27 @@
    ],
    "S_final": 0.2384901195674462,
    "cells_final": 3200,
-   "domain_half": 2.020691022727499
+   "domain_half": 2.020691022727499,
+   "grid_solves": [
+    {
+     "cells": 800,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 1600,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 3200,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    }
+   ]
   },
   "2": {
    "status": "converged",
@@ -42,7 +62,27 @@
    ],
    "S_final": 0.23849011956744642,
    "cells_final": 3200,
-   "domain_half": 2.0206910227274864
+   "domain_half": 2.0206910227274864,
+   "grid_solves": [
+    {
+     "cells": 800,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 1600,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 3200,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    }
+   ]
   }
  },
  "starts_max_node_difference": 4.227729277772596e-13,
