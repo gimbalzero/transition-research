@@ -8,7 +8,7 @@ You examine eight cards about one subject: the layer of fluid next to a smooth w
 
 ## What you get
 A folder with eight cards, numbered in random order, each with a script that contains its law; the lines, written and signed before any card existed; the solver file `starter.py` and the row guard; the data files the lines need. Nothing else.
-**Work from these only.** Closed: every other file under `ideas/`, `b1d/screens/`, direction pages, derivations, judge reports, results, `versions.md`, the ledger, scores, run pages, sealed files, and all git history. By name also: `wall_layer_lines_v2.md`, every folder and page beginning with `edda_`, `wall_layer_exam/`, `wall_layer_seen_unseen.md`, `memory_forced_flows.md`, the pages `cards/seen_*.md`, and `data/thin_cylinder_neves1992/`. If a card reminds you of something published, that is no ground for or against it.
+**Work from these only.** Closed: every other file under `ideas/`, `b1d/screens/`, direction pages, derivations, judge reports, results, `versions.md`, the ledger, scores, run pages, sealed files, and all git history. By name also: `wall_layer_lines_v2.md`, every folder and page beginning with `edda_`, `wall_layer_exam/`, `wall_layer_seen_unseen.md`, `memory_forced_flows.md`, `second_round.md`, `grower_task.md`, the pages `cards/seen_*.md`, and `data/thin_cylinder_neves1992/`. If a card reminds you of something published, that is no ground for or against it.
 Some cards may be controls. Treat all alike, don't guess which, and don't write down a guess.
 
 ## What you do

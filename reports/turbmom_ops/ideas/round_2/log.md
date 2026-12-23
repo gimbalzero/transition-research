@@ -89,3 +89,6 @@ No card's result goes to the lead for direction or to the colleague testing the 
 
 **How a stop is read** at a given bulk number, fixed by the coordinator before any number: step 4a of the brief, word for word the same for all cards. The starter's `at_bulk` does it with two solves at the limit and a search inside them (tested with the control law at different damping: inside and beyond on both sides, pipe and channel; no search leaves the bracket). It replaces the two earlier searches at fixed bulk number.
 
+**Layout** (2026-12-23): Selma, an editor new to the round, in a session of layer 3, puts eight cards into one layout, numbers them by lot and builds a branch without history that holds only what the examiners need (`claude/idea-round-1-exam`). Two of the eight are added by the coordinator; Maya hasn't opened them.
+sha256 of the coordinator's key: `3c4a03bf05d28fde205fc180ca4d938402ee7b8fb808322bb43207a454a399f9`. The sha256 of the order follows; the order itself goes to the coordinator only.
+
