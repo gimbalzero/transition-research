@@ -1,0 +1,232 @@
+====================================================================================================
+CHECK 3. Published rapid term on Brethouwer 2005 (b and rapid/(S k) as digitised), St >= 4, both series
+P/(S k) = -2 b13. 'SSG+C1*P' is the SSG column with its C1* term, 'SSG' without it; LRR has C1* = 0.
+
+column SSG+C1*P       |13 error| over St >= 4            mean over St >= 4 (model, data)
+      R   n      mean       max       min                11              33              13
+   -1.5   5     0.197     0.238     0.152   -0.004 -0.100    0.014  0.083    0.175  0.372
+        series A: mean |13 error| 0.197, signed -0.197
+        series B: mean |13 error| 0.197, signed -0.197
+   -1.0  10     0.038     0.046     0.014    0.046 -0.014   -0.098 -0.143    0.146  0.109
+        series A: mean |13 error| 0.035, signed +0.035
+        series B: mean |13 error| 0.039, signed +0.039
+   -0.5   4     0.248     0.302     0.201   -0.202 -0.111   -0.081 -0.207    0.466  0.218
+        series A: mean |13 error| 0.252, signed +0.252
+        series B: mean |13 error| 0.244, signed +0.244
+    0.0   8     0.048     0.067     0.033   -0.269 -0.088    0.115 -0.017    0.111  0.062
+        series A: mean |13 error| 0.039, signed +0.039
+        series B: mean |13 error| 0.054, signed +0.054
+    0.5   5     0.294     0.325     0.278    0.017  0.051   -0.010 -0.051    0.038 -0.255
+        series A: mean |13 error| 0.282, signed +0.282
+        series B: mean |13 error| 0.302, signed +0.302
+  largest |13 error| of all states 0.325; per-R mean error 0.038 to 0.294 (varies by 0.256)
+
+column SSG            |13 error| over St >= 4            mean over St >= 4 (model, data)
+      R   n      mean       max       min                11              33              13
+   -1.5   5     0.201     0.240     0.160    0.007 -0.100    0.019  0.083    0.171  0.372
+        series A: mean |13 error| 0.202, signed -0.202
+        series B: mean |13 error| 0.200, signed -0.200
+   -1.0  10     0.024     0.030     0.008   -0.034 -0.014   -0.034 -0.143    0.121  0.109
+        series A: mean |13 error| 0.023, signed +0.008
+        series B: mean |13 error| 0.025, signed +0.016
+   -0.5   4     0.078     0.103     0.056   -0.185 -0.111   -0.065 -0.207    0.140  0.218
+        series A: mean |13 error| 0.079, signed -0.079
+        series B: mean |13 error| 0.077, signed -0.077
+    0.0   8     0.020     0.053     0.002   -0.111 -0.088   -0.002 -0.017    0.043  0.062
+        series A: mean |13 error| 0.030, signed -0.030
+        series B: mean |13 error| 0.014, signed -0.012
+    0.5   5     0.293     0.324     0.276    0.010  0.051   -0.002 -0.051    0.038 -0.255
+        series A: mean |13 error| 0.281, signed +0.281
+        series B: mean |13 error| 0.302, signed +0.302
+  largest |13 error| of all states 0.324; per-R mean error 0.020 to 0.293 (varies by 0.273)
+
+column LRR            |13 error| over St >= 4            mean over St >= 4 (model, data)
+      R   n      mean       max       min                11              33              13
+   -1.5   5     0.137     0.166     0.102    0.002 -0.100    0.037  0.083    0.235  0.372
+        series A: mean |13 error| 0.137, signed -0.137
+        series B: mean |13 error| 0.137, signed -0.137
+   -1.0  10     0.238     0.263     0.176   -0.053 -0.014   -0.053 -0.143    0.346  0.109
+        series A: mean |13 error| 0.234, signed +0.234
+        series B: mean |13 error| 0.240, signed +0.240
+   -0.5   4     0.209     0.255     0.166   -0.369 -0.111   -0.021 -0.207    0.428  0.218
+        series A: mean |13 error| 0.211, signed +0.211
+        series B: mean |13 error| 0.208, signed +0.208
+    0.0   8     0.096     0.137     0.034   -0.246 -0.088    0.069 -0.017    0.158  0.062
+        series A: mean |13 error| 0.079, signed +0.079
+        series B: mean |13 error| 0.106, signed +0.106
+    0.5   5     0.235     0.265     0.221    0.024  0.051   -0.011 -0.051   -0.021 -0.255
+        series A: mean |13 error| 0.223, signed +0.223
+        series B: mean |13 error| 0.243, signed +0.243
+  largest |13 error| of all states 0.265; per-R mean error 0.096 to 0.238 (varies by 0.142)
+
+Each state solved for its own C3eff = C3 - C3* sqrt(a:a), C4, C5 (C4, C5 from 11 and 33; C3eff from 13;
+R = -1 has no absolute vorticity: C4 by least squares, no C5). Means per R, series pooled.
+
+  data as read (C1*P counted as part of the rapid term)
+      R     C3eff        C4        C5  C3*=0.65      C5 min      C5 max
+   -1.5     0.715    -0.845     3.258     0.972       2.662       4.266
+   -1.0     0.375     1.428       nan     0.864         nan         nan
+   -0.5     0.395     0.796    -0.159     0.951      -0.165      -0.155
+    0.0     0.180     0.565     0.129     0.776       0.107       0.168
+    0.5     2.661     0.171     2.357     3.068       1.221       4.983
+  C5 spread of the per-R means (R = -1 left out): 3.417
+
+  0.9 (P/Sk) a added back (C1*P taken out, SSG constants)
+      R     C3eff        C4        C5  C3*=0.65      C5 min      C5 max
+   -1.5     0.819    -0.440     3.137     1.077       2.604       4.071
+   -1.0     0.341     1.577       nan     0.830         nan         nan
+   -0.5    -0.250     0.718    -0.161     0.307      -0.175      -0.145
+    0.0    -0.480     0.333    -0.377     0.115      -0.453      -0.289
+    0.5     2.328     0.291     2.096     2.735       0.979       4.706
+  C5 spread of the per-R means (R = -1 left out): 3.514
+
+smaller C5 spread of the two: 3.417 (line 0.3)
+
+====================================================================================================
+CHECK 4. Moment (r^2) of the u_theta u_z balance, axis to wall. Units R and u_tau. eps is an estimate (plan).
+m = int r^2 (P + Pi_rapid + Pi_slow,C2) / int r^2 C1 eps a_tz. E1: eps = production of k, held inside r/R 0.3;
+E2: not held. share = -int r^2 Pi_rapid / int r^2 P (what the rapid term cancels). need = share for m = 1.
+
+Re_b 5300 (Rome Re_tau0 180, Re_tau 168.4)  N 0.5
+  sign of uw +1
+    eps  const  C1*P      int P   int Pr  int Ps2   int C1        m  m(C2=0)     share      need
+    E1   F1     with    -2.5712   1.0257   0.0007   0.9876    -1.56    -1.56     0.399     1.384
+    E1   F1     without  -2.5712   1.0269   0.0007   0.9876    -1.56    -1.56     0.399     1.384
+    E1   SSG    with    -2.5712  -0.0511   0.3524   0.9329    -2.43    -2.81    -0.020     1.226
+    E1   SSG    without  -2.5712   0.4425   0.3524   0.9329    -1.90    -2.28     0.172     1.226
+    E1   LRR    with    -2.5712   1.0313   0.0000   0.9877    -1.56    -1.56     0.401     1.384
+    E1   LRR    without  -2.5712   1.0313   0.0000   0.9877    -1.56    -1.56     0.401     1.384
+    E2   F1     with    -2.5712   1.0224   0.0008   0.9871    -1.57    -1.57     0.398     1.384
+    E2   F1     without  -2.5712   1.0240   0.0008   0.9871    -1.57    -1.57     0.398     1.384
+    E2   SSG    with    -2.5712  -0.0511   0.3523   0.9324    -2.43    -2.81    -0.020     1.226
+    E2   SSG    without  -2.5712   0.4425   0.3523   0.9324    -1.91    -2.28     0.172     1.226
+    E2   LRR    with    -2.5712   1.0313   0.0000   0.9872    -1.56    -1.56     0.401     1.384
+    E2   LRR    without  -2.5712   1.0313   0.0000   0.9872    -1.56    -1.56     0.401     1.384
+    E1, F1: factor f on eps (in C1 and C2 terms) giving m = 5: -0.313; m = 1.69: -0.926; m = 0.24: -6.539
+    local m(r) at r/R 0.3-0.7: median -20.09, range -36.06 to -12.68; differs from moment m by +1184%
+    F1 at r/R 0.1, 0.3, 0.5, 0.7, 0.9: 0.398 0.890 1.000 1.000 1.000
+  sign of uw -1
+    eps  const  C1*P      int P   int Pr  int Ps2   int C1        m  m(C2=0)     share      need
+    E1   F1     with    -2.5712   1.0281  -0.0006  -0.9876     1.56     1.56     0.400     0.616
+    E1   F1     without  -2.5712   1.0269  -0.0006  -0.9876     1.56     1.56     0.399     0.616
+    E1   SSG    with    -2.5712   0.9362  -0.3406  -0.9329     2.12     1.75     0.364     0.770
+    E1   SSG    without  -2.5712   0.4425  -0.3406  -0.9329     2.65     2.28     0.172     0.770
+    E1   LRR    with    -2.5712   1.0313   0.0000  -0.9877     1.56     1.56     0.401     0.616
+    E1   LRR    without  -2.5712   1.0313   0.0000  -0.9877     1.56     1.56     0.401     0.616
+    E2   F1     with    -2.5712   1.0256  -0.0007  -0.9871     1.57     1.57     0.399     0.616
+    E2   F1     without  -2.5712   1.0240  -0.0007  -0.9871     1.57     1.57     0.398     0.616
+    E2   SSG    with    -2.5712   0.9362  -0.3406  -0.9324     2.12     1.75     0.364     0.770
+    E2   SSG    without  -2.5712   0.4425  -0.3406  -0.9324     2.65     2.28     0.172     0.770
+    E2   LRR    with    -2.5712   1.0313   0.0000  -0.9872     1.56     1.56     0.401     0.616
+    E2   LRR    without  -2.5712   1.0313   0.0000  -0.9872     1.56     1.56     0.401     0.616
+    E1, F1: factor f on eps (in C1 and C2 terms) giving m = 5: 0.313; m = 1.69: 0.925; m = 0.24: 6.528
+    local m(r) at r/R 0.3-0.7: median 20.09, range 12.68 to 36.06; differs from moment m by +1185%
+    F1 at r/R 0.1, 0.3, 0.5, 0.7, 0.9: 0.398 0.890 1.000 1.000 1.000
+
+Re_b 5300 (Rome Re_tau0 180, Re_tau 170.1)  N 1
+  sign of uw +1
+    eps  const  C1*P      int P   int Pr  int Ps2   int C1        m  m(C2=0)     share      need
+    E1   F1     with    -5.1569   1.9744   0.0015   1.3335    -2.39    -2.39     0.383     1.258
+    E1   F1     without  -5.1569   1.9770   0.0015   1.3335    -2.38    -2.38     0.383     1.258
+    E1   SSG    with    -5.1569   0.1668   0.4731   1.2597    -3.59    -3.96     0.032     1.153
+    E1   SSG    without  -5.1569   0.8332   0.4731   1.2597    -3.06    -3.43     0.162     1.153
+    E1   LRR    with    -5.1569   1.9841   0.0000   1.3338    -2.38    -2.38     0.385     1.259
+    E1   LRR    without  -5.1569   1.9841   0.0000   1.3338    -2.38    -2.38     0.385     1.259
+    E2   F1     with    -5.1569   1.9671   0.0016   1.3325    -2.39    -2.39     0.381     1.258
+    E2   F1     without  -5.1569   1.9705   0.0016   1.3325    -2.39    -2.39     0.382     1.258
+    E2   SSG    with    -5.1569   0.1668   0.4731   1.2588    -3.59    -3.96     0.032     1.152
+    E2   SSG    without  -5.1569   0.8332   0.4731   1.2588    -3.06    -3.43     0.162     1.152
+    E2   LRR    with    -5.1569   1.9841   0.0000   1.3329    -2.38    -2.38     0.385     1.258
+    E2   LRR    without  -5.1569   1.9841   0.0000   1.3329    -2.38    -2.38     0.385     1.258
+    E1, F1: factor f on eps (in C1 and C2 terms) giving m = 5: -0.477; m = 1.69: -1.413; m = 0.24: -9.991
+    local m(r) at r/R 0.3-0.7: median -15.24, range -19.29 to -13.13; differs from moment m by +539%
+    F1 at r/R 0.1, 0.3, 0.5, 0.7, 0.9: 0.997 0.899 1.000 1.000 1.000
+  sign of uw -1
+    eps  const  C1*P      int P   int Pr  int Ps2   int C1        m  m(C2=0)     share      need
+    E1   F1     with    -5.1569   1.9795  -0.0015  -1.3335     2.38     2.38     0.384     0.742
+    E1   F1     without  -5.1569   1.9770  -0.0015  -1.3335     2.39     2.38     0.383     0.742
+    E1   SSG    with    -5.1569   1.4997  -0.4581  -1.2597     3.27     2.90     0.291     0.845
+    E1   SSG    without  -5.1569   0.8332  -0.4581  -1.2597     3.80     3.43     0.162     0.845
+    E1   LRR    with    -5.1569   1.9841   0.0000  -1.3338     2.38     2.38     0.385     0.741
+    E1   LRR    without  -5.1569   1.9841   0.0000  -1.3338     2.38     2.38     0.385     0.741
+    E2   F1     with    -5.1569   1.9740  -0.0016  -1.3325     2.39     2.39     0.383     0.742
+    E2   F1     without  -5.1569   1.9705  -0.0016  -1.3325     2.39     2.39     0.382     0.742
+    E2   SSG    with    -5.1569   1.4997  -0.4581  -1.2588     3.27     2.91     0.291     0.845
+    E2   SSG    without  -5.1569   0.8332  -0.4581  -1.2588     3.80     3.43     0.162     0.845
+    E2   LRR    with    -5.1569   1.9841   0.0000  -1.3329     2.38     2.38     0.385     0.742
+    E2   LRR    without  -5.1569   1.9841   0.0000  -1.3329     2.38     2.38     0.385     0.742
+    E1, F1: factor f on eps (in C1 and C2 terms) giving m = 5: 0.477; m = 1.69: 1.411; m = 0.24: 9.974
+    local m(r) at r/R 0.3-0.7: median 15.19, range 13.12 to 19.29; differs from moment m by +537%
+    F1 at r/R 0.1, 0.3, 0.5, 0.7, 0.9: 0.997 0.899 1.000 1.000 1.000
+
+Re_b 19000 (Rome Re_tau0 500, Re_tau 452.6)  N 0.5
+  sign of uw +1
+    eps  const  C1*P      int P   int Pr  int Ps2   int C1        m  m(C2=0)     share      need
+    E1   F1     with    -4.5430   2.0292   0.0000   0.4245    -5.92    -5.92     0.447     1.093
+    E1   F1     without  -4.5430   2.0286   0.0000   0.4245    -5.92    -5.92     0.447     1.093
+    E1   SSG    with    -4.5430   0.7163   0.1721   0.4009    -9.12    -9.55     0.158     1.050
+    E1   SSG    without  -4.5430   0.9283   0.1721   0.4009    -8.59    -9.02     0.204     1.050
+    E1   LRR    with    -4.5430   2.0497   0.0000   0.4245    -5.87    -5.87     0.451     1.093
+    E1   LRR    without  -4.5430   2.0497   0.0000   0.4245    -5.87    -5.87     0.451     1.093
+    E2   F1     with    -4.5430   2.0276   0.0000   0.4241    -5.93    -5.93     0.446     1.093
+    E2   F1     without  -4.5430   2.0271   0.0000   0.4241    -5.93    -5.93     0.446     1.093
+    E2   SSG    with    -4.5430   0.7163   0.1720   0.4005    -9.12    -9.55     0.158     1.050
+    E2   SSG    without  -4.5430   0.9283   0.1720   0.4005    -8.60    -9.03     0.204     1.050
+    E2   LRR    with    -4.5430   2.0497   0.0000   0.4241    -5.88    -5.88     0.451     1.093
+    E2   LRR    without  -4.5430   2.0497   0.0000   0.4241    -5.88    -5.88     0.451     1.093
+    E1, F1: factor f on eps (in C1 and C2 terms) giving m = 5: -1.184; m = 1.69: -3.504; m = 0.24: -24.681
+    local m(r) at r/R 0.3-0.7: median 19.96, range -183.66 to 345.65; differs from moment m by -437%
+    F1 at r/R 0.1, 0.3, 0.5, 0.7, 0.9: 0.032 0.767 0.812 0.999 1.000
+  sign of uw -1
+    eps  const  C1*P      int P   int Pr  int Ps2   int C1        m  m(C2=0)     share      need
+    E1   F1     with    -4.5430   2.0280   0.0001  -0.4245     5.92     5.92     0.446     0.907
+    E1   F1     without  -4.5430   2.0286   0.0001  -0.4245     5.92     5.92     0.447     0.907
+    E1   SSG    with    -4.5430   1.1403  -0.1568  -0.4009     8.88     8.49     0.251     0.946
+    E1   SSG    without  -4.5430   0.9283  -0.1568  -0.4009     9.41     9.02     0.204     0.946
+    E1   LRR    with    -4.5430   2.0497   0.0000  -0.4245     5.87     5.87     0.451     0.907
+    E1   LRR    without  -4.5430   2.0497   0.0000  -0.4245     5.87     5.87     0.451     0.907
+    E2   F1     with    -4.5430   2.0266   0.0001  -0.4241     5.93     5.93     0.446     0.907
+    E2   F1     without  -4.5430   2.0271   0.0001  -0.4241     5.93     5.93     0.446     0.907
+    E2   SSG    with    -4.5430   1.1403  -0.1568  -0.4005     8.89     8.50     0.251     0.946
+    E2   SSG    without  -4.5430   0.9283  -0.1568  -0.4005     9.42     9.03     0.204     0.946
+    E2   LRR    with    -4.5430   2.0497   0.0000  -0.4241     5.88     5.88     0.451     0.907
+    E2   LRR    without  -4.5430   2.0497   0.0000  -0.4241     5.88     5.88     0.451     0.907
+    E1, F1: factor f on eps (in C1 and C2 terms) giving m = 5: 1.185; m = 1.69: 3.505; m = 0.24: 24.651
+    local m(r) at r/R 0.3-0.7: median -20.07, range -346.41 to 183.49; differs from moment m by -439%
+    F1 at r/R 0.1, 0.3, 0.5, 0.7, 0.9: 0.032 0.767 0.812 0.999 1.000
+
+Re_b 19000 (Rome Re_tau0 500, Re_tau 411.5)  N 1
+  sign of uw +1
+    eps  const  C1*P      int P   int Pr  int Ps2   int C1        m  m(C2=0)     share      need
+    E1   F1     with    -9.2187   3.9253   0.0008   1.0024    -5.28    -5.28     0.426     1.109
+    E1   F1     without  -9.2187   3.9269   0.0008   1.0024    -5.28    -5.28     0.426     1.109
+    E1   SSG    with    -9.2187   1.2433   0.3710   0.9469    -8.03    -8.42     0.135     1.062
+    E1   SSG    without  -9.2187   1.7442   0.3710   0.9469    -7.50    -7.89     0.189     1.062
+    E1   LRR    with    -9.2187   3.9425   0.0000   1.0026    -5.26    -5.26     0.428     1.109
+    E1   LRR    without  -9.2187   3.9425   0.0000   1.0026    -5.26    -5.26     0.428     1.109
+    E2   F1     with    -9.2187   3.9188   0.0008   1.0017    -5.29    -5.29     0.425     1.109
+    E2   F1     without  -9.2187   3.9208   0.0008   1.0017    -5.29    -5.29     0.425     1.109
+    E2   SSG    with    -9.2187   1.2433   0.3710   0.9462    -8.04    -8.43     0.135     1.062
+    E2   SSG    without  -9.2187   1.7442   0.3710   0.9462    -7.51    -7.90     0.189     1.062
+    E2   LRR    with    -9.2187   3.9425   0.0000   1.0019    -5.27    -5.27     0.428     1.109
+    E2   LRR    without  -9.2187   3.9425   0.0000   1.0019    -5.27    -5.27     0.428     1.109
+    E1, F1: factor f on eps (in C1 and C2 terms) giving m = 5: -1.056; m = 1.69: -3.126; m = 0.24: -22.074
+    local m(r) at r/R 0.3-0.7: median -30.48, range -229.23 to 707.47; differs from moment m by +477%
+    F1 at r/R 0.1, 0.3, 0.5, 0.7, 0.9: 0.140 0.961 0.983 1.000 1.000
+  sign of uw -1
+    eps  const  C1*P      int P   int Pr  int Ps2   int C1        m  m(C2=0)     share      need
+    E1   F1     with    -9.2187   3.9285  -0.0007  -1.0024     5.28     5.28     0.426     0.891
+    E1   F1     without  -9.2187   3.9269  -0.0007  -1.0024     5.28     5.28     0.426     0.891
+    E1   SSG    with    -9.2187   2.2452  -0.3490  -0.9469     7.73     7.36     0.244     0.935
+    E1   SSG    without  -9.2187   1.7442  -0.3490  -0.9469     8.26     7.89     0.189     0.935
+    E1   LRR    with    -9.2187   3.9425   0.0000  -1.0026     5.26     5.26     0.428     0.891
+    E1   LRR    without  -9.2187   3.9425   0.0000  -1.0026     5.26     5.26     0.428     0.891
+    E2   F1     with    -9.2187   3.9228  -0.0007  -1.0017     5.29     5.29     0.426     0.891
+    E2   F1     without  -9.2187   3.9208  -0.0007  -1.0017     5.29     5.29     0.425     0.891
+    E2   SSG    with    -9.2187   2.2452  -0.3490  -0.9462     7.74     7.37     0.244     0.935
+    E2   SSG    without  -9.2187   1.7442  -0.3490  -0.9462     8.27     7.90     0.189     0.935
+    E2   LRR    with    -9.2187   3.9425   0.0000  -1.0019     5.27     5.27     0.428     0.891
+    E2   LRR    without  -9.2187   3.9425   0.0000  -1.0019     5.27     5.27     0.428     0.891
+    E1, F1: factor f on eps (in C1 and C2 terms) giving m = 5: 1.056; m = 1.69: 3.124; m = 0.24: 22.054
+    local m(r) at r/R 0.3-0.7: median 30.45, range -707.47 to 229.23; differs from moment m by +477%
+    F1 at r/R 0.1, 0.3, 0.5, 0.7, 0.9: 0.140 0.961 0.983 1.000 1.000
