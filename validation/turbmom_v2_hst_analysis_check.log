@@ -3,8 +3,8 @@
 
 2. Whole campaigns through the tool, mean errors 0.7 of the targets
    all constant mode shares  0/ 0: 200 campaigns, met  86%; constant/varies/open  reading 1  98/  0/  2  rapid  99/  0/  1  L  99/  0/  1; any 'varies' 0.0%; most often: neither: both read constant (99%)
-   all constant mode shares 10/ 5: 1000 campaigns, met  87%; constant/varies/open  reading 1  15/  0/ 85  rapid  97/  0/  3  L  16/  4/ 80; any 'varies' 3.8%; most often: no conclusion (80%)
-   all constant mode shares  5/10: 200 campaigns, met  86%; constant/varies/open  reading 1   8/  0/ 92  rapid  59/  0/ 41  L  58/  1/ 42; any 'varies' 0.6%; most often: no conclusion (65%)
+   all constant mode shares 10/ 5: 1000 campaigns, met  87%; constant/varies/open  reading 1  15/  0/ 85  rapid  97/  0/  3  L  16/  0/ 84; any 'varies' 0.0%; most often: no conclusion (84%)
+   all constant mode shares  5/10: 200 campaigns, met  86%; constant/varies/open  reading 1   8/  0/ 92  rapid  58/  0/ 42  L  58/  0/ 42; any 'varies' 0.0%; most often: no conclusion (66%)
    all constant mode shares 10/20: 200 campaigns, met  86%; constant/varies/open  reading 1   0/  0/100  rapid   7/  0/ 93  L   9/  0/ 91; any 'varies' 0.0%; most often: no conclusion (97%)
    all constant mode shares 20/10: 200 campaigns, met  86%; constant/varies/open  reading 1   0/  0/100  rapid  93/  0/  7  L   1/  0/ 99; any 'varies' 0.0%; most often: no conclusion (99%)
    rapid        mode shares  0/ 0: 200 campaigns, met  86%; constant/varies/open  reading 1   2/ 40/ 58  rapid   0/ 81/ 19  L  96/  0/  4; any 'varies' 81.3%; most often: rapid part varies (81%)
@@ -24,12 +24,7 @@ E    time 29, block 59, blocks 50, drift p 0.235; k_max eta 1.76; loss 0.0e+00; 
 A1c  time 36, block 72, blocks 41, drift p 0.403; k_max eta 1.15; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
 Ec   time 40, block 81, blocks 37, drift p 0.602; k_max eta 1.16; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
 all states met
-A1   time 25, block 51, blocks 58, drift p 0.962; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
-A2   time 24, block 48, blocks 62, drift p 0.335; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
-E    time 29, block 59, blocks 50, drift p 0.235; k_max eta 1.76; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
-A1c  time 36, block 72, blocks 41, drift p 0.403; k_max eta 1.15; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
-Ec   time 40, block 81, blocks 37, drift p 0.602; k_max eta 1.16; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
-   before reading 1: reading 1 isn't committed: the split stays closed
+   before reading 1: reading 1 isn't on the remote branch as it is here: the split stays closed
 A1   time 25, block 51, blocks 58, drift p 0.962; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
 A2   time 24, block 48, blocks 62, drift p 0.335; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
 E    time 29, block 59, blocks 50, drift p 0.235; k_max eta 1.76; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
@@ -42,12 +37,16 @@ E: b_33 -0.0611, |b| 0.3355
 A1c: b_33 -0.0381, |b| 0.3072
 Ec: b_33 -0.0587, |b| 0.3365
 blocks - 1: 36
+(10 hashes: configuration, script, rules, seven sample files)
+   written, not committed: reading 1 isn't on the remote branch as it is here: the split stays closed
+   committed, not pushed: reading 1 isn't on the remote branch as it is here: the split stays closed
+   file changed here after the push: reading 1 isn't on the remote branch as it is here: the split stays closed
 A1   time 25, block 51, blocks 58, drift p 0.962; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
 A2   time 24, block 48, blocks 62, drift p 0.335; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
 E    time 29, block 59, blocks 50, drift p 0.235; k_max eta 1.76; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
 A1c  time 36, block 72, blocks 41, drift p 0.403; k_max eta 1.15; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
 Ec   time 40, block 81, blocks 37, drift p 0.602; k_max eta 1.16; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
-   written, not committed: reading 1 isn't committed: the split stays closed
+   one sample taken out of A2: reading 1 computed again differs from the committed file: the split stays closed
 A1   time 25, block 51, blocks 58, drift p 0.962; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
 A2   time 24, block 48, blocks 62, drift p 0.335; k_max eta 1.72; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
 E    time 29, block 59, blocks 50, drift p 0.235; k_max eta 1.76; loss 0.0e+00; mode's share of k 0.000, of -uv -0.000: met
@@ -57,6 +56,7 @@ rapid part: open
 L: constant
 outcome (section 7): no conclusion
 box error times 1.00
+rapid part and L repeated without the mode (box error times 1.00)
 A1: b11 b22 b12, rapid 11-22 33 12, L 11-22 33 12, eps/(S k): +0.1695 -0.1265 -0.1620 -0.3400 +0.1878 +0.2357 -0.3099 +0.0356 +0.1643 +0.3281
     errors: 0.0036 0.0032 0.0021 0.0054 0.0027 0.0029 0.0033 0.0030 0.0036 0.0028; without the mode: +0.1695 -0.1265 -0.1620 -0.3400 +0.1878 +0.2357 -0.3099 +0.0356 +0.1643 +0.3281
 A2: b11 b22 b12, rapid 11-22 33 12, L 11-22 33 12, eps/(S k): +0.1603 -0.1389 -0.1636 -0.3468 +0.1801 +0.2366 -0.2938 +0.0378 +0.1679 +0.3264
