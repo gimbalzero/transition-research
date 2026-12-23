@@ -1,3 +1,5 @@
+> **To be read first (coordinator's ruling, 2026-12-23; note by Maya).** Any law grown from this card carries the smooth-channel rows near 181 and their open-channel twins as calibration rows, for good. Reason: one evaluation of this law as a channel at Re_tau 181 (data only), compared with nothing; reported by the grower.
+
 # Card: the layer with rest places (round 2, pick 5)
 
 `GROWER REPORT  idea=rest_places  commit=d99bcdb` — Kwame. Screen grade throughout. Script: `rest_places.py` beside this card (every number below comes from it).
