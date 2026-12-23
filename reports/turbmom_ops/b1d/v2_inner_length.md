@@ -28,3 +28,8 @@ that could be bent is given with its alternative in the log. No model value is r
    is printed too. Only a miss outside the wide band is called a miss without qualification.
 6. **When the target is gone.** If the wide band, on Q2, reaches 0 (no excess over the own log layer), or if the wide
    band on Q1 is wide enough to hold the plain log law with the profile's own κ, the job stops here.
+7. **Added before the file was opened: is the pipe's offset a grid effect?** The same group publishes its Re_τ 1132 pipe
+   with twice the radial points (328 instead of 164) and with 30R and 45R length, CC BY 4.0. Reading: if halving the
+   radial spacing moves Q1 by at least half of the distance to El Khoury's value (interpolated to the same Re_τ), the offset is a grid effect
+   and Q1 of the coarse series is not used as a band of the pipe. If it moves by less than a quarter, the grid is not
+   the cause and point 5 stands. In between: undecided, point 5 stands. The length runs show the sampling scatter.
