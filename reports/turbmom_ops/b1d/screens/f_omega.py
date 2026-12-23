@@ -253,8 +253,8 @@ def verdicts(model, v):
 
 
 def lines():
-    a, c = L.simulated()
-    print(f"simulations: 15a {a[0]:+.1f} (1000), {a[1]:+.1f} (5200); 15c {c:+.1f}\n")
+    sim_a, sim_c = L.simulated()
+    print(f"simulations: 15a {sim_a[0]:+.1f} (1000), {sim_a[1]:+.1f} (5200); 15c {sim_c:+.1f}\n")
     with Pool(4) as pool:
         out = pool.map(one, [(m, n) for m in MODELS for n in (200, 400)], chunksize=1)
         moved = {m for m in MODELS for x, y in [[o for o in out if o[0] == m]] if any(not L.grid_ok(k, x[2][k], y[2][k]) for k in x[2] if not k.startswith(("9", "gap")))}
@@ -294,8 +294,8 @@ def lines():
         agree[m] = ok
         print(f"   {m}: " + "; ".join(txt) + ("" if ok else "   CODES DON'T AGREE or no result: no verdict on 15a"))
     print("\n15a taken apart: level of the model's own log layer at Re_tau 5186 over 0.401 (y+ 200 to 519), and the excess of y+ 60 to 100 over that layer")
-    own = 100 * ((1 + a[1] / 100) / (1 + c / 100) - 1)
-    print(f"   simulation: own layer {own:+.1f}; excess {c:+.1f} (5186), {100 * ((1 + a[0] / 100) / (1 + own / 100) - 1):+.1f} (1000)")
+    own = 100 * ((1 + sim_a[1] / 100) / (1 + sim_c / 100) - 1)
+    print(f"   simulation: own layer {own:+.1f}; excess {sim_c:+.1f} (5186), {100 * ((1 + sim_a[0] / 100) / (1 + own / 100) - 1):+.1f} (1000)")
     for m in MODELS:
         v = res[m, best[m]]
         o = (1 + v[f"15a channel 5200 kappa {L.KAPPA}"] / 100) / (1 + v["15c excess over own log layer, 5200"] / 100)
