@@ -1,5 +1,7 @@
 # Verdicts on the three wall-layer cards
 
+> **Correction, 2026-12-23** (found by Theo in the row guard's old holes; coordinator's ruling). **Channel row 1 and open-channel rows 17 and 19 are calibration rows for cards P and Q and for anything grown from them.** Neither card has a pipe term, so their law in a pipe has the velocity profile of a channel at the same Re_τ, and the guard was shown only the pipe's bulk number. Pipe 550 lies 0.6% from channel row 1 in Re_τ; pipes 180 and 1000 lie near open-channel rows 17 and 19, within about 2% by estimate, which can't be excluded. Shear profiles were compared there; the channel's bulk number, which the rows score, was never formed. Card R has a pipe term and isn't affected by this. **No verdict changes:** P and Q are dead because they have no value at zero wall stress. Nothing was rerun.
+
 Examiner's report below, verbatim. Scripts and results in [exam/](exam/) (rerun by Clara: identical). Two root paths were made relative afterwards. Key: [key.txt](key.txt), matching the hash in [cards.md](cards.md).
 
 ## Reading (Clara, 2026-12-23)
