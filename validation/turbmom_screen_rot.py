@@ -258,5 +258,5 @@ def results():
 
 if __name__ == "__main__":
     np.seterr(all="ignore")
-    import turbmom_screen_rot_report  # noqa: E402  (it calls results())
-    turbmom_screen_rot_report.report()
+    import turbmom_screen_rot_report_common  # noqa: E402  (it calls results())
+    turbmom_screen_rot_report_common.report()
