@@ -138,3 +138,12 @@ Predicted (design) against found, at Ro 0.9:
 ## Open defect
 
 - `check_not_a_row` compares flow names, so a rotating case at or near zero rotation passes it although it is a plain-flow row. Guarded in this screen's script; the frozen function is unchanged.
+
+## Changes to this page since a09e14f
+
+The first version is at commit a09e14f (`git show a09e14f:reports/turbmom_ops/b1d/screen_rotation_response.md`). Where the text was changed in place afterwards, it said:
+
+- Check 4: "turbulent transport of u_θu_z is large. The design's local numbers would have read H; the moment, which removes transport, does not." **Withdrawn:** that comparison does not measure transport.
+- Check 3: "So the test says the published form fails across the whole range, chiefly where turbulence is suppressed or decaying, not that it fails everywhere." Replaced by the per-R table with the decaying cases apart.
+- EB-RSM pipe: "N 0.5 +2%, N 1 -60%" (rests on an N = 0 solve on a row; no longer quoted).
+- Run 1 at Re_b 10000 and its saved solves included the point Ro = 0.05 (removed, amendment 1 of the plan).
