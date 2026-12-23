@@ -1,4 +1,6 @@
-# The rapid pressure law: what it can depend on (points 1 and 2)
+# The rapid pressure law: what it can depend on
+
+> **The lesson with the widest reach.** With the exact tensors put in, the closure is good to about 0.05. Left to find them itself, in a steady shear whose exact answer is known, it makes **a third too much shear stress** (-0.153 against -0.113). That wrong value lies close to the measured one, -0.156. **A fit to plain shear would have looked like a success.**
 
 **Status: a paper study, not the start of version 2** ([fourth decision](version2_direction.md), judged). 2026-12-23. No split data opened, ours or published. Numbers: `validation/turbmom_v2_rapid_law_state.py`, `turbmom_v2_rapid_law_form1.py`, each with its log (linear theory and algebra only). [Judge](../judge/v2_rapid_law_form1.md) on form 1: sound with limits. [Prior art](../prior_art_reports/rapid_entropy_closure_after.md): N2, medium confidence.
 - **Ledger 141:** the stress alone doesn't fix the rapid part, so **any form needs a declared closure assumption.**
