@@ -14,14 +14,14 @@ def hoyas(tag):
     m = np.loadtxt(f"{DATA}/channel_dns/hoyas_jimenez_Re{tag}.prof", comments="%")
     on = lambda c: np.interp(b[:, 1], m[:, 1], m[:, c])
     k = .5 * (on(3)**2 + on(4)**2 + on(5)**2)
-    return b[:, 0], b[:, 1], on(2), k, -on(10), abs(b[:, 2]), b[:, 5] + b[:, 6]
+    return b[:, 0], b[:, 1], on(2), k, -on(10), abs(b[:, 2]), b[:, 5] + b[:, 6], b[:, 5]
 
 
 def lee(tag):
     r = lambda n: np.loadtxt(f"{DATA}/wall_budget_dns/channel_lee_moser/LM_Channel_{tag}_{n}_prof.dat", comments="%")
     b, m, v = r("RSTE_k"), r("mean"), r("vel_fluc")
     assert np.allclose(b[:, 1], m[:, 1], rtol=1e-4) and np.allclose(b[:, 1], v[:, 1], rtol=1e-4)
-    return b[:, 0], b[:, 1], m[:, 2], v[:, 8], -v[:, 5], abs(b[:, 7]), b[:, 3] + b[:, 6]
+    return b[:, 0], b[:, 1], m[:, 2], v[:, 8], -v[:, 5], abs(b[:, 7]), b[:, 3] + b[:, 6], b[:, 6]
 
 
 SETS = [("Hoyas-Jimenez 547 (row)", hoyas, "550"), ("Hoyas-Jimenez 934 (row)", hoyas, "950"), ("Hoyas-Jimenez 2003 (row)", hoyas, "2000"),
@@ -29,9 +29,10 @@ SETS = [("Hoyas-Jimenez 547 (row)", hoyas, "550"), ("Hoyas-Jimenez 934 (row)", h
 slopes, spread, closes = [], [], []
 print("local C at y/h      " + " ".join(f"{h:6.1f}" for h in HEIGHTS) + "   slope  max/min")
 for name, read, tag in SETS:
-    yh, y, U, k, uv, eps, T = read(tag)
+    yh, y, U, k, uv, eps, T, Tp = read(tag)
     F = trap(T, y)                                   # F = -int_0^y T is the flux; from the centre: int_y^h T
     F = F[-1] - F
+    Fp = trap(Tp, y); Fp = Fp[-1] - Fp                  # the part carried by pressure
     out = y > 30
     miss = abs(F[0]) / np.max(abs(F)[out])
     nut = uv[1:-1] / np.gradient(U, y)[1:-1]
@@ -48,7 +49,7 @@ for name, read, tag in SETS:
         v = loc[np.isfinite(loc)]
         slopes.append(c); spread.append(v.max() / v.min() if v.min() > 0 else np.inf)
         print(f"  reading {lab:26s}"[:20].ljust(20) + " ".join(f"{x:6.2f}" for x in loc) + f"  {c:6.2f}  {spread[-1]:6.2f}   ({lab})")
-    t = uv[1:-1]
+    print("  pressure / turbulent flux" [:20] + " ".join(f"{np.interp(h, yh, Fp) / np.interp(h, yh, F - Fp):6.2f}" for h in HEIGHTS) + "   (negative: pressure carries energy the other way)")
     link = (np.sqrt(np.maximum(nut * eps[1:-1], 0)) / k[1:-1])
     print("  sqrt(nu_t eps)/k  " + " ".join(f"{np.interp(h, hi, link):6.3f}" for h in HEIGHTS) + "   (constant if the two readings agree)")
 lo, hi_ = min(slopes), max(slopes)
