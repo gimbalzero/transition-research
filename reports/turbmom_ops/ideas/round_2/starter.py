@@ -39,20 +39,26 @@ def _profile(flow, Re, shear, n):
 
 def declare_for_examiners():
     """Examiners only (coordinator, 2026-12-23): the four pipes in EXAMINED are declared as calibration flows for every law on every card, channel twins included.
-    It opens these four numbers and nothing else, and says so; nothing about the twin is printed."""
+    It lifts only the check against the channel twins, only for a pipe within 10% of one of the four, and says so.  The check against pipe rows stays for every point."""
     global _declared
     _declared = True
-    print("starter: DECLARED as calibration flows for every law, channel twins included: pipe at Re_tau", ", ".join(map(str, EXAMINED)), "or at Re_b", ", ".join(map(str, EXAMINED.values())))
+    print("starter: DECLARED as calibration flows for every law, channel twins included, within 10%: pipe at Re_tau", ", ".join(map(str, EXAMINED)))
+
+
+def _near_declared(Re):
+    return _declared and any(abs(Re / k - 1) <= 0.10 for k in EXAMINED)
 
 
 def pipe_at_bulk(Re_b, shear, n=4000, tol=1e-6):
-    """after declare_for_examiners(): one of the four pipes at its bulk Reynolds number; returns y, S, U, bulk velocity, Re_tau"""
+    """after declare_for_examiners(): one of the four pipes at its bulk Reynolds number; returns y, S, U, bulk velocity, Re_tau.
+    The search starts at the data's own Re_tau, may not leave 10% around it, and every search point goes through solve() and so past the guard."""
     if not _declared or Re_b not in EXAMINED.values():
         raise ValueError(f"pipe at Re_b {Re_b}: only {list(EXAMINED.values())}, and only after declare_for_examiners()")
-    Re = float(next(k for k, v in EXAMINED.items() if v == Re_b))
+    Re = nominal = float(next(k for k, v in EXAMINED.items() if v == Re_b))
     for step in range(60):
-        y, S, U, Ub = _profile("pipe", Re, shear, n)
-        COUNT["pipe at Re_b (search points too)", Re_b] = COUNT.get(("pipe at Re_b (search points too)", Re_b), 0) + 1
+        if abs(Re / nominal - 1) > 0.10:
+            raise ValueError(f"pipe at Re_b {Re_b}: the search leaves 10% around Re_tau {nominal:g} (it asks for {Re:.4g}); stopped")
+        y, S, U, Ub = solve("pipe", Re, shear, n)
         off = 2 * Re * Ub / Re_b
         if abs(off - 1) < tol:
             return y, S, U, Ub, Re
@@ -71,7 +77,7 @@ def solve(flow, Re, shear, n=4000, pipe_term=""):
     """mean profile in wall units from S+ = shear(y+, tau+, h+), h+ = Re = half height or radius; returns y, S, U, bulk velocity"""
     if any(a <= Re <= b for a, b in DATA_ONLY[flow]):
         raise ValueError(f"{flow} at Re_tau {Re}: data only, no formula is evaluated here")
-    known = _declared and flow == "pipe" and Re in EXAMINED
+    known = flow == "pipe" and _near_declared(Re)
     twin = flow == "pipe" and not pipe_term.strip() and not known
     if twin:
         with _guard.solve("plane", **_same_as_channel(Re)) as g:

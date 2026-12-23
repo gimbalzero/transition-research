@@ -8,7 +8,7 @@ You examine eight cards about one subject: the layer of fluid next to a smooth w
 
 ## What you get
 A folder with eight cards, numbered in random order, each with a script that contains its law; the lines, written and signed before any card existed; the solver file `starter.py` and the row guard; the data files the lines need. Nothing else.
-**Work from these only.** Closed: every other file under `ideas/`, `b1d/screens/`, direction pages, derivations, judge reports, results, `versions.md`, the ledger, scores, run pages, sealed files, and all git history. If a card reminds you of something published, that is no ground for or against it.
+**Work from these only.** Closed: every other file under `ideas/`, `b1d/screens/`, direction pages, derivations, judge reports, results, `versions.md`, the ledger, scores, run pages, sealed files, and all git history. By name also: `wall_layer_lines_v2.md`, every folder and page beginning with `edda_`, `wall_layer_exam/`, `wall_layer_seen_unseen.md`, `memory_forced_flows.md`, the pages `cards/seen_*.md`, and `data/thin_cylinder_neves1992/`. If a card reminds you of something published, that is no ground for or against it.
 Some cards may be controls. Treat all alike, don't guess which, and don't write down a guess.
 
 ## What you do
@@ -23,7 +23,7 @@ Some cards may be controls. Treat all alike, don't guess which, and don't write 
 ## Rules
 - Never change a line, or how it is read, after a number. If a line can be read in two ways, say so before you compute, and give both results.
 - Propose no physics, constant or repair. Set only the one constant the card names, inside its stated bracket.
-- All channel and pipe solves go through `starter.py`. Call `declare_for_examiners()` once at the start: it declares the four simulated pipes (Re_tau 181, 361, 550, 1000, or their bulk Reynolds numbers through `pipe_at_bulk`) as calibration flows for every law on every card, and opens nothing else. Compute, print and compare nothing for a channel at those numbers. For any other pipe, name the pipe term in the call only if step 3 shows that it acts. If a solve is refused, report "refused", and don't look for a way round.
+- All channel and pipe solves go through `starter.py`. Call `declare_for_examiners()` once at the start: it declares the four simulated pipes (Re_tau 181, 361, 550, 1000, or their bulk Reynolds numbers through `pipe_at_bulk`) as calibration flows for every law on every card, and opens nothing else. A search at fixed bulk Reynolds number stays within 10% of the data's Re_tau and every point of it is shown to the guard. If it stops because the law asks for a friction Reynolds number further away, report the number it asked for; if it stops near a row, report "refused". Compute, print and compare nothing for a channel at those numbers. For any other pipe, name the pipe term in the call only if step 3 shows that it acts. If a solve is refused, report "refused", and don't look for a way round.
 - The lines' own bands are the only ones; add none. An unconverged number is "unconverged", neither held nor dead.
 - The remark on thin cylinders in the cards may be reported beside the lines; it is never the ground for a verdict.
 - Count every solve. At most two processes at once. Your own `mktemp -d` directory; commit nothing.

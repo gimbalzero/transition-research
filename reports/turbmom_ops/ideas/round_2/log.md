@@ -81,5 +81,9 @@ Two examiners, all eight cards each; layout and shuffling by a fresh colleague; 
 
 **Forced flows, ruled by the coordinator (2026-12-23):** allowed as a test that can refute and never sets or chooses anything. First and for now only the channel near Re_tau 550 with a smooth force over the whole height, both signs. Order: examination on the signed lines; then, for laws not killed there, a line written from the conditions alone by someone without memory of the results, signed by another; predictions committed; then a blind reading of the figures.
 The lead for direction runs it. Nobody opens the papers before that. Round one's round-trip test may use such flows only after this one is done.
-**Asked of all six growers,** in the same words and without naming a paper: do you remember any published finding on such flows, and did it enter the card? Answers, as given:
+**Asked of all six growers,** in the same words and without naming a paper: do you remember any published finding on such flows, and did it enter the card? The answers stand on a page of their own, `memory_forced_flows.md`, closed to the examiners until their numbers are in.
+
+**Start, by the coordinator (2026-12-23):** the examination on the signed lines W1 to W4 starts as soon as layout, control cards and answers on memory are ready; it doesn't wait for the two further lines out for signature. On W1 to W4 every flow counts as seen: they can kill, none can earn a pass. Passes come from the new lines, for survivors only.
+No card's result goes to the lead for direction or to the colleague testing the new lines before those are signed or dropped.
+*Starter, second repair:* every search point of a pipe at fixed bulk number now goes past the guard, the search stays within 10% of the declared Re_tau, and the declaration lifts only the check against the channel twins (tested: a search that comes within 2% of a pipe row stops).
 
