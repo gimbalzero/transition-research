@@ -142,7 +142,36 @@ is decided after the paper study of a new plan, and judged. *May not be written:
 - The coordinator told the owner at 13:57 UTC that no attempt of the supply study gave anything worth building; the audit narrows that to the length it tried.
 - *Next:* a scout who worked on neither study proposes three foundations, one of them a small fitted set on a published form. The choice is written here with its reason and judged before any work on it.
 
-## Fifth decision, 2026-12-23: PROPOSED, at the judge; no work starts before the ruling
+## Fifth decision, 2026-12-23, 14:09 UTC (coordinator): not a refit of a one-equation model; stress transport, fitted once
+
+**First text withdrawn after the judge.** It proposed a carried viscosity or intensity as host, chosen among at most three on the calibration list. [Ruling](../judge/v2_direction5.md) and [supplement](../judge/v2_direction5_supplement.md): NOT TESTABLE as written; as physics a retreat. D7's kind is known to fail the list, so S-A, the leader of the score table, was the only real candidate;
+and fitting the plain flows alone gives 33 of 115, above our 32, with nothing gained elsewhere. The withdrawn text is kept at the end.
+
+**The frame is chosen by requirements, not by scores.** It must
+1. carry the strength and the size of the eddies, each by its own equation (ledger 144);
+2. contain the effect of rotation and curvature on production exactly, with no constant;
+3. keep a finite viscosity where the stress is zero.
+
+S-A fails 1 and 2; k-omega, SST and k-epsilon fail 2; version 1 fails all three. **Transport of the Reynolds stresses with a scale equation meets all three.** The score table doesn't favour it: SSG/LRR-omega has the lowest total of all columns (15).
+*Exposure:* I know all counts by family, and that the published model passes 8 of the 16 Couette-Poiseuille rows.
+
+**Proposal: version 2 is stress transport with its constants fitted once on our calibration list.** Its base is the [fit plan](version2_fit_plan.md), which was judged GO WITH CONDITIONS and then stopped by T-ID's misfit. What has changed since:
+- T-ID's misfit doesn't lie in the slow runs and the steady states (chi²/dof 1.05); it comes with the fast run and the first shear times. The steady flows mapped here have P/ε of at most 1.73, the fast runs 4.5. No cause has been shown.
+- No judged argument puts any benchmark row out of reach of this class (third decision).
+- Three routes to something better than constant coefficients were tried on paper or by simulation today; none gave a testable law. Waiting for one has produced no version in two days, and the owner's loop is to score a version, learn and improve.
+
+**What must be said openly.** Fast shear is on the calibration list and one constant set doesn't meet it: it is shown as a **known failure**, in the table of every report, not dropped from the list. So this version can't be the final rule. It is no new physics (N0 or N1) and goes in the register as "stress transport, constants refitted on our list".
+Known against the class: D80 (its result for the k-omega class: no scanned set gives channel and Couette drag together), line 15a missed by all models and by P2's fit, P2's wall layer closed for its constant set, 0 of 17 rotating rows by the published constants.
+
+**The plan page has to answer, before any fit** (judge's list, taken over): the flows with quantity, Reynolds numbers, source and limit; objective, weights and one ranking formula; each constant tied to a flow and an identifiability check on made-up data; one flow or quantity left out and predicted; what happens to constants the list can't fix; two grids; all twins declared;
+a prediction by family, written before the fit, for the rows outside the list; the wall treatment, one only, with its reason; rough walls by B_s = 8.5.
+
+**What counts as success:** more passes than version 1r **on rows outside the calibration list** (11 of 52), lost rows shown, beside the published constants on the same rows. The total is given too, split. If the published constants do as well, the refit has shown nothing.
+**Stops:** one fit, no change of constants after a score; plan page not passed by the judge by 27 December, 12:00 UTC; an identifiability check that fails for a constant which moves the predictions.
+**SPEC section 9, Entry,** asks for one broken assumption, a derivation and a prediction. Two assumptions fall together here (ledger 144); a dated SPEC change, "assumptions shown to stand or fall together count as one", goes to the judge with the plan page.
+**Work started:** the plan page only (`claude/v2-stress-plan`). No fit and no solve before the gate.
+
+<details><summary>Withdrawn first text (14:05 UTC)</summary>
 
 **What the scout found** ([report](../ideas/scout_2026-12-23.md)): no strong new physical foundation; first in the ranking, a published one-equation form (Spalart-Allmaras) with its constants fitted once on our calibration list; odds 55% that it raises the best count. Rolls and a spectral length: about 8% each.
 
@@ -154,3 +183,5 @@ is decided after the paper study of a new plan, and judged. *May not be written:
 5. **Known against it.** Channel and pipe rows are calibration rows, so much of any gain is calibration and is counted apart. All of us know the counts by family. D7's kind failed on the annulus (Result 87) and on Couette-Poiseuille flow (Result 89), and its length in the boundary layer (D8); by point 2 it may fail at once. Published corrections for rotation and curvature carry constants set on such flows and stay barred.
 6. **Order:** plan page with bar, flows, limits, fit rule and list of hosts; judge's gate; fits; freeze; judge; one scoring on every row except the final check.
 7. **Stops:** no host meets the bar; or the scoring doesn't raise the best count (32 of 115), which then counts as the first version in a row that doesn't.
+
+</details>
