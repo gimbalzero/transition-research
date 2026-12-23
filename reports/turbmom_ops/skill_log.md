@@ -5,8 +5,8 @@ A trial is done by an agent that didn't write it, with the skill alone.
 
 | Date | Name | Came from | Trial | Outcome |
 |---|---|---|---|---|
-| 2026-12-23 | skill `turbmom-ship` | typed by hand about 1000 times by the coordinator | pending | |
-| 2026-12-23 | skill `turbmom-merge-branch` | about 200 merges by hand | pending | |
+| 2026-12-23 | skill `turbmom-ship` | typed by hand about 1000 times by the coordinator | used for every push since 22e296c; Greta tried 8 cases on a local copy | FIXED: `refs/heads/main` got past the guard; conflict markers passed; `--final` with nothing new started no CI |
+| 2026-12-23 | skill `turbmom-merge-branch` | about 200 merges by hand | Greta merged two real branches on a local copy | FIXED: "keep both sides" had doubled a table row; commands for main added |
 | 2026-12-23 | skill `turbmom-call-judge` | about 190 reports stored with a private script | Pavel stored a real report: identical to the filed one | FIXED: it accepted half an item name and an empty header; adds a search of our own work first |
 | 2026-12-23 | skill `turbmom-scored-run` | launches done from memory and old pages | waits for the next launch: a trial would need a cleared run | |
 | 2026-12-23 | skill `turbmom-ci-triage` | red runs read by hand | Pavel read a real run with four failures and found all four causes | FIXED: running builds were missing from the list, the changed lines weren't shown; two rows added |
