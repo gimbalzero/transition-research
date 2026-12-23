@@ -395,3 +395,12 @@ earlier runs from the same source files on 2026-12-22 (same machine class), 35 o
 4 of 4 (round-wake sweep) are exactly equal, values, histories and step and residual numbers included; two further runs
 of the plane-jet k-omega case that had crashed agree exactly with each other. Counted by script, no value displayed.
 
+## 12. Full replays at `6b64fb3e` (2026-12-22/23)
+
+- Replayed OK by `tools/verify_logs.py`: exact, serr, mms, mms_limiters, mms2, mms3, mmsfine, offrow, second_high_r,
+  residual, residual_detail, rowlimit; and residual_kw at `b4681024`.
+- **spec:** every solve was made afresh. Its pool was stopped when only round-wake k-omega was left (section 11: it had
+  lost a case and would have waited for ever), and the blocks were then compared one by one with the committed log
+  (`tools/b1d_free_case.py`): **20 of 21 identical**, the header's solver tag the same. The lost case (plane jet k-omega,
+  start 1) was run alone. The round-wake k-omega block is run separately and reported here when in.
+
