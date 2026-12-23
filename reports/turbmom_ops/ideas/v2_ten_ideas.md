@@ -160,3 +160,11 @@ R > 0 is the stabilised side, R = -1 zero absolute vorticity, S the shear. "Cond
 
 - **Seen:** the pages named in the task, which include pass counts by family, SPEC section 9 (errors of the reference models and of version 1 on free-shear and some wall rows), and Results 21 and 28 in part. No scores file, sealed file, run folder, injection data or stationary-shear data was opened. None of it set a line, except that the lines of section 1 use the map's and the ledger's numbers.
 - **Not checked:** transport and walls, in every idea. Idea 7 for eddies of finite length. The papers named, beyond search summaries. Each verdict covers the form tested, not everything the word could mean.
+
+## 6. Two later checks, on idea 7 only (asked for by the coordinator after the page was finished)
+With no survivor nothing depends on them. They matter if someone wants to revive the closest idea.
+- **Same idea in other words, in our own record.** Searched: Results, derivations, ledger, backlog. Terms: transient or optimal growth or gain; amplif\*; lifetime, eddy life; horizon; relaminaris\*.
+  - *Hit:* backlog I11, gain over a short time, was tried on 2026-12-11 and **killed at the channel test:** no single time and operator served both walls and free shear (screen-grade). Idea 7 solves for the time instead, but would have to pass the same test. I hadn't said that it was killed.
+  - *Hit:* Results 21 and 26. No single local factor fits both curved channels and rotating pipes, and near relaminarisation on the convex side a local closure fails whatever its factor. Idea 7's factor depends on B alone, so both count against it.
+  - The other hits were about different things.
+- **Identifiability** (map, after condition 16). Idea 7 has no term or constant that vanishes in plain shear: g acts there and is set there. Its *form* away from plain shear is untested by the calibration list, as for any law.
