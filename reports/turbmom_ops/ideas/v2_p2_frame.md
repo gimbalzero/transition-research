@@ -1,6 +1,6 @@
 # P2: the non-rotating frame of version 2 (wall layer, scale equation, transport across the layer)
 
-Status: **paper and test lines, committed before any solve or comparison. For the judge.** Job from the coordinator, 2026-12-23. Algebra:
+Status: **paper and test lines, committed at 448b308 before any solve or comparison; section 4a added after. For the judge.** Job from the coordinator, 2026-12-23. Algebra:
 [script](../../../validation/turbmom_v2_p2_signs.py), `.log` beside it. Conditions 9, 10, 14, 15, 16 are those of [the map](../b1d/what_a_rule_needs.md).
 
 ## 0. Answer on paper
@@ -97,10 +97,25 @@ f = −ln(l/l_ref) at equal y⁺, l_ref **the model's own** channel at Re_τ 520
 **Checks of the code before the judge, on exact limits only:** the ring law of section 2 at high Re_τ (the *model's* pipe against its own channel at Re_τ 20000 and 80000, where no data are used);
 the energy mode's exponent; laminar limits (done for this solver).
 
+## 4a. Exact-limit check of the code (after the lines were pushed at 448b308; no data)
+
+[Script](../../../validation/turbmom_v2_p2_ring.py), `.log` beside it. Model pipe against model channel, published constants. (ln l_pipe − ln l_channel)/(y/R):
+
+| y/R | 0.0003 | 0.00125 | 0.005 | 0.02 | 0.08 |
+|---|---|---|---|---|---|
+| Re_τ 4 000 000 | −0.494 | −0.484 | −0.451 | −0.372 | −0.230 |
+| Re_τ 1 000 000 | −0.459 | −0.482 | −0.451 | −0.372 | −0.230 |
+
+- **The ring law is confirmed in the full stress model:** the slope goes to −½, and k doesn't change (below 0.002). 400 and 800 cells agree to 0.001.
+- **It holds in a narrower range than I assumed.** Second-order parts are large: at y/R 0.08 less than half of it is left. So the 6.2% of section 2 is not a valid estimate at Re_τ 181, where y/R reaches 0.22.
+- **Disclosure: this output hints at line 14.** At Re_τ 20000 the difference near the wall isn't proportional to y. It is flat, about 14 to 18 over Re_τ from y⁺ 6 to 50. Carried down to Re_τ 181 in proportion that would be about 8 to 10%. The lines were
+  committed and pushed before, and I change none of them. For the judge: line 14 is no longer blind to the published model's behaviour either.
+- *Not done:* the energy mode's exponent. In the solution it can't be separated from the forced part, which falls almost as fast.
+
 ## 5. Limits and exposures
 
 - The reduction to k and ε assumes a constant vv/k and no change of the blending: it isn't the stress model itself.
 - Reading the route A page for this job, I saw misses of the published model at mild off-row points: stable rotating wall −31%, pipe at N = 1 −59%, Couette −5%, convex wall. None concerns a line above, except
   that the Couette friction miss is known. No score, run or diagnosis file was opened.
 - **Not covered:** rotation, rolls, rough walls, free surface, density. Injection and suction: closed, not discussed.
-- Screens so far: **0 solves.** Section 2 compares two formulas (n = 1, n = 2) and the n = −1 class with a known number: 3 entries.
+- Screens so far: no solve on a condition's case; the check of section 4a solves pipe and channel at three Re_τ without data (6 entries). Section 2 compares two formulas (n = 1, n = 2) and the n = −1 class with a known number: 3 entries.
