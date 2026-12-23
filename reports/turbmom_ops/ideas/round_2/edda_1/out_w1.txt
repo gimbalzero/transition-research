@@ -1,0 +1,65 @@
+TAB_y100           p361    +7.388  +7.389  +7.389  +7.389
+TAB_y100           p550    +4.363  +4.363  +4.363  +4.363
+TAB_y100           p1000   +2.560  +2.560  +2.560  +2.560
+TAB_y100_fac       p361    +6.568  +6.569  +6.569  +6.569
+TAB_y100_fac       p550    +3.501  +3.501  +3.501  +3.501
+TAB_y100_fac       p1000   +1.634  +1.635  +1.635  +1.635
+TAB_y100_kout      p361    +7.167  +7.167  +7.167  +7.167
+TAB_y100_kout      p550    +4.023  +4.023  +4.023  +4.023
+TAB_y100_kout      p1000   +2.038  +2.038  +2.038  +2.038
+TAB_y200           p361   +11.028 +11.028 +11.028 +11.028
+TAB_y200           p550    +7.340  +7.341  +7.340  +7.340
+TAB_y200           p1000   +4.443  +4.444  +4.443  +4.443
+TAB_y200_fac       p361   +10.005 +10.005 +10.005 +10.005
+TAB_y200_fac       p550    +6.272  +6.273  +6.272  +6.272
+TAB_y200_fac       p1000   +3.302  +3.303  +3.302  +3.302
+TAB_y200_kout      p361   +10.948 +10.948 +10.948 +10.948
+TAB_y200_kout      p550    +7.131  +7.132  +7.132  +7.132
+TAB_y200_kout      p1000   +3.993  +3.993  +3.993  +3.993
+TAB_cross          p361   +12.786 +12.786 +12.786 +12.786
+TAB_cross          p550   +10.802 +10.802 +10.802 +10.803
+TAB_cross          p1000   +9.434  +9.434  +9.434  +9.434
+TAB_cross_fac      p361   +11.714 +11.714 +11.714 +11.714
+TAB_cross_fac      p550    +9.673  +9.674  +9.674  +9.674
+TAB_cross_fac      p1000   +8.227  +8.227  +8.227  +8.227
+TAB_cross_kout     p361   +12.786 +12.786 +12.786 +12.786
+TAB_cross_kout     p550   +10.802 +10.802 +10.802 +10.803
+TAB_cross_kout     p1000   +9.434  +9.434  +9.434  +9.434
+TAB_yh0.2          p361    +5.669  +5.670  +5.670  +5.670
+TAB_yh0.2          p550    +4.877  +4.877  +4.877  +4.877
+TAB_yh0.2          p1000   +4.503  +4.503  +4.503  +4.503
+TAB_yh0.2_fac      p361    +5.288  +5.288  +5.288  +5.288
+TAB_yh0.2_fac      p550    +4.477  +4.476  +4.476  +4.476
+TAB_yh0.2_fac      p1000   +4.074  +4.074  +4.074  +4.074
+TAB_yh0.2_kout     p361    +5.149  +5.150  +5.150  +5.150
+TAB_yh0.2_kout     p550    +4.393  +4.393  +4.393  +4.393
+TAB_yh0.2_kout     p1000   +4.053  +4.053  +4.053  +4.053
+{'TAB_y100': None, 'TAB_y100_fac': ('factor', 0.9912181236265124), 'TAB_y100_kout': ('kappa_out/kappa', 0.9813529918162859), 'TAB_y200': None, 'TAB_y200_fac': ('factor', 0.9892169427588604), 'TAB_y200_kout': ('kappa_out/kappa', 0.9709681718922573), 'TAB_cross': None, 'TAB_cross_fac': ('factor', 0.9890171424792038), 'TAB_cross_kout': ('kappa_out/kappa', 0.9724280688720904), 'TAB_yh0.2': None, 'TAB_yh0.2_fac': ('factor', 0.9960091592880933), 'TAB_yh0.2_kout': ('kappa_out/kappa', 0.970854833203061)}
+plate0670 Re_tau 252 data rise (column, grad, ln-spaced) -0.0077 -0.0045 -0.0086; total stress at y+10,25,40: 0.996 0.972 0.937
+W4 TAB_y100           0670 miss(rise) -0.0058 -0.0057 | alt reading ln(Smodel/Sdata) -0.0062
+W4 TAB_y100_fac       0670 miss(rise) -0.0058 -0.0057 | alt reading ln(Smodel/Sdata) +0.0016
+W4 TAB_y100_kout      0670 miss(rise) -0.0058 -0.0057 | alt reading ln(Smodel/Sdata) -0.0062
+W4 TAB_y200           0670 miss(rise) -0.0058 -0.0057 | alt reading ln(Smodel/Sdata) -0.0062
+W4 TAB_y200_fac       0670 miss(rise) -0.0058 -0.0057 | alt reading ln(Smodel/Sdata) +0.0034
+W4 TAB_y200_kout      0670 miss(rise) -0.0058 -0.0057 | alt reading ln(Smodel/Sdata) -0.0062
+W4 TAB_cross          0670 miss(rise) -0.0058 -0.0057 | alt reading ln(Smodel/Sdata) -0.0062
+W4 TAB_cross_fac      0670 miss(rise) -0.0058 -0.0057 | alt reading ln(Smodel/Sdata) +0.0036
+W4 TAB_cross_kout     0670 miss(rise) -0.0058 -0.0057 | alt reading ln(Smodel/Sdata) -0.0062
+W4 TAB_yh0.2          0670 miss(rise) -0.0058 -0.0057 | alt reading ln(Smodel/Sdata) -0.0062
+W4 TAB_yh0.2_fac      0670 miss(rise) -0.0058 -0.0057 | alt reading ln(Smodel/Sdata) -0.0026
+W4 TAB_yh0.2_kout     0670 miss(rise) -0.0058 -0.0057 | alt reading ln(Smodel/Sdata) -0.0062
+plate1000 Re_tau 359 data rise (column, grad, ln-spaced) -0.0207 -0.0177 -0.0194; total stress at y+10,25,40: 0.998 0.984 0.964
+W4 TAB_y100           1000 miss(rise) +0.0141 +0.0141 | alt reading ln(Smodel/Sdata) +0.0135
+W4 TAB_y100_fac       1000 miss(rise) +0.0141 +0.0141 | alt reading ln(Smodel/Sdata) +0.0213
+W4 TAB_y100_kout      1000 miss(rise) +0.0141 +0.0141 | alt reading ln(Smodel/Sdata) +0.0135
+W4 TAB_y200           1000 miss(rise) +0.0141 +0.0141 | alt reading ln(Smodel/Sdata) +0.0135
+W4 TAB_y200_fac       1000 miss(rise) +0.0141 +0.0141 | alt reading ln(Smodel/Sdata) +0.0231
+W4 TAB_y200_kout      1000 miss(rise) +0.0141 +0.0141 | alt reading ln(Smodel/Sdata) +0.0135
+W4 TAB_cross          1000 miss(rise) +0.0141 +0.0141 | alt reading ln(Smodel/Sdata) +0.0135
+W4 TAB_cross_fac      1000 miss(rise) +0.0141 +0.0141 | alt reading ln(Smodel/Sdata) +0.0233
+W4 TAB_cross_kout     1000 miss(rise) +0.0141 +0.0141 | alt reading ln(Smodel/Sdata) +0.0135
+W4 TAB_yh0.2          1000 miss(rise) +0.0141 +0.0141 | alt reading ln(Smodel/Sdata) +0.0135
+W4 TAB_yh0.2_fac      1000 miss(rise) +0.0141 +0.0141 | alt reading ln(Smodel/Sdata) +0.0171
+W4 TAB_yh0.2_kout     1000 miss(rise) +0.0141 +0.0141 | alt reading ln(Smodel/Sdata) +0.0135
+row guard, edda: 776 solves compared, 0 of them without a result; declared twins met: none
+STOPPED lines 0

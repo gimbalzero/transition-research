@@ -1,0 +1,19 @@
+Written 2026-12-23T16:53:24Z, before the first solve. Edda.
+RULING ON THE DRAFT (commit 3fbf0b14)
+W1  Fair and applicable only after friction is defined. 2%: earned (rows Re_tau 496, 1132: 0.739, 0.952% in U_b -> 1.5-1.9% in C_f at equal Re_b; draft says 1.3).
+    The 0.3-point undecided band has no source in the draft; P2021's 0.3% sampling/discretisation error for C_f would serve.
+    REQUIRED: C_f model/C_f data - 1 at equal Re_b, data Re_b from the file's own integral; dead if >2.3, held if <1.7, else undecided.
+W2  2%->3%: partly earned. The 3.1% is max-min of four channel simulations (Wang 8.17 the outlier; Iwamoto and Lee&Moser agree to 0.1%), at the annulus rows' Re;
+    Re_tau 109 has no second simulation; the pipe at 5300 borrows a channel number. Allowed as a generous limit under research rule 8. Say so in the line. Same definition as W1.
+W3  Exact, fair. REQUIRED: a limit of zero counts as finite; a card whose length uses a quantity of the whole profile says what it is on the unbounded wall layer.
+    It only catches divergence; it does not test "no value where wall stress is zero" for a law whose value is 0.
+W4  Not applicable as written. REQUIRED: model rise = mean ln(S_model(flow)/S_model(channel 5186)), data rise likewise from the data; miss = model rise - data rise;
+    stress on the plate = the simulation's total stress dU+/dy+ - uv+; uniform spacing in y+ 10..40; y+ and S+ in the flow's own units.
+    0.017 is a scatter of channel/pipe simulations applied to a single-source plate; "twice" is a choice. Accepted.
+W5  Cannot be signed: open. A line filled in later can be chosen after numbers. Strike it (or write and test it as a new signed line before any card exists).
+CONSTANT  REQUIRED: the card names before the examination which constant is set, its bracket, and it is set to zero friction error at channel 5186. No named constant: none is set.
+TEST TABLE  Not applicable as written: does not say (a) whether version 1's A is refitted, (b) where the table joins version 1, whether the table is measured or balance uv,
+    or which constant it has, (c) whether "the simulation's own length" uses measured or balance uv. All readings are run; a verdict that depends on the reading is reported.
+PUBLISHED-MODEL CHECK  From memory only (computing is limited to the four controls): a van Driest mixing length with no outer part misses pipe friction by several percent,
+    so W1 rejects it, rightly as a complete law. No published model was computed.
+ALREADY KNOWN TO ME (not blind)  S-DAMP-3/4 errors (A=24.9/25.2) of version 1 and card R at channel 109, 150, pipes 181-1000.

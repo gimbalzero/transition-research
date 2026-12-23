@@ -1,4 +1,6 @@
-# Lines for wall-layer ideas, round two (DRAFT, not signed)
+# Lines for wall-layer ideas, round two (first draft: NOT READY)
+
+> Examined and refused on 2026-12-23 ([report](edda_1/report.md)). Replaced by [version 2](wall_layer_lines_v2.md). Kept unchanged below.
 
 Written by Clara, 2026-12-23, before any card of round two exists. **Not valid until an examiner who isn't Clara has tested them on forms whose fate is known and signed them.** *Not blind:* I know the friction errors of version 1 and of the stopped driving-eddy form in these flows ([S-DAMP-4](../v2_low_re_damping.md), section 15). So the limits are argued from sources, not from those errors.
 Brief: [brief_wall_layer.md](../brief_wall_layer.md). What went wrong last time: [verdicts](../wall_layer_exam/verdicts.md); the lines tested local quantities only and passed a form that fails in friction.

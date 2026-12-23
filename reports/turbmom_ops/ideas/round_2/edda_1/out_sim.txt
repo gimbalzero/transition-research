@@ -1,0 +1,24 @@
+SIM_meas           p361    -0.056  -0.056  -0.056  -0.056
+SIM_meas           p550    -0.045  -0.045  -0.045  -0.045
+SIM_meas           p1000   -0.184  -0.184  -0.184  -0.184
+SIM_meas           c109    +0.026  +0.026  +0.026  +0.026
+SIM_meas           c150    +0.018  +0.018  +0.018  +0.018
+SIM_meas           p181    -0.062  -0.061  -0.062  -0.062
+SIM_meas           c5186   -0.033  -0.032  -0.033  -0.032
+SIM_bal            p361    +0.002  +0.003  +0.003  +0.003
+SIM_bal            p550    +0.001  +0.001  +0.001  +0.001
+SIM_bal            p1000   +0.001  +0.001  +0.001  +0.001
+SIM_bal            c109    +0.027  +0.027  +0.027  +0.027
+SIM_bal            c150    +0.020  +0.019  +0.019  +0.019
+SIM_bal            p181    +0.004  +0.005  +0.005  +0.005
+SIM_bal            c5186   +0.016  +0.016  +0.016  +0.016
+{'SIM_meas': None, 'SIM_bal': None}
+plate0670 Re_tau 252 data rise (column, grad, ln-spaced) -0.0077 -0.0045 -0.0086; total stress at y+10,25,40: 0.996 0.972 0.937
+W4 SIM_meas           0670 miss(rise) -0.0022 -0.0028 | alt reading ln(Smodel/Sdata) -0.0029
+W4 SIM_bal            0670 miss(rise) +0.0395 +0.0389 | alt reading ln(Smodel/Sdata) +0.0384
+plate1000 Re_tau 359 data rise (column, grad, ln-spaced) -0.0207 -0.0177 -0.0194; total stress at y+10,25,40: 0.998 0.984 0.964
+W4 SIM_meas           1000 miss(rise) -0.0023 -0.0027 | alt reading ln(Smodel/Sdata) -0.0028
+W4 SIM_bal            1000 miss(rise) +0.0284 +0.0280 | alt reading ln(Smodel/Sdata) +0.0275
+row guard, edda: 238 solves compared, 0 of them without a result; declared twins met: none
+STOPPED lines 0
+exit 0

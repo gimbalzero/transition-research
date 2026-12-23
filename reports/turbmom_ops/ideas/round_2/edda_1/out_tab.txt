@@ -1,0 +1,22 @@
+TAB_y100           p361    +7.388  +7.389  +7.389  +7.389
+TAB_y100           p550    +4.363  +4.363  +4.363  +4.363
+TAB_y100           p1000   +2.560  +2.560  +2.560  +2.560
+TAB_y100           c109   +26.173 +26.173 +26.173 +26.173
+Traceback (most recent call last):
+  File "run.py", line 31, in <module>
+    vals=[friction(lw,d,m,r)*100 for m,r in (('A',1),('A',2),('B',1),('B',2))]
+          ~~~~~~~~^^^^^^^^^^
+  File "lib.py", line 142, in friction
+    r0,r1,g0=r1,r1-g1*(r1-r0)/(g1-g0),g1; g1=g(r1)
+                                             ~^^^^
+  File "lib.py", line 137, in g
+    ub=bulk(law,d['geo'],Re,method,res,target*Re/Rd); last[Re]=ub
+  File "lib.py", line 105, in bulk
+    with G.solve(name,Re_tau=float(Re),Re_b=float(rebar)) as s:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/b1d_row_guard.py", line 200, in __enter__
+    self.guard._compare(self.problem, self.inputs, "before")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/b1d_row_guard.py", line 183, in _compare
+    raise NearRow(f"{stage} the solve: {text}")
+b1d_row_guard.NearRow: before the solve: plane Re_b 2478.47, Re_tau 162.65: 0.66% from annulus_axial row 28
