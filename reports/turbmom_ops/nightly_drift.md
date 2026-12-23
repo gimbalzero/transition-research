@@ -378,3 +378,8 @@ replay has the same count and contains all 10. In all 45 lines the case, grid, s
 are identical, the constraint residual is 0, and no verdict changes (scaled residual against 1e-4, newton_correction
 against 1e-5). What differs is rounding: residuals of at most 1.4e-11, newton_correction of at most 6e-9, and which unknown
 and node carry the largest of them.
+
+### B1D k-omega sink flow K = 2.75e-06 (one log per class, 2026-12-23)
+`turbmom_b1d_sink_kw_free_stream.py` records solves that differ by machine class on purpose
+(`b1d/sink_kw_free_stream.md`): four of them do not satisfy the k equation on AVX2 and do on AVX-512. Its
+`.x86v3-haswell.log` is a full replay on the emulated AVX2 class (Intel Xeon), for the judge's finding, not as drift.
