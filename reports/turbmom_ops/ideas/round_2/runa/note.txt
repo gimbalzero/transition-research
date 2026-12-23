@@ -1,0 +1,37 @@
+Ines, examiner, mode LINE, commit 89201ecf. Written 2026-12-23T17:32:57Z, before any law is computed by me.
+Not blind: I have read edda_1/edda_2 (V1 and driving-eddy errors in W1/W2 flows) and outer_gain_scatter output. No law at Re_tau 298/396/643 or any G is known to me.
+
+FLOWS: Iwamoto WL6..WL10 (109,150,298,396,643). W6 on 298/396/643 (109,150 also computed as information). W7 on all five.
+Data U_b: trapezoid of the file's U. G: U(centre)-U(y+40), ln-y+ interpolation (also linear and pchip, data only).
+Solver: A = composite Gauss in ln(1+y), closed root; B = bisection root + trapezoid. Plane guard on every solve.
+
+SOUND (must not be killed)
+ S1 each simulation's own length sqrt(-uv)/S (checks solver and data balance; holds nearly by construction).
+ S2 W6: S1 with length altered so shear is x exp(+-0.017) over y+10..40. W7: nothing below y+40 can enter G (exact), so G's own scatter is used:
+    miss = +-0.12 / +-0.14 at Re and the opposite sign or zero at 5186 (arithmetic).
+ S3 another simulation as the law (data only, no solve): Bernardini et al. and Hoyas-Jimenez minus Lee&Moser at 180/550/1000, relative to the same at 2000
+    (stands for 5186), in C_f and G.
+ S4 reference error: constant of a fitted control refit with 5186 U_b changed by +-0.25% (two closest codes) and +-1.26% (widest).
+WRONG AT LOW Re (ought to die)
+ V1  version 1, A=25.2, as it stands.   V1f the same, A refit to 5186.
+ R   driving-eddy form, edda_1 cardR code, A refit to 5186.
+NO LOW-Re RESPONSE IN THE WALL LAYER (measures how cheap a pass is); L5(y+) = balance length of LM 5186, lam5(eta)=L5(eta*Re5)/Re5
+ N1 l+ = min(L5(y+), c Re lam5(y/Re))                                  as is (c=1) and c fit to 5186
+ N2 l+ = min(L5(y+), c Re (0.14-0.08(1-eta)^2-0.06(1-eta)^4))          Nikuradse outer, c fit
+ N3 l+ = 0.401 y+ (1-exp(-y+/A)) (1-eta)^0.639                          damping in y+ only; A fit
+DIAGNOSTIC for Q5 (not a sound law): F = S1 length x (1+-0.05 s(eta)), s a smooth step 0->1 over eta 0.15..0.35: a fault identical in outer units at all Re,
+ applied at every Re and at 5186. If subtracting 5186 is fair, its W7 miss minus S1's is ~0.
+EXPECT
+ W6: V1 and R both held or undecided at 298..643 (their errors at 150 / 361 are about 3%, falling with Re), so W6 probably kills neither.
+ W6: N laws: unsure; size of low-Re effect at 298 perhaps 1-3%.
+ W7: V1, R: unsure. N laws: miss at 109/150 large. F: residual nonzero at 109/150 since y+40 is eta 0.37/0.27.
+
+ADDENDUM 2026-12-23T17:33:53Z, still before any law is computed (name changed to Runa on the coordinator's message; folder path kept).
+WEAK PASS rule, fixed now: per line and flow, look at V1 (as it stands) and at the no-response laws (N1, N1f, N2f, N3f). If V1 holds the flow, or any
+no-response law holds it, a card's pass there is WEAK; if both V1 and a no-response law hold it, it is WEAK outright. Every law of each family is reported, so the
+caller can see which member did it. A flow that gives only weak passes stays if some control that is wrong at low Re dies there (it can still kill), else it is struck.
+(N1..N3 are stand-ins chosen by me; "no-response" is about the wall layer's damping/length in y+, not the (1-eta) factor in N3.)
+Brackets narrowed against the open-channel row at Re_b 147999.8: fits at 5186 use A in 23..29, c in 0.9..1.15.
+17:34:42Z flat run aborted: N2 bracket 0.9..1.15 held no sign change (both ends above 5186 target, 1.15 by 0.02%). Widened to 1.0..1.25; nothing else changed.
+17:35:00Z second flat abort: N2 cannot reach zero error at 5186 by c (for large c the min is L5 everywhere, +0.008% in bulk). N2 is run at c=1.0 (as stated) and c=1.15 (the 5186 error printed); not a root fit. Changed after seeing only 5186 bulk numbers, no Iwamoto flow of N1..N3 computed yet.
+17:36:23Z LATE control, added after the other controls' numbers were seen: M = textbook channel mixing length, l/h=(0.14-0.08(1-eta)^2-0.06(1-eta)^4)(1-exp(-y+/A)); A=26 as published, and A fit at 5186 (bracket 20..32). Purpose: would a line kill a published model that works. Expect: low-Re friction error moderate, W6 uncertain, W7 uncertain.

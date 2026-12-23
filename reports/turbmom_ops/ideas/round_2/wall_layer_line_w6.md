@@ -1,0 +1,12 @@
+# W6: one further line for round two (SIGNED, kill only)
+
+> **Signed with changes by an examiner who isn't the author, 2026-12-23** ([report](runa/report.md)); wording below is the examiner's, word for word. **Frozen from this commit,** beside [W1 to W4](wall_layer_lines_v2.md), which don't change. I had seen no result of any card.
+> **Closed to growers and to the round's lead.** The examiners of the cards get the [cut copy](wall_layer_line_w6_cut.md) only, because this page and the report name controls.
+
+"W6 (kill only). Friction; channels at Re_τ 298, 396, 643 (CH12__PG.WL8, WL9, WL10). Re_τ,data is the header's; U_b⁺,data is the trapezoidal integral of u_mean over y/δ 0 to 1; every case is at Re_b = U_b h/ν = Re_τ,data·U_b⁺,data. Error = C_f,model/C_f,data − 1 = (Re_τ,model/Re_τ,data)² − 1. Solve first at Re_τ,data·√(1−0.023) and ·√(1+0.023). If the law's bulk number is not higher at the second: undecided. Otherwise, if Re_b is not between the two results: dead, beyond 2.3% (positive if both fall below Re_b, negative if both above), no size. Otherwise search inside that bracket only: held if |error| < 1.7%, else undecided. Dead in any flow: dead; held in all three: held; else undecided. No solution, or stopped by the row guard: not run; the number the guard is shown is never changed. The constant is set as in the signed lines. A pass is weak in all three flows and earns nothing: version 1 holds all three, and laws with no low-Reynolds-number wall response also hold 396 and 643. Report it as 'not killed'. Re_τ 298 has one source. The 5186 target's ±0.25% moves each error by about 0.6 points; report this beside the verdict, which it does not change."
+
+**What it is worth: little.** It catches a law that is right at Re_τ 109 and 150 and then goes wrong before 5186. Laws that are wrong at low Reynolds number already die in W2.
+
+**W7 is dropped** (velocity gained above y⁺ 40). *My mistake:* at a given Re_τ this gain depends only on the length above y⁺ 40, so the line can't see the wall layer at all. A law with 20% too much friction at 109 passed it. I had taken "nobody has looked there" for "it tests the idea".
+
+**So nothing in round two can earn a pass by an unseen plane channel.** What remains is W2 at Re_τ 109 and 150, for a card whose grower's own list shows that friction there was not looked at; version 1 fails at 109. Everything else can only kill. The best verdict for most cards is "not killed, not tested".

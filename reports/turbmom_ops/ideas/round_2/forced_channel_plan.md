@@ -16,4 +16,4 @@
 **Row guard** (coordinator, from Theo): a kind "forced channel" exists on a branch, not yet on main. Before the line is signed, the exact stress profiles of both published cases go through it, without any law, and the two distances from the plain channel at Re_τ 547 are written here. From the published force, with η = y/h: τ⁺ = 1 − (1 − 2ε/3) η − ε (η² − η³/3), ε = +4 and −2; 1 at the wall, 0 at the centre (checked by algebra).
 Not done yet: the guard's new version is first attacked by someone else and pushed.
 
-Starts after the examination of [W6 and W7](wall_layer_lines_new_draft.md).
+**From the examination of W7:** a velocity gained between two heights sees the length between those heights only. The forced channel's quantity must lie where the wall layer is, y⁺ 10 to 40, as in W4.

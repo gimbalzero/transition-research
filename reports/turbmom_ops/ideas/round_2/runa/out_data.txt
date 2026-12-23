@@ -1,0 +1,8 @@
+  109: max|S+uv-tau| 0.0000; profile/header bulk-1 -0.010%; bulk from S column/from U -1 +0.045%; G: lin-ln +0.0000, pchip-ln -0.0000, S-column integral - U +0.0008; y+40 at y/h 0.366
+  150: max|S+uv-tau| 0.0001; profile/header bulk-1 -0.005%; bulk from S column/from U -1 +0.031%; G: lin-ln +0.0006, pchip-ln -0.0003, S-column integral - U +0.0006; y+40 at y/h 0.266
+  298: max|S+uv-tau| 0.0001; profile/header bulk-1 -0.001%; bulk from S column/from U -1 +0.016%; G: lin-ln +0.0001, pchip-ln -0.0000, S-column integral - U +0.0004; y+40 at y/h 0.134
+  396: max|S+uv-tau| 0.0013; profile/header bulk-1 -0.000%; bulk from S column/from U -1 +0.012%; G: lin-ln +0.0001, pchip-ln -0.0000, S-column integral - U +0.0003; y+40 at y/h 0.101
+  643: max|S+uv-tau| 0.0027; profile/header bulk-1 -0.001%; bulk from S column/from U -1 +0.035%; G: lin-ln +0.0006, pchip-ln -0.0003, S-column integral - U +0.0010; y+40 at y/h 0.062
+5186: G lin-ln +0.0000, pchip-ln -0.0000; Re_tau 5185.9
+Iwamoto 643 - LM interpolated in ln Re: U_b+ +0.062 (+0.33%)
+Iwamoto 643 - LM interpolated in ln Re: G +0.113 (+1.58%)

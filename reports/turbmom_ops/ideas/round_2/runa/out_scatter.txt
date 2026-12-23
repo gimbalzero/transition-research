@@ -1,0 +1,15 @@
+HJ    180: U_b -0.09% (C_f +0.19%)  G -0.002
+HJ    550: U_b -0.02% (C_f +0.03%)  G -0.020
+HJ    950: U_b +0.13% (C_f -0.25%)  G +0.042
+HJ   2000: U_b -0.25% (C_f +0.50%)  G -0.123
+BPO   180: U_b +0.46% (C_f -0.92%)  G -0.041
+BPO   550: U_b -1.06% (C_f +2.14%)  G -0.139
+BPO  1000: U_b -0.86% (C_f +1.72%)  G -0.037
+BPO  2000: U_b -1.28% (C_f +2.58%)  G -0.141
+relative to the same code at 2000 (as W6/W7 take the reference out):
+HJ    180: C_f error of that code as a law -0.50%   G miss +0.121
+HJ    550: C_f error of that code as a law -0.55%   G miss +0.104
+HJ    950: C_f error of that code as a law -0.80%   G miss +0.165
+BPO   180: C_f error of that code as a law -4.28%   G miss +0.100
+BPO   550: C_f error of that code as a law -0.89%   G miss +0.002
+BPO  1000: C_f error of that code as a law -1.06%   G miss +0.104

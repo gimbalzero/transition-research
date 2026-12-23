@@ -17,4 +17,4 @@ I haven't opened the second versions of the cards. The list of what all six saw 
 
 **At best, two flows of W2 can earn one.** The verdict's condition "holds W2 in all three flows" stays, with pipe 181 counting for failure only.
 
-New lines on conditions nobody in the round has seen: [draft](wall_layer_lines_new_draft.md), not signed, not to be used before it is.
+**New lines on unseen conditions:** [W6](wall_layer_line_w6.md) is signed as kill only, because version 1 and laws without any low-Reynolds-number response hold it easily; W7 is dropped. So they add nothing that can earn a pass.

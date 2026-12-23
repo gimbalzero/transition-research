@@ -1,4 +1,6 @@
-# Two further lines for round two (DRAFT, not signed)
+# Two further lines for round two (DRAFT, superseded)
+
+> **Outcome, 2026-12-23:** W6 [signed with changes, kill only](wall_layer_line_w6.md); W7 not ready and dropped ([report](runa/report.md)). Kept as written.
 
 > **For examiners only.** No law of any kind has been computed on these conditions by the author. Nobody computes one for a card before a fresh examiner has signed.
 
