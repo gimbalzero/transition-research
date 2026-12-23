@@ -47,15 +47,15 @@ def stress_only(r, Bm, G, om, g1s, g3s, g4, g5):
     return .5 * three((.8 - g3s * np.sqrt((b * b).sum())) * S + g4 * (a - np.trace(a) * I / 3) + g5 * (b @ om.T + om @ b.T) - g1s * P * b)
 
 
-def states():
+def states(nm=48):
     out = []
     G = np.zeros((3, 3))
     G[0, 1] = 1.
     for R in (0., -.5, -1.):
-        s = dict(linear_theory(R, 8.))
+        s = dict(linear_theory(R, 8., dt=.02, every=50, nm=nm, nph=2 * nm))
         out += [("shear", f"R {R:+.1f} S t {t:.0f}", s[t], B(R), G, (G - G.T) / 2 * (1 + R)) for t in (1., 2., 4., 8.)]
     for name, g in (("plane strain", np.diag([.5, -.5, 0])), ("contraction", np.diag([1, -.5, -.5]) / 3**.5)):
-        s = strain_theory(g, (1., 2., 4.))
+        s = strain_theory(g, (1., 2., 4.), nm=nm, nph=2 * nm)
         out += [("strain", f"{name} {t:.0f}", s[t], g, g, 0 * g) for t in (1., 2., 4.)]
     return out
 
@@ -66,16 +66,16 @@ def verdict(err, zero, ssg):
     return f"below half of 'five = 0' in {half} of {len(err)} (needs {int(np.ceil(.75*len(err)))}), above SSG in {worse} (needs 0): " + ("PASS" if half >= .75 * len(err) and worse == 0 else "FAIL")
 
 
-def table(forms):
+def table(forms, nm=48):
     """forms: name -> function(M normalised, r, d, Q, Bm, G, om) giving three numbers"""
-    st, err = states(), {k: [] for k in forms}
-    print("   state                 exact 11-22, 33, 12      | rms error: " + "  ".join(f"{k:>9s}" for k in forms))
+    st, err = states(nm), {k: [] for k in forms}
+    print("   state                 exact 11-22, 33, 12      | rms error x 1000: " + "  ".join(f"{k:>9s}" for k in forms))
     for kind, name, M, Bm, G, om in st:
         m, r, d, Q = parts(M)
         e = phi(m, Bm)
         for k, f in forms.items():
             err[k].append(rms(f(m, r, d, Q, Bm, G, om) - e))
-        print(f"   {name:18s} " + " ".join("%+.3f" % x for x in e) + "  |            " + "  ".join(f"{err[k][-1]:9.3f}" for k in forms), flush=True)
+        print(f"   {name:18s} " + " ".join("%+.3f" % x for x in e) + "  |            " + "  ".join(f"{1000*err[k][-1]:9.1f}" for k in forms), flush=True)
     for kind in ("shear", "strain"):
         ix = [i for i, s in enumerate(st) if s[0] == kind]
         print(f"   {kind}:")
@@ -143,8 +143,9 @@ BASE = {"LRR": lambda m, r, d, Q, Bm, G, om: stress_only(r, Bm, G, om, 0, 0, 1.7
         "five = 0": lambda m, r, d, Q, Bm, G, om: phi(M_rd(r, d) + M_q(Q), Bm)}
 
 if __name__ == "__main__":
-    print("1. The known forms by the same criterion")
-    table(BASE)
-    print("\n2. Form 1: the least special set of eddies with the same R, D and Q*. 'R, D only' is printed for information, without a verdict of its own; 'coarse' is form 1 on fewer eddies")
-    fine, coarse = Eddies(), Eddies(28, 56, 14)
-    table({**BASE, "form 1": least_special(fine, True), "coarse": least_special(coarse, True), "R, D only": least_special(fine, False)})
+    fine, coarse = Eddies(64, 128, 24), Eddies()
+    forms = {**BASE, "form 1": least_special(fine, True), "coarse": least_special(coarse, True), "R, D only": least_special(fine, False)}
+    print("Form 1: the least special set of eddies with the same R, D and Q*, beside the known forms. 'R, D only' for information. 'coarse': form 1 on fewer eddies")
+    for nm in (96, 160):
+        print(f"\nLinear theory on {nm} x {2*nm} directions" + ("" if nm == 160 else " (the finer one below decides)"))
+        table(forms, nm)
