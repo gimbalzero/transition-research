@@ -1,0 +1,20 @@
+Lee & Moser   180   Re_tau   182.1   G 3.550   U_b+ 15.668
+Lee & Moser   550   Re_tau   543.5   G 6.689   U_b+ 18.388
+Lee & Moser  1000   Re_tau  1000.5   G 8.313   U_b+ 19.982
+Lee & Moser  2000   Re_tau  1994.8   G 10.147   U_b+ 21.791
+Lee & Moser  5200   Re_tau  5185.9   G 12.344   U_b+ 24.101
+other codes minus Lee & Moser at the same Re_tau
+  180 Hoyas/del Alamo & Jimenez          Re_tau   186.3   G -0.002 (-0.07%)   U_b+ -0.015 (-0.09%)
+  550 Hoyas/del Alamo & Jimenez          Re_tau   546.7   G -0.020 (-0.29%)   U_b+ -0.003 (-0.02%)
+  950 Hoyas/del Alamo & Jimenez          Re_tau   934.0   G +0.042 (+0.52%)   U_b+ +0.025 (+0.13%)
+ 2000 Hoyas/del Alamo & Jimenez          Re_tau  2004.3   G -0.123 (-1.21%)   U_b+ -0.054 (-0.25%)
+  180 Bernardini, Pirozzoli & Orlandi    Re_tau   183.1   G -0.041 (-1.15%)   U_b+ +0.073 (+0.47%)
+  550 Bernardini, Pirozzoli & Orlandi    Re_tau   549.9   G -0.139 (-2.06%)   U_b+ -0.194 (-1.05%)
+ 1000 Bernardini, Pirozzoli & Orlandi    Re_tau   998.7   G -0.037 (-0.45%)   U_b+ -0.170 (-0.85%)
+ 2000 Bernardini, Pirozzoli & Orlandi    Re_tau  2021.6   G -0.141 (-1.38%)   U_b+ -0.276 (-1.26%)
+Iwamoto's channels: bulk velocity from the profile against the header's (no value printed)
+WL6: Re_tau 109.4   header/profile bulk +0.0001   Re_b (U_b h/nu) about 1600; nearest channel row in Re_tau 41%, nearest open-channel row in Re_b 44%
+WL7: Re_tau 150.5   header/profile bulk +0.0000   Re_b (U_b h/nu) about 2300; nearest channel row in Re_tau 19%, nearest open-channel row in Re_b 20%
+WL8: Re_tau 297.9   header/profile bulk +0.0000   Re_b (U_b h/nu) about 5000; nearest channel row in Re_tau 46%, nearest open-channel row in Re_b 50%
+WL9: Re_tau 395.8   header/profile bulk +0.0000   Re_b (U_b h/nu) about 7000; nearest channel row in Re_tau 28%, nearest open-channel row in Re_b 30%
+WL10: Re_tau 642.5   header/profile bulk +0.0000   Re_b (U_b h/nu) about 12100; nearest channel row in Re_tau 18%, nearest open-channel row in Re_b 21%
