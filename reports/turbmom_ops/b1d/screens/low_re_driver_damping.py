@@ -1,5 +1,3 @@
-# WARNING, 2026-12-23: solves candidates at channel Re_tau 1000 (open-channel row 19) without the row guard, also when it is only imported.
-# Don't run or import it before that is repaired: low_re_unguarded.md beside this file.
 """Screen S-DAMP-3: the buffer layer set by one driving eddy (ideas/v2_low_re_damping.md, section 8).  Screen-grade.
 Version 1's constants, unchanged.  Second candidate form; S-DAMP-1 was the first.  The form was written after S-DAMP-2 and the
 split of S-DAMP-1 were read, so L2 is a check of consistency; L1 was not solved for this form before these lines.
@@ -12,6 +10,8 @@ Lines, written and committed before the first run:
   L5  zero-pressure-gradient layer at Re_tau 252 and 359: the form's length on the measured stress falls, over y+ 5 to 15 and
       against channel Re_tau 5200, by no more than 3 points more than the simulation's.
 Any line missed: the form is not the repair as it stands."""
+raise RuntimeError("closed 2026-12-23: this script solves candidates at channel Re_tau 1000 (open-channel row 19) without the row guard, also when it is only "
+                   "imported. Reason: reports/turbmom_ops/b1d/screens/low_re_unguarded.md. The version that made the committed output: commit b9253d58.")
 import contextlib
 import io
 import sys

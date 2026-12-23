@@ -1,5 +1,3 @@
-# WARNING, 2026-12-23: solves candidates at channel Re_tau 1000 (open-channel row 19) without the row guard, also when it is only imported.
-# Don't run or import it before that is repaired: low_re_unguarded.md beside this file.
 """Test S-DAMP-4: the driving-eddy form with A refitted once (ideas/v2_low_re_damping.md, section 15).  Screen-grade.
 Written and committed before the fit.  Why a fit: A was fitted inside another damping and has no meaning in this one.
 kappa, p, q, s keep version 1's values.  One fit, one form.  If any line F, H, C or B misses, this form is finished.
@@ -24,6 +22,8 @@ Lines (friction: C_f at equal bulk Reynolds number, % error; shares: U_b+ error 
 Chosen from set-up alone; no result of these flows was read by this session.  Not untouched by the project: Results 40 and 87 ran
 version 1 on the annuli.  They are not rows.  The channel at 100 is an early simulation from the laboratory of the 109 and 150 cases.
 Sensitivity, never used to choose: edge value 0.8 and 1.25 instead of 1, with the same frozen A."""
+raise RuntimeError("closed 2026-12-23: this script solves candidates at channel Re_tau 1000 (open-channel row 19) without the row guard, also when it is only "
+                   "imported. Reason: reports/turbmom_ops/b1d/screens/low_re_unguarded.md. The version that made the committed output: commit b9253d58.")
 import contextlib
 import io
 import json

@@ -1,5 +1,3 @@
-# WARNING, 2026-12-23: solves candidates at channel Re_tau 1000 (open-channel row 19) without the row guard, also when it is only imported.
-# Don't run or import it before that is repaired: low_re_unguarded.md beside this file.
 """Screen S-DAMP-1: damping by the eddy's own Reynolds number (ideas/v2_low_re_damping.md, section 5).  Screen-grade.
 Lines, written and committed before the first run (constants of version 1, unchanged; one candidate form, version 1 beside it):
   L1  friction at equal bulk Reynolds number within 2% (channel Re_tau 150, pipe Re_b 5300) and 3% (channel Re_tau 109).
@@ -11,6 +9,8 @@ L1 or L2 missed: the form is not the repair.  L3 missed: whatever L1 says, nothi
 L4 missed: the high-Re layer is not kept and the form is rejected as it stands.
 Data: Iwamoto, Suzuki & Kasagi 2002 (CH12__PG.WL6, .WL7; database terms: only percentages and ratios are printed), from
 data/sources/kasagi/ or the directory given; El Khoury et al. 2013, committed.  No benchmark row is solved."""
+raise RuntimeError("closed 2026-12-23: this script solves candidates at channel Re_tau 1000 (open-channel row 19) without the row guard, also when it is only "
+                   "imported. Reason: reports/turbmom_ops/b1d/screens/low_re_unguarded.md. The version that made the committed output: commit b9253d58.")
 import re
 import sys
 from pathlib import Path
