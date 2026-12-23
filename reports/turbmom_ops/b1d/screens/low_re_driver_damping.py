@@ -1,3 +1,5 @@
+# WARNING, 2026-12-23: solves candidates at channel Re_tau 1000 (open-channel row 19) without the row guard, also when it is only imported.
+# Don't run or import it before that is repaired: low_re_unguarded.md beside this file.
 """Screen S-DAMP-3: the buffer layer set by one driving eddy (ideas/v2_low_re_damping.md, section 8).  Screen-grade.
 Version 1's constants, unchanged.  Second candidate form; S-DAMP-1 was the first.  The form was written after S-DAMP-2 and the
 split of S-DAMP-1 were read, so L2 is a check of consistency; L1 was not solved for this form before these lines.

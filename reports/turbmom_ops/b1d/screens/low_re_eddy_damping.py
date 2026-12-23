@@ -1,3 +1,5 @@
+# WARNING, 2026-12-23: solves candidates at channel Re_tau 1000 (open-channel row 19) without the row guard, also when it is only imported.
+# Don't run or import it before that is repaired: low_re_unguarded.md beside this file.
 """Screen S-DAMP-1: damping by the eddy's own Reynolds number (ideas/v2_low_re_damping.md, section 5).  Screen-grade.
 Lines, written and committed before the first run (constants of version 1, unchanged; one candidate form, version 1 beside it):
   L1  friction at equal bulk Reynolds number within 2% (channel Re_tau 150, pipe Re_b 5300) and 3% (channel Re_tau 109).

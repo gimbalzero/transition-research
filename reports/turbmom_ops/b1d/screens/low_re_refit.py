@@ -1,3 +1,5 @@
+# WARNING, 2026-12-23: solves candidates at channel Re_tau 1000 (open-channel row 19) without the row guard, also when it is only imported.
+# Don't run or import it before that is repaired: low_re_unguarded.md beside this file.
 """Test S-DAMP-4: the driving-eddy form with A refitted once (ideas/v2_low_re_damping.md, section 15).  Screen-grade.
 Written and committed before the fit.  Why a fit: A was fitted inside another damping and has no meaning in this one.
 kappa, p, q, s keep version 1's values.  One fit, one form.  If any line F, H, C or B misses, this form is finished.
