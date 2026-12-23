@@ -48,5 +48,12 @@ Four more second versions (all beside the first ones). Comparisons are formula t
 *Astrid on the comparison by eye:* it didn't make the law, but the band y+ 10 to 40 was kept over a 1/y weight and it can't be shown that channel 181 played no part. So, under the ruling, the examiner tests the band at other Reynolds numbers.
 *Slips.* Astrid printed the changes to this log (a closed page) after merging: saw counts, slips, the ruling, and notes on who wrote the lines, no line's content. Kwame: one solve near an annulus row's twin stopped by the guard, not used. Plates were evaluated outside the starter by Mateo and Viktor because it has no plate; pointwise on a free flow.
 *For the examiner, two suggestions from growers:* show every law with its own chosen number moved by a factor of 1.5 (Astrid); the thought experiment E3 separates page, kernel and wall-key laws that look alike in a channel (Viktor, Leila and Kwame, each on their own).
-Still out: the deductible (Noemi).
+
 *Mateo's late change:* after a fact from the archive the law handed in is a new form (F16, a borrowed shape, credited on the card); its width was chosen after sight, as the card says. The version is closed to changes until the examiner's reply round.
+
+**All six second versions are in.** Noemi, the deductible (1b1eba7): about 600 comparisons over both rounds; about 250 solves per run of the script, about eight runs. Two solves stopped by the row guard after they had run, not used. *Sum for the round: about 2600 formula-times-condition comparisons with data,* an estimate, about 700 of them reconstructed.
+
+**A breach reported by Noemi, open until the coordinator rules.** A law without geometry gives in a pipe the same profile as in the channel at the same Re_tau. Noemi ran such forms as pipes at 181, 550 and 1000 and compared them with pipe data only. So the profile of a data-only channel was computed, though no channel datum was looked at.
+*The same holds for my own starter (Maya):* its control law has no geometry and is printed for the pipes at 181 to 1000, and every card's column "law minus its idea" does the same wherever that law has no pipe term. I hadn't seen this when I wrote the starter; its guard looks at the name of the condition only.
+*Proposed:* written on the cards, no change of status for the channel rows, because nothing was compared with or chosen on a channel datum; from now on such a law's pipe runs count as solves of the channel twin in the register.
+
