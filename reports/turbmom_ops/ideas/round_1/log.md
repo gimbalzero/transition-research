@@ -35,7 +35,7 @@ frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow
 ## Counts for the register (as reported by the growers; first versions)
 - All-round room: 13 forms and 0 wall solves in the first version; 18 forms in all and 22 pipe solves by the second.
 - Lock or tumble, first version: 12 forms computed and 2 on paper; about 715 solves of the smooth pipe at three data-pack conditions, all through the row guard.
-- Round-trip test, first version: 9 forms; 164 channel solves at Re_τ 1200 through the row guard (12 more stopped by it before solving, at 550); 2026 made-up periodic flows; 414 a priori solves of one carried equation on measured shear.
+- Round-trip test: 11 forms by the second version; in that round about 100 closure solves at fixed measured channel shear in one code and 1,700 perturbed ones in the other (no mean flow, no friction; not through the guard). First version: 9 forms; 164 channel solves at Re_τ 1200 through the row guard (12 more stopped by it before solving, at 550); 2026 made-up periodic flows; 414 a priori solves of one carried equation on measured shear.
 - Data pack: 0 solves, 0 forms. 12 pipe conditions and 3 boundary layers read, all calibration flows.
 
 ## Names (rule of 2026-12-23; agents already running were named afterwards and weren't told)
