@@ -20,17 +20,20 @@ starts ... 4.2e-04 (cells 12800 and 25600)" compares different grids; it is not 
 | the same, seed 4 (run later) | fails | fails, 102 steps | converges, 34 steps |
 | the transferred state unchanged, emulated AVX2 (run later) | fails | fails, 148 steps | converges, 34 steps |
 
-All five converged solves: change of S -4.174e-04 (GitHub's figure), largest scaled residual 1.9e-9, tighter solve passes
+All five converged solves: change of S -4.174e-04 (GitHub's figure), largest scaled residual 2.1e-9 (seed 3), tighter solve passes
 (S moves at most 1.6e-15), positive everywhere; seeds 1 and 2 differ by at most 1.9e-10 at any node.
 The AVX2 run started from the same 12800 state, which was built on AVX-512.
+In the old committed log, start 2 also converged on 25600, with the same change of S, from a 12800 state within 2.7e-10
+of start 1's.  Its "final S of the two starts ... 4.2e-04" compares 12800 with 25600 cells: it is not a difference
+between the starts.
 
 - The stopping test is not below round-off and the converged 25600 state exists.
-- The transferred state has scaled residual 1.0. The large updates sit at the two turbulent fronts (eta about -0.054 and
+- The transferred state has scaled residual 1.0. The large updates sit at the two turbulent fronts (where they sit, not a proven cause) (eta about -0.054 and
   +0.036), where ln R falls from about -11 to -35 over about ten cells; steps change ln R by 2 to 20 (clipped at 1), and
   a failing path drives the pseudo-time step below 1e-10. Which way the path goes is decided by the last digits.
-- Not shown: how often a perturbed start succeeds (four of four seeds here, all at the third stage).
+- Not shown: how often a perturbed start succeeds (no success rate is claimed).
 
-## Proposal (for a judge)
+## Proposal (for a judge; as ruled and built, see `../judge/rsm_free_second_retry.md` and the note beside the script)
 Items 3 and 4 and the note's two corrections are in the script and note of this branch (coordinator's word); items 1 and 2
 wait for the ruling. The script was not rerun in full, so the committed `.log` is still the old script's.
 1. **Retry, grid solves only.** If all three stages fail from the transferred state, repeat them from that state times
