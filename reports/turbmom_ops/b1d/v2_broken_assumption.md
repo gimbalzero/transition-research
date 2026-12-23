@@ -1,14 +1,14 @@
 # Which assumption broke in T-ID? What is proven, what is not, and how to tell
 
-**Status:** paper, 2026-12-23, for the judge. No fit, no data file read by the script, no test below run. Algebra and linear theory: `validation/turbmom_v2_broken_assumption.py` / `.log`. T-ID's MISFIT ([page](v2_tid.md), section 10) is not audited yet.
+**Status:** paper, 2026-12-23. **[Judged](../judge/v2_broken_assumption.md) at d1032a5b: SOUND WITH LIMITS;** the corrections are in the text. **Test 1 is rewritten and must pass its rehearsal and a new gate;** Test 2 is a reading, after Test 1's text; Test 4 is a record; Tests 3 and 5 are dropped. No test below is run. Algebra and linear theory: `validation/turbmom_v2_broken_assumption.py` / `.log`. T-ID's MISFIT ([page](v2_tid.md), section 10) is upheld with limits.
 Axes 1 stream, 2 gradient, 3 span; x = ε/(S k); time in S t.
 
 ## Answer
-1. **One assumption is false, exactly:** that the rapid pressure follows from the stress alone. Two states with the same stress have different rapid pressure (section 2, E4).
+1. **Two assumptions are false, exactly.** That the rapid pressure follows from the stress alone: two states with the same stress have different rapid pressure (E4). And that slow pressure and uneven dissipation together are -g1 x b: at the onset of shear that fails too (E1).
 2. **Its "constants" can't be constant.** For sheared isotropic turbulence, exact linear theory asks for g4 falling from 3.43 to 0.33 and g5 rising from 0 to 0.32 and falling again.
-3. **No linear set has both the exact early growth and the measured steady shear.** Early growth needs g4 = 24/7; steady shear needs g4 below about 2.
+3. **No linear set has both the exact early growth and the measured steady shear.** Early growth needs g4 = 24/7; steady shear needs g4 below about 2. *This holds for constant g4 and g5 (with g5 < 2). It does not rule out coefficients that vary with P/ε or |b|:* both start at zero and end finite.
 4. **This does not show that it caused the MISFIT.** One *fixed* set can follow linear theory within 0.11 in every b and come within 1.3 spreads of steady shear. The false assumption may do little harm there.
-5. **So I name a suspect, not a culprit.** Test 1 below decides whether it carries the misfit. *Two explanations this week failed because an identity was read as a cause; points 1 to 3 are such identities.*
+5. **So I name a suspect, not a culprit.** Test 1 below is meant to say whether it carries the misfit of a fast paper, if its rehearsal shows that it can. *Two explanations this week failed because an identity was read as a cause; points 1 to 3 are such identities.*
 
 ## 1. The exact equation and what the form assumes
     k-normalised:  2 db/dt = P_ij + (rapid + slow pressure) - (dissipation tensor) - 2 (b + δ/3)(P - x)
@@ -17,15 +17,19 @@ Sizes: change of b when the fault is switched on, S k/ε 16 (fast) and 5 (slow),
 
 | | Assumption | If false, the signature | Size: fast; slow |
 |---|---|---|---|
-| **A1** | rapid part linear in b, constants fixed | from late constants: b_33 too negative and b_11 too high at S t 2 to 4, gone by 8. **In fast and slow runs alike** | **0.08; 0.07** |
+| **A1** | rapid part linear in b, constants fixed | from late constants: b_33 too negative and b_11 too high at S t 2 to 4, gone by 8. In slow runs only if linear theory's drift applies there, which is assumed | **0.08; 0.07** |
 | **A2** | rapid part needs no eddy direction | as A1 along one history. Differs only between two histories that pass the same b | as A1 |
 | **A3** | constants independent of S k/ε | a step between fast and slow runs; **no drift within a run** whose S k/ε is steady | not fixed by theory |
 | **A4** | slow part linear in b, same rate everywhere | grows with x: mainly in slow runs, late, b_11 and b_22. Early: the exact slow part of a Gaussian start is zero, so the form damps too soon | 30% error: 0.03; 0.06 |
 | **A5** | dissipation isotropic, or its anisotropy a fixed multiple of b | the same as A4 if it is such a multiple: then no fault at all. Otherwise unequal among components, grows with x | 0.3 g1 on b_12 alone: 0.01; 0.02 |
 | **A6** | ε/k from the files is right | all components in proportion, as a wrong growth rate | 20% error: 0.01; 0.02 |
 | **A7** | Reynolds trend: one shape, 1/Re_λ or its square | equal residuals at equal Re_λ, fast or slow | not fixed by theory |
-| **A8** | errors as chosen, papers independent | residuals without a common sign between papers | - |
+| **A8** | errors as chosen, papers independent | no common sign between papers; without HOM25 the result sits on both limits (audit) | - |
+| **A9** | b, x and Re_λ are all that differs between sources | papers part although these agree (start spectrum, box, single realisation). **A leading rival:** the two fast papers part late in b_11 | several times the chosen scatter |
+| **A10** | the inputs: ε/k between S t 0 and 2, HOM24's Re_λ | early error in Rogers & Moin; HOM24's Re_λ is too small by 1.43, which bears on A7 | not computed |
+| **A11** | a joint fit keeps each fault in its own constant | a slow-run fault shows up in the rapid constants | not computed |
 
+- *These sizes hold for one base set and the faults written there.*
 - **By size alone,** a fast run is hardly touched by A5 and A6, and by A4 only if the slow part is wrong by far more than 30%. That points to A1 to A3 *if* the misfit sits in the fast runs. Where it sits I have not looked.
 - A slow run can carry any of A1 to A7.
 
@@ -37,12 +41,13 @@ Sizes: change of b when the fault is switched on, S k/ε 16 (fast) and 5 (slow),
 | Order | Fixes | Value | SSG; LRR |
 |---|---|---|---|
 | t | g3 | 0.8 | met |
-| t², b_12 | g3\* | **0:** the exact b_12 is odd in t, and \|b\| puts a t² term in | 1.30; 0 |
+| t², b_12 | g3\* | **0, only as x → 0:** there the exact b_12 is odd in t, and \|b\| puts a t² term in. At finite x the exact term is -x t²/30 for a Gaussian start, and matching it takes g3\* = √2 x (1 - g1) | 1.30; 0 |
 | t², b_11 and b_22 | g4, g5 | **24/7 and 0** (on the exact-symmetry line) | 1.25, 0.40; 1.94, 1.16 |
 | t³, b_12 | g1\* | -207/98 = -2.11 | 1.80; 0 |
-| - | g1 | nothing: it multiplies x | |
+| - | g1 | nothing as x → 0; at first order in x it is tied to g3\* by the line above, so g3\* = 0 at every x would need g1 = 1 | |
 
-- The t² terms of b_11 and b_22 hold at any S k/ε if the start is Gaussian: slow pressure and viscosity enter one order later. *Argued by order counting, not computed.* The g1\* value holds in the rapid limit only.
+- **The t² terms of b_11 and b_22 hold at any S k/ε and from any isotropic start.** At first order slow pressure and uneven dissipation can only be proportional to the strain, so they reach b_12 alone (the judge; computed with viscosity for x up to 1). The g1\* value holds in the rapid limit only.
+- *Real starts:* HOM25's is not exactly isotropic (b up to 0.005) and its next station is S t 2. The anchors bind the form; these data don't show them.
 - **Where it holds is short:** at S t 1 linear theory already asks for g4 2.92 and g5 0.17.
 
 **E2. The drift.** What the exact pressure asks for, with g1\* = 0:
@@ -53,71 +58,110 @@ Sizes: change of b when the fault is switched on, S k/ε 16 (fast) and 5 (slow),
 | g4 | 3.43 | 2.92 | 2.15 | 1.26 | 0.65 | 0.33 |
 | g5 | 0 | 0.17 | 0.31 | 0.29 | 0.18 | 0.10 |
 
-Another g1\* doesn't stop it: with 1.8, g4 runs from 3.4 to -0.7 and g5 from 0 to -1.4. *Remarkable:* SSG's linear part (1.30, 1.25, 0.40) is close to the S t 4 column. That may be how it was tuned; I don't know.
+The drift holds for any constant g1\*: b_33 is zero at S t 0 and again near 3.7, where g4 is 3.43 and about 1.4 whatever g1\* is. For example with g1\* = 1.8, g4 runs from 3.4 to -0.7 and g5 from 0 to -1.4. SSG's linear part (1.30, 1.25, 0.40) is close to the S t 4 column; its g4 and g5 came from an optimisation that used rotating linear theory (prior-art report).
 
 **E3. Early growth and steady shear together: impossible.** In the steady state (2 - g4)/(2 - g5) = 3 (b_11 + b_22)/(b_11 - b_22), whatever g1, g1\*, g3\* and P/ε.
-- E1 gives -0.71. The measured mean gives 0.45, and the spread of the sources allows -0.03 to 1.12.
+- E1 gives -0.71. The measured mean gives 0.45, and the seven sources one by one give 0.33 to 0.65.
 - *With later constants it is nearly possible:* those of S t 6 (g3\* 1.21, g4 0.86, g5 0.23) with g1 = 5.2 come within 1.3 spreads of steady shear, and follow linear theory within 0.11 up to S t 12. (g1 was chosen on the mean steady state quoted on the map; an illustration, not a proposal.)
 
-**E4. Same stress, different pressure.** Eddies that don't vary along the span, with isotropic stress: φ_12/(S k) = 2/3. Isotropic eddies: 2/5. So no function of b, linear or not, is right in general.
+**E4. Same stress, different pressure.** Eddies that don't vary along the span, with isotropic stress: φ_12/(S k) = 2/3. Isotropic eddies: 2/5. So no function of b, linear or not, is right in general. *Known* (Fu & Huang 2009).
 
 **E5. Realizability in plane shear.**
 - v = 0 needs g1 ≥ 2; w = 0 also needs g1\* + g4 ≥ 0 in fast shear.
 - Near v = 0, with stress of the usual sign, g4/3 - g5 - 2 g1\*/3 ≤ 0. SSG -1.18 and LRR -0.51 meet it. **The early anchors don't (+2.55):** a set that starts exactly right breaks down later.
 
-## 3. Tests. Written with predictions, not run
-Data: HOM25 prints rapid and slow pressure and the dissipation tensor at each S t. Brethouwer's R = 0 runs give rapid and slow pressure. Both are on the list; no rotating run is used.
+## 3. Tests
+### Test 1: which lump carries the error of a fast paper? (second version; not run)
+**Two lumps, because only these can be measured in both papers.**
 
-**Test 1, the cause: swap one term at a time.** Integrate HOM25 with the constants T-ID printed for the whole list (a baseline only, since a misfit gives them no meaning), then with one modelled term replaced by the measured one: rapid (A1 to A3), slow (A4), dissipation tensor (A5). Repeat with SSG's linear part and with LRR. Brethouwer: rapid and slow only.
+    rapid R  = the printed rapid part                         model: (0.8 - g3* |b|) S + g4 (..) + g5 (..) - g1* P b
+    lump L   = everything else that isn't exact:              model: -g1 x b
+               slow pressure and uneven dissipation together
 
-| Reading | When |
+L is measured the same way in both papers, from the exact b equation: L = 2 db/dt - production and dilution - R. **No outcome names "slow" or "dissipation" alone.**
+
+| Fork | Fixed |
 |---|---|
-| **that term carries the misfit of the fast runs** | its swap at least halves the rms error of b, no other swap does, **for all three sets** and in both papers |
-| not decided | anything else. Compensating errors between terms would show up here |
+| Baseline | T-ID's whole-list set with the 1/Re_λ trend, as printed: g1 3.53, g1\* 0, g3\* 0.36, g4 0.97, g5 0.69. A baseline only |
+| Votes | that set alone. SSG's linear part and LRR are printed, **no vote** |
+| g1\* P b | in the rapid part. The set has g1\* = 0, so it doesn't matter |
+| Trend | the fitted Reynolds trend is neither added nor taken out |
+| Swap R | model R replaced by the printed R(t); L as modelled, on the run's own b |
+| Swap L | model L replaced by the measured L(t); R as modelled, on the run's own b |
+| Between stations | monotone cubic in time for b, R and L, and in ln x for x; db/dt from the same cubic |
+| Error | rms over b_11, b_22, b_12 at every printed station after the start, equal weights |
+| Papers | HOM25 alone; Brethouwer R = 0, series A and B pooled. **Each is read by itself** |
 
-*Prediction:* rapid carries it, 50%; not decided, 45%; slow or dissipation, 5%.
+**Reading, for each paper.** e0, eR, eL: rms error of the baseline and of the two swaps.
 
-**Test 2, A1 and A2 against A3: does it drift within one run?** No integration. At each time
+| Answer | When |
+|---|---|
+| **rapid carries this paper's error** | e0 ≥ 0.040, eR ≤ 0.5 e0 and eL > 0.5 e0 |
+| **the lump carries it** | e0 ≥ 0.040, eL ≤ 0.5 e0 and eR > 0.5 e0 |
+| not decided | anything else |
 
+- The floor 0.040 is a choice: about four times the 0.011 that sampling every 2 shear times costs (judge).
+- The same name in both papers may be said of these two fast papers, not of fast shear in general. A name in one paper is that paper's; the other's silence is not evidence against it.
+- *It can't separate* A1, A2 and A3 from each other, nor A4 from A5.
+
+**Rehearsal on made-up data, fixed before it was run** (`validation/turbmom_v2_swap_rehearsal.py`).
+- Each made-up set holds every source of T-ID with its times and the errors of [v2_tid.md](v2_tid.md), section 3. The five constants are fitted to it as in T-ID, then Test 1 is read. R carries a reading error of 0.004.
+- A paper's own drift is a real force there: a share between 0 and 1, drawn for each paper, goes into R and the rest into L.
+- True law LRR in half the sets, the "between" set of the T-ID check in the other half.
+
+| World | Fault | Right name |
+|---|---|---|
+| none | - | none |
+| rapid | in the fast runs g3\*, g4, g5 drift with S t as linear theory asks (E2) | rapid |
+| lump, fast runs only | loss of b_12 three times faster there | lump |
+| lump, all runs | loss of b_12 twice as fast everywhere | lump |
+| papers differ | the fast papers' own drift three times larger, shared between R and L | none |
+
+- **Acceptance** (coordinator's line, read strictly): 100 sets per world. In every world and for each paper a wrong name in at most 5%. In the rapid world the right name in at least 60%, for each paper.
+- **If it isn't met, this test can't decide,** and that is the report. The rule may be changed once after the rehearsal, not more.
+
+### Test 2: does the rapid part drift within a run? A reading, after Test 1's text is committed
     X = (φ_11 - φ_22)/(2 b_12) = g5 + g1* (b_11 - b_22),      Y = -1.5 φ_33/b_12 = g4 - 3 g1* b_33      (φ: rapid part over S k)
 
-| Rival | Y from S t 2 to 8, S k/ε nearly steady (14 to 18) |
-|---|---|
-| constants, any g1\* ≥ 0; also A3 to A7 | does not fall while b_33 falls |
-| A1, A2 as in linear theory | falls from about 2.2 to 0.7 |
+With constants and any g1\* ≥ 0, Y does not fall while b_33 falls. In linear theory it falls from about 2.2 at S t 2 to 0.7 at 8. *Holds* if Y(2)/Y(8) ≥ 1.5 in HOM25 and both Brethouwer runs; *against* if ≤ 1.1 in all; otherwise undecided.
 
-*Holds for drift* if Y(2)/Y(8) ≥ 1.5 in HOM25 and both Brethouwer runs; *against* if ≤ 1.1 in all; otherwise undecided. *Prediction:* drift, 85%. **It shows that the constants drift, not that this caused the misfit.** That is Test 1's job.
+"Test 2 is a reading, not a blind test. Brethouwer's rapid part at R = 0 was tabulated in this repository on 2026-12-22 (e87a352) and used in the rotation screen; HOM25's Y(2) = 2.17 was known, so there the reading is only whether Y(8) is at most 1.45. The 85% is not scored as a prediction. Y uses −(rapid11 + rapid33) of Brethouwer's file. The ratio is printed for each run with the range from a reading error of 0.004 on every digitised value; a run whose range crosses 1.5 or 1.1 counts as undecided. 'Holds' says that constant rapid coefficients with g1* ≥ 0 do not describe the rapid part of these fast runs from S t 2 to 8. It says nothing about slow runs, about A1 against A2, or about the cause of the MISFIT."
 
-**Test 3, A7:** T-ID's residuals of slow and fast runs at S t ≥ 6 and equal Re_λ (within 10%). If the trend is the fault they are equal within 0.02 in each component. *Prediction:* not equal, 80%.
+"Test 2 is run only after Test 1's revised text is committed. If it is run earlier, Test 1 may not be called blind for the rapid part."
 
-**Test 4, A6:** d ln k/dt + 2 b_12 + x = 0 is exact. Integrate it over each history and compare with the printed k. The fault matters only if x is off by more than 20%. *Prediction:* within 20%, 90%.
+### Test 4: record only
+"From S t 2 on, the loss used is right within 3% on average in HOM24, Rogers & Moin, HOM25 and Brethouwer B. Brethouwer A and HOM20 take ε from the balance and are no check. Between S t 0 and 2, Rogers & Moin's interpolated loss is too small by 9 to 31%. A6 is not excluded there."
 
-**Test 5, A8:** the sign of the residuals of b_11, b_22, b_12 at S t ≥ 4 in HOM25 and Brethouwer. Chosen errors alone: signs agree by chance only. *Weak:* agreement supports any real fault.
-
-**What the list can't separate: A1 from A2.** Both papers shear isotropic turbulence, so they pass each b once. E4 settles it in principle; how much it matters needs two histories that meet at the same b.
-
-**Order:** 4 and 2 (minutes, no model), then 1, then 3 and 5. If Test 1 is not decided, the report is "the form is inexact in a known way; the cause of the misfit is not identified".
+### Tests 3 and 5: dropped
+Test 3's 0.02 line rejects a true "trend only" world 92% of the time. Test 5 had no pass line and no chance level (judge, findings 10 and 11).
 
 ## 4. Seen before writing
-- **T-ID's printed output,** with the fits beside it: adding the fast runs moves g3\* from 0 to 0.36, g4 from 1.42 to 0.97, g5 from 1.03 to 0.69. *That is the direction of E2. I noticed it before writing;* it is not evidence here, and no residual by run was looked at.
-- HOM24 and HOM20 in full; Rogers & Moin u; b of HOM25 at S t 0, 2 and 4, close to linear theory.
-- **HOM25 at S t 2 with its pressure terms.** From that printed block, by hand: X = 0.28 and Y = 2.17, against 0.31 and 2.15 in linear theory. *So Test 2's first point is known;* the later ones are not.
-- The rotation screen's check 3: SSG's rapid term without g1\* is within 0.02 in the shear component of Brethouwer's R = 0. It speaks against a large error of A1 *in that component*.
+**By me, in this session** (its transcript was searched for it):
+- *T-ID's printed output:* adding the fast runs moves g3\* from 0 to 0.36, g4 from 1.42 to 0.97, g5 from 1.03 to 0.69, the direction of E2.
+- *Stresses:* HOM24, HOM20, Rogers & Moin u; b of HOM25 at S t 0, 2 and 4.
+- *HOM25, pressure and dissipation:* the whole block at S t 2, and **the dissipation anisotropy at S t 4, which the first version of this page left out.** By hand from the block at S t 2: X = 0.28, Y = 2.17 (linear theory: 0.31, 2.15).
+- *Brethouwer, R = 0:* its README prints the slow part at S t 12 (-0.142, 0.107, 0.116) and the first rapid value. **Also left out before.**
+- *The rotation screen's check 3:* only the errors by rotation rate. SSG's rapid term without g1\* is within 0.02 on average in the shear component at R = 0, LRR's within 0.10; and the spread of its constant C5 solved state by state.
+- `ideas/v2_triads.md`: ratios of the slow term's size between rotation rates.
+- *From the judge and the coordinator, since:* b_11 at S t 12 in the two fast papers; T-ID passes from S t 4.5 on with one trend; HOM25's share of the misfit; HOM25's rapid 12 part at S t 0 (0.416).
+
+**In the repository, not opened by me:** `turbmom_v2_requirements_rotation_table.log` (e87a352: b, slow and rapid parts of Brethouwer's runs at every station, R = 0 included), `turbmom_v2_requirements_hom25.log` (HOM25's slow part and removal rates), and R6 and R7 of `v2_requirements.md`. **What the last two report I now know from the ruling:** HOM25's slow term removes b_12 faster than the normal components and isn't aligned with b. That bears on A4 and A5, and the "loss of b_12" faults of the rehearsal have that form.
+- *So Test 1 is not blind to the direction of the lump's fault,* only to its size and to the outcome of the reading.
+- `judge/v2_tid_audit.md` is closed to me: it prints HOM25's columns at S t 8.
 
 ## 5. Not claimed
-- That A1 or A2 caused the MISFIT; that linear stress models are dead; that a nonlinear or direction-carrying term would mend it.
+- That A1 or A2 caused the MISFIT, or is the only false assumption; that ε/k is cleared; that E3 rules out coefficients varying with P/ε or |b|; that linear stress models are dead; that a nonlinear or direction-carrying term would mend it.
 - Any repair, constant or version. No rotating data, score or benchmark row is used.
-- *Novelty:* rapid-distortion results and the failure of stress-only rapid models are published (from memory: Reynolds & Kassinos; Cambon and co-workers). No search was made. E1's comparison order by order is textbook-like.
+- *Novelty:* **N1** by the prior-art report (`pressure_strain_high_shear_before.md`). Nearest: Speziale & Gatski 1994 (linear forms are justified only near equilibrium) and Fu & Huang 2009 (a term in b alone gives one path for all plane flows). E1 with E3, as a limit on constant sets in shear alone, was not found.
 
-## 6. Added 2026-12-23, after the first version (e7733779). Text above unchanged
+## 6. Added 2026-12-23, after the first version (e7733779). Corrected with the ruling
 **The shear number is S k/ε in every history,** not S q²/ε. The exact energy balance, summed from S t 2 on, needs 0.97 to 1.03 times the loss used (`validation/turbmom_v2_shear_number_check.log`); a mix-up would give 2 or 0.5.
 - HOM25's file prints 33.5 for a shear number at the start. That is S q²/ε. T-ID computed S k/ε from the stresses and dissipation (16.8) and is not affected.
 - Brethouwer's A series has ε from this same balance, so there it is no independent check.
-- **This answers most of Test 4 before it was allowed.** I ran it because the coordinator asked for the definition. Averaged over a run, x is right within about 3%. So A6 is not the fault, as a steady error; an error that averages out isn't excluded. Its prediction ("within 20%, 90%") no longer counts as blind.
+- **This answered most of Test 4 before it was allowed,** at the coordinator's request for the definition. *Corrected:* "A6 is not the fault" was too strong. The check starts at S t 2; see the record of Test 4.
 
 **Prior art** (the prior-art agent's report, `pressure_strain_high_shear_before.md`; I haven't read the papers):
 - *Known:* linear forms are justified only near equilibrium (Speziale & Gatski 1994). LRR and SSG give too little |b_12| at shear numbers 15 and 27 (Panda & Warrior 2017). **A pressure term built on b alone, of any degree, gives one path for all plane flows, while linear theory gives several** (Fu & Huang 2009). That is E4's point, so E4 isn't new.
-- *Corrects E2's remark:* SSG's g4 and g5 came from a numerical optimisation in which rotating linear theory was used, so their closeness to the S t 4 column may be no accident.
 - *Not found:* a proof that a linear form can't fit shear alone (E1 with E3), nor a test that attributes the miss at high shear to one term, which is Test 1.
-- *A warning for Tests 1 and 2:* Speziale & Gatski call it ambiguous and misleading to split a model such as SSG into rapid and slow and test the parts. Here it bites in g1\* P b, which could belong to either. Test 2 allows for any g1\*. **Test 1 must be run both ways,** with that term in the rapid and in the slow part, and names a cause only if both agree.
+- *A warning for Tests 1 and 2:* Speziale & Gatski call it ambiguous and misleading to split a model such as SSG into rapid and slow and test the parts. Here it bites in g1\* P b, which could belong to either. *Withdrawn:* running Test 1 both ways, which would have kept it from ever naming the rapid part. Its baseline now has g1\* = 0.
 - Linear theory from that report, read by eye at S t 2: b_22 -0.16, b_12 near -0.17. Here: -0.171, -0.165.
