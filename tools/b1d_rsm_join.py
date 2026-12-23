@@ -49,6 +49,11 @@ FRONT = (
     "Sign: omega^(-1/2) and every normal stress (so k) are positive at every node of every accepted and check solve by "
     "the solvers' starts, grid transfers and step limiter (baseline_rsm.md section 20; "
     "validation/turbmom_b1d_ssglrr_positivity.log, off the rows).",
+    "Acceptance of a solve: one full, unlimited Newton step changes no unknown by more than the tolerance (relative; "
+    "1e-7, the tighter check 1e-8) at a pseudo-time step above 1e4 flow times, the driving value and its constraint "
+    "included. No node-by-node residual is tested in acceptance, neither on limited nor on unlimited unknowns; the "
+    "residual enters through SPEC section 4's held-row correction J^-1 R (central differences, no pseudo-time, held "
+    "above 1e-5).",
 )
 
 

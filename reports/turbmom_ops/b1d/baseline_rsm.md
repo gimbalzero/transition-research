@@ -496,6 +496,9 @@ starts, to 200 cells): no non-positive node value in 15055 states, 164 solves (1
 solves: S/max S 6.9e-6, k 6.5e-13, normal stress 1.7e-13 (the sink's outer flow, where the ambient k is that small by
 design). No sign-only replay of the records is therefore needed.
 
+**What a solve had to pass** (in the publication's fixed text too): the step test of one unlimited Newton step at large
+pseudo-time step. No node-by-node residual is part of it; the held-row correction J^-1 R is the only residual-based test.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
