@@ -1,4 +1,4 @@
-S-A-RC / SST-RC: reduction of N and switch-off [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_rc.py sha256:656c74d21a8ddb9cdb21dee3638cdb5f02c7a0fec56f3a0175a596a309646afe]
+S-A-RC / SST-RC: reduction of N and switch-off [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_rc.py sha256:ac79d9b3bf81806f22401f60024a6fb5d890876fb67b64296d8fc29c27dcce9d]
 curved channel               closed form  max |N|    1.055  differences below 1e-6: PASS
 curved channel               matrix form  max |N|    1.055  differences below 1e-6: PASS
 rotating pipe, moving swirl  closed form  max |N|    6.449  differences below 1e-6: PASS

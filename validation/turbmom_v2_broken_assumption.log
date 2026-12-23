@@ -1,0 +1,70 @@
+1. Exact linear theory from isotropy, power series in S t
+   b11 = -43*t**4/5775 + 16*t**2/315
+   b22 = 977*t**4/51975 - 26*t**2/315
+   b33 = -118*t**4/10395 + 2*t**2/63
+   b12 = 4*t**3/225 - 2*t/15
+   t:   g3 = 0.8, met by construction.  t^2 in b12: exact 0; the form gives sqrt(2)/60 g3s, so g3s = 0
+   t^2 in b11, b22: g4 = 24/7 = 3.4286, g5 = 0 = 0.0000.  t^3 in b12: g1s = -207/98 = -2.1122
+   the exact-symmetry line at that g5 asks for g4 = 24/7 - 9/7 g5 = 3.4286
+
+2. The same theory over finite time (two direction grids agree within 3e-04; series at S t 0.5 within 6e-05)
+   Constants the exact pressure term asks for at each instant. Left: g1s = 0. Right: g1s = 1.8 (SSG)
+     S t    b11     b22     b33     b12      g3s    g4     g5        g3s    g4     g5
+    0.02  +0.000 -0.000 +0.000 -0.003     0.02   3.43   0.00      0.03   3.43   0.00
+    0.50  +0.012 -0.020 +0.007 -0.064     0.36   3.28   0.06      0.69   3.32  -0.00
+    1.00  +0.045 -0.067 +0.023 -0.117     0.57   2.92   0.17      1.20   3.04  -0.03
+    2.00  +0.134 -0.171 +0.037 -0.165     0.78   2.15   0.31      1.89   2.35  -0.24
+    3.00  +0.218 -0.237 +0.019 -0.161     0.97   1.60   0.32      2.38   1.71  -0.50
+    4.00  +0.285 -0.273 -0.011 -0.141     1.11   1.26   0.29      2.69   1.19  -0.72
+    6.00  +0.374 -0.305 -0.069 -0.104     1.21   0.86   0.23      2.95   0.49  -1.00
+    8.00  +0.429 -0.317 -0.112 -0.079     1.23   0.65   0.18      2.99   0.05  -1.16
+   12.00  +0.491 -0.326 -0.165 -0.052     1.20   0.44   0.13      2.94  -0.45  -1.34
+   16.00  +0.526 -0.329 -0.197 -0.038     1.17   0.33   0.10      2.88  -0.73  -1.44
+   Linear theory against the closed form at x = 0, b11 b22 b12:
+      early anchors  S t 2: +0.16 -0.25 -0.14   S t 4: +0.23 -0.38 +0.08   S t 8: +0.06 -0.10 -0.13   S t 16: +0.19 -0.31 -0.13
+      SSG            S t 2: +0.14 -0.10 -0.18   S t 4: +0.22 -0.16 -0.18   S t 8: +0.24 -0.18 -0.17   S t 16: +0.24 -0.18 -0.16
+      LRR            S t 2: +0.08 -0.07 -0.18   S t 4: +0.15 -0.15 -0.20   S t 8: +0.20 -0.19 -0.17   S t 16: +0.21 -0.20 -0.15
+      exact          S t 2.0: +0.13 -0.17 -0.16   S t 4.0: +0.28 -0.27 -0.14   S t 8.0: +0.43 -0.32 -0.08   S t 16.0: +0.53 -0.33 -0.04
+
+3. Long time in linear theory: v dies, b11 -> 2/3 and b22 -> -1/3 with b12 -> 0. A steady state of the closed form there needs, with l = g1s + 2,
+   g4 = g5 = 2 - l and l = 0.8 + 1.2247 g3s. With g3s = 0: g4 = g5 = 1.2, g1s = -1.2. With g1s >= 0: g3s >= 0.98 and g4 = g5 <= 0
+   check: rate of change of the closed form there 0e+00
+
+4. Early anchors and steady shear together. Only g1 is left. Measured steady state (map, condition 1): +0.212 -0.157 -0.156, spread 0.049 0.035 0.010; P/eps 1.28 to 1.84
+   P/eps 1.28: closest at g1 = 18.08: +0.061 -0.099 -0.073; worst component 8.3 spreads off
+   P/eps 1.56: closest at g1 = 20.00: +0.067 -0.108 -0.073; worst component 8.3 spreads off
+   P/eps 1.84: closest at g1 = 20.00: +0.079 -0.128 -0.070; worst component 8.6 spreads off
+   by ratio, whatever g1, g1s, g3s and P/eps: (2 - g4)/(2 - g5) = 3E/D. Early anchors -0.71; measured 0.45; range over the spreads -0.03 to 1.12
+
+4b. The same with the rapid constants linear theory asks for later on (section 2, g1s = 0), kept fixed; only g1 is left
+   from S t 2: g3s 0.78 g4 2.15 g5 0.31: largest error of any b against linear theory up to S t 12: 0.43;  steady shear at P/eps 1.56: g1 9.90, +0.116 -0.123 -0.104, worst component 5.2 spreads off
+   from S t 3: g3s 0.97 g4 1.60 g5 0.32: largest error of any b against linear theory up to S t 12: 0.19;  steady shear at P/eps 1.56: g1 8.11, +0.153 -0.131 -0.116, worst component 4.0 spreads off
+   from S t 4: g3s 1.11 g4 1.26 g5 0.29: largest error of any b against linear theory up to S t 12: 0.08;  steady shear at P/eps 1.56: g1 6.70, +0.195 -0.146 -0.127, worst component 2.9 spreads off
+   from S t 6: g3s 1.21 g4 0.86 g5 0.23: largest error of any b against linear theory up to S t 12: 0.11;  steady shear at P/eps 1.56: g1 5.15, +0.268 -0.174 -0.143, worst component 1.3 spreads off
+   from S t 8: g3s 1.23 g4 0.65 g5 0.18: largest error of any b against linear theory up to S t 12: 0.14;  steady shear at P/eps 1.56: g1 5.90, +0.252 -0.152 -0.148, worst component 0.8 spreads off
+
+5. Realizability in plane shear (a stress component that reaches zero may not go negative)
+   v = 0: b12 = 0 and P = 0, so the rate is x (g1 - 2)/3: g1 >= 2.  w = 0: rate = P (g1s + g4)/3 + x (g1 - 2)/3: also g1s + g4 >= 0 for fast shear
+   near v = 0, first order in b12: rate of v^2 is b12 (g4/3 - g5 - 2 g1s/3). For stress of the usual sign (b12 < 0) the bracket must be <= 0:
+      early anchors  +2.55
+      SSG            -1.18
+      LRR            -0.51
+
+6. Same stress, different pressure. Eddies that don't vary along the span, stress isotropic (b = 0), against isotropic eddies: phi_12/(S k)
+   spanwise-uniform eddies 0.6667; isotropic eddies 0.4000. Any function of b alone gives one value
+
+7. What each fault would leave: change of b11 b22 b33 b12 when it is switched on. Constant S k/eps; base set g1 3.4, g1s 0, and the rapid constants of linear theory at S t 4
+   S k/eps 5                                              S t 2                       S t 4                       S t 8
+      base values                                   +0.16 -0.12 -0.04 -0.18    +0.28 -0.21 -0.07 -0.16    +0.31 -0.23 -0.08 -0.11
+      rapid constants drift as linear theory asks   -0.05 -0.02 +0.07 +0.03    -0.05 -0.01 +0.06 +0.02    +0.02 +0.01 -0.03 -0.02
+      slow term 30% stronger                        -0.02 +0.01 +0.00 +0.01    -0.04 +0.03 +0.01 +0.01    -0.06 +0.04 +0.01 -0.01
+      slow term grows from zero over 2 shear times  +0.03 -0.03 -0.01 -0.02    +0.04 -0.03 -0.01 -0.00    +0.01 -0.01 -0.00 +0.01
+      extra loss of shear stress only, 0.3 g1       -0.01 +0.01 +0.00 +0.01    -0.01 +0.01 +0.00 +0.02    -0.01 +0.01 +0.00 +0.01
+      eps/k 20% too low                             +0.00 -0.00 -0.00 -0.00    +0.01 -0.01 -0.00 -0.00    +0.02 -0.01 -0.00 +0.01
+   S k/eps 16                                              S t 2                       S t 4                       S t 8
+      base values                                   +0.18 -0.13 -0.05 -0.19    +0.33 -0.24 -0.08 -0.17    +0.38 -0.29 -0.10 -0.08
+      rapid constants drift as linear theory asks   -0.05 -0.03 +0.08 +0.03    -0.06 -0.01 +0.07 +0.03    +0.00 +0.01 -0.01 -0.02
+      slow term 30% stronger                        -0.01 +0.00 +0.00 +0.00    -0.02 +0.01 +0.00 +0.00    -0.03 +0.02 +0.01 -0.01
+      slow term grows from zero over 2 shear times  +0.01 -0.01 -0.00 -0.01    +0.02 -0.01 -0.00 +0.00    +0.01 -0.01 -0.00 +0.01
+      extra loss of shear stress only, 0.3 g1       -0.00 +0.00 +0.00 +0.01    -0.00 +0.00 +0.00 +0.01    -0.01 +0.00 +0.00 +0.00
+      eps/k 20% too low                             +0.00 -0.00 -0.00 -0.00    +0.00 -0.00 -0.00 -0.00    +0.01 -0.01 -0.00 +0.00
