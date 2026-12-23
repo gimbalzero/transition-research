@@ -1,15 +1,17 @@
 # The rapid pressure law: what it can depend on (points 1 and 2)
 
-**Status: a paper study, not the start of version 2** ([fourth decision](version2_direction.md), judged). 2026-12-23. No split data opened, ours or published. Numbers: `validation/turbmom_v2_rapid_law_state.py`, `turbmom_v2_rapid_law_form1.py`, each with its log (linear theory and algebra only).
+**Status: a paper study, not the start of version 2** ([fourth decision](version2_direction.md), judged). 2026-12-23. No split data opened, ours or published. Numbers: `validation/turbmom_v2_rapid_law_state.py`, `turbmom_v2_rapid_law_form1.py`, each with its log (linear theory and algebra only). [Judge](../judge/v2_rapid_law_form1.md) on form 1: sound with limits. [Prior art](../prior_art_reports/rapid_entropy_closure_after.md): N2, medium confidence.
 - **Ledger 141:** the stress alone doesn't fix the rapid part, so **any form needs a declared closure assumption.**
 - **Untested in slow shear,** where T-ID's slow runs fit without trouble. **No broken assumption of a version is named.**
 - **Limits:** at most three forms, until 27 December, 12:00 UTC. *Every form tried is counted; one of three: form 1. It passed against linear theory and stopped as a law.* No form is chosen because rotating data prefer it.
 
 ## Answer
-1. **The stress isn't enough, and neither is the stress plus one more tensor, nor plus two.** The exact rapid part needs a fourth-rank average over directions. Stress R, dimensionality D and stropholysis Q\* fix all of it *exactly and without any constant,* except **five numbers in plane flow** (nine in general). Those five are the closure.
-2. **Theory doesn't supply them.** With R, D and Q\* all given, the rapid part can still lie anywhere in a range 0.7 to 1.4 S k wide per number. Setting the five to zero beats a stress-only model at small strain and is no better at large. **One closure assumption without a constant does far better in linear theory: form 1, section 4.**
-3. **Coefficients that follow the state through the stress alone are therefore a fit, not a consequence.** Every published way of doing it brings constants set on linear theory or on shear data.
-4. **Outcome: stopped (section 5).** With its own D and Q\* the law has two sets of constants that fit plain shear equally well, and by the rule fixed beforehand it can't be told from SSG at R = 0. The closure itself stands, for known D and Q\*, in linear theory.
+1. **The study is stopped: no source we may use fixes one of the law's two constants** (section 5). At round plain-shear stresses every c_D from about 5 to infinity fits within the closure's own error.
+2. **What stands, in the judge's words:**
+> "Given the exact R, D and Q\*, one declared maximum-entropy choice, without a fitted number, reproduces the rapid pressure term of linear theory from isotropy better than setting the open numbers to zero, and passed a criterion written beforehand. Other constant-free entropy choices fail that criterion, and nothing is shown for slow or steady turbulence, for other starting states, or for any benchmark row."
+3. The exact rapid part needs a fourth-rank average over directions. R, D and stropholysis Q\* give all of it exactly except five numbers in plane flow, nine in general. *Only three of the five reach the pressure in a given plane shear or strain;* the others matter for carrying D and Q\* forward. **Theory doesn't supply them.**
+4. Coefficients that follow the state through the stress alone are a fit. Every published way of doing it brings constants set on linear theory or on shear data.
+5. One form of three was tried. No second is proposed.
 
 ## 1. What theory and symmetry say
 n is the direction of an eddy's wave vector, M_ijkl = < u_i u_j n_k n_l >. The rapid part is 2 B_mn (M_nimj + M_njmi), with B the mean gradient plus the Coriolis part. **Exact, for shear and rotation alike.**
@@ -28,7 +30,7 @@ n is the direction of an eddy's wave vector, M_ijkl = < u_i u_j n_k n_l >. The r
 | R = -0.5: the same | 0.12 / 0.19 / 0.30 / 0.43 | 0.10 / 0.14 / 0.21 / 0.39 | 0.03 / 0.11 / 0.24 / 0.38 | **0.02 / 0.07 / 0.13 / 0.17** |
 | R = -1: the same | 0.07 / 0.11 / 0.13 / 0.15 | 0.10 / 0.12 / 0.10 / 0.06 | 0.03 / 0.08 / 0.09 / 0.09 | the same as without Q\* |
 
-- *Bound on leaving things out:* over all sets of eddies with the same tensors, the 12 part at R = 0 can lie from -0.33 to 0.79 with R given, -0.14 to 0.72 with D too, -0.14 to 0.62 with Q\* too (true value 0.23, a steady stand-in with b_12 = -0.11). Extreme sets of eddies, so this is what theory *allows,* not what is likely.
+- *Range when things are left out (an inner estimate, on a finite set of directions):* over all sets of eddies with the same tensors, the 12 part at R = 0 can lie from -0.33 to 0.79 with R given, -0.14 to 0.72 with D too, -0.14 to 0.62 with Q\* too (true value 0.23, a steady stand-in with b_12 = -0.11). Extreme sets of eddies, so this is what theory *allows,* not what is likely.
 - **R = -1 is special after all:** starting from isotropy, D equals R there (within 1% up to S t 4 in the sums, noisier later). So no second tensor is needed, and yet the error stays near 0.09. At R = 0 the ratio of D to R changes sign and size with component and time, so D can't be written as a constant times R.
 - *Not covered:* linear theory from isotropy only. A real slow state may lie closer to one form or another.
 
@@ -55,8 +57,18 @@ Withdrawn as a blind test; code check only. For that check: at R = -0.5 the unif
 
 ## 4. Form 1 of 3: the least special set of eddies
 **Assumption (a closure, declared):** of all sets of eddies with the given R, D and Q\*, the real one has the largest entropy relative to isotropic eddies. *An eddy* is a direction of the wave vector and a direction of the velocity at right angles to it, weighted by energy. No constant. It gives only possible states.
-- *Fork, settled before the run:* entropy of this distribution, not of the spectrum tensor as a random Gaussian field (its logarithm). The other choice would be another form.
-- **Name:** for the direction alone this is the published **Bingham closure** (Chaubal & Leal; liquid crystals and fibres). One search found no use of it for eddies with their velocity or for the rapid pressure. So: a *Bingham-type closure,* not a new principle.
+- **A discrete choice, not a consequence.** The entropy is that of a distribution over real velocity directions. Named before the run: not that of a random Gaussian field. *Not seen by me, found by the judge:* two more are as free of constants.
+
+  | Entropy | Shear, of 12 (needs 9) | Strain, of 6 (needs 5) | |
+  |---|---|---|---|
+  | form 1 | 10 | 6 | pass |
+  | matrix (von Neumann) | 10 | 6 | pass |
+  | complex amplitude | 8 | 6 | fail |
+  | Gaussian field, log determinant | 5 to 6 | 4 | fail |
+
+  Physics doesn't pick among them, and their spread belongs to the closure's uncertainty. No switch: that would be another form, chosen after the result.
+- *Why entropy and not the exact distribution:* wave directions *without* weights are exactly angular central Gaussian from isotropy, but the pressure needs them weighted by energy and with the velocity, and for that no closed form is known. Linear theory doesn't produce the entropy form.
+- **Name:** for the direction alone this is the published **Bingham closure** (Chaubal & Leal; liquid crystals and fibres). The prior-art check found no use of it for the rapid pressure. So: a *Bingham-type closure,* not a new principle. The nine open numbers and "five = 0" (Kassinos & Reynolds) are published; Kommalapati et al. 2026 learn the same remainder from linear theory (about 4% median error against 26 to 35% for zero). *Not compared with form 1:* the study has stopped.
 
 **Criterion, committed in 6a563a7a and unchanged:** rms error against linear theory below half that of "five = 0" (R, D, Q\*) in at least three quarters of the twelve states S t 1, 2, 4, 8 at R = 0, -0.5, -1, and nowhere worse than SSG's linear part. If not: stop.
 **Added before the run:** the same criterion for plane strain and an axisymmetric contraction, at times 1, 2, 4 (six states; needs five and none). *Both have to pass.*
@@ -75,20 +87,23 @@ So a pass would mean better than all three, at large strain too.
 
 | Rms error over S k, S t 1 / 2 / 4 / 8 | SSG's linear part | five = 0 | **Form 1 (R, D, Q\*)** | R and D only *(information)* |
 |---|---|---|---|---|
-| R = 0 | 0.10 / 0.14 / 0.18 / 0.15 | 0.02 / 0.07 / 0.15 / 0.23 | **0.012 / 0.050 / 0.058 / 0.010** | 0.035 / 0.067 / 0.048 / 0.009 |
-| R = -0.5 | 0.10 / 0.14 / 0.21 / 0.39 | 0.02 / 0.07 / 0.13 / 0.17 | **0.007 / 0.026 / 0.054 / 0.005** | 0.014 / 0.031 / 0.024 / 0.032 |
-| R = -1 | 0.10 / 0.12 / 0.10 / 0.06 | 0.03 / 0.08 / 0.09 / 0.09 | **0.008 / 0.011 / 0.005 / 0.008** | the same |
-| plane strain, time 1 / 2 / 4 | 0.13 / 0.19 / 0.26 | 0.04 / 0.10 / 0.16 | **0.010 / 0.012 / 0.028** | the same |
-| contraction, time 1 / 2 / 4 | 0.09 / 0.18 / 0.24 | 0.04 / 0.12 / 0.18 | **0.014 / 0.021 / 0.001** | the same |
+| R = 0 | 0.10 / 0.14 / 0.18 / 0.15 | 0.02 / 0.07 / 0.15 / 0.23 | **0.012 / 0.050 / 0.056 / 0.023** | 0.035 / 0.067 / 0.042 / 0.013 |
+| R = -0.5 | 0.10 / 0.14 / 0.21 / 0.39 | 0.02 / 0.07 / 0.14 / 0.17 | **0.007 / 0.026 / 0.056 / 0.010** | 0.014 / 0.031 / 0.021 / 0.030 |
+| R = -1 | 0.10 / 0.12 / 0.10 / 0.06 | 0.03 / 0.08 / 0.10 / 0.09 | **0.008 / 0.011 / 0.004 / 0.004** | the same |
+| plane strain, time 1 / 2 / 4 | 0.13 / 0.19 / 0.24 | 0.04 / 0.10 / 0.15 | **0.010 / 0.012 / 0.007** | the same |
+| contraction, time 1 / 2 / 4 | 0.09 / 0.18 / 0.24 | 0.04 / 0.12 / 0.18 | **0.014 / 0.021 / 0.002** | the same |
+
+*Repaired after the ruling:* linear theory now on 96 × 192 and 160 × 320 directions. The first run used 48 × 96 and wasn't converged late (0.010 at R = 0, S t 8). **Up to S t 4 both grids agree within 1%; at S t 8 and in plane strain at time 4 they still differ by 0.002 to 0.007,** so those entries are good to that only. The verdict is the same on all three grids.
 
 - Below half of "five = 0" in 10 of 12 and 6 of 6 states; never worse than SSG. Fewer eddies in the sum change nothing above 0.005.
 - *The two misses:* R = 0 at S t 1 and 2 (0.55 and 0.74 of "five = 0"). **Plain shear at moderate strain is its weakest place,** and that is where a slow, balanced state's stresses lie. The error there, 0.05 to 0.06, is ten times the 0.005 our simulation aimed at.
-- **Q\* could be left out:** with R and D only the same criterion is met, exactly at the limit in shear (9 of 12). That is one tensor equation less.
+- *R and D only* also meets the criterion with exact inputs, at the limit in shear (9 of 12). **That doesn't make Q\* unnecessary:** carrying its own state, the law without Q\* fails at R = -0.5, S t 8 (judge: 0.29, SSG 0.20).
 
 **What the pass doesn't say**
 - *The comparison isn't even.* Form 1 is given the exact D and Q\*; LRR and SSG get only the stress. It shows that the closure of the five numbers is good, not that a whole model is.
-- Linear theory from isotropy makes smooth sets of eddies, which suits an assumption of this kind. Slow, balanced turbulence is untested.
-- Nothing about slow pressure, dissipation, walls or any row. Nobody has checked it but me.
+- Twelve states are four points on three paths, all from isotropy. From an axisymmetric expansion followed by shear the error is 0.10 to 0.12 (judge; SSG 0.14 to 0.18).
+- **The most serious published warning:** in simulated *slow* plane strain and axisymmetric expansion, the anisotropies of R and D separate far from linear theory, and Kassinos & Reynolds' own extended model fails there (1995 brief, by the prior-art report). *My answer:* I have none. A closure tested in linear theory only may not carry over, and the steady balance below showed its own version of the trouble.
+- Nothing about slow pressure, dissipation, walls or any row. The judge's own code gives the same counts.
 
 ## 5. The law with its own D and Q\*
 **What counts from here on is form 1 with D and Q\* that it finds itself.** Script: `validation/turbmom_v2_rapid_law_steady.py` / `.log`.
@@ -107,6 +122,7 @@ The first term is an average, over the eddies, of what the mean flow does to one
 | A4 slow pressure and dissipation: -g1 (ε/k) b, one g1 | ledger 142, open | the check below |
 | A5 no transport, no wall | homogeneous flow | any wall layer |
 
+- **D's return at one rate is published** in another variable: Kassinos & Reynolds 1995 relax their eddy-axis tensor, tied to D, to isotropy with one coefficient. A2 is that idea, written for D itself and for Q\*, without their rotation and production terms and with nothing of their constants.
 - **If g1 = c_D, this isn't new:** it is linear theory from isotropy with eddies renewed at one rate, our S-V2-1, which failed (too little shear stress).
 - **Does Q\* survive in a steady state? Yes, if A3 holds.** The shear makes it all the time; with one rate its components are 0.02 to 0.03 at R = 0, a tenth to a fifth of the stresses' anisotropy. Its sign follows the shear. At R = -1 it vanishes, since D = R there.
 
@@ -127,8 +143,20 @@ The first term is an average, over the eddies, of what the mean flow does to one
 5. *The law's uncertainty,* per number, in quadrature: form 1's error (the larger at S t 2 and 4, R = 0); half the change between A3 and Q\* = 0; the spread when g1 and c_D are set source by source; the measured error, 0.007. 
 6. **"Differs" from a set:** at least one number is off by more than twice that uncertainty. **If it doesn't differ from all three sets, the study stops.** No other value, weighting or rate is tried.
 
-### Result: the stop line fires
-Rules in 86114593, before the run; numbers: `validation/turbmom_v2_rapid_law_set.py` / `.log`.
+### Can plain shear fix c_D at all? No. The stop rule fires here
+Asked for by the judge; `validation/turbmom_v2_rapid_law_separate.py` / `.log`. Round stresses (0.20, -0.15, -0.15), P/ε = 1.6, no data file. For each c_D: D and Q\* from their balance, then the best g1 for the three stress balances.
+
+| c_D | 4 | 5 | 6 | 8 | 11 | 20 | 50 | 1000 |
+|---|---|---|---|---|---|---|---|---|
+| best g1 | 6.1 | 6.7 | 6.3 | 5.1 | 4.1 | 3.0 | 2.4 | 2.1 |
+| misfit left, over S k | 0.095 | 0.052 | 0.020 | 0.008 | 0.019 | 0.030 | 0.036 | 0.041 |
+
+- **Interval: c_D from about 5 to infinity,** where the misfit stays below form 1's own error at such stresses (0.05 to 0.06). At three other round states the lower end is between 4 and 6 and there is never an upper end.
+- g1 runs from 2 to 7 along it. **The two constants don't separate,** and no other source on the calibration list measures D without a pressure split. By the rule: *a constant that no allowed source fixes.* **The study ends here.**
+- The judge's own balance found the same flatness (0.03 to 0.04) for c_D from 0.5 to 8 without Q\*. The ranges differ; the conclusion doesn't.
+
+### What the setting gave, before that check was made
+*The R = 0 stresses used below are round stand-ins; the stationary-shear data were not opened, and stay closed until a use is frozen and judged.* Rules in 86114593, before the run; numbers: `validation/turbmom_v2_rapid_law_set.py` / `.log`.
 
 **1. Plain shear doesn't fix the constants. Two sets meet the two numbers exactly, and both pass the check.**
 
@@ -140,19 +168,19 @@ Rules in 86114593, before the run; numbers: `validation/turbmom_v2_rapid_law_set
 
 - With Q\* = 0 no solution was found from six starts, so half of A3's uncertainty couldn't be computed. Two of the seven sources have none either.
 
-**2. The question at R = 0: the law does not differ from all three sets.** By the rule fixed beforehand the largest difference is 1.2 times the uncertainty from SSG and 1.4 from T-ID's set; only LRR's is just above 2. **The study stops.**
+**2. The question at R = 0: by that rule the law does not differ from all three sets.** By the rule fixed beforehand the largest difference is 1.2 times the uncertainty from SSG and 1.4 from T-ID's set; only LRR's is just above 2. **The study stops.**
 
 **3. The rule didn't foresee two solutions, and that matters.** It took the first one found for each source, which mixes the two and widens the spread. *For information:* the larger-g1 solution taken alone would differ from all three sets (4 to 7 times its uncertainty); the smaller one can't be told from SSG (0.7). **I don't use this to go on:** choosing the first because it differs would be choosing by the wanted outcome, and nothing on the calibration list prefers it. The split at R = 0 could decide, but then it would *set* a constant, not test a law.
 
 **4. The warning stands above both.** Where the exact answer is known, the law with its own D and Q\* makes a third too much shear stress. Both solutions carry that error.
 
-**What broke, named:** A2, that a rate c_D for D can be fixed from stresses alone; and A1 in use: form 1 is good at *given* D and Q\*, not good enough to find them.
+**What broke, named:** that a rate c_D for D can be fixed from stresses alone; and A1 in use: form 1 is good at *given* D and Q\*, not good enough to find them.
 
-**What stands:** form 1 as a closure of the five numbers when R, D and Q\* are known, in linear theory. It would need measured D, or its nonlinear part, from a source that isn't a pressure split. I know of none held here.
+**What stands:** the quoted sentence at the top, no more. To go on, the law would need measured D, or its nonlinear part, from a source that isn't a pressure split. I know of none held here.
 **What this doesn't show:** anything about the class of stress laws, about slow shear, or about a benchmark row. One form of three was tried; **I propose no second:** theory forces none, and the missing piece is D's nonlinear part, not the rapid closure.
 **Saved:** the R = 0 production runs, about 3 machine-days, have no frozen law to test.
 
 ## 6. Seen, and not checked
 - **Rotating data seen:** of Brethouwer's runs, k, the per-rate errors of an earlier screen of rapid terms, ratios of the slow part, three slow values at R = 0; P1's comparison at R = -1; the first estimates of T-ID's rotation test; the held rotating pipe's stress balances. **They choose no form here.**
 - **Other data seen:** rapid and slow parts of HOM25 and of Brethouwer at R = 0 (Tests 1 and 2); per-rate errors and slow-part ratios of his rotating runs; the channel table in the audit; published stationary stresses at R = 0; P1's results.
-- **Not read:** Girimaji 2000, Mishra & Girimaji 2017, Kassinos 1995 and 2001, Ristorcelli 1995 in the original. Miller et al.: the sections on data, M and its results. Chaubal & Leal: name only. **A proper prior-art check of form 1 is due before it is called ours.**
+- **Not read:** Girimaji 2000, Mishra & Girimaji 2017, Kassinos 1995 and 2001, Ristorcelli 1995 in the original. Miller et al.: the sections on data, M and its results. Chaubal & Leal: name only. The 1995 brief: through the prior-art report.
