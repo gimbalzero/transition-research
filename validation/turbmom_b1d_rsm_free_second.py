@@ -9,7 +9,7 @@ Discretisation (staggered finite differences on a uniform grid; NOT a cell finit
     into another's production or pressure-strain term; the velocity gradient there is the compact two-node difference;
   * half domain: mirror images across eta = 0; free edges: the cell beyond the edge holds the ambient value;
   * momentum is used once integrated for jets and wakes (G = 0 at every midpoint), written as d f/d(pseudo-time);
-    F by the trapezoidal rule; the velocity in the convective momentum term is biased to the outer (upstream) side;
+    F by the trapezoidal rule (round jet: in eta^2); the velocity in the convective momentum term is biased to the outer (upstream) side;
   * central second-order differences, except convection: second-order upwind with van Albada limited slopes, for the
     positive quantities written as r (ln r)'; the omega cross term is formed from one-cell gradients at the faces;
   * normal stresses and omega are Newton unknowns through their logarithms, so every iterate has them positive;
@@ -171,6 +171,10 @@ class Problem:
 
         fm = 0.5 * (f[1:] + f[:-1])  # midpoints
         Fm = 0.5 * (F[1:] + F[:-1])
+        if self.kind == "jet" and m:
+            # round jet: F = int f d(eta^2 / 2).  The mean of the two node values is twice F at the first midpoint, which
+            # puts a grid-independent jump of f next to the axis
+            Fm = F[:-1] + 0.5 * (em ** 2 - eta[:-1] ** 2) * (3 * f[:-1] + f[1:]) / 4
         sh = sign * (f[1:] - f[:-1]) / h
         FoM = 0.0 * Fm
         adv = 0.0 * Fm  # convection velocity F/eta^m
@@ -307,6 +311,8 @@ class Problem:
             em_ = eta ** m if m else np.ones(n + 1)
             R[0, IG] = F[0]
             R[1:, IG] = F[1:] - F[:-1] - 0.5 * h * (em_[1:] * f[1:] + em_[:-1] * f[:-1])
+            if m:
+                R[1:, IG] = F[1:] - F[:-1] - 0.5 * (eta[1:] ** 2 - eta[:-1] ** 2) * 0.5 * (f[1:] + f[:-1])
         elif self.kind == "wake":
             R[:, IG] = F
         else:
@@ -530,6 +536,14 @@ def monotone_ok(pb, x):
     return bool(d.max() < 1e-4)
 
 
+def axis_jump(pb, x):
+    """Largest one-cell change of the velocity next to eta = 0, over the largest one-cell change elsewhere."""
+    d = np.abs(np.diff(profile(pb, x)[:, IF]))
+    i = pb.ic
+    near = d[max(i - 1, 0):i + 2].max()
+    return float(near / d.max())
+
+
 def positive(pb, x):
     X = profile(pb, x)
     vals = np.exp(X[: pb.n, [I11, I22, I33, IW]])
@@ -641,7 +655,7 @@ def state_line(pb, x, label):
     Rn = pb.scaled_residual(x)
     cells = " ".join(f"{NAMES[j]}={Rn[:, j].max():.1e}" for j in range(NV) if not (pb.wake and j == IG))
     say(f"  {label}: cells {pb.n}; omega>0 and R11,R22,R33>0 at all {pb.n} turbulence nodes (midpoints): {'yes' if positive(pb, x) else 'NO'};"
-        f" velocity monotone: {'yes' if monotone_ok(pb, x) else 'no'}; largest scaled residual by equation: {cells}")
+        f" velocity monotone: {'yes' if monotone_ok(pb, x) else 'no'}; one-cell velocity change at eta = 0 over the largest: {axis_jump(pb, x):.2f}; largest scaled residual by equation: {cells}")
 
 
 def continuation(pb, x, nut0, start, quiet=False):
@@ -838,7 +852,8 @@ def tight_check(pb, x, start):
     S0 = quantities(pb, x)[0]
     x1, ok, it, res = solve(pb, x.copy(), dt0=1e6, maxit=30, tol=1e-11)
     rel = abs(quantities(pb, x1)[0] / S0 - 1)
-    say(f"  start {start}: tenfold tighter solve on {pb.n} cells: relative change of S {rel:.1e}")
+    say(f"  start {start}: tenfold tighter solve on {pb.n} cells: {'converged' if ok else 'did not reach the tighter test'};"
+        f" relative change of S {rel:.1e}; positive: {'yes' if positive(pb, x1) else 'NO'}")
     return rel
 
 
@@ -901,7 +916,8 @@ def run_case(name, n0=400):
                        float(np.max(np.abs(a[:pb1.n, [I11, I22, I33, IW]] - b[:pb1.n, [I11, I22, I33, IW]]))))
             dS = abs(quantities(pbx, y)[0] / quantities(pb1, x1)[0] - 1)
             say(f"[{name}] two starts on the same discrete problem ({common} cells): solved {'yes' if ok else 'NO'};"
-                f" largest node difference (velocity, ln R_nn, ln omega) {dmax:.1e}; relative difference of S {dS:.1e}")
+                f" largest node difference (velocity, ln R_nn, ln omega) {dmax:.1e}; relative difference of S {dS:.1e};"
+                f" positive: {'yes' if positive(pbx, y) else 'NO'}")
             result["starts_max_node_difference"] = dmax
             result["starts_S_difference"] = dS
         own = abs(h2[-1][1] / h1[-1][1] - 1)
