@@ -1302,3 +1302,8 @@ each is quoted from a compilation that was read.
 | SjogrenJohansson2000 | Phys. Fluids 12, 1554-1572 | doi? | prior_art: snippet | wanted |
 | Girimaji2000 | J. Fluid Mech. 422, 91-123 | doi? | prior_art: snippet | wanted |
 | CraftLaunder2001 | Craft & Launder, Flow Turbul. Combust. 66 (pages unverified) | doi? | prior_art: snippet | wanted |
+| Schlatter2026dip | Schlatter, P., Yao, J., Massaro, D., Hussain, F. & Örlü, R. (2026). The dip and the hump of the log-law indicator function: a universal inner structure of wall turbulence. arXiv:2612.35970 (preprint) | https://arxiv.org/abs/2612.35970 | prior_art (log-layer dip before): read in full, supplement not seen | open |
+| Spalart2019AMS | Spalart, P. R. (2019). How does knowledge from DNS enter RANS models? NASA Ames AMS seminar, slides | https://www.nas.nasa.gov/assets/nas/pdf/ams/2019/AMS_20190912_Spalart_part1.pdf | prior_art (log-layer dip before): pp. 1-20 read | open |
+| NTRS19920014106 | NASA Lewis CMOTT compilation (authors and title of the k-epsilon paper on p. 94 not checked) | https://ntrs.nasa.gov/citations/19920014106 | prior_art (log-layer dip before): pp. 94-104 read | open |
+| Wosnik2000 | Wosnik, M., Castillo, L. & George, W. K. (2000). A theory for turbulent pipe and channel flows. J. Fluid Mech. 421, 115-145 | https://doi.org/10.1017/S0022112000001385 (DOI from memory, unverified) | prior_art (log-layer dip before): snippet only | wanted |
+| Monkewitz2021 | Monkewitz, P. A. (2021). The late start of the mean velocity overlap log law at y+ = O(10^3). J. Fluid Mech. 910, A45 | doi? | prior_art (log-layer dip before): via Schlatter 2026; not read | wanted |
