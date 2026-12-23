@@ -130,6 +130,10 @@ Exact split of version 1's miss in the plain channel at Re_τ 150 ([script](scre
 
 **The thin inner cylinder is a second line of its own.** Question: what is the viscous layer on a cylinder whose radius is 20 wall units? Its form must come from an exact limit (the sublayer on a cylinder is logarithmic in r) or the calibration list, never from an annulus. Owner: Felix, after the note on form B.
 
+**Outcome of the thin-cylinder line, on paper** ([Felix](thin_inner_cylinder.md), algebra replayed here; with a judge). **No form.** The damping variable y√τ/ν passes an exact limit that rules out y⁺.
+One choice of version 1 fails that limit: far from a thin wall the length should forget the wall's radius, and the stress factor and the radius factor together leave (a/r)^0.287. The limit assumes that the layer doesn't feel what lies farther out, and it doesn't reach the buffer layer at a radius of 20 to 25 wall units, where the fault probably sits.
+Forms that pass differ among themselves, and only an annulus could choose. So the line rests: version 1 isn't changed for it.
+
 **Against one mechanism for both** (Nadia's opinion, 3 to 1): the shape error stays in Couette flow and hardly changes from Re_τ 1000 to 5186, while the low-Reynolds-number response is absent in one and gone in the other. Even so, the two belong in one version, since each hides the other. The inventors work from [the neutral brief](../ideas/brief_wall_layer.md) and don't know this.
 
 ## What would change my mind
