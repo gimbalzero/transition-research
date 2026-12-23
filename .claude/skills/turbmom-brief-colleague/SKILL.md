@@ -20,7 +20,8 @@ in the definition. A definition newer than your session's checkout can't be call
 5. **Closed files** for this job, by group: final check, stationary shear, sealed and vault, scores. The paths are in `.claude/hooks/closed_files.json`, who may be cleared is
    in the README beside it. Default: all closed.
 6. **Rules that bite here**, only those: row guard on every wall-flow solve, line before numbers, two resolutions, count of formulas tried.
-7. **When to report,** to whom, half a page: what changed, what failed, what was assumed, what wasn't checked.
+7. **When to report,** to whom, half a page: what changed, what failed, what was assumed, what wasn't checked. Ask for what was done, never for
+   a transcript, thinking or context (`AGENTS.md`, safety stops).
 
 **A session also gets:** its layer and its parent's session ID; its branch, set as `outcome_branch`; the exact model ID for sessions below it; "the coordinator
 decides for you, nobody waits for the owner"; ship at least every 30 minutes (`turbmom-ship`); long runs through `tools/run_resumable.sh`; the skills it needs, by name.
