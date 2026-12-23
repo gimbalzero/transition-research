@@ -1,0 +1,48 @@
+1. What is left of M after R, D and Q* are taken out is fully symmetric and without trace (nine numbers, five in plane flow): largest other part
+   2e-15 over all rates and times
+
+2. Exact rapid part (over S k: 11-22, 33, 12) against forms, rms error of the three numbers. 'life T': linear-theory states averaged with weight exp(-S t/T), a steady stand-in, not a flow
+   state                      b11   b22   b12  | exact              | LRR   IP    SSG lin. | R, D linear   R, D, Q* linear (no constants)
+   R +0.0 S t 1               +0.04 -0.07 -0.12 | -0.04 +0.23 +0.31  | 0.162 0.159 0.100    | 0.054         0.022
+   R +0.0 S t 2               +0.13 -0.17 -0.16 | -0.10 +0.24 +0.19  | 0.192 0.180 0.140    | 0.153         0.068
+   R +0.0 S t 4               +0.28 -0.27 -0.14 | -0.09 +0.12 +0.09  | 0.164 0.142 0.175    | 0.252         0.148
+   R +0.0 S t 8               +0.43 -0.32 -0.08 | -0.02 +0.02 +0.01  | 0.113 0.099 0.154    | 0.275         0.228
+   R +0.0 life 1              +0.07 -0.09 -0.09 | -0.04 +0.14 +0.29  | 0.116 0.110 0.065    | 0.076         0.038
+   R +0.0 life 1.5            +0.14 -0.14 -0.11 | -0.05 +0.15 +0.23  | 0.133 0.123 0.089    | 0.126         0.072
+   R -0.5 S t 1               -0.01 -0.01 -0.12 | +0.01 +0.25 +0.36  | 0.116 0.126 0.100    | 0.032         0.022
+   R -0.5 S t 2               -0.02 -0.03 -0.21 | +0.04 +0.34 +0.30  | 0.192 0.200 0.142    | 0.110         0.072
+   R -0.5 S t 4               +0.02 -0.03 -0.30 | +0.10 +0.35 +0.23  | 0.298 0.287 0.210    | 0.241         0.134
+   R -0.5 S t 8               +0.11 +0.01 -0.38 | +0.16 +0.28 +0.17  | 0.430 0.390 0.387    | 0.377         0.172
+   R -0.5 life 1              +0.01 -0.01 -0.16 | +0.04 +0.22 +0.32  | 0.149 0.147 0.083    | 0.099         0.054
+   R -0.5 life 1.5            +0.08 +0.01 -0.32 | +0.11 +0.25 +0.21  | 0.349 0.317 0.268    | 0.296         0.130
+   R -1.0 S t 1               -0.07 +0.04 -0.10 | +0.05 +0.24 +0.37  | 0.071 0.092 0.098    | 0.029         0.029
+   R -1.0 S t 2               -0.16 +0.09 -0.13 | +0.14 +0.28 +0.29  | 0.113 0.136 0.121    | 0.079         0.079
+   R -1.0 S t 4               -0.26 +0.14 -0.10 | +0.15 +0.21 +0.15  | 0.134 0.155 0.097    | 0.092         0.092
+   R -1.0 S t 8               -0.30 +0.15 -0.06 | +0.11 +0.12 +0.04  | 0.147 0.172 0.060    | 0.089         0.089
+   R -1.0 life 1              -0.08 +0.04 -0.07 | +0.06 +0.16 +0.34  | 0.057 0.071 0.069    | 0.032         0.032
+   R -1.0 life 1.5            -0.12 +0.07 -0.08 | +0.08 +0.18 +0.30  | 0.076 0.092 0.079    | 0.048         0.048
+   check of the scale: isotropy gives 33, 12 = 0.000 0.400 and exactly -0.000 0.400
+
+3. How far the rapid part is fixed by the state: range over all possible sets of eddies with the same tensors (finite set of directions: the true range is at least this wide)
+   R +0.0 life 1.5: exact -0.05; +0.15; +0.23
+      same R          -1.55 to +0.86; -0.64 to +0.93; -0.33 to +0.79
+      same R, D       -0.91 to +0.85; -0.37 to +0.73; -0.14 to +0.72
+      same R, D, Q*   -0.71 to +0.65; -0.28 to +0.53; -0.14 to +0.62
+   R -0.5 life 1: exact +0.04; +0.22; +0.32
+      same R          -1.65 to +0.94; -0.58 to +0.99; -0.07 to +1.12
+      same R, D       -0.75 to +0.80; -0.27 to +0.76; -0.03 to +0.80
+      same R, D, Q*   -0.68 to +0.72; -0.24 to +0.69; -0.03 to +0.77
+   R -1.0 life 1.5: exact +0.08; +0.18; +0.30
+      same R          -1.22 to +1.05; -0.60 to +0.86; +0.00 to +1.17
+      same R, D       -0.60 to +0.82; -0.28 to +0.67; +0.00 to +0.73
+      same R, D, Q*   -0.60 to +0.82; -0.28 to +0.67; +0.00 to +0.72
+
+4. D against R in linear theory from isotropy: d_ij - 1/3 over r_ij - 1/3 (11, 22, 12)
+   R +0.0: S t 0 +nan/+nan/+0.99; S t 1 -1.45/-0.57/+0.90; S t 2 -1.17/-0.51/+0.81; S t 4 -0.87/-0.55/+0.87; S t 8 -0.70/-0.75/+1.18
+   R -0.5: S t 0 +nan/+nan/+0.99; S t 1 +5.52/-2.96/+0.84; S t 2 +7.89/-2.49/+0.60; S t 4 -14.03/-1.74/+0.31; S t 8 -2.90/-4.66/+0.12
+   R -1.0: S t 0 +nan/+nan/+1.00; S t 1 +1.00/+1.00/+1.00; S t 2 +1.00/+1.00/+1.00; S t 4 +1.00/+0.99/+0.99; S t 8 +1.03/+1.14/+0.91
+
+5. The mode uniform along x and y in runs from a fast start at R = -0.5, no viscosity: its energy grows as cosh(S t), k by linear theory
+   S t 4: mode's energy x 27, k x 5: its share grows 6 times
+   S t 6: mode's energy x 202, k x 17: its share grows 12 times
+   S t 8: mode's energy x 1490, k x 74: its share grows 20 times
