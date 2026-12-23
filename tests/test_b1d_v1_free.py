@@ -103,13 +103,80 @@ def test_the_join_keeps_the_wall_answers_byte_for_byte(tmp_path):
     assert "principle-c1 (version 1)" in page and "Free shear" in page
 
 
-def test_a_mixing_row_on_which_the_codes_differ_is_not_run(tmp_path):
-    run = run_dir(tmp_path, diff=2e-3)
-    assert L.main(["join", str(run), "-o", str(tmp_path / "j")]) == 0
+def spoil(run, rid, **second):
+    path = run / "free_check.json"
+    report = json.loads(path.read_text())
+    if second:
+        report[rid]["second_code"] = second
+    else:
+        del report[rid]["second_code"]
+    path.write_text(json.dumps(report))              # NaN is written as NaN, and read back
+
+
+def check_incomplete(tmp_path, run, rid):
+    assert L.main(["join", str(run), "--others", *others_docs(), "-o", str(tmp_path / "j")]) == 0
     doc = json.loads((tmp_path / "j" / "answers.json").read_text())
-    assert not {a["row_id"] for a in doc["answers"]} & set(FREE)
-    assert "Not run, and counted as not passed" in (tmp_path / "j" / "page.md").read_text()
-    assert "rows without a published verdict" in (tmp_path / "j" / "page.md").read_text()
+    page = (tmp_path / "j" / "page.md").read_text()
+    gone = {r for r in FREE if ROWS[r]["flow"] == ROWS[rid]["flow"]}
+    assert not {a["row_id"] for a in doc["answers"]} & gone
+    assert {a["row_id"] for a in doc["answers"][112:]} == set(FREE) - gone
+    head = page.split("\n---\n")[0]
+    if not any(ROWS[r]["scored"] for r in gone):                 # the round wake: listed, F7 stays complete
+        assert "all scored rows run" in head and "of 115" in head and "not run: not verified" in head
+        return
+    assert "incomplete: F7 not fully run" in head and "not run: not verified" in head and rid.split(".")[-1] in head
+    assert "of 115" not in page and "all rows run" not in page and "| Free-shear rows |" not in page
+    wall = json.loads(WALL)
+    (_, mine), = L.verdicts(wall, ROWS)[1].items()
+    passed = sum(mine.get(r) == "pass" for r, row in ROWS.items()
+                 if row["scored"] and row["family"] != "F7" and row["flow"] not in A.V1_HELD_BACK)
+    assert f"Wall rows, as published: {passed} of 110 passed" in head
+    (_, after), = L.verdicts(doc, ROWS)[1].items()
+    assert all(after.get(r, "not run") == "not run" for r in gone)
+
+
+@pytest.mark.parametrize("rid", FREE)
+def test_a_nan_from_the_second_code_takes_the_whole_flow_out(tmp_path, rid):
+    run = run_dir(tmp_path)
+    spoil(run, rid, rel_difference=float("nan"), failed=None)
+    check_incomplete(tmp_path, run, rid)
+
+
+@pytest.mark.parametrize("second", [dict(rel_difference=2e-3, failed=None),
+                                    dict(rel_difference=None, failed="RuntimeError"), dict(), ])
+def test_a_jet_the_second_code_does_not_confirm_is_not_run(tmp_path, second):
+    rid = "free_shear.S.plane_jet"
+    run = run_dir(tmp_path)
+    spoil(run, rid, **second)
+    check_incomplete(tmp_path, run, rid)
+
+
+def test_one_mixing_row_takes_the_other_two_with_it(tmp_path):
+    rid = "free_shear.S.mixing_r09"                              # a reported row is enough
+    run = run_dir(tmp_path)
+    spoil(run, rid, rel_difference=float("inf"), failed=None)
+    check_incomplete(tmp_path, run, rid)
+    assert sum(ROWS[r]["flow"] == "mixing_layer" for r in FREE) == 3
+
+
+@pytest.mark.parametrize("out, why", [(float("nan"), "not finite"), (float("inf"), "not finite")])
+def test_the_second_code_returns_no_non_finite_difference(monkeypatch, out, why):
+    import turbmom_b1d_v1_second as second
+    monkeypatch.setattr(second, "jet", lambda *a: dict(S=out))
+    diff, text = L.second_code("plane_jet", None, 0.1)
+    assert diff is None and why in text
+
+
+def test_compare_runs_the_second_code_alone(monkeypatch, tmp_path):
+    run = run_dir(tmp_path, diff=2e-3)
+    parts = {f"v1_free_{n:03d}.json": rid for n, rid in enumerate(FREE)}
+    monkeypatch.setattr(L.R, "require_permission", lambda *a: None)
+    monkeypatch.setattr(L.R, "part_path", lambda out, m, s, i: run / "records" / list(parts)[i - 83])
+    monkeypatch.setattr(L, "second_code", lambda flow, r, v: (1e-5, None))
+    monkeypatch.setattr(L, "solve_state", lambda *a, **k: pytest.fail("the first code was run"))
+    assert L.compare(run) == 0
+    report = json.loads((run / "free_check.json").read_text())
+    assert all(L.agreement(report[r])[0] for r in FREE)
 
 
 @pytest.mark.parametrize("fault, message", [("check", "failed its check"), ("record", "not about these records"),

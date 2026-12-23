@@ -4,6 +4,7 @@
     python tools/b1d_launch_v1_free.py list
     python tools/b1d_launch_v1_free.py start --out DIR --after ANSWERS... --run-rows [--jobs 4] [--repeat-of ID --reason TEXT]
     python tools/b1d_launch_v1_free.py check --out DIR --run-rows
+    python tools/b1d_launch_v1_free.py compare --out DIR --run-rows        # second code only, on the sealed records
     python tools/b1d_launch_v1_free.py join DIR --others ANSWERS... -o OUTDIR
 
 The runner, adapter, publisher and scorer are frozen and are imported, never edited.  `list` and `start` take the free
@@ -281,9 +282,12 @@ def second_code(flow, r, value):
     import turbmom_b1d_v1_second as second  # noqa: PLC0415
     try:
         other = second.mixing(N_SECOND, r)["S"] if flow == "mixing_layer" else second.jet(N_SECOND, flow, 0.0)["S"]
+        diff = abs(float(other) / value - 1)
     except Exception as e:  # noqa: BLE001  a failure of the second code is reported, it is no status of the rule
         return None, type(e).__name__
-    return abs(other / value - 1), None
+    if not math.isfinite(diff):
+        return None, f"not finite ({diff})"
+    return diff, None
 
 
 def check(out):
@@ -314,20 +318,54 @@ def check(out):
 
 # ---------------------------------------------------------------------------------------------------------------- join
 
-def not_run_by_second_code(report):
-    """SPEC section 8: a pair on which two codes disagree by more than 0.1 % is "not run"; statement section 2.3: a
-    mixing row is "not run" until two codes agree."""
-    out = {}
-    for rid, e in report.items():
-        s = e.get("second_code")
-        if s is None:
-            continue
-        if s["rel_difference"] is None:
-            if "mixing" in rid:
-                out[rid] = f"the second code gave no value ({s['failed']})"
-        elif s["rel_difference"] > SECOND:
-            out[rid] = f"the two codes differ by {s['rel_difference']:.1e}"
-    return out
+def agreement(entry):
+    """(whether the two codes agree on this row, what to say if not).  Only a finite difference within 0.1 % is
+    agreement: NaN, no entry, no value of the first code and a failure of the second all are not."""
+    second = (entry or {}).get("second_code") or {}
+    d = second.get("rel_difference")
+    finite = isinstance(d, (int, float)) and not isinstance(d, bool) and math.isfinite(d)
+    if not (finite and abs(d) <= SECOND):
+        if finite:
+            return False, f"the two codes differ by {abs(d):.1e}"
+        if second.get("failed"):
+            return False, f"the second code gave no value ({second['failed']})"
+        return False, "no comparison with the second code"
+    return True, None
+
+
+def not_run_by_second_code(report, rows):
+    """{row_id: reason} of every row that is "not run: not verified".  SPEC section 8 is about a flow and column: if
+    any row of a flow, scored or reported, does not agree, every row of that flow is not run."""
+    free = [r for r, row in rows.items() if row["family"] == "F7"]
+    why = {}
+    for rid in free:
+        ok, text = agreement(report.get(rid))
+        if not ok:
+            why.setdefault(rows[rid]["flow"], []).append(f"{rid.split('.')[-1]}: {text}")
+    return {r: f"not run: not verified ({'; '.join(why[rows[r]['flow']])})" for r in free if rows[r]["flow"] in why}
+
+
+def compare(out):
+    """the second code against the values of a sealed run, alone: the first code is not run.  For the route after a
+    fault of the second code (launch page, point 6)."""
+    parts, ids, rows = listing()
+    args = runner_args(out, 1)
+    for model, solver, index in parts:
+        R.require_permission(args, [model], R.part_rows(args, solver, model, index, rows), rows)
+    path = Path(out) / "free_check.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    for model, solver, index in parts:
+        record_path = R.part_path(out, model, solver, index)
+        for rid, row_record in json.loads(record_path.read_text(encoding="utf-8"))["rows"].items():
+            if report[rid]["record_sha256"] != A.sha256_of(record_path):
+                raise SystemExit(f"refused: {rid} was checked on another record")
+            start = row_record["solves"]["main"]["starts"][0]
+            if "values" in start:
+                diff, why = second_code(rows[rid]["flow"], rows[rid]["case_inputs"].get("r"), start["values"][1])
+                report[rid]["second_code"] = dict(rel_difference=diff, failed=why)
+                print(f"{rid}: second code {json.dumps(report[rid]['second_code'])}", flush=True)
+    R.write(path, report)
+    return 0
 
 
 def verdicts(doc, rows):
@@ -362,6 +400,7 @@ def page(doc, others, rows, report, not_run, records):
     fitted = {r for ids in beside["calibration_rows"].values() for r in ids}
     result, mine = verdicts(doc, rows)
     (name, mine), = mine.items()
+    complete = not any(rows[r]["scored"] for r in not_run)          # F7 enters on its five scored rows
     counted = {r for r, row in rows.items() if row["scored"] and row["flow"] not in A.V1_HELD_BACK}
     good = {r for r in counted if mine.get(r) == "pass"}
     free = {r for r in counted if rows[r]["family"] == "F7"}
@@ -372,26 +411,38 @@ def page(doc, others, rows, report, not_run, records):
                 if status != "not run":
                     theirs.setdefault(column, {})[rid] = status
     n = lambda which: f"{len(good & which)} of {len(which)}"
-    lines = [f"# {name}: all rows run", "",
-             f"**{n(counted)} rows passed, final check (2 injection/suction rows) not run.** 13 rough-wall rows cannot run "
-             "and count as misses. Wall rows are run 3's published answers, unchanged; the free-shear rows are one later "
-             "run with the same solver files.", ""]
-    if not_run:
-        lines += ["**Not run, and counted as not passed:** " + "; ".join(f"{r}: {why}" for r, why in not_run.items())
-                  + ".", ""]
-    lines += ["| Rows | Passed |", "|---|---|", f"| Its own calibration rows | {n(fitted & counted)} |",
-              f"| All other rows | {n(counted - fitted)} |",
-              f"| Wall rows (run 3) | {n(counted - free)} |", f"| Free-shear rows | {n(free)} |"]
+    wall = "Wall rows are run 3's published answers, unchanged; the free-shear rows are one later run with the same " \
+           "solver files."
+    if complete:
+        lines = [f"# {name}: {'all scored rows run' if not_run else 'all rows run'}", "",
+                 f"**{n(counted)} rows passed, final check (2 injection/suction rows) not run.** 13 rough-wall rows "
+                 f"cannot run and count as misses. {wall}", ""]
+        compared = counted
+        if not_run:
+            lines += ["## Not run (reported rows, not counted in any total)", ""]
+            lines += [f"- {r}: {why}" for r, why in not_run.items()] + [""]
+    else:                                       # no family score for F7 and no total: a row not run is no miss
+        compared = counted - free
+        lines = [f"# {name}: incomplete: F7 not fully run", "",
+                 f"**Incomplete: F7 not fully run. Wall rows, as published: {n(compared)} passed, final check (2 "
+                 f"injection/suction rows) not run.** No family score for F7 and no total are given. {wall}", "",
+                 "## Not run (not a miss)", ""]
+        lines += [f"- {r}: {why}" for r, why in not_run.items()] + [""]
+    lines += ["| Rows | Passed |", "|---|---|", f"| Its own calibration rows | {n(fitted & compared)} |",
+              f"| All other rows | {n(compared - fitted)} |"]
+    if complete:
+        lines += [f"| Wall rows (run 3) | {n(counted - free)} |", f"| Free-shear rows | {n(free)} |"]
     for column in OTHERS:
         got = theirs.get(column, {})
-        missing = len(counted - set(got))
-        lines.append(f"| {column}, on the same rows | {sum(got.get(r) == 'pass' for r in counted)} of {len(counted)}"
+        missing = len(compared - set(got))
+        lines.append(f"| {column}, on the same rows | {sum(got.get(r) == 'pass' for r in compared)} of {len(compared)}"
                      + (f" ({missing} rows without a published verdict)" if missing else "") + " |")
-    some = {r for r in counted if any(theirs.get(c, {}).get(r) != "pass" for c in OTHERS)}
-    every = {r for r in counted if all(theirs.get(c, {}).get(r) != "pass" for c in OTHERS)}
+    some = {r for r in compared if any(theirs.get(c, {}).get(r) != "pass" for c in OTHERS)}
+    every = {r for r in compared if all(theirs.get(c, {}).get(r) != "pass" for c in OTHERS)}
     lines += [f"| Rows that at least one standard model misses | {n(some)} |",
               f"| Rows that all three standard models miss | {n(every)} |", "",
-              "Free-shear rows: " + "; ".join(f"{r.split('.')[-1]} {mine.get(r, 'not run')}" for r in sorted(free)) + ".",
+              "Free-shear scored rows: " + "; ".join(f"{r.split('.')[-1]} {mine.get(r, 'not run')}" for r in sorted(free))
+              + ".",
               "", "## What the free-shear scores are", "",
               "- All five are calibration rows of version 1, solved before with their outcomes in view: a consistency "
               "score, **no evidence for the rule**.",
@@ -445,7 +496,7 @@ def join(run_dir, others_paths, out):
     failed = [f"{r}: {x}" for r, e in report.items() for s in e["starts"] for x in s["failed"]]
     if failed:
         raise A.AdapterError("a state failed its check; the judge rules before anything is joined: " + "; ".join(failed))
-    not_run = not_run_by_second_code(report)
+    not_run = not_run_by_second_code(report, rows)
     free_doc = A.build(records, [A.V1], free_rows, {A.V1: A.read_v1_log(ROOT)})
     free_doc["answers"] = [a for a in free_doc["answers"] if a["row_id"] not in not_run]
     doc, text = joined(wall_text, free_doc)
@@ -461,7 +512,7 @@ def join(run_dir, others_paths, out):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("command", choices=("list", "start", "shard", "check", "join"))
+    ap.add_argument("command", choices=("list", "start", "shard", "check", "compare", "join"))
     ap.add_argument("run", nargs="?", help="join: the run directory")
     ap.add_argument("--out", "-o")
     ap.add_argument("--jobs", type=int, default=4)
@@ -493,6 +544,8 @@ def main(argv=None):
         return 0
     if a.command == "check":
         return check(a.out)
+    if a.command == "compare":
+        return compare(a.out)
     R.all_parts = free_parts                                      # the one change: no wall row is in the list
     k, n = a.shard.split("/")
     return R.run_shard(runner_args(a.out, int(n), a.shard, a.repeat_of, a.reason))
