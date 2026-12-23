@@ -290,8 +290,9 @@ A converged state with a small residual can still be a false coarse-grid state (
 - **(a)** both starts have an accepted pair, and their values agree within the step-2 limit;
 - **(b)** neither start carries "finer grid moved more than the limit" or "finer grid failed", with grids up to 3200.
 
-**(a) and (b) yes:** the row stands. **(a) no:** SPEC's status applies and the row is named "possibly a coarse-grid
-state", never "the model has two solutions". **(a) yes, (b) no:** to the judge. A part whose sign replay is not identical,
+**(a) and (b) yes:** the row stands. **(a) no:** SPEC's status applies, never "the model has two solutions". The name
+"possibly a coarse-grid state" fits only a row where some start has a state to name (judge,
+`../judge/b1d_rc_open_gate.md`, finding 4): here the two rows of `sst_vrc 013`. **(a) yes, (b) no:** to the judge. A part whose sign replay is not identical,
 not complete or has a bad node also goes to the judge. An accepted pair ending at 3200 or finer is said to be one that no
 finer grid tests. The check cannot exclude a false state shared by both starts on every grid to 3200.
 
@@ -304,6 +305,27 @@ finer grid tests. The check cannot exclude a false state shared by both starts o
   interior node of `phi <= 0`, `k <= 0` or `nu~ < 0` in any accepted or check solve; 7 have no accepted or check solve
   (none to check).
 - **Check of section 12** (`rc_holes_check.txt`, 54 record rows): S-A-RC 27 stand; SST-VRC 11 stand, 15 have SPEC's
-  status (possibly a coarse-grid state), 1 goes to the judge (`sst_vrc 010`, rotating pipe N4). No accepted pair ends at
+  status (13 have no accepted pair in either start: the rotating channel's 12 and the pipe at N 1; the 2 of
+  `sst_vrc 013` have one in one start, and are possibly a coarse-grid state), 1 goes to the judge (`sst_vrc 010`, rotating pipe N4). No accepted pair ends at
   3200 or finer.
 - The launch's permission files were removed after the last replay.
+
+Notes on the sealed files (judge's finding 5, no new seal). `rc_run/SHA256SUMS` names 46 files that are not in the
+repository under those names: two logs are there as `.gz`, the run list sits one level up (`rc_runs.jsonl`), and the rest
+are saved solves, `.runs` files and `out_id`. `rc_run/breakdowns.json` was written by hand afterwards and is not in it.
+The run list has no note naming the saved solves of `sst_vrc 008` from before the third restart. Finer grids were not
+checked for signs.
+
+## 14. Residual criterion for the rows (fixed before any record is opened; applied later)
+
+The judge's condition (`../judge/b1d_rc_open_gate.md`): committed before opening; SPEC does not ask this reading of
+sealed runs, and it can follow. It reads every converged solve on the accepted grids and their tighter-tolerance checks,
+made again as for the signs (record reproduced bit for bit, otherwise that part is reported and not read), with the terms
+of `validation/turbmom_b1d_rc_residual.py`:
+
+- A solve is **solved** when `rel <= 1e-4` and `shift <= 0.01`; one with `rel > 1e-4` is **harmless** only if
+  `glob <= 1e-4` and `shift <= 0.01`; otherwise the row is marked.
+- **Rotating pipe, swirl `w`:** the exact relative swirl is zero, so every term of its equation is round-off and `rel`
+  is 1 by construction. Where `max|w| <= 1e-12 max|u|`, `w` is left out of `rel` and `glob` (and its size is printed);
+  where it is larger, `w` is read like any other unknown.
+- A row that fails is marked. It is never solved again for a new value.
