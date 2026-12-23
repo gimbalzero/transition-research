@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.py\"; [ -f \"$h\" ] || exit 0; python3 -I \"$h\" || exit 1",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.py\"; [ -f \"$h\" ] || exit 0; python3 -I \"$h\" || echo 'WARNING: the hook session_start did not run (it broke before it could say why) and let this through UNCHECKED. Tell the lead of tools; .claude/hooks/README.md'",
             "timeout": 200
           }
         ]
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/hooks/closed_files.py\"; [ -f \"$h\" ] || exit 0; python3 -I \"$h\" || exit 1",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/hooks/closed_files.py\"; [ -f \"$h\" ] || exit 0; python3 -I \"$h\" || echo '{\"systemMessage\": \"WARNING: the hook closed_files did not run (it broke before it could say why) and let this through UNCHECKED. Tell the lead of tools; .claude/hooks/README.md\", \"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"additionalContext\": \"WARNING: the hook closed_files did not run (it broke before it could say why) and let this through UNCHECKED. Tell the lead of tools; .claude/hooks/README.md\"}}'",
             "timeout": 15
           }
         ]
@@ -28,7 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/hooks/before_push.py\"; [ -f \"$h\" ] || exit 0; python3 -I \"$h\" || exit 1",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/hooks/before_push.py\"; [ -f \"$h\" ] || exit 0; python3 -I \"$h\" || echo '{\"systemMessage\": \"WARNING: the hook before_push did not run (it broke before it could say why) and let this through UNCHECKED. Tell the lead of tools; .claude/hooks/README.md\", \"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"additionalContext\": \"WARNING: the hook before_push did not run (it broke before it could say why) and let this through UNCHECKED. Tell the lead of tools; .claude/hooks/README.md\"}}'",
             "timeout": 180
           }
         ]

@@ -38,7 +38,7 @@ def call(project, hook, payload, **env):
     env["PATH"] = f"{Path(sys.executable).parent}:{env['PATH']}"
     text = payload if isinstance(payload, str) else json.dumps(payload)
     r = subprocess.run(["sh", "-c", line], input=text, capture_output=True, text=True, env=env, cwd=project)
-    assert r.returncode in (0, 1), r                      # 2 would block the call
+    assert r.returncode == 0, r                           # 2 would block the call
     if hook == "session_start":
         return r.stdout
     out = json.loads(r.stdout) if r.stdout.strip() else {}
@@ -170,6 +170,13 @@ def test_broken_input_passes_with_a_warning(project, hook):
     for payload in ("not json", {"tool_name": "Bash"}):
         verdict, said = call(project, hook, payload)
         assert verdict is None and "WARNING" in said
+
+
+@pytest.mark.parametrize("hook, broken", [("closed_files", "closed_files"), ("closed_files", "common"), ("before_push", "before_push"), ("session_start", "session_start")])
+def test_a_hook_that_cannot_even_start_passes_with_a_warning(project, hook, broken):
+    (project / f".claude/hooks/{broken}.py").write_text("def broken(:\n")
+    out = call(project, hook, {"tool_name": "Bash", "tool_input": {"command": "git push"}, "source": "startup"})
+    assert "UNCHECKED" in (out if hook == "session_start" else out[1]) and (hook == "session_start" or out[0] is None)
 
 
 def test_a_broken_list_or_clearance_passes_with_a_warning(project):

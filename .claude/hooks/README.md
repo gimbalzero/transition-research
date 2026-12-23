@@ -16,7 +16,16 @@ delete the file afterwards; the next session start says that the hooks are off.
 ```
 {"groups": ["scores"], "by": "Ada", "why": "audit of run 3"}
 ```
-Groups: `final-check`, `stationary-shear`, `sealed`, `scores`; reasons are in the list. A session doesn't clear itself.
+Reasons for each group are in the list. A session doesn't clear itself, with one exception: the coordinator writes their own file. A lead writes the file for
+their people from this table, never beyond it.
+
+| Group | Cleared (coordinator, 2026-12-23) |
+|---|---|
+| `scores` | the coordinator; the leads of direction and of tools; the colleague on the SSG/LRR-omega model |
+| `stationary-shear` | the colleague on our own simulation code, for its check 5 only |
+| `final-check`, `sealed` | nobody. The coordinator writes this one, for one run, when a judged plan allows it |
+
+Everybody else has none: the lead of ideas, all growers and examiners, and everyone who builds or tests a law or the test bench. Names: [roster](../../reports/turbmom_ops/roster.md).
 
 **What `closed_files.py` can't see**
 - Bash is matched by the paths written in the command. A script that opens a closed file itself is not seen, which is why replays, tests and CI work; nor is a path
@@ -25,7 +34,8 @@ Groups: `final-check`, `stationary-shear`, `sealed`, `scores`; reasons are in th
 - A broad search (`Grep` with content, `grep -r`, `rg`, `git grep`) over a wider folder is refused only when a line of a closed
   file would be printed; file names alone are fine. A search pointed at a closed file or folder is always refused.
 - Copies of closed content elsewhere (audits, RESTART, the README bar) are not on the list.
-- A clearance holds for the session and all its subagents, judges and growers alike.
+- **A clearance holds for the session and all its subagents,** growers alike; the hook doesn't help there. In a cleared session, whoever builds or tests a law is
+  told in the brief not to open that group.
 - Commands that only name a file (`ls`, `git add`, `git log --stat`) pass, and so does writing.
 
 **What `before_push.py` can't see:** in `git commit ... && git push` it runs before the commit. A push from inside a script is not checked.
