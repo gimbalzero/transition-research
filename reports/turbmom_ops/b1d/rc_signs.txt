@@ -23,6 +23,7 @@ sst_vrc_005: no accepted or check solve: none to check
 sst_vrc_006: identical yes  solves looked at 6 of 6  bad nodes 0
 sst_vrc_007: identical yes  solves looked at 6 of 6  bad nodes 0
 sst_vrc_009: identical yes  solves looked at 6 of 6  bad nodes 0
+sst_vrc_010: identical yes  solves looked at 6 of 6  bad nodes 0
 sst_vrc_011: identical yes  solves looked at 6 of 6  bad nodes 0
 sst_vrc_012: identical yes  solves looked at 6 of 6  bad nodes 0
 sst_vrc_014: identical yes  solves looked at 6 of 6  bad nodes 0
