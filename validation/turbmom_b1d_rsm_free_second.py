@@ -17,7 +17,8 @@ Discretisation (staggered finite differences on a uniform grid; NOT a cell finit
 
 A grid solve whose three stages all fail is tried again from the transferred state with each unknown times 1 + 1e-13
 N(0,1), fixed seeds 1, 2, 3 (every case, start and grid; the first attempt is always unperturbed).  Seeds 1 to 3 were
-known to work, on mixing_r03 start 1 at 25600 cells, when this rule was written.
+known to work, on mixing_r03 start 1 at 25600 cells, when this rule was written.  Which solves were retried is not
+printed: each values file (one per processor class) records it for the run that wrote it.
 
 Cases: mixing_r03 (published constants); plane_jet, round_jet, plane_wake (ALTERED constants only).  The round wake is
 listed in frozen_inputs.json and is not solved (parent's answer, 2026-12-23).
@@ -36,7 +37,11 @@ from scipy.sparse.linalg import splu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FROZEN = os.path.join(HERE, "..", "reports", "turbmom_ops", "b1d", "frozen_inputs.json")
-OUT = os.path.join(HERE, "turbmom_b1d_rsm_free_second_values_{}.json")
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+from verify_logs import machine_class  # noqa: E402
+
+# one values file per processor class (rounding decides which first attempts fail)
+OUT = os.path.join(HERE, "turbmom_b1d_rsm_free_second_values_{}." + (machine_class() or "unknown") + ".json")
 
 CMU = 0.09
 PUBLISHED = dict(alpha=0.44, beta=0.0828, sigma=0.856, sigma_d=1.712, C1=1.7, C1s=0.9, C2=1.05, C3=0.8, C3s=0.65,
@@ -815,30 +820,23 @@ def levels_and_domain(name, start, pb, x, c, n0):
 
 
 RETRY_SEEDS = (1, 2, 3)
-# The one solve whose first attempt is known to be decided by round-off (reports/turbmom_ops/b1d/
-# rsm_free_second_rounding.md): (case, start, cells).  It prints the same line on every machine.
-ROUND_OFF_SOLVE = ("mixing_r03", 1, 25600)
+STARTS_LIMIT = 1e-8     # two starts: largest node difference and S; the solver's own step test (10 tol)
 
 
 def resolve_grid(pb, x, start):
     """A grid solve from the transferred state.  If every stage of resolve() fails, again from that state with each
     unknown times 1 + 1e-13 N(0,1), for the fixed seeds in turn; the first that converges is taken.  Returns resolve()'s
     result and a record of what happened (seed None: the first, unperturbed attempt, or none converged)."""
+    say(f"  start {start}: cells {pb.n}: a first attempt may fail from round-off, seeds 1 to 3 are then used; "
+        "the committed values files record what happened in the committed runs")
     out = resolve(pb, x)
     record = {"cells": pb.n, "first_attempt_failed": not out[1], "seed": None, "converged": bool(out[1])}
-    named = (pb.name, start, pb.n) == ROUND_OFF_SOLVE
-    if named:
-        say(f"  start {start}: cells {pb.n}: whether the first attempt converges here is decided by round-off; "
-            "what happened on this machine is in the values file")
     if out[1]:
         return out, record
     for seed in RETRY_SEEDS:
         out = resolve(pb, x * (1 + 1e-13 * np.random.default_rng(seed).standard_normal(x.size)))
         if out[1]:
             record.update(seed=seed, converged=True)
-            if not named:
-                say(f"  start {start}: grid {pb.n}: first attempt failed; converged from the state changed by 1e-13, "
-                    f"seed {seed}")
             break
     return out, record
 
@@ -898,11 +896,19 @@ def node_table(pb, x, label):
         + " ".join(f"{NAMES[j]}={Rn[:, j].max():.1e} ({int(np.sum(Rn[:, j] > 1e-6))})" for j in cols))
 
 
+def starts_agree(finals, same):
+    if same is None or not (same[0] and same[1] <= STARTS_LIMIT) or 1 not in finals or 2 not in finals:
+        return False
+    s1, s2 = ({h[0]: h[1] for h in finals[k][0]} for k in (1, 2))
+    return max(s1) == max(s2) and all(abs(s2[n] / s1[n] - 1) <= STARTS_LIMIT for n in set(s1) & set(s2))
+
+
 def run_case(name, n0=400):
     check_frozen(name)
     c = ALTERED if CASES[name][3] == "altered" else PUBLISHED
     result = {"case": name, "constants": CASES[name][3], "starts": {}}
     finals = {}
+    same = None   # (solved, largest node difference) of the two starts on one discrete problem
     for start in (1, 2):
         say(f"[{name}] cold start {start}")
         got = run_start(name, start, n0, c)
@@ -951,12 +957,15 @@ def run_case(name, n0=400):
             say(f"[{name}] two starts on the same discrete problem ({common} cells): solved {'yes' if ok else 'NO'};"
                 f" largest node difference (velocity, ln R_nn, ln omega) {dmax:.1e}; relative difference of S {dS:.1e};"
                 f" positive: {'yes' if positive(pbx, y) else 'NO'}")
+            same = (ok, dmax)
             result["starts_max_node_difference"] = dmax
             result["starts_S_difference"] = dS
         own = abs(h2[-1][1] / h1[-1][1] - 1)
         say(f"[{name}] final S of the two starts, each through its own sequences: relative difference {own:.1e}"
             f" (cells {h1[-1][0]} and {h2[-1][0]}, levels {l1} and {l2})")
         result["starts_final_S_difference"] = own
+    say(f"[{name}] the two starts agree within {STARTS_LIMIT:.0e} (same finest grid, largest node difference, S on every "
+        f"common grid): {'yes' if starts_agree(finals, same) else 'NO'}")
     json.dump(result, open(OUT.format(name), "w"), indent=1)
     say(f"[{name}] done")          # no run time: the log is replayed by tools/verify_logs.py
 
