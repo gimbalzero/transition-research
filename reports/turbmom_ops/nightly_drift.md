@@ -439,31 +439,51 @@ and the line gains "finer grid moved more than the limit". The accepted pairs (2
 Replayed with `NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR" OPENBLAS_CORETYPE=Haswell` on an Intel Xeon
 (class `x86v3-haswell`). No tolerance changed and no script changed.
 
-**`turbmom_b1d_ke_status`: not rounding only; no class log.** The emulated replay equals the runner's output line for
-line. Every status, value, grid pair, finer value and label is the committed one; the held-row corrections differ in
-their rounding (all 1e-8 or less). The difference: on AVX-512 the case `sink_hi`, start 1, lists "ambient step 0 failed
-to iterate at 200 intervals" (under each of its two quantities), on AVX2 it does not. Cause: the first solve on 200
-intervals goes march, Newton, fallback march. On both classes the march arrives and the Newton iteration with the
-residual condition gives up after 48 steps; the fallback march from the same state converges on AVX2 (largest residual
-4e-13) and runs away on AVX-512 (4e228). It is the path that fails, and which way it goes depends on rounding. Here no
-status moves: the accepted pairs are at 400/800 and 800/1600 on both. In general a status could: a failed solve removes
-the pairs that use its grid, so on a row whose first agreeing pair used it the value would come from a finer pair, or the
-row would end "unconverged". The published k-epsilon run (`b1d/ke_run1`, 99 records, AVX-512) has no unconverged start,
-no failed check solve and no failed finer grid, so none of its entries rests on a failure that another class might not
-have. Whether another class would fail a solve of a scored row was not tested: the rows were not replayed there.
+**`turbmom_b1d_ke_status`: class reference allowed by the judge**
+([ruling](judge/b1d_class_logs_ke_residual_d.md), conditions A1 to A4). `turbmom_b1d_ke_status.x86v3-haswell.log` is the
+runner's output (artifact `replay-diffs-pool0`); a complete replay of the 36 cases in a fresh tree on the emulated class
+equals it line for line, and the same replay on AVX-512 equals the unchanged `.log`. First the checkpoint was fixed
+(`out/b1d_ke_status` now serves its own processor class only and is ignored under `UNIFY_FRESH=1`). All 53 result lines
+have the same status, value, grid pair, finer value and label. The held-row corrections differ by up to 3.8e-8 (6.4e-8
+against 2.6e-8, `sink_hi`). The one other difference: on AVX-512 `sink_hi`, start 1, lists "ambient step 0 failed to
+iterate at 200 intervals" (under each of its two quantities). Cause: on both classes Newton with the residual condition
+gives up after 48 steps and the coupled march is tried. On AVX2 it converges in 78 steps (raw residual 3.9e-13). On
+AVX-512 it hits its cap of 1500 steps at a scaled residual of 3.6e-5, inside the 1e-4 limit, with Re_theta and H equal to
+the AVX2 state; only its change test is never met, because it measures `eps` relative to its local value and `eps` in the
+free stream is about 1e-21 against a maximum of 0.17. The split march, tried only then, fails (it also fails when forced
+on AVX2). The state is the same; AVX-512 rejects it on free-stream rounding. No status moves here: the accepted pairs
+are at 400/800 and 800/1600. In general one could: a failed solve removes the pairs that use its grid. What this means
+for the published run is on `b1d/baseline_ke.md`.
 
-**`turbmom_b1d_residual_d`: verdicts and counts differ; no class log, for the judge.** The emulated replay equals the
-runner's output line for line. Solves above the criterion 159 against 155; NOT HARMLESS 32 against 30; accepted 11
-against 8, two of them NOT HARMLESS against none; one check solve against none. The added accepted and check solves are
-the k-omega sink part `kw 81` that the judge ruled on for part B (`b1d/sink_kw_free_stream.md`): states with an invalid
-omega called converged on AVX2. The other unmatched lines are finer solves near the criterion.
+**`turbmom_b1d_residual_d`: the record of a ruled finding, not drift**
+([ruling](judge/b1d_class_logs_ke_residual_d.md), conditions B1 to B6). The script now counts, on every converged solve
+it replays, interior nodes with k <= 0 or the omega variable <= 0, and prints "INVALID STATE" with the old word beside it;
+side solves with a w equation print max|w|/max|u|. Added after the ruling; the criterion, the two limits and every old
+number are unchanged. The AVX-512 `.log` was remade: its old lines are identical, 0 invalid of 723 converged solves.
+`turbmom_b1d_residual_d.x86v3-haswell.log` is a full replay on the emulated class whose old lines equal the runner's
+artifact: 5 invalid solves (200 intervals 2, 400: 2, 800: 1), 3 of them among those the measures call harmless. The
+verdicts and counts differ from AVX-512 for three causes:
+
+1. **The solved state differs.** On AVX2, start 1 of the k-omega sink part `kw 81` has those five states with
+   omega^(-1/2) <= 0 ([finding](judge/b1d_kw_sink_omega_sign.md), ruled before). This gives 11 against 8 accepted, 1
+   against 0 check, 32 against 30 NOT HARMLESS.
+2. **A finer residual sits near the 1e-4 line.** Three SST solves at 1600 intervals cross it (`channel.Ub.Re547` and
+   `rough_channel.dU.Retau750.kplus75` start 2 on AVX-512 only; the latter's start 1 on AVX2 only). `kw 81` also gains one
+   1600 solve on AVX2 with rel 0.25 and correction 1.2e290, which is not near the criterion (the sink page calls it an
+   outer-edge step that no record rests on; the judge did not confirm that).
+3. **The statistic is 0/0.** All 28 side-solve NOT HARMLESS lines, on both classes, are the w equation of a rotating pipe
+   in the inertial-frame solve, where w is zero to rounding: rel is 1 by construction and node, sign and glob are noise.
+   The old word and count stay; the line now says the measure is undefined.
 
 **`turbmom_b1d_solver_residual`: rounding only; class reference from the runner (coordinator instruction, 2026-12-23).**
 `turbmom_b1d_solver_residual.x86v3-haswell.log` is the output of GitHub's runner (artifact `replay-diffs-pool1`); the
 emulated replay above equals it byte for byte, 742 lines. The same 740 states, none flagged on either class, and the
 largest value of each measure over all states is the committed one. What differs is where a rounding residual is largest
 (position on 271 lines, equation too on 24) and its size: up to a factor of 3000 between values of 1e-10 and below; no
-value above 1e-6 differs by more than a factor of 3.
+value above 1e-6 differs by more than a factor of 3. The largest `newton` value is 4.2e-7 on both, 0 of 740 flagged.
+
+The replay comparison ignores differences below 0.1, so an OK on any of these logs is no evidence that small residuals
+agree. The tolerance is unchanged.
 
 ### B1D SSG/LRR-omega acceptance test (class references, on the gate's condition 3, 2026-12-23)
 `turbmom_b1d_ssglrr_accept_set.x86v3-haswell.log` and `turbmom_b1d_ssglrr_accept_cases.x86v3-haswell.log` are full replays on

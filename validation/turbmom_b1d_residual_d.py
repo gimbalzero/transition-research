@@ -22,6 +22,15 @@ each term over the largest one, and every label that applies at the node or its 
   roundoff    |R| below 1e4 eps times the sizes subtracted from each other to make it
   (other)     none of these
 No value of a row is printed.
+
+ADDED AFTER THE RULING (judge/b1d_class_logs_ke_residual_d.md, B1 to B3), with the criterion, the two limits and every
+number above unchanged:
+  invalid   on EVERY converged solve of the replayed parts, above the criterion or not: interior nodes with k <= 0 or
+            the omega variable (phi, or omega on rough walls) <= 0.  Such a solve is no solution of the model; its line
+            reads "INVALID STATE" where the word of the measures stood, and keeps that word beside it.  Totals are
+            printed for every kind, also when zero.
+  w         a side solve with a w equation prints max|w| / max|u|.  Where w is zero to rounding (ratio below 1e-12) the
+            relative measure of the w equation is 0/0 and undefined; the old word and count stay.
 """
 import math
 import re
@@ -42,7 +51,18 @@ from turbmom_b1d_residual_common import EPS, local_residual, terms, worst  # noq
 from turbmom_b1d_solver_common import solver_tag  # noqa: E402
 
 FOUND = []
+CHECKED = []                              # every converged solve: what the test added after the ruling saw
 CASE = {}
+W_IS_ZERO = 1e-12
+KINDS = ("accepted", "check", "finer", "side", "coarse", "gap mean")
+
+
+def invalid_nodes(sol):
+    """interior nodes where k or the omega variable is not positive (the models that have them)."""
+    F = sol.F
+    if "k" not in F:
+        return 0
+    return int(np.sum((F["k"][1:-1] <= 0) | (F["p"][1:-1] <= 0)))
 
 
 def jacobian(P, F, g):
@@ -169,7 +189,11 @@ def place(sol, name, i):
 
 def measured(su, model, n, mult=1.0, tol=1e-8, guess=None):
     sol = B.SOLVE(su, model, n, mult, tol, guess)
-    if sol.converged and not su.__dict__.get("constraint") == "gapmean":
+    gap = su.__dict__.get("constraint") == "gapmean"
+    if sol.converged:
+        CHECKED.append(dict(n=n, tol=tol, start=1 if mult == 1.0 else 2, inertial=B.STATE["inertial"], gap=gap,
+                            bad=invalid_nodes(sol), printed=False))
+    if sol.converged and not gap:
         res = local_residual(sol)
         name, rel, _, node, _, _ = worst(res)
         if max(rel, res["constraint"]) > B.CRITERION:
@@ -179,7 +203,10 @@ def measured(su, model, n, mult=1.0, tol=1e-8, guess=None):
             after = math.inf if moved is None else worst(local_residual(moved))[1]
             FOUND.append(dict(n=n, tol=tol, start=1 if mult == 1.0 else 2, inertial=inertial, rel=max(rel, res["constraint"]),
                               name=name, node=node, glob=res[name][4], corr=corr, shift=shift, after=after,
-                              place=place(sol, name, node)))
+                              place=place(sol, name, node), bad=CHECKED[-1]["bad"],
+                              w=(float(np.max(np.abs(sol.F["w"])) / np.max(np.abs(sol.F["u"])))
+                                 if inertial and "w" in sol.F and "u" in sol.F else None)))
+            CHECKED[-1]["printed"] = True
     return sol
 
 
@@ -200,12 +227,15 @@ def job(args):
                 if "values" in smooth:
                     CASE["scored"][q] = smooth["values"][1] - st["values"][1]
     FOUND.clear()
+    CHECKED.clear()
     B.measured = measured                                      # solve_part takes the hook from its module
     got = B.solve_part(case, group, model)
     entries = [got[r["row_id"]] for r in group]
     ids = " ".join(r["row_id"] for r in group)
-    return [dict(x, kind=B.kind(x, entries), model=model, ids=ids + (" [own-wall start]" if own else ""),
-                 sst_place=model == "sst") for x in FOUND]
+    where = ids + (" [own-wall start]" if own else "")
+    found = [dict(x, kind=B.kind(x, entries), model=model, ids=where, sst_place=model == "sst") for x in FOUND]
+    seen = [dict(x, kind="gap mean" if x["gap"] else B.kind(x, entries), model=model, ids=where) for x in CHECKED]
+    return found, seen
 
 
 def main():
@@ -219,18 +249,26 @@ def main():
     jobs.add(("sst", where["cp_corenflos.Retau_fixed.intermediate_type"], True))
     jobs = sorted(jobs, key=lambda j: (("sa", "kw", "sst").index(j[0]), j[1], j[2]))
     print(f"B1D second look at every solve above {B.CRITERION:.0e} (parts B and C)" + solver_tag())
-    every = []
+    every, seen = [], []
     with Pool(int(sys.argv[1]) if len(sys.argv) > 1 else 3) as pool:
-        for found in pool.imap(job, jobs, chunksize=1):
+        for found, checked in pool.imap(job, jobs, chunksize=1):
             for x in found:
                 harmless = x["glob"] <= 1e-4 and x["shift"] <= 0.01
                 print(f"{x['model']:3s} {x['kind']:8s} n {x['n']:5d} start {x['start']} {x['name']:2s} node {x['node']:5d} "
                       f"rel {x['rel']:7.1e} glob {x['glob']:7.1e} corr {x['corr']:7.1e} shift/limit {x['shift']:7.1e} rel after "
-                      f"{x['after']:7.1e} {'harmless' if harmless else 'NOT HARMLESS'}  {x['ids']}", flush=True)
+                      f"{x['after']:7.1e} {word(x['bad'], harmless)}  {x['ids']}", flush=True)
                 if x["kind"] == "side" or (x["kind"] == "finer" and x["model"] == "sst"):
                     print("      " + x["place"])
+                if x["w"] is not None:
+                    print(f"      max|w|/max|u| {x['w']:.1e}"
+                          + (": w is zero to rounding, the w measure is undefined" if x["w"] < W_IS_ZERO else ""))
                 x["harmless"] = harmless
             every += found
+            for x in checked:
+                if x["bad"] and not x["printed"]:        # below the criterion, so no line above
+                    print(f"{x['model']:3s} {x['kind']:8s} n {x['n']:5d} start {x['start']} below the criterion, "
+                          f"INVALID STATE  {x['ids']}", flush=True)
+            seen += checked
     print(f"solves {len(every)}; harmless {sum(x['harmless'] for x in every)}")
     for k in ("accepted", "check", "finer", "side", "coarse"):
         some = [x for x in every if x["kind"] == k]
@@ -238,6 +276,19 @@ def main():
             print(f"{k:8s} {len(some):4d}  largest glob {max(x['glob'] for x in some):7.1e}  largest shift/limit "
                   f"{max(x['shift'] for x in some):7.1e}  largest corr {max(x['corr'] for x in some):7.1e}  not harmless "
                   f"{sum(not x['harmless'] for x in some)}")
+    print("added after the ruling: converged solves with k <= 0 or the omega variable <= 0 at an interior node")
+    for k in KINDS:
+        some = [x for x in seen if x["kind"] == k]
+        print(f"  {k:8s} {sum(bool(x['bad']) for x in some):4d} of {len(some)}")
+    print(f"  all      {sum(bool(x['bad']) for x in seen):4d} of {len(seen)}; invalid among the solves called harmless "
+          f"above: {sum(bool(x['bad']) and x['harmless'] for x in every)}")
+    print("  invalid by intervals: " + (", ".join(f"{n}: {sum(bool(x['bad']) and x['n'] == n for x in seen)}" for n in
+                                                  sorted({x["n"] for x in seen if x["bad"]})) or "none"))
+
+
+def word(bad, harmless):
+    old = "harmless" if harmless else "NOT HARMLESS"
+    return f"INVALID STATE (old measures: {old})" if bad else old
 
 
 if __name__ == "__main__":

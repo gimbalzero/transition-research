@@ -1,20 +1,28 @@
 B1D second look at every solve above 1e-04 (parts B and C) [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2]
 sa  side     n   800 start 1 w  node     8 rel 1.0e+00 glob 4.4e-04 corr 1.0e-12 shift/limit 2.0e-10 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N1.case33
       x 3.084e-02 d 9.692e-01 y+ 3.575e+03 other                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 4.4e-24: w is zero to rounding, the w measure is undefined
 sa  side     n   800 start 1 w  node     1 rel 1.0e+00 glob 2.5e-04 corr 1.4e-15 shift/limit 0.0e+00 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N1.case33
       x 3.857e-03 d 9.961e-01 y+ 3.675e+03 other                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 2.5e-24: w is zero to rounding, the w measure is undefined
 sa  side     n   400 start 1 w  node     6 rel 1.0e+00 glob 5.5e-04 corr 1.6e-11 shift/limit 1.0e-08 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N2.case34
       x 4.459e-02 d 9.554e-01 y+ 3.962e+03 other                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 2.1e-22: w is zero to rounding, the w measure is undefined
 sa  side     n   800 start 1 w  node     4 rel 1.0e+00 glob 2.5e-04 corr 5.9e-13 shift/limit 4.2e-12 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N2.case34
       x 1.487e-02 d 9.851e-01 y+ 4.084e+03 other                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 5.7e-23: w is zero to rounding, the w measure is undefined
 sa  side     n   800 start 1 w  node     1 rel 1.0e+00 glob 2.5e-04 corr 3.8e-15 shift/limit 6.5e-12 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N2.case34
       x 3.718e-03 d 9.963e-01 y+ 4.130e+03 other                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 3.9e-23: w is zero to rounding, the w measure is undefined
 sa  side     n   400 start 1 w  node     2 rel 1.0e+00 glob 5.5e-04 corr 7.0e-12 shift/limit 8.8e-09 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N4.case35
       x 1.457e-02 d 9.854e-01 y+ 4.886e+03 other                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 2.0e-20: w is zero to rounding, the w measure is undefined
 sa  side     n   800 start 1 w  node     1 rel 1.0e+00 glob 2.7e-04 corr 1.2e-13 shift/limit 1.3e-10 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N4.case35
       x 3.643e-03 d 9.964e-01 y+ 4.939e+03 other                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 7.4e-21: w is zero to rounding, the w measure is undefined
 sa  side     n   800 start 1 w  node     1 rel 1.0e+00 glob 2.7e-04 corr 6.4e-15 shift/limit 7.8e-12 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N4.case35
       x 3.643e-03 d 9.964e-01 y+ 4.939e+03 other                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 5.6e-21: w is zero to rounding, the w measure is undefined
 kw  coarse   n   200 start 1 k  node   100 rel 4.6e-01 glob 1.7e-03 corr 2.3e+292 shift/limit 5.5e-06 rel after 1.0e+00 NOT HARMLESS  cp_kkh.Retau_fixed.CP3 cp_kkh.Retau_moving.CP3
 kw  coarse   n   400 start 2 k  node   199 rel 6.6e-01 glob 8.6e-04 corr 1.2e+292 shift/limit 2.4e-06 rel after 1.0e+00 NOT HARMLESS  cp_kkh.Retau_fixed.CP3 cp_kkh.Retau_moving.CP3
 kw  accepted n   800 start 1 u  node   489 rel 1.1e+00 glob 3.5e-10 corr 4.4e-08 shift/limit 4.2e-08 rel after 1.1e+00 harmless  sink_flow.Re_theta.K1.5e-06 sink_flow.H.K1.5e-06
@@ -132,44 +140,64 @@ sst finer    n  3200 start 2 p  node   595 rel 1.6e-04 glob 2.2e-07 corr 3.2e-08
       x 9.105e-02 d 9.105e-02 y+ 2.732e+01 other                    terms [+0.119 -0.410 -0.709 +0.000 +1.000 +0.000] R/largest -1.6e-04
 sst side     n   200 start 1 w  node    31 rel 1.0e+00 glob 6.8e-03 corr 5.4e-10 shift/limit 1.6e-07 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N0.25.case31
       x 4.605e-01 d 5.395e-01 y+ 1.806e+03 other                    terms [+1.000 +0.000] R/largest +1.0e+00
+      max|w|/max|u| 3.4e-22: w is zero to rounding, the w measure is undefined
 sst side     n   400 start 1 w  node     1 rel 1.0e+00 glob 2.9e-03 corr 9.4e-13 shift/limit 4.2e-10 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N0.25.case31
       x 8.026e-03 d 9.920e-01 y+ 3.319e+03 blend                    terms [+1.000 +0.000] R/largest +1.0e+00
+      max|w|/max|u| 6.8e-24: w is zero to rounding, the w measure is undefined
 sst side     n   400 start 1 w  node     1 rel 1.0e+00 glob 5.7e-04 corr 1.7e-14 shift/limit 6.7e-12 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N0.25.case31
       x 8.026e-03 d 9.920e-01 y+ 3.319e+03 blend                    terms [+1.000 +0.000] R/largest +1.0e+00
+      max|w|/max|u| 9.4e-25: w is zero to rounding, the w measure is undefined
 sst side     n   400 start 1 w  node     1 rel 1.0e+00 glob 4.7e-04 corr 1.7e-12 shift/limit 8.1e-10 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N0.5.case32
       x 7.900e-03 d 9.921e-01 y+ 3.887e+03 blend                    terms [+1.000 +0.000] R/largest +1.0e+00
+      max|w|/max|u| 2.3e-20: w is zero to rounding, the w measure is undefined
 sst side     n   400 start 1 w  node     1 rel 1.0e+00 glob 4.7e-04 corr 6.4e-14 shift/limit 2.6e-11 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N0.5.case32
       x 7.900e-03 d 9.921e-01 y+ 3.887e+03 blend                    terms [+1.000 +0.000] R/largest +1.0e+00
+      max|w|/max|u| 5.1e-21: w is zero to rounding, the w measure is undefined
 sst side     n   200 start 1 w  node     1 rel 1.0e+00 glob 1.4e-03 corr 4.2e-11 shift/limit 1.9e-08 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N1.case33
       x 1.543e-02 d 9.846e-01 y+ 4.969e+03 blend                    terms [+1.000 +0.000] R/largest +1.0e+00
+      max|w|/max|u| 1.4e-19: w is zero to rounding, the w measure is undefined
 sst side     n   400 start 1 w  node     1 rel 1.0e+00 glob 6.9e-04 corr 2.4e-12 shift/limit 1.4e-09 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N1.case33
       x 7.713e-03 d 9.923e-01 y+ 5.005e+03 blend                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 7.1e-21: w is zero to rounding, the w measure is undefined
 sst side     n   800 start 1 w  node     1 rel 1.0e+00 glob 3.4e-04 corr 6.0e-11 shift/limit 4.2e-08 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N1.case33
       x 3.857e-03 d 9.961e-01 y+ 5.024e+03 blend                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 4.4e-19: w is zero to rounding, the w measure is undefined
 sst side     n   800 start 1 w  node     1 rel 1.0e+00 glob 3.4e-04 corr 9.0e-12 shift/limit 4.3e-09 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N1.case33
       x 3.857e-03 d 9.961e-01 y+ 5.024e+03 blend                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 2.8e-19: w is zero to rounding, the w measure is undefined
 sst side     n   200 start 1 w  node     1 rel 1.0e+00 glob 2.2e-03 corr 3.7e-11 shift/limit 2.4e-08 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N2.case34
       x 1.487e-02 d 9.851e-01 y+ 6.684e+03 blend                    terms [+1.000 +0.000] R/largest +1.0e+00
+      max|w|/max|u| 5.2e-22: w is zero to rounding, the w measure is undefined
 sst side     n   400 start 1 w  node     1 rel 1.0e+00 glob 9.1e-04 corr 5.0e-12 shift/limit 5.3e-09 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N2.case34
       x 7.436e-03 d 9.926e-01 y+ 6.717e+03 blend                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 4.4e-20: w is zero to rounding, the w measure is undefined
 sst side     n   800 start 1 w  node     1 rel 1.0e+00 glob 4.5e-04 corr 8.4e-13 shift/limit 4.2e-10 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N2.case34
       x 3.718e-03 d 9.963e-01 y+ 6.737e+03 blend                    terms [+1.000 +0.000] R/largest +1.0e+00
+      max|w|/max|u| 5.0e-20: w is zero to rounding, the w measure is undefined
 sst side     n  1600 start 1 w  node     1 rel 1.0e+00 glob 2.8e-04 corr 3.0e-11 shift/limit 1.4e-08 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N2.case34
       x 1.859e-03 d 9.981e-01 y+ 6.749e+03 blend                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 4.3e-20: w is zero to rounding, the w measure is undefined
 sst side     n  1600 start 1 w  node     1 rel 1.0e+00 glob 2.2e-04 corr 1.1e-11 shift/limit 4.3e-09 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N2.case34
       x 1.859e-03 d 9.981e-01 y+ 6.749e+03 blend                    terms [+1.000 +0.000] R/largest +1.0e+00
+      max|w|/max|u| 3.9e-20: w is zero to rounding, the w measure is undefined
 sst side     n   200 start 1 w  node    37 rel 1.0e+00 glob 4.8e-02 corr 4.2e-11 shift/limit 2.2e-08 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N4.case35
       x 4.929e-01 d 5.071e-01 y+ 4.642e+03 other                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 8.9e-23: w is zero to rounding, the w measure is undefined
 sst side     n   400 start 1 w  node     1 rel 1.0e+00 glob 1.0e-03 corr 2.0e-14 shift/limit 1.1e-11 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N4.case35
       x 7.286e-03 d 9.927e-01 y+ 9.001e+03 blend                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 3.6e-20: w is zero to rounding, the w measure is undefined
 sst side     n   800 start 1 w  node     1 rel 1.0e+00 glob 5.1e-04 corr 1.1e-12 shift/limit 1.1e-09 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N4.case35
       x 3.643e-03 d 9.964e-01 y+ 9.011e+03 blend                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 4.7e-19: w is zero to rounding, the w measure is undefined
 sst side     n  1600 start 1 w  node     1 rel 1.0e+00 glob 2.5e-04 corr 3.0e-12 shift/limit 8.2e-10 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N4.case35
       x 1.822e-03 d 9.982e-01 y+ 9.021e+03 blend                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 4.5e-20: w is zero to rounding, the w measure is undefined
 sst side     n  3200 start 1 w  node     1 rel 1.0e+00 glob 1.3e-04 corr 2.9e-10 shift/limit 7.0e-08 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N4.case35
       x 9.108e-04 d 9.991e-01 y+ 9.028e+03 blend                    terms [+1.000 +0.000] R/largest +1.0e+00
+      max|w|/max|u| 3.9e-19: w is zero to rounding, the w measure is undefined
 sst side     n  3200 start 1 w  node     1 rel 1.0e+00 glob 1.3e-04 corr 1.5e-10 shift/limit 3.6e-08 rel after 1.0e+00 NOT HARMLESS  rotating_pipe.lambda.Re0_3020.16.N4.case35
       x 9.108e-04 d 9.991e-01 y+ 9.028e+03 blend                    terms [-1.000 +0.000] R/largest -1.0e+00
+      max|w|/max|u| 3.8e-19: w is zero to rounding, the w measure is undefined
 sst finer    n  3200 start 1 p  node  1265 rel 2.3e-04 glob 5.8e-08 corr 5.8e-08 shift/limit 2.2e-05 rel after 7.0e-05 harmless  curved_channel.Cf_convex.R20.Re87000 curved_channel.Cf_concave.R20.Re87000
       x 1.970e+01 d 1.979e-01 y+ 8.078e+02 other                    terms [+0.097 -0.388 -0.709 -0.000 +1.000 +0.000] R/largest -2.3e-04
 sst finer    n  3200 start 2 p  node  1265 rel 2.3e-04 glob 5.8e-08 corr 5.8e-08 shift/limit 2.2e-05 rel after 7.0e-05 harmless  curved_channel.Cf_convex.R20.Re87000 curved_channel.Cf_concave.R20.Re87000
@@ -277,3 +305,12 @@ accepted    8  largest glob 8.2e-09  largest shift/limit 4.2e-08  largest corr 4
 finer     116  largest glob 4.8e-06  largest shift/limit 1.2e-04  largest corr 1.6e-06  not harmless 0
 side       28  largest glob 4.8e-02  largest shift/limit 1.6e-07  largest corr 5.4e-10  not harmless 28
 coarse      3  largest glob 1.7e-03  largest shift/limit 5.5e-06  largest corr 2.3e+292  not harmless 2
+added after the ruling: converged solves with k <= 0 or the omega variable <= 0 at an interior node
+  accepted    0 of 251
+  check       0 of 109
+  finer       0 of 299
+  side        0 of 33
+  coarse      0 of 25
+  gap mean    0 of 6
+  all         0 of 723; invalid among the solves called harmless above: 0
+  invalid by intervals: none

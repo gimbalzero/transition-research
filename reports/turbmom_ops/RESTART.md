@@ -10,7 +10,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 | Our own simulation of stationary uniform shear, slow and rapid pressure split | code `src/turbmom/hst_dns.py`, page [hst_dns.md](b1d/hst_dns.md); plan [v2_hst_plan.md](b1d/v2_hst_plan.md) | Checks 1 to 4 passed. Check 5 (a published run repeated) restarted 12:14 UTC (the first start had four times the energy meant), expected end 02:00 to 03:00 UTC, 24 December. Pilots at R = 0 and -1: GO ([third check](judge/v2_hst_plan_gate3.md)) at d02bb8d0, run by the plan's session since 12:08 UTC, end 14:30 to 15:00 |
 | Block length for all errors (production line 13) | `claude/v2-hst-plan` | Committed 22a966df, 12:18 UTC, before either pilot printed statistics; the judge checks line 13 |
 | Production | plan section 8 | Lines 1 to 13, all met or it doesn't start; no new gate. Results stay PROVISIONAL until a second, independent code agrees |
-| Logs that differ between processor classes | `claude/ci-avx2-logs` | `ke_status` and `residual_d` repaired under the [ruling](judge/b1d_class_logs_ke_residual_d.md); no published result changes |
+| Logs that differ between processor classes | `claude/ci-avx2-logs` | `ke_status`, `residual_d`, `solver_residual` done and merged ([ruling](judge/b1d_class_logs_ke_residual_d.md)); no published result changes. Open: `rc_residual` (RC session), `rsm_free_second` (RSM session: one 25600-cell solve decided by rounding) |
 | `ke_second_floors` log | this branch | The owner approved the coordinator's repair (2026-12-23, 11:57 UTC): no value printed for a solve that didn't settle |
 | Acceptance test for SSG/LRR-omega solves | `claude/b1d-rsm-acceptance` | Merged; conditions 1 to 8 [met](judge/rsm_acceptance_followup.md). Sink flow still to be added before any version 2 sink solve |
 
@@ -45,8 +45,8 @@ which derivation follows from each outcome is written down before any run ([thir
   grids don't move the value) comes before opening. The same check on the published columns is clean (`validation/turbmom_b1d_published_grids.log`).
   Version 1 on free shear: [frozen with limits](judge/b1d_v1_free_gate_diffcheck.md); starts after the three standard models are published and judged there. S-A-RC and SST-VRC:
   sign counts by replay, running. Free shear: argued by construction on `solver_verification_free.md` section 9d; the judge decides in the audit whether that is enough.
-- **The gate for main is RED, 12:05 UTC, 2026-12-23** (full run 51300672876 on ca142264: pools 0, 1, 3 and 5 failed; 2, 4, 6 and 7 still going). Repaired since and merged here: the restart
-  failure (`ssglrr_saved`), stale RC logs, `solver_residual` (class log). Being repaired: `ke_status`, `residual_d`, `ke_second_floors`. The judge expects trouble in `rc_residual` and `solver_residual_rt8` too.
+- **The gate for main is RED, 12:05 UTC, 2026-12-23** (full run 51300672876 on ca142264: all pools but 7 done, each with at least one difference; every cause is known). Repaired since and merged here: the restart
+  failure (`ssglrr_saved`), stale RC logs, `solver_residual` (class log). Being repaired: `ke_second_floors`, `rc_residual`, `rsm_free_second`.
   When they are in: a full run on this branch; green means that exact commit goes to main. Failed jobs are never rerun in the hope of a pass.
   Standard models, all published once and audited: S-A, k-ω, SST, k-ε, SSG/LRR-ω ([quote from its page](b1d/rsm_column/README.md)); S-A-RC and SST-VRC are side columns, never scored.
   The nightly failure on main (issue 10, `r62_wakes`) is a processor difference in rows that never converged; its class log is on main since 2026-12-22, after that nightly started, so the next nightly should pass and close the issue.
