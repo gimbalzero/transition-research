@@ -3,7 +3,8 @@
 Drawn from the two card scripts and a search of the session transcript (every command and its output). No new solves. "Ration" = P = t g(y),
 g from channel 5186. Heights are y+. "Compared" = a formula's number set beside data or the brief. "Fitted" = a constant set there.
 "Looked" = seen, no formula of mine set beside it. Forms: F1, F1b, F3 (pointwise), F2k (band 10-40), F2n (same on a Nikuradse length),
-F2w (weights 1/y over 10-100, g), F2e (band 5.9-36), F2y (0-17.7), F2a (pipe area weight), Ky (wall length alone, no ration), Nik
+F2w (weights 1/y over 10-100 or g, and in the first scan a 0-40 band), F4
+(clock sqrt(k)/L, never solved), F2e (band 5.9-36), F2y (0-17.7), F2a (pipe area weight), Ky (wall length alone, no ration), Nik
 (Nikuradse length alone, no ration), held (F2k or F2n with lambda kept), ctl (`starter.control()`).
 
 ## (a) Forms run as a pipe at Re_tau 181, 550 or 1000 with no acting pipe term
@@ -58,6 +59,7 @@ Pipe 495-550 rise (brief +0.016 to +0.021) was compared with my pipe 550.
 | pipe 181 (El Khoury) | S, -uv, P, dissipation, k, t, l | 5-100 | **compared** with the ration (P/t, ceiling) and with F2k's length and shear profile |
 | pipe 181 | bulk velocity 14.64 | whole | compared (F2k, F2n, F2w, controls); F2k chosen over F2n partly on it |
 | pipe 181 | rise 0.110, shortening 0.24; table ratios | 5-40 | compared |
+| pipe 181 | k against channel 5186, beside P/t: the F4 test (k at 361-1000 and the plate printed with it) | 5-30 | compared |
 | pipe 361 | the same quantities as pipe 181 | 5-100 | compared (ration, shear profile, bulk 16.20, rise 0.034, length) |
 | pipe 550 | the same | 5-100 | compared (ration, shear profile, bulk 17.27, rise, length) |
 | pipe 1000 | S, -uv, P, dissipation, k; bulk 18.87 | 5-100 | compared (ration, bulk); shear profile looked |
@@ -85,7 +87,8 @@ y/h-only law (Cess) gives at channel 109, pipe 181 and the plate, and facts on p
 
 - Whether numbers I computed but that scrolled past in a long output count as "compared". I have listed them as compared wherever the brief's
   number for that condition was in front of me.
-- The F2w weight g has no root at channel 109 and 150; at 181 to 550 I saw its lambdas, but in the first scan only as roots, not shear.
+- F2w with weight g has no root at channel 109. On the wall length I saw only its roots (109-550); on the Nikuradse length also its
+  shear and bulk velocity (150-1000).
 - "Near 181": my formula runs are at 181.0; the brief's channel figure spans 182-186.
 - Whether the other cards' and the second-round page's numbers shaped round 2 choices. I know of none; the bands F2e and F2y came from the
   channel 5186 budget.
