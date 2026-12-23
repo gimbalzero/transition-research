@@ -523,6 +523,18 @@ check) solves, largest node residual |R| / (|J| |q|), non-positive omega^(-1/2) 
 **Limit: a largest node residual above 1e-6 is reported**, as is a part that is not identical. Either changes nothing by
 itself.
 
+**Three parts above the line** (all identical to their records): run 1 part 13 (superpipe) and per-wall parts 1 and 4
+(annulus). On the coordinator's order the wall rows are not opened until these are explained and it has read it, and
+until every part of two hours or less is replayed.
+
+**Reading, fixed before the diagnosis** (`tools/b1d_rsm_replay_why.py`). For each accepted solve with a node residual
+above 1e-6: the state is an **artefact of the measure only if both hold**: (1) at the failing nodes |R| is at most 1e-9
+of the equation's largest term in its column (the column's largest |J||q|), and (2) the full, unlimited Newton
+correction from that state, node by node over the node's own value |dq|/|q| (no floor), is at most 1e-6 for every
+variable everywhere. **If (2) fails, the state is not solved at that node**, whatever the size of the term there. For
+such a solve the change of the row's quantity on continuing with full Newton steps to 1e-10 is given in percent, no
+value.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
