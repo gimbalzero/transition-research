@@ -108,16 +108,34 @@ def _pair(start, limit):
     return grids if abs(b - a) <= lim and abs(tight - b) < lim / 10 else None
 
 
-def judge_value(record_row, limit):
+def _still(sequence, limits):
+    """True if the last step of an ambient or domain sequence changes no quantity of `limits` by more than its limit.
+    A missing or short sequence, or a missing number, is not passed."""
+    if not (isinstance(sequence, list) and len(sequence) >= 2):
+        return False
+    before, after = sequence[-2:]
+    return all(isinstance(x, dict) for x in (before, after)) and all(
+        _number(before.get(q)) and _number(after.get(q)) and abs(after[q] - before[q]) <= lim(after[q])
+        for q, lim in limits.items())
+
+
+def judge_value(record_row, limit, *, sink):
     """{"outcome", "value" (only with VALUE), "pair ends at 3200 or finer"} of one row record of the unchanged row
-    procedure. limit: value -> the pair limit of the row (b1d_rows_map.limits). This is not a SPEC status: published
-    rows still go through the scorer; free-shear records are not read."""
+    procedure. limit: value -> the pair limit of the row (b1d_rows_map.limits). sink: None for every flow but the sink
+    flow; for a sink row {"Re_theta": limit, "H": limit} of its case, and then each start's doubled domain must move
+    neither by more than its limit and its ambient sequence must have settled (SPEC section 4: both fields are required).
+    This is not a SPEC status: published rows still go through the scorer; free-shear records are not read."""
+    if sink is not None and set(sink) != {"Re_theta", "H"}:
+        raise ValueError("a sink row is judged with the limits of Re_theta and of H")
     starts = record_row["solves"]["main"]["starts"]
     pairs = [_pair(s, limit) for s in starts]
     out = {"pair ends at 3200 or finer": any(p is not None and p[1] >= FINE for p in pairs)}
     if any(_number(s.get("nut_max")) and s["nut_max"] < LAMINAR_LINE for s in starts):
         return dict(out, outcome=LAMINAR)
     if any(p is None for p in pairs) or not all(_number(s.get("nut_max")) for s in starts):
+        return dict(out, outcome=NO_VALUE)
+    if sink is not None and not all(_still(s.get("domain_sequence"), sink) and _still(s.get("ambient_sequence"), sink)
+                                    for s in starts):
         return dict(out, outcome=NO_VALUE)
     first, second = (s["values"][1] for s in starts)
     if not abs(second - first) <= limit(first):

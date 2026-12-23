@@ -87,7 +87,7 @@ def main():
         constants = plan_constants(m) if name == "plan constants" else contextlib.nullcontext()
         seen = []
         with constants, context as base, C.guarded(guard, case, (m.Solver,)), A.installed() as rejected:
-            got = A.judge_value(record(base, case["flow"], case, key, seen), LIMIT)
+            got = A.judge_value(record(base, case["flow"], case, key, seen), LIMIT, sink=None)
         value = got.get("value")
         ok = value is None or abs(value / right - 1) <= 5e-3
         passed += ok
