@@ -102,3 +102,6 @@ The four lists that exist stay, with this note: they were asked for as a search 
 **Leila's list** came after all, from committed scripts and files only (b402f3a); its own limit: every condition printed in the packet counts as looked at, and channel 182 to 186 as having shaped the pipe factor.
 *Rights:* some channel data the examiners need belong to others with rights reserved. No number of theirs stands in any file here; they go into the examiners' prompts, and reports give percentages.
 
+**For the reply round** (coordinator): the sessions of Leila and Viktor aren't written to again, because the app may keep stopping them. A fresh session per card, briefed only from the committed cards, scripts and the examiners' reports. No brief asks for a session's record, thoughts or context.
+*For whoever draws up the list for the book:* the second card's sentence that no data-only condition was evaluated isn't to be relied on; the ruling at the head of the card overrides it (Viktor's own word).
+
