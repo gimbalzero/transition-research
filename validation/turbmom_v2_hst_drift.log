@@ -9,3 +9,48 @@
    S t 3000, independent every 20: passes drift 0: 96%, drift 0.5: 88%, drift 1: 52%, drift 2: 1%
    S t 3000, independent every 40: passes drift 0: 88%, drift 0.5: 79%, drift 1: 55%, drift 2: 6%
    S t 3000, independent every 80: passes drift 0: 60%, drift 0.5: 53%, drift 1: 37%, drift 2: 10%
+
+3. Cure: block = the larger of 40 and M x the longest independence time among the seven numbers; at least 8 blocks per half, else 'not decided'
+   time measured as in the run driver (autocorrelation summed to its first zero). thrown out / not decided, no drift; then the share caught (test fails) at a drift of 1 and 2 fluctuations
+   S t 3000, true time 20 for ln k, 20 for the rest, pilot  (median  28)  M 2: 3.5% /   0%; 39% 93%   M 3: 1.5% /   0%; 26% 82%   M 4: 1.0% /   4%; 18% 66%
+   S t 3000, true time 20 for ln k, 20 for the rest, own    (median  28)  M 2: 2.8% /   0%; 18%  1%   M 3: 1.7% /   0%;  8%  0%   M 4: 1.5% /   3%;  6%  0%
+   S t 3000, true time 20 for ln k, 20 for the rest, longer (median  31)  M 2: 3.2% /   0%; 16%  1%   M 3: 1.7% /   0%;  8%  0%   M 4: 1.0% /   7%;  4%  0%
+   S t 3000, true time 40 for ln k, 20 for the rest, pilot  (median  32)  M 2: 1.8% /   0%; 22% 72%   M 3: 1.3% /   1%; 13% 49%   M 4: 1.3% /  10%;  7% 34%
+   S t 3000, true time 40 for ln k, 20 for the rest, own    (median  40)  M 2: 1.7% /   1%;  4%  2%   M 3: 0.2% /   8%;  2%  1%   M 4: 0.8% /  30%;  1%  0%
+   S t 3000, true time 40 for ln k, 20 for the rest, longer (median  43)  M 2: 1.7% /   1%;  3%  2%   M 3: 0.5% /  10%;  2%  1%   M 4: 0.7% /  37%;  1%  0%
+   S t 3000, true time 80 for ln k, 20 for the rest, pilot  (median  40)  M 2: 2.7% /   0%; 14% 44%   M 3: 1.0% /  13%;  7% 24%   M 4: 0.8% /  33%;  3% 14%
+   S t 3000, true time 80 for ln k, 20 for the rest, own    (median  75)  M 2: 0.7% /  25%;  1%  0%   M 3: 0.2% /  73%;  0%  0%   M 4: 0.0% /  97%;  0%  0%
+   S t 3000, true time 80 for ln k, 20 for the rest, longer (median  75)  M 2: 0.7% /  25%;  1%  0%   M 3: 0.2% /  76%;  0%  0%   M 4: 0.0% /  98%;  0%  0%
+   S t 3000, true time 20 for all seven           , pilot  (median  28)  M 2: 3.5% /   0%; 39% 93%   M 3: 1.5% /   0%; 26% 82%   M 4: 1.0% /   4%; 18% 66%
+   S t 3000, true time 20 for all seven           , own    (median  28)  M 2: 2.8% /   0%; 18%  1%   M 3: 1.7% /   0%;  8%  0%   M 4: 1.5% /   3%;  6%  0%
+   S t 3000, true time 20 for all seven           , longer (median  31)  M 2: 3.2% /   0%; 16%  1%   M 3: 1.7% /   0%;  8%  0%   M 4: 1.0% /   7%;  4%  0%
+   S t 3000, true time 40 for all seven           , pilot  (median  46)  M 2: 3.7% /   0%; 17% 60%   M 3: 2.0% /  11%;  7% 33%   M 4: 0.7% /  47%;  4% 14%
+   S t 3000, true time 40 for all seven           , own    (median  58)  M 2: 2.3% /   6%;  4%  2%   M 3: 1.0% /  38%;  2%  0%   M 4: 0.0% /  84%;  0%  0%
+   S t 3000, true time 40 for all seven           , longer (median  61)  M 2: 2.0% /   6%;  4%  1%   M 3: 0.5% /  46%;  1%  0%   M 4: 0.0% /  92%;  0%  0%
+   S t 3000, true time 80 for all seven           , pilot  (median  66)  M 2: 5.0% /   2%;  8% 26%   M 3: 1.3% /  61%;  2%  8%   M 4: 0.5% /  93%;  0%  1%
+   S t 3000, true time 80 for all seven           , own    (median 119)  M 2: 0.2% /  84%;  0%  0%   M 3: 0.0% / 100%;  0%  0%   M 4: 0.0% / 100%;  0%  0%
+   S t 3000, true time 80 for all seven           , longer (median 119)  M 2: 0.2% /  85%;  0%  0%   M 3: 0.0% / 100%;  0%  0%   M 4: 0.0% / 100%;  0%  0%
+   S t 4000, true time 20 for ln k, 20 for the rest, pilot  (median  28)  M 2: 2.2% /   0%; 55% 100%   M 3: 1.8% /   0%; 43% 97%   M 4: 1.2% /   0%; 33% 88%
+   S t 4000, true time 20 for ln k, 20 for the rest, own    (median  27)  M 2: 3.0% /   0%; 30%  0%   M 3: 1.0% /   0%; 16%  0%   M 4: 1.3% /   0%; 11%  0%
+   S t 4000, true time 20 for ln k, 20 for the rest, longer (median  31)  M 2: 2.3% /   0%; 29%  0%   M 3: 1.2% /   0%; 15%  0%   M 4: 0.8% /   1%; 10%  0%
+   S t 4000, true time 40 for ln k, 20 for the rest, pilot  (median  32)  M 2: 3.8% /   0%; 29% 86%   M 3: 2.5% /   0%; 20% 72%   M 4: 2.2% /   1%; 13% 59%
+   S t 4000, true time 40 for ln k, 20 for the rest, own    (median  40)  M 2: 2.2% /   0%;  8%  1%   M 3: 1.3% /   2%;  4%  0%   M 4: 0.7% /   7%;  3%  0%
+   S t 4000, true time 40 for ln k, 20 for the rest, longer (median  43)  M 2: 2.3% /   0%;  8%  1%   M 3: 1.3% /   2%;  5%  0%   M 4: 1.3% /   8%;  3%  0%
+   S t 4000, true time 80 for ln k, 20 for the rest, pilot  (median  40)  M 2: 4.3% /   0%; 18% 63%   M 3: 1.7% /   1%; 10% 42%   M 4: 1.3% /  13%;  6% 27%
+   S t 4000, true time 80 for ln k, 20 for the rest, own    (median  76)  M 2: 0.8% /   8%;  2%  0%   M 3: 1.0% /  37%;  1%  0%   M 4: 0.0% /  79%;  0%  0%
+   S t 4000, true time 80 for ln k, 20 for the rest, longer (median  76)  M 2: 1.0% /   8%;  2%  0%   M 3: 1.0% /  38%;  1%  0%   M 4: 0.0% /  81%;  0%  0%
+   S t 4000, true time 20 for all seven           , pilot  (median  28)  M 2: 2.2% /   0%; 55% 100%   M 3: 1.8% /   0%; 43% 97%   M 4: 1.2% /   0%; 33% 88%
+   S t 4000, true time 20 for all seven           , own    (median  27)  M 2: 3.0% /   0%; 30%  0%   M 3: 1.0% /   0%; 16%  0%   M 4: 1.3% /   0%; 11%  0%
+   S t 4000, true time 20 for all seven           , longer (median  31)  M 2: 2.3% /   0%; 29%  0%   M 3: 1.2% /   0%; 15%  0%   M 4: 0.8% /   1%; 10%  0%
+   S t 4000, true time 40 for all seven           , pilot  (median  46)  M 2: 3.2% /   0%; 28% 80%   M 3: 2.5% /   1%; 17% 61%   M 4: 0.7% /  11%; 10% 40%
+   S t 4000, true time 40 for all seven           , own    (median  57)  M 2: 2.0% /   1%;  7%  0%   M 3: 0.8% /   8%;  2%  0%   M 4: 0.8% /  32%;  1%  0%
+   S t 4000, true time 40 for all seven           , longer (median  60)  M 2: 2.0% /   1%;  7%  0%   M 3: 0.8% /   8%;  2%  0%   M 4: 0.5% /  40%;  1%  0%
+   S t 4000, true time 80 for all seven           , pilot  (median  66)  M 2: 5.3% /   0%; 16% 51%   M 3: 1.8% /  10%;  6% 21%   M 4: 0.5% /  60%;  2%  9%
+   S t 4000, true time 80 for all seven           , own    (median 117)  M 2: 0.2% /  41%;  1%  0%   M 3: 0.0% /  94%;  0%  0%   M 4: 0.0% / 100%;  0%  0%
+   S t 4000, true time 80 for all seven           , longer (median 117)  M 2: 0.2% /  41%;  1%  0%   M 3: 0.0% /  94%;  0%  0%   M 4: 0.0% / 100%;  0%  0%
+
+4. The readings when the errors come from fewer, longer blocks (errors at 0.7 of the targets, all rules together, 300 sets): share 'varies'
+   75 blocks: false, rapid 0%, L 0%; true at full size, rapid 85%, L (g1 by 60%) 91%
+   37 blocks: false, rapid 0%, L 0%; true at full size, rapid 75%, L (g1 by 60%) 88%
+   25 blocks: false, rapid 0%, L 0%; true at full size, rapid 73%, L (g1 by 60%) 79%
+   16 blocks: false, rapid 0%, L 0%; true at full size, rapid 64%, L (g1 by 60%) 53%
