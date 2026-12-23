@@ -342,7 +342,10 @@ class Case:
         entry = (0.1 * 0.02 * (1.0 if self.kind == "wake" else 0.1), 10.0 if self.kind != "wake" else 1.0)
         lo, hi = self.domain(half)
         S = self.system(np.linspace(lo, hi, ne + 1), entry)
-        U, ok, mr, it = S._newton(start_state(S, mult), 0.05, 4000, 1e-9, False)
+        for dt0 in (0.05, 0.5, 0.005):                  # first pseudo-time step; only the path depends on it
+            U, ok, mr, it = S._newton(start_state(S, mult), dt0, 4000, 1e-9, False)
+            if ok:
+                break
         if not ok:
             raise RuntimeError("the entry solve did not converge")
         src, ok = self.adapted((S, U), half, entry, res)
