@@ -1,0 +1,17 @@
+64 searches (8 models or constant sets, 8 flows), about 320 evaluations per grid; two grids and more
+within 3% of a row (2% is the guard's limit); smallest distance over the three slopes
+
+channel 1000: channel row 2
+   inner    Re_tau 953.2 to 953.2: k-epsilon 2.1%
+channel 1000: open_channel row 19
+   inner    Re_tau 955.1 to 1017.0: SSG/LRR-omega 0.3%, S-A 0.3%, k-omega 0.3%, SST 0.3%, k-epsilon 0.3%, version 1 0.3%, P2 fitted 0.3%, P2 published 0.3%
+channel 150: open_channel row 17
+   high end Re_tau 177.6 to 177.6: S-A 0.3%, P2 fitted 0.3%, P2 published 0.4%
+channel 5200: open_channel row 22
+   high end Re_tau 6119.4 to 6119.4: SSG/LRR-omega 0.0%, S-A 0.3%, k-omega 1.2%, SST 0.3%, version 1 0.8%, P2 fitted 0.7%, P2 published 1.2%
+pipe 1000: pipe row 6
+   high end Re_tau 1178.8 to 1178.8: SSG/LRR-omega 0.8%, S-A 1.8%, k-omega 2.5%, SST 0.9%, P2 fitted 1.7%, P2 published 1.4%
+pipe 550: pipe row 5
+   low end  Re_tau 467.6 to 467.6: k-epsilon 1.3%
+
+no point within 3% of a row: pipe 360, channel 109, pipe 180

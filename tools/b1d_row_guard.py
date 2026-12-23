@@ -36,6 +36,7 @@ PROBLEMS = {
     "compressible_channel": ("M_b", "Re_b"),       # 2 U_b h/nu_w: twice the plane channel's
     "compressible_pipe": ("M_b", "Re_b"),          # 2 U_b R/nu_w
     "sink": ("K",),
+    "cylinder": ("a_plus", "delta_over_a"),        # axial flow on one convex cylinder, stress-free outer edge: no row has it
     CLOSED: None,                                  # numbers under the row's own names
 }
 
@@ -72,6 +73,7 @@ TWINS = (
     ("compressible_channel", lambda c: c["M_b"] <= SMALL, "plane", lambda c: _take(c, Re_b=0.5, Re_tau=1)),
     ("compressible_pipe", lambda c: c["M_b"] <= SMALL, "pipe", lambda c: _take(c, Re_b=1)),
     ("annulus", lambda c: c["alpha"] >= 0.98, "plane", lambda c: dict(_take(c, Re_tau=1), **({"Re_b": c["R_b"] / 2} if "R_b" in c else {}))),
+    ("cylinder", lambda c: c["delta_over_a"] <= SMALL, "plane", lambda c: {"Re_tau": c["a_plus"] * c["delta_over_a"], **_take(c, Re_b=1)}),
     ("curved_channel", lambda c: c["R"] >= 1 / SMALL, "plane", lambda c: _take(c, Re_b=0.5, Re_tau=1)),
     ("rough_channel", lambda c: c["ks_over_h"] * c["Re_tau"] <= 5, "plane", lambda c: _take(c, Re_tau=1, Re_b=1)),      # k_s+ <= 5: smooth
     ("rough_pipe", lambda c: c["ks_over_R"] == 0, "pipe", lambda c: _take(c, Re_b=1)),

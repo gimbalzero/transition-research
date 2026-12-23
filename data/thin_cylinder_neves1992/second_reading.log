@@ -1,0 +1,9 @@
+figure 3.6, tilt of left, right, top, bottom in degrees: -0.27 -0.19 +0.06 +0.01
+  channel  1477 strokes, scatter 0.0014
+  a43      1720 strokes, scatter 0.0009
+  a21      1262 strokes, scatter 0.0015
+figure 3.1, tilt: -0.35 -0.40 +0.00 +0.03
+  marks at 10 and 100: 0.3843 and 0.7720 of the width; if the frame starts at 1: 0.3860 expected for 10
+  channel  758 strokes, scatter 0.026 in U+; last point y+ 173
+  a43      939 strokes, scatter 0.015 in U+; last point y+ 209
+  a21      574 strokes, scatter 0.015 in U+; last point y+ 227

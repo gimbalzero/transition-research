@@ -165,3 +165,13 @@ def test_same_cases_as_the_solvers_row_map():
         assert got["Re_d"] == pytest.approx(speed * gap / su.nu)
         if "G" in got:
             assert got["G"] == pytest.approx(su.G * gap / speed**2)
+
+
+def test_a_single_cylinder_has_no_row_but_its_flat_limit_is_a_channel(path, lines):
+    """no scored row is a cylinder with a stress-free outer edge; with a radius far above the layer it is an open channel"""
+    assert G.faces("cylinder", dict(a_plus=20.0, delta_over_a=11.0)) == [("cylinder", dict(a_plus=20.0, delta_over_a=11.0))]
+    assert G.faces("cylinder", dict(a_plus=1e5, delta_over_a=0.01))[1] == ("plane", dict(Re_tau=1000.0))
+    g = G.RowGuard("cylinder", rows=path, log=lines.append)
+    with g.solve("cylinder", a_plus=20.0, delta_over_a=11.0) as s:
+        s.result(Re_tau=220.0)
+    assert "no comparable row" in lines[-1]
