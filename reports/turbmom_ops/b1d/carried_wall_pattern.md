@@ -81,3 +81,47 @@ The ω models have no such damping and S-A's uses the wall distance. If that is 
 
 **M. The carried models:** does their S⁺ rise at Re_τ 200 against their own channel at 5186, and more in the pipe? A model shows it if the channel's rise is within a factor 1.5 of the simulations' (the channel's g at about 183, brought to 200 with the channel's own power m) and pipe over channel lies between 1.5 and 2.8.
 *Half known:* the lengths of section 2 fix S⁺ through the exact balance, so I could work these out; I haven't.
+
+## 5. Outcome of the second reading
+
+[Script](screens/shear_rise.py), [output](screens/shear_rise_output.txt). Line at 8ffaa55. The two references agree within 0.001 in every g.
+
+| Flow, Re_τ | p⁺ | g | sources |
+|---|---|---|---|
+| channel 182 to 186 | 0.0054 | +0.050 to +0.064, mean **+0.057** | 3 |
+| pipe 180 to 182 | 0.0110 | +0.099 to +0.116, mean **+0.110** | 3 |
+| pipe 361 | 0.0055 | **+0.034** | 1 |
+| channel 543 to 550 | 0.0018 | -0.002 to +0.005 | 3 |
+| pipe 495 to 550 | 0.0036 to 0.0040 | +0.016 to +0.021 | 3 |
+| Couette 170, 258 | 0 | -0.021, -0.017 | 1 |
+| flat plate 252, 359 | 0 | -0.004, -0.018 | 1 |
+
+**P. The idea is dead by its line, narrowly.**
+- **P1:** at equal p⁺ the pipe's shear has risen by 0.034 and the channel's by 0.057. The difference, 0.023, exceeds the error of 0.017. The pipe at 361 is one simulation.
+- **P3:** broken as written: Couette flow at 170 lies at -0.021. **But in the other direction:** nothing rises there, as Clara said. Flows without a pressure gradient lie up to 0.02 below the channel at 5186, so the zero of g is uncertain by about that much. P3 was a badly chosen line; it isn't what kills the idea. P1 doesn't depend on the zero.
+- P2: at half the pipe's Re_τ the channel gives 0.019 to 0.025, the pipes 0.016 to 0.021. They agree within the error, but g is as small as the error there, so this supports nothing.
+
+**What stands of her observation**
+- With one reference the pipe's shear rises **1.9 times** as much as the channel's at Re_τ 182, far outside the scatter. That is firmer than before: six simulations.
+- **p⁺ goes in the right direction but too far,** as for the length. The pipe at 361 matches a channel at about 220 to 250, so the factor on Re_τ is 1.4 to 1.6 and not 2.
+- *My own check by powers is no good:* the power m of the channel alone is 2.8 with the zero as defined and 1.2 with the zero moved to -0.018. No ratio can be demanded from it.
+
+**M. Carried models:** S⁺ rises in all, in channel and pipe.
+
+| Re_τ 200 | channel | pipe | ratio | by the line |
+|---|---|---|---|---|
+| *simulations, brought to 200* | +0.045 | | 1.9 at 182 | |
+| **k-ω** | +0.035 | +0.068 | 1.96 | **shows it** |
+| **version 1** | +0.031 | +0.070 | 2.23 | **shows it** |
+| SSG/LRR-ω | +0.026 | +0.063 | 2.37 | no, channel too small |
+| SST | +0.077 | +0.103 | 1.34 | no |
+| S-A | +0.129 | +0.170 | 1.31 | no, far too much |
+| k-ε | +0.141 | +0.182 | 1.29 | no, far too much |
+
+- **Again carrying isn't what decides:** version 1 shows it too, by its radius factor. k-ω and SSG/LRR-ω get a ratio near 2 with nothing put in for the pipe.
+- This averages over height. Section 2 says that none of them has the right distribution over height.
+- The channel's value is brought to 200 with the uncertain power m; with m = 1.2 it would be +0.050, and version 1 (+0.031) would fall just outside the range. The other verdicts stay.
+
+**What would settle p⁺ better:** the channels at 109 and 150 (Iwamoto), whose files aren't in the repository. A law in p⁺ alone needs the pipe at 181 to lie above the channel at 109, and the pipe at 300 to equal the channel at 150.
+
+**Count:** one idea on four flows, 18 profiles and two references; the models are 18 solves of section 2 repeated (channel 200, pipe 200, channel 5186).
