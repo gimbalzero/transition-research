@@ -50,10 +50,12 @@ def main():
                 out = m.output(sol, q, name)
                 if info["converged"]:
                     vals[n] = out
-                print("%-16s start x%-2d n %4d %s %-6s %s  nu_t/nu %6.0f  real %s" % (
-                    name, factor, n, "ok    " if info["converged"] else "FAILED", path,
-                    " ".join("%.7g" % v for v in out), sol.max_nut_ratio(q),
-                    " ".join("%.1e" % v for v in sol.realisability(q))), flush=True)
+                if info["converged"]:       # which of Newton or march got there (`path`) depends on the processor
+                    print("%-16s start x%-2d n %4d ok     %s  nu_t/nu %6.0f  real %s" % (
+                        name, factor, n, " ".join("%.7g" % v for v in out), sol.max_nut_ratio(q),
+                        " ".join("%.1e" % v for v in sol.realisability(q))), flush=True)
+                else:
+                    print("%-16s start x%-2d n %4d FAILED" % (name, factor, n), flush=True)
             n, sol, q, info, _ = seq[-1]
             if info["converged"]:
                 tight, ti = sol.solve(q, tol=1e-10, max_iter=50)

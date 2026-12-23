@@ -1,6 +1,6 @@
 """SSG/LRR-omega free shear, off the rows: the order of S under grid refinement and where the fields change.
 
-Run:  python validation/turbmom_b1d_ssglrr_free_grid.py FLOW      (mixing_r03; or a jet or wake, altered model)
+Run:  python validation/turbmom_b1d_ssglrr_free_grid.py [FLOW]   (no argument: mixing_r03 to 12800 cells, as in the .log)      (mixing_r03; or a jet or wake, altered model)
 The accepted ambient level and domain of the 100-cell procedure, first start, then 200 to 25600 (NMAX) cells with the march of
 b1d_ssglrr_free.py. S, widths and anything they can be read from are not printed: relative changes, observed orders,
 the place of the largest change of f and of k as a fraction of the distance of the layer's 1 % edge, and the smallest
@@ -25,7 +25,7 @@ def main(flow):
         return
     cur, prev_s, prev, last = dict(o), o["S"], (o["prob"], o["q"]), None
     for n in (200, 400, 800, 1600, 3200, 6400, 12800, 25600):
-        if n > int(os.environ.get("NMAX", 25600)):
+        if n > int(os.environ.get("NMAX", 12800)):
             break
         status, s, prob, q = F.refine(cur, n)
         if status != "ok":
@@ -50,4 +50,4 @@ def main(flow):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1] if len(sys.argv) > 1 else "mixing_r03")
