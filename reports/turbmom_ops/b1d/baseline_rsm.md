@@ -3,7 +3,12 @@
 Reference model, published form and constants; nothing here is ours and nothing is tuned. Sections 1-8 were written and
 committed before the solver was run (commit 82eaaae); the judge then ruled
 ([report](../judge/b1d_baseline_rsm_derivation.md)), and the corrections it asked for are marked "after the ruling".
-Sections 9-11 came later. No row of the benchmark is solved and no target is read.
+Sections 9-11 came later.
+
+**Status:** the wall, sink and supersonic rows have since been solved, opened once and audited: results and what may be
+said of them in [rsm_column/README.md](rsm_column/README.md), audit in
+[judge](../judge/b1d_rsm_run_audit.md). Sections 1 to 21 are kept as written at their time; where they say that no row is
+solved, that was true then. Free shear is not run.
 
 ## 1. Sources
 
@@ -592,11 +597,15 @@ components that symmetry does not make zero:
 | part | rows | solve | residual | largest dq/q, not symmetry zero | quantity moves |
 |---|---|---|---|---|---|
 | run 1 029 | `rotating_pipe.lambda.Re0_3020.16.N0.25.case31` | a check (start 2; the accepted pair is 200, 400) | 1.2e-6 (R13, node 88) | 4.2e-4 (R23; also U, R12, R13 at the last nodes) | 4.6e-13 % |
-| per-wall 008 | `cp_kkh.Retau_fixed.CP3`, `cp_kkh.Retau_moving.CP3` | **in the accepted grids** (start 1) | 2.6e-6 (R33, node 56) | 3.9e-6 (R12, node 56) | 8e-13 % |
+| per-wall 008 | `cp_kkh.Retau_fixed.CP3`, `cp_kkh.Retau_moving.CP3` | start 1 on 100 cells, **not** in the accepted pair (corrected, note below) | 2.6e-6 (R33, node 56) | 3.9e-6 (R12, node 56) | 8e-13 % |
 
 (The listed dq/q of per-wall 008 also shows 1.0 in U_z, R_xz, R_yz: those are its symmetry-zero components, which have
 their own test, passed.) **By the rule fixed before: these three rows are "pending the judge", neither part is solved
-again, and family and total counts are withdrawn until the ruling.**
+again, and family and total counts are withdrawn until the ruling.** (Ruled since: they stand, section 23.)
+
+**Correction (audit):** this section first said that per-wall 008's failing solve was in the accepted grids. It is not:
+start 1's accepted pairs are 400 and 800 cells (fixed wall) and 800 and 1600 (moving wall); the failing solve is on 100.
+The error was in the diagnosis tool's `accepted_pair_cells`, a union over rows and starts.
 
 **A third part fails it: sink and supersonic run, part 007** (`sink_flow.H.K1.5e-06`, `sink_flow.Re_theta.K1.5e-06`;
 identical to its record). One solve above the line, **in the accepted grids** (200 cells, start 2): one node (178),
