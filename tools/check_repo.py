@@ -14,6 +14,8 @@ Checks (each prints its own failures):
              (a log that reads another as "published" is stale once that input changes: scorecard_unified after the
              2026-12-12 regeneration of unify_length.log, reports/turbmom_ops/nightly_drift.md P8); a consumer
              regenerated after an input change with a byte-identical log is listed in validation/inputs_checked.txt
+  screens    a screen script's wall-flow solves go through the row guard, and a pipe's call says whether the law has a pipe
+             term (tools/check_screens.py; older scripts: tools/row_guard_old_scripts.txt)
   derived    generated files are current: README progress block, blame.md, planner.md, scoreboard.md, Codex agent TOMLs
 """
 import ast
@@ -23,6 +25,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import check_screens  # noqa: E402
 
 # validation files that are helpers imported by scripts, or produce figures rather than a log
 HELPERS = re.compile(r"_common\.py$|_jobs\.py$|^turbmom_figures\.py$|^turbmom_baselines\.py$|"
@@ -228,7 +232,7 @@ def check_inputs(fs):
 
 
 CHECKS = {"logs": check_logs, "sources": check_sources, "citations": check_citations, "text": check_text,
-          "ledger": check_ledger, "inputs": check_inputs}
+          "ledger": check_ledger, "inputs": check_inputs, "screens": lambda files: check_screens.check(files)}
 
 
 def main(argv):
