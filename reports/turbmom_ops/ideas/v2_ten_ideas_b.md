@@ -231,7 +231,7 @@ The [judge](../judge/v2_ten_ideas.md) found my rotation filter to be a warning, 
 | 0.5 | 1.22 | 1.15 | 0.86 | 0.90 |
 | 0.1 | 2.08 | 1.82 | 0.73 | 0.81 |
 | 0.02 | 3.37 | 3.13 | 0.70 | 0.79 |
-| to 0 | grows as ½ ln(r_o/r_i), without bound | grows as (r_o/2r_i)^0.352 | 0.69 | 0.78 |
+| to 0 | grows as ln(r_o/2r_i), without bound | grows as (r_o/2r_i)^0.352 | 0.69 | 0.78 |
 
 - Near either wall both forms start as `1 ± (coefficient) y/r_w`: 1/2 here, 0.352 in version 1.
 - *The kill is for the pipe.* The map fails there beyond y/R 0.3. In an annulus the outer layer reaches y/r_o of about 0.5 when the inner cylinder is thin, where the map is as wrong, but only 0.25 at r_i/r_o 0.5, where it still held. So for mildly curved annuli it isn't refuted, and it differs from version 1 by a few percent in length there. One rule for all flows needs the pipe too, so it stays dead as a version.
