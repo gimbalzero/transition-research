@@ -1,5 +1,7 @@
 # Version 2: calibration plan on the ω frame
 
+**2026-12-23, 09:32 UTC: Stopped by T-ID's MISFIT (provisional until its audit); reopened only if the audit overturns it or a judged successor uses it.**
+
 **Status:** [gate](../judge/v2_fit_plan_gate.md) on 9eb26b53: **GO WITH CONDITIONS.** Conditions 1, 2 and 4 to 13 are in, in the judge's words, on 2026-12-23 from 09:30 UTC, **before I had read T-ID's result.** Condition 3 is entered in SPEC by the coordinator.
 **Step C stays closed** until the runner of condition 14 (section 4) has passed a short gate; it is not built. Scoring stays closed until a DERIVATION report and the freeze gate exist. **Nothing fitted, nothing solved.** First written before T-ID was run on real data. Algebra and row counts: [script](../../../validation/turbmom_v2_fit_plan.py), `.log` beside it.
 Not used: sizes of errors on scored rows, scores files, injection/suction data. *Seen:* the direction of misses on scored rows that stands in the pages named by the task ([direction](version2_direction.md)). No choice below is argued from it.
