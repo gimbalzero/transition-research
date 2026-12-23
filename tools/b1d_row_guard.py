@@ -9,7 +9,8 @@
     RowGuard("fit", declared={19: "calibration channel, Re_tau 1000"})      # a twin known in advance: logged each time, not stopped
 
 A row is named by its flow and its number, counted from 0 in the "wall" list of reports/turbmom_ops/b1d/frozen_inputs.json.  Only that file is read:
-no target, no score.  Of the closed flow nothing is printed but the words "closed flow", and it can't be declared.  Free shear flows are not covered.
+no target, no score.  check_not_a_row in src/turbmom/b1d_ssglrr.py is weaker: it knows one flow name, and called for Couette flow with Re_tau it finds no
+shared input and passes in silence.  Here a number that is missing stops the run.  Of the closed flow nothing is printed but the words "closed flow", and it can't be declared.  Free shear flows are not covered.
 """
 import json
 import math

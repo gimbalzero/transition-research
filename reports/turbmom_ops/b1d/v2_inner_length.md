@@ -1,21 +1,53 @@
 # Where the missing length at y⁺ 60 to 100 comes from (version 2, paper only)
 
-Status: **for the judge (DERIVATION), not judged.** No fit, no solve of any law. Data reductions and algebra only. Branch base 7dc1603e.
+Status: **judged 2026-12-23** ([ruling](../judge/v2_inner_length_derivation.md) on 5e300882) and corrected the same day. Struck text is withdrawn; "Corrected" marks what replaces it.
+**The line stops here as a guide for version 2** (coordinator). B1 and B3 are not run; B2 is optional, later. No fit, no solve of any law. Data reductions and algebra only. Branch base 7dc1603e.
 Wall units throughout; S = dU⁺/dy⁺, β = y⁺S, l = √(−uv)/S, τ̂ = 1 − y/h.
 
-## 0. Answer
+## MAY and MAY NOT (the judge's wording)
 
-1. **The target stands** (section 1): in all 8 profiles that reach far enough (Re_τ 3000 and up), outliers included, the slope at y⁺ 60 to 100 is 8 to 13% below that of the profile's own log layer. The slope itself is 2.29 to 2.46 in all 27.
-2. **The 17 points split by an identity into about 10 of energy transport and 7 of dissipation** (section 2). In the simulation the
-   length passes its log-layer value only through the transport part; the dissipation length is just below its own. In the
-   model the transport part is missing and the dissipation length is about 10% below its own.
-3. **The dissipation part is not a fault of the equations at y⁺ 60 to 100** (section 3, exact for this class). A law without the wall distance
-   allows its whole log layer to be displaced by a constant distance, at no cost to its energy balance.
-   That distance is set below y⁺ 60. So correcting the energy budget at 60 to 100 cannot be expected to remove it.
-4. **One change follows, and only for the transport part:** one stress-diffusion constant, 0.22, everywhere instead of 0.0675 near the wall. It removes a constant.
-   By the judge's own test it can bring at most about 5 of the 17 points.
-5. **For the rest nothing follows.** I can name the assumption that produces a displacement of the right sign (molecular diffusion of ω as the
-   only viscous term of its equation), but no sourced replacement. It is not shown that the stress-only class can't give it.
+| Part | Ruling |
+|---|---|
+| Target | sound with limits |
+| Exact shift, ln(y)/y term | sound |
+| Transport mode; "set below y⁺ 60" | unsound as written |
+| D = 0.22 "follows" | unsound |
+| Tests | B1 not decisive; B2 sound with limits; B3 not derived |
+
+**May say**
+- "In the held DNS above Re_τ 900 the slope at y⁺ 60 to 100 is 2.29 to 2.46. From Re_τ 3000 it is 8 to 13% below the profile's own layer with the stated window."
+- "At constant stress a displaced log layer costs nothing in the energy budget, and molecular diffusion of ω forces a ln(y)/y shortening with coefficient −3.30."
+- "The published inner diffusion constant, evaluated on simulated fields, gives about a third of the measured gain."
+
+**May not say**
+- That any change follows for transport, that 0.22 is derived or independent, or that it would raise ε/P in a solve.
+- That the dissipation part is made below y⁺ 60, or is shown to be the shift mode.
+- That 10 points are caused by transport.
+- That B1 is decisive.
+
+## 0. Answer (corrected)
+
+1. The target stands, with the limits of section 1.
+2. The 17 points split by an identity into about 10 of P/ε and 7 of ε. That assigns no cause.
+3. In this class of law a displaced log layer is free of cost in the energy balance. Whether the model's 7 points *are* such a displacement is not shown, and a sizeable part of them can be made inside y⁺ 60 to 100.
+4. **No change follows.** For version 2 the miss is declared, printed (Q1 and Q2) and left out of the objective. A displacement is a finite offset of the log law's additive constant, so a fit to plain friction absorbs it.
+
+<details><summary>Withdrawn answer</summary>
+
+
+~~1. **The target stands** (section 1): in all 8 profiles that reach far enough (Re_τ 3000 and up), outliers included, the slope at y⁺ 60 to 100 is 8 to 13% below that of the profile's own log layer. The slope itself is 2.29 to 2.46 in all 27.~~
+~~2. **The 17 points split by an identity into about 10 of energy transport and 7 of dissipation** (section 2). In the simulation the~~
+~~   length passes its log-layer value only through the transport part; the dissipation length is just below its own. In the~~
+~~   model the transport part is missing and the dissipation length is about 10% below its own.~~
+~~3. **The dissipation part is not a fault of the equations at y⁺ 60 to 100** (section 3, exact for this class). A law without the wall distance~~
+~~   allows its whole log layer to be displaced by a constant distance, at no cost to its energy balance.~~
+~~   That distance is set below y⁺ 60. So correcting the energy budget at 60 to 100 cannot be expected to remove it.~~
+~~4. **One change follows, and only for the transport part:** one stress-diffusion constant, 0.22, everywhere instead of 0.0675 near the wall. It removes a constant.~~
+~~   By the judge's own test it can bring at most about 5 of the 17 points.~~
+~~5. **For the rest nothing follows.** I can name the assumption that produces a displacement of the right sign (molecular diffusion of ω as the~~
+~~   only viscous term of its equation), but no sourced replacement. It is not shown that the stress-only class can't give it.~~
+
+</details>
 
 ## 1. The target: rule, written before the bands were computed
 
@@ -52,6 +84,25 @@ that could be bent is given with its alternative in the log. No model value is r
 
 [Script](../../../validation/turbmom_v2_inner_length_target.py), `.log` beside it. 27 profiles, 10 sources, Re_τ 934 to 12055.
 
+**Corrected after the ruling**
+- **Sources:** all held DNS sources were used; the others are listed with their reason. The judge computed all but the last:
+
+| Not in my table | Q1 | Reason |
+|---|---|---|
+| Sillero, the other three profiles | 2.29 to 2.30 (all six) | same run as the three used |
+| Eitel-Amor boundary layer, Re_τ 957 to 2479 | 2.30 to 2.33 | large-eddy simulation |
+| Knoop, PIV | 2.24 to 2.34 | coarse fit |
+| Superpipe | 2.10 to 2.46, mostly 2.23 to 2.39 | coarse fits of 5 to 7 points |
+| Vallikivi | not computed | measured, not read |
+
+- **Part a of rule 8:** I read no stated uncertainty of the slope from any source, so a is "not stated here", not "none".
+- **Part c is a declared exception.** Rule 8 takes the largest of a, b and c. Here c is printed and *not used*, because it divides a small stress error by a small slope. With it the bands are 3.3% (channel 5186), 17% (El Khoury pipe) and 10.6% (open channel 994).
+- **Pipe:** b is 4.5% by interpolation between Re_τ 496 and 1132, where Q1 bends strongly, and SPEC's test of the interpolation error was not made. The nearest value gives 3.8%.
+- **Q2 needs Re_τ of about 5000.** At 3000 the window is y⁺ 200 to 300, where the slope still rises: moving the window gives −11.4 to −15.4% (pipe 3027), −8.9 to −11.0% (open channel 3009), −9.1 to −10.8% (channel 5186), −7.9 to −8.7%
+  (pipe 12055). So −8 to −13% mixes a Reynolds-number trend into the spread. Compare only at the same flow, Reynolds number and window.
+- **Disclosed:** Q1 was declared primary; I called Q2 the sturdy form only after seeing the numbers.
+- **Use:** a candidate *misses* outside the wide Q1 band, or with Q2 at or above 0 from Re_τ 5000. A *pass* needs Q1 in the band of its own flow at 1000, 2000 and 5186 and Q2 at 5186 inside the same-flow spread, and then says "consistent with". The wide band alone can't pass anything: a plain log law with κ 0.4195 gives 2.38.
+
 | | Q1, mean of y⁺dU⁺/dy⁺ over 60 to 100 | Against own log layer, Q2 |
 |---|---|---|
 | Plane channel, centre Lee & Moser | 2.327 / 2.318 / 2.325 at 1001 / 1995 / 5186 | −9.9% at 5186 |
@@ -60,15 +111,14 @@ that could be bent is given with its alternative in the log. No model value is r
 | The two outliers (9) | 2.42 to 2.46 | −8.3 to −12.7% (5) |
 | **Wide band, everything in** | **2.29 to 2.46** | **−8 to −13%** |
 
-- **The excess over the own log layer is the same in the outliers.** What differs is the level of the whole profile (their log layer
-  lies higher too), not the dip. So Q2 is the sturdy form of the target, and the outliers don't touch it.
+- ~~**The excess over the own log layer is the same in the outliers.** What differs is the level of the whole profile (their log layer lies higher too), not the dip. So Q2 is the sturdy form of the target, and the outliers don't touch it.~~ *Corrected:* see the limits of Q2 above.
 - The old line 15a (κ 0.401) spans 5.8 to 8.0% in the plane channel and 0.2 to 8.0% with everything in. The band 4 to 8% was too narrow for a pass and
   safe only for closing something outside the wide band.
 - *Grid check (point 7):* halving the radial spacing moves Q1 from 2.462 to 2.494, **away** from El Khoury's 2.372. The two long pipes
   give 2.475 and 2.483. The grid is not the cause; point 5 stands. 1132 lies outside El Khoury's span, so the value at 999 was used.
 - *Seen in passing:* the outlier's own budget file states that dissipation is 93.7% of production over the section, where 100% is exact. The gap sits at
   y⁺ below 30 and between 100 and 300. I don't claim that it causes the offset. Its k budget is not used below.
-- Route c rests on small differences of stress (up to 17%, El Khoury; 40% in Bernardini). It is printed, and only b is used.
+- Route c rests on small differences of stress (up to 17%, El Khoury; 40% in Bernardini). It is printed, and only b is used (declared exception, above).
 
 ## 2. What the data give, term by term
 
@@ -97,9 +147,10 @@ This is a definition rearranged. It sorts the points; it names no cause.
 | L_ε/y, total stress τ̂^1.5/(ε y) | 0.386 | 0.396 | 0.404 | 0.409 | 0.414 | 0.415 | 0.409 |
 | l/y | 0.363 | 0.417 | 0.422 | 0.415 | 0.396 | 0.385 | 0.374 |
 
+- *Corrected:* with one window (y⁺ 200 to 519) as reference for both, L_ε at 60 to 100 is −3.4% (simulation) and −7.4% (model), or −0.1% and −3.4% in the total-stress form (judge).
 - **The dissipation length is close to proportional to y from y⁺ 30 on** (0.389 to 0.415), and is 3% *below* its own level at 60 to 100. All of the
   excess of l sits in ε/P: energy arrives at y⁺ 40 to 130 and leaves beyond 150. The same holds at 934, 1001 and 2004.
-- So "about 9 points with P/ε matched" are not a length the simulation has and P/ε leaves out. They are dissipation the model has in excess.
+- By the identity, the points left once P/ε is matched are dissipation the model has in excess. That names no cause.
 
 **Stress budget** (Re_τ 2004, share of production vv·S)
 
@@ -135,51 +186,51 @@ which it is here), and so does k-ω. S-A and version 1 do not: they contain the 
 
 1. **Shift mode.** If f(y) is a solution above the wall region, so is f(y + a). Hence d ∝ 1/y is a free mode for *every* set of constants. In it S, ω and ε
    change together by −a/y, l by +a/y; k, the stresses and **P/ε do not change at all**. The script finds it as a null vector to 1e-15.
-   So a displacement of the length is invisible in the energy balance, and no equation at y⁺ 60 to 100 opposes it. Its size a comes from below.
+   So a displacement of the length is invisible in the energy balance. ~~No equation at y⁺ 60 to 100 opposes it. Its size a comes from below.~~
+   *Corrected:* point 2 below makes the displacement grow through the window, so its size isn't set below alone.
 2. **Viscosity acts on the same power.** At first order it enters in two places only: −uv = 1 − S, and ν d²ω/dy². Both are resonant with the shift mode and give ln(y)/y:
 
        l/(κ y) − 1 = [ A ln(y/y₀) − 1/(2κ) ]/y,    y₀ free,    A = A_ω + A_uv
 
    By hand, A_ω = −2ω₀/(3σk) = **−3.30**: the molecular diffusion of ω shortens the length. The momentum part is +1.32. Sum −1.98.
-3. **Transport mode.** The only other decaying real mode found (m up to 12) carries ε/P. It falls as y^−3.14 with the near-wall diffusion constant and as y^−1.74 with 0.22. From y⁺ 30 to 78, 5% and 19% of it are left.
+   *Added (judge):* ω diffusion acting only above y⁺ 30, 40 or 60 raises ω at 60 to 100 by 5.4, 4.2 or 2.5%. The momentum part offsets some of it: from y⁺ 30 to 78 the net growth is 2.4 points, 4.0 for ω alone.
+3. ~~**Transport mode.** The only other decaying real mode found (m up to 12) carries ε/P. It falls as y^−3.14 with the near-wall diffusion constant and as y^−1.74 with 0.22. From y⁺ 30 to 78, 5% and 19% of it are left.~~
+   *Corrected:* that real mode only moves energy between the three normal stresses; my script divided by its rounding error. The modes that carry ε/P are complex: m = 3.125 ± 0.798i with 0.0675, 1.731 ± 0.442i with 0.22, with l +0.52 + 0.20i and
+   +0.29 + 0.25i per unit of ε/P. The script now finds all modes.
+4. *Added:* the forced part of the energy balance is P/ε − 1 = +0.44/y⁺ with 0.0675 and **+1.44/y⁺ with 0.22** (+0.6 and +1.8% over the window). So at this order more diffusion takes energy *away*.
 
 *Check against numbers printed before this job (Re_τ 5186):* the model's own κ is 0.4195, and it lies 15.1% below that at y⁺ 60 to 100. With y₀ set by this
-number, the tail law gives −4.4% at y⁺ 200 to 519. Printed: −5.2%. One free number, one check, and I knew both when I made it.
+number, the tail law gives −4.4% at y⁺ 200 to 519. Printed: −5.2%. One free number, one check, and I knew both when I made it. *Corrected:* this doesn't discriminate. A plain 1/y tail gives −3.5% and ω diffusion alone −5.0%. The law is not contradicted; it isn't confirmed.
 
-### 3.2 Which assumption each part belongs to
+### 3.2 Which assumption each part belongs to: withdrawn
 
-| Points of 17 | Where | Assumption | Standing |
-|---|---|---|---|
-| 9.6 | P/ε | the energy gain from outside is a gradient flux with constant 0.0675 | on the data that constant gives a third of the gain. *Causal share smaller:* the judge's test with the full measured transport closed about 5 |
-| 7.0 | ε | (i) ω has one viscous term, ν∇²ω, and constant α, β; (ii) the state below y⁺ 60 that sets y₀ | (i) has the right sign and is the only viscous term here that has it. Its share isn't derived, because y₀ is free |
-| 0.5 | −uv | follows from S | exact |
+~~The table that gave 9.6 points to the diffusion constant 0.0675 and 7.0 to the ω equation and the state below y⁺ 60; and "a law on this frame would need a displacement about a quarter to a third of the published set's".~~
+*Corrected:* the split 9.6 / 7.0 / 0.5 is an identity and assigns no cause. No assumption is shown to own any of the points.
 
-- Set against their own levels, dissipation lengths are −2.9% (simulation) and −10.4% (model). A law on this frame would need a displacement of its length about a quarter to a third of the published set's.
-- k is far off (−24% at 1000, −45% at 5186 in 100 Δln) but the shift mode doesn't contain k. I don't assign any of the 7 points to it.
+- *Evidence against my own reading, found while the page was with the judge* ([data](../../../data/channel_dissipation_budget_vreman2014/README.md), Re_τ 590): the simulated viscous transport of ε is 2.4 to 2.5 ν ε/y² at y⁺ 60 to 100, against 2 in the model's log layer. The model's viscous term
+  is therefore not too large there. At that Reynolds number the stress isn't constant, so this is an indication only.
+- k is far off (−24% at 1000, −45% at 5186 in 100 Δln) but the shift mode doesn't contain k.
 - **Not a new kind of term:** the usual extra ε source 2νν_t(d²U/dy²)² is, in the log layer, exactly as large as ν d²ε/dy² (both 2ν/(κy³)) and has the same sign. It would double A_ω and make the length shorter. Written in ε instead of ω, the
   viscous term is also the same at this order, since k is constant there.
 
 ## 4. What follows, and what doesn't
 
-**Follows (transport part): one diffusion constant, 0.22, for the whole layer.** The model already uses it in its outer set; the near-wall value 0.75 C_μ goes, so there is one constant fewer.
-Source: Daly & Harlow 1970 by way of the published SSG set. *I have not read Daly & Harlow, so where 0.22 was set is to be checked before use.*
+~~**Follows (transport part): one diffusion constant, 0.22, for the whole layer**, with the table of what must stay true, and what a replacement for the viscous source must do.~~
 
-| Must stay true | By algebra |
-|---|---|
-| log layer | κ, −uv/k, vv/k unchanged: the stresses are constant there, so D drops out (0.4195, 0.305, 0.438 in both runs of the script) |
-| homogeneous shear, decay | no gradients of stress, D drops out |
-| laminar | R = 0 is a solution, unchanged |
-| wall | the flux goes with vv, which vanishes there |
+*Withdrawn.* Reasons (judge):
+- In the model's own field k rises outward (2.89, 3.08, 3.12 at y⁺ 30, 60, 100, Re_τ 5186); in the simulation it falls (5.60, 5.02, 4.78). The model's gradient flux carries energy toward the wall, so more diffusion acts the wrong way. My support for 0.22 used simulated fields the model doesn't have.
+- The published near-wall value was recalibrated together with c2 to the log law of a boundary layer (NTRS 20160006056, p. 5). I had that source listed as read and didn't say so. Changing D alone breaks that calibration.
+- 0.22 was chosen from the channel budget at y⁺ 60 to 100. Its first source is untraced; Launder, Reece & Rodi give 0.25 for this form, tuned on flows that include plane channels ([prior art](../prior_art_reports/origin_shift_diffusion_before.md)).
+- What D does change was missing from my table: the additive constant, friction at low Reynolds number and the boundary layer's log law.
 
-It was chosen from the energy budget at y⁺ 60 to 100, which is a use of these data, though the value is not fitted. P2's set used 0.21 and had transport of the right sign, and still missed at Re_τ 1000. So this is **not** a cure, and P2's record makes it a weak novelty.
-
-**Doesn't follow (dissipation part).** What a replacement must do is now definite: change the viscous-order source of ω, c ν ω/y² with c = 2 now, or the state below y⁺ 60.
-A free c, or a free wall state, would be a constant set by this very excess, so I propose none. A source outside these profiles would be the simulated budget of ε
-itself, whose viscous-order terms fix c. It is published at low Re_τ and **not held here**.
+The choice is entered in the [register](versions.md) as a screen.
 
 **Not claimed:** that the class can't give the length. The amplitude is free, and P2's set reached 8.9% over its own log layer at Re_τ 5186. Also not claimed: any gain in friction. The audit found this miss largely compensated.
 
-## 5. Blind predictions and the cheapest test (written, NOT run)
+## 5. Tests as first written; none was run
+
+*Ruling:* **B1** isn't decisive: anything small below y⁺ 30 arrives as the shift mode, so a pass is nearly certain and says nothing on where the model's own error is made. Diagnosis only; its sink may never enter a version. **B2** is the only test of new content (the size of A): pass 1.7 to 3.1, fail
+below 1.0 or above 3.5, undecided between; numerical error of the rise at most 0.2. **B3**'s range follows from nothing on this page. Rows near these solves: [list](v2_inner_length_near_rows.md).
 
 All on SSG/LRR-ω with published constants. None is a row; the cases go through `check_not_a_row` first. Two grids within 2% of each stated change.
 
@@ -189,7 +240,7 @@ All on SSG/LRR-ω with published constants. None is a row; the cases go through 
 | B2 | Plane Couette flow at Re_τ 100 000 (constant stress), as published | y(κ y S − 1) rises by 2.4 ± 0.7 from y⁺ 300 to 1000 (1.98 ln 3.33) | a rise below 1 or above 4. A plain 1/y tail gives 0 |
 | B3 | Channel Re_τ 5186, D = 0.22 throughout | ε/P − 1 at y⁺ 60 to 100 goes from −0.01 to between +0.01 and +0.07; line 15a goes from −11.2% to between −10 and −6%: **still a miss** | ε/P − 1 stays below 0 (the change is useless), or 15a comes above −4% (then the split of section 3.2 is wrong) |
 
-- **Order:** B1 first. It separates "the rest is made below y⁺ 30 to 60" from "the rest is made at y⁺ 60 to 100". If it fails, B3 loses its reason.
+- ~~**Order:** B1 first. It separates "the rest is made below y⁺ 30 to 60" from "the rest is made at y⁺ 60 to 100". If it fails, B3 loses its reason.~~
 - **Cost:** about three solves of a committed code on two grids, plus one option for the sink. B2 may not be reachable with the grids in use; then Re_τ 30 000 and y⁺ 300 to 600, rise 1.4 ± 0.7.
 - *How blind:* I know the published model's numbers at 1000 and 5186 and P2's transport. I have not seen any run with a wall-side sink, any D = 0.22 run of this set, or a Couette solve above Re_τ 3000.
 
@@ -197,9 +248,9 @@ All on SSG/LRR-ω with published constants. None is a row; the cases go through 
 
 - First order in 1/y. At y⁺ 78 the deviation is 15%, so second order is one to two points.
 - The stress is taken as constant; at Re_τ 5186 it falls 1.5% by y⁺ 78. The check in 3.1 mixes this with the factor τ̂^0.639.
-- Complex modes were not searched. A growing mode is excluded by asking for a log layer.
+- ~~Complex modes were not searched.~~ They are now (section 3.1). A growing mode is excluded by asking for a log layer.
 - Dissipation is the pseudo-dissipation in Lee & Moser and in Hoyas & Jiménez; the uv budget at 934 is out of balance by 3% (0.3% at 2004).
-- The tie between A_ω and the model's 7 points is a reading. B1 and B2 test the mode, not that tie.
-- *Known before:* a log law with shifted origin, ln(y⁺ + A⁺), comes from the same translation argument for the exact equations (Oberlack 2001; Khujadze & Oberlack 2007, A⁺ = 5, opened). Its use as a diagnosis of a model's
-  length on the ω frame I have not found, and I have made no proper search. A novelty check is for the prior-art agent.
+- Also assumed: that a closure evaluated on simulated fields tells what a solve will do. It doesn't here (section 4).
+- *Known before:* a log law with shifted origin, ln(y⁺ + A⁺), comes from the same translation argument for the exact equations (Oberlack 2001; Khujadze & Oberlack 2007, A⁺ = 5, opened). The nearest model use is Aupoix (ETMM10), who shifts the constant-stress solution of k-ω SST for roughness.
+  Prior art rates it N2, shallow search; the ln(y)/y term was not found.
 - No scores file, sealed file, injection/suction or rough-wall source was opened. No row values were seen beyond those in the pages named in the task.

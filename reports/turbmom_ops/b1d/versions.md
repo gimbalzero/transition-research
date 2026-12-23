@@ -34,7 +34,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 566.**
+**M so far: 570.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -96,6 +96,7 @@ already been touched by some version of our code (SPEC section 9).
 | 16 | 12-23 | P2, non-rotating frame ([page](../ideas/v2_p2_frame.md)): ring law for ε, ε² and length-type scales, and Luchini's term, against the known 4 to 8% (4); published elliptic-blending model, exact-limit check (8) and trial of the runner (4) | pipe and channel at Re_τ 20000 to 4·10⁶ and 7000, Couette 400 and 3000; no data | slope of the length ratio in y/R | ring law reached at Re_τ 10⁶ and above only |
 | 66 | 12-23 | F-omega: SSG/LRR-omega, S-A, k-omega 2006, SST, k-epsilon and version 1 on P2's lines ([plan](f_omega_plan.md)); published or already scored constants, a diagnosis, no candidate; **entered before the run** | the 11 flows of P2's lines. The channel at Re_τ 1000.5 is the open-channel row at Re_b 20000 under another name (0.3%) | mixing length and friction against simulations | all six miss 15a (SSG/LRR-omega −11.8 / −11.2%), all six hold 14a and 14b ([outcome](f_omega_result.md); [audit](../judge/f_omega_audit.md): UPHELD WITH LIMITS). In passing the solves also met the rows open channel 2850 and 148000, Couette 4800, pipe 17000 and 44000 within 2%. Added to M by the coordinator, as the diagnosis S-ROT was |
 | 22 | 12-23 | P2, the same frame, provisional set (σ_ε, C_L, A1 fitted) and published set; lines judged first ([judge](../judge/v2_p2_frame.md)); entered before the run | channel Re_τ 109, 150, 181, 1000, 5200; pipe 181, 361, 550, 1000; Couette 132, 250. **Second correction (F-ω audit):** its friction searches also met the open-channel rows Re_b 2850 and 148000 within 2%. **Correction:** not "no row": the channel at Re_τ 1000.5 (a calibration flow) is, for a law without a surface term, the open-channel row at Re_b 19999.5 within 0.3% | friction; mixing length against simulations | failed, form closed: pipe-channel difference 2.7% (allowed 3 to 9) and gone at y⁺ 40; length −6.4% at Re_τ 1000 (allowed +4 to +8); Couette held |
+| 4 | 12-23 | near-wall stress diffusion constant 0.22 instead of 0.0675 in SSG/LRR-ω, chosen by evaluating the gradient flux on simulated fields ([page](v2_inner_length.md)); **entered after the fact**, on the [judge's](../judge/v2_inner_length_derivation.md) finding. The published 0.0675 beside it is not counted | plane channel Re_τ 934, 1001, 2004, 5186 | gradient transport of k against the simulated one, y⁺ 60 to 100 | **withdrawn**: wrong sign in the model's own field, and it breaks the published recalibration. Nothing solved |
 
 ## Owed before version 1
 

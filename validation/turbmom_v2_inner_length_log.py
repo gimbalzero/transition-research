@@ -1,9 +1,9 @@
 """How the published near-wall set of SSG/LRR-omega (b1d/baseline_rsm.md section 3) comes up to its own log layer at constant stress: algebra only.
 Far from the wall every field is its log-layer value times (1 + d y^-m).  Viscosity enters at m = 1 in two places: S in the momentum balance (-uv = 1 - S)
-and nu d2(omega)/dy2.  All other m are free modes, det M(m) = 0, whose amplitude is set below, in the buffer layer.  No profile is solved, no data read."""
+and nu d2(omega)/dy2.  All other m are free modes, M(m) d = 0, whose amplitude is set below, in the buffer layer.  No profile is solved, no data read."""
 import numpy as np
 import sympy as sp
-from scipy.optimize import brentq
+from scipy.linalg import eig
 
 y, e, m = sp.symbols("y e m", positive=True)
 NAMES = ("uu", "vv", "ww", "uv", "omega", "S")
@@ -81,16 +81,28 @@ def approach(c, name):
         print(f"  {label:36s}: ln(y)/y term of l/(kappa y) {A:+.2f}; with no 1/y term in S: k {dk:+.2f}, eps {dk + dw:+.2f}, P/eps {part[3] + dS - dk - dw:+.2f}, -uv {part[3]:+.2f} (times 1/y+)")
     y1, y2 = 78.0, 300.0
     print(f"  l/(kappa y) - 1 = ({total:+.2f} ln(y/y0) - {kap ** -1 / 2:.2f})/y+, y0 free: for zero at y+ = 300 this is {100 * (total * np.log(y1 / y2) - (1 - y1 / y2) / 2 / kap) / y1:+.1f}% at y+ 78")
-    f = lambda x: np.linalg.det(np.array(num(x), float))
-    grid = np.linspace(0.013, 12, 4001)
-    w = [f(x) for x in grid]
-    roots = [brentq(f, q, r) for q, r, g, z in zip(grid, grid[1:], w, w[1:]) if g * z < 0]
-    print("  free modes y^-m, real m up to 12:", ", ".join(f"{r:.3f}" for r in roots))
-    for r in [r for r in roots if abs(r - 1) > 0.01]:
-        d = np.linalg.svd(np.array(num(r), float))[2][-1]
+    # Every decaying mode, complex ones included: M(m) = M0 + m M1 + m^2 M2, a quadratic eigenvalue problem.  (Corrected after the judge, 2026-12-23: the first
+    # version searched real m only and scaled a mode that carries no energy imbalance by its rounding error.)
+    lo, one, hi = (np.array(num(x), float) for x in (0.0, 1.0, 2.0))
+    M2 = (hi - 2 * one + lo) / 2
+    M1c, n = one - lo - M2, 6
+    left_, right_ = np.block([[np.zeros((n, n)), np.eye(n)], [-lo, -M1c]]), np.block([[np.eye(n), np.zeros((n, n))], [np.zeros((n, n)), M2]])
+    values, vectors = eig(left_, right_)
+    modes = sorted(((v, vectors[:n, q]) for q, v in enumerate(values) if np.isfinite(v) and 0.013 < v.real < 12 and v.imag > -1e-9), key=lambda t: (t[0].real, t[0].imag))
+    print("  decaying modes y^-m, 0 < real part < 12 (complex ones come in pairs):")
+    for r, d in modes:
+        d = d / d[np.argmax(np.abs(d) > 0.999999 * np.abs(d).max())]
         dk, dw, dS = read(d)
-        n = -(d[3] + dS - dk - dw)                                            # +1: dissipation above production
-        print(f"    m {r:.3f}, scaled to eps/P = +1: l {-dS / n:+.2f}, k {dk / n:+.2f}, omega {dw / n:+.2f}, eps {(dk + dw) / n:+.2f};  left at y+ 78 of its size at y+ 30: {(30 / 78) ** r:.3f}")
+        gain = -(d[3] + dS - dk - dw)                                         # eps/P - 1
+        size = f"{r.real:.3f}" + (f" +- {abs(r.imag):.3f}i" if abs(r.imag) > 1e-6 else "")
+        if abs(gain) < 1e-6:
+            print(f"    m {size:16s} no energy imbalance; relative changes " + ", ".join(f"{a} {round(d[q].real, 2) + 0.0:.2f}" for q, a in enumerate(NAMES)))
+        else:
+            z = -dS / gain
+            print(f"    m {size:16s} carries eps/P; l per unit of eps/P {z.real:+.2f} {z.imag:+.2f}i;  y^-(real part) falls from y+ 30 to 78 to {(30 / 78) ** r.real:.3f}")
+    part = np.linalg.lstsq(M1, np.array(F, float).ravel() + total * D1 @ v, rcond=None)[0]
+    dk, dw, dS = read(part + part[5] * v)
+    print(f"  forced part of the energy balance: P/eps - 1 = {(part + part[5] * v)[3] + dS - dk - dw:+.2f}/y+, mean over 60 to 100 {100 * ((part + part[5] * v)[3] + dS - dk - dw) * np.log(100 / 60) / 40:+.1f}%")
 
 
 def by_hand():
@@ -104,8 +116,9 @@ def by_hand():
     y1, y2 = 40 / np.log(100 / 60), 319 / np.log(519 / 200)
     A = -1.98
     ln0 = np.log(y1) - (near * y1 + 0.5 / kap) / A
-    print(f"  over the model's own kappa {kap:.4f}: {100 * near:+.1f}% and {100 * far:+.1f}%.  With y0 set by the first, the tail law gives {100 * (A * (np.log(y2) - ln0) - 0.5 / kap) / y2:+.1f}% for the second")
-    print(f"\nDissipation length over its own level (total-stress form): simulation 0.403/0.415 = {100 * (0.403 / 0.415 - 1):+.1f}%; model 0.403 exp(-0.070)/{kap:.4f} = {100 * (0.403 * np.exp(-0.07) / kap - 1):+.1f}%")
+    print(f"  over the model's own kappa {kap:.4f}: {100 * near:+.1f}% and {100 * far:+.1f}%.  With y0 set by the first, the tail law gives {100 * (A * (np.log(y2) - ln0) - 0.5 / kap) / y2:+.1f}% for the second.")
+    print("  The check doesn't discriminate: " + ", ".join(f"{name} {100 * (a * (np.log(y2) - (np.log(y1) - (near * y1 + c) / a)) - c) / y2:+.1f}%" if a else f"{name} {100 * near * y1 / y2:+.1f}%"
+                                                        for name, a, c in (("plain 1/y", 0, 0), ("diffusion of omega alone", -3.30, 0))))
 
 
 if __name__ == "__main__":
