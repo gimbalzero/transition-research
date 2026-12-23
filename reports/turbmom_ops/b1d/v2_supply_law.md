@@ -187,3 +187,26 @@ So it differs in one exact limit, the one this study is about. Whether that is e
 - **It moves the square-root slope the other way:** steeper than `2/κ`, so K below 0.401, where supply gives K above. The measured K named above lies on supply's side, within its wide range.
 - One new constant, g, readable at the channel's centre.
 - It says nothing about energy: production is zero at zero shear and nothing is said to replace it.
+
+## 12. Is the geometric length the length the law needs? Plan, written before the reading
+
+**Allowed by the coordinator, 2026-12-23.** Data only, no solve. Register line first (18 readings: nine sets, two lengths).
+
+- **Needed length:** `ν_t = l q` and `ε = q³/l` give `l = ν_t^(3/4) / ε^(1/4)`. No C in it, no share of `k`.
+- **Sets.** Channel: 547, 934, 2003 (Hoyas & Jiménez; **at rows' Reynolds numbers**), 1000, 5186 (Lee & Moser; not rows). Pipe: 180, 360, 550, 1000 (El Khoury et al.; not rows). The channel and pipe rows are calibration rows for any rule built on this.
+- **ε** is each source's own tabulated dissipation, never a balance.
+- **Heights:** y/h 0.2, 0.3, to 0.9, and only where version 1's damping `D` is at least 0.95, that is `y⁺√(1 - y/h)` above 75. *How I know the damped layer ends there:* only from version 1's own fitted A = 25.2, a convention. The pipe at 180 never gets there; it is printed and not counted.
+- **Near the centre** `ν_t` is 0/0, so nothing above 0.9 is read. The error is estimated per height as ¾ of two parts added: the miss of `-uv + ν U'` against the straight total stress, and the change of `U'` between differences over one and over three points (pipe: the source's own `U'` against the average over six cells).
+- **κ = 0.401,** version 1's, fitted on the channel. Nothing is refitted.
+- **Compared:** the geometric length of section 8; version 1's `κ y (1 - y/h)^p`, in the pipe with `p + q`.
+
+**The geometric length is dead if any one holds,** beyond the error estimated at that height:
+1. *size:* it misses by more than 15% at any counted height of any set;
+2. *Reynolds number:* the needed `l/h` changes by more than 15% between 547 and 5186 at a height counted in both. **Prediction: it stays put,** since a geometric length has no other choice;
+3. *shape:* pipe over channel at Re_τ 1000 is off the geometric ratio (0.78 at 0.2, 0.68 at 0.5) by more than 15% at any height.
+
+**15%:** a length wrong by that much over y/h 0.2 to 0.9 moves the centre velocity by about `0.15 ln(4.5)/κ` = 0.6 wall units, some 2 to 3%.
+**The comparison means something only if** version 1's length misses by more than 15% somewhere on the same heights and has the larger root-mean-square miss. If not, the reading doesn't tell the two lengths apart, and a pass is worth nothing.
+
+**What I expect, and it isn't blind:** failure on line 1. D7's text gives its own length `[(1.43y)⁻² + W⁻²]^(-1/2)`, W = h/2, within -6 to +11% of the channel's, for a law with `k`. Carried over with `q² = 0.265 k` that is about 0.27 times that length, 0.11 h at mid-height, where the geometric one is 0.15 h: a ratio near 0.73.
+If it fails, no other averaging rule is tried.
