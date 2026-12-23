@@ -108,3 +108,16 @@ Data: HOM25 prints rapid and slow pressure and the dissipation tensor at each S 
 - That A1 or A2 caused the MISFIT; that linear stress models are dead; that a nonlinear or direction-carrying term would mend it.
 - Any repair, constant or version. No rotating data, score or benchmark row is used.
 - *Novelty:* rapid-distortion results and the failure of stress-only rapid models are published (from memory: Reynolds & Kassinos; Cambon and co-workers). No search was made. E1's comparison order by order is textbook-like.
+
+## 6. Added 2026-12-23, after the first version (e7733779). Text above unchanged
+**The shear number is S k/ε in every history,** not S q²/ε. The exact energy balance, summed from S t 2 on, needs 0.97 to 1.03 times the loss used (`validation/turbmom_v2_shear_number_check.log`); a mix-up would give 2 or 0.5.
+- HOM25's file prints 33.5 for a shear number at the start. That is S q²/ε. T-ID computed S k/ε from the stresses and dissipation (16.8) and is not affected.
+- Brethouwer's A series has ε from this same balance, so there it is no independent check.
+- **This answers most of Test 4 before it was allowed.** I ran it because the coordinator asked for the definition. Averaged over a run, x is right within about 3%. So A6 is not the fault, as a steady error; an error that averages out isn't excluded. Its prediction ("within 20%, 90%") no longer counts as blind.
+
+**Prior art** (the prior-art agent's report, `pressure_strain_high_shear_before.md`; I haven't read the papers):
+- *Known:* linear forms are justified only near equilibrium (Speziale & Gatski 1994). LRR and SSG give too little |b_12| at shear numbers 15 and 27 (Panda & Warrior 2017). **A pressure term built on b alone, of any degree, gives one path for all plane flows, while linear theory gives several** (Fu & Huang 2009). That is E4's point, so E4 isn't new.
+- *Corrects E2's remark:* SSG's g4 and g5 came from a numerical optimisation in which rotating linear theory was used, so their closeness to the S t 4 column may be no accident.
+- *Not found:* a proof that a linear form can't fit shear alone (E1 with E3), nor a test that attributes the miss at high shear to one term, which is Test 1.
+- *A warning for Tests 1 and 2:* Speziale & Gatski call it ambiguous and misleading to split a model such as SSG into rapid and slow and test the parts. Here it bites in g1\* P b, which could belong to either. Test 2 allows for any g1\*. **Test 1 must be run both ways,** with that term in the rapid and in the slow part, and names a cause only if both agree.
+- Linear theory from that report, read by eye at S t 2: b_22 -0.16, b_12 near -0.17. Here: -0.171, -0.165.
