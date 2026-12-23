@@ -116,6 +116,23 @@ No S is in any committed file from a model. The session had read the measured ra
 setting that remains in the code was chosen by these values: the march-step caps tried while looking at SST iterates were
 all discarded.
 
+## What the wall solver's acceptance excludes, and what it does not
+
+A row's value is accepted from a pair of grids, n and 2n intervals, the first pair being 200 and 400, with a tighter
+tolerance check and two starts that agree within the step-2 limit; a Newton correction above 1e-5 holds the row. After
+the pair the solve goes on to 3200 intervals or more. Those values are recorded and labelled, but a label never changes a
+status. Acceptance tests neither the equation residual nor the sign of the solved variables.
+
+So it excludes a state that one start reaches and the other does not, and one that changes by more than the limit between
+the two accepted grids. It does **not** by itself exclude a converged but false state on coarse grids: the judge found
+such states for a stress model that pass small residuals and, once, a 100/200 pair
+([b1d_rsm_failing_parts](../judge/b1d_rsm_failing_parts.md)), and k-omega sink states with a non-positive omega variable
+that the held test misses on AVX2 ([`sink_kw_free_stream.md`](sink_kw_free_stream.md)). For the published wall columns
+(S-A, k-omega, SST, version 1, k-epsilon; final-check family left out) `validation/turbmom_b1d_published_grids.log` reads
+the records: every accepted value stays within 0.1 % on every finer grid recorded (largest 0.032 %) and the two starts
+agree (largest 0.010 %); 0.1 % is the largest pair limit, and some rows have a tighter one. **A false state shared by
+both starts on every grid to 3200 is not excluded.**
+
 ## Not done
 - Side columns: S-A rotation/curvature correction on F3; Wilcox mass-transfer omega condition on injection.
 - Free shear is a separate solver and is not covered here.
