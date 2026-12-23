@@ -99,6 +99,12 @@ Stresses solved from the full budget; L tied to b and the rapid part exactly; bo
 - **The split changes the next step in about 28% of cases,** and only by choosing which term to derive next. No benchmark row comes into or out of reach, and no constant is set.
 - **My recommendation:** run the pilots. Go on only if the coordinator confirms that a derivation of that term *would* be opened, and the cost is at most about 10 machine-days. **If no such derivation would be opened, don't run production.** This doesn't test the end condition of [the third decision](version2_direction.md); that question stays open.
 
+**Decision of the coordinator, 2026-12-23, before any run** (it replaces the "next" column above where they differ):
+- *Split names the rapid part:* a derivation of its coefficients as functions of the state is opened. *It names slow part plus dissipation:* a derivation of that. *Both vary:* the rapid part first, since theory (ledger 140, 141) already says it can't stay constant.
+- *Neither is shown to vary:* constant linear sets stay open for slow, near-balanced shear; the T-ID route may be reopened only by a new judged plan.
+- *R = -1 doesn't become stationary:* no production there; the R = 0 split is reported as data only.
+- *Pilots first.* Production only if the measured cost is at most 10 machine-days in all and the pilots' errors reach the targets.
+
 ## 8. Before production: the judge's ten
 
 | | Here | | Here |
