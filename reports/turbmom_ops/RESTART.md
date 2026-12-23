@@ -1,7 +1,21 @@
 # turbmom: where the work stands
 
 One page, rewritten when the state changes. Dated history: [RESTART_history.md](RESTART_history.md).
-Last rewritten 2026-12-22, about 19:35 UTC; version 2 brought up to date 2026-12-23, 09:40 UTC. Everything below is on `claude/upbeat-ptolemy-prz23u`; main is behind it (see "Merging").
+Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and the main gate brought up to date 2026-12-23, 12:15 UTC. Where an older paragraph disagrees with "Now", "Now" holds. Everything below is on `claude/upbeat-ptolemy-prz23u`; main is behind it (see "Merging").
+
+## Now (2026-12-23, 12:15 UTC)
+
+| Work | Where | State |
+|---|---|---|
+| Our own simulation of stationary uniform shear, slow and rapid pressure split | code `src/turbmom/hst_dns.py`, page [hst_dns.md](b1d/hst_dns.md); plan [v2_hst_plan.md](b1d/v2_hst_plan.md) | Checks 1 to 4 passed. Check 5 (a published run repeated) going until the night of 23 to 24 December. Pilots at R = 0 and -1: GO ([third check](judge/v2_hst_plan_gate3.md)) at d02bb8d0, run by the plan's session |
+| Block length for all errors (production line 13) | `claude/v2-hst-plan` | Being derived and rehearsed. **Committed before either pilot prints statistics** |
+| Production | plan section 8 | Lines 1 to 13, all met or it doesn't start; no new gate. Results stay PROVISIONAL until a second, independent code agrees |
+| Logs that differ between processor classes | `claude/ci-avx2-logs` | `ke_status` and `residual_d` repaired under the [ruling](judge/b1d_class_logs_ke_residual_d.md); no published result changes |
+| `ke_second_floors` log | this branch | The owner approved the coordinator's repair (2026-12-23, 11:57 UTC): no value printed for a solve that didn't settle |
+| Acceptance test for SSG/LRR-omega solves | `claude/b1d-rsm-acceptance` | Conditions of the [gate](judge/rsm_acceptance_gate.md) being met; needed before any version 2 solve |
+
+**What decides version 2:** the simulation says whether the rapid pressure part, the slow part with the loss, or neither changes with the flow's state;
+which derivation follows from each outcome is written down before any run ([third decision](b1d/version2_direction.md)).
 
 ## Who decides, and the aim
 
@@ -31,8 +45,9 @@ Last rewritten 2026-12-22, about 19:35 UTC; version 2 brought up to date 2026-12
   grids don't move the value) comes before opening. The same check on the published columns is clean (`validation/turbmom_b1d_published_grids.log`).
   Version 1 on free shear: [frozen with limits](judge/b1d_v1_free_gate_diffcheck.md); starts after the three standard models are published and judged there. S-A-RC and SST-VRC:
   sign counts by replay, running. Free shear: argued by construction on `solver_verification_free.md` section 9d; the judge decides in the audit whether that is enough.
-- **State at 09:45 UTC, 2026-12-23. The gate for main is RED** (run 51263130921 on 8f14182c: pools 3, 6 and 7 failed; pool 4 was cut off by the next run). Two of the three causes are repaired and merged at ca142264: the [guard](b1d/splu_breakdown.md) for matrices without a pivot (`solver_free_offrow`), and the runner's class log for `solver_curved`. Full run 51300672876 on ca142264 is going; an `offrow` difference on the runner goes to the judge.
-  Open: `ke_second_floors` prints an unsettled solve's value, which depends on the machine. The app denied the helper its command on those files, and the owner has been asked whether the coordinator may make the change; so this run is expected to fail there. After the repair, a new full run on this branch; green means push that commit to main.
+- **The gate for main is RED, 12:15 UTC, 2026-12-23** (full run 51300672876 on ca142264: pools 0, 1, 3 and 5 failed; 2, 4, 6 and 7 still going). Repaired since and merged here: the restart
+  failure (`ssglrr_saved`), stale RC logs, `solver_residual` (class log). Being repaired: `ke_status`, `residual_d`, `ke_second_floors`. The judge expects trouble in `rc_residual` and `solver_residual_rt8` too.
+  When they are in: a full run on this branch; green means that exact commit goes to main. Failed jobs are never rerun in the hope of a pass.
   Standard models, all published once and audited: S-A, k-ω, SST, k-ε, SSG/LRR-ω ([quote from its page](b1d/rsm_column/README.md)); S-A-RC and SST-VRC are side columns, never scored.
   The nightly failure on main (issue 10, `r62_wakes`) is a processor difference in rows that never converged; its class log is on main since 2026-12-22, after that nightly started, so the next nightly should pass and close the issue.
 - Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
@@ -53,8 +68,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; version 2 brought up to date 2026-12
 - **Version 2's direction is chosen** (2026-12-23 06:05 UTC, [page](b1d/version2_direction.md)): stress transport that also carries the eddies' direction; P3 stopped, P2 failed, test D takes away the channel half of the reason (both audited, upheld with limits); P1 ran once and its stop rule fired (L2, L7 and L8 failed, by its author's report at 0e0773fc on `claude/v2-p1-carrier`; audit running). **Second decision, 08:00 UTC** (same page): stress-only law, one constant set, on the ω frame; rotating homogeneous shear conditionally on the calibration list (SPEC section 9); first the tests F-ω and a repaired T-ID. **F-ω is run and [audited](judge/f_omega_audit.md):** every model misses line 15a; the ω frame stays the candidate with that miss declared, and nothing is fitted before a derivation of the missing length. **T-ID:** [GO with conditions](judge/v2_tid_gate.md); its author puts them in, then runs it once. P1 is audited and merged (closed). SSG/LRR-omega is audited: [UPHELD WITH LIMITS](judge/b1d_rsm_run_audit.md), merged here; quote its counts from [its page](b1d/rsm_column/README.md) only.
 - **State of version 2, 09:40 UTC, 2026-12-23: the plan of the second decision is stopped.** T-ID ran once: MISFIT, [audited](judge/v2_tid_audit.md), upheld with limits (chosen errors, one paper and the early shear times carry much of it). One linear pressure law with fixed constants doesn't fit the calibration list's own shear flows within the errors chosen. By the rules written before, SPEC's rotation exception stays shut, T-ROT isn't run, no runs are dropped, and the [calibration plan](judge/v2_fit_plan_gate.md) (go with conditions, `claude/v2-fit-plan`) isn't carried out.
   **Third decision, 11:00 UTC** ([page](b1d/version2_direction.md)): our own simulation of stationary uniform shear with the pressure split (plan judged before production), and version 1 with the fully rough wall form as its own version. Test 1 on what broke: not decided; Test 2: holds; [audited](judge/v2_swap_test_audit.md).
-  **principle-c1r scored once, 11:20 UTC:** [32 of 115](b1d/v1r_run/README.md), 11 of 52 outside its calibration list; [audit](judge/v1r_audit.md): upheld with limits. Simulation plan cut to R = 0 and -1, [second gate](b1d/version2_direction.md) running; code on claude/v2-hst-dns.
-  **Main is blocked** by CI run 51300672876: k-epsilon second-code log (owner asked), two rounding logs and k-epsilon status on AVX2 (claude/ci-avx2-logs); the restart failure is repaired.
+  **principle-c1r scored once, 11:20 UTC:** [32 of 115](b1d/v1r_run/README.md), 11 of 52 outside its calibration list; [audit](judge/v1r_audit.md): upheld with limits. Simulation plan cut to R = 0 and -1, [second](judge/v2_hst_plan_gate2.md) and [third check](judge/v2_hst_plan_gate3.md) passed for the pilots.
   *Before that:* what broke (`claude/v2-broken-assumption`, d1032a5b): suspect named, not shown: that rapid pressure follows from the stress alone. [Judged](judge/v2_broken_assumption.md): SOUND WITH LIMITS; the cause is not identified. Of its five tests only the drift reading (2) may run, after the main one (1: which term carries the misfit) is redefined, rehearsed on made-up data and gated again; 3 and 5 are dropped, 4 is recorded only. [Prior art](prior_art_reports/pressure_strain_high_shear_before.md): N1, known in outline. **The author of that page must not open the T-ID audit** (it prints values of the test data) until Test 1 has run.
   *Inner length* ([judge](judge/v2_inner_length_derivation.md)): all six models miss the line for the length at y⁺ 60 to 100 ([audit](judge/f_omega_audit.md)); no derived cure; a declared miss. Rough walls on the ω frame: written as D91, parked, not judged (`claude/v2-rough-frame`).
   *Solver:* SSG/LRR-ω has converged false states on coarse grids ([ruling](judge/b1d_rsm_coarse_false_states.md)); a judged acceptance test comes before any version 2 solve (`claude/b1d-rsm-acceptance`).
@@ -94,14 +108,10 @@ Last rewritten 2026-12-22, about 19:35 UTC; version 2 brought up to date 2026-12
 
 ## Next, in order
 
-1. SSG/LRR-omega part one: runs complete, page and part-two freeze checked, opened once, audited.
-2. Free shear: final logs and replays, the final wall commit, judge's gate; S-A, k-ω and SST on the five rows (k-ω may follow later), then version 1.
-3. Side columns S-A-RC and SST-VRC: audit. k-ε: runner and page checked, then run.
-   *Started early, 2026-12-22 (about 21:50 UTC), because no yardstick score can change them:* low-Reynolds damping (`claude/v2-low-re-damping`) and rough walls
-   (`claude/v2-rough-walls`), one session each, on the current Opus: both are derivations that failed or stalled before. The non-local carrier waits for the SSG/LRR-omega scores;
-   then its candidates go to separate sessions in parallel.
-4. Version 2's direction is chosen from the diagnosis and these scores; derived, judged, frozen, scored once. Separate pieces: a carrier of non-local effects
-   (rotation, curvature, two walls, history), low-Reynolds damping, rough walls (D90).
+1. Main green (see above) and pushed.
+2. Pilots, block length, check 5; then production by the fixed rule; readings committed one by one before the next sealed file is opened.
+3. The derivation that the outcome calls for; judge (DERIVATION, then GATE); freeze; scored once on every row, final-check rows excepted.
+4. Only then the next version, by the loop in [versions.md](b1d/versions.md).
 
 ## Merging
 
