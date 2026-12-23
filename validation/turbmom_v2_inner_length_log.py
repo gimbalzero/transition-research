@@ -1,0 +1,98 @@
+"""How the published near-wall set of SSG/LRR-omega (b1d/baseline_rsm.md section 3) comes up to its own log layer at constant stress: algebra only.
+Far from the wall every field is its log-layer value times (1 + d y^-m).  Viscosity enters at m = 1 in two places: S in the momentum balance (-uv = 1 - S)
+and nu d2(omega)/dy2.  All other m are free modes, det M(m) = 0, whose amplitude is set below, in the buffer layer.  No profile is solved, no data read."""
+import numpy as np
+import sympy as sp
+from scipy.optimize import brentq
+
+y, e, m = sp.symbols("y e m", positive=True)
+NAMES = ("uu", "vv", "ww", "uv", "omega", "S")
+CMU = 0.09
+LRR = dict(alpha=0.5556, beta=0.075, sigma=0.5, sd=0.0, C1=1.8, C3=0.8, C4=(18 * 0.52 + 12) / 22, C5=(20 - 14 * 0.52) / 22, D=0.75 * CMU, visc=1.0)
+
+
+def equations(R, w, S, c):
+    """Residuals of uu, vv, ww, uv, omega (nu = 1 multiplies c['visc'] in the omega equation only: in the stresses it enters two orders later)."""
+    uu, vv, ww, uv = R
+    k = (uu + vv + ww) / 2
+    eps, P = CMU * k * w, -uv * S
+    a1, a2, a3, a12 = uu / k - sp.Rational(2, 3), vv / k - sp.Rational(2, 3), ww / k - sp.Rational(2, 3), uv / k
+    diff = lambda f: sp.diff(c["D"] / CMU * vv / w * sp.diff(f, y), y)
+    s = S / 2
+    # a S + S a: 11: 2 a12 s, 22: 2 a12 s, trace 4 a12 s;  a W^T + W a^T with W12 = s: 11: 2 a12 s, 22: -2 a12 s, 12: s (a22 - a11)
+    pi = lambda a, sym, rot: -c["C1"] * eps * a + c["C4"] * k * sym + c["C5"] * k * rot
+    third = sp.Rational(4, 3) * a12 * s * sp.Integer(1)
+    e1 = -2 * uv * S + pi(a1, 2 * a12 * s - third * 1, 2 * a12 * s) - sp.Rational(2, 3) * eps + diff(uu)
+    e2 = pi(a2, 2 * a12 * s - third * 1, -2 * a12 * s) - sp.Rational(2, 3) * eps + diff(vv)
+    e3 = pi(a3, -third * 1, 0) - sp.Rational(2, 3) * eps + diff(ww)
+    e4 = -vv * S + pi(a12, s * (a1 + a2), s * (a2 - a1)) + c["C3"] * k * s + diff(uv)
+    e5 = c["alpha"] * w * P / k - c["beta"] * w**2 + sp.diff(c["sigma"] * k / w * sp.diff(w, y), y) + c["visc"] * sp.diff(w, y, 2)
+    return [e1, e2, e3, e4, e5]
+
+
+def base(c):
+    """Log layer: constant stresses, -uv = 1, omega = w0/y, S = s0/y.  Returns numbers."""
+    q = sp.symbols("uu vv ww w0 s0", positive=True)
+    eq = equations((q[0], q[1], q[2], sp.Integer(-1)), q[3] / y, q[4] / y, dict(c, visc=0))
+    eq = [sp.simplify(x * y) for x in eq[:4]] + [sp.simplify(eq[4] * y**2)]
+    guess = (3.6, 1.7, 2.2, 8.0, 2.5)
+    return [float(v) for v in sp.nsolve([eq[0], eq[1], eq[2], eq[3], eq[4]], q, guess, tol=1e-12, maxsteps=200)]
+
+
+def matrix(c, b):
+    """M(m) on the relative changes (d_uu .. d_S) and the viscous forcing at m = 1."""
+    d = sp.symbols("d0:6")
+    p = 1 + e * y ** (-m) * sp.Symbol("x")
+    grow = lambda v, i: v * p.subs(sp.Symbol("x"), d[i])
+    R = (grow(b[0], 0), grow(b[1], 1), grow(b[2], 2), grow(sp.Integer(-1), 3))
+    w, S = grow(b[3] / y, 4), grow(b[4] / y, 5)
+    eq = equations(R, w, S, dict(c, visc=0))
+    rows = []
+    for i, x in enumerate(eq):
+        lin = sp.simplify(sp.diff(x, e).subs(e, 0) * y ** (m + (2 if i == 4 else 1)))
+        rows.append([sp.diff(lin, v) for v in d])
+    rows.append([1 if i == 3 else 0 for i in range(6)])                        # momentum: d_uv given
+    force = [0, 0, 0, 0, -c["visc"] * 2 * b[3], -b[4]]                          # nu w'' = 2 w0/y^3; -uv = 1 - s0/y
+    return sp.Matrix(rows), sp.Matrix(force)
+
+
+def approach(c, name):
+    """m = 1 is itself a free mode (a shift of the origin: no equation holds y), so the viscous forcing is resonant and brings ln(y)/y.
+    With d = A v ln y + p + a v (v the null vector of M(1), u the left one):  M(1) p - A M'(1) v = F, hence A = -u.F/(u.M'(1) v); a stays free."""
+    b = base(c)
+    k, kap = sum(b[:3]) / 2, 1 / b[4]
+    M, F = matrix(c, b)
+    num, der = sp.lambdify(m, M, "numpy"), sp.lambdify(m, sp.diff(M, m), "numpy")
+    M1, D1 = np.array(num(1.0), float), np.array(der(1.0), float)
+    left, sing, right = np.linalg.svd(M1)
+    u, v = left[:, -1], right[-1] / -right[-1][5]                              # v scaled to +1 in l/(kappa y)
+    print(f"\n{name}: kappa {kap:.4f}, -uv/k {1 / k:.3f}, vv/k {b[1] / k:.3f}; smallest over next singular value of M(1): {sing[-1] / sing[-2]:.1e}")
+    read = lambda d: ((b[0] * d[0] + b[1] * d[1] + b[2] * d[2]) / (2 * k), d[4], d[5])
+    dk, dw, dS = read(v)
+    print(f"  shift mode: k {dk:+.3f}, omega {dw:+.3f}, S {dS:+.3f}, eps {dk + dw:+.3f}, P/eps {v[3] + dS - dk - dw:+.3f} (energy budget untouched)")
+    total = 0
+    for label, f in (("-uv = 1 - S in the momentum balance", [0, 0, 0, 0, 0, F[5]]), ("viscous diffusion of omega", [0, 0, 0, 0, F[4], 0])):
+        f = np.array(f, float)
+        A = -(u @ f) / (u @ D1 @ v)
+        part = np.linalg.lstsq(M1, f + A * D1 @ v, rcond=None)[0]
+        part = part + part[5] * v                                             # the free shift is chosen so that S has no 1/y term of its own
+        dk, dw, dS = read(part)
+        total += A
+        print(f"  {label:36s}: ln(y)/y term of l/(kappa y) {A:+.2f}; with no 1/y term in S: k {dk:+.2f}, eps {dk + dw:+.2f}, P/eps {part[3] + dS - dk - dw:+.2f}, -uv {part[3]:+.2f} (times 1/y+)")
+    y1, y2 = 78.0, 300.0
+    print(f"  l/(kappa y) - 1 = ({total:+.2f} ln(y/y0) - {kap ** -1 / 2:.2f})/y+, y0 free: for zero at y+ = 300 this is {100 * (total * np.log(y1 / y2) - (1 - y1 / y2) / 2 / kap) / y1:+.1f}% at y+ 78")
+    f = lambda x: np.linalg.det(np.array(num(x), float))
+    grid = np.linspace(0.013, 12, 4001)
+    w = [f(x) for x in grid]
+    roots = [brentq(f, q, r) for q, r, g, z in zip(grid, grid[1:], w, w[1:]) if g * z < 0]
+    print("  free modes y^-m, real m up to 12:", ", ".join(f"{r:.3f}" for r in roots))
+    for r in [r for r in roots if abs(r - 1) > 0.01]:
+        d = np.linalg.svd(np.array(num(r), float))[2][-1]
+        dk, dw, dS = read(d)
+        n = -(d[3] + dS - dk - dw)                                            # +1: dissipation above production
+        print(f"    m {r:.3f}, scaled to eps/P = +1: l {-dS / n:+.2f}, k {dk / n:+.2f}, omega {dw / n:+.2f}, eps {(dk + dw) / n:+.2f};  left at y+ 78 of its size at y+ 30: {(30 / 78) ** r:.3f}")
+
+
+if __name__ == "__main__":
+    approach(LRR, "Published near-wall set")
+    approach(dict(LRR, D=0.22), "Same, stress diffusion 0.22 (the set's own outer value)")
