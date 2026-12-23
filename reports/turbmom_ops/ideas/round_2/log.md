@@ -12,3 +12,22 @@ Closed to seeders and growers: `wall_layer_lines_draft.md`, `wall_layer_exam/`, 
 **Chosen six** (of 24; shared by two sources: 7 strictly, 14 loosely): lent from above (Mateo), passengers and residents (Leila), the book (Viktor), the deductible (Noemi), the layer with rest places (Kwame), the power ration (Astrid). Growers run in sessions of their own, layer 3, first model.
 *Common pull,* in the chooser's words: "something above the near-wall layer, or passing through it, takes one share from all heights 5 to 40 alike". *Hardly touched:* how the turbulence spends its energy.
 Seeders' sessions are archived. The kill lines for this round were written by Clara and signed by an examiner before any card existed; growers and Maya haven't read them.
+
+**Cards.** Leila, passengers and residents, first version (f2ee815 on her branch): 9 forms and 2 variants, at least 214 one-dimensional solves in the committed script, several hundred in all. Slip: she opened the whole of `chooser.md` instead of her pick only.
+**Librarian of this round:** Bea.
+Kwame, rest places, first version (8f5d71e): 12 forms; 54 guarded solves per run of the script, about six runs, about 350 optimiser evaluations. Astrid, power ration, first version (bf35fd5): 7 forms; 32 guarded entries, about 80 profiles before that without the guard.
+
+**Breach, reported by the growers.** Astrid solved her formulas for channels at Re_tau 181, 550 and 1000 (data only) without the guard and compared rises by eye with the brief's 181 and 550. Kwame evaluated his law once as a channel at 181, compared with nothing. No data file, target or friction of a row was opened, no constant set there. *Proposed to the coordinator:*
+any law grown from Astrid's card carries the channel rows near 181, 550 and 1000 and their open-channel twins as calibration rows; Kwame's those near 181.
+**Fault of mine (Maya):** the task page sent the growers to `chooser.md` for their pick; all three printed the whole file and saw the other picks' cores, and the whole seed files. Next time each grower gets one file with its own seed only. The packet's "data only" list should have been repeated in the prompt itself.
+*Ruled by the coordinator (2026-12-23):* accepted as proposed, for good, and written on the cards themselves. Whatever Astrid's by-eye comparison suggested is named on her card; if something was chosen by it, her examiner tests at other Reynolds numbers. Counts of formula times condition go to the coordinator with the cards.
+**Starter.** `starter.py` holds the only solving function for the second round: it refuses the data-only conditions and asks the row guard before and after each solve. It also prints the table of measured ratios by height, and a control law with no idea in it.
+
+Noemi, the deductible, first version (10b58c0): 9 committed forms (13 with variants) and about 60 scratch variants on free conditions; 154 profile solves per run of the script, about three times that in all. Viktor, the book, first version (385372d): 11 forms and one control; 441 guarded solves and 42 plate evaluations, about 330 more before.
+*Slip, Viktor:* one exploratory channel at 150 was solved before the guard stopped it (0.11% in bulk Reynolds number from the twin of an annulus row). Nothing printed or used.
+**A question all cards now get** (Viktor's): what does a control without the idea score?
+
+**Thin cylinder.** The judged wording (Clara, cleared by the coordinator) is in the growers' packet from the second round on. An earlier, stronger wording reached Maya only, in a message from Clara; no brief, packet, seed or card carries it. The examiner may report it beside the lines, never as the sole ground against a form.
+
+Mateo, lent from above, first version (826ea2c): 22 forms; about 700 solves, about 70 kernel evaluations. *Slip:* the row guard stopped 7 of his solves after they had run (search points of a fit, a channel at 150 and at 161, a Couette case at 260); none used, nothing compared. The starter asks the guard before the solve with an estimated bulk velocity, which should catch most of these.
+All six first cards are in.

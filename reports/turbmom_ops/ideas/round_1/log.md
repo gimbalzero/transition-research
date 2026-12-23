@@ -36,13 +36,14 @@ frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow
 
 ## Counts for the register (as reported by the growers; first versions)
 - All-round room: 13 forms and 0 wall solves in the first version; 18 forms in all and 22 pipe solves by the second.
+- Birthmark (Ravi, 57bcdab on his branch), first version: 10 forms; 12 pipe solves through the row guard, about 200 free-shear and homogeneous model solves.
 - Middleman, first version: 13 forms; about 600 solves of smooth pipe and channel (about 510 inside fits, perhaps 150 more in two stopped fits), all through the row guard; 6 a priori channel evaluations.
 - Lock or tumble, second version: 7 more forms (19 computed in all, 2 on paper), 233 pipe solves. Its blind energies for rotating shear are committed with this card, before any examiner reads those data. First version: about 715 solves of the smooth pipe at three data-pack conditions, all through the row guard.
 - Round-trip test: 11 forms by the second version; in that round about 100 closure solves at fixed measured channel shear in one code and 1,700 perturbed ones in the other (no mean flow, no friction; not through the guard). First version: 9 forms; 164 channel solves at Re_τ 1200 through the row guard (12 more stopped by it before solving, at 550); 2026 made-up periodic flows; 414 a priori solves of one carried equation on measured shear.
 - Data pack: 0 solves, 0 forms. 12 pipe conditions and 3 boundary layers read, all calibration flows.
 
 ## Names (rule of 2026-12-23; agents already running were named afterwards and weren't told)
-Maya runs the round. Seeders: Greta granular; Pavel plasma; Stella discs, stars, oceans; Lin polymers and active matter; Mira measurements; Bruno assumption breaker; Noor invented from nothing; Tomas invented method;
+Maya runs the round. Seeders: Greta granular; Pavel plasma; Stella discs, stars, oceans; Lin polymers and active matter; Mira measurements; Bruno assumption breaker; Samira invented from nothing; Tomas invented method;
 Houda stage magic; Kofi gaits with volcanology. Chooser: Emil. Librarian: Vera.
 Growers: Tessa negative twin; Ines lock or tumble; Jonas all-round room; Carla round-trip test; Milo middleman; Anouk body with two feet; Ravi birthmark; Freya stir the spin.
 Cards that go to examiners carry no names.
