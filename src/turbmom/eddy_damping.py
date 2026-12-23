@@ -70,7 +70,7 @@ def linear_stress(Re_tau, n, pipe=False, eddy=False):
     d = g.s
     that = 1.0 - d
     ratio = 1.0 - d if pipe else 1.0
-    l = length(d, d * Re_tau, that, ratio, eddy)
+    l = length(d, d / nu, that, ratio, eddy)         # the same order of operations as V.region_shear: equal to the last bit
     S = V.shear(that, nu, l * l)
     Ub = g.integral(S * that**(2 if pipe else 1), 1.0)
     return d * Re_tau, g.cumulative(S, 1.0), S * nu, Ub
