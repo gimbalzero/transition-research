@@ -24,7 +24,11 @@ No candidate, nothing fitted, no row solved. "Version 1" is unchanged throughout
 ## What the calculation gave
 - **A. Same authors, same bulk Reynolds number (Wang et al., not rows).** Version 1's friction is 5.7% high in the plain channel; at radius ratio 0.5 it is 3.3% (inner) and 4.2% (outer) high; at 0.1 it is 5.5% **low** (inner) and 3.3% high (outer).
   Measured against the channel's 5.7%, **four of the six annulus walls (two Reynolds numbers at ratio 0.1) lie within 3 points; the two inner walls at 0.1 don't** (11 points off).
-  Unequal walls make version 1's miss at ratio 0.5 *smaller*, not larger.
+  *Withdrawn the same day:* "unequal walls make the miss at ratio 0.5 smaller". Zhao's simulations have it the other way round, see below.
+- **A, against every source held** (asked by the coordinator; [script](screens/two_wall_sources.py), [output](screens/two_wall_sources_output.txt), arithmetic only).
+  - *Size in the plain channel:* version 1 is 5.7% (Wang), 4.7% (Zhao), 2.6% (Iwamoto) or 2.5% (Lee & Moser) high. **So the size is 2.5 to 5.7%, not 5.7%.** The sign holds in all four.
+  - *Shared by channel and annulus:* at ratio 0.5, 3.3 / 4.2% against 5.7% (Wang), and 4.9 / 5.3% against 3.9% (Zhao, rounding ±0.5% in each). The difference changes sign, so unequal walls leave no resolved effect there, up to about 2.5%.
+  - Wang and Zhao are one group with one solver: this isn't independent confirmation, and that group has the lowest plain-channel friction of the sources held.
 - **B. One wall without friction.** In version 1 this flow is exactly a half channel of twice the depth. Its excess over the gap data splits in two:
 
   | Re | plain channel's own fault | what the second wall changes in the real flow |
@@ -36,6 +40,12 @@ No candidate, nothing fitted, no row solved. "Version 1" is unchanged throughout
   After the first run I replaced an extrapolated channel value by the committed Re_τ 1000 and 5186 profiles; the outcome didn't change.
 - **C. Plain channel, four simulations brought to the annulus rows' bulk Reynolds number:** 1000 C_f = 8.17 (Wang), 8.26 (Zhao), 8.42 (Iwamoto), 8.43 (Lee & Moser). **They differ by 3.1%; eleven of the twelve annulus limits are 1.0 to 1.7%.**
   Rounding of the printed Re_τ is about 0.6% in Wang's value. Bringing Re_b 2284 to 3000 together assumes an exponent (−0.27; −0.25 and −0.30 give 3.2 and 3.6%).
+
+## Two questions from the coordinator
+- **What tells channel and pipe from Couette flow and the flat plate?** Not the stress slope alone: at equal slope the pipe's length is 4 to 8% shorter than the channel's near Re_τ 181 (judged). Not the pressure gradient alone either: it is twice as large in the pipe, and the pipe falls 1.35 to 1.7 times as much.
+  What is left is something that comes with a falling stress and depends on the shape of the section, such as how much turbulence the rest of the section can supply. That is a guess; Nadia's reading tests it.
+- **Does E4 say anything for Couette-Poiseuille flow?** Little. With one frictionless wall the stress falls over the whole gap, so the layer is a channel's of twice the depth; at the off-row points that is Re_τ 1370 and 2512, where the low-Reynolds-number fall is all but gone. It may matter beside a weakly stressed wall, where the layer is thin.
+  **So these 16 rows need their own line: E1 and E2b.** E1 waits for data that resolve 1% off the rows; Iris is searching for them. E2b is with Felix.
 
 ## Test version: none now, and why
 | Form at hand | What a score would teach |
