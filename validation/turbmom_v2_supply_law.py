@@ -43,13 +43,13 @@ print("   linear stress tau = 1 + g y, first order: w = 1 + (1 + A) g y, A = C k
 B, G = sp.symbols("B eta")
 K = sp.series(k * y * t / (k * y * (1 - B * y) * sp.sqrt(w)), y, 0, 2).removeO().coeff(y, 1)
 print("   with l = kappa y (1 - B y): kappa y S = 1 +", sp.simplify(K), "* y : with g < 0 fixed, C and B enter one sum only")
-for c in (.5, 1, 1.5):
+for c in (1, 3.99, 4.74, 5.49):
     x = c * .401**2
-    print(f"   C {c}: share of that sum, A/2 = {x/(2-x)/2:.3f} (times |g|); zero-stress slope is lower than 2/kappa by {100*(1-(1-1.5*x)**.25):.1f}%")
+    print(f"   C {c}: share of that sum, A/2 = {x/(2-x)/2:.3f} (times |g|); zero-stress wall: " + (f"slope lower than 2/kappa by {100*(1-(1-1.5*x)**.25):.0f}%" if 1.5*x < 1 else "no square-root layer; supply alone gives velocity power 1 - n = %.3f" % (1-1/(6*x)**.5)))
 D = sp.symbols("delta")
 F = (1 / (1 + D)**sp.Rational(1, 2) - (1 + D)**sp.Rational(3, 2))
 print("   a small departure delta in w at constant stress: source", sp.series(F, D, 0, 2).removeO(), "over l: decays as y^-m, m = sqrt(2/C)/kappa")
-print("  ", "; ".join(f"C {c}: m = {(2/c)**.5/.401:.2f}" for c in (.1, .5, 1, 1.5)))
+print("  ", "; ".join(f"C {c}: m = {(2/c)**.5/.401:.2f}" for c in (.1, 1, 3.99, 4.74, 5.49)))
 
 print("A4 shear-free layer, l = beta y, q = y^-n")
 w = y**(-2 * n)

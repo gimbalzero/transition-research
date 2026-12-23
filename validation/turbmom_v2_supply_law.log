@@ -13,11 +13,12 @@ A3 log layer
    constant stress, any length: residual of w = tau: 0
    linear stress tau = 1 + g y, first order: w = 1 + (1 + A) g y, A = C k^2/(2 - C k^2), residual 0
    with l = kappa y (1 - B y): kappa y S = 1 + (epsilon + (B + epsilon)*(C*kappa**2 - 2))/(C*kappa**2 - 2) * y : with g < 0 fixed, C and B enter one sum only
-   C 0.5: share of that sum, A/2 = 0.021 (times |g|); zero-stress slope is lower than 2/kappa by 3.2%
-   C 1: share of that sum, A/2 = 0.044 (times |g|); zero-stress slope is lower than 2/kappa by 6.7%
-   C 1.5: share of that sum, A/2 = 0.069 (times |g|); zero-stress slope is lower than 2/kappa by 10.6%
+   C 1: share of that sum, A/2 = 0.044 (times |g|); zero-stress wall: slope lower than 2/kappa by 7%
+   C 3.99: share of that sum, A/2 = 0.236 (times |g|); zero-stress wall: slope lower than 2/kappa by 56%
+   C 4.74: share of that sum, A/2 = 0.308 (times |g|); zero-stress wall: no square-root layer; supply alone gives velocity power 1 - n = 0.532
+   C 5.49: share of that sum, A/2 = 0.395 (times |g|); zero-stress wall: no square-root layer; supply alone gives velocity power 1 - n = 0.565
    a small departure delta in w at constant stress: source -2*delta over l: decays as y^-m, m = sqrt(2/C)/kappa
-   C 0.1: m = 11.15; C 0.5: m = 4.99; C 1: m = 3.53; C 1.5: m = 2.88
+   C 0.1: m = 11.15; C 1: m = 3.53; C 3.99: m = 1.77; C 4.74: m = 1.62; C 5.49: m = 1.51
 A4 shear-free layer, l = beta y, q = y^-n
    residual: 6*C*beta**2*n**2 - 1 = 0, so C = 1/(6 n^2 beta^2)
    n 1, beta 0.2: C = 4.17; n 1, beta 0.401: C = 1.04; n 1.5, beta 0.2: C = 1.85; n 1.5, beta 0.401: C = 0.46

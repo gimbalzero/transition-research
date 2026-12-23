@@ -6,10 +6,12 @@ Task: [fourth decision, point 8](version2_direction.md). Before it: [v2_supply.m
 ## 0. Answer of step 1
 
 1. **Supply alone doesn't repair version 1.** The decision names one broken assumption; there are two. The strength of the turbulence is local, **and so is its size**: the length carries the factor `τ̂^p`. Carry the strength and keep the length, and the viscosity at zero stress is still zero.
-2. **That half has been run here already.** Result 50 is version 1's length with a diffused intensity. Drag moved by at most 0.1 point in every parallel flow, and its viscosity at the channel's centre stayed zero.
+2. **That half has been run here already.** Result 50 is version 1's length with a diffused intensity. Drag moved by at most 0.1 point in every parallel flow **for C up to 1** (the budget asks for 4 to 5.5, section 7: untested), and its viscosity at the channel's centre stayed zero.
 3. **So the open question is the length,** and changing the length is what puts channel and pipe at risk.
 4. **At a stress-free wall the length decides the velocity law, not supply.** Supply with version 1's length makes it worse.
-5. **The supply constant can't come from the mean profile** at first order. The channel's energy budget, on the calibration list, might fix it.
+5. **The supply constant can't come from the mean profile** at first order. The channel's energy budget gives C = 4.7, between 4.0 and 5.5 (section 7).
+
+> **Corrected the same day.** Step 1 as first sent (ef82b53) said C is about 1.1 to 1.5. Wrong by about a factor 4: the constant for `k` must be divided by the share `q²/k`, about 0.26. **With the right size, supply is not a small correction,** and C lies around 4.15, above which no square-root layer exists.
 
 ## 1. What breaks in version 1 (a)
 
@@ -27,7 +29,7 @@ At high Reynolds number version 1 says `ν_t = l √|τ|`, with `l ∝ τ̂^p` n
 | version 1 | local (**version 1**) | 1.139 | 0.861 |
 | version 1 | carried (Result 50) | **0.639, still zero** | **1.241, worse** |
 | finite, `κy` at every wall | local | 0.5, still zero | 0.5 |
-| finite, `κy` at every wall | carried (law L) | **0, finite** | 0.5 |
+| finite, `κy` at every wall | carried (law L) | **0, finite** | 0.5 for C below 4.15; 0.53 at 4.7 |
 
 - **A finite viscosity needs both.** The square-root law needs only V-B.
 - *Why the second row gets worse:* the intensity arriving from the strong side is swallowed at the wall. It is a high-Reynolds-number exponent, viscosity left out.
@@ -42,15 +44,15 @@ Notation: `ν_t = l q`, dissipation `q³/l`, supply `C d/dy(l q dq²/dy)`. C is 
 | Limit | What must hold | Constant fixed? |
 |---|---|---|
 | Constant stress, log law (A3) | `q² = τ` with `l = κy`. Holds for every C. Supply must vanish when `q²` is uniform | **κ only.** C drops out |
-| Linear stress, just off the wall (A3) | log slope changes by `(1 - A)/2` times the stress slope, `A = Cκ²/(2 - Cκ²)` | **no.** C and the length's first correction enter one sum; C's part is 0.02 to 0.07 for C 0.5 to 1.5 |
+| Linear stress, just off the wall (A3) | log slope changes by `(1 - A)/2` times the stress slope, `A = Cκ²/(2 - Cκ²)` | **no.** C and the length's first correction enter one sum; C's part is `A/2`: 0.31 at C 4.7 (0.24 to 0.39 for 4.0 to 5.5) |
 | Stress-free wall (A2) | velocity as distance^0.5. Needs `l ∝ distance` from **that** wall and C < 4.1 | form only. Its slope would give C, but the slope isn't on the calibration list |
-| Shear-free layer (A4) | `q` as distance^-n, `C = 1/(6n²β²)` for `l = βy` | **no.** β is unknown and n is measured off the list. C from 0.5 to 4.2 for n 1 to 1.5, β 0.2 to 0.4 |
+| Shear-free layer (A4) | `q` as distance^-n, `C = 1/(6n²β²)` for `l = βy` | **no.** β is unknown and n is measured off the list. C from 0.5 to 4.2 for n 1 to 1.5, β 0.2 to 0.4. Read backwards with C 4.7: `nβ` = 0.19 |
 | Centre of channel and pipe | `l`, `q`, `ν_t` finite and even; dissipation equals supply | one relation between C, the central length and the curvature of `q²`. **On the list,** if budgets may be used |
 | Wall and laminar limits | stress at least as y³; no `u_τ` in the damping, since it is zero at a stress-free wall | the damping constant A must be refitted if the length changes |
 | Decaying turbulence, homogeneous shear | no supply in either | no |
 
 **So one route to C is left inside the rules: the channel's energy budget.** An earlier data reading here found that plain diffusion with the simulated viscosity carries 0.82 to 0.92 of the measured flux at y/h 0.1 to 0.4, and 0.68 to 0.76 near the centre
-([hunt](../discriminator/hunt_k_diffusion.md)). That is C of about 1.1 to 1.5 **if** `q²` is a fixed share of `k`. It isn't one number, so even this gives a range. The boundary layer, also on the list, gave more (up to about 1.8 at its edge).
+([hunt](../discriminator/hunt_k_diffusion.md)). Those numbers are for `k`. For `q² = s k` they must be divided by s: C is then about 4 to 6. *(The first version forgot the s.)* Measured properly in section 7.
 
 ## 3. Already ruled out, and why this is no repeat (c)
 
@@ -117,3 +119,19 @@ All three count, even if one is dropped at once.
 **Anything else is "not determined":** then C is a free choice in every form that carries it, and is called that. No height range, file or reading is dropped afterwards to change the outcome.
 
 **Partly seen:** reading 2 is close to the older hunt (section 2), whose values give about 1.1 to 1.5. I expect it to pass line 2. Reading 1 is new to me.
+
+### Result ([script](../../../validation/turbmom_v2_supply_constant.py), [log](../../../validation/turbmom_v2_supply_constant.log)), plan at da62e8f
+
+| Set | s | Reading 1: slope, local max/min | Reading 2: slope, local max/min | Flux miss |
+|---|---|---|---|---|
+| 547, row | 0.269 | 3.99, 1.50 | 4.16, 1.13 | 0.000 |
+| 934, row | 0.265 | 4.62, 1.21 | 4.37, 1.11 | 0.000 |
+| 2003, row | 0.245 | 5.49, **1.72** | 5.02, 1.19 | 0.001 |
+| 1000 | 0.260 | 4.82, 1.36 | 4.53, 1.19 | 0.007 |
+| 5186 | 0.232 | 5.37, 1.50 | 4.96, 1.22 | 0.004 |
+
+**All three lines hold: C is "determined", 4.74 with ±16%.** What that is worth:
+- **The tolerance was argued for C near 1, and C isn't near 1.** At 4.7 the spread moves the first-order log slope by about 0.08, not 0.01, and it straddles 4.15. The lines aren't changed after the fact, but "determined" here doesn't mean "tight enough".
+- C grows with Reynolds number, from about 4.1 at 547 to 5.2 at 5186, and toward the centre. One number is an approximation.
+- `√(ν_t ε)/k` rises by 15 to 26% from y/h 0.2 to 0.9: `q²` isn't a fixed share of `k`.
+- Reading 2 was partly seen, and I had its size wrong. Reading 1 was not.

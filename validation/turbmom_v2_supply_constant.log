@@ -1,0 +1,26 @@
+local C at y/h         0.2    0.3    0.4    0.5    0.6    0.7    0.8    0.9   slope  max/min
+Hoyas-Jimenez 547 (row): share s = 0.269; flux missed at the wall end / largest flux above y+ 30 = 0.000; 67 points
+  reading 1 viscosit  4.12   3.66   3.81   4.15   4.33   4.44   5.23   5.48    3.99    1.50   (1 viscosity x dissipation)
+  reading 2 share of  4.18   3.99   4.05   4.26   4.30   4.42   4.50   4.40    4.16    1.13   (2 share of k)
+  sqrt(nu_t eps)/k   0.289  0.289  0.290  0.291  0.295  0.304  0.315  0.333   (constant if the two readings agree)
+Hoyas-Jimenez 934 (row): share s = 0.265; flux missed at the wall end / largest flux above y+ 30 = 0.000; 101 points
+  reading 1 viscosit  4.33   4.44   4.67   4.65   4.55   5.12   5.24   5.21    4.62    1.21   (1 viscosity x dissipation)
+  reading 2 share of  4.21   4.22   4.37   4.39   4.49   4.68   4.59   4.44    4.37    1.11   (2 share of k)
+  sqrt(nu_t eps)/k   0.268  0.270  0.275  0.280  0.284  0.291  0.306  0.323   (constant if the two readings agree)
+Hoyas-Jimenez 2003 (row): share s = 0.245; flux missed at the wall end / largest flux above y+ 30 = 0.001; 186 points
+  reading 1 viscosit  7.05   5.98   4.77   5.33   5.62   6.22   6.19   8.23    5.49    1.72   (1 viscosity x dissipation)
+  reading 2 share of  4.89   4.83   4.80   5.03   5.32   5.61   5.72   5.61    5.02    1.19   (2 share of k)
+  sqrt(nu_t eps)/k   0.245  0.254  0.260  0.262  0.268  0.276  0.288  0.302   (constant if the two readings agree)
+Lee-Moser 1000: share s = 0.260; flux missed at the wall end / largest flux above y+ 30 = 0.007; 133 points
+  reading 1 viscosit  4.28   4.44   4.73   4.86   5.06   5.84   5.60   5.66    4.82    1.36   (1 viscosity x dissipation)
+  reading 2 share of  4.25   4.24   4.43   4.65   4.75   4.90   5.06   5.05    4.53    1.19   (2 share of k)
+  sqrt(nu_t eps)/k   0.261  0.265  0.269  0.271  0.275  0.285  0.299  0.316   (constant if the two readings agree)
+Lee-Moser 5186: share s = 0.232; flux missed at the wall end / largest flux above y+ 30 = 0.004; 415 points
+  reading 1 viscosit  7.43   5.29   4.94   5.11   5.13   6.18   6.41   6.15    5.37    1.50   (1 viscosity x dissipation)
+  reading 2 share of  4.84   4.70   4.80   5.05   5.38   5.58   5.72   5.61    4.96    1.22   (2 share of k)
+  sqrt(nu_t eps)/k   0.237  0.249  0.256  0.260  0.263  0.271  0.284  0.298   (constant if the two readings agree)
+
+line 1: slopes 3.99 to 5.49, middle 4.74, +-16% (limit 25%): True
+line 2: largest local ratio 1.72 (limit 2): True
+line 3: largest closure miss 0.007 (limit 0.10): True
+C is DETERMINED
