@@ -121,7 +121,10 @@ Exact split of version 1's miss in the plain channel at Re_τ 150 ([script](scre
 |---|---|---|---|---|
 | friction, % | +1.7 | **+5.0** | −3.8 | **+2.9** |
 
-- **The fault is not small, it is hidden.** The missing rise of the shear costs 5% in friction, and an opposite error further out, where version 1's length is too short, gives most of it back. So the agreement in size with version 1's whole excess (2.5 to 2.9%) is not the explanation.
+- **Repeated by Nadia with separate code** ([page](friction_split_second.md)): the 5% stands, the split of the rest doesn't. *Quote it as: low Reynolds number +5 ± 1, everything else about −2, whole +3.* The −3.8 and +1.7 depend on where the cut is made (−4.9 to −2.3 for cuts at y⁺ 30 to 60); their sum doesn't (−2.0 to −2.6).
+  By Nadia's line my numbers are not confirmed, by 0.02: I carry the standing error as a ratio of shears, Nadia as a difference; with my definition Nadia's code returns my numbers within 0.03.
+  The low-Reynolds-number part is +10.6 in the channel at 109, +6.6 in the pipe at 181, +1.4 in the pipe at 361 (barely above its error); everything else is −1.9 to −2.4 in all four flows.
+- **The fault is not small, it is hidden.** The missing rise of the shear costs 5% in friction, and errors of the opposite sign give about two points back. So the agreement in size with version 1's whole excess (2.5 to 2.9%) is not the explanation.
 - The average over y⁺ 10 to 40 understates it: at Re_τ 150 the shear rises by 0.074 and version 1's by 0.043, but most of the cost comes from y⁺ 5 to 15.
 - **A repair of the low-Reynolds-number part alone must make this channel about 2% too low.** That is what happened to the driving-eddy form (−2.0% at Re_τ 150, S-DAMP-4). *So the wall layer needs two repairs together:* its shape at constant stress (the simulated length passes κy at y⁺ 60 to 100, condition 15) and its response to a falling stress. No form has both.
 - Wang's 5.7%: about half is the source, since version 1 is 2.9% high against Iwamoto at nearly the same Reynolds number.
