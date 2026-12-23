@@ -1,5 +1,7 @@
 # P2: the non-rotating frame of version 2 (wall layer, scale equation, transport across the layer)
 
+**Outcome, 2026-12-23: FAILED. P2 in this form is closed** by its stop rule: lines 14a, 14b and 15a missed (section 6). Not judged yet.
+
 Status: **judged at 08e789b: derivation SOUND WITH LIMITS (ring law, asymptotic only), gate GO WITH CONDITIONS** (`judge/v2_p2_frame.md` on the coordinator's branch). This text carries the judge's changes 1 to 11, made before
 the fit; no band moved since 448b308. Job from the coordinator, 2026-12-23. Algebra: [script](../../../validation/turbmom_v2_p2_signs.py), `.log` beside it. Conditions 9, 10, 14, 15, 16 are those of
 [the map](../b1d/what_a_rule_needs.md).
@@ -211,3 +213,37 @@ I had withdrawn the sliding-cylinder flow as a test of slope against geometry. F
   that the Couette friction miss is known. No score, run or diagnosis file was opened.
 - **Not covered:** rotation, rolls, rough walls, free surface, density. Injection and suction: closed, not discussed.
 - Screens before the fit: 16 entries (3 formulas against the known number, 8 flows in section 4a, 4 in the runner's trial, 1 for Luchini). The fit and the one run: 2 sets on 11 flows, 22. All are in [the register](../b1d/versions.md).
+
+## 6. Outcome of the one run
+
+[Fit](../b1d/screens/p2_fit_output.txt), [constants](../b1d/screens/p2_constants.json) committed at 5fb7b609, then [the lines](../b1d/screens/p2_lines_output.txt), run once. All numbers settled between 200 and 400 cells, and a tenfold start gives the same solution.
+
+**Fit.** A1 wasn't determined (smallest singular value under 1% of the largest; in the three-constant fit it had run to where friction no longer depends on it), so by the rule it was held at 0.065. σ_ε = 1.625, C_L = 0.0977. A first start of the
+fit had stopped at a stalled iteration before giving a number; the fallback solver was committed at 9ab6439a.
+
+| Line | Limit | Fitted set | | Published set | |
+|---|---|---|---|---|---|
+| F, five fitted flows | 1.5% | worst +1.8% (pipe 1000) | **missed** | worst +2.2% | missed |
+| 10, log layer | κ 0.37 to 0.42 | 0.374 | held | 0.373 | held |
+| **14a,** pipe shorter than channel, mean | 3 to 9% | **2.7%** | **missed** | 3.1% | held |
+| **14b,** at y⁺ 5, 10, 20, 30, 40 | positive | 5.2, 4.8, 3.2, 1.5, **−0.2** | **missed** | 5.5, 5.4, 3.6, 1.7, −0.1 | missed |
+| **15a,** length above κy, Re_τ 1000 / 5200 | 4 to 8% | **−6.4 / +1.3%** | **missed** | −5.4 / −0.6% | missed |
+| 15c, excess over the own log layer, 5200 | positive | +8.9% (simulation 9.1) | held | +7.0% | held |
+| 16a, Couette 132 / 250 | ±0.05 | −0.005 / −0.008 | held | −0.009 / −0.007 | held |
+| 16b, fall in the channel, 109 / 150 | 0.336 ± 0.08 / 0.199 ± 0.05 | **0.461 / 0.351** | **missed** | 0.419 / 0.319 | missed |
+| 15b, length against simulation, y⁺ 60 to 100 | 3% | −11 to −14% (1000), −2 to −6% (5200) | missed | −9 to −14%, −3 to −9% | missed |
+| L, friction, channel 109 / 150, pipe 181 | 3 / 2 / 2% | −2.0 / **−4.7** / +0.8% | missed | +0.8 / −2.3 / +2.4% | missed |
+
+Line 9 is a code check and passed.
+
+**What holds:** no fall in Couette flow, and an excess over the model's own log layer of the right size at Re_τ 5200. The second doesn't count alone: it was added so that 15a couldn't pass without it, not the other way round.
+
+**What broke (my reading after the run, not tested).** One thing fits three of the misses: **the length answers a falling stress too strongly.**
+- 16b: at low Re_τ the channel's length falls 0.46 where the simulation has 0.34, and 0.35 against 0.20.
+- 15a: from Re_τ 5200 to 1000 the model's length at y⁺ 60 to 100 drops by 8 points; the simulation's rises by 1.
+- In Couette flow, where the stress doesn't fall, the model is right.
+- The paper had the same sign: the forced part was −3.6 y/h (section 2). *The assumption behind it:* energy and dissipation, tied by local balance and gradient diffusion, follow the falling stress at once.
+
+The pipe-channel miss is another matter. The difference is there near the wall, about 5%, and fades to nothing at y⁺ 40, where simulations keep 4 to 8%. The published constants do the same, so it isn't the fit.
+
+**Not claimed:** that other pressure terms or constants would fail too. The published pressure pair stood in, and the frame was tried with one scale equation and one kind of diffusion. By the stop rule there is no second fit of this form and no added term.
