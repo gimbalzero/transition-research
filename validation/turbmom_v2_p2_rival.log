@@ -1,0 +1,16 @@
+Luchini: l/(kappa y) - 1 = -y*(2*A1*kappa*p + sigma)/2
+  pipe less channel at equal slope: -A1*kappa*y/R
+  mean over y+ 5 to 40 at Re_tau 181, exact ratio: -4.4%
+  mean over y+ 5 to 40 at Re_tau 181, ring law, -y/(2R): -6.2%
+
+exact slope at an outer wall: sigma = G/tau_w - 1/r_o ; at an inner wall: G/tau_w + 1/r_i
+  so p = sigma + c at both, c = 1/r_o and -1/r_i: True True
+
+both are linear in slope and curvature, -(l/(kappa y) - 1)/y:
+  Luchini: A1*c*kappa + sigma*(A1*kappa + 1/2)
+  this frame: K sigma + c/2, K from its constants (3.0 with standard numbers, forced part only)
+  channel                                        Luchini +0.89, frame K
+  pipe                                           Luchini +1.28, frame K + 1/2
+  plane Couette                                  Luchini +0.00, frame 0
+  sliding Couette between cylinders, inner wall  Luchini +0.50, frame K - 1/2
+  the same, outer wall (stress rises)            Luchini -0.50, frame 1/2 - K

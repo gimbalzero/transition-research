@@ -1,6 +1,6 @@
 # P2: the non-rotating frame of version 2 (wall layer, scale equation, transport across the layer)
 
-Status: **paper and test lines, committed at 448b308 before any solve or comparison; sections 4a and 4b added after. With the judge at 08e789b.** Job from the coordinator, 2026-12-23. Algebra:
+Status: **paper and test lines, committed at 448b308 before any solve or comparison; sections 4a to 4c added after. With the judge at 08e789b.** Job from the coordinator, 2026-12-23. Algebra:
 [script](../../../validation/turbmom_v2_p2_signs.py), `.log` beside it. Conditions 9, 10, 14, 15, 16 are those of [the map](../b1d/what_a_rule_needs.md).
 
 ## 0. Answer on paper
@@ -11,7 +11,7 @@ Status: **paper and test lines, committed at 448b308 before any solve or compari
    it. The sum is of the right order on paper; its sign needs a solve.
 3. **Condition 16 (no fall in Couette flow) holds to first order by itself:** with constant stress and no ring term there is no forcing by the outer scale.
 4. **No new physics is claimed.** The equations are the published elliptic-blending stress model's ([equations](../b1d/rsm_equations.md)). What may be ours is result 1 and the selection rule
-   in section 2; prior art not searched.
+   in section 2. Prior art (coordinator's search, shallow): the ratio 1 − y/(2R) not found; a rival with nearly the same size exists (section 4c).
 
 ## 1. Frame
 
@@ -50,7 +50,7 @@ k = (1 + θ)/a and ε = (1 + e)/(κy), a = uv/k. Then l/(κy) − 1 = 2θ − e 
 **What this is not.**
 - It holds in the log layer, y⁺ above about 30 and y/R small. Used from y⁺ 5 it is an extrapolation. It grows with height; the measured difference doesn't visibly do so from y⁺ 5 to 40.
 - A growing mode fixed by the core (y^1.9 to y^2) adds a second-order part, 0.05 times an unknown factor at y⁺ 40, Re_τ 181. The number above can move by its own size there. Only a solve settles it.
-- **It was found after the 4 to 8% was known.** The 6.2% is an explanation, not a prediction.
+- **It was found after the 4 to 8% was known.** The 6.2% is neither a prediction nor an explanation (*corrected*, section 4c): a rival gives nearly the same.
 
 **Size for condition 15.** With a peak k⁺ of about 5 at y⁺ 15 (from memory) and standard constants: +2.6 to +4.4% at y⁺ 60, 0 to +1% at 100. Measured: 5 to 8%. *So on paper the form may fall short.* My earlier estimate for
 "route 2" gave ½ θ, because it held the eddy size at κy; here ε is free and the effect is nearly four times larger.
@@ -142,6 +142,37 @@ the joined model takes P1's number.
 3. **Purpose.** The direction page wants the rotation and curvature rows. This frame adds nothing to them: its misses at mild points are on record and none of them comes from the parts P2 changes. Lines 14 to 16 would
    still say something about the wall layer, but that alone is no reason for a version.
 4. **What doesn't break:** the lines here are run with that pair, so they need no repeat.
+
+## 4c. A rival for condition 14 (paper, added after 08e789b; no line above is changed)
+
+**Luchini 2017** (arXiv:1612.07361, through the coordinator; neither the paper nor the prior-art report read by me): u⁺ = ln(y⁺)/κ + A₁ g y⁺/Re_τ + B with κ 0.392, A₁ = 1 and g = 2 in a pipe, 1 in a channel, 0 in Couette flow. It
+names the pressure gradient and no scale equation. Algebra: [script](../../../validation/turbmom_v2_p2_rival.py), `.log` beside it.
+
+- **The rearrangement holds:** l_pipe/l_channel − 1 = −κ y/R = −0.39 y/R to first order. Over y⁺ 5 to 40 at Re_τ 181 it gives −4.4%, the ring law −6.2%, measured −4 to −8%.
+- **So condition 14 can't tell the two apart,** and "explains" is not earned by either. They are close even in the full model, whose slope at y/R 0.02 is −0.37 (section 4a).
+- **They have the same form.** At any wall of an axisymmetric parallel flow, exactly, p = σ + c: the pressure gradient over τ_w is the slope of the falling stress plus the curvature (1/r at a wall where the ring narrows outwards from
+  it, −1/r at an inner wall). Both theories are then linear in σ and c:
+
+  | −(l/(κy) − 1)/y | slope σ | curvature c |
+  |---|---|---|
+  | Luchini | 0.89 | 0.39 |
+  | this frame | K, from its constants (3.0 with standard numbers, forced part only) | **½, no constant** |
+
+  So this isn't "pressure against geometry". What differs is the two numbers. His rule is that beyond the ½ from the stress itself both coefficients are equal; here they need not be.
+
+**What would separate them**
+
+| Flow | Luchini | This frame | Separates? |
+|---|---|---|---|
+| Plane Couette | no change | no change | **no,** not to first order |
+| Channel at equal Re_τ | 0.89 | K | only through K, which the core also changes |
+| Pipe less channel, y/R below about 0.01 | −0.39 | −0.43 to −0.49 | in principle. It needs Re_τ above about 10⁴ and l within 0.1% |
+| **Sliding Couette flow between cylinders** (p = 0, stress falls as 1/r) | the plain log law | the mean shear changes by (K − 1) σ y | **yes, unless K is near 1** |
+| Annulus walls | p = σ + c with other shares at each wall | the same two shares, other numbers | yes in principle. The annuli on the list are rows, so not here |
+
+I had withdrawn the sliding-cylinder flow as a test of slope against geometry. For these two theories it is a good one. No data were looked for.
+
+**For the lines:** they stay. A pass of 14a and 14b would show that the frame gives the right size, not that its reason is the right one.
 
 ## 5. Limits and exposures
 
