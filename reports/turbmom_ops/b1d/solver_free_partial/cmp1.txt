@@ -1,0 +1,2 @@
+# tool output of the four compare:round_wake|kw cases (tools/b1d_free_case.py)
+# 30 min: four solves running, no case finished
