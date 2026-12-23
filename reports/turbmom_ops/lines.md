@@ -100,6 +100,8 @@ claim lane's reservation, gate, audit and replay are done; only then does a numb
 
 ## Scout and backlog
 
+For several new foundations at once, use an [idea round](idea_rounds.md) (design, 2026-12-23): growing and killing are done by different agents.
+
 Run the scout when a new foundation is wanted. Charters go to [ideas/backlog.md](ideas/backlog.md), with ideas from the
 owner and the coordinator marked by source. An idea is admitted by a prior-art check, then a sketch with one decisive
 test, then a helper task when it is the best next step.

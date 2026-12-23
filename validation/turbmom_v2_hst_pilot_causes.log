@@ -30,3 +30,12 @@
    S d^2/nu 12000 (2.6 x threshold): 228^3, 193 steps per shear time, 3.1 s per step; one pilot 2.8, one run 21.5, campaign 109 machine-days; wall time with every run in four pieces on separate machines 14 days; Re_lambda 54
 10. R = -1 pilot: if the dissipation falls as exp(-t/T) over the 300 recorded shear times, mean 3.6e-5 and fluctuation 1.03e-4 give
    T = 16 shear times; dissipation at S t 100 6.7e-04, 4% of the start's
+11. R = 0 pilot: section 5's length, (time per independent sample, at least 20) x (1.25 x fluctuation / target)^2; in brackets the same with the measured time, for information
+   b11             3391  (  644)
+   b22             2268  (  408)
+   b12             3873  (  387)
+   rapid 11-22    41145  ( 1646)
+   rapid 33        1394  (  237)
+   rapid 12       32401  ( 1782)
+   largest 41145; cap 4000
+   cost on 4 cores: 102 steps per shear time x 0.24 s (segment 5) = 24; limit 58 at 3000 shear times, 44 at 4000. Plan's campaign: 4.2 machine-days at 3000, 5.5 at 4000
