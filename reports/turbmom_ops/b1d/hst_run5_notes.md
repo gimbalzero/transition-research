@@ -54,3 +54,4 @@ had been opened. The first run stopped at **S t 10.9** (1519 steps); its checkpo
 | 16:21 | 126.4 | 18534 |
 | 16:52 | 137.5 | 20055 |
 | 17:23 | 158.8 | 23166 |
+| 17:54 | 172.8 | 25388 |
