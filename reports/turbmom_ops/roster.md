@@ -48,3 +48,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Judith** | audit of the test bench | judge | neutral | done: not upheld yet |
 | **Edith** | wording of the rule on test versions | judge | neutral | done: frozen with limits, second reading |
 | **Harriet** | annulus error limits, from the sources | judge | neutral | done: limits stand |
+| **Miriam** | version 1's friction error split by height | judge | neutral | done: upheld in part |
