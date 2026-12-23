@@ -137,3 +137,16 @@ def test_the_run_driver_prints_nothing_that_gives_a_mean(tmp_path, capsys):
     mean = {n: series[:, keys.index(n)].mean() for n in ("k", "R_12", "eps")}
     for secret in (mean["k"], mean["R_12"] / (2 * mean["k"]), mean["eps"] / mean["k"]):
         assert f"{abs(secret):.2e}" not in said and f"{abs(secret):.3f}" not in said.split("fluctuation")[0]
+
+
+def test_the_run_driver_pauses_on_wall_time_and_resumes(tmp_path, capsys):
+    import hst_dns_run
+    args = ["--grid", "24", "24", "24", "--box", "6", "4", "2", "--re-z", "200", "--energy", "0.1", "--k-peak", "4",
+            "--every", "0.1", "--workers", "1", "--t-end", "1.5"]
+    hst_dns_run.main(["--ckpt", str(tmp_path / "a.npz")] + args)
+    for _ in range(400):
+        hst_dns_run.main(["--ckpt", str(tmp_path / "b.npz"), "--wall-minutes", "0.002"] + args)
+        if "done:" in capsys.readouterr().out:
+            break
+    with np.load(tmp_path / "a.npz") as a, np.load(tmp_path / "b.npz") as b:
+        assert np.array_equal(a["u"], b["u"]) and np.array_equal(a["series"], b["series"])

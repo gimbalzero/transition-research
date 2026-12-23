@@ -15,7 +15,11 @@ import sys
 import time
 from pathlib import Path
 
-import numpy as np
+# scipy.fft's thread pool is sized from OMP_NUM_THREADS when scipy is first imported, and tools/run_resumable.sh sets it
+# to 1: without this line --workers does nothing there.  BLAS keeps its own variable (OPENBLAS_NUM_THREADS).
+os.environ["OMP_NUM_THREADS"] = sys.argv[sys.argv.index("--workers") + 1] if "--workers" in sys.argv else "4"
+
+import numpy as np  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from turbmom import hst_dns  # noqa: E402
@@ -36,6 +40,8 @@ def main(argv=None):
     ap.add_argument("--save-minutes", type=float, default=20.0)
     ap.add_argument("--cfl", type=float, default=0.8)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--wall-minutes", type=float, default=0.0, help="save and stop after this long; resume with the same "
+                                                                    "command (0: run to the end)")
     ap.add_argument("--discard", type=float, default=0.0, help="S t left out of the statistics")
     a = ap.parse_args(argv)
 
@@ -51,6 +57,10 @@ def main(argv=None):
     began, first_step, first_time = saved, sim.steps, sim.t
     while S * sim.t < a.t_end - 1e-9:
         sim.step(cfl=a.cfl, dt_max=0.05 / S)
+        if a.wall_minutes and time.time() - began >= 60 * a.wall_minutes:
+            hst_dns.save_checkpoint(a.ckpt, sim, series)
+            print(f"paused: S t {sim.t * S:.2f}, step {sim.steps}; run the same command again", flush=True)
+            return
         # the sample times are read off the last sample's time, which is in the checkpoint
         if sim.t >= series[-1]["t"] + a.every / S:
             series.append(sim.sample())
