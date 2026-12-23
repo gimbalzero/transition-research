@@ -250,6 +250,8 @@ with the same command at 723cddba from their saved solves; the run list shows a 
 committed log showed that a part resumed from saved solves equals an uninterrupted one bit for bit;
 `validation/turbmom_b1d_rc_resume.log` (made afterwards, off the rows, one SST-VRC curved-channel part) shows it, killed
 between solves and in the middle of one. The run list names the saved solves of 008 and 013 made before the restart.
+A second restart, 2026-12-23 00:52:17 UTC, cut `sst_vrc 008` again (`013` had been written); it was resumed the same
+way, attempt 4, and the run list names its saved solves from before that restart too.
 
 ## 11. Equation residual of converged solves, off the rows
 
