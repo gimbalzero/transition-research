@@ -1,0 +1,110 @@
+# Our own simulation of homogeneous shear turbulence: code and validation
+
+Code `src/turbmom/hst_dns.py`; tests `tests/test_turbmom_hst_dns.py`. No production run, no rotating statistics beyond
+check 1, and no comparison with any model before the run plan is judged. Data from this code are named as ours.
+
+## Method and why
+
+Rogallo's sheared coordinates with remeshing, not Sekimoto et al.'s shear-periodic finite differences in y:
+- every operator is diagonal in Fourier space, so the incompressibility projection and the **separate slow and rapid
+  pressure solves are exact algebra**, and the rapid-distortion solution is reproduced mode by mode (check 1);
+- it needs only `scipy.fft` (threaded); no y solver and no new package;
+- its price: at each remeshing (every S t = Lx/Ly) the modes leaving the kept band are dropped. The solver books that
+  loss per stress component, so the budgets still close and its size is a printed number.
+
+Equations, frame and sign rules: the module's header. Pseudo-spectral u x omega, 2/3 rule, third-order Runge-Kutta, the
+viscous term integrated exactly.
+
+## Limits, written before any solver run
+
+| check | quantity | limit |
+|---|---|---|
+| 1a rapid distortion, the solver against the independent theory on the same wavevectors (S t 0.5, 1, 2; Omega/S 0, 0.25, 0.5, -0.25) | every component of b and of rapid pressure-strain / k | 1e-6 |
+| 1b the same against the continuum theory | b; rapid pressure-strain / k | 1e-3; 5e-3 (the lattice alone: up to 3.3e-4 and 2.2e-3, measured without the solver by `turbmom_hst_dns_rdt_theory.py`) |
+| 1c nothing dropped at remeshing in these runs | dropped / k0 | 1e-12 |
+| 2a the nonlinear term does no work (inviscid, no shear) | abs(sum N.u) / sum abs(N.u) | 1e-12 |
+| 2b order in time of the field / of the energy error | three time steps | 3.0 +- 0.2 / at least 2.8 |
+| 3 decaying isotropic turbulence, k_max eta >= 1.5 | energy balance k(0) - k(T) - int eps dt, over k(0) - k(T); largest abs(b) | 1e-3; 0.02 |
+| 4a every stress budget at every sample (shear, with and without rotation, remeshing included) | residual over the largest of production and dissipation | 1e-10 |
+| 4b every stress budget integrated in time | change of R_ij - int(terms) + dropped, over int abs(P_11) | 1e-3 |
+| 5 one published stationary run (box A_xz 3, A_yz 2, Re_z 2000; database run 98), k_max eta >= 1.5, S t < 40 discarded, at least 400 shear times averaged | b11, b22, b33, b12, S k/eps, P/eps against the database record | within 2 sqrt(s_ours^2 + s_theirs^2); s_ours from blocks of 25 shear times; s_theirs = s_ours sqrt(T_ours / 450), 450 being that record's averaging time (the source gives no error) |
+
+A missed limit is reported as missed; a limit is not changed after its run.
+
+## Results of checks 1 to 4 (4 cores; the logs replay)
+
+| check | result | limit |
+|---|---|---|
+| 1a against the theory on the same wavevectors, four rotation rates, two remeshings each | 1e-9 to 2e-9 | 1e-6 |
+| 1b against the continuum: b; rapid pressure-strain / k | 2.1e-4 to 3.3e-4; 1.2e-3 to 2.2e-3 | 1e-3; 5e-3 |
+| 1c dropped at remeshing | at most 2e-16 of k0 | 1e-12 |
+| 2a nonlinear work | under 1e-12 | 1e-12 |
+| 2b order: field; energy error | 2.98; 2.99 | 3.0 +- 0.2; >= 2.8 |
+| 3 decay: energy balance; largest abs(b); k_max eta | 1.3e-4; 0.0115; 1.55 | 1e-3; 0.02; >= 1.5 |
+| 4a budget residual at every sample | under 1e-10 | 1e-10 |
+| 4b integrated closure | 5e-6 to 1.8e-4 | 1e-3 |
+
+Logs: `validation/turbmom_hst_dns_rdt.log`, `turbmom_hst_dns_checks.log`. **Check 5 (the published stationary run) is not run yet.**
+
+**Missed, first attempt at check 3** (not in a committed log): on 64^3, k_peak 4, energy 1.5 to t = 1, k_max eta was 1.06
+(required 1.5) and abs(b) reached 0.042 (limit 0.02); the random initial field alone had 0.024, sampling of a few large
+modes (six seeds: 0.014 to 0.026). The limits are unchanged; the second setup has more energy-containing modes
+(k_peak 8) and is resolved.
+
+The residual of 4a tests production, Coriolis and both pressure-strains against the solver's own right-hand side; the
+dissipation tensor cancels there, and it is check 4b and check 3 that test it.
+
+## Formulation, for a second code to compare with
+
+- x stream, y gradient, z span; U = S y; fluctuation u. Frame rotation Omega about z; **the plan's R enters only through
+  `omega_from_R`: Omega = -R S / 2** (R = 2 Omega / S in the sense Omega_3 = -R S / 2; R = -1: zero absolute vorticity).
+  Checked: linear growth is faster at R = -0.5 than at 0, slower at R = +0.1 (test), and check 1 includes Omega / S =
+  +0.5, the plan's R = -1.
+- Pressure: rapid `lap p_r = -2 S dv/dx + 2 Omega (dv/dx - du/dy)` (the Coriolis force's pressure is rapid), slow
+  `lap p_s = -d_i d_j (u_i u_j)`. Pi_ij = < p (d_j u_i + d_i u_j) >. eps_ij = 2 nu < d_k u_i d_k u_j >. k = < u_i u_i >/2,
+  eps = eps_ii / 2, Re_lambda = 2k sqrt(5 / (3 nu eps)).
+- **Ratios of means** everywhere: raw stresses and terms are sampled and averaged first (`hst_dns_run.means`).
+- Sheared modes k(t) = (2 pi m / Lx, 2 pi (n - m tau) / Ly, 2 pi l / Lz), tau in [-1/2, 1/2), remeshed at tau = 1/2
+  (every S t = Lx / Ly). Kept: abs(index) <= (M - 1) // 3 in each direction, in the moving frame.
+- Time: Runge-Kutta of Spalart, Moser & Rogers, viscosity by exact integrating factor; dt from
+  max(abs(u - (tau Lx/Ly) v)/dx + abs(v)/dy + abs(w)/dz) dt = 0.8, at most S dt = 0.05, clipped to hit a remeshing.
+  The mean shear is not in the CFL number.
+
+## Output per sample
+
+Stresses, production, Coriolis term, rapid and slow pressure-strain, dissipation tensor, each budget's residual, what
+remeshing has dropped (cumulative, **apart from dissipation**), k, eps, S k/eps, P/eps, Re_lambda, and the stress and
+energy share of the modes with no x or y dependence (`R_line_*`, `line_share`): u(z), v(z), w = 0 solve the full equations
+exactly and grow at S sqrt(-R(1+R)) - nu (2 pi / Lz)^2 (Lz the full width) with no pressure-strain; the test reproduces
+that rate to 1e-8 at R = -0.5.
+
+**Sealed output.** The run driver (`tools/hst_dns_run.py`) prints only fluctuation levels, decorrelation times, the
+largest budget residual, the remeshing loss rate over S k, the line modes' share and the run's size. Means of b and of
+the pressure parts go to `*.means.sealed.json`, every sample to `*.sealed.csv`; checkpoints hold the series too. None of
+these is opened before the plan allows it.
+
+## Speed (4 cores of the development container; measured, not replayable: `tools/hst_dns_speed.py`)
+
+Box 3 : 2 : 1, developed flow. k_max is the smallest of the three directions; the box is longest in x, so a grid with more
+points in x than a cube resolves evenly. Machine-hours include a sample every 0.25 shear times (about 7 %). S dt at
+Re_z 1000 was measured only on 96x96x48 (0.017); the others are scaled from the Re_z 2000 timings by the same factor.
+
+| grid (dealiasing) | modes kept | s/step | S dt, Re_z 1000 / 2000 | machine-h per 100 S t, 1000 / 2000 | k_max eta, 1000 (Re_lambda 31-36) | 2000 (about 50) |
+|---|---|---|---|---|---|---|
+| 96x96x48 | 63x63x31 | 0.12 | 0.017 / 0.013 | 0.22 / 0.29 | 1.2 | 0.60 |
+| **144x96x48** | 95x63x31 | 0.18 | 0.015 / 0.011 | 0.36 / 0.47 | 1.7 | 0.87 |
+| 128x128x64 | 85x85x43 | 0.29 | 0.013 / 0.010 | 0.68 / 0.88 | 1.6 | 0.81 |
+| 144x144x72 | 95x95x47 | 0.39 | 0.011 / 0.009 | 1.0 / 1.3 | 1.8 | 0.90 |
+| 160x160x80 | 107x107x53 | 0.46 | 0.010 / 0.008 | 1.3 / 1.7 | 2.0 | 1.0 |
+| 240x160x80 | 159x107x53 | 0.69 | 0.009 / 0.007 | 2.3 / 3.0 | 3.0 | 1.5 |
+| 384x192x96 | 255x127x63 | 2.1 | 0.0065 / 0.005 | 9.7 / 12.6 | 3.6 | 1.8 |
+
+For 1500 shear times at Re_z 1000 on 144x96x48: about 5.5 machine-hours. The plan's "96x96x48" read as a dealiasing grid
+gives k_max eta 1.2 (x is the coarse direction); if it means kept modes, that is the 144x144x72 row. Remeshing loss on
+96x96x48 at Re_z 1000 (S t 10 to 32): at most 9e-6 S k per component (limit of the plan 0.002).
+
+## Not done
+
+Check 5; the Brethouwer check of the split (limits to be committed first); no run at R = -1 beyond linear theory and the
+line-mode test; a resume check on a long run (the test covers 60 steps with remeshing, state and samples bit-identical).
+
