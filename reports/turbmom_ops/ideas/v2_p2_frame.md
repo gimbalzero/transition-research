@@ -218,7 +218,7 @@ I had withdrawn the sliding-cylinder flow as a test of slope against geometry. F
 
 [Fit](../b1d/screens/p2_fit_output.txt), [constants](../b1d/screens/p2_constants.json) committed at 5fb7b609, then [the lines](../b1d/screens/p2_lines_output.txt), run once. All numbers settled between 200 and 400 cells, and a tenfold start gives the same solution.
 
-**Fit.** A1 wasn't determined (smallest singular value under 1% of the largest; in the three-constant fit it had run to where friction no longer depends on it), so by the rule it was held at 0.065. σ_ε = 1.625, C_L = 0.0977. A first start of the
+**Fit.** A1 wasn't determined (the smallest singular value was printed as 0, against a largest of 54; probably A1 had gone to its lower bound of zero, which the runner doesn't print, so not confirmed), so by the rule it was held at 0.065. σ_ε = 1.625, C_L = 0.0977. A first start of the
 fit had stopped at a stalled iteration before giving a number; the fallback solver was committed at 9ab6439a.
 
 | Line | Limit | Fitted set | | Published set | |
