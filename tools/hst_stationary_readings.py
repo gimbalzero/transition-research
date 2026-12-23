@@ -1,13 +1,16 @@
 """The readings of reports/turbmom_ops/b1d/v2_hst_plan.md (sections 4, 7, 8), from the sealed samples of tools/hst_dns_run.py.
 
-    python tools/hst_stationary_readings.py states   CONFIG.json     every state's checks, the grid and the box test: no mean is printed
+    python tools/hst_stationary_readings.py states   CONFIG.json     every state's checks; no mean is printed. (The grid test and the box test
+                                                                     run inside reading1; a miss of the grid test shows there as "open")
     python tools/hst_stationary_readings.py reading1 CONFIG.json     b_33 and |b|; writes CONFIG.json.reading1.txt
-    python tools/hst_stationary_readings.py reading2 CONFIG.json     the split; refuses until reading1's file is committed
+    python tools/hst_stationary_readings.py reading2 CONFIG.json     the split; refuses unless reading1's file is committed, on the
+                                                                     remote branch, and equal to reading 1 computed again
 
 CONFIG: {"A1": {"R": 0, "grid": [..], "box": [..], "re_z": 1000, "discard": 100, "files": ["a.sealed.csv", ..]}, "A2": .., "E": .., "A1c": .., "Ec": ..}
 Several files are pieces of one run with different seeds; the discard is taken from each.  All ratios are ratios of means.  S = 1.
 The series of a ratio is its linearised deviation (sum over the raw terms of derivative x deviation from the mean): its mean's error is the ratio's error."""
 import csv
+import hashlib
 import json
 import subprocess
 import sys
@@ -170,8 +173,38 @@ def checks(name, e, s, loss):
     return all(ok.values())
 
 
+def fingerprint(config, cfg):
+    """hashes of the configuration, this script, the rules it imports and every sample file"""
+    sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    names = [Path(config), Path(__file__), Path(rules.__file__)] + [Path(f) for n in ("A1", "A2", "E", "A1c", "Ec") for f in cfg[n]["files"]]
+    return "".join(f"sha256 {sha(p)}  {p.name}\n" for p in names)
+
+
+def first_reading(st, r, nu, marks):
+    return f"reading 1: {r[0]}\n" + "".join(f"{n}: b_33 {-s.q[0]-s.q[1]:+.4f}, |b| {rules.size(s.q[:3]):.4f}\n" for n, s in st.items()) + f"blocks - 1: {nu}\n" + marks
+
+
+def published(path):
+    """the bytes of the file on the remote-tracking branch, after a fetch; None if it isn't there"""
+    git = lambda *a: subprocess.run(["git", *a], cwd=path.resolve().parent, capture_output=True)
+    up = git("rev-parse", "--abbrev-ref", "@{upstream}")
+    if up.returncode:
+        return None
+    name = up.stdout.decode().strip()
+    if git("fetch", "-q", *name.split("/", 1)).returncode:
+        return None
+    got = git("show", f"{name}:./{path.name}")
+    return None if got.returncode else got.stdout
+
+
 def main(what, config):
     cfg = json.loads(Path(config).read_text())
+    first = Path(f"{config}.reading1.txt")
+    remote = None
+    if what == "reading2":
+        remote = published(first)
+        if remote is None or not first.exists() or first.read_bytes() != remote:
+            sys.exit("reading 1 isn't on the remote branch as it is here: the split stays closed")
     st, met = {}, True
     for name in ("A1", "A2", "E", "A1c", "Ec"):
         pieces, loss = load(cfg[name])
@@ -179,20 +212,18 @@ def main(what, config):
         met &= checks(name, cfg[name], st[name], loss)
     if not met:
         return print("a state isn't met: nothing is read")
-    nu = min(s.blocks for s in st.values()) - 1
     if what == "states":
         return print("all states met")
+    nu = min(s.blocks for s in st.values()) - 1
     r, notes = readings(st)
-    first = Path(f"{config}.reading1.txt")
+    text = first_reading(st, r, nu, fingerprint(config, cfg))
     if what == "reading1":
-        b33 = {n: -s.q[0] - s.q[1] for n, s in st.items()}
-        text = f"reading 1: {r[0]}\n" + "\n".join(f"{n}: b_33 {b33[n]:+.4f}, |b| {rules.size(s.q[:3]):.4f}" for n, s in st.items()) + f"\nblocks - 1: {nu}\n"
+        if first.exists() and first.read_text() != text:
+            sys.exit(f"{first.name} exists and differs: not overwritten")
         first.write_text(text)
         return print(text, end="")
-    done = subprocess.run(["git", "status", "--porcelain", "--ignored", "--", first.name], cwd=first.resolve().parent, capture_output=True, text=True)
-    known = subprocess.run(["git", "ls-files", "--error-unmatch", first.name], cwd=first.resolve().parent, capture_output=True)
-    if not first.exists() or known.returncode or done.stdout.strip():
-        sys.exit("reading 1 isn't committed: the split stays closed")
+    if text.encode() != remote:
+        sys.exit("reading 1 computed again differs from the committed file: the split stays closed")
     print(f"rapid part: {r[1]}\nL: {r[2]}\noutcome (section 7): {outcome(r)}\n" + "\n".join(notes))
     for n, s in st.items():
         print(f"{n}: b11 b22 b12, rapid 11-22 33 12, L 11-22 33 12, eps/(S k): " + " ".join(f"{v:+.4f}" for v in s.q))
