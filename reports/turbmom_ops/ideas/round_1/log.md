@@ -1,0 +1,23 @@
+# Idea round 1: running log (procedure, slips, exposures, counts)
+
+**Set-up.** Ten sources, five on each of the two current models: first model for granular, discs and stars, measurements, invented method, stage magic; second model for plasma, polymers and active
+matter, assumption breaker, invented from nothing, gaits with volcanology. Reports are stored word for word; the second pass is appended below a line.
+
+## Procedure findings
+1. Seeders finish in about two minutes, with papers read through page summaries and steps marked "from memory". The first six were sent back once with the questions they had left open. Results of the second pass: withdrawn or
+   corrected claims in at least five of the six reports.
+2. **Seeders do see the project instructions.** Asked after handing in, one said: the instructions file and the lists of agents and skills were in its context from the start. What leaked: the goal, the benchmark's
+   existence, the names of the standard models, the 1-D-first order, the research rules, the names of files with results. It saw nothing on our rule, its earlier attempts, its failures or its test flows, and says it used none of it knowingly.
+
+## Slips
+- *Data pack:* two of the three boundary-layer tables pasted to the measurements seeder stopped at y+ 100. The missing rows were sent with its second-pass questions; its first report was written without them.
+- *Order:* the first five seeders started some minutes before the measurements seeder, which had to wait for its pack.
+
+## Exposures
+- The assumption breaker read published papers on the rotating channel, the annulus and a channel with one rough wall, and quotes numbers from them. Those are families with scored rows. Nothing of ours was seen. Told in its second pass
+  not to lean on spinning or curved channels.
+- No channel profile is in the data pack: each committed set is a scored row or lies within 2% of one (`datapack_guard.txt`). Coordinator's ruling, 2026-12-23: growers and examiners may read measured *smooth plane channel*
+  profiles as a declared calibration flow, a priori only, no friction target compared, each reading counted and named.
+
+## Counts for the register
+- Data pack: 0 solves, 0 forms. 12 pipe conditions and 3 boundary layers read, all calibration flows.
