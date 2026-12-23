@@ -154,10 +154,18 @@ def c3(guard, n=800):
         print(f"   k_s+ {kp:g}: delta+ {dp:.2f}, Delta U+ less the input at d+ 30, 100, 300: {np.round(miss, 4)}  {'held' if np.abs(miss).max() <= 0.02 else 'MISSED'}")
 
 
+def near_wall_set(ll):
+    """the near-wall constants of the solver under test, in the names of the log-layer algebra, which knows no C1*, C2 or C3*"""
+    inner = {name: float(v[0]) for name, v in M.COEF.items()}
+    if any(inner[name] for name in ("c1s", "c2", "c3s")):
+        raise SystemExit("the log-layer algebra doesn't hold C1*, C2 or C3*: extend it before this check is used")
+    return dict(ll.LRR, alpha=inner["al"], beta=inner["be"], sigma=inner["sig"], C1=inner["c1"], C3=inner["c3"], C4=inner["c4"], C5=inner["c5"], D=inner["d"])
+
+
 def log_law(s, q, ut, nu):
     """kappa from the constants (constant stress, P = eps); B0 as the limit of U0 - ln(y)/kappa, whose approach is ln(y)/y (D91 section 5): read by extrapolation"""
     import turbmom_v2_inner_length_log as ll
-    kappa = 1 / ll.base(ll.LRR)[4]
+    kappa = 1 / ll.base(near_wall_set(ll))[4]
     y = np.geomspace(150, 0.15 * ut / nu, 40)
     U = np.array([at(s, q, v * nu / ut)[0] for v in y]) / ut
     basis = np.stack([np.ones_like(y), np.log(y) / y, 1 / y], axis=1)

@@ -17064,6 +17064,27 @@ Smooth layer of the law: Φ₀(y⁺) = (U₀⁺, R₀⁺, ω₀⁺), its solutio
   y₀ is the plane of zero stress, y_max that of the largest velocity, y from the rough wall. In every eddy-viscosity law, version 1 included, the two coincide. Measurements say they don't (Meyer 1979, by his text).
 - **D91.6 Fully rough friction.** At the same Re_τ: √(8/λ) of the rough pipe = that of the smooth pipe − ln(k_s⁺)/κ − B₀ + 8.5 − (loss of order δ/R).
 
+### 5a. Where the pressure constants enter
+**The form doesn't depend on their values, nor on the shape of the pressure term,** as long as that term is local in y and sees U only through its gradient. It uses the law's own smooth layer, whatever that is.
+
+| Part | Depends on the pressure term? |
+|---|---|
+| E91.1 to E91.4, E91.6, the form D91.1 to D91.3 | **no.** Needed only: a smooth constant-stress solution that is turbulent and has a log layer |
+| E91.5: δ = k_s e^(−κB_s), ω = u_τ/(C_μ k₀⁺ κ δ) | the relations don't; the numbers do, through κ, k₀⁺ and the three normal stresses. Those printed are for the published near-wall set |
+| A137, A138 | statement no; how good it is, yes: the set decides the smooth layer's stresses |
+| the table for B_s | only through κ |
+| D91.5, distance between the planes | **yes, in one number:** the rate at which shear stress decays without a mean gradient, C1 C_μ ω here. Every rapid term drops out, and so does C1\*, which multiplies production. A quadratic slow term changes C1 to C1 + C2 a₃₃ (a₃₃ the spanwise anisotropy) |
+| D91.6 | only through κ, B₀ and the smooth pipe |
+| P91a, sign | no, if the decay rate is positive, as it must be. It rests on K′ |
+| P91a, size | **yes,** as 1/C1. The printed range used 1.8; it is worked out again from the frozen set |
+
+**If the term changes form:**
+- *Still local* (quadratic, cubic, or with the wall distance): nothing in the form changes. The distance counts from the zero plane.
+- *With one more transported or elliptic unknown* (a blending variable, a structure tensor): E91.2 needs its value at δ too, again from the smooth layer. Same construction, one more wall value.
+- *Not local* (an integral over the layer): E91.2 fails and the form must be derived again.
+
+The check script takes κ from the constants of the solver under test. It refuses a set with terms its log-layer algebra doesn't hold (C1\*, C2, C3\* near the wall), so with such a set that part must be extended first.
+
 ### 6. Predictions
 **P91a, blind, could fail.** Channel with one fully rough and one smooth wall, k_s/h 0.02 and 0.04 (h the half gap), h√(Gh)/ν = 5000:
 
