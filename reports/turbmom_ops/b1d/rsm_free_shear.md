@@ -74,3 +74,12 @@ Says nothing about a row. 100-cell procedure, then 200 to 3200 cells, both start
 
 omega and the normal stresses stay positive; node residuals 2e-10 or less. So the march does the cold starts except one
 (round jet, weaker start), and the open problem is the wakes' (and the mixing layer's) grid convergence.
+
+## Closing status: not run, not verified
+
+The time for this work ended with the publication of the wall rows. Free shear rows stay "not run: not verified" for this
+column. Found: the manufactured failures were the damped iteration; a march on the transport equations does the cold
+starts (except the round jet's first start, altered model); the jets' grids settle, the wakes' and the mixing layer's
+converge at order 0.4 to 0.5. **The one test asked for, whether clustering the cells at the solution's front (or making
+the front's position an unknown) restores regular second-order convergence, was not carried out**: the layer code assumes
+uniform cells and was not rewritten. The front explanation is therefore a hypothesis.
