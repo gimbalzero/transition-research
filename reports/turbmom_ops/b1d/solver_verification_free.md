@@ -233,10 +233,7 @@ model: exact solution within 0.01 %, manufactured solution with observed order, 
   levels 3 and 4, not at other parameters. No manufactured set exists at r = 0.6. Two-start uniqueness at r = 0.05 to
   0.55 rests on the first code. At r = 0.85 the two codes disagree on the state (1a). Judge condition D asks for r on
   both sides of each scored row: for k-omega at r = 0.6 that is 0.55 (start 1) and 0.75.
-- **Logs not yet redone with the final solver file:** round-wake sweep (running). The old file in
-  `validation/` are from earlier solver files.
-- **Replays without cache not yet done:** the final `spec` and `compare` logs (the replays on two processors covered the
-  S-A and SST versions before k-omega was added), `mms2`, `mmsfine`, and the three logs above.
+- **Replays:** done, section 12.
 - **Waits on the final wall commit:** merging it (free-shear files kept, its `b1d.py`); checking that the seven constants
   read from `b1d.py` are unchanged (if so the free-shear log tags and caches stay valid); the free-shear tests and
   `check_repo.py` on the merged tree; the replays above, run on the merged commit.
@@ -407,4 +404,12 @@ of the plane-jet k-omega case that had crashed agree exactly with each other. Co
 - **compare:** every solve afresh, the pool stopped before round-wake k-omega, lines compared one by one: **140 of 140
   identical** (139 from the pool, and the lost case run alone), the header's solver tag the same. The four round-wake
   k-omega lines were run on a second machine of the same class: identical. **So compare: 144 of 144 identical.**
+- **round-wake sweep:** the old log came from an earlier solver file (`96f4a62e...`; header without a tag). Remade from
+  the current one: **statuses 24 of 24 the same, 19 lines identical, 5 reason texts** (k-omega, first code, m = 0.25, 0.5,
+  0.75, 0.9, 1). The new text was added in `2ffc6a8b`: after a failed check the run starts again from level 0 on a finer
+  grid and the message gives the **last** failure. The solver also changed numerically in between (`7cef3b20`, the
+  stricter acceptance test); on the first grid alone the current solver gives each old reason, so the five lines differ
+  by what comes after it. No other log came from an old solver file. The new log was **assembled** from one process per
+  case on two machines of the same class (`--case`; m = 0.75 from the second machine's reported lines), not written by
+  one run of the plain command and not replayed by it.
 

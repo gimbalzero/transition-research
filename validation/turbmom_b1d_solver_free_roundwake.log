@@ -1,16 +1,16 @@
-wakes, sweep of the geometry index m (0 plane, 1 round), first start; SST as the control
+wakes, sweep of the geometry index m (0 plane, 1 round), first start; SST as the control [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667; src/turbmom/b1d_second_free.py sha256:0a9c84c5837c78bf39416e21830d4e148dd21b3e208ec3413426ccaccade7271]
 first code: its cell integrals are exact for m = 0 and 1 only; its lines at other m are not probe results
 kw  m = 0    first  turbulent
 kw  m = 0    second turbulent (converged)
-kw  m = 0.25 first  unconverged (ambient level 1 did not converge)
+kw  m = 0.25 first  unconverged (no grid up to 25600 passes its check solves; last: level 0 did not converge)
 kw  m = 0.25 second turbulent (converged)
-kw  m = 0.5  first  unconverged (level 0 did not converge)
+kw  m = 0.5  first  unconverged (no grid up to 25600 passes its check solves; last: level 0 did not converge)
 kw  m = 0.5  second turbulent (converged)
-kw  m = 0.75 first  unconverged (level 0 did not converge)
+kw  m = 0.75 first  unconverged (no grid up to 25600 passes its check solves; last: level 0 did not converge)
 kw  m = 0.75 second unconverged (level-0 domain iteration: maxit)
-kw  m = 0.9  first  unconverged (level 0 did not converge)
+kw  m = 0.9  first  unconverged (no grid up to 25600 passes its check solves; last: level 0 did not converge)
 kw  m = 0.9  second unconverged (level-0 domain iteration: maxit)
-kw  m = 1    first  unconverged (level 0 did not converge)
+kw  m = 1    first  unconverged (no grid up to 25600 passes its check solves; last: level 0 did not converge)
 kw  m = 1    second unconverged (level-0 domain iteration: maxit)
 sst m = 0    first  turbulent
 sst m = 0    second turbulent (converged)
