@@ -18,27 +18,40 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 import numpy as np  # noqa: E402
 
 from turbmom import pg_shear, pg_wall  # noqa: E402
-from turbmom.pg_core import Candidate  # noqa: E402
+from turbmom.pg_core import NOT_HERE, Candidate, Row  # noqa: E402
 
 COUNT_FILE = ROOT / "proving_ground_count.txt"
 TITLE = dict(EXACT="EXACT (limits every law must meet)", CALIBRATION="CALIBRATION flows (no scored row, no twin of one)",
              HINT="HINT, never a pass: may kill a form, never sets a constant")
 
 
-def run(path):
+def run(path, row_profiles=False):
     """(candidate, rows, flows tried, guard log)"""
     cand = Candidate(path)
     rows, flows, log = [], [], []
     with np.errstate(all="ignore"):
+        shear = cand.has_shear
+        if shear:
+            try:
+                pg_shear.Model(cand).start(pg_shear.ISO, 0.25)
+            except pg_shear.NotTestable as e:
+                shear = False
+                rows.append(Row("EXACT", "homogeneous part", NOT_HERE, str(e)))
+            except Exception:                                   # the checks below say what broke
+                pass
+        if cand.transport:
+            rows.append(Row("EXACT", "wall part", NOT_HERE, f"a wall law that carries {cand.transport}: only algebraic laws are run so far"))
         if cand.has_wall:
             rows += pg_wall.exact(cand)
-        if cand.has_shear:
+        if shear:
             rows += pg_shear.exact(cand)
         if cand.has_wall:
-            got, _ = pg_wall.calibration(cand, log.append)
+            got, n = pg_wall.calibration(cand, log.append, row_profiles)
             rows += got
-            flows += ["channel 5186", "pipe x4", "boundary layer x3"]
-        if cand.has_shear:
+            flows += ["channel 5186", "pipe x4", "boundary layer x3", f"Superpipe x{n - 8 - (4 if row_profiles else 0)}"]
+            if row_profiles:
+                flows += ["channel ROW PROFILES x4"]
+        if shear:
             got, _ = pg_shear.calibration(cand)
             rows += got
             flows += ["homogeneous shear", "decay"]
@@ -69,7 +82,7 @@ def report(cand, rows, flows, proves=True):
         if proves and r.proves:
             out.append(f"  {'':<52} {'':<15} {r.proves}")
     if not cand.has_wall:
-        out += ["", "Not tried: every wall flow and the wall limits (no wall())."]
+        out += ["", "Not tried: every wall flow and the wall limits (" + ("see above" if cand.transport else "no wall()") + ")."]
     if not cand.has_shear:
         out += ["", "Not tried: homogeneous shear, decay and the rotation hint (no shear_rate())."]
     out += ["", register_line(cand, flows)]
@@ -80,11 +93,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("candidate")
     ap.add_argument("--short", action="store_true", help="leave out the line under each exact check that says what it proves and what not")
+    ap.add_argument("--row-profiles", action="store_true", help="also read, a priori, channel profiles at scored rows' Reynolds numbers")
     ap.add_argument("--guard", action="store_true", help="print the row guard's line for every wall solve")
     ap.add_argument("--count-file", default=str(COUNT_FILE))
     ap.add_argument("--no-count", action="store_true", help="do not append the register line to the count file")
     args = ap.parse_args(argv)
-    cand, rows, flows, log = run(args.candidate)
+    cand, rows, flows, log = run(args.candidate, args.row_profiles)
     print(report(cand, rows, flows, not args.short))
     if args.guard:
         print("\n".join([""] + log))

@@ -4,8 +4,13 @@ A candidate is a Python file with NAME, CONSTANTS = {name: (value, "where it was
 
   wall(q, c)                      algebraic wall-layer law; returns {"nu_t": value} or {"l": length}
       q: y (wall distance), delta (half height, radius or delta99), nu, U (mean velocity), U_wall, dUdy, tau (total shear
-         stress over density, signed), tau_wall (signed), geometry ("channel", "pipe", "bl").  Floats, any units.
+         stress over density, signed), tau_wall (signed), geometry ("channel", "pipe", "bl"), Omega (frame rotation rate
+         about the span), R_inner and R_outer (wall radii; inf for a flat wall), swirl_shear (r d(V/r)/dr).  Any units.
       c: {name: value} from CONSTANTS.  l means nu_t = l^2 |dUdy|.
+      Local law (default): floats at one point.  With PROFILE = True in the file, the law is non-local: y, U, dUdy, tau and
+      swirl_shear are arrays from the wall (y = 0) to delta, and it returns an array (integrals across the layer, eddies
+      longer than the layer).
+  TRANSPORT = "what is carried"   instead of wall(): a wall law with transport equations of its own, not testable here yet
 
   shear_start(R, eps, c)          state of a homogeneous turbulence with stresses R (3x3) and dissipation eps
   shear_rate(G, Om, state, c)     time derivative of the state.  G[i, j] = dU_i/dx_j in the frame used, Om the frame rotation
@@ -21,6 +26,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 MET, MISSED, NA, CANT, SHOWN = "met", "MISSED", "not applicable", "cannot tell", "reported"
+NOT_HERE = "not testable here"
 
 
 @dataclass
@@ -53,9 +59,11 @@ class Candidate:
         self.shear_start = getattr(mod, "shear_start", None)
         self.shear_rate = getattr(mod, "shear_rate", None)
         self.shear_stress = getattr(mod, "shear_stress", None)
-        self.has_wall = self.wall is not None
+        self.transport = getattr(mod, "TRANSPORT", None)
+        self.profile = bool(getattr(mod, "PROFILE", False))
+        self.has_wall = self.wall is not None and not self.transport
         self.has_shear = self.shear_rate is not None
         if self.has_shear and self.shear_start is None:
             raise ValueError(f"{self.path}: shear_rate needs shear_start")
-        if not (self.has_wall or self.has_shear):
+        if not (self.has_wall or self.has_shear or self.transport):
             raise ValueError(f"{self.path}: neither wall() nor shear_rate()")

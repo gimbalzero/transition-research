@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 import proving_ground as PG  # noqa: E402
 from turbmom import pg_pressure_strain, pg_shear, pg_wall, principle, rans1d  # noqa: E402
-from turbmom.pg_core import CANT, MET, MISSED, Candidate  # noqa: E402
+from turbmom.pg_core import CANT, MET, MISSED, NOT_HERE, Candidate  # noqa: E402
 
 EX = ROOT / "tools/proving_ground_examples"
 
@@ -55,7 +55,7 @@ def test_version_1_on_the_calibration_profiles():
     lines = []
     rows, tried = pg_wall.calibration(cand, lines.append)
     got = {r.check: r for r in rows}
-    assert tried == 8
+    assert tried == 8 + 12
     assert got["channel Re_tau 5186 (Lee & Moser): C_f, solved"].verdict == MET
     assert all(r.verdict != CANT for r in rows), [r for r in rows if r.verdict == CANT]
     assert any("declared twins met: none" in ln for ln in lines) and not any("STOPPED" in ln for ln in lines)
@@ -77,6 +77,7 @@ def test_a_flow_on_a_scored_row_is_withheld(monkeypatch):
     fake = dict(name="made up", kind="channel", Re_tau=546.73907, y=y, U=y * 0 + 1, S=y * 0 + 0.1, muv=y * 0, tau=1 - y / y[-1],
                 Ub=1.0, Re_b=1.0, second=None)
     monkeypatch.setattr(pg_wall, "flows", lambda: [fake])
+    monkeypatch.setattr(pg_wall, "superpipe", lambda: [dict(Re_b=1e6, Re_tau=2e4, lam=0.0118)])
     rows, _ = pg_wall.calibration(Candidate(EX / "mixing_length.py"), lambda *_: None)
     got = {r.check: r for r in rows}["made up: C_f, solved"]
     assert got.verdict == CANT and "withheld" in got.detail and "C_f " not in got.detail
@@ -112,4 +113,69 @@ def test_count_file_and_register_line(tmp_path, capsys):
     PG.main([str(EX / "bad_dimension.py"), "--count-file", str(out)])
     PG.main([str(EX / "bad_dimension.py"), "--count-file", str(out), "--no-count"])
     lines = out.read_text().splitlines()
-    assert len(lines) == 1 and lines[0].endswith("M = 8") and lines[0] in capsys.readouterr().out
+    assert len(lines) == 1 and lines[0].endswith("M = 20") and lines[0] in capsys.readouterr().out
+
+
+def test_superpipe_surveys_are_the_twelve_clear_ones():
+    re_d = [s["Re_b"] for s in pg_wall.superpipe()]
+    assert len(re_d) == 12
+    assert not {74345.0, 233970.0, 536930.0, 1346200.0, 4462200.0, 10314000.0} & set(re_d)
+
+
+def test_row_profiles_are_off_unless_asked_for():
+    cand = Candidate(EX / "mixing_length.py")
+    off, n = pg_wall.calibration(cand, lambda *_: None)
+    on, m = pg_wall.calibration(cand, lambda *_: None, True)
+    assert m == n + 4 and not any("ROW PROFILE" in r.check for r in off)
+    said = [r for r in on if r.check == "ROW PROFILES were read"][0].detail
+    assert set(said.split(": ")[1].split(", ")) == {"channel row 0", "channel row 1", "channel row 3", "open_channel row 17",
+                                                   "open_channel row 18", "open_channel row 19", "open_channel row 20"}
+    assert not any("C_f" in r.detail for r in on if "ROW PROFILE" in r.check)
+
+
+def test_a_non_local_law_gives_the_local_answer_when_it_is_local(tmp_path):
+    prof = tmp_path / "profile_mixing.py"
+    prof.write_text((EX / "mixing_length.py").read_text() + "\nPROFILE = True\n")
+    one, two = Candidate(EX / "mixing_length.py"), Candidate(prof)
+    got = [{r.check: r.verdict for r in pg_wall.exact(c)} for c in (one, two)]
+    assert got[0] == got[1]
+    fl = pg_wall.flows()[0]
+    a, b = (pg_wall.velocity(c, fl["Re_tau"], lambda v: 1 - v / fl["Re_tau"], "channel", 240)[1][-1] for c in (one, two))
+    assert a == pytest.approx(b, rel=1e-6)
+    assert pg_wall.a_priori(one, fl) == pytest.approx(pg_wall.a_priori(two, fl), rel=1e-9)
+
+
+def test_a_law_that_looks_across_the_layer_runs(tmp_path):
+    f = tmp_path / "supply.py"
+    f.write_text("import numpy as np\nNAME = 'made up: stress share from the whole layer'\nCONSTANTS = {'a': (0.07, 'made up')}\n"
+                 "PROFILE = True\n\ndef wall(q, c):\n    y, tau = q['y'], np.abs(q['tau'])\n"
+                 "    mean = np.trapezoid(tau, y) / y[-1]\n    u = np.sqrt(abs(q['tau_wall']))\n"
+                 "    return {'nu_t': c['a'] * np.sqrt(mean) * q['delta'] * (y * u / q['nu'])**3 / ((y * u / q['nu'])**3 + 3000)}\n")
+    cand = Candidate(f)
+    got = {r.check: r for r in pg_wall.exact(cand)}
+    assert got["wall: dimensions"].verdict == MET and got["wall: order at the wall"].verdict == MET
+    fl = pg_wall.flows()[0]
+    assert np.isfinite(pg_wall.velocity(cand, fl["Re_tau"], lambda v: 1 - v / fl["Re_tau"], "channel", 120)[1]).all()
+
+
+def test_what_cannot_be_run_is_not_failed(tmp_path):
+    wall = tmp_path / "two_equation.py"
+    wall.write_text("NAME = 'k-omega in a wall layer'\nCONSTANTS = {}\nTRANSPORT = 'k and omega'\n")
+    vec = tmp_path / "vector.py"
+    vec.write_text("import numpy as np\nNAME = 'carries a vector'\nCONSTANTS = {}\n"
+                   "def shear_start(R, eps, c):\n    return {'p': np.zeros(3), 'eps': eps}\n"
+                   "def shear_rate(G, Om, s, c):\n    return dict(s)\n")
+    for path in (wall, vec):
+        _, rows, flows, _ = PG.run(path)
+        assert [r.verdict for r in rows] == [NOT_HERE] and flows == []
+
+
+def test_closed_data_are_never_opened():
+    opened, listening = [], [True]
+    sys.addaudithook(lambda event, args: opened.append(str(args[0])) if listening and event == "open" else None)
+    for name in ("mixing_length", "ssg"):
+        PG.run(EX / f"{name}.py")
+    listening.clear()
+    assert any("homogeneous_shear_rogers_moin1987" in p for p in opened)          # the hook does see the data being read
+    closed = ("homogeneous_shear_stationary", "channel_injection_suction", "scores", "vault", "run3", "channel_dns_lm2015", "bands")
+    assert not [p for p in opened if p.endswith((".csv", ".json", ".dat", ".txt", ".prof", ".DAT", ".md")) and any(c in p for c in closed)]

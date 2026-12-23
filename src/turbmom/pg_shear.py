@@ -9,13 +9,17 @@ from pathlib import Path
 
 import numpy as np
 
-from .pg_core import CANT, MET, MISSED, NA, SHOWN, Row
+from .pg_core import CANT, MET, MISSED, NA, NOT_HERE, SHOWN, Row
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 I3 = np.eye(3)
 SHEAR = np.zeros((3, 3))
 SHEAR[0, 1] = 1.0
 ISO = 2 / 3 * I3
+
+
+class NotTestable(RuntimeError):
+    """the law carries something this tool cannot turn or march"""
 
 
 def frame(R, S=1.0):
@@ -32,7 +36,11 @@ class Model:
         self.c, self._start, self._rate, self._stress = cand.c, cand.shear_start, cand.shear_rate, cand.shear_stress
 
     def start(self, R, eps):
-        return {k: np.array(v, float) if np.ndim(v) else float(v) for k, v in self._start(np.array(R, float), float(eps), self.c).items()}
+        s = self._start(np.array(R, float), float(eps), self.c)
+        odd = [k for k, v in s.items() if np.shape(v) not in ((), (3, 3))]
+        if odd:
+            raise NotTestable(f"carried quantity {', '.join(odd)} is neither a scalar nor a 3x3 tensor")
+        return {k: np.array(v, float) if np.ndim(v) else float(v) for k, v in s.items()}
 
     def rate(self, G, Om, s):
         out = self._rate(G, Om, s, self.c)
