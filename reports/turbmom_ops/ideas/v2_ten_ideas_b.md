@@ -1,14 +1,14 @@
 # Ten more foundations for version 2: ideas 11 to 20
 
-**Status:** finished 2026-12-23, paper only, not judged. Continues [ideas 1 to 10](v2_ten_ideas.md), none of which survived. Sections 1 and 2 are unchanged since c969c86f.
+**Status:** finished 2026-12-23, paper only, not judged. **Corrected the same day** to the [ruling](../judge/v2_ten_ideas.md) on the first ten, which came after this page was written (section 7). Continues [ideas 1 to 10](v2_ten_ideas.md), none of which survived. Sections 1 and 2 are unchanged since c969c86f.
 Algebra: [ten_b_checks.py](v2_ten_scripts/ten_b_checks.py) / [.out](v2_ten_scripts/ten_b_checks.out), [width_repair.py](v2_ten_scripts/width_repair.py) / [.out](v2_ten_scripts/width_repair.out), a few seconds each. No row data read; near-wall lengths of off-row cases went through the row guard (section 6).
 
 ## 0. Answer
 
 1. **None of the ten survives.** There is nothing for a judge as a version.
 2. **Closest: 11, the local law averaged over slow motions.** It gives a finite viscosity at zero stress with no transport equation. But the pipe asks for about twice the slow motion that the channel does.
-3. **The most useful outcome is a limit, from 18.** For eddies long in the stream direction and born isotropic, *no* distribution of lives gives a response to weak curvature above β = 1.07 once plain shear is matched, as long as lives follow the eddies' turnover. The ledger has 7 to 10. Ideas 7, 14 and 18 all stop there.
-4. **That corrects my first page.** I had read the common fault as "only one strength". A second strength alone doesn't mend it: 14 and 18 carry one, treat rotation exactly, and are still too weak.
+3. **The most useful outcome is a limit, from 18.** For *infinitely* long eddies, born isotropic across the stream, *no* distribution of lives gives a response to weak curvature above β = 1.07 once plain shear is matched, as long as lives follow the eddies' turnover. β is for the length and local. Local stress models give 2.3 to 4.0 (judge); convex walls 7 to 10 (ledger 69, a whole flow's response, so not like for like).
+4. **My first page's common reason was wrong.** I had blamed "only one strength". 14 and 18 carry a second one, treat rotation exactly, and are still too weak. The judge had already shown by a counterexample that one strength can be enough.
 5. **For the rows without rotation the pipe is the hard test.** 11, 12 and 20 each get something right in the channel and fail on the pipe beside it.
 
 ## 1. The list, fixed before any was worked out
@@ -168,12 +168,12 @@ Files: Results, derivations, ledger, idea pages, prior-art reports, judge report
 
 ## 5. What these deaths have in common
 
-**Rotation and curvature.** Three laws with exact rotation (7, 14, 18) fit plain shear, get the range of R roughly right, and stop at β about 1. The limit in 18 covers every spread of lives that follow the turnover; lives that don't follow it blow up on the unstable side. So for long eddies the strong response to *mild* curvature isn't in the linear part or in memory. It has to come from
+**Rotation and curvature.** Three laws with exact rotation (7, 14, 18) fit plain shear, get the range of R roughly right, and stop at β about 1. The limit in 18 covers every spread of lives that follow the turnover; lives that don't follow it blow up on the unstable side. So for infinitely long eddies a strong response to *mild* curvature isn't in the linear part or in memory. It has to come from
 - eddies that aren't long, where pressure works differently;
 - a return that itself depends on rotation. That part vanishes in plain shear, so the list can't set it;
 - transport and the wall, which none of these has.
 
-*My reading, not a proof.* The first is where stress transport with its pressure term already stands. *Weak point:* 7 to 10 comes from a secondary source for curved walls. At the 2.3 our own fits used, the laws would be a factor 2 short, not 7.
+*My reading, not a proof,* and three cases I chose myself are weak evidence. Against local stress models (β 2.3 to 4.0) the laws are 2 to 4 times short, not 7.
 
 **Rows without rotation.** Pipe beside channel, at equal stress, decides quickly. An idea for supply or low Reynolds number should face it *first*: same stress profile, no new constant possible, data on the calibration list.
 
@@ -193,3 +193,52 @@ Files: Results, derivations, ledger, idea pages, prior-art reports, judge report
 - **The row guard stopped three cases** of idea 20 after their solve, because the bulk Reynolds number that came out lay near a row's: channel at Re_τ 181 (1.9% from an open-channel row), 150 (0.8% from an annulus row) and 138 (1.8% from an open-channel row). They were dropped. No target was read or compared.
 - **Seen besides:** Results 25, 32, 34, 35 and 42 in part, with errors of version 1 on annulus, Couette-Poiseuille and supersonic rows; three inventor pages; a judge's report on unequal walls. No scores file, sealed file, run folder or closed data.
 - **Not checked:** papers named from memory; idea 15's share of the annulus is an estimate, not a solve; 18's limit beyond first order in B. No web search was made for this page, and no prior-art check.
+
+## 7. After the ruling on the first ten
+
+The [judge](../judge/v2_ten_ideas.md) found my rotation filter to be a warning, not a killer: published stress models fail parts of it. So each kill here that used β was checked again. Script: [after_ruling.py](v2_ten_scripts/after_ruling.py) / [.out](v2_ten_scripts/after_ruling.out).
+
+**Which kill lines lean on the filter**
+
+| # | Leans on it? | Without it |
+|---|---|---|
+| 13 | second line only | stands: both constants vanish in plain shear |
+| 14 | β, and the range | **stands,** by the table below |
+| 18 | β and R = -1/2 | **stands,** by the table below |
+| others | no | unchanged |
+
+**A test without β or a wall:** -b_12 over its plain-shear value. Simulation: Brethouwer 2005, two runs per rate, low Reynolds number, unsteady; a strong hint, not proof.
+
+| R | -1 | -1/2 | +1/2 |
+|---|---|---|---|
+| simulated | 0.60 | 2.2 | about 0 |
+| 14 | 0.71 | **1.00 to 1.11** | 0 to 0.72 |
+| 18, best mixture | **1.00** | **1.20** | none |
+
+- 14 gets R = -1 about right and misses the rise at -1/2. 18 must give plain shear's value at -1, exactly, for any spread of lives, because infinitely long eddies with these births are symmetric about R = -1/2.
+
+**The general form of the ideas.** "Infinitely long" belongs to my version, not to the idea.
+- *18 with eddies in all directions:* already closed on record for isotropic births. No spread of lives gets -uv/k above 0.281 (`v2_rival.md`), that is -b_12 above 0.141; plain shear needs 0.146 or more. Other births are open.
+- *14 with shorter eddies:* the invariant itself is lost, since pressure then acts along the stream. That is the end of the idea, not only of the version.
+
+**Idea 11: where the size of the slow motion comes from.** It was read once, from the channel's viscosity near the centre, and used for all flows: a fitted constant, not an input per flow. The pipe's own values (0.40 to 0.57) were read only to show the miss. Read per flow it would be an input, and no rule.
+
+**Idea 12: limits in an annulus.** Asked for before the check; the check was already done, so these come after it. Only algebra, no annulus solved.
+
+| r_i/r_o | Inner wall, `r ln(r/r_i)` over y, mid-gap | Version 1 | Outer wall, `r ln(r_o/r)` over y, mid-gap | Version 1 |
+|---|---|---|---|---|
+| to 1 | 1 | 1 | 1 | 1 |
+| 0.5 | 1.22 | 1.15 | 0.86 | 0.90 |
+| 0.1 | 2.08 | 1.82 | 0.73 | 0.81 |
+| 0.02 | 3.37 | 3.13 | 0.70 | 0.79 |
+| to 0 | grows as ½ ln(r_o/r_i), without bound | grows as (r_o/2r_i)^0.352 | 0.69 | 0.78 |
+
+- Near either wall both forms start as `1 ± (coefficient) y/r_w`: 1/2 here, 0.352 in version 1.
+- *The kill is for the pipe.* The map fails there beyond y/R 0.3. In an annulus the outer layer reaches y/r_o of about 0.5 when the inner cylinder is thin, where the map is as wrong, but only 0.25 at r_i/r_o 0.5, where it still held. So for mildly curved annuli it isn't refuted, and it differs from version 1 by a few percent in length there. One rule for all flows needs the pipe too, so it stays dead as a version.
+- Relatives, no novelty claimed: Rao's law for thin cylinders (from memory), `κ r₀ ln(r/r₀)` and `y (r/r₀)^½` in our novelty audit.
+
+**Row guard on the data read** (parameters, not names). Clear: channel 5186; pipe 360, 550, 1000. **Twins of rows:** channel 1000 (0.35% from an open-channel row) and channel 547 (channel row 1). The second I hadn't named above. Its lengths came from an earlier log and appear only in the script's "550" column for idea 12, not in a verdict. Neither set anything.
+
+**Count:** 12 more (14 and 18: six values, each at rotating shear and plain shear). **New total for the register: 154.**
+
+**Still open for the coordinator:** whether the near-wall lengths of idea 20 with a prescribed stress were within "no solve".
