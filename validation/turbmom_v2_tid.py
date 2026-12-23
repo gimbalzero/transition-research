@@ -167,11 +167,11 @@ class Problem:
         """95% profile interval of each constant, cut at the bounds; widened by sqrt(chi2/dof) where that exceeds 1."""
         c0, p0 = best or self.best()
         lim = c0 + DCHI * max(1., c0 / self.dof)
-        out, self.kept = [], [p0]
+        out, self.kept, self.path = [], [p0], []        # path[i]: the refitted sets met along the interval of constant i
         r = self.white(np.vstack([p0, p0 + 1e-5 * np.eye(len(p0))[:5]]))
         cov = np.linalg.pinv(((r[1:] - r[0]) / 1e-5) @ ((r[1:] - r[0]) / 1e-5).T)
         for i in range(5):
-            ends = []
+            ends, first = [], len(self.kept)
             for sgn, edge in ((-1, LO[i]), (1, HI[i])):
                 if abs(edge - p0[i]) < 1e-4:
                     ends.append(edge)
@@ -195,6 +195,7 @@ class Problem:
                         break
                 ends.append(a)
             out.append(ends)
+            self.path.append([p0] + self.kept[first:])
         return c0, p0, np.array(out)
 
 
@@ -221,6 +222,33 @@ def derived(p, pe=1.56):
         u = max(e * e / 3 + L / 2 * (4 / 15 + g3s * s / 2), 0)
     M = np.sqrt(u)
     return np.array([-1 + (1 - M) / (2 - g5 / 2), -1 + (1 + M) / (2 - g5 / 2), g5 / 4 + .31 * g4 / 4, l(1.), l(1.66)])
+
+
+def shear_stress(p, R, pe):
+    """|b12| of the equilibrium at rotation R and P/eps = pe; 0 where there is none (what_a_rule_needs.md, section 3)."""
+    g1, g1s, g3s, g4, g5 = p[:5]
+    l = max((g1 + g1s * pe + 2 * (pe - 1)) / pe, .05)
+    m, e = (2 - g5 / 2) * (1 + R) - 1, g4 / 2 - 1
+    D, E, u = 2 * m / l, -2 / 3 * e / l, .02
+    for _ in range(200):
+        u = max((4 / 15 + g3s * np.sqrt(D * D / 2 + 1.5 * E * E + 2 * u) / 2 - 2 / l * (m * m - e * e / 3)) / (2 * l), 0)
+    return np.sqrt(u)
+
+
+MEASURES = ("lower end, P/eps 1.56", "upper end, P/eps 1.56", "lower end, P/eps 1", "upper end, P/eps 1", "b12(-1/2)/b12(0), P/eps 1.56", "b12(-1/2)/b12(0), P/eps 1")
+
+
+def rotation(p):
+    """How a set answers to rotation in homogeneous turbulence, by algebra. No rotating data. At one P/eps nothing answers to g1
+    against g1s; the two values of P/eps together do."""
+    a, b = derived(p, 1.56), derived(p, 1.)
+    q = [shear_stress(p, -.5, x) / max(shear_stress(p, 0., x), 1e-6) for x in (1.56, 1.)]
+    return np.array([a[0], a[1], b[0], b[1], *q])
+
+
+def along(pb):
+    """[constant, measure]: largest minus smallest value along each 95% interval, the other constants refitted."""
+    return np.array([np.ptp([rotation(q) for q in path], 0) for path in pb.path])
 
 
 # ---------------------------------------------------------------- real data: only through the gate
@@ -342,6 +370,9 @@ def report(name, pb):
     d = np.array([derived(q) for q in pb.kept])
     for j, n in enumerate(("window, lower end", "window, upper end", "pipe share", "l at P/eps 1", "l at P/eps 1.66")):
         print(f"      {n:18s} {derived(p0)[j]:+.2f}   over the sets kept {d[:,j].min():+.2f} to {d[:,j].max():+.2f}")
+    print("      change of the rotation measures along each interval, others refitted (no verdict yet: limit to be ruled)")
+    for i, a in enumerate(along(pb)):
+        print(f"      {NAMES[i]:4s} " + "  ".join(f"{n} {x:.2f}" for n, x in zip(MEASURES, a)))
     return c0, p0, iv, v
 
 
