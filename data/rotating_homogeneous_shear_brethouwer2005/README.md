@@ -1,6 +1,7 @@
 # Homogeneous shear with spanwise rotation: stresses, slow and rapid pressure-strain (digitised)
 
-**Use: diagnosis only.** Not a benchmark flow; nothing is fitted to it.
+**Use: diagnosis; from 2026-12-23 also, under conditions, a calibration flow.** Not a benchmark flow. Until that date this line read "nothing is fitted to it". SPEC section 9 (second exception) now lets a stress-transport version of our rule
+declare it as a calibration flow, if a judged test shows that the other calibration flows leave a named constant undetermined. Nothing has been fitted to it so far.
 
 Source: Brethouwer, G. (2005). *The effect of rotation on rapidly sheared homogeneous turbulence and passive scalar transport. Linear theory and direct numerical simulation.* J. Fluid Mech. 542, 305-342 (pages from the
 copy's own numbering). Author's free copy: <https://www.mech.kth.se/~geert/papers/jfm542.pdf>, read 2026-12-22. The PDF is copyrighted and not committed; only values read from its figures are here.

@@ -1,5 +1,25 @@
 # Version 2: direction (step 3 of the loop)
 
+**SECOND DECISION, 2026-12-23, 08:00 UTC (coordinator; replaces the direction below, which has no surviving carrier; kept as the record).**
+Read: the [option page](version2_options.md), its [gate](../judge/v2_options_gate.md) and the audits of P2 and D. P1's audit was still running; no point here depends on it. (It came in at 08:05 UTC: [UPHELD WITH LIMITS](../judge/v2_p1_audit.md). The failure stands and reproduces in an independent code; the author's reading of which term broke, and the lesson that scrambling by
+   mean rotation is needed, are refuted: that term makes the contraction worse. Direction-carrying models as a class stay open.)
+
+1. **Version 2 is aimed at a stress-only law with one constant set for every flow, on the published ω frame** (the frame SSG/LRR-ω runs on, for which a verified solver exists). The option page missed this frame. The broken assumption it repairs: version 1's
+   stress is set by the local length alone, so nothing is carried across the layer and rotation doesn't act. *Named honestly:* the equations are published; ours would be one set of constants from declared simple flows, frozen, for all rows.
+2. **The calibration list gets one conditional addition:** homogeneous shear with rotation (SPEC section 9, second exception, the judge's wording). Decided before the test it depends on. Price: the rotation and curvature rows are then a transfer from simple
+   to wall flows, not a prediction from flows without rotation, and no unseen rotation test remains.
+3. **Two tests first, each with its reading committed before a number is seen:**
+   - **F-ω, the frame:** the published SSG/LRR-ω on P2's lines, beside the standard models, none of which was ever run on them. If the ω frame misses line 15a as elliptic blending did, it needs a derived change before anything is fitted.
+   - **T-ID, repaired** as the gate asks (it was NO GO): which constants the list without rotation leaves undetermined, and by how much.
+4. **Not done:** no scrambling term sized on the contraction it failed; no choice of SSG's constants because of screen D; no version from B1 alone, whose rough walls join version 2.
+5. **Stops if** F-ω finds no lawful repair, or no single set fits plain shear and the rotation rates together (D's screen-grade check 3 suggests that it may not). Then the class-limit report is written.
+
+**Counting, to be judged at the gate:** for a law without a surface term an open channel is half a plain channel. So open-channel rows near a plain channel used in the fit are calibration rows, and are never counted as passed "outside the list".
+
+Version 2 so defined still has no form for the six transitional rough rows and none derived for rolls, so **it can't be a full pass.**
+
+---
+
 Decided 2026-12-23 by the coordinator, after the last standard model was scored and [audited](../judge/b1d_rsm_run_audit.md). **A decision and a reading, not a result; not judged.**
 The scores say which physics is missing. No size of an error sets a constant or a form.
 
@@ -45,6 +65,17 @@ then it is called by its published name, and what is ours is one frozen set acro
 - D, checks 3 and 4 (screen-grade, not judged): no fixed set of the published rapid term fits every rotation rate, mostly because of the two decaying cases; the pipe check is undecided.
 - **Point 2 above is weaker than written:** the 95 to 105% is a local reading that was never checked for transport (map, condition 4). The integrated pipe balance still asks for a rapid share near 1.
 - P3 stopped on paper: every form that isn't a local balance is closed, benched or published, and in a uniform shear such a law adds nothing ([page](../ideas/v2_p3_integral.md), not judged). No new rival until P1 and D report.
+
+**Outcomes, 06:40 UTC, both with the judge, not yet usable:**
+- **P2 failed** its lines 14a, 14b and 15a and is closed in this form by its own stop rule (67b9579c, `claude/v2-p2-frame`). The published constants miss 14b and 15a too. So a joined version would need another wall layer.
+  **Audited:** [UPHELD WITH LIMITS](../judge/v2_p2_audit.md). 15a fails for every constant set the judge tried; 14a and 14b depend on the constant that was held (at 0.10 instead of 0.065 both hold, and line 10 misses narrowly).
+  The broken assumption is not identified: the page's explanation is contradicted by simulation data, and where 15a is read the wall blending is almost off, so the wall layer is not shown to be the cause. Elliptic blending and stress models as classes stay open.
+- **P1's stop rule fired** (0e0773fc, `claude/v2-p1-carrier`; author's report, audit running): it fails at zero absolute vorticity (L2), narrowly on HOM14 with one of two starts (L7), and gives six to seven times the measured effect of rotation in a contraction (L8; a third to a half of that miss comes from the ducts that don't rotate). So the direction on this page has no surviving carrier and is open again.
+- **D (screen-grade): the channel half of point 2 does not hold** (a09e14f, `claude/v2-d-rotation-test`). With the outer constant set used at the wall too, most of the published model's deficit in the rotating channel goes, although the pressure then cancels less. The pipe half is undecided.
+  **Audited:** [UPHELD WITH LIMITS](../judge/v2_rotation_response_audit.md). Neither blending nor the cancelled share is the lever: in these flows the published model runs almost wholly on its near-wall constants, and changing the term that multiplies production,
+  or the one that depends on the size of the anisotropy, moves the friction most. The pipe stays undecided; terms quadratic in the stress are untested there. The screen also solved a scored open-channel row under another name (the unrotated channel at Re_b 20000),
+  with the published model and five altered constant sets: **a later law that picks SSG's constants or a mix can't call that row unseen.**
+- P1's reason is therefore down to the rotating pipe (undecided) and the contraction with rotation (condition 8). P1 still makes its one run, since the lines are written and cheap; then the direction is decided again.
 
 Joined, the parts are one derivation: judged, frozen, scored once. Rolls, the six transitional rough rows and free shear have no form in any package. **So version 2 can't be a full pass as things stand;** it is meant to reach the
 27 rotation and curvature rows (P1's own reason may turn out to cover only the 5 pipe rows) without losing the plain ones. My odds: 15% that P1 passes its line, under 2% for a full pass by any version we can name today.

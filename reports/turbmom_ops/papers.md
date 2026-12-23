@@ -1291,3 +1291,14 @@ each is quoted from a compilation that was read.
 | Dewan1996 | Dewan, A. & Arakeri, J. H. (1996). Comparison of four turbulence models for wall-bounded flows affected by transverse curvature. AIAA J. 34(4), 842-844 | 10.2514/3.13148 | prior_art (v2 P2 before); abstract | wanted |
 | Piquet1999 | Piquet, J. & Patel, V. C. (1999). Transverse curvature effects in turbulent boundary layer. Prog. Aerosp. Sci. 35 | 10.1016/S0376-0421(99)00007-X | prior_art (v2 P2 before); snippet | wanted |
 | Chin2014 | Chin, C., Monty, J. P. & Ooi, A. (2014). Reynolds number effects in DNS of pipe flow and comparison with channels and boundary layers. Int. J. Heat Fluid Flow 45, 33-40 | none checked | prior_art (v2 P2 before); snippet | wanted |
+| PetterssonReif1997thesis | Pettersson, B. A. (1997). Near-wall turbulence modelling of rotating and curved shear flows. Thesis, NTNU (Papers IV, V, VI) | https://www.osti.gov/etdeweb/servlets/purl/328151 | prior_art (nonlinear RSM): Papers IV, VI read | open |
+| PetterssonAndersson1997 | Pettersson, B. A. & Andersson, H. I. (1997). Fluid Dyn. Res. 19, 251-276 | 10.1016/S0169-5983(96)00039-1 | prior_art: RLA formula, rotating channel and Couette | open (in thesis) |
+| Pettersson1997TSF | Pettersson, B. A., Andersson, H. I. & Brunvoll, A. S. (1997). 11th Symp. Turbulent Shear Flows | in thesis above | prior_art: rotating pipe FLT, RLA | open (in thesis) |
+| Grundestam2006thesis | Grundestam, O. (2006). PhD thesis, KTH | https://www.mech.kth.se/thesis/2006/phd/phd_2006_olof_grundestam.pdf | prior_art: summary chapters | open |
+| Ristorcelli1996 | Ristorcelli, J. R. (1996). ICASE 96-66 | https://ntrs.nasa.gov/citations/19970004242 | prior_art: first 18 pages | open NTRS |
+| RistorcelliLumleyAbid1995 | J. Fluid Mech. 292, 111-152 | doi? | prior_art: not read | wanted |
+| FuLaunderTselepidakis1987 | UMIST report TFD/87/5 | none | prior_art: via ICASE 89-43 | wanted |
+| JohanssonHallback1994 | J. Fluid Mech. 269, 143-168 | 10.1017/S0022112094001515 | prior_art: snippet | wanted |
+| SjogrenJohansson2000 | Phys. Fluids 12, 1554-1572 | doi? | prior_art: snippet | wanted |
+| Girimaji2000 | J. Fluid Mech. 422, 91-123 | doi? | prior_art: snippet | wanted |
+| CraftLaunder2001 | Craft & Launder, Flow Turbul. Combust. 66 (pages unverified) | doi? | prior_art: snippet | wanted |

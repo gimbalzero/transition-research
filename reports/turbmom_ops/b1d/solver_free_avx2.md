@@ -6,7 +6,6 @@ AVX-512 processor. `tools/verify_logs.py`, comparison unchanged. **Not a full re
 or `compare` (plane jet, round jet, plane wake, mixing r = 0 and 0.6 are left out), and no round wake in `compare`.
 The round-wake sweep is not in the list.
 
-In progress.
 
 | log | result |
 |---|---|
@@ -16,3 +15,9 @@ In progress.
 | offrow, positivity | identical |
 | residual_detail, residual_kw | k-omega measure (1) verdict flips in 4 of 94 accepted solves (1 fail to pass, 3 pass to fail), with node counts and largest values; run and solve statuses the same; class logs committed |
 
+## Off-row cases of spec and compare (case by case, tools/b1d_free_case.py)
+
+spec mixing r = 0.9 (3 blocks) and compare sweep r = 0.05 to 0.85 (96 lines): 99 of 99 done, 99 identical.
+
+**Done.** No run or solve status differs between the classes in any log or case here; the one verdict that changes is
+k-omega measure (1), above. The scored rows' own replay on this class was not run.

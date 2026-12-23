@@ -2,7 +2,7 @@
 
 > **Standing check:** every statement about the rotating pipe is tested with the azimuthal shear A = r d(V/r)/dr in it before it is written.
 
-> **Outcome, 2026-12-23: P1 stops.** L1 and L3 pass; L2, L7 and L8 fail. See [p1_result.md](p1_result.md). The text below is as it stood before the run.
+> **Outcome, 2026-12-23: P1 stops.** L1 and L3 pass; L2, L7 and L8 fail. See [p1_result.md](p1_result.md), corrected after the [audit](../judge/v2_p1_audit.md): the verdicts stand, the broken assumption is not identified. The text below is as it stood before the run.
 
 **Screen-grade. Not evidence for a law.**
 **Status:** derivation and test lines, 2026-12-23. **Judge on 1943ef6f: derivation SOUND WITH LIMITS, gate GO WITH CONDITIONS** (`../judge/v2_p1_carrier.md`); the required changes are in (section 11). **Lines written before any code of this model existed (1943ef6f) and before any comparison.** Sections 5 and 7 completed the same day, still before any run. Homogeneous turbulence only: no wall, no transport, no row.
