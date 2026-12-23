@@ -135,3 +135,55 @@ All three count, even if one is dropped at once.
 - C grows with Reynolds number, from about 4.1 at 547 to 5.2 at 5186, and toward the centre. One number is an approximation.
 - `√(ν_t ε)/k` rises by 15 to 26% from y/h 0.2 to 0.9: `q²` isn't a fixed share of `k`.
 - Reading 2 was partly seen, and I had its size wrong. Reading 1 was not.
+
+---
+# Step 2 (in progress, not judged)
+
+Algebra: [script](../../../validation/turbmom_v2_supply_forms.py), [log](../../../validation/turbmom_v2_supply_forms.log), parts F1 to F4.
+
+## 8. What can fix a length that survives zero stress?
+
+- **The local stress can't** (section 1), **and a wall's own friction can't:** at a stress-free wall it is zero, while the square-root law needs the length to grow from that very wall.
+- **What is left is geometry:** the walls are there whether or not they carry stress.
+- **A length with no constant but κ.** Look from the point in every direction and take the distance s to the wall. The average of `1/s` is how often a straight path meets a wall. Set `l = κ / (4 <1/s>)`; the 4 makes it `κd` at a single flat wall. Then (F1):
+
+      plane gap:   l = κ d₁d₂/(d₁+d₂)          pipe:   l = κ (R² - r²) / (2R E(r/R))        E: complete elliptic integral
+
+- The gap formula **is version 1's own `H(b₋, b₊)`**, which it uses between turbulent edges, now with every wall counted as a bound. In a pipe the length is shorter than in a channel by 15% at 0.1 R and 36% at the axis; version 1 fits that with q (4% at 0.1 R).
+- **It is a choice, not a consequence.** Averaging `1/s` and not another power, and equal weight for all directions, are assumed. Averages of this kind are published (Buleev, from memory; not looked up).
+- *Forces* give one more length, `(ν²/p')^{1/3}`, which acts only near the wall.
+
+## 9. Form (i): carried intensity with the length of section 8
+
+**Against D7, from the equations only.** In a symmetric channel or in Couette flow both lengths are functions of y/h rising from `κy`, so they are the same kind of law. They part where a wall carries no friction:
+
+| | D7 | Form (i) |
+|---|---|---|
+| That wall limits the eddy size | no: it owns nothing, the length stays finite there | yes, like any wall |
+| Velocity power at that wall (F2) | **1.67** | **0.5**, or 0.53 to 0.57 for C above 4.15 |
+| Supply constant | 1 for `k`, assumed | read from the budget |
+| Outer length | integral of the stress, with a chosen blend | geometry, no blend |
+
+So it differs in one exact limit, the one this study is about. Whether that is enough to count is for the coordinator and the judge.
+
+**Three things against it already**
+1. **C is too large for a square-root layer.** Write the layer as `U = (2/K) √(p'y)`. Form (i) gives `K = κ (1 - 1.5Cκ²)^{-1/4}`: 0.91 at C 3.99, and no layer from 4.15 on. Boundary layers near separation give K = 0.45 ± 0.15 (Knopp 2022) and 0.48 ± 0.03 (Townsend 1961, quoted there).
+   K up to 0.6 needs C below 3.3. **The channel's budget and these layers ask for different constants.** *A known answer, not a blind test;* those layers develop along the stream and mostly keep some friction.
+2. **Free shear.** With version 1's edges as bounds, form (i) *is* Result 50 with a larger C. Its table has the plane jet at 0.223 for C 3 and 0.253 for C 10, against 0.181 for version 1 and 0.10 to 0.11 measured. Worse.
+3. **Plane Couette:** no gain possible in the core (section 3).
+
+## 10. Form (ii): dead
+
+`l = κ D d (q²/τ_w)^p`. It keeps the constant-stress limit and is finite in the channel's centre; p would be refitted there, near 0.2. Two exact consequences kill it (F3):
+- **It has no value at a stress-free wall.** If that wall counts through its own stress, `(q²/τ_w)^p` has no limit as `τ_w` goes to zero. If it owns nothing, the velocity power is 1.47 to 1.59, further from 0.5 than version 1's 0.86.
+- **The length jumps between unequal walls.** Version 1's length is zero on both sides of the split. Here it is finite, and the two sides differ by `(T₁/T₂)^(1-p)`: a factor 1.3 to 1.7 at a stress ratio of 2.
+
+*Assumption that broke:* that a wall's friction may scale the eddies far from it. It counts as one of the three.
+
+## 11. Form (iii): Prandtl's extended mixing length
+
+`τ = l² S √(S² + (g l S')²)`, no transport. With version 1's length its viscosity is still zero at zero stress, so it too needs the length of section 8 (F4).
+- Log law kept: `κ² = k₀² √(1 + g²k₀²)`. Stress-free wall: exactly 0.5.
+- **It moves the square-root slope the other way:** steeper than `2/κ`, so K below 0.401, where supply gives K above. The measured K named above lies on supply's side, within its wide range.
+- One new constant, g, readable at the channel's centre.
+- It says nothing about energy: production is zero at zero shear and nothing is said to replace it.
