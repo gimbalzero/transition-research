@@ -141,6 +141,19 @@ W is unproved. Failing it is no refutation and passing it no evidence, so it is 
 *Withdrawn:* that a limit settles y√τ/ν against y⁺ (the choice behind Result 87's 19 points stays open), and that curvature acts in wall units. The limit doesn't select a form; other data, such as boundary layers along thin cylinders, might, but none are held here.
 The line rests; version 1 isn't changed for it.
 
+**Reopened the same evening: a measurement.** Iris found a simulation of flow along a thin cylinder with **no second wall** ([data and limits](../../../data/thin_cylinder_neves1992/README.md), radius 43 and 21 wall units). I read its stress figure. Mixing length against the flat wall's at equal y⁺, in ln, y⁺ 15 to 30:
+
+| Radius | simulation, as read | simulation, corrected | version 1 | of it: stress and radius factor | of it: damping |
+|---|---|---|---|---|---|
+| 43 | −0.12 to −0.16 | −0.08 to +0.04 | −0.22 to −0.36 | −0.10 to −0.19 | −0.12 to −0.17 |
+| 21 | −0.16 to −0.18 | −0.05 to −0.09 | **−0.36 to −0.54** | −0.16 to −0.27 | −0.20 to −0.27 |
+
+- **On a thin cylinder the eddies hardly shrink; version 1 shrinks them by 30 to 40% at the smaller radius.** That is the direction of its known fault there: too short a length gives too little friction.
+- Both parts of version 1 that read the *falling stress* do it. In a channel or pipe the stress falls because momentum is taken out on the way; around a cylinder it falls because the area grows. **The simulation says that the second kind hardly weakens the eddies.** The force through the layer, r τ, falls only slightly there.
+- The far-set strength of the two inventors gives −0.61, and the driving-eddy form −0.58 to −0.77. Both are far outside.
+- *Limits:* one source, from 1992, short averages, read from a plot, two readings 0.1 apart. The flow isn't on the calibration list: **it may refute a form, it may not choose one.** I knew the direction of version 1's fault. Not judged.
+- *Already on record:* using r τ for τ helps the cylinder and gives a pipe twice the channel's effect, more than is measured. So this isn't a repair by itself.
+
 **First ideas** ([Marta](../ideas/wall_layer_marta.md), [Idris](../ideas/wall_layer_idris.md), separately, from the brief alone; not tested). Both arrive at carriers whose strength was set by the stress near y⁺ 51 to 53 and not where they act, which gives an even shortening of the length; and at an average of the shear over a reach for the shape at constant stress.
 Two cautions. The agreement is weak evidence: an even shortening of that size asks for a common factor of about 1 − 26/Re_τ, whatever the picture. And both say themselves that the two parts are one idea and not yet one equation. They resemble the driving-eddy form stopped in S-DAMP-4, so the archive is searched before anything is tested.
 
