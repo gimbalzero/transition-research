@@ -1,5 +1,7 @@
 # The wall layer on a thin convex cylinder: what the equations fix
 
+> **Judged UNSOUND AS WRITTEN, 2026-12-23** ([report](../judge/thin_inner_cylinder.md)): the algebra is right; "exact limit", "settles", "required", "contradicted" and "excludes" are too strong. Read B as conditional. Correction by the author to follow. (Note by Clara.)
+
 **Status:** Felix, 2026-12-23, for Clara ([direction page](direction_two_walls.md), E5). Paper only, not judged; no solve, no data read. Algebra: [script](../../../validation/turbmom_thin_cylinder_limits.py), `.log` beside it.
 Radius a (a⁺ in wall units), y the distance, r = a + y. *Seen:* that version 1's inner-wall friction is too low on thin cylinders (your page, Results 25, 40). So the directions below aren't blind.
 

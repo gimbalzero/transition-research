@@ -131,9 +131,11 @@ Exact split of version 1's miss in the plain channel at Re_τ 150 ([script](scre
 
 **The thin inner cylinder is a second line of its own.** Question: what is the viscous layer on a cylinder whose radius is 20 wall units? Its form must come from an exact limit (the sublayer on a cylinder is logarithmic in r) or the calibration list, never from an annulus. Owner: Felix, after the note on form B.
 
-**Outcome of the thin-cylinder line, on paper** ([Felix](thin_inner_cylinder.md), algebra replayed here; with a judge). **No form.** The damping variable y√τ/ν passes an exact limit that rules out y⁺.
-One choice of version 1 fails that limit: far from a thin wall the length should forget the wall's radius, and the stress factor and the radius factor together leave (a/r)^0.287. The limit assumes that the layer doesn't feel what lies farther out, and it doesn't reach the buffer layer at a radius of 20 to 25 wall units, where the fault probably sits.
-Forms that pass differ among themselves, and only an annulus could choose. So the line rests: version 1 isn't changed for it.
+**Outcome of the thin-cylinder line, on paper** ([Felix](thin_inner_cylinder.md); [judge](../judge/thin_inner_cylinder.md): **UNSOUND AS WRITTEN**, algebra right, claims too strong; this paragraph is corrected to it). **No form.**
+What stands is conditional. *Assumption W:* on a convex cylinder of radius a without pressure gradient there is a range a ≪ r ≪ outer scale, with viscosity unimportant, in which the mean shear depends on neither a, ν nor the outer scale. Then the complete mixing length tends to c r. Version 1 doesn't meet W (it leaves (a/r)^0.287).
+W is unproved. Failing it is no refutation and passing it no evidence, so it is **not** a hard requirement. It says nothing about the buffer layer at a radius of 20 to 25 wall units, and the annuli at issue have no such range.
+*Withdrawn:* that a limit settles y√τ/ν against y⁺ (the choice behind Result 87's 19 points stays open), and that curvature acts in wall units. The limit doesn't select a form; other data, such as boundary layers along thin cylinders, might, but none are held here.
+The line rests; version 1 isn't changed for it.
 
 **First ideas** ([Marta](../ideas/wall_layer_marta.md), [Idris](../ideas/wall_layer_idris.md), separately, from the brief alone; not tested). Both arrive at carriers whose strength was set by the stress near y⁺ 51 to 53 and not where they act, which gives an even shortening of the length; and at an average of the shear over a reach for the shape at constant stress.
 Two cautions. The agreement is weak evidence: an even shortening of that size asks for a common factor of about 1 − 26/Re_τ, whatever the picture. And both say themselves that the two parts are one idea and not yet one equation. They resemble the driving-eddy form stopped in S-DAMP-4, so the archive is searched before anything is tested.
