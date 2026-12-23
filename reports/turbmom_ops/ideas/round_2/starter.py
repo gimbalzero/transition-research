@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from b1d_row_guard import RowGuard  # noqa: E402
 
 DATA_ONLY = {"channel": ((176, 190), (530, 562), (910, 1025), (1940, 2060), (4050, 4310)), "pipe": ((485, 505),)}
-EXAMINED = {181: 5300, 361: 11700, 550: 19000, 1000: 37700}     # the simulated pipes: nominal Re_tau -> bulk Reynolds number 2 U_b R/nu
+EXAMINED = (181, 361, 550, 1000)     # the simulated pipes, by nominal Re_tau
 COUNT = {}
 _declared = False
 _guard = RowGuard("idea round 2", log=lambda s: "STOPPED" in s and print(s))
@@ -49,21 +49,29 @@ def _near_declared(Re):
     return _declared and any(abs(Re / k - 1) <= 0.10 for k in EXAMINED)
 
 
-def pipe_at_bulk(Re_b, shear, n=4000, tol=1e-6):
-    """after declare_for_examiners(): one of the four pipes at its bulk Reynolds number; returns y, S, U, bulk velocity, Re_tau.
-    The search starts at the data's own Re_tau, may not leave 10% around it, and every search point goes through solve() and so past the guard."""
-    if not _declared or Re_b not in EXAMINED.values():
-        raise ValueError(f"pipe at Re_b {Re_b}: only {list(EXAMINED.values())}, and only after declare_for_examiners()")
-    Re = nominal = float(next(k for k, v in EXAMINED.items() if v == Re_b))
-    for step in range(60):
-        if abs(Re / nominal - 1) > 0.10:
-            raise ValueError(f"pipe at Re_b {Re_b}: the search leaves 10% around Re_tau {nominal:g} (it asks for {Re:.4g}); stopped")
-        y, S, U, Ub = solve("pipe", Re, shear, n)
-        off = 2 * Re * Ub / Re_b
-        if abs(off - 1) < tol:
-            return y, S, U, Ub, Re
-        Re /= off**0.9
-    raise RuntimeError(f"pipe at Re_b {Re_b}: no bulk velocity found")
+def at_bulk(flow, Re_b, Re_tau, limit, shear, n=4000, tol=1e-6):
+    """Examiners: a law at a given bulk number, without a search that travels (step 4a of the brief).  Re_b = 2 U_b R/nu (pipe) or U_b h/nu (channel, like the guard);
+    Re_tau is the data's own; limit is the dead limit on friction as a fraction (0.02 for 2%).  Two solves at Re_tau sqrt(1 -+ (limit + 0.003)); if Re_b isn't between
+    their results the law is outside and no size is given; otherwise the search stays inside.  Every solve goes past the guard.  Returns a dict with "state"."""
+    factor = 2 if flow == "pipe" else 1
+    ends = [Re_tau * np.sqrt(1 + sign * (limit + 0.003)) for sign in (-1, 1)]
+    bulk = lambda Re: factor * Re * solve(flow, Re, shear, n)[3]
+    low, high = (bulk(Re) for Re in ends)
+    if not high > low:
+        return dict(state="undecided: the bulk number doesn't rise with Re_tau", ends=ends, bulk=(low, high))
+    if Re_b < low:      # the law reaches the bulk number at a lower Re_tau than the bracket: friction too low
+        return dict(state=f"outside: friction beyond -{100 * limit + 0.3:.1f}%", ends=ends, bulk=(low, high))
+    if Re_b > high:
+        return dict(state=f"outside: friction beyond +{100 * limit + 0.3:.1f}%", ends=ends, bulk=(low, high))
+    (a, b), (fa, fb) = ends, (low - Re_b, high - Re_b)
+    for _ in range(60):
+        c = a - fa * (b - a) / (fb - fa)
+        y, S, U, Ub = solve(flow, c, shear, n)
+        fc = factor * c * Ub - Re_b
+        if abs(fc) < tol * Re_b:
+            return dict(state="inside", Re_tau=c, friction_error=(c / Re_tau) ** 2 - 1, y=y, S=S, U=U, U_b=Ub)
+        a, b, fa, fb = (c, b, fc, fb) if fc < 0 else (a, c, fa, fc)
+    return dict(state="unconverged", ends=ends)
 
 
 def _same_as_channel(Re, Ub=None):

@@ -87,3 +87,5 @@ The lead for direction runs it. Nobody opens the papers before that. Round one's
 No card's result goes to the lead for direction or to the colleague testing the new lines before those are signed or dropped.
 *Starter, second repair:* every search point of a pipe at fixed bulk number now goes past the guard, the search stays within 10% of the declared Re_tau, and the declaration lifts only the check against the channel twins (tested: a search that comes within 2% of a pipe row stops).
 
+**How a stop is read** at a given bulk number, fixed by the coordinator before any number: step 4a of the brief, word for word the same for all cards. The starter's `at_bulk` does it with two solves at the limit and a search inside them (tested with the control law at different damping: inside and beyond on both sides, pipe and channel; no search leaves the bracket). It replaces the two earlier searches at fixed bulk number.
+
