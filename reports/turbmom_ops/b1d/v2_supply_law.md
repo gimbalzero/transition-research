@@ -1,7 +1,21 @@
 # Supply across the layer, added to our own rule: paper study
 
-**Status: step 1 of 2, 2026-12-23. Not judged.** Paper and algebra only: no flow solved, nothing fitted, no new reading of flow data. Algebra: [script](../../../validation/turbmom_v2_supply_law.py), [log](../../../validation/turbmom_v2_supply_law.log), parts A1 to A5.
+**Status: both steps done, 2026-12-23. Not judged.** No flow solved, nothing fitted. Two readings of simulated channel and pipe data, each planned and registered first (sections 7 and 12). Algebra of step 1: [script](../../../validation/turbmom_v2_supply_law.py), [log](../../../validation/turbmom_v2_supply_law.log), parts A1 to A5.
 Task: [fourth decision, point 8](version2_direction.md). Before it: [v2_supply.md](../ideas/v2_supply.md).
+
+## Outcome
+
+**No form survives. I recommend stopping this study** (section 15). Of three forms, (ii) is dead by exact argument, (i) is dead because its length fails on the calibration flows, and (iii) isn't supply and gives no reason to go on.
+
+**The conflict at the centre of it.** One supply constant C can't serve the flows this study is about:
+
+| What asks | C |
+|---|---|
+| The channel's energy budget (section 7; its lines held, but it is known to order only) | 4.0 to 5.5 |
+| An exact square-root layer at a stress-free wall | below 4.15 |
+| Published square-root slopes near separation, K up to 0.6 (section 9) | below 3.3 |
+
+**And the length.** A finite viscosity at zero stress needs a length that doesn't follow the local stress. The one length found that needs no new constant is 30 to 70% too long from mid-height to the centre of the channel (section 12).
 
 ## 0. Answer of step 1
 
@@ -137,7 +151,7 @@ All three count, even if one is dropped at once.
 - Reading 2 was partly seen, and I had its size wrong. Reading 1 was not.
 
 ---
-# Step 2 (in progress, not judged)
+# Step 2 (not judged)
 
 Algebra: [script](../../../validation/turbmom_v2_supply_forms.py), [log](../../../validation/turbmom_v2_supply_forms.log), parts F1 to F4.
 
@@ -155,7 +169,7 @@ Algebra: [script](../../../validation/turbmom_v2_supply_forms.py), [log](../../.
 
 ## 9. Form (i): carried intensity with the length of section 8
 
-**Against D7, from the equations only.** In a symmetric channel or in Couette flow both lengths are functions of y/h rising from `κy`, so they are the same kind of law. They part where a wall carries no friction:
+**Against D7, from the equations only.** In a symmetric channel or in Couette flow both lengths are functions of y/h rising from `κy`, so they are the same kind of law: **in the channel and in Couette flow form (i) is not new.** They part where a wall carries no friction:
 
 | | D7 | Form (i) |
 |---|---|---|
@@ -164,7 +178,7 @@ Algebra: [script](../../../validation/turbmom_v2_supply_forms.py), [log](../../.
 | Supply constant | 1 for `k`, assumed | read from the budget |
 | Outer length | integral of the stress, with a chosen blend | geometry, no blend |
 
-So it differs in one exact limit, the one this study is about. Whether that is enough to count is for the coordinator and the judge.
+So it differs in one exact limit, the one this study is about. The coordinator kept it on that ground. It counts.
 
 **Three things against it already**
 1. **C is too large for a square-root layer.** Write the layer as `U = (2/K) √(p'y)`. Form (i) gives `K = κ (1 - 1.5Cκ²)^{-1/4}`: 0.91 at C 3.99, and no layer from 4.15 on. Boundary layers near separation give K = 0.45 ± 0.15 (Knopp 2022) and 0.48 ± 0.03 (Townsend 1961, quoted there).
@@ -210,3 +224,75 @@ So it differs in one exact limit, the one this study is about. Whether that is e
 
 **What I expect, and it isn't blind:** failure on line 1. D7's text gives its own length `[(1.43y)⁻² + W⁻²]^(-1/2)`, W = h/2, within -6 to +11% of the channel's, for a law with `k`. Carried over with `q² = 0.265 k` that is about 0.27 times that length, 0.11 h at mid-height, where the geometric one is 0.15 h: a ratio near 0.73.
 If it fails, no other averaging rule is tried.
+
+### Result ([script](../../../validation/turbmom_v2_supply_length.py), [log](../../../validation/turbmom_v2_supply_length.log)), plan at 05bdd48
+
+Needed length over h or R, and how far the two lengths are off:
+
+| y/h | 0.2 | 0.3 | 0.5 | 0.7 | 0.9 |
+|---|---|---|---|---|---|
+| Channel, needed, 547 to 5186 | 0.066 to 0.069 | 0.086 to 0.090 | 0.111 to 0.116 | 0.117 to 0.124 | 0.117 to 0.126 |
+| geometric is off by | +4 to +9% | +13 to +18% | **+30 to +36%** | **+47 to +56%** | **+57 to +70%** |
+| version 1's is off by | 0 to +5% | +6 to +11% | +11 to +16% | +5 to +11% | -29 to -34% |
+| Pipe 1000, needed | 0.061 | 0.075 | 0.092 | 0.089 | 0.089 |
+| geometric is off by | -7% | 0% | +12% | **+33%** | **+42%** |
+| version 1's is off by | +6% | +12% | +10% | -4% | -59% |
+
+| Line | Outcome |
+|---|---|
+| 1, size | **broken:** 44 of 63 counted heights beyond 15% plus error |
+| 2, Reynolds number | **holds:** the needed length moves by 5% at most from 547 to 5186. The prediction was right |
+| 3, pipe over channel | **broken,** by less: 0.83 measured against 0.68 at mid-radius |
+| Tells the lengths apart? | the condition isn't met: version 1's miss is the smaller one, 0.19 against 0.36 root-mean-square |
+
+- **The geometric length is dead.** Error estimates are at most 2.5% (pipe at 1000), under 1% in the channel, so they don't matter.
+- It was expected from D7's text: 0.73 at mid-height, 0.74 found. This isn't a surprise and is no test of insight.
+- **What is right about a fixed length:** the needed one doesn't follow the stress to zero. It is flat from mid-height to the centre and doesn't care about Reynolds number. What is wrong is its size: about 0.12 h, not 0.20 h.
+- **Version 1's length** is close out to y/h 0.8 and fails at the zero of stress, as section 1 says it must.
+- *The assumption that broke:* that the distance to the walls alone, averaged over directions, sets the eddy size in the core.
+- To bring in the measured 0.12 h, a constant fitted on the channel is needed. That gives D7's kind of law, which was run. I looked for no other rule.
+
+## 13. What form (i) could have gained
+
+Only layers next to a wall with little or no friction. It can't gain in the core of plane Couette flow (section 3). Free shear gets worse in the jet and is otherwise Result 50. Channel and pipe can only be held, not improved, and with a length this far off they would more likely be lost. In the annulus it would replace two fitted choices by geometry, but the pipe comparison shows that geometry too strong.
+And at the wall without friction itself, the measured C sits where the square-root layer is about to disappear. So the honest answer is: **one kind of layer, and not safely even that.**
+
+## 14. The forms side by side
+
+*Exact:* the energy statement and the finite centre viscosity of section 1. *Everything else is closure.*
+
+| | (i) carried, geometric length | (ii) carried, inside version 1's length | (iii) extended mixing length |
+|---|---|---|---|
+| Closure assumptions | gradient diffusion; one length for viscosity and dissipation; average of 1/s | the same, but length from `q²/τ_w` | local; second length a fixed multiple of the first; average of 1/s |
+| Constants and where from | κ, A: channel. C: channel budget, **to order only.** p, q gone | κ, A, p, q: channel, pipe. C: as (i) | κ, A: channel. g: channel's centre, not read |
+| Damping (low Reynolds number) | form kept, A refitted; length changed | form kept; length changed | form kept, A refitted; length changed |
+| Channel, pipe | length 30 to 70% long in the core: likely lost | p refitted; not worked out | not tested: g could offset part of it |
+| Annulus | no split needed; geometry too strong in the pipe | jump at the split | no split needed |
+| Open channel | as half a channel; the surface needs a rule | as half a channel | as (i) |
+| Plane Couette | core not reachable; length shorter than version 1's, so less drag | core not reachable | length shorter; its second term adds some back |
+| Stress-free wall | power 0.5 to 0.57 | **no value, or 1.47 to 1.59** | power 0.5 |
+| Free shear | Result 50 with larger C: jet worse | the same | not worked out: a smaller first constant lowers the viscosity, the second term raises it |
+| Sink flow | not worked out: thin layer with an edge, supply toward the edge | same | not worked out |
+| Rough walls | no form; a zero plane could be added as in version 1r | same | same |
+| **State** | **dead** (section 12) | **dead** (section 10) | not refuted, not recommended |
+
+**On (iii).** The length reading doesn't test it: its length enters another relation. I don't recommend it. It carries nothing across the layer, says nothing about where the energy at zero stress comes from, and leans on the same averaging rule, for which there is now no support. It would be a fit, not a repair of the assumption that broke.
+
+**Blind prediction.** None is offered, because no form got that far. Had (i) passed, the test would have been the ratio of the two walls' friction at the radius ratios of Wang et al. 2026, with version 1 and the five standard models beside it.
+**The same tests on others.** The length reading was made for version 1 too: it also misses by over 15%, mainly at y/h 0.9. The standard models weren't read. The stress-free wall is in [v2_supply.md](../ideas/v2_supply.md), section 10: S-A comes close to a square root, k-ω doesn't.
+
+## 15. Recommendation
+
+**Stop.** Don't gate a solve of any of the three.
+
+**The strongest argument against stopping:** the needed length is remarkably simple. It is finite at zero stress, flat over the outer half, and the same within 5% from 547 to 5186. A carried intensity with that length, set by one number fitted on the channel, would have a finite viscosity where version 1 has none. Against it: that is D7's kind of law, it was run, and the pipe asks for a smaller number than the channel, so one constant isn't enough without another rule.
+
+**Odds (guesses):** that (i) would have held channel and pipe within their limits after refitting κ and A: under 5%. That (iii) would end as a version that beats version 1: about 5%. That stopping is a mistake: about 10%, mostly through a length rule nobody here has thought of.
+
+**Worth keeping, whatever is decided**
+1. Version 1's zero viscosity has two causes, and supply alone removes neither the zero nor the wrong velocity law.
+2. No carried scalar of this kind gives the Couette core, for any length and any constant.
+3. The needed length is finite at the centre of channel and pipe. In the channel it is the same within 5% from 547 to 5186; in the pipe it falls by about 10% at the centre from 360 to 1000.
+4. C read from the budget conflicts with the square-root layer.
+
+**Not checked in step 2:** the judge hasn't seen any of this; how the lengths behave below y/h 0.2; the pipe above Re_τ 1000; whether the four points above are published (no formal search); K's source beyond the DLR report. The end of the damped layer rests on version 1's own constant.
