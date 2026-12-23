@@ -61,3 +61,6 @@ The account's usage limit stopped this session from 17:58 to 20:40 UTC. The segm
 (pause at S t 229.78) and nothing ran until 20:46, when the run was resumed from that checkpoint (read back whole: step
 33925, all values finite; same code copy and packages). From here the notes get a row only when a segment ends.
 
+| 22:36 | 294.0 | 43845 |
+
+Segment ended 22:35, resumed at once; expected end about 03:10 UTC on the 24th; nothing odd.
