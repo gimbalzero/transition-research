@@ -270,6 +270,11 @@ its longest single solve took 57 minutes, and a restart inside it loses that sol
 - The 2 harmless are S-A-RC on the channel at Ro 2.2, 400 intervals (`nt`, `glob` <= 4e-15).
 - **SST-VRC on the rotating channel: no grid converged at either rotation or start**, so nothing was checked there.
 - Curved channel: every solve is solved.
+- Added after the judge's ruling on the same measure (`b1d_class_logs_ke_residual_d.md`, B1 and B3; counts only, criterion
+  unchanged): no converged SST-VRC solve has `k <= 0` or `phi <= 0` inside (0 of 19); all 15 pipe lines have `w` zero to
+  rounding, so their `w` measure is undefined, and the old word and count stay; no converged S-A-RC solve has `nu~ < 0`
+  inside (0 of 40). The 2 harmless lines are `nu~` at rounding size (3e-42 of its largest value) at wall distance 0.20,
+  not at a wall and not negative.
 
 Not looked at: grids above 3200, the tighter-tolerance check solves, and any row.
 

@@ -412,3 +412,9 @@ yet compared in full with a log from GitHub's own runner; it contains the 10 lin
 1e-8, which start gives the maximum, and one state count: `sink_hi` has 10 converged states against 9. The old code's
 Newton solve from start x1 on 200 intervals fails on AVX-512 (after 16 s, not the 900 s limit) and converges on AVX2; the
 state is within the limit (the row's largest is 2.4e-10).
+
+### B1D side columns, residual check off the rows (class reference, coordinator approval, 2026-12-23)
+`turbmom_b1d_rc_residual.x86v3-haswell.log` is the output of a full run on the emulated AVX2 class (Intel Xeon). Against
+the reference log, two lines differ beyond the tolerance, both `glob` of one 0/0 measure (the rotating pipe's swirl,
+zero to rounding: 0.032 against 0.15). Every verdict word and count is the same. That number is round-off, so another
+processor of either class may print yet another; its 15 lines also sit against a 1e-4 threshold (smallest 1.8e-4).
