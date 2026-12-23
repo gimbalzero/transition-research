@@ -46,10 +46,19 @@ No candidate, nothing fitted, no row solved. "Version 1" is unchanged throughout
 
 **What would earn the first look:** a form for E4 that holds channel, pipe, Couette flow and Wang's annuli with one set. *If it then passes the wide annuli,* the low-Reynolds-number wall layer was the fault and we go on to the compressible rows. *If it fails there,* unequal walls matter after all and E1 comes back.
 
+## Added the same day: can the wall-normal share explain it? (Rosa's idea, tested by me)
+*Idea:* keep production and frame terms exact, balance them locally against one simple redistribution law, and let the wall-normal stress set the momentum transport.
+- **Unequal walls: not by itself.** In plane shear such a balance fixes the anisotropy by production over dissipation alone. Where the two balance, that is one number, whichever wall is near and whatever its stress.
+  The share then varies only through a wall-blocking term or through transport, and those are the parts the idea leaves out. (My argument on paper, not judged.)
+- **Low Reynolds number: fails its line** ([script](screens/normal_share_low_re.py), [output](screens/normal_share_low_re_output.txt), line first). Plane channel, Re_τ 186 against 2004, y⁺ 10 to 40, simulated values put in.
+  The viscosity falls by 0.24 (in −ln); v'²k/ε falls by 0.62, and k²/ε, without the share, by 0.56. The miss is 0.38 with the share and 0.32 without.
+- **On record already:** Result 65 (Rodi's algebraic model) and Result 66 (v'² as the missing state) are negative across free flows and walls; Result 97 passed on jets with a share and lost the plane wake. The form ν_t ∝ v'²k/ε is Durbin's (1991).
+- **Not refuted:** the idea for rotation and curvature, where the exact terms act; other time scales than k/ε near the wall; a share carried by its own equation. For rotation the ruling stands that terms vanishing in plain shear can't be set from our calibration flows.
+
 ## What would change my mind
 A plain channel at Re_b near 2500 on which version 1 is right while it misses the wide annulus of the same source; or annulus profiles showing the needed length off mainly away from the walls.
 
 ## Counted, seen, not checked
-- **Count: 5** (version 1 as control: plain channel at three Reynolds numbers, frictionless-wall gap at two). All solves through the row guard, none near a row.
+- **Count: 7.** Five for version 1 as control (plain channel at three Reynolds numbers, frictionless-wall gap at two), two for the share (two forms, one flow, data only). All solves through the row guard, none near a row.
 - **Seen:** Results 25, 32, 40, 43, 50, 87, 89, 92, 93 and their logs, which print version 1's errors on the annulus and Couette-Poiseuille rows. So this page is not blind. Its reasons come from parts A to C and the pages cited, not from those errors.
 - **Not checked:** why four rows have no answer; annulus profiles (none held); Iwamoto's friction was recovered through version 1 from a committed percentage, not read at source; a full prior-art search.
