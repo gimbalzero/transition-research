@@ -372,8 +372,11 @@ flow Re_θ 1.6e-6 and H 3.5e-7.
 
 **Residuals** (`turbmom_b1d_ssglrr_residual.log`): every equation's residual at each converged solution, over its own
 largest term, grids 100 to 3200: at most 3.6e-8 (Couette-Poiseuille in the CPQS definition at Re 4500, P 0.0041, and a
-channel rotating at Ro 1.5). No false convergence. The run records keep no final fields, so this cannot be applied to
-them without solving again.
+channel rotating at Ro 1.5). **Correction (judge, `judge/b1d_rsm_failing_parts.md`):** an earlier sentence here read "No false
+convergence". It does not follow: the next paragraph of this section itself reports a state that exists on the coarse grid
+only, with residual 8e-12, and coarse-grid states with a hole of collapsed turbulence exist for this model off the rows,
+most with small residuals. A small residual, held correction or quantity change does not show the right solution. The run
+records keep no final fields, so the residual cannot be applied to them without solving again.
 
 **CPQS from unequal starts** (`turbmom_b1d_ssglrr_cpqs_starts.log`). The wall values enter the starting field only.
 With the upper value taken from 0.09 down to 0.02 (lower 0.09), both starts converge on 100 to 400 cells to the same
@@ -600,6 +603,27 @@ identical to its record). One solve above the line, **in the accepted grids** (2
 residual up to 1.7e-5 (R33; also R11, R12, R22), |R| at most 1.4e-16 of the column, dq/q up to 4.5e-5 (R33). The
 quantities move by at most 4.4e-14 %. Same consequence: both rows "pending the judge", not solved again. The diagnosis
 tool was extended to this solver after the part was seen above the line (same reading, central differences).
+
+## 23. The check for false coarse-grid states, over every row (frozen before it is run on any sealed record)
+
+The judge (`judge/b1d_rsm_failing_parts.md`) did **not** uphold CP3 and the sink rows as resting on solved states: off the
+rows such signatures belong to converged but false coarse-grid states. The ruling of section 22 on the first three parts
+holds in the residual sense only, and passing the residual reading does not clear a part of holes. `tools/b1d_rsm_holes.py`
+(tested on invented records, `tests/test_b1d_rsm_holes.py`) applies the judge's question 3, verbatim:
+
+> It changes no threshold and uses only what SPEC section 4 already records. For each row, print yes or no, without values:
+> - (a) both starts have an accepted pair, and their values agree within the step-2 limit;
+> - (b) neither start carries "finer grid moved more than the limit" or "finer grid failed", with grids up to 3200.
+>
+> Then:
+> - **(a) and (b) both yes:** the row stands with its SPEC status, even if a coarser solve fails the residual reading, provided |R| is at most 1e-9 of the column and the failing solve is not on the finest grid. The failure stays listed. No new ruling is needed.
+> - **(a) no:** SPEC's own status applies ("not unique", "unconverged" or "laminar"). The row is named as possibly a coarse-grid state, and is not described as the model having two solutions.
+> - **(a) yes, (b) no:** comes to me without values.
+> - **A failure on the finest grid, |R| above 1e-9 of the column, a non-positive node, or a record not reproduced:** comes to me.
+> - **An accepted pair already ending at 3200 or finer:** say that no finer grid tests it.
+
+A row whose part also waits for its replay is checked by (a) and (b) now and by the residual rows when the replay is in.
+It cannot exclude a false state shared by both starts on every grid to 3200.
 
 ## 11. Further disclosure
 
