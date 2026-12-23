@@ -1,0 +1,103 @@
+{
+ "card": 1,
+ "flows": {
+  "pipe 361": {
+   "line": "W1",
+   "limit_pct": 2.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": -0.49929328487317015,
+   "grid_change_pct": 2.5668655412314223e-05,
+   "quadrature_minus_grid_pct": 1.2761041334741208e-06,
+   "script": "inside, -0.5021%"
+  },
+  "pipe 550": {
+   "line": "W1",
+   "limit_pct": 2.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": -0.41414426779256,
+   "grid_change_pct": 3.148504442718192e-05,
+   "quadrature_minus_grid_pct": 1.893195988866836e-06,
+   "script": "inside, -0.4199%"
+  },
+  "pipe 1000": {
+   "line": "W1",
+   "limit_pct": 2.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": 0.5887528440923884,
+   "grid_change_pct": 3.9265027518275986e-05,
+   "quadrature_minus_grid_pct": 1.8602106743870195e-06,
+   "script": "inside, +0.6046%"
+  },
+  "channel 109": {
+   "line": "W2",
+   "limit_pct": 3.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": 0.419029650909164,
+   "grid_change_pct": 1.7787127060131525e-05,
+   "quadrature_minus_grid_pct": 1.2403664539917258e-06,
+   "script": "inside, +0.4398%"
+  },
+  "channel 150": {
+   "line": "W2",
+   "limit_pct": 3.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": -1.5788147935905883,
+   "grid_change_pct": 2.236850829007153e-05,
+   "quadrature_minus_grid_pct": 1.5215389614908759e-06,
+   "script": "inside, -1.5816%"
+  },
+  "pipe 181": {
+   "line": "W2",
+   "limit_pct": 3.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": 2.152756974717618,
+   "grid_change_pct": 1.4772371592641775e-05,
+   "quadrature_minus_grid_pct": 2.214107563958123e-06,
+   "script": "inside, +2.1578%"
+  },
+  "channel 298": {
+   "line": "W6",
+   "limit_pct": 2.0,
+   "state": "undecided",
+   "state_n4000": "undecided",
+   "error_pct": -2.223104074043414,
+   "grid_change_pct": 2.8963846510077218e-05,
+   "quadrature_minus_grid_pct": 2.2978931202288777e-06,
+   "script": "inside, -2.2111%"
+  },
+  "channel 396": {
+   "line": "W6",
+   "limit_pct": 2.0,
+   "state": "undecided",
+   "state_n4000": "undecided",
+   "error_pct": -1.8001778353319509,
+   "grid_change_pct": 3.2256945248221314e-05,
+   "quadrature_minus_grid_pct": 2.0324457339349067e-06,
+   "script": "inside, -1.8093%"
+  },
+  "channel 643": {
+   "line": "W6",
+   "limit_pct": 2.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": -0.8447111925641182,
+   "grid_change_pct": 3.672669089960223e-05,
+   "quadrature_minus_grid_pct": 1.9907417381226367e-06,
+   "script": "inside, -0.8266%"
+  }
+ },
+ "constant": {
+  "name": "A",
+  "handed": 31.4,
+  "set_n4000": 31.416449967511706,
+  "set_n16000": 31.4165051356092
+ },
+ "err5186_set_quadrature_pct": 4.167206713034943e-06,
+ "err5186_script_handed_pct": 0.02443967152307991
+}
