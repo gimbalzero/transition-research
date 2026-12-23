@@ -47,4 +47,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Felix** | derivation of version 2 | theoretical fluid mechanics, rapid distortion | works from the equations down, uneasy with any fitted number | reserve |
 | **Judith** | audit of the test bench | judge | neutral | done: not upheld yet |
 | **Edith** | wording of the rule on test versions | judge | neutral | done: frozen with limits, second reading |
-| **Harriet** | annulus error limits, from the sources | judge | neutral | working |
+| **Harriet** | annulus error limits, from the sources | judge | neutral | done: limits stand |

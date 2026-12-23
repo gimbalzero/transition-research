@@ -581,3 +581,8 @@ Every table of results on these rows repeats the ones that apply.
 - **Calibration labels** of the 108 rows and of F7 follow different standards (S-A is "source not read" on the first and
   "unverified" on the second; the 108 have no principle-c1 label). They are reconciled before any count is compared
   across families.
+- **Annulus limits, checked again from the sources (2026-12-23, [judge](../judge/annulus_limits_audit.md)): upheld with limits, none changed.** Nine of the twelve are the 1% floor, which is
+  the rule's value and not a measured accuracy. Two things weren't disclosed before. (1) Zhao, Wang & Lyu (arXiv:2601.04590), by the same group as Wang, was left out of the source list without a
+  reason given; with it the inner wall at radius ratio 0.5 would have about 1.56% in place of 1%, and no other limit would change. It isn't admitted: our errors on these rows are known to us, so
+  the choice would not be blind, and it would loosen a limit. (2) On the inner wall at 0.111 that group doesn't agree with itself (Wang +5.6%, Zhao +1.1 to +2.6% from the row's source), so the 1% there is
+  doubtful. The spread of plain-channel simulations, about 2.8% between the lowest and Lee & Moser, isn't admissible evidence on an annulus limit under section 5.
