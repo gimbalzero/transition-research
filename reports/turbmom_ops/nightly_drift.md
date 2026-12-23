@@ -506,3 +506,11 @@ differ, are in `turbmom_b1d_rc_residual_raw.<class>.txt`, one file per class. Th
 from that round-off `glob` against a 1e-4 threshold: if it flips on another processor, that difference must show; it is
 recorded here and never exempted. `verify_logs` doesn't compare differences below 0.1, so it can't guard the small
 numbers of this log. The AVX2 log comes from the emulation and hasn't been checked against CI's own runner yet.
+
+### B1D saved-progress proof missed its own kill (CI run 51355438366, pool0; script repaired, 2026-12-23)
+`turbmom_b1d_ssglrr_saved.py` printed "exit 0" where the log has "exit -9", and "passed 5 of 6": not rounding, and no fault in
+the saved progress (the case still equals the uninterrupted run). The timed kill waited half of the wall time of a first,
+unwrapped run. With three jobs on one runner that first run was slow, the second finished before the kill came. A rerun would
+probably have passed and shown nothing. Now the clock starts as a chosen solve begins, half way through the case, and waits a
+tenth of what the uninterrupted wrapped run needed from there on. The pass condition is unchanged: the kill must land and the
+resumed result must equal the uninterrupted one, byte for byte. The log was remade; its three timed lines have a new label.

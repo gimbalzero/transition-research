@@ -3,8 +3,10 @@
 Run:  python validation/turbmom_b1d_ssglrr_saved.py
 Stand-in cases of the runners (none has the inputs of a frozen row), the row procedure up to 400 cells, both starts.
 For each: (A) without the wrapper; (B) with it, the process killed with SIGKILL as the given solve begins; (C) started
-again on the same directory. Also one kill at a wall-clock time, in the middle of a solve. Compared: the pickled results
-of A and C, byte for byte.
+again on the same directory. Also one kill by the clock, which starts as that solve begins, so that it lands inside a solve
+or between two. Its wait is a tenth of what the uninterrupted wrapped run needed from there to its end: a machine whose
+load changes between the two runs would have to become ten times faster to finish first (a wait of half the whole run,
+used before, was missed on a busy CI runner). Compared: the pickled results of A and C, byte for byte.
 """
 import os
 import pickle
@@ -13,7 +15,6 @@ import subprocess
 import sys
 import tempfile
 import threading
-import time
 from pathlib import Path
 
 import numpy as np
@@ -43,11 +44,12 @@ def child(flow, save, out, kill_at, kill_after):
     def count():
         seen[0] += 1
         if seen[0] == int(kill_at):
-            os.kill(os.getpid(), signal.SIGKILL)
+            if float(kill_after) > 0:
+                threading.Timer(float(kill_after), os.kill, (os.getpid(), signal.SIGKILL)).start()
+            else:
+                os.kill(os.getpid(), signal.SIGKILL)
 
     W.on_solve = count
-    if float(kill_after) > 0:
-        threading.Timer(float(kill_after), os.kill, (os.getpid(), signal.SIGKILL)).start()
     results = []
     for factor in (1, 10):
         head = (case,) if layers else (flow, case)
@@ -61,7 +63,7 @@ def run(*args):
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
     done = subprocess.run([sys.executable, __file__, "child", *map(str, args)], capture_output=True, text=True, env=env)
     said = done.stdout.split()
-    asked_to_die = float(args[3]) > 0 or float(args[4]) > 0
+    asked_to_die = float(args[3]) > 0
     if done.returncode != (-signal.SIGKILL if asked_to_die else 0) and not (asked_to_die and done.returncode == 0) \
             or (done.returncode == 0 and len(said) != 2):
         print("child %s ended with return code %s, printed %r; its stderr:\n%s" % (
@@ -76,18 +78,18 @@ def main():
     for flow in CASES:
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            began = time.time()
             code, _ = run(flow, "-", tmp / "a", 0, 0)
-            half = 0.5 * (time.time() - began)        # the timed kill: inside the run on any machine
             assert code == 0, (flow, "uninterrupted", code)
             a = (tmp / "a").read_bytes()
             run(flow, tmp / "full", tmp / "f", 0, 0)
-            solves = len(list((tmp / "full").glob("*.pkl")))
-            for label, kill_at, kill_after in (("killed as solve %d of %d began" % (solves // 2, solves),
-                                                solves // 2, 0),
-                                               ("killed half way by the clock, at any point", 0, half)):
-                save, out = tmp / f"s{kill_at}", tmp / f"c{kill_at}"
-                code, _ = run(flow, save, out, kill_at, kill_after)
+            ends = sorted(p.stat().st_mtime for p in (tmp / "full").glob("*.pkl"))
+            solves = len(ends)
+            half = solves // 2
+            wait = 0.1 * (ends[-1] - ends[half - 2])  # solve `half` begins as the one before it is saved
+            for name, label, kill_after in (("solve", "killed as solve %d of %d began" % (half, solves), 0),
+                                            ("clock", "killed by the clock after solve %d began" % half, wait)):
+                save, out = tmp / f"s_{name}", tmp / f"c_{name}"
+                code, _ = run(flow, save, out, half, kill_after)
                 kept = len(list(save.glob("*.pkl")))
                 again, said = run(flow, save, out, 0, 0)
                 said = said if len(said) == 2 else ["?", "?"]           # reported above with the child's stderr
