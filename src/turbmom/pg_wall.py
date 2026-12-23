@@ -9,32 +9,48 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import brentq
 
-from .pg_core import CANT, MET, MISSED, NA, SHOWN, Row
+from .pg_core import AS_EXPECTED, CANT, DIFFERS, MET, MISSED, NA, SHOWN, Row
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "tools"))
 from b1d_row_guard import NearRow, RowGuard, read_rows  # noqa: E402
 
-CF_FLOOR = 0.01      # benchmark_1d_design.md section 4.1: floor for C_f from a simulation
+CF_FLOOR = 0.01      # benchmark_1d_design.md section 4.1: floor for C_f from a simulation, only where no source gives a band
+NARROW = 0.002       # SPEC section 5: a narrower band is printed with a warning
 SUPERPIPE = 0.022    # SPEC section 5: the Superpipe's 1.1% on lambda, doubled
 NEAR_PIPE = 0.03     # no C_f comparison for a pipe this close to a pipe row's Reynolds number unless --superpipe is on
+NODES = (240, 480)   # grid and its doubling
 PROFILE_KEYS = ("y", "U", "dUdy", "tau", "swirl_shear")
 
 
 # ---------------------------------------------------------------- the law
 
-def nu_t(cand, q):
-    out = cand.wall(dict(q), cand.c)
-    if "nu_t" in out:
-        return float(out["nu_t"])
-    return float(out["l"]) ** 2 * abs(q["dUdy"])
+GEOMETRIES = ("channel", "pipe", "bl")      # this file's names; a law sees only wall positions and radii
+
+
+def given(q):
+    """what a law is handed: no flow name"""
+    return {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in q.items() if k != "geometry"}
+
+
+def answer(cand, q):
+    """(what the law returned, under which key, the turbulent shear stress it amounts to)"""
+    out = cand.wall(given(q), dict(cand.c))
+    S = np.asarray(q["dUdy"], float)
+    for key in ("stress", "nu_t", "l"):
+        if key in out:
+            v = np.asarray(out[key], float)
+            T = v if key == "stress" else v * S if key == "nu_t" else v**2 * np.abs(S) * S
+            return v, key, T
+    raise KeyError('wall() must return {"nu_t": ...}, {"l": ...} or {"stress": ...}')
 
 
 def state(y, delta, nu, U, S, tau, tau_wall, geometry, U_wall=0.0, Omega=0.0, swirl=0.0):
     return dict(y=float(y), delta=float(delta), nu=float(nu), U=float(U), U_wall=float(U_wall), dUdy=float(S), tau=float(tau),
                 tau_wall=float(tau_wall), geometry=geometry, Omega=float(Omega), swirl_shear=float(swirl),
-                R_outer=float(delta) if geometry == "pipe" else np.inf, R_inner=0.0 if geometry == "pipe" else np.inf)
+                R_outer=float(delta) if geometry == "pipe" else np.inf, R_inner=0.0 if geometry == "pipe" else np.inf,
+                gap=2.0 * float(delta) if geometry == "channel" else np.inf)
 
 
 def profile(y, delta, nu, U, S, tau, tau_wall, geometry, U_wall=0.0, Omega=0.0, swirl=0.0):
@@ -48,13 +64,11 @@ def profile(y, delta, nu, U, S, tau, tau_wall, geometry, U_wall=0.0, Omega=0.0, 
 
 
 def law(cand, prof, at=None):
-    """nu_t on a profile (at the indices 'at'); a local law is asked point by point"""
+    """turbulent shear stress on a profile (at the indices 'at'); a local law is asked point by point"""
     idx = np.arange(len(prof["y"])) if at is None else np.asarray(at)
     if not cand.profile:
-        return np.array([nu_t(cand, {**prof, **{k: float(prof[k][i]) for k in PROFILE_KEYS}}) for i in idx])
-    out = cand.wall({k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in prof.items()}, cand.c)
-    v = np.asarray(out["nu_t"], float) if "nu_t" in out else np.asarray(out["l"], float) ** 2 * np.abs(prof["dUdy"])
-    return np.broadcast_to(v, prof["y"].shape)[idx].copy()
+        return np.array([float(answer(cand, {**prof, **{k: float(prof[k][i]) for k in PROFILE_KEYS}})[2]) for i in idx])
+    return np.broadcast_to(answer(cand, prof)[2], prof["y"].shape)[idx].copy()
 
 
 class NoSolution(RuntimeError):
@@ -62,11 +76,11 @@ class NoSolution(RuntimeError):
 
 
 def shear_from_stress(cand, q, scan=16):
-    """dUdy with (nu + nu_t) dUdy = tau at one point, tau >= 0: the smallest root; second value: more than one found."""
+    """dUdy with nu dUdy + turbulent stress = tau at one point, tau >= 0: the smallest root; second value: more than one found."""
     nu, tau = q["nu"], q["tau"]
 
     def f(S):
-        v = (nu + nu_t(cand, {**q, "dUdy": S})) * S - tau
+        v = nu * S + float(answer(cand, {**q, "dUdy": S})[2]) - tau
         if not np.isfinite(v):
             raise NoSolution("the law returned a value that is not finite")
         return v
@@ -80,8 +94,10 @@ def shear_from_stress(cand, q, scan=16):
         hi *= 4
     else:
         raise NoSolution("no dUdy carries the total stress")
-    xs = np.concatenate([[0.0], hi * np.logspace(-9, 0, scan)])
+    xs = hi * np.logspace(-12, 0, scan + 4)                # not dUdy = 0 itself, where an eddy viscosity may be infinite
     vs = np.array([f(x) for x in xs])
+    if vs[0] >= 0:
+        return float(xs[0]), False
     change = np.nonzero((vs[:-1] < 0) & (vs[1:] >= 0))[0]
     if not len(change):
         raise NoSolution("no sign change: the total stress is not carried")
@@ -107,20 +123,25 @@ def march(cand, Re_tau, tau_of, geometry, nodes):
     return y, U, twice
 
 
-def iterate(cand, Re_tau, tau_of, geometry, nodes, sweeps=600):
-    """the same solve for a non-local law: the whole profile is repeated until dUdy settles"""
+def iterate(cand, Re_tau, tau_of, geometry, nodes, sweeps=300):
+    """the same solve for a non-local law: Newton steps on the whole profile, the slope taken from a rescaled dUdy"""
     y = np.concatenate([[0.0], np.geomspace(0.05, Re_tau, nodes)])
     tau = np.array([tau_of(v) for v in y])
-    S, U = tau.copy(), np.zeros_like(y)
-    for _ in range(sweeps):
+    S = np.maximum(tau, 0.0).copy()
+
+    def balance(S):
         U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
-        visc = 1.0 + law(cand, profile(y, Re_tau, 1.0, U, S, tau, tau[0], geometry))
-        if not (np.all(np.isfinite(visc)) and np.all(visc > 0)):
-            raise NoSolution("nu + nu_t is not positive everywhere")
-        new = tau / visc
-        if np.max(np.abs(new - S)) < 1e-9 * np.max(np.abs(tau)):
-            return y, np.concatenate([[0.0], np.cumsum(0.5 * (new[1:] + new[:-1]) * np.diff(y))]), False
-        S = 0.5 * (S + new)
+        return S + law(cand, profile(y, Re_tau, 1.0, U, S, tau, tau[0], geometry)) - tau
+
+    for _ in range(sweeps):
+        F = balance(S)
+        if not np.all(np.isfinite(F)):
+            raise NoSolution("the law returned a value that is not finite")
+        if np.max(np.abs(F)) < 1e-9 * np.max(np.abs(tau)):
+            return y, np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))]), False
+        h = 1e-6 * S + 1e-12
+        slope = np.maximum((balance(S + h) - F) / h, 1.0)
+        S = np.maximum(S - 0.8 * F / slope, 0.0)
     raise NoSolution("the iteration on the profile did not settle")
 
 
@@ -145,13 +166,15 @@ def _sample(geometry, a=1.0, b=1.0, V=0.0, sign=1.0):
 def _compare(cand, make, factor):
     worst, where = 0.0, ""
     at = np.array([20, 60, 100, 140, 150, 158])
-    for geometry in ("channel", "pipe", "bl"):
+    for geometry in GEOMETRIES:
         want = law(cand, _sample(geometry), at) * factor
         got = law(cand, make(geometry), at)
         for w, g, i in zip(want, got, at):
+            if not (np.isfinite(w) and np.isfinite(g)):
+                return np.nan, f"point {i}"
             off = abs(g - w) / max(abs(w), 1e-300) if w or g else 0.0
-            if not off <= worst:
-                worst, where = off, f"{geometry}, point {i}"
+            if off > worst:
+                worst, where = off, f"sample {geometry}, point {i}"
     return worst, where
 
 
@@ -162,50 +185,65 @@ def exact(cand):
         rows.append(Row("EXACT", check, ok if isinstance(ok, str) else (MET if ok else MISSED), detail, proves))
 
     a, b = 3.7, 0.23
+    v = a / b
 
     def same(check, make, factor, what, proves):
         try:
             off, where = _compare(cand, make, factor)
-            add(check, off < 1e-9, f"{what} {off:.1e}" + (f" ({where})" if off >= 1e-9 else ""), proves)
+            if not np.isfinite(off):
+                add(check, MISSED, f"the law returned a value that is not a number ({where})", proves)
+            else:
+                add(check, off < 1e-9, f"{what} {off:.1e}" + (f" ({where})" if off >= 1e-9 else ""), proves)
         except Exception as e:
             add(check, CANT, f"{type(e).__name__}: {e}", proves)
 
-    same("wall: dimensions", lambda g: _sample(g, a, b), a * a / b, "largest change under new units of length and time",
+    same("wall: dimensions", lambda g: _sample(g, a, b), v * v, "largest change under new units of length and time",
          "proves: homogeneous under one rescaling of made-up profiles.  Not: that no declared constant carries a unit")
     same("wall: uniform motion of the whole frame", lambda g: _sample(g, V=5.0), 1.0, "largest change when U and U_wall are shifted together",
          "proves: Galilean invariance there (U only enters as U - U_wall).  Not: how a rotating frame must enter")
-    same("wall: flow reversal and mirror", lambda g: _sample(g, sign=-1.0), 1.0, "largest change when flow and frame rotation are reversed",
+    same("wall: flow reversal and mirror", lambda g: _sample(g, sign=-1.0), -1.0, "largest change when flow and frame rotation are reversed",
          "proves: no preferred flow direction there.  Not: mirror in the span or azimuth")
 
-    # at the wall: nu_t ~ y^n with n >= 3, from continuity and no slip (exact for the shear stress)
+    # at the wall: the turbulent shear stress is O(y^3), from continuity and no slip
     grid = np.concatenate([[0.0], np.geomspace(1e-4, 1000.0, 141)])
     ys_at = np.array([1, 2, 3, 4, 5])
+    proof = "proves: the order of -uv next to the wall in one state.  Not: the coefficient.  Another order is MISSED; nothing is thrown out"
     try:
         vals = law(cand, profile(grid, 1000.0, 1.0, grid, 1.0, 1.0 - grid / 1000.0, 1.0, "channel"), ys_at)
         ys = grid[ys_at]
-        proof = "proves: the order next to the wall in one state.  Not: the coefficient.  Another order is shown as MISSED; nothing is thrown out"
-        if np.all(vals == 0):
-            add("wall: order at the wall", MET, "nu_t is exactly zero next to the wall", proof)
+        if not np.all(np.isfinite(vals)):
+            add("wall: order at the wall", MISSED, "the law returned a value that is not a number", proof)
+        elif np.all(vals == 0):
+            add("wall: order at the wall", MET, "the turbulent stress is exactly zero next to the wall", proof)
         elif np.all(vals > 0):
             n = np.polyfit(np.log(ys), np.log(vals), 1)[0]
-            add("wall: order at the wall", n >= 2.9, f"nu_t ~ y^{n:.2f} (needs at least 3)", proof)
+            add("wall: order at the wall", n >= 2.9, f"-uv ~ y^{n:.2f} (needs at least 3)", proof)
         else:
-            add("wall: order at the wall", CANT, f"nu_t next to the wall: {vals}", proof)
+            add("wall: order at the wall", CANT, f"turbulent stress next to the wall: {vals}", proof)
     except Exception as e:                                    # a law that breaks at the wall is a finding, not a crash
         add("wall: order at the wall", CANT, f"{type(e).__name__}: {e}", "")
 
-    y_at = np.concatenate([[0.0], np.geomspace(1e-3, 1.0, 121)])
-    at = [int(np.argmin(np.abs(y_at - v))) for v in (0.2, 0.6, 1.0)]
+    expectation = "an expectation, not a theorem"
     for check, S, tau, text in (("wall: zero total stress", 0.5, 0.0, "tau = 0"), ("wall: zero mean shear", 0.0, 0.3, "dUdy = 0")):
         try:
-            v = law(cand, profile(y_at, 1.0, 1e-3, 1.0, S, tau, 1.0, "channel"), at)
-            add(check, bool(np.all(np.isfinite(v))),
-                f"at {text} nu_t = {v[0]:.3g}, {v[1]:.3g}, {v[2]:.3g} at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)",
-                "proves: stays finite there.  Not: the value; measured flows still mix where the stress is zero, and nu_t = 0 there is a warning")
+            got = [answer(cand, state(y, 1.0, 1e-3, 1.0, S, tau, 1.0, "channel")) if not cand.profile else None for y in (0.2, 0.6, 1.0)]
+            if cand.profile:
+                y_at = np.concatenate([[0.0], np.geomspace(1e-3, 1.0, 121)])
+                out, key, _ = answer(cand, profile(y_at, 1.0, 1e-3, 1.0, S, tau, 1.0, "channel"))
+                values = [float(np.broadcast_to(out, y_at.shape)[int(np.argmin(np.abs(y_at - y)))]) for y in (0.2, 0.6, 1.0)]
+            else:
+                key, values = got[0][1], [float(g[0]) for g in got]
+            said = f"at {text} the law's {key} = {values[0]:.3g}, {values[1]:.3g}, {values[2]:.3g} at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)"
+            if np.any(np.isnan(values)):
+                add(check, MISSED, said + ": not a number", expectation)
+            else:
+                add(check, AS_EXPECTED if np.all(np.isfinite(values)) else DIFFERS, said,
+                    expectation + ": finite there.  An eddy viscosity must diverge where the shear vanishes and the stress does not")
         except Exception as e:
-            add(check, MISSED, f"{type(e).__name__}: {e}", "")
+            add(check, CANT, f"{type(e).__name__}: {e}", expectation)
 
     # vanishing viscosity: dUdy from the momentum balance near the wall of a layer
+    proof = "an expectation, not a theorem: a limit free of viscosity at y/delta 0.01 (a slow, logarithmic approach reads as differs)"
     try:
         got = []
         for nu in (1e-4, 1e-6, 1e-8):
@@ -218,11 +256,10 @@ def exact(cand):
                 S, _ = shear_from_stress(cand, state(0.01, 1.0, nu, 20.0, 1.0, 1.0, 1.0, "channel"))
                 got.append(S * 0.01)
         steady = abs(got[2] - got[1]) <= 0.01 * abs(got[2])
-        add("wall: vanishing viscosity", steady and 0 < got[2] < 1e3,
-            f"(y/u_tau) dUdy = {got[0]:.3f}, {got[1]:.3f}, {got[2]:.3f} at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)",
-            "proves: a limit free of viscosity exists at y/delta 0.01.  That is an expectation, not a theorem")
+        add("wall: vanishing viscosity", AS_EXPECTED if steady and 0 < got[2] < 1e3 else DIFFERS,
+            f"(y/u_tau) dUdy = {got[0]:.3f}, {got[1]:.3f}, {got[2]:.3f} at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)", proof)
     except Exception as e:
-        add("wall: vanishing viscosity", CANT, f"{type(e).__name__}: {e}", "")
+        add("wall: vanishing viscosity", CANT, f"{type(e).__name__}: {e}", proof)
     add("wall: realisability", NA, "the law gives an eddy viscosity or a length, no normal stresses", "")
     return rows
 
@@ -250,17 +287,27 @@ def pipe_el_khoury(label):
     S = -dU
     U = np.concatenate([[0.0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(yp))])
     Ub = 2 * np.trapezoid(U * (1 - r), r)
-    second = None          # lambda of Yao et al. (2023), another group and code, where the Reynolds number matches within 2%
+    Re_b = 2 * Ub * Re_tau
+    others = []          # other groups and codes at the same Reynolds number within 2%: (name, difference in C_f)
     for ln in (DATA / "pipe_dns_yao2023/yao2023_table.csv").read_text().splitlines()[1:]:
         t = ln.split(",")
-        if len(t) >= 3 and abs(float(t[1]) / (2 * Ub * Re_tau) - 1) <= 0.02:
-            second = ("Yao et al. 2023", abs(float(t[2]) / (8 / Ub**2) - 1))
-    return dict(name=f"pipe Re_b {2 * Ub * Re_tau:.0f} (El Khoury)", kind="pipe", Re_tau=Re_tau, y=yp, U=U, S=S, muv=uzur,
-                tau=1 - yp / Re_tau, Re_b=2 * Ub * Re_tau, Ub=Ub, second=second)
+        if len(t) >= 3 and abs(float(t[1]) / Re_b - 1) <= 0.02:
+            others.append(("Yao et al. 2023", abs(float(t[2]) / (8 / Ub**2) - 1)))
+    if label == 180:     # Pirozzoli et al. 2021, the one legacy run at an El Khoury condition that is no row
+        head = (DATA / "wall_budget_dns/pipe_pirozzoli2021/Pipe_profiles_Retau180.dat").read_text()
+        lam = float(re.search(r"Friction coefficient\s*=\s*([\d.]+)", head).group(1))
+        others.append(("Pirozzoli et al. 2021", abs(lam / (8 / Ub**2) - 1)))
+    return dict(name=f"pipe Re_b {Re_b:.0f} (El Khoury)", kind="pipe", Re_tau=Re_tau, y=yp, U=U, S=S, muv=uzur,
+                tau=1 - yp / Re_tau, Re_b=Re_b, Ub=Ub, others=others)
 
 
-def _bl(name, y, U, S, muv, Re_tau, cf, second=None):
-    return dict(name=name, kind="bl", Re_tau=Re_tau, y=y, U=U, S=S, muv=muv, tau=S + muv, cf=cf, second=second)
+def _bl(name, y, U, S, muv, Re_tau, cf, Re_theta, others):
+    return dict(name=name, kind="bl", Re_tau=Re_tau, y=y, U=U, S=S, muv=muv, tau=S + muv, cf=cf, Re_theta=Re_theta, others=others)
+
+
+def _sillero(label):
+    a = np.loadtxt(DATA / f"bl_zpg_sillero2013/profile_ReTheta_{label}.csv", delimiter=",", skiprows=1)
+    return a, 2 / (np.interp(1.0, a[:, 0], a[:, 2]) / 0.99) ** 2
 
 
 def bl_schlatter(label):
@@ -268,16 +315,29 @@ def bl_schlatter(label):
     text = path.read_text(errors="replace")
     num = lambda key: float(re.search(key + r"\s*=\s*([\d.Ee+-]+)", text).group(1))
     a = np.array([ln.split() for ln in _lines(path)], float)
-    Re_tau = a[1, 1] / a[1, 0]
-    return _bl(f"boundary layer Re_theta {num(r'Re_\{\\theta\}'):.0f} (Schlatter & Orlu)", a[:, 1], a[:, 2], a[:, 12], -a[:, 6],
-               Re_tau, num("c_f"))
+    Re_tau, Re_theta, cf = a[1, 1] / a[1, 0], num(r"Re_\{\\theta\}"), num("c_f")
+    others = []
+    if abs(Re_theta / 4000 - 1) <= 0.02:          # another group; the Re_theta difference removed with C_f ~ Re_theta^-1/4
+        others.append(("Sillero et al. 2013", abs(_sillero(4000)[1] * (Re_theta / 4000) ** -0.25 / cf - 1)))
+    return _bl(f"boundary layer Re_theta {Re_theta:.0f} (Schlatter & Orlu)", a[:, 1], a[:, 2], a[:, 12], -a[:, 6], Re_tau, cf, Re_theta, others)
 
 
 def bl_sillero(label=6500):
-    a = np.loadtxt(DATA / f"bl_zpg_sillero2013/profile_ReTheta_{label}.csv", delimiter=",", skiprows=1)
+    a, cf = _sillero(label)
     Re_tau = a[10, 1] / a[10, 0]
-    cf = 2 / (np.interp(1.0, a[:, 0], a[:, 2]) / 0.99) ** 2
-    return _bl(f"boundary layer Re_theta {label} (Sillero)", a[:, 1], a[:, 2], a[:, 3], -a[:, 7], Re_tau, cf)
+    ea = np.loadtxt(DATA / "bl_zpg_les_eitelamor2014/cases.csv", delimiter=",", skiprows=1, usecols=(1, 5))
+    others = [("Eitel-Amor et al. 2014, LES", abs(np.interp(label, ea[:, 0], ea[:, 1]) / cf - 1))]
+    return _bl(f"boundary layer Re_theta {label} (Sillero)", a[:, 1], a[:, 2], a[:, 3], -a[:, 7], Re_tau, cf, label, others)
+
+
+def line_of(fl):
+    """SPEC section 5: the largest of the source's own uncertainty (none stated for these), the difference from independent
+    sources and the source against itself; the floor only without the first two.  Returns (line, what set it)"""
+    if fl.get("others"):
+        name, diff = max(fl["others"], key=lambda o: o[1])
+        text = f"line {100 * diff:.2f}% (difference from {name})"
+        return diff, text + ("; narrower than 0.2%, about the solver's own accuracy" if diff < NARROW else "")
+    return CF_FLOOR, f"line {100 * CF_FLOOR:.1f}% (floor: no independent source at this condition)"
 
 
 def flows():
@@ -294,7 +354,9 @@ def a_priori(cand, fl):
     grid = np.unique(np.concatenate([[0.0], np.geomspace(0.05, y[-1], 240), at]))
     U, S, tau, muv = (np.interp(grid, fl["y"], fl[k]) for k in ("U", "S", "tau", "muv"))
     idx = np.searchsorted(grid, at)
-    err = law(cand, profile(grid, Re_tau, 1.0, U, S, tau, 1.0, fl["kind"]), idx) * S[idx] - muv[idx]
+    err = law(cand, profile(grid, Re_tau, 1.0, U, S, tau, 1.0, fl["kind"]), idx) - muv[idx]
+    if not np.all(np.isfinite(err)):
+        raise NoSolution("the law returned a value that is not finite")
     return float(np.abs(err).max()), float(np.sqrt(np.mean(err**2))), float(at[np.argmax(np.abs(err))])
 
 
@@ -358,38 +420,36 @@ def furuichi(re_d):
 
 
 def superpipe_row(cand, guard):
-    errs, lost, other = [], [], []
+    errs, lost = [], []
     surveys = superpipe()
     for s in surveys:
         Re_tau = s["Re_tau"]
+        f = furuichi(s["Re_b"])
+        line = max(SUPERPIPE, abs(f / s["lam"] - 1) if f else 0.0)         # the source's own, or the other facility
         try:
             got = []
-            for nodes in (120, 240):
+            for nodes in NODES:
                 with guard.solve("pipe", Re_b=float(s["Re_b"])) as g:
                     y, U, twice = velocity(cand, Re_tau, lambda v: 1 - v / Re_tau, "pipe", nodes)
                     eta = y / Re_tau
                     Ub = 2 * np.trapezoid(U * (1 - eta), eta)
                     g.result(Re_b=float(2 * Ub * Re_tau))
                 got.append(8 / Ub**2 / s["lam"] - 1)
-            if abs(got[1] - got[0]) > 0.005 or twice:
+            if abs(got[1] - got[0]) > min(0.002, line / 4) or twice:
                 lost.append(f"Re_D {s['Re_b']:.3g} (not converged or two roots)")
             else:
-                errs.append((got[1], s["Re_b"]))
+                errs.append((got[1], s["Re_b"], line))
         except NearRow:
             lost.append(f"Re_D {s['Re_b']:.3g} (landed near a row, withheld)")
         except Exception as e:
             lost.append(f"Re_D {s['Re_b']:.3g} ({type(e).__name__})")
-        f = furuichi(s["Re_b"])
-        if f:
-            other.append(abs(f / s["lam"] - 1))
     check = f"Superpipe, {len(surveys)} surveys clear of rows: C_f, solved"
-    said = f"line {100 * SUPERPIPE:.1f}% (the source's, doubled); " + (f"a second facility's fit differs from them by up to {100 * max(other):.1f}%" if other else "no second source")
     if not errs:
         return Row("CALIBRATION", check, CANT, "no solve: " + "; ".join(lost[:3])), len(surveys)
-    beyond = [e for e in errs if abs(e[0]) > SUPERPIPE]
+    beyond = [e for e in errs if abs(e[0]) > e[2]]
     worst = max(errs, key=lambda e: abs(e[0]))
-    detail = (f"C_f {100 * min(errs)[0]:+.2f}% to {100 * max(errs)[0]:+.2f}% (Re_D {surveys[0]['Re_b']:.3g} to {surveys[-1]['Re_b']:.3g}); "
-              f"worst at Re_D {worst[1]:.3g}; {len(beyond)} of {len(errs)} beyond; {said}")
+    detail = (f"C_f {100 * min(errs)[0]:+.2f}% to {100 * max(errs)[0]:+.2f}%; worst at Re_D {worst[1]:.3g}; {len(beyond)} of {len(errs)} beyond their line "
+              f"({100 * min(e[2] for e in errs):.1f}% to {100 * max(e[2] for e in errs):.1f}%: the source's 2.2%, or Furuichi's fit where it differs more)")
     if lost:
         detail += f"; {len(lost)} without a value: " + "; ".join(lost[:3])
     verdict = MISSED if beyond else (CANT if lost else MET)
@@ -433,6 +493,17 @@ def pipe_rows(re_b=None, within=NEAR_PIPE):
     return [i for i, r in rows if any(abs(s / r - 1) <= 0.002 for s in surveys)]
 
 
+def declared_rows(superpipe_used):
+    """what a law developed here has to count as calibration rows: every channel, open-channel and smooth-pipe row; the rows of
+    the Superpipe only if its surveys were read"""
+    spare = [] if superpipe_used else pipe_rows()
+    out = {}
+    for i, flow, _ in read_rows():
+        if flow in ("channel", "open_channel", "pipe") and i not in spare:
+            out.setdefault(flow, []).append(i)
+    return "; ".join(f"{flow} rows {', '.join(map(str, rows))}" for flow, rows in out.items())
+
+
 def calibration(cand, log, with_rows=False, with_superpipe=False):
     """rows of the table and the number of flows tried"""
     rows, tried = [], 0
@@ -451,27 +522,26 @@ def calibration(cand, log, with_rows=False, with_superpipe=False):
             rows.append(Row("CALIBRATION", f"{label}: C_f, solved", NA,
                             f"not compared: within {100 * NEAR_PIPE:.0f}% of pipe row {', '.join(map(str, near))} (--superpipe lifts this)"))
             continue
-        spread = fl["second"][1] if fl["second"] else None
-        line = max(CF_FLOOR, spread or 0.0)
-        said = (f"data spread {100 * spread:.1f}% ({fl['second'][0]})" if fl["second"] else "no second source") + f", line {100 * line:.1f}%"
+        line, said = line_of(fl)
+        what = "C_f, solved" + (" with the measured total stress" if fl["kind"] == "bl" else "")
         try:
-            coarse = solve(cand, fl, guard, 120)
-            cf, dU, twice = solve(cand, fl, guard, 240)
+            coarse = solve(cand, fl, guard, NODES[0])
+            cf, dU, twice = solve(cand, fl, guard, NODES[1])
             moved = abs(cf - coarse[0])
-            what = "C_f, solved" + (" with the measured total stress" if fl["kind"] == "bl" else "")
             detail = f"C_f {100 * cf:+.2f}%, largest U+ error {dU:+.2f}; {said}"
-            if moved > 0.005:
-                rows.append(Row("CALIBRATION", f"{label}: {what}", CANT, detail + f"; not converged, moved {100 * moved:.2f}% between grids"))
+            if moved > min(0.002, max(line, NARROW) / 4):
+                rows.append(Row("CALIBRATION", f"{label}: {what}", CANT,
+                                f"not converged (C_f moved {100 * moved:.2g}% between grids): numbers withheld"))
             elif twice:
-                rows.append(Row("CALIBRATION", f"{label}: {what}", CANT, detail + "; more than one dUdy carries the stress (smallest taken)"))
+                rows.append(Row("CALIBRATION", f"{label}: {what}", CANT, "more than one dUdy carries the stress: numbers withheld"))
             else:
                 ok = abs(cf) <= line
                 rows.append(Row("CALIBRATION", f"{label}: {what}", MET if ok else MISSED,
                                 detail if ok else detail + f"; beyond the line by {100 * (abs(cf) - line):.2f}%"))
         except NearRow:
-            rows.append(Row("CALIBRATION", f"{label}: C_f, solved", CANT, "the solution came within 2% of a scored row: numbers withheld"))
+            rows.append(Row("CALIBRATION", f"{label}: {what}", CANT, "the solution came within 2% of a scored row: numbers withheld"))
         except Exception as e:
-            rows.append(Row("CALIBRATION", f"{label}: C_f, solved", CANT, f"{type(e).__name__}: {e}"))
+            rows.append(Row("CALIBRATION", f"{label}: {what}", CANT, f"{type(e).__name__}: {e}"))
     if with_superpipe:
         row, n = superpipe_row(cand, guard)
         rows.append(row)

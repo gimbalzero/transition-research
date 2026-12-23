@@ -37,6 +37,3 @@ validation/turbmom_d81_k2d.ckpt/
 
 # Rights reserved by the source: rebuild with make_data.py, never commit (README there)
 /data/rotating_channel_budgets_kasagi/*.csv
-
-# the proving ground's local register lines (tools/proving_ground.py)
-proving_ground_count.txt

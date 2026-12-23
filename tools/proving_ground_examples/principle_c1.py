@@ -13,8 +13,8 @@ def wall(q, c):
     u_tau = np.sqrt(abs(q["tau_wall"]))
     eta = q["y"] / q["delta"]
     tau = q["tau"] / q["tau_wall"]
-    geometry = {"channel": "channel", "pipe": "pipe", "bl": "bl"}[q["geometry"]]
-    # outside the boundary layer the measured stress is zero; the outer edge is delta99 with the factor c
-    edge = c["c"] if geometry == "bl" else None
+    # no flow name is given: a surrounding wall means transverse curvature (the factor q); no wall beyond means a free outer edge
+    geometry = "pipe" if np.isfinite(q["R_outer"]) else "open"
+    edge = None if np.isfinite(q["R_outer"]) or np.isfinite(q["gap"]) else c["c"]
     lp = length(q["y"] * u_tau / q["nu"], tau, geometry, eta, edge, const=c)
     return {"l": float(lp) * q["nu"] / u_tau}

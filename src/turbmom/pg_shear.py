@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .pg_core import CANT, MET, MISSED, NA, NOT_HERE, SHOWN, Row
+from .pg_core import AS_EXPECTED, CANT, DIFFERS, MET, MISSED, NA, SHOWN, WARNING, Row
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 I3 = np.eye(3)
@@ -34,6 +34,7 @@ class Model:
 
     def __init__(self, cand):
         self.c, self._start, self._rate, self._stress = cand.c, cand.shear_start, cand.shear_rate, cand.shear_stress
+        self.needs_dg = cand.needs_dg
 
     def start(self, R, eps):
         s = self._start(np.array(R, float), float(eps), self.c)
@@ -42,14 +43,16 @@ class Model:
             raise NotTestable(f"carried quantity {', '.join(odd)} is neither a scalar nor a 3x3 tensor")
         return {k: np.array(v, float) if np.ndim(v) else float(v) for k, v in s.items()}
 
-    def rate(self, G, Om, s):
-        out = self._rate(G, Om, s, self.c)
+    def rate(self, G, Om, s, dG=None):
+        more = (0 * I3 if dG is None else dG,) if self.needs_dg else ()
+        out = self._rate(G, Om, s, dict(self.c), *more)
         return {k: out[k] for k in s}
 
-    def stress(self, G, Om, s):
+    def stress(self, G, Om, s, dG=None):
         if self._stress is None:
             return np.asarray(s["R"], float)
-        return np.asarray(self._stress(G, Om, s, self.c), float)
+        more = (0 * I3 if dG is None else dG,) if self.needs_dg else ()
+        return np.asarray(self._stress(G, Om, s, dict(self.c), *more), float)
 
     @staticmethod
     def add(s, h, ds):
@@ -105,6 +108,21 @@ def _turn(s, Q):
     return {k: Q @ v @ Q.T if np.ndim(v) else v for k, v in s.items()}
 
 
+def _size(*arrays):
+    return max(max(float(np.abs(np.asarray(a)).max()) for a in arrays), 1e-30)
+
+
+def _worst(a, b):
+    """the larger of two mismatches; not-a-number stays (python's max would drop it)"""
+    return float(np.maximum(a, b))
+
+
+def _said(worst, tol, text):
+    if not np.isfinite(worst):
+        return False, "the law returned a value that is not a number"
+    return worst < tol, f"{text} {worst:.1e}"
+
+
 def exact(cand):
     m, rows = Model(cand), []
 
@@ -112,53 +130,79 @@ def exact(cand):
         try:
             verdict, detail = fn()
             rows.append(Row("EXACT", check, verdict if isinstance(verdict, str) else (MET if verdict else MISSED), detail, proves))
+        except FloatingPointError as e:                      # the law's own values stopped being numbers or an energy
+            rows.append(Row("EXACT", check, MISSED, f"on the way to this check {e}", proves))
         except Exception as e:
             rows.append(Row("EXACT", check, CANT, f"{type(e).__name__}: {e}", proves))
+
+    def states():
+        first = _sheared(m)
+        second = m.run(np.diag([0.5, -0.2, -0.3]) + SHEAR, frame(-0.3), m.start(ISO, 0.5), 0.0, [1.5])[0]
+        return [first, second]
 
     def dimensions():
         a, b = 3.7, 0.23
         k_f, e_f = (a / b) ** 2, a * a / b**3
         one = m.run(SHEAR, frame(-0.3), m.start(ISO, 0.25), 0.0, [2.0])[0]
         two = m.run(SHEAR / b, frame(-0.3) / b, m.start(ISO * k_f, 0.25 * e_f), 0.0, [2.0 * b], dt=0.02 * b)[0]
-        R1, R2 = m.stress(SHEAR, frame(-0.3), one) * k_f, m.stress(SHEAR / b, frame(-0.3) / b, two)
-        off = np.abs(R2 - R1).max() / np.abs(R1).max()
-        return off < 1e-8, f"largest change under new units of length and time {off:.1e}"
+        dG = 0.4 * np.diag([1.0, -1.0, 0.0])
+        R1 = m.stress(SHEAR, frame(-0.3), one, dG) * k_f
+        R2 = m.stress(SHEAR / b, frame(-0.3) / b, two, dG / b**2)
+        return _said(np.abs(R2 - R1).max() / _size(R1), 1e-8, "largest change under new units of length and time")
 
     def covariance():
         rng = np.random.default_rng(3)
-        s, G, Om = _sheared(m), SHEAR + 0.3 * np.diag([1.0, -0.4, -0.6]), frame(-0.4)
+        G, Om = SHEAR + 0.3 * np.diag([1.0, -0.4, -0.6]), frame(-0.4)
+        dG = np.array([[0.2, 0.1, 0.0], [-0.3, -0.2, 0.0], [0.0, 0.0, 0.0]])
         worst = 0.0
-        for det in (1, -1):
-            Q = np.linalg.qr(rng.normal(size=(3, 3)))[0]
-            Q = Q * np.array([np.linalg.det(Q) * det, 1, 1])
-            st, stQ = s, _turn(s, Q)
-            R, RQ = m.stress(G, Om, st), m.stress(Q @ G @ Q.T, Q @ Om @ Q.T, stQ)
-            ds, dsQ = m.rate(G, Om, st), m.rate(Q @ G @ Q.T, Q @ Om @ Q.T, stQ)
-            size = max(np.abs(R).max(), 1e-30)
-            worst = max(worst, np.abs(RQ - Q @ R @ Q.T).max() / size)
-            for k in s:
-                want = Q @ ds[k] @ Q.T if np.ndim(s[k]) else ds[k]
-                worst = max(worst, np.abs(dsQ[k] - want).max() / max(np.abs(np.asarray(ds[k])).max(), size))
-        return worst < 1e-8, f"largest mismatch under turned and mirrored axes {worst:.1e}"
+        for s in states():
+            for det in (1, -1):
+                Q = np.linalg.qr(rng.normal(size=(3, 3)))[0]
+                Q = Q * np.array([np.linalg.det(Q) * det, 1, 1])
+                turn = lambda T: Q @ T @ Q.T
+                stQ = _turn(s, Q)
+                R, RQ = m.stress(G, Om, s, dG), m.stress(turn(G), turn(Om), stQ, turn(dG))
+                ds, dsQ = m.rate(G, Om, s, dG), m.rate(turn(G), turn(Om), stQ, turn(dG))
+                worst = _worst(worst, np.abs(RQ - turn(R)).max() / _size(R))
+                for k in s:
+                    want = turn(ds[k]) if np.ndim(s[k]) else ds[k]
+                    worst = _worst(worst, np.abs(dsQ[k] - want).max() / _size(ds[k], np.asarray(s[k])))
+        return _said(worst, 1e-8, "largest mismatch under turned and mirrored axes")
 
     def rotating_frame():
-        s = _sheared(m)
-        worst, at = 0.0, 0.0
-        for R in (-1.0, -0.4, 0.8):
-            G, Om, h = SHEAR, frame(R), 1e-6
-            zero = 0 * I3
-            stress_in = lambda e: m.stress(G, zero, m.add(s, e, m.rate(G, zero, s)))
-            G_rot = lambda t: G - Om - t * (Om @ G - G @ Om)          # to first order in t
-            stress_rot = lambda e: m.stress(G_rot(e), Om, m.add(s, e, m.rate(G - Om, Om, s)))
-            R0 = m.stress(G, zero, s)
-            d_in = (stress_in(h) - stress_in(-h)) / (2 * h)
-            d_rot = (stress_rot(h) - stress_rot(-h)) / (2 * h)
-            want = d_in - (Om @ R0 - R0 @ Om)
-            size = np.abs(d_in).max() + np.abs(Om @ R0 - R0 @ Om).max() + np.abs(R0).max()
-            off = max(np.abs(m.stress(G - Om, Om, s) - R0).max(), np.abs(d_rot - want).max()) / size
-            if off > worst:
-                worst, at = off, R
-        return worst < 1e-6, f"same flow seen from a rotating frame: largest mismatch {worst:.1e}" + (f" (frame rate R = {at})" if worst >= 1e-6 else "")
+        """every rate, not only the stresses: a scalar's rate is the same for both observers, a tensor's differs by the turning"""
+        worst, at, what = 0.0, 0.0, ""
+        zero = 0 * I3
+        for s in states():
+            for R in (-1.0, -0.4, 0.8):
+                G, Om = SHEAR, frame(R)
+                dG_rot = -(Om @ G - G @ Om)                       # G constant for the fixed observer
+                inside, turned = m.rate(G, zero, s), m.rate(G - Om, Om, s, dG_rot)
+                found = []
+                for k in s:
+                    want = inside[k] - (Om @ s[k] - s[k] @ Om) if np.ndim(s[k]) else inside[k]
+                    found.append((np.abs(turned[k] - want).max() / _size(inside[k], want, np.asarray(s[k])), f"rate of {k}"))
+                R0, R1 = m.stress(G, zero, s), m.stress(G - Om, Om, s, dG_rot)
+                found.append((np.abs(R1 - R0).max() / _size(R0), "stresses"))
+                h = 1e-6
+                d_in = (m.stress(G, zero, m.add(s, h, inside)) - m.stress(G, zero, m.add(s, -h, inside))) / (2 * h)
+                G_at = lambda t: G - Om + t * dG_rot
+                d_rot = (m.stress(G_at(h), Om, m.add(s, h, turned), dG_rot) - m.stress(G_at(-h), Om, m.add(s, -h, turned), dG_rot)) / (2 * h)
+                want = d_in - (Om @ R0 - R0 @ Om)
+                found.append((np.abs(d_rot - want).max() / _size(d_in, Om @ R0 - R0 @ Om, R0), "rate of the stresses"))
+                for off, name in found:
+                    if not off <= worst:
+                        worst, at, what = float(off), R, name
+        ok, text = _said(worst, 1e-6, "same flow seen from a rotating frame: largest mismatch")
+        return ok, text + ("" if ok else f" ({what}, frame rate R = {at})")
+
+    def symmetric():
+        worst = 0.0
+        for s in states():
+            for R in (-1.0, 0.8):
+                T = m.stress(SHEAR, frame(R), s)
+                worst = _worst(worst, np.abs(T - T.T).max() / _size(T))
+        return _said(worst, 1e-10, "largest asymmetry of <u_i u_j>")
 
     def decay_isotropic():
         zero = 0 * I3
@@ -166,15 +210,18 @@ def exact(cand):
         R = [ISO] + [m.stress(zero, zero, s) for s in out]
         b = max(np.abs(aniso(r)).max() for r in R[1:])
         k = [np.trace(r) / 2 for r in R]
-        ok = b < 1e-8 and all(x >= y - 1e-12 for x, y in zip(k, k[1:]))
+        ok = bool(np.isfinite(b) and b < 1e-8 and all(x >= y - 1e-12 for x, y in zip(k, k[1:])))
         return ok, f"anisotropy {b:.1e}; k goes {k[0]:.3g} -> {k[-1]:.3g} by t = 4 k0/eps0"
 
     def rotation_no_shear():
         zero, Om = 0 * I3, frame(4.0)
         out = m.run(zero, Om, m.start(ISO, 1.0), 0.0, [0.5, 1.0, 2.0, 4.0], dt=0.01)
-        R = [m.stress(zero, Om, s) for s in out]
-        b = max(np.abs(aniso(r)).max() for r in R)
-        return b < 1e-8, f"isotropic turbulence in a rotating frame: anisotropy {b:.1e}"
+        b = 0.0
+        for s in out:
+            b = _worst(b, np.abs(aniso(m.stress(zero, Om, s))).max())
+        if not np.isfinite(b):
+            return False, "the law returned a value that is not a number"
+        return AS_EXPECTED if b < 1e-8 else DIFFERS, f"isotropic turbulence in a rotating frame: anisotropy {b:.1e}"
 
     histories = [(f"shear, Sk/eps {sk}, R {R}", SHEAR, frame(R), 2 / 3 * I3, 1.0 / sk, 10.0)
                  for sk in (2, 18, 100) for R in (-1.5, -1.0, -0.5, 0.0, 0.5, 1.0)]
@@ -186,12 +233,14 @@ def exact(cand):
         for name, G, Om, R0, eps, T in histories:
             try:
                 times = list(np.linspace(T / 20, T, 20))
-                states = m.run(G, Om, m.start(R0, eps), 0.0, times, dt=min(0.02, 0.4 * eps))
-                for s in [m.start(R0, eps)] + states:
+                got = m.run(G, Om, m.start(R0, eps), 0.0, times, dt=min(0.02, 0.4 * eps))
+                for s in [m.start(R0, eps)] + got:
                     R, k, dk, e = m.balance(G, Om, s)
-                    eig = np.linalg.eigvalsh(R).min() / k
-                    worst_eig = min(worst_eig, eig)
-                    worst_eps = min(worst_eps, e / (abs(np.sum(R * G)) + abs(dk) + 1e-30))
+                    eig = np.linalg.eigvalsh((R + R.T) / 2).min() / k
+                    share = e / (abs(np.sum(R * G)) + abs(dk) + 1e-30)
+                    if not (np.isfinite(eig) and np.isfinite(share)):
+                        raise FloatingPointError("not a number")
+                    worst_eig, worst_eps = min(worst_eig, eig), min(worst_eps, share)
                     if eig < -1e-8 and name not in bad:
                         bad.append(name)
             except Exception as e:
@@ -201,10 +250,11 @@ def exact(cand):
                     + (f"; fails in {len(bad)}: {', '.join(bad[:3])}" if bad else ""))
 
     guarded("shear: dimensions", "proves: homogeneous under one rescaling of one history.  Not: that no constant carries a unit", dimensions)
-    guarded("shear: turned and mirrored axes", "proves: the same law in every axis system, at one sheared state.  Not: other states", covariance)
-    guarded("shear: change of rotating frame", "proves: at one state, rotation enters as the equations of motion require.  Not: that the response to rotation is right", rotating_frame)
-    guarded("shear: isotropic decay", "proves: decays and stays isotropic.  Not: the rate", decay_isotropic)
-    guarded("shear: zero shear in a rotating frame", "proves: rotation alone makes no anisotropy.  Exact for linear terms; real turbulence changes its length scales", rotation_no_shear)
+    guarded("shear: turned and mirrored axes", "proves: the same law in every axis system, at two sheared states.  Not: other states", covariance)
+    guarded("shear: change of rotating frame", "proves: at two states, every rate transforms as the equations of motion require.  Not: that the response to rotation is right", rotating_frame)
+    guarded("shear: symmetric stresses", "proves: <u_i u_j> = <u_j u_i> at these states", symmetric)
+    guarded("shear: isotropic decay", "proves: decays and stays isotropic (symmetry).  Not: the rate", decay_isotropic)
+    guarded("shear: zero shear in a rotating frame", "an expectation, not a theorem: exact for linear terms only; real turbulence may grow anisotropic", rotation_no_shear)
     guarded("shear: realisability", "proves: non-negative normal stresses and dissipation on these histories only.  Not: everywhere", realisable)
     rows.append(Row("EXACT", "shear: vanishing viscosity", NA, "the homogeneous interface has no viscosity"))
     return rows
@@ -253,49 +303,59 @@ def rogers_moin(run):
     return S, _table(path, 6)
 
 
-def equilibrium(m):
-    """state the law runs to in plain shear: b11, b22, b12, P/eps, and how far it still moves"""
-    s, out = m.start(ISO, 0.25), []
-    t = 0.0
-    for T in (60.0, 100.0):
-        s = m.run(SHEAR, 0 * I3, s, t, [T], dt=0.04)[0]
-        t = T
-        R, k, dk, eps = m.balance(SHEAR, 0 * I3, s)
-        b = aniso(R)
-        out.append(np.array([b[0, 0], b[1, 1], b[0, 1], -R[0, 1] / eps]))
-    return out[1], float(np.abs(out[1] - out[0]).max())
+def source_groups():
+    """b11, b22, b12, P/eps of four sources: the runs of a source are averaged (Tavoularis & Corrsin; Tavoularis & Karnik;
+    Rogers & Moin; Sarkar).  Two of them share an author."""
+    runs = plain_shear_sources()
+    groups = dict(TC=["Tavoularis & Corrsin"], TK=["Tavoularis & Karnik A", "Tavoularis & Karnik G"],
+                  RM=["Rogers & Moin u", "Rogers & Moin w", "Rogers & Moin x"], Sarkar=["HOM24"])
+    return {name: np.mean([runs[r] for r in members], axis=0) for name, members in groups.items()}
+
+
+# S k/eps at St = 0 of the two simulated sources (hom23*U.dat: 2.36; HOM24/velocity.dat: 2.60)
+STARTS = (2.36, 2.60)
+
+
+def like_st(m):
+    """the law from isotropy at the simulations' starting S k/eps, averaged over St 8 to 16 as the sources are"""
+    out = []
+    for sk in STARTS:
+        states = m.run(SHEAR, 0 * I3, m.start(ISO, 1.0 / sk), 0.0, list(np.arange(8.0, 16.5, 1.0)))
+        values = []
+        for s in states:
+            R, k, dk, eps = m.balance(SHEAR, 0 * I3, s)
+            b = aniso(R)
+            values.append([b[0, 0], b[1, 1], b[0, 1], -R[0, 1] / eps])
+        out.append(np.mean(values, axis=0))
+    return np.mean(out, axis=0)
 
 
 def calibration(cand):
     m, rows, tried = Model(cand), [], 0
-    src = np.array(list(plain_shear_sources().values()))
-    mean, sd = src.mean(0), src.std(0, ddof=1)
+    src = np.array(list(source_groups().values()))
+    centre = src.mean(0)
+    half = np.abs(src - centre).max(0)                  # every source meets the line it is part of
     tried += 1
     try:
-        got, moved = equilibrium(m)
-        names = ("b11", "b22", "b12", "P/eps")
-        for i, n in enumerate(names):
-            lo, hi = (src[:, 3].min(), src[:, 3].max()) if i == 3 else (mean[i] - sd[i], mean[i] + sd[i])
-            line = f"seven sources {mean[i]:+.3f}, " + (f"range {lo:.2f} to {hi:.2f}" if i == 3 else f"spread {sd[i]:.3f}")
-            detail = f"{got[i]:+.3f}; {line}"
-            if moved > 0.005:
-                rows.append(Row("CALIBRATION", f"plain shear, long-time {n}", CANT, detail + f"; still moving ({moved:.3f})"))
-                continue
-            ok = lo <= got[i] <= hi
-            miss = lo - got[i] if got[i] < lo else got[i] - hi
-            rows.append(Row("CALIBRATION", f"plain shear, long-time {n}", MET if ok else MISSED, detail if ok else detail + f"; outside by {miss:.2g}"))
+        got = like_st(m)
+        for i, n in enumerate(("b11", "b22", "b12", "P/eps")):
+            off = abs(got[i] - centre[i])
+            ok = bool(off <= half[i])
+            detail = f"{got[i]:+.3f}; four sources {centre[i]:+.3f}, line {half[i]:.3f} (the farthest source)"
+            rows.append(Row("CALIBRATION", f"plain shear, St 8-16, {n}", MET if ok else MISSED,
+                            detail if ok else detail + f"; beyond by {off - half[i]:.2g}"))
     except Exception as e:
-        rows.append(Row("CALIBRATION", "plain shear, long-time state", CANT, f"{type(e).__name__}: {e}"))
+        rows.append(Row("CALIBRATION", "plain shear, St 8-16", CANT, f"{type(e).__name__}: {e}"))
     for run in "uwx":
+        tried += 1
         try:
             S, d = rogers_moin(run)
             d = d[(d[:, 0] >= 4) & (d[:, 0] <= 16)]
             St = d[:, 0]
             R = [np.array([[r[1], r[4], 0], [r[4], r[2], 0], [0, 0, r[3]]]) for r in d]
             k0 = np.trace(R[0]) / 2
-            G = SHEAR
-            states = m.run(G, 0 * I3, m.start(R[0] / k0, d[0, 5] / (S * k0)), St[0], list(St[1:]))
-            got = [m.stress(G, 0 * I3, s) for s in states]
+            states = m.run(SHEAR, 0 * I3, m.start(R[0] / k0, d[0, 5] / (S * k0)), St[0], list(St[1:]))
+            got = [m.stress(SHEAR, 0 * I3, s) for s in states]
             err = np.array([aniso(a) - aniso(b) for a, b in zip(got, R[1:])])
             rms = [np.sqrt(np.mean(err[:, i, j] ** 2)) for i, j in ((0, 0), (1, 1), (0, 1))]
             kk = np.trace(got[-1]) / np.trace(R[-1] / k0)
@@ -368,10 +428,22 @@ def window(m, pe):
     return float(beta), edge(0.0, -2.5), edge(0.0, 1.5)
 
 
+def sense(model, measured):
+    """the words of the warning: does the law's shear stress change with rotation the way the simulation's does?"""
+    model = np.asarray(model, float)
+    if not np.all(np.isfinite(model)):
+        return "no value"
+    if np.all(np.abs(model - 1) < 0.02):
+        return "not at all"
+    return "right sense" if (model.mean() - 1) * (np.mean(measured) - 1) > 0 else "wrong sense"
+
+
 def hint(cand):
+    """a warning and nothing more (judge, v2_ten_ideas finding 2): no target number is printed"""
     m, rows = Model(cand), []
     data = brethouwer()
     for R in (-0.5, -1.0):
+        check = f"rotating shear, response at R = {R:g}"
         try:
             model, meas = [], []
             for series in "AB":
@@ -384,23 +456,8 @@ def hint(cand):
                     runs[r] = [-aniso(m.stress(SHEAR, frame(r), s))[0, 1] for s in states]
                 model += [a / b for a, b in zip(runs[R], runs[0.0])]
                 meas += [data[(R, series)][t] / data[(0.0, series)][t] for t in St]
-            lo, hi = min(meas), max(meas)
-            inside = sum(lo <= x <= hi for x in model)
-            word = "inside" if inside == len(model) else ("outside" if inside == 0 else "partly inside")
-            rows.append(Row("HINT", f"rotating shear, -b12 at R = {R:g} over R = 0", SHOWN,
-                            f"law {min(model):.2f} to {max(model):.2f}; simulation {lo:.2f} to {hi:.2f}: {word}"))
+            word = sense(model, meas)
+            rows.append(Row("WARNING", check, SHOWN if word == "right sense" else WARNING, f"responds: {word}"))
         except Exception as e:
-            rows.append(Row("HINT", f"rotating shear, -b12 at R = {R:g} over R = 0", CANT, f"{type(e).__name__}: {e}"))
-    try:
-        s = m.start(ISO, 1.0)
-        if set(s) != {"R", "eps"}:
-            raise LookupError("needs the state {R, eps}")
-        for pe in (1.0, 1.6):
-            beta, lo, hi = window(m, pe)
-            rows.append(Row("HINT", f"equilibrium stresses held at P/eps {pe:g}", SHOWN,
-                            f"length slope beta {beta:.2f}; a stress for R from {lo:+.2f} to {hi:+.2f}"))
-    except LookupError as e:
-        rows.append(Row("HINT", "equilibrium stresses held at P/eps", NA, str(e)))
-    except Exception as e:
-        rows.append(Row("HINT", "equilibrium stresses held at P/eps", CANT, f"{type(e).__name__}: {e}"))
+            rows.append(Row("WARNING", check, CANT, f"{type(e).__name__}: {e}"))
     return rows, 1

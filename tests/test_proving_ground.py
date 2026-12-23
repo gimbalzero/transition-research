@@ -8,14 +8,14 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 import proving_ground as PG  # noqa: E402
-from turbmom import pg_pressure_strain, pg_shear, pg_wall, principle, rans1d  # noqa: E402
-from turbmom.pg_core import CANT, MET, MISSED, NOT_HERE, Candidate  # noqa: E402
+from turbmom import pg_register, pg_shear, pg_wall, principle, rans1d  # noqa: E402
+from turbmom.pg_core import AS_EXPECTED, CANT, DIFFERS, MET, MISSED, NA, NOT_HERE, Candidate  # noqa: E402
 
 EX = ROOT / "tools/proving_ground_examples"
 
 
-def table(name, part):
-    cand = Candidate(EX / f"{name}.py")
+def table(path, part):
+    cand = Candidate(EX / f"{path}.py" if isinstance(path, str) else path)
     with np.errstate(all="ignore"):
         return {r.check: r for r in part(cand)}
 
@@ -24,15 +24,30 @@ def verdicts(rows):
     return {k: r.verdict for k, r in rows.items()}
 
 
+def write(tmp_path, name, text):
+    p = tmp_path / name
+    p.write_text(text)
+    return p
+
+
+def variant(tmp_path, base, more, name="variant.py"):
+    return write(tmp_path, name, (EX / f"{base}.py").read_text() + "\n" + more)
+
+
+def wall_file(tmp_path, body, name="law.py", head=""):
+    return write(tmp_path, name, "import numpy as np\nNAME = 'made up'\nCONSTANTS = {'a': (0.41, 'made up')}\n" + head + "\n" + body)
+
+
+# ---------------------------------------------------------------- exact checks
+
 @pytest.mark.parametrize("name", ["mixing_length", "principle_c1"])
-def test_sound_wall_laws_meet_every_exact_limit(name):
+def test_sound_wall_laws_break_no_theorem(name):
     got = verdicts(table(name, pg_wall.exact))
-    assert all(v == MET for k, v in got.items() if k != "wall: realisability"), got
+    assert set(got.values()) <= {MET, AS_EXPECTED, NA}, got
 
 
 def test_wrong_dimension_fails():
-    got = verdicts(table("bad_dimension", pg_wall.exact))
-    assert got["wall: dimensions"] == MISSED
+    assert verdicts(table("bad_dimension", pg_wall.exact))["wall: dimensions"] == MISSED
 
 
 def test_frame_dependence_fails_in_both_parts():
@@ -40,25 +55,170 @@ def test_frame_dependence_fails_in_both_parts():
     assert verdicts(table("frame_dependent", pg_shear.exact))["shear: change of rotating frame"] == MISSED
 
 
+@pytest.mark.parametrize("name", ["lrr_ip", "lrr_qi", "ssg"])
+def test_published_models_break_no_theorem(name):
+    assert MISSED not in verdicts(table(name, pg_shear.exact)).values()
+
+
 def test_reynolds_stress_law_without_coriolis_fails_the_frame(tmp_path):
-    bad = tmp_path / "no_coriolis.py"
-    bad.write_text((EX / "ssg.py").read_text() + "\nimport numpy as np\n_rate = shear_rate\n\n\n"
-                   "def shear_rate(G, Om, s, c):\n    out = dict(_rate(G, Om, s, c))\n"
-                   "    out['R'] = out['R'] + 2 * (Om @ s['R'] - s['R'] @ Om)\n    return out\n")
-    rows = {r.check: r.verdict for r in pg_shear.exact(Candidate(bad))}
-    assert rows["shear: change of rotating frame"] == MISSED
+    bad = variant(tmp_path, "ssg", "_rate = shear_rate\n\n\ndef shear_rate(G, Om, s, c):\n    out = dict(_rate(G, Om, s, c))\n"
+                                   "    out['R'] = out['R'] + 2 * (Om @ s['R'] - s['R'] @ Om)\n    return out\n")
+    assert verdicts(table(bad, pg_shear.exact))["shear: change of rotating frame"] == MISSED
 
 
-# version 1: what is known from its calibration on channels (kappa, A, p) and a pipe (q)
-def test_version_1_on_the_calibration_profiles():
-    cand = Candidate(EX / "principle_c1.py")
+def test_the_judges_law_with_frame_rotation_in_the_dissipation_fails(tmp_path):
+    bad = variant(tmp_path, "ssg", "import numpy as np\n_rate = shear_rate\n\n\ndef shear_rate(G, Om, s, c):\n    out = dict(_rate(G, Om, s, c))\n"
+                                   "    out['eps'] = out['eps'] - s['eps'] * np.sqrt(np.sum(Om * Om) / 2)\n    return out\n")
+    row = table(bad, pg_shear.exact)["shear: change of rotating frame"]
+    assert row.verdict == MISSED and "rate of eps" in row.detail
+
+
+def test_not_a_number_is_a_failure(tmp_path):
+    bad = variant(tmp_path, "ssg", "import numpy as np\n_rate = shear_rate\n\n\ndef shear_rate(G, Om, s, c):\n    out = dict(_rate(G, Om, s, c))\n"
+                                   "    if np.any(Om != 0):\n        out['eps'] = np.nan\n    return out\n")
+    got = verdicts(table(bad, pg_shear.exact))
+    assert got["shear: change of rotating frame"] == MISSED and got["shear: turned and mirrored axes"] == MISSED
+    nan_wall = wall_file(tmp_path, "def wall(q, c):\n    return {'nu_t': np.nan if q['Omega'] else c['a'] * q['y']}\n")
+    assert verdicts(table(nan_wall, pg_wall.exact))["wall: dimensions"] == MISSED
+
+
+def test_asymmetric_stresses_fail(tmp_path):
+    bad = variant(tmp_path, "ke_eddy_viscosity", "_stress = shear_stress\n\n\ndef shear_stress(G, Om, s, c):\n"
+                                                 "    T = _stress(G, Om, s, c).copy()\n    T[0, 1] *= 1.2\n    return T\n")
+    assert verdicts(table(bad, pg_shear.exact))["shear: symmetric stresses"] == MISSED
+
+
+def test_a_stress_law_runs_and_a_diverging_eddy_viscosity_is_only_differs(tmp_path):
+    share = "    yp = q['y'] * np.sqrt(abs(q['tau_wall'])) / q['nu']\n    f = yp**3 / (yp**3 + 3000)\n"
+    stress = wall_file(tmp_path, "def wall(q, c):\n" + share + "    return {'stress': q['tau'] * f}\n", "stress.py")
+    viscosity = wall_file(tmp_path, "def wall(q, c):\n" + share +
+                          "    return {'nu_t': abs(q['tau']) * f / abs(q['dUdy']) if q['dUdy'] else np.inf}\n", "viscosity.py")
+    got = verdicts(table(stress, pg_wall.exact))
+    assert got["wall: dimensions"] == got["wall: flow reversal and mirror"] == got["wall: order at the wall"] == MET
+    assert got["wall: zero mean shear"] == AS_EXPECTED
+    assert verdicts(table(viscosity, pg_wall.exact))["wall: zero mean shear"] == DIFFERS
+    fl = pg_wall.flows()[0]
+    for law in (stress, viscosity):
+        U = pg_wall.velocity(Candidate(law), fl["Re_tau"], lambda v: 1 - v / fl["Re_tau"], "channel", 120)[1]
+        assert np.isfinite(U).all() and U[-1] > 0
+
+
+def test_the_turning_of_the_strain_axes_can_be_written(tmp_path):
+    base = ("NEEDS_DG = True\nimport numpy as np\n_r, _s = shear_rate, shear_stress\n\n\ndef shear_stress(G, Om, s, c, dG):\n"
+            "    S, dS = (G + G.T) / 2, (dG + dG.T) / 2\n    turn = {TURN}\n    f = 1 / (1 + 0.1 * np.sum(turn * turn) * (s['k'] / s['eps']) ** 4)\n"
+            "    return 2 / 3 * s['k'] * np.eye(3) - f * (_s(G, Om, s, c) * 0 + 2 * c['cmu'] * s['k'] ** 2 / s['eps'] * S)\n\n\n"
+            "def shear_rate(G, Om, s, c, dG):\n    P = -np.sum(shear_stress(G, Om, s, c, dG) * G)\n"
+            "    return {'k': P - s['eps'], 'eps': s['eps'] / s['k'] * (c['ce1'] * P - c['ce2'] * s['eps'])}\n")
+    good = variant(tmp_path, "ke_eddy_viscosity", base.replace("{TURN}", "dS + Om @ S - S @ Om"), "good.py")
+    bad = variant(tmp_path, "ke_eddy_viscosity", base.replace("{TURN}", "dS"), "bad.py")
+    assert verdicts(table(good, pg_shear.exact))["shear: change of rotating frame"] == MET
+    assert verdicts(table(bad, pg_shear.exact))["shear: change of rotating frame"] == MISSED
+
+
+def test_no_flow_name_reaches_a_law_and_a_constant_is_one_number(tmp_path):
+    peek = wall_file(tmp_path, "def wall(q, c):\n    assert 'geometry' not in q\n    return {'nu_t': c['a'] * q['y']}\n")
+    assert CANT not in verdicts(table(peek, pg_wall.exact)).values()
+    per_flow = write(tmp_path, "per_flow.py", "CONSTANTS = {'a': ({'pipe': 1.0, 'channel': 2.0}, 'made up')}\ndef wall(q, c):\n    return {'nu_t': 0}\n")
+    with pytest.raises(ValueError, match="one finite number"):
+        Candidate(per_flow)
+
+
+def test_a_non_local_law_gives_the_local_answer_when_it_is_local(tmp_path):
+    prof = variant(tmp_path, "mixing_length", "PROFILE = True\n")
+    one, two = Candidate(EX / "mixing_length.py"), Candidate(prof)
+    assert verdicts(table("mixing_length", pg_wall.exact)) == verdicts(table(prof, pg_wall.exact))
+    fl = pg_wall.flows()[0]
+    a, b = (pg_wall.velocity(c, fl["Re_tau"], lambda v: 1 - v / fl["Re_tau"], "channel", 240)[1][-1] for c in (one, two))
+    assert a == pytest.approx(b, rel=1e-6)
+    assert pg_wall.a_priori(one, fl) == pytest.approx(pg_wall.a_priori(two, fl), rel=1e-9)
+
+
+def test_what_cannot_be_run_is_not_failed(tmp_path):
+    wall = write(tmp_path, "two_equation.py", "NAME = 'k-omega in a wall layer'\nCONSTANTS = {}\nTRANSPORT = 'k and omega'\n")
+    vec = write(tmp_path, "vector.py", "import numpy as np\nNAME = 'carries a vector'\nCONSTANTS = {}\n"
+                "def shear_start(R, eps, c):\n    return {'p': np.zeros(3), 'eps': eps}\ndef shear_rate(G, Om, s, c):\n    return dict(s)\n")
+    for path in (wall, vec):
+        rows = PG.run(path, register=tmp_path / "register.csv")[1]
+        assert [r.verdict for r in rows] == [NOT_HERE]
+
+
+# ---------------------------------------------------------------- the register
+
+def test_development_runs_read_no_data_and_are_all_recorded(tmp_path):
+    opened, listening = [], [True]
+    sys.addaudithook(lambda event, args: opened.append(str(args[0])) if listening and event == "open" else None)
+    reg = tmp_path / "register.csv"
+    for name in ("mixing_length", "ssg", "mixing_length"):
+        record = PG.run(EX / f"{name}.py", register=reg)[2]
+        assert record["M"] == 0
+    listening.clear()
+    assert not [p for p in opened if str(ROOT / "data") in p or "frozen_inputs" in p]
+    assert [r["mode"] for r in pg_register.read(reg)] == ["exact", "exact"] and record["new"] is False
+
+
+def test_evaluate_wants_a_committed_file(tmp_path):
+    law = variant(tmp_path, "mixing_length", "")
+    with pytest.raises(pg_register.Refused, match="commit"):
+        PG.run(law, evaluate=True, register=tmp_path / "register.csv")
+    with pytest.raises(pg_register.Refused, match="evaluate"):
+        PG.run(law, superpipe=True, register=tmp_path / "register.csv")
+    assert not (tmp_path / "register.csv").exists()
+
+
+def test_calibration_errors_are_shown_once_per_form(tmp_path, monkeypatch):
+    monkeypatch.setattr(pg_register, "committed", lambda p: True)        # stands in for a commit
+    monkeypatch.setattr(pg_wall, "flows", lambda: [])
+    reg = tmp_path / "register.csv"
+    one = variant(tmp_path, "mixing_length", "", "one.py")
+    two = write(tmp_path, "two.py", one.read_text().replace("0.41", "0.40").replace("van Driest damping", "another name"))
+    other = variant(tmp_path, "mixing_length", "def helper():\n    return None\n", "other.py")
+    assert PG.run(one, evaluate=True, register=reg)[2]["new"]
+    assert PG.run(one, evaluate=True, register=reg)[2]["new"] is False            # the same file again shows nothing new
+    with pytest.raises(pg_register.Refused, match="already shown"):
+        PG.run(two, evaluate=True, register=reg)
+    assert PG.run(other, evaluate=True, register=reg)[2]["new"]                     # other code is another form
+    assert [r["M"] for r in pg_register.read(reg)] == ["0", "0"]                    # (no flows here: flows() is emptied)
+
+
+def test_the_digest_covers_imported_modules():
+    names = [p.name for p in pg_register.files(EX / "principle_c1.py")]
+    assert names == ["principle_c1.py", "principle.py"]
+    assert "pg_pressure_strain.py" in [p.name for p in pg_register.files(EX / "ssg.py")]
+
+
+def test_every_output_quotes_the_total_and_the_rows_spent(tmp_path, capsys):
+    reg = tmp_path / "register.csv"
+    PG.main([str(EX / "bad_dimension.py"), "--register", str(reg)])
+    out = capsys.readouterr().out
+    assert "total M in the register = 0" in out
+    assert "channel rows 0, 1, 2, 3, 4; pipe rows 5, 6, 7, 8, 9, 10; open_channel rows 17, 18, 19, 20, 21, 22." in out
+    assert "11, 12" in pg_wall.declared_rows(True)
+
+
+# ---------------------------------------------------------------- calibration (run through the library: no register line)
+
+@pytest.fixture(scope="module")
+def version_1():
     lines = []
-    rows, tried = pg_wall.calibration(cand, lines.append)
-    got = {r.check: r for r in rows}
+    rows, tried = pg_wall.calibration(Candidate(EX / "principle_c1.py"), lines.append)
+    return {r.check: r for r in rows}, tried, lines
+
+
+def test_version_1_on_the_calibration_profiles(version_1):
+    got, tried, lines = version_1
     assert tried == 8
     assert got["channel Re_tau 5186 (Lee & Moser): C_f, solved"].verdict == MET
-    assert all(r.verdict != CANT for r in rows), [r for r in rows if r.verdict == CANT]
+    assert all(r.verdict != CANT for r in got.values())
     assert any("declared twins met: none" in ln for ln in lines) and not any("STOPPED" in ln for ln in lines)
+
+
+def test_lines_follow_the_sources_where_there_are_two():
+    fl = {f["name"]: pg_wall.line_of(f) for f in pg_wall.flows()}
+    lines = {k.split(" (")[0]: round(100 * v[0], 2) for k, v in fl.items()}
+    assert lines == {"channel Re_tau 5186": 1.0, "pipe Re_b 5300": 0.92, "pipe Re_b 11700": 1.0, "pipe Re_b 19000": 0.37,
+                     "pipe Re_b 37700": 0.14, "boundary layer Re_theta 1421": 1.0, "boundary layer Re_theta 4061": 1.48,
+                     "boundary layer Re_theta 6500": 1.21}
+    assert "narrower than 0.2%" in fl["pipe Re_b 37700 (El Khoury)"][1]
 
 
 def test_the_solver_agrees_with_the_projects_1d_solver():
@@ -72,53 +232,50 @@ def test_the_solver_agrees_with_the_projects_1d_solver():
         assert abs(Ub / other - 1) < 1e-3, fl["name"]
 
 
+def test_an_unconverged_solve_prints_no_number(tmp_path):
+    echo = wall_file(tmp_path, "def wall(q, c):\n    S = abs(q['dUdy'])\n    return {'nu_t': max(abs(q['tau']) / S - q['nu'], 0.0) if S else 0.0}\n")
+    rows, _ = pg_wall.calibration(Candidate(echo), lambda *_: None)
+    solved = [r for r in rows if "C_f, solved" in r.check]
+    assert solved and all(r.verdict == CANT and "%," not in r.detail and "U+" not in r.detail for r in solved)
+
+
 def test_a_flow_on_a_scored_row_is_withheld(monkeypatch):
     y = np.linspace(0, 546.73907, 50)
     fake = dict(name="made up", kind="channel", Re_tau=546.73907, y=y, U=y * 0 + 1, S=y * 0 + 0.1, muv=y * 0, tau=1 - y / y[-1],
-                Ub=1.0, Re_b=1.0, second=None)
+                Ub=1.0, Re_b=1.0)
     monkeypatch.setattr(pg_wall, "flows", lambda: [fake])
     rows, _ = pg_wall.calibration(Candidate(EX / "mixing_length.py"), lambda *_: None)
     got = {r.check: r for r in rows}["made up: C_f, solved"]
     assert got.verdict == CANT and "withheld" in got.detail and "C_f " not in got.detail
 
 
-# Reynolds-stress models against reports/turbmom_ops/judge/v2_ten_ideas.md, finding 2
-@pytest.mark.parametrize("name, beta1, beta16, lo, hi", [("lrr_ip", 2.25, 2.86, -0.81, 0.23), ("lrr_qi", 2.44, 2.95, -0.73, 0.22),
-                                                          ("ssg", 3.52, 4.04, -1.07, 0.18)])
-def test_published_models_match_the_judges_numbers(name, beta1, beta16, lo, hi):
-    m = pg_shear.Model(Candidate(EX / f"{name}.py"))
-    b1, a, b = pg_shear.window(m, 1.0)
-    assert b1 == pytest.approx(beta1, abs=0.02)
-    assert (a, b) == (pytest.approx(lo, abs=0.02), pytest.approx(hi, abs=0.02))
-    assert pg_shear.window(m, 1.6)[0] == pytest.approx(beta16, abs=0.02)
-
-
-def test_eddy_viscosity_blind_to_rotation_fails_the_hint():
-    rows, _ = pg_shear.hint(Candidate(EX / "ke_eddy_viscosity.py"))
-    ratios = [r for r in rows if "over R = 0" in r.check]
-    assert len(ratios) == 2
-    assert all(r.detail.startswith("law 1.00 to 1.00") and r.detail.endswith(": outside") for r in ratios)
-
-
-def test_plain_shear_data_are_the_requirement_lists():
-    src = np.array(list(pg_shear.plain_shear_sources().values()))
-    assert len(src) == 7
-    assert src.mean(0)[:3] == pytest.approx([0.212, -0.157, -0.156], abs=0.001)
-    assert src.std(0, ddof=1)[:3] == pytest.approx([0.049, 0.035, 0.010], abs=0.001)
-
-
-def test_count_file_and_register_line(tmp_path, capsys):
-    out = tmp_path / "count.txt"
-    PG.main([str(EX / "bad_dimension.py"), "--count-file", str(out)])
-    PG.main([str(EX / "bad_dimension.py"), "--count-file", str(out), "--no-count"])
-    lines = out.read_text().splitlines()
-    assert len(lines) == 1 and lines[0].endswith("M = 8") and lines[0] in capsys.readouterr().out
-
-
 def test_superpipe_surveys_are_the_twelve_clear_ones():
     re_d = [s["Re_b"] for s in pg_wall.superpipe()]
     assert len(re_d) == 12
     assert not {74345.0, 233970.0, 536930.0, 1346200.0, 4462200.0, 10314000.0} & set(re_d)
+
+
+def test_superpipe_is_off_unless_asked_for_and_then_says_its_price(monkeypatch):
+    fake = [dict(Re_b=1.45e5, Re_tau=3300.0, lam=0.017)]           # made-up friction: no survey is compared here
+    monkeypatch.setattr(pg_wall, "superpipe", lambda: fake)
+    cand = Candidate(EX / "mixing_length.py")
+    off = {r.check: r for r in pg_wall.calibration(cand, lambda *_: None)[0]}
+    rows, n = pg_wall.calibration(cand, lambda *_: None, with_superpipe=True)
+    on = {r.check: r for r in rows}
+    assert n == 9 and "Superpipe surveys" in off and not any(k.startswith("Superpipe,") for k in off)
+    assert on["SUPERPIPE was read"].detail.endswith(": " + ", ".join(f"pipe row {i}" for i in range(11, 17)))
+
+
+def test_no_friction_for_a_pipe_near_a_row_without_the_switch(monkeypatch):
+    y = np.linspace(0, 1000.0, 50)                                 # made up, 2.5% from the pipe row at Re_b 17000
+    fake = dict(name="made up pipe", kind="pipe", Re_tau=1000.0, y=y, U=y * 0 + 1, S=y * 0 + 0.1, muv=y * 0, tau=1 - y / y[-1],
+                Ub=1.0, Re_b=17425.0)
+    monkeypatch.setattr(pg_wall, "flows", lambda: [fake])
+    lines = []
+    rows, _ = pg_wall.calibration(Candidate(EX / "mixing_length.py"), lines.append)
+    got = {r.check: r for r in rows}["made up pipe: C_f, solved"]
+    assert got.detail.startswith("not compared: within 3% of pipe row 5") and not any("before pipe" in ln for ln in lines)
+    assert not [f["name"] for f in (pg_wall.pipe_el_khoury(n) for n in (180, 360, 550, 1000)) if pg_wall.pipe_rows(f["Re_b"])]
 
 
 def test_row_profiles_are_off_unless_asked_for():
@@ -132,72 +289,41 @@ def test_row_profiles_are_off_unless_asked_for():
     assert not any("C_f" in r.detail for r in on if "ROW PROFILE" in r.check)
 
 
-def test_a_non_local_law_gives_the_local_answer_when_it_is_local(tmp_path):
-    prof = tmp_path / "profile_mixing.py"
-    prof.write_text((EX / "mixing_length.py").read_text() + "\nPROFILE = True\n")
-    one, two = Candidate(EX / "mixing_length.py"), Candidate(prof)
-    got = [{r.check: r.verdict for r in pg_wall.exact(c)} for c in (one, two)]
-    assert got[0] == got[1]
-    fl = pg_wall.flows()[0]
-    a, b = (pg_wall.velocity(c, fl["Re_tau"], lambda v: 1 - v / fl["Re_tau"], "channel", 240)[1][-1] for c in (one, two))
-    assert a == pytest.approx(b, rel=1e-6)
-    assert pg_wall.a_priori(one, fl) == pytest.approx(pg_wall.a_priori(two, fl), rel=1e-9)
-
-
-def test_a_law_that_looks_across_the_layer_runs(tmp_path):
-    f = tmp_path / "supply.py"
-    f.write_text("import numpy as np\nNAME = 'made up: stress share from the whole layer'\nCONSTANTS = {'a': (0.07, 'made up')}\n"
-                 "PROFILE = True\n\ndef wall(q, c):\n    y, tau = q['y'], np.abs(q['tau'])\n"
-                 "    mean = np.trapezoid(tau, y) / y[-1]\n    u = np.sqrt(abs(q['tau_wall']))\n"
-                 "    return {'nu_t': c['a'] * np.sqrt(mean) * q['delta'] * (y * u / q['nu'])**3 / ((y * u / q['nu'])**3 + 3000)}\n")
-    cand = Candidate(f)
-    got = {r.check: r for r in pg_wall.exact(cand)}
-    assert got["wall: dimensions"].verdict == MET and got["wall: order at the wall"].verdict == MET
-    fl = pg_wall.flows()[0]
-    assert np.isfinite(pg_wall.velocity(cand, fl["Re_tau"], lambda v: 1 - v / fl["Re_tau"], "channel", 120)[1]).all()
-
-
-def test_what_cannot_be_run_is_not_failed(tmp_path):
-    wall = tmp_path / "two_equation.py"
-    wall.write_text("NAME = 'k-omega in a wall layer'\nCONSTANTS = {}\nTRANSPORT = 'k and omega'\n")
-    vec = tmp_path / "vector.py"
-    vec.write_text("import numpy as np\nNAME = 'carries a vector'\nCONSTANTS = {}\n"
-                   "def shear_start(R, eps, c):\n    return {'p': np.zeros(3), 'eps': eps}\n"
-                   "def shear_rate(G, Om, s, c):\n    return dict(s)\n")
-    for path in (wall, vec):
-        _, rows, flows, _ = PG.run(path)
-        assert [r.verdict for r in rows] == [NOT_HERE] and flows == []
-
-
 def test_closed_data_are_never_opened():
     opened, listening = [], [True]
     sys.addaudithook(lambda event, args: opened.append(str(args[0])) if listening and event == "open" else None)
-    for name in ("mixing_length", "ssg"):
-        PG.run(EX / f"{name}.py")
+    pg_wall.calibration(Candidate(EX / "mixing_length.py"), lambda *_: None)
+    pg_shear.calibration(Candidate(EX / "ssg.py"))
     listening.clear()
     assert any("homogeneous_shear_rogers_moin1987" in p for p in opened)          # the hook does see the data being read
     closed = ("homogeneous_shear_stationary", "channel_injection_suction", "scores", "vault", "run3", "channel_dns_lm2015", "bands")
     assert not [p for p in opened if p.endswith((".csv", ".json", ".dat", ".txt", ".prof", ".DAT", ".md")) and any(c in p for c in closed)]
 
 
-def test_superpipe_is_off_unless_asked_for_and_then_says_its_price(monkeypatch):
-    fake = [dict(Re_b=1.45e5, Re_tau=3300.0, lam=0.017)]           # made-up friction: no survey is compared here
-    monkeypatch.setattr(pg_wall, "superpipe", lambda: fake)
-    cand = Candidate(EX / "mixing_length.py")
-    off = {r.check: r for r in pg_wall.calibration(cand, lambda *_: None)[0]}
-    rows, n = pg_wall.calibration(cand, lambda *_: None, with_superpipe=True)
-    on = {r.check: r for r in rows}
-    assert n == 9 and "Superpipe surveys" in off and not any("solved" in k and k.startswith("Superpipe,") for k in off)
-    assert on["SUPERPIPE was read"].detail.endswith(": " + ", ".join(f"pipe row {i}" for i in range(11, 17)))
+# ---------------------------------------------------------------- plain shear, rotation
+
+# Reynolds-stress models against reports/turbmom_ops/judge/v2_ten_ideas.md, finding 2
+@pytest.mark.parametrize("name, beta1, beta16, lo, hi", [("lrr_ip", 2.25, 2.86, -0.81, 0.23), ("lrr_qi", 2.44, 2.95, -0.73, 0.22),
+                                                          ("ssg", 3.52, 4.04, -1.07, 0.18)])
+def test_published_models_match_the_judges_numbers(name, beta1, beta16, lo, hi):
+    m = pg_shear.Model(Candidate(EX / f"{name}.py"))
+    b1, a, b = pg_shear.window(m, 1.0)
+    assert b1 == pytest.approx(beta1, abs=0.02)
+    assert (a, b) == (pytest.approx(lo, abs=0.02), pytest.approx(hi, abs=0.02))
+    assert pg_shear.window(m, 1.6)[0] == pytest.approx(beta16, abs=0.02)
 
 
-def test_no_friction_for_a_pipe_near_a_row_without_the_switch(monkeypatch):
-    y = np.linspace(0, 1000.0, 50)                                 # made up, 2.5% from the pipe row at Re_b 17000
-    fake = dict(name="made up pipe", kind="pipe", Re_tau=1000.0, y=y, U=y * 0 + 1, S=y * 0 + 0.1, muv=y * 0, tau=1 - y / y[-1],
-                Ub=1.0, Re_b=17425.0, second=None)
-    monkeypatch.setattr(pg_wall, "flows", lambda: [fake])
-    lines = []
-    rows, _ = pg_wall.calibration(Candidate(EX / "mixing_length.py"), lines.append)
-    got = {r.check: r for r in rows}["made up pipe: C_f, solved"]
-    assert got.detail.startswith("not compared: within 3% of pipe row 5") and not any("before pipe" in ln for ln in lines)
-    assert not [f["name"] for f in (pg_wall.pipe_el_khoury(n) for n in (180, 360, 550, 1000)) if pg_wall.pipe_rows(f["Re_b"])]
+def test_the_rotation_warning_says_words_and_no_target_number():
+    rows, _ = pg_shear.hint(Candidate(EX / "ke_eddy_viscosity.py"))
+    assert [r.detail for r in rows] == ["responds: not at all"] * 2 and all(r.verdict == "WARNING" for r in rows)
+    assert [r.detail for r in pg_shear.hint(Candidate(EX / "ssg.py"))[0]] == ["responds: right sense"] * 2
+    assert pg_shear.sense([0.8, 0.9], [2.0, 2.2]) == "wrong sense"
+
+
+def test_the_plain_shear_line_is_met_by_the_sources_themselves():
+    src = np.array(list(pg_shear.plain_shear_sources().values()))
+    assert len(src) == 7
+    assert src.mean(0)[:3] == pytest.approx([0.212, -0.157, -0.156], abs=0.001)
+    groups = np.array(list(pg_shear.source_groups().values()))
+    centre = groups.mean(0)
+    assert len(groups) == 4 and np.all(np.abs(groups - centre) <= np.abs(groups - centre).max(0))
