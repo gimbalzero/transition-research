@@ -1,45 +1,35 @@
 # B1D 1-D solver: verification (SPEC section 8)
 
-Solver at commit 6b620d6, after the judge's findings (`../judge/b1d_solver_wall_gate1.md`). Logs:
-`validation/turbmom_b1d_solver_{laminar,mms,compare,status,f5t,sinkfloor}.log` and `turbmom_b1d_sweep_*.log`. Plans,
-committed before the runs they govern: [`solver_verification_plan.md`](solver_verification_plan.md) and
-[`solver_sweep_plan.md`](solver_sweep_plan.md). **Correction (2026-12-22):** sweep case `rough_pipe` 2 (r/k 15, Re_D 1013911) is the row `rough_pipe.lambda.rk15.logRe6.006`. It was solved with all three models, both starts and both codes; only states and code differences were printed, and nothing was compared with the target. No other wall-bounded or transitional row has been solved. Draft code did
-solve free-shear row cases, unverified and unscored (see "Exposure"). No model has been scored.
+Solver files: `src/turbmom/b1d.py`, `b1d_rows_map.py` and `b1d_second.py` as of commit 39a2ce0 (upheld by the judge). Each
+solver log names the file hashes on its first line. Judge reports: `../judge/b1d_solver_wall_gate1.md`, `gate2.md`. Logs:
+`validation/turbmom_b1d_solver_*.log` and `turbmom_b1d_sweep_*.log`. Plans, committed before the runs they govern:
+[`solver_verification_plan.md`](solver_verification_plan.md), [`solver_sweep_plan.md`](solver_sweep_plan.md). Status and
+grid rules: SPEC section 4; choices where SPEC is silent: [`solver_equations.md`](solver_equations.md) sections 8 to 10.
+
+**Correction (2026-12-22):** sweep case `rough_pipe` 2 (r/k 15, Re_D 1013911) is the row
+`rough_pipe.lambda.rk15.logRe6.006`. It was solved with all three models, both starts and both codes; only states and code
+differences were printed, and nothing was compared with the target. The sweep no longer solves it. The verification runs
+solved no other wall-bounded or transitional row and scored nothing.
 
 ## Off-row sweep against the second code
-19 flows, 12 cases each, every model, each start (and the smooth and rough solve of a roughness function) judged
+19 flows, up to 12 cases each, every model, each start (and the smooth and rough solve of a roughness function) judged
 separately: same state, every output within 0.1 %. Statuses come from the scorer's own functions.
 
 | flow | passed | failed | second code not settled |
 |---|---|---|---|
-| annulus | 72 | 0 | 0 |
-| channel | 72 | 0 | 0 |
-| compressible_channel | 72 | 0 | 0 |
-| compressible_pipe | 72 | 0 | 0 |
-| couette | 70 | 0 | 2 |
-| cp_cheng | 72 | 0 | 0 |
-| cp_cpqs | 72 | 0 | 0 |
-| cp_flowrate | 72 | 0 | 0 |
-| cp_kkh | 72 | 0 | 0 |
+| annulus, channel, compressible_channel, compressible_pipe, couette, cp_cheng, cp_cpqs, cp_flowrate, cp_kkh | 72 each | 0 | 0 |
+| injection, open_channel, pipe, rotating_channel, rotating_pipe | 72 each | 0 | 0 |
+| sink (three scripts) | 72 | 0 | 0 |
+| rough_channel, rough_trans | 216 each | 0 | 0 |
 | curved_channel | 66 | 0 | 6 |
-| injection | 72 | 0 | 0 |
-| open_channel | 72 | 0 | 0 |
-| pipe | 72 | 0 | 0 |
-| rotating_channel | 72 | 0 | 0 |
-| rotating_pipe | 72 | 0 | 0 |
-| rough_channel | 216 | 0 | 0 |
-| rough_pipe | 52 | 0 | 20 |
-| rough_trans | 216 | 0 | 0 |
-| sink | 70 | 0 | 2 |
-| **total** | **1626** | **0** | **30** |
+| rough_pipe | 52 | 0 | 14 |
+| **total** | **1630** | **0** | **20** |
 
-Not settled in the second code (its own change under refinement is 2e-4 or more, or it did not converge): rough pipe
-(mostly low r/k), curved channel SST (cases 2, 3, 8), Couette SST (case 11), sink SST (case 0). The first code is
-turbulent in all of them; those values are **single-code**. No pair of starts differed.
-
-The judge's cases now give the turbulent answers: k-omega channel at Re_tau 120, 160, 200; Couette at Re_c 3060.0072;
-SST rough pipe at r/k 14, 16, 18 (lambda 0.02276, 0.02271, 0.02266); rough channel with a smooth solve reported
-laminar. They are permanent tests (`tests/test_turbmom_b1d.py`).
+Not settled in the second code (its own change under refinement is 2e-4 or more, or it did not converge):
+- curved channel, SST, cases 1, 3 and 8 (R 3.5, 7 and 27; Re_b 20000 to 27000). The first code is turbulent in all of
+  them; those values are **single-code**.
+- rough pipe, k-omega and SST, on the sweep's mesh. `_rpfine` compares the second code, refined to 1280 elements, on
+  these 12 cases: all pass.
 
 ## Checks on the verification cases
 (a) laminar exact solution: largest error in units of 0.01 % (pass <= 1). (c) second code: largest difference in units
@@ -69,41 +59,51 @@ of 0.1 % (pass <= 1). Status: SPEC section 4 on the verification case, at the pl
 | rotating_channel (inertial side) | 0.15 PASS | 0.02 PASS | 0.05 PASS | 0.03 PASS | turbulent from both starts |
 | rotating_pipe (inertial side) | 0.08 PASS | 0.02 PASS | 0.04 PASS | 0.04 PASS | turbulent from both starts |
 
-(b) Manufactured solutions: every entry passes (observed order 1.8 or better, error below 0.1 % at n = 800), now with
-omega itself as the unknown on rough walls. Transitional-roughness measures (`_f5t`): all pass.
+(b) Manufactured solutions: every entry passes (observed order 1.8 or better, error below 0.1 % at n = 800), with omega
+itself as the unknown on rough walls. Transitional-roughness measures (`_f5t`): all pass.
+
+(d) Accepted states, node by node (`_residual`, `_residual_rt8`; off-row): 740 states, none with a Newton correction above
+1e-5 (largest 4.2e-7). `_central` shows why the correction is taken with central differences: a one-sided derivative on a
+limiter switch reports up to 2.7e-4 where the central one reports 1.6e-7.
 
 ## What failed or is open
-- **SST on the curved channel, R = 5, Re_b 30000: not fixed.** It converges on 200 and 400 intervals and the two agree
-  within 0.1 %, so it passes SPEC's two-grid test at 0.1 % (the sweep counts it as turbulent). On 800 intervals and
-  finer the iteration does not converge and the concave-wall C_f moves by about 2 %. At the checks' 0.02 % limit it is
-  "unconverged" after doubling to 25600. **A verdict on two coarse grids can therefore be wrong where finer grids
-  fail**; that is a property of SPEC step 2 as written, not only of this case. The loss-of-ellipticity explanation given
-  here earlier is withdrawn (judge, finding 7); no limiter was smoothed.
-- An unconverged case is expensive: each start takes about 25 to 40 minutes to reach 25600 intervals.
-- The ambient sequence of the sink flow is still settled on the coarsest grid only (judge, finding 4).
-- The inertial-frame side values are not returned by `run_case` (finding 11).
-- `turbmom_b1d_solver_free_exact.py` (free shear, not mine to change now) does not run to the end at this commit.
+- **SST on the curved channel.** On the verification case (R 5, Re_b 30000) it is unconverged: 200 and 400 intervals
+  agree within 0.1 %, finer grids fail. Whether 800 intervals converges depends on the path taken to it (the judge got it
+  to converge). `_curved` takes every curved case to at least 3200 intervals: no failed or moved grid for S-A or k-omega;
+  SST has "finer grid failed" at R 3.5, 5, 7 and 27, and the R 5 concave side of the verification case has no accepted
+  pair. So **a verdict on two coarse grids can be wrong where finer grids fail**, and the finer-grid label in SPEC section
+  4 is what shows it. The loss-of-ellipticity explanation given earlier is withdrawn (judge, finding 7).
+- **Curved-channel values** moved by -0.09 % (S-A) and -0.20 % (k-omega) when the bulk velocity became the r-weighted
+  mean (`_curved_bulk`). The plain gap mean is still printed as `gap_mean`.
+- An unconverged case is expensive: it is taken to 25600 intervals.
+- The inertial-frame side values are not returned by `run_case` (judge, finding 11).
+- A held test limit for sink records whose H and Re_theta are accepted on different grids: `solver_equations.md` section 10.
 
-## What the judge's findings were and what changed
-1. False laminar (k-omega): cause confirmed: the first step of the segregated warm-up took mu_t/mu from 18 to 1e-21.
-   Replaced for every flow and model by physical time marching from the SPEC start, then Newton; where Newton does not
-   converge (many nodes on a limiter switch) the march is run to the tolerance.
+## What the judge's findings changed
+1. False laminar (k-omega): the first step of the segregated warm-up took mu_t/mu from 18 to 1e-21. Replaced for every
+   flow and model by physical time marching from the SPEC start, then Newton.
 2. Rough channel: the records hold the smooth and the rough solve separately; the scorer judges each.
-3. SST rough pipe: two causes. The unknown omega^(-1/2) admitted a spurious state next to the wall, and the
-   convergence test measured an update against the field's maximum, so omega running to 1e24 at one node passed as
-   converged. Rough walls now solve for omega itself; positive unknowns are measured against their local value.
-4. An exception is a status with its reason; a failed grid is never one of the two compared; "cannot run" exists for
-   the sink ambient sequence; only quantities that rows score decide their doubling.
-5. A failed coarse grid no longer ends the doubling (`KEEP_DOUBLING_AFTER_FAILURE`; owner to confirm).
-6. `run_case` returns the raw records of `scoring.md`, without status words. There is one set of status rules, the
-   scorer's.
+3. SST rough pipe: the unknown omega^(-1/2) admitted a spurious state next to the wall, and the convergence test measured
+   an update against the field's maximum. Rough walls now solve for omega itself; positive unknowns are measured against
+   their local value.
+4. An exception is a status with its reason; a failed grid is never one of the two compared; a check solve that fails to
+   iterate gives no accepted pair on that grid and the doubling goes on (SPEC section 4).
+5. `run_case` returns the raw records of `scoring.md`, without status words; the status rules are the scorer's.
+6. Held rows (Newton correction above 1e-5), finer grids with their labels, and failed checks are recorded per row.
 
-## Solver changes and the sink floor
-**Sink omega floor** (`SINK_OMEGA_FLOOR = 1e-7 U_e/L`, sink flow only; numerical). `_sinkfloor` log, verification case:
-k-omega is turbulent for every floor from none to 1e-3 (values within 1e-5 relative). **For SST the floor decides the
-status**: unconverged with none, mixed (one quantity or start) at 1e-9 and 1e-8, turbulent from 1e-7 to 1e-3 with the
-same values. It belongs in SPEC, with this table beside each SST sink row (judge, finding 8).
+## Sink floor
+**Sink omega floor** (`SINK_OMEGA_FLOOR = 1e-7 U_e/L`, sink flow only; numerical; in both codes). `_sinkfloor` log,
+verification case: k-omega is turbulent for every floor from none to 1e-3. **For SST the floor decides the status**,
+turbulent from 1e-7 to 1e-3 with the same values, and not below that:
+- no floor: unconverged. Start 1 has no accepted pair for H or Re_theta (the doubled domain fails to iterate, up to 25600
+  intervals); start 2 is accepted on 800 and 1600 intervals.
+- floors 1e-9 and 1e-8: mixed. **Re_theta is not converged from either start** (the doubled domain fails to iterate at
+  1600, 6400 and 25600 intervals); H is accepted on 200 and 400 intervals from both. The log line reads
+  `turbulent/unconverged` and prints no values.
 
+The log was printed by the script's own `main()` from parts run separately on two machines (the slow SST floors one start
+per process, `tools/b1d_sinkfloor_halves.py` and a local copy of it). It was not replayed in one piece. Its status and
+values lines are those of the earlier log.
 
 ## Exposure (free shear)
 The draft `b1d_free.py`, uncommitted on top of cc83a68 and first committed at 972977a, printed S to the session's screen:
@@ -116,9 +116,26 @@ No S is in any committed file from a model. The session had read the measured ra
 setting that remains in the code was chosen by these values: the march-step caps tried while looking at SST iterates were
 all discarded.
 
+## What the wall solver's acceptance excludes, and what it does not
+
+A row's value is accepted from a pair of grids, n and 2n intervals, the first pair being 200 and 400, with a tighter
+tolerance check and two starts that agree within the step-2 limit; a Newton correction above 1e-5 holds the row. After
+the pair the solve goes on to 3200 intervals or more. Those values are recorded and labelled, but a label never changes a
+status. Acceptance tests neither the equation residual nor the sign of the solved variables.
+
+So it excludes a state that one start reaches and the other does not, and one that changes by more than the limit between
+the two accepted grids. It does **not** by itself exclude a converged but false state on coarse grids: the judge found
+such states for a stress model that pass small residuals and, once, a 100/200 pair
+([b1d_rsm_failing_parts](../judge/b1d_rsm_failing_parts.md)), and k-omega sink states with a non-positive omega variable
+that the held test misses on AVX2 ([`sink_kw_free_stream.md`](sink_kw_free_stream.md)). For the published wall columns
+(S-A, k-omega, SST, version 1, k-epsilon; final-check family left out) `validation/turbmom_b1d_published_grids.log` reads
+the records: every accepted value stays within 0.1 % on every finer grid recorded (largest 0.032 %) and the two starts
+agree (largest 0.010 %); 0.1 % is the largest pair limit, and some rows have a tighter one. **A false state shared by
+both starts on every grid to 3200 is not excluded.**
+
 ## Not done
 - Side columns: S-A rotation/curvature correction on F3; Wilcox mass-transfer omega condition on injection.
-- Free shear is with a separate session.
+- Free shear is a separate solver and is not covered here.
 - The k-omega rough branch for k_s+ <= 5 is in no check that isolates it (sweep cases reach k_s+ near 4.5 with the
   second code agreeing).
 - The long checks were not run through `tools/run_resumable.sh` (their scripts have no checkpoint).

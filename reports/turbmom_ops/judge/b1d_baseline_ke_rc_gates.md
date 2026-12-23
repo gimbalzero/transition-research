@@ -131,3 +131,95 @@ MAY CLAIM: the page's equations are reproduced by three discretisations on the c
 MAY NOT CLAIM: that any status or "converged" at f2cdfdf1 is verified.
 
 NOT CHECKED: no committed log was replayed; `test_b1d_ke.py` was not run. My own solver did not cover supersonic, sink, rotating pipe, curved channel, jets or wakes. My solver and outputs are not committed. No row was solved.
+
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D side columns, matrix guard and residuals  commit=723cddba
+
+VERDICT: FROZEN WITH LIMITS. **Both parts may be repeated once at 723cddba. The other parts stay at 214ddad.**
+
+**1. Guard**
+- **decides:** It does what SPEC section 4 asks. A numerical breakdown is a failed iteration on that grid, and the doubling goes on. Memory and other errors still end the run.
+- **limits:** "Bit-identical" holds only where no matrix has a non-finite entry.
+  - In my test SuperLU raised "exactly singular" on a NaN, but returned a finite answer on an infinite entry. So 214ddad could step through such a matrix, and its Newton-correction check could look small.
+  - The guard did not fire in the six logged runs or in my off-row SST-VRC solves. Only the unit tests (9 pass) exercise it.
+  - Label the other parts "solved without the guard".
+- **limits:** Section 10 covers part 005 only and speaks of "the single part". Part 013 must be added before its repeat.
+- Repeat each part whole, keep the failed events, and print the outcome whatever it is.
+
+**2. Residuals**
+- **decides:** No sign of false convergence. The 15 are round-off swirl: |w| is at most 2e-21 of |u|, and the other unknowns are solved to 2.3e-9. The logged FAIL rightly stays.
+- For SST-VRC on the rotating channel nothing was checked, because nothing converged.
+
+**What the table may say of such rows**
+- "Not converged to 3200 intervals; SPEC's 25600 not tried", with no value or error.
+- It may add: "off the rows, at Ro 1.0 and 2.2, a second code does not converge either, though it does without the correction".
+- Not "fail", not SPEC's "unconverged", and not "no solution exists".
+
+**Late commit (540d7061):** `minor`. It changes only the control, not the criterion or the SST-VRC solves. The page discloses it, but the order rests on the helper's word.
+
+NOT CHECKED: the two failed parts, any record, and replays of the logs. Neither off-row case I tried reproduced the breakdown.
+
+
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D baseline k-epsilon, second gate  commit=c75d57e3
+
+VERDICT: FROZEN WITH LIMITS. **Launchable on the 99 wall rows, with F4 left out and labelled.** Free shear (F7) is not in this launch. My previous gate was at f2cdfdf1; I have no ruling on e26933ff.
+
+**1. Can an unsolved state still pass? I found none.** Off-row, all wall flow types except F4.
+- **decides:** 135 accepted solves (both starts, 200 to 1600 intervals): my own full correction is at most 4e-8 and moves outputs by at most 1.3e-8.
+- **decides:** I planted near-zero k and eps beside walls in nine flows, 46 trials. Each was refused or returned to the right answer (within 2e-9).
+- The trial runs through runner and reader. The 18 k-epsilon tests pass. The `mms`, `published`, `walls` and `sinkfloor` logs replay OK.
+
+**2. Limit and fallback**
+- **decides:** 1e-4 is well placed. Genuine states measure at most 4e-6, false ones 0.57 to 1. When I disturbed good solutions up to the limit, outputs moved at most 1.6e-5, below the 1e-4 allowed for the tolerance check.
+- **limits:** The repository cannot show that the limit and fallback came before the reruns. Code, limit and logs share one commit (6de8da5). The wide gap makes this harmless.
+- **decides:** The fallback opens no way round: it ends in the same residual test. With the coupled march switched off, all 15 solves I completed gave the same answers (2.4e-11).
+
+**3. F4**
+- Yes, the other rows may run. The runner excludes F4, and the reader prints "not run: not verified" with the reason. F4 then has no family score.
+- I opened nothing of its rows.
+
+**4. Row data in solver settings: none found**
+- The k-epsilon run list is empty, and settings were argued on off-row cases.
+- Reference friction velocities enter only the starts, as SPEC asks. All six corrected two-wall cases match their rows.
+- The rotating channel still starts from the rms of both walls: `minor`, since its walls are equal in this model.
+
+**Other findings**
+- **limits:** The reader marks free-shear and F4 flows "pass" on checks 1 and 2, citing wall logs. For free shear that is the wrong evidence. The page must not be quoted that way.
+- **limits:** The reader does not check that the comparison log's source hash matches the records. It matches now.
+- `minor`: after a resumed part, the residual table omits solves loaded from disk.
+
+**Conditions**
+- Permission naming c75d57e3, "ke" and a fresh `--out`. Any source or tool change needs a new check.
+- Held rows go to the judge blind, before any value is opened.
+
+MAY NOT CLAIM: independence from errors in the model page (the second code was written from it); unseen calibration; anything on F4 or F7.
+
+NOT CHECKED: `status`, `compare`, `old_states`, `transpiration` and second-code logs were read, not replayed. My runs stopped at 1600 intervals. Planted states were not tried on sink, Couette or rotating flows. No row was solved.
+
+
+
+---
+
+JUDGE REPORT  mode=GATE  item=RC matrix guard, third part  commit=723cddba
+
+VERDICT: FROZEN WITH LIMITS. **008 may be repeated once at 723cddba, if its failed event meets the rule below.**
+
+- **limits:** I cannot confirm the event. The committed `rc_runs.jsonl` is empty on both branches.
+- **decides:** The text matters. "Factor is exactly singular" was already handled at 214ddad; only "failed to factorize matrix" escaped.
+- **Correction:** the guard makes no finite step. It turns the error into a failed iteration on that grid.
+
+**General rule, from now on.** Every part, past or future, must be repeated once if:
+- it ran at 214ddad and left no record;
+- its event is "failed", fault = false, with `RuntimeError: failed to factorize matrix`.
+
+Repeat it whole at 723cddba, keep the failed event, open no value first, and publish whatever results. For 008 that may be "unconverged", since 25600 is the last grid. A second breakdown stays "not finished". Any other error comes to the judge.
+
+Commit the run list before the repeat.
+
+NOT CHECKED: the run list, any record.
+

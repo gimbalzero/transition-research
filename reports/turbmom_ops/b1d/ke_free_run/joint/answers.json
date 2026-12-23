@@ -1,0 +1,1712 @@
+{
+ "format": "b1d-answers-1",
+ "columns": {
+  "S-A": {
+   "cal_key": "S-A",
+   "reference": "S-A",
+   "wilcox_rough_condition": false,
+   "section8": {
+    "mixing_layer": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    },
+    "plane_jet": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    },
+    "plane_wake": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    },
+    "round_jet": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    },
+    "round_wake": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    }
+   }
+  },
+  "k-omega 2006": {
+   "cal_key": "k-omega-2006",
+   "reference": "k-omega-2006",
+   "wilcox_rough_condition": true,
+   "section8": {
+    "mixing_layer": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    },
+    "plane_jet": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    },
+    "plane_wake": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    },
+    "round_jet": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    },
+    "round_wake": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    }
+   }
+  },
+  "SST": {
+   "cal_key": "SST",
+   "reference": "SST",
+   "wilcox_rough_condition": true,
+   "section8": {
+    "mixing_layer": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    },
+    "plane_jet": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    },
+    "plane_wake": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    },
+    "round_jet": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    },
+    "round_wake": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_mms.log, validation/turbmom_b1d_solver_free_mms_limiters.log, validation/turbmom_b1d_solver_free_mms3.log; reports/turbmom_ops/judge/b1d_solver_free_diffcheck.md"
+     }
+    }
+   }
+  },
+  "Launder-Sharma k-epsilon": {
+   "cal_key": null,
+   "reference": null,
+   "section8": {
+    "plane_jet": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ke_free_mms.log"
+     }
+    },
+    "round_jet": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ke_free_mms.log"
+     }
+    },
+    "plane_wake": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ke_free_mms.log"
+     }
+    },
+    "mixing_layer": {
+     "laminar": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_solver_free_exact.log"
+     },
+     "manufactured": {
+      "result": "pass",
+      "log": "validation/turbmom_b1d_ke_free_mms.log"
+     }
+    }
+   }
+  }
+ },
+ "answers": [
+  {
+   "row_id": "free_shear.S.plane_jet",
+   "column": "S-A",
+   "inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "jet in still fluid"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.14351319373280003,
+        0.1435095988516683
+       ],
+       "domain_sequence": [
+        0.1435095988516683,
+        0.14350959885166828
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.046804718780719165,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.14355530131348748,
+       "values": [
+        0.1435095988516683,
+        0.14355530131348734
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.14351319373283372,
+        0.14350959885166825
+       ],
+       "domain_sequence": [
+        0.14350959885166825,
+        0.1435095988516683
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.04680471878071924,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.14355530131348754,
+       "values": [
+        0.14350959885166825,
+        0.14355530131348762
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "0ab6ea42d8f7ebd01e066bf7a30e380644b2c346",
+    "script": "tools/b1d_run_rows.py record sha256:d996ddc3f09f1ed85e8491a0731f491c59a71befcdbbba7637394d215c35dc20; tools/b1d_adapter.py sha256:47d185ed1f43ce378c405be8d18ae359afde6165ca5e2aee268b78c36ee420a3; tools/b1d_publish.py sha256:90592110cda18bd10313cb827a5afe1f547cb19d055a944c10905cb9a4b969b3"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2e-05
+   }
+  },
+  {
+   "row_id": "free_shear.S.round_jet",
+   "column": "S-A",
+   "inputs": {
+    "geometry": "axisymmetric (m = 1)",
+    "kind": "jet in still fluid"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.2564492961612555,
+        0.2564376144483121
+       ],
+       "domain_sequence": [
+        0.2564376144483121,
+        0.25643761444831215
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.08244595713900603,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.2565278488947535,
+       "values": [
+        0.2564376144483121,
+        0.25652784889475344
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.25644929616125556,
+        0.25643761444831215
+       ],
+       "domain_sequence": [
+        0.25643761444831215,
+        0.25643761444831187
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.08244595713900606,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.2565278488947536,
+       "values": [
+        0.25643761444831215,
+        0.2565278488947536
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "0ab6ea42d8f7ebd01e066bf7a30e380644b2c346",
+    "script": "tools/b1d_run_rows.py record sha256:c1e56212037132521b06d0a5dc046fd1cfa3559917cd45dcc5b6523222857193"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 1e-06
+   }
+  },
+  {
+   "row_id": "free_shear.S.plane_wake",
+   "column": "S-A",
+   "inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "small-deficit wake"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.11628110367958946,
+        0.1162744878077327
+       ],
+       "domain_sequence": [
+        0.1162744878077327,
+        0.11627448780773281
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.09083690310265471,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.1163315249573041,
+       "values": [
+        0.1162744878077327,
+        0.11633152495730423
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.11628110367964983,
+        0.11627448780773277
+       ],
+       "domain_sequence": [
+        0.11627448780773277,
+        0.11627448780773277
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.09083690310265469,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.11633152495730416,
+       "values": [
+        0.11627448780773277,
+        0.11633152495730417
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "0ab6ea42d8f7ebd01e066bf7a30e380644b2c346",
+    "script": "tools/b1d_run_rows.py record sha256:45e9b5c2dfd16ca8d986950e9006270db38330d248967e3427d122f8a4d43ebd"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 2.9000000000000004e-05
+   }
+  },
+  {
+   "row_id": "free_shear.S.mixing_r0",
+   "column": "S-A",
+   "inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.08292821497483133,
+        0.0829262267749496
+       ],
+       "domain_sequence": [
+        0.0829262267749496,
+        0.0829262245913083
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.012120236643346848,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.08295465796477834,
+       "values": [
+        0.0829262267749496,
+        0.08295465796477829
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.08292821497490388,
+        0.08292622677494961
+       ],
+       "domain_sequence": [
+        0.08292622677494961,
+        0.0829262245913083
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.01212023664334684,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.08295465796477833,
+       "values": [
+        0.08292622677494961,
+        0.08295465796477833
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "0ab6ea42d8f7ebd01e066bf7a30e380644b2c346",
+    "script": "tools/b1d_run_rows.py record sha256:9bae611b48e57d1e6a3eb6c14ae0e5e94391afde654f26c94681de7df230ffb4"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8.7e-05
+   }
+  },
+  {
+   "row_id": "free_shear.S.mixing_r06",
+   "column": "S-A",
+   "inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.6
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.06542656466853877,
+        0.06542623224160408
+       ],
+       "domain_sequence": [
+        0.06542623224160408,
+        0.06542621425651848
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.011189183372097474,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.065439819844156,
+       "values": [
+        0.06542623224160408,
+        0.06543981984415592
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.06542656466853873,
+        0.06542623224160413
+       ],
+       "domain_sequence": [
+        0.06542623224160413,
+        0.06542621425651836
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.011189183372097155,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.0654398198441559,
+       "values": [
+        0.06542623224160413,
+        0.06543981984415621
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "0ab6ea42d8f7ebd01e066bf7a30e380644b2c346",
+    "script": "tools/b1d_run_rows.py record sha256:9a8f33b5182535c2aeb3f6411b1827f9f7448f28fe27d0bdd41721120a8b8de4"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8.7e-05
+   }
+  },
+  {
+   "row_id": "free_shear.S.plane_jet",
+   "column": "k-omega 2006",
+   "inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "jet in still fluid"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.10649851657561601,
+        0.10713713059201385,
+        0.10720766472336501
+       ],
+       "domain_sequence": [
+        0.10720766472336501,
+        0.1072076738985302
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.05633303427086992,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.10721444761575863,
+       "values": [
+        0.10720766472336501,
+        0.10721444761575866
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.10649851681763288,
+        0.10713713059219059,
+        0.10720766472336517
+       ],
+       "domain_sequence": [
+        0.10720766472336517,
+        0.10720767389853027
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.05633303427086996,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.10721444761575863,
+       "values": [
+        0.10720766472336517,
+        0.10721444761575859
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "6b64fb3e770bf09d8167e5b5443172ec14bfa2e6",
+    "script": "tools/b1d_run_rows.py record sha256:da6d45d1576a1c46240738d96aecfb80963988537d75feeebb7accca9869bc1b; tools/b1d_adapter.py sha256:47d185ed1f43ce378c405be8d18ae359afde6165ca5e2aee268b78c36ee420a3; tools/b1d_publish.py sha256:90592110cda18bd10313cb827a5afe1f547cb19d055a944c10905cb9a4b969b3"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 8e-06
+   }
+  },
+  {
+   "row_id": "free_shear.S.round_jet",
+   "column": "k-omega 2006",
+   "inputs": {
+    "geometry": "axisymmetric (m = 1)",
+    "kind": "jet in still fluid"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.09294770027156349,
+        0.09420923976579941,
+        0.09442782924787965,
+        0.0944477878357486
+       ],
+       "domain_sequence": [
+        0.0944477878357486,
+        0.0944538823206679
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.043380253029319846,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.09452757819822526,
+       "values": [
+        0.0944477878357486,
+        0.09452757819822531
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.09294770028309728,
+        0.09420923976582532,
+        0.09442782924787957,
+        0.09444778783574853
+       ],
+       "domain_sequence": [
+        0.09444778783574853,
+        0.09445388232066806
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.043380253029319804,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.09452757819822522,
+       "values": [
+        0.09444778783574853,
+        0.09452757819822522
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "6b64fb3e770bf09d8167e5b5443172ec14bfa2e6",
+    "script": "tools/b1d_run_rows.py record sha256:f2a35ad5f25dc902ef688031d0bc0cfa6a7bcf0c05d54730e320d5d66909fe90"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 3.1e-05
+   }
+  },
+  {
+   "row_id": "free_shear.S.plane_wake",
+   "column": "k-omega 2006",
+   "inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "small-deficit wake"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.0920353000316259,
+        0.10823008173484205,
+        0.11026577706608134,
+        0.11048813646142747,
+        0.11051185629107062
+       ],
+       "domain_sequence": [
+        0.11051185629107062,
+        0.11050380953888711
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.08922520386407821,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.11048812191911894,
+       "values": [
+        0.11051185629107062,
+        0.11048812191907302
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.09203535288955539,
+        0.10823008173525671,
+        0.1102657770660814,
+        0.1104881364614272,
+        0.11051185629106929
+       ],
+       "domain_sequence": [
+        0.11051185629106929,
+        0.11050380953888714
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.08922520386407747,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.11048812191911926,
+       "values": [
+        0.11051185629106929,
+        0.11048812191907226
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "6b64fb3e770bf09d8167e5b5443172ec14bfa2e6",
+    "script": "tools/b1d_run_rows.py record sha256:019b3185d3294e56078e2f5cf9b5df1ed8c5196fd154ec1cafba9d66736cb6c2"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00016700000000000002
+   }
+  },
+  {
+   "row_id": "free_shear.S.mixing_r0",
+   "column": "k-omega 2006",
+   "inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.081210219291236,
+        0.08259257854230409,
+        0.08272151884457941,
+        0.08273244973424525
+       ],
+       "domain_sequence": [
+        0.08273244973424525,
+        0.08273159324590171
+       ],
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.013959028259840325,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.08251437969907038,
+       "values": [
+        0.08256392771328995,
+        0.08251437969903207
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.08121021939059353,
+        0.08259257854248692,
+        0.08272151884457961,
+        0.08273244973424526
+       ],
+       "domain_sequence": [
+        0.08273244973424526,
+        0.08273159324590174
+       ],
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.013959028259840361,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.08251437969907006,
+       "values": [
+        0.08256392771328984,
+        0.08251437969903208
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "6b64fb3e770bf09d8167e5b5443172ec14bfa2e6",
+    "script": "tools/b1d_run_rows.py record sha256:cb4b2ca36fbeafc719c5d77531a2710ef67099156cd9facd22369f25e1feddbd"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.3e-05
+   }
+  },
+  {
+   "row_id": "free_shear.S.mixing_r06",
+   "column": "k-omega 2006",
+   "inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.6
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.06758874581511082,
+        0.06843899492070527,
+        0.06851609168209663,
+        0.06852282544504643
+       ],
+       "domain_sequence": [
+        0.06852282544504643,
+        0.06852212698501084
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.01233573304748829,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06849401357879031,
+       "values": [
+        0.06852282544504643,
+        0.06849401357831851
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.06758874777403356,
+        0.068438994923286,
+        0.06851609168209669,
+        0.06852282544504631
+       ],
+       "domain_sequence": [
+        0.06852282544504631,
+        0.06852212698501074
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.012335733047488322,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06849401357879012,
+       "values": [
+        0.06852282544504631,
+        0.06849401357831847
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "6b64fb3e770bf09d8167e5b5443172ec14bfa2e6",
+    "script": "tools/b1d_run_rows.py record sha256:4a9fd763c077543a8ef770155bf58b788382fbb42a745f151463f571d8d77a97"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 6.3e-05
+   }
+  },
+  {
+   "row_id": "free_shear.S.plane_jet",
+   "column": "SST",
+   "inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "jet in still fluid"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.11033995587709458,
+        0.11033914556043793
+       ],
+       "domain_sequence": [
+        0.11033914556043793,
+        0.11033914537606504
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.03667040003525577,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.11035089020769649,
+       "values": [
+        0.11033914556043793,
+        0.1103508902076965
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.11033995587709466,
+        0.1103391455604379
+       ],
+       "domain_sequence": [
+        0.1103391455604379,
+        0.11033914537606503
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.03667040003525577,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.1103508902076965,
+       "values": [
+        0.1103391455604379,
+        0.11035089020769653
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "0ab6ea42d8f7ebd01e066bf7a30e380644b2c346",
+    "script": "tools/b1d_run_rows.py record sha256:4c979306e7db9a60eb67322717da9dc9776f41daf94b0cb5ff655b6b4df152f7; tools/b1d_adapter.py sha256:47d185ed1f43ce378c405be8d18ae359afde6165ca5e2aee268b78c36ee420a3; tools/b1d_publish.py sha256:90592110cda18bd10313cb827a5afe1f547cb19d055a944c10905cb9a4b969b3"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.000323
+   }
+  },
+  {
+   "row_id": "free_shear.S.round_jet",
+   "column": "SST",
+   "inputs": {
+    "geometry": "axisymmetric (m = 1)",
+    "kind": "jet in still fluid"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.12620344510444167,
+        0.1262028724325983
+       ],
+       "domain_sequence": [
+        0.1262028724325983,
+        0.12620287178182674
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.04071904050872561,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.12621876487942396,
+       "values": [
+        0.1262028724325983,
+        0.12621876487942407
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.12620344510444167,
+        0.12620287243259828
+       ],
+       "domain_sequence": [
+        0.12620287243259828,
+        0.12620287178182668
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.040719040508725615,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.12621876487942404,
+       "values": [
+        0.12620287243259828,
+        0.12621876487942413
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "0ab6ea42d8f7ebd01e066bf7a30e380644b2c346",
+    "script": "tools/b1d_run_rows.py record sha256:076bea450981d9a2b9362f10a93cc12b9c33ee1314f0259c484e9b5847876cd5"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.000222
+   }
+  },
+  {
+   "row_id": "free_shear.S.plane_wake",
+   "column": "SST",
+   "inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "small-deficit wake"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.062243005649916944,
+        0.0622291425544075
+       ],
+       "domain_sequence": [
+        0.0622291425544075,
+        0.06223092100921903
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.04888826429369722,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.062227257028684695,
+       "values": [
+        0.0622291425544075,
+        0.062227257028684785
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.06224300565072217,
+        0.062229142554407466
+       ],
+       "domain_sequence": [
+        0.062229142554407466,
+        0.062230921009219016
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.048888264293697185,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.062227257028684695,
+       "values": [
+        0.062229142554407466,
+        0.06222725702868473
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "0ab6ea42d8f7ebd01e066bf7a30e380644b2c346",
+    "script": "tools/b1d_run_rows.py record sha256:fc977aedcaf196cbcb265b028a0db91c138ae5b960470d365764e3ddb90227f8"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.000315
+   }
+  },
+  {
+   "row_id": "free_shear.S.mixing_r0",
+   "column": "SST",
+   "inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.07449557490512317,
+        0.07449240737929308
+       ],
+       "domain_sequence": [
+        0.07449240737929308,
+        0.07449263154254497
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.012400549897701658,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.07451923068797721,
+       "values": [
+        0.07449240737929308,
+        0.07451923068797708
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.0744955749051324,
+        0.07449240737929304
+       ],
+       "domain_sequence": [
+        0.07449240737929304,
+        0.07449263154254501
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.01240054989770155,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.07451923068797711,
+       "values": [
+        0.07449240737929304,
+        0.07451923068797728
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "0ab6ea42d8f7ebd01e066bf7a30e380644b2c346",
+    "script": "tools/b1d_run_rows.py record sha256:85e4a9d9545d1972ed56ebb464c81c5a819cda716a5245f6161b0ddb0cf66439"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00035299999999999996
+   }
+  },
+  {
+   "row_id": "free_shear.S.mixing_r06",
+   "column": "SST",
+   "inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.6
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.06946510930477032,
+        0.0694631298954986
+       ],
+       "domain_sequence": [
+        0.0694631298954986,
+        0.06946323862605434
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.013461274693871329,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06948549321339606,
+       "values": [
+        0.0694631298954986,
+        0.06948549321339605
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.06946510930477029,
+        0.06946312989549858
+       ],
+       "domain_sequence": [
+        0.06946312989549858,
+        0.06946323862605444
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.013461274693871532,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06948549321339614,
+       "values": [
+        0.06946312989549858,
+        0.06948549321339614
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "provenance": {
+    "commit": "0ab6ea42d8f7ebd01e066bf7a30e380644b2c346",
+    "script": "tools/b1d_run_rows.py record sha256:290a111dee693bec78126c9583939cb4d3cb92f8628c081d73cb2e4d9f745420"
+   },
+   "status": "turbulent",
+   "single_code": false,
+   "second_code": {
+    "max_rel_difference": 0.00035299999999999996
+   }
+  },
+  {
+   "row_id": "free_shear.S.plane_jet",
+   "column": "Launder-Sharma k-epsilon",
+   "inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "jet in still fluid"
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7d320420014d4be8f536f5f1d2db55acd34e5635",
+    "script": "tools/b1d_ke_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.10798759859079977,
+        0.10798733644858838
+       ],
+       "domain_sequence": [
+        0.10798733644858838,
+        0.10798733641937984
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.035659014575477564,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.10799781259022084,
+       "values": [
+        0.10798733644858838,
+        0.10799781259022091
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.10798759859079968,
+        0.10798733644858845
+       ],
+       "domain_sequence": [
+        0.10798733644858845,
+        0.10798733641937991
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.035659014575477536,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.10799781259022084,
+       "values": [
+        0.10798733644858845,
+        0.10799781259022083
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "status": "turbulent",
+   "second_code": {
+    "max_rel_difference": 3.263902410877151e-05
+   }
+  },
+  {
+   "row_id": "free_shear.S.round_jet",
+   "column": "Launder-Sharma k-epsilon",
+   "inputs": {
+    "geometry": "axisymmetric (m = 1)",
+    "kind": "jet in still fluid"
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7d320420014d4be8f536f5f1d2db55acd34e5635",
+    "script": "tools/b1d_ke_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.11985440169442457,
+        0.1198542200541576
+       ],
+       "domain_sequence": [
+        0.1198542200541576,
+        0.11985421990024536
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.03763507641272124,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.11986940563982165,
+       "values": [
+        0.1198542200541576,
+        0.11986940563982162
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.11985440169442439,
+        0.11985422005415768
+       ],
+       "domain_sequence": [
+        0.11985422005415768,
+        0.11985421990024545
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.03763507641272125,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.11986940563982161,
+       "values": [
+        0.11985422005415768,
+        0.11986940563982162
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "status": "turbulent",
+   "second_code": {
+    "max_rel_difference": 4.3153212935909124e-05
+   }
+  },
+  {
+   "row_id": "free_shear.S.plane_wake",
+   "column": "Launder-Sharma k-epsilon",
+   "inputs": {
+    "geometry": "plane (m = 0)",
+    "kind": "small-deficit wake"
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7d320420014d4be8f536f5f1d2db55acd34e5635",
+    "script": "tools/b1d_ke_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.06344789523756025,
+        0.06344326664635004
+       ],
+       "domain_sequence": [
+        0.06344326664635004,
+        0.06344341211118414
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.05088359501418604,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06345771302643673,
+       "values": [
+        0.06344326664635004,
+        0.06345771302643671
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.06344789523764466,
+        0.06344326664635017
+       ],
+       "domain_sequence": [
+        0.06344326664635017,
+        0.06344341211118401
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.05088359501418601,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06345771302643664,
+       "values": [
+        0.06344326664635017,
+        0.0634577130264367
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "status": "turbulent",
+   "second_code": {
+    "max_rel_difference": 7.800491430742795e-05
+   }
+  },
+  {
+   "row_id": "free_shear.S.mixing_r0",
+   "column": "Launder-Sharma k-epsilon",
+   "inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.0
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7d320420014d4be8f536f5f1d2db55acd34e5635",
+    "script": "tools/b1d_ke_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.0756177555048736,
+        0.07561751784425053
+       ],
+       "domain_sequence": [
+        0.07561751784425053,
+        0.07561751782525963
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.011693947147924494,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.07564695855486303,
+       "values": [
+        0.07561751784425053,
+        0.07564695855486278
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.07561775550487364,
+        0.07561751784425053
+       ],
+       "domain_sequence": [
+        0.07561751784425053,
+        0.07561751782525959
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.011693947147924452,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.07564695855486284,
+       "values": [
+        0.07561751784425053,
+        0.07564695855486285
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 7.942625413637217e-05
+   },
+   "status": "turbulent"
+  },
+  {
+   "row_id": "free_shear.S.mixing_r06",
+   "column": "Launder-Sharma k-epsilon",
+   "inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.6
+   },
+   "single_code": false,
+   "provenance": {
+    "commit": "7d320420014d4be8f536f5f1d2db55acd34e5635",
+    "script": "tools/b1d_ke_rows.py"
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.06950215800370295,
+        0.06950191824416865
+       ],
+       "domain_sequence": [
+        0.06950191824416865,
+        0.06950191823175048
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.012679304668518628,
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06951620788145818,
+       "values": [
+        0.06950191824416865,
+        0.06951620788145808
+       ],
+       "status": "turbulent"
+      },
+      {
+       "ambient_sequence": [
+        0.06950215800370288,
+        0.06950191824416863
+       ],
+       "domain_sequence": [
+        0.06950191824416863,
+        0.06950191823175036
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.012679304668518498,
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06951620788145815,
+       "values": [
+        0.06950191824416863,
+        0.06951620788145817
+       ],
+       "status": "turbulent"
+      }
+     ]
+    }
+   },
+   "second_code": {
+    "max_rel_difference": 7.942625413637217e-05
+   },
+   "status": "turbulent"
+  }
+ ]
+}

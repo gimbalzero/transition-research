@@ -1,0 +1,33 @@
+Grid values and labels (SPEC section 4):
+- free_shear.S.mixing_r0 [kw] main start 1: 400 0.08273245, 800 0.082563928, 1600 0.08251438, 3200 0.082499114
+- free_shear.S.mixing_r0 [kw] main start 2: 400 0.08273245, 800 0.082563928, 1600 0.08251438, 3200 0.082499114
+- free_shear.S.mixing_r0 [sa] main start 1: 400 0.082926227, 800 0.082954658, 1600 0.082964602, 3200 0.08296744
+- free_shear.S.mixing_r0 [sa] main start 2: 400 0.082926227, 800 0.082954658, 1600 0.082964602, 3200 0.08296744
+- free_shear.S.mixing_r0 [sst] main start 1: 400 0.074492407, 800 0.074519231, 1600 0.074528338, 3200 0.074531886
+- free_shear.S.mixing_r0 [sst] main start 2: 400 0.074492407, 800 0.074519231, 1600 0.074528338, 3200 0.074531886
+- free_shear.S.mixing_r06 [kw] main start 1: 400 0.068522825, 800 0.068494014, 1600 failed, 3200 0.068482181  LABEL: finer grid failed
+  - failed: 1600 intervals: iteration did not converge
+- free_shear.S.mixing_r06 [kw] main start 2: 400 0.068522825, 800 0.068494014, 1600 failed, 3200 0.068482181  LABEL: finer grid failed
+  - failed: 1600 intervals: iteration did not converge
+- free_shear.S.mixing_r06 [sa] main start 1: 400 0.065426232, 800 0.06543982, 1600 0.065443594, 3200 0.065444855
+- free_shear.S.mixing_r06 [sa] main start 2: 400 0.065426232, 800 0.06543982, 1600 0.065443594, 3200 0.065444855
+- free_shear.S.mixing_r06 [sst] main start 1: 400 0.06946313, 800 0.069485493, 1600 0.069492658, 3200 0.069495427
+- free_shear.S.mixing_r06 [sst] main start 2: 400 0.06946313, 800 0.069485493, 1600 0.069492658, 3200 0.069495427
+- free_shear.S.plane_jet [kw] main start 1: 400 0.10720766, 800 0.10721445, 1600 0.10721641, 3200 0.10721669
+- free_shear.S.plane_jet [kw] main start 2: 400 0.10720766, 800 0.10721445, 1600 0.10721641, 3200 0.10721669
+- free_shear.S.plane_jet [sa] main start 1: 400 0.1435096, 800 0.1435553, 1600 0.14356801, 3200 0.14357163
+- free_shear.S.plane_jet [sa] main start 2: 400 0.1435096, 800 0.1435553, 1600 0.14356801, 3200 0.14357163
+- free_shear.S.plane_jet [sst] main start 1: 400 0.11033915, 800 0.11035089, 1600 0.11035435, 3200 0.11035549
+- free_shear.S.plane_jet [sst] main start 2: 400 0.11033915, 800 0.11035089, 1600 0.11035435, 3200 0.11035549
+- free_shear.S.plane_wake [kw] main start 1: 400 0.11051186, 800 0.11048812, 1600 0.11048096, 3200 0.11047869
+- free_shear.S.plane_wake [kw] main start 2: 400 0.11051186, 800 0.11048812, 1600 0.11048096, 3200 0.11047869
+- free_shear.S.plane_wake [sa] main start 1: 400 0.11627449, 800 0.11633152, 1600 0.11634908, 3200 0.11635452
+- free_shear.S.plane_wake [sa] main start 2: 400 0.11627449, 800 0.11633152, 1600 0.11634908, 3200 0.11635452
+- free_shear.S.plane_wake [sst] main start 1: 400 0.062229143, 800 0.062227257, 1600 0.06222901, 3200 0.06223096
+- free_shear.S.plane_wake [sst] main start 2: 400 0.062229143, 800 0.062227257, 1600 0.06222901, 3200 0.06223096
+- free_shear.S.round_jet [kw] main start 1: 400 0.094447788, 800 0.094527578, 1600 0.094531507, 3200 0.094534997
+- free_shear.S.round_jet [kw] main start 2: 400 0.094447788, 800 0.094527578, 1600 0.094531507, 3200 0.094534997
+- free_shear.S.round_jet [sa] main start 1: 400 0.25643761, 800 0.25652785, 1600 0.25655259, 3200 0.25655935
+- free_shear.S.round_jet [sa] main start 2: 400 0.25643761, 800 0.25652785, 1600 0.25655259, 3200 0.25655935
+- free_shear.S.round_jet [sst] main start 1: 400 0.12620287, 800 0.12621876, 1600 0.12622289, 3200 0.12622407
+- free_shear.S.round_jet [sst] main start 2: 400 0.12620287, 800 0.12621876, 1600 0.12622289, 3200 0.12622407

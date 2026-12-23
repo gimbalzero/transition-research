@@ -1,0 +1,8 @@
+# Launder-Sharma second code, mixing layer r = 0.3: the free-stream floors scaled down
+floors x0.1 (K 0.05, E 0.05, W 0.03): S=0.067906 settled=False points on the floors 3
+  start x1: S=0.067906 settled=False
+  start x10: S=0.00028207 settled=False
+floors x0.01 (K 0.005, E 0.005, W 0.003): S=0.070772 settled=False points on the floors 4
+  start x1: S=0.070772 settled=False
+  start x10: S=0.070772 settled=False
+floors x0 (K 0, E 0, W 0): no solution found

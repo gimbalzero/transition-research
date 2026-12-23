@@ -1,5 +1,7 @@
 # Scored run 3: version 1 of our rule (principle-c1) on the wall flows (2026-12-22)
 
+**Whole score, with free shear: [run_v1_free](../run_v1_free/README.md), 30 of 115.**
+
 **Published once, 2026-12-22, 18:44 UTC. Quote [page.md](page.md); its tables are [scores.md](scores.md), unchanged.** [Audit](../../judge/b1d_run3_audit.md): upheld with limits. Rules: [launch3.md](../launch3.md). Incomplete until
 free shear is run with the same files. The final check (injection/suction) is not run.
 

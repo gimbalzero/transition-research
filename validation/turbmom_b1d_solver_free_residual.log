@@ -1,0 +1,102 @@
+B1D free shear, residual and correction of accepted solves; (1), (2) <= 0.0001, (3) <= 1e-05 [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
+mixing_r03  sa  start x1 : run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 3.8e-11 of the limit
+mixing_r03  sa  start x10: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 4.4e-11 of the limit
+mixing_r03  sst start x1 : run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 2.4e-11 of the limit
+mixing_r03  sst start x10: run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 1.9e-11 of the limit
+plane_jet   sa  start x1  CB1=0.12: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 6.7e-12 of the limit
+plane_jet   sa  start x10 CB1=0.12: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 6.7e-12 of the limit
+plane_jet   sst start x1  BE2=0.09: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 7.8e-12 of the limit
+plane_jet   sst start x10 BE2=0.09: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 6.7e-12 of the limit
+round_jet   sa  start x1  CB1=0.12: run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max 2.0e-06 f at node 399/400 (eta +1.7), level 0
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 1.3e-11 of the limit
+round_jet   sa  start x10 CB1=0.12: run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 7.8e-12 of the limit
+round_jet   sst start x1  BE2=0.09: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 7.8e-12 of the limit
+round_jet   sst start x10 BE2=0.09: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 2.8e-12 of the limit
+plane_wake  sa  start x1  CB1=0.12: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 1.6e-11 of the limit
+plane_wake  sa  start x10 CB1=0.12: run turbulent; 9 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 8.9e-12 of the limit
+plane_wake  sst start x1  BE2=0.09: run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 2.2e-11 of the limit
+plane_wake  sst start x10 BE2=0.09: run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 8.9e-12 of the limit
+round_wake  sa  start x1 : run turbulent; 11 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 2.4e-07 of the limit
+round_wake  sa  start x10: run turbulent; 11 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 2.4e-07 of the limit
+round_wake  sst start x1 : run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 1.6e-11 of the limit
+round_wake  sst start x10: run turbulent; 10 accepted solves; above the limit: (1) 0, (2) 0, (3) 0
+    (1) max below 1e-07
+    (2) max below 1e-07
+    (3) max below 1e-07
+    S moved by at most 1.0e-11 of the limit
+all accepted solves solved

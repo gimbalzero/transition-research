@@ -1,0 +1,263 @@
+{
+ "column": "Launder-Sharma k-epsilon",
+ "format": "b1d-ke-1",
+ "model": "ke",
+ "provenance": {
+  "commit": "c75d57e371b7b2033e6b0a42253b1a25d4d8a5b4",
+  "script": "tools/b1d_ke_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_ke.py": "35d4c7e3be909a8ea3ab8bc4f080a6178e2eebbddaeba9f6116a0d1b390de142",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2"
+  },
+  "tool_sha256": {
+   "tools/b1d_ke_rows.py": "505f682e1d5fc1ff80fba83036877bbe01a2411bb9713c663fde2af247d1eacd",
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "curved_channel.Cf_concave.R6.Re87000": {
+   "column": "Launder-Sharma k-epsilon",
+   "e_tensor": {
+    "label": "E from all second derivatives (tensor form): never scored",
+    "starts": [
+     {
+      "value": 0.004320397687727165
+     },
+     {
+      "value": 0.0043203976877271635
+     }
+    ]
+   },
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       0.0043898930853905295,
+       0.004337277638254432,
+       0.004323801610252613,
+       0.004320408583464552,
+       0.0043195584946243756
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       0.004389893085390537,
+       0.0043372776382544324,
+       0.004323801610252611,
+       0.004320408583467217,
+       0.0043195584945910515
+      ]
+     }
+    ]
+   },
+   "gap_mean": 0.004326970749438947,
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 6.0
+   },
+   "newton_correction": {
+    "main": 5.4989169171318925e-09
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "scaled_residual": {
+    "largest_accepted_by_grid": {
+     "1600": 3.31851154834626e-10,
+     "200": 2.6381685386061194e-13,
+     "3200": 6.9633956902823e-10,
+     "400": 2.5317113701809386e-12,
+     "800": 3.942869692449539e-12
+    },
+    "limit": 0.0001,
+    "refused": 0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 233.69202487061298,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004320408583466765,
+       "values": [
+        0.004323801610252613,
+        0.004320408583464552
+       ]
+      },
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 233.69202487025072,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0043204085834668985,
+       "values": [
+        0.004323801610252611,
+        0.004320408583467217
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.0054220868643678165,
+   "w": 0.01
+  },
+  "curved_channel.Cf_convex.R6.Re87000": {
+   "column": "Launder-Sharma k-epsilon",
+   "e_tensor": {
+    "label": "E from all second derivatives (tensor form): never scored",
+    "starts": [
+     {
+      "value": 0.003605941213568769
+     },
+     {
+      "value": 0.0036059412135687756
+     }
+    ]
+   },
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       0.0036641633272725812,
+       0.0036200580153914474,
+       0.0036087858216259207,
+       0.003605949426115875,
+       0.003605238928600404
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       0.00366416332727258,
+       0.0036200580153914535,
+       0.0036087858216259203,
+       0.0036059494261395596,
+       0.003605238928596205
+      ]
+     }
+    ]
+   },
+   "gap_mean": 0.0036113991099327534,
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 6.0
+   },
+   "newton_correction": {
+    "main": 5.4989169171318925e-09
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "scaled_residual": {
+    "largest_accepted_by_grid": {
+     "1600": 3.31851154834626e-10,
+     "200": 2.6381685386061194e-13,
+     "3200": 6.9633956902823e-10,
+     "400": 2.5317113701809386e-12,
+     "800": 3.942869692449539e-12
+    },
+    "limit": 0.0001,
+    "refused": 0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 233.69202487061298,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.003605949426108258,
+       "values": [
+        0.0036087858216259207,
+        0.003605949426115875
+       ]
+      },
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 233.69202487025072,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0036059494261060023,
+       "values": [
+        0.0036087858216259203,
+        0.0036059494261395596
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.002917908556321839,
+   "w": 0.01
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T22:44:43+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz; host 5bce98f7",
+  "out": "d8ae3b63de5f",
+  "start": "2026-12-22T22:44:37+00:00"
+ },
+ "solver": "wall",
+ "trial": false
+}

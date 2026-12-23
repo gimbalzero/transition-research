@@ -1,0 +1,13 @@
+Launder-Sharma free shear: stopped and resumed parts [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff; src/turbmom/b1d_ke_free.py sha256:4e14ab9ceb92ec48; tools/b1d_ke_rows.py sha256:43a2c64acb6703e0]
+mixing_r03: 18 solves; killed after 1 (exit 9, 1 on disk), 17 solved on the second call (none repeated); record rows IDENTICAL
+mixing_r03: 18 solves; killed after 9 (exit 9, 9 on disk), 9 solved on the second call (none repeated); record rows IDENTICAL
+mixing_r03: 18 solves; killed after 17 (exit 9, 17 on disk), 1 solved on the second call (none repeated); record rows IDENTICAL
+altered plane_jet: 18 solves; killed after 1 (exit 9, 1 on disk), 17 solved on the second call (none repeated); record rows IDENTICAL
+altered plane_jet: 18 solves; killed after 9 (exit 9, 9 on disk), 9 solved on the second call (none repeated); record rows IDENTICAL
+altered plane_jet: 18 solves; killed after 17 (exit 9, 17 on disk), 1 solved on the second call (none repeated); record rows IDENTICAL
+altered round_jet: 18 solves; killed after 1 (exit 9, 1 on disk), 17 solved on the second call (none repeated); record rows IDENTICAL
+altered round_jet: 18 solves; killed after 9 (exit 9, 9 on disk), 9 solved on the second call (none repeated); record rows IDENTICAL
+altered round_jet: 18 solves; killed after 17 (exit 9, 17 on disk), 1 solved on the second call (none repeated); record rows IDENTICAL
+altered plane_wake: 18 solves; killed after 1 (exit 9, 1 on disk), 17 solved on the second call (none repeated); record rows IDENTICAL
+altered plane_wake: 18 solves; killed after 9 (exit 9, 9 on disk), 9 solved on the second call (none repeated); record rows IDENTICAL
+altered plane_wake: 18 solves; killed after 17 (exit 9, 17 on disk), 1 solved on the second call (none repeated); record rows IDENTICAL

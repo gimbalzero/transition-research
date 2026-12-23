@@ -1,0 +1,103 @@
+k-omega, measure (1) of every accepted solve, limit 0.0001 [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
+mixing_r03 start x1 
+  pass grid 400   level 0         (1) 0.0e+00 f  nodes above 0   eta -0.597 = -9.05 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 400   level 0         (1) 0.0e+00 f  nodes above 0   eta -0.197 = -2.84 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 400   level 0         (1) 0.0e+00 f  nodes above 0   eta -0.207 = -2.97 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 400   ambient 0       (1) 0.0e+00 f  nodes above 0   eta -0.207 = -2.97 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 400   ambient 1       (1) 0.0e+00 f  nodes above 0   eta -0.207 = -2.93 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 400   ambient 2       (1) 0.0e+00 f  nodes above 0   eta -0.207 = -2.93 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 400   ambient 3       (1) 0.0e+00 f  nodes above 0   eta -0.207 = -2.93 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 800   domain x2       (1) 0.0e+00 f  nodes above 0   eta -0.415 = -5.87 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  FAIL grid 800   grid            (1) 2.0e-03 f  nodes above 8   eta -0.117 = -1.64 of the 1 % edge, k/k_amb 2e+05, terms there 2e-05 of the layer's largest
+  FAIL grid 1600  grid            (1) 4.7e-02 f  nodes above 30  eta +0.064 = +0.89 of the 1 % edge, k/k_amb 5e+03, terms there 6e-06 of the layer's largest
+  FAIL grid 1600  tolerance / 10  (1) 1.3e-03 f  nodes above 19  eta +0.063 = +0.88 of the 1 % edge, k/k_amb 3e+05, terms there 8e-05 of the layer's largest
+  FAIL grid 3200  finer grid      (1) 2.7e-03 f  nodes above 20  eta +0.063 = +0.88 of the 1 % edge, k/k_amb 2e+05, terms there 7e-05 of the layer's largest
+mixing_r03 start x10
+  pass grid 400   level 0         (1) 0.0e+00 f  nodes above 0   eta -0.597 = -9.05 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 400   level 0         (1) 0.0e+00 f  nodes above 0   eta -0.197 = -2.84 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 400   level 0         (1) 0.0e+00 f  nodes above 0   eta -0.207 = -2.97 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 400   ambient 0       (1) 0.0e+00 f  nodes above 0   eta -0.207 = -2.97 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 400   ambient 1       (1) 0.0e+00 f  nodes above 0   eta -0.207 = -2.93 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 400   ambient 2       (1) 0.0e+00 f  nodes above 0   eta -0.207 = -2.93 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 400   ambient 3       (1) 0.0e+00 f  nodes above 0   eta -0.207 = -2.93 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  pass grid 800   domain x2       (1) 0.0e+00 f  nodes above 0   eta -0.415 = -5.87 of the 1 % edge, k/k_amb 1e+00, terms there 0e+00 of the layer's largest
+  FAIL grid 800   grid            (1) 2.0e-03 f  nodes above 8   eta -0.117 = -1.64 of the 1 % edge, k/k_amb 2e+05, terms there 2e-05 of the layer's largest
+  FAIL grid 1600  grid            (1) 4.7e-02 f  nodes above 30  eta +0.064 = +0.89 of the 1 % edge, k/k_amb 5e+03, terms there 6e-06 of the layer's largest
+  FAIL grid 1600  tolerance / 10  (1) 1.3e-03 f  nodes above 19  eta +0.063 = +0.88 of the 1 % edge, k/k_amb 3e+05, terms there 8e-05 of the layer's largest
+  FAIL grid 3200  finer grid      (1) 2.8e-03 f  nodes above 20  eta +0.063 = +0.88 of the 1 % edge, k/k_amb 2e+05, terms there 7e-05 of the layer's largest
+plane_jet start x1 
+  pass grid 400   level 0         (1) 1.6e-11 f  nodes above 0   eta +0.599 = +1.60 of the 1 % edge, k/k_amb 1e+00, terms there 2e-28 of the layer's largest
+  pass grid 400   level 0         (1) 1.9e-09 f  nodes above 0   eta +1.118 = +2.98 of the 1 % edge, k/k_amb 1e+00, terms there 1e-28 of the layer's largest
+  pass grid 400   ambient 0       (1) 4.7e-10 f  nodes above 0   eta +1.118 = +2.98 of the 1 % edge, k/k_amb 1e+00, terms there 3e-29 of the layer's largest
+  pass grid 400   ambient 1       (1) 1.9e-09 f  nodes above 0   eta +1.118 = +2.87 of the 1 % edge, k/k_amb 1e+00, terms there 9e-30 of the layer's largest
+  pass grid 400   ambient 2       (1) 3.2e-05 f  nodes above 0   eta +0.678 = +1.73 of the 1 % edge, k/k_amb 3e+04, terms there 3e-05 of the layer's largest
+  pass grid 400   ambient 3       (1) 6.6e-07 f  nodes above 0   eta +1.118 = +2.85 of the 1 % edge, k/k_amb 1e+00, terms there 7e-30 of the layer's largest
+  pass grid 800   domain x2       (1) 2.2e-06 f  nodes above 0   eta +2.238 = +5.71 of the 1 % edge, k/k_amb 1e+00, terms there 3e-29 of the layer's largest
+  FAIL grid 800   grid            (1) 6.3e-04 f  nodes above 11  eta +0.783 = +2.00 of the 1 % edge, k/k_amb 6e+04, terms there 6e-07 of the layer's largest
+  pass grid 800   tolerance / 10  (1) 8.8e-06 f  nodes above 0   eta +0.779 = +1.99 of the 1 % edge, k/k_amb 2e+05, terms there 1e-06 of the layer's largest
+  FAIL grid 1600  finer grid      (1) 2.0e-03 f  nodes above 32  eta +0.783 = +1.99 of the 1 % edge, k/k_amb 6e+04, terms there 5e-07 of the layer's largest
+  FAIL grid 3200  finer grid      (1) 4.5e-04 f  nodes above 10  eta +1.120 = +2.85 of the 1 % edge, k/k_amb 1e+00, terms there 2e-23 of the layer's largest
+plane_jet start x10
+  pass grid 400   level 0         (1) 1.5e-10 f  nodes above 0   eta +0.599 = +1.60 of the 1 % edge, k/k_amb 1e+00, terms there 1e-28 of the layer's largest
+  pass grid 400   level 0         (1) 2.9e-09 f  nodes above 0   eta +1.118 = +2.98 of the 1 % edge, k/k_amb 1e+00, terms there 2e-30 of the layer's largest
+  pass grid 400   ambient 0       (1) 2.1e-11 f  nodes above 0   eta +1.118 = +2.98 of the 1 % edge, k/k_amb 1e+00, terms there 1e-28 of the layer's largest
+  pass grid 400   ambient 1       (1) 1.1e-10 f  nodes above 0   eta +1.118 = +2.87 of the 1 % edge, k/k_amb 1e+00, terms there 1e-28 of the layer's largest
+  pass grid 400   ambient 2       (1) 2.7e-05 f  nodes above 0   eta +0.678 = +1.73 of the 1 % edge, k/k_amb 3e+04, terms there 3e-05 of the layer's largest
+  FAIL grid 400   ambient 3       (1) 1.1e-02 f  nodes above 5   eta +1.118 = +2.85 of the 1 % edge, k/k_amb 1e+00, terms there 3e-25 of the layer's largest
+  pass grid 800   domain x2       (1) 4.7e-06 f  nodes above 0   eta +2.238 = +5.71 of the 1 % edge, k/k_amb 1e+00, terms there 4e-29 of the layer's largest
+  FAIL grid 800   grid            (1) 6.3e-04 f  nodes above 11  eta +0.783 = +2.00 of the 1 % edge, k/k_amb 6e+04, terms there 6e-07 of the layer's largest
+  pass grid 800   tolerance / 10  (1) 4.3e-05 f  nodes above 0   eta +1.119 = +2.85 of the 1 % edge, k/k_amb 1e+00, terms there 1e-26 of the layer's largest
+  FAIL grid 1600  finer grid      (1) 2.0e-03 f  nodes above 32  eta +0.783 = +1.99 of the 1 % edge, k/k_amb 6e+04, terms there 5e-07 of the layer's largest
+  FAIL grid 3200  finer grid      (1) 2.3e-04 f  nodes above 9   eta +0.782 = +1.99 of the 1 % edge, k/k_amb 8e+04, terms there 7e-07 of the layer's largest
+round_jet start x1 
+  pass grid 400   level 0         (1) 5.2e-10 f  nodes above 0   eta +0.599 = +1.36 of the 1 % edge, k/k_amb 1e+00, terms there 3e-29 of the layer's largest
+  pass grid 400   level 0         (1) 2.3e-09 f  nodes above 0   eta +1.320 = +2.91 of the 1 % edge, k/k_amb 1e+00, terms there 2e-29 of the layer's largest
+  pass grid 400   level 0         (1) 3.1e-10 f  nodes above 0   eta +1.356 = +2.98 of the 1 % edge, k/k_amb 1e+00, terms there 2e-30 of the layer's largest
+  pass grid 400   ambient 0       (1) 7.2e-09 f  nodes above 0   eta +1.356 = +2.98 of the 1 % edge, k/k_amb 1e+00, terms there 6e-30 of the layer's largest
+  FAIL grid 400   ambient 1       (1) 1.2e-04 f  nodes above 1   eta +1.356 = +2.70 of the 1 % edge, k/k_amb 1e+00, terms there 1e-27 of the layer's largest
+  pass grid 400   ambient 2       (1) 5.1e-09 f  nodes above 0   eta +1.356 = +2.64 of the 1 % edge, k/k_amb 1e+00, terms there 2e-31 of the layer's largest
+  pass grid 400   ambient 3       (1) 0.0e+00 f  nodes above 0   eta +0.000 = +0.00 of the 1 % edge, k/k_amb 1e+11, terms there 2e-01 of the layer's largest
+  FAIL grid 800   domain x2       (1) 4.2e-04 f  nodes above 1   eta +2.715 = +5.29 of the 1 % edge, k/k_amb 1e+00, terms there 7e-29 of the layer's largest
+  pass grid 800   grid            (1) 3.8e-12 f  nodes above 0   eta +1.354 = +2.64 of the 1 % edge, k/k_amb 3e+05, terms there 2e-06 of the layer's largest
+  pass grid 1600  grid            (1) 2.9e-10 f  nodes above 0   eta +1.356 = +2.64 of the 1 % edge, k/k_amb 2e+05, terms there 2e-06 of the layer's largest
+  pass grid 3200  grid            (1) 1.3e-08 f  nodes above 0   eta +1.358 = +2.64 of the 1 % edge, k/k_amb 1e+05, terms there 1e-06 of the layer's largest
+  pass grid 3200  tolerance / 10  (1) 2.2e-12 f  nodes above 0   eta +1.355 = +2.64 of the 1 % edge, k/k_amb 2e+05, terms there 2e-06 of the layer's largest
+round_jet start x10
+  pass grid 400   level 0         (1) 0.0e+00 f  nodes above 0   eta +0.000 = +0.00 of the 1 % edge, k/k_amb 3e+04, terms there 9e-02 of the layer's largest
+  pass grid 400   level 0         (1) 6.1e-10 f  nodes above 0   eta +1.324 = +2.91 of the 1 % edge, k/k_amb 1e+00, terms there 9e-30 of the layer's largest
+  pass grid 400   level 0         (1) 8.9e-09 f  nodes above 0   eta +1.361 = +3.00 of the 1 % edge, k/k_amb 1e+00, terms there 3e-30 of the layer's largest
+  pass grid 400   ambient 0       (1) 7.4e-09 f  nodes above 0   eta +1.361 = +3.00 of the 1 % edge, k/k_amb 1e+00, terms there 3e-30 of the layer's largest
+  pass grid 400   ambient 1       (1) 2.4e-05 f  nodes above 0   eta +1.361 = +2.71 of the 1 % edge, k/k_amb 1e+00, terms there 8e-26 of the layer's largest
+  pass grid 400   ambient 2       (1) 2.8e-08 f  nodes above 0   eta +1.361 = +2.66 of the 1 % edge, k/k_amb 1e+00, terms there 1e-31 of the layer's largest
+  pass grid 400   ambient 3       (1) 0.0e+00 f  nodes above 0   eta +0.000 = +0.00 of the 1 % edge, k/k_amb 1e+11, terms there 2e-01 of the layer's largest
+  FAIL grid 800   domain x2       (1) 2.8e-03 f  nodes above 1   eta +2.725 = +5.33 of the 1 % edge, k/k_amb 1e+00, terms there 4e-30 of the layer's largest
+  pass grid 800   grid            (1) 4.5e-12 f  nodes above 0   eta +1.359 = +2.65 of the 1 % edge, k/k_amb 3e+05, terms there 2e-06 of the layer's largest
+  pass grid 800   tolerance / 10  (1) 0.0e+00 f  nodes above 0   eta +0.000 = +0.00 of the 1 % edge, k/k_amb 1e+11, terms there 9e-02 of the layer's largest
+  pass grid 1600  finer grid      (1) 3.4e-10 f  nodes above 0   eta +1.361 = +2.65 of the 1 % edge, k/k_amb 2e+05, terms there 2e-06 of the layer's largest
+  pass grid 3200  finer grid      (1) 1.5e-08 f  nodes above 0   eta +1.362 = +2.65 of the 1 % edge, k/k_amb 1e+05, terms there 1e-06 of the layer's largest
+plane_wake start x1 
+  pass grid 400   level 0         (1) 0.0e+00 f  nodes above 0   eta +0.000 = +0.00 of the 1 % edge, k/k_amb 8e+05, terms there 3e-02 of the layer's largest
+  pass grid 400   ambient 0       (1) 0.0e+00 f  nodes above 0   eta +0.000 = +0.00 of the 1 % edge, k/k_amb 2e+05, terms there 3e-02 of the layer's largest
+  pass grid 400   ambient 1       (1) 0.0e+00 f  nodes above 0   eta +0.000 = +0.00 of the 1 % edge, k/k_amb 3e+07, terms there 3e-02 of the layer's largest
+  pass grid 400   ambient 2       (1) 0.0e+00 f  nodes above 0   eta +0.000 = +0.00 of the 1 % edge, k/k_amb 2e+09, terms there 3e-02 of the layer's largest
+  FAIL grid 400   ambient 3       (1) 1.2e-04 f  nodes above 1   eta +3.195 = +1.44 of the 1 % edge, k/k_amb 4e+04, terms there 5e-07 of the layer's largest
+  FAIL grid 400   ambient 4       (1) 2.3e-03 f  nodes above 11  eta +3.345 = +1.51 of the 1 % edge, k/k_amb 5e+06, terms there 3e-07 of the layer's largest
+  FAIL grid 400   ambient 5       (1) 7.9e-03 f  nodes above 15  eta +3.570 = +1.61 of the 1 % edge, k/k_amb 3e+00, terms there 2e-23 of the layer's largest
+  FAIL grid 800   domain x2       (1) 1.1e-03 f  nodes above 10  eta +3.360 = +1.51 of the 1 % edge, k/k_amb 9e+08, terms there 6e-07 of the layer's largest
+  FAIL grid 800   grid            (1) 6.6e-03 f  nodes above 38  eta +3.315 = +1.49 of the 1 % edge, k/k_amb 3e+09, terms there 2e-06 of the layer's largest
+  FAIL grid 1600  grid            (1) 5.7e-03 f  nodes above 80  eta +3.435 = +1.54 of the 1 % edge, k/k_amb 2e+08, terms there 1e-07 of the layer's largest
+  FAIL grid 1600  tolerance / 10  (1) 1.1e-03 f  nodes above 64  eta +3.270 = +1.47 of the 1 % edge, k/k_amb 5e+09, terms there 3e-06 of the layer's largest
+  FAIL grid 3200  finer grid      (1) 7.4e-03 f  nodes above 99  eta +3.480 = +1.56 of the 1 % edge, k/k_amb 1e+07, terms there 9e-09 of the layer's largest
+plane_wake start x10
+  pass grid 400   level 0         (1) 0.0e+00 f  nodes above 0   eta +0.000 = +0.00 of the 1 % edge, k/k_amb 8e+04, terms there 3e-02 of the layer's largest
+  pass grid 400   ambient 0       (1) 0.0e+00 f  nodes above 0   eta +0.000 = +0.00 of the 1 % edge, k/k_amb 2e+05, terms there 3e-02 of the layer's largest
+  pass grid 400   ambient 1       (1) 0.0e+00 f  nodes above 0   eta +0.000 = +0.00 of the 1 % edge, k/k_amb 3e+07, terms there 3e-02 of the layer's largest
+  pass grid 400   ambient 2       (1) 0.0e+00 f  nodes above 0   eta +0.000 = +0.00 of the 1 % edge, k/k_amb 2e+09, terms there 3e-02 of the layer's largest
+  FAIL grid 400   ambient 3       (1) 4.9e-04 f  nodes above 2   eta +5.985 = +2.70 of the 1 % edge, k/k_amb 1e+00, terms there 5e-25 of the layer's largest
+  FAIL grid 400   ambient 4       (1) 2.3e-03 f  nodes above 11  eta +3.345 = +1.51 of the 1 % edge, k/k_amb 5e+06, terms there 3e-07 of the layer's largest
+  FAIL grid 400   ambient 5       (1) 7.9e-03 f  nodes above 15  eta +3.570 = +1.61 of the 1 % edge, k/k_amb 3e+00, terms there 2e-23 of the layer's largest
+  FAIL grid 800   domain x2       (1) 1.1e-03 f  nodes above 10  eta +3.360 = +1.51 of the 1 % edge, k/k_amb 9e+08, terms there 6e-07 of the layer's largest
+  FAIL grid 800   grid            (1) 6.6e-03 f  nodes above 38  eta +3.315 = +1.49 of the 1 % edge, k/k_amb 3e+09, terms there 2e-06 of the layer's largest
+  FAIL grid 1600  grid            (1) 5.7e-03 f  nodes above 80  eta +3.435 = +1.54 of the 1 % edge, k/k_amb 2e+08, terms there 1e-07 of the layer's largest
+  FAIL grid 1600  tolerance / 10  (1) 1.1e-03 f  nodes above 64  eta +3.270 = +1.47 of the 1 % edge, k/k_amb 5e+09, terms there 3e-06 of the layer's largest
+  FAIL grid 3200  finer grid      (1) 7.4e-03 f  nodes above 99  eta +3.480 = +1.56 of the 1 % edge, k/k_amb 1e+07, terms there 9e-09 of the layer's largest
