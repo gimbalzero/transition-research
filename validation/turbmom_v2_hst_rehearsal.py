@@ -1,172 +1,171 @@
-"""Plan for our own simulation of stationary uniform shear (reports/turbmom_ops/b1d/v2_hst_plan.md): what the states can tell, and a rehearsal of
-the reading rules on made-up statistics. Nothing is simulated, no data file is read.
-S = 1, axes 1 stream, 2 gradient, 3 span; R = 2 Omega/S, R = -1 is zero absolute vorticity. Pressure parts over S k; the rapid part includes the Coriolis part.
-Rapid model, coefficients c = (g1s, g3s, g4, g5), p = -2 b12:
-  phi11 - phi22 = 2 (1+R) g5 b12 - g1s p (b11 - b22);  phi33 = -(2/3) g4 b12 - g1s p b33
-  phi12 = 0.4 - g3s |b|/2 + g4 (b11+b22)/2 + g5 (1+R)(b22-b11)/2 - g1s p b12"""
+"""Plan for our own simulation of stationary uniform shear at R = 0 (two boxes) and R = -1 (reports/turbmom_ops/b1d/v2_hst_plan.md): exact
+relations and a rehearsal of the reading rules on made-up statistics. Nothing is simulated, no data file is read.
+The first plan's rehearsal (seven states) is in commit 99600705.
+S = 1, axes 1 stream, 2 gradient, 3 span; Omega_3 = -R S/2, R = -1 is zero absolute vorticity. Terms over S k; the rapid part includes the Coriolis part.
+Raw numbers per state: q = (b11, b22, b12, phi_d, phi_33, phi_12), phi_d = phi_11 - phi_22, phi the rapid part. The budget gives L = slow part - deviator of
+dissipation from q exactly, with eps/(S k) = P/(S k) = p = -2 b12. Coefficients c = (g1s, g3s, g4, g5, g1)."""
 import os
-import sys
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np
-from scipy.stats import chi2
+from scipy.optimize import fsolve
+from scipy.stats import chi2, f as fdist
 
 SSG, LRR = np.array([1.8, 1.3, 1.25, .40]), np.array([0., 0., 1.945, 1.156])
 MID, GAP = (SSG + LRR) / 2, abs(SSG - LRR)
-STATES = np.array([.1, 0., 0., -.25, -.5, -.75, -1.])  # R = 0 twice: second box
-EB, EP = np.array([.006, .005, .003]), .005            # target errors: b11 b22 b12; every pressure number over S k
-SYS = .005                                             # box and resolution, per state and number
-P_KEEP, P_REJECT, MATTERS, SHARP = .01, .001, .010, .012   # MATTERS: rms miss beyond the errors; SHARP: largest rms error at which "constant" may be said
-# Acceptance, fixed before the rerun: constant world called not constant at most 5%; a variation of half the LRR to SSG difference called not constant
-# at least 80% at f = 1; a wrong single quantity named at most 5%. (First version used the largest miss and is replaced: it measured noise.)
+RS = np.array([0., 0., -1.])                              # A1, A2, E
+SD = np.array([.006, .005, .003, .005 * 2**.5, .005, .005])  # target statistical errors of q
+BOX = np.array([0, 0, 0, .005, .005, .005])               # box and resolution, on the rapid part at given stresses
+KEEP, REJECT = .01, .001
+SHARP1, MATTERS1 = .015, .020     # reading 1, on b33 and |b|: largest error for "equal"; smallest rms difference for "unequal"
+SHARP2, MATTERS2 = .015, .010     # reading 2, over S k: the same for the misfits
 
 
-def design(b, R):
-    """phi (3 numbers) = const + A c"""
+def A_rapid(b, R):
     b11, b22, b12 = b
-    b33, p = -b11 - b22, -2 * b12
-    size = np.sqrt(b11**2 + b22**2 + b33**2 + 2 * b12**2)
-    A = np.array([[-p * (b11 - b22), 0, 0, 2 * (1 + R) * b12],
-                  [-p * b33, 0, -2 / 3 * b12, 0],
-                  [-p * b12, -size / 2, (b11 + b22) / 2, (1 + R) * (b22 - b11) / 2]])
-    return np.array([0, 0, .4]), A
+    b33, p, size = -b11 - b22, -2 * b12, np.sqrt(b11**2 + b22**2 + (b11 + b22)**2 + 2 * b12**2)
+    return np.array([[-p * (b11 - b22), 0, 0, 2 * (1 + R) * b12], [-p * b33, 0, -2 / 3 * b12, 0],
+                     [-p * b12, -size / 2, (b11 + b22) / 2, (1 + R) * (b22 - b11) / 2]])
 
 
-def quantities(b, R):
-    b11, b22, b12 = b
-    return dict(size=np.sqrt(b11**2 + b22**2 + (b11 + b22)**2 + 2 * b12**2), Sk_eps=-1 / (2 * b12), vorticity=1 + R)
+def rapid(b, R, c):
+    return np.array([0, 0, .4]) + A_rapid(b, R) @ c
 
 
-def state(R, g1=3.4, g3s=1.3, g4=1.25, g5=.40, g1s=1.8):
-    """plausible stresses: SSG's linear part at P/eps = 1"""
-    l, m, e = g1 + g1s, (2 - g5 / 2) * (1 + R) - 1, g4 / 2 - 1
-    D, E, u = 2 * m / l, -2 / 3 * e / l, .02
-    for _ in range(300):
-        u = max((4 / 15 + g3s * np.sqrt(D * D / 2 + 1.5 * E * E + 2 * u) / 2 - 2 / l * (m * m - e * e / 3)) / (2 * l), 1e-4)
-    return np.array([(E + D) / 2, (E - D) / 2, -np.sqrt(u)])
+def L_dir(b):
+    return 2 * b[2] * np.array([b[0] - b[1], -b[0] - b[1], b[2]])         # L = g1 * this
 
 
-def fit(y, parts, cov):
-    """Weighted least squares over the states. parts: (const, A) per state. Returns coefficients, chi2, misses."""
-    N, r, W = 0, 0, [np.linalg.inv(c) for c in cov]
-    for yi, (k, A), w in zip(y, parts, W):
-        N, r = N + A.T @ w @ A, r + A.T @ w @ (yi - k)
-    c = np.linalg.pinv(N) @ r
-    miss = np.array([yi - k - A @ c for yi, (k, A) in zip(y, parts)])
-    return c, sum(m @ w @ m for m, w in zip(miss, W)), miss
+def L_of(q, R):
+    """from the exact budget of a stationary state"""
+    b11, b22, b12, *phi = q
+    made = np.array([-4 * (1 + 2 * R) * b12, 0, -2 / 3 - 2 * (1 + R) * b22 + 2 * R * b11])
+    return -made - np.array(phi) + np.array([0, 2 / 3 * -2 * b12, 0])
 
 
-def covariance(b, R, c, f, build):
-    """errors of the pressure numbers plus those of b carried through the model at coefficients c"""
-    J = np.array([(sum((lambda k, A: (k, A @ c))(*build(b + d, R))) - sum((lambda k, A: (k, A @ c))(*build(b - d, R)))) / 2e-4 for d in 1e-4 * np.eye(3)]).T
-    v = (f * EP)**2 * np.diag([2, 1, 1]) + SYS**2 * np.eye(3)
-    return v + J @ np.diag((f * EB)**2) @ J.T
+def state(R, c, g1, own=1.):
+    """stresses that satisfy the budget; own: factor on the loss of b12"""
+    F = lambda b: L_of([*b, *rapid(b, R, c)], R) - g1 * L_dir(b) * [1, 1, own]
+    for b0 in ((.18, -.13, -.15), (-.17, .21, -.10), (0, 0, -.2), (-.25, .28, -.2)):
+        b, _, ok, _ = fsolve(F, b0, full_output=True)
+        e = np.linalg.eigvalsh([[b[0] + 1/3, b[2], 0], [b[2], b[1] + 1/3, 0], [0, 0, 1/3 - b[0] - b[1]]])
+        if ok == 1 and -.3 < b[2] < -.04 and e.min() > .01:
+            return b
+    return None
 
 
-def judge(y, b, R, f, build, start):
-    c = start
-    for _ in range(3):
-        cov = [covariance(bi, Ri, c, f, build) for bi, Ri in zip(b, R)]
-        c, x2, miss = fit(y, [build(bi, Ri) for bi, Ri in zip(b, R)], cov)
-    dof = 3 * len(R) - len(c)
-    noise = np.sqrt(np.mean([np.diag(v).mean() for v in cov]))
-    excess = np.sqrt(max((miss**2).mean() - noise**2 * dof / (3 * len(R)), 0))
-    return chi2.sf(x2, dof), excess, noise
+size = lambda b: np.sqrt(b[0]**2 + b[1]**2 + (b[0] + b[1])**2 + 2 * b[2]**2)
 
 
-def varying(q):
-    """every coefficient a straight line in the quantity q"""
-    def build(b, R):
-        k, A = design(b, R)
-        return k, np.hstack([A, A * quantities(b, R)[q]])
-    return build
+def jac(fun, q):
+    return np.array([(fun(q + d) - fun(q - d)) / 2e-5 for d in 1e-5 * np.eye(len(q))]).T
 
 
-def read(y, b, R, f):
-    pv, excess, noise = judge(y, b, R, f, design, MID)
-    if pv > P_KEEP and noise <= SHARP:
-        return "constant", None
-    if not (pv < P_REJECT and excess >= MATTERS):
-        return "no conclusion", None
-    return "not constant", [q for q in ("size", "Sk_eps", "vorticity") if judge(y, b, R, f, varying(q), np.append(MID, 0 * MID))[0] > P_KEEP]
+def test(res, q, cov, lin):
+    """res(q) = y(q) - A(q) c, both states stacked; lin(q) gives y, A. Least squares with errors of q carried through."""
+    c = None
+    for _ in range(4):
+        y, A = lin(q)
+        J = jac(lambda z: (lambda y, A: y - A @ (MID if c is None and A.shape[1] == 4 else np.array([3.]) if c is None else c))(*lin(z)), q)
+        V = J @ cov @ J.T
+        W = np.linalg.inv(V)
+        c = np.linalg.solve(A.T @ W @ A, A.T @ W @ y)
+    m, n, k = y - A @ c, len(y), A.shape[1]
+    noise = np.sqrt(np.diag(V).mean())
+    return chi2.sf(m @ W @ m, n - k), np.sqrt(max((m**2).mean() - noise**2 * (n - k) / n, 0)), noise
 
 
-def world(kind, amp, f, rng, R=STATES):
-    b = np.array([state(r) for r in R]) + rng.normal(0, 1, (len(R), 3)) * [.03, .03, .01]
-    z = np.where(np.asarray(R) == 0)[0]
-    b[z[1]] = b[z[0]]                                  # the two boxes at R = 0 share their true state
-    b[:, 2] = np.minimum(b[:, 2], -.05)
-    base = (SSG, LRR, MID)[rng.integers(3)]
-    if kind == "constant":
-        s = np.zeros(len(R))
-    elif kind == "none of them":                       # follows something not measured
-        s = np.sin(2 * np.pi * (R - R.min()) / np.ptp(R) + rng.uniform(0, 2 * np.pi)) / 2
-    else:
-        q = np.array([quantities(bi, ri)[kind] for bi, ri in zip(b, R)])
-        s = (q - q.mean()) / np.ptp(q)
-    way = np.array([0, *rng.choice([-1, 1], 3)])
-    y = np.array([(lambda k, A: k + A @ (base + amp * si * way * GAP))(*design(bi, ri)) for bi, ri, si in zip(b, R, s)])
-    y = y + rng.normal(0, 1, y.shape) * f * EP * np.array([np.sqrt(2), 1, 1]) + rng.normal(0, SYS, y.shape)
-    return y, b + rng.normal(0, 1, b.shape) * f * EB, R
+def label(p, excess, noise, sharp, matters):
+    return "constant" if p > KEEP and noise <= sharp else "varies" if p < REJECT and excess >= matters else "open"
+
+
+def read_pair(qa, qe, f):
+    q = np.concatenate([qa, qe])
+    cov = np.diag(np.tile((f * SD)**2 + BOX**2, 2))
+    d = lambda z: np.array([-(z[6] + z[7]) + z[0] + z[1], size(z[6:9]) - size(z[:3])])
+    cb = np.diag(np.tile(np.append((f * SD[:3])**2 + .003**2, [0, 0, 0]), 2))     # .003: the box error seen in b
+    J = jac(d, q)
+    V, x = J @ cb @ J.T, d(q)
+    one = label(chi2.sf(x @ np.linalg.solve(V, x), 2), np.sqrt((x**2).mean()), np.sqrt(np.diag(V).mean()), SHARP1, MATTERS1)
+    rap = lambda z: (np.concatenate([z[3:6] - [0, 0, .4], z[9:12] - [0, 0, .4]]), np.vstack([A_rapid(z[:3], 0.), A_rapid(z[6:9], -1.)]))
+    los = lambda z: (np.concatenate([L_of(z[:6], 0.), L_of(z[6:], -1.)]), np.append(L_dir(z[:3]), L_dir(z[6:9]))[:, None])
+    return one, *(label(*test(None, q, cov, g), SHARP2, MATTERS2) for g in (rap, los))
+
+
+def read(q, f):
+    """A1 with E and A2 with E must give the same answer, else open"""
+    return tuple(a if a == b else "open" for a, b in zip(read_pair(q[0], q[2], f), read_pair(q[1], q[2], f)))
+
+
+def world(kind, amp, rng):
+    """true raw numbers of A1, A2, E"""
+    while True:
+        base, g1 = (SSG, LRR, MID)[rng.integers(3)] + rng.normal(0, .1, 4) * GAP, rng.uniform(2.6, 4.2)
+        ce, ge, own = base, g1, 1.
+        if kind in ("rapid", "both"):
+            ce = base + amp * rng.choice([-1, 1], 4) * GAP
+        if kind in ("L", "both"):
+            ge = g1 * (1 + amp * rng.choice([-.6, .6]))
+        if kind == "L not along b":
+            own = 1 + .6 * amp
+        s = [state(0., base, g1, own), state(-1., ce, ge, own)]
+        if all(v is not None for v in s):
+            return np.array([[*s[0], *rapid(s[0], 0., base)]] * 2 + [[*s[1], *rapid(s[1], -1., ce)]])
+
+
+def measured(q, f, box, shared, rng):
+    own, com = rng.normal(0, 1, q.shape), rng.normal(0, 1, q.shape[1])
+    return q + rng.normal(0, 1, q.shape) * f * SD + box * BOX * (com if shared else own)
+
+
+def accept(x, block=40, alpha=.01):
+    """no drift: Hotelling's two-sample test on the halves' block means. x: samples every shear time, columns are the numbers"""
+    m = x[:len(x) // block * block].reshape(-1, block, x.shape[1]).mean(1)
+    a, b = m[:len(m) // 2], m[len(m) // 2:]
+    n1, n2, p = len(a), len(b), x.shape[1]
+    S = ((n1 - 1) * np.cov(a.T) + (n2 - 1) * np.cov(b.T)) / (n1 + n2 - 2)
+    d = a.mean(0) - b.mean(0)
+    t2 = n1 * n2 / (n1 + n2) * d @ np.linalg.solve(S, d)
+    return fdist.sf(t2 * (n1 + n2 - p - 1) / (p * (n1 + n2 - 2)), p, n1 + n2 - p - 1) > alpha
+
+
+def record(T, drift, skew, rng, p=7, tau=10.):
+    """correlated samples, one independent sample every 2 tau = 20 shear times; drift: change over the record in units of the fluctuation"""
+    e, a = rng.normal(0, 1, (T + 100, p)), np.exp(-1 / tau)
+    e = e @ np.linalg.cholesky(.5 * np.eye(p) + .5).T
+    x = np.zeros_like(e)
+    for i in range(1, len(e)):
+        x[i] = a * x[i - 1] + np.sqrt(1 - a * a) * e[i]
+    x = np.exp(.7 * x[100:]) / .9 if skew else x[100:]
+    return x + drift * np.linspace(0, 1, T)[:, None] * (np.arange(p) == 0)
 
 
 if __name__ == "__main__":
-    print("1. Identifiability of the four rapid coefficients (g1s, g3s, g4, g5); one stationary state gives three numbers")
-    for name, R in (("R = 0", [0.]), ("R = 0, -0.5", [0., -.5]), ("R = 0, -1", [0., -1.]), ("R = 0, -0.5, -1", [0., -.5, -1.]), ("the seven states", STATES)):
-        s = np.linalg.svd(np.vstack([design(state(r), r)[1] * GAP for r in R]), compute_uv=False)
-        s = np.append(s, np.zeros(4 - len(s))) if len(s) < 4 else s
-        print(f"   {name:18s} numbers {3*len(R):2d}, singular values over the LRR to SSG differences: " + " ".join("%.3f" % v for v in s[:4]))
-    print("   states used for this, b11 b22 b12 and the candidate quantities (SSG's linear part at P/eps = 1; made up)")
-    for r in np.unique(STATES)[::-1]:
-        b, q = state(r), quantities(state(r), r)
-        print(f"      R {r:+.2f}  " + " ".join("%+.3f" % v for v in b) + "   " + "  ".join(f"{k} {v:.2f}" for k, v in q.items()))
-    n = int(os.environ.get("HST_SETS", 200))
-    print(f"\n2. Rehearsal of the reading rules, {n} sets per line. f: size of the statistical errors over the targets; size of the variation over LRR to SSG")
-    print("   world          size  f     constant  not constant  no conclusion |  if not constant, passes: size only  Sk/eps only  vorticity only  several  none")
-    for kind in ("constant", "size", "Sk_eps", "vorticity", "none of them"):
-        for amp in ((0.,) if kind == "constant" else (1., .5)):
-            for f in (1., 2.):
-                rng = np.random.default_rng(1)
-                r = [read(*world(kind, amp, f, rng), f) for _ in range(n)]
-                c = [v[0] for v in r]
-                o = [v[1] for v in r if v[1] is not None]
-                one = lambda q: sum(v == [q] for v in o) / n
-                print(f"   {kind:13s}  {amp:.1f}  {f:.0f}     {c.count('constant')/n:6.1%}      {c.count('not constant')/n:6.1%}       {c.count('no conclusion')/n:6.1%}   |                          "
-                      + "   ".join(f"{v:6.1%}" for v in (one("size"), one("Sk_eps"), one("vorticity"), sum(len(v) > 1 for v in o) / n, sum(len(v) == 0 for v in o) / n)))
-
-    print("\n3. Fewer states (some may not become stationary), f = 1, variation 0.5. Right reading: constant; the quantity alone; none")
-    for name, R in (("without +0.10 and -0.50", np.array([0., 0., -.25, -.75, -1.])), ("without -0.75 and -1", np.array([.1, 0., 0., -.25, -.5]))):
-        row = []
-        for kind, amp in (("constant", 0.), ("vorticity", .5), ("Sk_eps", .5), ("none of them", .5)):
-            rng = np.random.default_rng(2)
-            q = [read(*world(kind, amp, 1., rng, R), 1.) for _ in range(n)]
-            c = [v[0] for v in q]
-            right = c.count("constant") if kind == "constant" else sum(v[1] == ([] if kind == "none of them" else [kind]) for v in q)
-            wrong = c.count("not constant") if kind == "constant" else sum(v[1] is not None and len(v[1]) == 1 and v[1] != [kind] for v in q)
-            row.append(f"{kind}: right {right/n:.0%}, wrong {wrong/n:.1%}")
-        print(f"   {name}: " + ";  ".join(row))
-
-    print("\n4. Slow part plus uneven dissipation, L = -g1 x b with x = -2 b12: three numbers and one constant per state; f = 1 and 2")
-    lump = lambda b, R: (np.zeros(3), np.array([[-(b[0] - b[1])], [b[0] + b[1]], [-b[2]]]) * -2 * b[2])
-    for name, own, drift in (("one g1 for all", 1., 0.), ("g1 changes by 30% over the states", 1., .3), ("b12 lost 30% faster than the rest", 1.3, 0.)):
-        for f in (1., 2.):
-            rng, c = np.random.default_rng(3), []
-            for _ in range(n):
-                b = np.array([state(r) for r in STATES]) + rng.normal(0, 1, (7, 3)) * [.03, .03, .01]
-                b[:, 2] = np.minimum(b[:, 2], -.05)
-                g = rng.uniform(2.5, 4.) * (1 + drift * (STATES - STATES.mean()) / np.ptp(STATES))
-                y = np.array([lump(bi, 0)[1][:, 0] * gi * [1, 1, own] for bi, gi in zip(b, g)])
-                y = y + rng.normal(0, 1, y.shape) * f * EP * np.array([np.sqrt(2), 1, 1]) + rng.normal(0, SYS, y.shape)
-                pv, excess, noise = judge(y, b + rng.normal(0, 1, b.shape) * f * EB, STATES, f, lump, np.array([3.2]))
-                c.append("constant" if pv > P_KEEP and noise <= SHARP else "not constant" if pv < P_REJECT and excess >= MATTERS else "no conclusion")
-            print(f"   {name:36s} f {f:.0f}: constant {c.count('constant')/n:4.0%}, not constant {c.count('not constant')/n:4.0%}, no conclusion {c.count('no conclusion')/n:4.0%}")
-
-    print("\n5. Averaging time for the error targets, if box averages fluctuate as assumed here and decorrelate over 20 shear times (assumptions, from memory)")
-    for name, s, e in (("b11", .05, EB[0]), ("b22", .03, EB[1]), ("b12", .02, EB[2]), ("a pressure number", .03, EP)):
-        print(f"   {name:18s} fluctuation {s:.3f}, target {e:.3f}: S t = {20*(s/e)**2:5.0f}")
-    print("   Size estimate from |uv| = 0.015 (S Lz)^2, S k/eps = 3.5, box 3:2:1, spacing 2 eta (3 eta along x), 3/2 rule:")
-    for Rez in (1000, 2000):
-        eta = (Rez**-3 / .015)**.25
-        N = [int(np.ceil(1.5 * L / (a * eta) / 16) * 16) for L, a in ((3, 3), (2, 2), (1, 2))]
-        print(f"      S Lz^2/nu {Rez}: Re_lambda {np.sqrt(20/3*.0525**2/.015*Rez):.0f}, grid {N[0]} x {N[1]} x {N[2]} = {np.prod(N)/1e6:.2f} million points")
-
+    n = int(os.environ.get("HST_SETS", 300))
+    print("1. If every part is constant, b33 and |b| are the same at R = 0 and -1 (states solved from the full budget)")
+    for name, c, g1 in (("SSG's linear part", SSG, 3.4), ("LRR", LRR, 3.6), ("the middle", MID, 3.5)):
+        for R in (0., -1.):
+            b = state(R, c, g1)
+            print(f"   {name:18s} R {R:+.0f}  " + ("no state" if b is None else "b11 b22 b12 " + " ".join("%+.3f" % v for v in b) + f"   b33 {-b[0]-b[1]:+.4f}  |b| {size(b):.4f}  b11 - b22 {b[0]-b[1]:+.3f}, -2/(g1+g1s) {-2/(g1+c[0]):+.3f}"))
+    print("\n2. The mode uniform along x and y: v constant, u growing in proportion to S t at R = 0 (the two exchanged at R = -1), times exp(-4 pi^2 S t nu/(S Lz^2))")
+    for Rez in (1000,):
+        r = 4 * np.pi**2 / Rez
+        print(f"   S Lz^2/nu {Rez}: decays at {r:.3f} S in the end, but first grows to {1/(np.e*r):.1f} times the starting v at S t {1/r:.0f}")
+    print(f"\n3. Rehearsal, {n} sets per line; target errors times f; box error times k, own to each state or shared by all")
+    print("   outcomes in %: reading 1 (b33, |b|) constant/varies/open; rapid part constant/varies/open; L constant/varies/open")
+    cases = [("all constant", 0., 1, 1, 0), ("all constant", 0., 1, 1, 1), ("all constant", 0., 1.4, 1, 0), ("all constant", 0., 1, 2, 0), ("all constant", 0., 1, 2, 1)]
+    cases += [(k, a, 1, 1, 0) for k in ("rapid", "L", "L not along b", "both") for a in (1., .5, .25)]
+    for kind, amp, f, box, shared in cases:
+        rng = np.random.default_rng(1)
+        o = [read(measured(world(kind, amp, rng), f, box, shared, rng), f) for _ in range(n)]
+        cell = lambda i: "/".join("%3.0f" % (100 * np.mean([v[i] == w for v in o])) for w in ("constant", "varies", "open"))
+        right = np.mean([(v[1], v[2]) == {"rapid": ("varies", "constant"), "all constant": ("constant",) * 2, "both": ("varies",) * 2}.get(kind, ("constant", "varies")) for v in o])
+        print(f"   {kind:14s} size {amp:.2f}  f {f:.1f}  box {box} {'shared' if shared else 'own   '}  1: {cell(0)}   rapid: {cell(1)}   L: {cell(2)}   both parts right {right:4.0%}")
+    print("\n4. Acceptance of a state: no difference between the halves, seven numbers together (Hotelling, blocks of 40 shear times, p > 0.01)")
+    for T in (1500, 3000):
+        for skew in (0, 1):
+            for drift in (0., .5, 1.):
+                rng = np.random.default_rng(2)
+                print(f"   S t {T}, {'skewed ' if skew else 'normal '} drift of one number {drift:.1f} of its fluctuation: accepted {np.mean([accept(record(T, drift, skew, rng)) for _ in range(300)]):4.0%}")
+    print("\n5. Averaging time S t = 20 (fluctuation/target)^2 with fluctuations assumed from memory: "
+          + ", ".join(f"{k} {20*(s/e)**2:.0f}" for k, s, e in (("b11", .05, .006), ("b22", .03, .005), ("b12", .02, .003), ("a pressure number", .03, .005))))

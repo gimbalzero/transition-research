@@ -1,55 +1,46 @@
-1. Identifiability of the four rapid coefficients (g1s, g3s, g4, g5); one stationary state gives three numbers
-   R = 0              numbers  3, singular values over the LRR to SSG differences: 0.296 0.237 0.071 0.000
-   R = 0, -0.5        numbers  6, singular values over the LRR to SSG differences: 0.356 0.327 0.127 0.087
-   R = 0, -1          numbers  6, singular values over the LRR to SSG differences: 0.317 0.301 0.124 0.082
-   R = 0, -0.5, -1    numbers  9, singular values over the LRR to SSG differences: 0.409 0.332 0.168 0.124
-   the seven states   numbers 21, singular values over the LRR to SSG differences: 0.635 0.578 0.233 0.187
-   states used for this, b11 b22 b12 and the candidate quantities (SSG's linear part at P/eps = 1; made up)
-      R +0.10  +0.213 -0.164 -0.106   size 0.31  Sk_eps 4.70  vorticity 1.10
-      R +0.00  +0.178 -0.130 -0.152   size 0.31  Sk_eps 3.28  vorticity 1.00
-      R -0.25  +0.091 -0.043 -0.206   size 0.31  Sk_eps 2.43  vorticity 0.75
-      R -0.50  +0.005 +0.043 -0.216   size 0.31  Sk_eps 2.32  vorticity 0.50
-      R -0.75  -0.082 +0.130 -0.189   size 0.31  Sk_eps 2.65  vorticity 0.25
-      R -1.00  -0.168 +0.216 -0.099   size 0.31  Sk_eps 5.03  vorticity 0.00
+1. If every part is constant, b33 and |b| are the same at R = 0 and -1 (states solved from the full budget)
+   SSG's linear part  R +0  b11 b22 b12 +0.178 -0.130 -0.152   b33 -0.0481  |b| 0.3117  b11 - b22 +0.308, -2/(g1+g1s) -0.385
+   SSG's linear part  R -1  b11 b22 b12 -0.168 +0.216 -0.099   b33 -0.0481  |b| 0.3117  b11 - b22 -0.385, -2/(g1+g1s) -0.385
+   LRR                R +0  b11 b22 b12 +0.120 -0.115 -0.153   b33 -0.0051  |b| 0.2723  b11 - b22 +0.234, -2/(g1+g1s) -0.556
+   LRR                R -1  no state
+   the middle         R +0  b11 b22 b12 +0.154 -0.124 -0.150   b33 -0.0305  |b| 0.2914  b11 - b22 +0.278, -2/(g1+g1s) -0.455
+   the middle         R -1  no state
 
-2. Rehearsal of the reading rules, 200 sets per line. f: size of the statistical errors over the targets; size of the variation over LRR to SSG
-   world          size  f     constant  not constant  no conclusion |  if not constant, passes: size only  Sk/eps only  vorticity only  several  none
-   constant       0.0  1      99.5%        0.0%         0.5%   |                            0.0%     0.0%     0.0%     0.0%     0.0%
-   constant       0.0  2       0.0%        0.0%       100.0%   |                            0.0%     0.0%     0.0%     0.0%     0.0%
-   size           1.0  1       0.0%      100.0%         0.0%   |                           96.5%     0.0%     0.0%     0.5%     3.0%
-   size           1.0  2       0.0%      100.0%         0.0%   |                           89.5%     0.0%     0.0%     1.5%     9.0%
-   size           0.5  1       0.0%      100.0%         0.0%   |                           96.5%     0.0%     0.0%     1.5%     2.0%
-   size           0.5  2       0.0%       90.5%         9.5%   |                           64.5%     0.5%     0.0%    21.5%     4.0%
-   Sk_eps         1.0  1       0.0%      100.0%         0.0%   |                            0.0%    98.0%     0.0%     1.5%     0.5%
-   Sk_eps         1.0  2       0.0%      100.0%         0.0%   |                            0.0%    91.5%     0.0%     7.0%     1.5%
-   Sk_eps         0.5  1       0.0%      100.0%         0.0%   |                            0.0%    96.5%     0.0%     3.0%     0.5%
-   Sk_eps         0.5  2       0.0%       92.0%         8.0%   |                            0.0%    69.0%     0.0%    21.0%     2.0%
-   vorticity      1.0  1       0.0%      100.0%         0.0%   |                            0.0%     0.0%    97.0%     1.5%     1.5%
-   vorticity      1.0  2       0.0%      100.0%         0.0%   |                            0.0%     0.0%    89.5%    10.0%     0.5%
-   vorticity      0.5  1       0.0%      100.0%         0.0%   |                            0.0%     0.0%    93.5%     5.0%     1.5%
-   vorticity      0.5  2       0.0%       78.0%        22.0%   |                            0.0%     0.0%    57.5%    20.0%     0.5%
-   none of them   1.0  1       0.0%      100.0%         0.0%   |                            0.5%     0.0%     0.0%     0.0%    99.5%
-   none of them   1.0  2       0.0%      100.0%         0.0%   |                            5.5%     0.0%     0.0%     0.0%    94.5%
-   none of them   0.5  1       0.0%      100.0%         0.0%   |                            3.5%     0.0%     0.0%     0.0%    96.5%
-   none of them   0.5  2       0.0%       88.5%        11.5%   |                           12.0%    13.0%     5.5%     9.0%    49.0%
+2. The mode uniform along x and y: v constant, u growing in proportion to S t at R = 0 (the two exchanged at R = -1), times exp(-4 pi^2 S t nu/(S Lz^2))
+   S Lz^2/nu 1000: decays at 0.039 S in the end, but first grows to 9.3 times the starting v at S t 25
 
-3. Fewer states (some may not become stationary), f = 1, variation 0.5. Right reading: constant; the quantity alone; none
-   without +0.10 and -0.50: constant: right 98%, wrong 0.5%;  vorticity: right 76%, wrong 0.0%;  Sk_eps: right 82%, wrong 0.0%;  none of them: right 68%, wrong 26.5%
-   without -0.75 and -1: constant: right 98%, wrong 0.5%;  vorticity: right 54%, wrong 0.0%;  Sk_eps: right 54%, wrong 0.5%;  none of them: right 69%, wrong 23.0%
+3. Rehearsal, 300 sets per line; target errors times f; box error times k, own to each state or shared by all
+   outcomes in %: reading 1 (b33, |b|) constant/varies/open; rapid part constant/varies/open; L constant/varies/open
+   all constant   size 0.00  f 1.0  box 1 own     1: 100/  0/  0   rapid:  98/  0/  2   L:  98/  0/  2   both parts right  96%
+   all constant   size 0.00  f 1.0  box 1 shared  1: 100/  0/  0   rapid:  99/  0/  1   L:  98/  0/  2   both parts right  97%
+   all constant   size 0.00  f 1.4  box 1 own     1:  99/  0/  1   rapid:  98/  0/  2   L:   1/  0/ 99   both parts right   1%
+   all constant   size 0.00  f 1.0  box 2 own     1: 100/  0/  0   rapid:  80/  0/ 20   L:  77/  1/ 22   both parts right  65%
+   all constant   size 0.00  f 1.0  box 2 shared  1: 100/  0/  0   rapid:  94/  1/  5   L:  77/  5/ 18   both parts right  76%
+   rapid          size 1.00  f 1.0  box 1 own     1:   6/ 58/ 36   rapid:   1/ 87/ 12   L:  94/  0/  6   both parts right  81%
+   rapid          size 0.50  f 1.0  box 1 own     1:  36/ 50/ 13   rapid:  20/ 60/ 20   L:  99/  0/  1   both parts right  59%
+   rapid          size 0.25  f 1.0  box 1 own     1:  49/ 33/ 18   rapid:  42/ 50/  8   L:  99/  0/  1   both parts right  49%
+   L              size 1.00  f 1.0  box 1 own     1:   0/100/  0   rapid:  98/  0/  2   L:   0/ 99/  1   both parts right  98%
+   L              size 0.50  f 1.0  box 1 own     1:   4/ 68/ 28   rapid:  99/  0/  1   L:  10/ 62/ 28   both parts right  62%
+   L              size 0.25  f 1.0  box 1 own     1:  62/  3/ 35   rapid: 100/  0/  0   L:  61/  3/ 36   both parts right   3%
+   L not along b  size 1.00  f 1.0  box 1 own     1:  87/  0/ 13   rapid:  98/  0/  2   L:   1/ 76/ 23   both parts right  75%
+   L not along b  size 0.50  f 1.0  box 1 own     1:  98/  0/  2   rapid:  98/  0/  2   L:  30/ 12/ 58   both parts right  12%
+   L not along b  size 0.25  f 1.0  box 1 own     1: 100/  0/  0   rapid:  98/  0/  2   L:  83/  0/ 17   both parts right   0%
+   both           size 1.00  f 1.0  box 1 own     1:   1/ 94/  5   rapid:   1/ 90/  9   L:   1/ 95/  4   both parts right  85%
+   both           size 0.50  f 1.0  box 1 own     1:  11/ 72/ 17   rapid:  25/ 56/ 19   L:  11/ 61/ 28   both parts right  35%
+   both           size 0.25  f 1.0  box 1 own     1:  43/ 31/ 26   rapid:  43/ 43/ 13   L:  60/  5/ 35   both parts right   2%
 
-4. Slow part plus uneven dissipation, L = -g1 x b with x = -2 b12: three numbers and one constant per state; f = 1 and 2
-   one g1 for all                       f 1: constant  67%, not constant   0%, no conclusion  33%
-   one g1 for all                       f 2: constant   0%, not constant   0%, no conclusion 100%
-   g1 changes by 30% over the states    f 1: constant   4%, not constant  88%, no conclusion   9%
-   g1 changes by 30% over the states    f 2: constant   0%, not constant   7%, no conclusion  93%
-   b12 lost 30% faster than the rest    f 1: constant   0%, not constant 100%, no conclusion   0%
-   b12 lost 30% faster than the rest    f 2: constant   0%, not constant  88%, no conclusion  12%
+4. Acceptance of a state: no difference between the halves, seven numbers together (Hotelling, blocks of 40 shear times, p > 0.01)
+   S t 1500, normal  drift of one number 0.0 of its fluctuation: accepted  97%
+   S t 1500, normal  drift of one number 0.5 of its fluctuation: accepted  92%
+   S t 1500, normal  drift of one number 1.0 of its fluctuation: accepted  69%
+   S t 1500, skewed  drift of one number 0.0 of its fluctuation: accepted  98%
+   S t 1500, skewed  drift of one number 0.5 of its fluctuation: accepted  94%
+   S t 1500, skewed  drift of one number 1.0 of its fluctuation: accepted  74%
+   S t 3000, normal  drift of one number 0.0 of its fluctuation: accepted  94%
+   S t 3000, normal  drift of one number 0.5 of its fluctuation: accepted  78%
+   S t 3000, normal  drift of one number 1.0 of its fluctuation: accepted  24%
+   S t 3000, skewed  drift of one number 0.0 of its fluctuation: accepted  95%
+   S t 3000, skewed  drift of one number 0.5 of its fluctuation: accepted  82%
+   S t 3000, skewed  drift of one number 1.0 of its fluctuation: accepted  33%
 
-5. Averaging time for the error targets, if box averages fluctuate as assumed here and decorrelate over 20 shear times (assumptions, from memory)
-   b11                fluctuation 0.050, target 0.006: S t =  1389
-   b22                fluctuation 0.030, target 0.005: S t =   720
-   b12                fluctuation 0.020, target 0.003: S t =   889
-   a pressure number  fluctuation 0.030, target 0.005: S t =   720
-   Size estimate from |uv| = 0.015 (S Lz)^2, S k/eps = 3.5, box 3:2:1, spacing 2 eta (3 eta along x), 3/2 rule:
-      S Lz^2/nu 1000: Re_lambda 35, grid 96 x 96 x 48 = 0.44 million points
-      S Lz^2/nu 2000: Re_lambda 49, grid 160 x 160 x 80 = 2.05 million points
+5. Averaging time S t = 20 (fluctuation/target)^2 with fluctuations assumed from memory: b11 1389, b22 720, b12 889, a pressure number 720
