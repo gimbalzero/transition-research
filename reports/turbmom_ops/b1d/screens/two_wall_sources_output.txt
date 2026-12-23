@@ -1,0 +1,10 @@
+version 1 at Re_b 2495: 1000 C_f 8.639; plain channel, excess over
+   Iwamoto et al. 2002, Re_tau 150    +2.6%
+   Wang et al. 2026, Re_tau 157       +5.7%
+   Zhao et al. 2026, Re_tau 188       +4.7%
+   Lee & Moser 2015, Re_tau 182       +2.5%
+Zhao et al., Re_b 3000 on the half gap, version 1's friction error (2 x the error in Re_tau; rounding of Re_tau +-0.5%):
+   plain channel      inner +3.9%   outer +3.9%
+   radius ratio 0.50  inner +4.9%   outer +5.3%
+   radius ratio 0.33  inner +4.6%   outer +3.9%
+   radius ratio 0.09  inner -4.8%   outer +2.9%

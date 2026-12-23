@@ -24,7 +24,11 @@ No candidate, nothing fitted, no row solved. "Version 1" is unchanged throughout
 ## What the calculation gave
 - **A. Same authors, same bulk Reynolds number (Wang et al., not rows).** Version 1's friction is 5.7% high in the plain channel; at radius ratio 0.5 it is 3.3% (inner) and 4.2% (outer) high; at 0.1 it is 5.5% **low** (inner) and 3.3% high (outer).
   Measured against the channel's 5.7%, **four of the six annulus walls (two Reynolds numbers at ratio 0.1) lie within 3 points; the two inner walls at 0.1 don't** (11 points off).
-  Unequal walls make version 1's miss at ratio 0.5 *smaller*, not larger.
+  *Withdrawn the same day:* "unequal walls make the miss at ratio 0.5 smaller". Zhao's simulations have it the other way round, see below.
+- **A, against every source held** (asked by the coordinator; [script](screens/two_wall_sources.py), [output](screens/two_wall_sources_output.txt), arithmetic only).
+  - *Size in the plain channel:* version 1 is 5.7% (Wang), 4.7% (Zhao), 2.6% (Iwamoto) or 2.5% (Lee & Moser) high. **So the size is 2.5 to 5.7%, not 5.7%.** The sign holds in all four.
+  - *Shared by channel and annulus:* at ratio 0.5, 3.3 / 4.2% against 5.7% (Wang), and 4.9 / 5.3% against 3.9% (Zhao, rounding ±0.5% in each). The difference changes sign, so unequal walls leave no resolved effect there, up to about 2.5%.
+  - Wang and Zhao are one group with one solver: this isn't independent confirmation, and that group has the lowest plain-channel friction of the sources held.
 - **B. One wall without friction.** In version 1 this flow is exactly a half channel of twice the depth. Its excess over the gap data splits in two:
 
   | Re | plain channel's own fault | what the second wall changes in the real flow |
@@ -37,6 +41,20 @@ No candidate, nothing fitted, no row solved. "Version 1" is unchanged throughout
 - **C. Plain channel, four simulations brought to the annulus rows' bulk Reynolds number:** 1000 C_f = 8.17 (Wang), 8.26 (Zhao), 8.42 (Iwamoto), 8.43 (Lee & Moser). **They differ by 3.1%; eleven of the twelve annulus limits are 1.0 to 1.7%.**
   Rounding of the printed Re_τ is about 0.6% in Wang's value. Bringing Re_b 2284 to 3000 together assumes an exponent (−0.27; −0.25 and −0.30 give 3.2 and 3.6%).
 
+## Two questions from the coordinator
+- **What tells channel and pipe from Couette flow and the flat plate?** Not the stress slope alone: at equal slope the pipe's length is 4 to 8% shorter than the channel's near Re_τ 181 (judged). Not the pressure gradient alone either: it is twice as large in the pipe, and the pipe falls 1.35 to 1.7 times as much.
+  What is left is something that comes with a falling stress and depends on the shape of the section, such as how much turbulence the rest of the section can supply. That is a guess; Nadia's reading tests it.
+- **Does E4 say anything for Couette-Poiseuille flow?** Little. With one frictionless wall the stress falls over the whole gap, so the layer is a channel's of twice the depth; at the off-row points that is Re_τ 1370 and 2512, where the low-Reynolds-number fall is all but gone. It may matter beside a weakly stressed wall, where the layer is thin.
+  **So these 16 rows need their own line: E1 and E2b.** E1 waits for data that resolve 1% off the rows; see the outcome below. E2b is with Felix.
+
+### Outcome of the search for better data (Iris; sources read or marked as not read in the report)
+- **No downloadable profiles or budgets of a gap with a frictionless wall were found off the rows, and none of the sources read states a statistical uncertainty of the wall stress.**
+  Nearest: [Coleman & Spalart 2015](https://torroja.dmt.upm.es/congresos/etc_15/proceedings/documents/22.pdf), figures only, called preliminary and slightly under-resolved at the rough wall; Yang, Zhao & Andersson 2017, statistics, not opened;
+  [Johnstone et al. 2010](https://cfd.spb.ru/agarbaruk/doc/2009_Johnstone-Coleman-Spalart_The-resilience-of-the-logarithmic-law-to-pressure-gradients-evidence-from-direct-numerical-simulation.pdf), both walls loaded, figures only.
+- No published comparison of the velocity difference across such a gap with a half channel was found (not an exhaustive search).
+- **Decision: E1 is parked.** What the second wall changes can't be settled at 1% with allowed data. It reopens with off-row data that state an error, or with a form that needs none. More cases may exist at the authors; asking them is outside contact and the owner's call.
+- *Seen:* Iris listed velocity differences of the row simulations (CPQS, Cheng) from their papers. No comparison was made with them and none may be argued from them.
+
 ## Test version: none now, and why
 | Form at hand | What a score would teach |
 |---|---|
@@ -46,10 +64,49 @@ No candidate, nothing fitted, no row solved. "Version 1" is unchanged throughout
 
 **What would earn the first look:** a form for E4 that holds channel, pipe, Couette flow and Wang's annuli with one set. *If it then passes the wide annuli,* the low-Reynolds-number wall layer was the fault and we go on to the compressible rows. *If it fails there,* unequal walls matter after all and E1 comes back.
 
+## The target for E4, restated (after Rosa's remark; read after the fact, no line)
+The momentum balance is exact: −⟨uv⟩⁺ = (total stress)⁺ − S⁺. So part of the fall of the length follows from the falling stress even if the shear S⁺ at fixed y⁺ never changed
+([script](screens/low_re_fall_split.py), [output](screens/low_re_fall_split_output.txt); means over y⁺ 10 to 40, in ln).
+
+| | fall of the length | of it: exact, with S⁺ unchanged | what S⁺ really does | what S⁺ would do if the length kept its high-Re value |
+|---|---|---|---|---|
+| channel, Re_τ 186 against 2004 | 0.146 | 0.079 | **rises** by 0.053 | falls by 0.068 |
+| pipe, 181 against 1000 | 0.215 | 0.075 | **rises** by 0.110 | falls by 0.063 |
+
+- **The exact part is about the same in channel and pipe. What differs is the rise of S⁺.** So the thing to explain is why the shear near the wall rises while the stress falls, and about twice as much in the pipe.
+- *Idea, mine, so not for me to rule on:* the pressure gradient in wall units changes by 0.0049 (channel) and 0.0090 (pipe) in these pairs, a ratio of 1.9, against 2.1 for the rise of S⁺. It is zero in Couette flow and the flat plate.
+  Two points and different high-Re references can't show it. The earlier finding that the pressure gradient alone overshoots was about the length, exact part included. Kays's A⁺(p⁺) is a published relative and was too strong on the length.
+
+- **What this comparison can't do** (coordinator's point): the pressure gradient in wall units is twice as large in the pipe at equal Re_τ by construction, so it fits any factor of two. On the calibration list channel and pipe are the only flows that part it from the stress slope;
+  so these data can refute the idea, not confirm it. At least three Reynolds numbers per flow are needed. In Couette flow "no rise" follows exactly from the balance once the length doesn't fall, so it is no extra evidence.
+- **Damping on a carried quantity** (k²/(νε), √k y/ν, Kolmogorov velocity): searched in our record. It is named in two scout pages and in the algebra of the derivations; no forward test of it as a form of ours was found. Beside k-ε as published, what was tried here is local stress, stress at one height, and Kays's A⁺(p⁺). The prior-art agent is on it; no form before that report.
+
+## Added the same day: can the wall-normal share explain it? (Rosa's idea, tested by me)
+*Idea:* keep production and frame terms exact, balance them locally against one simple redistribution law, and let the wall-normal stress set the momentum transport.
+- **Unequal walls: not by itself.** In plane shear such a balance fixes the anisotropy by production over dissipation alone. Where the two balance, that is one number, whichever wall is near and whatever its stress.
+  The share then varies only through a wall-blocking term or through transport, and those are the parts the idea leaves out. (My argument on paper, not judged.)
+- **Low Reynolds number: fails its line** ([script](screens/normal_share_low_re.py), [output](screens/normal_share_low_re_output.txt), line first). Plane channel, Re_τ 186 against 2004, y⁺ 10 to 40, simulated values put in.
+  The viscosity falls by 0.24 (in −ln); v'²k/ε falls by 0.62, and k²/ε, without the share, by 0.56. The miss is 0.38 with the share and 0.32 without.
+- **With the mean shear as the clock instead of k/ε (Rosa's second form): fails too,** in channel and pipe ([script](screens/normal_share_shear_time.py), [output](screens/normal_share_shear_time_output.txt), line first).
+  v'² falls by 0.42 (channel) and 0.45 (pipe), −⟨uv⟩ only by 0.19 and 0.21. Assuming a constant v'² does slightly better. Durbin's floor on k/ε changes nothing between y⁺ 10 and 40, as Rosa expected.
+  *What it shows:* at low Reynolds number the wall-normal motion weakens about twice as much (in ln) as the stress it carries, in both flows. *Seen after the run, no evidence:* −⟨uv⟩ then goes roughly as v' to the first power.
+- **On record already:** Result 65 (Rodi's algebraic model) and Result 66 (v'² as the missing state) are negative across free flows and walls; Result 97 passed on jets with a share and lost the plane wake. The form ν_t ∝ v'²k/ε is Durbin's (1991).
+- **Not refuted:** the idea for rotation and curvature, where the exact terms act; time scales other than k/ε and 1/S; a share carried by its own equation. For rotation the ruling stands that terms vanishing in plain shear can't be set from our calibration flows.
+
+## Answers from colleagues and the judge (2026-12-23)
+- **E2b, the split** ([Felix](two_wall_split_check.md); log replayed here). My formula holds in a plane gap: continuous, one solution in every scan. It **fails where the stress isn't linear** (annulus, curved channel). Felix's form B mends that:
+  split where the stress equals (τ₁|τ₂| + τ₂|τ₁|)/(|τ₁| + |τ₂|). *Decision:* form B is the candidate for the next version, by normal Entry, because it is one formula for every flow scored.
+  *To be declared with it:* a choice, not derived (continuity fixes the end points only); the length jumps more at the split (4.5 times at a stress ratio of 20, against 0.66); it breaks in a moving-wall annulus with equal wall stresses and an opposing pressure gradient, which is no row.
+- **E4, is transport the missing part?** ([Nadia](carried_wall_pattern.md); output replayed here). **No published model tried shows the pattern, so I drop transport of this kind as the explanation,** as said beforehand. Five forms were read, not every form.
+  All fail on evenness: the real length falls by the same share at y⁺ 5 as at 40. Only k-ε comes near, and its damping follows its own k and ε. *Open question from it:* what does the viscous damping depend on?
+  *Warning:* SST has the right mean fall and friction 12.6% too high at Re_τ 109; S-A has a very uneven fall and the right friction. So the length's fall is not the target; the rise of S⁺ is.
+- **E6, the limits: closed.** The judge upheld all twelve ([Harriet's report](https://github.com/gimbalzero/transition-research/blob/claude/upbeat-ptolemy-prz23u/reports/turbmom_ops/judge/annulus_limits_audit.md)). My part C stands as a spread between channels, but it may not be used against an annulus limit.
+- **E5, weaker than written.** At a radius ratio near 0.1 the sources disagree on the inner wall. "5.5% low" there is one source's figure, not a settled one.
+
 ## What would change my mind
 A plain channel at Re_b near 2500 on which version 1 is right while it misses the wide annulus of the same source; or annulus profiles showing the needed length off mainly away from the walls.
 
 ## Counted, seen, not checked
-- **Count: 5** (version 1 as control: plain channel at three Reynolds numbers, frictionless-wall gap at two). All solves through the row guard, none near a row.
+- **Count: 12 by me; Felix 28, Nadia 36 and at most 18 more from a stopped run.** Mine: Two for "S⁺ unchanged" (channel, pipe). Five for version 1 as control (plain channel at three Reynolds numbers, frictionless-wall gap at two), five for the share (data only: k²/ε and v'²k/ε in the channel, v'²/S in channel and pipe, the floored k/ε in the channel). All solves through the row guard, none near a row.
 - **Seen:** Results 25, 32, 40, 43, 50, 87, 89, 92, 93 and their logs, which print version 1's errors on the annulus and Couette-Poiseuille rows. So this page is not blind. Its reasons come from parts A to C and the pages cited, not from those errors.
 - **Not checked:** why four rows have no answer; annulus profiles (none held); Iwamoto's friction was recovered through version 1 from a committed percentage, not read at source; a full prior-art search.
