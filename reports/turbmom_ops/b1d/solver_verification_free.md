@@ -378,3 +378,20 @@ waits for ever.
 So the crash comes and goes on the same input: it is **not** tied to a case. Two runs that finished gave identical entries.
 Its cause is not known (library or machine). A crash ends a solve loudly; it has not been seen to change a number.
 
+**What the three crashes have in common.** All three fault on the same instruction: file offset `0x4a199` of
+`_superlu.cpython-313-x86_64-linux-gnu.so`, inside `dcolumn_bmod` (SuperLU's supernodal column update), reading from an
+address computed from index arrays (three different wild addresses; kernel error 4, 5, 4). No out-of-memory line in the
+kernel log; free memory was about 13 to 14 GB when looked at (not recorded at the crash instants); stack limit 8192 kB.
+All three happened with four to six solving processes on four cores; a process alone on the machine has not been tried,
+so load is neither shown nor excluded. Reported by the coordinator, not checked here: the rotation-corrected column had
+"failed to factorize matrix" from the same library, repeated once under the rule. The cause is not known.
+
+**Could the same fault give a wrong finished answer instead of a crash?** Two things speak against it; neither is a
+proof about SuperLU. (1) Acceptance does not rest on the factorisation: the scaled residual is evaluated from the
+discrete equations and the Jacobian entries, not from the LU factors (`b1d_free.py` lines 438 to 458), so a state that a
+corrupted solve produced is accepted only if it satisfies the equations to 1e-8. (The step half of the test and the
+Newton path do use the factors.) (2) Repeats are bit-identical: of the entries finished in both these replays and the
+earlier runs from the same source files on 2026-12-22 (same machine class), 35 of 35 (spec), 125 of 125 (compare) and
+4 of 4 (round-wake sweep) are exactly equal, values, histories and step and residual numbers included; two further runs
+of the plane-jet k-omega case that had crashed agree exactly with each other. Counted by script, no value displayed.
+
