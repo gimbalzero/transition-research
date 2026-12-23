@@ -537,7 +537,7 @@ def calibration(cand, log, with_rows=False, with_superpipe=False):
             elif twice:
                 rows.append(Row("CALIBRATION", f"{label}: {what}", CANT, "more than one dUdy carries the stress: no C_f or error is printed"))
             elif line < NARROW:
-                rows.append(Row("CALIBRATION", f"{label}: {what}", SHOWN, detail + ": at solver accuracy, not informative"))
+                rows.append(Row("CALIBRATION", f"{label}: {what}", SHOWN, detail + ": reported, never counted; read the signed error by eye"))
             else:
                 ok = abs(cf) <= line
                 rows.append(Row("CALIBRATION", f"{label}: {what}", MET if ok else MISSED,

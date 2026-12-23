@@ -349,7 +349,7 @@ def test_the_superpipe_line_takes_the_other_facility_where_it_differs_more(monke
 
 def test_a_line_at_solver_accuracy_is_never_a_miss(version_1):
     row = version_1[0]["pipe Re_b 37700 (El Khoury): C_f, solved"]
-    assert row.verdict == "reported" and row.detail.endswith("at solver accuracy, not informative")
+    assert row.verdict == "reported" and row.detail.endswith("reported, never counted; read the signed error by eye")
 
 
 def test_not_a_number_at_one_rotation_rate_only_is_not_dropped(tmp_path):

@@ -91,7 +91,10 @@ def report(cand, rows, record, evaluate, proves=True):
     if not cand.has_shear:
         out += ["", "Not tried: homogeneous shear, decay and the rotation warning (no shear_rate())."]
     out += ["", f"A law developed here has these as calibration rows: {pg_wall.declared_rows(record['superpipe'])}.",
-            f"register: this run M = {record['M']} ({'new' if record['new'] else 'already counted'}); total M in the register = {record['total']}"]
+            f"register: this run M = {record['M']} ({'new' if record['new'] else 'already counted'}); total M in the register = {record['total']}",
+            "MISSED under EXACT rejects nothing by itself: confirm it by hand first (guide, Verdicts)"]
+    if any(r.group == "WARNING" for r in rows):
+        out.append("seen: rotating homogeneous shear")
     return "\n".join(out)
 
 
