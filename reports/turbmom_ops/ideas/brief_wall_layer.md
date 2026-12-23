@@ -30,13 +30,14 @@ Rise of S⁺ at fixed y⁺: mean of ln(S⁺/S⁺ at Re_τ 5186) over y⁺ 10 to 
 | Flow | Re_τ | rise of S⁺ | sources |
 |---|---|---|---|
 | channel | 109, 150 | +0.140, +0.073 | 1 laboratory |
-| channel | 182 to 186 | +0.057 | 3 |
-| channel | 543 to 550 | about 0 | 3 |
+| channel, *data only* | 182 to 186 | +0.057 | 3 |
+| channel, *data only* | 543 to 550 | about 0 | 3 |
 | pipe | 180 to 182 | +0.110 | 3 |
 | pipe | 361 | +0.034 | 1 |
-| pipe | 495 to 550 | +0.016 to +0.021 | 3 |
+| pipe (495: *data only*) | 495 to 550 | +0.016 to +0.021 | 3 |
 | flat plate, no pressure gradient | 252, 359 | −0.004, −0.018 | 1 |
 
+- ***Data only* means: read these numbers, but evaluate and fit no formula of yours there,** not even by hand; the same holds for channels near Re_τ 934 to 1000, 2000 and 4180. They lie at the conditions of benchmark rows. Free for a formula: channel 109, 150 and 5186, the pipes at 181, 361 and 550 and the flat plate of this table. Anything solved enters `tools/b1d_row_guard.py` first, search points included.
 - **The stress falls and the shear rises.** With a length that stayed the same, the shear would fall.
 - At Re_τ of about 180 and below, l⁺ is shorter than at Re_τ 5186 **by nearly the same share at every height from y⁺ 5 to 40**: by 0.34 (channel 109), 0.20 (channel 150), 0.24 (pipe 181), as −ln. No power of the stress at the point does that.
 - Near Re_τ 181 the pipe's l⁺ is 4 to 8% shorter than the channel's, at equal stress at every height.
@@ -47,7 +48,7 @@ Rise of S⁺ at fixed y⁺: mean of ln(S⁺/S⁺ at Re_τ 5186) over y⁺ 10 to 
 ## What a proposal must say
 1. The mechanism in plain words, then in an equation, and **which common assumption about wall layers it replaces**.
 2. At least two forms of the same idea, built differently.
-3. How it gives B, or A and B from one cause; which number is exact, which is assumed, which constant is left. Constants may be set only on the plane channel, the smooth pipe, the flat plate without pressure gradient, decaying or uniformly sheared turbulence.
+3. How it gives B, or A and B from one cause; which number is exact, which is assumed, which constant is left. Constants in a proposal are sketches: they don't go forward, and a surviving idea is fitted anew in a judged plan. They may be set only on the plane channel, the smooth pipe, the flat plate without pressure gradient, decaying or uniformly sheared turbulence.
 4. What it says for a channel and a pipe at equal stress, and why nothing happens in the flat plate.
 5. *Known trap:* a height or strength written in the wall's own units has no value where the wall stress is zero. Two proposals have died of it.
    No test that asks which flow it is. It must have a value where the wall stress is zero, on a curved wall, and far from any wall.
