@@ -85,3 +85,7 @@ comparison case per flow had passed; the judge's sweep against the second code f
   on the other machine class. A helper's rerun covers only the scripts it names: ask which, and read the CI run of the exact commit.
 - **After a merge, run `tests/test_validation_imports.py` too (2026-12-23).** The k-epsilon merge brought scripts that import a solver from an unmerged branch; only
   the b1d tests were run before the push, and CI went red on the import test. A script that needs another branch waits for that branch.
+- **A session that has a solve running must not end its turn (2026-12-23).** One helper's container restarted three times, once 5 minutes after its turn ended, and
+  each time the running solve was lost. Until the solve is written: keep working, or wait in the foreground in pieces under 10 minutes.
+- **Plan every family of rows for every yardstick at the start (2026-12-23).** The free-shear rows of three yardsticks were left out of their launches and
+  nobody was assigned to them until the owner asked. The launch page lists all families, each with a run, a reason, or a named next step.

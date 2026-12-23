@@ -23,6 +23,8 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
   state. Six rows had a copied start for the second wall (disclosed). Every further solver shows a direct equation residual off the rows before it is trusted.
 - **Free shear:** S-A, SST ([launch 4](b1d/launch4.md)) and k-ω ([launch 5](b1d/launch5.md)) have each run once on the five rows; all sealed and unopened. After the solver's full log replays all three are
   published together. The replays run in the helper's session (`claude/b1d-solver-free`). Then version 1, after its own free-shear statement.
+  The other yardsticks on these five rows (started 2026-12-23 01:00 UTC): k-ε is being prepared for a sealed run (`claude/b1d-ke-free`, judge's gate first); S-A-RC and SST-RC/VRC are identical to their
+  parents there by derivation (`baseline_rc_free.md` on `claude/b1d-baseline-rc`), so no run; SSG/LRR-ω's round-jet test doesn't converge, being diagnosed (`claude/b1d-rsm-free`).
 - Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
   `b1d_run_rows.py`, `b1d_adapter.py`, `b1d_publish.py`.
 
