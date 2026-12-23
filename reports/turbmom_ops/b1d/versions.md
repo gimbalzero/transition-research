@@ -35,7 +35,7 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 703.**
+**M so far: 723.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
@@ -106,6 +106,8 @@ already been touched by some version of our code (SPEC section 9).
 | 4 | 12-23 | near-wall stress diffusion constant 0.22 instead of 0.0675 in SSG/LRR-ω, chosen by evaluating the gradient flux on simulated fields ([page](v2_inner_length.md)); **entered after the fact**, on the [judge's](../judge/v2_inner_length_derivation.md) finding. The published 0.0675 beside it is not counted | plane channel Re_τ 934, 1001, 2004, 5186 | gradient transport of k against the simulated one, y⁺ 60 to 100 | **withdrawn**: wrong sign in the model's own field, and it breaks the published recalibration. Nothing solved |
 | 45 | 12-22 | fully rough wall, agreement solves of two codes: the 15 cases of [rough_equations.md](rough_equations.md) section 4 with sand's transition law, D90 revision 1 and revision 2; entered after the fact, on the [gate's](../judge/v1r_gate.md) ruling | rough channel and pipe (18 of the 45); **27 of the 45 are not on section 3 flows**: rough Couette, rough annulus, two unlike walls; no flow data | first code against second | agree within 10⁻⁶ |
 | 20 | 12-23 | `principle-c1r`, off-row solves behind its seven-row prediction (14 pipe, 4 channel) and two stand-ins of the row tool ([page](v1r_freeze.md)); entered after the fact | rough pipe at R/k_s 7% either side of the five rows and two more ratios; rough channel at Re_τ 8% either side of the two rows | U_b⁺ and ΔU⁺ against Nikuradse's fully rough law and Yang et al.'s eq. 2.9 | an interpolation around the rows; friction 6 to 8% below the law in the pipe |
+| 6 | 12-23 | rotation: a linear eddy of one fixed age (1 constant, five rotation rates), line first; and one estimate of a rotation length for the stabilised side ([inventor](../ideas/inventor_rotation_2026-12-23.md)) | homogeneous shear with rotation (Brethouwer 2005; not a scored flow); paper | b₁₂ within 0.03 at every rate; slope against the one on record | killed: outside at four of five rates; the length is about five times too weak |
+| 14 | 12-23 | low Reynolds number and variable density: damping by the stress slope, by an averaged velocity scale, three readings of the Reynolds number, a compressibility shift; paper evaluations, no solve ([inventor](../ideas/inventor_low_re_density_2026-12-23.md)) | channel, pipe, thin cylinder, supersonic channel, on paper | consistency with the ledger | none put forward. *Slip, reported by its author:* about 18 near-wall lines of mean profiles of a supersonic case that is a twin of a row were printed without the row guard; no number was used |
 | 18 | 12-22 | paper estimates of what the zero plane does to the fully rough form ([page](../ideas/rough_zero_planes.md)): 15 for the pipes, partly at the rows' own R/k_s, and 3 for the channel; entered after the fact | rough pipe, rough channel; formulas, no solve | effect on λ and ΔU⁺ | up to about 5% in λ at R/k_s 15, 0.18 in ΔU⁺ |
 
 ## Owed before version 1
