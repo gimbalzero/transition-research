@@ -98,4 +98,9 @@ def test_free_shear_five_scored_rows_refused_without_permission(tmp_path, monkey
     for index in range(5):
         with pytest.raises(SystemExit, match="refused"):
             K.run_part(a, index)
+    with pytest.raises(SystemExit, match="refused"):
+        K.permit_all(a, K.parts(a))
+    a.free = False
+    with pytest.raises(SystemExit, match="refused"):
+        K.permit_all(a, K.parts(a))
     assert not (tmp_path / "out" / "ke_records").exists()

@@ -383,6 +383,7 @@ def left(args):
 
 def permit_all(args, todo):
     """nothing is launched that would be refused."""
+    rows = rows_of(args)
     for index in todo:
         R.require_permission(args, [MODEL], part_ids(args, index), rows)
 
