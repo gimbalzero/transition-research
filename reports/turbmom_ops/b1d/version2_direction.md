@@ -87,3 +87,7 @@ then it is called by its published name, and what is ours is one frozen set acro
 Joined, the parts are one derivation: judged, frozen, scored once. Rolls, the six transitional rough rows and free shear have no form in any package. **So version 2 can't be a full pass as things stand;** it is meant to reach the
 27 rotation and curvature rows (P1's own reason may turn out to cover only the 5 pipe rows) without losing the plain ones. My odds: 15% that P1 passes its line, under 2% for a full pass by any version we can name today.
 The two injection rows stay closed for all packages.
+
+**2026-12-23, 09:40 UTC: the second decision is stopped by its own test.** T-ID ended in MISFIT, [audited](../judge/v2_tid_audit.md) and upheld with limits ([page](v2_tid.md), section 10). One fixed constant set is therefore not fitted, the rotation exception stays shut, and no third direction is chosen before the
+derivation of what broke is judged and its tests have run. *If Test 1 names the rapid part:* the law needs more than the stress (the eddies' direction or their history), and P1's carrier failed on its own lines, so a new candidate would be needed. *If it can't decide:* the coordinator chooses between a law that is
+declared valid for slow shear only, which SPEC's goal excludes as a full solution, and a class-limit report.

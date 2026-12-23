@@ -1,0 +1,33 @@
+T-ROT on made-up data, 6 sets each; 'trend' = (0.1, -0.06, -0.01). The final verdict uses the middle and both ends of S k/eps
+   one law, SSG                     ONE SET FITS 6; g1 outside its stage-one interval in 0
+      mid : no failure in 6/6
+      low : no failure in 6/6
+      high: no failure in 6/6
+   one law, LRR                     ONE SET FITS 6; g1 outside its stage-one interval in 1
+      mid : no failure in 6/6
+      low : no failure in 6/6
+      high: no failure in 6/6
+   one law, SSG, trend              ONE SET FITS 6; g1 outside its stage-one interval in 0
+      mid : no failure in 6/6
+      low : no failure in 6/6
+      high: no failure in 6/6
+   one law, LRR, trend              ONE SET FITS 6; g1 outside its stage-one interval in 1
+      mid : no failure in 6/6
+      low : no failure in 6/6
+      high: no failure in 6/6
+   SSG, LRR under rotation          NO SINGLE SET FITS 6; g1 outside its stage-one interval in 1
+      mid : no failure in 0/6; e.g. overall chi2/dof 1.42
+      low : no failure in 0/6; e.g. overall chi2/dof 1.42
+      high: no failure in 0/6; e.g. overall chi2/dof 1.42
+   LRR, SSG under rotation          NO SINGLE SET FITS 6; g1 outside its stage-one interval in 1
+      mid : no failure in 0/6; e.g. plain shear worse by 58.8
+      low : no failure in 0/6; e.g. overall chi2/dof 1.31
+      high: no failure in 0/6; e.g. plain shear worse by 58.3
+   SSG, LRR under rotation, trend   NO SINGLE SET FITS 6; g1 outside its stage-one interval in 1
+      mid : no failure in 0/6; e.g. overall chi2/dof 1.42
+      low : no failure in 0/6; e.g. overall chi2/dof 1.42
+      high: no failure in 0/6; e.g. overall chi2/dof 1.42
+   LRR, SSG under rotation, trend   NO SINGLE SET FITS 6; g1 outside its stage-one interval in 1
+      mid : no failure in 0/6; e.g. plain shear worse by 58.8
+      low : no failure in 0/6; e.g. overall chi2/dof 1.31
+      high: no failure in 0/6; e.g. plain shear worse by 58.3

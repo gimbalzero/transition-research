@@ -1,7 +1,7 @@
 # turbmom: where the work stands
 
 One page, rewritten when the state changes. Dated history: [RESTART_history.md](RESTART_history.md).
-Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbeat-ptolemy-prz23u`; main is behind it (see "Merging").
+Last rewritten 2026-12-22, about 19:35 UTC; version 2 brought up to date 2026-12-23, 09:40 UTC. Everything below is on `claude/upbeat-ptolemy-prz23u`; main is behind it (see "Merging").
 
 ## Who decides, and the aim
 
@@ -51,6 +51,10 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
   k-ω 12, SST 14): it leads nobody. Free shear 1 of 5, though all five are its calibration flows. Quote it only with [run_v1_free/README.md](b1d/run_v1_free/README.md).
   Which assumption broke, by group of rows: [diagnosis](b1d/run3/diagnosis.md) (not judged). New on the list: its damping is wrong at low Reynolds number.
 - **Version 2's direction is chosen** (2026-12-23 06:05 UTC, [page](b1d/version2_direction.md)): stress transport that also carries the eddies' direction; P3 stopped, P2 failed, test D takes away the channel half of the reason (both audited, upheld with limits); P1 ran once and its stop rule fired (L2, L7 and L8 failed, by its author's report at 0e0773fc on `claude/v2-p1-carrier`; audit running). **Second decision, 08:00 UTC** (same page): stress-only law, one constant set, on the ω frame; rotating homogeneous shear conditionally on the calibration list (SPEC section 9); first the tests F-ω and a repaired T-ID. **F-ω is run and [audited](judge/f_omega_audit.md):** every model misses line 15a; the ω frame stays the candidate with that miss declared, and nothing is fitted before a derivation of the missing length. **T-ID:** [GO with conditions](judge/v2_tid_gate.md); its author puts them in, then runs it once. P1 is audited and merged (closed). SSG/LRR-omega is audited: [UPHELD WITH LIMITS](judge/b1d_rsm_run_audit.md), merged here; quote its counts from [its page](b1d/rsm_column/README.md) only.
+- **State of version 2, 09:40 UTC, 2026-12-23: the plan of the second decision is stopped.** T-ID ran once: MISFIT, [audited](judge/v2_tid_audit.md), upheld with limits (chosen errors, one paper and the early shear times carry much of it). One linear pressure law with fixed constants doesn't fit the calibration list's own shear flows within the errors chosen. By the rules written before, SPEC's rotation exception stays shut, T-ROT isn't run, no runs are dropped, and the [calibration plan](judge/v2_fit_plan_gate.md) (go with conditions, `claude/v2-fit-plan`) isn't carried out.
+  *Now:* what broke (`claude/v2-broken-assumption`, d1032a5b): suspect named, not shown: that rapid pressure follows from the stress alone. With the judge, together with five tests on data that print the pressure parts separately. [Prior art](prior_art_reports/pressure_strain_high_shear_before.md): N1, known in outline. **The author of that page must not open the T-ID audit** (it prints values of the test data) until Test 1 has run.
+  *Inner length* ([judge](judge/v2_inner_length_derivation.md)): all six models miss the line for the length at y⁺ 60 to 100 ([audit](judge/f_omega_audit.md)); no derived cure; a declared miss. Rough walls on the ω frame: written as D91, parked, not judged (`claude/v2-rough-frame`).
+  *Solver:* SSG/LRR-ω has converged false states on coarse grids ([ruling](judge/b1d_rsm_coarse_false_states.md)); a judged acceptance test comes before any version 2 solve (`claude/b1d-rsm-acceptance`).
 - **Version 2: no candidate stands.** What was learnt today, all screen-grade:
   - One rotation-blind life per eddy with isotropic return fails the rotating pipe ([audit](judge/v2_screen_result_audit.md)) and can't carry
     enough shear stress ([judge](judge/v2_rival_and_renew.md)). The direction-dependent law fails 13 of 17 checks on record; its last
