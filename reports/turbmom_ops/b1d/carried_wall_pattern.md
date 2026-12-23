@@ -55,7 +55,7 @@ The ω models have no such damping and S-A's uses the wall distance. If that is 
 - *Weak points:* C is read at 200 against simulations at 181. Couette flow lies at Re_τ 109 to 125, by model. The limits of A are older ones and were chosen. No second code was run, and no judge has seen this.
 - *A slip, corrected:* the first complete run had a wrong rescaling in Couette flow, for all models but version 1. The total stress missed by 13%, which showed it. Only the Couette rows changed; D went from no to yes for SSG/LRR-ω and k-ε. No other verdict moved.
 
-**Row guard, checked again after the audit of the friction split:** no searches here. Bulk Reynolds numbers are compared after each solve, as they are outcomes. For version 1's Couette flow the guard was first shown another plate speed than its own; the right one was compared afterwards and was clear. Corrected; the output is the same.
+**Row guard, checked again after the audit of the friction split:** no searches here. Bulk Reynolds numbers are compared after each solve, as they are outcomes. For version 1's Couette flow the guard was first shown another plate speed than its own; the right one was compared afterwards and was clear. Corrected; no number changed. (The line naming the nearest row could print either of two equal entries from run to run; that is fixed too.)
 
 **Count, model x flow:** 36 (six models; channel at 109, 140, 200, 5186; pipe 200; Couette). The stopped first run solved some of the same at channel 150 and channel and pipe 172, at most 18 more.
 **Seen by me on the way:** version 1's errors against Wang's channel and annulus (Clara's message and page), the family counts in the roster and map. I had seen no row scores before and opened none.

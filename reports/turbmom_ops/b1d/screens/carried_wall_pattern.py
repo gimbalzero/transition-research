@@ -57,7 +57,7 @@ if __name__ == "__main__":
         out = pool.map(length, jobs, chunksize=1)
     res = {j: (rt, l) for j, rt, l, _, _ in out}
     print("row guard: " + str(len(out)) + " solves compared, none stopped" if len(out) == len(jobs) else "row guard stopped a solve")
-    near = sorted({n for *_, notes, _ in out for n in notes if "after" in n and "nearest" in n}, key=lambda t: float(t.rsplit(", ", 1)[1].split("%")[0]))
+    near = sorted({n for *_, notes, _ in out for n in notes if "after" in n and "nearest" in n}, key=lambda t: (float(t.rsplit(", ", 1)[1].split("%")[0]), t))
     print("   nearest: " + near[0])
     print(f"largest miss of the total stress: {max(o[4] for o in out):.1e}\n")
     print("f = -ln(l/l_ref)        y+   " + "".join(f"{y:7.0f}" for y in AT) + "    mean  spread/mean   grid change of the mean")
