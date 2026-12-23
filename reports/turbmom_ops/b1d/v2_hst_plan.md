@@ -121,7 +121,11 @@ Errors estimated from the blocks, stresses from the full budget, 300 sets per li
   - A drift of ln k by two fluctuations over the record leaves a run accepted in at most 9%; **by one, in about 70%** (46% if ln k alone is slow at 80).
   - A factor 3 instead of 2 accepts fewer steady runs (60% against 92% at 40) and isn't needed.
   - The table above it, with known blocks of 40, is slightly too hopeful (85 / 91% named).
-- *Not rehearsed:* L' measured directly with its own errors (I gave it the budget's), and a box or grid error that favours one part.
+- **The analysis script** `tools/hst_stationary_readings.py` holds the rules as code and takes L as slow part less dissipation, directly, with ε/(S k) in its model line. It prints no mean before reading 1 and keeps the split closed until reading 1's file is committed. Check on made-up raw samples: `validation/turbmom_v2_hst_analysis_check.py` / `.log`.
+  - Without noise it recovers all numbers, and the recipe takes a mode of 20% out exactly.
+  - Full-size changes are named in about 80 to 90%.
+  - **With mode shares of 10% / 5%, false "varies" for L is close under the 5% limit: 3.8% in the log's 1000 campaigns,** 5.2% in 600 others with another seed (not in the log); 0 to 1% at the other shares. With L from the budget it was 1.7%. *These made-up totals don't obey the budget once a mode is mixed in, real ones do;* so the true rate may lie between. No rule was changed for it; the judge should see it.
+- *Not rehearsed:* a box or grid error that favours one part.
 - *Fixed beforehand:* the limits are those of revision 2. The minimum length was raised after seeing the 1500 lines.
 
 ## 7. Outcomes, next step, odds
