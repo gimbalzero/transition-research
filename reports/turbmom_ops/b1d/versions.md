@@ -35,6 +35,9 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
+**What is counted** (coordinator, 2026-12-23): every formula or model times flow that is compared with data in the search for a rule, published models and controls included. An
+over-count harms nobody. Code checks without data and re-runs of the same case don't count.
+
 **M so far: 1084.** (2026-12-23: 974, plus 28 for the split between unequal walls, plus 54 for five published models and version 1 read against the low-Reynolds-number wall pattern (36, and at most 18 in a run the row guard stopped), plus 2 for an unchanged near-wall shear in channel and pipe (failed), plus 5 for the wall-normal share as carrier near the wall, three time scales, channel and pipe (all failed) and 5 solves of version 1 as control on a plain channel and a gap with one frictionless wall, `direction_two_walls.md` on `claude/lead-direction`, plus 16 for two deliberate cheats run on the test bench. The idea round's forms are added when it ends.)
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
