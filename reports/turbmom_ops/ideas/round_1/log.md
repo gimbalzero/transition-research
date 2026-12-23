@@ -28,10 +28,13 @@ frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow
   not to lean on spinning or curved channels.
 - The gaits and volcanology seeder, in its second pass, read a review of transition near walls, a simulation paper on the rotating channel and one on inactive motions, and corrected two seeds with them. It hadn't been told to stay away; the
   brief should say so next time (no published results of rotating, curved or unequal-wall flows).
+- Carla (round-trip test), on the web: a letter by Luchini shows a comparison of Couette and Poiseuille mean profiles at Re_τ 1000. Seen by accident, used in nothing. She also read the whole row guard and the other method seeds.
 - No channel profile is in the data pack: each committed set is a scored row or lies within 2% of one (`datapack_guard.txt`). Coordinator's ruling, 2026-12-23: growers and examiners may read measured *smooth plane channel*
   profiles as a declared calibration flow, a priori only, no friction target compared, each reading counted and named.
 
-## Counts for the register
+## Counts for the register (as reported by the growers; first versions)
+- All-round room, first version: 13 forms, 0 wall solves.
+- Round-trip test, first version: 9 forms; 164 channel solves at Re_τ 1200 through the row guard (12 more stopped by it before solving, at 550); 2026 made-up periodic flows; 414 a priori solves of one carried equation on measured shear.
 - Data pack: 0 solves, 0 forms. 12 pipe conditions and 3 boundary layers read, all calibration flows.
 
 ## Names (rule of 2026-12-23; agents already running were named afterwards and weren't told)
