@@ -1,3 +1,5 @@
+> **Coordinator's ruling, 2026-12-23 (note by Maya).** A law, form, control or "law minus its idea" column without a pipe term, run as a pipe at Re_tau 181, 550 or 1000, *was* the channel there: equations count, not names. For every such form on this card the smooth-channel rows near those numbers and their open-channel twins are calibration rows, for good. A term that is present but changes nothing doesn't count as a pipe term. A length chosen while looking at pipe data at those numbers gives the channel the same answer, so the channel there is no independent test of it.
+
 > **To be read first (coordinator's ruling, 2026-12-23; note by Maya).** Any law grown from this card carries the smooth-channel rows near 181, 550 and 1000 and their open-channel twins as calibration rows, for good. Reason: about 80 exploratory profiles without the row guard, among them this law for smooth channels at Re_tau 181, 550 and 1000 (data only), with the rise compared by eye at 181 and 550; reported by the grower.
 
 GROWER REPORT  idea=power_ration  second version  (beside `power_ration.md`, which stays)

@@ -1,5 +1,7 @@
 # Idea round 2: running log
 
+> **The most useful line of the round, from the growers themselves:** no card has a pipe term derived from its core, and every law leans on one length of about 25 to 60 wall units that nobody derived.
+
 **Subject:** the layer next to a smooth wall (`brief.md`). **Set-up:** six sources, four seeds each, one session without this repository per seeder, so that nobody sees the project instructions. Three on each current model: second model for insurance,
 invented from nothing and the assumption breaker; first model for carpentry joints, glaciology and measurements only. Each does its second pass by itself before sending the report.
 **Seeders:** Hugo (insurance and actuarial science), Yuki (carpentry joints), Signe (glaciology), Zofia (invented from nothing), Omar (assumption breaker), Dario (measurements only). The first three fields were drawn by lot (`draw.txt`).
@@ -57,3 +59,8 @@ Four more second versions (all beside the first ones). Comparisons are formula t
 *The same holds for my own starter (Maya):* its control law has no geometry and is printed for the pipes at 181 to 1000, and every card's column "law minus its idea" does the same wherever that law has no pipe term. I hadn't seen this when I wrote the starter; its guard looks at the name of the condition only.
 *Proposed:* written on the cards, no change of status for the channel rows, because nothing was compared with or chosen on a channel datum; from now on such a law's pipe runs count as solves of the channel twin in the register.
 
+**Ruled by the coordinator (2026-12-23), the stricter way:** for every law, form, control or "law minus its idea" column without a pipe term that was run as a pipe at 181, 550 or 1000, the channel rows near those numbers and their open-channel twins are calibration rows. Written at the head of all twelve cards.
+*Starter repaired:* a pipe solve must name its pipe term, or it is refused at the channel's data-only numbers, shown to the guard as a channel too, and counted as both (tested: control law refused at 181, 550, 1000; other numbers unchanged). Cards' scripts replay at 8b92c03.
+**Seen and unseen.** The examiner splits every line, per card, into conditions this grower had looked at and not looked at, taken from scripts and transcripts. A failure counts on either, a pass only on the second; a card without an unseen condition can at best be "not killed, not tested". The signed lines stay as they are. Clara is asked whether unseen conditions exist in data we hold; a new line needs a new signature before anybody computes it.
+*Already certain from the packet:* its table by height put S+ and l+ at y+ 5 to 40 for channel 109 and 150, pipe 181, 361, 550, 1000 and plates 252, 359 before every grower. For all six cards these are looked at.
+**The forced case** (stress dip at y+ 70): no simulation now; only if at least two ideas survive. A search for published channels with such a force is allowed, conditions only.

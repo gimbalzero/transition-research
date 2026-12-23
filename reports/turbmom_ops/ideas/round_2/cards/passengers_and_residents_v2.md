@@ -1,3 +1,5 @@
+> **Coordinator's ruling, 2026-12-23 (note by Maya).** A law, form, control or "law minus its idea" column without a pipe term, run as a pipe at Re_tau 181, 550 or 1000, *was* the channel there: equations count, not names. For every such form on this card the smooth-channel rows near those numbers and their open-channel twins are calibration rows, for good. A term that is present but changes nothing doesn't count as a pipe term. A length chosen while looking at pipe data at those numbers gives the channel the same answer, so the channel there is no independent test of it.
+
 # Card v2: passengers and residents
 
 By Leila. Beside v1, which stays. Screen-grade. Numbers: `passengers_and_residents_v2.py` (solves only through `starter.py`).

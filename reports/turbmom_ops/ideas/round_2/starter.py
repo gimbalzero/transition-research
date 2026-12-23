@@ -2,7 +2,11 @@
 
     from starter import solve, control, table           # run from the repository root, with this folder on sys.path
     y, S, U, Ub = solve("channel", 5186, shear)          # shear(y, tau, h) -> S+ in wall units, vectorised
-    solve("pipe", 181, shear)
+    solve("pipe", 181, shear, pipe_term="area ratio in the source")   # name the term that knows the pipe's geometry
+
+A law without a pipe term has the channel's profile in a pipe of the same Re_tau: equations count, not names (coordinator's ruling, 2026-12-23).  So a pipe solve
+without pipe_term is held against the channel's data-only list and shown to the guard as a channel too, and counted as both.  A term that is there but changes
+nothing doesn't count as one.  The cards' scripts were run before this rule; replay them at commit 8b92c03.
 
 solve() refuses the conditions that are "data only", asks the row guard before and after every solve, and counts.  A law that needs the wall's pressure gradient or the area
 of a pipe takes them from its own closure: write shear() inside a function that knows the flow.  Don't write another solver for channel or
@@ -23,20 +27,38 @@ COUNT = {}
 _guard = RowGuard("idea round 2", log=lambda s: "STOPPED" in s and print(s))
 
 
-def solve(flow, Re, shear, n=4000):
+def _profile(flow, Re, shear, n):
+    y = Re * (np.expm1(6 * np.linspace(0, 1, n)) / np.expm1(6))
+    S = np.asarray(shear(y, 1 - y / Re, Re), float)
+    U = np.concatenate([[0], np.cumsum(np.diff(y) * (S[1:] + S[:-1]) / 2)])
+    Ub = np.trapezoid(U, y) / Re if flow == "channel" else np.trapezoid(2 * U * (Re - y), y) / Re**2
+    return y, S, U, float(Ub)
+
+
+def _same_as_channel(Re, Ub=None):
+    """a pipe law without a pipe term, compared with the channel rows; Ub: the channel's own bulk velocity once known"""
+    if any(a <= Re <= b for a, b in DATA_ONLY["channel"]):
+        raise ValueError(f"pipe at Re_tau {Re} without a pipe term is the channel at {Re}: data only")
+    return dict(Re_tau=float(Re), Re_b=float(Re * (2.5 * np.log(Re) + 1.7 if Ub is None else Ub)))
+
+
+def solve(flow, Re, shear, n=4000, pipe_term=""):
     """mean profile in wall units from S+ = shear(y+, tau+, h+), h+ = Re = half height or radius; returns y, S, U, bulk velocity"""
     if any(a <= Re <= b for a, b in DATA_ONLY[flow]):
         raise ValueError(f"{flow} at Re_tau {Re}: data only, no formula is evaluated here")
+    twin = flow == "pipe" and not pipe_term.strip()
+    if twin:
+        with _guard.solve("plane", **_same_as_channel(Re)) as g:
+            y, S, U, Ub = _profile("channel", Re, shear, n)
+            g.result(**_same_as_channel(Re, Ub))
+        COUNT["channel (as pipe)", Re] = COUNT.get(("channel (as pipe)", Re), 0) + 1
     guess = 2.5 * np.log(Re) + 1.7
     how = dict(Re_tau=float(Re), Re_b=float(Re * guess)) if flow == "channel" else dict(Re_b=float(2 * Re * guess))
     with _guard.solve("plane" if flow == "channel" else "pipe", **how) as g:
-        y = Re * (np.expm1(6 * np.linspace(0, 1, n)) / np.expm1(6))
-        S = np.asarray(shear(y, 1 - y / Re, Re), float)
-        U = np.concatenate([[0], np.cumsum(np.diff(y) * (S[1:] + S[:-1]) / 2)])
-        Ub = np.trapezoid(U, y) / Re if flow == "channel" else np.trapezoid(2 * U * (Re - y), y) / Re**2
+        y, S, U, Ub = _profile(flow, Re, shear, n)
         g.result(**(dict(Re_tau=float(Re), Re_b=float(Re * Ub)) if flow == "channel" else dict(Re_b=float(2 * Re * Ub))))
     COUNT[flow, Re] = COUNT.get((flow, Re), 0) + 1
-    return y, S, U, float(Ub)
+    return y, S, U, Ub
 
 
 def forced(which, shear, n=4000):
