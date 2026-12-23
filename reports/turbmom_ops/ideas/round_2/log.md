@@ -109,3 +109,5 @@ The four lists that exist stay, with this note: they were asked for as a search 
 *Findings of the layout:* one law can't be coded from its card's text alone (how it continues away from the wall in each geometry stands only in its script); one card's text and script differ in an integration limit on the plate, and the card in the folder says so.
 *Slip (Maya):* checking the branch for reserved numbers, a search printed one row of the signed lines (W2: flows and limit) to me.
 
+**Examination started** (2026-12-23, 17:49 UTC) on W1 to W4 and W6, from the examiners' branch at 244d392 (one commit, no history). Two examiners, Odile and Ferris, each in a session and on a machine of their own, the same prompt but for the name, neither told of the other. Both write to branches of their own.
+
