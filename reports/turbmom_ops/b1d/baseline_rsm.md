@@ -455,6 +455,16 @@ parts run on the first machine in their order, each once, at most four processes
 `part` calls take the next index as a core gets free (017 from 22:03:10). The shard may log a refusal for a part that is
 already running beside it; the part lock and the run list keep any part from being solved twice.
 
+**Two refused launches, both before any solve** (no value or solver status opened to establish it). Per-wall shard,
+part 017, between 23:26:08 and 23:27:25 UTC on 2026-12-22: "refused: ssglrr 017 is running in another process" (the
+`part` call started at 22:03:10 held the lock). Run 1 shard 2/4, part 037, 23:11:43 UTC: "refused: frozen rows are not
+solved without the permission of the launch (.b1d_scored_run.json: FileNotFoundError)" (that part ran on the second
+machine). Neither has an attempt number or a "failed" event in the run list.
+
+**The six added cases' records** were written on the coordinator's machine at 3aac98e3 (6 of 6, each attempt 1, no
+failed event) and taken from 80acade: `rsm_walls_add/` and `rsm_walls_add_runs.jsonl`. Seal, run-list record hashes and
+source hashes checked here without opening a record's values.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
