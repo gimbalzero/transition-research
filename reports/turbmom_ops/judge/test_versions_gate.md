@@ -37,3 +37,27 @@ JUDGE REPORT  mode=GATE  item=test versions wording  commit=e0f54ac
 **NOT CHECKED:** the owner's decision beyond committed text; scores files, run pages, diagnosis, injection/suction data and sealed files (unopened); any candidate or solver; the full register line by line. The register shows pass counts for versions 1 and 1r, which I saw. No scripts run, nothing edited.
 
 Edith
+
+---
+
+## Second reading, after the wording was replaced
+
+JUDGE REPORT  mode=GATE  item=test versions wording, second reading  commit=6c589d9
+
+**VERDICT: FROZEN WITH LIMITS.** Findings 1-12 and 14 are met. 13 is met in part. Nothing that decides is open.
+
+**STILL OPEN OR NEW**
+
+1. **minor (old 13).** The new entry is at the end of section 13, "Limits of the freeze", not in section 12. It also says "refit ... stopped" without naming the misfit. Move it to section 12: "...after T-ID had ended in MISFIT and the plan built on it was stopped."
+
+2. **limits, new.** The sentence admitting a stopped form is gone; only the duty to list stops implies it. Reading A admits such a form, reading B bars it. "A form stopped by its own plan may enter if the stop is declared; the stop stays in force for everything else."
+
+3. **limits, new.** The sentence on what may be learned is gone. With "no pattern sets a form" (my wording), a strict reader could bar all learning. "Row errors may decide which assumption or family is worked on next, nothing more."
+
+4. **minor, new.** A promoted test version could still be "never the best". "From promotion on it counts as an ordinary version in Stop and comparisons."
+
+**LIMITS ON CLAIMS:** as in my first report.
+
+**NOT CHECKED:** RESTART.md, roster.md and the stored copy of my report, which changed in the same commit; all closed files (unopened). No scripts run, nothing edited.
+
+Edith

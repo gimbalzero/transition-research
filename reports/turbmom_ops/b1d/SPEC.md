@@ -370,15 +370,15 @@ sink flow; the judge audits them before the first score.
     - *Predictions*, for each family except the final-check flow, which reads "not run": signed error range, rows passed, and the outcome that
       counts against the assumption. The judge audits hits and misses.
     - *GATE:* FROZEN or FROZEN WITH LIMITS. The judge rules whether it is frozen, complete and honestly declared, and names the exact limits it breaks, not whether it
-      is likely to pass. A form that depends on the observer, breaks its units or switches by flow is not admitted.
+      is likely to pass. A form that depends on the observer, breaks its units or switches by flow is not admitted. A form stopped by its own plan may enter if the stop is declared; the stop stays in force for everything else.
     - *Each tests a different named assumption.* A change of constants, weights or options alone is not admitted. The next is frozen only after the last is
-      audited. No size, sign or pattern of row errors sets a constant or form. Scoring lifts no stop and no judge's rejection.
+      audited. No size, sign or pattern of row errors sets a constant or form. Row errors may decide which assumption or family is worked on next, nothing more. Scoring lifts no stop and no judge's rejection.
     - *Everything else in this section holds.* No candidate is solved on a row beforehand. Passing the other 115 does not open the final check; the sealed set stays shut.
     - *Name and use:* "test version T1" to "T3", in the register and in N with all its rows, whatever comes out. Every quoted score says "test version, no judged
       derivation" and names its known failures. It is no Result for a law, cannot check off section 10, never moves the README bar and is never a full pass.
       In the Stop line it counts as a version without gain, and it is never the best or the comparison version.
     - *Afterwards:* every later version lists what it took from each test version, in its SEEN list. Promoted unchanged, a test version is not solved again or counted
-      twice; its score stands, marked seen, and it has no prediction. Any change makes a new version. The final check needs its DERIVATION
+      twice; its score stands, marked seen, and it has no prediction. From promotion on it counts as an ordinary version in Stop and comparisons. Any change makes a new version. The final check needs its DERIVATION
       verdict and an upheld audit first. After the third the coordinator writes a review for the owner before any further version is scored.
   - **Calibration list, fixed for all versions from 2 on:** the smooth plane channel (incompressible, not rotating, two walls
     at rest, no transpiration) and the smooth pipe (incompressible, not rotating); and flows that are not scored here: the
@@ -525,6 +525,9 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
   stand: the judge scanned the k-ω and SST wall parts, except injection/suction. Runs already sealed get a check of the signs before they are opened.
   No row, target, limit or status changes.
 
+**Test versions (2026-12-23).** Section 9 gained "Test versions": up to three declared, imperfect versions may be scored, once each. Decided by the owner with all scores to
+date in view, after T-ID had ended in MISFIT and the plan built on it was stopped. It changes no target, limit or row.
+
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.
 - 67 of the 106 bands are the chosen floor, not a measured uncertainty.
@@ -578,5 +581,3 @@ Every table of results on these rows repeats the ones that apply.
 - **Calibration labels** of the 108 rows and of F7 follow different standards (S-A is "source not read" on the first and
   "unverified" on the second; the 108 have no principle-c1 label). They are reconciled before any count is compared
   across families.
-- **Test versions, 2026-12-23.** Section 9 gained "Test versions": up to three declared, imperfect versions may be scored, once each. Decided by the owner with all
-  scores to date in view and after the refit of the stress-transport model had been stopped. It changes no target, limit or row.

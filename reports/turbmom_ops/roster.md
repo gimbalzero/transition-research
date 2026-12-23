@@ -46,4 +46,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Nadia** | turbulence supplied across the layer | non-local transport, atmospheric boundary layers | looks for where the energy came from | standby |
 | **Felix** | derivation of version 2 | theoretical fluid mechanics, rapid distortion | works from the equations down, uneasy with any fitted number | reserve |
 | **Judith** | audit of the test bench | judge | neutral | done: not upheld yet |
-| **Edith** | wording of the rule on test versions | judge | neutral | done: not ready, wording replaced |
+| **Edith** | wording of the rule on test versions | judge | neutral | done: frozen with limits, second reading |
