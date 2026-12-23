@@ -13,4 +13,7 @@
 4. Another examiner signs, and answers one more question: could any choice have been made to spare or to kill a kind of law? Author and signer write down what they remember, without the content.
 5. Order: row guard with a kind for this flow; line signed; each law's prediction committed; only then a blind reader digitises the figures.
 
+**Row guard** (coordinator, from Theo): a kind "forced channel" exists on a branch, not yet on main. Before the line is signed, the exact stress profiles of both published cases go through it, without any law, and the two distances from the plain channel at Re_τ 547 are written here. From the published force, with η = y/h: τ⁺ = 1 − (1 − 2ε/3) η − ε (η² − η³/3), ε = +4 and −2; 1 at the wall, 0 at the centre (checked by algebra).
+Not done yet: the guard's new version is first attacked by someone else and pushed.
+
 Starts after the examination of [W6 and W7](wall_layer_lines_new_draft.md).
