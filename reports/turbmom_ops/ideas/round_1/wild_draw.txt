@@ -1,0 +1,3 @@
+Drawn once with: shuf -n 3 wild_fields.txt, on 2026-12-23. No redraw.
+Source 9 (wild draw): stage magic
+Source 10 (wild pair): animal gaits + volcanology
