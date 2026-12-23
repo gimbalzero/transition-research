@@ -465,6 +465,11 @@ machine). Neither has an attempt number or a "failed" event in the run list.
 failed event) and taken from 80acade: `rsm_walls_add/` and `rsm_walls_add_runs.jsonl`. Seal, run-list record hashes and
 source hashes checked here without opening a record's values.
 
+**A machine fault killed run 1 part 032** (the container restarted about 01:30 UTC on 2026-12-23, 3 h 25 min into the
+solve; no record). On the coordinator's standing order it is in the run list as "failed", fault true, and the same
+command was restarted at 52dfa9cf as attempt 2, alone, with run 1's permission file put back with its original contents
+(removed again when the part is written). The per-wall run was already complete and pushed.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
