@@ -1,6 +1,10 @@
 # Lines for wall-layer ideas, round two (version 2, SIGNED)
 
 > **Signed with changes by an examiner who isn't the author, 2026-12-23** ([report](edda_2/report.md)); the four changes are in, word for word. **Frozen from this commit.** No card of round two existed. Any later change needs a new examination and a reason.
+>
+> **What passing doesn't mean.** No complete law is known to us that holds all these lines, so they aren't shown to spare every sound law. And the flat-plate line, W4, has killed no control yet. *(Moved up from below on the coordinator's word; no line, limit or control changed.)*
+>
+> **For examiners only:** nobody who grows a card reads this page.
 
 Clara, 2026-12-23, after the [first examination](edda_1/report.md). The examiner's required wording is taken over word for word (in quotes). **No limit was moved.** *Not blind:* the examiner and I know the friction errors of version 1 and of the stopped form in these flows.
 
