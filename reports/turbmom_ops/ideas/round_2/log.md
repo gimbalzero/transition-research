@@ -41,7 +41,7 @@ Four more second versions (all beside the first ones). Comparisons are formula t
 |---|---|---|---|---|
 | power ration (Astrid) | 3f8c5be | see card | about 150 | see card |
 | rest places (Kwame) | 3ecf370 | 17 | about 260, plus 10 inversions | about 300 (151 in the final run) |
-| lent from above (Mateo) | b7614d7 | 29 | about 420 | about 350, and 25 plate profiles outside the starter |
+| lent from above (Mateo) | 932929d (replaces b7614d7) | 30 | about 420, not raised for the last form | about 470, and 25 plate profiles outside the starter |
 | the book (Viktor) | 4bea42a | 15 and 3 controls | about 970 (about 700 of them reconstructed) | through the starter; 22 plate evaluations outside it |
 | passengers (Leila) | 5ba2730 | 14 and 2 variants | about 200 | not counted on the card |
 
@@ -49,3 +49,4 @@ Four more second versions (all beside the first ones). Comparisons are formula t
 *Slips.* Astrid printed the changes to this log (a closed page) after merging: saw counts, slips, the ruling, and notes on who wrote the lines, no line's content. Kwame: one solve near an annulus row's twin stopped by the guard, not used. Plates were evaluated outside the starter by Mateo and Viktor because it has no plate; pointwise on a free flow.
 *For the examiner, two suggestions from growers:* show every law with its own chosen number moved by a factor of 1.5 (Astrid); the thought experiment E3 separates page, kernel and wall-key laws that look alike in a channel (Viktor, Leila and Kwame, each on their own).
 Still out: the deductible (Noemi).
+*Mateo's late change:* after a fact from the archive the law handed in is a new form (F16, a borrowed shape, credited on the card); its width was chosen after sight, as the card says. The version is closed to changes until the examiner's reply round.
