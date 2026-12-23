@@ -103,10 +103,15 @@ The momentum balance is exact: −⟨uv⟩⁺ = (total stress)⁺ − S⁺. So p
 - **E6, the limits: closed.** The judge upheld all twelve ([Harriet's report](https://github.com/gimbalzero/transition-research/blob/claude/upbeat-ptolemy-prz23u/reports/turbmom_ops/judge/annulus_limits_audit.md)). My part C stands as a spread between channels, but it may not be used against an annulus limit.
 - **E5, weaker than written.** At a radius ratio near 0.1 the sources disagree on the inner wall. "5.5% low" there is one source's figure, not a settled one.
 
+- **My pressure-gradient idea: dead by Nadia's line, narrowly** ([sections 4 and 5](carried_wall_pattern.md)). At equal pressure gradient in wall units the pipe's shear rises by 0.034 (Re_τ 361, one simulation), the channel's by 0.057; scatter 0.017.
+  *What stands:* near Re_τ 182 the pipe's shear rises 1.9 times as much as the channel's, against one reference, three simulations each; none rises in Couette flow or the flat plate. The channels at Re_τ 109 and 150 can test the kill.
+- **E5, an independent source** (Iris; [Boersma & Breugem 2011](https://repository.tudelft.nl/file/File_d093ba90-b794-42b5-8904-0638887a5ef2), read by Iris, not by me). At radius ratio 0.1 their inner-to-outer stress ratio is 1.65 and 1.58, at bulk Reynolds numbers of about 4200 and 6300 (inferred: the paper doesn't define its own). Wang et al. have 1.61 and 1.59.
+  **So the split between the walls agrees between two independent groups within about 3%, although the friction level doesn't.** Version 1 gives 1.47 and 1.45 for Wang's cases (Result 40), 8 to 9% low. The thin inner cylinder stays a real fault, best judged by this ratio. No uncertainty is stated; two grids agree to about 1%.
+
 ## What would change my mind
 A plain channel at Re_b near 2500 on which version 1 is right while it misses the wide annulus of the same source; or annulus profiles showing the needed length off mainly away from the walls.
 
 ## Counted, seen, not checked
-- **Count: 12 by me; Felix 28, Nadia 36 and at most 18 more from a stopped run.** Mine: Two for "S⁺ unchanged" (channel, pipe). Five for version 1 as control (plain channel at three Reynolds numbers, frictionless-wall gap at two), five for the share (data only: k²/ε and v'²k/ε in the channel, v'²/S in channel and pipe, the floored k/ε in the channel). All solves through the row guard, none near a row.
+- **Count: 12 by me; Felix 28, Nadia 36 and at most 18 more from a stopped run, then 4.** Mine: Two for "S⁺ unchanged" (channel, pipe). Five for version 1 as control (plain channel at three Reynolds numbers, frictionless-wall gap at two), five for the share (data only: k²/ε and v'²k/ε in the channel, v'²/S in channel and pipe, the floored k/ε in the channel). All solves through the row guard, none near a row.
 - **Seen:** Results 25, 32, 40, 43, 50, 87, 89, 92, 93 and their logs, which print version 1's errors on the annulus and Couette-Poiseuille rows. So this page is not blind. Its reasons come from parts A to C and the pages cited, not from those errors.
 - **Not checked:** why four rows have no answer; annulus profiles (none held); Iwamoto's friction was recovered through version 1 from a committed percentage, not read at source; a full prior-art search.
