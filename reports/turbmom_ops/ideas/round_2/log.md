@@ -79,3 +79,7 @@ Out: passengers and residents, the book.
 **Brief for the examiners** read and changed by the coordinator, final (`examiner_brief.md`). *Starter:* after `declare_for_examiners()` the four simulated pipes are open for every law as declared calibration flows, at their Re_tau or bulk Reynolds number, and nothing else is (tested: 182, 186, 495, Re_b 17000 and the channel at 181 and 550 still refused).
 Two examiners, all eight cards each; layout and shuffling by a fresh colleague; the lists and the split are applied after the numbers are in and before the key is opened.
 
+**Forced flows, ruled by the coordinator (2026-12-23):** allowed as a test that can refute and never sets or chooses anything. First and for now only the channel near Re_tau 550 with a smooth force over the whole height, both signs. Order: examination on the signed lines; then, for laws not killed there, a line written from the conditions alone by someone without memory of the results, signed by another; predictions committed; then a blind reading of the figures.
+The lead for direction runs it. Nobody opens the papers before that. Round one's round-trip test may use such flows only after this one is done.
+**Asked of all six growers,** in the same words and without naming a paper: do you remember any published finding on such flows, and did it enter the card? Answers, as given:
+
