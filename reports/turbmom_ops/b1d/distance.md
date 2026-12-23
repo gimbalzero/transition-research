@@ -42,6 +42,6 @@ Made by `python tools/b1d_distance.py --write` from the committed answers and th
 - **Most to gain within known reach: annulus and Couette-Poiseuille** (28 rows). We pass 5 and are near on 8 more. S-A passes 6 annulus rows where we pass none; two models
   pass 8 Couette-Poiseuille rows. In both the two walls carry unequal stress, so ideas on unequal walls and supply across the layer aim here first.
 - **Rotation and curvature** (27 rows): none passed by us, one each by two other models. Work here needs new physics, not a better version of a known model.
-- **Plane Couette** (6 rows): every model is far off. It is one mechanism, not a matter of constants.
+- **Plane Couette** (6 rows): no model passes or is near one. That suggests a missing mechanism; the table does not show which.
 - 51 of the 115 rows are passed by no model; one is near on 9 of those. No known model shows that a full pass is possible.
 - Outside our calibration list we pass 11 of 52, S-A 14. This number, not the total, says whether a new version is better.
