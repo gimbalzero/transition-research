@@ -9,6 +9,13 @@ matter, assumption breaker, invented from nothing, gaits with volcanology. Repor
 2. **Seeders do see the project instructions.** Asked after handing in, one said: the instructions file and the lists of agents and skills were in its context from the start. What leaked: the goal, the benchmark's
    existence, the names of the standard models, the 1-D-first order, the research rules, the names of files with results. It saw nothing on our rule, its earlier attempts, its failures or its test flows, and says it used none of it knowingly.
 
+3. *Leaks in the reading list of the growers.* `requirements.md` (section on the negatives), `goal.md` and SPEC section 9 (known results of the reference models and of our own rule) all name old failures or errors. Growers get one page
+   instead, `grower_packet.md`: the calibration list, the hard requirements, section 2 of the conditions page, and a list of files they may open.
+4. The chooser is a fresh agent on the first model; its count of shared seeds: 12 of 40 strictly, 23 of 40 loosely (measure of the design page: under half on the strict line, over half on the loose one).
+
+**Growers.** Two groups of four. Second model for three seeds: *negative twin* (an unusual object: odd and even parts of the stress equations have to be worked out exactly), *lock or tumble* (solutions of the linear equations with pressure,
+frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow and eddies). First model for the other five.
+
 ## Slips
 - *Data pack:* two of the three boundary-layer tables pasted to the measurements seeder stopped at y+ 100. The missing rows were sent with its second-pass questions; its first report was written without them.
 - *Order:* the first five seeders started some minutes before the measurements seeder, which had to wait for its pack.
