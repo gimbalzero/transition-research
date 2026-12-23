@@ -392,6 +392,9 @@ earlier runs from the same source files on 2026-12-22 (same machine class), 35 o
 4 of 4 (round-wake sweep) are exactly equal, values, histories and step and residual numbers included; two further runs
 of the plane-jet k-omega case that had crashed agree exactly with each other. Counted by script, no value displayed.
 
+**Later (2026-12-23):** a matrix with a column that has no pivot reproduces both the abort and segfaults in SuperLU,
+and the solves do produce such matrices: `splu_breakdown.md` (proposed guard, not yet ruled on).
+
 ## 12. Full replays at `6b64fb3e` (2026-12-22/23)
 
 - Replayed OK by `tools/verify_logs.py`: exact, serr, mms, mms_limiters, mms2, mms3, mmsfine, offrow, second_high_r,

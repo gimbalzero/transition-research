@@ -16,7 +16,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from turbmom import b1d_free as free  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 from b1d_free_tag import tag  # noqa: E402
+from turbmom import b1d_splu_guard  # noqa: E402
 
+b1d_splu_guard.install(free)       # proposed: SuperLU's breakdowns are a singular matrix
 MADE = tag()                       # the hashes of the files this process loaded
 
 LIMIT = 1e-3

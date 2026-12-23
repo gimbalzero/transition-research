@@ -412,3 +412,9 @@ yet compared in full with a log from GitHub's own runner; it contains the 10 lin
 1e-8, which start gives the maximum, and one state count: `sink_hi` has 10 converged states against 9. The old code's
 Newton solve from start x1 on 200 intervals fails on AVX-512 (after 16 s, not the 900 s limit) and converges on AVX2; the
 state is within the limit (the row's largest is 2.4e-10).
+
+### B1D free-shear offrow: SuperLU aborts on a runner and not on the container (2026-12-23; repair proposed, not ruled on)
+`turbmom_b1d_solver_free_offrow.py` exits 1 on Xeon 6975P-C (run 51263130921) and EPYC 9V45 (run 51265402635), both class
+`x86v4-skylakex`: "failed to factorize matrix". Not a rounding difference in a printed number: a matrix with a column that
+has no pivot puts SuperLU into memory-dependent behaviour. Cause, evidence and the proposed guard:
+`b1d/splu_breakdown.md`. A class log cannot help, and a rerun is not a repair.

@@ -13,8 +13,10 @@ from scipy.sparse.linalg import splu
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 from b1d_free_tag import tag  # noqa: E402
+from turbmom import b1d_splu_guard  # noqa: E402
 from turbmom import b1d_free as free  # noqa: E402
 
+b1d_splu_guard.install(free)       # proposed: SuperLU's breakdowns are a singular matrix
 MADE = tag()
 EPS = np.finfo(float).eps
 TOL = 1e-4
