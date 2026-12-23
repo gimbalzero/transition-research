@@ -838,3 +838,14 @@
   start 2: cells 1600; omega>0 and R11,R22,R33>0 at all 1600 turbulence nodes (midpoints): yes; velocity monotone: yes; largest scaled residual by equation: momentum=3.7e-10 F-integral=2.0e-17 R11=4.8e-12 R22=3.7e-12 R33=4.7e-12 omega=3.0e-11 R12=1.6e-12
   start 2: cells 1600 -> 3200: relative change of S -1.157e-03; observed order 0.05 (17 s)
   start 2: cells 3200; omega>0 and R11,R22,R33>0 at all 3200 turbulence nodes (midpoints): yes; velocity monotone: yes; largest scaled residual by equation: momentum=2.5e-10 F-integral=1.6e-17 R11=2.0e-11 R22=2.1e-11 R33=2.3e-11 omega=3.1e-11 R12=6.2e-12
+  start 2: cells 3200 -> 6400: relative change of S -6.586e-04; observed order 0.81 (93 s)
+  start 2: cells 6400; omega>0 and R11,R22,R33>0 at all 6400 turbulence nodes (midpoints): yes; velocity monotone: yes; largest scaled residual by equation: momentum=3.4e-10 F-integral=1.6e-17 R11=1.1e-10 R22=6.6e-11 R33=8.3e-11 omega=6.4e-11 R12=2.7e-11
+  start 2: cells 6400 -> 12800: relative change of S -7.107e-04; observed order -0.11 (189 s)
+  start 2: cells 12800; omega>0 and R11,R22,R33>0 at all 12800 turbulence nodes (midpoints): yes; velocity monotone: yes; largest scaled residual by equation: momentum=1.7e-10 F-integral=6.7e-18 R11=3.9e-10 R22=2.9e-10 R33=3.5e-10 omega=2.7e-09 R12=1.2e-10
+  start 2: cells 12800 -> 25600: relative change of S -4.174e-04; observed order 0.77 (379 s)
+  start 2: cells 25600; omega>0 and R11,R22,R33>0 at all 25600 turbulence nodes (midpoints): yes; velocity monotone: yes; largest scaled residual by equation: momentum=5.8e-10 F-integral=1.4e-17 R11=1.5e-09 R22=1.3e-09 R33=1.4e-09 omega=1.4e-09 R12=5.1e-10
+  start 2: tenfold tighter solve on 25600 cells: converged; relative change of S 4.4e-16; positive: yes
+[mixing_r03] start 2: status unconverged; laminar: no
+[mixing_r03] two starts on the same discrete problem (12800 cells): solved yes; largest node difference (velocity, ln R_nn, ln omega) 2.7e-10; relative difference of S 4.4e-16; positive: yes
+[mixing_r03] final S of the two starts, each through its own sequences: relative difference 4.2e-04 (cells 12800 and 25600, levels 4 and 4)
+[mixing_r03] done in 1995 s
