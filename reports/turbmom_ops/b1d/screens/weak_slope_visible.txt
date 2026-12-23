@@ -1,0 +1,32 @@
+error of one length: 3.3% (b12 +-0.01 on about 0.15); of a response, run against its plain reference: 4.7%
+
+case            s      R       B     strain  adjusted |  beta |B| for beta 2, 5 | weak (at most 0.3)? | 1-sigma error of beta | from rounding of s
+HOM27A       +0.03  +0.062  +0.066    10.0    0.96    |     0.13   0.33      |  for beta 2         |     0.74              |  18%
+HOM27B       -0.03  -0.058  -0.055    10.0    0.96    |     0.11   0.27      |  beta 5 too         |     0.89              |  15%
+HOM27C       +0.08  +0.174  +0.204     8.4    0.94    |     0.41   1.02      |  no                 |     0.25              |  8%
+HOM27D       -0.08  -0.148  -0.126     8.4    0.94    |     0.25   0.63      |  for beta 2         |     0.40              |  5%
+HOM27E       +0.18  +0.439  +0.632     3.7    0.71    |     1.26   3.16      |  no                 |     0.10              |  4%
+HOM27F       -0.15  -0.261  -0.193     4.5    0.78    |     0.39   0.96      |  no                 |     0.32              |  2%
+rotation       -     -0.500  -0.250     6.0    0.86    |     0.50   1.25      |  no                 |     0.19              |  S k/eps known to 4 to 29%
+rotation       -     -1.000  -0.000    14.0    0.99    |     0.00   0.00      |  B = 0              |     no slope          |  S k/eps known to 0 to 18%
+rotation       -     -1.500  +0.750     8.0    0.93    |     1.50   3.75      |  no                 |     0.06              |  S k/eps known to 2 to 36%
+rotation       -     +0.500  +0.750     8.0    0.93    |     1.50   3.75      |  no                 |     0.06              |  S k/eps known to 2 to 31%
+
+factor 1 - beta B of the trial law
+   beta 2: rotation R -1/2 1.50, R +1/2 and -3/2 -0.50; curved E -0.26, F 1.39, C 0.59, D 1.25
+   beta 3: rotation R -1/2 1.75, R +1/2 and -3/2 -1.25; curved E -0.90, F 1.58, C 0.39, D 1.38
+   beta 5: rotation R -1/2 2.25, R +1/2 and -3/2 -2.75; curved E -2.16, F 1.96, C -0.02, D 1.63
+
+The slope from R = -1/2 alone.  True law 1 - beta B + c (beta B)^2 with c unknown between -1 and +1: slope read over true slope
+   beta 2: 0.50 to 1.50, a factor 3.0 apart
+   beta 3: 0.25 to 1.75, a factor 7.0 apart
+   beta 5: -0.25 to 2.25, the sign isn't fixed
+the same for the curved cases, from the difference of the two bends (C against D, A against B), where the square mostly drops out
+   AB, beta 2: 0.98 to 1.02; error of beta 0.41
+   AB, beta 5: 0.95 to 1.05; error of beta 0.41
+   CD, beta 2: 0.84 to 1.16; error of beta 0.15
+   CD, beta 5: 0.61 to 1.39; error of beta 0.15
+
+One point against another at like B: curved F (B -0.193) against R = -1/2 (B -0.250), response of F if the slope is the same / twice as large
+   beta 2: rotation 1.50; F same 1.39, twice 1.77: 25% apart; F has done 78% of its adjustment
+   beta 5: rotation 2.25; F same 1.96, twice 2.93: 40% apart; F has done 78% of its adjustment
