@@ -49,9 +49,10 @@ def state_word(mr):
 
 
 def start_mark(res, key=None):
-    """"" for the second code's first start; else "@<factor>", followed by the value of any other start of its list that
-    settled elsewhere (no spaces: tools/b1d_adapter.py reads these lines)."""
-    if not isinstance(res, dict) or "start_mult" not in res:
+    """"" unless a start of the second code's list settled on another value (more than 0.1 %) than the one used: then
+    "@<factor used>[also@<factor>,...]" (no spaces: tools/b1d_adapter.py reads these lines).  Which start settles first
+    is decided by rounding on some cases and is not printed (reports/turbmom_ops/b1d/second_code_starts.md)."""
+    if not isinstance(res, dict) or not res.get("other_states"):
         return ""
     also = "".join(f"[also@{m:g}" + "".join(f",{k}={v:.6g}" for k, v in o.items() if key in (None, k)) + "]"
                    for m, o in res["other_states"])
@@ -130,7 +131,10 @@ def job(flow, index, model):
 
 
 def main(title, flows, indices=range(12)):
-    print(f"B1D off-row sweep, {title}: per solve and start, first code against second code; diff in units of 0.1 %; second code @f: start f of its list" + solver_tag("b1d_second"))
+    print(f"B1D off-row sweep, {title}: per solve and start, first code against second code; diff in units of 0.1 %. "
+          "Which start of its list the second code takes is decided by rounding on some cases and is not printed; when "
+          "the first does not settle the others are run, and one settling more than 0.1 % from the value used is always "
+          "printed, as @used[also@other] (reports/turbmom_ops/b1d/second_code_starts.md)" + solver_tag("b1d_second"))
     total = dict(PASS=0, FAIL=0, NOREF=0)
     for flow in flows:
         for index in indices:
