@@ -55,7 +55,7 @@ def test_version_1_on_the_calibration_profiles():
     lines = []
     rows, tried = pg_wall.calibration(cand, lines.append)
     got = {r.check: r for r in rows}
-    assert tried == 8 + 12
+    assert tried == 8
     assert got["channel Re_tau 5186 (Lee & Moser): C_f, solved"].verdict == MET
     assert all(r.verdict != CANT for r in rows), [r for r in rows if r.verdict == CANT]
     assert any("declared twins met: none" in ln for ln in lines) and not any("STOPPED" in ln for ln in lines)
@@ -77,7 +77,6 @@ def test_a_flow_on_a_scored_row_is_withheld(monkeypatch):
     fake = dict(name="made up", kind="channel", Re_tau=546.73907, y=y, U=y * 0 + 1, S=y * 0 + 0.1, muv=y * 0, tau=1 - y / y[-1],
                 Ub=1.0, Re_b=1.0, second=None)
     monkeypatch.setattr(pg_wall, "flows", lambda: [fake])
-    monkeypatch.setattr(pg_wall, "superpipe", lambda: [dict(Re_b=1e6, Re_tau=2e4, lam=0.0118)])
     rows, _ = pg_wall.calibration(Candidate(EX / "mixing_length.py"), lambda *_: None)
     got = {r.check: r for r in rows}["made up: C_f, solved"]
     assert got.verdict == CANT and "withheld" in got.detail and "C_f " not in got.detail
@@ -113,7 +112,7 @@ def test_count_file_and_register_line(tmp_path, capsys):
     PG.main([str(EX / "bad_dimension.py"), "--count-file", str(out)])
     PG.main([str(EX / "bad_dimension.py"), "--count-file", str(out), "--no-count"])
     lines = out.read_text().splitlines()
-    assert len(lines) == 1 and lines[0].endswith("M = 20") and lines[0] in capsys.readouterr().out
+    assert len(lines) == 1 and lines[0].endswith("M = 8") and lines[0] in capsys.readouterr().out
 
 
 def test_superpipe_surveys_are_the_twelve_clear_ones():
@@ -179,3 +178,26 @@ def test_closed_data_are_never_opened():
     assert any("homogeneous_shear_rogers_moin1987" in p for p in opened)          # the hook does see the data being read
     closed = ("homogeneous_shear_stationary", "channel_injection_suction", "scores", "vault", "run3", "channel_dns_lm2015", "bands")
     assert not [p for p in opened if p.endswith((".csv", ".json", ".dat", ".txt", ".prof", ".DAT", ".md")) and any(c in p for c in closed)]
+
+
+def test_superpipe_is_off_unless_asked_for_and_then_says_its_price(monkeypatch):
+    fake = [dict(Re_b=1.45e5, Re_tau=3300.0, lam=0.017)]           # made-up friction: no survey is compared here
+    monkeypatch.setattr(pg_wall, "superpipe", lambda: fake)
+    cand = Candidate(EX / "mixing_length.py")
+    off = {r.check: r for r in pg_wall.calibration(cand, lambda *_: None)[0]}
+    rows, n = pg_wall.calibration(cand, lambda *_: None, with_superpipe=True)
+    on = {r.check: r for r in rows}
+    assert n == 9 and "Superpipe surveys" in off and not any("solved" in k and k.startswith("Superpipe,") for k in off)
+    assert on["SUPERPIPE was read"].detail.endswith(": " + ", ".join(f"pipe row {i}" for i in range(11, 17)))
+
+
+def test_no_friction_for_a_pipe_near_a_row_without_the_switch(monkeypatch):
+    y = np.linspace(0, 1000.0, 50)                                 # made up, 2.5% from the pipe row at Re_b 17000
+    fake = dict(name="made up pipe", kind="pipe", Re_tau=1000.0, y=y, U=y * 0 + 1, S=y * 0 + 0.1, muv=y * 0, tau=1 - y / y[-1],
+                Ub=1.0, Re_b=17425.0, second=None)
+    monkeypatch.setattr(pg_wall, "flows", lambda: [fake])
+    lines = []
+    rows, _ = pg_wall.calibration(Candidate(EX / "mixing_length.py"), lines.append)
+    got = {r.check: r for r in rows}["made up pipe: C_f, solved"]
+    assert got.detail.startswith("not compared: within 3% of pipe row 5") and not any("before pipe" in ln for ln in lines)
+    assert not [f["name"] for f in (pg_wall.pipe_el_khoury(n) for n in (180, 360, 550, 1000)) if pg_wall.pipe_rows(f["Re_b"])]

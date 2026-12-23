@@ -9,6 +9,7 @@ python tools/proving_ground.py my_law.py              # 1 to 20 s
 python tools/proving_ground.py my_law.py --short      # without the line under each exact check: what it proves and what not
 python tools/proving_ground.py my_law.py --guard      # with the row guard's line for every wall solve
 python tools/proving_ground.py my_law.py --row-profiles   # also the channel at Re_tau 182 to 1995, a-priori only; costs rows (below)
+python tools/proving_ground.py my_law.py --superpipe      # also Superpipe friction between its rows; costs rows (below)
 ```
 Each run appends its register line (formula x flows, M) to `proving_ground_count.txt` (local, not committed; `--no-count` for a repeat of a
 formula already counted). Copy the lines into [the register](b1d/versions.md) with your work.
@@ -50,7 +51,8 @@ def shear_rate(G, Om, s, c):                # same keys as the state
 |---|---|
 | EXACT, wall | units of length and time; uniform motion; flow reversal; `nu_t` at least y³ at the wall; finite at zero stress and zero shear; a viscosity-free limit; realisability doesn't apply |
 | EXACT, homogeneous | units; turned and mirrored axes; change of rotating frame; isotropic decay; rotation without shear; non-negative normal stresses and dissipation on 21 histories |
-| CALIBRATION, wall | plane channel Re_τ 5186 (Lee & Moser); pipe Re_b 5300, 11700, 19000, 37700 (El Khoury); zero-pressure-gradient boundary layer Re_θ 1421, 4061 (Schlatter & Örlü), 6500 (Sillero). A-priori `-uv` with the measured gradient, then a solve from the total stress. Also the friction of 12 Superpipe surveys (Re_D 1.45e5 to 3.6e7), one line |
+| CALIBRATION, wall | plane channel Re_τ 5186 (Lee & Moser); pipe Re_b 5300, 11700, 19000, 37700 (El Khoury); zero-pressure-gradient boundary layer Re_θ 1421, 4061 (Schlatter & Örlü), 6500 (Sillero). A-priori `-uv` with the measured gradient, then a solve from the total stress |
+| CALIBRATION, `--superpipe` only | friction of 12 Superpipe surveys (Re_D 1.45e5 to 3.6e7), one line |
 | CALIBRATION, `--row-profiles` only | Lee & Moser channels Re_τ 182, 543, 1001, 1995: a-priori `-uv` only. No friction target, no open-channel data, no solve check |
 | CALIBRATION, homogeneous | plain shear: long-time b11, b22, b12, P/ε against seven sources; Rogers & Moin histories; decay exponent |
 | HINT | rotating shear (Brethouwer 2005): −b12 at R = −1/2 and −1 over R = 0; for a law carrying {R, eps} also the length slope β and the range of R with a stress. **May kill a form, never sets a constant** |
@@ -65,8 +67,10 @@ failed, or a solve came near a scored row), reported. Another order than y³ at 
 - **Channel.** Every channel and open-channel profile held, except Lee & Moser 5186, is a scored row or a twin of one. So by default no low-Reynolds
   channel is read. `--row-profiles` reads four a-priori: **a law developed with it has channel rows 0, 1, 3 and open-channel rows 17 to 20 as calibration
   rows** (the output lists them; twins here are within 3%, so that Re_τ 182 counts for row 0 at 186).
-- **Pipe.** The off-row pipes and Superpipe surveys lie on the same friction curve as the pipe rows. A law developed here has its pipe rows as calibration
-  rows, 11 to 16 above all: the surveys sit between them.
+- **Superpipe.** The surveys clear of rows sit between Superpipe rows 11 to 16, on their friction curve: comparing with them spends those rows. Off by
+  default; with `--superpipe` **a law has pipe rows 11 to 16 as calibration rows** (the output says so).
+- **Pipe.** No C_f is compared for a pipe within 3% of a pipe row unless `--superpipe` is on. Today that removes nothing: none of the four El Khoury
+  pipes or 12 surveys is that close. The pipe itself is on the calibration list, so a law fitted on these has its pipe rows declared as such.
 - Each solve is checked by `tools/b1d_row_guard.py`; a solution that lands within 2% of a row has its numbers withheld.
 
 ## What a clean sheet does NOT show

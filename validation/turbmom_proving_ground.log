@@ -1,3 +1,9 @@
+Superpipe and pipes near a row are off by default (coordinator, 2026-12-23).  Within 3% of a pipe row: none of the four
+El Khoury pipes and none of the 12 Superpipe surveys, so the 3% rule removes no comparison held today.
+Read before the switch existed, by the run logged at commit feaa0c3 and counted: its M was mixing length 20, version 1 24
+(4 of them row profiles), k-epsilon 3, LRR-IP 3, LRR-QI 3, SSG 3, wrong dimension 20, frame dependent 23.  12 of each wall
+candidate's readings were the Superpipe surveys.
+
 PROVING GROUND: mixing length with van Driest damping  (file mixing_length.py, 6e1e099a)
 constants: kappa = 0.41 (textbook value of the log law); A = 26.0 (van Driest 1956, flat plate)
 
@@ -35,13 +41,13 @@ CALIBRATION flows (no scored row, no twin of one)
   boundary layer Re_theta 4061 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED          C_f +39.26%, largest U+ error -3.90; no second source, line 1.0%; beyond the line by 38.26%
   boundary layer Re_theta 6500 (Sillero): a-priori -uv reported        error over u_tau^2: rms 1.358, largest 4.531 at y+ 1362; no source states a spread
   boundary layer Re_theta 6500 (Sillero): C_f, solved with the measured total stress MISSED          C_f +37.70%, largest U+ error -3.98; no second source, line 1.0%; beyond the line by 36.70%
-  Superpipe, 12 surveys clear of rows: C_f, solved     MISSED          C_f +2.12% to +7.90% (Re_D 1.45e+05 to 3.57e+07); worst at Re_D 1.45e+05; 11 of 12 beyond; line 2.2% (the source's, doubled); a second facility's fit differs from them by up to 6.5%; same friction curve as pipe rows 11 to 16: count them as calibration rows
+  Superpipe surveys                                    not applicable  not read: they lie on the friction curve of the Superpipe rows (--superpipe reads them, and says what that costs)
   round wake                                           not applicable  missing: an algebraic wall-layer law has no form for a free flow here
   plane channel at low Reynolds number                 not applicable  not read: every such profile is at a row's Reynolds number (--row-profiles reads them, and says what that costs)
 
 Not tried: homogeneous shear, decay and the rotation hint (no shear_rate()).
 
-proving ground: mixing length with van Driest damping [6e1e099a] x channel 5186, pipe x4, boundary layer x3, Superpipe x12: M = 20
+proving ground: mixing length with van Driest damping [6e1e099a] x channel 5186, pipe x4, boundary layer x3: M = 8
 
 ====================================================================================================
 PROVING GROUND: principle-c1 (version 1)  (file principle_c1.py, c0a890eb)
@@ -81,7 +87,7 @@ CALIBRATION flows (no scored row, no twin of one)
   boundary layer Re_theta 4061 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED          C_f +2.92%, largest U+ error -0.61; no second source, line 1.0%; beyond the line by 1.92%
   boundary layer Re_theta 6500 (Sillero): a-priori -uv reported        error over u_tau^2: rms 0.196, largest 0.534 at y+ 1025; no source states a spread
   boundary layer Re_theta 6500 (Sillero): C_f, solved with the measured total stress MISSED          C_f +2.90%, largest U+ error -0.62; no second source, line 1.0%; beyond the line by 1.90%
-  Superpipe, 12 surveys clear of rows: C_f, solved     MISSED          C_f -5.91% to -2.90% (Re_D 1.45e+05 to 3.57e+07); worst at Re_D 3.57e+07; 12 of 12 beyond; line 2.2% (the source's, doubled); a second facility's fit differs from them by up to 6.5%; same friction curve as pipe rows 11 to 16: count them as calibration rows
+  Superpipe surveys                                    not applicable  not read: they lie on the friction curve of the Superpipe rows (--superpipe reads them, and says what that costs)
   channel Re_tau 182 (Lee & Moser, ROW PROFILE): a-priori -uv reported        error over u_tau^2: rms 0.126, largest 0.241 at y+ 14; no solve check
   channel Re_tau 543 (Lee & Moser, ROW PROFILE): a-priori -uv reported        error over u_tau^2: rms 0.121, largest 0.268 at y+ 50; no solve check
   channel Re_tau 1001 (Lee & Moser, ROW PROFILE): a-priori -uv reported        error over u_tau^2: rms 0.120, largest 0.266 at y+ 52; no solve check
@@ -91,7 +97,7 @@ CALIBRATION flows (no scored row, no twin of one)
 
 Not tried: homogeneous shear, decay and the rotation hint (no shear_rate()).
 
-proving ground: principle-c1 (version 1) [c0a890eb] x channel 5186, pipe x4, boundary layer x3, Superpipe x12, channel ROW PROFILES x4: M = 24
+proving ground: principle-c1 (version 1) [c0a890eb] x channel 5186, pipe x4, boundary layer x3, channel ROW PROFILES x4: M = 12
 
 row guard, proving ground: before plane Re_tau 5185.9: clear; nearest channel row 4, 24.1% off
 row guard, proving ground: after plane Re_b 125192, Re_tau 5185.9: clear; nearest open_channel row 22, 15.4% off
@@ -125,55 +131,7 @@ row guard, proving ground: before sink K 0: clear; nearest sink_flow row 79, 100
 row guard, proving ground: after sink K 0: clear; nearest sink_flow row 79, 100.0% off
 row guard, proving ground: before sink K 0: clear; nearest sink_flow row 79, 100.0% off
 row guard, proving ground: after sink K 0: clear; nearest sink_flow row 79, 100.0% off
-row guard, proving ground: before pipe Re_b 144580: clear; nearest pipe row 8, 8.7% off
-row guard, proving ground: after pipe Re_b 146844: clear; nearest pipe row 8, 10.4% off
-row guard, proving ground: before pipe Re_b 144580: clear; nearest pipe row 8, 8.7% off
-row guard, proving ground: after pipe Re_b 146756: clear; nearest pipe row 8, 10.3% off
-row guard, proving ground: before pipe Re_b 309630: clear; nearest pipe row 9, 8.6% off
-row guard, proving ground: after pipe Re_b 314982: clear; nearest pipe row 9, 10.5% off
-row guard, proving ground: before pipe Re_b 309630: clear; nearest pipe row 9, 8.6% off
-row guard, proving ground: after pipe Re_b 314757: clear; nearest pipe row 9, 10.4% off
-row guard, proving ground: before pipe Re_b 410860: clear; nearest pipe row 13, 23.5% off
-row guard, proving ground: after pipe Re_b 417268: clear; nearest pipe row 13, 22.3% off
-row guard, proving ground: before pipe Re_b 410860: clear; nearest pipe row 13, 23.5% off
-row guard, proving ground: after pipe Re_b 416951: clear; nearest pipe row 13, 22.3% off
-row guard, proving ground: before pipe Re_b 753590: clear; nearest pipe row 10, 23.1% off
-row guard, proving ground: after pipe Re_b 767130: clear; nearest pipe row 10, 25.3% off
-row guard, proving ground: before pipe Re_b 753590: clear; nearest pipe row 10, 23.1% off
-row guard, proving ground: after pipe Re_b 766469: clear; nearest pipe row 10, 25.2% off
-row guard, proving ground: before pipe Re_b 1.0309e+06: clear; nearest pipe row 14, 23.4% off
-row guard, proving ground: after pipe Re_b 1.05022e+06: clear; nearest pipe row 14, 22.0% off
-row guard, proving ground: before pipe Re_b 1.0309e+06: clear; nearest pipe row 14, 23.4% off
-row guard, proving ground: after pipe Re_b 1.04926e+06: clear; nearest pipe row 14, 22.1% off
-row guard, proving ground: before pipe Re_b 1.795e+06: clear; nearest pipe row 14, 33.3% off
-row guard, proving ground: after pipe Re_b 1.82918e+06: clear; nearest pipe row 14, 35.9% off
-row guard, proving ground: before pipe Re_b 1.795e+06: clear; nearest pipe row 14, 33.3% off
-row guard, proving ground: after pipe Re_b 1.82732e+06: clear; nearest pipe row 14, 35.7% off
-row guard, proving ground: before pipe Re_b 3.105e+06: clear; nearest pipe row 15, 30.4% off
-row guard, proving ground: after pipe Re_b 3.17297e+06: clear; nearest pipe row 15, 28.9% off
-row guard, proving ground: before pipe Re_b 3.105e+06: clear; nearest pipe row 15, 30.4% off
-row guard, proving ground: after pipe Re_b 3.16941e+06: clear; nearest pipe row 15, 29.0% off
-row guard, proving ground: before pipe Re_b 6.1127e+06: clear; nearest pipe row 15, 37.0% off
-row guard, proving ground: after pipe Re_b 6.26878e+06: clear; nearest pipe row 16, 39.2% off
-row guard, proving ground: before pipe Re_b 6.1127e+06: clear; nearest pipe row 15, 37.0% off
-row guard, proving ground: after pipe Re_b 6.26087e+06: clear; nearest pipe row 16, 39.3% off
-row guard, proving ground: before pipe Re_b 7.8061e+06: clear; nearest pipe row 16, 24.3% off
-row guard, proving ground: after pipe Re_b 7.99044e+06: clear; nearest pipe row 16, 22.5% off
-row guard, proving ground: before pipe Re_b 7.8061e+06: clear; nearest pipe row 16, 24.3% off
-row guard, proving ground: after pipe Re_b 7.97996e+06: clear; nearest pipe row 16, 22.6% off
-row guard, proving ground: before pipe Re_b 1.3719e+07: clear; nearest pipe row 16, 33.0% off
-row guard, proving ground: after pipe Re_b 1.41288e+07: clear; nearest pipe row 16, 37.0% off
-row guard, proving ground: before pipe Re_b 1.3719e+07: clear; nearest pipe row 16, 33.0% off
-row guard, proving ground: after pipe Re_b 1.41085e+07: clear; nearest pipe row 16, 36.8% off
-row guard, proving ground: before pipe Re_b 1.8308e+07: clear; nearest pipe row 16, 77.5% off
-row guard, proving ground: after pipe Re_b 1.88951e+07: clear; nearest pipe row 16, 83.2% off
-row guard, proving ground: before pipe Re_b 1.8308e+07: clear; nearest pipe row 16, 77.5% off
-row guard, proving ground: after pipe Re_b 1.88668e+07: clear; nearest pipe row 16, 82.9% off
-row guard, proving ground: before pipe Re_b 3.5724e+07: clear; nearest pipe row 16, 246.4% off
-row guard, proving ground: after pipe Re_b 3.68898e+07: clear; nearest pipe row 16, 257.7% off
-row guard, proving ground: before pipe Re_b 3.5724e+07: clear; nearest pipe row 16, 246.4% off
-row guard, proving ground: after pipe Re_b 3.68288e+07: clear; nearest pipe row 16, 257.1% off
-row guard, proving ground: 40 solves compared, 0 of them without a result; declared twins met: none
+row guard, proving ground: 16 solves compared, 0 of them without a result; declared twins met: none
 
 ====================================================================================================
 PROVING GROUND: k-epsilon eddy viscosity (blind to rotation)  (file ke_eddy_viscosity.py, 3ba27c70)
@@ -368,13 +326,13 @@ CALIBRATION flows (no scored row, no twin of one)
   boundary layer Re_theta 4061 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED          C_f -99.82%, largest U+ error +570.90; no second source, line 1.0%; beyond the line by 98.82%
   boundary layer Re_theta 6500 (Sillero): a-priori -uv reported        error over u_tau^2: rms 0.713, largest 0.972 at y+ 128; no source states a spread
   boundary layer Re_theta 6500 (Sillero): C_f, solved with the measured total stress MISSED          C_f -99.92%, largest U+ error +920.38; no second source, line 1.0%; beyond the line by 98.92%
-  Superpipe, 12 surveys clear of rows: C_f, solved     MISSED          C_f -100.00% to -99.88% (Re_D 1.45e+05 to 3.57e+07); worst at Re_D 3.57e+07; 12 of 12 beyond; line 2.2% (the source's, doubled); a second facility's fit differs from them by up to 6.5%; same friction curve as pipe rows 11 to 16: count them as calibration rows
+  Superpipe surveys                                    not applicable  not read: they lie on the friction curve of the Superpipe rows (--superpipe reads them, and says what that costs)
   round wake                                           not applicable  missing: an algebraic wall-layer law has no form for a free flow here
   plane channel at low Reynolds number                 not applicable  not read: every such profile is at a row's Reynolds number (--row-profiles reads them, and says what that costs)
 
 Not tried: homogeneous shear, decay and the rotation hint (no shear_rate()).
 
-proving ground: control: wrong dimension [5830aa20] x channel 5186, pipe x4, boundary layer x3, Superpipe x12: M = 20
+proving ground: control: wrong dimension [5830aa20] x channel 5186, pipe x4, boundary layer x3: M = 8
 
 ====================================================================================================
 PROVING GROUND: control: frame dependent  (file frame_dependent.py, d3688155)
@@ -427,7 +385,7 @@ CALIBRATION flows (no scored row, no twin of one)
   boundary layer Re_theta 4061 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED          C_f +178.23%, largest U+ error -10.27; no second source, line 1.0%; beyond the line by 177.23%
   boundary layer Re_theta 6500 (Sillero): a-priori -uv reported        error over u_tau^2: rms 0.904, largest 1.766 at y+ 1646; no source states a spread
   boundary layer Re_theta 6500 (Sillero): C_f, solved with the measured total stress MISSED          C_f +160.43%, largest U+ error -10.24; no second source, line 1.0%; beyond the line by 159.43%
-  Superpipe, 12 surveys clear of rows: C_f, solved     MISSED          C_f +51.30% to +115.27% (Re_D 1.45e+05 to 3.57e+07); worst at Re_D 1.45e+05; 10 of 10 beyond; line 2.2% (the source's, doubled); a second facility's fit differs from them by up to 6.5%; same friction curve as pipe rows 11 to 16: count them as calibration rows; 2 without a value: Re_D 1.8e+06 (landed near a row, withheld); Re_D 3.57e+07 (not converged or two roots)
+  Superpipe surveys                                    not applicable  not read: they lie on the friction curve of the Superpipe rows (--superpipe reads them, and says what that costs)
   round wake                                           not applicable  missing: an algebraic wall-layer law has no form for a free flow here
   plane channel at low Reynolds number                 not applicable  not read: every such profile is at a row's Reynolds number (--row-profiles reads them, and says what that costs)
   plain shear, long-time b11                           cannot tell     +0.000; seven sources +0.212, spread 0.049; still moving (0.042)
@@ -444,6 +402,6 @@ HINT, never a pass: may kill a form, never sets a constant
   rotating shear, -b12 at R = -1 over R = 0            reported        law 1.00 to 1.00; simulation 0.49 to 0.71: outside
   equilibrium stresses held at P/eps                   not applicable  needs the state {R, eps}
 
-proving ground: control: frame dependent [d3688155] x channel 5186, pipe x4, boundary layer x3, Superpipe x12, homogeneous shear, decay, rotating shear (hint): M = 23
+proving ground: control: frame dependent [d3688155] x channel 5186, pipe x4, boundary layer x3, homogeneous shear, decay, rotating shear (hint): M = 11
 
 ====================================================================================================

@@ -1,5 +1,5 @@
 """Proving ground, algebraic wall laws: exact checks, then calibration profiles.  By default none of them is a scored row or a
-twin of one; row_profiles() adds, on request, channel profiles at rows' Reynolds numbers for an a-priori reading only."""
+twin of one.  On request only: channel profiles at rows' Reynolds numbers (a-priori), and Superpipe friction between its rows."""
 from __future__ import annotations
 
 import re
@@ -18,6 +18,7 @@ from b1d_row_guard import NearRow, RowGuard, read_rows  # noqa: E402
 
 CF_FLOOR = 0.01      # benchmark_1d_design.md section 4.1: floor for C_f from a simulation
 SUPERPIPE = 0.022    # SPEC section 5: the Superpipe's 1.1% on lambda, doubled
+NEAR_PIPE = 0.03     # no C_f comparison for a pipe this close to a pipe row's Reynolds number unless --superpipe is on
 PROFILE_KEYS = ("y", "U", "dUdy", "tau", "swirl_shear")
 
 
@@ -382,14 +383,13 @@ def superpipe_row(cand, guard):
         if f:
             other.append(abs(f / s["lam"] - 1))
     check = f"Superpipe, {len(surveys)} surveys clear of rows: C_f, solved"
-    said = f"line {100 * SUPERPIPE:.1f}% (the source's, doubled); a second facility's fit differs from them by up to {100 * max(other):.1f}%"
+    said = f"line {100 * SUPERPIPE:.1f}% (the source's, doubled); " + (f"a second facility's fit differs from them by up to {100 * max(other):.1f}%" if other else "no second source")
     if not errs:
         return Row("CALIBRATION", check, CANT, "no solve: " + "; ".join(lost[:3])), len(surveys)
     beyond = [e for e in errs if abs(e[0]) > SUPERPIPE]
     worst = max(errs, key=lambda e: abs(e[0]))
     detail = (f"C_f {100 * min(errs)[0]:+.2f}% to {100 * max(errs)[0]:+.2f}% (Re_D {surveys[0]['Re_b']:.3g} to {surveys[-1]['Re_b']:.3g}); "
               f"worst at Re_D {worst[1]:.3g}; {len(beyond)} of {len(errs)} beyond; {said}")
-    detail += "; same friction curve as pipe rows 11 to 16: count them as calibration rows"
     if lost:
         detail += f"; {len(lost)} without a value: " + "; ".join(lost[:3])
     verdict = MISSED if beyond else (CANT if lost else MET)
@@ -423,7 +423,17 @@ def twins(fl):
     return out
 
 
-def calibration(cand, log, with_rows=False):
+def pipe_rows(re_b=None, within=NEAR_PIPE):
+    """pipe rows' numbers: those within 'within' of re_b, or, with re_b None, those at a Superpipe survey's Reynolds number"""
+    rows = [(i, sides[0][1]["Re_b"]) for i, flow, sides in read_rows() if flow == "pipe"]
+    if re_b is not None:
+        return [i for i, r in rows if abs(re_b / r - 1) <= within]
+    ln = (DATA / "superpipe_mckeon2004/friction.csv").read_text().splitlines()[1:]
+    surveys = [float(x.split(",")[2]) for x in ln]
+    return [i for i, r in rows if any(abs(s / r - 1) <= 0.002 for s in surveys)]
+
+
+def calibration(cand, log, with_rows=False, with_superpipe=False):
     """rows of the table and the number of flows tried"""
     rows, tried = [], 0
     guard = RowGuard("proving ground", log=log)
@@ -436,6 +446,11 @@ def calibration(cand, log, with_rows=False):
                             f"error over u_tau^2: rms {rms:.3f}, largest {worst:.3f} at y+ {where:.0f}; no source states a spread"))
         except Exception as e:
             rows.append(Row("CALIBRATION", f"{label}: a-priori -uv", CANT, f"{type(e).__name__}: {e}"))
+        near = pipe_rows(fl["Re_b"]) if fl["kind"] == "pipe" else []
+        if near and not with_superpipe:
+            rows.append(Row("CALIBRATION", f"{label}: C_f, solved", NA,
+                            f"not compared: within {100 * NEAR_PIPE:.0f}% of pipe row {', '.join(map(str, near))} (--superpipe lifts this)"))
+            continue
         spread = fl["second"][1] if fl["second"] else None
         line = max(CF_FLOOR, spread or 0.0)
         said = (f"data spread {100 * spread:.1f}% ({fl['second'][0]})" if fl["second"] else "no second source") + f", line {100 * line:.1f}%"
@@ -457,9 +472,15 @@ def calibration(cand, log, with_rows=False):
             rows.append(Row("CALIBRATION", f"{label}: C_f, solved", CANT, "the solution came within 2% of a scored row: numbers withheld"))
         except Exception as e:
             rows.append(Row("CALIBRATION", f"{label}: C_f, solved", CANT, f"{type(e).__name__}: {e}"))
-    row, n = superpipe_row(cand, guard)
-    rows.append(row)
-    tried += n
+    if with_superpipe:
+        row, n = superpipe_row(cand, guard)
+        rows.append(row)
+        tried += n
+        rows.append(Row("CALIBRATION", "SUPERPIPE was read", SHOWN,
+                        "a law developed with this run has these as calibration rows: " + ", ".join(f"pipe row {i}" for i in pipe_rows())))
+    else:
+        rows.append(Row("CALIBRATION", "Superpipe surveys", NA,
+                        "not read: they lie on the friction curve of the Superpipe rows (--superpipe reads them, and says what that costs)"))
     guard.close()
     if with_rows:
         named = []

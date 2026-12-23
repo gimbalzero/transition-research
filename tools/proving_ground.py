@@ -25,7 +25,7 @@ TITLE = dict(EXACT="EXACT (limits every law must meet)", CALIBRATION="CALIBRATIO
              HINT="HINT, never a pass: may kill a form, never sets a constant")
 
 
-def run(path, row_profiles=False):
+def run(path, row_profiles=False, superpipe=False):
     """(candidate, rows, flows tried, guard log)"""
     cand = Candidate(path)
     rows, flows, log = [], [], []
@@ -46,9 +46,11 @@ def run(path, row_profiles=False):
         if shear:
             rows += pg_shear.exact(cand)
         if cand.has_wall:
-            got, n = pg_wall.calibration(cand, log.append, row_profiles)
+            got, _ = pg_wall.calibration(cand, log.append, row_profiles, superpipe)
             rows += got
-            flows += ["channel 5186", "pipe x4", "boundary layer x3", f"Superpipe x{n - 8 - (4 if row_profiles else 0)}"]
+            flows += ["channel 5186", "pipe x4", "boundary layer x3"]
+            if superpipe:
+                flows += [f"SUPERPIPE x{len(pg_wall.superpipe())}"]
             if row_profiles:
                 flows += ["channel ROW PROFILES x4"]
         if shear:
@@ -94,11 +96,12 @@ def main(argv=None):
     ap.add_argument("candidate")
     ap.add_argument("--short", action="store_true", help="leave out the line under each exact check that says what it proves and what not")
     ap.add_argument("--row-profiles", action="store_true", help="also read, a priori, channel profiles at scored rows' Reynolds numbers")
+    ap.add_argument("--superpipe", action="store_true", help="also compare friction with the Superpipe surveys between its rows")
     ap.add_argument("--guard", action="store_true", help="print the row guard's line for every wall solve")
     ap.add_argument("--count-file", default=str(COUNT_FILE))
     ap.add_argument("--no-count", action="store_true", help="do not append the register line to the count file")
     args = ap.parse_args(argv)
-    cand, rows, flows, log = run(args.candidate, args.row_profiles)
+    cand, rows, flows, log = run(args.candidate, args.row_profiles, args.superpipe)
     print(report(cand, rows, flows, not args.short))
     if args.guard:
         print("\n".join([""] + log))
