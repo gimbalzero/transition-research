@@ -98,3 +98,7 @@ Nothing in the repository changed. Scripts are in `/tmp/claude-0/s/755704392552/
 - [Johnstone, Coleman & Spalart 2010, JFM 643](https://eprints.soton.ac.uk/71722/1/the_resilience_of_the_logarithmic_law_to_pressure_gradient_evidence_from_direct_numerical_simulation.pdf): found by search, not read.
 - Coleman et al. 2017 (zero mean skin friction): a row source, not opened.
 - Stratford 1959 and Knopp 2022: second-hand through the repository.
+
+
+---
+*Added by the coordinator, 2026-12-23:* candidate 1 is **UNSOUND** by its [judge](../judge/v2_every_wall_limits.md): Results 32 and 43 had tested a close relative with the same outcome. Its check isn't run.
