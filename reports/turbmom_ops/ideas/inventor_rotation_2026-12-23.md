@@ -83,3 +83,7 @@ INVENTOR REPORT  blocker=rotation-curvature  commit=80ab532
 - Cited from memory, not read: Taylor's vorticity-transport theory; the buoyancy-length (Ozmidov) argument.
 
 Scratch directory: `/tmp/claude-0/s/755704392552/scratchpad/inv_rot_IyPz/` (`lines.md`, `rdt.py`, `main.py`).
+
+
+---
+*Added by the coordinator, 2026-12-23:* point 1 went to a [judge](../judge/v2_identifiability_ratio.md). "Completely free" and "can't see rotation" are **unsound**; a narrower statement is sound with limits and stands in `b1d/what_a_rule_needs.md`.

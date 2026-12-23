@@ -52,6 +52,11 @@ Each can be checked in minutes with the numbers given. Passing them all is not s
 | 15 | **Constant-stress layer:** mixing length above κy at y⁺ 60 to 100 | by 5 to 8% with κ 0.401; the size depends on κ. No damping factor of at most 1 gives it | M (same audit) |
 | 16 | **No low-Reynolds-number fall in plane Couette flow:** mixing length over y⁺ 5 to 15, Re_τ 93 to 260 | none (0.01 to 0.03 longer than the reference); about 0.2 to 0.35 shorter in ln for the channel at Re_τ 109 to 150. A factor of y⁺ and Re_τ, or y/h, used alone is excluded. A stress that falls across the layer, or what comes with it, is needed | M, three groups (same audit). Which part acts is not shown |
 
+**A check on proposals, not a physical condition** ([judge](../judge/v2_identifiability_ratio.md), 2026-12-23; wording by the judge):
+> *Identifiability (X; boundary layer and wake to thin-layer order, wake axis excepted).* Every sheared flow on the calibration list has the mean gradient of plain shear. A term, or a coefficient's departure from its plain-shear value, that vanishes for that gradient is not set by the list. Constants that act in plain shear are constrained by it, and with the form they predict rotation. The list does not test that form away from plain shear.
+
+It doesn't reopen a refused fit or SPEC's second exception. Not new.
+
 ## 3. What plain shear fixes in models linear in the stress
 **Class.** phi = -(g1 eps + g1\* P) b + k [(0.8 - g3\*|b|) S + g4 (bS + Sb - 2/3 tr) + g5 (bW^T + Wb^T)], constants the same in every flow, homogeneous turbulence, production over dissipation P/eps the same in every equilibrium. **Fixed: g3 = 0.8. Assumed: l > 0** (l defined below). S = 1 below.
 
