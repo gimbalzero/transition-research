@@ -36,6 +36,7 @@ frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow
 
 ## Counts for the register (as reported by the growers; first versions)
 - All-round room: 13 forms and 0 wall solves in the first version; 18 forms in all and 22 pipe solves by the second.
+- Body with two feet, first version: 21 forms; 36 wall solves through the row guard, 4 of them stopped after solving and not used.
 - Birthmark (Ravi, 57bcdab on his branch), first version: 10 forms; 12 pipe solves through the row guard, about 200 free-shear and homogeneous model solves.
 - Middleman, first version: 13 forms; about 600 solves of smooth pipe and channel (about 510 inside fits, perhaps 150 more in two stopped fits), all through the row guard; 6 a priori channel evaluations.
 - Lock or tumble, second version: 7 more forms (19 computed in all, 2 on paper), 233 pipe solves. Its blind energies for rotating shear are committed with this card, before any examiner reads those data. First version: about 715 solves of the smooth pipe at three data-pack conditions, all through the row guard.
