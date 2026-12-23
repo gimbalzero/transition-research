@@ -7,7 +7,7 @@
   slope of the stress at the wall: d(r tau)/dr = -G r gives alpha = -G - chi.  Convex, G = 0: -1/a ; pipe, G = 2/a:  -1/a
   deviation from the flat constant-stress wall at equal radius in wall units: convex = 2*Dch - Dpipe  (Dch: channel of half width a+; Dpipe: pipe of radius a+)
 
-3. WIRE LIMIT: a -> 0 with the drag per length fixed, F = a u_tau^2 (tau = F/r).  Nothing may depend on a except an additive constant of U
+3. WIRE LIMIT UNDER ASSUMPTION W (not exact): r tau constant, F = a u_tau^2, and for a << r << outer scale the shear depends on neither a nor the outer scale
   viscous length: nu^2/F; in wall units nu/(a*u_tau) with a the radius (so 1/a+)
   damping variable, for r >> a (distance -> r):  version 1, d sqrt(tau)/nu -> sqrt(F)*sqrt(r)/nu  free of a;   d u_tau/nu -> sqrt(F)*r/(sqrt(a)*nu)  not
   Rao's a u_tau ln(r/a)/nu -> sqrt(F)*sqrt(a)/nu * ln(r/a), not
@@ -25,3 +25,12 @@
   g1 ((1 + 1/rho)/2)^(2s)    -0.287       1.56        1.26   1.07 |  0.85   0.79   0.76   0.67
   g2 1 + s(1/rho - 1)        -0.287       1.67        1.29   1.07 |  0.86   0.81   0.78   0.71
   g3 ((1 + 1/rho^2)/2)^s     -0.287       1.68        1.30   1.07 |  0.87   0.84   0.83   0.82
+
+5. ADDED AFTER THE RULING: a radius factor passes or fails W only together with its stress factor tau_hat^n = (a/r)^n
+  y sqrt(r/a)              with tau_hat^1/2: 1
+  y (1 + y/2a), leading    with tau_hat^1: 1/2
+  r ln(r/a): ln(r/a) (a/r)^n has a finite limit for no n
+  g1 ((1 + 1/rho)/2)^(2s)    longer than version 1 by 3.4% at r/a 2, 13.7% at 4
+  g2 1 + s(1/rho - 1)        longer than version 1 by 4.5% at r/a 2, 16.8% at 4
+  g3 ((1 + 1/rho^2)/2)^s     longer than version 1 by 6.6% at r/a 2, 24.2% at 4
+  version 1's damping argument reaches 25.2 at y+ 43.5 for a+ 22, without pressure gradient
