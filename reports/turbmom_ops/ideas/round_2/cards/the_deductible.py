@@ -5,6 +5,7 @@ R = share of a lot viscosity keeps (mean lot Theta deductibles); v = lot speed /
 Every solve is entered in tools/b1d_row_guard.py first (channel and pipe).  Plate profiles take the stress from the file.
 """
 import sys
+from contextlib import nullcontext
 import numpy as np
 from scipy.integrate import quad
 from scipy.optimize import brentq
@@ -159,6 +160,78 @@ def solve_gathered(guard, kind, Re, keep=keep_exp, n=500, tol=1e-6):
     return y, U, S, v, it, step
 
 
+# F3c, F3d: the same births with a floor (no lot born below H counts), and the lot speed multiplying the lot NUMBER
+def v_floor(kind, Re, y, H):
+    M = np.maximum(y, H)
+    if kind == "ch":
+        return np.clip(1 - M / Re, 0.0, None)
+    if kind == "pipe":
+        e = np.clip(M / Re, 1e-12, 1.0)
+        return np.sqrt(np.clip((1 - 4 * e + 3 * e**2 - 2 * e**2 * np.log(e)) / (1 - np.clip(y / Re, 0, 1 - 1e-9)), 0.0, None))
+    return np.sqrt([plate_mean(Re, q, 1.0, "count") for q in M])
+
+
+def v_floor_quad(kind, Re, yy, H):
+    M = max(yy, H)
+    f = lambda u: 0.0 if M / np.sqrt(u) >= Re else (1 - M / np.sqrt(u) / Re) * ((Re - M / np.sqrt(u)) / (Re - yy) if kind == "pipe" else 1.0)
+    return np.sqrt(quad(f, 0, 1, limit=400, points=[min((M / Re) ** 2, 1.0)])[0])
+
+
+def floor_shear(kind, Re, y, H, keep):
+    COUNT["points"] += y.size
+    return tau_of(kind, Re, y) * keep(theta_of(y) * v_floor(kind, Re, y, H))
+
+
+def floor_forms(guard, ub_data):
+    """F3c: floor H = A (no new constant).  F3d: floor H = 40, assumed.  Both multiply the lot number by v."""
+    def profile(kind, Re, H, keep, n):
+        y = grid(Re, n)
+        y[-1] = Re * (1 - 1e-7)
+        with guard.solve("plane" if kind == "ch" else "pipe", Re_tau=Re) if kind != "bl" else nullcontext() as sv:
+            S = floor_shear(kind, Re, y, H, keep)
+            U = np.concatenate([[0], np.cumsum(0.5 * (S[1:] + S[:-1]) * np.diff(y))])
+            w = 1 - y / Re if kind == "pipe" else np.ones_like(y)
+            ub = np.trapezoid(U * w, y) / np.trapezoid(w, y)
+            if sv is not None:
+                sv.result(Re_tau=Re, Re_b=ub * Re * (2 if kind == "pipe" else 1))
+        COUNT["solves"] += 1
+        return ub, U[-1]
+
+    ys = np.array([5, 10, 15, 20, 30, 40.0])
+
+    def length(kind, Re, H, keep):
+        S = floor_shear(kind, Re, ys, H, keep)
+        return np.sqrt(np.clip(tau_of(kind, Re, ys) - S, 1e-300, None)) / S
+
+    print("\nfloor forms (F3c: H = A; F3d: H = 40 assumed).  l+ shift is -ln(l+/own 5186) at y+ 5 10 15 20 30 40")
+    for name, floor, keep in (("F3c exp H=A", None, keep_exp), ("F3c Pareto H=A", None, keep_pareto), ("F3c Pareto no floor", 0.0, keep_pareto),
+                              ("F3d Pareto H=35", 35.0, keep_pareto), ("F3d Pareto H=40", 40.0, keep_pareto), ("F3d Pareto H=45", 45.0, keep_pareto)):
+        def f(a):
+            A[0] = a
+            return profile("ch", 5186, a if floor is None else floor, keep, 600)[0] - ub_data
+        a = A[0] = brentq(f, 5, 120, xtol=1e-4)
+        H = a if floor is None else floor
+        r = [np.mean(np.log(floor_shear(k, q, BAND, H, keep) / floor_shear("ch", 5186, BAND, H, keep)))
+             for k, q in (("ch", 109), ("ch", 150), ("pipe", 181), ("pipe", 361), ("pipe", 550), ("bl", 252), ("bl", 359))]
+        print(f"{name:20s} A {a:.2f}  rise ch109 {r[0]:+.3f} ch150 {r[1]:+.3f} pipe181 {r[2]:+.3f} 361 {r[3]:+.3f} 550 {r[4]:+.3f} bl252 {r[5]:+.3f} 359 {r[6]:+.3f}")
+        for k, q in (("ch", 109), ("ch", 150), ("pipe", 181)):
+            print(f"   l+ shift {k}{q}: " + " ".join(f"{x:+.3f}" for x in -np.log(length(k, q, H, keep) / length("ch", 5186, H, keep))))
+        if floor == 40.0:
+            print("   S+ 5186 at y+ 5 10 15 20 30 40 60 80 100 150 200: " + " ".join(f"{x:.3f}" for x in floor_shear("ch", 5186, np.array([5, 10, 15, 20, 30, 40, 60, 80, 100, 150, 200.0]), H, keep)))
+            for k, q in (("ch", 5186), ("ch", 109), ("ch", 150), ("pipe", 181), ("pipe", 361), ("pipe", 550), ("pipe", 1000), ("bl", 252), ("bl", 359)):
+                one, two = profile(k, q, H, keep, 600), profile(k, q, H, keep, 2400)
+                i = 1 if k == "bl" else 0
+                print(f"   friction {k}{q}: {one[i]:.3f} {two[i]:.3f}")
+            for k, q in (("ch", 109), ("pipe", 181)):
+                with guard.solve("plane" if k == "ch" else "pipe", Re_tau=q) as sv:
+                    n = 2 if k == "pipe" else 1
+                    g = lambda yy: (1 - yy / q) * float(keep(theta_of(yy) * v_floor_quad(k, q, yy, H)))
+                    ub = quad(lambda yy: g(yy) * (1 - yy / q) ** n, 1e-9, q * (1 - 1e-7), limit=300, points=[H])[0]
+                    sv.result(Re_tau=q, Re_b=ub * q * (2 if k == "pipe" else 1))
+                COUNT["solves"] += 1
+                print(f"   second code friction {k}{q}: {ub:.3f};  v at y+ 25 closed {float(v_floor(k, q, np.array([25.0]), H)[0]):.6f} quad {v_floor_quad(k, q, 25.0, H):.6f}")
+
+
 def rise(kind, Re, vfun, keep):
     return float(np.mean(np.log(shear(kind, Re, BAND, vfun, keep) / shear("ch", 5186, BAND, vfun, keep))))
 
@@ -273,6 +346,7 @@ def main():
     print(f"  surprising number: channel at Re_tau 130, rise F3 {rise('ch', 130, v_count, keep_exp):+.4f}")
     A[0] = fitted["F3b count, Pareto"]
     print(f"  surprising number: channel at Re_tau 130, rise F3b {rise('ch', 130, v_count, keep_pareto):+.4f}")
+    floor_forms(guard, ub_data)
     guard.close()
     print(f"profile solves {COUNT['solves']}, pointwise evaluations {COUNT['points']}")
 
