@@ -20,6 +20,7 @@ from pathlib import Path
 os.environ["OMP_NUM_THREADS"] = sys.argv[sys.argv.index("--workers") + 1] if "--workers" in sys.argv else "4"
 
 import numpy as np  # noqa: E402
+from scipy.stats import ttest_ind  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from turbmom import hst_dns  # noqa: E402
@@ -83,7 +84,7 @@ def main(argv=None):
     used = [r for r in series if S * r["t"] >= a.discard]
     if len(used) >= 8:
         Path(f"{a.ckpt}.means.sealed.json").write_text(json.dumps(means(used), indent=1))
-        for line in public(used, S, sim):
+        for line in public(used, S, sim, a.discard):
             print(line)
     print(f"done: S t {sim.t * S:.3f}, {sim.steps} steps, {len(series)} samples, {sim.remeshes} remeshes; means of b and "
           "of the pressure parts are in the sealed files and are not printed")
@@ -100,7 +101,7 @@ def means(rows):
     return out
 
 
-def public(rows, S, sim):
+def public(rows, S, sim, discard=0.0):
     """what may be read before the sealed files are opened.  Nothing here gives the mean of b or of a pressure part:
     no k, Re_lambda, P/(S k), eps/(S k) or S k/eps (at R = -1 any of the last three, or k with -uv, gives b12; and
     Re_lambda with k_max eta would give k).  Fluctuations are deviations without their means."""
@@ -126,7 +127,22 @@ def public(rows, S, sim):
     out.append(f"  modes without x and y dependence: share of k mean {np.mean([r['line_share'] for r in rows]):.3f} "
                f"(largest {max(r['line_share'] for r in rows):.3f}), share of -uv {share_uv:.3f}")
     out.append(f"  k_max eta {sim.kmax_eta(np.mean([r['eps'] for r in rows])):.2f}")
+    p = drift_p(rows, S, discard)
+    out.append("  drift test in ln k (plan, line 11): not applicable (the record is not the pilot's 300 shear times)" if p is None
+               else f"  drift test in ln k (plan, line 11): p = {p:.3g}  {'pass' if p > 0.01 else 'FAIL'}")
     return out
+
+
+def drift_p(rows, S, discard):
+    """the pilot's drift test (plan section 5, commit 7003e27c): 300 shear times from the discard; five blocks of 30 in
+    each half; a block's value is the mean of ln k; two-sample t test, pooled variance (8 d.o.f.), two-sided.  None for
+    any other record length.  "300" is read to within one shear time at the end (the last step need not land on it)."""
+    t = S * np.array([r["t"] for r in rows]) - discard
+    if t[0] < -1e-9 or t[0] > 1.0 or not 299.0 <= t[-1] <= 301.0:
+        return None
+    lnk = np.log([r["k"] for r in rows])
+    blocks = [lnk[(t >= 30 * i - 1e-9) & (t < 30 * (i + 1) - 1e-9 if i < 9 else t <= 301.0)].mean() for i in range(10)]
+    return float(ttest_ind(blocks[:5], blocks[5:]).pvalue)
 
 
 def decorrelation(x):
