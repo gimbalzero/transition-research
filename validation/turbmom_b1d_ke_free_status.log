@@ -1,6 +1,6 @@
-Launder-Sharma free shear, mixing layer r = 0.3 [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff; src/turbmom/b1d_ke_free.py sha256:f6c96d6aa5ef287b]
+Launder-Sharma free shear, mixing layer r = 0.3 [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff; src/turbmom/b1d_ke_free.py sha256:4e14ab9ceb92ec48]
 status turbulent  S 0.07075746
-residual condition (limit 0.0001, no Jacobian): 18 solves passed the frozen tests, 0 refused, largest accepted 2.0e-08
+residual condition (limit 0.0001, no Jacobian): 18 solves passed the frozen tests, 0 refused, largest accepted 2.0e-08; solves with a non-positive interior node 0
 start 1: status turbulent  S 0.07075746
   ambient levels j, S: 0 0.07073939  1 0.07073916
   domain factor, S: 1 0.07073916  2 0.07073916

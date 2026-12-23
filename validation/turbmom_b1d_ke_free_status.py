@@ -10,9 +10,10 @@ def main():
     print("Launder-Sharma free shear, mixing layer r = 0.3" + tag())
     got = free.two_starts("mixing_r03", "ke", lambda s: 1e-3 * abs(s))
     print(f"status {got['status']}  S {got['value']:.7g}")
-    passed = [v for _, v in ke.RESIDUALS if v <= ke.RES_LIMIT]
+    passed = [v for _, v, bad in ke.RESIDUALS if v <= ke.RES_LIMIT and not bad]
     print(f"residual condition (limit {ke.RES_LIMIT:g}, no Jacobian): {len(ke.RESIDUALS)} solves passed the frozen "
-          f"tests, {len(ke.RESIDUALS) - len(passed)} refused, largest accepted {max(passed):.1e}")
+          f"tests, {len(ke.RESIDUALS) - len(passed)} refused, largest accepted {max(passed):.1e}; "
+          f"solves with a non-positive interior node {sum(bad > 0 for _, _, bad in ke.RESIDUALS)}")
     for start, finer in zip(got["raw"], got["finer_grids"]):
         print(f"start {start['start']:g}: status {start['status']}  S {start['value']:.7g}")
         print("  ambient levels j, S: " + "  ".join(f"{j} {s:.7g}" for j, s in start["ambient_sequence"]))

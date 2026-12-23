@@ -46,16 +46,37 @@ solutions for them are inherited (`claude/b1d-solver-free`).
 - Also copied unchanged from 6b64fb3e: `b1d_second_free.py`, `tools/b1d_free_tag.py` and the solver's own verification
   scripts and logs (`validation/turbmom_b1d_solver_free_*`); the frozen adapter's test reads them once the solver is in
   the checkout.
-- Accepted solve: the frozen solver's tests (step, and residual scaled with its Jacobian, below 1e-8) and, new, the
+- Accepted solve: positivity (below), the frozen solver's tests (step, and residual scaled with its Jacobian, below 1e-8) and, new, the
   residual condition of the wall code with no Jacobian: each equation at each node over the sum of its own terms'
   sizes, limit 1e-4. A record carries it in `scaled_residual`.
 - Manufactured solutions, plane and round jet, plane and round wake, mixing: all pass at order 2
   (`validation/turbmom_b1d_ke_free_mms.log`).
 - Off-row status, mixing r = 0.3: turbulent from both starts, S 0.0707575; residual condition: 18 solves, none refused,
   largest 2.0e-8 (`validation/turbmom_b1d_ke_free_status.log`).
-- **What is not checked.** No jet or wake is solved off the rows: every defined jet and wake is a frozen case. For them
-  the new residual condition was checked only for completeness of its terms (`tests/test_b1d_ke_free.py`), and there is
-  no second code. A genuine solution refused by it would show as a failed solve, not as a wrong value.
+- **Jets and wake, with an altered model.** Every defined jet and wake is a frozen case, so they were run once with
+  `C_mu = 0.072` and `C2 = 2.30` in place of 0.09 and 1.92 (`validation/turbmom_b1d_ke_free_altered.json`, committed
+  before the first solve, not tuned). **This is not Launder-Sharma and no result.** Through the runner and the reader:
+  plane jet, round jet and plane wake are turbulent from both starts, the two starts agree to 1e-14, the grid steps fall
+  by about four per doubling (400 to 3200), no solve is refused, the largest accepted residual is 2.0e-11 and no node is
+  non-positive (`turbmom_b1d_ke_free_altered.log`). The published model on these three flows has not been solved.
+- **What is not checked.** There is no second code for the jets or the wake.
+
+## Valid states only (SPEC section 11, 2026-12-23)
+
+Every full solve a record rests on goes through `KELayer.newton`. It is accepted only if `k > 1e-300` and `eps > 1e-300`
+at every interior node (the count is taken on the unknowns themselves; boundary values are prescribed and positive) and
+its residual passes. The record stores `non_positive_nodes` (of accepted solves, 0 by construction) and
+`solves_with_non_positive_nodes` (refused for it).
+
+| Update path | Where `k` or `eps` is limited | Why an accepted state holds it |
+|---|---|---|
+| frozen Newton | each update kept within 0.2 and 5 times the old value (plus 0.2 of the maximum) | a limit on the step, not on the state: acceptance needs the full unlimited Newton step below 100 tol and the residual at every node |
+| frozen time march | a floor of half the edge value, **a clip** | a path only: the march never returns an accepted solve except through Newton |
+| `residual()`, `eddy()` | `max(k, 1e-300)`, `max(eps, 1e-300)` | cannot act on an accepted state (the count above), so the residual is that of the actual unknowns |
+| carry-over between grids and domains | linear interpolation | a path only |
+
+The second code does clip: its free-stream floors (below) act on the coefficients at 235 quadrature points of the
+accepted mixing layer. No value of a record comes from it; the two-code comparison rests on that clipped code.
 
 **The second code's floors** (the model page states none): `k >= 0.5 k_e`, `eps >= 0.5 eps_e` and
 `eps >= 0.3 k eps_e/k_e` in the coefficients, active at 235 quadrature points at the accepted solution. It cannot do
@@ -71,5 +92,17 @@ then `python tools/b1d_ke_rows.py start --free --out DIR --run-rows --jobs 4`. R
 (`tests/test_b1d_ke_rows.py`). One record per row, each sealed by its hash in the run list `ke_runs.jsonl`. A part that
 is stopped is solved again from its start. Permission file removed at the end.
 
-The reader `tools/b1d_ke_answers.py` handles wall records only: the step from free-shear records to the scorer's answers
-is not written yet. It is needed before these rows are opened, not before they are run.
+**Resume.** A part is one row and writes its record only at its end. Written parts are kept and skipped; a part stopped by
+a restart is solved again from its start (no saved intermediate solves): calling `start` again does both.
+
+## Reader
+
+`python tools/b1d_ke_answers.py DIR --free --answers A --page P` (records of free shear only; `--trial` for r = 0.3,
+`--altered` for the altered flows). Each start's status must be the scorer's own reading of its numbers, as the frozen
+adapter requires. The mixing layer carries the two codes' difference on r = 0.3 (0.008 %); jets and wake are single-code.
+Tested on r = 0.3, on the altered flows and on invented records for the five rows.
+
+**A consequence to settle before opening.** SPEC section 8 counts a row only if some column of the same answers document
+that passed checks 1 and 2 has an agreeing second code on that flow. Scored alone, this column's jets and wake therefore
+read "not run" (seen on invented records). They count in one document with the reference columns, which hold a second code
+for those flows, or after a second k-epsilon code for jets and wake.
