@@ -1,0 +1,29 @@
+sa_rc_000: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_001: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_002: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_003: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_004: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_005: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_006: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_007: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_008: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_009: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_010: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_011: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_012: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_013: identical yes  solves looked at 10 of 10  bad nodes 0
+sa_rc_014: identical yes  solves looked at 6 of 6  bad nodes 0
+sa_rc_015: identical yes  solves looked at 6 of 6  bad nodes 0
+sst_vrc_000: no accepted or check solve: none to check
+sst_vrc_001: no accepted or check solve: none to check
+sst_vrc_002: no accepted or check solve: none to check
+sst_vrc_003: no accepted or check solve: none to check
+sst_vrc_004: no accepted or check solve: none to check
+sst_vrc_005: no accepted or check solve: none to check
+sst_vrc_006: identical yes  solves looked at 6 of 6  bad nodes 0
+sst_vrc_007: identical yes  solves looked at 6 of 6  bad nodes 0
+sst_vrc_009: identical yes  solves looked at 6 of 6  bad nodes 0
+sst_vrc_011: identical yes  solves looked at 6 of 6  bad nodes 0
+sst_vrc_012: identical yes  solves looked at 6 of 6  bad nodes 0
+sst_vrc_014: identical yes  solves looked at 6 of 6  bad nodes 0
+sst_vrc_015: identical yes  solves looked at 6 of 6  bad nodes 0
