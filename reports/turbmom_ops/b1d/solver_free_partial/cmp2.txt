@@ -1,2 +1,5 @@
 roundwake:7: identical
 spec:round_wake|kw: identical
+roundwake:6: different, 1 lines, largest relative difference 1.0e+00
+roundwake:6 status, this run:  kw  m = 0.75 first  unconverged (no grid up to 25600 passes its check solves; last: level 0 did not converge)
+roundwake:6 status, committed: kw  m = 0.75 first  unconverged (level 0 did not converge)
