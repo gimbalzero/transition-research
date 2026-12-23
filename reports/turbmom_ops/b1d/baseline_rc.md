@@ -280,3 +280,17 @@ was committed before the run; the control was corrected to two walls before the 
 only afterwards.
 
 **Free-shear rows (F7).** Identical to the parent model by derivation: [baseline_rc_free.md](baseline_rc_free.md).
+
+## 12. The check for false coarse-grid states, over every row (frozen before it reads a record)
+
+A converged state with a small residual can still be a false coarse-grid state (found for a stress model, judge
+`b1d_rsm_failing_parts.md`, question 3). `tools/b1d_rc_holes.py` (tested on invented records,
+`tests/test_b1d_rc_holes.py`; after `tools/b1d_rsm_holes.py` of 55bb7aab) asks per row, yes or no, without values:
+
+- **(a)** both starts have an accepted pair, and their values agree within the step-2 limit;
+- **(b)** neither start carries "finer grid moved more than the limit" or "finer grid failed", with grids up to 3200.
+
+**(a) and (b) yes:** the row stands. **(a) no:** SPEC's status applies and the row is named "possibly a coarse-grid
+state", never "the model has two solutions". **(a) yes, (b) no:** to the judge. A part whose sign replay is not identical,
+not complete or has a bad node also goes to the judge. An accepted pair ending at 3200 or finer is said to be one that no
+finer grid tests. The check cannot exclude a false state shared by both starts on every grid to 3200.
