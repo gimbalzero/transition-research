@@ -145,7 +145,7 @@ the joined model takes P1's number.
 
 ## 4c. A rival for condition 14 (paper, added after 08e789b; no line above is changed)
 
-**Luchini 2017** (arXiv:1612.07361, through the coordinator; neither the paper nor the prior-art report read by me): u⁺ = ln(y⁺)/κ + A₁ g y⁺/Re_τ + B with κ 0.392, A₁ = 1 and g = 2 in a pipe, 1 in a channel, 0 in Couette flow. It
+**Luchini 2017** (arXiv:1612.07361, through the coordinator and the prior-art report, which had it from a summary; the paper itself not read by me): u⁺ = ln(y⁺)/κ + A₁ g y⁺/Re_τ + B with κ 0.392, A₁ = 1 and g = 2 in a pipe, 1 in a channel, 0 in Couette flow. It
 names the pressure gradient and no scale equation. Algebra: [script](../../../validation/turbmom_v2_p2_rival.py), `.log` beside it.
 
 - **The rearrangement holds:** l_pipe/l_channel − 1 = −κ y/R = −0.39 y/R to first order. Over y⁺ 5 to 40 at Re_τ 181 it gives −4.4%, the ring law −6.2%, measured −4 to −8%.
@@ -170,7 +170,23 @@ names the pressure gradient and no scale equation. Algebra: [script](../../../va
 | **Sliding Couette flow between cylinders** (p = 0, stress falls as 1/r) | the plain log law | the mean shear changes by (K − 1) σ y | **yes, unless K is near 1** |
 | Annulus walls | p = σ + c with other shares at each wall | the same two shares, other numbers | yes in principle. The annuli on the list are rows, so not here |
 
-I had withdrawn the sliding-cylinder flow as a test of slope against geometry. For these two theories it is a good one. No data were looked for.
+I had withdrawn the sliding-cylinder flow as a test of slope against geometry. For these two theories it is a good one.
+
+**Is there a simulation of it? No usable open set found** (2026-12-23, six web searches; papers checked for set-up only by reading agents told to return no result; no data opened).
+
+| Source | Set-up | Access | Usable? |
+|---|---|---|---|
+| Kunii, Ishida, Duguet & Tsukahara 2019, JFM 879, 579 ([arXiv:1904.09160](https://arxiv.org/abs/1904.09160)) | radius ratio 0.1, 0.5, 0.8; wall speed × gap/ν 1050 to 3000. Fully turbulent only at 3000 | plots only, no table, no data link; arXiv licence for reading | **no:** half-gap Re_τ is about 50 there (my estimate from plane Couette flow, from memory), so there is no log layer |
+| Takeda, Duguet & Tsukahara 2020, Entropy 22, 988 | radius ratio 0.1 to 0.3, at the edge of turbulence | CC BY; no mean velocity, no friction | no |
+| Ricco 2026, JFM 1042, R2 ([arXiv:2607.22171](https://arxiv.org/abs/2607.22171)) | uses Kunii's data, given to him by the authors | CC BY; stress and an integrand, no mean velocity | no |
+| Shands, Alfredsson & Lindgren 1980, Phys. Fluids 23, 2144 | experiment, radius ratio below 0.03, laminar to fully turbulent | not open; not read. Said to give mainly friction | wanted; may help, see below |
+| Komminaho 2000, thesis, KTH | searched for the terms: a cylindrical code, no sliding wall found | open | no |
+
+- **So no separating line is written:** there is nothing it could be read on.
+- *What a set would need.* At the inner wall Luchini gives κ y S = 1 and the frame 1 + (K − 1) y/r_i, first order. With y⁺ from 40 and y/r_i below about 0.1 that takes r_i⁺ of 400 or more, and a half gap of several times that, so a half-gap Re_τ of about 1000. If K stays near 3 the
+  difference is 10% of the shear at y/r_i 0.05, easy to see; if K comes out near 1 there is nothing to see. K has to be read from the fitted model at high Re_τ before any such line is written.
+- Kunii's group shares data on request. Asking is contact outside, which only the owner can allow, and at their Re_τ it wouldn't help.
+- A boundary layer without pressure gradient along a cylinder has the same slope and curvature at the wall. Published ones exist (Jordan; Kumar & Mahesh; Woods & Bull). They grow along the stream, so they are not 1-D, and were not checked further.
 
 **For the lines:** they stay. A pass of 14a and 14b would show that the frame gives the right size, not that its reason is the right one.
 
