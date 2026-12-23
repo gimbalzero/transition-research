@@ -70,7 +70,7 @@ Re_λ of each state is printed: it may differ between the rates, and that could 
 - *Drift test at R = -1:* ln k in the two halves, five blocks of 30 shear times each, two-sample t test, p > 0.01.
 
 **Length:** for each state (time per independent sample, at least 20) × (1.25 × fluctuation/target)², the largest over the numbers; targets 0.006, 0.005, 0.003 for b_11, b_22, b_12; 0.005 S k per pressure number, 0.007 for φ_11 - φ_22. All runs take the largest of these, **and at least 3000.** Above 4000: not run.
-*Raised from 1500 now,* because all rules together need it (section 6). The reason is power, not the low cost. The pilots can only lengthen it. **This minimum awaits the coordinator's confirmation.**
+*Raised from 1500 now,* because all rules together need it (section 6). The reason is power, not the low cost. The pilots can only lengthen it. **Decided by the coordinator, 2026-12-23: minimum 3000, cap 4000,** for the power with all rules together, on made-up data and before any pilot; the judge checks it.
 
 **Cost.** In shear times of a small run: 4.6 × (length + 100) + 800, with A2 and both coarse runs in it: **15 000 at 3000, 19 500 at 4000.** Ten machine-days then allow 58 or 44 for steps per shear time × seconds per step. From the code session's measured speeds (55f7811e; my grids interpolated, about 0.6 machine-hours per 100 shear times for A1): **about 2.1 days at 1500, 3.8 at 3000, 5.0 at 4000,** everything included. The pilots measure it.
 
