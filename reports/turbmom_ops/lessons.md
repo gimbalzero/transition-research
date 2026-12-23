@@ -89,3 +89,5 @@ comparison case per flow had passed; the judge's sweep against the second code f
   each time the running solve was lost. Until the solve is written: keep working, or wait in the foreground in pieces under 10 minutes.
 - **Plan every family of rows for every yardstick at the start (2026-12-23).** The free-shear rows of three yardsticks were left out of their launches and
   nobody was assigned to them until the owner asked. The launch page lists all families, each with a run, a reason, or a named next step.
+- **Test that a state is valid before testing that it is converged (2026-12-23).** A clipped unknown can hide an impossible value: k-omega states with a
+  non-positive omega variable at 2 to 3 nodes had tiny corrections and a tiny clipped residual. Check signs on the unclipped unknowns first.
