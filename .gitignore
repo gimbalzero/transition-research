@@ -37,3 +37,7 @@ validation/turbmom_d81_k2d.ckpt/
 
 # Rights reserved by the source: rebuild with make_data.py, never commit (README there)
 /data/rotating_channel_budgets_kasagi/*.csv
+
+# hooks (.claude/hooks/README.md): this session's clearance and the switch that turns the hooks off
+.claude/clearance.local.json
+.claude/hooks.off

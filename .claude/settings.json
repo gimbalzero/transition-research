@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.py\"; [ -f \"$h\" ] || exit 0; python3 -I \"$h\" || exit 1",
+            "timeout": 200
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep|Glob|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/hooks/closed_files.py\"; [ -f \"$h\" ] || exit 0; python3 -I \"$h\" || exit 1",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\"$CLAUDE_PROJECT_DIR/.claude/hooks/before_push.py\"; [ -f \"$h\" ] || exit 0; python3 -I \"$h\" || exit 1",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "note": "Files a session opens only when it is cleared for the group. Paths are relative to the repository root; a trailing / closes the whole directory; * matches within one name. Guide: .claude/hooks/README.md",
+  "ask": "your lead or the coordinator (reports/turbmom_ops/roster.md)",
+  "groups": {
+    "final-check": {
+      "reason": "the two injection/suction rows are the last check of a finished rule and must stay unseen until then",
+      "paths": ["data/channel_injection_suction/"]
+    },
+    "stationary-shear": {
+      "reason": "kept unseen so that it can test a law; allowed only for the declared check of our simulation code",
+      "paths": ["data/homogeneous_shear_stationary/"]
+    },
+    "sealed": {
+      "reason": "results or targets sealed before they were read; opened once, by the coordinator",
+      "paths": ["reports/turbmom_ops/vault/", "reports/turbmom_ops/b1d/run4/sealed/", "reports/turbmom_ops/b1d/run3/held_blind.json", "SEALED/"]
+    },
+    "scores": {
+      "reason": "scores and what they suggest about single rows: whoever builds or tests a law may not steer by them",
+      "paths": ["reports/turbmom_ops/b1d/run*/", "reports/turbmom_ops/b1d/*_run/", "reports/turbmom_ops/b1d/*_run[0-9]*/", "reports/turbmom_ops/b1d/rsm_column/",
+                "reports/turbmom_ops/b1d/rsm_walls_add/", "reports/turbmom_ops/b1d/rc_table_README.md", "reports/turbmom_ops/b1d/*score*",
+                "reports/turbmom_ops/b1d/distance.md"]
+    }
+  }
+}
