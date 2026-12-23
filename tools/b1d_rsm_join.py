@@ -247,6 +247,62 @@ def run_lists(dirs):
     return out
 
 
+CHECK_SETS = dict(six="run1", other="run2", walls="walls", add="added", layers="layers")
+SPEC_STATUS = "SPEC status applies (possibly a coarse-grid state)"
+STANDS = "stands"
+FAILED_READINGS = (
+    "Failed node-residual readings, all listed, none solved again (baseline_rsm.md sections 22 and 23). By the reading "
+    "as ruled: run 1 part 029 (rotating pipe, a check solve), per-wall part 008 (Couette-Poiseuille CP3, a solve in the "
+    "accepted grids), sink part 007 (K 1.5e-6) and part 008 (K 2.5e-6), each a solve in the accepted grids. Their rows "
+    "stand by the check for false coarse-grid states: both starts have an accepted pair and agree, neither carries a "
+    "finer-grid label, no failure is on the finest grid and |R| is at most 1e-9 of the column.",
+    "Above the line by the first reading only (run 1 part 013, per-wall parts 001 and 004): they pass the reading as "
+    "ruled after the numbers had been seen (symmetry-zero components, section 22).",
+    "The check cannot exclude a false state shared by both starts on every grid to 3200.",
+)
+
+
+def check_notes(check, replay, source, scored):
+    """the statements the check for false coarse-grid states and the replay put on the page, for the record that counts
+    for each scored row. `check`: the lines of b1d_rsm_holes.py; `replay`: the lines of the replay list; `source`:
+    {row_id: run of CHECK_SETS whose record counts}. -> (front lines, {row_id: [lines]})."""
+    got = {}
+    for line in check:
+        head = line.split(" | ")
+        words = head[0].split()
+        if len(head) > 2 and len(words) == 3:
+            got[(words[0], words[2])] = (int(words[1]), head[3].endswith("yes"), head[-1])
+    done = {(x["runner"], x["part"]) for x in replay}
+    runner = dict(run1="b1d_rsm_rows", run2="b1d_rsm_other", walls="b1d_rsm_walls", added="b1d_rsm_walls_add",
+                  layers="b1d_rsm_layers")
+    missing = sorted(r for r in scored if r in source and (source[r], r) not in got)
+    if missing:
+        raise A.Refused(f"rows without a line of the check: {', '.join(missing)}")
+    counted = {r: got[(source[r], r)] for r in scored if r in source}
+    pending = sorted(r for r, (part, _, _) in counted.items() if (runner[source[r]], part) not in done)
+    spec = sorted(r for r, (_, _, cat) in counted.items() if cat == SPEC_STATUS)
+    judge = sorted(r for r, (_, _, cat) in counted.items() if cat not in (SPEC_STATUS, STANDS))
+    if judge:
+        raise A.Refused(f"rows waiting for the judge: {', '.join(judge)}")
+    fine = sorted(r for r, (_, to, _) in counted.items() if to)
+    front = (
+        f"Check for false coarse-grid states, in scored rows ({len(scored)}): {len(counted) - len(spec)} stand, "
+        f"{len(spec)} have SPEC's own status and are possibly a coarse-grid state, {len(scored) - len(counted)} have no "
+        "record (cannot run or not answered). The record that counts: the per-wall run for the two-wall cases, the added "
+        "run where it solved the row again, else run 1, run 2 or the sink and supersonic run.",
+        "Possibly a coarse-grid state: " + (", ".join(spec) or "none") + ".",
+        "Node-by-node replay pending: " + (", ".join(pending) or "none") + ".",
+        "An accepted pair already ending at 3200 cells or finer, which no finer grid tests: " + (", ".join(fine) or "none")
+        + ".",
+    ) + FAILED_READINGS
+    per_row = {}
+    for r in spec:
+        per_row.setdefault(r, []).append("- possibly a coarse-grid state (SPEC's own status applies)")
+    for r in pending:
+        per_row.setdefault(r, []).append("- node-by-node replay pending")
+    return front, per_row
+
+
 def page(front, per_row, lists):
     lines = ["# B1D: the SSG/LRR-omega column", ""] + [f"{x}" + "\n" for x in front]
     lines += ["## Runs: faults and repeats", ""] + lists + ["", "## Notes by row", ""]
@@ -275,6 +331,8 @@ def main(argv=None):
     ap.add_argument("--answers", required=True)
     ap.add_argument("--notes", required=True)
     ap.add_argument("--document")
+    ap.add_argument("--check", help="the output of tools/b1d_rsm_holes.py")
+    ap.add_argument("--replay", help="the replay list (rsm_residual_replay.jsonl), with --check")
     ap.add_argument("--trial", action="store_true")
     args = ap.parse_args(argv)
     if args.document and args.trial:
@@ -317,6 +375,21 @@ def main(argv=None):
             column = next(iter(doc["columns"]))
             doc["answers"] += cannot_run(rows, column, docs["six"]["answers"][0]["provenance"]["commit"])
         head = front("layers" in docs, "add" in docs)
+        if args.check:
+            source = {}
+            for name in ("six", "other"):
+                source.update({a["row_id"]: CHECK_SETS[name] for a in docs[name]["answers"]})
+            source.update({r: "walls" for r in {a["row_id"] for a in docs["walls"]["answers"]} | unanswered})
+            if "add" in docs:
+                source.update({r: "added" for r in {a["row_id"] for a in docs["add"]["answers"]} | held})
+            if "layers" in docs:
+                source.update({a["row_id"]: "layers" for a in docs["layers"]["answers"]})
+            scored = wall_rows(rows) + (layer_rows(rows) if "layers" in docs else [])
+            replay = [json.loads(x) for x in Path(args.replay).read_text(encoding="utf-8").splitlines() if x.strip()]
+            more, lines = check_notes(Path(args.check).read_text(encoding="utf-8").splitlines(), replay, source, scored)
+            head = head + more
+            for r, block in lines.items():
+                per_row[r] = block + per_row.get(r, [])
         if not args.trial:
             head = (count_line(doc, rows, "Second edition", "layers" in docs),
                     count_line(doc, first_edition(), "First edition", "layers" in docs)) + head

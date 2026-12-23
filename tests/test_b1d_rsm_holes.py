@@ -3,6 +3,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import b1d_rsm_holes as H  # noqa: E402
 
@@ -71,3 +73,18 @@ def test_the_output_holds_no_number_of_a_record(tmp_path, capsys):
     assert H.main(["--set", f"run1={path}"]) == 0
     said = capsys.readouterr().out
     assert "123." not in said and "| a yes | b yes |" in said and "rows for the judge: none" in said
+
+
+def test_the_join_puts_the_check_on_the_page():
+    import b1d_rsm_join as J
+
+    def line(run, part, rid, cat, to="no"):
+        return f"{run} {part:03d} {rid} | a yes | b yes | pair to 3200 {to} | part fails reading no | {cat}"
+
+    check = [line("run1", 1, "x.a", J.SPEC_STATUS), line("walls", 1, "x.a", J.STANDS), line("run1", 2, "x.b", J.STANDS, "yes")]
+    replay = [dict(runner="b1d_rsm_walls", part=1)]
+    front, per_row = J.check_notes(check, replay, {"x.a": "walls", "x.b": "run1"}, ["x.a", "x.b", "x.rough"])
+    assert "2 stand, 0 have" in front[0] and "1 have no record" in front[0]
+    assert front[2].endswith("x.b.") and front[3].endswith("x.b.") and per_row == {"x.b": ["- node-by-node replay pending"]}
+    with pytest.raises(J.A.Refused):
+        J.check_notes(check[:1], replay, {"x.b": "run1"}, ["x.b"])
