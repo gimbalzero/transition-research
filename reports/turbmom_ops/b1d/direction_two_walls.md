@@ -56,6 +56,19 @@ No candidate, nothing fitted, no row solved. "Version 1" is unchanged throughout
 
 **What would earn the first look:** a form for E4 that holds channel, pipe, Couette flow and Wang's annuli with one set. *If it then passes the wide annuli,* the low-Reynolds-number wall layer was the fault and we go on to the compressible rows. *If it fails there,* unequal walls matter after all and E1 comes back.
 
+## The target for E4, restated (after Rosa's remark; read after the fact, no line)
+The momentum balance is exact: −⟨uv⟩⁺ = (total stress)⁺ − S⁺. So part of the fall of the length follows from the falling stress even if the shear S⁺ at fixed y⁺ never changed
+([script](screens/low_re_fall_split.py), [output](screens/low_re_fall_split_output.txt); means over y⁺ 10 to 40, in ln).
+
+| | fall of the length | of it: exact, with S⁺ unchanged | what S⁺ really does | what S⁺ would do if the length kept its high-Re value |
+|---|---|---|---|---|
+| channel, Re_τ 186 against 2004 | 0.146 | 0.079 | **rises** by 0.053 | falls by 0.068 |
+| pipe, 181 against 1000 | 0.215 | 0.075 | **rises** by 0.110 | falls by 0.063 |
+
+- **The exact part is about the same in channel and pipe. What differs is the rise of S⁺.** So the thing to explain is why the shear near the wall rises while the stress falls, and about twice as much in the pipe.
+- *Idea, mine, so not for me to rule on:* the pressure gradient in wall units changes by 0.0049 (channel) and 0.0090 (pipe) in these pairs, a ratio of 1.9, against 2.1 for the rise of S⁺. It is zero in Couette flow and the flat plate.
+  Two points and different high-Re references can't show it. The earlier finding that the pressure gradient alone overshoots was about the length, exact part included. Kays's A⁺(p⁺) is a published relative and was too strong on the length.
+
 ## Added the same day: can the wall-normal share explain it? (Rosa's idea, tested by me)
 *Idea:* keep production and frame terms exact, balance them locally against one simple redistribution law, and let the wall-normal stress set the momentum transport.
 - **Unequal walls: not by itself.** In plane shear such a balance fixes the anisotropy by production over dissipation alone. Where the two balance, that is one number, whichever wall is near and whatever its stress.
@@ -72,6 +85,6 @@ No candidate, nothing fitted, no row solved. "Version 1" is unchanged throughout
 A plain channel at Re_b near 2500 on which version 1 is right while it misses the wide annulus of the same source; or annulus profiles showing the needed length off mainly away from the walls.
 
 ## Counted, seen, not checked
-- **Count: 10.** Five for version 1 as control (plain channel at three Reynolds numbers, frictionless-wall gap at two), five for the share (data only: k²/ε and v'²k/ε in the channel, v'²/S in channel and pipe, the floored k/ε in the channel). All solves through the row guard, none near a row.
+- **Count: 12.** Two for "S⁺ unchanged" (channel, pipe). Five for version 1 as control (plain channel at three Reynolds numbers, frictionless-wall gap at two), five for the share (data only: k²/ε and v'²k/ε in the channel, v'²/S in channel and pipe, the floored k/ε in the channel). All solves through the row guard, none near a row.
 - **Seen:** Results 25, 32, 40, 43, 50, 87, 89, 92, 93 and their logs, which print version 1's errors on the annulus and Couette-Poiseuille rows. So this page is not blind. Its reasons come from parts A to C and the pages cited, not from those errors.
 - **Not checked:** why four rows have no answer; annulus profiles (none held); Iwamoto's friction was recovered through version 1 from a committed percentage, not read at source; a full prior-art search.
