@@ -11,7 +11,24 @@ Screen-grade, nothing blind. Script: `lent_from_above_v2.py` (all channel and pi
 4. **The control says the channel effect is the idea's:** without the lent share the same law gives *negative* rises (-0.125 at 109).
 5. **Borrowed:** from Astrid, one factor paid over the band y+ 10 to 40.
 
-## The law handed in (F15, "tensb")
+## Added after Bea's answers: F16, and it is now the law handed in
+Bea's archive has a screened Poisson equation for a velocity scale (on paper there, source |stress|, width in wall units). I ran that shape with my loudness: **Phi - L^2 Phi'' = kappa d P / u_s**, L fixed in wall units, no flux at the wall (a hard wall's mirror), share Phi/Phi0, l = l0 Phi/Phi0. It borrows the fixed width from that relative and drops my width proportional to height.
+
+| L (A) | channel 109 / 150 | pipe 181 / 361 / 550 / 1000 | plate 252 / 359 | speed error, all free cases |
+|---|---|---|---|---|
+| **25 (23.9)** | +0.159 / +0.105 | +0.083 / +0.037 / +0.022 / +0.010 | +0.022 / +0.010 | -5.0 to +1.2% |
+| 15 (23.9) | +0.117 / +0.078 | +0.062 / +0.028 / +0.017 / +0.008 | +0.013 / +0.006 | -5.1 to -0.1% |
+| 40 (23.9) | +0.221 / +0.153 | +0.123 / +0.053 / +0.032 / +0.015 | +0.041 / +0.019 | -4.7 to +3.5% |
+| simulated | +0.150 / +0.078 | +0.119 / +0.033 / +0.016 / +0.004 | -0.005 / -0.016 | |
+
+-ln(l/l_5186) at y+ 5, 7, 10, 15, 20, 30, 40, L = 25: channel 109 0.32 0.31 0.31 0.31 0.32 0.37 0.44 (simulated 0.34 0.33 0.33 0.34 0.34 0.33 0.36); pipe 181 0.18 0.17 0.17 0.17 0.17 0.19 0.23 (simulated 0.26 0.25 0.25 0.25 0.24 0.22 0.23).
+
+- **Evenness without imposing it:** sources a distance below L are all heard alike, so the share is nearly flat there. This answers question 2 in part: the common place is a **width fixed in wall units**, not a loud height.
+- **Price:** L = 25 is a second number, **chosen after sight** (15 to 40 moves the channel rise from 0.12 to 0.22). Nothing in sound or images gives it; near the wall a viscous length is the only one there is. A = 23.9 is the one fitted constant; kappa, the power 1 and production as loudness are as before.
+- **It moves away from the seed:** the reach no longer grows with height, and with no wall stress L in wall units has to come from the column's largest stress. The pipe is still heard as a flat wall (no ring term computed here), so it is still short at 181, and the plate rises by 0.02 where nothing happens.
+- F15 stays as the form with no fixed width. E1 to E3 were not run on F16.
+
+## The law handed in before Bea's answers (F15, "tensb")
 Wall units of u_s. d = distance from the wall, P = -uv S.
 
 1. Loudness Q = kappa d P / u_s (no area weight).
@@ -132,6 +149,7 @@ E2 as a simulation: channel at h+ = 140 driven only within h/2 of the wall gives
 Round 1: about 270 (about 22 forms on up to 9 conditions, plus about 70 kernel evaluations). Round 2: about 150 (12 forms on 8 conditions, the by-height tables, controls). **About 420 in all**, an estimate from the runs, not a logged count.
 
 ## What would kill each form, and the core
+- **F16:** simulations in which the near-wall shortening at low Re grows from y+ 5 to 40 by more than the run scatter for a reason other than its width; or a plate at low Re with no rise where F16 gives +0.02 beyond the scatter (it is close to this already); or a derivation that no fixed wall-unit width near 25 can exist.
 - **F15:** E2 simulated with a rise below 0.05; or the near-wall layer unchanged when the loudness above y+40 is damped; or a proof that the pipe's shortening at equal stress has no part that depends on Re_tau alone.
 - **F9, F6 (share height by height):** the unevenness already counts against them (spread 0.53 against 0.03 at channel 109).
 - **The pipe:** already against every form with honest geometry (+0.05 or 0.00 against +0.12).
@@ -147,9 +165,10 @@ Round 1: about 270 (about 22 forms on up to 9 conditions, plus about 70 kernel e
 | F14 "circ", "bandc" | image problem in a circle | pipe rise 0 |
 | F4i "intlot" | share on viscosity, smallest lot | a dial: H 25, 40, 60 gives +0.07, +0.21, +0.50 |
 | tens | F9 with the ring field equation | pipe half |
-| **F15 "tensb"** | tens with the band factor | **handed in** |
+| F15 "tensb" | tens with the band factor | handed in first |
+| **F16** | screened equation, fixed width (from the archive's relative) | **handed in** |
 
-29 forms in all.
+30 forms in all.
 
 ## QUESTIONS FOR THE LIBRARIAN, and to colleagues
 1. Has a pipe-against-channel difference at equal stress been traced to any one term of a simulation's budgets near 181 (pressure-strain, wall echo)?
@@ -157,4 +176,4 @@ Round 1: about 270 (about 22 forms on up to 9 conditions, plus about 70 kernel e
 3. To Astrid: my band factor and yours differ only in where the number comes from. Does your ration give a different factor on E2?
 
 ## Files read, solves, slips
-Read in addition: second_round.md, the new packet lines and table, starter.py, parts of the_book.md, power_ration.md and the_deductible.md, and a text search of the librarian pages (a few lines on ring geometry seen). No closed file. Solves this round: about 350 profiles through the starter (115 in the committed script's run) and about 25 plate profiles outside it (the starter has no plate; same closure on the file's stress). No row-guard stop this round.
+Read in addition: second_round.md, the new packet lines and table, starter.py, parts of the_book.md, power_ration.md and the_deductible.md, and a text search of the librarian pages (a few lines on ring geometry seen). No closed file. Solves this round: about 470 profiles through the starter (about 175 in one run of the committed script) and about 25 plate profiles outside it (the starter has no plate; same closure on the file's stress). No row-guard stop this round.

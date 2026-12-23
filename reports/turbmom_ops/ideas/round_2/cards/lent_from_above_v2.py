@@ -3,13 +3,15 @@
     python reports/turbmom_ops/ideas/round_2/cards/lent_from_above_v2.py
 
 Every channel and pipe profile is solved through round_2/starter.py.  Channel 109 and 150 need the THTLAB files in data/sources/kasagi/
-(ignored by git) and are skipped without them; only ratios are printed.  "tensb" is the law handed in.
+(ignored by git) and are skipped without them; only ratios are printed.  "F16" (screened equation with a fixed width) is the law handed in.
 """
 import re
 import sys
 from pathlib import Path
 
 import numpy as np
+import scipy.sparse as sp
+import scipy.sparse.linalg as sl
 
 ROOT = str(Path(__file__).resolve().parents[5])
 sys.path.insert(0, ROOT + "/reports/turbmom_ops/ideas/round_2")
@@ -198,5 +200,79 @@ def main():
         print("forced", form, " ".join(res))
 
 
+def screened(L, A, geom):
+    """F16: Phi - L^2 Phi'' = production loudness, L fixed in wall units, no flux at the wall; length = l0 Phi/Phi0"""
+    def shear(yo, tauo, h):
+        edge = h * 1.6 if geom == "free" else yo[-1]
+        y = np.linspace(0, max(3000.0, 2 * edge + 20 * L), 12001)
+        n, c = len(y), (L / y[1]) ** 2
+        tau = np.where(y <= edge, np.interp(y, yo, tauo, right=0), 0)
+        l0 = KAP * y * -np.expm1(-y / A)
+
+        def split(length, t):
+            return 2 * t / (1 + np.sqrt(1 + 4 * length**2 * np.abs(t)))
+
+        m = sp.diags([np.full(n - 1, -c), np.full(n, 1 + 2 * c), np.full(n - 1, -c)], [-1, 0, 1]).tolil()
+        m[0, 1] = m[-1, -2] = -2 * c
+        lu = sl.splu(m.tocsc())
+        s0 = split(l0, 1.0)
+        f0 = lu.solve(KAP * y * (1 - s0) * s0)
+        s = split(l0, tau) * (tau > 0)
+        for _ in range(3000):
+            load = KAP * y * (tau - s) * s
+            mirror = (y > edge) & (y < 2 * edge) if geom == "plane" else np.zeros(n, bool)
+            load = np.where(mirror, np.interp(2 * edge - y, y, load), np.where(y <= edge, load, 0))
+            r = np.ones(n)
+            r[1:] = np.clip(lu.solve(load)[1:] / np.maximum(f0[1:], 1e-30), 0, None)
+            new = split(l0 * r, tau) * (tau > 0)
+            if np.max(np.abs(new - s)) < 1e-6:
+                break
+            s = 0.5 * (s + new)
+        return np.interp(yo, y, s)
+    return shear
+
+
+def run16(name, L, A):
+    v = C[name]
+    flow, Re = v[0], v[1]
+    f = screened(L, A, {"channel": "plane", "pipe": "pipe", "plate": "free"}[flow])
+    if flow == "plate":
+        y = np.linspace(0, Re * 1.6, 4000)
+        S = f(y, np.clip(np.interp(y, v[2], v[4], right=0), 0, None), Re)
+        U = np.concatenate([[0], np.cumsum(np.diff(y) * (S[1:] + S[:-1]) / 2)])
+        ub = float(np.interp(Re, y, U))
+    else:
+        y, S, U, ub = solve(flow, Re, f)
+    return dict(y=y, S=S, Ub=ub, ubd=v[5])
+
+
+def main16():
+    rc = C["c5186"]
+    for L in (25.0, 15.0, 40.0):
+        a, b = 22.0, 26.0
+        r = run16("c5186", L, a)
+        fa = r["Ub"] - r["ubd"]
+        for _ in range(12):
+            r = run16("c5186", L, b)
+            fb = r["Ub"] - r["ubd"]
+            if abs(fb) < 3e-3:
+                break
+            a, fa, b = b, fb, min(max(b - fb * (b - a) / (fb - fa), 18.0), 30.0)
+        out = []
+        for name, v in C.items():
+            if name != "c5186":
+                o = run16(name, L, b)
+                out.append(f"{name} {rise(o, r).mean():+.3f}/{rise({'y': v[2], 'S': v[3]}, {'y': rc[2], 'S': rc[3]}).mean():+.3f}"
+                           f" Ub {100 * (o['Ub'] / o['ubd'] - 1):+.1f}%")
+        print(f"F16 L={L:.0f} A={b:.2f} | " + " ; ".join(out))
+        for name in ("c109", "p181"):
+            def length(o, R):
+                S = np.interp(AT, o["y"], o["S"])
+                return np.sqrt(np.maximum(1 - AT / R - S, 0)) / S
+            d = -np.log(length(run16(name, L, b), C[name][1]) / length(r, rc[1]))
+            print(f"    {name} -ln l at y+ 5..40:", np.round(d, 2))
+
+
 if __name__ == "__main__":
+    main16()
     main()
