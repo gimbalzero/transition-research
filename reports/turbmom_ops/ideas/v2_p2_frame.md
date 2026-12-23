@@ -1,6 +1,19 @@
 # P2: the non-rotating frame of version 2 (wall layer, scale equation, transport across the layer)
 
-**Outcome, 2026-12-23: FAILED. P2 in this form is closed** by its stop rule: lines 14a, 14b and 15a missed (section 6). Not judged yet.
+**Outcome, 2026-12-23: FAILED. P2 in this form is closed** by its stop rule: lines 14a, 14b and 15a missed (section 6). **Audit at 67b9579c: UPHELD WITH LIMITS** ([report](../judge/v2_p2_audit.md)). Text marked *Correction 2026-12-23* follows it; the old text is kept.
+
+**May be claimed** (the audit's words):
+- "The published elliptic-blending stress model with the published pressure pair, Cε1 1.53 and this friction fit fails 14a, 14b, 15a, 16b and F. P2 in this form is closed by its own stop rule."
+- "Within this form, no choice of σ_ε, C_L and A1 that was tried passes 15a. Between Re_τ 5200 and 1000 the model's length at y⁺ 60 to 100 falls about three times as much as the simulation's." (Shown in the audit, not on this page.)
+- "No fall in Couette flow relative to the model's own channel (16a), and an excess over its own log layer at Re_τ 5200 (15c)."
+
+**May not be claimed:**
+- That elliptic blending, wall blocking, ε-based stress models or gradient diffusion are closed as classes. None of them was varied.
+- That the pipe-channel miss is independent of the constants, or that this form cannot meet condition 14.
+- That the broken assumption has been identified.
+- That the ring law is refuted. It has no valid range at Re_τ 181.
+- That another pressure carrier would fail, or would succeed.
+- Anything relative to standard models.
 
 Status: **judged at 08e789b: derivation SOUND WITH LIMITS (ring law, asymptotic only), gate GO WITH CONDITIONS** (`judge/v2_p2_frame.md` on the coordinator's branch). This text carries the judge's changes 1 to 11, made before
 the fit; no band moved since 448b308. Job from the coordinator, 2026-12-23. Algebra: [script](../../../validation/turbmom_v2_p2_signs.py), `.log` beside it. Conditions 9, 10, 14, 15, 16 are those of
@@ -102,6 +115,7 @@ f = −ln(l/l_ref) at equal y⁺, l_ref **the model's own** channel at Re_τ 520
 - **Pass:** F, 10, 14a, 14b, 15a with 15c, 16a, 16b. A miss of any means that P2 has not passed with this set. 15b and L are reported and named as misses if they miss.
 - 15a alone could be passed by a κ of 0.42 with no excess at all; that is why 15c is needed. The widths of 16b are chosen.
 - **Stop** (coordinator's decision): a miss of 14a, 14b or 15a (with 15c) closes P2 in this form now. A miss of F, 10, 16a or 16b waits for the one refit after P1.
+- *Correction 2026-12-23:* the stop rule fired, so the refit described next is **cancelled** for this form.
 - **Two sets, no more.** This one is *provisional* and is never scored. After P1 delivers there is one refit with the same flows, objective, start, bounds and hold rule; every line is run once more with unchanged bands, and both sets are
   reported. P1's choices may not use these lines.
 - **Numbers:** grids of n and 2n cells, first cell centre at y⁺ below 0.5; every quoted number moves by less than a fifth of its line's width (14b, 15b, 15c: 0.5 points, chosen); the runner marks what doesn't. Both grids have the first face at y⁺ 0.4; the judge's nested grids move ln l by 6e-4 at most. Two starts
@@ -218,8 +232,10 @@ I had withdrawn the sliding-cylinder flow as a test of slope against geometry. F
 
 [Fit](../b1d/screens/p2_fit_output.txt), [constants](../b1d/screens/p2_constants.json) committed at 5fb7b609, then [the lines](../b1d/screens/p2_lines_output.txt), run once. All numbers settled between 200 and 400 cells, and a tenfold start gives the same solution.
 
-**Fit.** A1 wasn't determined (the smallest singular value was printed as 0, against a largest of 54; probably A1 had gone to its lower bound of zero, which the runner doesn't print, so not confirmed), so by the rule it was held at 0.065. σ_ε = 1.625, C_L = 0.0977. A first start of the
+**Fit.** A1 wasn't determined (the smallest singular value was printed as 0, against a largest of 54; probably A1 had gone to its lower bound of zero, which the runner doesn't print, so not confirmed; *correction 2026-12-23: the audit confirms it. The free fit ended on that bound, and the exact 0 is an artefact of the relative difference step. With an absolute step the smallest value is 0.35% of the largest, still below the 1% rule*), so by the rule it was held at 0.065. σ_ε = 1.625, C_L = 0.0977. A first start of the
 fit had stopped at a stalled iteration before giving a number; the fallback solver was committed at 9ab6439a.
+*Correction 2026-12-23:* that commit also cut the Newton iteration limit from 500 to 150, which I hadn't said. The audit finds that Newton alone converges on every channel and pipe flow of the lines at 200 cells. That the lines were run only once rests on my
+word; the repository can't show it. No standard model was run on these lines, so nothing here says how one would do.
 
 | Line | Limit | Fitted set | | Published set | |
 |---|---|---|---|---|---|
@@ -238,12 +254,27 @@ Line 9 is a code check and passed.
 
 **What holds:** no fall in Couette flow, and an excess over the model's own log layer of the right size at Re_τ 5200. The second doesn't count alone: it was added so that 15a couldn't pass without it, not the other way round.
 
-**What broke (my reading after the run, not tested).** One thing fits three of the misses: **the length answers a falling stress too strongly.**
+*Correction 2026-12-23, replacing the reading below.* **The broken assumption is not identified.** What the audit supports is a description: between Re_τ 5200 and 1000 the model's length at y⁺ 60 to 100 falls about three times as much as the
+simulation's, and in its own Couette flow it doesn't. Only a flow whose stress slope changes without the stress vanishing at the centre could tell the slope from the centre. It is also **not shown to be the wall layer's failure:** where 15a is read the blending
+weight is 0.95 to 0.99, so wall blocking is almost off, and which of the other terms is responsible was not tested.
+
+**What broke (my reading after the run, not tested).** ~~One thing fits three of the misses:~~ (*correction: two, 16b and 15a*) **the length answers a falling stress too strongly.**
 - 16b: at low Re_τ the channel's length falls 0.46 where the simulation has 0.34, and 0.35 against 0.20.
 - 15a: from Re_τ 5200 to 1000 the model's length at y⁺ 60 to 100 drops by 8 points; the simulation's rises by 1.
-- In Couette flow, where the stress doesn't fall, the model is right.
-- The paper had the same sign: the forced part was −3.6 y/h (section 2). *The assumption behind it:* energy and dissipation, tied by local balance and gradient diffusion, follow the falling stress at once.
+- ~~In Couette flow, where the stress doesn't fall, the model is right.~~ *Correction 2026-12-23:* too strong. 16a compares the model with its own channel at y⁺ 5 to 15; no absolute length was scored in Couette flow.
+- The paper had the same sign: the forced part was −3.6 y/h (section 2). (*Correction: in sign only. It would give about −23 points between the two Re_τ; the model gives about −12.*)
+- ~~*The assumption behind it:* energy and dissipation, tied by local balance and gradient diffusion, follow the falling stress at once.~~ *Correction 2026-12-23:* **withdrawn, contradicted by committed simulation data.** Change from Re_τ 5200 to 1000 over
+  y⁺ 60 to 100, in 100 Δln (the judge's numbers, not rerun):
 
-The pipe-channel miss is another matter. The difference is there near the wall, about 5%, and fades to nothing at y⁺ 40, where simulations keep 4 to 8%. The published constants do the same, so it isn't the fit.
+  | | stress | energy k | dissipation ε | P/ε | shear |
+  |---|---|---|---|---|---|
+  | model, fitted | −7.3 | −7.9 | −1.0 | +2.3 | +8.7 |
+  | simulation | −6.9 | −28.8 | −5.7 | −1.1 | +0.1 |
+
+  It is the simulation's dissipation that nearly follows the stress. The model's hardly moves, and its energy moves too little.
+
+The pipe-channel miss is another matter. The difference is there near the wall, about 5%, and fades to nothing at y⁺ 40, where simulations keep 4 to 8%. ~~The published constants do the same, so it isn't the fit.~~
+*Correction 2026-12-23:* **withdrawn for 14a and 14b; they do depend on the constants.** The published set holds 14a (3.1%) and misses only 14b. By the judge's scan, with A1 held at 0.10 in place of 0.065 and the other two refitted, both lines pass (3.3%, and +0.7% at
+y⁺ 40) at nearly the same quality of fit; line 10 then misses narrowly (κ 0.368). The difference still fades too much: at best 2.4% at y⁺ 40. **For 15a the statement stands:** no set of the three constants that the judge tried passes it.
 
 **Not claimed:** that other pressure terms or constants would fail too. The published pressure pair stood in, and the frame was tried with one scale equation and one kind of diffusion. By the stop rule there is no second fit of this form and no added term.
