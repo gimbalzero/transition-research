@@ -81,3 +81,6 @@ With this, all first cards but one (negative twin) are in.
 **Batch for Freya, with round 2's last questions (Bea, librarian/08).** Stored as it came. *Held back from growers:* the side of the zero-stress plane in the Couette-Poiseuille data (a simulation, not an experiment: Bea corrects librarian/07), what other cards predict on it, and one remark read from the rotating-channel table (friction Reynolds numbers of stabilised walls).
 *Exposure:* that table is a scored flow and closed in this round; Bea opened it to answer Astrid's question on low effective heights. Bea grows and examines nothing. My fault in part: the question named no closed files.
 
+**Ravi, birthmark, second version (7598a42):** 12 forms; 16 pipe solves through the row guard in both versions, a few hundred free-shear and homogeneous solves. The first card's cause of the runaway is withdrawn. Its blind energies for rotating shear are committed with the card.
+*Exposure:* the sphere prediction isn't blind (an unverified sphere figure stands in an allowed README), and the same README quotes plane-wake growth (closed) and names a project result. The packet should have said so.
+
