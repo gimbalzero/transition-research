@@ -93,6 +93,22 @@ def approach(c, name):
         print(f"    m {r:.3f}, scaled to eps/P = +1: l {-dS / n:+.2f}, k {dk / n:+.2f}, omega {dw / n:+.2f}, eps {(dk + dw) / n:+.2f};  left at y+ 78 of its size at y+ 30: {(30 / 78) ** r:.3f}")
 
 
+def by_hand():
+    """omega alone (k and P = eps fixed): d'' - 2 d/y^2 = -2 w0/(sigma k y^3), so d = A ln(y)/y with A = 2 w0/(3 sigma k)."""
+    b = base(LRR)
+    k = sum(b[:3]) / 2
+    print(f"\nBy hand, viscous diffusion of omega: ln(y)/y term of l = -2 w0/(3 sigma k) = {-2 * b[3] / (3 * LRR['sigma'] * k):+.2f}")
+    kap = 1 / b[4]
+    print("\nCheck on numbers already printed (b1d/screens/f_omega_output.txt, Re_tau 5186; kappa 0.401 there): l over 0.401 y tau^0.639 is -11.2% at 60 to 100 and -0.8% at 200 to 519")
+    near, far = 0.401 / kap * (1 - 0.112) - 1, 0.401 / kap * (1 - 0.008) - 1
+    y1, y2 = 40 / np.log(100 / 60), 319 / np.log(519 / 200)
+    A = -1.98
+    ln0 = np.log(y1) - (near * y1 + 0.5 / kap) / A
+    print(f"  over the model's own kappa {kap:.4f}: {100 * near:+.1f}% and {100 * far:+.1f}%.  With y0 set by the first, the tail law gives {100 * (A * (np.log(y2) - ln0) - 0.5 / kap) / y2:+.1f}% for the second")
+    print(f"\nDissipation length over its own level (total-stress form): simulation 0.403/0.415 = {100 * (0.403 / 0.415 - 1):+.1f}%; model 0.403 exp(-0.070)/{kap:.4f} = {100 * (0.403 * np.exp(-0.07) / kap - 1):+.1f}%")
+
+
 if __name__ == "__main__":
     approach(LRR, "Published near-wall set")
     approach(dict(LRR, D=0.22), "Same, stress diffusion 0.22 (the set's own outer value)")
+    by_hand()
