@@ -33,3 +33,25 @@ that could be bent is given with its alternative in the log. No model value is r
    radial spacing moves Q1 by at least half of the distance to El Khoury's value (interpolated to the same Re_τ), the offset is a grid effect
    and Q1 of the coarse series is not used as a band of the pipe. If it moves by less than a quarter, the grid is not
    the cause and point 5 stands. In between: undecided, point 5 stands. The length runs show the sampling scatter.
+
+### Outcome of part 1: the target stands, restated without κ
+
+[Script](../../../validation/turbmom_v2_inner_length_target.py), `.log` beside it. 27 profiles, 10 sources, Re_τ 934 to 12055.
+
+| | Q1, mean of y⁺dU⁺/dy⁺ over 60 to 100 | Against own log layer, Q2 |
+|---|---|---|
+| Plane channel, centre Lee & Moser | 2.327 / 2.318 / 2.325 at 1001 / 1995 / 5186 | −9.9% at 5186 |
+| its band | b: 1.2% at 1001, 0.6% at 1995; none within 2% at 5186 (4107 to 4179: 2.318, 2.327). c: 3.3% at 5186 | |
+| All sets without the two outliers (18) | 2.29 to 2.37 | −9.6 to −10.8% (3) |
+| The two outliers (9) | 2.42 to 2.46 | −8.3 to −12.7% (5) |
+| **Wide band, everything in** | **2.29 to 2.46** | **−8 to −13%** |
+
+- **The excess over the own log layer is the same in the outliers.** What differs is the level of the whole profile (their log layer
+  lies higher too), not the dip. So Q2 is the sturdy form of the target, and the outliers don't touch it.
+- The old line 15a (κ 0.401) spans 5.8 to 8.0% in the plane channel and 0.2 to 8.0% with everything in. The band 4 to 8% was too narrow for a pass and
+  safe only for closing something outside the wide band.
+- *Grid check (point 7):* halving the radial spacing moves Q1 from 2.462 to 2.494, **away** from El Khoury's 2.372. The two long pipes
+  give 2.475 and 2.483. The grid is not the cause; point 5 stands. 1132 lies outside El Khoury's span, so the value at 999 was used.
+- *Seen in passing:* the outlier's own budget file states that dissipation is 93.7% of production over the section, where 100% is exact. The gap sits at
+  y⁺ below 30 and between 100 and 300. I don't claim that it causes the offset. Its k budget is not used below.
+- Route c rests on small differences of stress (up to 17%, El Khoury; 40% in Bernardini). It is printed, and only b is used.
