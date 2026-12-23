@@ -1,13 +1,16 @@
 # B1D: launch of the k-epsilon yardstick on the five free-shear rows (F7)
 
-Model page: [baseline_ke.md](baseline_ke.md), section 5. Not launched: the judge's gate comes first. No value of a
-free-shear row has been solved with this model, and none is opened until the coordinator says so; these rows are published
-after those of S-A, k-omega and SST.
+Model page: [baseline_ke.md](baseline_ke.md), section 5. **The run stands at 7d320420** (see the first section below); the
+text from "Fixed text" on was written before it. No value of a free-shear row is opened until the coordinator says so;
+these rows are published after those of S-A, k-omega and SST.
 
 ## Corrections after the judge's gate (2026-12-23; sources of the run untouched)
 
-The judge cleared the launch ("frozen with limits") and the coordinator started the five rows at 7d320420 at about 02:52
-UTC, sealed. The full ruling is `judge/b1d_ke_free_gate.md` on the session branch.
+The judge cleared the launch ("frozen with limits"). The coordinator ran all five parts at 7d320420 from 02:49 to 02:53
+UTC, one attempt each, sealed (`b1d/ke_free_run/README.md` on the session branch). The full ruling is
+`judge/b1d_ke_free_gate.md` there. Later commits of this branch are not gate commits and nothing of this run comes from
+them: the resume code came after the run and is for later runs. The reader at the newest commit and at 7d320420 give the
+same document and page, byte for byte, on invented records.
 
 - **The new residual condition is weak alone in the free stream.** Its floor, 1e-6 of the equation's largest term,
   exceeds the node's own terms at most nodes: the judge gives 65 to 70 %; measured here on r = 0.3 and the altered flows,
