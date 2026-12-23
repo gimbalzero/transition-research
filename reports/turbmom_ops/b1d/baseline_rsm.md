@@ -516,7 +516,10 @@ design). No sign-only replay of the records is therefore needed.
 pseudo-time step. No node-by-node residual is part of it; the held-row correction J^-1 R is the only residual-based test.
 Node by node, off the rows (`turbmom_b1d_ssglrr_node_residual.log`; the same 24 stand-ins, to 200 cells): at every
 accepted solve the residual over the size of the terms that move it (|R| / (|J| |q|), unclipped) is at most 1.5e-11 for
-the wall flows, 2.5e-9 for the sink and supersonic. This is the script, not a test the row records passed: they keep no
+the wall flows, 2.5e-9 for the sink and supersonic **on AVX-512. On the emulated AVX2 class one accepted solve of the
+pipe stand-in has a node residual of 3.7e-1** (`turbmom_b1d_ssglrr_node_residual.x86v3-haswell.log`): the same kind of
+false state as on the replayed rows, reached on one processor class and not on the other, and passing the acceptance
+test. This is the script, not a test the row records passed: they keep no
 states.
 
 ## 21. Saved progress for a repeated part (nothing of 52dfa9cf changes)
