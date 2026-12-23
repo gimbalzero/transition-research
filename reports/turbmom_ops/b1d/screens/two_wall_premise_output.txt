@@ -1,0 +1,26 @@
+A. friction error of version 1, % (Wang et al., Re_f 2450)
+   annulus 0.5 2450 inner        +3.29   minus the channel's:  -2.41
+   annulus 0.5 2450 outer        +4.15   minus the channel's:  -1.55
+   annulus 0.1 2450 inner        -5.50   minus the channel's: -11.20
+   annulus 0.1 2450 outer        +3.30   minus the channel's:  -2.40
+   annulus 0.1 3062 inner        -5.76   minus the channel's: -11.46   (other Re_f)
+   annulus 0.1 3062 outer        +3.20   minus the channel's:  -2.50   (other Re_f)
+   channel Re_f 2450             +5.70   minus the channel's:  +0.00
+B. one frictionless wall against the plane channel
+   channel data, centre: Re_tau 543.5 U+ 21.000, Re_tau 1000.5 U+ 22.593, Re_tau 1994.8 U+ 24.396, Re_tau 5185.9 U+ 26.575
+row guard, two-wall premise: before plane Re_tau 1370: clear; nearest channel row 3, 31.6% off
+row guard, two-wall premise: after plane Re_b 28459.6, Re_tau 1370: clear; nearest channel row 3, 31.6% off
+   Re 10000: depth Re_tau 1370 | gap data 23.318 (23.285 to 23.350) | channel data 23.414 | version 1 23.666 (grid +0.0000%)
+      channel's own fault +0.252 (+1.08%)   second wall +0.096 (+0.41%)
+row guard, two-wall premise: before plane Re_tau 2512: clear; nearest channel row 3, 25.3% off
+row guard, two-wall premise: after plane Re_b 56021.3, Re_tau 2512: clear; nearest open_channel row 21, 18.3% off
+   Re 20000: depth Re_tau 2512 | gap data 25.198 (25.171 to 25.225) | channel data 24.922 | version 1 25.190 (grid +0.0000%)
+      channel's own fault +0.268 (+1.08%)   second wall -0.276 (-1.11%)
+C. plain channel, C_f brought to Re_b 2495 (exponent -0.27; -0.25, -0.30)
+row guard, two-wall premise: before plane Re_tau 152.196: clear; nearest channel row 0, 18.3% off
+row guard, two-wall premise: after plane Re_b 2284.4, Re_tau 152.196: clear; nearest annulus_axial row 28, 8.4% off
+   Iwamoto et al. 2002, Re_tau 150    Re_b   2284  1000 C_f 8.623 -> 8.420 (8.435, 8.398)
+   Wang et al. 2026, Re_tau 157       Re_b   2450  1000 C_f 8.213 -> 8.173 (8.176, 8.168)
+   Zhao et al. 2026, Re_tau 188       Re_b   3000  1000 C_f 7.854 -> 8.255 (8.225, 8.301)
+   Lee & Moser 2015, Re_tau 182       Re_b   2857  1000 C_f 8.124 -> 8.427 (8.404, 8.461)
+row guard, two-wall premise: 3 solves compared, 0 of them without a result; declared twins met: none

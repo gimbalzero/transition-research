@@ -11,6 +11,11 @@ B. One wall without friction.  In version 1 this flow IS the half channel of dep
    interpolated in ln Re_tau.
    LINE: the channel's fault is the larger part if the first bracket exceeds the size of the second at BOTH Reynolds numbers; the second wall is the larger
    part if the reverse holds at both; otherwise undecided.  Rounding of the table (last digit) is carried into the second bracket.
+   AMENDED AFTER THE FIRST RUN (outcome seen: undecided): the first run interpolated between Re_tau 543 and 1995 and had to extrapolate to 2512.  The
+   committed profiles at 1000 and 5186 of the same authors are now used too.  The line is unchanged.
+C. ADDED AFTER THE FIRST RUN, no line: how far simulations of the PLAIN channel differ at the annulus rows' bulk Reynolds number, U_b h/nu = 2495,
+   each brought there with C_f ~ Re_b^-0.27 (-0.25 and -0.30 beside it).  Sources only; version 1 serves once, to turn the published-grade number of
+   low_re_refit_check.txt for Iwamoto et al. (Re_tau 150, +2.95%) back into their C_f, since that file may not be committed.
 Every solve goes through tools/b1d_row_guard.py.   python reports/turbmom_ops/b1d/screens/two_wall_premise.py
 """
 import math
@@ -42,10 +47,16 @@ def solved(Re):
     return c2, 100 * (c2 / c1 - 1)
 
 
-def centre(tag):
-    rows = [list(map(float, x.split())) for x in (ROOT / f"data/channel_dns_lm2015/LM_Channel_{tag}_mean_prof.txt").read_text().splitlines()
+def profile(tag):
+    name = f"data/channel_dns_lm2015/LM_Channel_{tag}_mean_prof.txt"
+    if tag in ("1000", "5200"):
+        name = f"data/wall_budget_dns/channel_lee_moser/LM_Channel_{tag}_mean_prof.dat"
+    return [list(map(float, x.split())) for x in (ROOT / name).read_text().splitlines()
             if x.strip() and not x.startswith("%")]
-    y, yp, U = rows[-1][:3]
+
+
+def centre(tag):
+    y, yp, U = profile(tag)[-1][:3]
     return yp / y, U
 
 
@@ -57,18 +68,32 @@ for k, v in err.items():
     print(f"   {k:28s} {v:+6.2f}   minus the channel's: {v - ref:+6.2f}" + ("   (other Re_f)" if "3062" in k else ""))
 
 print("B. one frictionless wall against the plane channel")
-pts = sorted(centre(t) for t in ("0550", "2000"))
+pts = sorted(centre(t) for t in ("0550", "1000", "2000", "5200"))
 print("   channel data, centre:", ", ".join(f"Re_tau {r:.1f} U+ {u:.3f}" for r, u in pts))
-slope = (pts[1][1] - pts[0][1]) / math.log(pts[1][0] / pts[0][0])
-print(f"   slope in ln Re_tau {slope:.3f} (1/slope {1 / slope:.3f})")
 for Re, Rt, th in ((1e4, 685.0, 37.0), (2e4, 1256.0, 37.7)):
     dU = 2 * Re * math.cos(math.radians(th)) / Rt
     lim = [2 * Re * math.cos(math.radians(th + a)) / (Rt + b) for a in (-0.05, 0.05) for b in (-0.5, 0.5)]
     H = 2 * Rt
-    data = pts[0][1] + slope * math.log(H / pts[0][0])
+    data = float(np.interp(math.log(H), [math.log(r) for r, _ in pts], [u for _, u in pts]))
     v1, conv = solved(H)
     first, second = v1 - data, data - dU
     print(f"   Re {Re:.0f}: depth Re_tau {H:.0f} | gap data {dU:.3f} ({min(lim):.3f} to {max(lim):.3f}) | channel data {data:.3f}"
-          f"{' EXTRAPOLATED' if H > pts[1][0] else ''} | version 1 {v1:.3f} (grid {conv:+.4f}%)")
+          f" | version 1 {v1:.3f} (grid {conv:+.4f}%)")
     print(f"      channel's own fault {first:+.3f} ({100 * first / data:+.2f}%)   second wall {second:+.3f} ({100 * second / data:+.2f}%)")
+
+print("C. plain channel, C_f brought to Re_b 2495 (exponent -0.27; -0.25, -0.30)")
+rt = 150 * math.sqrt(1.0295)                       # version 1's Re_tau at their bulk Reynolds number
+with guard.solve("plane", Re_tau=rt) as s:
+    ub = version1(rt, 3200)[0]
+    s.result(Re_tau=rt, Re_b=ub * rt)
+p = np.array(profile("0180"))
+p = np.vstack([p, [1.0, p[-1, 1] / p[-1, 0], p[-1, 2]] + [0] * (p.shape[1] - 3)])
+Rlm = p[-1, 1]
+src = {"Iwamoto et al. 2002, Re_tau 150": (ub * rt, 2 * (150 / (ub * rt)) ** 2),
+       "Wang et al. 2026, Re_tau 157": (2450.0, 2 * (157 / 2450) ** 2),
+       "Zhao et al. 2026, Re_tau 188": (3000.0, 2 * (188 / 3000) ** 2),
+       "Lee & Moser 2015, Re_tau 182": (np.trapezoid(p[:, 2], p[:, 1]), 2 / np.trapezoid(p[:, 2], p[:, 0]) ** 2)}
+for k, (Rb, cf) in src.items():
+    a = [1000 * cf * (2495 / Rb) ** -e for e in (0.27, 0.25, 0.30)]
+    print(f"   {k:34s} Re_b {Rb:6.0f}  1000 C_f {1000 * cf:.3f} -> {a[0]:.3f} ({a[1]:.3f}, {a[2]:.3f})")
 guard.close()

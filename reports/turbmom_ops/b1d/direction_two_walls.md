@@ -1,0 +1,55 @@
+# Annulus and Couette-Poiseuille: which assumption fails? (direction, first page)
+
+**Status:** Clara, 2026-12-23. Reading of our own record plus one small [calculation](screens/two_wall_premise.py) ([output](screens/two_wall_premise_output.txt)), screen-grade, not judged.
+No candidate, nothing fitted, no row solved. "Version 1" is unchanged throughout.
+
+## Answer
+1. **The 28 rows are not one problem, and for the annulus unequal walls are not the main one.** At radius ratio 0.5, version 1's miss is already there in a plain channel at the same low Reynolds number; Result 25 points the same way down to about 0.2.
+   For thinner inner cylinders the known fault is the curved viscous layer.
+2. **Claim to work on: the wall layer at low Reynolds number.** It has no form today: the ones tried failed (E4).
+3. **One fault does belong to unequal walls, and it follows from continuity alone:** the split between the walls jumps when one wall's stress passes through zero (E2b).
+4. **No test version now.** For every form at hand we already know what a score would teach.
+
+## The explanations
+| | Assumption of version 1 it breaks | Speaks for | Speaks against | Test on allowed flows |
+|---|---|---|---|---|
+| **E1** zero of stress: something crosses it | strength and size both local (ledger 144) | exact for a smooth centre; version 1's centre velocity in a plain channel is 1.1% high at Re_τ 1370 and 2512 | a finite viscosity put across the zero moves the annulus by under 3% ([inventor](../ideas/inventor_unequal_walls_2026-12-23.md)). D7 has a finite core viscosity, yet misses Cheng's flow at Re 10⁴ and 2×10⁴ just as version 1 does (Results 89, 43) | part B below: **undecided** |
+| **E2a** each wall limits the eddy, or the width sets the length | a wall without friction owns nothing | - | Results 32, 43, ledger 147; widths in Results 87, 89, 92, 93 all failed | done; closed in these forms |
+| **E2b** the split jumps | one-signed stress is split at mid-gap, opposite signs at the zero | friction must vary continuously with the inputs; version 1's velocity difference jumps from 24.06 to 25.65 there ([judge](../judge/v2_every_wall_limits.md)) | touches few flows | the limit from both sides, no data |
+| **E3** strength where production is small | strength from the local stress | energy balance at zero production | Result 50: a carried strength with version 1's length moved parallel flows by at most 0.1 point (supply constant up to 1) | the same test as E1: strength alone leaves the viscosity zero |
+| **E4** low Reynolds number | the wall layer depends on the local stress only | part A below; the near-wall length falls in channel and pipe, not in Couette flow or the flat plate ([page](../ideas/buffer_layer_uniform_fall.md)) | no working form: S-DAMP-1, 3 and 4 failed, and two later ideas died on paper | does any *carried* model show that fall in channel and pipe and none in Couette flow? |
+| **E5** thin inner cylinder | damping taken from flat walls | Results 25, 40; Result 87: the choice of damping moves the thinnest inner wall by 19 points | - | annuli off the rows, radius ratio 0.1 |
+| **E6** the limits are tighter than the sources | (none: the target) | part C below | the rows' own source may be the better one | sources only, by a judge |
+
+## What the calculation gave
+- **A. Same authors, same bulk Reynolds number (Wang et al., not rows).** Version 1's friction is 5.7% high in the plain channel; at radius ratio 0.5 it is 3.3% (inner) and 4.2% (outer) high; at 0.1 it is 5.5% **low** (inner) and 3.3% high (outer).
+  Measured against the channel's 5.7%, **four of the six annulus walls (two Reynolds numbers at ratio 0.1) lie within 3 points; the two inner walls at 0.1 don't** (11 points off).
+  Unequal walls make version 1's miss at ratio 0.5 *smaller*, not larger.
+- **B. One wall without friction.** In version 1 this flow is exactly a half channel of twice the depth. Its excess over the gap data splits in two:
+
+  | Re | plain channel's own fault | what the second wall changes in the real flow |
+  |---|---|---|
+  | 10⁴ | +1.1% | +0.4% |
+  | 2×10⁴ | +1.1% | −1.1% |
+
+  **Undecided by the line written beforehand** (one side had to be larger at both). The second column changes sign between two large-eddy simulations, so these data don't resolve 1%.
+  After the first run I replaced an extrapolated channel value by the committed Re_τ 1000 and 5186 profiles; the outcome didn't change.
+- **C. Plain channel, four simulations brought to the annulus rows' bulk Reynolds number:** 1000 C_f = 8.17 (Wang), 8.26 (Zhao), 8.42 (Iwamoto), 8.43 (Lee & Moser). **They differ by 3.1%; eleven of the twelve annulus limits are 1.0 to 1.7%.**
+  Rounding of the printed Re_τ is about 0.6% in Wang's value. Bringing Re_b 2284 to 3000 together assumes an exponent (−0.27; −0.25 and −0.30 give 3.2 and 3.6%).
+
+## Test version: none now, and why
+| Form at hand | What a score would teach |
+|---|---|
+| driving-eddy damping (S-DAMP-4) | nothing new: it was run on Wang's annuli (ratios 0.5 and 0.1), close to rows. Good on wide annuli, −33% on the thin inner wall; its chosen edge value moves friction by 12 points |
+| D7's width | nothing new: Results 87 and 89 ran it on these same flows; failed |
+| continuous split (E2b) alone | whether rows without an answer get one. It needs no derivation waiver, so it should go in by the normal Entry, with the next version |
+
+**What would earn the first look:** a form for E4 that holds channel, pipe, Couette flow and Wang's annuli with one set. *If it then passes the wide annuli,* the low-Reynolds-number wall layer was the fault and we go on to the compressible rows. *If it fails there,* unequal walls matter after all and E1 comes back.
+
+## What would change my mind
+A plain channel at Re_b near 2500 on which version 1 is right while it misses the wide annulus of the same source; or annulus profiles showing the needed length off mainly away from the walls.
+
+## Counted, seen, not checked
+- **Count: 5** (version 1 as control: plain channel at three Reynolds numbers, frictionless-wall gap at two). All solves through the row guard, none near a row.
+- **Seen:** Results 25, 32, 40, 43, 50, 87, 89, 92, 93 and their logs, which print version 1's errors on the annulus and Couette-Poiseuille rows. So this page is not blind. Its reasons come from parts A to C and the pages cited, not from those errors.
+- **Not checked:** why four rows have no answer; annulus profiles (none held); Iwamoto's friction was recovered through version 1 from a committed percentage, not read at source; a full prior-art search.
