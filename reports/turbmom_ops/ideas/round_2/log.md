@@ -109,5 +109,9 @@ The four lists that exist stay, with this note: they were asked for as a search 
 *Findings of the layout:* one law can't be coded from its card's text alone (how it continues away from the wall in each geometry stands only in its script); one card's text and script differ in an integration limit on the plate, and the card in the folder says so.
 *Slip (Maya):* checking the branch for reserved numbers, a search printed one row of the signed lines (W2: flows and limit) to me.
 
-**Examination started** (2026-12-23, 17:49 UTC) on W1 to W4 and W6, from the examiners' branch at 244d392 (one commit, no history). Two examiners, Odile and Ferris, each in a session and on a machine of their own, the same prompt but for the name, neither told of the other. Both write to branches of their own.
+**Examination started** (2026-12-23, 17:47 UTC) on W1 to W4 and W6, from the examiners' branch at 244d392 (one commit, no history). Two examiners, Odile and Ferris, each in a session and on a machine of their own, the same prompt but for the name, neither told of the other. Both write to branches of their own.
+
+**Lists of what was looked at: finished and committed before any examiner's report was opened** (2026-12-23, 17:51 UTC; no report had been pushed or announced by then). Henrik, who grew nothing, worked from committed files: `cards/seen_the_book.md` (drawn up by Henrik), `seen_check.md` (the other five against scripts and cards), `seen_table.md` (one table for all six). Where list and script disagree, "seen" stands.
+*Found:* several lists called channel 182 to 186 and 543 to 550 untouched, though their own first part shows pipe runs that count as the channel; the book ran eleven forms so. Seen by none of the six, as far as files show: channel 4180, and the outer profile and friction of channel 2000 and pipe 495, all at conditions of benchmark rows. About 330 first-round solves of the book aren't recorded by condition and count as seen everywhere.
+**A question on reading W3** came from an examiner before computing it (a law without any solution in the limit, as distinct from a divergence); it went to the coordinator in general words.
 
