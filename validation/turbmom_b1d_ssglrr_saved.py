@@ -53,14 +53,20 @@ def child(flow, save, out, kill_at, kill_after):
         head = (case,) if layers else (flow, case)
         results.append(mine.start_run(*head, factor, rows_map.limits(group), nmax=NMAX, fine=NMAX))
     Path(out).write_bytes(pickle.dumps(results, protocol=4))
-    print(W.count["found"], W.count["solved"])
+    print(W.count["found"], W.count["solved"], flush=True)     # os._exit drops what is still buffered
     os._exit(0)
 
 
 def run(*args):
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
     done = subprocess.run([sys.executable, __file__, "child", *map(str, args)], capture_output=True, text=True, env=env)
-    return done.returncode, done.stdout.split()
+    said = done.stdout.split()
+    asked_to_die = float(args[3]) > 0 or float(args[4]) > 0
+    if done.returncode != (-signal.SIGKILL if asked_to_die else 0) and not (asked_to_die and done.returncode == 0) \
+            or (done.returncode == 0 and len(said) != 2):
+        print("child %s ended with return code %s, printed %r; its stderr:\n%s" % (
+            " ".join(map(str, args)), done.returncode, done.stdout, done.stderr[-3000:]), file=sys.stderr, flush=True)
+    return done.returncode, said
 
 
 def main():
@@ -84,7 +90,8 @@ def main():
                 code, _ = run(flow, save, out, kill_at, kill_after)
                 kept = len(list(save.glob("*.pkl")))
                 again, said = run(flow, save, out, 0, 0)
-                same = again == 0 and out.read_bytes() == a
+                said = said if len(said) == 2 else ["?", "?"]           # reported above with the child's stderr
+                same = again == 0 and out.exists() and out.read_bytes() == a
                 total += 1
                 passed += same and code == -signal.SIGKILL
                 # what a timed kill leaves on disk depends on the machine's speed: its counts are not printed
