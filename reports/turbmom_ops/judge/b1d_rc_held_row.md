@@ -69,3 +69,5 @@ NOT CHECKED
 - The changes in ruling 3, which do not exist yet.
 
 DISCLOSURE: my off-row case is a neighbour of this row and was laminar, so I have a strong hint of its status. The ruling does not depend on it. The worktree is unchanged and my scratch files are removed.
+
+*Corrected later by the same judge on the curved R3 rows: [b1d_rc_r3_label.md](b1d_rc_r3_label.md).*

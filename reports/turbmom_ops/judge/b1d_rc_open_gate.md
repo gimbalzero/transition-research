@@ -125,3 +125,5 @@ NOT CHECKED
 - Both primary papers and NASA's page. My agreement with the published form rests on the earlier gate and on memory.
 
 DISCLOSURE: my scripts loaded the records to hash them, to read `provenance.commit` and to rerun the yes/no check. They printed nothing else from them. My off-row cases are close to rows, so their laminar outcome suggests what some rows will show.
+
+*Corrected later by the same judge on the curved R3 rows: [b1d_rc_r3_label.md](b1d_rc_r3_label.md).*
