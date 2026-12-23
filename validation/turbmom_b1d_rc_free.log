@@ -1,0 +1,18 @@
+free shear: the rotation/curvature factor on the shear of b1d_free.py at 6b64fb3e, manufactured profiles
+plane_jet   sa   nodes 201 without shear 1 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 1.2e-01 PASS
+plane_jet   sst  nodes 201 without shear 1 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 7.9e-02 PASS
+round_jet   sa   nodes 201 without shear 1 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 8.2e-02 PASS
+round_jet   sst  nodes 201 without shear 1 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 9.1e-02 PASS
+plane_wake  sa   nodes 201 without shear 1 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 9.3e-02 PASS
+plane_wake  sst  nodes 201 without shear 1 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 8.3e-02 PASS
+round_wake  sa   nodes 201 without shear 1 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 8.0e-02 PASS
+round_wake  sst  nodes 201 without shear 1 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 8.7e-02 PASS
+mixing_r0   sa   nodes 201 without shear 0 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 9.7e-02 PASS
+mixing_r0   sst  nodes 201 without shear 0 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 8.8e-02 PASS
+mixing_r06  sa   nodes 201 without shear 0 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 7.4e-02 PASS
+mixing_r06  sst  nodes 201 without shear 0 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 8.1e-02 PASS
+mixing_r09  sa   nodes 201 without shear 0 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 8.6e-02 PASS
+mixing_r09  sst  nodes 201 without shear 0 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 8.7e-02 PASS
+mixing_r03  sa   nodes 201 without shear 0 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 9.1e-02 PASS
+mixing_r03  sst  nodes 201 without shear 0 max|factor - 1| 0.0e+00 max|N| 0.0e+00 control max|N| 9.7e-02 PASS
+PASS

@@ -1,0 +1,23 @@
+S-A-RC / SST-RC against the second code; diff in units of 0.1 % (pass <= 1.000) [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_rc.py sha256:656c74d21a8ddb9cdb21dee3638cdb5f02c7a0fec56f3a0175a596a309646afe; src/turbmom/b1d_second.py sha256:3458d9c868e80f053cc07416afd8e942acab2c8363b6ae57958f53cc9db0b823]
+rotating_channel       sa   Retau_unstable   first 525.741 second 525.711 diff   0.057 PASS
+rotating_channel       sa   Retau_stable     first 334.499 second 334.489 diff   0.029 PASS
+rotating_channel       sst  not run here: see turbmom_b1d_rc_grids.log
+rotating_channel_low   sa   Retau_unstable   first 542.231 second 542.221 diff   0.018 PASS
+rotating_channel_low   sa   Retau_stable     first 281.451 second 281.447 diff   0.016 PASS
+rotating_channel_low   sst  not run here: see turbmom_b1d_rc_grids.log
+rotating_pipe          sa   lambda           first 0.00533404 second 0.00533382 diff   0.041 PASS
+rotating_pipe          sst  lambda           first 0.0096509 second 0.00965059 diff   0.033 PASS
+rotating_pipe_high     sa   lambda           first 0.00320002 second 0.0032 diff   0.005 PASS
+rotating_pipe_high     sst  lambda           first 0.00320002 second 0.0032 diff   0.005 PASS
+curved_channel         sa   Cf_convex        first 0.00262994 second 0.00262984 diff   0.039 PASS
+curved_channel         sa   Cf_concave       first 0.0056521 second 0.00565188 diff   0.039 PASS
+curved_channel         sst  Cf_convex        first 0.0030877 second 0.00308759 diff   0.036 PASS
+curved_channel         sst  Cf_concave       first 0.00554298 second 0.0055426 diff   0.068 PASS
+curved_channel_weak    sa   Cf_convex        first 0.00405219 second 0.00405205 diff   0.033 PASS
+curved_channel_weak    sa   Cf_concave       first 0.00684271 second 0.00684249 diff   0.032 PASS
+curved_channel_weak    sst  Cf_convex        first 0.0044007 second 0.00440061 diff   0.020 PASS
+curved_channel_weak    sst  Cf_concave       first 0.00677561 second 0.00677549 diff   0.018 PASS
+published              sa   Retau_unstable   first 176.99 second 176.983 diff   0.042 PASS
+published              sa   Retau_stable     first 115.571 second 115.569 diff   0.020 PASS
+published              sst  not run here: see turbmom_b1d_rc_grids.log
+{'PASS': 18, 'FAIL': 0, 'unsettled': 3}

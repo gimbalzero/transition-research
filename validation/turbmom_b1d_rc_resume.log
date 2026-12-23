@@ -1,0 +1,6 @@
+kill and restart of sst_vrc trial part 2, runner and solver of 723cddba
+(a) uninterrupted: record written, rows ['trial2.curved_channel.Cf_concave', 'trial2.curved_channel.Cf_convex'], commit 723cddba
+(b) killed between solves: exit -9, solves saved before the kill 3, record before the restart False, saved files written again 0, restart exit 0, attempt 2, entries compared 117, different 0 [] identical
+(c) killed in the middle of a solve: exit -9, solves saved before the kill 3, record before the restart False, saved files written again 0, restart exit 0, attempt 2, entries compared 117, different 0 [] identical
+left out of the comparison: run.start, run.end, run.attempt, run.out, run.machine
+PASS
