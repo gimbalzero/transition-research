@@ -4,7 +4,8 @@
   lines  every line, fitted and published constants side by side
 "fit" needs committed data only.  "lines" also needs two local files of the Kasagi laboratory (Iwamoto et al. 2002; only ratios are printed):
 https://thtlab.jp/DNS/CH12__PG.WL6 and .WL7 in data/sources/kasagi/, checked against the sums below.  "lines" stops unless the constants file is
-committed.  Changed after the judge's ruling (judge/v2_p2_frame.md, changes 8 to 10) and before the fit; no band moved."""
+committed.  The damped march behind a stalled Newton iteration was added after a first "fit" had stopped at such a stall, before
+it had given any number.  Changed after the judge's ruling (judge/v2_p2_frame.md, changes 8 to 10) and before the fit; no band moved."""
 import hashlib
 import json
 import subprocess
@@ -38,8 +39,10 @@ def solve(kind, Rt, const=None, n=200, start=1.0):
     if kind == "couette":
         q, ok = converge(s, s.start(start))
     else:
-        q, info = s.solve(s.start(start), tol=1e-9, max_iter=500)
+        q, info = s.solve(s.start(start), tol=1e-9, max_iter=150)
         ok = info["converged"]
+        if not ok:                              # the iteration can stall from the cold start: the damped march, same convergence test
+            q, ok = converge(s, s.start(start))
     if not ok:
         raise RuntimeError(f"{kind} {Rt} {cells} did not converge")
     comp, stress = (1, 6) if kind == "pipe" else (0, 5)
