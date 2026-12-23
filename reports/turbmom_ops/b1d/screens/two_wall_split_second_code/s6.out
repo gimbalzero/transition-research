@@ -1,0 +1,32 @@
+Couette field solver, small G, literal B (n=800)
+ G 0.001: B tau1 0.584326 share 0.5000 res 7e-12; V1 tau1 0.584326
+ G 1e-06: B tau1 0.583863 share 0.5000 res 7e-12; V1 tau1 0.583863
+ G 1e-10: B tau1 0.583885 share 0.5000 res 3e-05; V1 tau1 0.583862
+ G -1e-10: B tau1 0.583869 share 0.5000 res 2e-06; V1 tau1 0.583862
+body-force gap: tau(y)=t1+(t2-t1)y+beta*y(1-y); beta!=0 is force antisymmetric about mid-gap (heated vertical slot)
+ Rg 900 beta 2.0 t 0.5 B: d=-1e-09: DU 16.5205 midU-mean +6.6661 share1 1.000; d=+0e+00: DU 29.8527 midU-mean +0.0000 share1 0.500; d=+1e-09: DU 16.5205 midU-mean -6.6661 share1 0.000
+ Rg 900 beta 2.0 t 0.5 V1: d=-1e-09: DU 29.8527 midU-mean +0.0000 share1 0.500; d=+0e+00: DU 29.8527 midU-mean +0.0000 share1 0.500; d=+1e-09: DU 29.8527 midU-mean -0.0000 share1 0.500
+ Rg 900 beta -4.0 t 0.5 B: d=-1e-09: DU 9.0992 midU-mean -5.2352 share1 0.000; d=+0e+00: DU 19.5696 midU-mean +0.0000 share1 0.500; d=+1e-09: DU 9.0992 midU-mean +5.2352 share1 1.000
+ Rg 900 beta -4.0 t 0.5 V1: d=-1e-09: DU 19.5696 midU-mean +0.0000 share1 0.500; d=+0e+00: DU 19.5696 midU-mean +0.0000 share1 0.500; d=+1e-09: DU 19.5696 midU-mean -0.0000 share1 0.500
+ Rg 900 beta 0.5 t 1.0 B: d=-1e-09: DU 22.3304 midU-mean +9.3641 share1 1.000; d=+0e+00: DU 41.0585 midU-mean +0.0000 share1 0.500; d=+1e-09: DU 22.3304 midU-mean -9.3641 share1 0.000
+ Rg 900 beta 0.5 t 1.0 V1: d=-1e-09: DU 41.0585 midU-mean +0.0000 share1 0.500; d=+0e+00: DU 41.0585 midU-mean +0.0000 share1 0.500; d=+1e-09: DU 41.0585 midU-mean -0.0000 share1 0.500
+ Rg 900 beta -0.4 t 1.0 B: d=-1e-09: DU 22.1007 midU-mean -9.3074 share1 0.000; d=+0e+00: DU 40.7155 midU-mean +0.0000 share1 0.500; d=+1e-09: DU 22.1007 midU-mean +9.3074 share1 1.000
+ Rg 900 beta -0.4 t 1.0 V1: d=-1e-09: DU 40.7155 midU-mean +0.0000 share1 0.500; d=+0e+00: DU 40.7155 midU-mean +0.0000 share1 0.500; d=+1e-09: DU 40.7155 midU-mean -0.0000 share1 0.500
+ Rg 7000 beta 2.0 t 0.5 B: d=-1e-09: DU 20.1251 midU-mean +8.4654 share1 1.000; d=+0e+00: DU 37.0559 midU-mean +0.0000 share1 0.500; d=+1e-09: DU 20.1251 midU-mean -8.4654 share1 0.000
+ Rg 7000 beta 2.0 t 0.5 V1: d=-1e-09: DU 37.0559 midU-mean +0.0000 share1 0.500; d=+0e+00: DU 37.0559 midU-mean +0.0000 share1 0.500; d=+1e-09: DU 37.0559 midU-mean -0.0000 share1 0.500
+Traceback (most recent call last):
+  File "s6.py", line 17, in <module>
+    out=[run(d,rule) for d in (-1e-9,0.0,1e-9)]
+         ~~~^^^^^^^^
+  File "s6.py", line 13, in run
+    y,w,S,own,DU,Ub=plane_solve(tf,t1,t2,nu,t1-t2,rule)
+                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lena.py", line 83, in plane_solve
+    else: s.result(Re_d=abs(DU)/nu,G=G/DU**2,Re_q=abs(Ub)/nu)
+          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/b1d_row_guard.py", line 208, in result
+    self.guard._compare(self.problem, {**self.inputs, **numbers}, "after")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/b1d_row_guard.py", line 183, in _compare
+    raise NearRow(f"{stage} the solve: {text}")
+b1d_row_guard.NearRow: after the solve: couette_poiseuille G 0, Re_d 185071, Re_q 92535.5, Re_tau 4949.75: 1.01% from couette row 34

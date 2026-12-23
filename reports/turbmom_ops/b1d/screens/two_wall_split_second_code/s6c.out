@@ -1,0 +1,28 @@
+C/C* 0.500 t_i 1.000 t_o 1.250 DU 43.043 splits [0.595]
+C/C* 0.550 t_i 1.050 t_o 1.275 DU 43.699 splits [0.627]
+C/C* 0.600 t_i 1.100 t_o 1.300 DU 44.312 splits [0.661]
+C/C* 0.650 t_i 1.150 t_o 1.325 DU 44.869 splits [0.696]
+C/C* 0.700 t_i 1.200 t_o 1.350 DU 45.354 splits [0.734]
+C/C* 0.750 t_i 1.250 t_o 1.375 DU 45.743 splits [0.773]
+C/C* 0.800 t_i 1.300 t_o 1.400 DU 45.995 splits [0.815]
+C/C* 0.850 t_i 1.350 t_o 1.425 DU 46.037 splits [0.858]
+C/C* 0.900 t_i 1.400 t_o 1.450 DU 45.700 splits [0.903]
+C/C* 0.950 t_i 1.450 t_o 1.475 DU 44.371 splits [0.951]
+C/C* 1.000 t_i 1.500 t_o 1.500 DU 50.866 splits [0.5]
+C/C* 1.050 t_i 1.550 t_o 1.525 DU 44.373 splits [0.024]
+C/C* 1.100 t_i 1.600 t_o 1.550 DU 47.399 splits [0.046]
+C/C* 1.150 t_i 1.650 t_o 1.575 DU 49.141 splits [0.066]
+C/C* 1.200 t_i 1.700 t_o 1.600 DU 50.471 splits [0.085]
+C/C* 1.250 t_i 1.750 t_o 1.625 DU 51.601 splits [0.102]
+C/C* 1.300 t_i 1.800 t_o 1.650 DU 52.611 splits [0.118]
+C/C* 1.350 t_i 1.850 t_o 1.675 DU 53.540 splits [0.133]
+C/C* 1.400 t_i 1.900 t_o 1.700 DU 54.411 splits [0.146]
+C/C* 1.450 t_i 1.950 t_o 1.725 DU 55.238 splits [0.159]
+C/C* 1.500 t_i 2.000 t_o 1.750 DU 56.030 splits [0.171]
+DU 20 crossings 0
+DU 25 crossings 0
+DU 27.5 crossings 0
+DU 30 crossings 0
+DU 35 crossings 0
+DU 40 crossings 4
+downward at C/C*: [0.838, 0.85, 0.863, 0.875, 0.887, 0.9, 0.913, 0.925, 0.938, 0.95, 0.963, 0.975, 1.0]

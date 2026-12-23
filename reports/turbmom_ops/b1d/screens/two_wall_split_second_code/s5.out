@@ -1,0 +1,54 @@
+code B (field solver) vs code A; Delta U imposed, compare wall stress tau1 and U_b
+ Rg 900 t2 0.0005: n 400 tau1 err +9.1e-05 Ub err -1.7e-05 share 0.9994 (A 0.9995) res 9e-12
+ Rg 900 t2 0.0005: n 800 tau1 err +2.3e-05 Ub err -4.3e-06 share 0.9995 (A 0.9995) res 9e-12
+ Rg 900 t2 0.0005: n 1600 tau1 err +5.7e-06 Ub err -1.1e-06 share 0.9995 (A 0.9995) res 7e-12
+ Rg 900 t2 0.0005: n 3200 tau1 err +1.4e-06 Ub err -2.7e-07 share 0.9995 (A 0.9995) res 4e-12
+ Rg 900 t2 0.05: n 400 tau1 err -4.5e-05 Ub err -8.6e-05 share 0.9544 (A 0.9545) res 9e-12
+ Rg 900 t2 0.05: n 800 tau1 err -7.1e-05 Ub err -5.0e-05 share 0.9544 (A 0.9545) res 9e-12
+ Rg 900 t2 0.05: n 1600 tau1 err -7.8e-05 Ub err -4.2e-05 share 0.9544 (A 0.9545) res 9e-12
+ Rg 900 t2 0.05: n 3200 tau1 err +4.8e-05 Ub err +4.0e-05 share 0.9544 (A 0.9545) res 6e-05
+ Rg 900 t2 1.0: n 400 tau1 err +3.2e-04 Ub err +1.1e-05 share 0.6696 (A 0.6667) res 9e-12
+ Rg 900 t2 1.0: n 800 tau1 err -2.5e-05 Ub err -1.1e-05 share 0.6661 (A 0.6667) res 1e-11
+ Rg 900 t2 1.0: n 1600 tau1 err -4.1e-05 Ub err -7.4e-06 share 0.6661 (A 0.6667) res 9e-12
+ Rg 900 t2 1.0: n 3200 tau1 err +2.5e-05 Ub err +2.8e-06 share 0.6670 (A 0.6667) res 1e-11
+ Rg 900 t2 -0.3: n 400 tau1 err +2.2e-05 Ub err -5.5e-05 share 0.6974 (A 0.7000) res 9e-12
+ Rg 900 t2 -0.3: n 800 tau1 err +4.0e-06 Ub err -1.4e-05 share 0.7008 (A 0.7000) res 8e-12
+ Rg 900 t2 -0.3: n 1600 tau1 err +8.6e-07 Ub err -3.5e-06 share 0.7008 (A 0.7000) res 8e-12
+ Rg 900 t2 -0.3: n 3200 tau1 err +2.1e-07 Ub err -8.8e-07 share 0.7000 (A 0.7000) res 9e-12
+ Rg 7000 t2 0.05: n 400 tau1 err +3.0e-05 Ub err -8.9e-05 share 0.9544 (A 0.9545) res 6e-12
+ Rg 7000 t2 0.05: n 800 tau1 err -1.2e-05 Ub err -3.1e-05 share 0.9544 (A 0.9545) res 5e-12
+ Rg 7000 t2 0.05: n 1600 tau1 err -2.2e-05 Ub err -1.6e-05 share 0.9544 (A 0.9545) res 5e-12
+ Rg 7000 t2 0.05: n 3200 tau1 err +1.8e-05 Ub err +8.2e-06 share 0.9544 (A 0.9545) res 1e-05
+ Rg 7000 t2 -2.0: n 400 tau1 err +6.9e-04 Ub err +1.8e-05 share 0.3304 (A 0.3333) res 7e-12
+ Rg 7000 t2 -2.0: n 800 tau1 err -1.9e-06 Ub err +2.0e-05 share 0.3339 (A 0.3333) res 8e-12
+ Rg 7000 t2 -2.0: n 1600 tau1 err -5.8e-05 Ub err +1.0e-05 share 0.3339 (A 0.3333) res 8e-12
+ Rg 7000 t2 -2.0: n 3200 tau1 err +4.3e-05 Ub err -2.6e-06 share 0.3330 (A 0.3333) res 7e-12
+one cell moved across the split (n=400, 1600)
+ Rg 900 t2 0.05 n 400 move +1: dtau1/tau1 +1.1e-03 dUb/Ub +6.1e-04
+ Rg 900 t2 0.05 n 400 move -1: dtau1/tau1 -6.8e-05 dUb/Ub +6.5e-05
+ Rg 900 t2 0.05 n 1600 move +1: dtau1/tau1 +2.8e-04 dUb/Ub +1.3e-04
+ Rg 900 t2 0.05 n 1600 move -1: dtau1/tau1 -1.6e-05 dUb/Ub -1.4e-05
+ Rg 900 t2 0.0005 n 400 move +1: dtau1/tau1 +5.5e-08 dUb/Ub +3.0e-08
+ Rg 900 t2 0.0005 n 400 move -1: dtau1/tau1 -7.1e-08 dUb/Ub -3.9e-08
+ Rg 900 t2 0.0005 n 1600 move +1: dtau1/tau1 +9.0e-09 dUb/Ub +4.9e-09
+ Rg 900 t2 0.0005 n 1600 move -1: dtau1/tau1 -9.7e-09 dUb/Ub -5.3e-09
+ Rg 7000 t2 0.01 n 400 move +1: dtau1/tau1 +1.1e-04 dUb/Ub -7.7e-05
+ Rg 7000 t2 0.01 n 400 move -1: dtau1/tau1 -2.9e-04 dUb/Ub -2.9e-04
+ Rg 7000 t2 0.01 n 1600 move +1: dtau1/tau1 +1.7e-06 dUb/Ub +3.7e-07
+ Rg 7000 t2 0.01 n 1600 move -1: dtau1/tau1 -9.9e-05 dUb/Ub -5.2e-05
+Couette in the field solver, G=0, literal rule
+ Rg 900 dU 30 n 400: tau1 2.406493 tau2 2.406493 wall1 share 0.9997 res 1e-02 it 3999
+ Rg 900 dU 30 n 800: tau1 1.560546 tau2 1.560546 wall1 share 0.9979 res 1e-03 it 3999
+ Rg 900 dU 30 n 1600: tau1 1.712029 tau2 1.712029 wall1 share 0.9997 res 5e-03 it 3999
+ Rg 900 dU 40.6 n 400: tau1 2.836540 tau2 2.836540 wall1 share 0.9932 res 9e-03 it 3999
+ Rg 900 dU 40.6 n 800: tau1 2.975453 tau2 2.975453 wall1 share 0.9989 res 1e-03 it 3999
+ Rg 900 dU 40.6 n 1600: tau1 2.838938 tau2 2.838938 wall1 share 0.9988 res 3e-03 it 3999
+ Rg 7000 dU 50 n 400: tau1 3.173124 tau2 3.173124 wall1 share 0.9989 res 2e-02 it 3999
+ Rg 7000 dU 50 n 800: tau1 1.224322 tau2 1.224322 wall1 share 0.9281 res 1e-02 it 3999
+ Rg 7000 dU 50 n 1600: tau1 1.560579 tau2 1.560579 wall1 share 0.9698 res 1e-02 it 3999
+ Rg 900 dU 25 n 400: tau1 1.145394 tau2 1.145394 wall1 share 0.9961 res 6e-04 it 3999
+ Rg 900 dU 25 n 800: tau1 0.828026 tau2 0.828026 wall1 share 0.9794 res 1e-02 it 3999
+ Rg 900 dU 25 n 1600: tau1 1.126829 tau2 1.126829 wall1 share 0.9994 res 2e-03 it 3999
+ Rg 900 dU 35 n 400: tau1 2.197784 tau2 2.197784 wall1 share 0.9991 res 7e-04 it 3999
+ Rg 900 dU 35 n 800: tau1 1.197392 tau2 1.197392 wall1 share 0.9862 res 2e-02 it 3999
+ Rg 900 dU 35 n 1600: tau1 1.624189 tau2 1.624189 wall1 share 0.9894 res 1e-02 it 3999

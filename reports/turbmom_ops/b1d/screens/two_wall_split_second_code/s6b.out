@@ -1,0 +1,9 @@
+moving-wall annulus, pressure gradient against motion (tau=C/r+r/2), through equal wall stresses C*=ri*ro/2
+ alpha 0.1 Rg 900 B: DU just below/above C*: 14.8591 / 18.0500 (jump +3.191, +21.5%); downward steps in scan 18, largest down -11.620
+ alpha 0.1 Rg 900 V1: DU just below/above C*: 30.0610 / 30.0610 (jump +0.000, +0.0%); downward steps in scan 0, largest down 0.089
+ alpha 0.1 Rg 7000 B: DU just below/above C*: 18.8704 / 22.0428 (jump +3.172, +16.8%); downward steps in scan 15, largest down -13.036
+ alpha 0.1 Rg 7000 V1: DU just below/above C*: 38.0521 / 38.0521 (jump +0.000, +0.0%); downward steps in scan 0, largest down 0.110
+ alpha 0.5 Rg 900 B: DU just below/above C*: 26.8138 / 28.3069 (jump +1.493, +5.6%); downward steps in scan 13, largest down -14.642
+ alpha 0.5 Rg 900 V1: DU just below/above C*: 50.8658 / 50.8658 (jump +0.000, +0.0%); downward steps in scan 0, largest down 0.160
+ alpha 0.5 Rg 7000 B: DU just below/above C*: 33.0767 / 34.5669 (jump +1.490, +4.5%); downward steps in scan 11, largest down -10.419
+ alpha 0.5 Rg 7000 V1: DU just below/above C*: 63.3820 / 63.3820 (jump +0.000, +0.0%); downward steps in scan 0, largest down 0.194

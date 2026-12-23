@@ -1,0 +1,13 @@
+step 4: pressure driven, form B vs V1
+ annulus 0.1 Rg 900: tau_s=0.0; zero of stress 0.29442537; split B 0.29442537; Ub B/V1-1 +0.0e+00; CB-CV +0.0e+00; t1,t2 0.6845,-0.4815
+ annulus 0.1 Rg 30000: tau_s=0.0; zero of stress 0.28192762; split B 0.28192762; Ub B/V1-1 +0.0e+00; CB-CV +0.0e+00; t1,t2 0.6396,-0.4860
+ annulus 0.5 Rg 900: tau_s=0.0; zero of stress 0.43822704; split B 0.43822704; Ub B/V1-1 +0.0e+00; CB-CV +0.0e+00; t1,t2 0.5342,-0.4829
+ annulus 0.5 Rg 30000: tau_s=0.0; zero of stress 0.43303810; split B 0.43303810; Ub B/V1-1 +0.0e+00; CB-CV +0.0e+00; t1,t2 0.5268,-0.4866
+ annulus 0.9 Rg 900: tau_s=0.0; zero of stress 0.49064887; split B 0.49064887; Ub B/V1-1 +0.0e+00; CB-CV +0.0e+00; t1,t2 0.5040,-0.4964
+ annulus 0.9 Rg 30000: tau_s=0.0; zero of stress 0.48982976; split B 0.48982976; Ub B/V1-1 +0.0e+00; CB-CV +0.0e+00; t1,t2 0.5032,-0.4972
+ curved 3.0 Rg 900: tau_s=0.0; zero of stress 0.30394122; split B 0.30394122; Ub B/V1-1 +0.0e+00; CB-CV +0.0e+00; t1,t2 -0.1290,0.1791
+ curved 3.0 Rg 30000: tau_s=0.0; zero of stress 0.28710710; split B 0.28710710; Ub B/V1-1 +0.0e+00; CB-CV +0.0e+00; t1,t2 -0.1214,0.1829
+ curved 8.0 Rg 900: tau_s=0.0; zero of stress 0.42592368; split B 0.42592368; Ub B/V1-1 +0.0e+00; CB-CV +0.0e+00; t1,t2 -0.0584,0.0653
+ curved 8.0 Rg 30000: tau_s=0.0; zero of stress 0.41660258; split B 0.41660258; Ub B/V1-1 +0.0e+00; CB-CV +0.0e+00; t1,t2 -0.0571,0.0663
+ curved 30.0 Rg 900: tau_s=0.0; zero of stress 0.48388525; split B 0.48388525; Ub B/V1-1 +0.0e+00; CB-CV +0.0e+00; t1,t2 -0.0165,0.0168
+ curved 30.0 Rg 30000: tau_s=0.0; zero of stress 0.47793609; split B 0.47793609; Ub B/V1-1 +0.0e+00; CB-CV +0.0e+00; t1,t2 -0.0163,0.0170

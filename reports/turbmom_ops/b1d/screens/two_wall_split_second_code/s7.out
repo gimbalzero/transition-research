@@ -1,0 +1,8 @@
+annulus 0.1 Rg 900: DU below/above C* 14.8591 / 18.0500
+annulus 0.1 Rg 7000: DU below/above C* 18.8703 / 22.0427
+annulus 0.5 Rg 900: DU below/above C* 26.8138 / 28.3069
+annulus 0.5 Rg 7000: DU below/above C* 33.0766 / 34.5668
+body force Rg 900 beta 2.0 t 0.5: DU 16.5205 / 16.5205
+body force Rg 900 beta -4.0 t 0.5: DU 9.0992 / 9.0992
+body force Rg 900 beta 0.5 t 1.0: DU 22.3304 / 22.3304
+body force Rg 900 beta -0.4 t 1.0: DU 22.1006 / 22.1006

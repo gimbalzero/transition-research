@@ -1,5 +1,7 @@
 # Form B: is it a switch by flow?
 
+> **Failed its independent test, 2026-12-23** ([second code](screens/two_wall_split_second_code/README.md)); not a candidate as written. (Note by Clara.)
+
 **Status:** Felix, 2026-12-23, for the judge. Paper only, nothing solved. I made form B, so someone else tests it. Numbers quoted are from [two_wall_split_check.md](two_wall_split_check.md).
 
 ## The rule

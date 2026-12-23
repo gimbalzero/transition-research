@@ -1,0 +1,15 @@
+Rg 900 dU 30 V1   : tau 0.583862 share 0.5000 res 7e-12 it 43
+Rg 900 dU 30 Btol : tau 0.583862 share 0.5000 res 7e-12 it 43
+Rg 900 dU 30 B    : tau 1.589768 share 0.9984 res 4e-03 it 1499
+Rg 900 dU 40.6 V1   : tau 1.000029 share 0.5000 res 6e-12 it 43
+Rg 900 dU 40.6 Btol : tau 1.000029 share 0.5000 res 6e-12 it 43
+Rg 900 dU 40.6 B    : tau 2.836285 share 0.9977 res 1e-02 it 1499
+Rg 7000 dU 50 V1   : tau 0.970911 share 0.5000 res 9e-12 it 41
+Rg 7000 dU 50 Btol : tau 0.970911 share 0.5000 res 9e-12 it 41
+Rg 7000 dU 50 B    : tau 1.622965 share 0.9866 res 2e-02 it 1499
+Rg 900 dU 25 V1   : tau 0.422570 share 0.5000 res 7e-12 it 43
+Rg 900 dU 25 Btol : tau 0.422570 share 0.5000 res 7e-12 it 43
+Rg 900 dU 25 B    : tau 1.235281 share 0.9975 res 7e-03 it 1499
+Rg 900 dU 35 V1   : tau 0.767843 share 0.5000 res 6e-12 it 43
+Rg 900 dU 35 Btol : tau 0.767843 share 0.5000 res 6e-12 it 43
+Rg 900 dU 35 B    : tau 2.135229 share 0.9991 res 7e-03 it 1499

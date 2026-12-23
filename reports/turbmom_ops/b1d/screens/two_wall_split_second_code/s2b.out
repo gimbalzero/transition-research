@@ -1,0 +1,5 @@
+fraction of tau in [0.5,2] with computed tau_s != tau: 0.088
+Rg 900 tau=1.592840790217692 tau_s-tau=+2.2e-16: B wall1 share 1.0000, DU_B/DU_V1-1 -0.4587
+Rg 900 tau=1.8266745105324402 tau_s-tau=+2.2e-16: B wall1 share 1.0000, DU_B/DU_V1-1 -0.4590
+Rg 7000 tau=1.592840790217692 tau_s-tau=+2.2e-16: B wall1 share 1.0000, DU_B/DU_V1-1 -0.4668
+Rg 7000 tau=1.8266745105324402 tau_s-tau=+2.2e-16: B wall1 share 1.0000, DU_B/DU_V1-1 -0.4670

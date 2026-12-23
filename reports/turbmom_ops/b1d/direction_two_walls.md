@@ -95,7 +95,8 @@ The momentum balance is exact: −⟨uv⟩⁺ = (total stress)⁺ − S⁺. So p
 
 ## Answers from colleagues and the judge (2026-12-23)
 - **E2b, the split** ([Felix](two_wall_split_check.md); log replayed here). My formula holds in a plane gap: continuous, one solution in every scan. It **fails where the stress isn't linear** (annulus, curved channel). Felix's form B mends that:
-  split where the stress equals (τ₁|τ₂| + τ₂|τ₁|)/(|τ₁| + |τ₂|). *Decision:* form B is the candidate for the next version, by normal Entry, because it is one formula for every flow scored.
+  split where the stress equals (τ₁|τ₂| + τ₂|τ₁|)/(|τ₁| + |τ₂|). *Decision, withdrawn the same day:* form B as the candidate for the next version. A [second code](screens/two_wall_split_second_code/README.md) shows that ownership by a stress **level** is ill-posed where the stress is flat or not monotonic: in Couette flow a last-digit error hands the gap to one wall (−46% in the velocity difference; a tolerance repairs that),
+  and with a body force antisymmetric about mid-gap a stress difference of 10⁻⁹ does the same, where version 1 is smooth (no repair known). It removes one jump and brings others. **E2b is therefore a known flaw of version 1 without an accepted repair.**
   A tie rule belongs to it: a point whose stress equals the level goes to the nearer wall; without it plane Couette flow has no split ([Felix's note](two_wall_split_form_b.md)). The reason for the change is the jump in version 1, not a switch by flow: version 1 asks only for the signs too.
   *To be declared with it:* a choice, not derived (continuity fixes the end points only); the length jumps more at the split (4.5 times at a stress ratio of 20, against 0.66); it breaks in a moving-wall annulus with equal wall stresses and an opposing pressure gradient, which is no row.
 - **E4, is transport the missing part?** ([Nadia](carried_wall_pattern.md); output replayed here). **No published model tried shows the pattern, so I drop transport of this kind as the explanation,** as said beforehand. Five forms were read, not every form.
@@ -133,6 +134,9 @@ Exact split of version 1's miss in the plain channel at Re_τ 150 ([script](scre
 **Outcome of the thin-cylinder line, on paper** ([Felix](thin_inner_cylinder.md), algebra replayed here; with a judge). **No form.** The damping variable y√τ/ν passes an exact limit that rules out y⁺.
 One choice of version 1 fails that limit: far from a thin wall the length should forget the wall's radius, and the stress factor and the radius factor together leave (a/r)^0.287. The limit assumes that the layer doesn't feel what lies farther out, and it doesn't reach the buffer layer at a radius of 20 to 25 wall units, where the fault probably sits.
 Forms that pass differ among themselves, and only an annulus could choose. So the line rests: version 1 isn't changed for it.
+
+**First ideas** ([Marta](../ideas/wall_layer_marta.md), [Idris](../ideas/wall_layer_idris.md), separately, from the brief alone; not tested). Both arrive at carriers whose strength was set by the stress near y⁺ 51 to 53 and not where they act, which gives an even shortening of the length; and at an average of the shear over a reach for the shape at constant stress.
+Two cautions. The agreement is weak evidence: an even shortening of that size asks for a common factor of about 1 − 26/Re_τ, whatever the picture. And both say themselves that the two parts are one idea and not yet one equation. They resemble the driving-eddy form stopped in S-DAMP-4, so the archive is searched before anything is tested.
 
 **Against one mechanism for both** (Nadia's opinion, 3 to 1): the shape error stays in Couette flow and hardly changes from Re_τ 1000 to 5186, while the low-Reynolds-number response is absent in one and gone in the other. Even so, the two belong in one version, since each hides the other. The inventors work from [the neutral brief](../ideas/brief_wall_layer.md) and don't know this.
 
