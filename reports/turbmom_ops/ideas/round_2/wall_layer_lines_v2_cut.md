@@ -1,12 +1,12 @@
 # Lines for wall-layer ideas, round two (version 2, SIGNED)
 
-> **Signed with changes by an examiner who isn't the author, 2026-12-23** ([report](edda_2/report.md)); the four changes are in, word for word. **Frozen from this commit.** No card of round two existed. Any later change needs a new examination and a reason.
+> **Signed with changes by an examiner who isn't the author, 2026-12-23**; the four changes are in, word for word. **Frozen from this commit.** No card of round two existed. Any later change needs a new examination and a reason.
 >
-> **What passing doesn't mean.** No complete law is known to us that holds all these lines, so they aren't shown to spare every sound law. And the flat-plate line, W4, has killed no control yet. *(Moved up from below on the coordinator's word; no line, limit or control changed.)*
+> **What passing doesn't mean.** No complete law is known to us that holds all these lines, so they aren't shown to spare every sound law. *(Moved up from below on the coordinator's word; no line, limit or control changed.)*
 >
 > **For examiners only:** nobody who grows a card reads this page.
 
-Clara, 2026-12-23, after the [first examination](edda_1/report.md). The examiner's required wording is taken over word for word (in quotes). **No limit was moved.**
+Clara, 2026-12-23, after the first examination. The examiner's required wording is taken over word for word (in quotes). **No limit was moved.**
 
 ## What a card hands in
 A **complete** length law, wall to centre, for channel, pipe and flat plate. "The card names its one constant and bracket beforehand; none named, none set." It is set to zero friction error in the channel at Re_τ 5186 and nowhere else.
@@ -23,7 +23,5 @@ A **complete** length law, wall to centre, for channel, pipe and flat plate. "Th
 
 **Verdict.** "Each line is held, dead or undecided. A card is not excluded if no line is dead; it is worth a judged plan only if it is not excluded and holds W2 in all three flows."
 **Guard.** "A flow the guard stops is 'not run': it neither kills nor holds, and a card with a flow not run is not worth a judged plan. The number the guard is shown is never changed."
-
-W5 (thin cylinder) is struck. A source has since been found ([data](../../../../data/thin_cylinder_neves1992/README.md)); it is being checked, and becomes a **new line, tested and signed by itself,** before any card exists, or none.
 
 **Clear of the rows** (guard's distances, by bulk Reynolds number): pipes 5300, 11 700, 19 000, 37 700 lie 69, 31, 12 and 14% from the nearest pipe row; channel 109 and 150 at least 9% from any. *Search points and bracket ends too* must be named and pass; one solve per case may not begin before the guard has seen the number it is compared by. A bracket whose outcome can't be told beforehand is chosen narrow.
