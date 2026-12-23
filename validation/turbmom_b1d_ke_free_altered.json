@@ -1,0 +1,6 @@
+{
+  "what": "A deliberately ALTERED model, not Launder-Sharma: used only to exercise the plane jet, round jet and plane wake (starts, grid convergence, launch and reader path) without solving those frozen cases with the published constants. Fixed before the first solve; not tuned, not changed afterwards.",
+  "CMU": 0.072,
+  "C2": 2.30,
+  "published": {"CMU": 0.09, "C2": 1.92}
+}

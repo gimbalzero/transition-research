@@ -1,0 +1,239 @@
+{
+ "column": "Launder-Sharma k-epsilon",
+ "format": "b1d-ke-1",
+ "model": "ke",
+ "provenance": {
+  "commit": "c75d57e371b7b2033e6b0a42253b1a25d4d8a5b4",
+  "script": "tools/b1d_ke_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_ke.py": "35d4c7e3be909a8ea3ab8bc4f080a6178e2eebbddaeba9f6116a0d1b390de142",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2"
+  },
+  "tool_sha256": {
+   "tools/b1d_ke_rows.py": "505f682e1d5fc1ff80fba83036877bbe01a2411bb9713c663fde2af247d1eacd",
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "cp_kkh.Retau_fixed.CP1": {
+   "column": "Launder-Sharma k-epsilon",
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       147.943755397384,
+       147.88872454674927,
+       147.87463366443257,
+       147.87108641379004,
+       147.8701977040404
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       147.94375539787342,
+       147.8887245468529,
+       147.87463366391862,
+       147.8710864137888,
+       147.87019770404038
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "Uw_delta_over_nu": 1800.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00434
+   },
+   "newton_correction": {
+    "main": 5.763969778119487e-09
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "scaled_residual": {
+    "largest_accepted_by_grid": {
+     "1600": 1.3157864212021646e-10,
+     "200": 1.0761879686568735e-11,
+     "3200": 1.8422249351498804e-10,
+     "400": 2.755706898581583e-10,
+     "800": 1.410267214982429e-09
+    },
+    "limit": 0.0001,
+    "refused": 0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 17.355436745014543,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 147.88872454682607,
+       "values": [
+        147.943755397384,
+        147.88872454674927
+       ]
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 17.355436745054448,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 147.88872454686148,
+       "values": [
+        147.94375539787342,
+        147.8887245468529
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 148.0,
+   "w": 0.005
+  },
+  "cp_kkh.Retau_moving.CP1": {
+   "column": "Launder-Sharma k-epsilon",
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       78.96736818767425,
+       79.07038100282564,
+       79.09673013850431,
+       79.10336151394361,
+       79.10502279151433
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       78.96736818793451,
+       79.07038100263276,
+       79.0967301394625,
+       79.10336151394361,
+       79.10502279151433
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "Uw_delta_over_nu": 1800.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00434
+   },
+   "newton_correction": {
+    "main": 5.763969778119487e-09
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "scaled_residual": {
+    "largest_accepted_by_grid": {
+     "1600": 1.3157864212021646e-10,
+     "200": 1.0761879686568735e-11,
+     "3200": 1.8422249351498804e-10,
+     "400": 2.755706898581583e-10,
+     "800": 1.410267214982429e-09
+    },
+    "limit": 0.0001,
+    "refused": 0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 17.34770782489023,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 79.09673013851919,
+       "values": [
+        79.07038100282564,
+        79.09673013850431
+       ]
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 17.34770782469262,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 79.09673013894617,
+       "values": [
+        79.07038100263276,
+        79.0967301394625
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 79.0,
+   "w": 0.005
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T22:44:02+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz; host 5bce98f7",
+  "out": "d8ae3b63de5f",
+  "start": "2026-12-22T22:43:59+00:00"
+ },
+ "solver": "wall",
+ "trial": false
+}

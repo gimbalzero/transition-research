@@ -1,0 +1,6 @@
+Second code with and without the level-0 fallback, ALTERED model, off the rows [src/turbmom/b1d_ke_second_shear.py sha256:191ed7332bea5cab]
+plane_jet   fallback acted False | settled with True, without True | relative difference 0.0e+00 | bit for bit True
+round_jet   fallback acted False | settled with True, without True | relative difference 0.0e+00 | bit for bit True
+plane_wake  fallback acted False | settled with True, without True | relative difference 0.0e+00 | bit for bit True
+mixing_r06  fallback acted False | settled with True, without True | relative difference 0.0e+00 | bit for bit True
+largest relative difference 0.0e+00

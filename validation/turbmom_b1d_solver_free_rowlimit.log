@@ -1,0 +1,5 @@
+B1D free shear, k-omega beside r = 0.6 at the rows' limit 1e-3 [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
+r=0.5 start x1 : turbulent; pair [400, 800]; finer grids to 3200, labels ['finer grid failed']; grids with a failed solve [1600]
+r=0.5 start x10: turbulent; pair [400, 800]; finer grids to 3200, labels ['finer grid failed']; grids with a failed solve [1600]
+r=0.55 start x1 : turbulent; pair [400, 800]; finer grids to 3200, labels ['finer grid failed']; grids with a failed solve [1600]
+r=0.55 start x10: turbulent; pair [400, 800]; finer grids to 3200, labels ['finer grid failed']; grids with a failed solve [1600]

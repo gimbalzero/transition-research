@@ -1,4 +1,4 @@
-B1D off-row sweep, couette: per solve and start, first code against second code; diff in units of 0.1 %; second code @f: start f of its list [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_second.py sha256:3458d9c868e80f053cc07416afd8e942acab2c8363b6ae57958f53cc9db0b823]
+B1D off-row sweep, couette: per solve and start, first code against second code; diff in units of 0.1 %. Which start of its list the second code takes is decided by rounding on some cases and is not printed; when the first does not settle the others are run, and one settling more than 0.1 % from the value used is always printed, as @used[also@other] (reports/turbmom_ops/b1d/second_code_starts.md) [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_second.py sha256:3458d9c868e80f053cc07416afd8e942acab2c8363b6ae57958f53cc9db0b823]
 couette               0 sa   main   start 1: first turbulent   second turbulent   diff    0.09 PASS
 couette               0 sa   main   start 2: first turbulent   second turbulent   diff    0.09 PASS
 couette               0 kw   main   start 1: first turbulent   second turbulent   diff    0.08 PASS
@@ -69,6 +69,6 @@ couette              11 sa   main   start 1: first turbulent   second turbulent 
 couette              11 sa   main   start 2: first turbulent   second turbulent   diff    0.22 PASS
 couette              11 kw   main   start 1: first turbulent   second turbulent   diff    0.12 PASS
 couette              11 kw   main   start 2: first turbulent   second turbulent   diff    0.12 PASS
-couette              11 sst  main   start 1: first turbulent   second turbulent@0.1 diff    0.11 PASS
-couette              11 sst  main   start 2: first turbulent   second turbulent@0.1 diff    0.11 PASS
+couette              11 sst  main   start 1: first turbulent   second turbulent   diff    0.11 PASS
+couette              11 sst  main   start 2: first turbulent   second turbulent   diff    0.11 PASS
 solves passed 72, failed 0, second code not settled 0

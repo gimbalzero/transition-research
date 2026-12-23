@@ -108,8 +108,26 @@ def plan(rows):
     return out
 
 
+def layers(ids, rows):
+    """the part's rows in groups that ask for each quantity once.  More than one group only where rows differ in an input the
+    rule's equations do not hold (rotation): the same case, one record a row, each group from its own rows' start.  The last
+    row of each quantity is in the first group, whose start is the one `plan` gave the case."""
+    left, out = list(ids), []
+    while left:
+        group = {quantity_key(rows[i]): i for i in left}
+        out.append([i for i in left if i in group.values()])
+        left = [i for i in left if i not in group.values()]
+    return out
+
+
 def solve_part(case, ids, rows):
     """{row_id: row record} of one part."""
+    if case is not None and len(layers(ids, rows)) > 1:
+        bare, out = {k: v for k, v in case.items() if k not in ("utau", "delta")}, {}
+        for group in layers(ids, rows):
+            refs = {quantity_key(rows[i]): rows[i]["value_centre"] for i in group if rows[i]["value_centre"] is not None}
+            out.update(solve_part(dict(bare, **start_guess(case, refs)), group, rows))
+        return {i: out[i] for i in ids}
     out = {}
     for rid in ids:
         row = rows[rid]

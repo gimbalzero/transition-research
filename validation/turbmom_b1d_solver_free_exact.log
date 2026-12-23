@@ -1,0 +1,10 @@
+B1D free shear, constant eddy viscosity 0.003, n = 6400; err in units of 1e-4 (pass <= 1.000) [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667]
+plane_jet   err    0.000 PASS
+round_jet   err    0.027 PASS
+plane_wake  err    0.003 PASS
+round_wake  err    0.003 PASS
+mixing_r0   err    0.037 PASS
+mixing_r06  err    0.125 PASS
+mixing_r09  err    0.762 PASS
+mixing_r03  err    0.049 PASS
+failed: 0

@@ -4,6 +4,8 @@
 audited: the Corenflos target (below). The accidental run agrees with this one exactly in all 24 finished parts (1080 numbers, 0 differences;
 [report](../../judge/b1d_accidental_comparison.md)); that is the same code, so no independent check. Quote [scores.md](scores.md) together with this page.
 
+**Second edition of the limits (2026-12-22):** the same answers scored again, side by side, in [scores_edition2.md](scores_edition2.md).
+
 ## State with the scores
 
 - **Count and what it means.** S-A 22 of 114, k-ω 20 of 114. Median error 6.2% and 9.4% (2.4% and 6.7% without rotation and curvature). 82 of the 114
@@ -27,3 +29,12 @@ audited: the Corenflos target (below). The accidental run agrees with this one e
 - Disclosed: a summary of the adapter's output printed grid values of annulus records (inner wall, radius ratios 0.0244 to 0.5, both models) to the coordinator just before the one publish call. The
   answers were already written and nothing was changed after it.
 - Files: `records/`, `runs.jsonl`, `logs/` (shard logs), `answers.json` with its notes, `scores.md`; the publish call is in `../publishes.jsonl`.
+
+**Solver check, 2026-12-22** ([ruling](../../judge/b1d_solver_check_runs12.md)): every part was solved again and matched its record bit for bit, and no accepted solve is
+falsely converged; no status or score changes. Two things to say with the scores: six rows (five CPQS, Corenflos intermediate) were started with the scored wall's
+friction velocity on both walls, where SPEC section 4 asks for each wall's own (own-wall starts: same statuses, at most 0.029 of the grid limit apart); and the eight
+accepted sink-flow solves at K 1.5e-6 (k-ω, SST) exceeded the residual criterion set beforehand, at free-stream nodes, without effect on the value.
+
+**Valid states, 2026-12-23** ([ruling](../../judge/b1d_kw_sink_omega_sign.md)): scores upheld. On an emulated AVX2 machine, one start of k-ω at K = 2.75e-6 gave states
+with an invalid ω that the solver called converged; the published values come from valid states, and both rows fail either way. Injection/suction was left out of
+the scan, and S-A, which has no ω, was not scanned.

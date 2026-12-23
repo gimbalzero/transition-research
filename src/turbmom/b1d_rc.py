@@ -19,6 +19,9 @@ CONSTANTS = {"sa": (1.0, 12.0, 1.0), "sst": (1.0, 2.0, 1.0)}      # c_r1, c_r2, 
 MODELS = ("sa", "sst")
 FLOWS_FULL_WIDTH = ("rotating_channel",)
 _Problem, _setup, _outputs, _splu = b1d.Problem, b1d.setup, b1d.outputs, b1d.splu
+if not isinstance(_Problem, type):                    # b1d_ke was imported first and put its dispatcher there
+    from . import b1d_ke
+    _Problem = b1d_ke._Frozen
 
 
 def invariants(planar, a, s, q, om, Om):

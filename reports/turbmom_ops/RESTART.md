@@ -1,86 +1,104 @@
 # turbmom: where the work stands
 
 One page, rewritten when the state changes. Dated history: [RESTART_history.md](RESTART_history.md).
-Last rewritten 2026-12-22.
+Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbeat-ptolemy-prz23u`; main is behind it (see "Merging").
 
-## Now: finish 1-D
+## Who decides, and the aim
 
-- **Benchmark definition: complete.** 119 scored rows are FROZEN WITH LIMITS (108 wall-bounded, 5 free shear, 6
-  transitional roughness): [b1d/SPEC.md](b1d/SPEC.md), judge reports `judge/b1d_spec_draft4_gate.md` and
-  `judge/b1d_f7_f5t_gate.md`. No model has been scored on it.
-- **Wall-flow solver: UPHELD WITH LIMITS, final file 39a2ce0** ([final check](judge/b1d_solver_wall_final.md)); any edit to `src/turbmom/b1d.py` reopens it. Its logs are being
-  made on that file. A wall row with a correction above 1e-5 is "held" until the judge has read it (SPEC section 4 step 3). Branch `claude/b1d-solver-1d`.
-- **Free-shear solver: UPHELD WITH LIMITS, final file 2ffc6a8b** ([final check](judge/b1d_solver_free_final.md)); any edit to `src/turbmom/b1d_free.py` reopens it. S-A and
-  SST may be scored once the row runner is shown on r = 0.3 and `compare` agrees; k-ω after conditions B to E there. Its long logs are running. Branch `claude/b1d-solver-free`.
-- **First scored run** (S-A and k-ω on the wall flows): rules, tick list, accepted limits and the accident of 2026-12-22 (some of these rows
-  solved before launch, unseen) in [launch1.md](b1d/launch1.md). The row runner is frozen with limits at 3527e1b, branch `claude/b1d-row-runner`: its tool files must not
-  change before SST and free shear are scored. **Done 2026-12-22** ([run1](b1d/run1/README.md), run 34559957053a): S-A 22 of 114, k-ω 20 of 114;
-  audit upheld with limits. The accidental run agrees exactly. Open: the Corenflos Couette-type target, which contradicts the
-  Couette rows (changing a target or limit is the owner's decision). Next: SST on the wall flows, then free shear.
-- **Version 1 (`principle-c1`):** its [statement](b1d/version1_statement.md) is frozen. Its solver is upheld with
-  limits at 210b34f ([difference check](judge/b1d_version1_solver_diffcheck.md)); its later changes (883c1cc8, Newton-correction measure) also
-  ([difference check 2](judge/b1d_version1_solver_diffcheck2.md), with what is still owed before scoring). Branch `claude/b1d-version1-statement`. Scored on 117 rows only after SST's scores are judged.
-- **CI on main** had its first full green run since 2026-12-15 on 2026-12-22 (51026929894). The run, the runner and the wall solver are on
-  `claude/upbeat-ptolemy-prz23u`, not on main: they are merged when the wall solver's last supporting logs (sinkfloor, status, residual, curved
-  grid) are remade, because CI would replay the old ones and fail.
-- **Can all targets be met at once? Not as frozen.** [Check](b1d/target_consistency.md), [judge: upheld with limits](judge/b1d_target_consistency_audit.md).
-  The two Corenflos Couette-type rows contradict the Couette rows and the source's own near-wall profile; the other three Corenflos limits (1%) are
-  tighter than the source allows; Superpipe and the pipe simulations contradict narrowly. The owner gave this decision to the coordinator (2026-12-22, about
-  14:40 UTC). **Decided, not in force until the exact amendment is judged:** (1) the two Couette-type rows stay in the tables but are not scored: the
-  source's near-wall points need a friction velocity at least 9 to 12% above its own table; (2) the other affected limits follow SPEC section 5
-  plus a stress-balance check on the source's own data, no wall law and no model; (3) the pipe pair gets its cross-source difference. The
-  [Gate](judge/b1d_target_amendment_gate.md), [second](judge/b1d_target_amendment_gate2.md): (1) and (2) approved with the judge's wording; (3) must be one rule for every row, computed for all rows
-  and judged again. All three then come into force together, before SST is scored if possible. A contradictory annulus pair was found too. The
-  coordinator had seen the S-A and k-ω scores before deciding, so: the judge rules from the sources without scores, nobody works out which
-  verdicts change before that, the new limits apply to every model alike, and the counts under the old limits stay published beside the new.
-- **SST** (wall flows) waits for those supporting logs, the curved grid log above all; estimated at least 4.7 core-hours, most of it in the curved channel.
-- **Everything else is paused** by the owner.
+- The coordinator has the owner's full authority until it is taken back (`AGENTS.md`, working rules, with the few things still asked first).
+- The aim: our rule passes **everything in 1-D, 100%**, however long it takes, without fitting to rows and without per-flow cases. Then 2-D,
+  then 3-D, each with the same six-step setup first ([parked_2d_3d](parked_2d_3d/README.md)). Everything outside 1-D is paused.
+- The loop between versions: [b1d/versions.md](b1d/versions.md). The two injection/suction rows are the final check and stay closed.
 
-## Mandate, 2026-12-22 about 04:05 UTC, for 24 hours (owner)
+## 1-D benchmark and the standard models
 
-The coordinator directs the 1-D research, with the aim that our rule, in whatever form the derivation takes, passes all of
-B1D. Included: the choice of foundation, derivations, screens, freezes, helper tasks, and scoring judged versions.
-The coordinator reads it as not including: a changed target, limit or row; the sealed set; 2-D or 3-D; our rule scored
-before the three standard models; other models than the standing rules allow. The research rules hold. The limit of three
-helper sessions is lifted for these 24 hours (owner).
-The owner then gave full authority over the decisions in between. Used so far: the conditions for versions in SPEC section 9.
-Register of versions and screens: [b1d/versions.md](b1d/versions.md).
-Physics so far (screen-grade): no single ingredient was found that repairs rotation, curvature and the moving wall. Factors on
-the principle's length (C1, C2) are killed: on the destabilised side the simulated stress is carried at a small mean
-gradient, which no factor tested on a mixing length gives. The published stress-transport model
-(EB-RSM, C3) is not adopted ([screen](b1d/screen_rsm.md)): at mild rotation it responds too strongly on the calmed wall, and at mild
-curvature too weakly. Its failing term is not named. A roll equation on the straight-channel eddy viscosity is killed
-([report](ideas/inventor/2026-12-22_roll_carried_stress.md)); the inventor argues that rotation and curvature can drive rolls by a
-linear instability and plane Couette cannot, so one such mechanism does not cover both. The same roll equation on
-the stress model's own viscosity is killed too ([screen](b1d/screen_roll.md)): rolls grow and could repair the concave wall, but do nothing for the convex one. The published stress model's errors are its own: a second code agrees within 0.05% and 12 of 12 published values are reproduced (
-[second code](b1d/rsm_second_code.md)); near Ro 0.15 it has a fold and an oscillating state. In the rotating pipe its pressure-strain for the shear stress is
-the failing term ([report](ideas/inventor/2026-12-22_stabilised_walls.md)): it turns the axial stress into the azimuthal one too strongly. The simulated u_θu_z is only 0.04 to 0.08 of the model's (Ashton et al. 2019), which confirms that; but the
-lead drawn from it, less turning of elongated eddies, is dead ([follow-up](ideas/inventor/2026-12-22_stabilised_walls_followup.md)). A new rapid-pressure model must first pass two
-numbers on the pipe: cancel nearly all of the Coriolis source of u_θu_z, and raise the loss of u_zu_r by about 2Ωk/ε. The stable and the convex wall err in opposite
-directions, so no single added term is known. Next choice of mechanism: after version 1's scores show where it misses. No candidate at hand is expected to pass every row.
+- **Edition 2 of [SPEC](b1d/SPEC.md) is in force:** 117 scored rows (106 wall, 5 free shear, 6 transitional roughness). Every change is in
+  SPEC's change table with its reason and judge report.
+- **Run 1** (wall flows, 112 rows that run; edition 1 in brackets): S-A 26 (22 of 114), k-ω 25 (20 of 114).
+  [Scores](b1d/run1/scores_edition2.md). Edition 2 was not blind to run 1; that is stated there.
+- **Run 2, SST on the wall flows: published once and [audited](judge/b1d_run2_audit.md), upheld with limits:** 18 of 112. Read
+  [run2/README.md](b1d/run2/README.md) with the [scores](b1d/run2/scores.md): the rough-wall misses belong to the form used (no F3 term). None of the
+  three standard models passes a rotation or curvature row; 65 of 112 rows are passed by none.
+- **Solver check of runs 1 and 2: done, scores stand** ([ruling](judge/b1d_solver_check_runs12.md)). 264 parts reproduced bit for bit; no accepted solve is a false
+  state. Six rows had a copied start for the second wall (disclosed). Every further solver shows a direct equation residual off the rows before it is trusted.
+- **Free shear: S-A 1, k-ω 4, SST 4 of 5, published once and [audited](judge/b1d_run4_audit.md), upheld with limits** ([run 4](b1d/run4/README.md)); all five are calibration flows of k-ω and
+  probably of S-A. The three now stand at 27, 29 and 22 of 115, always quoted split into wall and free shear.
+  The other yardsticks on these five rows: k-ε has [run once, sealed](b1d/ke_free_run/README.md) (7d320420, [gate](judge/b1d_ke_free_gate.md)), scored later in one new document with the three
+  above; S-A-RC and SST-RC/VRC are identical to their parents there by derivation (`baseline_rc_free.md` on `claude/b1d-baseline-rc`), so no run; SSG/LRR-ω: the
+  march now solves the off-row cases, grid convergence and a second code are open (`claude/b1d-rsm-free`), else "not run: not verified".
+- **Before anything sealed is opened** (SPEC section 12, 2026-12-23): the signs of k and ω. SSG/LRR-ω wall: shown by construction; its node-by-node replay is [ruled on](judge/b1d_rsm_residual_replay.md), which lists what must be in before opening. Its later ruling
+  ([failing parts](judge/b1d_rsm_failing_parts.md)) found false coarse-grid states of this model off the rows: a yes/no check of every row (both starts agree, finer
+  grids don't move the value) comes before opening. The same check on the published columns is clean (`validation/turbmom_b1d_published_grids.log`).
+  Version 1 on free shear: [frozen with limits](judge/b1d_v1_free_gate_diffcheck.md); starts after the three standard models are published and judged there. S-A-RC and SST-VRC:
+  sign counts by replay, running. Free shear: argued by construction on `solver_verification_free.md` section 9d; the judge decides in the audit whether that is enough.
+- **State at 04:45 UTC, 2026-12-23:** SSG/LRR-ω: false-state check done, 143 record rows stand, 10 keep the SPEC status, none for the judge; only run 1 part 032 is still solving, then its session
+  publishes the 112 rows once. S-A-RC/SST-VRC: all 32 records and counts in (5c837632); the held row is [ruled](judge/b1d_rc_held_row.md), five script changes first, then opened once. k-ε free shear: 4 of 5, published once and [audited](judge/b1d_ke_free_audit.md), upheld with limits; quote it with [its page](b1d/ke_free_run/joint/README.md). k-ε now stands at 16 + 4 of 115.
+  The nightly failure on main (issue 10, `r62_wakes`) is a processor difference in rows that never converged; its class log is on main since 2026-12-22, after that nightly started, so the next nightly should pass and close the issue.
+- Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
+  `b1d_run_rows.py`, `b1d_adapter.py`, `b1d_publish.py`.
+
+| Extra yardstick | Branch | State |
+|---|---|---|
+| SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | **First in the queue: decides version 2's direction.** Six flows (run 1) running at 52dfa9cf, run 2 complete, two-wall cases rerun from each wall's own start at c4559a0f, all unopened. Published in two parts: 99 wall rows first, sink and supersonic (13) after their method is committed ([rulings and decision](judge/b1d_baseline_rsm_wall_gate.md)). Owed: page fixes, part-two freeze, difference check |
+| Launder-Sharma k-ε | `claude/b1d-baseline-ke` | scored once at c75d57e3: 16 of 110 wall rows, [audit](judge/b1d_ke_run1_audit.md) upheld with limits (its one rotation pass is a coincidence; rough walls cannot run; injection/suction not verified; free shear not run). Merged; its free-shear files (`*ke_free*`, `*ke_second_free*`) wait for the free-shear solver: when that is merged, `git checkout 57c6276 --` those eight files |
+| Algebraic structure-based model (Langer & Reynolds 2003) | `claude/b1d-baseline-asbm` | **dropped** 2026-12-22 (857bb5a7): can't be stated from public text. Two forms of its near-wall length pass the test committed first, so the form is not settled |
+| S-A-RC, SST-VRC (side columns on F3, never scored) | `claude/b1d-baseline-rc` | [judged with limits](judge/b1d_baseline_rc_gate.md); running at 214ddad since 18:06 UTC |
+
+## Our rule
+
+- **Version 1 (`principle-c1`): 30 of 115, published once and [audited](judge/b1d_v1_free_audit.md), upheld with limits.** 19 of its own 50 calibration rows, 11 of the 65 others (S-A 20,
+  k-ω 12, SST 14): it leads nobody. Free shear 1 of 5, though all five are its calibration flows. Quote it only with [run_v1_free/README.md](b1d/run_v1_free/README.md).
+  Which assumption broke, by group of rows: [diagnosis](b1d/run3/diagnosis.md) (not judged). New on the list: its damping is wrong at low Reynolds number.
+- **Version 2: no candidate stands.** What was learnt today, all screen-grade:
+  - One rotation-blind life per eddy with isotropic return fails the rotating pipe ([audit](judge/v2_screen_result_audit.md)) and can't carry
+    enough shear stress ([judge](judge/v2_rival_and_renew.md)). The direction-dependent law fails 13 of 17 checks on record; its last
+    test (S-RENEW, branch `claude/b1d-v2-rival`) is running as frozen.
+  - The loss term isn't along the stress in strongly sheared turbulence; at our shear the one channel read is undecided
+    ([1](judge/v2_requirements_audit.md), [2](judge/v2_slow_term_audit.md)).
+  - Computing the loss from triads is sound on paper but changes nothing for wall flows now: not run ([gate](judge/v2_triads_gate.md)).
+  - The two-point pipe route is closed as S-V2-3; the new pipe operator is correct ([audit](judge/v2_pipe_operator_audit.md)).
+  - Low-Reynolds damping (`claude/v2-low-re-damping`): two forms failed and are closed. The length overshoots κy at y⁺ 60 to 100, which no damping factor can give; at Re_τ about 180 and below the near-wall length falls by one share from y⁺ 5 to 40, 1.35 to 1.7 times more in the pipe than in the channel at equal stress ([audits](judge/v2_low_re_audit.md)). Now a paper derivation of the length at constant stress.
+  - Rough walls (`claude/v2-rough-walls`): "every surface follows sand" failed on cubes, and so did four rival laws: k_s⁺ alone doesn't fix the width of the transition. The fully rough part as a shift is SOUND WITH LIMITS ([judge](judge/D90r1_derivation.md)) but puts the log law's origin below the zero plane; revision 2 (length unchanged, U = 0 up to the shift) is SOUND WITH LIMITS and is the one rough form for version 2 (coordinator). It assumes that the zero plane is also the log law's origin. SPEC section 9 now allows 8.5 as an imported constant; all 13 rough rows are then calibration. The six transitional rows have no form and stay "cannot run": sand's relation, four rivals, a reference height from geometry and a balance inside the element layer have failed; the missing piece is the turbulent length among the elements.
+- **The six added two-wall cases of SSG/LRR-omega** run once since 2026-12-22 22:25 UTC on the coordinator's machine at 3aac98e3, unopened, with the owner's approval (a permission check of the app had refused the setup step in a helper's session at 22:00). Nothing waits for the owner.
+- **Open routes:** [ideas/v2_next.md](ideas/v2_next.md) (its author's odds: about 2% for a full pass by all of them together). **Decided 2026-12-22:**
+  - **B, rapid pressure from the eddies' structure: stopped as a new expression** ([judge](judge/v2_rapid_pressure.md)); its honest name is the
+    published structure-based model. The complete public version is built as a yardstick instead (yardstick table above).
+  - **A, own stress transport: not built** ([page](ideas/v2_route_a.md), [judge](judge/v2_route_a.md)): no reason found why it would beat the published elliptic
+    model, but one form was passed over (exact symmetry with a size-dependent pair). An algebraic screen of that form decides.
+  - **C, linear response across the layer: not run** ([judge](judge/v2_route_c_gate.md)): the mean flow gives nothing to the rolls' own
+    motion, so it can't say why Couette has stronger rolls. What moving walls need is a source for the rolls; next page.
+  - **Moving walls (24 rows) are two problems.** Large rolls matter for about 8, 1 is undecided, 15 need supply of turbulence across the layer
+    (stress changes sign, or one wall near zero stress). Paper reading, not judged. No new roll idea now
+    ([judge](judge/v2_rolls_gate.md)); supply was
+    worked out ([page](ideas/v2_supply.md), [judge](judge/v2_supply.md)): no law of ours came out of it; S-A nearly has the square-root layer and
+    still misses these rows. Left over, not judged: memory of the stress where it changes sign (8 rows), which stress-transport models have.
+  - **Class limit for rotation** ([map](b1d/what_a_rule_needs.md), [judge](judge/v2_class_limit.md)): the algebra is right, the page claimed too much and
+    is being corrected. What may be claimed is one sentence on homogeneous shear, not on our rows. The range formula is known since 1989.
+  - **Length equation 1/l** ([judge](judge/v2_length_equation.md), [prior art](prior_art_reports/length_scale_equation_before.md)): sound with limits, not
+    built. An option if a route needs a length equation; no gain over S-A shown.
+  - **No new paper ideas until scores are in.** Order: SST, version 1, SSG/LRR-omega. Side columns run at 214ddad of claude/b1d-baseline-rc.
+    Candidate yardstick later: Knopp 2023 (modified SSG/LRR-omega).
+  - Fallback, not plan: a report on which rows this class of rule cannot reach.
+- The 13 rough rows have no form in any route; separate line D90 ([page](ideas/rough_wall.md)).
+- What is ruled out for good: [requirements.md](requirements.md) and the [ledger](discriminator/assumptions.md).
+- On the older in-house bar (v7, Result 116): `principle-c1` 39.2%, k-ω 37.6%, S-A 30.5%.
 
 ## Next, in order
 
-0. Sink flow: Jones & Launder added to the bands (judge: FROZEN WITH LIMITS); then four centres corrected on the owner's
-   approval (b1d/SPEC.md section 12). Two judges: the six sink rows may be scored.
-1. The owed solver fixes above, a difference check by the judge, and the audit of the free-shear solver; then merge both, with the
-   adapter and the row runner.
-2. S-A, k-ω 2006 and SST are scored on B1D in their own document (119 rows), and the judge reads the result.
-3. **Then version 1**, on 117 rows (owner's go, 2026-12-22). It has no form on 13 rough-wall rows, so it cannot pass them all.
-4. Misses go back to the 1-D derivation. Each new version is judged, frozen and scored once on every row, and every
-   version is reported (b1d/SPEC.md section 9). Stop and report to the owner at a full pass, or when stuck. The owner
-   decides when 1-D is done.
-5. Then 2-D, 3-D and checks across dimensions. Each dimension first gets the same setup as 1-D (owner, 2026-12-21):
-   the six steps in [parked_2d_3d/README.md](parked_2d_3d/README.md).
+1. SSG/LRR-omega part one: runs complete, page and part-two freeze checked, opened once, audited.
+2. Free shear: final logs and replays, the final wall commit, judge's gate; S-A, k-ω and SST on the five rows (k-ω may follow later), then version 1.
+3. Side columns S-A-RC and SST-VRC: audit. k-ε: runner and page checked, then run.
+   *Started early, 2026-12-22 (about 21:50 UTC), because no yardstick score can change them:* low-Reynolds damping (`claude/v2-low-re-damping`) and rough walls
+   (`claude/v2-rough-walls`), one session each, on the current Opus: both are derivations that failed or stalled before. The non-local carrier waits for the SSG/LRR-omega scores;
+   then its candidates go to separate sessions in parallel.
+4. Version 2's direction is chosen from the diagnosis and these scores; derived, judged, frozen, scored once. Separate pieces: a carrier of non-local effects
+   (rotation, curvature, two walls, history), low-Reynolds damping, rough walls (D90).
 
-## What is known
+## Merging
 
-- No rule has been found that covers the benchmark. On the older in-house bar (v7, Result 116) `principle-c1` reads 39.2%
-  (up to 42.2%), k-ω 37.6%, S-A 30.5%; the lead over k-ω is about two cells.
-- Known 1-D misses of our rule in the older in-house readings: plane Couette 5 of 6 rows low by 3.5-7%, the
-  moving-wall cases (KKH), the open channel at Re_τ 181, and free-shear spreading.
-- What is ruled out: [requirements.md](requirements.md) and the [ledger](discriminator/assumptions.md). All foundations
-  are benched ([lines.json](lines.json)).
+Main gets this branch in this order: wall solver, version 1 and row runner, runs 1 and 2 with edition 2, then the free-shear solver. The wall-solver
+branch is merged here since 2026-12-23 03:10 UTC (21 sweep logs with start marks only where a start matters; class logs for the other processor).
+Class logs for `residual_b` and `ke_old_states` on AVX2 are in since 04:05 UTC. When this branch's full run is green, main is pushed.
 
 ## Owed
 

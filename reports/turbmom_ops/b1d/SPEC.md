@@ -1,8 +1,10 @@
 # The 1-D benchmark (B1D): specification
 
-**Status: all 119 scored rows are FROZEN WITH LIMITS, 2026-12-21**: 108 wall-bounded rows
+**Status: all 117 scored rows are FROZEN WITH LIMITS** (second edition, 2026-12-22, section 12; the first edition, 119 rows,
+is kept in [`edition1/`](edition1/)): 106 wall-bounded rows
 (`../judge/b1d_spec_draft4_gate.md`), 5 free-shear rows and 6 transitional-roughness rows
-(`../judge/b1d_f7_f5t_gate.md`; one input corrected and four wordings and five solver details settled, and two sink-flow bands and four sink-flow centres amended, after the freeze, section 12). The limits are in section 13. No model has been scored.
+(`../judge/b1d_f7_f5t_gate.md`; one input corrected and four wordings and five solver details settled, and two sink-flow bands and four sink-flow centres amended, after the freeze, section 12). The limits are in section 13. Run 1 (S-A and k-ω 2006) was scored under the first
+edition.
 
 This page is the whole 1-D benchmark. Nothing about 2-D or 3-D is needed
 to run it, and no 2-D or 3-D result can change a score in it. It governs; `../benchmark_1d_design.md` keeps
@@ -36,7 +38,7 @@ boundary layers, the plane wall jet and the jet in co-flow in the 2-D set.
 | | open channel | 6 | U_b⁺ | ready |
 | | annulus | 12 | C_f on each wall | ready |
 | F2 shear-driven | plane Couette | 6 | C_f | ready |
-| | Couette-Poiseuille, four data sets | 18 | Re_τ or u_τ on each wall | ready |
+| | Couette-Poiseuille, four data sets | 16 | Re_τ or u_τ on each wall | ready |
 | F3 rotation, curvature | spanwise-rotating channel | 12 | Re_τ on each wall | ready |
 | | axially rotating pipe | 5 | λ | ready |
 | | curved channel | 10 | C_f on each wall | ready |
@@ -51,12 +53,21 @@ boundary layers, the plane wall jet and the jet in co-flow in the 2-D set.
 | | mixing layer (r = 0 and 0.6) | 2 | S | ready |
 | F8 accelerating layer | sink flow | 6 | Re_θ (3), H (3) | ready |
 
-"Ready" means the rows exist and are frozen with their bands: 108 rows, 82 distinct cases, in [`rows.json`](rows.json)
+"Ready" means the rows exist and are frozen with their bands: 106 rows, 81 distinct cases, in [`rows.json`](rows.json)
+(which also holds the two set-aside rows, marked not scored)
 (rebuilt by `tools/b1d_rows.py --check`), and the 5 free-shear and 6 transitional rows in
 [`rows_f7_f5t.json`](rows_f7_f5t.json) (`tools/b1d_rows_f7_f5t.py --check`; evidence in [`rows_f7_f5t.md`](rows_f7_f5t.md)). It does not mean that any model has been scored.
 
 **Reported, never scored:** round wake (a departure from design 4.1), mixing layer r = 0.9, homogeneous shear, strain and rotation, and isotropic decay (ordinary differential
 equations in time).
+
+**Set aside** (second edition). A case is reported, not scored, when it contradicts independent sources beyond the limits
+left by a to c, and its source's own data violate, by more than those limits, a relation that is exact for that flow. All
+walls of the case go together. Its error is still printed. Its source sets no part b for other sources.
+- **Corenflos Couette-type flow, both walls.** The exact relation: equal wall stresses need Re_q 4950, the table has 4800.
+  It contradicts the Couette rows by 24 to 26%, and no source-based limit covers that; fixed-wall points at y⁺ 11 to 57
+  need u_τ 11 to 16% higher, and no single value fits the moving wall. At the fixed wall only, the two points nearest the
+  wall also lie above U⁺ = y⁺ (by 11.7 and 9.2%); that depends on the probe's position and is not a ground by itself.
 
 **The name.** A table that leaves out F7 or transitional roughness is labelled "wall-bounded 1-D". Known classes with
 no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed with every result.
@@ -108,9 +119,10 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 ### Settings that decide a verdict
 - **Rotation (rotating channel, rotating pipe).** One rule for every model: the equations are written in the frame in
   which the walls are at rest, and vorticity and strain rate are those of the velocity in that frame. The Coriolis force
-  enters the mean momentum only. This is for models without equations for the stresses. A rule that carries the Reynolds
-  stresses also uses the exact Coriolis production in them and the absolute vorticity, so that its answer does not depend
-  on the frame. Models built on strain rate alone do not depend on this choice; S-A and SST do. Their
+  enters the mean momentum of every model. A model whose stress is an eddy viscosity times the strain rate gets nothing
+  more. Every model that gives the normal stresses separately also uses the exact Coriolis terms in its stress equations,
+  or in those its algebraic relation is derived from, and the absolute vorticity wherever vorticity appears. This is not
+  optional. Models built on strain rate alone do not depend on this choice; S-A and SST do. Their
   inertial-frame vorticity result is printed beside the score and never scored.
 - **Curved channel.** One-dimensional in r, with no Dean cells. The reference averages over them, so a miss may come from
   the missing cells as well as from the rule. This is printed with the row. U_b in Re_b and C_f is the r-weighted mean,
@@ -185,10 +197,27 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
     With one independent reference that puts the reference outside the band by construction, so the judge ruled for the
     largest difference. Where the centre is the mid-range, as design section 4.1 sets for spreading rates, the two are
     the same.) A value that can only be read off a printed figure may widen a band but does not take it below the floor.
+    **Second edition, wall-bounded rows.** For a flow fixed by two numbers, a reference is within 2% only if both are. An
+    independent source of the same flow whose cases span the row in every input is also carried to the row by
+    interpolation, printed with its uncertainty, and the difference counts in part b. This applies to every wall-bounded
+    row, contradictory or not. No extrapolation. A source with a case set aside sets no part b for other sources. Span
+    means inside the convex hull of the source's cases. An interpolated reference does not take a limit below the floor.
+    An interpolated difference counts only if the interpolation's error is smaller than the limit it would replace. The
+    error is the largest of its printed uncertainty and, where the row source spans the same points, the error of the same
+    interpolation on the row source's own values. It is tested in the variable the interpolation uses (ln Re for flows
+    with one input); for the annulus radius ratio, in the ratio and in its logarithm. Admitted sources: channel,
+    Bernardini, Pirozzoli & Orlandi 2014 and Lee & Moser 2015; pipe, El Khoury et al. 2013, Yao et al. 2023, McKeon et
+    al. 2004 (Superpipe), Pirozzoli 2024 and Furuichi et al. 2015 (fit); open channel, Yao, Chen & Hussain 2022; plane
+    Couette, Pirozzoli et al. 2014, Hoyas & Oberlack 2024 and Lee & Moser 2018; annulus, Wang, Zhang & Zhao 2026;
+    Couette-Poiseuille, Coleman et al. 2017, Cheng et al. 2023 (DNS from Re 4000) and Kuroda, Kasagi & Hirata; within 2%
+    only, Wu & Moin 2008 and Jones & Launder 1972.
   - **c. The source against itself, w_c**, below. For H of the sink flow at K 1.5e-6 only, the second route is the
     text's β = −0.58, and it counts beyond the rounding of those two digits (owner, 2026-12-22). This is an exception, not
     a rule: the Couette-Poiseuille KKH force balance also rests on rounded numbers and is taken at its printed digits. Those
-    numbers are inputs of the run, so their rounding makes the target less certain, not the source more consistent.
+    numbers are inputs of the run, so their rounding makes the target less certain, not the source more consistent. For
+    Corenflos (second edition) the route is ν dU/dy − ⟨uv⟩, fitted by a straight line over 0.1 ≤ y/h ≤ 0.9 and
+    extrapolated to each wall; other windows are variants of the route, printed as its uncertainty and not counted in w_c
+    (`target_consistency.md`).
   - **Spreading rates.** The centre is the mid-range of all admitted realisations, several from one group included, and
     w_ii is half their range. Routes are those printed by `validation/turbmom_b1d_targets_f7f5t.py`. A file whose quantity
     or unit is not identified by its source, its database or a committed README is not a route. Jet routes are averaged
@@ -198,14 +227,14 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
     The band is then the largest of it, b, c and the floor.
   - A band wider than 25% of its centre is flagged. A band narrower than 0.2% is printed with a warning, because the
     solver check is 0.1%.
-  - On the 108 wall-bounded rows a sets 6 bands, a partial figure 2, b 18, c 4 and the floor 78.
+  - On the 106 wall-bounded rows a sets 4 bands, a partial figure 2, b 27, c 6 and the floor 67.
   - Superpipe: the row's paper gives U⁺ ±0.57% (p. 142) and the 2005 paper gives λ ±1.1% (p. 434), neither with a level.
     Both are therefore doubled, to 2.2% on λ.
 - **Every centre is checked against its own data** by a second route wherever the data allow
   (`validation/turbmom_b1d_targets.py`).
 - **A source against itself (w_c).** For a row, w_c is the largest difference between its centre and any value the source's
   own other numbers imply for it, over **all** the routes that script prints for the row. Where it exceeds the other parts, it
-  sets the band. A reference cannot be sharper than it is consistent with itself. On the wall-bounded rows this sets four bands:
+  sets the band. A reference cannot be sharper than it is consistent with itself. On the wall-bounded rows this sets six bands:
 
 | Row | w_c | Route that sets it |
 |---|---|---|
@@ -213,6 +242,8 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 | Couette-Poiseuille KKH CP2, moving wall | 8.4% | force balance with the other wall |
 | Couette-Poiseuille KKH CP3, moving wall | 15.4% | force balance with the other wall |
 | Supersonic channel, Mach 3 | 2.3% | total stress of the profile, which implies a wall stress 2.3% higher |
+| Couette-Poiseuille Corenflos Poiseuille-type, fixed wall | 3.9% | stress balance of the profile |
+| Couette-Poiseuille Corenflos Poiseuille-type, moving wall | 5.6% | stress balance of the profile |
 
   The two moving-wall bands are wide because a small wall stress is there the difference of two large numbers. Any rule
   obeys the force balance exactly, so with a tighter band a rule that hits the fixed wall's centre would have to fail the
@@ -244,8 +275,12 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
 ## 7. Reference models
 S-A with f_t2; k-ω 2006 with its stress limiter and TMR's k-production limiter (the "klim" form); SST 1994 with
 vorticity production. The equations,
-constants and ambient values are those of design section 6. Rotation and curvature corrections are printed as side
-columns on F3 only. Each model uses its own published roughness condition on F5.
+constants and ambient values are those of design section 6. Rotation and curvature corrections (S-A-RC and
+SST-VRC, NASA's names) are printed as side columns on F3 only and never scored. SST-VRC on the rotating channel is tried to 3200
+intervals and otherwise printed "not converged to 3200 intervals; SPEC's 25600 not tried". Each model uses its own published roughness condition on F5.
+Launder-Sharma k-ε is an extra yardstick with its own page (`baseline_ke.md` on `claude/b1d-baseline-ke`): wherever section 4 gives an
+ambient or start for k and ω, it takes the same k and ν_t with ε = C_μ k²/ν_t. Its term E uses the wall-normal second derivative; in round
+geometries the value with the tensor form is printed beside the row and never scored.
 
 ## 8. Is the solver right?
 Before a row is scored, its flow and model pass:
@@ -330,6 +365,12 @@ sink flow; the judge audits them before the first score.
     the list are always quoted beside the total. A version that keeps a number or choice of an earlier version keeps its
     calibration rows too, and they are left out of that count. "Outside the list" does not mean "never seen". A boundary
     layer used here is a calibration flow in the later 2-D set as well.
+    One exception, from version 2 on (coordinator, under the owner's authority, 2026-12-22): a version may import B_s
+    = 8.5, which defines k_s: one value for every wall, labelled imported and counted. No other number, function or
+    choice may come from rough-wall data. All 13 roughness rows are then calibration rows of that version. A fully
+    rough form applies to rows with flow `rough_wall` only; `rough_wall_transitional` rows without their own form are
+    "cannot run". A version needing this declaration has a validity window and is never a full pass. Version 1 and the
+    reference models are unaffected.
   - **Constants.** A new constant needs a judged derivation and is counted. No constant is added only to repair a row.
   - **Screens.** A candidate is any formula, term, assumption or constant that may enter a version. Solving a candidate on a
     flow of section 3, or reading that flow's data to choose or check one, is a screen: in any solver, on paper too, and
@@ -356,13 +397,13 @@ sink flow; the judge audits them before the first score.
     fails counts as a judged negative for the turnover rule of `../lines.md`.
   - **Final check (owner, 2026-12-22):** the two injection/suction rows (F4), the only ones our code has not touched, are
     kept back. No candidate or version of our rule is solved on that flow or compared with its data, in any solver or on paper, until
-    a version passes the other 117 rows. That version, unchanged, is then scored on them once, as part of its one scoring. 117 of 117 is not a full pass. Until then they read "not
-    run" for our rule and every quoted score says "of 117, final check not run". If the version misses, the miss is
+    a version passes the other 115 rows. That version, unchanged, is then scored on them once, as part of its one scoring. 115 of 115 is not a full pass. Until then they read "not
+    run" for our rule and every quoted score says "of 115, final check not run". If the version misses, the miss is
     reported, and the rows are ordinary rows from then on; a later full pass then says that it had no final check.
-    - The check is opened only after the judge has upheld the pass on the 117. The section 8 checks of our rule on this
+    - The check is opened only after the judge has upheld the pass on the 115. The section 8 checks of our rule on this
       flow are made then, before the two rows are run, away from the rows' parameters, and report agreement between codes only.
     - It is held back, not blind: both targets are printed in this repository. It is one simulation at one condition.
-    - The reference models are scored on these rows as usual, and beside our column their headline is also given on the 117.
+    - The reference models are scored on these rows as usual, and beside our column their headline is also given on the 115.
 
 ## 10. When is 1-D checked off?
 "Checked off" has one meaning, and it needs every flow in section 3, free shear and transitional roughness included:
@@ -372,13 +413,13 @@ sink flow; the judge audits them before the first score.
   `principle-c1`, or a later frozen set named before it is scored. Otherwise each failing row is listed with the
   assumption it points to, and that list starts the next 1-D derivation.
 - Reported rows need a value but do not count for checking off.
-- Results on the 108 wall-bounded rows alone are interim, are labelled "wall-bounded 1-D", and check nothing off.
+- Results on the 106 wall-bounded rows alone are interim, are labelled "wall-bounded 1-D", and check nothing off.
 - Our rule is run once the three reference columns are in and judged (owner's go, 2026-12-22). The owner also decides when to move to 2-D.
 
 ## 11. What was open before the freeze
 1. **Free-shear rows (F7): closed** (`../judge/b1d_f7_f5t_gate.md`).
 2. **Transitional-roughness rows (F5): closed** (same report).
-3. **Bands: closed for the 108 rows** (rule in section 5, judged in `../judge/b1d_spec_draft4_gate.md`). Still wanted:
+3. **Bands: closed for the 106 rows** (rule in section 5, judged in `../judge/b1d_spec_draft4_gate.md`). Still wanted:
    primary papers that could not be obtained (listed in [`bands_notes.md`](bands_notes.md)); their rows stand on the floor.
 4. **Range of Wilcox's roughness condition.** It is stated up to k_s⁺ of about 400; the Nikuradse rows go to about 3000.
    The k-ω result there is an extrapolation and is labelled so.
@@ -386,11 +427,11 @@ sink flow; the judge audits them before the first score.
 
 | Check | Rows |
 |---|---|
-| second route to the scored number | 65: pipe 6, Superpipe 6, open channel 6, KKH 6, CPQS 5, rotating channel 12, curved channel 10, injection 2, supersonic 7, rough pipe 5 (the paper's own fitted law) |
+| second route to the scored number | 68: pipe 6, Superpipe 6, open channel 6, KKH 6, Corenflos 3, CPQS 5, rotating channel 12, curved channel 10, injection 2, supersonic 7, rough pipe 5 (the paper's own fitted law) |
 | identity between columns of one file | 5: rotating pipe (the judge also integrated the profiles: within 0.005%) |
 | wall slope only, which does not test the scored number | 11: channel 5, Couette 6 |
 | read against a different definition | 2: rough channel ΔU⁺ |
-| none; the source gives one number | 25: annulus 12, Corenflos 5, Cheng 2, sink flow 6 (for H at K 1.5e-6 and 2.5e-6 the judge found second routes in the source; the velocity figures agree with the corrected centres within 1.0%; they stay in this count because no committed script computes them; `bands_notes.md`) |
+| none; the source gives one number | 22: annulus 12, Corenflos 2 (the set-aside pair), Cheng 2, sink flow 6 (for H at K 1.5e-6 and 2.5e-6 the judge found second routes in the source; the velocity figures agree with the corrected centres within 1.0%; they stay in this count because no committed script computes them; `bands_notes.md`) |
 
    The last three lines stand on the transcription alone and are marked so in every table. The open channel row at Re_τ 994
    and the supersonic channel centres are themselves profile integrals; for the supersonic ones the second route is the total
@@ -417,9 +458,13 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Sink flow, 4 (centre) (2026-12-22, after the freeze, before any row was scored; owner's approval) | Re_θ at K 2.75e-6: 393; H at K 1.5, 2.5, 2.75e-6: 1.435, 1.544, 1.553 | 385; 1.419, 1.530, 1.540 | our reading of the source's figures 1 and 2 was 1 to 2% high. The new values are the judge's (`../judge/b1d_sink_bands_gate.md`, item 6). The limits stay at 3%, 1%, 1.3% and 1%: at K 1.5e-6 the text's β = −0.58 is 0.7% from the new H once its rounding is allowed for, below the floor (2.7% if the digits were exact). The known results on these rows, S-A's published H of 1.35 and Result 86, fail before and after. In H the change moves S-A closer (−5.9% to −4.9%) and our own rules further away (by about 1 point); in Re_θ at K 2.75e-6 it moves our own rules closer (−14.2% to −12.5%). A second judge, reading the figures before seeing these values, confirms them within 0.001 in H (`../judge/b1d_sink_centres_gate.md`). Result 86 keeps the old values |
 | Section 9, how often our rule is scored, and section 10, when it is run (2026-12-22, after the freeze, before any row was scored; owner's approval) | our rule is scored once; run only when the owner says so | each version is scored once on every row, every version reported; run after the three reference columns | the owner's plan is to correct the 1-D derivation until the set is passed, which needs more than one scoring. No centre, band, input or status changed |
 | Section 9, the conditions for versions (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day) | one paragraph per version | what a version is, version 1, a fixed calibration list, a log of screens, scoring again, a stop rule, what a full pass says, two rows kept as a final check (the owner's own decision) | the judge found the first wording NOT TESTABLE (`../judge/b1d_versions_gate.md`). Its next reports (`../judge/b1d_versions_gate_rev1.md`, `../judge/b1d_versions_gate_rev1b.md`) gave the closing wordings now used. Later versions need the judge, not a new approval by the owner. No centre, band, input or status changed |
-| Section 4, rotating flows (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day; not yet judged) | the Coriolis force enters the mean momentum only | the same for models without stress equations; a rule that carries the stresses also has the exact Coriolis production | the term is exact, and without it the answer would depend on the frame. The three reference models are not affected |
+| Section 4, rotating flows (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day; [judge](../judge/b1d_rotation_amendment.md), whose wording replaces the first one the same day) | the Coriolis force enters the mean momentum only | the same for a stress that is an eddy viscosity times the strain rate; every model that gives the normal stresses separately, algebraic ones included, also has the exact Coriolis terms and the absolute vorticity | the term is exact, and without it the answer would depend on the frame. The three reference models are not affected |
+| Section 7, Launder-Sharma k-ε (2026-12-22, before any of its rows was solved; coordinator, under the owner's authority; [judge](../judge/b1d_baseline_ke_rc_gates.md)) | sections 4 and 7 named k and ω only | ε ambient and starts from the same k and ν_t; reading of E fixed, the other printed | the reading moves thin-annulus inner friction by 1 to 5% (off-row), against a 1% limit |
+| Section 7, side columns with rotation and curvature corrections (2026-12-22, before any of their rows was solved; coordinator, under the owner's authority; [judge](../judge/b1d_baseline_rc_gate.md)) | no names; the full grid sequence | S-A-RC and SST-VRC; SST-VRC on the rotating channel stops at 3200 intervals with its own label | it failed to converge there in 3 of 3 off-row cases, and 25600 intervals would cost about 10 h a case (extrapolated). The columns are never scored |
 | Section 4, curved channel (2026-12-22, before any row was scored; coordinator, under the owner's authority of that day; [judge](../judge/b1d_solver_wall_gate2.md): a correction of the solver, no centre, band or input moves) | U_b not defined; the solvers used the plain gap mean | the r-weighted mean, as in the reference's data; the plain mean printed beside | the two differ by 0.45% (S-A), 0.55% (k-ω) and 0.75% (SST) in C_f near the smallest r_c/H, against a 1% band |
 | Section 4, finer grids (same date and authority; the judge's finding 2 in the same report) | nothing after an accepted pair | solve on to at least 3200 and label a later failure or move; the status is unchanged | SST on an off-row curved channel passed the test on 200 and 400 intervals and failed from 800 on |
+| Sections 3, 5, 9, 11, 13: second edition (2026-12-22, after run 1; coordinator, under the owner's written delegation; [gate](../judge/b1d_target_amendment_gate_final.md), [ruling](../judge/b1d_limits_rulings.md)) | 119 scored rows | 117: two Corenflos rows set aside; 14 limits widened | the targets could not all be met (`target_consistency.md`). No centre or input changed. Open channel at Re_τ 994 also moves, by 5e-8 (0.95% stays): its one source is now also interpolated. The author of the amendment looked up no model's result; the coordinator had seen two models' scores. The first edition is kept in `edition1/` |
+| Section 9, calibration list: one imported rough-wall constant (2026-12-22, before any version 2; coordinator, under the owner's authority) | one paragraph | B_s = 8.5 may be imported from version 2 on; all 13 roughness rows are then calibration rows | the list allowed no constant from a rough wall, and k_s is defined by this one; wording by the judge (`../judge/D90r1_derivation.md`). No row, target, limit or score changes |
 - **2026-12-22, check solves that fail, machine faults, held rows** (section 4, step 3; coordinator, under the owner's mandate, after the
   [runner audit](../judge/b1d_row_runner_audit.md)). The judge found the text on failing check solves open to two readings: step 2 lets a
   failed iteration go on to finer grids, step 4 ends the row. The first reading is taken for all models. The first wording (3346e16) was ruled NOT TESTABLE
@@ -428,10 +473,42 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
   found that at an SST limiter switch the solver's one-sided differences give 1.4e-5 to 3.8e-5 where central differences give about 1.5e-7, so that a
   correct state could be ruled "unconverged" ([report](../judge/b1d_solver_wall_diffcheck2.md), Q6). The correction is measured with central differences. The threshold, the acceptance line and
   the solve itself do not change. A small correction alone does not prove a right answer: SST has spurious exact solutions on coarse grids, which the finer grids expose.
+- **2026-12-23, valid states only** (section 4, step 3; coordinator, under the owner's authority; [ruling](../judge/b1d_kw_sink_omega_sign.md)). For every
+  solver version made after this date and every run that uses it, a value is accepted only if: k and the ω variable are positive at every interior node,
+  on every solve a record rests on; the residual is evaluated on the actual unknowns, not clipped ones; and acceptance does not rest on the correction or
+  its shift alone. Reason: on an emulated second processor class, k-ω sink-flow states with an invalid ω passed the correction test. Published results
+  stand: the judge scanned the k-ω and SST wall parts, except injection/suction. Runs already sealed get a check of the signs before they are opened.
+  No row, target, limit or status changes.
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.
-- 78 of the 108 bands are the chosen floor, not a measured uncertainty.
+- 67 of the 106 bands are the chosen floor, not a measured uncertainty.
+- Second edition. Annulus outer wall at radius ratio 0.111 (±4.97%) and Corenflos Poiseuille-type moving wall (±5.63%)
+  catch only errors above about 5%.
+- Contradictions that remain between sources: Corenflos intermediate fixed wall (4.7 limits) and Poiseuille-type fixed
+  wall (1.4) against KKH, both sides scored, by a comparison that assumes a Reynolds trend; annulus inner wall at radius
+  ratio 0.1 against Wang et al. (5.6% against a 1% limit; Wang is not scored). The Couette rows are recorded contradictory
+  (1.11 to 1.81 limits), though one smooth curve, not listed beforehand, meets all six (0.82). The rotating-pipe source at
+  N 0 is marginal (1.08) against the joint pipe law and agrees with the pipe row at the same Re_b (0.10). **A full pass
+  is not claimed to be possible.**
+- Limits not confirmed: curved channel convex R 3, 10, 20 and 40.5 and rotating pipe N 4 (their profiles do not close the
+  momentum balance; cause not established); supersonic CH15A (an independent simulation differs by 3.1%); rough pipe r/k
+  30.6 and 60 (scatter of the source's own points). Rough pipe r/k 15 is not on this list: its scatter was mostly misread
+  values in our file (the farthest point is -1.8% on the scan, not -4.3%; two readings agree, `nikuradse_second_reading.md`).
+- Known data errors, rows unchanged (coordinator, 2026-12-22). (a) Rough pipe r/k 15: the scan prints log Re 6.008 where
+  the row uses 6.006 (Re 0.46% low, lambda unchanged). (b) Rough pipe r/k 126, **a declared exception to the selection
+  rule** (the largest-Re fully rough point of each r/k): the rule picks log Re 5.987, a point missing from our file, with
+  lambda 0.46% lower. The row keeps 5.970, a correct reading whose columns agree; the printed k_s+ of the 5.987 line
+  contradicts its other columns. A verdict on r/k 126 that a 0.46% lower centre would flip is reported as undecided.
+- Every count of passed rows published for the second edition stands beside the same count under the first edition.
+- **Text at the top of every table of results on these rows** (second edition). The scorer's file is unchanged, and where
+  it prints 69 of 108 floor limits and 25 centres with no second route, this text holds instead and stands directly above
+  the tables:
+
+  > Second edition. 67 of the 106 scored wall-bounded limits are the chosen floor, not a measured uncertainty; 20 of the
+  > 106 scored centres have no second route. These replace the figures 69 of 108 and 25 printed below. Limits not
+  > confirmed: curved channel convex R 3, 10, 20 and 40.5; rotating pipe N 4; supersonic CH15A; rough pipe r/k 30.6 and
+  > 60; all six transitional rows. A verdict on rough pipe r/k 126 that a 0.46% lower centre would flip is undecided.
 - Neither the rows nor the bands were set blind (section 9).
 - Couette-Poiseuille KKH CP2: its two walls are not independent tests. A rule that obeys the force balance passes both
   only if its fixed wall lands between 0 and +0.91%.
@@ -442,7 +519,8 @@ Every table of results on these rows repeats the ones that apply.
 - Superpipe 18f and 21f (±5.5%) separate models poorly, and their independent evidence lies on the low side only.
 - Open channel at Re_τ 3009 and 6010: 0.3% is probably too tight, because independent simulations of this flow at lower
   Re_τ differ from this source by 0.5 to 1.2%.
-- 25 centres have no second route and 13 more are checked only indirectly (section 11 item 5).
+- 20 of the 106 scored centres have no second route and 13 more are checked only indirectly (section 11 item 5, which
+  counts all 108 rows of `rows.json`).
 - Results may be called "converged 1-D scores on the wall-bounded 1-D rows". They are not
   comparable with SU2 or v7 scores.
 - **Free shear.** A pass means "inside the scatter of measured spreading rates", not accuracy and not prediction: these are
@@ -451,6 +529,7 @@ Every table of results on these rows repeats the ones that apply.
 - **Transitional roughness.** The rows test the shape of the transition for a given k_s, not drag from geometry. The two
   Barros bands (0.15) equal our own digitisation error, and their half-height comes from the facility's description. The
   graphite row at Re_τ 90 also tests the smooth channel near relaminarisation. k_s/δ is 0.145 to 0.222 on three rows.
+  **Limits not confirmed: all six transitional rows.** Each row's k_s is an input whose uncertainty no source states, and the limit does not contain it. For grit, one group gives about 1.0 and 0.87 S_z from the same simulations, mainly because the matching line differs. On the source's own curve that is about 0.3 to 0.45 in ΔU⁺, as large as the limit (0.3). For graphite and Barros no second value exists. A pass or a miss on these rows is quoted with this sentence, and a miss by less than 0.45 on a grit row is not evidence against a model's transition. Status and count are unchanged. This holds for every model.
 - **Calibration labels** of the 108 rows and of F7 follow different standards (S-A is "source not read" on the first and
   "unverified" on the second; the 108 have no principle-c1 label). They are reconciled before any count is compared
   across families.

@@ -1,0 +1,29 @@
+second code with a level-0 march limit of 60000, k-omega mixing layers off the rows [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073; b1d.py constants BSTAR=0.09 CB1=0.1355 CB2=0.622 SIG=0.6666666666666666 SW2=0.856 BE2=0.0828 AL2=0.4403546666666667; src/turbmom/b1d_second_free.py sha256:0a9c84c5837c78bf39416e21830d4e148dd21b3e208ec3413426ccaccade7271]
+r=0.65 level 3 start 1
+    first  turbulent: Newton step 5e-08, scaled residual 6e-10
+    second turbulent (converged): max residual 1e-09, Newton step 1e-11 (its stop 1e-6)
+    relative difference 4.5e-05 (limit 1e-3)
+r=0.65 level 3 start 2
+    first  turbulent: Newton step 6e-08, scaled residual 2e-09
+    second turbulent (converged): max residual 1e-09, Newton step 1e-10 (its stop 1e-6)
+    relative difference 4.5e-05 (limit 1e-3)
+r=0.65 level 4 start 1
+    first  turbulent: Newton step 2e-07, scaled residual 9e-09
+    second turbulent (converged): max residual 2e-09, Newton step 5e-11 (its stop 1e-6)
+    relative difference 4.5e-05 (limit 1e-3)
+r=0.65 level 4 start 2
+    first  turbulent: Newton step 3e-07, scaled residual 4e-09
+    second turbulent (converged): max residual 1e-09, Newton step 2e-11 (its stop 1e-6)
+    relative difference 4.5e-05 (limit 1e-3)
+r=0.85 level 3 start 1
+    first  turbulent: Newton step 7e-07, scaled residual 2e-11
+    second laminar (max eddy viscosity over length below the laminar limit): max residual 1e-01, Newton step 2e+00 (its stop 1e-6)
+r=0.85 level 3 start 2
+    first  turbulent: Newton step 5e-07, scaled residual 6e-09
+    second laminar (max eddy viscosity over length below the laminar limit): max residual 1e-01, Newton step 3e+00 (its stop 1e-6)
+r=0.85 level 4 start 1
+    first  turbulent: Newton step 8e-07, scaled residual 2e-09
+    second laminar (max eddy viscosity over length below the laminar limit): max residual 1e-01, Newton step 2e+00 (its stop 1e-6)
+r=0.85 level 4 start 2
+    first  turbulent: Newton step 9e-07, scaled residual 5e-10
+    second laminar (max eddy viscosity over length below the laminar limit): max residual 1e-01, Newton step 3e+00 (its stop 1e-6)

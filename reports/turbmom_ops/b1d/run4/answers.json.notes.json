@@ -1,0 +1,204 @@
+{
+ "wall_only": false,
+ "ruled_fails": [
+  {
+   "flow": "round_jet",
+   "model": "kw",
+   "fields": "smooth",
+   "quantity": "k",
+   "log": "validation/turbmom_b1d_solver_free_mms.log"
+  },
+  {
+   "flow": "round_jet",
+   "model": "kw",
+   "fields": "smooth",
+   "quantity": "w",
+   "log": "validation/turbmom_b1d_solver_free_mms.log"
+  },
+  {
+   "flow": "round_jet",
+   "model": "kw",
+   "fields": "low",
+   "quantity": "k",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "plane_jet",
+   "model": "kw",
+   "fields": "high",
+   "quantity": "f",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "round_jet",
+   "model": "kw",
+   "fields": "high",
+   "quantity": "f",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "plane_wake",
+   "model": "kw",
+   "fields": "high",
+   "quantity": "f",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "round_wake",
+   "model": "kw",
+   "fields": "high",
+   "quantity": "f",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "round_wake",
+   "model": "kw",
+   "fields": "high",
+   "quantity": "k",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "round_wake",
+   "model": "kw",
+   "fields": "high",
+   "quantity": "w",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "round_wake",
+   "model": "kw",
+   "fields": "high",
+   "quantity": "S",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "plane_jet",
+   "model": "kw",
+   "fields": "partial",
+   "quantity": "f",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "plane_jet",
+   "model": "kw",
+   "fields": "partial",
+   "quantity": "w",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "round_jet",
+   "model": "kw",
+   "fields": "partial",
+   "quantity": "f",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "round_jet",
+   "model": "kw",
+   "fields": "partial",
+   "quantity": "F",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "round_jet",
+   "model": "kw",
+   "fields": "partial",
+   "quantity": "k",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "round_jet",
+   "model": "kw",
+   "fields": "partial",
+   "quantity": "w",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "plane_wake",
+   "model": "kw",
+   "fields": "partial",
+   "quantity": "f",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "plane_wake",
+   "model": "kw",
+   "fields": "partial",
+   "quantity": "S",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "round_wake",
+   "model": "kw",
+   "fields": "partial",
+   "quantity": "S",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "plane_wake",
+   "model": "sst",
+   "fields": "high",
+   "quantity": "f",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  },
+  {
+   "flow": "plane_wake",
+   "model": "sst",
+   "fields": "high",
+   "quantity": "S",
+   "log": "validation/turbmom_b1d_solver_free_mms3.log"
+  }
+ ],
+ "run_id": "f91af08f7465",
+ "runs": [
+  "110057307d49",
+  "34559957053a",
+  "5330a693f545",
+  "bbc12f685bbb",
+  "cff308ee9009",
+  "e9b9dc3dd90f",
+  "f91af08f7465",
+  "fec9d1a02b96"
+ ],
+ "models": [
+  "sa",
+  "kw",
+  "sst"
+ ],
+ "left_out": {},
+ "held": [],
+ "ruled": [],
+ "labels": [
+  "free_shear.S.mixing_r06 [k-omega 2006] main start 1: finer grid failed",
+  "free_shear.S.mixing_r06 [k-omega 2006] main start 2: finer grid failed"
+ ],
+ "repeats": [],
+ "not_in_run_list": [],
+ "failed_checks": [],
+ "faults": [],
+ "repeated_after_fault": [
+  "open_channel.Ub.Re541 [k-omega 2006]",
+  "pipe.Ub.Re1972 [k-omega 2006]",
+  "superpipe.lambda.11f [S-A]",
+  "superpipe.lambda.8f [S-A]"
+ ],
+ "records": {
+  "free_shear.S.mixing_r0 [k-omega 2006]": "cb4b2ca36fbeafc719c5d77531a2710ef67099156cd9facd22369f25e1feddbd",
+  "free_shear.S.mixing_r0 [S-A]": "9bae611b48e57d1e6a3eb6c14ae0e5e94391afde654f26c94681de7df230ffb4",
+  "free_shear.S.mixing_r0 [SST]": "85e4a9d9545d1972ed56ebb464c81c5a819cda716a5245f6161b0ddb0cf66439",
+  "free_shear.S.mixing_r06 [k-omega 2006]": "4a9fd763c077543a8ef770155bf58b788382fbb42a745f151463f571d8d77a97",
+  "free_shear.S.mixing_r06 [S-A]": "9a8f33b5182535c2aeb3f6411b1827f9f7448f28fe27d0bdd41721120a8b8de4",
+  "free_shear.S.mixing_r06 [SST]": "290a111dee693bec78126c9583939cb4d3cb92f8628c081d73cb2e4d9f745420",
+  "free_shear.S.plane_jet [k-omega 2006]": "da6d45d1576a1c46240738d96aecfb80963988537d75feeebb7accca9869bc1b",
+  "free_shear.S.plane_jet [S-A]": "d996ddc3f09f1ed85e8491a0731f491c59a71befcdbbba7637394d215c35dc20",
+  "free_shear.S.plane_jet [SST]": "4c979306e7db9a60eb67322717da9dc9776f41daf94b0cb5ff655b6b4df152f7",
+  "free_shear.S.plane_wake [k-omega 2006]": "019b3185d3294e56078e2f5cf9b5df1ed8c5196fd154ec1cafba9d66736cb6c2",
+  "free_shear.S.plane_wake [S-A]": "45e9b5c2dfd16ca8d986950e9006270db38330d248967e3427d122f8a4d43ebd",
+  "free_shear.S.plane_wake [SST]": "fc977aedcaf196cbcb265b028a0db91c138ae5b960470d365764e3ddb90227f8",
+  "free_shear.S.round_jet [k-omega 2006]": "f2a35ad5f25dc902ef688031d0bc0cfa6a7bcf0c05d54730e320d5d66909fe90",
+  "free_shear.S.round_jet [S-A]": "c1e56212037132521b06d0a5dc046fd1cfa3559917cd45dcc5b6523222857193",
+  "free_shear.S.round_jet [SST]": "076bea450981d9a2b9362f10a93cc12b9c33ee1314f0259c484e9b5847876cd5"
+ },
+ "answers_sha256": "cb7f0c0394cb664f929d755d0f9030b9dbcdee7e0b92c2d39cf2335feb07c223",
+ "labels_and_grids": "Grid values and labels (SPEC section 4):\n- free_shear.S.mixing_r0 [kw] main start 1: 400 0.08273245, 800 0.082563928, 1600 0.08251438, 3200 0.082499114\n- free_shear.S.mixing_r0 [kw] main start 2: 400 0.08273245, 800 0.082563928, 1600 0.08251438, 3200 0.082499114\n- free_shear.S.mixing_r0 [sa] main start 1: 400 0.082926227, 800 0.082954658, 1600 0.082964602, 3200 0.08296744\n- free_shear.S.mixing_r0 [sa] main start 2: 400 0.082926227, 800 0.082954658, 1600 0.082964602, 3200 0.08296744\n- free_shear.S.mixing_r0 [sst] main start 1: 400 0.074492407, 800 0.074519231, 1600 0.074528338, 3200 0.074531886\n- free_shear.S.mixing_r0 [sst] main start 2: 400 0.074492407, 800 0.074519231, 1600 0.074528338, 3200 0.074531886\n- free_shear.S.mixing_r06 [kw] main start 1: 400 0.068522825, 800 0.068494014, 1600 failed, 3200 0.068482181  LABEL: finer grid failed\n  - failed: 1600 intervals: iteration did not converge\n- free_shear.S.mixing_r06 [kw] main start 2: 400 0.068522825, 800 0.068494014, 1600 failed, 3200 0.068482181  LABEL: finer grid failed\n  - failed: 1600 intervals: iteration did not converge\n- free_shear.S.mixing_r06 [sa] main start 1: 400 0.065426232, 800 0.06543982, 1600 0.065443594, 3200 0.065444855\n- free_shear.S.mixing_r06 [sa] main start 2: 400 0.065426232, 800 0.06543982, 1600 0.065443594, 3200 0.065444855\n- free_shear.S.mixing_r06 [sst] main start 1: 400 0.06946313, 800 0.069485493, 1600 0.069492658, 3200 0.069495427\n- free_shear.S.mixing_r06 [sst] main start 2: 400 0.06946313, 800 0.069485493, 1600 0.069492658, 3200 0.069495427\n- free_shear.S.plane_jet [kw] main start 1: 400 0.10720766, 800 0.10721445, 1600 0.10721641, 3200 0.10721669\n- free_shear.S.plane_jet [kw] main start 2: 400 0.10720766, 800 0.10721445, 1600 0.10721641, 3200 0.10721669\n- free_shear.S.plane_jet [sa] main start 1: 400 0.1435096, 800 0.1435553, 1600 0.14356801, 3200 0.14357163\n- free_shear.S.plane_jet [sa] main start 2: 400 0.1435096, 800 0.1435553, 1600 0.14356801, 3200 0.14357163\n- free_shear.S.plane_jet [sst] main start 1: 400 0.11033915, 800 0.11035089, 1600 0.11035435, 3200 0.11035549\n- free_shear.S.plane_jet [sst] main start 2: 400 0.11033915, 800 0.11035089, 1600 0.11035435, 3200 0.11035549\n- free_shear.S.plane_wake [kw] main start 1: 400 0.11051186, 800 0.11048812, 1600 0.11048096, 3200 0.11047869\n- free_shear.S.plane_wake [kw] main start 2: 400 0.11051186, 800 0.11048812, 1600 0.11048096, 3200 0.11047869\n- free_shear.S.plane_wake [sa] main start 1: 400 0.11627449, 800 0.11633152, 1600 0.11634908, 3200 0.11635452\n- free_shear.S.plane_wake [sa] main start 2: 400 0.11627449, 800 0.11633152, 1600 0.11634908, 3200 0.11635452\n- free_shear.S.plane_wake [sst] main start 1: 400 0.062229143, 800 0.062227257, 1600 0.06222901, 3200 0.06223096\n- free_shear.S.plane_wake [sst] main start 2: 400 0.062229143, 800 0.062227257, 1600 0.06222901, 3200 0.06223096\n- free_shear.S.round_jet [kw] main start 1: 400 0.094447788, 800 0.094527578, 1600 0.094531507, 3200 0.094534997\n- free_shear.S.round_jet [kw] main start 2: 400 0.094447788, 800 0.094527578, 1600 0.094531507, 3200 0.094534997\n- free_shear.S.round_jet [sa] main start 1: 400 0.25643761, 800 0.25652785, 1600 0.25655259, 3200 0.25655935\n- free_shear.S.round_jet [sa] main start 2: 400 0.25643761, 800 0.25652785, 1600 0.25655259, 3200 0.25655935\n- free_shear.S.round_jet [sst] main start 1: 400 0.12620287, 800 0.12621876, 1600 0.12622289, 3200 0.12622407\n- free_shear.S.round_jet [sst] main start 2: 400 0.12620287, 800 0.12621876, 1600 0.12622289, 3200 0.12622407\n"
+}

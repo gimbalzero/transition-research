@@ -1,0 +1,36 @@
+couette 11 sst: 9 perturbed attempts and one unperturbed per start
+  start x1    as is      iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.0e-08 mut/mu 1.92e+08]
+  start x1    d +5e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.0e-08 mut/mu 1.61e+07]
+  start x1    d +9e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.0e-08 mut/mu 1.13e+07]
+  start x1    d +4e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.0e-08 mut/mu 1.93e+06]
+  start x1    d +3e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.0e-08 mut/mu 1.85e+08]
+  start x1    d +1e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.0e-08 mut/mu 5.79e+06]
+  start x1    d -3e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.0e-08 mut/mu 1.25e+06]
+  start x1    d -7e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.0e-08 mut/mu 8.04e+06]
+  start x1    d -2e-15  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.0e-08 mut/mu 6.26e+06]
+  start x1    d +3e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.0e-08 mut/mu 1.26e+06]
+  start x10   as is      iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.6e-07 mut/mu 4.16e+06]
+  start x10   d -2e-15  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.6e-07 mut/mu 3.15e+06]
+  start x10   d -5e-15  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.6e-07 mut/mu 1.52e+07]
+  start x10   d +2e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.6e-07 mut/mu 8.91e+07]
+  start x10   d +1e-15  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.6e-07 mut/mu 4.54e+06]
+  start x10   d +1e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.6e-07 mut/mu 8.58e+06]
+  start x10   d +4e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.6e-07 mut/mu 5.01e+07]
+  start x10   d -7e-15  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.6e-07 mut/mu 6.71e+05]
+  start x10   d +1e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.6e-07 mut/mu 5.88e+07]
+  start x10   d +2e-15  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.6e-07 mut/mu 1.14e+06]
+  start x0.1  as is      settled                                           against the first code 0.110  [20:ok/66 40:ok/2]
+  start x0.1  d +8e-15  settled                                           against the first code 0.110  [20:ok/66 40:ok/2]
+  start x0.1  d -7e-14  settled                                           against the first code 0.110  [20:ok/66 40:ok/2]
+  start x0.1  d -2e-15  settled                                           against the first code 0.110  [20:ok/66 40:ok/2]
+  start x0.1  d -5e-14  settled                                           against the first code 0.110  [20:ok/66 40:ok/2]
+  start x0.1  d +4e-15  settled                                           against the first code 0.110  [20:ok/66 40:ok/2]
+  start x0.1  d +2e-15  settled                                           against the first code 0.110  [20:ok/66 40:ok/2]
+  start x0.1  d -6e-15  settled                                           against the first code 0.110  [20:ok/66 40:ok/2]
+  start x0.1  d -5e-15  settled                                           against the first code 0.110  [20:ok/66 40:ok/2]
+  start x0.1  d +5e-15  settled                                           against the first code 0.110  [20:ok/66 40:ok/2]
+start x1    iteration cap on the last mesh 10
+start x10   iteration cap on the last mesh 10
+start x0.1  settled 10
+first of the list to settle: x0.1 10
+all settled attempts apart by at most 0.0000 (units of 0.1 %)

@@ -1,0 +1,16 @@
+Launder-Sharma transpiration, off-row [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecf; src/turbmom/b1d_ke.py sha256:35d4c7e3be909a8e; src/turbmom/b1d_second.py sha256:3458d9c868e80f05; src/turbmom/b1d_ke_second.py sha256:c4aec41db0ce1c6c]
+laminar exact Cf_blown 0.000903225358  Cf_suction 0.0149032254
+laminar first code n  100  largest relative error 4.3e-08
+laminar first code n  200  largest relative error 1.1e-08
+laminar first code n  400  largest relative error 2.8e-09
+laminar first code observed order 2.00
+laminar second code largest relative error 2e-11
+turbulent first code start x1 n  200 converged True  Cf_blown 0.003737094  Cf_suction 0.01188034  residual below 1e-9: True
+turbulent first code start x1 n  400 converged True  Cf_blown 0.003533864  Cf_suction 0.01184696  residual below 1e-9: True
+turbulent first code start x1 n  800 converged True  Cf_blown 0.003468774  Cf_suction 0.01183771  residual below 1e-9: True
+turbulent first code start x1 n 1600 converged True  Cf_blown 0.003450992  Cf_suction 0.0118353  residual below 1e-9: True
+turbulent first code start x10 n  200 converged True  Cf_blown 0.003737094  Cf_suction 0.01188034  residual below 1e-9: True
+turbulent first code start x10 n  400 converged True  Cf_blown 0.003533864  Cf_suction 0.01184696  residual below 1e-9: True
+turbulent first code start x10 n  800 converged True  Cf_blown 0.003468774  Cf_suction 0.01183771  residual below 1e-9: True
+turbulent first code start x10 n 1600 converged True  Cf_blown 0.003450992  Cf_suction 0.0118353  residual below 1e-9: True
+turbulent second code settled True  Cf_blown 0.003444903  Cf_suction 0.01183449

@@ -1,10 +1,17 @@
 """The rotation/curvature side columns (turbmom.b1d_rc): the block leaves the frozen solver as it was, straight flows
 are untouched, and the factor has its limits."""
+import os
+import subprocess
+import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
 import scipy.sparse as sp
 
 from turbmom import b1d, b1d_rc
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_frozen_solver_is_restored():
@@ -75,3 +82,13 @@ def test_breakdown_is_a_failed_iteration(model, monkeypatch):
         F, g = P.start(1.0)
         assert P.newton(F, g) == (False, 0)
         assert P.march(F, g, maxit=50) is False
+
+
+@pytest.mark.parametrize("first,then", [("b1d_ke", "b1d_rc"), ("b1d_rc", "b1d_ke")])
+def test_either_import_order_with_k_epsilon(first, then):
+    """b1d_ke replaces b1d.Problem when imported; the column keeps the frozen class either way."""
+    code = (f"from turbmom import {first}; from turbmom import {then}; from turbmom import b1d, b1d_rc, b1d_ke\n"
+            "assert b1d_rc._Problem is b1d_ke._Frozen\n"
+            "with b1d_rc.corrected():\n    assert b1d.Problem is b1d_rc.RCProblem\n"
+            "assert b1d.Problem is b1d_ke._problem\n")
+    subprocess.run([sys.executable, "-c", code], check=True, cwd=ROOT, env=dict(os.environ, PYTHONPATH=str(ROOT / "src")))
