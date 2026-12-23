@@ -77,6 +77,25 @@ the mixing rows: the mixing layer was not single-code (its second code agreed on
 The records hold the counts because the run's code (7d320420) took them on every full solve a record rests on: no replay
 is needed to read them. They are the solver's own test, not an independent repeat.
 
+**Which comparison counts.** The one run at 181ddad75a03 (05:10 UTC, r = 0.6 included): four rows agree, r = 0 not
+compared. Its `compare.json` (sha256 f336b21e849da2a7d4f44596ab180b96914a24cc0b8216b8e0aacab50c07173b) goes into the join as it is; it is not run again. 88a7376712ac, which
+narrowed the scope to the jets and the wake and removed the fallback below, came after that run and does not apply; the
+second code, the comparison tool and their logs on this branch are those of 181ddad75a03 again. Ruled since: the
+comparison counts although it was made on the rows (SPEC section 8 speaks of parameters that are not rows; none exist for
+jets and wake with the published model).
+
+**The fallback, exactly.** The level-0 loop of the second code places the domain at three times the 1 % distance and goes
+on until the domain, the width and the largest `nu_t` move by less than 1e-4. Added by the author of the first code: if a
+re-mesh in that loop does not converge, it is not the first pass, and the last move was below 0.02, the last converged
+state and its domain are kept instead of failing. So it can loosen the **placement** of the level-0 domain from 1e-4 to
+2e-2, two hundred times. The later tests are unchanged (ambient levels and domain doubling below 1e-4 in S, mesh
+refinement below 2e-4, both starts equal). Off the rows (altered model: jets, wake, r = 0.6) it never acts, and the code
+without it gives the same spreading rates bit for bit (`validation/turbmom_b1d_ke_second_fallback.log`, largest
+difference 0). The judge saw it act at r = 0 only. **Whether it acted on a compared row under the published constants is
+not known** from the sealed files. `tools/b1d_ke_second_fallback.py --sealed SEALED --run-rows` answers it without a
+value (it solves the four rows again with a marker on the fallback's line and says whether it acted and whether the sealed
+number comes back bit for bit); whether to run it is the coordinator's and the judge's decision.
+
 ## Fixed text (SPEC section 13, verbatim)
 
 - **Free shear.** A pass means "inside the scatter of measured spreading rates", not accuracy and not prediction: these are
