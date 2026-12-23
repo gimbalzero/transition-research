@@ -37,6 +37,8 @@ CHANNEL = ("Not converged to 3200 intervals; SPEC's 25600 not tried. Off the row
            "not converge either, though it does without the correction.")
 PIPE_N1 = "Unconverged: no accepted pair in either start up to 25600 intervals."
 CURVED_R3 = "Unconverged: only one start has an accepted pair; possibly a coarse-grid state. No value is given."
+CURVED_R3_NONE = ("Unconverged: no accepted pair in either start up to 25600 intervals. The iteration converged on some grids, "
+                  "but no two successive grids agreed.")
 LAMINAR = "Laminar: the correction removes the turbulence here; no turbulent answer to compare."
 UNCOMPARED = "No turbulent two-code comparison at this rotation."
 NOT_CONFIRMED = "not confirmed by finer grids; possibly a coarse-grid state"
@@ -83,8 +85,10 @@ def no_pair_label(rid, row, model, pairs):
         return "not converged to 3200 intervals", CHANNEL
     if model == "sst_vrc" and rid == PIPE_N1_ROW and have == 0:
         return "unconverged", PIPE_N1
-    if model == "sst_vrc" and rid in R3_ROWS and have == 1:
+    if model == "sst_vrc" and rid == R3_ROWS[0] and have == 1:           # convex
         return "unconverged", CURVED_R3
+    if model == "sst_vrc" and rid == R3_ROWS[1] and have == 0:           # concave (judge/b1d_rc_r3_label.md)
+        return "unconverged", CURVED_R3_NONE
     raise SystemExit(f"refused: {rid} [{model}] has an accepted pair in {have} starts and no label of the judge fits")
 
 
@@ -115,7 +119,8 @@ def judged(rid, row, model, rec, digest=None):
     notes += [f"finer grids: {x}" for x in finer]
     if any(p is None for p in pairs):
         if accepted:
-            out.update(status="unconverged", labels=words_first + notes)
+            unconfirmed = bool(finer) and HELD.grid_case(rec) == HELD.NOT_CONFIRMED
+            out.update(status="unconverged", labels=words_first + ([NOT_CONFIRMED] if unconfirmed else []) + notes)
         else:
             out["status"], label = no_pair_label(rid, row, model, pairs)
             out["labels"] = [label] + notes
@@ -133,11 +138,12 @@ def judged(rid, row, model, rec, digest=None):
         out["labels"] = words_first + ([NOT_CONFIRMED] if unconfirmed else []) + notes
         return out
     if state == "not unique":
+        more = [NOT_CONFIRMED] if accepted and unconfirmed else []
         out.update(starts=[s["values"][1] for s in starts],
-                   labels=words_first + ["possibly a coarse-grid state"] + notes)
+                   labels=words_first + ["possibly a coarse-grid state"] + more + notes)
         return out
     if state != "turbulent":
-        out["labels"] = words_first + notes
+        out["labels"] = words_first + ([NOT_CONFIRMED] if accepted and unconfirmed else []) + notes
         return out
     if UNCOMPARED_RECORD in rec["notes"] or accepted:
         words_first += [UNCOMPARED]

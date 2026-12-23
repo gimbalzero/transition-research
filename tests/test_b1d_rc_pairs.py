@@ -15,15 +15,15 @@ def test_counts_fit_and_reasons(tmp_path, capsys):
     value = centre(R3)
     none = rec(value, pairs=(False, False))
     none["solves"]["main"]["starts"][1] = dict(start=2, grids=[12800, 25600], values=[value, 1.5 * value], tol=1e-7)
-    assert P.check(R3, ROWS[R3], "sst_vrc", none, None)[0::3] == (0, False)
-    assert P.check(R3, ROWS[R3], "sst_vrc", rec(value, pairs=(True, False)), None)[0::3] == (1, True)
+    assert P.check(R3, ROWS[R3], "sst_vrc", none, None)[0::3] == (0, True)
+    assert P.check(R3, ROWS[R3], "sst_vrc", rec(value, pairs=(True, False)), None)[0::3] == (1, False)
     assert P.check(PIPE, ROWS[PIPE], "sa_rc", rec(centre(PIPE)), None) == (2, False, "no label", True)
     apart = dict(start(1, value), values=[value, 1.5 * value])
     assert "differ by more" in P.why(apart, ROWS[R3])
     assert "did not finish (last grid 25600); attempts: x" in P.why(start(1, value, pair=False), ROWS[R3])
     (tmp_path / "side_records").mkdir()
     record = dict(format="b1d-rc-side-1", model="sst_vrc", trial=False, provenance=dict(commit="723cddba"),
-                  rows={R3: none, T.R3_ROWS[0]: rec(centre(T.R3_ROWS[0]), pairs=(True, False))})
+                  rows={T.R3_ROWS[0]: none, R3: rec(centre(R3), pairs=(False, False))})
     (tmp_path / "side_records" / "sst_vrc_013.json").write_text(json.dumps(record))
     P.main(tmp_path)
     out = capsys.readouterr().out

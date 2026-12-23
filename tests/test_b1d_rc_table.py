@@ -171,3 +171,22 @@ def test_other_rows():
     assert tol["status"] == "unconverged" and blank(tol)
     two = judged(N4, "sa_rc", apart(rec(centre(N4))))
     assert two["status"] == "not unique" and len(two["starts"]) == 2 and two["value"] is None
+
+
+def test_the_two_walls_of_r3():
+    convex, concave = T.R3_ROWS
+    none = judged(concave, "sst_vrc", rec(centre(concave), pairs=(False, False)))
+    assert none["status"] == "unconverged" and blank(none) and none["labels"][0] == T.CURVED_R3_NONE
+    assert "possibly a coarse-grid state" not in " ".join(none["labels"])
+    one = judged(convex, "sst_vrc", rec(centre(convex), pairs=(True, False)))
+    assert one["status"] == "unconverged" and blank(one) and one["labels"][0] == T.CURVED_R3
+    for rid, pairs in ((concave, (True, False)), (convex, (False, False))):
+        with pytest.raises(SystemExit, match="no label"):
+            judged(rid, "sst_vrc", rec(centre(rid), pairs=pairs))
+
+
+def test_released_without_a_value_and_moved_grids():
+    for make in (moved_by_tolerance, apart):
+        d = T.judged(N4, ROWS[N4], "sst_vrc", make(rec(centre(N4), corr=1.0, shift=0.01, labels=MOVED,
+                                                      later=centre(N4, 3.0))), T.RELEASED[2])
+        assert T.NOT_CONFIRMED in d["labels"] and d["value"] is None
