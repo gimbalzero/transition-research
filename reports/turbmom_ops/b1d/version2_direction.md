@@ -16,7 +16,11 @@ The scores say which physics is missing. No size of an error sets a constant or 
 2. **The likely something was measured before these scores existed:** in the rotating pipe at N = 1 the pressure must cancel about 95 to 105% of the source of u_θu_z (our reading, transport left out), and the published
    term cancels 20% ([map](what_a_rule_needs.md), conditions 4 and T3). A term that is linear in the stress can't exceed 65.5% once it matches plain shear.
 3. **So the state must carry more than the stress:** which way the eddies lie. That class is the only one still open for rotation on the map.
-4. **Guess, not shown:** that the same fault explains the rotating channel. Rivals: the scale equation, the wall treatment, or the laminar limit of the model. A separate agent designs the test that tells them apart.
+4. **Guess, not shown:** that the same fault explains the rotating channel. **Weakened the same hour** by the [test design](../discriminator/v2_rotation_response_design.md):
+   - The channel's deficit is larger on the unstable wall, and the other published stress model errs the opposite way there although its pressure cancels less. So points 1 and 2 are two claims: pipe and channel.
+   - For the channel the likelier cause is the published model's blending between two constant sets. Pipe: the pressure term stays the first suspect.
+   - The design's checks 3, 4, 2, 1 are run off the rows (branch `claude/v2-d-rotation-test`), screen-grade. **If both the channel and the pipe reason fall, P1 loses its friction argument** and is decided again;
+     one fact stands apart from them: a contraction with rotation shows an effect that a law with the stress alone gives as exactly zero (condition 8).
 
 ## The frame
 
@@ -33,6 +37,6 @@ then it is called by its published name, and what is ours is one frozen set acro
 | **P3** | rival: a law that isn't a local balance (stress as an integral over eddies of all sizes) | plain channel and pipe, then the same conditions as P1 | it needs a choice that nothing on the list fixes |
 | **D** | which term makes the published model respond too much: pressure, scale equation or wall treatment | off the rows only | - |
 
-Joined, the parts are one derivation: judged, frozen, scored once. Rolls, the six transitional rough rows and free shear have no form in any package. **So version 2 can't be a full pass as things stand;** it is meant to win the
-27 rotation and curvature rows without losing the plain ones. My odds: 15% that P1 passes its line, under 2% for a full pass by any version we can name today.
+Joined, the parts are one derivation: judged, frozen, scored once. Rolls, the six transitional rough rows and free shear have no form in any package. **So version 2 can't be a full pass as things stand;** it is meant to reach the
+27 rotation and curvature rows (P1's own reason may turn out to cover only the 5 pipe rows) without losing the plain ones. My odds: 15% that P1 passes its line, under 2% for a full pass by any version we can name today.
 The two injection rows stay closed for all packages.
