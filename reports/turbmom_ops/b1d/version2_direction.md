@@ -103,3 +103,6 @@ grounds were ruled [unsound](../judge/v2_third_direction.md) (early slow shear s
 3. **Not done:** no refit on a trimmed list, no class-limit report (it would be a record of negatives, not a limit), no new form before point 1 reports.
 
 *What would end this line:* if the coefficients follow no measured one-point quantity across the steady states, one-point stress laws of this kind lose their best remaining reason, and the direction goes back to the owner with that evidence. My odds that a full pass comes out of this line: low, a few percent at most.
+
+**After the gate, 11:30 UTC.** [Ruling](../judge/v2_hst_plan_gate.md): pilot GO WITH CONDITIONS, production NO GO. For R between 0 and -1 the periodic box admits an exact runaway mode that carries no pressure strain but much shear stress, so those states would show the box, not the turbulence. **Decision: the campaign is cut to R = 0 (two boxes) and R = -1,** which have no such mode and are the states the judge calls new and useful. The first reading needs no pressure split: if every part of the
+linear model is constant, b_33 and |b| are the same at both. The split then says which part varies. "Which quantity do the coefficients follow" is **not asked** of these runs. The sentence above on what would end this line is therefore not testable by them; it stays as the question for later, not as a stop rule.
