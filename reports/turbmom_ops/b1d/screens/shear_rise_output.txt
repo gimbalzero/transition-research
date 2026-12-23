@@ -28,6 +28,9 @@ reference 5186: error e = 0.017 (channels 0.015, pipes 0.017)
    P2 pipe Pirozzoli 2021 497: +0.021; channel at half that +0.025
    P2 pipe El Khoury et al. 550: +0.016; channel at half that +0.019
    P3 lowest Couette, lowest flat plate: -0.021, -0.004: BROKEN
+   after the fact, the rival: the rise follows 1/Re_tau with a free pipe-to-channel ratio r; zero of g as defined, and moved to -0.018
+      zero +0.000, m 2.77: r at 182: 1.87 (1.2 to 3.0); p+ alone asks for 6.8; r at 361: 3.80 (1.5 to 8.0); p+ alone asks for 6.8
+      zero -0.018, m 1.18: r at 182: 1.68 (1.2 to 2.4); p+ alone asks for 2.3; r at 361: 1.52 (0.8 to 2.6); p+ alone asks for 2.3
 
 reference 2003: error e = 0.017 (channels 0.015, pipes 0.017)
    P1 equal p+: pipe 361 +0.033, channels at 182 to 186 +0.056; difference -0.023: DEAD
@@ -37,6 +40,9 @@ reference 2003: error e = 0.017 (channels 0.015, pipes 0.017)
    P2 pipe Pirozzoli 2021 497: +0.020; channel at half that +0.022
    P2 pipe El Khoury et al. 550: +0.015; channel at half that +0.016
    P3 lowest Couette, lowest flat plate: -0.022, -0.005: BROKEN
+   after the fact, the rival: the rise follows 1/Re_tau with a free pipe-to-channel ratio r; zero of g as defined, and moved to -0.018
+      zero +0.000, m 3.13: r at 182: 1.88 (1.2 to 3.1); p+ alone asks for 8.8; r at 361: 4.81 (1.8 to 10.3); p+ alone asks for 8.8
+      zero -0.018, m 1.21: r at 182: 1.69 (1.2 to 2.5); p+ alone asks for 2.3; r at 361: 1.55 (0.8 to 2.7); p+ alone asks for 2.3
 
 M. Models at Re_tau 200 against their own channel at 5186; simulations' channel brought to 200: +0.045
    ssglrr  channel +0.026, pipe +0.063, ratio 2.37   doesn't
