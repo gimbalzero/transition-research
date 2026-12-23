@@ -44,7 +44,7 @@ All on the calibration list. It needs a⁺ ≫ 1 and y ≪ a: useless at a⁺ 20
 - **Withdrawn:** that curvature acts in wall units, and "7 to 14 over a⁺". One radius can't show a scaling. A longer length on the convex side is an inference near a⁺ 181, not a measurement.
 
 ## Why W selects no form
-Three made-up radius factors with version 1's slope at the wall all meet W. They lengthen the eddies by 3 to 7% at r/a 2 and 13 to 24% at 4, and differ among themselves by about 3 and 9 points. They move the pipe by 3 to 7% at mid-radius, so p and q would have to be fitted again.
+Three made-up radius factors with version 1's slope at the wall all meet W. They lengthen the eddies by 3 to 7% at r/a 2 and 14 to 24% at 4, and differ among themselves by about 3 and 10 points. They move the pipe by 3 to 7% at mid-radius, so p and q would have to be fitted again.
 - So this limit with that slope doesn't choose. That isn't a proof that no form can be derived.
 - Channel and pipe would discriminate in part. Boundary layers along thin cylinders are another possible source. *No such data are held here;* the judge recalls Neves, Moin & Moser 1994 (a⁺ about 21 and 43), from memory, unchecked.
 
