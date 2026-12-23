@@ -405,5 +405,5 @@ of the plane-jet k-omega case that had crashed agree exactly with each other. Co
   start 1) was run alone. The round-wake k-omega block is run separately and reported here when in.
 - **compare:** every solve afresh, the pool stopped before round-wake k-omega, lines compared one by one: **140 of 140
   identical** (139 from the pool, and the lost case run alone), the header's solver tag the same. The four round-wake
-  k-omega lines are run separately and reported here when in.
+  k-omega lines were run on a second machine of the same class: identical. **So compare: 144 of 144 identical.**
 
