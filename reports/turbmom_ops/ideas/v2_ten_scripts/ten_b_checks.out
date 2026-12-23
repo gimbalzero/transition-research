@@ -1,0 +1,117 @@
+== 11. local law at each instant, slow stress s*xi added everywhere (xi normal, units of the mean wall stress)
+   y/h                                                     0.5     0.6     0.7     0.8     0.9
+   measured nu_t/(u_tau h), channel 1000                0.0786  0.0751  0.0702  0.0646  0.0602
+   measured nu_t/(u_tau h), channel 5200                0.0835  0.0793  0.0748  0.0700  0.0665
+   measured nu_t/(u_tau h), pipe 360                    0.0713  0.0660  0.0609  0.0567  0.0532
+   measured nu_t/(u_tau h), pipe 550                    0.0672  0.0621  0.0561  0.0514  0.0470
+   measured nu_t/(u_tau h), pipe 1000                   0.0665  0.0614  0.0543  0.0516  0.0478
+   version 1, channel                                   0.0910  0.0847  0.0712  0.0513  0.0262
+   version 1, pipe                                      0.0713  0.0614  0.0466  0.0291  0.0117
+   s set at y/h 0.9 on channel 5186: 0.2262
+   idea 11, channel                                     0.0926  0.0896  0.0835  0.0764  0.0665
+      over measured 5186, less 1                         +0.11   +0.13   +0.12   +0.09   -0.00
+   idea 11, pipe, r/R factor kept                       0.0726  0.0649  0.0547  0.0434  0.0296
+      over measured pipe 1000, less 1                    +0.09   +0.06   +0.01   -0.16   -0.38
+   repair: r/R read as the instant stress, pipe         0.0705  0.0625  0.0531  0.0442  0.0345
+      over measured pipe 360, less 1                     -0.01   -0.05   -0.13   -0.22   -0.35
+      over measured pipe 550, less 1                     +0.05   +0.01   -0.05   -0.14   -0.26
+      over measured pipe 1000, less 1                    +0.06   +0.02   -0.02   -0.14   -0.28
+   second way (4 million random draws), channel at 0.9: 0.0662 against 0.0665
+   second way (4 million random draws), pipe, repair at 0.9: 0.0342 against 0.0345
+   s that the pipe itself would ask for (repair), 360, 550, 1000: 0.573, 0.399, 0.419
+   constant-stress layer: velocity shift at y+ 100, 1000, 10000: -0.113, -0.150, -0.189
+   mixing length over version 1's at y+ 5, 15, 60, 80, 100: 1.052, 1.010, 1.004, 1.005, 1.005
+   channel, outer part: centre velocity -0.704, bulk velocity -0.128 (units u_tau)
+== 12. stretched coordinate: pipe over channel, needed length (supply-law log, Re_tau 1000 and 550/547)
+   exact map, physical stress factor            [0.893 0.832 0.766 0.693] off by [-0.02  -0.024 -0.091 -0.164] | 550: [-0.052 -0.087 -0.124 -0.167]
+   exact map, stress mapped too                 [0.774 0.663 0.553 0.445] off by [-0.15  -0.223 -0.344 -0.463] | 550: [-0.178 -0.273 -0.368 -0.465]
+   repair: mean circumference below the eddy    [0.9  0.85 0.8  0.75] off by [-0.011 -0.003 -0.051 -0.095] | 550: [-0.045 -0.067 -0.086 -0.098]
+   version 1 (q fitted)                         [0.924 0.882 0.835 0.783] off by [ 0.015  0.035 -0.009 -0.055] | 550: [-0.019 -0.032 -0.045 -0.058]
+== 14. second invariant I = R u2 + (1+R)(v2+w2)
+   cross-plane share 0.406, returned share 0.67: stress factor at -1, -1/2: 0.50, 1.23; ends at R +0.44; beta 1.07
+   cross-plane share 0.406, returned share 1.00: stress factor at -1, -1/2: 0.00, 1.23; ends at R +0.34; beta 1.44
+   cross-plane share 0.455, returned share 0.67: stress factor at -1, -1/2: 0.50, 1.10; ends at R +0.58; beta 0.67
+   cross-plane share 0.455, returned share 1.00: stress factor at -1, -1/2: 0.00, 1.10; ends at R +0.42; beta 1.05
+   cross-plane share 0.504, returned share 0.67: stress factor at -1, -1/2: 0.50, 0.99; ends at R +0.80; beta 0.35
+   cross-plane share 0.504, returned share 1.00: stress factor at -1, -1/2: 0.00, 0.99; ends at R +0.51; beta 0.73
+   pressure switched off, v2 share 0.141: beta 6.14
+   pressure switched off, v2 share 0.176: beta 4.02
+   pressure switched off, v2 share 0.211: beta 2.61
+== 15. territory: plane gap, walls 1 (strong) and 2, r = tau1/tau2
+   opposite sign, r   1.5: border 0.600 -> 0.551, viscosity jump +0.06, velocity difference changes by +0.0189 u_tau1
+   opposite sign, r   3.0: border 0.750 -> 0.634, viscosity jump +0.16, velocity difference changes by +0.0929 u_tau1
+   opposite sign, r  10.0: border 0.909 -> 0.760, viscosity jump +0.00, velocity difference changes by +0.2396 u_tau1
+   opposite sign, r 100.0: border 0.990 -> 0.909, viscosity jump -0.50, velocity difference changes by +0.5614 u_tau1
+   same sign, r   1.5: border 0.500 -> 0.551, viscosity jump -0.07, velocity difference changes by +0.0053 u_tau1
+   same sign, r   3.0: border 0.500 -> 0.634, viscosity jump -0.18, velocity difference changes by +0.0201 u_tau1
+   same sign, r  10.0: border 0.500 -> 0.760, viscosity jump -0.34, velocity difference changes by -0.0080 u_tau1
+   same sign, r 100.0: border 0.500 -> 0.909, viscosity jump -0.56, velocity difference changes by -0.2923 u_tau1
+== 16. compression energy over wall-normal energy = p'^2/(rho a v')^2, with p'+ 3, v'+ 0.5 to 1
+   M_tau 0.05: 0.023 to 0.090; published shift 19.3 M_tau / 17 = 0.057
+   M_tau 0.1: 0.090 to 0.360; published shift 19.3 M_tau / 17 = 0.114
+== 18. two populations of long eddies, isotropic births, uniform ages up to X1 and X2 (units 1/S)
+   search over two populations, lives follow the turnover, X2 up to   8: largest beta 1.05 at share 0.0352, X1 1.28, X2 5.87; b [ 0.261 -0.13   0.146]; from the full equations 1.05; stress factor at R -1, -1/2, +1/2: 1.00, 1.74, 0.00
+   lives follow the turnover, any distribution of lives up to 8: largest beta 1.065, (life, share) (1.31, 0.5588), (1.32, 0.4204), (7.24, 0.0209)
+   lives follow the turnover, any distribution of lives up to 30: largest beta 1.065, (life, share) (1.31, 0.8297), (1.32, 0.1495), (7.24, 0.0209)
+   lives follow the turnover, any distribution of lives up to 60: largest beta 1.065, (life, share) (1.31, 0.8297), (1.32, 0.1495), (7.24, 0.0209)
+   repair: lives held fixed, any distribution of lives up to 8: largest beta 0.930, (life, share) (1.33, 0.8787), (1.33, 0.1049), (8.00, 0.0164); stress at R -1/2 over plain: 3.45
+   repair: lives held fixed, any distribution of lives up to 16: largest beta 1.433, (life, share) (1.39, 0.5398), (1.39, 0.4568), (16.00, 0.0034); stress at R -1/2 over plain: 525
+   repair: lives held fixed, any distribution of lives up to 30: largest beta 2.307, (life, share) (1.41, 0.5167), (1.42, 0.4825), (30.00, 0.0009); stress at R -1/2 over plain: 6.37e+07
+   repair: lives held fixed, any distribution of lives up to 60: largest beta 4.178, (life, share) (1.43, 0.9055), (1.43, 0.0943), (60.00, 0.0002); stress at R -1/2 over plain: 5.71e+19
+== 19. whole streaks around a pipe, spacing 100 wall units
+   Re_tau 181: 11.37 -> 11, spacing changes by +0.034
+   Re_tau 250: 15.71 -> 16, spacing changes by -0.018
+   Re_tau 300: 18.85 -> 19, spacing changes by -0.008
+   Re_tau 361: 22.68 -> 23, spacing changes by -0.014
+   Re_tau 550: 34.56 -> 35, spacing changes by -0.013
+== 20. width carried across the layer: channel against Couette at the same Re_tau (prescribed stress; calibration channel and pipe, through the row guard)
+   A0 from the channel's additive constant: 29.05, so width = 3.4 y far out if streaks are 100 wide
+row guard, ideas-b 20: before plane Re_tau 109: clear; nearest channel row 0, 41.5% off
+row guard, ideas-b 20: after plane Re_b 1519.75, Re_tau 109: clear; nearest annulus_axial row 28, 39.1% off
+row guard, ideas-b 20: before couette Re_c 1820.2: clear; nearest couette row 29, 39.3% off
+row guard, ideas-b 20: after couette Re_c 1824.71: clear; nearest couette row 29, 39.2% off
+row guard, ideas-b 20: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20: after pipe Re_b 2726.59: clear; nearest pipe row 5, 84.0% off
+   C 0, Re_tau 109, ln(length) plane less couette at y+ 5, 10, 15, 25, 40: idea 20 [-0.053 -0.105 -0.154 -0.245 -0.383], version 1 [-0.051 -0.101 -0.149 -0.245 -0.396], width alone [-0.023 -0.043 -0.059 -0.079 -0.091]
+   C 0, Re_tau 109, ln(length) pipe less plane at y+ 5, 10, 15, 25, 40: idea 20 [-0.017 -0.034 -0.052 -0.092 -0.161], version 1 [-0.017 -0.034 -0.052 -0.092 -0.161], width alone [0. 0. 0. 0. 0.]
+row guard, ideas-b 20: before plane Re_tau 150: clear; nearest channel row 0, 19.5% off
+row guard, ideas-b 20: after plane Re_b 2236.74, Re_tau 150: clear; nearest annulus_axial row 28, 10.4% off
+row guard, ideas-b 20: before couette Re_c 2624.3: clear; nearest couette row 29, 12.5% off
+row guard, ideas-b 20: after couette Re_c 2632.36: clear; nearest couette row 29, 12.3% off
+row guard, ideas-b 20: before pipe Re_b 4410: clear; nearest pipe row 5, 74.1% off
+row guard, ideas-b 20: after pipe Re_b 4078.3: clear; nearest pipe row 5, 76.0% off
+   C 0, Re_tau 150, ln(length) plane less couette at y+ 5, 10, 15, 25, 40: idea 20 [-0.038 -0.075 -0.109 -0.171 -0.257], version 1 [-0.037 -0.072 -0.106 -0.171 -0.266], width alone [-0.016 -0.031 -0.042 -0.054 -0.059]
+   C 0, Re_tau 150, ln(length) pipe less plane at y+ 5, 10, 15, 25, 40: idea 20 [-0.012 -0.024 -0.037 -0.064 -0.109], version 1 [-0.012 -0.024 -0.037 -0.064 -0.109], width alone [0. 0. 0. 0. 0.]
+row guard, ideas-b 20: before plane Re_tau 109: clear; nearest channel row 0, 41.5% off
+row guard, ideas-b 20: after plane Re_b 1729.26, Re_tau 109: clear; nearest annulus_axial row 28, 30.7% off
+row guard, ideas-b 20: before couette Re_c 1820.2: clear; nearest couette row 29, 39.3% off
+row guard, ideas-b 20: after couette Re_c 1959.8: clear; nearest couette row 29, 34.7% off
+row guard, ideas-b 20: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20: after pipe Re_b 2869.58: clear; nearest pipe row 5, 83.1% off
+   C 1, Re_tau 109, ln(length) plane less couette at y+ 5, 10, 15, 25, 40: idea 20 [-0.079 -0.165 -0.245 -0.384 -0.581], version 1 [-0.051 -0.101 -0.149 -0.245 -0.396], width alone [-0.049 -0.104 -0.15  -0.218 -0.289]
+   C 1, Re_tau 109, ln(length) pipe less plane at y+ 5, 10, 15, 25, 40: idea 20 [0.006 0.033 0.059 0.092 0.1  ], version 1 [-0.017 -0.034 -0.052 -0.092 -0.161], width alone [0.022 0.067 0.112 0.184 0.261]
+row guard, ideas-b 20: before plane Re_tau 150: clear; nearest channel row 0, 19.5% off
+row guard, ideas-b 20: after plane Re_b 2551.8, Re_tau 150: clear; nearest annulus_axial row 28, 2.3% off
+row guard, ideas-b 20: before couette Re_c 2624.3: clear; nearest couette row 29, 12.5% off
+row guard, ideas-b 20: after couette Re_c 2894.16: clear; nearest couette row 29, 3.5% off
+row guard, ideas-b 20: before pipe Re_b 4410: clear; nearest pipe row 5, 74.1% off
+row guard, ideas-b 20: after pipe Re_b 4359.47: clear; nearest pipe row 5, 74.4% off
+   C 1, Re_tau 150, ln(length) plane less couette at y+ 5, 10, 15, 25, 40: idea 20 [-0.053 -0.108 -0.157 -0.242 -0.359], version 1 [-0.037 -0.072 -0.106 -0.171 -0.266], width alone [-0.032 -0.064 -0.09  -0.126 -0.161]
+   C 1, Re_tau 150, ln(length) pipe less plane at y+ 5, 10, 15, 25, 40: idea 20 [0.003 0.022 0.04  0.063 0.07 ], version 1 [-0.012 -0.024 -0.037 -0.064 -0.109], width alone [0.015 0.046 0.078 0.128 0.179]
+row guard, ideas-b 20: before plane Re_tau 109: clear; nearest channel row 0, 41.5% off
+row guard, ideas-b 20: after plane Re_b 2003.1, Re_tau 109: clear; nearest annulus_axial row 28, 19.7% off
+row guard, ideas-b 20: before couette Re_c 1820.2: clear; nearest couette row 29, 39.3% off
+row guard, ideas-b 20: after couette Re_c 2152.35: clear; nearest couette row 29, 28.3% off
+row guard, ideas-b 20: before pipe Re_b 3204.6: clear; nearest pipe row 5, 81.1% off
+row guard, ideas-b 20: after pipe Re_b 3057.82: clear; nearest pipe row 5, 82.0% off
+   C 4.2, Re_tau 109, ln(length) plane less couette at y+ 5, 10, 15, 25, 40: idea 20 [-0.276 -0.359 -0.419 -0.522 -0.676], version 1 [-0.051 -0.101 -0.149 -0.245 -0.396], width alone [-0.246 -0.298 -0.325 -0.356 -0.384]
+   C 4.2, Re_tau 109, ln(length) pipe less plane at y+ 5, 10, 15, 25, 40: idea 20 [0.248 0.292 0.306 0.303 0.264], version 1 [-0.017 -0.034 -0.052 -0.092 -0.161], width alone [0.264 0.326 0.358 0.395 0.425]
+row guard, ideas-b 20: before plane Re_tau 150: clear; nearest channel row 0, 19.5% off
+row guard, ideas-b 20: after plane Re_b 3057.15, Re_tau 150: clear; nearest open_channel row 17, 7.3% off
+row guard, ideas-b 20: before couette Re_c 2624.3: clear; nearest couette row 29, 12.5% off
+row guard, ideas-b 20: after couette Re_c 3321.43: clear; nearest couette row 29, 10.7% off
+row guard, ideas-b 20: before pipe Re_b 4410: clear; nearest pipe row 5, 74.1% off
+row guard, ideas-b 20: after pipe Re_b 4798.23: clear; nearest pipe row 5, 71.8% off
+   C 4.2, Re_tau 150, ln(length) plane less couette at y+ 5, 10, 15, 25, 40: idea 20 [-0.19  -0.243 -0.281 -0.346 -0.442], version 1 [-0.037 -0.072 -0.106 -0.171 -0.266], width alone [-0.169 -0.199 -0.214 -0.23  -0.244]
+   C 4.2, Re_tau 150, ln(length) pipe less plane at y+ 5, 10, 15, 25, 40: idea 20 [0.221 0.257 0.268 0.267 0.243], version 1 [-0.012 -0.024 -0.037 -0.064 -0.109], width alone [0.233 0.281 0.305 0.331 0.352]
+row guard, ideas-b 20: 18 solves compared, 0 of them without a result; declared twins met: none
