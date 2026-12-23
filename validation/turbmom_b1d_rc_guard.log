@@ -1,0 +1,8 @@
+matrix guard: records of off-row stand-ins, launch commit 214ddad against the working tree
+rotating_channel   sa   {}             identical, 2045 characters, guard fired 0 times
+rotating_channel   sst  {'nmax': 800}  identical, 1710 characters, guard fired 0 times
+rotating_pipe      sa   {}             identical, 1052 characters, guard fired 0 times
+rotating_pipe      sst  {}             identical, 1030 characters, guard fired 0 times
+curved_channel     sa   {}             identical, 2589 characters, guard fired 0 times
+curved_channel     sst  {}             identical, 2596 characters, guard fired 0 times
+PASS

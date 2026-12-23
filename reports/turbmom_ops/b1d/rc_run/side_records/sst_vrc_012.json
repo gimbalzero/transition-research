@@ -1,0 +1,228 @@
+{
+ "column": "SST-VRC",
+ "format": "b1d-rc-side-1",
+ "grid_cap": null,
+ "model": "sst_vrc",
+ "provenance": {
+  "commit": "214ddad980cb3a6e46c44a6fc3e01117123a16b6",
+  "script": "tools/b1d_rc_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_rc.py": "656c74d21a8ddb9cdb21dee3638cdb5f02c7a0fec56f3a0175a596a309646afe",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2"
+  },
+  "tool_sha256": {
+   "tools/b1d_rc_rows.py": "aae5a9bb87cb2e329bb5afb3291127b09552e8ed3a6a1ee238e6a273cc08bc51",
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "curved_channel.Cf_concave.R20.Re87000": {
+   "column": "SST-VRC",
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       0.00451821470339495,
+       0.00451305248389586,
+       0.004511731312500022,
+       0.004511418322049831,
+       0.004511329626717474
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       0.004518214703366239,
+       0.00451305248389586,
+       0.004511731312500021,
+       0.004511418322049819,
+       0.0045113296267174615
+      ]
+     }
+    ]
+   },
+   "gap_mean": 0.004513949171032143,
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 20.0
+   },
+   "newton_correction": {
+    "main": 2.706351611992707e-09
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "notes": [
+    "SST-VRC, from NASA's page; no published result reproduced; primary paper not read.",
+    "vorticity production (SST-V base): in the curved channel it differs from production by the strain rate"
+   ],
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 249.9236181557728,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004511731312501319,
+       "values": [
+        0.00451305248389586,
+        0.004511731312500022
+       ]
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 249.9236181557729,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004511731312501319,
+       "values": [
+        0.00451305248389586,
+        0.004511731312500021
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.005231607540229885,
+   "w": 0.01
+  },
+  "curved_channel.Cf_convex.R20.Re87000": {
+   "column": "SST-VRC",
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       0.0036896114473528216,
+       0.0036850051873245923,
+       0.0036840955934319,
+       0.003683824186165565,
+       0.0036837773706133166
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       0.0036896114473946116,
+       0.0036850051873245884,
+       0.0036840955934318896,
+       0.0036838241861655656,
+       0.0036837773706133127
+      ]
+     }
+    ]
+   },
+   "gap_mean": 0.0036858972994863186,
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 20.0
+   },
+   "newton_correction": {
+    "main": 2.706351611992707e-09
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "notes": [
+    "SST-VRC, from NASA's page; no published result reproduced; primary paper not read.",
+    "vorticity production (SST-V base): in the curved channel it differs from production by the strain rate"
+   ],
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 249.9236181557728,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00368409559340693,
+       "values": [
+        0.0036850051873245923,
+        0.0036840955934319
+       ]
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 249.9236181557729,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0036840955934069265,
+       "values": [
+        0.0036850051873245884,
+        0.0036840955934318896
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.0032778615517241377,
+   "w": 0.01
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T21:49:34+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "b9bf93f863e5",
+  "start": "2026-12-22T21:49:31+00:00"
+ },
+ "solver": "wall",
+ "trial": false
+}

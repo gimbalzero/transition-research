@@ -107,7 +107,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
    for the sink flow. For two-equation models k = u_τ²/0.3 where that ν_t is above ν, falling as d² to the wall, and
    ω = k/ν_t.
    - Free shear layers use the starts and the laminar test given under "Free shear" below instead.
-   - A solution is **laminar** if its largest ν_t/ν anywhere is below 1. It is not the answer to a turbulent row.
+   - A solution is **laminar** if its largest ν_t/ν anywhere is below 1. It is not the answer to a turbulent row. For a model that transports the Reynolds stresses ν_t is k/ω here (laminar if the largest k/(ων) is below 1 everywhere); the largest |shear stress|/(ν |mean strain|) is printed beside, and a turbulent row where that is below 1 is named "turbulent, shear stress below viscous". Algebraic stress models are not covered by this sentence.
    - Both starts turbulent and equal within the limit of step 2: the finest-grid value of the first start, at the
      ordinary tolerance, is scored.
    - Both turbulent and different, or one turbulent and one laminar: "not unique". Both values are printed.
@@ -128,7 +128,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   the missing cells as well as from the rule. This is printed with the row. U_b in Re_b and C_f is the r-weighted mean,
   ∫U r dr/(r_c H), which the reference's own data hold at 1; the plain gap mean is up to 0.2% lower. The result with the plain
   mean is printed beside the score and never scored.
-- **Sink flow.** Solved in similarity variables with boundary-layer (shear-only) production. A non-zero free-stream k or
+- **Sink flow.** Solved in similarity variables. A model whose stress is an eddy viscosity times the strain rate uses shear-only production. Every model that gives the normal stresses separately, by transport or algebraically, is scored with all production terms of baseline_rsm.md section 9. This is not optional. The shear-only value is printed beside and never scored. A non-zero free-stream k or
   ω cannot be self-similar there, because the model makes both decay while similarity needs them to grow. For k-ω and SST
   the ambient values are therefore taken to zero, not to the values of design section 6: the solve is repeated with
   k outside the layer reduced tenfold each time and ω outside held at 10 U_e/L (L is the distance to the sink), so
@@ -137,7 +137,7 @@ no data here (heated, stratified, Ekman, oscillating, Taylor-Couette) are listed
   U = 0.99 U_e, and doubling it must change nothing beyond the same limit; the doubled domain is
   started from the solution on the first one. S-A keeps ν̃ = 3ν, which is self-similar.
 - **Free shear.** The similarity equations and the definition of S for each flow are in `rows_f7_f5t.md`, sections 2 and 4.
-  There is no molecular viscosity and no ambient turbulence.
+  There is no molecular viscosity and no ambient turbulence. For jets and mixing layers the same division applies. Production drops only ∂V/∂x; the normal-stress term in momentum and streamwise diffusion stay dropped for every model. In mixing layers η is measured from the dividing streamline, F(0) = 0. Small-deficit wakes are unchanged.
   1. *Scales,* from the current solution. U_s: axis excess (jets), centre deficit (wakes), U1 − U2 (mixing). L: the
      half-width y_1/2 (jets, wakes); the width between U* = 0.1 and 0.9 (mixing layers).
   2. *Ambient sequence,* levels j = 0, 1, 2, ...: at every free edge ω_e = 10^-(2+j) U_s/L, ν_t,e = 10^-(3+j) max ν_t and
@@ -281,6 +281,9 @@ intervals and otherwise printed "not converged to 3200 intervals; SPEC's 25600 n
 Launder-Sharma k-ε is an extra yardstick with its own page (`baseline_ke.md` on `claude/b1d-baseline-ke`): wherever section 4 gives an
 ambient or start for k and ω, it takes the same k and ν_t with ε = C_μ k²/ν_t. Its term E uses the wall-normal second derivative; in round
 geometries the value with the tensor form is printed beside the row and never scored.
+SSG/LRR-ω (SSG/LRR-RSM-w2012, NASA TMR; page `baseline_rsm.md`) is a further yardstick with transport equations for the
+stresses, in a column of its own, on the flows for which the published model has a form. On the rough-wall rows it is
+"cannot run": no roughness condition is published for it. A flow of it with no second code is marked "single-code".
 
 ## 8. Is the solver right?
 Before a row is scored, its flow and model pass:
@@ -465,6 +468,13 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Section 4, finer grids (same date and authority; the judge's finding 2 in the same report) | nothing after an accepted pair | solve on to at least 3200 and label a later failure or move; the status is unchanged | SST on an off-row curved channel passed the test on 200 and 400 intervals and failed from 800 on |
 | Sections 3, 5, 9, 11, 13: second edition (2026-12-22, after run 1; coordinator, under the owner's written delegation; [gate](../judge/b1d_target_amendment_gate_final.md), [ruling](../judge/b1d_limits_rulings.md)) | 119 scored rows | 117: two Corenflos rows set aside; 14 limits widened | the targets could not all be met (`target_consistency.md`). No centre or input changed. Open channel at Re_τ 994 also moves, by 5e-8 (0.95% stays): its one source is now also interpolated. The author of the amendment looked up no model's result; the coordinator had seen two models' scores. The first edition is kept in `edition1/` |
 | Section 9, calibration list: one imported rough-wall constant (2026-12-22, before any version 2; coordinator, under the owner's authority) | one paragraph | B_s = 8.5 may be imported from version 2 on; all 13 roughness rows are then calibration rows | the list allowed no constant from a rough wall, and k_s is defined by this one; wording by the judge (`../judge/D90r1_derivation.md`). No row, target, limit or score changes |
+- **2026-12-22, SSG/LRR-ω column** (sections 4 and 7; coordinator, under the owner's authority; before any row was solved with this model).
+  *Exact production:* "shear-only" production in the sink flow, jets and mixing layers was written for eddy viscosities; a model that gives
+  the normal stresses separately is scored with all its production terms
+  ([judge](../judge/b1d_baseline_rsm_derivation.md)). *Laminar test:* ν_t was not defined for a stress-transport model; shear stress over
+  strain rate and k/ω differ by up to two orders under strong rotation (off-row: 0.11 against 7.8), where rotation suppresses the shear
+  stress while turbulence lives. k/ω is taken, because the test asks whether turbulence has died; a weak shear stress is judged by the
+  row's limit and named. Eddy-viscosity models keep ν_t as before, and no code of theirs changes. No row or error of this model had been seen.
 - **2026-12-22, check solves that fail, machine faults, held rows** (section 4, step 3; coordinator, under the owner's mandate, after the
   [runner audit](../judge/b1d_row_runner_audit.md)). The judge found the text on failing check solves open to two readings: step 2 lets a
   failed iteration go on to finer grids, step 4 ends the row. The first reading is taken for all models. The first wording (3346e16) was ruled NOT TESTABLE

@@ -1,0 +1,100 @@
+"""Saved progress (tools/b1d_rsm_saved.py): a killed and resumed run equals an uninterrupted one, bit for bit. Off the rows.
+
+Run:  python validation/turbmom_b1d_ssglrr_saved.py
+Stand-in cases of the runners (none has the inputs of a frozen row), the row procedure up to 400 cells, both starts.
+For each: (A) without the wrapper; (B) with it, the process killed with SIGKILL as the given solve begins; (C) started
+again on the same directory. Also one kill at a wall-clock time, in the middle of a solve. Compared: the pickled results
+of A and C, byte for byte.
+"""
+import hashlib
+import os
+import pickle
+import signal
+import subprocess
+import sys
+import tempfile
+import threading
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import b1d_rsm_saved as W  # noqa: E402
+
+NMAX = 400
+CASES = ("rotating_pipe", "channel", "compressible_channel")
+
+
+def child(flow, save, out, kill_at, kill_after):
+    if save != "-":
+        W.install(ROOT, save)
+    import b1d_rsm_layers as Y
+    import b1d_rsm_rows as T
+    import b1d_run_rows as R
+    layers = flow.startswith("compressible")
+    rows = Y.trial_rows() if layers else T.trial_rows()
+    assert not [i for i, r in rows.items() if R.is_frozen(i, r)]
+    case, group = [(c, g) for c, g in T.cases(rows) if c["flow"] == flow][0]
+    rows_map = R.load(ROOT, "b1d_rows_map")
+    mine = R.load(ROOT, "b1d_ssglrr_layer_rows" if layers else "b1d_ssglrr_rows")
+    seen = [0]
+
+    def count():
+        seen[0] += 1
+        if seen[0] == int(kill_at):
+            os.kill(os.getpid(), signal.SIGKILL)
+
+    W.on_solve = count
+    if float(kill_after) > 0:
+        threading.Timer(float(kill_after), os.kill, (os.getpid(), signal.SIGKILL)).start()
+    results = []
+    for factor in (1, 10):
+        head = (case,) if layers else (flow, case)
+        results.append(mine.start_run(*head, factor, rows_map.limits(group), nmax=NMAX, fine=NMAX))
+    Path(out).write_bytes(pickle.dumps(results, protocol=4))
+    print(W.count["found"], W.count["solved"])
+    os._exit(0)
+
+
+def run(*args):
+    env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    done = subprocess.run([sys.executable, __file__, "child", *map(str, args)], capture_output=True, text=True, env=env)
+    return done.returncode, done.stdout.split()
+
+
+def main():
+    np.seterr(all="ignore")
+    passed = 0
+    total = 0
+    for flow in CASES:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            code, _ = run(flow, "-", tmp / "a", 0, 0)
+            assert code == 0, (flow, "uninterrupted", code)
+            a = (tmp / "a").read_bytes()
+            run(flow, tmp / "full", tmp / "f", 0, 0)
+            solves = len(list((tmp / "full").glob("*.pkl")))
+            for label, kill_at, kill_after in (("killed as solve %d of %d began" % (solves // 2, solves),
+                                                solves // 2, 0),
+                                               ("killed after 3 s, inside a solve or between two", 0, 3)):
+                save, out = tmp / f"s{kill_at}", tmp / f"c{kill_at}"
+                code, _ = run(flow, save, out, kill_at, kill_after)
+                kept = len(list(save.glob("*.pkl")))
+                again, said = run(flow, save, out, 0, 0)
+                same = again == 0 and out.read_bytes() == a
+                total += 1
+                passed += same and code == -signal.SIGKILL
+                print("%-21s %-48s exit %4d, %3d solves kept; resumed: %s from disk, %s solved; %s (sha256 %s)" % (
+                    flow, label, code, kept, said[0], said[1],
+                    "EQUAL to the uninterrupted run" if same else "DIFFERS",
+                    hashlib.sha256(out.read_bytes()).hexdigest()[:12]), flush=True)
+    print("passed %d of %d" % (passed, total))
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["child"]:
+        np.seterr(all="ignore")
+        child(*sys.argv[2:])
+    else:
+        main()

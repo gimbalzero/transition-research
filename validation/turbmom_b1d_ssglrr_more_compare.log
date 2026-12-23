@@ -1,0 +1,11 @@
+annulus_axial      annulus              Cf_inner 0.009056829 / 0.009056611 Cf_outer 0.007464072 / 0.007463929  difference 2.4e-05
+annulus_axial      annulus_thin_core    Cf_inner 0.02251873 / 0.02251758 Cf_outer 0.007301391 / 0.007301256  difference 5.1e-05
+open_channel       open_channel         Ub_plus 20.51318 / 20.51324  difference 2.9e-06
+open_channel       open_channel_high_re Ub_plus 26.72209 / 26.72224  difference 5.6e-06
+couette_poiseuille cp_kkh               Retau_fixed 144.4506 / 144.4504 Retau_moving 57.74092 / 57.74151  difference 1.0e-05
+couette_poiseuille cp_kkh_near_zero     Retau_fixed 109.0527 / 109.0525 Retau_moving 16.62823 / 16.62689  difference 8.1e-05
+couette_poiseuille cp_flowrate          Retau_fixed 181.2136 / 181.2118 Retau_moving 81.05419 / 81.05362  difference 9.9e-06
+couette_poiseuille cp_cpqs              Retau_fpg 679.908 / 679.9066  difference 2.1e-06
+couette_poiseuille cp_cheng             Retau_top 368.6394 / 368.636  difference 9.2e-06
+injection_suction  injection            Cf_blown 0.006442533 / 0.006442398 Cf_suction 0.01143675 / 0.01143651  difference 2.1e-05
+largest difference 8.1e-05 over 10 cases: PASS

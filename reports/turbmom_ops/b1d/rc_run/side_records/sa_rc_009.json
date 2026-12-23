@@ -1,0 +1,125 @@
+{
+ "column": "S-A-RC",
+ "format": "b1d-rc-side-1",
+ "grid_cap": null,
+ "model": "sa_rc",
+ "provenance": {
+  "commit": "214ddad980cb3a6e46c44a6fc3e01117123a16b6",
+  "script": "tools/b1d_rc_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_rc.py": "656c74d21a8ddb9cdb21dee3638cdb5f02c7a0fec56f3a0175a596a309646afe",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2"
+  },
+  "tool_sha256": {
+   "tools/b1d_rc_rows.py": "aae5a9bb87cb2e329bb5afb3291127b09552e8ed3a6a1ee238e6a273cc08bc51",
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "rotating_pipe.lambda.Re0_3020.16.N2.case34": {
+   "column": "S-A-RC",
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       0.00048121862558767276,
+       0.00048120517521827653,
+       0.0004812018127791195,
+       0.00048120097227015944,
+       0.000481200762981062
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       0.00048121862558139035,
+       0.00048120517521827664,
+       0.0004812018127791193,
+       0.00048120097227015944,
+       0.000481200762981062
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "N": 2.0,
+    "Re_b": 133000.64
+   },
+   "newton_correction": {
+    "main": 1.9309369650760596e-10
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "notes": [],
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 7.43491766381731e-185,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00048120517521778875,
+       "values": [
+        0.00048121862558767276,
+        0.00048120517521827653
+       ]
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 8.387171539001485e-186,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.00048120517521778864,
+       "values": [
+        0.00048121862558139035,
+        0.00048120517521827664
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.0064135,
+   "w": 0.01
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T18:36:57+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "b9bf93f863e5",
+  "start": "2026-12-22T18:36:51+00:00"
+ },
+ "solver": "wall",
+ "trial": false
+}

@@ -1,0 +1,21 @@
+pipe             {'Re_b': 8000000.0}
+    first  lambda 0.008636946  (3200 cells, last refinement 1.3e-05)
+    second lambda 0.00863689  (1600 nodes, clustering 6.5, 800 to 1600 7.4e-06)
+    difference 6.4e-06  PASS
+rotating_channel {'Re_b': 40000, 'Ro': 2.5}
+    first   100 cells: converged False  Retau_unstable 346.378 Retau_stable 346.378  largest k 1.9e-14  nu_t/nu 0.00  (laminar 346.41)
+    first   200 cells: converged False  Retau_unstable 346.347 Retau_stable 346.468  largest k 1.9e-10  nu_t/nu 0.00  (laminar 346.41)
+    second  200 nodes: no convergence in 3000 iterations, last change 0.00e+00
+rotating_pipe    {'Re_b': 150000, 'N': 3.0}
+    first   100 cells: converged False  lambda 0.000483945  largest k 1.2e-06  nu_t/nu 0.00  (laminar 0.000426667)
+    first   200 cells: converged False  lambda 0.000426657  largest k 3.3e-15  nu_t/nu 0.00  (laminar 0.000426667)
+    second  200 nodes: pseudo-time step collapsed
+curved_channel   {'Re_b': 90000, 'R': 3.5}
+    first  Cf_convex 0.002568842 Cf_concave 0.004786789  (3200 cells, last refinement 2.5e-05)
+    second Cf_convex 0.00256878 Cf_concave 0.004786676  (1600 nodes, clustering 4.0, 800 to 1600 5.0e-05)
+    difference 2.4e-05  PASS
+curved_channel   {'Re_b': 90000, 'R': 35.0}
+    first  Cf_convex 0.003922501 Cf_concave 0.004750158  (3200 cells, last refinement 2.5e-05)
+    second Cf_convex 0.003922413 Cf_concave 0.004750051  (1600 nodes, clustering 4.0, 800 to 1600 4.4e-05)
+    difference 2.3e-05  PASS
+extremes with a turbulent answer: 3, largest difference 2.4e-05

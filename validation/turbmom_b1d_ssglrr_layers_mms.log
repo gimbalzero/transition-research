@@ -1,0 +1,29 @@
+largest relative error on 400 cells / order between 200 and 400
+sink F1 0.0                   f 2.1e-06/2.00  r11 3.7e-06/2.00  r22 6.6e-06/2.00  r33 4.7e-06/2.00  r12 4.4e-06/2.00  s 5.2e-06/2.01
+sink F1 0.5                   f 1.6e-06/2.00  r11 2.6e-06/2.00  r22 4.6e-06/2.00  r33 3.3e-06/2.00  r12 3.0e-06/2.00  s 5.0e-06/2.01
+sink F1 1.0                   f 1.3e-06/1.99  r11 1.4e-06/2.00  r22 2.3e-06/2.00  r33 1.7e-06/2.00  r12 1.5e-06/2.00  s 4.6e-06/2.01
+sink F1 0.5 shear only        f 1.8e-06/2.00  r11 3.7e-06/2.00  r22 4.1e-06/2.00  r33 3.8e-06/2.00  r12 3.5e-06/2.00  s 3.8e-06/2.01
+supersonic channel F1 0.0     u 5.6e-06/2.01  r11 4.0e-06/2.00  r22 4.8e-06/2.00  r33 4.9e-06/2.00  r12 1.9e-05/2.00  s 4.4e-06/2.00  th 1.3e-05/2.00  F 3.2e-07/2.00  P 8.3e-06/2.00
+supersonic channel F1 0.5     u 6.0e-06/2.01  r11 3.6e-06/2.00  r22 4.2e-06/2.00  r33 4.1e-06/2.00  r12 1.8e-05/2.00  s 4.5e-06/2.00  th 1.3e-05/2.00  F 3.3e-07/2.00  P 8.7e-06/2.00
+supersonic channel F1 1.0     u 6.4e-06/2.00  r11 3.0e-06/2.00  r22 3.2e-06/2.00  r33 3.0e-06/2.00  r12 1.6e-05/2.00  s 4.8e-06/2.00  th 1.4e-05/2.00  F 3.4e-07/2.00  P 9.1e-06/2.00
+supersonic pipe F1 0.0        u 5.8e-06/2.00  r11 9.3e-06/2.00  r22 1.2e-05/2.00  r33 7.4e-06/2.00  r12 1.8e-05/2.00  s 2.2e-06/2.00  th 9.5e-06/2.00  F 5.1e-08/2.00  P 4.9e-06/2.00
+supersonic pipe F1 0.5        u 5.8e-06/2.00  r11 7.6e-06/2.00  r22 9.9e-06/2.00  r33 6.4e-06/2.00  r12 1.7e-05/2.00  s 2.2e-06/2.00  th 9.0e-06/2.00  F 1.3e-07/2.00  P 4.6e-06/2.00
+supersonic pipe F1 1.0        u 5.7e-06/2.00  r11 5.1e-06/2.00  r22 7.2e-06/2.00  r33 4.5e-06/2.00  r12 1.6e-05/2.00  s 2.2e-06/2.00  th 8.4e-06/2.00  F 2.0e-07/2.00  P 4.3e-06/2.00
+plane_jet                     f 1.6e-05/2.00  F 1.0e-05/2.00  r11 7.7e-05/1.98  r22 3.0e-05/1.99  r33 6.9e-05/1.99  r12 6.3e-05/2.00  om 3.3e-05/1.99
+   round_jet n=50 did not converge
+   round_jet n=100 did not converge
+   round_jet n=200 did not converge
+   round_jet n=400 did not converge
+round_jet                     f 3.0e+00/-6.25  F 1.6e-03/0.97  r11 4.2e-01/-0.06  r22 4.0e-01/0.06  r33 3.9e-01/0.05  r12 6.2e-01/0.06  om 8.1e+03/0.28
+   plane_wake n=50 did not converge
+   plane_wake n=100 did not converge
+   plane_wake n=200 did not converge
+   plane_wake n=400 did not converge
+plane_wake                    f 0.0e+00/nan  r11 0.0e+00/nan  r22 0.0e+00/nan  r33 0.0e+00/nan  r12 0.0e+00/nan  om 0.0e+00/nan  eig 0.0e+00/nan
+   round_wake n=50 did not converge
+   round_wake n=100 did not converge
+   round_wake n=200 did not converge
+round_wake                    f 1.4e-05/-inf  r11 1.6e-03/-inf  r22 1.3e-03/-inf  r33 1.3e-03/-inf  r12 6.7e-04/-inf  om 2.0e-04/-inf  eig 2.5e-05/-inf
+   mixing_r03 n=400 did not converge
+mixing_r03                    f 5.9e-02/-0.01  F 1.3e-02/-0.00  r11 5.6e-01/-0.00  r22 4.9e-01/-0.00  r33 5.3e-01/-0.00  r12 6.2e-01/-0.00  om 1.0e+00/0.00
+passed 11 of 15
