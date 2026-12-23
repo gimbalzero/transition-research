@@ -403,3 +403,12 @@ the criterion differ: accepted 11 of 1229 against 8 of 1231 and check 1 of 593 a
 `kw 81` (a finding, `b1d/sink_kw_free_stream.md`, ruled on by the judge); finer solves 112 of 1577 against 112 of 1575, and
 in part `sst 1` the largest is a finer solve below the criterion (2.4e-5) where AVX-512 has one above it (4.4e-4). The
 earlier 2487-line output on the runner held the differing paths, which the script now prints to stderr.
+
+### B1D k-epsilon old states (class reference, coordinator approval, 2026-12-23)
+`turbmom_b1d_ke_old_states.x86v3-haswell.log` is the output of a full replay on the emulated AVX2 class (Intel Xeon), not
+yet compared in full with a log from GitHub's own runner; it contains the 10 lines that runner (AMD EPYC 7763, CI run
+51194479957) printed. 19 of 38 lines differ. Every "over limit" count is the same, and so are the two rows at order one
+(`cp_cpqs_x`, `injection_x`); all other largest residuals are at most 1.7e-7. Differences: last digits of residuals near
+1e-8, which start gives the maximum, and one state count: `sink_hi` has 10 converged states against 9. The old code's
+Newton solve from start x1 on 200 intervals fails on AVX-512 (after 16 s, not the 900 s limit) and converges on AVX2; the
+state is within the limit (the row's largest is 2.4e-10).
