@@ -1,28 +1,28 @@
 == wall
-six flows: trial0.channel.Ub_plus                          ok     accepted solves   6  largest node residual 2.8e-15  left out 0 of 9000
-six flows: trial1.pipe.lambda                              ok     accepted solves   4  largest node residual 1.0e-15  left out 0 of 5400
-six flows: trial2.couette.Cf                               ok     accepted solves   6  largest node residual 1.5e-15  left out 0 of 9000
-six flows: trial3.rotating_channel.Retau_unstable          ok     accepted solves   6  largest node residual 1.1e-14  left out 0 of 9000
-six flows: trial4.rotating_pipe.lambda                     ok     accepted solves   5  largest node residual 1.5e-11  left out 0 of 6300
-six flows: trial5.curved_channel.Cf_convex                 ok     accepted solves   4  largest node residual 9.9e-15  left out 0 of 5400
-other flows: trial0.annulus_axial.Cf_inner                 ok     accepted solves   6  largest node residual 4.8e-15  left out 0 of 9000
-other flows: trial1.open_channel.Ub_plus                   ok     accepted solves   8  largest node residual 5.6e-16  left out 0 of 10800
-other flows: trial2.cp.Retau_fixed                         ok     accepted solves   6  largest node residual 3.6e-16  left out 0 of 9000
-other flows: trial3.cp.Retau_fixed                         ok     accepted solves   6  largest node residual 1.2e-15  left out 0 of 9000
-other flows: trial4.cp.Retau_fpg                           ok     accepted solves   6  largest node residual 1.5e-14  left out 0 of 9000
-other flows: trial5.cp.Retau_top                           ok     accepted solves   4  largest node residual 8.2e-16  left out 0 of 5400
-other flows: trial6.injection.Cf_blown                     ok     accepted solves   4  largest node residual 1.9e-15  left out 0 of 5400
-own-wall starts: trial3.rotating_channel.Retau_unstable    ok     accepted solves   6  largest node residual 1.1e-14  left out 0 of 9000
-own-wall starts: trial5.curved_channel.Cf_convex           ok     accepted solves   4  largest node residual 9.9e-15  left out 0 of 5400
-own-wall starts: trial0.annulus_axial.Cf_inner             ok     accepted solves   5  largest node residual 6.8e-15  left out 0 of 7200
-own-wall starts: trial2.cp.Retau_fixed                     ok     accepted solves   6  largest node residual 3.6e-16  left out 0 of 9000
-own-wall starts: trial3.cp.Retau_fixed                     ok     accepted solves   6  largest node residual 1.2e-15  left out 0 of 9000
-own-wall starts: trial6.injection.Cf_blown                 ok     accepted solves   4  largest node residual 1.9e-15  left out 0 of 5400
-own-wall starts, graded grid: trial3.cp.Retau_fixed        ok     accepted solves   4  largest node residual 7.3e-14  left out 0 of 5400
-own-wall starts, graded grid: trial4.cp.Retau_fpg          ok     accepted solves   6  largest node residual 2.8e-16  left out 0 of 9000
+six flows: trial0.channel.Ub_plus                          ok     largest node residual 2.8e-15
+six flows: trial1.pipe.lambda                              ok     largest node residual 1.0e-15
+six flows: trial2.couette.Cf                               ok     largest node residual 1.5e-15
+six flows: trial3.rotating_channel.Retau_unstable          ok     largest node residual 1.1e-14
+six flows: trial4.rotating_pipe.lambda                     ok     largest node residual 1.5e-11
+six flows: trial5.curved_channel.Cf_convex                 ok     largest node residual 9.9e-15
+other flows: trial0.annulus_axial.Cf_inner                 ok     largest node residual 4.8e-15
+other flows: trial1.open_channel.Ub_plus                   ok     largest node residual 5.6e-16
+other flows: trial2.cp.Retau_fixed                         ok     largest node residual 3.6e-16
+other flows: trial3.cp.Retau_fixed                         ok     largest node residual 1.2e-15
+other flows: trial4.cp.Retau_fpg                           ok     largest node residual 1.5e-14
+other flows: trial5.cp.Retau_top                           ok     largest node residual 8.2e-16
+other flows: trial6.injection.Cf_blown                     ok     largest node residual 1.9e-15
+own-wall starts: trial3.rotating_channel.Retau_unstable    ok     largest node residual 1.1e-14
+own-wall starts: trial5.curved_channel.Cf_convex           ok     largest node residual 9.9e-15
+own-wall starts: trial0.annulus_axial.Cf_inner             ok     largest node residual 6.8e-15
+own-wall starts: trial2.cp.Retau_fixed                     ok     largest node residual 3.6e-16
+own-wall starts: trial3.cp.Retau_fixed                     ok     largest node residual 1.2e-15
+own-wall starts: trial6.injection.Cf_blown                 ok     largest node residual 1.9e-15
+own-wall starts, graded grid: trial3.cp.Retau_fixed        ok     largest node residual 7.3e-14
+own-wall starts, graded grid: trial4.cp.Retau_fpg          ok     largest node residual 2.8e-16
 largest over all accepted solves of this part: 1.5e-11
 == layers
-sink and supersonic: trial0.compressible_channel.Cf        ok     accepted solves   6  largest node residual 2.3e-15  left out 0 of 7000
-sink and supersonic: trial1.compressible_pipe.Cf           ok     accepted solves   6  largest node residual 9.5e-16  left out 0 of 7000
-sink and supersonic: trial2.sink.Re_theta                  ok     accepted solves  17  largest node residual 2.5e-09  left out 8 of 17400
+sink and supersonic: trial0.compressible_channel.Cf        ok     largest node residual 2.3e-15
+sink and supersonic: trial1.compressible_pipe.Cf           ok     largest node residual 9.5e-16
+sink and supersonic: trial2.sink.Re_theta                  ok     largest node residual 2.5e-09
 largest over all accepted solves of this part: 2.5e-09

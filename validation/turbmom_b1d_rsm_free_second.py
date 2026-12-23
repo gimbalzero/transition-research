@@ -925,13 +925,26 @@ def run_case(name, n0=400):
             f" (cells {h1[-1][0]} and {h2[-1][0]}, levels {l1} and {l2})")
         result["starts_final_S_difference"] = own
     json.dump(result, open(OUT.format(name), "w"), indent=1)
-    say(f"[{name}] done in {time.time() - t0:.0f} s")
+    say(f"[{name}] done")          # no run time: the log is replayed by tools/verify_logs.py
+
+
+HEADER = (
+    "Second 1-D code, SSG/LRR-omega free shear: runs of validation/turbmom_b1d_rsm_free_second.py, one case after another.",
+    "The round wake is not solved.",
+)
 
 
 if __name__ == "__main__":
     warnings.simplefilter("ignore")
     np.seterr(all="ignore")
-    for case in sys.argv[1:]:
+    cases = sys.argv[1:]
+    if not cases:                       # a bare call reproduces the .log: every case, in its order
+        cases = ["mixing_r03", "plane_jet", "round_jet", "plane_wake"]
+        for line in HEADER:
+            say(line)
+    for case in cases:
+        if not sys.argv[1:]:
+            say(f"===== {case} =====")
         try:
             run_case(case)
         except Exception as exc:  # no traceback: array contents must not reach the log

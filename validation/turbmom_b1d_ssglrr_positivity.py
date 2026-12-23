@@ -75,9 +75,11 @@ def wrap_function(module, name, normal, s):
 
 def report(label, problem):
     t = tally
-    print("%-58s %s states %5d  non-positive %d  solves %3d (%3d converged)  min S/Smax %.1e  min k %.1e  min normal "
-          "%.1e" % (label, problem, t["states"], t["bad"], t["solves"], t["converged"], t["s"], t["k"], t["rr"]),
-          flush=True)
+    # the log holds what every processor class reproduces; how many states and solves the path took, and the smallest
+    # values met on it, go to stderr
+    print("%-58s %s non-positive %d" % (label, problem, t["bad"]), flush=True)
+    print("%-58s states %5d  solves %3d (%3d converged)  min S/Smax %.1e  min k %.1e  min normal %.1e" % (
+        label, t["states"], t["solves"], t["converged"], t["s"], t["k"], t["rr"]), file=sys.stderr, flush=True)
 
 
 def checked(rows):

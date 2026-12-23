@@ -506,7 +506,8 @@ A state with a non-finite entry is rejected (Newton) or ends the march with the 
 solve:** the held-row correction evaluates the outputs at q + J^-1 R without the limiter, only when that correction
 exceeds 1e-5 and only to measure how far the quantity would move; the wall quantities do not use S.
 
-Test off the rows (`validation/turbmom_b1d_ssglrr_positivity.log`; 24 stand-in cases of all five solver variants, both
+Test off the rows (`validation/turbmom_b1d_ssglrr_positivity.log`, which since keeps only the counts of non-positive
+values; the other figures here are the AVX-512 run of 19f3f57f and depend on the processor; 24 stand-in cases of all five solver variants, both
 starts, to 200 cells): no non-positive node value in 15055 states, 164 solves (141 converged). Smallest over converged
 solves: S/max S 6.9e-6, k 6.5e-13, normal stress 1.7e-13 (the sink's outer flow, where the ambient k is that small by
 design). No sign-only replay of the records is therefore needed.

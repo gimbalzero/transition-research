@@ -53,8 +53,10 @@ overall = []
 
 
 def report(label, problem):
-    print("%-58s %s accepted solves %3d  largest node residual %.1e  left out %d of %d" % (
-        label, problem, tally["solves"], tally["worst"], tally["out"], tally["nodes"]), flush=True)
+    # counts of solves depend on the path, and so on the processor class: to stderr
+    print("%-58s %s largest node residual %.1e" % (label, problem, tally["worst"]), flush=True)
+    print("%-58s accepted solves %3d  left out %d of %d" % (label, tally["solves"], tally["out"], tally["nodes"]),
+          file=sys.stderr, flush=True)
     overall.append(tally["worst"])
 
 
@@ -68,7 +70,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 1:
         for part in ("wall", "layers"):
             print("== " + part, flush=True)
-            out = subprocess.run([sys.executable, __file__, part], check=True, capture_output=True, text=True).stdout
+            out = subprocess.run([sys.executable, __file__, part], check=True, stdout=subprocess.PIPE, text=True).stdout
             print("\n".join(x for x in out.splitlines() if not x.startswith("non-positive node")), flush=True)
         sys.exit(0)
     P.new_tally_empty, P.new_tally = P.new_tally, new_tally
