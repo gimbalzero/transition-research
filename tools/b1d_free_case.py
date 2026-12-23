@@ -12,6 +12,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -113,7 +114,9 @@ def compare(case, folder):
             p, q = float(p), float(q)
             if p != q:
                 largest = max(largest, abs(p - q) / max(abs(p), abs(q)))
-    return len(bad) + abs(len(a) - len(b)), largest
+    words = lambda t: re.findall(r"\b(?:turbulent|laminar|not unique|unconverged|cannot run|converged|PASS|FAIL|"
+                                 r"not compared|failed|accepted|label)\b", "\n".join(t))  # noqa: E731
+    return len(bad) + abs(len(a) - len(b)), largest, words(a) != words(b)
 
 
 def solve(part, folder):
@@ -137,9 +140,10 @@ def main(argv):
     if argv[:1] == ["--solve"]:
         return solve_one(*argv[1:4])
     if argv[:1] == ["--compare"]:
-        n, largest = compare(argv[1], argv[2])
+        n, largest, moved = compare(argv[1], argv[2])
         print(f"{argv[1]}: " + ("identical" if n == 0 else
-                                f"different, {n} lines, largest relative difference {largest:.1e}"))
+                                f"different, {n} lines, largest relative difference {largest:.1e}, status words "
+                                + ("CHANGED" if moved else "the same")))
         return 0
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dir", required=True)

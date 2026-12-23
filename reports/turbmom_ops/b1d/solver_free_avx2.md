@@ -1,0 +1,14 @@
+# Free-shear logs on the second machine class (AVX2)
+
+**Emulated**, not real AVX2 hardware: numpy without its AVX-512 kernels and OpenBLAS Haswell
+(`NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR" OPENBLAS_CORETYPE=Haswell`, class `x86v3-haswell`), on an
+AVX-512 processor. `tools/verify_logs.py`, comparison unchanged. **Not a full replay:** no solve of a scored row in `spec`
+or `compare` (plane jet, round jet, plane wake, mixing r = 0 and 0.6 are left out), and no round wake in `compare`.
+The round-wake sweep is not in the list.
+
+In progress.
+
+| log | result |
+|---|---|
+| exact, serr, mms, mms_limiters, mms2, mms3, mmsfine, rowlimit | identical (within the comparison's tolerance) |
+| residual | 27 lines differ, all "largest value and where" lines of round-off size; counts and statuses the same; class log committed |
