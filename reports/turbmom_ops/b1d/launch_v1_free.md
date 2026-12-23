@@ -151,7 +151,8 @@ report of the judge's audit of that run, under `reports/turbmom_ops/judge/`. `st
 - [x] Its verdict: **upheld with limits; all 15 values, statuses and verdicts stand; for this run "no number needs repair"** (read by the coordinator, 2026-12-23)
 - [x] S-A, k-ω 2006 and SST published **and judged** on the five free-shear rows; answers and audit committed.
 - [x] This page, the tool and its tests confirmed by the judge (difference check against 9e282d98); after it only the repairs the judge listed (aa127792 to a262cb5c), then this list.
-- [ ] Both version 1 logs replayed (`verify_logs.py`) at the launch commit.
-- [ ] Clean launch checkout; `start`; permission file written last.
-- [ ] All seven parts written; `check` passed; permission removed; `SHA256SUMS` of the run directory.
+- [x] Both version 1 logs replayed (`verify_logs.py`) at the launch commit: OK, OK.
+- [x] Clean launch checkout at 02e32b43; `start`, 05:07 to 05:11 UTC, 2026-12-23, run 57c28baa94fa; permission file written last.
+- [x] All seven parts written, attempt 1 each, none failed; `check` passed on all seven (second code within 2.6e-4 everywhere); permission removed; `SHA256SUMS` of the run
+  directory has the sha256 639c3625…f822. Not asked for by this page: `tools/b1d_free_holes.py`, value-free, all seven stand.
 - [ ] `join` once.
