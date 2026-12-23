@@ -1,3 +1,6 @@
 # tool output of the four compare:round_wake|kw cases (tools/b1d_free_case.py)
-# 30 min: four solves running, no case finished
-# 60 min: four solves running, no case finished, no crash
+# commit 0d802de, avx512f machine, OMP_NUM_THREADS=1, --jobs 4; all finished within 85 min, no case died
+compare:round_wake|kw|4|1: identical
+compare:round_wake|kw|3|1: identical
+compare:round_wake|kw|4|2: identical
+compare:round_wake|kw|3|2: identical
