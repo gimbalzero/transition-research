@@ -1,0 +1,163 @@
+run1 000 channel.Ub.Re186 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 001 channel.Ub.Re547 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 002 channel.Ub.Re934 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 003 channel.Ub.Re2004 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 004 channel.Ub.Re4179 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 005 pipe.Ub.Re496 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 006 pipe.Ub.Re1132 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 007 pipe.Ub.Re1972 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 008 pipe.Ub.Re3027 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 009 pipe.Ub.Re6008 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 010 pipe.Ub.Re12055 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 011 superpipe.lambda.4af | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 012 superpipe.lambda.8f | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 013 superpipe.lambda.11f | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 014 superpipe.lambda.14f | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 015 superpipe.lambda.18f | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 016 superpipe.lambda.21f | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 017 couette.Cf.Re170 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 018 couette.Cf.Re258 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 019 couette.Cf.Re509 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 020 couette.Cf.Re989 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 021 couette.Cf.Re1033 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 022 couette.Cf.Re1975 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 023 rotating_channel.Retau_stable.Reb31600.Ro0.45 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 023 rotating_channel.Retau_unstable.Reb31600.Ro0.45 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 024 rotating_channel.Retau_stable.Reb31600.Ro0.9 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 024 rotating_channel.Retau_unstable.Reb31600.Ro0.9 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 025 rotating_channel.Retau_stable.Reb31600.Ro1.2 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 025 rotating_channel.Retau_unstable.Reb31600.Ro1.2 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 026 rotating_channel.Retau_stable.Reb30000.Ro1.5 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 026 rotating_channel.Retau_unstable.Reb30000.Ro1.5 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 027 rotating_channel.Retau_stable.Reb30000.Ro2.1 | a no | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed no | SPEC status applies (possibly a coarse-grid state)
+run1 027 rotating_channel.Retau_unstable.Reb30000.Ro2.1 | a no | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed no | SPEC status applies (possibly a coarse-grid state)
+run1 028 rotating_channel.Retau_stable.Reb30000.Ro2.7 | a no | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed no | SPEC status applies (possibly a coarse-grid state)
+run1 028 rotating_channel.Retau_unstable.Reb30000.Ro2.7 | a no | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed no | SPEC status applies (possibly a coarse-grid state)
+run1 029 rotating_pipe.lambda.Re0_3020.16.N0.25.case31 | a yes | b yes | pair to 3200 no | part fails reading yes | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 030 rotating_pipe.lambda.Re0_3020.16.N0.5.case32 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 031 rotating_pipe.lambda.Re0_3020.16.N1.case33 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 033 rotating_pipe.lambda.Re0_3020.16.N4.case35 | a no | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed no | SPEC status applies (possibly a coarse-grid state)
+run1 034 curved_channel.Cf_concave.R10.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 034 curved_channel.Cf_convex.R10.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 035 curved_channel.Cf_concave.R20.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 035 curved_channel.Cf_convex.R20.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 038 curved_channel.Cf_concave.R6.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 038 curved_channel.Cf_convex.R6.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 036 curved_channel.Cf_concave.R3.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 036 curved_channel.Cf_convex.R3.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 037 curved_channel.Cf_concave.R40.5.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run1 037 curved_channel.Cf_convex.R40.5.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 000 open_channel.Ub.Re181 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 001 open_channel.Ub.Re541 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 002 open_channel.Ub.Re994 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 003 open_channel.Ub.Re1996 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 004 open_channel.Ub.Re3009 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 005 open_channel.Ub.Re6010 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 006 annulus_axial.Cf_i.alpha0.0244 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 006 annulus_axial.Cf_o.alpha0.0244 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 007 annulus_axial.Cf_i.alpha0.0476 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 007 annulus_axial.Cf_o.alpha0.0476 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 008 annulus_axial.Cf_i.alpha0.111 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 008 annulus_axial.Cf_o.alpha0.111 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 009 annulus_axial.Cf_i.alpha0.2 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 009 annulus_axial.Cf_o.alpha0.2 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 010 annulus_axial.Cf_i.alpha0.5 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 010 annulus_axial.Cf_o.alpha0.5 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 011 annulus_axial.Cf_i.alpha0.99 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 011 annulus_axial.Cf_o.alpha0.99 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 012 cp_kkh.Retau_fixed.CP1 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 012 cp_kkh.Retau_moving.CP1 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 013 cp_kkh.Retau_fixed.CP2 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 013 cp_kkh.Retau_moving.CP2 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 014 cp_kkh.Retau_fixed.CP3 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 014 cp_kkh.Retau_moving.CP3 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 015 cp_corenflos.Retau_fixed.poiseuille_type | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 015 cp_corenflos.Retau_moving.poiseuille_type | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 016 cp_corenflos.Retau_fixed.intermediate_type | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 017 cp_corenflos.Retau_fixed.couette_type.typcou4 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 017 cp_corenflos.Retau_moving.couette_type.typcou4 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 018 cp_cpqs.Retau_fpg.C3000a | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 019 cp_cpqs.Retau_fpg.C6000a | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 020 cp_cpqs.Retau_fpg.C6000b | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 021 cp_cpqs.Retau_fpg.C12000a | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 022 cp_cpqs.Retau_fpg.C12000b | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 023 cp_cheng.Retau_top.Re4000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 024 cp_cheng.Retau_top.Re6000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 025 injection.Cf_blown | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+run2 025 injection.Cf_suction | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 000 annulus_axial.Cf_i.alpha0.0244 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 000 annulus_axial.Cf_o.alpha0.0244 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 001 annulus_axial.Cf_i.alpha0.0476 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 001 annulus_axial.Cf_o.alpha0.0476 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 002 annulus_axial.Cf_i.alpha0.111 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 002 annulus_axial.Cf_o.alpha0.111 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 003 annulus_axial.Cf_i.alpha0.2 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 003 annulus_axial.Cf_o.alpha0.2 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 004 annulus_axial.Cf_i.alpha0.5 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 004 annulus_axial.Cf_o.alpha0.5 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 005 annulus_axial.Cf_i.alpha0.99 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 005 annulus_axial.Cf_o.alpha0.99 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 006 cp_kkh.Retau_fixed.CP1 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 006 cp_kkh.Retau_moving.CP1 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 007 cp_kkh.Retau_fixed.CP2 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 007 cp_kkh.Retau_moving.CP2 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 008 cp_kkh.Retau_fixed.CP3 | a yes | b yes | pair to 3200 no | part fails reading yes | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 008 cp_kkh.Retau_moving.CP3 | a yes | b yes | pair to 3200 no | part fails reading yes | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 009 cp_corenflos.Retau_fixed.poiseuille_type | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 009 cp_corenflos.Retau_moving.poiseuille_type | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 010 cp_corenflos.Retau_fixed.intermediate_type | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 011 cp_corenflos.Retau_fixed.couette_type.typcou4 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 011 cp_corenflos.Retau_moving.couette_type.typcou4 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 012 rotating_channel.Retau_stable.Reb31600.Ro0.45 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 012 rotating_channel.Retau_unstable.Reb31600.Ro0.45 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 013 rotating_channel.Retau_stable.Reb31600.Ro0.9 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 013 rotating_channel.Retau_unstable.Reb31600.Ro0.9 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 014 rotating_channel.Retau_stable.Reb31600.Ro1.2 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 014 rotating_channel.Retau_unstable.Reb31600.Ro1.2 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 015 rotating_channel.Retau_stable.Reb30000.Ro1.5 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 015 rotating_channel.Retau_unstable.Reb30000.Ro1.5 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 016 rotating_channel.Retau_stable.Reb30000.Ro2.1 | a no | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed no | SPEC status applies (possibly a coarse-grid state)
+walls 016 rotating_channel.Retau_unstable.Reb30000.Ro2.1 | a no | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed no | SPEC status applies (possibly a coarse-grid state)
+walls 017 rotating_channel.Retau_stable.Reb30000.Ro2.7 | a no | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed no | SPEC status applies (possibly a coarse-grid state)
+walls 017 rotating_channel.Retau_unstable.Reb30000.Ro2.7 | a no | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed no | SPEC status applies (possibly a coarse-grid state)
+walls 018 curved_channel.Cf_concave.R10.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 018 curved_channel.Cf_convex.R10.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 019 curved_channel.Cf_concave.R20.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 019 curved_channel.Cf_convex.R20.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 020 curved_channel.Cf_concave.R3.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 020 curved_channel.Cf_convex.R3.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 021 curved_channel.Cf_concave.R40.5.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 021 curved_channel.Cf_convex.R40.5.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 022 curved_channel.Cf_concave.R6.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 022 curved_channel.Cf_convex.R6.Re87000 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 023 injection.Cf_blown | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+walls 023 injection.Cf_suction | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+added 000 cp_corenflos.Retau_fixed.intermediate_type | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+added 001 cp_cpqs.Retau_fpg.C3000a | a yes | b yes | pair to 3200 yes | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+added 002 cp_cpqs.Retau_fpg.C6000a | a no | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed no | SPEC status applies (possibly a coarse-grid state)
+added 003 cp_cpqs.Retau_fpg.C6000b | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+added 004 cp_cpqs.Retau_fpg.C12000a | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+added 005 cp_cpqs.Retau_fpg.C12000b | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 000 compressible_channel.Cf.CH15A | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 001 compressible_channel.Cf.CH15B | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 002 compressible_channel.Cf.CH15C | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 003 compressible_channel.Cf.CH3 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 004 compressible_pipe.Cf.P15A | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 005 compressible_pipe.Cf.P15B | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 006 compressible_pipe.Cf.P15C | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 007 sink_flow.H.K1.5e-06 | a yes | b yes | pair to 3200 no | part fails reading yes | failing solve in the pair: start 2 fine | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 007 sink_flow.Re_theta.K1.5e-06 | a yes | b yes | pair to 3200 no | part fails reading yes | failing solve in the pair: start 2 coarse | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 008 sink_flow.H.K2.5e-06 | a yes | b yes | pair to 3200 no | part fails reading yes | failing solve in the pair: start 2 fine | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 008 sink_flow.Re_theta.K2.5e-06 | a yes | b yes | pair to 3200 no | part fails reading yes | failing solve in the pair: start 2 coarse | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 009 sink_flow.H.K2.75e-06 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+layers 009 sink_flow.Re_theta.K2.75e-06 | a yes | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed yes | stands
+counts by run and category:
+  added: SPEC status applies (possibly a coarse-grid state): 1
+  added: stands: 5
+  layers: stands: 13
+  run1: SPEC status applies (possibly a coarse-grid state): 5
+  run1: stands: 44
+  run2: stands: 38
+  walls: SPEC status applies (possibly a coarse-grid state): 4
+  walls: stands: 43
+rows for the judge: none

@@ -625,6 +625,17 @@ holds in the residual sense only, and passing the residual reading does not clea
 A row whose part also waits for its replay is checked by (a) and (b) now and by the residual rows when the replay is in.
 It cannot exclude a false state shared by both starts on every grid to 3200.
 
+**A fourth part is above the line: sink run, part 008** (`sink_flow.H/Re_theta.K2.5e-06`; identical to its record): two
+solves of start 2 on 200 cells, one or two nodes (178, 179), residual at most 2.9e-6, |R| at most 4.5e-18 of the column,
+dq/q up to 2.7 at node 180; quantities move by at most 6.7e-14 %.
+
+**Outcome of the check** (`rsm_holes_check.txt`, run after 55bb7aab; 153 record rows of the records then written and
+replayed or not; a row solved in two runs appears once for each): **stands 143; SPEC status applies, possibly a
+coarse-grid state, 10** (run 1 5, per-wall 4, added 1); **to the judge: none.** The rows of the failing parts (CP3 two,
+rotating pipe one, sink four) all have (a) and (b) yes and no failure on the finest grid or with |R| above 1e-9, so they
+**stand** with their SPEC status; the failures stay listed. One record row has an accepted pair ending at 3200 or finer,
+which no finer grid tests. Run 1 part 032 goes through the same check when it is written.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
