@@ -1,3 +1,5 @@
+> **To be read first (coordinator's ruling, 2026-12-23; note by Maya).** Any law grown from this card carries the smooth-channel rows near 181, 550 and 1000 and their open-channel twins as calibration rows, for good. Reason: about 80 exploratory profiles without the row guard, among them this law for smooth channels at Re_tau 181, 550 and 1000 (data only), with the rise compared by eye at 181 and 550; reported by the grower.
+
 GROWER REPORT  idea=power_ration  commit=d99bcdb (base of this branch)
 
 # The power ration (pick 6, seed D4). Advocate: Astrid
