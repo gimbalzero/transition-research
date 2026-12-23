@@ -38,7 +38,7 @@ frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow
 - Data pack: 0 solves, 0 forms. 12 pipe conditions and 3 boundary layers read, all calibration flows.
 
 ## Names (rule of 2026-12-23; agents already running were named afterwards and weren't told)
-Maya runs the round. Seeders: Greta granular; Pavel plasma; Stella discs, stars, oceans; Lin polymers and active matter; Marta measurements; Bruno assumption breaker; Noor invented from nothing; Theo invented method;
+Maya runs the round. Seeders: Greta granular; Pavel plasma; Stella discs, stars, oceans; Lin polymers and active matter; Marta measurements; Bruno assumption breaker; Noor invented from nothing; Tomas invented method;
 Houda stage magic; Kofi gaits with volcanology. Chooser: Emil. Librarian: Vera.
 Growers: Tessa negative twin; Ines lock or tumble; Jonas all-round room; Carla round-trip test; Milo middleman; Anouk body with two feet; Ravi birthmark; Freya stir the spin.
 Cards that go to examiners carry no names.
