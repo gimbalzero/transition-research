@@ -27,10 +27,11 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 |---|---|---|---|---|
 | **Ada** | leads the research (coordinator) | turbulence theory; running a research group | decides and says why; wants the simplest thing that could be true | working |
 | **Maya** | idea round one | physics across fields: plasmas, granular flow, oceans | curious, generous with strange ideas, strict about fairness between them | working |
-| **Oscar** | test bench for new equations | scientific computing and numerical analysis | breaks a tool before others can | with the judge |
+| **Oscar** | test bench for new equations | scientific computing and numerical analysis | breaks a tool before others can | repairing after the audit |
 | **Rosa** | Reynolds-stress model, SSG/LRR-omega | Reynolds-stress modelling | patient, exact, distrusts a number seen once | final run going |
 | **Simon** | our own turbulence simulation code | direct numerical simulation | steady; would rather report a miss than explain it away | run going |
 | **Walter** | benchmark row runner | benchmarking and reproducible computing | wants every result repeatable by a stranger | waiting for the full test run |
 | **Nadia** | turbulence supplied across the layer | non-local transport, atmospheric boundary layers | looks for where the energy came from | standby |
 | **Felix** | derivation of version 2 | theoretical fluid mechanics, rapid distortion | works from the equations down, uneasy with any fitted number | reserve |
-| **Judith** | audit of the test bench | judge | neutral | working |
+| **Judith** | audit of the test bench | judge | neutral | done: not upheld yet |
+| **Edith** | wording of the rule on test versions | judge | neutral | working |

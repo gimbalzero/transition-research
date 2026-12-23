@@ -361,6 +361,19 @@ sink flow; the judge audits them before the first score.
   - **Entry.** Before it is scored a version is committed with the one broken assumption it repairs, its derivation, its
     constants and its prediction for the rows it is meant to repair. The judge has passed it in DERIVATION (SOUND or SOUND
     WITH LIMITS) and in GATE (FROZEN or FROZEN WITH LIMITS).
+  - **Test versions** (owner, 2026-12-23; decided with all scores to date in view). Up to three may be scored, once each, without the DERIVATION
+    verdict that Entry asks for. They exist to learn from, not to pass.
+    - *Frozen and committed first:* equations, constants, calibration flows with the fit script and its misfit, start conditions and numerical options;
+      every failure already known; the assumption it tests; and a prediction for each family of flow, misses included.
+    - *The judge rules in GATE only:* is it frozen, complete and honestly declared, and are the exact limits it breaks named? Not whether it is likely
+      to pass. A form that its own plan stopped may enter if that stop is among the declared failures. A form that depends on the observer, breaks its units or
+      switches by flow may not.
+    - *Everything else in this section holds:* calibration list, constants fitted once, screens counted, solver verified off the rows, no candidate
+      solved on a row beforehand. The final-check flow is not solved and the sealed set stays shut.
+    - *Name and use:* "test version T1" to "T3", in the register and in the version count N with all its rows, whatever comes out. It is never called our rule, never
+      moves the README bar, and is never a full pass. To become a version it goes through Entry like any other, and its score is then quoted as seen.
+    - *What may be learned:* which assumption or family to work on next. The size of an error on a row sets no constant and no form.
+    - After the third the coordinator writes a review for the owner before any further version is scored. Test versions count in the Stop line below.
   - **Calibration list, fixed for all versions from 2 on:** the smooth plane channel (incompressible, not rotating, two walls
     at rest, no transpiration) and the smooth pipe (incompressible, not rotating); and flows that are not scored here: the
     zero-pressure-gradient boundary layer, decaying isotropic turbulence, homogeneous shear without rotation, and the

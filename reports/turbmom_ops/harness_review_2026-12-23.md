@@ -21,7 +21,7 @@ fitting. We need a cheap checker that isn't the score: **a proving ground** of e
 2. Close the gaps in the idea rounds that the reviewer found (growers, controls, measure of success).
 3. A table by family of flow for each scored version, cited by every direction decision. It may choose a family, never a constant or a form.
 4. At most two gate rounds per plan; then run it, shrink it or drop it.
-5. **Left to the owner:** the reviewer's first change, scoring declared, imperfect test versions.
+5. **The reviewer's first change, scoring declared, imperfect test versions:** approved by the owner the same day (`b1d/SPEC.md` section 9).
 
 ## The review, verbatim
 **(a) Verdict**
