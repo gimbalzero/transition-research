@@ -2,7 +2,9 @@
 Raw samples: k(t) fluctuates (log-normal, 0.25), every ratio of the eddies fluctuates about a true state with an independent, correlated deviation; L and eps/(S k)
 have their own deviations, so L is measured directly and is not tied to the budget sample by sample.  A mode uniform along x and y holds a given share of k,
 with its own dissipation and no pressure strain.  Five runs (A1, A2, E, A1c, Ec), S t 3000, a sample per shear time, an independent sample every 20."""
+import contextlib
 import csv
+import io
 import json
 import os
 import subprocess
@@ -90,7 +92,18 @@ if __name__ == "__main__":
     t = world("rapid", 1., rng)
     with tempfile.TemporaryDirectory() as d:
         git = lambda *a: subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@example.org", *a], cwd=d, capture_output=True, check=True)
-        git("init", "-q")
+        git("init", "-q", "-b", "work")
+        bare = os.path.join(d, "remote.git")
+        git("init", "-q", "--bare", bare)
+        git("remote", "add", "origin", bare)
+        git("commit", "-q", "--allow-empty", "-m", "start")
+        git("push", "-q", "-u", "origin", "work")
+
+        def split(when):
+            try:
+                hst.main("reading2", c)
+            except SystemExit as e:
+                print(f"   {when}: {e}")
         for drift in (0., 3.):
             cfg = {}
             for name, i, R in (("A1", 0, 0.), ("A2", 1, 0.), ("E", 2, -1.), ("A1c", 0, 0.), ("Ec", 2, -1.)):
@@ -114,18 +127,23 @@ if __name__ == "__main__":
             print(f"   -- {'Ec drifts by 3 fluctuations of ln k' if drift else 'steady'}")
             hst.main("states", c)
             if not drift:
-                for commit in (False, True):
-                    if commit:
-                        hst.main("reading1", c)
-                        try:
-                            hst.main("reading2", c)
-                        except SystemExit as e:
-                            print("   written, not committed:", e)
-                        git("add", "runs.json.reading1.txt")
-                        git("commit", "-qm", "reading 1")
-                        hst.main("reading2", c)
-                    else:
-                        try:
-                            hst.main("reading2", c)
-                        except SystemExit as e:
-                            print("   before reading 1:", e)
+                first = Path(c + ".reading1.txt")
+                split("before reading 1")
+                with contextlib.redirect_stdout(io.StringIO()) as said:
+                    hst.main("reading1", c)
+                said = said.getvalue().splitlines()
+                print("\n".join(v for v in said if not v.startswith("sha256")) + f"\n({sum(v.startswith('sha256') for v in said)} hashes: configuration, script, rules, seven sample files)")
+                split("written, not committed")
+                git("add", first.name)
+                git("commit", "-qm", "reading 1")
+                split("committed, not pushed")
+                git("push", "-q")
+                kept = first.read_text()
+                first.write_text(kept.replace("reading 1: ", "reading 1: not "))
+                split("file changed here after the push")
+                first.write_text(kept)
+                old = Path(cfg["A2"]["files"][0]).read_bytes()
+                Path(cfg["A2"]["files"][0]).write_bytes(old[:old.rstrip().rindex(b"\n") + 1])
+                split("one sample taken out of A2")
+                Path(cfg["A2"]["files"][0]).write_bytes(old)
+                split("pushed and equal")

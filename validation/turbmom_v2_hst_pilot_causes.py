@@ -1,0 +1,31 @@
+"""R = -1 pilot (reports/turbmom_ops/b1d/v2_hst_pilots.md): what follows from its printed lines alone, and the start against the published state.
+No sealed file is read. Units: S = 1, Lz = 1, so nu = 1/1000."""
+import numpy as np
+
+nu, kmax = 1e-3, min(2 * np.pi * ((m - 1) // 3) / l for m, l in zip((160, 112, 56), (3, 2, 1)))
+print("1. Omega/S for R = -1 by Omega_3 = -R S/2: %+.2f; mean vorticity in the inertial frame, (2 Omega - S)/S: %+.2f" % (.5, 2 * .5 - 1))
+eps = nu**3 * (kmax / 8.08)**4
+print(f"2. Mean dissipation over S t 100 to 400 from the printed k_max eta 8.08 (k_max {kmax:.1f}/Lz): {eps:.1e} S^3 Lz^2")
+print("3. Steps per shear time between the printed (S t, step) pairs; 20 is the largest step allowed (S dt = 0.05)")
+pts = [(0, 0), (32.72, 1964), (69.79, 4096), (102.79, 5656), (183.70, 7307), (339.50, 10423), (400., 11633)]
+for (a, i), (b, j) in zip(pts, pts[1:]):
+    print(f"   S t {a:6.1f} to {b:6.1f}: {(j - i)/(b - a):5.1f}")
+k0, kp = .05, 12.
+e0 = 2 * nu * k0 * 5 / 4 * kp**2                          # E ~ k^4 exp(-2 (k/kp)^2): mean of k^2 is 5/4 kp^2 (continuum)
+print(f"4. Start: k {k0}, dissipation {e0:.4f}, S k/eps {k0/e0:.1f}, Re_lambda {np.sqrt(20/3)*k0/np.sqrt(nu*e0):.0f}")
+ep = .055 / 4                                             # published R = 0 run at S Lz^2/nu 2000 as quoted on the code page, read as units with Lz = 2
+print(f"   published stationary R = 0 run (S Lz^2/nu 2000): dissipation {ep:.4f}, with S q^2/eps 6.8 to 7.7: k {6.8/2*ep:.3f} to {7.7/2*ep:.3f}")
+print(f"   the pilot's mean dissipation is {ep/eps:.0f} times smaller than that, and {e0/eps:.0f} times smaller than its own start")
+print("5. Reynolds number S d^2/nu of the box, d = span, gradient side, cube root of the volume: " + ", ".join(f"{d*d/nu:.0f}" for d in (1, 2, 6**(1/3))))
+print("6. Rough cost at R = -1 of a higher Reynolds number, grid ~ Re^(3/4), from 0.39 s per step at 1.49 M points (code page) and 97 steps per shear time (R = 0 pilot so far)")
+for Re in (2000, 3000):
+    g = (Re / 1000)**.75
+    pts_, st = 160 * 112 * 56 * g**3, 97 * g
+    s = .39 * pts_ / (144 * 144 * 72)
+    print(f"   S Lz^2/nu {Re}: {pts_/1e6:.1f} M points, {st:.0f} steps per shear time, {s:.1f} s per step: 400 shear times {400*st*s/86400:.1f} machine-days, 3100 {3100*st*s/86400:.0f}")
+print("7. Whole campaigns: 4 cores, 0.26 s per step and 97 steps per shear time for A1 at S Lz^2/nu 1000 (seconds from the code page, steps from the R = 0 pilot so far); grid ~ Re^(3/4)")
+print("   A1, A2 (2.15 x), A1c and Ec (0.21 x each), E; 3100 shear times each; two pilots of 400")
+for Re in (1000, 2000, 3000):
+    g = (Re / 1000)**.75
+    day = .26 * 97 * g**4 / 86400
+    print(f"   S Lz^2/nu {Re}: E as dear as A1 {day*(3100*4.57+800):.1f} machine-days, E twice as dear {day*(3100*(4.57+1.21)+1200):.1f}; R = 0 part alone (A1, A2, A1c) {day*3100*3.36:.1f}")

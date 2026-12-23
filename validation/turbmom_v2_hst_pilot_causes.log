@@ -1,0 +1,21 @@
+1. Omega/S for R = -1 by Omega_3 = -R S/2: +0.50; mean vorticity in the inertial frame, (2 Omega - S)/S: +0.00
+2. Mean dissipation over S t 100 to 400 from the printed k_max eta 8.08 (k_max 111.0/Lz): 3.6e-05 S^3 Lz^2
+3. Steps per shear time between the printed (S t, step) pairs; 20 is the largest step allowed (S dt = 0.05)
+   S t    0.0 to   32.7:  60.0
+   S t   32.7 to   69.8:  57.5
+   S t   69.8 to  102.8:  47.3
+   S t  102.8 to  183.7:  20.4
+   S t  183.7 to  339.5:  20.0
+   S t  339.5 to  400.0:  20.0
+4. Start: k 0.05, dissipation 0.0180, S k/eps 2.8, Re_lambda 30
+   published stationary R = 0 run (S Lz^2/nu 2000): dissipation 0.0138, with S q^2/eps 6.8 to 7.7: k 0.047 to 0.053
+   the pilot's mean dissipation is 386 times smaller than that, and 505 times smaller than its own start
+5. Reynolds number S d^2/nu of the box, d = span, gradient side, cube root of the volume: 1000, 4000, 3302
+6. Rough cost at R = -1 of a higher Reynolds number, grid ~ Re^(3/4), from 0.39 s per step at 1.49 M points (code page) and 97 steps per shear time (R = 0 pilot so far)
+   S Lz^2/nu 2000: 4.8 M points, 163 steps per shear time, 1.2 s per step: 400 shear times 0.9 machine-days, 3100 7
+   S Lz^2/nu 3000: 11.9 M points, 221 steps per shear time, 3.1 s per step: 400 shear times 3.2 machine-days, 3100 25
+7. Whole campaigns: 4 cores, 0.26 s per step and 97 steps per shear time for A1 at S Lz^2/nu 1000 (seconds from the code page, steps from the R = 0 pilot so far); grid ~ Re^(3/4)
+   A1, A2 (2.15 x), A1c and Ec (0.21 x each), E; 3100 shear times each; two pilots of 400
+   S Lz^2/nu 1000: E as dear as A1 4.4 machine-days, E twice as dear 5.6; R = 0 part alone (A1, A2, A1c) 3.0
+   S Lz^2/nu 2000: E as dear as A1 35.0 machine-days, E twice as dear 44.6; R = 0 part alone (A1, A2, A1c) 24.3
+   S Lz^2/nu 3000: E as dear as A1 118.0 machine-days, E twice as dear 150.7; R = 0 part alone (A1, A2, A1c) 82.1
