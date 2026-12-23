@@ -45,10 +45,10 @@ if __name__ == "__main__":
                     have[c] = y
                     break
         print("stresses %+.2f %+.2f %+.2f, P/eps %.1f" % (*b, lam))
-        print("   c_D      best g1   misfit x 1000: 11-22    33    12    rms   | D11 D22 D12 less 1/3")
+        print("   c_D      best g1   misfit x 1000: 11-22    33    12    rms   | D11 D22 D12 less 1/3   | rapid part 11-22 33 12" + ("  (the prediction at R = 0, stand-in stresses)" if lam == 1. else ""))
         for c in CD:
             if c not in have:
                 print(f"   {c:6.1f}   no state")
                 continue
             g, m = left(have[c], lam)
-            print(f"   {c:6.1f}   {g:6.2f}             " + "  ".join(f"{1000*v:+5.0f}" for v in m) + f"  {1000*np.sqrt((m**2).mean()):5.0f}   | " + " ".join("%+.2f" % v for v in L.report(have[c])[1]), flush=True)
+            print(f"   {c:6.1f}   {g:6.2f}             " + "  ".join(f"{1000*v:+5.0f}" for v in m) + f"  {1000*np.sqrt((m**2).mean()):5.0f}   | " + " ".join("%+.2f" % v for v in L.report(have[c])[1]) + "      | " + " ".join("%+.2f" % v for v in L.report(have[c])[3]), flush=True)

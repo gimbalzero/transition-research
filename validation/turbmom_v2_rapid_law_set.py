@@ -17,15 +17,30 @@ L = Law()
 AT0 = np.array([.18, -.13, -.15])
 SETS = {"SSG, linear part": KNOWN["SSG, linear part"][1:], "LRR": KNOWN["LRR"][1:], "T-ID, slow runs": (0, 0, 1.42, 1.03)}
 START = np.r_[.3, -.5, -1., -1., .3, -.6, 0, 0, 0]
-far = 1e4                                                 # c_Q for Q* = 0
+OFF = "off"                                               # Q* = 0 imposed exactly (repaired after the audit: the first version used c_Q = 10 000, which didn't solve)
+
+
+def balance(x, g1, cD, cQ, lam):
+    v = L.balance(x, g1, cD, cD if cQ is OFF else cQ, lam)
+    return np.r_[v[:6], L.averages(x)[1][6:]] if cQ is OFF else v
+
+
+def close(F, start):
+    y = fsolve(F, start, xtol=1e-11)
+    return y if abs(F(y)).max() < 1e-7 else None
 
 
 def setting(b, lam, cQ=None):
     """g1 and c_D so that b11 - b22 and b12 come out; several starts"""
     found = []
+    q = lambda c: c if cQ is None else cQ
     for g, c in ((3., 6.), (3., 3.), (5., 8.), (4., 15.), (2.5, 2.5), (6., 4.)):
-        y0, _ = L.solve(lam, g, c, c if cQ is None else cQ, start=START)
-        y, err = L.solve(lam, want=(b[0] - b[1], b[2]), cQ=cQ, start=np.r_[START if y0 is None else y0, g, c])
+        y0 = close(lambda x: balance(x, g, c, q(c), lam), START)
+
+        def F(y):
+            f = L.averages(y[:9])[1]
+            return np.r_[balance(y[:9], y[9], y[10], q(y[10]), lam), f[0] - f[1] - b[0] + b[1], f[2] - b[2]]
+        y = close(F, np.r_[START if y0 is None else y0, g, c])
         if y is not None and not any(abs(y[9:] - f[9:]).max() < 1e-3 for f in found):
             found.append(y)
     return found
@@ -35,7 +50,7 @@ def given_stress(b, lam, cD, cQ, start):
     """D and Q* from their balance at given stresses"""
     def F(x):
         f = L.averages(x)[1]
-        return np.r_[f[:3] - b - ISO[:3], L.balance(x, 0, cD, cQ, lam)[3:]]
+        return np.r_[f[:3] - b - ISO[:3], balance(x, 0, cD, cQ, lam)[3:]]
     x, _, ok, _ = fsolve(F, start, full_output=True, xtol=1e-11)
     return x if abs(F(x)).max() < 1e-7 else None
 
@@ -45,7 +60,7 @@ if __name__ == "__main__":
     b33 = -(v[:, 0] + v[:, 1])
     print("1. g1 and c_D from b11 - b22 = %.3f, b12 = %.3f at P/eps = %.3f" % (mean[0] - mean[1], mean[2], mean[3]))
     keep = {}
-    for name, cQ in (("Q* at the same rate", None), ("Q* = 0", far)):
+    for name, cQ in (("Q* at the same rate", None), ("Q* = 0", OFF)):
         ys = setting(mean, mean[3], cQ)
         if not ys:
             print(f"   {name}: NO SOLUTION from six starts")
@@ -66,7 +81,7 @@ if __name__ == "__main__":
     sets = {k: stress_only(r, B(0.), G, (G - G.T) / 2, *c) for k, c in SETS.items()}
     law = {}
     for name, y in keep.items():
-        x = given_stress(AT0, 1., y[10], y[10] if name != "Q* = 0" else far, y[:9])
+        x = given_stress(AT0, 1., y[10], y[10] if name != "Q* = 0" else OFF, y[:9])
         law[name] = None if x is None else L.report(x)[3]
         print(f"   law, {name:20s} " + ("none" if x is None else " ".join("%+.3f" % z for z in law[name])))
     for k, p in sets.items():
@@ -80,11 +95,13 @@ if __name__ == "__main__":
             p = L.E.fit(np.array([rr[0, 0], rr[1, 1], rr[0, 1], d[0, 0], d[1, 1], d[0, 1], Q[0, 0, 2], Q[1, 1, 2], Q[0, 1, 2]]), list(range(9)))
             e1.append(abs(phi(L.E.M(p), B(0.)) - phi(m, B(0.))))
         e1 = np.max(e1, 0)
-        eQ = abs(law["Q* = 0"] - main) / 2 if law.get("Q* = 0") is not None else np.full(3, np.nan)
+        if law.get("Q* = 0") is None:
+            sys.exit("the Q* = 0 term is missing: the rule can't be applied")   # the first version counted it as zero
+        eQ = abs(law["Q* = 0"] - main) / 2
         reach = [given_stress(AT0, 1., y[10], y[10], y[:9]) for y in per.values() if y is not None]
         reach = [L.report(x)[3] for x in reach if x is not None]
         eS = np.std(reach, axis=0, ddof=1) if len(reach) > 1 else np.full(3, np.nan)
-        total = np.sqrt(e1**2 + np.nan_to_num(eQ)**2 + np.nan_to_num(eS)**2 + .007**2)
+        total = np.sqrt(e1**2 + eQ**2 + np.nan_to_num(eS)**2 + .007**2)
         for what, e in (("form 1", e1), ("Q* rate", eQ), (f"sources ({len(reach)})", eS), ("all, with 0.007", total)):
             print(f"      uncertainty, {what:16s} " + " ".join("%.3f" % z for z in e))
         worse = []
@@ -93,7 +110,7 @@ if __name__ == "__main__":
             worse.append(n.max() > 2)
             print(f"   law less {k:18s} " + " ".join("%+.3f" % z for z in main - p) + "; over the uncertainty " + " ".join("%.1f" % z for z in n) + ("  DIFFERS" if worse[-1] else "  does not differ"))
         print("   " + ("the law differs from all three sets" if all(worse) else "the law does NOT differ from all three sets: STOP"))
-        print("\n4. For information (the rule above didn't foresee two solutions; it took the first found from fixed starts): each solution by itself")
+        print("\n4. For information (the frozen rule is silent on two solutions; taking the first found from fixed starts was decided afterwards): each solution with its own source spread")
         ys = setting(mean, mean[3])
         for y, side in zip(sorted(ys, key=lambda y: -y[9]), ("larger g1", "smaller g1")):
             x = given_stress(AT0, 1., y[10], y[10], y[:9])
@@ -108,6 +125,6 @@ if __name__ == "__main__":
                 print(f"   {side}: no state at these stresses")
                 continue
             m, e = L.report(x)[3], np.std(own, axis=0, ddof=1) if len(own) > 1 else np.full(3, np.nan)
-            t = np.sqrt(e1**2 + np.nan_to_num(e)**2 + .007**2)
+            t = np.sqrt(e1**2 + (abs(law["Q* = 0"] - m) / 2)**2 + np.nan_to_num(e)**2 + .007**2)
             print(f"   {side}: g1 {y[9]:.2f}, c_D {y[10]:.2f}: " + " ".join("%+.3f" % z for z in m) + f"; spread over {len(own)} sources " + " ".join("%.3f" % z for z in e)
                   + "; largest difference over the uncertainty: " + ", ".join(f"{k} {(abs(p - m) / t).max():.1f}" for k, p in sets.items()))

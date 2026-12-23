@@ -1,19 +1,20 @@
 # The rapid pressure law: what it can depend on
 
-> **The lesson with the widest reach.** With the exact tensors put in, the closure is good to about 0.05. Left to find them itself, in a steady shear whose exact answer is known, it makes **a third too much shear stress** (-0.153 against -0.113). That wrong value lies close to the measured one, -0.156. **A fit to plain shear would have looked like a success.**
+> **The lesson with the widest reach.** With the exact tensors put in, the closure is good to about 0.05. Left to find them itself, in a steady shear whose exact answer is known (eddies renewed at a single rate), it makes **15 to 35% too much shear stress,** depending on the rate. At one rate the wrong value, -0.153, lies close to the measured one, -0.156. **A fit to plain shear would have looked like a success.**
 
-**Status: a paper study, not the start of version 2** ([fourth decision](version2_direction.md), judged). 2026-12-23. No split data opened, ours or published. Numbers: `validation/turbmom_v2_rapid_law_state.py`, `turbmom_v2_rapid_law_form1.py`, each with its log (linear theory and algebra only). [Judge](../judge/v2_rapid_law_form1.md) on form 1: sound with limits. [Prior art](../prior_art_reports/rapid_entropy_closure_after.md): N2, medium confidence.
+**Status: a paper study, not the start of version 2** ([fourth decision](version2_direction.md), judged). 2026-12-23. No split data opened, ours or published. Numbers: `validation/turbmom_v2_rapid_law_state.py`, `turbmom_v2_rapid_law_form1.py`, each with its log (linear theory and algebra only). [Judge](../judge/v2_rapid_law_form1.md) on form 1: sound with limits; on the end of the study: upheld with limits ([1](../judge/v2_rapid_law_stop.md), [2](../judge/v2_rapid_law_stop2.md)), corrections in. [Prior art](../prior_art_reports/rapid_entropy_closure_after.md): N2, medium confidence.
 - **Ledger 141:** the stress alone doesn't fix the rapid part, so **any form needs a declared closure assumption.**
 - **Untested in slow shear,** where T-ID's slow runs fit without trouble. **No broken assumption of a version is named.**
-- **Limits:** at most three forms, until 27 December, 12:00 UTC. *Every form tried is counted; one of three: form 1. It passed against linear theory and stopped as a law.* No form is chosen because rotating data prefer it.
+- **Limits:** at most three forms, until 27 December, 12:00 UTC. *Every form tried is counted; one of three: form 1. It passed against linear theory and gives no testable prediction as a law.* No form is chosen because rotating data prefer it.
 
 ## Answer
-1. **The study is stopped: no source we may use fixes one of the law's two constants** (section 5). At round plain-shear stresses every c_D from about 5 to infinity fits within the closure's own error.
-2. **What stands, in the judge's words:**
+1. **The study has ended. In the judge's words:**
+> "Plain-shear stresses leave the rate c_D undetermined: within the closure's own error it can take values from about 5 upward, with g1 between 2 and 7, and the rapid part predicted at R = 0 then covers SSG, LRR and T-ID's set. The study ends because this form gives no testable prediction; neither the closure nor the law is refuted."
+2. **What stands of the closure, also in the judge's words:**
 > "Given the exact R, D and Q\*, one declared maximum-entropy choice, without a fitted number, reproduces the rapid pressure term of linear theory from isotropy better than setting the open numbers to zero, and passed a criterion written beforehand. Other constant-free entropy choices fail that criterion, and nothing is shown for slow or steady turbulence, for other starting states, or for any benchmark row."
 3. The exact rapid part needs a fourth-rank average over directions. R, D and stropholysis Q\* give all of it exactly except five numbers in plane flow, nine in general. *Only three of the five reach the pressure in a given plane shear or strain;* the others matter for carrying D and Q\* forward. **Theory doesn't supply them.**
 4. Coefficients that follow the state through the stress alone are a fit. Every published way of doing it brings constants set on linear theory or on shear data.
-5. One form of three was tried. No second is proposed.
+5. One form of three was tried, on the first day. I end the study without proposing another; the fourth decision's own stop (date, or three forms) was not reached.
 
 ## 1. What theory and symmetry say
 n is the direction of an eddy's wave vector, M_ijkl = < u_i u_j n_k n_l >. The rapid part is 2 B_mn (M_nimj + M_njmi), with B the mean gradient plus the Coriolis part. **Exact, for shear and rotation alike.**
@@ -81,7 +82,7 @@ Withdrawn as a blind test; code check only. For that check: at R = -0.5 the unif
 |---|---|---|---|
 | LRR | 1 / 0 | 8 / 1 | fail |
 | SSG's linear part | 0 / 0 | - | fail |
-| "five = 0" | - | 2 / 0 (S t 8 at R = 0 and -1) | fail |
+| "five = 0" | - | 3 / 0 (S t 8 at R = 0 and -1; S t 4 at R = -1. *First printed as 2, on the coarse grid*) | fail |
 
 So a pass would mean better than all three, at large strain too.
 
@@ -135,7 +136,7 @@ The first term is an average, over the eddies, of what the mean flow does to one
 | exact | 0.207, -0.191, **-0.113** | -0.06, 0.14, 0.17 |
 | form 1 with its own D and Q\* | 0.223, -0.151, **-0.153** | -0.11, 0.11, 0.16 |
 
-**The law's shear stress is a third too large there, by its own closure error.** That error, 0.04, is four times the spread between the measured sources. The measured b_12, -0.156, is near the *wrong* value. **So a good fit to plain shear would be no evidence for the law:** g1 and c_D would absorb the error.
+**The law's shear stress is 35% too large there, by its own closure error;** 24% at c = 8 and 15% at c = 12 (judge). "Exact" means exact for eddies renewed at one rate, not for real turbulence. The error at c = 6, 0.04, is four times the spread between the measured sources, and the measured b_12, -0.156, is near the *wrong* value. **So a good fit to plain shear would be no evidence for the law:** g1 and c_D can absorb the error.
 
 **Fixed before g1 and c_D are set** (this commit):
 1. *Setting numbers:* the mean over the seven plain-shear sources of the calibration list, b_11 - b_22 = 0.369 and b_12 = -0.156 at P/ε = 1.617. Stresses only.
@@ -145,41 +146,50 @@ The first term is an average, over the eddies, of what the mean flow does to one
 5. *The law's uncertainty,* per number, in quadrature: form 1's error (the larger at S t 2 and 4, R = 0); half the change between A3 and Q\* = 0; the spread when g1 and c_D are set source by source; the measured error, 0.007. 
 6. **"Differs" from a set:** at least one number is off by more than twice that uncertainty. **If it doesn't differ from all three sets, the study stops.** No other value, weighting or rate is tried.
 
-### Can plain shear fix c_D at all? No. The stop rule fires here
-Asked for by the judge; `validation/turbmom_v2_rapid_law_separate.py` / `.log`. Round stresses (0.20, -0.15, -0.15), P/ε = 1.6, no data file. For each c_D: D and Q\* from their balance, then the best g1 for the three stress balances.
+### Main reason for the end: plain shear leaves c_D open
+`validation/turbmom_v2_rapid_law_separate.py` / `.log`, asked for by the judge and reproduced with other code. Round stresses (0.20, -0.15, -0.15), P/ε = 1.6, no data file. For each c_D: D and Q\* from their balance, then the best g1 for the three stress balances. Below: what the law then predicts at R = 0, P/ε = 1.
 
 | c_D | 4 | 5 | 6 | 8 | 11 | 20 | 50 | 1000 |
 |---|---|---|---|---|---|---|---|---|
 | best g1 | 6.1 | 6.7 | 6.3 | 5.1 | 4.1 | 3.0 | 2.4 | 2.1 |
 | misfit left, over S k | 0.095 | 0.052 | 0.020 | 0.008 | 0.019 | 0.030 | 0.036 | 0.041 |
+| **rapid 11-22 at R = 0** | -0.06 | -0.10 | -0.16 | -0.24 | -0.30 | -0.35 | -0.38 | -0.40 |
 
-- **Interval: c_D from about 5 to infinity,** where the misfit stays below form 1's own error at such stresses (0.05 to 0.06). At three other round states the lower end is between 4 and 6 and there is never an upper end.
-- g1 runs from 2 to 7 along it. **The two constants don't separate,** and no other source on the calibration list measures D without a pressure split. By the rule: *a constant that no allowed source fixes.* **The study ends here.**
-- The judge's own balance found the same flatness (0.03 to 0.04) for c_D from 0.5 to 8 without Q\*. The ranges differ; the conclusion doesn't.
+- **One shallow valley.** With the closure's own error at such stresses (0.05 to 0.06) as tolerance, c_D runs from about 5 upward, g1 from 2 to 7, and the prediction from about -0.10 to -0.40. That covers SSG (-0.29), T-ID's set (-0.31) and LRR (-0.39). **A law that can give any of these predicts nothing testable.**
+- *The tolerance was not fixed beforehand.* The missing upper end hangs on it: at 0.02 the interval is 6 to about 11. The conclusion doesn't: the prediction then still runs from -0.16 to -0.30, SSG included.
+- The development of the Rogers & Moin runs in time doesn't settle it either (judge: too flat along the valley, lowest near 20).
+- **I know of no source held here that measures D without a pressure split.** The Rogers & Moin directory mentions spectra files that were not downloaded; whether they give D is not known.
 
-### What the setting gave, before that check was made
-*The R = 0 stresses used below are round stand-ins; the stationary-shear data were not opened, and stay closed until a use is frozen and judged.* Rules in 86114593, before the run; numbers: `validation/turbmom_v2_rapid_law_set.py` / `.log`.
+### Second reason: the question at R = 0, by the rule fixed beforehand
+Rules in 86114593; numbers `validation/turbmom_v2_rapid_law_set.py` / `.log`. *The R = 0 stresses are round stand-ins; the stationary-shear data were not opened.*
 
-**1. Plain shear doesn't fix the constants. Two sets meet the two numbers exactly, and both pass the check.**
+**Two points of the valley meet both setting numbers exactly and pass the check on the mean.** Both are possible states and both are stable (judge), so theory removes neither.
 
-| | g1 | c_D | b_33 off by (limit 0.040) | rapid part at R = 0, P/ε = 1: 11-22, 33, 12 |
+| | g1 | c_D | b_33 off by (limit 0.040) | rapid part at R = 0: 11-22, 33, 12 |
 |---|---|---|---|---|
 | larger g1 | 6.4 | 5.5 | -0.025 | -0.13, 0.14, 0.20 |
 | smaller g1 | 3.5 | 11.3 | +0.031 | -0.30, 0.20, 0.24 |
+| with Q\* = 0 | 4.4 | 17.0 | +0.089, fail | -0.29, 0.22, 0.21 |
 | *SSG's linear part; LRR; T-ID's slow runs* | | | | *-0.29, 0.15, 0.25; -0.39, 0.17, 0.24; -0.31, 0.14, 0.28* |
 
-- With Q\* = 0 no solution was found from six starts, so half of A3's uncertainty couldn't be computed. Two of the seven sources have none either.
+*The check is thin:* source by source the larger g1 misses it in 3 of 5, the smaller in 1 of 5, and two of the seven sources have no solution.
 
-**2. The question at R = 0: by that rule the law does not differ from all three sets.** By the rule fixed beforehand the largest difference is 1.2 times the uncertainty from SSG and 1.4 from T-ID's set; only LRR's is just above 2. **The study stops.**
+**Largest difference over the uncertainty ("differs" above 2, from all three sets):**
 
-**3. The rule didn't foresee two solutions, and that matters.** It took the first one found for each source, which mixes the two and widens the spread. *For information:* the larger-g1 solution taken alone would differ from all three sets (4 to 7 times its uncertainty); the smaller one can't be told from SSG (0.7). **I don't use this to go on:** choosing the first because it differs would be choosing by the wanted outcome, and nothing on the calibration list prefers it. The split at R = 0 could decide, but then it would *set* a constant, not test a law.
+| | SSG | LRR | T-ID | |
+|---|---|---|---|---|
+| **the rule, first solution found for each source** | 1.0 | 1.7 | 1.2 | does not differ |
+| larger g1, own spread | 1.8 | 2.9 | 2.0 | does not differ from all |
+| smaller g1, own spread | 0.7 | 2.9 | 0.9 | does not differ from all |
 
-**4. The warning stands above both.** Where the exact answer is known, the law with its own D and Q\* makes a third too much shear stress. Both solutions carry that error.
+- *The frozen rule is silent on two solutions.* Taking the first one found, which mixes them between sources, was decided after the freeze. It doesn't matter for the outcome.
+- **Corrected after the audit; first version in be148050 to 54056eea.** It said that Q\* = 0 has no solution. That was a failure of my shortcut (a rate of 10 000 for Q\*), and the script then counted the missing uncertainty as zero, against point 5 of the rules. The numbers printed then were 1.2, 2.0 and 1.4, and "4 to 7 times" for the larger g1 alone. **Those are withdrawn.** The script now imposes Q\* = 0 exactly and stops if the term is missing.
 
-**What broke, named:** that a rate c_D for D can be fixed from stresses alone; and A1 in use: form 1 is good at *given* D and Q\*, not good enough to find them.
+**The judge's sentence on this part:**
+> "With one rate for D and Q\* and one g1, the mean plain-shear stresses allow two stable solutions, and by the rule fixed beforehand neither gives a rapid part at R = 0 that can be told from SSG's. The study therefore stops without a testable prediction; this refutes neither the maximum-entropy closure nor the law, and says nothing about stress models as a class or about any benchmark row."
 
-**What stands:** the quoted sentence at the top, no more. To go on, the law would need measured D, or its nonlinear part, from a source that isn't a pressure split. I know of none held here.
-**What this doesn't show:** anything about the class of stress laws, about slow shear, or about a benchmark row. One form of three was tried; **I propose no second:** theory forces none, and the missing piece is D's nonlinear part, not the rapid closure.
+**What failed, named:** *fixing* c_D from these stresses. Not the assumption that D returns at one rate, which stays untested. Beside it: form 1 is good at given D and Q\* and less good at finding them. That is shown for equal rates, plausible for the larger g1 (close to c = 6), not shown for the smaller.
+**To go on,** the law would need D, or its nonlinear part, from a source that isn't a pressure split.
 **Saved:** the R = 0 production runs, about 3 machine-days, have no frozen law to test.
 
 ## 6. Seen, and not checked
