@@ -12,7 +12,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 | Production | plan section 8 | Lines 1 to 13, all met or it doesn't start; no new gate. Results stay PROVISIONAL until a second, independent code agrees |
 | Logs that differ between processor classes | `claude/ci-avx2-logs` | `ke_status` and `residual_d` repaired under the [ruling](judge/b1d_class_logs_ke_residual_d.md); no published result changes |
 | `ke_second_floors` log | this branch | The owner approved the coordinator's repair (2026-12-23, 11:57 UTC): no value printed for a solve that didn't settle |
-| Acceptance test for SSG/LRR-omega solves | `claude/b1d-rsm-acceptance` | Conditions of the [gate](judge/rsm_acceptance_gate.md) being met; needed before any version 2 solve |
+| Acceptance test for SSG/LRR-omega solves | `claude/b1d-rsm-acceptance` | Merged; conditions 1 to 8 [met](judge/rsm_acceptance_followup.md). Sink flow still to be added before any version 2 sink solve |
 
 **What decides version 2:** the simulation says whether the rapid pressure part, the slow part with the loss, or neither changes with the flow's state;
 which derivation follows from each outcome is written down before any run ([third decision](b1d/version2_direction.md)).

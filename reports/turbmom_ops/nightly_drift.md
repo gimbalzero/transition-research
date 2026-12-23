@@ -464,3 +464,10 @@ emulated replay above equals it byte for byte, 742 lines. The same 740 states, n
 largest value of each measure over all states is the committed one. What differs is where a rounding residual is largest
 (position on 271 lines, equation too on 24) and its size: up to a factor of 3000 between values of 1e-10 and below; no
 value above 1e-6 differs by more than a factor of 3.
+
+### B1D SSG/LRR-omega acceptance test (class references, on the gate's condition 3, 2026-12-23)
+`turbmom_b1d_ssglrr_accept_set.x86v3-haswell.log` and `turbmom_b1d_ssglrr_accept_cases.x86v3-haswell.log` are full replays on
+the emulated AVX2 class (Intel Xeon), not yet compared with GitHub's own runner. Which coarse-grid solves converge, and to
+which state, depends on the class: the returned values agree within SPEC's step-2 limit, the values on 3200 cells to 2e-4
+(`turbmom_b1d_ssglrr_accept_classes.log`); what differs is the list of converged solves that are not the accepted value,
+which coarse pair is accepted, and on the stored cases which false states are met.
