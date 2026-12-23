@@ -17,8 +17,8 @@ GUARD = "from b1d_row_guard import RowGuard\ng = RowGuard('x')\n"
     ("from turbmom.b1d_v1 import solve as s\ns({}, 400)\n", "b1d_v1.solve"),
     ("import turbmom.rans1d\nturbmom.rans1d.solve(1, 'pipe', 500)\n", "rans1d.solve"),
     ("from turbmom import b1d_ssglrr as m\nx = m.Solver(1)\n", "b1d_ssglrr.Solver"),
-    (GUARD + "with g.solve('pipe', Re_b=1.0) as s:\n    pass\n", "geometry_term=True or False"),
-    (GUARD + "with g.solve('pipe' if a else 'plane', Re_tau=1.0) as s:\n    pass\n", "geometry_term"),
+    (GUARD + "with g.solve('pipe', Re_b=1.0) as s:\n    pass\n", "own_term=True or False"),
+    (GUARD + "with g.solve('pipe' if a else 'plane', Re_tau=1.0) as s:\n    pass\n", "own_term"),
     (GUARD + "f = g.each('annulus', h, 'Re_tau', alpha=0.5)\n", "annulus"),
     (GUARD + "def run(x, guard=True):\n    pass\n", "can switch a guard off"),
     (GUARD + "run(1, guard=False)\n", "guard=False"),
@@ -30,7 +30,7 @@ def test_refused(text, says):
 
 @pytest.mark.parametrize("text", [
     GUARD + "from turbmom import b1d_v1 as V\nwith g.solve('plane', Re_tau=1.0) as s:\n    V.solve({}, 400)\n",
-    GUARD + "with g.solve('pipe', geometry_term=False, Re_b=1.0) as s:\n    pass\n",
+    GUARD + "with g.solve('pipe', own_term=False, Re_b=1.0) as s:\n    pass\n",
     GUARD + "with g.solve('pipe', **settings) as s:\n    pass\n",
     "from turbmom import b1d_v1 as V\nprint(V.length)\n",                            # no solve
     "from turbmom import b1d_free as F\nF.solve(1)\n",                              # free shear: the guard doesn't cover it

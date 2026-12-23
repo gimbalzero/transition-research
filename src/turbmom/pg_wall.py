@@ -555,7 +555,7 @@ def calibration(cand, log, with_rows=False, with_superpipe=False):
     else:
         rows.append(Row("CALIBRATION", "Superpipe surveys", NA,
                         "not read: they lie on the friction curve of the Superpipe rows (--superpipe reads them, and says what that costs)"))
-    guard.close()
+    guard.close(dropped="withheld: the table says 'cannot tell'")
     if with_rows:
         named = []
         for fl in row_profiles():

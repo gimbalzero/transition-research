@@ -5,7 +5,7 @@
 
 A script under reports/turbmom_ops/b1d/screens/ or reports/turbmom_ops/ideas/ fails if it
   1. calls a wall-flow solver of src/turbmom without using RowGuard;
-  2. calls the guard for a pipe or an annulus (named in the call) without geometry_term=True or False;
+  2. calls the guard for a pipe, an annulus, rotation or curvature (named in the call) without own_term=True or False;
   3. has a switch that turns a guard off (guard=False, no_guard=True, as an argument or a default).
 Scripts from before this check are in tools/row_guard_old_scripts.txt: NOT CHECKED, which doesn't mean fine.  The list only gets shorter.
 
@@ -28,7 +28,7 @@ OLD_MOST = 5                 # entries of the list; lower it when one goes, neve
 WALL_SOLVERS = re.compile(r"^(b1d|b1d_(v1|v1r|rough|rc|rsm|rsm_screen|ke|ke_second|second|ssglrr\w*)|rans1d)$")
 NOT_WALL = re.compile(r"free|_shear$")
 SOLVES = re.compile(r"solve|march|attempt|region_shear|run_case|run_point|two_starts|^Solver$|^_(channel|driven|couette|cp_\w+|annular|compressible|sink|one_wall)$")
-ROUND = {"pipe", "annulus"}
+ROUND = {"pipe", "annulus", "rotating_channel", "rotating_pipe", "curved_channel"}
 SWITCH = re.compile(r"guard", re.I)
 
 
@@ -65,9 +65,9 @@ def problems(text):
                 bad.append(f"line {n.lineno}: {name} is called and RowGuard is not used")
             if isinstance(f, ast.Attribute) and f.attr in ("solve", "each", "case", "run") and n.args and guarded and not name:
                 named = {c.value for c in ast.walk(n.args[0]) if isinstance(c, ast.Constant) and isinstance(c.value, str)}
-                stated = any(k.arg in ("geometry_term", None) for k in n.keywords)       # None: **settings, not readable here
+                stated = any(k.arg in ("own_term", None) for k in n.keywords)       # None: **settings, not readable here
                 if named & ROUND and not stated:
-                    bad.append(f"line {n.lineno}: the guard is called for a {' or '.join(sorted(named & ROUND))}: say geometry_term=True or False")
+                    bad.append(f"line {n.lineno}: the guard is called for a {' or '.join(sorted(named & ROUND))}: say own_term=True or False")
             for k in n.keywords:
                 if k.arg and SWITCH.search(k.arg) and isinstance(k.value, ast.Constant) and isinstance(k.value.value, bool):
                     bad.append(f"line {n.lineno}: {k.arg}={k.value.value} switches a guard")

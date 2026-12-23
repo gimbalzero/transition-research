@@ -86,8 +86,8 @@ def test_declared_twin_is_logged_and_passes_but_only_that_row(path, lines):
     with pytest.raises(G.NearRow, match="channel row 0"):
         with g.solve("plane", Re_tau=700):
             pass
-    g.close()
-    assert "row 1 1 times" in lines[-1]
+    g.close(dropped="the test wanted it")
+    assert "row 1 1 times" in lines[-1] and "1 STOPPED near a row: the test wanted it" in lines[-1]
 
 
 def test_nothing_about_the_closed_flow_is_said(path, lines):
@@ -183,10 +183,10 @@ def test_an_unknown_outcome_reads_cannot_tell_yet_and_never_clear(path, lines):
     """annulus with the pressure gradient given and the bulk velocity found"""
     g = guard(path, lines)
     with pytest.raises(G.NearRow, match="annulus_axial row 4"):
-        with g.solve("annulus", geometry_term=True, alpha=0.985, Re_tau=150.0) as s:
+        with g.solve("annulus", own_term=True, alpha=0.985, Re_tau=150.0) as s:
             assert "CAN'T TELL YET" in lines[-1] and "annulus_axial row 4 (R_b unknown)" in lines[-1] and "clear" not in lines[-1]
             s.result(R_b=6050.0, Re_b=3025.0)
-    with g.solve("annulus", geometry_term=True, alpha=0.5, Re_tau=150.0) as s:                 # another radius ratio: decided at once
+    with g.solve("annulus", own_term=True, alpha=0.5, Re_tau=150.0) as s:                 # another radius ratio: decided at once
         assert "clear" in lines[-1]
         s.result(R_b=6000.0, Re_b=3000.0)
 
@@ -232,19 +232,19 @@ def test_a_law_without_a_pipe_term_is_the_channel_under_another_name(path, lines
     with pytest.raises(G.NearRow, match="open_channel row 1"):
         with g.solve("pipe", Re_b=22000, Re_tau=500) as s:
             s.result(plane_Re_b=9000)
-    with g.solve("pipe", geometry_term=True, Re_b=22000, Re_tau=700) as s:
+    with g.solve("pipe", own_term=True, Re_b=22000, Re_tau=700) as s:
         s.result()
     with g.solve("pipe", Re_b=22000) as s:                            # nothing said, number missing: a line, no stop
         s.result()
-    assert "NOT compared as a channel" in lines[-1]
+    assert "CAN'T TELL as a plane" in lines[-1]
     with pytest.raises(G.Incomplete, match="plane_Re_b"):
-        with g.solve("pipe", geometry_term=False, Re_b=22000) as s:
+        with g.solve("pipe", own_term=False, Re_b=22000) as s:
             s.result()
 
 
 def test_the_wide_limit_of_the_annulus_is_a_pipe(path, lines):
     with pytest.raises(G.NearRow, match="pipe row 2"):
-        with guard(path, lines).solve("annulus", geometry_term=True, alpha=0.01, R_b=15000):
+        with guard(path, lines).solve("annulus", own_term=True, alpha=0.01, R_b=15000):
             pass
 
 
@@ -279,8 +279,6 @@ def test_forced_channel(path, lines):
         assert G.apart(force(0.3), Re_tau, 1000) == pytest.approx(G.apart(force(0.3), Re_tau), rel=5e-3)      # converged far beyond what a limit of 4% needs
     two_signs = lambda eta: (1 - eta) * (1 + 0.5 * eta * (0.6 - eta))
     assert G.apart(two_signs, 550.0) > 0.01
-    ends = G.apart(lambda eta: 1 - eta + 0.2 * eta, 550.0)              # stress left at the centre, where the plain one vanishes
-    assert 0.01 < ends < 0.1
     big, small = force(1.0), force(0.05)
     with g.solve("forced_channel", Re_tau=700.0, stress=big) as s:
         assert "another flow" in lines[-1]
@@ -296,3 +294,130 @@ def test_forced_channel(path, lines):
     with pytest.raises(ValueError, match="stress\\(0\\)"):
         with g.solve("forced_channel", Re_tau=550.0, stress=lambda eta: 2 - eta):
             pass
+
+
+# ---------------------------------------------------------------- a colleague's attempts to get past it, 2026-12-23
+
+def test_1_a_forgotten_with_block(path, lines):
+    g = guard(path, lines)
+    with pytest.raises(G.NearRow):
+        g.solve("plane", Re_tau=700)                                   # compared at once
+    g.solve("plane", Re_tau=600)
+    with pytest.raises(G.Incomplete, match="without a `with` block"):
+        g.close(dropped="x")
+
+
+def test_2_a_swallowed_stop_shows_at_close(path, lines):
+    g = guard(path, lines)
+    with pytest.raises(G.NearRow):
+        try:
+            with g.solve("plane", Re_tau=600) as s:
+                s.result(Re_b=9000)
+        except RuntimeError:                                           # what a handler for solver failures looks like
+            pass
+    with pytest.raises(G.NearRow, match="1 solves were stopped"):
+        g.close()
+
+
+@pytest.mark.parametrize("problem, inputs, row", [
+    ("rotating_channel", dict(Re_b=9000, Ro=0.6), "open_channel row 1"), ("rotating_pipe", dict(Re_b=30000, N=1.0), "pipe row 2"),
+    ("curved_channel", dict(Re_b=18000, R=5.0), "open_channel row 1"), ("annulus", dict(alpha=0.5, R_b=18000), "open_channel row 1")])
+def test_3_and_4_a_law_without_the_term_is_the_simpler_flow(path, lines, problem, inputs, row):
+    with pytest.raises(G.NearRow, match=row + ".*say own_term=True"):          # the message names the honest way on
+        guard(path, lines).solve(problem, **inputs)
+    guard(path, lines).solve(problem, own_term=True, **inputs)
+
+
+def test_4_a_pipe_is_never_clear_while_the_channel_is_open(path, lines):
+    g = guard(path, lines)
+    with g.solve("pipe", Re_b=22000) as s:
+        assert "(as such)" in lines[-2] and "CAN'T TELL as a plane" in lines[-1]
+        s.result()
+    g.close()
+    assert "1 NOT compared as a channel" in lines[-1]
+    with pytest.raises(ValueError, match="say own_term"):
+        g.run(lambda case: 1.0, dict(flow="pipe", Re_b=22000), lambda got: {})
+    with pytest.raises(ValueError, match="say own_term"):
+        g.each("annulus", None, "R_b", alpha=0.5)
+
+
+def test_5_a_bulk_number_on_the_wrong_length(path, lines):
+    with pytest.raises(G.NearRow, match="other length.*open_channel row 1"):
+        guard(path, lines).solve("plane", Re_tau=500, Re_b=18000)
+    with pytest.raises(G.NearRow, match="pipe row 2"):
+        guard(path, lines).solve("pipe", own_term=True, Re_tau=830, Re_b=15000)
+    lines.clear()
+    guard(path, lines).solve("plane", Re_tau=1000, Re_b=20000)
+    assert len(lines) == 1                                             # an ordinary channel raises no question
+
+
+@pytest.mark.parametrize("problem, inputs, row", [
+    ("couette", dict(Re_c=-2000), "couette row 3"), ("rotating_channel", dict(Re_b=7000, Ro=-0.6), "rotating_channel row 5"),
+    ("couette_poiseuille", dict(Re_d=-4000, G=-0.002), "couette_poiseuille row 6"),                      # 6: mirror images
+    ("couette_poiseuille", dict(Re_d=8000, G=1e-12), "couette row 3"), ("rough_pipe", dict(Re_b=30000, ks_over_R=1e-7), "pipe row 2"),       # 8
+    ("couette_poiseuille", dict(Re_d=1.0, Re_q=18000), "open_channel row 1")])
+def test_6_and_8_mirrored_and_nearly_simple_flows(path, lines, problem, inputs, row):
+    with pytest.raises(G.NearRow, match=row):
+        guard(path, lines).solve(problem, own_term=True, **inputs)
+
+
+def test_7_a_forced_channel_must_have_a_stress_free_centre(path, lines):
+    with pytest.raises(ValueError, match="stress\\(1\\) must be 0"):
+        guard(path, lines).solve("forced_channel", Re_tau=700, stress=lambda eta: 1.0)
+
+
+def test_9_a_result_outside_its_block(path, lines):
+    g = guard(path, lines)
+    with pytest.raises(G.Incomplete, match="with guard.solve"):
+        g.solve("plane", Re_tau=500).result(Re_b=8500)
+
+
+def test_10_flows_without_rows_need_all_their_numbers(path, lines):
+    with pytest.raises(G.Incomplete, match="a_plus, delta_over_a"):
+        guard(path, lines).solve("cylinder", a_plus=20.0)
+    guard(path, lines).solve("boundary_layer", Re_theta=4000)
+    assert "no comparable row" in lines[-1]
+
+
+def _in_a_worker(Re_tau):
+    with FORKED.solve("plane", Re_tau=Re_tau) as s:
+        s.result(Re_b=18.0 * Re_tau)
+    return Re_tau
+
+
+def test_11_forked_workers_are_counted(path, lines):
+    import multiprocessing
+    global FORKED
+    FORKED = guard(path, lines)
+    with multiprocessing.get_context("fork").Pool(2) as pool:
+        assert pool.map(_in_a_worker, [550.0, 600.0, 650.0]) == [550.0, 600.0, 650.0]
+        with pytest.raises(G.NearRow):
+            pool.map(_in_a_worker, [600.0, 700.0])
+    with pytest.raises(G.NearRow):
+        FORKED.close()
+    assert "4 solves compared" in lines[-1] and "1 STOPPED" in lines[-1]
+    g = guard(path, lines)
+    g.close()
+    assert "NOTHING was compared" in lines[-1]
+
+
+def test_a_to_e_what_stopped_people_wrongly(path, lines):
+    np = pytest.importorskip("numpy")
+    g = guard(path, lines, declared={np.int64(1): "a twin"})
+    for v in (np.int64(500), np.float32(500), np.array(500.0), np.array([500.0]), 500):                  # a
+        with g.solve("plane", Re_tau=v) as s:
+            s.result(Re_b=np.array([8800]))
+    with g.solve("plane", Re_tau=500) as s:                                                              # c
+        with pytest.raises(G.Incomplete, match="failed"):
+            s.result(Re_b=float("nan"))
+        s.failed("no convergence")
+    g.solve("plane", Re_tau=500, expect=dict(Re_b=(17000, 19000)))                                       # d
+    assert "clear, GIVEN Re_b in 17000 to 19000" in lines[-1]
+    with pytest.raises(ValueError, match="must be a row's number"):                                      # e
+        guard(path, lines, declared={"1": "x"})
+
+
+def test_the_limit_itself_stops(path, lines):
+    for f in (1.02, 0.98):
+        with pytest.raises(G.NearRow):
+            guard(path, lines).solve("plane", Re_tau=700 * f)
