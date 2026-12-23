@@ -140,3 +140,16 @@ The ω models have no such damping and S-A's uses the wall distance. If that is 
    - **The refutation is fragile too.** With the zero moved, the value p⁺ asks for (2.3) lies inside both worst-case ranges. P1 allowed only one error of size e.
    - **So: dead by the line as committed; in substance undecided, leaning against p⁺ alone.** Both sets of numbers ask for less than p⁺ gives.
 3. **Couette flow is no independent evidence for S⁺:** at constant stress "S⁺ unchanged" says the same as "length unchanged". P3 repeats the earlier reading.
+
+## 6. Low Reynolds numbers: line, written before the files were opened
+
+Clara's request. Two more channels, Iwamoto's at Re_τ about 110 and 150 (thtlab.jp, kept local; only g and ratios are printed). g and the reference (5186) as in section 4.
+
+**Error:** 0.024 on a difference between two flows, the scatter 0.017 of section 5 for each, in quadrature. *Iwamoto's channels are one laboratory's, so their own scatter isn't known.*
+
+- **Q1, decides:** p⁺ is 0.0110 in the pipe at 181 (three sources, mean) and about 0.0091 in the channel at 110. A rise set by p⁺ alone, growing with it, puts the pipe above. **Dead if the pipe lies more than 0.024 below the channel.**
+- **Q2:** the pipe at 300 (p⁺ of the channel at 150) by interpolation between 181 and 361: ln(g - z) linear in ln Re_τ, for z = 0 and z = -0.018. **Dead if it differs from the channel at 150 by more than 0.024 for both z.**
+- Either one kills. If neither does, the verdict is *undecided*, not alive.
+- **Description only, no verdict:** the single factor F for which the pipes at 181, 361 and 495 to 550 at Re_τ/F fall on the channel's curve through 110, 150, 183 and 547 (piecewise linear in ln(g - z)), and what misses remain. F is fitted; nothing may be built on it.
+
+*Known before:* the fall of the length in these two channels (0.34 and 0.20), from which g could be worked out; I haven't. My guess: Q1 kills it, 75%.
