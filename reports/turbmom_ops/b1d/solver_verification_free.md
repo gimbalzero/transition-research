@@ -402,7 +402,8 @@ of the plane-jet k-omega case that had crashed agree exactly with each other. Co
 - **spec:** every solve was made afresh. Its pool was stopped when only round-wake k-omega was left (section 11: it had
   lost a case and would have waited for ever), and the blocks were then compared one by one with the committed log
   (`tools/b1d_free_case.py`): **20 of 21 identical**, the header's solver tag the same. The lost case (plane jet k-omega,
-  start 1) was run alone. The round-wake k-omega block is run separately and reported here when in.
+  start 1) was run alone. The round-wake k-omega block was run on a second machine of the same class: identical. **So spec: 21 of 21
+  identical.**
 - **compare:** every solve afresh, the pool stopped before round-wake k-omega, lines compared one by one: **140 of 140
   identical** (139 from the pool, and the lost case run alone), the header's solver tag the same. The four round-wake
   k-omega lines were run on a second machine of the same class: identical. **So compare: 144 of 144 identical.**
