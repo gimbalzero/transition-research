@@ -7,6 +7,7 @@
 > **Judged 2026-12-22: unsound as written at 9b1e740; corrected since.** S-A was wrong (section 10). No direction for a new rule comes out of this page, except stress memory at the 8 sign-change rows (section 11).
 
 - **What would ours do that plain gradient diffusion doesn't? Nothing.** Law L below *is* plain gradient diffusion. The coordinator has told me that S-A, k-ω and SST all miss the 15 target rows. They all have such diffusion. So by the test I set in section 6, **L is pointless and is dropped.** SUP-1 needn't run.
+  **Note of 2026-12-23 (coordinator):** what I told the author held for the first edition's limits only, and not fully (k-ω passed 2 of 18). Under edition 2 some standard models pass up to 8 of the 16 rows of this family. The reason for dropping L is gone; the study is reopened ([decision, point 8](../b1d/version2_direction.md)).
 - **A number to watch, not a criterion** (section 8): in a steady layer without mean shear, the velocity scale should fall as distance^-n with n between 1 and 1.5. k-ω 2006 gives 1.34; standard k-ε and SST fall outside. The range rests on abstracts and quotations.
 
 - **Version 1 fails by form where the stress vanishes.** Its viscosity goes to zero there. Next to a stress-free wall its velocity rises as distance^0.86, where Stratford's argument, supported by a published simulation, gives distance^0.5. No constant repairs that while the
