@@ -114,7 +114,7 @@ the joined file are run 3's text byte for byte (checked; refused otherwise), wit
 - A part that fails leaves no record and its shard ends "exit 1", which is not retried. It is repeated only for a **named machine fault**, with the
   same files, logged (`runs.jsonl`); a whole repeat needs `--repeat-of` and `--reason`.
 - A solve that does not converge leaves the row without a value to compare, so by point 4 its flow is "not run: not verified"; the record keeps the
-  solver's status. It is not repeated.
+  solver's status. It is not repeated. There is then no fault to correct in either code, so the flow stays "not run: not verified".
 - A state that fails point 4's checks: `join` refuses the whole page, and the judge rules before anything is published.
 - A fault of a tool or of the solver: stop, no value opened, to the judge.
 - **A flow "not run: not verified": the cause is found.** If the fault is the **second code's**, it is corrected, shown off the rows and against the
