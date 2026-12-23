@@ -14,7 +14,18 @@ CRITERION, fixed before this script was run, taken unchanged from parts B and D 
   a converged solve is solved when rel <= 1e-4 and shift <= 0.01;
   one with rel > 1e-4 is harmless only if glob <= 1e-4 and shift <= 0.01;
   PASS when every converged solve is solved or harmless.  A grid that does not converge is listed and not judged.
-No value of a row is printed and no row is solved.
+No value of a row is printed and no row is solved.  The node of the worst residual is not printed, and the unknown only
+where rel > 1e-4: at round-off level both differ from one processor to another.
+
+ADDED AFTER THE RULING (judge/b1d_class_logs_ke_residual_d.md, B1 and B3; the construction, words and limits of
+turbmom_b1d_residual_d), with the criterion and every number above unchanged:
+  invalid   on EVERY converged solve: interior nodes with k <= 0 or the omega variable (phi) <= 0.  Such a solve is no
+            solution of the model; its line reads "INVALID STATE" where the word of the measures stood, and keeps that
+            word beside it.  Totals are printed, also when zero.
+  w         a solve above the criterion that has a w equation prints max|w| / max|u|.  Where w is zero to rounding
+            (ratio below 1e-12) the relative measure of the w equation is 0/0 and undefined; the old word and count stay.
+Also asked (a count, no word): interior nodes with nu~ < 0 on every converged S-A solve.  For an S-A solve above the
+criterion in nt: how large nu~ is at that node against its largest value, and its distance from the wall.
 """
 import math
 import sys
@@ -131,6 +142,26 @@ def correction(sol):
     return big, b1d.Solution(P, F, g, sol.converged, sol.iterations, sol.tol, dict(sol.extra))
 
 
+W_IS_ZERO = 1e-12
+
+
+def invalid_nodes(sol):
+    """interior nodes where k or the omega variable is not positive (the models that have them)."""
+    F = sol.F
+    if "k" not in F:
+        return 0
+    return int(np.sum((F["k"][1:-1] <= 0) | (F["p"][1:-1] <= 0)))
+
+
+def negative_nt(sol):
+    """interior nodes with nu~ < 0 (S-A only; None otherwise)."""
+    return int(np.sum(sol.F["nt"][1:-1] < 0)) if "nt" in sol.F else None
+
+
+def word_of(bad, old):
+    return f"INVALID STATE (old measures: {old})" if bad else old
+
+
 def job(args):
     name, model, mult = args
     np.seterr(all="ignore")
@@ -139,7 +170,7 @@ def job(args):
     lim = rows_map.limits(group)
     quantities = [rows_map.quantity_key(r) for r in group]
     head = f"{name:16s} {model:3s} x{mult:<4g}"
-    lines, judged = [], []
+    lines, judged, seen = [], [], []
     with b1d_rc.corrected():
         run = b1d.CaseRun(case, model, mult, 1e-7)
         for n in GRIDS:
@@ -160,9 +191,21 @@ def job(args):
             word = ("solved" if rel <= 1e-4 and shift <= 0.01 else
                     "harmless" if glob <= 1e-4 and shift <= 0.01 else "NOT HARMLESS")
             judged.append((word, rel, glob, shift))
-            lines.append(f"{head} n {n:5d} rel {rel:8.1e} in {worst[0]:2s} node {worst[3]:5d} glob {glob:8.1e} "
-                         f"corr {big:8.1e} shift/limit {shift:8.1e} {word}")
-    return lines, judged
+            bad, neg = invalid_nodes(run.sol), negative_nt(run.sol)
+            seen.append((model, bad, neg, word))
+            where = f" in {worst[0]}" if rel > 1e-4 else ""     # below that, which unknown is worst is round-off
+            lines.append(f"{head} n {n:5d} rel {rel:8.1e}{where} glob {glob:8.1e} corr {big:8.1e} "
+                         f"shift/limit {shift:8.1e} {word_of(bad, word)}")
+            F = run.sol.F
+            if rel > 1e-4 and "w" in F and "u" in F:
+                ratio = float(np.max(np.abs(F["w"])) / np.max(np.abs(F["u"])))
+                lines.append(f"      max|w|/max|u| {ratio:.1e}"
+                             + (": w is zero to rounding, the w measure is undefined" if ratio < W_IS_ZERO else ""))
+            if rel > 1e-4 and worst[0] == "nt":
+                i = worst[3]
+                lines.append(f"      nu~ at the node / max|nu~| {F['nt'][i] / np.max(np.abs(F['nt'])):.1e}, wall distance "
+                             f"{run.sol.prob.d[i]:.2f}, interior nodes with nu~ < 0: {neg}")
+    return lines, judged, seen
 
 
 def main():
@@ -170,15 +213,24 @@ def main():
     print("S-A-RC / SST-VRC off the rows: equation residual of converged solves" + solver_tag("b1d_rc"))
     for name, case in MINE.items():
         print(f"{name:16s} {case}")
-    every = []
+    every, seen = [], []
     with Pool(int(sys.argv[1]) if len(sys.argv) > 1 else 3) as pool:
-        for lines, judged in pool.imap(job, jobs, chunksize=1):
+        for lines, judged, checked in pool.imap(job, jobs, chunksize=1):
+            seen += checked
             print("\n".join(lines), flush=True)
             every += judged
     for word in ("solved", "harmless", "NOT HARMLESS"):
         some = [x for x in every if x[0] == word]
         print(f"{word:13s} {len(some):3d}" + (f"  largest rel {max(x[1] for x in some):8.1e}  glob "
               f"{max(x[2] for x in some):8.1e}  shift/limit {max(x[3] for x in some):8.1e}" if some else ""))
+    print("added after the ruling: converged solves with k <= 0 or the omega variable <= 0 at an interior node")
+    for model in b1d_rc.MODELS:
+        some = [x for x in seen if x[0] == model]
+        print(f"  {model:3s} {sum(bool(x[1]) for x in some):4d} of {len(some)}")
+    print(f"  invalid among the solves called harmless: {sum(bool(x[1]) and x[3] == 'harmless' for x in seen)}")
+    some = [x for x in seen if x[2] is not None]
+    print(f"S-A solves with nu~ < 0 at an interior node: {sum(x[2] > 0 for x in some)} of {len(some)}, nodes "
+          f"{sum(x[2] for x in some)}")
     print("PASS" if every and not any(x[0] == "NOT HARMLESS" for x in every) else "FAIL")
 
 

@@ -497,3 +497,11 @@ is the output of GitHub's runner (artifact `replay-diffs-pool7`, run 51300672876
 the other class, for equality on that class and within 0.1 of the step-2 limit elsewhere, and says which; so 20 of its lines
 are worded differently by design. No line fails on either class, all statuses are equal, and the largest difference from the
 stored records is 3.0e-11 of the step-2 limit. The other differences are rounding (Newton corrections and start differences of about 1e-13).
+
+### B1D side columns, residual check off the rows (class reference, coordinator approval, 2026-12-23)
+`turbmom_b1d_rc_residual.x86v3-haswell.log` is the output of a full run on the emulated AVX2 class (Intel Xeon). Against
+the reference log, two lines differ beyond the tolerance, both `glob` of one 0/0 measure (the rotating pipe's swirl,
+zero to rounding: 0.032 against 0.15). Every verdict word and count is the same. That number is round-off, so another
+processor of either class may print yet another; its 15 lines also sit against a 1e-4 threshold (smallest 1.8e-4).
+Accepted by the [judge](judge/b1d_rc_residual.md). `verify_logs` doesn't compare differences below 0.1, so it can't guard the small numbers of this log. The AVX2 log comes from the emulation and hasn't been checked against CI's own runner yet.
+If a verdict word on such a 0/0 line flips on another processor, that difference must show; it is recorded here and never exempted.

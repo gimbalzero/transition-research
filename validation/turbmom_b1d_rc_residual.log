@@ -3,16 +3,16 @@ channel_moderate {'flow': 'rotating_channel', 'Re_b': 20000, 'Ro': 1.0, 'utau': 
 channel_strong   {'flow': 'rotating_channel', 'Re_b': 20000, 'Ro': 2.2, 'utau': 0.05}
 pipe             {'flow': 'rotating_pipe', 'Re_b': 50000, 'N': 0.7, 'utau': 0.05}
 curved           {'flow': 'curved_channel', 'Re_b': 30000, 'R': 5.0, 'utau': 0.055}
-channel_moderate sa  x1    n   200 rel  6.1e-09 in nt node    72 glob  1.7e-11 corr  4.3e-11 shift/limit  1.5e-09 solved
-channel_moderate sa  x1    n   400 rel  1.6e-10 in nt node   399 glob  1.0e-37 corr  6.2e-14 shift/limit  3.7e-12 solved
-channel_moderate sa  x1    n   800 rel  4.9e-08 in nt node   406 glob  1.3e-10 corr  8.5e-11 shift/limit  2.5e-10 solved
-channel_moderate sa  x1    n  1600 rel  9.3e-07 in nt node   578 glob  1.1e-09 corr  3.9e-10 shift/limit  3.7e-08 solved
-channel_moderate sa  x1    n  3200 rel  3.3e-06 in nt node  1208 glob  1.6e-08 corr  6.1e-09 shift/limit  1.8e-07 solved
-channel_moderate sa  x10   n   200 rel  1.6e-10 in nt node   102 glob  5.7e-14 corr  1.1e-12 shift/limit  3.5e-11 solved
-channel_moderate sa  x10   n   400 rel  8.8e-10 in nt node   399 glob  5.7e-37 corr  5.7e-14 shift/limit  3.7e-12 solved
-channel_moderate sa  x10   n   800 rel  4.9e-08 in nt node   406 glob  1.3e-10 corr  8.5e-11 shift/limit  2.5e-10 solved
-channel_moderate sa  x10   n  1600 rel  9.3e-07 in nt node   578 glob  1.1e-09 corr  3.9e-10 shift/limit  3.7e-08 solved
-channel_moderate sa  x10   n  3200 rel  3.3e-06 in nt node  1208 glob  1.6e-08 corr  6.1e-09 shift/limit  1.8e-07 solved
+channel_moderate sa  x1    n   200 rel  6.1e-09 glob  1.7e-11 corr  4.3e-11 shift/limit  1.5e-09 solved
+channel_moderate sa  x1    n   400 rel  1.6e-10 glob  1.0e-37 corr  6.2e-14 shift/limit  3.7e-12 solved
+channel_moderate sa  x1    n   800 rel  4.9e-08 glob  1.3e-10 corr  8.5e-11 shift/limit  2.5e-10 solved
+channel_moderate sa  x1    n  1600 rel  9.3e-07 glob  1.1e-09 corr  3.9e-10 shift/limit  3.7e-08 solved
+channel_moderate sa  x1    n  3200 rel  3.3e-06 glob  1.6e-08 corr  6.1e-09 shift/limit  1.8e-07 solved
+channel_moderate sa  x10   n   200 rel  1.6e-10 glob  5.7e-14 corr  1.1e-12 shift/limit  3.5e-11 solved
+channel_moderate sa  x10   n   400 rel  8.8e-10 glob  5.7e-37 corr  5.7e-14 shift/limit  3.7e-12 solved
+channel_moderate sa  x10   n   800 rel  4.9e-08 glob  1.3e-10 corr  8.5e-11 shift/limit  2.5e-10 solved
+channel_moderate sa  x10   n  1600 rel  9.3e-07 glob  1.1e-09 corr  3.9e-10 shift/limit  3.7e-08 solved
+channel_moderate sa  x10   n  3200 rel  3.3e-06 glob  1.6e-08 corr  6.1e-09 shift/limit  1.8e-07 solved
 channel_moderate sst x1    n   200 not converged
 channel_moderate sst x1    n   400 not converged
 channel_moderate sst x1    n   800 not converged
@@ -23,16 +23,18 @@ channel_moderate sst x10   n   400 not converged
 channel_moderate sst x10   n   800 not converged
 channel_moderate sst x10   n  1600 not converged
 channel_moderate sst x10   n  3200 not converged
-channel_strong   sa  x1    n   200 rel  3.4e-09 in nt node    59 glob  2.8e-12 corr  1.1e-11 shift/limit  2.3e-09 solved
-channel_strong   sa  x1    n   400 rel  1.0e+00 in nt node   273 glob  4.3e-15 corr  1.2e-12 shift/limit  8.8e-13 harmless
-channel_strong   sa  x1    n   800 rel  2.5e-05 in nt node   799 glob  1.5e-10 corr  1.5e-09 shift/limit  1.3e-08 solved
-channel_strong   sa  x1    n  1600 rel  1.4e-06 in nt node  1599 glob  1.4e-11 corr  3.4e-10 shift/limit  1.0e-09 solved
-channel_strong   sa  x1    n  3200 rel  1.2e-07 in nt node  3199 glob  7.0e-12 corr  2.4e-10 shift/limit  3.7e-10 solved
-channel_strong   sa  x10   n   200 rel  3.3e-10 in nt node    60 glob  1.6e-13 corr  2.5e-12 shift/limit  3.1e-10 solved
-channel_strong   sa  x10   n   400 rel  1.0e+00 in nt node   273 glob  1.2e-15 corr  1.3e-12 shift/limit  6.6e-13 harmless
-channel_strong   sa  x10   n   800 rel  2.4e-05 in nt node   799 glob  1.5e-10 corr  1.5e-09 shift/limit  1.3e-08 solved
-channel_strong   sa  x10   n  1600 rel  9.0e-08 in nt node  1599 glob  1.4e-11 corr  3.4e-10 shift/limit  1.0e-09 solved
-channel_strong   sa  x10   n  3200 rel  1.2e-07 in nt node  3199 glob  7.0e-12 corr  2.4e-10 shift/limit  3.7e-10 solved
+channel_strong   sa  x1    n   200 rel  3.4e-09 glob  2.8e-12 corr  1.1e-11 shift/limit  2.3e-09 solved
+channel_strong   sa  x1    n   400 rel  1.0e+00 in nt glob  4.3e-15 corr  1.2e-12 shift/limit  8.8e-13 harmless
+      nu~ at the node / max|nu~| 2.9e-42, wall distance 0.20, interior nodes with nu~ < 0: 0
+channel_strong   sa  x1    n   800 rel  2.5e-05 glob  1.5e-10 corr  1.5e-09 shift/limit  1.3e-08 solved
+channel_strong   sa  x1    n  1600 rel  1.4e-06 glob  1.4e-11 corr  3.4e-10 shift/limit  1.0e-09 solved
+channel_strong   sa  x1    n  3200 rel  1.2e-07 glob  7.0e-12 corr  2.4e-10 shift/limit  3.7e-10 solved
+channel_strong   sa  x10   n   200 rel  3.3e-10 glob  1.6e-13 corr  2.5e-12 shift/limit  3.1e-10 solved
+channel_strong   sa  x10   n   400 rel  1.0e+00 in nt glob  1.2e-15 corr  1.3e-12 shift/limit  6.6e-13 harmless
+      nu~ at the node / max|nu~| 2.9e-42, wall distance 0.20, interior nodes with nu~ < 0: 0
+channel_strong   sa  x10   n   800 rel  2.4e-05 glob  1.5e-10 corr  1.5e-09 shift/limit  1.3e-08 solved
+channel_strong   sa  x10   n  1600 rel  9.0e-08 glob  1.4e-11 corr  3.4e-10 shift/limit  1.0e-09 solved
+channel_strong   sa  x10   n  3200 rel  1.2e-07 glob  7.0e-12 corr  2.4e-10 shift/limit  3.7e-10 solved
 channel_strong   sst x1    n   200 not converged
 channel_strong   sst x1    n   400 not converged
 channel_strong   sst x1    n   800 not converged
@@ -43,47 +45,67 @@ channel_strong   sst x10   n   400 not converged
 channel_strong   sst x10   n   800 not converged
 channel_strong   sst x10   n  1600 not converged
 channel_strong   sst x10   n  3200 not converged
-pipe             sa  x1    n   200 rel  4.8e-18 in nt node   200 glob  0.0e+00 corr  1.0e-12 shift/limit  1.9e-11 solved
-pipe             sa  x1    n   400 rel  1.7e-20 in nt node   400 glob  0.0e+00 corr  2.1e-14 shift/limit  4.9e-13 solved
-pipe             sa  x1    n   800 rel  1.0e+00 in w  node     1 glob  1.2e-03 corr  3.4e-14 shift/limit  1.8e-12 NOT HARMLESS
-pipe             sa  x1    n  1600 rel  1.0e+00 in w  node   405 glob  4.0e-04 corr  2.9e-13 shift/limit  2.0e-10 NOT HARMLESS
-pipe             sa  x1    n  3200 rel  1.0e+00 in w  node   413 glob  2.5e-04 corr  2.4e-11 shift/limit  8.2e-09 NOT HARMLESS
-pipe             sa  x10   n   200 rel  3.2e-20 in nt node   200 glob  0.0e+00 corr  6.9e-15 shift/limit  4.7e-12 solved
-pipe             sa  x10   n   400 rel  6.2e-19 in nt node   400 glob  0.0e+00 corr  1.9e-14 shift/limit  1.3e-12 solved
-pipe             sa  x10   n   800 rel  1.0e+00 in w  node     1 glob  2.7e-03 corr  8.3e-15 shift/limit  8.1e-13 NOT HARMLESS
-pipe             sa  x10   n  1600 rel  1.0e+00 in w  node  1600 glob  1.4e-02 corr  2.9e-13 shift/limit  2.1e-10 NOT HARMLESS
-pipe             sa  x10   n  3200 rel  1.0e+00 in w  node   231 glob  1.8e-04 corr  2.4e-11 shift/limit  8.2e-09 NOT HARMLESS
-pipe             sst x1    n   200 rel  1.0e+00 in w  node     1 glob  3.2e-02 corr  9.0e-11 shift/limit  2.7e-10 NOT HARMLESS
-pipe             sst x1    n   400 rel  1.0e+00 in w  node    53 glob  1.4e-03 corr  2.5e-13 shift/limit  1.2e-10 NOT HARMLESS
-pipe             sst x1    n   800 rel  1.0e+00 in w  node    47 glob  4.1e-03 corr  2.2e-12 shift/limit  9.2e-10 NOT HARMLESS
-pipe             sst x1    n  1600 rel  1.0e+00 in w  node   105 glob  3.1e-03 corr  7.3e-11 shift/limit  3.1e-08 NOT HARMLESS
-pipe             sst x1    n  3200 rel  1.0e+00 in w  node     1 glob  1.8e-04 corr  5.3e-10 shift/limit  2.0e-07 NOT HARMLESS
+pipe             sa  x1    n   200 rel  4.8e-18 glob  0.0e+00 corr  1.0e-12 shift/limit  1.9e-11 solved
+pipe             sa  x1    n   400 rel  1.7e-20 glob  0.0e+00 corr  2.1e-14 shift/limit  4.9e-13 solved
+pipe             sa  x1    n   800 rel  1.0e+00 in w glob  1.2e-03 corr  3.4e-14 shift/limit  1.8e-12 NOT HARMLESS
+      max|w|/max|u| 1.1e-25: w is zero to rounding, the w measure is undefined
+pipe             sa  x1    n  1600 rel  1.0e+00 in w glob  4.0e-04 corr  2.9e-13 shift/limit  2.0e-10 NOT HARMLESS
+      max|w|/max|u| 1.9e-24: w is zero to rounding, the w measure is undefined
+pipe             sa  x1    n  3200 rel  1.0e+00 in w glob  2.5e-04 corr  2.4e-11 shift/limit  8.2e-09 NOT HARMLESS
+      max|w|/max|u| 6.1e-23: w is zero to rounding, the w measure is undefined
+pipe             sa  x10   n   200 rel  3.2e-20 glob  0.0e+00 corr  6.9e-15 shift/limit  4.7e-12 solved
+pipe             sa  x10   n   400 rel  6.2e-19 glob  0.0e+00 corr  1.9e-14 shift/limit  1.3e-12 solved
+pipe             sa  x10   n   800 rel  1.0e+00 in w glob  2.7e-03 corr  8.3e-15 shift/limit  8.1e-13 NOT HARMLESS
+      max|w|/max|u| 5.5e-26: w is zero to rounding, the w measure is undefined
+pipe             sa  x10   n  1600 rel  1.0e+00 in w glob  1.4e-02 corr  2.9e-13 shift/limit  2.1e-10 NOT HARMLESS
+      max|w|/max|u| 1.9e-25: w is zero to rounding, the w measure is undefined
+pipe             sa  x10   n  3200 rel  1.0e+00 in w glob  1.8e-04 corr  2.4e-11 shift/limit  8.2e-09 NOT HARMLESS
+      max|w|/max|u| 9.7e-23: w is zero to rounding, the w measure is undefined
+pipe             sst x1    n   200 rel  1.0e+00 in w glob  3.2e-02 corr  9.0e-11 shift/limit  2.7e-10 NOT HARMLESS
+      max|w|/max|u| 2.3e-21: w is zero to rounding, the w measure is undefined
+pipe             sst x1    n   400 rel  1.0e+00 in w glob  1.4e-03 corr  2.5e-13 shift/limit  1.2e-10 NOT HARMLESS
+      max|w|/max|u| 5.9e-24: w is zero to rounding, the w measure is undefined
+pipe             sst x1    n   800 rel  1.0e+00 in w glob  4.1e-03 corr  2.2e-12 shift/limit  9.2e-10 NOT HARMLESS
+      max|w|/max|u| 3.8e-24: w is zero to rounding, the w measure is undefined
+pipe             sst x1    n  1600 rel  1.0e+00 in w glob  3.1e-03 corr  7.3e-11 shift/limit  3.1e-08 NOT HARMLESS
+      max|w|/max|u| 7.0e-23: w is zero to rounding, the w measure is undefined
+pipe             sst x1    n  3200 rel  1.0e+00 in w glob  1.8e-04 corr  5.3e-10 shift/limit  2.0e-07 NOT HARMLESS
+      max|w|/max|u| 1.9e-25: w is zero to rounding, the w measure is undefined
 pipe             sst x10   n   200 not converged
-pipe             sst x10   n   400 rel  1.0e+00 in w  node    60 glob  2.1e-03 corr  6.0e-11 shift/limit  3.9e-08 NOT HARMLESS
-pipe             sst x10   n   800 rel  1.0e+00 in w  node   115 glob  3.6e-03 corr  2.2e-12 shift/limit  9.2e-10 NOT HARMLESS
-pipe             sst x10   n  1600 rel  1.0e+00 in w  node    85 glob  3.9e-02 corr  7.3e-11 shift/limit  3.1e-08 NOT HARMLESS
-pipe             sst x10   n  3200 rel  1.0e+00 in w  node     1 glob  1.8e-04 corr  5.3e-10 shift/limit  2.0e-07 NOT HARMLESS
-curved           sa  x1    n   200 rel  5.4e-11 in nt node   102 glob  5.4e-12 corr  2.0e-12 shift/limit  1.6e-09 solved
-curved           sa  x1    n   400 rel  6.1e-09 in nt node   189 glob  4.2e-10 corr  4.5e-11 shift/limit  3.1e-08 solved
-curved           sa  x1    n   800 rel  2.7e-22 in nt node   800 glob  0.0e+00 corr  2.0e-12 shift/limit  5.5e-10 solved
-curved           sa  x1    n  1600 rel  7.9e-09 in nt node   815 glob  8.0e-10 corr  1.0e-10 shift/limit  2.9e-08 solved
-curved           sa  x1    n  3200 rel  3.8e-07 in nt node  1630 glob  3.8e-08 corr  4.3e-09 shift/limit  1.2e-06 solved
-curved           sa  x10   n   200 rel  2.1e-22 in nt node   200 glob  0.0e+00 corr  4.5e-13 shift/limit  3.6e-10 solved
-curved           sa  x10   n   400 rel  6.1e-09 in nt node   189 glob  4.2e-10 corr  4.5e-11 shift/limit  3.1e-08 solved
-curved           sa  x10   n   800 rel  6.1e-19 in nt node   800 glob  0.0e+00 corr  2.0e-12 shift/limit  5.5e-10 solved
-curved           sa  x10   n  1600 rel  7.9e-09 in nt node   815 glob  8.0e-10 corr  1.0e-10 shift/limit  2.9e-08 solved
-curved           sa  x10   n  3200 rel  3.8e-07 in nt node  1630 glob  3.8e-08 corr  4.3e-09 shift/limit  1.2e-06 solved
-curved           sst x1    n   200 rel  3.8e-11 in k  node    92 glob  1.3e-13 corr  2.9e-10 shift/limit  7.1e-08 solved
-curved           sst x1    n   400 rel  2.2e-16 in k  node   400 glob  0.0e+00 corr  2.0e-13 shift/limit  2.1e-11 solved
-curved           sst x1    n   800 rel  2.2e-16 in p  node   800 glob  0.0e+00 corr  7.4e-12 shift/limit  1.6e-09 solved
-curved           sst x1    n  1600 rel  1.8e-08 in k  node   753 glob  1.4e-11 corr  1.1e-10 shift/limit  2.4e-08 solved
-curved           sst x1    n  3200 rel  4.8e-07 in k  node  1506 glob  3.6e-10 corr  3.3e-10 shift/limit  1.4e-07 solved
-curved           sst x10   n   200 rel  6.3e-11 in k  node    92 glob  3.1e-13 corr  4.1e-10 shift/limit  1.0e-07 solved
-curved           sst x10   n   400 rel  2.2e-16 in p  node     0 glob  0.0e+00 corr  2.0e-13 shift/limit  2.1e-11 solved
-curved           sst x10   n   800 rel  5.2e-13 in k  node   799 glob  2.0e-15 corr  7.4e-12 shift/limit  1.6e-09 solved
-curved           sst x10   n  1600 rel  1.8e-08 in k  node   753 glob  1.4e-11 corr  1.1e-10 shift/limit  2.4e-08 solved
-curved           sst x10   n  3200 rel  4.8e-07 in k  node  1506 glob  3.6e-10 corr  3.3e-10 shift/limit  1.4e-07 solved
+pipe             sst x10   n   400 rel  1.0e+00 in w glob  2.1e-03 corr  6.0e-11 shift/limit  3.9e-08 NOT HARMLESS
+      max|w|/max|u| 5.8e-22: w is zero to rounding, the w measure is undefined
+pipe             sst x10   n   800 rel  1.0e+00 in w glob  3.6e-03 corr  2.2e-12 shift/limit  9.2e-10 NOT HARMLESS
+      max|w|/max|u| 4.6e-24: w is zero to rounding, the w measure is undefined
+pipe             sst x10   n  1600 rel  1.0e+00 in w glob  3.9e-02 corr  7.3e-11 shift/limit  3.1e-08 NOT HARMLESS
+      max|w|/max|u| 9.1e-24: w is zero to rounding, the w measure is undefined
+pipe             sst x10   n  3200 rel  1.0e+00 in w glob  1.8e-04 corr  5.3e-10 shift/limit  2.0e-07 NOT HARMLESS
+      max|w|/max|u| 1.2e-26: w is zero to rounding, the w measure is undefined
+curved           sa  x1    n   200 rel  5.4e-11 glob  5.4e-12 corr  2.0e-12 shift/limit  1.6e-09 solved
+curved           sa  x1    n   400 rel  6.1e-09 glob  4.2e-10 corr  4.5e-11 shift/limit  3.1e-08 solved
+curved           sa  x1    n   800 rel  2.7e-22 glob  0.0e+00 corr  2.0e-12 shift/limit  5.5e-10 solved
+curved           sa  x1    n  1600 rel  7.9e-09 glob  8.0e-10 corr  1.0e-10 shift/limit  2.9e-08 solved
+curved           sa  x1    n  3200 rel  3.8e-07 glob  3.8e-08 corr  4.3e-09 shift/limit  1.2e-06 solved
+curved           sa  x10   n   200 rel  2.1e-22 glob  0.0e+00 corr  4.5e-13 shift/limit  3.6e-10 solved
+curved           sa  x10   n   400 rel  6.1e-09 glob  4.2e-10 corr  4.5e-11 shift/limit  3.1e-08 solved
+curved           sa  x10   n   800 rel  6.1e-19 glob  0.0e+00 corr  2.0e-12 shift/limit  5.5e-10 solved
+curved           sa  x10   n  1600 rel  7.9e-09 glob  8.0e-10 corr  1.0e-10 shift/limit  2.9e-08 solved
+curved           sa  x10   n  3200 rel  3.8e-07 glob  3.8e-08 corr  4.3e-09 shift/limit  1.2e-06 solved
+curved           sst x1    n   200 rel  3.8e-11 glob  1.3e-13 corr  2.9e-10 shift/limit  7.1e-08 solved
+curved           sst x1    n   400 rel  2.2e-16 glob  0.0e+00 corr  2.0e-13 shift/limit  2.1e-11 solved
+curved           sst x1    n   800 rel  2.2e-16 glob  0.0e+00 corr  7.4e-12 shift/limit  1.6e-09 solved
+curved           sst x1    n  1600 rel  1.8e-08 glob  1.4e-11 corr  1.1e-10 shift/limit  2.4e-08 solved
+curved           sst x1    n  3200 rel  4.8e-07 glob  3.6e-10 corr  3.3e-10 shift/limit  1.4e-07 solved
+curved           sst x10   n   200 rel  6.3e-11 glob  3.1e-13 corr  4.1e-10 shift/limit  1.0e-07 solved
+curved           sst x10   n   400 rel  2.2e-16 glob  0.0e+00 corr  2.0e-13 shift/limit  2.1e-11 solved
+curved           sst x10   n   800 rel  5.2e-13 glob  2.0e-15 corr  7.4e-12 shift/limit  1.6e-09 solved
+curved           sst x10   n  1600 rel  1.8e-08 glob  1.4e-11 corr  1.1e-10 shift/limit  2.4e-08 solved
+curved           sst x10   n  3200 rel  4.8e-07 glob  3.6e-10 corr  3.3e-10 shift/limit  1.4e-07 solved
 solved         42  largest rel  2.5e-05  glob  3.8e-08  shift/limit  1.2e-06
 harmless        2  largest rel  1.0e+00  glob  4.3e-15  shift/limit  8.8e-13
 NOT HARMLESS   15  largest rel  1.0e+00  glob  3.9e-02  shift/limit  2.0e-07
+added after the ruling: converged solves with k <= 0 or the omega variable <= 0 at an interior node
+  sa     0 of 40
+  sst    0 of 19
+  invalid among the solves called harmless: 0
+S-A solves with nu~ < 0 at an interior node: 0 of 40, nodes 0
 FAIL
