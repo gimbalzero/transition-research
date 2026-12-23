@@ -1,6 +1,6 @@
 # Which assumption broke in T-ID? What is proven, what is not, and how to tell
 
-**Status:** paper, 2026-12-23. **[Judged](../judge/v2_broken_assumption.md) at d1032a5b: SOUND WITH LIMITS;** the corrections are in the text. **Tests 1 and 2: [GO WITH CONDITIONS](../judge/v2_swap_test_gate.md) at 6887852b;** conditions C1 to C6 are in, in the judge's words; Test 4 is a record; Tests 3 and 5 are dropped. No test below is run. Algebra and linear theory: `validation/turbmom_v2_broken_assumption.py` / `.log`. T-ID's MISFIT ([page](v2_tid.md), section 10) is upheld with limits.
+**Status:** paper, 2026-12-23. **[Judged](../judge/v2_broken_assumption.md) at d1032a5b: SOUND WITH LIMITS;** the corrections are in the text. **Tests 1 and 2: [GO WITH CONDITIONS](../judge/v2_swap_test_gate.md) at 6887852b;** conditions C1 to C6 are in, in the judge's words; **both run once: Test 1 not decided, Test 2 holds (section 7), not audited yet;** Test 4 is a record; Tests 3 and 5 are dropped. Algebra and linear theory: `validation/turbmom_v2_broken_assumption.py` / `.log`. T-ID's MISFIT ([page](v2_tid.md), section 10) is upheld with limits.
 Axes 1 stream, 2 gradient, 3 span; x = ε/(S k); time in S t.
 
 ## Answer
@@ -71,7 +71,7 @@ The drift holds for any constant g1\*: b_33 is zero at S t 0 and again near 3.7,
 - Near v = 0, with stress of the usual sign, g4/3 - g5 - 2 g1\*/3 ≤ 0. SSG -1.18 and LRR -0.51 meet it. **The early anchors don't (+2.55):** a set that starts exactly right breaks down later.
 
 ## 3. Tests
-### Test 1: which lump carries the error of a fast paper? (second version; not run)
+### Test 1: which lump carries the error of a fast paper? (second version; run once, section 7)
 **Two lumps, because only these can be measured in both papers.**
 
     rapid R  = the printed rapid part                         model: (0.8 - g3* |b|) S + g4 (..) + g5 (..) - g1* P b
@@ -200,3 +200,35 @@ Test 3's 0.02 line rejects a true "trend only" world 92% of the time. Test 5 had
 - *Not found:* a proof that a linear form can't fit shear alone (E1 with E3), nor a test that attributes the miss at high shear to one term, which is Test 1.
 - *A warning for Tests 1 and 2:* Speziale & Gatski call it ambiguous and misleading to split a model such as SSG into rapid and slow and test the parts. Here it bites in g1\* P b, which could belong to either. *Withdrawn:* running Test 1 both ways, which would have kept it from ever naming the rapid part. Its baseline now has g1\* = 0.
 - Linear theory from that report, read by eye at S t 2: b_22 -0.16, b_12 near -0.17. Here: -0.171, -0.165.
+
+## 7. Outcome of Tests 1 and 2 (2026-12-23, not audited)
+Runner committed at 674f8c97 (10:40:24 UTC), Test 1's output at 862924aa (10:40:53), Test 2's at be8b7b64 (10:41:15). Each run once, output unedited: [Test 1](screens/swap_test1.txt), [Test 2](screens/swap_test2.txt). The start check passed; the clip never acted.
+
+### Test 1: NOT DECIDED
+| Paper | e0 | eR/e0 | eL/e0 | Name for the paper |
+|---|---|---|---|---|
+| HOM25 | 0.080 | 0.18 | 1.16 | rapid |
+| Brethouwer, R = 0 | 0.039 | 0.65 | 1.97 | not decided |
+
+"Not decided. The cause of the misfit is not identified. The test names a rapid fault of linear theory's full size in about 80% of made-up sets, one of half that size in about 17%, and never named a true lump fault. So this outcome clears nothing: not the rapid part, not the slow part, not the dissipation."
+
+- *HOM25's own name may not be used as a finding.* In the rehearsals one paper alone was named wrongly in 21 to 31% of the sets where the papers differ, and these two papers do differ.
+- *Brethouwer misses the floor by 0.001 (0.039 against 0.040).* That isn't what decides it: its eR/e0 of 0.65 misses the 0.5 line as well.
+- SSG's linear part and LRR read "rapid" in both papers. **They have no vote:** they do so too often in made-up worlds without a rapid fault.
+- My odds in the first version were 50% rapid, 45% not decided. The rule is not changed again and the test is not repeated.
+
+### Test 2: HOLDS (a reading, not a blind test)
+| Run | Y(2) | Y(8) | Ratio | Range |
+|---|---|---|---|---|
+| HOM25 | 2.19 | 0.68 | 3.24 | not digitised |
+| Brethouwer A | 2.20 | 0.92 | 2.38 | 1.97 to 2.90 |
+| Brethouwer B | 2.21 | 0.96 | 2.31 | 1.92 to 2.79 |
+
+"'Holds' says that constant rapid coefficients with g1* ≥ 0 do not describe the rapid part of these fast runs from S t 2 to 8. It says nothing about slow runs, about A1 against A2, or about the cause of the MISFIT."
+
+- Linear theory's ratio is 3.3 (section 2).
+- It does not change how Test 1 is read (C6).
+- *Seen in the runner check, before the run:* with constant coefficients Brethouwer's range crosses 1.1, so there "against" could hardly have been earned.
+
+### What stands
+A stress-only rapid term with constant coefficients is inexact, in linear theory and in these fast runs. **That this caused T-ID's MISFIT is not shown, and no cause is identified.**
