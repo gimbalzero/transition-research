@@ -193,7 +193,7 @@ Two things reopen a refit, in the judge's words: "a judged derivation that names
 
 </details>
 
-## Sixth decision, 2026-12-23, 14:51 UTC: PROPOSED, at the judge; no work starts before the ruling
+## Sixth decision, 2026-12-23, 14:51 UTC: REFUSED by the judge; nothing started
 
 **The test of what broke in fast shear is not run.** [Design](../discriminator/tid_misfit_design.md): 20 to 30 machine-hours, odds of 0.15 that it names a cause firmly enough to reopen a refit, and no outcome fixes the response to rotation. It stays on file.
 
@@ -208,3 +208,12 @@ Two things reopen a refit, in the judge's words: "a judged derivation that names
 
 **Against it, said openly:** it comes after five decisions and several stops, with the outcomes of T-ID known; it changes a frozen rule in the direction that lets us go on; the misfit's cause stays unnamed; it is hardly new physics; at rapid counter-rotation (R = -1) linear pressure forms are known to be in trouble; the published model passes 0 of the 17 rotating rows.
 **If the judge refuses it,** no admissible version 2 is in sight, and I report that to the owner as "stuck", with the choices that are the owner's to make.
+
+### Outcome, 14:54 UTC: refused
+[Judge](../judge/v2_direction6.md): not testable as written, and a circle. SPEC stays as it is. My errors, corrected:
+- "Nothing on the list fixes the response to rotation" is **wrong.** All five constants act in plain shear; the gap of 0.35 comes with the misfit, not from a missing flow.
+- I left out that a published set used everywhere (P-LRR) moved the error by 0.0 points in the same screen. What helped were SSG's values at the wall, and our list doesn't give those. "One set everywhere" is a design choice, not the assumption that broke.
+- I dropped the limits that T-ROT was to be held to, without saying so.
+
+**State:** no refit of the linear stress-transport form is admissible, and no version 2 of another kind is ready. Two things reopen a refit: a judged derivation that names the broken assumption, or a new source of data. The test designed today is the only planned route to the first.
+
