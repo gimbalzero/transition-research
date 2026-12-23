@@ -7,3 +7,4 @@ invented from nothing and the assumption breaker; first model for carpentry join
 
 **Held for the growers' packet (Clara, 2026-12-23):** a measured fact on thin cylinders without a second wall came in after the seeders had started. It goes to all growers at once, after her word that it has been checked; it may refute, it may not shape. Not given to seeders.
 Closed to seeders and growers: `wall_layer_lines_draft.md`, `wall_layer_exam/`, `b1d/direction_two_walls.md`.
+**Chooser:** Elif.
