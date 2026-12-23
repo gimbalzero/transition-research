@@ -423,3 +423,13 @@ of the plane-jet k-omega case that had crashed agree exactly with each other. Co
   print. The CI runner on real AVX2 (AMD EPYC 7763) printed the same ten differing lines of `..._residual_detail` as the
   emulation, so the class logs rest on more than the emulation there.
 
+## 13. Two findings of the audit of the scored rows (`judge/b1d_run4_audit.md`; not re-checked here)
+
+- **SST's outer edge is not resolved on any grid.** Omega falls there over about 8 cells however fine the grid; the SST
+  omega balance is off by 1 to 3.5 % on every grid, in the plane jet all of it at the edge (inside the layer it closes to
+  1e-6). In the jets, S from the audit's resolved-edge run differs by 0.05 % or less. Section 9a's residual test does not
+  see this: it shows that the discrete equations hold, not that the grid resolves the edge.
+- **k-omega at r = 0 on 800 intervals** (the coarse half of the accepted pair) has a k-equation residual of up to 7.4e-3
+  of the node's own largest term; S is not affected. Section 9c reports failures of measure (1) in momentum only: it
+  covers the cases off the rows, and this is not one of them.
+

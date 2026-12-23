@@ -374,6 +374,17 @@ sink flow; the judge audits them before the first score.
     rough form applies to rows with flow `rough_wall` only; `rough_wall_transitional` rows without their own form are
     "cannot run". A version needing this declaration has a validity window and is never a full pass. Version 1 and the
     reference models are unaffected.
+    **Second exception, from version 2 on** (coordinator, under the owner's authority, 2026-12-23; decided after one scored
+    version, 490 screens and packages P1 to P3, all data seen): a version that carries equations for the Reynolds stresses may
+    declare one more calibration flow, homogeneous shear with spanwise rotation, from
+    `data/rotating_homogeneous_shear_brethouwer2005` only. Its derivation must first show, by a judged test, that the list
+    above leaves a named constant undetermined. The flow may set only constants that also act in shear without rotation; no
+    term or constant that vanishes without rotation may be sized on it. Rates, components, times, errors and script are
+    committed before the fit. Strain, contraction and decay with rotation, curved shear, and every rotating or curved channel
+    or pipe stay excluded; HOM12, HOM14 and HOM27 are reported beside every such version as tests. For such a version, map
+    conditions 2 and 3 are calibration results. Its rotating-channel, rotating-pipe and curved-channel rows are counted
+    apart, labelled "rotation response calibrated on homogeneous shear", and are never called predictions from flows without
+    rotation. This exception reopens no form closed before its date. Version 1 and the reference models are unaffected.
   - **Constants.** A new constant needs a judged derivation and is counted. No constant is added only to repair a row.
   - **Screens.** A candidate is any formula, term, assumption or constant that may enter a version. Solving a candidate on a
     flow of section 3, or reading that flow's data to choose or check one, is a screen: in any solver, on paper too, and
@@ -468,6 +479,7 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
 | Section 4, finer grids (same date and authority; the judge's finding 2 in the same report) | nothing after an accepted pair | solve on to at least 3200 and label a later failure or move; the status is unchanged | SST on an off-row curved channel passed the test on 200 and 400 intervals and failed from 800 on |
 | Sections 3, 5, 9, 11, 13: second edition (2026-12-22, after run 1; coordinator, under the owner's written delegation; [gate](../judge/b1d_target_amendment_gate_final.md), [ruling](../judge/b1d_limits_rulings.md)) | 119 scored rows | 117: two Corenflos rows set aside; 14 limits widened | the targets could not all be met (`target_consistency.md`). No centre or input changed. Open channel at Re_τ 994 also moves, by 5e-8 (0.95% stays): its one source is now also interpolated. The author of the amendment looked up no model's result; the coordinator had seen two models' scores. The first edition is kept in `edition1/` |
 | Section 9, calibration list: one imported rough-wall constant (2026-12-22, before any version 2; coordinator, under the owner's authority) | one paragraph | B_s = 8.5 may be imported from version 2 on; all 13 roughness rows are then calibration rows | the list allowed no constant from a rough wall, and k_s is defined by this one; wording by the judge (`../judge/D90r1_derivation.md`). No row, target, limit or score changes |
+| Section 9, calibration list: homogeneous shear with rotation, conditional (2026-12-23, before any version 2 and before the test it depends on; coordinator, under the owner's authority) | no rotating flow on the list | a stress-transport version may declare it, if a judged test shows a named constant undetermined without it | plain shear leaves one weak direction in the five pressure constants, and that direction moves the response to rotation. Raised on paper on 2026-12-22 (`../ideas/v2_next.md`), decided after P1 and P2 had failed: disclosed as such. Wording by the judge (`../judge/v2_options_gate.md`). No row, target, limit or score changes |
 - **2026-12-22, SSG/LRR-ω column** (sections 4 and 7; coordinator, under the owner's authority; before any row was solved with this model).
   *Exact production:* "shear-only" production in the sink flow, jets and mixing layers was written for eddy viscosities; a model that gives
   the normal stresses separately is scored with all its production terms

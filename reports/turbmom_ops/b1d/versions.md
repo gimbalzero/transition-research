@@ -34,10 +34,11 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 440.**
+**M so far: 490.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
+| 12 | 12-23 | SSG/LRR-omega and five constant swaps of it, to find what makes it respond too strongly to rotation (diagnosis, no candidate; screen S-ROT, [report](screen_rotation_response.md)) | rotating channel Re_b 5000 to 20000, rotating pipe Re_b 44001 (not rows). **Correction (audit):** the unrotated channel at Re_b 20000 is the row open_channel Re_b 19999.5, so the five swaps were solved on a scored row | friction by wall, λ | SSG constants remove most of the channel deficit; pipe undecided |
 | 3 | 12-22 | C3 swirl ingredient: eddy viscosity and two pressure-strain forms, <v_r v_theta> = 0 | rotating pipe, 15 simulation cases | exponent of the swirl profile | killed: holds only at weak rotation; [report](../ideas/inventor/2026-12-22_rotation_curvature_wall_motion.md) |
 | 2 | 12-22 | C3, shear-stress suppression with a frozen time scale, two forms | rotating pipe | stress factor | killed for N ≥ 0.5 to 1 |
 | 1 | 12-22 | C3, same with production = dissipation (after the fact) | rotating pipe | stress factor | killed: zero at N ≥ 1 |
@@ -91,6 +92,8 @@ already been touched by some version of our code (SPEC section 9).
 | 14 | 12-22 | rough wall with U = 0 up to the shift: finite-channel losses (two forms, four cases, repeats of the line above included) and the off-row prediction at two k_s/h, each with B_s at three values ([D90 revision 2](https://github.com/gimbalzero/transition-research/blob/87bbeda0/reports/turbmom_derivations.md)) | rough channel, off-row, no flow data | ΔU⁺ and friction | two codes within 6e-7; the prediction can't tell it from revision 1 |
 | 30 | 12-22 | momentum balance inside the element layer: three variants of drag law and length, two k_s/k, five k_s⁺; line first ([page](https://github.com/gimbalzero/transition-research/blob/2da180bb/reports/turbmom_ops/ideas/rough_element_layer.md)) | generic layer, no flow data | ΔU⁺ between the two ends | stopped by its line (0.3): 0.57 to 0.84 between drag laws, 1.40 to 1.93 between lengths; the length among the elements has no source |
 | 4 | 12-22 | near-wall length set by the stress slope alone, or by the pressure gradient alone; pipe against channel ([page](https://github.com/gimbalzero/transition-research/blob/2009fd11/reports/turbmom_ops/ideas/buffer_layer_uniform_fall.md)); ranges first, falls already seen | pipe and channel, Re_τ 109 to 550 | f: the pipe at Re_τ matches the channel at Re_τ/f | between: 1.25 to 1.33 at Re_τ 181 (slope alone 1, pressure gradient alone 2). Pressure gradient alone is out; slope alone only narrowly |
+| 16 | 12-23 | P2, non-rotating frame ([page](../ideas/v2_p2_frame.md)): ring law for ε, ε² and length-type scales, and Luchini's term, against the known 4 to 8% (4); published elliptic-blending model, exact-limit check (8) and trial of the runner (4) | pipe and channel at Re_τ 20000 to 4·10⁶ and 7000, Couette 400 and 3000; no data | slope of the length ratio in y/R | ring law reached at Re_τ 10⁶ and above only |
+| 22 | 12-23 | P2, the same frame, provisional set (σ_ε, C_L, A1 fitted) and published set; lines judged first ([judge](../judge/v2_p2_frame.md)); entered before the run | channel Re_τ 109, 150, 181, 1000, 5200; pipe 181, 361, 550, 1000; Couette 132, 250. **Correction:** not "no row": the channel at Re_τ 1000.5 (a calibration flow) is, for a law without a surface term, the open-channel row at Re_b 19999.5 within 0.3% | friction; mixing length against simulations | failed, form closed: pipe-channel difference 2.7% (allowed 3 to 9) and gone at y⁺ 40; length −6.4% at Re_τ 1000 (allowed +4 to +8); Couette held |
 
 ## Owed before version 1
 
