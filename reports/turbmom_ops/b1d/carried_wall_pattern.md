@@ -57,3 +57,27 @@ The ω models have no such damping and S-A's uses the wall distance. If that is 
 
 **Count, model x flow:** 36 (six models; channel at 109, 140, 200, 5186; pipe 200; Couette). The stopped first run solved some of the same at channel 150 and channel and pipe 172, at most 18 more.
 **Seen by me on the way:** version 1's errors against Wang's channel and annulus (Clara's message and page), the family counts in the roster and map. I had seen no row scores before and opened none.
+
+---
+# Second reading: the rise of the shear, and Clara's pressure-gradient idea
+
+## 4. The line, written before any profile was read for it (Clara's question: [direction_two_walls.md](direction_two_walls.md), "The target for E4, restated")
+
+`g = mean of ln(S⁺/S⁺_ref)` at y⁺ 10, 15, 20, 30, 40, with one reference for every flow: Lee & Moser's channel at 5186. Repeated with Hoyas & Jiménez's at 2003.
+**Error e:** the largest difference in g between two sources of the same flow at Re_τ of about 180 (three channels; three pipes); not below 0.01.
+
+**P. The idea: g depends on p⁺ alone** (1/Re_τ in a channel, 2/Re_τ in a pipe, 0 in Couette flow and the flat plate). *The equations then ask for this:* pipe and channel at **equal p⁺** have equal g. No form and no constant enters.
+
+| | Pair | Dead if |
+|---|---|---|
+| **P1, decides** | pipe 361 (p⁺ 0.0055) against the mean of the channels at 182 to 186 (0.0054) | they differ by more than e |
+| P2 | pipes at 495 to 550 against the channel at half their Re_τ, between 186 and 547 (ln g linear in ln Re_τ) | *printed,* small numbers |
+| P3 | Couette 171 and 260; flat plate at 252 and 359 | any abs(g) above e at the two lowest: "nothing without a pressure gradient" is wrong |
+
+- *Alive* needs P1 and P3 to hold **and** pipe and channel at equal Re_τ (181) to differ by more than e; otherwise Re_τ alone does as well and the reading says nothing.
+- **A ratio near 2 at equal Re_τ is not evidence by itself.** If g goes as p⁺ to the power m, the ratio is 2^m, and m can be read from the channel alone. It is printed.
+- *Known before:* the length at 361 was found not to follow p⁺ alone ([page](../ideas/buffer_layer_uniform_fall.md)). At equal p⁺ the exact stress part differs between the two flows, so that finding doesn't settle g. **I still expect P1 to kill it** (70%).
+- Couette flow may refute the idea; nothing is chosen from it.
+
+**M. The carried models:** does their S⁺ rise at Re_τ 200 against their own channel at 5186, and more in the pipe? A model shows it if the channel's rise is within a factor 1.5 of the simulations' (the channel's g at about 183, brought to 200 with the channel's own power m) and pipe over channel lies between 1.5 and 2.8.
+*Half known:* the lengths of section 2 fix S⁺ through the exact balance, so I could work these out; I haven't.
