@@ -1,0 +1,13 @@
+S=/tmp/claude-0/s/067565923550/scratchpad
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+v() { (cd $S/wtf && B1D_WORKERS=$2 python3 tools/verify_logs.py --timeout 90000 validation/turbmom_b1d_solver_free_$1.py > $S/rv_$1.out 2>&1; echo "$1 exit $? $(date -u +%H:%M)" >> $S/lanes.log); }
+: > $S/lanes.log
+v spec 2 &
+v compare 1 &
+(
+  (cd $S/wtr && python3 -u validation/turbmom_b1d_solver_free_residual_kw.py > $S/reskw4.out 2>$S/reskw4.err; echo "residual_kw(new log) exit $?" >> $S/lanes.log)
+  for n in exact serr mms mms_limiters mms2 mms3 mmsfine offrow second_high_r residual residual_detail rowlimit; do v $n 1; done
+  v roundwake 1
+) &
+wait
+echo ALL-DONE >> $S/lanes.log
