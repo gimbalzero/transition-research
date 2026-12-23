@@ -247,7 +247,7 @@ Criteria written before the runs (plan, last section). (1), (2): residual, no Ja
 over the equation's largest term anywhere, at most 1e-4. (3): one full correction from a central-difference Jacobian with
 a node-relative step, at most 1e-5. All stages and grids, both starts. Off the rows: mixing r = 0.3, and jets and plane
 wake with one constant changed. **Not the round wake:** its S-A and SST lines were run with the published constants, so
-they are solves of a row (section 10).
+they are solves of a flow that is reported, not scored (section 10).
 
 **The script's self-check, and why the first run stopped.** It compares the sum of the terms written out in the script
 with the solver's own residual at every node, to catch a slip in the copy; it is not a criterion on the solution. In the
@@ -353,12 +353,13 @@ test was changed after it.
 
 **Manufactured orders** (section 4): judged (`judge/b1d_solver_free_diffcheck.md`); no further work on them.
 
-**Round wake, a row, solved outside the SPEC run.** The residual check (section 9a, `..._residual.log`, committed) ran
+**Round wake (reported, not scored; SPEC section 1) solved outside the SPEC run.** The five scored free-shear rows are the
+plane jet, round jet, plane wake and mixing r = 0 and 0.6; the round wake and r = 0.9 are reported only. The residual check (section 9a, `..._residual.log`, committed) ran
 round-wake S-A and SST with the published constants; its own heading said "off the rows". Seen from it, by this session
 and, as the summary "all five flows pass", by the coordinator: the run status, the number of accepted solves, counts
 above each limit, the largest residual and correction ratios with node and grid, and the correction's shift of S as a
-fraction of the run limit. No S, width or length. The round-wake sweep (section 3) at m = 0 and 1 is the plane and round
-wake with published constants: its statuses were seen (k-omega and SST), no S. The positivity check of 9d had not
+fraction of the run limit. No S, width or length. The round-wake sweep (section 3) at m = 0 and 1 is the plane wake (a scored row) and
+the round wake with published constants: its statuses were seen (k-omega and SST), no S. The positivity check of 9d had not
 reached the round wake when it was stopped and the flow taken out; its printed ratios are all from mixing r = 0.3 and
 from altered-constant cases.
 
