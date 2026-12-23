@@ -513,6 +513,16 @@ compressible channel): killed with SIGKILL, inside or between solves, and resume
 one Newton step on 25600 cells takes about 3 s, so a solve of the row procedure (200 steps, or 600 of the march) costs
 at most about half an hour of repeated work. It is used only if part 032 is lost again.
 
+## 22. Residual replay of the written parts (stated before the first part)
+
+Ordered by the coordinator. Every written part (run 1, run 2, per-wall, the six added, and the sink and supersonic run)
+is solved again at the commit its record names (`tools/b1d_rsm_replay.py`; own checkouts, permission files, directory
+and list, labelled "residual replay"; a replay cannot replace a record). Listed per part and nothing else
+(`rsm_residual_replay.jsonl`): rows identical to the sealed record in every field (yes or no), converged (accepted and
+check) solves, largest node residual |R| / (|J| |q|), non-positive omega^(-1/2) or normal-stress node values.
+**Limit: a largest node residual above 1e-6 is reported**, as is a part that is not identical. Either changes nothing by
+itself.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
