@@ -1,0 +1,30 @@
+channel Re_tau 1000: viscous transport against d2k/dy2, y+ 5 to 30, off by at most 3.1%; budget P over -uv dU/dy 1.0000; residual -0.09% of P
+  y+      l/(kappa y that^p)   eps/P   (eps/P)^(1/4)
+   30           0.750         0.909       0.976
+   40           0.921         1.052       1.013
+   50           1.019         1.116       1.028
+   60           1.062         1.131       1.031
+   70           1.073         1.122       1.029
+   80           1.071         1.106       1.025
+   90           1.063         1.087       1.021
+  100           1.052         1.069       1.017
+  150           0.994         1.002       1.000
+  carried in, % of P, y+ 60 to 100: turbulent transport +9.85, pressure transport -0.25, viscous diffusion +0.72, pressure strain (zero for k) +0.00
+channel Re_tau 5200: viscous transport against d2k/dy2, y+ 5 to 30, off by at most 3.7%; budget P over -uv dU/dy 1.0011; residual +0.03% of P
+  y+      l/(kappa y that^p)   eps/P   (eps/P)^(1/4)
+   30           0.747         0.908       0.976
+   40           0.910         1.044       1.011
+   50           1.005         1.106       1.026
+   60           1.048         1.120       1.029
+   70           1.063         1.112       1.027
+   80           1.062         1.094       1.023
+   90           1.056         1.074       1.018
+  100           1.047         1.054       1.013
+  150           1.007         0.983       0.996
+  carried in, % of P, y+ 60 to 100: turbulent transport +7.36, pressure transport +1.22, viscous diffusion +0.55, pressure strain (zero for k) +0.00
+
+kappa   X (1000, 5200)      E pseudo            E true              outcome pseudo, true
+0.401    +6.65%   +5.78%    +2.50%   +2.22%    +2.41%   +2.13%   undecided , undecided | with the residual added, taken off: undecided , undecided
+0.384   +11.37%  +10.46%    +2.50%   +2.22%    +2.41%   +2.13%   route 2 dead , route 2 dead | with the residual added, taken off: route 2 dead , route 2 dead
+0.410    +4.31%   +3.46%    +2.50%   +2.22%    +2.41%   +2.13%   route 2 lives , route 2 lives | with the residual added, taken off: route 2 lives , route 2 lives
+OUTCOME: undecided

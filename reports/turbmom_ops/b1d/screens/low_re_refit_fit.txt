@@ -1,0 +1,3 @@
+A = 24.944, frozen at 24.9; rms of U+ 0.130, with 25.2 0.140
+channel 1000: friction version 1 -0.51%, form -0.52% (F1 held) | shares y+ 5-30 -1.58 -> -1.52, above 30 +1.27 -> +1.21 (F2 held)
+channel 5200: friction version 1 -0.31%, form +0.06% (F1 held) | shares y+ 5-30 -1.14 -> -1.29, above 30 +0.97 -> +0.92 (F2 held)

@@ -31,8 +31,9 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
   grids don't move the value) comes before opening. The same check on the published columns is clean (`validation/turbmom_b1d_published_grids.log`).
   Version 1 on free shear: [frozen with limits](judge/b1d_v1_free_gate_diffcheck.md); starts after the three standard models are published and judged there. S-A-RC and SST-VRC:
   sign counts by replay, running. Free shear: argued by construction on `solver_verification_free.md` section 9d; the judge decides in the audit whether that is enough.
-- **State at 05:58 UTC, 2026-12-23:** SSG/LRR-ω: 112 wall rows published once at 12fffdab on `claude/b1d-baseline-rsm`, audit running, quote nothing before it. Full CI for main: run
-  51260165244 on ca625069; green means push that commit to main. S-A-RC/SST-VRC: table made once, [audited](judge/b1d_rc_audit.md), upheld with limits, merge pending (`claude/b1d-baseline-rc`); never scored. k-ε free shear: 4 of 5, published once and [audited](judge/b1d_ke_free_audit.md), upheld with limits; quote it with [its page](b1d/ke_free_run/joint/README.md). k-ε now stands at 16 + 4 of 115.
+- **State at 07:35 UTC, 2026-12-23. The gate for main is RED:** full CI run 51263130921 (8f14182c). `solver_free_offrow`: the matrix library reports a breakdown in words the solver doesn't know as a numerical failure, so it stops.
+  `ke_second_floors`: an unsettled solve's value is printed and depends on the machine. The free-shear session proposes the fixes on `claude/b1d-solver-free`; the solver change goes to the judge before merging. Then a new full run on this branch; green means push that commit to main.
+  Standard models, all published once and audited: S-A, k-ω, SST, k-ε, SSG/LRR-ω ([quote from its page](b1d/rsm_column/README.md)); S-A-RC and SST-VRC are side columns, never scored.
   The nightly failure on main (issue 10, `r62_wakes`) is a processor difference in rows that never converged; its class log is on main since 2026-12-22, after that nightly started, so the next nightly should pass and close the issue.
 - Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
   `b1d_run_rows.py`, `b1d_adapter.py`, `b1d_publish.py`.

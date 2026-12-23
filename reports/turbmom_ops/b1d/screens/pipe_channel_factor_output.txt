@@ -1,0 +1,45 @@
+reference channel 5200.  Channel falls: Iwamoto 109: 0.336, 150: 0.199, 298: 0.073, 396: 0.052, 643: 0.028; Lee & Moser 182: 0.158, 543: 0.033, 1001: 0.016; Bernardini 183: 0.169, 550: 0.022, 999: 0.003
+  El Khoury 181 / Iwamoto: fall 0.233, f = 1.33, interval 1.15 to 1.48: between
+  El Khoury 181 / Lee & Moser: fall 0.233 outside this channel's cases
+  El Khoury 181 / Bernardini: fall 0.233 outside this channel's cases
+  Xiao N 0 180 / Iwamoto: fall 0.233, f = 1.32, interval 1.14 to 1.47: between
+  Xiao N 0 180 / Lee & Moser: fall 0.233 outside this channel's cases
+  Xiao N 0 180 / Bernardini: fall 0.233 outside this channel's cases
+  Pirozzoli 2021 182 / Iwamoto: fall 0.208, f = 1.25, interval 1.05 to 1.41: between
+  Pirozzoli 2021 182 / Lee & Moser: fall 0.208 outside this channel's cases
+  Pirozzoli 2021 182 / Bernardini: fall 0.208 outside this channel's cases
+  El Khoury 361 / Iwamoto: fall 0.083, f = 1.32, interval 0.68 to 1.80: stress line
+  El Khoury 361 / Lee & Moser: fall 0.083, f = 1.26, interval 0.70 to 1.73: stress line
+  El Khoury 361 / Bernardini: fall 0.083, f = 1.34, interval 0.85 to 1.71: stress line
+  El Khoury 550 / Iwamoto: fall 0.047, f = 1.27, interval <0.86 to 2.19: can't tell
+  El Khoury 550 / Lee & Moser: fall 0.047, f = 1.29, interval <0.55 to 2.10: can't tell
+  El Khoury 550 / Bernardini: fall 0.047, f = 1.50, interval <0.55 to 2.18: can't tell
+  Xiao N 0 495 / Iwamoto: fall 0.051, f = 1.22, interval <0.77 to 2.03: can't tell
+  Xiao N 0 495 / Lee & Moser: fall 0.051, f = 1.23, interval <0.49 to 1.95: stress line
+  Xiao N 0 495 / Bernardini: fall 0.051, f = 1.41, interval 0.53 to 2.01: can't tell
+  Pirozzoli 2021 497 / Iwamoto: fall 0.054, f = 1.29, interval <0.77 to 2.09: can't tell
+  Pirozzoli 2021 497 / Lee & Moser: fall 0.054, f = 1.29, interval <0.50 to 2.00: can't tell
+  Pirozzoli 2021 497 / Bernardini: fall 0.054, f = 1.47, interval 0.65 to 2.06: can't tell
+reference layer 1272.  Channel falls: Iwamoto 109: 0.344, 150: 0.206, 298: 0.081, 396: 0.060, 643: 0.036; Lee & Moser 182: 0.165, 543: 0.041, 1001: 0.024; Bernardini 183: 0.177, 550: 0.030, 999: 0.011
+  El Khoury 181 / Iwamoto: fall 0.241, f = 1.33, interval 1.15 to 1.48: between
+  El Khoury 181 / Lee & Moser: fall 0.241 outside this channel's cases
+  El Khoury 181 / Bernardini: fall 0.241 outside this channel's cases
+  Xiao N 0 180 / Iwamoto: fall 0.240, f = 1.32, interval 1.14 to 1.47: between
+  Xiao N 0 180 / Lee & Moser: fall 0.240 outside this channel's cases
+  Xiao N 0 180 / Bernardini: fall 0.240 outside this channel's cases
+  Pirozzoli 2021 182 / Iwamoto: fall 0.216, f = 1.25, interval 1.05 to 1.41: between
+  Pirozzoli 2021 182 / Lee & Moser: fall 0.216 outside this channel's cases
+  Pirozzoli 2021 182 / Bernardini: fall 0.216 outside this channel's cases
+  El Khoury 361 / Iwamoto: fall 0.091, f = 1.32, interval 0.68 to 1.79: stress line
+  El Khoury 361 / Lee & Moser: fall 0.091, f = 1.24, interval 0.70 to 1.72: stress line
+  El Khoury 361 / Bernardini: fall 0.091, f = 1.30, interval 0.83 to 1.69: stress line
+  El Khoury 550 / Iwamoto: fall 0.054, f = 1.27, interval <0.86 to 2.18: can't tell
+  El Khoury 550 / Lee & Moser: fall 0.054, f = 1.27, interval <0.55 to 2.06: can't tell
+  El Khoury 550 / Bernardini: fall 0.054, f = 1.45, interval <0.55 to 2.13: can't tell
+  Xiao N 0 495 / Iwamoto: fall 0.059, f = 1.22, interval <0.77 to 2.02: can't tell
+  Xiao N 0 495 / Lee & Moser: fall 0.059, f = 1.21, interval <0.49 to 1.92: stress line
+  Xiao N 0 495 / Bernardini: fall 0.059, f = 1.37, interval 0.52 to 1.97: stress line
+  Pirozzoli 2021 497 / Iwamoto: fall 0.062, f = 1.29, interval <0.77 to 2.08: can't tell
+  Pirozzoli 2021 497 / Lee & Moser: fall 0.062, f = 1.27, interval <0.50 to 1.97: stress line
+  Pirozzoli 2021 497 / Bernardini: fall 0.062, f = 1.42, interval 0.60 to 2.01: can't tell
+OUTCOME, pairs at Re_tau about 181: between | between; between; between; between; between; between
