@@ -434,3 +434,10 @@ has no pivot puts SuperLU into memory-dependent behaviour. Cause, evidence and t
 line, 234 of 234. Against the committed log three lines differ, all SST, start 1: at Re_b 26798.8, R 3.5 (two walls) the
 1600 and 3200 solves fail on AVX-512 and settle here; at Re_b 30000, R 5 the 800 value is 0.00573456 against 0.00573155
 and the line gains "finer grid moved more than the limit". The accepted pairs (200, 400) are the same on both.
+
+### B1D SSG/LRR-omega acceptance test (class references, on the gate's condition 3, 2026-12-23)
+`turbmom_b1d_ssglrr_accept_set.x86v3-haswell.log` and `turbmom_b1d_ssglrr_accept_cases.x86v3-haswell.log` are full replays on
+the emulated AVX2 class (Intel Xeon), not yet compared with GitHub's own runner. Which coarse-grid solves converge, and to
+which state, depends on the class: the returned values agree within SPEC's step-2 limit, the values on 3200 cells to 2e-4
+(`turbmom_b1d_ssglrr_accept_classes.log`); what differs is the list of converged solves that are not the accepted value,
+which coarse pair is accepted, and on the stored cases which false states are met.

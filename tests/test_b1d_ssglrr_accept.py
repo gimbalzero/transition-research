@@ -11,16 +11,17 @@ from turbmom import b1d_ssglrr_rows as rows  # noqa: E402
 LIMIT = lambda v: 1e-3 * abs(v)  # noqa: E731
 
 
-def start(n, values, grids=(200, 400), tight=True):
-    out = dict(start=n, grids=list(grids), values=values)
+def start(n, values, grids=(200, 400), tight=True, nut=50.0):
+    out = dict(start=n, grids=list(grids), values=values, nut_max=nut)
     if tight:
         out["value_tight"] = values[1]
     return out
 
 
-def record(one, two, labels=((), ()), grids=(100, 200, 400, 800, 1600, 3200)):
+def record(one, two, labels=((), ()), grids=(100, 200, 400, 800, 1600, 3200), correction=1e-12):
     finer = [dict(start=i + 1, grids=list(grids), labels=list(x)) for i, x in enumerate(labels)]
-    return dict(solves=dict(main=dict(starts=[one, two])), finer_grids=dict(main=finer))
+    return dict(solves=dict(main=dict(starts=[one, two])), finer_grids=dict(main=finer),
+                newton_correction=dict(main=correction))
 
 
 def test_a_value_needs_two_agreeing_pairs_and_finer_grids():
@@ -67,3 +68,45 @@ def test_the_wrapper_marks_a_rejected_solve_and_restores_the_solvers():
         _, info = sol.solve(sol.start(1), max_iter=200)
         assert info["converged"] and log == []
     assert m.Solver.solve is real
+
+
+def good():
+    return [start(1, [2.0, 2.0005]), start(2, [2.0, 2.0005])]
+
+
+def test_a_laminar_start_gives_no_value():
+    one, two = good()
+    assert A.judge_value(record(one, dict(two, nut_max=0.1)), LIMIT)["outcome"] == A.LAMINAR
+
+
+def test_a_tighter_solve_that_moves_the_value_gives_no_value():
+    one, two = good()
+    assert A.judge_value(record(one, dict(two, value_tight=3.0)), LIMIT)["outcome"] == A.NO_VALUE
+    assert A.judge_value(record(one, dict(two, value_tight=two["values"][1] + 3e-4)), LIMIT)["outcome"] == A.NO_VALUE
+
+
+def test_a_held_correction_goes_to_the_judge():
+    assert A.judge_value(record(*good(), correction=1.0), LIMIT)["outcome"] == A.TO_JUDGE
+
+
+def test_a_missing_field_is_not_passed():
+    one, two = good()
+    for key in ("values", "value_tight", "grids", "nut_max"):
+        short = {k: v for k, v in two.items() if k != key}
+        assert "value" not in A.judge_value(record(one, short), LIMIT)
+    rec = record(one, two)
+    del rec["newton_correction"]
+    assert A.judge_value(rec, LIMIT)["outcome"] == A.TO_JUDGE
+
+
+def test_ordinary_grid_error_false_state_and_neither():
+    values, limits = {"q": 1.0}, {"q": lambda v: 1e-3}
+    finest = {(1, "q"): 1.0, (2, "q"): 1.0}
+    falling = {(s, n): {"q": 1 + e} for s in (1, 2) for n, e in ((100, 0.016), (200, 0.004), (400, 0.001))}
+    assert [x[0] for x in A.classify(falling, values, limits, finest).values()] == [A.ORDINARY] * 4
+    hole = dict(falling)
+    hole[2, 100] = {"q": 0.6}
+    got = A.classify(hole, values, limits, finest)
+    assert got[2, 100][0] == A.FALSE and got[1, 100][0] == A.UNCLASSIFIED      # its twin differs: it is not the false one
+    steep = {(s, n): {"q": 1 + e} for s in (1, 2) for n, e in ((100, 0.5), (200, 0.002), (400, 0.0005))}
+    assert A.classify(steep, values, limits, finest)[1, 100][0] == A.FALSE

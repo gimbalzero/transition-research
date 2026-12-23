@@ -1,4 +1,4 @@
-# SSG/LRR-ω: an acceptance test for solves and values (for version 2; not yet judged)
+# SSG/LRR-ω: an acceptance test for solves and values (for version 2; gate: GO WITH CONDITIONS, [judge](../judge/rsm_acceptance_gate.md), conditions 1 to 8 worked in below)
 
 Order of the ruling [b1d_rsm_coarse_false_states](../judge/b1d_rsm_coarse_false_states.md), section 5, and SPEC's "valid
 states only". The frozen solver files are not touched: `src/turbmom/b1d_ssglrr_accept.py` wraps `solve` and `march` of
@@ -22,16 +22,25 @@ whether the state is right. A node left out by the size filter is not tested at 
 
 ## 2. Every value
 
-A row's value is returned only if both starts have an accepted pair (two grids within SPEC's step-2 limit and the
-tighter-tolerance solve), the two starts' values agree within that limit, and neither start carries "finer grid moved more
-than the limit" or "finer grid failed" with grids to 3200 cells. Otherwise no value is returned:
+A row's value is returned only if both starts have an accepted pair (two grids within SPEC's step-2 limit, and a
+tighter-tolerance solve that moves the value by less than a tenth of that limit), neither start is laminar (`nut_max`
+below 1), the two starts' values agree within the limit, the held-row correction is at most 1e-5, and neither start carries
+"finer grid moved more than the limit" or "finer grid failed" with grids to 3200 cells. A missing field counts as not
+passed. Otherwise no value is returned: "laminar"; "no value (unconverged or not unique)"; or "to the judge" (a held
+correction, a finer-grid label, or finer grids short of 3200). A pair that ends at 3200 cells or finer is named.
 
-- no pair in a start, or starts that differ: "no value (unconverged or not unique)";
-- a finer-grid label: "to the judge". SPEC says labels never change a status, so this needs a judged amendment before it
-  may count; until then it is this wrapper's output, not a status;
-- a pair that ends at 3200 cells or finer is named: no finer grid tests it.
+**This function is not a SPEC status. Published rows still go through the scorer. Free-shear rows are not covered.**
 
 A false state shared by both starts on every grid to 3200 is not excluded by any of this.
+
+**Names for the other converged solves** (the gate's wording): "Every converged solve further than the pair limit from the
+returned value is printed as 'converged, not the accepted value', with start, cells and size. It is called **ordinary grid
+error** only if, for every quantity of the case, its distance from the finest value is 2 to 8 times that of the same start
+on twice the cells, that finer solve is itself accepted or ordinary grid error, and no other converged solve on the same
+cells differs from it by more than a tenth of the pair limit. If two solves on the same cells differ by more, or the
+distance falls by more than 8 times, it is called a **false coarse-grid state**. Anything else is 'not classified'. Only the
+first name clears a solve." Where two solves on the same cells differ, the one that meets the ratio test is not the false
+one. (In the code a quantity already within 1e-10 of the finest value on both grids is left out of the ratio.)
 
 ## 3. Stored cases
 
@@ -55,24 +64,35 @@ guard it.
 
 ## 4. Both processor classes
 
-The off-row stand-ins of all runners go through the procedure under the wrapper on AVX-512 and on emulated AVX2.
-**Compared:** per stand-in and quantity, the outcome (value, no value, to the judge) and, where both return a value, the
-values to 2e-4 relative (a fifth of SPEC's usual pair limit of 0.1 %: the two classes solve the same grids, so they
-should agree far better than two grids do). A difference is reported before any row is solved. Residuals are not compared.
+The off-row stand-ins go through the procedure under the wrapper on AVX-512 and on emulated AVX2
+(`turbmom_b1d_ssglrr_accept_classes.py`, PASS or FAIL). **The injection stand-in is left out:** its flow is the closed one,
+which the row guard cannot compare.
 
-## 5. Results
+"Returned values are compared within SPEC's step-2 limit, because the classes may accept different pairs. Values on the same
+cells, at 3200, are compared at 2e-4. The first comparison, on returned values at 2e-4, had one miss (annulus outer friction,
+2.3e-4), and the line was changed after it was seen."
 
-**Stored cases** (`validation/turbmom_b1d_ssglrr_accept_cases.log`): 4 of 4 pass on both classes. For the plan's case the
-direct 200-cell solve from the first start gives U_b+ 55.64 on AVX-512 and passes every test of section 1; the procedure
-returns 20.692. On AVX2 the direct solve itself finds 20.69.
+Every off-row solve of both scripts goes through `tools/b1d_row_guard.py`, inputs before and outcomes after.
 
-**Off-row set** (`turbmom_b1d_ssglrr_accept_set.log`): 38 quantities, all return a value on both classes; no "to the
-judge", no "no value". **One difference above 2e-4:** annulus stand-in, C_f outer, one-rms starts: 0.0074662 (AVX-512,
-accepted on 200 and 400 cells) against 0.0074645 (AVX2, first start accepted on 400 and 800), 2.3e-4. It is the choice of
-the accepted pair: on AVX2 a coarser solve of that start is another state, so the pair moves up one grid, and the two
-values differ by grid error within the pair limit. Reported here as section 4 requires; it is within SPEC's limit.
+## 4a. When this has to be done again
 
-**The script's "false coarse-grid state" lines**, worded as the ruling asks (any converged solve further than the pair
-limit from the returned value), also catch ordinary discretisation error on 100 and 200 cells. Each line now gives the
-size: the ones a few per cent off or more are states of another kind, the ones a few tenths off are grid error. The
-wording should be narrowed before it is used as evidence of a false state.
+"For a new set of constants the stored cases and the off-row set are run again on both classes, with right values from that
+set's own grids to 3200. For a law with changed terms or an added variable, the following are repeated first and judged: the
+column layout and symmetry-zero list; positivity of every variable that must be positive; a check that the wrapper reaches
+that solver's `solve` and `march`; manufactured solutions and a second code; a search for its own false states, stored as new
+cases; both starts and both classes. Two states that persist to 3200 cells are reported as 'not unique', not removed."
+
+## 5. Results (after the gate's conditions)
+
+**Stored cases** (`turbmom_b1d_ssglrr_accept_cases.log`, and `.x86v3-haswell.log` for AVX2): 5 of 5 lines pass on both
+classes, the near-zero case now at both walls. Each line says whether the false state was met on that class: it is met for
+the annulus and both near-zero walls; the pipe's is met on AVX2 only, where the single-solve tests reject it; the plan's is
+not met by the procedure on either class. Its own line shows the direct 200-cell start, first start: on AVX-512 it converges
+to U_b+ 55.64 and passes the tests of a single solve; on AVX2 it gives 20.69.
+
+**Off-row set** (`turbmom_b1d_ssglrr_accept_set.log`, injection left out): 34 quantities, all return a value on both
+classes. **Class comparison** (`turbmom_b1d_ssglrr_accept_classes.log`): PASS; returned values differ by at most 0.23 of the
+step-2 limit, values on 3200 cells not at all to the digits printed.
+
+**The other converged solves:** AVX-512 35 (28 ordinary grid error, 6 false coarse-grid states, 1 not classified); AVX2 34
+(28, 5, 1). "Not classified" does not clear a solve.

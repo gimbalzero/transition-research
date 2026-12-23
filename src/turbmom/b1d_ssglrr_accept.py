@@ -19,6 +19,8 @@ from . import b1d_ssglrr_layers as layers
 RESIDUAL_LINE, ZERO_LINE, TERM_FLOOR, FINE = 1e-6, 1e-12, 1e-12, 3200
 FINER_LABELS = ("finer grid moved more than the limit", "finer grid failed")
 VALUE, NO_VALUE, TO_JUDGE = "value", "no value (unconverged or not unique)", "to the judge"
+LAMINAR = "laminar"
+HELD, LAMINAR_LINE = 1e-5, 1.0                  # SPEC section 4: the held correction; largest k/(omega nu) below 1
 
 
 def symmetry_zero(case):
@@ -91,30 +93,92 @@ def installed():
             setattr(cls, name, real)
 
 
+def _number(x):
+    return isinstance(x, (int, float, np.floating)) and np.isfinite(x)
+
+
 def _pair(start, limit):
-    if not ("grids" in start and "value_tight" in start):
+    """the start's accepted pair, or None: two grids within the limit, and a tighter-tolerance value that moves by less
+    than a tenth of it. A missing field is not passed."""
+    values, grids, tight = start.get("values"), start.get("grids"), start.get("value_tight")
+    if not (grids and values and len(values) == 2 and all(map(_number, values)) and _number(tight)):
         return None
-    a, b = start["values"]
-    return start["grids"] if abs(b - a) <= limit(b) else None
+    a, b = values
+    lim = limit(b)
+    return grids if abs(b - a) <= lim and abs(tight - b) < lim / 10 else None
 
 
 def judge_value(record_row, limit):
-    """{"outcome", "value" (only with VALUE), "pair ends at 3200 or finer"} of one row record. limit: value -> the pair
-    limit of the row (b1d_rows_map.limits)."""
+    """{"outcome", "value" (only with VALUE), "pair ends at 3200 or finer"} of one row record of the unchanged row
+    procedure. limit: value -> the pair limit of the row (b1d_rows_map.limits). This is not a SPEC status: published
+    rows still go through the scorer; free-shear records are not read."""
     starts = record_row["solves"]["main"]["starts"]
     pairs = [_pair(s, limit) for s in starts]
     out = {"pair ends at 3200 or finer": any(p is not None and p[1] >= FINE for p in pairs)}
-    if any(p is None for p in pairs):
+    if any(_number(s.get("nut_max")) and s["nut_max"] < LAMINAR_LINE for s in starts):
+        return dict(out, outcome=LAMINAR)
+    if any(p is None for p in pairs) or not all(_number(s.get("nut_max")) for s in starts):
         return dict(out, outcome=NO_VALUE)
     first, second = (s["values"][1] for s in starts)
     if not abs(second - first) <= limit(first):
         return dict(out, outcome=NO_VALUE)
+    correction = record_row.get("newton_correction", {}).get("main")
+    if not (_number(correction) and correction <= HELD):
+        return dict(out, outcome=TO_JUDGE)
     finer = record_row.get("finer_grids", {}).get("main", [])
     if any(label in FINER_LABELS for f in finer for label in f["labels"]):
         return dict(out, outcome=TO_JUDGE)
-    # a pair that ends below 3200 cells needs finer grids that reach it
-    for start, pair in enumerate(pairs, 1):
+    for start, pair in enumerate(pairs, 1):            # a pair that ends below 3200 cells needs finer grids reaching it
         reached = max([pair[1]] + [n for f in finer if f["start"] == start for n in f["grids"]])
         if reached < FINE:
             return dict(out, outcome=TO_JUDGE)
     return dict(out, outcome=VALUE, value=first)
+
+
+def classify(solves, values, limits, finest):
+    """names for the converged solves further than the pair limit from the returned value (the gate's wording).
+    solves: {(start, cells): {quantity: value}} of the converged grid solves; values: {quantity: returned value};
+    limits: {quantity: value -> pair limit}; finest: {(start, quantity): the start's value on its finest grid}.
+    -> {(start, cells): (name, largest distance from the returned value in %)}."""
+    def off(s, n):
+        return any(not abs(solves[s, n][q] - v) <= limits[q](v) for q, v in values.items())
+
+    def distance(s, n, q):
+        return abs(solves[s, n][q] / finest[s, q] - 1)
+
+    def twins_differ(s, n):
+        return any((t, m) != (s, n) and m == n and any(
+            abs(solves[t, m][q] - solves[s, n][q]) > limits[q](values[q]) / 10 for q in values) for t, m in solves)
+
+    def ratios(s, n):
+        """distance over that on twice the cells, per quantity; None where there is no finer solve. A quantity already
+        within 1e-10 on both has nothing to fall and is left out."""
+        if (s, 2 * n) not in solves:
+            return None
+        out = []
+        for q in values:
+            a, b = distance(s, n, q), distance(s, 2 * n, q)
+            if max(a, b) > 1e-10:
+                out.append(a / b if b > 0 else np.inf)
+        return out
+
+    names = {}
+
+    def name(s, n):
+        if (s, n) not in names:
+            r = ratios(s, n)
+            meets = (r is not None and all(2 <= x <= 8 for x in r)
+                     and (not off(s, 2 * n) or name(s, 2 * n) == ORDINARY))
+            if meets and not twins_differ(s, n):
+                names[s, n] = ORDINARY
+            elif not meets and (twins_differ(s, n) or (r is not None and any(x > 8 for x in r))):
+                names[s, n] = FALSE
+            else:
+                names[s, n] = UNCLASSIFIED
+        return names[s, n]
+
+    return {(s, n): (name(s, n), 100 * max(abs(solves[s, n][q] / v - 1) for q, v in values.items()))
+            for s, n in sorted(solves) if off(s, n)}
+
+
+ORDINARY, FALSE, UNCLASSIFIED = "ordinary grid error", "false coarse-grid state", "not classified"

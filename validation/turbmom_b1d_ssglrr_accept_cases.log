@@ -1,5 +1,7 @@
-pipe stand-in     lambda       outcome: value                                  value 0.020817  right value 0.02081  PASS
-annulus stand-in  Cf_inner     outcome: value                                  value 0.0090575  right value 0.00906  PASS
-near-zero wall    Retau_fixed  outcome: value                                  value 109.06  right value 109.05  PASS
-plan constants    Ub_plus      outcome: value                                  value 20.692  right value 20.69  PASS
-passed 4 of 4
+pipe stand-in     lambda       outcome: value                                  value 0.020817  right value 0.02081  PASS  | met by the procedure: no
+annulus stand-in  Cf_inner     outcome: value                                  value 0.0090575  right value 0.00906  PASS  | met by the procedure: start 1 on 100 cells 0.00547, start 2 on 100 cells 0.008551
+near-zero wall    Retau_fixed  outcome: value                                  value 109.06  right value 109.05  PASS  | met by the procedure: start 1 on 100 cells 95.34, start 2 on 100 cells 95.12
+near-zero wall    Retau_moving outcome: value                                  value 16.629  right value 16.63  PASS  | met by the procedure: start 1 on 100 cells 50.27, start 2 on 100 cells 50.67
+plan constants    Ub_plus      outcome: value                                  value 20.692  right value 20.69  PASS  | met by the procedure: no
+plan constants, first start solved directly on 200 cells (not the procedure): converged True, U_b+ 55.6351, tests of a single solve: passed
+passed 5 of 5

@@ -38,9 +38,13 @@ def plan_constants(m, kappa=0.41, sigma=0.5, c=0.305):
         m.COEF.update(keep)
 
 
-def record(base, flow, case, key):
+def record(base, flow, case, key, seen):
     runs = [base.start_run(flow, case, factor, {key: LIMIT}) for factor in (1, 10)]
-    out = dict(solves=dict(main=dict(starts=[r[0][key] for r in runs])))
+    out = dict(solves=dict(main=dict(starts=[r[0][key] for r in runs])),
+               newton_correction=dict(main=max(r[2][key] for r in runs)))
+    for start, r in enumerate(runs, 1):
+        finer = r[1].get(key, {})
+        seen.extend((start, n, v) for n, v in zip(finer.get("grids", []), finer.get("values", [])) if v is not None)
     if all(key in r[1] for r in runs):
         out["finer_grids"] = dict(main=[r[1][key] for r in runs])
     return out
@@ -51,49 +55,56 @@ def stand_in(rows, flow):
     return [(c, g) for c, g in T.cases(rows) if c["flow"] == flow][0][0]
 
 
+def met(seen, right):
+    """was the false state met on this class: a converged grid solve of the procedure more than 2 % from right (the stored false states are 5 % to 230 % off; ordinary grid error
+    here is below 1 %)."""
+    hit = ["start %d on %d cells %.4g" % (s, n, v) for s, n, v in seen if abs(v / right - 1) > 2e-2]
+    return "met by the procedure: " + (", ".join(hit) if hit else "no")
+
+
 def main():
     np.seterr(all="ignore")
     A = R.load(ROOT, "b1d_ssglrr_accept")
+    C = __import__("turbmom_b1d_ssglrr_accept_common")
     m = R.load(ROOT, "b1d_ssglrr")
     mine = R.load(ROOT, "b1d_ssglrr_rows")
     other = R.load(ROOT, "b1d_ssglrr_other")
     walls = R.load(ROOT, "b1d_ssglrr_walls")
+    guard = C.guard("stored cases")
     pipe = stand_in(T.trial_rows(), "pipe")
     annulus = stand_in(O.trial_rows(), "annulus")
-    m.check_not_a_row("couette_poiseuille", Uw_delta_over_nu=2200, minus_dP_dx_delta_over_rhoUw2=0.0012)
     ut = [109.05 / 2200, 16.63 / 2200]
     zero = dict(flow="cp_kkh", Re_w=2200, P=0.0012, utau=ut, utau_walls=ut)
-    plain = __import__("contextlib").nullcontext(mine)
+    plain = contextlib.nullcontext(mine)
     cases = (("pipe stand-in", "pipe", pipe, "lambda", 0.02081, plain),
-             ("annulus stand-in", "annulus", annulus, "Cf_inner", 0.00906, other.installed()),
-             ("near-zero wall", "cp_kkh", zero, "Retau_fixed", 109.05, walls.installed()))
+             ("annulus stand-in", "annulus_axial", annulus, "Cf_inner", 0.00906, other.installed()),
+             ("near-zero wall", "cp_kkh", zero, "Retau_fixed", 109.05, walls.installed()),
+             ("near-zero wall", "cp_kkh", zero, "Retau_moving", 16.63, walls.installed()),
+             ("plan constants", "channel", dict(flow="channel", Re_tau=1400, utau=1.0), "Ub_plus", 20.69,
+              contextlib.nullcontext(mine)))
     passed = 0
     for name, flow, case, key, right, context in cases:
-        with context as base, A.installed() as rejected:
-            got = A.judge_value(record(base, flow, case, key), LIMIT)
+        constants = plan_constants(m) if name == "plan constants" else contextlib.nullcontext()
+        seen = []
+        with constants, context as base, C.guarded(guard, case, (m.Solver,)), A.installed() as rejected:
+            got = A.judge_value(record(base, case["flow"], case, key, seen), LIMIT)
         value = got.get("value")
         ok = value is None or abs(value / right - 1) <= 5e-3
         passed += ok
-        print("%-17s %-12s outcome: %-38s %s  right value %g  %s" % (
+        print("%-17s %-12s outcome: %-38s %s  right value %g  %s  | %s" % (
             name, key, got["outcome"], "value %.5g" % value if value is not None else "-", right,
-            "PASS" if ok else "FAIL"), flush=True)
+            "PASS" if ok else "FAIL", met(seen, right) + ("; rejected by the tests of a single solve: " + ", ".join(
+                "%d cells" % n for _, _, n, _ in rejected) if rejected else "")), flush=True)
         print(name, "rejected solves:", rejected, file=sys.stderr, flush=True)
-    # the plan's case: the row procedure starts on 100 cells; the false state is what a solve started on 200 reaches
-    m.check_not_a_row("channel", Re_tau=1400)
-    with plan_constants(m):
-        with A.installed() as rejected:
-            got = A.judge_value(record(mine, "channel", dict(flow="channel", Re_tau=1400, utau=1.0), "Ub_plus"), LIMIT)
+    # the direct 200-cell start, which is not the procedure: what the grid path keeps out
+    case = dict(flow="channel", Re_tau=1400, utau=1.0)
+    with plan_constants(m), C.guarded(guard, case, (m.Solver,)):
         sol, q, converged = mine.solve_on(m.channel(1400), 200, 1)
-        print("plan constants, started directly on 200 cells (not the procedure): converged %s U_b+ %.6g, single-solve "
-              "tests: %s" % (converged, sol.bulk(q, 0), A.fault(sol, q) if converged else "-"), file=sys.stderr, flush=True)
-    value = got.get("value")
-    ok = value is None or abs(value / 20.69 - 1) <= 5e-3
-    passed += ok
-    print("%-17s %-12s outcome: %-38s %s  right value %g  %s" % (
-        "plan constants", "Ub_plus", got["outcome"], "value %.5g" % value if value is not None else "-", 20.69,
-        "PASS" if ok else "FAIL"), flush=True)
-    print("plan constants rejected solves:", rejected, file=sys.stderr, flush=True)
-    print("passed %d of %d" % (passed, len(cases) + 1))
+        print("plan constants, first start solved directly on 200 cells (not the procedure): converged %s, U_b+ %.6g, "
+              "tests of a single solve: %s" % (converged, sol.bulk(q, 0),
+                                               (A.fault(sol, q) or "passed") if converged else "-"), flush=True)
+    guard.close()
+    print("passed %d of %d" % (passed, len(cases)))
 
 
 if __name__ == "__main__":

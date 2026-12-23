@@ -1,96 +1,68 @@
-six flows: trial0.channel.Ub_plus                       Ub_plus          value                                  18.638  from 100-200 and 100-200
-six flows: trial1.pipe.lambda                           lambda           value                                  0.020817  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.1 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.1 % off
-six flows: trial2.couette.Cf                            Cf               value                                  0.0042538  from 100-200 and 100-200
-six flows: trial3.rotating_channel.Retau_unstable       Retau_unstable   value                                  399.08  from 100-200 and 100-200
-six flows: trial3.rotating_channel.Retau_unstable       Retau_stable     value                                  305.98  from 100-200 and 100-200
-six flows: trial4.rotating_pipe.lambda                  lambda           value                                  0.013161  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.1 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.1 % off
-six flows: trial5.curved_channel.Cf_convex              Cf_convex        value                                  0.003681  from 400-800 and 400-800
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.6 % off
-    converged, false coarse-grid state, not an accepted value: start 1 on 200 cells, 0.1 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.6 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 200 cells, 0.1 % off
-six flows: trial5.curved_channel.Cf_convex              Cf_concave       value                                  0.0064265  from 400-800 and 400-800
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.6 % off
-    converged, false coarse-grid state, not an accepted value: start 1 on 200 cells, 0.2 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.6 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 200 cells, 0.2 % off
-other flows: trial0.annulus_axial.Cf_inner              Cf_inner         value                                  0.0090575  from 400-800 and 400-800
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 40.9 % off
-    converged, false coarse-grid state, not an accepted value: start 1 on 200 cells, 26.5 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 5.6 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 200 cells, 0.1 % off
-other flows: trial0.annulus_axial.Cf_inner              Cf_outer         value                                  0.0074645  from 400-800 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 52.4 % off
-    converged, false coarse-grid state, not an accepted value: start 1 on 200 cells, 1.5 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 36.2 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 200 cells, 0.1 % off
-other flows: trial1.open_channel.Ub_plus                Ub_plus          value                                  20.509  from 100-200 and 100-200
-other flows: trial2.cp.Retau_fixed                      Retau_fixed      value                                  144.46  from 100-200 and 100-200
-other flows: trial2.cp.Retau_fixed                      Retau_moving     value                                  57.732  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.2 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.2 % off
-other flows: trial3.cp.Retau_fixed                      Retau_fixed      value                                  181.24  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.2 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.2 % off
-other flows: trial3.cp.Retau_fixed                      Retau_moving     value                                  81.089  from 100-200 and 100-200
-other flows: trial4.cp.Retau_fpg                        Retau_fpg        value                                  680  from 100-200 and 100-200
-other flows: trial5.cp.Retau_top                        Retau_top        value                                  368.69  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.2 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.2 % off
-other flows: trial6.injection.Cf_blown                  Cf_blown         value                                  0.0064445  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.4 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.4 % off
-other flows: trial6.injection.Cf_blown                  Cf_suction       value                                  0.01144  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.4 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.4 % off
-own-wall starts: trial3.rotating_channel.Retau_unstable Retau_unstable   value                                  399.08  from 100-200 and 100-200
-own-wall starts: trial3.rotating_channel.Retau_unstable Retau_stable     value                                  305.98  from 100-200 and 100-200
-own-wall starts: trial5.curved_channel.Cf_convex        Cf_convex        value                                  0.003681  from 400-800 and 400-800
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.6 % off
-    converged, false coarse-grid state, not an accepted value: start 1 on 200 cells, 0.1 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.6 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 200 cells, 0.1 % off
-own-wall starts: trial5.curved_channel.Cf_convex        Cf_concave       value                                  0.0064265  from 400-800 and 400-800
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.6 % off
-    converged, false coarse-grid state, not an accepted value: start 1 on 200 cells, 0.2 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.6 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 200 cells, 0.2 % off
-own-wall starts: trial0.annulus_axial.Cf_inner          Cf_inner         value                                  0.0090575  from 400-800 and 400-800
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 41.0 % off
-    converged, false coarse-grid state, not an accepted value: start 1 on 200 cells, 0.1 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 5.6 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 200 cells, 0.1 % off
-own-wall starts: trial0.annulus_axial.Cf_inner          Cf_outer         value                                  0.0074662  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 55.2 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 36.2 % off
-own-wall starts: trial2.cp.Retau_fixed                  Retau_fixed      value                                  144.46  from 100-200 and 100-200
-own-wall starts: trial2.cp.Retau_fixed                  Retau_moving     value                                  57.732  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.2 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.2 % off
-own-wall starts: trial3.cp.Retau_fixed                  Retau_fixed      value                                  181.24  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.2 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.2 % off
-own-wall starts: trial3.cp.Retau_fixed                  Retau_moving     value                                  81.089  from 100-200 and 100-200
-own-wall starts: trial6.injection.Cf_blown              Cf_blown         value                                  0.0064445  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.4 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.4 % off
-own-wall starts: trial6.injection.Cf_blown              Cf_suction       value                                  0.01144  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.4 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.4 % off
-graded grid: trial3.cp.Retau_fixed                      Retau_fixed      value                                  181.24  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.1 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.1 % off
-graded grid: trial3.cp.Retau_fixed                      Retau_moving     value                                  81.064  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.1 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.1 % off
-graded grid: trial4.cp.Retau_fpg                        Retau_fpg        value                                  679.93  from 200-400 and 100-200
-sink and supersonic: trial0.compressible_channel.Cf     Cf               value                                  0.008732  from 100-200 and 100-200
-sink and supersonic: trial1.compressible_pipe.Cf        Cf               value                                  0.011144  from 100-200 and 100-200
-sink and supersonic: trial2.sink.Re_theta               Re_theta         value                                  593.67  from 200-400 and 200-400
-    converged, false coarse-grid state, not an accepted value: start 1 on 100 cells, 0.2 % off
-    converged, false coarse-grid state, not an accepted value: start 2 on 100 cells, 0.2 % off
-sink and supersonic: trial2.sink.Re_theta               H                value                                  1.4281  from 100-200 and 100-200
+six flows: trial0.channel.Ub_plus                       Ub_plus          value                                  18.638 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 18.6411 18.6411
+six flows: trial1.pipe.lambda                           lambda           value                                  0.0208167 | from 200-400 and 200-400 | pair limit 1.00e-03 | on 3200 cells 0.0208147 0.0208147
+    trial1.pipe.lambda: converged, not the accepted value: start 1 on 100 cells, 0.14 % off: ordinary grid error
+    trial1.pipe.lambda: converged, not the accepted value: start 2 on 100 cells, 0.14 % off: ordinary grid error
+six flows: trial2.couette.Cf                            Cf               value                                  0.0042538 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 0.00425269 0.00425269
+six flows: trial3.rotating_channel.Retau_unstable       Retau_unstable   value                                  399.076 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 399.003 399.003
+six flows: trial3.rotating_channel.Retau_unstable       Retau_stable     value                                  305.984 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 305.97 305.97
+six flows: trial4.rotating_pipe.lambda                  lambda           value                                  0.0131611 | from 200-400 and 200-400 | pair limit 1.00e-03 | on 3200 cells 0.01316 0.01316
+    trial4.rotating_pipe.lambda: converged, not the accepted value: start 1 on 100 cells, 0.13 % off: ordinary grid error
+    trial4.rotating_pipe.lambda: converged, not the accepted value: start 2 on 100 cells, 0.13 % off: ordinary grid error
+six flows: trial5.curved_channel.Cf_convex              Cf_convex        value                                  0.00368096 | from 400-800 and 400-800 | pair limit 1.00e-03 | on 3200 cells 0.00368062 0.00368062
+six flows: trial5.curved_channel.Cf_convex              Cf_concave       value                                  0.0064265 | from 400-800 and 400-800 | pair limit 1.00e-03 | on 3200 cells 0.00642582 0.00642582
+    trial5.curved_channel.Cf_convex: converged, not the accepted value: start 1 on 100 cells, 0.63 % off: ordinary grid error
+    trial5.curved_channel.Cf_convex: converged, not the accepted value: start 1 on 200 cells, 0.17 % off: ordinary grid error
+    trial5.curved_channel.Cf_convex: converged, not the accepted value: start 2 on 100 cells, 0.63 % off: ordinary grid error
+    trial5.curved_channel.Cf_convex: converged, not the accepted value: start 2 on 200 cells, 0.17 % off: ordinary grid error
+other flows: trial0.annulus_axial.Cf_inner              Cf_inner         value                                  0.00905747 | from 400-800 and 400-800 | pair limit 1.00e-03 | on 3200 cells 0.00905667 0.00905667
+other flows: trial0.annulus_axial.Cf_inner              Cf_outer         value                                  0.0074645 | from 400-800 and 200-400 | pair limit 1.00e-03 | on 3200 cells 0.00746397 0.00746397
+    trial0.annulus_axial.Cf_inner: converged, not the accepted value: start 1 on 100 cells, 52.39 % off: false coarse-grid state
+    trial0.annulus_axial.Cf_inner: converged, not the accepted value: start 1 on 200 cells, 26.49 % off: false coarse-grid state
+    trial0.annulus_axial.Cf_inner: converged, not the accepted value: start 2 on 100 cells, 36.17 % off: false coarse-grid state
+    trial0.annulus_axial.Cf_inner: converged, not the accepted value: start 2 on 200 cells, 0.14 % off: not classified
+other flows: trial1.open_channel.Ub_plus                Ub_plus          value                                  20.5094 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 20.5132 20.5132
+other flows: trial2.cp.Retau_fixed                      Retau_fixed      value                                  144.465 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 144.45 144.45
+other flows: trial2.cp.Retau_fixed                      Retau_moving     value                                  57.7321 | from 200-400 and 200-400 | pair limit 1.00e-03 | on 3200 cells 57.7414 57.7414
+    trial2.cp.Retau_fixed: converged, not the accepted value: start 1 on 100 cells, 0.17 % off: ordinary grid error
+    trial2.cp.Retau_fixed: converged, not the accepted value: start 2 on 100 cells, 0.17 % off: ordinary grid error
+other flows: trial3.cp.Retau_fixed                      Retau_fixed      value                                  181.241 | from 200-400 and 200-400 | pair limit 1.00e-03 | on 3200 cells 181.212 181.212
+other flows: trial3.cp.Retau_fixed                      Retau_moving     value                                  81.0887 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 81.0538 81.0538
+    trial3.cp.Retau_fixed: converged, not the accepted value: start 1 on 100 cells, 0.17 % off: ordinary grid error
+    trial3.cp.Retau_fixed: converged, not the accepted value: start 2 on 100 cells, 0.17 % off: ordinary grid error
+other flows: trial4.cp.Retau_fpg                        Retau_fpg        value                                  679.997 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 679.907 679.907
+other flows: trial5.cp.Retau_top                        Retau_top        value                                  368.689 | from 200-400 and 200-400 | pair limit 1.00e-03 | on 3200 cells 368.637 368.637
+    trial5.cp.Retau_top: converged, not the accepted value: start 1 on 100 cells, 0.17 % off: ordinary grid error
+    trial5.cp.Retau_top: converged, not the accepted value: start 2 on 100 cells, 0.17 % off: ordinary grid error
+own-wall starts: trial3.rotating_channel.Retau_unstable Retau_unstable   value                                  399.076 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 399.003 399.003
+own-wall starts: trial3.rotating_channel.Retau_unstable Retau_stable     value                                  305.984 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 305.97 305.97
+own-wall starts: trial5.curved_channel.Cf_convex        Cf_convex        value                                  0.00368096 | from 400-800 and 400-800 | pair limit 1.00e-03 | on 3200 cells 0.00368062 0.00368062
+own-wall starts: trial5.curved_channel.Cf_convex        Cf_concave       value                                  0.0064265 | from 400-800 and 400-800 | pair limit 1.00e-03 | on 3200 cells 0.00642582 0.00642582
+    trial5.curved_channel.Cf_convex: converged, not the accepted value: start 1 on 100 cells, 0.63 % off: ordinary grid error
+    trial5.curved_channel.Cf_convex: converged, not the accepted value: start 1 on 200 cells, 0.17 % off: ordinary grid error
+    trial5.curved_channel.Cf_convex: converged, not the accepted value: start 2 on 100 cells, 0.63 % off: ordinary grid error
+    trial5.curved_channel.Cf_convex: converged, not the accepted value: start 2 on 200 cells, 0.17 % off: ordinary grid error
+own-wall starts: trial0.annulus_axial.Cf_inner          Cf_inner         value                                  0.00905747 | from 400-800 and 400-800 | pair limit 1.00e-03 | on 3200 cells 0.00905667 0.00905667
+own-wall starts: trial0.annulus_axial.Cf_inner          Cf_outer         value                                  0.00746619 | from 200-400 and 200-400 | pair limit 1.00e-03 | on 3200 cells 0.00746397 0.00746397
+    trial0.annulus_axial.Cf_inner: converged, not the accepted value: start 1 on 100 cells, 55.20 % off: false coarse-grid state
+    trial0.annulus_axial.Cf_inner: converged, not the accepted value: start 1 on 200 cells, 0.14 % off: ordinary grid error
+    trial0.annulus_axial.Cf_inner: converged, not the accepted value: start 2 on 100 cells, 36.19 % off: false coarse-grid state
+    trial0.annulus_axial.Cf_inner: converged, not the accepted value: start 2 on 200 cells, 0.14 % off: ordinary grid error
+own-wall starts: trial2.cp.Retau_fixed                  Retau_fixed      value                                  144.465 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 144.45 144.45
+own-wall starts: trial2.cp.Retau_fixed                  Retau_moving     value                                  57.7321 | from 200-400 and 200-400 | pair limit 1.00e-03 | on 3200 cells 57.7414 57.7414
+    trial2.cp.Retau_fixed: converged, not the accepted value: start 1 on 100 cells, 0.17 % off: ordinary grid error
+    trial2.cp.Retau_fixed: converged, not the accepted value: start 2 on 100 cells, 0.17 % off: ordinary grid error
+own-wall starts: trial3.cp.Retau_fixed                  Retau_fixed      value                                  181.241 | from 200-400 and 200-400 | pair limit 1.00e-03 | on 3200 cells 181.212 181.212
+own-wall starts: trial3.cp.Retau_fixed                  Retau_moving     value                                  81.0887 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 81.0538 81.0538
+    trial3.cp.Retau_fixed: converged, not the accepted value: start 1 on 100 cells, 0.17 % off: ordinary grid error
+    trial3.cp.Retau_fixed: converged, not the accepted value: start 2 on 100 cells, 0.17 % off: ordinary grid error
+graded grid: trial3.cp.Retau_fixed                      Retau_fixed      value                                  181.239 | from 200-400 and 200-400 | pair limit 1.00e-03 | on 3200 cells 181.212 181.212
+graded grid: trial3.cp.Retau_fixed                      Retau_moving     value                                  81.0637 | from 200-400 and 200-400 | pair limit 1.00e-03 | on 3200 cells 81.0538 81.0538
+    trial3.cp.Retau_fixed: converged, not the accepted value: start 1 on 100 cells, 0.15 % off: ordinary grid error
+    trial3.cp.Retau_fixed: converged, not the accepted value: start 2 on 100 cells, 0.15 % off: ordinary grid error
+graded grid: trial4.cp.Retau_fpg                        Retau_fpg        value                                  679.929 | from 200-400 and 100-200 | pair limit 1.00e-03 | on 3200 cells 679.907 679.907
+sink and supersonic: trial0.compressible_channel.Cf     Cf               value                                  0.00873199 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 0.00873126 0.00873126
+sink and supersonic: trial1.compressible_pipe.Cf        Cf               value                                  0.0111436 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 0.0111435 0.0111435
+sink and supersonic: trial2.sink.Re_theta               Re_theta         value                                  593.665 | from 200-400 and 200-400 | pair limit 1.00e-03 | on 3200 cells 593.601 593.601
+sink and supersonic: trial2.sink.Re_theta               H                value                                  1.42814 | from 100-200 and 100-200 | pair limit 1.00e-03 | on 3200 cells 1.42822 1.42822
+    trial2.sink.Re_theta: converged, not the accepted value: start 1 on 100 cells, 0.17 % off: ordinary grid error
+    trial2.sink.Re_theta: converged, not the accepted value: start 2 on 100 cells, 0.17 % off: ordinary grid error
