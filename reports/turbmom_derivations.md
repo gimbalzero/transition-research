@@ -16994,13 +16994,17 @@ The transitional rows' k_s uncertainty is in `turbmom_ops/b1d/ks_uncertainty.md`
 ### 10. After the test
 Not tested.
 
-## D91 (2026-12-23). A fully rough wall for a stress law on the ω frame. Status: OPEN, for the judge (DERIVATION); nothing solved
+## D91 (2026-12-23). A fully rough wall for a stress law on the ω frame. Status: PARKED, not judged (coordinator, 2026-12-23); nothing solved
 
-Branch `claude/v2-rough-frame`. It carries the form of D90 revision 2 (branch `claude/v2-rough-walls`; judged only as revision 1, SOUND WITH LIMITS) from version 1's length to a law
+Branch `claude/v2-rough-frame`. **Parked** because it adds no predicted row (13 calibration rows at most, six of which can't run). It is to be judged with the version
+that uses it, once that version's pressure law stands. It carries the form of D90 revision 2 (branch `claude/v2-rough-walls`) from version 1's length to a law
 with equations for the stresses and ω. The law is version 2's as planned (`turbmom_ops/b1d/version2_fit_plan.md`); its constants aren't set yet. Checks: `validation/turbmom_v2_rough_frame.py` (`.log`).
 
-**May claim:** given k_s, a zero plane and a wall of the row class `rough_wall`, a defined form with one imported constant, no fitted one, in which the shift of velocity is the same at every height of a
-constant-stress layer. **May not claim:** R4, R9 or R10 met; predicted drag; any roughness row as a prediction (all 13 are calibration, SPEC section 9); a form for the six transitional rows; novelty; that the
+*Corrected 2026-12-23.* This entry first said that revision 2 wasn't judged. **It is: SOUND WITH LIMITS** (second half of `turbmom_ops/judge/D90r1_derivation.md`). Its limits hold here too and are now in the text: the zero plane as an assumption of its own (A139), the height from which the k_s law is met, and what
+recovering the input is worth.
+
+**May claim:** given k_s, a wall of the row class `rough_wall`, and a zero plane that is both the plane of τ_w and the origin of the log law, a defined form with one imported constant and no fitted one, in which the shift of velocity is the same at every height of a
+constant-stress layer. **May not claim:** R4, R9 or R10 met; predicted drag; any roughness row as a prediction (all 13 are calibration, SPEC section 9); a form for the six transitional rows; novelty; that the definition of k_s alone requires this form, or refutes revision 1; support from C36 or from the input coming back; that the
 turbulence given at the wall is that of a real rough surface.
 
 ### 1. Question and literature
@@ -17008,8 +17012,8 @@ In version 1 it is enough to say where U = 0, because the length is a function o
 
 - **Nearest earlier work: Aupoix,** roughness corrections for the k-ω SST model (ETMM10; read in part, section 3), after Aupoix & Spalart 2003 for S-A. He gives the rough wall the model's own smooth solution "at a distance from the
   wall where the velocity is equal to the desired velocity shift", so that "the whole solution is just shifted". **The construction of the wall values here is his.**
-- *Two differences.* He moves the origin: U_r(y) = U₀(y + δ) − U₀(δ). That needs a law without the wall distance in it, and its log law starts at −δ (D90 revision 1 has the same fault). Here the origin stays at the zero plane
-  and the layer below δ is cut away. And he then fits formulas for k and ω; here the smooth solution is used as computed.
+- *Two differences.* He moves the origin: U_r(y) = U₀(y + δ) − U₀(δ). That needs a law without the wall distance in it, and puts the log law's origin at −δ, as D90 revision 1 does. Here the origin stays at the zero plane
+  and the layer below δ is cut away. *In a constant-stress layer the two are the same solution with the zero plane moved by δ* (judge, for D90): the choice between them is a choice of plane (A139), not a consequence of k_s. And he then fits formulas for k and ω; here the smooth solution is used as computed.
 - Wilcox's rough ω, Hellsten & Laine and Knopp et al. (through Aupoix) impose fitted functions of k_s⁺. For a Reynolds-stress model no published rough-wall condition was found (`baseline_rsm.md` section 6).
 
 ### 2. Governing equations
@@ -17017,11 +17021,12 @@ Mean momentum, averaged along the wall, above the elements; the law's equations 
 Smooth layer of the law: Φ₀(y⁺) = (U₀⁺, R₀⁺, ω₀⁺), its solution at constant stress on a smooth wall. B₀ = lim (U₀⁺ − ln(y⁺)/κ).
 
 ### 3. Exact consequences
-- **E91.1** (D90 revision 2, E90s.1) Fully rough, by the definition of k_s and with one κ: ΔU⁺ = ln(k_s⁺)/κ + B₀ − B_s at every height of the log layer, y from the zero plane.
+- **E91.1** (D90 revision 2, E90s.1) Fully rough, by the definition of k_s, with one κ **and with the zero plane as the log law's origin (A139)**: ΔU⁺ = ln(k_s⁺)/κ + B₀ − B_s at every height of the log layer, y from the zero plane.
 - **E91.2, cut.** Take any solution of the law on y ≥ 0. Its restriction to y ≥ δ, less the constant U(δ), solves the same equations on y ≥ δ, with the wall at rest and with R_ij(δ), ω(δ) as wall values, provided distances are
   still counted from the zero plane. *Proof:* the equations are local, and only differences of U enter them. It holds with the wall distance in the law, for any stress distribution and in a pipe. (In a frame that rotates, U(δ) also enters the Coriolis force; there it is
   exact in plane flow, where that force is balanced by the pressure, and not claimed elsewhere.)
-- **E91.3** So at constant stress, with δ⁺ from U₀⁺(δ⁺) = ΔU⁺ and wall values Φ₀(δ⁺), U_r⁺ = U₀⁺(y⁺) − ΔU⁺ for all y > δ is a solution. The input comes back at every height, not only far out.
+- **E91.3** So at constant stress, with δ⁺ from U₀⁺(δ⁺) = ΔU⁺ and wall values Φ₀(δ⁺), U_r⁺ = U₀⁺(y⁺) − ΔU⁺ for all y > δ is a solution. The shift comes back at every height, **by construction: that is no evidence for the form.** The k_s law itself is met only where the smooth layer has reached its own log law.
+  For version 1 that was from about y = k_s upward (judge: −2.6 at y = δ, −0.4 at 3δ, +0.02 at k_s, for k_s⁺ 100); for this law it isn't worked out.
 - **E91.4, force.** At y = δ the total stress is ν dU/dy − uv, and uv isn't zero there. The turbulence carries part of the load into the cut layer; the elements take it. In a channel τ(δ) + G δ = τ_w, as in D90s.4. **A code that takes the wall stress
   from ν dU/dy alone is wrong.**
 - **E91.5, fully rough limit.** For δ⁺ → ∞ the wall values are the log layer's: R_ij = its constants times u_τ², ω = u_τ/(C_μ k₀⁺ κ δ), δ = k_s e^(−κB_s). ν has dropped out. With the published near-wall set: δ = k_s/35.4, uu, vv, ww = 2.97, 1.43, 2.15.
@@ -17033,11 +17038,14 @@ Smooth layer of the law: Φ₀(y⁺) = (U₀⁺, R₀⁺, ω₀⁺), its solutio
 | A134 | away from the elements the law is unchanged | large k_s/h; ridges |
 | Aκ | one κ on smooth and rough walls | tall ribs (Meyer 1979) |
 | A135′ | the elements hold the fluid at the wall's speed up to δ, and not above | among the elements |
+| **A139** (used in D90 revision 2, not listed there; judge's finding 1) | the zero plane the case supplies is both the plane where the stress is τ_w and the origin of the log law | where the plane is fixed by another convention (mean height, crest, a fit) |
 | **A137, new** | at y = δ the stresses and ω are those of the *smooth* constant-stress layer at the same height and u_τ | near the elements, which make their own turbulence: a real rough wall has weaker streaks and more nearly equal stresses |
 | A138 | the solution of section 3 is the one the solver finds | if the wall values allow a second one; both starts of SPEC show it |
 | B_s = 8.5 | **imported,** one value (SPEC section 9, first exception) | see below |
 
 - **A137 is chosen because it is the one that adds nothing.** With other wall values an adjustment layer forms above δ and the shift isn't the input; to repair that, a number would have to be fitted. That it is the *only* choice without such a layer isn't proved.
+- **The zero plane matters as much as the whole choice of form.** A plane wrong by e shifts U by e/(κy). For version 1 an error of 0.1 k_s did about as much as the change from revision 1 to 2 (0.10 against 0.12 at Re_τ 600, k_s⁺ 57; judge). Data can't choose between forms unless the plane is known better.
+- *Close to a rival:* above δ the constant-stress profile is the smooth one less a constant, as in the "slip" form of screen S-ROUGH-A.
 - **No constant is added.** Every number in Φ₀ is the law's own.
 - **B_s = 8.5 belongs to κ = 0.40** (Nikuradse's 5.75 log₁₀ is κ = 0.4004). For version 1, κ = 0.401, this didn't matter. Version 2's κ comes out of a fit between 0.36 and 0.44. A k_s found with 0.40 and used with another κ misses the velocity by
   (1/κ − 1/0.40) ln(y/k_s):
@@ -17111,12 +17119,12 @@ results of KfK 2885; scores files; injection/suction data. T-ID's result isn't k
 - The transition: no form; six rows "cannot run".
 - "Fully rough" by declaration only: a validity window, as in D90. The form still uses the viscous smooth layer whenever δ⁺ is small. By the formula, k_s⁺ below about 4 would give no roughness.
 - B₀ is reached slowly (ln(y)/y, `v2_inner_length.md`). Two codes must take it the same way: κ from the constants, B₀ by extrapolation with that tail.
-- A137 and B_s with κ ≠ 0.40, above.
-- Whether 13 calibration rows with a form weakly tied to physics are worth joining: the coordinator's decision. The form changes nothing on other rows.
+- A137, A139 and B_s with κ ≠ 0.40, above. Which plane each row's source uses isn't checked.
+- Whether 13 calibration rows with a form weakly tied to physics are worth joining: decided for now: parked. The form changes nothing on other rows.
 
 ### 9. Check scripts
 - `validation/turbmom_v2_rough_frame.py` (`.log`): E91.5, the table of section 4, D91.5. Algebra only.
-- `turbmom_ops/b1d/screens/rough_frame_check.py`: five checks for two codes, **written, not run,** closed without a GO line in the judge's report. C1 cuts a smooth solution at δ and asks for it back (E91.2, exact for any flow). C2 is manufactured with stresses and ω not zero on the wall.
+- `turbmom_ops/b1d/screens/rough_frame_check.py`: five checks for two codes, **written, not run** (its solving part is untested code), closed without a GO line in the judge's report. C1 cuts a smooth solution at δ and asks for it back (E91.2, exact for any flow). C2 is manufactured with stresses and ω not zero on the wall.
   C3 asks Couette flow for the input shift at three heights. C4 compares two codes; the second needs the option written from section 5 by another session. C5 is δ = 0. No planned solve is within 2% of a row (nearest 25%).
 - The option isn't in `src/`. The check builds it as a subclass; no solver file is touched.
 
