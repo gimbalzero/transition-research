@@ -164,6 +164,19 @@ Two cautions. The agreement is weak evidence: an even shortening of that size as
 
 **Outcome of the examination** ([verdicts and reading](../ideas/wall_layer_exam/verdicts.md)): both forms are dead as written, because they have no value at zero wall stress; the ideas are parked. The control passed every line although we know that it fails in friction, so the lines were too weak to recommend anything. **E4 still has no form.**
 
+**Outcome of round two** (Maya, 2026-12-23; two examiners, codes written apart, the same eight verdicts; `ideas/round_2/exam_result.md` on `claude/idea-round-1`, a5ff2c93). Six laws and two controls: **five of the six forms are dead, no core is dead, one law is not killed.**
+The survivor, "the deductible": each transfer of momentum has the size set by the stress where it formed, and loses a fixed amount to viscosity on the way.
+
+| Friction error, % | channel 109 | 150 | pipe 181 | channel 298 | 396 | 643 | pipe 361 | 550 | 1000 |
+|---|---|---|---|---|---|---|---|---|---|
+| version 1 | +8.3 | +2.9 | +4.6 | 0.0 | 0.0 | +0.4 | held | held | held |
+| the deductible | +0.5 | −1.5 | +2.2 | −2.2 | −1.8 | −0.8 | −0.5 | −0.4 | +0.6 |
+
+- **It is the first form here that mends the low end without spoiling the pipes. It isn't confirmed:** every condition where it holds had been looked at. Status: *not killed, not tested.*
+- *Speaks against it:* it is too low at 298 and 396, the only flows nobody had looked at, close to the limit; the shear on the flat plate rises by about 0.04 where the data show none (undecided); its floor and its pipe exponent were chosen after sight, and moving the floor by 1.5 either way kills it.
+- *Common to all six:* no pipe term derived from the core, and one underived length of 25 to 60 wall units.
+- **So E4 has one candidate form, no test version yet.** Next: prior art and a fresh judge (coordinator, Maya).
+
 **Against one mechanism for both** (Nadia's opinion, 3 to 1): the shape error stays in Couette flow and hardly changes from Re_τ 1000 to 5186, while the low-Reynolds-number response is absent in one and gone in the other. The inventors work from [the neutral brief](../ideas/brief_wall_layer.md) and don't know this.
 
 ## What would change my mind
