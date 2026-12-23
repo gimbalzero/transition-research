@@ -46,7 +46,8 @@ A missed limit is reported as missed; a limit is not changed after its run.
 
 Logs: `validation/turbmom_hst_dns_rdt.log`, `turbmom_hst_dns_checks.log`. **Check 5 (the published stationary run) is not run yet.**
 
-**Missed, first attempt at check 3** (not in a committed log): on 64^3, k_peak 4, energy 1.5 to t = 1, k_max eta was 1.06
+**Missed, first attempt at check 3** (not a valid trial, the check requiring k_max eta >= 1.5; replayed by
+`validation/turbmom_hst_dns_decay_first.py` and its log): on 64^3, k_peak 4, energy 1.5 to t = 1, k_max eta was 1.06
 (required 1.5) and abs(b) reached 0.042 (limit 0.02); the random initial field alone had 0.024, sampling of a few large
 modes (six seeds: 0.014 to 0.026). The limits are unchanged; the second setup has more energy-containing modes
 (k_peak 8) and is resolved.

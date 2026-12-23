@@ -1,0 +1,2 @@
+first setup of check 3 -- NOT A VALID TRIAL: the check requires k_max eta >= 1.5
+decaying isotropic turbulence, 64^3, t = 0 to 1, k 1.500 to 0.517, k_max eta >= 1.06: energy balance 4.0e-05 (limit 1e-3), largest abs(b) 0.0425 (limit 0.02), of which the initial field has 0.0243; budget residual / eps below 1e-10
