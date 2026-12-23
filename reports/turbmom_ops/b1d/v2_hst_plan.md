@@ -136,4 +136,4 @@ Any line not met: no production. Lines 8 to 11 then end the campaign as "not mea
 - Diagnosis only: SPEC's exception stays shut. Our own data, named so everywhere.
 - **Code check on Brethouwer's runs** (R = 0 and -1, series B) as the first gate allows: limits first, axes and sign mapped, no model compared, entered in the SEEN lists.
 - **PROVISIONAL until** a second, independently written code repeats A1 and E, split included, by one joint test, and `verification.md` says PASS.
-- **Seen before:** as in revision 1, plus the two gate reports and the code page. The stationary-shear CSVs and their log were not opened.
+- **Seen before:** as in revision 1, plus the two gate reports and the code page. The code session's earlier speed runs printed mean k and ε of short R = 0 spin-ups on coarse grids, which give b_12 there; I haven't seen those lines. I did see its page's range of Re_λ (31 to 36) beside k_max η for such runs, which gives b_12 roughly; I didn't work it out. Nothing of R = -1 was seen. The stationary-shear CSVs and their log were not opened.
