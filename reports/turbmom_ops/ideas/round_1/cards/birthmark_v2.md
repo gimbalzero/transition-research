@@ -61,7 +61,7 @@ How it reads. With w = 0 the last two terms are only the chain rule of **D b/Dt 
 
 Two codes: pipe, marching against a collocation boundary-value solver: the same five figures and U_c⁺ 31.33. Wake, finite volume against BDF method of lines: b = 1.4 gives a 0.735 in both; 9.8 gives 1.140 in both (K 3.64); 31.6 gives 1.425 in both. Halving grid and step moves a by < 0.001.
 
-Births from 0.02 to 12 were run to x/θ 10⁵: **no runaway, no collapse.** Quiet births settle at a ≈ 0.67 to 0.68 (S ≈ 0.14, K 0.3): the floor that shear itself makes. Above b ≈ 1 the wake keeps its birth. The initial k still counts if it disagrees with b (b = 4, k0 = 0.1 instead of 0.6: a 1.06, not 0.94).
+Births from 0.02 to 12 were run to x/θ 10⁵: **no runaway, no collapse.** Quiet births settle at a ≈ 0.67 to 0.68 (S ≈ 0.14, K 0.3): the floor that shear itself makes. Above b ≈ 1 the wake keeps its birth. The initial k still counts if it disagrees with b (b = 4, k0 = 0.1 instead of 1: a 1.06, not 0.95, at x/θ 10⁴).
 
 **Jets (spatial, model only): no settled rate.** Half-width growth, round: 0.061 at x 600, 0.071 at x 2000; plane 0.056 and 0.077 to 0.083, widths of the nozzle = 1, the same on two grids. r̄ is 0.78 to 0.93, so the nozzle is half-remembered for a very long way. Which is wider changes with distance. This is a real fault: jets are expected to settle. **Two walls of unequal stress:** zero stress at the velocity maximum.
 
@@ -94,7 +94,7 @@ Second, safer: with births matched to the two measured widths (b = 10.2 and 2.52
 
 ## Question 2: one C_μ for wake and core
 
-A point in the channel core lives on imports; its local P/ε is 0.03, but the layer as a whole pays its way (r̄ = 1). A point in the far wake lives on the past of the whole layer (r̄ ≈ 0.1). Local r cannot tell these apart, the section ratio can. So C_μ(r̄) gives 0.09 in the core and 0.23 to 0.26 in the far wake, from one curve. This takes the in-print use of the function (a layer average, Vera's fact 4) as the physics rather than a convenience. Costs: non-local (above); uv/k in the wake still wants checking against 0.244 (disk) and 0.321 (simulation), and the disk's K is high.
+A point in the channel core lives on imports; its local P/ε is 0.03, but the layer as a whole pays its way (r̄ = 1). A point in the far wake lives on the past of the whole layer (r̄ ≈ 0.1). Local r cannot tell these apart, the section ratio can. So C_μ(r̄) gives 0.09 in the core and 0.17 (noise birth) to 0.25 (disk birth) in the far wake, from one curve. This takes the in-print use of the function (a layer average, Vera's fact 4) as the physics rather than a convenience. Costs: non-local (above); uv/k in the wake still wants checking against 0.244 (disk) and 0.321 (simulation), and the disk's K is high.
 
 ## Question 3: the runaway. My first card was wrong
 
