@@ -149,7 +149,7 @@ All three count, even if one is dropped at once.
 - Reading 2 was partly seen, and I had its size wrong. Reading 1 was not.
 
 ---
-# Step 2 (not judged)
+# Step 2 (corrected to the audit)
 
 Algebra: [script](../../../validation/turbmom_v2_supply_forms.py), [log](../../../validation/turbmom_v2_supply_forms.log), parts F1 to F4.
 

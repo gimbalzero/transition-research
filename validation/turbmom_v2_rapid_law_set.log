@@ -1,0 +1,33 @@
+1. g1 and c_D from b11 - b22 = 0.369, b12 = -0.156 at P/eps = 1.617
+   Q* at the same rate: g1 6.36, c_D 5.47; b11 b22 b12 +0.225 -0.145 -0.156; check b33 -0.080, measured -0.055, off by -0.025 (limit 0.040)
+        its own D less 1/3 (11 22 12) -0.172 +0.018 -0.056; Q* -0.041 +0.003 -0.038
+   Q* at the same rate: g1 3.45, c_D 11.31; b11 b22 b12 +0.197 -0.173 -0.156; check b33 -0.024, measured -0.055, off by +0.031 (limit 0.040)
+        its own D less 1/3 (11 22 12) -0.071 +0.009 -0.063; Q* -0.005 -0.006 -0.026
+   Q* = 0: NO SOLUTION from six starts
+
+2. The same, source by source (Q* at the same rate)
+   Tavoularis & Corrsin     no solution
+   Tavoularis & Karnik A    g1 7.85, c_D 4.32, b33 -0.101 (measured -0.072); g1 2.99, c_D 15.72, b33 -0.005 (measured -0.072)
+   Tavoularis & Karnik G    g1 8.31, c_D 5.24, b33 -0.067 (measured -0.048); g1 4.41, c_D 11.62, b33 -0.011 (measured -0.048)
+   Rogers & Moin u          g1 2.97, c_D 13.07, b33 -0.011 (measured -0.047); g1 6.97, c_D 5.02, b33 -0.095 (measured -0.047)
+   Rogers & Moin w          no solution
+   Rogers & Moin x          g1 3.33, c_D 14.47, b33 -0.013 (measured -0.039); g1 7.77, c_D 5.24, b33 -0.089 (measured -0.039)
+   HOM24                    g1 7.92, c_D 5.04, b33 -0.099 (measured -0.041)
+
+3. Rapid part over S k (11-22, 33, 12) at R = 0, P/eps = 1, stresses +0.18 -0.13 -0.15 put in
+   law, Q* at the same rate  -0.133 +0.140 +0.204
+   SSG, linear part          -0.287 +0.152 +0.248
+   LRR                       -0.393 +0.174 +0.241
+   T-ID, slow runs           -0.309 +0.142 +0.276
+      uncertainty, form 1           0.028 0.068 0.068
+      uncertainty, Q* rate          nan nan nan
+      uncertainty, sources (5)      0.125 0.061 0.044
+      uncertainty, all, with 0.007  0.128 0.091 0.082
+   law less SSG, linear part   +0.155 -0.012 -0.044; over the uncertainty 1.2 0.1 0.5  does not differ
+   law less LRR                +0.260 -0.034 -0.037; over the uncertainty 2.0 0.4 0.5  DIFFERS
+   law less T-ID, slow runs    +0.176 -0.002 -0.072; over the uncertainty 1.4 0.0 0.9  does not differ
+   the law does NOT differ from all three sets: STOP
+
+4. For information (the rule above didn't foresee two solutions; it took the first found from fixed starts): each solution by itself
+   larger g1: g1 6.36, c_D 5.47: -0.133 +0.140 +0.204; spread over 5 sources 0.022 0.029 0.024; largest difference over the uncertainty: SSG, linear part 4.2, LRR 7.1, T-ID, slow runs 4.8
+   smaller g1: g1 3.45, c_D 11.31: -0.300 +0.201 +0.243; spread over 4 sources 0.012 0.001 0.000; largest difference over the uncertainty: SSG, linear part 0.7, LRR 3.0, T-ID, slow runs 0.9
