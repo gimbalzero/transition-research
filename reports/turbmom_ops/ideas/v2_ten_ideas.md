@@ -1,5 +1,7 @@
 # Ten foundations for version 2: a wide, cheap search
 
+> **Judge, 2026-12-23 ([report](../judge/v2_ten_ideas.md)): upheld with limits.** None of the ten survives in the form tested, and idea 7's kill is sound. **Not upheld:** the common reason ("a law with only one strength can't get rotation right"; a counterexample exists) and "stress transport is the cheapest way in". The filter of section 4 is a warning, not a killer: published LRR models fail it. "14 to 24 times weaker", and I11 or Results 21 and 26 as evidence against idea 7, may not be quoted. These were not blind tests.
+
 **Status:** finished 2026-12-23, paper only, not judged. No candidate solved on any flow, no row data read. The list in section 1 is unchanged since 0da8d176.
 Algebra: [ten_checks.py](v2_ten_scripts/ten_checks.py) / [.out](v2_ten_scripts/ten_checks.out), 3 seconds.
 
