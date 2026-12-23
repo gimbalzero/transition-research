@@ -1,7 +1,8 @@
 # Scored run: version 1 of our rule (principle-c1) on the free-shear rows
 
 Written before version 1 was solved on any free-shear row for a score. The judge's [gate](../judge/b1d_v1_free_gate.md) on 9e282d98 was "not testable as
-written"; this is the repaired page, not yet confirmed. [SPEC.md](SPEC.md) governs, section 9 first;
+written"; this is the repaired page. Its [difference check](../judge/b1d_v1_free_gate_diffcheck.md) on aa127792: frozen with limits; the
+repairs it asks for are in. [SPEC.md](SPEC.md) governs, section 9 first;
 [launch3.md](launch3.md) and the rules and accepted limits of [launch1.md](launch1.md) hold unless changed here. It is run **after** S-A, k-ω 2006 and
 SST are published **and judged** on the five free-shear rows (SPEC section 9), never before.
 
@@ -104,7 +105,9 @@ the joined file are run 3's text byte for byte (checked; refused otherwise), wit
 - **All five scored rows run:** the total reads "x of 115 rows, final check (2 injection/suction rows) not run": 110 wall rows and 5 free. Split:
   its own **50** calibration rows and the **65** others; wall and free apart. A reported row that is not run is listed.
 - **A scored row "not run":** the page says **"incomplete: F7 not fully run"**, gives **no family score for F7 and no total of 115**, and the wall
-  total stays as published. It is not a miss. The splits and the comparisons are then over the wall rows.
+  total stays as published. It is not a miss. The splits and the comparisons are then over the wall rows. **No value of any row of a flow not verified
+  is shown**: not in the page's tables or grid values, not in `answers.json` (`join` writes no other file). Its records stay sealed, not committed,
+  until it is verified. A row of such a flow that the first code gave no value is listed with that status, "not scored".
 - The three standard models on the same rows, the passes on rows that one or all of them miss, and the first-edition count (SPEC section 13).
 - The labels of point 3, SPEC section 13's fixed text, the count of logged screens, run 3's sentence on its two ruled rows, version 1's notes, the
   table of point 4, then the frozen scorer's tables unchanged (family table included) and the free rows' grid values.
@@ -121,10 +124,16 @@ the joined file are run 3's text byte for byte (checked; refused otherwise), wit
 - **A flow "not run: not verified": the cause is found.** If the fault is the **second code's**, it is corrected, shown off the rows and against the
   source-term cases, judged, and compared again with **the same sealed record** (`compare`: the second code alone); the first code is not run again.
   Then `join` into a new directory, and "published once" refers to that completed score. If the fault is the **first code's**, the run is void and
-  the judge rules.
+  the judge rules. **The cause is shown off the rows, never inferred from the size of the difference.** If none is found, or both codes are right on
+  different branches, the flow stays "not run" and goes to the judge.
+- **Record of the comparisons:** `compare` keeps the first `free_check.json` as `free_check.first.json` and appends one line per comparison to
+  `compare.jsonl` (time, commit, the second code's hash, the judge's report, the first file's hash). One comparison per judged correction. The
+  0.1 % limit and the 800 intervals are not changed.
 - No value is displayed before `page.md` is written.
 
 ## Commands
+
+`compare` is for point 6 only: `python tools/b1d_launch_v1_free.py compare --out DIR --audit REPORT --run-rows`.
 
 ```
 python tools/b1d_launch_v1_free.py list
@@ -138,6 +147,8 @@ report of the judge's audit of that run, under `reports/turbmom_ops/judge/`. `st
 
 ## Tick list
 
+- [ ] Audit file (fill in at launch): `reports/turbmom_ops/judge/…`
+- [ ] Its verdict (fill in at launch): … (the coordinator reads it before writing the permission file; it must uphold the results)
 - [ ] S-A, k-ω 2006 and SST published **and judged** on the five free-shear rows; answers and audit committed.
 - [ ] This page, the tool and its tests confirmed by the judge (difference check against 9e282d98).
 - [ ] Both version 1 logs replayed (`verify_logs.py`) at the launch commit.

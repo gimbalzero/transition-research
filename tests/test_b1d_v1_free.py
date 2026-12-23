@@ -220,16 +220,69 @@ def test_the_second_code_returns_no_non_finite_difference(monkeypatch, out, why)
     assert diff is None and why in text
 
 
-def test_compare_runs_the_second_code_alone(monkeypatch, tmp_path):
+def sealed_run(monkeypatch, tmp_path, second="1" * 64):
+    """an invented checked run and a stand-in second code of hash `second`."""
     run = run_dir(tmp_path, diff=2e-3)
     parts = {f"v1_free_{n:03d}.json": rid for n, rid in enumerate(FREE)}
     monkeypatch.setattr(L.R, "require_permission", lambda *a: None)
     monkeypatch.setattr(L.R, "part_path", lambda out, m, s, i: run / "records" / list(parts)[i - 83])
+    monkeypatch.setattr(L, "committed_file", lambda path: Path(path))
     monkeypatch.setattr(L, "second_code", lambda flow, r, v: (1e-5, None))
     monkeypatch.setattr(L, "solve_state", lambda *a, **k: pytest.fail("the first code was run"))
-    assert L.compare(run) == 0
-    report = json.loads((run / "free_check.json").read_text())
-    assert all(L.agreement(report[r])[0] for r in FREE)
+    real = A.sha256_of
+    now = [second]
+    monkeypatch.setattr(A, "sha256_of", lambda p: now[0] if str(p).endswith(L.SECOND_CODE) else real(p))
+    monkeypatch.setattr(A, "at_commit", lambda root, commit, rel: "0" * 64)          # the code of the launch
+    return run, now
+
+
+def test_compare_runs_the_second_code_alone_and_leaves_its_record(monkeypatch, tmp_path):
+    run, now = sealed_run(monkeypatch, tmp_path)
+    original = (run / "free_check.json").read_bytes()
+    judge = ROOT / "reports" / "turbmom_ops" / "judge"
+    assert L.compare(run, judge / "one.md") == 0
+    assert all(L.agreement(json.loads((run / "free_check.json").read_text())[r])[0] for r in FREE)
+    assert (run / "free_check.first.json").read_bytes() == original
+    line, = [json.loads(x) for x in (run / "compare.jsonl").read_text().splitlines()]
+    assert line["second_code_sha256"] == "1" * 64 and line["audit"] == "one.md" and line["commit"] and line["time"]
+    assert line["first_check_sha256"] == hashlib.sha256(original).hexdigest()
+    for audit in ("one.md", "two.md"):                                     # same code, whatever the report
+        with pytest.raises(SystemExit, match="has had its comparison"):
+            L.compare(run, judge / audit)
+    now[0] = "2" * 64
+    with pytest.raises(SystemExit, match="has had its comparison"):        # same report, other code
+        L.compare(run, judge / "one.md")
+    assert L.compare(run, judge / "two.md") == 0
+    assert len((run / "compare.jsonl").read_text().splitlines()) == 2
+    assert (run / "free_check.first.json").read_bytes() == original
+    (run / "free_check.first.json").write_text("{}")
+    now[0] = "3" * 64
+    with pytest.raises(SystemExit, match="not the file"):
+        L.compare(run, judge / "three.md")
+
+
+def test_compare_needs_a_judged_correction(monkeypatch, tmp_path):
+    run, now = sealed_run(monkeypatch, tmp_path, second="0" * 64)
+    judge = ROOT / "reports" / "turbmom_ops" / "judge"
+    with pytest.raises(SystemExit, match="give --audit"):
+        L.compare(run, None)
+    with pytest.raises(SystemExit, match="not a report of the judge"):
+        L.compare(run, ROOT / "README.md")
+    with pytest.raises(SystemExit, match="no correction"):
+        L.compare(run, judge / "one.md")
+    assert not (run / "compare.jsonl").exists() and not (run / "free_check.first.json").exists()
+
+
+def test_the_limit_and_grid_of_the_comparison_are_fixed():
+    assert (L.SECOND, L.N_SECOND) == (1e-3, 800)
+    for option in ("--second", "--limit", "--intervals"):
+        with pytest.raises(SystemExit):
+            L.main(["compare", "--out", "x", "--run-rows", option, "1"])
+
+
+def test_the_page_has_a_place_for_the_audit_and_its_verdict():
+    text = (ROOT / "reports/turbmom_ops/b1d/launch_v1_free.md").read_text(encoding="utf-8")
+    assert "Audit file (fill in at launch):" in text and "Its verdict (fill in at launch):" in text
 
 
 @pytest.mark.parametrize("fault, message", [("check", "failed its check"), ("record", "not about these records"),
@@ -390,3 +443,50 @@ def test_a_row_without_a_first_value_is_a_miss_and_stops_nothing(tmp_path, free_
         spoil(run, other, rel_difference=2e-3, failed=None)
         assert L.main(["join", str(run), "--others", *others_docs(), "-o", str(tmp_path / "k")]) == 0
         assert "incomplete: F7 not fully run" in (tmp_path / "k" / "page.md").read_text()
+
+
+def marked(run, rid):
+    """give one invented record finer grids and values that can be recognised: the row's own, a little moved."""
+    path = next(p for p in sorted((run / "records").glob("*.json")) if rid in json.loads(p.read_text())["rows"])
+    doc = json.loads(path.read_text())
+    value = doc["rows"][rid]["solves"]["main"]["starts"][0]["values"][1] * 1.0000123456789
+    for t in doc["rows"][rid]["solves"]["main"]["starts"]:
+        t.update(values=[value, value], value_tight=value, domain_sequence=[value, value],
+                 ambient_sequence=[value, value])
+    doc["rows"][rid]["finer_grids"] = {"main": [dict(start=k, grids=[200, 400], values=[value, value], labels=[])
+                                                for k in (1, 2)]}
+    path.write_text(json.dumps(doc))
+    report = json.loads((run / "free_check.json").read_text())
+    report[rid]["record_sha256"] = A.sha256_of(path)
+    (run / "free_check.json").write_text(json.dumps(report))
+    return format(value, ".8g")
+
+
+def test_an_incomplete_page_shows_no_value_of_a_flow_not_verified(tmp_path, free_verdicts):
+    run = run_dir(tmp_path)
+    shown = {rid: marked(run, rid) for rid in FREE}
+    assert L.main(["join", str(run), "--others", *others_docs(), "-o", str(tmp_path / "full")]) == 0
+    assert shown["free_shear.S.plane_jet"] in (tmp_path / "full" / "page.md").read_text()     # the control
+    spoil(run, "free_shear.S.plane_jet", rel_difference=2e-3, failed=None)
+    spoil(run, "free_shear.S.mixing_r06", rel_difference=2e-3, failed=None)
+    out = tmp_path / "j"
+    assert L.main(["join", str(run), "--others", *others_docs(), "-o", str(out)]) == 0
+    assert sorted(x.name for x in out.iterdir()) == ["answers.json", "page.md"]                # there is no other file
+    gone = [r for r in FREE if "mixing" in r or "plane_jet" in r]
+    for text in ((out / "page.md").read_text(), (out / "answers.json").read_text()):
+        for rid in gone:
+            assert shown[rid][:9] not in text
+    page = (out / "page.md").read_text()
+    assert not any(line.startswith(f"- {r} [v1]") for r in gone for line in page.splitlines())
+    assert shown["free_shear.S.round_jet"] in page                              # a verified flow is still printed
+
+
+def test_a_row_without_a_value_in_a_flow_not_verified_keeps_its_status(tmp_path, free_verdicts):
+    run = run_dir(tmp_path)
+    without_a_value(run, "free_shear.S.mixing_r0", "unconverged")
+    spoil(run, "free_shear.S.mixing_r06", rel_difference=2e-3, failed=None)
+    assert L.main(["join", str(run), "--others", *others_docs(), "-o", str(tmp_path / "j")]) == 0
+    page = (tmp_path / "j" / "page.md").read_text()
+    line = next(x for x in page.splitlines() if x.startswith("- free_shear.S.mixing_r0:"))
+    assert line.endswith("First code: unconverged, not scored") and "(not a miss)" not in page
+    assert "First code" not in next(x for x in page.splitlines() if x.startswith("- free_shear.S.mixing_r06:"))

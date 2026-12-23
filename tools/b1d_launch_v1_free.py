@@ -4,7 +4,7 @@
     python tools/b1d_launch_v1_free.py list
     python tools/b1d_launch_v1_free.py start --out DIR --after ANSWERS... --audit REPORT --run-rows [--jobs 4] [--repeat-of ID --reason TEXT]
     python tools/b1d_launch_v1_free.py check --out DIR --run-rows
-    python tools/b1d_launch_v1_free.py compare --out DIR --run-rows        # second code only, on the sealed records
+    python tools/b1d_launch_v1_free.py compare --out DIR --audit REPORT --run-rows  # second code only
     python tools/b1d_launch_v1_free.py join DIR --others ANSWERS... -o OUTDIR
 
 The runner, adapter, publisher and scorer are frozen and are imported, never edited.  `list` and `start` take the free
@@ -44,6 +44,7 @@ OTHERS = ("S-A", "k-omega 2006", "SST")
 RUN3_FILES = ("src/turbmom/b1d_v1.py", "src/turbmom/sigma.py", "tools/b1d_run_rows.py")
 NODE, CLOSURE, CONTINUOUS, SECOND = 1e-12, 1e-7, 1e-3, 1e-3
 N_SECOND = 800                                        # the second code's grid, as in check D
+SECOND_CODE = "validation/turbmom_b1d_v1_second.py"
 
 
 # ------------------------------------------------------------------------------------------------------------- run list
@@ -381,14 +382,36 @@ def not_run_by_second_code(report, rows, valued):
     return {r: f"not run: not verified ({'; '.join(why[rows[r]['flow']])})" for r in free if rows[r]["flow"] in why}
 
 
-def compare(out):
+def compare(out, audit):
     """the second code against the values of a sealed run, alone: the first code is not run.  For the route after a
-    fault of the second code (launch page, point 6)."""
+    fault of the second code (launch page, point 6).  The first free_check.json is kept, and compare.jsonl gets one line
+    per comparison; one comparison for each judged correction (`audit`: the judge's report on it)."""
     parts, ids, rows = listing()
     args = runner_args(out, 1)
     for model, solver, index in parts:
         R.require_permission(args, [model], R.part_rows(args, solver, model, index, rows), rows)
-    path = Path(out) / "free_check.json"
+    path, first, log = (Path(out) / n for n in ("free_check.json", "free_check.first.json", "compare.jsonl"))
+    if not audit:
+        raise SystemExit("refused: a comparison is made for a judged correction: give --audit")
+    judged = committed_file(audit)
+    if judged.parent != ROOT / "reports" / "turbmom_ops" / "judge":
+        raise SystemExit("refused: --audit is not a report of the judge")
+    code = committed_file(ROOT / SECOND_CODE)
+    record = json.loads(R.part_path(out, *parts[0]).read_text(encoding="utf-8"))
+    launched = A.at_commit(ROOT, record["provenance"]["commit"], SECOND_CODE)
+    before = [json.loads(x) for x in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
+    line = dict(time=R.now(), commit=subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                                                   text=True, check=True).stdout.strip(),
+                second_code_sha256=A.sha256_of(code), audit=judged.name)
+    if line["second_code_sha256"] == launched:
+        raise SystemExit("refused: the second code is the one the run was launched with: there is no correction")
+    if any(x["second_code_sha256"] == line["second_code_sha256"] or x["audit"] == line["audit"] for x in before):
+        raise SystemExit("refused: this correction has had its comparison")
+    if not first.exists():
+        first.write_bytes(path.read_bytes())
+    line["first_check_sha256"] = A.sha256_of(first)
+    if any(x["first_check_sha256"] != line["first_check_sha256"] for x in before):
+        raise SystemExit("refused: free_check.first.json is not the file the earlier comparisons kept")
     report = json.loads(path.read_text(encoding="utf-8"))
     for model, solver, index in parts:
         record_path = R.part_path(out, model, solver, index)
@@ -400,6 +423,7 @@ def compare(out):
                 diff, why = second_code(rows[rid]["flow"], rows[rid]["case_inputs"].get("r"), start["values"][1])
                 report[rid]["second_code"] = dict(rel_difference=diff, failed=why)
                 print(f"{rid}: second code {json.dumps(report[rid]['second_code'])}", flush=True)
+    R.append_run([log], line)
     R.write(path, report)
     return 0
 
@@ -458,7 +482,8 @@ def first_edition(text, rows, not_run):
     return f"{sum(s == 'pass' for s in got.values())} of {len(got)}" + (" wall rows" if wall_only else "")
 
 
-def page(doc, others, rows, report, not_run, records, first=None):
+def page(doc, others, rows, report, not_run, records, first=None, no_value=None):
+    """no_value: {row_id: the first code's status} of the rows of a flow not verified that have no value."""
     beside = json.loads((B1D / "v1_beside_score.json").read_text(encoding="utf-8"))
     fitted = {r for ids in beside["calibration_rows"].values() for r in ids}
     result, mine = verdicts(doc, rows)
@@ -474,6 +499,8 @@ def page(doc, others, rows, report, not_run, records, first=None):
     if lacks:
         raise A.AdapterError(f"{len(lacks)} verdicts of the standard models are missing on the rows compared, first "
                              f"{lacks[0]}: give --others")
+    listed = [f"- {r}: {why}" + (f". First code: {(no_value or {})[r]}, not scored" if r in (no_value or {}) else "")
+              for r, why in not_run.items()]
     wall = "Wall rows are run 3's published answers, unchanged; the free-shear rows are one later run with the same " \
            "solver files."
     if complete:
@@ -483,14 +510,14 @@ def page(doc, others, rows, report, not_run, records, first=None):
         compared = counted
         if not_run:
             lines += ["## Not run (reported rows, not counted in any total)", ""]
-            lines += [f"- {r}: {why}" for r, why in not_run.items()] + [""]
+            lines += listed + [""]
     else:                                       # no family score for F7 and no total: a row not run is no miss
         compared = counted - free
         lines = [f"# {name}: incomplete: F7 not fully run", "",
                  f"**Incomplete: F7 not fully run. Wall rows, as published: {n(compared)} passed, final check (2 "
                  f"injection/suction rows) not run.** No family score for F7 and no total are given. {wall}", "",
-                 "## Not run (not a miss)", ""]
-        lines += [f"- {r}: {why}" for r, why in not_run.items()] + [""]
+                 "## Not run", ""]
+        lines += listed + [""]
     lines += ["| Rows | Passed |", "|---|---|", f"| Its own calibration rows | {n(fitted & compared)} |",
               f"| All other rows | {n(compared - fitted)} |"]
     if complete:
@@ -541,7 +568,7 @@ def page(doc, others, rows, report, not_run, records, first=None):
                      f"{states[1]['continuous']:.1e}" if states else "no accepted state | | | ")
                      + f" | {'-' if diff is None else format(diff, '.1e')} |")
     render = S.render(result, rows)
-    grids = A.finer_notes(records, {})
+    grids = A.finer_notes(records, {(r, A.V1) for r in not_run})     # no value of a flow not verified is shown
     return "\n".join(lines) + "\n\n---\n\n" + render + ("\n---\n\n## Free-shear grid values\n\n" + grids if grids else "")
 
 
@@ -570,10 +597,12 @@ def join(run_dir, others_paths, out):
     free_doc = A.build(records, [A.V1], free_rows, {A.V1: A.read_v1_log(ROOT)})
     valued = {a["row_id"] for a in free_doc["answers"] if a["status"] == "turbulent"}
     not_run = not_run_by_second_code(report, rows, valued)
+    no_value = {a["row_id"]: a["status"] for a in free_doc["answers"] if a["row_id"] in not_run
+                and a["row_id"] not in valued}
     free_doc["answers"] = [a for a in free_doc["answers"] if a["row_id"] not in not_run]
     doc, text = joined(wall_text, free_doc)
     others = [json.loads(Path(p).read_text(encoding="utf-8")) for p in others_paths]
-    written = page(doc, others, rows, report, not_run, records, first_edition(text, rows, not_run))
+    written = page(doc, others, rows, report, not_run, records, first_edition(text, rows, not_run), no_value)
     out.mkdir(parents=True, exist_ok=True)
     (out / "answers.json").write_text(text, encoding="utf-8")
     (out / "page.md").write_text(written, encoding="utf-8")
@@ -587,7 +616,8 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--shard")
     ap.add_argument("--after", nargs="+", help="start, shard: committed answers of S-A, k-omega, SST on the free rows")
-    ap.add_argument("--audit", help="start, shard: the committed report of the judge's audit of that run")
+    ap.add_argument("--audit", help="start, shard: the committed report of the judge's audit of that run; compare: "
+                                    "the judge's report on the correction")
     ap.add_argument("--others", nargs="+", default=[], help="join: every published answers document of S-A, k-omega, SST")
     ap.add_argument("--run-rows", action="store_true")
     ap.add_argument("--repeat-of")
@@ -615,7 +645,7 @@ def main(argv=None):
     if a.command == "check":
         return check(a.out)
     if a.command == "compare":
-        return compare(a.out)
+        return compare(a.out, a.audit)
     same_as_run3()                                                # `shard` refuses what `start` refuses
     published_first(a.after, a.audit, S.load_rows())
     R.all_parts = free_parts                                      # the one change: no wall row is in the list
