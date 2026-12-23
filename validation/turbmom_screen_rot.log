@@ -1,0 +1,164 @@
+==============================================================================================================
+RUN 2. Channel Re_b 20000. u = u_tau/U_b. E = (u(Ro)/u(0))model / (u(Ro)/u(0))DNS - 1 [%]; raw = u/u_DNS - 1
+second = largest relative difference from the second code on 800 cells; kw = largest k/(omega nu)
+variant    Ro       u_unst    u_stab   E_unst   E_stab    raw_u    raw_s   second       kw  status
+published  0      0.051008  0.051008        -        -     +2.0     +2.0  8.5e-05      103  ok 800
+published  0.45   0.044342  0.029511     -9.8     -2.6     -8.0     -0.6  1.0e-04      222  ok 800
+published  0.9    0.022783  0.016378    -34.0    -12.0    -32.7    -10.3  6.1e-05      171  ok 800
+published  1.2    0.016290  0.013911    -36.3    -16.3    -35.0    -14.7  4.5e-05     94.4  ok 800
+P-SSG      0      0.052600  0.052600        -        -     +5.2     +5.2  9.4e-05      103  ok 800
+P-SSG      0.45   0.050734  0.030665     +0.1     -1.9     +5.3     +3.2  1.2e-04      226  ok 800
+P-SSG      0.9    0.033395  0.020085     -6.2     +4.6     -1.3    +10.1  1.2e-04      224  ok 800
+P-SSG      1.2    0.023873  0.016594     -9.4     -3.2     -4.7     +1.8  8.8e-05      185  ok 800
+P-LRR      0      0.051014  0.051014        -        -     +2.0     +2.0  8.5e-05      103  ok 800
+P-LRR      0.45   0.044342  0.029512     -9.8     -2.6     -8.0     -0.6  1.0e-04      222  ok 800
+P-LRR      0.9    0.022783  0.016378    -34.0    -12.0    -32.7    -10.3  6.1e-05      171  ok 800
+P-LRR      1.2    0.016194  0.013879    -36.6    -16.5    -35.4    -14.8  4.0e-05       91  ok 800
+RAP-SSG    0      0.053816  0.053816        -        -     +7.6     +7.6  1.0e-04      102  ok 800
+RAP-SSG    0.45   0.050999  0.027319     -1.7    -14.5     +5.8     -8.0  1.4e-04      242  ok 800
+RAP-SSG    0.9    0.031814  0.019255    -12.7     -2.0     -6.0     +5.5  1.2e-04      227  ok 800
+RAP-SSG    1.2    0.022131  0.016091    -17.9     -8.3    -11.7     -1.3  9.0e-05      172  ok 800
+SLOW-SSG   0      0.047878  0.047878        -        -     -4.2     -4.2  6.8e-05      102  ok 800
+SLOW-SSG   0.45   0.044103  0.032483     -4.4    +14.2     -8.5     +9.4  7.9e-05      201  ok 800
+SLOW-SSG   0.9    0.027557  0.019639    -15.0    +12.4    -18.6     +7.6  7.9e-05      187  ok 800
+SLOW-SSG   1.2    0.018231  0.014621    -24.0     -6.3    -27.2    -10.3  4.5e-05      124  ok 800
+SCALE-eps  0      0.060693  0.060693        -        -    +21.4    +21.4  1.5e-04      170  ok 800
+SCALE-eps  0.45   0.051965  0.035039    -11.2     -2.8     +7.8    +18.0  1.8e-04      353  ok 800
+SCALE-eps  0.9    0.024508  0.017496    -40.4    -21.0    -27.6     -4.1  9.4e-05      258  ok 800
+SCALE-eps  1.2    0.016414  0.014025    -46.0    -29.1    -34.5    -14.0  4.7e-05      147  ok 800
+
+Pipe Re_b 44001. N = 0 is a benchmark row and is not solved: the reading relative to N = 0 is NOT RUN.
+raw = lambda/lambda_DNS - 1 [%] is beside the plan, not the predicted reading.
+variant    N        lambda      raw   second       kw  status
+published  0.5    0.017199     +1.3  4.7e-05      122  ok 800
+published  1      0.007858    -40.3  6.7e-05      127  ok 800
+P-SSG      0.5    0.016933     -0.3  4.8e-05      143  ok 800
+P-SSG      1      0.007558    -42.6  5.6e-05      139  ok 800
+P-LRR      0.5    0.017200     +1.3  4.7e-05      122  ok 800
+P-LRR      1      0.007858    -40.3  6.7e-05      127  ok 800
+RAP-SSG    0.5    0.016676     -1.8  5.4e-05      126  ok 800
+RAP-SSG    1      0.005493    -58.3  6.4e-05      125  ok 800
+SLOW-SSG   0.5    0.015996     -5.8  3.9e-05      136  ok 800
+SLOW-SSG   1      0.009490    -27.9  4.7e-05      142  ok 800
+SCALE-eps  0.5    0.023594    +38.9  6.3e-05      201  ok 800
+SCALE-eps  1      0.010415    -20.8  8.2e-05      202  ok 800
+
+Predictions (unstable wall, Ro 0.9, E in points). published E = -34.0 (design: -35 +- 5)
+  shifts from published: P-SSG +27.8  P-LRR -0.0  RAP-SSG +21.3  SLOW-SSG +19.0  SCALE-eps -6.3
+  H: not met P-SSG -35 or lower no; P-LRR above -30 no; RAP-SSG as P-SSG no; SLOW-SSG no change no; SCALE within 5 no
+  B: not met P-SSG -5 to +25 no; P-LRR -45 to -35 no; RAP-SSG most of P-SSG shift yes; SLOW-SSG small no; SCALE within 5 no
+  S: not met P-SSG shifts yes; P-LRR shifts no; RAP-SSG small no; SLOW-SSG most of the shift yes; SCALE within 5 no
+  W: not met P-SSG small no; P-LRR small yes; RAP-SSG small no; SLOW-SSG small no; SCALE above 15 no
+
+==============================================================================================================
+RUN 1. Published column. kappa = Ro_model/Ro_DNS where the model's wall u_tau/U_b equals Table I's (up sweep, 800 cells)
+
+Re_b 20000   solved points per sweep: up 400 14/14, up 800 14/14, down 400 14/14, down 800 14/14
+  Ro          u_up      s_up      u_dn      s_dn   (model u, s; up and down, 800 cells)
+  0       0.051008  0.051008  0.051008  0.051008
+  0.05    0.053704  0.047060  0.053704  0.047060
+  0.15    0.053995  0.041150  0.053995  0.041150
+  0.25    0.051769  0.036795  0.051769  0.036795
+  0.35    0.048418  0.033033  0.048418  0.033033
+  0.45    0.044342  0.029511  0.044342  0.029511
+  0.55    0.039709  0.026088  0.039709  0.026088
+  0.65    0.034626  0.022733  0.034626  0.022733
+  0.75    0.029314  0.019568  0.029314  0.019568
+  0.9     0.022783  0.016378  0.022783  0.016378
+  1.05    0.018812  0.014872  0.018812  0.014872
+  1.2     0.016290  0.013911  0.016290  0.013911
+  1.35    0.014690  0.013277  0.014690  0.013277
+  1.5     0.013654  0.012855  0.013654  0.012855
+  largest up/down difference 5.11e-12 (Ro 0.9, s); largest 400/800 difference 1.82e-04 (Ro 0.15, u)
+  up/down differ by more than 0.1% at Ro: none
+  two starts at Ro 0: ok 800 u 0.051008 s 0.051008; up sweep u 0.051008
+  two starts at Ro 1.5: ok 800 u 0.013654 s 0.012855; up sweep u 0.013654
+  kappa (raw, as written)
+    Ro_DNS   unstable                 stable                       u - s
+    0.15     no falling crossing      0.989                            -
+    0.45     0.790                    0.988                       -0.198
+    0.65     0.752                    0.885                       -0.133
+    0.9      0.738                    0.902                       -0.164
+    1.2      0.707                    0.756                       -0.050
+    1.5      0.712                    0.728                       -0.016
+  kappa with both sides over their own Ro = 0
+    Ro_DNS   unstable                 stable                       u - s
+    0.15     no falling crossing      0.895                            -
+    0.45     0.728                    0.950                       -0.223
+    0.65     0.723                    0.861                       -0.138
+    0.9      0.724                    0.883                       -0.159
+    1.2      0.697                    0.740                       -0.043
+    1.5      0.698                    0.699                       -0.000
+
+Re_b 10000   solved points per sweep: up 400 13/13, up 800 13/13, down 400 13/13, down 800 13/13
+  Ro          u_up      s_up      u_dn      s_dn   (model u, s; up and down, 800 cells)
+  0              -         -         -         -
+  0.05    0.058330  0.051384  0.058330  0.051384
+  0.15    0.058871  0.045275  0.058871  0.045275
+  0.25    0.056725  0.040819  0.056725  0.040819
+  0.35    0.053372  0.036986  0.053372  0.036986
+  0.45    0.049254  0.033412  0.049254  0.033412
+  0.55    0.044573  0.030000  0.044573  0.030000
+  0.65    0.039534  0.026797  0.039534  0.026797
+  0.75    0.034636  0.024129  0.034636  0.024129
+  0.9     0.029020  0.021833  0.029020  0.021833
+  1.05    0.024977  0.020357  0.024977  0.020357
+  1.2     0.022191  0.019306  0.022191  0.019306
+  1.35    0.020301  0.018564  0.020301  0.018564
+  1.5     0.019033  0.018053  0.019033  0.018053
+  largest up/down difference 4.49e-12 (Ro 0.05, s); largest 400/800 difference 1.62e-04 (Ro 0.15, u)
+  up/down differ by more than 0.1% at Ro: none
+  two starts at Ro 0.05: ok 800 u 0.058330 s 0.051384; up sweep u 0.058330
+  two starts at Ro 1.5: ok 800 u 0.019033 s 0.018053; up sweep u 0.019033
+  kappa (raw, as written)
+    Ro_DNS   unstable                 stable                       u - s
+    0.45     0.769                    1.196                       -0.427
+    0.9      0.677                    0.843                       -0.166
+    1.2      0.673                    0.746                       -0.074
+    1.5      0.703                    0.743                       -0.041
+
+Re_b 5000   solved points per sweep: up 400 14/14, up 800 14/14, down 400 14/14, down 800 14/14
+  Ro          u_up      s_up      u_dn      s_dn   (model u, s; up and down, 800 cells)
+  0       0.060891  0.060891  0.060891  0.060891
+  0.05    0.063935  0.056742  0.063935  0.056742
+  0.15    0.064795  0.050503  0.064795  0.050503
+  0.25    0.062796  0.046016  0.062796  0.046016
+  0.35    0.059514  0.042177  0.059514  0.042177
+  0.45    0.055441  0.038648  0.055441  0.038648
+  0.55    0.050863  0.035438  0.050863  0.035438
+  0.65    0.046217  0.032782  0.046217  0.032782
+  0.75    0.042151  0.031051  0.042151  0.031051
+  0.9     0.037057  0.029261  0.037057  0.029261
+  1.05    0.033023  0.027830  0.033023  0.027830
+  1.2     0.030052  0.026726  0.030052  0.026726
+  1.35    0.027913  0.025900  0.027913  0.025900
+  1.5     0.026436  0.025312  0.026436  0.025312
+  largest up/down difference 6.10e-12 (Ro 0.55, s); largest 400/800 difference 1.43e-04 (Ro 0.25, u)
+  up/down differ by more than 0.1% at Ro: none
+  two starts at Ro 0: ok 800 u 0.060891 s 0.060891; up sweep u 0.060891
+  two starts at Ro 1.5: ok 800 u 0.026436 s 0.025312; up sweep u 0.026436
+  kappa (raw, as written)
+    Ro_DNS   unstable                 stable                       u - s
+    0.15     no falling crossing      2.121                            -
+    0.45     0.609                    1.276                       -0.666
+    0.9      0.593                    0.785                       -0.192
+    1.2      0.624                    0.726                       -0.102
+    1.5      0.676                    0.739                       -0.063
+  kappa with both sides over their own Ro = 0
+    Ro_DNS   unstable                 stable                       u - s
+    0.15     no falling crossing      1.932                            -
+    0.45     0.471                    1.206                       -0.735
+    0.9      0.562                    0.734                       -0.172
+    1.2      0.602                    0.674                       -0.072
+    1.5      0.655                    0.682                       -0.027
+
+==============================================================================================================
+EB-RSM baseline (unchanged), channel Re_b 20000. Ro 0.45, 0.9 from the committed screen S-RSM log, 0, 1.2 solved.
+Ro       u_unst    u_stab   E_unst   E_stab    raw_u    raw_s  status
+0      0.050045  0.050045        -        -     +0.1     +0.1  ok
+0.45   0.049498  0.022767     +2.6    -23.4     +2.7    -23.3  ok
+0.9    0.041818  0.021456    +23.4    +17.5    +23.5    +17.6  unconverged
+1.2    0.030999  0.018721    +23.6    +14.7    +23.7    +14.9  unconverged
+pipe: committed screen S-RSM, lambda relative to N = 0, error with the file's own N = 0: N 0.5 error +2.1%; N 1 error -59.5%
+
+jobs 132; with an error or the 20 min cap: 0
