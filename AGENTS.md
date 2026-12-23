@@ -109,6 +109,11 @@ These keep the results believable. They bind every session, and speed is never a
   - Results go up one layer at a time: the parent checks and merges them into its own branch, answers for them, tells the coordinator
     which sessions it started, and archives them when done.
   - The limits of a task (closed files, frozen files, no scores) pass down unchanged. Only the coordinator calls the judge and referee.
+- **Sessions and subagents are colleagues, with a name, a field and a character** (owner, 2026-12-23). Each is introduced as a researcher: a human first
+  name and its task ("Helen: rotation in the pipe"), what it is an expert in, how it likes to think, what it puts first. Whoever starts it writes
+  that introduction from [roster.md](reports/turbmom_ops/roster.md), adds the new colleague there, and briefs it as one: why the work matters, what is known, what is open,
+  and that disagreement is wanted. The name goes in the session title, or first in the Agent tool's `description` and prompt. Character shapes how
+  someone thinks and what they notice. It never changes evidence, limits, closed files or a verdict. Judges, referees and examiners get a name and a neutral role only.
 - Pass `create_session` the exact model ID, not the family name, and confirm `last_served_model` after the first turn.
   The Agent tool takes only family names, which can lag; work that must run on the current Sonnet then goes to a session.
 - Agents (`.claude/agents/`): `turbmom-judge`, `turbmom-referee`, `turbmom-discriminator` (designs the test that

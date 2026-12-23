@@ -24,6 +24,9 @@ that was asked for "ten ideas": it hands in cards, and an examiner tests them.
 9. **Look across.** One fresh agent reads all cards and verdicts: which fault recurs, which two ideas belong together? That goes to the next round's growers, not its seeders.
 10. **Record.** Forms counted in `b1d/versions.md`; closed cores in the ledger with "worth another look if"; the measures of the design page; tell the owner.
 
+Every agent of a round is introduced as a colleague (`roster.md`): name, task, field, way of thinking. Match a seeder's field to its source and a grower's to its idea; choose
+characters that differ. Cards given to examiners carry no names.
+
 Run no more agents at once than the machine's four cores carry when they compute; stages 1 and 2 don't compute.
 
 ## The neutral brief (paste it whole; add nothing about our rule, scores or failures)
