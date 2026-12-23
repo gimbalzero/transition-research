@@ -6,7 +6,8 @@ phi = F["p"], k = F["k"], nu~ = F["nt"]).  Printed per part, nothing else: ident
 everything but the "run" block), number of solves looked at, number of interior nodes with a bad sign (summed over
 them).  No value, status or comparison is printed.  A frozen row is solved only if the launch's permission allows it.
 
-    python turbmom_b1d_rc_signs.py test CHECKOUT              off the rows: the count can fail; a replay is identical
+    python turbmom_b1d_rc_signs.py [test [CHECKOUT]]          off the rows: the count can fail; a replay is identical
+                                                              (no checkout: a temporary clone at the launch commit)
     python turbmom_b1d_rc_signs.py part CHECKOUT RUN MODEL INDEX CACHE      one scored part"""
 import hashlib
 import json
@@ -17,6 +18,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
+
+LAUNCH = "214ddad980cb3a6e46c44a6fc3e01117123a16b6"
 
 
 def load(checkout):
@@ -131,6 +134,12 @@ def test(checkout):
 
 if __name__ == "__main__":
     np.seterr(all="ignore")
-    if sys.argv[1] == "test":
-        sys.exit(test(sys.argv[2]))
+    if sys.argv[1:2] in ([], ["test"]):
+        if sys.argv[2:]:
+            sys.exit(test(sys.argv[2]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(__file__).resolve().parents[1]
+            subprocess.run(["git", "clone", "-q", "--shared", str(root), f"{tmp}/clone"], check=True)
+            subprocess.run(["git", "-C", f"{tmp}/clone", "checkout", "-q", "--detach", LAUNCH], check=True)
+            sys.exit(test(f"{tmp}/clone"))
     part(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]), sys.argv[6])
