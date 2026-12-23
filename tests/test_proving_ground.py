@@ -337,3 +337,11 @@ def test_a_law_cannot_open_data_or_reports(tmp_path, target):
     with pytest.raises(PermissionError, match="may not open"):
         Candidate(early)
     open(path).close()                                     # the fence is down again outside the candidate's code
+
+
+def test_the_superpipe_line_takes_the_other_facility_where_it_differs_more(monkeypatch):
+    lam = 1.05 * pg_wall.furuichi(1e6)                             # made-up survey, 5% off the other facility's fit
+    monkeypatch.setattr(pg_wall, "superpipe", lambda: [dict(Re_b=1e6, Re_tau=2e4, lam=lam)])
+    rows, _ = pg_wall.calibration(Candidate(EX / "mixing_length.py"), lambda *_: None, with_superpipe=True)
+    said = [r for r in rows if r.check.startswith("Superpipe,")][0].detail
+    assert "beyond their line (4.8% to 4.8%" in said
