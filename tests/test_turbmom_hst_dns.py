@@ -194,3 +194,38 @@ def test_a_checkpoint_with_fewer_columns_still_resumes(tmp_path, capsys):
     with np.load(ckpt) as z:
         assert list(z["keys"]) == list(old["keys"]) and len(z["series"]) > len(old["series"])
     assert "done:" in capsys.readouterr().out
+
+
+class _Sim:
+    """what public() asks of a solver."""
+
+    def kmax_eta(self, eps):
+        return 1.5
+
+
+def _made_up(series_11_22, dt=0.5):
+    """sample rows with k = 1 and the given (Pi_rapid_11 - Pi_rapid_22) / (S k); nothing else moves."""
+    rows = []
+    for i, x in enumerate(series_11_22):
+        r = dict(t=i * dt, k=1.0, eps=0.3, line_share=0.1, R_line_12=-0.01)
+        for n in hst_dns.NAMES:
+            r.update({f"{name}_{n}": 0.0 for name in ("R", "P", "residual", "dropped", "Pi_rapid", "Pi_slow", "eps")})
+        r.update(R_11=1.0, R_22=0.6, R_33=0.4, R_12=-0.3, Pi_rapid_11=x / 2, Pi_rapid_22=-x / 2)
+        rows.append(r)
+    return rows
+
+
+def test_fluctuation_and_decorrelation_of_the_rapid_11_minus_22():
+    """a made-up series with known standard deviation and integral time (first-order autoregression)."""
+    import hst_dns_run
+    rng = np.random.default_rng(5)
+    a, sd, n, dt = 0.9, 0.02, 40000, 0.5
+    x = np.empty(n)
+    x[0] = 0.0
+    for i in range(1, n):
+        x[i] = a * x[i - 1] + sd * np.sqrt(1 - a * a) * rng.standard_normal()
+    line = next(s for s in hst_dns_run.public(_made_up(0.05 + x, dt), 1.0, _Sim()) if "Pi_rapid_11-22/Sk" in s)
+    std, time = float(line.split("(std) ")[1].split(";")[0]), float(line.split("decorrelation S t ")[1])
+    assert abs(std / sd - 1) < 0.05
+    assert abs(time / ((1 + a) / (1 - a) * dt) - 1) < 0.15              # 9.5 shear times
+    assert "0.05" not in line                                             # the mean is not in it
