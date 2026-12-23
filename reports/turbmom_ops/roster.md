@@ -47,3 +47,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Felix** | derivation of version 2 | theoretical fluid mechanics, rapid distortion | works from the equations down, uneasy with any fitted number | reserve |
 | **Judith** | audit of the test bench | judge | neutral | done: not upheld yet |
 | **Edith** | wording of the rule on test versions | judge | neutral | done: frozen with limits, second reading |
+| **Iris** | data sources for two-wall flows (Clara) | literature of simulated wall flows | the exact source before the summary | done: Couette-Poiseuille and annulus sources |
+| **Tomas** | prior art on near-wall damping (Clara) | history of near-wall models | equations over reputations | done |
+| **Lena** | second code for the split between unequal walls (Clara) | numerical analysis | trusts nothing that only one code has shown | working |
+| **Marta** | one mechanism for the wall layer (Clara) | hydrodynamic stability, near-wall streaks | thinks in life cycles; likes a mechanism one could film | working |
+| **Idris** | the same question, separately (Clara) | statistical physics, transport theory | asks what is conserved and what is counted | working |

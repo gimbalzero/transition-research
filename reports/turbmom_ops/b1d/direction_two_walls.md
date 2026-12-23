@@ -130,6 +130,8 @@ Exact split of version 1's miss in the plain channel at Re_τ 150 ([script](scre
 
 **The thin inner cylinder is a second line of its own.** Question: what is the viscous layer on a cylinder whose radius is 20 wall units? Its form must come from an exact limit (the sublayer on a cylinder is logarithmic in r) or the calibration list, never from an annulus. Owner: Felix, after the note on form B.
 
+**Against one mechanism for both** (Nadia's opinion, 3 to 1): the shape error stays in Couette flow and hardly changes from Re_τ 1000 to 5186, while the low-Reynolds-number response is absent in one and gone in the other. Even so, the two belong in one version, since each hides the other. The inventors work from [the neutral brief](../ideas/brief_wall_layer.md) and don't know this.
+
 ## What would change my mind
 A plain channel at Re_b near 2500 on which version 1 is right while it misses the wide annulus of the same source; or annulus profiles showing the needed length off mainly away from the walls.
 
