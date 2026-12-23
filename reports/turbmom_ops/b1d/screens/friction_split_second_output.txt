@@ -1,0 +1,36 @@
+quadrature: U_b+ of version 1 at 150 with 400 and 800 panels differs by 1.1e-16
+
+friction error of version 1, points
+                                           standing   low-Re    outer    total | factor, linear factor (% per unit of U+) | U_b+ of the profile against the source's, %
+channel 150, ref channel 5186                +1.50    +5.32    -3.87    +2.95 | -11.26, -11.00 | -0.00
+channel 109, ref channel 5186                +1.58   +10.62    -3.90    +8.29 | -11.85, -11.09 | -0.00
+pipe 181, ref pipe 1000                      +1.90    +6.58    -3.83    +4.64 | -11.64, -11.21 | +0.00
+pipe 361, ref pipe 1000                      +1.69    +1.37    -3.70    -0.64 | -10.49, -10.55 | +0.00
+pipe 181, ref channel 5186 (beside)          +1.52    +6.95    -3.83    +4.64 | -11.64, -11.21 | +0.00
+pipe 361, ref channel 5186 (beside)          +1.39    +1.67    -3.70    -0.64 | -10.49, -10.55 | +0.00
+
+C1 mine less Clara's: -0.20 +0.32 -0.07 +0.05  NOT CONFIRMED
+C2 channel 109, ref channel 5186: holds
+C2 pipe 181, ref pipe 1000: holds
+C2 pipe 361, ref pipe 1000: holds
+
+C3, channel 150 first, the other flows beside
+                                           standing   low-Re    outer    total | factor, linear factor (% per unit of U+) | U_b+ of the profile against the source's, %
+channel 150, cut 30, ref 5186                +2.26    +5.53    -4.85    +2.95 | -11.26, -11.00 | -0.00
+channel 150, cut 30, ref 2003                +2.53    +5.26    -4.85    +2.95 | -11.26, -11.00 | -0.00
+channel 150, cut 30, ref 1000                +2.81    +4.98    -4.85    +2.95 | -11.26, -11.00 | -0.00
+channel 150, cut 40, ref 5186                +1.50    +5.32    -3.87    +2.95 | -11.26, -11.00 | -0.00
+channel 150, cut 40, ref 2003                +1.73    +5.09    -3.87    +2.95 | -11.26, -11.00 | -0.00
+channel 150, cut 40, ref 1000                +1.95    +4.87    -3.87    +2.95 | -11.26, -11.00 | -0.00
+channel 150, cut 60, ref 5186                +0.31    +4.91    -2.27    +2.95 | -11.26, -11.00 | -0.00
+channel 150, cut 60, ref 2003                +0.49    +4.73    -2.27    +2.95 | -11.26, -11.00 | -0.00
+channel 150, cut 60, ref 1000                +0.62    +4.60    -2.27    +2.95 | -11.26, -11.00 | -0.00
+C3 holds
+channel 109, cut 30                          +2.29   +10.62    -4.62    +8.29 | -11.85, -11.09 | -0.00
+channel 109, cut 60                          +0.56    +9.97    -2.24    +8.29 | -11.85, -11.09 | -0.00
+pipe 181, cut 30                             +2.73    +6.75    -4.84    +4.64 | -11.64, -11.21 | +0.00
+pipe 181, cut 60                             +0.71    +6.01    -2.07    +4.64 | -11.64, -11.21 | +0.00
+pipe 361, cut 30                             +2.63    +1.54    -4.81    -0.64 | -10.49, -10.55 | +0.00
+pipe 361, cut 60                             +0.19    +1.09    -1.93    -0.64 | -10.49, -10.55 | +0.00
+
+row guard, friction split, second person: 42 solves compared, 0 of them without a result; declared twins met: none
