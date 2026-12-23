@@ -13,7 +13,8 @@ dead as written: 2 passengers and residents, 4 lent from above, 5 power ration, 
 
 Card 1 is *not killed, not tested*: every condition it holds had been looked at, or can only kill. It leans on two numbers chosen after sight, and moving
 one of them by a factor of 1.5 either way kills it. With one survivor, the forced-channel line and our own bent-channel simulation are not started.
-Card 1 goes to a prior-art check and a fresh judge.
+Card 1 went to a [prior-art check](deductible_prior_art.md) and a [fresh judge](../../judge/deductible_derivation.md): **UNSOUND, form closed;
+the idea behind it neither supported nor refuted.** Round two therefore ends without a form that passes a judge.
 
 Status, broken assumption and "worth another look if" of each idea: the last section of `bank.md` on `claude/idea-round-1` (a5ff2c93), names checked
 against the card order. Common to the round: no law has a pipe term derived from its core, and every law leans on one length of about 25 to 60 wall

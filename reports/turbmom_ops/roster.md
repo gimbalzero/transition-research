@@ -56,5 +56,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Yusuf** | tries the second-code skill | numerical analysis | trusts a derivation over a page | done: skill and agent repaired |
 | **Bruno** | attacks the repaired row guard | software testing | what a tired, honest colleague would do wrong | done: three likely holes and two smaller ones found, rerun held; one new fault for Theo |
 | **Ottilie** | prior art and low-Reynolds facts for card 1 of idea round two | near-wall turbulence, sources | quick to say "not found" | done: N2; turbulence is reported below the law's own limit |
-| **Benedikt** | the deductible, form F3g | judge | neutral | running |
+| **Benedikt** | the deductible, form F3g | judge | neutral | done: unsound, form closed, idea open |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
