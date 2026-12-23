@@ -1,0 +1,154 @@
+{
+ "format": "b1d-record-1",
+ "model": "kw",
+ "provenance": {
+  "commit": "6b64fb3e770bf09d8167e5b5443172ec14bfa2e6",
+  "script": "tools/b1d_run_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_free.py": "f6d1676bf7a444ff8054dc9b02553bf3b7f281c36a14cefe8727654813cc4073"
+  },
+  "tool_sha256": {
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "free_shear.S.mixing_r06": {
+   "finer_grids": {
+    "main": [
+     {
+      "failures": [
+       "1600 intervals: iteration did not converge"
+      ],
+      "grids": [
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [
+       "finer grid failed"
+      ],
+      "start": 1,
+      "values": [
+       0.06852282544504643,
+       0.06849401357831851,
+       null,
+       0.06848218052099098
+      ]
+     },
+     {
+      "failures": [
+       "1600 intervals: iteration did not converge"
+      ],
+      "grids": [
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [
+       "finer grid failed"
+      ],
+      "start": 2,
+      "values": [
+       0.06852282544504631,
+       0.06849401357831847,
+       null,
+       0.06848218052107001
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "geometry": "plane",
+    "kind": "mixing layer",
+    "r": 0.6
+   },
+   "residuals": {
+    "main": [
+     {
+      "residual": 4.2872153504980895e-06,
+      "scaled_residual": 1.8875082326615936e-10,
+      "start": 1
+     },
+     {
+      "residual": 4.025470296168589e-06,
+      "scaled_residual": 1.9632540992915002e-10,
+      "start": 2
+     }
+    ]
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "ambient_sequence": [
+        0.06758874581511082,
+        0.06843899492070527,
+        0.06851609168209663,
+        0.06852282544504643
+       ],
+       "domain_sequence": [
+        0.06852282544504643,
+        0.06852212698501084
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.01233573304748829,
+       "solver_status": "turbulent",
+       "start": 1,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06849401357879031,
+       "values": [
+        0.06852282544504643,
+        0.06849401357831851
+       ]
+      },
+      {
+       "ambient_sequence": [
+        0.06758874777403356,
+        0.068438994923286,
+        0.06851609168209669,
+        0.06852282544504631
+       ],
+       "domain_sequence": [
+        0.06852282544504631,
+        0.06852212698501074
+       ],
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 0.012335733047488322,
+       "solver_status": "turbulent",
+       "start": 2,
+       "tol": 1e-08,
+       "tol_tight": 1e-09,
+       "value_tight": 0.06849401357879012,
+       "values": [
+        0.06852282544504631,
+        0.06849401357831847
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.08385120989966977,
+   "w": 0.20079603049826178
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T22:50:51+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "cff308ee9009",
+  "start": "2026-12-22T22:36:23+00:00"
+ },
+ "solver": "free"
+}

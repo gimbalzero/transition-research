@@ -30,3 +30,20 @@ it wrote anything, because run 1's rows were solved under the first edition of t
 - No ranking and no explanation before the judge's audit.
 
 ## After publication
+
+[scores.md](scores.md), made once, 2026-12-23, by the unchanged publish step from `tools/b1d_free_answers.py` (committed at 98a0084 before opening). **Not yet
+audited: no ranking and no explanation.**
+
+| | S-A | k-omega 2006 | SST |
+|---|---|---|---|
+| Plane jet | +36.7% fail | +2.1% pass | +5.1% pass |
+| Round jet | +181.9% fail | +3.9% pass | +38.7% fail |
+| Plane wake | +43.1% fail | +35.9% fail | -23.4% pass |
+| Mixing layer r = 0 | -1.1% pass | -1.7% pass | -11.2% pass |
+| Mixing layer r = 0.6 | -22.0% fail | -18.3% pass | -17.1% pass |
+| **Passes of 5** | **1** | **4** | **4** |
+
+- Limits, as a share of the target: plane jet 22%, round jet 13%, plane wake 30%, mixing 20%. A pass means inside the scatter of measured spreading rates.
+- k-omega at r = 0.6: the finer grid of 1600 cells failed from both starts; 3200 worked and moved the value by 0.02%. The label stands.
+- Three things in `scores.md` that can mislead: "wall-bounded" in the headings (these are free-shear rows only); the four rows "faulted and then repeated", which are
+  wall rows of runs 1 and 2, read from the shared run list; and "no answer given" for wall rows, whose scores are in runs 1 and 2.
