@@ -98,7 +98,7 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
 
 Main gets this branch in this order: wall solver, version 1 and row runner, runs 1 and 2 with edition 2, then the free-shear solver. The wall-solver
 branch is merged here since 2026-12-23 03:10 UTC (21 sweep logs with start marks only where a start matters; class logs for the other processor).
-Known open before CI can be green: class logs for `residual_b` and `ke_old_states` (rounding on AVX2). When this branch's full run is green, main is pushed.
+Class logs for `residual_b` and `ke_old_states` on AVX2 are in since 04:05 UTC. When this branch's full run is green, main is pushed.
 
 ## Owed
 
