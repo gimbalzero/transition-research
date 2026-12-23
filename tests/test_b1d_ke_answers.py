@@ -73,3 +73,31 @@ def test_the_comparison_log_gives_a_second_code_for_every_scored_flow():
     diffs = A.two_code()
     need = {r["flow"] for r in T.S.load_rows().values() if r["family"] not in T.NOT_SOLVED}
     assert need <= set(diffs) and max(diffs.values()) < 1e-3
+
+
+def test_invented_free_shear_records_reach_the_page(tmp_path):
+    """the five rows, every number made up; jets and wake are single-code, so alone they read "not run"."""
+    rows = T.free_rows(True)
+    for index, (rid, row) in enumerate(rows.items()):
+        s = dict(iteration_converged=True, grids=[400, 800], values=[V, V], value_tight=V, tol=1e-8, tol_tight=1e-9,
+                 nut_max=1.0, ambient_sequence=[V, V], domain_sequence=[V, V], solver_status="turbulent")
+        out = {rid: dict(T.R.row_header(row), column=T.COLUMN,
+                         solves=dict(main=dict(starts=[dict(s, start=1), dict(s, start=2)])))}
+        T.R.write(T.part_path(tmp_path, index, "free"),
+                  dict(format=T.FORMAT, model=T.MODEL, column=T.COLUMN, solver="free", trial=False, rows=out,
+                       provenance=dict(commit="invented", script="invented", source_sha256={}, tool_sha256={})))
+    doc, text = A.build_free(tmp_path)
+    assert [a["row_id"] for a in doc["answers"]] == list(rows)
+    assert {a["row_id"]: a["single_code"] for a in doc["answers"]} == \
+        {i: not i.split(".")[-1].startswith("mixing") for i in rows}
+    assert "single-code" in text
+    T.part_path(tmp_path, 0, "free").unlink()
+    with pytest.raises(A.Refused, match="no record yet"):
+        A.build_free(tmp_path)
+
+
+def test_altered_mode_never_touches_the_rows():
+    a = type("A", (), dict(altered=True, free=True, run_rows=True))()
+    with pytest.raises(SystemExit, match="never with --run-rows"):
+        T.parts(a)
+    assert all(i.startswith("altered.") and not r["scored"] for i, r in T.altered_rows().items())
