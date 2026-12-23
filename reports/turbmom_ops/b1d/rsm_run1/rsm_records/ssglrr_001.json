@@ -1,0 +1,135 @@
+{
+ "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+ "format": "b1d-rsm-side-1",
+ "model": "ssglrr",
+ "provenance": {
+  "commit": "52dfa9cfeab90deceb9327d565814b244daf5662",
+  "script": "tools/b1d_rsm_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2",
+   "src/turbmom/b1d_rsm.py": "680126cbea53d80b8ba462085c8d8789aae3f17b1f3665ffe288f14281606118",
+   "src/turbmom/b1d_ssglrr.py": "283b69c3a62b22ed2e0db0b9fdad68dd254b767023acd743a7ed62dfc1fdccaa",
+   "src/turbmom/b1d_ssglrr_rows.py": "cece9d0605f023be4aa402e38a779dc00bf729e44a9f43a870c34742ecbda71c"
+  },
+  "tool_sha256": {
+   "tools/b1d_adapter.py": "47d185ed1f43ce378c405be8d18ae359afde6165ca5e2aee268b78c36ee420a3",
+   "tools/b1d_rsm_rows.py": "3c2ff8baf0f3a7d2a475ae18f2c0fcb01ed922ec68ecb1c65f7da43dcd040791",
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c",
+   "tools/b1d_score.py": "64b34a733c87ced98f7727d13f9827b9eb5817305ec7b6c03fe12c5cb8a9f99d"
+  }
+ },
+ "rows": {
+  "channel.Ub.Re547": {
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "failed_checks": [],
+   "failed_solves": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       100,
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       17.985920239849566,
+       17.99411335511786,
+       17.996166514277064,
+       17.99668011406985,
+       17.99680851926667,
+       17.996840621463377
+      ]
+     },
+     {
+      "grids": [
+       100,
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       17.985920239849534,
+       17.99411335511786,
+       17.99616651427706,
+       17.99668011406987,
+       17.99680851926669,
+       17.996840621463363
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "Re_tau": 546.73907
+   },
+   "newton_correction": {
+    "main": 2.088905318131584e-10
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "shear_ratio": [
+    532.1694754024093,
+    532.1694754024094
+   ],
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 53.689713395988214,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 17.994113355118316,
+       "values": [
+        17.985920239849566,
+        17.99411335511786
+       ]
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 53.689713395988214,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 17.994113355118316,
+       "values": [
+        17.985920239849534,
+        17.99411335511786
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 18.400811187464583,
+   "w": 0.009483382662885972
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T18:12:57+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "3b714d11952d",
+  "start": "2026-12-22T18:12:45+00:00"
+ },
+ "solver": "wall",
+ "trial": false
+}

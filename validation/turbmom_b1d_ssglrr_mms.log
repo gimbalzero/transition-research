@@ -1,0 +1,25 @@
+plane2   F1 0.0        U err 5.96e-05 order 2.00  R err 2.77e-05 order 2.00  s err 1.57e-05 order 2.00
+plane2   F1 1.0        U err 5.71e-05 order 2.00  R err 2.27e-05 order 2.00  s err 1.73e-05 order 2.00
+plane2   F1 0.5        U err 5.85e-05 order 2.00  R err 2.59e-05 order 2.00  s err 1.64e-05 order 2.00
+plane2   F1 published  U err 5.71e-05 order 2.00  R err 2.27e-05 order 2.00  s err 1.73e-05 order 2.00
+sym      F1 0.0        U err 7.71e-06 order 2.00  R err 5.74e-06 order 2.00  s err 3.96e-06 order 2.00
+sym      F1 1.0        U err 7.47e-06 order 2.00  R err 3.54e-06 order 2.00  s err 3.91e-06 order 2.00
+sym      F1 0.5        U err 7.66e-06 order 2.00  R err 4.97e-06 order 2.00  s err 3.95e-06 order 2.00
+sym      F1 published  U err 7.47e-06 order 2.00  R err 3.54e-06 order 2.00  s err 3.91e-06 order 2.00
+point    F1 0.0        U err 1.09e-05 order 2.00  R err 6.24e-06 order 2.00  s err 4.22e-06 order 2.00
+point    F1 1.0        U err 9.98e-06 order 2.00  R err 3.99e-06 order 2.00  s err 4.25e-06 order 2.00
+point    F1 0.5        U err 1.06e-05 order 2.00  R err 5.42e-06 order 2.00  s err 4.25e-06 order 2.00
+point    F1 published  U err 9.98e-06 order 2.00  R err 3.99e-06 order 2.00  s err 4.25e-06 order 2.00
+annulus  F1 0.0        U err 6.83e-05 order 2.00  R err 1.73e-05 order 1.99  s err 9.87e-06 order 1.99
+annulus  F1 1.0        U err 7.96e-05 order 2.00  R err 1.32e-05 order 2.00  s err 1.04e-05 order 2.00
+annulus  F1 0.5        U err 7.36e-05 order 2.00  R err 1.54e-05 order 2.00  s err 1.00e-05 order 1.99
+annulus  F1 published  U err 7.96e-05 order 2.00  R err 1.32e-05 order 2.00  s err 1.04e-05 order 2.00
+axis     F1 0.0        U err 2.54e-05 order 2.00  R err 1.53e-05 order 2.00  s err 1.74e-06 order 2.00
+axis     F1 1.0        U err 2.10e-05 order 2.00  R err 1.11e-05 order 2.00  s err 1.33e-06 order 2.00
+axis     F1 0.5        U err 2.38e-05 order 2.00  R err 1.37e-05 order 2.00  s err 1.56e-06 order 2.00
+axis     F1 published  U err 2.10e-05 order 2.00  R err 1.11e-05 order 2.00  s err 1.33e-06 order 2.00
+   F1 from 0.010 to 1.000
+plane2   F1 switching  U err 8.10e-05 order 2.77  R err 4.40e-05 order 2.27  s err 2.72e-05 order 2.21
+   F1 from 0.001 to 1.000
+annulus  F1 switching  U err 1.30e-04 order 2.00  R err 2.43e-05 order 2.00  s err 1.19e-05 order 2.00
+passed 22 of 22
