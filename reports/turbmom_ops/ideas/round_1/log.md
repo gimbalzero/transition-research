@@ -33,3 +33,11 @@ frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow
 
 ## Counts for the register
 - Data pack: 0 solves, 0 forms. 12 pipe conditions and 3 boundary layers read, all calibration flows.
+
+## Names (rule of 2026-12-23; agents already running were named afterwards and weren't told)
+Maya runs the round. Seeders: Greta granular; Pavel plasma; Stella discs, stars, oceans; Lin polymers and active matter; Marta measurements; Bruno assumption breaker; Noor invented from nothing; Theo invented method;
+Houda stage magic; Kofi gaits with volcanology. Chooser: Emil. Librarian: Vera.
+Growers: Tessa negative twin; Ines lock or tumble; Jonas all-round room; Carla round-trip test; Milo middleman; Anouk body with two feet; Ravi birthmark; Freya stir the spin.
+Cards that go to examiners carry no names.
+
+**Sealed opinion.** The coordinator asked Maya which idea she'd bet on and which was wrongly left in the bank. Whoever manages the round shouldn't rank it while it runs, so the answer is written down and sealed until the verdicts are in: sha256 `aa55a6158dc1b0427d75fab8acab6c2c976b9b449fd278c312f230e950a17005`.
