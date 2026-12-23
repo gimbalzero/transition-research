@@ -261,6 +261,12 @@ A refit of A (section 10, option a) would be **a new fit**, not version 1's cons
 
 ## 15. S-DAMP-4: one refit of A, then untouched flows (written before the fit)
 
+> **Correction, 2026-12-23** (found by Nadia reading the script, ruled by the coordinator). **Open-channel row 19 and annulus row 28 are calibration rows for the driving-eddy form, for A = 24.9 and for anything grown from them.**
+> - *Row 19:* A was fitted on the plain channels at Re_τ 1000.5 and 5186. The first is the same flow as row 19 (Re_b 19999.5), 0.3% apart. The plain channel was on the calibration list; the open-channel twin was named nowhere. Limits committed 2026-12-22 21:57:59 UTC (a127f489), A at 21:58:07 (4a55109a); the twins were first named on 2026-12-23 at 07:58:18 (71ee2a06).
+> - *Row 28:* the "blind" plain channel at half-gap Re_b 2450 lies 1.8% from it (radius ratio 0.99). It was compared with data and counted in lines B2 and B3; no constant was set there.
+> - So "off the rows", "off-row" and "blind" below don't hold for these two flows. The outcome stands: the form failed, also in the pipes at 361 and 550. A = 24.9 was used again only in the control of the [wall-layer examination](wall_layer_exam/verdicts.md), as far as found.
+
+
 Coordinator's decision 2026-12-22: option a, once. [Script](../b1d/screens/low_re_refit.py): objective, all limits and the untouched flows are in its
 header, committed before the fit. **If any line misses, the driving-eddy form is finished: no fourth variant, no second fit.**
 
