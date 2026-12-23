@@ -521,4 +521,5 @@ starts of the second code failed at level 0 where the log had an unsettled solve
 cannot cover it. r = 0.6 agreed as before. The page had r = 0 as "does not settle" and compares nothing there; what the log printed
 for it was the end point of a solve without a result. As for the floors log before, such a solve now prints no value (it goes to
 stderr), and the page says that the 4e-4 was one run's. Nothing is hidden by it: "settled False; agrees False" is still compared.
-Repeats here: three runs on AVX-512, each 4.1e-4 away, and one on emulated AVX2, 2.9e-2 away; settled False every time. The new log is the same on both.
+Repeats here: three runs on AVX-512, each 4.1e-4 away, and one on emulated AVX2, 2.9e-2 away; settled False every time. The new log is the same on both. A second GitHub run (51386566135, AMD EPYC 9V45,
+class `x86v4-skylakex`) failed on the old log in the same place.
