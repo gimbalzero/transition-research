@@ -1,6 +1,6 @@
 # T-ID and T-ROT: which pressure constants does shear without rotation leave open, and can rotating shear set them?
 
-**Status:** plan, 2026-12-23. [Gate](../judge/v2_tid_gate.md): **both stages GO WITH CONDITIONS;** its changes 1 to 11 are in, in its words. **Neither stage has been run on real data.** The combined made-up check differs in one point from what the judge reports (section 5), so stage one waits. All the data have been seen before, so this is blind to the outcome only.
+**Status:** plan, 2026-12-23. [Gate](../judge/v2_tid_gate.md): **both stages GO WITH CONDITIONS;** its changes 1 to 11 are in, in its words. **Neither stage has been run on real data.** [Final ruling](../judge/v2_tid_gate_final.md) after the combined made-up check: **stage one GO;** its text changes A and B are in. All the data have been seen before, so this is blind to the outcome only.
 Replaces T-ID on the [option page](version2_options.md), which was [NO GO](../judge/v2_options_gate.md). Code: `validation/turbmom_v2_tid_common.py`; runner, closed without a GO: [tid_run.py](screens/tid_run.py); made-up data: `validation/turbmom_v2_tid_madeup`, `turbmom_v2_trot_madeup`, `turbmom_v2_tid_rotation` (`.py` / `.log`).
 
 **Purpose.** SPEC section 9 (second exception) lets a stress-transport version calibrate on rotating shear only if the list without rotation leaves a *named constant* open. T-ID decides that. **No outcome says anything about a class of laws being dead.**
@@ -64,6 +64,10 @@ The constants are extrapolated in Re_λ by an assumed trend.
 
 **An OPEN counts only if,** along the interval of a constant that is open, the others refitted, the lower end of the window at P/ε 1.56 changes by at least 0.15, or b_12(R = −1/2)/b_12(0) at P/ε 1.56 changes by at least 0.15. Otherwise the outcome is OPEN, NOT COUNTED, and the exception may not be used. Limits set by the judge on 2026-12-23, after made-up widths were seen. (The changes are narrowed like the widths.)
 
+No misfit was found. This does not show that one set holds at all shear numbers. In made-up data where the constants switch between LRR's and SSG's from slow to fast shear, the check missed 6 of 80 sets with both trend forms. With one law it raised a false alarm in 2 of 80. Smaller or other changes were not tested, and SSG's quadratic slow term is not seen at all. *(The judge's sentence, to stand beside every outcome other than MISFIT.)*
+
+UNDECIDED always keeps the exception shut. If the two forms give FIXED and OPEN, NOT COUNTED, what may be said and done is as for OPEN, NOT COUNTED: the law may be fitted on the list alone, and the constant at its yardstick is named. If either form gives MISFIT, it is treated as MISFIT. If one gives OPEN, COUNTED and the other FIXED or OPEN, NOT COUNTED, the law may be fitted on the list alone, and the report says that the answer depends on the assumed trend.
+
 What each outcome allows one to say: the table in section 4 of the [gate](../judge/v2_tid_gate.md).
 
 **Printed beside, no verdict:** the fitted trend; width over yardstick for each constant; both ends of the rotation window; the pipe's share; l at P/ε 1 and 1.66, which answers to g1 against g1\*; the same fit with fixed offsets only, with shear numbers below 10 only, without the log layer, with half the time step, with the quadratic term. P1's lines L2 and L3 are dropped: they need a dissipation equation.
@@ -83,7 +87,7 @@ The complete rule, six sets per case. Times, start shear numbers and Reynolds nu
 | SSG, but LRR in the fast runs | 0 | 0 | 0 | 5 | 1 |
 
 - The true value lies inside its interval in 90 to 97% of the cases at the right error size. The fitted trend comes back within 0.005 of the one put in (median).
-- **Different from the gate's report, so stage one was not run.** The judge found penalties of 8.2 to 18.6 on the slow runs for two laws, all above 7.81. Here they run from 5.0 to 22.2 and three of twelve sets stay below. With 40 sets per case (`turbmom_v2_tid_penalty.log`) two laws give MISFIT with both forms of the trend in 71 of 80, and in neither in 6 of 80; one law gives MISFIT in 2 of 80. So the check works, but about one time in thirteen it misses.
+- **Two laws, one for slow and one for fast shear:** no FIXED and no counted OPEN in the twelve sets run through the complete rule. *This differed from the gate's report, so stage one waited for the final ruling.* The judge had found penalties of 8.2 to 18.6 on the slow runs for two laws, all above 7.81. Here they run from 5.0 to 22.2 and three of twelve sets stay below. With 40 sets per case (`turbmom_v2_tid_penalty.log`) two laws give MISFIT with both forms of the trend in 71 of 80, and in neither in 6 of 80; one law gives MISFIT in 2 of 80. So the check works, but about one time in thirteen it misses.
 - *UNDECIDED at f = 1* is g4 sitting at its yardstick: open with one form of the trend, fixed with the other. Both forbid the exception.
 - **Weak points:**
   1. *The answer turns on the size of the errors within a factor of two,* and they are chosen. That is why width over yardstick is printed.
