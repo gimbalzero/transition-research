@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from scipy.stats import ttest_ind
 
-from turbmom_v2_hst_rehearsal import accept
+from turbmom_v2_hst_rehearsal import accept, campaign, world
 
 
 def records(n, T, apart, rng, p=1):
@@ -26,6 +26,30 @@ def records(n, T, apart, rng, p=1):
 def pilot(x):
     b = x[:, :300, 0].reshape(len(x), 10, 30).mean(2)
     return ttest_ind(b[:, :5], b[:, 5:], axis=1).pvalue > .01
+
+
+def mixed(n, T, apart, slow_only, rng):
+    """seven numbers, the first is ln k; slow_only: the others are independent every 20 shear times"""
+    x = records(n, T, apart, rng, 7)
+    if slow_only and apart != 20:
+        x[:, :, 1:] = records(n, T, 20, rng, 6)
+    return x
+
+
+def independence(x):
+    """shear times per independent sample, per record and number: 1 + 2 sum of the autocorrelation up to its first zero"""
+    T = x.shape[1]
+    F = np.fft.rfft(x - x.mean(1, keepdims=True), 2 * T, axis=1)
+    c = np.fft.irfft(abs(F)**2, axis=1)[:, :T // 2]
+    c = c / c[:, :1]
+    c[:, 0] = .5
+    return 2 * np.where(np.cumsum(c <= 0, axis=1) == 0, c, 0).sum(1)
+
+
+def verdict(x, block, least=8):
+    if len(x) // block < 2 * least:
+        return "not decided"
+    return "pass" if accept(x, block) else "fail"
 
 
 if __name__ == "__main__":
@@ -46,3 +70,35 @@ if __name__ == "__main__":
             x[:, :, 0] += d * np.linspace(0, 1, 3000)
             row.append(np.mean([accept(r) for r in x]))
         print(f"   S t 3000, independent every {apart:2d}: passes " + ", ".join(f"drift {d}: {v:.0%}" for d, v in zip((0, .5, 1, 2), row)))
+
+    print("\n3. Cure: block = the larger of 40 and M x the longest independence time among the seven numbers; at least 8 blocks per half, else 'not decided'")
+    print("   time measured as in the run driver (autocorrelation summed to its first zero). thrown out / not decided, no drift; then the share caught (test fails) at a drift of 1 and 2 fluctuations")
+    for T in (3000, 4000):
+        for slow_only in (True, False):
+            for apart in (20, 40, 80):
+                sets = []
+                for d in (0, 1, 2):
+                    rng = np.random.default_rng(3)
+                    f = lambda L, s: mixed(600, L, apart, slow_only, rng) + s * np.linspace(0, 1, L)[None, :, None] * (np.arange(7) == 0)
+                    pil, x = f(300, 0), f(T, d)
+                    sets.append((x, independence(pil).max(1), independence(x).max(1)))
+                for where in ("pilot", "own", "longer"):
+                    row = []
+                    for M in (2, 3, 4):
+                        out = []
+                        for x, tp, to in sets:
+                            t = tp if where == "pilot" else to if where == "own" else np.maximum(tp, to)
+                            v = [verdict(r, max(40, int(np.ceil(M * ti)))) for r, ti in zip(x, t)]
+                            out.append((v.count("fail") / len(v), v.count("not decided") / len(v)))
+                        row.append(f"M {M}: {out[0][0]:4.1%} / {out[0][1]:4.0%}; {out[1][0]:3.0%} {out[2][0]:3.0%}")
+                    med = np.median(sets[0][1] if where == "pilot" else sets[0][2] if where == "own" else np.maximum(sets[0][1], sets[0][2]))
+                    print(f"   S t {T}, true time {apart} for {'ln k, 20 for the rest' if slow_only else 'all seven           '}, {where:6s} (median {med:3.0f})  " + "   ".join(row))
+
+    print("\n4. The readings when the errors come from fewer, longer blocks (errors at 0.7 of the targets, all rules together, 300 sets): share 'varies'")
+    for N in (75, 37, 25, 16):
+        row = []
+        for kind, i in (("all constant", 1), ("all constant", 2), ("rapid", 1), ("L", 2)):
+            rng = np.random.default_rng(1)
+            o = [campaign(world(kind, 0. if kind == "all constant" else 1., rng), .5**.5, 1, 1, 0, (0, 0), 0., rng, nu=N - 1) for _ in range(300)]
+            row.append(np.mean([v[i] == "varies" for v in o]))
+        print(f"   {N} blocks: false, rapid {row[0]:.0%}, L {row[1]:.0%}; true at full size, rapid {row[2]:.0%}, L (g1 by 60%) {row[3]:.0%}")
