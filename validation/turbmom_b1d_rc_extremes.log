@@ -1,0 +1,32 @@
+S-A-RC / SST-VRC against the second code at off-row extremes; diff in units of 0.1 % (pass <= 1.000) [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_rc.py sha256:656c74d21a8ddb9cdb21dee3638cdb5f02c7a0fec56f3a0175a596a309646afe; src/turbmom/b1d_second.py sha256:3458d9c868e80f053cc07416afd8e942acab2c8363b6ae57958f53cc9db0b823]
+channel_Ro2.5  sa   laminar      Retau_unstable   first 306.223 second 306.215 diff   0.025 PASS
+channel_Ro2.5  sa   laminar      Retau_stable     first 302.906 second 302.9 diff   0.021 PASS
+pipe_N0.3      sa   turbulent    lambda           first 0.0131667 second 0.0131658 diff   0.065 PASS
+pipe_N0.3      sst  turbulent    lambda           first 0.0145172 second 0.0145169 diff   0.023 PASS
+pipe_N3        sa   laminar      lambda           first 0.000640006 second 0.00064 diff   0.009 PASS
+pipe_N3        sst  laminar      lambda           first 0.000640006 second 0.00064 diff   0.009 PASS
+curved_R3.5    sa   turbulent    Cf_convex        first 0.00158234 second 0.0015823 diff   0.025 PASS
+curved_R3.5    sa   turbulent    Cf_concave       first 0.00438163 second 0.0043814 diff   0.051 PASS
+curved_R3.5    sst  turbulent    Cf_convex        first 0.00212494 second 0.00212488 diff   0.025 PASS
+curved_R3.5    sst  turbulent    Cf_concave       first 0.00425294 second 0.00425291 diff   0.006 PASS
+curved_R35     sa   turbulent    Cf_convex        first 0.00396505 second 0.00396485 diff   0.049 PASS
+curved_R35     sa   turbulent    Cf_concave       first 0.00467968 second 0.00467945 diff   0.049 PASS
+curved_R35     sst  turbulent    Cf_convex        first 0.0041025 second 0.00410236 diff   0.033 PASS
+curved_R35     sst  turbulent    Cf_concave       first 0.00454786 second 0.00454776 diff   0.023 PASS
+{'PASS': 14, 'FAIL': 0, 'unsettled': 0}
+laminar switch: first code state and max mu_t/mu per start; second code max mu_t/mu; diff in units of 0.1 %
+channel_Ro1.90 sa   first mu_t/mu 1.015 1.015  second mu_t/mu 1.014
+channel_Ro1.90 sa   Retau_unstable   turbulent first 312.583 second 312.568 diff   0.045 PASS
+channel_Ro1.90 sa   Retau_stable     turbulent first 290.283 second 290.274 diff   0.031 PASS
+channel_Ro1.91 sa   first mu_t/mu 0.991 0.991  second mu_t/mu 0.991
+channel_Ro1.91 sa   Retau_unstable   laminar   first 311.565 second 311.551 diff   0.045 PASS
+channel_Ro1.91 sa   Retau_stable     laminar   first 289.884 second 289.875 diff   0.030 PASS
+pipe_N0.97     sa   first mu_t/mu 1.069 1.069  second mu_t/mu 1.069
+pipe_N0.97     sa   lambda           turbulent first 0.00101254 second 0.00101247 diff   0.068 PASS
+pipe_N0.98     sa   first mu_t/mu 0.930 0.930  second mu_t/mu 0.930
+pipe_N0.98     sa   lambda           laminar   first 0.000953506 second 0.000953494 diff   0.013 PASS
+pipe_N1.84     sst  first mu_t/mu 1.027 1.027  second mu_t/mu 1.027
+pipe_N1.84     sst  lambda           turbulent first 0.00103165 second 0.00103163 diff   0.014 PASS
+pipe_N1.86     sst  first mu_t/mu 0.955 0.955  second mu_t/mu 0.955
+pipe_N1.86     sst  lambda           laminar   first 0.000999028 second 0.000998982 diff   0.046 PASS
+{'PASS': 8, 'FAIL': 0, 'unsettled': 0}

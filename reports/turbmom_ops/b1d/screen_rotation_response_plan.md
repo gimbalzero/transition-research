@@ -182,3 +182,6 @@ The ruling was sent before the runs were made but reached me only after they had
 | rotating pipe Re_b 44001, N = 0.5, 1 | rotating pipe rows at Re_b 133000; plain pipe 44000 is another flow (N is not 0) | - |
 
 At strong rotation some two-wall means happen to equal a plain row's friction (10000 at Ro 1.5, 5000 at Ro 0.75); the walls differ and the flow is not the plain one, so these stay.
+
+**Correction after the audit (the table above is incomplete and its first line wrong).** The rotating channel at Re_b 20000, Ro = 0 is the same solution as the frozen row `open_channel` Re_b 19999.5 (distance 0, not "7%"), solved with the published set,
+five swaps and EB-RSM; Re_b 20000 at Ro = 0.05 is within 1.0% of it. The table compared with plain-channel rows only. See [the report](screen_rotation_response.md), "Corrections after the audit", and `judge/v2_rotation_response_audit.md`.

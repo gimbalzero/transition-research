@@ -42,14 +42,14 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
 | SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | **First in the queue: decides version 2's direction.** Six flows (run 1) running at 52dfa9cf, run 2 complete, two-wall cases rerun from each wall's own start at c4559a0f, all unopened. Published in two parts: 99 wall rows first, sink and supersonic (13) after their method is committed ([rulings and decision](judge/b1d_baseline_rsm_wall_gate.md)). Owed: page fixes, part-two freeze, difference check |
 | Launder-Sharma k-ε | `claude/b1d-baseline-ke` | scored once at c75d57e3: 16 of 110 wall rows, [audit](judge/b1d_ke_run1_audit.md) upheld with limits (its one rotation pass is a coincidence; rough walls cannot run; injection/suction not verified; free shear not run). Merged; its free-shear files (`*ke_free*`, `*ke_second_free*`) wait for the free-shear solver: when that is merged, `git checkout 57c6276 --` those eight files |
 | Algebraic structure-based model (Langer & Reynolds 2003) | `claude/b1d-baseline-asbm` | **dropped** 2026-12-22 (857bb5a7): can't be stated from public text. Two forms of its near-wall length pass the test committed first, so the form is not settled |
-| S-A-RC, SST-VRC (side columns on F3, never scored) | `claude/b1d-baseline-rc` | [judged with limits](judge/b1d_baseline_rc_gate.md); running at 214ddad since 18:06 UTC |
+| S-A-RC, SST-VRC (side columns on F3, never scored) | merged from `claude/b1d-baseline-rc` | [audited with limits](judge/b1d_rc_audit.md); read the table with [its page](b1d/rc_table_README.md) |
 
 ## Our rule
 
 - **Version 1 (`principle-c1`): 30 of 115, published once and [audited](judge/b1d_v1_free_audit.md), upheld with limits.** 19 of its own 50 calibration rows, 11 of the 65 others (S-A 20,
   k-ω 12, SST 14): it leads nobody. Free shear 1 of 5, though all five are its calibration flows. Quote it only with [run_v1_free/README.md](b1d/run_v1_free/README.md).
   Which assumption broke, by group of rows: [diagnosis](b1d/run3/diagnosis.md) (not judged). New on the list: its damping is wrong at low Reynolds number.
-- **Version 2's direction is chosen** (2026-12-23 06:05 UTC, [page](b1d/version2_direction.md)): stress transport that also carries the eddies' direction; packages P1, P2, P3 and test D run in parallel. SSG/LRR-omega is audited: [UPHELD WITH LIMITS](judge/b1d_rsm_run_audit.md).
+- **Version 2's direction is chosen** (2026-12-23 06:05 UTC, [page](b1d/version2_direction.md)): stress transport that also carries the eddies' direction; P3 stopped, P2 failed, test D takes away the channel half of the reason (last two with the judge); P1 makes its one run, then the direction is decided again. SSG/LRR-omega is audited: [UPHELD WITH LIMITS](judge/b1d_rsm_run_audit.md), merged here; quote its counts from [its page](b1d/rsm_column/README.md) only.
 - **Version 2: no candidate stands.** What was learnt today, all screen-grade:
   - One rotation-blind life per eddy with isotropic return fails the rotating pipe ([audit](judge/v2_screen_result_audit.md)) and can't carry
     enough shear stress ([judge](judge/v2_rival_and_renew.md)). The direction-dependent law fails 13 of 17 checks on record; its last

@@ -1,0 +1,222 @@
+{
+ "column": "S-A-RC",
+ "format": "b1d-rc-side-1",
+ "grid_cap": null,
+ "model": "sa_rc",
+ "provenance": {
+  "commit": "214ddad980cb3a6e46c44a6fc3e01117123a16b6",
+  "script": "tools/b1d_rc_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_rc.py": "656c74d21a8ddb9cdb21dee3638cdb5f02c7a0fec56f3a0175a596a309646afe",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2"
+  },
+  "tool_sha256": {
+   "tools/b1d_rc_rows.py": "aae5a9bb87cb2e329bb5afb3291127b09552e8ed3a6a1ee238e6a273cc08bc51",
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "curved_channel.Cf_concave.R3.Re87000": {
+   "column": "S-A-RC",
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       0.004210468643755043,
+       0.004199133593297353,
+       0.004196382640706571,
+       0.004195696592203281,
+       0.004195525981613064
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       0.004210468643779299,
+       0.004199133593297356,
+       0.004196382640706569,
+       0.004195696592203277,
+       0.0041955259816130585
+      ]
+     }
+    ]
+   },
+   "gap_mean": 0.004180959463334551,
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 3.0
+   },
+   "newton_correction": {
+    "main": 2.690854047469377e-08
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "notes": [],
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 176.97625001120028,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004196382641061211,
+       "values": [
+        0.004199133593297353,
+        0.004196382640706571
+       ]
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 176.97625001120042,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.004196382641061214,
+       "values": [
+        0.004199133593297356,
+        0.004196382640706569
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.0053248391034482765,
+   "w": 0.01
+  },
+  "curved_channel.Cf_convex.R3.Re87000": {
+   "column": "S-A-RC",
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       0.0013543885786631079,
+       0.0013533030368478424,
+       0.0013529536407358522,
+       0.0013528304130713336,
+       0.0013527822900704339
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       0.0013543885786352313,
+       0.0013533030368478437,
+       0.0013529536407358555,
+       0.001352830413071334,
+       0.0013527822900704317
+      ]
+     }
+    ]
+   },
+   "gap_mean": 0.001348348396402788,
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 3.0
+   },
+   "newton_correction": {
+    "main": 2.690854047469377e-08
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "notes": [],
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 177.0909262839948,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0013533030368478808,
+       "values": [
+        0.0013543885786631079,
+        0.0013533030368478424
+       ]
+      },
+      {
+       "grids": [
+        200,
+        400
+       ],
+       "iteration_converged": true,
+       "nut_max": 177.09092628399486,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 0.0013533030368478797,
+       "values": [
+        0.0013543885786352313,
+        0.0013533030368478437
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 0.002463339108045977,
+   "w": 0.01
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T18:38:40+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "b9bf93f863e5",
+  "start": "2026-12-22T18:37:48+00:00"
+ },
+ "solver": "wall",
+ "trial": false
+}

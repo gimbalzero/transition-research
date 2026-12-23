@@ -1,5 +1,16 @@
 # Screen S-ROT: why the published SSG/LRR-omega responds too strongly to rotation
 
+## After the audit (UPHELD WITH LIMITS; [report](../judge/v2_rotation_response_audit.md)). Read this first
+
+**Not upheld: "No flow on a scored row was solved."** See section "Corrections after the audit" at the end.
+
+**May say (screen-grade, off the rotating rows):** replacing the LRR pressure-strain constants by the SSG ones removes most of the unstable-wall deficit at Re_b 20000 (28 of 34 points at Ro 0.9), within a stress-only form.
+The published model runs essentially on LRR constants in these rotating flows. "Cancels too little" is not the channel's explanation. The pipe is undecided.
+
+**May not say:** that no scored row was solved, or that the cases were checked across all flow names; that blending, the slow term or the rapid term is *the* cause; that SSG constants would pass rotating rows
+(the stable wall is +10% raw at Ro 0.9, and the unrotated error grows from 2.0 to 5.2%); that check 3 supports "too little" in the channel; that 0.89 to 1.11 is a measurement, or holds at every Reynolds number;
+that eddy direction is required, or not required, by the friction rows.
+
 **Screen-grade, not judged, not evidence.** [Plan](screen_rotation_response_plan.md) committed before any number (0592796); design: [v2_rotation_response_design](../discriminator/v2_rotation_response_design.md).
 No flow on a scored row was solved, no constant of our rule was set. Scripts and logs: `validation/turbmom_screen_rot_data.py`, `_budget.py`, `turbmom_screen_rot.py` (tables: `_report_common.py`); saved solves `screen_rot_runs.jsonl`.
 
@@ -147,3 +158,34 @@ The first version is at commit a09e14f (`git show a09e14f:reports/turbmom_ops/b1
 - Check 3: "So the test says the published form fails across the whole range, chiefly where turbulence is suppressed or decaying, not that it fails everywhere." Replaced by the per-R table with the decaying cases apart.
 - EB-RSM pipe: "N 0.5 +2%, N 1 -60%" (rests on an N = 0 solve on a row; no longer quoted).
 - Run 1 at Re_b 10000 and its saved solves included the point Ro = 0.05 (removed, amendment 1 of the plan).
+
+## Corrections after the audit
+
+**1. A scored row was solved (corrects "No flow on a scored row was solved").** The rotating channel at Re_b 20000, Ro = 0 (half gap 1, two walls) is by symmetry the half channel to a symmetry plane with the same viscosity: the frozen row
+`open_channel` Re_b 19999.5 (Re_τ 994). This screen gives U_b+ = 19.605; the scored column gives 19.605 to 19.606 there. It was solved with the published set, all five swaps and EB-RSM, and is still in the script, so a replay solves it again.
+My check compared it with plain-channel rows only; neither did the ruling on the hand comparison name this case. Re_b 20000 at Ro = 0.05 is a near copy (two-wall mean friction 1.0% below). The published model's column had been opened before the screen.
+**Consequence:** the five swaps' unrotated errors (+5.2, +2.0, +7.6, -4.2, +21.4%) are now seen on a scored row outside the calibration list; a later law that picks SSG constants, or a mix, cannot call that row unseen.
+
+**2. Raw errors at Ro 0.9, unstable wall** (every E divides by that solve; the conclusion holds without it):
+
+| published | P-SSG | P-LRR | RAP-SSG | SLOW-SSG | SCALE-ε |
+|---|---|---|---|---|---|
+| -32.7 | -1.3 | -32.7 | -6.0 | -18.6 | -27.6 |
+
+**3. What run 2 supports.**
+- *Not blending.* The judge printed F1: at least 0.998 at Ro 0.45 and 0.9 in the channel (about 0.73 only mid-channel at Ro 1.2), at least 0.87 (N 0.5) and 0.92 (N 1) in the pipe.
+- *The shifts do not add:* +21.3 and +19.0 make 40.3, against 27.8 together.
+- *"Rapid" and "slow" are bundles.* The judge's own single swaps (his screens: first code, one start, 400 cells, after the fact; not rerun here), E at Ro 0.9: C1* alone -12.2; C3* alone -12.9 (unrotated error +37.5%); C4 alone -33.1; C1 or C2 alone about -35;
+  C5 alone to 0.2 did not converge. C1* multiplies production and neither C1* nor C3* cancels the rotational source. Varying C5 alone within each set (same report) moves E by less than the change between the sets, so the cancelled share is not the lever.
+- EB-RSM uses the SSG share and gives +23 (unconverged) against -6 for P-SSG: the constant set is not the only control.
+
+**4. Check 3.** H is earned by the plan's letter, not as support for "too little". Without the two decaying cases, errors reach 0.10 and vary by 0.06, but the C5 spread is 0.29 (0.22 with C1*P removed), under the 0.3 line: that would read **undecided**.
+The sign, not reported above: the rapid term opposes the shear stress, and the LRR set (the one active in the channel) opposes **too much** at R = -1, -0.5, 0 (model minus data +0.24, +0.21, +0.10), not too little; only R = -1.5 and +0.5 miss the other way or at another sign.
+SSG without C1*P is within 0.02 in the signed mean at R = -1 and 0, -0.08 at -0.5. The data sit at S k/ε of about 7 to 30, far from near-equilibrium channel turbulence.
+
+**5. The integrated share 0.89 to 1.11 is a conditional number:** Re_b 19000, N = 1 only (5300: 0.74 to 1.26 at N 1, 0.62 to 1.38 at N 0.5); the two ends are the two possible signs of u_θu_z, not an error bar; it assumes the published slow term,
+no dissipation of u_θu_z and estimated ε (at the lower end, doubling ε gives 0.78, tripling 0.67); the slow integral comes almost wholly from r/R > 0.85, where a homogeneous slow term is least trustworthy. The published share, 0.38 to 0.45, is short of the need in all four cases, on these conditions.
+
+**6. Run 1:** with both sides over their own Ro = 0 the picture is not quite the same: the Reynolds-number change at Ro 0.9, unstable wall, is 0.162 (0.724 to 0.562), over L's 0.15 line; raw it is 0.145. B also passes narrowly.
+
+**7. Pipe swaps** (not a planned reading): P-SSG leaves the N = 1 raw error at -42.6 against -40.3. What removes the channel deficit does not touch the pipe's.
