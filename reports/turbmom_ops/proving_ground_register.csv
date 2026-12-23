@@ -1,0 +1,19 @@
+full,form,name,mode,switches,M,flows
+,,before this register: the controls and published models of the first builds (once per candidate and flow),before-register,,99,"mixing length 20, version 1 24, k-eps 3, LRR-IP 3, LRR-QI 3, SSG 3, wrong dimension 20, frame dependent 23"
+,,before this register: two deliberate cheats tried on the bench (echo of the stress; a per-flow factor on version 1),before-register,,16,"8 wall profiles each"
+2eaf0ce6bb41,fb863bd879a0,mixing length with van Driest damping,exact,,0,
+2eaf0ce6bb41,fb863bd879a0,mixing length with van Driest damping,evaluate,,8,wall profiles
+cda024fc8ba1,8d03b026616e,principle-c1 (version 1),exact,,0,
+cda024fc8ba1,8d03b026616e,principle-c1 (version 1),evaluate,row-profiles,12,wall profiles + ROW PROFILES
+6ad8ed20d361,c435539d036f,k-epsilon eddy viscosity (blind to rotation),exact,,0,
+6ad8ed20d361,c435539d036f,k-epsilon eddy viscosity (blind to rotation),evaluate,,6,"plain shear, 3 histories, decay, rotating shear"
+1169cf9bce1e,182d4bb1fd2b,"LRR, isotropisation of production",exact,,0,
+1169cf9bce1e,182d4bb1fd2b,"LRR, isotropisation of production",evaluate,,6,"plain shear, 3 histories, decay, rotating shear"
+7ec950bc6784,182d4bb1fd2b,"LRR, quasi-isotropic form",exact,,0,
+7ec950bc6784,182d4bb1fd2b,"LRR, quasi-isotropic form",evaluate,,6,"plain shear, 3 histories, decay, rotating shear"
+a31be0c60703,182d4bb1fd2b,"Speziale, Sarkar & Gatski (1991)",exact,,0,
+a31be0c60703,182d4bb1fd2b,"Speziale, Sarkar & Gatski (1991)",evaluate,,6,"plain shear, 3 histories, decay, rotating shear"
+52c1dd5d2601,5042b2d9b4d7,control: wrong dimension,exact,,0,
+52c1dd5d2601,5042b2d9b4d7,control: wrong dimension,evaluate,,8,wall profiles
+c3aaeb326575,ab3012085b89,control: frame dependent,exact,,0,
+c3aaeb326575,ab3012085b89,control: frame dependent,evaluate,,14,"wall profiles; plain shear, 3 histories, decay, rotating shear"
