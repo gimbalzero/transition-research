@@ -1,7 +1,7 @@
-second code, SST with and without the correction, rotating channel off the rows [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_rc.py sha256:bf779d09c819cd859cdc8e00034ae9123da97523b9abe60c07a7795b5d86995f; src/turbmom/b1d_second.py sha256:3458d9c868e80f053cc07416afd8e942acab2c8363b6ae57958f53cc9db0b823]
+second code, SST with and without the correction, rotating channel off the rows [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_rc.py sha256:ac79d9b3bf81806f22401f60024a6fb5d890876fb67b64296d8fc29c27dcce9d; src/turbmom/b1d_second.py sha256:3458d9c868e80f053cc07416afd8e942acab2c8363b6ae57958f53cc9db0b823]
 ro_1_0 {'flow': 'rotating_channel', 'Re_b': 20000, 'Ro': 1.0, 'utau': 0.05}
 ro_2_2 {'flow': 'rotating_channel', 'Re_b': 20000, 'Ro': 2.2, 'utau': 0.05}
 ro_1_0 SST     converges         flag True change  5.1e-06 elements 40 mu_t/mu 145 Retau_unstable 1018.75 Retau_stable 1018.75
 ro_2_2 SST     converges         flag True change  5.1e-06 elements 40 mu_t/mu 145 Retau_unstable 1018.75 Retau_stable 1018.75
-ro_1_0 SST-VRC does NOT converge flag False change  1.0e+00 elements 160 mu_t/mu 1.31e+03 Retau_unstable 4.02395e+69 Retau_stable 4.02395e+69
-ro_2_2 SST-VRC does NOT converge flag False change  2.0e-01 elements 160 mu_t/mu 7.84 Retau_unstable 337.034 Retau_stable 255.343
+ro_1_0 SST-VRC does NOT converge
+ro_2_2 SST-VRC does NOT converge
