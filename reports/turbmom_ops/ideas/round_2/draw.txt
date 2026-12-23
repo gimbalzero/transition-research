@@ -1,0 +1,4 @@
+Drawn once with: shuf -n 3 fields.txt (round one's list without its three drawn fields), 2026-12-23. No redraw.
+- insurance and actuarial science
+- carpentry joints
+- glaciology
