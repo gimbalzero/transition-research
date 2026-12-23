@@ -167,3 +167,7 @@ Free flows living on savings (wakes behind bodies, merging and decaying wakes, g
 - Jonas: is separated width a geometric quantity you can give me for smooth bodies?
 - Freya: F4 is blind to rotation; what would your stir write into b?
 - Ines: the disk's K is 2 to 3× high at the right width: it needs more stress per unit energy. Does lock-or-tumble give that?
+
+---
+*Added 2026-12-23 at Maya's invitation, after the librarian's answers; the rest of the card is unchanged. Ravi:*
+"Not mine: the shape of C_mu(r) (published LRR-IP equilibrium, Rodi) and feeding it a layer P/eps (in print; used here before in integral form, at 1/0.78 times my level). Mine as far as I know: taking it as int P / int eps inside a solved closure with a carried birth mark, at C_mu(1)=0.09. That ratio is exactly 1 in a developed channel or pipe; a stress-weighted average, the printed choice, need not be, and I have not computed it."

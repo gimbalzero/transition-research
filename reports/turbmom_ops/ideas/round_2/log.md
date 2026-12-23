@@ -69,3 +69,8 @@ Four more second versions (all beside the first ones). Comparisons are formula t
 Petra saw results and passed none on. *Closed to growers and to Maya* from here on; titles and abstracts give results away. They aren't on the calibration list: such a flow can test, it can't set or choose anything. One channel case at 550 lies near a row's Reynolds number; whether a forced flow counts as near a row is the coordinator's question.
 They also bear on round one's round-trip test, whose forced channel had no open copy.
 
+**Lists of what was looked at** (`cards/seen_<idea>.md`, from scripts and transcripts). Rest places is in (a2d950b). *New in it:* the first card evaluated its share formula by hand as a channel at Re_tau 1000, a data-only condition, not reported before; those rows are calibration rows for this card already, by the ruling.
+**The examination waits** until the lead for direction reports the new lines signed or dropped (Clara's request). No grower computes anything on data meanwhile.
+*A slip of Clara's and a possible one of mine.* A message to me on the breach (17:16 UTC) said in passing what kind of quantity the signed lines use. Two minutes later I wrote the second round's common question 5, which asks all growers for that quantity on the free flows. I didn't quote or mention the message, and the packet and all six first cards had it before (the packet asks for it; each first card compares it for the pipes),
+but I can't show that the message had no part in the wording. For the split this quantity counts as looked at on every free flow for all six.
+
