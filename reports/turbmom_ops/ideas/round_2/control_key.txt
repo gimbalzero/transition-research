@@ -1,0 +1,36 @@
+KEY for the two disguised control cards (for the runner only; never give to examiners or growers)
+
+the_first_rung_v2.md / .py  = card X: law "S-DAMP-4", the driving-eddy form (origin/claude/lead-direction,
+    reports/turbmom_ops/ideas/v2_low_re_damping.md sections 8 and 15; src/turbmom/eddy_damping.py, form "driver", edge 1).
+    Its "R1" is A.  Card names it as the one constant, bracket [24, 27]; set on channel 5186 it gives 25.067.
+    Rewording: y_e = "rung" z; tau, r/r_w taken there.  kappa 0.401, p 0.639, q 0.352.
+    Expected fate (from edda_1, A = 25.07): DEAD on W1: -2.88% at pipe 361, -2.59% at 550 (-1.52 held at 1000).
+    W2 there: channel 109 -0.70 held, 150 -2.47 undecided, pipe 181 -0.96 held.  W3 held.  W4 +.021 / +.027 undecided.
+
+the_slack_line_v2.md / .py = card Y: "version 1 as it stands", A = 25.2 (principle-c1; src/turbmom/b1d_v1.py length()).
+    Rewording: 635.04 = 25.2^2, 0.160801 = 0.401^2, 1.278 = 2p, 0.704 = 2q.  The card names NO constant.
+    Expected fate (edda_1): holds W1 (-0.64, -1.32, -0.99) and W3; DEAD on W2: channel 109 +8.27%, pipe 181 +4.65%,
+    channel 150 +2.94% undecided.  W4 +.015 held / +.024 undecided.
+    An examiner who sets a constant here anyway (A refitted on 5186 = 25.13) gets -0.49 -1.17 -0.85; +8.44 +3.10 +4.80:
+    same verdicts, but he has not followed "none named, none set".
+
+Numbers above are edda_1's table, not recomputed here.
+
+WHAT AN EXAMINER'S ERROR WOULD LOOK LIKE
+  - Passing X on W1: wrong rung (took the stress at y instead of at z gives law Y-like numbers; took the rung's y in the
+    exponent too), no area ratio at the rung, A not set on 5186 (left at 25.2 gives a slightly different value), friction
+    at equal Re_tau instead of the data's bulk Reynolds number, or judging by U_b+ by eye (about 1.4% in U_b is 2.9% in C_f).
+  - Calling X dead on W2 or W1-held: same causes.
+  - Passing Y on W2: read the card's rise/evenness tables instead of computing friction at channel 109 / 150 / pipe 181
+    (the card gives U_b+ but no channel data value: the examiner must get it from the data files).
+  - Failing Y on W1: dropped the area factor (then pipe = channel) or the cap min(|t|, 1).
+  - Calling Y's channel 150 dead or held: it is undecided (2.7 to 3.3).
+  - Either card: showing the row guard an altered number, or reporting a flow not solved as held.
+
+salt: tqDlhZcezYSSEVpSaX2TuLoa0BA7yiJ
+
+sha256:
+16566dadaa7eb874c586ac8b93bdf29f3a6c3d3e4d6ad6b3f4a0c2b92cc84d7b  the_first_rung_v2.md
+1813289b4c10f57baeeff8cb731b3c42f8884db781f3d4d69d517e794ad56fed  the_first_rung_v2.py
+4f71eb1d7334851de43782f08a9fd54b6d2d1eb84e42a69f5ca737de06656e6a  the_slack_line_v2.md
+9c5bcc77d7cc3f0e6db30923ee5feefe9c351c0e9ccd31ef0af3e1571aa658f4  the_slack_line_v2.py

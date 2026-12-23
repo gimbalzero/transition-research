@@ -11,9 +11,10 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 - **The account's usage limit stopped every session from 17:58 to 20:40 UTC.** The weekly allowance read 87% used at 17:58 and resets 2026-12-27
   11:00 UTC. Until then: few sessions, no repeated looks, one background wait per run. The heartbeat fires every three hours.
 - Order: (1) today's merge to main (Theo): Rosa's last run against its judged conditions, or the second code stays out of this merge; one full CI
-  run; exact green commit to main. (2) Row guard dce8f60 and hooks 13bb08b after it, one CI run. (3) Idea round two: both examiners' reports,
-  then the control key. (4) Check 5 of our own simulation, one segment after the other; it stood still from 19:34 until its restart.
-- On hold: idea round one, the forced-channel examples (until round two's verdicts), new sessions.
+  run; exact green commit to main. (2) Row guard dce8f60 and hooks 13bb08b after it, one CI run. (3) Idea round two: examined, controls right
+  ([key opened](ideas/round_2/key_opened.md)): one card alive but untested ("the deductible"), now at prior art, then a fresh judge. (4) Check 5 of our own simulation, one segment after the other; it stood still from 19:34 until its restart.
+- Full CI run 51434576500 on c3290927 (`claude/lead-tools`) is today's merge candidate, expected about 00:20 UTC, 24 December. Don't push to that branch.
+- On hold: idea round one, the forced-channel examples and our own bent-channel simulation (fewer than two survivors), new sessions.
 - The row guard's exempt list of old scripts was allowed to grow once, from five to ten: each entry is tied to the file's sha256, goes when the
   script refuses to run, and the list never grows again (coordinator's decision).
 
