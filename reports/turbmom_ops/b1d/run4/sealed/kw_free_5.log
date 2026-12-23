@@ -1,0 +1,8 @@
+/tmp/claude-0/s/755704392552/scratchpad/wt_fs5/src/turbmom/b1d_free.py:191: RuntimeWarning: overflow encountered in square
+  Pk = np.minimum(nut * df**2, 20 * BSTAR * w * k)
+/tmp/claude-0/s/755704392552/scratchpad/wt_fs5/src/turbmom/b1d_free.py:192: RuntimeWarning: overflow encountered in square
+  Pw = 13.0 / 25.0 * df**2 * w / np.maximum(w, CLIM * np.abs(df) / math.sqrt(BSTAR))
+/tmp/claude-0/s/755704392552/scratchpad/wt_fs5/src/turbmom/b1d_free.py:192: RuntimeWarning: overflow encountered in multiply
+  Pw = 13.0 / 25.0 * df**2 * w / np.maximum(w, CLIM * np.abs(df) / math.sqrt(BSTAR))
+/tmp/claude-0/s/755704392552/scratchpad/wt_fs5/src/turbmom/b1d_free.py:254: RuntimeWarning: invalid value encountered in subtract
+  dR = self.residual(U1, g, edge) - R

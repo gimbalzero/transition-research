@@ -31,8 +31,15 @@ it wrote anything, because run 1's rows were solved under the first edition of t
 
 ## After publication
 
-[scores.md](scores.md), made once, 2026-12-23, by the unchanged publish step from `tools/b1d_free_answers.py` (committed at 98a0084 before opening). **Not yet
-audited: no ranking and no explanation.**
+[scores.md](scores.md), made once, 2026-12-23, by the unchanged publish step from `tools/b1d_free_answers.py` (committed at 98a0084 before opening). **[Audit](../../judge/b1d_run4_audit.md):
+upheld with limits; all 15 values and verdicts stand.** Every row was solved again bit for bit by the judge.
+
+> Second edition. 67 of the 106 scored wall-bounded limits are the chosen floor, not a measured uncertainty; 20 of the
+> 106 scored centres have no second route. These replace the figures 69 of 108 and 25 printed below. Limits not
+> confirmed: curved channel convex R 3, 10, 20 and 40.5; rotating pipe N 4; supersonic CH15A; rough pipe r/k 30.6 and
+> 60; all six transitional rows. A verdict on rough pipe r/k 126 that a 0.46% lower centre would flip is undecided.
+
+**All five rows are calibration flows of k-omega 2006 and (unverified) of S-A. SST's calibration is not known, which doesn't mean the rows were unseen by it.**
 
 | | S-A | k-omega 2006 | SST |
 |---|---|---|---|
@@ -47,3 +54,22 @@ audited: no ranking and no explanation.**
 - k-omega at r = 0.6: the finer grid of 1600 cells failed from both starts; 3200 worked and moved the value by 0.02%. The label stands.
 - Three things in `scores.md` that can mislead: "wall-bounded" in the headings (these are free-shear rows only); the four rows "faulted and then repeated", which are
   wall rows of runs 1 and 2, read from the shared run list; and "no answer given" for wall rows, whose scores are in runs 1 and 2.
+- `scores.md` also lacks the second-edition text above and prints "69 of 108" and "25", which are out of date, and says "converged 1-D scores on the wall-bounded
+  1-D rows": no wall row is in it.
+
+## After the audit
+
+- **One condition was not met when the records were opened.** SPEC section 12 asks for a check of the signs before opening; there was only an argument. The judge
+  has closed the gap: 296 accepted and check solves on all 15 rows, no node with k, omega, nu_t or nu~ at or below zero.
+- Passes at half, one and two times the limit: S-A 1, 1, 4; k-omega 3, 4, 5; SST 1, 4, 4 of 5. At r = 0.6 the models lie at -17.1, -18.3 and -22.0% against 20.1%,
+  which doesn't separate them.
+- SST's outer edge isn't resolved on any grid (omega falls over about 8 cells however fine the grid); in the jets a resolved edge moves the value by 0.05% or less.
+- k-omega at r = 0 on 800 intervals, the coarse half of the accepted pair, has a k-equation residual of up to 7.4e-3 of the node's own largest term; S isn't affected.
+- Not single-code by flow; but for the mixing layer the second code was run at other ratios, not at r = 0 or 0.6.
+- The adapter refused twice before this document was made: once with run 1's wall rows added, once for missing wall rows.
+- Four of the five k-omega run logs hold numpy overflow warnings from rejected steps; they are in `sealed/`. The other logs are empty.
+- **May be said:** "On the five free-shear rows, converged 1-D solutions of S-A, k-omega 2006 and SST lie inside the limits on 1, 4 and 4. The limits are the scatter
+  of measured spreading rates. The rows are calibration flows for k-omega and (unverified) S-A, unknown for SST. Not blind." With the wall rows, always split:
+  S-A 26 + 1, k-omega 25 + 4, SST 18 + 4 of 110 + 5 (first edition on the walls: 22, 20, and SST not scored on it).
+- **May not be said:** a ranking from the sums; prediction, accuracy or "wall-bounded" for these rows; that r = 0 or 0.6 orders the models; that no solution exists at
+  1600 intervals; that the signs were checked before opening.
