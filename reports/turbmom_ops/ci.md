@@ -69,6 +69,11 @@ The R27 duct script now regenerates its centre values and the historical referen
 notes that were previously only appended to the archived log.
 
 ## Rules for sessions
+- **Each finished piece goes to main the day it is done** (coordinator, 2026-12-23), so a push replays only the scripts whose own `.py` or `.log` changed; the
+  nightly replays a seventh of all 654 and so each one once a week. A merge of 430 commits had to replay about 220 scripts, and any one of them held up the rest.
+- **What this catches late or not at all.** The push replay doesn't follow imports or data: a change in `src/`, `tools/` or `data/` that alters the output of an
+  untouched script is seen by the nightly, up to seven days later. Whoever makes such a change replays the scripts that use it before the merge and names
+  them in the merge message. Scripts in `long_jobs.txt` and `records.txt` are replayed by neither.
 - **A red gate on main stops the line.** The parent fixes it before merging anything else. A failure is fixed,
   never skipped, disabled or quarantined.
 - **Frozen floating-point references.** Compare across machines with a relative tolerance of 1e-12. Use exact `==`
