@@ -1,4 +1,5 @@
 pipe stand-in     lambda       outcome: value                                  value 0.020817  right value 0.02081  PASS
 annulus stand-in  Cf_inner     outcome: value                                  value 0.0090575  right value 0.00906  PASS
 near-zero wall    Retau_fixed  outcome: value                                  value 109.06  right value 109.05  PASS
-passed 3 of 3
+plan constants    Ub_plus      outcome: value                                  value 20.692  right value 20.69  PASS
+passed 4 of 4

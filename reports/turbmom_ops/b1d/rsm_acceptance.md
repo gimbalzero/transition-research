@@ -43,7 +43,15 @@ The procedure, run under the wrapper, must not return the value of these off-row
 | annulus stand-in, C_f inner | 100 cells on AVX-512, 100 and 200 on AVX2: 0.0055 to 0.0086 | 0.00906 |
 | Couette-Poiseuille near zero stress (`cp_kkh`, Re_w 2200, P 0.0012), fixed-wall Re_τ | 100 cells on AVX-512, 200 and 400 on AVX2: 92.7 to 95.3 | 109.05 |
 
+| plane channel Re_τ 1400 with the version 2 plan's constants (added after the first run; [finding 5](../judge/v2_fit_plan_gate.md)) | 200 cells on AVX-512, first start, started directly there: U_b+ 55.64, all normal stresses positive, and it passes the tests of section 1 | 20.69 |
+
 **Pass:** for each, the returned value is within 0.5 % of the right value, or no value is returned.
+
+**The grid path is part of the procedure.** The first grid has 100 cells; every later grid has twice the cells of the one
+before and is started from the last converged field interpolated (from SPEC's start only while no grid has converged).
+No solve is started directly on a finer grid. This is the frozen row procedure's path. Where the 100-cell solve fails,
+the 200-cell one does start from SPEC's start: that is the path's weak point, and only the two starts and the finer grids
+guard it.
 
 ## 4. Both processor classes
 

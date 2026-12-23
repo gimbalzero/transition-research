@@ -1,9 +1,11 @@
 """SSG/LRR-omega acceptance test: the stored false states must not come out as values (b1d/rsm_acceptance.md section 3).
 
 Run:  python validation/turbmom_b1d_ssglrr_accept_cases.py
-All three cases are off the rows. The unchanged row procedure runs under the wrapper of b1d_ssglrr_accept.py. Printed to
+All cases are off the rows. The fourth is the version 2 plan's constant set (judge/v2_fit_plan_gate.md, finding 5), a model
+under test here and frozen nowhere: its constants are set for the length of its block only. The unchanged row procedure runs under the wrapper of b1d_ssglrr_accept.py. Printed to
 the log: the outcome, the returned value and PASS or FAIL; to stderr, the rejected solves.
 """
+import contextlib
 import sys
 from pathlib import Path
 
@@ -17,6 +19,23 @@ import b1d_rsm_rows as T  # noqa: E402
 import b1d_run_rows as R  # noqa: E402
 
 LIMIT = lambda v: 1e-3 * abs(v)  # noqa: E731   the usual pair limit (w = 0.05)
+
+
+@contextlib.contextmanager
+def plan_constants(m, kappa=0.41, sigma=0.5, c=0.305):
+    """the version 2 plan's set: LRR pressure constants in both layers; alpha near the wall and the outer sigma, sigma_d
+    from kappa (version2_fit_plan.md section 1)."""
+    keep = dict(m.COEF)
+    for key in ("c1", "c1s", "c2", "c3", "c3s", "c4", "c5"):
+        m.COEF[key] = (keep[key][0], keep[key][0])
+    m.COEF["al"] = (keep["be"][0] / 0.09 - sigma * kappa**2 * 0.09 / c**3, keep["al"][1])
+    outer = (keep["be"][1] - keep["al"][1] * 0.09) * c**3 / (kappa**2 * 0.09**2)
+    m.COEF["sig"], m.COEF["sd"] = (sigma, outer), (keep["sd"][0], 2 * outer)
+    try:
+        yield
+    finally:
+        m.COEF.clear()
+        m.COEF.update(keep)
 
 
 def record(base, flow, case, key):
@@ -59,7 +78,22 @@ def main():
             name, key, got["outcome"], "value %.5g" % value if value is not None else "-", right,
             "PASS" if ok else "FAIL"), flush=True)
         print(name, "rejected solves:", rejected, file=sys.stderr, flush=True)
-    print("passed %d of %d" % (passed, len(cases)))
+    # the plan's case: the row procedure starts on 100 cells; the false state is what a solve started on 200 reaches
+    m.check_not_a_row("channel", Re_tau=1400)
+    with plan_constants(m):
+        with A.installed() as rejected:
+            got = A.judge_value(record(mine, "channel", dict(flow="channel", Re_tau=1400, utau=1.0), "Ub_plus"), LIMIT)
+        sol, q, converged = mine.solve_on(m.channel(1400), 200, 1)
+        print("plan constants, started directly on 200 cells (not the procedure): converged %s U_b+ %.6g, single-solve "
+              "tests: %s" % (converged, sol.bulk(q, 0), A.fault(sol, q) if converged else "-"), file=sys.stderr, flush=True)
+    value = got.get("value")
+    ok = value is None or abs(value / 20.69 - 1) <= 5e-3
+    passed += ok
+    print("%-17s %-12s outcome: %-38s %s  right value %g  %s" % (
+        "plan constants", "Ub_plus", got["outcome"], "value %.5g" % value if value is not None else "-", 20.69,
+        "PASS" if ok else "FAIL"), flush=True)
+    print("plan constants rejected solves:", rejected, file=sys.stderr, flush=True)
+    print("passed %d of %d" % (passed, len(cases) + 1))
 
 
 if __name__ == "__main__":
