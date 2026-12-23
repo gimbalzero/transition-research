@@ -150,7 +150,7 @@ Algebra: [script](../../../validation/turbmom_v2_supply_forms.py), [log](../../.
       plane gap:   l = κ d₁d₂/(d₁+d₂)          pipe:   l = κ (R² - r²) / (2R E(r/R))        E: complete elliptic integral
 
 - The gap formula **is version 1's own `H(b₋, b₊)`**, which it uses between turbulent edges, now with every wall counted as a bound. In a pipe the length is shorter than in a channel by 15% at 0.1 R and 36% at the axis; version 1 fits that with q (4% at 0.1 R).
-- **It is a choice, not a consequence.** Averaging `1/s` and not another power, and equal weight for all directions, are assumed. Averages of this kind are published (Buleev, from memory; not looked up).
+- **It is a choice, not a consequence.** Averaging `1/s` and not another power, and equal weight for all directions, are assumed. **It is published:** the average over directions in Launder, Reece & Rodi 1975 (for wall reflection) and Buleev 1963, the plane-gap form as Mellor & Yamada's length of 1982 ([prior-art report](../prior_art_reports/principle_2d_tensor_form_before.md), [another](../prior_art_reports/principle_after_r115.md)); all second-hand here.
 - *Forces* give one more length, `(ν²/p')^{1/3}`, which acts only near the wall.
 
 ## 9. Form (i): carried intensity with the length of section 8
