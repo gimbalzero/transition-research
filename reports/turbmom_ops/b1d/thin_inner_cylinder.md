@@ -63,7 +63,7 @@ Write the length as κy (rτ/r_wτ_w)^p g(r/r_w). Version 1 has g = (r/r_w)^−0
 - The buffer layer, where you expect the fault, isn't touched by any of this.
 
 ## What I would do
-Record B as a condition a future rule must meet: *far from a thin wall the length forgets the wall's radius.* It costs nothing and already excludes five published or home-made factors. Don't change version 1 for it. A test of C needs a cylinder with a⁺ of some hundreds, no annulus row; I know of no such data here.
+Record B as a condition a future rule must meet: *far from a thin wall the length forgets the wall's radius.* It costs nothing and already excludes every factor marked "fails" above. Don't change version 1 for it. A test of C needs a cylinder with a⁺ of some hundreds, no annulus row; I know of no such data here.
 
 ## Searched
 - **Our record:** Results 25, 40, 87, 90, 92; idea 12; the driving-eddy pages (S-DAMP-4 broke on this wall because it read the geometric fall of the stress as loss of drive; B says the fall *does* count, through √τ).
