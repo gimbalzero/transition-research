@@ -1,6 +1,6 @@
 # Round two: which signed conditions had been looked at
 
-> **For examiners only.** Not for growers, nor for the round's lead.
+> **Closed to growers, to the round's lead, and to the examiners until their numbers are in** (the disguised controls have no such history and would stand out). Somebody else applies it, with the growers' own lists, before the key is opened.
 
 Clara, 2026-12-23, on the coordinator's ruling: the [signed lines](wall_layer_lines_v2.md) stay as signed; per card each is split into conditions the grower had looked at and not looked at. A failure counts on either, **a pass only on the unseen.** No unseen condition: at best "not killed, not tested".
 I haven't opened the second versions of the cards. The list of what all six saw is the lead's; anything a grower saw beyond it is to be added per card.
@@ -12,6 +12,9 @@ I haven't opened the second versions of the cards. The list of what all six saw 
 | **W3** finite stress as the wall stress goes to zero | not data | an exact limit. It can kill; holding it is a property of the formula, not a prediction that came true |
 | **W4** rise of the shear, plates 252, 359 | **both** | nothing |
 
-**So of the signed lines only two flows of W2 can earn a pass.** The verdict's condition "holds W2 in all three flows" stays, with pipe 181 counting for failure only.
+**Correction, same evening.** The lead sent all six growers a question on "friction for the free flows" two minutes after a message of mine that named friction. Whether mine caused it can't be shown. So friction on **every** free flow counts as looked at, channels 109 and 150 included, unless a grower's own list shows otherwise (their machines couldn't fetch those two files). The round-one data pack (superpipe bulk velocities, plates at Re_τ 359, 1272, 1990) counts as looked at too.
+**Until the lists say otherwise, no signed line can earn a pass; all can kill.**
+
+**At best, two flows of W2 can earn one.** The verdict's condition "holds W2 in all three flows" stays, with pipe 181 counting for failure only.
 
 New lines on conditions nobody in the round has seen: [draft](wall_layer_lines_new_draft.md), not signed, not to be used before it is.
