@@ -49,7 +49,7 @@ PROBLEMS = {
     "pipe": ("Re_b",),                             # 2 U_b R/nu
     "couette": ("Re_c",),                          # (half the wall-speed difference) h/nu
     "annulus": ("alpha", "R_b"),                   # radius ratio, U_b H/nu
-    "couette_poiseuille": ("Re_d", "G", "Re_q"),   # dU H/nu, -(dp/dx) H/(rho dU^2), U_b H/nu;  dU wall-speed difference
+    "couette_poiseuille": ("Re_d", "G", "Re_q"),   # also stress_ratio: smaller wall stress over the larger; dU H/nu, -(dp/dx) H/(rho dU^2), U_b H/nu;  dU wall-speed difference
     "cp_stress_free_wall": ("Re",),                # as the row's own number (case cp_cheng of the solver)
     "rotating_channel": ("Re_b", "Ro"),            # U_b h/nu, 2 Omega h/U_b
     "rotating_pipe": ("Re_b", "N"),                # 2 U_b R/nu, wall speed/U_b
@@ -105,6 +105,7 @@ TWINS = (
     ("annulus", lambda c: c["alpha"] <= SMALL, "pipe", lambda c: {"Re_b": 2 * c["R_b"]} if "R_b" in c else {}),      # a thin rod in a pipe (R_b on the gap, Re_b on the diameter)
     # G is the difference of the wall stresses over rho dU^2; plain Couette flow has wall stresses of about 5e-4 rho dU^2: 1e-5 is 2% of it
     ("couette_poiseuille", lambda c: abs(c["G"]) <= 1e-5, "couette", lambda c: {"Re_c": c["Re_d"] / 4} if "Re_d" in c else {}),
+    ("couette_poiseuille", lambda c: abs(c["stress_ratio"]) <= SMALL, "cp_stress_free_wall", lambda c: _stress_free(c)),
     ("couette_poiseuille", lambda c: c["Re_d"] == 0 or abs(c["Re_d"]) <= SMALL * abs(c.get("Re_q", 0)), "plane", lambda c: dict(_take(c, Re_tau=1), **({"Re_b": c["Re_q"] / 2} if "Re_q" in c else {}))),
 )
 
@@ -150,9 +151,19 @@ def usual(problem, numbers):
     for k in SIGNED.get(problem, ()):
         if k in c:
             c[k] = abs(c[k])
-    if problem == "couette_poiseuille" and c.get("Re_d", 0) < 0:
-        c.update({k: -c[k] for k in ("Re_d", "G", "Re_q") if k in c})
+    if problem == "couette_poiseuille":
+        if c.get("Re_d", 0) < 0:                   # the stream counted the other way
+            c.update({k: -c[k] for k in ("Re_d", "G", "Re_q") if k in c})
+        if c.get("G", 0) < 0 and "Re_d" in c:      # against the gradient for one observer is with it for one on the other wall
+            c["G"] = -c["G"]
+            if "Re_q" in c:
+                c["Re_q"] = c["Re_d"] - c["Re_q"]
     return c
+
+
+def _stress_free(c):
+    """the number of the flow with one stress-free wall (cp_cheng of the solver) from Re_d and Re_q: the same for both observers"""
+    return {"Re": math.hypot(c["Re_d"] / 4, (c["Re_q"] - c["Re_d"] / 2) / 2)} if {"Re_d", "Re_q"} <= set(c) else {}
 
 # How far a forced channel must be from the plain one before it counts as another flow.
 FORCED = 0.04
@@ -359,12 +370,17 @@ class RowGuard:
         except Incomplete as e:
             raise Incomplete(CLOSED if secret else f"{problem}, stage '{stage}': {e}") from None
         known = PROBLEMS[problem]
-        extra = () if secret else set(numbers) - set(known) - {"Re_tau", "Re_b"}
+        extra = () if secret else set(numbers) - set(known) - {"Re_tau", "Re_b"} - ({"stress_ratio"} if problem == "couette_poiseuille" else set())
         if extra:
             raise ValueError(f"{problem}: unknown numbers {sorted(extra)}; it takes {', '.join(known)}")
         if problem in WHOLE and set(known) - set(numbers):
             raise Incomplete(f"{problem}: give {', '.join(known)}")
         nearest, near, missed = (math.inf, ""), [], {}
+        if problem == "couette_poiseuille" and stage == "after" and "stress_ratio" not in numbers and {"Re_d", "Re_q"} <= set(numbers) and numbers["Re_d"]:
+            free = _stress_free(usual(problem, numbers))["Re"]
+            for i, flow, sides in self.rows:
+                if i not in self.declared and any(n == "cp_stress_free_wall" and _off(free, t["Re"]) <= self.limit for n, t in sides):
+                    raise Incomplete(f"{problem}: with a stress-free wall this would be {flow} row {i}: give stress_ratio (the smaller wall stress over the larger, signed)")
         for i, flow, sides in self.rows:
             best = math.inf
             for name, mine in faces(problem, numbers):

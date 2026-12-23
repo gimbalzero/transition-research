@@ -421,3 +421,34 @@ def test_the_limit_itself_stops(path, lines):
     for f in (1.02, 0.98):
         with pytest.raises(G.NearRow):
             guard(path, lines).solve("plane", Re_tau=700 * f)
+
+
+# ---------------------------------------------------------------- found while answering which scripts the old holes could have touched
+
+def test_a_plane_gap_with_a_stress_free_wall_is_a_flow_of_its_own_row(tmp_path, lines):
+    p = tmp_path / "rows.json"
+    p.write_text(json.dumps(dict(wall=[dict(flow="couette_poiseuille", inputs=dict(Re=5000.0))])))
+    g = G.RowGuard("t", rows=p, log=lines.append)
+    Re_d = 16000.0
+    Re_q = Re_d / 2 + 2 * (5000.0**2 - (Re_d / 4)**2) ** 0.5               # hypot(Re_d/4, (Re_q - Re_d/2)/2) = 5000
+    for signs in (dict(Re_d=Re_d, Re_q=Re_q), dict(Re_d=-Re_d, Re_q=-Re_q), dict(Re_d=-Re_d, Re_q=Re_q - Re_d)):          # and the observer on the other wall
+        with pytest.raises(G.NearRow, match="row 0"):
+            with g.solve("couette_poiseuille", G=0.004) as s:
+                s.result(stress_ratio=0.0, **signs)
+    with pytest.raises(G.Incomplete, match="stress_ratio"):
+        with g.solve("couette_poiseuille", G=0.004) as s:
+            s.result(Re_d=Re_d, Re_q=Re_q)
+    with g.solve("couette_poiseuille", G=0.004) as s:
+        s.result(Re_d=Re_d, Re_q=Re_q, stress_ratio=0.4)
+    with g.solve("couette_poiseuille", G=0.004) as s:                                    # far from the row: no question asked
+        s.result(Re_d=Re_d, Re_q=2 * Re_q)
+
+
+def test_the_moving_wall_seen_from_the_other_wall(tmp_path, lines):
+    p = tmp_path / "rows.json"
+    p.write_text(json.dumps(dict(wall=[dict(flow="couette_poiseuille", inputs=dict(Re_q=5000.0, Re_w=4000.0))])))
+    g = G.RowGuard("t", rows=p, log=lines.append)
+    for numbers in (dict(Re_d=4000, Re_q=5000, G=0.01), dict(Re_d=4000, Re_q=-1000, G=-0.01), dict(Re_d=-4000, Re_q=1000, G=0.01)):
+        with pytest.raises(G.NearRow, match="row 0"):
+            g.solve("couette_poiseuille", **numbers)
+    g.solve("couette_poiseuille", Re_d=4000, Re_q=1000, G=0.01)
