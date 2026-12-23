@@ -1,0 +1,13 @@
+Test 1 on made-up data, 100 sets per world. Accepted if a wrong name comes in at most 5% everywhere and the rapid world is named in at least 60%
+world                  paper             e0 median   eR/e0   eL/e0    rapid  lump  not decided   right name  wrong name     no vote: SSG rapid/lump, LRR rapid/lump
+none                   HOM25-like        0.024      0.87    1.11        1     0     99         99%          1%          17/0, 6/0
+none                   Brethouwer-like   0.023      0.92    0.97        0     0    100        100%          0%          21/0, 2/1
+rapid                  HOM25-like        0.081      0.35    1.08       93     0      7         93%          0%          100/0, 100/0
+rapid                  Brethouwer-like   0.066      0.41    1.06       83     0     17         83%          0%          100/0, 100/0
+lump, fast runs only   HOM25-like        0.030      1.50    0.98        0     1     99          1%          0%          0/0, 5/6
+lump, fast runs only   Brethouwer-like   0.029      1.46    0.83        0     2     98          2%          0%          4/0, 8/4
+lump, all runs         HOM25-like        0.025      1.07    1.76        2     0     98          0%          2%          5/0, 10/0
+lump, all runs         Brethouwer-like   0.024      0.97    1.39        0     0    100          0%          0%          13/0, 9/2
+papers differ          HOM25-like        0.058      0.85    0.92       15    10     75         75%         25%          21/6, 20/10
+papers differ          Brethouwer-like   0.053      0.88    0.84       16    12     72         72%         28%          25/6, 16/13
+NOT ACCEPTED

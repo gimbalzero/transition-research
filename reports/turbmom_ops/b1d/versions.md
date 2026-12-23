@@ -34,10 +34,11 @@ Counted as SPEC section 9 says (formulas or values times flows, paper work inclu
 before that date is not counted here: 106 of the 108 wall-bounded rows and all free-shear and transitional rows had
 already been touched by some version of our code (SPEC section 9).
 
-**M so far: 576.**
+**M so far: 582.**
 
 | Count | Date | Candidate | Flow and data | What was compared | Result (screen-grade) |
 |---|---|---|---|---|---|
+| 6 | 12-23 | T-ID's fitted set, SSG's linear part and LRR, one pressure part at a time replaced by the measured one (diagnosis, no candidate; entered by the coordinator after the run; [page](v2_broken_assumption.md) section 7, [audit](../judge/v2_swap_test_audit.md)) | fast uniform shear without rotation, two papers (not scored flows) | which part carries the error of the stresses | **not decided;** beside it, constant rapid coefficients don't hold from S t 2 to 8. No cause of T-ID's misfit is identified |
 | 6 | 12-23 | five constants of the linear pressure term, T-ID; rule judged and written before the run ([page](v2_tid.md), [ruling](../judge/v2_tid_gate_final.md)) | uniform shear without rotation (not a scored flow), with the log layer of the plane channel at Re_τ 5200 (not a row) in all six fits | whether the calibration list without rotation leaves a constant open | **MISFIT:** one set can't follow these flows within the stated errors (χ²/dof 1.54, limit 1.3; penalty on the slow runs 24.7, limit 7.81). SPEC's second exception may not be used. [Audited](../judge/v2_tid_audit.md), upheld with limits: chosen errors, the first about four shear times and one paper (HOM25) carry much of it; no cause named. The auditor's refits are diagnosis and set nothing |
 | 12 | 12-23 | SSG/LRR-omega and five constant swaps of it, to find what makes it respond too strongly to rotation (diagnosis, no candidate; screen S-ROT, [report](screen_rotation_response.md)) | rotating channel Re_b 5000 to 20000, rotating pipe Re_b 44001 (not rows). **Correction (audit):** the unrotated channel at Re_b 20000 is the row open_channel Re_b 19999.5, so the five swaps were solved on a scored row | friction by wall, λ | SSG constants remove most of the channel deficit; pipe undecided |
 | 3 | 12-22 | C3 swirl ingredient: eddy viscosity and two pressure-strain forms, <v_r v_theta> = 0 | rotating pipe, 15 simulation cases | exponent of the swirl profile | killed: holds only at weak rotation; [report](../ideas/inventor/2026-12-22_rotation_curvature_wall_motion.md) |

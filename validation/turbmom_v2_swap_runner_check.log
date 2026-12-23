@@ -1,0 +1,13 @@
+Known answers, no noise, through the files:
+   rapid part drifts as linear theory asks, nothing else wrong: rapid
+   the same file with gradient and span exchanged in the rapid part: not decided
+   loss of b12 ten times too fast, nothing else wrong: not decided
+   nothing wrong: not decided
+   Test 2 with the drift: holds ; with constants: undecided
+Noisy sets of the rehearsal (law LRR or like it, constants not refitted here):
+world 'rapid', three sets through the files: outcomes ['not decided', 'rapid', 'not decided']; largest difference between what was written and what was read, b, x and R by component: 8e-09
+world 'none', three sets through the files: outcomes ['not decided', 'not decided', 'not decided']; largest difference between what was written and what was read, b, x and R by component: 8e-09
+gradient and span exchanged in the files: read back differently by 0.27
+Test 2 on the noisy rapid world:
+   holds; Y(2)/Y(8) of the drift put in: 3.28
+start check: STOP: HOM25: rapid part at S t 0 is not (0, 0, 0.4) within 0.02
