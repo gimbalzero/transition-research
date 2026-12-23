@@ -1,0 +1,23 @@
+Altered model (CMU 0.072, C2 2.3; not Launder-Sharma) on the jets and the wake [solver src/turbmom/b1d_free.py sha256:f6d1676bf7a444ff; src/turbmom/b1d_ke_free.py sha256:4e14ab9ceb92ec48]
+plane_jet: solver status of the starts ['turbulent', 'turbulent']
+  start 1: grids [400, 800], second against first +1.1e-04, tighter against it +2.2e-16
+  start 2: grids [400, 800], second against first +1.1e-04, tighter against it +8.9e-16
+  start 2 against start 1: -1.0e-15
+  finer grids, start 1: [400, 800, 1600, 3200] steps ['+1.1e-04', '+2.6e-05', '+6.7e-06'] labels []
+  finer grids, start 2: [400, 800, 1600, 3200] steps ['+1.1e-04', '+2.6e-05', '+6.7e-06'] labels []
+  largest accepted residual 9.6e-12; refused 0; non-positive: accepted 0, solves 0
+round_jet: solver status of the starts ['turbulent', 'turbulent']
+  start 1: grids [400, 800], second against first +1.6e-04, tighter against it +2.2e-15
+  start 2: grids [400, 800], second against first +1.6e-04, tighter against it +4.4e-16
+  start 2 against start 1: -1.0e-15
+  finer grids, start 1: [400, 800, 1600, 3200] steps ['+1.6e-04', '+3.9e-05', '+9.4e-06'] labels []
+  finer grids, start 2: [400, 800, 1600, 3200] steps ['+1.6e-04', '+3.9e-05', '+9.4e-06'] labels []
+  largest accepted residual 2.0e-11; refused 0; non-positive: accepted 0, solves 0
+plane_wake: solver status of the starts ['turbulent', 'turbulent']
+  start 1: grids [400, 800], second against first +1.9e-04, tighter against it +1.1e-15
+  start 2: grids [400, 800], second against first +1.9e-04, tighter against it +3.6e-15
+  start 2 against start 1: +1.1e-15
+  finer grids, start 1: [400, 800, 1600, 3200] steps ['+1.9e-04', '+5.0e-05', '+1.3e-05'] labels []
+  finer grids, start 2: [400, 800, 1600, 3200] steps ['+1.9e-04', '+5.0e-05', '+1.3e-05'] labels []
+  largest accepted residual 1.1e-11; refused 0; non-positive: accepted 0, solves 0
+reader and scorer: altered.plane_jet turbulent, altered.round_jet turbulent, altered.plane_wake turbulent

@@ -1,0 +1,7 @@
+# Launder-Sharma k-epsilon, second code; mixing layer r = 0.3, off-row, no target
+mixing_r03: S=0.07076308 settled=True
+  start x1: S=0.07076308 settled=True
+  start x10: S=0.07076304 settled=True
+  level=1 nu_t_e=9.51e-08 level_change=7.2e-07 half_width=0.1824 domain_change=2.5e-06
+  elements=240 degree=3 half_mesh_S=0.07076632948481512 at nu_t_e=4.3933753729539954e-07 refine_change=4.6e-05
+  quadrature points on the free-stream floors: 235

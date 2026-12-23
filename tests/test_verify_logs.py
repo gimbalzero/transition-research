@@ -123,6 +123,19 @@ def test_class_reference_keeps_the_tolerance(tmp_path, monkeypatch):
     assert not V.verify("validation/turbmom_toy.py", 60)
 
 
+def test_save_diffs_keeps_the_fresh_output_and_changes_no_verdict(tmp_path, monkeypatch):
+    py = _toy(tmp_path, monkeypatch, "x86v3-haswell")
+    saved = tmp_path / "diffs"
+    assert not V.verify("validation/turbmom_toy.py", 60) and not saved.exists()        # off by default
+    monkeypatch.setattr(V, "SAVE_DIFFS", str(saved))
+    assert not V.verify("validation/turbmom_toy.py", 60)                               # the same verdict
+    assert (saved / "turbmom_toy.x86v3-haswell.log").read_text() == "value 1.00\n"
+    assert py.with_suffix(".log").read_text() == "value 2.00\n"                       # the reference is untouched
+    py.with_suffix(".log").write_text("value 1.00\n")
+    (saved / "turbmom_toy.x86v3-haswell.log").unlink()
+    assert V.verify("validation/turbmom_toy.py", 60) and not list(saved.iterdir())    # nothing saved when it agrees
+
+
 def test_class_logs_are_not_scripts_of_their_own():
     names = V.all_scripts()
     assert all(Path(n).name.count(".") == 1 for n in names)

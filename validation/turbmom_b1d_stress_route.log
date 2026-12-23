@@ -1,7 +1,7 @@
 == channel: U_b+ ~ tau_w^-1/2 ==
   channel.Ub.Re186                                    -0.21%  limit 0.85% (b) -> 0.85%        others  -0.32 to  -0.02%  points 31
   channel.Ub.Re547                                    +0.05%  limit 0.95% (b) -> 0.95%        others  -0.03 to  +0.16%  points 83
-  channel.Ub.Re934                                    -0.00%  limit 0.50% (floor) -> 0.50%        others  -0.05 to  +0.21%  points 124
+  channel.Ub.Re934                                    -0.00%  limit 0.94% (b) -> 0.94%        others  -0.05 to  +0.21%  points 124
   channel.Ub.Re2004                                   +0.04%  limit 1.00% (b) -> 1.00%        others  -0.00 to  +0.30%  points 224
   channel.Ub.Re4179                                   -0.21%  limit 0.79% (b) -> 0.79%        others  -0.28 to  -0.14%  points 389
   centres are integrals of these profiles (same file)

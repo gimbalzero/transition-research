@@ -32,4 +32,4 @@ governs; the rules and accepted limits of [launch1.md](launch1.md) hold unless c
       `--wall-root` a checkout of 97c94d4.
 - [x] Fresh output directory, `--model sst --wall-only`, one machine and processor class, one thread per process.
 - [x] Permission file written last, removed when the run has ended.
-- [ ] Before publishing: rule 2.
+- [x] Before publishing: rule 2 ([sink-floor ruling](../judge/b1d_sinkfloor_gate.md); state in [run2](run2/README.md)).

@@ -349,3 +349,66 @@ tokens identical everywhere) and `selfsimilar_r86` (about 67 min on 4 cores; run
   differs: Result 54's similarity cells and shape line, all starred "stop test not met" on both classes (1.2063* to 0.1651* and so on), last digits of
   the starred Result 53 and S-A cells, and k-ω's iteration count (174 to 182, same values). The verdict table is identical: Result 54, k-ω and S-A are
   judged by the march, whose numbers agree. Class reference added (coordinator).
+
+### B1D wall sweeps, cp_cheng and rough_pipe (class references, coordinator approval, 2026-12-22)
+Removed 2026-12-23: the sweep logs no longer print which start settled (`b1d/second_code_starts.md`), and both pass on the
+emulated AVX2 class against the committed log. What follows is the record of why they were added.
+
+`turbmom_b1d_sweep_cp_cheng.x86v3-haswell.log` and `turbmom_b1d_sweep_rough_pipe.x86v3-haswell.log` are the output of full
+replays on the AVX2 class (emulated: numpy AVX-512 kernels off, OpenBLAS Haswell). What differs is the `@f` mark, which
+start of the second code's list settled first, and one last printed digit of a code difference (rough_pipe case 10, S-A,
+both starts: diff 0.19 -> 0.20, limit 1). Every status, value and verdict is the same. The lines (AVX-512, then AVX2):
+
+```
+- cp_cheng             11 sst  main   start 1: first turbulent   second turbulent   diff    0.15 PASS
++ cp_cheng             11 sst  main   start 1: first turbulent   second turbulent@0.1 diff    0.15 PASS
+- cp_cheng             11 sst  main   start 2: first turbulent   second turbulent   diff    0.15 PASS
++ cp_cheng             11 sst  main   start 2: first turbulent   second turbulent@0.1 diff    0.15 PASS
+- rough_pipe            5 sa   main   start 1: first turbulent   second turbulent@10 diff    0.15 PASS
++ rough_pipe            5 sa   main   start 1: first turbulent   second turbulent   diff    0.15 PASS
+- rough_pipe            5 sa   main   start 2: first turbulent   second turbulent@10 diff    0.15 PASS
++ rough_pipe            5 sa   main   start 2: first turbulent   second turbulent   diff    0.15 PASS
+- rough_pipe           10 sa   main   start 1: first turbulent   second turbulent   diff    0.19 PASS
++ rough_pipe           10 sa   main   start 1: first turbulent   second turbulent   diff    0.20 PASS
+- rough_pipe           10 sa   main   start 2: first turbulent   second turbulent   diff    0.19 PASS
++ rough_pipe           10 sa   main   start 2: first turbulent   second turbulent   diff    0.20 PASS
+```
+
+### B1D false-convergence check, part A (class reference, coordinator approval, 2026-12-23)
+`turbmom_b1d_residual_a.x86v3-haswell.log` is the output of a full replay on the AVX2 class (emulated: numpy AVX-512 kernels
+off, OpenBLAS Haswell, on an Intel Xeon). CI's AMD EPYC 7763 runner reported 45 differing lines and printed 10 of them; the
+replay has the same count and contains all 10. In all 45 lines the case, grid, status, Re_tau, stress ratio and grid change
+are identical, the constraint residual is 0, and no verdict changes (scaled residual against 1e-4, newton_correction
+against 1e-5). What differs is rounding: residuals of at most 1.4e-11, newton_correction of at most 6e-9, and which unknown
+and node carry the largest of them.
+
+### B1D k-omega sink flow K = 2.75e-06 (one log per class, 2026-12-23)
+`turbmom_b1d_sink_kw_free_stream.py` records solves that differ by machine class on purpose
+(`b1d/sink_kw_free_stream.md`): on AVX2 some states of one start have a non-positive omega variable and do not
+satisfy the k equation; on AVX-512 none does. Its
+`.x86v3-haswell.log` is a full replay on the emulated AVX2 class (Intel Xeon), for the judge's finding, not as drift.
+
+### B1D k-epsilon sink floors (class reference from the runner, coordinator approval, 2026-12-23)
+`turbmom_b1d_ke_sinkfloor.x86v3-haswell.log` is the output of GitHub's own AVX2 runner (CI run 51222857799, artifact
+`replay-diffs-pool1`), not of a replay here. Against the committed log two lines differ. One is rounding (floor 1e-12,
+start x10: two differences of 1e-11 % and less). The other is a status: floor 1e-14, start x1, reads "no converged
+solution" on AVX-512 and converges on this runner (`b1d/baseline_ke.md`, "One floor-log line depends on the processor";
+no claim rests on it).
+
+### B1D false-convergence check, part B (class reference, coordinator approval, 2026-12-23)
+`turbmom_b1d_residual_b.x86v3-haswell.log` is the output of a full replay on the emulated AVX2 class (Intel Xeon), not yet
+compared with a log from GitHub's own runner. No part is reproduced bit for bit there: the records were made on AVX-512.
+Scored values differ by at most 2.0 % of the step-2 limit and no step-2, -3, -4 or held verdict changes. The counts above
+the criterion differ: accepted 11 of 1229 against 8 of 1231 and check 1 of 593 against 0, all four in the k-omega sink part
+`kw 81` (a finding, `b1d/sink_kw_free_stream.md`, ruled on by the judge); finer solves 112 of 1577 against 112 of 1575, and
+in part `sst 1` the largest is a finer solve below the criterion (2.4e-5) where AVX-512 has one above it (4.4e-4). The
+earlier 2487-line output on the runner held the differing paths, which the script now prints to stderr.
+
+### B1D k-epsilon old states (class reference, coordinator approval, 2026-12-23)
+`turbmom_b1d_ke_old_states.x86v3-haswell.log` is the output of a full replay on the emulated AVX2 class (Intel Xeon), not
+yet compared in full with a log from GitHub's own runner; it contains the 10 lines that runner (AMD EPYC 7763, CI run
+51194479957) printed. 19 of 38 lines differ. Every "over limit" count is the same, and so are the two rows at order one
+(`cp_cpqs_x`, `injection_x`); all other largest residuals are at most 1.7e-7. Differences: last digits of residuals near
+1e-8, which start gives the maximum, and one state count: `sink_hi` has 10 converged states against 9. The old code's
+Newton solve from start x1 on 200 intervals fails on AVX-512 (after 16 s, not the 900 s limit) and converges on AVX2; the
+state is within the limit (the row's largest is 2.4e-10).

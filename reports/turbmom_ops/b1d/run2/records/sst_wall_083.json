@@ -1,0 +1,235 @@
+{
+ "format": "b1d-record-1",
+ "model": "sst",
+ "provenance": {
+  "commit": "97c94d423c6fc5e996f58c3a3a728a584b890143",
+  "script": "tools/b1d_run_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2"
+  },
+  "tool_sha256": {
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "rough_channel.dU_trans.barros_p15.pt26": {
+   "failed_checks": [],
+   "finer_grids": {
+    "dU": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       1.3921124137389285,
+       1.4162678573069734,
+       1.422413186959691,
+       1.4239238163782915,
+       1.4243043288961523
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       1.392112413642419,
+       1.4162678573069698,
+       1.4224131869597194,
+       1.4239238163783128,
+       1.42430432889606
+      ]
+     }
+    ],
+    "rough": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       22.094960270378284,
+       22.07679526067837,
+       22.07206947836719,
+       22.070903803993293,
+       22.07060965266875
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       22.09496027047479,
+       22.076795260678374,
+       22.072069478367176,
+       22.070903803993275,
+       22.070609652668807
+      ]
+     }
+    ],
+    "smooth": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       23.487072684117212,
+       23.493063117985344,
+       23.49448266532688,
+       23.494827620371584,
+       23.494913981564903
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       23.48707268411721,
+       23.493063117985344,
+       23.494482665326895,
+       23.494827620371588,
+       23.494913981564867
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "Re_tau": 4776.190476190476,
+    "k_s_over_delta": 0.0016799999999999999,
+    "k_s_plus": 8.024,
+    "k_s_source": "k_s fixed by the authors on the fully rough data of the same surface (their table 1)",
+    "measure": "smooth minus rough bulk velocity U_b+ = sqrt(2/C_f) at the same Re_tau (Granville; the source's eq. 4)"
+   },
+   "newton_correction": {
+    "rough": 4.440150467363016e-09,
+    "smooth": 1.4983005744634778e-08
+   },
+   "newton_shift": {
+    "rough": 0.0,
+    "smooth": 0.0
+   },
+   "solves": {
+    "rough": {
+     "starts": [
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 701.5145275019827,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 22.0709038039054,
+       "values": [
+        22.07206947836719,
+        22.070903803993293
+       ]
+      },
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 701.5145275019828,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 22.070903803905363,
+       "values": [
+        22.072069478367176,
+        22.070903803993275
+       ]
+      }
+     ]
+    },
+    "smooth": {
+     "starts": [
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 701.1955066223533,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.49482762046617,
+       "values": [
+        23.49448266532688,
+        23.494827620371584
+       ]
+      },
+      {
+       "grids": [
+        800,
+        1600
+       ],
+       "iteration_converged": true,
+       "nut_max": 701.1955066223514,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 23.494827620466175,
+       "values": [
+        23.494482665326895,
+        23.494827620371588
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 1.738,
+   "w": 0.15
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T15:40:29+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "bbc12f685bbb",
+  "start": "2026-12-22T15:38:50+00:00"
+ },
+ "solver": "wall"
+}
