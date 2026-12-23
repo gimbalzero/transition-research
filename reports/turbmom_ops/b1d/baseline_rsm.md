@@ -515,12 +515,10 @@ design). No sign-only replay of the records is therefore needed.
 **What a solve had to pass** (in the publication's fixed text too): the step test of one unlimited Newton step at large
 pseudo-time step. No node-by-node residual is part of it; the held-row correction J^-1 R is the only residual-based test.
 Node by node, off the rows (`turbmom_b1d_ssglrr_node_residual.log`; the same 24 stand-ins, to 200 cells): at every
-accepted solve the residual over the size of the terms that move it (|R| / (|J| |q|), unclipped) is at most 1.5e-11 for
-the wall flows, 2.5e-9 for the sink and supersonic **on AVX-512. On the emulated AVX2 class one accepted solve of the
-pipe stand-in has a node residual of 3.7e-1** (`turbmom_b1d_ssglrr_node_residual.x86v3-haswell.log`): the same kind of
-false state as on the replayed rows, reached on one processor class and not on the other, and passing the acceptance
-test. This is the script, not a test the row records passed: they keep no
-states.
+converged solve the residual over the size of the terms that move it (|R| / (|J| |q|), unclipped) is at most 1.5e-11 for
+the wall flows, 2.5e-9 for the sink and supersonic on AVX-512. This is the script, not a test the row records passed: they keep no states.
+
+On the emulated AVX2 class one **converged solve** of the pipe stand-in (tenfold start, 100 cells) is a false state: lambda 0.00926 against 0.02082. It is not an accepted value: the accepted pair is 200 and 400 cells, from both starts. Its node residual of 3.7e-1 is in symmetry-zero components and does not show the fault, since the correct 200-cell state has 2.4e-2 there. In the other equations it is 1.4e-6, and it falls to 1e-11 on solving further with the value unchanged. On AVX-512 the annulus stand-in has false states on 100 cells with residuals of 5e-15 or less. This figure measures how well the discrete equations are solved, not whether the state is right.
 
 ## 21. Saved progress for a repeated part (nothing of 52dfa9cf changes)
 
