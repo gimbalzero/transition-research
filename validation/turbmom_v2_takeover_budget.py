@@ -57,3 +57,11 @@ for R in (182, 547, 934, 2004):
     show("<vv>: pressure, both parts", 1000 * np.interp(Y, v[:, 1], v[:, 4] + v[:, 5]), "%8.2f")
     show("<vv>: lost to heat", 1000 * np.interp(Y, v[:, 1], v[:, 2]), "%8.2f")
     show("<vv>: moved by eddies and viscosity", 1000 * np.interp(Y, v[:, 1], v[:, 6] + v[:, 7]), "%8.2f")
+print("published formula for <vv> (Heisel, Deshpande & Katul 2026, eq. 11, C_w 0.65) from the simulation's stress and loss, over the simulation's <vv>")
+Z = np.array([10., 15, 20, 30, 50, 80])
+print("y+", " " * 38, " ".join("%8g" % q for q in Z))
+for R in (182, 547, 934, 2004):
+    p, k = read(RUNS[R] + ".prof"), read(RUNS[R] + ".bal.kbal")
+    t, eps = 1 - Z / R, -np.interp(Z, k[:, 1], k[:, 2])
+    r = t ** 1.5 * eps ** -0.75
+    show("Re_tau %d" % R, t * (1.55 - 1.5 * 0.65 * r ** (-2 / 3) - 18 * r ** -2.0) / np.interp(Z, p[:, 1], p[:, 4] ** 2), "%8.2f")

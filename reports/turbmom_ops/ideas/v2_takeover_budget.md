@@ -21,6 +21,16 @@ Scripts `validation/turbmom_v2_takeover_budget.py`, `turbmom_v2_takeover_other_f
 **The claim "every flow" is refuted.** It holds in the channels and pipes. In plates and Couette flow ν_t itself hardly changes, and ℓ is no better than ν_t. Over all flows the largest difference falls from 0.263 to 0.068.
 
 **What it can't do.** v′ is measured, not predicted: this moves the question to what sets v′, it doesn't answer it. That is a quantity fed only by pressure, which depends on the whole flow. A velocity scale v′ near walls is an old idea
-(Durbin's models use <vv>); the literature on this exact relation was not searched. Several flows are calibration rows' neighbours, so nothing here is blind for the benchmark. No constant may be taken from it.
+(Durbin's models use <vv>); see the literature below. Several flows are calibration rows' neighbours, so nothing here is blind for the benchmark. No constant may be taken from it.
 
 **Next question:** what lowers v′ near the wall in slow channels and pipes, and hardly in plates and Couette flow? The last two have stress that doesn't fall away from the wall as fast. Count: 3 readings.
+
+## Literature (searched afterwards, a short search, 2026-12-23)
+
+- **The relation is published.** Rodi & Mansour 1990 and Rodi, Mansour & Michelassi 1993 (J. Fluids Eng. 115, 196), *abstracts only, both on NTRS*: with v′ as velocity scale the length in the eddy viscosity follows "very closely a linear
+  relationship near the wall so that no damping is necessary", from simulated channels and boundary layers at two Reynolds numbers each. They also correlate <vv>/k with −uv/k. Their constants were not read. Ours adds only more flows,
+  a wider range of Re_τ, and that Couette flow at low Re_τ is outside 0.05. **We claim no novelty for it.**
+- Durbin 1991: ν_t = C <vv> T, with <vv> from an equation for the pressure's action at a distance. Here T is not common to the channels (28% in ln at 182), v′ and a length are.
+- Heisel, Deshpande & Katul 2026 (arXiv 2510.00363, read through a helper): <vv> scales on the total stress at the point, less a loss for small eddies near the dissipation scale. **Put in with the simulation's own stress and loss,
+  it gives <vv> within about 15% from y⁺ 20 to 80 at every Re_τ here, and fails below:** 3.5 times too large at y⁺ 10 at 182, 1.3 times at 2004. The authors mention discrepancies at Re_τ 180.
+  So the open part is y⁺ 5 to about 15. The loss is measured here, not predicted.
