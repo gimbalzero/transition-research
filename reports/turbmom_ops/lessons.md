@@ -107,3 +107,7 @@ comparison case per flow had passed; the judge's sweep against the second code f
   The same day the judge found one more that the hand check had missed: for a law without a surface term, an open channel is half a plain channel, so a plain or unrotated channel at Re_b 20000 is the open-channel row.
   Compare the equations and the viscosity, not the names.
 - **A shell with `PYTHONUNBUFFERED=1` hides lost output.** A child that ends with `os._exit` drops what it has not flushed; that passed here and failed on the CI runner. Flush before `os._exit`, and try such a script with the variable unset.
+- **A closure that is good with exact inputs can fail once it finds its own inputs, and a fit can hide it.** The entropy closure was within about 0.05 S k at given R, D and Q\*; carrying its own D and Q\* it gave 15 to 35% too much shear stress, depending on the rate,
+  where eddies are renewed at a single rate and the exact answer is known. Before fitting any constant, run the law with its own state on a case whose exact answer is known.
+- **Look through our own derivations before calling a class empty.** A study ended with "no form survives" while a length derived here earlier (D7) met all its lines; the judge found it. Search D1 to D90 and the ledger for forms of the same kind first, and put them in the same table.
+- **Check a reason against the current edition before a direction rests on it.** A law was dropped for a day because the coordinator quoted first-edition scores that no longer held.
