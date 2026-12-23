@@ -19,7 +19,7 @@ from b1d_free_tag import tag  # noqa: E402
 
 MADE = tag()
 CHANGED = {"sa": ("CB1", 0.12), "kw": ("CLIM", 0.92), "sst": ("BE2", 0.09)}
-FLOWS = ("mixing_r03", "plane_jet", "round_jet", "plane_wake", "round_wake")
+FLOWS = ("mixing_r03", "plane_jet", "round_jet", "plane_wake")          # round wake left out: it is a row unchanged
 
 
 def solved_nodes(layer):
@@ -28,7 +28,7 @@ def solved_nodes(layer):
 
 def one(job):
     flow, model, mult = job
-    if flow not in ("mixing_r03", "round_wake"):
+    if flow != "mixing_r03":
         setattr(free, *CHANGED[model])
     low, count = {}, dict(solves=0, nonpositive=0, floored=0)
     orig = free.FreeRun.solve
@@ -60,7 +60,7 @@ def one(job):
 
 def main():
     jobs = [(f, m, mult) for f in FLOWS for m in ("sa", "kw", "sst") for mult in (1.0, 10.0)
-            if (f, m) != ("round_wake", "kw")]
+            ]
     print("B1D free shear, positivity of accepted states before any clip" + MADE)
     with Pool(int(os.environ.get("B1D_WORKERS", "1"))) as pool:
         for line in pool.imap(one, jobs):

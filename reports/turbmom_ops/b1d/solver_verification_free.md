@@ -245,8 +245,9 @@ model: exact solution within 0.01 %, manufactured solution with observed order, 
 
 Criteria written before the runs (plan, last section). (1), (2): residual, no Jacobian, over the node's largest term and
 over the equation's largest term anywhere, at most 1e-4. (3): one full correction from a central-difference Jacobian with
-a node-relative step, at most 1e-5. All stages and grids, both starts, off the rows (jets and plane wake with one
-constant changed).
+a node-relative step, at most 1e-5. All stages and grids, both starts. Off the rows: mixing r = 0.3, and jets and plane
+wake with one constant changed. **Not the round wake:** its S-A and SST lines were run with the published constants, so
+they are solves of a row (section 10).
 
 **The script's self-check, and why the first run stopped.** It compares the sum of the terms written out in the script
 with the solver's own residual at every node, to catch a slip in the copy; it is not a criterion on the solution. In the
@@ -300,6 +301,34 @@ free value; "terms" is the size of the momentum terms at the worst node over the
   its tolerance, and further corrections move S by at most 2e-8 of the limit.
 - **Round wake** (unscored): no accepted k-omega solve, so nothing to evaluate.
 
+## 9d. Are k, omega and nu_t positive before any clip? (line numbers of `b1d_free.py`, `f6d1676b...`)
+
+Unknowns: k, omega, or nu~ (S-A). The residual and the residual test (line 438) use k and nu~ as they are, and omega as
+`max(omega, 1e-30)` (line 187; the eddy viscosity, line 134, the same). If omega >= 1e-30 everywhere, nothing is clipped.
+
+| path to an accepted or check solve | what it does to k, omega, nu~ | sign |
+|---|---|---|
+| start profiles (line 550) | a positive core value inside, the positive ambient value outside | positive |
+| ambient values (line 721) | omega = 1e-(2+j)/L, nu = 1e-(3+j) max nu_t, k = nu omega | positive while max nu_t > 0 |
+| new grid or domain (line 609) | linear interpolation, end values held | positive from positive |
+| Newton, plain, damped and tenfold tighter (lines 331, 332, 863) | new >= 0.2 old, at most 5 old + 0.2 max | keeps the sign |
+| march (lines 473, 543) | ends set to ambient; result floored at half the ambient value | positive |
+| failed march step, singular step (lines 536, 699) | the state before is put back | unchanged |
+| warm-up (lines 426, 427; not on the scored path) | floored at half the ambient value | positive |
+
+So in exact arithmetic no path gives a negative or zero value. **Not excluded by construction:**
+
+- exact 0 by floating-point underflow (several hundred Newton steps in a row that each hit the 0.2 floor at one node);
+- 0 < omega < 1e-30, where the residual would be that of 1e-30 and not of the state.
+
+**Would the residual test pass such a node?** Reasoning, not tested. A single node with k or nu~ at zero between positive
+neighbours takes a diffusive flux from them and no sink, so its scaled residual is of order one and the solve is not
+accepted. A **patch** of neighbouring zeros is different: k = 0 (nu~ = 0) solves its own discrete equation there (no
+diffusivity, no production, no advection), so the residual test can pass it. Only a look at the signs excludes that.
+
+**Measured.** `validation/turbmom_b1d_solver_free_positivity.py` and its log: accepted states off the rows. A sign-only
+replay of the scored solves is prepared (`tools/b1d_free_signs.py`, counts only) and **has not been run on a row**.
+
 ## 10. Disclosures on rows seen in development
 
 **The r = 0.6 k-omega change of 4.2e-4 (400 to 800 intervals).**
@@ -321,3 +350,12 @@ start 2, from both codes. It is not repeated here. The solver file was final bef
 test was changed after it.
 
 **Manufactured orders** (section 4): judged (`judge/b1d_solver_free_diffcheck.md`); no further work on them.
+
+**Round wake, a row, solved outside the SPEC run.** The residual check (section 9a, `..._residual.log`, committed) ran
+round-wake S-A and SST with the published constants; its own heading said "off the rows". Seen from it, by this session
+and, as the summary "all five flows pass", by the coordinator: the run status, the number of accepted solves, counts
+above each limit, the largest residual and correction ratios with node and grid, and the correction's shift of S as a
+fraction of the run limit. No S, width or length. The round-wake sweep (section 3) at m = 0 and 1 is the plane and round
+wake with published constants: its statuses were seen (k-omega and SST), no S. The positivity check of 9d had not
+reached the round wake when it was stopped and the flow taken out; its printed ratios are all from mixing r = 0.3 and
+from altered-constant cases.
