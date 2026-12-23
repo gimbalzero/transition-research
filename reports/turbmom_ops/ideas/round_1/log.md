@@ -21,7 +21,7 @@ frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow
 - *Data pack:* two of the three boundary-layer tables pasted to the measurements seeder stopped at y+ 100. The missing rows were sent with its second-pass questions; its first report was written without them.
 - *Order:* the first five seeders started some minutes before the measurements seeder, which had to wait for its pack.
 - *All-round room, first card:* its grower used all 17 single-probe Superpipe profiles above R+ 3300; the packet allows the 12 of the data pack. The other five (Re_D 233970, 536930, 1346200, 4462200, 10314000) are scored conditions. Mean profiles only, compared inside the pipe
-  through a local fit; no friction figure. Sent back: the pipe numbers are to be redone with the 12. It also read about 175 lines of the row guard instead of 25 (flow names, no targets).
+  through a local fit; no friction figure. Sent back: the pipe numbers are to be redone with the 12. **Coordinator's ruling:** any law grown from that card carries pipe rows 11 to 16 as calibration rows, whatever the redone numbers say. It also read about 175 lines of the row guard instead of 25 (flow names, no targets).
 
 ## Exposures
 - The assumption breaker read published papers on the rotating channel, the annulus and a channel with one rough wall, and quotes numbers from them. Those are families with scored rows. Nothing of ours was seen. Told in its second pass
@@ -33,7 +33,7 @@ frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow
   profiles as a declared calibration flow, a priori only, no friction target compared, each reading counted and named.
 
 ## Counts for the register (as reported by the growers; first versions)
-- All-round room, first version: 13 forms, 0 wall solves.
+- All-round room: 13 forms and 0 wall solves in the first version; 18 forms in all and 22 pipe solves by the second.
 - Round-trip test, first version: 9 forms; 164 channel solves at Re_τ 1200 through the row guard (12 more stopped by it before solving, at 550); 2026 made-up periodic flows; 414 a priori solves of one carried equation on measured shear.
 - Data pack: 0 solves, 0 forms. 12 pipe conditions and 3 boundary layers read, all calibration flows.
 
@@ -44,3 +44,8 @@ Growers: Tessa negative twin; Ines lock or tumble; Jonas all-round room; Carla r
 Cards that go to examiners carry no names.
 
 **Sealed opinion.** The coordinator asked Maya which idea she'd bet on and which was wrongly left in the bank. Whoever manages the round shouldn't rank it while it runs, so the answer is written down and sealed until the verdicts are in: sha256 `aa55a6158dc1b0427d75fab8acab6c2c976b9b449fd278c312f230e950a17005`.
+
+## A test on a flow outside the calibration list (coordinator, 2026-12-23)
+*Forced plane channel, Russo & Luchini 2016 (J. Fluid Mech. 790, 104),* for the round-trip test only. Order: a colleague who grows nothing (Petra) says whether an open copy exists and what it tabulates, no values; the card is finished and committed; the line
+examiner writes the line; only then the examiner reads the numbers. It may kill or keep the core; it sets no constant and chooses no form. Counted as a screen.
+**SEEN before the line:** Carla read, in Luchini's letter (arXiv 1811.11877), the statement on the *direction* of the flow-rate change in that simulation, and put it on her first card. The card's readers have seen that much too, Maya and the coordinator included.
