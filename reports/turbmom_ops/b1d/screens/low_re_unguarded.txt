@@ -1,0 +1,61 @@
+A. Solves at a fixed Reynolds number (rows within 4%; Re_b is the simulation's, or version 1's estimate where there are no data)
+   channel 109          none
+   channel 150          none
+   pipe 181             none
+   pipe 361             none
+   pipe 550             none
+   pipe 1000            none
+   channel 1000.5       open_channel row 19 0.3%
+   channel 5186         none
+   channel 1000 (L4)    open_channel row 19 0.4%
+   channel 10000        none
+   pipe 10000           none
+   channel Re_f 2450    annulus_axial row 28 1.8%
+   channel 100          none
+   annulus 0.5 R_b 4900   annulus_axial row 27 2.2%
+   annulus 0.1 R_b 4900   none
+   annulus 0.1 R_b 6124   none
+
+B. Points of the friction searches (smallest and largest distance over the forms and slopes; the root is at the flow of A)
+low_re_channel channel 109: nothing within 4%
+low_re_channel channel 150: 
+   high end    channel row 0: 3.1 to 3.1%, in 3 of 3 replays
+   high end    open_channel row 17: 1.6 to 2.6%, in 3 of 3 replays
+S-DAMP-1 channel 109: 
+   high end    annulus_axial row 28: 2.6 to 3.9%, in 2 of 6 replays
+S-DAMP-1 channel 150: nothing within 4%
+S-DAMP-1 pipe 181: nothing within 4%
+S-DAMP-1 channel 1000 (L4): 
+   at the root open_channel row 19: 0.4 to 0.4%, in 6 of 6 replays
+   between     open_channel row 19: 1.0 to 1.3%, in 6 of 6 replays
+S-DAMP-1 channel 10000: nothing within 4%
+S-DAMP-3 channel 109: 
+   high end    annulus_axial row 28: 2.6 to 3.9%, in 2 of 6 replays
+S-DAMP-3 channel 150: nothing within 4%
+S-DAMP-3 pipe 181: nothing within 4%
+S-DAMP-3 pipe 361: 
+   high end    pipe row 5: 0.9 to 3.1%, in 5 of 6 replays
+S-DAMP-3 pipe 550: nothing within 4%
+S-DAMP-3 pipe 1000: nothing within 4%
+S-DAMP-3 channel 1000 (L4): 
+   at the root open_channel row 19: 0.4 to 0.4%, in 6 of 6 replays
+   between     open_channel row 19: 1.0 to 1.3%, in 6 of 6 replays
+S-DAMP-3 channel 10000: nothing within 4%
+S-DAMP-4 channel 1000.5: 
+   at the root open_channel row 19: 0.3 to 0.3%, in 6 of 6 replays
+   between     open_channel row 19: 1.0 to 1.3%, in 6 of 6 replays
+S-DAMP-4 channel 5186: nothing within 4%
+S-DAMP-4 channel Re_f 2450: 
+   at the root annulus_axial row 28: 1.8 to 1.8%, in 13 of 13 replays
+   between     annulus_axial row 28: 2.2 to 3.0%, in 13 of 13 replays
+S-DAMP-4 channel 109: 
+   high end    annulus_axial row 28: 0.1 to 3.4%, in 5 of 13 replays
+S-DAMP-4 channel 150: nothing within 4%
+S-DAMP-4 pipe 181: nothing within 4%
+S-DAMP-4 pipe 361: 
+   high end    pipe row 5: 0.9 to 3.6%, in 10 of 12 replays
+S-DAMP-4 pipe 550: nothing within 4%
+S-DAMP-4 pipe 1000: nothing within 4%
+S-DAMP-4 channel 10000: nothing within 4%
+S-DAMP-4 pipe 10000: nothing within 4%
+S-DAMP-4 channel 100: nothing within 4%
