@@ -55,3 +55,9 @@ the paper goes on the wanted list. The test would need an own forced-channel sim
 
 **Exposure check (2026-12-23, on the coordinator's word):** the shared map and `b1d/distance.md` gave passes by family of flow for a while. The transcripts of the five growers at work and of the librarian name neither file. Maya hasn't opened them, but knows the gist from the
 coordinator's message. Both are on the closed list of the packet, and will be on the examiners'.
+
+**Test bench (Theo, 2026-12-23, cleared by its judge with limits: it warns, it doesn't reject by itself).** Not given to this round's growers: its homogeneous part shows rotating shear, which is the examiners' blind test here. The examiners may use it as one of
+their two codes (commit 40cffaa on `claude/proving-ground`), under the limits of its audit.
+
+**From Clara (direction, 2026-12-23), for the next briefs:** (a) every grower who works near a wall is asked what the form's wall scales become where the wall stress is zero; (b) the line examiner is asked for at least one line on friction in a calibration flow off the rows for every wall form,
+since a control elsewhere passed all lines on local quantities alone.
