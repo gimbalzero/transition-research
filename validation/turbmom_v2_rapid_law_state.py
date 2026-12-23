@@ -172,3 +172,18 @@ if __name__ == "__main__":
     for t in (4., 6., 8.):
         K = np.einsum("iikk", dict(runs[-.5])[t]) / np.einsum("iikk", runs[-.5][0][1])
         print(f"   S t {t:.0f}: mode's energy x {np.cosh(t):.0f}, k x {K:.0f}: its share grows {np.cosh(t)/K:.0f} times")
+    print("   all waves uniform along the stream (kx = 0), isotropic start: their mean energy grows by the factor below; over k's growth it is the factor of their share")
+    for R in (0., -.5, -1.):
+        th = 2 * np.pi * (np.arange(720) + .5) / 720
+        g2 = np.sin(th)**2                                # (kz/k)^2; with kx = 0 the wave vector doesn't turn
+        for t in (4., 6., 8.):
+            grow = []
+            for z2 in g2:
+                L = np.array([[0, -(1 + R)], [R * z2, 0]])  # du/dt, dv/dt after the pressure; w follows from continuity: w^2 = v^2 (1 - z2)/z2
+                lam, V = np.linalg.eig(L.astype(complex) + 1e-12 * np.array([[1, 2], [3, 4]]))
+                P = (V * np.exp(lam * t)) @ np.linalg.inv(V)
+                N = np.diag([1, 1 / np.sqrt(max(z2, 1e-12))])   # energy norm of (u, v)
+                X = N @ P @ np.linalg.inv(N)
+                grow.append((abs(X)**2).sum() / 2)
+            K = np.einsum("iikk", dict(runs[R])[t]) / np.einsum("iikk", runs[R][0][1])
+            print(f"      R {R:+.1f} S t {t:.0f}: waves x {np.mean(grow):.0f}, k x {K:.1f}: share x {np.mean(grow)/K:.1f}")

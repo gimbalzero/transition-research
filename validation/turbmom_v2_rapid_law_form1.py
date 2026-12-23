@@ -83,6 +83,61 @@ def table(forms):
             print(f"      {k:9s} " + verdict(*([err[j][i] for i in ix] for j in (k, "five = 0", "SSG"))))
 
 
+class Eddies:
+    """directions n and velocity directions e at right angles to n, isotropic weights"""
+
+    def __init__(self, nm=40, nph=80, npol=20):
+        n, w = dirs(nm, nph)
+        a = np.cross(n, [.31, .52, .8])
+        a /= np.linalg.norm(a, axis=1)[:, None]
+        al = np.pi * np.arange(npol) / npol
+        self.e = (np.cos(al)[:, None, None] * a + np.sin(al)[:, None, None] * np.cross(n, a)).reshape(-1, 3)
+        self.n, self.w = np.tile(n, (npol, 1)), np.tile(w, npol) / npol
+        c = np.cross(self.e, self.n)
+        ee, nn = (lambda i, j: self.e[:, i] * self.e[:, j]), (lambda i, j: self.n[:, i] * self.n[:, j])
+        q = lambda a, b, d: sum(c[:, i] * self.e[:, j] * self.n[:, k] for i, j, k in ((a, b, d), (a, d, b), (b, a, d), (b, d, a), (d, a, b), (d, b, a))) / 6
+        # plane flow: the other components vanish by reflection in the span
+        self.f = np.array([ee(0, 0), ee(1, 1), ee(0, 1), nn(0, 0), nn(1, 1), nn(0, 1), q(0, 0, 2), q(1, 1, 2), q(0, 1, 2)]).T
+
+    def fit(self, target, use, tol=1e-9):
+        """largest entropy with the given averages: Newton on the convex dual. Returns weights, or None if not reached"""
+        f, x = self.f[:, use] - target[use], np.zeros(len(use))
+        lw = np.log(self.w)
+
+        def value(x):
+            a = f @ x + lw
+            top = a.max()
+            return top + np.log(np.exp(a - top).sum())
+        v = value(x)
+        for _ in range(400):
+            a = f @ x + lw
+            p = np.exp(a - a.max())
+            p /= p.sum()
+            g = p @ f
+            if abs(g).max() < tol:
+                return p
+            H = (f * p[:, None]).T @ f - np.outer(g, g)
+            d = -np.linalg.solve(H + 1e-13 * np.trace(H) * np.eye(len(x)), g)
+            h = 1.
+            while h > 1e-10 and value(x + h * d) > v + 1e-4 * h * (g @ d) + 1e-14:
+                h /= 2
+            x = x + h * d
+            v = value(x)
+        return p if abs(g).max() < 1e-5 else None
+
+    def M(self, p):
+        return np.einsum("t,ti,tj,tk,tl->ijkl", p, self.e, self.e, self.n, self.n, optimize=True)
+
+
+def least_special(E, with_q):
+    def form(m, r, d, Q, Bm, G, om):
+        # in strain without rotation Q* vanishes and is left at zero by symmetry
+        t = np.array([r[0, 0], r[1, 1], r[0, 1], d[0, 0], d[1, 1], d[0, 1], Q[0, 0, 2], Q[1, 1, 2], Q[0, 1, 2]])
+        p = E.fit(t, list(range(9 if with_q else 6)))
+        return np.full(3, np.nan) if p is None else phi(E.M(p), Bm)
+    return form
+
+
 BASE = {"LRR": lambda m, r, d, Q, Bm, G, om: stress_only(r, Bm, G, om, 0, 0, 1.75, 1.31),
         "SSG": lambda m, r, d, Q, Bm, G, om: stress_only(r, Bm, G, om, 1.8, 1.3, 1.25, .4),
         "five = 0": lambda m, r, d, Q, Bm, G, om: phi(M_rd(r, d) + M_q(Q), Bm)}
@@ -90,3 +145,6 @@ BASE = {"LRR": lambda m, r, d, Q, Bm, G, om: stress_only(r, Bm, G, om, 0, 0, 1.7
 if __name__ == "__main__":
     print("1. The known forms by the same criterion")
     table(BASE)
+    print("\n2. Form 1: the least special set of eddies with the same R, D and Q*. 'R, D only' is printed for information, without a verdict of its own; 'coarse' is form 1 on fewer eddies")
+    fine, coarse = Eddies(), Eddies(28, 56, 14)
+    table({**BASE, "form 1": least_special(fine, True), "coarse": least_special(coarse, True), "R, D only": least_special(fine, False)})

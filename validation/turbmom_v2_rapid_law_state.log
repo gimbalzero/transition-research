@@ -46,3 +46,13 @@
    S t 4: mode's energy x 27, k x 5: its share grows 6 times
    S t 6: mode's energy x 202, k x 17: its share grows 12 times
    S t 8: mode's energy x 1490, k x 74: its share grows 20 times
+   all waves uniform along the stream (kx = 0), isotropic start: their mean energy grows by the factor below; over k's growth it is the factor of their share
+      R +0.0 S t 4: waves x 5, k x 2.9: share x 1.7
+      R +0.0 S t 6: waves x 10, k x 4.7: share x 2.1
+      R +0.0 S t 8: waves x 17, k x 6.7: share x 2.6
+      R -0.5 S t 4: waves x 11, k x 4.6: share x 2.5
+      R -0.5 S t 6: waves x 67, k x 17.0: share x 4.0
+      R -0.5 S t 8: waves x 428, k x 73.5: share x 5.8
+      R -1.0 S t 4: waves x 5, k x 2.3: share x 2.2
+      R -1.0 S t 6: waves x 10, k x 3.2: share x 3.1
+      R -1.0 S t 8: waves x 17, k x 4.1: share x 4.1

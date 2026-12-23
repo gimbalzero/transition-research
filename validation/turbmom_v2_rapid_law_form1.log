@@ -26,3 +26,38 @@
       LRR       below half of 'five = 0' in 0 of 6 (needs 5), above SSG in 1 (needs 0): FAIL
       SSG       below half of 'five = 0' in 0 of 6 (needs 5), above SSG in 0 (needs 0): FAIL
       five = 0  below half of 'five = 0' in 0 of 6 (needs 5), above SSG in 0 (needs 0): FAIL
+
+2. Form 1: the least special set of eddies with the same R, D and Q*. 'R, D only' is printed for information, without a verdict of its own; 'coarse' is form 1 on fewer eddies
+   state                 exact 11-22, 33, 12      | rms error:       LRR        SSG   five = 0     form 1     coarse  R, D only
+   R +0.0 S t 1       -0.040 +0.227 +0.305  |                0.162      0.100      0.022      0.012      0.012      0.035
+   R +0.0 S t 2       -0.101 +0.235 +0.188  |                0.192      0.140      0.068      0.050      0.050      0.067
+   R +0.0 S t 4       -0.094 +0.118 +0.086  |                0.164      0.175      0.148      0.058      0.058      0.048
+   R +0.0 S t 8       -0.021 +0.020 +0.014  |                0.113      0.154      0.228      0.010      0.010      0.009
+   R -0.5 S t 1       +0.006 +0.252 +0.364  |                0.116      0.100      0.022      0.007      0.007      0.014
+   R -0.5 S t 2       +0.038 +0.345 +0.303  |                0.192      0.142      0.072      0.026      0.026      0.031
+   R -0.5 S t 4       +0.101 +0.347 +0.229  |                0.298      0.210      0.134      0.054      0.054      0.024
+   R -0.5 S t 8       +0.162 +0.278 +0.174  |                0.430      0.387      0.172      0.005      0.005      0.032
+   R -1.0 S t 1       +0.047 +0.235 +0.374  |                0.071      0.098      0.029      0.008      0.008      0.008
+   R -1.0 S t 2       +0.136 +0.278 +0.286  |                0.113      0.121      0.079      0.011      0.011      0.011
+   R -1.0 S t 4       +0.149 +0.208 +0.146  |                0.134      0.097      0.092      0.005      0.006      0.005
+   R -1.0 S t 8       +0.113 +0.116 +0.039  |                0.147      0.060      0.089      0.008      0.008      0.007
+   plane strain 1     +0.769 +0.271 -0.000  |                0.076      0.128      0.037      0.010      0.010      0.010
+   plane strain 2     +0.687 +0.418 +0.000  |                0.113      0.189      0.095      0.012      0.012      0.012
+   plane strain 4     +0.575 +0.509 -0.000  |                0.140      0.259      0.163      0.028      0.023      0.027
+   contraction 1      +0.275 -0.092 +0.000  |                0.103      0.085      0.042      0.014      0.014      0.014
+   contraction 2      +0.069 -0.023 +0.000  |                0.125      0.183      0.119      0.021      0.021      0.021
+   contraction 4      +0.003 -0.001 -0.000  |                0.116      0.236      0.176      0.001      0.002      0.001
+   shear:
+      LRR       below half of 'five = 0' in 1 of 12 (needs 9), above SSG in 8 (needs 0): FAIL
+      SSG       below half of 'five = 0' in 0 of 12 (needs 9), above SSG in 0 (needs 0): FAIL
+      five = 0  below half of 'five = 0' in 0 of 12 (needs 9), above SSG in 2 (needs 0): FAIL
+      form 1    below half of 'five = 0' in 10 of 12 (needs 9), above SSG in 0 (needs 0): PASS
+      coarse    below half of 'five = 0' in 10 of 12 (needs 9), above SSG in 0 (needs 0): PASS
+      R, D only below half of 'five = 0' in 9 of 12 (needs 9), above SSG in 0 (needs 0): PASS
+   strain:
+      LRR       below half of 'five = 0' in 0 of 6 (needs 5), above SSG in 1 (needs 0): FAIL
+      SSG       below half of 'five = 0' in 0 of 6 (needs 5), above SSG in 0 (needs 0): FAIL
+      five = 0  below half of 'five = 0' in 0 of 6 (needs 5), above SSG in 0 (needs 0): FAIL
+      form 1    below half of 'five = 0' in 6 of 6 (needs 5), above SSG in 0 (needs 0): PASS
+      coarse    below half of 'five = 0' in 6 of 6 (needs 5), above SSG in 0 (needs 0): PASS
+      R, D only below half of 'five = 0' in 6 of 6 (needs 5), above SSG in 0 (needs 0): PASS
