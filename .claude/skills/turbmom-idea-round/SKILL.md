@@ -13,12 +13,17 @@ that was asked for "ten ideas": it hands in cards, and an examiner tests them.
    A seeder inside this repository sees the project instructions; from round two, run seeders in a session started without the repository. Store reports verbatim in `ideas/round_<n>/seeds/`.
 2. **Choose.** A fresh general agent gets the seeds only. It merges duplicates, reports how many seeds two sources share, and picks eight for **difference, not
    plausibility**: at least one invented, one from the draw, one place for the strangest, one for the owner's choice if there is one. The rest go to `ideas/round_<n>/bank.md`.
-3. **Grow.** One `turbmom-grower` per seed, with a packet: calibration list, hard requirements, section 2 of `b1d/what_a_rule_needs.md`, and the files it may open. An improved form is added beside the old one, never in its place. Send the questions they return to `turbmom-librarian`, and the answers back to the grower (same agent, continued). Then
+3. **Grow.** One `turbmom-grower` per seed, with a packet: calibration list, hard requirements, section 2 of `b1d/what_a_rule_needs.md`, and the files it may open. Give a starter script that solves only through the row guard and logs each comparison with data (form, condition) as it
+   happens. A law run as a pipe names its pipe term; without one it is the channel. Each card shows its result with its own chosen number moved by a factor of 1.5 either
+   way, and keeps its solver code beside it. An improved form is added beside the old one, never in its place. Send the questions they return to `turbmom-librarian`, and the answers back to the grower (same agent, continued). Then
    show every grower the other cards' cores; each may borrow one element. Store the final cards.
-4. **Controls.** Whoever runs the round doesn't write them: ask the coordinator, or a fresh agent if the coordinator runs it, for two extra cards in the same form: a published model that works for rotating shear, and one that can't feel rotation. Same length, no names. Keep
+4. **Controls.** Whoever runs the round doesn't write them: ask the coordinator, or a fresh agent if the coordinator runs it, for two extra cards in the same form: laws whose fate on this round's lines is known, one that fails and one that holds a line others fail
+   (round one: a model that works for rotating shear and one that can't feel rotation). Same length, no names. Somebody who knows nothing lays out all
+   cards alike and in a drawn order; whoever runs the round isn't told which are controls. Keep
    the key out of the repository until the verdicts are in; commit its sha256 with the lines.
-5. **Lines.** `turbmom-examiner` MODE=LINE. The growers answer one question: fair to the core, or only to this form? Commit the lines.
-6. **Examine.** A different `turbmom-examiner`, MODE=EXAMINE. If it gets a control wrong, its verdicts are set aside and a third one repeats the stage.
+5. **Lines.** `turbmom-examiner` MODE=LINE. The growers answer one question: fair to the core, or only to this form? **Before writing them, settle which data
+   nobody in the round will be shown**; without any, the best verdict is "not killed, not tested". Commit the lines.
+6. **Examine.** A different `turbmom-examiner`, MODE=EXAMINE; better two, apart, each with its own code, from a branch without the round's history. If one gets a control wrong, its verdicts are set aside and a third one repeats the stage.
 7. **One reply and one repair** per idea, then the final verdict: alive, form dead, core dead, parked.
 8. **Judge.** At most three alive, each to its own fresh `turbmom-judge` (DERIVATION), after `turbmom-prior-art`. Then `orchestration.md` as usual.
 9. **Look across.** One fresh agent reads all cards and verdicts: which fault recurs, which two ideas belong together? That goes to the next round's growers, not its seeders.
