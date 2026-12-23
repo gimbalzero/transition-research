@@ -74,3 +74,4 @@ not the same kind, not obtained. Pumir (1996): see above. No other public data s
 - The author of `b1d/v2_third_direction.md` (branch `claude/v2-third-direction`) read part of the paper's text, no data
   files; that page prints the paper's wall-normal intensity range, so the coordinator and one judge have seen it too.
   (Reported by the coordinator; the page was not opened here.)
+- A second judge (`reports/turbmom_ops/judge/v2_third_direction.md`) quotes the range of S q^2/eps in Table II and the b12 it implies at P = eps, beside channel and pipe values; whoever read that report has seen this too.
