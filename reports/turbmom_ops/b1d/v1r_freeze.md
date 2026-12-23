@@ -135,3 +135,5 @@ Re_τ 750, and from 9.2 to 9.0 and to 7.5 for 1000. In the window it averages 8.
 side:** I put the smooth simulations 0.39 and 0.36 below that law, from a logarithmic fit with κ 0.384; they lie only 0.19 below it in the window, and I had allowed 0.1. The planes are not the main cause: 0.18 was my whole allowance for them. A zero plane set slightly
 too low would also make the shift fall with height, and these data don't say how much of the fall is that. The lesson: a roughness function taken from a source must be read in the benchmark's own window before it stands in for a row.
 This explains the estimate, not the rule: the rule's own numbers came out as expected, and both rows pass at 71% and 84% of their limit.
+
+**Added from the [audit](../judge/v1r_audit.md).** The smooth simulations also leave the log law with height, so the fall of the shift to 7.4 and 7.5 is not all due to the rough wall; smooth minus rough falls by 0.12 and 0.17 inside the window. None of this is a ground to move a centre.
