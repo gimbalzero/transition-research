@@ -275,3 +275,5 @@ own Newton-type iteration, fail on the same discontinuous source. That does not 
 solution) and both iterations (a solution neither reaches); nothing here shows that no solution exists. The criterion
 was committed before the run; the control was corrected to two walls before the run too, but that edit was committed
 only afterwards.
+
+**Free-shear rows (F7).** Identical to the parent model by derivation: [baseline_rc_free.md](baseline_rc_free.md).
