@@ -92,4 +92,5 @@ With this all eight first cards are in. **For the next round:** a grower who run
 
 **Round one rests** (coordinator, 2026-12-23, 20:45 UTC). The account's usage limit stopped everybody from about 17:58 to 20:40 UTC, and the week's allowance is nearly used. Where things stand: second versions stored for all-round room, round-trip test, lock or tumble, middleman, birthmark. *Open:* negative twin (first version; the librarian Ilse was stopped before answering its eight questions);
 body with two feet (second version unfinished, scripts kept in `cards/body_with_two_feet_v2_unfinished/`); stir the spin (Freya saves what there is on `claude/idea-round-1-spin` and stops). No line is written before all are in. Nothing starts here before the coordinator says so.
+*Stir the spin:* the unfinished second version and its scripts are stored (026be39); what is done, open and unchecked stands at the end of the card. No number of it may be quoted.
 
