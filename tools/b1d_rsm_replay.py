@@ -34,7 +34,31 @@ HERE = Path(__file__).resolve().parent
 RUNNERS = {"tools/b1d_rsm_rows.py": "b1d_rsm_rows", "tools/b1d_rsm_other.py": "b1d_rsm_other",
            "tools/b1d_rsm_walls.py": "b1d_rsm_walls", "tools/b1d_rsm_walls_add.py": "b1d_rsm_walls_add",
            "tools/b1d_rsm_layers.py": "b1d_rsm_layers"}
-tally = dict(solves=0, residual=0.0, bad=0)
+tally = dict(solves=0, residual=0.0, bad=0, zero=0.0)
+
+SYMMETRY_WORDING = """**Symmetry-zero components.** These are fixed by the case's inputs, never by a computed value:
+- plane flows with no spanwise wall velocity: U_z, R_xz, R_yz;
+- cylindrical flows with no frame rotation, no azimuthal drive and no azimuthal wall velocity: U_θ, R_rθ, R_θz;
+- cylindrical flows with no axial drive and no axial wall velocity: U_z, R_rz, R_θz;
+- every other case, the rotating pipe included, and the sink and supersonic solvers: none.
+
+For these components, on every converged solve of every part, the node-residual and Newton-correction tests are replaced by one test: their largest absolute value is at most 1e-12 of the largest velocity (for a velocity) or of the largest normal stress (for a stress). A larger value means "not solved, or symmetry broken"; the part is then reported and judged. Every other component keeps the 1e-6 line and, above it, both conditions of the first reading, unchanged."""
+
+
+def symmetry_zero(case):
+    """the columns that are zero by the case's inputs (SYMMETRY_WORDING); columns: 0, 1 velocities, 2-4 normal stresses,
+    5-7 shear stresses. Plane: U_x, U_z, ..., R_xy, R_xz, R_yz. Cylindrical: U_theta, U_z, ..., R_r-theta, R_rz,
+    R_theta-z. `case` None (sink and supersonic): none."""
+    if case is None:
+        return ()
+    constrained = None if case.constraint is None else case.constraint[1]
+    if case.geom != "cyl":
+        return (1, 6, 7) if case.Ulo[1] == 0 and case.Uhi[1] == 0 else ()
+    if case.omega == 0 and case.K == 0 and case.drive != "K" and case.Ulo[0] == 0 and case.Uhi[0] == 0:
+        return (0, 5, 7)
+    if case.f == 0 and constrained != 1 and case.Ulo[1] == 0 and case.Uhi[1] == 0:
+        return (1, 6, 7)
+    return ()
 
 
 def node_residual(prob, q):
@@ -45,6 +69,11 @@ def node_residual(prob, q):
     used = (size > 1e-12 * top) & (top > 0)
     with np.errstate(all="ignore"):
         rel = np.where(used, np.abs(r) / size, 0.0)
+    zero = symmetry_zero(getattr(prob, "case", None))
+    if zero:                                                   # their own test instead of the residual's
+        family = {j: np.abs(q[:, :2]).max() if j < 2 else np.abs(q[:, 2:5]).max() for j in zero}
+        tally["zero"] = max(tally["zero"], max(float(np.abs(q[:, j]).max() / family[j]) for j in zero))
+        rel[:, list(zero)] = 0.0
     return float(rel.max())
 
 
@@ -118,7 +147,8 @@ def main(argv=None):
     except Exception as exc:                                       # the class only: a message may hold values
         result["identical"] = f"not finished ({type(exc).__name__})"
     result.update(converged_solves=tally["solves"], largest_node_residual=float(f"{tally['residual']:.1e}"),
-                  nonpositive_nodes=tally["bad"])
+                  nonpositive_nodes=tally["bad"], symmetry_zero_largest=float(f"{tally['zero']:.1e}"),
+                  symmetry_reading=True)
     with open(args.list, "a", encoding="utf-8") as out:
         out.write(json.dumps(result, sort_keys=True) + "\n")
     print(json.dumps(result, sort_keys=True))

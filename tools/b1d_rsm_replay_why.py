@@ -79,6 +79,8 @@ def look(sol, q, method, tol, outputs):
     used = (size > 1e-12 * top) & (top > 0)
     with np.errstate(all="ignore"):
         rel = np.where(used, np.abs(r) / size, 0.0)
+    zero = list(P.symmetry_zero(sol.case))                      # their own test (SYMMETRY_WORDING)
+    rel[:, zero] = 0.0
     if rel.max() <= LINE:
         return
     entry = dict(method=method, tol=tol, start=context["start"], cells=sol.n, equations={})
@@ -94,6 +96,7 @@ def look(sol, q, method, tol, outputs):
         move = np.where(dq == 0, 0.0, np.abs(dq) / np.abs(q))
     entry["newton_dq_over_q"] = {NAMES[j]: [float("%.1e" % move[:, j].max()), int(np.argmax(move[:, j]))]
                                  for j in range(q.shape[1]) if move[:, j].max() > 0}
+    move[:, zero] = 0.0
     worst_r = max(e["R_over_column"] for e in entry["equations"].values())
     entry["artefact_by_the_fixed_reading"] = bool(worst_r <= 1e-9 and move.max() <= 1e-6)
     # how large each moving component is at all, over its family: velocities over the larger velocity column, stresses

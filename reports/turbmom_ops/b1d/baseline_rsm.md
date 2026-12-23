@@ -545,6 +545,42 @@ every solve the records rest on; above 1e-6 it is only on two checks of per-wall
 1.5e-6 on 3200). The rows' quantities move by at most 4e-9 percent on continuing with full Newton steps to 1e-10. The
 coordinator reads this before anything is opened.
 
+**Ruling on the three** (judge, `judge/b1d_rsm_residual_replay.md`): upheld with limits. The outcome above, **none is an
+artefact by the first reading**, stands as the first outcome. **The change of reading below was written after the numbers
+had been seen.** Copied verbatim from the ruling:
+
+> **Symmetry-zero components.** These are fixed by the case's inputs, never by a computed value:
+> - plane flows with no spanwise wall velocity: U_z, R_xz, R_yz;
+> - cylindrical flows with no frame rotation, no azimuthal drive and no azimuthal wall velocity: U_θ, R_rθ, R_θz;
+> - cylindrical flows with no axial drive and no axial wall velocity: U_z, R_rz, R_θz;
+> - every other case, the rotating pipe included, and the sink and supersonic solvers: none.
+>
+> For these components, on every converged solve of every part, the node-residual and Newton-correction tests are replaced by one test: their largest absolute value is at most 1e-12 of the largest velocity (for a velocity) or of the largest normal stress (for a stress). A larger value means "not solved, or symmetry broken"; the part is then reported and judged. Every other component keeps the 1e-6 line and, above it, both conditions of the first reading, unchanged.
+
+By it the three parts pass on the committed numbers: every failing equation is U_θ, R_rθ or R_θz, and the largest size of
+such a component is 1.3e-27 of its family. Parts at or below 1e-6 pass under either reading (their figure covered all
+components). The replay tool applies the wording from here on, by the case's inputs.
+
+**What follows from a failure** (fixed before the remaining parts were in): a part that is not identical to its record,
+has a non-positive node or fails the reading makes its rows "pending the judge"; it is not solved again with other
+settings, and family and total counts are withdrawn until the ruling.
+
+**The five long parts**, which may follow the opening; on publication their rows carry "node-by-node replay pending":
+
+| run | part | recorded time |
+|---|---|---|
+| per-wall | 017 | 3.17 h |
+| per-wall | 016 | 3.62 h |
+| run 1 | 027 | 3.71 h |
+| run 1 | 028 | 3.71 h |
+| run 1 | 033 | 4.93 h |
+
+None of the added parts is long. The two per-wall ones are being replayed now, beside the rest. Run 1 part 032, still
+being solved, has run longer than two hours as well and is named with them when it is written.
+
+**What the residual figure leaves out:** nodes whose terms |J||q| are below 1e-12 of the column's largest (the size
+filter). The "check" solves of the diagnosis include the tenfold tighter one, whose value the record stores.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
