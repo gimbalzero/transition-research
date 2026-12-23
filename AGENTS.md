@@ -57,6 +57,8 @@ These keep the results believable. They bind every session, and speed is never a
 5. **Exploration is free but never evidence.** Quick sketches need one decisive test written down first, may not touch
    held-out data, and their numbers are marked screen-grade. They never reach a result, the README or the scoreboard.
 6. **After a failure, name the assumption that broke** before proposing anything new. No rescue by an extra constant.
+   **Whoever makes or grows an idea never declares it dead** (owner, 2026-12-23): a different agent tests it, and a failed test kills the
+   equation, not the physical claim behind it. New ideas go through an [idea round](reports/turbmom_ops/idea_rounds.md).
 7. **Every reported number is converged** (two resolutions within 2%; 1-D rows use the tighter limit in `b1d/SPEC.md`), comes from a fresh run, and is in a committed
    `.log` that `tools/verify_logs.py` reproduces. "Not run", "cannot run" and "unconverged" are different statuses.
 8. **Error limits come from the sources.** The band is the largest of the source's own stated uncertainty, the
@@ -111,7 +113,7 @@ These keep the results believable. They bind every session, and speed is never a
   The Agent tool takes only family names, which can lag; work that must run on the current Sonnet then goes to a session.
 - Agents (`.claude/agents/`): `turbmom-judge`, `turbmom-referee`, `turbmom-discriminator` (designs the test that
   separates rival explanations), `turbmom-prior-art` (what is published; novelty rating), `turbmom-inventor` (one named
-  blocker), `turbmom-scout` (new foundations), `turbmom-verifier` (independent replay). When to call each:
+  blocker), `turbmom-scout` (anomalies, single charters), `turbmom-seeder`, `turbmom-grower`, `turbmom-librarian`, `turbmom-examiner` (idea rounds), `turbmom-verifier` (independent replay). When to call each:
   `orchestration.md`.
 
 | Skill | Use when |
@@ -119,6 +121,7 @@ These keep the results believable. They bind every session, and speed is never a
 | `turbmom-parent-orchestrate` | You are the coordinator |
 | `turbmom-run-result` | You are testing a rule or an assumption and writing Result NN |
 | `turbmom-quick-screen` | Testing a candidate rule in minutes before committing to it |
+| `turbmom-idea-round` | New ideas are wanted, or a session is asked for several ideas |
 | `turbmom-find-target` | You need a measured target and its uncertainty |
 | `turbmom-digitize-paper` | Turning a paper's tables or figures into a data directory |
 | `turbmom-get-papers` | Obtaining or filing PDFs |

@@ -29,5 +29,6 @@ stop at the first decisive failure.
    does not act on are reused from any earlier run of the same code, so a full-mode check of an option that acts
    on a few rows costs only those rows (see `reports/turbmom_ops/infra_speed.md` for measured times).
 
-Write the decisive test and its kill threshold down before running it. Report the screen in the derivation or the result
+Write the decisive test and its kill threshold down before running it. If the idea is your own, hand the card to `turbmom-examiner` instead of
+screening it yourself (`turbmom-idea-round`). A failed screen kills the equation, not the physical claim. Report the screen in the derivation or the result
 file, or in the backlog if the idea is dropped.

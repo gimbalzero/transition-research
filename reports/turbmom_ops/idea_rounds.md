@@ -1,6 +1,6 @@
 # Idea rounds: growing apart from killing
 
-**Status:** design, 2026-12-23, asked for by the owner. Not run yet. It replaces nothing in [orchestration.md](orchestration.md): an idea that leaves
+**Status:** in force for all sessions from 2026-12-23 (owner). No round run yet. How to run one: skill `turbmom-idea-round`. It replaces nothing in [orchestration.md](orchestration.md): an idea that leaves
 a round still needs a derivation, the judge, a freeze and one scored run.
 
 ## What was wrong, from our own record

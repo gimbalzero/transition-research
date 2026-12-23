@@ -10,7 +10,7 @@ models and limits in `AGENTS.md`. This skill covers only running the sessions.
 
 ## Do it yourself or hand it off
 Do it here when the inputs are already committed and the work is a short script or a check. Use a subagent for
-independent reading or judging. Use a helper session for long solves or a separable build. Screen an idea
+independent reading or judging. For new ideas run an idea round (`turbmom-idea-round`): never brief one agent to make ideas and kill them. Use a helper session for long solves or a separable build. Screen an idea
 (`turbmom-quick-screen`) before giving it a session.
 
 ## Launch a helper

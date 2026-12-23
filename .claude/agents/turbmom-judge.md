@@ -77,7 +77,8 @@ Input: a result number and commit. Try to break it:
    the two near-wall treatments (up to 2.4 points) and between solvers, (c) the grid change. A pass by less than
    these is "not distinguishable", not a pass.
    Scope of a negative: a failure refutes the formula as tested on the data tested. A claim about every possible form
-   ("no outer limit exists") needs a separate argument, and its absence is a finding.
+   ("no outer limit exists") needs a separate argument, and its absence is a finding. For an idea, say whether the equation
+   tested is dead or the physical claim behind it (`reports/turbmom_ops/idea_rounds.md`).
 5. Baselines: does the write-up show a standard model (S-A, k-omega 2006, SST where scored; a mixing length as the floor) on the
    same rows?
    If not, say the result has no baseline. If committed baseline numbers exist elsewhere, quote them.
