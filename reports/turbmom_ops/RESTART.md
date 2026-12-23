@@ -1,9 +1,9 @@
 # turbmom: where the work stands
 
 One page, rewritten when the state changes. Dated history: [RESTART_history.md](RESTART_history.md).
-Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and the main gate brought up to date 2026-12-23, 12:15 UTC. Where an older paragraph disagrees with "Now", "Now" holds. Everything below is on `claude/upbeat-ptolemy-prz23u`; main is behind it (see "Merging").
+Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and the main gate brought up to date 2026-12-23, 12:05 UTC. Where an older paragraph disagrees with "Now", "Now" holds. Everything below is on `claude/upbeat-ptolemy-prz23u`; main is behind it (see "Merging").
 
-## Now (2026-12-23, 12:15 UTC)
+## Now (2026-12-23, 12:05 UTC)
 
 | Work | Where | State |
 |---|---|---|
@@ -45,7 +45,7 @@ which derivation follows from each outcome is written down before any run ([thir
   grids don't move the value) comes before opening. The same check on the published columns is clean (`validation/turbmom_b1d_published_grids.log`).
   Version 1 on free shear: [frozen with limits](judge/b1d_v1_free_gate_diffcheck.md); starts after the three standard models are published and judged there. S-A-RC and SST-VRC:
   sign counts by replay, running. Free shear: argued by construction on `solver_verification_free.md` section 9d; the judge decides in the audit whether that is enough.
-- **The gate for main is RED, 12:15 UTC, 2026-12-23** (full run 51300672876 on ca142264: pools 0, 1, 3 and 5 failed; 2, 4, 6 and 7 still going). Repaired since and merged here: the restart
+- **The gate for main is RED, 12:05 UTC, 2026-12-23** (full run 51300672876 on ca142264: pools 0, 1, 3 and 5 failed; 2, 4, 6 and 7 still going). Repaired since and merged here: the restart
   failure (`ssglrr_saved`), stale RC logs, `solver_residual` (class log). Being repaired: `ke_status`, `residual_d`, `ke_second_floors`. The judge expects trouble in `rc_residual` and `solver_residual_rt8` too.
   When they are in: a full run on this branch; green means that exact commit goes to main. Failed jobs are never rerun in the hope of a pass.
   Standard models, all published once and audited: S-A, k-ω, SST, k-ε, SSG/LRR-ω ([quote from its page](b1d/rsm_column/README.md)); S-A-RC and SST-VRC are side columns, never scored.
