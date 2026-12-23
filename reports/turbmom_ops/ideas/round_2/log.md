@@ -97,3 +97,8 @@ sha256 of the coordinator's key: `3c4a03bf05d28fde205fc180ca4d938402ee7b8fb80832
 **Two lists will not come from the growers: a fault in my request (Maya).** I had asked all six to search their own session records for what they had looked at. In Leila's session the app's safeguards stopped that, taking it for a request for internal reasoning, and Viktor's shows a stop of the same kind. I don't ask for it again in any form. For these two cards the list is drawn from what is committed: scripts, cards and log.
 It will be less complete than the other four, so whatever can't be shown to be unseen counts as seen. Next time each comparison is logged by the starter as it happens; then nobody has to reconstruct anything.
 
+**Decided by the coordinator on that fault:** nobody asks a colleague any more to go through a session's record or thoughts; we ask what was done, and read committed scripts and logs. Leila's answer on memory counts as "no answer; treated as remembering": Maya had read it in the session's record after the app had stopped it, and that isn't used.
+The four lists that exist stay, with this note: they were asked for as a search of scripts *and session records*. Where a list and the scripts disagree, "seen" wins. From the next round on the starter logs every comparison as it happens.
+**Leila's list** came after all, from committed scripts and files only (b402f3a); its own limit: every condition printed in the packet counts as looked at, and channel 182 to 186 as having shaped the pipe factor.
+*Rights:* some channel data the examiners need belong to others with rights reserved. No number of theirs stands in any file here; they go into the examiners' prompts, and reports give percentages.
+

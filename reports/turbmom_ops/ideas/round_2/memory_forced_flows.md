@@ -9,6 +9,6 @@
 | Astrid | vaguely | "It did not enter either card as far as I know: no form, constant, number or prediction cites it or was set or chosen on it." |
 | Kwame | yes | "I did not knowingly use it anywhere: no constant, form or number on either card was taken from it, and I did not have it in mind as a source when writing the forced-channel predictions. Those predictions are in that territory (first card section 8; second card section 7 table 1 and section 9), so I can't vouch that they are blind to it." |
 | Viktor | vaguely | "It did not enter either card as a finding: the dipped-stress prediction came from my own forms. A librarian report I read between the two rounds also names work of this kind, and I used nothing from it." |
-| Leila | vaguely | "It did not knowingly enter either card; no search or file of mine was about it, though I can't rule out background influence on proposing the forced cases." |
+| Leila | no answer | treated as remembering |
 
-*Leila's answer didn't arrive as a message: the app stopped the session while it was being sent. Maya read it in the session's own record.*
+*The app stopped the session at this point; by the coordinator's decision nothing read in its record is used.*
