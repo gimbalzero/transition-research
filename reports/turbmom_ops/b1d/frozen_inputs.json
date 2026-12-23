@@ -1,0 +1,598 @@
+{
+ "_comment": "The inputs of every frozen row (rows.json, rows_f7_f5t.json): tools/b1d_run_rows.py solves none of them without the permission of the launch.",
+ "free": [
+  "mixing_r0",
+  "mixing_r06",
+  "mixing_r09",
+  "plane_jet",
+  "plane_wake",
+  "round_jet",
+  "round_wake"
+ ],
+ "wall": [
+  {
+   "flow": "channel",
+   "inputs": {
+    "Re_tau": 186.33725
+   }
+  },
+  {
+   "flow": "channel",
+   "inputs": {
+    "Re_tau": 546.73907
+   }
+  },
+  {
+   "flow": "channel",
+   "inputs": {
+    "Re_tau": 933.96381
+   }
+  },
+  {
+   "flow": "channel",
+   "inputs": {
+    "Re_tau": 2004.3044
+   }
+  },
+  {
+   "flow": "channel",
+   "inputs": {
+    "Re_tau": 4178.88
+   }
+  },
+  {
+   "flow": "pipe",
+   "inputs": {
+    "Re_b": 17000.0
+   }
+  },
+  {
+   "flow": "pipe",
+   "inputs": {
+    "Re_b": 44000.0
+   }
+  },
+  {
+   "flow": "pipe",
+   "inputs": {
+    "Re_b": 82500.0
+   }
+  },
+  {
+   "flow": "pipe",
+   "inputs": {
+    "Re_b": 133000.0
+   }
+  },
+  {
+   "flow": "pipe",
+   "inputs": {
+    "Re_b": 285000.0
+   }
+  },
+  {
+   "flow": "pipe",
+   "inputs": {
+    "Re_b": 612000.0
+   }
+  },
+  {
+   "flow": "pipe",
+   "inputs": {
+    "Re_D": 74345.0
+   }
+  },
+  {
+   "flow": "pipe",
+   "inputs": {
+    "Re_D": 233970.0
+   }
+  },
+  {
+   "flow": "pipe",
+   "inputs": {
+    "Re_D": 536930.0
+   }
+  },
+  {
+   "flow": "pipe",
+   "inputs": {
+    "Re_D": 1346200.0
+   }
+  },
+  {
+   "flow": "pipe",
+   "inputs": {
+    "Re_D": 4462200.0
+   }
+  },
+  {
+   "flow": "pipe",
+   "inputs": {
+    "Re_D": 10314000.0
+   }
+  },
+  {
+   "flow": "open_channel",
+   "inputs": {
+    "Re_b": 2850.1394
+   }
+  },
+  {
+   "flow": "open_channel",
+   "inputs": {
+    "Re_b": 10000.0557
+   }
+  },
+  {
+   "flow": "open_channel",
+   "inputs": {
+    "Re_b": 19999.505868721935
+   }
+  },
+  {
+   "flow": "open_channel",
+   "inputs": {
+    "Re_b": 43650.0156
+   }
+  },
+  {
+   "flow": "open_channel",
+   "inputs": {
+    "Re_b": 68600.1094
+   }
+  },
+  {
+   "flow": "open_channel",
+   "inputs": {
+    "Re_b": 147999.844
+   }
+  },
+  {
+   "flow": "annulus_axial",
+   "inputs": {
+    "alpha": 0.0244,
+    "R_b": 5380.0
+   }
+  },
+  {
+   "flow": "annulus_axial",
+   "inputs": {
+    "alpha": 0.0476,
+    "R_b": 5260.0
+   }
+  },
+  {
+   "flow": "annulus_axial",
+   "inputs": {
+    "alpha": 0.111,
+    "R_b": 5150.0
+   }
+  },
+  {
+   "flow": "annulus_axial",
+   "inputs": {
+    "alpha": 0.2,
+    "R_b": 5090.0
+   }
+  },
+  {
+   "flow": "annulus_axial",
+   "inputs": {
+    "alpha": 0.5,
+    "R_b": 5010.0
+   }
+  },
+  {
+   "flow": "annulus_axial",
+   "inputs": {
+    "alpha": 0.99,
+    "R_b": 4990.0
+   }
+  },
+  {
+   "flow": "couette",
+   "inputs": {
+    "Re_c": 3000.018409551063
+   }
+  },
+  {
+   "flow": "couette",
+   "inputs": {
+    "Re_c": 4800.046092788962
+   }
+  },
+  {
+   "flow": "couette",
+   "inputs": {
+    "Re_c": 10000.04137003665
+   }
+  },
+  {
+   "flow": "couette",
+   "inputs": {
+    "Re_c": 21333.346802461325
+   }
+  },
+  {
+   "flow": "couette",
+   "inputs": {
+    "Re_c": 22470.005415362106
+   }
+  },
+  {
+   "flow": "couette",
+   "inputs": {
+    "Re_c": 46737.603823639976
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Uw_delta_over_nu": 1800.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00434
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Uw_delta_over_nu": 2640.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00186
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Uw_delta_over_nu": 3000.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00133
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Re_q": 5080.0,
+    "Re_w": 3960.0
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Re_q": 5020.0,
+    "Re_w": 5940.0
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Re_q": 4800.0,
+    "Re_w": 9900.0
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Re_Uw_h_over_nu": 3000.0,
+    "P": 0.0044
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Re_Uw_h_over_nu": 6000.0,
+    "P": 0.003824
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Re_Uw_h_over_nu": 6000.0,
+    "P": 0.003944
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Re_Uw_h_over_nu": 12000.0,
+    "P": 0.0032894
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Re_Uw_h_over_nu": 12000.0,
+    "P": 0.0034514
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Re": 4000.0
+   }
+  },
+  {
+   "flow": "couette_poiseuille",
+   "inputs": {
+    "Re": 6000.0
+   }
+  },
+  {
+   "flow": "rotating_channel",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.45
+   }
+  },
+  {
+   "flow": "rotating_channel",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 0.9
+   }
+  },
+  {
+   "flow": "rotating_channel",
+   "inputs": {
+    "Re_b": 31600.0,
+    "Ro": 1.2
+   }
+  },
+  {
+   "flow": "rotating_channel",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 1.5
+   }
+  },
+  {
+   "flow": "rotating_channel",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.1
+   }
+  },
+  {
+   "flow": "rotating_channel",
+   "inputs": {
+    "Re_b": 30000.0,
+    "Ro": 2.7
+   }
+  },
+  {
+   "flow": "rotating_pipe",
+   "inputs": {
+    "Re_b": 133000.65,
+    "N": 0.25
+   }
+  },
+  {
+   "flow": "rotating_pipe",
+   "inputs": {
+    "Re_b": 133000.66,
+    "N": 0.5
+   }
+  },
+  {
+   "flow": "rotating_pipe",
+   "inputs": {
+    "Re_b": 133000.54,
+    "N": 1.0
+   }
+  },
+  {
+   "flow": "rotating_pipe",
+   "inputs": {
+    "Re_b": 133000.64,
+    "N": 2.0
+   }
+  },
+  {
+   "flow": "rotating_pipe",
+   "inputs": {
+    "Re_b": 133000.63,
+    "N": 4.0
+   }
+  },
+  {
+   "flow": "curved_channel",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 10.0
+   }
+  },
+  {
+   "flow": "curved_channel",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 20.0
+   }
+  },
+  {
+   "flow": "curved_channel",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 3.0
+   }
+  },
+  {
+   "flow": "curved_channel",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 40.5
+   }
+  },
+  {
+   "flow": "curved_channel",
+   "inputs": {
+    "Re_b": 87000.0,
+    "r_c_over_H": 6.0
+   }
+  },
+  {
+   "flow": "injection_suction",
+   "inputs": {
+    "Re_m": 4357.0,
+    "v0_over_Um": 0.003443
+   }
+  },
+  {
+   "flow": "rough_wall",
+   "inputs": {
+    "r_over_k": 15.0,
+    "Re_D": 1013911.3857366799
+   }
+  },
+  {
+   "flow": "rough_wall",
+   "inputs": {
+    "r_over_k": 30.6,
+    "Re_D": 1000000.0
+   }
+  },
+  {
+   "flow": "rough_wall",
+   "inputs": {
+    "r_over_k": 60.0,
+    "Re_D": 916220.4901219992
+   }
+  },
+  {
+   "flow": "rough_wall",
+   "inputs": {
+    "r_over_k": 126.0,
+    "Re_D": 933254.3007969905
+   }
+  },
+  {
+   "flow": "rough_wall",
+   "inputs": {
+    "r_over_k": 252.0,
+    "Re_D": 979489.9854086981
+   }
+  },
+  {
+   "flow": "rough_wall",
+   "inputs": {
+    "Re_tau": 750.0,
+    "k_over_H": 0.1,
+    "k_s_over_k": 1.05
+   }
+  },
+  {
+   "flow": "rough_wall",
+   "inputs": {
+    "Re_tau": 1000.0,
+    "k_over_H": 0.1,
+    "k_s_over_k": 1.05
+   }
+  },
+  {
+   "flow": "compressible_channel",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 5958.434533922114
+   }
+  },
+  {
+   "flow": "compressible_channel",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 15147.378671363678
+   }
+  },
+  {
+   "flow": "compressible_channel",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 33532.25697795773
+   }
+  },
+  {
+   "flow": "compressible_channel",
+   "inputs": {
+    "M_b": 3.0,
+    "Re_b": 9656.698717834559
+   }
+  },
+  {
+   "flow": "compressible_pipe",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 5896.784038833863
+   }
+  },
+  {
+   "flow": "compressible_pipe",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 14594.755195356718
+   }
+  },
+  {
+   "flow": "compressible_pipe",
+   "inputs": {
+    "M_b": 1.5,
+    "Re_b": 31489.174644669474
+   }
+  },
+  {
+   "flow": "sink_flow",
+   "inputs": {
+    "K": 1.5e-06
+   }
+  },
+  {
+   "flow": "sink_flow",
+   "inputs": {
+    "K": 2.5e-06
+   }
+  },
+  {
+   "flow": "sink_flow",
+   "inputs": {
+    "K": 2.75e-06
+   }
+  },
+  {
+   "flow": "rough_wall_transitional",
+   "inputs": {
+    "Re_tau": 1199.5283018867926,
+    "k_s_over_delta": 0.00424
+   }
+  },
+  {
+   "flow": "rough_wall_transitional",
+   "inputs": {
+    "Re_tau": 4776.190476190476,
+    "k_s_over_delta": 0.0016799999999999999
+   }
+  },
+  {
+   "flow": "rough_wall_transitional",
+   "inputs": {
+    "Re_tau": 180.0,
+    "k_s_over_delta": 0.0725
+   }
+  },
+  {
+   "flow": "rough_wall_transitional",
+   "inputs": {
+    "Re_tau": 90.0,
+    "k_s_over_delta": 0.2222222222222222
+   }
+  },
+  {
+   "flow": "rough_wall_transitional",
+   "inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.145
+   }
+  },
+  {
+   "flow": "rough_wall_transitional",
+   "inputs": {
+    "Re_tau": 240.0,
+    "k_s_over_delta": 0.2222222222222222
+   }
+  }
+ ]
+}

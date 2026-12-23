@@ -1,0 +1,7 @@
+# W6: one further line (copy for the examiners of the cards)
+
+> Signed by an examiner who isn't the author, 2026-12-23, and frozen. This copy leaves out one sentence and its reason; nothing else is changed.
+
+"W6 (kill only). Friction; channels at Re_τ 298, 396, 643 (CH12__PG.WL8, WL9, WL10). Re_τ,data is the header's; U_b⁺,data is the trapezoidal integral of u_mean over y/δ 0 to 1; every case is at Re_b = U_b h/ν = Re_τ,data·U_b⁺,data. Error = C_f,model/C_f,data − 1 = (Re_τ,model/Re_τ,data)² − 1. Solve first at Re_τ,data·√(1−0.023) and ·√(1+0.023). If the law's bulk number is not higher at the second: undecided. Otherwise, if Re_b is not between the two results: dead, beyond 2.3% (positive if both fall below Re_b, negative if both above), no size. Otherwise search inside that bracket only: held if |error| < 1.7%, else undecided. Dead in any flow: dead; held in all three: held; else undecided. No solution, or stopped by the row guard: not run; the number the guard is shown is never changed. The constant is set as in the signed lines. A pass earns nothing. Report it as 'not killed'. Re_τ 298 has one source. The 5186 target's ±0.25% moves each error by about 0.6 points; report this beside the verdict, which it does not change."
+
+Data: K. Iwamoto, Y. Suzuki, N. Kasagi, THTLAB database (thtlab.jp/DNS), CH12__PG.WL8 to WL10; Iwamoto, Suzuki & Kasagi (2002), Int. J. Heat Fluid Flow 23, 678-689. Local only: print errors and ratios, never values.
