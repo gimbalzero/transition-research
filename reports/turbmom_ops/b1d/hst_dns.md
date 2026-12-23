@@ -119,9 +119,10 @@ line-mode test; a resume check on a long run (the test covers 60 steps with reme
 ## Check 5: grid and cost, stated before the run
 
 Grid 240x160x80 (3.07 M points; kept 159x107x53): the smallest tried that gives k_max eta >= 1.5 for a dissipation up to
-0.070 (S Lz)^2 S (the published record has 0.055; a short coarse spin-up of ours gave 0.070). Measured: 0.69 s per step,
+0.0176 (S Lz)^2 S, which is 0.070 in the code's units (S = 1, Lz = 2); the published record has 0.0138 (0.055). Measured: 0.69 s per step,
 S dt about 0.0068. Run to S t 450 (40 discarded, 410 averaged): about 66,000 steps, **13 to 15 machine-hours** on 4 cores.
-Case: box (6, 4, 2), Re_z 2000, R = 0, initial random field (seed 1, k_peak 8, k = 0.19 (S Lz)^2), a sample every 0.25.
+Case: box (6, 4, 2), Re_z 2000, R = 0, initial random field (seed 1, k_peak 8, k = 0.19 (S Lz)^2 = 0.76 in code units: **four times the published run's k**, a units mistake, see
+`hst_run5_notes.md`), a sample every 0.25.
 Evaluation: `tools/hst_dns_published.py` (committed before the run; it implements the limit of the table above, against
 database run 98).
 
