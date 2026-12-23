@@ -125,6 +125,8 @@ Errors estimated from the blocks, stresses from the full budget, 300 sets per li
   - Without noise it recovers all numbers, and the recipe takes a mode of 20% out exactly.
   - Full-size changes are named in about 80 to 90%.
   - **With mode shares of 10% / 5%, false "varies" for L is close under the 5% limit: 3.8% in the log's 1000 campaigns,** 5.2% in 600 others with another seed (not in the log); 0 to 1% at the other shares. With L from the budget it was 1.7%. *These made-up totals don't obey the budget once a mode is mixed in, real ones do;* so the true rate may lie between. No rule was changed for it; the judge should see it.
+- **Rule for the mode trigger, written before its rehearsal** (coordinator, 2026-12-23): *"4000 campaigns, seeds 1 to 4, with the committed analysis script, shares 10%/5% and also 5%/5% and 20%/10%, trigger 5 points. If false 'varies' of any reading, upper 95% bound, exceeds 5%, the trigger becomes 3 points and the same is run once again; if that exceeds it too, the plan goes back to the judge."* No other value is tried.
+  Details fixed with it: 1000 campaigns per seed and share pair, everything constant, true errors 0.7 of the targets, a time of 20, S t 3000; the bound is the upper end of the exact two-sided 95% interval, over the campaigns read; each share pair and each reading counts by itself. The totals obey the budget with the mode mixed in: the mode is held steady by what the eddies give it, and the eddies' own state is solved with that loss.
 - *Not rehearsed:* a box or grid error that favours one part.
 - *Fixed beforehand:* the limits are those of revision 2. The minimum length was raised after seeing the 1500 lines.
 
