@@ -8,7 +8,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 | Work | Where | State |
 |---|---|---|
 | Our own simulation of stationary uniform shear, slow and rapid pressure split | code `src/turbmom/hst_dns.py`, page [hst_dns.md](b1d/hst_dns.md); plan [v2_hst_plan.md](b1d/v2_hst_plan.md) | Checks 1 to 4 passed. Check 5 (a published run repeated) restarted 12:14 UTC (the first start had four times the energy meant), expected end 02:00 to 03:00 UTC, 24 December. Pilots at R = 0 and -1: GO ([third check](judge/v2_hst_plan_gate3.md)) at d02bb8d0, run by the plan's session since 12:08 UTC, end 14:30 to 15:00 |
-| Block length for all errors (production line 13) | `claude/v2-hst-plan` | Committed 22a966df, 12:18 UTC, before either pilot printed statistics; the judge checks line 13 |
+| Production line 13 (block length) and the uniform mode | `claude/v2-hst-plan` | Blocks met ([fourth check](judge/v2_hst_plan_gate4.md)). The coordinator's 3-point trigger was ruled unsound and withdrawn, 12:50 UTC; instead T1 to T4 and script fixes C1, C2 of that report. T1 is pushed before the pilots print |
 | Production | plan section 8 | Lines 1 to 13, all met or it doesn't start; no new gate. Results stay PROVISIONAL until a second, independent code agrees |
 | Logs that differ between processor classes | `claude/ci-avx2-logs` | `ke_status`, `residual_d`, `solver_residual` done and merged ([ruling](judge/b1d_class_logs_ke_residual_d.md)); no published result changes. Open: `rc_residual` (RC session), `rsm_free_second` (RSM session: one 25600-cell solve decided by rounding) |
 | `ke_second_floors` log | this branch | The owner approved the coordinator's repair (2026-12-23, 11:57 UTC): no value printed for a solve that didn't settle |
