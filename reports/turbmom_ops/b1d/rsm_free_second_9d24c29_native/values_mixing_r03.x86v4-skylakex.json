@@ -1,0 +1,139 @@
+{
+ "case": "mixing_r03",
+ "constants": "published",
+ "starts": {
+  "1": {
+   "status": "unconverged",
+   "level": 4,
+   "laminar": false,
+   "tight_change": 6.661338147750939e-16,
+   "cells": [
+    400,
+    800,
+    1600,
+    3200,
+    6400,
+    12800,
+    25600
+   ],
+   "S": [
+    0.06479495295036385,
+    0.06469236742770643,
+    0.06461506108089332,
+    0.06454031059905035,
+    0.06449780648383917,
+    0.0644519647477,
+    0.06442506386666477
+   ],
+   "S_final": 0.06442506386666477,
+   "cells_final": 25600,
+   "domain_half": 0.15882324119467886,
+   "grid_solves": [
+    {
+     "cells": 800,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 1600,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 3200,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 6400,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 12800,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 25600,
+     "first_attempt_failed": true,
+     "seed": 1,
+     "converged": true
+    }
+   ]
+  },
+  "2": {
+   "status": "unconverged",
+   "level": 4,
+   "laminar": false,
+   "tight_change": 4.440892098500626e-16,
+   "cells": [
+    400,
+    800,
+    1600,
+    3200,
+    6400,
+    12800,
+    25600
+   ],
+   "S": [
+    0.06479495295036385,
+    0.06469236742770643,
+    0.06461506108089332,
+    0.06454031059905035,
+    0.06449780648383915,
+    0.06445196474769997,
+    0.06442506386666474
+   ],
+   "S_final": 0.06442506386666474,
+   "cells_final": 25600,
+   "domain_half": 0.15882324119467886,
+   "grid_solves": [
+    {
+     "cells": 800,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 1600,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 3200,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 6400,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 12800,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    },
+    {
+     "cells": 25600,
+     "first_attempt_failed": false,
+     "seed": null,
+     "converged": true
+    }
+   ]
+  }
+ },
+ "starts_max_node_difference": 1.8981438643095316e-10,
+ "starts_S_difference": 6.661338147750939e-16,
+ "starts_final_S_difference": 4.440892098500626e-16
+}
