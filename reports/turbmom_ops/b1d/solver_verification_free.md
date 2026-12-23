@@ -359,3 +359,19 @@ fraction of the run limit. No S, width or length. The round-wake sweep (section 
 wake with published constants: its statuses were seen (k-omega and SST), no S. The positivity check of 9d had not
 reached the round wake when it was stopped and the flow taken out; its printed ratios are all from mixing r = 0.3 and
 from altered-constant cases.
+
+## 11. Replays: crashes in the sparse solver
+
+During the replays at `6b64fb3e` (2026-12-22/23, AVX-512 container, numpy 2.5.3, scipy 1.18.1) Python died three times
+with a segmentation fault inside scipy's `_superlu` (dmesg: `python3[PID]: segfault at ... in _superlu.cpython-313-
+x86_64-linux-gnu.so`, PIDs 2948, 2946, 9409). `multiprocessing.Pool` replaces a dead worker but loses its case and then
+waits for ever.
+
+| case | where it died | run alone |
+|---|---|---|
+| spec, plane jet k-omega start 1 | in the pool | died once more (PID 9409), then three runs finished; identical to the log |
+| compare, plane jet k-omega j = 3 start 1 (by the order of the queue) | in the pool | finished, identical to the log |
+
+So the crash comes and goes on the same input: it is **not** tied to a case. Two runs that finished gave identical entries.
+Its cause is not known (library or machine). A crash ends a solve loudly; it has not been seen to change a number.
+
