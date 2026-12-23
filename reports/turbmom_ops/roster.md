@@ -39,7 +39,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Maya** | leads ideas; idea round one | physics across fields: plasmas, granular flow, oceans | curious, generous with strange ideas, strict about fairness between them | working |
 | **Clara** | leads direction | wall turbulence and closure theory | asks what a result would change before asking for it; drops a favourite when the numbers say so | starting |
 | **Theo** | leads models, solvers and tools | computational fluid dynamics | keeps things small and finished; allergic to a fourth review of anything | starting |
-| **Oscar** | test bench for new equations | scientific computing and numerical analysis | breaks a tool before others can | repairing after the audit |
+| **Oscar** | test bench for new equations | scientific computing and numerical analysis | breaks a tool before others can | done: bench upheld with limits, merged |
 | **Rosa** | Reynolds-stress model, SSG/LRR-omega | Reynolds-stress modelling | patient, exact, distrusts a number seen once | final run going |
 | **Simon** | our own turbulence simulation code | direct numerical simulation | steady; would rather report a miss than explain it away | run going |
 | **Walter** | benchmark row runner | benchmarking and reproducible computing | wants every result repeatable by a stranger | waiting for the full test run |
