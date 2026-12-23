@@ -1,0 +1,7 @@
+n   200 ok  change of S 1.4e-03  order  nan | largest change of f 6.6e-03 at 0.71 of the edge, of k 2.4e-02 at 0.71 | smallest omega or normal stress 8.8e-10
+n   400 ok  change of S 4.4e-04  order 1.69 | largest change of f 4.2e-03 at 0.69 of the edge, of k 1.6e-02 at 0.69 | smallest omega or normal stress 8.8e-10
+n   800 ok  change of S 1.1e-03  order -1.38 | largest change of f 2.6e-03 at 0.67 of the edge, of k 9.9e-03 at 0.67 | smallest omega or normal stress 8.8e-10
+n  1600 ok  change of S 1.0e-03  order 0.13 | largest change of f 1.7e-03 at 0.67 of the edge, of k 6.8e-03 at 0.67 | smallest omega or normal stress 8.8e-10
+n  3200 ok  change of S 8.1e-04  order 0.37 | largest change of f 1.1e-03 at 0.67 of the edge, of k 4.5e-03 at 0.67 | smallest omega or normal stress 8.8e-10
+n  6400 ok  change of S 6.0e-04  order 0.43 | largest change of f 6.8e-04 at 0.67 of the edge, of k 2.9e-03 at 0.67 | smallest omega or normal stress 8.8e-10
+n 12800 ok  change of S 4.5e-04  order 0.43 | largest change of f 4.4e-04 at 0.67 of the edge, of k 2.0e-03 at 0.67 | smallest omega or normal stress 8.8e-10

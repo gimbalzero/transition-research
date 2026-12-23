@@ -10,13 +10,13 @@ from turbmom import b1d_ssglrr_layers as L  # noqa: E402
 
 
 def test_frozen_free_shear_cases_are_refused():
-    for flow in ("plane_jet", "round_jet", "plane_wake", "mixing_r0", "mixing_r06", "mixing_r09"):
+    for flow in ("plane_jet", "round_jet", "plane_wake", "round_wake", "mixing_r0", "mixing_r06", "mixing_r09"):
         with pytest.raises(ValueError):
             F.run(flow, 1)
 
 
 def test_mass_pairs_each_transport_equation_once():
-    for flow in ("round_wake", "mixing_r03"):
+    for flow in ("plane_wake", "mixing_r03"):
         prob = L.FreeShear(flow, 10, 1.0, (1.0, 0.05))
         M = F.mass(prob).toarray()
         assert M.sum(axis=0).max() == 1 and M.sum(axis=1).max() == 1

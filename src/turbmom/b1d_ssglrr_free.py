@@ -15,7 +15,7 @@ from scipy.sparse.linalg import splu
 
 from . import b1d_ssglrr_layers as L
 
-OFF_ROWS = ("round_wake", "mixing_r03")
+OFF_ROWS = ("mixing_r03",)
 
 
 def mass(prob):

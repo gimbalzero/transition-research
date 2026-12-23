@@ -34,23 +34,29 @@ discrete solution. Largest node residuals at the solutions are 3e-11 or less.
 
 ## Not done
 
-- **The flows themselves.** Plane jet, round jet and plane wake have no parameter, so any solve of them is a row's. Their
-  earlier grid differences (400/800: 4.9e-4, 3.6e-4 for the jets) are unexplained and the plane wake did not solve.
-- **A second code** for free shear (to be asked for). Off the rows it can cover only those two cases.
+- **The flows themselves.** Plane jet, round jet, plane wake and round wake are frozen inputs. The earlier grid
+  differences of the jets (400/800: 4.9e-4, 3.6e-4) are unexplained and the plane wake did not solve; they can be
+  studied with the altered model of `rsm_free_altered.md` only.
+- **A second code**: a layer 3 session is writing it (mixing layer r = 0.3; the altered model for jets and plane wake).
 
-## Cold starts: a march on the transport equations only (round wake, mixing layer r = 0.3)
+## Cold starts: a march on the transport equations only (mixing layer r = 0.3)
 
 `src/turbmom/b1d_ssglrr_free.py` (new; the layer module unchanged) puts the time derivative on the omega, normal-stress
-and shear-stress equations, the last paired with r12, and solves momentum, F and the wake's constraint in every step. It
-refuses the frozen inputs. Log: `validation/turbmom_b1d_ssglrr_free_march.log`; no S or width printed.
+and shear-stress equations, the last paired with r12, and solves momentum and F in every step. It refuses the frozen
+inputs. Log: `validation/turbmom_b1d_ssglrr_free_march.log`; no S or width printed. From both of SPEC's starts every
+stage converges, in seconds, to the same answer; **the grid does not settle**, so it is "unconverged": see below.
 
-- **The iteration is solved for these two:** from both of SPEC's starts, every stage of the procedure converges, in
-  seconds; the round wake, which did not solve before, included. Both starts give the same answer (difference 1e-14 or less).
-- **The grid does not settle, so both are "unconverged".** From 1600 to 3200 cells S still changes by 1.1e-2 (round
-  wake) and 8.1e-4 (mixing layer), against 2e-4 in the plan and 0.1 % for a row. The round wake's changes fall slowly
-  (4.7, 3.0, 2.0, 1.4, 1.1 %). Node residuals are 1e-9 or less, so this is discretisation, not iteration. The likely
-  cause, not tested, is the sharp outer edge of the layer at small ambient values, which the smooth manufactured fields
-  do not exercise.
+## Grid convergence (mixing layer r = 0.3)
 
-So the jets and the plane wake would likely converge in iteration with this march, but whether their grids settle is not
-known and cannot be studied off the rows.
+`validation/turbmom_b1d_ssglrr_free_grid.py`, `_grid.log`, 200 to 25600 cells. The observed order of S is about 0.4 on
+the fine grids, not 2; the largest changes of f and k sit at one place, about 0.67 of the 1 % edge distance; omega and
+every normal stress stay positive. An order below one at a fixed place points to a front there (not yet shown).
+
+## Disclosure: the round wake is a frozen input, and was solved
+
+`frozen_inputs.json` lists `round_wake` (reported, not scored). I read only the first six entries of its list and called
+the round wake off the rows. With the published model it was solved several times on this branch (the march and grid
+studies). **No S, width or profile was printed or stored** (logs hold statuses and relative differences); the values
+existed only in memory. It is stopped, the module now refuses it, and the round-wake parts of the march and grid logs are
+withdrawn (they remain in the history at ab99e97c). The second-code session noticed the conflict before solving it. The
+manufactured-solution and constant-viscosity checks of the round-wake form use made sources or no turbulence model.
