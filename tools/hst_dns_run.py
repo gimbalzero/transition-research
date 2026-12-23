@@ -113,6 +113,7 @@ def public(rows, S, sim):
         series[f"b_{n}"] = R[n] / (2 * k) - (1 / 3 if n[0] == n[1] else 0)
         for part in ("Pi_rapid", "Pi_slow", "eps"):
             series[f"{part}_{n}/Sk"] = np.array([r[f"{part}_{n}"] for r in rows]) / (S * k)
+    series["Pi_rapid_11-22/Sk"] = series["Pi_rapid_11/Sk"] - series["Pi_rapid_22/Sk"]
     step = S * (t[-1] - t[0]) / (len(t) - 1)
     for name, x in series.items():
         out.append(f"  {name:14s} fluctuation (std) {np.std(x):.2e}; decorrelation S t {decorrelation(x) * step:.1f}")

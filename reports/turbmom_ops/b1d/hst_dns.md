@@ -86,11 +86,12 @@ these is opened before the plan allows it.
 
 ## Speed (4 cores of the development container; measured, not replayable: `tools/hst_dns_speed.py`)
 
-Box 3 : 2 : 1, developed flow. k_max is the smallest of the three directions; the box is longest in x, so a grid with more
+Box 3 : 2 : 1, developed flow. (Until 2026-12-23 the last two column heads also gave Re_lambda, 31-36 and about 50, from
+my R = 0 spin-ups: with k_max eta it gives b12, so it was taken out. Earlier commits still hold it.) k_max is the smallest of the three directions; the box is longest in x, so a grid with more
 points in x than a cube resolves evenly. Machine-hours include a sample every 0.25 shear times (about 7 %). S dt at
 Re_z 1000 was measured only on 96x96x48 (0.017); the others are scaled from the Re_z 2000 timings by the same factor.
 
-| grid (dealiasing) | modes kept | s/step | S dt, Re_z 1000 / 2000 | machine-h per 100 S t, 1000 / 2000 | k_max eta, 1000 (Re_lambda 31-36) | 2000 (about 50) |
+| grid (dealiasing) | modes kept | s/step | S dt, Re_z 1000 / 2000 | machine-h per 100 S t, 1000 / 2000 | k_max eta, 1000 | 2000 |
 |---|---|---|---|---|---|---|
 | 96x96x48 | 63x63x31 | 0.12 | 0.017 / 0.013 | 0.22 / 0.29 | 1.2 | 0.60 |
 | **144x96x48** | 95x63x31 | 0.18 | 0.015 / 0.011 | 0.36 / 0.47 | 1.7 | 0.87 |
