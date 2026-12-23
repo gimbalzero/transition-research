@@ -89,10 +89,20 @@ The momentum balance is exact: −⟨uv⟩⁺ = (total stress)⁺ − S⁺. So p
 - **On record already:** Result 65 (Rodi's algebraic model) and Result 66 (v'² as the missing state) are negative across free flows and walls; Result 97 passed on jets with a share and lost the plane wake. The form ν_t ∝ v'²k/ε is Durbin's (1991).
 - **Not refuted:** the idea for rotation and curvature, where the exact terms act; time scales other than k/ε and 1/S; a share carried by its own equation. For rotation the ruling stands that terms vanishing in plain shear can't be set from our calibration flows.
 
+## Answers from colleagues and the judge (2026-12-23)
+- **E2b, the split** ([Felix](two_wall_split_check.md); log replayed here). My formula holds in a plane gap: continuous, one solution in every scan. It **fails where the stress isn't linear** (annulus, curved channel). Felix's form B mends that:
+  split where the stress equals (τ₁|τ₂| + τ₂|τ₁|)/(|τ₁| + |τ₂|). *Decision:* form B is the candidate for the next version, by normal Entry, because it is one formula for every flow scored.
+  *To be declared with it:* a choice, not derived (continuity fixes the end points only); the length jumps more at the split (4.5 times at a stress ratio of 20, against 0.66); it breaks in a moving-wall annulus with equal wall stresses and an opposing pressure gradient, which is no row.
+- **E4, is transport the missing part?** ([Nadia](carried_wall_pattern.md); output replayed here). **No published model tried shows the pattern, so I drop transport of this kind as the explanation,** as said beforehand. Five forms were read, not every form.
+  All fail on evenness: the real length falls by the same share at y⁺ 5 as at 40. Only k-ε comes near, and its damping follows its own k and ε. *Open question from it:* what does the viscous damping depend on?
+  *Warning:* SST has the right mean fall and friction 12.6% too high at Re_τ 109; S-A has a very uneven fall and the right friction. So the length's fall is not the target; the rise of S⁺ is.
+- **E6, the limits: closed.** The judge upheld all twelve ([Harriet's report](https://github.com/gimbalzero/transition-research/blob/claude/upbeat-ptolemy-prz23u/reports/turbmom_ops/judge/annulus_limits_audit.md)). My part C stands as a spread between channels, but it may not be used against an annulus limit.
+- **E5, weaker than written.** At a radius ratio near 0.1 the sources disagree on the inner wall. "5.5% low" there is one source's figure, not a settled one.
+
 ## What would change my mind
 A plain channel at Re_b near 2500 on which version 1 is right while it misses the wide annulus of the same source; or annulus profiles showing the needed length off mainly away from the walls.
 
 ## Counted, seen, not checked
-- **Count: 12.** Two for "S⁺ unchanged" (channel, pipe). Five for version 1 as control (plain channel at three Reynolds numbers, frictionless-wall gap at two), five for the share (data only: k²/ε and v'²k/ε in the channel, v'²/S in channel and pipe, the floored k/ε in the channel). All solves through the row guard, none near a row.
+- **Count: 12 by me; Felix 28, Nadia 36 and at most 18 more from a stopped run.** Mine: Two for "S⁺ unchanged" (channel, pipe). Five for version 1 as control (plain channel at three Reynolds numbers, frictionless-wall gap at two), five for the share (data only: k²/ε and v'²k/ε in the channel, v'²/S in channel and pipe, the floored k/ε in the channel). All solves through the row guard, none near a row.
 - **Seen:** Results 25, 32, 40, 43, 50, 87, 89, 92, 93 and their logs, which print version 1's errors on the annulus and Couette-Poiseuille rows. So this page is not blind. Its reasons come from parts A to C and the pages cited, not from those errors.
 - **Not checked:** why four rows have no answer; annulus profiles (none held); Iwamoto's friction was recovered through version 1 from a committed percentage, not read at source; a full prior-art search.
