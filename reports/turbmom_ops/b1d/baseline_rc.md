@@ -292,7 +292,8 @@ A converged state with a small residual can still be a false coarse-grid state (
 
 **(a) and (b) yes:** the row stands. **(a) no:** SPEC's status applies, never "the model has two solutions". The name
 "possibly a coarse-grid state" fits only a row where some start has a state to name (judge,
-`../judge/b1d_rc_open_gate.md`, finding 4): here the two rows of `sst_vrc 013`. **(a) yes, (b) no:** to the judge. A part whose sign replay is not identical,
+`../judge/b1d_rc_open_gate.md`, finding 4): here the convex row of `sst_vrc 013`; its concave row has no accepted pair (`rc_pairs.txt`, an earlier
+sentence here gave both rows one, unchecked). **(a) yes, (b) no:** to the judge. A part whose sign replay is not identical,
 not complete or has a bad node also goes to the judge. An accepted pair ending at 3200 or finer is said to be one that no
 finer grid tests. The check cannot exclude a false state shared by both starts on every grid to 3200.
 
@@ -305,8 +306,8 @@ finer grid tests. The check cannot exclude a false state shared by both starts o
   interior node of `phi <= 0`, `k <= 0` or `nu~ < 0` in any accepted or check solve; 7 have no accepted or check solve
   (none to check).
 - **Check of section 12** (`rc_holes_check.txt`, 54 record rows): S-A-RC 27 stand; SST-VRC 11 stand, 15 have SPEC's
-  status (13 have no accepted pair in either start: the rotating channel's 12 and the pipe at N 1; the 2 of
-  `sst_vrc 013` have one in one start, and are possibly a coarse-grid state), 1 goes to the judge (`sst_vrc 010`, rotating pipe N4). No accepted pair ends at
+  status (13 have no accepted pair in either start: the rotating channel's 12 and the pipe at N 1; of the 2 of
+  `sst_vrc 013`, the convex row has one in one start and the concave row has none, `rc_pairs.txt`), 1 goes to the judge (`sst_vrc 010`, rotating pipe N4). No accepted pair ends at
   3200 or finer.
 - The launch's permission files were removed after the last replay.
 
@@ -330,3 +331,10 @@ of `validation/turbmom_b1d_rc_residual.py`:
   where it is larger, `w` is read like any other unknown.
 - A row that fails is marked. It is never solved again for a new value.
 - In a laminar row, a mark that comes only from the turbulence variables is named as such and does not change the status.
+
+## 15. The table script's refusal
+
+Built once, the script refused on `curved_channel.Cf_concave.R3.Re87000` (SST-VRC) and printed nothing: the judge's
+label for curved R3 says one start has an accepted pair, and this row has none. `tools/b1d_rc_pairs.py` then listed all
+54 rows without values (`rc_pairs.txt`): that row is the only one no label fits. The convex partner row, solved by the
+same part, has a pair in one start. The table script is unchanged.
