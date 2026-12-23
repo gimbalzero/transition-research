@@ -498,6 +498,10 @@ design). No sign-only replay of the records is therefore needed.
 
 **What a solve had to pass** (in the publication's fixed text too): the step test of one unlimited Newton step at large
 pseudo-time step. No node-by-node residual is part of it; the held-row correction J^-1 R is the only residual-based test.
+Node by node, off the rows (`turbmom_b1d_ssglrr_node_residual.log`; the same 24 stand-ins, to 200 cells): at every
+accepted solve the residual over the size of the terms that move it (|R| / (|J| |q|), unclipped) is at most 1.5e-11 for
+the wall flows, 2.5e-9 for the sink and supersonic. This is the script, not a test the row records passed: they keep no
+states.
 
 ## 11. Further disclosure
 
