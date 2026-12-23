@@ -85,9 +85,11 @@ edge from the same page: it confirms numerics and formulas, not the equations or
 
 **One rule for every flow** (SPEC sections 5 and 8, `scoring.md` item 14):
 
-- A row **agrees** only if there is a finite relative difference of at most 0.1 %. NaN, no entry, no value of the first code and a failure of the
-  second code are all not agreement.
-- If any row of a flow, scored or reported, does not agree, **every row of that flow** in this column is "not run: not verified", with the reason
+- A row the first code gives **no value** for (unconverged, cannot run, not unique, laminar) has nothing to verify. It **keeps its status and counts
+  as not passed** (SPEC section 4: a failure of the rule is not "not run"), and by itself stops nothing. Fixed before any solve.
+- A row with a value **agrees** only if there is a finite relative difference of at most 0.1 %. NaN, no entry and a failure of the second code are
+  all not agreement.
+- If any row with a value of a flow, scored or reported, does not agree, **every row of that flow** in this column is "not run: not verified", with the reason
   printed. The mixing layer is one flow (r = 0, 0.6, 0.9); each jet and wake is its own.
 
 `check` prints residuals, signs and differences, never a value of S.
@@ -113,8 +115,7 @@ the joined file are run 3's text byte for byte (checked; refused otherwise), wit
 - One run, a fresh directory, one machine. A part's record is written whole or not at all and is not solved again.
 - A part that fails leaves no record and its shard ends "exit 1", which is not retried. It is repeated only for a **named machine fault**, with the
   same files, logged (`runs.jsonl`); a whole repeat needs `--repeat-of` and `--reason`.
-- A solve that does not converge leaves the row without a value to compare, so by point 4 its flow is "not run: not verified"; the record keeps the
-  solver's status. It is not repeated. There is then no fault to correct in either code, so the flow stays "not run: not verified".
+- A solve that does not converge gives the row its status (SPEC section 4): **a miss**, counted in the totals (point 4). It is not repeated.
 - A state that fails point 4's checks: `join` refuses the whole page, and the judge rules before anything is published.
 - A fault of a tool or of the solver: stop, no value opened, to the judge.
 - **A flow "not run: not verified": the cause is found.** If the fault is the **second code's**, it is corrected, shown off the rows and against the

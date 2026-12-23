@@ -354,7 +354,7 @@ def check(out):
 
 def agreement(entry):
     """(whether the two codes agree on this row, what to say if not).  Only a finite difference within 0.1 % is
-    agreement: NaN, no entry, no value of the first code and a failure of the second all are not."""
+    agreement: NaN, no entry and a failure of the second code are not.  Asked only of a row with a first-code value."""
     second = (entry or {}).get("second_code") or {}
     d = second.get("rel_difference")
     finite = isinstance(d, (int, float)) and not isinstance(d, bool) and math.isfinite(d)
@@ -367,12 +367,14 @@ def agreement(entry):
     return True, None
 
 
-def not_run_by_second_code(report, rows):
+def not_run_by_second_code(report, rows, valued):
     """{row_id: reason} of every row that is "not run: not verified".  SPEC section 8 is about a flow and column: if
-    any row of a flow, scored or reported, does not agree, every row of that flow is not run."""
+    any row of a flow, scored or reported, that has a value does not agree, every row of that flow is not run.
+    `valued`: the rows whose first-code status is "turbulent".  A row without a value (unconverged, cannot run, not
+    unique, laminar) has nothing to verify: it keeps its status, a miss, and by itself stops nothing."""
     free = [r for r, row in rows.items() if row["family"] == "F7"]
     why = {}
-    for rid in free:
+    for rid in (r for r in free if r in valued):
         ok, text = agreement(report.get(rid))
         if not ok:
             why.setdefault(rows[rid]["flow"], []).append(f"{rid.split('.')[-1]}: {text}")
@@ -565,8 +567,9 @@ def join(run_dir, others_paths, out):
     failed = [f"{r}: {x}" for r, e in report.items() for s in e["starts"] for x in s["failed"]]
     if failed:
         raise A.AdapterError("a state failed its check; the judge rules before anything is joined: " + "; ".join(failed))
-    not_run = not_run_by_second_code(report, rows)
     free_doc = A.build(records, [A.V1], free_rows, {A.V1: A.read_v1_log(ROOT)})
+    valued = {a["row_id"] for a in free_doc["answers"] if a["status"] == "turbulent"}
+    not_run = not_run_by_second_code(report, rows, valued)
     free_doc["answers"] = [a for a in free_doc["answers"] if a["row_id"] not in not_run]
     doc, text = joined(wall_text, free_doc)
     others = [json.loads(Path(p).read_text(encoding="utf-8")) for p in others_paths]

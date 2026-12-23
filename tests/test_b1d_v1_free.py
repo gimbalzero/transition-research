@@ -349,3 +349,44 @@ def test_the_sign_sentence_follows_the_checked_numbers():
     assert "FAILS" in L.sign_line(state(min_length=1e-3, min_stress_root=-1e-3))
     assert "FAILS" in L.sign_line(state(min_length=0.0, min_Sw=0.0))
     assert L.sign_line({"r": dict(starts=[dict(states=[])])}) == "No state was checked."
+
+
+def without_a_value(run, rid, kind):
+    """rewrite one invented record so that the first code gives the row no value; keep the check about that record."""
+    path = next(p for p in sorted((run / "records").glob("*.json")) if rid in json.loads(p.read_text())["rows"])
+    doc = json.loads(path.read_text())
+    starts = doc["rows"][rid]["solves"]["main"]["starts"]
+    if kind == "unconverged":
+        keep = {k: v for k, v in starts[0].items() if k.startswith("ambient")}
+        starts[:] = [dict(keep, start=k, iteration_converged=False, grid=25600, attempts=["invented"]) for k in (1, 2)]
+    else:                                                        # two starts, two answers
+        for key in ("values", "domain_sequence", "ambient_sequence"):
+            starts[1][key] = [2 * v for v in starts[1][key]]
+        starts[1]["value_tight"] *= 2
+    path.write_text(json.dumps(doc))
+    report = json.loads((run / "free_check.json").read_text())
+    report[rid]["record_sha256"] = A.sha256_of(path)
+    del report[rid]["second_code"]
+    (run / "free_check.json").write_text(json.dumps(report))
+
+
+@pytest.mark.parametrize("kind", ["unconverged", "not unique"])
+@pytest.mark.parametrize("rid", ["free_shear.S.plane_jet", "free_shear.S.mixing_r0"])
+def test_a_row_without_a_first_value_is_a_miss_and_stops_nothing(tmp_path, free_verdicts, rid, kind):
+    """SPEC section 4: it fails; it is not "not run"."""
+    run = run_dir(tmp_path)
+    without_a_value(run, rid, kind)
+    assert L.main(["join", str(run), "--others", *others_docs(), "-o", str(tmp_path / "j")]) == 0
+    doc = json.loads((tmp_path / "j" / "answers.json").read_text())
+    page = (tmp_path / "j" / "page.md").read_text()
+    (_, mine), = L.verdicts(doc, ROWS)[1].items()
+    assert mine[rid] == kind and sorted(a["row_id"] for a in doc["answers"][112:]) == sorted(FREE)
+    assert "all rows run" in page and "not run: not verified" not in page and "of 115 rows passed" in page
+    assert [x for x in page.splitlines() if x.startswith("| Free-shear rows |")][0] == "| Free-shear rows | " + \
+        f"{sum(mine[r] == 'pass' for r in FREE if ROWS[r]['scored'])} of 5 |"
+
+    other = "free_shear.S.mixing_r06" if "mixing" in rid else rid
+    if other != rid:                                             # a disagreement on a row WITH a value still counts
+        spoil(run, other, rel_difference=2e-3, failed=None)
+        assert L.main(["join", str(run), "--others", *others_docs(), "-o", str(tmp_path / "k")]) == 0
+        assert "incomplete: F7 not fully run" in (tmp_path / "k" / "page.md").read_text()
