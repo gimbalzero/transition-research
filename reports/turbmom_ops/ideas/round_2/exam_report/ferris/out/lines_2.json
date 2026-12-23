@@ -1,0 +1,97 @@
+{
+ "card": 2,
+ "flows": {
+  "pipe 361": {
+   "line": "W1",
+   "limit_pct": 2.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": -0.6427543538704339,
+   "grid_change_pct": 2.7840209793073e-05,
+   "quadrature_minus_grid_pct": 1.8457690154072282e-06,
+   "script": "inside, -0.6428%"
+  },
+  "pipe 550": {
+   "line": "W1",
+   "limit_pct": 2.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": 0.38639804947528944,
+   "grid_change_pct": 3.385505045194748e-05,
+   "quadrature_minus_grid_pct": 2.25670049314175e-06,
+   "script": "inside, +0.3864%"
+  },
+  "pipe 1000": {
+   "line": "W1",
+   "limit_pct": 2.0,
+   "state": "undecided",
+   "state_n4000": "undecided",
+   "error_pct": 1.7457616447722035,
+   "grid_change_pct": 4.210560948791908e-05,
+   "quadrature_minus_grid_pct": 2.808847243684909e-06,
+   "script": "inside, +1.7457%"
+  },
+  "channel 109": {
+   "line": "W2",
+   "limit_pct": 3.0,
+   "state": "dead, beyond -3.3%",
+   "state_n4000": "dead, beyond -3.3%",
+   "quadrature_same_side": true,
+   "script": "outside: friction too low, beyond -3.3%"
+  },
+  "channel 150": {
+   "line": "W2",
+   "limit_pct": 3.0,
+   "state": "dead, beyond -3.3%",
+   "state_n4000": "dead, beyond -3.3%",
+   "quadrature_same_side": true,
+   "script": "outside: friction too low, beyond -3.3%"
+  },
+  "pipe 181": {
+   "line": "W2",
+   "limit_pct": 3.0,
+   "state": "undecided",
+   "state_n4000": "undecided",
+   "error_pct": -2.9687444675717267,
+   "grid_change_pct": 1.4518893021175927e-05,
+   "quadrature_minus_grid_pct": 9.620413465860622e-07,
+   "script": "inside, -2.9688%"
+  },
+  "channel 298": {
+   "line": "W6",
+   "limit_pct": 2.0,
+   "state": "dead, beyond -2.3%",
+   "state_n4000": "dead, beyond -2.3%",
+   "quadrature_same_side": true,
+   "script": "outside: friction too low, beyond -2.3%"
+  },
+  "channel 396": {
+   "line": "W6",
+   "limit_pct": 2.0,
+   "state": "undecided",
+   "state_n4000": "undecided",
+   "error_pct": -1.9379607473804628,
+   "grid_change_pct": 3.381162301252516e-05,
+   "quadrature_minus_grid_pct": 2.2535520671773668e-06,
+   "script": "inside, -1.9380%"
+  },
+  "channel 643": {
+   "line": "W6",
+   "limit_pct": 2.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": -0.5334306146946743,
+   "grid_change_pct": 3.912207873213447e-05,
+   "quadrature_minus_grid_pct": 2.6059576940795637e-06,
+   "script": "inside, -0.5335%"
+  }
+ },
+ "constant": {
+  "name": "A",
+  "handed": 26.09,
+  "set_n4000": 26.22656938570015,
+  "set_n16000": 26.226619360204772
+ },
+ "err5186_set_quadrature_pct": 5.56327666156875e-06,
+ "err5186_script_handed_pct": 0.22963422026618385
+}

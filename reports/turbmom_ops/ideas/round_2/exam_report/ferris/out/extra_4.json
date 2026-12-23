@@ -1,0 +1,125 @@
+{
+ "pipe_term": {
+  "181": {
+   "dlnS_off_minus_on": {
+    "5": -2.682515824179855e-06,
+    "15": -1.4207328272294103e-05,
+    "40": -4.654114410420213e-05
+   },
+   "dUb_pct_off_minus_on": -0.01928307384478911
+  },
+  "361": {
+   "dlnS_off_minus_on": {
+    "5": -6.999889557125127e-11,
+    "15": -3.2916858133535664e-10,
+    "40": -1.041150388667797e-09
+   },
+   "dUb_pct_off_minus_on": -0.002080125654768672
+  },
+  "550": {
+   "dlnS_off_minus_on": {
+    "5": -9.21552834085845e-11,
+    "15": -8.136891161190295e-11,
+    "40": -1.4980461315984368e-11
+   },
+   "dUb_pct_off_minus_on": -0.0005852656870697359
+  },
+  "1000": {
+   "dlnS_off_minus_on": {
+    "5": -3.756717159645938e-11,
+    "15": -2.5446311724732345e-11,
+    "40": -7.763123477419077e-12
+   },
+   "dUb_pct_off_minus_on": -0.00010061881700051956
+  }
+ },
+ "forced": {
+  "E1": {
+   "law": 0.006789499689326587,
+   "control": 0.015954223599035297
+  },
+  "E2": {
+   "law": 0.3190072842118628,
+   "control": -0.23639491540757102
+  },
+  "E3": {
+   "law": 0.04215238150557602,
+   "control": -0.014125470542252607
+  }
+ },
+ "moved": {
+  "number": "width L 25",
+  "x1.500": {
+   "constant": 23.831333519434903,
+   "W1 pipe 361": {
+    "state": "undecided",
+    "error_pct": 1.7605163981063043
+   },
+   "W1 pipe 550": {
+    "state": "undecided",
+    "error_pct": 2.0165750982341635
+   },
+   "W1 pipe 1000": {
+    "state": "dead, beyond +2.3%"
+   },
+   "W2 channel 109": {
+    "state": "dead, beyond -3.3%"
+   },
+   "W2 channel 150": {
+    "state": "dead, beyond -3.3%"
+   },
+   "W2 pipe 181": {
+    "state": "dead, beyond +3.3%"
+   },
+   "W6 channel 298": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W6 channel 396": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W6 channel 643": {
+    "state": "held",
+    "error_pct": -0.8532976000321879
+   },
+   "W4 plate 252": 0.047698068705386204,
+   "W4 plate 359": 0.0395054857492231
+  },
+  "x0.667": {
+   "constant": 23.888590507984315,
+   "W1 pipe 361": {
+    "state": "dead, beyond +2.3%"
+   },
+   "W1 pipe 550": {
+    "state": "dead, beyond +2.3%"
+   },
+   "W1 pipe 1000": {
+    "state": "dead, beyond +2.3%"
+   },
+   "W2 channel 109": {
+    "state": "undecided",
+    "error_pct": 2.8500337040767487
+   },
+   "W2 channel 150": {
+    "state": "held",
+    "error_pct": -0.28674357867561895
+   },
+   "W2 pipe 181": {
+    "state": "dead, beyond +3.3%"
+   },
+   "W6 channel 298": {
+    "state": "held",
+    "error_pct": -1.225954958590414
+   },
+   "W6 channel 396": {
+    "state": "held",
+    "error_pct": -0.8540731838050486
+   },
+   "W6 channel 643": {
+    "state": "held",
+    "error_pct": -0.02336749773830249
+   },
+   "W4 plate 252": 0.023622043381242894,
+   "W4 plate 359": 0.028468884946213815
+  }
+ }
+}

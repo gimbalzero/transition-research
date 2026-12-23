@@ -1,0 +1,121 @@
+{
+ "pipe_term": {
+  "181": {
+   "dlnS_off_minus_on": {
+    "5": 0.0,
+    "15": 0.0,
+    "40": 0.0
+   },
+   "dUb_pct_off_minus_on": 0.0
+  },
+  "361": {
+   "dlnS_off_minus_on": {
+    "5": 0.0,
+    "15": 0.0,
+    "40": 0.0
+   },
+   "dUb_pct_off_minus_on": 0.0
+  },
+  "550": {
+   "dlnS_off_minus_on": {
+    "5": 0.0,
+    "15": 0.0,
+    "40": 0.0
+   },
+   "dUb_pct_off_minus_on": 0.0
+  },
+  "1000": {
+   "dlnS_off_minus_on": {
+    "5": 0.0,
+    "15": 0.0,
+    "40": 0.0
+   },
+   "dUb_pct_off_minus_on": 0.0
+  }
+ },
+ "forced": {
+  "E1": {
+   "law": -0.001974262721043082,
+   "control": 0.015954223599035297
+  },
+  "E2": {
+   "law": "card 5: the income condition has no root in 0.05..2.5",
+   "control": -0.23639491540757102
+  },
+  "E3": {
+   "law": 0.005217482519172887,
+   "control": -0.014125470542252607
+  }
+ },
+ "moved": {
+  "number": "upper band end 40",
+  "x1.500": {
+   "constant": 29.228919548120693,
+   "W1 pipe 361": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W1 pipe 550": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W1 pipe 1000": {
+    "state": "held",
+    "error_pct": -1.4615028381230744
+   },
+   "W2 channel 109": {
+    "state": "dead, beyond -3.3%"
+   },
+   "W2 channel 150": {
+    "state": "not run: NearRow"
+   },
+   "W2 pipe 181": {
+    "state": "held",
+    "error_pct": -1.289382812508466
+   },
+   "W6 channel 298": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W6 channel 396": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W6 channel 643": {
+    "state": "undecided",
+    "error_pct": -1.9566808337029062
+   },
+   "W4 plate 252": 0.02156309958169364,
+   "W4 plate 359": 0.027377705231491474
+  },
+  "x0.667": {
+   "constant": 29.194346639410046,
+   "W1 pipe 361": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W1 pipe 550": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W1 pipe 1000": {
+    "state": "held",
+    "error_pct": -1.6502533191296687
+   },
+   "W2 channel 109": {
+    "state": "card 5: the income condition has no root in 0.05..2.5"
+   },
+   "W2 channel 150": {
+    "state": "not run: NearRow"
+   },
+   "W2 pipe 181": {
+    "state": "dead, beyond -3.3%"
+   },
+   "W6 channel 298": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W6 channel 396": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W6 channel 643": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W4 plate 252": 0.010850183613673176,
+   "W4 plate 359": 0.02122120300312338
+  }
+ }
+}

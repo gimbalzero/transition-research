@@ -1,0 +1,91 @@
+{
+ "card": 5,
+ "flows": {
+  "pipe 361": {
+   "line": "W1",
+   "limit_pct": 2.0,
+   "state": "dead, beyond -2.3%",
+   "state_n4000": "dead, beyond -2.3%",
+   "quadrature_same_side": true,
+   "script": "outside: friction too low, beyond -2.3%"
+  },
+  "pipe 550": {
+   "line": "W1",
+   "limit_pct": 2.0,
+   "state": "dead, beyond -2.3%",
+   "state_n4000": "dead, beyond -2.3%",
+   "quadrature_same_side": true,
+   "script": "outside: friction too low, beyond -2.3%"
+  },
+  "pipe 1000": {
+   "line": "W1",
+   "limit_pct": 2.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": -1.1638898665854769,
+   "grid_change_pct": 4.70759474402449e-05,
+   "quadrature_minus_grid_pct": 3.1322522686672016e-06,
+   "script": "inside, -1.1639%"
+  },
+  "channel 109": {
+   "line": "W2",
+   "limit_pct": 3.0,
+   "state": "dead, beyond -3.3%",
+   "state_n4000": "dead, beyond -3.3%",
+   "quadrature_same_side": true,
+   "script": "outside: friction too low, beyond -3.3%"
+  },
+  "channel 150": {
+   "line": "W2",
+   "limit_pct": 3.0,
+   "state": "dead, beyond -3.3%",
+   "state_n4000": "dead, beyond -3.3%",
+   "quadrature_same_side": true,
+   "script": "outside: friction too low, beyond -3.3%"
+  },
+  "pipe 181": {
+   "line": "W2",
+   "limit_pct": 3.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": -0.7450463594047885,
+   "grid_change_pct": 2.2499349505711308e-05,
+   "quadrature_minus_grid_pct": 1.5396103614229162e-06,
+   "script": "inside, -0.7451%"
+  },
+  "channel 298": {
+   "line": "W6",
+   "limit_pct": 2.0,
+   "state": "dead, beyond -2.3%",
+   "state_n4000": "dead, beyond -2.3%",
+   "quadrature_same_side": true,
+   "script": "outside: friction too low, beyond -2.3%"
+  },
+  "channel 396": {
+   "line": "W6",
+   "limit_pct": 2.0,
+   "state": "dead, beyond -2.3%",
+   "state_n4000": "dead, beyond -2.3%",
+   "quadrature_same_side": true,
+   "script": "outside: friction too low, beyond -2.3%"
+  },
+  "channel 643": {
+   "line": "W6",
+   "limit_pct": 2.0,
+   "state": "held",
+   "state_n4000": "held",
+   "error_pct": -1.6089922175945959,
+   "grid_change_pct": 4.819499888064627e-05,
+   "quadrature_minus_grid_pct": 3.2092022816954113e-06,
+   "script": "inside, -1.6091%"
+  }
+ },
+ "constant": {
+  "name": "A",
+  "handed": 29.106,
+  "set_n4000": 29.24120662759841,
+  "set_n16000": 29.24126336149565
+ },
+ "err5186_set_quadrature_pct": 0.22113731195536612,
+ "err5186_script_handed_pct": 0.22112978859043508
+}
