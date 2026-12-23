@@ -90,3 +90,6 @@ With this, all first cards but one (negative twin) are in.
 **Tessa, negative twin, first version:** 15 forms (4 kept); 37 homogeneous-shear simulations of their own without rotation, one repeated with a second code; 12 channel solves. *Slips, self-reported:* two debugging repeats at Re_tau 1100 went past the guard, which had just cleared that number; one guarded solve was stopped afterwards near an open-channel row, not used. The scripts are gone with the scratch directory.
 With this all eight first cards are in. **For the next round:** a grower who runs a simulation of their own keeps the code (a branch of their own), so that an examiner can repeat it.
 
+**Round one rests** (coordinator, 2026-12-23, 20:45 UTC). The account's usage limit stopped everybody from about 17:58 to 20:40 UTC, and the week's allowance is nearly used. Where things stand: second versions stored for all-round room, round-trip test, lock or tumble, middleman, birthmark. *Open:* negative twin (first version; the librarian Ilse was stopped before answering its eight questions);
+body with two feet (second version unfinished, scripts kept in `cards/body_with_two_feet_v2_unfinished/`); stir the spin (Freya saves what there is on `claude/idea-round-1-spin` and stops). No line is written before all are in. Nothing starts here before the coordinator says so.
+

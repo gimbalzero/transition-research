@@ -118,4 +118,6 @@ The four lists that exist stay, with this note: they were asked for as a search 
 down to which wall stress a solution exists, if that is known; and whether the stress stayed bounded up to there. If only the solver failed, write 'not run: no solution found', never 'has no solution'." A law without a solution at zero wall stress has a real fault for a rule meant for all flows; the reply round and the judge of a survivor take that up, not this line.
 
 **First examiner's report in:** Odile, d9bd5f73, 17:55 UTC (lists of what was looked at committed 17:51 UTC). Searched for the reserved numbers: none in it. It is stored here when both are in; until then its result goes to nobody.
+Its dated addition on W3 (aa50981b, 17:58 UTC; original text restored above it) came after the first report and changes no verdict.
+**Interrupted by the account's usage limit,** about 17:58 to 20:40 UTC. Odile's report was complete and pushed before it. Ferris was in the middle of the work with nothing pushed; woken at 20:46 UTC to go on from their own files only. The six growers' sessions are archived. No reply round and no new session before the coordinator has seen the verdicts.
 
