@@ -6,7 +6,7 @@ Controls: `tests/test_proving_ground.py`; their tables: `validation/turbmom_prov
 
 ```
 python tools/proving_ground.py my_law.py              # 1 to 20 s
-python tools/proving_ground.py my_law.py --proves     # with what each exact check proves and what not
+python tools/proving_ground.py my_law.py --short      # without the line under each exact check: what it proves and what not
 python tools/proving_ground.py my_law.py --guard      # with the row guard's line for every wall solve
 ```
 Each run appends its register line (formula x flows, M) to `proving_ground_count.txt` (local, not committed; `--no-count` for a repeat of a

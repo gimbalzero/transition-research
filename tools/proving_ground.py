@@ -57,7 +57,7 @@ def register_line(cand, flows):
     return f"proving ground: {cand.name} [{cand.digest}] x {', '.join(flows)}: M = {count_of(flows)}"
 
 
-def report(cand, rows, flows, proves=False):
+def report(cand, rows, flows, proves=True):
     out = [f"PROVING GROUND: {cand.name}  (file {cand.path.name}, {cand.digest})"]
     out.append("constants: " + ("; ".join(f"{k} = {v[0]} ({v[1]})" for k, v in cand.declared.items()) or "none declared"))
     group = None
@@ -79,13 +79,13 @@ def report(cand, rows, flows, proves=False):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("candidate")
-    ap.add_argument("--proves", action="store_true", help="print under each exact check what it proves and what not")
+    ap.add_argument("--short", action="store_true", help="leave out the line under each exact check that says what it proves and what not")
     ap.add_argument("--guard", action="store_true", help="print the row guard's line for every wall solve")
     ap.add_argument("--count-file", default=str(COUNT_FILE))
     ap.add_argument("--no-count", action="store_true", help="do not append the register line to the count file")
     args = ap.parse_args(argv)
     cand, rows, flows, log = run(args.candidate)
-    print(report(cand, rows, flows, args.proves))
+    print(report(cand, rows, flows, not args.short))
     if args.guard:
         print("\n".join([""] + log))
     if not args.no_count:

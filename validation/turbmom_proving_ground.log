@@ -3,12 +3,19 @@ constants: kappa = 0.41 (textbook value of the log law); A = 26.0 (van Driest 19
 
 EXACT (limits every law must meet)
   wall: dimensions                                     met             largest change under new units of length and time 1.2e-16
+                                                                       proves: homogeneous under one rescaling at the sampled states.  Not: that no declared constant carries a unit
   wall: uniform motion of the whole frame              met             largest change when U and U_wall are shifted together 0.0e+00
+                                                                       proves: Galilean invariance at the sampled states (U only enters as U - U_wall).  Not: rotating frames, which a wall law here never sees
   wall: flow reversal and mirror                       met             largest change when the flow is reversed 0.0e+00
+                                                                       proves: no preferred flow direction at the sampled states.  Not: mirror in the span, which no input of the law can see
   wall: order at the wall                              met             nu_t ~ y^4.00 (needs at least 3)
+                                                                       proves: the order at three points near the wall.  Not: the coefficient, nor the order with other wall stresses
   wall: zero total stress                              met             at tau = 0 nu_t = 0.00336, 0.0303, 0.084 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+                                                                       proves: stays finite there.  Not: the value; measured flows still mix where the stress is zero, and nu_t = 0 there is a warning
   wall: zero mean shear                                met             at dUdy = 0 nu_t = 0, 0, 0 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+                                                                       proves: stays finite there.  Not: the value; measured flows still mix where the stress is zero, and nu_t = 0 there is a warning
   wall: vanishing viscosity                            met             (y/u_tau) dUdy = 2.461, 2.439, 2.439 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
+                                                                       proves: a limit free of viscosity exists at one point of a constant-stress layer.  That is an expectation, not a theorem
   wall: realisability                                  not applicable  the law gives an eddy viscosity or a length, no normal stresses
 
 CALIBRATION flows (no scored row, no twin of one)
@@ -41,12 +48,19 @@ constants: kappa = 0.401 (channels, reports/turbmom_ops/constants/calibration/pr
 
 EXACT (limits every law must meet)
   wall: dimensions                                     met             largest change under new units of length and time 2.2e-16
+                                                                       proves: homogeneous under one rescaling at the sampled states.  Not: that no declared constant carries a unit
   wall: uniform motion of the whole frame              met             largest change when U and U_wall are shifted together 0.0e+00
+                                                                       proves: Galilean invariance at the sampled states (U only enters as U - U_wall).  Not: rotating frames, which a wall law here never sees
   wall: flow reversal and mirror                       met             largest change when the flow is reversed 0.0e+00
+                                                                       proves: no preferred flow direction at the sampled states.  Not: mirror in the span, which no input of the law can see
   wall: order at the wall                              met             nu_t ~ y^4.00 (needs at least 3)
+                                                                       proves: the order at three points near the wall.  Not: the coefficient, nor the order with other wall stresses
   wall: zero total stress                              met             at tau = 0 nu_t = 9.34e-29, 7.57e-27, 5.84e-26 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+                                                                       proves: stays finite there.  Not: the value; measured flows still mix where the stress is zero, and nu_t = 0 there is a warning
   wall: zero mean shear                                met             at dUdy = 0 nu_t = 0, 0, 0 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+                                                                       proves: stays finite there.  Not: the value; measured flows still mix where the stress is zero, and nu_t = 0 there is a warning
   wall: vanishing viscosity                            met             (y/u_tau) dUdy = 2.510, 2.493, 2.494 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
+                                                                       proves: a limit free of viscosity exists at one point of a constant-stress layer.  That is an expectation, not a theorem
   wall: realisability                                  not applicable  the law gives an eddy viscosity or a length, no normal stresses
 
 CALIBRATION flows (no scored row, no twin of one)
@@ -113,11 +127,17 @@ constants: cmu = 0.09 (Launder & Spalding 1974); ce1 = 1.44 (as cmu); ce2 = 1.92
 
 EXACT (limits every law must meet)
   shear: dimensions                                    met             largest change under new units of length and time 1.2e-16
+                                                                       proves: homogeneous under one rescaling of one history.  Not: that no constant carries a unit
   shear: turned and mirrored axes                      met             largest mismatch under turned and mirrored axes 5.1e-16
+                                                                       proves: the same law in every axis system, at one sheared state.  Not: other states
   shear: change of rotating frame                      met             same flow seen from a rotating frame: largest mismatch 1.7e-11
+                                                                       proves: at one state, rotation enters as the equations of motion require.  Not: that the response to rotation is right
   shear: isotropic decay                               met             anisotropy 0.0e+00; k goes 1 -> 0.187 by t = 4 k0/eps0
+                                                                       proves: decays and stays isotropic.  Not: the rate
   shear: zero shear in a rotating frame                met             isotropic turbulence in a rotating frame: anisotropy 0.0e+00
+                                                                       proves: rotation alone makes no anisotropy.  Exact for linear terms; real turbulence changes its length scales
   shear: realisability                                 MISSED          21 histories; smallest eigenvalue over k -8.333, smallest dissipation (share of P) 0.0e+00; fails in 15: shear, Sk/eps 18, R -1.5, shear, Sk/eps 18, R -1.0, shear, Sk/eps 18, R -0.5
+                                                                       proves: non-negative normal stresses and dissipation on these histories only.  Not: everywhere
   shear: vanishing viscosity                           not applicable  the homogeneous interface has no viscosity
 
 CALIBRATION flows (no scored row, no twin of one)
@@ -145,11 +165,17 @@ constants: g1 = 3.6 (published model); g1s = 0.0 (published model); g2 = 0.0 (pu
 
 EXACT (limits every law must meet)
   shear: dimensions                                    met             largest change under new units of length and time 1.4e-15
+                                                                       proves: homogeneous under one rescaling of one history.  Not: that no constant carries a unit
   shear: turned and mirrored axes                      met             largest mismatch under turned and mirrored axes 2.7e-16
+                                                                       proves: the same law in every axis system, at one sheared state.  Not: other states
   shear: change of rotating frame                      met             same flow seen from a rotating frame: largest mismatch 5.9e-11
+                                                                       proves: at one state, rotation enters as the equations of motion require.  Not: that the response to rotation is right
   shear: isotropic decay                               met             anisotropy 5.6e-17; k goes 1 -> 0.187 by t = 4 k0/eps0
+                                                                       proves: decays and stays isotropic.  Not: the rate
   shear: zero shear in a rotating frame                met             isotropic turbulence in a rotating frame: anisotropy 5.6e-17
+                                                                       proves: rotation alone makes no anisotropy.  Exact for linear terms; real turbulence changes its length scales
   shear: realisability                                 met             21 histories; smallest eigenvalue over k 0.000, smallest dissipation (share of P) 0.0e+00
+                                                                       proves: non-negative normal stresses and dissipation on these histories only.  Not: everywhere
   shear: vanishing viscosity                           not applicable  the homogeneous interface has no viscosity
 
 CALIBRATION flows (no scored row, no twin of one)
@@ -178,11 +204,17 @@ constants: g1 = 3.0 (published model); g1s = 0.0 (published model); g2 = 0.0 (pu
 
 EXACT (limits every law must meet)
   shear: dimensions                                    met             largest change under new units of length and time 4.7e-16
+                                                                       proves: homogeneous under one rescaling of one history.  Not: that no constant carries a unit
   shear: turned and mirrored axes                      met             largest mismatch under turned and mirrored axes 3.0e-16
+                                                                       proves: the same law in every axis system, at one sheared state.  Not: other states
   shear: change of rotating frame                      met             same flow seen from a rotating frame: largest mismatch 5.9e-11
+                                                                       proves: at one state, rotation enters as the equations of motion require.  Not: that the response to rotation is right
   shear: isotropic decay                               met             anisotropy 0.0e+00; k goes 1 -> 0.187 by t = 4 k0/eps0
+                                                                       proves: decays and stays isotropic.  Not: the rate
   shear: zero shear in a rotating frame                met             isotropic turbulence in a rotating frame: anisotropy 0.0e+00
+                                                                       proves: rotation alone makes no anisotropy.  Exact for linear terms; real turbulence changes its length scales
   shear: realisability                                 met             21 histories; smallest eigenvalue over k 0.000, smallest dissipation (share of P) 0.0e+00
+                                                                       proves: non-negative normal stresses and dissipation on these histories only.  Not: everywhere
   shear: vanishing viscosity                           not applicable  the homogeneous interface has no viscosity
 
 CALIBRATION flows (no scored row, no twin of one)
@@ -211,11 +243,17 @@ constants: g1 = 3.4 (published model); g1s = 1.8 (published model); g2 = 4.2 (pu
 
 EXACT (limits every law must meet)
   shear: dimensions                                    met             largest change under new units of length and time 4.0e-16
+                                                                       proves: homogeneous under one rescaling of one history.  Not: that no constant carries a unit
   shear: turned and mirrored axes                      met             largest mismatch under turned and mirrored axes 4.3e-16
+                                                                       proves: the same law in every axis system, at one sheared state.  Not: other states
   shear: change of rotating frame                      met             same flow seen from a rotating frame: largest mismatch 7.5e-11
+                                                                       proves: at one state, rotation enters as the equations of motion require.  Not: that the response to rotation is right
   shear: isotropic decay                               met             anisotropy 5.6e-17; k goes 1 -> 0.172 by t = 4 k0/eps0
+                                                                       proves: decays and stays isotropic.  Not: the rate
   shear: zero shear in a rotating frame                met             isotropic turbulence in a rotating frame: anisotropy 5.6e-17
+                                                                       proves: rotation alone makes no anisotropy.  Exact for linear terms; real turbulence changes its length scales
   shear: realisability                                 met             21 histories; smallest eigenvalue over k 0.000, smallest dissipation (share of P) 0.0e+00
+                                                                       proves: non-negative normal stresses and dissipation on these histories only.  Not: everywhere
   shear: vanishing viscosity                           not applicable  the homogeneous interface has no viscosity
 
 CALIBRATION flows (no scored row, no twin of one)
@@ -244,12 +282,19 @@ constants: a = 0.41 (made up)
 
 EXACT (limits every law must meet)
   wall: dimensions                                     MISSED          largest change under new units of length and time 7.3e-01 (channel, y/delta 0.02)
+                                                                       proves: homogeneous under one rescaling at the sampled states.  Not: that no declared constant carries a unit
   wall: uniform motion of the whole frame              met             largest change when U and U_wall are shifted together 0.0e+00
+                                                                       proves: Galilean invariance at the sampled states (U only enters as U - U_wall).  Not: rotating frames, which a wall law here never sees
   wall: flow reversal and mirror                       met             largest change when the flow is reversed 0.0e+00
+                                                                       proves: no preferred flow direction at the sampled states.  Not: mirror in the span, which no input of the law can see
   wall: order at the wall                              MISSED          nu_t ~ y^-0.00 (needs at least 3)
+                                                                       proves: the order at three points near the wall.  Not: the coefficient, nor the order with other wall stresses
   wall: zero total stress                              met             at tau = 0 nu_t = 0.00917, 0.00917, 0.00917 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+                                                                       proves: stays finite there.  Not: the value; measured flows still mix where the stress is zero, and nu_t = 0 there is a warning
   wall: zero mean shear                                met             at dUdy = 0 nu_t = 0, 0, 0 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+                                                                       proves: stays finite there.  Not: the value; measured flows still mix where the stress is zero, and nu_t = 0 there is a warning
   wall: vanishing viscosity                            MISSED          (y/u_tau) dUdy = 0.389, 1.812, 8.410 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
+                                                                       proves: a limit free of viscosity exists at one point of a constant-stress layer.  That is an expectation, not a theorem
   wall: realisability                                  not applicable  the law gives an eddy viscosity or a length, no normal stresses
 
 CALIBRATION flows (no scored row, no twin of one)
@@ -282,19 +327,32 @@ constants: kappa = 0.41 (made up)
 
 EXACT (limits every law must meet)
   wall: dimensions                                     met             largest change under new units of length and time 5.7e-16
+                                                                       proves: homogeneous under one rescaling at the sampled states.  Not: that no declared constant carries a unit
   wall: uniform motion of the whole frame              MISSED          largest change when U and U_wall are shifted together 2.6e+00
+                                                                       proves: Galilean invariance at the sampled states (U only enters as U - U_wall).  Not: rotating frames, which a wall law here never sees
   wall: flow reversal and mirror                       met             largest change when the flow is reversed 0.0e+00
+                                                                       proves: no preferred flow direction at the sampled states.  Not: mirror in the span, which no input of the law can see
   wall: order at the wall                              MISSED          nu_t ~ y^2.00 (needs at least 3)
+                                                                       proves: the order at three points near the wall.  Not: the coefficient, nor the order with other wall stresses
   wall: zero total stress                              met             at tau = 0 nu_t = 0.041, 0.123, 0.205 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+                                                                       proves: stays finite there.  Not: the value; measured flows still mix where the stress is zero, and nu_t = 0 there is a warning
   wall: zero mean shear                                met             at dUdy = 0 nu_t = 0.041, 0.123, 0.205 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+                                                                       proves: stays finite there.  Not: the value; measured flows still mix where the stress is zero, and nu_t = 0 there is a warning
   wall: vanishing viscosity                            met             (y/u_tau) dUdy = 2.497, 2.560, 2.561 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
+                                                                       proves: a limit free of viscosity exists at one point of a constant-stress layer.  That is an expectation, not a theorem
   wall: realisability                                  not applicable  the law gives an eddy viscosity or a length, no normal stresses
   shear: dimensions                                    met             largest change under new units of length and time 8.6e-16
+                                                                       proves: homogeneous under one rescaling of one history.  Not: that no constant carries a unit
   shear: turned and mirrored axes                      met             largest mismatch under turned and mirrored axes 4.7e-16
+                                                                       proves: the same law in every axis system, at one sheared state.  Not: other states
   shear: change of rotating frame                      MISSED          same flow seen from a rotating frame: largest mismatch 4.7e-01 (frame rate R = 0.8)
+                                                                       proves: at one state, rotation enters as the equations of motion require.  Not: that the response to rotation is right
   shear: isotropic decay                               met             anisotropy 0.0e+00; k goes 1 -> 0.187 by t = 4 k0/eps0
+                                                                       proves: decays and stays isotropic.  Not: the rate
   shear: zero shear in a rotating frame                met             isotropic turbulence in a rotating frame: anisotropy 0.0e+00
+                                                                       proves: rotation alone makes no anisotropy.  Exact for linear terms; real turbulence changes its length scales
   shear: realisability                                 MISSED          21 histories; smallest eigenvalue over k -1.133, smallest dissipation (share of P) 0.0e+00; fails in 3: plane strain, axisymmetric contraction, expansion
+                                                                       proves: non-negative normal stresses and dissipation on these histories only.  Not: everywhere
   shear: vanishing viscosity                           not applicable  the homogeneous interface has no viscosity
 
 CALIBRATION flows (no scored row, no twin of one)
