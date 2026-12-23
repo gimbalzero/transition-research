@@ -1,10 +1,10 @@
 # Which assumption broke in T-ID? What is proven, what is not, and how to tell
 
-**Status:** paper, 2026-12-23. **[Judged](../judge/v2_broken_assumption.md) at d1032a5b: SOUND WITH LIMITS;** the corrections are in the text. **Test 1 is rewritten; its second rehearsal is accepted, with limits; it waits for a new gate;** Test 2 is a reading, after Test 1's text; Test 4 is a record; Tests 3 and 5 are dropped. No test below is run. Algebra and linear theory: `validation/turbmom_v2_broken_assumption.py` / `.log`. T-ID's MISFIT ([page](v2_tid.md), section 10) is upheld with limits.
+**Status:** paper, 2026-12-23. **[Judged](../judge/v2_broken_assumption.md) at d1032a5b: SOUND WITH LIMITS;** the corrections are in the text. **Tests 1 and 2: [GO WITH CONDITIONS](../judge/v2_swap_test_gate.md) at 6887852b;** conditions C1 to C6 are in, in the judge's words; Test 4 is a record; Tests 3 and 5 are dropped. No test below is run. Algebra and linear theory: `validation/turbmom_v2_broken_assumption.py` / `.log`. T-ID's MISFIT ([page](v2_tid.md), section 10) is upheld with limits.
 Axes 1 stream, 2 gradient, 3 span; x = ε/(S k); time in S t.
 
 ## Answer
-1. **Two assumptions are false, exactly.** That the rapid pressure follows from the stress alone: two states with the same stress have different rapid pressure (E4). And that slow pressure and uneven dissipation together are -g1 x b: at the onset of shear that fails too (E1).
+1. **Two assumptions are false, exactly.** That the rapid pressure follows from the stress alone: two states with the same stress have different rapid pressure (E4). And that slow pressure and uneven dissipation together are -g1 x b with one constant g1: at the onset of shear from a Gaussian start linear theory asks for g1 = 1 (E1), far below any set in use.
 2. **Its "constants" can't be constant.** For sheared isotropic turbulence, exact linear theory asks for g4 falling from 3.43 to 0.33 and g5 rising from 0 to 0.32 and falling again.
 3. **No linear set has both the exact early growth and the measured steady shear.** Early growth needs g4 = 24/7; steady shear needs g4 below about 2. *This holds for constant g4 and g5 (with g5 < 2). It does not rule out coefficients that vary with P/ε or |b|:* both start at zero and end finite.
 4. **This does not show that it caused the MISFIT.** One *fixed* set can follow linear theory within 0.11 in every b and come within 1.3 spreads of steady shear. The false assumption may do little harm there.
@@ -103,6 +103,17 @@ L is measured the same way in both papers, from the exact b equation: L = 2 db/d
 - The floor 0.040 is a choice: about four times the 0.011 that sampling every 2 shear times costs (judge).
 - The same name in both papers may be said of these two fast papers, not of fast shear in general.
 - **Changed once, after the first rehearsal and before the second: a name counts only if both papers give the same one.** A name in one paper alone is printed and reads "not decided".
+- **How it is run:** One runner for Tests 1 and 2 is committed before it is run. It uses `read()` unchanged, applies the both-papers rule, and takes b and x from T-ID's own loader. HOM25: R = (RPS11, RPS22, RPS12)/(10 k), k from Rij at the same station. Brethouwer R = 0: R = (rapid11, rapid33, rapid13) of the file as 11, 22, 12. Before anything else it checks R at S t 0 against (0, 0, 0.4) within 0.02 and stops if that fails. It prints e0, eR, eL and the name for each paper, the common name, and whether the ±0.7 clip was ever active. It is run once and its output is committed unedited.
+- *The runner:* [swap_run.py](screens/swap_run.py), checked on made-up files in the real files' formats (`turbmom_v2_swap_runner_check.log`). Runner, check and this text were committed at 2026-12-23 10:39 UTC, before either run. b is clipped at ±0.7 in every integration.
+
+**What the outcome says, fixed before the run.** If both papers give "rapid":
+> In both fast papers the error of T-ID's whole-list set sits mainly in its rapid part: putting in the measured rapid part at least halves the error of b, and putting in the measured rest does not. In made-up data this answer came in about 80% of sets with linear theory's full drift, in 2% where the papers differ independently and in 5% where they share a cause that acts partly in the rapid part. It concerns this constant set in these two papers. It does not show that every constant set fails, why the rapid part is wrong (constants, eddy direction, shear number or a cause shared by the simulations), or that this caused T-ID's MISFIT, which also involves the slow runs.
+
+Any other outcome, "lump" in both papers included:
+> Not decided. The cause of the misfit is not identified. The test names a rapid fault of linear theory's full size in about 80% of made-up sets, one of half that size in about 17%, and never named a true lump fault. So this outcome clears nothing: not the rapid part, not the slow part, not the dissipation.
+>
+> If both papers read 'lump', the numbers are printed, and the reading is 'not decided': in made-up data that name appeared only where no lump fault had been put in.
+
 - *It can't separate* A1, A2 and A3 from each other, nor A4 from A5.
 
 **Rehearsal on made-up data, fixed before it was run** (`validation/turbmom_v2_swap_rehearsal.py`).
@@ -132,6 +143,8 @@ L is measured the same way in both papers, from the exact b equation: L = 2 db/d
 | lump, all runs | 0 | 0 | 140 | 0 |
 | papers differ | 1 | 3 | 136 | 2.9% |
 
+The acceptance line was set for each paper and is met only for the common name. With the judge's 330 further sets, wrong names where the papers differ are 16 of 470 (3.4%, 95% range 2.0 to 5.5%). With a cause shared by both papers and split between the lumps they are 19 of 220 (8.6%). The rule is not changed again.
+
 - **What a pass doesn't cover:**
   1. *The test can name the rapid part or nothing.* It named a lump fault in 0 of 280 sets: faults of that size stay under the floor in fast runs. So "not decided" doesn't clear the rapid part's rivals, and says little.
   2. *2.9% is 4 of 140 sets;* the true rate could be about 7%.
@@ -147,7 +160,9 @@ With constants and any g1\* ≥ 0, Y does not fall while b_33 falls. In linear t
 
 "Test 2 is a reading, not a blind test. Brethouwer's rapid part at R = 0 was tabulated in this repository on 2026-12-22 (e87a352) and used in the rotation screen; HOM25's Y(2) = 2.17 was known, so there the reading is only whether Y(8) is at most 1.45. The 85% is not scored as a prediction. Y uses −(rapid11 + rapid33) of Brethouwer's file. The ratio is printed for each run with the range from a reading error of 0.004 on every digitised value; a run whose range crosses 1.5 or 1.1 counts as undecided. 'Holds' says that constant rapid coefficients with g1* ≥ 0 do not describe the rapid part of these fast runs from S t 2 to 8. It says nothing about slow runs, about A1 against A2, or about the cause of the MISFIT."
 
-"Test 2 is run only after Test 1's revised text is committed. If it is run earlier, Test 1 may not be called blind for the rapid part."
+Test 2 is run after Test 1's output is committed. Its outcome does not change how Test 1 is read.
+
+*Superseded by the line above:* "Test 2 is run only after Test 1's revised text is committed. If it is run earlier, Test 1 may not be called blind for the rapid part."
 
 ### Test 4: record only
 "From S t 2 on, the loss used is right within 3% on average in HOM24, Rogers & Moin, HOM25 and Brethouwer B. Brethouwer A and HOM20 take ε from the balance and are no check. Between S t 0 and 2, Rogers & Moin's interpolated loss is too small by 9 to 31%. A6 is not excluded there."
