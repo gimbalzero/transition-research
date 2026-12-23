@@ -45,7 +45,15 @@ No candidate, nothing fitted, no row solved. "Version 1" is unchanged throughout
 - **What tells channel and pipe from Couette flow and the flat plate?** Not the stress slope alone: at equal slope the pipe's length is 4 to 8% shorter than the channel's near Re_τ 181 (judged). Not the pressure gradient alone either: it is twice as large in the pipe, and the pipe falls 1.35 to 1.7 times as much.
   What is left is something that comes with a falling stress and depends on the shape of the section, such as how much turbulence the rest of the section can supply. That is a guess; Nadia's reading tests it.
 - **Does E4 say anything for Couette-Poiseuille flow?** Little. With one frictionless wall the stress falls over the whole gap, so the layer is a channel's of twice the depth; at the off-row points that is Re_τ 1370 and 2512, where the low-Reynolds-number fall is all but gone. It may matter beside a weakly stressed wall, where the layer is thin.
-  **So these 16 rows need their own line: E1 and E2b.** E1 waits for data that resolve 1% off the rows; Iris is searching for them. E2b is with Felix.
+  **So these 16 rows need their own line: E1 and E2b.** E1 waits for data that resolve 1% off the rows; see the outcome below. E2b is with Felix.
+
+### Outcome of the search for better data (Iris; sources read or marked as not read in the report)
+- **No downloadable profiles or budgets of a gap with a frictionless wall were found off the rows, and none of the sources read states a statistical uncertainty of the wall stress.**
+  Nearest: [Coleman & Spalart 2015](https://torroja.dmt.upm.es/congresos/etc_15/proceedings/documents/22.pdf), figures only, called preliminary and slightly under-resolved at the rough wall; Yang, Zhao & Andersson 2017, statistics, not opened;
+  [Johnstone et al. 2010](https://cfd.spb.ru/agarbaruk/doc/2009_Johnstone-Coleman-Spalart_The-resilience-of-the-logarithmic-law-to-pressure-gradients-evidence-from-direct-numerical-simulation.pdf), both walls loaded, figures only.
+- No published comparison of the velocity difference across such a gap with a half channel was found (not an exhaustive search).
+- **Decision: E1 is parked.** What the second wall changes can't be settled at 1% with allowed data. It reopens with off-row data that state an error, or with a form that needs none. More cases may exist at the authors; asking them is outside contact and the owner's call.
+- *Seen:* Iris listed velocity differences of the row simulations (CPQS, Cheng) from their papers. No comparison was made with them and none may be argued from them.
 
 ## Test version: none now, and why
 | Form at hand | What a score would teach |
