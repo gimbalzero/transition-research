@@ -14,6 +14,8 @@ The S-DAMP runs were made on 2026-12-22 between 21:47 and 22:00 UTC, by the comm
 | open channel (17, 19, 22) | for **version 1** only, because of its exponent ½ (`constants/calibration/principle-c1.json`, 18cfdc30, 2026-12-19 00:22:25) | near fitted channels: 71ee2a0, 2026-12-23 07:58:18; all six: 9eb26b5, 09:16:56 |
 | annulus 0.99 (28) | **no** | 9eb26b5, 2026-12-23 09:16:56 |
 
+- **Version 1's own fit** (same file): κ, A and p on the plain channels at Re_τ 550, 934, 2000 and 4179, the exponent ½ on those and 186 (0.42, rounded), q on the pipe at Re_τ 1132. Not on the channel at 1000.
+  Row 19 is named there as "open channel, Re_τ 994", since 18cfdc30. It was not fitted: open-channel errors were printed in the scan that preceded the choice of ½.
 - **SPEC already said** that a version keeping a number of an earlier version keeps its calibration rows. The driving-eddy form keeps version 1's κ, p, q and exponent, so as a version it would have had to count the open-channel rows anyway. That does not declare row 19 for the fit of A: the page calls that channel "off-row".
 - **SPEC also said** "No candidate is solved on a row in the 1-D solver before it is scored". The exception for a gated fit came on 2026-12-23 at 09:30:03 (414a15f). S-DAMP-1, 3 and 4 solved candidates at row 19, whatever its label.
 
@@ -67,6 +69,6 @@ Friction searches run from 0.7 to 1.4 times the starting Re_τ (0.8 to 1.2 in `l
 
 - **Form:** the driving-eddy damping. **Constant:** A, 25.2 to 24.9 (24.944 before rounding). **Page:** [v2_low_re_damping.md](../../ideas/v2_low_re_damping.md), section 15. **Register:** the line "44 | 12-22". **Result number:** none.
 - **The verdict does not need the undeclared rows for its test.** H1 missed on pipes 361 and 550, C1 on channel 150 and pipe 361. Those use A, but with A at 25.2 (S-DAMP-3) the same pipes were already worse than version 1.
-- **Where A = 24.9 went:** into card R of the [wall-layer exam](../../ideas/wall_layer_exam/verdicts.md), a control that was known to have failed. I found it in no version.
+- **Where A = 24.9 went:** into card R of the [wall-layer exam](../../ideas/wall_layer_exam/verdicts.md), a control that was known to have failed, and not into the candidates P and Q. For the second round the control's constant was set anew on the channel at 5186 alone (25.05); this is from Clara's message, since I have not opened that folder. I found 24.9 in no version.
 - **If the form is ever taken up again,** row 19 counts among its calibration rows, and row 28 as seen.
 - **Wording to correct** (not mine to edit): "off-row" in section 10 of the page, and "not rows" in the three register lines of S-DAMP-1, 3 and 4. The S-SHAPE line ("2 | 12-22", channel 1000 and 5200, "not rows") has the same slip.
