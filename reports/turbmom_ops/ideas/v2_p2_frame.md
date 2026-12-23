@@ -1,0 +1,106 @@
+# P2: the non-rotating frame of version 2 (wall layer, scale equation, transport across the layer)
+
+Status: **paper and test lines, committed before any solve or comparison. For the judge.** Job from the coordinator, 2026-12-23. Algebra:
+[script](../../../validation/turbmom_v2_p2_signs.py), `.log` beside it. Conditions 9, 10, 14, 15, 16 are those of [the map](../b1d/what_a_rule_needs.md).
+
+## 0. Answer on paper
+
+1. **Condition 14 (pipe shorter than channel) has a form.** The ring geometry in the diffusion of the scale variable gives it, with the right sign and size and **without a constant**, if the scale
+   equation carries something that falls as 1/y in the log layer: ε or ω.
+2. **Condition 15 (length above κy at y⁺ 60 to 100) has a form.** Energy carried out from the production peak lengthens l, about 1.8 times the relative energy excess. Viscosity works against
+   it. The sum is of the right order on paper; its sign needs a solve.
+3. **Condition 16 (no fall in Couette flow) holds to first order by itself:** with constant stress and no ring term there is no forcing by the outer scale.
+4. **No new physics is claimed.** The equations are the published elliptic-blending stress model's ([equations](../b1d/rsm_equations.md)). What may be ours is result 1 and the selection rule
+   in section 2; prior art not searched.
+
+## 1. Frame
+
+Stress transport, ε as the scale, elliptic blending at the wall, gradient diffusion with the wall-normal stress. All as in `rsm_equations.md`, section 2. **The pressure term is P1's slot.** Until P1 delivers, the
+published pair stands in. It was set with rotating linear theory, which is not on the calibration list, so everything below is provisional until the slot is filled, and the fit is then made again, once.
+
+| Part | Exact | Closure |
+|---|---|---|
+| Mean momentum, production, viscous diffusion | yes | |
+| Ring geometry: (1/r) d(r F)/dr, F the flux | yes, once F is given | F = −(ν + C T vv) dq/dy |
+| ε equation | | whole equation: standard form, one near-wall production term A1 |
+| Wall blocking | limits at the wall | elliptic blending |
+
+## 2. Signs, first order about the log layer
+
+k = (1 + θ)/a and ε = (1 + e)/(κy), a = uv/k. Then l/(κy) − 1 = 2θ − e + (stress part). The stress model reduces to this when vv/k is constant; that is an assumption here.
+
+| Forcing | Effect on l/(κy) | Condition |
+|---|---|---|
+| **Ring term in the scale equation** | **−(1/2) y/R** for z = ε or ω. No constant appears | 14: right sign |
+| Ring term in the energy equation | zero at first order (k is flat in the log layer) | 14 |
+| Falling stress, 1 − y/h | same in pipe and channel; shortens l (−3.0 y/h with standard numbers) | 14: none. Low-Re fall: right sign |
+| Constant stress (Couette) | none | 16: holds |
+| Energy from the peak, θ ∝ y^m, m = −(2aσ_k)^½/κ = −1.9 | +1.8 θ | 15: right sign |
+| Viscosity, forced part, 1/(κy) and ln y/(κy) | negative at y⁺ 60 to 100 for the numbers tried | 15: wrong sign |
+| Wall blocking (vv/k below its log value) | shortens l | 15: wrong sign |
+
+**The selection rule.** For a scale variable z = k^j ε^n with gradient diffusion of z itself, under the log-law constraint:
+
+    l_pipe/l_channel − 1 = −(1/(2(2n − 1))) y/R
+
+- **n > ½ is necessary.** An equation for a length, a time or kL (n = −1) gives +1/6: the pipe *longer*, wrong sign.
+- For n = 1, averaged over y⁺ 5 to 40 at Re_τ 181, it gives −6.2%. Measured: −4 to −8%. n = 2 gives −2.1%, too small. So ε and ω are in range.
+- *Where it comes from:* ε falls outward as 1/y. In a ring that narrows towards the axis its flux is squeezed, so ε is higher and the eddies are smaller.
+
+**What this is not.**
+- It holds in the log layer, y⁺ above about 30 and y/R small. Used from y⁺ 5 it is an extrapolation. It grows with height; the measured difference doesn't visibly do so from y⁺ 5 to 40.
+- A growing mode fixed by the core (y^1.9 to y^2) adds a second-order part, 0.05 times an unknown factor at y⁺ 40, Re_τ 181. The number above can move by its own size there. Only a solve settles it.
+- **It was found after the 4 to 8% was known.** The 6.2% is an explanation, not a prediction.
+
+**Size for condition 15.** With a peak k⁺ of about 5 at y⁺ 15 (from memory) and standard constants: +2.6 to +4.4% at y⁺ 60, 0 to +1% at 100. Measured: 5 to 8%. *So on paper the form may fall short.* My earlier estimate for
+"route 2" gave ½ θ, because it held the eddy size at κy; here ε is free and the effect is nearly four times larger.
+
+## 3. Constants
+
+| Constant | Value | Label, source |
+|---|---|---|
+| wall term factors, wall value of ε, g3 | published | exact limits |
+| g1, g1*, g3*, g4, g5 | published | **slot P1**, provisional |
+| Cε2 | 1.83 | decay of isotropic turbulence, exponent 1.2 (published) |
+| Cε1 | 1.53 | plain homogeneous shear: P/ε = (Cε2 − 1)/(Cε1 − 1), 1.56, the middle of 1.28 to 1.84 |
+| C_μ, σ_k, C_T, C_η | 0.21, 1.0, 6.0, 80 | published, kept; origin not stated there. Only C_μ/σ_k and C_μ/σ_ε act |
+| **σ_ε, C_L, A1** | **fitted, 3 numbers** | below |
+
+**Fitting set** (none a benchmark row): channel Re_τ 1000 and 5200 (Lee & Moser), pipe Re_τ 361, 550, 1000 (El Khoury et al.). **Objective:** sum of squares of the relative error of U_b⁺ at the
+simulation's Re_τ, equal weights. Nothing else enters: no length, no profile. Start from the published 1.15, 0.133, 0.065. One fit, then frozen. If the three aren't determined (smallest singular value of the scaled Jacobian below 1% of the
+largest) A1 is held at 0.065 and that is reported.
+
+## 4. Test lines
+
+l = (−uv)^½/(dU/dy). "Seen" means that I had seen the measured number. **All of 14 to 16 are seen: they are checks, not predictions.** The published constants are run once beside, as a yardstick, not as a choice.
+
+| Line | What | Passes if | Seen? |
+|---|---|---|---|
+| F | five fitted flows, friction at equal bulk Re | each within 1.5% | fitted |
+| 9 | total stress in the pipe proportional to r | within 1e-6 of τ_w (balance of the code) | exact |
+| 10 | channel at Re_τ 5200, y⁺ 200 to y/h 0.1 | κ from dU/dln y between 0.37 and 0.42; −uv/k and εκy within 10% of constant | law known |
+| **14a** | Re_τ 181, mean of 1 − l_pipe/l_channel over y⁺ 5 to 40 | 3 to 9% (measured 4 to 8, one point each side) | seen |
+| 14b | the same at y⁺ 5, 10, 20, 30, 40 | positive at each | seen |
+| **15a** | channel 1000 and 5200, mean of l/(κy τ̂^0.639) − 1 over y⁺ 60 to 100, κ 0.401 | 4 to 8% in both (simulations 6.7, 5.8). Printed for 0.384 and 0.41 | seen |
+| 15b | the same flows, l over the simulation's, each of y⁺ 60, 80, 100 | within 3% | seen |
+| **16a** | Couette, Re_τ 131.6 and 250, mean f over y⁺ 5 to 15 | between −0.05 and +0.05 | seen |
+| **16b** | channel, Re_τ 109 and 150, mean f over y⁺ 5 to 40 | within 0.08 and 0.05 of 0.336 and 0.199 | seen |
+| L | friction at equal bulk Re, not fitted: channel 109, 150; pipe 181 | 3%, 2%, 2% | seen |
+
+f = −ln(l/l_ref) at equal y⁺, l_ref **the model's own** channel at Re_τ 5200, as the simulations are taken against theirs. 16a without 16b would be empty, so 16 passes only if both do.
+
+- **Pass:** F, 9, 10, 14a, 14b, 15a, 16a, 16b. 15b and L are reported and named as misses if they miss.
+- **Stop:** if 14a, 14b or 15a misses with the fitted set, this form doesn't give that condition: I say so and name the assumption. No second fit, no added term.
+- **Numbers:** grids of n and 2n cells, first cell centre at y⁺ below 0.5; every quoted number moves by less than a fifth of its line's width. Two starts for each flow.
+- One run. All lines are reported, the published constants beside.
+
+**Checks of the code before the judge, on exact limits only:** the ring law of section 2 at high Re_τ (the *model's* pipe against its own channel at Re_τ 20000 and 80000, where no data are used);
+the energy mode's exponent; laminar limits (done for this solver).
+
+## 5. Limits and exposures
+
+- The reduction to k and ε assumes a constant vv/k and no change of the blending: it isn't the stress model itself.
+- Reading the route A page for this job, I saw misses of the published model at mild off-row points: stable rotating wall −31%, pipe at N = 1 −59%, Couette −5%, convex wall. None concerns a line above, except
+  that the Couette friction miss is known. No score, run or diagnosis file was opened.
+- **Not covered:** rotation, rolls, rough walls, free surface, density. Injection and suction: closed, not discussed.
+- Screens so far: **0 solves.** Section 2 compares two formulas (n = 1, n = 2) and the n = −1 class with a known number: 3 entries.
