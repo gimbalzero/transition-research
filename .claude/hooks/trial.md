@@ -1,6 +1,6 @@
 # Trial of the hooks in a real cloud session (2026-12-23)
 
-Ines. App: 2.1.357 (Claude Code). Code tried: commit 45151c7. All three hooks load and work.
+Leopold. App: 2.1.357 (Claude Code). Code tried: commit 45151c7. All three hooks load and work.
 
 | Hook | Made to fire: what I saw | Stayed quiet: what I saw |
 |---|---|---|
