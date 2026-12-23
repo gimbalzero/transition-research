@@ -139,14 +139,28 @@ def test_the_run_driver_prints_nothing_that_gives_a_mean(tmp_path, capsys):
         assert f"{abs(secret):.2e}" not in said and f"{abs(secret):.3f}" not in said.split("fluctuation")[0]
 
 
-def test_the_run_driver_pauses_on_wall_time_and_resumes(tmp_path, capsys):
+def test_a_pause_at_any_step_changes_neither_field_nor_samples(tmp_path, capsys):
+    """pause after step n, for every n of the run's first 39 (samples fall due at some of them), then finish."""
     import hst_dns_run
     args = ["--grid", "24", "24", "24", "--box", "6", "4", "2", "--re-z", "200", "--energy", "0.1", "--k-peak", "4",
             "--every", "0.1", "--workers", "1", "--t-end", "1.5"]
     hst_dns_run.main(["--ckpt", str(tmp_path / "a.npz")] + args)
-    for _ in range(400):
-        hst_dns_run.main(["--ckpt", str(tmp_path / "b.npz"), "--wall-minutes", "0.002"] + args)
-        if "done:" in capsys.readouterr().out:
-            break
-    with np.load(tmp_path / "a.npz") as a, np.load(tmp_path / "b.npz") as b:
-        assert np.array_equal(a["u"], b["u"]) and np.array_equal(a["series"], b["series"])
+    capsys.readouterr()                                              # the whole run's own "done:" line
+    with np.load(tmp_path / "a.npz") as a:
+        u, series = a["u"], a["series"]
+    for n in range(1, 40):
+        ckpt = str(tmp_path / f"p{n}.npz")
+        hst_dns_run.main(["--ckpt", ckpt, "--max-steps", str(n)] + args)
+        assert "paused:" in capsys.readouterr().out
+        hst_dns_run.main(["--ckpt", ckpt] + args)
+        assert "done:" in capsys.readouterr().out
+        with np.load(ckpt) as b:
+            assert np.array_equal(b["u"], u) and np.array_equal(b["series"], series), f"paused after step {n}"
+
+
+def test_the_wall_time_pause(tmp_path, capsys):
+    import hst_dns_run
+    args = ["--ckpt", str(tmp_path / "w.npz"), "--grid", "24", "24", "24", "--box", "6", "4", "2", "--re-z", "200",
+            "--energy", "0.1", "--k-peak", "4", "--workers", "1", "--t-end", "1.5", "--wall-minutes", "1e-9"]
+    hst_dns_run.main(args)
+    assert "paused: " in capsys.readouterr().out

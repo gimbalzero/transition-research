@@ -43,6 +43,7 @@ def main(argv=None):
     ap.add_argument("--wall-minutes", type=float, default=0.0, help="save and stop after this long; resume with the same "
                                                                     "command (0: run to the end)")
     ap.add_argument("--discard", type=float, default=0.0, help="S t left out of the statistics")
+    ap.add_argument("--max-steps", type=int, default=0, help="save and stop after this many steps (0: no limit)")
     a = ap.parse_args(argv)
 
     S, Lz = 1.0, a.box[2]
@@ -57,13 +58,14 @@ def main(argv=None):
     began, first_step, first_time = saved, sim.steps, sim.t
     while S * sim.t < a.t_end - 1e-9:
         sim.step(cfl=a.cfl, dt_max=0.05 / S)
-        if a.wall_minutes and time.time() - began >= 60 * a.wall_minutes:
-            hst_dns.save_checkpoint(a.ckpt, sim, series)
-            print(f"paused: S t {sim.t * S:.2f}, step {sim.steps}; run the same command again", flush=True)
-            return
         # the sample times are read off the last sample's time, which is in the checkpoint
         if sim.t >= series[-1]["t"] + a.every / S:
             series.append(sim.sample())
+        # a pause only after the sample that was due at this step: resumed, the run takes the same samples
+        if (a.wall_minutes and time.time() - began >= 60 * a.wall_minutes) or sim.steps - first_step == a.max_steps:
+            hst_dns.save_checkpoint(a.ckpt, sim, series)
+            print(f"paused: S t {sim.t * S:.2f}, step {sim.steps}; run the same command again", flush=True)
+            return
         if time.time() - saved > 60 * a.save_minutes:
             hst_dns.save_checkpoint(a.ckpt, sim, series)
             saved = time.time()
