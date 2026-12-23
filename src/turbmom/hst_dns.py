@@ -9,6 +9,10 @@ The Coriolis force is (2 Omega v, -2 Omega u, 0); the centrifugal force and the 
 the mean pressure.  The mean vorticity is -S z in this frame and (2 Omega - S) z in the inertial one: 0 < 2 Omega / S < 1
 is anticyclonic (destabilising), 2 Omega = S is zero absolute mean vorticity, Omega < 0 is cyclonic.
 
+The run plan's rotation number (axes 1 stream, 2 gradient, 3 span) is R = 2 Omega / S **in its sense Omega_3 = -R S / 2**:
+R = -1 is zero absolute vorticity, -1 < R < 0 anticyclonic.  `omega_from_R` is the one place where R becomes this
+module's Omega (z component, right-handed x, y, z).
+
 Method (Rogallo 1981).  Fourier modes in coordinates moving with the mean flow, wavevector
     k(t) = (2 pi m / Lx,  2 pi (n - m tau) / Ly,  2 pi l / Lz),   d tau / dt = S Ly / Lx,
 remeshed (n -> n - m) each time tau reaches +1/2.  Pseudo-spectral u x omega with the 2/3 rule on a grid (Mx, My, Mz).
@@ -33,6 +37,11 @@ IJ = ((0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2))          # order of every 
 NAMES = ("11", "22", "33", "12", "13", "23")
 GAMMA = (8 / 15, 5 / 12, 3 / 4)
 ZETA = (0.0, -17 / 60, -5 / 12)
+
+
+def omega_from_R(R, S=1.0):
+    """the run plan's rotation number R to the frame's angular velocity about z: Omega = -R S / 2."""
+    return -R * S / 2
 
 
 class HST:
@@ -229,14 +238,18 @@ class HST:
         F, _ = self.rhs(u, ky)
         dR = np.array([self.mean(F[i], u[j]) + self.mean(u[i], F[j]) for i, j in IJ]) - eps
         residual = dR - (P + C + Pi_r + Pi_s - eps)
+        # the modes with no x or y dependence (m = n = 0): u(z), v(z), w = 0 are an exact nonlinear solution
+        line = u[:, 0, :, 0]
+        R_line = np.array([float(np.sum((line[i] * line[j].conj()).real)) for i, j in IJ])
         k_ = R[:3].sum() / 2
         e = eps[:3].sum() / 2
         out = dict(t=self.t, k=float(k_), eps=float(e),
                    Sk_over_eps=float(self.S * k_ / e) if e > 0 else float("nan"),
                    P_over_eps=float(P[:3].sum() / 2 / e) if e > 0 else float("nan"),
-                   Re_lambda=float(2 * k_ * np.sqrt(5 / (3 * self.nu * e))) if e > 0 and self.nu > 0 else float("nan"))
+                   Re_lambda=float(2 * k_ * np.sqrt(5 / (3 * self.nu * e))) if e > 0 and self.nu > 0 else float("nan"),
+                   line_share=float(R_line[:3].sum() / 2 / k_) if k_ > 0 else 0.0)
         for name, v in (("R", R), ("P", P), ("C", C), ("Pi_rapid", Pi_r), ("Pi_slow", Pi_s), ("eps", eps),
-                        ("residual", residual), ("dropped", self.dropped)):
+                        ("residual", residual), ("dropped", self.dropped), ("R_line", R_line)):
             out.update({f"{name}_{n}": float(x) for n, x in zip(NAMES, v)})
         return out
 

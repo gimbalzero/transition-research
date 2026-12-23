@@ -1,0 +1,123 @@
+"""The homogeneous shear solver: exact properties on small grids (the full checks: validation/turbmom_hst_dns_*.py)."""
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
+from turbmom import hst_dns  # noqa: E402
+
+L = (2 * np.pi, 3.0, np.pi)
+
+
+def case(**kw):
+    kw = dict(dict(S=1.0, Omega=0.2, nu=0.02, workers=1), **kw)
+    return hst_dns.HST((24, 24, 24), L, **kw).random_field(7, 4.0, 0.4)
+
+
+def vec(row, name):
+    return np.array([row[f"{name}_{n}"] for n in hst_dns.NAMES])
+
+
+def test_every_budget_closes_and_the_field_stays_solenoidal_through_remeshing():
+    sim = case()
+    for _ in range(200):
+        sim.step(dt=0.02)
+        if sim.remeshes and sim.steps % 20 == 0:
+            r = sim.sample()
+            assert np.abs(vec(r, "residual")).max() <= 1e-10 * max(np.abs(vec(r, "P")).max(), r["eps"])
+            assert abs(vec(r, "Pi_rapid")[:3].sum()) < 1e-12 and abs(vec(r, "Pi_slow")[:3].sum()) < 1e-12
+    assert sim.remeshes >= 1
+    assert sim.divergence() < 1e-12
+
+
+def test_one_mode_follows_exact_rapid_distortion_without_pressure():
+    """k along y, u along x: no pressure, the amplitude is fixed and dv = 0; k along z, v: u = u0 - S t v0."""
+    sim = hst_dns.HST((12, 12, 12), (2 * np.pi,) * 3, S=1.0, Omega=0.0, nu=0.0, nonlinear=False, workers=1)
+    sim.u[1, 0, 1, 0] = 0.3                                  # v(k = z)
+    for _ in range(50):
+        sim.step(dt=0.01)
+    assert np.isclose(sim.u[1, 0, 1, 0], 0.3, atol=1e-12) and np.isclose(sim.u[0, 0, 1, 0], -0.15, atol=1e-12)
+
+
+def test_remeshing_keeps_the_field():
+    """the same physical wavevector before and after."""
+    sim = hst_dns.HST((24, 24, 24), (2 * np.pi,) * 3, S=1.0, nu=0.0, nonlinear=False, workers=1)
+    sim.u[2, 3, 0, 2] = 1.0                                   # n = 3, m = 2
+    sim.tau = 0.5
+    before = sim.ky_at(sim.tau)[3, 0, 2]
+    sim.remesh()
+    assert sim.u[2, 1, 0, 2] == 1.0 and np.isclose(sim.ky_at(sim.tau)[1, 0, 2], before)
+    assert np.all(sim.dropped == 0)
+
+
+def test_resume_is_bit_identical(tmp_path):
+    whole = case()
+    rows = [whole.sample()]
+    for _ in range(60):
+        whole.step(cfl=0.8, dt_max=0.05)
+        rows.append(whole.sample())
+    part = case()
+    first = [part.sample()]
+    for _ in range(27):
+        part.step(cfl=0.8, dt_max=0.05)
+        first.append(part.sample())
+    hst_dns.save_checkpoint(str(tmp_path / "c.npz"), part, first)
+    again, series = hst_dns.load_checkpoint(str(tmp_path / "c.npz"), case())
+    for _ in range(33):
+        again.step(cfl=0.8, dt_max=0.05)
+        series.append(again.sample())
+    assert np.array_equal(again.u, whole.u) and again.t == whole.t and again.tau == whole.tau
+    assert np.array_equal(again.dropped, whole.dropped) and whole.remeshes >= 1
+    assert [sorted(r.items()) for r in series] == [sorted(r.items()) for r in rows]
+
+
+def test_the_run_driver_resumes(tmp_path):
+    import hst_dns_run
+    args = ["--grid", "24", "24", "24", "--box", "6", "4", "2", "--re-z", "200", "--energy", "0.1", "--k-peak", "4",
+            "--every", "0.1", "--workers", "1"]
+    hst_dns_run.main(["--ckpt", str(tmp_path / "a.npz"), "--t-end", "2"] + args)
+    hst_dns_run.main(["--ckpt", str(tmp_path / "b.npz"), "--t-end", "0.9"] + args)
+    hst_dns_run.main(["--ckpt", str(tmp_path / "b.npz"), "--t-end", "2"] + args)
+    with np.load(tmp_path / "a.npz") as a, np.load(tmp_path / "b.npz") as b:
+        assert np.array_equal(a["u"], b["u"]) and np.array_equal(a["series"], b["series"])
+
+
+def test_the_plan_s_rotation_number_is_converted_in_one_place():
+    """R = -1 is zero absolute mean vorticity, which in this frame is 2 Omega = +S."""
+    assert hst_dns.omega_from_R(-1.0, 1.0) == 0.5 and hst_dns.omega_from_R(0.1, 2.0) == -0.1
+    sim = hst_dns.HST((12, 12, 12), L, S=1.0, Omega=hst_dns.omega_from_R(-1.0))
+    assert 2 * sim.Omega - sim.S == 0.0                                  # the inertial mean vorticity
+    # linear theory's sense: R in (-1, 0) grows fastest, a cyclonic R > 0 less than no rotation
+    grow = {R: _line_growth(R) for R in (-0.5, 0.0, 0.1)}
+    assert grow[-0.5] > grow[0.0] > grow[0.1]
+
+
+def _line_growth(R, T=3.0):
+    sim = hst_dns.HST((12, 12, 12), (2 * np.pi,) * 3, S=1.0, Omega=hst_dns.omega_from_R(R), nu=0.0, nonlinear=False,
+                      workers=1)
+    sim.u[0, 0, 1, 0] = sim.u[0, 0, -1, 0] = 1.0
+    sim.u[1, 0, 1, 0] = sim.u[1, 0, -1, 0] = -1.0
+    while sim.t < T - 1e-9:
+        sim.step(dt=min(0.01, T - sim.t))
+    return sim.stresses()[:3].sum()
+
+
+def test_the_runaway_mode_without_x_and_y_dependence():
+    """u(z), v(z), w = 0 at R = -0.5: exact nonlinear solution, amplitude grows at S sqrt(-R (1 + R)) - nu (2 pi / Lz)^2,
+    no pressure-strain.  Lz is the box's full span."""
+    R, nu, Lz = -0.5, 0.02, np.pi
+    sim = hst_dns.HST((12, 12, 12), (2 * np.pi, 3.0, Lz), S=1.0, Omega=hst_dns.omega_from_R(R), nu=nu, workers=1)
+    a = 0.1
+    sim.u[0, 0, 1, 0] = sim.u[0, 0, -1, 0] = a
+    sim.u[1, 0, 1, 0] = sim.u[1, 0, -1, 0] = -a                          # the growing eigenvector at R = -0.5: v = -u
+    T = 4.0
+    while sim.t < T - 1e-9:
+        sim.step(dt=min(0.01, T - sim.t))
+    rate = np.sqrt(-R * (1 + R)) - nu * (2 * np.pi / Lz) ** 2
+    assert np.isclose(sim.u[0, 0, 1, 0].real, a * np.exp(rate * T), rtol=1e-8)
+    assert np.isclose(sim.u[1, 0, 1, 0], -sim.u[0, 0, 1, 0], rtol=1e-8) and abs(sim.u[2]).max() < 1e-14
+    r = sim.sample()
+    assert np.isclose(r["line_share"], 1.0, atol=1e-12) and np.isclose(r["R_line_12"], r["R_12"], rtol=1e-12)
+    assert max(abs(r[f"Pi_{p}_{n}"]) for p in ("rapid", "slow") for n in hst_dns.NAMES) < 1e-12 * r["k"]

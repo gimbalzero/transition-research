@@ -1,0 +1,6 @@
+check 1: the solver's linear path against exact rapid distortion; limits: lattice 1e-6, continuum b 1e-3, pressure 5e-3, dropped 1e-12
+Omega/S  0.00 (2 remeshes): against the lattice theory 1.2e-09; against the continuum b 3.3e-04, rapid pressure / k 1.9e-03; dropped / k0 5.5e-17  PASS
+Omega/S  0.25 (2 remeshes): against the lattice theory 9.9e-10; against the continuum b 2.8e-04, rapid pressure / k 1.6e-03; dropped / k0 1.6e-16  PASS
+Omega/S  0.50 (2 remeshes): against the lattice theory 9.1e-10; against the continuum b 2.1e-04, rapid pressure / k 1.2e-03; dropped / k0 1.1e-16  PASS
+Omega/S -0.25 (2 remeshes): against the lattice theory 1.7e-09; against the continuum b 2.6e-04, rapid pressure / k 2.2e-03; dropped / k0 1.1e-16  PASS
+all passed
