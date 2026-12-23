@@ -1,7 +1,9 @@
 # T-ID and T-ROT: which pressure constants does shear without rotation leave open, and can rotating shear set them?
 
-**Status:** plan, 2026-12-23. [Gate](../judge/v2_tid_gate.md): **both stages GO WITH CONDITIONS;** its changes 1 to 11 are in, in its words. **Neither stage has been run on real data.** [Final ruling](../judge/v2_tid_gate_final.md) after the combined made-up check: **stage one GO;** its text changes A and B are in. All the data have been seen before, so this is blind to the outcome only.
+**Status:** plan, 2026-12-23. [Gate](../judge/v2_tid_gate.md): **both stages GO WITH CONDITIONS;** its changes 1 to 11 are in, in its words. [Final ruling](../judge/v2_tid_gate_final.md) after the combined made-up check: **stage one GO;** its text changes A and B are in. All the data have been seen before, so this is blind to the outcome only.
 Replaces T-ID on the [option page](version2_options.md), which was [NO GO](../judge/v2_options_gate.md). Code: `validation/turbmom_v2_tid_common.py`; runner, closed without a GO: [tid_run.py](screens/tid_run.py); made-up data: `validation/turbmom_v2_tid_madeup`, `turbmom_v2_trot_madeup`, `turbmom_v2_tid_rotation` (`.py` / `.log`).
+
+> **OUTCOME OF STAGE ONE, 2026-12-23: MISFIT.** Run once at 0b6dd104, output unedited: [tid_stage1.txt](screens/tid_stage1.txt). Not audited yet. **The exception in SPEC section 9 may not be used, and T-ROT is not run.** Section 10.
 
 **Purpose.** SPEC section 9 (second exception) lets a stress-transport version calibrate on rotating shear only if the list without rotation leaves a *named constant* open. T-ID decides that. **No outcome says anything about a class of laws being dead.**
 
@@ -148,3 +150,20 @@ The complete rule, six sets per case. Times, start shear numbers and Reynolds nu
 | 8 scope | section 1; no outcome reads "dead" |
 | 9 source of the limits | LRR against SSG |
 | 10 gate | [given](../judge/v2_tid_gate.md), with changes 1 to 11 |
+
+## 10. Outcome of stage one
+**One set of this linear form can't follow the list's own shear flows within the stated errors.** (The gate's wording.)
+
+| | trend 1/Re_λ | trend 1/Re_λ² | limit |
+|---|---|---|---|
+| χ²/dof, 207 numbers | 1.54 | 1.61 | 1.3 |
+| penalty on the slow runs | 24.7 | 20.6 | 7.81 |
+| outcome | MISFIT | MISFIT | |
+
+- Both criteria fail, with both forms of the trend. Halving the time step changes nothing; four starts agree.
+- *Printed beside, without a verdict, and not to be used as a fit:* the slow runs with the steady states alone reach 1.05. Without the log layer the misfit stays (1.54). With the quadratic slow term free it stays (1.54). With fixed offsets only it is 3.11.
+- **It may not be said** that a class of laws is dead, or that any constant is open or fixed: a misfit gives no reading of the intervals.
+- **It may not be done:** dropping the fast runs now and fitting again. The assumption that broke has to be named first, in a judged derivation.
+- *Not known:* what broke. The fast runs differ from the slow ones in shear number, but also in paper and Reynolds number, and ε/k as measured lumps uneven dissipation into the pressure term.
+- *False alarms:* on made-up data one law gave MISFIT in 2 of 80 sets.
+- My odds beforehand: MISFIT 50%, OPEN 30%, FIXED 20%.
