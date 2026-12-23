@@ -14,16 +14,16 @@ plane_jet                     f 1.6e-05/2.00  F 1.0e-05/2.00  r11 7.7e-05/1.98  
    round_jet n=100 did not converge
    round_jet n=200 did not converge
    round_jet n=400 did not converge
-round_jet                     f 3.0e+00/-6.25  F 1.6e-03/0.97  r11 4.2e-01/-0.06  r22 4.0e-01/0.06  r33 3.9e-01/0.05  r12 6.2e-01/0.06  om 8.1e+03/0.28
+round_jet                     no solution
    plane_wake n=50 did not converge
    plane_wake n=100 did not converge
    plane_wake n=200 did not converge
    plane_wake n=400 did not converge
-plane_wake                    f 0.0e+00/nan  r11 0.0e+00/nan  r22 0.0e+00/nan  r33 0.0e+00/nan  r12 0.0e+00/nan  om 0.0e+00/nan  eig 0.0e+00/nan
+plane_wake                    no solution
    round_wake n=50 did not converge
    round_wake n=100 did not converge
    round_wake n=200 did not converge
-round_wake                    f 1.4e-05/-inf  r11 1.6e-03/-inf  r22 1.3e-03/-inf  r33 1.3e-03/-inf  r12 6.7e-04/-inf  om 2.0e-04/-inf  eig 2.5e-05/-inf
+round_wake                    no solution
    mixing_r03 n=400 did not converge
-mixing_r03                    f 5.9e-02/-0.01  F 1.3e-02/-0.00  r11 5.6e-01/-0.00  r22 4.9e-01/-0.00  r33 5.3e-01/-0.00  r12 6.2e-01/-0.00  om 1.0e+00/0.00
+mixing_r03                    no solution
 passed 11 of 15

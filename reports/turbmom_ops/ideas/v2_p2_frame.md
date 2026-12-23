@@ -17,6 +17,8 @@
 
 *Correction 2026-12-23, by the coordinator (found by the author of test F-ω):* the plain channel at Re_τ 1000.5, used here for the fit and for line 15a, is the same problem as the scored open-channel row at Re_b 19999.5 (0.3% apart) for any law without a surface term.
 P2 is closed, so no score is touched. A later version that fits on this channel must count that open-channel row among its calibration rows.
+*Second correction, same day (F-ω [audit](../judge/f_omega_audit.md)):* two more scored open-channel rows were met by P2's solves, both within 2%: Re_b 2850 (friction search for line L, both constant sets; the published set's channel at Re_τ 181 too) and Re_b 148000 (an end point of the search, both sets). They were friction searches, not fits.
+*What line 15a may carry:* no published or scored model meets it either, so it does not rank P2 below them. P2's closure stands on its miss at Re_τ 1000 (9 points below the lowest channel source) and on its change of 7.8 points between the two Reynolds numbers.
 
 Status: **judged at 08e789b: derivation SOUND WITH LIMITS (ring law, asymptotic only), gate GO WITH CONDITIONS** (`judge/v2_p2_frame.md` on the coordinator's branch). This text carries the judge's changes 1 to 11, made before
 the fit; no band moved since 448b308. Job from the coordinator, 2026-12-23. Algebra: [script](../../../validation/turbmom_v2_p2_signs.py), `.log` beside it. Conditions 9, 10, 14, 15, 16 are those of

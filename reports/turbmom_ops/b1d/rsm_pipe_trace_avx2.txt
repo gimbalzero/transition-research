@@ -1,0 +1,17 @@
+stand-in trial1.pipe.lambda {'Re_b': 60000, 'utau': 0.05} class x86v3-haswell
+start 1 cells   100 tol 1e-07 converged lambda 0.02084668 node residual 5.0e-16
+start 1 cells   200 tol 1e-07 converged lambda 0.0208227 node residual 2.1e-16
+start 1 cells   400 tol 1e-07 converged lambda 0.020816699 node residual 1.7e-16
+start 1 cells   400 tol 1e-08 converged lambda 0.020816699 node residual 1.1e-16
+start 1 cells   800 tol 1e-07 converged lambda 0.020815199 node residual 1.5e-16
+start 1 cells  1600 tol 1e-07 converged lambda 0.020814824 node residual 7.7e-16
+start 1 cells  3200 tol 1e-07 converged lambda 0.02081473 node residual 1.1e-14
+start 1: accepted pair [200, 400] values [np.float64(0.020822699987252714), np.float64(0.020816699458400485)], finer-grid labels [], held correction 5.0e-12
+start 2 cells   100 tol 1e-07 converged lambda 0.0092598374 node residual 3.7e-01 | by equation Rrt 4e-01 Rrz 1e-06 Rtz 2e-01 | without symmetry-zero 1.4e-06 | their size over family 1.6e-27
+start 2 cells   200 tol 1e-07 converged lambda 0.0208227 node residual 2.4e-02 | by equation U_theta 2e-02 Rrt 9e-05 Rtz 6e-04 | without symmetry-zero 6.4e-15 | their size over family 4.2e-41
+start 2 cells   400 tol 1e-07 converged lambda 0.020816699 node residual 7.9e-03 | by equation U_theta 8e-03 Rrt 2e-05 Rtz 1e-04 | without symmetry-zero 1.0e-16 | their size over family 5.7e-51
+start 2 cells   400 tol 1e-08 converged lambda 0.020816699 node residual 7.9e-03 | by equation U_theta 8e-03 Rrt 2e-05 Rtz 1e-04 | without symmetry-zero 9.7e-17 | their size over family 4.1e-78
+start 2 cells   800 tol 1e-07 converged lambda 0.020815199 node residual 2.0e-03 | by equation U_theta 2e-03 Rrt 8e-06 Rtz 3e-05 | without symmetry-zero 1.2e-16 | their size over family 7.9e-61
+start 2 cells  1600 tol 1e-07 converged lambda 0.020814824 node residual 5.1e-04 | by equation U_theta 5e-04 Rrt 3e-06 Rtz 8e-06 | without symmetry-zero 7.5e-16 | their size over family 1.1e-70
+start 2 cells  3200 tol 1e-07 converged lambda 0.02081473 node residual 1.3e-04 | by equation U_theta 1e-04 Rtz 2e-06 | without symmetry-zero 1.1e-14 | their size over family 1.5e-80
+start 2: accepted pair [200, 400] values [np.float64(0.020822699987253723), np.float64(0.020816699458400506)], finer-grid labels [], held correction 5.0e-12

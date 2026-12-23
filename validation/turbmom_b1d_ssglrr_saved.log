@@ -1,7 +1,7 @@
-rotating_pipe         killed as solve 5 of 10 began                    exit   -9,   4 solves kept; resumed: 4 from disk, 6 solved; EQUAL to the uninterrupted run (sha256 081497b9a490)
-rotating_pipe         killed after 3 s, inside a solve or between two  exit   -9,   4 solves kept; resumed: 4 from disk, 6 solved; EQUAL to the uninterrupted run (sha256 081497b9a490)
-channel               killed as solve 4 of 8 began                     exit   -9,   3 solves kept; resumed: 3 from disk, 5 solved; EQUAL to the uninterrupted run (sha256 695b1831fa22)
-channel               killed after 3 s, inside a solve or between two  exit   -9,   7 solves kept; resumed: 7 from disk, 1 solved; EQUAL to the uninterrupted run (sha256 695b1831fa22)
-compressible_channel  killed as solve 4 of 8 began                     exit   -9,   3 solves kept; resumed: 3 from disk, 5 solved; EQUAL to the uninterrupted run (sha256 7ae08fe7c6d1)
-compressible_channel  killed after 3 s, inside a solve or between two  exit   -9,   6 solves kept; resumed: 6 from disk, 2 solved; EQUAL to the uninterrupted run (sha256 7ae08fe7c6d1)
+rotating_pipe         killed as solve 5 of 10 began                    exit   -9;   4 solves kept; resumed: 4 from disk, 6 solved; EQUAL to the uninterrupted run
+rotating_pipe         killed half way by the clock, at any point       exit   -9; EQUAL to the uninterrupted run
+channel               killed as solve 4 of 8 began                     exit   -9;   3 solves kept; resumed: 3 from disk, 5 solved; EQUAL to the uninterrupted run
+channel               killed half way by the clock, at any point       exit   -9; EQUAL to the uninterrupted run
+compressible_channel  killed as solve 4 of 8 began                     exit   -9;   3 solves kept; resumed: 3 from disk, 5 solved; EQUAL to the uninterrupted run
+compressible_channel  killed half way by the clock, at any point       exit   -9; EQUAL to the uninterrupted run
 passed 6 of 6

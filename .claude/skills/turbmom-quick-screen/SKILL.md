@@ -8,6 +8,8 @@ Every number here is screen-grade: it decides where to spend time and is never e
 negative found by a screen needs at least one solved confirmation before it is reported as a result. No held-out or sealed data, and
 no run of our rules on the 1-D benchmark: only a judged, frozen version is scored there, once (SPEC section 9).
 Every screen on a flow of that benchmark, in any solver, is logged in `reports/turbmom_ops/b1d/versions.md`.
+Every solve of a new wall-flow screen, coarse grids and search points included, goes through `tools/b1d_row_guard.py`: it stops within 2% of a
+scored row under any name (an open channel is half a plain channel). A twin that is a calibration flow is declared in advance. Its log is committed.
 
 Most negative results (Results 54, 56-59) could have been predicted by a cheap screen. Screen in this order and
 stop at the first decisive failure.

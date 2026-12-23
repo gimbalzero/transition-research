@@ -1,11 +1,12 @@
 """SSG/LRR-omega: node-by-node residual of every accepted solve, for all the solver variants. Off the rows.
 
-Run:  python validation/turbmom_b1d_ssglrr_node_residual.py wall|layers
+Run:  python validation/turbmom_b1d_ssglrr_node_residual.py [wall|layers]   (no argument: both, as in the .log)
 The stand-in cases and grids of turbmom_b1d_ssglrr_positivity.py. At each converged solve, per node and equation:
 |R| / (|J| |q|), the residual over the size of the terms that move it (componentwise backward error; J by finite
 differences, unclipped unknowns, no pseudo-time term). Nodes where |J| |q| is below 1e-12 of the equation's largest are
 left out of that figure and counted: there the equation is zero to round-off. No solver file is changed.
 """
+import subprocess
 import sys
 from pathlib import Path
 
@@ -52,8 +53,10 @@ overall = []
 
 
 def report(label, problem):
-    print("%-58s %s accepted solves %3d  largest node residual %.1e  left out %d of %d" % (
-        label, problem, tally["solves"], tally["worst"], tally["out"], tally["nodes"]), flush=True)
+    # counts of solves depend on the path, and so on the processor class: to stderr
+    print("%-58s %s largest node residual %.1e" % (label, problem, tally["worst"]), flush=True)
+    print("%-58s accepted solves %3d  left out %d of %d" % (label, tally["solves"], tally["out"], tally["nodes"]),
+          file=sys.stderr, flush=True)
     overall.append(tally["worst"])
 
 
@@ -64,6 +67,12 @@ def new_tally():
 
 if __name__ == "__main__":
     np.seterr(all="ignore")
+    if len(sys.argv) == 1:
+        for part in ("wall", "layers"):
+            print("== " + part, flush=True)
+            out = subprocess.run([sys.executable, __file__, part], check=True, stdout=subprocess.PIPE, text=True).stdout
+            print("\n".join(x for x in out.splitlines() if not x.startswith("non-positive node")), flush=True)
+        sys.exit(0)
     P.new_tally_empty, P.new_tally = P.new_tally, new_tally
     P.wrap, P.report = wrap, report
     P.wrap_function = lambda *a: None

@@ -8,7 +8,14 @@ Sections 9-11 came later.
 **Status:** the wall, sink and supersonic rows have since been solved, opened once and audited: results and what may be
 said of them in [rsm_column/README.md](rsm_column/README.md), audit in
 [judge](../judge/b1d_rsm_run_audit.md). Sections 1 to 21 are kept as written at their time; where they say that no row is
-solved, that was true then. Free shear is not run.
+solved, that was true then.
+
+**Free shear, the five rows: "not run: solver not verified on these flows"** (coordinator): the second code does not
+converge for the mixing layer and the plane wake at 25600 cells ([rsm_free_shear.md](rsm_free_shear.md),
+`validation/turbmom_b1d_rsm_free_second_note.md`). Disclosed by the second code's session: debugging output in its
+transcript (no file of the repository) showed velocity profiles of unaccepted or partly accepted mixing r = 0.3 and
+round-jet states, from which a width could be worked out; and a broad search displayed version-1 rule values including
+free-shear S. No scheme choice used either.
 
 ## 1. Sources
 
@@ -499,7 +506,8 @@ A state with a non-finite entry is rejected (Newton) or ends the march with the 
 solve:** the held-row correction evaluates the outputs at q + J^-1 R without the limiter, only when that correction
 exceeds 1e-5 and only to measure how far the quantity would move; the wall quantities do not use S.
 
-Test off the rows (`validation/turbmom_b1d_ssglrr_positivity.log`; 24 stand-in cases of all five solver variants, both
+Test off the rows (`validation/turbmom_b1d_ssglrr_positivity.log`, which since keeps only the counts of non-positive
+values; the other figures here are the AVX-512 run of 19f3f57f and depend on the processor; 24 stand-in cases of all five solver variants, both
 starts, to 200 cells): no non-positive node value in 15055 states, 164 solves (141 converged). Smallest over converged
 solves: S/max S 6.9e-6, k 6.5e-13, normal stress 1.7e-13 (the sink's outer flow, where the ambient k is that small by
 design). No sign-only replay of the records is therefore needed.
@@ -507,9 +515,10 @@ design). No sign-only replay of the records is therefore needed.
 **What a solve had to pass** (in the publication's fixed text too): the step test of one unlimited Newton step at large
 pseudo-time step. No node-by-node residual is part of it; the held-row correction J^-1 R is the only residual-based test.
 Node by node, off the rows (`turbmom_b1d_ssglrr_node_residual.log`; the same 24 stand-ins, to 200 cells): at every
-accepted solve the residual over the size of the terms that move it (|R| / (|J| |q|), unclipped) is at most 1.5e-11 for
-the wall flows, 2.5e-9 for the sink and supersonic. This is the script, not a test the row records passed: they keep no
-states.
+converged solve the residual over the size of the terms that move it (|R| / (|J| |q|), unclipped) is at most 1.5e-11 for
+the wall flows, 2.5e-9 for the sink and supersonic on AVX-512. This is the script, not a test the row records passed: they keep no states.
+
+On the emulated AVX2 class one **converged solve** of the pipe stand-in (tenfold start, 100 cells) is a false state: lambda 0.00926 against 0.02082. It is not an accepted value: the accepted pair is 200 and 400 cells, from both starts. Its node residual of 3.7e-1 is in symmetry-zero components and does not show the fault, since the correct 200-cell state has 2.4e-2 there. In the other equations it is 1.4e-6, and it falls to 1e-11 on solving further with the value unchanged. On AVX-512 the annulus stand-in has false states on 100 cells with residuals of 5e-15 or less. This figure measures how well the discrete equations are solved, not whether the state is right.
 
 ## 21. Saved progress for a repeated part (nothing of 52dfa9cf changes)
 
@@ -649,6 +658,11 @@ which no finer grid tests. Run 1 part 032 goes through the same check when it is
 `rsm_run1/`). The frozen check: (a) no, (b) yes, so **SPEC status applies (possibly a coarse-grid state)**. Its replay is
 a long one and starts after the opening. All parts of two hours or less are replayed; the six long ones (run 1 027, 028,
 032, 033; per-wall 016, 017) are pending.
+
+**The status of a solve on a given grid can depend on the processor** (CI and replays on the AVX2 class,
+`nightly_drift.md`): in the off-row CPQS studies of sections 17 and 18 a start and grid that fail on AVX-512 converge on
+AVX2 and the reverse, for instance `cp_cpqs` walls 0.09/0.003, first start, 3200 cells. The logs named there are the
+AVX-512 ones; class references stand beside them. The row records were made on AVX-512 machines.
 
 ## 11. Further disclosure
 

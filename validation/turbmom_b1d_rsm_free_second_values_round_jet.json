@@ -1,0 +1,51 @@
+{
+ "case": "round_jet",
+ "constants": "altered",
+ "starts": {
+  "1": {
+   "status": "converged",
+   "level": 1,
+   "laminar": false,
+   "tight_change": 2.3314683517128287e-14,
+   "cells": [
+    400,
+    800,
+    1600,
+    3200
+   ],
+   "S": [
+    0.23832608726002502,
+    0.23845229443832833,
+    0.23848542614421156,
+    0.2384901195674462
+   ],
+   "S_final": 0.2384901195674462,
+   "cells_final": 3200,
+   "domain_half": 2.020691022727499
+  },
+  "2": {
+   "status": "converged",
+   "level": 1,
+   "laminar": false,
+   "tight_change": 2.3092638912203256e-14,
+   "cells": [
+    400,
+    800,
+    1600,
+    3200
+   ],
+   "S": [
+    0.23832608726002505,
+    0.23845229443832822,
+    0.23848542614421148,
+    0.23849011956744642
+   ],
+   "S_final": 0.23849011956744642,
+   "cells_final": 3200,
+   "domain_half": 2.0206910227274864
+  }
+ },
+ "starts_max_node_difference": 4.227729277772596e-13,
+ "starts_S_difference": 3.4861002973229915e-14,
+ "starts_final_S_difference": 8.881784197001252e-16
+}

@@ -6,7 +6,6 @@ For each: (A) without the wrapper; (B) with it, the process killed with SIGKILL 
 again on the same directory. Also one kill at a wall-clock time, in the middle of a solve. Compared: the pickled results
 of A and C, byte for byte.
 """
-import hashlib
 import os
 import pickle
 import signal
@@ -14,6 +13,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 import numpy as np
@@ -70,14 +70,16 @@ def main():
     for flow in CASES:
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
+            began = time.time()
             code, _ = run(flow, "-", tmp / "a", 0, 0)
+            half = 0.5 * (time.time() - began)        # the timed kill: inside the run on any machine
             assert code == 0, (flow, "uninterrupted", code)
             a = (tmp / "a").read_bytes()
             run(flow, tmp / "full", tmp / "f", 0, 0)
             solves = len(list((tmp / "full").glob("*.pkl")))
             for label, kill_at, kill_after in (("killed as solve %d of %d began" % (solves // 2, solves),
                                                 solves // 2, 0),
-                                               ("killed after 3 s, inside a solve or between two", 0, 3)):
+                                               ("killed half way by the clock, at any point", 0, half)):
                 save, out = tmp / f"s{kill_at}", tmp / f"c{kill_at}"
                 code, _ = run(flow, save, out, kill_at, kill_after)
                 kept = len(list(save.glob("*.pkl")))
@@ -85,10 +87,12 @@ def main():
                 same = again == 0 and out.read_bytes() == a
                 total += 1
                 passed += same and code == -signal.SIGKILL
-                print("%-21s %-48s exit %4d, %3d solves kept; resumed: %s from disk, %s solved; %s (sha256 %s)" % (
-                    flow, label, code, kept, said[0], said[1],
-                    "EQUAL to the uninterrupted run" if same else "DIFFERS",
-                    hashlib.sha256(out.read_bytes()).hexdigest()[:12]), flush=True)
+                # what a timed kill leaves on disk depends on the machine's speed: its counts are not printed
+                counts = "" if kill_after else " %3d solves kept; resumed: %s from disk, %s solved;" % (kept, said[0],
+                                                                                                  said[1])
+                print("%-21s %-48s exit %4d;%s %s" % (flow, label, code, counts,
+                                                      "EQUAL to the uninterrupted run" if same else "DIFFERS"),
+                      flush=True)
     print("passed %d of %d" % (passed, total))
 
 

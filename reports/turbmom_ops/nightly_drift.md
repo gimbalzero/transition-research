@@ -413,10 +413,19 @@ yet compared in full with a log from GitHub's own runner; it contains the 10 lin
 Newton solve from start x1 on 200 intervals fails on AVX-512 (after 16 s, not the 900 s limit) and converges on AVX2; the
 state is within the limit (the row's largest is 2.4e-10).
 
-### B1D free-shear offrow: SuperLU aborts on a runner and not on the container (2026-12-23; repair proposed, not ruled on)
+### B1D SSG/LRR-omega coarse-grid and failed solves (class references, coordinator approval, 2026-12-23)
+`turbmom_b1d_ssglrr_{cpqs_starts,graded,residual,walls_near_zero,node_residual}.x86v3-haswell.log` are the outputs of full replays on the emulated AVX2
+class (Intel Xeon, OpenBLAS Haswell), not yet compared with logs from GitHub's own runner. What differs is **whether a
+solve converges**, and on coarse grids which state it reaches: from the same start and grid a solve converges on one class
+and not the other (`cpqs_starts` 5 of 39 lines; `graded` 8 of 73, among them a converged coarse-grid state at Re_tau 351.7
+on AVX2 where AVX-512 converges to 406.6; `residual` 6 of 37, one of them a status). Where both classes converge from the
+same start to the common solution they agree. No benchmark row's claim rests on these off-row logs, but they show that
+this model's solve status on a grid can depend on the processor; the row records were made on AVX-512. In `walls_near_zero` (near-zero stress on one wall) the tenfold start converges on 200 and 400 cells to another state than on AVX-512 (Re_tau of the near-zero wall 55 against 16.7) and returns to the common one from 800 cells; its 200 and 400 values differ by more than the pair limit. `node_residual`: on AVX2 one converged (not accepted) solve of the pipe stand-in, tenfold start on 100 cells, is a false coarse-grid state (lambda 0.00926 against 0.02082). Its node residual of 3.7e-1 is in symmetry-zero components and does not show the fault (1.4e-6 in the other equations). AVX-512 has false coarse states too, with residuals at round-off (annulus stand-in, 100 cells). The replay comparison ignores differences below 0.1, so agreement of these logs is not evidence that residuals agree.
+
+### B1D free-shear offrow: SuperLU aborts on a runner and not on the container (2026-12-23; guard ruled go with conditions)
 `turbmom_b1d_solver_free_offrow.py` exits 1 on Xeon 6975P-C (run 51263130921) and EPYC 9V45 (run 51265402635), both class
 `x86v4-skylakex`: "failed to factorize matrix". Not a rounding difference in a printed number: a matrix with a column that
-has no pivot puts SuperLU into memory-dependent behaviour. Cause, evidence and the proposed guard:
+has no pivot puts SuperLU into memory-dependent behaviour. Cause, evidence and the guard:
 `b1d/splu_breakdown.md`. A class log cannot help, and a rerun is not a repair.
 
 ### B1D curved channels, SST on grids of 800 and finer (class reference from the runner, coordinator approval, 2026-12-23)

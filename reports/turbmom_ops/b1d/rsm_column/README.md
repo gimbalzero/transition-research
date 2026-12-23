@@ -5,6 +5,8 @@ the sealed records and no pass depends on a pending replay or on a part that fai
 `notes.md` and `answers.json` are as published at 12fffdab and are not edited; the corrections are below. **Quote the
 counts from this page.**
 
+> **Converged is not the same as right on a coarse grid.** Off the rows this solver converges, on both processor classes, to false states on coarse grids (seen on 100 to 400 cells), some with a node residual at round-off. A small residual therefore does not show that a value is right, and a large one in a component that symmetry makes zero does not show that it is wrong. The published values rest on the grid pair, the two starts and the finer grids to 3200 cells: for all 15 passes the starts agree and no finer grid moves the value. A false state shared by both starts on every grid to 3200 is not excluded. The records were made on AVX-512 processors; whether each row has the same status on AVX2 has not been tested.
+
 ## May be said (the judge's words)
 
 - "SSG/LRR-omega passes 15 of the 110 wall rows compared here (11 under the first edition's limits). On the same rows
@@ -74,6 +76,7 @@ counts from this page.**
 7. **If a pending replay differs**, its row goes to the judge as "pending the judge" and family and total counts are
    withdrawn until it is ruled; the 15 passes are not touched. Pending at publication: the rows of run 1 parts 027, 028,
    032, 033 and per-wall parts 016, 017, all unconverged. Only Ro 2.1 has a converged solve whose nodes a replay can test.
+   Since: the replay of per-wall 017 is in (identical, no converged solve).
 
 Also stale in the published files: the scorer's "69 of the 108" and "25 centres" stand in the tables (the note above them
 corrects the count); "Results may be called converged 1-D scores" stands although seven rows are unconverged; and
