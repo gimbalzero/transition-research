@@ -122,7 +122,7 @@ These keep the results believable. They bind every session, and speed is never a
   The Agent tool takes only family names, which can lag; work that must run on the current Sonnet then goes to a session.
 - Agents (`.claude/agents/`): `turbmom-judge`, `turbmom-referee`, `turbmom-discriminator` (designs the test that
   separates rival explanations), `turbmom-prior-art` (what is published; novelty rating), `turbmom-inventor` (one named
-  blocker), `turbmom-scout` (anomalies, single charters), `turbmom-seeder`, `turbmom-grower`, `turbmom-librarian`, `turbmom-examiner` (idea rounds), `turbmom-verifier` (independent replay). When to call each:
+  blocker), `turbmom-scout` (anomalies, single charters), `turbmom-seeder`, `turbmom-grower`, `turbmom-librarian`, `turbmom-examiner` (idea rounds), `turbmom-verifier` (independent replay), `turbmom-second-coder` (independent second code), `turbmom-source-finder` (published data), `turbmom-toolsmith` (skills: harvests and tries them). When to call each:
   `orchestration.md`.
 
 | Skill | Use when |
@@ -136,6 +136,17 @@ These keep the results believable. They bind every session, and speed is never a
 | `turbmom-get-papers` | Obtaining or filing PDFs |
 | `turbmom-env-setup` | Fresh container, failed imports, slow tests |
 | `turbmom-troubleshooting` | Something failed; known errors and fixes |
+| `turbmom-ship` | Every commit and push to your own branch |
+| `turbmom-merge-branch` | Taking in a colleague's branch, and anything that goes to main |
+| `turbmom-call-judge` | You brief a judge or referee and store the report |
+| `turbmom-scored-run` | A judge has cleared rows for scoring (coordinator) |
+| `turbmom-ci-triage` | CI is red, or before you merge or push over a running one |
+| `turbmom-brief-colleague` | Before you start a session or brief a subagent |
+| `turbmom-second-code` | A new solver, a wrong-looking number, or a number that will steer work |
+| `turbmom-make-skill` | You solved something that will come back, or did it by hand twice |
+
+**Skills grow with the work** (owner, 2026-12-23). Whatever took more than one try to solve, or is done by hand a second time, becomes a skill, a definition or a check, and is tried by
+someone who didn't write it before it is kept ([skill_log.md](reports/turbmom_ops/skill_log.md)). Look in this table before you write out steps or a role in a prompt.
 
 Skills have one copy in `.claude/skills/` (`.agents/skills/` holds symlinks). `.codex/agents/*.toml` is generated from
 `.claude/agents/`. After editing either, run `python tools/sync_agents.py` and `python tools/check_agent_setup.py`.

@@ -49,3 +49,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Edith** | wording of the rule on test versions | judge | neutral | done: frozen with limits, second reading |
 | **Harriet** | annulus error limits, from the sources | judge | neutral | done: limits stand |
 | **Miriam** | version 1's friction error split by height | judge | neutral | done: upheld in part |
+| **Greta** | tries the skills for pushing and merging | release engineering | does exactly what is written and notices where it stops being true | trying |
+| **Pavel** | tries the skills for red CI and for storing a judge's report | test infrastructure | wants to see the line that proves it | trying |
+| **Yusuf** | tries the second-code skill | numerical analysis | trusts a derivation over a page | trying |
+| **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | trying |
