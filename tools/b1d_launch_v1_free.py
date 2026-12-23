@@ -2,14 +2,15 @@
 """Version 1's one scored run on the FREE-SHEAR rows (reports/turbmom_ops/b1d/launch_v1_free.md).
 
     python tools/b1d_launch_v1_free.py list
-    python tools/b1d_launch_v1_free.py start --out DIR --after ANSWERS... --run-rows [--jobs 4] [--repeat-of ID --reason TEXT]
+    python tools/b1d_launch_v1_free.py start --out DIR --after ANSWERS... --audit REPORT --run-rows [--jobs 4] [--repeat-of ID --reason TEXT]
     python tools/b1d_launch_v1_free.py check --out DIR --run-rows
     python tools/b1d_launch_v1_free.py compare --out DIR --run-rows        # second code only, on the sealed records
     python tools/b1d_launch_v1_free.py join DIR --others ANSWERS... -o OUTDIR
 
 The runner, adapter, publisher and scorer are frozen and are imported, never edited.  `list` and `start` take the free
-parts of the runner's version 1 list and nothing else.  `start` refuses until S-A, k-omega and SST answers for the five
-scored rows are given, and unless the solver files are those of run 3.  `check` solves each accepted state again (same
+parts of the runner's version 1 list and nothing else.  `start` and `shard` refuse until committed S-A, k-omega and SST
+verdicts on the five scored rows and the judge's audit of that run are given, and unless the solver files are those of
+run 3.  `check` solves each accepted state again (same
 machine, under the same permission), requires the recorded number bit for bit, evaluates the equations on it without
 any clipping and runs the second code; it prints residuals and differences, never a value.  `join` appends the free
 answers to run 3's published wall answers, which stay byte for byte, and writes the page.
@@ -22,6 +23,7 @@ import math
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -29,6 +31,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "src"), str(ROOT / "validation")]
 import b1d_adapter as A  # noqa: E402  (frozen; imported, never edited)
+import b1d_launch3 as L3  # noqa: E402  (launch 3's verdicts by either edition; imported, never edited)
 import b1d_run_rows as R  # noqa: E402  (frozen; imported, never edited)
 import b1d_score as S  # noqa: E402  (frozen; imported, never edited)
 from turbmom import b1d_v1 as V  # noqa: E402  (frozen; imported, never edited)
@@ -74,23 +77,48 @@ def same_as_run3():
             raise SystemExit(f"refused: {rel} is not the file run 3 solved with")
 
 
-def published_first(paths, rows):
-    """refuse unless every scored free-shear row has an answer of S-A, k-omega and SST.  Only row ids and columns are
-    read."""
-    have = set()
-    for path in paths or ():
-        have |= {(a["row_id"], a["column"]) for a in json.loads(Path(path).read_text(encoding="utf-8"))["answers"]}
+def committed_file(path):
+    """the path, if it is a file of the repository exactly as HEAD has it; else refused."""
+    path = Path(path).resolve()
+    if not (path.is_relative_to(ROOT) and path.is_file()
+            and A.at_commit(ROOT, "HEAD", path.relative_to(ROOT).as_posix()) == A.sha256_of(path)):
+        raise SystemExit(f"refused: {path.name} is not a committed file of the repository")
+    return path
+
+
+def standard_verdicts(docs, rows):
+    """{column: {row_id: status}} of the standard models over several published answers documents; "not run" is no
+    verdict."""
+    out = {}
+    for doc in docs:
+        for column, got in verdicts(doc, rows)[1].items():
+            for rid, status in got.items():
+                if status != "not run":
+                    out.setdefault(column, {})[rid] = status
+    return out
+
+
+def published_first(paths, audit, rows):
+    """SPEC section 9: after the standard models are in and judged.  `paths`: committed answers files that hold a verdict
+    of S-A, k-omega and SST on every scored free-shear row; `audit`: the committed report of the judge's audit of that
+    run.  Nothing of them is printed."""
+    if not paths or not audit:
+        raise SystemExit("refused: version 1 is run after the standard models are in and judged: give --after and --audit")
+    judged = committed_file(audit)
+    if judged.parent != ROOT / "reports" / "turbmom_ops" / "judge":
+        raise SystemExit("refused: --audit is not a report of the judge")
+    have = standard_verdicts([json.loads(committed_file(p).read_text(encoding="utf-8")) for p in paths], rows)
     lacks = [f"{r} [{c}]" for r, row in rows.items() if row["family"] == "F7" and row["scored"] for c in OTHERS
-             if (r, c) not in have]
+             if r not in have.get(c, {})]
     if lacks:
-        raise SystemExit(f"refused: version 1 is run after the standard models; {len(lacks)} answers are not given, "
+        raise SystemExit(f"refused: version 1 is run after the standard models; {len(lacks)} verdicts are not given, "
                          f"first {lacks[0]}")
 
 
-def start(out, jobs, after, repeat_of=None, reason=None):
+def start(out, jobs, after, audit, repeat_of=None, reason=None):
     parts, ids, rows = listing()
     same_as_run3()
-    published_first(after, rows)
+    published_first(after, audit, rows)
     args = runner_args(out, jobs, None, repeat_of, reason)
     for model, solver, index in parts:                            # nothing is launched that would be refused
         R.require_permission(args, [model], R.part_rows(args, solver, model, index, rows), rows)
@@ -101,7 +129,8 @@ def start(out, jobs, after, repeat_of=None, reason=None):
         name, log = R.shard_log(args, Path(args.out), k)
         cmd = [str(ROOT / "tools" / "run_resumable.sh"), str(name), str(log),
                str(Path(args.out) / "records" / "*.json"), "--", sys.executable, str(Path(__file__).resolve()), "shard",
-               "--shard", f"{k}/{jobs}", "--out", args.out, "--run-rows"] + R.repeat_args(args)
+               "--shard", f"{k}/{jobs}", "--out", args.out, "--run-rows", "--audit", str(Path(audit).resolve()),
+               "--after", *[str(Path(p).resolve()) for p in after]] + R.repeat_args(args)
         subprocess.run(cmd, cwd=ROOT, check=True)
 
 
@@ -414,7 +443,20 @@ def sign_line(report):
             if good else f"A SIGN TEST FAILS on a checked state ({text}).")
 
 
-def page(doc, others, rows, report, not_run, records):
+def first_edition(text, rows, not_run):
+    """SPEC section 13: the count by the first edition's limits, beside the second's.  Over the wall rows alone when a
+    scored free-shear row is not run."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "answers.json"
+        path.write_text(text, encoding="utf-8")
+        (_, got), = L3.verdicts(path, True).items()
+    wall_only = any(rows[r]["scored"] for r in not_run)
+    got = {r: s for r, s in got.items() if s != "reported" and not (wall_only and r.startswith("free_shear."))
+           and rows.get(r, {}).get("flow") not in A.V1_HELD_BACK}
+    return f"{sum(s == 'pass' for s in got.values())} of {len(got)}" + (" wall rows" if wall_only else "")
+
+
+def page(doc, others, rows, report, not_run, records, first=None):
     beside = json.loads((B1D / "v1_beside_score.json").read_text(encoding="utf-8"))
     fitted = {r for ids in beside["calibration_rows"].values() for r in ids}
     result, mine = verdicts(doc, rows)
@@ -423,13 +465,13 @@ def page(doc, others, rows, report, not_run, records):
     counted = {r for r, row in rows.items() if row["scored"] and row["flow"] not in A.V1_HELD_BACK}
     good = {r for r in counted if mine.get(r) == "pass"}
     free = {r for r in counted if rows[r]["family"] == "F7"}
-    theirs = {}
-    for other in others:
-        for column, got in verdicts(other, rows)[1].items():
-            for rid, status in got.items():
-                if status != "not run":
-                    theirs.setdefault(column, {})[rid] = status
+    theirs = standard_verdicts(others, rows)
     n = lambda which: f"{len(good & which)} of {len(which)}"
+    wanted = counted if not any(rows[r]["scored"] for r in not_run) else counted - free
+    lacks = [f"{r} [{c}]" for c in OTHERS for r in sorted(wanted) if r not in theirs.get(c, {})]
+    if lacks:
+        raise A.AdapterError(f"{len(lacks)} verdicts of the standard models are missing on the rows compared, first "
+                             f"{lacks[0]}: give --others")
     wall = "Wall rows are run 3's published answers, unchanged; the free-shear rows are one later run with the same " \
            "solver files."
     if complete:
@@ -452,12 +494,12 @@ def page(doc, others, rows, report, not_run, records):
     if complete:
         lines += [f"| Wall rows (run 3) | {n(counted - free)} |", f"| Free-shear rows | {n(free)} |"]
     for column in OTHERS:
-        got = theirs.get(column, {})
-        missing = len(compared - set(got))
-        lines.append(f"| {column}, on the same rows | {sum(got.get(r) == 'pass' for r in compared)} of {len(compared)}"
-                     + (f" ({missing} rows without a published verdict)" if missing else "") + " |")
-    some = {r for r in compared if any(theirs.get(c, {}).get(r) != "pass" for c in OTHERS)}
-    every = {r for r in compared if all(theirs.get(c, {}).get(r) != "pass" for c in OTHERS)}
+        got = theirs[column]
+        lines.append(f"| {column}, on the same rows | {sum(got[r] == 'pass' for r in compared)} of {len(compared)} |")
+    some = {r for r in compared if any(theirs[c][r] != "pass" for c in OTHERS)}
+    every = {r for r in compared if all(theirs[c][r] != "pass" for c in OTHERS)}
+    if first is not None:
+        lines.append(f"| First edition of the limits, same answers | {first} |")
     lines += [f"| Rows that at least one standard model misses | {n(some)} |",
               f"| Rows that all three standard models miss | {n(every)} |", "",
               "Free-shear scored rows: " + "; ".join(f"{r.split('.')[-1]} {mine.get(r, 'not run')}" for r in sorted(free))
@@ -502,6 +544,11 @@ def page(doc, others, rows, report, not_run, records):
 
 
 def join(run_dir, others_paths, out):
+    out = Path(out)
+    if out.resolve() == RUN3.resolve():
+        raise A.AdapterError("run 3's files are never edited")
+    if (out / "answers.json").exists() or (out / "page.md").exists():
+        raise A.AdapterError(f"{out} holds an earlier output, which is kept: name a new directory")
     rows = S.load_rows()
     free_rows = {r: row for r, row in rows.items() if row["family"] == "F7"}
     wall_path = RUN3 / "answers.json"
@@ -523,10 +570,7 @@ def join(run_dir, others_paths, out):
     free_doc["answers"] = [a for a in free_doc["answers"] if a["row_id"] not in not_run]
     doc, text = joined(wall_text, free_doc)
     others = [json.loads(Path(p).read_text(encoding="utf-8")) for p in others_paths]
-    out = Path(out)
-    if out.resolve() == RUN3.resolve():
-        raise A.AdapterError("run 3's files are never edited")
-    written = page(doc, others, rows, report, not_run, records)
+    written = page(doc, others, rows, report, not_run, records, first_edition(text, rows, not_run))
     out.mkdir(parents=True, exist_ok=True)
     (out / "answers.json").write_text(text, encoding="utf-8")
     (out / "page.md").write_text(written, encoding="utf-8")
@@ -539,7 +583,8 @@ def main(argv=None):
     ap.add_argument("--out", "-o")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--shard")
-    ap.add_argument("--after", nargs="+", help="start: published answers with S-A, k-omega and SST on the free rows")
+    ap.add_argument("--after", nargs="+", help="start, shard: committed answers of S-A, k-omega, SST on the free rows")
+    ap.add_argument("--audit", help="start, shard: the committed report of the judge's audit of that run")
     ap.add_argument("--others", nargs="+", default=[], help="join: every published answers document of S-A, k-omega, SST")
     ap.add_argument("--run-rows", action="store_true")
     ap.add_argument("--repeat-of")
@@ -562,12 +607,14 @@ def main(argv=None):
     if not a.run_rows or not a.out:
         raise SystemExit("this command solves benchmark rows: give --out and --run-rows")
     if a.command == "start":
-        start(a.out, a.jobs, a.after, a.repeat_of, a.reason)
+        start(a.out, a.jobs, a.after, a.audit, a.repeat_of, a.reason)
         return 0
     if a.command == "check":
         return check(a.out)
     if a.command == "compare":
         return compare(a.out)
+    same_as_run3()                                                # `shard` refuses what `start` refuses
+    published_first(a.after, a.audit, S.load_rows())
     R.all_parts = free_parts                                      # the one change: no wall row is in the list
     k, n = a.shard.split("/")
     return R.run_shard(runner_args(a.out, int(n), a.shard, a.repeat_of, a.reason))

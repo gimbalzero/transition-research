@@ -37,23 +37,46 @@ def test_the_solver_files_are_those_of_run_3(monkeypatch):
         L.same_as_run3()
 
 
-def answers(path, columns, rids, status="pass"):
-    path.write_text(json.dumps(dict(answers=[dict(row_id=r, column=c, status=status) for c in columns for r in rids])))
-    return path
+def fake_verdicts(columns, rids, status="pass"):
+    return {c: {r: status for r in rids} for c in columns}
 
 
-def test_start_waits_for_all_three_standard_models(tmp_path):
+def test_start_and_shard_wait_for_three_judged_models(monkeypatch, tmp_path):
     scored = [r for r in FREE if ROWS[r]["scored"]]
-    two = answers(tmp_path / "two.json", L.OTHERS[:2], scored)
-    third = answers(tmp_path / "third.json", L.OTHERS[2:], scored)
-    with pytest.raises(SystemExit, match="after the standard models"):
-        L.published_first([two], ROWS)
-    with pytest.raises(SystemExit, match="after the standard models"):
-        L.published_first(None, ROWS)
-    L.published_first([two, third], ROWS)
-    with pytest.raises(SystemExit, match="--run-rows"):
-        L.main(["start", "--out", str(tmp_path / "run")])
+    audit = ROOT / "reports/turbmom_ops/judge/b1d_run3_audit.md"
+    doc = ROOT / "reports/turbmom_ops/b1d/run1/answers.json"          # a committed file; its content is stood in for
+    have = {}
+    monkeypatch.setattr(L, "standard_verdicts", lambda docs, rows: have)
+    have.update(fake_verdicts(L.OTHERS[:2], scored))
+    with pytest.raises(SystemExit, match="5 verdicts are not given"):
+        L.published_first([doc], audit, ROWS)
+    have.update(fake_verdicts(L.OTHERS, scored))
+    L.published_first([doc], audit, ROWS)
+    for paths, report in ((None, audit), ([doc], None)):
+        with pytest.raises(SystemExit, match="in and judged"):
+            L.published_first(paths, report, ROWS)
+    with pytest.raises(SystemExit, match="not a report of the judge"):
+        L.published_first([doc], doc, ROWS)
+    loose = tmp_path / "loose.json"
+    loose.write_text(doc.read_text())
+    with pytest.raises(SystemExit, match="not a committed file"):
+        L.published_first([loose], audit, ROWS)
+    with pytest.raises(SystemExit, match="not a committed file"):
+        L.published_first([doc], tmp_path / "no_audit.md", ROWS)
+    for command in (["start"], ["shard", "--shard", "1/4"]):
+        with pytest.raises(SystemExit, match="in and judged"):
+            L.main([*command, "--out", str(tmp_path / "run"), "--run-rows"])
+        with pytest.raises(SystemExit, match="--run-rows"):
+            L.main([*command, "--out", str(tmp_path / "run")])
     assert not (tmp_path / "run").exists()
+
+
+def test_not_run_is_no_verdict():
+    """the published wall answers: rows they do not hold read "not run" and give no verdict."""
+    doc = json.loads((ROOT / "reports/turbmom_ops/b1d/run1/answers.json").read_text())
+    got = L.standard_verdicts([doc], ROWS)
+    assert set(got) == set(L.OTHERS[:2])
+    assert not any(r.startswith("free_shear.") for v in got.values() for r in v)
 
 
 def run_dir(tmp_path, diff=1e-5, failed=(), extra=None):
@@ -77,11 +100,25 @@ def run_dir(tmp_path, diff=1e-5, failed=(), extra=None):
     return run
 
 
+@pytest.fixture
+def free_verdicts(monkeypatch):
+    """the standard models' free-shear verdicts, invented (every row a fail), beside the real published wall ones."""
+    real = L.standard_verdicts
+
+    def with_free(docs, rows):
+        out = real(docs, rows)
+        for column in out:
+            out[column].update({r: "fail" for r in FREE if rows[r]["scored"]})
+        return out
+
+    monkeypatch.setattr(L, "standard_verdicts", with_free)
+
+
 def others_docs():
     return [str(ROOT / "reports/turbmom_ops/b1d" / run / "answers.json") for run in ("run1", "run2")]
 
 
-def test_the_join_keeps_the_wall_answers_byte_for_byte(tmp_path):
+def test_the_join_keeps_the_wall_answers_byte_for_byte(tmp_path, free_verdicts):
     run = run_dir(tmp_path)
     out = tmp_path / "joined"
     before = hashlib.sha256((L.RUN3 / "answers.json").read_bytes()).hexdigest()
@@ -102,6 +139,21 @@ def test_the_join_keeps_the_wall_answers_byte_for_byte(tmp_path):
     assert calibration.endswith("of 50 |") and others.endswith("of 65 |")
     assert "no evidence for the rule" in page and "upper branch" in page and "uniqueness" in page
     assert "principle-c1 (version 1)" in page and "Free shear" in page
+    first = [x for x in page.splitlines() if x.startswith("| First edition of the limits")][0]
+    assert first.endswith("of 117 |")
+    assert "without a published verdict" not in page and "all rows run" in page
+    again = hashlib.sha256((out / "page.md").read_bytes()).hexdigest()
+    assert L.main(["join", str(run), "--others", *others_docs(), "-o", str(out)]) == 2
+    assert hashlib.sha256((out / "page.md").read_bytes()).hexdigest() == again
+
+
+@pytest.mark.parametrize("others", [[], ["run1"], ["run2"], ["run1", "run2"]])
+def test_the_join_needs_all_three_models_on_every_row_compared(tmp_path, capsys, others):
+    run = run_dir(tmp_path)                            # run1 + run2 hold no free-shear verdict at all
+    paths = [str(ROOT / "reports/turbmom_ops/b1d" / x / "answers.json") for x in others]
+    assert L.main(["join", str(run), *(["--others", *paths] if paths else []), "-o", str(tmp_path / "j")]) == 2
+    assert "verdicts of the standard models are missing" in capsys.readouterr().err
+    assert not (tmp_path / "j").exists()
 
 
 def spoil(run, rid, **second):
@@ -137,7 +189,7 @@ def check_incomplete(tmp_path, run, rid):
 
 
 @pytest.mark.parametrize("rid", FREE)
-def test_a_nan_from_the_second_code_takes_the_whole_flow_out(tmp_path, rid):
+def test_a_nan_from_the_second_code_takes_the_whole_flow_out(tmp_path, free_verdicts, rid):
     run = run_dir(tmp_path)
     spoil(run, rid, rel_difference=float("nan"), failed=None)
     check_incomplete(tmp_path, run, rid)
@@ -145,14 +197,14 @@ def test_a_nan_from_the_second_code_takes_the_whole_flow_out(tmp_path, rid):
 
 @pytest.mark.parametrize("second", [dict(rel_difference=2e-3, failed=None),
                                     dict(rel_difference=None, failed="RuntimeError"), dict(), ])
-def test_a_jet_the_second_code_does_not_confirm_is_not_run(tmp_path, second):
+def test_a_jet_the_second_code_does_not_confirm_is_not_run(tmp_path, free_verdicts, second):
     rid = "free_shear.S.plane_jet"
     run = run_dir(tmp_path)
     spoil(run, rid, **second)
     check_incomplete(tmp_path, run, rid)
 
 
-def test_one_mixing_row_takes_the_other_two_with_it(tmp_path):
+def test_one_mixing_row_takes_the_other_two_with_it(tmp_path, free_verdicts):
     rid = "free_shear.S.mixing_r09"                              # a reported row is enough
     run = run_dir(tmp_path)
     spoil(run, rid, rel_difference=float("inf"), failed=None)
@@ -270,12 +322,14 @@ def test_start_launches_only_the_free_launcher(monkeypatch, tmp_path):
     monkeypatch.setattr(L.R, "all_parts", L.ALL_PARTS)           # put back after `start` changes it
     monkeypatch.setattr(L.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
     monkeypatch.setattr(L, "same_as_run3", lambda: None)
-    docs = answers(tmp_path / "a.json", L.OTHERS, [r for r in FREE if ROWS[r]["scored"]])
-    assert L.main(["start", "--out", str(tmp_path / "run"), "--after", str(docs), "--run-rows"]) == 0
+    seen = []
+    monkeypatch.setattr(L, "published_first", lambda paths, audit, rows: seen.append((paths, audit)))
+    assert L.main(["start", "--out", str(tmp_path / "run"), "--after", "a.json", "--audit", "r.md", "--run-rows"]) == 0
     assert len(calls) == 4
     for k, cmd in enumerate(calls, 1):
         rest = cmd[cmd.index("--") + 1:]
         assert rest[1].endswith("b1d_launch_v1_free.py") and rest[2:5] == ["shard", "--shard", f"{k}/4"]
+        assert "--after" in rest and "--audit" in rest
 
 
 @pytest.mark.parametrize("name", ["plane_jet_src", "round_jet_src", "plane_wake_src", "round_wake_src"])
