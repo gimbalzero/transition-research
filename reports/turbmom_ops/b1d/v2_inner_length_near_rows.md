@@ -13,8 +13,8 @@ across flow names that are the same equations to this model. The plane channel i
 
 - **The one way to meet a row by accident:** in B1 and B3 the bulk velocity is an outcome. The open-channel row is met only if U_b⁺ reaches 27.97 to 29.11, almost 4 above the simulation. The planned changes should move it by far less;
   that is an expectation, not a result.
-- **Guard for the runner:** after every solve, the search points and coarse grids included, it writes the input and the resulting Reynolds number, compares both with all rows of the
-  same equations, and stops if one is within 2%. The case also goes through `check_not_a_row` before it is solved, once under each flow name.
+- **Guard for the runner:** [tools/b1d_row_guard.py](../../../tools/b1d_row_guard.py), shared by all screens. It compares every solve, search points and coarse grids included, before it starts and again with
+  the Reynolds number that came out, against all rows of the same equations, and stops within 2%. Its table `TWINS` lists which flows count as the same.
 - `check_not_a_row` alone isn't enough: it looks at one flow name and at inputs only, so it misses a channel that is an open-channel row.
 - Rows with other equations have a finite rotation, curvature, roughness, pressure gradient or Mach number (all inputs checked), so none is the same problem. The closest in kind is the
   transitional rough-wall row at Re_τ 4776 with k_s⁺ of about 8, nearly smooth: −8% in Re_τ from 5186, outside the 2%.
