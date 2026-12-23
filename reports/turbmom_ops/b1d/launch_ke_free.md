@@ -29,10 +29,17 @@ same document and page, byte for byte, on invented records.
   (`tools/b1d_ke_join.py`; tested on invented answers only), jets and wake marked single-code, the calibration "unknown"
   beside the scorer's F7 heading. The published reference documents are not edited.
 
-## Comparison of the second code (rules fixed before it is run)
+## Comparison of the second code (rules and scope fixed before it is run)
 
-Jets, wake and the mixing rows are single-code as far as SPEC section 8 asks for the published model on the row. The
-step that can change this, run once after the judge's gate and before anything is opened:
+**Scope: the plane jet, the round jet and the plane wake.** SPEC section 8 asks for an agreeing second code per flow and
+model. The mixing layer has one already, under published constants on r = 0.3 (7.5e-5 to 8e-5); the jets and the wake
+have none and are marked single-code. Stated openly: the new second code does not settle at r = 0 on the altered model;
+at r = 0.6 it agrees there to 5e-5; **neither mixing row is compared under published constants.** Whether leaving them
+out is acceptable is for the judge. Section 8 also words the second code as run "at parameters that are not rows": the
+jets and the wake have no such parameters, so the step below runs on the rows themselves, sealed; whether that counts is
+also for the judge.
+
+The step, run once after the judge's gate and before anything is opened:
 
     python tools/b1d_ke_second_compare.py --records RUN/ke_records --ledger RUN/ke_runs.jsonl --out SEALED --run-rows
 
@@ -46,7 +53,7 @@ file with the second code's values; no value of either code reaches the screen o
 | Agrees | both finite, settled, and at most 0.1 % apart. A missing value or NaN never agrees |
 | Does not agree, not settled, or the second code fails | that flow reads "not run: not verified", with no family score, until a cause is found off the rows; the first code is not run again and the record stays sealed |
 | First code's row has no accepted value | not compared; the row keeps its status |
-| `mixing_r0` | **not compared**: the second code does not solve this layer off the rows (below). It goes with its flow: the mixing layer is decided by r = 0.6, beside the earlier agreement on r = 0.3 |
+| Mixing r = 0 and 0.6 | not compared (scope above); their answers stay as they are |
 | Repeats | one comparison per row: a row with a verdict is never solved again. A process killed before its verdict is written may be started again |
 
 `tools/b1d_ke_join.py --comparison SEALED/compare.json` applies this: an agreeing flow loses "single-code" and carries
