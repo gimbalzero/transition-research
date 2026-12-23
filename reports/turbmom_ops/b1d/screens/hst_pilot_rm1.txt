@@ -1,0 +1,47 @@
+Pilot at R = -1, as printed by tools/hst_dns_run.py (three segments, code d02bb8d0). Records and checkpoints stay sealed.
+--- segment 1
+commit d02bb8d0; cmd: python tools/hst_dns_run.py --ckpt runs/rm1.ckpt.npz --grid 160 112 56 --box 3 2 1 --re-z 1000 --R -1 --seed 2 --k-peak 12 --energy 0.05 --discard 100 --t-end 400 --save-minutes 10 --workers 2 --wall-minutes 28; env: OMP_NUM_THREADS=1 
+S t 32.72 step 1964 samples 127 saved
+S t 69.79 step 4096 samples 270 saved
+paused: S t 102.79, step 5656; run the same command again
+DONE exit 0
+--- segment 2
+resumed from runs/rm1.ckpt.npz at S t = 102.795, step 5656
+S t 183.70 step 7307 samples 705 saved
+S t 270.35 step 9040 samples 1052 saved
+paused: S t 339.50, step 10423; run the same command again
+DONE exit 0
+--- segment 3
+resumed from runs/rm1.ckpt.npz at S t = 339.500, step 10423
+cost: 29.1 steps per shear time (whole run), 0.365 s per step (samples included)
+samples used 1185, S t 100.1 to 399.8
+  k              fluctuation (std) 7.63e-04; decorrelation S t 42.7
+  eps            fluctuation (std) 1.03e-04; decorrelation S t 29.2
+  b_11           fluctuation (std) 6.98e-03; decorrelation S t 26.8
+  Pi_rapid_11/Sk fluctuation (std) 2.83e-03; decorrelation S t 0.5
+  Pi_slow_11/Sk  fluctuation (std) 3.01e-03; decorrelation S t 27.6
+  eps_11/Sk      fluctuation (std) 2.82e-03; decorrelation S t 24.8
+  b_22           fluctuation (std) 1.41e-01; decorrelation S t 49.8
+  Pi_rapid_22/Sk fluctuation (std) 2.43e-02; decorrelation S t 37.0
+  Pi_slow_22/Sk  fluctuation (std) 1.67e-02; decorrelation S t 12.2
+  eps_22/Sk      fluctuation (std) 3.81e-02; decorrelation S t 48.2
+  b_33           fluctuation (std) 1.47e-01; decorrelation S t 49.0
+  Pi_rapid_33/Sk fluctuation (std) 2.58e-02; decorrelation S t 36.8
+  Pi_slow_33/Sk  fluctuation (std) 1.65e-02; decorrelation S t 10.8
+  eps_33/Sk      fluctuation (std) 2.72e-02; decorrelation S t 42.1
+  b_12           fluctuation (std) 1.49e-02; decorrelation S t 33.0
+  Pi_rapid_12/Sk fluctuation (std) 1.33e-02; decorrelation S t 25.4
+  Pi_slow_12/Sk  fluctuation (std) 3.68e-03; decorrelation S t 7.7
+  eps_12/Sk      fluctuation (std) 5.08e-03; decorrelation S t 32.6
+  Pi_rapid_11-22/Sk fluctuation (std) 2.29e-02; decorrelation S t 36.4
+  budget residual, largest over samples: 2.2e-15 of production or dissipation
+  remeshing loss rate over S k (limit 0.002), 11 22 33 12 13 23: 2.3e-12 3.0e-13 3.6e-12 1.3e-13 9.7e-13 -4.5e-13
+  modes without x and y dependence: share of k mean 0.020 (largest 0.294), share of -uv 0.195
+  k_max eta 8.08
+  drift test in ln k (plan, line 11): p = 0.00237  FAIL
+done: S t 400.000, 11633 steps, 1570 samples, 267 remeshes; means of b and of the pressure parts are in the sealed files and are not printed
+DONE exit 0
+--- sha256
+7472ac06ed1b21b0e3fa6757d0c8642908bce811f7d790f5a8d0048f1f0522e2  rm1.ckpt.npz
+f3837d5d936bfc7cdd5b15278f2e42f71196083ccab43565f80357ff60f32c92  rm1.ckpt.npz.means.sealed.json
+2eceaf8be681c3b6f06e150d3043c8d38b52f74b3695d444b0a239109f8d6a32  rm1.ckpt.npz.sealed.csv

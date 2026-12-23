@@ -1,12 +1,15 @@
 # The rapid pressure law: what it can depend on (points 1 and 2)
 
-**Status:** paper, 2026-12-23, for the coordinator before any form is derived. Not judged. No split data opened, ours or published. Numbers: `validation/turbmom_v2_rapid_law_state.py` / `.log` (linear theory and algebra only). Whether the coefficients change between rotation rates in a slow, balanced state is **untested** ([pilots](v2_hst_plan.md) ended before a reading).
+**Status: a paper study, not the start of version 2** ([fourth decision](version2_direction.md), judged). 2026-12-23. No split data opened, ours or published. Numbers: `validation/turbmom_v2_rapid_law_state.py`, `turbmom_v2_rapid_law_form1.py`, each with its log (linear theory and algebra only).
+- **Ledger 141:** the stress alone doesn't fix the rapid part, so **any form needs a declared closure assumption.**
+- **Untested in slow shear,** where T-ID's slow runs fit without trouble. **No broken assumption of a version is named.**
+- **Limits:** at most three forms, until 27 December, 12:00 UTC. *Every form tried is counted; so far: none finished, form 1 below.* No form is chosen because rotating data prefer it.
 
 ## Answer
 1. **The stress isn't enough, and neither is the stress plus one more tensor, nor plus two.** The exact rapid part needs a fourth-rank average over directions. Stress R, dimensionality D and stropholysis Q\* fix all of it *exactly and without any constant,* except **five numbers in plane flow** (nine in general). Those five are the closure.
 2. **Theory doesn't supply them.** With R, D and Q\* all given, the rapid part can still lie anywhere in a range 0.7 to 1.4 S k wide per number. Setting the five to zero, the only choice free of constants I have found, beats a stress-only model at small strain and is no better at large.
 3. **Coefficients that follow the state through the stress alone are therefore a fit, not a consequence.** Every published way of doing it brings constants set on linear theory or on shear data.
-4. **My advice: go on for one more step only (section 4), else use the stop rule.** My odds that it ends in a law fixed by theory plus allowed data: 7%.
+4. **One form is tried (section 4), then this stops or goes on by its rule.** My odds that it ends in a law fixed by theory plus allowed data: 7%.
 
 ## 1. What theory and symmetry say
 n is the direction of an eddy's wave vector, M_ijkl = < u_i u_j n_k n_l >. The rapid part is 2 B_mn (M_nimj + M_njmi), with B the mean gradient plus the Coriolis part. **Exact, for shear and rotation alike.**
@@ -47,18 +50,28 @@ n is the direction of an eddy's wave vector, M_ijkl = < u_i u_j n_k n_l >. The r
 - With R, D and Q\*, it is the structure-based model. Our own judged pages already say that writing it again is renaming.
 - Miller et al. show that the information is there. They don't show a formula, and their function is known only on states that linear theory makes.
 
-## 3. The proposed test on Brethouwer's runs: what I see wrong
-Useful as a **code check.** As a blind test of a law, four problems:
-1. **It isn't blind for me, and hardly needs our runs.** His rapid and slow parts are already published and digitised here. I have seen them at R = 0, and at the rotating rates only errors and ratios of the slow part. Our runs would add statistical errors and the dissipation tensor.
-2. **It mostly tests linear theory.** S k/ε is 12 to 18 there, so the rapid part is close to what linear theory gives from isotropy, and anyone can compute that beforehand. A law built on linear theory passes by construction; a stress-only one fails by ledger 141. **It says little about slow states.**
-3. **The runaway mode grows more than you allowed:** 40 times in velocity is about 1500 in energy by S t 8. The energy of all eddies grows 74 times, so the mode's *share* grows 20 times (12 at S t 6, 6 at S t 4). From a share well below 1% that is tolerable up to S t 6. It must be printed.
-4. **A state law must hold there too: agreed,** so a failure would count. A pass would not.
+## 3. Brethouwer's runs
+Withdrawn as a blind test; code check only. For that check: at R = -0.5 the uniform mode's *share* of the energy grows 6 times by S t 4 and 12 times by S t 6 (without viscosity, from an isotropic start). Waves uniform along the stream: see the log, part 5.
 
-## 4. The one step left, if you want it
-**Is there a rule that fixes the five numbers without a constant?** The only candidate I can name: of all sets of eddies with the given R and D (and Q\*), take the least special one, that is, the one of largest entropy against isotropic eddies. It is a closure *assumption,* but it has no constant, can't give an impossible state, and can be refuted in an hour against linear theory. I haven't tried it, nor searched whether it is published.
-- *Test, written first:* rms error against linear theory at the three rates, S t 1 to 8, below half that of the last column above in at least three quarters of the twelve states, and nowhere worse than SSG's linear part. If not: **stop.**
-- *Even if it passes,* D needs an equation with a nonlinear part. Allowed data for it: only flows where D is measured without opening a pressure split. I know of none held here. **So the stop rule probably fires one step later.**
+## 4. Form 1 of 3: the least special set of eddies
+**Assumption (a closure, declared):** of all sets of eddies with the given R, D and Q\*, the real one has the largest entropy relative to isotropic eddies. *An eddy* is a direction of the wave vector and a direction of the velocity at right angles to it, weighted by energy. No constant. It gives only possible states.
+- *Fork, settled before the run:* entropy of this distribution, not of the spectrum tensor as a random Gaussian field (its logarithm). The other choice would be another form.
+- **Name:** for the direction alone this is the published **Bingham closure** (Chaubal & Leal; liquid crystals and fibres). One search found no use of it for eddies with their velocity or for the rapid pressure. So: a *Bingham-type closure,* not a new principle.
+
+**Criterion, committed in 6a563a7a and unchanged:** rms error against linear theory below half that of "five = 0" (R, D, Q\*) in at least three quarters of the twelve states S t 1, 2, 4, 8 at R = 0, -0.5, -1, and nowhere worse than SSG's linear part. If not: stop.
+**Added before the run:** the same criterion for plane strain and an axisymmetric contraction, at times 1, 2, 4 (six states; needs five and none). *Both have to pass.*
+
+**The known forms by the same criterion (run first):**
+
+| | Below half of "five = 0": shear, of 12 / strain, of 6 | Worse than SSG: shear / strain | |
+|---|---|---|---|
+| LRR | 1 / 0 | 8 / 1 | fail |
+| SSG's linear part | 0 / 0 | - | fail |
+| "five = 0" | - | 2 / 0 (S t 8 at R = 0 and -1) | fail |
+
+So a pass would mean better than all three, at large strain too.
 
 ## 5. Seen, and not checked
-- **Seen:** rapid and slow parts of HOM25 and of Brethouwer at R = 0 (Tests 1 and 2); per-rate errors and slow-part ratios of his rotating runs; the channel table in the audit; published stationary stresses at R = 0; P1's results.
+- **Rotating data seen:** of Brethouwer's runs, k, the per-rate errors of an earlier screen of rapid terms, ratios of the slow part, three slow values at R = 0; P1's comparison at R = -1; the first estimates of T-ID's rotation test; the held rotating pipe's stress balances. **They choose no form here.**
+- **Other data seen:** rapid and slow parts of HOM25 and of Brethouwer at R = 0 (Tests 1 and 2); per-rate errors and slow-part ratios of his rotating runs; the channel table in the audit; published stationary stresses at R = 0; P1's results.
 - **Not read:** Girimaji 2000, Mishra & Girimaji 2017, Kassinos 1995 and 2001, Ristorcelli 1995 in the original. Miller et al.: the sections on data, M and its results.

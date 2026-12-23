@@ -1,6 +1,6 @@
 # Plan, revision 3: stationary uniform shear at R = 0 and R = -1, our own simulation
 
-**Status:** 2026-12-23. [Gate 1](../judge/v2_hst_plan_gate.md), [gate 2](../judge/v2_hst_plan_gate2.md), [gate 3](../judge/v2_hst_plan_gate3.md) (on 7003e27c): **pilots GO,** started 12:08 UTC; production by the fixed rule of section 8. Every rule here was pushed before a pilot printed a statistic. Rehearsal: `validation/turbmom_v2_hst_rehearsal.py` / `.log`, made-up numbers. Code: `hst_dns.md` on `claude/v2-hst-dns`.
+**Status:** 2026-12-23. [Gate 1](../judge/v2_hst_plan_gate.md), [gate 2](../judge/v2_hst_plan_gate2.md), [gate 3](../judge/v2_hst_plan_gate3.md) (on 7003e27c): [gate 4](../judge/v2_hst_plan_gate4.md). **Pilots started 12:08 UTC. R = -1 failed line 11 at 13:12: [not stationary](v2_hst_pilots.md), so no production there.** Every rule here was pushed before a pilot printed a statistic. Rehearsal: `validation/turbmom_v2_hst_rehearsal.py` / `.log`, made-up numbers. Code: `hst_dns.md` on `claude/v2-hst-dns`.
 **Signs.** S = 1; axes 1 stream, 2 gradient, 3 span; **Ω₃ = -R S/2.** Code input: `Omega` = 0 at R = 0, **`Omega` = +0.5 S at R = -1** (zero absolute vorticity). b_ij = u_i u_j/2k - δ_ij/3, p = P/(S k). The rapid part includes the Coriolis part; L = slow part minus the deviator of the dissipation.
 
 ## 1. What is run, and what was dropped
@@ -51,15 +51,15 @@ In a stationary state P = ε, and the budget of a model linear in b with constan
 Each is made with A1 and E and with A2 and E; **if they disagree it is open.** Reading 1 is committed before the split is opened.
 
 **Rules of the second gate, by its numbers:**
-1. **Mode.** If its share of k is above 10% at either rate, or the two differ by more than 5 points, the rapid and L readings are repeated without it; an answer that doesn't survive is open.
+1. **Mode (T1, T2 of the fourth check, pushed before either pilot printed its shares).** **The rapid and L readings are always repeated without it, whatever its share; an answer that doesn't survive is open.**
    *Recipe:* R'_ij = R_ij less the mode's stresses; k' and b' from R'. The rapid part stays as it is and is divided by S k' (the mode has no pressure strain in these components). L' = [slow part - deviator of (ε_ij less the mode's own dissipation)]/(S k'), measured directly, not from the budget, because the rest gives energy to the mode. In the models, p is replaced by P'/(S k') in the rapid part and ε'/(S k') in L.
-   *Reading 1 has no recipe:* it needs the balance of the whole. **It is then open.**
+   *Reading 1 has no recipe:* it needs the balance of the whole. **It is open if the mode's share of k is above 10% at either rate, or the two differ by more than 5 points.**
 2. **Box error:** 0.005 on each rapid number (0.003 on b in reading 1). Enlarged only if A1 and A2 differ beyond their *statistical* errors: one coefficient set fitted to A1, A2, E; the three differences of the rapid misfits tested jointly, p < 0.01. Then its size is sqrt[(mean square difference - its mean statistical variance)/2], if above 0.005, for all rapid numbers at both rates; b's in proportion.
 3. **Every "varies" is repeated with the box error at R = -1 doubled.** If it doesn't survive, it is open.
 4. **Finite blocks:** p-values from the F form of Hotelling's test, k checks and N - 1 degrees of freedom, N the smallest number of blocks of any state read. **The same blocks serve the drift test, the errors of all readings, the grid test and the box test.**
 5. **Length fixed from the pilots.** No extension, no second try.
 6. **Outcomes** as in section 7. The word "only" isn't used.
-7. **Second grid:** A1c against A1 and Ec against E, **same length.** Allowed difference, for b and the rapid part together: the statistical errors of both runs plus a numerical part of **0.003** per number, joint test p > 0.01. *Why a coarser one is fair:* at k_max η of 1.35 it is mildly under-resolved, so the difference should overstate the error of the grid that is read. A pass is safe; a miss may be the coarse grid's own fault, and counts as a miss all the same. **A miss at either rate makes every reading open,** and the numbers are published as "not converged". **This doesn't meet the project's 2% rule,** and no exception is recorded: the statistics alone allow about 0.006. Numbers are quoted only as "two grids agree within X", never as converged.
+7. **Second grid:** A1c against A1 and Ec against E, **same length.** Allowed difference, for b and the rapid part together: the statistical errors of both runs plus a numerical part of **0.003** per number, joint test p > 0.01. *Why a coarser one is fair:* at k_max η of 1.35 it is mildly under-resolved, so the difference should overstate the error of the grid that is read. A pass is safe; a miss may be the coarse grid's own fault, and counts as a miss all the same. The test runs inside reading 1, so a miss first shows there, as "open". **A miss at either rate makes every reading open,** and the numbers are published as "not converged". **This doesn't meet the project's 2% rule,** and no exception is recorded: the statistics alone allow about 0.006. Numbers are quoted only as "two grids agree within X", never as converged.
 
 Re_λ of each state is printed: it may differ between the rates, and that could be part of a difference.
 
@@ -76,7 +76,7 @@ Re_λ of each state is printed: it may differ between the rates, and that could 
   *What it can do, on made-up records:* a steady state fails in 2% if samples are independent every 20 shear times, 5% at 40, 11% at 80. A drift of ln k over the pilot by 2, 3, 5 times its own fluctuation is caught in 22, 42, 74% (at 20). **So it stops only a fast growth or decay.**
   *Not in the earlier rehearsal:* that one tested the joint test only, on general numbers. This t test is new here.
 
-**Length:** for each state (time per independent sample, at least 20) × (1.25 × fluctuation/target)², the largest over the numbers; targets 0.006, 0.005, 0.003 for b_11, b_22, b_12; 0.005 S k per pressure number, 0.007 for φ_11 - φ_22. All runs take the largest of these, **at least 3000, and at least 16 blocks of the larger of 40 and 2 × the pilot's longest independence time.** Above 4000: not run. The pilot sets only the length; the tests use the run's own time (line 13). In the pilot, k's printed time stands for that of ln k. No run is extended, also not for too few blocks (rule 5).
+**Length:** for each state (time per independent sample, at least 20) × (1.25 × fluctuation/target)², the largest over the numbers; targets 0.006, 0.005, 0.003 for b_11, b_22, b_12; 0.005 S k per pressure number, 0.007 for φ_11 - φ_22. All runs take the largest of these, **at least 3000, and at least 16 blocks of the larger of 40 and 2 × the pilot's longest independence time.** Above 4000: not run. The longest time is that of the drift test's seven numbers, not of every printed line. The pilot sets only the length; the tests use the run's own time (line 13). In the pilot, k's printed time stands for that of ln k. No run is extended, also not for too few blocks (rule 5).
 *Raised from 1500 now,* because all rules together need it (section 6). The reason is power, not the low cost. The pilots can only lengthen it. **Decided by the coordinator, 2026-12-23: minimum 3000, cap 4000,** for the power with all rules together, on made-up data and before any pilot; the judge checks it.
 
 **Cost.** In shear times of a small run: 4.6 × (length + 100) + 800, with A2 and both coarse runs in it: **15 000 at 3000, 19 500 at 4000.** Ten machine-days then allow 58 or 44 for steps per shear time × seconds per step. From the code session's measured speeds (55f7811e; my grids interpolated, about 0.6 machine-hours per 100 shear times for A1): **about 2.1 days at 1500, 3.8 at 3000, 5.0 at 4000,** everything included. The pilots measure it.
@@ -121,10 +121,9 @@ Errors estimated from the blocks, stresses from the full budget, 300 sets per li
   - A drift of ln k by two fluctuations over the record leaves a run accepted in at most 9%; **by one, in about 70%** (46% if ln k alone is slow at 80).
   - A factor 3 instead of 2 accepts fewer steady runs (60% against 92% at 40) and isn't needed.
   - The table above it, with known blocks of 40, is slightly too hopeful (85 / 91% named).
-- **The analysis script** `tools/hst_stationary_readings.py` holds the rules as code and takes L as slow part less dissipation, directly, with ε/(S k) in its model line. It prints no mean before reading 1 and keeps the split closed until reading 1's file is committed. Check on made-up raw samples: `validation/turbmom_v2_hst_analysis_check.py` / `.log`.
-  - Without noise it recovers all numbers, and the recipe takes a mode of 20% out exactly.
-  - Full-size changes are named in about 80 to 90%.
-  - **With mode shares of 10% / 5%, false "varies" for L is close under the 5% limit: 3.8% in the log's 1000 campaigns,** 5.2% in 600 others with another seed (not in the log); 0 to 1% at the other shares. With L from the budget it was 1.7%. *These made-up totals don't obey the budget once a mode is mixed in, real ones do;* so the true rate may lie between. No rule was changed for it; the judge should see it.
+- **The analysis script** `tools/hst_stationary_readings.py` holds the rules as code and takes L as slow part less dissipation, directly, with ε/(S k) in its model line. Reading 2 needs reading 1 on the remote branch and equal to a fresh computation. Check on made-up raw samples: `validation/turbmom_v2_hst_analysis_check.py` / `.log`: without noise it recovers all numbers, and the recipe takes a mode of 20% out exactly.
+- **T3, the rule as it stands** (`turbmom_v2_hst_mode.py` / `.log`; totals obey the budget with the mode mixed in; 1000 campaigns per line, errors 0.7 and 0.4 of the targets, shares 10/5, 10/7, 10/10, 5/10, 20/10): **false "varies": rapid part and L 0%, reading 1 at most 1.3%; largest upper bound 2.3%. Met.** A full-size change is found in 56 to 81% (rapid) and 84 to 92% (L).
+- **Trigger for the repeat: withdrawn** (judge, fourth check, `judge/v2_hst_plan_gate4.md`). A rule on trying 5, then 3 points was written first (d72aa4c3). At 5 points, shares of 10% / 5% gave 4.7% false "varies" for L, upper bound 5.4%. The run at 3 points was stopped by the coordinator: it would have passed by itself, because those shares are then always repeated, while pairs just inside aren't. *Superseded log:* [hst_trigger_superseded.txt](screens/hst_trigger_superseded.txt). The repeat is now always made. The tables further up are from before this change.
 - *Not rehearsed:* a box or grid error that favours one part.
 - *Fixed beforehand:* the limits are those of revision 2. The minimum length was raised after seeing the 1500 lines.
 
@@ -150,6 +149,7 @@ Errors estimated from the blocks, stresses from the full budget, 300 sets per li
 - **10** in both pilots the mode holds at most 20% of k and of -uv, and k_max η is at least 1.5;
 - **11** the R = -1 pilot passes the drift test in ln k;
 - **12** the code's check 5 passes. If it misses, production waits for the judge;
+- *(If one of the five runs is unmet, the others may be stopped: nothing can be read.)*
 - **13** the block formula of section 4 is used as written, for every test, and was pushed before either pilot printed its statistics.
 
 Any line not met: no production. Lines 8 to 11 then end the campaign as "not measurable at this cost" or "R = -1 not stationary". **They are not loosened.**
