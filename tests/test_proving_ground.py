@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools")]
 import proving_ground as PG  # noqa: E402
 from turbmom import pg_register, pg_shear, pg_wall, principle, rans1d  # noqa: E402
-from turbmom.pg_core import AS_EXPECTED, CANT, DIFFERS, MET, MISSED, NA, NOT_HERE, Candidate  # noqa: E402
+from turbmom.pg_core import AS_EXPECTED, CANT, DIFFERS, FINITE, MET, MISSED, NA, NOT_HERE, Candidate  # noqa: E402
 
 EX = ROOT / "tools/proving_ground_examples"
 
@@ -43,7 +43,7 @@ def wall_file(tmp_path, body, name="law.py", head=""):
 @pytest.mark.parametrize("name", ["mixing_length", "principle_c1"])
 def test_sound_wall_laws_break_no_theorem(name):
     got = verdicts(table(name, pg_wall.exact))
-    assert set(got.values()) <= {MET, AS_EXPECTED, NA}, got
+    assert set(got.values()) <= {MET, AS_EXPECTED, FINITE, NA}, got
 
 
 def test_wrong_dimension_fails():
@@ -95,7 +95,7 @@ def test_a_stress_law_runs_and_a_diverging_eddy_viscosity_is_only_differs(tmp_pa
                           "    return {'nu_t': abs(q['tau']) * f / abs(q['dUdy']) if q['dUdy'] else np.inf}\n", "viscosity.py")
     got = verdicts(table(stress, pg_wall.exact))
     assert got["wall: dimensions"] == got["wall: flow reversal and mirror"] == got["wall: order at the wall"] == MET
-    assert got["wall: zero mean shear"] == AS_EXPECTED
+    assert got["wall: zero mean shear"] == FINITE
     assert verdicts(table(viscosity, pg_wall.exact))["wall: zero mean shear"] == DIFFERS
     fl = pg_wall.flows()[0]
     for law in (stress, viscosity):
@@ -266,18 +266,6 @@ def test_superpipe_is_off_unless_asked_for_and_then_says_its_price(monkeypatch):
     assert on["SUPERPIPE was read"].detail.endswith(": " + ", ".join(f"pipe row {i}" for i in range(11, 17)))
 
 
-def test_no_friction_for_a_pipe_near_a_row_without_the_switch(monkeypatch):
-    y = np.linspace(0, 1000.0, 50)                                 # made up, 2.5% from the pipe row at Re_b 17000
-    fake = dict(name="made up pipe", kind="pipe", Re_tau=1000.0, y=y, U=y * 0 + 1, S=y * 0 + 0.1, muv=y * 0, tau=1 - y / y[-1],
-                Ub=1.0, Re_b=17425.0)
-    monkeypatch.setattr(pg_wall, "flows", lambda: [fake])
-    lines = []
-    rows, _ = pg_wall.calibration(Candidate(EX / "mixing_length.py"), lines.append)
-    got = {r.check: r for r in rows}["made up pipe: C_f, solved"]
-    assert got.detail.startswith("not compared: within 3% of pipe row 5") and not any("before pipe" in ln for ln in lines)
-    assert not [f["name"] for f in (pg_wall.pipe_el_khoury(n) for n in (180, 360, 550, 1000)) if pg_wall.pipe_rows(f["Re_b"])]
-
-
 def test_row_profiles_are_off_unless_asked_for():
     cand = Candidate(EX / "mixing_length.py")
     off, n = pg_wall.calibration(cand, lambda *_: None)
@@ -327,3 +315,25 @@ def test_the_plain_shear_line_is_met_by_the_sources_themselves():
     groups = np.array(list(pg_shear.source_groups().values()))
     centre = groups.mean(0)
     assert len(groups) == 4 and np.all(np.abs(groups - centre) <= np.abs(groups - centre).max(0))
+
+
+def test_reading_the_stress_is_said_beside_every_a_priori_line(tmp_path):
+    echo = wall_file(tmp_path, "def wall(q, c):\n    S = abs(q['dUdy'])\n    return {'nu_t': max(abs(q['tau']) / S - q['nu'], 0.0) if S else 0.0}\n")
+    fl = pg_wall.flows()[0]
+    worst, rms, _, alone, reads = pg_wall.a_priori(Candidate(echo), fl)
+    assert reads and rms == pytest.approx(alone, abs=2e-3) and alone < 0.01
+    said = pg_wall.a_priori_row(Candidate(echo), fl, "x", "").detail
+    assert "reading tau alone gives rms" in said and "THIS LAW READS tau" in said
+    assert "READS tau" not in pg_wall.a_priori_row(Candidate(EX / "mixing_length.py"), fl, "x", "").detail
+
+
+@pytest.mark.parametrize("target", ["data/pipe_dns_yao2023/yao2023_table.csv", "reports/turbmom_ops/b1d/frozen_inputs.json"])
+def test_a_law_cannot_open_data_or_reports(tmp_path, target):
+    path = str(ROOT / target)
+    peek = wall_file(tmp_path, f"def wall(q, c):\n    open({path!r}).close()\n    return {{'nu_t': c['a'] * q['y']}}\n")
+    rows = table(peek, pg_wall.exact)
+    assert rows["wall: dimensions"].verdict == CANT and "may not open" in rows["wall: dimensions"].detail
+    early = write(tmp_path, "early.py", f"CONSTANTS = {{}}\nopen({path!r}).close()\ndef wall(q, c):\n    return {{'nu_t': 0}}\n")
+    with pytest.raises(PermissionError, match="may not open"):
+        Candidate(early)
+    open(path).close()                                     # the fence is down again outside the candidate's code

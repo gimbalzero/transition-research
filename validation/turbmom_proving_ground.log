@@ -6,8 +6,8 @@ EXACT  (MISSED = a theorem broken; "differs" = an expectation, not a theorem)
   wall: uniform motion of the whole frame              met               largest change when U and U_wall are shifted together 0.0e+00
   wall: flow reversal and mirror                       met               largest change when flow and frame rotation are reversed 0.0e+00
   wall: order at the wall                              met               -uv ~ y^4.00 (needs at least 3)
-  wall: zero total stress                              as expected       at tau = 0 the law's l = 0.082, 0.246, 0.41 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
-  wall: zero mean shear                                as expected       at dUdy = 0 the law's l = 0.082, 0.246, 0.41 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero total stress                              finite (reported) at tau = 0 the law's l = 0.082, 0.246, 0.41 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero mean shear                                finite (reported) at dUdy = 0 the law's l = 0.082, 0.246, 0.41 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
   wall: vanishing viscosity                            as expected       (y/u_tau) dUdy = 2.461, 2.439, 2.439 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
   wall: realisability                                  not applicable    the law gives an eddy viscosity or a length, no normal stresses
 
@@ -30,30 +30,30 @@ EXACT  (MISSED = a theorem broken; "differs" = an expectation, not a theorem)
                                                                          proves: no preferred flow direction there.  Not: mirror in the span or azimuth
   wall: order at the wall                              met               -uv ~ y^4.00 (needs at least 3)
                                                                          proves: the order of -uv next to the wall in one state.  Not: the coefficient.  Another order is MISSED; nothing is thrown out
-  wall: zero total stress                              as expected       at tau = 0 the law's l = 0.082, 0.246, 0.41 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero total stress                              finite (reported) at tau = 0 the law's l = 0.082, 0.246, 0.41 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
                                                                          an expectation, not a theorem: finite there.  An eddy viscosity must diverge where the shear vanishes and the stress does not
-  wall: zero mean shear                                as expected       at dUdy = 0 the law's l = 0.082, 0.246, 0.41 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero mean shear                                finite (reported) at dUdy = 0 the law's l = 0.082, 0.246, 0.41 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
                                                                          an expectation, not a theorem: finite there.  An eddy viscosity must diverge where the shear vanishes and the stress does not
   wall: vanishing viscosity                            as expected       (y/u_tau) dUdy = 2.461, 2.439, 2.439 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
                                                                          an expectation, not a theorem: a limit free of viscosity at y/delta 0.01 (a slow, logarithmic approach reads as differs)
   wall: realisability                                  not applicable    the law gives an eddy viscosity or a length, no normal stresses
 
 CALIBRATION flows
-  channel Re_tau 5186 (Lee & Moser): a-priori -uv      reported          error over u_tau^2: rms 0.355, largest 1.107 at y+ 3038; no source states a spread
+  channel Re_tau 5186 (Lee & Moser): a-priori -uv      reported          error over u_tau^2: rms 0.355, largest 1.107 at y+ 3038; reading tau alone gives rms 0.001
   channel Re_tau 5186 (Lee & Moser): C_f, solved       MISSED            C_f +9.61%, largest U+ error -1.94; line 1.0% (floor: no independent source at this condition); beyond the line by 8.61%
-  pipe Re_b 5300 (El Khoury): a-priori -uv             reported          error over u_tau^2: rms 0.432, largest 1.132 at y+ 114; no source states a spread
+  pipe Re_b 5300 (El Khoury): a-priori -uv             reported          error over u_tau^2: rms 0.432, largest 1.132 at y+ 114; reading tau alone gives rms 0.001
   pipe Re_b 5300 (El Khoury): C_f, solved              MISSED            C_f +27.58%, largest U+ error -2.97; line 0.92% (difference from Pirozzoli et al. 2021); beyond the line by 26.67%
-  pipe Re_b 11700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.554, largest 1.671 at y+ 231; no source states a spread
+  pipe Re_b 11700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.554, largest 1.671 at y+ 231; reading tau alone gives rms 0.002
   pipe Re_b 11700 (El Khoury): C_f, solved             MISSED            C_f +15.43%, largest U+ error -2.61; line 1.0% (floor: no independent source at this condition); beyond the line by 14.43%
-  pipe Re_b 19000 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.650, largest 1.969 at y+ 342; no source states a spread
+  pipe Re_b 19000 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.650, largest 1.969 at y+ 342; reading tau alone gives rms 0.002
   pipe Re_b 19000 (El Khoury): C_f, solved             MISSED            C_f +12.84%, largest U+ error -2.72; line 0.37% (difference from Yao et al. 2023); beyond the line by 12.46%
-  pipe Re_b 37700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.679, largest 2.036 at y+ 648; no source states a spread
+  pipe Re_b 37700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.679, largest 2.036 at y+ 648; reading tau alone gives rms 0.007
   pipe Re_b 37700 (El Khoury): C_f, solved             MISSED            C_f +11.68%, largest U+ error -2.86; line 0.14% (difference from Yao et al. 2023); narrower than 0.2%, about the solver's own accuracy; beyond the line by 11.54%
-  boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 1.148, largest 3.615 at y+ 337; no source states a spread
+  boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 1.148, largest 3.615 at y+ 337; reading tau alone gives rms 0.000
   boundary layer Re_theta 1421 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED            C_f +33.90%, largest U+ error -3.04; line 1.0% (floor: no independent source at this condition); beyond the line by 32.90%
-  boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 1.377, largest 4.468 at y+ 886; no source states a spread
+  boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 1.377, largest 4.468 at y+ 886; reading tau alone gives rms 0.000
   boundary layer Re_theta 4061 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED            C_f +39.31%, largest U+ error -3.91; line 1.48% (difference from Sillero et al. 2013); beyond the line by 37.83%
-  boundary layer Re_theta 6500 (Sillero): a-priori -uv reported          error over u_tau^2: rms 1.358, largest 4.531 at y+ 1362; no source states a spread
+  boundary layer Re_theta 6500 (Sillero): a-priori -uv reported          error over u_tau^2: rms 1.358, largest 4.531 at y+ 1362; reading tau alone gives rms 0.000
   boundary layer Re_theta 6500 (Sillero): C_f, solved with the measured total stress MISSED            C_f +37.76%, largest U+ error -3.98; line 1.21% (difference from Eitel-Amor et al. 2014, LES); beyond the line by 36.55%
   Superpipe surveys                                    not applicable    not read: they lie on the friction curve of the Superpipe rows (--superpipe reads them, and says what that costs)
   round wake                                           not applicable    missing: an algebraic wall-layer law has no form for a free flow here
@@ -73,8 +73,8 @@ EXACT  (MISSED = a theorem broken; "differs" = an expectation, not a theorem)
   wall: uniform motion of the whole frame              met               largest change when U and U_wall are shifted together 0.0e+00
   wall: flow reversal and mirror                       met               largest change when flow and frame rotation are reversed 0.0e+00
   wall: order at the wall                              met               -uv ~ y^4.00 (needs at least 3)
-  wall: zero total stress                              as expected       at tau = 0 the law's l = 1.37e-14, 1.23e-13, 3.42e-13 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
-  wall: zero mean shear                                as expected       at dUdy = 0 the law's l = 0.0367, 0.111, 0.186 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero total stress                              finite (reported) at tau = 0 the law's l = 1.37e-14, 1.23e-13, 3.42e-13 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero mean shear                                finite (reported) at dUdy = 0 the law's l = 0.0367, 0.111, 0.186 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
   wall: vanishing viscosity                            as expected       (y/u_tau) dUdy = 2.510, 2.493, 2.494 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
   wall: realisability                                  not applicable    the law gives an eddy viscosity or a length, no normal stresses
 
@@ -97,36 +97,36 @@ EXACT  (MISSED = a theorem broken; "differs" = an expectation, not a theorem)
                                                                          proves: no preferred flow direction there.  Not: mirror in the span or azimuth
   wall: order at the wall                              met               -uv ~ y^4.00 (needs at least 3)
                                                                          proves: the order of -uv next to the wall in one state.  Not: the coefficient.  Another order is MISSED; nothing is thrown out
-  wall: zero total stress                              as expected       at tau = 0 the law's l = 1.37e-14, 1.23e-13, 3.42e-13 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero total stress                              finite (reported) at tau = 0 the law's l = 1.37e-14, 1.23e-13, 3.42e-13 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
                                                                          an expectation, not a theorem: finite there.  An eddy viscosity must diverge where the shear vanishes and the stress does not
-  wall: zero mean shear                                as expected       at dUdy = 0 the law's l = 0.0367, 0.111, 0.186 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero mean shear                                finite (reported) at dUdy = 0 the law's l = 0.0367, 0.111, 0.186 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
                                                                          an expectation, not a theorem: finite there.  An eddy viscosity must diverge where the shear vanishes and the stress does not
   wall: vanishing viscosity                            as expected       (y/u_tau) dUdy = 2.510, 2.493, 2.494 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
                                                                          an expectation, not a theorem: a limit free of viscosity at y/delta 0.01 (a slow, logarithmic approach reads as differs)
   wall: realisability                                  not applicable    the law gives an eddy viscosity or a length, no normal stresses
 
 CALIBRATION flows
-  channel Re_tau 5186 (Lee & Moser): a-priori -uv      reported          error over u_tau^2: rms 0.098, largest 0.250 at y+ 53; no source states a spread
+  channel Re_tau 5186 (Lee & Moser): a-priori -uv      reported          error over u_tau^2: rms 0.098, largest 0.250 at y+ 53; reading tau alone gives rms 0.001; THIS LAW READS tau
   channel Re_tau 5186 (Lee & Moser): C_f, solved       met               C_f -0.36%, largest U+ error +0.38; line 1.0% (floor: no independent source at this condition)
-  pipe Re_b 5300 (El Khoury): a-priori -uv             reported          error over u_tau^2: rms 0.159, largest 0.311 at y+ 14; no source states a spread
+  pipe Re_b 5300 (El Khoury): a-priori -uv             reported          error over u_tau^2: rms 0.159, largest 0.311 at y+ 14; reading tau alone gives rms 0.001; THIS LAW READS tau
   pipe Re_b 5300 (El Khoury): C_f, solved              MISSED            C_f +5.68%, largest U+ error +1.38; line 0.92% (difference from Pirozzoli et al. 2021); beyond the line by 4.77%
-  pipe Re_b 11700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.124, largest 0.279 at y+ 48; no source states a spread
+  pipe Re_b 11700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.124, largest 0.279 at y+ 48; reading tau alone gives rms 0.002; THIS LAW READS tau
   pipe Re_b 11700 (El Khoury): C_f, solved             met               C_f -0.76%, largest U+ error +1.62; line 1.0% (floor: no independent source at this condition)
-  pipe Re_b 19000 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.121, largest 0.287 at y+ 51; no source states a spread
+  pipe Re_b 19000 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.121, largest 0.287 at y+ 51; reading tau alone gives rms 0.002; THIS LAW READS tau
   pipe Re_b 19000 (El Khoury): C_f, solved             MISSED            C_f -1.52%, largest U+ error +1.54; line 0.37% (difference from Yao et al. 2023); beyond the line by 1.15%
-  pipe Re_b 37700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.121, largest 0.279 at y+ 52; no source states a spread
+  pipe Re_b 37700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.121, largest 0.279 at y+ 52; reading tau alone gives rms 0.007; THIS LAW READS tau
   pipe Re_b 37700 (El Khoury): C_f, solved             MISSED            C_f -1.13%, largest U+ error +1.50; line 0.14% (difference from Yao et al. 2023); narrower than 0.2%, about the solver's own accuracy; beyond the line by 1.00%
-  boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.171, largest 0.354 at y+ 48; no source states a spread
+  boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.171, largest 0.354 at y+ 48; reading tau alone gives rms 0.000; THIS LAW READS tau
   boundary layer Re_theta 1421 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED            C_f -3.10%, largest U+ error +0.68; line 1.0% (floor: no independent source at this condition); beyond the line by 2.10%
-  boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.208, largest 0.514 at y+ 570; no source states a spread
+  boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.208, largest 0.514 at y+ 570; reading tau alone gives rms 0.000; THIS LAW READS tau
   boundary layer Re_theta 4061 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED            C_f +2.97%, largest U+ error -0.62; line 1.48% (difference from Sillero et al. 2013); beyond the line by 1.49%
-  boundary layer Re_theta 6500 (Sillero): a-priori -uv reported          error over u_tau^2: rms 0.196, largest 0.534 at y+ 1025; no source states a spread
+  boundary layer Re_theta 6500 (Sillero): a-priori -uv reported          error over u_tau^2: rms 0.196, largest 0.534 at y+ 1025; reading tau alone gives rms 0.000; THIS LAW READS tau
   boundary layer Re_theta 6500 (Sillero): C_f, solved with the measured total stress MISSED            C_f +2.95%, largest U+ error -0.62; line 1.21% (difference from Eitel-Amor et al. 2014, LES); beyond the line by 1.74%
   Superpipe surveys                                    not applicable    not read: they lie on the friction curve of the Superpipe rows (--superpipe reads them, and says what that costs)
-  channel Re_tau 182 (Lee & Moser, ROW PROFILE): a-priori -uv reported          error over u_tau^2: rms 0.126, largest 0.241 at y+ 14; no solve check
-  channel Re_tau 543 (Lee & Moser, ROW PROFILE): a-priori -uv reported          error over u_tau^2: rms 0.121, largest 0.268 at y+ 50; no solve check
-  channel Re_tau 1001 (Lee & Moser, ROW PROFILE): a-priori -uv reported          error over u_tau^2: rms 0.120, largest 0.266 at y+ 52; no solve check
-  channel Re_tau 1995 (Lee & Moser, ROW PROFILE): a-priori -uv reported          error over u_tau^2: rms 0.118, largest 0.259 at y+ 50; no solve check
+  channel Re_tau 182 (Lee & Moser, ROW PROFILE): a-priori -uv reported          error over u_tau^2: rms 0.126, largest 0.241 at y+ 14; reading tau alone gives rms 0.000; THIS LAW READS tau; no solve check
+  channel Re_tau 543 (Lee & Moser, ROW PROFILE): a-priori -uv reported          error over u_tau^2: rms 0.121, largest 0.268 at y+ 50; reading tau alone gives rms 0.000; THIS LAW READS tau; no solve check
+  channel Re_tau 1001 (Lee & Moser, ROW PROFILE): a-priori -uv reported          error over u_tau^2: rms 0.120, largest 0.266 at y+ 52; reading tau alone gives rms 0.000; THIS LAW READS tau; no solve check
+  channel Re_tau 1995 (Lee & Moser, ROW PROFILE): a-priori -uv reported          error over u_tau^2: rms 0.118, largest 0.259 at y+ 50; reading tau alone gives rms 0.000; THIS LAW READS tau; no solve check
   ROW PROFILES were read                               reported          a law developed with this run has these as calibration rows: channel row 0, open_channel row 17, channel row 1, open_channel row 18, open_channel row 19, channel row 3, open_channel row 20
   round wake                                           not applicable    missing: an algebraic wall-layer law has no form for a free flow here
 
@@ -418,8 +418,8 @@ EXACT  (MISSED = a theorem broken; "differs" = an expectation, not a theorem)
   wall: uniform motion of the whole frame              met               largest change when U and U_wall are shifted together 0.0e+00
   wall: flow reversal and mirror                       met               largest change when flow and frame rotation are reversed 0.0e+00
   wall: order at the wall                              MISSED            -uv ~ y^-0.00 (needs at least 3)
-  wall: zero total stress                              as expected       at tau = 0 the law's nu_t = 0.00917, 0.00917, 0.00917 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
-  wall: zero mean shear                                as expected       at dUdy = 0 the law's nu_t = 0, 0, 0 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero total stress                              finite (reported) at tau = 0 the law's nu_t = 0.00917, 0.00917, 0.00917 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero mean shear                                finite (reported) at dUdy = 0 the law's nu_t = 0, 0, 0 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
   wall: vanishing viscosity                            differs           (y/u_tau) dUdy = 0.389, 1.812, 8.410 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
   wall: realisability                                  not applicable    the law gives an eddy viscosity or a length, no normal stresses
 
@@ -442,30 +442,30 @@ EXACT  (MISSED = a theorem broken; "differs" = an expectation, not a theorem)
                                                                          proves: no preferred flow direction there.  Not: mirror in the span or azimuth
   wall: order at the wall                              MISSED            -uv ~ y^-0.00 (needs at least 3)
                                                                          proves: the order of -uv next to the wall in one state.  Not: the coefficient.  Another order is MISSED; nothing is thrown out
-  wall: zero total stress                              as expected       at tau = 0 the law's nu_t = 0.00917, 0.00917, 0.00917 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero total stress                              finite (reported) at tau = 0 the law's nu_t = 0.00917, 0.00917, 0.00917 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
                                                                          an expectation, not a theorem: finite there.  An eddy viscosity must diverge where the shear vanishes and the stress does not
-  wall: zero mean shear                                as expected       at dUdy = 0 the law's nu_t = 0, 0, 0 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero mean shear                                finite (reported) at dUdy = 0 the law's nu_t = 0, 0, 0 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
                                                                          an expectation, not a theorem: finite there.  An eddy viscosity must diverge where the shear vanishes and the stress does not
   wall: vanishing viscosity                            differs           (y/u_tau) dUdy = 0.389, 1.812, 8.410 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
                                                                          an expectation, not a theorem: a limit free of viscosity at y/delta 0.01 (a slow, logarithmic approach reads as differs)
   wall: realisability                                  not applicable    the law gives an eddy viscosity or a length, no normal stresses
 
 CALIBRATION flows
-  channel Re_tau 5186 (Lee & Moser): a-priori -uv      reported          error over u_tau^2: rms 0.700, largest 0.955 at y+ 111; no source states a spread
+  channel Re_tau 5186 (Lee & Moser): a-priori -uv      reported          error over u_tau^2: rms 0.700, largest 0.955 at y+ 111; reading tau alone gives rms 0.001
   channel Re_tau 5186 (Lee & Moser): C_f, solved       MISSED            C_f -99.97%, largest U+ error +1990.36; line 1.0% (floor: no independent source at this condition); beyond the line by 98.97%
-  pipe Re_b 5300 (El Khoury): a-priori -uv             reported          error over u_tau^2: rms 0.445, largest 0.703 at y+ 35; no source states a spread
+  pipe Re_b 5300 (El Khoury): a-priori -uv             reported          error over u_tau^2: rms 0.445, largest 0.703 at y+ 35; reading tau alone gives rms 0.001
   pipe Re_b 5300 (El Khoury): C_f, solved              MISSED            C_f -81.89%, largest U+ error +51.29; line 0.92% (difference from Pirozzoli et al. 2021); beyond the line by 80.97%
-  pipe Re_b 11700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.525, largest 0.812 at y+ 42; no source states a spread
+  pipe Re_b 11700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.525, largest 0.812 at y+ 42; reading tau alone gives rms 0.002
   pipe Re_b 11700 (El Khoury): C_f, solved             MISSED            C_f -94.43%, largest U+ error +119.89; line 1.0% (floor: no independent source at this condition); beyond the line by 93.43%
-  pipe Re_b 19000 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.564, largest 0.855 at y+ 47; no source states a spread
+  pipe Re_b 19000 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.564, largest 0.855 at y+ 47; reading tau alone gives rms 0.002
   pipe Re_b 19000 (El Khoury): C_f, solved             MISSED            C_f -97.27%, largest U+ error +192.15; line 0.37% (difference from Yao et al. 2023); beyond the line by 96.89%
-  pipe Re_b 37700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.606, largest 0.895 at y+ 52; no source states a spread
+  pipe Re_b 37700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.606, largest 0.895 at y+ 52; reading tau alone gives rms 0.007
   pipe Re_b 37700 (El Khoury): C_f, solved             MISSED            C_f -99.01%, largest U+ error +365.14; line 0.14% (difference from Yao et al. 2023); narrower than 0.2%, about the solver's own accuracy; beyond the line by 98.87%
-  boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.627, largest 0.918 at y+ 56; no source states a spread
+  boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.627, largest 0.918 at y+ 56; reading tau alone gives rms 0.000
   boundary layer Re_theta 1421 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED            C_f -99.02%, largest U+ error +204.68; line 1.0% (floor: no independent source at this condition); beyond the line by 98.02%
-  boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.684, largest 0.952 at y+ 89; no source states a spread
+  boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.684, largest 0.952 at y+ 89; reading tau alone gives rms 0.000
   boundary layer Re_theta 4061 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED            C_f -99.82%, largest U+ error +570.93; line 1.48% (difference from Sillero et al. 2013); beyond the line by 98.33%
-  boundary layer Re_theta 6500 (Sillero): a-priori -uv reported          error over u_tau^2: rms 0.713, largest 0.972 at y+ 128; no source states a spread
+  boundary layer Re_theta 6500 (Sillero): a-priori -uv reported          error over u_tau^2: rms 0.713, largest 0.972 at y+ 128; reading tau alone gives rms 0.000
   boundary layer Re_theta 6500 (Sillero): C_f, solved with the measured total stress MISSED            C_f -99.92%, largest U+ error +920.32; line 1.21% (difference from Eitel-Amor et al. 2014, LES); beyond the line by 98.71%
   Superpipe surveys                                    not applicable    not read: they lie on the friction curve of the Superpipe rows (--superpipe reads them, and says what that costs)
   round wake                                           not applicable    missing: an algebraic wall-layer law has no form for a free flow here
@@ -485,8 +485,8 @@ EXACT  (MISSED = a theorem broken; "differs" = an expectation, not a theorem)
   wall: uniform motion of the whole frame              MISSED            largest change when U and U_wall are shifted together 1.7e+01 (sample channel, point 20)
   wall: flow reversal and mirror                       met               largest change when flow and frame rotation are reversed 0.0e+00
   wall: order at the wall                              MISSED            -uv ~ y^2.00 (needs at least 3)
-  wall: zero total stress                              as expected       at tau = 0 the law's nu_t = 0.041, 0.123, 0.205 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
-  wall: zero mean shear                                as expected       at dUdy = 0 the law's nu_t = 0.041, 0.123, 0.205 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero total stress                              finite (reported) at tau = 0 the law's nu_t = 0.041, 0.123, 0.205 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero mean shear                                finite (reported) at dUdy = 0 the law's nu_t = 0.041, 0.123, 0.205 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
   wall: vanishing viscosity                            as expected       (y/u_tau) dUdy = 2.497, 2.560, 2.561 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
   wall: realisability                                  not applicable    the law gives an eddy viscosity or a length, no normal stresses
   shear: dimensions                                    met               largest change under new units of length and time 8.6e-16
@@ -515,9 +515,9 @@ EXACT  (MISSED = a theorem broken; "differs" = an expectation, not a theorem)
                                                                          proves: no preferred flow direction there.  Not: mirror in the span or azimuth
   wall: order at the wall                              MISSED            -uv ~ y^2.00 (needs at least 3)
                                                                          proves: the order of -uv next to the wall in one state.  Not: the coefficient.  Another order is MISSED; nothing is thrown out
-  wall: zero total stress                              as expected       at tau = 0 the law's nu_t = 0.041, 0.123, 0.205 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero total stress                              finite (reported) at tau = 0 the law's nu_t = 0.041, 0.123, 0.205 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
                                                                          an expectation, not a theorem: finite there.  An eddy viscosity must diverge where the shear vanishes and the stress does not
-  wall: zero mean shear                                as expected       at dUdy = 0 the law's nu_t = 0.041, 0.123, 0.205 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
+  wall: zero mean shear                                finite (reported) at dUdy = 0 the law's nu_t = 0.041, 0.123, 0.205 at y/delta 0.2, 0.6, 1 (nu 0.001, u_tau 1)
                                                                          an expectation, not a theorem: finite there.  An eddy viscosity must diverge where the shear vanishes and the stress does not
   wall: vanishing viscosity                            as expected       (y/u_tau) dUdy = 2.497, 2.560, 2.561 at nu 1e-4, 1e-6, 1e-8 (log law: 1/kappa)
                                                                          an expectation, not a theorem: a limit free of viscosity at y/delta 0.01 (a slow, logarithmic approach reads as differs)
@@ -539,21 +539,21 @@ EXACT  (MISSED = a theorem broken; "differs" = an expectation, not a theorem)
   shear: vanishing viscosity                           not applicable    the homogeneous interface has no viscosity
 
 CALIBRATION flows
-  channel Re_tau 5186 (Lee & Moser): a-priori -uv      reported          error over u_tau^2: rms 0.723, largest 1.654 at y+ 9; no source states a spread
+  channel Re_tau 5186 (Lee & Moser): a-priori -uv      reported          error over u_tau^2: rms 0.723, largest 1.654 at y+ 9; reading tau alone gives rms 0.001
   channel Re_tau 5186 (Lee & Moser): C_f, solved       MISSED            C_f +105.24%, largest U+ error -8.48; line 1.0% (floor: no independent source at this condition); beyond the line by 104.24%
-  pipe Re_b 5300 (El Khoury): a-priori -uv             reported          error over u_tau^2: rms 1.070, largest 1.943 at y+ 9; no source states a spread
+  pipe Re_b 5300 (El Khoury): a-priori -uv             reported          error over u_tau^2: rms 1.070, largest 1.943 at y+ 9; reading tau alone gives rms 0.001
   pipe Re_b 5300 (El Khoury): C_f, solved              MISSED            C_f +287.29%, largest U+ error -9.64; line 0.92% (difference from Pirozzoli et al. 2021); beyond the line by 286.37%
-  pipe Re_b 11700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.937, largest 1.762 at y+ 9; no source states a spread
+  pipe Re_b 11700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.937, largest 1.762 at y+ 9; reading tau alone gives rms 0.002
   pipe Re_b 11700 (El Khoury): C_f, solved             MISSED            C_f +214.27%, largest U+ error -9.36; line 1.0% (floor: no independent source at this condition); beyond the line by 213.27%
-  pipe Re_b 19000 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.905, largest 1.721 at y+ 8; no source states a spread
+  pipe Re_b 19000 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.905, largest 1.721 at y+ 8; reading tau alone gives rms 0.002
   pipe Re_b 19000 (El Khoury): C_f, solved             MISSED            C_f +187.05%, largest U+ error -9.47; line 0.37% (difference from Yao et al. 2023); beyond the line by 186.68%
-  pipe Re_b 37700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.862, largest 1.690 at y+ 8; no source states a spread
+  pipe Re_b 37700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.862, largest 1.690 at y+ 8; reading tau alone gives rms 0.007
   pipe Re_b 37700 (El Khoury): C_f, solved             cannot tell       not converged (C_f moved 0.058% between grids): numbers withheld
-  boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.955, largest 1.652 at y+ 8; no source states a spread
+  boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.955, largest 1.652 at y+ 8; reading tau alone gives rms 0.000
   boundary layer Re_theta 1421 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED            C_f +203.04%, largest U+ error -9.55; line 1.0% (floor: no independent source at this condition); beyond the line by 202.04%
-  boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.931, largest 1.770 at y+ 968; no source states a spread
+  boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.931, largest 1.770 at y+ 968; reading tau alone gives rms 0.000
   boundary layer Re_theta 4061 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED            C_f +178.34%, largest U+ error -10.27; line 1.48% (difference from Sillero et al. 2013); beyond the line by 176.86%
-  boundary layer Re_theta 6500 (Sillero): a-priori -uv reported          error over u_tau^2: rms 0.904, largest 1.766 at y+ 1646; no source states a spread
+  boundary layer Re_theta 6500 (Sillero): a-priori -uv reported          error over u_tau^2: rms 0.904, largest 1.766 at y+ 1646; reading tau alone gives rms 0.000
   boundary layer Re_theta 6500 (Sillero): C_f, solved with the measured total stress MISSED            C_f +160.54%, largest U+ error -10.24; line 1.21% (difference from Eitel-Amor et al. 2014, LES); beyond the line by 159.33%
   Superpipe surveys                                    not applicable    not read: they lie on the friction curve of the Superpipe rows (--superpipe reads them, and says what that costs)
   round wake                                           not applicable    missing: an algebraic wall-layer law has no form for a free flow here

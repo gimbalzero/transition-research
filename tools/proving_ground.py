@@ -110,7 +110,7 @@ def main(argv=None):
     try:
         cand, rows, record, log = run(args.candidate, evaluate, getattr(args, "row_profiles", False), getattr(args, "superpipe", False),
                                       args.register)
-    except (pg_register.Refused, ValueError) as e:
+    except (pg_register.Refused, PermissionError, ValueError) as e:
         sys.exit(f"refused: {e}")
     print(report(cand, rows, record, evaluate, not args.short))
     if getattr(args, "guard", False):

@@ -25,12 +25,43 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import math
+import os
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
 # MISSED is for theorems and calibration lines only; an expectation that is not a theorem reads AS_EXPECTED or DIFFERS
 MET, MISSED, NA, CANT, SHOWN = "met", "MISSED", "not applicable", "cannot tell", "reported"
 NOT_HERE, AS_EXPECTED, DIFFERS, WARNING = "not testable here", "as expected", "differs", "WARNING"
+FINITE = "finite (reported)"
+
+
+# While a candidate's own code runs, it may not open a file under data/ or reports/.  This stops accidents and the obvious,
+# not intent: the candidate shares the process and can get round it.
+CLOSED_TO_LAWS = tuple(str(Path(__file__).resolve().parents[2] / d) + os.sep for d in ("data", "reports"))
+_in_candidate = [0]
+
+
+def _watch(event, args):
+    if _in_candidate[0] and event == "open" and isinstance(args[0], (str, bytes, os.PathLike)):
+        if os.path.abspath(os.fsdecode(args[0])).startswith(CLOSED_TO_LAWS):
+            raise PermissionError(f"a candidate may not open {os.fsdecode(args[0])}: it gets its inputs and nothing else")
+
+
+sys.addaudithook(_watch)
+
+
+def _fenced(fn):
+    if fn is None:
+        return None
+
+    def call(*args):
+        _in_candidate[0] += 1
+        try:
+            return fn(*args)
+        finally:
+            _in_candidate[0] -= 1
+    return call
 
 
 @dataclass
@@ -49,7 +80,7 @@ class Candidate:
         self.digest = hashlib.sha256(data).hexdigest()[:8]
         spec = importlib.util.spec_from_file_location(f"pg_candidate_{self.digest}_{self.path.stem}", self.path)
         mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
+        _fenced(spec.loader.exec_module)(mod)
         self.name = getattr(mod, "NAME", self.path.stem)
         const = getattr(mod, "CONSTANTS", None)
         if const is None:
@@ -61,10 +92,10 @@ class Candidate:
                 raise ValueError(f"{self.path}: constant {key!r} must be one finite number, the same in every flow")
         self.declared = dict(const)
         self.c = {k: v[0] for k, v in const.items()}
-        self.wall = getattr(mod, "wall", None)
-        self.shear_start = getattr(mod, "shear_start", None)
-        self.shear_rate = getattr(mod, "shear_rate", None)
-        self.shear_stress = getattr(mod, "shear_stress", None)
+        self.wall = _fenced(getattr(mod, "wall", None))
+        self.shear_start = _fenced(getattr(mod, "shear_start", None))
+        self.shear_rate = _fenced(getattr(mod, "shear_rate", None))
+        self.shear_stress = _fenced(getattr(mod, "shear_stress", None))
         self.transport = getattr(mod, "TRANSPORT", None)
         self.profile = bool(getattr(mod, "PROFILE", False))
         self.needs_dg = bool(getattr(mod, "NEEDS_DG", False))

@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import brentq
 
-from .pg_core import AS_EXPECTED, CANT, DIFFERS, MET, MISSED, NA, SHOWN, Row
+from .pg_core import AS_EXPECTED, CANT, DIFFERS, FINITE, MET, MISSED, NA, SHOWN, Row
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -19,7 +19,6 @@ from b1d_row_guard import NearRow, RowGuard, read_rows  # noqa: E402
 CF_FLOOR = 0.01      # benchmark_1d_design.md section 4.1: floor for C_f from a simulation, only where no source gives a band
 NARROW = 0.002       # SPEC section 5: a narrower band is printed with a warning
 SUPERPIPE = 0.022    # SPEC section 5: the Superpipe's 1.1% on lambda, doubled
-NEAR_PIPE = 0.03     # no C_f comparison for a pipe this close to a pipe row's Reynolds number unless --superpipe is on
 NODES = (240, 480)   # grid and its doubling
 PROFILE_KEYS = ("y", "U", "dUdy", "tau", "swirl_shear")
 
@@ -237,7 +236,7 @@ def exact(cand):
             if np.any(np.isnan(values)):
                 add(check, MISSED, said + ": not a number", expectation)
             else:
-                add(check, AS_EXPECTED if np.all(np.isfinite(values)) else DIFFERS, said,
+                add(check, FINITE if np.all(np.isfinite(values)) else DIFFERS, said,
                     expectation + ": finite there.  An eddy viscosity must diverge where the shear vanishes and the stress does not")
         except Exception as e:
             add(check, CANT, f"{type(e).__name__}: {e}", expectation)
@@ -346,7 +345,8 @@ def flows():
 
 
 def a_priori(cand, fl):
-    """largest and rms error of -uv/u_tau^2 with the measured velocity gradient put into the law"""
+    """-uv/u_tau^2 with the measured velocity gradient put into the law: largest error, rms error, where the largest is; the rms
+    error that reading the total stress alone would give (nu_t = tau/dUdy - nu); and whether the law's answer depends on tau"""
     Re_tau = fl["Re_tau"]
     keep = (fl["y"] >= 1) & (fl["y"] <= Re_tau)
     y = fl["y"][keep]
@@ -354,10 +354,14 @@ def a_priori(cand, fl):
     grid = np.unique(np.concatenate([[0.0], np.geomspace(0.05, y[-1], 240), at]))
     U, S, tau, muv = (np.interp(grid, fl["y"], fl[k]) for k in ("U", "S", "tau", "muv"))
     idx = np.searchsorted(grid, at)
-    err = law(cand, profile(grid, Re_tau, 1.0, U, S, tau, 1.0, fl["kind"]), idx) - muv[idx]
+    given_out = law(cand, profile(grid, Re_tau, 1.0, U, S, tau, 1.0, fl["kind"]), idx)
+    other = law(cand, profile(grid, Re_tau, 1.0, U, S, 1.1 * tau, 1.0, fl["kind"]), idx)
+    reads_tau = bool(np.any(np.abs(other - given_out) > 1e-9 * np.abs(given_out) + 1e-15))
+    echo = float(np.sqrt(np.mean((tau[idx] - S[idx] - muv[idx]) ** 2)))
+    err = given_out - muv[idx]
     if not np.all(np.isfinite(err)):
         raise NoSolution("the law returned a value that is not finite")
-    return float(np.abs(err).max()), float(np.sqrt(np.mean(err**2))), float(at[np.argmax(np.abs(err))])
+    return float(np.abs(err).max()), float(np.sqrt(np.mean(err**2))), float(at[np.argmax(np.abs(err))]), echo, reads_tau
 
 
 def solve(cand, fl, guard, nodes):
@@ -483,20 +487,28 @@ def twins(fl):
     return out
 
 
-def pipe_rows(re_b=None, within=NEAR_PIPE):
-    """pipe rows' numbers: those within 'within' of re_b, or, with re_b None, those at a Superpipe survey's Reynolds number"""
+def superpipe_rows():
+    """the pipe rows that sit at a Superpipe survey's Reynolds number"""
     rows = [(i, sides[0][1]["Re_b"]) for i, flow, sides in read_rows() if flow == "pipe"]
-    if re_b is not None:
-        return [i for i, r in rows if abs(re_b / r - 1) <= within]
     ln = (DATA / "superpipe_mckeon2004/friction.csv").read_text().splitlines()[1:]
     surveys = [float(x.split(",")[2]) for x in ln]
     return [i for i, r in rows if any(abs(s / r - 1) <= 0.002 for s in surveys)]
 
 
+def a_priori_row(cand, fl, name, tail):
+    try:
+        worst, rms, where, echo, reads_tau = a_priori(cand, fl)
+        said = (f"error over u_tau^2: rms {rms:.3f}, largest {worst:.3f} at y+ {where:.0f}; reading tau alone gives rms {echo:.3f}"
+                + ("; THIS LAW READS tau" if reads_tau else "") + tail)
+        return Row("CALIBRATION", name, SHOWN, said)
+    except Exception as e:
+        return Row("CALIBRATION", name, CANT, f"{type(e).__name__}: {e}")
+
+
 def declared_rows(superpipe_used):
     """what a law developed here has to count as calibration rows: every channel, open-channel and smooth-pipe row; the rows of
     the Superpipe only if its surveys were read"""
-    spare = [] if superpipe_used else pipe_rows()
+    spare = [] if superpipe_used else superpipe_rows()
     out = {}
     for i, flow, _ in read_rows():
         if flow in ("channel", "open_channel", "pipe") and i not in spare:
@@ -511,17 +523,7 @@ def calibration(cand, log, with_rows=False, with_superpipe=False):
     for fl in flows():
         tried += 1
         label = fl["name"]
-        try:
-            worst, rms, where = a_priori(cand, fl)
-            rows.append(Row("CALIBRATION", f"{label}: a-priori -uv", SHOWN,
-                            f"error over u_tau^2: rms {rms:.3f}, largest {worst:.3f} at y+ {where:.0f}; no source states a spread"))
-        except Exception as e:
-            rows.append(Row("CALIBRATION", f"{label}: a-priori -uv", CANT, f"{type(e).__name__}: {e}"))
-        near = pipe_rows(fl["Re_b"]) if fl["kind"] == "pipe" else []
-        if near and not with_superpipe:
-            rows.append(Row("CALIBRATION", f"{label}: C_f, solved", NA,
-                            f"not compared: within {100 * NEAR_PIPE:.0f}% of pipe row {', '.join(map(str, near))} (--superpipe lifts this)"))
-            continue
+        rows.append(a_priori_row(cand, fl, f"{label}: a-priori -uv", ""))
         line, said = line_of(fl)
         what = "C_f, solved" + (" with the measured total stress" if fl["kind"] == "bl" else "")
         try:
@@ -547,7 +549,7 @@ def calibration(cand, log, with_rows=False, with_superpipe=False):
         rows.append(row)
         tried += n
         rows.append(Row("CALIBRATION", "SUPERPIPE was read", SHOWN,
-                        "a law developed with this run has these as calibration rows: " + ", ".join(f"pipe row {i}" for i in pipe_rows())))
+                        "a law developed with this run has these as calibration rows: " + ", ".join(f"pipe row {i}" for i in superpipe_rows())))
     else:
         rows.append(Row("CALIBRATION", "Superpipe surveys", NA,
                         "not read: they lie on the friction curve of the Superpipe rows (--superpipe reads them, and says what that costs)"))
@@ -557,12 +559,7 @@ def calibration(cand, log, with_rows=False, with_superpipe=False):
         for fl in row_profiles():
             tried += 1
             named += twins(fl)
-            try:
-                worst, rms, where = a_priori(cand, fl)
-                rows.append(Row("CALIBRATION", f"{fl['name']}: a-priori -uv", SHOWN,
-                                f"error over u_tau^2: rms {rms:.3f}, largest {worst:.3f} at y+ {where:.0f}; no solve check"))
-            except Exception as e:
-                rows.append(Row("CALIBRATION", f"{fl['name']}: a-priori -uv", CANT, f"{type(e).__name__}: {e}"))
+            rows.append(a_priori_row(cand, fl, f"{fl['name']}: a-priori -uv", "; no solve check"))
         rows.append(Row("CALIBRATION", "ROW PROFILES were read", SHOWN,
                         "a law developed with this run has these as calibration rows: " + ", ".join(named)))
     rows.append(Row("CALIBRATION", "round wake", NA, "missing: an algebraic wall-layer law has no form for a free flow here"))

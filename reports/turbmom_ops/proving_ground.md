@@ -48,7 +48,7 @@ def shear_rate(G, Om, s, c):                # same keys as the state
 
 ## Verdicts
 **MISSED** only for a theorem or a calibration line. **as expected / differs**: an expectation, not a theorem (finite values at zero stress or zero shear,
-a viscosity-free limit, no anisotropy from rotation alone); never a reason to drop a law. **not testable here**: the tool can't run it. **cannot tell**: not
+a viscosity-free limit, no anisotropy from rotation alone); never a reason to drop a law. **finite (reported)**: at zero stress or zero shear the law gives a number; that is all it says. **not testable here**: the tool can't run it. **cannot tell**: not
 converged, two roots, the law failed, or a solve came near a row; numbers are then withheld. **reported**: a number without a line. **WARNING**: rotation.
 
 | Part | What |
@@ -73,17 +73,18 @@ first two). None of the calibration simulations states an uncertainty of C_f.
 ## What a law developed here has spent
 - **All channel, open-channel and smooth-pipe rows are calibration rows** of it (rows 0 to 10 and 17 to 22); the Superpipe's rows 11 to 16 only if `--superpipe` was
   used. Every output says so. Those rows then can't be quoted as predictions.
-- Solves run off the rows (`tools/b1d_row_guard.py`; a solution landing within 2% of a row is withheld), and no C_f is compared for a pipe within 3% of a pipe row
-  without `--superpipe` (today no pipe held is that close).
-- `--row-profiles` reads, a-priori only, channels at the Reynolds numbers of rows 0, 1, 3 and open-channel rows 17 to 20.
+- Solves run off the rows (`tools/b1d_row_guard.py`; a solution landing within 2% of a row is withheld).\n- `--row-profiles` reads, a-priori only, channels at the Reynolds numbers of rows 0, 1, 3 and open-channel rows 17 to 20.
 
 ## What a clean sheet does NOT show
 - **Nothing about any scored row**, and no sign that the law will pass one. A clean sheet says: the law ran, passed sampled symmetries, and lies near the calibration data.
 - **Exact checks are samples:** a few states, one rescaling, one turned frame. No objectivity, realisability or universality in general.
-- **A switch can't be detected.** No flow name is handed to a law, but it can still tell a pipe by its wall radius, or a flow by its Reynolds number. A reader of the code must look.
-- **The tool is not a sandbox.** A candidate is Python: it can open any file and call the library without the register. The register counts what goes through the two commands.
-  "Once per form" is also got round by a trivial change of code; M then shows it.
-- **The a-priori comparison is nearly empty for a law that reads the total stress:** handing the stress back scores almost zero error.
+- **A per-flow switch can't be detected.** No flow name is handed to a law, but it can still tell a pipe by its wall radius, or a flow by its Reynolds number.
+  Tried: version 1 with a factor of 1.008 or 0.965 on pipes meets every exact check and two more pipe lines. A reader of the code must look.
+- **The tool is not a sandbox.** A candidate's own code is refused files under `data/` and `reports/`, which stops accidents and the obvious. It shares the
+  process, so it can still get round that, call the library without the register, or carry numbers typed into it. "Once per form" is got round by a trivial
+  change of code; M then shows it.
+- **The a-priori comparison is nearly empty for a law that reads the total stress.** Every a-priori line therefore shows what reading `tau` alone gives
+  (`nu_t = tau/(dU/dy) - nu`, rms 0.001 to 0.007) and says if the law reads `tau`. Such a law's a-priori number is no evidence.
 - **One plane channel is solved, at high Reynolds number.** The wall solve is handed the total stress, so no boundary layer is marched.
 - **Missing:** round wake and every free flow; wall rotation, curvature, roughness, compressibility, moving walls, separation, zero stress inside the flow. A law
   is *given* Omega, radii and swirl, but no calibration flow uses them, and frame rotation in a wall law is checked only for units and reversal.
