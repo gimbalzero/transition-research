@@ -108,3 +108,36 @@ gives k_max eta 1.2 (x is the coarse direction); if it means kept modes, that is
 Check 5; the Brethouwer check of the split (limits to be committed first); no run at R = -1 beyond linear theory and the
 line-mode test; a resume check on a long run (the test covers 60 steps with remeshing, state and samples bit-identical).
 
+
+## Check 5: grid and cost, stated before the run
+
+Grid 240x160x80 (3.07 M points; kept 159x107x53): the smallest tried that gives k_max eta >= 1.5 for a dissipation up to
+0.070 (S Lz)^2 S (the published record has 0.055; a short coarse spin-up of ours gave 0.070). Measured: 0.69 s per step,
+S dt about 0.0068. Run to S t 450 (40 discarded, 410 averaged): about 66,000 steps, **13 to 15 machine-hours** on 4 cores.
+Case: box (6, 4, 2), Re_z 2000, R = 0, initial random field (seed 1, k_peak 8, k = 0.19 (S Lz)^2), a sample every 0.25.
+Evaluation: `tools/hst_dns_published.py` (committed before the run; it implements the limit of the table above, against
+database run 98).
+
+## Check of the pressure split against Brethouwer (2005): limits, written before any run
+
+A **weak check of the code** (rapidly sheared transients read from figures; no uncertainty stated by the author). No model
+is compared; nothing is set from it. Data: `data/rotating_homogeneous_shear_brethouwer2005`, `shear.csv`, **series B**,
+R = 0 and R = -1.
+
+**Axes and sign.** His 1, 2, 3 are stream, **span, gradient**; ours x, y, z are stream, **gradient, span**: his 1 = our x,
+his 2 = our z, his 3 = our y. So his b11, b33, b13 are our b11, b22, b12; his b22 is our b33; rapid and slow 11, 33, 13 are
+our Pi_11, Pi_22, Pi_12 over S k. His R = 2 Omega / S is negative when anticyclonic, the plan's sense: the code's input is
+`--R 0` and `--R -1` (Omega_3 = -R S / 2), R = -1 being zero absolute vorticity. Swapping two axes changes handedness; it
+enters only through the rotation vector, which R's definition fixes. Start: rapid Pi_12 / (S k) = 0.4 exactly (isotropy).
+
+**Times** S t = 2, 4, 6, 8. **Limit** for each quantity and rate: abs(ours - his B) <= the largest abs(A - B) of that
+quantity and rate over all his times, plus 0.010 reading error. Our one realisation gets no allowance.
+
+| quantity (his name) | b11 | b22 | b13 | rapid11 | rapid33 | rapid13 | slow11 | slow33 | slow13 |
+|---|---|---|---|---|---|---|---|---|---|
+| limit, R = 0 | 0.020 | 0.014 | 0.013 | 0.018 | 0.014 | 0.015 | 0.020 | 0.018 | 0.021 |
+| limit, R = -1 | 0.013 | 0.016 | 0.011 | 0.014 | 0.012 | 0.013 | 0.012 | 0.017 | 0.010 |
+
+His b33 has one series; it follows from the trace and is not tested by itself. **Not yet fixed:** the initial field
+(spectrum, energy, viscosity, box, grid). It is to be taken from the paper (initial Re_lambda 32, S k/eps 18) and committed
+before the run. A miss is reported as a miss.

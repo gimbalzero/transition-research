@@ -21,3 +21,6 @@ Corrected 2026-12-22: triangles (R = -1, 1/2) are now read at their centroid; va
 Second reading, by eye from the printed page before the script was run, at R = 0 and St 12: slow 11, 33, 13 = -0.142, 0.107, 0.116; the script gives -0.143, 0.107, 0.117.
 
 **Not in the paper:** the dissipation tensor; anything split by wave vector or direction (it has two-point correlations and an elongation parameter only).
+
+**Exposure (2026-12-23):** `shear.csv` (series A and B, R = 0 and -1) was read by the session that wrote `hst_dns.py`, to set the
+limits of a code check (`reports/turbmom_ops/b1d/hst_dns.md`). No model is compared with it there.

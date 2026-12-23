@@ -121,3 +121,32 @@ def test_the_runaway_mode_without_x_and_y_dependence():
     r = sim.sample()
     assert np.isclose(r["line_share"], 1.0, atol=1e-12) and np.isclose(r["R_line_12"], r["R_12"], rtol=1e-12)
     assert max(abs(r[f"Pi_{p}_{n}"]) for p in ("rapid", "slow") for n in hst_dns.NAMES) < 1e-12 * r["k"]
+
+
+def test_the_run_driver_prints_nothing_that_gives_a_mean(tmp_path, capsys):
+    import hst_dns_run
+    hst_dns_run.main(["--ckpt", str(tmp_path / "p.npz"), "--grid", "24", "24", "24", "--box", "6", "4", "2", "--re-z",
+                      "200", "--energy", "0.1", "--k-peak", "4", "--every", "0.1", "--t-end", "2", "--R", "-1",
+                      "--save-minutes", "0", "--workers", "1"])
+    said = capsys.readouterr().out
+    assert "share of -uv" in said and "k_max eta" in said and "steps per shear time" in said
+    for word in ("Re_lambda", "P_over_eps", "Sk_over_eps", "S k/eps", " k 0.", "P/(S k)", "eps/(S k)"):
+        assert word not in said
+    with np.load(tmp_path / "p.npz") as z:
+        keys, series = list(z["keys"]), z["series"]
+    mean = {n: series[:, keys.index(n)].mean() for n in ("k", "R_12", "eps")}
+    for secret in (mean["k"], mean["R_12"] / (2 * mean["k"]), mean["eps"] / mean["k"]):
+        assert f"{abs(secret):.2e}" not in said and f"{abs(secret):.3f}" not in said.split("fluctuation")[0]
+
+
+def test_the_run_driver_pauses_on_wall_time_and_resumes(tmp_path, capsys):
+    import hst_dns_run
+    args = ["--grid", "24", "24", "24", "--box", "6", "4", "2", "--re-z", "200", "--energy", "0.1", "--k-peak", "4",
+            "--every", "0.1", "--workers", "1", "--t-end", "1.5"]
+    hst_dns_run.main(["--ckpt", str(tmp_path / "a.npz")] + args)
+    for _ in range(400):
+        hst_dns_run.main(["--ckpt", str(tmp_path / "b.npz"), "--wall-minutes", "0.002"] + args)
+        if "done:" in capsys.readouterr().out:
+            break
+    with np.load(tmp_path / "a.npz") as a, np.load(tmp_path / "b.npz") as b:
+        assert np.array_equal(a["u"], b["u"]) and np.array_equal(a["series"], b["series"])
