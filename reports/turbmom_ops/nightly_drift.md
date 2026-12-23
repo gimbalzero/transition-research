@@ -414,10 +414,10 @@ Newton solve from start x1 on 200 intervals fails on AVX-512 (after 16 s, not th
 state is within the limit (the row's largest is 2.4e-10).
 
 ### B1D SSG/LRR-omega coarse-grid and failed solves (class references, coordinator approval, 2026-12-23)
-`turbmom_b1d_ssglrr_{cpqs_starts,graded,residual}.x86v3-haswell.log` are the outputs of full replays on the emulated AVX2
+`turbmom_b1d_ssglrr_{cpqs_starts,graded,residual,walls_near_zero}.x86v3-haswell.log` are the outputs of full replays on the emulated AVX2
 class (Intel Xeon, OpenBLAS Haswell), not yet compared with logs from GitHub's own runner. What differs is **whether a
 solve converges**, and on coarse grids which state it reaches: from the same start and grid a solve converges on one class
 and not the other (`cpqs_starts` 5 of 39 lines; `graded` 8 of 73, among them a converged coarse-grid state at Re_tau 351.7
 on AVX2 where AVX-512 converges to 406.6; `residual` 6 of 37, one of them a status). Where both classes converge from the
 same start to the common solution they agree. No benchmark row's claim rests on these off-row logs, but they show that
-this model's solve status on a grid can depend on the processor; the row records were made on AVX-512.
+this model's solve status on a grid can depend on the processor; the row records were made on AVX-512. In `walls_near_zero` (near-zero stress on one wall) the tenfold start converges on 200 and 400 cells to another state than on AVX-512 (Re_tau of the near-zero wall 55 against 16.7) and returns to the common one from 800 cells; its 200 and 400 values differ by more than the pair limit.
