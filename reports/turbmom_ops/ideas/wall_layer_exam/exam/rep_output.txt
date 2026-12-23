@@ -1,0 +1,106 @@
+{'ch109': 0.14, 'ch150': 0.0733, 'pipe180': 0.115, 'pipe180PZ': 0.0991, 'pipe361': 0.0336, 'pipe550': 0.0164, 'pipe1000': 0.0052, 'pl670': -0.0043, 'pl1000': -0.0183}
+===== P 8 runs
+ conv norm
+   ch109      form +0.1285 (res/method spread 1.4e-16) | data +0.1400 miss 0.0115 lim 0.0700
+   ch150      form +0.0814 (res/method spread 2.8e-17) | data +0.0733 miss 0.0081 lim 0.0366
+   pipe180    form +0.0638 (res/method spread 8.3e-17) | data +0.1150 miss 0.0512 lim 0.0575 | data +0.0991 miss 0.0353 lim 0.0496
+   pipe361    form +0.0275 (res/method spread 3.8e-17) | data +0.0336 miss 0.0061 lim 0.0340
+   pipe550    form +0.0167 (res/method spread 8.7e-17) | data +0.0164 miss 0.0003 lim 0.0340
+   pipe1000   form +0.0081 (res/method spread 8.8e-17) | data +0.0052 miss 0.0028 lim 0.0340
+   L6_ch5186      0.0929  spread 1.7e-08 argmax 73
+   pl670      form +0.0266 (res/method spread 8.3e-17) | data -0.0043 miss 0.0309 lim 0.0340
+   pl1000     form +0.0134 (res/method spread 8.8e-17) | data -0.0183 miss 0.0317 lim 0.0340
+   pl4000     form +0.0015 (res/method spread 4.4e-17)
+   L6_pl4000      0.1078  spread 8.0e-08 argmax 72
+ conv raw
+   ch109      form +0.1281 (res/method spread 2.8e-17) | data +0.1400 miss 0.0119 lim 0.0700
+   ch150      form +0.0812 (res/method spread 9.7e-17) | data +0.0733 miss 0.0079 lim 0.0366
+   pipe180    form +0.0637 (res/method spread 8.3e-17) | data +0.1150 miss 0.0514 lim 0.0575 | data +0.0991 miss 0.0355 lim 0.0496
+   pipe361    form +0.0274 (res/method spread 0.0e+00) | data +0.0336 miss 0.0062 lim 0.0340
+   pipe550    form +0.0167 (res/method spread 0.0e+00) | data +0.0164 miss 0.0003 lim 0.0340
+   pipe1000   form +0.0080 (res/method spread 4.3e-17) | data +0.0052 miss 0.0028 lim 0.0340
+   L6_ch5186      0.1055  spread 2.4e-09 argmax 72
+   pl670      form +0.0266 (res/method spread 4.5e-17) | data -0.0043 miss 0.0309 lim 0.0340
+   pl1000     form +0.0133 (res/method spread 0.0e+00) | data -0.0183 miss 0.0317 lim 0.0340
+   pl4000     form +0.0015 (res/method spread 4.4e-17)
+   L6_pl4000      0.1205  spread 1.5e-07 argmax 71
+===== R 4 runs
+ conv -
+   ch109      form +0.1282 (res/method spread 5.6e-17) | data +0.1400 miss 0.0118 lim 0.0700
+   ch150      form +0.0838 (res/method spread 9.7e-17) | data +0.0733 miss 0.0105 lim 0.0366
+   pipe180    form +0.1200 (res/method spread 0.0e+00) | data +0.1150 miss 0.0049 lim 0.0575 | data +0.0991 miss 0.0209 lim 0.0496
+   pipe361    form +0.0551 (res/method spread 0.0e+00) | data +0.0336 miss 0.0215 lim 0.0340
+   pipe550    form +0.0346 (res/method spread 1.2e-16) | data +0.0164 miss 0.0182 lim 0.0340
+   pipe1000   form +0.0178 (res/method spread 4.5e-17) | data +0.0052 miss 0.0126 lim 0.0340
+   L6_ch5186      -0.0058  spread 0.0e+00 argmax 100
+   pl670      form +0.0138 (res/method spread 0.0e+00) | data -0.0043 miss 0.0182 lim 0.0340
+   pl1000     form +0.0072 (res/method spread 8.8e-17) | data -0.0183 miss 0.0255 lim 0.0340
+   pl4000     form -0.0016 (res/method spread 1.3e-16)
+   L6_pl4000      0.0087  spread 0.0e+00 argmax 100
+===== Q 24 runs
+ conv ('free', 0.39, 24, 0.62)
+   ch109      form +0.0435 (res/method spread 2.3e-05) | data +0.1400 miss 0.0965 lim 0.0700
+   ch150      form +0.0325 (res/method spread 1.9e-05) | data +0.0733 miss 0.0408 lim 0.0366
+   pipe180    form +0.0274 (res/method spread 1.8e-05) | data +0.1150 miss 0.0876 lim 0.0575 | data +0.0991 miss 0.0717 lim 0.0496
+   pipe361    form +0.0136 (res/method spread 1.5e-05) | data +0.0336 miss 0.0200 lim 0.0340
+   pipe550    form +0.0086 (res/method spread 1.2e-05) | data +0.0164 miss 0.0078 lim 0.0340
+   pipe1000   form +0.0043 (res/method spread 9.5e-06) | data +0.0052 miss 0.0009 lim 0.0340
+   L6_ch1100      0.1389  spread 9.9e-06 argmax 70
+   L6_ch5186      0.0933  spread 1.2e-05 argmax 72
+   pl670      form +0.0047 (res/method spread 1.6e-05) | data -0.0043 miss 0.0090 lim 0.0340
+   pl670_end  form +0.0047 (res/method spread 8.7e-07) | data -0.0043 miss 0.0090 lim 0.0340
+   pl1000     form +0.0024 (res/method spread 1.5e-05) | data -0.0183 miss 0.0207 lim 0.0340
+   pl1000_end form +0.0024 (res/method spread 1.4e-06) | data -0.0183 miss 0.0207 lim 0.0340
+   pl4000     form -0.0014 (res/method spread 8.0e-06)
+   L6_pl4000      0.1066  spread 1.0e-05 argmax 71
+   pl4000_end form -0.0014 (res/method spread 1.7e-07)
+   L6_pl4000_end  0.1066  spread 1.3e-05 argmax 71
+ conv ('neumann', 0.39, 24, 0.62)
+   ch109      form +0.0413 (res/method spread 2.2e-05) | data +0.1400 miss 0.0987 lim 0.0700
+   ch150      form +0.0324 (res/method spread 1.9e-05) | data +0.0733 miss 0.0408 lim 0.0366
+   pipe180    form +0.0274 (res/method spread 1.8e-05) | data +0.1150 miss 0.0877 lim 0.0575 | data +0.0991 miss 0.0717 lim 0.0496
+   pipe361    form +0.0136 (res/method spread 1.5e-05) | data +0.0336 miss 0.0200 lim 0.0340
+   pipe550    form +0.0086 (res/method spread 1.2e-05) | data +0.0164 miss 0.0078 lim 0.0340
+   pipe1000   form +0.0043 (res/method spread 9.5e-06) | data +0.0052 miss 0.0009 lim 0.0340
+   L6_ch1100      0.1389  spread 9.9e-06 argmax 70
+   L6_ch5186      0.0933  spread 1.2e-05 argmax 72
+   pl670      form +0.0047 (res/method spread 1.6e-05) | data -0.0043 miss 0.0090 lim 0.0340
+   pl670_end  form +0.0047 (res/method spread 8.7e-07) | data -0.0043 miss 0.0090 lim 0.0340
+   pl1000     form +0.0024 (res/method spread 1.5e-05) | data -0.0183 miss 0.0207 lim 0.0340
+   pl1000_end form +0.0024 (res/method spread 1.4e-06) | data -0.0183 miss 0.0207 lim 0.0340
+   pl4000     form -0.0014 (res/method spread 8.0e-06)
+   L6_pl4000      0.1066  spread 1.0e-05 argmax 71
+   pl4000_end form -0.0014 (res/method spread 1.7e-07)
+   L6_pl4000_end  0.1066  spread 1.3e-05 argmax 71
+  all consts neumann ch109 0.0404..0.0422
+  all consts free ch109 0.0426..0.0444
+  all consts neumann ch150 0.0318..0.0331
+  all consts free ch150 0.0319..0.0331
+  all consts neumann pipe180 0.0268..0.0279
+  all consts free pipe180 0.0268..0.0279
+  all consts neumann pipe361 0.0133..0.0139
+  all consts free pipe361 0.0133..0.0139
+  all consts neumann pipe550 0.0084..0.0088
+  all consts free pipe550 0.0084..0.0088
+  all consts neumann pipe1000 0.0042..0.0044
+  all consts free pipe1000 0.0042..0.0044
+  all consts neumann L6_ch1100 0.1349..0.1428
+  all consts free L6_ch1100 0.1349..0.1428
+  all consts neumann L6_ch5186 0.0902..0.0965
+  all consts free L6_ch5186 0.0902..0.0965
+  all consts neumann pl670 0.0046..0.0047
+  all consts free pl670 0.0046..0.0047
+  all consts neumann pl670_end 0.0046..0.0047
+  all consts free pl670_end 0.0046..0.0047
+  all consts neumann pl1000 0.0024..0.0024
+  all consts free pl1000 0.0024..0.0024
+  all consts neumann pl1000_end 0.0024..0.0024
+  all consts free pl1000_end 0.0024..0.0024
+  all consts neumann pl4000 -0.0014..-0.0014
+  all consts free pl4000 -0.0014..-0.0014
+  all consts neumann L6_pl4000 0.1032..0.1100
+  all consts free L6_pl4000 0.1032..0.1100
+  all consts neumann pl4000_end -0.0014..-0.0014
+  all consts free pl4000_end -0.0014..-0.0014
+  all consts neumann L6_pl4000_end 0.1032..0.1100
+  all consts free L6_pl4000_end 0.1032..0.1100

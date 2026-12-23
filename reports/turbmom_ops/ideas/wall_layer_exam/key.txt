@@ -1,0 +1,1 @@
+Card P: Marta form (a) and Idris 1a. Card Q: Marta two-sided smoothing. Card R: control, the driving-eddy form of S-DAMP-4 with A 24.9; known: fails on the thin inner cylinder and at pipe 361 and 550.

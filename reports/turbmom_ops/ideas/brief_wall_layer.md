@@ -49,7 +49,8 @@ Rise of S⁺ at fixed y⁺: mean of ln(S⁺/S⁺ at Re_τ 5186) over y⁺ 10 to 
 2. At least two forms of the same idea, built differently.
 3. How it gives B, or A and B from one cause; which number is exact, which is assumed, which constant is left. Constants may be set only on the plane channel, the smooth pipe, the flat plate without pressure gradient, decaying or uniformly sheared turbulence.
 4. What it says for a channel and a pipe at equal stress, and why nothing happens in the flat plate.
-5. No test that asks which flow it is. It must have a value where the wall stress is zero, on a curved wall, and far from any wall.
+5. *Known trap:* a height or strength written in the wall's own units has no value where the wall stress is zero. Two proposals have died of it.
+   No test that asks which flow it is. It must have a value where the wall stress is zero, on a curved wall, and far from any wall.
 6. One surprising prediction that a simulation could contradict.
 7. The nearest published idea you know, by name.
 Say what you read, what you remember and what you guess. Don't declare your own idea dead or true: someone else tests it.

@@ -1,0 +1,11 @@
+tau_w 1e-02  P raw 7.615e-03  P norm 7.694e-03  Q 2.476e-02  R 8.711598e-04
+tau_w 1e-04  P raw 6.367e-01  P norm 6.433e-01  Q 2.155e+00  R 8.320743e-04
+tau_w 1e-06  P raw 5.883e+01  P norm 5.944e+01  Q 2.152e+02  R 8.316661e-04
+tau_w 1e-08  P raw 5.869e+03  P norm 5.930e+03  Q 2.152e+04  R 8.316621e-04
+tau_w 1e-10  P raw 5.869e+05  P norm 5.930e+05  Q 2.152e+06  R 8.316620e-04
+tau_w 1e-12  P raw 5.869e+07  P norm 5.930e+07  Q 2.152e+08  R 8.316620e-04
+L4 cylinder r_w=22
+ R y_e 42.70
+ y=10  P G=-0.613  R G=-0.770
+ y=20  P G=-0.613  R G=-0.699
+ y=40  P G=-0.613  R G=-0.583

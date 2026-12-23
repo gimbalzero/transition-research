@@ -26,6 +26,7 @@ It uses only the two wall stresses and the gap, so no wiggle of the profile betw
 **My mistake in the first page:** I described this as "A for plane gaps, the zero of stress for annuli", which reads as a switch by flow, and you rightly refused that. It isn't one. The branch is on the *sign of the wall stresses,* exactly the branch version 1 already has. In a plane gap with opposite signs the two formulas coincide.
 
 **Against it**
+- **What a next version would break with it (Lena, 2026-12-23):** where both wall stresses are nearly zero and a body force drives the flow, the velocity difference changes by 39% with the ratio of two vanishing stresses. For one rule for every flow that is a serious fault; version 1 stays within 0.4% there.
 - Still a choice, not derived. The big length jump at the split stays (4.5 times at a stress ratio of 20).
 - Two expressions, where B had one.
 - In an annulus with both walls pulling the same way the position is a guess: with no pressure gradient it gives the inner wall more than half.

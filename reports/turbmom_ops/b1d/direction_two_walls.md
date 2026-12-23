@@ -144,6 +144,8 @@ The line rests; version 1 isn't changed for it.
 **First ideas** ([Marta](../ideas/wall_layer_marta.md), [Idris](../ideas/wall_layer_idris.md), separately, from the brief alone; not tested). Both arrive at carriers whose strength was set by the stress near y⁺ 51 to 53 and not where they act, which gives an even shortening of the length; and at an average of the shear over a reach for the shape at constant stress.
 Two cautions. The agreement is weak evidence: an even shortening of that size asks for a common factor of about 1 − 26/Re_τ, whatever the picture. And both say themselves that the two parts are one idea and not yet one equation. They resemble the driving-eddy form stopped in S-DAMP-4, so the archive is searched before anything is tested.
 
+**Outcome of the examination** ([verdicts and reading](../ideas/wall_layer_exam/verdicts.md)): both forms are dead as written, because they have no value at zero wall stress; the ideas are parked. The control passed every line although we know that it fails in friction, so the lines were too weak to recommend anything. **E4 still has no form.**
+
 **Against one mechanism for both** (Nadia's opinion, 3 to 1): the shape error stays in Couette flow and hardly changes from Re_τ 1000 to 5186, while the low-Reynolds-number response is absent in one and gone in the other. The inventors work from [the neutral brief](../ideas/brief_wall_layer.md) and don't know this.
 
 ## What would change my mind
