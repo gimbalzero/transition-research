@@ -1,0 +1,1 @@
+Sections B and C of ../../round_1/librarian/08_stir_the_spin_and_round_2.md answer Leila's question and the round-2 second versions' (stored there whole, as it came). The cards were closed when it arrived; the answers go out with the reply round.
