@@ -1,0 +1,98 @@
+# Supply across the layer, added to our own rule: paper study
+
+**Status: step 1 of 2, 2026-12-23. Not judged.** Paper and algebra only: no flow solved, nothing fitted, no new reading of flow data. Algebra: [script](../../../validation/turbmom_v2_supply_law.py), [log](../../../validation/turbmom_v2_supply_law.log), parts A1 to A5.
+Task: [fourth decision, point 8](version2_direction.md). Before it: [v2_supply.md](../ideas/v2_supply.md).
+
+## 0. Answer of step 1
+
+1. **Supply alone doesn't repair version 1.** The decision names one broken assumption; there are two. The strength of the turbulence is local, **and so is its size**: the length carries the factor `τ̂^p`. Carry the strength and keep the length, and the viscosity at zero stress is still zero.
+2. **That half has been run here already.** Result 50 is version 1's length with a diffused intensity. Drag moved by at most 0.1 point in every parallel flow, and its viscosity at the channel's centre stayed zero.
+3. **So the open question is the length,** and changing the length is what puts channel and pipe at risk.
+4. **At a stress-free wall the length decides the velocity law, not supply.** Supply with version 1's length makes it worse.
+5. **The supply constant can't come from the mean profile** at first order. The channel's energy budget, on the calibration list, might fix it.
+
+## 1. What breaks in version 1 (a)
+
+At high Reynolds number version 1 says `ν_t = l √|τ|`, with `l ∝ τ̂^p` near a zero of stress, p = 0.639.
+
+**Exact, no closure:**
+- *Energy.* Where the turbulent stress is zero, production is zero. Dissipation is positive wherever there are fluctuations. So the balance is closed by transport alone.
+- *Viscosity.* At the channel's centre stress and shear are both odd about the plane. If the averages are smooth and the shear has a simple zero there, `ν_t` is the ratio of two finite slopes: finite, not zero. (Smoothness and the simple zero are assumed, ledger 99.)
+- At an interior zero **without** symmetry the two zeros need not coincide. Then no scalar viscosity is right, and only the energy statement holds.
+
+**Two assumptions stand behind the zero.** V-A: the intensity is set by the stress at the point. V-B: the eddy size is set by the stress at the point, and by the wall that owns it. Taking them out one at a time (A1, A2):
+
+| Length | Intensity | Viscosity near an interior zero, power of distance | Velocity at a stress-free wall, power (Stratford: 0.5) |
+|---|---|---|---|
+| version 1 | local (**version 1**) | 1.139 | 0.861 |
+| version 1 | carried (Result 50) | **0.639, still zero** | **1.241, worse** |
+| finite, `κy` at every wall | local | 0.5, still zero | 0.5 |
+| finite, `κy` at every wall | carried (law L) | **0, finite** | 0.5 |
+
+- **A finite viscosity needs both.** The square-root law needs only V-B.
+- *Why the second row gets worse:* the intensity arriving from the strong side is swallowed at the wall. It is a high-Reynolds-number exponent, viscosity left out.
+- In the pipe the two exponents add to p + q = 0.991, a hair below 1. There a carried intensity would approach its centre value as distance^0.018, so practically never.
+
+*This table speaks about form. It doesn't say which benchmark rows are decided by what.*
+
+## 2. Exact limits, and what they fix (b)
+
+Notation: `ν_t = l q`, dissipation `q³/l`, supply `C d/dy(l q dq²/dy)`. C is `1/σ` of v2_supply.md.
+
+| Limit | What must hold | Constant fixed? |
+|---|---|---|
+| Constant stress, log law (A3) | `q² = τ` with `l = κy`. Holds for every C. Supply must vanish when `q²` is uniform | **κ only.** C drops out |
+| Linear stress, just off the wall (A3) | log slope changes by `(1 - A)/2` times the stress slope, `A = Cκ²/(2 - Cκ²)` | **no.** C and the length's first correction enter one sum; C's part is 0.02 to 0.07 for C 0.5 to 1.5 |
+| Stress-free wall (A2) | velocity as distance^0.5. Needs `l ∝ distance` from **that** wall and C < 4.1 | form only. Its slope would give C, but the slope isn't on the calibration list |
+| Shear-free layer (A4) | `q` as distance^-n, `C = 1/(6n²β²)` for `l = βy` | **no.** β is unknown and n is measured off the list. C from 0.5 to 4.2 for n 1 to 1.5, β 0.2 to 0.4 |
+| Centre of channel and pipe | `l`, `q`, `ν_t` finite and even; dissipation equals supply | one relation between C, the central length and the curvature of `q²`. **On the list,** if budgets may be used |
+| Wall and laminar limits | stress at least as y³; no `u_τ` in the damping, since it is zero at a stress-free wall | the damping constant A must be refitted if the length changes |
+| Decaying turbulence, homogeneous shear | no supply in either | no |
+
+**So one route to C is left inside the rules: the channel's energy budget.** An earlier data reading here found that plain diffusion with the simulated viscosity carries 0.82 to 0.92 of the measured flux at y/h 0.1 to 0.4, and 0.68 to 0.76 near the centre
+([hunt](../discriminator/hunt_k_diffusion.md)). That is C of about 1.1 to 1.5 **if** `q²` is a fixed share of `k`. It isn't one number, so even this gives a range. The boundary layer, also on the list, gave more (up to about 1.8 at its edge).
+
+## 3. Already ruled out, and why this is no repeat (c)
+
+| Earlier work | What it settles | What it leaves |
+|---|---|---|
+| **Result 50** | supply with version 1's length: walls unchanged, jets not fixed, wake and mixing layer worse | the length |
+| **Result 53** | that intensity plus a carried length relaxing to version 1's | zero at the centre again; boundary layers with pressure gradient fail badly |
+| **D7, `cpflow.py`, R87 to R99** | **the nearest relative, not named in v2_supply.md:** carried `k`, length from distance and an outer width. Wake constants, channel and pipe within 1.5% (D7) | its width is an integral of stress over the region a wall owns, so V-B half stays. Its Couette drag is low with that width (R99). **R89 ran it on Couette-Poiseuille flow; I haven't opened that** |
+| **D52** | carried `k` with dissipation `τ^{3/2}/L`: refuted in the Couette core; viscosity infinite at the channel's centre | L's viscosity is finite there. **The Couette verdict carries over,** see below |
+| **D62** | transport of the departure from version 1 only: no change in any parallel flow | nothing here |
+| **Judge on v2_supply** | L's algebra replays; S-A comes close to the square root, k-ω doesn't; ω and ε equations have no such layer | L beyond its replay wasn't checked |
+
+**D52's lemma holds for L with any length (A5).** At constant stress, `C(l q w')' = (w² - τ²)/(l q)` with `w = q²`. If production is below dissipation at the mid-plane, then `w > τ` there, `w` grows away from the plane, and production over dissipation is **largest** at the plane.
+The simulations quoted in D52 have it smallest there. So no law of this kind, whatever its length or constant, gives the Couette core. Version 1 doesn't either: its ratio is 1 everywhere. This isn't a reason to prefer version 1, but **no form in this study may claim plane Couette flow.**
+
+**Why it isn't a repeat:** the half that was tested (intensity) and the half that wasn't (a length that survives zero stress, in our rule) are now apart. **How far it is one:** law L is close to D7 with another outer length. If step 2 ends there, I will say so.
+
+## 4. Published, by name (d)
+
+| Name | What it is | How I know it |
+|---|---|---|
+| Prandtl 1945; Wolfshtein 1969 | carried energy with a prescribed length: **law L** | Prandtl through later papers; Wolfshtein not read |
+| **Townsend 1961**, equilibrium layers | shear from local stress **and its gradient**, through energy diffusion, with one constant B: the first-order and zero-stress limits of section 2 | abstract read; B named in the abstract of Crow 1968. The formula I know from memory only |
+| Crow 1968, turbulent Rayleigh shear flow | uses Townsend's relation down to zero wall stress; that profile "is found to depend sensitively on B" | abstract read |
+| Prandtl's extended mixing length | viscosity from first **and second** derivative of the velocity: finite where the shear vanishes, **without any transport** | formula read in Hutchinson et al. 2021 |
+| Stratford 1959 | square-root law at zero wall stress | through later papers |
+| Eskinazi & Erian 1969; Hanjalić & Launder 1972 | zeros of stress and shear apart, negative production; asymmetric channel | search summaries only |
+| Briggs et al. 1996; Cazalbou & Chassaing; Oberlack & Guenther 2003 | shear-free layers in one- and two-equation models | abstract; search summaries |
+
+**Novelty: none for the supply term.** Not found in these few searches: the table of section 1 for a stress-dependent length. No formal prior-art check was made.
+
+## 5. What step 2 would look at (named, not worked out)
+
+1. **Law L:** carried intensity, length from the distances to both walls.
+2. **Carried intensity inside version 1's own length:** `τ̂` in `τ̂^p` replaced by the carried `q²` over the wall's stress. It leaves the constant-stress limit alone and is finite where `q` is. It still needs an answer at a stress-free wall, which "owns nothing".
+3. **Prandtl's extended mixing length:** no transport, as the rival that shows whether supply is needed at all.
+
+All three count, even if one is dropped at once.
+
+## 6. Not checked, assumed, seen
+
+- **Assumed:** gradient diffusion, one length for viscosity and dissipation, a smooth centre.
+- **Not checked:** Townsend's formula at its source; whether `q²` is a fixed share of `k` in the channel; how much channel and pipe lose with a new length; free shear, which has no wall to give a length.
+- **Seen while reading what the task names, or its sources:** older in-house errors of version 1 and of standard models on channel, pipe, open channel, Couette and free shear (SPEC section 9, D7, D52, Results 50, 53, 99), the counts by family in the decision, and pass counts in `v1r_freeze.md`.
+  None sets anything here. Lines naming KKH, CPQS or injection were filtered out of the searches of results, though the ranges in Results 50 and 53 come from the same scorecards. No scores file, sealed file or injection data was opened.
