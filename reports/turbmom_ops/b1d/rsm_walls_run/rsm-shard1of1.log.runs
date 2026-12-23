@@ -1,0 +1,1 @@
+# launch 2026-12-22T19:38:54Z commit c4559a0f mode fresh: /usr/local/bin/python /home/user/rsm_run_walls_checkout/tools/b1d_rsm_walls.py shard --shard 1/1 --out /home/user/rsm_run_walls_out --ledger /home/user/rsm_run_walls_checkout/reports/turbmom_ops/b1d/rsm_walls_runs.jsonl --run-rows
