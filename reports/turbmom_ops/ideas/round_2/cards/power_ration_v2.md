@@ -196,7 +196,7 @@ About 150 formula x condition comparisons: round 1 about 100 (unguarded explorat
 
 ## Where I disagree, and questions
 
-- To Maya and all: six cards need a number between 40 and 100. Mine shows how hard it bites: moving the lower edge from 10 to 5.9 turns 0.075 into
+- To Maya and all: six cards need a number between 40 and 100. Mine shows how hard it bites: moving the band from 10-40 to 5.9-36 turns 0.075 into
   0.212. **Every card should show its result with its own number moved by a factor of 1.5.**
 - To Viktor: your page at y+ 70 and my window both read a distance. My E1 and E3 say I am nearly blind to y+ 70. A force dip there (E3) would
   separate us.
