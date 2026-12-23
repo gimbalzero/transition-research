@@ -470,6 +470,32 @@ solve; no record). On the coordinator's standing order it is in the run list as 
 command was restarted at 52dfa9cf as attempt 2, alone, with run 1's permission file put back with its original contents
 (removed again when the part is written). The per-wall run was already complete and pushed.
 
+**Standby copy of part 032:** one standby start on the coordinator's machine stopped without a record at about 01:35 UTC
+on 2026-12-23; none since. Attempt 2 on this machine is the only copy. The cause of the restart at about 01:22 UTC is not
+established.
+
+## 20. Sign of omega^(-1/2) and of k (before any value was read)
+
+The solvers' omega variable is S = omega^(-1/2), used as max(|S|, 1e-30): a state with S through zero would be hidden,
+not seen. It cannot arise here, by construction, at any node of any accepted or check solve:
+
+| path that makes or moves a state | why S > 0 and each normal stress > 0 (so k > 0) |
+|---|---|
+| starting fields (one-wall, own-wall, sink, supersonic) | k = u_tau^2/0.3, falling as d^2 to a wall (d > 0 at every node), or a positive ambient value; omega a maximum including 6 nu/(beta d^2) > 0 |
+| Newton step and pseudo-time march, wall flows (`Solver._limit`; the graded grid and the Cheng flow use it unchanged) | S kept in 0.5 to 2 times its previous value; each normal stress at least 0.2 times its previous value |
+| the same, sink and supersonic (`Sink.limit`, `Compressible.limit`) | the same two rules |
+| move to a finer grid or new domain (`interpolate`, `_move`, `sink_move`) | linear interpolation of positive values; below the first node a positive fraction of it (a wall's zero is at the wall face, not a node) |
+| tighter tolerance, doubled domain, finer grids, sink ambient steps | the solves above, started from the states above |
+
+A state with a non-finite entry is rejected (Newton) or ends the march with the previous state. **One state is not a
+solve:** the held-row correction evaluates the outputs at q + J^-1 R without the limiter, only when that correction
+exceeds 1e-5 and only to measure how far the quantity would move; the wall quantities do not use S.
+
+Test off the rows (`validation/turbmom_b1d_ssglrr_positivity.log`; 24 stand-in cases of all five solver variants, both
+starts, to 200 cells): no non-positive node value in 15055 states, 164 solves (141 converged). Smallest over converged
+solves: S/max S 6.9e-6, k 6.5e-13, normal stress 1.7e-13 (the sink's outer flow, where the ambient k is that small by
+design). No sign-only replay of the records is therefore needed.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the

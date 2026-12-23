@@ -46,6 +46,9 @@ FRONT = (
     "Free shear is absent: it is not solved for this column (unfinished). Its rows read \"not run\".",
     "Second code: this model's own, written from the TMR text; no other model's comparison is used. Logs: "
     "validation/turbmom_b1d_ssglrr_compare.log, _extremes.log, _rotation.log, _more_compare.log.",
+    "Sign: omega^(-1/2) and every normal stress (so k) are positive at every node of every accepted and check solve by "
+    "the solvers' starts, grid transfers and step limiter (baseline_rsm.md section 20; "
+    "validation/turbmom_b1d_ssglrr_positivity.log, off the rows).",
 )
 
 
