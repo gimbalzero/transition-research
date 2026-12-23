@@ -1,0 +1,8 @@
+Written 2026-12-23T16:59:10Z, before computing the new control. Edda, on v2 at 6aac411d.
+Wording: the eight changes are in. Description: version 1's pipe 181 error is +4.6, not +4.7; +2.9 at channel 150 is undecided (not said); W4 killed no control (not said).
+Open: (1) the verdict rule of draft 1 (excluded / not excluded / worth a plan, what undecided counts as) is gone; (2) a flow the guard stops has no verdict;
+(3) W4 does not say |miss|. 
+New control: named after the table's number, but built only from the 0.017 already in the brief, both signs, nothing free. Not blind: by hand it gives about 1% in C_f,
+so it can hardly fail. Fair as a floor (the lines are no tighter than the data's shear scatter); it does NOT stand for "a sound law built independently passes".
+Method: D = integral over y+ 10..40 of S(exp(+-0.017)-1) w dy, w = (1-y/Re)^2 pipe, (1-y/Re) channel. At equal Re_b: error = (1 + D/(U_b+ + s))^-2 - 1,
+s = dU_b+/dln Re_tau at fixed law, taken from the data: neighbouring pipes (El Khoury files) and the two Iwamoto channels; checked with s = 0 and 4. No solve.

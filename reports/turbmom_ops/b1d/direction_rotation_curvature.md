@@ -8,7 +8,8 @@ Clara, 2026-12-23, half a page asked for by the coordinator. **Nothing started.*
 - *But its simplest form is already in trouble.* One redistribution law, linear in the stress, fixed constants, exact symmetries: once it matches plain shear it has no equilibrium at zero absolute vorticity ([algebra](what_a_rule_needs.md), T1), where the simulation we hold keeps its turbulence, at low Reynolds number. That this kind of law restabilises too early is published. Two published cubic laws were tried in the rotating pipe and did worse in swirl than SSG.
 
 **The question I'd ask first: are weak rotation and weak curvature the same thing?** In the exact production terms they are, after a known change of variable. If they are the same in reality too, one local law can serve both. If curved walls respond much more, the extra comes from the wall or from transport, and no local balance will ever give it.
-- *Signs that they aren't the same:* the mixing length is multiplied by 1 − β·(rotation number) for small rotation. Local stress laws give β of 2.3 to 4 (judge); convex walls 7 to 10 (ledger 69, second-hand, a whole layer's response and so not like for like); our own old fit for rotation 2.3.
+- *Withdrawn as a sign (2026-12-23):* I had set "convex walls respond with 7 to 10" against 2.3 to 4 for local stress laws. **Nobody here has read a source for 7 to 10.** It comes from a search snippet of Bradshaw 1973, which gives 4.5 for concave walls beside it.
+  What has been read ([NASA CR-3391](https://ntrs.nasa.gov/api/citations/19810010886/downloads/19810010886.pdf), page 3, on Bradshaw 1969): the law 1 + β Ri was carried over from stratified air layers, its constant "of the order of 10" *inferred by analogy from meteorological experiments*, and then extended to rotation. So it is an assumption that all three effects are alike, and no measurement that curvature and rotation differ. The question is open from scratch.
 
 **Evidence off the rows that could decide it**
 | | Flow, none of them scored | Tells |
@@ -23,6 +24,11 @@ Clara, 2026-12-23, half a page asked for by the coordinator. **Nothing started.*
 - *Same slope everywhere:* Rosa's line comes next, with a redistribution law that isn't linear with fixed constants, and its first hurdle is zero absolute vorticity, on paper.
 - *Curved walls respond more:* two mechanisms. Then the rotating channel (12) and the curved channel (10) are separate lines, and transport across the layer comes back for the curved one.
 - *Can't be told from these data:* likely enough (I'd say two in five). Then this block has no cheap test, and it goes to an idea round as it stands.
+
+**Sources found** (Iris, conditions only; no result was passed on)
+- *Convex flat-plate layers, tabulated and open:* Gillis & Johnston, NASA CR-3391, thickness over radius 0.05 and 0.10; So & Mellor, NASA CR-1940, stronger, varying radius. *Weaker ones, about 0.01* (Meroney & Bradshaw; Muck, Hoffmann & Bradshaw): no open copy or table found.
+- *Channels at very weak rotation:* named cases exist (for example Nakabayashi & Kitoh 2005, up to 0.056; Kristoffersen & Andersson 1993), none with data known to be available. No value may be read before the coordinator has seen the list, because the family is scored.
+- While reading page 3 I saw general statements on the direction of curvature effects in the introduction of CR-3391. No table was opened.
 
 **My choice:** this comparison, before any model. First step a source search for rows 2 and 3 and one page of algebra that puts both flows in the same variable; line written first. Rosa for the algebra, Felix to check it. The rotating pipe stays out: its swirl needs its own argument.
 **My doubt:** an answer here opens a line, it doesn't give a form. And the best-known fact, that these rows are passed by almost no model, says that the form will be hard.
