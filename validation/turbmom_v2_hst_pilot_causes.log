@@ -14,3 +14,8 @@
 6. Rough cost at R = -1 of a higher Reynolds number, grid ~ Re^(3/4), from 0.39 s per step at 1.49 M points (code page) and 97 steps per shear time (R = 0 pilot so far)
    S Lz^2/nu 2000: 4.8 M points, 163 steps per shear time, 1.2 s per step: 400 shear times 0.9 machine-days, 3100 7
    S Lz^2/nu 3000: 11.9 M points, 221 steps per shear time, 3.1 s per step: 400 shear times 3.2 machine-days, 3100 25
+7. Whole campaigns: 4 cores, 0.26 s per step and 97 steps per shear time for A1 at S Lz^2/nu 1000 (seconds from the code page, steps from the R = 0 pilot so far); grid ~ Re^(3/4)
+   A1, A2 (2.15 x), A1c and Ec (0.21 x each), E; 3100 shear times each; two pilots of 400
+   S Lz^2/nu 1000: E as dear as A1 4.4 machine-days, E twice as dear 5.6; R = 0 part alone (A1, A2, A1c) 3.0
+   S Lz^2/nu 2000: E as dear as A1 35.0 machine-days, E twice as dear 44.6; R = 0 part alone (A1, A2, A1c) 24.3
+   S Lz^2/nu 3000: E as dear as A1 118.0 machine-days, E twice as dear 150.7; R = 0 part alone (A1, A2, A1c) 82.1

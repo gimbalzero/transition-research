@@ -23,8 +23,8 @@
 | too coarse, step too large | k_max η above 1.5 while it lived is likely but wasn't printed apart; 47 to 60 steps per shear time then | unlikely |
 | **Reynolds number too low** | see below | **the likeliest** |
 
-**Published:** Lesur & Longaretti 2005 (periodic shearing box, cubic, side d; read in part) followed turbulence at and beyond R = -1. Their stress fit has the constant **3000 at R = -1 and 1250 at R = 0** in S d²/ν; they link the difference to the different transition Reynolds numbers at the two limits. They count turbulence as sustained if it lasts 200 shear times.
-- Ours is 1000 by the span, 4000 by the gradient side, 3300 by the volume. **By the span we are three times below their value at R = -1; by the other two about at it.** Their box has another shape, so this supports the explanation and doesn't prove it.
+**Published:** Lesur & Longaretti 2005 (periodic shearing box, cubic, side d; read in part) followed turbulence at and beyond R = -1, counting it as sustained if it lasts 200 shear times. *Corrected after reading their figures:* the lowest S d²/ν with sustained turbulence is **about 4600 at R = -1** (their printed fits, figure 7, taken to R = -1) and **about 1500 at R = 0** (figure 4, by eye). My first version quoted 3000 and 1250, which are constants of their stress fit, not thresholds. A later paper (Rincon et al. 2007) quotes about 1500 at R = -1 from the same work; that doesn't match the figure.
+- Ours is 1000 by the span, 4000 by the gradient side, 3300 by the volume: **below their value at R = -1 by any of these.** Their box has another shape, so this supports the explanation and doesn't prove it.
 - The first gate had said from memory that sustained turbulence near R = -1 is a matter of the Reynolds number. I fixed the size from the cost at R = 0 and didn't check R = -1 against a source. **That was my omission.**
 
 ## 3. What it may and may not mean

@@ -23,3 +23,9 @@ for Re in (2000, 3000):
     pts_, st = 160 * 112 * 56 * g**3, 97 * g
     s = .39 * pts_ / (144 * 144 * 72)
     print(f"   S Lz^2/nu {Re}: {pts_/1e6:.1f} M points, {st:.0f} steps per shear time, {s:.1f} s per step: 400 shear times {400*st*s/86400:.1f} machine-days, 3100 {3100*st*s/86400:.0f}")
+print("7. Whole campaigns: 4 cores, 0.26 s per step and 97 steps per shear time for A1 at S Lz^2/nu 1000 (seconds from the code page, steps from the R = 0 pilot so far); grid ~ Re^(3/4)")
+print("   A1, A2 (2.15 x), A1c and Ec (0.21 x each), E; 3100 shear times each; two pilots of 400")
+for Re in (1000, 2000, 3000):
+    g = (Re / 1000)**.75
+    day = .26 * 97 * g**4 / 86400
+    print(f"   S Lz^2/nu {Re}: E as dear as A1 {day*(3100*4.57+800):.1f} machine-days, E twice as dear {day*(3100*(4.57+1.21)+1200):.1f}; R = 0 part alone (A1, A2, A1c) {day*3100*3.36:.1f}")
