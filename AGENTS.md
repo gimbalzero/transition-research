@@ -120,7 +120,8 @@ These keep the results believable. They bind every session, and speed is never a
   someone thinks and what they notice. It never changes evidence, limits, closed files or a verdict. Judges, referees and examiners get a name and a neutral role only.
 - **Few messages between sessions.** Each one wakes a session that reads its whole history again. Write **at once** when something
   succeeds, fails, stalls or turns out differently than expected, also in the middle of a job, and when a decision is needed (owner, 2026-12-23); sealed runs report their state, never values.
-  Routine progress ("still running", as planned) goes into the pushed branch, not into a message. All points in one message; no thanks, no "received", no question the committed files answer. One background wait per run. A session whose job is done is archived; a new job goes to a fresh session.
+  Routine progress ("still running", as planned) goes into the pushed branch, not into a message. **On a long job the coordinator or lead may ask for progress at any time** (owner,
+  2026-12-23), after a look at the branch: how far, expected end, anything odd. A long job therefore keeps those three in one status line, pushed with its saved progress. All points in one message; no thanks, no "received", no question the committed files answer. One background wait per run. A session whose job is done is archived; a new job goes to a fresh session.
 - **Safety stops are respected** (owner, 2026-12-23). Nobody asks a colleague to search, copy or quote its session transcript, its thinking or its context, and nobody
   does so with its own. Ask what was done, and read committed scripts, logs and pages. After a stop: drop the request, don't reword it, tell the parent; the parent
   tells the coordinator, who tells the owner. If later work is still needed, a fresh session gets it, briefed from committed files only.
