@@ -105,3 +105,7 @@ The four lists that exist stay, with this note: they were asked for as a search 
 **For the reply round** (coordinator): the sessions of Leila and Viktor aren't written to again, because the app may keep stopping them. A fresh session per card, briefed only from the committed cards, scripts and the examiners' reports. No brief asks for a session's record, thoughts or context.
 *For whoever draws up the list for the book:* the second card's sentence that no data-only condition was evaluated isn't to be relied on; the ruling at the head of the card overrides it (Viktor's own word).
 
+**Layout done, first build.** sha256 of the order: `f21f4e1a0251f90a2aca65e2f2e3153f27a1c03618557242ee5331bacb4437d7` (order with the coordinator only). All eight scripts give the originals' numbers at six flows (within 2e-15). Cards 7077 to 7575 characters.
+*Findings of the layout:* one law can't be coded from its card's text alone (how it continues away from the wall in each geometry stands only in its script); one card's text and script differ in an integration limit on the plate, and the card in the folder says so.
+*Slip (Maya):* checking the branch for reserved numbers, a search printed one row of the signed lines (W2: flows and limit) to me.
+
