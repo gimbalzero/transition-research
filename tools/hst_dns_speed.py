@@ -29,9 +29,9 @@ def regrid(src, grid, box=None, workers=4):
 def main(ckpt, spin_grid, grids):
     base = hst_dns.HST(spin_grid, BOX, S=1.0, nu=BOX[2] ** 2 / RE_Z, workers=4)
     base, series = hst_dns.load_checkpoint(ckpt, base)
+    # k_max eta below needs the dissipation; it and k are not printed as such (together they would give b12)
     eps = np.mean([r["eps"] for r in series[len(series) // 2:]])
-    k = np.mean([r["k"] for r in series[len(series) // 2:]])
-    print(f"state: S t {base.t:.1f}, mean over the second half k/(S Lz)^2 {k / 4:.3f}, eps {eps:.4f}")
+    print(f"state: S t {base.t:.1f}")
     for name, grid, *box in grids:
         sim = regrid(base, grid, *box)
         sim.step(cfl=0.8, dt_max=0.05)
@@ -52,4 +52,4 @@ if __name__ == "__main__":
     wide = (9.0, 6.0, 2.0)                               # 1.5 times longer and higher over the span
     main(sys.argv[1], (120, 96, 48), [("small", (160, 112, 56)), ("small 2/3", (108, 72, 36)),
                                       ("wide", (240, 160, 56), wide), ("wide 2/3", (160, 108, 36), wide),
-                                      ("96x96x48", (96, 96, 48)), ("144x96x48", (144, 96, 48))])
+                                      ("108x76x38", (108, 76, 38)), ("96x96x48", (96, 96, 48)), ("144x96x48", (144, 96, 48))])

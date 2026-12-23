@@ -164,3 +164,33 @@ def test_the_wall_time_pause(tmp_path, capsys):
             "--energy", "0.1", "--k-peak", "4", "--workers", "1", "--t-end", "1.5", "--wall-minutes", "1e-9"]
     hst_dns_run.main(args)
     assert "paused: " in capsys.readouterr().out
+
+
+def test_the_line_mode_s_dissipation():
+    """only the line mode present: its dissipation tensor is the whole one, 2 nu kz^2 of its stresses."""
+    Lz, nu = np.pi, 0.02
+    sim = hst_dns.HST((12, 12, 12), (2 * np.pi, 3.0, Lz), S=1.0, nu=nu, workers=1)
+    sim.u[0, 0, 1, 0] = sim.u[0, 0, -1, 0] = 0.1
+    sim.u[1, 0, 1, 0] = sim.u[1, 0, -1, 0] = -0.05
+    r = sim.sample()
+    for n in ("11", "22", "12"):
+        assert np.isclose(r[f"eps_line_{n}"], r[f"eps_{n}"], rtol=1e-12)
+        assert np.isclose(r[f"eps_line_{n}"], 2 * nu * (2 * np.pi / Lz) ** 2 * r[f"R_line_{n}"], rtol=1e-12)
+
+
+def test_a_checkpoint_with_fewer_columns_still_resumes(tmp_path, capsys):
+    """a run started before a column was added keeps its columns."""
+    import hst_dns_run
+    ckpt = str(tmp_path / "o.npz")
+    args = ["--ckpt", ckpt, "--grid", "24", "24", "24", "--box", "6", "4", "2", "--re-z", "200", "--energy", "0.1",
+            "--k-peak", "4", "--every", "0.1", "--workers", "1"]
+    hst_dns_run.main(args + ["--t-end", "0.7"])
+    with np.load(ckpt) as z:
+        old = dict(z)
+    keep = [i for i, k in enumerate(old["keys"]) if not k.startswith("eps_line_")]
+    old["keys"], old["series"] = old["keys"][keep], old["series"][:, keep]
+    np.savez(ckpt, **old)
+    hst_dns_run.main(args + ["--t-end", "1.5"])
+    with np.load(ckpt) as z:
+        assert list(z["keys"]) == list(old["keys"]) and len(z["series"]) > len(old["series"])
+    assert "done:" in capsys.readouterr().out

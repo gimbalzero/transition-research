@@ -55,7 +55,7 @@ def main(argv=None):
         sim.random_field(a.seed, a.k_peak, a.energy * (S * Lz) ** 2)
         series = [sim.sample()]
     saved = time.time()
-    began, first_step, first_time = saved, sim.steps, sim.t
+    began, first_step = saved, sim.steps
     while S * sim.t < a.t_end - 1e-9:
         sim.step(cfl=a.cfl, dt_max=0.05 / S)
         # the sample times are read off the last sample's time, which is in the checkpoint
@@ -73,7 +73,7 @@ def main(argv=None):
     seconds = time.time() - began
     hst_dns.save_checkpoint(a.ckpt, sim, series)
     if sim.steps > first_step:
-        print(f"cost: {(sim.steps - first_step) / (S * (sim.t - first_time)):.1f} steps per shear time, "
+        print(f"cost: {sim.steps / (S * sim.t):.1f} steps per shear time (whole run), "
               f"{seconds / (sim.steps - first_step):.3f} s per step (samples included)")
     keys = list(series[0])
     with open(f"{a.ckpt}.sealed.csv", "w", newline="") as f:           # every sample, raw: b and pressure are in it
