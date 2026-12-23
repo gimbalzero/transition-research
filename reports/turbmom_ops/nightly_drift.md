@@ -455,11 +455,25 @@ on AVX2). The state is the same; AVX-512 rejects it on free-stream rounding. No 
 are at 400/800 and 800/1600. In general one could: a failed solve removes the pairs that use its grid. What this means
 for the published run is on `b1d/baseline_ke.md`.
 
-**`turbmom_b1d_residual_d`: verdicts and counts differ; no class log, for the judge.** The emulated replay equals the
-runner's output line for line. Solves above the criterion 159 against 155; NOT HARMLESS 32 against 30; accepted 11
-against 8, two of them NOT HARMLESS against none; one check solve against none. The added accepted and check solves are
-the k-omega sink part `kw 81` that the judge ruled on for part B (`b1d/sink_kw_free_stream.md`): states with an invalid
-omega called converged on AVX2. The other unmatched lines are finer solves near the criterion.
+**`turbmom_b1d_residual_d`: the record of a ruled finding, not drift**
+([ruling](judge/b1d_class_logs_ke_residual_d.md), conditions B1 to B6). The script now counts, on every converged solve
+it replays, interior nodes with k <= 0 or the omega variable <= 0, and prints "INVALID STATE" with the old word beside it;
+side solves with a w equation print max|w|/max|u|. Added after the ruling; the criterion, the two limits and every old
+number are unchanged. The AVX-512 `.log` was remade: its old lines are identical, 0 invalid of 723 converged solves.
+`turbmom_b1d_residual_d.x86v3-haswell.log` is a full replay on the emulated class whose old lines equal the runner's
+artifact: 5 invalid solves (200 intervals 2, 400: 2, 800: 1), 3 of them among those the measures call harmless. The
+verdicts and counts differ from AVX-512 for three causes:
+
+1. **The solved state differs.** On AVX2, start 1 of the k-omega sink part `kw 81` has those five states with
+   omega^(-1/2) <= 0 ([finding](judge/b1d_kw_sink_omega_sign.md), ruled before). This gives 11 against 8 accepted, 1
+   against 0 check, 32 against 30 NOT HARMLESS.
+2. **A finer residual sits near the 1e-4 line.** Three SST solves at 1600 intervals cross it (`channel.Ub.Re547` and
+   `rough_channel.dU.Retau750.kplus75` start 2 on AVX-512 only; the latter's start 1 on AVX2 only). `kw 81` also gains one
+   1600 solve on AVX2 with rel 0.25 and correction 1.2e290, which is not near the criterion (the sink page calls it an
+   outer-edge step that no record rests on; the judge did not confirm that).
+3. **The statistic is 0/0.** All 28 side-solve NOT HARMLESS lines, on both classes, are the w equation of a rotating pipe
+   in the inertial-frame solve, where w is zero to rounding: rel is 1 by construction and node, sign and glob are noise.
+   The old word and count stay; the line now says the measure is undefined.
 
 **`turbmom_b1d_solver_residual`: rounding only; class reference from the runner (coordinator instruction, 2026-12-23).**
 `turbmom_b1d_solver_residual.x86v3-haswell.log` is the output of GitHub's runner (artifact `replay-diffs-pool1`); the
