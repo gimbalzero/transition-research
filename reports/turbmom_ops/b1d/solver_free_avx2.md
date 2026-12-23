@@ -11,7 +11,8 @@ In progress.
 | log | result |
 |---|---|
 | exact, serr, mms, mms_limiters, mms2, mms3, mmsfine, rowlimit | identical (within the comparison's tolerance) |
-| residual | 27 lines differ, all "largest value and where" lines of round-off size; counts and statuses the same; class log committed |
+| residual | only "largest value and where" lines; counts and statuses the same. After the print floor (section 12 of the verification page) one line differs (a measure (1) maximum, 1.4e-6 against under 1e-7, limit 1e-4); class log |
+| second_high_r | identical |
 | offrow, positivity | identical |
 | residual_detail, residual_kw | k-omega measure (1) verdict flips in 4 of 94 accepted solves (1 fail to pass, 3 pass to fail), with node counts and largest values; run and solve statuses the same; class logs committed |
 

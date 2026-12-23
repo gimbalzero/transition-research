@@ -415,4 +415,11 @@ of the plane-jet k-omega case that had crashed agree exactly with each other. Co
 - **Second machine class** (AVX2, emulated; `solver_free_avx2.md`): k-omega measure (1), which had already failed on
   AVX-512 (section 9c), changes its verdict in **4 of 94** accepted solves between the classes (1 fail to pass, 3 pass to
   fail; altered-constant jets and plane wake). No run or solve status changes and no limit is changed.
+- **The residual logs' print was changed after CI** (AVX-512 AMD EPYC 9V45, run 51247375118: two largest values of order
+  1e-11 sat at another node and grid than in the committed log). `..._residual.py` now prints a largest value under 1e-7
+  as "below 1e-07", without digits or place; the limits (1e-4, 1e-4, 1e-5), the counts above them and the statuses are
+  untouched. 1e-7 is 100 times under the tightest limit, and places move at values up to 4e-8 between classes. Both logs
+  that use this print (`..._residual`, `..._residual_kw`) were remade; numbers quoted in 9a to 9c are from the first
+  print. The CI runner on real AVX2 (AMD EPYC 7763) printed the same ten differing lines of `..._residual_detail` as the
+  emulation, so the class logs rest on more than the emulation there.
 
