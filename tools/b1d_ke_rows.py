@@ -326,8 +326,10 @@ def save_free_solves(ke, saved):
     saved.mkdir(parents=True, exist_ok=True)
 
     def solve(run, layer, U, g, edge, cold=False):
-        what = [run.flow, run.model, run.mult, run.stage, run.base, run.checked, run.level_now, run.tol, run.path, cold,
-                layer.n, sorted(g.items()), edge.omega, edge.k, edge.nt, sorted(U)]
+        # plain floats: a numpy float and the same number read back from disk have different repr
+        what = [run.flow, run.model, float(run.mult), run.stage, int(run.base), int(run.checked), int(run.level_now),
+                float(run.tol), run.path, bool(cold), int(layer.n), sorted((k, float(v)) for k, v in g.items()),
+                float(edge.omega), float(edge.k), float(edge.nt), sorted(U)]
         key = hashlib.sha256(repr(what).encode())
         for array in [layer.x, *(U[v] for v in sorted(U))]:
             key.update(array.tobytes())

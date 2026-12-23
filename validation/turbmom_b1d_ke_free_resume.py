@@ -66,7 +66,8 @@ def case(job):
                 continue
             new = int(again.stdout.split()[-1])
             lines.append(f"{name}: {total} solves; killed after {stop} (exit {killed.returncode}, {kept} on disk), "
-                         f"{new} solved on the second call; record rows "
+                         f"{new} solved on the second call ({'none repeated' if new == total - stop else 'REPEATED'}); "
+                         f"record rows "
                          f"{'IDENTICAL' if rows_of(out, index) == want else 'DIFFERENT'}")
             shutil.rmtree(out)
     return lines
