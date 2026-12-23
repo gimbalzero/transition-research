@@ -14,7 +14,8 @@ CRITERION, fixed before this script was run, taken unchanged from parts B and D 
   a converged solve is solved when rel <= 1e-4 and shift <= 0.01;
   one with rel > 1e-4 is harmless only if glob <= 1e-4 and shift <= 0.01;
   PASS when every converged solve is solved or harmless.  A grid that does not converge is listed and not judged.
-No value of a row is printed and no row is solved.
+No value of a row is printed and no row is solved.  The node of the worst residual is not printed, and the unknown only
+where rel > 1e-4: at round-off level both differ from one processor to another.
 """
 import math
 import sys
@@ -160,8 +161,9 @@ def job(args):
             word = ("solved" if rel <= 1e-4 and shift <= 0.01 else
                     "harmless" if glob <= 1e-4 and shift <= 0.01 else "NOT HARMLESS")
             judged.append((word, rel, glob, shift))
-            lines.append(f"{head} n {n:5d} rel {rel:8.1e} in {worst[0]:2s} node {worst[3]:5d} glob {glob:8.1e} "
-                         f"corr {big:8.1e} shift/limit {shift:8.1e} {word}")
+            where = f" in {worst[0]}" if rel > 1e-4 else ""     # below that, which unknown is worst is round-off
+            lines.append(f"{head} n {n:5d} rel {rel:8.1e}{where} glob {glob:8.1e} corr {big:8.1e} "
+                         f"shift/limit {shift:8.1e} {word}")
     return lines, judged
 
 
