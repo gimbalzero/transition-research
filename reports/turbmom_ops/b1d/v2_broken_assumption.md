@@ -1,6 +1,6 @@
 # Which assumption broke in T-ID? What is proven, what is not, and how to tell
 
-**Status:** paper, 2026-12-23. **[Judged](../judge/v2_broken_assumption.md) at d1032a5b: SOUND WITH LIMITS;** the corrections are in the text. **Tests 1 and 2: [GO WITH CONDITIONS](../judge/v2_swap_test_gate.md) at 6887852b;** conditions C1 to C6 are in, in the judge's words; **both run once: Test 1 not decided, Test 2 holds (section 7), not audited yet;** Test 4 is a record; Tests 3 and 5 are dropped. Algebra and linear theory: `validation/turbmom_v2_broken_assumption.py` / `.log`. T-ID's MISFIT ([page](v2_tid.md), section 10) is upheld with limits.
+**Status:** paper, 2026-12-23. **[Judged](../judge/v2_broken_assumption.md) at d1032a5b: SOUND WITH LIMITS;** the corrections are in the text. **Tests 1 and 2: [GO WITH CONDITIONS](../judge/v2_swap_test_gate.md) at 6887852b;** conditions C1 to C6 are in, in the judge's words; **both run once: Test 1 not decided, Test 2 holds (section 7); [audit](../judge/v2_swap_test_audit.md): UPHELD WITH LIMITS, corrections in;** Test 4 is a record; Tests 3 and 5 are dropped. Algebra and linear theory: `validation/turbmom_v2_broken_assumption.py` / `.log`. T-ID's MISFIT ([page](v2_tid.md), section 10) is upheld with limits.
 Axes 1 stream, 2 gradient, 3 span; x = ε/(S k); time in S t.
 
 ## Answer
@@ -201,7 +201,7 @@ Test 3's 0.02 line rejects a true "trend only" world 92% of the time. Test 5 had
 - *A warning for Tests 1 and 2:* Speziale & Gatski call it ambiguous and misleading to split a model such as SSG into rapid and slow and test the parts. Here it bites in g1\* P b, which could belong to either. *Withdrawn:* running Test 1 both ways, which would have kept it from ever naming the rapid part. Its baseline now has g1\* = 0.
 - Linear theory from that report, read by eye at S t 2: b_22 -0.16, b_12 near -0.17. Here: -0.171, -0.165.
 
-## 7. Outcome of Tests 1 and 2 (2026-12-23, not audited)
+## 7. Outcome of Tests 1 and 2 (2026-12-23; [audited](../judge/v2_swap_test_audit.md), upheld with limits)
 Runner committed at 674f8c97 (10:40:24 UTC), Test 1's output at 862924aa (10:40:53), Test 2's at be8b7b64 (10:41:15). Each run once, output unedited: [Test 1](screens/swap_test1.txt), [Test 2](screens/swap_test2.txt). The start check passed; the clip never acted.
 
 ### Test 1: NOT DECIDED
@@ -214,6 +214,7 @@ Runner committed at 674f8c97 (10:40:24 UTC), Test 1's output at 862924aa (10:40:
 
 - *HOM25's own name may not be used as a finding.* In the rehearsals one paper alone was named wrongly in 21 to 31% of the sets where the papers differ, and these two papers do differ.
 - *Brethouwer misses the floor by 0.001 (0.039 against 0.040).* That isn't what decides it: its eR/e0 of 0.65 misses the 0.5 line as well.
+- **What decides it is series B at S t 10 and 12** (audit). There the run with the measured rapid part drifts off: b_22 by -0.066 and b_11 by +0.037 at S t 12. Series A stops at S t 8 and alone would read "rapid" (0.47), as would both series cut at S t 8 (0.48). *These variants were computed after the outcome; they show how close it was and don't change the reading.*
 - SSG's linear part and LRR read "rapid" in both papers. **They have no vote:** they do so too often in made-up worlds without a rapid fault.
 - My odds in the first version were 50% rapid, 45% not decided. The rule is not changed again and the test is not repeated.
 
@@ -230,5 +231,15 @@ Runner committed at 674f8c97 (10:40:24 UTC), Test 1's output at 862924aa (10:40:
 - It does not change how Test 1 is read (C6).
 - *Seen in the runner check, before the run:* with constant coefficients Brethouwer's range crosses 1.1, so there "against" could hardly have been earned.
 
+- *Where it stops* (audit): the drift belongs to the approach from isotropy. From S t 8 on Y is nearly flat, and one constant set fits each run's rapid part within about 0.006, though the two papers' sets differ. A coefficient that depends on b, on the history or on the eddies' direction would look the same here.
+- *Inexact isn't the same as harmful* (audit): more than half of the miss of T-ID's set in the rapid part is its choice of constants, not constancy itself.
+
+### The runner check
+In it only 1 of 3 *noisy* made-up sets with a rapid fault read "rapid". I then added the clean known-fault files, before the runner was committed. **That check shows that the files are read correctly. It does not confirm the 80% of the rehearsal.** (The audit's own 80 noisy sets with the runner's constants gave 69.)
+
 ### What stands
-A stress-only rapid term with constant coefficients is inexact, in linear theory and in these fast runs. **That this caused T-ID's MISFIT is not shown, and no cause is identified.**
+- A rapid part **linear in b with constant coefficients and g1\* ≥ 0** does not describe these three fast runs from S t 2 to 8. In linear theory it is inexact too (section 2). For stress-only forms in general the support is theory alone (E4), not these runs.
+- **That this caused T-ID's MISFIT is not shown, and no cause is identified.** The slow runs hold a large share of it.
+- Nothing follows for slow runs, steady shear or wall flows.
+
+*T-ID's Re_λ and early ε/k inputs:* two faults, verdict unchanged ([T-ID audit](../judge/v2_tid_audit.md), finding 4).
