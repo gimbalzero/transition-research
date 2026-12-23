@@ -17,7 +17,8 @@ DIR/ke_records/ with their own run list: nothing here is a record the frozen ada
 Not solved: injection/suction (F4, held back: not verified), rough walls (F5: the model has no defined form; the reader
 says so).  A wall run that is stopped goes on from its saved solves.  Free shear (--free) is a run of its own, one row a
 part, solved by the frozen free-shear solver through the reference runner's free_part (imported, not edited); a part
-that is stopped is solved again from the start.  The two reported free-shear flows are not solved.
+keeps every finished solve on disk and goes on after the last one (save_free_solves; shown bit-identical off the rows in
+validation/turbmom_b1d_ke_free_resume.log).  The two reported free-shear flows are not solved.
 
 Beside every row solved in r (pipe, annulus, rotating pipe, curved channel, supersonic pipe) the value with the tensor
 form of E is solved and stored ("e_tensor"): printed, never scored.  Sink rows store the accepted ambient level and, from
@@ -30,9 +31,12 @@ import fcntl
 import hashlib
 import json
 import math
+import os
 import subprocess
 import sys
 from pathlib import Path
+
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -314,7 +318,55 @@ def solve_wall(case, group, saved=None):
     return out
 
 
-def solve_free(rows, index, altered=False):
+def save_free_solves(ke, saved):
+    """every finished solve of the free-shear procedure is kept in `saved`; a solve whose whole input is met again is
+    taken from there (the fields, the constant, the solver's entry, the residual tests), so a stopped part goes on after
+    its last finished solve.  The solver is not edited: its FreeRun.solve is wrapped.  Returns the undo."""
+    run_class, plain = ke.KEFreeRun, ke.KEFreeRun.solve
+    saved.mkdir(parents=True, exist_ok=True)
+
+    def solve(run, layer, U, g, edge, cold=False):
+        what = [run.flow, run.model, run.mult, run.stage, run.base, run.checked, run.level_now, run.tol, run.path, cold,
+                layer.n, sorted(g.items()), edge.omega, edge.k, edge.nt, sorted(U)]
+        key = hashlib.sha256(repr(what).encode())
+        for array in [layer.x, *(U[v] for v in sorted(U))]:
+            key.update(array.tobytes())
+        path = saved / f"{key.hexdigest()}.npz"
+        if path.exists():
+            try:
+                with np.load(path) as stored:
+                    note = json.loads(str(stored["note"]))
+                    fields = {v: stored[f"field_{v}"] for v in U}
+            except Exception as e:                       # SPEC section 4: a fault of the machine, never a status
+                raise R.MachineFault(f"{path.name} cannot be read: {type(e).__name__}: {e}") from None
+            for v in U:
+                U[v] = fields[v]
+            g.clear()
+            g.update(note["g"])
+            run.record.append(note["entry"])
+            layer.last_check = tuple(note["last_check"])
+            ke.RESIDUALS.extend(tuple(x) for x in note["residuals"])
+            return note["ok"]
+        before = len(ke.RESIDUALS)
+        ok = plain(run, layer, U, g, edge, cold)
+        note = dict(ok=bool(ok), g={k: float(v) for k, v in g.items()}, entry=run.record[-1],
+                    last_check=layer.last_check, residuals=ke.RESIDUALS[before:])
+        part = path.with_suffix(".tmp")
+        with open(part, "wb") as f:
+            np.savez(f, note=json.dumps(note, default=float), **{f"field_{v}": U[v] for v in U})
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(part, path)
+        return ok
+
+    run_class.solve = solve
+
+    def undo():
+        run_class.solve = plain
+    return undo
+
+
+def solve_free(rows, index, altered=False, saved=None):
     """one free-shear row: the reference runner's two starts of the frozen procedure, with the model "ke" registered."""
     R.load(ROOT, "b1d_free")
     ke = R.load(ROOT, "b1d_ke_free")
@@ -324,7 +376,11 @@ def solve_free(rows, index, altered=False):
     if altered and any(not rid.startswith("altered.") for rid in rows):
         raise SystemExit("refused: the altered model solves its stand-ins only")
     ke.RESIDUALS.clear()
-    out = R.free_part(ROOT, MODEL, index, rows)
+    undo = save_free_solves(ke, saved) if saved is not None else lambda: None
+    try:
+        out = R.free_part(ROOT, MODEL, index, rows)
+    finally:
+        undo()
     for rid, rec in out.items():
         rec["column"] = COLUMN
         passed = {}
@@ -383,7 +439,11 @@ def _solve_and_record(args, index, rows, ids, lists):
         prov = provenance(kind)
         saved = None
         if kind == "free":
-            solved = solve_free(rows, index, altered=is_altered(args))
+            made = hashlib.sha256(json.dumps([prov["source_sha256"], rows[ids[0]]["flow"], ids, is_altered(args),
+                                              (ROOT / ALTERED).read_text() if is_altered(args) else ""],
+                                             sort_keys=True).encode()).hexdigest()[:12]
+            saved = Path(args.out) / "solves" / f"free_{index:03d}_{made}"
+            solved = solve_free(rows, index, altered=is_altered(args), saved=saved)
         else:
             case, group = cases(rows)[index]
             made = hashlib.sha256(json.dumps([prov["source_sha256"], case], sort_keys=True).encode()).hexdigest()[:12]

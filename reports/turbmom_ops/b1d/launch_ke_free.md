@@ -92,8 +92,11 @@ then `python tools/b1d_ke_rows.py start --free --out DIR --run-rows --jobs 4`. R
 (`tests/test_b1d_ke_rows.py`). One record per row, each sealed by its hash in the run list `ke_runs.jsonl`. A part that
 is stopped is solved again from its start. Permission file removed at the end.
 
-**Resume.** A part is one row and writes its record only at its end. Written parts are kept and skipped; a part stopped by
-a restart is solved again from its start (no saved intermediate solves): calling `start` again does both.
+**Resume.** A part keeps every finished solve on disk (`DIR/solves/free_NNN_*`, written atomically) and, started again,
+takes each solve whose whole input it meets again from there and goes on after the last one; the folder is removed once the
+record is written. Written parts are skipped: calling `start` again does both. Shown off the rows, stopped by killing the
+process after the first, a middle and the last but one solve: the record's rows are identical byte for byte to an
+uninterrupted run (`validation/turbmom_b1d_ke_free_resume.py`, `.log`).
 
 ## Reader
 
