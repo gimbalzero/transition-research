@@ -177,7 +177,9 @@ accepted mixing layer. No value of a record comes from it; the two-code comparis
 
 **The second code's floors** (the model page states none): `k >= 0.5 k_e`, `eps >= 0.5 eps_e` and
 `eps >= 0.3 k eps_e/k_e` in the coefficients, active at 235 quadrature points at the accepted solution. It cannot do
-without them: cut to 1/10 its iteration fails (the two starts give 0.068 and 0.0003) and removed it finds no solution.
+without them: cut to 1/10 neither start settles and the two do not agree, so there is no value, and removed it finds no solution.
+(Corrected 2026-12-23: this line gave the two starts' last iterates, 0.068 and 0.0003. They are not solutions and
+depend on the machine.)
 At 1/100, 4 points touch them and S is 0.070772 against 0.070763 (+0.012 %), a run its own settling test does not pass
 (`turbmom_b1d_ke_second_floors.log`). The first code has no floor and gives 0.070757, 0.008 % from the second code as it
 stands.

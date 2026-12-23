@@ -46,7 +46,7 @@ which derivation follows from each outcome is written down before any run ([thir
   Version 1 on free shear: [frozen with limits](judge/b1d_v1_free_gate_diffcheck.md); starts after the three standard models are published and judged there. S-A-RC and SST-VRC:
   sign counts by replay, running. Free shear: argued by construction on `solver_verification_free.md` section 9d; the judge decides in the audit whether that is enough.
 - **The gate for main is RED, 12:05 UTC, 2026-12-23** (full run 51300672876 on ca142264: all pools done, each with at least one difference; every cause is known). Repaired since and merged here: the restart
-  failure (`ssglrr_saved`), stale RC logs, `solver_residual` (class log). Being repaired: `ke_second_floors`, `rc_residual`, `rsm_free_second`.
+  failure (`ssglrr_saved`), stale RC logs, `solver_residual` (class log). `ke_second_floors` done 13:20 UTC. Being repaired: `rc_residual`, `rsm_free_second`.
   When they are in: a full run on this branch; green means that exact commit goes to main. Failed jobs are never rerun in the hope of a pass.
   Standard models, all published once and audited: S-A, k-ω, SST, k-ε, SSG/LRR-ω ([quote from its page](b1d/rsm_column/README.md)); S-A-RC and SST-VRC are side columns, never scored.
   The nightly failure on main (issue 10, `r62_wakes`) is a processor difference in rows that never converged; its class log is on main since 2026-12-22, after that nightly started, so the next nightly should pass and close the issue.
