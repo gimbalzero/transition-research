@@ -78,6 +78,9 @@ counts from this page.**
    032, 033 and per-wall parts 016, 017, all unconverged. Only Ro 2.1 has a converged solve whose nodes a replay can test.
    Since: the replay of per-wall 017 is in (identical, no converged solve), and of per-wall 016, the Ro 2.1 rows
    (identical, one converged solve, node residual 1.9e-15, no non-positive node): 101 of 105 parts replayed.
+   Since: run 1 parts 027, 028, 032 and 033 are in, all identical with no non-positive node (027 has one converged solve,
+   node residual 1.9e-16; the other three have none, so no node of theirs was tested): 105 of 105 parts replayed, none
+   differs, and nothing is pending.
 
 Also stale in the published files: the scorer's "69 of the 108" and "25 centres" stand in the tables (the note above them
 corrects the count); "Results may be called converged 1-D scores" stands although seven rows are unconverged; and

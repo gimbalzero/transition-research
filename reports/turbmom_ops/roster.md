@@ -43,9 +43,11 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Rosa** | Reynolds-stress model, SSG/LRR-omega | Reynolds-stress modelling | patient, exact, distrusts a number seen once | final run going |
 | **Simon** | our own turbulence simulation code | direct numerical simulation | steady; would rather report a miss than explain it away | run going |
 | **Walter** | benchmark row runner | benchmarking and reproducible computing | wants every result repeatable by a stranger | waiting for the full test run |
-| **Nadia** | turbulence supplied across the layer | non-local transport, atmospheric boundary layers | looks for where the energy came from | standby |
+| **Nadia** | turbulence supplied across the layer | non-local transport, atmospheric boundary layers | looks for where the energy came from | working with Clara; since 2026-12-23 knows version 1's errors on some two-wall flows off the rows |
 | **Felix** | derivation of version 2 | theoretical fluid mechanics, rapid distortion | works from the equations down, uneasy with any fitted number | reserve |
 | **Judith** | audit of the test bench | judge | neutral | done: not upheld yet |
-| **Edith** | wording of the rule on test versions | judge | neutral | working |
+| **Edith** | wording of the rule on test versions | judge | neutral | done: frozen with limits, second reading |
+| **Harriet** | annulus error limits, from the sources | judge | neutral | done: limits stand |
+| **Miriam** | version 1's friction error split by height | judge | neutral | done: upheld in part |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |
 | **Leopold** (started as "Ines", a name already taken) | trial of the project's hooks | reproducible computing | tries a tool as a newcomer would; it must not get in people's way | done: hooks tried, then retried after the fixes |

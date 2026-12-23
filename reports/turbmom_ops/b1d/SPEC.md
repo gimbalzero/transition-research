@@ -361,19 +361,25 @@ sink flow; the judge audits them before the first score.
   - **Entry.** Before it is scored a version is committed with the one broken assumption it repairs, its derivation, its
     constants and its prediction for the rows it is meant to repair. The judge has passed it in DERIVATION (SOUND or SOUND
     WITH LIMITS) and in GATE (FROZEN or FROZEN WITH LIMITS).
-  - **Test versions** (owner, 2026-12-23; decided with all scores to date in view). Up to three may be scored, once each, without the DERIVATION
-    verdict that Entry asks for. They exist to learn from, not to pass.
-    - *Frozen and committed first:* equations, constants, calibration flows with the fit script and its misfit, start conditions and numerical options;
-      every failure already known; the assumption it tests; and a prediction for each family of flow, misses included.
-    - *The judge rules in GATE only:* is it frozen, complete and honestly declared, and are the exact limits it breaks named? Not whether it is likely
-      to pass. A form that its own plan stopped may enter if that stop is among the declared failures. A form that depends on the observer, breaks its units or
-      switches by flow may not.
-    - *Everything else in this section holds:* calibration list, constants fitted once, screens counted, solver verified off the rows, no candidate
-      solved on a row beforehand. The final-check flow is not solved and the sealed set stays shut.
-    - *Name and use:* "test version T1" to "T3", in the register and in the version count N with all its rows, whatever comes out. It is never called our rule, never
-      moves the README bar, and is never a full pass. To become a version it goes through Entry like any other, and its score is then quoted as seen.
-    - *What may be learned:* which assumption or family to work on next. The size of an error on a row sets no constant and no form.
-    - After the third the coordinator writes a review for the owner before any further version is scored. Test versions count in the Stop line below.
+  - **Test versions** (owner, 2026-12-23; decided with all scores to date in view; wording after `../judge/test_versions_gate.md`). Up to three, in total for
+    B1D, may be scored, once each. They exist to learn from, not to pass. A slot is spent once any row is solved. They are exempt only from the DERIVATION
+    verdict, including for new constants, which are counted.
+    - *Freeze:* everything in "A version" above, plus the form used on each flow, or "cannot run". Calibration flows, data, errors, objective and script are
+      committed before the fit, the result after. All earlier fits and stops of the form are listed, with what changed and why. A derivation note labels each
+      statement exact, assumed or fitted, names the assumption tested and every known failure; if the assumption behind a failure is not identified, it says so.
+    - *Predictions*, for each family except the final-check flow, which reads "not run": signed error range, rows passed, and the outcome that
+      counts against the assumption. The judge audits hits and misses.
+    - *GATE:* FROZEN or FROZEN WITH LIMITS. The judge rules whether it is frozen, complete and honestly declared, and names the exact limits it breaks, not whether it
+      is likely to pass. A form that depends on the observer, breaks its units or switches by flow is not admitted. A form stopped by its own plan may enter if the stop is declared; the stop stays in force for everything else.
+    - *Each tests a different named assumption.* A change of constants, weights or options alone is not admitted. The next is frozen only after the last is
+      audited. No size, sign or pattern of row errors sets a constant or form. Row errors may decide which assumption or family is worked on next, nothing more. Scoring lifts no stop and no judge's rejection.
+    - *Everything else in this section holds.* No candidate is solved on a row beforehand. Passing the other 115 does not open the final check; the sealed set stays shut.
+    - *Name and use:* "test version T1" to "T3", in the register and in N with all its rows, whatever comes out. Every quoted score says "test version, no judged
+      derivation" and names its known failures. It is no Result for a law, cannot check off section 10, never moves the README bar and is never a full pass.
+      In the Stop line it counts as a version without gain, and it is never the best or the comparison version.
+    - *Afterwards:* every later version lists what it took from each test version, in its SEEN list. Promoted unchanged, a test version is not solved again or counted
+      twice; its score stands, marked seen, and it has no prediction. From promotion on it counts as an ordinary version in Stop and comparisons. Any change makes a new version. The final check needs its DERIVATION
+      verdict and an upheld audit first. After the third the coordinator writes a review for the owner before any further version is scored.
   - **Calibration list, fixed for all versions from 2 on:** the smooth plane channel (incompressible, not rotating, two walls
     at rest, no transpiration) and the smooth pipe (incompressible, not rotating); and flows that are not scored here: the
     zero-pressure-gradient boundary layer, decaying isotropic turbulence, homogeneous shear without rotation, and the
@@ -519,6 +525,9 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
   stand: the judge scanned the k-ω and SST wall parts, except injection/suction. Runs already sealed get a check of the signs before they are opened.
   No row, target, limit or status changes.
 
+**Test versions (2026-12-23).** Section 9 gained "Test versions": up to three declared, imperfect versions may be scored, once each. Decided by the owner with all scores to
+date in view, after T-ID had ended in MISFIT and the plan built on it was stopped. It changes no target, limit or row.
+
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.
 - 67 of the 106 bands are the chosen floor, not a measured uncertainty.
@@ -572,3 +581,11 @@ Every table of results on these rows repeats the ones that apply.
 - **Calibration labels** of the 108 rows and of F7 follow different standards (S-A is "source not read" on the first and
   "unverified" on the second; the 108 have no principle-c1 label). They are reconciled before any count is compared
   across families.
+- **Annulus limits, checked again from the sources (2026-12-23, [judge](../judge/annulus_limits_audit.md)): upheld with limits, none changed.** Nine of the twelve are the 1% floor, which is
+  the rule's value and not a measured accuracy. Two things weren't disclosed before. (1) Zhao, Wang & Lyu (arXiv:2601.04590), by the same group as Wang, was left out of the source list without a
+  reason given; with it the inner wall at radius ratio 0.5 would have about 1.56% in place of 1%, and no other limit would change. It isn't admitted: our errors on these rows are known to us, so
+  the choice would not be blind, and it would loosen a limit. (2) On the inner wall at 0.111 that group doesn't agree with itself (Wang +5.6%, Zhao +1.1 to +2.6% from the row's source), so the 1% there is
+  doubtful. The spread of plain-channel simulations, about 2.8% between the lowest and Lee & Moser, isn't admissible evidence on an annulus limit under section 5.
+- **Two more annulus sources at radius ratio 0.1, disclosed and not admitted (2026-12-23), for the reason given above for Zhao.** Inner over outer wall stress: Boersma & Breugem 2011, Table 2, 1.65 and 1.58 at
+  U_b H/ν about 4170 and 6270 (Reynolds numbers inferred; no uncertainty stated); Bagheri, thesis, University of Manitoba, Table 3.2, 1.53 at about 4470 (1.56 from the zero of stress; rounding about 2%).
+  With Wang's 1.61 and 1.59, three groups span about 8%.
