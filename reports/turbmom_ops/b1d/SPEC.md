@@ -586,3 +586,6 @@ Every table of results on these rows repeats the ones that apply.
   reason given; with it the inner wall at radius ratio 0.5 would have about 1.56% in place of 1%, and no other limit would change. It isn't admitted: our errors on these rows are known to us, so
   the choice would not be blind, and it would loosen a limit. (2) On the inner wall at 0.111 that group doesn't agree with itself (Wang +5.6%, Zhao +1.1 to +2.6% from the row's source), so the 1% there is
   doubtful. The spread of plain-channel simulations, about 2.8% between the lowest and Lee & Moser, isn't admissible evidence on an annulus limit under section 5.
+- **Two more annulus sources at radius ratio 0.1, disclosed and not admitted (2026-12-23), for the reason given above for Zhao.** Inner over outer wall stress: Boersma & Breugem 2011, Table 2, 1.65 and 1.58 at
+  U_b H/ν about 4170 and 6270 (Reynolds numbers inferred; no uncertainty stated); Bagheri, thesis, University of Manitoba, Table 3.2, 1.53 at about 4470 (1.56 from the zero of stress; rounding about 2%).
+  With Wang's 1.61 and 1.59, three groups span about 8%.
