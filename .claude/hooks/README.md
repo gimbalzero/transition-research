@@ -9,7 +9,8 @@ slow hook lets the call through** and says so; nothing here may stop everybody.
 | `before_push.py` | Bash with `git push` | `tools/check_repo.py` must pass in the checkout being pushed (`cd` and `git -C` followed); not again for a state that has just passed |
 | `session_start.py` | session start | installs missing pinned packages (cloud only), prints [map.md](../../reports/turbmom_ops/map.md) and where the roster is |
 
-**Turn all off:** `touch .claude/hooks.off` in the project, or start with `TURBMOM_HOOKS_OFF=1`. Neither is ever committed. Say so to your lead.
+**Turn all off:** `touch .claude/hooks.off` in the project, or start with `TURBMOM_HOOKS_OFF=1`. Neither is ever committed. Say so to your lead, and
+delete the file afterwards; the next session start says that the hooks are off.
 
 **Clearance.** Whoever starts the session decides, and has this written in its checkout: `.claude/clearance.local.json`, never committed, gone with the machine.
 ```
@@ -19,7 +20,8 @@ Groups: `final-check`, `stationary-shear`, `sealed`, `scores`; reasons are in th
 
 **What `closed_files.py` can't see**
 - Bash is matched by the paths written in the command. A script that opens a closed file itself is not seen, which is why replays, tests and CI work; nor is a path
-  built in a variable, or `git diff` and `git log -p` without a path.
+  built in a variable, or `git diff`, `git show` and `git log -p` without a path or with a whole folder. In a script typed into the command (`python - <<E`), only
+  lines that open or read something are looked at.
 - A broad search (`Grep` with content, `grep -r`, `rg`, `git grep`) over a wider folder is refused only when a line of a closed
   file would be printed; file names alone are fine. A search pointed at a closed file or folder is always refused.
 - Copies of closed content elsewhere (audits, RESTART, the README bar) are not on the list.
@@ -28,4 +30,4 @@ Groups: `final-check`, `stationary-shear`, `sealed`, `scores`; reasons are in th
 
 **What `before_push.py` can't see:** in `git commit ... && git push` it runs before the commit. A push from inside a script is not checked.
 
-Tests: `tests/test_hooks.py`.
+Tests: `tests/test_hooks.py`. Tried in a real session: [trial.md](trial.md).

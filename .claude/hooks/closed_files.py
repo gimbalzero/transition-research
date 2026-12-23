@@ -20,9 +20,10 @@ import common  # noqa: E402
 LIST = common.HERE / "closed_files.json"
 CLEARANCE = common.PROJECT / ".claude/clearance.local.json"
 # these name a path without showing what is in it
-SILENT = {"ls", "echo", "printf", "test", "[", "[[", "stat", "du", "sha256sum", "md5sum", "mkdir", "rm", "rmdir", "mv", "touch", "chmod", "cd", "pushd", "tree"}
+SILENT = {"ls", "echo", "printf", "test", "[", "[[", "stat", "du", "sha256sum", "md5sum", "mkdir", "rm", "rmdir", "mv", "touch", "chmod", "cd", "pushd", "tree", "wc"}
 GIT_SILENT = {"add", "rm", "mv", "commit", "status", "checkout", "restore", "reset", "merge", "fetch", "push", "pull", "ls-files", "ls-tree", "rev-parse",
-              "check-ignore", "worktree", "branch", "stash", "clean", "cat-file"}
+              "check-ignore", "worktree", "branch", "stash", "clean"}
+OPENS = re.compile(r"\b(?:open|\w*read\w*|\w*load\w*|Path|genfromtxt|glob|cat|head|tail|less|sed|awk|grep|rg)\b")
 GIT_WITH_VALUE = {"-C", "-c", "--git-dir", "--work-tree"}
 
 
@@ -140,10 +141,11 @@ def bash(command, cwd, shut):
     """(path, hit) of the first closed file the command would open"""
     text, scripts = common.without_heredocs(command)
     for body in scripts:
-        for word in re.findall(r"[\w./*-]*/[\w./*-]+", body):
-            hit = closed(os.path.join(cwd, word), shut)
-            if hit:
-                return word, hit
+        for line in filter(OPENS.search, body.splitlines()):              # a line that only mentions a path is no reading of it
+            for word in re.findall(r"[\w./*-]*/[\w./*-]+", line):
+                hit = closed(os.path.join(cwd, word), shut)
+                if hit:
+                    return word, hit
     for words in common.segments(text):
         tool = os.path.basename(words[0])
         if tool in ("cd", "pushd"):
@@ -160,10 +162,14 @@ def bash(command, cwd, shut):
             if verb in GIT_SILENT or verb in ("diff", "log", "show") and {"--stat", "--name-only", "--name-status", "--oneline"} & set(words) and "-p" not in words:
                 continue
             words = ["git"] + words[i:]
-        elif tool in SILENT:
+        elif tool in SILENT or tool == "find" and not any(w.startswith(("-exec", "-ok")) for w in words):
             continue
         search = tool in ("grep", "egrep", "fgrep", "rg") or tool == "git" and words[1:2] == ["grep"]
+        sought = search_words(words)[0] if search else None
         for w in words[1:]:
+            if search and w == sought:                        # what is searched for, not where
+                sought = None
+                continue
             if set(w) <= set("<>&"):
                 redirect = ">" in w
                 continue

@@ -22,3 +22,7 @@ The first four were found by feeding `closed_files.py` made-up calls (it answers
    It also links `b1d/distance.md`, which refuses.
 7. A push of a new state waits for `check_repo.py`: 34 s here (limit 150 s). Each closed-file check: 0.06 to 0.2 s, not noticeable.
 8. With the switch on, nothing says the hooks are off, also not at the next session start. One printed line would stop a forgotten file going unnoticed.
+
+## After the trial (tools lead, same day)
+Points 1 to 3 are changed as proposed; 4: the vault's README is off the list, its data files stay on; 5: written in the guide; 8: the next session start says
+that the hooks are off. 6: the map is the coordinator's page and theirs to decide. 7 stays. Each change has a test; the changed scripts were not yet tried in a session.

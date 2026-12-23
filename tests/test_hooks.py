@@ -72,14 +72,15 @@ def test_a_link_and_another_checkout_are_seen_through(project, tmp_path):
     f"cat {SCORES}", f"head -5 ./{SCORES} | wc", "cd reports/turbmom_ops/b1d/run3 && cat scores.md", "cat reports/turbmom_ops/b1d/run3/*.md",
     "cat reports/turbmom_ops/b1d/run?/scores.md", f"git show HEAD:{SCORES}", f"git diff HEAD~1 -- {SCORES}", f"timeout 5 sed -n 1,3p {SCORES}",
     f"python - <<'E'\nprint(open('{SCORES}').read())\nE", "grep -rn score reports", "cd reports; rg score", "grep score reports/turbmom_ops/b1d/run3/*.md", "git grep score",
-    "cat data/channel_injection_suction/x.dat", f"cat < {SCORES}", f"cat {SCORES}  # don't", f"python tools/any.py --file={SCORES}"])
+    "cat data/channel_injection_suction/x.dat", f"cat < {SCORES}", f"cat {SCORES}  # don't", f"grep score {SCORES}", "find reports/turbmom_ops/b1d/run3 -name '*.md' -exec cat {} +", f"git cat-file -p HEAD:{SCORES}", f"python tools/any.py --file={SCORES}"])
 def test_commands_that_open_a_closed_file_are_refused(project, command):
     assert sh(project, command)[0] == "deny"
 
 
 @pytest.mark.parametrize("command", [
     "python tools/verify_logs.py validation/turbmom_x.py", "python -m pytest -q tests/test_vault.py", f"git add {SCORES}", f"ls -l {SCORES}",
-    f"git log --stat -- {SCORES}", "git diff --stat", f"git commit -m 'scores in {SCORES}'", f"git commit -F - <<'E'\nsee {SCORES}\nE",
+    f"git log --stat -- {SCORES}", "git diff --stat", f"grep -rn '{SCORES}' tools reports/open.md", f"grep -rne {SCORES} tools", "wc -l reports/turbmom_ops/b1d/run3/*.md",
+    "find reports/turbmom_ops/b1d/run3 -name '*.md'", f"python3 - <<'E'\ntext = 'see {SCORES}'\nE", f"git commit -m 'scores in {SCORES}'", f"git commit -F - <<'E'\nsee {SCORES}\nE",
     f"cat > note.md <<'E'\nsee {SCORES}\nE", "grep -rl score reports", "grep other reports/turbmom_ops/b1d/run3/*.md", "grep -rn nowhere-to-be-found reports", "grep -rn 'made-up text' reports",
     "grep -rn --exclude=scores.md score reports", "rg -g '!**/run3/**' score reports", f"echo x > {SCORES}", "ls  # don't"])
 def test_other_commands_pass(project, command):
@@ -122,7 +123,7 @@ def test_the_list_closes_what_it_should_in_this_repository():
     b1d = "reports/turbmom_ops/b1d/"
     assert group[b1d + "distance.md"] == group[b1d + "run3/diagnosis.md"] == group[b1d + "v1r_run/README.md"] == group[b1d + "ke_run1/README.md"] == "scores"
     assert group["reports/turbmom_ops/vault/heldout1.commit.json"] == "sealed"
-    assert group[b1d + "SPEC.md"] is group["tools/b1d_score.py"] is group["tests/test_vault.py"] is group["reports/turbmom_ops/map.md"] is None
+    assert group["reports/turbmom_ops/vault/README.md"] is group[b1d + "SPEC.md"] is group["tools/b1d_score.py"] is group["tests/test_vault.py"] is group["reports/turbmom_ops/map.md"] is None
 
 
 # ---------------------------------------------------------------- before a push
@@ -182,6 +183,7 @@ def test_a_broken_list_or_clearance_passes_with_a_warning(project):
 def test_a_checkout_without_the_hooks_and_the_switch(project):
     assert call(project, "closed_files", {"tool_name": "Read", "tool_input": {"file_path": SCORES}}, TURBMOM_HOOKS_OFF="1") == (None, "")
     (project / ".claude/hooks.off").touch()
+    assert "HOOKS ARE OFF" in call(project, "session_start", {"source": "startup"})
     assert sh(project, f"cat {SCORES}") == (None, "")
     shutil.rmtree(project / ".claude/hooks")
     assert sh(project, f"cat {SCORES}") == (None, "")

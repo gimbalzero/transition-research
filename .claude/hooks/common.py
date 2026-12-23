@@ -26,6 +26,8 @@ def warn(event, text):
 def guarded(event, name, fn):
     """run a hook; whatever goes wrong inside it, the call goes on (exit status 0) with a visible warning"""
     if off():
+        if event == "SessionStart":
+            print("THE PROJECT'S HOOKS ARE OFF (.claude/hooks.off or TURBMOM_HOOKS_OFF): nothing guards closed files or pushes. Forgotten? See .claude/hooks/README.md")
         return
     try:
         fn(json.load(sys.stdin))

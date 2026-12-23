@@ -12,7 +12,7 @@
     },
     "sealed": {
       "reason": "results or targets sealed before they were read; opened once, by the coordinator",
-      "paths": ["reports/turbmom_ops/vault/", "reports/turbmom_ops/b1d/run4/sealed/", "reports/turbmom_ops/b1d/run3/held_blind.json", "SEALED/"]
+      "paths": ["reports/turbmom_ops/vault/*.json", "reports/turbmom_ops/b1d/run4/sealed/", "reports/turbmom_ops/b1d/run3/held_blind.json", "SEALED/"]
     },
     "scores": {
       "reason": "scores and what they suggest about single rows: whoever builds or tests a law may not steer by them",
