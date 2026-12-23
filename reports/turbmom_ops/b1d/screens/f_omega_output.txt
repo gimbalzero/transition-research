@@ -1,0 +1,98 @@
+simulations: 15a +6.6 (1000), +5.8 (5200); 15c +9.1
+
+finest grid                          ssglrr 400       sa 400       kw 400      sst 400       ke 400       v1 400
+friction channel 1000                    3.317       0.6567      -0.2404        3.047       -8.867      -0.5086 
+friction channel 5200                    3.497        1.821       -1.024        2.931       -5.224      -0.3143 
+friction pipe 360                         4.95       -0.729        2.454         4.21       -10.49      -0.6449 
+friction pipe 550                        3.681      0.01099       0.8646        3.262       -9.513       -1.318 
+friction pipe 1000                       3.477        1.508        0.217        3.218       -7.428      -0.9927 
+friction channel 109                        16       0.3063        14.37         12.6       -9.963        8.289 
+friction channel 150                     9.772        -2.52        7.808        7.066       -12.54        2.951 
+friction pipe 180                        11.58       0.8047        9.614        9.902       -9.555        4.639 
+14a                                      4.393        4.824        4.081        3.307        6.545        4.609 
+14b y+ 5                                 2.597       0.7502        2.647        2.761        15.09       0.9809 
+14b y+ 10                                3.108         2.29        2.929        3.274         11.9         1.98 
+14b y+ 20                                4.186        5.535        3.909        3.693        5.365        4.037 
+14b y+ 30                                5.184        6.129        4.773        3.507         3.76        6.178 
+14b y+ 40                                6.018        6.057        5.479        2.034        2.861        8.413 
+15a channel 1000 kappa 0.401             -11.8      -0.5971       -16.43       -15.57       -11.45        -5.23 
+15a channel 1000 kappa 0.384            -7.898        3.803       -12.73       -11.83       -7.531       -1.034 
+15a channel 1000 kappa 0.41             -13.74       -2.779       -18.26       -17.43        -13.4        -7.31 
+15b channel 1000 y+ 60                  -20.39       -6.253       -24.26       -23.56       -18.56       -15.19 
+15b channel 1000 y+ 80                  -17.42       -7.068       -21.77       -20.97       -17.09       -11.07 
+15b channel 1000 y+ 100                 -13.54       -6.112       -18.33       -17.38       -14.76       -7.112 
+15a channel 5200 kappa 0.401            -11.21        2.639       -15.23       -13.86        -5.28       -4.761 
+15a channel 5200 kappa 0.384            -7.284        7.183       -11.47       -10.05       -1.087      -0.5443 
+15a channel 5200 kappa 0.41             -13.16       0.3856       -17.09       -15.75       -7.359       -6.851 
+15b channel 5200 y+ 60                  -18.88       -2.819       -22.35        -21.1       -12.52       -13.57 
+15b channel 5200 y+ 80                   -16.2       -3.283       -19.99       -18.71       -10.58        -9.91 
+15b channel 5200 y+ 100                 -12.57       -1.731       -16.67       -15.33       -7.741       -6.377 
+15c excess over own log layer, 5200      -10.47        2.145        -9.43       -9.593       -2.431       -4.757 
+16a Couette 131.6                    -0.001042      0.01581    -0.001139    -0.001873    -0.005513    -0.002006 
+16a Couette 250.0                    -0.002154     0.003074    -0.002502    -0.003844    -0.006502    -0.002006 
+16b channel 109                         0.1976       0.4126       0.2075       0.2841       0.4504       0.2171 
+16b channel 150                         0.1402       0.2983       0.1507       0.2109       0.3287       0.1494 
+10 kappa                                0.3949       0.4022       0.3731       0.3797       0.3884        0.399 
+10 uv/k spread %                       0.07087            0       0.5163       0.7455        1.422            0 
+10 eps y spread %                        8.576     1.11e-14        8.045         8.77        3.899     1.11e-14 
+gap of the total stress              0.0001062     0.000478    0.0002928    0.0003034    0.0004042    4.204e-12 
+* moves by more than the tolerance from the grid before: not settled
+
+largest change between the two finest grids, 15a, points: ssglrr 0.021, sa 0.020, kw 0.012, sst 0.012, ke 0.104, v1 0.000
+tenfold start changes ln l or U_b+ by at most: ssglrr 4.8e-14, sa 9.1e-12, kw 2.7e-12, sst 3.5e-12, ke 1.9e-10, v1 -
+
+15a in the second code (coarse, fine) against the first, Re_tau 1000 and 5200
+   ssglrr: -11.805, -11.806 against -11.802; -11.221, -11.221 against -11.215
+   sa: -0.600, -0.600 against -0.597; +2.632, +2.632 against +2.639
+   kw: -16.428, -16.428 against -16.430; -15.224, -15.224 against -15.227
+   sst: -15.570, -15.570 against -15.572; -13.860, -13.860 against -13.863
+   ke: -11.471, -11.471 against -11.451; -5.314, -5.314 against -5.280
+
+15a taken apart: level of the model's own log layer at Re_tau 5186 over 0.401 (y+ 200 to 519), and the excess of y+ 60 to 100 over that layer
+   simulation: own layer -3.1; excess +9.1 (5186), +10.0 (1000)
+   ssglrr: own layer -0.8; excess -10.5 (5186), -11.1 (1000)
+   sa: own layer +0.5; excess +2.1 (5186), -1.1 (1000)
+   kw: own layer -6.4; excess -9.4 (5186), -10.7 (1000)
+   sst: own layer -4.7; excess -9.6 (5186), -11.4 (1000)
+   ke: own layer -2.9; excess -2.4 (5186), -8.8 (1000)
+   v1: own layer -0.0; excess -4.8 (5186), -5.2 (1000)
+
+verdicts
+   ssglrr: 15a MISSED, 14a held, 14b held, 15b MISSED, 15c MISSED, 16a held, 16b MISSED, 10 held, F MISSED, L MISSED
+   sa: 15a MISSED, 14a held, 14b held, 15b MISSED, 15c held, 16a held, 16b MISSED, 10 held, F MISSED, L MISSED   (10: kappa alone)
+   kw: 15a MISSED, 14a held, 14b held, 15b MISSED, 15c MISSED, 16a held, 16b MISSED, 10 held, F MISSED, L MISSED
+   sst: 15a MISSED, 14a held, 14b held, 15b MISSED, 15c MISSED, 16a held, 16b held, 10 held, F MISSED, L MISSED
+   ke: 15a MISSED, 14a held, 14b held, 15b MISSED, 15c MISSED, 16a held, 16b MISSED, 10 held, F MISSED, L MISSED
+   v1: 15a MISSED, 14a held, 14b held, 15b MISSED, 15c MISSED, 16a held, 16b MISSED, 10 held, F held, L MISSED   (10: kappa alone)
+
+the split, mean over y+ 60 to 100, 100 ln: change from Re_tau 5186 to 1000
+   simulation -uv   -6.9  k  -28.8  eps   -5.7  P/eps   -1.2  S   +0.1
+   ssglrr     -uv   -7.1  k   -7.2  eps   -6.6  P/eps   +1.0  S   +1.5
+   kw         -uv   -7.1  k   -7.9  eps   -6.5  P/eps   +1.6  S   +2.2
+   sst        -uv   -7.2  k   -8.3  eps   -6.7  P/eps   +2.3  S   +2.8
+   ke         -uv   -7.3  k   -7.8  eps   -2.2  P/eps   +2.4  S   +7.4
+   level: model over simulation
+   ssglrr     Re_tau 1000: -uv   -0.7  k  -23.5  eps   +6.2  P/eps  +11.8  S  +18.7
+   ssglrr     Re_tau 5200: -uv   -0.5  k  -45.2  eps   +7.0  P/eps   +9.6  S  +17.3
+   kw         Re_tau 1000: -uv   -0.9  k  -23.5  eps   +9.7  P/eps  +13.3  S  +23.9
+   kw         Re_tau 5200: -uv   -0.7  k  -44.4  eps  +10.5  P/eps  +10.5  S  +21.8
+   sst        Re_tau 1000: -uv   -0.9  k  -24.2  eps   +7.3  P/eps  +14.8  S  +22.9
+   sst        Re_tau 5200: -uv   -0.6  k  -44.7  eps   +8.2  P/eps  +11.3  S  +20.2
+   ke         Re_tau 1000: -uv   -0.7  k  -19.3  eps   +5.0  P/eps  +12.6  S  +18.3
+   ke         Re_tau 5200: -uv   -0.3  k  -40.4  eps   +1.5  P/eps   +9.0  S  +10.9
+
+solves within 2% of a benchmark row in viscosity (published or already scored models only)
+   channel solves, row open_channel 2850.14: sa +0.9%, v1 -1.5%
+   channel solves, row open_channel 19999.5: ssglrr -0.3%, sa -0.3%, kw -0.2%, sst -0.3%, ke -0.3%, v1 -0.1%
+   channel solves, row open_channel 148000: ssglrr -0.7%, sa +0.2%, kw +1.9%, sst -0.3%, v1 +1.4%
+   couette solves, row couette 4800.05: ssglrr -0.1%, kw +1.6%, sst -0.2%, v1 -1.9%
+   pipe solves, row pipe 17000: ke -1.6%
+   pipe solves, row pipe 44000: ssglrr +1.5%, sst +1.6%
+
+k budget of the stress model
+   channel 1000 y+ 60: model production 0.04307, dissipation/production 0.981, diffusion/production -0.019 | simulation 0.03485, 1.131, +0.133
+   channel 1000 y+ 80: model production 0.03095, dissipation/production 0.981, diffusion/production -0.019 | simulation 0.02582, 1.106, +0.104
+   channel 1000 y+ 100: model production 0.02391, dissipation/production 0.980, diffusion/production -0.020 | simulation 0.02081, 1.069, +0.067
+   channel 5200 y+ 60: model production 0.04491, dissipation/production 0.988, diffusion/production -0.012 | simulation 0.03693, 1.119, +0.120
+   channel 5200 y+ 80: model production 0.03275, dissipation/production 0.991, diffusion/production -0.009 | simulation 0.02767, 1.093, +0.093
+   channel 5200 y+ 100: model production 0.02569, dissipation/production 0.992, diffusion/production -0.008 | simulation 0.02257, 1.053, +0.053
