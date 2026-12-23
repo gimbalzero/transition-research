@@ -96,3 +96,24 @@ All three count, even if one is dropped at once.
 - **Not checked:** Townsend's formula at its source; whether `q²` is a fixed share of `k` in the channel; how much channel and pipe lose with a new length; free shear, which has no wall to give a length.
 - **Seen while reading what the task names, or its sources:** older in-house errors of version 1 and of standard models on channel, pipe, open channel, Couette and free shear (SPEC section 9, D7, D52, Results 50, 53, 99), the counts by family in the decision, and pass counts in `v1r_freeze.md`.
   None sets anything here. Lines naming KKH, CPQS or injection were filtered out of the searches of results, though the ranges in Results 50 and 53 come from the same scorecards. No scores file, sealed file or injection data was opened.
+
+## 7. Does the channel's energy budget fix C? Plan, written before the budgets were opened
+
+**Allowed by the coordinator, 2026-12-23.** Data only, no solve. Register line first ([versions.md](versions.md), 10 readings).
+
+- **Files:** Hoyas & Jiménez at Re_τ 547, 934, 2003; Lee & Moser at 1000 and 5186. The first three are at the Reynolds numbers of channel rows, the last two are not; the two groups are printed apart. All channel rows are calibration rows of any version built on this.
+- **Heights:** y/h 0.2 to 0.9, and y⁺ above 100. Below 0.2 the flux is nearly constant and says little; above 0.9 both sides go to zero.
+- **Measured:** `F`, the energy flux by turbulence and pressure, integrated from the centre, where it is zero. `ν_t = -uv/U'`.
+- **Reading 1, no assumed share.** The law's own relations `ν_t = l q` and `ε = q³/l` give `q² = √(ν_t ε)`.
+- **Reading 2, a fixed share of `k`.** `q² = s k`, with s the mean of `-uv/k` over y/h 0.1 to 0.2 of the same file, where production and dissipation nearly balance, so `q² = -uv` there. s comes from the channel itself.
+- **C** is the least-squares slope of `F` on `-ν_t dq²/dy` through zero, over the heights above. Local values are printed at y/h 0.2, 0.3, to 0.9.
+
+**Determined** only if all hold:
+1. the ten slopes lie within ±25% of their middle value (middle of largest and smallest);
+2. in each reading and file, the largest local C is at most twice the smallest, and none is negative;
+3. the flux integrated from the wall misses zero at the centre by under 10% of its largest value (y⁺ above 30).
+
+**Why ±25%:** at C near 1 it moves the first-order log slope by about 0.01 of the stress slope and the zero-stress slope by about 1.7%. Beyond that the constant would matter and be loose.
+**Anything else is "not determined":** then C is a free choice in every form that carries it, and is called that. No height range, file or reading is dropped afterwards to change the outcome.
+
+**Partly seen:** reading 2 is close to the older hunt (section 2), whose values give about 1.1 to 1.5. I expect it to pass line 2. Reading 1 is new to me.
