@@ -21,7 +21,7 @@ fa, fc, H, R = sp.symbols("f_alpha f_chi h R")
 sol = sp.solve([sp.Eq(sp.Symbol("Dch"), -fa / a), sp.Eq(sp.Symbol("Dpipe"), -fa / a - fc / a)], [fa, fc])
 print("  deviation from the flat constant-stress wall at equal radius in wall units: convex =", sp.simplify((-fa / a + fc / a).subs(sol)), " (Dch: channel of half width a+; Dpipe: pipe of radius a+)")
 
-print("\n3. WIRE LIMIT: a -> 0 with the drag per length fixed, F = a u_tau^2 (tau = F/r).  Nothing may depend on a except an additive constant of U")
+print("\n3. WIRE LIMIT UNDER ASSUMPTION W (not exact): r tau constant, F = a u_tau^2, and for a << r << outer scale the shear depends on neither a nor the outer scale")
 loc = lambda e: sp.simplify(e.subs(ut, sp.sqrt(F / a)))
 far = lambda e: sp.simplify(sp.powsimp(sp.powdenest(e, force=True), force=True))
 print("  viscous length: nu^2/F; in wall units", sp.simplify((nu**2 / (a * ut**2)) * ut / nu), "with a the radius (so 1/a+)")
@@ -44,3 +44,13 @@ print("  form                       slope at 1   rho = 0.3   0.5    0.8  |  2   
 for name, g in forms.items():
     v = [float(g.subs(rho, k)) for k in (0.3, 0.5, 0.8, 2, 3, 4)]
     print(f"  {name:26s} {float(sp.diff(g, rho).subs(rho, 1)):+.3f}       {v[0]:.2f}        {v[1]:.2f}   {v[2]:.2f} |  {v[3]:.2f}   {v[4]:.2f}   {v[5]:.2f}   {float(sp.limit(g, rho, sp.oo)):.2f}")
+
+print("\n5. ADDED AFTER THE RULING: a radius factor passes or fails W only together with its stress factor tau_hat^n = (a/r)^n")
+for name, l_, n in (("y sqrt(r/a)", sp.sqrt(r / a), sp.Rational(1, 2)), ("y (1 + y/2a), leading", r / (2 * a), 1)):
+    print(f"  {name:24s} with tau_hat^{n}: {far(l_ * (a / r) ** n)}")
+print("  r ln(r/a): ln(r/a) (a/r)^n has a finite limit for no n")
+base = [float(forms["version 1"].subs(rho, k)) for k in (2, 4)]
+for name in list(forms)[1:]:
+    print(f"  {name:26s} longer than version 1 by {100 * (float(forms[name].subs(rho, 2)) / base[0] - 1):.1f}% at r/a 2, {100 * (float(forms[name].subs(rho, 4)) / base[1] - 1):.1f}% at 4")
+yy = sp.nsolve(z * sp.sqrt(22 / (22 + z)) - 25.2, z, 40)
+print(f"  version 1's damping argument reaches 25.2 at y+ {float(yy):.1f} for a+ 22, without pressure gradient")

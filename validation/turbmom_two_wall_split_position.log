@@ -1,0 +1,21 @@
+1. Heated-slot kind: stress 1 - 0.6 * 4y(1 - y) plus a tilt e, wall stresses 1 + e and 1 - e.  Velocity difference under C
+   e -1e-02: split 0.495000, dU 45.410805
+   e -1e-06: split 0.499999, dU 45.411296
+   e -1e-09: split 0.500000, dU 45.411296
+   e +0e+00: split 0.500000, dU 45.411296
+   e +1e-09: split 0.500000, dU 45.411296
+   e +1e-06: split 0.500000, dU 45.411296
+   e +1e-02: split 0.505000, dU 45.410805
+2. Moving-wall annulus, radius ratio 0.5, pressure gradient against the motion, stress ratio through 1
+   tau_o/tau_i 0.99     : split 0.502513, dU 44.369541
+   tau_o/tau_i 0.999999 : split 0.500000, dU 44.497315
+   tau_o/tau_i 1        : split 0.500000, dU 44.497328
+   tau_o/tau_i 1        : split 0.500000, dU 44.497341
+   tau_o/tau_i 1.01     : split 0.497512, dU 44.624567
+3. Constant stress with round-off: 2000 random stresses, one end off by one last digit: largest |split - 1/2| 1e-16
+4. Opposite signs, stress with three zeros: tau = -(z^3 - 0.12 z) + m with z = y - 1/2.  A split that must sit on a zero
+   walls +0.520, -0.520; for |m| < 0.1280 three zeros, outside one
+   m -0.1254: outer zeros at 0.101 and 0.723; dU with the split on the left one -8.093, on the right one -9.063
+   m +0.0000: outer zeros at 0.154 and 0.846; dU with the split on the left one +1.473, on the right one -1.473
+   m +0.1254: outer zeros at 0.277 and 0.899; dU with the split on the left one +9.063, on the right one +8.093
+   the split has to cross from the left branch to the right one somewhere in this range.  dU changes there by -2.946 to -0.969, never zero
