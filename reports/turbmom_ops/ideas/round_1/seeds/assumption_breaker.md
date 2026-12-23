@@ -188,3 +188,158 @@ The four seeds remove one item each, from four different groups:
 - **Seed 4** changes when: own time instead of laboratory time.
 
 **Items on the list with no seed here, left open for others:** 22 (the stress is given and the profile is the answer), 24 (no fluid ever has the mean velocity; the flow is a patchwork of plateaus with thin jumps between them), 28 (stress as rare deliveries), 5 (eddies take room from each other).
+
+
+---
+
+SEEDER REPORT  source=assumption breaker  ADDENDUM
+
+**How this was read.** As before, through a fetch tool that returns extracts and summaries; several long papers were read only in part. No result for a spinning or longitudinally curved channel is used here. One paper on annuli also treats curved channels; I asked only for its annulus part. "(own reasoning)" means it comes from no paper.
+
+**In short.** Thinking further changed something in each seed:
+
+| Seed | What changed |
+|---|---|
+| 1 | The all-round view gives the logarithm at a flat wall and makes a thin cylinder fade within a few radii. One reported number points the other way. |
+| 2 | The two-way balance sets the *shape* of the profile, not its *steepness*. The first report claimed too much there. |
+| 3 | Inheritance is short almost everywhere and long only where the shear is weak. |
+| 4 | "Equal deformation per tick" is empty if the shear itself drives the clock. It has to be a resting point between two clocks. |
+
+---
+
+# Seed 1. Room as an all-round view
+
+**Thinking it through (own reasoning)**
+- Let the eddy look in every direction and note how far it can see. Averaging the distances fails: over a flat wall half of the views never end. The average has to be over *closeness*, the inverse of the distance. Open directions then count as zero.
+- Over a flat wall this average is one quarter of the inverse wall distance. Room grows in proportion to distance, so the logarithm survives.
+- Between two walls the closenesses add. In the middle of a channel the room is half of what one wall alone would leave.
+- A thin cylinder fills a share of the view that shrinks with distance, and what is seen is also farther away. Its closeness falls with the square of the distance. The number of steps it can cause is therefore limited: after a few radii it hardly counts, and the outer wall takes over.
+
+**What would have to hold**
+1. All directions count equally, or with one fixed weighting that is the same in every flow. Pressure reaches every way, which is a reason for an all-round view but not for equal weights.
+2. The drop per step is set by the stress at that place, not by the stress at the wall. Around a cylinder the stress falls with radius, so the two choices give different profiles.
+3. The drop per step is the same number at a cylinder and at a flat wall.
+4. For jets and wakes, the edge of the stirred fluid closes the view as a wall does, or with one fixed fraction of a wall's effect.
+
+**Sharpened core.** Room is the inverse of the average closeness of all boundaries, seen in all directions. Momentum drops equally per step of that size, measured against the local stress.
+
+**Paper read: [Effects of curvature on turbulent flow in concentric annuli and curved channels](https://www.cambridge.org/core/product/8C8AE3479F59270627801A828FC17E91/core-reader)** (Orlandi, Soldati, Pirozzoli), annulus part, first two thirds.
+- Direct simulations at a bulk Reynolds number near 5000. The smallest inner radius, over both geometries, is 0.025 of the length delta used in the paper.
+- Friction at the inner wall rises as the inner radius shrinks. The difference between the two walls vanishes above an inner radius of about 2.5 delta.
+- The place of maximum speed moves towards the inner wall as the radius shrinks.
+- The values of wall friction and of the zero-stress radius were in parts I couldn't see.
+
+**A second number, second-hand.** [A one-dimensional model study of annuli](https://arxiv.org/html/2508.09737v1) quotes simulations by Bagheri and Wang at radius ratio 0.1: a log slope constant of 0.28 at the inner wall, against about 0.4 for a flat wall. That is a *steeper* profile.
+
+**What this says about the analogy.** More room at a thin cylinder means fewer steps and a smaller speed difference for the same friction. That agrees in direction with the higher friction. The steeper slope goes the other way. The inner-wall friction Reynolds number in that study's own model run was only about 110, so the log region there is short.
+
+**What you would have to see.** Around each point, measure how far eddies reach in each direction before they lose their likeness to themselves, and compare that with the view from that point. Reach and room should keep one ratio at a flat wall, at a thin cylinder and in mid-channel. The speed drop over one such reach, divided by the local friction speed, should be the same number in all three.
+
+---
+
+# Seed 2. The balance of two-way traffic
+
+**Thinking it through (own reasoning)**
+- Zero net crossing and constant stress are the same statement in two languages. So the net balance contains nothing new. Anything new must lie in the *split* into the two directions.
+- Outward traffic: small eddies mix spin down its slope. It depends on how fast the spin falls with height.
+- Return traffic: wide sideways motions stretch threads near the wall and make them stronger. It depends on how much spin is there.
+- If both kinds of motion have the same speed at all heights, and sizes in proportion to wall distance, the two streams fall off with height in the same way. A balance at one height is then a balance at all heights.
+- Such a balance makes the spin fall as *some* power of the distance. It gives the logarithm only when a thread gains by stretching exactly what it loses by spreading.
+- Both streams double when the spin doubles. The balance therefore can't say how much spin there is. **The steepness has to come from somewhere else.** This corrects my first report, which said that the balance sets the slope.
+
+**What would have to hold**
+1. Gain by stretching and loss by spreading are locked one to one, for a reason of geometry. A candidate: a thread lifted at one place must be pressed down and lengthened beside it, because fluid that goes up is replaced from the sides.
+2. The speed of the traffic depends on the spin itself, so that the level is fixed. Otherwise the wall fixes it.
+3. The count uses total spin, including that of the observer's frame, in both streams.
+4. For rings, the lengthening through growing radius is added to the same stretching account and not entered separately.
+
+**Sharpened core.** Threads cross the stream in two directions at once. Small eddies spread them outward, wide motions stretch and return them. The mean profile is the shape at which spreading and stretching pay for each other at every height.
+
+**Paper read: [Vorticity cascade and turbulent drag in wall-bounded flows](https://arxiv.org/abs/2302.03738)**, continued to about nine tenths of the text. Simulated plane channel, friction Reynolds number about 1000.
+- Measured in units of the net flux, the outward part reaches about 7 near the buffer layer and the return part about 10 at the bottom of the log layer. The return part is given as about 0.1 near 300 wall units. The extract was loose about the range in between.
+- So the net flux is a small difference between large streams low down, but not everywhere.
+- Hairpin-like vortex cores carry about 5% of the outward flux at 30 wall units and about 45% at 150, on about 7% of the area.
+- Flat, wide cores carry about 20 to 30% of the return flux on about 10% of the area.
+- The sizes of these structures were *not* in proportion to wall distance at this Reynolds number, although the wavelength that divides the two directions was.
+
+**What this says about the analogy.** The steady ratio of the two streams that my argument needs isn't visible in these numbers: the return stream weakens strongly with height. The channel has a pressure gradient, so the exact zero-net case wasn't tested.
+
+**What you would have to see.** Follow the two streams separately, with height, in a flow without pressure gradient. Their ratio should stay near one across the log layer while each falls. A marked vortex thread leaving the wall should gain strength by stretching at the rate at which its surroundings lose it by spreading.
+
+---
+
+# Seed 3. Inheritance of the lean
+
+**Thinking it through (own reasoning, with numbers from the papers below)**
+- An inherited lean matters only if the eddy arrives before the new shear has turned it.
+- Log-layer structures live about 0.6 of their greatest height divided by the friction speed, and move up or down at about the friction speed. They travel about half their own height in a lifetime.
+- In the same data a lifetime is about four times the inverse shear. Where the shear is strong, an eddy is thus born, turned and gone almost on the spot. Inheritance adds little, and the log layer looks local.
+- Where the shear goes to zero, nothing turns the visitor. It keeps its lean for as long as it lives. Inheritance is long exactly where the local gradient has nothing to say.
+- Small eddies have no lean. They mix, but carry no sign. The register therefore belongs to the large ones only.
+
+**What would have to hold**
+1. The lean is lost through the local shear and through old age, and by nothing faster.
+2. In weak shear, new eddies are born without a sign, so that the visitors decide the stress there.
+3. When families meet, their leans add. Merging gives the average, and no family wins by being first.
+4. Lean is described by directions within the fluid, relative to the neighbouring fluid, so that all observers agree on it.
+5. The two families must differ in *reach* for zero stress and zero gradient to separate. A difference in strength alone moves both places together.
+
+**Sharpened core.** Large eddies inherit the lean of their birthplace and keep it until the local shear has turned them, which takes a few shear times. Where shear is weak, the stress is therefore the sum of what visitors bring, and small unsigned eddies do the mixing.
+
+**Papers read**
+- [Coherent structures in statistically stationary homogeneous shear turbulence](https://www.cambridge.org/core/product/E2A28C88B6D4F5925EBD0541A841D2FA/core-reader) (Dong, Lozano-Durán, Sekimoto, Jiménez). Simulated shear without walls, compared with channels.
+  - Net stress comes mainly from eddies larger than the size at which shear begins to matter (the Corrsin size). Very few wrong-way structures exceed about five times that size.
+  - Among smaller ones, right-way and wrong-way structures cancel.
+  - The correlation between the two velocity components drops from about 0.41 to 0.37 as the Reynolds number rises, in part through more cancelling.
+- [Coherent structures in wall-bounded turbulence](https://arxiv.org/abs/1710.07493) (Jiménez, review), about three quarters read. It reports the tracking study I couldn't open: the lifetimes and speeds used above. Intense structures fill about 7% of the volume and carry about 60% of the momentum transfer.
+
+**Evidence on the separation of the two places is divided**
+- *Seen:* [the channel with one rough wall](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/fully-developed-asymmetric-flow-in-a-plane-channel/6668FE2C5E6138FCC39B5A0EACCE06E1), wall stresses about 4 to 1, "appreciable separation" (abstract; no size given).
+- *Not seen:* [a later rough-wall comparison](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/comparison-between-experiments-and-direct-numerical-simulations-in-a-channel-flow-with-roughness-on-one-wall/FC4262F7951E24037B943C7222154DEB) found no region of negative energy production near the maximum speed (abstract).
+- *Not seen:* in annuli, the simulations above found no negative production at any radius. [Boersma and Breugem](https://link.springer.com/article/10.1007/s10494-010-9295-y) report that the two places coincide within numerical accuracy (search extract only).
+
+**What this says about the analogy.** Two unequal families don't always produce a visible separation. The picture has to contain a reason why it is appreciable in one flow and invisible in another; point 5 is where that reason would sit.
+
+**What you would have to see.** At the place of zero mean gradient, trace the large stress-carrying eddies back to where they began. Those from one side should lean one way and those from the other side the other way, with each group's stress clearly different from zero while the sum is small. The lean of a visitor should depend on its birthplace and on the shear passed through since, and not on the shear where it is now.
+
+---
+
+# Seed 4. Equal deformation per tick
+
+**Thinking it through (own reasoning)**
+- If the shear drives the clock, every tick contains the same deformation by definition. That is true, but it says nothing about the slope.
+- The statement has content only with two clocks: the mean flow deforms, and the eddies rearrange at their own rate.
+- Equal deformation is then a resting point. Too little deformation per tick starves the eddies, their ticks get longer, and the deformation per tick rises. Too much feeds them, and the ticks get shorter.
+- The first report's sources gave two facts: lifetimes in proportion to wall distance, and lifetimes of a few shear times. In the log layer these are *one* fact, since shear there is itself the friction speed over the distance. They can't count as two confirmations.
+- A clock has no length. "Ticks last longer in proportion to wall distance" needs a size from outside, such as the room of seed 1.
+- My definition of a tick was too loose. In smooth laminar shear neighbours also part for ever, with no turbulence at all. A tick must be a change of neighbours *beyond* what the smooth mean motion does.
+
+**What would have to hold**
+1. The resting point is the same number in every flow that has had time to settle.
+2. The way back to it takes a fixed number of ticks.
+3. Away from it, stress still depends only on deformation counted in ticks. At zero shear the deformation per tick is zero, and only carried-in deformation gives stress.
+4. The size of the rearranging region comes from geometry.
+5. One clock per place is enough, although large and small eddies tick at different rates. The large ones have to be the ones that count for momentum.
+
+**Sharpened core.** Turbulence keeps its own time, in changes of neighbours that the mean flow alone would not make. Feeding by deformation and wear by rearrangement pull each other to a fixed deformation per tick. Settled flows sit there; hurried or starved ones are away from it and carry their history.
+
+**Papers read**
+- [Statistically stationary homogeneous shear turbulence](https://arxiv.org/abs/1601.01646) (Sekimoto, Dong, Jiménez), first three quarters. Simulated shear without walls.
+  - Bursts last about 15 to 20 inverse shear times, called approximately universal.
+  - The turbulence time measured against the shear stays between 6.8 and 7.7 over the cases listed.
+  - Eddy size is 0.38 to 0.45 of the box width: the size does come from outside.
+- [Homogeneous turbulence subject to periodic shear](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/direct-numerical-simulations-of-homogeneous-turbulence-subject-to-periodic-shear/B53BE14E1383FAB48E8938A443321EC1), abstract only.
+  - Shear swings to and fro. Below a frequency of about half the peak shear rate the turbulence lives on and grows; above it, it decays. From about ten times the peak rate it behaves like unsheared, decaying turbulence.
+  - The lag between shear and stress moves steadily from half a cycle to a quarter cycle. A quarter cycle means that stress follows the strain, as in rubber.
+  - One swing at the critical frequency lasts about 13 inverse peak shear times, the same order as one burst (own comparison).
+
+**What this says about the analogy.** A glass whose temperature swings quickly simply stops ageing. Turbulence that is swung quickly dies. Its clock needs feeding, and a glass's doesn't.
+
+**What you would have to see.** Mark small groups of neighbouring fluid parcels, subtract the smooth mean deformation, and record how long it takes until a group has lost half of its original neighbours. The mean deformation in that time should be one number in all settled flows. In a flow that has just been changed, stress histories should fall on one curve when plotted against the count of neighbour changes, and not when plotted against seconds.
+
+---
+
+# What was not reached
+- The 2014 tracking paper itself (unreadable file), the Couette-Poiseuille simulations of Coleman and co-workers, a study of suddenly released shear (access refused), and full texts of the periodic-shear and rough-wall papers.
+- No size for the separation between zero stress and maximum speed in the rough-wall channel.
+- No direct measurement was found of an eddy keeping its lean across a zero-gradient place, or of neighbour changes counted as a clock. I ran no search aimed at either one.

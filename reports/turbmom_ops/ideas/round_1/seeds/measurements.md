@@ -158,3 +158,109 @@ A weaker hint of the same thing: grid decay gives n = 1.18 to 1.36, though the b
 - Facts 1 and 6: next to a wall the mark is remade continually, so it is the same in every wall flow. This would explain why wall layers forget their origin.
 
 **Where the analogy breaks.** Yeast is a substance one can weigh. Nothing in these data measures the mark independently of the spreading it is meant to explain. The two wakes also differ in Reynolds number (7300 and 1240), and in one being a tunnel and the other a simulation, so birth is not the only difference between them.
+
+
+---
+
+ADDENDUM  source=measurements only
+
+Gradients for the new rows are central differences of U+ between neighbouring rows, divided by the y+ spacing. On the 6500 table the same method agrees with the tabulated gradient within about 3% at y/d99 = 0.4, 0.8 and 0.9. Arithmetic is by hand.
+
+## 1. Do the regularities hold?
+
+**Stride q/S (seed 1), as a fraction of d99. It holds.**
+
+| y/d99 | Re_theta 1000: q, S, q/S/d99 | 4060 | 6500 |
+|---|---|---|---|
+| 0.3 | 2.316, .0290, 0.22 | 2.474, .0098, 0.20 | 0.21 |
+| 0.4 | 2.167, .0259, 0.233 | 2.331, .00858, 0.214 | 0.221 |
+| 0.5 | 1.995, .0233, 0.239 | 2.161, .00771, 0.220 | 0.223 |
+| 0.6 | 1.789, .0210, 0.237 | 1.950, .00692, 0.221 | 0.226 |
+| 0.7 | 1.541, .0185, 0.232 | 1.693, .00606, 0.220 | 0.226 |
+| 0.8 | 1.252, .0148, 0.236 | 1.399, .00496, 0.222 | 0.221 |
+| 0.9 | 0.935, .0100, 0.260 | 1.069, .00357, 0.235 | 0.229 |
+
+- It is flat from 0.4 to 0.8 at all three Reynolds numbers, over a 5.5-fold range of Re_tau. The values at 4060 and 6500 agree within 3%. At 1000 they are about 6% higher.
+- At fixed y+ it does not collapse. (q/S)/y at y+ = 220 is 0.90 (4060) against 1.08 (6500), and at y+ = 320 it is 0.75 against 0.97. The ceiling goes with d99, not with wall units.
+- It also does not hold as stated very near the wall. At y+ = 12, S is the same at all three, but q/S = 6.58, 6.89, 7.04 because q grows. A stride built on all the energy therefore picks up the passengers of seed 3.
+
+**-uv/q2 (seed 2). Flat across each layer, but the level is not one number.**
+
+| y/d99 | 1000 | 4060 | 6500 |
+|---|---|---|---|
+| 0.3 | .153 | .139 | .134 |
+| 0.4 | .156 | .140 | .136 |
+| 0.5 | .157 | .142 | .137 |
+| 0.6 | .156 | .142 | .137 |
+| 0.7 | .155 | .142 | .138 |
+| 0.8 | .151 | .140 | .137 |
+| 0.9 | .144 | .138 | .133 |
+| 1.0 | .128 | .131 | .122 |
+| 1.2 | .054 | .059 | .056 |
+
+Within one flow it varies 2 to 3% from 0.4 to 0.8. Between flows the plateau falls from 0.156 to 0.141 to 0.137, so "a fixed fraction" fails at the 14% level at low Reynolds number. The 6500 data also come from another code.
+
+**Passengers at fixed y+ (seed 3). It holds between 4060 and 6500.**
+
+| y+ | change in uu | ww | vv | -uv |
+|---|---|---|---|---|
+| 150 | 3.93 to 4.64 (+18%) | +9% | +0.4% | +3% |
+| 220 | 3.66 to 4.40 (+20%) | +8% | +2% | +5% |
+| 320 | 3.31 to 4.08 (+23%) | +9% | +6% | +8% |
+
+The same y+ is a different y/d99 in the two flows, so part of these changes may come from that.
+
+At fixed y/d99 = 0.5 it is less clean. From 1000 to 6500, uu rises 26%, vv 22%, ww 17% and uv 7%. Energy grows faster than stress, as the seed says, but vv rises too. So in the outer layer the passengers are not only along-wall and sideways motion.
+
+**Birthmark (seed 4).** The new rows do not test it. The 4060 and 6500 layers, from different groups, agree at y/d99 = 0.5 within 5% in uu (2.30, 2.42) and 1% in uv (.661, .666). No separate mark of origin shows there. That is what the seed expects of wall flows, but it is weak support.
+
+**Pipe-like defect collapse.** U(1.2 d99) - U at y/d99 = 0.3, 0.5, 0.8 is:
+- 1000: 4.86, 3.00, 0.88
+- 4060: 5.78, 3.60, 1.13
+- 6500: 5.85, 3.67, 1.18
+
+The two higher Re agree within 2 to 4%. The lowest is 17 to 25% below, so the plate does not share one outer shape down to Re_tau = 359.
+
+## 2. Regularities not used before
+
+**(a) Along-flow energy is half the total.** uu/(vv+ww):
+
+| y/d99 | 0.3 | 0.4 | 0.6 | 0.8 | 0.9 | 1.0 |
+|---|---|---|---|---|---|---|
+| 1000 | 0.97 | 0.94 | 0.96 | 0.99 | 0.88 | 0.69 |
+| 4060 | 1.02 | 1.00 | 0.97 | 0.99 | 0.95 | 0.77 |
+| 6500 | 1.07 | 1.03 | 0.98 | 0.99 | 0.93 | 0.79 |
+
+So uu/q2 is 0.49 to 0.52 from 0.3 to 0.8 in all three.
+
+**(b) How the other half splits depends on position only.** ww/vv:
+
+| y/d99 | 0.4 | 0.5 | 0.6 | 0.7 | 0.8 | 0.9 | 1.0 |
+|---|---|---|---|---|---|---|---|
+| 1000 | 1.46 | 1.43 | 1.37 | 1.25 | 1.08 | 0.88 | 0.68 |
+| 4060 | 1.37 | 1.35 | 1.32 | 1.25 | 1.14 | 0.97 | 0.77 |
+| 6500 | 1.36 | 1.37 | 1.35 | 1.26 | 1.14 | 0.98 | 0.79 |
+
+This ratio falls by nearly half between 0.4 and 1.0, while -uv/q2 and uu/q2 hardly move over 0.4 to 0.8.
+
+**Sharpened core for seed 2.** The lean is set by how the energy divides between the along-flow direction and the whole cross-flow plane, which is close to half and half. It is indifferent to how the cross-flow half divides between wall-normal and sideways, and that division is instead fixed by the distance to the edge. (In uniform shear, uu/q2 runs from 0.46 to 0.67 at moderate shear and reaches 0.83 at very high shear, so half and half belongs to the plate's outer layer and is not universal.)
+
+**(c) Energy without stress beyond the edge.** At y/d99 = 1.2, -uv/q2 is .054, .059 and .056, less than half the value inside. vv is then the largest component, at 0.45 to 0.49 of q2.
+
+**Sharpened core for seed 3.** There is a second kind of passenger. At the outer edge it is mainly wall-normal motion that carries almost no momentum: a push without an exchange. So a passenger cannot be recognised by which velocity component it lives in, only by whether its ups and downs arrive matched with a surplus or deficit of along-flow speed.
+
+**(d) Energy and stress fall in straight lines, for seed 1.** The drop in q2 per 0.1 of d99, from 0.5 to 0.9:
+- 6500: .90, .94, .93, .86
+- 4060: .87, .94, .91, .82
+- 1000: .78, .82, .81, .69
+
+A straight line through these reaches zero near y/d99 = 1.0.
+
+**Sharpened core for seed 1.** In the outer layer the stride stays fixed and the energy drains linearly towards the edge. The mean shear is then what follows from the two, S = q/stride, so the mean profile is the output of an energy supply that runs out at the edge.
+
+## 3. What one would have to see inside the flow
+
+- **Seed 1.** The size over which the velocity stays correlated, measured together with the local random speed and shear, should equal speed over shear until it meets the room available. After a sudden change of shear, the size should follow with a lag, not jump.
+- **Seed 2.** Follow fluid parcels and record the match between their along-flow and cross-flow velocities. A parcel carried across a place where the mean gradient changes sign should keep its old lean for about two shear times, and be seen pushing momentum against the local gradient there.
+- **Seed 3.** Split the velocity signal at one point by eddy size, and see which sizes carry along-flow energy and which carry the matched up-and-down product. Passengers would show as sizes with much energy and almost no net momentum flux, growing in weight with Reynolds number near the wall.
+- **Seed 4.** Some measure of organisation, such as how regularly structures repeat or how long a fluctuation stays predictable, should differ between the disk wake and the noise-started wake far downstream. It should fade much more slowly than the deficit and go together with the spreading rate.

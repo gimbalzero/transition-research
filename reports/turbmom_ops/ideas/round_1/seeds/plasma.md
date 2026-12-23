@@ -123,3 +123,112 @@ What is given up is a stress that is a function of local quantities.
 ## Not covered
 - None of the papers treats an ordinary wall flow, jet or wake. Every link to the eight facts is my transfer.
 - Puzzle 6 (density change in fast gas flows) is touched only by Seed 2. Puzzle 7 is touched only by Seeds 1 and 2.
+
+
+---
+
+SEEDER REPORT  source=magnetised plasma  ADDENDUM
+
+Same reading method as before (extracts returned by a page-reading tool). Everything in part 1 is my own reasoning. No published result on spinning or curved channels was used for it.
+
+## Corrections to the first report
+- **Seed 4, puzzle 8.** "When shear is fast the momentum flux stops growing" is the prediction of one scaling theory. Other simulations show a peak, a dip and then a rise (part 2). In plasma that rise comes from a second drive, the shear of the flow *along* the magnetic field.
+- **Seed 4, puzzles 2 and 3.** I said the middleman wins on the calm side and is also the strong rolls on the stirred side. One creature can't do both in the same way. Part 1 takes this up.
+- **Two sources stay "summary only".** I tried again to read Diamond et al. 2008 (momentum theorems) and Dif-Pradalier et al. 2010 (non-local flux). Their PDFs came back undecoded and I found no readable copy. I read three other papers for numbers instead: Barnes et al., Highcock et al., and a 2026 paper on friction and step size.
+
+---
+
+## 1. What would have to hold in an ordinary fluid
+
+### Seed 1. The passenger's tag
+- **Sharpened core.** The tag is *absolute* momentum: the packet's own streamwise momentum plus the part it owes to the turning of the frame at its position. On a curved path the tag is angular momentum. A packet that moves sideways keeps this total and pays the difference where it breaks up.
+- **How the third dimension enters.** The packet must be able to move across the flow as a long streamwise strand, sliding past its neighbours. Flat, two-dimensional eddies can't do that, which is why uniform spin is invisible to them. For a strand, spin matters at once: it arrives with a mismatch to its new surroundings, and the turning pushes it back or further on. Pushed back, it oscillates like a true wave and pays little. Pushed on, it runs away and pays a lot.
+- **What would have to hold.**
+  1. Packets are long in the stream direction compared with their width, so that pressure along the stream changes the tag only slowly.
+  2. A packet crosses a good part of its range before it breaks up.
+  3. Break-up is governed by accumulated turning by the shear, with viscosity acting only at the end.
+  4. Near a wall, range is proportional to birth distance.
+- **Where it strains.** Pressure is the leak in the tag. If pressure exchanges momentum as fast as the packet travels, the tag means nothing.
+
+### Seed 2. What throws a lump
+- **The thrower.** The motor is the mean shear, working through pressure. Neighbouring eddies squeeze slow fluid between them and it squirts outward. Because volume is conserved, other fluid must come in to replace it. So the pair is born from conservation of *volume*, where the plasma pair is born from conservation of density.
+- **Sharpened core.** The two partners need not look alike. The outgoing one can be narrow and quick, the returning one broad and slow. They match in volume, not in range or lifetime, and that difference produces flux without a local gradient.
+- **What would have to hold.**
+  1. The throw is short and the coasting long, so that the lump remembers its birthplace.
+  2. A lump loses its difference from the surroundings over a distance proportional to its own size.
+  3. Size at birth is set by the distance to the wall, or by the width of the free layer.
+  4. In a spinning or curved flow, the sideways push on the momentum difference acts during coasting as well as at the throw.
+- **Where it strains.** With no motor of its own a lump may coast only about its own size. The picture then has a short memory, and the two streams at a zero-stress place must come from nearby.
+
+### Seed 3. What makes treads grow with distance
+- **The mechanism.** Each tread is stirred by eddies as wide as the tread. They nibble at the risers on both sides and also keep them sharp. If the stress is the same at every height, the stirring speed is the same in every tread, so each riser must have about the same jump in speed to pass that stress on. Wide treads turn over slowly, narrow ones quickly.
+- **Sharpened core.** The staircase is always being rebuilt. Narrow steps are made at the wall, drift outward and merge. A step can be only as old as its distance from the wall allows, so width grows with age and age with distance. The logarithm is a steady stream of merging steps, not a standing pattern.
+- **What would have to hold.**
+  1. Merging takes a fixed number of tread turnovers at every height.
+  2. The jump per riser doesn't add up in a merger. The excess must be spent on turbulence, otherwise outer risers would carry ever larger jumps.
+  3. Stirring sharpens a riser faster than its own instability rolls it up, or a rolled-up riser is replaced at once.
+  4. Spin or curvature changes the leakiness of a riser by supplying the elasticity a plain shear flow lacks.
+- **Where it strains.** Condition 2 is the weak link in the reasoning: simple merging adds the jumps.
+
+### Seed 4. A middleman that also draws on the mean flow
+- **Sharpened core.** In a fluid the middleman eats by starvation as well as by tearing. A roll carries momentum across the layer, flattens the mean profile, and so removes the shear the eddies live on. It has two incomes: what leaning eddies return to it, and what it takes from the mean flow directly.
+- **Resolving the calm and stirred sides.** Total rotation, flow plus frame, would decide the *form* of the returned momentum. Where turning pushes displaced fluid on, it goes into rolls, which carry momentum and stir. Where turning pushes it back, it goes into flat bands or waves, which carry little momentum and only shear the eddies. That is one middleman with two forms and one variable between them, so no switch is needed.
+- **What would have to hold.**
+  1. The middleman lives clearly longer than the eddies; otherwise it is just another eddy.
+  2. The return from leaning eddies is a real share of its income, not a trickle beside what it takes directly.
+  3. Its losses are set by wall friction or by its own break-up, in proportion to its size.
+  4. In a plain flat-wall flow, with no spin or curvature, a weak middleman is still present, so that the rule stays the same rule.
+- **Where it strains.** If the direct income dominates, the rolls are only large eddies and the ecology disappears.
+
+---
+
+## 2. Numbers the field has
+
+**Status:** M = measured in a device, S = simulated, T = theory.
+
+| Quantity | Value | Status and source |
+|---|---|---|
+| Production ratio (turbulence arriving compared with made locally) | "much larger than 1" outside the plasma edge, near the density limit (J-TEXT). No figure in the abstract | M, [2511.15024](https://arxiv.org/abs/2511.15024), abstract only |
+| Share of that spreading carried by blobs | about 81%, high-density case | M, same abstract |
+| Dividing line used | ratio 1 or more: fed mainly from elsewhere | definition, [2510.21170](https://arxiv.org/html/2510.21170v2) |
+| Blob lifetime | 8.1 and 11 microseconds (two J-TEXT discharges) | M, same review, Table 1 |
+| Blob speed | 70 and 630 m/s | M, same table |
+| Blob radial length | 0.6 and 6.6 mm | M, same table |
+| Step (tread) width | about 10 gyroradii (HL-2A, TJ-II); under 10 (DIII-D); 10-50 (KSTAR); about 50 (W7-X); 10-100 (Tore Supra) | M, same review, Table 3 |
+| Step width, simulated | most often about 40 gyroradii (GYSELA) | S, same table |
+| Step width in KSTAR, in cm | 2-33 cm, in a plasma of 50 cm minor radius | M, [2207.06610](https://arxiv.org/html/2207.06610v5) |
+| Step lifetime in KSTAR | 0.1-1.0 ms, long tail | M, review, Table 3 |
+| Speed of heat avalanches | 60.5 ± 24.5 m/s | M, KSTAR paper |
+| Response delay of the flux | **no value found.** The jamming paper treats it as a parameter, of the order of the turbulent decorrelation time | T, [2510.14280](https://arxiv.org/html/2510.14280v1) |
+| Rise of oscillating flow after a void burst | about 1 ms (MAST). A related delay, not the flux delay | M, review |
+| Shear where the *heat* flux changes regime | seen at about 100, against an estimated eddy rate of about 70, in the paper's units | S, [2405.00854](https://ar5iv.labs.arxiv.org/html/2405.00854) |
+| Shear where the *momentum* flux levels off | theory: once shear exceeds the rate of the largest eddies. No measured value found | T, same paper |
+| Shear at the heat-flux minimum | about 0.25 for one gradient, about 1 for a steeper one (units: thermal speed over major radius) | S, [Barnes et al.](https://ar5iv.labs.arxiv.org/html/1007.3390) |
+| Momentum flux against shear | rises, peaks, drops, rises again; no shear value given for the peak | S, [Highcock et al.](https://ar5iv.labs.arxiv.org/html/1008.2305) |
+| Ratio of momentum to heat mixing | 1.0-1.8 in one set; close to 1 above shear 0.4 in another | S, Highcock; Barnes |
+| The same ratio where eddies lean strongly | 0.71 without the returned momentum, 0.22 with it | S, [McMillan & Dominski](https://www.cambridge.org/core/product/2C30B861227C12810482C8FE5A6AF58B/core-reader) |
+| Kick needed to start turbulence | amplitude about 0.13 at shear 0.5, about 0.7 at shear 1.0 (model units) | S, [1708.03565](https://ar5iv.labs.arxiv.org/html/1708.03565) |
+| Friction and step size | steps get narrower as friction on the bands rises, roughly with its logarithm; above a critical friction there are no bands | T and S (reduced model), [2602.19527](https://arxiv.org/html/2602.19527v1) |
+
+**Cautions**
+- The KSTAR widths don't agree between sources. The KSTAR paper gives a sound gyroradius of about 1.6 mm, so 2-33 cm is about 12-205 gyroradii (my arithmetic), against 10-50 in the review.
+- The J-TEXT table shows blob length rising elevenfold, while the extract of the review's text says 1.1 times. I quote the table and couldn't resolve the difference.
+- In that table, speed times lifetime is about 0.6 and 6.9 mm (my arithmetic), nearly the listed length. Either blobs travel about one length in a lifetime, or the length was worked out that way. I didn't find the definition.
+- The review also lists about 3, 40 and 50-200 ms for other devices. These are record lengths, not lifetimes.
+
+**What the numbers say to the seeds**
+- *Seed 2:* outside the plasma edge most turbulence is imported, and mostly by lumps.
+- *Seed 3:* step width varies widely between devices and within one device. A single sharp step size is not what the field sees.
+- *Seed 4:* the momentum returned by leaning eddies can remove most of the net momentum mixing in particular conditions, while in other simulations the ratio stays near 1.
+
+---
+
+## 3. What you would have to see to say "this is happening"
+
+**Seed 1.** Follow marked strands of fluid from birth to break-up and record their absolute momentum. It should stay nearly constant along the ride and change sharply at the end. The force on the mean flow should appear at the break-up places and be absent in between, even where many strands pass. With spin, absolute momentum should be the quantity that stays constant, while ordinary momentum drifts along the way.
+
+**Seed 2.** Sort the fluid at one point into excess and deficit and measure the momentum flux of each separately, with the direction it came from. At the zero-stress place both streams should be strong and opposite, not both weak. Traced back, they should come from different sides, and the turbulent energy arriving there should exceed what is made there. The imbalance between lumps and holes should change sign near the place where the streams balance.
+
+**Seed 3.** Take instantaneous profiles and measure them relative to the risers, not to the wall. Speed should be nearly flat between risers and jump across them, with about the same jump at every height and spacing that grows with distance. Followed in time, risers should drift outward and merge, with a waiting time that grows with distance. After a sudden change in the driving, the stress should pile up at the risers first.
+
+**Seed 4.** Split the motion into mean flow, long-lived rolls or bands, and short-lived eddies, and measure the energy passing between each pair. There should be a steady flow of energy from eddies *to* the long-lived part, together with a systematic lean of the eddies. When the long-lived part strengthens, the eddies should weaken after a delay, and then the reverse. Damping only the long-lived part should make the eddies stronger, and on the calm side it should bring turbulence back.

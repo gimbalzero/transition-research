@@ -96,3 +96,63 @@ SEEDER REPORT  source=discs, stars, oceans, atmosphere
 - Ji and Goodman, [Taylor-Couette flow for astrophysical purposes](https://ar5iv.labs.arxiv.org/html/2212.08741): in quasi-Keplerian laboratory flow with well-controlled ends, the measured turbulent angular momentum flux was indistinguishable from zero despite very large Reynolds numbers.
 
 **Partial reads.** Wood and McIntyre: first 100,000 of 129,000 characters. Aerts and co-authors: two passes over 193,000 characters, each answering only the questions I asked.
+
+
+---
+
+SEEDER REPORT  source=discs, stars, oceans, atmosphere
+ADDENDUM (second pass). The same caveat applies: web text read through a summarising fetch tool.
+
+## Seed 2: barrier mechanism and spin flux
+
+**What is conserved.** Potential vorticity follows each fluid parcel when there is no forcing or viscosity. In the simplest layer it is the flow's vorticity plus the Coriolis parameter; in a tank, the fluid depth enters as well. Momentum is not conserved parcel by parcel.
+
+**The link, now read.** The [magnetised PV-mixing paper](https://ar5iv.labs.arxiv.org/html/2003.04944) states the Taylor identity: the rate of change of the zonal mean velocity equals the eddy flux of vorticity, which equals minus the cross-stream gradient of the Reynolds shear stress. It adds that a magnetic (Maxwell) stress breaks the freezing-in, and the drive vanishes when the two stresses cancel. From memory, a three-dimensional wall flow has the same identity with a second term, from the eddies tilting and stretching vortex lines.
+
+**Barrier mechanism.** A [reduced model of staircase formation](https://ar5iv.labs.arxiv.org/html/1811.12887) lets the eddy mixing length shrink where the PV gradient is steep. This gives two stable levels of eddy intensity: flat, stirred steps and steep, quiet risers. Steps later merge. These are solutions of a model, not observations. A [second numerical study](https://ar5iv.arxiv.org/html/0803.2893) attributes barriers to the restoring force of a steep gradient at eastward jets and to shear, and finds barriers at westward jets too.
+
+**What has been measured.** A [rotating-tank experiment](https://ar5iv.arxiv.org/html/2008.10304) (Lemasquerier, Favier, Le Bars; first 100,000 of 176,000 characters read):
+- Without direct forcing of the mean flow, the eddy vorticity flux is the only source of zonal momentum.
+- There are two jet states. The zonal flow holds 23% of the kinetic energy in one and 58% in the other. The jump between them has hysteresis (forcing velocity 3.11 to 3.32 mm/s).
+- PV mixing grows in the strong state, but **no clear staircase** was seen.
+- A [later experiment](https://arxiv.org/abs/2208.05530) by the same authors (abstract only) also found only moderate PV mixing, with up to 70% of the energy in jets.
+
+**Sharpened core.** The staircase is the limit of strong mixing against weak forcing and friction. Short of that limit, the claim is that momentum changes only by a flux of spin, and that the flux depends on how stiff the spin gradient is.
+
+## Seed 1: a second source, with observations
+
+**Measured.** [Barekat, Schou and Gizon](https://ar5iv.labs.arxiv.org/html/1410.3162) used 15 years plus 4 years of solar oscillation data. Near the surface, the logarithmic radial gradient of rotation is about -1 from the equator to about 60 degrees latitude, over the top 10 Mm or so. Conserving parcel angular momentum would give -2. Mean-field theory explains the layer as a balance between the rotation-made stress and eddy viscosity. Simulations had not reproduced it.
+
+**Simulated size** (same lead author as my first source, so not independent). [Käpylä and Brandenburg](https://ar5iv.labs.arxiv.org/html/0806.3751): the off-diagonal stresses are about 0.01 to 0.05 of the mean square eddy velocity. The vertical one is largest at weak rotation (Coriolis number about 0.3) and fades at fast rotation. Its link to anisotropy is approximate, and the horizontal version is poorly confirmed.
+
+**Sharpened core.** The effect can fix a definite non-zero gradient that stays nearly the same over a wide range of latitudes. My reading, partly from memory: where little momentum flux crosses, the gradient is set by the balance of the two stress parts, not by the gradient being zero. The paper does not discuss that boundary condition. The strength also depends on the rotation measured against the eddy turnover time, so it need not grow in proportion to rotation.
+
+**Other observation.** [Hathaway and Upton](https://ar5iv.labs.arxiv.org/html/2006.06084) measured a horizontal stress from giant solar flow cells: consistent with zero at low latitudes and strongly equatorward at high latitudes. Their text gives no magnitude.
+
+## Seed 3: a second source, direct simulation
+
+**Simulated.** [Couston, Lecoanet, Favier and Le Bars](https://ar5iv.arxiv.org/html/1806.06536): turbulent convection under a stable layer emits waves, and a slowly reversing mean flow appears by itself, driven by wave damping at critical layers and by viscosity and heat diffusion. Reduced models that keep only Gaussian wave statistics miss it badly: root-mean-square mean flow of 370 and 415 against 179 in the full simulation (simulation units), and period of about 0.33 against 0.125 thermal times. The summary I got reports no wave momentum flux values.
+
+**Sharpened core.** The post arrives in bursts. The average spectrum of pattern speeds is not enough; how intermittently the source emits changes the delivered flow. The mean flow also filters what is sent on, so sender, carrier and receiver form one loop.
+
+## Seed 4: a second source, disc simulations
+
+**Simulated.** [Pessah, Chan and Psaltis](https://ar5iv.arxiv.org/html/astro-ph/0612404) ran rotating sheared boxes with magnetic fields for shear parameter from -1.9 to 1.9, 150 orbits each:
+- Stress is not proportional to shear.
+- When the angular velocity increases outward, stress decays to near zero, even from strong initial disturbances. An eddy viscosity would give a large negative stress there.
+- The scatter between repeat runs at the Keplerian value was about 20%.
+- Their own closure matches the vanishing; **Ogilvie's model, my first source, predicts negative stresses there and does not.**
+
+**Sharpened core.** The second store can gate transport: it can be filled for one sense of shear and drain completely for the other. That contradicts the specific constants and terms of my first source, not the two-store claim. These runs are magnetic, so they say nothing direct about vortex lines.
+
+**A relative that already exists.** [Garaud and Ogilvie](https://ar5iv.labs.arxiv.org/html/astro-ph/0503223) applied a hydrodynamic one-store version to wall flow and rotating cylinders (first 100,000 of 117,000 characters read). Length is the wall distance; the three constants are 0.412, 0.6 and 12.48. The log-law slope and intercept were used to choose the constants. Torque agreement is good in several cylinder cases, plane Couette onset is 412 against about 1300 measured, and Keplerian shear is stable.
+
+## What one would have to see inside a turbulent flow
+
+- **Seed 1.** A shear stress that remains where the mean strain is zero, or that changes when only the absolute rotation changes. It should track the lopsidedness of the eddy velocities (which direction is shaking hardest) measured at the same place. The sign should follow from which direction that is.
+- **Seed 2.** The cross-stream flux of absolute vorticity carried by identifiable parcels that keep their value while they travel. In instantaneous profiles there should be flat stirred stretches with sharp edges, and fewer parcels crossing where the gradient is steep.
+- **Seed 3.** Coherent patterns that keep one pattern speed while crossing many layers, with a time lag between disturbances at distant heights. The momentum flux, sorted by pattern speed, should drop where the local mean speed matches that speed.
+- **Seed 4.** A covariance of vorticity whose principal directions and response time differ from those of the velocity covariance, with a measurable transfer of energy between them. After a sudden change of shear, the two should lag by different amounts.
+
+## Not reached
+The laboratory reversing-flow experiments of Semin and co-authors are behind bot checks on both hosts I tried, and I did not go around them. The Dritschel and McIntyre review remains unread. The Phillips effect and the salt staircase therefore stay from memory.

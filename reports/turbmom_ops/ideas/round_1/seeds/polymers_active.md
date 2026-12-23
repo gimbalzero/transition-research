@@ -125,3 +125,114 @@ I also read Vorticity, Defects and Correlations in Active Turbulence [G]: https:
 ## Not checked
 - I didn't look for earlier turbulence work built on any of these pictures, apart from the overlaps named from memory in Seeds 1 and 3.
 - None of the steps marked own reasoning has been worked out in equations here.
+
+
+---
+
+SEEDER REPORT  source=polymers, liquid crystals, active matter  **ADDENDUM (second pass)**
+
+Reading was again through an extraction tool, not line by line. "Derived here" means I worked the step out myself; nobody has checked it. References [A] to [G] are those of the first report, which read seven papers (its opening line says six).
+
+**New sources read**
+- [H] Longaretti, rotating shear flows: https://arxiv.org/abs/physics/0305052
+- [I] Analytical theory of forced rotating sheared turbulence, perpendicular case (main text; the stability appendix was cut off): https://arxiv.org/abs/physics/0701106
+- [J] Emergent edge currents in active spinner materials: https://arxiv.org/abs/1606.03934
+- [K] Magnetic spinner fluid experiment: https://arxiv.org/abs/1812.09990
+- [L] Pair creation, motion, and annihilation of topological defects in 2D nematics: https://arxiv.org/abs/1710.04686
+- [M] Entanglement kinetics in polymer melts are chemically specific: https://arxiv.org/abs/2407.04886
+- [N] Tumbling 8CB: https://arxiv.org/abs/1504.00205
+- [O] Microtubule defects: https://arxiv.org/abs/1501.06228
+- [P] Actin nematic: https://pmc.ncbi.nlm.nih.gov/articles/PMC6184751
+- [Q] Microtubule nematic, ATP dependence: https://pmc.ncbi.nlm.nih.gov/articles/PMC6924514
+
+**Abstract only:** Iovieno & Tordella 2002 [R], https://iris.polito.it/handle/11583/1406605, and the 5CB weak-anchoring paper [S], https://www.osti.gov/biblio/21062123
+
+---
+
+## 1. The steps marked memory or own reasoning
+
+### Seed 1: locking and turning of a velocity arrow
+**What [H] states.** A parcel displaced across a rotating plane shear oscillates with a squared frequency equal to the shear squared times S(S+1). Here S is minus twice the frame rotation divided by the shear. The flow is linearly unstable for S between -1 and 0 and stable otherwise. For flow around an axis the same argument gives the epicyclic frequency, so spin and curvature enter together. The case without spin sits on the boundary (my reading of the formula).
+
+**Derived here.**
+1. Take velocity fluctuations that vary only along the spin axis and have no component along it. No pressure force arises, so for these the arrow picture is exact without viscosity. For any other shape, pressure matters.
+2. The shear and the Coriolis force turn the arrow. A steady angle exists only if twice the frame rotation lies between zero and the shear. The squared tangent of that angle is twice the rotation divided by (shear minus twice the rotation).
+3. This has the same form as the liquid-crystal law in [A], where the squared tangent of the alignment angle is a ratio of two viscosity coefficients and a negative ratio means tumbling. For this class of motion the analogy is term for term.
+4. On the locked side, the growing arrow has the tilt that carries momentum down the slope. On the tumbling side, the flux is proportional to the rate of change of the squared cross-stream velocity, so it averages to zero over a full turn.
+5. Without spin the arrow doesn't lock at a finite tilt. It leans ever closer to the stream direction while its streamwise part grows steadily.
+6. Suppose eddies are replaced at random after a mean lifetime by new ones with no preferred direction. The flux is then the usual gradient flux divided by one plus four times (turning rate times lifetime) squared. On the locked side the plus becomes a minus, and the lifetime must shorten before the divisor reaches zero.
+
+**What this changes.**
+- The calm side is weakened by a factor, not cut to zero, unless its eddies also stop being renewed. For weak spin the change is proportional to the spin and opposite on the two sides.
+- With direction-free renewal, zero slope gives zero flux. If new eddies have a preferred direction, a flux proportional to the spin remains at zero slope. [I] reports such a term: it comes from the small-scale driving and the Coriolis force and does not vanish for a constant velocity field.
+
+**Sharpened core.** An eddy's push locks or tumbles according to the turning it feels, and its lifetime decides how much of a turn it completes before it is replaced.
+
+### Seed 3: spin as a spreading field
+**What the papers state.**
+- [J] writes a balance for spin with four parts: spreading, friction, a handover proportional to the difference between spin and local fluid rotation, and a drive. Spin therefore has its own decay length, set by spreading against loss.
+- [K] does not treat spin as spreading. The magnetic field sets it, and the stress contains the mismatch between spin and vorticity.
+- [R] objects to this route. It says that coupling momentum and angular momentum through an antisymmetric part of the stress is devoid of physical rationale. It finds that the first term of the angular momentum equation for a small volume is the vorticity equation, and proposes instead that eddy diffusivity depends on the angular momentum of a finite volume.
+
+**Derived here.** Remove the outside drive from the balance in [J]. Spin then becomes a smoothed copy of the mean rotation, averaged over the decay length and reduced by the loss. Three things follow.
+- **Zero stress.** If the slope passes through zero in a straight line, the smoothed value is zero there too, and nothing shifts. Zero slope and zero stress separate only if the slope profile is bent there, the decay length varies, or a wall lies within a few decay lengths. The first report was too general on this.
+- **Flat wall.** If the decay length is a fixed share of the wall distance, the smoothed copy of a one-over-distance slope is a fixed multiple of it. The logarithm is allowed, not explained.
+- **Channel spin.** The handover depends only on a difference, so uniform rotation cancels. The loss must also vanish in solid rotation, or a fluid turning as a block would feel a torque. My first claim that the frame's turning simply adds to the wheels does not follow from this balance. Spin and curvature effects need three-dimensional tilting.
+
+**Sharpened core.** Eddy spin is a delayed and smeared memory of the mean rotation, and the stress answers to the difference between that memory and the present rotation.
+
+### Seed 4: the logarithmic defect energy
+**What [L] states.** The free energy of a single defect is pi times the stiffness times the squared defect strength times the logarithm of (system size over core size). Both cut-offs are put in to keep it finite, and one stiffness is assumed for all distortions.
+
+**Derived here.**
+- **Why a logarithm.** The direction turns by a fixed amount around any ring, so its gradient falls as one over the radius. Every doubling of the radius then costs the same energy.
+- **No direct link to the mean speed.** If the direction depends only on wall distance, the same elastic law gives a straight-line change, not a logarithm. The logarithm belongs to a defect, not to the combed layer.
+- **A defect near a flat wall.** With the mirror-image method, its energy changes with the logarithm of its height, so it feels a force proportional to one over the height. A wall that fixes the direction pushes the defect away. A wall that leaves it free pulls the defect in.
+- **Rod in a pipe.** With fixed, different directions on both surfaces, the direction changes with the logarithm of the radius. Half the change is complete at the geometric mean of the two radii: for a pipe 100 times wider than the rod, at one tenth of the pipe radius. The first report said the rod's influence "fades quickly"; it fades logarithmically. If the anchoring length exceeds the rod radius, the rod loses its grip.
+
+**Sharpened core.** Walls comb the flow, defects carry the momentum, and each defect feels the wall through a force that falls as one over its height.
+
+---
+
+## 2. Numbers
+
+| Quantity | Value | Status |
+|---|---|---|
+| Clock ratio where tumbling starts | 2/(a³-1) for rods, a being the shape elongation. My arithmetic: 0.29 for a = 2, 2.7 for a = 1.2 | Theory [A], which gives no measured value |
+| Tumbling in 8CB | Aligned at 0.2 and 0.5 °C below the clearing point, tumbling at 3.5 °C below | Experiment [N]; no clock ratio given |
+| Entanglement recovery | Re-entangled by 3 Rouse times, at shear rates of 25, 50 and 100 per Rouse time | Simulation [M] |
+| Same, other evidence | Same order as the longest relaxation time | Experiments cited in [B]; [M] disputes reading stress overshoot as re-entanglement |
+| Entanglement loss coefficient | 1.09 ± 0.08 (polyethylene), 0.23 ± 0.04 (semi-flexible model chain), 0.09 ± 0.01 (flexible) | Fits to simulation [M]; it depends on chemistry |
+| Anchoring length, 5CB | Up to 80 µm in-plane on a weak surface | Experiment, abstract [S] |
+| Anchoring length, strong surfaces | About 7 nm to 200 nm | Patent text in search results only; not opened |
+| Structure length between shear bands | About 1 to 20 µm | Experiments reviewed in [E]; not a wall anchoring length |
+| Spin decay length | 2.5 and 3.6 particle diameters; for vorticity 15.6 and 22.7 | Fits to simulation [J] |
+| Spinner fluid viscosities | Shear 4.9 ± 0.2 × 10⁻⁸, rotational 9.1 ± 0.1 × 10⁻¹⁰, odd 1.4 ± 0.1 × 10⁻⁸ Pa m s; friction 2.49 ± 0.03 × 10³ Pa s/m | Experiment [K] |
+| Edge-flow depth, same fluid | About 4.5 µm, near 3 particle widths (1.6 µm cubes) | My arithmetic from [K] |
+| Defect spacing, actin | 44 µm at one activity level, filaments about 1 µm long | Experiment [P], no uncertainty given |
+| Defects, microtubules | About 20,000 in the largest sample; speed about 8 µm/s; mean life 40 s | Experiment [O] |
+| Spacing, same sample | About 0.2 mm | My estimate from count and area (5 × 2 cm) |
+| Active length, microtubules | 24.2 ± 0.35 µm at 700 µM ATP | Another group's value, cited in [Q] |
+
+From [O], a defect travels about 0.3 mm in its life, roughly one to two spacings (my arithmetic).
+
+**Not found:** a measured clock ratio at the start of tumbling, and an anchoring length from the active-channel paper [C], which is theory. Three PDFs would not open as text: Brethouwer 2005 on rotating shear, the full text of [R], and Vilfan & Čopič on 5CB anchoring. A search extract from Brethouwer says that linear theory with pressure differs from the pressureless analysis; I couldn't read how.
+
+---
+
+## 3. What you would have to see in a turbulent flow
+
+**Seed 1.** Follow single eddies and record the angle of their velocity fluctuation in the plane of the shear. On the stirred side the angles should gather around one value that shifts with local spin or curvature. On the calm side they should keep turning at the parcel frequency, with the momentum flux of each eddy changing sign as it turns, while its energy need not vanish first.
+
+**Seed 2.** Count how often vortex lines are hooked around each other per unit mass, separately from their strength and direction. After a sudden change of shear the count should recover on a different time from the direction. At equal turbulence energy, stress should follow the count, and the life of a hook should shorten in proportion to the shear.
+
+**Seed 3.** Measure the mean angular momentum of fluid regions of eddy size about their own centres, and compare it with the mean rotation at the same place. The two should differ where the slope profile is bent or changing in time, and that difference should account for the part of the stress that the local slope does not. After the shear is removed, the spin should outlive it and be found some distance from where it was made.
+
+**Seed 4.** Map the preferred direction of the eddies, averaged over regions of eddy size, and mark the places where no direction can be defined. Momentum flux should be concentrated at those places. Their number should change when only the shape or spacing of the walls changes, and around a thin rod the direction should be halfway between rod-like and pipe-like near the geometric mean radius.
+
+---
+
+## Not checked
+- The derivations above have not been checked by anyone else or against data.
+- I didn't search for turbulence measurements of the quantities in section 3.
+- Seed 2 got new numbers but no new derivation. Its fixed mesh-to-wall-distance share is still an assumption.

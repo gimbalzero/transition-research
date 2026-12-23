@@ -84,3 +84,63 @@ SEEDER REPORT  source=granular flow and dense suspensions
 
 ## Reading note
 All papers were read through a fetch tool that returns a summary of each page, not the raw text, so check numbers against the originals before using them. The PDF links for 1707.01828 and 1408.3884 were unreadable, and the HTML versions linked above were used instead.
+
+
+---
+
+SEEDER REPORT  source=granular flow and dense suspensions  (ADDENDUM)
+
+All numbers come from a fetch tool's summaries of the linked pages, not from the raw text. Arithmetic marked "mine" is not in any paper.
+
+## 1. Second paper for seeds 3 and 4
+
+### Seed 3 (spin)
+
+**What was measured.**
+- [Lätzel et al., experiment against simulation in a 2D Couette cell](https://ar5iv.labs.arxiv.org/html/cond-mat/0211274): mean particle spin changes sign from one layer to the next near the inner wheel (negative, positive, negative) and falls quickly to zero further out. Simulated spins were a little higher than measured ones. Shear band about 5 to 6 particle diameters.
+- [Companion continuum analysis](https://ar5iv.labs.arxiv.org/html/cond-mat/0103016): the "excess rotation" (spin minus the rotation of the mean flow) oscillates from layer to layer near the wheel. The size is shown only in a figure.
+- [2D sheared packing, rotations tracked](https://ar5iv.labs.arxiv.org/html/2012.05356): mean microrotation zero, neighbours anticorrelated like gears (correlation index down to about -0.3), rotation patches spanning up to ten diameters.
+- [3D Couette, MRI, X-ray and video](https://arxiv.org/html/cond-mat/0003433): spin is small near the moving wall, still rising slowly at 4.5 diameters, and under one turn per 13 diameters of travel. It has to be included to make two velocity-gradient measurements agree.
+
+**Effect on the core.** It sharpens it. The spin that differs from the flow's rotation is found as a counter-rotating, layered pattern near a wall and as gear-like pairs in the bulk, not as a large smooth mean spin. So the carried item may be better stated as alternation of spin between neighbours, with its size and reach, as well as the mean mismatch. I found no couple-stress magnitude and no measured decay length for the excess rotation. The first report's near-boundary remark now rests on the two Couette papers above.
+
+### Seed 4 (calm as an arrangement)
+
+**What was measured.** [Propagating irreversibility fronts in cyclically sheared, settling suspensions](https://ar5iv.labs.arxiv.org/html/2111.08762) (simulation).
+- A front separates an irreversible (active) dense region below from a reversible (quiet) dilute region above, and moves up at constant speed with a fixed shape.
+- Front width grows as the quiet-side density approaches critical, as distance from critical to the power -1.15 (plus or minus 0.18).
+- The longest reach of an avalanche diverges with exponent 1.03 (plus or minus 0.08), matching the width.
+
+**Effect on the core.** It sharpens one point: activity enters a quiet region by bursts, and how far a burst reaches grows without bound as the quiet region nears the threshold.
+
+**Correction to my first report.** This front's speed is fixed by the settling speed and conservation of particle area. It is not set by encounter rate. My statement under puzzle 7, that a free flow spreads at a front speed set by encounters, is my own extension, and this paper does not support it.
+
+## 2. Numbers for seeds 1 and 2
+
+### Seed 1
+| Quantity | Value | Source |
+|---|---|---|
+| Cooperation distance | grain size times A, divided by the square root of the distance of the stress ratio from its static value | [inclines](https://ar5iv.labs.arxiv.org/html/1408.5205) |
+| A, glass beads (3D) | 0.48, "use this value throughout" | [PNAS](https://pmc.ncbi.nlm.nih.gov/articles/PMC3637726) |
+| A, 2D discs | 1.8 | [creep](https://ar5iv.labs.arxiv.org/html/1408.3884) |
+| Static stress ratio, glass beads | 0.382 | inclines |
+| Thinnest layer that still flows | pi/2 times the cooperation distance; an empirical fit uses a length of about 1.65 grains | inclines |
+
+Mine: with A = 0.48 the cooperation distance is about 1.5 grains at 0.1 from the threshold and about 4.8 grains at 0.01 from it.
+
+### Seed 2
+- [Ness and Sun, reversal simulations](https://ar5iv.arxiv.org/html/1509.01530) (authors as given by the search), packing 0.54. There are two stages. The fluid-borne stress peaks about 50% above steady at a strain of 0.001 and subsides from 0.01; with a short rest first the surge is about 100%. A new contact network forms between strains of 0.5 and 2.
+- [Chacko et al.](https://ar5iv.labs.arxiv.org/html/1707.01828): at packing 0.5, relaxation takes about 2 strain units, with a fast part inside the first 0.01.
+- [Experiments and simulation on reversal](https://ar5iv.labs.arxiv.org/html/1509.02750), packing about 0.5: viscosity drops at once, stays flat up to a strain of about 0.1, rises from about 0.3, and is back by 10. The contact part recovers after a strain of order one.
+- [Blanc et al.](https://ar5iv.labs.arxiv.org/html/2212.02165): the minimum is at a strain of about 0.35 after full reversal and 0.15 after a right-angle turn. The sideways stress reaches up to 50% of the main shear stress at packing 0.57.
+- **Size of the jump.** I found no number for it in any text read; it appears only in figures.
+
+## 3. What one would have to see inside a turbulent flow
+
+**Seed 1.** One would see the ease with which the mean flow gives way at a point follow the local fluctuation speed, eddy size and how much of the space the eddies fill, including where the mean shear is zero. Disturbing one region should change the give of a distant, unchanged region, with a reach that lengthens where the local stress is nearer to sustaining flow by itself. Two places with equal energy and size but different filling should differ.
+
+**Seed 2.** One would need a directional census of which neighbouring eddies are pushing on each other, showing more pairs along the squeezing direction than along the stretching one. After a sudden reversal or turn of the mean shear, part of the momentum flux should jump at once and the rest should follow the accumulated strain, with a transient flux at right angles to the new direction. In a rotating or curved flow the census should be turned away from the squeezing axis by different amounts on the two walls.
+
+**Seed 3.** One would see the average turning rate of finite-size eddies differ from half the vorticity of the mean flow, or neighbouring eddies turning in opposite senses in a regular pattern, most clearly near walls. There should be a measurable flux of spin across the layer, including across the surface where the shear stress is zero. The momentum flux, coarse-grained over one eddy size, should change when that mismatch changes at fixed mean shear.
+
+**Seed 4.** One would see a fraction of the fluid in which eddies are no longer knocking one another onto new paths, with nearby fluid returning to nearly the same arrangement after each turnover or oscillation. That fraction should grow toward the whole on the calm side as spin or curvature rises, and the time to settle into it should become very long near the change. Into the calm region, activity should arrive in intermittent bursts whose reach grows as the change is approached.
