@@ -60,3 +60,17 @@ studies). **No S, width or profile was printed or stored** (logs hold statuses a
 existed only in memory. It is stopped, the module now refuses it, and the round-wake parts of the march and grid logs are
 withdrawn (they remain in the history at ab99e97c). The second-code session noticed the conflict before solving it. The
 manufactured-solution and constant-viscosity checks of the round-wake form use made sources or no turbulence model.
+
+## The altered model on jets and wakes (`turbmom_b1d_ssglrr_free_altered.log`)
+
+Says nothing about a row. 100-cell procedure, then 200 to 3200 cells, both starts:
+
+| flow | starts | grid, against 2e-4 |
+|---|---|---|
+| plane jet | both, agree to 1e-15 | settled from 800 cells |
+| round jet | the tenfold start only; **the first start fails at level 0** | settled at 1600 (change 6.7e-6 at 3200) |
+| plane wake | both, agree to 4e-15 | not settled: 3.7e-3 at 3200, falling by 0.71 per doubling |
+| round wake | both, agree to 1e-15 | not settled: 1.5e-2 at 3200, falling by 0.75 per doubling |
+
+omega and the normal stresses stay positive; node residuals 2e-10 or less. So the march does the cold starts except one
+(round jet, weaker start), and the open problem is the wakes' (and the mixing layer's) grid convergence.

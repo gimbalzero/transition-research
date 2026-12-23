@@ -5,7 +5,8 @@ equation, so also on the algebraic ones (momentum, F), and each equation is pair
 Here 1/dt stands on the four omega and normal-stress equations and on the shear-stress equation, paired with its own
 unknown; momentum, F and the wake's constraint are solved exactly in every step. See b1d/rsm_free_shear.md.
 
-Only the cases outside frozen_inputs.json are accepted. Nothing here prints S or a width.
+The published model is run on the one case outside frozen_inputs.json; the jets and the wakes, which are listed there,
+only with the altered model of b1d/rsm_free_altered.md. Nothing here prints S or a width.
 """
 from contextlib import contextmanager
 
@@ -16,6 +17,8 @@ from scipy.sparse.linalg import splu
 from . import b1d_ssglrr_layers as L
 
 OFF_ROWS = ("mixing_r03",)
+ALTERED_ONLY = ("plane_jet", "round_jet", "plane_wake", "round_wake")
+ALTERED = 1.2                 # D (the stresses' diffusion) and beta_2, each 20 % above the published value
 
 
 def mass(prob):
@@ -67,24 +70,40 @@ class Marched(L.FreeShear):
         return march(self, q, tol=tol)
 
 
+class Altered(Marched):
+    """the altered model of b1d/rsm_free_altered.md; its numbers say nothing about a row."""
+
+    def __init__(self, *a, **kw):
+        super().__init__(*a, **kw)
+        self.co = dict(self.co, d=ALTERED * self.co["d"], be=ALTERED * self.co["be"])
+
+
+def _check(flow, altered):
+    allowed = ALTERED_ONLY if altered else OFF_ROWS
+    if flow not in allowed:
+        raise ValueError(f"{flow}: the {'altered' if altered else 'published'} model is run only on "
+                         f"{', '.join(allowed)}")
+
+
 @contextmanager
-def marched():
+def marched(altered=False):
     """b1d_ssglrr_layers' free-shear procedure with this march in place of its iteration."""
     original = L.FreeShear
-    L.FreeShear = Marched
+    L.FreeShear = Altered if altered else Marched
     try:
         yield L
     finally:
         L.FreeShear = original
 
 
-def run(flow, factor, n=100, **kw):
-    if flow not in OFF_ROWS:
-        raise ValueError(f"{flow}: only {', '.join(OFF_ROWS)} are solved here; the others are frozen inputs")
-    with marched():
+def run(flow, factor, n=100, altered=False, **kw):
+    _check(flow, altered)
+    with marched(altered):
         return L.free_run(flow, factor, n=n, **kw)
 
 
 def refine(o, n, tol=1e-9):
-    with marched():
+    altered = isinstance(o["prob"], Altered)
+    _check(o["prob"].flow, altered)
+    with marched(altered):
         return L.free_refine(o, n, tol=tol)

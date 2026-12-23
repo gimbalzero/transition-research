@@ -1,7 +1,7 @@
 """SSG/LRR-omega free shear, off the rows: the order of S under grid refinement and where the fields change.
 
-Run:  python validation/turbmom_b1d_ssglrr_free_grid.py FLOW      (mixing_r03, the one flow outside frozen_inputs.json)
-The accepted ambient level and domain of the 100-cell procedure, first start, then 200 to 25600 cells with the march of
+Run:  python validation/turbmom_b1d_ssglrr_free_grid.py FLOW      (mixing_r03; or a jet or wake, altered model)
+The accepted ambient level and domain of the 100-cell procedure, first start, then 200 to 25600 (NMAX) cells with the march of
 b1d_ssglrr_free.py. S, widths and anything they can be read from are not printed: relative changes, observed orders,
 the place of the largest change of f and of k as a fraction of the distance of the layer's 1 % edge, and the smallest
 omega and normal stress of each state.
@@ -17,10 +17,16 @@ from turbmom import b1d_ssglrr_free as F  # noqa: E402
 
 def main(flow):
     np.seterr(all="ignore")
-    o = F.run(flow, 1, n=100)
-    assert o["status"] == "ok", o["status"]
+    altered = flow in F.ALTERED_ONLY
+    print("%s, %s model, first start" % (flow, "altered" if altered else "published"), flush=True)
+    o = F.run(flow, 1, n=100, altered=altered)
+    if o["status"] != "ok":
+        print("the 100-cell procedure ends %s at %s" % (o["status"], o["stage"]))
+        return
     cur, prev_s, prev, last = dict(o), o["S"], (o["prob"], o["q"]), None
     for n in (200, 400, 800, 1600, 3200, 6400, 12800, 25600):
+        if n > int(os.environ.get("NMAX", 25600)):
+            break
         status, s, prob, q = F.refine(cur, n)
         if status != "ok":
             print("n %5d %s" % (n, status), flush=True)

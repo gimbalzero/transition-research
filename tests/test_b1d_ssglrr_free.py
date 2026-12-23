@@ -28,3 +28,14 @@ def test_the_march_leaves_the_layers_module_as_it_was():
     with F.marched():
         assert L.FreeShear is F.Marched
     assert L.FreeShear is before
+
+
+def test_the_altered_model_changes_two_constants_and_is_kept_from_the_off_row_case():
+    with pytest.raises(ValueError):
+        F.run("mixing_r03", 1, altered=True)
+    plain = L.FreeShear("round_wake", 10, 1.0, (1.0, 0.05)).co
+    with F.marched(altered=True):
+        changed = L.FreeShear("round_wake", 10, 1.0, (1.0, 0.05)).co
+    differ = {k for k in plain if not np.all(np.asarray(plain[k]) == np.asarray(changed[k]))}
+    assert differ == {"d", "be"}
+    assert changed["d"] == pytest.approx(1.2 * plain["d"]) and changed["be"] == pytest.approx(1.2 * plain["be"])
