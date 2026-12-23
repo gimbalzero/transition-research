@@ -6,6 +6,7 @@
     python tools/b1d_ke_rows.py start --out DIR --run-rows            # the rows: needs permission
     python tools/b1d_ke_rows.py part --index 0 --out DIR [--run-rows]
     python tools/b1d_ke_rows.py left --out DIR [--run-rows]           # parts without a record, and the failures
+    ... any of them with --free                                      # the five scored free-shear rows (F7)
 
 Without --run-rows every command runs on stand-in rows of off-row cases.  With it, a frozen row is solved only with the
 permission of the launch: the same file, lock and frozen-row recognition as tools/b1d_run_rows.py (imported, not
@@ -14,7 +15,9 @@ DIR/ke_records/ with their own run list: nothing here is a record the frozen ada
 (tools/b1d_ke_answers.py reads them).
 
 Not solved: injection/suction (F4, held back: not verified), rough walls (F5: the model has no defined form; the reader
-says so), free shear (F7: not part of this launch).  A run that is stopped goes on from its saved solves.
+says so).  A wall run that is stopped goes on from its saved solves.  Free shear (--free) is a run of its own, one row a
+part, solved by the frozen free-shear solver through the reference runner's free_part (imported, not edited); a part
+that is stopped is solved again from the start.  The two reported free-shear flows are not solved.
 
 Beside every row solved in r (pipe, annulus, rotating pipe, curved channel, supersonic pipe) the value with the tensor
 form of E is solved and stored ("e_tensor"): printed, never scored.  Sink rows store the accepted ambient level and, from
@@ -43,6 +46,7 @@ FORMAT = "b1d-ke-1"
 NO_FORM = "no defined form"
 LEDGER = "reports/turbmom_ops/b1d/ke_runs.jsonl"                  # append-only; committed with the values
 OWN_WALL, OWN_TOOL = "src/turbmom/b1d_ke.py", "tools/b1d_ke_rows.py"
+OWN_FREE = "src/turbmom/b1d_ke_free.py"
 R_FLOWS = ("pipe", "annulus", "rotating_pipe", "curved_channel", "compressible_pipe")     # solved in r
 # families not solved, and why (printed by the reader).  F4: coordinator, 2026-12-22, until verification is judged
 NOT_SOLVED = {"F4": "not run: not verified", "F5": "cannot run", "F7": "not run: not part of this launch"}
@@ -93,6 +97,24 @@ def the_rows(run_rows):
     return rows
 
 
+def free_rows(run_rows):
+    """the five scored free-shear rows in the order of the row file; without run_rows one stand-in on the off-row
+    mixing layer r = 0.3."""
+    if run_rows:
+        return {rid: r for rid, r in S.load_rows().items() if r["family"] == "F7" and r.get("scored", True)}
+    rid = "trial.mixing_r03"
+    row = dict(row_id=rid, family="F7", flow="mixing_layer", flow_kind="free", quantity="S",
+               quantity_group="free_shear.S", value_unit="fraction of the centre", value_centre=0.07, w=0.05,
+               case_inputs=dict(r=0.3), parameters={}, scored=False)
+    if R.is_frozen(rid, row):
+        raise SystemExit("refused: the trial stand-in has the inputs of a frozen row")
+    return {rid: row}
+
+
+def is_free(args):
+    return bool(getattr(args, "free", False))
+
+
 def wall_key(case):
     second = {"cp_cpqs": ("Re", "P"), "cp_flowrate": ("Re_q", "Re_w")}.get(case["flow"])
     return (case["flow"], *(float(case[k]) for k in second)) if second else None
@@ -116,15 +138,27 @@ def cases(rows):
 
 
 def parts(args):
+    if is_free(args):
+        return list(range(len(free_rows(args.run_rows))))
     return list(range(len(cases(the_rows(args.run_rows)))))
 
 
+def rows_of(args):
+    return free_rows(args.run_rows) if is_free(args) else the_rows(args.run_rows)
+
+
 def part_ids(args, index):
+    if is_free(args):
+        return [list(free_rows(args.run_rows))[index]]
     return [r["row_id"] for r in cases(the_rows(args.run_rows))[index][1]]
 
 
-def part_path(out, index):
-    return Path(out) / "ke_records" / f"wall_{index:03d}.json"
+def kind_of(args):
+    return "free" if is_free(args) else "wall"
+
+
+def part_path(out, index, kind="wall"):
+    return Path(out) / "ke_records" / f"{kind}_{index:03d}.json"
 
 
 def check_out(out):
@@ -146,9 +180,10 @@ def ledgers(args):
     return [local, shared]
 
 
-def provenance():
-    prov = R.provenance(ROOT, "wall")
-    prov["source_sha256"][OWN_WALL] = R.committed(ROOT, OWN_WALL)
+def provenance(kind="wall"):
+    prov = R.provenance(ROOT, kind)
+    own = OWN_FREE if kind == "free" else OWN_WALL
+    prov["source_sha256"][own] = R.committed(ROOT, own)
     prov["tool_sha256"][OWN_TOOL] = R.committed(ROOT, OWN_TOOL)
     prov["script"] = OWN_TOOL
     return prov
@@ -241,13 +276,33 @@ def solve_wall(case, group, saved=None):
     return out
 
 
+def solve_free(rows, index):
+    """one free-shear row: the reference runner's two starts of the frozen procedure, with the model "ke" registered."""
+    R.load(ROOT, "b1d_free")
+    ke = R.load(ROOT, "b1d_ke_free")
+    ke.RESIDUALS.clear()
+    out = R.free_part(ROOT, MODEL, index, rows)
+    for rid, rec in out.items():
+        rec["column"] = COLUMN
+        passed = {}
+        for n, value in ke.RESIDUALS:
+            if value <= ke.RES_LIMIT:
+                passed[str(n)] = max(value, passed.get(str(n), 0.0))
+        rec["scaled_residual"] = dict(limit=ke.RES_LIMIT, largest_accepted_by_grid=passed,
+                                      refused=sum(value > ke.RES_LIMIT for _, value in ke.RESIDUALS))
+        missing = missing_labels(rows[rid], rec)
+        if missing and "unfinished" not in rec:
+            raise RuntimeError(f"{rid}: the solver gave no {missing}; no record is written")
+    return out
+
+
 def run_part(args, index):
     check_out(args.out)
     lists = ledgers(args)
-    rows = the_rows(args.run_rows)
+    rows = rows_of(args)
     ids = part_ids(args, index)
     R.require_permission(args, [MODEL], ids, rows)                                   # every route solves here
-    lock = Path(args.out) / "running" / f"{MODEL}_wall_{index:03d}.lock"
+    lock = Path(args.out) / "running" / f"{MODEL}_{kind_of(args)}_{index:03d}.lock"
     lock.parent.mkdir(parents=True, exist_ok=True)
     with open(lock, "ab") as held:
         try:
@@ -259,15 +314,16 @@ def run_part(args, index):
 
 def _solve_and_record(args, index, rows, ids, lists):
     events = read_runs(lists)
-    mine, path = out_id(args.out), part_path(args.out, index)
+    kind = kind_of(args)
+    mine, path = out_id(args.out), part_path(args.out, index, kind)
     if path.exists():
-        check_sources(path)
+        check_sources(path, kind)
         return
     before = [e for e in events if e["event"] == "written" and set(e["rows"]) & set(ids)]
     if before and not (args.repeat_of in {e["out"] for e in before} and args.reason and args.reason.strip()):
         raise SystemExit(f"refused: part {index:03d} was solved before (run "
                          f"{', '.join(sorted({e['out'] for e in before}))}); give --repeat-of <that run> and --reason")
-    event = dict(model=MODEL, solver="wall", index=index, rows=ids, out=mine, machine=R.machine(),
+    event = dict(model=MODEL, solver=kind, index=index, rows=ids, out=mine, machine=R.machine(),
                  trial=not args.run_rows,
                  attempt=1 + sum(e["event"] == "start" and e["rows"] == ids and e["out"] == mine for e in events))
     if before:
@@ -275,16 +331,20 @@ def _solve_and_record(args, index, rows, ids, lists):
     began = R.now()
     R.append_run(lists, dict(event, event="start", time=began))
     try:
-        prov = provenance()
-        case, group = cases(rows)[index]
-        made = hashlib.sha256(json.dumps([prov["source_sha256"], case], sort_keys=True).encode()).hexdigest()[:12]
-        saved = Path(args.out) / "solves" / f"wall_{index:03d}_{made}"
-        solved = solve_wall(case, group, saved=saved)
+        prov = provenance(kind)
+        saved = None
+        if kind == "free":
+            solved = solve_free(rows, index)
+        else:
+            case, group = cases(rows)[index]
+            made = hashlib.sha256(json.dumps([prov["source_sha256"], case], sort_keys=True).encode()).hexdigest()[:12]
+            saved = Path(args.out) / "solves" / f"wall_{index:03d}_{made}"
+            solved = solve_wall(case, group, saved=saved)
         R.refuse_faults(solved)
         left = [f"{rid}: {x}" for rid, r in solved.items() for x in unfinished_starts(r)]
         if left:
             raise RuntimeError(f"SPEC section 4 is not finished, no record is written: {'; '.join(left)}")
-        record = dict(format=FORMAT, model=MODEL, column=COLUMN, solver="wall", trial=not args.run_rows,
+        record = dict(format=FORMAT, model=MODEL, column=COLUMN, solver=kind, trial=not args.run_rows,
                       provenance=prov, rows=solved,
                       run=dict(start=began, end=R.now(), machine=event["machine"], attempt=event["attempt"], out=mine))
         R.write(path, record)
@@ -295,13 +355,14 @@ def _solve_and_record(args, index, rows, ids, lists):
         raise
     R.append_run(lists, dict(event, event="written", time=R.now(),
                              record_sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
-    R.shutil.rmtree(saved, ignore_errors=True)
+    if saved is not None:
+        R.shutil.rmtree(saved, ignore_errors=True)
 
 
-def check_sources(path):
+def check_sources(path, kind="wall"):
     """a record is skipped only if it was made by the sources and tool of this checkout."""
     made = json.loads(path.read_text(encoding="utf-8"))["provenance"]
-    now = provenance()
+    now = provenance(kind)
     if made["source_sha256"] != now["source_sha256"] or made["tool_sha256"] != now["tool_sha256"]:
         raise SystemExit(f"refused: {path} was made by other sources; use a new --out")
 
@@ -309,7 +370,7 @@ def check_sources(path):
 def left(args):
     """the parts with no record, and every failed attempt."""
     check_out(args.out)
-    missing = [i for i in parts(args) if not part_path(args.out, i).exists()]
+    missing = [i for i in parts(args) if not part_path(args.out, i, kind_of(args)).exists()]
     for i in missing:
         print(f"no record: part {i:03d} {' '.join(part_ids(args, i))}")
     for e in read_runs(ledgers(args)):
@@ -322,7 +383,6 @@ def left(args):
 
 def permit_all(args, todo):
     """nothing is launched that would be refused."""
-    rows = the_rows(args.run_rows)
     for index in todo:
         R.require_permission(args, [MODEL], part_ids(args, index), rows)
 
@@ -330,6 +390,7 @@ def permit_all(args, todo):
 def common_args(args):
     out = ["--out", str(Path(args.out).resolve()), "--ledger", str(Path(args.ledger).resolve())]
     out += ["--run-rows"] if args.run_rows else []
+    out += ["--free"] if is_free(args) else []
     return out + (["--repeat-of", args.repeat_of, "--reason", args.reason or ""] if args.repeat_of else [])
 
 
@@ -343,8 +404,8 @@ def run_shard(args):
     permit_all(args, todo)
     failed = 0
     for index in todo:
-        if part_path(args.out, index).exists():
-            check_sources(part_path(args.out, index))
+        if part_path(args.out, index, kind_of(args)).exists():
+            check_sources(part_path(args.out, index, kind_of(args)), kind_of(args))
             continue
         cmd = [sys.executable, str(Path(__file__).resolve()), "part", *common_args(args), "--index", str(index)]
         code = subprocess.run(cmd).returncode
@@ -363,17 +424,17 @@ def start(args):
     out.mkdir(parents=True, exist_ok=True)
     print(f"run {out_id(out)} ({out}){'' if args.run_rows else ', trial: off-row stand-ins'}")
     for k in range(1, args.jobs + 1):
-        base = f"ke-shard{k}of{args.jobs}{'' if args.run_rows else '-trial'}"
+        base = f"ke-{'free-' if is_free(args) else ''}shard{k}of{args.jobs}{'' if args.run_rows else '-trial'}"
         attempt = 1
         while True:                                   # a finished run that left parts unwritten gets a new log
             name = base if attempt == 1 else f"{base}.a{attempt}"
             log = out / f"{name}.log"
             finished = log.exists() and any(x.startswith("DONE exit") for x in log.read_text().splitlines())
-            if not (finished and any(not part_path(out, p).exists() for p in parts(args)[k - 1::args.jobs])):
+            if not (finished and any(not part_path(out, p, kind_of(args)).exists() for p in parts(args)[k - 1::args.jobs])):
                 break
             attempt += 1
         subprocess.run([str(ROOT / "tools" / "run_resumable.sh"), str(out / name), str(log),
-                        str(out / "ke_records" / "*.json"), "--", sys.executable, str(Path(__file__).resolve()),
+                        str(out / "ke_records" / f"{kind_of(args)}_*.json"), "--", sys.executable, str(Path(__file__).resolve()),
                         "shard", "--shard", f"{k}/{args.jobs}", *common_args(args)], cwd=ROOT, check=True)
     return 0
 
@@ -384,12 +445,19 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--ledger", default=str(ROOT / LEDGER), help="with --run-rows: the append-only list of these runs")
     ap.add_argument("--run-rows", action="store_true", help="the rows instead of the off-row stand-ins")
+    ap.add_argument("--free", action="store_true", help="the five scored free-shear rows instead of the wall rows")
     ap.add_argument("--repeat-of")
     ap.add_argument("--reason")
     ap.add_argument("--jobs", type=int, default=R.MAX_JOBS)
     ap.add_argument("--shard")
     ap.add_argument("--index", type=int)
     args = ap.parse_args(argv)
+    if args.command == "plan" and args.free:
+        for run_rows in (False, True):
+            print("rows (--run-rows):" if run_rows else "trial (off-row stand-in):")
+            for i, rid in enumerate(free_rows(run_rows)):
+                print(f"  {i:03d} {rid}")
+        return 0
     if args.command == "plan":
         for run_rows in (False, True):
             rows = the_rows(run_rows)

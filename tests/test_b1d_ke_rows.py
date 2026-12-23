@@ -86,3 +86,16 @@ def test_left_lists_missing_parts_and_failures(tmp_path, capsys):
     assert K.left(a) == 1
     text = capsys.readouterr().out
     assert "no record: part 000" in text and "failed: part 001 attempt 1 RuntimeError: x" in text
+
+
+def test_free_shear_five_scored_rows_refused_without_permission(tmp_path, monkeypatch):
+    assert list(K.free_rows(True)) == [f"free_shear.S.{f}" for f in
+                                       ("plane_jet", "round_jet", "plane_wake", "mixing_r0", "mixing_r06")]
+    assert not [i for i, r in K.free_rows(False).items() if R.is_frozen(i, r)]
+    monkeypatch.setenv("B1D_SCORED_RUN", str(tmp_path / "none.json"))
+    a = args(tmp_path / "out")
+    a.free = True
+    for index in range(5):
+        with pytest.raises(SystemExit, match="refused"):
+            K.run_part(a, index)
+    assert not (tmp_path / "out" / "ke_records").exists()
