@@ -55,18 +55,23 @@ def at_bulk(flow, Re_b, Re_tau, limit, shear, n=4000, tol=1e-6):
     their results the law is outside and no size is given; otherwise the search stays inside.  Every solve goes past the guard.  Returns a dict with "state"."""
     factor = 2 if flow == "pipe" else 1
     ends = [Re_tau * np.sqrt(1 + sign * (limit + 0.003)) for sign in (-1, 1)]
-    bulk = lambda Re: factor * Re * solve(flow, Re, shear, n)[3]
+    bulk = lambda Re: factor * Re * solve(flow, Re, shear, n, asked=Re_b)[3]
     low, high = (bulk(Re) for Re in ends)
     if not high > low:
         return dict(state="undecided: the bulk number doesn't rise with Re_tau", ends=ends, bulk=(low, high))
-    if Re_b < low:      # the law reaches the bulk number at a lower Re_tau than the bracket: friction too low
-        return dict(state=f"outside: friction beyond -{100 * limit + 0.3:.1f}%", ends=ends, bulk=(low, high))
+    if Re_b < low:      # below both: friction too low; above both: too high
+        return dict(state=f"outside: friction too low, beyond -{100 * limit + 0.3:.1f}%", ends=ends, bulk=(low, high))
     if Re_b > high:
-        return dict(state=f"outside: friction beyond +{100 * limit + 0.3:.1f}%", ends=ends, bulk=(low, high))
+        return dict(state=f"outside: friction too high, beyond +{100 * limit + 0.3:.1f}%", ends=ends, bulk=(low, high))
     (a, b), (fa, fb) = ends, (low - Re_b, high - Re_b)
+    seen = {a: low, b: high}
     for _ in range(60):
         c = a - fa * (b - a) / (fb - fa)
-        y, S, U, Ub = solve(flow, c, shear, n)
+        y, S, U, Ub = solve(flow, c, shear, n, asked=Re_b)
+        seen[c] = factor * c * Ub
+        order = [seen[k] for k in sorted(seen)]
+        if any(q <= p for p, q in zip(order, order[1:])) and abs(seen[c] - Re_b) >= tol * Re_b:
+            return dict(state="undecided: the bulk number doesn't rise with Re_tau", points=seen)
         fc = factor * c * Ub - Re_b
         if abs(fc) < tol * Re_b:
             return dict(state="inside", Re_tau=c, friction_error=(c / Re_tau) ** 2 - 1, y=y, S=S, U=U, U_b=Ub)
@@ -81,8 +86,9 @@ def _same_as_channel(Re, Ub=None):
     return dict(Re_tau=float(Re), Re_b=float(Re * (2.5 * np.log(Re) + 1.7 if Ub is None else Ub)))
 
 
-def solve(flow, Re, shear, n=4000, pipe_term=""):
-    """mean profile in wall units from S+ = shear(y+, tau+, h+), h+ = Re = half height or radius; returns y, S, U, bulk velocity"""
+def solve(flow, Re, shear, n=4000, pipe_term="", asked=None):
+    """mean profile in wall units from S+ = shear(y+, tau+, h+), h+ = Re = half height or radius; returns y, S, U, bulk velocity.
+    asked: the bulk number the solve is meant for (U_b h/nu or 2 U_b R/nu); the guard sees it before the solve, an estimate otherwise"""
     if any(a <= Re <= b for a, b in DATA_ONLY[flow]):
         raise ValueError(f"{flow} at Re_tau {Re}: data only, no formula is evaluated here")
     known = flow == "pipe" and _near_declared(Re)
@@ -93,6 +99,8 @@ def solve(flow, Re, shear, n=4000, pipe_term=""):
             g.result(**_same_as_channel(Re, Ub))
         COUNT["channel (as pipe)", Re] = COUNT.get(("channel (as pipe)", Re), 0) + 1
     guess = 2.5 * np.log(Re) + 1.7
+    if asked is not None:
+        guess = asked / Re / (1 if flow == "channel" else 2)
     how = dict(Re_tau=float(Re), Re_b=float(Re * guess)) if flow == "channel" else dict(Re_b=float(2 * Re * guess))
     with _guard.solve("plane" if flow == "channel" else "pipe", **how) as g:
         y, S, U, Ub = _profile(flow, Re, shear, n)
