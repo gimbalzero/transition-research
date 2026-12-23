@@ -46,7 +46,7 @@
 - **Where B breaks:** a moving-wall annulus with the pressure gradient against the motion, when both wall stresses become equal. The stress is then smallest inside, and B's split leaps from one wall to the other (0.001 to 0.997 of the gap). No benchmark row is such a flow. A is fine there.
 
 ## What I'd do
-Take A for plane gaps and keep the zero of stress for the annulus and curved channel, or say B. The two give the same answer in every flow we score. Don't call it derived: it is a choice that removes a fault.
+Take A for plane gaps and keep the zero of stress for the annulus and curved channel, or say B. The two give the same answer in every flow we score, *once a tie rule is added to B for Couette flow* (its stress level is met everywhere there; added later, see [form B](two_wall_split_form_b.md)). Don't call it derived: it is a choice that removes a fault.
 
 ## Counted, not checked
 - **Count: 28** formula × flow. A: plane gap at 5 Reynolds numbers, 4 more for the Jacobian, 4 moving-wall annuli, 4 curved, 3 pressure-driven annuli = 20. B: 8. Version 1 is the control. About 5900 single evaluations, since each flow is a scan over the wall stress.

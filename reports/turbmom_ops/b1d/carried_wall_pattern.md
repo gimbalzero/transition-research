@@ -140,3 +140,36 @@ The ω models have no such damping and S-A's uses the wall distance. If that is 
    - **The refutation is fragile too.** With the zero moved, the value p⁺ asks for (2.3) lies inside both worst-case ranges. P1 allowed only one error of size e.
    - **So: dead by the line as committed; in substance undecided, leaning against p⁺ alone.** Both sets of numbers ask for less than p⁺ gives.
 3. **Couette flow is no independent evidence for S⁺:** at constant stress "S⁺ unchanged" says the same as "length unchanged". P3 repeats the earlier reading.
+
+## 6. Low Reynolds numbers: line, written before the files were opened
+
+Clara's request. Two more channels, Iwamoto's at Re_τ about 110 and 150 (thtlab.jp, kept local; only g and ratios are printed). g and the reference (5186) as in section 4.
+
+**Error:** 0.024 on a difference between two flows, the scatter 0.017 of section 5 for each, in quadrature. *Iwamoto's channels are one laboratory's, so their own scatter isn't known.*
+
+- **Q1, decides:** p⁺ is 0.0110 in the pipe at 181 (three sources, mean) and about 0.0091 in the channel at 110. A rise set by p⁺ alone, growing with it, puts the pipe above. **Dead if the pipe lies more than 0.024 below the channel.**
+- **Q2:** the pipe at 300 (p⁺ of the channel at 150) by interpolation between 181 and 361: ln(g - z) linear in ln Re_τ, for z = 0 and z = -0.018. **Dead if it differs from the channel at 150 by more than 0.024 for both z.**
+- Either one kills. If neither does, the verdict is *undecided*, not alive.
+- **Description only, no verdict:** the single factor F for which the pipes at 181, 361 and 495 to 550 at Re_τ/F fall on the channel's curve through 110, 150, 183 and 547 (piecewise linear in ln(g - z)), and what misses remain. F is fitted; nothing may be built on it.
+
+*Known before:* the fall of the length in these two channels (0.34 and 0.20), from which g could be worked out; I haven't. My guess: Q1 kills it, 75%.
+
+### Outcome: p⁺ alone is closed
+
+[Script](screens/shear_rise_low.py), [output](screens/shear_rise_low_output.txt). Line at 58a1cb5. The files' checksums are the ones already committed in `p2_lines.py`; their total stress is straight within 0.0001.
+
+| | pipe | channel | pipe less channel | dead beyond | |
+|---|---|---|---|---|---|
+| **Q1** p⁺ 0.0110 against 0.0091 | 181: +0.110 | 109: **+0.140** | **-0.030** | -0.024 | **dead** |
+| **Q2** p⁺ 0.0066 both | 301, interpolated: +0.046 / +0.048 | 150: +0.073 | **-0.027 / -0.026** | ±0.024 | **dead** |
+
+- The pipe has the larger pressure gradient in Q1 and the smaller rise.
+- **Q1 doesn't lean on the single pipe at 361;** it has three pipes on its side and one laboratory's channel on the other. Q2 leans on both single sources.
+- With P1 (-0.023) that is three comparisons at equal or larger p⁺, all with the pipe too low by about the same amount. They share sources, so they aren't three independent proofs.
+- *Margins are small.* If both flows were off by the full 0.017 in the worst way (0.034), neither line would have fired.
+- **Closed is: a rise set by p⁺ alone.** Not closed: p⁺ together with something else.
+
+**Description only, fitted, one factor on three pipes; nothing may be built on it.** At Re_τ/F the pipes fall on the channel's curve with **F = 1.46 to 1.49,** left over at most 0.009 (0.002 with the zero moved). Taken one by one the pipes give 1.47, 1.43 to 1.62 and 1.52 to 1.86, the last two depending on the zero.
+For the length the older page has 1.25 to 1.33 near 181, from the same channels.
+
+**Count:** the same idea on two flows more (channel 110 and 150, with the pipes read before), and one description on two flows.

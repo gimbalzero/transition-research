@@ -1,0 +1,14 @@
+channel: Re_tau 109.4 (p+ 0.0091) g +0.140; Re_tau 150.5 (p+ 0.0066) g +0.073; Re_tau 183.8 (p+ 0.0054) g +0.057; Re_tau 546.7 (p+ 0.0018) g +0.003
+pipe:    Re_tau 181.2 (p+ 0.0110) g +0.110; Re_tau 361.2 (p+ 0.0055) g +0.034; Re_tau 514.0 (p+ 0.0039) g +0.019
+total stress of the two low channels misses the straight line by at most 0.0001
+g by height, y+ 10 to 40: channel 109: +0.113 +0.167 +0.173 +0.137 +0.109; 150: +0.067 +0.092 +0.089 +0.063 +0.056
+
+Q1 pipe 181 less channel 109: -0.030 (dead below -0.024): DEAD
+Q2 zero +0.000: pipe at 301 by interpolation +0.046, channel at 150 +0.073, difference -0.027
+Q2 zero -0.018: pipe at 301 by interpolation +0.048, channel at 150 +0.073, difference -0.026
+Q2: DEAD
+p+ alone: CLOSED
+
+Description only: one factor F, pipe at Re_tau/F on the channel's curve
+   zero +0.000: F 1.49, left over -0.003 +0.007 +0.009; F of each pipe alone: 1.47 1.62 1.86
+   zero -0.018: F 1.46, left over +0.000 -0.002 +0.002; F of each pipe alone: 1.47 1.43 1.52
