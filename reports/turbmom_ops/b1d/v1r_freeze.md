@@ -125,3 +125,13 @@ M goes from 583 to **666**. (The gate report says 582 to 665; one solve of anoth
 ## 8. Not checked
 
 The full test suite; the logs on the second processor class, except the check log of section 2, which is identical with its settings emulated; the second code on the row tool's own grids; the limits' other parts for the channel rows; how the rows' centres were formed.
+
+## After the run
+
+*Written 2026-12-23, after the result ([run](v1r_run/README.md)) and with the row records open. Nothing above this heading was changed; no new solve.* Both channel errors fell outside my ranges, with the opposite sign, because I put the references too
+low by 0.74 at Re_τ 750 and 0.90 at 1000 ([split](../../../validation/turbmom_b1d_v1r_after.log), which returns both row centres to 0.001). **The main fault, 0.54 and 0.73 of it, was using the source's fit, its eq. 2.9, as the rough-wall shift in
+the benchmark's window.** The source reads its shift at a single height, y_c = 0.4 L_z. Its rough profiles are not parallel to its smooth law: the shift falls steadily with height, from 8.3 to 8.1 across the window (0.2 to 0.3 H) and to 7.4 at 0.8 H for
+Re_τ 750, and from 9.2 to 9.0 and to 7.5 for 1000. In the window it averages 8.18 and 9.09, where the source prints 7.57 and 8.58 and its fit gives 7.64 and 8.36. I had allowed 0.2 for this step. **The smaller fault, 0.19 and 0.16, was the smooth
+side:** I put the smooth simulations 0.39 and 0.36 below that law, from a logarithmic fit with κ 0.384; they lie only 0.19 below it in the window, and I had allowed 0.1. The planes are not the main cause: 0.18 was my whole allowance for them. A zero plane set slightly
+too low would also make the shift fall with height, and these data don't say how much of the fall is that. The lesson: a roughness function taken from a source must be read in the benchmark's own window before it stands in for a row.
+This explains the estimate, not the rule: the rule's own numbers came out as expected, and both rows pass at 71% and 84% of their limit.
