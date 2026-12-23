@@ -240,7 +240,9 @@ class HST:
         residual = dR - (P + C + Pi_r + Pi_s - eps)
         # the modes with no x or y dependence (m = n = 0): u(z), v(z), w = 0 are an exact nonlinear solution
         line = u[:, 0, :, 0]
+        kz2 = self.kz[0, :, 0] ** 2                                     # their whole wavenumber
         R_line = np.array([float(np.sum((line[i] * line[j].conj()).real)) for i, j in IJ])
+        eps_line = np.array([float(2 * self.nu * np.sum(kz2 * (line[i] * line[j].conj()).real)) for i, j in IJ])
         k_ = R[:3].sum() / 2
         e = eps[:3].sum() / 2
         out = dict(t=self.t, k=float(k_), eps=float(e),
@@ -249,7 +251,8 @@ class HST:
                    Re_lambda=float(2 * k_ * np.sqrt(5 / (3 * self.nu * e))) if e > 0 and self.nu > 0 else float("nan"),
                    line_share=float(R_line[:3].sum() / 2 / k_) if k_ > 0 else 0.0)
         for name, v in (("R", R), ("P", P), ("C", C), ("Pi_rapid", Pi_r), ("Pi_slow", Pi_s), ("eps", eps),
-                        ("residual", residual), ("dropped", self.dropped), ("R_line", R_line)):
+                        ("residual", residual), ("dropped", self.dropped), ("R_line", R_line),
+                        ("eps_line", eps_line)):
             out.update({f"{name}_{n}": float(x) for n, x in zip(NAMES, v)})
         return out
 

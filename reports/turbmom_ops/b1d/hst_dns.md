@@ -74,7 +74,8 @@ dissipation tensor cancels there, and it is check 4b and check 3 that test it.
 
 Stresses, production, Coriolis term, rapid and slow pressure-strain, dissipation tensor, each budget's residual, what
 remeshing has dropped (cumulative, **apart from dissipation**), k, eps, S k/eps, P/eps, Re_lambda, and the stress and
-energy share of the modes with no x or y dependence (`R_line_*`, `line_share`): u(z), v(z), w = 0 solve the full equations
+energy share of the modes with no x or y dependence (`R_line_*`, `line_share`), with their own dissipation tensor
+(`eps_line_*`): u(z), v(z), w = 0 solve the full equations
 exactly and grow at S sqrt(-R(1+R)) - nu (2 pi / Lz)^2 (Lz the full width) with no pressure-strain; the test reproduces
 that rate to 1e-8 at R = -0.5.
 
