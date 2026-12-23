@@ -177,8 +177,9 @@ def main():
             print(line + "  " + " ".join(ids), flush=True)
             if diff:
                 unmatched.append((model, index))
-                for path, d in diff[:8]:
-                    print(f"      differs: {path}" + ("" if d is None else f"  relative {d:.1e}"))
+                for path, d in sorted(diff, key=lambda x: x[0]):       # off the records' machine class only; not the log
+                    print(f"{model} {index} differs: {path}" + ("" if d is None else f"  relative {d:.1e}"),
+                          file=sys.stderr, flush=True)
             every += solves
     counted = [s for s in every if s["kind"] in COUNTED]
     say = lambda s: (f"{s['rel']:8.1e} {s['model']:3s} {s['kind']:8s} n {s['n']:5d} start {s['start']} "
