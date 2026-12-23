@@ -1,0 +1,13 @@
+Lee & Moser Re_tau   182.1   D 6.196
+Lee & Moser Re_tau   543.5   D 5.864
+Lee & Moser Re_tau  1000.5   D 5.841
+Lee & Moser Re_tau  1994.8   D 5.823
+Lee & Moser Re_tau  5185.9   D 5.816
+Hoyas & Jimenez Re_tau   186.3   minus Lee & Moser -0.036
+Hoyas & Jimenez Re_tau   546.7   minus Lee & Moser -0.003
+Hoyas & Jimenez Re_tau   934.0   minus Lee & Moser -0.008
+Hoyas & Jimenez Re_tau  2004.3   minus Lee & Moser +0.004
+Bernardini et al. Re_tau   183.1   minus Lee & Moser +0.084
+Bernardini et al. Re_tau   549.9   minus Lee & Moser -0.058
+Bernardini et al. Re_tau   998.7   minus Lee & Moser -0.068
+Bernardini et al. Re_tau  2021.6   minus Lee & Moser -0.095

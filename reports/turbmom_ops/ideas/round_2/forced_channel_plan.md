@@ -17,3 +17,5 @@
 Not done yet: the guard's new version is first attacked by someone else and pushed.
 
 **From the examination of W7:** a velocity gained between two heights sees the length between those heights only. The forced channel's quantity must lie where the wall layer is, y⁺ 10 to 40, as in W4.
+
+**Line:** [draft](forced_channel_line_draft.md), text only; the examples wait for the guard.
