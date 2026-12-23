@@ -9,7 +9,7 @@
 1. **The stress isn't enough, and neither is the stress plus one more tensor, nor plus two.** The exact rapid part needs a fourth-rank average over directions. Stress R, dimensionality D and stropholysis Q\* fix all of it *exactly and without any constant,* except **five numbers in plane flow** (nine in general). Those five are the closure.
 2. **Theory doesn't supply them.** With R, D and Q\* all given, the rapid part can still lie anywhere in a range 0.7 to 1.4 S k wide per number. Setting the five to zero beats a stress-only model at small strain and is no better at large. **One closure assumption without a constant does far better in linear theory: form 1, section 4.**
 3. **Coefficients that follow the state through the stress alone are therefore a fit, not a consequence.** Every published way of doing it brings constants set on linear theory or on shear data.
-4. **It isn't a law yet.** It turns R and D into the rapid part, and D is not known in any steady flow without one more balance, with at least one constant (section 4, last part). My odds that this ends in a law fixed by theory plus allowed data, before the stresses at R = 0 are asked: 20% (7% before form 1).
+4. **It isn't a law yet.** It turns R and D into the rapid part, and D is not known in any steady flow without one more balance, with at least one constant (section 5). My odds that this ends in a law fixed by theory plus allowed data, before the stresses at R = 0 are asked: 20% (7% before form 1).
 
 ## 1. What theory and symmetry say
 n is the direction of an eddy's wave vector, M_ijkl = < u_i u_j n_k n_l >. The rapid part is 2 B_mn (M_nimj + M_njmi), with B the mean gradient plus the Coriolis part. **Exact, for shear and rotation alike.**
@@ -90,13 +90,44 @@ So a pass would mean better than all three, at large strain too.
 - Linear theory from isotropy makes smooth sets of eddies, which suits an assumption of this kind. Slow, balanced turbulence is untested.
 - Nothing about slow pressure, dissipation, walls or any row. Nobody has checked it but me.
 
-**D and Q\* in steady 1-D flow without a transport equation (asked for; no equation derived)**
-In steady parallel flow, where transport is small, D obeys a local balance: what the mean flow does to it, plus what the eddies do to each other, is zero. The first part needs only averages over the eddies, and form 1 supplies *all* of them, so it brings no new constant. The second part has no theory. The plainest assumption is a return to isotropy at a rate c_D ε/k: **one constant.** Dropping Q\* saves a second.
-**A calibration flow could fix it, and no split is needed:** in plain homogeneous shear the measured stresses and P/ε give the *whole* pressure and dissipation term, three numbers. With form 1 for the rapid part and one g1 for the rest there are two unknowns, c_D and g1, so **one check is left.** The seven sources of the calibration list serve. *Against it:* c_D and g1 may not separate; "transport is small" fails near walls and where the stress changes sign; a rate that is the same for D in every direction is one more declared assumption. **So the answer isn't "none", and the stop rule doesn't fire here.**
+## 5. The law with its own D and Q\*
+**What counts from here on is form 1 with D and Q\* that it finds itself.** Script: `validation/turbmom_v2_rapid_law_steady.py` / `.log`.
 
-**Early check still open:** whether the law differs from LRR and SSG at the known R = 0 stresses by more than the errors. It needs D there, so c_D. That is the next cheap question, and it can end the study: if they agree within about 0.05, form 1's own error, the R = 0 runs can't tell them apart.
+**The balance.** In a state that keeps its shape, each of R, D, Q\* obeys
 
-## 5. Seen, and not checked
+    0 = [what the mean flow does to it] - (P/k) f - (c/2 - 1)(ε/k)(f - its isotropic value),      c = g1 for R, c_D for D and Q*
+
+The first term is an average, over the eddies, of what the mean flow does to one eddy, so form 1 closes it for all three, frame rotation included. **No constant enters there.**
+
+| Assumption | Why | What would break it |
+|---|---|---|
+| A1 form 1 | section 4 | linear theory at moderate shear: see the warning below |
+| A2 the eddies' own part drives D to isotropy at a rate c_D ε/k, the same for every component | the plainest form; nothing known favours another | measured D in decaying anisotropic flow |
+| A3 Q\* has the same rate as D | both say how the eddies lie, not how strong they are. **A convenience, not an argument.** Handedness could be lost faster. So the other limit, Q\* = 0, is run beside it | - |
+| A4 slow pressure and dissipation: -g1 (ε/k) b, one g1 | ledger 142, open | the check below |
+| A5 no transport, no wall | homogeneous flow | any wall layer |
+
+- **If g1 = c_D, this isn't new:** it is linear theory from isotropy with eddies renewed at one rate, our S-V2-1, which failed (too little shear stress).
+- **Does Q\* survive in a steady state? Yes, if A3 holds.** The shear makes it all the time; with one rate its components are 0.02 to 0.03 at R = 0, a tenth to a fifth of the stresses' anisotropy. Its sign follows the shear. At R = -1 it vanishes, since D = R there.
+
+**Warning, found while testing the solver.** With one rate for all three the exact answer is known without form 1. At P/ε = 1.66 and c = 6:
+
+| | b_11, b_22, b_12 | rapid 11-22, 33, 12 |
+|---|---|---|
+| exact | 0.207, -0.191, **-0.113** | -0.06, 0.14, 0.17 |
+| form 1 with its own D and Q\* | 0.223, -0.151, **-0.153** | -0.11, 0.11, 0.16 |
+
+**The law's shear stress is a third too large there, by its own closure error.** That error, 0.04, is four times the spread between the measured sources. The measured b_12, -0.156, is near the *wrong* value. **So a good fit to plain shear would be no evidence for the law:** g1 and c_D would absorb the error.
+
+**Fixed before g1 and c_D are set** (this commit):
+1. *Setting numbers:* the mean over the seven plain-shear sources of the calibration list, b_11 - b_22 = 0.369 and b_12 = -0.156 at P/ε = 1.617. Stresses only.
+2. *The check:* b_33, measured -0.055; standard deviation between sources 0.020; **limit: off by at most 0.040.**
+3. *The known laws on the same check:* SSG's linear part, own constants, +0.001; whole SSG -0.019; LRR, own constants, +0.023; LRR's form with its two constants set the same way **+0.047, fail.** So the check is weak: three known laws pass it.
+4. *The question at R = 0, P/ε = 1:* with the stresses put in, (0.18, -0.13, -0.15) as a stand-in for the measured ones, the law finds D and Q\* from their balance and gives the three rapid numbers. Beside it at the same stresses: SSG's linear part, LRR, and the best constant set from allowed data (T-ID's slow runs: g1\* 0, g3\* 0, g4 1.42, g5 1.03).
+5. *The law's uncertainty,* per number, in quadrature: form 1's error (the larger at S t 2 and 4, R = 0); half the change between A3 and Q\* = 0; the spread when g1 and c_D are set source by source; the measured error, 0.007. 
+6. **"Differs" from a set:** at least one number is off by more than twice that uncertainty. **If it doesn't differ from all three sets, the study stops.** No other value, weighting or rate is tried.
+
+## 6. Seen, and not checked
 - **Rotating data seen:** of Brethouwer's runs, k, the per-rate errors of an earlier screen of rapid terms, ratios of the slow part, three slow values at R = 0; P1's comparison at R = -1; the first estimates of T-ID's rotation test; the held rotating pipe's stress balances. **They choose no form here.**
 - **Other data seen:** rapid and slow parts of HOM25 and of Brethouwer at R = 0 (Tests 1 and 2); per-rate errors and slow-part ratios of his rotating runs; the channel table in the audit; published stationary stresses at R = 0; P1's results.
 - **Not read:** Girimaji 2000, Mishra & Girimaji 2017, Kassinos 1995 and 2001, Ristorcelli 1995 in the original. Miller et al.: the sections on data, M and its results. Chaubal & Leal: name only. **A proper prior-art check of form 1 is due before it is called ours.**
