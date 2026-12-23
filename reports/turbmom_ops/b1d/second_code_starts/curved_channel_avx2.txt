@@ -1,0 +1,36 @@
+curved_channel 0 sst: 9 perturbed attempts and one unperturbed per start
+  start x1    as is      settled                                           against the first code 0.258  [20:ok/608 40:ok/3 80:ok/2]
+  start x1    d +5e-14  iteration cap on the last mesh                    [20:ok/645 40:CAP/600 80:CAP/600 160:CAP/600  last change 5.9e-02 mut/mu 584]
+  start x1    d +9e-14  settled                                           against the first code 0.258  [20:ok/366 40:ok/3 80:ok/2]
+  start x1    d +4e-14  settled                                           against the first code 0.258  [20:ok/1094 40:ok/7 80:ok/9 160:ok/2]
+  start x1    d +3e-14  iteration cap on the last mesh                    [20:ok/470 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.7e-01 mut/mu 474]
+  start x1    d +1e-14  converged, the last refinement still changes it   [20:ok/912 40:ok/10 80:ok/42 160:ok/7  last change 2.2e-03 mut/mu 476]
+  start x1    d -3e-14  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.9e-01 mut/mu 483]
+  start x1    d -7e-14  iteration cap on the last mesh                    [20:ok/97 40:ok/477 80:CAP/600 160:CAP/600  last change 8.0e-02 mut/mu 628]
+  start x1    d -2e-15  settled                                           against the first code 0.258  [20:ok/236 40:ok/3 80:ok/2]
+  start x1    d +3e-14  settled                                           against the first code 0.258  [20:ok/301 40:ok/3 80:ok/2]
+  start x10   as is      settled                                           against the first code 0.258  [20:ok/29 40:ok/3 80:ok/2]
+  start x10   d -2e-15  settled                                           against the first code 0.258  [20:ok/29 40:ok/3 80:ok/2]
+  start x10   d -5e-15  settled                                           against the first code 0.258  [20:ok/29 40:ok/3 80:ok/2]
+  start x10   d +2e-14  settled                                           against the first code 0.258  [20:ok/29 40:ok/3 80:ok/2]
+  start x10   d +1e-15  settled                                           against the first code 0.258  [20:ok/29 40:ok/3 80:ok/2]
+  start x10   d +1e-14  settled                                           against the first code 0.258  [20:ok/29 40:ok/3 80:ok/2]
+  start x10   d +4e-14  settled                                           against the first code 0.258  [20:ok/29 40:ok/3 80:ok/2]
+  start x10   d -7e-15  settled                                           against the first code 0.258  [20:ok/29 40:ok/3 80:ok/2]
+  start x10   d +1e-14  settled                                           against the first code 0.258  [20:ok/29 40:ok/3 80:ok/2]
+  start x10   d +2e-15  settled                                           against the first code 0.258  [20:ok/29 40:ok/3 80:ok/2]
+  start x0.1  as is      settled                                           against the first code 0.258  [20:ok/575 40:ok/14 80:ok/2]
+  start x0.1  d +8e-15  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 2.9e-02 mut/mu 497]
+  start x0.1  d -7e-14  settled                                           against the first code 0.258  [20:ok/784 40:ok/3 80:ok/2]
+  start x0.1  d -2e-15  iteration cap on the last mesh                    [20:ok/450 40:ok/7 80:ok/43 160:CAP/600  last change 3.4e-03 mut/mu 475]
+  start x0.1  d -5e-14  settled                                           against the first code 0.258  [20:ok/655 40:ok/3 80:ok/2]
+  start x0.1  d +4e-15  settled                                           against the first code 0.258  [20:ok/716 40:ok/3 80:ok/2]
+  start x0.1  d +2e-15  settled                                           against the first code 0.258  [20:ok/1046 40:ok/3 80:ok/2]
+  start x0.1  d -6e-15  converged, the last refinement still changes it   [20:ok/1183 40:CAP/600 80:ok/16 160:ok/4  last change 5.7e-04 mut/mu 475]
+  start x0.1  d -5e-15  iteration cap on the last mesh                    [20:ok/227 40:CAP/600 80:ok/142 160:CAP/600  last change 8.4e-02 mut/mu 638]
+  start x0.1  d +5e-15  iteration cap on the last mesh                    [20:CAP/1500 40:CAP/600 80:CAP/600 160:CAP/600  last change 1.0e+00 mut/mu 958]
+start x1    settled 5, iteration cap on the last mesh 4, converged, the last refinement still changes it 1
+start x10   settled 10
+start x0.1  settled 5, iteration cap on the last mesh 4, converged, the last refinement still changes it 1
+first of the list to settle: x1 5, x10 5
+all settled attempts apart by at most 0.0021 (units of 0.1 %)
