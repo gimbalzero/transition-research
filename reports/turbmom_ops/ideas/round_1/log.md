@@ -29,6 +29,8 @@ frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow
 - The gaits and volcanology seeder, in its second pass, read a review of transition near walls, a simulation paper on the rotating channel and one on inactive motions, and corrected two seeds with them. It hadn't been told to stay away; the
   brief should say so next time (no published results of rotating, curved or unequal-wall flows).
 - Carla (round-trip test), on the web: a letter by Luchini shows a comparison of Couette and Poiseuille mean profiles at Re_τ 1000. Seen by accident, used in nothing. She also read the whole row guard and the other method seeds.
+- *Slip, Vera (librarian), fifth report:* she quoted one provisional number from the pilots page of our own rotating-shear simulation (plain shear, share of the uniform mode), which was closed to this round. The sealed record wasn't opened. The number wasn't passed to any grower and
+  may not be used by the examiners.
 - No channel profile is in the data pack: each committed set is a scored row or lies within 2% of one (`datapack_guard.txt`). Coordinator's ruling, 2026-12-23: growers and examiners may read measured *smooth plane channel*
   profiles as a declared calibration flow, a priori only, no friction target compared, each reading counted and named.
 
