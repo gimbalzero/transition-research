@@ -18,3 +18,6 @@ The round-wake sweep is not in the list.
 ## Off-row cases of spec and compare (case by case, tools/b1d_free_case.py)
 
 spec mixing r = 0.9 (3 blocks) and compare sweep r = 0.05 to 0.85 (96 lines): 99 of 99 done, 99 identical.
+
+**Done.** No run or solve status differs between the classes in any log or case here; the one verdict that changes is
+k-omega measure (1), above. The scored rows' own replay on this class was not run.
