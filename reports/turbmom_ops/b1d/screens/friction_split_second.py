@@ -37,6 +37,26 @@ weight = lambda rt, pipe: (lambda y: (1 - y / rt)**(2 if pipe else 1))
 bulk = lambda rt, pipe, n=400: integral(lambda y: shear(y, rt, pipe) * weight(rt, pipe)(y), 0, rt, n)
 
 
+def about(rt, pipe):
+    """bulk Reynolds number to compare with the rows before anything is computed: a log law, right to a few per cent"""
+    return (2 if pipe else 1) * rt * (np.log(rt) / KAPPA + (1.6 if pipe else 2.6))
+
+
+def seen(rt, pipe, guess=None):
+    """bulk velocity of version 1, one evaluation, compared with every row before it is computed (Re_tau and an estimate of Re_b) and after"""
+    with guard.solve("pipe" if pipe else "plane", Re_tau=rt, Re_b=guess or about(rt, pipe)) as g:
+        u = bulk(rt, pipe)
+        g.result(Re_tau=rt, Re_b=(2 if pipe else 1) * rt * u)
+    return u
+
+
+def near_wall(rt, pipe):
+    """version 1's shear used as a high-Re reference over y+ 0 to 60 only; no bulk velocity is formed, so the estimate is compared"""
+    with guard.solve("pipe" if pipe else "plane", Re_tau=rt, Re_b=about(rt, pipe)) as g:
+        g.result(Re_tau=rt, Re_b=about(rt, pipe))
+    return lambda y: shear(y, rt, pipe)
+
+
 def curve(y, S, rt):
     o = np.argsort(y)
     y, S = y[o], np.abs(S[o])
@@ -87,21 +107,22 @@ def split(flow, pipe, ref, refpipe, cut=40., rt_ref=None):
     w = weight(rt, pipe)
     ub = integral(lambda y: S(y) * w(y), 0, rt)
     e = lambda y: shear(y, rt, pipe) - S(y)
-    er = lambda y: shear(y, rt_ref or ref[0], refpipe) - ref[1](y)
+    high = near_wall(rt_ref or ref[0], refpipe)
+    er = lambda y: high(y) - ref[1](y)
     v = np.array([integral(lambda y: er(y) * w(y), 0, cut), integral(lambda y: (e(y) - er(y)) * w(y), 0, cut), integral(lambda y: e(y) * w(y), cut, rt)])
-    with guard.solve("pipe" if pipe else "plane", Re_tau=rt) as g:
-        g.result(Re_tau=rt, Re_b=(2 if pipe else 1) * rt * bulk(rt, pipe))
-    with guard.solve("pipe" if pipe else "plane", Re_b=(2 if pipe else 1) * rt * ub) as g:
-        x = brentq(lambda x: x * bulk(x, pipe) - rt * ub, .8 * rt, 1.25 * rt, xtol=1e-9)
-        g.result(Re_tau=x, Re_b=(2 if pipe else 1) * rt * ub)
+    c, target = 2 if pipe else 1, rt * ub
+    first = lambda x: c * target * (x / rt)**1.15             # Re_b near the simulation's own
+    near = rt * (ub / seen(rt, pipe, first(rt)))**(1 / 1.18)     # linear estimate of the answer; the search stays within 1% of it
+    x = brentq(lambda x: x * seen(x, pipe, first(x)) - target, .99 * near, 1.01 * near, xtol=1e-9)
     total = 100 * ((x / rt)**2 - 1)
-    n = np.log(bulk(rt * 1.01, pipe) / bulk(rt / 1.01, pipe)) / (2 * np.log(1.01))
+    n = np.log(seen(rt * 1.01, pipe, first(rt * 1.01)) / seen(rt / 1.01, pipe, first(rt / 1.01))) / (2 * np.log(1.01))
     return v / v.sum() * total, total, total / v.sum(), -200 / (1 + n) / ub, None if half is None else 100 * (rt * ub / half - 1), v
 
 
 if __name__ == "__main__":
     LM = "wall_budget_dns/channel_lee_moser/LM_Channel_"
     c5200, c1000, c2000, p1000 = lee(LM + "5200_mean_prof.dat"), lee(LM + "1000_mean_prof.dat"), hoyas(2000), khoury(1000)
+    seen(150., False)
     print(f"quadrature: U_b+ of version 1 at 150 with 400 and 800 panels differs by {abs(bulk(150, False) / bulk(150, False, 800) - 1):.1e}")
     head = f"{'':42s} standing   low-Re    outer    total | factor, linear factor (% per unit of U+) | U_b+ of the profile against the source's, %"
     line = lambda name, r: print(f"{name:42s} " + "  ".join(f"{x:+7.2f}" for x in r[0]) + f"  {r[1]:+7.2f} | {r[2]:+.2f}, {r[3]:+.2f} | " + ("-" if r[4] is None else f"{r[4]:+.2f}"))
@@ -135,7 +156,8 @@ if __name__ == "__main__":
         r = split(f, pipe, ref, rp)
         rt, S, _ = f
         w = weight(rt, pipe)
-        st = integral(lambda y: S(y) * (shear(y, ref[0], rp) / ref[1](y) - 1) * w(y), 0, 40.)
+        high = near_wall(ref[0], rp)
+        st = integral(lambda y: S(y) * (high(y) / ref[1](y) - 1) * w(y), 0, 40.)
         near = r[5][0] + r[5][1]
         o = np.array([st, near - st, r[5][2]]) * r[2]
         lin = np.array([st, near - st, r[5][2]]) * r[3]
@@ -143,4 +165,5 @@ if __name__ == "__main__":
         shift = .017 * integral(lambda y: S(y) * w(y), 10, 40.) * abs(r[2])
         print(f"   {'':12s} a source off by 0.017 in ln S+ over y+ 10 to 40 moves the low-Re part by {shift:.2f} points")
     guard.close()
-    print("\n" + notes[-1])
+    off = [float(t.rsplit(", ", 1)[1].split("%")[0]) for t in notes if "clear; nearest" in t]
+    print(f"\n{notes[-1]}\nclosest any evaluation came to a row, before or after: {min(off):.1f}%")
