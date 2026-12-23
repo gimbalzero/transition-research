@@ -69,6 +69,20 @@ FRONT = (
 )
 
 
+FREE_MMS_LOG = "validation/turbmom_b1d_ke_free_mms.log"
+FREE_LAMINAR_LOG = "validation/turbmom_b1d_solver_free_exact.log"   # inherited: momentum and continuity are frozen
+FREE_STATUS_LOG = "validation/turbmom_b1d_ke_free_status.log"
+FREE_SECOND_LOG = "validation/turbmom_b1d_ke_second_free.log"
+FREE_FRONT = (
+    "Column: {column}, a further yardstick, free shear (F7) only. Page: reports/turbmom_ops/b1d/baseline_ke.md and "
+    "launch_ke_free.md. Published constants, no correction, nothing tuned.",
+    "Free shear. A pass means inside the scatter of measured spreading rates, not accuracy and not prediction. "
+    "Calibration of the 1974 model: unknown; any of these rows may be a calibration flow of it.",
+    "Jets and wake are single-code: the column's second code covers the mixing layer only.",
+    "The second code's mixing layer uses floors on k and eps that the model page does not state (launch_ke_free.md).",
+)
+
+
 class Refused(Exception):
     pass
 
@@ -306,6 +320,97 @@ def build(directory, trial, invented=False, rulings=None):
     return doc, "\n".join(lines + blocks) + "\n"
 
 
+def free_two_code():
+    """{"mixing_layer": relative difference of the two codes on the off-row layer r = 0.3} from the committed logs."""
+    first = re.search(r"^status turbulent  S ([0-9.]+)", (ROOT / FREE_STATUS_LOG).read_text(encoding="utf-8"), re.M)
+    second = re.search(r"^mixing_r03: S=([0-9.]+) settled=True", (ROOT / FREE_SECOND_LOG).read_text(encoding="utf-8"),
+                       re.M)
+    if not first or not second:
+        raise Refused("no comparison of the two codes on the mixing layer")
+    diff = abs(float(second.group(1)) / float(first.group(1)) - 1)
+    return {"mixing_layer": diff} if diff <= AGREE else {}
+
+
+def free_answer(rid, row, record, prov, diff):
+    """one free-shear record of the reference runner's free_part as the scorer's answer.  The solver states a status
+    per start; it must be the scorer's reading of the numbers."""
+    starts = []
+    for given in record["solves"]["main"]["starts"]:
+        s = dict(given)
+        said = s.pop("solver_status", None)
+
+        def state(c, s=s):
+            S.start_state(dict(s, status=c), row, None, rid)
+        got = word(state, S.STATES, f"{rid} start {s['start']}")
+        if said is not None and said != got:
+            raise Refused(f"{rid} start {s['start']}: the solver says {said!r}, the scorer reads {got!r}")
+        starts.append(dict(s, status=got))
+    out = dict(row_id=rid, column=T.COLUMN, inputs=S.inputs_of(row), single_code=diff is None,
+               provenance=dict(commit=prov["commit"], script=prov["script"]), solves={"main": dict(starts=starts)})
+    if diff is not None:
+        out["second_code"] = dict(max_rel_difference=diff)
+
+    def state(c):
+        got = S.row_state(dict(out, status=c), row, None, rid)[0]
+        if got != c:
+            raise S.Refused(f"the numbers give {got}")
+
+    out["status"] = word(state, S.ROW_STATES, rid)
+    return out
+
+
+def build_free(directory, trial=False, altered=False):
+    """(answers document, page) of the free-shear records: the five rows, or (trial) the off-row stand-in, or
+    (altered) the altered model's jets and wake, which is no result of this column."""
+    rows = T.altered_rows() if altered else T.free_rows(not trial)
+    rows = {i: dict(r, cal={}) for i, r in rows.items()} if (trial or altered) else rows
+    got, stamps = {}, set()
+    for path in sorted((Path(directory) / "ke_records").glob("free_*.json")):
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        if rec["format"] != T.FORMAT or rec["model"] != T.MODEL or rec["trial"] != (trial or altered):
+            raise Refused(f"{path.name}: not a {'trial' if trial or altered else 'row'} record of this column")
+        stamps.add(json.dumps([rec["provenance"]["source_sha256"], rec["provenance"]["tool_sha256"]], sort_keys=True))
+        for rid, row in rec["rows"].items():
+            if rid in got or rid not in rows or altered != ("altered_model" in row):
+                raise Refused(f"{path.name}: row {rid} does not belong to this set")
+            got[rid] = (row, rec["provenance"], hashlib.sha256(path.read_bytes()).hexdigest())
+    if set(rows) - set(got):
+        raise Refused(f"{len(set(rows) - set(got))} rows have no record yet; nothing is read until every part is in")
+    if len(stamps) > 1:
+        raise Refused("the parts were not made by identical sources and tools")
+    diffs = free_two_code()
+    title = " (ALTERED model, not Launder-Sharma: no result)" if altered else " (trial: off-row stand-ins)" if trial \
+        else ""
+    lines = [f"# B1D free shear: {T.COLUMN}{title}", ""] + [f"- {x.format(column=T.COLUMN)}" for x in FREE_FRONT] + [""]
+    answers, blocks = [], []
+    for rid, row in rows.items():
+        record, prov, digest = got[rid]
+        flow = "mixing_layer" if row["flow"] in ("mixing_layer",) else row["flow"]
+        a = free_answer(rid, row, record, prov, diffs.get(flow))
+        answers.append(a)
+        said = notes(record, diffs.get(flow))
+        if "scaled_residual" in record:
+            said.append(f"interior nodes with k or eps not positive, accepted solves: "
+                        f"{record['scaled_residual']['non_positive_nodes']}; solves refused for it: "
+                        f"{record['scaled_residual']['solves_with_non_positive_nodes']}")
+        said.append(f"record sha256 {digest}")
+        blocks += [f"## {rid}: {a['status']}"] + [f"- {x}" for x in said] + [""]
+    mms = "failed: 0" in (ROOT / FREE_MMS_LOG).read_text(encoding="utf-8")
+    laminar = "failed: 0" in (ROOT / FREE_LAMINAR_LOG).read_text(encoding="utf-8")
+    checks = {r["flow"]: dict(laminar=dict(result="pass" if laminar else "fail", log=FREE_LAMINAR_LOG),
+                              manufactured=dict(result="pass" if mms else "fail", log=FREE_MMS_LOG))
+              for r in rows.values()}
+    doc = dict(format=S.FORMAT, columns={T.COLUMN: dict(cal_key=None, reference=None, section8=checks)},
+               answers=answers)
+    try:
+        S.evaluate(json.loads(json.dumps(doc)), rows)
+    except S.Refused as e:
+        raise Refused(f"the scorer refuses the answers: {e}") from None
+    events = run_list(directory, trial or altered)
+    lines += ["## Faults, failures and repeats"] + ([f"- {x}" for x in events] or ["- none listed"]) + [""]
+    return doc, "\n".join(lines + blocks) + "\n"
+
+
 def tables(answers_path):
     """the frozen scorer's own tables for the answers file."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -325,9 +430,21 @@ def main(argv=None):
     ap.add_argument("--blind")
     ap.add_argument("--rulings")
     ap.add_argument("--trial", action="store_true")
+    ap.add_argument("--free", action="store_true", help="the free-shear records (never with the wall ones)")
+    ap.add_argument("--altered", action="store_true", help="with --free: the altered model's stand-ins")
     ap.add_argument("--invented", action="store_true")
     args = ap.parse_args(argv)
     try:
+        if args.free:
+            if not (args.answers and args.page) or args.blind:
+                raise SystemExit("free shear takes --answers and --page")
+            doc, text = build_free(args.directory, args.trial, args.altered)
+            Path(args.answers).write_text(json.dumps(doc, indent=1, allow_nan=False) + "\n", encoding="utf-8")
+            if not (args.trial or args.altered):
+                text += "\n" + tables(args.answers)
+            Path(args.page).write_text(text, encoding="utf-8")
+            print(f"{len(doc['answers'])} answers written")
+            return 0
         if args.blind:
             found = blind(args.directory, args.trial)
             Path(args.blind).write_text(json.dumps(found, indent=1) + "\n", encoding="utf-8")

@@ -16,7 +16,8 @@ MODEL = "ke"
 # as turbmom.b1d_ke (not imported: the free solver's branch carries an older b1d, which that module does not fit)
 CMU, C1, C2, SK, SE = 0.09, 1.44, 1.92, 1.0, 1.3
 RES_LIMIT, RES_FLOOR = 1e-4, 1e-6       # the residual condition of the wall code (baseline_ke.md section 10)
-RESIDUALS = []          # (intervals, scaled residual) of every full solve that passed the frozen tests
+POSITIVE = 1e-300       # the guard below which residual() and eddy() would act on k or eps
+RESIDUALS = []          # (intervals, scaled residual, non-positive nodes) of every full solve past the frozen tests
 _Layer, _Run = b1d_free.Layer, b1d_free.FreeRun
 
 
@@ -140,13 +141,21 @@ class KELayer(_Layer):
             sizes["F"] = size
         return sizes
 
+    def non_positive(self, U):
+        """interior nodes where k or eps is not above the guard (SPEC section 11, 2026-12-23: valid states only)."""
+        bad = ~(U["k"] > POSITIVE) | ~(U["w"] > POSITIVE)
+        for end in self.boundary_rows("k"):
+            bad[end] = False
+        return int(np.sum(bad))
+
     def newton(self, U, g, edge, tol=1e-8, maxit=1500, cfl=1.0, freeze=(), source=None, damp=False, check_only=False):
         ok, it = super().newton(U, g, edge, tol=tol, maxit=maxit, cfl=cfl, freeze=freeze, source=source, damp=damp,
                                 check_only=check_only)
         if ok and not freeze and source is None:
             value = self.term_residual(U, g, edge)
-            RESIDUALS.append((self.n - 1, value))
-            ok = value <= RES_LIMIT
+            count = self.non_positive(U)
+            RESIDUALS.append((self.n - 1, value, count))
+            ok = value <= RES_LIMIT and count == 0
         return ok, it
 
     def start(self, mult):

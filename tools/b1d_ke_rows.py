@@ -47,6 +47,8 @@ NO_FORM = "no defined form"
 LEDGER = "reports/turbmom_ops/b1d/ke_runs.jsonl"                  # append-only; committed with the values
 OWN_WALL, OWN_TOOL = "src/turbmom/b1d_ke.py", "tools/b1d_ke_rows.py"
 OWN_FREE = "src/turbmom/b1d_ke_free.py"
+ALTERED = "validation/turbmom_b1d_ke_free_altered.json"      # constants of the altered model (never with --run-rows)
+ALTERED_FLOWS = ("plane_jet", "round_jet", "plane_wake")
 R_FLOWS = ("pipe", "annulus", "rotating_pipe", "curved_channel", "compressible_pipe")     # solved in r
 # families not solved, and why (printed by the reader).  F4: coordinator, 2026-12-22, until verification is judged
 NOT_SOLVED = {"F4": "not run: not verified", "F5": "cannot run", "F7": "not run: not part of this launch"}
@@ -111,6 +113,36 @@ def free_rows(run_rows):
     return {rid: row}
 
 
+def altered_rows():
+    """stand-ins for the jets and the wake, solved ONLY with the altered model: the flows are those of frozen rows, the
+    model is not the row's.  The centres are invented (they set the size of the step-2 limit only)."""
+    rows = {}
+    for flow in ALTERED_FLOWS:
+        rid = f"altered.{flow}"
+        rows[rid] = dict(row_id=rid, family="F7", flow=flow, flow_kind="free", quantity="S",
+                         quantity_group="free_shear.S", value_unit="fraction of the centre", value_centre=0.1, w=0.05,
+                         case_inputs={}, parameters={}, scored=False)
+    return rows
+
+
+def is_altered(args):
+    on = bool(getattr(args, "altered", False))
+    if on and (args.run_rows or not is_free(args)):
+        raise SystemExit("refused: --altered goes with --free and never with --run-rows")
+    return on
+
+
+def alter(ke):
+    """set the altered constants in the loaded solver; returns them."""
+    given = json.loads((ROOT / ALTERED).read_text(encoding="utf-8"))
+    new = {k: given[k] for k in ("CMU", "C2")}
+    if any(new[k] == given["published"][k] for k in new):
+        raise SystemExit("refused: the altered model has a published constant")
+    for k, v in new.items():
+        setattr(ke, k, v)
+    return new
+
+
 def is_free(args):
     return bool(getattr(args, "free", False))
 
@@ -138,16 +170,22 @@ def cases(rows):
 
 
 def parts(args):
+    if is_altered(args):
+        return list(range(len(altered_rows())))
     if is_free(args):
         return list(range(len(free_rows(args.run_rows))))
     return list(range(len(cases(the_rows(args.run_rows)))))
 
 
 def rows_of(args):
+    if is_altered(args):
+        return altered_rows()
     return free_rows(args.run_rows) if is_free(args) else the_rows(args.run_rows)
 
 
 def part_ids(args, index):
+    if is_altered(args):
+        return [list(altered_rows())[index]]
     if is_free(args):
         return [list(free_rows(args.run_rows))[index]]
     return [r["row_id"] for r in cases(the_rows(args.run_rows))[index][1]]
@@ -276,20 +314,30 @@ def solve_wall(case, group, saved=None):
     return out
 
 
-def solve_free(rows, index):
+def solve_free(rows, index, altered=False):
     """one free-shear row: the reference runner's two starts of the frozen procedure, with the model "ke" registered."""
     R.load(ROOT, "b1d_free")
     ke = R.load(ROOT, "b1d_ke_free")
+    new = alter(ke) if altered else None
+    if not altered and (ke.CMU, ke.C2) != (0.09, 1.92):
+        raise SystemExit("refused: the solver's constants are not the published ones")
+    if altered and any(not rid.startswith("altered.") for rid in rows):
+        raise SystemExit("refused: the altered model solves its stand-ins only")
     ke.RESIDUALS.clear()
     out = R.free_part(ROOT, MODEL, index, rows)
     for rid, rec in out.items():
         rec["column"] = COLUMN
         passed = {}
-        for n, value in ke.RESIDUALS:
-            if value <= ke.RES_LIMIT:
+        for n, value, count in ke.RESIDUALS:
+            if value <= ke.RES_LIMIT and count == 0:
                 passed[str(n)] = max(value, passed.get(str(n), 0.0))
         rec["scaled_residual"] = dict(limit=ke.RES_LIMIT, largest_accepted_by_grid=passed,
-                                      refused=sum(value > ke.RES_LIMIT for _, value in ke.RESIDUALS))
+                                      refused=sum(value > ke.RES_LIMIT or count > 0 for _, value, count in ke.RESIDUALS),
+                                      non_positive_nodes=max((c for _, v, c in ke.RESIDUALS
+                                                              if v <= ke.RES_LIMIT and c == 0), default=0),
+                                      solves_with_non_positive_nodes=sum(c > 0 for _, _, c in ke.RESIDUALS))
+        if new:
+            rec["altered_model"] = new
         missing = missing_labels(rows[rid], rec)
         if missing and "unfinished" not in rec:
             raise RuntimeError(f"{rid}: the solver gave no {missing}; no record is written")
@@ -301,7 +349,8 @@ def run_part(args, index):
     lists = ledgers(args)
     rows = rows_of(args)
     ids = part_ids(args, index)
-    R.require_permission(args, [MODEL], ids, rows)                                   # every route solves here
+    if not is_altered(args):                                 # altered: stand-ins only, checked again in solve_free
+        R.require_permission(args, [MODEL], ids, rows)                               # every route solves here
     lock = Path(args.out) / "running" / f"{MODEL}_{kind_of(args)}_{index:03d}.lock"
     lock.parent.mkdir(parents=True, exist_ok=True)
     with open(lock, "ab") as held:
@@ -334,7 +383,7 @@ def _solve_and_record(args, index, rows, ids, lists):
         prov = provenance(kind)
         saved = None
         if kind == "free":
-            solved = solve_free(rows, index)
+            solved = solve_free(rows, index, altered=is_altered(args))
         else:
             case, group = cases(rows)[index]
             made = hashlib.sha256(json.dumps([prov["source_sha256"], case], sort_keys=True).encode()).hexdigest()[:12]
@@ -384,7 +433,7 @@ def left(args):
 def permit_all(args, todo):
     """nothing is launched that would be refused."""
     rows = rows_of(args)
-    for index in todo:
+    for index in [] if is_altered(args) else todo:
         R.require_permission(args, [MODEL], part_ids(args, index), rows)
 
 
@@ -392,6 +441,7 @@ def common_args(args):
     out = ["--out", str(Path(args.out).resolve()), "--ledger", str(Path(args.ledger).resolve())]
     out += ["--run-rows"] if args.run_rows else []
     out += ["--free"] if is_free(args) else []
+    out += ["--altered"] if is_altered(args) else []
     return out + (["--repeat-of", args.repeat_of, "--reason", args.reason or ""] if args.repeat_of else [])
 
 
@@ -447,6 +497,7 @@ def main(argv=None):
     ap.add_argument("--ledger", default=str(ROOT / LEDGER), help="with --run-rows: the append-only list of these runs")
     ap.add_argument("--run-rows", action="store_true", help="the rows instead of the off-row stand-ins")
     ap.add_argument("--free", action="store_true", help="the five scored free-shear rows instead of the wall rows")
+    ap.add_argument("--altered", action="store_true", help="with --free: jets and wake with the altered model")
     ap.add_argument("--repeat-of")
     ap.add_argument("--reason")
     ap.add_argument("--jobs", type=int, default=R.MAX_JOBS)

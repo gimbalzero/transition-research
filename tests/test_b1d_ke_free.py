@@ -23,3 +23,12 @@ def test_no_term_is_missing_from_the_sizes(flow):
                 inner[0] = False
             assert np.all(np.abs(R[inner, i]) <= sizes[name][inner] * (1 + 1e-9) + 1e-12), name
         assert layer.term_residual(U, g, edge) > ke.RES_LIMIT
+
+
+def test_a_solve_with_a_non_positive_node_is_counted():
+    layer = b1d_free.Layer("mixing_r03", "ke", 2.0, 80)
+    U, g, edge = layer.start(1.0)
+    assert layer.non_positive(U) == 0
+    U["k"][10], U["w"][20] = 0.0, -1.0
+    U["k"][0] = 0.0                                                      # a boundary node is prescribed, not counted
+    assert layer.non_positive(U) == 2
