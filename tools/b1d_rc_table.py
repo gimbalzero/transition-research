@@ -5,11 +5,13 @@ rules: judge/b1d_rc_open_gate.md. Side columns: never scored, never counted, nev
     python tools/b1d_rc_table.py RUN_DIR SA_SCORES.md SST_SCORES.md > table.md
 
 RUN_DIR holds side_records/ and breakdowns.json. The status is worked out from the records' raw numbers by the frozen
-scorer (tools/b1d_score.py, imported). A held row and a row without an accepted pair in both starts print no value and no
+scorer (tools/b1d_score.py, imported). One held row is released, by the judge's ruling for that row, column and record
+(judge/b1d_rc_held_row.md); it is refused if the record is another one or its shift is not below 0.1. A held row and a row without an accepted pair in both starts print no value and no
 start value. It refuses to print if a row does not fit the label the judge wrote for it.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -44,18 +46,26 @@ REPEAT = "repeat; first attempt broke off"
 REPLACED = ("SST-VRC, from NASA's page; no published result reproduced; primary paper not read.",
             "not converged to 3200 intervals; SPEC's 25600 not tried")
 UNCOMPARED_RECORD = "no turbulent two-code comparison at this rotation"
+# the judge's release of one held row (judge/b1d_rc_held_row.md): row, column, sha256 of the record file
+RELEASED = ("rotating_pipe.lambda.Re0_3020.16.N4.case35", "sst_vrc",
+            "8f0322c9287adb7a0e24ef89349f672e9297b4e50ed3a1d4ba9cf347ebc302ab")
+ACCEPTED = ("Held by SPEC's correction test, then accepted by the judge without seeing the value: in at least one solve the "
+            "Newton correction is above 1e-5, but adding it moves lambda by less than a tenth of the grid limit. This does "
+            "not show that every unknown is solved.")
+ACCEPTED_LAMINAR = "Off the rows, at N 3.5, the same flag came from the vanished k alone; the velocity was solved."
 PIPE_N1_ROW = "rotating_pipe.lambda.Re0_3020.16.N1.case33"
 R3_ROWS = ("curved_channel.Cf_convex.R3.Re87000", "curved_channel.Cf_concave.R3.Re87000")
 
 
 def records(run):
-    """{(row_id, model): (row record, commit)}."""
+    """{(row_id, model): (row record, commit, sha256 of the record file)}."""
     out = {}
     for path in sorted((Path(run) / "side_records").glob("*.json")):
-        d = json.loads(path.read_text(encoding="utf-8"))
+        data = path.read_bytes()
+        d = json.loads(data)
         assert d["format"] == "b1d-rc-side-1" and not d["trial"], path.name
         for rid, rec in d["rows"].items():
-            out[rid, d["model"]] = (rec, d["provenance"]["commit"])
+            out[rid, d["model"]] = (rec, d["provenance"]["commit"], hashlib.sha256(data).hexdigest())
     return out
 
 
@@ -78,38 +88,65 @@ def no_pair_label(rid, row, model, pairs):
     raise SystemExit(f"refused: {rid} [{model}] has an accepted pair in {have} starts and no label of the judge fits")
 
 
-def judged(rid, row, model, rec):
+def released(rid, model, rec, digest):
+    """is this the held row the judge accepted?  Refused if it is that row but not the record or shift ruled on."""
+    held, small = HELD.held(rec)
+    if not held or (rid, model) != RELEASED[:2]:
+        return False
+    if digest != RELEASED[2]:
+        raise SystemExit(f"refused: {rid} [{model}] is held and is not the record the judge ruled on")
+    if not small:
+        raise SystemExit(f"refused: {rid} [{model}] is held and its newton_shift is not below 0.1")
+    return True
+
+
+def judged(rid, row, model, rec, digest=None):
     """dict(status, value, error, starts, labels): what may be printed of one record row."""
     out = dict(status=None, value=None, error=None, starts=None, labels=[])
     notes = [x for x in rec["notes"] if x not in REPLACED and x != UNCOMPARED_RECORD]
-    if HELD.held(rec)[0]:
+    accepted = released(rid, model, rec, digest)
+    if HELD.held(rec)[0] and not accepted:
         out.update(status="held", labels=notes)
         return out
+    words_first = [ACCEPTED] if accepted else []
     starts = rec["solves"]["main"]["starts"]
     pairs = [H.accepted(s, row) for s in starts]
+    finer = sorted({x for f in rec.get("finer_grids", {}).get("main", []) for x in f["labels"]})
+    notes += [f"finer grids: {x}" for x in finer]
     if any(p is None for p in pairs):
-        out["status"], label = no_pair_label(rid, row, model, pairs)
-        out["labels"] = [label] + notes
+        if accepted:
+            out.update(status="unconverged", labels=words_first + notes)
+        else:
+            out["status"], label = no_pair_label(rid, row, model, pairs)
+            out["labels"] = [label] + notes
         return out
     words = [dict(t, status=start_word(t, row, {}, rid)) for t in starts]
     state, value, both, _, _ = S.row_state(dict(solves=dict(main=dict(starts=words))), row, {}, rid)
-    finer = sorted({x for f in rec.get("finer_grids", {}).get("main", []) for x in f["labels"]})
-    notes += [f"finer grids: {x}" for x in finer]
-    out["labels"] = notes
+    # the finer-grid case from the grids alone: for the released row "held" no longer hides it
+    unconfirmed = bool(finer) and HELD.grid_case(rec) == HELD.NOT_CONFIRMED
+    out["status"] = state
     if state == "laminar":
-        out.update(status="laminar", labels=[LAMINAR] + notes)
+        if accepted:
+            words_first += [LAMINAR, ACCEPTED_LAMINAR]
+        else:
+            words_first = [LAMINAR]
+        out["labels"] = words_first + ([NOT_CONFIRMED] if unconfirmed else []) + notes
         return out
-    if finer and HELD.finer_case(rec) == HELD.NOT_CONFIRMED:
-        out.update(status=state, labels=[NOT_CONFIRMED] + notes)
+    if state == "not unique":
+        out.update(starts=[s["values"][1] for s in starts],
+                   labels=words_first + ["possibly a coarse-grid state"] + notes)
         return out
-    if UNCOMPARED_RECORD in rec["notes"] and state == "turbulent":
-        out["labels"] = [UNCOMPARED] + notes
     if state != "turbulent":
-        out.update(status=state, starts=[s["values"][1] for s in starts], labels=["possibly a coarse-grid state"] + notes)
+        out["labels"] = words_first + notes
+        return out
+    if UNCOMPARED_RECORD in rec["notes"] or accepted:
+        words_first += [UNCOMPARED]
+    if unconfirmed:
+        out["labels"] = words_first + [NOT_CONFIRMED] + notes
         return out
     error = S.signed_error(row, value)
     out.update(status="inside the limit" if S.inside(error, row) else "outside the limit", value=value, error=error,
-               starts=both)
+               starts=both, labels=words_first + notes)
     return out
 
 
@@ -133,11 +170,14 @@ def main(run, sa_file, sst_file):
     rows = {i: r for i, r in S.load_rows().items() if r["family"] == "F3"}
     got, again = records(run), repeated(run)
     parents = dict(sa_rc=published(sa_file, "S-A"), sst_vrc=published(sst_file, "SST"))
-    done = {(rid, model): judged(rid, rows[rid], model, rec) for (rid, model), (rec, _) in got.items()}
+    done = {(rid, model): judged(rid, rows[rid], model, rec, digest) for (rid, model), (rec, _, digest) in got.items()}
     print("# F3 side columns: S-A-RC and SST-VRC\n")
     print(ABOVE + "\n")
     held = sorted(k for k, v in done.items() if v["status"] == "held")
-    print("Held rows (SPEC section 4): " + (", ".join(f"{r} [{COLUMNS[m][0]}]" for r, m in held) or "none") + ".\n")
+    taken = sorted(k for k, v in done.items() if ACCEPTED in v["labels"])
+    named = lambda keys: ", ".join(f"{r} [{COLUMNS[m][0]}]" for r, m in keys)
+    print("Held rows (SPEC section 4): " + (named(held) or ("none open" if taken else "none")) + "."
+          + (f" Held and accepted by the judge: {named(taken)}." if taken else "") + "\n")
     print("`limit` is the row's w. `error` is (value - centre) / centre. `starts` are the two starts' values on the finer "
           "grid of the accepted pair. The parent's columns are copied from its published score file.\n")
     for model, (column, parent) in COLUMNS.items():

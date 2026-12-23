@@ -329,3 +329,4 @@ of `validation/turbmom_b1d_rc_residual.py`:
   is 1 by construction. Where `max|w| <= 1e-12 max|u|`, `w` is left out of `rel` and `glob` (and its size is printed);
   where it is larger, `w` is read like any other unknown.
 - A row that fails is marked. It is never solved again for a new value.
+- In a laminar row, a mark that comes only from the turbulence variables is named as such and does not change the status.

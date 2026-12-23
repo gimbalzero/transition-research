@@ -33,10 +33,8 @@ def held(record_row):
     return True, all(shift.get(n) not in (None, "inf") and shift[n] < SHIFT_ACCEPTED for n in high)
 
 
-def finer_case(record_row):
-    """the judge's three cases for a row whose finer grids carry a label."""
-    if held(record_row)[0]:
-        return HELD_CASE
+def grid_case(record_row):
+    """of the two cases that do not depend on the hold: what the finer grids of a labelled row show."""
     starts = record_row["solves"]["main"]["starts"]
     finer = record_row.get("finer_grids", {}).get("main", [])
     labels = {x for f in finer for x in f["labels"]}
@@ -44,6 +42,11 @@ def finer_case(record_row):
                  for f in finer if "grids" in starts[f["start"] - 1]
                  for n, v in zip(f["grids"], f["values"]))
     return FAILED_ONLY if labels == {FINER_FAILED} and solved else NOT_CONFIRMED
+
+
+def finer_case(record_row):
+    """the judge's three cases for a row whose finer grids carry a label."""
+    return HELD_CASE if held(record_row)[0] else grid_case(record_row)
 
 
 def yn(x):
