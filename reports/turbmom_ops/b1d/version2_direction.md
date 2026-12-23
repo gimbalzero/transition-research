@@ -46,6 +46,11 @@ then it is called by its published name, and what is ours is one frozen set acro
 - **Point 2 above is weaker than written:** the 95 to 105% is a local reading that was never checked for transport (map, condition 4). The integrated pipe balance still asks for a rapid share near 1.
 - P3 stopped on paper: every form that isn't a local balance is closed, benched or published, and in a uniform shear such a law adds nothing ([page](../ideas/v2_p3_integral.md), not judged). No new rival until P1 and D report.
 
+**Outcomes, 06:40 UTC, both with the judge, not yet usable:**
+- **P2 failed** its lines 14a, 14b and 15a and is closed in this form by its own stop rule (67b9579c, `claude/v2-p2-frame`). The published constants miss 14b and 15a too. So a joined version would need another wall layer.
+- **D (screen-grade): the channel half of point 2 does not hold** (a09e14f, `claude/v2-d-rotation-test`). With the outer constant set used at the wall too, most of the published model's deficit in the rotating channel goes, although the pressure then cancels less. The pipe half is undecided.
+- P1's reason is therefore down to the rotating pipe (undecided) and the contraction with rotation (condition 8). P1 still makes its one run, since the lines are written and cheap; then the direction is decided again.
+
 Joined, the parts are one derivation: judged, frozen, scored once. Rolls, the six transitional rough rows and free shear have no form in any package. **So version 2 can't be a full pass as things stand;** it is meant to reach the
 27 rotation and curvature rows (P1's own reason may turn out to cover only the 5 pipe rows) without losing the plain ones. My odds: 15% that P1 passes its line, under 2% for a full pass by any version we can name today.
 The two injection rows stay closed for all packages.
