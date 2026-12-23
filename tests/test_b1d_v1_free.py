@@ -2,6 +2,7 @@
 solved are off-row cases.  No benchmark row is solved."""
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -282,7 +283,12 @@ def test_the_limit_and_grid_of_the_comparison_are_fixed():
 
 def test_the_page_has_a_place_for_the_audit_and_its_verdict():
     text = (ROOT / "reports/turbmom_ops/b1d/launch_v1_free.md").read_text(encoding="utf-8")
-    assert "Audit file (fill in at launch):" in text and "Its verdict (fill in at launch):" in text
+    if "(fill in at launch)" in text:                             # before the launch: both places are there
+        assert "Audit file (fill in at launch):" in text and "Its verdict (fill in at launch):" in text
+        return
+    name = re.search(r"^- \[x\] Audit file: `(reports/turbmom_ops/judge/[\w.]+\.md)`", text, re.M).group(1)
+    assert "AUDIT" in (ROOT / name).read_text(encoding="utf-8").split("\n")[0]      # after it: a real audit, and its verdict
+    assert re.search(r"^- \[x\] Its verdict: \*\*upheld", text, re.M)
 
 
 @pytest.mark.parametrize("fault, message", [("check", "failed its check"), ("record", "not about these records"),

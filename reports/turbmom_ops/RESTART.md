@@ -21,8 +21,8 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
   three standard models passes a rotation or curvature row; 65 of 112 rows are passed by none.
 - **Solver check of runs 1 and 2: done, scores stand** ([ruling](judge/b1d_solver_check_runs12.md)). 264 parts reproduced bit for bit; no accepted solve is a false
   state. Six rows had a copied start for the second wall (disclosed). Every further solver shows a direct equation residual off the rows before it is trusted.
-- **Free shear: S-A, k-ω and SST published once, together, 2026-12-23 04:34 UTC** ([run 4](b1d/run4/README.md)): S-A 1, k-ω 4, SST 4 of 5. The judge's audit is running; no ranking
-  before it. The solver's replays are all in and merged; one round-wake sweep log was remade per case. Next: version 1, launch prepared at a262cb5c (`claude/b1d-version1-statement`), after the audit.
+- **Free shear: S-A 1, k-ω 4, SST 4 of 5, published once and [audited](judge/b1d_run4_audit.md), upheld with limits** ([run 4](b1d/run4/README.md)); all five are calibration flows of k-ω and
+  probably of S-A. The three now stand at 27, 29 and 22 of 115, always quoted split into wall and free shear.
   The other yardsticks on these five rows: k-ε has [run once, sealed](b1d/ke_free_run/README.md) (7d320420, [gate](judge/b1d_ke_free_gate.md)), scored later in one new document with the three
   above; S-A-RC and SST-RC/VRC are identical to their parents there by derivation (`baseline_rc_free.md` on `claude/b1d-baseline-rc`), so no run; SSG/LRR-ω: the
   march now solves the off-row cases, grid convergence and a second code are open (`claude/b1d-rsm-free`), else "not run: not verified".
@@ -32,7 +32,7 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
   Version 1 on free shear: [frozen with limits](judge/b1d_v1_free_gate_diffcheck.md); starts after the three standard models are published and judged there. S-A-RC and SST-VRC:
   sign counts by replay, running. Free shear: argued by construction on `solver_verification_free.md` section 9d; the judge decides in the audit whether that is enough.
 - **State at 04:45 UTC, 2026-12-23:** SSG/LRR-ω: false-state check done, 143 record rows stand, 10 keep the SPEC status, none for the judge; only run 1 part 032 is still solving, then its session
-  publishes the 112 rows once. S-A-RC/SST-VRC: all 32 records and counts in (00cb3bc1); a judge rules on opening. k-ε free shear: a sealed comparison with a second code is being prepared first.
+  publishes the 112 rows once. S-A-RC/SST-VRC: all 32 records and counts in (5c837632); one held row is with the judge. k-ε free shear: the second code agrees on jets, wake and r = 0.6; page repairs and two value-free checks first.
   The nightly failure on main (issue 10, `r62_wakes`) is a processor difference in rows that never converged; its class log is on main since 2026-12-22, after that nightly started, so the next nightly should pass and close the issue.
 - Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
   `b1d_run_rows.py`, `b1d_adapter.py`, `b1d_publish.py`.
@@ -46,8 +46,8 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
 
 ## Our rule
 
-- **Version 1 (`principle-c1`), wall rows: published once and [audited](judge/b1d_run3_audit.md), upheld with limits: 29 of 110**, 18 of them on its own 45 calibration rows; on the other
-  65 it passes 11 (S-A 20, k-ω 12, SST 14). Quote [run3/page.md](b1d/run3/page.md) with [its README](b1d/run3/README.md). Incomplete until free shear is run with the same files.
+- **Version 1 (`principle-c1`): 30 of 115, published once and [audited](judge/b1d_v1_free_audit.md), upheld with limits.** 19 of its own 50 calibration rows, 11 of the 65 others (S-A 20,
+  k-ω 12, SST 14): it leads nobody. Free shear 1 of 5, though all five are its calibration flows. Quote it only with [run_v1_free/README.md](b1d/run_v1_free/README.md).
   Which assumption broke, by group of rows: [diagnosis](b1d/run3/diagnosis.md) (not judged). New on the list: its damping is wrong at low Reynolds number.
 - **Version 2: no candidate stands.** What was learnt today, all screen-grade:
   - One rotation-blind life per eddy with isotropic return fails the rotating pipe ([audit](judge/v2_screen_result_audit.md)) and can't carry
