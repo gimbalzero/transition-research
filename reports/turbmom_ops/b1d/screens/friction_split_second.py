@@ -130,5 +130,17 @@ if __name__ == "__main__":
     for name, f, pipe, ref, rp in (("channel 109", ch109, 0, c5200, 0), ("pipe 181", p181, 1, p1000, 1), ("pipe 361", p361, 1, p1000, 1)):
         for cut in (30., 60.):
             line(f"{name}, cut {cut:.0f}", split(f, pipe, ref, rp, cut))
+    print("\nAfter the first script was read. Standing error carried over as a ratio of shears (Clara) instead of a difference (above); same factor")
+    for name, f, pipe, ref, rp in (("channel 150", ch150, 0, c5200, 0), ("channel 109", ch109, 0, c5200, 0), ("pipe 181", p181, 1, p1000, 1), ("pipe 361", p361, 1, p1000, 1)):
+        r = split(f, pipe, ref, rp)
+        rt, S, _ = f
+        w = weight(rt, pipe)
+        st = integral(lambda y: S(y) * (shear(y, ref[0], rp) / ref[1](y) - 1) * w(y), 0, 40.)
+        near = r[5][0] + r[5][1]
+        o = np.array([st, near - st, r[5][2]]) * r[2]
+        lin = np.array([st, near - st, r[5][2]]) * r[3]
+        print(f"   {name:12s} standing {o[0]:+.2f}, low-Re {o[1]:+.2f}, outer {o[2]:+.2f}; with the linear factor {lin[0]:+.2f}, {lin[1]:+.2f}, {lin[2]:+.2f} (sum {lin.sum():+.2f}); left if only the low-Re part is repaired {r[1] - o[1]:+.2f}, by difference {r[1] - r[0][1]:+.2f}")
+        shift = .017 * integral(lambda y: S(y) * w(y), 10, 40.) * abs(r[2])
+        print(f"   {'':12s} a source off by 0.017 in ln S+ over y+ 10 to 40 moves the low-Re part by {shift:.2f} points")
     guard.close()
     print("\n" + notes[-1])

@@ -33,4 +33,14 @@ pipe 181, cut 60                             +0.71    +6.01    -2.07    +4.64 | 
 pipe 361, cut 30                             +2.63    +1.54    -4.81    -0.64 | -10.49, -10.55 | +0.00
 pipe 361, cut 60                             +0.19    +1.09    -1.93    -0.64 | -10.49, -10.55 | +0.00
 
-row guard, friction split, second person: 42 solves compared, 0 of them without a result; declared twins met: none
+After the first script was read. Standing error carried over as a ratio of shears (Clara) instead of a difference (above); same factor
+   channel 150  standing +1.69, low-Re +5.12, outer -3.87; with the linear factor +1.66, +5.00, -3.78 (sum +2.88); left if only the low-Re part is repaired -2.17, by difference -2.37
+                a source off by 0.017 in ln S+ over y+ 10 to 40 moves the low-Re part by 1.05 points
+   channel 109  standing +1.93, low-Re +10.26, outer -3.90; with the linear factor +1.81, +9.60, -3.65 (sum +7.76); left if only the low-Re part is repaired -1.97, by difference -2.33
+                a source off by 0.017 in ln S+ over y+ 10 to 40 moves the low-Re part by 1.12 points
+   pipe 181     standing +2.15, low-Re +6.33, outer -3.83; with the linear factor +2.07, +6.09, -3.69 (sum +4.47); left if only the low-Re part is repaired -1.68, by difference -1.94
+                a source off by 0.017 in ln S+ over y+ 10 to 40 moves the low-Re part by 1.04 points
+   pipe 361     standing +1.76, low-Re +1.30, outer -3.70; with the linear factor +1.77, +1.31, -3.72 (sum -0.65); left if only the low-Re part is repaired -1.94, by difference -2.01
+                a source off by 0.017 in ln S+ over y+ 10 to 40 moves the low-Re part by 0.96 points
+
+row guard, friction split, second person: 50 solves compared, 0 of them without a result; declared twins met: none
