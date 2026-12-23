@@ -1,0 +1,82 @@
+1. FIGURE 3.6, turbulent stress: first reading, second reading; the figure's plane channel against Lee & Moser at 182
+  y+   a43 1st  2nd     a21 1st  2nd     channel 1st  2nd    Lee-Moser   2nd less L-M   2nd over L-M
+   10   0.280  0.274   0.214  0.212   0.306  0.332      0.354       -0.021          0.940
+   15   0.413  0.413   0.314  0.314   0.533  0.534      0.558       -0.024          0.956
+   20   0.468  0.469   0.346  0.346   0.641  0.642      0.664       -0.022          0.967
+   25   0.479  0.479   0.344  0.345   0.690  0.690      0.710       -0.020          0.972
+   30   0.469  0.469   0.329  0.330   0.707  0.707      0.725       -0.018          0.975
+   40   0.427  0.426   0.288  0.288   0.694  0.694      0.712       -0.017          0.976
+
+2. FIGURE 3.1, mean velocity: its plane channel against Lee & Moser at 182
+  U+ read less known, y+ 11 to 150: -0.15 to -0.07; shear at y+ 15 to 40, read over known: 1.00 1.00 0.99 0.98 0.97
+  velocity gained y+ 15 to 30: figure 3.00, Lee & Moser 3.01
+  velocity gained y+ 15 to 40: figure 3.84, Lee & Moser 3.87
+  velocity gained y+ 30 to 60: figure 1.87, Lee & Moser 1.91
+  velocity gained y+ 60 to 150: figure 2.33, Lee & Moser 2.30
+
+row guard, Neves check: before cylinder a_plus 42.8, delta_over_a 5: clear; no comparable row
+row guard, Neves check: after cylinder Re_tau 214, a_plus 42.8, delta_over_a 5: clear; no comparable row
+row guard, Neves check: before cylinder a_plus 21.7273, delta_over_a 11: clear; no comparable row
+row guard, Neves check: after cylinder Re_tau 239, a_plus 21.7273, delta_over_a 11: clear; no comparable row
+row guard, Neves check: 2 solves compared, 0 of them without a result; declared twins met: none
+
+3. VELOCITY GAINED on the cylinders, wall units.  'plus' and 'times': figure 3.6 with its channel's misfit added or multiplied in
+                               a43 15-30   a43 15-40   a43 30-60  a43 60-150   a21 15-30   a21 15-40   a21 30-60  a21 60-150
+  figure 3.1                        2.53        3.24        1.51        1.37        2.15        2.72        1.20        1.03
+  figure 3.6, read                  2.56        3.22        1.37           -        2.22        2.81        1.29           -
+  figure 3.6, times                 2.33        2.88        1.05           -        2.05        2.56        1.08           -
+  figure 3.6, plus                  2.25        2.73        0.83           -        1.90        2.32        0.75           -
+  eddies of the flat wall           2.21        2.80        1.23        1.01        1.90        2.40        1.02        0.82
+  version 1                         2.74        3.66        2.06        2.14        2.67        3.57        2.01        2.00
+    its damping only                2.44        3.20        1.63        1.27        2.26        2.96        1.47        1.11
+    its stress, radius only         2.43        3.21        1.75        1.84        2.21        2.92        1.57        1.60
+
+4. ONE COMMON FACTOR on a length that reproduces figure 3.1's gain, in ln (reading +-0.05 in the gain)
+  a43 y+ 15-30  eddies of the flat wall  needs -0.16 (-0.18 to -0.13)
+  a43 y+ 15-30  version 1                needs +0.10 (+0.07 to +0.12)
+  a43 y+ 15-40  eddies of the flat wall  needs -0.17 (-0.19 to -0.15)
+  a43 y+ 15-40  version 1                needs +0.15 (+0.13 to +0.16)
+  a43 y+ 30-60  eddies of the flat wall  needs -0.22 (-0.25 to -0.18)
+  a43 y+ 30-60  version 1                needs +0.33 (+0.30 to +0.37)
+  a21 y+ 15-30  eddies of the flat wall  needs -0.15 (-0.18 to -0.12)
+  a21 y+ 15-30  version 1                needs +0.27 (+0.24 to +0.30)
+  a21 y+ 15-40  eddies of the flat wall  needs -0.15 (-0.17 to -0.13)
+  a21 y+ 15-40  version 1                needs +0.33 (+0.31 to +0.35)
+  a21 y+ 30-60  eddies of the flat wall  needs -0.18 (-0.22 to -0.13)
+  a21 y+ 30-60  version 1                needs +0.57 (+0.53 to +0.62)
+  plane channel, flat wall's eddies on its own stress, y+ 15-30, needs: figure -0.15  Lee & Moser -0.16  
+
+5. LENGTH POINT BY POINT, ln over the flat wall's at equal y+: shear from the slope of figure 3.1 and exact stress
+  case   y+    figure 3.1    3.6 read  times   plus   | version 1
+  a43    15   -0.13          -0.17  -0.08  -0.06   | -0.13 (-0.22 against its own flat length)
+  a43    20   -0.15          -0.16  -0.05  -0.01   | -0.23 (-0.27 against its own flat length)
+  a43    25   -0.18          -0.15  -0.02  +0.04   | -0.33 (-0.32 against its own flat length)
+  a43    30   -0.19          -0.13  +0.04  +0.13   | -0.42 (-0.36 against its own flat length)
+  a43    40   -0.21          -0.10  +0.15  +0.34   | -0.55 (-0.42 against its own flat length)
+  a21    15   -0.16          -0.17  -0.09  -0.03   | -0.27 (-0.36 against its own flat length)
+  a21    20   -0.14          -0.17  -0.08  +0.01   | -0.39 (-0.43 against its own flat length)
+  a21    25   -0.14          -0.17  -0.06  +0.06   | -0.51 (-0.49 against its own flat length)
+  a21    30   -0.15          -0.17  -0.04  +0.13   | -0.61 (-0.54 against its own flat length)
+  a21    40   -0.18          -0.23  -0.05  +0.26   | -0.74 (-0.61 against its own flat length)
+
+6. Edge velocity: table 3.1 (Re_delta/Re_tau) against figure 3.1 near the edge: a43 15.74, a21 14.30; figure at y+ 150 15.36 13.58 | constants of version 1 used: A 25.2, p 0.639, q 0.352
+
+7. LONG, STEADY STREAKS (page, part 2).  Cross-plane mapped to a flat strip: z = a ln(r/a), h = r/a; force h tau, shear h S, length = sqrt(h) times the mapped one.
+   Extra assumption: the rolls in the strip are the flat wall's.  Loss of force taken as the channel's at 182 gives it, in proportion.  No constant.
+   case   y+   r/a   force kept   length, ln over flat: statement  figure 3.1   version 1
+   a43    15   1.35   0.976        -0.19      -0.13      -0.22
+   a43    20   1.47   0.967        -0.24      -0.15      -0.27
+   a43    25   1.58   0.957        -0.28      -0.18      -0.32
+   a43    30   1.70   0.946        -0.31      -0.19      -0.36
+   a43    40   1.93   0.922        -0.34      -0.21      -0.42
+   a21    15   1.69   0.987        -0.27      -0.16      -0.36
+   a21    20   1.92   0.981        -0.36      -0.14      -0.43
+   a21    25   2.15   0.975        -0.43      -0.14      -0.49
+   a21    30   2.38   0.967        -0.48      -0.15      -0.54
+   a21    40   2.84   0.951        -0.54      -0.18      -0.61
+   pipe over channel, shortening of the length at equal Re_tau, first order in y/R: 2 - (n - 1)/(2 k); n = slope of ln l in ln y, k = channel's shortening over y/h
+   y+  15: channel at 182 -0.16, n 1.85, k 2.00, ratio 1.79
+   y+  20: channel at 182 -0.16, n 1.89, k 1.43, ratio 1.69
+   y+  30: channel at 182 -0.15, n 1.79, k 0.91, ratio 1.57
+   y+  40: channel at 182 -0.17, n 1.56, k 0.77, ratio 1.64
+   mapping on made-up fields: h^2 x cylinder -2.24535, strip -2.24535
