@@ -3,7 +3,7 @@
 Command (from the repository root; resume with the same one): see `hst_dns.md`, check 5. Checkpoint:
 `data/sources/hst_run5/check5.ckpt.npz`, local only. Started 2026-12-23 11:40 UTC.
 
-## The run as started, and one deviation
+## First start (dropped)
 
 Command (`go.sh`): `--grid 240 160 80 --box 6 4 2 --re-z 2000 --energy 0.19 --k-peak 8 --t-end 450 --every 0.25
 --discard 40 --save-minutes 20 --workers 4 --wall-minutes 110` (the last two only set how it is computed).
@@ -11,7 +11,7 @@ Command (`go.sh`): `--grid 240 160 80 --box 6 4 2 --re-z 2000 --energy 0.19 --k-
 - **Start used:** the driver multiplies `--energy` by (S Lz)^2 = 4, so the initial k is 0.19 (S Lz)^2 = **0.76 in code
   units**, seed 1, k_peak 8.
 - **Deviation:** I meant the level of the published run, whose k is 0.19 **in code units** (0.047 (S Lz)^2); I took that
-  number as if it were in (S Lz)^2. The start has four times the intended energy. The run is not restarted.
+  number as if it were in (S Lz)^2. The start has four times the intended energy.
 - **Discard, frozen before the run** (`tools/hst_dns_published.py`, driver `--discard 40`): S t < 40. Not changed.
 - **Is the start forgotten by S t 40?** Not shown for this run: nothing sealed has been opened. What speaks for it: the
   stationary level is set by the box and Re_z, not by the start; short coarse runs of mine from this same start had come
@@ -21,13 +21,26 @@ Command (`go.sh`): `--grid 240 160 80 --box 6 4 2 --re-z 2000 --energy 0.19 --k-
 - **The comparison is not touched by the units:** the six numbers are ratios; k_max eta is formed from nu = 0.002, the
   run's own dissipation and the box, all in code units; the published values used are ratios from the same record.
 
-## Progress
+## Second start: the run that is compared
+
+**Decided by the coordinator, 2026-12-23 12:11 UTC:** restart with the intended start. Reasons: the start was not the stated
+one; "likely forgotten" is not shown; only about 40 of some 1300 minutes are lost. No result was involved: nothing sealed
+had been opened. The first run stopped at **S t 10.9** (1519 steps); its checkpoint and log are kept unread as
+`dropped_start_energy_x4.*` (local), and it is never compared. It wrote no sealed file.
+
+- **Command** (`go.sh`): `--grid 240 160 80 --box 6 4 2 --re-z 2000 --energy 0.0475 --k-peak 8 --t-end 450 --every 0.25
+  --discard 40 --save-minutes 20 --workers 4 --wall-minutes 110`. Everything else as frozen (seed 1, discard 40, limits).
+- **Initial k, read back from the checkpoint's first sample:** 0.19 code units, as intended.
+- **Code:** frozen copy of commit `86599132` (samples are taken before a pause in every segment).
+- **Started** 12:13:46 UTC.
+- **Speed:** 0.74 s per step and 0.66 s per sample on the idle machine, so about 0.76 s per step. The first run's 1.2 s was
+  mostly other work of mine on the machine while it ran (tests and replays; the FFT's threads stall when a core is taken),
+  and in part memory being returned to the system and re-faulted each step: keeping it (`MALLOC_*` settings) takes a
+  step from 0.83 to 0.74 s, bit-identical on a 195-step test.
+- **Expected end:** about 66,000 steps at 0.76 s, some 14 hours: **about 02:00 to 03:00 UTC on the 24th**, if nothing else
+  runs here.
+
+## Progress (second start)
 
 | UTC | S t | steps |
 |---|---|---|
-
-**Driver order.** Segment 1 (from 11:40 UTC) runs the driver as of `1a20b466`, which pauses before the due sample is
-taken: its field is unaffected, and at most one sample, at the pause, is taken one step late. Later segments take the
-sample first (bit-identical series; tested by pausing after each of 39 steps).
-Later segments run from a frozen copy of the code (commit `2dd29339`), so that changes on the branch cannot reach them.
-| 12:10 | 10.9 | 1519 |
