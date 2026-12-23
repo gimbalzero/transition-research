@@ -89,6 +89,9 @@ notes that were previously only appended to the archived log.
   CPU, numpy's SIMD targets and the OpenBLAS kernel; an approved `validation/<stem>.<class>.log` is the reference on
   that machine class only.
 
+- **One green run checks each script on one processor class only,** the one GitHub happens to give its lane. In run 51355438366 pool0 ran on AVX2 and pool7 on
+  AVX-512. A new or remade log is therefore replayed on the other class (emulated, line above) before the merge, not left to the run.
+
 ## Deliberately not automated
 - **Merging research branches to main.** The judge audit and the verification verdict are judgements; the parent
   merges.

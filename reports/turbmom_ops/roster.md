@@ -47,3 +47,5 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Felix** | derivation of version 2 | theoretical fluid mechanics, rapid distortion | works from the equations down, uneasy with any fitted number | reserve |
 | **Judith** | audit of the test bench | judge | neutral | done: not upheld yet |
 | **Edith** | wording of the rule on test versions | judge | neutral | working |
+| **Ruth** | changes to the test bench, second and last round | judge | neutral | working |
+| **Ines** | trial of the project's hooks | reproducible computing | tries a tool as a newcomer would; it must not get in people's way | working |
