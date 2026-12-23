@@ -1,0 +1,16 @@
+raw rel and glob of the 0/0 w measures of turbmom_b1d_rc_residual.py, this processor class
+pipe             sa  x1    n   800 w rel  1.0e+00 glob  1.2e-03
+pipe             sa  x1    n  1600 w rel  1.0e+00 glob  4.0e-04
+pipe             sa  x1    n  3200 w rel  1.0e+00 glob  2.5e-04
+pipe             sa  x10   n   800 w rel  1.0e+00 glob  2.7e-03
+pipe             sa  x10   n  1600 w rel  1.0e+00 glob  1.4e-02
+pipe             sa  x10   n  3200 w rel  1.0e+00 glob  1.8e-04
+pipe             sst x1    n   200 w rel  1.0e+00 glob  3.2e-02
+pipe             sst x1    n   400 w rel  1.0e+00 glob  1.4e-03
+pipe             sst x1    n   800 w rel  1.0e+00 glob  4.1e-03
+pipe             sst x1    n  1600 w rel  1.0e+00 glob  3.1e-03
+pipe             sst x1    n  3200 w rel  1.0e+00 glob  1.8e-04
+pipe             sst x10   n   400 w rel  1.0e+00 glob  2.1e-03
+pipe             sst x10   n   800 w rel  1.0e+00 glob  3.6e-03
+pipe             sst x10   n  1600 w rel  1.0e+00 glob  3.9e-02
+pipe             sst x10   n  3200 w rel  1.0e+00 glob  1.8e-04
