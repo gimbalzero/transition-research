@@ -62,13 +62,16 @@ No candidate, nothing fitted, no row solved. "Version 1" is unchanged throughout
   The share then varies only through a wall-blocking term or through transport, and those are the parts the idea leaves out. (My argument on paper, not judged.)
 - **Low Reynolds number: fails its line** ([script](screens/normal_share_low_re.py), [output](screens/normal_share_low_re_output.txt), line first). Plane channel, Re_τ 186 against 2004, y⁺ 10 to 40, simulated values put in.
   The viscosity falls by 0.24 (in −ln); v'²k/ε falls by 0.62, and k²/ε, without the share, by 0.56. The miss is 0.38 with the share and 0.32 without.
+- **With the mean shear as the clock instead of k/ε (Rosa's second form): fails too,** in channel and pipe ([script](screens/normal_share_shear_time.py), [output](screens/normal_share_shear_time_output.txt), line first).
+  v'² falls by 0.42 (channel) and 0.45 (pipe), −⟨uv⟩ only by 0.19 and 0.21. Assuming a constant v'² does slightly better. Durbin's floor on k/ε changes nothing between y⁺ 10 and 40, as Rosa expected.
+  *What it shows:* at low Reynolds number the wall-normal motion weakens about twice as much (in ln) as the stress it carries, in both flows. *Seen after the run, no evidence:* −⟨uv⟩ then goes roughly as v' to the first power.
 - **On record already:** Result 65 (Rodi's algebraic model) and Result 66 (v'² as the missing state) are negative across free flows and walls; Result 97 passed on jets with a share and lost the plane wake. The form ν_t ∝ v'²k/ε is Durbin's (1991).
-- **Not refuted:** the idea for rotation and curvature, where the exact terms act; other time scales than k/ε near the wall; a share carried by its own equation. For rotation the ruling stands that terms vanishing in plain shear can't be set from our calibration flows.
+- **Not refuted:** the idea for rotation and curvature, where the exact terms act; time scales other than k/ε and 1/S; a share carried by its own equation. For rotation the ruling stands that terms vanishing in plain shear can't be set from our calibration flows.
 
 ## What would change my mind
 A plain channel at Re_b near 2500 on which version 1 is right while it misses the wide annulus of the same source; or annulus profiles showing the needed length off mainly away from the walls.
 
 ## Counted, seen, not checked
-- **Count: 7.** Five for version 1 as control (plain channel at three Reynolds numbers, frictionless-wall gap at two), two for the share (two forms, one flow, data only). All solves through the row guard, none near a row.
+- **Count: 10.** Five for version 1 as control (plain channel at three Reynolds numbers, frictionless-wall gap at two), five for the share (data only: k²/ε and v'²k/ε in the channel, v'²/S in channel and pipe, the floored k/ε in the channel). All solves through the row guard, none near a row.
 - **Seen:** Results 25, 32, 40, 43, 50, 87, 89, 92, 93 and their logs, which print version 1's errors on the annulus and Couette-Poiseuille rows. So this page is not blind. Its reasons come from parts A to C and the pages cited, not from those errors.
 - **Not checked:** why four rows have no answer; annulus profiles (none held); Iwamoto's friction was recovered through version 1 from a committed percentage, not read at source; a full prior-art search.
