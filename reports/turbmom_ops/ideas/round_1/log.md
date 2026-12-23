@@ -34,6 +34,7 @@ frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow
 
 ## Counts for the register (as reported by the growers; first versions)
 - All-round room: 13 forms and 0 wall solves in the first version; 18 forms in all and 22 pipe solves by the second.
+- Middleman, first version: 13 forms; about 600 solves of smooth pipe and channel (about 510 inside fits, perhaps 150 more in two stopped fits), all through the row guard; 6 a priori channel evaluations.
 - Lock or tumble, first version: 12 forms computed and 2 on paper; about 715 solves of the smooth pipe at three data-pack conditions, all through the row guard.
 - Round-trip test: 11 forms by the second version; in that round about 100 closure solves at fixed measured channel shear in one code and 1,700 perturbed ones in the other (no mean flow, no friction; not through the guard). First version: 9 forms; 164 channel solves at Re_τ 1200 through the row guard (12 more stopped by it before solving, at 550); 2026 made-up periodic flows; 414 a priori solves of one carried equation on measured shear.
 - Data pack: 0 solves, 0 forms. 12 pipe conditions and 3 boundary layers read, all calibration flows.
@@ -61,3 +62,6 @@ their two codes (commit 40cffaa on `claude/proving-ground`), under the limits of
 
 **From Clara (direction, 2026-12-23), for the next briefs:** (a) every grower who works near a wall is asked what the form's wall scales become where the wall stress is zero; (b) the line examiner is asked for at least one line on friction in a calibration flow off the rows for every wall form,
 since a control elsewhere passed all lines on local quantities alone.
+
+**Two growers on machines of their own (coordinator, 2026-12-23):** Ravi (birthmark, branch `claude/idea-round-1-birthmark`) and Freya (stir the spin, `claude/idea-round-1-spin`), sessions of layer 3 on the first model.
+All cards, the two from the coordinator included, are in before any line is written.
