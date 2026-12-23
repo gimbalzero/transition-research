@@ -125,6 +125,15 @@ if __name__ == "__main__":
             if 480 < rt < 600 and hi > 0:
                 print(f"   P2 pipe {n} {rt:.0f}: {g(S, r):+.3f}; channel at half that {lo * (rt / 2 / 183)**-m:+.3f}")
         print(f"   P3 lowest Couette, lowest flat plate: {low[0]:+.3f}, {low[1]:+.3f}: " + ("holds" if max(map(abs, low)) <= e else "BROKEN"))
+        print("   after the fact, the rival: the rise follows 1/Re_tau with a free pipe-to-channel ratio r; zero of g as defined, and moved to -0.018")
+        for z in (0., -.018):
+            mm = np.log((lo - z) / (hi - z)) / np.log(545 / 184)
+            at = lambda rt: (lo - z) * (rt / 184)**-mm
+            out = []
+            for txt_, gp, rt in (("182", np.mean(b), 182), ("361", p361, 361)):
+                ends = [(gp - z + s1 * e) / (at(rt) + s2 * e * at(rt) / at(184)) for s1 in (-1, 1) for s2 in (-1, 1)]
+                out.append(f"r at {txt_}: {(gp - z) / at(rt):.2f} ({min(ends):.1f} to {max(ends):.1f}); p+ alone asks for {2**mm:.1f}")
+            print(f"      zero {z:+.3f}, m {mm:.2f}: " + "; ".join(out))
         if name == "5186":
             want = lo * (200 / 183)**-m
     print(f"\nM. Models at Re_tau 200 against their own channel at 5186; simulations' channel brought to 200: {want:+.3f}")

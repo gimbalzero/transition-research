@@ -125,3 +125,18 @@ The ω models have no such damping and S-A's uses the wall distance. If that is 
 **What would settle p⁺ better:** the channels at 109 and 150 (Iwamoto), whose files aren't in the repository. A law in p⁺ alone needs the pipe at 181 to lie above the channel at 109, and the pipe at 300 to equal the channel at 150.
 
 **Count:** one idea on four flows, 18 profiles and two references; the models are 18 solves of section 2 repeated (channel 200, pipe 200, channel 5186).
+
+### Added after the fact, on Clara's three points (no new data; same script)
+
+1. *Three Reynolds numbers per flow against one reference:* met (channel 183, 547, 1000; pipe 181, 361, 495 to 550, 999).
+2. **The rival beside it:** the rise follows the stress slope, 1/Re_τ, with a free pipe-to-channel ratio r. In brackets: both flows off by e in the worst way.
+
+   | Zero of g | r at 182 | r at 361 | p⁺ alone asks for |
+   |---|---|---|---|
+   | as defined | 1.9 (1.2 to 3.0) | 3.8 (1.5 to 8.0) | 6.8 |
+   | moved to -0.018 | 1.7 (1.2 to 2.4) | 1.5 (0.8 to 2.6) | 2.3 |
+
+   - **These simulations can't tell a ratio of 2 from 1.5.** So they can't confirm p⁺, whatever they show.
+   - **The refutation is fragile too.** With the zero moved, the value p⁺ asks for (2.3) lies inside both worst-case ranges. P1 allowed only one error of size e.
+   - **So: dead by the line as committed; in substance undecided, leaning against p⁺ alone.** Both sets of numbers ask for less than p⁺ gives.
+3. **Couette flow is no independent evidence for S⁺:** at constant stress "S⁺ unchanged" says the same as "length unchanged". P3 repeats the earlier reading.
