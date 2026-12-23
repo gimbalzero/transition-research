@@ -1,6 +1,6 @@
 """P2 test lines (reports/turbmom_ops/ideas/v2_p2_frame.md, sections 3 and 4), one run.  NOT TO BE RUN before the judge's ruling.
   dry    mechanics only, at Re_tau 7000 (channel, pipe) and Couette 400 and 3000, where only changes are printed: no fit, no data, no line
-  fit    sigma_eps, C_L, A1 on U_b+ of five off-row flows; writes turbmom_v2_p2_constants.json
+  fit    sigma_eps, C_L, A1 on U_b+ of five off-row flows; writes p2_constants.json
   lines  every line, fitted and published constants side by side
 Simulations are read as in b1d/screens (Iwamoto and Avsarkisov files are local: only ratios are printed)."""
 import json
@@ -12,12 +12,12 @@ import numpy as np
 from scipy.interpolate import CubicSpline
 from scipy.optimize import brentq, least_squares
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[4]
 sys.path[:0] = [str(ROOT / "src")]
 from turbmom import b1d_rsm as M  # noqa: E402
 from turbmom.b1d_rsm_screen import converge, couette_case  # noqa: E402
 
-FROZEN = Path(__file__).with_name("turbmom_v2_p2_constants.json")
+FROZEN = Path(__file__).with_name("p2_constants.json")
 FIXED = dict(ce1=1.53, ce2=1.83)
 NAMES, START = ("se", "cl", "a1"), np.array([1.15, 0.133, 0.065])
 KAPPA, P_EXP = 0.401, 0.639

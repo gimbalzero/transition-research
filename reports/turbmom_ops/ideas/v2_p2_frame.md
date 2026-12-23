@@ -112,7 +112,7 @@ the energy mode's exponent; laminar limits (done for this solver).
   committed and pushed before, and I change none of them. For the judge: line 14 is no longer blind to the published model's behaviour either.
 - *Not done:* the energy mode's exponent. In the solution it can't be separated from the forced part, which falls almost as fast.
 
-**The runner** is [`turbmom_v2_p2_lines.py`](../../../validation/turbmom_v2_p2_lines.py), written after the lines and **not run** in its steps "fit" and "lines". Its mechanics were tried at flows that no line uses
+**The runner** is [`p2_lines.py`](../b1d/screens/p2_lines.py) (at 08e789b in `validation/`; moved, only paths changed), written after the lines and **not run** in its steps "fit" and "lines". Its mechanics were tried at flows that no line uses
 (channel and pipe at Re_τ 7000, Couette at 400 and 3000; only changes were printed): balance of the discrete momentum equation below 1e-12, 100 to 200 cells change U_b⁺ by 0.1% and ln l by at most 0.004,
 two starts agree to 1e-13.
 
