@@ -20,7 +20,7 @@
 | rotation terms wrong | check 1 covers exactly Ω/S = +0.5, stresses and rapid pressure, to 1e-9 against linear theory; the budget at every sample closes, Coriolis terms included | **very unlikely** |
 | box shape | 3:2:1 was chosen for R = 0; at R = -1 the other velocity component is the driven one | **open** |
 | nonlinear terms with rotation | no check of a developed nonlinear flow at R = -1 exists yet; the comparison with Brethouwer's run is planned, not done; check 5 isn't finished either, so no developed shear flow is validated yet | **open, low odds** |
-| start too weak | k = 0.05 (S Lz)² equals the published stationary k at R = 0 (0.047 to 0.053, *if the code page's figures are in units with Lz = 2, as I read them*); S k/ε 2.8, Re_λ 30 | **not weak for R = 0; open for R = -1** |
+| start too weak | k = 0.05 (S Lz)² equals the published stationary k at R = 0 (0.047 to 0.053, *if the code page's figures are in units with Lz = 2, as I read them*); S k/ε 2.8, Re_λ 30 | **not weak for R = 0; open for R = -1.** The published study at R = -1 used a much stronger start and reports that lifetimes depend on it. A start too weak is a serious rival to a Reynolds number too low. ([ruling](../judge/v2_direction4_supplement.md)) |
 | start unlucky | near a threshold lifetimes scatter; one seed can't tell | **open** |
 | too coarse, step too large | k_max η above 1.5 while it lived is likely but wasn't printed apart; 47 to 60 steps per shear time then | unlikely |
 | **Reynolds number too low** | see below | **the likeliest, not shown** |
