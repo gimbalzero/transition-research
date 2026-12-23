@@ -24,7 +24,6 @@ Usage: python validation/turbmom_b1d_rsm_free_second.py CASE [CASE ...]
 import json
 import os
 import sys
-import time
 import warnings
 
 import numpy as np
@@ -823,7 +822,6 @@ def grid_sequence(name, level, pb, x, c, start, nmax=25600):
         _, width, nut, _ = quantities(hist[-1][2], hist[-1][3])
         pbn = Problem(name, n, hist[-1][2].dom, ambient_for(level, width, nut), c)
         xn = transfer(hist[-1][2], hist[-1][3], pbn)
-        t = time.time()
         xn, ok, it, res = resolve(pbn, xn)
         if ok:
             xn, pbn, ok = converge_ambient(name, n, pbn.dom, level, xn, pbn, c, f"start {start}")
@@ -839,7 +837,7 @@ def grid_sequence(name, level, pb, x, c, start, nmax=25600):
             if now != 0 and prev != 0:
                 order = f"; observed order {np.log2(abs(prev / now)):.2f}{'' if prev * now > 0 else ' (sign change)'}"
         hist.append((n, S, pbn, xn))
-        say(f"  start {start}: cells {n // 2} -> {n}: relative change of S {rel:+.3e}{order} ({time.time() - t:.0f} s)")
+        say(f"  start {start}: cells {n // 2} -> {n}: relative change of S {rel:+.3e}{order}")
         state_line(pbn, xn, f"start {start}")
         # stricter than one pair, because the changes need not be monotone: two successive changes inside the limit,
         # and at least 3200 cells
@@ -858,17 +856,17 @@ def tight_check(pb, x, start):
 
 
 def node_table(pb, x, label):
+    """Per equation, over all nodes: the largest scaled residual and the number of nodes above the solver's own
+    residual test (1e3 times its default tol)."""
     Rn = pb.scaled_residual(x)
     cols = [j for j in range(NV) if not (pb.wake and j == IG)]
-    say(f"  node-by-node scaled residual, {label}, {pb.n} cells: node " + " ".join(NAMES[j] for j in cols))
-    for i in range(pb.n + 1):
-        say(f"    {i:4d} " + " ".join(f"{Rn[i, j]:.0e}" for j in cols))
+    say(f"  node residuals, {label}, {pb.n} cells, largest scaled residual (nodes above 1e-6) by equation: "
+        + " ".join(f"{NAMES[j]}={Rn[:, j].max():.1e} ({int(np.sum(Rn[:, j] > 1e-6))})" for j in cols))
 
 
 def run_case(name, n0=400):
     check_frozen(name)
     c = ALTERED if CASES[name][3] == "altered" else PUBLISHED
-    t0 = time.time()
     result = {"case": name, "constants": CASES[name][3], "starts": {}}
     finals = {}
     for start in (1, 2):

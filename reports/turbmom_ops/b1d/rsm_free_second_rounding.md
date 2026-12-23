@@ -1,4 +1,4 @@
-# SSG/LRR-omega, second code: the one 25600 solve that depends on round-off (diagnosis and proposal; script unchanged)
+# SSG/LRR-omega, second code: the one 25600 solve that depends on round-off (diagnosis and proposal)
 
 Mixing layer r = 0.3 (published constants, a case of the script's own list), first start, 12800 -> 25600 cells.
 Run here on the AVX-512 machine, one thread, from a rebuilt 12800 state. Emulated AVX2 was not run.
@@ -26,7 +26,9 @@ Both perturbed solves: change of S -4.174e-04 (GitHub's figure), largest scaled 
   a failing path drives the pseudo-time step below 1e-10. Which way the path goes is decided by the last digits.
 - Not shown: how often a perturbed start succeeds (two of two here; no more were tried).
 
-## Proposal (for a judge; nothing is changed yet)
+## Proposal (for a judge)
+Items 3 and 4 and the note's two corrections are in the script and note of this branch (coordinator's word); items 1 and 2
+wait for the ruling. The script was not rerun in full, so the committed `.log` is still the old script's.
 1. **Retry, grid solves only.** If all three stages fail from the transferred state, repeat them from that state times
    1 + 1e-13 N(0,1), fixed seeds 1, 2, 3; "FAILED to iterate" only if all fail. Same equations, stopping test, tight
    check, grids and pair limit. A machine on which the first ladder converges does exactly what it does now.
@@ -40,9 +42,9 @@ Both perturbed solves: change of S -4.174e-04 (GitHub's figure), largest scaled 
 
 ## What rests on the failure
 No status. The mixing layer is "unconverged" on both machines (S changes 4.2e-4 on the 25600 pair, limit 2e-4), so
-"free shear: not run, solver not verified" stands. `validation/turbmom_b1d_rsm_free_second_note.md` says "start 1
-failed to iterate on 25600": that sentence needs the correction. The same note gives the observed order as "0.05 to
-0.81"; the log also has -0.11 (6400 -> 12800), to be corrected with it.
+"free shear: not run, solver not verified" stands. `validation/turbmom_b1d_rsm_free_second_note.md` said "start 1
+failed to iterate on 25600" and gave the observed order as "0.05 to 0.81" (the log also has -0.11, 6400 -> 12800);
+both are corrected here.
 
 ## Scripts used (run from an empty directory, with validation/, src/ and tools/ on sys.path)
 

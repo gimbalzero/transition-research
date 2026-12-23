@@ -9,8 +9,9 @@ Code and method: `turbmom_b1d_rsm_free_second.py`; output: the `.log`; values: `
 - omega and the normal stresses are positive at every node of every accepted and check state.
 
 ## Fails
-- Mixing layer r = 0.3 (published model): unconverged, change 4.2e-4 on 25600 cells, order erratic (0.05 to 0.81);
-  start 1 failed to iterate on 25600.
+- Mixing layer r = 0.3 (published model): unconverged, change 4.2e-4 on 25600 cells, order erratic (-0.11 to 0.81).
+  Whether start 1 converges on 25600 from its 12800 state is decided by round-off: it failed on the machine that
+  wrote the first log and converged on GitHub (`../reports/turbmom_ops/b1d/rsm_free_second_rounding.md`).
 - Plane wake (altered model): unconverged, change 1.2e-3 on 25600 cells, order about 0.4 to 0.5.
 - The slow convergence depends on how max(k' omega', 0)/omega is differenced at the sharp edges of the layer.
 
