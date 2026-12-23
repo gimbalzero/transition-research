@@ -80,6 +80,9 @@ G_ij = dU_i/dx_j of the mean flow relative to the frame, Omega the frame's rotat
 - **P/eps** against its closed form, 1.667 + 0.02 (S k/eps) sqrt(d_33), within 1%. The table prints 1.86; the printed equations give at most 1.79 at the printed S k/eps (judge). So the table and the equations disagree there, and a right code misses 1.86 and probably 5.97 for S k/eps.
 - A mismatch may change code only: no constant, no line, no objective.
 
+**Result** (`screens/p1_check_table1.txt`, run once at 92cd8313): r_11 0.587, r_22 0.158, r_33 0.256, r_12 -0.158: **all four within 0.01.** The closures and their coefficients are coded as the authors ran them.
+**P/eps missed its limit:** 1.704 against 1.738, 2% low where 1% was allowed. *Cause, checked afterwards:* the closed form holds once S k/eps has settled, and over S t 15 to 25 it is still rising slowly. The ratio is 0.968 at S t 15, 0.992 at 25 and within 0.5% of 1 from S t 40 on. No code was changed. S k/eps settles at 5.5; the table prints 5.97, which the printed equations don't give.
+
 ## 4. The lines
 *Seen* means: I had seen these numbers before writing the line. **All were seen, so the test is blind to the constants only.**
 
