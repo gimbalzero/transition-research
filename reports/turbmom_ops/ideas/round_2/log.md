@@ -12,3 +12,11 @@ Closed to seeders and growers: `wall_layer_lines_draft.md`, `wall_layer_exam/`, 
 **Chosen six** (of 24; shared by two sources: 7 strictly, 14 loosely): lent from above (Mateo), passengers and residents (Leila), the book (Viktor), the deductible (Noemi), the layer with rest places (Kwame), the power ration (Astrid). Growers run in sessions of their own, layer 3, first model.
 *Common pull,* in the chooser's words: "something above the near-wall layer, or passing through it, takes one share from all heights 5 to 40 alike". *Hardly touched:* how the turbulence spends its energy.
 Seeders' sessions are archived. The kill lines for this round were written by Clara and signed by an examiner before any card existed; growers and Maya haven't read them.
+
+**Cards.** Leila, passengers and residents, first version (f2ee815 on her branch): 9 forms and 2 variants, at least 214 one-dimensional solves in the committed script, several hundred in all. Slip: she opened the whole of `chooser.md` instead of her pick only.
+**Librarian of this round:** Bea.
+Kwame, rest places, first version (8f5d71e): 12 forms; 54 guarded solves per run of the script, about six runs, about 350 optimiser evaluations. Astrid, power ration, first version (bf35fd5): 7 forms; 32 guarded entries, about 80 profiles before that without the guard.
+
+**Breach, reported by the growers.** Astrid solved her formulas for channels at Re_tau 181, 550 and 1000 (data only) without the guard and compared rises by eye with the brief's 181 and 550. Kwame evaluated his law once as a channel at 181, compared with nothing. No data file, target or friction of a row was opened, no constant set there. *Proposed to the coordinator:*
+any law grown from Astrid's card carries the channel rows near 181, 550 and 1000 and their open-channel twins as calibration rows; Kwame's those near 181.
+**Fault of mine (Maya):** the task page sent the growers to `chooser.md` for their pick; all three printed the whole file and saw the other picks' cores, and the whole seed files. Next time each grower gets one file with its own seed only. The packet's "data only" list should have been repeated in the prompt itself.
