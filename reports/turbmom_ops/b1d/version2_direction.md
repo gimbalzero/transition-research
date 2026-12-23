@@ -1,5 +1,22 @@
 # Version 2: direction (step 3 of the loop)
 
+**SECOND DECISION, 2026-12-23, 08:00 UTC (coordinator; replaces the direction below, which has no surviving carrier; kept as the record).**
+Read: the [option page](version2_options.md), its [gate](../judge/v2_options_gate.md) and the audits of P2 and D. P1's audit was still running; no point here depends on it.
+
+1. **Version 2 is aimed at a stress-only law with one constant set for every flow, on the published ω frame** (the frame SSG/LRR-ω runs on, for which a verified solver exists). The option page missed this frame. The broken assumption it repairs: version 1's
+   stress is set by the local length alone, so nothing is carried across the layer and rotation doesn't act. *Named honestly:* the equations are published; ours would be one set of constants from declared simple flows, frozen, for all rows.
+2. **The calibration list gets one conditional addition:** homogeneous shear with rotation (SPEC section 9, second exception, the judge's wording). Decided before the test it depends on. Price: the rotation and curvature rows are then a transfer from simple
+   to wall flows, not a prediction from flows without rotation, and no unseen rotation test remains.
+3. **Two tests first, each with its reading committed before a number is seen:**
+   - **F-ω, the frame:** the published SSG/LRR-ω on P2's lines, beside the standard models, none of which was ever run on them. If the ω frame misses line 15a as elliptic blending did, it needs a derived change before anything is fitted.
+   - **T-ID, repaired** as the gate asks (it was NO GO): which constants the list without rotation leaves undetermined, and by how much.
+4. **Not done:** no scrambling term sized on the contraction it failed; no choice of SSG's constants because of screen D; no version from B1 alone, whose rough walls join version 2.
+5. **Stops if** F-ω finds no lawful repair, or no single set fits plain shear and the rotation rates together (D's screen-grade check 3 suggests that it may not). Then the class-limit report is written.
+
+Version 2 so defined still has no form for the six transitional rough rows and none derived for rolls, so **it can't be a full pass.**
+
+---
+
 Decided 2026-12-23 by the coordinator, after the last standard model was scored and [audited](../judge/b1d_rsm_run_audit.md). **A decision and a reading, not a result; not judged.**
 The scores say which physics is missing. No size of an error sets a constant or a form.
 
