@@ -84,3 +84,6 @@ With this, all first cards but one (negative twin) are in.
 **Ravi, birthmark, second version (7598a42):** 12 forms; 16 pipe solves through the row guard in both versions, a few hundred free-shear and homogeneous solves. The first card's cause of the runaway is withdrawn. Its blind energies for rotating shear are committed with the card.
 *Exposure:* the sphere prediction isn't blind (an unverified sphere figure stands in an allowed README), and the same README quotes plane-wake growth (closed) and names a project result. The packet should have said so.
 
+**Batch for Ravi's second version (Vera, librarian/09).** For the judge and the examiner: the coefficient in the card has the argument and the shape of the one in Result 65, times 0.78; a solved relative is D15. The start built from a body's drag wasn't found before. *A possible test no grower knows of:* Vera names, from memory and unverified, a published comparison of a sphere's wake with a porous disk's of equal drag
+(Bevilaqua & Lykoudis 1978, registered here by title only). It bears on the card's surprising prediction. Nobody looks at its results before the line is written; Ravi isn't told.
+
