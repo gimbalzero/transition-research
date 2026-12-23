@@ -34,6 +34,7 @@ frame and lifetime), *middleman* (a coupled nonlinear system of rolls, mean flow
 
 ## Counts for the register (as reported by the growers; first versions)
 - All-round room: 13 forms and 0 wall solves in the first version; 18 forms in all and 22 pipe solves by the second.
+- Lock or tumble, first version: 12 forms computed and 2 on paper; about 715 solves of the smooth pipe at three data-pack conditions, all through the row guard.
 - Round-trip test, first version: 9 forms; 164 channel solves at Re_τ 1200 through the row guard (12 more stopped by it before solving, at 550); 2026 made-up periodic flows; 414 a priori solves of one carried equation on measured shear.
 - Data pack: 0 solves, 0 forms. 12 pipe conditions and 3 boundary layers read, all calibration flows.
 
@@ -51,3 +52,6 @@ examiner writes the line; only then the examiner reads the numbers. It may kill 
 **SEEN before the line:** Carla read, in Luchini's letter (arXiv 1811.11877), the statement on the *direction* of the flow-rate change in that simulation, and put it on her first card. The card's readers have seen that much too, Maya and the coordinator included.
 **Petra's answer:** no open copy of the paper. Open: a preprint by the same authors with only the flow-rate history (Re_τ 100, force amplitudes 0.00125 and 0.0025), and the letter, which gives the authors' conclusion but no table. So the numbers can't be had from an open source;
 the paper goes on the wanted list. The test would need an own forced-channel simulation. Petra saw results and passed none on.
+
+**Exposure check (2026-12-23, on the coordinator's word):** the shared map and `b1d/distance.md` gave passes by family of flow for a while. The transcripts of the five growers at work and of the librarian name neither file. Maya hasn't opened them, but knows the gist from the
+coordinator's message. Both are on the closed list of the packet, and will be on the examiners'.

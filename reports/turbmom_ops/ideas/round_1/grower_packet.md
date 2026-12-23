@@ -16,7 +16,7 @@ Everything a grower needs from the project is on this page or in the files named
 ## What stays closed
 Rotating, curved, annular, open, rough and supersonic flows, Couette and Couette-Poiseuille flow, jets, the plane wake and mixing layers: data, papers' result tables and the repository's pages alike, because those flows are kept for tests.
 Homogeneous shear or strain **with** rotation is kept for the examiners: predict it, don't look at it. Also closed: the ledger, results, derivations, judge reports, other idea pages, scores, run pages, `b1d/SPEC.md`, `requirements.md`, `goal.md`,
-`what_a_rule_needs.md` (the parts that matter are copied below), anything sealed.
+`map.md`, `b1d/distance.md`, `what_a_rule_needs.md` (the parts that matter are copied below), anything sealed.
 Web: papers for the mathematics or the source field are fine; no names or details of the project in a search; no measured results of the closed flows. If you see one by accident, say so in the card.
 
 ## Solves
