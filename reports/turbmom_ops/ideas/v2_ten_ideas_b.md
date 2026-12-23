@@ -1,6 +1,6 @@
 # Ten more foundations for version 2: ideas 11 to 20
 
-> **Read "dead" here as "this equation failed in its author's hands".** Written before the rule that the maker of an idea doesn't close it ([idea rounds](../idea_rounds.md), same day). The physical claims stay in the bank. Not judged.
+> **Read "dead" here as "this equation failed in its author's hands".** Written before the rule that the maker of an idea doesn't close it ([idea rounds](../idea_rounds.md), same day). The physical claims stay in the bank. Not judged, except the limit from 18: **[unsound as worded](../judge/v2_long_eddy_limit.md).** 1.07 holds only for equal birth energy along and across the stream; with half as much along it, 4.4. The idea itself isn't refuted.
 
 **Status:** finished 2026-12-23, paper only, not judged. **Corrected the same day** to the [ruling](../judge/v2_ten_ideas.md) on the first ten, which came after this page was written (section 7). Continues [ideas 1 to 10](v2_ten_ideas.md), none of which survived. Sections 1 and 2 are unchanged since c969c86f.
 Algebra: [ten_b_checks.py](v2_ten_scripts/ten_b_checks.py) / [.out](v2_ten_scripts/ten_b_checks.out), [width_repair.py](v2_ten_scripts/width_repair.py) / [.out](v2_ten_scripts/width_repair.out), a few seconds each. No row data read; near-wall lengths of off-row cases went through the row guard (section 6).

@@ -87,6 +87,7 @@ At most three alive go on, each to its own judge, then the usual path.
 | Both controls judged rightly | yes |
 | Closed cores with an exact contradiction or three forms on file | all |
 | Cards that reach a judge | at least one in two rounds |
+| Versions that reach a scored run | the only measure that counts in the end |
 
 **Stop:** two rounds without a card that passes its judge. Then the owner gets the options: write up the benchmark with the standard models, change the calibration list, or buy data.
 

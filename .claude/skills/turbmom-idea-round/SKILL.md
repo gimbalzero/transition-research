@@ -12,15 +12,16 @@ that was asked for "ten ideas": it hands in cards, and an examiner tests them.
    current models and record which had which, without model names in files. Store reports verbatim in `ideas/round_<n>/seeds/`.
 2. **Choose.** A fresh general agent gets the seeds only. It merges duplicates, reports how many seeds two sources share, and picks eight for **difference, not
    plausibility**: at least one invented, one from the draw, one place for the strangest, one for the owner's choice if there is one. The rest go to `ideas/round_<n>/bank.md`.
-3. **Grow.** One `turbmom-grower` per seed. Send the questions they return to `turbmom-librarian`, and the answers back to the grower (same agent, continued). Then
+3. **Grow.** One `turbmom-grower` per seed, with section 2 of `b1d/what_a_rule_needs.md` pasted in. An improved form is added beside the old one, never in its place. Send the questions they return to `turbmom-librarian`, and the answers back to the grower (same agent, continued). Then
    show every grower the other cards' cores; each may borrow one element. Store the final cards.
-4. **Controls.** You write two extra cards in the same form: a published model that works for rotating shear, and one that can't feel rotation. Same length, no names. Keep
+4. **Controls.** Whoever runs the round doesn't write them: ask the coordinator, or a fresh agent if the coordinator runs it, for two extra cards in the same form: a published model that works for rotating shear, and one that can't feel rotation. Same length, no names. Keep
    the key out of the repository until the verdicts are in; commit its sha256 with the lines.
 5. **Lines.** `turbmom-examiner` MODE=LINE. The growers answer one question: fair to the core, or only to this form? Commit the lines.
 6. **Examine.** A different `turbmom-examiner`, MODE=EXAMINE. If it gets a control wrong, its verdicts are set aside and a third one repeats the stage.
 7. **One reply and one repair** per idea, then the final verdict: alive, form dead, core dead, parked.
 8. **Judge.** At most three alive, each to its own fresh `turbmom-judge` (DERIVATION), after `turbmom-prior-art`. Then `orchestration.md` as usual.
-9. **Record.** Forms counted in `b1d/versions.md`; closed cores in the ledger with "worth another look if"; the measures of the design page; tell the owner.
+9. **Look across.** One fresh agent reads all cards and verdicts: which fault recurs, which two ideas belong together? That goes to the next round's growers, not its seeders.
+10. **Record.** Forms counted in `b1d/versions.md`; closed cores in the ledger with "worth another look if"; the measures of the design page; tell the owner.
 
 Run no more agents at once than the machine's four cores carry when they compute; stages 1 and 2 don't compute.
 
