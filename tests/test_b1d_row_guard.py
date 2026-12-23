@@ -303,8 +303,9 @@ def test_1_a_forgotten_with_block(path, lines):
     with pytest.raises(G.NearRow):
         g.solve("plane", Re_tau=700)                                   # compared at once
     g.solve("plane", Re_tau=600)
-    with pytest.raises(G.Incomplete, match="without a `with` block"):
-        g.close(dropped="x")
+    with pytest.raises(G.Incomplete, match="without a `with` block.*use check"):
+        g.close()
+    g.close(dropped="announced for planning, never run")
 
 
 def test_2_a_swallowed_stop_shows_at_close(path, lines):
@@ -452,3 +453,92 @@ def test_the_moving_wall_seen_from_the_other_wall(tmp_path, lines):
         with pytest.raises(G.NearRow, match="row 0"):
             g.solve("couette_poiseuille", **numbers)
     g.solve("couette_poiseuille", Re_d=4000, Re_q=1000, G=0.01)
+
+
+# ---------------------------------------------------------------- the second colleague's attempts, 2026-12-23
+
+@pytest.mark.parametrize("wrong", [dict(), dict(Re_B=9500), dict(Re_b=float("nan"))])
+def test_a_comparison_that_breaks_off_is_not_forgotten(path, lines, wrong):
+    g = guard(path, lines)
+    try:
+        with g.solve("plane", Re_tau=500) as s:
+            s.result(**wrong)
+    except (RuntimeError, ValueError):
+        pass
+    with pytest.raises(G.Incomplete, match="1 comparisons broke off"):
+        g.close(dropped="x")
+
+
+def test_a_result_can_be_given_again_after_a_slip(path, lines):
+    g = guard(path, lines)
+    with g.solve("plane", Re_tau=500) as s:
+        with pytest.raises(G.Incomplete):
+            s.result()
+        s.result(Re_b=9500)
+    g.close()
+
+
+def test_a_missing_number_does_not_hide_a_near_row(tmp_path, lines):
+    p = tmp_path / "rows.json"                                         # the row that lacks a number comes first
+    p.write_text(json.dumps(dict(wall=[dict(flow="open_channel", inputs=dict(Re_b=9000.0)), dict(flow="channel", inputs=dict(Re_tau=700.0))])))
+    g = G.RowGuard("t", rows=p, log=lines.append)
+    with pytest.raises(G.NearRow, match="channel row 1"):
+        with g.solve("plane", Re_tau=600) as s:
+            s.result(Re_tau=700)
+
+
+@pytest.mark.parametrize("problem, Re_tau, Re_b, fine", [
+    ("plane", 500, 18.0, False), ("plane", 500, 9.5e6, False), ("pipe", 500, 18.0, False), ("plane", 500, 9500, True), ("pipe", 500, 18000, True),
+    ("plane", 30, 300, True), ("plane", 3, 3, True), ("pipe", 40, 800, True), ("plane", 400, 53333, True), ("plane", 500, 2600, True)])   # laminar; very rough
+def test_what_no_flow_has_for_a_bulk_number(path, lines, problem, Re_tau, Re_b, fine):
+    g = guard(path, lines)
+    if fine:
+        with g.solve(problem, own_term=True, Re_tau=Re_tau) if problem == "plane" else g.solve(problem, own_term=True, Re_tau=Re_tau, Re_b=Re_b) as s:
+            s.result(Re_b=Re_b)
+    else:
+        with pytest.raises(G.Incomplete, match="no such flow"):
+            g.solve(problem, own_term=True, Re_tau=Re_tau, Re_b=Re_b)
+
+
+def test_a_guard_that_is_never_closed_says_so_at_the_end(path):
+    import subprocess
+    code = f"import sys; sys.path.insert(0, {str(ROOT / 'tools')!r})\nimport b1d_row_guard as G\ng = G.RowGuard('x', rows={str(path)!r})\n"
+    solve = "with g.solve('plane', Re_tau=500) as s: s.result(Re_b=9500)\n"
+    said = lambda text: subprocess.run([sys.executable, "-c", text], capture_output=True, text=True, check=True).stderr
+    assert "NEVER CLOSED" in said(code + solve)
+    assert said(code + solve + "g.close()\n") == said(code) == ""
+
+
+def test_without_the_gradient_both_walls_are_tried(tmp_path, lines):
+    p = tmp_path / "rows.json"
+    p.write_text(json.dumps(dict(wall=[dict(flow="couette_poiseuille", inputs=dict(Re_q=5000.0, Re_w=4000.0))])))
+    with pytest.raises(G.NearRow):
+        G.RowGuard("t", rows=p, log=lines.append).solve("couette_poiseuille", Re_d=4000, Re_q=-1000)
+
+
+def test_looking_ahead_announces_nothing(path, lines):
+    g = guard(path, lines)
+    assert g.check("plane", Re_tau=600) and not g.check("plane", Re_tau=701) and not lines
+    g.close()
+    assert "NOTHING was compared" in lines[-1]
+
+
+def test_a_pipe_law_without_the_term_can_hand_over_its_profile(path, lines):
+    g = guard(path, lines)
+    eta = [i / 100 for i in range(101)]
+    with pytest.raises(G.NearRow, match="open_channel row 1"):
+        with g.solve("pipe", own_term=False, Re_b=16000, Re_tau=500) as s:
+            s.result(profile=(eta, [18.0 for _ in eta]))                  # plane_Re_b = 9000
+    with pytest.raises(G.Incomplete, match="eta = y/R"):
+        with g.solve("pipe", own_term=False, Re_b=16000, Re_tau=500) as s:
+            s.result(profile=(eta[:50], eta[:50]))
+
+
+def test_a_misspelt_range_and_a_quiet_search(path, lines):
+    g = guard(path, lines)
+    with pytest.raises(ValueError, match="unknown numbers"):
+        g.solve("plane", Re_tau=500, expect=dict(Re_B=(1, 2)))
+    for Re_tau in (500, 510, 520):
+        with g.solve("plane", Re_tau=Re_tau) as s:
+            s.result(Re_b=19 * Re_tau)
+    assert sum("CAN'T TELL YET" in ln for ln in lines) == 1

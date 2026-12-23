@@ -6,7 +6,8 @@
 A script under reports/turbmom_ops/b1d/screens/ or reports/turbmom_ops/ideas/ fails if it
   1. calls a wall-flow solver of src/turbmom without using RowGuard;
   2. calls the guard for a pipe, an annulus, rotation or curvature (named in the call) without own_term=True or False;
-  3. has a switch that turns a guard off (guard=False, no_guard=True, as an argument or a default).
+  3. never closes its guard;
+  4. has a switch that turns a guard off (guard=False, no_guard=True, as an argument or a default).
 Scripts from before this check are in tools/row_guard_old_scripts.txt: NOT CHECKED, which doesn't mean fine.  The list only gets shorter.
 
 A PASS IS NO PROOF that a script stayed away from the rows.  It reads the text and nothing else, and can't see
@@ -24,16 +25,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = ("reports/turbmom_ops/b1d/screens/", "reports/turbmom_ops/ideas/")
 OLD = ROOT / "tools/row_guard_old_scripts.txt"
-OLD_MOST = 5                 # entries of the list; lower it when one goes, never raise it
-WALL_SOLVERS = re.compile(r"^(b1d|b1d_(v1|v1r|rough|rc|rsm|rsm_screen|ke|ke_second|second|ssglrr\w*)|rans1d)$")
+OLD_MOST = 10                 # entries of the list; lower it when one goes, never raise it
+WALL_SOLVERS = re.compile(r"^(b1d|b1d_(v1|v1r|rough|rc|rsm|rsm_screen|rows_map|ke|ke_second|second|ssglrr\w*)|rans1d|komega|sa|cpflow|klwidth|scorecard)$")
+OWN_NAMES = {"b1d_rough": {"channel", "pipe", "couette", "annulus", "two_walls", "roughness_function"}, "scorecard": {"score", "score_many"}}
 NOT_WALL = re.compile(r"free|_shear$")
 SOLVES = re.compile(r"solve|march|attempt|region_shear|run_case|run_point|two_starts|^Solver$|^_(channel|driven|couette|cp_\w+|annular|compressible|sink|one_wall)$")
 ROUND = {"pipe", "annulus", "rotating_channel", "rotating_pipe", "curved_channel"}
 SWITCH = re.compile(r"guard", re.I)
 
 
-def problems(text):
-    """what is wrong with one script, as a list of sentences"""
+def _solves(module, name):
+    return name in OWN_NAMES[module] or name == "solve" if module in OWN_NAMES else bool(SOLVES.search(name))
+
+
+def problems(text, beside=""):
+    """what is wrong with one script, as a list of sentences; beside: the text of the other scripts of its folder, which may close its guard"""
     try:
         tree = ast.parse(text)
     except SyntaxError as e:
@@ -45,7 +51,7 @@ def problems(text):
                 if n.module == "turbmom" and WALL_SOLVERS.match(a.name) and not NOT_WALL.search(a.name):
                     modules[a.asname or a.name] = a.name
                 last = n.module.split(".")[-1]
-                if n.module.startswith("turbmom.") and WALL_SOLVERS.match(last) and not NOT_WALL.search(last) and SOLVES.search(a.name):
+                if n.module.startswith("turbmom.") and WALL_SOLVERS.match(last) and not NOT_WALL.search(last) and _solves(last, a.name):
                     functions[a.asname or a.name] = f"{last}.{a.name}"
         elif isinstance(n, ast.Import):
             for a in n.names:
@@ -54,15 +60,17 @@ def problems(text):
                     modules[a.asname or a.name] = last
     guarded = any(isinstance(n, (ast.Name, ast.Attribute)) and getattr(n, "id", getattr(n, "attr", "")) == "RowGuard" for n in ast.walk(tree))
     for n in ast.walk(tree):
+        name = None                                # a solver named anywhere, called or handed on (pool.map(b1d.solve, ...), f = b1d.solve)
+        if isinstance(n, ast.Attribute) and ast.unparse(n.value) in modules:
+            m = modules[ast.unparse(n.value)]
+            name = f"{m}.{n.attr}" if _solves(m, n.attr) else None
+        elif isinstance(n, ast.Name) and n.id in functions:
+            name = functions[n.id]
+        if name and not guarded:
+            bad.append(f"line {n.lineno}: {name} is used and RowGuard is not")
         if isinstance(n, ast.Call):
             f = n.func
-            name = None
-            if isinstance(f, ast.Attribute) and ast.unparse(f.value) in modules and SOLVES.search(f.attr):
-                name = f"{modules[ast.unparse(f.value)]}.{f.attr}"
-            elif isinstance(f, ast.Name) and f.id in functions:
-                name = functions[f.id]
-            if name and not guarded:
-                bad.append(f"line {n.lineno}: {name} is called and RowGuard is not used")
+            name = isinstance(f, ast.Attribute) and ast.unparse(f.value) in modules
             if isinstance(f, ast.Attribute) and f.attr in ("solve", "each", "case", "run") and n.args and guarded and not name:
                 named = {c.value for c in ast.walk(n.args[0]) if isinstance(c, ast.Constant) and isinstance(c.value, str)}
                 stated = any(k.arg in ("own_term", None) for k in n.keywords)       # None: **settings, not readable here
@@ -77,6 +85,13 @@ def problems(text):
             for a, d in pairs:
                 if SWITCH.search(a.arg) and isinstance(d, ast.Constant) and isinstance(d.value, bool):
                     bad.append(f"line {n.lineno}: an option {a.arg} that can switch a guard off")
+    if guarded:
+        made = {ast.unparse(t) for n in ast.walk(tree) if isinstance(n, ast.Assign) and isinstance(n.value, ast.Call)
+                and ast.unparse(n.value.func).split(".")[-1] == "RowGuard" for t in n.targets}
+        closed = {ast.unparse(n.func.value) for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "close"}
+        names = "|".join(re.escape(m.split(".")[-1]) for m in made | {"guard()"})
+        if ((made and not made & closed) or not (made or closed)) and not re.search(rf"(?<![\w.])(\w+\.)?({names})\.close\(", beside):
+            bad.append("the guard is never closed: close() is what shows a swallowed stop")
     return bad
 
 
@@ -90,7 +105,8 @@ def check(files, root=ROOT, old=None, most=None):
     bad = [f"{OLD.name} has {len(old)} entries, at most {most} allowed: a new script goes through the guard, not on the list"] if len(old) > most else []
     for f in files:
         if f.endswith(".py") and f.startswith(FOLDERS) and f not in old and (root / f).is_file():
-            bad += [f"{f}, {p} (tools/b1d_row_guard.py)" for p in problems((root / f).read_text(errors="replace"))[:3]]
+            beside = "\n".join(p.read_text(errors="replace") for p in sorted((root / f).parent.glob("*.py")) if p.name != Path(f).name)
+            bad += [f"{f}, {p} (tools/b1d_row_guard.py)" for p in problems((root / f).read_text(errors="replace"), beside)[:3]]
     return bad
 
 

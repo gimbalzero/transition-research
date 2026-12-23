@@ -9,11 +9,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import check_screens as C  # noqa: E402
 
-GUARD = "from b1d_row_guard import RowGuard\ng = RowGuard('x')\n"
+GUARD = "from b1d_row_guard import RowGuard\ng = RowGuard('x')\ng.close()\n"
 
 
 @pytest.mark.parametrize("text, says", [
-    ("from turbmom import b1d_v1 as V\nV.solve(dict(flow='channel'), 400)\n", "b1d_v1.solve is called and RowGuard is not used"),
+    ("from turbmom import b1d_v1 as V\nV.solve(dict(flow='channel'), 400)\n", "b1d_v1.solve is used and RowGuard is not"),
     ("from turbmom.b1d_v1 import solve as s\ns({}, 400)\n", "b1d_v1.solve"),
     ("import turbmom.rans1d\nturbmom.rans1d.solve(1, 'pipe', 500)\n", "rans1d.solve"),
     ("from turbmom import b1d_ssglrr as m\nx = m.Solver(1)\n", "b1d_ssglrr.Solver"),
@@ -23,6 +23,12 @@ GUARD = "from b1d_row_guard import RowGuard\ng = RowGuard('x')\n"
     (GUARD + "def run(x, guard=True):\n    pass\n", "can switch a guard off"),
     (GUARD + "run(1, guard=False)\n", "guard=False"),
     ("def broken(:\n", "can't be read"),
+    ("from b1d_row_guard import RowGuard\ng = RowGuard('x')\nf = open('a')\nf.close()\n", "never closed"),
+    ("from turbmom import b1d_rough as R\nR.channel({}, 400)\n", "b1d_rough.channel"),
+    ("from turbmom import b1d_rows_map as M\nM.run_case({}, [], 'sa')\n", "b1d_rows_map.run_case"),
+    ("from turbmom import b1d\npool.map(b1d.solve, cases)\n", "b1d.solve"),
+    ("from turbmom import b1d\nf = b1d.solve\nf(1)\n", "b1d.solve"),
+    ("from turbmom.scorecard import score\nscore('sa')\n", "scorecard.score"),
 ])
 def test_refused(text, says):
     assert any(says in p for p in C.problems(text)), C.problems(text)
@@ -35,9 +41,16 @@ def test_refused(text, says):
     "from turbmom import b1d_v1 as V\nprint(V.length)\n",                            # no solve
     "from turbmom import b1d_free as F\nF.solve(1)\n",                              # free shear: the guard doesn't cover it
     "import numpy as np\nnp.linalg.solve(a, b)\n",
+    "from turbmom import b1d_rough as R\nR.shift(3.0)\n",
+    "import b1d_row_guard as G\ndef f():\n    guard = G.RowGuard('x')\n    guard.close(dropped='y')\n",
 ])
 def test_passes(text):
     assert C.problems(text) == []
+
+
+def test_a_shared_module_may_be_closed_by_the_script_beside_it():
+    text = "from b1d_row_guard import RowGuard\nG_ = RowGuard('x')\n"
+    assert C.problems(text, "from lib import *\nG_.close()\n") == [] and C.problems(text, "f.close()\n")
 
 
 def test_only_screen_folders_and_not_the_old_list(tmp_path):

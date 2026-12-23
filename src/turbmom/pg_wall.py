@@ -14,7 +14,7 @@ from .pg_core import AS_EXPECTED, CANT, DIFFERS, FINITE, MET, MISSED, NA, SHOWN,
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "tools"))
-from b1d_row_guard import NearRow, RowGuard, read_rows  # noqa: E402
+from b1d_row_guard import Incomplete, NearRow, RowGuard, read_rows  # noqa: E402
 
 CF_FLOOR = 0.01      # benchmark_1d_design.md section 4.1: floor for C_f from a simulation, only where no source gives a band
 NARROW = 0.002       # SPEC section 5 warns below this: about the solver's own accuracy, so never counted as a miss here
@@ -365,6 +365,19 @@ def a_priori(cand, fl):
     return float(np.abs(err).max()), float(np.sqrt(np.mean(err**2))), float(at[np.argmax(np.abs(err))]), echo, reads_tau
 
 
+class NoFlow(NoSolution):
+    """the solve ended on a bulk velocity that no flow has: read as unconverged"""
+
+
+def _result(entry, **numbers):
+    """a bulk velocity that no flow has is a failed solve, not a result"""
+    try:
+        entry.result(**numbers)
+    except Incomplete as e:
+        entry.failed(str(e))
+        raise NoFlow("the bulk velocity it came to is no flow's") from None
+
+
 def solve(cand, fl, guard, nodes):
     """C_f error (fraction), U+ largest error, flag 'two roots'; through the row guard."""
     Re_tau = fl["Re_tau"]
@@ -392,7 +405,7 @@ def solve(cand, fl, guard, nodes):
         else:
             Ub = 2 * np.trapezoid(U * (1 - eta), eta) if fl["kind"] == "pipe" else np.trapezoid(U, eta)
             Re_b = (2 if fl["kind"] == "pipe" else 1) * Ub * Re_tau
-            s.result(**({"Re_b": float(Re_b)} if fl["kind"] == "pipe" else {"Re_tau": float(Re_tau), "Re_b": float(Re_b)}))
+            _result(s, **({"Re_b": float(Re_b)} if fl["kind"] == "pipe" else {"Re_tau": float(Re_tau), "Re_b": float(Re_b)}))
             cf, cf_data = 2 / Ub**2, 2 / fl["Ub"] ** 2
     keep = fl["y"] <= Re_tau
     dU = np.interp(fl["y"][keep], y, U) - fl["U"][keep]
@@ -438,7 +451,7 @@ def superpipe_row(cand, guard):
                     y, U, twice = velocity(cand, Re_tau, lambda v: 1 - v / Re_tau, "pipe", nodes)
                     eta = y / Re_tau
                     Ub = 2 * np.trapezoid(U * (1 - eta), eta)
-                    g.result(Re_b=float(2 * Ub * Re_tau))
+                    _result(g, Re_b=float(2 * Ub * Re_tau))
                 got.append(8 / Ub**2 / s["lam"] - 1)
             if abs(got[1] - got[0]) > min(0.002, line / 4) or twice:
                 lost.append(f"Re_D {s['Re_b']:.3g} (not converged or two roots)")
@@ -542,6 +555,8 @@ def calibration(cand, log, with_rows=False, with_superpipe=False):
                 ok = abs(cf) <= line
                 rows.append(Row("CALIBRATION", f"{label}: {what}", MET if ok else MISSED,
                                 detail if ok else detail + f"; beyond the line by {100 * (abs(cf) - line):.2f}%"))
+        except NoFlow:
+            rows.append(Row("CALIBRATION", f"{label}: {what}", CANT, UNCONVERGED))
         except NearRow:
             rows.append(Row("CALIBRATION", f"{label}: {what}", CANT, "the solution came within 2% of a scored row: numbers withheld"))
         except Exception as e:

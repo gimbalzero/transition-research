@@ -4,8 +4,9 @@
     with guard.solve("plane", Re_tau=5186) as s:                # compared at once, before the solve: search points and coarse grids too
         sol = ...                                               # one solve
         s.result(Re_tau=5186, Re_b=ub * 5186)                   # compared again with what came out; s.failed("why") if nothing did
-    guard.close()                                               # totals; raises after a stop (close(dropped="why") says what became of it), and
-                                                                # if a solve was left open or its `with` was forgotten
+    guard.close()                                               # NEVER LEAVE IT OUT.  Totals; raises after a stop (close(dropped="why") says what
+                                                                # became of it), after a comparison that broke off, and for a forgotten `with`
+    guard.check("plane", Re_tau=5186)                           # True or False, for planning; no solve is announced by it
     RowGuard("fit", declared={19: "calibration channel, Re_tau 1000"})      # a twin known in advance: logged each time, not stopped
 
 THREE WAYS TO LEAVE LESS TO YOURSELF
@@ -21,11 +22,14 @@ WHAT THE WORDS MEAN
                    curvature)?  Without one it gives the channel's answer under another name, so the solve is compared as a channel too.  Say
                    own_term=True or False; run(), case() and each() insist.  Unsaid counts as False, but numbers that are missing for the
                    comparison (Re_tau; plane_Re_b, the bulk number of that channel) then only print CAN'T TELL and are counted at close().
+                   s.result(..., profile=(eta, U_plus)) with Re_tau given works plane_Re_b out: eta = y/R from 0 to 1.
                    A pipe law with a real pipe term that is stopped as "plane": say own_term=True, don't leave Re_tau out.
   "forced_channel" a plane channel whose force depends on height; stress(eta) is the total stress over that at the wall, eta = y/h.  See `apart`.
 
 WHAT IT DOESN'T DO.  It prevents accidents, not intent.  A solve that never calls it, or a script that catches NearRow and keeps the number, isn't
 seen while it runs; close() shows the stop.  A solve reported as failed() is never compared with what it came out with; close() counts those.
+A number printed before s.result() is out before it is compared.  Forked workers and threads are counted; workers started by spawn or forkserver
+make a guard of their own and must close it.
 Compressible flow: the density changes the equations themselves, so it is no channel under another name except at small Mach number.
 
 A row is named by its flow and its number, counted from 0 in the "wall" list of reports/turbmom_ops/b1d/frozen_inputs.json.  Only that file is read:
@@ -35,6 +39,7 @@ shared input and passes in silence.  Here a number that is missing stops the run
 import json
 import math
 import os
+import sys
 import tempfile
 import weakref
 from pathlib import Path
@@ -238,18 +243,23 @@ def _number(name, v):
     return v
 
 
-def _remove(path, owner):
-    if os.getpid() == owner and os.path.exists(path):                  # a forked worker's copy leaves the file to its parent
-        os.remove(path)
+def _leave(path, owner, state):
+    """when a guard goes, at the latest as the program ends"""
+    if os.getpid() != owner or not os.path.exists(path):               # a forked worker's copy leaves the file to its parent
+        return
+    if not state["closed"] and os.path.getsize(path):
+        print(f"row guard, {state['screen']}: NEVER CLOSED: stops and forgotten comparisons may have passed unseen.  Call close() at the end.", file=sys.stderr)
+    os.remove(path)
 
 
 class _Book:
     """what happened, one line each in a temporary file, so that forked workers and threads count too"""
 
-    def __init__(self):
+    def __init__(self, screen):
         handle, self.path = tempfile.mkstemp(prefix="row_guard_")
         os.close(handle)
-        weakref.finalize(self, _remove, self.path, os.getpid())
+        self.state = dict(closed=False, screen=screen)
+        weakref.finalize(self, _leave, self.path, os.getpid(), self.state)
 
     def add(self, what):
         with open(self.path, "a") as f:
@@ -286,8 +296,8 @@ def _off(a, b):
 
 class RowGuard:
     def __init__(self, screen, rows=ROWS, declared=None, limit=LIMIT, log=print):
-        self.screen, self.rows, self.limit, self.log, self.book = screen, read_rows(rows), limit * (1 + 1e-9), log, _Book()
-        self.declared = {}
+        self.screen, self.rows, self.limit, self.log, self.book = screen, read_rows(rows), limit * (1 + 1e-9), log, _Book(screen)
+        self.declared, self.told = {}, set()
         names = {i: flow for i, flow, _ in self.rows if i is not None}
         for i, why in dict(declared or {}).items():
             if isinstance(i, (str, bool)) or int(i) != i:
@@ -307,11 +317,25 @@ class RowGuard:
             raise ValueError("stress(eta) goes with forced_channel, and only with it")
         if own_term not in (None, True, False):
             raise ValueError("own_term is True or False: does the law have a term of its own for this flow?")
+        allowed = {*(PROBLEMS[problem] or ()), "Re_tau", "Re_b", "plane_Re_b"}
+        if set(expect or {}) - allowed and problem != CLOSED:
+            raise ValueError(f"expect: unknown numbers {sorted(set(expect) - allowed)}; {problem} has {', '.join(sorted(allowed))}")
         expect = {k: (_number(k, lo), _number(k, hi)) for k, (lo, hi) in (expect or {}).items()}
         for k, (lo, hi) in expect.items():
             if k in inputs or not lo <= hi:
                 raise ValueError(f"expect: {k} is given as an input, or its range is upside down")
         return _Solve(self, problem, inputs, expect, own_term, stress)
+
+    def check(self, problem, **more):
+        """is this far from every row, as far as its numbers tell?  For planning a scan: nothing is announced, counted or stopped"""
+        quiet = object.__new__(RowGuard)
+        quiet.__dict__.update(self.__dict__, book=_Book("check"), log=lambda line: None, told=set())
+        quiet.book.state["closed"] = True
+        try:
+            quiet.solve(problem, **more)
+        except NearRow:
+            return False
+        return True
 
     @staticmethod
     def _insist(problem, own_term):
@@ -375,22 +399,25 @@ class RowGuard:
             raise ValueError(f"{problem}: unknown numbers {sorted(extra)}; it takes {', '.join(known)}")
         if problem in WHOLE and set(known) - set(numbers):
             raise Incomplete(f"{problem}: give {', '.join(known)}")
-        nearest, near, missed = (math.inf, ""), [], {}
+        nearest, near, missed, lacking = (math.inf, ""), [], {}, []
         if problem == "couette_poiseuille" and stage == "after" and "stress_ratio" not in numbers and {"Re_d", "Re_q"} <= set(numbers) and numbers["Re_d"]:
             free = _stress_free(usual(problem, numbers))["Re"]
             for i, flow, sides in self.rows:
                 if i not in self.declared and any(n == "cp_stress_free_wall" and _off(free, t["Re"]) <= self.limit for n, t in sides):
-                    raise Incomplete(f"{problem}: with a stress-free wall this would be {flow} row {i}: give stress_ratio (the smaller wall stress over the larger, signed)")
+                    lacking.append(f"with a stress-free wall this would be {flow} row {i}: give stress_ratio (the smaller wall stress over the larger, signed)")
+        mine_all = faces(problem, numbers)
+        if problem == "couette_poiseuille" and "G" not in numbers and {"Re_d", "Re_q"} <= set(numbers):      # from which wall?  not known: both
+            mine_all = mine_all + faces(problem, {**numbers, "Re_q": numbers["Re_d"] - numbers["Re_q"]})
         for i, flow, sides in self.rows:
             best = math.inf
-            for name, mine in faces(problem, numbers):
+            for name, mine in mine_all:
                 for other, theirs in sides:
                     if other != name:
                         continue
                     missing = [k for k in theirs if k not in mine]
                     if missing:
                         if stage == "after" and not partial:
-                            raise Incomplete(CLOSED if flow == CLOSED else f"{problem}: give {', '.join(missing)} as {name} to compare with {flow} row {i}")
+                            lacking.append(CLOSED if flow == CLOSED else f"give {', '.join(missing)} as {name} to compare with {flow} row {i}")
                         continue
                     best = min(best, max(_off(mine[k], theirs[k]) for k in theirs))
             if best <= self.limit:
@@ -412,11 +439,16 @@ class RowGuard:
             self.book.add("stop")
             self.log(f"row guard, {self.screen}: STOPPED {stage}: {text}")
             raise NearRow(f"{stage} the solve: {text}")
+        if lacking:                                # only now: every other row has been compared
+            raise Incomplete(CLOSED if secret or CLOSED in lacking else f"{problem}: {lacking[0]}" + (f" (and {len(lacking) - 1} more)" if len(lacking) > 1 else ""))
         missed = self._undecided(problem, numbers, expect or {}) if stage == "before" or partial else {}
         if missed:
             rows = "; ".join(flow if flow == CLOSED else f"{flow} row{'s' if len(n) > 1 else ''} {', '.join(map(str, sorted(n)))} ({gone} unknown)"
                              for (flow, gone), n in missed.items())
-            self.log(f"row guard, {self.screen}: {stage} {said}: CAN'T TELL{' YET' if stage == 'before' else ''}: {rows}")
+            if (problem, also, stage, rows) not in self.told:                  # once for a whole search, not at each of its points
+                self.told.add((problem, also, stage, rows))
+                self.log(f"row guard, {self.screen}: {stage} {said}: CAN'T TELL{' YET' if stage == 'before' else ''}: {rows}"
+                         + ("  (said once for these rows)" if stage == "before" else ""))
         elif not near:
             far = "" if secret else f"; nearest {nearest[1]}, {100 * nearest[0]:.1f}% off" if nearest[1] else "; no comparable row"
             given = ", GIVEN " + ", ".join(f"{k} in {lo:.6g} to {hi:.6g}" for k, (lo, hi) in expect.items()) if expect and stage == "before" else ""
@@ -424,10 +456,15 @@ class RowGuard:
         return not missed
 
     def close(self, dropped=None):
-        n = self.book.count
+        """dropped: what became of solves that were stopped, or announced and never run"""
+        n, dropped = self.book.count, str(dropped or "").strip()
+        self.book.state["closed"] = True
         made, entered, done, failed, stops, unsure = (n(x) for x in ("made", "entered", "done", "failed", "stop", "unsure"))
-        if made > entered:
-            raise Incomplete(f"{made - entered} solves were announced without a `with` block: what they gave was never compared")
+        if n("broken"):
+            raise Incomplete(f"{n('broken')} comparisons broke off (a missing or misspelt number): what those solves gave was never compared")
+        if made > entered and not dropped:
+            raise Incomplete(f"{made - entered} solves were announced without a `with` block: what they gave was never compared.  To look ahead only, use check(); "
+                             "if they were never run, close(dropped='...') says so")
         if entered > done:
             raise Incomplete(f"{entered - done} solves without a result")
         twins = ", ".join(f"row {i} {k} times" for i, k in self.book.hits().items()) or "none"
@@ -435,14 +472,14 @@ class RowGuard:
                  + ("; NOTHING was compared by this guard" if not done and not stops else "")
                  + (f"; {unsure} NOT compared as a channel, own_term not said and numbers missing" if unsure else "")
                  + (f"; {stops} STOPPED near a row: {dropped or 'what became of them is not said'}" if stops else ""))
-        if stops and not str(dropped or "").strip():
+        if stops and not dropped:
             raise NearRow(f"{stops} solves were stopped near a row: close(dropped='what became of them'), after making sure that nothing they gave is kept")
 
 
 class _Solve:
     def __init__(self, guard, problem, inputs, expect, own_term, stress):
         self.guard, self.problem, self.expect, self.own_term, self.stress = guard, problem, expect, own_term, stress
-        self.entered = self.done = False
+        self.entered = self.done = self.broken = False
         self.inputs = inputs
         self._sides(inputs, "before")
         guard.book.add("made")
@@ -462,7 +499,10 @@ class _Solve:
             return
         g._compare(p, {k: v for k, v in numbers.items() if k != "plane_Re_b"}, stage, {k: v for k, v in self.expect.items() if k != "plane_Re_b"},
                    also="(as such) " if p in UNAWARE and self.own_term is not True else "")
-        self._doubled(numbers, stage)
+        if p in ("plane", "pipe"):
+            self._plausible(p, numbers, stage)
+        if "plane_Re_b" in numbers:
+            self._plausible("plane", {**numbers, "Re_b": numbers["plane_Re_b"]}, stage, "plane_Re_b")
         if p not in UNAWARE or self.own_term is True:
             return
         why = f".  Compared as a {{}} because own_term is {'not said' if self.own_term is None else 'False'}; if the law has a term of its own for the {p}, say own_term=True"
@@ -472,7 +512,7 @@ class _Solve:
             c = convert(numbers)
             lacks = [k for k in (("Re_b",) if simpler == "pipe" else ("Re_tau", "Re_b")) if k not in c]
             if lacks and stage == "after" and self.own_term is False:
-                raise Incomplete(f"{p}: a law without a term of its own is the {simpler}'s: give Re_tau and plane_Re_b (U_b h/nu of that channel)")
+                raise Incomplete(f"{p}: a law without a term of its own is the {simpler}'s: give Re_tau, and plane_Re_b (U_b h/nu of that channel) or profile=(eta, U_plus)")
             wide = {"Re_b": self.expect["plane_Re_b"]} if "plane_Re_b" in self.expect else {}
             whole &= bool(c) and g._compare(simpler, c, stage, wide, also=f"(the {p} for a law without a term of its own) ", hint=why.format(simpler), partial=True)
             if not c:
@@ -480,15 +520,21 @@ class _Solve:
         if not whole and stage == "after":
             g.book.add("unsure")
 
-    def _doubled(self, numbers, stage):
-        """a bulk number on the wrong length (full height for half, radius for diameter) shows in U_b+: compare what it should have been, too"""
-        scale = {"plane": 1, "pipe": 2}.get(self.problem)
-        if not scale or not {"Re_tau", "Re_b"} <= set(numbers):
+    def _plausible(self, problem, numbers, stage, name="Re_b"):
+        """Is Re_b/Re_tau a bulk velocity at all?  At most laminar flow's (Re_tau/3 in a channel, Re_tau/4 in a pipe: turbulence only slows the bulk at a
+        given wall stress), with 2.5 for laws that push the other way; at least half of laminar flow's or 4, whichever is less (very rough walls).
+        And a bulk number on the wrong length (full height for half, radius for diameter): what it should have been is compared, too."""
+        scale, laminar = {"plane": (1, 3), "pipe": (2, 4)}[problem]
+        if not {"Re_tau", "Re_b"} <= set(numbers):
             return
-        Rt, Rb = _number("Re_tau", numbers["Re_tau"]), _number("Re_b", numbers["Re_b"])
-        if Rt < 100:
+        Rt, Rb = _number("Re_tau", numbers["Re_tau"]), _number(name, numbers["Re_b"])
+        U = Rb / scale / Rt if Rt > 0 else math.nan
+        if not min(0.5 * Rt / laminar, 4.0) <= U <= 2.5 * Rt / laminar:
+            raise Incomplete(f"{problem}: {name} {Rb:.6g} at Re_tau {Rt:.6g} is a bulk velocity of {U:.3g} friction velocities, which no such flow has: "
+                             f"{name} is U_b times {'the half height' if problem == 'plane' else 'the diameter'} over nu")
+        if Rt < 100 or name != "Re_b":
             return
-        ratio = Rb / scale / Rt / (math.log(Rt) / 0.41 + 5 - (1 if self.problem == "plane" else 1.5) / 0.41)         # against the log law's U_b+
+        ratio = U / (math.log(Rt) / 0.41 + 5 - (1 if problem == "plane" else 1.5) / 0.41)         # against the log law's U_b+
         for f in (2.0, 0.5):
             if abs(ratio / f - 1) < 0.3:
                 self.guard.log(f"row guard, {self.guard.screen}: {stage} {self.problem}: Re_b/Re_tau is about {f:g} times what a turbulent flow has: is Re_b on "
@@ -502,18 +548,33 @@ class _Solve:
         self.guard.book.add("entered")
         return self
 
-    def result(self, **numbers):
+    @staticmethod
+    def _bulk_of(profile, Re_tau):
+        """U_b h/nu of the plane channel with this velocity profile"""
+        eta, U = ([_number("profile", v) for v in column] for column in profile)
+        if Re_tau is None or len(eta) != len(U) or len(eta) < 10 or abs(eta[0]) > 0.02 or abs(eta[-1] - 1) > 0.02 or any(b <= a for a, b in zip(eta, eta[1:])):
+            raise Incomplete("profile=(eta, U_plus): eta = y/R rising from 0 at the wall to 1, U_plus beside it, and Re_tau given")
+        return float(_number("Re_tau", Re_tau)) * sum(0.5 * (U[i] + U[i + 1]) * (eta[i + 1] - eta[i]) for i in range(len(eta) - 1))
+
+    def result(self, profile=None, **numbers):
         """Inputs and outcomes together; an input that is given again with another value counts as the outcome."""
         self._ready()
         g = self.guard
+        self.broken = True                         # until every row has been compared
+        if profile is not None:
+            numbers["plane_Re_b"] = self._bulk_of(profile, numbers.get("Re_tau", self.inputs.get("Re_tau")))
         numbers = {k: _number(f"{self.problem}: {k}", v) for k, v in numbers.items()} if self.problem != CLOSED else numbers
-        self._end()
         for k, v in numbers.items():
             if k in self.expect and not self.expect[k][0] <= v <= self.expect[k][1]:
                 g.log(f"row guard, {g.screen}: {self.problem}: {k} came out as {v:.6g}, OUTSIDE the stated range {self.expect[k][0]:.6g} to {self.expect[k][1]:.6g}")
             if self.problem != CLOSED and k in self.inputs and _off(float(self.inputs[k]), v) > g.limit:
                 g.log(f"row guard, {g.screen}: {self.problem}: {k} was given as {self.inputs[k]:.6g} before the solve and came out as {v:.6g}: use expect=, not a guess")
-        self._sides({**self.inputs, **numbers}, "after")
+        try:
+            self._sides({**self.inputs, **numbers}, "after")
+        except NearRow:
+            self._end()
+            raise
+        self._end()
 
     def failed(self, why):
         self._ready()
@@ -528,11 +589,16 @@ class _Solve:
             raise Incomplete("one solve, one result: open the guard again for the next")
 
     def _end(self):
-        self.done = True
+        self.done, self.broken = True, False
         self.guard.book.add("done")
 
     def __exit__(self, kind, exc, tb):
         if self.done:
+            return False
+        if self.broken:                            # result() was called and couldn't compare
+            self._end()
+            self.guard.book.add("broken")
+            self.guard.log(f"row guard, {self.guard.screen}: {self.problem}: THE COMPARISON BROKE OFF; close() will say so")
             return False
         if kind is None:
             raise Incomplete(f"{self.problem}: the solve ended without result() or failed()")

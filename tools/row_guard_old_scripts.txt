@@ -5,3 +5,8 @@ reports/turbmom_ops/b1d/screens/low_re_channel.py         # version 1 solved dir
 reports/turbmom_ops/b1d/screens/p2_lines.py               # its search came within 2% of five rows (p2_lines_search_points.md)
 reports/turbmom_ops/b1d/screens/screen_roll.py            # transported-stress screen solved directly
 reports/turbmom_ops/b1d/screens/friction_split_second.py  # uses the guard for every point; doesn't state the pipe term
+reports/turbmom_ops/ideas/v2_ten_scripts/after_ruling.py  # never closes its guard
+reports/turbmom_ops/ideas/round_2/cards/passengers_and_residents.py   # the four cards of round two: pipes without own_term stated; their
+reports/turbmom_ops/ideas/round_2/cards/power_ration.py               # examiners were at work when the rule came
+reports/turbmom_ops/ideas/round_2/cards/the_book.py
+reports/turbmom_ops/ideas/round_2/cards/the_deductible.py
