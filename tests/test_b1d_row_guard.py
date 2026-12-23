@@ -165,3 +165,134 @@ def test_same_cases_as_the_solvers_row_map():
         assert got["Re_d"] == pytest.approx(speed * gap / su.nu)
         if "G" in got:
             assert got["G"] == pytest.approx(su.G * gap / speed**2)
+
+
+def test_a_single_cylinder_has_no_row_but_its_flat_limit_is_a_channel(path, lines):
+    """no scored row is a cylinder with a stress-free outer edge; with a radius far above the layer it is an open channel"""
+    assert G.faces("cylinder", dict(a_plus=20.0, delta_over_a=11.0)) == [("cylinder", dict(a_plus=20.0, delta_over_a=11.0))]
+    assert G.faces("cylinder", dict(a_plus=1e5, delta_over_a=0.01))[1] == ("plane", dict(Re_tau=1000.0))
+    g = G.RowGuard("cylinder", rows=path, log=lines.append)
+    with g.solve("cylinder", a_plus=20.0, delta_over_a=11.0) as s:
+        s.result(Re_tau=220.0)
+    assert "no comparable row" in lines[-1]
+
+
+# ---------------------------------------------------------------- what slipped by on 2026-12-23
+
+def test_an_unknown_outcome_reads_cannot_tell_yet_and_never_clear(path, lines):
+    """annulus with the pressure gradient given and the bulk velocity found"""
+    g = guard(path, lines)
+    with pytest.raises(G.NearRow, match="annulus_axial row 4"):
+        with g.solve("annulus", geometry_term=True, alpha=0.985, Re_tau=150.0) as s:
+            assert "CAN'T TELL YET" in lines[-1] and "annulus_axial row 4 (R_b unknown)" in lines[-1] and "clear" not in lines[-1]
+            s.result(R_b=6050.0, Re_b=3025.0)
+    with g.solve("annulus", geometry_term=True, alpha=0.5, Re_tau=150.0) as s:                 # another radius ratio: decided at once
+        assert "clear" in lines[-1]
+        s.result(R_b=6000.0, Re_b=3000.0)
+
+
+def test_a_range_settles_it_and_an_outcome_outside_is_reported(path, lines):
+    g = guard(path, lines)
+    with g.solve("plane", Re_tau=500, expect=dict(Re_b=(9100, 9900))) as s:
+        assert "CAN'T TELL YET: open_channel row 1 (Re_b unknown)" in lines[-1]
+        s.result(Re_b=9500)
+    with g.solve("plane", Re_tau=500, expect=dict(Re_b=(9400, 9900))) as s:
+        assert "clear" in lines[-1]
+        s.result(Re_b=9300)
+    assert any("OUTSIDE the stated range" in ln for ln in lines)
+    with pytest.raises(ValueError, match="range"):
+        g.solve("plane", Re_tau=500, expect=dict(Re_b=(2, 1)))
+
+
+def test_a_guess_given_as_an_input_is_pointed_out(path, lines):
+    with guard(path, lines).solve("plane", Re_tau=500, Re_b=8000) as s:
+        s.result(Re_b=9500)
+    assert any("use expect=, not a guess" in ln for ln in lines)
+
+
+def test_every_point_of_a_root_finder_is_compared(path, lines):
+    """the end of a bracket lies on a row; start and answer don't"""
+    from scipy.optimize import brentq
+    computed = []
+
+    def f(Re_tau):
+        computed.append(Re_tau)
+        return Re_tau - 620.0, dict(Re_b=18 * Re_tau)
+    with pytest.raises(G.NearRow, match="channel row 0"):
+        brentq(guard(path, lines).each("plane", f, "Re_tau"), 560, 705)
+    assert 705 not in computed                                        # stopped before it was computed
+    assert brentq(guard(path, lines).each("plane", f, "Re_tau"), 560, 660) == pytest.approx(620)
+
+
+def test_a_law_without_a_pipe_term_is_the_channel_under_another_name(path, lines):
+    g = guard(path, lines)
+    with pytest.raises(G.NearRow, match="channel row 0"):
+        with g.solve("pipe", Re_b=22000, Re_tau=700):
+            raise AssertionError("the solve was reached")
+    with pytest.raises(G.NearRow, match="open_channel row 1"):
+        with g.solve("pipe", Re_b=22000, Re_tau=500) as s:
+            s.result(plane_Re_b=9000)
+    with g.solve("pipe", geometry_term=True, Re_b=22000, Re_tau=700) as s:
+        s.result()
+    with g.solve("pipe", Re_b=22000) as s:                            # nothing said, number missing: a line, no stop
+        s.result()
+    assert "NOT compared as a channel" in lines[-1]
+    with pytest.raises(G.Incomplete, match="plane_Re_b"):
+        with g.solve("pipe", geometry_term=False, Re_b=22000) as s:
+            s.result()
+
+
+def test_the_wide_limit_of_the_annulus_is_a_pipe(path, lines):
+    with pytest.raises(G.NearRow, match="pipe row 2"):
+        with guard(path, lines).solve("annulus", geometry_term=True, alpha=0.01, R_b=15000):
+            pass
+
+
+def test_numbers_come_from_the_case_and_every_row_is_reached_that_way(path, lines):
+    sys.path.insert(0, str(ROOT / "src"))
+    from turbmom import b1d_rows_map as M
+    rows = {i: sides[0] for i, _, sides in G.read_rows() if i is not None}
+    frozen = json.loads(G.ROWS.read_text())["wall"]
+    for i, (problem, numbers) in rows.items():
+        if frozen[i]["flow"] == "rough_wall_transitional":
+            continue                                                  # its case is built from the row's parameters, not from its inputs
+        case = M.case_inputs(dict(case_inputs=frozen[i]["inputs"], flow=frozen[i]["flow"], quantity_group=""))
+        name, convert = G.CASES[case["flow"]]
+        assert name == problem and convert(case) == pytest.approx(numbers), (i, case)
+    g = guard(path, lines)
+    solved = []
+    with pytest.raises(G.NearRow, match="channel row 0"):
+        g.run(solved.append, dict(flow="channel", Re_tau=701.0), lambda got: {})
+    assert not solved
+    assert g.run(lambda case: 18.0, dict(flow="channel", Re_tau=600.0), lambda Ub: dict(Re_b=600 * Ub)) == 18.0
+    with pytest.raises(ValueError, match="unknown here"):
+        g.case(dict(flow="injection", Re_m=1.0))
+
+
+def test_forced_channel(path, lines):
+    """another flow from 4% on, on the average of |d|/t; below, a plain channel too, at any Re_tau"""
+    g = guard(path, lines)
+    force = lambda a: lambda eta: (1 - eta) * (1 + a * eta)             # smooth, one sign over the height
+    for Re_tau in (150.0, 550.0, 5000.0):
+        assert G.apart(force(0.0), Re_tau) == 0
+        assert G.apart(force(0.3), Re_tau) == pytest.approx(G.apart(force(-0.3), Re_tau), rel=1e-9) == pytest.approx(3 * G.apart(force(0.1), Re_tau), rel=1e-9)
+        assert G.apart(force(0.3), Re_tau, 1000) == pytest.approx(G.apart(force(0.3), Re_tau), rel=5e-3)      # converged far beyond what a limit of 4% needs
+    two_signs = lambda eta: (1 - eta) * (1 + 0.5 * eta * (0.6 - eta))
+    assert G.apart(two_signs, 550.0) > 0.01
+    ends = G.apart(lambda eta: 1 - eta + 0.2 * eta, 550.0)              # stress left at the centre, where the plain one vanishes
+    assert 0.01 < ends < 0.1
+    big, small = force(1.0), force(0.05)
+    with g.solve("forced_channel", Re_tau=700.0, stress=big) as s:
+        assert "another flow" in lines[-1]
+        s.result(Re_b=12000.0)
+    with pytest.raises(G.NearRow, match="channel row 0"):
+        with g.solve("forced_channel", Re_tau=700.0, stress=small):
+            pass
+    with g.solve("forced_channel", Re_tau=550.0, stress=small) as s:
+        assert "CAN'T TELL YET" in lines[-1]
+        s.result(Re_b=9900.0)
+    with pytest.raises(ValueError, match="stress"):
+        g.solve("forced_channel", Re_tau=550.0)
+    with pytest.raises(ValueError, match="stress\\(0\\)"):
+        with g.solve("forced_channel", Re_tau=550.0, stress=lambda eta: 2 - eta):
+            pass
