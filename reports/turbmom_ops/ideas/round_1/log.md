@@ -87,3 +87,6 @@ With this, all first cards but one (negative twin) are in.
 **Batch for Ravi's second version (Vera, librarian/09).** For the judge and the examiner: the coefficient in the card has the argument and the shape of the one in Result 65, times 0.78; a solved relative is D15. The start built from a body's drag wasn't found before. *A possible test no grower knows of:* Vera names, from memory and unverified, a published comparison of a sphere's wake with a porous disk's of equal drag
 (Bevilaqua & Lykoudis 1978, registered here by title only). It bears on the card's surprising prediction. Nobody looks at its results before the line is written; Ravi isn't told.
 
+**Tessa, negative twin, first version:** 15 forms (4 kept); 37 homogeneous-shear simulations of their own without rotation, one repeated with a second code; 12 channel solves. *Slips, self-reported:* two debugging repeats at Re_tau 1100 went past the guard, which had just cleared that number; one guarded solve was stopped afterwards near an open-channel row, not used. The scripts are gone with the scratch directory.
+With this all eight first cards are in. **For the next round:** a grower who runs a simulation of their own keeps the code (a branch of their own), so that an examiner can repeat it.
+
