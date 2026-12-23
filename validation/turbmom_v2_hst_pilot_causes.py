@@ -47,3 +47,11 @@ from scipy.optimize import brentq
 r = lambda T: np.sqrt((T / 2 * (1 - np.exp(-600 / T))) / 300 - (T / 300 * (1 - np.exp(-300 / T)))**2) / (T / 300 * (1 - np.exp(-300 / T))) - 1.03e-4 / eps
 T = brentq(r, 3, 200)
 print(f"   T = {T:.0f} shear times; dissipation at S t 100 {eps/(T/300*(1-np.exp(-300/T))):.1e}, {100*eps/(T/300*(1-np.exp(-300/T)))/e0:.0f}% of the start's")
+print("11. R = 0 pilot: section 5's length, (time per independent sample, at least 20) x (1.25 x fluctuation / target)^2; in brackets the same with the measured time, for information")
+need = {}
+for name, sd, t, target in (("b11", .0625, 3.8, .006), ("b22", .0426, 3.6, .005), ("b12", .0334, 2.0, .003), ("rapid 11-22", .254, .8, .007), ("rapid 33", .0334, 3.4, .005), ("rapid 12", .161, 1.1, .005)):
+    need[name] = 20 * (1.25 * sd / target)**2
+    print(f"   {name:12s} {need[name]:7.0f}  ({need[name]*t/20:5.0f})")
+print(f"   largest {max(need.values()):.0f}; cap 4000")
+st, s = 101.6, 3300 / (40607 - 26910)
+print(f"   cost on 4 cores: {st:.0f} steps per shear time x {s:.2f} s (segment 5) = {st*s:.0f}; limit 58 at 3000 shear times, 44 at 4000. Plan's campaign: {15000*st*s/86400:.1f} machine-days at 3000, {19500*st*s/86400:.1f} at 4000")

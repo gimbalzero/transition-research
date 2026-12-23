@@ -1,6 +1,6 @@
-# Pilots of the stationary-shear simulation: R = -1 is not stationary
+# Pilots of the stationary-shear simulation: R = -1 is not stationary, R = 0 misses two lines of the plan
 
-**Status:** 2026-12-23. PROVISIONAL, one run. [Judge](../judge/v2_hst_pilot_rm1.md): upheld with limits; text corrected accordingly. [Plan](v2_hst_plan.md); printout: [hst_pilot_rm1.txt](screens/hst_pilot_rm1.txt); arithmetic from printed lines: `validation/turbmom_v2_hst_pilot_causes.py` / `.log`. **The record and its checkpoints stay sealed.** The R = 0 pilot is still running.
+**Status:** 2026-12-23. PROVISIONAL, one run. [Judge](../judge/v2_hst_pilot_rm1.md): upheld with limits; text corrected accordingly. [Plan](v2_hst_plan.md); printout: [hst_pilot_rm1.txt](screens/hst_pilot_rm1.txt); arithmetic from printed lines: `validation/turbmom_v2_hst_pilot_causes.py` / `.log`. **The record and its checkpoints stay sealed.** The R = 0 pilot ended at 15:13 UTC: section 6.
 
 ## 1. Finding
 - **Line 11 fails:** drift test in ln k, p = 0.0024 (limit 0.01). By the plan there is no production at R = -1, no second start, no extension.
@@ -39,3 +39,20 @@ See the [paper study](v2_hst_second_rate.md): its costs replace the rough ones f
 
 ## 5. Not checked
 The sealed record; whether a mean decay or a sudden loss; the lifetime's scatter; Brethouwer's comparison; the rest of the cited paper.
+
+## 6. The R = 0 pilot (information only; no production is planned)
+Printout: [hst_pilot_r0.txt](screens/hst_pilot_r0.txt); arithmetic in the same log, part 11. Sealed files not opened.
+
+| Line of the plan | Measured | |
+|---|---|---|
+| 11 drift in ln k | p = 0.30 | pass |
+| 10 k_max η at least 1.5 | 1.72 | met |
+| 10 uniform mode at most 20% of k / of -uv | 8% / **22.7%** | **not met** |
+| 8 length at most 4000 shear times | **about 41 000** by section 5's rule | **not met** |
+| 9 cost at most 10 machine-days | about 4.2 at 3000, 5.5 at 4000 | met |
+| remeshing loss at most 0.002 S k; budgets | 4e-6; 8e-16 | met |
+
+- **So R = 0 production would have been barred too, by its own lines.** They are not changed.
+- *Why line 8 fails:* the rapid parts 11-22 and 12 fluctuate by 0.25 and 0.16 S k. I had assumed 0.03 from memory, five to eight times too little. The rule counts one independent sample per 20 shear times at best. These two decorrelate within about one, and with that time the length would be about 1800. *Information only:* the floor of 20 was my own caution, and lowering it after seeing this would be a change made to pass. A later plan could set it from this pilot, openly.
+- *Assumed and measured fluctuations otherwise:* b_11 0.05 and 0.063, b_22 0.03 and 0.043, b_12 0.02 and 0.033.
+- The mode carries more of -uv than of k. That is its nature at R = 0, where one component drives the other. It is one more reason to doubt this box for such a reading.
