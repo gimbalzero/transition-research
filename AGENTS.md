@@ -99,6 +99,10 @@ These keep the results believable. They bind every session, and speed is never a
   may start a helper (layer 2) on the current Opus where it finds the problem hard enough, and records the reason with the task; layers 3
   and 4 always run on the current Sonnet. Older versions are not used. Any other use of Opus is the coordinator's decision, with its reason. The
   coordinator starts as many sessions as the work needs (owner, 2026-12-22) and archives those that are done.
+- **Team leads** (owner, 2026-12-23) stand between the coordinator and the rest, in layer 2, on the coordinator's model and at its effort level (medium). A lead runs one
+  area: briefs its people, answers their questions, checks and merges their work into its own branch, and may call a fresh judge on their work, never on its own idea, with a
+  neutral brief and the report stored verbatim. It reports in half a page: what changed, what failed, what it decided, what it needs. The coordinator keeps the goal, the
+  benchmark, freezes, scored runs, sealed files, the final check, `main`, and disputes. Who leads what: [roster.md](reports/turbmom_ops/roster.md). Where things stand, on one page: [map.md](reports/turbmom_ops/map.md).
 - **Every session has its own machine** (owner, 2026-12-22): its own cores (4), memory and disk. Sessions do not slow each other down, so
   independent jobs go to separate sessions, one job and one branch each, and start at once. Only what runs inside one session, its subagents
   included, shares that machine: plan cores there. Sessions share no files; they exchange work through pushed branches.
@@ -108,7 +112,7 @@ These keep the results believable. They bind every session, and speed is never a
     (`<parent's branch>-<job>`, set as `outcome_branch`).
   - Results go up one layer at a time: the parent checks and merges them into its own branch, answers for them, tells the coordinator
     which sessions it started, and archives them when done.
-  - The limits of a task (closed files, frozen files, no scores) pass down unchanged. Only the coordinator calls the judge and referee.
+  - The limits of a task (closed files, frozen files, no scores) pass down unchanged. Only the coordinator and the leads call a judge; only the coordinator calls the referee.
 - **Sessions and subagents are colleagues, with a name, a field and a character** (owner, 2026-12-23). Each is introduced as a researcher: a human first
   name and its task ("Helen: rotation in the pipe"), what it is an expert in, how it likes to think, what it puts first. Whoever starts it writes
   that introduction from [roster.md](reports/turbmom_ops/roster.md), adds the new colleague there, and briefs it as one: why the work matters, what is known, what is open,
