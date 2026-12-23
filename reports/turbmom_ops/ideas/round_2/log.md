@@ -74,3 +74,8 @@ They also bear on round one's round-trip test, whose forced channel had no open 
 *A slip of Clara's and a possible one of mine.* A message to me on the breach (17:16 UTC) said in passing what kind of quantity the signed lines use. Two minutes later I wrote the second round's common question 5, which asks all growers for that quantity on the free flows. I didn't quote or mention the message, and the packet and all six first cards had it before (the packet asks for it; each first card compares it for the pipes),
 but I can't show that the message had no part in the wording. For the split this quantity counts as looked at on every free flow for all six.
 
+**Lists in:** the deductible (6aaaef0), lent from above (597cb73), power ration (6aefd5c). *New in them:* the deductible's edge-stress stand-in was run as a pipe without a pipe term too; both laws handed in by lent from above, and every form of the power ration, have no acting pipe term; the power ration looked at a channel-1000 energy budget as data; lent from above compared plane Couette at 93 and 150.
+Out: passengers and residents, the book.
+**Brief for the examiners** read and changed by the coordinator, final (`examiner_brief.md`). *Starter:* after `declare_for_examiners()` the four simulated pipes are open for every law as declared calibration flows, at their Re_tau or bulk Reynolds number, and nothing else is (tested: 182, 186, 495, Re_b 17000 and the channel at 181 and 550 still refused).
+Two examiners, all eight cards each; layout and shuffling by a fresh colleague; the lists and the split are applied after the numbers are in and before the key is opened.
+

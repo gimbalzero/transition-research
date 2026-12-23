@@ -23,7 +23,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from b1d_row_guard import RowGuard  # noqa: E402
 
 DATA_ONLY = {"channel": ((176, 190), (530, 562), (910, 1025), (1940, 2060), (4050, 4310)), "pipe": ((485, 505),)}
+EXAMINED = {181: 5300, 361: 11700, 550: 19000, 1000: 37700}     # the simulated pipes: nominal Re_tau -> bulk Reynolds number 2 U_b R/nu
 COUNT = {}
+_declared = False
 _guard = RowGuard("idea round 2", log=lambda s: "STOPPED" in s and print(s))
 
 
@@ -33,6 +35,29 @@ def _profile(flow, Re, shear, n):
     U = np.concatenate([[0], np.cumsum(np.diff(y) * (S[1:] + S[:-1]) / 2)])
     Ub = np.trapezoid(U, y) / Re if flow == "channel" else np.trapezoid(2 * U * (Re - y), y) / Re**2
     return y, S, U, float(Ub)
+
+
+def declare_for_examiners():
+    """Examiners only (coordinator, 2026-12-23): the four pipes in EXAMINED are declared as calibration flows for every law on every card, channel twins included.
+    It opens these four numbers and nothing else, and says so; nothing about the twin is printed."""
+    global _declared
+    _declared = True
+    print("starter: DECLARED as calibration flows for every law, channel twins included: pipe at Re_tau", ", ".join(map(str, EXAMINED)), "or at Re_b", ", ".join(map(str, EXAMINED.values())))
+
+
+def pipe_at_bulk(Re_b, shear, n=4000, tol=1e-6):
+    """after declare_for_examiners(): one of the four pipes at its bulk Reynolds number; returns y, S, U, bulk velocity, Re_tau"""
+    if not _declared or Re_b not in EXAMINED.values():
+        raise ValueError(f"pipe at Re_b {Re_b}: only {list(EXAMINED.values())}, and only after declare_for_examiners()")
+    Re = float(next(k for k, v in EXAMINED.items() if v == Re_b))
+    for step in range(60):
+        y, S, U, Ub = _profile("pipe", Re, shear, n)
+        COUNT["pipe at Re_b (search points too)", Re_b] = COUNT.get(("pipe at Re_b (search points too)", Re_b), 0) + 1
+        off = 2 * Re * Ub / Re_b
+        if abs(off - 1) < tol:
+            return y, S, U, Ub, Re
+        Re /= off**0.9
+    raise RuntimeError(f"pipe at Re_b {Re_b}: no bulk velocity found")
 
 
 def _same_as_channel(Re, Ub=None):
@@ -46,7 +71,8 @@ def solve(flow, Re, shear, n=4000, pipe_term=""):
     """mean profile in wall units from S+ = shear(y+, tau+, h+), h+ = Re = half height or radius; returns y, S, U, bulk velocity"""
     if any(a <= Re <= b for a, b in DATA_ONLY[flow]):
         raise ValueError(f"{flow} at Re_tau {Re}: data only, no formula is evaluated here")
-    twin = flow == "pipe" and not pipe_term.strip()
+    known = _declared and flow == "pipe" and Re in EXAMINED
+    twin = flow == "pipe" and not pipe_term.strip() and not known
     if twin:
         with _guard.solve("plane", **_same_as_channel(Re)) as g:
             y, S, U, Ub = _profile("channel", Re, shear, n)
