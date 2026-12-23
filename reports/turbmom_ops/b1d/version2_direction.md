@@ -171,6 +171,13 @@ a prediction by family, written before the fit, for the rows outside the list; t
 **SPEC section 9, Entry,** asks for one broken assumption, a derivation and a prediction. Two assumptions fall together here (ledger 144); a dated SPEC change, "assumptions shown to stand or fall together count as one", goes to the judge with the plan page.
 **Work started:** the plan page only (`claude/v2-stress-plan`). No fit and no solve before the gate.
 
+### Outcome, 14:45 UTC: stopped before any fit
+The plan's author advised stopping, the [judge](../judge/v2_stress_plan.md) upheld it. No refit is admissible now, with or without the fast runs, and not both side by side either (the register keeps a best count, so the better one would win by default: choosing on the test). Published pressure constants with refitted wall constants would be honest under that name, but not our version, and would show nothing.
+*My error:* the decision didn't say whether the fast runs were in the fit or only in the table. That was the point on which it turned.
+
+**What follows (coordinator).** By research rule 6 the assumption that broke must be named, and it hasn't been: the misfit's cause is open (ledger 140). The next step is therefore a **discriminating test**: which explanation of the fast-shear misfit is right (memory of the eddies' structure, terms beyond linear, Reynolds number, start conditions, errors chosen too small), decided by data or a simulation without rotation. It is designed first, judged, then run.
+Two things reopen a refit, in the judge's words: "a judged derivation that names the assumption and fixes the range of use from equations", or "a new source".
+
 <details><summary>Withdrawn first text (14:05 UTC)</summary>
 
 **What the scout found** ([report](../ideas/scout_2026-12-23.md)): no strong new physical foundation; first in the ranking, a published one-equation form (Spalart-Allmaras) with its constants fitted once on our calibration list; odds 55% that it raises the best count. Rolls and a spectral length: about 8% each.
