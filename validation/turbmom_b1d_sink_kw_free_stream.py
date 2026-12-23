@@ -2,7 +2,8 @@
 
 The part is solved as scored run 1 solved it (b1d_rows_map.run_case with the frozen solver, from the record's inputs).
 Each line says whether the record rests on the solve (kept, a check) or the outer-edge iteration passed it by.
-For every solve on the grids of the accepted pair (200 and 400 intervals), and for every finer solve above part B's
+Also the interior nodes where phi = omega^(-1/2) (the solved variable, clipped at 1e-60 in the equations) or k is not
+positive.  For every solve on the grids of the accepted pair (200 and 400 intervals), and for every finer solve above part B's
 criterion: the scaled residual of turbmom_b1d_residual_common (rel, glob) and where it sits, the eddy viscosity there
 and its largest value, the reader's newton_correction, and what one full correction (part D's, and the reader's) does to
 Re_theta and H, in units of their step-2 limits.  Then the margins of the tests behind the record's status.
@@ -41,7 +42,9 @@ def measured(su, model, n, mult=1.0, tol=1e-8, guess=None):
     res = local_residual(sol)
     name, rel, _, node, d, _ = worst(res)
     rel = max(rel, res["constraint"])
-    row.update(rel=rel, name=name, node=node, glob=res[name][4])
+    phi, k_in = sol.F["p"][1:-1], sol.F["k"][1:-1]          # interior nodes; p is phi = omega^(-1/2) on a smooth wall
+    row.update(rel=rel, name=name, node=node, glob=res[name][4], bad_phi=int(np.sum(phi <= 0)), phi_min=phi.min(),
+               bad_k=int(np.sum(k_in <= 0)), rel_phi=res["p"][0])
     if n > PAIR[1] and rel <= B.CRITERION:
         return sol
     rho, mu, mut = sol.fields()
@@ -86,12 +89,19 @@ def main():
               f"rel {s['rel']:7.1e} glob {s['glob']:7.1e} in {s['name']} node {s['node']:5d} y+ {s['yplus']:8.2e}  "
               f"nut/nu here {s['nut_here']:8.2e} max {s['nut_max']:9.4f} at y+ {s['top_yplus']:8.2e} edge {s['nut_edge']:8.2e}  "
               f"k/kmax here {s['k_here']:7.1e} edge {s['k_edge']:7.1e}  newton {s['corr']:7.1e}  "
-              f"shift {s['shift']:7.1e} (reader's correction {s['shift_theirs']:7.1e})")
+              f"shift {s['shift']:7.1e} (reader's correction {s['shift_theirs']:7.1e})  "
+              f"interior nodes phi<=0 {s['bad_phi']} k<=0 {s['bad_k']} phi min {s['phi_min']:+.1e}  rel of the phi equation {s['rel_phi']:7.1e}")
 
     above = [s for s in SOLVES if s["converged"] and s["rel"] > B.CRITERION]
     for n in sorted({s["n"] for s in SOLVES}):
         some = [s for s in above if s["n"] == n]
         print(f"above the criterion on {n:5d} intervals: {len(some):2d} of {sum(s['n'] == n for s in SOLVES):2d}")
+
+    print("solves a record rests on, with phi <= 0 or k <= 0 at an interior node, of those solves:")
+    for n in sorted({s["n"] for s in SOLVES}):
+        some = [s for s in SOLVES if s["n"] == n and s["converged"] and id(s["sol"]) in KEPT]
+        print(f"  {n:5d} intervals: {sum(s['bad_phi'] > 0 or s['bad_k'] > 0 for s in some):2d} of {len(some):2d}  "
+              + " ".join(f"start{s['start']}:{s['bad_phi']}({s['phi_min']:+.1e})" for s in some if s["bad_phi"]))
 
     lim = rows_map.limits(group)
     print("margins, each in units of its step-2 limit (a test is met at <= 1; tighter tolerance at < 0.1)")
