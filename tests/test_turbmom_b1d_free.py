@@ -12,6 +12,11 @@ G = 0.003
 TRY = dict(tol=1e-10, cfl=1.0, maxit=600)
 
 
+def layer_class():
+    """the class that solves S-A: importing b1d_ke_free puts a function in the place of free.Layer."""
+    return type(free.Layer("plane_jet", "sa", 1.0, 100))
+
+
 @pytest.fixture(autouse=True)
 def off_row(monkeypatch):
     """no test solves a scored row with an unmodified model: S-A's production constant is changed."""
@@ -44,15 +49,16 @@ def test_a_failed_grid_does_not_end_the_refinement(monkeypatch):
     """SPEC section 4 step 2: the iteration is made to fail on 800 intervals; the sequence goes on, the pair is the
     next two grids, and the record keeps the failed one."""
     run = free.FreeRun("plane_jet", "sa", 1.0, lambda s: 1e-3 * abs(s)).run()
-    real = free.Layer.newton
+    layer = layer_class()
+    real = layer.newton
 
     def newton(self, U, g, edge, **kw):
         if self.n - 1 == 800 and not kw.get("freeze"):
             return False, 0
         return real(self, U, g, edge, **kw)
 
-    monkeypatch.setattr(free.Layer, "newton", newton)
-    monkeypatch.setattr(free.Layer, "march", lambda self, *a, **k: False)
+    monkeypatch.setattr(layer, "newton", newton)
+    monkeypatch.setattr(layer, "march", lambda self, *a, **k: False)
     run.refine()
     grids = [(r["grid"], r["status"]) for r in run.record if r["stage"] == "grid"]
     assert grids[:3] == [(800, "failed"), (1600, "converged"), (3200, "converged")]
@@ -62,15 +68,16 @@ def test_a_failed_grid_does_not_end_the_refinement(monkeypatch):
 
 def test_finer_grids_go_to_3200_and_label_a_failure_without_changing_the_status(monkeypatch):
     run = free.FreeRun("plane_jet", "sa", 1.0, lambda s: 1e-3 * abs(s)).run()
-    real = free.Layer.newton
+    layer = layer_class()
+    real = layer.newton
 
     def newton(self, U, g, edge, **kw):
         if self.n - 1 == 3200 and not kw.get("freeze"):
             return False, 0
         return real(self, U, g, edge, **kw)
 
-    monkeypatch.setattr(free.Layer, "newton", newton)
-    monkeypatch.setattr(free.Layer, "march", lambda self, *a, **k: False)
+    monkeypatch.setattr(layer, "newton", newton)
+    monkeypatch.setattr(layer, "march", lambda self, *a, **k: False)
     run.refine()
     f = run.finer_grids
     assert run.status == "turbulent" and f["grids"][-1] >= free.FINE_N
