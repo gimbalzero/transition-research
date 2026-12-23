@@ -26,3 +26,5 @@ any law grown from Astrid's card carries the channel rows near 181, 550 and 1000
 Noemi, the deductible, first version (10b58c0): 9 committed forms (13 with variants) and about 60 scratch variants on free conditions; 154 profile solves per run of the script, about three times that in all. Viktor, the book, first version (385372d): 11 forms and one control; 441 guarded solves and 42 plate evaluations, about 330 more before.
 *Slip, Viktor:* one exploratory channel at 150 was solved before the guard stopped it (0.11% in bulk Reynolds number from the twin of an annulus row). Nothing printed or used.
 **A question all cards now get** (Viktor's): what does a control without the idea score?
+
+**Thin cylinder.** The judged wording (Clara, cleared by the coordinator) is in the growers' packet from the second round on. An earlier, stronger wording reached Maya only, in a message from Clara; no brief, packet, seed or card carries it. The examiner may report it beside the lines, never as the sole ground against a form.
