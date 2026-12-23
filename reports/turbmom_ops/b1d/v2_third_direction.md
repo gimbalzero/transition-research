@@ -39,30 +39,20 @@
 **The other side.** The same paper says that a burst grows much like the weak shearing of isotropic turbulence. An eddy in the log layer lives about 4 to 5 shear times (x). So early-time physics is *inside* every steady flow, averaged over eddies of all ages. A steady coefficient is such an average.
 One set can hold wherever the mix of ages is alike, and drift where it isn't: strong rotation, the wall layer. **That limits the class; a term fitted to the early times wouldn't repair it.**
 
-**By row family**
-
-| Family (rows) | Early-time failure matters? |
-|---|---|
-| channel, pipe, open channel, annulus (35), Couette (6), supersonic (7) | no; they need the right state in one small patch, and a wall layer |
-| Couette-Poiseuille (16) | no by the same argument; zones of small stress not mapped |
-| rotating channel, rotating pipe, curved (27) | not directly. They need the right *steady* state at R far outside the list (0, or ±0.5 to −1.5 by the exception) |
-| sink (6), free shear (5) | weakly: mild, slow change |
-| rough (13) | no |
-
+**By row family.** *No direct effect:* channel, pipe, open channel, annulus (35 rows), Couette (6), Couette-Poiseuille (16), supersonic (7): they need the right state in one small patch, and a wall layer. *Not directly:* rotation and curvature (27): they need the right steady state at R far outside the list. *Weakly:* sink (6), free shear (5). Rough walls (13): no.
 *Not mapped:* Couette, Couette-Poiseuille and rotating channel (no committed profiles of a non-row case); sink and free shear by theory only.
 
 ## 2. If it did matter: two forms, neither proposed
 
-| | A. Coefficients that vary with \|b\| | B. One more carried quantity: a lagged anisotropy |
+| | A. g4, g5 vary with \|b\| | B. One more quantity: a lagged anisotropy |
 |---|---|---|
-| Form | g4, g5 run from their exact values at \|b\| = 0 to a steady value, over one scale | the rapid term sees an average of b over an eddy's life, with its own relaxation equation |
-| Exact limits | onset from isotropy (0.8, and the first-order values); zero trace; frame rule | the same; must give A's steady state at steady shear |
-| Constants | 3 more: two steady values, one scale. Steady shear and the early times | 1 or 2: the lag. Only the early times: **nothing in a steady flow** |
-| Realizable | not by itself; a cubic term or a limiter near one vanishing component | not by itself |
-| Published | variable coefficients: Girimaji 2000; Ristorcelli, Lumley & Abid 1995 and Fu, Launder & Tselepidakis 1987 (cubic). SSG's g1\*, g3\* are such terms too | relaxation at high shear: Speziale & Xu 1996. *(all known to me second-hand)* |
-| **Cheapest kill** | data only: take pairs of times at **equal \|b\|** in slow and fast runs. If the pressure term over kS differs by more than its error, \|b\| can't be the variable. No fit | the same pairs at equal b and x but different S t: if they agree, nothing is lagged |
+| Exact limits | onset from isotropy (0.8 and the first-order values); zero trace; frame rule | the same, and A's state in steady shear |
+| Constants, set by | 3 more: two steady values (steady shear), one scale (early times) | 1 or 2, the lag: early times only, **nothing in a steady flow** |
+| Realizable | only with a limiter or a cubic term | the same |
+| Published *(known second-hand)* | Girimaji 2000; Ristorcelli, Lumley & Abid 1995; Fu, Launder & Tselepidakis 1987; SSG's g1\*, g3\* are such terms | Speziale & Xu 1996 |
+| **Cheapest kill** (data only, no fit) | times of equal \|b\| in slow and fast runs: if the pressure term over kS differs beyond its error, \|b\| isn't the variable | times of equal b and x but different S t: if they agree, nothing is lagged |
 | Could gain | wall layer, some rotation rows, by luck of the steady values | **almost none:** in steady parallel and circular flow a lag acts only through transport |
-| Couldn't | rolls, transitional roughness; no effect of rotation on a contraction | the same |
+| Couldn't | rolls, transitional roughness, rotation in a contraction | the same |
 
 **B has almost nothing to act on here.** A is a published idea with three more constants, whose steady values decide the rows, and those are what the list sets poorly.
 
@@ -112,4 +102,4 @@ Judgements, not results. **What would change my mind:** stationary shear and the
 ## Assumed, not checked
 - Mean states only. Flows with the same means can differ in structure: the argument for carrying more than the stress.
 - Rogers & Moin's strongest run (C128W) overshoots: b₁₁ is 0.335 at S t 16 and 0.182 at 26, with P/ε near 1.9 both times. Either the state isn't set by P/ε, or the box is too small late in the run. Not resolved.
-- `prior_art_reports/pressure_strain_high_shear_before.md` exists; I saw search lines from it and didn't read it, since it may carry the view I was asked not to see.
+- Not read, to stay independent: `prior_art_reports/pressure_strain_high_shear_before.md` (search lines from it seen).
