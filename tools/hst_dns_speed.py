@@ -15,9 +15,10 @@ from turbmom import hst_dns  # noqa: E402
 BOX, RE_Z = (6.0, 4.0, 2.0), 2000.0
 
 
-def regrid(src, grid, workers=4):
-    """the developed field of `src` on another grid (modes copied; those not kept are dropped)."""
-    out = hst_dns.HST(grid, src.L, S=src.S, Omega=src.Omega, nu=src.nu, workers=workers)
+def regrid(src, grid, box=None, workers=4):
+    """the developed field of `src` on another grid (modes copied; those not kept are dropped).  Another box only for
+    timing: the mode indices are kept, so the field is stretched with the box."""
+    out = hst_dns.HST(grid, box or src.L, S=src.S, Omega=src.Omega, nu=src.nu, workers=workers)
     pick = lambda a, b: np.array([(i, int(np.nonzero(b == v)[0][0])) for i, v in enumerate(a) if v in b]).T  # noqa: E731
     (n0, n1), (l0, l1), (m0, m1) = pick(src.n, out.n), pick(src.l, out.l), pick(src.m, out.m)
     out.u[np.ix_(range(3), n1, l1, m1)] = src.u[np.ix_(range(3), n0, l0, m0)]
@@ -31,8 +32,8 @@ def main(ckpt, spin_grid, grids):
     eps = np.mean([r["eps"] for r in series[len(series) // 2:]])
     k = np.mean([r["k"] for r in series[len(series) // 2:]])
     print(f"state: S t {base.t:.1f}, mean over the second half k/(S Lz)^2 {k / 4:.3f}, eps {eps:.4f}")
-    for name, grid in grids:
-        sim = regrid(base, grid)
+    for name, grid, *box in grids:
+        sim = regrid(base, grid, *box)
         sim.step(cfl=0.8, dt_max=0.05)
         dts, t0 = [], time.time()
         for _ in range(6):
@@ -48,6 +49,7 @@ def main(ckpt, spin_grid, grids):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], (120, 96, 48), [("plan small", (96, 96, 48)), ("fine small", (144, 96, 64)),
-                                      ("plan large", (160, 160, 80)), ("fine large", (240, 160, 80)),
-                                      ("144x144x72", (144, 144, 72)), ("128x128x64", (128, 128, 64)), ("144x96x48", (144, 96, 48))])
+    wide = (9.0, 6.0, 2.0)                               # 1.5 times longer and higher over the span
+    main(sys.argv[1], (120, 96, 48), [("small", (160, 112, 56)), ("small 2/3", (108, 72, 36)),
+                                      ("wide", (240, 160, 56), wide), ("wide 2/3", (160, 108, 36), wide),
+                                      ("96x96x48", (96, 96, 48)), ("144x96x48", (144, 96, 48))])

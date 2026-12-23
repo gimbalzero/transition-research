@@ -4,8 +4,8 @@
 
 The samples are kept in the checkpoint (state and series are replaced together).  At the end they are written to
 CKPT.sealed.csv, and the means (ratios of means, raw sums kept) to CKPT.means.sealed.json.  Only fluctuation levels,
-decorrelation times, budget residuals, the remeshing loss and the run's size are printed: **the means of b and of the
-pressure parts are not**, and the sealed files and checkpoints are not opened before the plan allows it.
+decorrelation times, budget residuals, the remeshing loss, the line modes' shares, k_max eta and the run's cost are
+printed: **nothing that gives the mean of b or of a pressure part** (list in `public`), and the sealed files and checkpoints are not opened before the plan allows it.
 The time step comes from the CFL number and is a function of the state, so a resumed run takes the same steps."""
 import argparse
 import csv
@@ -48,6 +48,7 @@ def main(argv=None):
         sim.random_field(a.seed, a.k_peak, a.energy * (S * Lz) ** 2)
         series = [sim.sample()]
     saved = time.time()
+    began, first_step, first_time = saved, sim.steps, sim.t
     while S * sim.t < a.t_end - 1e-9:
         sim.step(cfl=a.cfl, dt_max=0.05 / S)
         # the sample times are read off the last sample's time, which is in the checkpoint
@@ -56,9 +57,12 @@ def main(argv=None):
         if time.time() - saved > 60 * a.save_minutes:
             hst_dns.save_checkpoint(a.ckpt, sim, series)
             saved = time.time()
-            last = series[-1]
-            print(f"S t {sim.t * S:.2f} step {sim.steps} samples {len(series)} k {last['k']:.4f} saved", flush=True)
+            print(f"S t {sim.t * S:.2f} step {sim.steps} samples {len(series)} saved", flush=True)   # no flow value
+    seconds = time.time() - began
     hst_dns.save_checkpoint(a.ckpt, sim, series)
+    if sim.steps > first_step:
+        print(f"cost: {(sim.steps - first_step) / (S * (sim.t - first_time)):.1f} steps per shear time, "
+              f"{seconds / (sim.steps - first_step):.3f} s per step (samples included)")
     keys = list(series[0])
     with open(f"{a.ckpt}.sealed.csv", "w", newline="") as f:           # every sample, raw: b and pressure are in it
         w = csv.writer(f, lineterminator="\n")
@@ -67,7 +71,7 @@ def main(argv=None):
     used = [r for r in series if S * r["t"] >= a.discard]
     if len(used) >= 8:
         Path(f"{a.ckpt}.means.sealed.json").write_text(json.dumps(means(used), indent=1))
-        for line in public(used, S):
+        for line in public(used, S, sim):
             print(line)
     print(f"done: S t {sim.t * S:.3f}, {sim.steps} steps, {len(series)} samples, {sim.remeshes} remeshes; means of b and "
           "of the pressure parts are in the sealed files and are not printed")
@@ -84,8 +88,10 @@ def means(rows):
     return out
 
 
-def public(rows, S):
-    """what may be read before the sealed files are opened: fluctuation levels, decorrelation times, budgets, loss."""
+def public(rows, S, sim):
+    """what may be read before the sealed files are opened.  Nothing here gives the mean of b or of a pressure part:
+    no k, Re_lambda, P/(S k), eps/(S k) or S k/eps (at R = -1 any of the last three, or k with -uv, gives b12; and
+    Re_lambda with k_max eta would give k).  Fluctuations are deviations without their means."""
     t = np.array([r["t"] for r in rows])
     k = np.array([r["k"] for r in rows])
     out = [f"samples used {len(rows)}, S t {S * t[0]:.1f} to {S * t[-1]:.1f}"]
@@ -94,7 +100,7 @@ def public(rows, S):
     for n in ("11", "22", "33", "12"):
         series[f"b_{n}"] = R[n] / (2 * k) - (1 / 3 if n[0] == n[1] else 0)
         for part in ("Pi_rapid", "Pi_slow", "eps"):
-            series[f"{part}_{n}/Sk"] = np.array([r[f"{part}_{n}"] for r in rows]) / (S * k.mean())
+            series[f"{part}_{n}/Sk"] = np.array([r[f"{part}_{n}"] for r in rows]) / (S * k)
     step = S * (t[-1] - t[0]) / (len(t) - 1)
     for name, x in series.items():
         out.append(f"  {name:14s} fluctuation (std) {np.std(x):.2e}; decorrelation S t {decorrelation(x) * step:.1f}")
@@ -103,8 +109,10 @@ def public(rows, S):
     loss = [(rows[-1][f"dropped_{n}"] - rows[0][f"dropped_{n}"]) / (t[-1] - t[0]) / (S * k.mean()) for n in hst_dns.NAMES]
     out.append(f"  budget residual, largest over samples: {worst:.1e} of production or dissipation")
     out.append("  remeshing loss rate over S k (limit 0.002), 11 22 33 12 13 23: " + " ".join(f"{x:.1e}" for x in loss))
-    out.append(f"  share of k in the modes without x and y dependence: mean {np.mean([r['line_share'] for r in rows]):.3f}, "
-               f"largest {max(r['line_share'] for r in rows):.3f}")
+    share_uv = np.mean([r["R_line_12"] for r in rows]) / R["12"].mean()
+    out.append(f"  modes without x and y dependence: share of k mean {np.mean([r['line_share'] for r in rows]):.3f} "
+               f"(largest {max(r['line_share'] for r in rows):.3f}), share of -uv {share_uv:.3f}")
+    out.append(f"  k_max eta {sim.kmax_eta(np.mean([r['eps'] for r in rows])):.2f}")
     return out
 
 
