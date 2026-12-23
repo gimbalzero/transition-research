@@ -6,7 +6,23 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 **Team since 2026-12-23:** leads Clara (direction, `claude/lead-direction`), Maya (ideas, `claude/idea-round-1`), Theo (models, solvers and tools, `claude/lead-tools`); see [roster.md](roster.md) and
 [map.md](map.md). Up to three declared test versions may be scored (`b1d/SPEC.md` section 9).
 
-## Now (2026-12-23, 12:05 UTC)
+## Now (2026-12-23, 17:10 UTC): read this first, it overrides what follows
+
+The owner is away; the coordinator and the leads carry on under the standing authority.
+
+| Work | Who, branch | State and next step |
+|---|---|---|
+| Today's merge to main | Theo, `claude/lead-tools` | waits for Rosa's second-code run ([ruling 3](judge/rsm_free_second_retry.md)), the new `ke_second_mixing_altered` log and pool4 of CI run 51355438366; then one full CI run; the coordinator pushes **that exact green commit** to main |
+| Hooks (owner approved) | Theo, `claude/lead-tools-hooks` 13bb08b | tried, a broken hook lets work go on; to main after the merge, one commit of its own, together with the map without scores (c679e4c). Second batch and the row-guard repair after that |
+| Skills and agent definitions | coordinator, this branch | eight new skills, three agents, [log of trials](skill_log.md). To main only what was used in real work; `turbmom-ship` and `turbmom-merge-branch` still being tried |
+| Wall layer at low Reynolds number (the main fault) | Clara, Maya | no form. Kill lines signed before any card (`ideas/round_2/wall_layer_lines_v2.md` on `claude/lead-direction`); idea round two starts from `ideas/brief_wall_layer.md` |
+| Thin cylinder | Clara, Felix | screen-grade: beside a thin cylinder the eddies are no shorter than in a channel of similar Re_tau, though the stress falls much faster. A blind second reading runs, then **the coordinator calls the judge** |
+| Rotation and curvature | nobody | comparison stopped: no data at weak rotation. To an idea round; reopens with weakly rotating shear from our own simulation once its checks pass |
+| Idea round one | Maya, `claude/idea-round-1` | growing; two disguised controls are in, the key is with the coordinator only |
+| Our simulation, check 5 | Simon, `claude/v2-hst-dns` | expected 04:30 to 06:00 UTC, 24 December; a miss goes to the judge |
+| Test versions | none planned | no form is ready |
+
+## Earlier today (12:05 UTC)
 
 | Work | Where | State |
 |---|---|---|
