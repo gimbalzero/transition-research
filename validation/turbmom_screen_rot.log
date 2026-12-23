@@ -90,10 +90,8 @@ Re_b 20000   solved points per sweep: up 400 14/14, up 800 14/14, down 400 14/14
     1.2      0.697                    0.740                       -0.043
     1.5      0.698                    0.699                       -0.000
 
-Re_b 10000   solved points per sweep: up 400 13/13, up 800 13/13, down 400 13/13, down 800 13/13
+Re_b 10000   solved points per sweep: up 400 12/12, up 800 12/12, down 400 12/12, down 800 12/12
   Ro          u_up      s_up      u_dn      s_dn   (model u, s; up and down, 800 cells)
-  0              -         -         -         -
-  0.05    0.058330  0.051384  0.058330  0.051384
   0.15    0.058871  0.045275  0.058871  0.045275
   0.25    0.056725  0.040819  0.056725  0.040819
   0.35    0.053372  0.036986  0.053372  0.036986
@@ -106,9 +104,9 @@ Re_b 10000   solved points per sweep: up 400 13/13, up 800 13/13, down 400 13/13
   1.2     0.022191  0.019306  0.022191  0.019306
   1.35    0.020301  0.018564  0.020301  0.018564
   1.5     0.019033  0.018053  0.019033  0.018053
-  largest up/down difference 4.49e-12 (Ro 0.05, s); largest 400/800 difference 1.62e-04 (Ro 0.15, u)
+  largest up/down difference 3.62e-12 (Ro 1.2, u); largest 400/800 difference 1.62e-04 (Ro 0.15, u)
   up/down differ by more than 0.1% at Ro: none
-  two starts at Ro 0.05: ok 800 u 0.058330 s 0.051384; up sweep u 0.058330
+  two starts at Ro 0.15: ok 800 u 0.058871 s 0.045275; up sweep u 0.058871
   two starts at Ro 1.5: ok 800 u 0.019033 s 0.018053; up sweep u 0.019033
   kappa (raw, as written)
     Ro_DNS   unstable                 stable                       u - s
@@ -159,6 +157,6 @@ Ro       u_unst    u_stab   E_unst   E_stab    raw_u    raw_s  status
 0.45   0.049498  0.022767     +2.6    -23.4     +2.7    -23.3  ok
 0.9    0.041818  0.021456    +23.4    +17.5    +23.5    +17.6  unconverged
 1.2    0.030999  0.018721    +23.6    +14.7    +23.7    +14.9  unconverged
-pipe: committed screen S-RSM, lambda relative to N = 0, error with the file's own N = 0: N 0.5 error +2.1%; N 1 error -59.5%
+pipe: not quoted here; the committed screen's relative values rest on an N = 0 solve on a benchmark row.
 
 jobs 132; with an error or the 20 min cap: 0

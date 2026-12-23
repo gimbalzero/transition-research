@@ -148,12 +148,12 @@ def run1(done):
           "800 cells)")
     for reb in s.SWEEP_REB:
         print("\nRe_b %d   solved points per sweep: " % reb + ", ".join(
-            "%s %d %d/%d" % (d, n, len(curve(done, reb, d, n, "u")), len(s.SWEEP_RO) - (reb == 10000))
+            "%s %d %d/%d" % (d, n, len(curve(done, reb, d, n, "u")), len(s.sweep_ros(reb)))
             for d in ("up", "down") for n in (400, 800)))
         print("  %-6s %9s %9s %9s %9s   (model u, s; up and down, 800 cells)" % ("Ro", "u_up", "s_up", "u_dn", "s_dn"))
         maps = {(d, w): dict(curve(done, reb, d, 800, w).tolist()) for d in ("up", "down") for w in ("u", "s")}
         g4 = {(d, w): dict(curve(done, reb, d, 400, w).tolist()) for d in ("up", "down") for w in ("u", "s")}
-        for ro in s.SWEEP_RO:
+        for ro in s.sweep_ros(reb):
             vals = [maps[d, w].get(ro) for d in ("up", "down") for w in ("u", "s")]
             print("  %-6g " % ro + " ".join("%9s" % ("-" if x is None else "%.6f" % x) for x in vals))
         dud, dg = [], []
@@ -166,7 +166,7 @@ def run1(done):
         print("  largest up/down difference %.2e (Ro %g, %s); largest 400/800 difference %.2e (Ro %g, %s)"
               % (max(dud) + max(dg)))
         print("  up/down differ by more than 0.1%% at Ro: %s" % (sorted({ro for x, ro, _ in dud if x > 1e-3}) or "none"))
-        for ro in (s.SWEEP_RO[1] if reb == 10000 else 0.0, 1.5):
+        for ro in (s.sweep_ros(reb)[0], 1.5):
             val, status = starts(done, "published", "rotating_channel", dict(Re_b=reb, Ro=ro))
             print("  two starts at Ro %g: %s %s; up sweep u %s" % (ro, status, "" if not val else
                   "u %.6f s %.6f" % (val["u"], val["s"]), "%.6f" % maps["up", "u"].get(ro, float("nan"))))
@@ -210,9 +210,7 @@ def ebrsm(done):
                      (x / base[w][0]) / (dns_u(20000, ro, w) / dns_u(20000, 0, w)) - 1)
         print("%-5g %9s %9s %8s %8s %8s %8s  %s" % (ro, out[0], out[1], pct(E[0]), pct(E[1]), pct(raw[0]), pct(raw[1]),
                                                    vals[ro]["u"][1]))
-    pipe = (s.ROOT / "validation" / "turbmom_b1d_rsm_screen_pipe.log").read_text()
-    print("pipe: committed screen S-RSM, lambda relative to N = 0, error with the file's own N = 0: " + "; ".join(
-        " ".join(x.split()) for x in re.findall(r"^  (N [\d.]+ +error +\S+)", pipe, re.M)[1:3]))
+    print("pipe: not quoted here; the committed screen's relative values rest on an N = 0 solve on a benchmark row.")
 
 
 def report():

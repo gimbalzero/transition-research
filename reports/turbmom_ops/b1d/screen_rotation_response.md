@@ -6,7 +6,7 @@ No flow on a scored row was solved, no constant of our rule was set. Scripts and
 ## In one paragraph
 
 **The channel half of "the pressure term cancels too little" does not hold.** Giving the published model the SSG pressure-strain constants everywhere, which cancels *less* of the rotational source (0.10 against 0.29),
-removes 28 of the 34 points of the unstable-wall friction deficit at Ro 0.9. **The pipe half is undecided:** the data moment neither confirms nor excludes it, and the run that would have helped (relative to N = 0) was not run.
+removes 28 of the 34 points of the unstable-wall friction deficit at Ro 0.9. **The pipe half is undecided:** the data moment neither confirms nor excludes it, and the run that would have helped (relative to N = 0) is not run, because N = 0 is a plain pipe row at every held Reynolds number.
 Separately, the rapid term alone does not fit homogeneous rotating shear with any one constant set.
 
 ## What happened against the plan
@@ -14,7 +14,7 @@ Separately, the rapid term alone does not fit homogeneous rotating shear with an
 | Plan reading | Outcome |
 |---|---|
 | Check 3: one constant column with shear error ≤ 0.03 at every R (not H), or every column ≥ 0.05, varying with R, C5 spread > 0.3 (H) | **H** |
-| Check 4: m > 5 also with ε doubled (H); m in 0.24-1.69 also with ε halved (S) | **undecided**, all 4 cases; T line (local differs from moment by > 20%) met in all 4 |
+| Check 4: m > 5 also with ε doubled (H); m in 0.24-1.69 also with ε halved (S) | **undecided**, all 4 cases; the design's T line (local differs from moment by > 20%) met in all 4, **but it does not measure transport** (below) |
 | Run 2: rival columns H, B, S, W of the design, each as a whole | **none met** |
 | Run 1: H or Q (κ = 0.75 ± 0.08, little Reynolds-number change) | not met |
 | Run 1: B (walls differ by > 0.15, or κ drifts by > 0.15 with Ro) | met, narrowly (0.164 and 0.17) |
@@ -31,9 +31,21 @@ Separately, the rapid term alone does not fit homogeneous rotating shear with an
 | SSG without | 0.20, 0.02, 0.08, 0.02, 0.29 | 0.32 |
 | LRR | 0.14, 0.24, 0.21, 0.10, 0.24 | 0.27 |
 
-C5 solved state by state has per-R means from -0.16 to 3.3 (spread 3.4). **Two limits found afterwards:** the large spread comes from the two decaying cases (R = -1.5, +0.5); between R = 0 and -0.5 it is only 0.29, and SSG without C1*P fits R = 0 and -1 within 0.03 in the mean.
-So the test says the published form fails across the whole range, chiefly where turbulence is suppressed or decaying, not that it fails everywhere.
-The sign and rotation conventions were checked afterwards on the data's own shear-stress budget: it closes (mean residual 0.004 to 0.09) and does not with the rotation sign flipped (up to 2.0) or the rapid term's (up to 0.8).
+C5 solved state by state has per-R means from -0.16 to 3.3 (spread 3.4). The verdict **H** is the plan's and is unchanged.
+
+**Errors per R. The split into two groups was made after seeing the data.** Reading error of a digitised value below 0.01 (usually about 0.002); series A and B differ by up to about 0.02. Mean / largest |shear error| over St ≥ 4:
+
+| R | | SSG with C1*P | SSG without | LRR |
+|---|---|---|---|---|
+| -1 | not decaying | 0.038 / 0.046 | 0.024 / 0.030 | 0.238 / 0.263 |
+| -0.5 | | 0.248 / 0.302 | 0.078 / 0.103 | 0.209 / 0.255 |
+| 0 | | 0.048 / 0.067 | 0.020 / 0.053 | 0.096 / 0.137 |
+| -1.5 | **decaying** | 0.197 / 0.238 | 0.201 / 0.240 | 0.137 / 0.166 |
+| +0.5 | **decaying** | 0.294 / 0.325 | 0.293 / 0.324 | 0.235 / 0.265 |
+
+- The published SSG term (without C1*P) is within 0.03 in the mean at R = 0 and -1 (largest single sample 0.053 at R = 0). At R = -0.5 it is off by 0.08.
+- Most of the C5 spread comes from the two decaying cases; between R = 0 and -0.5 the per-R means differ by only 0.29, under the 0.3 line.
+- The sign and rotation conventions were checked afterwards on the data's own shear-stress budget: it closes (mean residual 0.004 to 0.09) and does not with the rotation sign flipped (up to 2.0) or the rapid term's (up to 0.8).
 
 ## Check 4: pipe moment
 
@@ -43,12 +55,15 @@ m is the factor on the slow constant C1 that balances the u_θu_z moment once th
 |---|---|---|---|---|
 | m (blended constants, ε estimate E1) | 1.56 | 2.38 | 5.92 | 5.28 |
 | share of production cancelled by the rapid term | 0.40 | 0.38 | 0.45 | 0.43 |
-| share needed for m = 1 | 0.62 | 0.74 | 0.91 | 0.89 |
+| share needed for m = 1, the sign of m > 0 | 0.62 | 0.74 | 0.91 | 0.89 |
+| *after the fact:* the same over both signs, all constant sets, E1 and E2 | 0.62 to 1.38 | 0.74 to 1.26 | 0.91 to 1.09 | 0.89 to 1.11 |
 | factor on ε that would give m = 5 | 0.31 | 0.48 | 1.18 | 1.06 |
 
 - The sign of the measured u_θu_z that gives m > 0 is taken; the other sign gives the same sizes, negative.
 - F1 is 1 over most of the outer pipe, so the published term is the LRR one there (share 0.40, not SSG's 0.20).
-- The local balance at r/R 0.3-0.7 is far from the moment (median 15 to 20 at Re_b 5300, the design's H range): turbulent transport of u_θu_z is large. The design's local numbers would have read H; the moment, which removes transport, does not.
+- The local balance at r/R 0.3-0.7 is far from the moment (median 15 to 20 at Re_b 5300, sign changes and values from -707 to +229 at 19000). **This meets the design's T line but does not measure transport:** local m has C1 ε a_θz below the line,
+  which passes through zero in the core, and it varies with radius whenever the tested rapid term is wrong, with or without transport. Transport was not measured.
+- The after-the-fact row reproduces the range in finding 1 of the judge's report on P1 (`judge/v2_p1_carrier.md`, on the session branch) at N = 1. It holds for this slow term (Rotta, with the SSG quadratic part) and estimated ε only.
 - **Weak points:** ε is not in the held data (estimated from production of k; holding it or not near the axis changes m by under 1%, which says nothing about its true size). The m value is set near the wall (r/R > 0.85).
   At Re_b 19000 the measured u_θu_z in the core is at the digitising noise and changes sign; local values there are meaningless.
 
@@ -77,7 +92,7 @@ Predicted (design) against found, at Ro 0.9:
 - Rapid and slow constants each remove more than half of what both together remove; the two shifts do not add.
 - SCALE-ε changes the unrotated channel by +21%, so it is a large change of the model, not a clean test of the scale equation's rotation response.
 
-**Pipe (Re_b 44001).** The predicted reading, relative to N = 0, is **not run**: N = 0 there is a scored row. Raw error of λ, beside the plan and not the prediction (percent):
+**Pipe.** The predicted reading, relative to N = 0, is **not run**: N = 0 is a plain pipe row at 44000, and also at 82500 and 17000, where the coordinator's ruling would have moved it ([plan, amendment 1](screen_rotation_response_plan.md)). At Re_b 44001, N = 0.5 and 1. Raw error of λ, beside the plan and not the prediction (percent):
 
 | N | published | P-SSG | P-LRR | RAP-SSG | SLOW-SSG | SCALE-ε |
 |---|---|---|---|---|---|---|
@@ -104,7 +119,7 @@ Predicted (design) against found, at Ro 0.9:
 - Both starts agree on every case; 400 and 800 cells within 0.05% (sweeps 0.02%); no case needed more than 800; none hit the 20-minute cap.
 - Second code (`b1d_ssglrr_tmr`, patched the same way) on all 36 variant cases: largest difference 1.8e-4.
 - Published path bit-identical inside and outside the variant switch (`tests/test_screen_rot_variant.py`); `src/` unchanged.
-- EB-RSM at the same channel points: E at Ro 0.9 is +23 (unstable) / +18 (stable), at Ro 1.2 +24 / +15, both marked unconverged (second start failed); pipe from screen S-RSM: N 0.5 +2%, N 1 -60%.
+- EB-RSM at the same channel points: E at Ro 0.9 is +23 (unstable) / +18 (stable), at Ro 1.2 +24 / +15, both marked unconverged (second start failed). Its pipe values are not quoted: they rest on an N = 0 solve on a row.
 
 ## Shown and not shown
 
@@ -117,8 +132,9 @@ Predicted (design) against found, at Ro 0.9:
 - b33 of Brethouwer's series A is hidden at 13 samples; taken from the trace (-b11 - b22).
 - The shear-stress budget control of check 3 was added after its first run.
 - "Highest rates" (marching in time) of the design was not part of the plan and was not run.
+- The coordinator's ruling reached me after the runs: amendment 1 of the plan is not blind, and the order "amendment before any run" was not kept.
+- Run 1 at Re_b 10000 had solved Ro = 0.05, a near copy of the plain channel row at Re_τ 547; removed, no κ used it.
 
-## For the coordinator
+## Open defect
 
-- `check_not_a_row` compares flow names, so a rotating case at zero rotation passes it although it is a plain-flow row. This screen guards it in its own script; the frozen module is unchanged.
-- Open: whether the pipe's N = 0 may be had (plan section 2).
+- `check_not_a_row` compares flow names, so a rotating case at or near zero rotation passes it although it is a plain-flow row. Guarded in this screen's script; the frozen function is unchanged.

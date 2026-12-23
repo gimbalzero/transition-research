@@ -159,3 +159,26 @@ Ro 0 / N 0 where section 2 allows; published path bit-identical (test); both sta
 - **Pipe reason** falls if check 4 gives S for both N, or a required rapid share below 0.655 (computed from check 4: share of P cancelled by Π_r needed for m = 1).
 - Both fall → P1 has no friction argument left (HOM12 stands apart). P1 strengthened → check 3 gives H with C5 varying and check 4 gives H.
 - Not run, unconverged and undecided are reported as such and count for neither side. Rolls, nonlinear stress-only terms and the stable wall are not tested by any of this. "Highest rates" (marching in time, design section 2) is not part of this screen.
+
+## Amendment 1 (coordinator's ruling). Written AFTER runs 2 and 1 had been solved
+
+The ruling was sent before the runs were made but reached me only after they had finished. So the order "amendment committed before any run" was **not** kept, and nothing below is blind.
+
+1. **Pipe, run 2.** Ruling: no interpolation around a row; move the whole pipe reading (N = 0, 0.5, 1) to Re_b 82500, else 17000, if N = 0 there is more than 5% in Re from every plain pipe row. **Both are plain pipe rows themselves**
+   (rows 17000, 44000, 82500, 133000, 285000, 612000), so the reading is **not run**. The design's pipe predictions were written for Re_b 44001 and stay as written. N = 0.5 and 1 at 44001, already solved, are shown beside only.
+2. **Run 1, Re_b 10000.** Besides Ro = 0, the point Ro = 0.05 had been solved: its two-wall mean friction (Re_τ 550) is within 1% of the plain row at Re_τ 547, a proxy for that row. It is **removed** from the script, the saved solves
+   and the log (its values remain in the history of this branch, commits ef06e6f and a09e14f). No κ used it. The sweep there now starts at Ro = 0.15.
+3. **EB-RSM pipe values** of the committed screen S-RSM rest on an N = 0 solve on the 44000 row and are no longer quoted.
+4. `check_not_a_row` compares flow names only. Open defect, not changed.
+
+**Every case against the rows by hand, across flow names** (frozen_inputs.json; a rotating flow at zero rotation is the plain flow):
+
+| Cases solved | Nearest row of the same physical flow | Distance |
+|---|---|---|
+| rotating channel Re_b 20000, Ro = 0 (published and 5 swaps, EB-RSM); Re_τ 958 to 1214 by variant | plain channel Re_τ 934 (by input: the simulation's Re_τ 1000) | 7% by input; model values 2.5% (SLOW-SSG) to 30% |
+| rotating channel Re_b 5000, Ro = 0; Re_τ 304 | plain channel Re_τ 186, 547 | over 40% |
+| rotating channel Re_b 5000 to 20000, Ro = 0.05 to 1.5 | rotating rows at Re_b 30000 and 31600 | over 30% in Re_b |
+| low rotation, two-wall mean against plain rows: Re_b 20000 Ro 0.15 (Re_τ 960), Re_b 10000 Ro 0.15 (525) | plain channel Re_τ 934, 547 | 2.8%, 3.9% |
+| rotating pipe Re_b 44001, N = 0.5, 1 | rotating pipe rows at Re_b 133000; plain pipe 44000 is another flow (N is not 0) | - |
+
+At strong rotation some two-wall means happen to equal a plain row's friction (10000 at Ro 1.5, 5000 at Ro 0.75); the walls differ and the flow is not the plain one, so these stay.

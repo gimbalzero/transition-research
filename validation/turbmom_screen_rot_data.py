@@ -262,7 +262,29 @@ def check4():
                     "%.3f" % v for v in np.interp([0.1, 0.3, 0.5, 0.7, 0.9], p["r"], F1)))
 
 
+def after_the_fact():
+    """Added after the results were seen (judge's finding on reports/turbmom_ops/judge/v2_p1_carrier.md; coordinator)."""
+    print("\n" + "=" * 100)
+    print("COMPUTED AFTER THE FACT. Share of production the rapid term would need to cancel for m = 1 (C1 and C2 terms as")
+    print("published), axis to wall, estimated eps, both signs of uw, all three constant sets, E1 and E2.")
+    for reb, tag in (("5300", "180"), ("19000", "500")):
+        for n_rot in (0.5, 1.0):
+            p = profiles(tag, n_rot)
+            ra, va = ashton(reb, n_rot)
+            uw = np.interp(p["r"], ra, va) * p["ubp"]**2
+            need = []
+            for sign in (1, -1):
+                for hold in (True, False):
+                    eps, _ = eps_estimate(p, hold)
+                    for const in ("F1", SSG, LRR):
+                        P, _, Ps2, C1t, _ = moment(p, sign * uw, eps, const)
+                        I = [integral(p["r"], f) for f in (P, Ps2, C1t)]
+                        need.append(1 - (I[2] - I[1]) / I[0])
+            print("  Re_b %5s N %g: %.2f to %.2f" % (reb, n_rot, min(need), max(need)))
+
+
 if __name__ == "__main__":
     np.seterr(invalid="raise")
     check3()
     check4()
+    after_the_fact()

@@ -230,3 +230,11 @@ Re_b 19000 (Rome Re_tau0 500, Re_tau 411.5)  N 1
     E1, F1: factor f on eps (in C1 and C2 terms) giving m = 5: 1.056; m = 1.69: 3.124; m = 0.24: 22.054
     local m(r) at r/R 0.3-0.7: median 30.45, range -707.47 to 229.23; differs from moment m by +477%
     F1 at r/R 0.1, 0.3, 0.5, 0.7, 0.9: 0.140 0.961 0.983 1.000 1.000
+
+====================================================================================================
+COMPUTED AFTER THE FACT. Share of production the rapid term would need to cancel for m = 1 (C1 and C2 terms as
+published), axis to wall, estimated eps, both signs of uw, all three constant sets, E1 and E2.
+  Re_b  5300 N 0.5: 0.62 to 1.38
+  Re_b  5300 N 1: 0.74 to 1.26
+  Re_b 19000 N 0.5: 0.91 to 1.09
+  Re_b 19000 N 1: 0.89 to 1.11

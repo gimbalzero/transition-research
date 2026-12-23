@@ -115,9 +115,15 @@ def ladder(flow, p, factor):
     return dict(converged=False, grids=out)
 
 
+def sweep_ros(reb):
+    """At Re_b 10000, Ro = 0 is the plain channel row Re_tau 547 and at Ro = 0.05 the two-wall mean friction is within
+    1 % of it (found after the first runs; coordinator's ruling: a proxy for a row's value is the row)."""
+    return [r for r in SWEEP_RO if not (reb == 10000 and r < 0.1)]
+
+
 def sweep(reb, direction, n):
-    """Continuation in Ro on n cells with one grid for all Ro. Ro = 0 is left out where it is a benchmark row."""
-    ros = [r for r in SWEEP_RO if not (r == 0 and reb == 10000)]
+    """Continuation in Ro on n cells with one grid for all Ro (low Ro left out at Re_b 10000: see `sweep_ros`)."""
+    ros = sweep_ros(reb)
     ros = ros if direction == "up" else ros[::-1]
     stretch = m.stretch_for(guess(reb, 0.0) * reb, n=200)
     out, q, drive = {}, None, None
@@ -188,7 +194,7 @@ def jobs():
         for direction in ("up", "down"):
             for n in (400, 800):
                 out.append(dict(kind="sweep", reb=reb, direction=direction, n=n))
-        for ro in (SWEEP_RO[1] if reb == 10000 else 0.0, 1.5):              # the two starts at both ends
+        for ro in (sweep_ros(reb)[0], 1.5):                                  # the two starts at both ends
             for factor in (1, 10):
                 out.append(dict(kind="ladder", variant="published", flow="rotating_channel",
                                 p=dict(Re_b=reb, Ro=ro), factor=factor))
