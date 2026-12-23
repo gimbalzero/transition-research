@@ -34,3 +34,18 @@ All six first cards are in.
 
 **Second versions.** Leila, passengers and residents (5ba2730): five forms more (F10 to F14, the last a control), F8 now put forward; about 200 formula-times-condition comparisons with data over both rounds, not logged exactly. The card takes back two statements of the first version (the pipe's wall key; the shared sign with p+ damping rules)
 and says the core as counted gives the pipe twice the channel's load. Open question to the librarian: the coefficient of the slope-keyed damping length.
+
+Four more second versions (all beside the first ones). Comparisons are formula times condition, with data, both rounds together, the growers' own estimates.
+
+| Card | Commit | Forms in all | Comparisons | Solves in the second round |
+|---|---|---|---|---|
+| power ration (Astrid) | 3f8c5be | see card | about 150 | see card |
+| rest places (Kwame) | 3ecf370 | 17 | about 260, plus 10 inversions | about 300 (151 in the final run) |
+| lent from above (Mateo) | b7614d7 | 29 | about 420 | about 350, and 25 plate profiles outside the starter |
+| the book (Viktor) | 4bea42a | 15 and 3 controls | about 970 (about 700 of them reconstructed) | through the starter; 22 plate evaluations outside it |
+| passengers (Leila) | 5ba2730 | 14 and 2 variants | about 200 | not counted on the card |
+
+*Astrid on the comparison by eye:* it didn't make the law, but the band y+ 10 to 40 was kept over a 1/y weight and it can't be shown that channel 181 played no part. So, under the ruling, the examiner tests the band at other Reynolds numbers.
+*Slips.* Astrid printed the changes to this log (a closed page) after merging: saw counts, slips, the ruling, and notes on who wrote the lines, no line's content. Kwame: one solve near an annulus row's twin stopped by the guard, not used. Plates were evaluated outside the starter by Mateo and Viktor because it has no plate; pointwise on a free flow.
+*For the examiner, two suggestions from growers:* show every law with its own chosen number moved by a factor of 1.5 (Astrid); the thought experiment E3 separates page, kernel and wall-key laws that look alike in a channel (Viktor, Leila and Kwame, each on their own).
+Still out: the deductible (Noemi).
