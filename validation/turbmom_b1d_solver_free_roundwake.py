@@ -11,7 +11,7 @@ import json
 import os
 import sys
 import time
-from multiprocessing import Pool
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
@@ -101,8 +101,9 @@ def main():
         del done[k]
     if stale:
         print(f"# {len(stale)} cached entries made by other code, solved again", file=sys.stderr)
-    with Pool(workers, initializer=quiet) as pool:
-        for job, res in pool.imap_unordered(one, [j for j in JOBS if key(j) not in done]):
+    with ProcessPoolExecutor(workers, initializer=quiet) as pool:      # a dead worker raises
+        for solved in as_completed([pool.submit(one, j) for j in JOBS if key(j) not in done]):
+            job, res = solved.result()
             done[key(job)] = dict(res, made=MADE)
             CACHE.write_text(json.dumps(done))
             print(f"# {key(job)} {res['status']} ({res['sec']:.0f} s)", file=sys.stderr, flush=True)

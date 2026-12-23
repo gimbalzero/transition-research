@@ -326,7 +326,9 @@ neighbours takes a diffusive flux from them and no sink, so its scaled residual 
 accepted. A **patch** of neighbouring zeros is different: k = 0 (nu~ = 0) solves its own discrete equation there (no
 diffusivity, no production, no advection), so the residual test can pass it. Only a look at the signs excludes that.
 
-**Measured.** `validation/turbmom_b1d_solver_free_positivity.py` and its log: accepted states off the rows. A sign-only
+**Measured.** `validation/turbmom_b1d_solver_free_positivity.py` and its log: accepted states off the rows (mixing r = 0.3; jets and
+plane wake with one constant changed), 24 runs: **no** node value of k, omega or nu_t at or below zero, none under the
+floor; smallest ratios to ambient k 0.60, omega 0.67, nu_t 0.07. A sign-only
 replay of the scored solves is prepared (`tools/b1d_free_signs.py`, counts only) and **has not been run on a row**.
 
 ## 10. Disclosures on rows seen in development

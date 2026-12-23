@@ -8,7 +8,7 @@ import json
 import os
 import sys
 import time
-from multiprocessing import Pool
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
@@ -76,10 +76,11 @@ def main():
     models = [m for m in ("sa", "kw", "sst") if m in os.environ.get("B1D_MODELS", "sa,kw,sst").split(",")]
     jobs = [(f, m, j, s) for f in FLOWS for m in models for j in (3, 4) for s in (1, 2)]
     key = lambda j: "|".join(map(str, j))
-    with Pool(workers, initializer=quiet) as pool:
+    with ProcessPoolExecutor(workers, initializer=quiet) as pool:      # a dead worker raises
         todo = sorted((j for j in jobs if key(j) not in done),
                       key=lambda j: (j[1] == "kw", j[1] == "kw" and j[0] == "round_wake"))   # round-wake k-omega last
-        for job, res in pool.imap_unordered(one, todo):
+        for solved in as_completed([pool.submit(one, j) for j in todo]):
+            job, res = solved.result()
             done[key(job)] = dict(res, made=MADE)
             CACHE.write_text(json.dumps(done))
             print(f"# {key(job)} {res['first']['status']} {res['second']['status']} "
