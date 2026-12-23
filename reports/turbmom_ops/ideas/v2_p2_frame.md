@@ -112,10 +112,14 @@ the energy mode's exponent; laminar limits (done for this solver).
   committed and pushed before, and I change none of them. For the judge: line 14 is no longer blind to the published model's behaviour either.
 - *Not done:* the energy mode's exponent. In the solution it can't be separated from the forced part, which falls almost as fast.
 
+**The runner** is [`turbmom_v2_p2_lines.py`](../../../validation/turbmom_v2_p2_lines.py), written after the lines and **not run** in its steps "fit" and "lines". Its mechanics were tried at flows that no line uses
+(channel and pipe at Re_τ 7000, Couette at 400 and 3000; only changes were printed): balance of the discrete momentum equation below 1e-12, 100 to 200 cells change U_b⁺ by 0.1% and ln l by at most 0.004,
+two starts agree to 1e-13.
+
 ## 5. Limits and exposures
 
 - The reduction to k and ε assumes a constant vv/k and no change of the blending: it isn't the stress model itself.
 - Reading the route A page for this job, I saw misses of the published model at mild off-row points: stable rotating wall −31%, pipe at N = 1 −59%, Couette −5%, convex wall. None concerns a line above, except
   that the Couette friction miss is known. No score, run or diagnosis file was opened.
 - **Not covered:** rotation, rolls, rough walls, free surface, density. Injection and suction: closed, not discussed.
-- Screens so far: no solve on a condition's case; the check of section 4a solves pipe and channel at three Re_τ without data (6 entries). Section 2 compares two formulas (n = 1, n = 2) and the n = −1 class with a known number: 3 entries.
+- Screens so far: no solve on a condition's case; the check of section 4a solves pipe and channel at three Re_τ without data (6 entries), the runner's trial 4 more. Section 2 compares two formulas (n = 1, n = 2) and the n = −1 class with a known number: 3 entries.
