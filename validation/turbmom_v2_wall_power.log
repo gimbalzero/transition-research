@@ -1,0 +1,22 @@
+fitted damping lengths, same high-speed offset: {'v1': 25.2, 'sqrt': 62.9, 'cube': 71.9}
+
+1. stress at the wall, simulation / version 1
+182.088 power: sim 3.03, rule 3.99
+   y+  sim  rule: [(1, 0.0008, 0.0002), (2, 0.0067, 0.0035), (3, 0.022, 0.0164), (5, 0.087, 0.0945), (8, 0.2442, 0.2989), (10, 0.3536, 0.421), (15, 0.5581, 0.6036), (20, 0.6639, 0.68), (30, 0.7248, 0.7162)]
+   simulation used below y+ 3: friction changes by +0.07%
+   simulation used below y+ 5: friction changes by +0.10%
+   simulation used below y+ 10: friction changes by -2.18%
+   simulation used below y+ 15: friction changes by -5.12%
+   simulation used below y+ 30: friction changes by -6.11%
+543.496 power: sim 3.04, rule 3.99
+   y+  sim  rule: [(1, 0.001, 0.0002), (2, 0.0087, 0.0037), (3, 0.0287, 0.0172), (5, 0.1102, 0.101), (8, 0.2938, 0.3233), (10, 0.4154, 0.4569), (15, 0.6347, 0.6622), (20, 0.7503, 0.7577), (30, 0.8397, 0.8302)]
+   simulation used below y+ 3: friction changes by +0.11%
+   simulation used below y+ 5: friction changes by +0.35%
+   simulation used below y+ 10: friction changes by -0.63%
+   simulation used below y+ 15: friction changes by -2.32%
+   simulation used below y+ 30: friction changes by -2.73%
+
+2. right power, refitted: change of friction at the same flow rate
+sqrt uv = 0.00256 y^3 {109.4: (3.98, 3.98), 150.0: (2.52, 2.52)}
+cube uv = 0.00224 y^3 {109.4: (2.41, 2.41), 150.0: (1.3, 1.3)}
+row guard, wall power: 50 solves compared, 0 of them without a result; declared twins met: row 1 2 times, row 17 1 times, row 18 1 times
