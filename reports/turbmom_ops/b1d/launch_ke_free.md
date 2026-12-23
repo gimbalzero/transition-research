@@ -61,7 +61,9 @@ and one numerical rule: where a re-mesh while placing the level-0 domain does no
 less than 2 %, the last converged state stands. It refuses the published constants on a frozen case except inside the
 comparison tool. Off the rows, with the altered model only: jets, wake and r = 0.6 agree with the first code to 7e-5 or
 better; at r = 0 it comes within 4e-4 of the first code but fails its own domain and mesh checks, so it does not settle
-(`turbmom_b1d_ke_second_mixing_altered.log`). On r = 0.3 with the published constants: 7.5e-5.
+(`turbmom_b1d_ke_second_mixing_altered.log`). *Correction, 2026-12-23:* the first log had 4.1e-4 there; a GitHub run
+on the same processor class (Xeon 8573C, run 51355438366) didn't: both starts failed at level 0. Rounding decides how far an
+unsettled solve comes, so the log no longer prints a difference for it. No verdict used it: r = 0 was never compared. On r = 0.3 with the published constants: 7.5e-5.
 
 **Run and ruling.** The judge ruled the comparison "frozen with limits" at 181ddad7
 (`judge/b1d_ke_second_gate.md` on the session branch), and the coordinator ran it once there; its output is in

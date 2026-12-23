@@ -514,3 +514,10 @@ unwrapped run. With three jobs on one runner that first run was slow, the second
 probably have passed and shown nothing. Now the clock starts as a chosen solve begins, half way through the case, and waits a
 tenth of what the uninterrupted wrapped run needed from there on. The pass condition is unchanged: the kill must land and the
 resumed result must equal the uninterrupted one, byte for byte. The log was remade; its three timed lines have a new label.
+
+### B1D k-epsilon second code, altered mixing layer r = 0 (CI run 51355438366, pool6; script repaired, 2026-12-23)
+`turbmom_b1d_ke_second_mixing_altered.py` differed on an Intel Xeon 8573C, class `x86v4-skylakex`, the class of the committed log: both
+starts of the second code failed at level 0 where the log had an unsettled solve 4.1e-4 from the first code. So a class reference
+cannot cover it. r = 0.6 agreed as before. The page had r = 0 as "does not settle" and compares nothing there; what the log printed
+for it was the end point of a solve without a result. As for the floors log before, such a solve now prints no value (it goes to
+stderr), and the page says that the 4e-4 was one run's. Nothing is hidden by it: "settled False; agrees False" is still compared.

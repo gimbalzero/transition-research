@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """The two k-epsilon codes on the mixing layers r = 0 and r = 0.6 with the ALTERED model (turbmom_b1d_ke_free_altered.json,
 NOT Launder-Sharma): frozen cases, never solved here with the published constants.  Printed: relative differences and
-whether each code settled.  No spreading rate is printed and no target is read."""
+whether each code settled.  A solve that didn't settle has no result: how far it came depends on rounding (r = 0: within 4e-4 of
+the first code on one machine, failed from both starts on another of the same class), so that goes to stderr and no difference
+is printed for it.  No spreading rate is printed and no target is read."""
 import hashlib
 import math
 import sys
@@ -30,11 +32,16 @@ def case(flow):
     lines = [f"{flow} (altered): first code {first['status']}; second code settled {got['settled']}"]
     for mult, start in got["starts"].items():
         if "error" in start:
-            lines.append(f"  second code start x{mult:g}: FAILED {start['error']}")
+            print(f"{flow}: second code start x{mult:g}: FAILED {start['error']}", file=sys.stderr, flush=True)
     finest = [v for v in first["finer_grids"][0]["values"] if v is not None]
     d, df = got["S"] / first["value"] - 1, got["S"] / finest[-1] - 1
     agrees = math.isfinite(d) and abs(d) <= 1e-3 and got["settled"]
-    lines.append(f"  second/first - 1: {d:+.1e} (accepted grid), {df:+.1e} (finest grid); agrees {agrees}")
+    text = f"  second/first - 1: {d:+.1e} (accepted grid), {df:+.1e} (finest grid); agrees {agrees}"
+    if got["settled"]:
+        lines.append(text)
+    else:
+        print(flow + text, file=sys.stderr, flush=True)
+        lines.append("  the second code did not settle: no difference printed; agrees False")
     return lines
 
 
