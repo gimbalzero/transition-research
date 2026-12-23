@@ -22,7 +22,7 @@ import turbmom_v2_hst_rehearsal as rules  # noqa: E402  (the rehearsed rules and
 IJ = ("11", "22", "33", "12")
 RAW = [f"{n}_{c}" for n in ("R", "Pi_rapid", "Pi_slow", "eps", "R_line", "eps_line") for c in IJ]
 FACTOR, SHORTEST, LEAST = 2., 40., 8                      # line 13
-TRIGGER = .05                                             # rule 1: difference of the mode's shares that calls for the repeat
+TRIGGER = .05                                             # rule 1: above this difference of the mode's shares reading 1 is open
 DELTA = np.array([1., 1., 1., 0.])
 
 
@@ -129,10 +129,12 @@ def readings(st):
     r, k = three_runs([s.q for s in runs], [s.C for s in runs], nu)
     notes = [f"box error times {k:.2f}"]
     sa, sa2, se = (s.share for s in runs)
-    if max(sa, sa2, se) > .10 or max(abs(sa - se), abs(sa2 - se)) > TRIGGER:
-        r0, k0 = three_runs([s.q0 for s in runs], [s.C0 for s in runs], nu)
-        r = ["open"] + [u if u == v else "open" for u, v in zip(r[1:], r0[1:])]
-        notes.append(f"mode rule: rapid part and L repeated without the mode (box error times {k0:.2f}); reading 1 open")
+    r0, k0 = three_runs([s.q0 for s in runs], [s.C0 for s in runs], nu)       # T1: always repeated without the mode
+    r = [r[0]] + [u if u == v else "open" for u, v in zip(r[1:], r0[1:])]
+    notes.append(f"rapid part and L repeated without the mode (box error times {k0:.2f})")
+    if max(sa, sa2, se) > .10 or max(abs(sa - se), abs(sa2 - se)) > TRIGGER:  # T2: reading 1 has no recipe
+        r[0] = "open"
+        notes.append("mode's share: reading 1 open")
     return r, notes
 
 
