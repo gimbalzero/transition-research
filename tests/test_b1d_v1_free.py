@@ -1,0 +1,210 @@
+"""tools/b1d_launch_v1_free.py: its list, its refusals, the join and the checks.  Records are invented; the only flows
+solved are off-row cases.  No benchmark row is solved."""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests"), str(ROOT / "src")]
+import b1d_adapter as A  # noqa: E402
+import b1d_launch_v1_free as L  # noqa: E402
+import b1d_score as S  # noqa: E402
+import test_b1d_adapter as T  # noqa: E402
+
+ROWS = S.load_rows()
+FREE = [r for r, row in ROWS.items() if row["family"] == "F7"]
+CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/v1_cases.json").read_text())["cases"]
+WALL = (L.RUN3 / "answers.json").read_text(encoding="utf-8")
+invented_checkouts = T.invented_checkouts                    # autouse: "the file at a commit" is the file there
+
+
+def test_the_list_is_the_free_parts_and_nothing_else():
+    parts, ids, rows = L.listing()
+    assert len(parts) == 7 and set(ids) == set(FREE) and all(s == "free" and m == "v1" for m, s, _ in parts)
+    assert sum(rows[i]["scored"] for i in ids) == 5
+    assert not any(rows[i]["flow"] in A.V1_HELD_BACK for i in ids)
+    every = L.ALL_PARTS(L.runner_args(".", 4))
+    assert [p for p in every if p not in parts] and all(p[1] == "wall" for p in every if p not in parts)
+
+
+def test_the_solver_files_are_those_of_run_3(monkeypatch):
+    L.same_as_run3()
+    monkeypatch.setattr(A, "sha256_of", lambda p: "0" * 64)
+    with pytest.raises(SystemExit, match="run 3"):
+        L.same_as_run3()
+
+
+def answers(path, columns, rids, status="pass"):
+    path.write_text(json.dumps(dict(answers=[dict(row_id=r, column=c, status=status) for c in columns for r in rids])))
+    return path
+
+
+def test_start_waits_for_all_three_standard_models(tmp_path):
+    scored = [r for r in FREE if ROWS[r]["scored"]]
+    two = answers(tmp_path / "two.json", L.OTHERS[:2], scored)
+    third = answers(tmp_path / "third.json", L.OTHERS[2:], scored)
+    with pytest.raises(SystemExit, match="after the standard models"):
+        L.published_first([two], ROWS)
+    with pytest.raises(SystemExit, match="after the standard models"):
+        L.published_first(None, ROWS)
+    L.published_first([two, third], ROWS)
+    with pytest.raises(SystemExit, match="--run-rows"):
+        L.main(["start", "--out", str(tmp_path / "run")])
+    assert not (tmp_path / "run").exists()
+
+
+def run_dir(tmp_path, diff=1e-5, failed=(), extra=None):
+    """invented free-shear records and their invented check."""
+    run = tmp_path / "run"
+    (run / "records").mkdir(parents=True)
+    prov = dict(commit="0" * 40, script="invented",
+                source_sha256={f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in A.V1_SOURCES},
+                tool_sha256={f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in A.TOOLS})
+    report = {}
+    for n, rid in enumerate(FREE + list(extra or [])):
+        doc = dict(format=A.RECORD_FORMAT, model=A.V1, solver="free" if ROWS[rid]["family"] == "F7" else "wall",
+                   provenance=prov, rows={rid: T.record_row(rid)}, run=T.RUN)
+        path = run / "records" / f"v1_free_{n:03d}.json"
+        path.write_text(json.dumps(doc))
+        states = [dict(node=0.0, continuous=1e-5, cut=dict(steps=0, residual=0.0, at_f=0.0))] * 3
+        report[rid] = dict(record_sha256=A.sha256_of(path), second_code=dict(rel_difference=diff, failed=None),
+                           starts=[dict(start=k, states=states, failed=list(failed)) for k in (1, 2)])
+    (run / "free_check.json").write_text(json.dumps(report))
+    return run
+
+
+def others_docs():
+    return [str(ROOT / "reports/turbmom_ops/b1d" / run / "answers.json") for run in ("run1", "run2")]
+
+
+def test_the_join_keeps_the_wall_answers_byte_for_byte(tmp_path):
+    run = run_dir(tmp_path)
+    out = tmp_path / "joined"
+    before = hashlib.sha256((L.RUN3 / "answers.json").read_bytes()).hexdigest()
+    assert L.main(["join", str(run), "--others", *others_docs(), "-o", str(out)]) == 0
+    text = (out / "answers.json").read_text(encoding="utf-8")
+    assert text.startswith(WALL[:WALL.rindex("\n ]")])
+    assert hashlib.sha256((L.RUN3 / "answers.json").read_bytes()).hexdigest() == before
+    doc = json.loads(text)
+    assert doc["answers"][:112] == json.loads(WALL)["answers"]
+    assert sorted(a["row_id"] for a in doc["answers"][112:]) == sorted(FREE)
+    page = (out / "page.md").read_text(encoding="utf-8")
+    (_, mine), = L.verdicts(doc, ROWS)[1].items()
+    passed = sum(mine.get(r) == "pass" for r, row in ROWS.items()
+                 if row["scored"] and row["flow"] not in A.V1_HELD_BACK)
+    assert f"**{passed} of 115 rows passed, final check (2 injection/suction rows) not run.**" in page
+    calibration = [x for x in page.splitlines() if x.startswith("| Its own calibration rows |")][0]
+    others = [x for x in page.splitlines() if x.startswith("| All other rows |")][0]
+    assert calibration.endswith("of 50 |") and others.endswith("of 65 |")
+    assert "no evidence for the rule" in page and "upper branch" in page and "uniqueness" in page
+    assert "principle-c1 (version 1)" in page and "Free shear" in page
+
+
+def test_a_mixing_row_on_which_the_codes_differ_is_not_run(tmp_path):
+    run = run_dir(tmp_path, diff=2e-3)
+    assert L.main(["join", str(run), "-o", str(tmp_path / "j")]) == 0
+    doc = json.loads((tmp_path / "j" / "answers.json").read_text())
+    assert not {a["row_id"] for a in doc["answers"]} & set(FREE)
+    assert "Not run, and counted as not passed" in (tmp_path / "j" / "page.md").read_text()
+    assert "rows without a published verdict" in (tmp_path / "j" / "page.md").read_text()
+
+
+@pytest.mark.parametrize("fault, message", [("check", "failed its check"), ("record", "not about these records"),
+                                            ("missing", "not exactly the free-shear rows"),
+                                            ("wall", "not exactly the free-shear rows"), ("run3", "never edited")])
+def test_the_join_refuses(tmp_path, capsys, fault, message):
+    run = run_dir(tmp_path, failed=["invented"] if fault == "check" else (),
+                  extra=["channel.Ub.Re186"] if fault == "wall" else None)
+    out = L.RUN3 if fault == "run3" else tmp_path / "j"
+    if fault == "record":
+        path = sorted((run / "records").glob("*.json"))[0]
+        path.write_text(path.read_text() + " ")
+    if fault == "missing":
+        sorted((run / "records").glob("*.json"))[0].unlink()
+    assert L.main(["join", str(run), "-o", str(out)]) == 2
+    assert message in capsys.readouterr().err
+    assert not (tmp_path / "j").exists()
+
+
+@pytest.mark.parametrize("name", ["plane_jet_src", "round_jet_src", "round_wake_src", "mixing_r03"])
+def test_states_of_off_row_cases_satisfy_the_unclipped_equations(name):
+    case = CASES[name]
+    flow = "mixing_layer" if name.startswith("mixing") else case["flow"]
+    for n in (200, 400):
+        value, res = L.solve_state(flow, case.get("r"), n, 1, 1e-8, case.get("source_amplitude", 0.0))
+        assert value == (L.V.mixing(case["r"], n)[0] if flow == "mixing_layer"
+                         else L.V.jet(flow, n, 1, 1e-8, 1.0, case["source_amplitude"])[0])
+        assert L.passes(res, 1e-8) == [] and res["continuous"] < L.CONTINUOUS
+
+
+@pytest.mark.parametrize("name", ["plane_jet_src", "mixing_r03"])
+def test_the_check_sees_a_wrong_state(monkeypatch, name):
+    case = CASES[name]
+    if name.startswith("mixing"):
+        real = L.V.mixing_shoot
+
+        def off(r, lo, hi, a, b, Fa, n, **kw):              # the state returned is not a solution: F(a) moved
+            return real(r, lo, hi, a, b, Fa * 1.001, n, **kw)
+
+        value = L.V.mixing(case["r"], 200)[0]
+        args = []
+        monkeypatch.setattr(L.V, "mixing_shoot", lambda r, lo, hi, a, b, Fa, n, **kw:
+                            args.append((a, b, Fa, n, lo, hi)) or real(r, lo, hi, a, b, Fa, n, **kw))
+        assert L.V.mixing(case["r"], 200)[0] == value
+        a, b, Fa, n, lo, hi = args[-1]
+        monkeypatch.setattr(L.V, "mixing_shoot", off)
+        res = L.mixing_nodes(case["r"], (a, b, Fa, n), lo, hi)
+    else:
+        S_, _, _, _, xe = L.V.jet(case["flow"], 200, amp=case["source_amplitude"])
+        res = L.jet_nodes(case["flow"], S_ * 1.001, xe, 100, case["source_amplitude"])
+    assert L.passes(res, 1e-8)
+
+
+def test_the_shards_hold_the_free_parts_once_each(monkeypatch):
+    monkeypatch.setattr(L.R, "all_parts", L.free_parts)          # what `shard` does
+    got = [p for k in (1, 2, 3, 4) for p in L.R.shard_parts(L.runner_args(".", 4), k, 4)]
+    assert sorted(got) == sorted(L.listing()[0])
+
+
+def test_check_prints_residuals_and_no_value(monkeypatch, tmp_path, capsys):
+    """the check's own bookkeeping on invented records and a stand-in state; nothing is solved."""
+    run = run_dir(tmp_path)
+    parts = {f"v1_free_{n:03d}.json": rid for n, rid in enumerate(FREE)}
+    monkeypatch.setattr(L.R, "require_permission", lambda *a: None)
+    monkeypatch.setattr(L.R, "part_path", lambda out, m, s, i: run / "records" / list(parts)[i - 83])
+    value = {rid: T.record_row(rid)["solves"]["main"]["starts"][0]["values"] for rid in FREE}
+    good = dict(node=0.0, front=-1.0, continuous=1e-6, half=0.0, edge=0.0, cut=dict(steps=0, residual=0.0, at_f=0.0),
+                signs=dict(min_length=1.0))
+    state = []
+
+    def stub(flow, r, n, start, tol, amp=0.0):
+        rec = state[-1]
+        return (rec["value_tight"] if tol == rec["tol_tight"] else rec["values"][rec["grids"].index(n)]), dict(good)
+
+    real = L.check_start
+    monkeypatch.setattr(L, "check_start", lambda flow, r, rec, k: state.append(rec) or real(flow, r, rec, k))
+    monkeypatch.setattr(L, "solve_state", stub)
+    monkeypatch.setattr(L, "second_code", lambda flow, r, v: (1e-6, None))
+    monkeypatch.setattr(L, "passes", lambda res, tol: [])
+    assert L.check(run) == 0
+    out = capsys.readouterr().out + (run / "free_check.json").read_text()
+    assert out.count("PASS") == 7 and not any(format(v, ".6g") in out for vs in value.values() for v in vs)
+    monkeypatch.setattr(L, "solve_state", lambda *a, **k: (-1.0, dict(good)))        # another state than recorded
+    assert L.check(run) == 1 and "value differs" in capsys.readouterr().out
+
+
+def test_start_launches_only_the_free_launcher(monkeypatch, tmp_path):
+    calls = []
+    monkeypatch.setattr(L.R, "require_permission", lambda *a: None)
+    monkeypatch.setattr(L.R, "all_parts", L.ALL_PARTS)           # put back after `start` changes it
+    monkeypatch.setattr(L.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
+    monkeypatch.setattr(L, "same_as_run3", lambda: None)
+    docs = answers(tmp_path / "a.json", L.OTHERS, [r for r in FREE if ROWS[r]["scored"]])
+    assert L.main(["start", "--out", str(tmp_path / "run"), "--after", str(docs), "--run-rows"]) == 0
+    assert len(calls) == 4
+    for k, cmd in enumerate(calls, 1):
+        rest = cmd[cmd.index("--") + 1:]
+        assert rest[1].endswith("b1d_launch_v1_free.py") and rest[2:5] == ["shard", "--shard", f"{k}/4"]
