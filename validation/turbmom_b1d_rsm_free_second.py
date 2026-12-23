@@ -15,6 +15,10 @@ Discretisation (staggered finite differences on a uniform grid; NOT a cell finit
   * normal stresses and omega are Newton unknowns through their logarithms, so every iterate has them positive;
     pseudo-transient Newton with a complex-step Jacobian; a start-up added viscosity is taken down to exactly zero.
 
+A grid solve whose three stages all fail is tried again from the transferred state with each unknown times 1 + 1e-13
+N(0,1), fixed seeds 1, 2, 3 (every case, start and grid; the first attempt is always unperturbed).  Seeds 1 to 3 were
+known to work, on mixing_r03 start 1 at 25600 cells, when this rule was written.
+
 Cases: mixing_r03 (published constants); plane_jet, round_jet, plane_wake (ALTERED constants only).  The round wake is
 listed in frozen_inputs.json and is not solved (parent's answer, 2026-12-23).
 Nothing from which a spreading rate, width or scale could be read is printed; values go to a JSON file only.
@@ -810,7 +814,36 @@ def levels_and_domain(name, start, pb, x, c, n0):
     return None, "unconverged (domain)"
 
 
-def grid_sequence(name, level, pb, x, c, start, nmax=25600):
+RETRY_SEEDS = (1, 2, 3)
+# The one solve whose first attempt is known to be decided by round-off (reports/turbmom_ops/b1d/
+# rsm_free_second_rounding.md): (case, start, cells).  It prints the same line on every machine.
+ROUND_OFF_SOLVE = ("mixing_r03", 1, 25600)
+
+
+def resolve_grid(pb, x, start):
+    """A grid solve from the transferred state.  If every stage of resolve() fails, again from that state with each
+    unknown times 1 + 1e-13 N(0,1), for the fixed seeds in turn; the first that converges is taken.  Returns resolve()'s
+    result and a record of what happened (seed None: the first, unperturbed attempt, or none converged)."""
+    out = resolve(pb, x)
+    record = {"cells": pb.n, "first_attempt_failed": not out[1], "seed": None, "converged": bool(out[1])}
+    named = (pb.name, start, pb.n) == ROUND_OFF_SOLVE
+    if named:
+        say(f"  start {start}: cells {pb.n}: whether the first attempt converges here is decided by round-off; "
+            "what happened on this machine is in the values file")
+    if out[1]:
+        return out, record
+    for seed in RETRY_SEEDS:
+        out = resolve(pb, x * (1 + 1e-13 * np.random.default_rng(seed).standard_normal(x.size)))
+        if out[1]:
+            record.update(seed=seed, converged=True)
+            if not named:
+                say(f"  start {start}: grid {pb.n}: first attempt failed; converged from the state changed by 1e-13, "
+                    f"seed {seed}")
+            break
+    return out, record
+
+
+def grid_sequence(name, level, pb, x, c, start, records, nmax=25600):
     """Refine at fixed level and domain.  Returns list of (cells, S) and status."""
     hist = []
     n = pb.n
@@ -822,7 +855,8 @@ def grid_sequence(name, level, pb, x, c, start, nmax=25600):
         _, width, nut, _ = quantities(hist[-1][2], hist[-1][3])
         pbn = Problem(name, n, hist[-1][2].dom, ambient_for(level, width, nut), c)
         xn = transfer(hist[-1][2], hist[-1][3], pbn)
-        xn, ok, it, res = resolve(pbn, xn)
+        (xn, ok, it, res), record = resolve_grid(pbn, xn, start)
+        records.append(record)
         if ok:
             xn, pbn, ok = converge_ambient(name, n, pbn.dom, level, xn, pbn, c, f"start {start}")
         if not ok:
@@ -884,7 +918,8 @@ def run_case(name, n0=400):
             continue
         level, pb, x = out
         node_table(pb, x, f"start {start}, ambient level {level}")
-        hist, gstatus = grid_sequence(name, level, pb, x, c, start)
+        solves = []
+        hist, gstatus = grid_sequence(name, level, pb, x, c, start, solves)
         tight = tight_check(hist[-1][2], hist[-1][3], start)
         Ss = [h[1] for h in hist]
         nut = quantities(hist[-1][2], hist[-1][3])[2]
@@ -893,7 +928,7 @@ def run_case(name, n0=400):
         say(f"[{name}] start {start}: status {gstatus}; laminar: {'yes' if laminar else 'no'}")
         result["starts"][start] = {"status": gstatus, "level": level, "laminar": laminar, "tight_change": tight,
                                    "cells": [h[0] for h in hist], "S": Ss, "S_final": Ss[-1],
-                                   "cells_final": hist[-1][0], "domain_half": hist[-1][2].dom}
+                                   "cells_final": hist[-1][0], "domain_half": hist[-1][2].dom, "grid_solves": solves}
         finals[start] = (hist, level)
         json.dump(result, open(OUT.format(name), "w"), indent=1)
     # the two cold starts on the same discrete problem
