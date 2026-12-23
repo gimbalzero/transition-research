@@ -17,4 +17,4 @@ The round-wake sweep is not in the list.
 
 ## Off-row cases of spec and compare (case by case, tools/b1d_free_case.py)
 
-spec mixing r = 0.9 (3 blocks) and compare sweep r = 0.05 to 0.85 (96 lines): 60 of 99 done, 60 identical.
+spec mixing r = 0.9 (3 blocks) and compare sweep r = 0.05 to 0.85 (96 lines): 96 of 99 done, 96 identical.
