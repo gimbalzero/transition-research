@@ -27,3 +27,10 @@ The first four were found by feeding `closed_files.py` made-up calls (it answers
 Points 1 to 3 are changed as proposed; 4: the vault's README is off the list, its data files stay on; 5: written in the guide; 8: the next session start says
 that the hooks are off. 6: the map is the coordinator's page and theirs to decide. 7 stays. Each change has a test.
 Real calls at 8adb082 (Leopold): grep for the closed path, a heredoc printing it, `wc -l` and `find` on `b1d/run3` passed; Read of `b1d/distance.md` still refused.
+
+## A broken hook (Leopold, at 4a36882, local copy only)
+**Nothing blocked.** With `def broken(:` atop `closed_files.py`, Read, `git status` and Grep ran; atop `common.py`, Read and `git status` ran. No way out was needed.
+The warning **reached my context**, on every such call: `PreToolUse:Read hook additional context: WARNING: the hook closed_files did not run (it broke before it could say
+why) and let this through UNCHECKED. Tell the lead of tools; .claude/hooks/README.md`. Whether the person watching sees it, I can't tell.
+With `common.py` broken each Bash call warns twice, the second for `before_push`, also when nothing is pushed. Both files restored; Read of `b1d/distance.md` refused again.
+New machine after the pause: the start-up message came again, the packages line only (no map on resume). A broken `session_start.py` was not tried.
