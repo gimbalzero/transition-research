@@ -503,6 +503,16 @@ accepted solve the residual over the size of the terms that move it (|R| / (|J| 
 the wall flows, 2.5e-9 for the sink and supersonic. This is the script, not a test the row records passed: they keep no
 states.
 
+## 21. Saved progress for a repeated part (nothing of 52dfa9cf changes)
+
+`tools/b1d_rsm_saved.py` wraps `solve` and `march` of the checkout's solvers from outside: each finished solve and its
+driving value go to disk, and a restarted `part` takes them up again. The record names the file and its hash
+(`provenance.saved_progress`). Log `validation/turbmom_b1d_ssglrr_saved.log`, off the rows (rotating pipe, channel,
+compressible channel): killed with SIGKILL, inside or between solves, and resumed equals uninterrupted, byte for byte,
+6 of 6. One stand-in part also ran through the wrapper in the checkout of 52dfa9cf. **Nothing is saved inside a solve**:
+one Newton step on 25600 cells takes about 3 s, so a solve of the row procedure (200 steps, or 600 of the march) costs
+at most about half an hour of repeated work. It is used only if part 032 is lost again.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
