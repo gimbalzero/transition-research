@@ -3,13 +3,13 @@
 **Status: a paper study, not the start of version 2** ([fourth decision](version2_direction.md), judged). 2026-12-23. No split data opened, ours or published. Numbers: `validation/turbmom_v2_rapid_law_state.py`, `turbmom_v2_rapid_law_form1.py`, each with its log (linear theory and algebra only).
 - **Ledger 141:** the stress alone doesn't fix the rapid part, so **any form needs a declared closure assumption.**
 - **Untested in slow shear,** where T-ID's slow runs fit without trouble. **No broken assumption of a version is named.**
-- **Limits:** at most three forms, until 27 December, 12:00 UTC. *Every form tried is counted; so far: one, form 1, passed its test against linear theory.* No form is chosen because rotating data prefer it.
+- **Limits:** at most three forms, until 27 December, 12:00 UTC. *Every form tried is counted; one of three: form 1. It passed against linear theory and stopped as a law.* No form is chosen because rotating data prefer it.
 
 ## Answer
 1. **The stress isn't enough, and neither is the stress plus one more tensor, nor plus two.** The exact rapid part needs a fourth-rank average over directions. Stress R, dimensionality D and stropholysis Q\* fix all of it *exactly and without any constant,* except **five numbers in plane flow** (nine in general). Those five are the closure.
 2. **Theory doesn't supply them.** With R, D and Q\* all given, the rapid part can still lie anywhere in a range 0.7 to 1.4 S k wide per number. Setting the five to zero beats a stress-only model at small strain and is no better at large. **One closure assumption without a constant does far better in linear theory: form 1, section 4.**
 3. **Coefficients that follow the state through the stress alone are therefore a fit, not a consequence.** Every published way of doing it brings constants set on linear theory or on shear data.
-4. **It isn't a law yet.** It turns R and D into the rapid part, and D is not known in any steady flow without one more balance, with at least one constant (section 5). My odds that this ends in a law fixed by theory plus allowed data, before the stresses at R = 0 are asked: 20% (7% before form 1).
+4. **Outcome: stopped (section 5).** With its own D and Q\* the law has two sets of constants that fit plain shear equally well, and by the rule fixed beforehand it can't be told from SSG at R = 0. The closure itself stands, for known D and Q\*, in linear theory.
 
 ## 1. What theory and symmetry say
 n is the direction of an eddy's wave vector, M_ijkl = < u_i u_j n_k n_l >. The rapid part is 2 B_mn (M_nimj + M_njmi), with B the mean gradient plus the Coriolis part. **Exact, for shear and rotation alike.**
@@ -126,6 +126,31 @@ The first term is an average, over the eddies, of what the mean flow does to one
 4. *The question at R = 0, P/ε = 1:* with the stresses put in, (0.18, -0.13, -0.15) as a stand-in for the measured ones, the law finds D and Q\* from their balance and gives the three rapid numbers. Beside it at the same stresses: SSG's linear part, LRR, and the best constant set from allowed data (T-ID's slow runs: g1\* 0, g3\* 0, g4 1.42, g5 1.03).
 5. *The law's uncertainty,* per number, in quadrature: form 1's error (the larger at S t 2 and 4, R = 0); half the change between A3 and Q\* = 0; the spread when g1 and c_D are set source by source; the measured error, 0.007. 
 6. **"Differs" from a set:** at least one number is off by more than twice that uncertainty. **If it doesn't differ from all three sets, the study stops.** No other value, weighting or rate is tried.
+
+### Result: the stop line fires
+Rules in 86114593, before the run; numbers: `validation/turbmom_v2_rapid_law_set.py` / `.log`.
+
+**1. Plain shear doesn't fix the constants. Two sets meet the two numbers exactly, and both pass the check.**
+
+| | g1 | c_D | b_33 off by (limit 0.040) | rapid part at R = 0, P/ε = 1: 11-22, 33, 12 |
+|---|---|---|---|---|
+| larger g1 | 6.4 | 5.5 | -0.025 | -0.13, 0.14, 0.20 |
+| smaller g1 | 3.5 | 11.3 | +0.031 | -0.30, 0.20, 0.24 |
+| *SSG's linear part; LRR; T-ID's slow runs* | | | | *-0.29, 0.15, 0.25; -0.39, 0.17, 0.24; -0.31, 0.14, 0.28* |
+
+- With Q\* = 0 no solution was found from six starts, so half of A3's uncertainty couldn't be computed. Two of the seven sources have none either.
+
+**2. The question at R = 0: the law does not differ from all three sets.** By the rule fixed beforehand the largest difference is 1.2 times the uncertainty from SSG and 1.4 from T-ID's set; only LRR's is just above 2. **The study stops.**
+
+**3. The rule didn't foresee two solutions, and that matters.** It took the first one found for each source, which mixes the two and widens the spread. *For information:* the larger-g1 solution taken alone would differ from all three sets (4 to 7 times its uncertainty); the smaller one can't be told from SSG (0.7). **I don't use this to go on:** choosing the first because it differs would be choosing by the wanted outcome, and nothing on the calibration list prefers it. The split at R = 0 could decide, but then it would *set* a constant, not test a law.
+
+**4. The warning stands above both.** Where the exact answer is known, the law with its own D and Q\* makes a third too much shear stress. Both solutions carry that error.
+
+**What broke, named:** A2, that a rate c_D for D can be fixed from stresses alone; and A1 in use: form 1 is good at *given* D and Q\*, not good enough to find them.
+
+**What stands:** form 1 as a closure of the five numbers when R, D and Q\* are known, in linear theory. It would need measured D, or its nonlinear part, from a source that isn't a pressure split. I know of none held here.
+**What this doesn't show:** anything about the class of stress laws, about slow shear, or about a benchmark row. One form of three was tried; **I propose no second:** theory forces none, and the missing piece is D's nonlinear part, not the rapid closure.
+**Saved:** the R = 0 production runs, about 3 machine-days, have no frozen law to test.
 
 ## 6. Seen, and not checked
 - **Rotating data seen:** of Brethouwer's runs, k, the per-rate errors of an earlier screen of rapid terms, ratios of the slow part, three slow values at R = 0; P1's comparison at R = -1; the first estimates of T-ID's rotation test; the held rotating pipe's stress balances. **They choose no form here.**
