@@ -141,21 +141,23 @@ W is unproved. Failing it is no refutation and passing it no evidence, so it is 
 *Withdrawn:* that a limit settles y√τ/ν against y⁺ (the choice behind Result 87's 19 points stays open), and that curvature acts in wall units. The limit doesn't select a form; other data, such as boundary layers along thin cylinders, might, but none are held here.
 The line rests; version 1 isn't changed for it.
 
-**Reopened the same evening: a measurement** ([data, readings and limits](../../../data/thin_cylinder_neves1992/README.md); [Felix's check](thin_cylinder_check.md)). A simulation of flow along a thin cylinder with **no second wall,** radius 43 and 21 wall units. Three people read its stress figure, one of them blind; they agree.
+**Reopened the same evening: a measurement** ([data, readings and limits](../../../data/thin_cylinder_neves1992/README.md); [Felix's check](thin_cylinder_check.md); [judge Noor](../judge/thin_cylinder_reading_audit.md): **UPHELD WITH LIMITS**, this part corrected to the ruling). A simulation of flow along a thin cylinder with no second wall. The only wording that may go to people with ideas, verbatim:
 
-> **Around a thin cylinder the eddies are not shorter than in a plane channel of similar Re_τ, at equal y⁺ from 15 to 30, although the stress has fallen much further:** at y⁺ 30 to 0.41 of the wall stress at radius 21 and 0.56 at radius 43, against 0.84 in the channel.
+> "In one 1992 simulation of flow along a cylinder (radius 21 and 43 wall units, one wall, stress-free outer edge), the mixing length at equal y+ from 15 to 30 is the same, within about 0.1 to 0.15 in ln, as in a plane channel at Re_tau 182, and probably shorter, by roughly 0.1 to 0.15, than in a channel at high Re_tau. The total stress at y+ 30 is 0.41 and 0.56 of the wall value, mostly because it spreads over a larger area. Which channel is the right partner is open. The eddy viscosity is lower than in the channel."
 
-| ln of the mixing length, mean over y⁺ 15 to 30 | radius 43 | radius 21 |
-|---|---|---|
-| simulation, against a channel at Re_τ 182 | +0.03 | 0.00 |
-| simulation, against a channel at Re_τ 5186 | −0.12 | −0.15 |
-| version 1, against its own length at constant stress | −0.29 | **−0.46** |
+| ln of the mixing length, mean over y⁺ 15 to 30 | simulation | version 1's formula on the exact stress, same comparison | version 1 minus simulation |
+|---|---|---|---|
+| (a) against the channel at Re_τ 182: radius 43 / 21 | +0.03 / 0.00 | −0.17 / −0.33 | −0.20 / −0.34 |
+| (b) against the channel at Re_τ 5186: radius 43 / 21 | −0.12 / −0.15 | −0.29 / −0.46 | −0.17 / −0.31 |
 
-- **Version 1 shortens the eddies there two to three times too much** (in ln). About half comes from its stress and radius factors, half from the damping; both read the falling stress. That is the direction of its known fault at a thin inner wall: too short a length gives too little friction.
-- The far-set strength of the two inventors gives −0.61 at radius 22, the driving-eddy form −0.58 to −0.77. Both are far outside.
-- **Two facts side by side:** a stress that falls through a channel goes with a shorter length; a stress that falls around a cylinder adds nothing to that. No exact statement tells them apart: the equations for the fluctuations contain neither τ nor r τ. Using r τ for τ isn't the repair either: it asks for almost no shortening on the cylinder and for twice the channel's effect in a pipe.
-- **No clean second flow is held** ([Nadia's list](fast_falling_stress_held.md), conditions only, no profile opened). The sink flow would fit, but we hold no profiles and every K is a row. Two 2-D bumps with an accelerated stretch are doubtful: eddies carried in from upstream could give "not shorter" by history alone. **Decided:** they stay closed unless the judge finds a gap they could fill.
-- *Limits:* one source, from 1992, short averages, read from a plot; the size is good to about 0.1, the statement "not shorter" better than that. The flow isn't on the calibration list: **it may refute a form, it may not set or choose one.** Felix and I knew the direction of version 1's fault. Not judged; it enters no brief before that.
+- **Which channel is the right partner is open, so (a) and (b) always appear together.** Against a channel with the same driving force in wall units, or the same loss of r τ, the cylinder's length is shorter by 0.10 to 0.14 (judge). The data don't choose.
+- **Version 1's length is too short at radius 21 by about 0.31 to 0.34,** more than the uncertainty. At radius 43 the gap is marginal and only indicative. This is its formula on the exact stress, not a solve and not a friction result.
+- **Use as a test:** only radius 21, a form evaluated on the exact stress and compared like for like, off by clearly more than about 0.2; never the sole ground for discarding a form, never to set or choose one.
+- The far-set strength of the two inventors (−0.61 at radius 22) and the driving-eddy form (−0.58 to −0.77) were computed by their examiners; the judge didn't check these numbers.
+- **Not shown:** that stress lost and stress spread act differently; that the eddies ignore curvature or the falling stress; any trend between the two radii; anything beyond y⁺ of about 40.
+- *Withdrawn (my wording):* "the eddies are not shorter"; "a stress that falls around a cylinder adds nothing to that"; "not shorter" known better than 0.1; "two to three times too much"; version 1's −0.29 and −0.46 set beside (a).
+- **No clean second flow is held** ([Nadia's list](fast_falling_stress_held.md), conditions only, no profile opened). The sink flow would fit, but we hold no profiles and every K is a row. Two 2-D bumps with an accelerated stretch are doubtful, because eddies carried in from upstream could mask a shortening. **Decided:** they stay closed. What the judge found missing is the sampling error and the right partner, and a bump gives neither.
+- **Decided: no line W5 for round two.** A test that may not discard a form alone can't be a kill line. The examiner may report it beside the lines.
 
 **First ideas** ([Marta](../ideas/wall_layer_marta.md), [Idris](../ideas/wall_layer_idris.md), separately, from the brief alone; not tested). Both arrive at carriers whose strength was set by the stress near y⁺ 51 to 53 and not where they act, which gives an even shortening of the length; and at an average of the shear over a reach for the shape at constant stress.
 Two cautions. The agreement is weak evidence: an even shortening of that size asks for a common factor of about 1 − 26/Re_τ, whatever the picture. And both say themselves that the two parts are one idea and not yet one equation. They resemble the driving-eddy form stopped in S-DAMP-4, so the archive is searched before anything is tested.

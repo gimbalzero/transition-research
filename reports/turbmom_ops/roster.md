@@ -51,6 +51,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Tomas** | prior art on near-wall damping (Clara) | history of near-wall models | equations over reputations | done |
 | **Lena** | second code for the split between unequal walls (Clara) | numerical analysis | trusts nothing that only one code has shown | done: form B fails as written; the coordinator calls the second code good work |
 | **Agnes** | limits on a thin cylinder | judge | neutral | done: unsound as written |
+| **Noor** | reading of the thin cylinder | judge | neutral | done: upheld with limits |
 | **Hanna** (called Ruth in files of 2026-12-23) | archive search on far-set strength (Clara) | archivist | places and numbers, no opinions | done |
 | **Nora** (called Vera in files of 2026-12-23) | test lines for the wall-layer cards (Clara) | examiner | neutral | done |
 | **Hilde** | blind reading of an old figure (Clara) | reading printed plots | trusts a value only when two readings agree | done |

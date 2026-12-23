@@ -1,6 +1,7 @@
 # Thin cylinder without a second wall: the reading checked, and what the equations contain
 
-**Status:** Felix, 2026-12-23, asked by Clara ([direction page](direction_two_walls.md), [data](../../../data/thin_cylinder_neves1992/README.md)). Not judged. This flow may refute a form, never choose one.
+**Status:** Felix, 2026-12-23, asked by Clara ([direction page](direction_two_walls.md), [data](../../../data/thin_cylinder_neves1992/README.md)). This flow may refute a form, never choose one.
+**Judged since** ([Noor](../judge/thin_cylinder_reading_audit.md): upheld with limits; note by Clara). Superseded below: "not shorter at all" (no difference resolved, to about 0.1 to 0.15, and only against that channel), and "2.3 to 3.6 times too much" (say the difference, about 0.31 to 0.34 at radius 21). The judge didn't check section 2.
 Script: [turbmom_neves_check.py](../../../validation/turbmom_neves_check.py), `.log` beside it. *Not blind:* I knew Clara's numbers and the direction of version 1's fault.
 
 ## 1. The reading is fair, and the conclusion holds

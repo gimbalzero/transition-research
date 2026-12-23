@@ -45,5 +45,9 @@ for c, (d, a) in CASE.items():
         if 15 <= y <= 30:
             mean.setdefault(c, []).append((g["5186"][0], g["182"][0], m))
         print(f"{c}   {y:3d}   {t:.2f}   ({1 - y / Re['182']:.2f})      " + "   ".join(f"{g[n][0]:+.2f} ({g[n][1]:+.2f} to {g[n][2]:+.2f})" for n in ("5186", "182")) + f"      {m:+.2f}")
+    own = np.mean([v1(y, 1 - y / Re["182"], 1.0) for y in (15, 20, 25, 30)])
+    m = np.mean(mean[c], 0)
+    print(f"{c}   like for like, mean: version 1 minus simulation, against 5186 {m[2] - m[0]:+.2f} ({m[2]:+.2f} and {m[0]:+.2f}), "
+          f"against 182 {m[2] - own - m[1]:+.2f} ({m[2] - own:+.2f} and {m[1]:+.2f})")
     print(f"{c}   mean over 15, 20, 25, 30: " + ", ".join(f"{n} {v:+.2f}" for n, v in zip(("against 5186", "against 182", "version 1"), np.mean(mean[c], 0))))
 print("figure's own channel against Lee & Moser at 182, stress: " + ", ".join(f"y+ {y}: {read['channel', y][0] - (1 - y / Re['182'] - np.interp(y, flat['182'][:, 1], flat['182'][:, 3])):+.3f}" for y in (10, 15, 20, 25, 30, 40)))

@@ -2,6 +2,8 @@
 
 *Nadia, for Clara and Ada, 2026-12-23. Stage 1: a list from READMEs, file and column headers.* **No profile opened, plotted or computed.** Purpose: a second case beside the [thin cylinder](../../../data/thin_cylinder_neves1992/README.md) (stress at y⁺ 30: 0.56 and 0.41; not yet judged).
 
+> **Note by Clara, after the [ruling](../judge/thin_cylinder_reading_audit.md):** the cylinder's length is "the same within about 0.1 to 0.15" as in the channel at 182, and which channel is its right partner is open. So the contrast in remark 2 doesn't decide anything, and the line at the end would need a like-for-like V (version 1 there minus version 1 in the channel at 182) and a new signature before use. Decided: the bumps stay closed.
+
 ## Answer
 
 **No clean one.** Of the 1-D flows we hold, none off the rows has both profiles and a stress that falls that fast. Two 2-D flows with an accelerated stretch are **doubtful.** The sink flow would have been right, but we hold no profiles, and every K we hold is a row.
