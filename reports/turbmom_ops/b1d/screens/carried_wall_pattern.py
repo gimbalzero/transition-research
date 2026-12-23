@@ -28,7 +28,7 @@ def length(job):
             got.append(rt)
             return s, num * Rt / rt         # so that scale = Rt/Re is the friction velocity reached
         F.to_target = fixed
-        with guard.solve("couette", Re_c=num) as g:
+        with guard.solve("couette", Re_c=num if model != "v1" else 125. * (2.5 * np.log(125.) + 5)) as g:     # version 1: an estimate, its own number after
             r = F.solve(model, "couette", 125., n) if model != "v1" else None
             if model == "v1":               # version 1 by its own Re_tau; its Re_c is compared afterwards
                 r = F.solve(model, "couette", 125., n)

@@ -43,4 +43,5 @@ After the first script was read. Standing error carried over as a ratio of shear
    pipe 361     standing +1.76, low-Re +1.30, outer -3.70; with the linear factor +1.77, +1.31, -3.72 (sum -0.65); left if only the low-Re part is repaired -1.94, by difference -2.01
                 a source off by 0.017 in ln S+ over y+ 10 to 40 moves the low-Re part by 0.96 points
 
-row guard, friction split, second person: 50 solves compared, 0 of them without a result; declared twins met: none
+row guard, friction split, second person: 255 solves compared, 0 of them without a result; declared twins met: none
+closest any evaluation came to a row, before or after: 5.4%
