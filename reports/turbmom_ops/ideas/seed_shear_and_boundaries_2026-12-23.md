@@ -10,7 +10,7 @@
 
 **What it would have to explain, side by side**
 1. Through a low-Reynolds-number channel the stress falls and the eddies are shorter.
-2. Around a thin cylinder the stress falls much more, and they aren't shorter than in such a channel (one old source; blind reading and judge pending).
+2. Around a thin cylinder the stress falls much more, and they aren't shorter than in such a channel (one old source; three readings agree, one of them blind; judge pending).
 
 **What isn't new in it.** Nearly everything. A length from distance alone is Prandtl's; from the shear and its own gradient, von Kármán's; damping by a Reynolds number of shear and distance is old too. That the fluctuation equations hold no mean stress is textbook knowledge.
 **What might be new:** using it as a *requirement*, "no stress as an input", to sort wall-layer laws, together with fact 2 as the test that separates them. No prior-art check was made.

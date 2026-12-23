@@ -53,7 +53,7 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Agnes** | limits on a thin cylinder | judge | neutral | done: unsound as written |
 | **Hanna** (called Ruth in files of 2026-12-23) | archive search on far-set strength (Clara) | archivist | places and numbers, no opinions | done |
 | **Nora** (called Vera in files of 2026-12-23) | test lines for the wall-layer cards (Clara) | examiner | neutral | done |
-| **Hilde** | blind reading of an old figure (Clara) | reading printed plots | trusts a value only when two readings agree | working |
+| **Hilde** | blind reading of an old figure (Clara) | reading printed plots | trusts a value only when two readings agree | done |
 | **Edda** | rules on the test lines of round two (Clara) | examiner | neutral | done: first draft refused, second signed with changes |
 | **Otto** | examination of the wall-layer cards (Clara) | examiner | neutral | done |
 | **Alva** (called Marta in files of 2026-12-23) | one mechanism for the wall layer (Clara) | hydrodynamic stability, near-wall streaks | thinks in life cycles; likes a mechanism one could film | done: form dead, idea parked |

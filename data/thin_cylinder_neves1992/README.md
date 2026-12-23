@@ -15,10 +15,23 @@ Open copy: <https://web.stanford.edu/group/tfsa/TF_reports/TF-054_Neves.pdf>, re
 
 **Exact total stress** (the source's equation 3.2.1, written out): τ⁺ = (a/r) [(a+δ)² − r²] / [(a+δ)² − a²]. The source shows that the computed stress lies on it.
 
-`neves_fig3_6.csv`: −⟨uv⟩⁺ at y⁺ 10 to 40, reading error, exact stress. `digitize.py` makes it and prints `digitize.log`. The shear follows from S⁺ = τ⁺ + ⟨uv⟩⁺, the mixing length from √(−⟨uv⟩⁺)/S⁺.
+**Three readings of figure 3.6.** The one to use is the **blind** one.
+| Reading | By | File |
+|---|---|---|
+| **blind** | someone given only the two page images, no number of ours, no repository (the page's own caption and text were visible) | `blind_reading.csv`, `blind_reading.py` (needs pages 60 and 53 of the PDF at 400 dpi as `figA-060.png`, `figB-053.png`) |
+| first | whoever looked for the source, knowing version 1's fault | `neves_fig3_6.csv`, `digitize.py`, `digitize.log`. Superseded: its channel at y⁺ 10 is 0.03 too low, and its "corrected" column is withdrawn |
+| second | a colleague who knew the first | `validation/turbmom_neves_check.py` |
+
+From y⁺ 15 to 40 the blind values lie within 0.008 of the first reading's. `length.py` turns the blind values into mixing lengths (`length.log`): S⁺ = τ⁺ + ⟨uv⟩⁺, l⁺ = √(−⟨uv⟩⁺)/S⁺.
+
+**Result, blind reading, mean over y⁺ 15 to 30, in ln**
+| | against a channel at Re_τ 182 | against a channel at Re_τ 5186 | stress at y⁺ 30 (channel at 182: 0.84) |
+|---|---|---|---|
+| radius 43 | **+0.03** | −0.12 | 0.56 |
+| radius 21 | **0.00** | −0.15 | 0.41 |
 
 **How good it is**
-- Reading error 0.006 to 0.010 in stress. At y⁺ 40 the shear is a small difference of two numbers, so the length is loose there. Best between 15 and 30.
-- *A check inside the figure:* its plane channel lies 2 to 13% below Lee & Moser's at Re_τ 182. Whether that is the plot, the old simulation or a shift of the axis isn't known. So every result is given twice: as read, and with the same factor put on the cylinders ("corrected"). The truth probably lies between.
-- *Second figure:* U⁺ at y⁺ 40 less U⁺ at 10, read by eye from the source's figure 3.1: 5.3 and 4.4 for `a43` and `a21`; from the shear here 5.2 and 4.5.
-- Averages cover 2.5 and 2.1 δ/u_τ, short by today's standard. No statistical error is stated. Experiments quoted by the source disagree with it near the wall; the source blames the measurements there. Structures that cross the cylinder aren't represented.
+- *Reading error of the stress,* about ±0.003 (2 sigma, the reader's estimate): moves a single length by 0.01 to 0.04 up to y⁺ 30, more at 40.
+- *The figure against itself:* its plane channel lies 0.015 to 0.018 below Lee & Moser's at Re_τ 182, at every height. The cause isn't known. If the cylinder curves were low by the same amount, their lengths would be about 0.1 **longer** still. The statement "not shorter" is safe against that; the size is not better than about 0.1.
+- *Second figure* (mean velocity, blind reading): gain of U⁺ from y⁺ 15 to 30 is 2.50 ± 0.09 and 2.15 ± 0.10 at radius 43 and 21; the stress figure as first read gives 2.56 and 2.22. The reader notes that the dotted log line in that figure lies up to 0.5 above its own caption formula.
+- *The simulation:* averages over 2.5 and 2.1 δ/u_τ, short by today's standard; no statistical error stated; Re_τ 214 and 239, against 182 for the channel. Experiments quoted by the source disagree with it near the wall; the source blames the measurements. Structures that cross the cylinder aren't represented.
