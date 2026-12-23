@@ -97,3 +97,7 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - **A small residual and an agreeing grid pair can both belong to a false state (2026-12-23).** The judge found coarse-grid states of a stress model with a hole of
   collapsed turbulence: solved to round-off, wrong by percents to factors, one on 100 and 200 cells alike, gone at 400. What finds them is a finer grid
   and a second start. Every solver's page shows each accepted value against grids to 3200 and the other start; a pair on 100 and 200 cells is never enough.
+- **"Unconverged" describes our starts, not the model; two agreeing starts don't show a single solution (2026-12-23).** On three rows of a corrected SST column both
+  starts failed, yet the second code found states that the first code then converged in five steps. On another row both starts agreed on a laminar state while a second one existed.
+  Never write "has no solution" from failed iterations. Before a future column is frozen, off the rows, restart each code once from the other's answer.
+- **Agents share one scratch folder (2026-12-23).** A judge tidied up with `rm run*.py` and `pkill -f`. Nothing of value was lost, by luck. Every agent works in its own directory.
