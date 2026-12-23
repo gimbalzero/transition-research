@@ -23,13 +23,15 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
   state. Six rows had a copied start for the second wall (disclosed). Every further solver shows a direct equation residual off the rows before it is trusted.
 - **Free shear:** S-A, SST ([launch 4](b1d/launch4.md)) and k-ω ([launch 5](b1d/launch5.md)) have each run once on the five rows; all sealed and unopened. After the solver's full log replays all three are
   published together. The replays run in the helper's session (`claude/b1d-solver-free`). Then version 1, after its own free-shear statement.
+  The other yardsticks on these five rows (started 2026-12-23 01:00 UTC): k-ε is being prepared for a sealed run (`claude/b1d-ke-free`, judge's gate first); S-A-RC and SST-RC/VRC are identical to their
+  parents there by derivation (`baseline_rc_free.md` on `claude/b1d-baseline-rc`), so no run; SSG/LRR-ω's round-jet test doesn't converge, being diagnosed (`claude/b1d-rsm-free`).
 - Until free shear is scored, these files may not change: `b1d.py`, `b1d_free.py`, `b1d_second.py`, `b1d_rows_map.py`,
   `b1d_run_rows.py`, `b1d_adapter.py`, `b1d_publish.py`.
 
 | Extra yardstick | Branch | State |
 |---|---|---|
 | SSG/LRR-omega (stress transport) | `claude/b1d-baseline-rsm` | **First in the queue: decides version 2's direction.** Six flows (run 1) running at 52dfa9cf, run 2 complete, two-wall cases rerun from each wall's own start at c4559a0f, all unopened. Published in two parts: 99 wall rows first, sink and supersonic (13) after their method is committed ([rulings and decision](judge/b1d_baseline_rsm_wall_gate.md)). Owed: page fixes, part-two freeze, difference check |
-| Launder-Sharma k-ε | `claude/b1d-baseline-ke` | scored once at c75d57e3: 16 of 110 wall rows, [audit](judge/b1d_ke_run1_audit.md) upheld with limits (its one rotation pass is a coincidence; rough walls cannot run; injection/suction not verified; free shear not run). To merge |
+| Launder-Sharma k-ε | `claude/b1d-baseline-ke` | scored once at c75d57e3: 16 of 110 wall rows, [audit](judge/b1d_ke_run1_audit.md) upheld with limits (its one rotation pass is a coincidence; rough walls cannot run; injection/suction not verified; free shear not run). Merged; its free-shear files (`*ke_free*`, `*ke_second_free*`) wait for the free-shear solver: when that is merged, `git checkout 57c6276 --` those eight files |
 | Algebraic structure-based model (Langer & Reynolds 2003) | `claude/b1d-baseline-asbm` | **dropped** 2026-12-22 (857bb5a7): can't be stated from public text. Two forms of its near-wall length pass the test committed first, so the form is not settled |
 | S-A-RC, SST-VRC (side columns on F3, never scored) | `claude/b1d-baseline-rc` | [judged with limits](judge/b1d_baseline_rc_gate.md); running at 214ddad since 18:06 UTC |
 

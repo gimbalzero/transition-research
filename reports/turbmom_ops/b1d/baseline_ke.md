@@ -188,6 +188,18 @@ reference models only; `tools/b1d_ke_answers.py` reads these records (section 14
 | sink: accepted ambient level | 1 on all three sink cases, so the floor test at six or more reductions does not arise | `turbmom_b1d_ke_sinkfloor.log` |
 | free mixing layer r = 0.3 | both codes settle from both starts: S 0.070757 and 0.070763 (+0.008 %). The second code holds floors on k and eps in the free stream that the pages do not state | `turbmom_b1d_ke_free_status.log`, `turbmom_b1d_ke_second_free.log` |
 
+**One floor-log line depends on the processor** (2026-12-23). `turbmom_b1d_ke_sinkfloor.log`, k floor 1e-14, start x1,
+reads "no converged solution" (written on an AVX-512 machine); the CI runner (AVX2) converges there, Re_theta 442.48809.
+On AVX-512 the failure reproduces on the first grid (200 intervals): Newton gives up after 88 steps with a scaled residual
+of 1.3e-4, over the limit; the coupled march then wanders in the free-stream `eps` to its cap of 1500 steps (residual
+7e-6, its change test never met); the split-march fallback ends with a residual of 1. It is the path that fails, not the
+equations: at the same floor AVX-512 solves from start x10, and from the floor-1e-12 state of start x1, with residuals at
+most 2e-11 node by node and Re_theta 442.48811 to 442.48812. With AVX2 kernels emulated on the AVX-512 machine (a
+diagnosis, not a class log) the x1 start converges with a residual of 4e-12 to the CI runner's value; the CI runner's own
+state was not examined. No claim rests on the line: the size of the k floor (values move by at most 1.1e-5 %) stands on
+the other lines. The scored sink rows use floor 1e-12, and in run d8ae3b63de5f all converged from both starts with no
+refused solve.
+
 **F4 (injection and suction): held back** (coordinator, 2026-12-22; `NOT_SOLVED` in the runner) until the judge has
 seen the cause and the fix below. The rows read "not run: not verified".
 

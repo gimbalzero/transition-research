@@ -33,10 +33,15 @@ from scipy.optimize import brentq, root                                         
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tools"), str(ROOT / "validation")]
 from turbmom import b1d_v1 as V                                                                       # noqa: E402
+from verify_logs import machine_class                                                                 # noqa: E402
 
 CASES = json.loads((ROOT / "reports/turbmom_ops/b1d/v1_cases.json").read_text())["cases"]
 # every off-row record of the solver at commit 6da42297, before the check-solve and correction changes
 BEFORE = ROOT / "reports/turbmom_ops/b1d/v1_records_before_check_solves.json"
+# the machine class (verify_logs.machine_class) they were made on.  Rounding differs between classes, so bit equality
+# can be tested on this one only; on another, every number must agree within AWAY of the step-2 limit and all else exactly.
+BEFORE_CLASS = "x86v4-skylakex"
+AWAY = 0.1
 Q_ = lambda f, a, b: quad(f, a, b, epsabs=1e-14, epsrel=1e-13, limit=400)[0]
 
 
@@ -50,6 +55,23 @@ def case(name):
 def guess(name):
     """friction velocity of the starting guess for an off-row case (any reasonable value: C shows both starts)."""
     return dict(case(name), utau=0.05)
+
+
+def away(fresh, stored):
+    """(largest difference of two records' numbers in units of the step-2 limit, 1e-3 of the stored value; whether
+    everything else, structure, words, flags and grids, is equal)."""
+    if isinstance(fresh, float) and isinstance(stored, float):
+        if fresh == stored:
+            return 0.0, True
+        x = abs(fresh - stored) / max(1e-3 * abs(stored), 1e-300)
+        return (x, True) if math.isfinite(x) else (math.inf, False)
+    if isinstance(stored, dict) and isinstance(fresh, dict) and fresh.keys() == stored.keys():
+        parts = [away(fresh[k], stored[k]) for k in stored]
+    elif isinstance(stored, list) and isinstance(fresh, list) and len(fresh) == len(stored):
+        parts = [away(a, b) for a, b in zip(fresh, stored)]
+    else:
+        return 0.0, type(fresh) is type(stored) and fresh == stored
+    return max((x for x, _ in parts), default=0.0), all(ok for _, ok in parts)
 
 
 # --------------------------------------------------------------------------------------------------- A. exact solutions
@@ -579,7 +601,8 @@ def part_c(name):
     out = V.records(c, qs, limits, beside=beside)
     before = json.loads(BEFORE.read_text())[name]
     plain = {q: {k: v for k, v in beside[q].items() if k not in ("newton_correction", "newton_shift", "failed_checks")} for q in qs}
-    same = json.loads(json.dumps(out)) == before["solves"] and json.loads(json.dumps(plain)) == before["beside"]
+    fresh = json.loads(json.dumps(dict(solves=out, beside=plain)))
+    other_states = False                                  # a state word the stored numbers would not give
     kind = "sink" if c["flow"] == "sink" else "free" if c["flow"] in V.FREE else "wall"
     lines = []
     for q in qs:
@@ -596,6 +619,17 @@ def part_c(name):
                     pass
             got.append(state)
         words = [g[0] if g else "refused" for g in got]
+        stored = []
+        for t in before["solves"][q]["starts"]:
+            for trial in S.STATES:
+                try:
+                    stored.append(S.start_state(dict(t, status=trial), row, siblings, f"{name}.{q}")[0])
+                    break
+                except S.Refused:
+                    pass
+            else:
+                stored.append("refused")
+        other_states = other_states or words != stored
         if any(g is None or g[1] is None for g in got):
             lines.append(f"C {name:22s} {q:15s} states {words}  FAIL")
             continue
@@ -614,8 +648,16 @@ def part_c(name):
             ok = worst != "inf" and worst <= V.HELD_ABOVE
             lines.append(f"C {name:22s} {q:15s} largest Newton correction of its solves {float(worst):.1e}  "
                          f"{'PASS' if ok else 'FAIL'}")
-    lines.append(f"C {name:22s} records, without the fields added since, equal to those of the solver before the "
-                 f"check-solve change: {same}  {'PASS' if same else 'FAIL'}")
+    if machine_class() == BEFORE_CLASS:
+        same = fresh == before
+        lines.append(f"C {name:22s} records, without the fields added since, equal to those of the solver before the "
+                     f"check-solve change: {same}  {'PASS' if same else 'FAIL'}")
+    else:                                                 # equality cannot be tested here: no PASS is printed
+        x, rest = away(fresh, before)
+        equal = rest and not other_states
+        lines.append(f"C {name:22s} stored records are from another machine class: largest difference {x:.1e} of the "
+                     f"step-2 limit, statuses {'equal' if equal else 'DIFFERENT'}"
+                     + ("" if equal and x <= AWAY else "  FAIL"))
     return lines
 
 
@@ -740,7 +782,10 @@ def main():
     for x in lines:
         print(x)
     print("note: the mixing layer's A line is against a numerical reference, not an exact solution")
-    print(f"failed: {sum(x.endswith('FAIL') for x in lines)}")
+    kind = "" if machine_class() == BEFORE_CLASS else (
+        f"  (stored records are from {BEFORE_CLASS}, this machine is {machine_class()}: compared within {AWAY} of the step-2 "
+        "limit, not for equality)")
+    print(f"failed: {sum(x.endswith('FAIL') for x in lines)}{kind}")
 
 
 if __name__ == "__main__":

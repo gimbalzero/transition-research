@@ -473,6 +473,12 @@ Found by the 1-D solver helper, the judge and the targets check, before any mode
   found that at an SST limiter switch the solver's one-sided differences give 1.4e-5 to 3.8e-5 where central differences give about 1.5e-7, so that a
   correct state could be ruled "unconverged" ([report](../judge/b1d_solver_wall_diffcheck2.md), Q6). The correction is measured with central differences. The threshold, the acceptance line and
   the solve itself do not change. A small correction alone does not prove a right answer: SST has spurious exact solutions on coarse grids, which the finer grids expose.
+- **2026-12-23, valid states only** (section 4, step 3; coordinator, under the owner's authority; [ruling](../judge/b1d_kw_sink_omega_sign.md)). For every
+  solver version made after this date and every run that uses it, a value is accepted only if: k and the ω variable are positive at every interior node,
+  on every solve a record rests on; the residual is evaluated on the actual unknowns, not clipped ones; and acceptance does not rest on the correction or
+  its shift alone. Reason: on an emulated second processor class, k-ω sink-flow states with an invalid ω passed the correction test. Published results
+  stand: the judge scanned the k-ω and SST wall parts, except injection/suction. Runs already sealed get a check of the signs before they are opened.
+  No row, target, limit or status changes.
 
 ## 13. Limits of the freeze
 Every table of results on these rows repeats the ones that apply.
