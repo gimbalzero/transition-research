@@ -1,0 +1,27 @@
+1. VISCOUS SUBLAYER, wall units (nu dU/dy = tau exactly, l = 0)
+  convex, no pressure gradient, tau = a/r:   U+ less a ln(r/a): 0
+  pipe, tau = r/a:                           U+ = y - y**2/(2*a)
+  first terms in 1/a:  convex y - y**2/(2*a) | pipe y - y**2/(2*a) | Rao's variable in a pipe, a ln(a/r): y + y**2/(2*a)
+
+2. FIRST ORDER IN CURVATURE.  chi = +1/a convex, -1/a pipe, 0 channel; alpha = slope of tau+ at the wall
+  slope of the stress at the wall: d(r tau)/dr = -G r gives alpha = -G - chi.  Convex, G = 0: -1/a ; pipe, G = 2/a:  -1/a
+  deviation from the flat constant-stress wall at equal radius in wall units: convex = 2*Dch - Dpipe  (Dch: channel of half width a+; Dpipe: pipe of radius a+)
+
+3. WIRE LIMIT: a -> 0 with the drag per length fixed, F = a u_tau^2 (tau = F/r).  Nothing may depend on a except an additive constant of U
+  viscous length: nu^2/F; in wall units nu/(a*u_tau) with a the radius (so 1/a+)
+  damping variable, for r >> a (distance -> r):  version 1, d sqrt(tau)/nu -> sqrt(F)*sqrt(r)/nu  free of a;   d u_tau/nu -> sqrt(F)*r/(sqrt(a)*nu)  not
+  Rao's a u_tau ln(r/a)/nu -> sqrt(F)*sqrt(a)/nu * ln(r/a), not
+  length, version 1: kappa r (a/r)^p (r/a)^q     over kappa r: a**(p - q)*r**(-p + q)
+  length, same with p = q                        over kappa r: 1
+  length, y sqrt(r/a)                            over kappa r: sqrt(r)/sqrt(a)
+  length, mean circumference, y (1 + y/2a)       over kappa r: r/(2*a)
+  length, conformal kappa r ln(r/a):              over kappa r: ln(r/a)
+  version 1's exponent p - q = 0.287: factor at r/a 2, 4, 10, 100: 0.82, 0.67, 0.52, 0.27
+  with l = c r and no viscosity: dU/dr = sqrt(F/r)/(c r), so U(inf) - U(r) = 2*sqrt(F)/(c*sqrt(r))
+
+4. DOES THE LIMIT PICK A FORM?  length = kappa y (force ratio)^p g(r/r_w), force ratio = r tau/(r_w tau_w).  Version 1: g = rho^(q - p).  Needed: g finite at rho -> infinity; slope at rho = 1 from the pipe
+  form                       slope at 1   rho = 0.3   0.5    0.8  |  2      3      4      infinity
+  version 1                  -0.287       1.41        1.22   1.07 |  0.82   0.73   0.67   0.00
+  g1 ((1 + 1/rho)/2)^(2s)    -0.287       1.56        1.26   1.07 |  0.85   0.79   0.76   0.67
+  g2 1 + s(1/rho - 1)        -0.287       1.67        1.29   1.07 |  0.86   0.81   0.78   0.71
+  g3 ((1 + 1/rho^2)/2)^s     -0.287       1.68        1.30   1.07 |  0.87   0.84   0.83   0.82
