@@ -1,0 +1,12 @@
+Slow runs, steady states and log layer; made-up errors of T-ID's size; 8 sets each; frozen limit for 'it matters' 0.15
+true law       form                chi2/dof      error of the window's lower end: mean, rms    error of b12(-1/2)/b12(0): mean, rms, largest
+SSG, linear    5: all             0.70 to 1.01        -0.02  0.04                                      -0.01  0.06  0.09
+SSG, linear    3: g1, g4, g5      1.07 to 1.19        +0.28  0.28                                      -0.12  0.16  0.29
+SSG, linear    2: LRR's c1, c2    1.07 to 1.31        +0.31  0.31                                      -0.22  0.24  0.31
+LRR            5: all             0.70 to 1.03        -0.02  0.03                                      +0.01  0.05  0.09
+LRR            3: g1, g4, g5      0.71 to 1.01        -0.00  0.02                                      -0.00  0.07  0.11
+LRR            2: LRR's c1, c2    0.73 to 1.01        -0.00  0.01                                      -0.01  0.06  0.09
+between        5: all             0.70 to 1.01        -0.00  0.03                                      -0.01  0.06  0.10
+between        3: g1, g4, g5      0.93 to 1.06        +0.17  0.17                                      -0.15  0.18  0.30
+between        2: LRR's c1, c2    0.92 to 1.13        +0.18  0.18                                      -0.21  0.22  0.30
+   law's own values (lower end, ratio): SSG, linear -1.05, 1.47; LRR -0.74, 1.19; between -0.89, 1.51
