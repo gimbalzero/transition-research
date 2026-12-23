@@ -21,3 +21,10 @@ Written before the start, 2026-12-22. Ruling: [judge](../judge/b1d_free_kw_gate.
 Run cff308ee9009, 22:33 to 22:50 UTC, 2026-12-22: five of five parts written, none failed, none repeated; permission file removed. Nothing opened or displayed.
 "Written" says nothing about the status of a row. The sealed directory's `SHA256SUMS` has the sha256
 4903b2475c4ced1ec0ff42f49ce7eb51b329a3b49756c86013cde15dbd11ac76. Next: the solver's full log replays, then S-A, k-omega and SST together, then the judge.
+
+## Before opening: value-free check for false coarse-grid states (04:20 UTC, 2026-12-23)
+
+`tools/b1d_free_holes.py`, rule and script committed at 63db3d2 before they read a record; it prints yes or no only. All five rows of S-A, SST and k-omega: both
+starts have an accepted pair and agree within the step-2 limit, and every record goes to 3200 intervals or more. Fourteen of the 15 carry no label on a finer grid. The
+one that does is **k-omega at mixing r = 0.6**: it is published with its label and named to the judge in the audit. The label "finer grid failed" was announced
+above as possible; which label it is stays unread until opening.
