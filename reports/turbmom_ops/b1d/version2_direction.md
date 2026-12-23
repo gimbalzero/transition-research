@@ -131,13 +131,26 @@ is decided after the paper study of a new plan, and judged. *May not be written:
    A viscosity of zero where the stress is zero is wrong by exact argument. *Against it, known beforehand:* the form is published (Prandtl 1945), a near relative (D52) is closed negative in the Couette core, channel and pipe must be refitted and may get worse, plain Couette should get worse (version 1 passes none of those rows), and the page was judged unsound as first written.
    *Limits:* counts by family are known to all here; which rows pass, and by how much, sets no constant, form or test line. Calibration list only. Same end: at most three forms, 27 December 12:00 UTC.
 
-### Outcome of both paper studies, 14:05 UTC the same day
+### Outcome of both paper studies, 14:03 UTC the same day
 
 | Study | Ended because | Judge | What is not refuted |
 |---|---|---|---|
-| Rapid coefficients ([page](v2_rapid_law.md)) | plain-shear stresses don't fix the law's return rate; by the rule fixed beforehand it can't be told from SSG at R = 0 | [closure](../judge/v2_rapid_law_form1.md): sound with limits; [stop](../judge/v2_rapid_law_stop.md): upheld with limits | the maximum-entropy closure (a declared choice; other entropies fail), the law itself, stress models as a class |
+| Rapid coefficients ([page](v2_rapid_law.md)) | plain-shear stresses don't fix the law's return rate; by the rule fixed beforehand it can't be told from SSG at R = 0 | [closure](../judge/v2_rapid_law_form1.md): sound with limits; stop, [first](../judge/v2_rapid_law_stop.md) and [second](../judge/v2_rapid_law_stop2.md) audit: upheld with limits; the undetermined rate is the main reason | the maximum-entropy closure (a declared choice; other entropies fail), the law itself, stress models as a class |
 | Supply across the layer ([page](v2_supply_law.md)) | the length by averaged wall distance is 30 to 70% too long from mid-height outward; nothing better than D7 was found | [audit](../judge/v2_supply_law_audit.md): readings and stop upheld with limits, "no form survives" not upheld | supply with another finite length. D7's length passes the study's own lines at all 63 heights, a known answer; D7 misses plane Couette, and its length failed in the boundary layer |
 
 - **No R = 0 production, no version 2 yet, no benchmark row solved.** Best count unchanged: 32 of 115.
 - The coordinator told the owner at 13:57 UTC that no attempt of the supply study gave anything worth building; the audit narrows that to the length it tried.
 - *Next:* a scout who worked on neither study proposes three foundations, one of them a small fitted set on a published form. The choice is written here with its reason and judged before any work on it.
+
+## Fifth decision, 2026-12-23: PROPOSED, at the judge; no work starts before the ruling
+
+**What the scout found** ([report](../ideas/scout_2026-12-23.md)): no strong new physical foundation; first in the ranking, a published one-equation form (Spalart-Allmaras) with its constants fitted once on our calibration list; odds 55% that it raises the best count. Rolls and a spectral length: about 8% each.
+
+**Proposal: version 2 starts from a carried eddy viscosity or intensity, whose constants are fitted once on the calibration list.** *Broken assumptions of version 1, named and audited (ledger 144):* strength and size of the eddies are both local.
+1. **The host is chosen on the calibration list alone, not on the score table.** The scout chose S-A partly because it leads the reference columns; that would be choosing on the test. At most three hosts: S-A's form; carried intensity with D7's length (stress width W); at most one more, named before the plan is judged.
+2. **One bar for every host, written before any fit:** one set of constants for all flows of the calibration list it can compute (channel and pipe at Reynolds numbers that aren't rows, flat plate, homogeneous shear, round wake, and what SPEC section 9 lists besides), each within limits taken from the sources. A host that needs a second set for one flow fails. The best by that bar becomes version 2; if none passes, there is no version 2 from this proposal.
+3. **Beside it, the same bar for version 1r and for each host with its published constants,** so that a pass means something.
+4. **What it is, said plainly:** no new physics (novelty N0 or N1). It is a sounder base: finite viscosity at zero stress, published forms for rough walls and density. The physics that is ours has to be added on top, one broken assumption at a time: Couette, rotation, curvature. *It can't be a full pass:* rotation and curvature (27 rows) and probably plane Couette (6) stay out of reach of these hosts as they are.
+5. **Known against it.** Channel and pipe rows are calibration rows, so much of any gain is calibration and is counted apart. All of us know the counts by family. D7's kind failed on the annulus (Result 87) and on Couette-Poiseuille flow (Result 89), and its length in the boundary layer (D8); by point 2 it may fail at once. Published corrections for rotation and curvature carry constants set on such flows and stay barred.
+6. **Order:** plan page with bar, flows, limits, fit rule and list of hosts; judge's gate; fits; freeze; judge; one scoring on every row except the final check.
+7. **Stops:** no host meets the bar; or the scoring doesn't raise the best count (32 of 115), which then counts as the first version in a row that doesn't.
