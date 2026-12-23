@@ -3,6 +3,11 @@
 Everything a grower needs from the project is on this page or in the files named here. The same page goes to all growers.
 
 ## The facts to explain
+*Added for the second round, for all growers at the same moment (judged; the wording is not to be changed):*
+> In one 1992 simulation of flow along a cylinder (radius 21 and 43 wall units, one wall, stress-free outer edge), the mixing length at equal y+ from 15 to 30 is the same, within about 0.1 to 0.15 in ln, as in a plane channel at Re_tau 182, and probably shorter, by roughly 0.1 to 0.15, than in a channel at high Re_tau. The total stress at y+ 30 is 0.41 and 0.56 of the wall value, mostly because it spreads over a larger area. Which channel is the right partner is open. The eddy viscosity is lower than in the channel.
+
+*Rules of use:* no constant or form may be set or chosen on it. Nothing beyond y+ of about 40. It says nothing about friction or about an annulus.
+
 **The question.** Next to a smooth wall, what physical mechanism makes the mean shear RISE when the shear stress falls away from the wall faster? Explaining that (B) is a full answer; a mechanism that also gives the shape of the layer at constant stress (A) is welcome.
 
 **Notation.** Wall units (friction velocity, viscosity). y+ distance from the wall; S+ = dU+/dy+ mean shear; -uv+ turbulent shear stress; Re_tau = half height or radius in wall units.
@@ -30,6 +35,28 @@ flat plate without pressure gradient: 252 -0.004; 359 -0.018
 - At equal pressure gradient in wall units the pipe's shear rises less than the channel's; at equal Re_tau it rises more.
 - Channel 186 against 2004: the wall-normal stress vv+ falls by 0.42 and -uv+ by 0.19 (in -ln, y+ 10 to 40). Pipe 181 against 1000: 0.45 and 0.21.
 
+**Table by height** *(added for the second round; Clara). Ratios at equal y+ to the channel at Re_tau 5186 (Lee & Moser); l+ = sqrt(-uv+)/S+ with each file's own -uv+. Simulations of one flow scatter by about 0.017 in ln S+: differences of 0.02 mean nothing. Free for a formula, all of them.*
+```
+y+                    5     7    10    15    20    30    40
+channel 109  S+    1.01  1.06  1.12  1.18  1.19  1.15  1.12
+channel 109  l+    0.71  0.72  0.72  0.71  0.71  0.72  0.70
+channel 150  S+    1.01  1.03  1.07  1.10  1.09  1.07  1.06
+channel 150  l+    0.80  0.81  0.82  0.82  0.82  0.83  0.80
+pipe 181     S+    1.02  1.06  1.11  1.15  1.15  1.12  1.09
+pipe 181     l+    0.77  0.78  0.78  0.78  0.79  0.80  0.80
+pipe 361     S+    1.01  1.02  1.04  1.05  1.04  1.02  1.02
+pipe 361     l+    0.89  0.90  0.91  0.92  0.92  0.93  0.92
+pipe 550     S+    1.01  1.02  1.02  1.03  1.02  1.01  1.00
+pipe 550     l+    0.93  0.94  0.94  0.95  0.95  0.96  0.96
+pipe 1000    S+    1.01  1.01  1.01  1.01  1.01  1.00  1.00
+pipe 1000    l+    0.96  0.96  0.97  0.98  0.98  0.99  0.99
+plate 252    S+    1.01  1.01  1.00  0.99  0.98  0.98  1.03
+plate 252    l+    0.96  0.98  1.00  1.01  1.01  1.00  0.94
+plate 359    S+    1.00  1.00  1.00  0.98  0.97  0.97  0.99
+plate 359    l+    0.98  0.99  1.01  1.02  1.03  1.02  1.00
+```
+Sources: channel 109 and 150: K. Iwamoto, Y. Suzuki, N. Kasagi, THTLAB database CH12__PG.WL6 and WL7; Iwamoto (2002), THTLAB ILR-0201; Iwamoto, Suzuki & Kasagi (2002), Int. J. Heat Fluid Flow 23, 678-689. Pipe: El Khoury et al. (2013). Plate: Schlatter & Örlü (2010).
+
 **Rules of the game.** No test that asks which flow it is. Few constants. The picture must have a meaning where the wall stress is zero, on a curved wall, and far from any wall, and it must make sense from a moving or turning point of view.
 
 **What a card must say beside the usual things:** which common assumption about wall layers the idea replaces; how it gives B, or A and B from one cause; which number is exact, which assumed, which constant is left; what it says for a channel and a pipe at equal stress, and why nothing happens on the flat plate;
@@ -51,12 +78,12 @@ what every height or strength becomes where the wall stress is zero, on a curved
 
 ## Data only
 Channels near Re_tau 182 to 186, 543 to 550, 934 to 1000, 2000 and 4180 and the pipe at 495 lie at conditions of benchmark rows. Read their numbers in the table above, but evaluate and fit **no formula of yours** there, not even by hand, and solve nothing there. Free for a formula: the conditions named as free above.
-Anything solved enters `tools/b1d_row_guard.py` first, search points included. If the guard stops you, choose another Reynolds number. Count every evaluation and every solve.
+**Solve only through `ideas/round_2/starter.py`:** it refuses these conditions and asks the row guard before and after every solve, search points included. If the guard stops you, choose another Reynolds number. Count every evaluation and every solve.
 
 ## What stays closed
 Rotating, curved, annular, open, rough and supersonic flows, Couette-type flows with a pressure gradient, jets, the plane wake and mixing layers: data, papers' result tables and the repository's pages alike. In plane Couette flow the brief states one fact (no such fall of the length at Re_tau 93 to 260 over y+ 5 to 15): it may refute, it may not shape.
 Homogeneous shear or strain with rotation: predict it, don't look at it. Also closed: the ledger, results, derivations, judge reports, scores, run pages, maps and distance tables, `b1d/SPEC.md`, `requirements.md`, `goal.md`, `what_a_rule_needs.md`, every other page under `ideas/` (other rounds' cards, librarian, logs, `wall_layer*`, `wall_layer_exam/`,
-`wall_layer_*`, `round_2/wall_layer_lines*`, `round_2/edda_*`, `brief_wall_layer.md`), `b1d/thin_cylinder_check.md`, `b1d/direction_two_walls.md`, anything sealed. AGENTS.md is in your context; don't follow its links there.
+`wall_layer_*`, `round_2/wall_layer_lines*`, `round_2/edda_*`, `brief_wall_layer.md`), `b1d/thin_cylinder_check.md`, `b1d/fast_falling_stress_held.md`, `data/thin_cylinder_neves1992/`, `judge/thin_cylinder_reading_audit.md`, `b1d/direction_two_walls.md`, anything sealed. AGENTS.md is in your context; don't follow its links there.
 Web: papers for the mathematics or the source field are fine; no names or details of the project in a search; no measured results of the closed flows. If you see one by accident, say so on the card.
 
 ## Forms and numbers
