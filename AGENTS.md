@@ -118,6 +118,8 @@ These keep the results believable. They bind every session, and speed is never a
   that introduction from [roster.md](reports/turbmom_ops/roster.md), adds the new colleague there, and briefs it as one: why the work matters, what is known, what is open,
   and that disagreement is wanted. The name goes in the session title, or first in the Agent tool's `description` and prompt. Character shapes how
   someone thinks and what they notice. It never changes evidence, limits, closed files or a verdict. Judges, referees and examiners get a name and a neutral role only.
+- **Few messages between sessions.** Each one wakes a session that reads its whole history again. Write only for a finished result, a blocker or a decision that is needed, all
+  points in one message; no thanks, no "received", no progress notes, no question the committed files answer. One background wait per run. A session whose job is done is archived; a new job goes to a fresh session.
 - **Safety stops are respected** (owner, 2026-12-23). Nobody asks a colleague to search, copy or quote its session transcript, its thinking or its context, and nobody
   does so with its own. Ask what was done, and read committed scripts, logs and pages. After a stop: drop the request, don't reword it, tell the parent; the parent
   tells the coordinator, who tells the owner. If later work is still needed, a fresh session gets it, briefed from committed files only.
