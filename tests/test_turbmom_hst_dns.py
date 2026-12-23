@@ -229,3 +229,28 @@ def test_fluctuation_and_decorrelation_of_the_rapid_11_minus_22():
     assert abs(std / sd - 1) < 0.05
     assert abs(time / ((1 + a) / (1 - a) * dt) - 1) < 0.15              # 9.5 shear times
     assert "0.05" not in line                                             # the mean is not in it
+
+
+def test_the_pilot_s_drift_test():
+    """plan section 5: against the same calculation done as the plan's reference does it (one sample per shear time), on
+    made-up records without and with a known drift in ln k."""
+    import hst_dns_run
+    from scipy.stats import ttest_ind
+    rng = np.random.default_rng(3)
+    noise = rng.normal(0, 0.1, 300)
+    for drift, passes in ((0.0, True), (0.5, False)):
+        lnk = noise + drift * np.linspace(0, 1, 300)
+        rows = _made_up(np.zeros(300), dt=1.0)
+        for i, r in enumerate(rows):
+            r["t"], r["k"] = 100.0 + i, float(np.exp(lnk[i]))
+        b = lnk.reshape(10, 30).mean(1)
+        want = ttest_ind(b[:5], b[5:]).pvalue
+        got = hst_dns_run.drift_p(rows, 1.0, 100.0)
+        assert np.isclose(got, want, rtol=1e-10) and (got > 0.01) == passes
+        line = next(s for s in hst_dns_run.public(rows, 1.0, _Sim(), 100.0) if "drift test" in s)
+        assert f"p = {want:.3g}" in line and ("pass" if passes else "FAIL") in line and f"{lnk.mean():.3f}" not in line
+    short = rows[:250]
+    assert hst_dns_run.drift_p(short, 1.0, 100.0) is None and hst_dns_run.drift_p(rows, 1.0, 0.0) is None
+    longer = rows + [dict(rows[-1], t=100.0 + 500)]
+    assert hst_dns_run.drift_p(longer, 1.0, 100.0) is None
+    assert "not applicable" in next(s for s in hst_dns_run.public(short, 1.0, _Sim(), 100.0) if "drift test" in s)

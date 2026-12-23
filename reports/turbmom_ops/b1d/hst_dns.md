@@ -79,6 +79,10 @@ energy share of the modes with no x or y dependence (`R_line_*`, `line_share`), 
 exactly and grow at S sqrt(-R(1+R)) - nu (2 pi / Lz)^2 (Lz the full width) with no pressure-strain; the test reproduces
 that rate to 1e-8 at R = -0.5.
 
+**Pilot drift test** (plan section 5, commit `7003e27c`): printed as p and pass/fail only, for a record of exactly 300
+shear times from the discard (to one shear time at the end); run a pilot with `--discard 100 --t-end 400`. Any other length
+prints "not applicable".
+
 **Sealed output.** The run driver (`tools/hst_dns_run.py`) prints only fluctuation levels, decorrelation times, the
 largest budget residual, the remeshing loss rate over S k, the line modes' share and the run's size. Means of b and of
 the pressure parts go to `*.means.sealed.json`, every sample to `*.sealed.csv`; checkpoints hold the series too. None of
