@@ -254,7 +254,7 @@ Columns:
 | Head1958 | Head, M. R. (1958). Entrainment in the turbulent boundary layer. ARC R&M 3152. | doi? | D40 §1 (v_E = d[U_e(δ − δ*)]/dx is Head's entrainment rate; named only, not re-read) | ? |
 | Heisel2026 | Heisel, M., Deshpande, R. & Katul, G. G. (2026). On the wall-normal velocity variance in canonical wall-bounded turbulence. J. Fluid Mech. 1033, A30 | 10.1017/jfm.2026.11450 ; arXiv:2510.00363 | prior_art (wildcard active/inactive); read | ? |
 | RodiMansour1990 | Rodi, W. & Mansour, N. N. (1990). One-equation near-wall turbulence modeling with the aid of direct simulation data. CTR Summer Program 1990 | https://ntrs.nasa.gov/citations/19920021412 | ideas/v2_takeover_budget.md (v' as velocity scale, linear length); abstract only | wanted |
-| RodiMansourMichelassi1993 | Rodi, W., Mansour, N. N. & Michelassi, V. (1993). One-equation near-wall turbulence modeling with the aid of direct simulation data. J. Fluids Eng. 115(2), 196 | 10.1115/1.2910124 ; https://ntrs.nasa.gov/citations/19930065242 | ideas/v2_takeover_budget.md; abstract only | wanted |
+| Rodi1993 | Rodi, W., Mansour, N. N. & Michelassi, V. (1993). One-equation near-wall turbulence modeling with the aid of direct simulation data. J. Fluids Eng. 115(2), 196 | 10.1115/1.2910124 ; https://ntrs.nasa.gov/citations/19930065242 | ideas/v2_takeover_budget.md; D27 literature check; abstract only | wanted |
 | Herring1974 | Herring, J. R. (1974). Approach of axisymmetric turbulence to isotropy. Phys. Fluids 17, 859-872 | — | prior_art (snippet) | wanted |
 | Heskestad1965 | Heskestad, G. (1965). J. Appl. Mech. 32 (still-air plane jet). details? | doi? | wanted (data/free_shear_r85 README; R85) | ? |
 | Hickey2013 | Hickey et al. (2013), temporal plane jet. details? | doi? | wanted (R79) | ? |
@@ -634,7 +634,6 @@ Columns:
 | Reynolds1967 | Reynolds, W. C. & Tiederman, W. G. (1967). Stability of turbulent channel flow, with application to Malkus's theory. J. Fluid Mech. 27, 253-272 | 10.1017/S0022112067000308 | src/turbmom/closures.py | ? |
 | Richards1993 | Richards & Pitts (1993), round jet. details? | doi? | wanted (R78) | ? |
 | Rodi1972 | Rodi (1972), algebraic stress model (C_μ as a function of P/ε). details? | doi? | derivations; RESTART; R78 | ? |
-| Rodi1993 | Rodi, W., Mansour, N. N. & Michelassi, V. (1993). J. Fluids Eng. 115, 196. details? | doi? | D27 literature check (abstract only) | ? |
 | Rogers1994 | Rogers, M. M. & Moser, R. D. (1994). Direct simulation of a self-similar turbulent mixing layer. Phys. Fluids 6(2), 903–923 (also AGARD SHL05) | 10.1063/1.868325 | data/mixing_layer_rogers_moser1994; data/free_shear_r85 (rogers_moser1994_shl05); R51, R61–R63, R66, R70–R72, R74, R78, R83, R85, R96, R97; heldout | Drive |
 | Rogers2002 | Rogers, M. M. (2002). J. Fluid Mech. 463 (only its appendix is open). details? | doi? | wanted (R79) | ? |
 | Rotta1951 | Rotta (1951), length-scale equation. details? | doi? | derivations | ? |
