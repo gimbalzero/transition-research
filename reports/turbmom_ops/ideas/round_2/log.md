@@ -92,3 +92,5 @@ No card's result goes to the lead for direction or to the colleague testing the 
 **Layout** (2026-12-23): Selma, an editor new to the round, in a session of layer 3, puts eight cards into one layout, numbers them by lot and builds a branch without history that holds only what the examiners need (`claude/idea-round-1-exam`). Two of the eight are added by the coordinator; Maya hasn't opened them.
 sha256 of the coordinator's key: `3c4a03bf05d28fde205fc180ca4d938402ee7b8fb808322bb43207a454a399f9`. The sha256 of the order follows; the order itself goes to the coordinator only.
 
+**New lines** (lead for direction, 2026-12-23): of two, one is signed (W6) and one dropped. W6 is for laws not killed on W1 to W4; its cut copy goes to the examiners only, after their numbers on W1 to W4 are in. Closed to growers, to Maya and to the examiners: `runa/`, `wall_layer_line_w6.md`, `wall_layer_lines_new_draft.md`, `forced_channel_plan.md`. Results may go to the lead for direction once the examiners' numbers are committed.
+
