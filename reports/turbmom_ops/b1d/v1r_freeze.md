@@ -102,4 +102,4 @@ flows), 18 (the solves behind section 4: 14 pipe, 4 channel) and 2 (the stand-in
 
 ## 8. Not checked
 
-The full test suite; the logs on the second processor class; the second code on the row tool's own grids; the limits' other parts for the channel rows; how the rows' centres were formed.
+The full test suite; the logs on the second processor class, except the check log of section 2, which is identical with its settings emulated; the second code on the row tool's own grids; the limits' other parts for the channel rows; how the rows' centres were formed.
