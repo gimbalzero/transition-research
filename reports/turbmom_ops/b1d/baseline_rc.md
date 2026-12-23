@@ -338,3 +338,8 @@ Built once, the script refused on `curved_channel.Cf_concave.R3.Re87000` (SST-VR
 label for curved R3 says one start has an accepted pair, and this row has none. `tools/b1d_rc_pairs.py` then listed all
 54 rows without values (`rc_pairs.txt`): that row is the only one no label fits. The convex partner row, solved by the
 same part, has a pair in one start. The table script is unchanged.
+
+The table (`rc_table.md`) was then built once, at b86c16a7c (the concave row added as the judge ruled,
+`../judge/b1d_rc_r3_label.md`), from `rc_run/` and the published score files of the session branch at 47161a18d (sha256
+`a0ff6411b29f9b34874342e2f1f038248ecbab81adc8d21beeef59d5c745086b` for `run1/scores_edition2.md`, `e8b72c483ee334bb8916fe08d2f314ed4158415892e98d2bb0c67db376c758a5` for `run2/scores.md`). No script changed after a value was seen. The audit is
+still to come: nothing in it is quoted before that.
