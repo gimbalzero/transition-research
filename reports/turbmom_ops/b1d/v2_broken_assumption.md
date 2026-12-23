@@ -101,7 +101,8 @@ L is measured the same way in both papers, from the exact b equation: L = 2 db/d
 | not decided | anything else |
 
 - The floor 0.040 is a choice: about four times the 0.011 that sampling every 2 shear times costs (judge).
-- The same name in both papers may be said of these two fast papers, not of fast shear in general. A name in one paper is that paper's; the other's silence is not evidence against it.
+- The same name in both papers may be said of these two fast papers, not of fast shear in general.
+- **Changed once, after the first rehearsal and before the second: a name counts only if both papers give the same one.** A name in one paper alone is printed and reads "not decided".
 - *It can't separate* A1, A2 and A3 from each other, nor A4 from A5.
 
 **Rehearsal on made-up data, fixed before it was run** (`validation/turbmom_v2_swap_rehearsal.py`).
@@ -119,6 +120,8 @@ L is measured the same way in both papers, from the exact b equation: L = 2 db/d
 
 - **Acceptance** (coordinator's line, read strictly): 100 sets per world. In every world and for each paper a wrong name in at most 5%. In the rapid world the right name in at least 60%, for each paper.
 - **If it isn't met, this test can't decide,** and that is the report. The rule may be changed once after the rehearsal, not more.
+- **First rehearsal: NOT ACCEPTED** ([output](screens/swap_rehearsal_first.txt)). Rapid fault named in 93% (HOM25-like) and 83% (Brethouwer-like); wrong names at most 2% in the other worlds, **but 25% and 28% where the papers differ.** One paper's own drift can look like a fault of either lump.
+- **The one change:** agreement of both papers, above. The second rehearsal uses new random numbers and 140 sets per world; the acceptance line is the same, now for the common name.
 
 ### Test 2: does the rapid part drift within a run? A reading, after Test 1's text is committed
     X = (φ_11 - φ_22)/(2 b_12) = g5 + g1* (b_11 - b_22),      Y = -1.5 φ_33/b_12 = g4 - 3 g1* b_33      (φ: rapid part over S k)

@@ -1,4 +1,5 @@
 """Rehearsal of Test 1 on made-up data (reports/turbmom_ops/b1d/v2_broken_assumption.md, section 3): right-name and wrong-name rates.
+Second and last version of the rule: a name counts only if both papers give it. First version: b1d/screens/swap_rehearsal_first.txt.
 No measured value is read. Times, shear numbers and errors as in turbmom_v2_tid_madeup.py; the acceptance line was written before the run."""
 import os
 import sys
@@ -91,10 +92,10 @@ def one(job):
 
 
 if __name__ == "__main__":
-    n = int(os.environ.get("SWAP_SEEDS", 100))
+    n = int(os.environ.get("SWAP_SEEDS", 140))
     full = linear_theory(ST[1:])
     drift = np.vstack([[0., 24 / 7, 0.], [needed(B, F) for B, F, _ in full]])
-    jobs = [(w, 5000 + s, drift) for w in WORLDS for s in range(n)]
+    jobs = [(w, 9000 + s, drift) for w in WORLDS for s in range(n)]
     with ProcessPoolExecutor(4) as ex:
         res = list(ex.map(one, jobs, chunksize=5))
     print(f"Test 1 on made-up data, {n} sets per world. Accepted if a wrong name comes in at most 5% everywhere and the rapid world is named in at least 60%")
@@ -107,8 +108,13 @@ if __name__ == "__main__":
             c = [a[0][0] for a in q]
             e = np.array([a[0][1] for a in q])
             good, bad = c.count(right), sum(v not in (right, "not decided") for v in c)
-            if bad > .05 * n or (w == "rapid" and good < .6 * n):
-                ok = False
             print(f"{w:22s} {paper:16s}  {np.median(e[:,0]):.3f}      {np.median(e[:,1]/e[:,0]):.2f}    {np.median(e[:,2]/e[:,0]):.2f}     {c.count('rapid'):4d}  {c.count('lump'):4d}   {c.count('not decided'):4d}        {good/n:4.0%}        {bad/n:4.0%}          "
                   + ", ".join(f"{sum(a[j][0]=='rapid' for a in q)}/{sum(a[j][0]=='lump' for a in q)}" for j in (1, 2)))
+    print("\nThe rule: a name counts only if both papers give the same one")
+    for i, (w, right) in enumerate(WORLDS.items()):
+        c = [a["HOM25-like"][0][0] if a["HOM25-like"][0][0] == a["Brethouwer-like"][0][0] else "not decided" for a in res[i * n:i * n + n]]
+        good, bad = c.count(right), sum(v not in (right, "not decided") for v in c)
+        if bad > .05 * n or (w == "rapid" and good < .6 * n):
+            ok = False
+        print(f"{w:22s} rapid {c.count('rapid'):4d}  lump {c.count('lump'):4d}  not decided {c.count('not decided'):4d}   right name {good/n:4.0%}  wrong name {bad/n:5.1%}")
     print("ACCEPTED" if ok else "NOT ACCEPTED")
