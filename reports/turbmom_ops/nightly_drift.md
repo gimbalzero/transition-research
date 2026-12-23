@@ -384,3 +384,10 @@ and node carry the largest of them.
 (`b1d/sink_kw_free_stream.md`): on AVX2 some states of one start have a non-positive omega variable and do not
 satisfy the k equation; on AVX-512 none does. Its
 `.x86v3-haswell.log` is a full replay on the emulated AVX2 class (Intel Xeon), for the judge's finding, not as drift.
+
+### B1D k-epsilon sink floors (class reference from the runner, coordinator approval, 2026-12-23)
+`turbmom_b1d_ke_sinkfloor.x86v3-haswell.log` is the output of GitHub's own AVX2 runner (CI run 51222857799, artifact
+`replay-diffs-pool1`), not of a replay here. Against the committed log two lines differ. One is rounding (floor 1e-12,
+start x10: two differences of 1e-11 % and less). The other is a status: floor 1e-14, start x1, reads "no converged
+solution" on AVX-512 and converges on this runner (`b1d/baseline_ke.md`, "One floor-log line depends on the processor";
+no claim rests on it).
