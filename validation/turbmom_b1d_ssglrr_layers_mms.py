@@ -172,7 +172,7 @@ def compressible(pipe, F1):
 
 
 # ----- free shear -------------------------------------------------------------------------------------------------------
-def free(flow, shear_only=False):
+def free(flow, shear_only=False, grids=(50, 100, 200, 400)):
     kind, m, r = L.FREE[flow]
     p_ = sp.Rational(m + 1, 2)
     ln2 = sp.log(2)
@@ -231,7 +231,7 @@ def free(flow, shear_only=False):
     ex = numeric(fields)
     op_nodes, op_shear, op_mom = numeric(stress + [eq_w]), numeric([shear]), numeric([mom])
     errs = []
-    for n in (50, 100, 200, 400):
+    for n in grids:
         def source(xc, xf):
             out = np.zeros((xc.size, 7))
             nodes = op_nodes(xc)
