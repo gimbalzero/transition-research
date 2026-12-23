@@ -198,3 +198,60 @@ NOT CHECKED: any record, answer or score; TMR's page itself; own solves of the p
 
 All 112 rows are published together; this replaces the two-part plan. The five CPQS rows and Corenflos intermediate are settled first, by one ruling for this model and the
 three standard ones.
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D SSG/LRR-omega, two-wall grid for six rows  commit=3aac98e3
+VERDICT: FROZEN WITH LIMITS. The six may run at 3aac98e3. Correct the page text (1, 3) before anything is opened.
+
+1. **Freeze** (limits): no run list for the six is committed, and the reason is stated. Section 18 does not say that unopened equal-start results of these rows exist.
+
+2. **Neutral: yes.** Off-row values agree to about 1e-6 from 800 cells. Convergence moves both ways (x1, CPQS type):
+
+| Re, wall ratio | One-wall grid | Graded grid |
+|---|---|---|
+| 4500, 0.033 (your logs) | fails on all to 3200 | converges on all |
+| 9000, 0.08 (mine) | converges from 800 | **fails on 100 to 3200** |
+
+   (limits) So grading does not cure the x1 failure. C12000a has ratio 0.081. An "unconverged" there stands; no second grid change. S-A, k-omega and SST need no change: both their starts converged, and SPEC fixes no grading.
+
+3. **Grid: right.**
+   - Equal walls give the old grid, and doubling is nested exactly. A Corenflos-type case agrees at 1600 cells.
+   - (minor) `interpolate` still uses one-wall nodes; the effect on the transferred field is negligible.
+   - (limits) The weak wall's parameter hits the 0.1 floor in all six rows, so it is not graded "by its own value". It is finer than y+ 0.4.
+   - (limits) The 0.007 difference: my "grid from both walls" was the **rms** grid, equal at both walls, with solver scales changed too. It was not this one. Section 18 wrongly calls it "two-wall", and its 0.007 sentence is garbled.
+
+4. **24-case run: acceptable as it is; it counts.** y+ 0.56 is a resolution matter that step 2 and the finer grids test. (limits) Section 18's reason applies equally to CP3, so disclose the two grid rules. No regraded rerun after opening.
+
+SPEC "Held.": accepted, it is at line 95 here. My search at 182b11b did not find it.
+
+NOT CHECKED: CP3 and CP2 on either grid; graded grids beyond 3200 cells. A diff command wrote record text to a tool-output file; I saw only its file list. No record, answer or score was read. Temporary directory removed.
+
+**Coordinator, about 21:25 UTC:** permission given for the six at 3aac98e3, once. They count whatever they show; no second grid change.
+
+
+---
+
+JUDGE REPORT  mode=GATE  item=B1D SSG/LRR-omega page section 18  commit=4f22c821
+VERDICT: FROZEN WITH LIMITS. Section 18 is sufficient for opening once item 6 is in and the move is on the page. Solver, runner and tests are unchanged from 3aac98e3.
+
+**1. Items 1 to 5: done.** The judge file has no numbered list of six, so I matched them to my findings.
+- The table, 7.4e-9, 1.2e-8 and 7.7e-7 all agree with the committed log. Its rms and two-wall values match my own earlier runs.
+- (limits) The page says equal-start results for Corenflos intermediate were "already in the run records". They come from the 24-case run, which it says was still under way. I found no such record committed, so I cannot confirm it.
+- (minor) My Re 9000 case is not in that log; its source is my report.
+
+**2. New evidence: no ruling changes.**
+- (limits) The first start converges more widely on the rms grid than on the two-wall grid at 0.007 (from 100 cells, against 800), and slightly less at 0.003. So "poor grid" explains the choice made then; it is not shown to be the cause of failure.
+- "Unconverged" still counts as a fail. The page may say: this iteration on this grid; off-row, the same start reached the common solution on another grid. It may not say that the model has no solution, or that the row would converge elsewhere.
+
+**3. Moving five parts: no objection in principle.** Limits:
+- Page and branch at 4f22c821 do not mention the move. It must be committed before the start.
+- The lock and the solved-before check see only their own machine's files. The old machine must be unable to start these parts.
+- A part with any "start" event is not unstarted.
+- Both run lists must be published, and source hashes must match.
+- Near-marginal convergence may depend on the machine; keep the result whatever it shows.
+
+NOT CHECKED: that the five are unstarted; log not replayed. No record, value, status or score was opened. Temporary directory removed.
+
+
+*Coordinator, 2026-12-22 about 22:00 UTC: the six added cases have not started. The setup step in the helper's session was refused by a permission check of the app; nobody worked around it, and the owner has been asked. The move of the five parts waits for the same answer.*

@@ -1,0 +1,24 @@
+{
+ "_comment": "Extreme off-row cases (those the judge named: channel, pipe, annulus, Couette, supersonic, sink; the rest ours) for the code-to-code check of the Launder-Sharma yardstick, beside the normal ones of solver_cases.json. None is a row (validation/turbmom_b1d_ke_common.py checks each against the frozen row map). Inputs as solver_equations.md section 6; 'utau' is only the starting-guess friction velocity. Free shear: the mixing layer r = 0.3 only.",
+ "cases": {
+  "annulus_x": {"flow": "annulus", "alpha": 0.03, "R_b": 8000, "utau": 0.06},
+  "channel_lo": {"flow": "channel", "Re_tau": 200, "utau": 1.0},
+  "channel_x": {"flow": "channel", "Re_tau": 4000, "utau": 1.0},
+  "compressible_channel_x": {"flow": "compressible_channel", "M": 3.0, "Re_b": 25000, "Pr": 0.72, "utau": 0.06},
+  "compressible_pipe_x": {"flow": "compressible_pipe", "M": 3.0, "Re_b": 12000, "Pr": 0.71, "utau": 0.065},
+  "couette_x": {"flow": "couette", "Re_c": 3500, "utau": 0.05},
+  "cp_cheng_x": {"flow": "cp_cheng", "Re": 15000, "utau": 0.06},
+  "cp_cpqs_x": {"flow": "cp_cpqs", "Re": 20000, "P": 0.002, "utau": 0.06},
+  "cp_flowrate_x": {"flow": "cp_flowrate", "Re_q": 5000, "Re_w": 12000, "utau": 0.05},
+  "cp_kkh_x": {"flow": "cp_kkh", "Re_w": 5000, "P": 0.006, "utau": 0.08},
+  "curved_channel_x": {"flow": "curved_channel", "Re_b": 50000, "R": 1.5, "utau": 0.055},
+  "injection_x": {"flow": "injection", "Re_m": 10000, "v_over_Um": 0.008, "utau": 0.06},
+  "open_channel_x": {"flow": "open_channel", "Re_b": 400000, "utau": 0.04},
+  "pipe_lo": {"flow": "pipe", "Re_b": 20000, "utau": 0.06},
+  "pipe_x": {"flow": "pipe", "Re_b": 8000000, "utau": 0.032},
+  "rotating_channel_x": {"flow": "rotating_channel", "Re_b": 80000, "Ro": 3.5, "utau": 0.045},
+  "rotating_pipe_x": {"flow": "rotating_pipe", "Re_b": 100000, "N": 3.0, "utau": 0.045},
+  "sink_hi": {"flow": "sink", "K": 2.65e-06, "utau": 0.05, "delta": 0.02},
+  "sink_x": {"flow": "sink", "K": 1.6e-06, "utau": 0.05, "delta": 0.02}
+ }
+}

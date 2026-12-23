@@ -126,8 +126,10 @@ def v1_records(tmp_path, extra=None):
 
 
 def adapt(tmp_path, out):
-    ans = tmp_path / "answers.json"
-    return A.main(["--records", str(out), "--model", "v1", "-o", str(ans)]), ans
+    """invented records, so without the committed rulings: those are about version 1's real records, by hash."""
+    ans, rulings = tmp_path / "answers.json", tmp_path / "rulings.json"
+    rulings.write_text(json.dumps(dict(rulings=[])))
+    return A.main(["--records", str(out), "--model", "v1", "--rulings", str(rulings), "-o", str(ans)]), ans
 
 
 def test_version_1_reaches_the_frozen_scorer(tmp_path, capsys):

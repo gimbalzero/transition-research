@@ -76,3 +76,24 @@ comparison case per flow had passed; the judge's sweep against the second code f
 - "The change is small" is not "the equation is solved": where k is smaller than the difference step, a solver stopped with an equation unsolved,
   and the check that shared its Jacobian agreed. Every solver prints each equation's residual, evaluated directly, off the rows, before it is trusted.
 - A finding a helper must act on is sent with priority "next": ordinary messages wait for the end of its turn, once for 52 minutes.
+- `check_repo.py` doesn't run the tests, and each push cancels the CI run before it: four tests stayed broken on the session branch for hours, found by a helper.
+  After a change to a file a test reads, records included, run that part of the tests before pushing.
+- An agent's clean-up with a wildcard deleted a folder of the coordinator (two public files, restored). Scratch space is shared: work in a directory made with
+  `mktemp -d`, delete that exact path only, never a pattern.
+- **"The final commit" needs its own green CI run before it is called final (2026-12-22).** The wall solver's last commit was reported with a clean
+  cross-machine rerun and merged; its CI run then failed in four log lanes. Two logs were stale on that branch (newer ones existed elsewhere), three scripts differ
+  on the other machine class. A helper's rerun covers only the scripts it names: ask which, and read the CI run of the exact commit.
+- **After a merge, run `tests/test_validation_imports.py` too (2026-12-23).** The k-epsilon merge brought scripts that import a solver from an unmerged branch; only
+  the b1d tests were run before the push, and CI went red on the import test. A script that needs another branch waits for that branch.
+- **A session that has a solve running must not end its turn (2026-12-23).** One helper's container restarted three times, once 5 minutes after its turn ended, and
+  each time the running solve was lost. Until the solve is written: keep working, or wait
+  in the foreground in pieces under 10 minutes. That is not full protection: the same night two machines were restarted by the host in the middle of a turn,
+  and a solve 3h25 in was lost. A solve over an hour saves its progress (a resume shown bit-identical), or a sealed second copy runs on another
+  machine, with the rule for which copy counts written before either is finished.
+- **Plan every family of rows for every yardstick at the start (2026-12-23).** The free-shear rows of three yardsticks were left out of their launches and
+  nobody was assigned to them until the owner asked. The launch page lists all families, each with a run, a reason, or a named next step.
+- **Test that a state is valid before testing that it is converged (2026-12-23).** A clipped unknown can hide an impossible value: k-omega states with a
+  non-positive omega variable at 2 to 3 nodes had tiny corrections and a tiny clipped residual. Check signs on the unclipped unknowns first.
+- **A small residual and an agreeing grid pair can both belong to a false state (2026-12-23).** The judge found coarse-grid states of a stress model with a hole of
+  collapsed turbulence: solved to round-off, wrong by percents to factors, one on 100 and 200 cells alike, gone at 400. What finds them is a finer grid
+  and a second start. Every solver's page shows each accepted value against grids to 3200 and the other start; a pair on 100 and 200 cells is never enough.

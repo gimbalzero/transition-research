@@ -34,6 +34,10 @@ daily, on main). The old `tests.yml` is removed.
 | lean | not skipped | Installs Lean 4.19.0 and runs `tools/check_claims.py --lean`: every Lean theorem a claims file cites must compile, and, for files that do not set out to deceive (see the threat model in claims/README.md), have no `sorry` and no axioms beyond the standard three, with compiler trust only where declared; it also runs the checker's own tests against the judge's adversarial Lean files |
 | gate | always | **the one check to read**: red if any job failed or was cancelled; skipped jobs are fine |
 
+When a verify-logs lane fails, the fresh output of every script that differed is kept for 7 days as the artifact
+`replay-diffs-<lane>` (`verify_logs.py --save-diffs`). A machine-class log for a runner no one can reproduce is taken from
+it, after it is read line by line against the committed log; it changes no comparison.
+
 - **Skip.** A push to a non-main branch whose commit is already on main runs nothing (the main run covers it).
 - **Base.**
   - Branches and pull requests diff against `origin/main`.

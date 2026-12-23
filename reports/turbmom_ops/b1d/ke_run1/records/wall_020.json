@@ -1,0 +1,133 @@
+{
+ "column": "Launder-Sharma k-epsilon",
+ "format": "b1d-ke-1",
+ "model": "ke",
+ "provenance": {
+  "commit": "c75d57e371b7b2033e6b0a42253b1a25d4d8a5b4",
+  "script": "tools/b1d_ke_rows.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_ke.py": "35d4c7e3be909a8ea3ab8bc4f080a6178e2eebbddaeba9f6116a0d1b390de142",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2"
+  },
+  "tool_sha256": {
+   "tools/b1d_ke_rows.py": "505f682e1d5fc1ff80fba83036877bbe01a2411bb9713c663fde2af247d1eacd",
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c"
+  }
+ },
+ "rows": {
+  "open_channel.Ub.Re1996": {
+   "column": "Launder-Sharma k-epsilon",
+   "failed_checks": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       22.465257568553646,
+       22.51332092230862,
+       22.52549002780317,
+       22.52854396379983,
+       22.529308409005118
+      ]
+     },
+     {
+      "grids": [
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       22.46525756855363,
+       22.513320922905177,
+       22.525490027836998,
+       22.5285439638012,
+       22.529308408933275
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "Re_b": 43650.0156
+   },
+   "newton_correction": {
+    "main": 5.668038874676003e-09
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "scaled_residual": {
+    "largest_accepted_by_grid": {
+     "1600": 7.923542009844832e-11,
+     "200": 7.991351587803043e-13,
+     "3200": 5.698310504836797e-10,
+     "400": 4.636363260137527e-10,
+     "800": 8.008659095132057e-11
+    },
+    "limit": 0.0001,
+    "refused": 0
+   },
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 202.40138917771034,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 22.525490027824976,
+       "values": [
+        22.51332092230862,
+        22.52549002780317
+       ]
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 202.40138917739168,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 22.525490027840586,
+       "values": [
+        22.513320922905177,
+        22.525490027836998
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 21.871131501155816,
+   "w": 0.0086072789273593
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T22:43:50+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.10GHz; host 5bce98f7",
+  "out": "d8ae3b63de5f",
+  "start": "2026-12-22T22:43:48+00:00"
+ },
+ "solver": "wall",
+ "trial": false
+}
