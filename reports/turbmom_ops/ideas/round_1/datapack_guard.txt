@@ -1,0 +1,36 @@
+row guard, idea round 1 data pack: STOPPED before: plane Re_b 19793, Re_tau 998.741: 1.03% from open_channel row 19
+row guard, idea round 1 data pack: STOPPED before: plane Re_b 2892.98, Re_tau 183.085: 1.75% from channel row 0; 1.50% from open_channel row 17
+row guard, idea round 1 data pack: STOPPED before: plane Re_b 43570.1, Re_tau 2021.57: 0.86% from channel row 3; 0.18% from open_channel row 20
+row guard, idea round 1 data pack: STOPPED before: plane Re_b 95684.4, Re_tau 4107.44: 1.71% from channel row 4
+row guard, idea round 1 data pack: STOPPED before: plane Re_b 10030.9, Re_tau 549.916: 0.58% from channel row 1; 0.31% from open_channel row 18
+row guard, idea round 1 data pack: STOPPED before: pipe Re_b 74345: 0.00% from pipe row 11
+row guard, idea round 1 data pack: before pipe Re_b 144580: clear; nearest pipe row 8, 8.7% off
+row guard, idea round 1 data pack: after pipe Re_b 144580: clear; nearest pipe row 8, 8.7% off
+row guard, idea round 1 data pack: STOPPED before: pipe Re_b 233970: 0.00% from pipe row 12
+row guard, idea round 1 data pack: before pipe Re_b 309630: clear; nearest pipe row 9, 8.6% off
+row guard, idea round 1 data pack: after pipe Re_b 309630: clear; nearest pipe row 9, 8.6% off
+row guard, idea round 1 data pack: before pipe Re_b 410860: clear; nearest pipe row 13, 23.5% off
+row guard, idea round 1 data pack: after pipe Re_b 410860: clear; nearest pipe row 13, 23.5% off
+row guard, idea round 1 data pack: STOPPED before: pipe Re_b 536930: 0.00% from pipe row 13
+row guard, idea round 1 data pack: before pipe Re_b 753590: clear; nearest pipe row 10, 23.1% off
+row guard, idea round 1 data pack: after pipe Re_b 753590: clear; nearest pipe row 10, 23.1% off
+row guard, idea round 1 data pack: before pipe Re_b 1.0309e+06: clear; nearest pipe row 14, 23.4% off
+row guard, idea round 1 data pack: after pipe Re_b 1.0309e+06: clear; nearest pipe row 14, 23.4% off
+row guard, idea round 1 data pack: STOPPED before: pipe Re_b 1.3462e+06: 0.00% from pipe row 14
+row guard, idea round 1 data pack: before pipe Re_b 1.795e+06: clear; nearest pipe row 14, 33.3% off
+row guard, idea round 1 data pack: after pipe Re_b 1.795e+06: clear; nearest pipe row 14, 33.3% off
+row guard, idea round 1 data pack: before pipe Re_b 3.105e+06: clear; nearest pipe row 15, 30.4% off
+row guard, idea round 1 data pack: after pipe Re_b 3.105e+06: clear; nearest pipe row 15, 30.4% off
+row guard, idea round 1 data pack: STOPPED before: pipe Re_b 4.4622e+06: 0.00% from pipe row 15
+row guard, idea round 1 data pack: before pipe Re_b 6.1127e+06: clear; nearest pipe row 15, 37.0% off
+row guard, idea round 1 data pack: after pipe Re_b 6.1127e+06: clear; nearest pipe row 15, 37.0% off
+row guard, idea round 1 data pack: before pipe Re_b 7.8061e+06: clear; nearest pipe row 16, 24.3% off
+row guard, idea round 1 data pack: after pipe Re_b 7.8061e+06: clear; nearest pipe row 16, 24.3% off
+row guard, idea round 1 data pack: STOPPED before: pipe Re_b 1.0314e+07: 0.00% from pipe row 16
+row guard, idea round 1 data pack: before pipe Re_b 1.3719e+07: clear; nearest pipe row 16, 33.0% off
+row guard, idea round 1 data pack: after pipe Re_b 1.3719e+07: clear; nearest pipe row 16, 33.0% off
+row guard, idea round 1 data pack: before pipe Re_b 1.8308e+07: clear; nearest pipe row 16, 77.5% off
+row guard, idea round 1 data pack: after pipe Re_b 1.8308e+07: clear; nearest pipe row 16, 77.5% off
+row guard, idea round 1 data pack: before pipe Re_b 3.5724e+07: clear; nearest pipe row 16, 246.4% off
+row guard, idea round 1 data pack: after pipe Re_b 3.5724e+07: clear; nearest pipe row 16, 246.4% off
+row guard, idea round 1 data pack: 12 solves compared, 0 of them without a result; declared twins met: none
