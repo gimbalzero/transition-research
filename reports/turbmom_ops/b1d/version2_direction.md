@@ -37,6 +37,12 @@ then it is called by its published name, and what is ours is one frozen set acro
 | **P3** | rival: a law that isn't a local balance (stress as an integral over eddies of all sizes) | plain channel and pipe, then the same conditions as P1 | it needs a choice that nothing on the list fixes |
 | **D** | which term makes the published model respond too much: pressure, scale equation or wall treatment | off the rows only | - |
 
+**State, 2026-12-23 06:15 UTC.**
+- P1's carrier is a published model, the Interacting Particle Representation Model of Kassinos & Reynolds. Derivation and test lines are with the judge; nothing is compared yet. Its author expects the stop rule to fire (70%).
+  P1 stops if plain shear, or survival at R = -1, or the pipe's share fails (coordinator).
+- P2's paper gives conditions 14 to 16 a form through the scale equation; with the judge. Nothing fitted yet.
+- P3 stopped on paper: every form that isn't a local balance is closed, benched or published, and in a uniform shear such a law adds nothing ([page](../ideas/v2_p3_integral.md), not judged). No new rival until P1 and D report.
+
 Joined, the parts are one derivation: judged, frozen, scored once. Rolls, the six transitional rough rows and free shear have no form in any package. **So version 2 can't be a full pass as things stand;** it is meant to reach the
 27 rotation and curvature rows (P1's own reason may turn out to cover only the 5 pipe rows) without losing the plain ones. My odds: 15% that P1 passes its line, under 2% for a full pass by any version we can name today.
 The two injection rows stay closed for all packages.
