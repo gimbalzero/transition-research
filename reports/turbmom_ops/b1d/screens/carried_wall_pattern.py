@@ -38,15 +38,17 @@ def length(job):
         rt = got[0] if got else 125.
         # f_omega takes nu and wall units from Rt = 125: rescale to the friction velocity reached
         q = rt / 125.
-        y, S, uv = r["y"] * q, r["S"], r["uv"]
+        y, S = r["y"] * q, r["S"] / q
+        uv = r["uv"] if model in ("ssglrr", "v1") else r["uv"] / q          # there -uv is the viscosity ratio times S
+        bal = float(np.max(np.abs(S + uv - 1)))
     else:
         pr = "plane" if kind == "channel" else "pipe"
         with guard.solve(pr, Re_tau=num) as g:
             r = F.solve(model, kind, num, n)
             g.result(Re_tau=num, Re_b=(2 if kind == "pipe" else 1) * num * r["Ub"])
-        rt, y, S, uv = num, r["y"], r["S"], r["uv"]
+        rt, y, S, uv, bal = num, r["y"], r["S"], r["uv"], r["balance"]
     guard.close()
-    return job, rt, np.interp(AT, y, np.sqrt(uv) / S), notes, r["balance"]
+    return job, rt, np.interp(AT, y, np.sqrt(uv) / S), notes, bal
 
 
 if __name__ == "__main__":
