@@ -28,7 +28,7 @@ print("  so p = sigma + c at both, c = 1/r_o and -1/r_i:", sp.simplify(-so + 1 /
 
 print("\nboth are linear in slope and curvature, -(l/(kappa y) - 1)/y:")
 print("  Luchini:", sp.collect(sp.expand((-first / y).subs(p, sig + c)), [sig, c]))
-print("  this frame: K sigma + c/2, K from its constants (3.0 with standard numbers, forced part only)")
+print("  this frame: K sigma + c/2, K from its constants (3.6 with the frame, forced part only)")
 lu = (-first / y).subs(p, sig + c).subs({A1: 1, K: 0.392})
 fr = Kf * sig + c / 2
 for name, s_, c_ in (("channel", 1, 0), ("pipe", 1, 1), ("plane Couette", 0, 0), ("sliding Couette between cylinders, inner wall", 1, -1),

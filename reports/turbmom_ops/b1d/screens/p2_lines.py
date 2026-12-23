@@ -2,8 +2,12 @@
   dry    mechanics only, at Re_tau 7000 (channel, pipe) and Couette 400 and 3000, where only changes are printed: no fit, no data, no line
   fit    sigma_eps, C_L, A1 on U_b+ of five off-row flows; writes p2_constants.json
   lines  every line, fitted and published constants side by side
-Simulations are read as in b1d/screens (Iwamoto and Avsarkisov files are local: only ratios are printed)."""
+"fit" needs committed data only.  "lines" also needs two local files of the Kasagi laboratory (Iwamoto et al. 2002; only ratios are printed):
+https://thtlab.jp/DNS/CH12__PG.WL6 and .WL7 in data/sources/kasagi/, checked against the sums below.  "lines" stops unless the constants file is
+committed.  Changed after the judge's ruling (judge/v2_p2_frame.md, changes 8 to 10) and before the fit; no band moved."""
+import hashlib
 import json
+import subprocess
 import sys
 from multiprocessing import Pool
 from pathlib import Path
@@ -62,39 +66,60 @@ def friction(kind, half, Rt, const, n=200):
     return 100 * ((x / Rt) ** 2 - 1)
 
 
-def data():
-    """simulations: name -> kind, Re_tau, half bulk Reynolds number, ln l as a function of y+."""
-    import contextlib
-    import io
-    screens = ROOT / "reports/turbmom_ops/b1d/screens"
-    sys.path.insert(0, str(screens))
-    argv, sys.argv = sys.argv, ["", str(ROOT / "data/sources/kasagi")]
-    with contextlib.redirect_stdout(io.StringIO()), np.errstate(all="ignore"):
-        import couette_low_re_length as couette
-        import low_re_refit as refit
-    sys.argv = argv
+KASAGI = {"channel 109": ("CH12__PG.WL6", "7ed64ce0df4e52d4c0e52793a67b90fadb0b5a2eaa5ab1f482a2cf88aa54c535"), "channel 150": ("CH12__PG.WL7", "9e021ab153d0d646a054ff70c639cb72150a5077f26e9fff996e85e18969c626")}
+PIPES = {"pipe 180": 2650.0, "pipe 360": 5850.0, "pipe 550": 9500.0, "pipe 1000": 18850.0}        # Re_b/2 of the source
+
+
+def data(names):
+    """simulations: name -> kind, Re_tau, half bulk Reynolds number, ln l as a function of ln y+."""
     out = {}
-
-    def add(name, kind, Rt, half, y, S, uv):
+    for name in names:
+        n = name.split()[1]
+        if name in KASAGI:
+            file, sha = KASAGI[name]
+            path = ROOT / "data/sources/kasagi" / file
+            if hashlib.sha256(path.read_bytes()).hexdigest() != sha:
+                raise SystemExit(f"{file} is not the file the lines were written for")
+            k = kasagi(path)
+            kind, Rt, half, y, S, uv = "channel", *k
+        elif name in PIPES:
+            t = np.loadtxt(ROOT / f"data/wall_budget_dns/pipe_el_khoury/pipe_{n}.dat")
+            kind, Rt, half, y, S, uv = "pipe", t[:, 1].max() / t[:, 0].max(), PIPES[name], t[:, 1], t[:, 6], t[:, 5]
+        else:
+            m, v = (np.loadtxt(ROOT / f"data/wall_budget_dns/channel_lee_moser/LM_Channel_{n}_{t}.dat", comments="%")
+                    for t in ("mean_prof", "vel_fluc_prof"))
+            kind, Rt, half, y, S, uv = "channel", m[-1, 1] / m[-1, 0], np.trapezoid(m[:, 2], m[:, 1]), m[:, 1], m[:, 3], v[:, 5]
         keep = (y > 1) & (y < 0.9 * Rt)
-        out[name] = dict(kind=kind, Rt=Rt, half=half, lnl=CubicSpline(np.log(y[keep]), np.log(np.sqrt(np.abs(uv[keep])) / np.abs(S[keep]))))
+        out[name] = dict(kind=kind, Rt=Rt, half=half,
+                         lnl=CubicSpline(np.log(y[keep]), np.log(np.sqrt(np.abs(uv[keep])) / np.abs(S[keep]))))
+    return out
 
-    LM = ROOT / "data/wall_budget_dns/channel_lee_moser"
-    for n in (1000, 5200):
-        m, v = (np.loadtxt(LM / f"LM_Channel_{n}_{t}.dat", comments="%") for t in ("mean_prof", "vel_fluc_prof"))
-        add(f"channel {n}", "channel", m[-1, 1] / m[-1, 0], np.trapezoid(m[:, 2], m[:, 1]), m[:, 1], m[:, 3], v[:, 5])
-    m = np.loadtxt(ROOT / "data/channel_dns_lm2015/LM_Channel_0180_mean_prof.txt", comments="%")
-    add("channel 182", "channel", m[-1, 1] / m[-1, 0], float("nan"), m[1:, 1], m[1:, 3], 1 - m[1:, 0] - m[1:, 3])
-    for n, half in ((180, 2650.0), (360, 5850.0), (550, 9500.0), (1000, 18850.0)):
-        t = np.loadtxt(ROOT / f"data/wall_budget_dns/pipe_el_khoury/pipe_{n}.dat")
-        add(f"pipe {n}", "pipe", t[:, 1].max() / t[:, 0].max(), half, t[:, 1], t[:, 6], t[:, 5])
-    for name, file in (("channel 109", "CH12__PG.WL6"), ("channel 150", "CH12__PG.WL7")):
-        k = refit.first.kasagi(file)
-        add(name, "channel", k["Rt"], k["half"], k["yf"], k["S"], k["uv"])
-    return out, couette
+
+def kasagi(path):
+    """Re_tau, Re_m/2, y+, dU+/dy+, -uv+ as read by low_re_eddy_damping.py, without running that screen."""
+    import re
+    text = path.read_text(errors="replace")
+    Rt, Rm = (float(re.search(rf"{k} = 2?\*?delta\*\w+/nu = ([\d.]+)", text).group(1)) for k in ("Re_tau", "Re_m"))
+    lines = text.splitlines()
+    i = next(q for q, line in enumerate(lines) if re.search(r"# j +y/delta +y\+ +-uv +d\(u_mean\)/dy", line))
+    rows = []
+    for line in lines[i + 1:]:
+        try:
+            row = [float(v) for v in line.split()]
+        except ValueError:
+            row = []
+        if row:
+            rows.append(row)
+        elif rows:
+            break
+    t = np.array(rows)
+    t = t[np.argsort(t[:, 2])]
+    return Rt, Rm / 2, t[:, 2], t[:, 4], t[:, 3]
 
 
 FIT = ("channel 1000", "channel 5200", "pipe 360", "pipe 550", "pipe 1000")
+ALL = FIT + ("channel 109", "channel 150", "pipe 180")
+LOW, HIGH = np.array([0.3, 0.3, 0.0]), np.array([3.0, 3.0, 6.0])        # bounds, in units of START
 
 
 def ub_error(job):
@@ -103,21 +128,25 @@ def ub_error(job):
 
 
 def fit():
-    sims, _ = data()
+    sims = data(FIT)
     with Pool(4) as pool:
         def errors(x):
             const = {**FIXED, **dict(zip(NAMES, x * START))}
             return 100 * np.array(pool.map(ub_error, [(sims[f]["kind"], sims[f]["Rt"], sims[f]["half"], const, 200) for f in FIT]))
 
-        r = least_squares(errors, np.ones(3), diff_step=1e-3, xtol=1e-6, bounds=([0.3, 0.3, 0.0], [3, 3, 6]))
+        r = least_squares(errors, np.ones(3), diff_step=1e-3, xtol=1e-6, bounds=(LOW, HIGH))
         sv = np.linalg.svd(r.jac, compute_uv=False)
         x, held = r.x, False
         if sv[-1] < 0.01 * sv[0]:
-            r = least_squares(lambda z: errors(np.r_[z, 1.0]), np.ones(2), diff_step=1e-3, xtol=1e-6, bounds=([0.3, 0.3], [3, 3]))
+            r = least_squares(lambda z: errors(np.r_[z, 1.0]), np.ones(2), diff_step=1e-3, xtol=1e-6, bounds=(LOW[:2], HIGH[:2]))
             x, held = np.r_[r.x, 1.0], True
+    free = slice(0, 2 if held else 3)
+    if np.any(np.isclose(x[free], LOW[free], rtol=1e-3)) or np.any(np.isclose(x[free], HIGH[free], rtol=1e-3)):
+        raise SystemExit(f"FAILED FIT: a constant ended on a bound: {x * START}")
+    sv2 = np.linalg.svd(r.jac, compute_uv=False)
     const = {k: float(f"{v:.4g}") for k, v in zip(NAMES, x * START)}
     FROZEN.write_text(json.dumps({**FIXED, **const}) + "\n")
-    print("singular values", *(f"{v:.3g}" for v in sv), "| A1 held at 0.065" if held else "| three fitted")
+    print("singular values", *(f"{v:.3g}" for v in sv), f"| A1 held at 0.065, then {sv2[0]:.3g} {sv2[-1]:.3g}" if held else "| three fitted")
     print("frozen:", {**FIXED, **const})
     print("U_b+ errors, %:", ", ".join(f"{f} {e:+.2f}" for f, e in zip(FIT, r.fun)))
 
@@ -126,12 +155,12 @@ def verdict(ok):
     return "held" if ok else "MISSED"
 
 
-def report(label, const, sims, couette, n):
+def report(const, sims, n):
     """all numbers of the lines on one grid."""
     get = lambda kind, Rt: solve(kind, Rt, const, n)  # noqa: E731
     ref = get("channel", sims["channel 5200"]["Rt"])
     v = {}
-    for name in FIT + ("channel 109", "channel 150", "pipe 180"):
+    for name in ALL:
         s = sims[name]
         v[f"friction {name}"] = friction(s["kind"], s["half"], s["Rt"], const, n)
     low = get("pipe", sims["pipe 180"]["Rt"]), get("channel", sims["pipe 180"]["Rt"])
@@ -148,6 +177,10 @@ def report(label, const, sims, couette, n):
             v[f"15a {name} kappa {kappa}"] = 100 * (np.mean(base) / kappa - 1)
         for a in (60, 80, 100):
             v[f"15b {name} y+ {a}"] = 100 * (np.exp(lnl(r, a) - sims[name]["lnl"](np.log(a))) - 1)
+    own = np.linspace(200, 0.1 * ref["Rt"], 60)                     # the model's own log layer, same power of the stress
+    over = lambda f, at, Rt: np.exp(f(at)) / (at * (1 - at / Rt) ** P_EXP)  # noqa: E731
+    v["15c excess over own log layer, 5200"] = 100 * (np.mean(over(lambda a: lnl(ref, a), band, ref["Rt"]))
+                                                      / np.mean(over(lambda a: lnl(ref, a), own, ref["Rt"])) - 1)
     for Rt in (131.6, 250.0):
         v[f"16a Couette {Rt}"] = float(np.mean(lnl(ref, NEAR) - lnl(get("couette", Rt), NEAR)))
     for name in ("channel 109", "channel 150"):
@@ -165,16 +198,25 @@ def passes(v):
             "10": 0.37 <= v["10 kappa"] <= 0.42 and v["10 uv/k spread %"] <= 20 and v["10 eps y spread %"] <= 20,
             "14a": 3 <= v["14a"] <= 9, "14b": all(v[f"14b y+ {a:.0f}"] > 0 for a in AT),
             "15a": all(4 <= v[f"15a {c} kappa {KAPPA}"] <= 8 for c in ("channel 1000", "channel 5200")),
+            "15c": v["15c excess over own log layer, 5200"] > 0,
             "15b": all(abs(x) <= 3 for k, x in v.items() if k.startswith("15b")),
             "16a": all(abs(x) <= 0.05 for k, x in v.items() if k.startswith("16a")),
             "16b": abs(v["16b channel 109"] - 0.336) <= 0.08 and abs(v["16b channel 150"] - 0.199) <= 0.05,
             "L": abs(f("channel 109")) <= 3 and abs(f("channel 150")) <= 2 and abs(f("pipe 180")) <= 2}
 
 
+# largest change from 200 to 400 cells: a fifth of the line's width; 14b, 15b: 0.5 points, chosen; 15c: 0.5 points, chosen
+GRID = {"friction channel 109": 1.2, "friction channel 150": 0.8, "friction pipe 180": 0.8, "friction": 0.6, "9": 1e-6, "14a": 1.2, "14b": 0.5,
+        "15a": 0.8, "15b": 0.5, "15c": 0.5, "16a": 0.02, "16b channel 109": 0.032, "16b channel 150": 0.02, "10 kappa": 0.01, "10": 4.0}
+
+
+def grid_ok(key, a, b):
+    return abs(a - b) <= next(w for k, w in GRID.items() if key.startswith(k))
+
+
 def starts(const):
     """largest change of ln l over y+ 5 to 100 (5 to 40 at low Re_tau) and of U_b+ from a tenfold start, over the lines' flows."""
-    sims, _ = data()
-    flows = [(s["kind"], s["Rt"]) for s in sims.values()] + [("couette", 131.6), ("couette", 250.0)]
+    flows = [(s["kind"], s["Rt"]) for s in data(ALL).values()] + [("couette", 131.6), ("couette", 250.0)]
     worst = 0.0
     for kind, Rt in flows:
         a, b = (solve(kind, Rt, const, 200, start=x) for x in (1.0, 10.0))
@@ -183,10 +225,18 @@ def starts(const):
     return worst
 
 
+def simulated():
+    """what the simulations themselves give for 15a and 15c, by the same formulas."""
+    sims, band = data(("channel 1000", "channel 5200")), np.linspace(60, 100, 41)
+    over = lambda s, at: np.exp(s["lnl"](np.log(at))) / (at * (1 - at / s["Rt"]) ** P_EXP)  # noqa: E731
+    s = sims["channel 5200"]
+    own = np.mean(over(s, np.linspace(200, 0.1 * s["Rt"], 60)))
+    return [100 * (np.mean(over(q, band)) / KAPPA - 1) for q in sims.values()], 100 * (np.mean(over(s, band)) / own - 1)
+
+
 def one(job):
-    label, const, n = job
-    sims, couette = data()
-    return report(label, const, sims, couette, n)
+    const, n = job
+    return report(const, data(ALL), n)
 
 
 if __name__ == "__main__":
@@ -203,13 +253,20 @@ if __name__ == "__main__":
     elif sys.argv[1:] == ["fit"]:
         fit()
     elif sys.argv[1:] == ["lines"]:
+        git = lambda *a: subprocess.run(["git", "-C", str(ROOT), *a, "--", str(FROZEN)], capture_output=True, text=True).stdout  # noqa: E731
+        if not git("ls-files") or git("status", "--porcelain"):
+            sys.exit("the constants file is not committed")
         const = json.loads(FROZEN.read_text())
-        jobs = [(label, c, n) for label, c in (("fitted", const), ("published", None)) for n in (200, 400)]
+        print("constants:", const)
+        a, c = simulated()
+        print(f"simulations: 15a {a[0]:+.1f} (1000), {a[1]:+.1f} (5200); 15c {c:+.1f}")
+        jobs = [(c, n) for c in (const, None) for n in (200, 400)]
         with Pool(4) as pool:
             res = pool.map(one, jobs, chunksize=1)
         print(f"{'':34s} fitted 200    400 | published 200    400")
         for key in res[0]:
-            print(f"{key:34s} {res[0][key]:9.4g} {res[1][key]:9.4g} | {res[2][key]:9.4g} {res[3][key]:9.4g}")
+            print(f"{key:34s} {res[0][key]:9.4g} {res[1][key]:9.4g} | {res[2][key]:9.4g} {res[3][key]:9.4g}"
+                  + ("" if grid_ok(key, res[0][key], res[1][key]) and grid_ok(key, res[2][key], res[3][key]) else "   GRID NOT SETTLED"))
         print(f"tenfold start changes ln l or U_b+ by at most {starts(const):.1e}")
         for label, v in (("fitted", res[1]), ("published", res[3])):
             print(label, "|", ", ".join(f"{k} {verdict(ok)}" for k, ok in passes(v).items()))

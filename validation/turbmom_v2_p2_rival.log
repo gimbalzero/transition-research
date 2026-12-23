@@ -8,7 +8,7 @@ exact slope at an outer wall: sigma = G/tau_w - 1/r_o ; at an inner wall: G/tau_
 
 both are linear in slope and curvature, -(l/(kappa y) - 1)/y:
   Luchini: A1*c*kappa + sigma*(A1*kappa + 1/2)
-  this frame: K sigma + c/2, K from its constants (3.0 with standard numbers, forced part only)
+  this frame: K sigma + c/2, K from its constants (3.6 with the frame, forced part only)
   channel                                        Luchini +0.89, frame K
   pipe                                           Luchini +1.28, frame K + 1/2
   plane Couette                                  Luchini +0.00, frame 0

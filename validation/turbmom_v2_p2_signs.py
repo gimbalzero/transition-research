@@ -67,15 +67,18 @@ solT = sp.solve(ke, T)[0]
 solB = sp.solve(sp.simplify(sp.expand(ze.subs(T, solT) * y)), B)[0]
 print("   theta =", sp.factor(solT * K), "/(kappa y);  e has", sp.factor(solB * K), "ln(y)/(kappa y)")
 
-num = {K: 0.41, a: 0.3, sk: 1.0, C1: 1.44, C2: 1.83}
-mv = -math.sqrt(2 * 0.3) / 0.41
-r = float(ratio.subs(m, mv).subs(num))
-tv, bv = float((solT * K).subs(num)), float((solB * K).subs(num))
-print(f"\n5. numbers (kappa 0.41, a 0.3, sig_k 1, C1 1.44, C2 1.83, not fitted): energy mode y^({mv:.2f}), e/theta {r:.2f}, so l excess = {2 - r:.2f} theta")
-print(f"   stress slope: l/(kappa y) - 1 = {float(fall.subs(num)):.2f} y/h (forced part only)")
-print(f"   viscous part of theta {tv:.2f}/(kappa y), of e {bv:.2f} ln(y/y0)/(kappa y)")
-kp = 5.0
-free = (0.3 * kp - 1 - tv / (0.41 * 15)) * 15 ** (-mv)
-for y0 in (5, 15):
-    out = [100 * ((2 - r) * free * q**mv + (2 * tv + 0.5 - bv * math.log(q / y0)) / (0.41 * q)) for q in (60, 80, 100)]
-    print(f"   k+ {kp:.0f} at y+ 15 (from memory), y0 {y0}: l/(kappa y) - 1 at y+ 60, 80, 100: " + ", ".join(f"{v:+.1f}%" for v in out))
+for c1 in (1.44, 1.53):
+    num = {K: 0.41, a: 0.3, sk: 1.0, C1: c1, C2: 1.83}
+    mv = -math.sqrt(2 * 0.3) / 0.41
+    r = float(ratio.subs(m, mv).subs(num))
+    tv, bv = float((solT * K).subs(num)), float((solB * K).subs(num))
+    print(f"\n5. numbers with C1 {c1} ({'published' if c1 == 1.44 else 'the frame of the page'}); kappa 0.41, a 0.3, sig_k 1, C2 1.83, not fitted")
+    print(f"   energy mode y^({mv:.2f}), e/theta {r:.2f}, so l excess = {2 - r:.2f} theta")
+    print(f"   stress slope: l/(kappa y) - 1 = {float(fall.subs(num)):.2f} y/h (forced part only)")
+    print(f"   viscous part of theta {tv:.2f}/(kappa y), of e {bv:.2f} ln(y/y0)/(kappa y)")
+    kp = 5.0
+    free = (0.3 * kp - 1 - tv / (0.41 * 15)) * 15 ** (-mv)
+    for y0 in (5, 15):
+        out = [100 * ((2 - r) * free * q**mv + (2 * tv + 0.5 - bv * math.log(q / y0)) / (0.41 * q)) for q in (60, 80, 100)]
+        print(f"   k+ {kp:.0f} at y+ 15 (from memory), y0 {y0}: l/(kappa y) - 1 at y+ 60, 80, 100: " + ", ".join(f"{v:+.1f}%" for v in out))
+print("\nSo the sign of condition 15 is open on paper: it changes with C1.")
