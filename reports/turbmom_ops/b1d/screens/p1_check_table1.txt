@@ -6,7 +6,7 @@ Code check: published constants, start S k/eps 2.36, against Table 1 of Kassinos
    FAIL P/eps 1.704 against the closed form at this S k/eps and d33 1.738 (limit 1%); printed 1.86, which the printed equations can't give
    S k/eps 5.39, printed 5.97 (reported only: it follows from P/eps and r12); halves differ 0.0042
 
-Late times, run after the miss on P/eps to find its cause (18 x 36 sets):
+Late times, to find the cause of the miss on P/eps (18 x 36 sets):
 10 Sk/eps 5.166 P/eps 1.6392 closed 1.7338 ratio 0.9454
 15 Sk/eps 5.261 P/eps 1.6797 closed 1.7357 ratio 0.9677
 20 Sk/eps 5.411 P/eps 1.7101 closed 1.7382 ratio 0.9838

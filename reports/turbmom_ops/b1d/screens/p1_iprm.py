@@ -186,6 +186,8 @@ def march(n, R, times, G, W, c, epsk0=None, epsk=None, dt=0.02, keep=False):
             A = (I + X + X @ X / 2 + X @ X @ X / 6) @ A                              # first order in how Gn varies: enough to place points
             A /= abs(np.linalg.det(A))**(1 / 3)
             n /= np.linalg.norm(n, axis=1)[:, None]
+            a = (R @ n[:, :, None])[:, :, 0]                                         # R|n . n = 0 is kept by the equations only if exact; step errors can grow, so
+            R = R - a[:, :, None] * n[:, None, :] - n[:, :, None] * a[:, None, :] + (a * n).sum(1)[:, None, None] * (n[:, :, None] * n[:, None, :])   # R is put back: P R P
             q2 = np.trace(R.sum(0))
             lk += np.log(q2 / q0)
             R *= q0 / q2
