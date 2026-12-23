@@ -1,0 +1,125 @@
+commit 52dfa9cf; cmd: /usr/local/bin/python /home/user/rsm_run_checkout/tools/b1d_rsm_rows.py shard --shard 4/4 --out /home/user/rsm_run_out --ledger /home/user/rsm_run_checkout/reports/turbmom_ops/b1d/rsm_runs.jsonl --run-rows; env: OMP_NUM_THREADS=1 
+  ssglrr 003 start 1 n   100 ok
+  ssglrr 003 start 1 n   200 ok
+  ssglrr 003 start 1 n   400 ok
+  ssglrr 003 start 1 n   800 ok
+  ssglrr 003 start 1 n  1600 ok
+  ssglrr 003 start 1 n  3200 ok
+  ssglrr 003 start 2 n   100 ok
+  ssglrr 003 start 2 n   200 ok
+  ssglrr 003 start 2 n   400 ok
+  ssglrr 003 start 2 n   800 ok
+  ssglrr 003 start 2 n  1600 ok
+  ssglrr 003 start 2 n  3200 ok
+ssglrr 003: written
+  ssglrr 007 start 1 n   100 ok
+  ssglrr 007 start 1 n   200 ok
+  ssglrr 007 start 1 n   400 ok
+  ssglrr 007 start 1 n   800 ok
+  ssglrr 007 start 1 n  1600 ok
+  ssglrr 007 start 1 n  3200 ok
+  ssglrr 007 start 2 n   100 ok
+  ssglrr 007 start 2 n   200 ok
+  ssglrr 007 start 2 n   400 ok
+  ssglrr 007 start 2 n   800 ok
+  ssglrr 007 start 2 n  1600 ok
+  ssglrr 007 start 2 n  3200 ok
+ssglrr 007: written
+  ssglrr 011 start 1 n   100 ok
+  ssglrr 011 start 1 n   200 ok
+  ssglrr 011 start 1 n   400 ok
+  ssglrr 011 start 1 n   800 ok
+  ssglrr 011 start 1 n  1600 ok
+  ssglrr 011 start 1 n  3200 ok
+  ssglrr 011 start 2 n   100 ok
+  ssglrr 011 start 2 n   200 ok
+  ssglrr 011 start 2 n   400 ok
+  ssglrr 011 start 2 n   800 ok
+  ssglrr 011 start 2 n  1600 ok
+  ssglrr 011 start 2 n  3200 ok
+ssglrr 011: written
+  ssglrr 015 start 1 n   100 ok
+  ssglrr 015 start 1 n   200 ok
+  ssglrr 015 start 1 n   400 ok
+  ssglrr 015 start 1 n   800 ok
+  ssglrr 015 start 1 n  1600 ok
+  ssglrr 015 start 1 n  3200 ok
+  ssglrr 015 start 2 n   100 ok
+  ssglrr 015 start 2 n   200 ok
+  ssglrr 015 start 2 n   400 ok
+  ssglrr 015 start 2 n   800 ok
+  ssglrr 015 start 2 n  1600 ok
+  ssglrr 015 start 2 n  3200 ok
+ssglrr 015: written
+  ssglrr 019 start 1 n   100 ok
+  ssglrr 019 start 1 n   200 ok
+  ssglrr 019 start 1 n   400 ok
+  ssglrr 019 start 1 n   800 ok
+  ssglrr 019 start 1 n  1600 ok
+  ssglrr 019 start 1 n  3200 ok
+  ssglrr 019 start 2 n   100 ok
+  ssglrr 019 start 2 n   200 ok
+  ssglrr 019 start 2 n   400 ok
+  ssglrr 019 start 2 n   800 ok
+  ssglrr 019 start 2 n  1600 ok
+  ssglrr 019 start 2 n  3200 ok
+ssglrr 019: written
+  ssglrr 023 start 1 n   100 ok
+  ssglrr 023 start 1 n   200 ok
+  ssglrr 023 start 1 n   400 ok
+  ssglrr 023 start 1 n   800 ok
+  ssglrr 023 start 1 n  1600 ok
+  ssglrr 023 start 1 n  3200 ok
+  ssglrr 023 start 2 n   100 ok
+  ssglrr 023 start 2 n   200 ok
+  ssglrr 023 start 2 n   400 ok
+  ssglrr 023 start 2 n   800 ok
+  ssglrr 023 start 2 n  1600 ok
+  ssglrr 023 start 2 n  3200 ok
+ssglrr 023: written
+  ssglrr 027 start 1 n   100 FAILED
+  ssglrr 027 start 1 n   200 ok
+  ssglrr 027 start 1 n   400 FAILED
+  ssglrr 027 start 1 n   800 FAILED
+  ssglrr 027 start 1 n  1600 FAILED
+  ssglrr 027 start 1 n  3200 FAILED
+  ssglrr 027 start 1 n  6400 FAILED
+  ssglrr 027 start 1 n 12800 FAILED
+  ssglrr 027 start 1 n 25600 FAILED
+  ssglrr 027 start 2 n   100 FAILED
+  ssglrr 027 start 2 n   200 FAILED
+  ssglrr 027 start 2 n   400 FAILED
+  ssglrr 027 start 2 n   800 FAILED
+  ssglrr 027 start 2 n  1600 FAILED
+  ssglrr 027 start 2 n  3200 FAILED
+  ssglrr 027 start 2 n  6400 FAILED
+  ssglrr 027 start 2 n 12800 FAILED
+  ssglrr 027 start 2 n 25600 FAILED
+ssglrr 027: written
+  ssglrr 031 start 1 n   100 ok
+  ssglrr 031 start 1 n   200 ok
+  ssglrr 031 start 1 n   400 ok
+  ssglrr 031 start 1 n   800 ok
+  ssglrr 031 start 1 n  1600 ok
+  ssglrr 031 start 1 n  3200 ok
+  ssglrr 031 start 2 n   100 ok
+  ssglrr 031 start 2 n   200 ok
+  ssglrr 031 start 2 n   400 ok
+  ssglrr 031 start 2 n   800 ok
+  ssglrr 031 start 2 n  1600 ok
+  ssglrr 031 start 2 n  3200 ok
+ssglrr 031: written
+  ssglrr 035 start 1 n   100 ok
+  ssglrr 035 start 1 n   200 ok
+  ssglrr 035 start 1 n   400 ok
+  ssglrr 035 start 1 n   800 ok
+  ssglrr 035 start 1 n  1600 ok
+  ssglrr 035 start 1 n  3200 ok
+  ssglrr 035 start 2 n   100 ok
+  ssglrr 035 start 2 n   200 ok
+  ssglrr 035 start 2 n   400 ok
+  ssglrr 035 start 2 n   800 ok
+  ssglrr 035 start 2 n  1600 ok
+  ssglrr 035 start 2 n  3200 ok
+ssglrr 035: written
+DONE exit 0

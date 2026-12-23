@@ -1,0 +1,127 @@
+commit 52dfa9cf; cmd: /usr/local/bin/python /home/user/rsm_run_checkout/tools/b1d_rsm_rows.py shard --shard 2/4 --out /home/user/rsm_run_out --ledger /home/user/rsm_run_checkout/reports/turbmom_ops/b1d/rsm_runs.jsonl --run-rows; env: OMP_NUM_THREADS=1 
+  ssglrr 001 start 1 n   100 ok
+  ssglrr 001 start 1 n   200 ok
+  ssglrr 001 start 1 n   400 ok
+  ssglrr 001 start 1 n   800 ok
+  ssglrr 001 start 1 n  1600 ok
+  ssglrr 001 start 1 n  3200 ok
+  ssglrr 001 start 2 n   100 ok
+  ssglrr 001 start 2 n   200 ok
+  ssglrr 001 start 2 n   400 ok
+  ssglrr 001 start 2 n   800 ok
+  ssglrr 001 start 2 n  1600 ok
+  ssglrr 001 start 2 n  3200 ok
+ssglrr 001: written
+  ssglrr 005 start 1 n   100 ok
+  ssglrr 005 start 1 n   200 ok
+  ssglrr 005 start 1 n   400 ok
+  ssglrr 005 start 1 n   800 ok
+  ssglrr 005 start 1 n  1600 ok
+  ssglrr 005 start 1 n  3200 ok
+  ssglrr 005 start 2 n   100 ok
+  ssglrr 005 start 2 n   200 ok
+  ssglrr 005 start 2 n   400 ok
+  ssglrr 005 start 2 n   800 ok
+  ssglrr 005 start 2 n  1600 ok
+  ssglrr 005 start 2 n  3200 ok
+ssglrr 005: written
+  ssglrr 009 start 1 n   100 ok
+  ssglrr 009 start 1 n   200 ok
+  ssglrr 009 start 1 n   400 ok
+  ssglrr 009 start 1 n   800 ok
+  ssglrr 009 start 1 n  1600 ok
+  ssglrr 009 start 1 n  3200 ok
+  ssglrr 009 start 2 n   100 ok
+  ssglrr 009 start 2 n   200 ok
+  ssglrr 009 start 2 n   400 ok
+  ssglrr 009 start 2 n   800 ok
+  ssglrr 009 start 2 n  1600 ok
+  ssglrr 009 start 2 n  3200 ok
+ssglrr 009: written
+  ssglrr 013 start 1 n   100 ok
+  ssglrr 013 start 1 n   200 ok
+  ssglrr 013 start 1 n   400 ok
+  ssglrr 013 start 1 n   800 ok
+  ssglrr 013 start 1 n  1600 ok
+  ssglrr 013 start 1 n  3200 ok
+  ssglrr 013 start 2 n   100 ok
+  ssglrr 013 start 2 n   200 ok
+  ssglrr 013 start 2 n   400 ok
+  ssglrr 013 start 2 n   800 ok
+  ssglrr 013 start 2 n  1600 ok
+  ssglrr 013 start 2 n  3200 ok
+ssglrr 013: written
+  ssglrr 017 start 1 n   100 ok
+  ssglrr 017 start 1 n   200 ok
+  ssglrr 017 start 1 n   400 ok
+  ssglrr 017 start 1 n   800 ok
+  ssglrr 017 start 1 n  1600 ok
+  ssglrr 017 start 1 n  3200 ok
+  ssglrr 017 start 2 n   100 ok
+  ssglrr 017 start 2 n   200 ok
+  ssglrr 017 start 2 n   400 ok
+  ssglrr 017 start 2 n   800 ok
+  ssglrr 017 start 2 n  1600 ok
+  ssglrr 017 start 2 n  3200 ok
+ssglrr 017: written
+  ssglrr 021 start 1 n   100 ok
+  ssglrr 021 start 1 n   200 ok
+  ssglrr 021 start 1 n   400 ok
+  ssglrr 021 start 1 n   800 ok
+  ssglrr 021 start 1 n  1600 ok
+  ssglrr 021 start 1 n  3200 ok
+  ssglrr 021 start 2 n   100 ok
+  ssglrr 021 start 2 n   200 ok
+  ssglrr 021 start 2 n   400 ok
+  ssglrr 021 start 2 n   800 ok
+  ssglrr 021 start 2 n  1600 ok
+  ssglrr 021 start 2 n  3200 ok
+ssglrr 021: written
+  ssglrr 025 start 1 n   100 ok
+  ssglrr 025 start 1 n   200 ok
+  ssglrr 025 start 1 n   400 ok
+  ssglrr 025 start 1 n   800 ok
+  ssglrr 025 start 1 n  1600 ok
+  ssglrr 025 start 1 n  3200 ok
+  ssglrr 025 start 2 n   100 ok
+  ssglrr 025 start 2 n   200 ok
+  ssglrr 025 start 2 n   400 ok
+  ssglrr 025 start 2 n   800 ok
+  ssglrr 025 start 2 n  1600 ok
+  ssglrr 025 start 2 n  3200 ok
+ssglrr 025: written
+  ssglrr 029 start 1 n   100 ok
+  ssglrr 029 start 1 n   200 ok
+  ssglrr 029 start 1 n   400 ok
+  ssglrr 029 start 1 n   800 ok
+  ssglrr 029 start 1 n  1600 ok
+  ssglrr 029 start 1 n  3200 ok
+  ssglrr 029 start 2 n   100 ok
+  ssglrr 029 start 2 n   200 ok
+  ssglrr 029 start 2 n   400 ok
+  ssglrr 029 start 2 n   800 ok
+  ssglrr 029 start 2 n  1600 ok
+  ssglrr 029 start 2 n  3200 ok
+ssglrr 029: written
+  ssglrr 033 start 1 n   100 FAILED
+  ssglrr 033 start 1 n   200 FAILED
+  ssglrr 033 start 1 n   400 FAILED
+  ssglrr 033 start 1 n   800 FAILED
+  ssglrr 033 start 1 n  1600 FAILED
+  ssglrr 033 start 1 n  3200 FAILED
+  ssglrr 033 start 1 n  6400 FAILED
+  ssglrr 033 start 1 n 12800 FAILED
+  ssglrr 033 start 1 n 25600 FAILED
+  ssglrr 033 start 2 n   100 FAILED
+  ssglrr 033 start 2 n   200 FAILED
+  ssglrr 033 start 2 n   400 FAILED
+  ssglrr 033 start 2 n   800 FAILED
+  ssglrr 033 start 2 n  1600 FAILED
+  ssglrr 033 start 2 n  3200 FAILED
+  ssglrr 033 start 2 n  6400 FAILED
+  ssglrr 033 start 2 n 12800 FAILED
+  ssglrr 033 start 2 n 25600 FAILED
+ssglrr 033: written
+refused: frozen rows are not solved without the permission of the launch (.b1d_scored_run.json: FileNotFoundError)
+ssglrr 037: FAILED (1)
+DONE exit 1

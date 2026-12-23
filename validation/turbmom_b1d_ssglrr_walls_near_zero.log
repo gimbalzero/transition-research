@@ -1,0 +1,14 @@
+start x1  n  100 converged  Retau_fixed 95.3385  Retau_moving 50.26501
+start x1  n  200 converged  Retau_fixed 109.0717  Retau_moving 16.75233
+start x1  n  400 converged  Retau_fixed 109.0577  Retau_moving 16.66064
+start x1  n  800 converged  Retau_fixed 109.0538  Retau_moving 16.63545
+start x1  n 1600 converged  Retau_fixed 109.0529  Retau_moving 16.62904
+start x1  n 3200 converged  Retau_fixed 109.0526  Retau_moving 16.62742
+start x1  n 6400 converged  Retau_fixed 109.0525  Retau_moving 16.62702
+start x10 n  100 converged  Retau_fixed 95.12244  Retau_moving 50.67268
+start x10 n  200 converged  Retau_fixed 109.0717  Retau_moving 16.75233
+start x10 n  400 converged  Retau_fixed 109.0577  Retau_moving 16.66064
+start x10 n  800 converged  Retau_fixed 109.0538  Retau_moving 16.63545
+start x10 n 1600 converged  Retau_fixed 109.0529  Retau_moving 16.62904
+start x10 n 3200 converged  Retau_fixed 109.0526  Retau_moving 16.62742
+start x10 n 6400 converged  Retau_fixed 109.0525  Retau_moving 16.62702
