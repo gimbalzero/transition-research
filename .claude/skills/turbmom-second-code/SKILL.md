@@ -1,23 +1,26 @@
 ---
 name: turbmom-second-code
-description: Check a solver or a computed result with a second, independently written code and a sweep, and find the cause when they disagree. Use for every new solver, before a number steers a decision, and first when a result looks wrong or a flow won't converge.
+description: Check a solver or a computed result with a second, independently written code and a sweep, and find the cause when they disagree. For whoever asks for the check. Use for every new solver, before a number steers a decision, and first when a result looks wrong or a flow won't converge.
 ---
 # Two codes and a sweep
 
-The method and its reasons are in `reports/turbmom_ops/lessons.md`, "Finding solver bugs" (owner, 2026-12-22). This is how to run it.
+For the person who asks for the check; the one who writes the second code follows the definition `turbmom-second-coder`. Reasons and history:
+`reports/turbmom_ops/lessons.md`, "Finding solver bugs" (owner, 2026-12-22).
 
-1. **Write the equations on a page**: unknowns, boundary conditions, constants, units, what is reported. Check them against the governing equations, not against
-   the first code. Both codes inherit a mistake made here.
-2. **Write the pass line** (how close, at which conditions, what counts as the same state) and commit it before any second number exists. Name the definitions
-   that could make two right codes differ: ratio or difference, cut height, reference case.
-3. **Give the page, not the code**, to `turbmom-second-coder`. Another numerical method, no shared solver code, no sight of the first code or its numbers.
-4. **Compare states before numbers**: laminar or turbulent, converged or not, each solve by itself, from two starts.
-5. **Sweep** about 12 conditions per flow around the cases of interest, off the rows. **Every solve goes through `tools/b1d_row_guard.py` before it runs**, also a
-   made-up profile, a control, and every point a root finder tries: its bracket ends count. No option to switch the guard off.
-6. **Read the pattern.** Codes disagree: a bug or an unclear equation. One fails at scattered conditions: its start or iteration. Both fail over one range: perhaps
-   the model. Then print the state after each stage until the cause shows.
-7. **Test the equations**: the residual at every node, on the unclipped unknowns, signs first; grids to a finer level than you need.
-8. **Keep the failing cases as tests** and repeat the sweep. Log it on both processor classes.
+1. **Write the equations on a page**: unknowns, boundary conditions, constants, units, what is reported, which quantity is given and which is found. Name the first code's
+   numerical method, so that the second can differ. Check the page against the governing equations, not against the first code: both codes inherit a mistake made here.
+2. **Write the pass line and commit it** before any second number exists: how close, at which conditions and inputs, what "same state" and "converged" mean (residual, how scaled).
+   Name the definitions that could make two right codes differ: ratio or difference, cut height, reference case.
+3. **Brief `turbmom-second-coder`** with the page, the conditions, the commit of the line, and its own new directory. Not the first code, not its numbers, not where they are.
+4. **Compare states before numbers**: laminar or turbulent, converged or not, each solve by itself.
+5. **Sweep** about 12 conditions per flow around the cases of interest, off the rows, with both codes.
+6. **Row guard, both codes:** every solve passes `tools/b1d_row_guard.py` *before* it runs: controls, made-up profiles, and every trial solve of a root finder, its bracket ends included
+   (iterates inside one nonlinear solve don't count). Give the bulk Reynolds number as an input: with the pressure gradient given, the guard can't see the row until the solve is
+   done. No option to switch it off; the case may be changed, never the number the guard sees.
+7. **Read the pattern.** Codes disagree: a bug or an unclear equation. One fails at scattered conditions: its start or iteration. Both fail over one range: perhaps the model. Then
+   print the state after each stage until the cause shows.
+8. **Restart each code once from the other's answer.** "Unconverged" describes our starts, not the model; two starts that agree don't show a single solution. Never write "has no
+   solution" from failed iterations.
+9. **Keep the failing cases as tests** in the repository, repeat the sweep, and log it on both processor classes (`turbmom-ci-triage` has the settings).
 
-**Report** the line as written, met or missed. A miss explained afterwards by a definition stays a miss, with the explanation beside it.
-Agreement is strong evidence, not proof.
+**Report** the line as written, met or missed. A miss explained afterwards by a definition stays a miss, with the explanation beside it. Agreement is strong evidence, not proof.
