@@ -200,6 +200,13 @@ state was not examined. No claim rests on the line: the size of the k floor (val
 the other lines. The scored sink rows use floor 1e-12, and in run d8ae3b63de5f all converged from both starts with no
 refused solve.
 
+**The same off-row failure occurs at floor 1e-12** (2026-12-23, judge/b1d_class_logs_ke_residual_d.md), the floor the
+scored rows use: `turbmom_b1d_ke_status.log`, `sink_hi`, start 1, 200 intervals, on AVX-512 the coupled march reaches the
+state and is refused on the change of `eps` in the free stream; AVX2 accepts it. The published records had no such
+failure: all 99 rows and 198 starts converged, with no failed check, no failed finer grid and no refused solve. The three
+sink cases (six rows) start their ambient sequence on 200 intervals, where this failure occurs off-row; **their statuses
+on AVX2 are untested**.
+
 **F4 (injection and suction): held back** (coordinator, 2026-12-22; `NOT_SOLVED` in the runner) until the judge has
 seen the cause and the fix below. The rows read "not run: not verified".
 
