@@ -2,7 +2,7 @@
 
 > **Standing check:** every statement about the rotating pipe is tested with the azimuthal shear A = r d(V/r)/dr in it before it is written.
 
-**Status:** derivation and test lines, 2026-12-23, for the judge. **Written before any code of this model exists and before any comparison.** Homogeneous turbulence only: no wall, no transport, no row.
+**Status:** derivation and test lines, 2026-12-23, for the judge. **Lines written before any code of this model existed (1943ef6f) and before any comparison.** Sections 5 and 7 completed the same day, still before any run. Homogeneous turbulence only: no wall, no transport, no row.
 Package P1 of [version2_direction.md](version2_direction.md); conditions from [what_a_rule_needs.md](what_a_rule_needs.md), section 2. R = 2 Omega/S; R = -1 is zero absolute vorticity.
 
 ## Answer
@@ -87,13 +87,29 @@ G_ij = dU_i/dx_j of the mean flow relative to the frame, Omega the frame's rotat
 **Start of the ducts.** The measured stress does not fix the directions. Two starts are run: (i) isotropic turbulence strained rapidly without rotation until b matches; (ii) n evenly spread, R|n = P Q P with Q chosen so that b matches. **L7 and L8 pass only if both starts pass.**
 
 **Fail:** a line outside its limits; no steady state where one is asked for; a stress that leaves the realisable range. **No verdict:** the numerics below not met.
-**Numerics:** two direction sets, the finer with four times the points, and a halved time step: b within 0.003, k ratios and shares within 2%. If the direction set fails at long times because the points bunch up, a remeshed version is used and that is declared; no line changes.
+**Numerics:** two direction sets, the finer with four times the points, and a halved time step: b within 0.003, k ratios and shares within 2%. If the direction set fails at long times because the points bunch up, a remeshed version is used and that is declared; no line changes. *Declared 2026-12-23, from tests with arbitrary constants that printed grid differences only:* one even set fails from S t of about 15 to 20 on. Sets placed by the flow's own maps are joined instead (`p1_iprm.py`, `adapted`): no interpolation, no change of the equations.
 
 ## 5. Stop rule
-- **Stop if L1 fails, or if L1 holds but L2 fails, or if L1 holds but L4 fails.** (My reading of "plain shear can't be met together with either": each must be met together with it. *If the judge reads it as "with neither", L2 or L4 alone is not a stop.*)
+- **Decided (coordinator, 2026-12-23): P1 stops if L1 fails, or L2 fails, or L4 fails.**
 - Then: name the assumption among C1 to C6 that broke, as far as the run can tell. No extra constant, no term for rotation.
 - The run is made once and **all lines are reported**, whichever stops it.
 - P1 passes only if every line passes.
+
+**What each failing line would point to, written before the run** (no verdict hangs on this):
+
+| Line fails | First suspect | Second | Can the run tell them apart? |
+|---|---|---|---|
+| L1, any component | C1, C2 (extra gradient, ratio rho) if a normal stress is off | C3 if b_12 alone is off | partly: rho and kap move different components; the printed curvature shows it |
+| L1, no steady state | C1: the extra gradient turns directions without end | - | yes, seen in the directions |
+| L2, too little growth | C1: the loss it takes from eddies long in the stream | C5, C6: eps grows too fast | yes: k with eps/k held at the measured value is printed beside |
+| L3, k falls too fast or too slowly | C5, C6 | C3 | the same way |
+| L4, share outside | C1, C2: they set how many eddies lie along the pipe. The rapid part itself is exact | C3 | partly: the share is printed with n_z^2 averages |
+| L5 alone | C3: the scrambling feeds or drains u_theta u_z | C1 | yes: slow and rapid parts printed apart |
+| L7 | C1, C3 | the unknown start of the directions | yes: two starts |
+| L8, effect too large | C3 too weak: rotation's turning isn't scrambled away | the start | partly |
+| L8, effect too small | C3 too strong | the start | partly |
+
+C4 is a definition of T and can't fail alone.
 
 ## 6. My odds, before any run
 | L1 | L2 | L3 | L4 | L5 | L7 | L8 | all |
@@ -103,17 +119,30 @@ G_ij = dU_i/dx_j of the mean flow relative to the frame, Omega the frame's rotat
 **Why L2 is the weak point:** at R = -1 eddies uniform along the stream grow only algebraically in linear theory. The measured growth comes at S k/eps of 13 to 16, far from the model's own balance, and the authors report decay for a start at low S k/eps.
 **Why L8 is weak:** an earlier direction-based law of ours gave three times the measured effect.
 
-## 7. Earlier work this must not repeat
+## 7. What each claim rests on
+| Claim | Rests on |
+|---|---|
+| the state must hold more than the stress | **the contraction with rotation** (condition 8): the measured effect is about 0.04, and exactly zero for a law with the stress alone and coefficients blind to rotation. Also algebra: the rapid pressure needs 27 numbers |
+| the pressure must cancel most of the source of u_theta u_z | **the rotating pipe** only (conditions 4 and 5), condition 4 with our reading in it |
+| turbulence lives at R = -1 and dies at +1/2 | **rotating homogeneous shear** only, one paper |
+| the published elliptic model does better or worse in strain with rotation | **HOM14** only |
+| the nonlinear part C1 to C3 is right | plain shear, and then all of the above |
+
+**The scored rotating channel is not used as an argument for this model.** Why the published stress model misses there is open; the likelier cause is its blending of two constant sets (`../discriminator/v2_rotation_response_design.md`).
+
+**The strongest argument against it,** from P3 (`ideas/v2_p3_integral.md`, branch `claude/v2-p3-rival`): S-V2-1 and S-RENEW carried *all* directions exactly and still failed, so direction alone isn't what was missing. I agree: **only C1 to C3 can win this.** One point there doesn't apply: the IPRM carries all 27 numbers, not 18.
+
+## 8. Earlier work this must not repeat
 - *Isotropic rebirth with equal lives* has a ceiling of 0.281 on -uv/k (condition 13). The IPRM has no rebirth, so the ceiling doesn't apply. The authors' own shear stress is 0.32.
 - *S-V2-1 and S-RENEW* used the same exact part with other nonlinear parts. C1 to C3 are what is new to this repository; an older report here lists the model but never ran it.
 - *The authors' numbers for plain shear* (1996, Table 1, through our earlier report): r_11 0.59, r_22 0.16, r_33 0.25, r_12 -0.16. In our notation b = 0.257, -0.173, -0.083, -0.160: inside the range of the seven sources.
 
-## 8. If it passes: what stays open
+## 9. If it passes: what stays open
 - **Cost.** The state is three numbers for each of some hundreds of directions at every height. That is allowed in 1-D and heavy in 3-D (R11).
 - **Transport and walls** have no form in it. The published pipe computation used the one-point version with an elliptic wall treatment.
 - Curvature of streamlines enters like the pipe: exact in the frame turning with the fluid.
 
 **Count for the register if run:** two constant sets on four flows outside calibration (rotating shear, all R as one flow; rotating pipe; HOM14; HOM12): 8. Plain shear, a calibration flow: 2 more. Together 10.
 
-## 9. Sources
+## 10. Sources
 Kassinos & Reynolds 1996, CTR Annual Research Briefs, 31-51 (pp. 33 to 43 read; equations from page images). Kassinos & Reynolds 1997, the same series, 179-193 (text; p. 183 from the page image). Data: as listed in `screen_route_a_plan.md`; Brethouwer 2005; `data/rotating_pipe_dns`.

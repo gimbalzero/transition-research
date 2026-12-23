@@ -7,9 +7,8 @@ os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "..", "..", "validation")]
+sys.path.insert(0, HERE)
 import p1_iprm as m
-from turbmom_v2_route_a_screen import rdt
 
 rng = np.random.default_rng(5)
 I, bad = np.eye(3), 0
@@ -21,6 +20,29 @@ def check(name, value, limit):
     global bad
     bad += not value <= limit
     print(f"{'ok  ' if value <= limit else 'FAIL'} {name}: {value:.1e} (limit {limit:.0e})")
+
+
+def rapid_shear(t, nx=400, nf=400):
+    """Plain shear of isotropic turbulence without viscosity or nonlinearity, closed form per wave vector (Townsend's integrals). Not the code under test."""
+    g, w = np.polynomial.legendre.leggauss(nx)
+    a = np.arcsinh(200.0)
+    k1, w1 = np.sinh(a * g) / 200, w * a * np.cosh(a * g) / 200                      # points crowd at k1 = 0
+    f = 2 * np.pi * (np.arange(nf) + 0.5) / nf
+    k1, f = (x.ravel() for x in np.meshgrid(k1, f, indexing="ij"))
+    w = np.repeat(w1, nf) / nf / 2
+    s = np.sqrt(np.maximum(1 - k1**2, 0))
+    k2, k3 = s * np.cos(f), s * np.sin(f)
+    h, k2t = np.hypot(k1, k3), k2 - k1 * t
+    kt = k1**2 + k2t**2 + k3**2
+    d = np.arctan2(k2, h) - np.arctan2(k2t, h)
+    j1, j2 = d / (k1 * h), ((k2 - k2t / kt) + d / h) / (2 * h**2 * k1)
+    k = np.array([k1, k2, k3])
+    M = np.zeros((3, 3, len(k1)))
+    M[0, 0] = M[2, 2] = 1
+    M[1, 1], M[0, 1], M[2, 1] = 1 / kt, -j1 + 2 * k1**2 * j2, 2 * k1 * k3 * j2
+    P = I[:, :, None] - k[:, None] * k[None]
+    R = np.einsum("iaq,abq,jbq,q->ij", M, P, M, w)
+    return R / np.trace(R) - I / 3
 
 
 def random_state(nt=10):
@@ -46,10 +68,11 @@ check("X2 rapid pressure of isotropic turbulence is 2/5 q^2 S", abs(m.rapid_pres
 
 shear = Z.copy()
 shear[0, 1] = 1.0
-ref = rdt([1, 2, 4, 6, 8], 192, 192)
+check("the closed form itself, points halved, S t 20 (a fifteenth of the limit it is used for)", abs(rapid_shear(20) - rapid_shear(20, 200, 200)).max(), 2e-4)
+ref = [rapid_shear(t) for t in (1, 2, 4, 6, 8)]
 for nt in (24, 48):
     got = m.march(*m.isotropic(nt), [0, 1, 2, 4, 6, 8], shear, Z, TEST, epsk=lambda t: 0.0, dt=0.02)
-    check(f"X1 rapid shear to S t 8 against the separate linear solution, {nt} x {2 * nt} directions: b", max(abs(g["b"] - r).max() for g, r in zip(got[1:], ref)), 2e-2 if nt == 24 else 3e-3)
+    check(f"X1 rapid shear to S t 8 against the closed form, {nt} x {2 * nt} directions: b", max(abs(g["b"] - r).max() for g, r in zip(got[1:], ref)), 2e-2 if nt == 24 else 3e-3)
 
 n, R = random_state()
 W = m.coriolis([0.3, -0.8, 0.5])
@@ -105,8 +128,7 @@ for nt, lim in ((12, 1e-2), (24, 1e-3)):
     t4 = np.einsum("p,pi,pj,pk,pl->ijkl", ww, nn, nn, nn, nn)
     ex = (np.einsum("ij,kl->ijkl", I, I) + np.einsum("ik,jl->ijkl", I, I) + np.einsum("il,jk->ijkl", I, I)) / 15
     check(f"joined direction sets, arbitrary maps, {nt}: fourth moment of an even distribution", abs(t4 - ex).max(), lim)
-ref = rdt([4, 8, 20], 768, 384)
-got = m.solve(12, [0, 4, 8, 20], shear, Z, TEST, epsk=lambda t: 0.0, dt=0.04)
-check("rapid shear to S t 20 with joined sets against the separate linear solution: b", max(abs(g["b"] - r).max() for g, r in zip(got[1:], ref)), 3e-3)
+got = m.solve(18, [0, 4, 8, 20], shear, Z, TEST, epsk=lambda t: 0.0, dt=0.04)
+check("rapid shear to S t 20 with joined sets against the closed form: b", max(abs(g["b"] - rapid_shear(t)).max() for g, t in zip(got[1:], (4, 8, 20))), 3e-3)
 print("ALL CHECKS PASS" if not bad else f"{bad} CHECKS FAIL")
 sys.exit(bad > 0)

@@ -50,7 +50,7 @@ def even(n):
     return (I - n[:, :, None] * n[:, None, :]) / 2
 
 
-def solve(nt, times, G, W, c, start=even, passes=3, spacing=3.0, **kw):
+def solve(nt, times, G, W, c, start=even, passes=2, spacing=3.0, **kw):
     """march() with direction sets placed by the maps of the pass before. spacing: time between maps. The maps only place points; they carry no physics."""
     tj = np.arange(spacing, times[-1] + 1e-9, spacing)
     grid = np.unique(np.concatenate([np.asarray(times, float), tj]))
@@ -93,24 +93,20 @@ def rhs(n, R, G, W, epsk, c):
         Gn, Gv = G + c["rho"] * iT * rd, G + iT * rd
         om = np.einsum("ipq,qp->i", LEVI, rd)
         f = I - r - d
-        cr = c["kap"] * iT * np.sqrt(om @ om) * np.maximum(np.einsum("pi,ij,pj->p", n, f, n), 0)
+        cr = c["kap"] * iT * np.sqrt(om @ om) * np.maximum(((n @ f) * n).sum(1), 0)
     else:
         Gn = Gv = G
         cr = None
     L = Gv + W
-    nG = n @ Gn
-    dn = -nG_t(n, Gn) + np.einsum("pr,pr->p", nG, n)[:, None] * n
-    LR = np.einsum("ik,pkj->pij", L, R)
-    a = np.einsum("pk,km,pim->pi", n, Gn + L, R)
+    nG = n @ Gn                                                                      # G_ki n_k
+    dn = -nG + (nG * n).sum(1)[:, None] * n
+    LR = L @ R
+    a = (R @ (n @ (Gn + L))[:, :, None])[:, :, 0]
     an = a[:, :, None] * n[:, None, :]
     dR = -LR - LR.transpose(0, 2, 1) + an + an.transpose(0, 2, 1)
     if cr is not None:
         dR -= cr[:, None, None] * (2 * R - e[:, None, None] * (I - n[:, :, None] * n[:, None, :]))
     return dn, dR
-
-
-def nG_t(n, Gn):
-    return n @ Gn                                                                    # G_ki n_k
 
 
 def production(R, G):
