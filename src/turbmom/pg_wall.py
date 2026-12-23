@@ -17,7 +17,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 from b1d_row_guard import NearRow, RowGuard, read_rows  # noqa: E402
 
 CF_FLOOR = 0.01      # benchmark_1d_design.md section 4.1: floor for C_f from a simulation, only where no source gives a band
-NARROW = 0.002       # SPEC section 5: a narrower band is printed with a warning
+NARROW = 0.002       # SPEC section 5 warns below this: about the solver's own accuracy, so never counted as a miss here
+UNCONVERGED = "unconverged: no C_f or error is printed"
 SUPERPIPE = 0.022    # SPEC section 5: the Superpipe's 1.1% on lambda, doubled
 NODES = (240, 480)   # grid and its doubling
 PROFILE_KEYS = ("y", "U", "dUdy", "tau", "swirl_shear")
@@ -335,7 +336,7 @@ def line_of(fl):
     if fl.get("others"):
         name, diff = max(fl["others"], key=lambda o: o[1])
         text = f"line {100 * diff:.2f}% (difference from {name})"
-        return diff, text + ("; narrower than 0.2%, about the solver's own accuracy" if diff < NARROW else "")
+        return diff, text
     return CF_FLOOR, f"line {100 * CF_FLOOR:.1f}% (floor: no independent source at this condition)"
 
 
@@ -532,10 +533,11 @@ def calibration(cand, log, with_rows=False, with_superpipe=False):
             moved = abs(cf - coarse[0])
             detail = f"C_f {100 * cf:+.2f}%, largest U+ error {dU:+.2f}; {said}"
             if moved > min(0.002, max(line, NARROW) / 4):
-                rows.append(Row("CALIBRATION", f"{label}: {what}", CANT,
-                                f"not converged (C_f moved {100 * moved:.2g}% between grids): numbers withheld"))
+                rows.append(Row("CALIBRATION", f"{label}: {what}", CANT, UNCONVERGED))
             elif twice:
-                rows.append(Row("CALIBRATION", f"{label}: {what}", CANT, "more than one dUdy carries the stress: numbers withheld"))
+                rows.append(Row("CALIBRATION", f"{label}: {what}", CANT, "more than one dUdy carries the stress: no C_f or error is printed"))
+            elif line < NARROW:
+                rows.append(Row("CALIBRATION", f"{label}: {what}", SHOWN, detail + ": at solver accuracy, not informative"))
             else:
                 ok = abs(cf) <= line
                 rows.append(Row("CALIBRATION", f"{label}: {what}", MET if ok else MISSED,

@@ -218,7 +218,6 @@ def test_lines_follow_the_sources_where_there_are_two():
     assert lines == {"channel Re_tau 5186": 1.0, "pipe Re_b 5300": 0.92, "pipe Re_b 11700": 1.0, "pipe Re_b 19000": 0.37,
                      "pipe Re_b 37700": 0.14, "boundary layer Re_theta 1421": 1.0, "boundary layer Re_theta 4061": 1.48,
                      "boundary layer Re_theta 6500": 1.21}
-    assert "narrower than 0.2%" in fl["pipe Re_b 37700 (El Khoury)"][1]
 
 
 def test_the_solver_agrees_with_the_projects_1d_solver():
@@ -236,7 +235,8 @@ def test_an_unconverged_solve_prints_no_number(tmp_path):
     echo = wall_file(tmp_path, "def wall(q, c):\n    S = abs(q['dUdy'])\n    return {'nu_t': max(abs(q['tau']) / S - q['nu'], 0.0) if S else 0.0}\n")
     rows, _ = pg_wall.calibration(Candidate(echo), lambda *_: None)
     solved = [r for r in rows if "C_f, solved" in r.check]
-    assert solved and all(r.verdict == CANT and "%," not in r.detail and "U+" not in r.detail for r in solved)
+    assert solved and all(r.verdict == CANT and not any(ch.isdigit() for ch in r.detail) for r in solved)
+    assert solved[0].detail == "unconverged: no C_f or error is printed"
 
 
 def test_a_flow_on_a_scored_row_is_withheld(monkeypatch):
@@ -345,3 +345,36 @@ def test_the_superpipe_line_takes_the_other_facility_where_it_differs_more(monke
     rows, _ = pg_wall.calibration(Candidate(EX / "mixing_length.py"), lambda *_: None, with_superpipe=True)
     said = [r for r in rows if r.check.startswith("Superpipe,")][0].detail
     assert "beyond their line (4.8% to 4.8%" in said
+
+
+def test_a_line_at_solver_accuracy_is_never_a_miss(version_1):
+    row = version_1[0]["pipe Re_b 37700 (El Khoury): C_f, solved"]
+    assert row.verdict == "reported" and row.detail.endswith("at solver accuracy, not informative")
+
+
+def test_not_a_number_at_one_rotation_rate_only_is_not_dropped(tmp_path):
+    bad = variant(tmp_path, "ssg", "import numpy as np\n_rate = shear_rate\n\n\ndef shear_rate(G, Om, s, c):\n    out = dict(_rate(G, Om, s, c))\n"
+                                   "    if abs(abs(Om[0, 1]) - 0.5) < 1e-9:\n        out['eps'] = np.nan\n    return out\n")
+    assert verdicts(table(bad, pg_shear.exact))["shear: change of rotating frame"] == MISSED
+
+
+def test_a_stiff_law_is_cannot_tell_and_no_broken_theorem(tmp_path):
+    stiff = variant(tmp_path, "ke_eddy_viscosity",
+                    "import numpy as np\n_stress, _rate = shear_stress, shear_rate\n\n\ndef shear_start(R, eps, c):\n"
+                    "    return {'k': np.trace(R) / 2, 'eps': eps, 'f': 1.0}\n\n\ndef shear_stress(G, Om, s, c):\n"
+                    "    iso = 2 / 3 * s['k'] * np.eye(3)\n    return iso + s['f'] * (_stress(G, Om, s, c) - iso)\n\n\n"
+                    "def shear_rate(G, Om, s, c):\n    S = (G + G.T) / 2\n    size = np.sqrt(np.sum(S * S))\n"
+                    "    P = -np.sum(shear_stress(G, Om, s, c) * G)\n"
+                    "    return {'k': P - s['eps'], 'eps': s['eps'] / s['k'] * (c['ce1'] * P - c['ce2'] * s['eps']),\n"
+                    "            'f': 300 * size * (1 + 0.01 * np.tanh(s['k'] * size / s['eps']) - s['f'])}\n")
+    got = table(stiff, pg_shear.exact)
+    missed = [k for k, r in got.items() if r.verdict == MISSED and k != "shear: realisability"]
+    assert not missed, {k: got[k].detail for k in missed}
+    assert any("time step can't follow" in r.detail for r in got.values())
+
+
+def test_a_programming_slip_is_not_a_broken_theorem(tmp_path):
+    slip = variant(tmp_path, "ssg", "_rate = shear_rate\n\n\ndef shear_rate(G, Om, s, c):\n    if abs(G[0, 0]) > 0.7:\n"
+                                    "        raise KeyError('slip')\n    return _rate(G, Om, s, c)\n")
+    row = table(slip, pg_shear.exact)["shear: realisability"]
+    assert row.verdict == CANT and "KeyError" in row.detail

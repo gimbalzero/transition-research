@@ -35,6 +35,7 @@ class Model:
     def __init__(self, cand):
         self.c, self._start, self._rate, self._stress = cand.c, cand.shear_start, cand.shear_rate, cand.shear_stress
         self.needs_dg = cand.needs_dg
+        self.fine = 1.0                       # factor on every time step; FINER to see whether a failure is the law's own
 
     def start(self, R, eps):
         s = self._start(np.array(R, float), float(eps), self.c)
@@ -82,12 +83,14 @@ class Model:
         """states at the given times"""
         out, t = [], t0
         for tn in times:
-            n = max(int(np.ceil((tn - t) / dt - 1e-9)), 0)
+            n = max(int(np.ceil((tn - t) / (dt * self.fine) - 1e-9)), 0)
             for _ in range(n):
                 s = self.step(G, Om, s, (tn - t) / n)
                 k = np.trace(self.stress(G, Om, s)) / 2
                 if not (np.isfinite(k) and 0 < k < 1e200):
-                    raise FloatingPointError(f"the energy became {k:.3g} at t = {t:.3g}")
+                    error = FloatingPointError(f"the energy became {k:.3g} at about t = {t + (_ + 1) * (tn - t) / n:.3g}")
+                    error.when = t + (_ + 1) * (tn - t) / n
+                    raise error
             t = tn
             out.append(s)
         return out
@@ -102,6 +105,18 @@ def aniso(R):
 def _sheared(m):
     """a state with anisotropy in all components that plain shear makes"""
     return m.run(SHEAR, 0 * I3, m.start(ISO, 0.25), 0.0, [3.0])[0]
+
+
+FINER = 0.25
+STIFF = "the time step can't follow this law"
+
+
+def _same_blow_up(a, b):
+    """two FloatingPointErrors of the law's own making come at the same time whatever the step; an unstable scheme's don't"""
+    ta, tb = getattr(a, "when", None), getattr(b, "when", None)
+    if ta is None or tb is None:
+        return ta is None and tb is None
+    return abs(ta - tb) <= 0.05 * max(ta, tb) + 0.02
 
 
 def _turn(s, Q):
@@ -126,14 +141,34 @@ def _said(worst, tol, text):
 def exact(cand):
     m, rows = Model(cand), []
 
-    def guarded(check, proves, fn):
+    def once(fn, fine):
+        m.fine = fine
         try:
-            verdict, detail = fn()
-            rows.append(Row("EXACT", check, verdict if isinstance(verdict, str) else (MET if verdict else MISSED), detail, proves))
-        except FloatingPointError as e:                      # the law's own values stopped being numbers or an energy
-            rows.append(Row("EXACT", check, MISSED, f"on the way to this check {e}", proves))
+            return fn(), None
         except Exception as e:
-            rows.append(Row("EXACT", check, CANT, f"{type(e).__name__}: {e}", proves))
+            return None, e
+        finally:
+            m.fine = 1.0
+
+    def guarded(check, proves, fn):
+        """MISSED only for a failure that a finer time step repeats; any error that is no number's doing is 'cannot tell'"""
+        def add(verdict, detail):
+            rows.append(Row("EXACT", check, verdict, detail, proves))
+
+        failed = lambda out, err: isinstance(err, FloatingPointError) or (err is None and out[0] is not True and out[0] in (False, MISSED))
+        out, err = once(fn, 1.0)
+        if failed(out, err) and fn is not realisable:
+            out2, err2 = once(fn, FINER)
+            if not failed(out2, err2) or (err is None) != (err2 is None) or (err is not None and not _same_blow_up(err, err2)):
+                return add(CANT, f"{STIFF}: what failed at the usual step does not fail the same way at a quarter of it")
+            out, err = out2, err2
+        if isinstance(err, FloatingPointError):
+            add(MISSED, f"on the way to this check {err}")
+        elif err is not None:
+            add(CANT, f"{type(err).__name__}: {err}")
+        else:
+            verdict, detail = out
+            add(verdict if isinstance(verdict, str) else (MET if verdict else MISSED), detail)
 
     def states():
         first = _sheared(m)
@@ -191,7 +226,7 @@ def exact(cand):
                 want = d_in - (Om @ R0 - R0 @ Om)
                 found.append((np.abs(d_rot - want).max() / _size(d_in, Om @ R0 - R0 @ Om, R0), "rate of the stresses"))
                 for off, name in found:
-                    if not off <= worst:
+                    if not np.isnan(worst) and not off <= worst:
                         worst, at, what = float(off), R, name
         ok, text = _said(worst, 1e-6, "same flow seen from a rotating frame: largest mismatch")
         return ok, text + ("" if ok else f" ({what}, frame rate R = {at})")
@@ -228,26 +263,51 @@ def exact(cand):
     for name, d in (("plane strain", [1, -1, 0]), ("axisymmetric contraction", [1, -0.5, -0.5]), ("expansion", [-1, 0.5, 0.5])):
         histories.append((name, np.diag(np.array(d, float)), 0 * I3, ISO, 0.1, 3.0))
 
+    def history(G, Om, R0, eps, T, fine):
+        """smallest eigenvalue over k and smallest dissipation share along one history; a blow-up is returned, other errors rise"""
+        low_eig, low_eps = 0.0, 0.0
+        m.fine = fine
+        try:
+            got = m.run(G, Om, m.start(R0, eps), 0.0, list(np.linspace(T / 20, T, 20)), dt=min(0.02, 0.4 * eps))
+            for s in [m.start(R0, eps)] + got:
+                R, k, dk, e = m.balance(G, Om, s)
+                if not np.all(np.isfinite(R)) or not k > 0:
+                    raise FloatingPointError(f"the stresses stopped being numbers with positive energy (k = {k:.3g})")
+                eig = np.linalg.eigvalsh((R + R.T) / 2).min() / k
+                share = e / (abs(np.sum(R * G)) + abs(dk) + 1e-30)
+                if not np.isfinite(share):
+                    raise FloatingPointError("the dissipation is not a number")
+                low_eig, low_eps = min(low_eig, eig), min(low_eps, share)
+            return low_eig, low_eps, None
+        except FloatingPointError as e:
+            return low_eig, low_eps, e
+        finally:
+            m.fine = 1.0
+
     def realisable():
-        worst_eig, worst_eps, bad = 0.0, 0.0, []
+        worst_eig, worst_eps, bad, stiff = 0.0, 0.0, [], []
+        fails = lambda h: h[2] is not None or h[0] < -1e-8 or h[1] < -1e-5
         for name, G, Om, R0, eps, T in histories:
-            try:
-                times = list(np.linspace(T / 20, T, 20))
-                got = m.run(G, Om, m.start(R0, eps), 0.0, times, dt=min(0.02, 0.4 * eps))
-                for s in [m.start(R0, eps)] + got:
-                    R, k, dk, e = m.balance(G, Om, s)
-                    eig = np.linalg.eigvalsh((R + R.T) / 2).min() / k
-                    share = e / (abs(np.sum(R * G)) + abs(dk) + 1e-30)
-                    if not (np.isfinite(eig) and np.isfinite(share)):
-                        raise FloatingPointError("not a number")
-                    worst_eig, worst_eps = min(worst_eig, eig), min(worst_eps, share)
-                    if eig < -1e-8 and name not in bad:
-                        bad.append(name)
-            except Exception as e:
-                bad.append(f"{name} ({type(e).__name__})")
-        ok = not bad and worst_eps > -1e-5
-        return ok, (f"{len(histories)} histories; smallest eigenvalue over k {worst_eig:.3f}, smallest dissipation (share of P) {worst_eps:.1e}"
-                    + (f"; fails in {len(bad)}: {', '.join(bad[:3])}" if bad else ""))
+            one = history(G, Om, R0, eps, T, 1.0)
+            if fails(one):
+                two = history(G, Om, R0, eps, T, FINER)
+                if one[2] is not None or two[2] is not None:
+                    same = one[2] is not None and two[2] is not None and _same_blow_up(one[2], two[2])
+                else:
+                    same = fails(two) and all(abs(a - b) <= 0.1 * abs(a) + 1e-3 for a, b in zip(one[:2], two[:2]))
+                if not same:
+                    stiff.append(name)
+                    continue
+                bad.append(name + (" (blows up)" if two[2] is not None else ""))
+                one = two
+            worst_eig, worst_eps = min(worst_eig, one[0]), min(worst_eps, one[1])
+        detail = (f"{len(histories)} histories; smallest eigenvalue over k {worst_eig:.3f}, smallest dissipation (share of P) {worst_eps:.1e}"
+                  + (f"; fails in {len(bad)}: {', '.join(bad[:3])}" if bad else ""))
+        if bad:
+            return MISSED, detail
+        if stiff:
+            return CANT, f"{STIFF} in {len(stiff)} histories: {', '.join(stiff[:3])}"
+        return MET, detail
 
     guarded("shear: dimensions", "proves: homogeneous under one rescaling of one history.  Not: that no constant carries a unit", dimensions)
     guarded("shear: turned and mirrored axes", "proves: the same law in every axis system, at two sheared states.  Not: other states", covariance)

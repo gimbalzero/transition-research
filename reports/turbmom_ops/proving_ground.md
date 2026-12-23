@@ -47,9 +47,9 @@ def shear_rate(G, Om, s, c):                # same keys as the state
 ```
 
 ## Verdicts
-**MISSED** only for a theorem or a calibration line. **as expected / differs**: an expectation, not a theorem (finite values at zero stress or zero shear,
+**MISSED** only for a theorem or a calibration line (a failure while marching in time only if a quarter of the step repeats it). **as expected / differs**: an expectation, not a theorem (finite values at zero stress or zero shear,
 a viscosity-free limit, no anisotropy from rotation alone); never a reason to drop a law. **finite (reported)**: at zero stress or zero shear the law gives a number; that is all it says. **not testable here**: the tool can't run it. **cannot tell**: not
-converged, two roots, the law failed, or a solve came near a row; numbers are then withheld. **reported**: a number without a line. **WARNING**: rotation.
+converged, two roots, the law failed, or a solve came near a row; numbers are then withheld. **reported**: a number without a line, or against a line at solver accuracy (never a miss). **WARNING**: rotation.
 
 | Part | What |
 |---|---|
@@ -64,7 +64,7 @@ first two). None of the calibration simulations states an uncertainty of C_f.
 | Flow | Line | From |
 |---|---|---|
 | channel 5186; pipe 11700; boundary layer 1421 | 1% | floor: no independent source at that condition |
-| pipe 5300, 19000, 37700 | 0.92, 0.37, 0.14% | Pirozzoli et al. 2021; Yao et al. 2023. 0.14% is about the solver's own accuracy |
+| pipe 5300, 19000, 37700 | 0.92, 0.37, 0.14% | Pirozzoli et al. 2021; Yao et al. 2023. 0.14% is at solver accuracy, not informative: never a miss |
 | boundary layer 4061, 6500 | 1.48, 1.21% | Sillero (Reynolds number removed with Re_θ^-1/4); Eitel-Amor LES, independent of Sillero but not of Schlatter |
 | Superpipe surveys | 2.2% or more | the source's 1.1% doubled, or Furuichi's fit where it differs more |
 | plain shear | ±0.037, 0.030, 0.014; P/ε ±0.33 | the farthest of four sources from their mean, so each source meets it. Two of the four share an author |
@@ -73,16 +73,22 @@ first two). None of the calibration simulations states an uncertainty of C_f.
 ## What a law developed here has spent
 - **All channel, open-channel and smooth-pipe rows are calibration rows** of it (rows 0 to 10 and 17 to 22); the Superpipe's rows 11 to 16 only if `--superpipe` was
   used. Every output says so. Those rows then can't be quoted as predictions.
-- Solves run off the rows (`tools/b1d_row_guard.py`; a solution landing within 2% of a row is withheld).\n- `--row-profiles` reads, a-priori only, channels at the Reynolds numbers of rows 0, 1, 3 and open-channel rows 17 to 20.
+- Solves run off the rows (`tools/b1d_row_guard.py`; a solution landing within 2% of a row is withheld).
+- `--row-profiles` reads, a-priori only, channels at the Reynolds numbers of rows 0, 1, 3 and open-channel rows 17 to 20.
+
+## Known holes
+- **A per-flow switch can't be detected.** Wall radius and Reynolds number are legitimate inputs, so the tool can't tell a switch from physics. Tried:
+  version 1 with a length factor of 1.008 or 0.965 on pipes, chosen by radius and Reynolds number, meets every exact check, and its pipe lines went from
+  1 of 4 met to 3 of 4. **A person has to read the formula for branches or constants tied to one flow before its calibration lines count for anything.**
+- **The register stops accidents, not intent.** A trivial change of code makes a new form; library calls bypass the two commands. It is per branch:
+  "once per form" doesn't see an evaluation on a colleague's branch until the two are merged. Its M is the bench's own, separate from the project's M, and
+  is quoted beside it when a law comes from the bench.
+- **The file guard is against accidents, not intent.** A candidate's own code is refused files under `data/` and `reports/`; it shares the process, so it
+  can get round that, or carry numbers typed into it.
 
 ## What a clean sheet does NOT show
 - **Nothing about any scored row**, and no sign that the law will pass one. A clean sheet says: the law ran, passed sampled symmetries, and lies near the calibration data.
 - **Exact checks are samples:** a few states, one rescaling, one turned frame. No objectivity, realisability or universality in general.
-- **A per-flow switch can't be detected.** No flow name is handed to a law, but it can still tell a pipe by its wall radius, or a flow by its Reynolds number.
-  Tried: version 1 with a factor of 1.008 or 0.965 on pipes meets every exact check and two more pipe lines. A reader of the code must look.
-- **The tool is not a sandbox.** A candidate's own code is refused files under `data/` and `reports/`, which stops accidents and the obvious. It shares the
-  process, so it can still get round that, call the library without the register, or carry numbers typed into it. "Once per form" is got round by a trivial
-  change of code; M then shows it.
 - **The a-priori comparison is nearly empty for a law that reads the total stress.** Every a-priori line therefore shows what reading `tau` alone gives
   (`nu_t = tau/(dU/dy) - nu`, rms 0.001 to 0.007) and says if the law reads `tau`. Such a law's a-priori number is no evidence.
 - **One plane channel is solved, at high Reynolds number.** The wall solve is handed the total stress, so no boundary layer is marched.

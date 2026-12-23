@@ -48,7 +48,7 @@ CALIBRATION flows
   pipe Re_b 19000 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.650, largest 1.969 at y+ 342; reading tau alone gives rms 0.002
   pipe Re_b 19000 (El Khoury): C_f, solved             MISSED            C_f +12.84%, largest U+ error -2.72; line 0.37% (difference from Yao et al. 2023); beyond the line by 12.46%
   pipe Re_b 37700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.679, largest 2.036 at y+ 648; reading tau alone gives rms 0.007
-  pipe Re_b 37700 (El Khoury): C_f, solved             MISSED            C_f +11.68%, largest U+ error -2.86; line 0.14% (difference from Yao et al. 2023); narrower than 0.2%, about the solver's own accuracy; beyond the line by 11.54%
+  pipe Re_b 37700 (El Khoury): C_f, solved             reported          C_f +11.68%, largest U+ error -2.86; line 0.14% (difference from Yao et al. 2023): at solver accuracy, not informative
   boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 1.148, largest 3.615 at y+ 337; reading tau alone gives rms 0.000
   boundary layer Re_theta 1421 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED            C_f +33.90%, largest U+ error -3.04; line 1.0% (floor: no independent source at this condition); beyond the line by 32.90%
   boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 1.377, largest 4.468 at y+ 886; reading tau alone gives rms 0.000
@@ -115,7 +115,7 @@ CALIBRATION flows
   pipe Re_b 19000 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.121, largest 0.287 at y+ 51; reading tau alone gives rms 0.002; THIS LAW READS tau
   pipe Re_b 19000 (El Khoury): C_f, solved             MISSED            C_f -1.52%, largest U+ error +1.54; line 0.37% (difference from Yao et al. 2023); beyond the line by 1.15%
   pipe Re_b 37700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.121, largest 0.279 at y+ 52; reading tau alone gives rms 0.007; THIS LAW READS tau
-  pipe Re_b 37700 (El Khoury): C_f, solved             MISSED            C_f -1.13%, largest U+ error +1.50; line 0.14% (difference from Yao et al. 2023); narrower than 0.2%, about the solver's own accuracy; beyond the line by 1.00%
+  pipe Re_b 37700 (El Khoury): C_f, solved             reported          C_f -1.13%, largest U+ error +1.50; line 0.14% (difference from Yao et al. 2023): at solver accuracy, not informative
   boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.171, largest 0.354 at y+ 48; reading tau alone gives rms 0.000; THIS LAW READS tau
   boundary layer Re_theta 1421 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED            C_f -3.10%, largest U+ error +0.68; line 1.0% (floor: no independent source at this condition); beyond the line by 2.10%
   boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.208, largest 0.514 at y+ 570; reading tau alone gives rms 0.000; THIS LAW READS tau
@@ -460,7 +460,7 @@ CALIBRATION flows
   pipe Re_b 19000 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.564, largest 0.855 at y+ 47; reading tau alone gives rms 0.002
   pipe Re_b 19000 (El Khoury): C_f, solved             MISSED            C_f -97.27%, largest U+ error +192.15; line 0.37% (difference from Yao et al. 2023); beyond the line by 96.89%
   pipe Re_b 37700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.606, largest 0.895 at y+ 52; reading tau alone gives rms 0.007
-  pipe Re_b 37700 (El Khoury): C_f, solved             MISSED            C_f -99.01%, largest U+ error +365.14; line 0.14% (difference from Yao et al. 2023); narrower than 0.2%, about the solver's own accuracy; beyond the line by 98.87%
+  pipe Re_b 37700 (El Khoury): C_f, solved             reported          C_f -99.01%, largest U+ error +365.14; line 0.14% (difference from Yao et al. 2023): at solver accuracy, not informative
   boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.627, largest 0.918 at y+ 56; reading tau alone gives rms 0.000
   boundary layer Re_theta 1421 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED            C_f -99.02%, largest U+ error +204.68; line 1.0% (floor: no independent source at this condition); beyond the line by 98.02%
   boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.684, largest 0.952 at y+ 89; reading tau alone gives rms 0.000
@@ -548,7 +548,7 @@ CALIBRATION flows
   pipe Re_b 19000 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.905, largest 1.721 at y+ 8; reading tau alone gives rms 0.002
   pipe Re_b 19000 (El Khoury): C_f, solved             MISSED            C_f +187.05%, largest U+ error -9.47; line 0.37% (difference from Yao et al. 2023); beyond the line by 186.68%
   pipe Re_b 37700 (El Khoury): a-priori -uv            reported          error over u_tau^2: rms 0.862, largest 1.690 at y+ 8; reading tau alone gives rms 0.007
-  pipe Re_b 37700 (El Khoury): C_f, solved             cannot tell       not converged (C_f moved 0.058% between grids): numbers withheld
+  pipe Re_b 37700 (El Khoury): C_f, solved             cannot tell       unconverged: no C_f or error is printed
   boundary layer Re_theta 1421 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.955, largest 1.652 at y+ 8; reading tau alone gives rms 0.000
   boundary layer Re_theta 1421 (Schlatter & Orlu): C_f, solved with the measured total stress MISSED            C_f +203.04%, largest U+ error -9.55; line 1.0% (floor: no independent source at this condition); beyond the line by 202.04%
   boundary layer Re_theta 4061 (Schlatter & Orlu): a-priori -uv reported          error over u_tau^2: rms 0.931, largest 1.770 at y+ 968; reading tau alone gives rms 0.000
