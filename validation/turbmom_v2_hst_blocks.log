@@ -1,0 +1,51 @@
+M = 2. Time: shear times per independent sample (true). S t 3000 unless stated
+
+1. Everything constant. met: share of campaigns in which all five steady runs are accepted. False 'varies' among the campaigns read; f: true error of a mean over its target
+   time 20 for all seven, f 0.7, mode shares  0/ 0, 300 campaigns: met  92%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 20 for all seven, f 0.7, mode shares 10/ 5, 1000 campaigns: met  90%; false 'varies': reading 1 0.0%, rapid 0.0%, L 1.7%, any 1.7%
+   time 20 for all seven, f 0.7, mode shares  5/10, 300 campaigns: met  92%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 20 for all seven, f 1.0, mode shares 10/ 5, 1000 campaigns: met  90%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.3%, any 0.3%
+   time 40 for ln k only, f 0.7, mode shares  0/ 0, 300 campaigns: met  86%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 40 for ln k only, f 0.7, mode shares 10/ 5, 1000 campaigns: met  84%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 40 for ln k only, f 0.7, mode shares  5/10, 300 campaigns: met  86%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 40 for ln k only, f 1.0, mode shares 10/ 5, 1000 campaigns: met  84%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 40 for all seven, f 0.7, mode shares  0/ 0, 300 campaigns: met  71%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 40 for all seven, f 0.7, mode shares 10/ 5, 1000 campaigns: met  65%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 40 for all seven, f 0.7, mode shares  5/10, 300 campaigns: met  71%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 40 for all seven, f 1.0, mode shares 10/ 5, 1000 campaigns: met  65%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 80 for ln k only, f 0.7, mode shares  0/ 0, 300 campaigns: met  26%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 80 for ln k only, f 0.7, mode shares 10/ 5, 1000 campaigns: met  25%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 80 for ln k only, f 0.7, mode shares  5/10, 300 campaigns: met  26%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 80 for ln k only, f 1.0, mode shares 10/ 5, 1000 campaigns: met  25%; false 'varies': reading 1 0.0%, rapid 0.0%, L 0.0%, any 0.0%
+   time 80 for all seven, f 0.7, mode shares  0/ 0, 300 campaigns: met   0%; false 'varies': nothing read
+   time 80 for all seven, f 0.7, mode shares 10/ 5, 1000 campaigns: met   0%; false 'varies': nothing read
+   time 80 for all seven, f 0.7, mode shares  5/10, 300 campaigns: met   0%; false 'varies': nothing read
+   time 80 for all seven, f 1.0, mode shares 10/ 5, 1000 campaigns: met   0%; false 'varies': nothing read
+
+2. Full-size variation named, f 0.7, mode shares 0/0, 200 campaigns: among the campaigns read / among all
+   time 20 for all seven: rapid  81% /  72%;  L  82% /  73%
+   time 40 for ln k only: rapid  72% /  63%;  L  76% /  70%
+   time 40 for all seven: rapid  68% /  48%;  L  67% /  48%
+   time 80 for ln k only: rapid  63% /  16%;  L  67% /  16%
+
+3. One run accepted (600 records): steady; ln k drifting by 1 and by 2 of its fluctuations over the record. In brackets: 'not decided' when steady
+   S t 3000, M 2, time 20 for all seven:  96% [  0%];  68%;   1%
+   S t 3000, M 2, time 40 for ln k only:  98% [  0%];  70%;   6%
+   S t 3000, M 2, time 40 for all seven:  92% [  5%];  68%;   6%
+   S t 3000, M 2, time 80 for ln k only:  76% [ 24%];  46%;   9%
+   S t 3000, M 2, time 80 for all seven:  15% [ 85%];  11%;   2%
+   S t 3000, M 3, time 20 for all seven:  97% [  0%];  61%;   1%
+   S t 3000, M 3, time 40 for ln k only:  92% [  7%];  52%;   3%
+   S t 3000, M 3, time 40 for all seven:  60% [ 38%];  36%;   1%
+   S t 3000, M 3, time 80 for ln k only:  28% [ 72%];  11%;   0%
+   S t 3000, M 3, time 80 for all seven:   0% [100%];   0%;   0%
+   S t 4000, M 2, time 20 for all seven:  98% [  0%];  66%;   0%
+   S t 4000, M 2, time 40 for ln k only:  98% [  0%];  76%;   5%
+   S t 4000, M 2, time 40 for all seven:  97% [  1%];  76%;   4%
+   S t 4000, M 2, time 80 for ln k only:  92% [  7%];  64%;   9%
+   S t 4000, M 2, time 80 for all seven:  57% [ 42%];  39%;   4%
+   S t 4000, M 3, time 20 for all seven:  99% [  0%];  63%;   0%
+   S t 4000, M 3, time 40 for ln k only:  98% [  1%];  62%;   2%
+   S t 4000, M 3, time 40 for all seven:  92% [  7%];  59%;   2%
+   S t 4000, M 3, time 80 for ln k only:  61% [ 38%];  30%;   2%
+   S t 4000, M 3, time 80 for all seven:   4% [ 96%];   2%;   0%

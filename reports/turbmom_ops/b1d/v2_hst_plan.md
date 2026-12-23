@@ -1,6 +1,6 @@
 # Plan, revision 3: stationary uniform shear at R = 0 and R = -1, our own simulation
 
-**Status:** 2026-12-23. [Gate 1](../judge/v2_hst_plan_gate.md), [gate 2](../judge/v2_hst_plan_gate2.md) (on 97fe8efb): pilots go with conditions P1 to P4, production by a fixed rule (section 8). This revision puts in rules 1 to 7 and P2, **before any pilot.** Nothing simulated for this plan. Rehearsal: `validation/turbmom_v2_hst_rehearsal.py` / `.log`, made-up numbers. Code: `hst_dns.md` on `claude/v2-hst-dns`.
+**Status:** 2026-12-23. [Gate 1](../judge/v2_hst_plan_gate.md), [gate 2](../judge/v2_hst_plan_gate2.md), [gate 3](../judge/v2_hst_plan_gate3.md) (on 7003e27c): **pilots GO,** started 12:08 UTC; production by the fixed rule of section 8. Every rule here was pushed before a pilot printed a statistic. Rehearsal: `validation/turbmom_v2_hst_rehearsal.py` / `.log`, made-up numbers. Code: `hst_dns.md` on `claude/v2-hst-dns`.
 **Signs.** S = 1; axes 1 stream, 2 gradient, 3 span; **Ω₃ = -R S/2.** Code input: `Omega` = 0 at R = 0, **`Omega` = +0.5 S at R = -1** (zero absolute vorticity). b_ij = u_i u_j/2k - δ_ij/3, p = P/(S k). The rapid part includes the Coriolis part; L = slow part minus the deviator of the dissipation.
 
 ## 1. What is run, and what was dropped
@@ -37,7 +37,7 @@ In a stationary state P = ε, and the budget of a model linear in b with constan
 ## 4. Rules
 **A state counts if all hold:**
 - *No drift:* the two halves are compared in seven numbers together (b, rapid part, ln k) by one Hotelling test on block means, pooled covariance, p > 0.01. For a record split over sessions: first halves of all pieces against second halves, no block across pieces.
-  **Block length = the larger of 40 and 2 × the longest independence time of the seven numbers, measured in the pilot at the same R** (as the run driver does: 1 + 2 × the autocorrelation summed to its first zero), rounded up to a whole shear time. At least 8 whole blocks per half.
+  **Block length (line 13) = the larger of 40 shear times and 2 × the longest independence time of the seven numbers, measured on the run's own record** (1 + 2 × the autocorrelation summed to its first zero), rounded up; one length per run, computed without printing a mean. **At least 8 whole blocks per half;** below that the state is "not decided", which counts as unmet, never as steady.
 - *Resolved:* k_max η of at least 1.5 in the mean (not asked of A1c, Ec); remeshing loss at most 0.002 S k per component.
 - *Not box-made:* the mode uniform along x and y holds at most 20% of k and of -uv.
 
@@ -56,7 +56,7 @@ Each is made with A1 and E and with A2 and E; **if they disagree it is open.** R
    *Reading 1 has no recipe:* it needs the balance of the whole. **It is then open.**
 2. **Box error:** 0.005 on each rapid number (0.003 on b in reading 1). Enlarged only if A1 and A2 differ beyond their *statistical* errors: one coefficient set fitted to A1, A2, E; the three differences of the rapid misfits tested jointly, p < 0.01. Then its size is sqrt[(mean square difference - its mean statistical variance)/2], if above 0.005, for all rapid numbers at both rates; b's in proportion.
 3. **Every "varies" is repeated with the box error at R = -1 doubled.** If it doesn't survive, it is open.
-4. **Finite blocks:** p-values from the F form of Hotelling's test, k checks and N - 1 degrees of freedom, N the smallest number of blocks of any state read. The errors come from the same blocks as the drift test.
+4. **Finite blocks:** p-values from the F form of Hotelling's test, k checks and N - 1 degrees of freedom, N the smallest number of blocks of any state read. **The same blocks serve the drift test, the errors of all readings, the grid test and the box test.**
 5. **Length fixed from the pilots.** No extension, no second try.
 6. **Outcomes** as in section 7. The word "only" isn't used.
 7. **Second grid:** A1c against A1 and Ec against E, **same length.** Allowed difference, for b and the rapid part together: the statistical errors of both runs plus a numerical part of **0.003** per number, joint test p > 0.01. *Why a coarser one is fair:* at k_max η of 1.35 it is mildly under-resolved, so the difference should overstate the error of the grid that is read. A pass is safe; a miss may be the coarse grid's own fault, and counts as a miss all the same. **A miss at either rate makes every reading open,** and the numbers are published as "not converged". **This doesn't meet the project's 2% rule,** and no exception is recorded: the statistics alone allow about 0.006. Numbers are quoted only as "two grids agree within X", never as converged.
@@ -72,11 +72,11 @@ Re_λ of each state is printed: it may differ between the rates, and that could 
 - *Drift test at R = -1 (line 11), for the pilot only,* `validation/turbmom_v2_hst_drift.py` / `.log`:
   (a) a block's value is the **mean of ln k** over the block; (b) two-sample t test with **pooled variance, 8 degrees of freedom,** two-sided, pass if p > 0.01;
   (c) the pilot's record is exactly 300 shear times, five blocks of 30 per half; (d) counted from the first used sample: **S t 100 to 250 against 250 to 400.**
-  *It isn't used on the runs of 3000 or more.* They have section 4's joint test: the whole record after the discard, its two halves, blocks by section 4's formula, block means (of ln k for the seventh number), pooled covariance.
+  *It isn't used on the runs of 3000 or more.* They have section 4's joint test: the whole record after the discard, its two halves, blocks by line 13's formula, block means (of ln k for the seventh number), pooled covariance.
   *What it can do, on made-up records:* a steady state fails in 2% if samples are independent every 20 shear times, 5% at 40, 11% at 80. A drift of ln k over the pilot by 2, 3, 5 times its own fluctuation is caught in 22, 42, 74% (at 20). **So it stops only a fast growth or decay.**
   *Not in the earlier rehearsal:* that one tested the joint test only, on general numbers. This t test is new here.
 
-**Length:** for each state (time per independent sample, at least 20) × (1.25 × fluctuation/target)², the largest over the numbers; targets 0.006, 0.005, 0.003 for b_11, b_22, b_12; 0.005 S k per pressure number, 0.007 for φ_11 - φ_22. All runs take the largest of these, **at least 3000, and at least 16 blocks of section 4's length.** Above 4000: not run. *So too few blocks shows before a run starts, and no run is extended* (rule 5). If a finished record still holds fewer than 8 whole blocks per half, it is "not decided": unmet, never steady.
+**Length:** for each state (time per independent sample, at least 20) × (1.25 × fluctuation/target)², the largest over the numbers; targets 0.006, 0.005, 0.003 for b_11, b_22, b_12; 0.005 S k per pressure number, 0.007 for φ_11 - φ_22. All runs take the largest of these, **at least 3000, and at least 16 blocks of the larger of 40 and 2 × the pilot's longest independence time.** Above 4000: not run. The pilot sets only the length; the tests use the run's own time (line 13). In the pilot, k's printed time stands for that of ln k. No run is extended, also not for too few blocks (rule 5).
 *Raised from 1500 now,* because all rules together need it (section 6). The reason is power, not the low cost. The pilots can only lengthen it. **Decided by the coordinator, 2026-12-23: minimum 3000, cap 4000,** for the power with all rules together, on made-up data and before any pilot; the judge checks it.
 
 **Cost.** In shear times of a small run: 4.6 × (length + 100) + 800, with A2 and both coarse runs in it: **15 000 at 3000, 19 500 at 4000.** Ten machine-days then allow 58 or 44 for steps per shear time × seconds per step. From the code session's measured speeds (55f7811e; my grids interpolated, about 0.6 machine-hours per 100 shear times for A1): **about 2.1 days at 1500, 3.8 at 3000, 5.0 at 4000,** everything included. The pilots measure it.
@@ -107,16 +107,20 @@ Errors estimated from the blocks, stresses from the full budget, 300 sets per li
 - **Half-size changes are found about half the time** even then. "Varies" can be trusted; "constant" and "open" say little.
 - **Read as "constant" at 3000 although it varies:** rapid part by half the gap 18%, by a quarter 45%; g1 by 15% 51%; b_12 lost 30% faster 18%. These go with every "constant".
 - **A large mode share takes much of the power.** At 1500 with shares of 10% and 20%, a full change is found in 44% (rapid) and 24% (L). The pilots show the shares.
-- **Drift rule of the runs** (`turbmom_v2_hst_drift.log`, 600 records per line, S t 3000, block by the formula):
+- **Line 13's blocks** (`turbmom_v2_hst_blocks.py` / `.log`): every error estimated from correlated records, five runs per campaign, S t 3000, true errors 0.7 of the targets, 300 to 1000 campaigns per line:
 
-  | Samples independent every | Steady state thrown out | Drift of ln k by 1 / 2 of its fluctuations caught |
-  |---|---|---|
-  | 20 | 3.5% | 39 / 93% |
-  | 40: ln k alone; all seven | 1.8; 3.7% | 22 / 72%; 17 / 60% |
-  | 80: ln k alone; all seven | 2.7; 5.0% (2% more: too few blocks) | 14 / 44%; 8 / 26% |
+  | Samples independent every | One steady run accepted | All five accepted | False "varies" among those read, mode shares 10% / 5% | Full-size change named, rapid / L, among those read |
+  |---|---|---|---|---|
+  | 20 | 96% | 90 to 92% | 1.7% | 81 / 82% |
+  | 40: ln k alone; all seven | 98; 92% | 84 to 86; 65 to 71% | 0; 0% | 72 / 76; 68 / 67% |
+  | 80: ln k alone | 76% | 25 to 26% | 0% | 63 / 67% |
+  | 80: all seven | **15%** | **0%** | nothing is read | - |
 
-  With blocks of 40 throughout it was 12% at 40 and 40% at 80. *Why the pilot's time:* the record's own time grows when the record drifts, so the test then hides the drift behind "too few blocks" (and does the same to 25 to 84% of steady records at 80). The pilot reads long times too short (median 40 to 66 for a true 80); the factor 2 covers that in these records. Factors 3 and 4 cost more power and aren't needed. **A drift by one fluctuation mostly passes; at slow variation, so does one by two.**
-- **Fewer blocks weaken the readings:** a full-size change is found in 85 / 91% (rapid / L) with 75 blocks, 75 / 88% with 37, 64 / 53% with 16. False "varies" stays at 0%.
+  - **False "varies" is at most 1.7% wherever something is read** (limit 5%); at shares of 0 / 0 and 5% / 10% it is 0%.
+  - **At a time of 80 in all seven numbers the campaign can't give a reading at 3000:** the record holds too few blocks. At 4000 one run is accepted in 57%. That is a cost, not a false answer, and the formula isn't tuned to avoid it.
+  - A drift of ln k by two fluctuations over the record leaves a run accepted in at most 9%; **by one, in about 70%** (46% if ln k alone is slow at 80).
+  - A factor 3 instead of 2 accepts fewer steady runs (60% against 92% at 40) and isn't needed.
+  - The table above it, with known blocks of 40, is slightly too hopeful (85 / 91% named).
 - *Not rehearsed:* L' measured directly with its own errors (I gave it the budget's), and a box or grid error that favours one part.
 - *Fixed beforehand:* the limits are those of revision 2. The minimum length was raised after seeing the 1500 lines.
 
@@ -141,7 +145,8 @@ Errors estimated from the blocks, stresses from the full budget, 300 sets per li
 - **9** the total cost, from measured steps and seconds, is at most 10 machine-days, everything included;
 - **10** in both pilots the mode holds at most 20% of k and of -uv, and k_max η is at least 1.5;
 - **11** the R = -1 pilot passes the drift test in ln k;
-- **12** the code's check 5 passes. If it misses, production waits for the judge.
+- **12** the code's check 5 passes. If it misses, production waits for the judge;
+- **13** the block formula of section 4 is used as written, for every test, and was pushed before either pilot printed its statistics.
 
 Any line not met: no production. Lines 8 to 11 then end the campaign as "not measurable at this cost" or "R = -1 not stationary". **They are not loosened.**
 **Needed from the code session:** the mode's stresses *and its own dissipation tensor,* per component; the coarse grid.
