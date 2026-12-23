@@ -8,7 +8,7 @@ import json
 import pickle
 import os
 import sys
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np
@@ -26,6 +26,7 @@ SHEAR = Z.copy()
 SHEAR[0, 1] = 1.0
 C0 = 2 * (1.2 + 1) / 1.2
 SETS = {"working": (26, 0.1), "finer directions": (38, 0.1), "half step": (26, 0.05)}
+PIPE_SETS = {"working": (14, 0.1), "finer directions": (20, 0.1)}                      # reported lines only; long runs at high rates
 REGISTRY = os.path.join(HERE, "..", "..", "constants", "drafts", "iprm_p1.json")
 # plain shear, mean over four papers, spread between papers, range of seven sources: ../p1_carrier.md, section 3. b11, b22, b33, b12
 MEAN, SPREAD = np.array([0.2047, -0.1531, -0.0516, -0.1552]), np.array([0.0262, 0.0251, 0.0096, 0.0100])
@@ -317,15 +318,17 @@ def run(cache):
             J += [("rotating", (R, cn, rn, "eps equation"), c, res, None, 14) for R in RS]
             J += [("duct", (k, s, cn, rn), c, res, v[:4]) for k, v in D.items() for s in ("strained", "even")]
         J += [("duct", (k, s, cn, "working", "no rotation"), c, SETS["working"], D[k][:4]) for k in ("HOM12b", "HOM12d") for s in ("strained", "even")]
-        J += [("pipe", (k, cn, rn), c, SETS[rn], St) for k, St in P.items() for rn in (("working", "finer directions") if cn == "fitted" else ("working",))]
+        J += [("pipe", (k, cn, rn), c, PIPE_SETS[rn], St) for k, St in P.items() for rn in (("working", "finer directions") if cn == "fitted" else ("working",))]
         if cn != LINEAR:
             J += [("rotating", (R, cn, "working", "eps/k measured"), c, SETS["working"], H[R], 14) for R in RS if R in H]
             J += [("rotating", (-1.0, cn, rn, "long"), c, SETS[rn], None, 60) for rn in ("working", "finer directions")]
     strip = lambda a: (a[0], a[1])
     X = pickle.load(open(cache, "rb")) if os.path.exists(cache) else {}
+    J.sort(key=lambda a: a[0] == "pipe")                                             # verdict lines first
     todo = [a for a in J if strip(a) not in X]
     with ProcessPoolExecutor(4) as ex:
-        for a, v in ex.map(job_named, todo):
+        for f in as_completed([ex.submit(job_named, a) for a in todo]):
+            a, v = f.result()
             X[a] = v
             with open(cache + ".new", "wb") as f:
                 pickle.dump(X, f)

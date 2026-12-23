@@ -108,6 +108,7 @@ G_ij = dU_i/dx_j of the mean flow relative to the frame, Omega the frame's rotat
 **Fail:** a line outside its limits; no steady state where one is asked for; a stress that leaves the realisable range. **No verdict:** the numerics below not met.
 **Numerics:** two direction sets (26 x 52 and 38 x 76 on the half sphere for each placed set) and a halved time step: b within 0.003, k ratios within 2%.
 - *Placing of directions,* declared 2026-12-23 from tests with arbitrary constants that printed grid differences only: one even set thins out from S t of about 15 on. Several sets are joined, each placed by the linear map that carries n in the flow itself, with balanced weights (`p1_iprm.py`, `adapted` and `solve`). No interpolation; the equations are unchanged. Checked against the closed form at S t 20.
+- *Pipe,* changed during the run, before any value was looked at: its runs (no verdict) blocked the others for 20 minutes, so they come last and use sets of 14 x 28 and 20 x 40. Finished jobs of the verdict lines were kept.
 - *Constraint,* repaired 2026-12-23: the first try of the fit (f7519bab) stopped with an overflow at (rho, kap) = (5, 20) and gave no constants. Cause: step errors in R|n · n = 0 grew. R|n is now put back into its plane after each step, as the equations demand. Settings that had blown up then agree to all printed digits, with steps of 0.1 and 0.02. Line, objective and constants untouched.
 - *Time step:* at most 0.1 shear times, less where the fastest rate in the equations asks for it.
 
