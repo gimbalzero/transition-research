@@ -9,8 +9,11 @@ A script under reports/turbmom_ops/b1d/screens/ or reports/turbmom_ops/ideas/ fa
   3. has a switch that turns a guard off (guard=False, no_guard=True, as an argument or a default).
 Scripts from before this check are in tools/row_guard_old_scripts.txt: NOT CHECKED, which doesn't mean fine.  The list only gets shorter.
 
-It reads the text of a script and nothing else.  It can't see an integrator written in the script itself, a solve beside a guard that is
-used for other solves, a problem name kept in a variable, or an uncommitted script.
+A PASS IS NO PROOF that a script stayed away from the rows.  It reads the text and nothing else, and can't see
+  a. an integrator written in the script itself (low_re_above30, low_re_driver_damping, low_re_eddy_damping and low_re_where have one, without
+     the guard; a warning for such scripts was tried on 155 and dropped: half of its ten hits only read data);
+  b. a solve beside a guard that is used for other solves (54 solves on 2026-12-23);
+  c. a problem's name kept in a variable; an uncommitted script.
 """
 import ast
 import re

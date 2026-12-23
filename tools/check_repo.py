@@ -15,7 +15,8 @@ Checks (each prints its own failures):
              2026-12-12 regeneration of unify_length.log, reports/turbmom_ops/nightly_drift.md P8); a consumer
              regenerated after an input change with a byte-identical log is listed in validation/inputs_checked.txt
   screens    a screen script's wall-flow solves go through the row guard, and a pipe's call says whether the law has a pipe
-             term (tools/check_screens.py; older scripts: tools/row_guard_old_scripts.txt)
+             term (tools/check_screens.py; older scripts: tools/row_guard_old_scripts.txt.  A pass is no proof: it can't see an
+             integrator inside the script, or one unguarded solve beside guarded ones)
   derived    generated files are current: README progress block, blame.md, planner.md, scoreboard.md, Codex agent TOMLs
 """
 import ast
