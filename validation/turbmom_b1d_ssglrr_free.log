@@ -1,0 +1,28 @@
+plane_jet   start x1  n  100 ok           stage domain x2  level 1
+plane_jet   start x1  n  200 ok  relative difference to coarser 2.0e-03
+plane_jet   start x1  n  400 ok  relative difference to coarser 1.5e-04
+plane_jet   start x1  n  800 ok  relative difference to coarser 4.9e-04
+plane_jet   start x10 n  100 ok           stage domain x2  level 1
+plane_jet   start x10 n  200 ok  relative difference to coarser 2.0e-03
+plane_jet   start x10 n  400 ok  relative difference to coarser 1.5e-04
+plane_jet   start x10 n  800 ok  relative difference to coarser 4.9e-04
+plane_jet   two starts on 800: relative difference 3.3e-16
+round_jet   start x1  n  100 ok           stage domain x2  level 1
+round_jet   start x1  n  200 ok  relative difference to coarser 2.2e-03
+round_jet   start x1  n  400 ok  relative difference to coarser 6.5e-05
+round_jet   start x1  n  800 ok  relative difference to coarser 3.6e-04
+round_jet   start x10 n  100 ok           stage domain x2  level 1
+round_jet   start x10 n  200 ok  relative difference to coarser 2.2e-03
+round_jet   start x10 n  400 ok  relative difference to coarser 6.5e-05
+round_jet   start x10 n  800 ok  relative difference to coarser 3.6e-04
+round_jet   two starts on 800: relative difference 5.6e-16
+mixing_r03  start x1  n  100 ok           stage domain x2  level 1
+mixing_r03  start x1  n  200 ok  relative difference to coarser 1.4e-03
+mixing_r03  start x1  n  400 ok  relative difference to coarser 4.4e-04
+mixing_r03  start x1  n  800 ok  relative difference to coarser 1.1e-03
+mixing_r03  start x10 n  100 ok           stage domain x2  level 1
+mixing_r03  start x10 n  200 ok  relative difference to coarser 1.4e-03
+mixing_r03  start x10 n  400 ok  relative difference to coarser 4.4e-04
+mixing_r03  start x10 n  800 ok  relative difference to coarser 1.1e-03
+mixing_r03  two starts on 800: relative difference 2.1e-15
+plane_wake  start x1  n  100 ok           stage domain x2  level 2

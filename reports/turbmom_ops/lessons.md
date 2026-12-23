@@ -101,3 +101,8 @@ comparison case per flow had passed; the judge's sweep against the second code f
   starts failed, yet the second code found states that the first code then converged in five steps. On another row both starts agreed on a laminar state while a second one existed.
   Never write "has no solution" from failed iterations. Before a future column is frozen, off the rows, restart each code once from the other's answer.
 - **Agents share one scratch folder (2026-12-23).** A judge tidied up with `rm run*.py` and `pkill -f`. Nothing of value was lost, by luck. Every agent works in its own directory.
+- **A limit of one flow can be a row of another (2026-12-23).** A rotating pipe or channel at zero rotation is the plain pipe or channel. The guard `check_not_a_row` compares only
+  cases with the same flow name and let two such cases through; a helper found them by hand. Compare every planned case with all rows, also as the limit it is (no rotation, very mild
+  curvature, thin ring), and never interpolate around a row. The guard itself is to be widened with the next solver version.
+  The same day the judge found one more that the hand check had missed: for a law without a surface term, an open channel is half a plain channel, so a plain or unrotated channel at Re_b 20000 is the open-channel row.
+  Compare the equations and the viscosity, not the names.

@@ -1,0 +1,21 @@
+S-A-RC / SST-VRC, rotating pipe off the rows: size of the relative swirl [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_rc.py sha256:bf779d09c819cd859cdc8e00034ae9123da97523b9abe60c07a7795b5d86995f]
+sa  x1    n   200 max|w|/max|u|  0.0e+00  others: rel  4.8e-18 glob  0.0e+00  constraint 0.0e+00
+sa  x1    n   400 max|w|/max|u|  0.0e+00  others: rel  1.7e-20 glob  0.0e+00  constraint 0.0e+00
+sa  x1    n   800 max|w|/max|u|  1.1e-25  others: rel  2.0e-19 glob  0.0e+00  constraint 1.1e-16
+sa  x1    n  1600 max|w|/max|u|  1.9e-24  others: rel  1.3e-21 glob  0.0e+00  constraint 0.0e+00
+sa  x1    n  3200 max|w|/max|u|  6.1e-23  others: rel  1.4e-18 glob  0.0e+00  constraint 0.0e+00
+sa  x10   n   200 max|w|/max|u|  0.0e+00  others: rel  3.2e-20 glob  0.0e+00  constraint 0.0e+00
+sa  x10   n   400 max|w|/max|u|  0.0e+00  others: rel  6.2e-19 glob  0.0e+00  constraint 0.0e+00
+sa  x10   n   800 max|w|/max|u|  5.5e-26  others: rel  4.7e-19 glob  0.0e+00  constraint 0.0e+00
+sa  x10   n  1600 max|w|/max|u|  1.9e-25  others: rel  7.6e-22 glob  0.0e+00  constraint 0.0e+00
+sa  x10   n  3200 max|w|/max|u|  9.7e-23  others: rel  4.2e-18 glob  0.0e+00  constraint 0.0e+00
+sst x1    n   200 max|w|/max|u|  2.3e-21  others: rel  7.2e-12 glob  2.5e-14  constraint 0.0e+00
+sst x1    n   400 max|w|/max|u|  5.9e-24  others: rel  2.6e-20 glob  0.0e+00  constraint 0.0e+00
+sst x1    n   800 max|w|/max|u|  3.8e-24  others: rel  1.2e-21 glob  0.0e+00  constraint 0.0e+00
+sst x1    n  1600 max|w|/max|u|  7.0e-23  others: rel  1.7e-10 glob  5.0e-14  constraint 2.2e-16
+sst x1    n  3200 max|w|/max|u|  1.9e-25  others: rel  2.3e-09 glob  6.6e-13  constraint 0.0e+00
+sst x10   n   200 not converged
+sst x10   n   400 max|w|/max|u|  5.8e-22  others: rel  2.0e-11 glob  3.5e-14  constraint 0.0e+00
+sst x10   n   800 max|w|/max|u|  4.6e-24  others: rel  1.8e-13 glob  4.3e-16  constraint 1.1e-16
+sst x10   n  1600 max|w|/max|u|  9.1e-24  others: rel  1.7e-10 glob  4.9e-14  constraint 0.0e+00
+sst x10   n  3200 max|w|/max|u|  1.2e-26  others: rel  2.3e-09 glob  6.6e-13  constraint 0.0e+00

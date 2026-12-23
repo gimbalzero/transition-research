@@ -38,8 +38,8 @@ Each can be checked in minutes with the numbers given. Passing them all is not s
 | 1 | **Plain shear.** Steady b_11, b_22, b_12 | mean +0.212, -0.157, -0.156; between sources ±0.049, ±0.035, ±0.010; P/eps 1.28 to 1.84. Seven sources, `screen_route_a.md` | M |
 | 2 | **Turbulence survives at R = -1** | rotating shear, simulated: energy 4.4 times its start at St 14 | growth to St 14: M (one paper, two runs, low Reynolds number). A lasting equilibrium: **O** |
 | 3 | **Upper end of the window** | below R = +1/2: there the energy falls to 0.60 by St 8. "At least +0.35" was our screen's line, not a measurement | M for the first, O for +0.35 |
-| 4 | **Rotating pipe, N = 1:** share of the source (2 Omega + A) u_r u_z that the pressure cancels | 0.95 to 1.05 | O: from a balance with transport left out |
-| 5 | the same: u_theta u_z over u_r u_z | 0.07 to 0.37, N 0.25 to 4 | M |
+| 4 | **Rotating pipe, N = 1:** share of the source (2 Omega + A) u_r u_z that the pressure cancels | 0.95 to 1.05 for the **total** pressure term | O: from a local balance with transport left out. **Unproven, not refuted** ([judge](../judge/v2_p1_carrier.md), 2026-12-23): transport was never measured there. Integrated from axis to wall, with a Rotta-type slow term and estimated dissipation, the rapid share needed is 0.89 to 1.11 at Re_b 19000 and 0.74 to 1.26 at 5300 (screen-grade). No verdict may rest on the local form |
+| 5 | the same: u_theta u_z over u_r u_z | 0.07 to 0.35 at N 0.5 and 1; 0.67 and 1.65 at N 3 (Re_b 19000 and 5300) | M. Corrected 2026-12-23: nothing was measured at N 0.25, 2 or 4. A homogeneous run can't be scored against it, transport is left out |
 | 6 | **Swirl:** u_r u_theta over u_r u_z | near zero (viscous only) | X |
 | 7 | **HOM14** (strain with rotation), rms error of the stresses over q² | better than 0.066, the published elliptic model | M; its files state no uncertainty |
 | 8 | **Contraction with rotation** (HOM12) | exit effect +0.037, +0.039 in uu/q². **Exactly zero in any model whose only state is the stress, unless a coefficient depends on rotation** | M; the zero is X |

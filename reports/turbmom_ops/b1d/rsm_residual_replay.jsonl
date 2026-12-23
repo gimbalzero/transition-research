@@ -1,0 +1,108 @@
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1e-13, "nonpositive_nodes": 0, "part": 12, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 9.4e-15, "nonpositive_nodes": 0, "part": 18, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 7.6e-15, "nonpositive_nodes": 0, "part": 19, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.3e-14, "nonpositive_nodes": 0, "part": 21, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 2e-13, "nonpositive_nodes": 0, "part": 0, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 5.1e-13, "nonpositive_nodes": 0, "part": 1, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 4.1e-13, "nonpositive_nodes": 0, "part": 2, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.9e-13, "nonpositive_nodes": 0, "part": 20, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 5.2e-14, "nonpositive_nodes": 0, "part": 15, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.2e-14, "nonpositive_nodes": 0, "part": 22, "runner": "b1d_rsm_other"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 6.6e-13, "nonpositive_nodes": 0, "part": 1, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 4.8e-15, "nonpositive_nodes": 0, "part": 17, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.5e-15, "nonpositive_nodes": 0, "part": 21, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.4e-15, "nonpositive_nodes": 0, "part": 22, "runner": "b1d_rsm_rows"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.9e-13, "nonpositive_nodes": 0, "part": 25, "runner": "b1d_rsm_other"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 7.2e-13, "nonpositive_nodes": 0, "part": 0, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 4.1e-15, "nonpositive_nodes": 0, "part": 18, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 3.9e-15, "nonpositive_nodes": 0, "part": 19, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.6e-15, "nonpositive_nodes": 0, "part": 20, "runner": "b1d_rsm_rows"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.2e-12, "nonpositive_nodes": 0, "part": 16, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 5.4e-11, "nonpositive_nodes": 0, "part": 13, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.3e-15, "nonpositive_nodes": 0, "part": 24, "runner": "b1d_rsm_other"}
+{"commit": "c4559a0f", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.9e-13, "nonpositive_nodes": 0, "part": 23, "runner": "b1d_rsm_walls"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.3e-12, "nonpositive_nodes": 0, "part": 2, "runner": "b1d_rsm_rows"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1e-15, "nonpositive_nodes": 0, "part": 17, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.3e-15, "nonpositive_nodes": 0, "part": 23, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.3e-13, "nonpositive_nodes": 0, "part": 4, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.9e-12, "nonpositive_nodes": 0, "part": 9, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.6e-13, "nonpositive_nodes": 0, "part": 14, "runner": "b1d_rsm_other"}
+{"commit": "c4559a0f", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 8.5e-13, "nonpositive_nodes": 0, "part": 5, "runner": "b1d_rsm_walls"}
+{"commit": "7989db2b", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.8e-13, "nonpositive_nodes": 0, "part": 3, "runner": "b1d_rsm_other"}
+{"commit": "c4559a0f", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.3e-12, "nonpositive_nodes": 0, "part": 10, "runner": "b1d_rsm_walls"}
+{"commit": "c4559a0f", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1e-15, "nonpositive_nodes": 0, "part": 11, "runner": "b1d_rsm_walls"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.4e-14, "nonpositive_nodes": 0, "part": 6, "runner": "b1d_rsm_rows"}
+{"commit": "7989db2b", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 8e-14, "nonpositive_nodes": 0, "part": 5, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 3.5e-14, "nonpositive_nodes": 0, "part": 6, "runner": "b1d_rsm_other"}
+{"commit": "7989db2b", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 8.5e-13, "nonpositive_nodes": 0, "part": 11, "runner": "b1d_rsm_other"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 9.6e-13, "nonpositive_nodes": 0, "part": 5, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 3.5e-15, "nonpositive_nodes": 0, "part": 9, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 18, "identical": "yes", "label": "residual replay", "largest_node_residual": 6.2e-14, "nonpositive_nodes": 0, "part": 37, "runner": "b1d_rsm_rows"}
+{"commit": "c4559a0f", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 1e-13, "nonpositive_nodes": 0, "part": 6, "runner": "b1d_rsm_walls"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.2e-12, "nonpositive_nodes": 0, "part": 4, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 5.9e-15, "nonpositive_nodes": 0, "part": 8, "runner": "b1d_rsm_rows"}
+{"commit": "c4559a0f", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.5e-12, "nonpositive_nodes": 0, "part": 2, "runner": "b1d_rsm_walls"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 8.5e-15, "nonpositive_nodes": 0, "part": 7, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 18, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.5e-14, "nonpositive_nodes": 0, "part": 35, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 4.1e-15, "nonpositive_nodes": 0, "part": 12, "runner": "b1d_rsm_rows"}
+{"commit": "c4559a0f", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 7.4e-09, "nonpositive_nodes": 0, "part": 12, "runner": "b1d_rsm_walls"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 0.48, "nonpositive_nodes": 0, "part": 13, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.3e-12, "nonpositive_nodes": 0, "part": 3, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.2e-15, "nonpositive_nodes": 0, "part": 10, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 9e-14, "nonpositive_nodes": 0, "part": 11, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 8.2e-15, "nonpositive_nodes": 0, "part": 23, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 5.4e-15, "nonpositive_nodes": 0, "part": 14, "runner": "b1d_rsm_rows"}
+{"commit": "c4559a0f", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 0.0029, "nonpositive_nodes": 0, "part": 4, "runner": "b1d_rsm_walls"}
+{"commit": "c4559a0f", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 0.57, "nonpositive_nodes": 0, "part": 1, "runner": "b1d_rsm_walls"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.7e-13, "nonpositive_nodes": 0, "part": 15, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 3.4e-13, "nonpositive_nodes": 0, "part": 26, "runner": "b1d_rsm_rows"}
+{"commit": "7989db2b", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 1e-12, "nonpositive_nodes": 0, "part": 10, "runner": "b1d_rsm_other"}
+{"commit": "52dfa9cf", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 3.6e-15, "nonpositive_nodes": 0, "part": 24, "runner": "b1d_rsm_rows"}
+{"commit": "84acbddc", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.2e-12, "nonpositive_nodes": 0, "part": 6, "runner": "b1d_rsm_layers"}
+{"commit": "52dfa9cf", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.2e-12, "nonpositive_nodes": 0, "part": 16, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.5e-13, "nonpositive_nodes": 0, "part": 25, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 7e-12, "nonpositive_nodes": 0, "part": 30, "runner": "b1d_rsm_rows"}
+{"commit": "7989db2b", "converged_solves": 17, "identical": "yes", "label": "residual replay", "largest_node_residual": 9.8e-14, "nonpositive_nodes": 0, "part": 7, "runner": "b1d_rsm_other"}
+{"commit": "84acbddc", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.9e-12, "nonpositive_nodes": 0, "part": 0, "runner": "b1d_rsm_layers"}
+{"commit": "84acbddc", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.2e-12, "nonpositive_nodes": 0, "part": 3, "runner": "b1d_rsm_layers"}
+{"commit": "84acbddc", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.5e-14, "nonpositive_nodes": 0, "part": 4, "runner": "b1d_rsm_layers"}
+{"commit": "7989db2b", "converged_solves": 17, "identical": "yes", "label": "residual replay", "largest_node_residual": 0.14, "nonpositive_nodes": 0, "part": 8, "runner": "b1d_rsm_other"}
+{"commit": "c4559a0f", "converged_solves": 18, "identical": "yes", "label": "residual replay", "largest_node_residual": 0.064, "nonpositive_nodes": 0, "part": 22, "runner": "b1d_rsm_walls"}
+{"commit": "84acbddc", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.9e-12, "nonpositive_nodes": 0, "part": 1, "runner": "b1d_rsm_layers"}
+{"commit": "84acbddc", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 1e-10, "nonpositive_nodes": 0, "part": 5, "runner": "b1d_rsm_layers"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.2e-06, "nonpositive_nodes": 0, "part": 29, "runner": "b1d_rsm_rows"}
+{"commit": "c4559a0f", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 4.3e-10, "nonpositive_nodes": 0, "part": 9, "runner": "b1d_rsm_walls"}
+{"commit": "c4559a0f", "converged_solves": 17, "identical": "yes", "label": "residual replay", "largest_node_residual": 0.43, "nonpositive_nodes": 0, "part": 0, "runner": "b1d_rsm_walls"}
+{"commit": "c4559a0f", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 2e-12, "nonpositive_nodes": 0, "part": 7, "runner": "b1d_rsm_walls"}
+{"commit": "84acbddc", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.6e-12, "nonpositive_nodes": 0, "part": 2, "runner": "b1d_rsm_layers"}
+{"commit": "c4559a0f", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 7.9e-12, "nonpositive_nodes": 0, "part": 3, "runner": "b1d_rsm_walls"}
+{"commit": "c4559a0f", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.8e-13, "nonpositive_nodes": 0, "part": 15, "runner": "b1d_rsm_walls"}
+{"commit": "c4559a0f", "converged_solves": 19, "identical": "yes", "label": "residual replay", "largest_node_residual": 8.1e-15, "nonpositive_nodes": 0, "part": 20, "runner": "b1d_rsm_walls"}
+{"commit": "c4559a0f", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.1e-10, "nonpositive_nodes": 0, "part": 14, "runner": "b1d_rsm_walls"}
+{"commit": "c4559a0f", "converged_solves": 20, "identical": "yes", "label": "residual replay", "largest_node_residual": 4.8e-14, "nonpositive_nodes": 0, "part": 19, "runner": "b1d_rsm_walls"}
+{"commit": "3aac98e3", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.1e-14, "nonpositive_nodes": 0, "part": 3, "runner": "b1d_rsm_walls_add"}
+{"commit": "52dfa9cf", "converged_solves": 20, "identical": "yes", "label": "residual replay", "largest_node_residual": 0.67, "nonpositive_nodes": 0, "part": 34, "runner": "b1d_rsm_rows"}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.3e-10, "nonpositive_nodes": 0, "part": 31, "runner": "b1d_rsm_rows"}
+{"commit": "c4559a0f", "converged_solves": 17, "identical": "yes", "label": "residual replay", "largest_node_residual": 3.6e-15, "nonpositive_nodes": 0, "part": 13, "runner": "b1d_rsm_walls"}
+{"commit": "52dfa9cf", "converged_solves": 21, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.8e-14, "nonpositive_nodes": 0, "part": 36, "runner": "b1d_rsm_rows"}
+{"commit": "c4559a0f", "converged_solves": 21, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.3e-09, "nonpositive_nodes": 0, "part": 18, "runner": "b1d_rsm_walls"}
+{"commit": "c4559a0f", "converged_solves": 21, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.8e-14, "nonpositive_nodes": 0, "part": 21, "runner": "b1d_rsm_walls"}
+{"commit": "52dfa9cf", "converged_solves": 20, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.9e-08, "nonpositive_nodes": 0, "part": 38, "runner": "b1d_rsm_rows"}
+{"commit": "3aac98e3", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 4.6e-15, "nonpositive_nodes": 0, "part": 0, "runner": "b1d_rsm_walls_add"}
+{"commit": "c4559a0f", "converged_solves": 17, "identical": "yes", "label": "residual replay", "largest_node_residual": 0.34, "nonpositive_nodes": 0, "part": 8, "runner": "b1d_rsm_walls"}
+{"commit": "3aac98e3", "converged_solves": 13, "identical": "yes", "label": "residual replay", "largest_node_residual": 6e-15, "nonpositive_nodes": 0, "part": 4, "runner": "b1d_rsm_walls_add", "symmetry_reading": true, "symmetry_zero_largest": 0.0}
+{"commit": "3aac98e3", "converged_solves": 13, "identical": "yes", "label": "residual replay", "largest_node_residual": 2e-14, "nonpositive_nodes": 0, "part": 5, "runner": "b1d_rsm_walls_add", "symmetry_reading": true, "symmetry_zero_largest": 0.0}
+{"commit": "7989db2b", "converged_solves": 17, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.5e-12, "nonpositive_nodes": 0, "part": 8, "runner": "b1d_rsm_other", "symmetry_reading": true, "symmetry_zero_largest": 9.2e-37}
+{"commit": "c4559a0f", "converged_solves": 18, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.1e-14, "nonpositive_nodes": 0, "part": 22, "runner": "b1d_rsm_walls", "symmetry_reading": true, "symmetry_zero_largest": 8.6e-34}
+{"commit": "52dfa9cf", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.2e-06, "nonpositive_nodes": 0, "part": 29, "runner": "b1d_rsm_rows", "symmetry_reading": true, "symmetry_zero_largest": 0.0}
+{"commit": "c4559a0f", "converged_solves": 17, "identical": "yes", "label": "residual replay", "largest_node_residual": 7.9e-07, "nonpositive_nodes": 0, "part": 0, "runner": "b1d_rsm_walls", "symmetry_reading": true, "symmetry_zero_largest": 1.5e-31}
+{"commit": "52dfa9cf", "converged_solves": 20, "identical": "yes", "label": "residual replay", "largest_node_residual": 3.5e-08, "nonpositive_nodes": 0, "part": 34, "runner": "b1d_rsm_rows", "symmetry_reading": true, "symmetry_zero_largest": 6.3e-88}
+{"commit": "c4559a0f", "converged_solves": 17, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.6e-06, "nonpositive_nodes": 0, "part": 8, "runner": "b1d_rsm_walls", "symmetry_reading": true, "symmetry_zero_largest": 8.2e-39}
+{"commit": "52dfa9cf", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 4e-14, "nonpositive_nodes": 0, "part": 13, "runner": "b1d_rsm_rows", "symmetry_reading": true, "symmetry_zero_largest": 6.3e-28}
+{"commit": "c4559a0f", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 6.9e-07, "nonpositive_nodes": 0, "part": 1, "runner": "b1d_rsm_walls", "symmetry_reading": true, "symmetry_zero_largest": 1.3e-27}
+{"commit": "c4559a0f", "converged_solves": 14, "identical": "yes", "label": "residual replay", "largest_node_residual": 1e-12, "nonpositive_nodes": 0, "part": 4, "runner": "b1d_rsm_walls", "symmetry_reading": true, "symmetry_zero_largest": 5e-30}
+{"commit": "3aac98e3", "converged_solves": 8, "identical": "yes", "label": "residual replay", "largest_node_residual": 6.9e-15, "nonpositive_nodes": 0, "part": 1, "runner": "b1d_rsm_walls_add", "symmetry_reading": true, "symmetry_zero_largest": 2.3e-57}
+{"commit": "84acbddc", "converged_solves": 38, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.7e-05, "nonpositive_nodes": 0, "part": 7, "runner": "b1d_rsm_layers", "symmetry_reading": true, "symmetry_zero_largest": 0.0}
+{"commit": "84acbddc", "converged_solves": 38, "identical": "yes", "label": "residual replay", "largest_node_residual": 4e-07, "nonpositive_nodes": 0, "part": 9, "runner": "b1d_rsm_layers", "symmetry_reading": true, "symmetry_zero_largest": 0.0}
+{"commit": "84acbddc", "converged_solves": 34, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.9e-06, "nonpositive_nodes": 0, "part": 8, "runner": "b1d_rsm_layers", "symmetry_reading": true, "symmetry_zero_largest": 0.0}
+{"commit": "3aac98e3", "converged_solves": 7, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.1e-14, "nonpositive_nodes": 0, "part": 2, "runner": "b1d_rsm_walls_add", "symmetry_reading": true, "symmetry_zero_largest": 0.0}

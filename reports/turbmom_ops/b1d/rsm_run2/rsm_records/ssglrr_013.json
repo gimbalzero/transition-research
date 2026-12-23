@@ -1,0 +1,242 @@
+{
+ "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+ "format": "b1d-rsm-side-1",
+ "model": "ssglrr",
+ "provenance": {
+  "commit": "7989db2b9e71d3050c091c6928225016eca96212",
+  "script": "tools/b1d_rsm_other.py",
+  "source_sha256": {
+   "src/turbmom/b1d.py": "1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271",
+   "src/turbmom/b1d_rows_map.py": "127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2",
+   "src/turbmom/b1d_rsm.py": "680126cbea53d80b8ba462085c8d8789aae3f17b1f3665ffe288f14281606118",
+   "src/turbmom/b1d_ssglrr.py": "283b69c3a62b22ed2e0db0b9fdad68dd254b767023acd743a7ed62dfc1fdccaa",
+   "src/turbmom/b1d_ssglrr_more.py": "7da46ff68bd30f7f41837b173caf8349b6adbce97752d258fa3931d16f58cdf6",
+   "src/turbmom/b1d_ssglrr_other.py": "0e79b703919cc2a2e0baf659fc2e2be4c66c861a7fdcd2f47ec47b71b3c48ff1",
+   "src/turbmom/b1d_ssglrr_rows.py": "cece9d0605f023be4aa402e38a779dc00bf729e44a9f43a870c34742ecbda71c"
+  },
+  "tool_sha256": {
+   "tools/b1d_adapter.py": "47d185ed1f43ce378c405be8d18ae359afde6165ca5e2aee268b78c36ee420a3",
+   "tools/b1d_rsm_other.py": "f4a7110681590648bda1b77d60e00fc78182069734e939ce6b07b555d21f9627",
+   "tools/b1d_rsm_rows.py": "3c2ff8baf0f3a7d2a475ae18f2c0fcb01ed922ec68ecb1c65f7da43dcd040791",
+   "tools/b1d_run_rows.py": "41da4eef50a9a795c8a0955cf9fb849bfe22adbf9203297c84f704b9ccff5f9c",
+   "tools/b1d_score.py": "64b34a733c87ced98f7727d13f9827b9eb5817305ec7b6c03fe12c5cb8a9f99d"
+  }
+ },
+ "rows": {
+  "cp_kkh.Retau_fixed.CP2": {
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "failed_checks": [],
+   "failed_solves": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       100,
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       153.54848181620204,
+       153.51687784436453,
+       153.50001773946786,
+       153.4954116137037,
+       153.49423996524843,
+       153.49394580647305
+      ]
+     },
+     {
+      "grids": [
+       100,
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       153.54848181619624,
+       153.5168778443646,
+       153.5000177394679,
+       153.4954116137037,
+       153.4942399652484,
+       153.49394580647308
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "Uw_delta_over_nu": 2640.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00186
+   },
+   "newton_correction": {
+    "main": 2.402195921924333e-09
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "shear_ratio": [
+    168.2894840188381,
+    168.2894840177373
+   ],
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.757087247511983,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 153.51687784436524,
+       "values": [
+        153.54848181620204,
+        153.51687784436453
+       ]
+      },
+      {
+       "grids": [
+        100,
+        200
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.75708724751198,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 153.51687784436527,
+       "values": [
+        153.54848181619624,
+        153.5168778443646
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 152.0,
+   "w": 0.00908940465788155
+  },
+  "cp_kkh.Retau_moving.CP2": {
+   "column": "SSG/LRR-omega (SSGLRR-RSM-w2012)",
+   "failed_checks": [],
+   "failed_solves": [],
+   "finer_grids": {
+    "main": [
+     {
+      "grids": [
+       100,
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 1,
+      "values": [
+       48.47448537057839,
+       48.57448112864598,
+       48.62773441137363,
+       48.642271877713796,
+       48.6459689742917,
+       48.64689713366546
+      ]
+     },
+     {
+      "grids": [
+       100,
+       200,
+       400,
+       800,
+       1600,
+       3200
+      ],
+      "labels": [],
+      "start": 2,
+      "values": [
+       48.47448537056649,
+       48.574481128645786,
+       48.62773441137093,
+       48.642271877713796,
+       48.6459689742917,
+       48.64689713366546
+      ]
+     }
+    ]
+   },
+   "inputs": {
+    "Uw_delta_over_nu": 2640.0,
+    "minus_dP_dx_delta_over_rhoUw2": 0.00186
+   },
+   "newton_correction": {
+    "main": 2.402195921924333e-09
+   },
+   "newton_shift": {
+    "main": 0.0
+   },
+   "shear_ratio": [
+    200.22033679409623,
+    200.220336799812
+   ],
+   "solves": {
+    "main": {
+     "starts": [
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.755517794721314,
+       "start": 1,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 48.642271881819305,
+       "values": [
+        48.62773441137363,
+        48.642271877713796
+       ]
+      },
+      {
+       "grids": [
+        400,
+        800
+       ],
+       "iteration_converged": true,
+       "nut_max": 24.7555177947213,
+       "start": 2,
+       "tol": 1e-07,
+       "tol_tight": 1e-08,
+       "value_tight": 48.642271881819305,
+       "values": [
+        48.62773441137093,
+        48.642271877713796
+       ]
+      }
+     ]
+    }
+   },
+   "value_centre": 49.0,
+   "w": 0.08430782002303161
+  }
+ },
+ "run": {
+  "attempt": 1,
+  "end": "2026-12-22T18:39:38+00:00",
+  "machine": "Intel(R) Xeon(R) Processor @ 2.30GHz; host 5bce98f7",
+  "out": "4e37cfd979e4",
+  "start": "2026-12-22T18:39:25+00:00"
+ },
+ "solver": "wall",
+ "trial": false
+}

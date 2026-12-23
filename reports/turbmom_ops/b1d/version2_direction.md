@@ -16,7 +16,11 @@ The scores say which physics is missing. No size of an error sets a constant or 
 2. **The likely something was measured before these scores existed:** in the rotating pipe at N = 1 the pressure must cancel about 95 to 105% of the source of u_θu_z (our reading, transport left out), and the published
    term cancels 20% ([map](what_a_rule_needs.md), conditions 4 and T3). A term that is linear in the stress can't exceed 65.5% once it matches plain shear.
 3. **So the state must carry more than the stress:** which way the eddies lie. That class is the only one still open for rotation on the map.
-4. **Guess, not shown:** that the same fault explains the rotating channel. Rivals: the scale equation, the wall treatment, or the laminar limit of the model. A separate agent designs the test that tells them apart.
+4. **Guess, not shown:** that the same fault explains the rotating channel. **Weakened the same hour** by the [test design](../discriminator/v2_rotation_response_design.md):
+   - The channel's deficit is larger on the unstable wall, and the other published stress model errs the opposite way there although its pressure cancels less. So points 1 and 2 are two claims: pipe and channel.
+   - For the channel the likelier cause is the published model's blending between two constant sets. Pipe: the pressure term stays the first suspect.
+   - The design's checks 3, 4, 2, 1 are run off the rows (branch `claude/v2-d-rotation-test`), screen-grade. **If both the channel and the pipe reason fall, P1 loses its friction argument** and is decided again;
+     one fact stands apart from them: a contraction with rotation shows an effect that a law with the stress alone gives as exactly zero (condition 8).
 
 ## The frame
 
@@ -28,11 +32,30 @@ then it is called by its published name, and what is ours is one frozen set acro
 
 | | Job | Must pass before anything is joined | Stops if |
 |---|---|---|---|
-| **P1** | carrier: stress plus eddy direction, homogeneous turbulence first | conditions 1 to 5, 7 and 8 of the map, one set, lines committed first | plain shear and either R = -1 or the pipe's share can't be met together |
+| **P1** | carrier: stress plus eddy direction, homogeneous turbulence first | conditions 1, 2, 3, 7 and 8 of the map, one set, lines committed first | plain shear or R = -1 fails |
 | **P2** | the non-rotating frame: wall layer, scale equation, transport across the layer | channel and pipe, conditions 9, 10, 14, 15, 16 | the length at y⁺ 60 to 100 or the pipe-channel difference has no form |
 | **P3** | rival: a law that isn't a local balance (stress as an integral over eddies of all sizes) | plain channel and pipe, then the same conditions as P1 | it needs a choice that nothing on the list fixes |
 | **D** | which term makes the published model respond too much: pressure, scale equation or wall treatment | off the rows only | - |
 
-Joined, the parts are one derivation: judged, frozen, scored once. Rolls, the six transitional rough rows and free shear have no form in any package. **So version 2 can't be a full pass as things stand;** it is meant to win the
-27 rotation and curvature rows without losing the plain ones. My odds: 15% that P1 passes its line, under 2% for a full pass by any version we can name today.
+**State, 2026-12-23 06:15 UTC.**
+- P1's carrier is a published model, the Interacting Particle Representation Model of Kassinos & Reynolds. Derivation and test lines are with the judge; nothing is compared yet. Its author expects the stop rule to fire (70%).
+  **Judged:** derivation SOUND WITH LIMITS, gate GO WITH CONDITIONS ([report](../judge/v2_p1_carrier.md)). The pipe's share was a stop line until 06:20 UTC and is now reported without a verdict: its target is the total pressure term and leaves
+  transport out. That loosens the stop; no comparison had been made and the reason doesn't depend on the outcome. **So a pass of P1 will say nothing about the pipe or any friction,** and nothing about survival at R = -1: exact linear theory alone passes that line.
+- P2: ring law right but only at very high Reynolds number; the paper argument for condition 15 falls; gate GO WITH CONDITIONS ([report](../judge/v2_p2_frame.md)). Nothing fitted yet.
+- D, checks 3 and 4 (screen-grade, not judged): no fixed set of the published rapid term fits every rotation rate, mostly because of the two decaying cases; the pipe check is undecided.
+- **Point 2 above is weaker than written:** the 95 to 105% is a local reading that was never checked for transport (map, condition 4). The integrated pipe balance still asks for a rapid share near 1.
+- P3 stopped on paper: every form that isn't a local balance is closed, benched or published, and in a uniform shear such a law adds nothing ([page](../ideas/v2_p3_integral.md), not judged). No new rival until P1 and D report.
+
+**Outcomes, 06:40 UTC, both with the judge, not yet usable:**
+- **P2 failed** its lines 14a, 14b and 15a and is closed in this form by its own stop rule (67b9579c, `claude/v2-p2-frame`). The published constants miss 14b and 15a too. So a joined version would need another wall layer.
+  **Audited:** [UPHELD WITH LIMITS](../judge/v2_p2_audit.md). 15a fails for every constant set the judge tried; 14a and 14b depend on the constant that was held (at 0.10 instead of 0.065 both hold, and line 10 misses narrowly).
+  The broken assumption is not identified: the page's explanation is contradicted by simulation data, and where 15a is read the wall blending is almost off, so the wall layer is not shown to be the cause. Elliptic blending and stress models as classes stay open.
+- **D (screen-grade): the channel half of point 2 does not hold** (a09e14f, `claude/v2-d-rotation-test`). With the outer constant set used at the wall too, most of the published model's deficit in the rotating channel goes, although the pressure then cancels less. The pipe half is undecided.
+  **Audited:** [UPHELD WITH LIMITS](../judge/v2_rotation_response_audit.md). Neither blending nor the cancelled share is the lever: in these flows the published model runs almost wholly on its near-wall constants, and changing the term that multiplies production,
+  or the one that depends on the size of the anisotropy, moves the friction most. The pipe stays undecided; terms quadratic in the stress are untested there. The screen also solved a scored open-channel row under another name (the unrotated channel at Re_b 20000),
+  with the published model and five altered constant sets: **a later law that picks SSG's constants or a mix can't call that row unseen.**
+- P1's reason is therefore down to the rotating pipe (undecided) and the contraction with rotation (condition 8). P1 still makes its one run, since the lines are written and cheap; then the direction is decided again.
+
+Joined, the parts are one derivation: judged, frozen, scored once. Rolls, the six transitional rough rows and free shear have no form in any package. **So version 2 can't be a full pass as things stand;** it is meant to reach the
+27 rotation and curvature rows (P1's own reason may turn out to cover only the 5 pipe rows) without losing the plain ones. My odds: 15% that P1 passes its line, under 2% for a full pass by any version we can name today.
 The two injection rows stay closed for all packages.

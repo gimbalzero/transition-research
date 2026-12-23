@@ -1,0 +1,20 @@
+S-A-RC / SST-RC: reduction of N and switch-off [solver src/turbmom/b1d.py sha256:1c3d2128c9001ecfda0b0a5be5eb1220e12e8193ee4ce5b1781d46b1f898a271; src/turbmom/b1d_rows_map.py sha256:127344934396ce45c598782582277401568942b31a90d2b0b6e333d4f7d28ac2; src/turbmom/b1d_rc.py sha256:656c74d21a8ddb9cdb21dee3638cdb5f02c7a0fec56f3a0175a596a309646afe]
+curved channel               closed form  max |N|    1.055  differences below 1e-6: PASS
+curved channel               matrix form  max |N|    1.055  differences below 1e-6: PASS
+rotating pipe, moving swirl  closed form  max |N|    6.449  differences below 1e-6: PASS
+rotating pipe, moving swirl  matrix form  max |N|    6.449  differences below 1e-6: PASS
+rotating pipe, solid body    closed form  max |N|    3.953  differences below 1e-6: PASS
+rotating pipe, solid body    matrix form  max |N|    3.953  differences below 1e-6: PASS
+spanwise-rotating channel    closed form  max |N|   34.941  differences below 1e-6: PASS
+spanwise-rotating channel    matrix form  max |N|   34.941  differences below 1e-6: PASS
+channel        sa   bit-identical fields with the correction on: PASS
+channel        sst  bit-identical fields with the correction on: PASS
+pipe           sa   bit-identical fields with the correction on: PASS
+pipe           sst  bit-identical fields with the correction on: PASS
+annulus        sa   bit-identical fields with the correction on: PASS
+annulus        sst  bit-identical fields with the correction on: PASS
+pipe_at_rest   sa   bit-identical fields with the correction on: FAIL (largest difference 2e-09: round-off swirl at the axis makes r* noise there)
+pipe_at_rest   sst  bit-identical fields with the correction on: PASS
+frozen solver restored after the block: PASS
+curved channel: the block changes the fields: PASS
+failed: 1
