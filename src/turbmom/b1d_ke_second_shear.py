@@ -27,8 +27,11 @@ except ImportError:
 PUBLISHED = dict(CMU=0.09, C1=1.44, C2=1.92, SK=1.0, SE=1.3)
 ALTERED_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "validation",
                             "turbmom_b1d_ke_free_altered.json")
-FLOWS = {"plane_jet": ("jet", 0), "round_jet": ("jet", 1), "plane_wake": ("wake", 0), "mixing_r03": ("mix", 0)}
-MIX_R = 0.3
+FLOWS = {"plane_jet": ("jet", 0), "round_jet": ("jet", 1), "plane_wake": ("wake", 0), "mixing_r03": ("mix", 0),
+         "mixing_r0": ("mix", 0), "mixing_r06": ("mix", 0)}
+MIX_R = {"mixing_r03": 0.3, "mixing_r0": 0.0, "mixing_r06": 0.6}     # velocity ratio of the two streams
+SEALED = False          # set only by tools/b1d_ke_second_compare.py, after its permission check: published constants
+                        # on a frozen case
 
 
 def altered():
@@ -40,7 +43,7 @@ def altered():
 def check_allowed(flow, const):
     if flow not in FLOWS:
         raise ValueError(f"unknown free-shear flow {flow!r}")
-    if flow != "mixing_r03" and const != altered():
+    if flow != "mixing_r03" and const != altered() and not (SEALED and const == PUBLISHED):
         raise ValueError(f"refused: {flow} is a frozen case, solved here with the ALTERED constants only")
 
 
@@ -53,6 +56,7 @@ class Shear:
         check_allowed(flow, const)
         self.flow, self.c_ = flow, const
         self.kind, self.m = FLOWS[flow]
+        self.r = MIX_R.get(flow)
         self.edges, self.P = edges, P
         self.g_e, self.w_e = g_e, w_e
         self.k_e = g_e * w_e
@@ -118,7 +122,7 @@ class ShearSystem(sem.System):
         self.bc = [(at["lk"] + nn - 1, lambda g: math.log(prob.k_e)),
                    (at["le"] + nn - 1, lambda g: math.log(prob.e_e))]
         if prob.kind == "mix":
-            U1, U2 = 1 / (1 - MIX_R), MIX_R / (1 - MIX_R)
+            U1, U2 = 1 / (1 - prob.r), prob.r / (1 - prob.r)
             mid = int(np.argmin(np.abs(mesh.nodes)))
             self.bc += [(at["u"], lambda g: U2), (at["u"] + nn - 1, lambda g: U1), (at["F"] + mid, lambda g: 0.0),
                         (at["lk"], lambda g: math.log(prob.k_e)), (at["le"], lambda g: math.log(prob.e_e))]
@@ -183,7 +187,7 @@ def start_state(S, mult):
     k, nt = 0.01, mult * 0.02 * L0
     U = np.zeros(S.N)
     if p.kind == "mix":
-        f = MIX_R / (1 - MIX_R) + 0.5 * (1 + np.vectorize(math.erf)(1.8124 * y / L0))
+        f = p.r / (1 - p.r) + 0.5 * (1 + np.vectorize(math.erf)(1.8124 * y / L0))
     else:
         f = np.exp(-math.log(2) * (y / L0) ** 2)
     S.field(U, "u")[:] = f
@@ -264,11 +268,11 @@ def measures(S, U):
     val, _, _ = S.quad(U)
     nt = float(np.max(p.c_["CMU"] * np.exp(2 * val["lk"] - val["le"])))
     if p.kind == "mix":
-        U2 = MIX_R / (1 - MIX_R)
+        U2 = p.r / (1 - p.r)
         lo, hi = crossing(S, U, U2 + 0.1), crossing(S, U, U2 + 0.9)
         one = max(abs(crossing(S, U, U2 + 0.01)), abs(crossing(S, U, U2 + 0.99, first=False)))
         width = hi - lo
-        s = (1 + MIX_R) / (2 * (1 - MIX_R)) * width
+        s = (1 + p.r) / (2 * (1 - p.r)) * width
     else:
         one = crossing(S, U, 0.01)
         s = float(U[-1]) if p.kind == "wake" else crossing(S, U, 0.5)
@@ -367,10 +371,17 @@ class Case:
                 print("  level0", it, half, q, flush=True)
             if moved < 1e-4:
                 break
+            was = half
             half, width, ntmax = new_half, q["width"], q["nt_max"]
-            src, ok = self.adapted(src, half, self.ambient(0, width, ntmax), res)
+            trial, ok = self.adapted(src, half, self.ambient(0, width, ntmax), res)
             if not ok:
+                # the loop only places the domain.  Where a re-mesh does not converge and the domain has moved by less
+                # than 2 % (the first code's own tolerance here), the last converged state and its domain stand
+                if it > 0 and moved < 0.02:
+                    half = was
+                    break
                 raise RuntimeError("level 0 failed")
+            src = trial
         prev, level, level_change = q["S"], 0, np.inf
         trail = [(0, half, q["S"])]
         for j in range(1, 9):

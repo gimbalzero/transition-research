@@ -1,5 +1,5 @@
 # jets and wake: ALTERED model (C_mu 0.072, C2 2.3), not Launder-Sharma; mixing layer r = 0.3: published constants; no target compared
-# src/turbmom/b1d_ke_second_shear.py sha256:b1af305c46e6ca9a
+# src/turbmom/b1d_ke_second_shear.py sha256:dbb8e7abb6130449
 # src/turbmom/b1d_ke_second.py sha256:c4aec41db0ce1c6c
 # src/turbmom/b1d_second.py sha256:3458d9c868e80f05
 # src/turbmom/b1d_ke_free.py sha256:4e14ab9ceb92ec48

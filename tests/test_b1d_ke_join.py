@@ -68,7 +68,7 @@ def test_jets_and_wake_count_only_beside_a_column_with_a_second_code(tmp_path):
 
 def test_without_a_reference_second_code_jets_stay_not_run(tmp_path):
     ref, ke = files(tmp_path, ref_second=False)
-    doc, _ = J.join([str(ref)], str(ke))
+    doc, _, _ = J.join([str(ref)], str(ke))
     assert {v for (rid, col), v in statuses(doc).items() if col == T.COLUMN and "mixing" not in rid} == {"not run"}
 
 
@@ -80,3 +80,32 @@ def test_refusals(tmp_path):
     other.write_text(json.dumps(json.loads(ref.read_text())))
     with pytest.raises(A.Refused, match="byte for byte"):
         J.join([str(other)], str(ke))
+
+
+def verdicts(tmp_path, bad=(), uncompared=()):
+    rows = T.free_rows(True)
+    found = {rid: dict(compared=rid not in uncompared, agrees=rid not in bad and rid not in uncompared,
+                       difference=None if rid in uncompared else (0.01 if rid in bad else 2e-4), why="",
+                       flow=r["flow"], record_sha256="invented") for rid, r in rows.items()}
+    path = tmp_path / "compare.json"
+    path.write_text(json.dumps(dict(trial=False, limit=1e-3, rows=found)))
+    return str(path)
+
+
+def test_an_agreeing_comparison_lifts_single_code_and_a_disagreement_takes_the_flow_out(tmp_path):
+    ref, ke = files(tmp_path)
+    doc, _, said = J.join([str(ref)], str(ke), verdicts(tmp_path))
+    mine = [a for a in doc["answers"] if a["column"] == T.COLUMN]
+    assert len(mine) == 5 and not said and not any(a["single_code"] for a in mine)
+    jet, mixing = "free_shear.S.plane_jet", "free_shear.S.mixing_r06"
+    doc, _, said = J.join([str(ref)], str(ke), verdicts(tmp_path, bad=(jet, mixing)))
+    got = {rid: s for (rid, col), s in statuses(doc).items() if col == T.COLUMN}
+    # no answer at all, which the scorer's tables print as "not run": the jet, and the flow's both mixing rows
+    assert jet not in got and mixing not in got and "free_shear.S.mixing_r0" not in got
+    assert got["free_shear.S.round_jet"] != "not run" and len(said) == 3
+    out, page = tmp_path / "joint.json", tmp_path / "joint.md"
+    assert J.main(["--reference", str(ref), "--ke", str(ke), "--answers", str(out), "--page", str(page),
+                   "--comparison", verdicts(tmp_path, bad=(jet, mixing))]) == 0
+    text = page.read_text()
+    assert "not run: not verified" in text
+    assert [x for x in text.split("\n") if x.startswith(f"| {jet} ") and "not run" in x]

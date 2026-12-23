@@ -4,6 +4,7 @@ frozen scorer (SPEC section 8: a flow's rows count once some column of the docum
 agreeing second code on it; reports/turbmom_ops/b1d/launch_ke_free.md).
 
     python tools/b1d_ke_join.py --reference REF.json [REF2.json ...] --ke KE.json --answers OUT.json --page OUT.md
+    ... --comparison SEALED/compare.json          # the verdicts of tools/b1d_ke_second_compare.py
 
 The inputs are read, never edited.  Every reference answer stands in the new document byte for byte as in its own file.
 Jets and wake of the added column stay "single-code".  The scorer's tables are its own; beside every place that carries
@@ -48,7 +49,38 @@ def read(path):
     return json.loads(text), text, hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def join(references, ke):
+def with_comparison(answers, verdicts, rows):
+    """the added column's answers after the comparison of the second code on each row (launch_ke_free.md), and a line
+    per flow that changes.  A flow agrees when none of its compared rows disagrees: its answers then carry the largest
+    difference and are not single-code.  A flow with a disagreement is not run: its compared answers are left out."""
+    if set(verdicts) != set(T.free_rows(True)):
+        raise A.Refused("the comparison does not hold a verdict for each of the five rows")
+    flows = {}
+    for rid, v in verdicts.items():
+        if v["flow"] != rows[rid]["flow"]:
+            raise A.Refused(f"comparison, {rid}: another flow")
+        d = v["difference"]
+        good = v["compared"] is True and v["agrees"] is True and isinstance(d, float) and abs(d) <= 1e-3
+        if v["compared"] is True:
+            flows.setdefault(v["flow"], {})[rid] = abs(d) if good else None
+    out, said = [], []
+    for a in answers:
+        flow = rows[a["row_id"]]["flow"]
+        found = flows.get(flow)
+        if found and None in found.values():
+            if a["row_id"] in found:
+                said.append(f"{a['row_id']}: not run: not verified (the second code does not agree on the {flow}); no "
+                            "family score")
+                continue
+        elif found:
+            a = dict(a, single_code=False,
+                     second_code=dict(max_rel_difference=max([*found.values(),
+                                                              *a.get("second_code", {}).values()])))
+        out.append(a)
+    return out, said
+
+
+def join(references, ke, comparison=None):
     """(the new document, {file: sha256}); refused unless every reference answer is carried byte for byte."""
     rows = S.load_rows()
     doc = dict(format=S.FORMAT, columns={}, answers=[])
@@ -73,11 +105,20 @@ def join(references, ke):
         doc["answers"] += part["answers"]
         if part.get("invented"):
             doc["invented"] = True
+    said = []
+    if comparison is not None:
+        found, _, digest = read(comparison)
+        inputs[Path(comparison).name] = digest
+        if found.get("trial") is not False:
+            raise A.Refused(f"{comparison}: not the comparison of the rows")
+        mine = [a for a in doc["answers"] if a["column"] == T.COLUMN]
+        mine, said = with_comparison(mine, found["rows"], rows)
+        doc["answers"] = [a for a in doc["answers"] if a["column"] != T.COLUMN] + mine
     try:
         S.evaluate(json.loads(json.dumps(doc)), rows)
     except S.Refused as e:
         raise A.Refused(f"the scorer refuses the joined document: {e}") from None
-    return doc, inputs
+    return doc, inputs, said
 
 
 def beside(tables):
@@ -102,18 +143,19 @@ def main(argv=None):
     ap.add_argument("--ke", required=True)
     ap.add_argument("--answers", required=True)
     ap.add_argument("--page", required=True)
+    ap.add_argument("--comparison")
     args = ap.parse_args(argv)
     out = Path(args.answers)
     if out.resolve() in {Path(p).resolve() for p in [*args.reference, args.ke]} or out.exists():
         raise SystemExit("refused: --answers must be a new file")
     try:
-        doc, inputs = join(args.reference, args.ke)
+        doc, inputs, said = join(args.reference, args.ke, args.comparison)
         text = json.dumps(doc, indent=1, allow_nan=False) + "\n"
         out.write_text(text, encoding="utf-8")
         tables = A.tables(out)
     except A.Refused as e:
         raise SystemExit(f"refused: {e}") from None
-    head = list(FRONT) + [""] + [f"- input {name}: sha256 {digest}" for name, digest in inputs.items()] + [""]
+    head = list(FRONT) + [f"- {x}" for x in said] + [""] + [f"- input {name}: sha256 {digest}" for name, digest in inputs.items()] + [""]
     Path(args.page).write_text("\n".join(head) + "\n" + beside(tables) + "\n", encoding="utf-8")
     print(f"{len(doc['answers'])} answers, {len(doc['columns'])} columns")
     return 0
