@@ -155,4 +155,4 @@ report of the judge's audit of that run, under `reports/turbmom_ops/judge/`. `st
 - [x] Clean launch checkout at 02e32b43; `start`, 05:07 to 05:11 UTC, 2026-12-23, run 57c28baa94fa; permission file written last.
 - [x] All seven parts written, attempt 1 each, none failed; `check` passed on all seven (second code within 2.6e-4 everywhere); permission removed; `SHA256SUMS` of the run
   directory has the sha256 639c3625…f822. Not asked for by this page: `tools/b1d_free_holes.py`, value-free, all seven stand.
-- [ ] `join` once.
+- [x] `join` once, 2026-12-23, after e5bffe3: [page](run_v1_free/page.md). Next: the judge's audit.
