@@ -45,7 +45,8 @@ def run(mine, A, C, guard, classes, case, group, limits, key_of, layers):
                    newton_correction=dict(main=max(r[2][k] for r in runs)))
         if all(k in r[1] for r in runs):
             rec["finer_grids"] = dict(main=[r[1][k] for r in runs])
-        got = A.judge_value(rec, limits[k])
+        sink = limits if case["flow"] in ("sink", "sink_flow") else None
+        got = A.judge_value(rec, limits[k], sink=sink)
         got["grids"] = [r[0][k].get("grids") for r in runs]
         out[k] = got
         for start, r in enumerate(runs, 1):

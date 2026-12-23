@@ -29,9 +29,11 @@ below 1), the two starts' values agree within the limit, the held-row correction
 passed. Otherwise no value is returned: "laminar"; "no value (unconverged or not unique)"; or "to the judge" (a held
 correction, a finer-grid label, or finer grids short of 3200). A pair that ends at 3200 cells or finer is named.
 
-**This function is not a SPEC status. Published rows still go through the scorer. Free-shear rows are not covered.** For sink flow the
-doubled domain and the ambient sequence are not checked here; before any sink solve of version 2 they must be (the same ruling,
-section 4).
+**Sink flow** (the follow-up ruling): no value when the doubled domain moves Re_theta or H by more than its step-2 limit,
+when the ambient sequence has not settled, or when either field is missing. The caller says that a row is a sink row
+(`sink=` is a required argument). Tested on made-up records; no sink row was solved for it.
+
+**This function is not a SPEC status. Published rows still go through the scorer. Free-shear rows are not covered.**
 
 A false state shared by both starts on every grid to 3200 is not excluded by any of this.
 
