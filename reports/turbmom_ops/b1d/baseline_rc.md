@@ -253,6 +253,9 @@ between solves and in the middle of one. The run list names the saved solves of 
 A second restart, 2026-12-23 00:52:17 UTC, cut `sst_vrc 008` again (`013` had been written); it was resumed the same
 way, attempt 4, and the run list names its saved solves from before that restart too.
 
+**Exception to the 20-30 minute saving rule** (coordinator): `sst_vrc 008` is saved after every solve, not inside one;
+its longest single solve took 57 minutes, and a restart inside it loses that solve.
+
 ## 11. Equation residual of converged solves, off the rows
 
 `validation/turbmom_b1d_rc_residual.py`, criterion committed before the run. **Verdict: FAIL** (42 solved, 2 harmless,
