@@ -1,0 +1,122 @@
+{
+ "pipe_term": {
+  "181": {
+   "dlnS_off_minus_on": {
+    "5": -0.0017319764358886538,
+    "15": -0.024061152040013137,
+    "40": -0.08283719495182995
+   },
+   "dUb_pct_off_minus_on": -2.9445759365625657
+  },
+  "361": {
+   "dlnS_off_minus_on": {
+    "5": -0.0008946998514798902,
+    "15": -0.012015314336060623,
+    "40": -0.03937728759075057
+   },
+   "dUb_pct_off_minus_on": -2.5004142331767287
+  },
+  "550": {
+   "dlnS_off_minus_on": {
+    "5": -0.0005935602842032422,
+    "15": -0.007877497294917967,
+    "40": -0.02540839056264358
+   },
+   "dUb_pct_off_minus_on": -2.3066952839509436
+  },
+  "1000": {
+   "dlnS_off_minus_on": {
+    "5": -0.00032966265465838207,
+    "15": -0.004330747684054374,
+    "40": -0.013784305658306592
+   },
+   "dUb_pct_off_minus_on": -2.096432204291465
+  }
+ },
+ "forced": {
+  "E1": {
+   "law": -0.0014036300213921683,
+   "control": 0.015954223599035297
+  },
+  "E2": {
+   "law": 0.12227474848280222,
+   "control": -0.23639491540757102
+  },
+  "E3": {
+   "law": 0.007815093542566402,
+   "control": -0.014125470542252607
+  }
+ },
+ "moved": {
+  "number": "power on the tension 1.278",
+  "x1.500": {
+   "constant": null,
+   "W1 pipe 361": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W1 pipe 550": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W1 pipe 1000": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W2 channel 109": {
+    "state": "held",
+    "error_pct": 0.5365706504109058
+   },
+   "W2 channel 150": {
+    "state": "dead, beyond -3.3%"
+   },
+   "W2 pipe 181": {
+    "state": "held",
+    "error_pct": -0.3627128559404613
+   },
+   "W6 channel 298": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W6 channel 396": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W6 channel 643": {
+    "state": "dead, beyond -2.3%"
+   },
+   "W4 plate 252": 0.023413572451130304,
+   "W4 plate 359": 0.02857869853070376
+  },
+  "x0.667": {
+   "constant": null,
+   "W1 pipe 361": {
+    "state": "undecided",
+    "error_pct": 2.045742754912827
+   },
+   "W1 pipe 550": {
+    "state": "held",
+    "error_pct": 1.1838566323914668
+   },
+   "W1 pipe 1000": {
+    "state": "held",
+    "error_pct": 1.321619425807774
+   },
+   "W2 channel 109": {
+    "state": "dead, beyond +3.3%"
+   },
+   "W2 channel 150": {
+    "state": "dead, beyond +3.3%"
+   },
+   "W2 pipe 181": {
+    "state": "dead, beyond +3.3%"
+   },
+   "W6 channel 298": {
+    "state": "dead, beyond +2.3%"
+   },
+   "W6 channel 396": {
+    "state": "dead, beyond +2.3%"
+   },
+   "W6 channel 643": {
+    "state": "dead, beyond +2.3%"
+   },
+   "W4 plate 252": 0.010958391256404364,
+   "W4 plate 359": 0.022436568092552792
+  }
+ }
+}
