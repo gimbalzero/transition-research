@@ -77,6 +77,10 @@ The momentum balance is exact: −⟨uv⟩⁺ = (total stress)⁺ − S⁺. So p
 - *Idea, mine, so not for me to rule on:* the pressure gradient in wall units changes by 0.0049 (channel) and 0.0090 (pipe) in these pairs, a ratio of 1.9, against 2.1 for the rise of S⁺. It is zero in Couette flow and the flat plate.
   Two points and different high-Re references can't show it. The earlier finding that the pressure gradient alone overshoots was about the length, exact part included. Kays's A⁺(p⁺) is a published relative and was too strong on the length.
 
+- **What this comparison can't do** (coordinator's point): the pressure gradient in wall units is twice as large in the pipe at equal Re_τ by construction, so it fits any factor of two. On the calibration list channel and pipe are the only flows that part it from the stress slope;
+  so these data can refute the idea, not confirm it. At least three Reynolds numbers per flow are needed. In Couette flow "no rise" follows exactly from the balance once the length doesn't fall, so it is no extra evidence.
+- **Damping on a carried quantity** (k²/(νε), √k y/ν, Kolmogorov velocity): searched in our record. It is named in two scout pages and in the algebra of the derivations; no forward test of it as a form of ours was found. Beside k-ε as published, what was tried here is local stress, stress at one height, and Kays's A⁺(p⁺). The prior-art agent is on it; no form before that report.
+
 ## Added the same day: can the wall-normal share explain it? (Rosa's idea, tested by me)
 *Idea:* keep production and frame terms exact, balance them locally against one simple redistribution law, and let the wall-normal stress set the momentum transport.
 - **Unequal walls: not by itself.** In plane shear such a balance fixes the anisotropy by production over dissipation alone. Where the two balance, that is one number, whichever wall is near and whatever its stress.
