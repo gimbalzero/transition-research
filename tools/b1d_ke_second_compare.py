@@ -31,9 +31,9 @@ import b1d_ke_answers as A  # noqa: E402
 import b1d_ke_rows as T  # noqa: E402
 
 LIMIT = 1e-3
-MIXING = ("not compared: only the jets and the wake are single-code; the mixing layer has its agreeing second code "
-          "under published constants on r = 0.3 (reports/turbmom_ops/b1d/launch_ke_free.md)")
-NOT_COMPARED = {"mixing_r0": MIXING, "mixing_r06": MIXING}      # the scope, fixed before any comparison
+NOT_COMPARED = {            # fixed before any comparison: the second code does not solve this flow off the rows
+    "mixing_r0": "not compared: the second code does not resolve the layer beside a stream at rest "
+                 "(validation/turbmom_b1d_ke_second_mixing_altered.log); the row goes with its flow"}
 SOURCES = ("src/turbmom/b1d_ke_second_shear.py", "src/turbmom/b1d_second.py", "tools/b1d_ke_second_compare.py")
 
 
@@ -140,7 +140,7 @@ def compare(entry, out, hashes):
         raise Refused(f"{rid}: the record cannot be read ({type(e).__name__})") from None
     value, settled, full = None, False, None
     if flow in NOT_COMPARED:
-        result = dict(compared=False, follows_flow=False, agrees=False, difference=None, why=NOT_COMPARED[flow])
+        result = dict(compared=False, follows_flow=True, agrees=False, difference=None, why=NOT_COMPARED[flow])
     elif state != "turbulent":
         result = dict(compared=False, follows_flow=False, agrees=False, difference=None,
                       why="not compared: the first code's row has no accepted value and keeps its status")

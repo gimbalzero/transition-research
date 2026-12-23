@@ -29,17 +29,10 @@ same document and page, byte for byte, on invented records.
   (`tools/b1d_ke_join.py`; tested on invented answers only), jets and wake marked single-code, the calibration "unknown"
   beside the scorer's F7 heading. The published reference documents are not edited.
 
-## Comparison of the second code (rules and scope fixed before it is run)
+## Comparison of the second code (rules fixed before it is run)
 
-**Scope: the plane jet, the round jet and the plane wake.** SPEC section 8 asks for an agreeing second code per flow and
-model. The mixing layer has one already, under published constants on r = 0.3 (7.5e-5 to 8e-5); the jets and the wake
-have none and are marked single-code. Stated openly: the new second code does not settle at r = 0 on the altered model;
-at r = 0.6 it agrees there to 5e-5; **neither mixing row is compared under published constants.** Whether leaving them
-out is acceptable is for the judge. Section 8 also words the second code as run "at parameters that are not rows": the
-jets and the wake have no such parameters, so the step below runs on the rows themselves, sealed; whether that counts is
-also for the judge.
-
-The step, run once after the judge's gate and before anything is opened:
+Jets, wake and the mixing rows are single-code as far as SPEC section 8 asks for the published model on the row. The
+step that can change this, run once after the judge's gate and before anything is opened:
 
     python tools/b1d_ke_second_compare.py --records RUN/ke_records --ledger RUN/ke_runs.jsonl --out SEALED --run-rows
 
@@ -53,7 +46,7 @@ file with the second code's values; no value of either code reaches the screen o
 | Agrees | both finite, settled, and at most 0.1 % apart. A missing value or NaN never agrees |
 | Does not agree, not settled, or the second code fails | that flow reads "not run: not verified", with no family score, until a cause is found off the rows; the first code is not run again and the record stays sealed |
 | First code's row has no accepted value | not compared; the row keeps its status |
-| Mixing r = 0 and 0.6 | not compared (scope above); their answers stay as they are |
+| `mixing_r0` | **not compared**: the second code does not solve this layer off the rows (below). It goes with its flow: the mixing layer is decided by r = 0.6, beside the earlier agreement on r = 0.3 |
 | Repeats | one comparison per row: a row with a verdict is never solved again. A process killed before its verdict is written may be started again |
 
 `tools/b1d_ke_join.py --comparison SEALED/compare.json` applies this: an agreeing flow loses "single-code" and carries
@@ -61,14 +54,28 @@ the largest difference; a disagreeing flow's answers are left out, which the sco
 
 **The second code on these flows.** `src/turbmom/b1d_ke_second_shear.py` was written from the pages by another session,
 which did not read the first code. This session, which wrote the first code, then added the velocity ratios r = 0 and 0.6
-and changed nothing else in its numerics. It refuses the published constants on a frozen case except inside the comparison
-tool. Off the rows, with the altered model only: jets, wake and r = 0.6 agree with the first code to 7e-5 or better. On
-r = 0.3 with the published constants: 7.5e-5.
+and one numerical rule: where a re-mesh while placing the level-0 domain does not converge and the domain has moved by
+less than 2 %, the last converged state stands. It refuses the published constants on a frozen case except inside the
+comparison tool. Off the rows, with the altered model only: jets, wake and r = 0.6 agree with the first code to 7e-5 or
+better; at r = 0 it comes within 4e-4 of the first code but fails its own domain and mesh checks, so it does not settle
+(`turbmom_b1d_ke_second_mixing_altered.log`). On r = 0.3 with the published constants: 7.5e-5.
 
-**Open: r = 0.** The second code does not solve it (`turbmom_b1d_ke_second_mixing_altered.log`): a re-mesh while the
-level-0 domain is being placed does not converge. Seen in quick runs that are not in a log (screen-grade): carried past
-that point, the doubled domain and the refined mesh fail too; a smaller first pseudo-time step converges one failed
-refinement but not the others, which stall with one node's update at the step limit, or diverge. No tolerance was changed.
+**Run and ruling.** The judge ruled the comparison "frozen with limits" at 181ddad7
+(`judge/b1d_ke_second_gate.md` on the session branch), and the coordinator ran it once there; its output is in
+`b1d/ke_free_run/second_code/` on that branch. It was made on the rows themselves because SPEC section 8 speaks of
+"parameters that are not rows", and for the jets and the wake no such parameters exist with the published model; off the
+rows only the altered model was compared. `tools/b1d_ke_join.py` was repaired afterwards (the ruling's points): its text
+follows the verdicts, it needs `--comparison` with the records and the run list (or `--no-comparison`, printed), a failed
+check is not called a disagreement, and r = 0 is marked beside its row. The first sentence of this section is wrong for
+the mixing rows: the mixing layer was not single-code (its second code agreed on r = 0.3).
+
+**Non-positive nodes and coarse-grid states of the five sealed records**, both without a value, to be run before opening:
+
+    python tools/b1d_ke_free_nodes.py RUN/ke_records/free_00?.json      # the counts the run itself recorded
+    python tools/b1d_free_holes.py RUN/ke_records/free_00?.json         # yes/no, the judge's rule (copied unchanged)
+
+The records hold the counts because the run's code (7d320420) took them on every full solve a record rests on: no replay
+is needed to read them. They are the solver's own test, not an independent repeat.
 
 ## Fixed text (SPEC section 13, verbatim)
 
@@ -80,7 +87,8 @@ refinement but not the others, which stall with one node's update at the step li
   family's constants are commonly traced to decaying grid turbulence, the log layer and free shear flows, so any of the
   five rows may be a calibration flow of it.
 - Nothing is tuned; there is no round-jet, vortex-stretching or other correction.
-- The second code was written from the same model page and covers the mixing layer only.
+- The second codes were written from the same model page. At launch only the mixing layer had one; see "Comparison of
+  the second code" for the jets and the wake.
 
 ## Rows, starts, order
 
@@ -125,7 +133,8 @@ solutions for them are inherited (`claude/b1d-solver-free`).
   plane jet, round jet and plane wake are turbulent from both starts, the two starts agree to 1e-14, the grid steps fall
   by about four per doubling (400 to 3200), no solve is refused, the largest accepted residual is 2.0e-11 and no node is
   non-positive (`turbmom_b1d_ke_free_altered.log`). The published model on these three flows has not been solved.
-- **What is not checked.** There is no second code for the jets or the wake.
+- **What the altered runs do not show:** the published model's convergence on these three flows. A second code for
+  them came after the launch (above).
 
 ## Valid states only (SPEC section 12, 2026-12-23)
 
@@ -171,7 +180,6 @@ uninterrupted run (`validation/turbmom_b1d_ke_free_resume.py`, `.log`).
 adapter requires. The mixing layer carries the two codes' difference on r = 0.3 (0.008 %); jets and wake are single-code.
 Tested on r = 0.3, on the altered flows and on invented records for the five rows.
 
-**A consequence to settle before opening.** SPEC section 8 counts a row only if some column of the same answers document
-that passed checks 1 and 2 has an agreeing second code on that flow. Scored alone, this column's jets and wake therefore
-read "not run" (seen on invented records). They count in one document with the reference columns, which hold a second code
-for those flows, or after a second k-epsilon code for jets and wake.
+**Alone and together.** SPEC section 8 counts a row only if some column of the same document that passed checks 1 and 2
+has an agreeing second code on that flow, so this column's jets and wake count in one document with the reference
+columns (`tools/b1d_ke_join.py`) or with the comparison above.

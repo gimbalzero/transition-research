@@ -63,3 +63,30 @@ def test_a_row_is_compared_once_and_no_value_is_printed(tmp_path, monkeypatch, c
     ledger.write_text(json.dumps(dict(event="written", rows=[rid], record_sha256="0" * 64)) + "\n")
     with pytest.raises(SystemExit, match="not the record"):
         C.main(args)
+
+
+def test_node_counts_are_read_without_a_value(tmp_path, capsys):
+    import b1d_ke_free_nodes as N
+    paths = []
+    for i, counts in enumerate((dict(non_positive_nodes=0, solves_with_non_positive_nodes=0),
+                                dict(non_positive_nodes=0, solves_with_non_positive_nodes=2), {})):
+        paths.append(tmp_path / f"free_{i}.json")
+        paths[-1].write_text(json.dumps(dict(rows={f"row{i}": dict(value_centre=7.25, scaled_residual=counts)})))
+    assert N.main([str(paths[0])]) == 0 and N.main([str(p) for p in paths]) == 1
+    text = capsys.readouterr().out
+    assert "solves refused for it 2 | none: no" in text and "no count in the record" in text and "7.25" not in text
+    assert N.main([]) == 1
+
+
+def test_the_coarse_grid_check_reads_this_columns_records_without_a_value(tmp_path, capsys):
+    """tools/b1d_free_holes.py (copied unchanged from the session branch) on an invented record."""
+    import b1d_free_holes as H
+    rid = "free_shear.S.plane_jet"
+    s = dict(grids=[400, 800], values=[7.25, 7.25], value_tight=7.25)
+    rec = dict(model="ke", rows={rid: dict(solves=dict(main=dict(starts=[s, s])),
+                                           finer_grids=dict(main=[dict(grids=[400, 800, 1600, 3200], labels=[])]))})
+    path = tmp_path / "free_000.json"
+    path.write_text(json.dumps(rec))
+    H.main([str(path)])
+    text = capsys.readouterr().out
+    assert f"ke {rid} | a yes | b yes | finest below 3200 no | stands" in text and "7.25" not in text

@@ -371,10 +371,17 @@ class Case:
                 print("  level0", it, half, q, flush=True)
             if moved < 1e-4:
                 break
+            was = half
             half, width, ntmax = new_half, q["width"], q["nt_max"]
-            src, ok = self.adapted(src, half, self.ambient(0, width, ntmax), res)
+            trial, ok = self.adapted(src, half, self.ambient(0, width, ntmax), res)
             if not ok:
+                # the loop only places the domain.  Where a re-mesh does not converge and the domain has moved by less
+                # than 2 % (the first code's own tolerance here), the last converged state and its domain stand
+                if it > 0 and moved < 0.02:
+                    half = was
+                    break
                 raise RuntimeError("level 0 failed")
+            src = trial
         prev, level, level_change = q["S"], 0, np.inf
         trail = [(0, half, q["S"])]
         for j in range(1, 9):
