@@ -457,3 +457,10 @@ runner's output line for line. Solves above the criterion 159 against 155; NOT H
 against 8, two of them NOT HARMLESS against none; one check solve against none. The added accepted and check solves are
 the k-omega sink part `kw 81` that the judge ruled on for part B (`b1d/sink_kw_free_stream.md`): states with an invalid
 omega called converged on AVX2. The other unmatched lines are finer solves near the criterion.
+
+**`turbmom_b1d_solver_residual`: rounding only; class reference from the runner (coordinator instruction, 2026-12-23).**
+`turbmom_b1d_solver_residual.x86v3-haswell.log` is the output of GitHub's runner (artifact `replay-diffs-pool1`); the
+emulated replay above equals it byte for byte, 742 lines. The same 740 states, none flagged on either class, and the
+largest value of each measure over all states is the committed one. What differs is where a rounding residual is largest
+(position on 271 lines, equation too on 24) and its size: up to a factor of 3000 between values of 1e-10 and below; no
+value above 1e-6 differs by more than a factor of 3.
