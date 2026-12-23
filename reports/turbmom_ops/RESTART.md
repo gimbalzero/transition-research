@@ -26,7 +26,10 @@ Last rewritten 2026-12-22, about 19:35 UTC. Everything below is on `claude/upbea
   The other yardsticks on these five rows: k-ε has [run once, sealed](b1d/ke_free_run/README.md) (7d320420, [gate](judge/b1d_ke_free_gate.md)), scored later in one new document with the three
   above; S-A-RC and SST-RC/VRC are identical to their parents there by derivation (`baseline_rc_free.md` on `claude/b1d-baseline-rc`), so no run; SSG/LRR-ω: the
   march now solves the off-row cases, grid convergence and a second code are open (`claude/b1d-rsm-free`), else "not run: not verified".
-- **Before anything sealed is opened** (SPEC section 12, 2026-12-23): the signs of k and ω. SSG/LRR-ω wall: shown by construction; its node-by-node replay is [ruled on](judge/b1d_rsm_residual_replay.md), which lists what must be in before opening. S-A-RC and SST-VRC:
+- **Before anything sealed is opened** (SPEC section 12, 2026-12-23): the signs of k and ω. SSG/LRR-ω wall: shown by construction; its node-by-node replay is [ruled on](judge/b1d_rsm_residual_replay.md), which lists what must be in before opening. Its later ruling
+  ([failing parts](judge/b1d_rsm_failing_parts.md)) found false coarse-grid states of this model off the rows: a yes/no check of every row (both starts agree, finer
+  grids don't move the value) comes before opening. The same check on the published columns is clean (`validation/turbmom_b1d_published_grids.log`).
+  Version 1 on free shear: [frozen with limits](judge/b1d_v1_free_gate_diffcheck.md); starts after the three standard models are published and judged there. S-A-RC and SST-VRC:
   sign counts by replay, running. Free shear: argued by construction on `solver_verification_free.md` section 9d; the judge decides in the audit whether that is enough.
 - **State at 02:45 UTC, 2026-12-23:** SSG/LRR-ω run 1 part 032 lost once to a restart, second attempt since 01:23 (no saves; a repeat would use
   `tools/b1d_rsm_saved.py`); everything else of that column is written; a replay with node residuals runs beside it. SST-VRC part 008 is the last of its column.

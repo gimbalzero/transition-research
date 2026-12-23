@@ -94,3 +94,6 @@ comparison case per flow had passed; the judge's sweep against the second code f
   nobody was assigned to them until the owner asked. The launch page lists all families, each with a run, a reason, or a named next step.
 - **Test that a state is valid before testing that it is converged (2026-12-23).** A clipped unknown can hide an impossible value: k-omega states with a
   non-positive omega variable at 2 to 3 nodes had tiny corrections and a tiny clipped residual. Check signs on the unclipped unknowns first.
+- **A small residual and an agreeing grid pair can both belong to a false state (2026-12-23).** The judge found coarse-grid states of a stress model with a hole of
+  collapsed turbulence: solved to round-off, wrong by percents to factors, one on 100 and 200 cells alike, gone at 400. What finds them is a finer grid
+  and a second start. Every solver's page shows each accepted value against grids to 3200 and the other start; a pair on 100 and 200 cells is never enough.
