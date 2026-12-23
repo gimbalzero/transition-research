@@ -15,6 +15,9 @@
 - That another pressure carrier would fail, or would succeed.
 - Anything relative to standard models.
 
+*Correction 2026-12-23, by the coordinator (found by the author of test F-ω):* the plain channel at Re_τ 1000.5, used here for the fit and for line 15a, is the same problem as the scored open-channel row at Re_b 19999.5 (0.3% apart) for any law without a surface term.
+P2 is closed, so no score is touched. A later version that fits on this channel must count that open-channel row among its calibration rows.
+
 Status: **judged at 08e789b: derivation SOUND WITH LIMITS (ring law, asymptotic only), gate GO WITH CONDITIONS** (`judge/v2_p2_frame.md` on the coordinator's branch). This text carries the judge's changes 1 to 11, made before
 the fit; no band moved since 448b308. Job from the coordinator, 2026-12-23. Algebra: [script](../../../validation/turbmom_v2_p2_signs.py), `.log` beside it. Conditions 9, 10, 14, 15, 16 are those of
 [the map](../b1d/what_a_rule_needs.md).
