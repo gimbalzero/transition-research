@@ -67,7 +67,12 @@ Re_λ of each state is printed: it may differ between the rates, and that could 
 - **P1:** code checks 1 to 4 passed with committed logs (reported at 55f7811e; the code session's to show).
 - **P2, not printed until reading 1 is committed:** P/(S k), ε/(S k), S k/ε, k and -uv together, any mean of b or of a pressure part, or anything else that gives b. Budgets appear as relative residuals, fluctuation levels as absolute deviations without means. *I apply this at R = 0 too.*
 - **P3, printed:** the mode's share of k and of -uv, k_max η, steps per shear time, seconds per step; also decorrelation times and remeshing loss.
-- *Drift test at R = -1:* ln k in the two halves, five blocks of 30 shear times each, two-sample t test, p > 0.01.
+- *Drift test at R = -1 (line 11), for the pilot only,* `validation/turbmom_v2_hst_drift.py` / `.log`:
+  (a) a block's value is the **mean of ln k** over the block; (b) two-sample t test with **pooled variance, 8 degrees of freedom,** two-sided, pass if p > 0.01;
+  (c) the pilot's record is exactly 300 shear times, five blocks of 30 per half; (d) counted from the first used sample: **S t 100 to 250 against 250 to 400.**
+  *It isn't used on the runs of 3000 or more.* They have section 4's joint test: the whole record after the discard, its two halves, blocks of 40, block means (of ln k for the seventh number), pooled covariance.
+  *What it can do, on made-up records:* a steady state fails in 2% if samples are independent every 20 shear times, 5% at 40, 11% at 80. A drift of ln k over the pilot by 2, 3, 5 times its own fluctuation is caught in 22, 42, 74% (at 20). **So it stops only a fast growth or decay.**
+  *Not in the earlier rehearsal:* that one tested the joint test only, on general numbers. This t test is new here.
 
 **Length:** for each state (time per independent sample, at least 20) × (1.25 × fluctuation/target)², the largest over the numbers; targets 0.006, 0.005, 0.003 for b_11, b_22, b_12; 0.005 S k per pressure number, 0.007 for φ_11 - φ_22. All runs take the largest of these, **and at least 3000.** Above 4000: not run.
 *Raised from 1500 now,* because all rules together need it (section 6). The reason is power, not the low cost. The pilots can only lengthen it. **Decided by the coordinator, 2026-12-23: minimum 3000, cap 4000,** for the power with all rules together, on made-up data and before any pilot; the judge checks it.
@@ -100,7 +105,7 @@ Errors estimated from the blocks, stresses from the full budget, 300 sets per li
 - **Half-size changes are found about half the time** even then. "Varies" can be trusted; "constant" and "open" say little.
 - **Read as "constant" at 3000 although it varies:** rapid part by half the gap 18%, by a quarter 45%; g1 by 15% 51%; b_12 lost 30% faster 18%. These go with every "constant".
 - **A large mode share takes much of the power.** At 1500 with shares of 10% and 20%, a full change is found in 44% (rapid) and 24% (L). The pilots show the shares.
-- *Drift rule:* a good state passes in 94 to 98%. *Not rehearsed:* L' measured directly with its own errors (I gave it the budget's), and a box or grid error that favours one part.
+- *Drift rule of the runs:* a good state passes in 94 to 98% if samples are independent every 20 shear times, **but only 88% at 40 and 60% at 80** (S t 3000). A drift of ln k by one fluctuation over the record is caught in 48%, by two in 99% (at 20). *Not rehearsed:* L' measured directly with its own errors (I gave it the budget's), and a box or grid error that favours one part.
 - *Fixed beforehand:* the limits are those of revision 2. The minimum length was raised after seeing the 1500 lines.
 
 ## 7. Outcomes, next step, odds

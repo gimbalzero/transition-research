@@ -1,0 +1,11 @@
+1. Pilot test, share of records that pass; drift: total change of ln k over the 300 shear times, over its own fluctuation (std)
+   independent sample every    no drift      1      2      3      5
+    10 shear times               98.7%    91%    70%    44%    14%
+    20 shear times               98.0%    93%    78%    58%    26%
+    40 shear times               94.8%    90%    78%    61%    34%
+    80 shear times               89.1%    84%    72%    58%    33%
+
+2. Production test (seven numbers together, blocks of 40), drift in ln k alone, 1000 records, same units over the whole record
+   S t 3000, independent every 20: passes drift 0: 96%, drift 0.5: 88%, drift 1: 52%, drift 2: 1%
+   S t 3000, independent every 40: passes drift 0: 88%, drift 0.5: 79%, drift 1: 55%, drift 2: 6%
+   S t 3000, independent every 80: passes drift 0: 60%, drift 0.5: 53%, drift 1: 37%, drift 2: 10%
