@@ -1,7 +1,7 @@
 # SSG/LRR-omega, second code: the one 25600 solve that depends on round-off (diagnosis and proposal)
 
 Mixing layer r = 0.3 (published constants, a case of the script's own list), first start, 12800 -> 25600 cells.
-Run here on the AVX-512 machine, one thread, from a rebuilt 12800 state. Emulated AVX2 was not run.
+Run here on the AVX-512 machine, one thread, from a rebuilt 12800 state.
 
 ## The two logs (GitHub against the committed one)
 With `tools/verify_logs.py`'s comparison, no table line differs. The only real differences follow from that solve:
@@ -16,15 +16,19 @@ starts ... 4.2e-04 (cells 12800 and 25600)" compares different grids; it is not 
 | the transferred state | fails, 60 steps | fails, 89 steps | fails, 144 steps |
 | the same times 1 + 1e-13 N(0,1), seed 1 | fails | fails | converges, 34 steps |
 | the same, seed 2 | fails | fails | converges, 34 steps |
+| the same, seed 3 (run later) | fails | fails, 166 steps | converges, 34 steps |
+| the same, seed 4 (run later) | fails | fails, 102 steps | converges, 34 steps |
+| the transferred state unchanged, emulated AVX2 (run later) | fails | fails, 148 steps | converges, 34 steps |
 
-Both perturbed solves: change of S -4.174e-04 (GitHub's figure), largest scaled residual 1.9e-9, tighter solve passes
-(S moves 7e-16), positive everywhere, largest node difference between the two 1.9e-10.
+All five converged solves: change of S -4.174e-04 (GitHub's figure), largest scaled residual 1.9e-9, tighter solve passes
+(S moves at most 1.6e-15), positive everywhere; seeds 1 and 2 differ by at most 1.9e-10 at any node.
+The AVX2 run started from the same 12800 state, which was built on AVX-512.
 
 - The stopping test is not below round-off and the converged 25600 state exists.
 - The transferred state has scaled residual 1.0. The large updates sit at the two turbulent fronts (eta about -0.054 and
   +0.036), where ln R falls from about -11 to -35 over about ten cells; steps change ln R by 2 to 20 (clipped at 1), and
   a failing path drives the pseudo-time step below 1e-10. Which way the path goes is decided by the last digits.
-- Not shown: how often a perturbed start succeeds (two of two here; no more were tried).
+- Not shown: how often a perturbed start succeeds (four of four seeds here, all at the third stage).
 
 ## Proposal (for a judge)
 Items 3 and 4 and the note's two corrections are in the script and note of this branch (coordinator's word); items 1 and 2
