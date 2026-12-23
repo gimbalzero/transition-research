@@ -1,4 +1,5 @@
 """tools/check_screens.py on made-up scripts: what it refuses, what it lets pass, and the list of old scripts."""
+import hashlib
 import subprocess
 import sys
 from pathlib import Path
@@ -42,6 +43,7 @@ def test_refused(text, says):
     "from turbmom import b1d_free as F\nF.solve(1)\n",                              # free shear: the guard doesn't cover it
     "import numpy as np\nnp.linalg.solve(a, b)\n",
     "from turbmom import b1d_rough as R\nR.shift(3.0)\n",
+    "import atexit\nfrom b1d_row_guard import RowGuard\ng = RowGuard('x')\natexit.register(g.close)\n",
     "import b1d_row_guard as G\ndef f():\n    guard = G.RowGuard('x')\n    guard.close(dropped='y')\n",
 ])
 def test_passes(text):
@@ -59,9 +61,11 @@ def test_only_screen_folders_and_not_the_old_list(tmp_path):
     for n in names:
         (tmp_path / n).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / n).write_text(bad)
-    got = C.check(names, tmp_path, old=[names[3]], most=1)
+    got = C.check(names, tmp_path, old={names[3]: hashlib.sha256(bad.encode()).hexdigest()}, most=1)
     assert [x.split(",")[0] for x in got] == names[:2]
-    assert "at most 1 allowed" in C.check([], tmp_path, old=["a", "b"], most=1)[0]
+    assert "at most 1 allowed" in C.check([], tmp_path, old={"a": "1", "b": "2"}, most=1)[0]
+    (tmp_path / names[3]).write_text(bad + "# edited\n")
+    assert len(C.check(names[3:], tmp_path, old={names[3]: hashlib.sha256(bad.encode()).hexdigest()}, most=1)) == 1
 
 
 def test_this_repository_passes_and_its_old_list_is_still_needed():

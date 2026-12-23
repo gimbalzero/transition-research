@@ -457,7 +457,7 @@ def test_the_moving_wall_seen_from_the_other_wall(tmp_path, lines):
 
 # ---------------------------------------------------------------- the second colleague's attempts, 2026-12-23
 
-@pytest.mark.parametrize("wrong", [dict(), dict(Re_B=9500), dict(Re_b=float("nan"))])
+@pytest.mark.parametrize("wrong", [dict(), dict(Re_B=9500), dict(Re_b=None), dict(Re_b="9500")])
 def test_a_comparison_that_breaks_off_is_not_forgotten(path, lines, wrong):
     g = guard(path, lines)
     try:
@@ -518,7 +518,8 @@ def test_without_the_gradient_both_walls_are_tried(tmp_path, lines):
 
 def test_looking_ahead_announces_nothing(path, lines):
     g = guard(path, lines)
-    assert g.check("plane", Re_tau=600) and not g.check("plane", Re_tau=701) and not lines
+    assert g.check("rotating_channel", own_term=True, Re_b=9500, Ro=0.6) is True and g.check("plane", Re_tau=701) is False and not lines
+    assert g.check("plane", Re_tau=600) is None                        # the open channel's row needs the bulk number
     g.close()
     assert "NOTHING was compared" in lines[-1]
 
@@ -532,6 +533,8 @@ def test_a_pipe_law_without_the_term_can_hand_over_its_profile(path, lines):
     with pytest.raises(G.Incomplete, match="eta = y/R"):
         with g.solve("pipe", own_term=False, Re_b=16000, Re_tau=500) as s:
             s.result(profile=(eta[:50], eta[:50]))
+    centres = [(i + 0.5) / 20 for i in range(20)]
+    assert G._Solve._bulk_of((centres, [18.0] * 20), 500) == pytest.approx(9000, rel=0.02)
 
 
 def test_a_misspelt_range_and_a_quiet_search(path, lines):
@@ -542,3 +545,29 @@ def test_a_misspelt_range_and_a_quiet_search(path, lines):
         with g.solve("plane", Re_tau=Re_tau) as s:
             s.result(Re_b=19 * Re_tau)
     assert sum("CAN'T TELL YET" in ln for ln in lines) == 1
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf")])
+def test_a_diverged_solve_is_a_failed_one_and_close_still_works(path, lines, bad):
+    g = guard(path, lines)
+    f = g.each("plane", lambda Re_tau: (0.0, dict(Re_b=bad if Re_tau > 510 else 9500.0)), "Re_tau")
+    for Re_tau in (500, 520):
+        try:
+            f(Re_tau)
+        except RuntimeError:
+            pass
+    g.close()
+    assert "2 solves compared, 1 of them without a result" in lines[-1]
+
+
+def test_a_range_is_turned_with_the_flow(tmp_path, lines):
+    p = tmp_path / "rows.json"
+    p.write_text(json.dumps(dict(wall=[dict(flow="couette_poiseuille", inputs=dict(Re_q=5000.0, Re_w=4000.0)), dict(flow="couette", inputs=dict(Re_c=2000.0))])))
+    g = G.RowGuard("t", rows=p, log=lines.append)
+    see = lambda **k: g.check("couette_poiseuille", **k)
+    assert see(Re_d=4000, G=0.01, expect=dict(Re_q=(4900, 5100))) is None
+    assert see(Re_d=4000, G=-0.01, expect=dict(Re_q=(-1100, -900))) is None           # the same flow from the other wall
+    assert see(Re_d=-4000, G=0.01, expect=dict(Re_q=(900, 1100))) is None
+    assert see(Re_d=4000, expect=dict(Re_q=(-1100, -900))) is None                    # no gradient: either wall
+    assert see(Re_d=4000, G=0.01, expect=dict(Re_q=(-1100, -900))) is True
+    assert see(Re_d=4000, G=-0.01, expect=dict(Re_q=(4900, 5100))) is True

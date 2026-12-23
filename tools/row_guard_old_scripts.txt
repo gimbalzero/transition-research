@@ -1,12 +1,13 @@
-# Screen scripts written before tools/check_screens.py (2026-12-23) that it would refuse.  NOT CHECKED: nobody says here that their solves stayed
-# away from the scored rows.  Before one of them is used again, its solves go through the guard and its line goes.  The list only gets shorter.
-reports/turbmom_ops/b1d/screens/f_omega.py                # models solved directly; its page names the rows it came near
-reports/turbmom_ops/b1d/screens/low_re_channel.py         # version 1 solved directly
-reports/turbmom_ops/b1d/screens/p2_lines.py               # its search came within 2% of five rows (p2_lines_search_points.md)
-reports/turbmom_ops/b1d/screens/screen_roll.py            # transported-stress screen solved directly
-reports/turbmom_ops/b1d/screens/friction_split_second.py  # uses the guard for every point; doesn't state the pipe term
-reports/turbmom_ops/ideas/v2_ten_scripts/after_ruling.py  # never closes its guard
-reports/turbmom_ops/ideas/round_2/cards/passengers_and_residents.py   # the four cards of round two: pipes without own_term stated; their
-reports/turbmom_ops/ideas/round_2/cards/power_ration.py               # examiners were at work when the rule came
-reports/turbmom_ops/ideas/round_2/cards/the_book.py
-reports/turbmom_ops/ideas/round_2/cards/the_deductible.py
+# Screen scripts from before tools/check_screens.py that it would refuse.  NOT CHECKED: nobody says here that their solves stayed away from the
+# scored rows.  Accepted once by the coordinator, 2026-12-23: they are older than the rule, and the four cards are inputs of an exam that nobody may
+# edit.  Each holds only for the file with this sha256; an entry goes when its script is repaired or refuses to run.  The list never grows.
+reports/turbmom_ops/b1d/screens/f_omega.py 68973e09ccbc4a3d5ae35cd87ae4da475a50b1cdb2fbec9d177a2cd484134a42  # solves models directly; its page names the rows it came near
+reports/turbmom_ops/b1d/screens/low_re_channel.py f3e7d8b878ae97500f50ee045c5c6ebf1a59a7e343cb2c2a2fe45e6710061630  # solves version 1 directly
+reports/turbmom_ops/b1d/screens/p2_lines.py 49de32a21230b8e06c88af136646a204e870400934fcfaabf2e6512f9881105e  # its search came within 2% of five rows (p2_lines_search_points.md)
+reports/turbmom_ops/b1d/screens/screen_roll.py ab27cd3a97a4b9ddd25fdf93dbf8ebcc63340061ebe1b52522d24e730524c4c2  # transported-stress screen, solved directly
+reports/turbmom_ops/b1d/screens/friction_split_second.py 5e5d95395e38b2f952c7abe7a9948d73454525f12076b127325c09566db61f63  # every point guarded; doesn't state the pipe term
+reports/turbmom_ops/ideas/v2_ten_scripts/after_ruling.py 265c87803afa4f00e7c2777e931a7333067f38cc480cc0c9d4d807dedc46cbe9  # never closes its guard
+reports/turbmom_ops/ideas/round_2/cards/passengers_and_residents.py d2e5be698442b27d423a8e3900950484b4c515d43f069878e64f8ca655632232  # card of idea round two, frozen for a running exam; pipe term not stated
+reports/turbmom_ops/ideas/round_2/cards/power_ration.py 143fd4038dd8f153a2dbdd2db3bc57f03ad802173497cee078e10f0454822f59  # card of idea round two, frozen for a running exam; pipe term not stated
+reports/turbmom_ops/ideas/round_2/cards/the_book.py bb942e6f3408677cce82323267b4215d8c677b7b5af5942507e116d41c2da454  # card of idea round two, frozen for a running exam; pipe term not stated
+reports/turbmom_ops/ideas/round_2/cards/the_deductible.py 4ec7e1d72937a832f3f5bba3119cf9be2b9e4d604d882bf1890413c1e2399a50  # card of idea round two, frozen for a running exam; pipe term not stated

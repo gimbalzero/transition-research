@@ -6,7 +6,7 @@
         s.result(Re_tau=5186, Re_b=ub * 5186)                   # compared again with what came out; s.failed("why") if nothing did
     guard.close()                                               # NEVER LEAVE IT OUT.  Totals; raises after a stop (close(dropped="why") says what
                                                                 # became of it), after a comparison that broke off, and for a forgotten `with`
-    guard.check("plane", Re_tau=5186)                           # True or False, for planning; no solve is announced by it
+    guard.check("plane", Re_tau=5186)                           # far from every row?  True, False, or None: can't tell.  Announces no solve
     RowGuard("fit", declared={19: "calibration channel, Re_tau 1000"})      # a twin known in advance: logged each time, not stopped
 
 THREE WAYS TO LEAVE LESS TO YOURSELF
@@ -29,7 +29,8 @@ WHAT THE WORDS MEAN
 WHAT IT DOESN'T DO.  It prevents accidents, not intent.  A solve that never calls it, or a script that catches NearRow and keeps the number, isn't
 seen while it runs; close() shows the stop.  A solve reported as failed() is never compared with what it came out with; close() counts those.
 A number printed before s.result() is out before it is compared.  Forked workers and threads are counted; workers started by spawn or forkserver
-make a guard of their own and must close it.
+make a guard of their own and must close it.  failed() after a comparison that broke off clears it: say it only for a solve that gave nothing.  A plane
+gap that will turn out to have a stress-free wall can read "clear" before the solve; it is compared afterwards.  limit=0 switches the guard off in all but name.
 Compressible flow: the density changes the equations themselves, so it is no channel under another name except at small Mach number.
 
 A row is named by its flow and its number, counted from 0 in the "wall" list of reports/turbmom_ops/b1d/frozen_inputs.json.  Only that file is read:
@@ -239,7 +240,7 @@ def _number(name, v):
     except (TypeError, ValueError):
         raise Incomplete(f"{name} = {v!r} is not one number") from None
     if not math.isfinite(v):
-        raise Incomplete(f"{name} is missing or not finite: if the solve gave nothing, say failed('why')")
+        raise NotFinite(f"{name} is not finite: the solve gave nothing; failed('why') says so")
     return v
 
 
@@ -250,6 +251,10 @@ def _leave(path, owner, state):
     if not state["closed"] and os.path.getsize(path):
         print(f"row guard, {state['screen']}: NEVER CLOSED: stops and forgotten comparisons may have passed unseen.  Call close() at the end.", file=sys.stderr)
     os.remove(path)
+
+
+class NotFinite(Incomplete):
+    """the solve gave a number, and it is infinite or not a number: a failed solve, no slip of the script"""
 
 
 class _Book:
@@ -327,7 +332,7 @@ class RowGuard:
         return _Solve(self, problem, inputs, expect, own_term, stress)
 
     def check(self, problem, **more):
-        """is this far from every row, as far as its numbers tell?  For planning a scan: nothing is announced, counted or stopped"""
+        """is this far from every row?  True, False, or None if a number is missing.  For planning a scan: nothing is announced, counted or stopped"""
         quiet = object.__new__(RowGuard)
         quiet.__dict__.update(self.__dict__, book=_Book("check"), log=lambda line: None, told=set())
         quiet.book.state["closed"] = True
@@ -335,7 +340,7 @@ class RowGuard:
             quiet.solve(problem, **more)
         except NearRow:
             return False
-        return True
+        return None if quiet.told else True
 
     @staticmethod
     def _insist(problem, own_term):
@@ -368,9 +373,31 @@ class RowGuard:
             return value
         return guarded
 
+    @staticmethod
+    def _ranges(problem, numbers, expect):
+        """expect, turned the way `usual` turns the numbers: {number: [(lo, hi), ...]}, more than one where the side isn't known yet"""
+        out = {k: [v] for k, v in expect.items()}
+        for k in SIGNED.get(problem, ()):
+            if k in out and out[k][0][0] < 0:
+                lo, hi = out[k][0]
+                out[k] = [(0.0 if hi > 0 else -hi, max(-lo, hi))]
+        if problem == "couette_poiseuille":
+            if "Re_d" in out and out["Re_d"][0][0] < 0:
+                del out["Re_d"]                    # of either sign: says nothing
+            if "Re_q" in out and "Re_d" not in numbers:
+                del out["Re_q"]                    # seen from which wall?  not known
+            elif "Re_q" in out:
+                d, (lo, hi), G = numbers["Re_d"], out["Re_q"][0], numbers.get("G")
+                if d < 0:
+                    d, lo, hi, G = -d, -hi, -lo, None if G is None else -G
+                here, there = (lo, hi), (d - hi, d - lo)
+                out["Re_q"] = [here, there] if G is None else [there] if G < 0 else [here]
+        return out
+
     def _undecided(self, problem, numbers, expect):
         """rows of the same equations that can't be compared yet: every number that is known is within the limit, another is missing"""
-        out = {}
+        out, expect = {}, self._ranges(problem, numbers, expect)
+        near = lambda v, lo, hi: lo - self.limit * abs(v) <= v <= hi + self.limit * abs(v)
         for i, flow, sides in self.rows:
             for name, mine in faces(problem, numbers):
                 for other, theirs in sides:
@@ -378,8 +405,7 @@ class RowGuard:
                     if not gone or any(_off(mine[k], theirs[k]) > self.limit for k in theirs if k in mine):
                         continue
                     # a range is for the numbers of the problem itself, not for those of a twin
-                    if name == problem and any(k in expect and not expect[k][0] * (1 - self.limit) <= theirs[k] <= expect[k][1] * (1 + self.limit)
-                                               for k in gone):
+                    if name == problem and any(k in expect and not any(near(theirs[k], *span) for span in expect[k]) for k in gone):
                         continue
                     out.setdefault((flow, ", ".join(gone)), set()).add(i)
         return out
@@ -552,8 +578,9 @@ class _Solve:
     def _bulk_of(profile, Re_tau):
         """U_b h/nu of the plane channel with this velocity profile"""
         eta, U = ([_number("profile", v) for v in column] for column in profile)
-        if Re_tau is None or len(eta) != len(U) or len(eta) < 10 or abs(eta[0]) > 0.02 or abs(eta[-1] - 1) > 0.02 or any(b <= a for a, b in zip(eta, eta[1:])):
+        if Re_tau is None or len(eta) != len(U) or len(eta) < 10 or not 0 <= eta[0] <= 0.05 or not 0.95 <= eta[-1] <= 1 + 1e-9 or any(b <= a for a, b in zip(eta, eta[1:])):
             raise Incomplete("profile=(eta, U_plus): eta = y/R rising from 0 at the wall to 1, U_plus beside it, and Re_tau given")
+        eta, U = ([0.0] if eta[0] > 0 else []) + eta + [1.0], ([0.0] if eta[0] > 0 else []) + U + [U[-1]]        # cell centres: up to wall and axis
         return float(_number("Re_tau", Re_tau)) * sum(0.5 * (U[i] + U[i + 1]) * (eta[i + 1] - eta[i]) for i in range(len(eta) - 1))
 
     def result(self, profile=None, **numbers):
@@ -561,6 +588,13 @@ class _Solve:
         self._ready()
         g = self.guard
         self.broken = True                         # until every row has been compared
+        try:
+            self._compared(g, profile, numbers)
+        except NotFinite:                          # the solver diverged: this ends as a failed solve
+            self.broken = False
+            raise
+
+    def _compared(self, g, profile, numbers):
         if profile is not None:
             numbers["plane_Re_b"] = self._bulk_of(profile, numbers.get("Re_tau", self.inputs.get("Re_tau")))
         numbers = {k: _number(f"{self.problem}: {k}", v) for k, v in numbers.items()} if self.problem != CLOSED else numbers
