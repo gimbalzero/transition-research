@@ -1,6 +1,6 @@
 # P2: the non-rotating frame of version 2 (wall layer, scale equation, transport across the layer)
 
-Status: **paper and test lines, committed at 448b308 before any solve or comparison; section 4a added after. For the judge.** Job from the coordinator, 2026-12-23. Algebra:
+Status: **paper and test lines, committed at 448b308 before any solve or comparison; sections 4a and 4b added after. With the judge at 08e789b.** Job from the coordinator, 2026-12-23. Algebra:
 [script](../../../validation/turbmom_v2_p2_signs.py), `.log` beside it. Conditions 9, 10, 14, 15, 16 are those of [the map](../b1d/what_a_rule_needs.md).
 
 ## 0. Answer on paper
@@ -115,6 +115,33 @@ the energy mode's exponent; laminar limits (done for this solver).
 **The runner** is [`turbmom_v2_p2_lines.py`](../../../validation/turbmom_v2_p2_lines.py), written after the lines and **not run** in its steps "fit" and "lines". Its mechanics were tried at flows that no line uses
 (channel and pipe at Re_τ 7000, Couette at 400 and 3000; only changes were printed): balance of the discrete momentum equation below 1e-12, 100 to 200 cells change U_b⁺ by 0.1% and ln l by at most 0.004,
 two starts agree to 1e-13.
+
+## 4b. The pressure slot (paper, added after 08e789b; no line above is changed)
+
+**What the frame needs to take P1's carrier,** the published IPRM: a stress R|n for every eddy direction n (`b1d/p1_carrier.md` on `claude/v2-p1-carrier`, sections 1 to 3 read).
+
+| Need | How | Status |
+|---|---|---|
+| State | R|n at every height for every direction, in place of six stresses. In a steady layer the turning of n becomes a balance at each height | large, but defined |
+| Transport across the layer | the frame's diffusion acting on R|n at fixed n, with D built from the summed stress. Summed over n it is the present term | **new assumption:** eddies keep their direction while carried |
+| Ring geometry in it | base vectors turn with θ, so n and R|n turn too: the L(R)/r terms, plus a turning of n | exact once the line above is chosen; easy to drop by mistake |
+| Pressure | rapid part exact per direction; no φ_h is formed | from P1 |
+| **Wall** | IPRM has none. Needed: R|n = 0 at the wall, and a blending to the wall limit direction by direction that keeps R|n · n = 0 (continuity) and sums to φ_w | **no published form known to me. The hardest gap** |
+| Scale | one ε equation for both | see the mismatch below |
+
+*What survives the change:* the ring law (it needs only diffusion of ε and a flat k), no outer forcing in Couette flow, and the sign of the energy part of condition 15. *What doesn't:* every size, the log-layer values of vv/k and uv/k,
+and so all three fitted constants. Condition 10 (pressure-strain −4/3, +2/3, +2/3 of ε) has to come out of the carrier. It must be tested with the wall away, in the log layer, before any wall form is built.
+
+**A mismatch to settle before joining.** P1 sets its ε equation with P/ε = 1.661 (mean over papers), which is Cε1 = 1.50. I took 1.56, the middle of the range: 1.53. Mine is the weaker choice. My lines stay as they are with the judge;
+the joined model takes P1's number.
+
+**If P1 stops and the published pair stays:**
+1. **Calibration.** Its constants were set with rotating linear theory, which the calibration list doesn't have. Either that is accepted openly, as constants of a published model, or the pair has to be refitted on plain shear. For that class
+   the refit has been tried: with the exact symmetries it failed (route A), without them it isn't determined by the list.
+2. **Name.** Version 2 is then the published elliptic-blending model with Cε1 and three constants refitted. It has to be called that.
+3. **Purpose.** The direction page wants the rotation and curvature rows. This frame adds nothing to them: its misses at mild points are on record and none of them comes from the parts P2 changes. Lines 14 to 16 would
+   still say something about the wall layer, but that alone is no reason for a version.
+4. **What doesn't break:** the lines here are run with that pair, so they need no repeat.
 
 ## 5. Limits and exposures
 
