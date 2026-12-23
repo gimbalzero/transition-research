@@ -1,0 +1,46 @@
+1. What follows from the constants alone (published values)
+  LRR (near wall)                 log layer: -uv/k 0.305, vv/k 0.438;  kappa with the near-wall scale constants 0.4195, with the outer ones 0.4214
+  SSG (outer)                     log layer: -uv/k 0.321, vv/k 0.414;  kappa with the near-wall scale constants 0.4511, with the outer ones 0.4532
+  SSG without its quadratic term  log layer: -uv/k 0.305, vv/k 0.407;  kappa with the near-wall scale constants 0.4176, with the outer ones 0.4195
+  The published model couples LRR with the first and SSG with the second scale equation.
+  near wall  decay exponent n = C_mu/beta = 1.200;  P/eps of steady growing shear = beta/(alpha C_mu) = 1.500
+  outer      decay exponent n = C_mu/beta = 1.087;  P/eps of steady growing shear = beta/(alpha C_mu) = 2.091
+
+2. C_mu isn't a constant of its own: scale omega by C_mu, and only alpha, beta/C_mu, sigma C_mu, D and the blending's numbers are left
+  omega equation times f, new minus old: -2.2e-16
+
+3. Changing only the pressure constants moves the log slope.  kappa is proportional to (-uv/k)^1.5:
+  -uv/k 0.285: kappa 0.3789 (-9.7%);  -uv/k 0.295: kappa 0.3990 (-4.9%);  -uv/k 0.315: kappa 0.4402 (+5.0%);  -uv/k 0.325: kappa 0.4613 (+10.0%);
+  One pressure set for every flow: alpha_wall that gives kappa, and sigma_outer that gives the outer set the same kappa (alpha_outer from P/eps of growing shear)
+  -uv/k   kappa   alpha_wall (sigma 0.5)   P/eps  alpha_outer  sigma_outer
+  0.28    0.39    0.5215                   1.50   0.6133       0.492
+  0.28    0.39    0.5215                   1.80   0.5111       0.656
+  0.28    0.39    0.5215                   2.09   0.4402       0.769
+  0.28    0.41    0.4887                   1.50   0.6133       0.445
+  0.28    0.41    0.4887                   1.80   0.5111       0.593
+  0.28    0.41    0.4887                   2.09   0.4402       0.696
+  0.30    0.39    0.5798                   1.50   0.6133       0.605
+  0.30    0.39    0.5798                   1.80   0.5111       0.806
+  0.30    0.39    0.5798                   2.09   0.4402       0.946
+  0.30    0.41    0.5532                   1.50   0.6133       0.547
+  0.30    0.41    0.5532                   1.80   0.5111       0.730
+  0.30    0.41    0.5532                   2.09   0.4402       0.856
+  0.32    0.39    0.6245                   1.50   0.6133       0.734
+  0.32    0.39    0.6245                   1.80   0.5111       0.979
+  0.32    0.39    0.6245                   2.09   0.4402       1.149
+  0.32    0.41    0.6025                   1.50   0.6133       0.664
+  0.32    0.41    0.6025                   1.80   0.5111       0.886
+  0.32    0.41    0.6025                   2.09   0.4402       1.039
+
+4. Rows on calibration flows and their twins for this law (an open channel is half a channel)
+  cases by flow (frozen inputs): {'annulus_axial': 6, 'channel': 5, 'closed flow': 1, 'compressible_channel': 4, 'compressible_pipe': 3, 'couette': 6, 'couette_poiseuille': 13, 'curved_channel': 5, 'open_channel': 6, 'pipe': 12, 'rotating_channel': 6, 'rotating_pipe': 5, 'rough_wall': 7, 'rough_wall_transitional': 6, 'sink_flow': 3}
+  on the calibration flows: {'channel': 5, 'pipe': 12}  same equations: {'open_channel': 6, 'annulus_axial': 1} ['annulus_axial row 28']
+
+5. Off-row points for the comparison with the published model, against all rows (inputs only)
+row guard, fit plan: before couette Re_c 7000: clear; nearest couette row 31, 30.0% off
+row guard, fit plan: before rotating_channel Re_b 15000, Ro 0.3: clear; nearest rotating_channel row 48, 52.5% off
+row guard, fit plan: before rotating_channel Re_b 15000, Ro 1: clear; nearest rotating_channel row 51, 50.0% off
+row guard, fit plan: before rotating_pipe N 0.5, Re_b 60000: clear; nearest rotating_pipe row 56, 54.9% off
+row guard, fit plan: before rotating_pipe N 1, Re_b 60000: clear; nearest rotating_pipe row 56, 54.9% off
+row guard, fit plan: before curved_channel R 8, Re_b 40000: clear; nearest curved_channel row 59, 54.0% off
+row guard, fit plan: before annulus R_b 12000, alpha 0.35: clear; nearest annulus_axial row 26, 135.8% off
