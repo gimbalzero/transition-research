@@ -39,5 +39,46 @@ The design's 20 to 30 machine-hours look low. Brethouwer's series A grid has 74 
 ## What would bring us nearer
 Not this. In the judge's words a refit needs "a judged derivation that names the assumption and fixes the range of use from equations", or "a new source". **The second is the shorter way:** measured or simulated shear, not ours, at S k/ε between 5 and 15. The design lists Isaza & Collins 2009 and Yu & Girimaji 2006, neither checked. A search for their numbers costs hours, not machine-days. It decides nothing by itself either: it would show which of the two fast papers stands alone.
 
+## Search for a new source
+### How a source would be admitted (written before the search; no values opened)
+A source counts if **all** hold, judged from its text, headers and figure captions only:
+1. **Flow:** homogeneous plane shear without rotation, constant shear, constant density. Not on T-ID's list and not the same runs under another name.
+2. **Quantities:** b_11, b_22, b_12 against S t, or in a steady state, *and* the dissipation or S k/ε at the same times. Stresses alone don't serve.
+3. **Conditions given:** S k/ε, Re_λ and k at a stated start; for a simulation box, grid and start field, for an experiment the Reynolds number and the length of the tunnel.
+4. **Its own validity statement:** where the authors say the box or the tunnel limits the flow. Data beyond that point are left out, by *their* limit.
+5. **Numbers openly held,** as a file or table, or figures that can be read within 0.01. Terms of use stated or a lawful open copy.
+6. **An error** from the source; if none, the reading error and the difference between its own runs.
+
+**Every source that passes is admitted, all its runs within point 4,** whatever they show. The list of admitted sources, their error sizes and T-ID's rerun rule are committed and judged before a value is opened. No source already on the list leaves because of what a new one shows, unless it fails these six points itself; *the same six are then asked of every present source, HOM25 included.* T-ID's outcome is known to all of us, so this rule, not our judgement, decides.
+
+### Result: one source worth having, and it needs a person to download it
+**[Isaza Betancourt, Cornell dissertation](https://hdl.handle.net/1813/13581),** "Influence of the shear parameter on large- and small-scale statistics in homogeneous turbulent shear flow": the thesis behind Isaza & Collins 2009. Simulation without rotation on 512³ points, several start shear numbers, viscous linear theory beside it. The library's page is public; the file (1.08 MB) sits behind a check for human visitors, which I did not try to get round. **Not read, so points 2 to 6 of the rule are open.** I found no terms of use on the page.
+
+| Source | Flow, conditions | Against the rule | Verdict |
+|---|---|---|---|
+| **Isaza thesis; Isaza & Collins 2009** (JFM 637) | transient, several shear numbers, 512³ | journal copy closed; thesis open but not fetched | **the one candidate** |
+| Yu & Girimaji 2006 (JFM 566) | shear varying in time as a sine; lattice Boltzmann | point 1: shear not constant. Constant-shear runs by the same group exist in another paper, not found open | fails |
+| Hajiyev et al. 2026 ([arXiv](https://arxiv.org/abs/2611.39090)) | general mean gradients; its printed comparison is strain without rotation | data "upon request"; no plain-shear table found | fails; asking is the owner's |
+| Vanderwel & Tavoularis 2011 | water tunnel, S\* about 13, Re about 150 | open manuscript listed at Southampton; my download returned a web page, not the paper | open, one steady state at best |
+| Isaza, Warhaft & Collins 2009; Shen & Warhaft 2000; Nedić & Tavoularis 2016 | wind tunnel, to high Re_λ | no open copy found | not usable now |
+| Chung & Matheou 2012 ([author's copy](https://cfd.engr.uconn.edu/wp-content/uploads/sites/2430/2022/07/Chung_M.2012.JFM_.pdf)) | stationary, two runs without stratification, periodic box | the authors warn that these runs are limited by few eddies and the box | point 4 leaves nothing |
+| Gualtieri et al. 2002 ([arXiv](https://arxiv.org/abs/nlin/0011040)); Sekimoto et al. 2016 | stationary, held by the box | the same; the second is held here and closed | not for T-ID |
+| Schumacher 2004 ([arXiv](https://arxiv.org/abs/nlin/0405001)) | nearly homogeneous, forced, slip walls | point 1 | fails |
+| Livescu & Madnia 2004 ([arXiv](https://arxiv.org/abs/physics/0404108)) | transient, mostly compressible, one incompressible run | stresses not among its figures, as far as the captions say | fails point 2 |
+| Briard et al. 2016 ([HAL](https://hal.sorbonne-universite.fr/hal-01429646/file/JOT_Shear.pdf)) | a two-point closure; its table collects others' values | second-hand, one value per source, no histories | a pointer only |
+
+**Could a source like the thesis tell T-ID's two sets apart? Yes, by b_11** (`validation/turbmom_v2_new_source_power.py` / `.log`, models only). Whole-list set less slow-run set, from isotropy at fixed S k/ε:
+
+| S k/ε | 1.5 | 3 | 5 | 10 | 15 | *T-ID's error, run / between papers* |
+|---|---|---|---|---|---|---|
+| b_11 at S t 8 | -0.01 | 0.02 | 0.05 | 0.07 | 0.08 | *0.010 / 0.026* |
+| b_12 at S t 8 | 0.02 | 0.01 | 0.01 | 0.01 | 0.02 | *- / 0.010* |
+
+So S k/ε of 5 and more is what counts, at two to three times the error between papers; slow sources can't do it. **That says it can discriminate, not that it would lift the misfit.** The two sets are fits to the same list, and the truth may be neither.
+
+**What it takes next:** a person opens the library page and downloads the file, or it is filed in the project's paper folder. Then the six points are checked from text and captions, HOM25 and every present source are put to the same six, and the judge rules on the list and the errors before a value is read. *My odds that the thesis passes the rule: 60%. That T-ID then passes, or fails with a cause that can be named: 15%.*
+
+*Exposure, by accident:* two search summaries printed a few numbers from Isaza & Collins: two shear numbers with values that look like b_12, and two or three without a label. I did not look further. They are to be listed with the source.
+
 ## Seen
 The design, both rulings, T-ID's output and audit with its leave-out numbers, Tests 1 and 2, all as listed on my earlier pages: rapid and slow parts of HOM25 and of Brethouwer at R = 0; of his rotating runs k, errors per rate, ratios of the slow part. Not opened: stationary-shear data, pilot records, scores, sealed files.
