@@ -6,7 +6,8 @@ quantity, profile or friction is printed.
 
     python tools/b1d_rsm_replay_why.py --checkout DIR --record FILE --save DIR --list FILE
 
-Same checkout, permission file and saved solves as the replay (tools/b1d_rsm_replay.py); wall flows only.
+Same checkout, permission file and saved solves as the replay (tools/b1d_rsm_replay.py). Wall flows; with the runner
+of the sink and supersonic parts, look_layers.
 """
 from __future__ import annotations
 
@@ -133,6 +134,62 @@ def continued(sol, q, outputs):
     return out if positive else dict(out, note="the continued state has a non-positive node")
 
 
+def look_layers(prob, q, method, tol, mine):
+    """the same reading for the sink and supersonic solvers (no symmetry-zero component)."""
+    r = prob.residual(q)
+    size = (abs(prob.jacobian(q, r, prob.scale(q))) @ np.abs(q).ravel()).reshape(q.shape)
+    top = size.max(axis=0)
+    used = (size > 1e-12 * top) & (top > 0)
+    with np.errstate(all="ignore"):
+        rel = np.where(used, np.abs(r) / size, 0.0)
+    if rel.max() <= LINE:
+        return
+    names = ("u", "R11", "R22", "R33", "R12", "s", "theta")
+    entry = dict(method=method, tol=tol, start=context["start"], cells=prob.n, equations={})
+    for j in np.unique(np.nonzero(rel > LINE)[1]):
+        bad = np.nonzero(rel[:, j] > LINE)[0]
+        i = bad[np.argmax(rel[bad, j])]
+        entry["equations"][names[j]] = dict(
+            nodes_above=int(bad.size), worst_node=int(i), residual=float("%.1e" % rel[i, j]),
+            term_over_column=float("%.1e" % (size[i, j] / top[j])),
+            R_over_column=float("%.1e" % (np.abs(r[bad, j]).max() / top[j])))
+
+    def full(x, g):
+        """one full, unlimited Newton step with central differences: (new field, new globals)."""
+        _, x1, g1 = mine.correction(SimpleNamespace(prob=prob, q=x, g=g))
+        return x1, g1
+
+    keep = prob.g.copy()
+    x1, g1 = full(q, keep)
+    dq = x1 - q
+    with np.errstate(all="ignore"):
+        move = np.where(dq == 0, 0.0, np.abs(dq) / np.abs(q))
+    entry["newton_dq_over_q"] = {names[j]: [float("%.1e" % move[:, j].max()), int(np.argmax(move[:, j]))]
+                                 for j in range(q.shape[1]) if move[:, j].max() > 0}
+    worst_r = max(e["R_over_column"] for e in entry["equations"].values())
+    entry["artefact_by_the_fixed_reading"] = bool(worst_r <= 1e-9 and move.max() <= 1e-6)
+    before, x, g, reached = mine.outputs(prob, q), q.copy(), keep.copy(), False
+    for _ in range(40):
+        x1, g1 = full(x, g)
+        if x1 is None or not np.all(np.isfinite(x1)):
+            break
+        step = np.max(np.abs(x1 - x) / (np.abs(x1) + 100 * prob.scale(x1)))
+        x, g = x1, g1
+        if step < 1e-10:
+            reached = True
+            break
+    if reached:
+        prob.g = g
+        after = mine.outputs(prob, x)
+        entry["quantity_change_percent"] = {k: float("%.1e" % (100 * (after[k] / before[k] - 1))) for k in before}
+        if not np.all(x[:, [1, 2, 3, 5]] > 0):
+            entry["quantity_change_percent"]["note"] = "the continued state has a non-positive node"
+    else:
+        entry["quantity_change_percent"] = "1e-10 not reached"
+    prob.g = keep
+    found.append(entry)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     for name in ("checkout", "record", "save", "list"):
@@ -158,25 +215,31 @@ def main(argv=None):
     case, group = T.cases(rows)[index]
     R.require_permission(SimpleNamespace(out=str(Path(args.save).resolve())), [T.MODEL], [r["row_id"] for r in group],
                          rows)
-    m = R.load(checkout, "b1d_ssglrr")
-    mine = R.load(checkout, "b1d_ssglrr_rows")
+    layers = name == "b1d_rsm_layers"
+    m = R.load(checkout, "b1d_ssglrr_layers" if layers else "b1d_ssglrr")
+    mine = R.load(checkout, "b1d_ssglrr_layer_rows" if layers else "b1d_ssglrr_rows")
     real_start = mine.start_run
 
-    def start_run(flow, case_dict, factor, *a, **kw):
+    def start_run(*a, **kw):
+        flow, factor = (a[0]["flow"], a[1]) if layers else (a[0], a[2])
         context.update(start=1 if factor == 1 else 2, flow=flow)
-        return real_start(flow, case_dict, factor, *a, **kw)
+        return real_start(*a, **kw)
 
     mine.start_run = start_run
     for method in ("solve", "march"):
-        real = getattr(m.Solver, method)
+        cls = m.Problem if layers else m.Solver
+        real = getattr(cls, method)
 
         def wrapped(self, q=None, *a, _real=real, _method=method, **kw):
             out, info = _real(self, q, *a, **kw)
             if info["converged"]:
-                look(self, out, _method, kw.get("tol", 1e-9), mine.outputs)
+                if layers:
+                    look_layers(self, out, _method, kw.get("tol", 1e-9), mine)
+                else:
+                    look(self, out, _method, kw.get("tol", 1e-9), mine.outputs)
             return out, info
 
-        setattr(m.Solver, method, wrapped)
+        setattr(cls, method, wrapped)
     with contextlib.redirect_stdout(io.StringIO()):
         T.solve_case(case, group, log=None)
     pairs = sorted({n for row in record["rows"].values() for st in row["solves"]["main"]["starts"]
