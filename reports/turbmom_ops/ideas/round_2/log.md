@@ -28,3 +28,6 @@ Noemi, the deductible, first version (10b58c0): 9 committed forms (13 with varia
 **A question all cards now get** (Viktor's): what does a control without the idea score?
 
 **Thin cylinder.** The judged wording (Clara, cleared by the coordinator) is in the growers' packet from the second round on. An earlier, stronger wording reached Maya only, in a message from Clara; no brief, packet, seed or card carries it. The examiner may report it beside the lines, never as the sole ground against a form.
+
+Mateo, lent from above, first version (826ea2c): 22 forms; about 700 solves, about 70 kernel evaluations. *Slip:* the row guard stopped 7 of his solves after they had run (search points of a fit, a channel at 150 and at 161, a Couette case at 260); none used, nothing compared. The starter asks the guard before the solve with an estimated bulk velocity, which should catch most of these.
+All six first cards are in.
