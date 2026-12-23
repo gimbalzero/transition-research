@@ -161,3 +161,7 @@ counts by run and category:
   walls: SPEC status applies (possibly a coarse-grid state): 4
   walls: stands: 43
 rows for the judge: none
+run1 032 rotating_pipe.lambda.Re0_3020.16.N2.case34 | a no | b yes | pair to 3200 no | part fails reading no | failing solve in the pair: no | on the finest grid no | R above 1e-9 no | replayed no | SPEC status applies (possibly a coarse-grid state)
+counts by run and category:
+  run1: SPEC status applies (possibly a coarse-grid state): 1
+rows for the judge: none

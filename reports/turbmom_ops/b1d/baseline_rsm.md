@@ -636,6 +636,11 @@ rotating pipe one, sink four) all have (a) and (b) yes and no failure on the fin
 **stand** with their SPEC status; the failures stay listed. One record row has an accepted pair ending at 3200 or finer,
 which no finer grid tests. Run 1 part 032 goes through the same check when it is written.
 
+**Part 032** (`rotating_pipe.lambda.Re0_3020.16.N2.case34`, attempt 2, 4.32 h) is written and run 1 sealed (39 of 39,
+`rsm_run1/`). The frozen check: (a) no, (b) yes, so **SPEC status applies (possibly a coarse-grid state)**. Its replay is
+a long one and starts after the opening. All parts of two hours or less are replayed; the six long ones (run 1 027, 028,
+032, 033; per-wall 016, 017) are pending.
+
 ## 11. Further disclosure
 
 While reading Yin's section 4.3 for the value at Re_b 31600 without rotation, a sentence was on screen that gives the
