@@ -13,6 +13,8 @@ Read: the [option page](version2_options.md), its [gate](../judge/v2_options_gat
 4. **Not done:** no scrambling term sized on the contraction it failed; no choice of SSG's constants because of screen D; no version from B1 alone, whose rough walls join version 2.
 5. **Stops if** F-ω finds no lawful repair, or no single set fits plain shear and the rotation rates together (D's screen-grade check 3 suggests that it may not). Then the class-limit report is written.
 
+**Counting, to be judged at the gate:** for a law without a surface term an open channel is half a plain channel. So open-channel rows near a plain channel used in the fit are calibration rows, and are never counted as passed "outside the list".
+
 Version 2 so defined still has no form for the six transitional rough rows and none derived for rolls, so **it can't be a full pass.**
 
 ---
