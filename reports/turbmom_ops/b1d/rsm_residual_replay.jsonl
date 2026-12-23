@@ -59,3 +59,4 @@
 {"commit": "7989db2b", "converged_solves": 15, "identical": "yes", "label": "residual replay", "largest_node_residual": 1e-12, "nonpositive_nodes": 0, "part": 10, "runner": "b1d_rsm_other"}
 {"commit": "52dfa9cf", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 3.6e-15, "nonpositive_nodes": 0, "part": 24, "runner": "b1d_rsm_rows"}
 {"commit": "84acbddc", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 1.2e-12, "nonpositive_nodes": 0, "part": 6, "runner": "b1d_rsm_layers"}
+{"commit": "52dfa9cf", "converged_solves": 16, "identical": "yes", "label": "residual replay", "largest_node_residual": 2.2e-12, "nonpositive_nodes": 0, "part": 16, "runner": "b1d_rsm_rows"}
