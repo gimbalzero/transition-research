@@ -276,6 +276,9 @@ the momentum balance (1.5e-7 against 1e-9; its scale leaves out the face fluxes)
 
 ### 9c. k-omega, all four flows with an accepted solve: **measure (1) fails** (`..._residual_detail.py` and its log)
 
+The counts and maxima of (1) to (3) on the four flows are also in `validation/turbmom_b1d_solver_free_residual_kw.log`
+(the round wake is left out: it has no accepted solve to evaluate).
+
 (2) is at most 2.9e-6 and (3) at most 2.1e-6 on every accepted solve: those two pass. (1), limit 1e-4, fails as follows
 (both starts run; momentum equation in every case). "Edge" is the distance at which the velocity is within 1 % of its
 free value; "terms" is the size of the momentum terms at the worst node over their largest value in the layer.
