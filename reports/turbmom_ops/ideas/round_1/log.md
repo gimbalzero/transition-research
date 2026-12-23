@@ -49,3 +49,5 @@ Cards that go to examiners carry no names.
 *Forced plane channel, Russo & Luchini 2016 (J. Fluid Mech. 790, 104),* for the round-trip test only. Order: a colleague who grows nothing (Petra) says whether an open copy exists and what it tabulates, no values; the card is finished and committed; the line
 examiner writes the line; only then the examiner reads the numbers. It may kill or keep the core; it sets no constant and chooses no form. Counted as a screen.
 **SEEN before the line:** Carla read, in Luchini's letter (arXiv 1811.11877), the statement on the *direction* of the flow-rate change in that simulation, and put it on her first card. The card's readers have seen that much too, Maya and the coordinator included.
+**Petra's answer:** no open copy of the paper. Open: a preprint by the same authors with only the flow-rate history (Re_τ 100, force amplitudes 0.00125 and 0.0025), and the letter, which gives the authors' conclusion but no table. So the numbers can't be had from an open source;
+the paper goes on the wanted list. The test would need an own forced-channel simulation. Petra saw results and passed none on.
