@@ -1,0 +1,6 @@
+second code on the folds (Rg 900, G=1)
+  beta -6.0: tau2 0.003: 13.556, tau2 0.0065: 13.574, tau2 0.02: 13.397, tau2 0.042: 13.073, tau2 0.08: 13.655
+  beta -12.0: tau2 0.001: 8.579, tau2 0.0024: 8.588, tau2 0.02: 7.647, tau2 0.056: 6.606, tau2 0.1: 7.138
+second code, both walls 1e-6*(a,b), beta 2: [9.638, 9.169, 5.856]
+second code, beta -6 across tau2=0: [10.022, 13.518, 10.022, 7.955]
+field solver beta -6 tau2 .05 fine grids: ['+3.8e-04', '+2.3e-04']

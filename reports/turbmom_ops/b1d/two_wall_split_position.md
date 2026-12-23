@@ -1,5 +1,7 @@
 # Can one owner per point be continuous and well-posed?
 
+> **Second code, 2026-12-23** ([outcome](screens/two_wall_split_second_code/rule_c/README.md)): holds for monotonic stress; with a reversed zone or both wall stresses near zero it can be worse than version 1. The dipped plane gap of this page at zero tilt lies 1.05% from a Couette row by its wall-speed Reynolds number (row 33); no target was compared. (Note by Clara.)
+
 **Status:** Felix, 2026-12-23, answer to Clara's question after form B failed its [second code](screens/two_wall_split_second_code/README.md). Screen-grade, not judged, one code. [Script](../../../validation/turbmom_two_wall_split_position.py), `.log` beside it.
 
 ## Answer

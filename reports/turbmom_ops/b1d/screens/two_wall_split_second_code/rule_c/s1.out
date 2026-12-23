@@ -1,0 +1,19 @@
+1a Couette round-off, code A
+  worst |C/V1-1| 2.6e-13, |split-.5| 0.0e+00
+1b Couette field solver
+  Rg 900 DU 30.0 n 800: tau C/V1-1 +0.0e+00 split 0.500000000000 res 7e-11
+  Rg 900 DU 30.0 n 1600: tau C/V1-1 +0.0e+00 split 0.500000000000 res 7e-11
+  Rg 900 DU 40.6 n 800: tau C/V1-1 +0.0e+00 split 0.500000000000 res 6e-11
+  Rg 900 DU 40.6 n 1600: tau C/V1-1 +0.0e+00 split 0.500000000000 res 6e-11
+  Rg 7000 DU 50.0 n 800: tau C/V1-1 +0.0e+00 split 0.500000000000 res 1e-10
+  Rg 7000 DU 50.0 n 1600: tau C/V1-1 +0.0e+00 split 0.500000000000 res 1e-10
+1c body force, nearly equal walls (d=+-1e-9, 0)
+  beta 2.0 t 0.5: DU 29.852714 29.852714 29.852714; V1 29.852714; midU-mean +1.3e-08 -1.3e-08
+  beta -4.0 t 0.5: DU 19.569557 19.569557 19.569557; V1 19.569557; midU-mean +1.8e-08 -1.8e-08
+  beta 0.5 t 1.0: DU 41.058506 41.058506 41.058506; V1 41.058506; midU-mean +1.0e-08 -1.0e-08
+  beta -0.4 t 1.0: DU 40.715450 40.715450 40.715450; V1 40.715450; midU-mean +1.2e-08 -1.2e-08
+1d moving-wall annulus, gradient against motion, through equal stresses
+  alpha 0.1 Rg 900: C 30.06099 30.06099 30.06099 | V1 30.06099 30.06099; downward steps (min rel) C (0, 2.5778729755069477e-08) V1 (0, 2.7683935127528666e-08)
+  alpha 0.1 Rg 7000: C 38.05209 38.05209 38.05209 | V1 38.05209 38.05209; downward steps (min rel) C (0, 2.5464303407667574e-08) V1 (0, 2.69826508036503e-08)
+  alpha 0.5 Rg 900: C 50.86575 50.86575 50.86575 | V1 50.86575 50.86575; downward steps (min rel) C (0, 2.769158591102854e-08) V1 (0, 2.793210367646826e-08)
+  alpha 0.5 Rg 7000: C 63.38202 63.38202 63.38202 | V1 63.38202 63.38202; downward steps (min rel) C (0, 2.716036868888175e-08) V1 (0, 2.7354194124299954e-08)

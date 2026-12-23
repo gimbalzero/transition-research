@@ -1,0 +1,14 @@
+Rg 900: same-sign walls, G=1, scan tau2 from 1e-6 to 30: folds and reversed zone
+  beta -1.5: C: down 0, DU 20.42->279.15; V1: down 0, DU 19.31->279.15;
+  beta -3.0: C: down 0, DU 16.67->279.21; V1: down 0, DU 14.21->279.21;
+  beta -6.0: C: down 13 (tau2 0.0065..0.042, fall -0.50), DU 13.52->279.35; V1: down 0, DU 7.96->279.35;
+  beta -12.0: C: down 22 (tau2 0.0024..0.056, fall -1.98), DU 8.56->279.64; V1: down 0, DU -0.04->279.64;
+  beta +1.5: C: down 0, DU 22.33->279.32; V1: down 0, DU 26.00->279.33;
+  beta +6.0: C: down 0, DU 24.36->280.05; V1: down 0, DU 31.26->280.06;
+Rg 30000: same-sign walls, G=1, scan tau2 from 1e-6 to 30: folds and reversed zone
+  beta -1.5: C: down 0, DU 29.03->378.25; V1: down 0, DU 28.17->378.25;
+  beta -3.0: C: down 0, DU 25.28->378.32; V1: down 0, DU 23.05->378.32;
+  beta -6.0: C: down 21 (tau2 0.00027..0.0056, fall -0.34), DU 21.99->378.46; V1: down 0, DU 16.70->378.46;
+  beta -12.0: C: down 32 (tau2 8.7e-05..0.0087, fall -0.95), DU 17.13->378.75; V1: down 0, DU 8.89->378.75;
+  beta +1.5: C: down 0, DU 31.09->378.43; V1: down 0, DU 34.52->378.43;
+  beta +6.0: C: down 0, DU 33.10->379.16; V1: down 0, DU 39.69->379.16;

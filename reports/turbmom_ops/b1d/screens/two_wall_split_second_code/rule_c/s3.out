@@ -1,0 +1,25 @@
+Rg 900: fixed mean gradient G=1 and body force, tau = t1 - y + beta y(1-y); wall stress through zero (offsets +-1e-9)
+  beta -1.2 tau2=0: C split 0.833->1.000 DU 21.821->21.960 (+0.6%), down 0 worst +0.00; V1 split 0.833->0.500 DU 21.821->20.805 (-4.7%), down 1 worst -1.02;
+  beta -1.5 tau2=0: C split 0.667->1.000 DU 20.049->20.420 (+1.9%), down 0 worst +0.00; V1 split 0.667->0.500 DU 20.049->19.309 (-3.7%), down 1 worst -0.74;
+  beta -3.0 tau2=0: C split 0.333->1.000 DU 15.228->16.673 (+9.5%), down 0 worst +0.00; V1 split 0.333->0.500 DU 15.228->14.206 (-6.7%), down 1 worst -1.02;
+  beta -6.0 tau2=0: C split 0.167->1.000 DU 10.022->13.518 (+34.9%), down 2 worst -0.39; V1 split 0.167->0.500 DU 10.022->7.955 (-20.6%), down 1 worst -2.07;
+  beta 1.5 tau1=0: C split 0.000->0.333 DU -20.420->-20.049 (+1.8%), down 0 worst +0.00; V1 split 0.500->0.333 DU -19.309->-20.049 (-3.8%), down 1 worst -0.74;
+  beta 3.0 tau1=0: C split 0.000->0.667 DU -16.673->-15.228 (+8.7%), down 0 worst +0.00; V1 split 0.500->0.667 DU -14.206->-15.228 (-7.2%), down 1 worst -1.02;
+Rg 30000: fixed mean gradient G=1 and body force, tau = t1 - y + beta y(1-y); wall stress through zero (offsets +-1e-9)
+  beta -1.2 tau2=0: C split 0.833->1.000 DU 30.667->30.504 (-0.5%), down 1 worst -0.16; V1 split 0.833->0.500 DU 30.667->29.352 (-4.3%), down 1 worst -1.31;
+  beta -1.5 tau2=0: C split 0.667->1.000 DU 29.075->29.027 (-0.2%), down 1 worst -0.05; V1 split 0.667->0.500 DU 29.075->28.172 (-3.1%), down 1 worst -0.90;
+  beta -3.0 tau2=0: C split 0.333->1.000 DU 24.188->25.277 (+4.5%), down 0 worst +0.00; V1 split 0.333->0.500 DU 24.188->23.051 (-4.7%), down 1 worst -1.14;
+  beta -6.0 tau2=0: C split 0.167->1.000 DU 18.871->21.985 (+16.5%), down 2 worst -0.13; V1 split 0.167->0.500 DU 18.871->16.704 (-11.5%), down 1 worst -2.17;
+  beta 1.5 tau1=0: C split 0.000->0.333 DU -29.027->-29.075 (-0.2%), down 1 worst -0.05; V1 split 0.500->0.333 DU -28.172->-29.075 (-3.2%), down 1 worst -0.90;
+  beta 3.0 tau1=0: C split 0.000->0.667 DU -25.277->-24.188 (+4.3%), down 0 worst +0.00; V1 split 0.500->0.667 DU -23.051->-24.188 (-4.9%), down 1 worst -1.14;
+both wall stresses 1e-6*(a,b) with body force beta y(1-y), Rg 900
+  beta +2.0 (1,1): C split 0.500 DU 9.638; V1 split 0.500 DU 9.638
+  beta +2.0 (1,3): C split 0.250 DU 9.170; V1 split 0.500 DU 9.638
+  beta +2.0 (1,1000): C split 0.001 DU 5.856; V1 split 0.500 DU 9.672
+  beta +2.0 (1000,1): C split 0.999 DU 5.856; V1 split 0.500 DU 9.672
+  beta +2.0 (1,-1): C split 1.000 DU 5.822; V1 split 1.000 DU 5.822
+  beta -2.0 (1,1): C split 0.500 DU -9.638; V1 split 0.500 DU -9.638
+  beta -2.0 (1,3): C split 0.250 DU -9.169; V1 split 0.500 DU -9.638
+  beta -2.0 (1,1000): C split 0.001 DU -5.790; V1 split 0.500 DU -9.604
+  beta -2.0 (1000,1): C split 0.999 DU -5.790; V1 split 0.500 DU -9.604
+  beta -2.0 (1,-1): C split 0.000 DU -5.822; V1 split 0.000 DU -5.822

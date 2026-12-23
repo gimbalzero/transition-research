@@ -1,0 +1,2 @@
+  curved 3 Rg 2000 tau_o=0: jump(+-1e-9) C +1.1e-09 V1 +2.3e-02; C folds 0 of 90 steps
+  curved 3 Rg 2000 tau_i=0: jump(+-1e-9) C +1.3e-09 V1 +1.5e-01; C folds 0 of 90 steps
