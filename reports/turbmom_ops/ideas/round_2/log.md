@@ -31,3 +31,6 @@ Noemi, the deductible, first version (10b58c0): 9 committed forms (13 with varia
 
 Mateo, lent from above, first version (826ea2c): 22 forms; about 700 solves, about 70 kernel evaluations. *Slip:* the row guard stopped 7 of his solves after they had run (search points of a fit, a channel at 150 and at 161, a Couette case at 260); none used, nothing compared. The starter asks the guard before the solve with an estimated bulk velocity, which should catch most of these.
 All six first cards are in.
+
+**Second versions.** Leila, passengers and residents (5ba2730): five forms more (F10 to F14, the last a control), F8 now put forward; about 200 formula-times-condition comparisons with data over both rounds, not logged exactly. The card takes back two statements of the first version (the pipe's wall key; the shared sign with p+ damping rules)
+and says the core as counted gives the pipe twice the channel's load. Open question to the librarian: the coefficient of the slope-keyed damping length.
