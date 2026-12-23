@@ -7,7 +7,7 @@
 >
 > **Corrections, 2026-12-23**
 > 1. *"Only one paper holds the approach" is false.* HOM24 starts from isotropy at S t = 0; HOM25 and Brethouwer's R = 0 runs do too, and HOM20 holds a short approach. I missed them.
-> 2. *"The list hardly sets" the constants, "nothing on the list is known to fix it":* true for steady states only. On made-up data the approach and the fast runs remove most of the weak direction (v2_tid.md, section 5).
+> 2. *"The list hardly sets" the constants, "nothing on the list is known to fix it":* true for steady states only. On made-up data the approach and the fast runs remove most of the weak direction with the errors chosen in v2_tid.md (section 5).
 > 3. *A frame was missed:* stress equations on the published ω equation, as in SSG/LRR-ω, for which we have a verified solver. "A has no wall frame now" holds for elliptic blending as built in P2 only.
 > 4. *"Rotation is the blocker"* is my reading. The map calls supply across the layer the largest ingredient that has a form. A version must repair one broken assumption, not cover rotation.
 > 5. *Options missed:* a declared rotating calibration flow (now SPEC section 9, second exception) and a published cubic model as a named yardstick.

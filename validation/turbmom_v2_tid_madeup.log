@@ -1,23 +1,21 @@
-Published values: g1 3.60/3.40 g1s 0.00/1.80 g3s 0.00/1.30 g4 1.94/1.25 g5 1.16/0.40 (LRR/SSG)
-T-ID on made-up data, 6 each. Errors as stated on the page times f
-true law          f     chi2/dof     median width g1  g1s  g3s  g4   g5     true value inside   OPEN FIXED MISFIT
-SSG without g2   2.00  0.91 to 1.14        2.46 2.21 1.57 1.68 0.73      0.90                6    0     0
-SSG without g2   1.00  0.91 to 1.14        1.21 1.09 0.81 0.83 0.43      0.90                6    0     0
-SSG without g2   0.30  0.92 to 1.14        0.36 0.32 0.24 0.25 0.13      0.90                0    6     0
-LRR              2.00  0.93 to 1.16        2.21 1.09 0.77 1.09 0.49      0.97                6    0     0
-LRR              1.00  0.93 to 1.17        1.08 0.51 0.32 0.52 0.21      0.97                0    6     0
-LRR              0.30  0.93 to 1.17        0.33 0.15 0.09 0.15 0.06      0.97                0    6     0
-between          2.00  0.91 to 1.15        1.90 1.66 1.29 1.21 0.70      0.97                6    0     0
-between          1.00  0.91 to 1.15        0.96 0.83 0.66 0.60 0.35      0.97                0    6     0
-between          0.30  0.91 to 1.15        0.29 0.25 0.19 0.18 0.10      0.97                0    6     0
-SSG with g2 4.2  1.00  0.90 to 1.13        1.18 1.03 0.78 0.81 0.43      0.83                6    0     0
-SSG with g2 4.2  0.30  0.92 to 1.18        0.36 0.31 0.24 0.24 0.13      0.33                0    6     0
-LRR, fast SSG    1.00  1.02 to 1.21        1.44 1.02 0.88 0.81 0.44      0.33                6    0     0
-SSG, fast LRR    1.00  1.05 to 1.40        1.12 1.11 0.76 0.69 0.38      0.20                2    3     1
-true value inside its 95% interval, laws of the class: 0.94. Largest spread between four starts 2.0e-06
-gaps used by the rule: g1s 1.80 g3s 1.30 g4 0.69 g5 0.76
-T-ROT on made-up data: how often 'no single set fits'
-   one law everywhere, SSG                0/6   
-   one law everywhere, LRR                0/6   
-   SSG in plain, LRR in rotating shear    6/6   overall chi2/dof 1.35
-   LRR in plain, SSG in rotating shear    6/6   plain shear worse by 61.0
+T-ID on made-up data, the complete rule (gate, changes 1 to 4), 6 sets each. f: size of the errors; 'trend' = [ 0.1  -0.06 -0.01], otherwise about 0.02
+true law                     f   chi2/dof     slow penalty   largest move   trend fitted (median)   inside   FIXED  OPEN,not counted  OPEN,COUNTED  MISFIT  UNDECIDED
+SSG, linear part            2.0  0.91 to 1.14   0.7 to  2.4   0.45   +0.017 +0.001 +0.014   0.90     0      0      6      0      0   open: g1s g3s g4 g5
+SSG, linear part            1.0  0.91 to 1.14   0.8 to  2.3   0.05   +0.009 +0.001 +0.007   0.90     0      2      0      0      4   open: g4   with 1/Re^2: FIXED
+SSG, linear part            0.3  0.92 to 1.14   0.7 to  2.2   0.00   +0.003 +0.000 +0.002   0.90     6      0      0      0      0   open: -
+LRR                         2.0  0.93 to 1.16   0.6 to  2.1   0.25   +0.007 +0.010 +0.019   0.97     0      5      1      0      0   open: g1s g4
+LRR                         1.0  0.93 to 1.17   0.7 to  1.7   0.00   +0.003 +0.005 +0.009   0.97     6      0      0      0      0   open: -
+LRR                         0.3  0.93 to 1.17   0.7 to  2.1   0.00   +0.001 +0.002 +0.003   0.97     6      0      0      0      0   open: -
+between                     2.0  0.91 to 1.15   0.5 to  1.8   0.32   +0.008 +0.002 +0.013   0.97     0      2      3      0      1   open: g1s g3s g4 g5   with 1/Re^2: OPEN, NOT COUNTED
+between                     1.0  0.91 to 1.15   0.5 to  1.8   0.00   +0.006 +0.001 +0.006   0.97     6      0      0      0      0   open: -
+between                     0.3  0.91 to 1.15   0.5 to  2.0   0.00   +0.002 +0.000 +0.002   0.97     6      0      0      0      0   open: -
+SSG, linear part, told x 2  1.0  0.23 to 0.28   0.2 to  0.6   0.05   +0.009 +0.001 +0.007   1.00     0      3      0      0      3   open: g4   with 1/Re^2: FIXED
+LRR, told x 2               1.0  0.23 to 0.29   0.2 to  0.4   0.00   +0.003 +0.005 +0.009   1.00     6      0      0      0      0   open: -
+between, told x 2           1.0  0.23 to 0.29   0.1 to  0.4   0.00   +0.006 +0.001 +0.006   1.00     6      0      0      0      0   open: -
+SSG, linear part, trend     1.0  0.91 to 1.14   0.8 to  2.3   0.05   +0.105 -0.059 -0.012   0.90     0      2      0      0      4   open: g4   with 1/Re^2: FIXED
+LRR, trend                  1.0  0.93 to 1.17   0.7 to  1.7   0.00   +0.095 -0.059 -0.012   0.97     6      0      0      0      0   open: -
+between, trend              1.0  0.91 to 1.15   0.5 to  1.8   0.00   +0.101 -0.058 -0.014   0.97     6      0      0      0      0   open: -
+SSG with g2 4.2             1.0  0.90 to 1.13   0.5 to  2.3   0.06   +0.009 -0.002 +0.007   0.83     0      2      0      0      4   open: g4   with 1/Re^2: FIXED
+LRR, fast SSG               1.0  1.02 to 1.21   5.0 to 22.2   0.05   -0.005 +0.009 +0.004   0.33     0      0      0      4      2   open: g4   with 1/Re^2: FIXED, MISFIT
+SSG, fast LRR               1.0  1.05 to 1.40   6.6 to 17.0   0.06   +0.017 -0.006 +0.008   0.20     0      0      0      5      1   open: g4   with 1/Re^2: FIXED
+'largest move': along the interval of an open constant, the larger of the two measures; 0.15 counts. 'inside': true constants within their 95% interval

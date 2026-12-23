@@ -24,6 +24,7 @@ STARTS = (SSG, LRR, np.array([2.0, 1.0, .5, 1.6, .8]), np.array([1.0, 3.0, 2.0, 
 SP, SR, NOISE = np.array([.026, .025, .010]), .010, .010   # paper, run, station
 DT, HALF, WANDER, TAU = .2, 3.0, .5, 4.0        # WANDER: share of the paper variance that drifts within a run, over TAU shear times
 DCHI, ADEQUATE = 3.84, 1.3
+SLOW, PENALTY, COUNT = 10., 7.81, .15             # gate, changes 1 and 3
 
 
 def rate(b, x, g, R):
@@ -68,7 +69,7 @@ def equilibrium(g, pe):
 class Problem:
     """sources: dicts name, group (sharing the paper effect), t, b [n, 3], Re [n], R, noise; x [n] for histories, or pe for a steady state."""
 
-    def __init__(self, sources, dt=DT, extra=False, wander=WANDER):
+    def __init__(self, sources, dt=DT, extra=False, wander=WANDER, trend=1):
         self.src, self.dt, self.extra = sources, dt, extra
         self.hist = [s for s in sources if "x" in s]
         self.st = [s for s in sources if "pe" in s]
@@ -87,7 +88,7 @@ class Problem:
             y.append(b.T.ravel())
             for c in range(3):
                 own += [(s["name"], s["group"], c)] * len(t)
-                z += [[(32 / r) * a * (c == j) for j in range(3)] for r, a in zip(Re, h)]
+                z += [[(32 / r)**trend * a * (c == j) for j in range(3)] for r, a in zip(Re, h)]
                 grp += list(h)
                 blocks.append(np.diag(np.full(len(t), s["noise"]**2)) + np.outer(h, h) * (SR**2 + wander * SP[c]**2 * np.exp(-abs(t[:, None] - t) / TAU)))
         h = np.array(grp)
@@ -96,7 +97,8 @@ class Problem:
         C = block_diag(*blocks) + (g[:, None] == g[None]) * np.outer(h * sp, h * sp) * (1 - wander)
         self.L = np.linalg.cholesky(C)
         self.y, self.own = np.concatenate(y), own
-        self.Q = np.linalg.qr(solve_triangular(self.L, np.array(z), lower=True))[0]
+        self.Z, self.args = np.array(z), dict(dt=dt, extra=extra, wander=wander, trend=trend)
+        self.Q, self.U = np.linalg.qr(solve_triangular(self.L, self.Z, lower=True))
         self.dof = len(self.y) - 3 - 5 - extra
 
     def model(self, P):
@@ -131,6 +133,18 @@ class Problem:
     def white(self, P):
         r = solve_triangular(self.L, (self.model(P) - self.y).T, lower=True)
         return (r - self.Q @ (self.Q.T @ r)).T
+
+    def trend(self, p):
+        """Fitted Reynolds-number trend of b11, b22, b12, per unit of (32/Re_lambda)^power."""
+        r = solve_triangular(self.L, self.y - self.model(p)[0], lower=True)
+        return solve_triangular(self.U, self.Q.T @ r)
+
+    def misfit(self, p):
+        return float((self.white(p)[0]**2).sum())
+
+    def slow(self):
+        """The runs whose S k/eps never exceeds 10, with the steady states (gate, change 1)."""
+        return Problem([s for s in self.src if "x" not in s or 1 / s["x"].min() <= SLOW], **self.args)
 
     def fit(self, start, fixed=None):
         """Least squares inside the bounds; fixed = (index, value)."""
@@ -203,12 +217,27 @@ def hash_(o):
     return sum(ord(c) * 131**i for i, c in enumerate(str(o))) % (2**61 - 1)
 
 
-def verdict(chi, iv):
-    """The rule of the page. Returns the outcome and the constants named."""
-    if chi > ADEQUATE:
-        return "MISFIT", []
-    named = [NAMES[i] for i in (1, 2, 3, 4) if iv[i, 1] - iv[i, 0] >= GAP[i]]
-    return ("OPEN" if named else "FIXED"), named
+def outcome(pb):
+    """The rule of the page with the gate's changes 1 to 3, for one form of the trend. Returns a dict."""
+    c0, p0, iv = pb.intervals()
+    s = pb.slow()
+    chi, pen = c0 / pb.dof, s.misfit(p0) - s.best()[0]
+    f = min(1., np.sqrt(chi))
+    move = f * along(pb)[:, [0, 4]]                    # lower end, b12(-1/2)/b12(0), both at P/eps 1.56
+    named = [i for i in (1, 2, 3, 4) if f * (iv[i, 1] - iv[i, 0]) >= GAP[i]]
+    counts = [i for i in named if move[i].max() >= COUNT]
+    if chi > ADEQUATE or pen > PENALTY:
+        word = "MISFIT"
+    else:
+        word = "FIXED" if not named else "OPEN, COUNTED" if counts else "OPEN, NOT COUNTED"
+    return dict(word=word, chi=chi, penalty=pen, factor=f, p=p0, iv=iv, cost=c0, move=move, named=[NAMES[i] for i in named],
+                counts=[NAMES[i] for i in counts], trend=pb.trend(p0))
+
+
+def stage_one(src, **k):
+    """Both forms of the Reynolds-number trend (gate, change 4)."""
+    a, b = (outcome(Problem(src, trend=n, **k)) for n in (1, 2))
+    return (a["word"] if a["word"] == b["word"] else "UNDECIDED"), a, b
 
 
 def derived(p, pe=1.56):
@@ -361,19 +390,40 @@ def beside(p):
     return out
 
 
-def report(name, pb):
-    c0, p0, iv = pb.intervals()
-    v = verdict(c0 / pb.dof, iv)
-    print(f"{name}: chi2/dof {c0/pb.dof:.2f} ({len(pb.y)} numbers), four starts within {pb.costs[-1]-pb.costs[0]:.2g}: {v[0]} {' '.join(v[1])}")
+def show(name, pb, o=None):
+    o = o or outcome(pb)
+    p0, iv = o["p"], o["iv"]
+    print(f"{name}: {o['word']}  open: {' '.join(o['named']) or '-'}  of these count: {' '.join(o['counts']) or '-'}")
+    print(f"   chi2/dof {o['chi']:.2f} ({len(pb.y)} numbers); penalty on the slow runs {o['penalty']:.2f} (limit {PENALTY}); widths narrowed by {o['factor']:.2f}; four starts within {pb.costs[-1]-pb.costs[0]:.2g}")
+    print("   fitted trend of b11, b22, b12: " + " ".join(f"{v:+.3f}" for v in o["trend"]) + f" per (32/Re_lambda)^{pb.args['trend']}")
     for i, n in enumerate(NAMES):
-        print(f"   {n:4s} {p0[i]:6.2f}   95% {iv[i,0]:6.2f} to {iv[i,1]:6.2f}   width {iv[i,1]-iv[i,0]:5.2f}   LRR to SSG {GAP[i]:.2f}   width over that {(iv[i,1]-iv[i,0])/GAP[i]:5.2f}")
+        w = o["factor"] * (iv[i, 1] - iv[i, 0])
+        print(f"   {n:4s} {p0[i]:6.2f}   95% {iv[i,0]:6.2f} to {iv[i,1]:6.2f}   narrowed width {w:5.2f}   LRR to SSG {GAP[i]:.2f}"
+              + (f"   ratio {w/GAP[i]:5.2f}" if i else "   no verdict ") + f"   moves the lower end by {o['move'][i,0]:.2f}, the b12 ratio by {o['move'][i,1]:.2f}")
     d = np.array([derived(q) for q in pb.kept])
     for j, n in enumerate(("window, lower end", "window, upper end", "pipe share", "l at P/eps 1", "l at P/eps 1.66")):
         print(f"      {n:18s} {derived(p0)[j]:+.2f}   over the sets kept {d[:,j].min():+.2f} to {d[:,j].max():+.2f}")
-    print("      change of the rotation measures along each interval, others refitted (no verdict yet: limit to be ruled)")
-    for i, a in enumerate(along(pb)):
-        print(f"      {NAMES[i]:4s} " + "  ".join(f"{n} {x:.2f}" for n, x in zip(MEASURES, a)))
-    return c0, p0, iv, v
+    return o
+
+
+def stage_two(plain, readings, one, named):
+    """T-ROT with the gate's changes 8 to 10. plain: stage-one sources; readings: rotating sources for S k/eps mid, low, high;
+    one: outcome() of stage one; named: the constants it left open."""
+    base = Problem(plain)
+    bad, first = {}, None
+    for k, rot in readings.items():
+        both = Problem(plain + rot)
+        c, p, b = rotation_rule(base, both, one["cost"])
+        b += [f"{n} leaves its stage-one interval" for i, n in enumerate(NAMES) if n not in named and not one["iv"][i, 0] - 1e-3 <= p[i] <= one["iv"][i, 1] + 1e-3]
+        bad[k] = b
+        first = first or (both, c, p)
+    fits = [not b for b in bad.values()]
+    wide = []
+    if all(fits):
+        iv = first[0].intervals((first[1], first[2]))[2]
+        wide = [n for i, n in enumerate(NAMES) if n in named and iv[i, 1] - iv[i, 0] >= GAP[i]]
+    word = "NO SINGLE SET FITS" if not any(fits) else "UNDECIDED" if not all(fits) else "FITS BUT DOES NOT FIX " + " ".join(wide) if wide else "ONE SET FITS"
+    return word, bad, first
 
 
 def rotation_rule(plain, both, best_plain):
@@ -382,11 +432,10 @@ def rotation_rule(plain, both, best_plain):
     bad = []
     if c / both.dof > ADEQUATE:
         bad.append(f"overall chi2/dof {c/both.dof:.2f}")
-    r = both.white(p)[0]
-    cp = float((plain.white(p)[0]**2).sum())
+    cp = plain.misfit(p)
     if cp - best_plain > 11.07 * max(1., best_plain / plain.dof):
         bad.append(f"plain shear worse by {cp-best_plain:.1f}")
-    raw = both.model(p)[0] - both.y
+    raw = both.y - both.model(p)[0] - both.Z @ both.trend(p)       # gate, change 8: the fitted trend is taken out
     for R in sorted({s["R"] for s in both.hist if s["R"] != 0}):
         m = np.array([o[0].startswith(f"Brethouwer {R:+.1f}") for o in both.own])
         rms = np.sqrt((raw[m]**2).mean())

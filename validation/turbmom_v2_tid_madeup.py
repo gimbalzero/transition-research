@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
-from turbmom_v2_tid_common import (GAP, HALF, LRR, NAMES, NOISE, SP, SR, SSG, TAU, WANDER, Problem, equilibrium, rate, rotation_rule, verdict)
+from turbmom_v2_tid_common import HALF, LRR, NAMES, NOISE, SP, SR, SSG, TAU, WANDER, Problem, equilibrium, rate, stage_one
 
 A = np.arange
 #        name, group, times, start S k/eps, start Re_lambda, R, noise, start b
@@ -19,15 +19,16 @@ STEADY = [("tc", "TC", 1.6, 200), ("tka", "TK", 1.5, 200), ("tkg", "TK", 1.7, 20
 MID = np.array([2.6, 1.0, .7, 1.6, .75])
 
 
-def make(law, seed, f=1., g2=0., rates=(), other=None, fast=None):
+def make(law, seed, f=1., g2=0., rates=(), other=None, fast=None, slope=None, runs=None):
     """f scales every error. other: the law that acts in the rotating runs (default the same).
     fast: the law that acts in the runs with a start shear number above 10."""
     rng = np.random.default_rng(seed)
     out, eff = [], {}
-    slope = rng.normal(0, 1, 3) * .02 * f
+    small = rng.normal(0, 1, 3) * .02 * f
+    slope = small if slope is None else np.array(slope)
     def paper(group):
         return eff.setdefault(group, rng.normal(0, SP) * f * np.sqrt(1 - WANDER))
-    for name, group, t, sk, Re, R, noise, b0 in RUNS + [r for q in rates for r in BRET(q, f"B{q:+.1f}")]:
+    for name, group, t, sk, Re, R, noise, b0 in RUNS + (runs or []) + [r for q in rates for r in BRET(q, f"B{q:+.1f}")]:
         g = np.append(other if (other is not None and R != 0) else fast if (fast is not None and sk > 10) else law, g2)
         n = 400
         h = t[-1] / n
@@ -55,54 +56,46 @@ def make(law, seed, f=1., g2=0., rates=(), other=None, fast=None):
     return out
 
 
-def scaled(src, f, **k):
+def scaled(src, f, keep=False, **k):
     """the fit is told the size of the errors it gets"""
     import turbmom_v2_tid_common as T
     T.SP, T.SR = SP * f, SR * f
+    if keep:
+        return None
     for s in src:
         s["noise"] = s["noise"] * f
     return Problem(src, **k)
 
 
 def one(job):
-    law, f, seed, g2, fast = job
-    pb = scaled(make(law, seed, f, g2, fast=fast), f)
-    c, p, iv = pb.intervals()
-    inside = [iv[i, 0] - 1e-3 <= law[i] <= iv[i, 1] + 1e-3 for i in range(5)]
-    return c / pb.dof, iv[:, 1] - iv[:, 0], inside, verdict(c / pb.dof, iv), pb.costs[-1] - pb.costs[0]
-
-
-def two(job):
-    law, other, seed = job
-    src = make(law, seed, 1., 0., (-.5, -1., -1.5, .5), other)
-    plain, both = scaled([s for s in src if s.get("R", 0) == 0], 1.), scaled(src, 1.)
-    c0 = plain.best()[0]
-    return rotation_rule(plain, both, c0)[2]
+    law, f, seed, g2, fast, told, slope = job
+    src = make(law, seed, f, g2, fast=fast, slope=slope)
+    scaled([], f * told, keep=True)
+    for s in src:
+        s["noise"] = s["noise"] * f * told
+    word, a, b = stage_one(src)
+    inside = [a["iv"][i, 0] - 1e-3 <= law[i] <= a["iv"][i, 1] + 1e-3 for i in range(5)]
+    return word, a, b["word"], inside
 
 
 if __name__ == "__main__":
     n = int(os.environ.get("TID_SEEDS", 6))
-    print("Published values:", *(f"{a} {x:.2f}/{y:.2f}" for a, x, y in zip(NAMES, LRR, SSG)), "(LRR/SSG)")
-    cases = [(nm, law, f, 0., None) for nm, law in (("SSG without g2", SSG), ("LRR", LRR), ("between", MID)) for f in (2., 1., .3)]
-    cases += [("SSG with g2 4.2", SSG, 1., 4.2, None), ("SSG with g2 4.2", SSG, .3, 4.2, None), ("LRR, fast SSG", LRR, 1., 0., SSG), ("SSG, fast LRR", SSG, 1., 0., LRR)]
+    TREND = np.array([.10, -.06, -.01])
+    laws = (("SSG, linear part", SSG), ("LRR", LRR), ("between", MID))
+    cases = [(nm, law, f, 0., None, 1., None) for nm, law in laws for f in (2., 1., .3)]
+    cases += [(nm + ", told x 2", law, 1., 0., None, 2., None) for nm, law in laws]
+    cases += [(nm + ", trend", law, 1., 0., None, 1., TREND) for nm, law in laws]
+    cases += [("SSG with g2 4.2", SSG, 1., 4.2, None, 1., None), ("LRR, fast SSG", LRR, 1., 0., SSG, 1., None), ("SSG, fast LRR", SSG, 1., 0., LRR, 1., None)]
     with ProcessPoolExecutor(4) as ex:
-        res = list(ex.map(one, [(law, f, 100 + s, g2, fast) for _, law, f, g2, fast in cases for s in range(n)]))
-        print(f"T-ID on made-up data, {n} each. Errors as stated on the page times f")
-        print("true law          f     chi2/dof     median width g1  g1s  g3s  g4   g5     true value inside   OPEN FIXED MISFIT")
-        tot = []
-        for i, (nm, law, f, g2, fast) in enumerate(cases):
-            r = res[i * n:i * n + n]
-            v = [q[3][0] for q in r]
-            ins = np.array([q[2] for q in r])
-            if g2 == 0 and fast is None:
-                tot.append(ins)
-            print(f"{nm:16s} {f:4.2f}  {min(q[0] for q in r):.2f} to {max(q[0] for q in r):.2f}        " + " ".join("%4.2f" % w for w in np.median([q[1] for q in r], 0))
-                  + f"      {ins.mean():.2f}                {v.count('OPEN')}    {v.count('FIXED')}     {v.count('MISFIT')}")
-        print(f"true value inside its 95% interval, laws of the class: {np.mean(tot):.2f}. Largest spread between four starts {max(q[4] for q in res):.1e}")
-        print(f"gaps used by the rule: " + " ".join(f"{a} {g:.2f}" for a, g in zip(NAMES[1:], GAP[1:])))
-        jobs = [("one law everywhere, SSG", SSG, None), ("one law everywhere, LRR", LRR, None), ("SSG in plain, LRR in rotating shear", SSG, LRR), ("LRR in plain, SSG in rotating shear", LRR, SSG)]
-        res = list(ex.map(two, [(l, o, 300 + s) for _, l, o in jobs for s in range(n)]))
-        print("T-ROT on made-up data: how often 'no single set fits'")
-        for i, (nm, *_ ) in enumerate(jobs):
-            r = res[i * n:i * n + n]
-            print(f"   {nm:38s} {sum(map(bool, r))}/{n}   " + (r[[bool(q) for q in r].index(True)][0] if any(r) else ""))
+        res = list(ex.map(one, [(law, f, 100 + s, g2, fast, told, sl) for _, law, f, g2, fast, told, sl in cases for s in range(n)]))
+    print(f"T-ID on made-up data, the complete rule (gate, changes 1 to 4), {n} sets each. f: size of the errors; 'trend' = {TREND}, otherwise about 0.02")
+    print("true law                     f   chi2/dof     slow penalty   largest move   trend fitted (median)   inside   FIXED  OPEN,not counted  OPEN,COUNTED  MISFIT  UNDECIDED")
+    for i, (nm, law, f, g2, fast, told, sl) in enumerate(cases):
+        r = res[i * n:i * n + n]
+        w = [q[0] for q in r]
+        g = lambda k: np.array([q[1][k] for q in r])
+        mv = [max([q[1]["move"][NAMES.index(c)].max() for c in q[1]["named"]], default=0) for q in r]
+        print(f"{nm:27s} {f:.1f}  {g('chi').min():.2f} to {g('chi').max():.2f}  {g('penalty').min():4.1f} to {g('penalty').max():4.1f}   {max(mv):.2f}   " + " ".join("%+.3f" % v for v in np.median(g("trend"), 0))
+              + f"   {np.mean([q[3] for q in r]):.2f}     " + "      ".join(str(w.count(k)) for k in ("FIXED", "OPEN, NOT COUNTED", "OPEN, COUNTED", "MISFIT", "UNDECIDED"))
+              + "   open: " + (" ".join(sorted({c for q in r for c in q[1]["named"]})) or "-") + ("   with 1/Re^2: " + ", ".join(sorted({q[2] for q in r if q[0] == "UNDECIDED"})) if "UNDECIDED" in w else ""))
+    print("'largest move': along the interval of an open constant, the larger of the two measures; 0.15 counts. 'inside': true constants within their 95% interval")
