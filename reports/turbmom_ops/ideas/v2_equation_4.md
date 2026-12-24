@@ -1,5 +1,7 @@
 # Version 2, fourth form of the equation (2026-12-24, screen-grade, not solved)
 
+> **Judge: UNSOUND as ready to solve** ([report](../judge/version2_equation_4_derivation.md)). Between walls, rigid turning about the wall-normal axis causes fading (0.15 to 0.48 against 0.44 to 0.60 for strain); "holds" below is true only without walls. "Two choices are gone" is withdrawn: P(u.grad)a was dropped without mention. "Fourth value of the night" left out others. Streaks, conservation and positivity: sound with conditions. **Continued in [the fifth form](v2_equation_5.md).**
+
 One equation for 1-D flows with smooth walls, nothing fitted to a flow or an experiment. **No velocity profile has been computed from it.** It answers the ruling on [the third form](v2_equation_3.md) ([report](../judge/version2_equation_3_derivation.md)).
 
 ## The equation

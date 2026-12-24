@@ -1,0 +1,10 @@
+(1) streaks tear nothing: holds
+(2) uniform carrying: holds
+(3) turning over strain, worst swirl, stirrer e = 0.1, 0.01: 3.4e-04 3.4e-06: holds
+(4) swirl  0: 40, 80, 160, 320, 640 modes:   0.8741   0.8741   0.8741   0.8741   0.8741
+(4) swirl  2: 40, 80, 160, 320, 640 modes:   0.9093   0.9093   0.9093   0.9093   0.9093
+(4) swirl  6: 40, 80, 160, 320, 640 modes:   0.8879   0.8879   0.8879   0.8879   0.8879
+(4) swirl 14: 40, 80, 160, 320, 640 modes:   0.9295   0.9297   0.9297   0.9297   0.9297
+    worst change 80 to 160: 0.00%: holds
+(5) growth with the stirrer's mode number l^0.85: holds
+(6) OUTPUT, nothing put in: Kolmogorov constant Ko = 2.029 (coarse 2.029): converged
