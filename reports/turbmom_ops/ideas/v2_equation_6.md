@@ -32,7 +32,7 @@ later "LMFA" of Bos & Bertoglio are of this kind. **No novelty is claimed in the
 ---
 ## Result
 
-Unjudged. Script and log: `validation/turbmom_v2_pressure_fading.py`. The pressure source, taken at random directions, gives the formula's fading rate within 0.1%, coefficient included.
+Judged with the seventh form: numbers right, stated cause not shown ([report](../judge/version2_equation_7_derivation.md)). Script and log: `validation/turbmom_v2_pressure_fading.py`. The pressure source, taken at random directions, gives the formula's fading rate within 0.1%, coefficient included.
 
 | Demand | Result |
 |---|---|
@@ -42,6 +42,7 @@ Unjudged. Script and log: `validation/turbmom_v2_pressure_fading.py`. The pressu
 
 **The sixth form is refuted for box turbulence, by its author's own test.** Worse than the fifth form in both numbers.
 
-**The assumption that broke:** *one rate per swirl.* The same pressure fading with its full memory in time is Kaneda's theory and gives Ko 1.72 and -S 0.61 ([box](v2_lra_box.md)). Pressure needs time
-to act: at first the loss grows with the square of time. One constant rate, set to its late value, makes swirls forget from the first instant, much too early.
-The [seventh form](v2_equation_7.md) drops that assumption.
+**What failed** (corrected after the ruling): one rate per swirl *set to the late value of the pressure fading*. The first version of this page blamed one rate as such; that isn't shown. With h
+multiplied by 0.14 to 0.17 one rate lands inside both bands (judge's diagnosis with a fitted factor, not a repair). The same pressure fading with its full memory in time is Kaneda's theory and gives Ko 1.72 and -S 0.61 ([box](v2_lra_box.md)). Pressure needs time
+to act: at first the loss grows with the square of time. One constant rate, set to its late value, makes swirls forget much too early.
+The [seventh form](v2_equation_7.md) keeps the whole curve: enough to mend this, not shown to be necessary.

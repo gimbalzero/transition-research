@@ -29,7 +29,7 @@ The memory is a full function of time for every size, not one rate. Nothing is p
 ---
 ## Result
 
-Unjudged, screen-grade. Script and log: `validation/turbmom_v2_lra_box.py`; check: `validation/turbmom_v2_lra_box_check.py`.
+The judge of the [seventh form](v2_equation_7.md) got 0.6095 with an own solver and found no error in the viscous range; the gap to 0.66 stays unexplained. Screen-grade. Script and log: `validation/turbmom_v2_lra_box.py`; check: `validation/turbmom_v2_lra_box_check.py`.
 
 | Demand | Result |
 |---|---|
