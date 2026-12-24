@@ -6,6 +6,7 @@ Demands written before the run:
  (1) R0 is steady: exchange of the power law is zero (below 1e-3 of its gain part);   (2) two grids agree within 2% in A and B;
  (3) A in [-0.19, -0.13] and B in [-0.50, -0.34]: the range of the three published sets with their errors (Yoshida, Ishihara & Kaneda 2003: -0.16 +- 0.03, -0.40 +- 0.06;
      -0.15 +- 0.01, -0.48 +- 0.02; wind tunnel there -0.17, -0.45).  Known to the author before: not blind, but nothing is adjusted.
+JUDGED: demand (3) compares an endless range with measurements in short ones, so its FAILS is no verdict on the form (judge/version2_weak_shear_audit.md).
 Changed after the first run, demands untouched: points clustered at p = 0 as x^1.5 instead of x^3.  With x^3 the smallest wave is 1e-10 and rounding spoils the cancellation
 of the largest eddies: the grids disagreed (A -0.20 and 0.01).  Exponents 1.5 and 2 now both printed.   Added: (0) the formulas against a second, separately written version."""
 import numpy as np

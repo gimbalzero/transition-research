@@ -1,23 +1,24 @@
-# Version 2, fifth form: do small swirls carry the right momentum?
+# Version 2, fifth form: small swirls in weak shear
 
-Paper test, screen-grade, 2026-12-24. The owner asked for more paper tests in place of the channel run: **no channel run is started.** Script: `validation/turbmom_v2_weak_shear.py`.
-Not judged yet. Whoever grew the form doesn't declare it dead: another agent rules on this page.
+Paper test, screen-grade, 2026-12-24. Script: `validation/turbmom_v2_weak_shear.py`. No channel run is started (owner: more paper tests first).
 
-**Question.** In a gently sheared flow, swirls much smaller than the shear is wide are nearly round. Shear tilts them a little, and that tilt carries momentum. Two pure numbers,
-A and B, describe it. Both come out of the [fifth form](v2_equation_5.md) without walls. Nothing is put in.
+**Judged UNSOUND as a test that the form fails; the arithmetic is sound** ([report](../judge/version2_weak_shear_audit.md)). **Withdrawn:** the first version of this page said
+"about three times too much momentum at small sizes" and "wrong sign". Neither follows.
 
-| | Fifth form | Asked before the run |
-|---|---|---|
-| A | -0.223 | -0.19 to -0.13: **FAILS** |
-| B | +0.352 | -0.50 to -0.34: **FAILS, wrong sign** |
-| Momentum per wave number | 1.60 | published sets give 0.48 to 0.62 |
+**What may be said (the judge's words):** "Without walls and viscosity, in an endless range of sizes, the fifth form has one steady first-order solution proportional to
+k^(-13/3), with A = -0.223 and B = +0.352. These differ from values measured in short ranges. The equation also has an unforced solution that falls off more slowly
+(exponent -11/3 - 0.584), so these numbers don't describe a finite range, and the comparison decides nothing about the form."
 
-**It carries about three times too much momentum at small sizes.**
+**What was wrong**
+1. *Unlike things were compared.* The measured A and B come from ranges of sizes only 4 to 5 wide. Their authors say not to compare them with an endless range, and their own
+   theory misses both demands there too. That warning was already in [v2_round_pieces.md](v2_round_pieces.md) and was overlooked.
+2. *A second solution was left out.* Lopsidedness handed down from the large swirls fades more slowly than the part the shear makes, so it wins at small sizes.
+3. *Assumptions not stated:* no viscosity, an endless range at both ends, steady, no unforced part.
+4. The demands came in the same commit as the result, so that they weren't changed can't be checked. From now on they are pushed first.
 
-**Checks.** The round state is steady. Two grids and two ways of placing points agree. Every trio of waves conserves energy, and exchange and shear agree with a second version
-written straight from Navier-Stokes. The first run failed its convergence demand: rounding at the very largest swirls. Point placement was changed and recorded; the demands weren't.
+**Not a pass either.** In short ranges the judge finds B of about -0.43 to -0.60, the measured sign, but after seeing the data and with a crude lower edge. A and the momentum
+depend on the large swirls.
 
-**Limits.** The published values were known to the author. Weak shear, very high Re and no walls only. Nothing here says how far off a channel would be.
+**Open.** In the judge's wide ranges the momentum falls with k and changes sign. Not compared with data yet. A fair test needs a finite range with its large swirls stated beforehand.
 
-**Not explained yet.** Leaving the change of the fading rate out makes it worse (momentum 2.04). The form keeps the mean shear out of the memory, because with it endless streaks
-were wrongly fed (third form). Whether that choice causes this miss is the next paper question.
+The script's "FAILS" lines are the author's demands as written; they are no verdict on the form.
