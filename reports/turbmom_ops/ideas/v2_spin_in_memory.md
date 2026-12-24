@@ -30,3 +30,21 @@ E_r = the exact linear motion (turning, main flow, its pressure), f = the loss o
 - The idea for turning turbulence without walls is known ground. Benchmark rows with rotation are not used here.
 
 ---
+## Result
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_spin_in_memory.py`.
+
+| Check | Result |
+|---|---|
+| 1. Exponential loss gives mu/(mu² + w²) | holds, 3e-13 |
+| 2. Energy conserved with an f that changes sign | holds, 5e-17 |
+| 3. Rotation has no effect on the seventh form's exchange | holds exactly: **the seventh form can't be right for rotating flows as written** |
+| 4. Pressure memory allows a real f | holds for the three triads tried; lowest value 4e-6 of the top, not negative |
+| 5. Triad time at w = 1/theta_0 | 0.70 of its value without rotation, against 0.50 for exponential loss |
+
+Check 5 in words: with the pressure memory swirls hold on firmly at first and then let go, so a little rotation hurts their exchange less than one constant rate would say.
+
+**What this gives:** without walls, a conserving, never negative exchange that rotation weakens by a definite amount, with no new number. **What it doesn't give:** the size of any effect in a flow.
+
+**Open, and it can kill the idea between walls:** there the memory is an operator, and f must be found for each triad from the product of three operators. For numbers it follows from S; for operators no
+construction is known here. This is the next step, by hand.

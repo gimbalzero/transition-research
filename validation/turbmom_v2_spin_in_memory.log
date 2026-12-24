@@ -1,0 +1,7 @@
+(1) exponential loss: theta (mu^2 + w^2)/mu - 1 at most 2.5e-13: holds
+(2) energy change of the new exchange over its size 5e-17: holds
+(3) seventh form: triad time with rotation over without, minus 1: 0e+00: holds, rotation has no effect
+    triad 1:1:1  lowest cosine transform 3.9e-06 of its value at 0;  theta(w = 1/theta0)/theta0 = 0.701 (exponential loss: 0.500)
+    triad 1:0.5:1  lowest cosine transform 7.1e-06 of its value at 0;  theta(w = 1/theta0)/theta0 = 0.699 (exponential loss: 0.500)
+    triad 1:0.1:1  lowest cosine transform 1.3e-05 of its value at 0;  theta(w = 1/theta0)/theta0 = 0.695 (exponential loss: 0.500)
+(4) cosine transform not negative: holds
