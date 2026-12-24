@@ -35,6 +35,7 @@ changes no comparison and no exit status.
 import argparse
 import os
 import re
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -124,6 +125,17 @@ def _restore(dirty_before):
         subprocess.run(["git", "checkout", "--", *sorted(changed)], cwd=ROOT)
 
 
+def _run(command, timeout, env):
+    """subprocess.run, but at the time limit the script's own worker processes are stopped with it (they went on for hours, 2026-12-23)"""
+    with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env, start_new_session=True) as p:
+        try:
+            out, err = p.communicate(timeout=timeout)
+        except BaseException:                  # the time limit, or the user's Ctrl-C, which no longer reaches the new session by itself
+            os.killpg(p.pid, signal.SIGKILL)
+            raise
+    return subprocess.CompletedProcess(command, p.returncode, out, err)
+
+
 def verify(script, timeout):
     py = ROOT / script
     log = py.with_suffix(".log")
@@ -137,7 +149,7 @@ def verify(script, timeout):
     dirty0 = _dirty()
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", UNIFY_FRESH="1")
     try:
-        r = subprocess.run([sys.executable, str(py)], cwd=ROOT, capture_output=True, text=True, timeout=timeout, env=env)
+        r = _run([sys.executable, str(py)], timeout, env)
     except subprocess.TimeoutExpired:
         print(f"FAIL {script}: timed out after {timeout} s")
         _restore(dirty0)
