@@ -14,6 +14,10 @@ that eddy direction is required, or not required, by the friction rows.
 **Screen-grade, not judged, not evidence.** [Plan](screen_rotation_response_plan.md) committed before any number (0592796); design: [v2_rotation_response_design](../discriminator/v2_rotation_response_design.md).
 No flow on a scored row was solved, no constant of our rule was set. Scripts and logs: `validation/turbmom_screen_rot_data.py`, `_budget.py`, `turbmom_screen_rot.py` (tables: `_report_common.py`); saved solves `screen_rot_runs.jsonl`.
 
+**Added 2026-12-24: the solver can land on a second state.** On one processor class the downward sweep on 400 cells at Re_b 20000 follows a low-friction state from Ro 1.5 to Ro 0, with
+different friction on two equal walls at Ro 0. So "up and down sweeps agree" holds for the 800-cell runs only, not for the model in general. The table values (800 cells) don't change.
+Details: [nightly_drift.md](../nightly_drift.md), last entry.
+
 ## In one paragraph
 
 **The channel half of "the pressure term cancels too little" does not hold.** Giving the published model the SSG pressure-strain constants everywhere, which cancels *less* of the rotational source (0.10 against 0.29),

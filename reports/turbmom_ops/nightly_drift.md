@@ -523,3 +523,10 @@ for it was the end point of a solve without a result. As for the floors log befo
 stderr), and the page says that the 4e-4 was one run's. Nothing is hidden by it: "settled False; agrees False" is still compared.
 Repeats here: three runs on AVX-512, each 4.1e-4 away, and one on emulated AVX2, 2.9e-2 away; settled False every time. The new log is the same on both. A second GitHub run (51386566135, AMD EPYC 9V45,
 class `x86v4-skylakex`) failed on the old log in the same place.
+
+### Screen S-ROT, rotation sweep (class reference, coordinator approval, 2026-12-24)
+Main's run 51500470338 (pool6, AVX2) failed on one line of `turbmom_screen_rot.log`: the largest 400/800 difference at Re_b 20000 is 0.499 (Ro 0.35) instead of 1.8e-4.
+Cause, reproduced with the emulation: on AVX2 the downward sweep on 400 cells starts at Ro 1.5 on a second, low-friction state of the published SSG/LRR-omega and stays on it down to
+Ro 0 (at Ro 0.35 u 0.0242 instead of 0.0484). At Ro 0 that state gives different friction on two equal walls (0.0277 and 0.0514), so it isn't the wanted answer. On AVX2 both sweeps on 800 cells give the
+normal state, and so does the upward one on 400 as far as it was repeated (Ro 0 to 0.45); all printed table values come from 800 cells and agree on both classes. No time limit or load is involved.
+`turbmom_screen_rot.x86v3-haswell.log` is the emulated run; it equals GitHub's own output (artifact `replay-diffs-pool6`) byte for byte. The tolerance is unchanged.
