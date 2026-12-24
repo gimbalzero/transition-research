@@ -23,4 +23,22 @@ Rotation enters nowhere by hand: no coefficient, no switch. R = −2 × rotation
 3. The demands are signs, and any model with exact linear terms may meet them. Passing isn't support for the assumption; failing would have killed it.
 4. One rate for all eddies, one size, no viscosity, no wall. The missing level of the stress and the wall layer are untouched.
 
-**Next, on paper:** the rate. The one lead on file without a measured number is a theory (LRA) that derives how fast eddies of each size lose their memory. Clara names it too. Its chain of numbers has to be checked from the start; a sized version failed its test once (LOOP13).
+## Second check: small eddies in weak shear (same night; **not blind**, the measured values were read first)
+
+Script and log `validation/turbmom_v2_round_pieces_small.*`. Small eddies feel the shear weakly, so the answer follows by hand (first order). How lopsided they become is given by two numbers: A1 (stretching) and A2 (energy by direction). Measured in a simulation and a wind tunnel, as quoted by Yoshida, Ishihara & Kaneda (2003).
+Exact: the forcing. Assumed: round pieces, one break-up rate per size, **and** that an eddy's life equals the memory time of the published theory (LRA; I = 1.187, Ko = 1.722, both derived there, not measured).
+
+| | A1 | A2 | A2/A1 |
+|---|---|---|---|
+| Round pieces, nothing fitted | −0.163 | −0.596 | 3.67 |
+| Simulation | −0.16 ± 0.03 | −0.40 ± 0.06 | 2.5 |
+| Wind tunnel | −0.17 | −0.45 | 2.65 |
+| The published theory in full | −0.120 | 0.009 | −0.07 |
+
+- **A1 agrees** (2% from the simulation's value, whose own error is 19%). **A2 misses** by 3.3 of the simulation's stated errors.
+- The ratio 11/3 depends on neither the life nor any constant, only on round pieces and one rate. It is 1.9 stated errors from the simulation: strained, not excluded by this alone.
+- The two parts would need different lives: the stretching part 0.98 and 1.05 of the theory's memory time, the direction part 0.55 and 0.65. **So what gives way is "one rate for both kinds of lopsidedness", or the round start of the pieces.** This check can't tell which.
+- The stress from small eddies comes out about a quarter low (−0.036 against −0.048 and −0.049): the same direction as the older sized version's miss (LOOP13, 39% low). A possible cause of it, not shown to be the cause.
+- The value 0.55 to 0.65 was seen after the fact. It may not be put in as a number.
+
+**Next, on paper:** derive from the equations how fast each kind of lopsidedness is lost when three waves interact, and see whether the direction part goes faster, by how much, without a number put in. The published theory in full gets A2 wrong altogether, so it can't simply be adopted.

@@ -1,0 +1,7 @@
+exact forcing against the closed form, 50 random waves and a random gradient: agree to 1e-6: True
+round pieces, no fitted number     A1  -0.163  A2  -0.596  A2/A1  3.67  direction part A2-A1  -0.434  stress (7 A1 - A2)/15 -0.0361  C1  0.078
+measured, simulation               A1  -0.160  A2  -0.400  A2/A1  2.50  direction part A2-A1  -0.240  stress (7 A1 - A2)/15 -0.0480  C1  0.162
+measured, wind tunnel              A1  -0.170  A2  -0.450  A2/A1  2.65  direction part A2-A1  -0.280  stress (7 A1 - A2)/15 -0.0493  C1  0.161
+the published theory itself (LRA)  A1  -0.120  A2   0.009  A2/A1 -0.07  direction part A2-A1   0.129  stress (7 A1 - A2)/15 -0.0566  C1  0.263
+in units of the simulation's stated error: A1 0.1, A2 3.3, ratio 1.9 (errors taken as independent)
+life needed over the life used: stretching part 0.98, direction part 0.55 (simulation); 1.05, 0.65 (wind tunnel)
