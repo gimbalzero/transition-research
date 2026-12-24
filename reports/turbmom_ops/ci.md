@@ -89,6 +89,9 @@ notes that were previously only appended to the archived log.
   CPU, numpy's SIMD targets and the OpenBLAS kernel; an approved `validation/<stem>.<class>.log` is the reference on
   that machine class only.
 
+- **A script that takes hours is split where the time goes, before it nears the 340-minute limit of a lane.** `turbmom_b1d_solver_sinkfloor` took pool4 to 5 h
+  (run 51434576500); its three slow SST lines are scripts of their own since 2026-12-24, the two starts of each side by side (bit-identical to one after the
+  other). About 2.3 h each on a free core, 3.1 h with three at once.
 - **One green run checks each script on one processor class only,** the one GitHub happens to give its lane. In run 51355438366 pool0 ran on AVX2 and pool7 on
   AVX-512. A new or remade log is therefore replayed on the other class (emulated, line above) before the merge, not left to the run.
 
