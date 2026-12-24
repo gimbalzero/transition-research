@@ -1,0 +1,31 @@
+1. PAPER
+   log layer: M/eps = 0.667, wanted 2/3
+   endless streak (S T -> inf at fixed production): r -> 0, M -> 0
+   wall: M ~ y^5.0, faster than the y^2 of the exact balance: that balance is kept
+   -uv <= k (always true, |uv| <= (uu+vv)/2 <= k): M <= 3.1 eps, finite, also where S = 0
+2. LENGTH
+   arrays: ['log_lo', 'log_hi', 'nbins', 'Re550_j08_uu'] ...
+   planes above y+ 90: 12, k_x/k_z 0.261, r 0.257, root-mean-square measure 0.469
+   Re  180 y+  16.6  k_x/k_z 0.126  relative 0.48   r relative 0.35   r over measured 0.72   (other measure, relative 0.62)
+   Re  180 y+  25.0  k_x/k_z 0.152  relative 0.58   r relative 0.62   r over measured 1.07   (other measure, relative 0.72)
+   Re  180 y+  42.3  k_x/k_z 0.207  relative 0.79   r relative 1.17   r over measured 1.48   (other measure, relative 0.88)
+   Re 2000 y+  14.4  k_x/k_z 0.138  relative 0.53   r relative 0.28   r over measured 0.52   (other measure, relative 0.68)
+   Re 2000 y+  19.9  k_x/k_z 0.150  relative 0.57   r relative 0.39   r over measured 0.67   (other measure, relative 0.73)
+   Re 2000 y+  30.6  k_x/k_z 0.176  relative 0.68   r relative 0.62   r over measured 0.92   (other measure, relative 0.81)
+   Re 2000 y+  40.4  k_x/k_z 0.194  relative 0.74   r relative 0.78   r over measured 1.05   (other measure, relative 0.86)
+3. <vv>
+over simulation;  y+                     2       5       8      10      15      20      30      50      80
+Re_tau 182
+   <vv>                               0.77    0.72    0.79    0.84    0.93    0.95    0.94    0.98    1.11
+   made                               1.52    0.94    0.86    1.04    1.31    1.20    1.02    1.06    1.50
+Re_tau 547
+   <vv>                               0.59    0.52    0.57    0.62    0.67    0.68    0.68    0.70    0.78
+   made                               1.21    0.66    0.65    0.79    0.91    0.81    0.68    0.71    0.92
+Re_tau 934
+   <vv>                               0.54    0.46    0.50    0.54    0.58    0.59    0.59    0.60    0.67
+   made                               1.16    0.61    0.58    0.70    0.79    0.69    0.58    0.61    0.78
+Re_tau 2004
+   <vv>                               0.50    0.40    0.43    0.45    0.48    0.48    0.48    0.49    0.53
+   made                               1.11    0.57    0.52    0.60    0.66    0.57    0.47    0.49    0.61
+largest miss, y+ 5 to 30: 60%
+speed effect at y+ 10, ln(182/2004): 0.13, simulation -0.49
