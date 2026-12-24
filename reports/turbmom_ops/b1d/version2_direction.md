@@ -16,11 +16,14 @@
 | factor 1 in the streak length and in the carriage | chosen | no, until derived |
 | ε, k, stress, read from the simulation | input of a test | not in a rule |
 
-**What the record says about this road.** It was walked before: 14 to 16 December, a statistical theory without a fitted number (LRA-T). Its valid run gave a log-law constant of 1.47, measured about 0.4 (the memory assumption made the energy transfer about five times too small), and the line was benched when its last derivation was judged unsound.
+**What the record says about this road.** It was walked before: 14 to 16 December, a statistical theory without a fitted number (LRA-T). Its formal verdict was UNCONVERGED: a log-law constant of 1.47 on the coarse grid and 1.43 on the fine one, 1.43 to 1.93 in all valid states, measured about 0.4 (leading suspect, not proved: a memory about five times too short), and the line was benched when its last derivation was judged unsound.
 The linearised equations with an even random stirring missed the shape of the stress carriers (`first_principles/NOTES.md`, FAIL). No published route from the equations to the log-law constant without a further assumption is on file. So: the exact equations never close by themselves, one physical assumption is unavoidable,
 and version 2 has to state it in words, without a number in it.
 
-**Next step, on paper, no data:** the layer y⁺ 5 to 20 from the full viscous equations: which part of the motion slides and which works. Entry conditions: none of the measured numbers above; the one assumption stated before anything is computed; checked against why LRA-T and the linearised route failed.
+**Order of work, changed 01:15 UTC on Clara's argument** (`version2_one_equation.md` at b22533b0 on `claude/lead-direction`; its points 4a and 4b are with a judge): the one assumption is written for the fluctuations, with shear, rotation, viscosity and the walls in it,
+and has to pass that page's exact demands on paper, rotation first, *before* the layer y⁺ 5 to 20 is worked out. A wall layer without rotation can't show whether an assumption survives rotation. Redoing the streak length with the sliding energy removed is dropped: it still carries the measured 0.3.
+
+**After that, on paper, no data:** the layer y⁺ 5 to 20 from the full viscous equations: which part of the motion slides and which works. Entry conditions: none of the measured numbers above; the one assumption stated before anything is computed; checked against why LRA-T and the linearised route failed.
 Then a line written by somebody else, and pipes and flat plates before the four channels, which have been looked at too often.
 
 ---
