@@ -64,3 +64,5 @@ The account's usage limit stopped this session from 17:58 to 20:40 UTC. The segm
 | 22:36 | 294.0 | 43845 |
 
 Segment ended 22:35, resumed at once; expected end about 03:10 UTC on the 24th; nothing odd.
+
+24th, 00:26: S t 360.2 (step 53527), segment ended and resumed at once; expected end about 03:00 UTC (one more pause near 02:15); nothing odd.
