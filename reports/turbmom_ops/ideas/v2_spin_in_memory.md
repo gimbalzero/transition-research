@@ -1,5 +1,9 @@
 # Version 2: how rotation and the main flow can enter the memory (2026-12-24, paper, unjudged)
 
+> **Judge: SOUND WITH LIMITS, without walls** ([report](../judge/version2_rotation_and_shear_derivation.md)). May be said: "In round turbulence exact turning, put into the seventh form's memory as a phase, doesn't change its exchange. One random number for
+> all lags repairs this without walls and conserves energy." Withdrawn: "however the memory is chosen" (only the phase drops out), and any claim for wall flows, where turning can change this exchange by up to 67% in
+> made-up states. For general states f isn't fixed by S alone, so the amount isn't definite there. Check 4 holds for all triads on the inviscid power law; the viscous range is untested.
+
 **Pushed before the checks are computed.** Results go below the line.
 
 ## The obstruction in the seventh form

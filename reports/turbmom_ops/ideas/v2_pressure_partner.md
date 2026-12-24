@@ -1,5 +1,9 @@
 # Version 2: pressure as a partner of the swirl (2026-12-24, paper, unjudged)
 
+> **Judge: UNSOUND as a rule with mean flow or walls; Ko without walls is right and misses** ([report](../judge/version2_rotation_and_shear_derivation.md)). What decides: the partner isn't carried by the flow, so the exchange depends on a uniform velocity, which breaks
+> requirement R1; "same proof" fails; the return of motion is assumed, not derived from the pressure rule. Refuted: this closed combination without walls. The idea that pressure holds and returns motion is neither
+> dead nor supported. May be said: "Without walls and mean flow, this memory with return gives Ko 1.81 to 1.82, outside 1.5 to 1.7." The choice against Kaneda's rule isn't justified as written.
+
 **Pushed before the checks are computed.** Results go below the line.
 
 **In words.** *Pressure takes motion out of a swirl and holds it for as long as the swirl that stirs keeps its own grip. Until then it can give it back. Only what outlives that is lost.*

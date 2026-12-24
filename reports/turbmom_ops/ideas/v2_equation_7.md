@@ -39,8 +39,8 @@ The averages close: one equation for R_k = <u_k u_k^H>, together with A_s.
 - **Turning about the wall-normal axis fades:** C = 2 Omega grad Q(w_y), up to sign. For general 3-D motion "no fading" is not an exact demand, since the turning frame adds a force that the motion feels. But C is the
   other part of that force, the one pressure cancels. For plane motion independent of y (only without walls or with slip walls) no effect is exact, and this form violates it, as Kaneda's theory does. Counting
   the turning of a particle's velocity, seen from outside, as lost memory is an assumption. (The first version gave a wrong reason.)
-- **Shear and frame turning are still outside the memory.** Here the pressure idea says how they should enter: the mean flow makes pressure with each swirl too. Not done; rotation (17 rows) hangs on it. As written, rotation
-  can't weaken the exchange at all, whatever is put into the memory: [argument, check and a repair without walls](v2_spin_in_memory.md).
+- **Shear and frame turning are still outside the memory.** Here the pressure idea says how they should enter: the mean flow makes pressure with each swirl too. Not done; rotation (17 rows) hangs on it. In round turbulence, turning put into the
+  memory as a phase doesn't change the exchange: [argument, check and a repair without walls](v2_spin_in_memory.md).
 - **Streaks mixed with other motion leak:** h_s mixes velocity components, so a fading streak leaves up to 2% of its amplitude as cross-flow motion. Streaks then supply 0.03, 0.4 and 3.4% of the fading of motion
   that doesn't vary along the flow, at streak strengths 1, 10 and 100 (judge, made-up states). Exact would be zero. Real states unknown.
 - Inherited from the fifth form: R = 0 always solves it; whether a turbulent state exists is unknown; very long streaks fade swirls that vary along the flow, the same mean shear doesn't; helicity and plane

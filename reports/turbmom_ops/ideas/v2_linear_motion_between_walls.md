@@ -1,5 +1,10 @@
 # Version 2: rotation and the main flow inside the exchange, between walls (2026-12-24, paper, unjudged)
 
+> **Judge: UNSOUND as a rule between walls** ([report](../judge/version2_rotation_and_shear_derivation.md)). Energy and positivity arguments hold. What decides: with weak shear the exchange changes exactly **twice** as much as in the classical closure it comes from;
+> it isn't exact without shear for general states (typically 45% off with turning); the noise isn't defined (different roots of the same average give different exchanges, about 23%); H = (∫G)^(-1) need not be Hermitian.
+> May be said: "Any operator applied alike to the three triad terms conserves energy. For round states without shear and with scalar loss the expression is the classical triad time. With H = 1/lifetime, Ko is 2.26, a miss."
+> Withdrawn: "the structure stands", "exact without shear", and that one rate per swirl as such is refuted.
+
 **Pushed before the checks are computed.** Results go below the line. It continues [rotation in the memory](v2_spin_in_memory.md), whose repair used numbers and stopped at operators.
 
 ## The rule
@@ -43,5 +48,5 @@ Unjudged, screen-grade. Script and log: `validation/turbmom_v2_linear_motion_bet
 | 5. Ko 1.5 to 1.7 | **2.26: FAILS** (whole memory curve in the same program: 1.73) |
 | 6. Box | holds: -S 0.483 at R_lambda 276, at the very edge of the band |
 
-**The structure stands, the one rate doesn't.** Third time that one rate per swirl misses in Ko (2.03, 3.08, 2.26, each with its own rule for the rate). Next: the structure with a memory that starts flat,
+**Three checks passed that were too easy** (made-up states where the fault can't show; corrected after the ruling). Third time that one rate per swirl misses in Ko (2.03, 3.08, 2.26, each with its own rule for the rate). Next: the structure with a memory that starts flat,
 [pressure as a partner](v2_pressure_partner.md).
