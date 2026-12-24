@@ -7,7 +7,8 @@
 3. **Version 1 and 1r stay as they are**, frozen and scored, with their fitted constants shown: the yardstick version 2 has to beat. Order of work (1-D first), benchmark, final check and judging don't change.
 4. The whole project now has this goal (owner, 01:15 UTC, [goal.md](../goal.md)). SPEC section 9 (calibration list, both exceptions, gated fit) has no use for version 2; its wording is changed only through the judge.
 5. **Equation first (owner, 01:22 UTC).** No new simulation, scored run or other long job starts before the governing equation stands on paper from first principles. What already runs (check 5 of our own simulation, the merge's test run) finishes; nothing follows it. Paper checks of about a minute go on.
-6. Point 1 of the second decision (published ω frame, constants from simple flows), its conditional calibration addition and the test versions T1 to T3 don't belong to version 2 any more.
+6. **What counts as success (owner, 01:45 UTC).** Nothing fitted or tuned to a flow or an experiment, universal constants included: a number is derived or it isn't used. First milestone: more rows than version 1r (32 of the 115 open rows). Success: all rows right.
+7. Point 1 of the second decision (published ω frame, constants from simple flows), its conditional calibration addition and the test versions T1 to T3 don't belong to version 2 any more.
 
 **What tonight's forms look like under point 1.** None qualifies:
 

@@ -1,5 +1,16 @@
 # Version 2, the candidate equation on one page (2026-12-24, screen-grade, not judged, not solved)
 
+> **Status 2026-12-24, about 02:00 UTC: this form is closed.**
+> - **Judge: UNSOUND** as a derivation ([report](../judge/version2_equation_derivation.md)). The memory step is at least five choices, not one; the operator doesn't follow from the sentence; c is a chosen match to another closure, not derived for this one; H needs a projection the page didn't state and breaks an exact limit at the wall (the source of wall-normal vorticity vanishes as y², H doesn't).
+> - **It misses its own demand on positive energy under shear** (`validation/turbmom_v2_positive_shear`, written before the run): from S/(e^(1/3)k^(2/3)) = 6 up, what some empty waves receive is clearly negative, worst for waves across the flow; the first miss, for helping spin, is within scatter at 3. A first run was discarded for a sampling fault, the demand kept.
+>   **What this does and doesn't show:** the demand takes step 3 as settled at every instant. In that version energy can go negative. With step 3 followed in time, as written, an empty wave has no settled memory, and the received share needn't be positive for the energy to stay positive (identity in DERIV_LRA_T.md, 9.21). So negative energy in a state the full equation can reach is **not shown**, and positivity isn't shown either. The spin check has the same limit.
+> - **Withdrawn below:** "the one assumption", "simplest form", c "follows from" the theory, the fading rates −0.09 to −0.20 (set by the height of the test box), "the older wall form grew here" (another operator, another test), and the December shear run as support (it left the shear out of step 3: a different equation).
+> - **What may be claimed:** an unsolved candidate closure with no fit to flow data; a first response to spin at fixed spectrum; no growing single-leg memory mode in the inviscid constant-stress test for slope constants 0.2 to 2.
+> - **Not closed:** the physical statement that three swirls lose joint memory as they are torn up, with spin and shear acting on that memory. A next form has to be positive and energy-conserving by construction, and has to state every choice.
+>
+> **The known three-way bind** (DERIV_LRA_T.md 9.23.9, wall layer, sketch grade): forms that keep energy positive and conserved had a memory 2.6 to 5.6 times too short; the form with the theory's memory lost positivity. Short because in those forms large swirls that merely *carry* small ones count as tearing them up.
+> **Next form to write, on paper:** give the fading to the three-swirl exchange itself, not to the swirls, at a rate set by tearing (differences of velocity) and not by carrying. Then a model motion exists whose exact averages are the equation: positivity and conservation follow, and carrying can't shorten the memory. Kraichnan built models of this kind without walls (from memory; to be checked). Open: which rate at a wall, and whether it follows from anything or is one more choice.
+
 Target (owner): one governing equation for 1-D flows, nothing fitted or tuned, every flow and speed. This page writes one down and lists what is missing. **It has not produced a velocity profile.** The parts are known; the wall form of the rate (step 4) is new to our record, its novelty unchecked.
 
 ## The equation
@@ -30,7 +41,7 @@ Disclosed: the first run of the spin script gave 0.505 instead of 1: a factor 1/
 **Older evidence for the no-wall version** (13 December, screen-grade, frozen verdict FAIL): in uniform shear, same type of closure, rate cut off at the largest swirls. In the larger box shear stress −4%, production over dissipation −14%, one normal stress 76% off.
 
 ## What is missing, in the order it can kill the idea
-1. **Positive energies.** With waves or shear in step 3, closures of this type can give negative energies. Not proved either way. Fast to test, first to do.
+1. **Positive energies.** With waves or shear in step 3, closures of this type can give negative energies. *Tested the same night for spin only* (`turbmom_v2_positive_energy`: an empty wave in round surroundings, five spins, five angles): what it receives is never negative, smallest ratio 0.64. (Settled memory only, see the status box.) **Open for shear, for lopsided surroundings and next to a wall.**
 2. **The operator's form is a choice.** Other wall operators have the same no-wall limit (e placed elsewhere). The divergence form is the simplest, not the only one. If answers differ much between them, the assumption isn't sharp enough and a choice made by looking at data would be tuning.
 3. **The largest swirls.** The rate assumes energy arrives from larger ones. The largest have none above them, so H is probably too fast there: in the memory test no swirl grows even briefly for a slope constant of 0.4 and up. The uniform-shear run used a rate cut off there, this form doesn't.
 4. **Viscous layer (y+ 5 to 20).** Memory test not done there. Version 1 loses most there.

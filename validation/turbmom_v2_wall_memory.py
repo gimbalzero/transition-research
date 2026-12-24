@@ -6,8 +6,8 @@ Test bed: the constant-stress layer, u* = 1: U = ln(y)/K0, e = 1/(K0 y).  K0 (th
 k and the flow; heights exp(-5) to exp(5) by Chebyshev points in ln y; velocity (u, v, w) solenoidal, v = 0 at both ends; no viscosity.  Exact linear part, pressure included by the
 projection.  Demands written before the run:
  (1) uniform e: eigenvalues of H are c (e K^2)^(1/3) (check of the code);   (2) H is positive;
- (3) no growing memory: every eigenvalue of (exact linear part - H) has a negative real part, for every angle and every K0 from 0.2 to 2, on two grids.  The older form (LRA-T 9.10) had
-     growth here (+0.65 to +0.82) and died of it.  Shown without a demand: the slowest fading rate, and the largest passing growth of a wave's energy."""
+ (3) no growing memory: every eigenvalue of (exact linear part - H) has a negative real part, for every angle and every K0 from 0.2 to 2, on two grids.   (An earlier version of this
+     text compared with LRA-T 9.10; that was another operator in another test.)  The size of the rates depends on the height of the box and means nothing by itself.  Shown without a demand: the slowest fading rate, and the largest passing growth of a wave's energy."""
 import os
 from multiprocessing import Pool
 

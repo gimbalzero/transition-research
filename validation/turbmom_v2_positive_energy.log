@@ -1,0 +1,24 @@
+smallest over largest eigenvalue of what an empty wave receives (negative = negative energy)
+   spin X, angle of k:             10      30      50      70      90
+   X    0  sides > 0.2  as written   0.996   0.996   0.996   0.996   0.996   other sample differs by up to 0.003
+   X    0  sides > 0.2  split       0.996   0.996   0.996   0.996   0.996   other sample differs by up to 0.003
+   X    1  sides > 0.2  as written   0.994   0.979   0.951   0.925   0.916   other sample differs by up to 0.004
+   X    1  sides > 0.2  split       0.995   0.982   0.956   0.927   0.916   other sample differs by up to 0.003
+   X    3  sides > 0.2  as written   0.991   0.954   0.875   0.797   0.794   other sample differs by up to 0.007
+   X    3  sides > 0.2  split       0.996   0.978   0.925   0.834   0.794   other sample differs by up to 0.007
+   X   10  sides > 0.2  as written   0.985   0.940   0.820   0.692   0.745   other sample differs by up to 0.012
+   X   10  sides > 0.2  split       0.998   0.990   0.959   0.871   0.745   other sample differs by up to 0.012
+   X   30  sides > 0.2  as written   0.979   0.931   0.807   0.643   0.750   other sample differs by up to 0.015
+   X   30  sides > 0.2  split       0.999   0.996   0.984   0.943   0.750   other sample differs by up to 0.010
+   X    0  sides > 0.1  as written   0.993   0.993   0.993   0.993   0.993   other sample differs by up to 0.006
+   X    0  sides > 0.1  split       0.993   0.993   0.993   0.993   0.993   other sample differs by up to 0.006
+   X    1  sides > 0.1  as written   0.994   0.996   0.982   0.966   0.958   other sample differs by up to 0.007
+   X    1  sides > 0.1  split       0.995   0.996   0.984   0.966   0.958   other sample differs by up to 0.006
+   X    3  sides > 0.1  as written   0.995   0.986   0.945   0.892   0.888   other sample differs by up to 0.013
+   X    3  sides > 0.1  split       0.998   0.993   0.967   0.913   0.888   other sample differs by up to 0.010
+   X   10  sides > 0.1  as written   0.993   0.979   0.913   0.824   0.855   other sample differs by up to 0.018
+   X   10  sides > 0.1  split       0.999   0.996   0.981   0.931   0.855   other sample differs by up to 0.008
+   X   30  sides > 0.1  as written   0.984   0.974   0.896   0.801   0.861   other sample differs by up to 0.022
+   X   30  sides > 0.1  split       0.999   0.999   0.992   0.971   0.861   other sample differs by up to 0.016
+demand, as written: holds, smallest ratio 0.643
+demand, split: holds, smallest ratio 0.745

@@ -5,6 +5,7 @@
 - **turbmom (active).** Find one physical rule for how eddies carry momentum, from geometry, fluid properties and
   driving forces alone: one governing equation with no fitted or tuned number (owner, 2026-12-24), one code
   path, no per-flow switch, no validity window. A failing row is evidence of missing physics.
+  **Success (owner, 2026-12-24):** nothing fitted or tuned, and every benchmark row right; the first milestone is more rows than version 1.
   Goal and tiers: [goal.md](reports/turbmom_ops/goal.md).
 - **hyptran (paused).** Hypersonic transition. See `README.md` and `reports/Hypersonic resume notes.md`.
 
@@ -23,6 +24,9 @@ One dimension at a time. **1-D is finished first**, then 2-D, then 3-D, then che
 - 2-D and 3-D work is parked in [parked_2d_3d](reports/turbmom_ops/parked_2d_3d/README.md). From the 2-D stage on, SU2 is
   the solver of record, CFL3D the second checker, and one tensor form of the rule must reproduce its 1-D answers (R11).
 - The README bar is the older in-house reading (benchmark v7) until rows are re-scored, and says so.
+
+**The equation comes first (owner, 2026-12-24).** No new simulation, scored run or other long job starts before version 2's governing equation stands on paper from
+first principles. Paper checks of about a minute go on; what was already running may finish.
 
 Current state and next step: [RESTART.md](reports/turbmom_ops/RESTART.md).
 
@@ -49,7 +53,7 @@ These keep the results believable. They bind every session, and speed is never a
 2. **Freeze before solving.** The rule, constants, pass criteria, grids and tolerances are committed before a held-out
    case is solved. Nothing frozen is changed to get a run through: report the evidence, carry on with the rows it does
    not touch, and mark affected numbers pending until the amendment is judged.
-3. **Nothing is fitted** in version 2 and later: a number comes out of the equations, or it isn't used; the one physical assumption is stated in words. *Version 1 and the comparison models keep the older rule:* fit once. Calibration flows, fitting script and objective are committed before the fit. The set gets a version
+3. **Nothing is fitted** in version 2 and later, to a flow or to any experiment: a number comes out of the equations, or it isn't used, "universal" constants (Kolmogorov, von Kármán) included; the one physical assumption is stated in words. A derived number that disagrees with experiment is a miss; it is never swapped for the measured one (owner, 2026-12-24). *Version 1 and the comparison models keep the older rule:* fit once. Calibration flows, fitting script and objective are committed before the fit. The set gets a version
    name, is used on every row, and calibration rows are reported apart from rows the constants never saw. Every number
    in a rule is labelled in its registry (`constants/<rule>.json`, `tools/constants.py`).
 4. **Nobody marks their own work.** The judge rules on derivations, reservations and results; the referee checks the
