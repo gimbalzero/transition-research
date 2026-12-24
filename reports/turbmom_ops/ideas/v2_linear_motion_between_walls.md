@@ -30,3 +30,18 @@ G_k from the pressure fading of the [seventh form](v2_equation_7.md). A choice, 
 - For shear nothing says this expression is the *right* average, only that it is allowed and exact where shear is absent. No benchmark row is used.
 
 ---
+## Result
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_linear_motion_between_walls.py`.
+
+| Check | Result |
+|---|---|
+| 1. Energy with shear and operators | holds, 9e-16 |
+| 2. Exact without shear | holds, 1e-16 |
+| 3. Is the new expression needed with shear? | yes: the plain real part goes down to -0.59 of its largest value, the new one never below zero |
+| 4. Rotation | holds: 1, 0.5, 0.1, 0.01 at 0, 1, 3, 10 times the loss rate |
+| 5. Ko 1.5 to 1.7 | **2.26: FAILS** (whole memory curve in the same program: 1.73) |
+| 6. Box | holds: -S 0.483 at R_lambda 276, at the very edge of the band |
+
+**The structure stands, the one rate doesn't.** Third time that one rate per swirl misses in Ko (2.03, 3.08, 2.26, each with its own rule for the rate). Next: the structure with a memory that starts flat,
+[pressure as a partner](v2_pressure_partner.md).
