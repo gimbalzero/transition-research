@@ -2,7 +2,7 @@
 
 Kept under 60 lines by the coordinator. Details: [RESTART.md](RESTART.md). Updated 2026-12-23.
 
-**Goal.** One rule for how eddies carry momentum, from geometry, fluid and driving forces; one small set of constants, fitted once. 1-D first: 115 rows, then a final
+**Goal.** One rule for how eddies carry momentum, from geometry, fluid and driving forces; one governing equation, no fitted or tuned number. 1-D first: 115 rows, then a final
 check of two more. Not there yet. **This page gives no scores:** every session reads it at its start, and whoever builds or tests a law must not know them. Scores are in
 the scores files and in `b1d/distance.md`, for those cleared to open them.
 
