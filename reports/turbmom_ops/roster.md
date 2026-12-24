@@ -58,3 +58,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ottilie** | prior art and low-Reynolds facts for card 1 of idea round two | near-wall turbulence, sources | quick to say "not found" | done: N2; turbulence is reported below the law's own limit |
 | **Benedikt** | the deductible, form F3g | judge | neutral | done: unsound, form closed, idea open |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
+| **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
