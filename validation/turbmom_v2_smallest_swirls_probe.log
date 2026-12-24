@@ -1,0 +1,7 @@
+factor 0.25: steady True  R_lambda 171  -S 0.792  Ko 1.28
+factor 0.50: steady True  R_lambda 212  -S 0.747  Ko 1.61
+factor 1.00: steady True  R_lambda 263  -S 0.682  Ko 2.03
+factor 1.50: steady True  R_lambda 299  -S 0.635  Ko 2.32
+factor 2.00: steady True  R_lambda 327  -S 0.599  Ko 2.56
+factor 4.00: steady True  R_lambda 405  -S 0.501  Ko 3.22
+any factor tried with -S at most 0.63 and Ko at most 1.7: no

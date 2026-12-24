@@ -22,29 +22,30 @@ S = <(du/dx)^3> / <(du/dx)^2>^(3/2). In a steady state it follows from the energ
 - A miss counts against the fifth form in the flow it was built from, after a judge's check.
 
 ---
-## Result (after the run; not judged yet)
+## Result
 
-Script and log: `validation/turbmom_v2_smallest_swirls.py`.
+**Judged SOUND WITH LIMITS** ([report](../judge/version2_smallest_swirls_audit.md)). Script and log: `validation/turbmom_v2_smallest_swirls.py`; probe: `validation/turbmom_v2_smallest_swirls_probe.py`.
 
 | Demand | Result |
 |---|---|
-| 1. Balance and grids | holds: 0.2% or better; two grids agree within 0.1% in S |
-| 2. -S between 0.48 and 0.63 | **0.682 at R_lambda 263: FAILS**, 8% above the top, 15% above the highest of the three fits |
-| 3. Stirring size | holds: 0.683, 0.682, 0.682 at R_lambda 438, 263, 154 |
+| 1. Balance and grids | holds: 0.2% or better; two grids agree within 0.1% in S. The judge's own program gives the same number |
+| 2. -S between 0.48 and 0.63 | **0.682 at R_lambda 263: FAILS** |
+| 3. Stirring size | holds, but nearly empty: S can't depend on it once the sizes are far apart |
 
-As said beforehand, -S doesn't grow with R_lambda, where the measured value does.
+**What may be said (the judge's words):** "In steady box turbulence at R_lambda 263 the fifth form gives -S = 0.68. Simulations give 0.52 to 0.57 there. It fails its own pass mark,
+by 20% or more against the source's table. With Ko = 2.03 against about 1.5 to 1.7 this is its second miss in the flow it was built from."
+**The fifth form as written is refuted as a quantitatively right equation for box turbulence.**
+Its main idea is **weakened, not refuted**: "In the one version tested, with viscosity shortening the memory in which size change is gathered, it fades the smallest swirls too slowly and
+the middle range too fast." Walls: untouched by measurement; "a form that misses in box turbulence can't be the final equation; how it does between walls is unknown."
 
-**Mistakes on the way.** The first program had left k^2 out of the fading rate; its answer (0.11) was thrown away. It was found because the spectrum looked wrong, before the
-demands were compared, and a power law with a known answer is now a check (0). The stirring size was moved from 0.005 to 0.008 because the first landed at R_lambda 370, outside the
-range asked for; by then a rough -S of 0.68 had been seen. Demand 3 shows that this choice doesn't matter.
+**Corrected after the ruling.** The first version compared with three fits and called the miss 8%. The source's own table 2 has 0.519 at R_lambda 257 and 0.569 at 268, better resolved.
+The miss is **20 to 31%**. It shrinks to about 6% at 675, because the measured value grows and the form stays flat.
 
-**What it points to** (trial, not in the committed log, 40 sizes, one grid). With the whole fading law multiplied by a number:
+**What it points to**
+- Multiplying h by one number between 0.25 and 4 never brings -S and Ko into their bands together (probe log). Stronger fading mends S and spoils Ko, weaker the reverse.
+- The judge traced much of the miss in S to one ingredient: viscosity inside h's own memory. It makes h die as 1/k^2 among the smallest swirls. Without it -S is 0.596. That is a
+  diagnosis made after the answer was known, not a repair, and Ko stays 2.03.
+- Missing bursts can't be blamed: the classical closure of this type, with one fitted number, gives 0.51 and Ko 1.62 (judge's run).
 
-| Factor | -S (asked 0.48 to 0.63) | Ko (measured 1.5 to 1.7) |
-|---|---|---|
-| 0.5 | 0.75 | 1.61 |
-| 1 (the form) | 0.68 | 2.03 |
-| 2 | 0.60 | 2.56 |
-
-The two misses pull in opposite directions: in the middle of the range swirls forget each other too fast, at the viscous end too slowly. **No one strength mends both**, among those tried.
-The factor is a probe, not a proposal: nothing is tuned.
+**Mistakes on the way.** The first program had left k^2 out of the fading rate; its answer (0.11) was thrown away before the demands were compared, and a power law with a known answer
+is now a check (0). The stirring size went from 0.005 to 0.008 because the first landed at R_lambda 370; a rough -S of 0.68 had been seen by then. The judge counts both as repairs.
