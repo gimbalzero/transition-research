@@ -19,3 +19,18 @@ by the shear is left out on both sides). First-order change of the exchange at o
 4. **Both numbers within 10% of the exact-motion closure. If not, the one-time family with noise that doesn't read the state is finished for shear** (Marta's line), pending an independent examiner, since rule 6 bars its makers from declaring it dead.
 
 ---
+## Result
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_timed_family_shear.py`. After a first run that was stopped for being too slow (no output), only the speed was changed.
+
+| Check | Result |
+|---|---|
+| 1. Zero order equal; energy | holds: 3e-15; 6e-11 |
+| 2. Pure turning gives nothing | holds: 3e-9 |
+| 3. Two grids | holds: equal to all printed digits |
+| 4. Within 10% of exact motion | **FAILS**: axial stretching +131%, plane stretching -69% |
+
+**Reading.** Adding up all triads doesn't save the timed family. It gives more than twice the right change in one kind of stretching and a third of it in the other, so no change of timing mends both: one factor can't be 0.43 and 3.2.
+"Right" here means the closure with exact linear motion, not a measurement. Left out on both sides: the change of the memory itself.
+
+**Status.** By Marta's line this family is finished for shear; that word belongs to an examiner who made neither form.

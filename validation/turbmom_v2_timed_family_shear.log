@@ -1,0 +1,10 @@
+coefficients add to 4e-16; (1) zero order differs by 3e-15, energy 6e-11: holds
+axial    grid 32: exact motion    2.89676   one-time, timed    6.68638
+axial    grid 48: exact motion    2.89676   one-time, timed    6.68638
+plane    grid 32: exact motion    1.13425   one-time, timed    0.34920
+plane    grid 48: exact motion    1.13425   one-time, timed    0.34920
+turning  grid 32: exact motion    0.00000   one-time, timed    0.00000
+turning  grid 48: exact motion    0.00000   one-time, timed    0.00000
+(2) turning over stretching 3e-09: holds
+(3) grids differ by 0.0%: holds
+(4) one-time against exact motion: axial +131%, plane -69%, asked within 10%: FAILS

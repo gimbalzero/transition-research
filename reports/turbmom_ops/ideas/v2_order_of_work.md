@@ -19,3 +19,14 @@ Each step stands on paper and is judged before the next one leans on it. No new 
 **What broke (rule 6):** squeezing two times into one. Each attempt replaced the exact motion between two times by one operator at one time, and the state R stood in the wrong place between its two halves.
 **The lead written here first (Kraichnan's random coupling) was partly tried before** and forgot too fast; see [one or two times](v2_one_or_two_times.md), which also shows that the one-time family doesn't follow weak
 shear or turning triad by triad. Open: a long memory in a model that keeps both times and stays non-negative (Marta).
+
+## Where step 1 stands (2026-12-24, late)
+| Family | Main flow and rotation | Averages never negative |
+|---|---|---|
+| Exact motion in the three-swirl correlation ([eighth form](v2_equation_8.md)) | right by construction | **no**: clearly negative in a small box with its own fading |
+| One moment in time ([timed](v2_timed_family_shear.md)) | **no**: +131% and -69% in weak stretching | guaranteed |
+| Random coupling, both times (archive) | right by construction | guaranteed, but forgets 2.6 to 5.6 times too fast |
+
+**Choice of the coordinator for the next try:** start from the first family, because it has the physics right, and ask for the missing guarantee in words: *no swirl can give away motion it doesn't have.* Where the exact exchange respects
+that, nothing changes. Where it doesn't, the nearest exchange that does and still conserves energy takes its place. No number enters, but "nearest" is a choice that has to be argued, not picked by result. To be fixed before it is
+tried: what nearest means, that it isn't active in round turbulence, and how often it acts. If it acts most of the time near walls, it is a crutch and is dropped.
