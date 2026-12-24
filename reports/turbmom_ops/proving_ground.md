@@ -4,6 +4,10 @@
 as a screen that warns. It is not upheld as an automatic rejector.** It is not the benchmark: no scored row, no score, no total, no ranking. Code:
 `tools/proving_ground.py`, `src/turbmom/pg_*.py`. Controls: `tests/test_proving_ground.py`; their tables: `validation/turbmom_proving_ground.log`.
 
+**Since 2026-12-24 the goal allows no fitted, tuned or measured number** ([goal](goal.md)). For a law of that goal `CONSTANTS` holds only numbers that come out
+of the governing equations, each with its derivation as its source, or stays empty. `evaluate` then shows a distance from data and nothing else: a number changed
+because of what it printed is a tuned number. Declared constants and "calibration" below are for version 1 and the standard models.
+
 ## Two commands
 ```
 python tools/proving_ground.py my_law.py                              # development: exact checks only, no data read; as often as you like
