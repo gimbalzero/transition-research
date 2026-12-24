@@ -17,6 +17,8 @@
 > 6. compatible with the y² law for the source of wall-normal vorticity;
 > 7. no number from data, no choice made by looking at data.
 >
+> **Candidate for H: [size change](v2_size_change.md).**
+>
 > The test-field rate meets 2, 4, 5 and 7. The cube root of the first form meets 1, 2, 3 and 4, misses 6, and its number is borrowed.
 
 Replaces [the first form](v2_equation.md) (judged UNSOUND, closed). Target: one equation for 1-D flows, nothing fitted to a flow or an experiment. **No velocity profile has been computed.** Built from known parts (Kraichnan's random-coupling and test-field models, 1961 and 1971, from memory, not re-read). What may be new is only the combination next to a wall; not searched.

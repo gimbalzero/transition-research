@@ -1,0 +1,17 @@
+(0) vorticity modes right: True
+(1) uniform carrying gives no fading: True  (uncommuted size 3.0)
+(2) |C u|^2 with 20, 40, 80, 160 and (shown only) 320 result modes:
+    u-mode  1:    0.9446   0.9537   0.9621   0.9691   0.9748
+    u-mode  5:    1.1977   1.2989   1.4158   1.5236   1.6191
+    u-mode 10:    2.7330   2.7500   2.7504   2.7504   2.7504
+    FAILS
+(3) |C^T C u| with 20, 40, 80, 160 u-modes:
+    u-mode  1:    1.7530   1.7541   1.7545   1.7546
+    u-mode  5:    2.0098   2.0150   2.0167   2.0178
+    u-mode 10:    3.3436   3.5285   3.5288   3.5288
+    holds
+(4) growth with the mode number of the stirring swirl: l^0.87: holds
+diagnosis: shares |M|^2 of the result modes without the logarithm fall as
+    u-mode  1:  m^-1.64 (20 to 80), m^-1.72 (80 to 320)
+    u-mode  5:  m^-1.52 (20 to 80), m^-1.72 (80 to 320)
+    u-mode 10:  m^-7.60 (20 to 80), m^-4.59 (80 to 320)
