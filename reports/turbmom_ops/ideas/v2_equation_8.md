@@ -52,3 +52,20 @@ started to turn isn't unchanged. In a steady flow, the case of our benchmark, it
 Keep the three-swirl correlation as a quantity of its own: dT/dt = -M T + σ(R), T = 0 at the start. **Its steady states are exactly those of the eighth form** (with one loss rate), but nothing is taken as unchanged.
 - **D. Same nearly one-component starts, same cases: lowest eigenvalue above -1e-3 in every case with a decaying correlation.** If yes, B was the shortcut's fault. If no, the closure itself is at fault, and near walls it is in danger.
 - E. Where it settles (followed for 40 loss times): is the steady state non-negative? Reported.
+
+## Result of the second test
+
+| Part | Result |
+|---|---|
+| D. Correlation kept as a state, nearly one-component starts | **holds**: lowest -2e-16 (rounding) in all eight cases, where the shortcut went to -1.1 |
+| E. After 40 loss times | non-negative in all eight. But the exchange still differs from the eighth form's by 10 to 78% |
+
+**Reading.** In these cases the negative values came from taking the state as unchanged over the memory, not from the closure with its correlation kept.
+**What E means isn't settled.** These flows are held at constant energy by a drag that acts on the correlation too, and may not be steady after 40 loss times. So "same steady states" was not shown here; it is exact
+only without drag and once steady.
+
+**So the eighth form is now stated with the correlation kept:** dT/dt = -M T + σ(R), and item 3 above is its steady state. That is what a benchmark row needs.
+
+## Limits of both tests
+One loss rate per wave put in by hand, not h_s; few and large waves; the mean flow doesn't move the wave vectors; no walls; eight cases; second component 1e-3, not zero. **No proof** that averages stay non-negative.
+In the steady state of a wall flow it must be checked each time.

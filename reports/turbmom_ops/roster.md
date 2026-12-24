@@ -68,7 +68,8 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Ines** | how a swirl is forgotten: a new derivation of the fading rate | inventor | statistical physicist; asks what is conserved before what is lost; distrusts a rate nobody could measure | done: four candidates, one parked |
 | **Emil** | version 2's seventh form | judge | neutral | done: sound with limits, unsolved |
 | **Greger** | version 2: rotation and shear inside the exchange | judge | neutral | done: one sound with limits, two unsound |
-| **Marta** | version 2: long memory that keeps averages non-negative | stochastic processes | wants a guarantee, not a hope | at work |
+| **Marta** | version 2: long memory that keeps averages non-negative | stochastic processes | wants a guarantee, not a hope | done: report stored |
+| **Halvard** | version 2: eighth form | judge | neutral | at work |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |
 | **Thora** (brief and report say "Ruth", a name already taken) | changes to the test bench, second and last round | judge | neutral | done: upheld with limits, a screen that warns |

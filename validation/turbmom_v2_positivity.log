@@ -20,3 +20,13 @@ one-component  stretch  3.0 turn 10.0: lowest eigenvalue  -5.3e-02 and  -5.5e-02
 (A) start round, lowest -1.6e-07, asked above -1e-6: holds
 (B) start nearly one-component, lowest -1.1e+00: reported
 (C) energy of the exchange 1e-16: holds
+the three-swirl correlation kept as a state, start nearly one-component:
+    stretch  0.3 turn  0.0: lowest on the way   0.0e+00 and   0.0e+00   at the end   6.8e-05   exchange at the end against the eighth form's: 9.9% off
+    stretch  1.0 turn  0.0: lowest on the way   0.0e+00 and   0.0e+00   at the end   1.1e-12   exchange at the end against the eighth form's: 30.9% off
+    stretch  0.0 turn  1.0: lowest on the way   0.0e+00 and   0.0e+00   at the end   3.4e-01   exchange at the end against the eighth form's: 15.4% off
+    stretch  0.0 turn  3.0: lowest on the way   0.0e+00 and   0.0e+00   at the end   2.8e-01   exchange at the end against the eighth form's: 36.5% off
+    stretch  0.0 turn 10.0: lowest on the way   0.0e+00 and   0.0e+00   at the end   1.3e-01   exchange at the end against the eighth form's: 78.3% off
+    stretch  1.0 turn  3.0: lowest on the way   0.0e+00 and   0.0e+00   at the end   1.7e-16   exchange at the end against the eighth form's: 24.3% off
+    stretch  3.0 turn  3.0: lowest on the way  -1.2e-16 and  -1.9e-16   at the end  -9.9e-18   exchange at the end against the eighth form's: 70.4% off
+    stretch  3.0 turn 10.0: lowest on the way   0.0e+00 and   0.0e+00   at the end   1.5e-36   exchange at the end against the eighth form's: 43.0% off
+(D) lowest -1.9e-16, asked above -1e-3: holds
