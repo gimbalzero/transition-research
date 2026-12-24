@@ -1,0 +1,17 @@
+(1) uniform dissipation, first 8 eigenvalues of H^3/c^3 right to 1e-8: True
+(2) H positive in every case: True
+largest real part (negative = memory fades), units u*|k|;  angle        0       30       60       80       90
+   K0 0.2 grid 48                                           -0.193   -0.192   -0.190   -0.188   -0.183
+   K0 0.2 grid 72                                           -0.201   -0.200   -0.195   -0.188   -0.185
+   K0 0.4 grid 48                                           -0.152   -0.151   -0.150   -0.148   -0.145
+   K0 0.4 grid 72                                           -0.157   -0.156   -0.151   -0.149   -0.147
+   K0 0.8 grid 48                                           -0.120   -0.119   -0.119   -0.117   -0.115
+   K0 0.8 grid 72                                           -0.121   -0.121   -0.119   -0.117   -0.117
+   K0 2.0 grid 48                                           -0.087   -0.087   -0.086   -0.085   -0.085
+   K0 2.0 grid 72                                           -0.086   -0.086   -0.086   -0.086   -0.085
+(3) no growing memory: holds
+largest passing growth of energy, fine grid:
+   K0 0.2        1.0       1.0       1.2       1.4       1.4
+   K0 0.4        1.0       1.0       1.0       1.0       1.0
+   K0 0.8        1.0       1.0       1.0       1.0       1.0
+   K0 2.0        1.0       1.0       1.0       1.0       1.0

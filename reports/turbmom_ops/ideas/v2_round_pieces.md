@@ -26,6 +26,8 @@ Rotation enters nowhere by hand: no coefficient, no switch. R = −2 × rotation
 ## Second check: small eddies in weak shear (same night; **not blind**, the measured values were read first)
 
 Script and log `validation/turbmom_v2_round_pieces_small.*`. Small eddies feel the shear weakly, so the answer follows by hand (first order). How lopsided they become is given by two numbers: A1 (stretching) and A2 (energy by direction). Measured in a simulation and a wind tunnel, as quoted by Yoshida, Ishihara & Kaneda (2003).
+**Correction, same night:** the first version of this section used only the smaller simulation. Against the larger one A1 is off by 1.3 stated errors, A2 by 5.8 (24% too large), the ratio by 1.9, and the small-eddy stress is only 5% low, so the "quarter too low" below doesn't stand as an explanation of LOOP13. The full theory's bad A2 holds only for an endless range of sizes; for realistic ranges its authors estimate about −0.1 and −0.3.
+
 Exact: the forcing. Assumed: round pieces, one break-up rate per size, **and** that an eddy's life equals the memory time of the published theory (LRA; I = 1.187, Ko = 1.722, both derived there, not measured).
 
 | | A1 | A2 | A2/A1 |
@@ -33,6 +35,7 @@ Exact: the forcing. Assumed: round pieces, one break-up rate per size, **and** t
 | Round pieces, nothing fitted | −0.163 | −0.596 | 3.67 |
 | Simulation | −0.16 ± 0.03 | −0.40 ± 0.06 | 2.5 |
 | Wind tunnel | −0.17 | −0.45 | 2.65 |
+| Larger simulation (their eq. 78; read later the same night) | −0.15 ± 0.01 | −0.48 ± 0.02 | 3.2 |
 | The published theory in full | −0.120 | 0.009 | −0.07 |
 
 - **A1 agrees** (2% from the simulation's value, whose own error is 19%). **A2 misses** by 3.3 of the simulation's stated errors.
@@ -41,4 +44,4 @@ Exact: the forcing. Assumed: round pieces, one break-up rate per size, **and** t
 - The stress from small eddies comes out about a quarter low (−0.036 against −0.048 and −0.049): the same direction as the older sized version's miss (LOOP13, 39% low). A possible cause of it, not shown to be the cause.
 - The value 0.55 to 0.65 was seen after the fact. It may not be put in as a number.
 
-**Next, on paper:** derive from the equations how fast each kind of lopsidedness is lost when three waves interact, and see whether the direction part goes faster, by how much, without a number put in. The published theory in full gets A2 wrong altogether, so it can't simply be adopted.
+**Then:** a rate that depends on size and dissipation alone can't feel spin in a round state, while the exact three-wave equations can. The candidate moved to [the equation page](v2_equation.md).

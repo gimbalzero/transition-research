@@ -12,7 +12,7 @@ Last rewritten 2026-12-22, about 19:35 UTC; "Now", version 2's state, "Next" and
 - Five paper forms for the wall layer tried tonight, all failed their lines: [blocking](ideas/v2_wall_blocking.md), [pressure](ideas/v2_pressure_transfer.md), [supply and carriage](ideas/v2_supply_carriage.md), [streak length](ideas/v2_streak_length.md),
   [working energy](ideas/v2_working_energy.md). No sixth patch on the same four channels.
 - **The whole project has that goal now** (main at 4923cec). A judge ruled Clara's one-equation page [unsound as written, core upheld](judge/version2_one_equation_derivation.md): rotation has to be in the equation; Clara corrects the page.
-- **Equation first (owner):** no new simulation or long job before the governing equation stands on paper. First assumption tried: [the pieces of a broken eddy start round](ideas/v2_round_pieces.md); it handles rotation on paper, the break-up rate is open.
+- **Equation first (owner):** no new simulation or long job before the governing equation stands on paper. First assumption tried: [the pieces of a broken eddy start round](ideas/v2_round_pieces.md); it handles rotation on paper, the break-up rate is open. **Current candidate: [the equation page](ideas/v2_equation.md)**, with its list of what is missing.
 - **Six idle sessions archived 01:20 UTC** (Maya, Freya, Ravi, Rosa, Walter, Felix), after checking that every last commit is on GitHub. Open: Ada, Clara, Theo, Simon. Left undone by them, for a fresh session if still wanted: idea round one (a5ff2c93, 026be39, 7598a42; no verdicts),
   the row runner's next step after the full CI run (4b37dd1), a repair of the second Reynolds-stress code if its replay fails (94a51cd).
 
