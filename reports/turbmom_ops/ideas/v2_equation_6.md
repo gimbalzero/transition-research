@@ -30,3 +30,18 @@ later "LMFA" of Bos & Bertoglio are of this kind. **No novelty is claimed in the
 **Not blind.** Known beforehand: Ko 1.72 of the full-memory theory, and -S 0.48 for a mixed variant (full memory for the rates, one rate in the triad). Expected: near both bands, either side.
 
 ---
+## Result
+
+Unjudged. Script and log: `validation/turbmom_v2_pressure_fading.py`. The pressure source, taken at random directions, gives the formula's fading rate within 0.1%, coefficient included.
+
+| Demand | Result |
+|---|---|
+| 1. Ko 1.5 to 1.7 | **3.08: FAILS** |
+| 2. -S 0.48 to 0.63 at R_lambda 240 to 300 | **0.320 at 476: FAILS**; balance and grids hold |
+| 3, 4. Between walls | not worked out: the form is closed |
+
+**The sixth form is refuted for box turbulence, by its author's own test.** Worse than the fifth form in both numbers.
+
+**The assumption that broke:** *one rate per swirl.* The same pressure fading with its full memory in time is Kaneda's theory and gives Ko 1.72 and -S 0.61 ([box](v2_lra_box.md)). Pressure needs time
+to act: at first the loss grows with the square of time. One constant rate, set to its late value, makes swirls forget from the first instant, much too early.
+The [seventh form](v2_equation_7.md) drops that assumption.

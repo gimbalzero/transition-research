@@ -1,0 +1,8 @@
+(0) fading from the pressure source itself over the formula: 1.000 0.999: holds
+    that power law in the box program: flux 0.998, ends of the range cut off: holds
+(1) Ko = 3.078, h = 1.803 k^(2/3), asked 1.5 to 1.7: FAILS
+coarse                           steady True  R_lambda 477  -S 0.320  dissipation/stirring 1.0015  sum of transfer 0.0015  peak of k^2 E at k = 0.12
+fine                             steady True  R_lambda 476  -S 0.320  dissipation/stirring 1.0001  sum of transfer 0.0001  peak of k^2 E at k = 0.11
+stirred at a quarter of the size steady True  R_lambda 1249  -S 0.319  dissipation/stirring 1.0012  sum of transfer 0.0012  peak of k^2 E at k = 0.11
+(2) balance and grids: holds
+    -S = 0.320 at R_lambda 476, asked 0.48 to 0.63 between 240 and 300: FAILS
