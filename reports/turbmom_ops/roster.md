@@ -61,6 +61,6 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Thandiwe** | version 2's first full equation | judge | neutral | done: unsound, form closed |
 | **Lucian** | version 2's second form | judge | neutral | done: unsound; energy part sound |
 | **Rafael** | the missing fading rate | mathematical physicist, inventor | thinks from invariance; a clean derivation before a clever one | done: three candidates, best is size change |
-| **Oona** | version 2's third form | judge | neutral | running |
+| **Oona** | version 2's third form | judge | neutral | done: unsound as ready to solve; energy part sound |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |

@@ -1,5 +1,7 @@
 # Version 2, third form of the equation (2026-12-24, screen-grade, not judged, not solved)
 
+> **Judge: UNSOUND as ready to solve** ([report](../judge/version2_equation_3_derivation.md)): noise weight not given, place of the memories in T open, and streaks set each other's fading rate (3.96 of 5.32 in a made-up state; exact 0), so "streaks are passive: holds" is withdrawn. Conservation and positivity sound with conditions; Ko = 2.07 confirmed. The impossibility argument at the end of the demands holds only together with "equal answers in every frame". **Continued in [the fourth form](v2_equation_4.md).**
+
 One equation for 1-D flows with smooth walls, nothing fitted to a flow or an experiment. **No velocity profile has been computed from it.** Assembled from what survived of the [first](v2_equation.md) and [second](v2_equation_2.md) forms.
 
 ## The equation

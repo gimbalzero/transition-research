@@ -1,0 +1,8 @@
+(1) streaks don't fade each other: holds
+(2) no mixing of u with v, w, no extra rule: holds
+(3) turning over straining, stirrer 10, 100, 1000 times larger: 3.4e-03 3.4e-05 3.4e-07: holds
+(4) OUTPUT, nothing put in: Kolmogorov constant Ko = 1.766 (coarse 1.766): converged
+(5) between walls, u-mode  1, 40, 80, 160, 320 result modes:   0.1186   0.1295   0.1377   0.1443
+(5) between walls, u-mode  5, 40, 80, 160, 320 result modes:   0.6386   0.6609   0.6836   0.7041
+(5) between walls, u-mode 10, 40, 80, 160, 320 result modes:   2.6890   2.6900   2.6905   2.6909
+    settles within 2%: FAILS, worst 6.4%;  growth with the stirrer's mode number l^0.85: holds
