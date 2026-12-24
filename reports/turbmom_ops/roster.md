@@ -61,3 +61,4 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Otto** | examination of the wall-layer cards (Clara) | examiner | neutral | done |
 | **Alva** (called Marta in files of 2026-12-23) | one mechanism for the wall layer (Clara) | hydrodynamic stability, near-wall streaks | thinks in life cycles; likes a mechanism one could film | done: form dead, idea parked |
 | **Idris** | the same question, separately (Clara) | statistical physics, transport theory | asks what is conserved and what is counted | done: form dead, idea parked |
+| **Harriet** | annulus error limits, from the sources | judge | neutral | done: limits stand |

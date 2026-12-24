@@ -175,7 +175,7 @@ The survivor, "the deductible": each transfer of momentum has the size set by th
 - **It is the first form here that mends the low end without spoiling the pipes. It isn't confirmed:** every condition where it holds had been looked at. Status: *not killed, not tested.*
 - *Speaks against it:* it is too low at 298 and 396, the only flows nobody had looked at, close to the limit; the shear on the flat plate rises by about 0.04 where the data show none (undecided); its floor and its pipe exponent were chosen after sight, and moving the floor by 1.5 either way kills it.
 - *Common to all six:* no pipe term derived from the core, and one underived length of 25 to 60 wall units.
-- **So E4 has one candidate form, no test version yet.** Next: prior art and a fresh judge (coordinator, Maya).
+- **Judged since: UNSOUND, form closed,** the idea neither supported nor refuted ([report](https://github.com/gimbalzero/transition-research/blob/6b6ad6d/reports/turbmom_ops/judge/deductible_derivation.md)). In a channel it reads the stress at one edge; its effect fades too slowly with Re_τ and causes its own miss on the plates. **E4 again has no form.** What follows for version 2: [one equation](version2_one_equation.md).
 
 **Against one mechanism for both** (Nadia's opinion, 3 to 1): the shape error stays in Couette flow and hardly changes from Re_τ 1000 to 5186, while the low-Reynolds-number response is absent in one and gone in the other. The inventors work from [the neutral brief](../ideas/brief_wall_layer.md) and don't know this.
 
