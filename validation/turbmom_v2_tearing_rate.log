@@ -1,0 +1,3 @@
+(a) Ko with the largest swirls cut at 0.01 and 0.001 of k: 1.342, 1.343: holds
+(b) two grids: Ko 1.3428, 1.3428: holds
+(c) OUTPUT, nothing put in:  Kolmogorov constant Ko = 1.343;  swirl rate A = 0.343, squeezing rate B = 0.742 (units e^(1/3) k^(2/3))

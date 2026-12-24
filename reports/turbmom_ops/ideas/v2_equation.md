@@ -1,6 +1,6 @@
 # Version 2, the candidate equation on one page (2026-12-24, screen-grade, not judged, not solved)
 
-> **Status 2026-12-24, about 02:00 UTC: this form is closed.**
+> **Status 2026-12-24, about 02:00 UTC: this form is closed; the next is [the second form](v2_equation_2.md).**
 > - **Judge: UNSOUND** as a derivation ([report](../judge/version2_equation_derivation.md)). The memory step is at least five choices, not one; the operator doesn't follow from the sentence; c is a chosen match to another closure, not derived for this one; H needs a projection the page didn't state and breaks an exact limit at the wall (the source of wall-normal vorticity vanishes as y², H doesn't).
 > - **It misses its own demand on positive energy under shear** (`validation/turbmom_v2_positive_shear`, written before the run): from S/(e^(1/3)k^(2/3)) = 6 up, what some empty waves receive is clearly negative, worst for waves across the flow; the first miss, for helping spin, is within scatter at 3. A first run was discarded for a sampling fault, the demand kept.
 >   **What this does and doesn't show:** the demand takes step 3 as settled at every instant. In that version energy can go negative. With step 3 followed in time, as written, an empty wave has no settled memory, and the received share needn't be positive for the energy to stay positive (identity in DERIV_LRA_T.md, 9.21). So negative energy in a state the full equation can reach is **not shown**, and positivity isn't shown either. The spin check has the same limit.
