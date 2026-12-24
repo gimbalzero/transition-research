@@ -4,7 +4,7 @@ Demands written before the run:
  (b) exchange = the same thing summed triad by triad from the plain definition, own code without transforms (1e-9);   (c) it conserves energy (1e-10 of what is received);
  (d) h Hermitian and non-negative (1e-12);   (e) streaks 5 times stronger change neither h of waves with kx = 0 nor what the cross-flow motion there gets, if nothing varies along x (1e-12);
  (f) no negative energy after 100 steps with shear (1e-12 of the largest);   (added after the first run, which passed (a) to (f): the fading rate against a plain sum in (b), and the control in (e))
- (g) the sum over s gives 1/x: error on the range used (printed; below 1%)."""
+ (h) (with the faster code) mirror symmetry 1e-10, single precision 1e-4;   (g) the sum over s gives 1/x: error on the range used (printed; below 1%)."""
 import os
 import sys
 
@@ -160,11 +160,19 @@ print("(e) control that must fail, the same with motion varying along x: %s (h c
 
 p = Plane(6, 6, 5.0, 3.0, 7, 0.02, ns=6)
 um = (p.phi.T * p.w) @ (10 * (1 - p.y ** 2))
-L, R = p.linear(um), state(p)
+R = state(p)
 for _ in range(100):
-    R = p.step(R, L, 0.01)
+    R, um = p.step(R, um, 0.01)
 ev = np.linalg.eigvalsh(R)
 say("(f) no negative energy after 100 steps with shear", -ev.min() / ev.max(), 1e-12)
+q = [Plane(6, 6, 5.0, 3.0, 7, 0.02, ns=6, mirror=m, single=o) for m, o in ((False, False), (True, False), (True, True))]
+R = state(q[0]) * (q[1].keepF > 0)
+for a in q:
+    a.h = (state(a)[:, :a.Nd, :a.Nd] if a is q[0] else q[0].h) * (q[1].keepS > 0)
+o = [a.exchange(R) for a in q]
+dif = lambda a, b: max(np.abs(x - y).max() / np.abs(x).max() for x, y in zip(a, b))
+say("(h) using the mirror symmetry of a channel changes nothing", dif(o[0], o[1]), 1e-10)
+say("(h) single precision products", dif(o[0], o[2]), 1e-4)
 x = np.geomspace(1, 1e4, 400)
 for n in (8, 12, 16, 24):
     s, g = expsum(1, 1e4, n)

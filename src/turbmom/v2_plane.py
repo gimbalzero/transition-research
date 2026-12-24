@@ -30,8 +30,11 @@ def expsum(xmin, xmax, n):
 
 
 class Plane:
-    def __init__(self, Nx, Nz, Lx, Lz, Nv, nu, ns=12, workers=4):
-        self.nu, self.ns, self.workers = nu, ns, workers
+    def __init__(self, Nx, Nz, Lx, Lz, Nv, nu, ns=12, workers=4, mirror=False, single=False):
+        """mirror: R is unchanged by y -> -y (true for the averages of a plain channel); products are then formed for one half of the first height.
+        single: products and transforms in single precision, matrices of each wave in double"""
+        self.nu, self.ns, self.workers, self.mirror = nu, ns, workers, mirror
+        self.ct, self.rt = (np.complex64, np.float32) if single else (complex, float)
         self.Kx, self.Kz = Nx // 2 - 1, Nz // 2 - 1
         self.Mx, self.Mz = 3 * Nx // 2, 3 * Nz // 2
         ix, iz = np.meshgrid(np.arange(-self.Kx, self.Kx + 1), np.arange(0, self.Kz + 1), indexing="ij")
@@ -42,7 +45,10 @@ class Plane:
         self.nw = len(self.kx)
         self.mult = np.where(self.iz > 0, 2.0, 1.0)     # stored waves stand for -k too, except on kz = 0 where both are stored
         self.Nd = Nv + 2
-        self.y, self.w = G.leggauss((3 * (Nv + 3)) // 2 + 2)
+        ny = (3 * (Nv + 3)) // 2 + 2
+        ny += ny % 2
+        self.y, self.w = G.leggauss(ny)
+        self.nh = ny // 2 if mirror else ny
         self._bases(Nv)
         self.h = np.zeros((self.nw, self.Nd, self.Nd), complex)
 
@@ -81,11 +87,14 @@ class Plane:
         self.V = self.nu * (self.k2[:, None] + self.mu)
         self.lnL = 0.5 * np.log(self.k2[:, None] + self.mu)
         self.stokes = np.einsum("wcna,wn,wcnb->wab", U.conj(), self.V, U)
+        sv, sn = -((-1.0) ** np.arange(Nv)), (-1.0) ** np.arange(self.Nd)           # sign of each basis field under y -> -y
+        sg = np.r_[sv, sn]
+        self.keepF, self.keepS = (2.0 * (sg[:, None] == sg), 2.0 * (sn[:, None] == sn)) if self.mirror else (1.0, 1.0)
         self.dphi3 = np.stack([1j * self.kx[:, None, None] * self.phi, np.repeat(self.dphi[None], self.nw, 0) + 0j, 1j * self.kz[:, None, None] * self.phi], 1)
 
     # ---- transforms: coefficient of each stored wave <-> values on the padded (x, z) grid, sum convention
     def phys(self, f):
-        g = np.zeros((self.Mx, self.Mz // 2 + 1) + f.shape[1:], complex)
+        g = np.zeros((self.Mx, self.Mz // 2 + 1) + f.shape[1:], self.ct)
         g[self.ix % self.Mx, self.iz] = f
         return sf.irfft2(g, s=(self.Mx, self.Mz), axes=(0, 1), workers=self.workers) * (self.Mx * self.Mz)
 
@@ -106,51 +115,62 @@ class Plane:
 
     def exchange(self, R, update_h=True):
         """returns D (damping operator, dR = D R + h.c.), Q (what is received) and the new h"""
-        nw, ny, F = self.nw, len(self.y), self.F
-        P = np.einsum("wcna,wnm,wcmb->wab", self.U.conj(), self.h, self.U) + self.stokes
+        nw, ny, nh, F, ct = self.nw, len(self.y), self.nh, self.F, self.ct
+        if self.mirror:
+            assert np.abs(R * (self.keepF == 0)).max() <= 1e-10 * np.abs(R).max(), "state is not mirror symmetric"
+        P = np.einsum("wcna,wnm,wcmb->wab", self.U.conj(), self.h, self.U, optimize=True) + self.stokes
         lam, X = np.linalg.eigh((P + herm(P)) / 2)
         T = self.h + self.V[:, :, None] * np.eye(self.Nd)
         le, Y = np.linalg.eigh((T + herm(T)) / 2)
         s, g = self.nodes(np.r_[lam.ravel(), le.ravel()])
         D, Q, hn = np.zeros_like(R), np.zeros_like(R), np.zeros_like(self.h)
-        Gt = (self.Gs * (MULT[:, None] * self.w)[None, :, :, None]).reshape(nw, 6 * ny, self.M)
-        Fw = F * np.tile(self.w, 3)[None, :, None]
+        wF = self.w[:, None]
+        Gall = (self.Gs * (MULT[:, None] * self.w)[None, :, :, None]).astype(ct)                       # (wave, 6, y, a)
+        Gh = herm(Gall[:, :, :nh]).copy()                                                          # (wave, 6, a, y half)
+        Fc = F.reshape(nw, 3, ny, self.M).astype(ct)
+        Fh, FH = Fc[:, :, :nh].reshape(nw, 3 * nh, self.M).copy(), herm(F).astype(ct)
+        GH = herm(self.Gs.reshape(nw, 6 * ny, self.M)).astype(ct)
+        Fw = (Fc * wF).astype(ct)
+        idx = {}
+        for a, (i, j) in enumerate(SYM):
+            idx[i, j] = idx[j, i] = a
         for sl, gl in zip(s, g):
             A = (X * np.exp(-sl * lam / 2)[:, None]) @ herm(X)
-            S = F @ (A @ R @ A) @ herm(F)
-            Sp = self.phys(S.reshape(nw, 3, ny, 3, ny).transpose(0, 1, 3, 2, 4))          # (x, z, i, i', y, y')
-            q = np.empty(Sp.shape[:2] + (6, 6, ny, ny))
+            S = Fh @ (A @ R @ A).astype(ct) @ FH
+            Sp = self.phys(S.reshape(nw, 3, nh, 3, ny).transpose(0, 1, 3, 2, 4))                      # (x, z, i, i', y, y')
+            Kp = self.phys((Fh @ (A @ A).astype(ct) @ GH).reshape(nw, 3, nh, 6, ny).transpose(0, 1, 3, 2, 4))
+            Qs, Ds = 0, 0
             for a, (i, j) in enumerate(SYM):
-                for b, (m, n) in enumerate(SYM):
-                    q[:, :, a, b] = Sp[:, :, i, m] * Sp[:, :, j, n] + Sp[:, :, i, n] * Sp[:, :, j, m]
-            q = self.wave(q).transpose(0, 1, 3, 2, 4).reshape(nw, 6 * ny, 6 * ny)
-            Q += 2 * gl * A @ (herm(Gt) @ q @ Gt) @ A
-            Kf = (F @ (A @ A) @ herm(self.Gs.reshape(nw, 6 * ny, self.M))).reshape(nw, 3, ny, 6, ny).transpose(0, 1, 3, 2, 4)
-            Kp = self.phys(Kf)
-            idx = {}
-            for a, (i, j) in enumerate(SYM):
-                idx[i, j] = idx[j, i] = a
-            J = np.zeros(Sp.shape[:2] + (6, 3, ny, ny))
-            for a, (i, j) in enumerate(SYM):
+                q = np.empty(Sp.shape[:2] + (6 - a, nh, ny), self.rt)
+                for b, (m, n) in enumerate(SYM[a:]):
+                    q[:, :, b] = Sp[:, :, i, m] * Sp[:, :, j, n] + Sp[:, :, i, n] * Sp[:, :, j, m]
+                q = self.wave(q)
+                q[:, 0] /= 2                                                                      # block (a, a) once, (a, b) and (b, a) together through + h.c.
+                Qs = Qs + Gh[:, a] @ (q @ Gall[:, a:]).sum(1)
+                J = np.empty(Sp.shape[:2] + (3, nh, ny), self.rt)
                 for l in range(3):
-                    for n in range(3):
-                        J[:, :, a, l] += 0.5 * (Sp[:, :, i, n] * Kp[:, :, j, idx[n, l]] + Sp[:, :, j, n] * Kp[:, :, i, idx[n, l]])
-            J = self.wave(J).transpose(0, 1, 3, 2, 4).reshape(nw, 6 * ny, 3 * ny)
-            D += 4 * gl * A @ (herm(Gt) @ J @ Fw) @ A
+                    J[:, :, l] = sum(Sp[:, :, i, n] * Kp[:, :, j, idx[n, l]] for n in range(3))
+                    if i != j:
+                        J[:, :, l] = 0.5 * (J[:, :, l] + sum(Sp[:, :, j, n] * Kp[:, :, i, idx[n, l]] for n in range(3)))
+                Ds = Ds + Gh[:, a] @ (self.wave(J) @ Fw).sum(1)
+            Qs = Qs * self.keepF
+            Q += 2 * gl * A @ (Qs + herm(Qs)) @ A
+            D += 4 * gl * A @ (Ds * self.keepF) @ A
             if update_h:
                 hn += gl * self._fade(Sp, Y, le, sl)
         return D, (Q + herm(Q)) / 2, (hn + herm(hn)) / 2 if update_h else self.h
 
     def _fade(self, Sp, Y, le, s):
         """<D_s^H D_s> in the scalar basis, D_s = e_q (ln L a.grad - a.grad ln L) e_k"""
-        ny, nw, l = len(self.y), self.nw, self.lnL
+        l, nh, ct = self.lnL, self.nh, self.ct
         E, e = (Y * np.exp(-s * le)[:, None]) @ herm(Y), (Y * np.exp(-s * le / 2)[:, None]) @ herm(Y)
-        g = (self.dphi3 * self.w[None, None, :, None]).reshape(nw, 3 * ny, self.Nd)
+        g = (self.dphi3 * self.w[None, None, :, None]).astype(ct)
+        gh = herm(g[:, :, :nh]).copy()
         out = []
         for a, b in ((1, 1), (1, 0), (0, 0)):
-            K = self.phi @ (E * (l[:, :, None] if a else 1) * (l[:, None] if b else 1)) @ self.phi.T
-            x = self.wave(self.phys(K)[:, :, None, None] * Sp).transpose(0, 1, 3, 2, 4).reshape(nw, 3 * ny, 3 * ny)
-            out.append(herm(g) @ x @ g)
+            K = self.phi[:nh] @ (E * (l[:, :, None] if a else 1) * (l[:, None] if b else 1)) @ self.phi.T
+            Kp = self.phys(K.astype(ct))[:, :, None]
+            out.append(sum(gh[:, j] @ (self.wave(Kp * Sp[:, :, j]) @ g).sum(1) for j in range(3)) * self.keepS)
         X2, X1, X0 = out
         # (l_q a.grad - a.grad l_k)^H E (l_q a.grad - a.grad l_k)
         return e @ (X2 - X1 * l[:, None] - herm(X1 * l[:, None]) + l[:, :, None] * X0 * l[:, None]) @ e
@@ -158,10 +178,18 @@ class Plane:
     def energy(self, X):
         return (self.mult * np.einsum("waa->w", X).real).sum() / 2
 
-    def step(self, R, L, dt):
-        """R -> E (R + dt Q) E^H, E = exp(dt (L + D)): never makes a negative energy"""
+    def uv(self, R):
+        """<u v>(y) of all waves"""
+        F = self.F.reshape(self.nw, 3, len(self.y), self.M)
+        return np.einsum("w,wya,wab,wyb->y", self.mult, F[:, 0], R, F[:, 1].conj(), optimize=True).real
+
+    def step(self, R, Um, dt, force=1.0):
+        """one step of fluctuations and mean flow (scalar coefficients Um), pressure force per volume `force`; returns R, Um.
+        R -> E R E^H + dt/2 (E Q E^H + Q), E = exp(dt (L + D)): never makes a negative energy, steady state right to second order in dt"""
         import scipy.linalg as sl
         D, Q, self.h = self.exchange(R)
-        E = np.stack([sl.expm(dt * a) for a in L + D])
-        R = E @ (R + dt * Q) @ herm(E)
-        return (R + herm(R)) / 2
+        E = np.stack([sl.expm(dt * a) for a in self.linear(Um) + D])
+        push = force * (self.phi.T @ self.w) + self.dphi.T @ (self.w * self.uv(R))
+        Um = (Um + dt * push) / (1 + dt * self.nu * self.mu)
+        R = E @ (R + dt / 2 * Q) @ herm(E) + dt / 2 * Q
+        return (R + herm(R)) / 2, Um

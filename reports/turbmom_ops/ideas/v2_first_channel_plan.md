@@ -1,4 +1,4 @@
-# Plan: does the fifth form keep a channel turbulent? (2026-12-24, DRAFT, not judged, nothing solved)
+# Plan: does the fifth form keep a channel turbulent? (2026-12-24, for the judge, nothing solved)
 
 Equation: [fifth form](v2_equation_5.md), judged sound with limits as a stated, unsolved equation. Every 1-D row depends on this question, so it comes before pipes, spin or cost.
 
@@ -9,12 +9,14 @@ Equation: [fifth form](v2_equation_5.md), judged sound with limits as a stated, 
 2. *Coarse run:* 32 heights, 24 x 24 waves, box 2 pi x pi half heights, 16 values of s.
 3. *Finer run:* 48 heights, 32 x 32 waves, 24 values of s, same box. Then a box twice as large at the coarse spacing.
 
-**Start.** Laminar profile plus random solenoidal motion, kinetic energy 1 and 10 times u_tau^2, two random shapes; and one start from a made-up turbulent-like profile. All must end in the same state.
+**Start.** Units: half gap and friction velocity. Laminar profile plus random smooth solenoidal motion of kinetic energy 0.1 (weak-1) or 10 (strong-1, strong-2: two shapes); and a made-up blunt profile, 16(1 − y^8), with energy 4 (developed). All fixed in `tools/v2_plane_run.py`. Order: strong-1, developed, strong-2, weak-1. weak-1 may die without counting as a failure: a channel at this Re_tau is stable to weak disturbances.
+
+**Steady** = over the last 3 time units (h/u_tau), bulk velocity and energy each vary by less than 0.5%, after t = 6. Longest run t = 30. **Died** = energy below 1e-6. Step 0.02; the final state is continued with 0.01 for 3 units and must move by less than 1%.
 
 **Outcomes, fixed now**
 | Outcome | Meaning |
 |---|---|
-| Turbulence dies from every start | the fifth form fails. The core (fading = change of size) goes to someone else for judgement |
+| Turbulence dies from strong-1, strong-2 and developed | the fifth form fails. The core (fading = change of size) goes to someone else for judgement |
 | It grows without limit, or energies go negative | code or form at fault; steps in 1 decide which |
 | End state depends on the start by more than 2% in bulk velocity | no answer yet; reported as such |
 | Two resolutions differ by more than 2% | unconverged; no number quoted |
@@ -23,10 +25,11 @@ Equation: [fifth form](v2_equation_5.md), judged sound with limits as a stated, 
 
 Nothing in the equation, the choices or this table changes after the first solution is seen. No constant is touched in any outcome.
 
-**Cost, from timed parts on this machine (4 cores):** coarse: sandwich product 0.05 s, one two-height field transform 0.08 s; finer: 0.20 and 0.18 s. With about 25 transforms per value of s that is about half a minute per evaluation coarse and one to two minutes finer; several hundred evaluations make it hours coarse and about a day finer. The count of transforms and steps is an estimate; the code will show it. Runs go through `tools/run_resumable.sh`.
+**Step 1, state.** Code `src/turbmom/v2_plane.py`; checks `validation/turbmom_v2_plane_checks` and `_checks2`, demands written first. Hold: decay of Stokes modes; exchange, damping and fading rate against plain sums over all triads; weight of the exchange against the true Navier-Stokes term on sampled Gaussian fields (14 waves within 1 standard error; half and double weight rejected); energy conserved; h Hermitian, non-negative; streaks passive, with a control that fails as it must; carrying; turning by 90 degrees; no negative energy after 100 steps; energy budget and time step at first order or better; mirror symmetry and single precision change nothing that matters.
+ Missed once: the energy budget with steps of 0.001 to 0.004 (1 to 2%); the state was too fast for them; it holds with finer steps, same demand. 12 values of s were too few, so 16 and 24.
+ Replaced: "two waves against direct sampling of the random equation" by the sampling test above, which checks the weight but not the averaging over infinitely many copies.
+**Left out:** stirring into the plane-average wave (0, 0) in h, and fluctuations of the plane average. R is taken mirror symmetric in y, as a plain channel's averages are.
 
-**Step 1, state (`src/turbmom/v2_plane.py`, `validation/turbmom_v2_plane_checks`):** all checks written before the run hold: decay of Stokes modes; exchange, damping and fading rate against plain sums over all triads; energy conserved; h Hermitian and non-negative; streaks passive, with a control that fails as it must; no negative energy after 100 steps with shear. 12 values of s turned out too few (2.8% error in 1/x over a range of 1e4; 16 give 0.4%), so 16 and 24 are used. **Left out of h: stirring into the plane-average wave (0, 0), which carries no fluctuation here.** Not done from the list: carrying and turning on this code, two waves against direct sampling, a time-step check.
+**Cost, measured:** 2.2 s per value of s at the coarse size, 35 s per step, so about 6 hours for 12 time units; the finer run is estimated at 3 to 5 times more per step (not timed). Saves every 20 minutes, resume bit-identical (`--resume-test`).
 
-**Cost, corrected:** measured 9.7 s per value of s at the coarse size, so about 2.6 minutes per evaluation, five times the estimate above; several hundred evaluations would take most of a day coarse. The code uses neither the channel's two mirror symmetries nor single precision yet; both come before any run.
-
-**Before step 2:** this plan and the code go to a judge.
+**Before step 2:** a judge rules on this plan and the code. The runner refuses to start without the coordinator's permission file, written after that ruling.
