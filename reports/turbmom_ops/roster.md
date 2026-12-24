@@ -63,5 +63,6 @@ A name is never reused. Whoever starts a colleague adds a line. Names used insid
 | **Rafael** | the missing fading rate | mathematical physicist, inventor | thinks from invariance; a clean derivation before a clever one | done: three candidates, best is size change |
 | **Oona** | version 2's third to fifth form | judge | neutral | done: third and fourth unsound, fifth sound with limits |
 | **Edvard** | plan and code of version 2's first channel | judge | neutral | done: first version not allowed, second allowed with conditions |
+| Solveig | judge, neutral | weak-shear test of version 2's fifth form | | |
 | **Ilse** | tries the skills for briefing and for making skills | technical writing | asks what the reader still doesn't know | done: both skills repaired |
 | **Philippa** | tested whether the loss of the wall-normal motion explains the blocking misses | near-wall budgets | writes the line before looking | done, 2026-12-24 |

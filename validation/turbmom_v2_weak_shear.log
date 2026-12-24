@@ -1,0 +1,10 @@
+(0) each trio conserves energy; exchange and shear equal a second version: holds
+cluster 2.0, grid 32: Ko 2.029  A0 0.784   A -0.223  B 0.352  g -0.580
+cluster 2.0, grid 48: Ko 2.029  A0 0.784   A -0.223  B 0.352  g -0.580
+cluster 1.5, grid 32: Ko 2.029  A0 0.784   A -0.223  B 0.352  g -0.580
+cluster 1.5, grid 48: Ko 2.029  A0 0.784   A -0.223  B 0.352  g -0.580
+(1) round state steady: holds
+(2) converged: holds
+(3) A = -0.223, asked -0.19 to -0.13: FAILS
+(3) B = 0.352, asked -0.50 to -0.34: FAILS
+momentum carried per wave number, -E12/(e^(1/3) S k^(-7/3)): 1.603; published sets give 0.603, 0.478, 0.620

@@ -1,5 +1,7 @@
 # Plan: does the fifth form keep a channel turbulent? (2026-12-24, second version after the gate ruling, nothing solved)
 
+**ON HOLD (owner, 2026-12-24): more paper tests first. No run is started.** See [v2_weak_shear.md](v2_weak_shear.md).
+
 > **Judge, second version: coarse run ALLOW WITH CONDITIONS, follow-ups ALLOW WITH CONDITIONS** ([report](../judge/version2_first_channel_gate_2.md)). Its two deciding points are fixed below (outcome table, `COUNTS` computed by the runner). No permission to start: the owner decides.
 > **Judge, first version: DON'T ALLOW** ([report](../judge/version2_first_channel_gate.md)). The terms are coded right; the marching, "died", two planned runs and the friction line were not good enough. This version answers that. **No run is allowed yet:** it needs a new ruling, and the owner's rule "equation first, from first principles" is not met as worded, so a run of many hours is the owner's decision.
 
