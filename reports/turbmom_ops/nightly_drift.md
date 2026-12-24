@@ -538,3 +538,8 @@ normal state, and so does the upward one on 400 as far as it was repeated (Ro 0 
 - `turbmom_hst_dns_resume.py` ended before its second kill on a fast runner. It now saves every 1.8 s and kills 1 s after a save (6 s and 3 s before). The run compared, and the
   bit-identical demand, are the same.
 - Main's pool 4 was cancelled at the 340-minute limit; splitting `turbmom_b1d_solver_sinkfloor.py` is under way.
+
+### Rough channel at 3200 intervals, Newton steps after acceptance (class reference, coordinator approval, 2026-12-24)
+`turbmom_b1d_solver_residual_rt8.py` takes five more Newton steps from an accepted state to see when rounding takes over. At 3200 intervals, smooth start, those steps amplify rounding on
+every machine, and the last one gives 19.140 on AVX-512 and 19.286 on AVX2 (run 51495927399, pool 2; emulation gives the same digits). The accepted state (19.31671919), every status and the
+grids to 1600 agree. The judge had named this script as likely to differ ([report](judge/b1d_class_logs_ke_residual_d.md)). `turbmom_b1d_solver_residual_rt8.x86v3-haswell.log` is the emulated run.
