@@ -24,3 +24,16 @@ Beside each swirl v stands its pressure part w (one for each stirring wave a):
 If 3 fails, this rule is out as it stands. No factor will be put on K. Without walls it is close to known ground (a memory function of Mori's kind); no novelty is claimed there.
 
 ---
+## Result
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_pressure_partner.py`.
+
+| Check | Result |
+|---|---|
+| 1. Never negative with shear; exact without | holds: 36 cases with shear, 1e-15 without |
+| 2. Kaneda's rule in the same program | holds: 1.731 |
+| 3. Ko 1.5 to 1.7 | **1.82 (both time grids): FAILS** |
+| 4. Box | not run, as fixed beforehand |
+
+The rule as it stands misses its mark by 7% of the upper end. No factor is put on it. What it has that Kaneda's rule hasn't: shear, rotation, walls and operators inside the exchange with averages that can't go
+negative. What it lacks: the right constant, and a finite way to write the ladder of partners between walls.

@@ -1,0 +1,4 @@
+(1) lowest over highest eigenvalue 0e+00 in 36 cases with shear; without shear against the real part 1e-15: holds
+(2) Kaneda's rule: Ko = 1.731, settled True: holds
+    pressure as partner: Ko = 1.820 and 1.821 on two time grids, settled True True, lowest G -0.160
+(3) Ko asked 1.5 to 1.7: FAILS
