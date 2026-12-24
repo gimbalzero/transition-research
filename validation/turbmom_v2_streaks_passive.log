@@ -1,0 +1,6 @@
+PART 1: Ko = 2.070 (coarse 2.070), inventor's 2.07: agrees
+PART 2: what streaks feed into the cross-flow motion, over what they receive (exact: 0)
+   (a) plain                                  0.0000  holds
+   (b) exact shear in the memory              0.9000  FAILS
+   (c) size change, sheared surroundings      0.0284  FAILS
+   (d) size change, no shear stress           0.0007  small, not zero

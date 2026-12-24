@@ -5,7 +5,7 @@ Idea and forms: Rafael ([full report, unchanged](../judge/version2_fading_operat
 **In words.** Carrying or turning a swirl leaves its size alone; tearing changes it. So the memory fades at the rate the surroundings change its size.
 **Form.** C = [ln Λ, M_a], M_a u = P(curl u × a), Λ = (Stokes operator with no slip)^(1/2), H = <C^T C> × time. It uses no distance to the wall, no cut and no number from data. "Size" is what viscosity itself measures in the given walls.
 
-**Without walls** (Rafael's script, not yet committed or replayed): Kolmogorov constant 2.07 if the time is the joint memory of the three swirls, 2.89 if it is the life of the stirring swirl alone, 5.08 frozen (fails physically). Measured: about 1.5 to 1.7, known beforehand.
+**Without walls** (Rafael's numbers; the 2.07 confirmed by a second formula, `turbmom_v2_streaks_passive`): Kolmogorov constant 2.07 if the time is the joint memory of the three swirls, 2.89 if it is the life of the stirring swirl alone, 5.08 frozen (fails physically). Measured: about 1.5 to 1.7, known beforehand.
 The equation already uses the joint memory of three swirls everywhere else, so consistency picks 2.07. That it is also the closest value is noted, and is not the reason.
 
 **Between walls** (`validation/turbmom_v2_size_change`, demands written first; one wave stirred by another)

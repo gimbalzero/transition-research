@@ -17,7 +17,7 @@
 > 6. compatible with the y² law for the source of wall-normal vorticity;
 > 7. no number from data, no choice made by looking at data.
 >
-> **Candidate for H: [size change](v2_size_change.md).**
+> **Candidate for H: [size change](v2_size_change.md).** **Continued in [the third form](v2_equation_3.md)**, which drops shear and turning from the memory: with them, streaks would feed the cross-flow motion, which is exactly impossible.
 >
 > The test-field rate meets 2, 4, 5 and 7. The cube root of the first form meets 1, 2, 3 and 4, misses 6, and its number is borrowed.
 
