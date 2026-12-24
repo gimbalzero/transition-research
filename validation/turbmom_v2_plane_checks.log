@@ -1,0 +1,14 @@
+(a) decay of Stokes modes without flow                                         holds
+(b) what is received, against the plain sum over triads                        holds
+(b) damping, against the plain sum over triads                                 holds
+(b) fading rate, against the plain sum over stirrers (three waves)             holds
+(c) energy received = energy given away                                        holds
+(d) h Hermitian and non-negative                                               holds
+(e) stronger streaks don't change h                                            holds
+(e) stronger streaks don't feed the cross-flow motion                          holds
+(e) control that must fail, the same with motion varying along x: fails, as it must (h changes by 180%)
+(f) no negative energy after 100 steps with shear                              holds
+(g)  8 values of s over a range of 1e4: worst error in 1/x 1.9e-01  above 1%
+(g) 12 values of s over a range of 1e4: worst error in 1/x 2.8e-02  above 1%
+(g) 16 values of s over a range of 1e4: worst error in 1/x 4.0e-03 
+(g) 24 values of s over a range of 1e4: worst error in 1/x 1.1e-04 

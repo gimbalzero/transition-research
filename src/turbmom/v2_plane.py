@@ -1,0 +1,167 @@
+"""Version 2, fifth form, between smooth plane walls (reports/turbmom_ops/ideas/v2_equation_5.md).  Research code, not solved for any flow yet.
+
+Units: half gap 1, friction velocity 1, viscosity nu.  Waves k = (kx, kz) of a box; per wave everything is a matrix of coefficients:
+  scalar basis phi_n(y): polynomials zero at the walls, orthonormal, eigenfunctions of -d2/dy2 (eigenvalue mu_n);
+  flow basis F_a(y) = sum_n phi_n U_c[n, a], c = x, y, z: solenoidal, no slip, orthonormal (v-type and vorticity-type);  F(-k) = conj F(k).
+R[k] = <c c^H>, h[k] in the scalar basis.  Products are exact: Gauss points in y for cubic terms, 3/2 padding in x and z.  The wave (0, 0) is left out of all fluctuations.
+With A = exp(-s P(h+V)P/2), S = A R A, K = A A, b(u) = -div(u u) and b'(v) its linearisation, per value of s (weight g):
+  dR/dt = L R + (sum g A <b'(v) K b'(v)> A) R + h.c. + sum 2 g A <b b^H> A.
+"""
+import numpy as np
+import scipy.fft as sf
+from numpy.polynomial import legendre as G
+
+SYM = [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2)]
+MULT = np.array([1, 1, 1, 2, 2, 2.0])
+herm = lambda a: np.conj(np.swapaxes(a, -1, -2))
+
+
+def expsum(xmin, xmax, n):
+    """1/x = sum g exp(-s x) for x in [xmin, xmax]: trapezoid in ln s, double-exponential at the small end"""
+    t = np.linspace(-3.2, 3.2, n) if n else None
+    # s = exp(u), integrand exp(u - x e^u); the range of u covers both ends, error printed by the checks
+    u = np.linspace(np.log(1e-3 / xmax), np.log(12.0 / xmin), n) if n else t
+    du = u[1] - u[0]
+    g = du * np.exp(u)
+    s = np.exp(u)
+    # the missing part below the first point, where exp(-s x) is about 1
+    g[0] += s[0] - du * s[0] / 2
+    return s, g
+
+
+class Plane:
+    def __init__(self, Nx, Nz, Lx, Lz, Nv, nu, ns=12, workers=4):
+        self.nu, self.ns, self.workers = nu, ns, workers
+        self.Kx, self.Kz = Nx // 2 - 1, Nz // 2 - 1
+        self.Mx, self.Mz = 3 * Nx // 2, 3 * Nz // 2
+        ix, iz = np.meshgrid(np.arange(-self.Kx, self.Kx + 1), np.arange(0, self.Kz + 1), indexing="ij")
+        keep = (ix != 0) | (iz != 0)
+        self.ix, self.iz = ix[keep], iz[keep]
+        self.kx, self.kz = 2 * np.pi / Lx * self.ix, 2 * np.pi / Lz * self.iz
+        self.k2 = self.kx ** 2 + self.kz ** 2
+        self.nw = len(self.kx)
+        self.mult = np.where(self.iz > 0, 2.0, 1.0)     # stored waves stand for -k too, except on kz = 0 where both are stored
+        self.Nd = Nv + 2
+        self.y, self.w = G.leggauss((3 * (Nv + 3)) // 2 + 2)
+        self._bases(Nv)
+        self.h = np.zeros((self.nw, self.Nd, self.Nd), complex)
+
+    def _bases(self, Nv):
+        y, w = self.y, self.w
+        P = G.legvander(y, Nv + 5)
+        dP = np.stack([G.legval(y, G.legder(np.eye(Nv + 6)[j])) if j else 0 * y for j in range(Nv + 6)], 1)
+        d2 = np.stack([G.legval(y, G.legder(np.eye(Nv + 6)[j], 2)) if j > 1 else 0 * y for j in range(Nv + 6)], 1)
+        n = np.arange(self.Nd)
+        f, df = P[:, n] - P[:, n + 2], dP[:, n] - dP[:, n + 2]
+        M, K = (f.T * w) @ f, (df.T * w) @ df
+        import scipy.linalg as sl
+        self.mu, X = sl.eigh(K, M)
+        self.phi, self.dphi = f @ X, df @ X
+        j = np.arange(Nv)
+        a, b = -2 * (2 * j + 5) / (2 * j + 7), (2 * j + 3) / (2 * j + 7)
+        c = lambda T: T[:, j] + a * T[:, j + 2] + b * T[:, j + 4]
+        proj = lambda g: (self.phi.T * w) @ g
+        v, dv = proj(c(P)), proj(c(dP))                # both vanish at the walls and lie in the scalar basis
+        U = np.zeros((self.nw, 3, self.Nd, Nv + self.Nd), complex)
+        for m in range(self.nw):
+            k2 = self.k2[m]
+            Lc = np.linalg.cholesky(dv.T @ dv / k2 + v.T @ v)
+            q = np.linalg.inv(Lc).T
+            vv, dd = v @ q, dv @ q / k2
+            U[m, 0, :, :Nv], U[m, 1, :, :Nv], U[m, 2, :, :Nv] = 1j * self.kx[m] * dd, vv, 1j * self.kz[m] * dd
+            e = np.eye(self.Nd) / np.sqrt(k2)
+            U[m, 0, :, Nv:], U[m, 2, :, Nv:] = -1j * self.kz[m] * e, 1j * self.kx[m] * e
+        self.U, self.M = U, Nv + self.Nd
+        ny = len(y)
+        self.F = np.einsum("yn,wcna->wcya", self.phi, U).reshape(self.nw, 3 * ny, self.M)
+        dF = [1j * self.kx[:, None, None, None] * self.F.reshape(self.nw, 3, ny, self.M), np.einsum("yn,wcna->wcya", self.dphi, U),
+              1j * self.kz[:, None, None, None] * self.F.reshape(self.nw, 3, ny, self.M)]
+        self.Gs = np.stack([(dF[j][:, i] + dF[i][:, j]) / 2 for i, j in SYM], 1)      # symmetric gradient, (wave, 6, y, a)
+        self.dF = dF
+        self.V = self.nu * (self.k2[:, None] + self.mu)
+        self.lnL = 0.5 * np.log(self.k2[:, None] + self.mu)
+        self.stokes = np.einsum("wcna,wn,wcnb->wab", U.conj(), self.V, U)
+        self.dphi3 = np.stack([1j * self.kx[:, None, None] * self.phi, np.repeat(self.dphi[None], self.nw, 0) + 0j, 1j * self.kz[:, None, None] * self.phi], 1)
+
+    # ---- transforms: coefficient of each stored wave <-> values on the padded (x, z) grid, sum convention
+    def phys(self, f):
+        g = np.zeros((self.Mx, self.Mz // 2 + 1) + f.shape[1:], complex)
+        g[self.ix % self.Mx, self.iz] = f
+        return sf.irfft2(g, s=(self.Mx, self.Mz), axes=(0, 1), workers=self.workers) * (self.Mx * self.Mz)
+
+    def wave(self, g):
+        return sf.rfft2(g, axes=(0, 1), workers=self.workers)[self.ix % self.Mx, self.iz] / (self.Mx * self.Mz)
+
+    def linear(self, Um):
+        """exact linear operator for a mean flow given by its scalar coefficients, in the flow basis"""
+        u, du = self.phi @ Um, self.dphi @ Um
+        ny = len(self.y)
+        F = self.F.reshape(self.nw, 3, ny, self.M)
+        adv = -1j * self.kx[:, None, None] * np.einsum("wcya,y,wcyb->wab", F.conj(), self.w * u, F)
+        lift = -np.einsum("wya,y,wyb->wab", F[:, 0].conj(), self.w * du, F[:, 1])
+        return adv + lift - self.stokes
+
+    def nodes(self, lam):
+        return expsum(2 * lam.min(), 3 * lam.max(), self.ns)
+
+    def exchange(self, R, update_h=True):
+        """returns D (damping operator, dR = D R + h.c.), Q (what is received) and the new h"""
+        nw, ny, F = self.nw, len(self.y), self.F
+        P = np.einsum("wcna,wnm,wcmb->wab", self.U.conj(), self.h, self.U) + self.stokes
+        lam, X = np.linalg.eigh((P + herm(P)) / 2)
+        T = self.h + self.V[:, :, None] * np.eye(self.Nd)
+        le, Y = np.linalg.eigh((T + herm(T)) / 2)
+        s, g = self.nodes(np.r_[lam.ravel(), le.ravel()])
+        D, Q, hn = np.zeros_like(R), np.zeros_like(R), np.zeros_like(self.h)
+        Gt = (self.Gs * (MULT[:, None] * self.w)[None, :, :, None]).reshape(nw, 6 * ny, self.M)
+        Fw = F * np.tile(self.w, 3)[None, :, None]
+        for sl, gl in zip(s, g):
+            A = (X * np.exp(-sl * lam / 2)[:, None]) @ herm(X)
+            S = F @ (A @ R @ A) @ herm(F)
+            Sp = self.phys(S.reshape(nw, 3, ny, 3, ny).transpose(0, 1, 3, 2, 4))          # (x, z, i, i', y, y')
+            q = np.empty(Sp.shape[:2] + (6, 6, ny, ny))
+            for a, (i, j) in enumerate(SYM):
+                for b, (m, n) in enumerate(SYM):
+                    q[:, :, a, b] = Sp[:, :, i, m] * Sp[:, :, j, n] + Sp[:, :, i, n] * Sp[:, :, j, m]
+            q = self.wave(q).transpose(0, 1, 3, 2, 4).reshape(nw, 6 * ny, 6 * ny)
+            Q += 2 * gl * A @ (herm(Gt) @ q @ Gt) @ A
+            Kf = (F @ (A @ A) @ herm(self.Gs.reshape(nw, 6 * ny, self.M))).reshape(nw, 3, ny, 6, ny).transpose(0, 1, 3, 2, 4)
+            Kp = self.phys(Kf)
+            idx = {}
+            for a, (i, j) in enumerate(SYM):
+                idx[i, j] = idx[j, i] = a
+            J = np.zeros(Sp.shape[:2] + (6, 3, ny, ny))
+            for a, (i, j) in enumerate(SYM):
+                for l in range(3):
+                    for n in range(3):
+                        J[:, :, a, l] += 0.5 * (Sp[:, :, i, n] * Kp[:, :, j, idx[n, l]] + Sp[:, :, j, n] * Kp[:, :, i, idx[n, l]])
+            J = self.wave(J).transpose(0, 1, 3, 2, 4).reshape(nw, 6 * ny, 3 * ny)
+            D += 4 * gl * A @ (herm(Gt) @ J @ Fw) @ A
+            if update_h:
+                hn += gl * self._fade(Sp, Y, le, sl)
+        return D, (Q + herm(Q)) / 2, (hn + herm(hn)) / 2 if update_h else self.h
+
+    def _fade(self, Sp, Y, le, s):
+        """<D_s^H D_s> in the scalar basis, D_s = e_q (ln L a.grad - a.grad ln L) e_k"""
+        ny, nw, l = len(self.y), self.nw, self.lnL
+        E, e = (Y * np.exp(-s * le)[:, None]) @ herm(Y), (Y * np.exp(-s * le / 2)[:, None]) @ herm(Y)
+        g = (self.dphi3 * self.w[None, None, :, None]).reshape(nw, 3 * ny, self.Nd)
+        out = []
+        for a, b in ((1, 1), (1, 0), (0, 0)):
+            K = self.phi @ (E * (l[:, :, None] if a else 1) * (l[:, None] if b else 1)) @ self.phi.T
+            x = self.wave(self.phys(K)[:, :, None, None] * Sp).transpose(0, 1, 3, 2, 4).reshape(nw, 3 * ny, 3 * ny)
+            out.append(herm(g) @ x @ g)
+        X2, X1, X0 = out
+        # (l_q a.grad - a.grad l_k)^H E (l_q a.grad - a.grad l_k)
+        return e @ (X2 - X1 * l[:, None] - herm(X1 * l[:, None]) + l[:, :, None] * X0 * l[:, None]) @ e
+
+    def energy(self, X):
+        return (self.mult * np.einsum("waa->w", X).real).sum() / 2
+
+    def step(self, R, L, dt):
+        """R -> E (R + dt Q) E^H, E = exp(dt (L + D)): never makes a negative energy"""
+        import scipy.linalg as sl
+        D, Q, self.h = self.exchange(R)
+        E = np.stack([sl.expm(dt * a) for a in L + D])
+        R = E @ (R + dt * Q) @ herm(E)
+        return (R + herm(R)) / 2
