@@ -18,6 +18,8 @@ so a rule has to make a physical assumption: it is stated in words, listed, and 
 - **Version 1 and 1r** (`principle-c1`, `principle-c1r`: fitted once, frozen, disclosed) and the standard models stay as references to beat. Their scores stay as published.
 - **Rows that need a measured number as input** (13 rough-wall rows, through the 8.5 that defines the sand roughness; 7 supersonic rows, until a heat flux is derived)
   stay in the benchmark and count as not passed for a rule of this goal until that input is derived.
+- **Success for version 2 (owner, 2026-12-24 about 01:45 UTC):** nothing fitted or tuned to a flow or an experiment, and every 1-D benchmark row right. First milestone:
+  more rows than version 1r (32 of the 115 open rows).
 - Tiers 0a to 3 keep their conditions. For a rule of this goal, read "one frozen constant set" as "no fitted, tuned or measured number".
 
 **For version 1 only: the 2026-12-18 conditions.**
