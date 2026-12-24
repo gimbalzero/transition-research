@@ -1,0 +1,9 @@
+check 5: 1618 samples, S t 40 to 450 (410 shear times, at least 400), 16 blocks of 25; k_max eta 1.62 (at least 1.5); Re_lambda 45.3
+   quantity       ours     published   difference   limit      verdict
+   b11            +0.1233    +0.1214      0.0019     0.0095   PASS
+   b22            -0.0710    -0.0697      0.0013     0.0074   PASS
+   b33            -0.0523    -0.0517      0.0006     0.0066   PASS
+   b12            -0.1443    -0.1456      0.0013     0.0025   PASS
+   Sk_over_eps    +3.4493    +3.4310      0.0183     0.1036   PASS
+   P_over_eps     +0.9957    +0.9992      0.0035     0.0421   PASS
+check 5 passed

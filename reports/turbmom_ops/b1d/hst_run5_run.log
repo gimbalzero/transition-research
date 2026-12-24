@@ -1,0 +1,79 @@
+paused: S t 0.01, step 1; run the same command again
+resumed from /home/user/transition-research/data/sources/hst_run5/check5.ckpt.npz at S t = 0.007, step 1
+S t 14.19 step 1583 samples 56 saved
+S t 22.62 step 3107 samples 90 saved
+S t 30.29 step 4719 samples 120 saved
+S t 39.56 step 6335 samples 157 saved
+S t 48.94 step 7859 samples 194 saved
+paused: S t 54.09, step 8628; run the same command again
+resumed from /home/user/transition-research/data/sources/hst_run5/check5.ckpt.npz at S t = 54.090, step 8628
+S t 65.61 step 10079 samples 259 saved
+S t 76.86 step 11619 samples 304 saved
+S t 87.97 step 13135 samples 347 saved
+S t 97.81 step 14714 samples 386 saved
+S t 107.12 step 16272 samples 423 saved
+paused: S t 113.64, step 17003; run the same command again
+resumed from /home/user/transition-research/data/sources/hst_run5/check5.ckpt.npz at S t = 113.638, step 17003
+S t 126.37 step 18534 samples 499 saved
+S t 137.50 step 20055 samples 543 saved
+S t 148.61 step 21636 samples 586 saved
+S t 158.75 step 23166 samples 627 saved
+S t 167.49 step 24638 samples 661 saved
+paused: S t 172.84, step 25388; run the same command again
+resumed from /home/user/transition-research/data/sources/hst_run5/check5.ckpt.npz at S t = 172.840, step 25388
+S t 181.97 step 26823 samples 718 saved
+S t 192.40 step 28411 samples 759 saved
+S t 202.87 step 29931 samples 801 saved
+S t 214.46 step 31559 samples 846 saved
+S t 224.93 step 33111 samples 888 saved
+paused: S t 229.78, step 33925; run the same command again
+resumed from /home/user/transition-research/data/sources/hst_run5/check5.ckpt.npz at S t = 229.782, step 33925
+S t 240.07 step 35703 samples 948 saved
+S t 253.00 step 37525 samples 999 saved
+S t 265.03 step 39390 samples 1046 saved
+S t 276.25 step 41178 samples 1090 saved
+S t 287.66 step 42945 samples 1136 saved
+paused: S t 294.02, step 43845; run the same command again
+resumed from /home/user/transition-research/data/sources/hst_run5/check5.ckpt.npz at S t = 294.019, step 43845
+S t 307.09 step 45599 samples 1212 saved
+S t 317.95 step 47322 samples 1255 saved
+S t 330.32 step 49098 samples 1304 saved
+S t 342.90 step 50896 samples 1353 saved
+S t 355.24 step 52660 samples 1402 saved
+paused: S t 360.17, step 53527; run the same command again
+resumed from /home/user/transition-research/data/sources/hst_run5/check5.ckpt.npz at S t = 360.174, step 53527
+S t 373.79 step 55278 samples 1475 saved
+S t 384.87 step 57066 samples 1519 saved
+S t 396.94 step 58903 samples 1567 saved
+S t 409.01 step 60704 samples 1614 saved
+S t 421.40 step 62482 samples 1663 saved
+paused: S t 426.77, step 63350; run the same command again
+resumed from /home/user/transition-research/data/sources/hst_run5/check5.ckpt.npz at S t = 426.770, step 63350
+S t 437.81 step 65157 samples 1728 saved
+cost: 148.6 steps per shear time (whole run), 0.671 s per step (samples included)
+samples used 1618, S t 40.1 to 449.8
+  k              fluctuation (std) 4.23e-02; decorrelation S t 8.9
+  eps            fluctuation (std) 1.41e-02; decorrelation S t 8.1
+  b_11           fluctuation (std) 3.80e-02; decorrelation S t 4.0
+  Pi_rapid_11/Sk fluctuation (std) 8.60e-02; decorrelation S t 0.8
+  Pi_slow_11/Sk  fluctuation (std) 4.23e-02; decorrelation S t 1.7
+  eps_11/Sk      fluctuation (std) 2.13e-02; decorrelation S t 5.4
+  b_22           fluctuation (std) 3.04e-02; decorrelation S t 4.6
+  Pi_rapid_22/Sk fluctuation (std) 8.86e-02; decorrelation S t 0.8
+  Pi_slow_22/Sk  fluctuation (std) 3.28e-02; decorrelation S t 0.9
+  eps_22/Sk      fluctuation (std) 2.30e-02; decorrelation S t 5.6
+  b_33           fluctuation (std) 2.75e-02; decorrelation S t 3.9
+  Pi_rapid_33/Sk fluctuation (std) 2.32e-02; decorrelation S t 3.2
+  Pi_slow_33/Sk  fluctuation (std) 4.27e-02; decorrelation S t 1.2
+  eps_33/Sk      fluctuation (std) 2.89e-02; decorrelation S t 4.7
+  b_12           fluctuation (std) 2.13e-02; decorrelation S t 1.7
+  Pi_rapid_12/Sk fluctuation (std) 1.09e-01; decorrelation S t 1.1
+  Pi_slow_12/Sk  fluctuation (std) 3.80e-02; decorrelation S t 2.1
+  eps_12/Sk      fluctuation (std) 5.53e-03; decorrelation S t 3.4
+  Pi_rapid_11-22/Sk fluctuation (std) 1.73e-01; decorrelation S t 0.8
+  budget residual, largest over samples: 7.6e-16 of production or dissipation
+  remeshing loss rate over S k (limit 0.002), 11 22 33 12 13 23: 5.9e-06 3.1e-06 6.4e-06 3.2e-06 -2.9e-08 3.0e-08
+  modes without x and y dependence: share of k mean 0.053 (largest 0.222), share of -uv 0.149
+  k_max eta 1.62
+  drift test in ln k (plan, line 11): not applicable (the record is not the pilot's 300 shear times)
+done: S t 450.005, 66876 steps, 1776 samples, 300 remeshes; means of b and of the pressure parts are in the sealed files and are not printed

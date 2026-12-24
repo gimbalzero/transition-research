@@ -68,3 +68,5 @@ Segment ended 22:35, resumed at once; expected end about 03:10 UTC on the 24th; 
 24th, 00:26: S t 360.2 (step 53527), segment ended and resumed at once; expected end about 03:00 UTC (one more pause near 02:15); nothing odd.
 
 24th, 02:16: S t 426.8 (step 63350), segment ended and resumed at once; expected end about 02:55 UTC; nothing odd.
+
+24th, 02:55: done at S t 450.005 (66876 steps). Check 5 passed; result in `hst_dns.md`. The run had been resumed several times.

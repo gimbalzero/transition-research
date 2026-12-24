@@ -44,7 +44,7 @@ A missed limit is reported as missed; a limit is not changed after its run.
 | 4a budget residual at every sample | under 1e-10 | 1e-10 |
 | 4b integrated closure | 5e-6 to 1.8e-4 | 1e-3 |
 
-Logs: `validation/turbmom_hst_dns_rdt.log`, `turbmom_hst_dns_checks.log`. **Check 5 (the published stationary run) is not run yet.**
+Logs: `validation/turbmom_hst_dns_rdt.log`, `turbmom_hst_dns_checks.log`. Check 5: below.
 
 **Missed, first attempt at check 3** (not a valid trial, the check requiring k_max eta >= 1.5; replayed by
 `validation/turbmom_hst_dns_decay_first.py` and its log): on 64^3, k_peak 4, energy 1.5 to t = 1, k_max eta was 1.06
@@ -112,9 +112,35 @@ gives k_max eta 1.2 (x is the coarse direction); if it means kept modes, that is
 
 ## Not done
 
-Check 5; the Brethouwer check of the split (limits to be committed first); no run at R = -1 beyond linear theory and the
+The Brethouwer check of the split (limits to be committed first); no run at R = -1 beyond linear theory and the
 line-mode test; a resume check on a long run (the test covers 60 steps with remeshing, state and samples bit-identical).
 
+
+## Result of check 5 (2026-12-24): passed
+
+S t 40 to 450 (410 shear times, 1618 samples, 16 blocks of 25), k_max eta 1.62, Re_lambda 45.3, against database run 98.
+
+| quantity | ours | published | difference | limit |
+|---|---|---|---|---|
+| b11 | +0.1233 | +0.1214 | 0.0019 | 0.0095 |
+| b22 | -0.0710 | -0.0697 | 0.0013 | 0.0074 |
+| b33 | -0.0523 | -0.0517 | 0.0006 | 0.0066 |
+| b12 | -0.1443 | -0.1456 | 0.0013 | 0.0025 |
+| S k/eps | 3.4493 | 3.4310 | 0.0183 | 0.1036 |
+| P/eps | 0.9957 | 0.9992 | 0.0035 | 0.0421 |
+
+Script and log: `validation/turbmom_hst_dns_published.py`, `.log` (the script was in `tools/` when it was committed before the
+run, and is unchanged). What this does not show: one grid and one box only, so grid convergence is not shown; the rapid and
+slow pressure split has no published value here and is not checked by it; the run was at R = 0 only.
+
+**The run.** Code `86599132`. Stopped and resumed from whole checkpoints many times (planned segments of 110 minutes, and one
+stop at a usage limit); a first start with a wrong initial energy was dropped (`hst_run5_notes.md`). Run output:
+`hst_run5_run.log`.
+
+**Sealed.** `validation/turbmom_hst_dns_published.csv.gz` holds only the columns this check reads (t, four stresses, three
+dissipation components). Every sample with the pressure parts is in `turbmom_hst_dns_published.sealed.csv.gz`, saved
+unopened: do not open it before a plan allows it. The evaluation read the full sample file; it used and printed only the
+columns above.
 
 ## Check 5: grid and cost, stated before the run
 
@@ -123,7 +149,7 @@ Grid 240x160x80 (3.07 M points; kept 159x107x53): the smallest tried that gives 
 S dt about 0.0068. Run to S t 450 (40 discarded, 410 averaged): about 66,000 steps, **13 to 15 machine-hours** on 4 cores.
 Case: box (6, 4, 2), Re_z 2000, R = 0, initial random field (seed 1, k_peak 8, k = 0.19 in code units = 0.0475 (S Lz)^2), a sample every 0.25. A first start with four times that energy (a
 units mistake) was dropped at S t 10.9 and is not compared (`hst_run5_notes.md`).
-Evaluation: `tools/hst_dns_published.py` (committed before the run; it implements the limit of the table above, against
+Evaluation: `validation/turbmom_hst_dns_published.py` (committed before the run; it implements the limit of the table above, against
 database run 98).
 
 ## Check of the pressure split against Brethouwer (2005): limits, written before any run
