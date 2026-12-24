@@ -1,0 +1,13 @@
+memory k 0.05 t 2.04 brute 0.0588 program 0.0588
+memory k 0.05 t 8.80 brute 0.8361 program 0.8347
+memory k 0.2 t 2.04 brute 0.3006 program 0.3004
+memory k 0.2 t 8.80 brute 3.1646 program 3.1589
+memory k 0.6 t 2.04 brute 1.1391 program 1.1387
+memory k 0.6 t 8.80 brute 7.8183 program 7.8087
+transfer k 0.03 brute 1.0753 program 1.0671 viscous loss 1.0765
+transfer k 0.1 brute 1.5665 program 1.5651 viscous loss 1.5651
+transfer k 0.2 brute 1.8176 program 1.8139 viscous loss 1.8139
+transfer k 0.4 brute 1.4427 program 1.4405 viscous loss 1.4405
+transfer k 0.8 brute 0.3062 program 0.3060 viscous loss 0.3060
+half the damping (the old misprint)  -S 0.689
+one rate per size, 1/int G           -S 0.482

@@ -1,0 +1,7 @@
+(1) power law 1.72 k^(-5/3): flux 0.995, ends of the range cut off: holds
+coarse                     steady True  R_lambda 234  -S 0.609  dissipation/stirring 1.0015  sum of transfer 0.0015  peak of k^2 E at k = 0.20
+coarse, twice the times    steady True  R_lambda 234  -S 0.610  dissipation/stirring 1.0015  sum of transfer 0.0015  peak of k^2 E at k = 0.20
+fine                       steady True  R_lambda 234  -S 0.609  dissipation/stirring 1.0001  sum of transfer 0.0001  peak of k^2 E at k = 0.22
+(2) balance, grids and time steps: holds
+(3) -S = 0.609, published 0.66 (within 3%): FAILS
+(4) -S = 0.609 at R_lambda 234, asked 0.48 to 0.63 between 240 and 300: FAILS

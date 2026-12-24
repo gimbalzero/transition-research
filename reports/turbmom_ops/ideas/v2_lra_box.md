@@ -27,3 +27,26 @@ The memory is a full function of time for every size, not one rate. Nothing is p
 - Nothing here says anything about momentum, shear, rotation or walls.
 
 ---
+## Result
+
+Unjudged, screen-grade. Script and log: `validation/turbmom_v2_lra_box.py`; check: `validation/turbmom_v2_lra_box_check.py`.
+
+| Demand | Result |
+|---|---|
+| 1. Known power law | holds: flux 0.995 |
+| 2. Balance, grids, time steps | holds: 0.2% or better |
+| 3. Published -S = 0.66 within 3% | **0.609: FAILS**, 8% below |
+| 4. The fifth form's mark | **FAILS as written**: the value 0.609 is inside 0.48 to 0.63, but R_lambda came out at 234, below the 240 asked. The stirring was not moved afterwards |
+
+**By demand 3, nothing is concluded about the theory yet.** What is known:
+- The program solves the equations written above. Memory and transfer, recomputed by plain sums in code written apart, agree within 0.3% where viscosity rules (0.8% next to the stirring).
+- -S doesn't move with R_lambda: 0.609 to 0.610 at 234, 611 and 1560 (tried by hand, not in the log).
+- So either the published theory differs from these equations where viscosity acts, or the published number is off. The middle range can't tell: there both agree (Ko 1.72).
+- Two guesses, made after the answer was known, don't explain 0.66: the old misprint (half the damping) gives 0.689, one rate per size instead of the full memory 0.482.
+- The abstract of Kida & Goto (1997, JFM 345, 307) does give -0.66 for steady turbulence. The papers themselves are not open to us. Okamura's paper compares with the same theory and
+  may write its viscous part out.
+
+**What was expected and didn't happen.** We expected 0.66, hardly better than the fifth form's 0.68. As written the equations give 0.61. That is 7 to 17% above the simulations' own table
+(0.569 and 0.519), against 20 to 31% for the fifth form. If it survives demand 3, following the fluid mends part of both misses.
+
+**On the way.** The start from the fifth form's state was too slow and was replaced; the steady state is the same. The first brute-force transfer sum was too coarse and was redone.

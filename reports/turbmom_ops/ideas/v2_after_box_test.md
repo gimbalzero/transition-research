@@ -9,7 +9,7 @@ the only thing that makes a swirl forget. With the same weight and three clocks 
 
 | Theory | Ko (measured about 1.5 to 1.7) | -S (simulations 0.52 to 0.57 near R_lambda 260) |
 |---|---|---|
-| Kaneda's Lagrangian theory (LRA) | 1.72 (reproduced here before) | 0.66 |
+| Kaneda's Lagrangian theory (LRA) | 1.72 (reproduced here) | 0.66 published; [0.61 by our own program](v2_lra_box.md), difference open |
 | Okamura 2018, J. Fluid Mech.: follows fluid particles by their positions | 1.78 | 0.49 |
 | Our fifth form | 2.03 (own run) | 0.68 (own run) |
 
